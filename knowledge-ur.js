@@ -572,6 +572,81 @@ const SOLFEGE_STEPS_UR = [
   }
 ];
 
+// Moll-Stufen: Do-basiertes Moll wie in den Solfège-Übungen (Me = ♭3, Le = ♭6, Te = ♭7),
+// Auflösungswege wie SOLFEGE_MINOR_SCALE_STEPS (js/notation.js)
+const SOLFEGE_STEPS_MINOR_UR = [
+  {
+    syllable: "Do",
+    degree: "پہلا درجہ (ٹانک)",
+    semitones: 0,
+    resolvePath: [0],
+    resolveDesc: "پہلے ہی مائنر ٹانک پر ٹھہرا ہوا ہے (استحکام کی تصدیق کے لیے Do دوبارہ بجتا ہے)",
+    color: "sage",
+    character: "سنجیدہ گھر، گہرا ٹھہراؤ",
+    desc: "مائنر میں بھی Do وہ بنیادی سُر رہتا ہے جس پر سب کچھ لوٹتا ہے۔ مائنر کارڈ Do – Me – Sol اس گھر کو میجر کے مقابلے میں زیادہ گہرا اور سنجیدہ رنگ دیتا ہے۔"
+  },
+  {
+    syllable: "Re",
+    degree: "دوسرا درجہ",
+    semitones: 2,
+    resolvePath: [2, 0],
+    resolveDesc: "ٹانک کی طرف نیچے حل: Re → Do",
+    color: "peach",
+    character: "بے چین، تلاش کرتا، آہ کی طرح",
+    desc: "Re، Do سے ایک پورا سُر اوپر ہے۔ چونکہ اس کے فوراً اوپر نیچا Me آتا ہے، مائنر میں Re زیادہ تنگ اور بے چین لگتا ہے – یہ واپس Do میں اتر جاتا ہے۔"
+  },
+  {
+    syllable: "Me",
+    degree: "♭تیسرا درجہ (چھوٹی تیسری)",
+    semitones: 3,
+    resolvePath: [3, 2, 0],
+    resolveDesc: "اسکیل کے ساتھ نیچے: Me → Re → Do",
+    color: "lilac",
+    character: "اداس، گرم مگر گہرا، سوچ میں ڈوبا",
+    desc: "Me وہ چھوٹی تیسری ہے جو ٹون کو مائنر بناتی ہے – میجر کے Mi سے ٹھیک آدھا سُر نیچے۔ یہ ایک سُر پوری آواز کو اداس یا فکرمند رنگ دیتا ہے۔"
+  },
+  {
+    syllable: "Fa",
+    degree: "چوتھا درجہ (سب ڈومیننٹ)",
+    semitones: 5,
+    resolvePath: [5, 3, 2, 0],
+    resolveDesc: "ٹانک کی طرف نیچے حل: Fa → Me → Re → Do",
+    color: "peach",
+    character: "بھاری، فریادی، نیچے کی طرف کھنچاؤ",
+    desc: "مائنر میں Fa، Me سے ایک پورا سُر اوپر ہے۔ یہ مائنر سب ڈومیننٹ (iv) اٹھاتا ہے اور Me اور Re سے ہوتا ہوا واپس Do پر اترتا ہے۔"
+  },
+  {
+    syllable: "Sol",
+    degree: "پانچواں درجہ (ڈومیننٹ)",
+    semitones: 7,
+    resolvePath: [7, 8, 10, 12],
+    resolveDesc: "اوپری ٹانک کی طرف چڑھاؤ: Sol → Le → Te → Do",
+    color: "sage",
+    character: "مستحکم، کھلا، دوسرا سہارا",
+    desc: "پانچواں سُر میجر اور مائنر میں ایک جیسا ہے۔ Sol سے لکیر مائنر اسکیل کے اوپری حصے سے ہوتی ہوئی اونچے Do تک چڑھتی ہے۔"
+  },
+  {
+    syllable: "Le",
+    degree: "♭چھٹا درجہ (چھوٹی چھٹی)",
+    semitones: 8,
+    resolvePath: [8, 10, 12],
+    resolveDesc: "اوپری ٹانک کی طرف چڑھاؤ: Le → Te → Do",
+    color: "lilac",
+    character: "حسرت بھرا، دردناک، ڈرامائی",
+    desc: "Le، Sol سے صرف آدھا سُر اوپر ہے، اس لیے یہ زور سے واپس نیچے کھینچتا ہے (Le → Sol) – فریادی مائنر دھنوں کی پہچان۔ یہاں آپ Te سے ہوتا ہوا اونچے Do تک کا راستہ سنتے ہیں۔"
+  },
+  {
+    syllable: "Te",
+    degree: "♭ساتواں درجہ (چھوٹی ساتویں)",
+    semitones: 10,
+    resolvePath: [10, 12],
+    resolveDesc: "اوپری ٹانک کی طرف اوپر حل: Te → Do",
+    color: "peach",
+    character: "نرم، موڈل، لیڈنگ ٹون کے دباؤ کے بغیر",
+    desc: "Te اونچے Do سے ایک پورا سُر نیچے ہے، اس لیے یہ میجر کے Ti سے کہیں کم دھکیلتا ہے۔ مضبوط اختتام کے لیے ہارمونک مائنر اسے دوبارہ Ti بنا دیتا ہے – یہ آپ کیڈینس کے میجر V کارڈ میں سنتے ہیں۔"
+  }
+];
+
 const KNOWLEDGE_ARTICLES_UR = [
   {
     id: "art-why-ear-training",
@@ -3319,7 +3394,8 @@ function renderModesReferenceHTML_UR(familyFilter = "all") {
           </div>
           <h4>${m.name} (${m.rootLabel} پر مثال)</h4>
           <p class="k-char">${m.stammton}</p>
-          <p><strong>امتیازی سُر:</strong> ${m.charNote}<br><strong>قدموں کا فارمولا:</strong> <code>${m.steps}</code></p>
+          <p><strong>امتیازی سُر:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>قدموں کا فارمولا:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
           <p>${m.desc}</p>
           <p>${m.usage}</p>
           <div class="k-btn-row">
@@ -4188,6 +4264,7 @@ if (typeof registerKnowledgeBundle === "function") {
       intervalEncyclopedia: INTERVAL_ENCYCLOPEDIA_UR,
       cadenceEncyclopedia: CADENCE_ENCYCLOPEDIA_UR,
       solfegeSteps: SOLFEGE_STEPS_UR,
+      solfegeStepsMinor: SOLFEGE_STEPS_MINOR_UR,
       knowledgeArticles: KNOWLEDGE_ARTICLES_UR,
       physicsWaveExplanations: PHYSICS_WAVE_EXPLANATIONS_UR,
       physicsOvertones: PHYSICS_OVERTONES_UR,

@@ -572,6 +572,81 @@ const SOLFEGE_STEPS_ES = [
   }
 ];
 
+// Moll-Stufen: Do-basiertes Moll wie in den Solfège-Übungen (Me = ♭3, Le = ♭6, Te = ♭7),
+// Auflösungswege wie SOLFEGE_MINOR_SCALE_STEPS (js/notation.js)
+const SOLFEGE_STEPS_MINOR_ES = [
+  {
+    syllable: "Do",
+    degree: "1.er grado (Tónica)",
+    semitones: 0,
+    resolvePath: [0],
+    resolveDesc: "Ya descansa en la tónica menor (Do se repite para confirmar la estabilidad)",
+    color: "sage",
+    character: "Hogar serio, punto de reposo oscuro",
+    desc: "También en menor, Do sigue siendo la tónica a la que todo vuelve. El acorde menor Do – Me – Sol tiñe este hogar de un color más oscuro y serio que en mayor."
+  },
+  {
+    syllable: "Re",
+    degree: "2.º grado (Supertónica)",
+    semitones: 2,
+    resolvePath: [2, 0],
+    resolveDesc: "Resuelve hacia abajo a la tónica: Re → Do",
+    color: "peach",
+    character: "Inquieto, buscando, como un suspiro",
+    desc: "Re está un tono por encima de Do. Como justo encima viene el Me más grave, en menor Re suena más estrecho e inquieto – vuelve a caer en Do."
+  },
+  {
+    syllable: "Me",
+    degree: "3.er grado ♭ (tercera menor)",
+    semitones: 3,
+    resolvePath: [3, 2, 0],
+    resolveDesc: "Baja por la escala: Me → Re → Do",
+    color: "lilac",
+    character: "Melancólico, cálido y oscuro, reflexivo",
+    desc: "Me es la tercera menor que hace menor la tonalidad – justo un semitono por debajo del Mi de mayor. Esta sola nota tiñe todo el sonido de tristeza o reflexión."
+  },
+  {
+    syllable: "Fa",
+    degree: "4.º grado (Subdominante)",
+    semitones: 5,
+    resolvePath: [5, 3, 2, 0],
+    resolveDesc: "Resuelve hacia abajo a la tónica: Fa → Me → Re → Do",
+    color: "peach",
+    character: "Pesado, lastimero, con tirón hacia abajo",
+    desc: "En menor, Fa está un tono por encima de Me. Sostiene la subdominante menor (iv) y baja por Me y Re de vuelta a Do."
+  },
+  {
+    syllable: "Sol",
+    degree: "5.º grado (Dominante)",
+    semitones: 7,
+    resolvePath: [7, 8, 10, 12],
+    resolveDesc: "Sube hacia la tónica superior: Sol → Le → Te → Do",
+    color: "sage",
+    character: "Estable, abierto, segundo ancla",
+    desc: "La quinta es igual en mayor y en menor. Desde Sol, la línea sube por la mitad superior de la escala menor hasta el Do agudo."
+  },
+  {
+    syllable: "Le",
+    degree: "6.º grado ♭ (sexta menor)",
+    semitones: 8,
+    resolvePath: [8, 10, 12],
+    resolveDesc: "Sube hacia la tónica superior: Le → Te → Do",
+    color: "lilac",
+    character: "Anhelante, doloroso, dramático",
+    desc: "Le está solo un semitono por encima de Sol, por eso tira con fuerza hacia abajo (Le → Sol) – típico de las melodías menores lastimeras. Aquí oyes el camino hacia arriba por Te hasta el Do agudo."
+  },
+  {
+    syllable: "Te",
+    degree: "7.º grado ♭ (séptima menor)",
+    semitones: 10,
+    resolvePath: [10, 12],
+    resolveDesc: "Resuelve hacia arriba a la tónica superior: Te → Do",
+    color: "peach",
+    character: "Suave, modal, sin presión de sensible",
+    desc: "Te está un tono por debajo del Do agudo y empuja mucho menos que Ti en mayor. Para un final fuerte, la menor armónica lo eleva de nuevo a Ti – lo oyes en el acorde mayor V de la cadencia."
+  }
+];
+
 const KNOWLEDGE_ARTICLES_ES = [
   {
     id: "art-why-ear-training",
@@ -3310,7 +3385,8 @@ function renderModesReferenceHTML_ES(familyFilter = "all") {
       </div>
       <h4>${m.name} (ejemplo sobre ${m.rootLabel})</h4>
       <p class="k-char">${m.stammton}</p>
-      <p><strong>Nota de color:</strong> ${m.charNote}<br><strong>Estructura:</strong> <code>${m.steps}</code></p>
+      <p><strong>Nota de color:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Estructura:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
       <p>${m.desc}</p>
       <p>${m.usage}</p>
       <div class="k-btn-row">
@@ -4339,6 +4415,7 @@ if (typeof registerKnowledgeBundle === "function") {
       intervalEncyclopedia: INTERVAL_ENCYCLOPEDIA_ES,
       cadenceEncyclopedia: CADENCE_ENCYCLOPEDIA_ES,
       solfegeSteps: SOLFEGE_STEPS_ES,
+      solfegeStepsMinor: SOLFEGE_STEPS_MINOR_ES,
       knowledgeArticles: KNOWLEDGE_ARTICLES_ES,
       physicsWaveExplanations: PHYSICS_WAVE_EXPLANATIONS_ES,
       physicsOvertones: PHYSICS_OVERTONES_ES,

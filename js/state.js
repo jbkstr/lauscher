@@ -488,7 +488,11 @@ class AppState {
       const keyTag = keyMode !== "none" ? ` • ${getLocalizedNotationKeyModeLabel(keyMode, true)}` : "";
       const lvlText = isSym
         ? (typeof getNotationSymbolsLevelLabel === "function" ? getNotationSymbolsLevelLabel(lvl) : String(lvl))
-        : (this.settings.mode === "notation-chords" ? getNotationChordLevelTag(lvl) : lvlNames[lvl]);
+        : this.settings.mode === "notation-chords"
+          ? getNotationChordLevelTag(lvl)
+          : (this.settings.mode === "notation-grand" && typeof getNotationGrandLevelTag === "function"
+            ? getNotationGrandLevelTag(lvl)
+            : (lvlNames[lvl] || String(lvl)));
       return `${prefix} • ${lvlWord} ${lvl} (${lvlText})${keyTag}`;
     }
     if (isChordQualityMode(this.settings.mode)) {

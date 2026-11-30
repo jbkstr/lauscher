@@ -3140,6 +3140,9 @@ const NOTATION_REF_UI_I18N = {
   listenBtn: {
     de: "▶ Anhören", en: "▶ Listen", fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", pl: "▶ Posłuchaj", uk: "▶ Послухати", ur: "▶ سنیں", tr: "▶ Dinle", ar: "▶ استماع"
   },
+  groupCount: {
+    de: "Begriffe: {n}", en: "Terms: {n}", fr: "Termes : {n}", es: "Términos: {n}", it: "Termini: {n}", pl: "Pojęcia: {n}", uk: "Терміни: {n}", ur: "اصطلاحات: {n}", tr: "Terim: {n}", ar: "المصطلحات: {n}"
+  },
   introTag: {
     de: "Nachschlagewerk", en: "Reference Guide", fr: "Guide de référence", es: "Guía de referencia", it: "Guida di riferimento", pl: "Kompendium", uk: "Довідник", ur: "حوالہ گائیڈ", tr: "Başvuru Rehberi", ar: "دليل مرجعي"
   },

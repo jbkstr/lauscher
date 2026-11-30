@@ -572,6 +572,81 @@ const SOLFEGE_STEPS_AR = [
   }
 ];
 
+// Moll-Stufen: Do-basiertes Moll wie in den Solfège-Übungen (Me = ♭3, Le = ♭6, Te = ♭7),
+// Auflösungswege wie SOLFEGE_MINOR_SCALE_STEPS (js/notation.js)
+const SOLFEGE_STEPS_MINOR_AR = [
+  {
+    syllable: "Do",
+    degree: "الدرجة الأولى (القرار)",
+    semitones: 0,
+    resolvePath: [0],
+    resolveDesc: "مستقرة أصلًا على القرار الصغير (يُعاد Do لتأكيد الثبات)",
+    color: "sage",
+    character: "بيت جاد، نقطة راحة داكنة",
+    desc: "في السلم الصغير أيضًا يبقى Do هو القرار الذي يعود إليه كل شيء. يلوّن الكورد الصغير Do – Me – Sol هذا البيت بلون أغمق وأكثر جدية من السلم الكبير."
+  },
+  {
+    syllable: "Re",
+    degree: "الدرجة الثانية",
+    semitones: 2,
+    resolvePath: [2, 0],
+    resolveDesc: "حلّ هابط إلى القرار: Re → Do",
+    color: "peach",
+    character: "قلق، باحث، كالتنهيدة",
+    desc: "تقع Re على بُعد درجة كاملة فوق Do. ولأن Me الأخفض تأتي فوقها مباشرة، تبدو Re في السلم الصغير أضيق وأكثر قلقًا – فتهبط عائدة إلى Do."
+  },
+  {
+    syllable: "Me",
+    degree: "الدرجة الثالثة ♭ (ثالثة صغيرة)",
+    semitones: 3,
+    resolvePath: [3, 2, 0],
+    resolveDesc: "هبوط على السلم: Me → Re → Do",
+    color: "lilac",
+    character: "حزين، دافئ وداكن، متأمل",
+    desc: "Me هي الثالثة الصغيرة التي تجعل المقام صغيرًا – أخفض بنصف درجة تمامًا من Mi في السلم الكبير. هذه النغمة وحدها تلوّن الصوت كله بالحزن أو التأمل."
+  },
+  {
+    syllable: "Fa",
+    degree: "الدرجة الرابعة (تحت المسيطرة)",
+    semitones: 5,
+    resolvePath: [5, 3, 2, 0],
+    resolveDesc: "حلّ هابط إلى القرار: Fa → Me → Re → Do",
+    color: "peach",
+    character: "ثقيل، شاكٍ، منجذب إلى الأسفل",
+    desc: "في السلم الصغير تقع Fa على بُعد درجة كاملة فوق Me. تحمل تحت المسيطرة الصغيرة (iv) وتهبط عبر Me وRe عائدة إلى Do."
+  },
+  {
+    syllable: "Sol",
+    degree: "الدرجة الخامسة (المسيطرة)",
+    semitones: 7,
+    resolvePath: [7, 8, 10, 12],
+    resolveDesc: "صعود إلى القرار الأعلى: Sol → Le → Te → Do",
+    color: "sage",
+    character: "ثابت، منفتح، مرساة ثانية",
+    desc: "الخامسة متماثلة في السلمين الكبير والصغير. من Sol يصعد الخط عبر النصف العلوي من السلم الصغير إلى Do العالية."
+  },
+  {
+    syllable: "Le",
+    degree: "الدرجة السادسة ♭ (سادسة صغيرة)",
+    semitones: 8,
+    resolvePath: [8, 10, 12],
+    resolveDesc: "صعود إلى القرار الأعلى: Le → Te → Do",
+    color: "lilac",
+    character: "مشتاق، مؤلم، درامي",
+    desc: "تقع Le على بُعد نصف درجة فقط فوق Sol، لذلك تشدّ بقوة إلى الأسفل (Le → Sol) – سمة الألحان الصغيرة الشاكية. هنا تسمع الطريق صعودًا عبر Te إلى Do العالية."
+  },
+  {
+    syllable: "Te",
+    degree: "الدرجة السابعة ♭ (سابعة صغيرة)",
+    semitones: 10,
+    resolvePath: [10, 12],
+    resolveDesc: "حلّ صاعد إلى القرار الأعلى: Te → Do",
+    color: "peach",
+    character: "ناعم، مقامي، بلا ضغط الحساسة",
+    desc: "تقع Te على بُعد درجة كاملة تحت Do العالية، لذا تدفع أقل بكثير من Ti في السلم الكبير. ولختام قوي يرفع السلم الصغير الهارموني هذه الدرجة مجددًا إلى Ti – تسمعها في كورد V الكبير ضمن التتابع."
+  }
+];
+
 const KNOWLEDGE_ARTICLES_AR = [
   {
     id: "art-why-ear-training",
@@ -3359,7 +3434,8 @@ function renderModesReferenceHTML_AR(familyFilter = "all") {
       </div>
       <h4>${m.name} (مثال على ${m.rootLabel})</h4>
       <p class="k-char">${m.stammton}</p>
-      <p><strong>النغمة المميِّزة:</strong> ${m.charNote}<br><strong>البنية:</strong> <code>${m.steps}</code></p>
+      <p><strong>النغمة المميِّزة:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>البنية:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
       <p>${m.desc}</p>
       <p>${m.usage}</p>
       <div class="k-btn-row">
@@ -4388,6 +4464,7 @@ if (typeof registerKnowledgeBundle === "function") {
       intervalEncyclopedia: INTERVAL_ENCYCLOPEDIA_AR,
       cadenceEncyclopedia: CADENCE_ENCYCLOPEDIA_AR,
       solfegeSteps: SOLFEGE_STEPS_AR,
+      solfegeStepsMinor: SOLFEGE_STEPS_MINOR_AR,
       knowledgeArticles: KNOWLEDGE_ARTICLES_AR,
       physicsWaveExplanations: PHYSICS_WAVE_EXPLANATIONS_AR,
       physicsOvertones: PHYSICS_OVERTONES_AR,

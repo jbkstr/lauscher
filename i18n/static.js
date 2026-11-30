@@ -2357,16 +2357,16 @@ registerColocatedStatic({
     ar: "الصولفيج ودرجات السلم"
   },
   "knowledge.refSolfegeSub": {
-    de: "Charakter der 7 Tonstufen",
-    en: "Tension & resolution of all 7 degrees",
-    fr: "Tension et résolution des 7 degrés",
-    es: "Tensión y resolución de los 7 grados",
-    it: "Carattere dei 7 gradi della scala",
-    pl: "Napięcie i rozwiązanie 7 stopni gamy",
-    uk: "Тяжіння й розв’язання всіх 7 ступенів",
-    ur: "ساتوں سُروں کا تناؤ اور حل (سرگم ربط)",
-    tr: "Tüm 7 derecenin gerilim ve çözülümü",
-    ar: "التوتر والحل للدرجات السبع جميعها"
+    de: "Charakter der 7 Tonstufen in Dur & Moll",
+    en: "The 7 degrees in major & minor",
+    fr: "Les 7 degrés en majeur et mineur",
+    es: "Los 7 grados en mayor y menor",
+    it: "I 7 gradi in maggiore e minore",
+    pl: "7 stopni w durze i molu",
+    uk: "7 ступенів у мажорі й мінорі",
+    ur: "میجر اور مائنر میں ساتوں درجے",
+    tr: "Majör ve minörde 7 derece",
+    ar: "الدرجات السبع في الكبير والصغير"
   },
   "knowledge.refRhythm": {
     de: "Rhythmus & Takte",
