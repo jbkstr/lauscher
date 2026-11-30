@@ -181,6 +181,15 @@ function fitExerciseLayout(reset = true) {
     const isLandscape = isExerciseLandscapeSplit(view);
     // Querformat-Doppelsystem blendet die Bühne per CSS aus – dann gilt keine Mindesthöhe für sie
     const isStageHidden = () => Boolean(stageWrap && getComputedStyle(stageWrap).display === "none");
+    // Querformat-Doppelsystem: Das SVG darf per CSS schrumpfen statt unten abgeschnitten zu werden. Erst
+    // verdichten (Kopfzeilen kompakter), bevor das Notenbild merklich kleiner als seine natürliche Höhe wird.
+    const grandStaffSvg = isLandscape ? card?.querySelector("svg.notation-staff-svg.is-grand-staff") : null;
+    const grandStaffUnscaled = () => {
+      const vb = grandStaffSvg?.viewBox?.baseVal;
+      if (!vb || !vb.width || !grandStaffSvg.clientWidth) return true;
+      const naturalH = grandStaffSvg.clientWidth * vb.height / vb.width;
+      return grandStaffSvg.getBoundingClientRect().height >= naturalH * 0.9;
+    };
     const fits = () => {
       const minStageH = view.classList.contains("fit-4")
         ? EXERCISE_MIN_STAGE_PX_FIT4
@@ -189,7 +198,8 @@ function fitExerciseLayout(reset = true) {
         (!stageWrap || isStageHidden() || stageWrap.clientHeight >= minStageH) &&
         (!stageCard || stageCard.scrollHeight <= stageCard.clientHeight + 2) &&
         (!isLandscape || !dock || dock.scrollHeight <= dock.clientHeight + 2) &&
-        (!isLandscape || !card || card.scrollHeight <= card.clientHeight + 2);
+        (!isLandscape || !card || card.scrollHeight <= card.clientHeight + 2) &&
+        grandStaffUnscaled();
     };
     const keepFloor = !reset;
     const floor = keepFloor ? (parseInt(view.dataset.fitLevel, 10) || 0) : 0;

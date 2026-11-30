@@ -1955,7 +1955,7 @@ function renderUI() {
       if (isSingMatch && !isTarget) tag.textContent = ex.type === "sing-degree" ? tr("Tonart", "Key") : tr("Ausgangston", "Root Note");
       if (isSingMatch && isTarget) tag.textContent = tr("Dein Ton", "Your Note");
       if (isMidiPlay && !isTarget) tag.textContent = tr("Ausgangston", "Root Note");
-      if (isMidiPlay && isTarget) tag.textContent = tr("Spiele per MIDI", "Play via MIDI");
+      if (isMidiPlay && isTarget) tag.textContent = tr("Spiele auf dem Keyboard", "Play on your keyboard");
 
       const lbl = document.createElement("span");
       lbl.className = "bar-label";

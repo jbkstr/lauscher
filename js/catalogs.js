@@ -1536,8 +1536,8 @@ const EXAM_CATEGORY_LEVELS = {
         badge: { de: "Spielen • Stufe 1", en: "Play • Level 1" },
         title: { de: "Intervalle spielen • Grundlagen", en: "Play Intervals • Foundations" },
         desc: {
-          de: "Prime, Terzen, Quarte, Quinte & Oktave aufwärts am MIDI-Keyboard oder auf der Klaviatur",
-          en: "Unison, 3rds, 4th, 5th & octave ascending on MIDI or on-screen keyboard"
+          de: "Prime, Terzen, Quarte, Quinte & Oktave aufwärts auf dem Keyboard oder der Bildschirm-Klaviatur",
+          en: "Unison, 3rds, 4th, 5th & octave ascending on your keyboard or the on-screen keyboard"
         },
         modes: ["midi-interval"],
         apply: { midiIntervalDifficulty: 2, midiIntervalDirection: "up" }
@@ -1624,8 +1624,8 @@ const EXAM_CATEGORY_LEVELS = {
         badge: { de: "Spielen • Stufe 1", en: "Play • Level 1" },
         title: { de: "Akkorde greifen • Dur & Moll", en: "Play Chords • Major & Minor" },
         desc: {
-          de: "Dur- und Moll-Dreiklänge direkt auf dem MIDI-Keyboard oder der Klaviatur greifen",
-          en: "Play major and minor triads directly on MIDI or on-screen keyboard"
+          de: "Dur- und Moll-Dreiklänge direkt auf dem Keyboard oder der Bildschirm-Klaviatur greifen",
+          en: "Play major and minor triads directly on your keyboard or the on-screen keyboard"
         },
         modes: ["midi-chord"],
         apply: { midiChordDifficulty: 1 }

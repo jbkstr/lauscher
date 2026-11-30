@@ -2,6 +2,14 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- Kid-friendly wording for playing along on an instrument: wherever the app asked to connect "MIDI", it now talks about your keyboard or digital piano ("Switch it on and connect it with a USB cable or Bluetooth", "Play on your keyboard", settings section "Keyboard & Digital Piano"). Only technical browser notes (Web MIDI support, permissions) still mention MIDI. All 10 languages.
+
+**Fixed**
+- Grand staff exercises in phone landscape: notes with many ledger lines were cut off at the bottom of the left column. The staff now scales down to fit, after the header has been compacted first.
+
 ## 0.19.0-beta (Build 15) – 2026-11-30
 
 **Added**

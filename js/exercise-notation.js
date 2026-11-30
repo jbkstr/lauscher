@@ -256,7 +256,7 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
     } else if (ex.isGrandStaff && ex.targetItem?.isGrandMulti) {
       const midiConn = typeof isMidiConnected === "function" && isMidiConnected();
       inputPromptText.textContent = midiConn
-        ? tr("Beide Systeme links am MIDI-Keyboard greifen:", "Play both staves on the left via MIDI:")
+        ? tr("Beide Systeme links auf deinem Keyboard greifen:", "Play both staves on the left on your keyboard:")
         : tr("Alle Töne links auf der Klaviatur antippen:", "Tap all left notes on the keyboard:");
     } else {
       inputPromptText.textContent = ex.keySignatureId && ex.keySignatureId !== "none"

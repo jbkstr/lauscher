@@ -209,16 +209,16 @@ function getMidiPlayInputPrompt(mode) {
   const connected = typeof isMidiConnected === "function" && isMidiConnected();
   if (mode === "midi-chord") {
     return connected
-      ? tr("Greife den Akkord auf deinem MIDI-Keyboard:", "Play the chord on your MIDI keyboard:")
+      ? tr("Greife den Akkord auf deinem Keyboard:", "Play the chord on your keyboard:")
       : tr("Greife den Akkord auf der Klaviatur:", "Play the chord on the keyboard:");
   }
   if (mode === "midi-scale") {
     return connected
-      ? tr("Spiele die Tonleiter aufwärts auf deinem MIDI-Keyboard:", "Play the scale ascending on your MIDI keyboard:")
+      ? tr("Spiele die Tonleiter aufwärts auf deinem Keyboard:", "Play the scale ascending on your keyboard:")
       : tr("Spiele die Tonleiter aufwärts auf der Klaviatur:", "Play the scale ascending on the keyboard:");
   }
   return connected
-    ? tr("Spiele das gesuchte Intervall auf deinem MIDI-Keyboard:", "Play the target interval on your MIDI keyboard:")
+    ? tr("Spiele das gesuchte Intervall auf deinem Keyboard:", "Play the target interval on your keyboard:")
     : tr("Spiele das gesuchte Intervall auf der Klaviatur:", "Play the target interval on the keyboard:");
 }
 
@@ -922,7 +922,7 @@ function syncMidiPlayStage(ex = state?.currentExercise) {
     const rootLbl = task.rootLabel || formatMidiNoteDisplay(task.rootMidi);
     instruction = onScreen
       ? tf("Tippe den Zielton ab {root} auf der Klaviatur.", "Tap the target note from {root} on the keyboard.", { root: rootLbl })
-      : tf("Spiele den Zielton ab {root} auf deinem MIDI-Keyboard.", "Play the target note from {root} on your MIDI keyboard.", { root: rootLbl });
+      : tf("Spiele den Zielton ab {root} auf deinem Keyboard.", "Play the target note from {root} on your keyboard.", { root: rootLbl });
   } else if (ex.type === "midi-chord") {
     const how = onScreen
       ? tr("Tippe alle Akkordtöne an.", "Tap all chord tones.")
@@ -966,7 +966,7 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
     statusPillHtml = `
       <button type="button" class="midi-pad-conn is-disconnected" data-midi-pad-action="setup">
         <span class="midi-dot" aria-hidden="true"></span>
-        <span>${escapeHtml(enabled ? tr("Warte auf MIDI-Gerät …", "Waiting for MIDI device …") : tr("MIDI verbinden …", "Connect MIDI …"))}</span>
+        <span>${escapeHtml(enabled ? tr("Warte auf dein Keyboard …", "Waiting for your keyboard …") : tr("Keyboard verbinden …", "Connect keyboard …"))}</span>
       </button>
     `;
   }
