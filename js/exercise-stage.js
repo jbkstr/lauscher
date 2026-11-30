@@ -16,6 +16,10 @@ const EXERCISE_MIN_STAGE_PX = 98;
 const EXERCISE_MIN_STAGE_PX_FIT4 = 44;
 // Im Querformat auf sehr flachen Smartphones (≤ 480 px) genügt der ein-/zweizeilige Quer-Modus der Bühne
 const EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT = 64;
+// Mini-Klaviatur / Mini-Griffbrett der Intervall-Abstandshilfe (Hochformat): Ab dieser Bühnenhöhe bleiben
+// Hauptzeile, Erklärzeile und Tasten-/Bundbeschriftung lesbar. Darunter verdichtet fitExerciseLayout()
+// lieber Kopfmodul & Antwortkacheln (bis fit-3), statt die Visualisierung zu stauchen.
+const EXERCISE_PREFERRED_STAGE_PX_INTERVAL_VISUAL = 146;
 let lastExerciseFitSnapshot = "";
 let lastExerciseFitViewSize = "";
 
@@ -193,19 +197,40 @@ function fitExerciseLayout(reset = true) {
     const singHintVisible = Boolean(singHint && !singHint.classList.contains("hidden"));
 
     view.classList.remove("sing-hint-float", "fit-overflow");
+    const applyLevel = (l) => {
+      for (let i = 1; i <= EXERCISE_FIT_LEVELS; i++) view.classList.remove(`fit-${i}`);
+      if (l > 0) view.classList.add(`fit-${l}`);
+      if (l >= 4) view.classList.add("fit-3"); // fit-4 erweitert fit-3
+    };
+    // Intervall-Abstandshilfe im Hochformat: Reicht die Bühne nicht für eine lesbare Mini-Klaviatur bzw.
+    // ein lesbares Mini-Griffbrett, weiter verdichten (höchstens bis fit-3), solange alles passt.
+    // Wird die Wunschhöhe nie erreicht, gewinnt die Stufe mit der größten Bühne.
+    const preferIntervalVisualRoom = (lvl) => {
+      if (isLandscape || lvl >= 3 || !stageWrap || !stageCard?.classList.contains("has-interval-visual")) return lvl;
+      if (stageWrap.clientHeight >= EXERCISE_PREFERRED_STAGE_PX_INTERVAL_VISUAL) return lvl;
+      let best = lvl;
+      let bestH = stageWrap.clientHeight;
+      for (let l = lvl + 1; l <= 3; l++) {
+        applyLevel(l);
+        if (!fits()) continue;
+        const h = stageWrap.clientHeight;
+        if (h >= EXERCISE_PREFERRED_STAGE_PX_INTERVAL_VISUAL) return l;
+        if (h > bestH + 6) {
+          best = l;
+          bestH = h;
+        }
+      }
+      applyLevel(best);
+      return best;
+    };
     const runLevels = (startLvl = floor) => {
-      const applyLevel = (l) => {
-        for (let i = 1; i <= EXERCISE_FIT_LEVELS; i++) view.classList.remove(`fit-${i}`);
-        if (l > 0) view.classList.add(`fit-${l}`);
-        if (l >= 4) view.classList.add("fit-3"); // fit-4 erweitert fit-3
-      };
       let lvl = startLvl;
       applyLevel(lvl);
       while (lvl < EXERCISE_FIT_LEVELS && !fits()) {
         lvl += 1;
         applyLevel(lvl);
       }
-      return lvl;
+      return preferIntervalVisualRoom(lvl);
     };
 
     let level;

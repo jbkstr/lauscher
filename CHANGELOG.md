@@ -2,9 +2,13 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.19.0-beta (Build 15) – 2026-11-30
+
+**Added**
+- Solfège & scale degrees reference now covers minor as well: a major/minor switch shows all 7 minor degrees (Do – Re – Me – Fa – Sol – Le – Te, Do-based as in the solfège exercises) with character, resolution path and audio examples over a minor cadence (i – VI – iv – V).
 
 **Improved**
+- Interval exercises with the distance help (keys, frets or semitones) in portrait: with many answer tiles the stage no longer shrinks the mini keyboard or fretboard until it becomes unreadable; the header and tiles are compacted a bit more instead.
 - The streak indicator ("✦ n in a row") now sits compactly in the top bar during exercises instead of on the stage; milestone notices hide again after a few seconds.
 - Solfège learning help: with learning helps on, the piano shows scale degree numbers above the syllables, highlights "Do" as the anchor and marks a wrong key with an arrow pointing towards the right tone.
 - Single sounds (chords and harmonic intervals) no longer show a "Bar 1" heading above the notation.

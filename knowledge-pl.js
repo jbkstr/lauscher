@@ -571,6 +571,81 @@ const SOLFEGE_STEPS_PL = [
   }
 ];
 
+// Moll-Stufen: Do-basiertes Moll wie in den Solfège-Übungen (Me = ♭3, Le = ♭6, Te = ♭7),
+// Auflösungswege wie SOLFEGE_MINOR_SCALE_STEPS (js/notation.js)
+const SOLFEGE_STEPS_MINOR_PL = [
+  {
+    syllable: "Do",
+    degree: "1. stopień (tonika)",
+    semitones: 0,
+    resolvePath: [0],
+    resolveDesc: "Spoczywa już na tonice molowej (Do powtarza się dla potwierdzenia)",
+    color: "sage",
+    character: "Poważny dom, ciemny punkt spoczynku",
+    desc: "Także w molu Do pozostaje toniką, do której wszystko wraca. Akord molowy Do – Me – Sol barwi ten dom ciemniej i poważniej niż w durze."
+  },
+  {
+    syllable: "Re",
+    degree: "2. stopień (supertonika)",
+    semitones: 2,
+    resolvePath: [2, 0],
+    resolveDesc: "Rozwiązanie w dół do toniki: Re → Do",
+    color: "peach",
+    character: "Niespokojny, poszukujący, jak westchnienie",
+    desc: "Re leży cały ton nad Do. Ponieważ tuż nad nim jest niższe Me, w molu Re brzmi ciaśniej i niespokojniej – opada z powrotem do Do."
+  },
+  {
+    syllable: "Me",
+    degree: "♭3. stopień (tercja mała)",
+    semitones: 3,
+    resolvePath: [3, 2, 0],
+    resolveDesc: "Schodzi w dół po skali: Me → Re → Do",
+    color: "lilac",
+    character: "Melancholijny, ciepło-ciemny, zamyślony",
+    desc: "Me to tercja mała, która czyni tonację molową – dokładnie półton niżej niż Mi w durze. Ten jeden dźwięk barwi całe brzmienie smutkiem lub zadumą."
+  },
+  {
+    syllable: "Fa",
+    degree: "4. stopień (subdominanta)",
+    semitones: 5,
+    resolvePath: [5, 3, 2, 0],
+    resolveDesc: "Rozwiązanie w dół do toniki: Fa → Me → Re → Do",
+    color: "peach",
+    character: "Ciężki, żałosny, ciągnący w dół",
+    desc: "W molu Fa leży cały ton nad Me. Niesie molową subdominantę (iv) i schodzi przez Me i Re z powrotem do Do."
+  },
+  {
+    syllable: "Sol",
+    degree: "5. stopień (dominanta)",
+    semitones: 7,
+    resolvePath: [7, 8, 10, 12],
+    resolveDesc: "Wznosi się do górnej toniki: Sol → Le → Te → Do",
+    color: "sage",
+    character: "Stabilny, otwarty, druga kotwica",
+    desc: "Kwinta jest taka sama w durze i w molu. Od Sol linia wznosi się przez górną połowę skali molowej do wysokiego Do."
+  },
+  {
+    syllable: "Le",
+    degree: "♭6. stopień (seksta mała)",
+    semitones: 8,
+    resolvePath: [8, 10, 12],
+    resolveDesc: "Wznosi się do górnej toniki: Le → Te → Do",
+    color: "lilac",
+    character: "Tęskny, bolesny, dramatyczny",
+    desc: "Le leży tylko półton nad Sol, dlatego mocno ciągnie w dół (Le → Sol) – typowe dla żałosnych melodii molowych. Tutaj słyszysz drogę w górę przez Te do wysokiego Do."
+  },
+  {
+    syllable: "Te",
+    degree: "♭7. stopień (septyma mała)",
+    semitones: 10,
+    resolvePath: [10, 12],
+    resolveDesc: "Rozwiązanie w górę do górnej toniki: Te → Do",
+    color: "peach",
+    character: "Miękki, modalny, bez napięcia dźwięku prowadzącego",
+    desc: "Te leży cały ton pod górnym Do, więc ciągnie znacznie słabiej niż Ti w durze. Dla mocnego zakończenia mol harmoniczny podwyższa ten stopień z powrotem do Ti – słyszysz go w durowym akordzie V kadencji."
+  }
+];
+
 const KNOWLEDGE_ARTICLES_PL = [
   {
     id: "art-why-ear-training",
@@ -4340,6 +4415,7 @@ if (typeof registerKnowledgeBundle === "function") {
       intervalEncyclopedia: INTERVAL_ENCYCLOPEDIA_PL,
       cadenceEncyclopedia: CADENCE_ENCYCLOPEDIA_PL,
       solfegeSteps: SOLFEGE_STEPS_PL,
+      solfegeStepsMinor: SOLFEGE_STEPS_MINOR_PL,
       knowledgeArticles: KNOWLEDGE_ARTICLES_PL,
       physicsWaveExplanations: PHYSICS_WAVE_EXPLANATIONS_PL,
       physicsOvertones: PHYSICS_OVERTONES_PL,

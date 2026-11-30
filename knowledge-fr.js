@@ -572,6 +572,81 @@ const SOLFEGE_STEPS_FR = [
   }
 ];
 
+// Moll-Stufen: Do-basiertes Moll wie in den Solfège-Übungen (Me = ♭3, Le = ♭6, Te = ♭7),
+// Auflösungswege wie SOLFEGE_MINOR_SCALE_STEPS (js/notation.js)
+const SOLFEGE_STEPS_MINOR_FR = [
+  {
+    syllable: "Do",
+    degree: "1er degré (Tonique)",
+    semitones: 0,
+    resolvePath: [0],
+    resolveDesc: "Déjà au repos sur la tonique mineure (Do répété confirme la stabilité)",
+    color: "sage",
+    character: "Maison grave, point de repos sombre",
+    desc: "En mineur aussi, Do reste la tonique vers laquelle tout retombe. L’accord mineur Do – Me – Sol colore cette maison de façon plus sombre et plus grave qu’en majeur."
+  },
+  {
+    syllable: "Re",
+    degree: "2e degré (Sus-tonique)",
+    semitones: 2,
+    resolvePath: [2, 0],
+    resolveDesc: "Résolution descendante vers la tonique : Re → Do",
+    color: "peach",
+    character: "Inquiet, en quête, comme un soupir",
+    desc: "Re se trouve un ton au-dessus de Do. Comme le Me plus bas suit juste au-dessus, Re paraît plus serré et plus inquiet en mineur – il retombe vers Do."
+  },
+  {
+    syllable: "Me",
+    degree: "3e degré ♭ (tierce mineure)",
+    semitones: 3,
+    resolvePath: [3, 2, 0],
+    resolveDesc: "Descend la gamme : Me → Re → Do",
+    color: "lilac",
+    character: "Mélancolique, chaud et sombre, pensif",
+    desc: "Me est la tierce mineure qui rend la tonalité mineure – exactement un demi-ton sous le Mi du majeur. Cette seule note colore tout le son de tristesse ou de réflexion."
+  },
+  {
+    syllable: "Fa",
+    degree: "4e degré (Sous-dominante)",
+    semitones: 5,
+    resolvePath: [5, 3, 2, 0],
+    resolveDesc: "Résolution descendante vers la tonique : Fa → Me → Re → Do",
+    color: "peach",
+    character: "Lourd, plaintif, attiré vers le bas",
+    desc: "En mineur, Fa se trouve un ton au-dessus de Me. Il porte la sous-dominante mineure (iv) et redescend par Me et Re jusqu’à Do."
+  },
+  {
+    syllable: "Sol",
+    degree: "5e degré (Dominante)",
+    semitones: 7,
+    resolvePath: [7, 8, 10, 12],
+    resolveDesc: "Monte vers la tonique supérieure : Sol → Le → Te → Do",
+    color: "sage",
+    character: "Stable, ouvert, second point d’ancrage",
+    desc: "La quinte est la même en majeur et en mineur. À partir de Sol, la ligne monte par la moitié supérieure de la gamme mineure jusqu’au Do aigu."
+  },
+  {
+    syllable: "Le",
+    degree: "6e degré ♭ (sixte mineure)",
+    semitones: 8,
+    resolvePath: [8, 10, 12],
+    resolveDesc: "Monte vers la tonique supérieure : Le → Te → Do",
+    color: "lilac",
+    character: "Nostalgique, douloureux, dramatique",
+    desc: "Le n’est qu’à un demi-ton au-dessus de Sol et tire donc fortement vers le bas (Le → Sol) – typique des mélodies mineures plaintives. Ici, tu entends le chemin vers le haut par Te jusqu’au Do aigu."
+  },
+  {
+    syllable: "Te",
+    degree: "7e degré ♭ (septième mineure)",
+    semitones: 10,
+    resolvePath: [10, 12],
+    resolveDesc: "Résolution ascendante vers la tonique supérieure : Te → Do",
+    color: "peach",
+    character: "Doux, modal, sans tension de sensible",
+    desc: "Te se trouve un ton sous le Do aigu et pousse donc bien moins que Ti en majeur. Pour une conclusion forte, le mineur harmonique le rehausse en Ti – tu l’entends dans l’accord majeur V de la cadence."
+  }
+];
+
 const KNOWLEDGE_ARTICLES_FR = [
   {
     id: "art-why-ear-training",

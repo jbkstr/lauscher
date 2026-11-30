@@ -572,6 +572,81 @@ const SOLFEGE_STEPS_EN = [
   }
 ];
 
+// Moll-Stufen: Do-basiertes Moll wie in den Solfège-Übungen (Me = ♭3, Le = ♭6, Te = ♭7),
+// Auflösungswege wie SOLFEGE_MINOR_SCALE_STEPS (js/notation.js)
+const SOLFEGE_STEPS_MINOR_EN = [
+  {
+    syllable: "Do",
+    degree: "1st Degree (Tonic Root)",
+    semitones: 0,
+    resolvePath: [0],
+    resolveDesc: "Already resting on the minor tonic (Do repeats to confirm stability)",
+    color: "sage",
+    character: "Serious home, dark point of rest",
+    desc: "In minor, Do is still the root everything falls back to. The minor triad Do – Me – Sol colours this home darker and more serious than in major."
+  },
+  {
+    syllable: "Re",
+    degree: "2nd Degree (Supertonic)",
+    semitones: 2,
+    resolvePath: [2, 0],
+    resolveDesc: "Resolves downward to Tonic: Re → Do",
+    color: "peach",
+    character: "Restless, searching, like a sigh",
+    desc: "Re sits a whole step above Do. With the lower Me right above it, Re feels tighter and more restless in minor – it sinks back into Do."
+  },
+  {
+    syllable: "Me",
+    degree: "♭3rd Degree (Minor 3rd)",
+    semitones: 3,
+    resolvePath: [3, 2, 0],
+    resolveDesc: "Steps down the scale: Me → Re → Do",
+    color: "lilac",
+    character: "Melancholic, dark and warm, thoughtful",
+    desc: "Me is the minor third that makes the key minor – exactly one half step below Mi in major. This single note colours the whole sound sad or reflective."
+  },
+  {
+    syllable: "Fa",
+    degree: "4th Degree (Subdominant)",
+    semitones: 5,
+    resolvePath: [5, 3, 2, 0],
+    resolveDesc: "Resolves downward to Tonic: Fa → Me → Re → Do",
+    color: "peach",
+    character: "Heavy, mournful, pulled downward",
+    desc: "In minor, Fa sits a whole step above Me. It carries the minor subdominant (iv) and sinks through Me and Re back to Do."
+  },
+  {
+    syllable: "Sol",
+    degree: "5th Degree (Dominant)",
+    semitones: 7,
+    resolvePath: [7, 8, 10, 12],
+    resolveDesc: "Climbs upward to upper Tonic: Sol → Le → Te → Do",
+    color: "sage",
+    character: "Stable, open, second anchor",
+    desc: "The fifth is the same in major and minor. From Sol, the line climbs through the upper half of the minor scale to high Do."
+  },
+  {
+    syllable: "Le",
+    degree: "♭6th Degree (Minor 6th)",
+    semitones: 8,
+    resolvePath: [8, 10, 12],
+    resolveDesc: "Climbs upward to upper Tonic: Le → Te → Do",
+    color: "lilac",
+    character: "Longing, aching, dramatic",
+    desc: "Le sits only a half step above Sol, so it pulls strongly back down (Le → Sol) – typical of mournful minor melodies. Here you hear the way up through Te to high Do."
+  },
+  {
+    syllable: "Te",
+    degree: "♭7th Degree (Minor 7th)",
+    semitones: 10,
+    resolvePath: [10, 12],
+    resolveDesc: "Resolves upward to upper Tonic: Te → Do",
+    color: "peach",
+    character: "Soft, modal, no leading-tone pressure",
+    desc: "Te sits a whole step below upper Do, so it pushes far less than Ti in major. For a strong ending, harmonic minor raises this degree back to Ti – you hear it in the major V chord of the cadence."
+  }
+];
+
 const KNOWLEDGE_ARTICLES_EN = [
   {
     id: "art-why-ear-training",

@@ -661,6 +661,81 @@ const SOLFEGE_STEPS = [
   }
 ];
 
+// Moll-Stufen: Do-basiertes Moll wie in den Solfège-Übungen (Me = ♭3, Le = ♭6, Te = ♭7),
+// Auflösungswege wie SOLFEGE_MINOR_SCALE_STEPS (js/notation.js)
+const SOLFEGE_STEPS_MINOR = [
+  {
+    syllable: "Do",
+    degree: "1. Stufe (Grundton)",
+    semitones: 0,
+    resolvePath: [0],
+    resolveDesc: "Ruht bereits in der Moll-Tonika (Do wird zur Bestätigung nochmals angeschlagen)",
+    color: "sage",
+    character: "Ernstes Zuhause, dunkler Ruhepol",
+    desc: "Auch in Moll bleibt Do der Grundton, auf den alles zurückfällt. Der Moll-Dreiklang Do – Me – Sol färbt dieses Zuhause dunkler und ernster als in Dur."
+  },
+  {
+    syllable: "Re",
+    degree: "2. Stufe",
+    semitones: 2,
+    resolvePath: [2, 0],
+    resolveDesc: "Auflösung abwärts zur Tonika: Re → Do",
+    color: "peach",
+    character: "Unruhig, suchend, wie ein Seufzer",
+    desc: "Re liegt einen Ganzton über Do. Weil direkt darüber das tiefere Me folgt, wirkt Re in Moll enger und unruhiger – es sinkt zurück ins Do."
+  },
+  {
+    syllable: "Me",
+    degree: "♭3. Stufe (Moll-Terz)",
+    semitones: 3,
+    resolvePath: [3, 2, 0],
+    resolveDesc: "Auflösung abwärts über die Tonleiter: Me → Re → Do",
+    color: "lilac",
+    character: "Melancholisch, dunkel-warm, nachdenklich",
+    desc: "Me ist die kleine Terz und macht die Tonart zu Moll – genau einen Halbton tiefer als Mi in Dur. Dieser eine Ton färbt den ganzen Klang traurig oder nachdenklich."
+  },
+  {
+    syllable: "Fa",
+    degree: "4. Stufe (Quarte)",
+    semitones: 5,
+    resolvePath: [5, 3, 2, 0],
+    resolveDesc: "Auflösung abwärts zur Tonika: Fa → Me → Re → Do",
+    color: "peach",
+    character: "Schwer, klagend, mit Zug nach unten",
+    desc: "Fa liegt in Moll einen Ganzton über Me. Er trägt die Moll-Subdominante (iv) und sinkt über Me und Re zurück nach Do."
+  },
+  {
+    syllable: "Sol",
+    degree: "5. Stufe (Quinte)",
+    semitones: 7,
+    resolvePath: [7, 8, 10, 12],
+    resolveDesc: "Auflösung aufwärts zur oberen Tonika: Sol → Le → Te → Do",
+    color: "sage",
+    character: "Stabil, offen, zweiter Anker",
+    desc: "Die Quinte ist in Dur und Moll gleich. Ab Sol zieht die Linie durch die obere Hälfte der Moll-Tonleiter hinauf zum hohen Do."
+  },
+  {
+    syllable: "Le",
+    degree: "♭6. Stufe (kleine Sexte)",
+    semitones: 8,
+    resolvePath: [8, 10, 12],
+    resolveDesc: "Auflösung aufwärts zur oberen Tonika: Le → Te → Do",
+    color: "lilac",
+    character: "Sehnsüchtig, schmerzlich, dramatisch",
+    desc: "Le liegt nur einen Halbton über Sol und zieht deshalb stark zurück nach unten (Le → Sol) – typisch für klagende Moll-Melodien. Hier hörst du den Weg nach oben über Te zum hohen Do."
+  },
+  {
+    syllable: "Te",
+    degree: "♭7. Stufe (kleine Septime)",
+    semitones: 10,
+    resolvePath: [10, 12],
+    resolveDesc: "Auflösung aufwärts zur oberen Tonika: Te → Do",
+    color: "peach",
+    character: "Weich, modal, ohne Leitton-Druck",
+    desc: "Te liegt einen Ganzton unter dem oberen Do und drängt deshalb viel weniger als Ti in Dur. Für einen starken Schluss erhöht harmonisches Moll diese Stufe wieder zu Ti – den hörst du im Dur-Akkord V der Kadenz."
+  }
+];
+
 const KNOWLEDGE_ARTICLES = [
   {
     id: "art-why-ear-training",
@@ -4182,6 +4257,15 @@ function getLocalizedSolfegeSteps() {
     typeof SOLFEGE_STEPS_EN !== "undefined" ? SOLFEGE_STEPS_EN : undefined,
     typeof SOLFEGE_STEPS_FR !== "undefined" ? SOLFEGE_STEPS_FR : undefined,
     "solfegeSteps"
+  );
+}
+
+function getLocalizedSolfegeMinorSteps() {
+  return pickLocalizedKnowledgeData(
+    SOLFEGE_STEPS_MINOR,
+    typeof SOLFEGE_STEPS_MINOR_EN !== "undefined" ? SOLFEGE_STEPS_MINOR_EN : undefined,
+    typeof SOLFEGE_STEPS_MINOR_FR !== "undefined" ? SOLFEGE_STEPS_MINOR_FR : undefined,
+    "solfegeStepsMinor"
   );
 }
 

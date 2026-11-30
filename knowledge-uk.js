@@ -571,6 +571,81 @@ const SOLFEGE_STEPS_UK = [
   }
 ];
 
+// Moll-Stufen: Do-basiertes Moll wie in den Solfège-Übungen (Me = ♭3, Le = ♭6, Te = ♭7),
+// Auflösungswege wie SOLFEGE_MINOR_SCALE_STEPS (js/notation.js)
+const SOLFEGE_STEPS_MINOR_UK = [
+  {
+    syllable: "Do",
+    degree: "1-й ступінь (тоніка)",
+    semitones: 0,
+    resolvePath: [0],
+    resolveDesc: "Уже спочиває на мінорній тоніці (Do повторюється для підтвердження)",
+    color: "sage",
+    character: "Серйозний дім, темна точка спокою",
+    desc: "І в мінорі Do лишається тонікою, до якої все повертається. Мінорний акорд Do – Me – Sol забарвлює цей дім темніше й серйозніше, ніж у мажорі."
+  },
+  {
+    syllable: "Re",
+    degree: "2-й ступінь (супертоніка)",
+    semitones: 2,
+    resolvePath: [2, 0],
+    resolveDesc: "Розв’язання вниз до тоніки: Re → Do",
+    color: "peach",
+    character: "Неспокійний, шукаючий, мов зітхання",
+    desc: "Re лежить на цілий тон вище за Do. Оскільки одразу над ним іде нижчий Me, у мінорі Re звучить тісніше й неспокійніше – він опускається назад до Do."
+  },
+  {
+    syllable: "Me",
+    degree: "♭3-й ступінь (мала терція)",
+    semitones: 3,
+    resolvePath: [3, 2, 0],
+    resolveDesc: "Спускається гамою: Me → Re → Do",
+    color: "lilac",
+    character: "Меланхолійний, тепло-темний, задумливий",
+    desc: "Me — це мала терція, що робить тональність мінорною, рівно на півтон нижче за Mi у мажорі. Цей один звук забарвлює все звучання сумом чи задумою."
+  },
+  {
+    syllable: "Fa",
+    degree: "4-й ступінь (субдомінанта)",
+    semitones: 5,
+    resolvePath: [5, 3, 2, 0],
+    resolveDesc: "Розв’язання вниз до тоніки: Fa → Me → Re → Do",
+    color: "peach",
+    character: "Важкий, жалібний, тягне вниз",
+    desc: "У мінорі Fa лежить на цілий тон вище за Me. Він несе мінорну субдомінанту (iv) і спускається через Me та Re назад до Do."
+  },
+  {
+    syllable: "Sol",
+    degree: "5-й ступінь (домінанта)",
+    semitones: 7,
+    resolvePath: [7, 8, 10, 12],
+    resolveDesc: "Підіймається до верхньої тоніки: Sol → Le → Te → Do",
+    color: "sage",
+    character: "Стабільний, відкритий, друга опора",
+    desc: "Квінта однакова в мажорі й мінорі. Від Sol лінія підіймається верхньою половиною мінорної гами до високого Do."
+  },
+  {
+    syllable: "Le",
+    degree: "♭6-й ступінь (мала секста)",
+    semitones: 8,
+    resolvePath: [8, 10, 12],
+    resolveDesc: "Підіймається до верхньої тоніки: Le → Te → Do",
+    color: "lilac",
+    character: "Тужливий, болісний, драматичний",
+    desc: "Le лежить лише на півтон вище за Sol, тож сильно тягне назад униз (Le → Sol) — типово для жалібних мінорних мелодій. Тут ти чуєш шлях угору через Te до високого Do."
+  },
+  {
+    syllable: "Te",
+    degree: "♭7-й ступінь (мала септима)",
+    semitones: 10,
+    resolvePath: [10, 12],
+    resolveDesc: "Розв’язання вгору до верхньої тоніки: Te → Do",
+    color: "peach",
+    character: "М’який, модальний, без тиску вступного тону",
+    desc: "Te лежить на цілий тон нижче за верхнє Do, тому тягне значно слабше, ніж Ti у мажорі. Для сильного завершення гармонічний мінор знову підвищує цей ступінь до Ti — його чути в мажорному акорді V каденції."
+  }
+];
+
 const KNOWLEDGE_ARTICLES_UK = [
   {
     id: "art-why-ear-training",
@@ -4328,6 +4403,7 @@ if (typeof registerKnowledgeBundle === "function") {
       intervalEncyclopedia: INTERVAL_ENCYCLOPEDIA_UK,
       cadenceEncyclopedia: CADENCE_ENCYCLOPEDIA_UK,
       solfegeSteps: SOLFEGE_STEPS_UK,
+      solfegeStepsMinor: SOLFEGE_STEPS_MINOR_UK,
       knowledgeArticles: KNOWLEDGE_ARTICLES_UK,
       physicsWaveExplanations: PHYSICS_WAVE_EXPLANATIONS_UK,
       physicsOvertones: PHYSICS_OVERTONES_UK,

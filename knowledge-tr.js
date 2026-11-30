@@ -572,6 +572,81 @@ const SOLFEGE_STEPS_TR = [
   }
 ];
 
+// Moll-Stufen: Do-basiertes Moll wie in den Solfège-Übungen (Me = ♭3, Le = ♭6, Te = ♭7),
+// Auflösungswege wie SOLFEGE_MINOR_SCALE_STEPS (js/notation.js)
+const SOLFEGE_STEPS_MINOR_TR = [
+  {
+    syllable: "Do",
+    degree: "1. derece (Tonik)",
+    semitones: 0,
+    resolvePath: [0],
+    resolveDesc: "Zaten minör toniğin üzerinde duruyor (Do, sağlamlığı doğrulamak için tekrar çalınır)",
+    color: "sage",
+    character: "Ciddi bir yuva, karanlık dinlenme noktası",
+    desc: "Minörde de Do her şeyin geri döndüğü tonik olarak kalır. Do – Me – Sol minör akoru bu yuvayı majöre göre daha koyu ve ciddi renklendirir."
+  },
+  {
+    syllable: "Re",
+    degree: "2. derece (Süpertonik)",
+    semitones: 2,
+    resolvePath: [2, 0],
+    resolveDesc: "Toniğe aşağı doğru çözülür: Re → Do",
+    color: "peach",
+    character: "Huzursuz, arayan, bir iç çekiş gibi",
+    desc: "Re, Do’nun bir tam ses üstündedir. Hemen üstünde daha pes Me geldiği için minörde Re daha dar ve huzursuz duyulur – yeniden Do’ya iner."
+  },
+  {
+    syllable: "Me",
+    degree: "♭3. derece (minör üçlü)",
+    semitones: 3,
+    resolvePath: [3, 2, 0],
+    resolveDesc: "Gam boyunca iner: Me → Re → Do",
+    color: "lilac",
+    character: "Melankolik, sıcak ve koyu, düşünceli",
+    desc: "Me, tonu minör yapan küçük üçlüdür – majördeki Mi’den tam yarım ses pes. Bu tek nota bütün sesi hüzünlü ya da düşünceli renklendirir."
+  },
+  {
+    syllable: "Fa",
+    degree: "4. derece (Alt dominant)",
+    semitones: 5,
+    resolvePath: [5, 3, 2, 0],
+    resolveDesc: "Toniğe aşağı doğru çözülür: Fa → Me → Re → Do",
+    color: "peach",
+    character: "Ağır, yakınan, aşağı çekilen",
+    desc: "Minörde Fa, Me’nin bir tam ses üstündedir. Minör alt dominantı (iv) taşır ve Me ile Re üzerinden Do’ya iner."
+  },
+  {
+    syllable: "Sol",
+    degree: "5. derece (Dominant)",
+    semitones: 7,
+    resolvePath: [7, 8, 10, 12],
+    resolveDesc: "Üst toniğe doğru çıkar: Sol → Le → Te → Do",
+    color: "sage",
+    character: "Sağlam, açık, ikinci çapa",
+    desc: "Beşli majörde ve minörde aynıdır. Sol’den itibaren çizgi minör gamın üst yarısından tiz Do’ya çıkar."
+  },
+  {
+    syllable: "Le",
+    degree: "♭6. derece (minör altılı)",
+    semitones: 8,
+    resolvePath: [8, 10, 12],
+    resolveDesc: "Üst toniğe doğru çıkar: Le → Te → Do",
+    color: "lilac",
+    character: "Özlem dolu, acılı, dramatik",
+    desc: "Le, Sol’ün yalnızca yarım ses üstündedir, bu yüzden güçlü biçimde aşağı çeker (Le → Sol) – yakınan minör melodilerin tipik özelliği. Burada Te üzerinden tiz Do’ya giden yolu duyarsın."
+  },
+  {
+    syllable: "Te",
+    degree: "♭7. derece (minör yedili)",
+    semitones: 10,
+    resolvePath: [10, 12],
+    resolveDesc: "Üst toniğe yukarı doğru çözülür: Te → Do",
+    color: "peach",
+    character: "Yumuşak, modal, yeden baskısı yok",
+    desc: "Te, tiz Do’nun bir tam ses altındadır ve bu yüzden majördeki Ti’den çok daha az iter. Güçlü bir bitiş için armonik minör bu dereceyi yeniden Ti’ye yükseltir – onu kadanstaki majör V akorunda duyarsın."
+  }
+];
+
 const KNOWLEDGE_ARTICLES_TR = [
   {
     id: "art-why-ear-training",
@@ -4337,6 +4412,7 @@ if (typeof registerKnowledgeBundle === "function") {
       intervalEncyclopedia: INTERVAL_ENCYCLOPEDIA_TR,
       cadenceEncyclopedia: CADENCE_ENCYCLOPEDIA_TR,
       solfegeSteps: SOLFEGE_STEPS_TR,
+      solfegeStepsMinor: SOLFEGE_STEPS_MINOR_TR,
       knowledgeArticles: KNOWLEDGE_ARTICLES_TR,
       physicsWaveExplanations: PHYSICS_WAVE_EXPLANATIONS_TR,
       physicsOvertones: PHYSICS_OVERTONES_TR,
