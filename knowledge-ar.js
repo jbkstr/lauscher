@@ -3359,7 +3359,8 @@ function renderModesReferenceHTML_AR(familyFilter = "all") {
       </div>
       <h4>${m.name} (مثال على ${m.rootLabel})</h4>
       <p class="k-char">${m.stammton}</p>
-      <p><strong>النغمة المميِّزة:</strong> ${m.charNote}<br><strong>البنية:</strong> <code>${m.steps}</code></p>
+      <p><strong>النغمة المميِّزة:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>البنية:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
       <p>${m.desc}</p>
       <p>${m.usage}</p>
       <div class="k-btn-row">

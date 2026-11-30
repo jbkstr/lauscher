@@ -3319,7 +3319,8 @@ function renderModesReferenceHTML_UR(familyFilter = "all") {
           </div>
           <h4>${m.name} (${m.rootLabel} پر مثال)</h4>
           <p class="k-char">${m.stammton}</p>
-          <p><strong>امتیازی سُر:</strong> ${m.charNote}<br><strong>قدموں کا فارمولا:</strong> <code>${m.steps}</code></p>
+          <p><strong>امتیازی سُر:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>قدموں کا فارمولا:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
           <p>${m.desc}</p>
           <p>${m.usage}</p>
           <div class="k-btn-row">

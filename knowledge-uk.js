@@ -3316,7 +3316,8 @@ function renderModesReferenceHTML_UK(familyFilter = "all") {
           </div>
           <h4>${m.name} (приклад від ${m.rootLabel})</h4>
           <p class="k-char">${m.stammton}</p>
-          <p><strong>Барвиста нота:</strong> ${m.charNote}<br><strong>Будова тонів (Т/П):</strong> <code>${m.steps}</code></p>
+          <p><strong>Барвиста нота:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Будова тонів (Т/П):</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
           <p>${m.desc}</p>
           <p>${m.usage}</p>
           <div class="k-btn-row">

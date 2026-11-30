@@ -3328,7 +3328,8 @@ function renderModesReferenceHTML_PL(familyFilter = "all") {
           </div>
           <h4>${m.name} (przykład od ${m.rootLabel})</h4>
           <p class="k-char">${m.stammton}</p>
-          <p><strong>Dźwięk charakterystyczny:</strong> ${m.charNote}<br><strong>Budowa kroków (C/P):</strong> <code>${m.steps}</code></p>
+          <p><strong>Dźwięk charakterystyczny:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Budowa kroków (C/P):</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
           <p>${m.desc}</p>
           <p>${m.usage}</p>
           <div class="k-btn-row">

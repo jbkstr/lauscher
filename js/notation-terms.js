@@ -1098,7 +1098,7 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
       <article class="knowledge-card nts-group-article">
         <div class="k-card-top-row">
           <span class="k-card-tag ${grp.tagClass}">${esc(getNotationRefUIText(grp.uiKey))}</span>
-          <span class="k-ratio-chip">${items.length}</span>
+          <span class="k-ratio-chip">${esc(getNotationRefUIText("groupCount").replace("{n}", String(items.length)))}</span>
         </div>
         <div class="nts-grid">
           ${items.map(renderTermCard).join("")}

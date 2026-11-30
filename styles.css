@@ -2579,6 +2579,27 @@ html[lang="ar"] .btn-primary-action.home-continue-fab { width: 174px; }
   line-height: 1.45;
 }
 
+/* Modi & Tonleitern: Schrittfolge steht immer komplett in einer Zeile unter ihrer Überschrift */
+.knowledge-card .k-step-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.08rem;
+}
+
+.k-step-formula {
+  display: block;
+  max-width: 100%;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: min(0.84rem, 3.8vw);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--raccoon-dark);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
 .k-meta-box {
   background-color: var(--bg-base);
   border-radius: var(--radius-sm);
@@ -20104,6 +20125,50 @@ html.is-pinch-zoomed .view-container {
     box-sizing: border-box;
   }
 
+  /* Doppelsystem: Die mittlere Bühne entfällt im flachen Querformat ganz (sie bliebe neben dem hohen
+     Klaviersystem ohnehin nur ein Streifen). Das obere Modul mit dem Notensystem nutzt die ganze linke Spalte;
+     fitExerciseLayout() überspringt die Mindesthöhe der ausgeblendeten Bühne. */
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > .stage-wrapper {
+    display: none;
+  }
+
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard {
+    grid-row: 3 / 5;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    min-height: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+  }
+
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard .notation-staff-svg.is-grand-staff {
+    max-height: 100%;
+  }
+
+  /* „… treffen“ (Nachsingen): Die Bühne mit der Singspur bekommt die volle Höhe der linken Spalte,
+     das obere Modul rückt rechts über das Mikrofon-Feld (dort war ohnehin Leerraum). So bleibt die
+     Singspur auch auf flachen Phones (Safari mit Leisten) groß genug zum Mitverfolgen. */
+  #viewExercise:has(> .stage-wrapper .central-stage.is-sing-match) > #exerciseModuleCard {
+    grid-column: 2;
+    grid-row: 3;
+    margin-bottom: 0.36rem;
+  }
+
+  #viewExercise:has(> .stage-wrapper .central-stage.is-sing-match) > .stage-wrapper {
+    grid-row: 3 / 5;
+  }
+
+  #viewExercise:has(> .stage-wrapper .central-stage.is-sing-match) > .bottom-dock {
+    grid-row: 4;
+  }
+
+  /* Sehr flach: Ausgangston & Ziel stehen schon groß auf der Bühne (Hauptzeile + Singspur) */
+  #viewExercise.fit-3:has(> .stage-wrapper .central-stage.is-sing-match) > #exerciseModuleCard .bars-grid {
+    display: none;
+  }
+
   /* Wenn Lauschebär im Querformat rechts im Eingabemodul sitzt, nutzt die linke Bühne die volle Breite */
   :where(#viewExercise) > .stage-wrapper .central-stage.has-detached-mascot .stage-sub {
     padding-inline: 2.15rem;
@@ -20268,37 +20333,126 @@ html.is-pinch-zoomed .view-container {
     margin-top: auto;
   }
 
+  /* Einsing-Helfer im flachen Querformat: links ein kompaktes Steuerpult (Kopfkarte → Klaviatur &
+     Halbton-Knöpfe → Transportleiste), rechts die Bühne über die volle Höhe. Die Klaviatur nimmt nur
+     den Restplatz der linken Spalte, die Bühne verdichtet sich per Container-Query (exstage). */
   #viewWarmup {
     display: grid;
     grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
-    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr) auto;
-    column-gap: 0.72rem;
-    row-gap: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto;
     gap: 0 0.72rem;
     align-items: stretch;
+    padding-bottom: 0;
   }
 
   #viewWarmup > .warmup-header-card {
     grid-column: 1;
-    grid-row: 2;
-    align-self: end;
-    margin-bottom: 0.42rem;
+    grid-row: 1;
+    align-self: start;
+    margin-bottom: 0.34rem;
+    padding: 0.42rem 0.56rem;
+    gap: 0.3rem;
     z-index: 6;
+  }
+
+  #viewWarmup > .warmup-header-card .module-header-left {
+    gap: 0.26rem 0.4rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-title {
+    font-size: 0.76rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-controls {
+    gap: 0.26rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-chip-btn,
+  #viewWarmup > .warmup-header-card .module-badge {
+    font-size: 0.62rem;
+    padding: 0.12rem 0.42rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-popover {
+    padding: 0.3rem 0.46rem;
+    gap: 0.26rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-popover .popover-label {
+    font-size: 0.64rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-popover .popover-pills-row {
+    gap: 0.24rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-popover .popover-pill-btn {
+    font-size: 0.66rem;
+    padding: 0.18rem 0.5rem;
+  }
+
+  #viewWarmup > .warmup-header-card .warmup-phase-pills {
+    gap: 0.22rem;
+  }
+
+  #viewWarmup > .warmup-header-card .warmup-phase-pill {
+    font-size: 0.6rem;
+    padding: 0.14rem 0.18rem;
+    border-radius: 8px;
+  }
+
+  #viewWarmup > .warmup-header-card .warmup-progress-track {
+    height: 5px;
+  }
+
+  #viewWarmup > .warmup-header-card .warmup-step-counter {
+    font-size: 0.62rem;
   }
 
   #viewWarmup > .warmup-bottom-dock {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 2;
     min-height: 0;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
-    gap: 0.36rem;
+    justify-content: safe center;
+    gap: 0.3rem;
+  }
+
+  #viewWarmup > .warmup-bottom-dock .warmup-keyboard-wrap:not(.hidden) {
+    flex: 1 1 0;
+    min-height: 28px;
+    max-height: 104px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #viewWarmup > .warmup-bottom-dock .warmup-kb {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  #viewWarmup > .warmup-bottom-dock .warmup-manual-row {
+    flex-shrink: 0;
+    gap: 0.3rem;
+  }
+
+  /* Solange ein Auswahl-Popover (Stimmlage, Klang, Tempo) offen ist, braucht die Kopfkarte den Platz */
+  #viewWarmup:has(> .warmup-header-card > .module-inline-popover:not(.hidden)) > .warmup-bottom-dock .warmup-manual-row {
+    display: none;
+  }
+
+  #viewWarmup > .warmup-bottom-dock .warmup-shift-btn,
+  #viewWarmup > .warmup-bottom-dock .warmup-replay-btn {
+    padding: 0.2rem 0.56rem;
+    font-size: 0.68rem;
   }
 
   #viewWarmup > .warmup-stage-wrapper {
     grid-column: 2;
-    grid-row: 1 / 5;
+    grid-row: 1 / -1;
     min-height: 0;
     height: 100%;
     padding: 0;
@@ -20308,17 +20462,81 @@ html.is-pinch-zoomed .view-container {
     width: 100%;
     max-width: 100%;
     height: 100%;
+    box-sizing: border-box;
     justify-content: center;
+    padding: 0.56rem 0.8rem;
+    gap: 0.26rem;
   }
 
   #viewWarmup > .dock-bar {
-    grid-column: 1 / -1;
-    grid-row: 5;
+    grid-column: 1;
+    grid-row: 3;
     width: 100%;
-    max-width: 520px;
-    justify-self: center;
-    margin-top: 0.36rem;
+    max-width: none;
+    justify-self: stretch;
+    margin-top: 0.34rem;
     z-index: 2;
+  }
+
+  /* Bühne verdichten, wenn die Höhe knapp wird: Atemkreis per zoom (die Größen-Animation bleibt
+     unverändert), Antipp-Hinweis der Atem-Legende und Maskottchen zuerst, dann Text kürzen. */
+  @container exstage (max-height: 300px) {
+    #viewWarmup .warmup-stage-card {
+      gap: 0.18rem;
+    }
+    #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.8;
+    }
+    #viewWarmup .warmup-breath-legend-hint {
+      display: none;
+    }
+    #viewWarmup .warmup-breath-legend-chip {
+      font-size: 0.64rem;
+      padding: 0.12rem 0.38rem;
+    }
+    #viewWarmup .warmup-siren-svg {
+      max-height: 54px;
+    }
+    #viewWarmup .warmup-mascot,
+    #viewWarmup .warmup-mascot svg {
+      width: 30px;
+      height: 29px;
+    }
+    #viewWarmup .warmup-step-title {
+      font-size: 0.86rem;
+    }
+    #viewWarmup .warmup-syllable-main {
+      font-size: 1.18rem;
+    }
+    #viewWarmup .warmup-pattern-degrees,
+    #viewWarmup .warmup-key-pill {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.46rem;
+    }
+    #viewWarmup .warmup-stage-hint {
+      font-size: 0.68rem;
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  @container exstage (max-height: 236px) {
+    #viewWarmup .warmup-mascot,
+    #viewWarmup .warmup-stage-card .stage-sub {
+      display: none;
+    }
+    #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.66;
+    }
+    #viewWarmup .warmup-siren-svg {
+      max-height: 44px;
+    }
+    #viewWarmup .warmup-stage-hint {
+      -webkit-line-clamp: 2;
+    }
   }
 }
 

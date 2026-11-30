@@ -8,6 +8,14 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The streak indicator ("✦ n in a row") now sits compactly in the top bar during exercises instead of on the stage; milestone notices hide again after a few seconds.
 - Solfège learning help: with learning helps on, the piano shows scale degree numbers above the syllables, highlights "Do" as the anchor and marks a wrong key with an arrow pointing towards the right tone.
 - Single sounds (chords and harmonic intervals) no longer show a "Bar 1" heading above the notation.
+- Vocal warm-up in phone landscape: new layout with a compact control panel on the left (header, keyboard, semitone buttons, transport bar) and the stage at full height on the right. Breath circle, siren curve and hints no longer get cut off, even with Safari's toolbars showing.
+- Sing-back exercises ("Hit the interval", "Hit the degree") in phone landscape: the stage with the singing trace now uses the full height on the left, the exercise header moves above the microphone pad on the right.
+- Grand staff exercises in phone landscape: the barely visible stage strip is gone, the grand staff uses the whole left column instead.
+- Modes & scales reference: the step formula of each mode now always sits on one line below its heading.
+- Expression marks & symbols reference: the number next to each group heading is now labelled ("Terms: 15").
+
+**Fixed**
+- The grand staff exercise header showed "Level 5 (undefined)" and the wrong level names; it now shows the grand staff level names.
 
 ## 0.18.0-beta (Build 14) – 2026-11-28
 

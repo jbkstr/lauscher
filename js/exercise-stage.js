@@ -175,12 +175,14 @@ function fitExerciseLayout(reset = true) {
     const stageCard = stageWrap?.querySelector(".central-stage");
     const dock = view.querySelector(".bottom-dock");
     const isLandscape = isExerciseLandscapeSplit(view);
+    // Querformat-Doppelsystem blendet die Bühne per CSS aus – dann gilt keine Mindesthöhe für sie
+    const isStageHidden = () => Boolean(stageWrap && getComputedStyle(stageWrap).display === "none");
     const fits = () => {
       const minStageH = view.classList.contains("fit-4")
         ? EXERCISE_MIN_STAGE_PX_FIT4
         : (isLandscape && view.clientHeight <= 480 ? EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT : EXERCISE_MIN_STAGE_PX);
       return view.scrollHeight <= view.clientHeight + 1 &&
-        (!stageWrap || stageWrap.clientHeight >= minStageH) &&
+        (!stageWrap || isStageHidden() || stageWrap.clientHeight >= minStageH) &&
         (!stageCard || stageCard.scrollHeight <= stageCard.clientHeight + 2) &&
         (!isLandscape || !dock || dock.scrollHeight <= dock.clientHeight + 2) &&
         (!isLandscape || !card || card.scrollHeight <= card.clientHeight + 2);

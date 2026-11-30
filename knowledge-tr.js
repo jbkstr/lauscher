@@ -3307,7 +3307,8 @@ function renderModesReferenceHTML_TR(familyFilter = "all") {
       </div>
       <h4>${m.name} (${m.rootLabel} örneği)</h4>
       <p class="k-char">${m.stammton}</p>
-      <p><strong>Karakteristik nota:</strong> ${m.charNote}<br><strong>Yapı:</strong> <code>${m.steps}</code></p>
+      <p><strong>Karakteristik nota:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Yapı:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
       <p>${m.desc}</p>
       <p>${m.usage}</p>
       <div class="k-btn-row">
