@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.21.3-beta (Build 20) – 2026-12-01
 
 **Improved**
 - The Metal theme mascot has 5 new poses (50 in total): two new celebrations (throwing the horns while dancing and jumping for joy) and three new puzzled looks over a sheet of music, so correct answers and questions show more variety.
