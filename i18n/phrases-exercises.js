@@ -7993,5 +7993,159 @@ registerColocatedPhrases({
   "Leicht": {
     fr: "Léger", es: "Suave", it: "Leggero", pl: "Lekko",
     uk: "Легко", ur: "ہلکا", tr: "Hafif", ar: "خفيف"
+  },
+  "{pos} · Tippe „Solo“ oder „Vollmix“ zum Nachhören.": {
+    fr: "{pos} · Touche « Solo » ou « Mix complet » pour comparer.",
+    es: "{pos} · Toca «Solo» o «Mezcla completa» para comparar.",
+    it: "{pos} · Tocca «Solo» o «Mix completo» per confrontare.",
+    pl: "{pos} · Dotknij „Solo” lub „Pełny miks”, aby porównać.",
+    uk: "{pos} · Торкнися «Соло» або «Повний мікс» для порівняння.",
+    ur: "{pos} · موازنے کے لیے «سولو» یا «مکمل مکس» دبائیں۔",
+    tr: "{pos} · Karşılaştırmak için “Solo” veya “Tam Miks”e dokun.",
+    ar: "{pos} · انقر «منفرد» أو «الميكس الكامل» للمقارنة."
+  },
+  "NOCH NICHT GANZ": {
+    fr: "PAS TOUT À FAIT", es: "CASI", it: "NON ANCORA", pl: "JESZCZE NIE",
+    uk: "ЩЕ НЕ ЗОВСІМ", ur: "ابھی بالکل نہیں", tr: "HENÜZ DEĞİL", ar: "ليس تمامًا بعد"
+  },
+  "Hör nochmal genau hin und probiere es erneut.": {
+    fr: "Réécoute attentivement et réessaie.",
+    es: "Escucha con atención y vuelve a intentarlo.",
+    it: "Ascolta di nuovo con attenzione e riprova.",
+    pl: "Posłuchaj jeszcze raz uważnie i spróbuj ponownie.",
+    uk: "Послухай ще раз уважно і спробуй знову.",
+    ur: "دوبارہ غور سے سنیں اور کوشش کریں۔",
+    tr: "Tekrar dikkatlice dinle ve yeniden dene.",
+    ar: "استمع مجددًا بانتباه وحاول مرة أخرى."
+  },
+  "3 INSTRUMENTE • DEIN TIPP": {
+    fr: "3 INSTRUMENTS • TON CHOIX", es: "3 INSTRUMENTOS • TU ELECCIÓN", it: "3 STRUMENTI • LA TUA SCELTA",
+    pl: "3 INSTRUMENTY • TWÓJ TYP", uk: "3 ІНСТРУМЕНТИ • ТВІЙ ВИБІР", ur: "3 ساز • آپ کا انتخاب",
+    tr: "3 ENSTRÜMAN • TAHMİNİN", ar: "3 آلات • اختيارك"
+  },
+  "GESUCHTES INSTRUMENT • DEIN TIPP": {
+    fr: "INSTRUMENT RECHERCHÉ • TON CHOIX", es: "INSTRUMENTO BUSCADO • TU ELECCIÓN", it: "STRUMENTO CERCATO • LA TUA SCELTA",
+    pl: "SZUKANY INSTRUMENT • TWÓJ TYP", uk: "ШУКАНИЙ ІНСТРУМЕНТ • ТВІЙ ВИБІР", ur: "مطلوبہ ساز • آپ کا انتخاب",
+    tr: "ARANAN ENSTRÜMAN • TAHMİNİN", ar: "الآلة المطلوبة • اختيارك"
+  },
+  "Wähle unten die gehörte Position – oder hör nochmal rein.": {
+    fr: "Choisis la position entendue ci-dessous — ou réécoute.",
+    es: "Elige abajo la posición que oíste — o vuelve a escuchar.",
+    it: "Scegli qui sotto la posizione sentita — o riascolta.",
+    pl: "Wybierz poniżej słyszaną pozycję — lub posłuchaj ponownie.",
+    uk: "Обери почуту позицію нижче — або послухай ще раз.",
+    ur: "نیچے سُنا ہوا مقام چنیں — یا دوبارہ سنیں۔",
+    tr: "Aşağıdan duyduğun konumu seç — ya da tekrar dinle.",
+    ar: "اختر بالأسفل الموقع الذي سمعته — أو أعد الاستماع."
+  },
+  "GESUCHT: 3 INSTRUMENTE": {
+    fr: "CIBLE : 3 INSTRUMENTS", es: "OBJETIVO: 3 INSTRUMENTOS", it: "OBIETTIVO: 3 STRUMENTI",
+    pl: "SZUKANE: 3 INSTRUMENTY", uk: "МЕТА: 3 ІНСТРУМЕНТИ", ur: "ہدف: 3 ساز",
+    tr: "HEDEF: 3 ENSTRÜMAN", ar: "المطلوب: 3 آلات"
+  },
+  "GESUCHTES INSTRUMENT": {
+    fr: "INSTRUMENT RECHERCHÉ", es: "INSTRUMENTO BUSCADO", it: "STRUMENTO CERCATO",
+    pl: "SZUKANY INSTRUMENT", uk: "ШУКАНИЙ ІНСТРУМЕНТ", ur: "مطلوبہ ساز",
+    tr: "ARANAN ENSTRÜMAN", ar: "الآلة المطلوبة"
+  },
+  "Drücke unten auf Abspielen und orte es im Stereobild.": {
+    fr: "Appuie sur Lecture ci-dessous et situe-le dans l’image stéréo.",
+    es: "Pulsa Reproducir abajo y ubícalo en el campo estéreo.",
+    it: "Premi Riproduci qui sotto e localizzalo nel campo stereo.",
+    pl: "Naciśnij Odtwórz poniżej i wskaż jego miejsce w panoramie.",
+    uk: "Натисни «Відтворити» внизу й знайди його в стереополі.",
+    ur: "نیچے چلائیں دبائیں اور اسٹیریو میدان میں اس کی جگہ پہچانیں۔",
+    tr: "Aşağıdan Çal’a bas ve stereo alandaki yerini bul.",
+    ar: "اضغط على تشغيل بالأسفل وحدّد موقعه في المجال الستيريو."
+  },
+  "So funktioniert: Stereobild & Panorama": {
+    fr: "Mode d’emploi : Image stéréo & Panorama",
+    es: "Cómo funciona: Imagen estéreo & Panorama",
+    it: "Come funziona: Immagine stereo & Panorama",
+    pl: "Jak to działa: Scena stereo i panorama",
+    uk: "Як це працює: Стереополе й панорама",
+    ur: "یہ کیسے کام کرتا ہے: ساؤنڈ اسٹیج اور پینوراما",
+    tr: "Nasıl çalışır: Stereo Alan & Panorama",
+    ar: "كيف يعمل: المشهد الستيريو والبانوراما"
+  },
+  "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix und ordne alle 3 gesuchten Instrumente ihrer Position zwischen Links und Rechts zu.": {
+    fr: "Mets de préférence un casque. Écoute le mix multipiste et place les 3 instruments recherchés entre la gauche et la droite.",
+    es: "Usa preferiblemente auriculares. Escucha la mezcla multipista y ubica los 3 instrumentos buscados entre izquierda y derecha.",
+    it: "Indossa preferibilmente le cuffie. Ascolta il mix multitraccia e posiziona i 3 strumenti cercati tra sinistra e destra.",
+    pl: "Najlepiej załóż słuchawki. Posłuchaj wielościeżkowego miksu i przypisz wszystkie 3 szukane instrumenty między lewą a prawą stroną.",
+    uk: "Найкраще вдягнути навушники. Послухай багатодоріжковий мікс і розмісти всі 3 шукані інструменти між лівим і правим каналами.",
+    ur: "بہتر ہے ہیڈ فون لگائیں۔ ملٹی ٹریک مکس سنیں اور تینوں مطلوبہ سازوں کو بائیں سے دائیں ان کے مقام پر رکھیں۔",
+    tr: "En iyisi kulaklık tak. Çok kanallı miksi dinle ve aranan 3 enstrümanı sol ile sağ arasındaki konumlarına yerleştir.",
+    ar: "يفضّل ارتداء السماعات. استمع إلى الميكس متعدد المسارات وضع الآلات الثلاث المطلوبة في مواقعها بين اليسار واليمين."
+  },
+  "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix und schiebe den Regler unten auf die gehörte Stereo-Position des gesuchten Instruments.": {
+    fr: "Mets de préférence un casque. Écoute le mix multipiste et glisse le curseur ci-dessous sur la position stéréo entendue.",
+    es: "Usa preferiblemente auriculares. Escucha la mezcla multipista y mueve el deslizador hasta la posición estéreo del instrumento buscado.",
+    it: "Indossa preferibilmente le cuffie. Ascolta il mix multitraccia e sposta il cursore qui sotto sulla posizione stereo dello strumento cercato.",
+    pl: "Najlepiej załóż słuchawki. Posłuchaj wielościeżkowego miksu i przesuń suwak poniżej na słyszaną pozycję stereo szukanego instrumentu.",
+    uk: "Найкраще вдягнути навушники. Послухай багатодоріжковий мікс і пересунь повзунок внизу на стереопозицію шуканого інструмента.",
+    ur: "بہتر ہے ہیڈ فون لگائیں۔ ملٹی ٹریک مکس سنیں اور نیچے سلائیڈر کو مطلوبہ ساز کے اسٹیریو مقام پر لے جائیں۔",
+    tr: "En iyisi kulaklık tak. Çok kanallı miksi dinle ve aşağıdaki sürgüyü aranan enstrümanın stereo konumuna getir.",
+    ar: "يفضّل ارتداء السماعات. استمع إلى الميكس متعدد المسارات وحرّك المنزلق بالأسفل إلى الموقع الستيريو للآلة المطلوبة."
+  },
+  "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix, achte auf das gesuchte Instrument und tippe unten seine Position zwischen Links und Rechts.": {
+    fr: "Mets de préférence un casque. Écoute le mix multipiste, repère l’instrument recherché et touche sa position entre gauche et droite ci-dessous.",
+    es: "Usa preferiblemente auriculares. Escucha la mezcla multipista, presta atención al instrumento buscado y toca su posición de izquierda a derecha.",
+    it: "Indossa preferibilmente le cuffie. Ascolta il mix multitraccia, segui lo strumento cercato e tocca la sua posizione tra sinistra e destra.",
+    pl: "Najlepiej załóż słuchawki. Posłuchaj wielościeżkowego miksu, skup się na szukanym instrumencie i wskaż poniżej jego pozycję od lewej do prawej.",
+    uk: "Найкраще вдягнути навушники. Послухай багатодоріжковий мікс, зосередься на шуканому інструменті й натисни його позицію зліва направо.",
+    ur: "بہتر ہے ہیڈ فون لگائیں۔ ملٹی ٹریک مکس سنیں، مطلوبہ ساز پر توجہ دیں اور نیچے بائیں سے دائیں اس کا مقام ٹیپ کریں۔",
+    tr: "En iyisi kulaklık tak. Çok kanallı miksi dinle, aranan enstrümana odaklan ve aşağıda sol ile sağ arasındaki konumuna dokun.",
+    ar: "يفضّل ارتداء السماعات. استمع إلى الميكس متعدد المسارات وركّز على الآلة المطلوبة ثم انقر موقعها بين اليسار واليمين بالأسفل."
+  },
+  "Hör in den gesamten Mix hinein und achte auf die Positionen der 3 gesuchten Instrumente im Stereobild.": {
+    fr: "Écoute l’ensemble du mix et repère où se placent les 3 instruments recherchés dans l’image stéréo.",
+    es: "Escucha toda la mezcla y fíjate dónde se sitúan los 3 instrumentos buscados en el campo estéreo.",
+    it: "Ascolta l’intero mix e osserva dove si collocano i 3 strumenti cercati nel campo stereo.",
+    pl: "Wsłuchaj się w cały miks i zwróć uwagę na pozycje 3 szukanych instrumentów w panoramie.",
+    uk: "Вслухайся в увесь мікс і зверни увагу на позиції 3 шуканих інструментів у стереополі.",
+    ur: "پورے مکس کو غور سے سنیں اور اسٹیریو میدان میں تینوں مطلوبہ سازوں کے مقامات محسوس کریں۔",
+    tr: "Tüm miksi dinle ve aranan 3 enstrümanın stereo alandaki konumlarına dikkat et.",
+    ar: "استمع إلى الميكس كاملًا ولاحظ مواقع الآلات الثلاث المطلوبة في المجال الستيريو."
+  },
+  "Hör genau auf „{inst}“ im Mix – kommt es eher von links, aus der Mitte oder von rechts?": {
+    fr: "Écoute bien « {inst} » dans le mix — vient-il plutôt de la gauche, du centre ou de la droite ?",
+    es: "Escucha bien «{inst}» en la mezcla: ¿viene más de la izquierda, del centro o de la derecha?",
+    it: "Ascolta bene «{inst}» nel mix: proviene più da sinistra, dal centro o da destra?",
+    pl: "Wsłuchaj się w „{inst}” w miksie — brzmi bardziej z lewej, ze środka czy z prawej?",
+    uk: "Прислухайся до «{inst}» у міксі — звучить зліва, по центру чи справа?",
+    ur: "مکس میں «{inst}» کو غور سے سنیں — کیا یہ بائیں، درمیان یا دائیں سے آ رہا ہے؟",
+    tr: "Mikste “{inst}” sesini dikkatle dinle — soldan, merkezden yoksa sağdan mı geliyor?",
+    ar: "استمع جيدًا إلى «{inst}» في الميكس — هل يأتي من اليسار أم الوسط أم اليمين؟"
+  },
+  "So verteilen sich die 3 Instrumente: {lbl}. Wähle oben jedes Instrument und tippe seine Zone.": {
+    fr: "Voici où se placent les 3 instruments : {lbl}. Sélectionne chaque instrument en haut puis touche sa zone.",
+    es: "Así se reparten los 3 instrumentos: {lbl}. Selecciona cada instrumento arriba y toca su zona.",
+    it: "Ecco dove si collocano i 3 strumenti: {lbl}. Seleziona ogni strumento in alto e tocca la sua zona.",
+    pl: "Tak rozmieszczone są 3 instrumenty: {lbl}. Wybierz każdy instrument u góry i wskaż jego strefę.",
+    uk: "Ось як розподілені 3 інструменти: {lbl}. Обери кожен інструмент угорі й натисни його зону.",
+    ur: "تینوں ساز یہاں واقع ہیں: {lbl}۔ اوپر ہر ساز منتخب کریں اور اس کا زون ٹیپ کریں۔",
+    tr: "3 enstrüman şöyle yerleşiyor: {lbl}. Yukarıdan her enstrümanı seçip bölgesine dokun.",
+    ar: "هكذا تتوزع الآلات الثلاث: {lbl}. اختر كل آلة بالأعلى ثم انقر منطقتها."
+  },
+  "„{inst}“ sitzt bei {lbl} – schiebe den Regler auf diese Position und bestätige. Gleich hörst du es noch einmal solo.": {
+    fr: "« {inst} » est placé à {lbl} — déplace le curseur à cet endroit et valide. Tu vas l’entendre une fois en solo.",
+    es: "«{inst}» está en {lbl}: mueve el deslizador hasta allí y confirma. Enseguida lo oirás una vez en solo.",
+    it: "«{inst}» si trova a {lbl}: sposta lì il cursore e conferma. Tra poco lo ascolterai una volta in solo.",
+    pl: "„{inst}” znajduje się na {lbl} — przesuń tam suwak i zatwierdź. Za chwilę usłyszysz go jeszcze raz solo.",
+    uk: "«{inst}» розташовано на {lbl} — пересунь туди повзунок і підтвердь. Зараз почуєш його ще раз соло.",
+    ur: "«{inst}» کا مقام {lbl} ہے — سلائیڈر وہاں لے جا کر تصدیق کریں۔ اب آپ اسے ایک بار سولو سنیں گے۔",
+    tr: "“{inst}” {lbl} konumunda — sürgüyü oraya getir ve onayla. Birazdan onu bir kez solo duyacaksın.",
+    ar: "تقع «{inst}» عند {lbl} — حرّك المنزلق إلى هناك وأكّد. ستسمعها الآن منفردة مرة واحدة."
+  },
+  "„{inst}“ sitzt {lbl} – tippe unten auf die hervorgehobene Kachel. Gleich hörst du es noch einmal solo.": {
+    fr: "« {inst} » est placé à {lbl} — touche la tuile mise en évidence ci-dessous. Tu vas l’entendre une fois en solo.",
+    es: "«{inst}» está en {lbl}: toca la ficha resaltada abajo. Enseguida lo oirás una vez en solo.",
+    it: "«{inst}» si trova a {lbl}: tocca il riquadro evidenziato qui sotto. Tra poco lo ascolterai una volta in solo.",
+    pl: "„{inst}” znajduje się na {lbl} — dotknij podświetlonego kafelka poniżej. Za chwilę usłyszysz go jeszcze raz solo.",
+    uk: "«{inst}» розташовано {lbl} — натисни підсвічену плитку внизу. Зараз почуєш його ще раз соло.",
+    ur: "«{inst}» {lbl} پر ہے — نیچے نمایاں ٹائل ٹیپ کریں۔ اب آپ اسے ایک بار سولو سنیں گے۔",
+    tr: "“{inst}” {lbl} konumunda — aşağıda vurgulanan karoya dokun. Birazdan onu bir kez solo duyacaksın.",
+    ar: "تقع «{inst}» في {lbl} — انقر البطاقة المميزة بالأسفل. ستسمعها الآن منفردة مرة واحدة."
   }
 });

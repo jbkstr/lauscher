@@ -2178,18 +2178,19 @@ const CATEGORY_HELP_GUIDES_PL = {
   production: {
     tagClass: "tag-lilac",
     tag: "Instrukcja • Produkcja i miks",
-    title: "Jak działają ćwiczenia z częstotliwości i EQ",
-    lead: "Wykalibruj słuch realizatora dźwięku na pasmach studyjnych — od izolowanych fal sinusowych na 5 do 12 pasmach aż po aktywne podbicia parametryczne EQ w szumie różowym.",
+    title: "Jak działa trening produkcji i miksu",
+    lead: "Wykalibruj słuch studyjny w trzech praktycznych modułach: od czystych sinusoid i parametrycznego EQ w szumie różowym po precyzyjną lokalizację w panoramie wielościeżkowych miksów.",
     sections: `
-      <h3>2 moduły produkcyjne</h3>
+      <h3>3 moduły produkcyjne</h3>
       <ul class="article-steps-list">
         <li><strong>1. Rozpoznawanie częstotliwości (Sinus, 3 poziomy):</strong> Słyszysz wyrównany ton sinusowy od subbasu (<code>63 Hz</code>) po pasmo powietrza (<code>12 kHz</code>) w układzie <strong>5 pasm</strong>, <strong>8 pasm oktawowych</strong> lub <strong>12 pasm</strong>. Przycisk <strong>„Ref: 1 kHz”</strong> przypomina ton odniesienia w każdej chwili.</li>
         <li><strong>2. Podbicie EQ w szumie różowym (3 poziomy):</strong> W <strong>swobodnym treningu</strong> szum różowy startuje od razu w trybie ciągłym <strong>z aktywnym podbiciem EQ</strong> (Poziom 1: Szeroki EQ <code>+10 dB / Q 1,6</code>, Poziom 2: Oktawowy <code>+8,5 dB / Q 2,6</code>, Poziom 3: Chirurgiczny <code>+7 dB / Q 4,2</code>). Płynnie przełączaj na czysty szum poprzez górną kartę <strong>Flat</strong> lub przycisk <strong>„Bypass Flat”</strong> (<code>Flat: WŁ.</code>). W trybie <strong>Tylko słuchaj</strong> najpierw gra krótko neutralny szum <em>Flat</em>, potem dłużej <em>podbicie EQ</em> i po pauzie pojawia się odpowiedź.</li>
+        <li><strong>3. Scena stereo i panorama (4 poziomy):</strong> Słuchaj krótkich, wielościeżkowych aranżacji (<em>Soul-Funk, Pop akustyczny, Jazz-Bossa, Chamber Pop</em>) i wskaż położenie szukanego instrumentu od lewej do prawej: <strong>Poziom 1</strong> to <strong>5 stref</strong> (<code>L 100 %</code> do <code>R 100 %</code>), <strong>Poziom 2</strong> daje <strong>7 niuansów</strong>, <strong>Poziom 3</strong> oferuje <strong>płynny suwak</strong> (tolerancja <code>±15 %</code>), a <strong>Poziom 4</strong> pozwala rozmieścić <strong>3 instrumenty naraz</strong> na scenie. <strong>Pętla (Loop)</strong> włącza się automatycznie, <strong>„Test L / P”</strong> sprawdza słuchawki, a po rozwiązaniu <strong>półkolista scena</strong> i <strong>„Pełny miks” / „Solo”</strong> ułatwiają porównanie.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Ochrona słuchu, porównanie i Egzamin</h4>
-        <p>Szum różowy opada o 3 dB na oktawę, równoważąc energię w całym paśmie. Limiter -14 dBFS, krzywa równej głośności w rejonie 2–4 kHz i miękkie wygładzanie chronią słuch. Po błędzie pomogą <strong>Porównanie A/B</strong> oraz <strong>Flat → Docelowe EQ</strong>, a wszystkie 3 poziomy czekają też w <strong>Egzaminie kategorii</strong>.</p>
+        <h4>Słuchawki, ochrona słuchu i Egzamin</h4>
+        <p>Do modułu <strong>Scena stereo i panorama</strong> najlepiej użyć <strong>słuchawek</strong> (lub dobrze ustawionych monitorów stereo). Limiter -14 dBFS, krzywa równej głośności w rejonie 2–4 kHz i miękkie wygładzanie chronią słuch. Po błędzie pomogą <strong>Porównanie A/B</strong>, <strong>Flat → Docelowe EQ</strong> oraz delikatne podbicie skupienia na szukanym instrumencie, a wszystkie 4 poziomy czekają też w <strong>Egzaminie kategorii</strong>.</p>
       </div>
     `
   },

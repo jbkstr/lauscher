@@ -967,7 +967,7 @@ function renderSoundstageAnswerUI(ex) {
    WIEDERGABE, SOLO-VERGLEICH & L/R-TEST
    ===================================================== */
 
-function updateSoundstageStageHeader(ex, phase = "idle") {
+function updateSoundstageStageHeader(ex, phase = "idle", detailText = "") {
   if (!ex || ex.type !== "prod-soundstage") return;
   const subEl = document.getElementById("stageSubtext");
   const mainEl = document.getElementById("stageMainText");
@@ -975,31 +975,79 @@ function updateSoundstageStageHeader(ex, phase = "idle") {
   const instName = getSoundstageInstrumentLabel(ex.targetInstrumentId);
 
   if (phase === "solved") {
-    if (subEl) subEl.textContent = `${getSoundstageStyleLabel(ex.styleId)} • ${tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level })}`;
+    if (subEl) subEl.textContent = `${tr("RICHTIG!", "CORRECT!")} • ${getSoundstageStyleLabel(ex.styleId)}`;
     if (mainEl) {
       mainEl.textContent = ex.level === 4
         ? tr("Bühne komplett!", "Soundstage Mapped!")
-        : `${instName}: ${formatSoundstagePanLabel(ex.targetItem.pct)}`;
+        : `${instName} · ${formatSoundstagePanShort(ex.targetItem.pct)}`;
     }
     if (descEl) {
-      descEl.textContent = tr("Tippe „Solo“ oder „Vollmix“, um die Position im Mix zu vergleichen.", "Tap “Solo” or “Full Mix” to compare the position inside the mix.");
+      descEl.textContent = detailText || (
+        ex.level === 4
+          ? tr("Tippe „Solo“ oder „Vollmix“, um die Position im Mix zu vergleichen.", "Tap “Solo” or “Full Mix” to compare the position inside the mix.")
+          : tf(
+              "{pos} · Tippe „Solo“ oder „Vollmix“ zum Nachhören.",
+              "{pos} · Tap “Solo” or “Full Mix” to compare.",
+              { pos: formatSoundstagePanLabel(ex.targetItem.pct) }
+            )
+      );
     }
     return;
   }
 
-  if (subEl) subEl.textContent = `${getSoundstageStyleLabel(ex.styleId)} • ${tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level })}`;
+  if (phase === "wrong") {
+    if (subEl) subEl.textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
+    if (mainEl) {
+      mainEl.textContent = ex.level === 4
+        ? tr("3 Instrumente orten", "Locate 3 Instruments")
+        : instName;
+    }
+    if (descEl) {
+      descEl.textContent = detailText || tr("Hör nochmal genau hin und probiere es erneut.", "Listen closely and try again.");
+    }
+    return;
+  }
+
+  if (phase === "awaiting") {
+    if (subEl) {
+      subEl.textContent = ex.level === 4
+        ? tr("3 INSTRUMENTE • DEIN TIPP", "3 INSTRUMENTS • YOUR PICK")
+        : tr("GESUCHTES INSTRUMENT • DEIN TIPP", "TARGET INSTRUMENT • YOUR PICK");
+    }
+    if (mainEl) {
+      mainEl.textContent = ex.level === 4
+        ? tr("3 Instrumente orten", "Locate 3 Instruments")
+        : instName;
+    }
+    if (descEl) {
+      if (ex.focusHelpActive) {
+        descEl.textContent = tf("Fokus-Hilfe aktiv: {inst} steht etwas weiter vorn im Mix.", "Focus help active: {inst} is brought slightly forward in the mix.", { inst: instName });
+      } else {
+        descEl.textContent = tr("Wähle unten die gehörte Position – oder hör nochmal rein.", "Pick the position you heard below — or replay anytime.");
+      }
+    }
+    return;
+  }
+
+  if (subEl) {
+    subEl.textContent = ex.level === 4
+      ? tr("GESUCHT: 3 INSTRUMENTE", "TARGET: 3 INSTRUMENTS")
+      : tr("GESUCHTES INSTRUMENT", "TARGET INSTRUMENT");
+  }
   if (mainEl) {
     mainEl.textContent = ex.level === 4
       ? tr("3 Instrumente orten", "Locate 3 Instruments")
-      : tf("Wo sitzt: {inst}?", "Where is: {inst}?", { inst: instName });
+      : instName;
   }
   if (descEl) {
     if (ex.focusHelpActive) {
       descEl.textContent = tf("Fokus-Hilfe aktiv: {inst} steht etwas weiter vorn im Mix.", "Focus help active: {inst} is brought slightly forward in the mix.", { inst: instName });
     } else if (ex.level === 4) {
       descEl.textContent = tr("Wähle jedes Instrument und setze seine Position im Stereobild.", "Pick each instrument and place its position in the stereo field.");
-    } else {
+    } else if (phase === "playing") {
       descEl.textContent = tr("Höre den Mix und bestimme die Panorama-Position.", "Listen to the mix and pinpoint its panning position.");
+    } else {
+      descEl.textContent = tr("Drücke unten auf Abspielen und orte es im Stereobild.", "Press Play below and locate it in the stereo field.");
     }
   }
 }
@@ -1089,6 +1137,15 @@ function finalizeSoundstageCorrect(ex, btnEl = null, inputEvent = null, customFe
   ex.isSolved = true;
   state.exerciseSolved = true;
   ex.soloRevealActive = false;
+
+  // Laufenden Mix sauber stoppen, BEVOR der Weiter-Timer registriert wird –
+  // sonst bricht onEnded -> completePromptPlayback -> stopPlayback den Timer ab.
+  const shouldAutoContinue = Boolean(state?.settings?.autoNextAfterCorrect || state?.settings?.loop);
+  audioEngine.stopPlayback();
+  state.isPlaying = false;
+  if (typeof updatePlayButtonUI === "function") updatePlayButtonUI(false);
+  const solvedPlaybackId = audioEngine.playbackId;
+
   if (typeof noteSessionReviewAnswer === "function" && ex.reviewScope && ex.reviewKey != null) {
     noteSessionReviewAnswer(ex, true, null);
   }
@@ -1096,11 +1153,13 @@ function finalizeSoundstageCorrect(ex, btnEl = null, inputEvent = null, customFe
     ? recordExerciseStreakSuccess(ex)
     : { count: 0, isMilestone: false };
 
-  setCentralStageMode("stage-celebrate");
+  document.getElementById("feedbackContainer")?.classList.add("hidden");
+  setCentralStageMode("stage-playing");
   updateStageMascot("happy");
-  updateSoundstageStageHeader(ex, "solved");
+  updateSoundstageStageHeader(ex, "solved", customFeedback);
   renderSoundstageVisual(ex);
   renderSoundstageAnswerUI(ex);
+  if (typeof fitExerciseLayout === "function") fitExerciseLayout(false);
 
   if (typeof triggerCelebrationFeedback === "function") {
     const inputPoint = inputEvent && Number.isFinite(inputEvent.clientX)
@@ -1115,20 +1174,13 @@ function finalizeSoundstageCorrect(ex, btnEl = null, inputEvent = null, customFe
     announceForScreenReader(customFeedback || tr("Richtig geortet!", "Located accurately!"));
   }
 
-  const fbCard = document.getElementById("feedbackContainer");
-  const fbText = document.getElementById("feedbackText");
-  if (fbCard && fbText) {
-    fbCard.classList.remove("hidden", "is-wrong");
-    fbCard.classList.add("is-correct");
-    fbText.textContent = customFeedback || `${getSoundstageInstrumentLabel(ex.targetInstrumentId)}: ${formatSoundstagePanLabel(ex.targetItem.pct)}`;
-  }
-
-  if (state?.settings?.autoNextAfterCorrect && !state.exam?.active && !state.listenOnly?.active) {
+  if (!state.exam?.active && !state.listenOnly?.active) {
     audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== solvedPlaybackId) return;
       if (state.currentView !== "exercise" || state.currentExercise !== ex || state.exam?.active) return;
       if (typeof generateExercise === "function") generateExercise();
-      if (typeof playSequence === "function") playSequence();
-    }, 2200);
+      if (shouldAutoContinue && typeof playSequence === "function") playSequence();
+    }, 1850);
   }
 }
 
@@ -1156,20 +1208,16 @@ function handleSoundstageZoneAnswer(zoneKey, btnEl, inputEvent = null) {
     // Bei aktiven Lernhilfen schaltet ein Fehlversuch sanftes Fokus-Ducking beim Nachhören ein
     if (typeof isExerciseHintsActive === "function" && isExerciseHintsActive()) {
       ex.focusHelpActive = true;
-      updateSoundstageStageHeader(ex, "playing");
     }
     const chosenDef = getSoundstageZoneDef(zoneKey, ex.level);
-    const fbCard = document.getElementById("feedbackContainer");
-    const fbText = document.getElementById("feedbackText");
-    if (fbCard && fbText) {
-      fbCard.classList.remove("hidden", "is-correct");
-      fbCard.classList.add("is-wrong");
-      fbText.textContent = tf(
-        "Nicht ganz ({chosen}) – hör nochmal genau hin!",
-        "Not quite ({chosen}) — listen closely again!",
-        { chosen: chosenDef.short }
-      );
-    }
+    const wrongMsg = tf(
+      "Nicht ganz ({chosen}) – hör nochmal genau hin!",
+      "Not quite ({chosen}) — listen closely again!",
+      { chosen: chosenDef.short }
+    );
+    document.getElementById("feedbackContainer")?.classList.add("hidden");
+    setCentralStageMode("stage-wrong");
+    updateSoundstageStageHeader(ex, "wrong", wrongMsg);
     if (typeof announceForScreenReader === "function") {
       announceForScreenReader(tr("Noch nicht ganz – probiere es nochmal.", "Not quite — try again."));
     }
@@ -1197,22 +1245,18 @@ function handleSoundstageSliderSubmit(inputEvent = null) {
     if (typeof resetExerciseStreakOnAttempt === "function") resetExerciseStreakOnAttempt(ex);
     if (typeof isExerciseHintsActive === "function" && isExerciseHintsActive()) {
       ex.focusHelpActive = true;
-      updateSoundstageStageHeader(ex, "playing");
     }
     const dirHint = guessPct < targetPct
       ? tr("etwas weiter rechts", "a little further right")
       : tr("etwas weiter links", "a little further left");
-    const fbCard = document.getElementById("feedbackContainer");
-    const fbText = document.getElementById("feedbackText");
-    if (fbCard && fbText) {
-      fbCard.classList.remove("hidden", "is-correct");
-      fbCard.classList.add("is-wrong");
-      fbText.textContent = tf(
-        "Fast! Das Instrument sitzt {hint}.",
-        "Close! The instrument sits {hint}.",
-        { hint: dirHint }
-      );
-    }
+    const wrongMsg = tf(
+      "Fast! Das Instrument sitzt {hint}.",
+      "Close! The instrument sits {hint}.",
+      { hint: dirHint }
+    );
+    document.getElementById("feedbackContainer")?.classList.add("hidden");
+    setCentralStageMode("stage-wrong");
+    updateSoundstageStageHeader(ex, "wrong", wrongMsg);
     if (typeof announceForScreenReader === "function") {
       announceForScreenReader(tr("Noch etwas daneben – korrigiere den Regler.", "Slightly off — adjust the slider."));
     }
@@ -1248,17 +1292,13 @@ function handleSoundstageMultiSubmit(inputEvent = null) {
     const firstWrong = targets.find(t => evalMap[t.id] === "wrong");
     if (firstWrong) ex.multiSelectedInstId = firstWrong.id;
     renderSoundstageAnswerUI(ex);
-
-    const fbCard = document.getElementById("feedbackContainer");
-    const fbText = document.getElementById("feedbackText");
-    if (fbCard && fbText) {
-      fbCard.classList.remove("hidden", "is-correct");
-      fbCard.classList.add("is-wrong");
-      fbText.textContent = tf(
-        "{ok} von {total} richtig – korrigiere die markierten Instrumente!",
-        "{ok} of {total} right — adjust the highlighted instruments!",
-        { ok: correctCount, total: targets.length }
-      );
-    }
+    const wrongMsg = tf(
+      "{ok} von {total} richtig – korrigiere die markierten Instrumente!",
+      "{ok} of {total} right — adjust the highlighted instruments!",
+      { ok: correctCount, total: targets.length }
+    );
+    document.getElementById("feedbackContainer")?.classList.add("hidden");
+    setCentralStageMode("stage-wrong");
+    updateSoundstageStageHeader(ex, "wrong", wrongMsg);
   }
 }

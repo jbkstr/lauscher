@@ -2166,18 +2166,19 @@ const CATEGORY_HELP_GUIDES_ES = {
   production: {
     tagClass: "tag-lilac",
     tag: "Instrucciones • Producción & mezcla",
-    title: "Cómo funciona el entrenamiento de frecuencias & ecualización",
-    lead: "Calibra tus oídos de mezcla con las bandas de estudio estándar: empezando por sinusoides puras en 5 a 12 bandas hasta un realce paramétrico en directo sobre ruido rosa.",
+    title: "Cómo funciona el entrenamiento de producción & mezcla",
+    lead: "Calibra tus oídos de estudio con tres módulos prácticos: desde sinusoides puras y realces paramétricos de EQ sobre ruido rosa hasta la ubicación estéreo en mezclas multipista.",
     sections: `
-      <h3>Los 2 módulos de producción</h3>
+      <h3>Los 3 módulos de producción</h3>
       <ul class="article-steps-list">
         <li><strong>1. Reconocer frecuencias puras (seno, 3 niveles):</strong> Escucha un tono puro calibrado de los subgraves (<code>63 Hz</code>) a los agudos de aire (<code>12 kHz</code>) en <strong>5 bandas</strong>, <strong>8 bandas de octava</strong> o <strong>12 bandas</strong>. Toca <strong>«Ref.: 1 kHz»</strong> para recalibrar tu oído en cualquier momento.</li>
         <li><strong>2. Realce de EQ sobre ruido rosa (3 niveles):</strong> En la <strong>práctica libre</strong>, el ruido rosa arranca directamente de forma continua <strong>con el realce de EQ activo</strong> (nivel 1: EQ amplio <code>+10 dB / Q 1,6</code>, nivel 2: EQ de octava <code>+8,5 dB / Q 2,6</code>, nivel 3: quirúrgico <code>+7 dB / Q 4,2</code>). Cambia libremente al ruido neutro sin procesar con la tarjeta <strong>Flat</strong> o el botón <strong>«Bypass Flat»</strong> (<code>Flat: SÍ</code>). En el modo <strong>Solo escucha</strong>, oyes primero ruido <em>Flat</em> y luego, durante más tiempo, el <em>realce de EQ</em> antes de que se muestre la banda correcta.</li>
+        <li><strong>3. Imagen estéreo &amp; Panorama (4 niveles):</strong> Escucha arreglos multipista breves (<em>Soul-Funk, Pop acústico, Jazz-Bossa, Chamber Pop</em>) y ubica el instrumento buscado entre izquierda y derecha: <strong>nivel 1</strong> con <strong>5 zonas</strong> (<code>L 100 %</code> a <code>R 100 %</code>), <strong>nivel 2</strong> con <strong>7 matices</strong>, <strong>nivel 3</strong> con un <strong>deslizador continuo</strong> (tolerancia <code>±15 %</code>) y <strong>nivel 4</strong> ubicando <strong>3 instrumentos a la vez</strong> sobre el escenario. El <strong>bucle (Loop)</strong> se activa automáticamente, <strong>«Test I / D»</strong> comprueba tus auriculares y al resolver verás el <strong>escenario semicircular</strong> junto a <strong>«Mezcla completa» / «Solo»</strong>.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Protección auditiva, comparación &amp; examen</h4>
-        <p>El ruido rosa decrece 3 dB por octava para equilibrar la energía percibida. Un limitador a -14 dBFS, una ponderación hacia 2–4 kHz y fundidos suaves protegen tus oídos. Tras un error, la <strong>comparación A/B</strong> y <strong>Flat → EQ objetivo</strong> comparan ambas señales, y los 3 niveles forman parte del <strong>Examen de categoría</strong>.</p>
+        <h4>Auriculares, protección auditiva &amp; examen</h4>
+        <p>Para <strong>Imagen estéreo &amp; Panorama</strong> se recomiendan <strong>auriculares</strong> (o monitores estéreo bien centrados). Un limitador a -14 dBFS, una ponderación hacia 2–4 kHz y fundidos suaves protegen tus oídos. Tras un error, la <strong>comparación A/B</strong>, <strong>Flat → EQ objetivo</strong> y el realce suave de enfoque en el panorama te ayudan; los 4 niveles forman parte del <strong>Examen de categoría</strong>.</p>
       </div>
     `
   },

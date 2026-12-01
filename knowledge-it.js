@@ -2166,18 +2166,19 @@ const CATEGORY_HELP_GUIDES_IT = {
   production: {
     tagClass: "tag-lilac",
     tag: "Istruzioni • Produzione & mix",
-    title: "Come funziona l’allenamento su frequenze & equalizzazione",
-    lead: "Calibra le tue orecchie da mix sulle bande standard da studio: si parte da sinusoidi pure su 5–12 bande fino al boost parametrico dal vivo su rumore rosa.",
+    title: "Come funziona l’allenamento di produzione & mix",
+    lead: "Calibra le tue orecchie da studio con tre moduli pratici: dalle sinusoidi pure ai boost parametrici di EQ su rumore rosa fino alla localizzazione stereo nei mix multitraccia.",
     sections: `
-      <h3>I 2 moduli di produzione</h3>
+      <h3>I 3 moduli di produzione</h3>
       <ul class="article-steps-list">
         <li><strong>1. Riconoscere frequenze pure (sinusoide, 3 livelli):</strong> Ascolta un tono puro calibrato dai sub-bassi (<code>63 Hz</code>) agli alti d’aria (<code>12 kHz</code>) su <strong>5 bande</strong>, <strong>8 bande d’ottava</strong> o <strong>12 bande</strong>. Tocca <strong>«Rif.: 1 kHz»</strong> per ricalibrare l’orecchio in qualsiasi momento.</li>
         <li><strong>2. Boost EQ su rumore rosa (3 livelli):</strong> Nella <strong>pratica libera</strong>, il rumore rosa parte subito in modo continuo <strong>con il boost EQ attivo</strong> (livello 1: EQ largo <code>+10 dB / Q 1,6</code>, livello 2: EQ d’ottava <code>+8,5 dB / Q 2,6</code>, livello 3: chirurgico <code>+7 dB / Q 4,2</code>). Passa liberamente al rumore neutro non processato con la scheda <strong>Flat</strong> o il pulsante <strong>«Bypass Flat»</strong> (<code>Flat: SÌ</code>). Nella modalità <strong>Solo ascolto</strong>, senti prima il rumore <em>Flat</em> e poi, più a lungo, il <em>boost EQ</em> prima che venga mostrata la banda corretta.</li>
+        <li><strong>3. Immagine stereo &amp; Panorama (4 livelli):</strong> Ascolta brevi arrangiamenti multitraccia (<em>Soul-Funk, Pop acustico, Jazz-Bossa, Chamber Pop</em>) e localizza lo strumento cercato da sinistra a destra: <strong>livello 1</strong> con <strong>5 zone</strong> (<code>L 100 %</code> a <code>R 100 %</code>), <strong>livello 2</strong> con <strong>7 sfumature</strong>, <strong>livello 3</strong> con <strong>cursore continuo</strong> (tolleranza <code>±15 %</code>) e <strong>livello 4</strong> posizionando <strong>3 strumenti insieme</strong> sul palco. Il <strong>Loop</strong> si attiva in automatico, <strong>«Test S / D»</strong> verifica le cuffie e dopo la risposta il <strong>palco semicircolare</strong> e <strong>«Mix completo» / «Solo»</strong> mostrano l’intero mix.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Protezione uditiva, confronto &amp; esame</h4>
-        <p>Il rumore rosa cala di 3 dB per ottava per bilanciare l’energia percepita. Un limiter a -14 dBFS, una ponderazione attorno a 2–4 kHz e dissolvenze morbide proteggono il tuo udito. Dopo un errore, il <strong>confronto A/B</strong> e <strong>Flat → EQ target</strong> confrontano i due segnali, e tutti e 3 i livelli fanno parte dell’<strong>Esame di categoria</strong>.</p>
+        <h4>Cuffie, protezione uditiva &amp; esame</h4>
+        <p>Per <strong>Immagine stereo &amp; Panorama</strong> sono consigliate le <strong>cuffie</strong> (o monitor stereo ben posizionati). Un limiter a -14 dBFS, una ponderazione attorno a 2–4 kHz e dissolvenze morbide proteggono il tuo udito. Dopo un errore, il <strong>confronto A/B</strong>, <strong>Flat → EQ target</strong> e il leggero focus sulla traccia cercata ti aiutano; tutti e 4 i livelli fanno parte dell’<strong>Esame di categoria</strong>.</p>
       </div>
     `
   },

@@ -1643,7 +1643,7 @@ function revealListenOnlyAnswer(token) {
     if (typeof updateSoundstageStageHeader === "function") updateSoundstageStageHeader(ex, "solved");
     if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
     if (typeof renderSoundstageAnswerUI === "function") renderSoundstageAnswerUI(ex);
-    setCentralStageMode("stage-celebrate");
+    setCentralStageMode("stage-playing");
     updateStageMascot("happy");
     if (typeof playSoundstageExercise === "function") {
       state.isPlaying = true;

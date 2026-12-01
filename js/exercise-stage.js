@@ -58,6 +58,7 @@ function syncExerciseLandscapeDock(view) {
   const moveMascotToDock = Boolean(
     isSplit
     && !stageCard.classList.contains("is-sing-match")
+    && !stageCard.classList.contains("is-soundstage")
     && tonicRow
     && !tonicRow.classList.contains("hidden")
   );
@@ -905,6 +906,10 @@ function setCentralStageMode(stageStateClass) {
     stage.className = `central-stage ${stageStateClass} is-midi-play`;
     return;
   }
+  if (exType === "prod-soundstage") {
+    stage.className = `central-stage ${stageStateClass} is-soundstage`;
+    return;
+  }
   const isKeyboardLayout = exType === "solfege" || exType === "melody";
   stage.className = isKeyboardLayout
     ? `central-stage ${stageStateClass} is-solfege${exType === "melody" ? " is-melody" : ""}`
@@ -955,6 +960,12 @@ function resetCentralStage() {
   }
   if (isMidiPlayMode(mode) && typeof syncMidiPlayStage === "function") {
     syncMidiPlayStage(ex);
+    renderStageStreakUI();
+    return;
+  }
+  if (mode === "prod-soundstage" && typeof updateSoundstageStageHeader === "function") {
+    updateSoundstageStageHeader(ex, ex.solved ? "solved" : "idle");
+    if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
     renderStageStreakUI();
     return;
   }
@@ -1113,6 +1124,13 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
 function showAwaitingAnswerStage(ex = state.currentExercise) {
   if (!document.getElementById("centralStageCard")) return;
   if (!ex || isCurrentExerciseSolved(ex)) return;
+
+  if (ex.type === "prod-soundstage" && typeof updateSoundstageStageHeader === "function") {
+    setCentralStageMode("stage-awaiting");
+    updateSoundstageStageHeader(ex, "awaiting");
+    if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+    return;
+  }
 
   const promptIdx = awaitingPromptCounter;
   const headline = AWAITING_STAGE_HEADLINES[promptIdx % AWAITING_STAGE_HEADLINES.length];

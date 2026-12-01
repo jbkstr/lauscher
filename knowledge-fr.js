@@ -2166,18 +2166,19 @@ const CATEGORY_HELP_GUIDES_FR = {
   production: {
     tagClass: "tag-lilac",
     tag: "Mode d’emploi • Production & Mixage",
-    title: "Comment fonctionne l’entraînement Fréquences & Égalisation",
-    lead: "Étalonnez vos oreilles de mixage sur les bandes studio normalisées — en commençant par des sinusoïdes pures sur 5 à 12 bandes jusqu’à un boost paramétrique en direct dans du bruit rose.",
+    title: "Comment fonctionne l’entraînement Production & Mixage",
+    lead: "Étalonnez vos oreilles de studio avec trois modules concrets : des sinusoïdes pures au boost paramétrique sur bruit rose jusqu’à la localisation stéréo de mixages multipistes.",
     sections: `
-      <h3>Les 2 modules de production</h3>
+      <h3>Les 3 modules de production</h3>
       <ul class="article-steps-list">
         <li><strong>1. Reconnaissance de fréquences pures (Sinus, 3 niveaux) :</strong> Écoutez un son pur calibré des sub-graves (<code>63 Hz</code>) aux aigus d’air (<code>12 kHz</code>) sur <strong>5 bandes</strong>, <strong>8 bandes d’octave</strong> ou <strong>12 bandes</strong>. Touchez <strong>« Réf : 1 kHz »</strong> pour recalibrer votre oreille à tout moment.</li>
         <li><strong>2. Boost EQ sur bruit rose (3 niveaux) :</strong> En <strong>pratique libre</strong>, le bruit rose démarre directement en continu <strong>avec le boost EQ actif</strong> (Niveau 1 : EQ large <code>+10 dB / Q 1,6</code>, Niveau 2 : EQ octave <code>+8,5 dB / Q 2,6</code>, Niveau 3 : Chirurgical <code>+7 dB / Q 4,2</code>). Basculez librement vers le bruit neutre non traité via la carte <strong>Flat</strong> ou le bouton <strong>« Bypass Flat »</strong> (<code>Flat : OUI</code>). En mode <strong>Écoute seule</strong>, vous entendez d’abord du bruit <em>Flat</em>, puis plus longtemps le <em>boost EQ</em> avant que la bonne bande ne s’affiche.</li>
+        <li><strong>3. Image stéréo &amp; Panorama (4 niveaux) :</strong> Écoutez de courts arrangements multipistes (<em>Soul-Funk, Pop acoustique, Jazz-Bossa, Chamber Pop</em>) et situez l’instrument recherché entre gauche et droite : <strong>Niveau 1</strong> avec <strong>5 zones</strong> (<code>L 100 %</code> à <code>R 100 %</code>), <strong>Niveau 2</strong> avec <strong>7 nuances</strong>, <strong>Niveau 3</strong> avec un <strong>curseur continu</strong> (tolérance <code>±15 %</code>) et <strong>Niveau 4</strong> pour placer <strong>3 instruments simultanément</strong> sur la scène. La <strong>boucle (Loop)</strong> s’active automatiquement, <strong>« Test G / D »</strong> vérifie votre casque et la <strong>scène en demi-cercle</strong> + <strong>« Mix complet » / « Solo »</strong> dévoilent le mix après la réponse.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Protection auditive, Comparaison &amp; Examen</h4>
-        <p>Le bruit rose décroît de 3 dB par octave afin d’équilibrer l’énergie perçue. Un limiteur à -14 dBFS, une pondération vers 2–4 kHz et des fondus doux protègent vos oreilles. Après une erreur, <strong>Comparaison A/B</strong> et <strong>Flat → EQ cible</strong> comparent les deux signaux — et les 3 niveaux figurent dans l’<strong>Examen de catégorie</strong>.</p>
+        <h4>Casque, Protection auditive &amp; Examen</h4>
+        <p>Un <strong>casque</strong> (ou des enceintes stéréo bien placées) est recommandé pour <strong>Image stéréo &amp; Panorama</strong>. Un limiteur à -14 dBFS, une pondération vers 2–4 kHz et des fondus doux protègent vos oreilles. Après une erreur, <strong>Comparaison A/B</strong>, <strong>Flat → EQ cible</strong> et une légère mise en avant de la piste cible vous aident — et les 4 niveaux figurent dans l’<strong>Examen de catégorie</strong>.</p>
       </div>
     `
   },

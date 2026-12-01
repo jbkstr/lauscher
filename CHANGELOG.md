@@ -2,6 +2,18 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.21.1-beta (Build 18) – 2026-12-01
+
+**Improved**
+- **Soundstage & Panorama** now has its own tailored interactive demo ("Demo" button) across all 4 levels: it spotlights the target instrument and semicircle soundstage, plays one clean pass of the multi-track mix, highlights the matching stereo zone (or moves the slider / maps all 3 instruments step by step), and plays a solo confirmation so you immediately hear the instrument in its stereo position.
+- Updated the Production "How It Works" guide across all 10 languages to cover all 3 studio modules (Sine Frequencies, Pink Noise EQ, and Soundstage & Panorama across all 4 levels, including headphones tip, L / R check, Solo / Full Mix comparison, and Category Exam).
+- Soundstage stage layout on mobile now uses the full card width and shows the target instrument name directly without truncation, with clear status and feedback text right on the stage.
+
+**Fixed**
+- Fixed Soundstage & Panorama answer tiles shrinking into narrow pills after answering when the compact fit layout kicked in; tiles now keep their standard full-width tile design before and after answering.
+- Fixed the Soundstage central stage intermittently reverting to "Ready" or showing the corner mascot on state changes, and stopped irrelevant A/B cadence buttons from appearing after an answer.
+- Fixed automatic advancing after a correct Soundstage answer not always triggering when the active loop cycle ended during the reveal pause.
+
 ## 0.21.0-beta (Build 17) – 2026-12-01
 
 **Added**

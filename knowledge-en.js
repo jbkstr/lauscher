@@ -2219,18 +2219,19 @@ const CATEGORY_HELP_GUIDES_EN = {
   production: {
     tagClass: "tag-lilac",
     tag: "How It Works • Production & Mixing",
-    title: "How Frequency & EQ Training Works",
-    lead: "Calibrate your mixing ears across standard studio frequency bands — starting with isolated sine waves across 5 to 12 bands and advancing to live parametric EQ boosts inside pink noise.",
+    title: "How Production & Mixing Training Works",
+    lead: "Calibrate your studio ears across three hands-on modules: from isolated sine waves and parametric EQ boosts in pink noise to precise panning localization inside multi-track mixes.",
     sections: `
-      <h3>The 2 Production Modules</h3>
+      <h3>The 3 Production Modules</h3>
       <ul class="article-steps-list">
         <li><strong>1. Frequency Recognition (Sine Wave, 3 Levels):</strong> Hear a level-matched sine tone from Sub-Bass (<code>63 Hz</code>) to Air highs (<code>12 kHz</code>) across <strong>5 Main Bands</strong>, <strong>8 Octave Bands</strong>, or <strong>12 Bands</strong>. Tap <strong>“Ref: 1 kHz”</strong> anytime to recalibrate your ear.</li>
         <li><strong>2. Pink Noise EQ Boost (3 Levels):</strong> In <strong>free practice</strong>, continuous pink noise starts straightaway <strong>with the active EQ boost</strong> (Level 1: Wide EQ <code>+10 dB / Q 1.6</code>, Level 2: Octave EQ <code>+8.5 dB / Q 2.6</code>, Level 3: Surgical <code>+7 dB / Q 4.2</code>). Toggle between boosted and raw sound smoothly anytime via the upper <strong>Flat card</strong> or the <strong>“Flat Bypass”</strong> button (<code>Flat: ON</code>). In <strong>Listen Only</strong> mode, the app plays neutral <em>Flat</em> noise first, then switches to the longer <em>EQ boost</em> before automatically revealing the band.</li>
+        <li><strong>3. Soundstage &amp; Panorama (4 Levels):</strong> Listen to short multi-track band grooves (<em>Soul-Funk, Acoustic Pop, Jazz Bossa, Chamber Pop</em>) and pinpoint the target instrument from Left to Right: <strong>Level 1</strong> uses <strong>5 zones</strong> (<code>L 100%</code> to <code>R 100%</code>), <strong>Level 2</strong> sharpens to <strong>7 nuanced positions</strong>, <strong>Level 3</strong> gives you a <strong>continuous pan slider</strong> (<code>±15%</code> tolerance), and <strong>Level 4</strong> asks you to map <strong>3 instruments at once</strong> on the soundstage. <strong>Loop</strong> turns on automatically, <strong>“L / R Check”</strong> verifies headphone orientation, and after solving, the <strong>semicircle stage</strong> plus <strong>“Full Mix” / “Solo”</strong> let you inspect the mix.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Hearing Safety, Comparison &amp; Exam</h4>
-        <p>Pink noise drops 3 dB per octave so energy feels balanced from bass to treble. A built-in -14 dBFS safety limiter, equal-loudness compensation around 2–4 kHz, and smooth fades protect your ears. After a miss, <strong>A/B Compare</strong> and <strong>Flat → Target EQ</strong> isolate the difference cleanly — and all 3 levels are available in the <strong>Category Exam</strong>.</p>
+        <h4>Headphones, Hearing Safety &amp; Exam</h4>
+        <p>Use <strong>headphones</strong> (or balanced stereo monitors) for <strong>Soundstage &amp; Panorama</strong>. A built-in -14 dBFS safety limiter, equal-loudness compensation around 2–4 kHz, and smooth fades protect your ears. After a miss, <strong>A/B Compare</strong>, <strong>Flat → Target EQ</strong>, and optional gentle <strong>focus lift</strong> on the target track help you lock in — and all 4 production levels are available in the <strong>Category Exam</strong>.</p>
       </div>
     `
   },

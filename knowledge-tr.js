@@ -2166,18 +2166,19 @@ const CATEGORY_HELP_GUIDES_TR = {
   production: {
     tagClass: "tag-lilac",
     tag: "Rehber • Prodüksiyon & Miks",
-    title: "Frekans & EQ çalışması nasıl işler?",
-    lead: "Miks kulaklarını stüdyo standart bantlarına kalibre et: 5–12 bantta saf sinüs tonlarından pembe gürültü üzerinde canlı parametrik EQ yükseltmesine kadar.",
+    title: "Prodüksiyon & Miks çalışması nasıl işler?",
+    lead: "Stüdyo kulaklarını üç uygulamalı modülle kalibre et: saf sinüs tonlarından pembe gürültüdeki parametrik EQ yükseltmelerine ve çok kanallı mikslerde stereo konum tespitine kadar.",
     sections: `
-      <h3>2 prodüksiyon modülü</h3>
+      <h3>3 prodüksiyon modülü</h3>
       <ul class="article-steps-list">
         <li><strong>1. Saf frekansları tanıma (sinüs, 3 seviye):</strong> Sub-bastan (<code>63 Hz</code>) hava tizlerine (<code>12 kHz</code>) kadar kalibre edilmiş saf bir tonu <strong>5 bant</strong>, <strong>8 oktav bandı</strong> veya <strong>12 bant</strong> üzerinde dinle. Kulağını istediğin an yeniden ayarlamak için <strong>«Ref.: 1 kHz»</strong> düğmesine dokun.</li>
         <li><strong>2. Pembe gürültüde EQ yükseltmesi (3 seviye):</strong> <strong>Serbest çalışmada</strong> pembe gürültü hemen <strong>EQ yükseltmesi açık</strong> olarak sürekli başlar (seviye 1: geniş EQ <code>+10 dB / Q 1,6</code>, seviye 2: oktav EQ <code>+8,5 dB / Q 2,6</code>, seviye 3: cerrahi <code>+7 dB / Q 4,2</code>). <strong>Flat</strong> kartıyla veya <strong>«Flat Bypass»</strong> (<code>Flat: AÇIK</code>) düğmesiyle işlenmemiş nötr gürültüye özgürce geç. <strong>Yalnızca Dinle</strong> modunda önce <em>Flat</em> gürültüyü, ardından daha uzun süre <em>EQ yükseltmesini</em> duyarsın ve doğru bant gösterilir.</li>
+        <li><strong>3. Stereo Alan &amp; Panorama (4 seviye):</strong> Kısa çok kanallı düzenlemeleri (<em>Soul-Funk, Akustik Pop, Caz-Bossa, Oda Popu</em>) dinle ve aranan enstrümanın sol-sağ konumunu bul: <strong>Seviye 1</strong>’de <strong>5 bölge</strong> (<code>L 100 %</code> – <code>R 100 %</code>), <strong>Seviye 2</strong>’de <strong>7 ince konum</strong>, <strong>Seviye 3</strong>’te <strong>kademesiz sürgü</strong> (<code>±15 %</code> tolerans) ve <strong>Seviye 4</strong>’te aynı anda <strong>3 enstrümanı</strong> sahneye yerleştir. <strong>Döngü (Loop)</strong> otomatik açılır, <strong>«L / R Testi»</strong> kulaklığını kontrol eder ve çözüm sonrası <strong>yarım daire sahne</strong> ile <strong>«Tam Miks» / «Solo»</strong> karşılaştırma sunar.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>İşitme koruması, karşılaştırma &amp; sınav</h4>
-        <p>Pembe gürültü algılanan enerjiyi dengelemek için oktav başına 3 dB düşer. -14 dBFS limiter, 2–4 kHz civarında ağırlıklandırma ve yumuşak geçişler kulağını korur. Bir hatadan sonra <strong>A/B karşılaştırma</strong> ve <strong>Flat → Hedef EQ</strong> iki sinyali kıyaslar; 3 seviyenin tamamı <strong>Kategori Sınavı</strong>'nda yer alır.</p>
+        <h4>Kulaklık, işitme koruması &amp; sınav</h4>
+        <p><strong>Stereo Alan &amp; Panorama</strong> için <strong>kulaklık</strong> (veya dengeli stereo monitörler) önerilir. -14 dBFS limiter, 2–4 kHz civarında ağırlıklandırma ve yumuşak geçişler kulağını korur. Hatadan sonra <strong>A/B karşılaştırma</strong>, <strong>Flat → Hedef EQ</strong> ve hedef kanala hafif odak desteği yardımcı olur; 4 seviyenin tamamı <strong>Kategori Sınavı</strong>'nda yer alır.</p>
       </div>
     `
   },

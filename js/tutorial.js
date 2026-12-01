@@ -81,7 +81,8 @@ function getTutorialGroupId(ex = state?.currentExercise) {
     if (isNotationSymbolsMode(type)) return null;
     return ex.isChordReading ? "notation-chords" : "notation-keys";
   }
-  if (type === "prod-tone" || type === "prod-eq-noise" || type === "prod-soundstage") return "production";
+  if (type === "prod-soundstage") return "soundstage";
+  if (type === "prod-tone" || type === "prod-eq-noise") return "production";
   if (type.startsWith("modes-")) return "modes";
   if (type === "interval-chords" || type === "chord-inversions" || isChordArpeggioMode(type)) return "chord";
   if (type.startsWith("interval-")) return "interval";
@@ -290,6 +291,56 @@ function getTutorialMeta(groupId, ex) {
           { lbl }
         )
       };
+    case "soundstage": {
+      const instName = typeof getSoundstageInstrumentLabel === "function"
+        ? getSoundstageInstrumentLabel(ex?.targetInstrumentId)
+        : "";
+      const lvl = ex?.level || 1;
+      return {
+        title: tr("So funktioniert: Stereobild & Panorama", "How it works: Soundstage & Panorama"),
+        intro: lvl === 4
+          ? tr(
+              "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix und ordne alle 3 gesuchten Instrumente ihrer Position zwischen Links und Rechts zu.",
+              "Headphones work best here. Listen to the multi-track mix and place all 3 target instruments across Left to Right."
+            )
+          : (lvl === 3
+              ? tr(
+                  "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix und schiebe den Regler unten auf die gehörte Stereo-Position des gesuchten Instruments.",
+                  "Headphones work best here. Listen to the multi-track mix and move the slider below to the target instrument’s stereo position."
+                )
+              : tr(
+                  "Setze am besten Kopfhörer auf. Höre den Mehrspur-Mix, achte auf das gesuchte Instrument und tippe unten seine Position zwischen Links und Rechts.",
+                  "Headphones work best here. Listen to the multi-track mix, focus on the target instrument, and tap its position from Left to Right below."
+                )),
+        listen: lvl === 4
+          ? tr(
+              "Hör in den gesamten Mix hinein und achte auf die Positionen der 3 gesuchten Instrumente im Stereobild.",
+              "Listen across the whole mix and notice where the 3 target instruments sit in the stereo field."
+            )
+          : tf(
+              "Hör genau auf „{inst}“ im Mix – kommt es eher von links, aus der Mitte oder von rechts?",
+              "Listen closely for “{inst}” in the mix — does it come from the left, center, or right?",
+              { inst: instName }
+            ),
+        answerPrompt: (lbl) => lvl === 4
+          ? tf(
+              "So verteilen sich die 3 Instrumente: {lbl}. Wähle oben jedes Instrument und tippe seine Zone.",
+              "Here is where the 3 instruments sit: {lbl}. Pick each instrument above and tap its zone.",
+              { lbl }
+            )
+          : (lvl === 3
+              ? tf(
+                  "„{inst}“ sitzt bei {lbl} – schiebe den Regler auf diese Position und bestätige. Gleich hörst du es noch einmal solo.",
+                  "“{inst}” sits at {lbl} — move the slider there and confirm. Next you’ll hear it solo once.",
+                  { inst: instName, lbl }
+                )
+              : tf(
+                  "„{inst}“ sitzt {lbl} – tippe unten auf die hervorgehobene Kachel. Gleich hörst du es noch einmal solo.",
+                  "“{inst}” sits at {lbl} — tap the highlighted tile below. Next you’ll hear it solo once.",
+                  { inst: instName, lbl }
+                ))
+      };
+    }
     case "production":
       return {
         title: tr("So funktioniert: Frequenz- & EQ-Training", "How it works: Frequency & EQ"),
@@ -390,6 +441,8 @@ function getTutorialTimingProfile(groupId, ex) {
       return { readLeadMs: 2300, postAudioPauseMs: 2000, answerLeadMs: 900, stepMs: 0 };
     case "notation-chords":
       return { readLeadMs: 2500, postAudioPauseMs: 2300, answerLeadMs: 900, stepMs: 0 };
+    case "soundstage":
+      return { readLeadMs: 2400, postAudioPauseMs: 900, answerLeadMs: 850, stepMs: 1100 };
     case "production":
       return ex?.type === "prod-eq-noise"
         ? { readLeadMs: 2600, postAudioPauseMs: 1100, answerLeadMs: 900, stepMs: 0 }
@@ -614,6 +667,18 @@ async function startExerciseTutorialManually() {
 
 function getTutorialTargetDisplayLabel(ex, groupId) {
   if (!ex) return "";
+  if (groupId === "soundstage") {
+    if ((ex.level || 1) === 4 && Array.isArray(ex.targetTracks) && ex.targetTracks.length) {
+      return ex.targetTracks.map(t => {
+        const inst = typeof getSoundstageInstrumentLabel === "function" ? getSoundstageInstrumentLabel(t.id) : t.id;
+        const pos = typeof formatSoundstagePanShort === "function" ? formatSoundstagePanShort(t.pct) : t.zoneKey;
+        return `${inst}: ${pos}`;
+      }).join(" · ");
+    }
+    return typeof formatSoundstagePanLabel === "function"
+      ? formatSoundstagePanLabel(ex.targetItem?.pct || 0)
+      : (ex.targetItem?.short || "");
+  }
   if (groupId === "solfege") {
     return getSolfegeDisplayLabel(ex.targetItem?.syllable || "Do");
   }
@@ -679,8 +744,15 @@ async function runExerciseTutorialDemo(options = {}) {
     ]
   });
 
-  // Oberes Modul komplett im Spotlight hervorheben (alles andere ist abgedunkelt)
-  setTutorialSpotlight(document.getElementById("exerciseModuleCard"));
+  // Oberes Modul komplett im Spotlight hervorheben (bei Soundstage inkl. zentraler Bühne mit Ziel-Instrument)
+  if (groupId === "soundstage") {
+    setTutorialSpotlight([
+      document.getElementById("exerciseModuleCard"),
+      document.getElementById("centralStageCard")
+    ]);
+  } else {
+    setTutorialSpotlight(document.getElementById("exerciseModuleCard"));
+  }
 
   await ensureAudioReady();
   if (!_exTutorial.active || _exTutorial.token !== token || state.currentView !== "exercise") return;
@@ -697,6 +769,12 @@ async function runExerciseTutorialDemo(options = {}) {
     // Sonderfall 2: Studio EQ-Vergleich (Flat -> EQ-Boost -> Antwort zeigen)
     if (ex.type === "prod-eq-noise") {
       runProdEqTutorialDemo(ex, meta, timing, token);
+      return;
+    }
+
+    // Sonderfall 2b: Stereobild & Panorama (Mehrspur-Mix hören -> Position + Solo zeigen)
+    if (groupId === "soundstage") {
+      runSoundstageTutorialDemo(ex, meta, timing, token);
       return;
     }
 
@@ -896,6 +974,128 @@ function runProdEqTutorialDemo(ex, meta, timing, token) {
       runExerciseTutorialAnswerPhase(ex, "production", meta, token);
     }, timing.postAudioPauseMs, token);
   }, 5200, token);
+}
+
+function runSoundstageTutorialDemo(ex, meta, timing, token) {
+  if (!ex || ex.type !== "prod-soundstage" || !ex.arrangement) return;
+  if (typeof setCentralStageMode === "function") setCentralStageMode("stage-target");
+  if (typeof updateSoundstageStageHeader === "function") updateSoundstageStageHeader(ex, "playing");
+  if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+
+  audioEngine.playSoundstageMix(ex.arrangement, {
+    soloTrackId: null,
+    focusTrackId: null,
+    onEnded: () => {
+      if (!_exTutorial.active || _exTutorial.token !== token || _exTutorial.phase !== "listen") return;
+      scheduleTutorialTimer(() => {
+        runSoundstageTutorialAnswerPhase(ex, meta, timing, token);
+      }, timing.postAudioPauseMs, token);
+    }
+  });
+}
+
+function runSoundstageTutorialAnswerPhase(ex, meta, timing, token) {
+  if (!_exTutorial.active || _exTutorial.token !== token || state.currentView !== "exercise") return;
+  _exTutorial.phase = "demo";
+
+  const lvl = ex.level || 1;
+  const label = getTutorialTargetDisplayLabel(ex, "soundstage");
+  const answerText = meta.answerPrompt(label);
+
+  setTutorialSpotlight([
+    document.getElementById("centralStageCard"),
+    document.getElementById("soundstageControlWrap")
+  ]);
+
+  if (lvl === 4) {
+    const targets = Array.isArray(ex.targetTracks) ? ex.targetTracks : [];
+    updateTutorialCardUI({
+      badge: tr("SCHRITT 2 / 2 · ANTWORT", "STEP 2 / 2 · ANSWER"),
+      title: meta.title,
+      text: answerText,
+      mood: "happy",
+      compact: true,
+      position: "top",
+      actions: [
+        {
+          label: tr("Abbrechen", "Cancel"),
+          cls: "ex-tutorial-btn is-secondary",
+          onClick: () => stopExerciseTutorial({ refreshExercise: true })
+        }
+      ]
+    });
+
+    ex.multiAssignments = {};
+    targets.forEach((t, idx) => {
+      scheduleTutorialTimer(() => {
+        ex.multiSelectedInstId = t.id;
+        ex.multiAssignments[t.id] = t.zoneKey;
+        if (typeof renderSoundstageAnswerUI === "function") renderSoundstageAnswerUI(ex);
+        if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+        const instBtn = document.querySelector(`#soundstageControlWrap [data-ss-inst="${t.id}"]`);
+        const zoneBtn = document.querySelector(`#soundstageControlWrap [data-ss-multi-zone="${t.zoneKey}"]`);
+        if (instBtn) markTutorialTargetEl(instBtn, []);
+        if (zoneBtn) markTutorialTargetEl(zoneBtn, ["btn-correct"]);
+      }, timing.answerLeadMs + idx * timing.stepMs, token);
+    });
+
+    scheduleTutorialTimer(() => {
+      ex.solved = true;
+      if (typeof setCentralStageMode === "function") setCentralStageMode("stage-playing");
+      if (typeof updateSoundstageStageHeader === "function") updateSoundstageStageHeader(ex, "solved");
+      if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+      const submitBtn = document.getElementById("ssMultiSubmitBtn");
+      if (submitBtn) markTutorialTargetEl(submitBtn, []);
+      _exTutorial.phase = "done";
+      markTutorialGroupSeen("soundstage");
+      setTutorialCardActionsOnly(buildTutorialDoneActions("soundstage"));
+      audioEngine.playSoundstageMix(ex.arrangement, { soloTrackId: null, focusTrackId: null });
+    }, timing.answerLeadMs + targets.length * timing.stepMs + 350, token);
+    return;
+  }
+
+  // Stufen 1–3: Lösung direkt auf der Bühne + Eingabe hervorheben und Solo-Nachhören starten
+  _exTutorial.phase = "done";
+  markTutorialGroupSeen("soundstage");
+  updateTutorialCardUI({
+    badge: tr("SCHRITT 2 / 2 · ANTWORT", "STEP 2 / 2 · ANSWER"),
+    title: meta.title,
+    text: answerText,
+    mood: "happy",
+    compact: false,
+    position: "top",
+    actions: buildTutorialDoneActions("soundstage")
+  });
+
+  if (lvl === 3) {
+    const targetPct = Number(ex.targetItem?.pct) || 0;
+    ex.sliderPct = targetPct;
+    ex.lastSubmittedPct = targetPct;
+    const slider = document.getElementById("ssPanSlider");
+    const readout = document.getElementById("ssSliderReadout");
+    if (slider) slider.value = String(targetPct);
+    if (readout && typeof formatSoundstagePanLabel === "function") {
+      readout.textContent = formatSoundstagePanLabel(targetPct);
+    }
+    const submitBtn = document.getElementById("ssSliderSubmitBtn");
+    if (submitBtn) markTutorialTargetEl(submitBtn, []);
+  } else {
+    const zoneBtn = document.querySelector(`#soundstageControlWrap [data-ss-zone="${ex.targetItem?.key}"]`);
+    if (zoneBtn) markTutorialTargetEl(zoneBtn, ["btn-correct"]);
+  }
+
+  ex.solved = true;
+  if (typeof setCentralStageMode === "function") setCentralStageMode("stage-playing");
+  if (typeof updateSoundstageStageHeader === "function") updateSoundstageStageHeader(ex, "solved");
+  if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+
+  scheduleTutorialTimer(() => {
+    if (!audioEngine?.isInitialized) return;
+    audioEngine.playSoundstageMix(ex.arrangement, {
+      soloTrackId: ex.targetInstrumentId,
+      focusTrackId: null
+    });
+  }, timing.answerLeadMs, token);
 }
 
 function playTutorialConfirmationAudio(ex, groupId) {

@@ -2327,18 +2327,19 @@ const CATEGORY_HELP_GUIDES = {
   production: {
     tagClass: "tag-lilac",
     tag: "Anleitung • Produktion & Mixing",
-    title: "So funktioniert das Frequenz- & EQ-Training",
-    lead: "Schule dein Gehör auf klassische Studio-Frequenzbänder – zuerst mit isolierten Sinustönen über 5 bis 12 Bänder und danach wie am Mischpult als parametrischer EQ-Boost im Rosa Rauschen.",
+    title: "So funktioniert das Produktions- & Mixing-Training",
+    lead: "Schule dein Studio-Gehör in drei praxisnahen Modulen: von reinen Sinustönen über parametrische EQ-Boosts im Rosa Rauschen bis zur präzisen Panorama-Ortung mehrspuriger Mixe.",
     sections: `
-      <h3>Die 2 Produktions-Module</h3>
+      <h3>Die 3 Produktions-Module</h3>
       <ul class="article-steps-list">
         <li><strong>1. Frequenzen erkennen (Sinuston, 3 Stufen):</strong> Höre einen ausgeglichenen Sinuston zwischen Subbass (<code>63 Hz</code>) und Air-Höhen (<code>12 kHz</code>) über <strong>5 Bänder</strong>, <strong>8 Oktavbänder</strong> oder <strong>12 Bänder</strong> und ordne ihn zu. Über <strong>„Ref: 1 kHz“</strong> kalibrierst du dein Ohr jederzeit neu.</li>
         <li><strong>2. EQ-Boost im Pink Noise (3 Stufen):</strong> Im <strong>freien Training</strong> startet das Rosa Rauschen sofort dauerhaft mit dem angehobenen Ziel-EQ (Stufe 1: Breiter EQ <code>+10 dB / Q 1,6</code>, Stufe 2: Oktav-EQ <code>+8,5 dB / Q 2,6</code>, Stufe 3: Chirurgisch <code>+7 dB / Q 4,2</code>). Über die obere <strong>Flat-Karte</strong> oder den Button <strong>„Flat-Bypass“</strong> schaltest du jederzeit fließend auf neutrales Rauschen um. Im Modus <strong>Nur Hören</strong> spielt die App erst kurz <em>Flat</em>, dann länger den <em>EQ-Boost</em> und zeigt nach kurzer Denkpause automatisch das Band.</li>
+        <li><strong>3. Stereobild &amp; Panorama (4 Stufen):</strong> Höre kurze, mehrspurige Band-Arrangements (z. B. <em>Soul-Funk, Akustik-Pop, Jazz-Bossa, Chamber-Pop</em>) und orte das gesuchte Instrument zwischen Links und Rechts: <strong>Stufe 1</strong> fragt <strong>5 Zonen</strong> (<code>L 100 %</code> bis <code>R 100 %</code>), <strong>Stufe 2</strong> verfeinert auf <strong>7 Nuancen</strong>, <strong>Stufe 3</strong> nutzt einen <strong>stufenlosen Regler</strong> (<code>±15 %</code> Toleranz) und <strong>Stufe 4</strong> lässt dich <strong>3 Instrumente gleichzeitig</strong> auf der Bühne platzieren. Die <strong>Endlosschleife (Loop)</strong> ist automatisch aktiv; mit <strong>„L / R Test“</strong> prüfst du deine Kopfhörer-Seiten, und nach dem Lösen zeigen die <strong>Halbkreis-Bühne</strong> sowie <strong>„Vollmix“ / „Solo“</strong> den gesamten Mix.</li>
       </ul>
 
       <div class="article-highlight-box">
-        <h4>Gehörschutz, Vergleich &amp; Prüfung</h4>
-        <p>Rosa Rauschen (-3 dB pro Oktave) verteilt die Energie gleichmäßig über alle Oktaven. Ein -14 dBFS Schutz-Limiter, Lautheits-Ausgleich rund um 2–4 kHz und weiche Blenden verhindern ermüdende Spitzen. Nach einem Fehlversuch helfen <strong>A/B Vergleich</strong> sowie <strong>Flat → Ziel-EQ</strong>, und alle 3 Stufen lassen sich auch in der <strong>Kategorie-Prüfung</strong> absolvieren.</p>
+        <h4>Kopfhörer, Gehörschutz &amp; Prüfung</h4>
+        <p>Für <strong>Stereobild &amp; Panorama</strong> empfehlen sich geschlossene oder offene <strong>Kopfhörer</strong> (oder sauber ausgerichtete Studio-Monitore). Ein -14 dBFS Schutz-Limiter, Lautheits-Ausgleich rund um 2–4 kHz und weiche Blenden verhindern ermüdende Spitzen. Nach Fehlversuchen helfen <strong>A/B Vergleich</strong>, <strong>Flat → Ziel-EQ</strong> sowie im Stereobild (bei aktiven Lernhilfen) ein sanftes <strong>Fokus-Anheben</strong> des gesuchten Instruments. Alle 4 Produktions-Stufen lassen sich auch in der <strong>Kategorie-Prüfung</strong> absolvieren.</p>
       </div>
     `
   },
