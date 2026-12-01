@@ -2574,7 +2574,9 @@
           </div>
         </div>
 
-        <div class="settings-group-label" data-i18n="settings.groupAudio">Übungen</div>
+        <details class="settings-accordion" id="settingsGroupAudio" open>
+          <summary class="settings-group-label" data-i18n="settings.groupAudio">Übungen</summary>
+          <div class="settings-accordion-body">
 
         <div class="settings-section">
           <h4 data-i18n="settings.tutorialsHeading">Übungs-Tutorials (Vormachen)</h4>
@@ -2719,7 +2721,12 @@
           <button id="settingsManageMixesBtn" class="btn-tool" type="button" data-i18n="settings.manageMixesBtn">Quick-Mixe anpassen →</button>
         </div>
 
-        <div class="settings-group-label" data-i18n="settings.groupLanguageNotation">Sprache &amp; Schreibweise</div>
+          </div>
+        </details>
+
+        <details class="settings-accordion" id="settingsGroupLanguage" open>
+          <summary class="settings-group-label" data-i18n="settings.groupLanguageNotation">Sprache &amp; Schreibweise</summary>
+          <div class="settings-accordion-body">
 
         <div class="settings-section">
           <h4 id="settingsLanguageHeading" data-i18n="settings.languageHeading">Anwendungssprache</h4>
@@ -2785,7 +2792,12 @@
           </div>
         </div>
 
-        <div class="settings-group-label" id="settingsAppearanceGroupLabel" data-i18n="settings.groupAppearance">Optik &amp; Farbschema</div>
+          </div>
+        </details>
+
+        <details class="settings-accordion" id="settingsGroupAppearance" open>
+          <summary class="settings-group-label" id="settingsAppearanceGroupLabel" data-i18n="settings.groupAppearance">Optik &amp; Farbschema</summary>
+          <div class="settings-accordion-body">
 
         <div class="settings-section">
           <h4 data-i18n="settings.appearanceHeading">Erscheinungsbild</h4>
@@ -2908,6 +2920,8 @@
           <div class="theme-preview-list custom-themes-settings-list hidden" id="settingsCustomThemeList"></div>
           <button type="button" class="btn-tool settings-sub-field" id="settingsCustomizeThemesBtn" data-i18n="settings.customizeThemesBtn">Eigenes Theme im Konto gestalten →</button>
         </div>
+          </div>
+        </details>
 
         <div class="settings-section settings-reset-section">
           <h4 data-i18n="settings.appResetHeading">App zurücksetzen</h4>

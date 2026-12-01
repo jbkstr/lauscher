@@ -3,6 +3,13 @@
  * Die Fachmodule liegen in js/*.js und werden in index.html in fester Reihenfolge geladen.
  */
 
+// Fallback-Klasse für ältere Browser ohne CSS-Container-Queries (z. B. iOS 15)
+try {
+  if (typeof CSS === "undefined" || typeof CSS.supports !== "function" || !CSS.supports("container-type: size")) {
+    document.documentElement?.classList?.add("no-container-queries");
+  }
+} catch (_) {}
+
 // =====================================================
 // MARKENNAME „Lauscher“: überall fett & kursiv
 // Texte werden fast überall per textContent gesetzt. Ein MutationObserver
@@ -869,8 +876,20 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("closeMixerBtn")?.addEventListener("click", () => closeActiveModal());
 
+  const syncSettingsAccordions = (expandGroupId = null) => {
+    const isFlatLandscape = Boolean(window.matchMedia?.("(orientation: landscape) and (max-height: 540px)")?.matches);
+    document.querySelectorAll("#settingsBackdrop details.settings-accordion").forEach(el => {
+      if (expandGroupId && el.id === expandGroupId) {
+        el.open = true;
+      } else {
+        el.open = !isFlatLandscape;
+      }
+    });
+  };
+
   document.getElementById("openSettingsBtn")?.addEventListener("click", () => {
     if (getOpenModalName() === "settings") return;
+    syncSettingsAccordions();
     setModalVisibility("settings");
     pushAppHistory("settings");
   });
@@ -885,6 +904,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   // Farbdesigner im Konto → Theme-Auswahl gibt es nur in den App-Einstellungen
   document.getElementById("spaceChooseThemeBtn")?.addEventListener("click", () => {
+    syncSettingsAccordions("settingsGroupAppearance");
     if (getOpenModalName() !== "settings") {
       setModalVisibility("settings");
       pushAppHistory("settings");

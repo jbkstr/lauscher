@@ -33,9 +33,10 @@ function isExerciseLandscapeSplit(view) {
 }
 
 // Querformat (Klavierpult): Die Transportleiste (.dock-bar) steht zentriert unter beiden Spalten
-// (direktes Grid-Kind von #viewExercise bzw. #viewWarmup), und in #viewExercise wandert der
-// Maskottchen-Begleiter in die rechte Bedienkarte (#tonicRefRow), damit die linke Bühne
-// vollständig frei für Text und Mini-Klaviatur/Griffbrett bleibt. Im Hochformat wandert alles zurück.
+// (direktes Grid-Kind von #viewExercise bzw. #viewWarmup), die Feedback-Karte (#feedbackContainer)
+// wandert in die linke Spalte (unter die Bühne), damit die Antwort-Kacheln rechts nicht überlaufen,
+// und der Maskottchen-Begleiter wandert nur dann in #tonicRefRow, wenn die Zeile dort einzeilig passt.
+// Im Hochformat wandert alles zurück.
 function syncExerciseLandscapeDock(view) {
   if (!view) return;
   const dock = view.querySelector(":scope > .bottom-dock");
@@ -43,8 +44,24 @@ function syncExerciseLandscapeDock(view) {
   const stageWrap = view.querySelector(":scope > .stage-wrapper");
   if (!dock || !bar || !stageWrap) return;
   const isSplit = isExerciseLandscapeSplit(view);
+
+  if (view.id === "viewExercise") {
+    const fb = document.getElementById("feedbackContainer");
+    if (fb) {
+      if (isSplit) {
+        if (fb.parentElement !== view) stageWrap.after(fb);
+      } else if (fb.parentElement !== dock) {
+        dock.prepend(fb);
+      }
+    }
+  }
+
   if (isSplit) {
-    if (bar.parentElement !== view) stageWrap.after(bar);
+    if (bar.parentElement !== view) {
+      const fb = view.id === "viewExercise" ? document.getElementById("feedbackContainer") : null;
+      if (fb && fb.parentElement === view) fb.after(bar);
+      else stageWrap.after(bar);
+    }
   } else if (bar.parentElement !== dock) {
     dock.appendChild(bar);
   }
@@ -55,12 +72,26 @@ function syncExerciseLandscapeDock(view) {
   const tonicRow = document.getElementById("tonicRefRow");
   if (!stageCard || !mascot) return;
 
+  const canFitMascotInTonicRow = () => {
+    if (!tonicRow || tonicRow.classList.contains("hidden")) return false;
+    const rowW = tonicRow.clientWidth || dock.clientWidth || 0;
+    if (!rowW) return true;
+    const btns = Array.from(tonicRow.children).filter(
+      el => el !== mascot && !el.classList.contains("hidden")
+    );
+    if (btns.length === 0) return false;
+    if (btns.length === 1) return rowW >= 180;
+    const gapPx = 6;
+    const btnSum = btns.reduce((acc, el) => acc + (el.offsetWidth || 0), 0) + gapPx * (btns.length - 1);
+    const reservedForMascot = view.classList.contains("fit-3") ? 66 : 82;
+    return btnSum > 0 ? (btnSum + reservedForMascot <= rowW) : (rowW >= 380);
+  };
+
   const moveMascotToDock = Boolean(
     isSplit
     && !stageCard.classList.contains("is-sing-match")
     && !stageCard.classList.contains("is-soundstage")
-    && tonicRow
-    && !tonicRow.classList.contains("hidden")
+    && canFitMascotInTonicRow()
   );
   if (moveMascotToDock) {
     if (mascot.parentElement !== tonicRow) {
@@ -87,7 +118,8 @@ function getExerciseFitSnapshot() {
   if (!view || view.classList.contains("hidden") || view.clientHeight <= 0) return "";
   const card = document.getElementById("exerciseModuleCard");
   const dock = view.querySelector(".bottom-dock");
-  return `${view.clientWidth}x${view.clientHeight}:${card?.offsetHeight || 0}:${dock?.offsetHeight || 0}`;
+  const fb = document.getElementById("feedbackContainer");
+  return `${view.clientWidth}x${view.clientHeight}:${card?.offsetHeight || 0}:${dock?.offsetHeight || 0}:${fb?.offsetHeight || 0}`;
 }
 
 function getExerciseFitViewSize() {
@@ -330,7 +362,7 @@ function initExerciseFitObserver() {
     const viewResized = Boolean(viewSize && viewSize !== lastExerciseFitViewSize);
     queueFitExerciseLayout(viewResized);
   });
-  ["viewExercise", "exerciseModuleCard"].forEach(id => {
+  ["viewExercise", "exerciseModuleCard", "feedbackContainer"].forEach(id => {
     const el = document.getElementById(id);
     if (el) ro.observe(el);
   });

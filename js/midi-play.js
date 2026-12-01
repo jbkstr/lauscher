@@ -1257,6 +1257,7 @@ function renderMidiPlayFallbackKeyboard(ex = state?.currentExercise) {
   const isDense = whiteKeys.length > 10;
   const kb = document.createElement("div");
   kb.className = `piano-keyboard midi-fallback-kb${isDense ? " is-dense" : ""}`;
+  kb.style.setProperty("--white-key-count", String(whiteKeys.length));
   const whiteKeyEls = [];
   const blackKeyEls = [];
   const bindKey = (el, midi) => {
@@ -1306,6 +1307,19 @@ function renderMidiPlayFallbackKeyboard(ex = state?.currentExercise) {
   wrap.innerHTML = "";
   wrap.appendChild(kb);
   syncMidiPlayFallbackKeyboardMarks(ex);
+  // Auf schmalen Bildschirmen (horizontal wischbare Klaviatur) mittig auf die Ziel-Töne zentrieren
+  if (wrap.scrollWidth > wrap.clientWidth + 2) {
+    const targetMidis = Array.isArray(ex.midiTask.targetMidis) && ex.midiTask.targetMidis.length
+      ? ex.midiTask.targetMidis.map(Number).filter(Number.isFinite)
+      : (Number.isFinite(rootMidi) ? [rootMidi] : []);
+    const focusMidi = targetMidis.length
+      ? (Math.min(...targetMidis) + Math.max(...targetMidis)) / 2
+      : (range.firstWhite + range.lastWhite) / 2;
+    const span = Math.max(1, range.lastWhite - range.firstWhite);
+    const ratio = Math.max(0, Math.min(1, (focusMidi - range.firstWhite) / span));
+    const targetScroll = Math.round(ratio * wrap.scrollWidth - wrap.clientWidth / 2);
+    wrap.scrollLeft = Math.max(0, Math.min(wrap.scrollWidth - wrap.clientWidth, targetScroll));
+  }
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 
