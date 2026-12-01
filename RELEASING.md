@@ -1,0 +1,104 @@
+# Release-Ablauf (für alle KI-Assistenten)
+
+Verbindliche Schritt-für-Schritt-Anleitung, nach der Claude, Gemini & Co. ein Lauscher-Release erstellen.
+Mit dem Nutzer wird **Deutsch** gesprochen. Grundregeln und Hintergründe stehen in [CLAUDE.md](CLAUDE.md) (Abschnitt „Version, Build-Nummer & Releases“).
+
+## Aufgabenteilung
+
+| Wer | Was |
+|---|---|
+| KI | Teil A: Release vorbereiten (Prüfen, Version hochzählen, Bundle, Android-Sync, Release-Commit) |
+| Nutzer | Teil B: signierte APK in Android Studio bauen |
+| KI | Teil C: Push nach `main`, Tag, GitHub-Release mit APK |
+
+Die KI baut **nie** selbst die signierte APK und fasst den Release-Keystore nicht an.
+Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers warten („APK ist fertig“).
+
+## Teil A – Release vorbereiten
+
+1. **Ausgangslage prüfen**
+   - `git status` muss sauber sein, sonst nachfragen.
+   - Auf `main` arbeiten (oder einem Branch, der danach per Fast-Forward nach `main` geht): `git fetch origin && git merge --ff-only origin/main`.
+   - `python3 scripts/bump-version.py --show` zeigt den aktuellen Stand.
+2. **Versionsnummer festlegen**
+   - Neue Funktionen (`**Added**` im Changelog) → Minor erhöhen: `0.19.0-beta` → `0.20.0-beta`.
+   - Nur Korrekturen/Verbesserungen → Patch erhöhen: `0.19.0-beta` → `0.19.1-beta`.
+   - Vorschlag dem Nutzer nennen und bestätigen lassen.
+3. **Changelog prüfen** ([CHANGELOG.md](CHANGELOG.md), **auf Englisch**)
+   - Alle Änderungen seit dem letzten Tag gehören oben unter `## Unreleased`, gegliedert in `**Added**`, `**Improved**`, `**Fixed**`.
+   - Fehlendes ergänzen, Übersicht: `git log --oneline $(git describe --tags --abbrev=0)..HEAD`.
+   - Formulierung für Nutzer, nicht für Entwickler (siehe frühere Abschnitte als Vorbild).
+4. **Release-Schalter prüfen**
+   - `DEV_ACHIEVEMENTS_TAP_UNLOCK_ENABLED` in [js/achievements.js](js/achievements.js) muss `false` sein.
+   - `LAUSCHER_LEGAL_DRAFT` in [legal.js](legal.js): den Nutzer fragen, ob es `true` bleiben soll.
+5. **Version hochzählen** (nur per Skript, nie von Hand in `version.js`):
+   ```bash
+   python3 scripts/bump-version.py --name 0.20.0-beta
+   ```
+   Das macht aus `## Unreleased` den Abschnitt `## 0.20.0-beta (Build N) – JJJJ-MM-TT` und zählt die Build-Nummer +1.
+6. **Samples aktualisieren, bauen, prüfen, syncen**
+   ```bash
+   scripts/samples.sh pull
+   python3 scripts/build-sw.py
+   python3 scripts/build-mobile-bundle.py
+   python3 scripts/check-project.py
+   ./scripts/sync-android.sh --no-open
+   ```
+   `samples.sh pull` **ohne** `--if-missing`, sonst landen veraltete Klänge in der APK.
+   Schlägt der Projekt-Check fehl: anhalten, Fehler beheben oder dem Nutzer melden. Kein Release mit roten Checks.
+7. **Release-Commit** (nur geänderte Repo-Dateien, nie Samples, APKs, `lauscher-mobile.html` oder `docs/`):
+   ```bash
+   git add -A
+   git status            # kontrollieren!
+   git commit -m "Release 0.20.0-beta (Build N)"
+   ```
+   Noch **nicht** pushen.
+8. **An den Nutzer übergeben**, z. B.:
+   > Release 0.20.0-beta (Build N) ist vorbereitet und nach `~/Documents/lauscher-android` synchronisiert.
+   > Bitte jetzt in Android Studio: Build → Generate Signed App Bundle / APK → APK → release.
+   > Die Datei heißt `lauscher-0.20.0-beta-buildN-release.apk`. Sag mir Bescheid, wenn sie fertig ist.
+
+## Teil B – Nutzer baut die APK
+
+Android Studio legt sie unter `~/Documents/lauscher-android/android/app/release/` ab.
+
+## Teil C – Veröffentlichen
+
+1. **APK prüfen:** Datei mit dem richtigen Namen (Version **und** Build) muss existieren:
+   ```bash
+   ls -l ~/Documents/lauscher-android/android/app/release/lauscher-0.20.0-beta-buildN-release.apk
+   ```
+2. **Push nach `main`** (löst das GitHub-Pages-Deployment aus):
+   ```bash
+   git push origin HEAD:main
+   ```
+   Wird der Push abgelehnt (main ist weiter): `git pull --rebase origin main`, Checks erneut laufen lassen, dann pushen. Nie `--force`.
+3. **Annotierten Tag setzen und pushen:**
+   ```bash
+   git tag -a v0.20.0-beta -m "Lauscher 0.20.0-beta (Build N)"
+   git push origin v0.20.0-beta
+   ```
+4. **Release-Notizen** = der Changelog-Abschnitt dieser Version **ohne** die `## …`-Überschrift:
+   ```bash
+   awk '/^## 0\.20\.0-beta /{f=1;next} /^## /{if(f)exit} f' CHANGELOG.md > /tmp/lauscher-release-notes.md
+   cat /tmp/lauscher-release-notes.md   # kontrollieren
+   ```
+5. **GitHub-Release erstellen** (Vorabversion, mit APK):
+   ```bash
+   gh release create v0.20.0-beta \
+     ~/Documents/lauscher-android/android/app/release/lauscher-0.20.0-beta-buildN-release.apk \
+     --title "Lauscher 0.20.0-beta (Build N)" \
+     --notes-file /tmp/lauscher-release-notes.md \
+     --prerelease
+   ```
+6. **Kontrolle & Abschluss**
+   - `gh release view v0.20.0-beta` (Asset muss gelistet sein).
+   - `gh run list --workflow pages.yml --limit 1` (Deployment läuft / ist grün).
+   - Dem Nutzer den Release-Link `https://github.com/jbkstr/lauscher/releases/tag/v0.20.0-beta` nennen.
+
+## Nie tun
+
+- Build-Nummer senken, `version.js` von Hand ändern oder ohne Release hochzählen.
+- APKs, Samples, `lauscher-mobile.html` oder `docs/` committen.
+- `git push --force`, Tags verschieben oder löschen, bestehende Releases überschreiben (vorher fragen).
+- Mit fehlschlagendem `scripts/check-project.py` veröffentlichen.

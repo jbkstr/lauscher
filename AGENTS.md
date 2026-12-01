@@ -12,6 +12,7 @@ Die vollständigen Konventionen, Layout-Regeln, i18n-Details und Release-Abläuf
   2. `python3 scripts/build-mobile-bundle.py`
   3. `python3 scripts/check-project.py`
   4. `./scripts/sync-android.sh --no-open`
+- **Releases:** immer exakt nach [RELEASING.md](RELEASING.md) (Schritt für Schritt, mit Pause für den APK-Build durch den Nutzer).
 - Neue JS-/CSS-Dateien nur in [index.html](index.html) einbinden – sowohl `scripts/build-sw.py`, `scripts/build-mobile-bundle.py` als auch `scripts/sync-android.sh` und `scripts/check-project.py` lesen sie dort automatisch aus.
 
 ## Modul- & Dateikarte
