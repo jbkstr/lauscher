@@ -14135,19 +14135,23 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 /* Tuner passt ohne Scrollen auf eine Seite (zusammengeführt, vorher über ~300 Zeilen verteilt).
    Aufbau der Hauptkarte: Zeigerinstrument in voller Breite, Höhe zwischen Skalenbogen (300:118) und
    ganzem Instrument (300:180) – js/tuner.js (updateTunerGaugeViewBox) passt den sichtbaren Ausschnitt an.
-   Das Spektrum ist ein schmaler Streifen; übriger Platz verteilt sich gleichmäßig. */
+   Das Spektrum ist ein schmaler Streifen; übriger Platz verteilt sich gleichmäßig.
+   Die Hauptkarte ist ein Größen-Container (tunermain) und verdichtet sich bei wenig Höhe stufenweise
+   (Regeln nach dem ≤ 600-px-Block). Erst unter ihrer Mindesthöhe scrollt die Ansicht – als Notreserve
+   für sehr kleine Fenster (z. B. 320×480), statt dass Inhalte übereinanderliegen. */
 #viewTuner {
-  overflow-y: hidden;
+  overflow-y: auto;
   gap: 0.55rem;
   padding-bottom: 0.25rem;
 }
 #viewTuner .tuner-main-card {
   flex: 1 1 auto;
-  min-height: 0;
+  /* Kleinste Höhe, in der die dichteste Stufe (inkl. dreizeiligem Hinweis & Strobe) noch passt */
+  min-height: 238px;
   gap: 0.4rem;
   padding: 0.6rem 0.75rem 0.7rem;
   justify-content: space-evenly;
-  container-type: inline-size;
+  container: tunermain / size;
 }
 #viewTuner .tuner-display {
   flex: 0 1 auto;
@@ -14162,6 +14166,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   aspect-ratio: auto;
   min-height: min(38cqw, 120px);
   max-height: min(57cqw, 250px);
+}
+#viewTuner .tuner-strobe-wrap {
+  flex: 0 1 auto;
+  min-height: 52px;
 }
 #viewTuner .tuner-readout {
   flex: 0 0 auto;
@@ -14211,6 +14219,19 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
   gap: 0.4rem;
 }
+/* Kontext-Zeile (Spreizung, Sweetened, Transposition): Bei langen Beschriftungen (z. B. ar bei 320 px
+   oder in der schmalen Querformat-Spalte) rutscht der Umschalter unter die Beschriftung, statt aus der
+   Karte zu laufen. Segmente bleiben gleich breit, werden aber nie schmaler als ihr Text. */
+#viewTuner .tuner-context-row {
+  flex-wrap: wrap;
+  row-gap: 0.22rem;
+}
+#viewTuner .tuner-ctx-group {
+  min-width: 0;
+}
+#viewTuner .tuner-ctx-btn {
+  min-width: max-content;
+}
 /* Beschriftung der Auswahllisten nur für Screenreader – die Listen sprechen für sich */
 #viewTuner .tuner-select-label {
   position: absolute;
@@ -14242,14 +14263,24 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   padding-left: 0.2rem;
   padding-right: 0.2rem;
 }
+/* Reicht die Breite nicht (z. B. 320 px mit fr/es/it/pl oder die schmale Querformat-Spalte), rutscht
+   der Kammerton-Stepper rechtsbündig in die nächste Zeile, statt dass der Text des Referenzton-Knopfs
+   über ihn läuft */
 #viewTuner .tuner-tools-row {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: 0.4rem;
 }
 #viewTuner .tuner-ref-btn {
-  flex: 0 1 auto;
-  min-width: 0;
+  flex: 0 0 auto;
+  max-width: 100%;
   white-space: nowrap;
+}
+#viewTuner .tuner-ref-btn svg {
+  flex: 0 0 auto;
+}
+#viewTuner .tuner-a4-stepper {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
 }
 #viewTuner .tuner-a4-value {
   min-width: 5.6em;
@@ -14268,6 +14299,49 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 @media (max-width: 420px) {
   #viewTuner .tuner-a4-label {
     display: none;
+  }
+}
+/* Schmale Handys (≤ 360 px): Referenzton-Knopf und Kammerton-Stepper rücken zusammen, das
+   Lautsprecher-Symbol entfällt – so bleibt die Zeile in fast allen Sprachen einzeilig (ein Umbruch
+   kostet sonst ~38 px Höhe, die der Tuner im Hochformat nicht hat) */
+@media (max-width: 360px) {
+  #viewTuner .tuner-tools-row {
+    gap: 0.3rem;
+  }
+  #viewTuner .tuner-ref-btn {
+    padding-inline: 0.5rem;
+  }
+  #viewTuner .tuner-ref-btn svg {
+    display: none;
+  }
+  #viewTuner .tuner-a4-stepper {
+    gap: 0.2rem;
+  }
+  #viewTuner .tuner-a4-value {
+    min-width: 5.2em;
+  }
+}
+/* Flache Bildschirme. Reihenfolge: allgemein (≤ 680 px) → speziell (≤ 600 px) → Handy-Querformat,
+   damit jeweils die engere Regel gewinnt (v. a. die Mindesthöhe des Zeigers; sonst überlappt die
+   Notenblase z. B. bei 375×548 den Spektrum-Streifen bzw. im Querformat wird der Startknopf abgeschnitten) */
+@media (max-height: 680px) {
+  #viewTuner .tuner-gauge {
+    min-height: min(30cqw, 92px);
+  }
+  #viewTuner .tuner-setup-card {
+    gap: 0.34rem;
+    padding: 0.48rem 0.68rem;
+  }
+  #viewTuner .tuner-strobe-wrap {
+    height: calc(clamp(54px, 11vh, 84px) + 0.56rem + 3px);
+    margin: 0.22rem 0 0.28rem;
+  }
+  #viewTuner .tuner-dropdown-host .multi-dropdown-trigger {
+    min-height: 36px;
+    padding: 0.34rem 0.56rem;
+  }
+  #viewTuner .tuner-mode-btn {
+    padding: 0.34rem;
   }
 }
 /* Sehr flache Bildschirme: weitere Reserve */
@@ -14289,14 +14363,49 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     height: 38px;
   }
 }
+/* Verdichtung nach tatsächlicher Höhe der Hauptkarte (Inhaltshöhe; hängt von Fenster, Instrument –
+   z. B. Saiten-Chips der Gitarre –, Sprache und Hinweistext ab). Grenzen so gewählt, dass auch ein
+   dreizeiliger Hinweis bei Mindesthöhe von Zeiger/Strobe nicht mit dem Spektrum überlappt.
+   Stufe 1: Notenblase und Cent-/Hz-Zeile nebeneinander (spart ~20 px). */
+@container tunermain (max-height: 330px) {
+  #viewTuner .tuner-readout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem 0.45rem;
+    margin-top: 0;
+  }
+  #viewTuner .tuner-note-bubble {
+    min-width: 84px;
+  }
+  #viewTuner .tuner-gauge {
+    min-height: 56px;
+  }
+}
+/* Stufe 2: Spektrum ausblenden (wie im flachen Querformat) – Zeiger bzw. Strobe behalten Vorrang */
+@container tunermain (max-height: 270px) {
+  #viewTuner .tuner-spectrum-wrap {
+    display: none;
+  }
+  #viewTuner .tuner-gauge {
+    min-height: 52px;
+  }
+  #viewTuner .tuner-strobe-wrap {
+    margin-block: 0.1rem;
+  }
+}
 
-/* Handy-Querformat für Tuner: 2-Spalten-Layout (Zeigerinstrument links, Einstellungen rechts),
-   damit #tunerDisplay nie kollabiert und Nadel/Notenblase/Startknopf sauber getrennt bleiben. */
+/* Handy-Querformat für Tuner: 2-Spalten-Layout (Zeigerinstrument links, Einstellungen rechts).
+   Links bekommt das Zeigerinstrument (bzw. Strobe) nur den Restplatz und schrumpft bis auf eine
+   Mindesthöhe; Leiste, Notenblase, Status und Startknopf behalten ihre Höhe. Reicht selbst das
+   nicht (sehr flache Fenster), wächst die Zeile mit dem Mindestinhalt mit und die Ansicht scrollt –
+   abgeschnitten wird nichts. */
 @media (orientation: landscape) and (max-height: 540px) {
   #viewTuner {
     display: grid;
     grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(auto, 1fr) auto;
     gap: 0.4rem 0.62rem;
     align-items: stretch;
     overflow-y: auto;
@@ -14314,24 +14423,37 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     justify-content: space-between;
     gap: 0.22rem;
     padding: 0.4rem 0.56rem;
-    min-height: 0;
-    overflow: hidden;
+    min-height: auto;
+    overflow: visible;
+    /* Nur Breiten-Container: Die Höhe der Karte muss hier vom Inhalt abhängen dürfen (Scroll-Notreserve),
+       die Höhen-Stufen des Hochformats greifen dadurch nicht */
+    container-type: inline-size;
   }
   #viewTuner .tuner-display {
-    flex: 1 0 auto;
-    min-height: 112px;
+    flex: 1 1 auto;
+    min-height: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 0.14rem;
   }
+  #viewTuner .tuner-display-bar {
+    flex: 0 0 auto;
+    min-height: 24px;
+    margin-bottom: 0;
+  }
+  /* Basis 0: Das Instrument zählt nur mit seiner Mindesthöhe und füllt dann den Restplatz */
   #viewTuner .tuner-gauge {
-    flex: 1 1 auto;
-    min-height: 76px;
+    flex: 1 1 0px;
+    min-height: 56px;
     max-height: 148px;
   }
   #viewTuner .tuner-strobe-wrap {
-    min-height: 56px;
+    flex: 1 1 0px;
+    height: auto;
+    min-height: 52px;
+    max-height: 132px;
+    margin: 0.08rem 0;
   }
   #viewTuner .tuner-readout {
     flex: 0 0 auto;
@@ -14376,7 +14498,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     gap: 0.34rem;
     padding: 0.44rem 0.58rem;
     overflow: visible;
-    min-height: 0;
+    min-height: auto;
   }
   #viewTuner .tuner-select-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -14410,8 +14532,16 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     padding-top: 0.38rem;
     font-size: 0.76rem;
   }
+  /* Schmale rechte Spalte: etwas enger, damit Referenzton & Stepper öfter in eine Zeile passen
+     (Umbruch-Regeln siehe #viewTuner .tuner-tools-row oben) */
   #viewTuner .tuner-tools-row {
     gap: 0.3rem;
+  }
+  #viewTuner .tuner-ref-btn {
+    padding-inline: 0.66rem;
+  }
+  #viewTuner .tuner-a4-stepper {
+    gap: 0.22rem;
   }
   #viewTuner .tuner-a4-label {
     display: none;
@@ -14431,12 +14561,16 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   #viewTuner .tuner-spectrum-wrap {
     display: none;
   }
-  #viewTuner .tuner-display {
-    min-height: 96px;
+  #viewTuner .tuner-display-bar {
+    min-height: 22px;
   }
   #viewTuner .tuner-gauge {
-    min-height: 64px;
+    min-height: 52px;
     max-height: 132px;
+  }
+  #viewTuner .tuner-strobe-wrap {
+    min-height: 48px;
+    max-height: 112px;
   }
   #viewTuner .tuner-status {
     font-size: 0.76rem;
@@ -14575,8 +14709,12 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .tuner-strobe-wrap.hidden {
   display: none;
 }
+/* Die Höhe sitzt am Rahmen, die Canvas füllt ihn absolut – so kann das Strobe-Band wie der Zeiger
+   schrumpfen (Flex), ohne dass die Canvas herausragt. Rahmenhöhe = Bandhöhe + Innenabstand + Rand. */
 .tuner-strobe-wrap {
+  position: relative;
   width: 100%;
+  height: calc(clamp(64px, 13.5vh, 112px) + 0.56rem + 3px);
   margin: 0.35rem 0 0.45rem;
   border-radius: var(--radius-md);
   background: var(--surface-warm);
@@ -14588,9 +14726,12 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   border-color: var(--sage-strong);
 }
 .tuner-strobe {
+  position: absolute;
+  top: 0.28rem;
+  left: 0.2rem;
   display: block;
-  width: 100%;
-  height: clamp(64px, 13.5vh, 112px);
+  width: calc(100% - 0.4rem);
+  height: calc(100% - 0.56rem);
 }
 
 .tuner-context-row {
@@ -14669,29 +14810,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   line-height: 1;
   color: var(--raccoon-muted);
   font-variant-numeric: tabular-nums;
-}
-
-@media (max-height: 680px) {
-  #viewTuner .tuner-gauge {
-    min-height: min(30cqw, 92px);
-  }
-  #viewTuner .tuner-setup-card {
-    gap: 0.34rem;
-    padding: 0.48rem 0.68rem;
-  }
-  #viewTuner .tuner-strobe-wrap {
-    margin: 0.22rem 0 0.28rem;
-  }
-  #viewTuner .tuner-strobe {
-    height: clamp(54px, 11vh, 84px);
-  }
-  #viewTuner .tuner-dropdown-host .multi-dropdown-trigger {
-    min-height: 36px;
-    padding: 0.34rem 0.56rem;
-  }
-  #viewTuner .tuner-mode-btn {
-    padding: 0.34rem;
-  }
 }
 
 /* Rhythmus-Stufensymbole: gezeichnete Noten & Taktangaben, mittig und kreisfüllend */

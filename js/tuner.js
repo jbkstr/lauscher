@@ -1394,6 +1394,8 @@ function syncTunerSetupUI() {
   renderTunerStrings();
   updateTunerGaugeZone();
   renderTunerReadout(null);
+  // Saiten-/Oktav-Raster des Ruhe-Spektrums passt zum gewählten Instrument
+  if (!_tuner.running) drawTunerSpectrum(0, null, false);
   if (state.currentView === "tuner") state.updateHeaderSubtext();
 }
 
@@ -2508,10 +2510,18 @@ function bindTunerControls() {
     if (gauge) new ResizeObserver(() => updateTunerGaugeViewBox()).observe(gauge);
     const strobe = document.getElementById("tunerStrobe");
     if (strobe) new ResizeObserver(() => drawTunerStrobe(0)).observe(strobe);
+    // Ruhe-Spektrum neu zeichnen, wenn die Canvas ihre Größe ändert – auch beim Wiedereinblenden,
+    // nachdem die Verdichtung im flachen Hoch-/Querformat sie ausgeblendet hatte (läuft der Tuner,
+    // zeichnet die Mess-Schleife ohnehin jedes Bild neu)
+    const spectrum = document.getElementById("tunerSpectrum");
+    if (spectrum) new ResizeObserver(() => {
+      if (!_tuner.running) drawTunerSpectrum(0, null, false);
+    }).observe(spectrum);
   } else {
     window.addEventListener("resize", () => {
       updateTunerGaugeViewBox();
       drawTunerStrobe(0);
+      if (!_tuner.running) drawTunerSpectrum(0, null, false);
     });
   }
   document.addEventListener("visibilitychange", () => {
