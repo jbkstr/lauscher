@@ -2398,24 +2398,16 @@ function openCategoryPage(categoryKey, options = {}) {
 
   markBeginnerExerciseNodes(container);
 
-  // „So funktioniert’s“-Button bleibt auf der Hauptseite der jeweiligen Übungskategorie
+  // „So funktioniert’s“-Button + direkter Wissensmodul-Link auf der Hauptseite jeder Übungskategorie
   if (isCategoryMainPage) {
-    const chordsKnowledgeBtnHtml = categoryKey === "chords" ? `
+    const kRefInfo = getCategoryKnowledgeRefInfo(categoryKey);
+    const knowledgeRefBtnHtml = kRefInfo ? `
         <button id="openCategoryKnowledgeRefBtn" class="category-help-btn" type="button">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
             <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
           </svg>
-          <span>${tr("Wissen: Akkorde", "Theory: Chords", {
-            fr: "Théorie : Accords",
-            es: "Teoría: Acordes",
-            it: "Teoria: Accordi",
-            pl: "Teoria: Akordy",
-            tr: "Teori: Akorlar",
-            uk: "Теорія: Акорди",
-            ur: "تھیوری: کارڈز",
-            ar: "النظرية: التآلفات"
-          })}</span>
+          <span>${kRefInfo.shortLabel}</span>
         </button>` : "";
     container.insertAdjacentHTML("beforeend", `
       <div class="category-help-footer">
@@ -2426,7 +2418,7 @@ function openCategoryPage(categoryKey, options = {}) {
             <line x1="12" y1="17" x2="12.01" y2="17"/>
           </svg>
           <span>${tr("So funktioniert’s", "How It Works")}</span>
-        </button>${chordsKnowledgeBtnHtml}
+        </button>${knowledgeRefBtnHtml}
       </div>
     `);
 
@@ -2434,7 +2426,9 @@ function openCategoryPage(categoryKey, options = {}) {
       openCategoryHelpPage(categoryKey);
     });
     document.getElementById("openCategoryKnowledgeRefBtn")?.addEventListener("click", () => {
-      if (typeof openKnowledgeRef === "function") openKnowledgeRef("chords", { returnView: "category" });
+      if (kRefInfo && typeof openKnowledgeRef === "function") {
+        openKnowledgeRef(kRefInfo.refKey, { returnView: "category" });
+      }
     });
   }
 
@@ -2457,6 +2451,145 @@ function openCategoryPage(categoryKey, options = {}) {
 }
 
 /**
+ * Ordnet jeder Übungskategorie ihr passendes Theorie-Wissensmodul zu (für direkte Querverweise).
+ */
+function getCategoryKnowledgeRefInfo(categoryKey) {
+  const map = {
+    interval: {
+      refKey: "intervals",
+      shortLabel: tr("Wissen: Intervalle", "Theory: Intervals", {
+        fr: "Théorie : Intervalles", es: "Teoría: Intervalos", it: "Teoria: Intervalli",
+        pl: "Teoria: Interwały", tr: "Teori: Aralıklar", uk: "Теорія: Інтервали",
+        ur: "تھیوری: انٹرولز", ar: "النظرية: المسافات"
+      }),
+      openLabel: tr("Wissensmodul: Intervalle öffnen →", "Open Intervals Reference →", {
+        fr: "Ouvrir la fiche Intervalles →", es: "Abrir guía de Intervalos →", it: "Apri guida Intervalli →",
+        pl: "Otwórz poradnik Interwały →", tr: "Aralıklar rehberini aç →", uk: "Відкрити довідник «Інтервали» →",
+        ur: "انٹرولز گائیڈ کھولیں →", ar: "فتح مرجع المسافات →"
+      })
+    },
+    chords: {
+      refKey: "chords",
+      shortLabel: tr("Wissen: Akkorde", "Theory: Chords", {
+        fr: "Théorie : Accords", es: "Teoría: Acordes", it: "Teoria: Accordi",
+        pl: "Teoria: Akordy", tr: "Teori: Akorlar", uk: "Теорія: Акорди",
+        ur: "تھیوری: کارڈز", ar: "النظرية: التآلفات"
+      }),
+      openLabel: tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
+        fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →",
+        pl: "Otwórz poradnik Akordy →", tr: "Akorlar rehberini aç →", uk: "Відкрити довідник «Акорди» →",
+        ur: "کارڈز گائیڈ کھولیں →", ar: "فتح مرجع التآلفات →"
+      })
+    },
+    cadence: {
+      refKey: "cadences",
+      shortLabel: tr("Wissen: Kadenzen", "Theory: Cadences", {
+        fr: "Théorie : Cadences", es: "Teoría: Cadencias", it: "Teoria: Cadenze",
+        pl: "Teoria: Kadencje", tr: "Teori: Kadanslar", uk: "Теорія: Каданси",
+        ur: "تھیوری: کیڈینسز", ar: "النظرية: القفلات"
+      }),
+      openLabel: tr("Wissensmodul: Kadenzen öffnen →", "Open Cadences Reference →", {
+        fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →",
+        pl: "Otwórz poradnik Kadencje →", tr: "Kadanslar rehberini aç →", uk: "Відкрити довідник «Каданси» →",
+        ur: "کیڈینسز گائیڈ کھولیں →", ar: "فتح مرجع القفلات →"
+      })
+    },
+    solfege: {
+      refKey: "solfege",
+      shortLabel: tr("Wissen: Solfège", "Theory: Solfège", {
+        fr: "Théorie : Solfège", es: "Teoría: Solfeo", it: "Teoria: Solfeggio",
+        pl: "Teoria: Solfeż", tr: "Teori: Solfej", uk: "Теорія: Сольфеджіо",
+        ur: "تھیوری: سولفیج", ar: "النظرية: الصولفيج"
+      }),
+      openLabel: tr("Wissensmodul: Solfège öffnen →", "Open Solfège Reference →", {
+        fr: "Ouvrir la fiche Solfège →", es: "Abrir guía de Solfeo →", it: "Apri guida Solfeggio →",
+        pl: "Otwórz poradnik Solfeż →", tr: "Solfej rehberini aç →", uk: "Відкрити довідник «Сольфеджіо» →",
+        ur: "سولفیج گائیڈ کھولیں →", ar: "فتح مرجع الصولفيج →"
+      })
+    },
+    modes: {
+      refKey: "modes",
+      shortLabel: tr("Wissen: Modi", "Theory: Modes", {
+        fr: "Théorie : Modes", es: "Teoría: Modos", it: "Teoria: Modi",
+        pl: "Teoria: Skale i mody", tr: "Teori: Modlar", uk: "Теорія: Лади",
+        ur: "تھیوری: موڈز", ar: "النظرية: الأنماط"
+      }),
+      openLabel: tr("Wissensmodul: Modi öffnen →", "Open Modes Reference →", {
+        fr: "Ouvrir la fiche Modes →", es: "Abrir guía de Modos →", it: "Apri guida Modi →",
+        pl: "Otwórz poradnik Mody →", tr: "Modlar rehberini aç →", uk: "Відкрити довідник «Лади» →",
+        ur: "موڈز گائیڈ کھولیں →", ar: "فتح مرجع الأنماط →"
+      })
+    },
+    melody: {
+      refKey: "melody",
+      shortLabel: tr("Wissen: Melodie", "Theory: Melody", {
+        fr: "Théorie : Mélodie", es: "Teoría: Melodía", it: "Teoria: Melodia",
+        pl: "Teoria: Melodia", tr: "Teori: Melodi", uk: "Теорія: Мелодія",
+        ur: "تھیوری: میلوڈی", ar: "النظرية: اللحن"
+      }),
+      openLabel: tr("Wissensmodul: Melodie & Songform öffnen →", "Open Melody & Song Form Reference →", {
+        fr: "Ouvrir la fiche Mélodie & Forme →", es: "Abrir guía de Melodía y Forma →", it: "Apri guida Melodia e Forma →",
+        pl: "Otwórz poradnik Melodia i Forma →", tr: "Melodi ve Form rehberini aç →", uk: "Відкрити довідник «Мелодія та Форма» →",
+        ur: "میلوڈی اور ساخت گائیڈ کھولیں →", ar: "فتح مرجع اللحن والصيغة →"
+      })
+    },
+    rhythm: {
+      refKey: "rhythm",
+      shortLabel: tr("Wissen: Rhythmus", "Theory: Rhythm", {
+        fr: "Théorie : Rythme", es: "Teoría: Ritmo", it: "Teoria: Ritmo",
+        pl: "Teoria: Rytm", tr: "Teori: Ritim", uk: "Теорія: Ритм",
+        ur: "تھیوری: رِدھم", ar: "النظرية: الإيقاع"
+      }),
+      openLabel: tr("Wissensmodul: Rhythmus öffnen →", "Open Rhythm Reference →", {
+        fr: "Ouvrir la fiche Rythme →", es: "Abrir guía de Ritmo →", it: "Apri guida Ritmo →",
+        pl: "Otwórz poradnik Rytm →", tr: "Ritim rehberini aç →", uk: "Відкрити довідник «Ритм» →",
+        ur: "رِدھم گائیڈ کھولیں →", ar: "فتح مرجع الإيقاع →"
+      })
+    },
+    notation: {
+      refKey: "notation",
+      shortLabel: tr("Wissen: Notation", "Theory: Notation", {
+        fr: "Théorie : Notation", es: "Teoría: Notación", it: "Teoria: Notazione",
+        pl: "Teoria: Notacja", tr: "Teori: Notasyon", uk: "Теорія: Нотація",
+        ur: "تھیوری: نوٹیشن", ar: "النظرية: التدوين"
+      }),
+      openLabel: tr("Wissensmodul: Notation öffnen →", "Open Notation Reference →", {
+        fr: "Ouvrir la fiche Notation →", es: "Abrir guía de Notación →", it: "Apri guida Notazione →",
+        pl: "Otwórz poradnik Notacja →", tr: "Notasyon rehberini aç →", uk: "Відкрити довідник «Нотація» →",
+        ur: "نوٹیشن گائیڈ کھولیں →", ar: "فتح مرجع التدوين →"
+      })
+    },
+    warmup: {
+      refKey: "vocals",
+      shortLabel: tr("Wissen: Stimme", "Theory: Voice", {
+        fr: "Théorie : Voix", es: "Teoría: Voz", it: "Teoria: Voce",
+        pl: "Teoria: Głos", tr: "Teori: Ses", uk: "Теорія: Голос",
+        ur: "تھیوری: آواز", ar: "النظرية: الصوت البشري"
+      }),
+      openLabel: tr("Wissensmodul: Gesang & Stimme öffnen →", "Open Voice & Singing Reference →", {
+        fr: "Ouvrir la fiche Voix & Chant →", es: "Abrir guía de Voz y Canto →", it: "Apri guida Voce e Canto →",
+        pl: "Otwórz poradnik Głos i Śpiew →", tr: "Ses ve Şan rehberini aç →", uk: "Відкрити довідник «Голос і спів» →",
+        ur: "آواز اور گلوکاری گائیڈ کھولیں →", ar: "فتح مرجع الغناء والصوت →"
+      })
+    },
+    production: {
+      refKey: "production",
+      shortLabel: tr("Wissen: Produktion", "Theory: Production", {
+        fr: "Théorie : Production", es: "Teoría: Producción", it: "Teoria: Produzione",
+        pl: "Teoria: Produkcja", tr: "Teori: Prodüksiyon", uk: "Теорія: Продакшн",
+        ur: "تھیوری: پروڈکشن", ar: "النظرية: الإنتاج"
+      }),
+      openLabel: tr("Wissensmodul: Produktion & Mixing öffnen →", "Open Production & Mixing Reference →", {
+        fr: "Ouvrir la fiche Production & Mixage →", es: "Abrir guía de Producción y Mezcla →", it: "Apri guida Produzione e Mixing →",
+        pl: "Otwórz poradnik Produkcja i Miks →", tr: "Prodüksiyon ve Miks rehberini aç →", uk: "Відкрити довідник «Продакшн і Міксування» →",
+        ur: "پروڈکشن اور مکسنگ گائیڈ کھولیں →", ar: "فتح مرجع الإنتاج والمكساج →"
+      })
+    }
+  };
+  return map[categoryKey] || null;
+}
+
+/**
  * Baut die dedizierte Erklärseite („So funktioniert’s“) für die aktive Übungskategorie auf
  */
 function openCategoryHelpPage(categoryKey, options = {}) {
@@ -2467,18 +2600,10 @@ function openCategoryHelpPage(categoryKey, options = {}) {
   if (!container || !guide) return;
 
   state.activeCategory = categoryKey;
-  const chordsRefBtnHtml = categoryKey === "chords" ? `
-      <button id="openChordsRefFromHelpBtn" class="category-help-btn" type="button">
-        <span>${tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
-          fr: "Ouvrir la fiche Accords →",
-          es: "Abrir guía de Acordes →",
-          it: "Apri guida Accordi →",
-          pl: "Otwórz poradnik Akordy →",
-          tr: "Akorlar rehberini aç →",
-          uk: "Відкрити довідник «Акорди» →",
-          ur: "کارڈز گائیڈ کھولیں →",
-          ar: "فتح مرجع التآلفات →"
-        })}</span>
+  const kRefInfo = getCategoryKnowledgeRefInfo(categoryKey);
+  const knowledgeRefBtnHtml = kRefInfo ? `
+      <button id="openCategoryRefFromHelpBtn" class="category-help-btn" type="button">
+        <span>${kRefInfo.openLabel}</span>
       </button>` : "";
   container.innerHTML = `
     <div class="article-body">
@@ -2490,15 +2615,17 @@ function openCategoryHelpPage(categoryKey, options = {}) {
     <div class="category-help-footer">
       <button id="closeCategoryHelpBtn" class="category-help-btn" type="button">
         <span>${tr("← Zurück zur Übungsauswahl", "← Back to Exercises")}</span>
-      </button>${chordsRefBtnHtml}
+      </button>${knowledgeRefBtnHtml}
     </div>
   `;
 
   document.getElementById("closeCategoryHelpBtn")?.addEventListener("click", () => {
     navigateBackFromUI();
   });
-  document.getElementById("openChordsRefFromHelpBtn")?.addEventListener("click", () => {
-    if (typeof openKnowledgeRef === "function") openKnowledgeRef("chords", { returnView: "category" });
+  document.getElementById("openCategoryRefFromHelpBtn")?.addEventListener("click", () => {
+    if (kRefInfo && typeof openKnowledgeRef === "function") {
+      openKnowledgeRef(kRefInfo.refKey, { returnView: "category" });
+    }
   });
 
   if (!options.refreshOnly) {

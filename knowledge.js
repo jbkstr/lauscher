@@ -56,12 +56,12 @@ function ensureKnowledgeLanguageLoaded(lang, onLoaded) {
 
 function pickLocalizedKnowledgeData(deValue, enValue, frValue, dataKey) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
-  if (dataKey && LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.data?.[dataKey] !== undefined) {
+  if (dataKey && LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.data?.[dataKey] != null) {
     return LOCALIZED_KNOWLEDGE_BY_LANG[lang].data[dataKey];
   }
-  if (lang === "fr" && typeof frValue !== "undefined") return frValue;
-  if (lang === "en" && typeof enValue !== "undefined") return enValue;
-  if (lang !== "de" && typeof enValue !== "undefined") return enValue;
+  if (lang === "fr" && frValue != null) return frValue;
+  if (lang === "en" && enValue != null) return enValue;
+  if (lang !== "de" && enValue != null) return enValue;
   return deValue;
 }
 
@@ -6218,8 +6218,8 @@ const CHORDS_REFERENCE_COPY_DE = {
 function getLocalizedChordsEncyclopedia() {
   return pickLocalizedKnowledgeData(
     CHORDS_ENCYCLOPEDIA,
-    typeof CHORDS_ENCYCLOPEDIA_EN !== "undefined" ? CHORDS_ENCYCLOPEDIA_EN : null,
-    typeof CHORDS_ENCYCLOPEDIA_FR !== "undefined" ? CHORDS_ENCYCLOPEDIA_FR : null,
+    typeof CHORDS_ENCYCLOPEDIA_EN !== "undefined" ? CHORDS_ENCYCLOPEDIA_EN : undefined,
+    typeof CHORDS_ENCYCLOPEDIA_FR !== "undefined" ? CHORDS_ENCYCLOPEDIA_FR : undefined,
     "chordsEncyclopedia"
   );
 }
@@ -6227,8 +6227,8 @@ function getLocalizedChordsEncyclopedia() {
 function getLocalizedChordsReferenceCopy() {
   return pickLocalizedKnowledgeData(
     CHORDS_REFERENCE_COPY_DE,
-    typeof CHORDS_REFERENCE_COPY_EN !== "undefined" ? CHORDS_REFERENCE_COPY_EN : null,
-    typeof CHORDS_REFERENCE_COPY_FR !== "undefined" ? CHORDS_REFERENCE_COPY_FR : null,
+    typeof CHORDS_REFERENCE_COPY_EN !== "undefined" ? CHORDS_REFERENCE_COPY_EN : undefined,
+    typeof CHORDS_REFERENCE_COPY_FR !== "undefined" ? CHORDS_REFERENCE_COPY_FR : undefined,
     "chordsReferenceCopy"
   );
 }
@@ -6425,5 +6425,454 @@ function renderChordsReferenceHTML(familyFilter = "all") {
         </div>
       </article>
     </div>
+  `;
+}
+
+// =========================================================================
+// WISSENSMODUL: PRODUKTION & MIXING (DE + gemeinsamer Renderer)
+// =========================================================================
+const PRODUCTION_REFERENCE_COPY_DE = {
+  sec1Tag: "1. Frequenz-Landkarte",
+  sec1Chip: "63 Hz → 12 kHz",
+  sec1Title: "Das Frequenzspektrum: Wo jedes Instrument zu Hause ist",
+  sec1Lead: "Unser Gehör erfasst ungefähr <strong>20 Hz bis 20 kHz</strong> – aber wir nehmen Tonhöhen und Frequenzen <strong>logarithmisch in Oktaven</strong> wahr: Eine Verdopplung der Frequenz (z. B. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) klingt jeweils nach einem gleich großen Schritt nach oben. Genau deshalb nutzen EQ-Trainings <strong>Rosa Rauschen (Pink Noise)</strong>: Es verteilt exakt gleich viel Energie auf jede Oktave. Tippe auf jedes Band, um die Anhebung im Rauschen oder den reinen Referenzton zu hören:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ Ton",
+  bands: [
+    { hz: 63,    title: "63 Hz • Subbass",       range: "20 – 80 Hz",    desc: "Mehr spürbar als hörbar: tiefes Kick-Fundament, 808-Sub und Kino-Wucht. Zu viel davon frisst sofort den gesamten Headroom und dröhnt auf kleinen Boxen." },
+    { hz: 125,   title: "125 Hz • Bass & Druck",  range: "80 – 180 Hz",   desc: "Wärme und körperlicher Punch von E-Bass, Kick-Kessel und tiefer Männerstimme. Hier entscheidet sich, ob das Fundament trägt oder wummert." },
+    { hz: 250,   title: "250 Hz • Fülle / Matsch", range: "180 – 350 Hz", desc: "Körper für Gitarren, Klavier und Gesang – aber die häufigste <strong>Matsch-Zone</strong>, wenn sich zu viele Spuren hier stapeln. Sanftes Absenken räumt sofort auf." },
+    { hz: 500,   title: "500 Hz • Holz & Karton", range: "350 – 750 Hz",  desc: "Holzige Wärme bei Akustik-Instrumenten; überbetont klingt der Mix sofort hohl, pappig oder „wie aus einem Pappkarton“." },
+    { hz: 1000,  title: "1 kHz • Kern & Nase",    range: "750 Hz – 1,5 kHz", desc: "Zentraler Ankerpunkt fast jeder Melodie – trägt auch auf winzigen Handy-Lautsprechern. Zuviel davon wirkt schnell nasal oder quäkend." },
+    { hz: 2000,  title: "2 kHz • Präsenz & Attack", range: "1,5 – 3 kHz", desc: "Sprachverständlichkeit, Plektrum-Anschlag, Snare-Knack und Durchsetzungskraft. In diesem Bereich ist das menschliche Ohr besonders empfindlich." },
+    { hz: 4000,  title: "4 kHz • Direktheit & Biss", range: "3 – 5,5 kHz", desc: "Konsonanten, Gitarren-Biss und Nähe „vor der Nase“. Vorsichtig dosieren: Zu viel lässt die Ohren schnell ermüden." },
+    { hz: 8000,  title: "8 kHz • Brillanz & Glanz", range: "6 – 10 kHz",  desc: "Scharfe S-Laute (Sibilanz um 6–7 kHz), Becken-Schimmer und frischer Studio-Glanz bei Akustikgitarre und Gesang." },
+    { hz: 12000, title: "12 kHz • Luft (Air)",    range: "10 – 16 kHz",   desc: "Offener, seidiger „Air“-Schimmer über dem gesamten Mix – wie ein frisch geöffnetes Fenster ohne Schärfe." }
+  ],
+
+  sec2Tag: "2. Equalizer (EQ) verstehen",
+  sec2Chip: "Filter • Q-Faktor • Cut vs. Boost",
+  sec2Title: "Die 4 Filterformen und die Regel „Erst aufräumen, dann färben“",
+  sec2Lead: "Ein <strong>Equalizer</strong> ist im Grunde ein feinfühliger Lautstärkeregler für einzelne Frequenzbereiche. Wer die vier Grundformen kennt, hört Eingriffe sofort gezielt heraus:",
+  sec2Items: [
+    "<strong>Low-Cut (High-Pass-Filter):</strong> Schneidet alles unterhalb einer Grenzfrequenz weg. Der wichtigste Aufräum-Filter im Mix – entfernt Griffgeräusche, Trittschall und Bass-Müll von Gesang, Gitarren, Streichern und Becken.",
+    "<strong>High-Cut (Low-Pass-Filter):</strong> Dämpft alles oberhalb einer Grenzfrequenz. Macht grelle Spuren weicher oder schiebt Hintergrund-Flächen dezent nach hinten.",
+    "<strong>Bell / Glockenfilter &amp; Q-Faktor:</strong> Hebt oder senkt rund um eine gewählte Frequenz. Der <strong>Q-Faktor</strong> bestimmt die Breite: Ein <em>kleines Q</em> (z. B. <code>0,7</code>) formt breit und musikalisch; ein <em>hohes Q</em> (z. B. <code>4–6</code>) arbeitet schmal und chirurgisch gegen einzelne Störfrequenzen.",
+    "<strong>Low- &amp; High-Shelf (Kuhschwanz):</strong> Hebt oder senkt den kompletten Bass- oder Höhenbereich gleichmäßig wie ein sanftes Plateau (z. B. +2 dB „Air“-Shelf ab 10 kHz).",
+    "<strong>Cut before Boost &amp; Maskierung:</strong> Wenn zwei Instrumente um denselben Bereich kämpfen (z. B. Kick und Bass bei 80–120 Hz), klingt sanftes <em>Absenken</em> auf der Nebenrolle fast immer sauberer als endloses Hochdrehen der Hauptrolle."
+  ],
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1,15 kHz)",
+  sec2BtnWideQ: "▶ A/B: Breiter Q (0,75)",
+  sec2BtnNarrowQ: "▶ A/B: Schmaler Q (4,6)",
+  sec2BtnCutMid: "▶ A/B: Mitten-Cut (−11 dB bei 500 Hz)",
+
+  sec3Tag: "3. Stereobild & Panorama",
+  sec3Chip: "Links • Mitte • Rechts",
+  sec3Title: "Breite schaffen, ohne dass der Mix auseinanderfällt",
+  sec3Lead: "Im <strong>Panorama</strong> verteilen wir Instrumente zwischen ganz links (<code>L 100 %</code>), der Mitte (<code>C 0 %</code>) und ganz rechts (<code>R 100 %</code>). Höre den Unterschied am besten mit Kopfhörern oder zwei Lautsprechern:",
+  sec3LeftTitle: "Was in die Mitte (Center) gehört",
+  sec3LeftText: "<strong>Kick, Bass, Snare und Hauptgesang</strong> bilden die stabile Achse im Zentrum. Tiefe Frequenzen haben viel Energie – hart links/rechts gepannt wirken sie instabil und verlieren auf Mono-Anlagen Druck.",
+  sec3RightTitle: "Was nach Links &amp; Rechts darf",
+  sec3RightText: "<strong>Begleitgitarren, Klavier/Keys, Chöre, Percussion und Gegenmelodien</strong> schaffen auf den Seiten Luft für den Gesang. Spiegelbildliche Partner (z. B. Gitarre links, Klavier rechts) halten die Waage.",
+  sec3Note: "<strong>Mono-Kompatibilität prüfen:</strong> Club-Anlagen, Bluetooth-Boxen und Handys mischen Links und Rechts oft zu <em>Mono</em> zusammen. Klingt ein extrem breiter Effekt in Mono plötzlich hohl oder dünn, löschen sich Phasenanteile gegenseitig aus.",
+  sec3BtnMono: "▶ 1. Enger Mono-Mix (alles Mitte)",
+  sec3BtnStereo: "▶ 2. Breiter Stereo-Mix (Gitarre L · Klavier R)",
+  sec3BtnPanSweep: "▶ 3. Panorama-Fahrt (Links → Mitte → Rechts)",
+
+  sec4Tag: "4. Tiefenstaffelung (Nah & Fern)",
+  sec4Chip: "Hall • Delay • Direktschall",
+  sec4Title: "Die dritte Dimension: Was vorne steht und was im Hintergrund schwebt",
+  sec4Lead: "Ein lebendiger Mix hat drei Achsen: <strong>Höhe</strong> (Frequenzen), <strong>Breite</strong> (Panorama) und <strong>Tiefe</strong> (vorne ↔ hinten). Unser Gehirn misst Entfernung im Raum anhand von drei einfachen Hinweisen:",
+  sec4Steps: [
+    "<strong>1. Trocken vs. Hall (Dry/Wet):</strong> Je mehr direkter, trockener Schall ankommt, desto näher steht der Musiker vor dir. Viel Hall (<em>Reverb</em>) schiebt ein Signal sofort weiter in den Raum zurück.",
+    "<strong>2. Helligkeit (Höhen-Dämpfung):</strong> Luft schluckt auf Distanz hohe Frequenzen. Ein höhenreiches Signal wirkt nah; ein leicht abgedunkeltes Signal (High-Cut) wirkt entfernter.",
+    "<strong>3. Pre-Delay &amp; Delay statt Dauer-Hall:</strong> Ein kurzes <em>Pre-Delay</em> (20–50 ms vor der Hallfahne) lässt Gesang trotz Raumgefühl klar vorne stehen. Rhythmische <em>Delays</em> (Echos) erzeugen oft mehr Tiefe bei deutlich weniger Matsch als große Hallfahnen."
+  ],
+  sec4BtnDry: "▶ Nah & direkt (trocken, vorn im Mix)",
+  sec4BtnWet: "▶ Fern & weich (leiser, viel Raumhall)",
+
+  sec5Tag: "5. Dynamik, Kompressor & Headroom",
+  sec5Chip: "Threshold • Ratio • Attack • Release",
+  sec5Title: "Pegel bändigen, ohne die Musik plattzudrücken",
+  sec5Lead: "<strong>Dynamik</strong> ist der Unterschied zwischen leisen und lauten Stellen. Ein <strong>Kompressor</strong> ist wie ein blitzschneller, automatischer Lautstärkeregler, der laute Spitzen sanft einfängt, damit leise Details besser hörbar bleiben:",
+  sec5Facts: [
+    { title: "Threshold (Schwelle)", text: "Ab welchem Pegel (z. B. −18 dBFS) der Kompressor überhaupt eingreift. Alles darunter bleibt unberührt." },
+    { title: "Ratio (Verhältnis)", text: "Wie stark Pegel über der Schwelle gedrückt werden: <code>2:1</code> ist sanft, <code>4:1</code> straff, ab <code>10:1</code> spricht man von einem Limiter." },
+    { title: "Attack (Ansprechzeit)", text: "Wie schnell er zupackt: <em>Schnell</em> (1–5 ms) glättet harte Spitzen; <em>langsam</em> (20–40 ms) lässt den ersten Anschlag (Punch) durch." },
+    { title: "Release (Abklingzeit)", text: "Wie schnell der Pegel wieder normal wird – am musikalischsten im Groove des Songtempos." }
+  ],
+  sec5Headroom: "<strong>Headroom &amp; digitales Clipping (<code>0 dBFS</code>):</strong> In der digitalen Welt ist <code>0 dBFS</code> die harte Decke – alles darüber verzerrt hart (Clipping). Lass beim Mischen locker <code>−6 dBFS</code> Reserve (Headroom) auf der Summe; erst ein sauber eingestellter <strong>Limiter</strong> am Schluss hebt die Gesamtlautheit sicher an.",
+
+  sec6Tag: "6. Abhör-Praxis & Gehörschutz",
+  sec6Chip: "Fletcher-Munson & Pausen",
+  sec6Title: "Warum leises Hören deine Ohren und deine Mixe schützt",
+  sec6Steps: [
+    "<strong>Die Lautheits-Falle (Fletcher-Munson-Effekt):</strong> Bei höherer Lautstärke nimmt das menschliche Ohr Bässe und Höhen automatisch stärker wahr. Deshalb klingt „1 dB lauter“ beim A/B-Test fast immer besser – gleiche die Lautstärke beim Vergleichen also immer an!",
+    "<strong>Leise gegenhören:</strong> Drehe den Mix kurz auf Zimmerlautstärke herunter. Bleiben Gesang, Snare und Hauptmelodie klar verständlich, stimmt die Balance.",
+    "<strong>Gehörschutz &amp; Pausen:</strong> Nach 30–45 Minuten konzentriertem Hören gewöhnen sich die Ohren an zu grelle Höhen oder zu viel Bass. Schon 5 Minuten echte Stille kalibrieren dein Gehör neu – und bewahren deine Hörgesundheit langfristig."
+  ],
+  sec6JumpArticle: "Artikel: Bauch, Kante & Luft →",
+  sec6JumpPhysics: "Zu Physik & Klang →",
+  sec6JumpArranging: "Zu Arrangieren →"
+};
+
+function getLocalizedProductionReferenceCopy() {
+  return pickLocalizedKnowledgeData(
+    PRODUCTION_REFERENCE_COPY_DE,
+    typeof PRODUCTION_REFERENCE_COPY_EN !== "undefined" ? PRODUCTION_REFERENCE_COPY_EN : undefined,
+    typeof PRODUCTION_REFERENCE_COPY_FR !== "undefined" ? PRODUCTION_REFERENCE_COPY_FR : undefined,
+    "productionReferenceCopy"
+  );
+}
+
+function renderProductionReferenceHTML() {
+  const copy = getLocalizedProductionReferenceCopy();
+  return `
+    <!-- 1. Frequenz-Landkarte -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">${copy.sec1Tag}</span>
+        <span class="k-ratio-chip" dir="ltr">${copy.sec1Chip}</span>
+      </div>
+      <h4>${copy.sec1Title}</h4>
+      <p>${copy.sec1Lead}</p>
+      <div class="prod-band-grid">
+        ${copy.bands.map(b => `
+          <div class="prod-band-card">
+            <div class="prod-band-head">
+              <span class="prod-band-hz">${b.title}</span>
+              <span class="prod-band-range" dir="ltr">${b.range}</span>
+            </div>
+            <p class="prod-band-desc">${b.desc}</p>
+            <div class="prod-band-actions">
+              <button type="button" class="btn-tool" data-play-eq-noise="${b.hz}">${copy.btnEqAb}</button>
+              <button type="button" class="btn-tool" data-play-prod-tone="${b.hz}">${copy.btnTone}</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </article>
+
+    <!-- 2. Equalizer (EQ) verstehen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">${copy.sec2Tag}</span>
+        <span class="k-ratio-chip">${copy.sec2Chip}</span>
+      </div>
+      <h4>${copy.sec2Title}</h4>
+      <p>${copy.sec2Lead}</p>
+      <ul class="k-physics-list">
+        ${copy.sec2Items.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-prod-filter="lowcut">${copy.sec2BtnLowcut}</button>
+        <button type="button" class="btn-tool" data-play-prod-filter="highcut">${copy.sec2BtnHighcut}</button>
+        <button type="button" class="btn-tool" data-play-prod-filter="wide-q">${copy.sec2BtnWideQ}</button>
+        <button type="button" class="btn-tool" data-play-prod-filter="narrow-q">${copy.sec2BtnNarrowQ}</button>
+        <button type="button" class="btn-tool" data-play-prod-filter="cut-mid">${copy.sec2BtnCutMid}</button>
+      </div>
+    </article>
+
+    <!-- 3. Stereobild & Panorama -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">${copy.sec3Tag}</span>
+        <span class="k-ratio-chip">${copy.sec3Chip}</span>
+      </div>
+      <h4>${copy.sec3Title}</h4>
+      <p>${copy.sec3Lead}</p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>${copy.sec3LeftTitle}</h5>
+          <p>${copy.sec3LeftText}</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>${copy.sec3RightTitle}</h5>
+          <p>${copy.sec3RightText}</p>
+        </div>
+      </div>
+      <div class="k-meta-box" style="margin-top:0.5rem;">
+        <div>${copy.sec3Note}</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-prod-demo="mono-mix">${copy.sec3BtnMono}</button>
+        <button type="button" class="btn-tool" data-play-prod-demo="stereo-mix">${copy.sec3BtnStereo}</button>
+        <button type="button" class="btn-tool" data-play-prod-demo="pan-sweep">${copy.sec3BtnPanSweep}</button>
+      </div>
+    </article>
+
+    <!-- 4. Tiefenstaffelung -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">${copy.sec4Tag}</span>
+        <span class="k-ratio-chip">${copy.sec4Chip}</span>
+      </div>
+      <h4>${copy.sec4Title}</h4>
+      <p>${copy.sec4Lead}</p>
+      <ul class="article-steps-list">
+        ${copy.sec4Steps.map(step => `<li>${step}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-prod-demo="depth-dry">${copy.sec4BtnDry}</button>
+        <button type="button" class="btn-tool" data-play-prod-demo="depth-wet">${copy.sec4BtnWet}</button>
+      </div>
+    </article>
+
+    <!-- 5. Dynamik, Kompressor & Headroom -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
+        <span class="k-ratio-chip" dir="ltr">${copy.sec5Chip}</span>
+      </div>
+      <h4>${copy.sec5Title}</h4>
+      <p>${copy.sec5Lead}</p>
+      <div class="physics-fact-grid">
+        ${copy.sec5Facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+      <div class="k-meta-box" style="margin-top:0.55rem;">
+        <div>${copy.sec5Headroom}</div>
+      </div>
+    </article>
+
+    <!-- 6. Abhör-Praxis, Gehörschutz & Querverweise -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">${copy.sec6Tag}</span>
+        <span class="k-ratio-chip">${copy.sec6Chip}</span>
+      </div>
+      <h4>${copy.sec6Title}</h4>
+      <ul class="article-steps-list">
+        ${copy.sec6Steps.map(step => `<li>${step}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-open-article-link="art-frequency-words">${copy.sec6JumpArticle}</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">${copy.sec6JumpPhysics}</button>
+        <button type="button" class="btn-tool" data-jump-ref="arranging">${copy.sec6JumpArranging}</button>
+      </div>
+    </article>
+  `;
+}
+
+// =========================================================================
+// WISSENSMODUL: MELODIE, PHRASIERUNG & SONGFORM (DE + gemeinsamer Renderer)
+// =========================================================================
+const MELODY_REFERENCE_COPY_DE = {
+  sec1Tag: "1. Schritt, Sprung & Kontur",
+  sec1Chip: "Warum Melodien im Ohr bleiben",
+  sec1Title: "Was eine unvergessliche Melodie ausmacht",
+  sec1Lead: "Die stärksten Melodien der Musikgeschichte klingen mühelos singbar – und das ist kein Zufall. Sie folgen einem einfachen Gleichgewicht aus <strong>ruhigen Tonschritten</strong> (Sekunden) und wenigen, gezielten <strong>Sprüngen</strong> als emotionalem Ausrufezeichen:",
+  sec1LeftTitle: "Schritte tragen den Fluss",
+  sec1LeftText: "Bewegt sich eine Melodie überwiegend stufenweise (z. B. <code>Do – Re – Mi – Fa – Sol</code>), folgt das Ohr ihr mühelos wie einem gesprochenen Satz. Schritte erzeugen Nähe und Sanglichkeit.",
+  sec1RightTitle: "Sprünge setzen Höhepunkte",
+  sec1RightText: "Ein großer Sprung nach oben (Quarte, Quinte, Sexte oder Oktave) öffnet plötzlich den Raum und sorgt für Gänsehaut – besonders wirkungsvoll, wenn die Melodie danach <strong>stufenweise in Gegenrichtung</strong> wieder ausgleicht.",
+  sec1Contours: "<strong>Die 4 klassischen Melodiekonturen:</strong> <em>Bogen</em> (steigt zum Höhepunkt und fällt ruhig ab – der Evergreen), <em>Welle</em> (pendelt sanft auf und ab), <em>Aufstieg</em> (baut Spannung zum Refrain auf) und <em>Abstieg</em> (seufzend, entspannend).",
+  sec1BtnStepwise: "▶ Singbare Bogen-Melodie (Schritte + gezielter Sprung)",
+  sec1BtnJumpy: "▶ Kontrast: Nur weite Sprünge (unruhig & schwer zu merken)",
+
+  sec2Tag: "2. Motiv, Variation & Sequenz",
+  sec2Chip: "Aus 3 Tönen wird ein Song",
+  sec2Title: "Wiederholung mit kleiner Änderung: Das Geheimnis von Ohrwürmern",
+  sec2Lead: "Ein <strong>Motiv</strong> ist die kleinste erkennbare musikalische Idee – oft nur 3 bis 5 Töne mit einem griffigen Rhythmus (denke an das legendäre <em>Ta-ta-ta-taaa</em> aus Beethovens 5. Sinfonie). Gute Melodien werfen nicht alle zwei Takte neue Ideen in den Raum, sondern <strong>entwickeln ein einziges Motiv</strong> weiter:",
+  sec2Items: [
+    "<strong>Wörtliche Wiederholung:</strong> Das Ohr liebt Wiedererkennung! Ein Motiv zweimal zu bringen, verankert es sofort im Gedächtnis.",
+    "<strong>Sequenz (Stufenweise Versetzung):</strong> Dasselbe Motiv wandert eine Tonstufe höher oder tiefer weiter (z. B. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>). So entsteht Vorwärtsdrang bei maximaler Vertrautheit.",
+    "<strong>Rhythmische Variation:</strong> Dieselben Töne mit neuem Rhythmus (Synkope, Punktierung oder Pause) klingen sofort frisch, bleiben aber verwandt.",
+    "<strong>Höhepunkt (Climax):</strong> Beim dritten Anlauf bricht die Melodie aus dem Muster aus und erreicht ihren höchsten oder ausdrucksstärksten Ton."
+  ],
+  sec2BtnSeq: "▶ Motiv-Sequenz (gleiche Figur steigt aufwärts)",
+  sec2BtnVar: "▶ Motiv + rhythmische Variation (gleiche Töne, neuer Groove)",
+
+  sec3Tag: "3. Phrasierung & Frage–Antwort",
+  sec3Chip: "Vordersatz • Nachsatz • Atem",
+  sec3Title: "Satzzeichen der Musik: Warum Pausen genauso wichtig sind wie Töne",
+  sec3Lead: "Eine Melodie ohne Pausen klingt wie ein Text ohne Punkt und Komma. Meist gruppieren sich Melodien in 2- oder 4-taktige <strong>Phrasen</strong>, die wie ein Gespräch aus <strong>Frage (Vordersatz)</strong> und <strong>Antwort (Nachsatz)</strong> funktionieren:",
+  sec3Steps: [
+    "<strong>1. Die musikalische Frage (Halbschluss):</strong> Endet auf einem spannungsgeladenen Ton der Dominante (<code>V</code> – oft <code>Re</code> oder <code>Ti</code>). Das Ohr spürt sofort: „Da kommt noch etwas!“",
+    "<strong>2. Das Atemloch (Pause):</strong> Ein kurzer Moment Stille lässt die Frage wirken, gibt der Stimme Luft und öffnet Platz für ein kleines Begleit-Fill.",
+    "<strong>3. Die musikalische Antwort (Ganzschluss):</strong> Greift den Anfang der Frage auf, biegt aber am Schluss ruhig auf den Grundton (<code>I</code> / <code>Do</code>) ab – das Gefühl von „Angekommen“."
+  ],
+  sec3BtnQuestion: "▶ Offene Frage (endet gespannt auf V)",
+  sec3BtnAnswer: "▶ Geschlossene Antwort (landet ruhig auf I)",
+  sec3BtnPeriod: "▶ Komplette Frage–Antwort-Periode",
+
+  sec4Tag: "4. Akkordtöne vs. Spannungstöne",
+  sec4Chip: "Melodie trifft Harmonie",
+  sec4Title: "Wie sich Melodietöne an den Akkorden darunter reiben und lösen",
+  sec4Lead: "Über jedem Akkord haben die 7 Töne der Tonleiter ganz unterschiedliche Rollen – wer diesen Unterschied hört, durchschaut sofort den emotionalen Kern einer Melodie:",
+  sec4Items: [
+    "<strong>Akkordtöne (<code>1, 3, 5</code> – stabile Anker):</strong> Sie gehören direkt zum laufenden Akkord. Landet eine Melodie auf ihnen (besonders auf betonten Zählzeiten), klingt sie klar, geerdet und sicher.",
+    "<strong>Durchgangstöne &amp; Wechselnoten:</strong> Liegen meist auf unbetonten Schlägen und verbinden zwei Akkordtöne geschmeidig miteinander (z. B. <code>C – D – E</code> über C-Dur: <code>D</code> führt elegant von <code>C</code> nach <code>E</code>).",
+    "<strong>Vorhalt (Appoggiatura) – der Gänsehaut-Trick:</strong> Ein akkordfremder Ton steht mutig genau auf dem <em>betonten</em> Taktschlag (z. B. <code>A</code> über C-Dur) und löst sich erst danach um einen Schritt in den Akkordton (<code>G</code>) auf. Genau diese kurze Reibung erzeugt Sehnsucht!"
+  ],
+  sec4BtnChordTones: "▶ Nur Akkordtöne (stabil, aber schlicht)",
+  sec4BtnPassing: "▶ Mit Durchgangstönen & Vorhalt (lebendig & gefühlvoll)",
+
+  sec5Tag: "5. Songformen & Spannungsbogen",
+  sec5Chip: "Intro • Strophe • Refrain • Bridge",
+  sec5Title: "Die Architektur ganzer Songs",
+  sec5Lead: "Ein ganzer Song entsteht, indem man kontrastierende Melodieteile zu einem dramaturgischen Bogen verbindet. Diese sechs Bausteine begegnen dir in fast jedem Pop-, Rock- und Folk-Stück:",
+  sec5Parts: [
+    { name: "Intro",        role: "Eröffnung & Atmosphäre",   desc: "Stellt Tempo, Tonart und Klangfarbe vor – oft mit dem zentralen Riff oder Akkordmuster, noch ohne Gesang." },
+    { name: "Strophe (Verse)", role: "Geschichte & Aufbau",   desc: "Erzählt den Text und bewegt sich meist in ruhigerer, tieferer Gesangslage, damit später noch Luft nach oben bleibt." },
+    { name: "Pre-Chorus",   role: "Spannungsrampe",           desc: "Kurzer Übergangsteil (2–4 Takte), der harmonisch und melodisch anzieht und maximale Vorfreude auf den Refrain erzeugt." },
+    { name: "Refrain (Chorus)", role: "Höhepunkt & Hook",     desc: "Das emotionale Zentrum des Songs: eingängigste Melodie, meist höhere Lage, klarer Rhythmus und volleres Arrangement." },
+    { name: "Bridge (C-Teil)", role: "Kontrast & Wendepunkt", desc: "Bricht nach dem 2. Refrain bewusst aus (neue Akkorde, neue Melodiekontur), damit der finale Refrain wieder richtig zündet." },
+    { name: "Outro",        role: "Ausklang & Schlussbild",   desc: "Führt die Energie ruhig zurück, wiederholt die Hook oder setzt einen überraschenden Schlussakkord." }
+  ],
+  sec5Note: "<strong>Zwei große Klassiker der Formenlehre:</strong> Moderne Songs nutzen meist die <strong>Strophe–Refrain-Form</strong> (z. B. <code>Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). Jazz-Standards, Musicals und viele Beatles-Songs (z. B. „Yesterday“) nutzen die <strong>AABA-Form</strong>: zweimal das Hauptthema (<code>A</code>), ein kontrastierender Mittelteil (<code>B</code> / Bridge) und die Rückkehr zu <code>A</code>.",
+
+  sec6Tag: "6. Gehörbildungs-Kompass fürs Melodiediktat",
+  sec6Chip: "4-Schritte-Methode",
+  sec6Title: "So merkst und erkennst du Melodien im Training sicher",
+  sec6Steps: [
+    "<strong>1. Erst die Kontur, nicht Einzeltöne:</strong> Zeichne im Kopf mit, wo die Linie steigt, fällt oder einen Sprung macht – genau wie eine kleine Gebirgskette.",
+    "<strong>2. Startton &amp; Zielton in der Tonart verankern:</strong> Höre nach der Referenzkadenz zuerst, auf welcher Solfège-Stufe (<code>Do, Mi, Sol …</code>) die Phrase beginnt und wo sie landet.",
+    "<strong>3. Rhythmus vom Ton trennen:</strong> Klopfe oder sprich im Kopf erst das rhythmische Muster (Achtel, Viertel, Punktierung) und fülle dann die Tonhöhen ein.",
+    "<strong>4. Sofort innerlich mitsingen:</strong> Wer eine Phrase nach einmaligem Hören lautlos nachsingen kann, hat sie im Kurzzeitgedächtnis gespeichert und kann jeden Ton in Ruhe prüfen."
+  ],
+  sec6JumpSolfege: "Zu Solfège & Stufen →",
+  sec6JumpIntervals: "Zu Intervallen →",
+  sec6JumpRhythm: "Zu Rhythmus & Takte →",
+  sec6JumpArranging: "Zu Arrangieren →"
+};
+
+function getLocalizedMelodyReferenceCopy() {
+  return pickLocalizedKnowledgeData(
+    MELODY_REFERENCE_COPY_DE,
+    typeof MELODY_REFERENCE_COPY_EN !== "undefined" ? MELODY_REFERENCE_COPY_EN : undefined,
+    typeof MELODY_REFERENCE_COPY_FR !== "undefined" ? MELODY_REFERENCE_COPY_FR : undefined,
+    "melodyReferenceCopy"
+  );
+}
+
+function renderMelodyReferenceHTML() {
+  const copy = getLocalizedMelodyReferenceCopy();
+  return `
+    <!-- 1. Schritt, Sprung & Kontur -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">${copy.sec1Tag}</span>
+        <span class="k-ratio-chip">${copy.sec1Chip}</span>
+      </div>
+      <h4>${copy.sec1Title}</h4>
+      <p>${copy.sec1Lead}</p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>${copy.sec1LeftTitle}</h5>
+          <p>${copy.sec1LeftText}</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>${copy.sec1RightTitle}</h5>
+          <p>${copy.sec1RightText}</p>
+        </div>
+      </div>
+      <div class="k-meta-box" style="margin-top:0.5rem;">
+        <div>${copy.sec1Contours}</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-melody-demo="stepwise">${copy.sec1BtnStepwise}</button>
+        <button type="button" class="btn-tool" data-play-melody-demo="jumpy">${copy.sec1BtnJumpy}</button>
+      </div>
+    </article>
+
+    <!-- 2. Motiv, Variation & Sequenz -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">${copy.sec2Tag}</span>
+        <span class="k-ratio-chip">${copy.sec2Chip}</span>
+      </div>
+      <h4>${copy.sec2Title}</h4>
+      <p>${copy.sec2Lead}</p>
+      <ul class="k-physics-list">
+        ${copy.sec2Items.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-melody-demo="sequence">${copy.sec2BtnSeq}</button>
+        <button type="button" class="btn-tool" data-play-melody-demo="motif-var">${copy.sec2BtnVar}</button>
+      </div>
+    </article>
+
+    <!-- 3. Phrasierung & Frage–Antwort -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">${copy.sec3Tag}</span>
+        <span class="k-ratio-chip">${copy.sec3Chip}</span>
+      </div>
+      <h4>${copy.sec3Title}</h4>
+      <p>${copy.sec3Lead}</p>
+      <ul class="article-steps-list">
+        ${copy.sec3Steps.map(step => `<li>${step}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-melody-demo="question">${copy.sec3BtnQuestion}</button>
+        <button type="button" class="btn-tool" data-play-melody-demo="answer">${copy.sec3BtnAnswer}</button>
+        <button type="button" class="btn-tool" data-play-melody-demo="period">${copy.sec3BtnPeriod}</button>
+      </div>
+    </article>
+
+    <!-- 4. Akkordtöne vs. Spannungstöne -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">${copy.sec4Tag}</span>
+        <span class="k-ratio-chip">${copy.sec4Chip}</span>
+      </div>
+      <h4>${copy.sec4Title}</h4>
+      <p>${copy.sec4Lead}</p>
+      <ul class="k-physics-list">
+        ${copy.sec4Items.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-melody-demo="chord-tones">${copy.sec4BtnChordTones}</button>
+        <button type="button" class="btn-tool" data-play-melody-demo="passing-appog">${copy.sec4BtnPassing}</button>
+      </div>
+    </article>
+
+    <!-- 5. Songformen & Spannungsbogen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
+        <span class="k-ratio-chip">${copy.sec5Chip}</span>
+      </div>
+      <h4>${copy.sec5Title}</h4>
+      <p>${copy.sec5Lead}</p>
+      <div class="prod-band-grid">
+        ${copy.sec5Parts.map(p => `
+          <div class="prod-band-card">
+            <div class="prod-band-head">
+              <span class="prod-band-hz">${p.name}</span>
+              <span class="prod-band-range">${p.role}</span>
+            </div>
+            <p class="prod-band-desc">${p.desc}</p>
+          </div>
+        `).join("")}
+      </div>
+      <div class="k-meta-box" style="margin-top:0.55rem;">
+        <div>${copy.sec5Note}</div>
+      </div>
+    </article>
+
+    <!-- 6. Gehörbildungs-Kompass & Querverweise -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">${copy.sec6Tag}</span>
+        <span class="k-ratio-chip">${copy.sec6Chip}</span>
+      </div>
+      <h4>${copy.sec6Title}</h4>
+      <ul class="article-steps-list">
+        ${copy.sec6Steps.map(step => `<li>${step}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="solfege">${copy.sec6JumpSolfege}</button>
+        <button type="button" class="btn-tool" data-jump-ref="intervals">${copy.sec6JumpIntervals}</button>
+        <button type="button" class="btn-tool" data-jump-ref="rhythm">${copy.sec6JumpRhythm}</button>
+        <button type="button" class="btn-tool" data-jump-ref="arranging">${copy.sec6JumpArranging}</button>
+      </div>
+    </article>
   `;
 }

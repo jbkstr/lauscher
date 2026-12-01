@@ -339,6 +339,52 @@ if (deChordsCopy && typeof deChordsCopy === "object") {
   }
 }
 
+const deProdCopy = vm.runInContext("typeof PRODUCTION_REFERENCE_COPY_DE !== 'undefined' ? PRODUCTION_REFERENCE_COPY_DE : null", sandbox);
+const enProdCopy = vm.runInContext("typeof PRODUCTION_REFERENCE_COPY_EN !== 'undefined' ? PRODUCTION_REFERENCE_COPY_EN : null", sandbox);
+const frProdCopy = vm.runInContext("typeof PRODUCTION_REFERENCE_COPY_FR !== 'undefined' ? PRODUCTION_REFERENCE_COPY_FR : null", sandbox);
+function getProdCopyFor(lang) {
+  if (lang === "en") return enProdCopy;
+  if (lang === "fr") return frProdCopy;
+  return knowledgeByLang[lang]?.data?.productionReferenceCopy || null;
+}
+if (deProdCopy && typeof deProdCopy === "object") {
+  const prodKeys = Object.keys(deProdCopy);
+  for (const lang of ["en", ...langs]) {
+    const p = getProdCopyFor(lang);
+    if (!p || typeof p !== "object") {
+      report.errors.push(`Fehlende productionReferenceCopy in ${lang}`);
+      continue;
+    }
+    const missing = prodKeys.filter(k => !Object.prototype.hasOwnProperty.call(p, k));
+    if (missing.length > 0) {
+      report.errors.push(`productionReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+    }
+  }
+}
+
+const deMelodyCopy = vm.runInContext("typeof MELODY_REFERENCE_COPY_DE !== 'undefined' ? MELODY_REFERENCE_COPY_DE : null", sandbox);
+const enMelodyCopy = vm.runInContext("typeof MELODY_REFERENCE_COPY_EN !== 'undefined' ? MELODY_REFERENCE_COPY_EN : null", sandbox);
+const frMelodyCopy = vm.runInContext("typeof MELODY_REFERENCE_COPY_FR !== 'undefined' ? MELODY_REFERENCE_COPY_FR : null", sandbox);
+function getMelodyCopyFor(lang) {
+  if (lang === "en") return enMelodyCopy;
+  if (lang === "fr") return frMelodyCopy;
+  return knowledgeByLang[lang]?.data?.melodyReferenceCopy || null;
+}
+if (deMelodyCopy && typeof deMelodyCopy === "object") {
+  const melodyKeys = Object.keys(deMelodyCopy);
+  for (const lang of ["en", ...langs]) {
+    const mc = getMelodyCopyFor(lang);
+    if (!mc || typeof mc !== "object") {
+      report.errors.push(`Fehlende melodyReferenceCopy in ${lang}`);
+      continue;
+    }
+    const missing = melodyKeys.filter(k => !Object.prototype.hasOwnProperty.call(mc, k));
+    if (missing.length > 0) {
+      report.errors.push(`melodyReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+    }
+  }
+}
+
 // 5. Scan tr("de", "en") / tf("de", "en", ...) calls in app scripts without inline 8-lang map
 const trCallRe = /\b(?:tr|tf)\(\s*"([^"\\\n]+)"\s*,\s*"([^"\\\n]+)"\s*(\)|,\s*\{)/g;
 const missingTrByLang = { fr: new Set(), es: new Set(), it: new Set(), pl: new Set(), tr: new Set(), uk: new Set(), ur: new Set(), ar: new Set() };

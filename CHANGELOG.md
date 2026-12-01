@@ -2,6 +2,16 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- **New Production & Mixing knowledge module** (`Theory → Production & Mixing`) in all 10 languages, also fixing the previously broken link from the "Core, Edge & Air" article:
+  - Interactive 9-band frequency map (`63 Hz` to `12 kHz`) with A/B pink-noise EQ demos and pure reference tones, EQ filter shapes (low-cut, high-cut, wide vs. narrow Q, mid cut), stereo vs. mono & pan-sweep audio demos, front-to-back depth (dry vs. reverb), dynamics/compression/headroom, and monitoring & ear care.
+- **New Melody, Phrasing & Song Form knowledge module** (`Theory → Melody & Song Form`) in all 10 languages:
+  - Covers steps, leaps & melodic contours, motifs, rhythmic variation & sequences, question-and-answer phrasing, chord tones vs. passing tones & appoggiaturas (with 9 playable listening demos), the 6 core song-form sections (Intro, Verse, Pre-Chorus, Chorus, Bridge, Outro) plus Verse–Chorus and AABA forms, and a 4-step dictation compass.
+- **Knowledge Hub Search**: search across all 16 theory modules, 15 articles, and 8 instrument guides in the current language with instant highlighted snippets, diacritic-insensitive matching, and Explorer Mode filtering.
+- **Direct Theory links in all exercise categories**: all 10 exercise categories (`Intervals`, `Chords`, `Cadences`, `Solfège`, `Melody`, `Modes`, `Rhythm`, `Notation`, `Voice`, `Production`) now show a direct button to their matching theory guide in both the category footer and their "How It Works" page.
+
 ## 0.21.4-beta (Build 21) – 2026-12-01
 
 **Added**

@@ -2320,6 +2320,66 @@ registerColocatedStatic({
     tr: "Yapı, türler, çevrimler ve semboller",
     ar: "البنية، الأنواع، الانقلابات والرموز"
   },
+  "knowledge.searchPlaceholder": {
+    de: "Wissen durchsuchen (z. B. Tritonus, m7♭5, EQ, Fermate) …",
+    en: "Search knowledge (e.g. tritone, m7♭5, EQ, fermata) …",
+    fr: "Rechercher (ex. triton, m7♭5, EQ, point d’orgue) …",
+    es: "Buscar en conocimientos (p. ej. tritono, m7♭5, EQ, calderón) …",
+    it: "Cerca nella teoria (es. tritono, m7♭5, EQ, corona) …",
+    pl: "Szukaj w wiedzy (np. tryton, m7♭5, EQ, fermata) …",
+    uk: "Пошук у знаннях (напр. тритон, m7♭5, EQ, фермата) …",
+    ur: "علم میں تلاش کریں (مثلاً tritone, m7♭5, EQ) …",
+    tr: "Bilgi alanında ara (örn. triton, m7♭5, EQ, puandorg) …",
+    ar: "ابحث في المعرفة (مثل ترايتون، m7♭5، EQ، فيرماتا) …"
+  },
+  "knowledge.searchAria": {
+    de: "Wissensbereich durchsuchen",
+    en: "Search knowledge section",
+    fr: "Rechercher dans la section Connaissances",
+    es: "Buscar en la sección de conocimientos",
+    it: "Cerca nella sezione Teoria e Conoscenze",
+    pl: "Szukaj w dziale Wiedza",
+    uk: "Пошук у розділі знань",
+    ur: "علمی حصے میں تلاش کریں",
+    tr: "Bilgi bölümünde ara",
+    ar: "البحث في قسم المعرفة"
+  },
+  "knowledge.searchClearAria": {
+    de: "Suche leeren",
+    en: "Clear search",
+    fr: "Effacer la recherche",
+    es: "Borrar búsqueda",
+    it: "Cancella ricerca",
+    pl: "Wyczyść wyszukiwanie",
+    uk: "Очистити пошук",
+    ur: "تلاش صاف کریں",
+    tr: "Aramayı temizle",
+    ar: "مسح البحث"
+  },
+  "knowledge.refMelody": {
+    de: "Melodie & Songform",
+    en: "Melody & Song Form",
+    fr: "Mélodie & Forme",
+    es: "Melodía y Forma",
+    it: "Melodia e Forma",
+    pl: "Melodia i Forma",
+    uk: "Мелодія та Форма",
+    ur: "میلوڈی اور ساخت",
+    tr: "Melodi ve Form",
+    ar: "اللحن والصيغة"
+  },
+  "knowledge.refMelodySub": {
+    de: "Motiv, Phrasierung, Frage–Antwort & Aufbau",
+    en: "Motifs, phrasing, question–answer & song structure",
+    fr: "Motifs, phrasé, question-réponse & structure",
+    es: "Motivos, fraseo, pregunta-respuesta y estructura",
+    it: "Motivi, fraseggio, domanda-risposta e struttura",
+    pl: "Motywy, frazowanie, pytanie–odpowiedź i budowa",
+    uk: "Мотиви, фразування, питання–відповідь і будова",
+    ur: "موٹف، فریزنگ، سوال و جواب اور گانے کی ساخت",
+    tr: "Motifler, cümleleme, soru-cevap ve şarkı yapısı",
+    ar: "الزخرفة اللحنية، الجمل، السؤال والجواب وبنية الأغنية"
+  },
   "knowledge.refCadences": {
     de: "Kadenzen",
     en: "Cadences",
@@ -2583,6 +2643,30 @@ registerColocatedStatic({
     ur: "آواز، رفتار، ادائیگی، کوڈا اور ترتیب",
     tr: "Dinamikler, tempo, artikülasyon, Coda ve akış",
     ar: "الديناميكية، السرعة، الأداء، الكودا وخرائط التكرار"
+  },
+  "knowledge.refProduction": {
+    de: "Produktion & Mixing",
+    en: "Production & Mixing",
+    fr: "Production & Mixage",
+    es: "Producción y Mezcla",
+    it: "Produzione e Mixing",
+    pl: "Produkcja i Miks",
+    uk: "Продакшн і Міксування",
+    ur: "پروڈکشن اور مکسنگ",
+    tr: "Prodüksiyon ve Miks",
+    ar: "الإنتاج والمكساج"
+  },
+  "knowledge.refProductionSub": {
+    de: "Frequenzen, EQ, Stereobild, Hall & Dynamik",
+    en: "Frequencies, EQ, stereo image, reverb & dynamics",
+    fr: "Fréquences, EQ, stéréo, réverbe & dynamique",
+    es: "Frecuencias, EQ, estéreo, reverb y dinámica",
+    it: "Frequenze, EQ, stereo, riverbero e dinamica",
+    pl: "Częstotliwości, EQ, stereo, pogłos i dynamika",
+    uk: "Частоти, EQ, стерео, реверберація й динаміка",
+    ur: "فریکوئنسیز، ای کیو، اسٹیریو، ریورب اور ڈائنامکس",
+    tr: "Frekanslar, EQ, stereo alan, yankı ve dinamik",
+    ar: "الترددات، المعادل، الستيريو، الصدى والديناميكية"
   },
   "knowledge.refArranging": {
     de: "Arrangieren",

@@ -5077,3 +5077,175 @@ const CHORDS_REFERENCE_COPY_EN = {
   sec7JumpCircle: "To Circle of Fifths →",
   sec7JumpArranging: "To Arranging →"
 };
+
+// =========================================================================
+// KNOWLEDGE MODULE: PRODUCTION & MIXING (EN)
+// =========================================================================
+const PRODUCTION_REFERENCE_COPY_EN = {
+  sec1Tag: "1. Frequency Map",
+  sec1Chip: "63 Hz → 12 kHz",
+  sec1Title: "The Frequency Spectrum: Where Every Instrument Lives",
+  sec1Lead: "Human hearing spans roughly <strong>20 Hz to 20 kHz</strong> — and we perceive pitch and frequencies <strong>logarithmically in octaves</strong>: every doubling (e.g. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) sounds like an equal step up. That is why EQ trainers use <strong>pink noise</strong>: it carries equal energy per octave. Tap any band to hear its EQ boost in pink noise or its pure reference tone:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ Tone",
+  bands: [
+    { hz: 63,    title: "63 Hz • Sub-Bass",       range: "20 – 80 Hz",       desc: "Felt more than heard: deep kick weight, 808 sub and cinema rumble. Too much eats up headroom fast and booms on small speakers." },
+    { hz: 125,   title: "125 Hz • Bass & Punch",  range: "80 – 180 Hz",      desc: "Warmth and physical punch of bass guitar, kick body and low male vocals. Decides whether the low end feels tight or bloated." },
+    { hz: 250,   title: "250 Hz • Body / Mud",    range: "180 – 350 Hz",     desc: "Fullness for guitars, piano and vocals — yet the classic <strong>mud zone</strong> when too many tracks stack up. Gentle cuts clear a mix instantly." },
+    { hz: 500,   title: "500 Hz • Wood & Boxy",   range: "350 – 750 Hz",     desc: "Woody warmth in acoustic instruments; overdone, a mix quickly sounds hollow, boxy or cardboard-like." },
+    { hz: 1000,  title: "1 kHz • Core & Nasal",   range: "750 Hz – 1.5 kHz", desc: "Central anchor of almost every melody — translates even on tiny phone speakers. Too much turns nasal or honky." },
+    { hz: 2000,  title: "2 kHz • Presence & Attack", range: "1.5 – 3 kHz",   desc: "Vocal clarity, pick attack, snare crack and focus. Human ears are especially sensitive in this zone." },
+    { hz: 4000,  title: "4 kHz • Bite & Directness", range: "3 – 5.5 kHz",   desc: "Consonants, guitar edge and upfront closeness. Use with care — too much causes ear fatigue quickly." },
+    { hz: 8000,  title: "8 kHz • Brilliance & Sheen", range: "6 – 10 kHz",   desc: "Crisp S-sounds (sibilance around 6–7 kHz), cymbal shimmer and fresh studio sheen on acoustic guitar and vocals." },
+    { hz: 12000, title: "12 kHz • Air",           range: "10 – 16 kHz",      desc: "Open, silky “air” above the entire mix — like cracking open a window without adding harshness." }
+  ],
+
+  sec2Tag: "2. Understanding EQ",
+  sec2Chip: "Filters • Q Factor • Cut vs. Boost",
+  sec2Title: "The 4 Filter Shapes and “Clean Up Before Coloring”",
+  sec2Lead: "An <strong>equalizer</strong> is essentially a precise volume control for specific frequency regions. Once you know the four basic shapes, you can hear every move immediately:",
+  sec2Items: [
+    "<strong>Low-Cut (High-Pass Filter):</strong> Removes everything below a cutoff frequency. The #1 cleanup tool in mixing — strips handling rumble and low-end clutter from vocals, guitars, strings and cymbals.",
+    "<strong>High-Cut (Low-Pass Filter):</strong> Softens everything above a cutoff frequency. Tames harsh tracks or gently tucks background pads farther back.",
+    "<strong>Bell Filter &amp; Q Factor:</strong> Boosts or cuts around one chosen frequency. The <strong>Q factor</strong> sets the width: a <em>low Q</em> (e.g. <code>0.7</code>) shapes broadly and musically; a <em>high Q</em> (e.g. <code>4–6</code>) works narrowly and surgically on specific resonances.",
+    "<strong>Low &amp; High Shelf:</strong> Lifts or lowers the entire bass or treble end smoothly like a plateau (e.g. a +2 dB “air” shelf above 10 kHz).",
+    "<strong>Cut Before Boost &amp; Masking:</strong> When two instruments fight for the same band (e.g. kick and bass around 80–120 Hz), gently <em>cutting</em> the supporting part almost always sounds cleaner than endlessly boosting the lead."
+  ],
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1.15 kHz)",
+  sec2BtnWideQ: "▶ A/B: Wide Q (0.75)",
+  sec2BtnNarrowQ: "▶ A/B: Narrow Q (4.6)",
+  sec2BtnCutMid: "▶ A/B: Mid Cut (−11 dB at 500 Hz)",
+
+  sec3Tag: "3. Stereo Image & Panning",
+  sec3Chip: "Left • Center • Right",
+  sec3Title: "Creating Width Without Losing Stability",
+  sec3Lead: "With <strong>panning</strong> we place instruments anywhere from hard left (<code>L 100%</code>) through center (<code>C 0%</code>) to hard right (<code>R 100%</code>). Listen on headphones or stereo speakers to hear the spread:",
+  sec3LeftTitle: "What Belongs in the Center",
+  sec3LeftText: "<strong>Kick, bass, snare and lead vocals</strong> form the solid spine down the middle. Low frequencies carry huge energy — panned hard to one side they feel off-balance and lose punch on mono systems.",
+  sec3RightTitle: "What Can Spread Left &amp; Right",
+  sec3RightText: "<strong>Rhythm guitars, piano/keys, backing vocals, percussion and counter-melodies</strong> open up space around the lead. Mirroring partners (e.g. guitar left, piano right) keeps the stereo balance even.",
+  sec3Note: "<strong>Check Mono Compatibility:</strong> Club PAs, Bluetooth speakers and phones often sum left and right to <em>mono</em>. If an ultra-wide effect suddenly turns hollow or thin in mono, its phase components are cancelling out.",
+  sec3BtnMono: "▶ 1. Narrow Mono Mix (all centered)",
+  sec3BtnStereo: "▶ 2. Wide Stereo Mix (Guitar L · Piano R)",
+  sec3BtnPanSweep: "▶ 3. Pan Sweep (Left → Center → Right)",
+
+  sec4Tag: "4. Front-to-Back Depth",
+  sec4Chip: "Reverb • Delay • Direct Sound",
+  sec4Title: "The Third Dimension: Close Up Front vs. Floating in Back",
+  sec4Lead: "A vivid mix has three axes: <strong>height</strong> (frequencies), <strong>width</strong> (panning) and <strong>depth</strong> (front ↔ back). Our brain judges distance from three simple cues:",
+  sec4Steps: [
+    "<strong>1. Dry vs. Wet (Reverb):</strong> The more direct, dry sound arrives, the closer the player feels. Heavy <em>reverb</em> immediately pushes a sound farther back into the room.",
+    "<strong>2. Brightness (High-Frequency Roll-Off):</strong> Air absorbs high frequencies over distance. A bright sound feels close; a gently darkened sound (high-cut) feels farther away.",
+    "<strong>3. Pre-Delay &amp; Delay Instead of Endless Reverb:</strong> A short <em>pre-delay</em> (20–50 ms before the reverb tail) keeps vocals upfront while adding space. Rhythmic <em>delays</em> often create cleaner depth than huge reverb washes."
+  ],
+  sec4BtnDry: "▶ Close & Direct (dry, upfront)",
+  sec4BtnWet: "▶ Distant & Soft (quieter, lush reverb)",
+
+  sec5Tag: "5. Dynamics, Compression & Headroom",
+  sec5Chip: "Threshold • Ratio • Attack • Release",
+  sec5Title: "Controlling Levels Without Crushing the Music",
+  sec5Lead: "<strong>Dynamics</strong> are the distance between quiet and loud moments. A <strong>compressor</strong> works like an ultra-fast automatic fader that gently tames loud peaks so quiet details stay audible:",
+  sec5Facts: [
+    { title: "Threshold", text: "The level (e.g. −18 dBFS) where the compressor starts acting. Anything quieter passes untouched." },
+    { title: "Ratio", text: "How strongly peaks above threshold are reduced: <code>2:1</code> is gentle, <code>4:1</code> firm, and <code>10:1+</code> behaves like a limiter." },
+    { title: "Attack", text: "How fast it grabs: <em>fast</em> (1–5 ms) smooths sharp transients; <em>slow</em> (20–40 ms) lets the initial punch come through." },
+    { title: "Release", text: "How quickly gain returns to normal — most musical when timed to breathe with the song’s groove." }
+  ],
+  sec5Headroom: "<strong>Headroom &amp; Digital Clipping (<code>0 dBFS</code>):</strong> In digital audio, <code>0 dBFS</code> is an absolute ceiling — anything above distorts harshly (clipping). Leave around <code>−6 dBFS</code> of headroom while mixing; only a clean <strong>limiter</strong> at the end raises final loudness safely.",
+
+  sec6Tag: "6. Monitoring & Ear Care",
+  sec6Chip: "Fletcher-Munson & Breaks",
+  sec6Title: "Why Quiet Listening Protects Both Your Ears and Your Mixes",
+  sec6Steps: [
+    "<strong>The Loudness Trap (Fletcher-Munson Curve):</strong> At higher volumes, human ears automatically perceive more bass and treble. That is why “1 dB louder” almost always fools us into thinking it sounds better — always level-match A/B comparisons!",
+    "<strong>Check at Low Volume:</strong> Turn the mix down to quiet conversation level. If vocals, snare and main melody still read clearly, your balance works.",
+    "<strong>Ear Care &amp; Fresh Ears:</strong> After 30–45 minutes of focused listening, ears adapt to harsh highs or heavy bass. Just 5 minutes of real silence resets your perception — and protects your hearing for life."
+  ],
+  sec6JumpArticle: "Article: Core, Edge & Air →",
+  sec6JumpPhysics: "To Physics & Sound →",
+  sec6JumpArranging: "To Arranging →"
+};
+
+// =========================================================================
+// KNOWLEDGE MODULE: MELODY, PHRASING & SONG FORM (EN)
+// =========================================================================
+const MELODY_REFERENCE_COPY_EN = {
+  sec1Tag: "1. Steps, Leaps & Contour",
+  sec1Chip: "Why Melodies Stick",
+  sec1Title: "What Makes a Melody Unforgettable",
+  sec1Lead: "The greatest melodies in music sound effortless to sing — and that is no accident. They balance <strong>smooth stepwise motion</strong> (seconds) with a few well-placed <strong>leaps</strong> as emotional exclamation marks:",
+  sec1LeftTitle: "Steps Carry the Flow",
+  sec1LeftText: "When a melody moves mostly by step (e.g. <code>Do – Re – Mi – Fa – Sol</code>), the ear follows it effortlessly like natural speech. Steps create warmth and singability.",
+  sec1RightTitle: "Leaps Create Highlights",
+  sec1RightText: "A wide upward leap (4th, 5th, 6th or octave) suddenly opens the sky and gives chills — especially effective when the melody then <strong>balances back by step in the opposite direction</strong>.",
+  sec1Contours: "<strong>The 4 Classic Melodic Contours:</strong> <em>Arch</em> (rises to a peak and settles calmly — the timeless classic), <em>Wave</em> (gently undulates), <em>Ascending</em> (builds energy into a chorus) and <em>Descending</em> (sighing, releasing).",
+  sec1BtnStepwise: "▶ Singable Arch Melody (steps + balanced leap)",
+  sec1BtnJumpy: "▶ Contrast: Wide Leaps Only (restless & hard to remember)",
+
+  sec2Tag: "2. Motif, Variation & Sequence",
+  sec2Chip: "3 Notes Become a Song",
+  sec2Title: "Repetition With a Twist: The Secret Behind Earworms",
+  sec2Lead: "A <strong>motif</strong> is the smallest recognizable musical seed — often just 3 to 5 notes with a catchy rhythm (think of Beethoven’s famous <em>da-da-da-daaa</em>). Great melodies do not throw brand-new ideas at you every two bars; they <strong>develop one strong motif</strong>:",
+  sec2Items: [
+    "<strong>Exact Repetition:</strong> The ear loves recognition. Hearing a motif twice locks it into memory right away.",
+    "<strong>Sequence (Stepwise Shift):</strong> The same motif climbs or descends step by step (e.g. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>), creating forward drive with instant familiarity.",
+    "<strong>Rhythmic Variation:</strong> The exact same pitches with a new rhythm (syncopation, dotted note or rest) feel fresh while staying connected.",
+    "<strong>Climax:</strong> On the third pass, the melody breaks out of the pattern and hits its highest or most expressive peak."
+  ],
+  sec2BtnSeq: "▶ Melodic Sequence (same motif climbing step by step)",
+  sec2BtnVar: "▶ Motif + Rhythmic Variation (same notes, new groove)",
+
+  sec3Tag: "3. Phrasing & Question–Answer",
+  sec3Chip: "Antecedent • Consequent • Breath",
+  sec3Title: "Musical Punctuation: Why Rests Matter as Much as Notes",
+  sec3Lead: "A melody without rests sounds like a sentence with no periods or commas. Most melodies group into 2- or 4-bar <strong>phrases</strong> that converse like a <strong>question (antecedent)</strong> and <strong>answer (consequent)</strong>:",
+  sec3Steps: [
+    "<strong>1. The Musical Question (Half Cadence):</strong> Ends on an unresolved dominant note (<code>V</code> — often <code>Re</code> or <code>Ti</code>). The ear instantly feels: “There is more coming!”",
+    "<strong>2. The Breathing Space (Rest):</strong> A brief pocket of silence lets the question sink in, gives the singer air and leaves room for a quick band fill.",
+    "<strong>3. The Musical Answer (Authentic Cadence):</strong> Echoes the opening of the question, then curves peacefully home onto the tonic (<code>I</code> / <code>Do</code>) — complete arrival."
+  ],
+  sec3BtnQuestion: "▶ Open Question (ends suspended on V)",
+  sec3BtnAnswer: "▶ Closed Answer (resolves calmly to I)",
+  sec3BtnPeriod: "▶ Complete Question–Answer Period",
+
+  sec4Tag: "4. Chord Tones vs. Tension Tones",
+  sec4Chip: "Melody Meets Harmony",
+  sec4Title: "How Melody Notes Rub Against and Resolve Into the Chords",
+  sec4Lead: "Over any chord, the 7 scale degrees play very different roles — hearing that difference unlocks the emotional core of every tune:",
+  sec4Items: [
+    "<strong>Chord Tones (<code>1, 3, 5</code> — stable anchors):</strong> Notes inside the current chord. Landing on them (especially on strong beats) sounds grounded, clear and assured.",
+    "<strong>Passing &amp; Neighbor Tones:</strong> Usually fall on weak beats and smoothly connect two chord tones (e.g. <code>C – D – E</code> over C major: <code>D</code> glides smoothly from <code>C</code> to <code>E</code>).",
+    "<strong>Appoggiatura / Leaning Tone (the Goosebump Trick):</strong> A non-chord tone lands boldly on a <em>strong</em> beat (e.g. <code>A</code> over C major) and resolves one step down into the chord tone (<code>G</code>). That brief rub creates unmistakable longing!"
+  ],
+  sec4BtnChordTones: "▶ Chord Tones Only (stable, simple)",
+  sec4BtnPassing: "▶ With Passing Tones & Leaning Note (expressive & alive)",
+
+  sec5Tag: "5. Song Forms & Dramatic Arc",
+  sec5Chip: "Intro • Verse • Chorus • Bridge",
+  sec5Title: "The Architecture of Complete Songs",
+  sec5Lead: "A complete song combines contrasting melodic sections into a journey. These six building blocks appear in nearly every pop, rock and folk song:",
+  sec5Parts: [
+    { name: "Intro",        role: "Opening & Mood",       desc: "Sets tempo, key and sonic world — often introducing the main riff or chord loop before vocals enter." },
+    { name: "Verse",        role: "Story & Setup",        desc: "Tells the story and usually sits in a calmer, lower vocal range so there is room to climb later." },
+    { name: "Pre-Chorus",   role: "Tension Ramp",         desc: "A short 2–4 bar lift that tightens harmony and melody to maximize anticipation for the chorus." },
+    { name: "Chorus",       role: "Peak & Hook",          desc: "The emotional heart of the song: catchiest melody, often higher register, clear rhythm and fuller arrangement." },
+    { name: "Bridge",       role: "Contrast & Turning Point", desc: "Deliberately breaks away after the 2nd chorus (new chords, new contour) so the final chorus hits hard again." },
+    { name: "Outro",        role: "Resolution & Ending",  desc: "Gently winds energy down, repeats the hook or lands on a memorable final chord." }
+  ],
+  sec5Note: "<strong>Two Timeless Form Templates:</strong> Modern tracks mostly use <strong>Verse–Chorus form</strong> (e.g. <code>Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). Jazz standards, musicals and many Beatles classics (like “Yesterday”) use <strong>AABA form</strong>: the main theme twice (<code>A</code>), a contrasting middle section (<code>B</code> / bridge) and a return to <code>A</code>.",
+
+  sec6Tag: "6. Ear-Training Compass for Melodies",
+  sec6Chip: "4-Step Method",
+  sec6Title: "How to Remember and Transcribe Melodies Reliably",
+  sec6Steps: [
+    "<strong>1. Feel the contour first, not isolated notes:</strong> Trace the skyline in your head — where does the line climb, fall or leap?",
+    "<strong>2. Anchor the first and last note in the key:</strong> Right after the reference cadence, hear which solfège degree (<code>Do, Mi, Sol …</code>) starts the phrase and where it lands.",
+    "<strong>3. Separate rhythm from pitch:</strong> Tap or speak the rhythmic pattern first (eighths, quarters, dotted notes), then slot the pitches in.",
+    "<strong>4. Silently sing it back immediately:</strong> Once you can hum a phrase internally after one listen, it is stored in working memory and you can inspect every note calmly."
+  ],
+  sec6JumpSolfege: "To Solfège & Degrees →",
+  sec6JumpIntervals: "To Intervals →",
+  sec6JumpRhythm: "To Rhythm & Meter →",
+  sec6JumpArranging: "To Arranging →"
+};

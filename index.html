@@ -818,7 +818,35 @@
          ===================================================== -->
     <main id="viewKnowledge" class="view-container hidden">
 
-      <div class="knowledge-tabs" role="tablist" aria-label="Wissensbereiche" data-i18n-aria="knowledge.tabsAria">
+      <div class="knowledge-search-wrap" id="knowledgeSearchWrap">
+        <svg class="knowledge-search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"/>
+          <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/>
+        </svg>
+        <input
+          type="search"
+          id="knowledgeSearchInput"
+          class="knowledge-search-input"
+          maxlength="64"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Wissen durchsuchen (z. B. Tritonus, m7♭5, EQ, Fermate) …"
+          aria-label="Wissensbereich durchsuchen"
+          data-i18n-placeholder="knowledge.searchPlaceholder"
+          data-i18n-aria="knowledge.searchAria"
+        />
+        <button
+          type="button"
+          id="knowledgeSearchClearBtn"
+          class="knowledge-search-clear hidden"
+          aria-label="Suche leeren"
+          data-i18n-aria="knowledge.searchClearAria"
+        >×</button>
+      </div>
+
+      <div id="knowledgeSearchResults" class="knowledge-search-results hidden" aria-live="polite"></div>
+
+      <div class="knowledge-tabs" id="knowledgeTabsRow" role="tablist" aria-label="Wissensbereiche" data-i18n-aria="knowledge.tabsAria">
         <button class="knowledge-tab-btn active" id="ktabTheoryBtn" data-ktab="theory" role="tab" aria-selected="true" data-i18n="knowledge.tabTheory">Theorie</button>
         <button class="knowledge-tab-btn" id="ktabArticlesBtn" data-ktab="articles" role="tab" aria-selected="false" data-i18n="knowledge.tabArticles">Artikel</button>
         <button class="knowledge-tab-btn" id="ktabInstrumentsBtn" data-ktab="instruments" role="tab" aria-selected="false" data-i18n="knowledge.tabInstruments">Instrumente</button>
@@ -829,7 +857,7 @@
           <h2 class="section-heading" data-i18n="knowledge.refHeading">Referenzmaterialien</h2>
         </div>
 
-        <!-- 14 Referenz-Kacheln in thematischer Reihenfolge (öffnen jeweils eine eigene Unterseite) -->
+        <!-- 16 Referenz-Kacheln in thematischer Reihenfolge (öffnen jeweils eine eigene Unterseite) -->
         <div class="ref-hub-grid">
           <button class="ref-hub-card card-top-peach" data-open-ref="intervals">
             <div class="ref-hub-icon badge-peach">
@@ -933,8 +961,24 @@
             <span class="ref-hub-sub" data-i18n="knowledge.refCadencesSub">Harmonien & Pop-Formeln</span>
           </button>
 
-          <button class="ref-hub-card card-top-sage" data-open-ref="rhythm">
+          <button class="ref-hub-card card-top-sage" data-open-ref="melody">
             <div class="ref-hub-icon badge-sage">
+              <svg class="icon-svg-large" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 16.5 C6.5 16.5, 7.5 8.5, 11.5 8.5 C15 8.5, 15.5 14, 21 10.5" opacity="0.5"/>
+                <ellipse cx="6.2" cy="15.2" rx="2.3" ry="1.65" transform="rotate(-18 6.2 15.2)" fill="currentColor" stroke="none"/>
+                <line x1="8.2" y1="14.6" x2="8.2" y2="7.2" stroke-width="1.9"/>
+                <ellipse cx="12.2" cy="9.4" rx="2.3" ry="1.65" transform="rotate(-18 12.2 9.4)" fill="currentColor" stroke="none"/>
+                <line x1="14.2" y1="8.8" x2="14.2" y2="4.2" stroke-width="1.9"/>
+                <ellipse cx="18.2" cy="12.4" rx="2.3" ry="1.65" transform="rotate(-18 18.2 12.4)" fill="currentColor" stroke="none"/>
+                <line x1="20.2" y1="11.8" x2="20.2" y2="5.8" stroke-width="1.9"/>
+              </svg>
+            </div>
+            <span class="ref-hub-title" data-i18n="knowledge.refMelody">Melodie &amp; Songform</span>
+            <span class="ref-hub-sub" data-i18n="knowledge.refMelodySub">Motiv, Phrasierung, Frage–Antwort &amp; Aufbau</span>
+          </button>
+
+          <button class="ref-hub-card card-top-lilac" data-open-ref="rhythm">
+            <div class="ref-hub-icon badge-lilac">
               <svg class="icon-svg-large" width="24" height="24" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M10.5 5.5H17.5L21.5 23.5H6.5L10.5 5.5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
                 <line x1="8.5" y1="19.5" x2="19.5" y2="19.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
@@ -946,8 +990,8 @@
             <span class="ref-hub-sub" data-i18n="knowledge.refRhythmSub">Puls, Notenwerte &amp; Grooves</span>
           </button>
 
-          <button class="ref-hub-card card-top-lilac" data-open-ref="notation">
-            <div class="ref-hub-icon badge-lilac">
+          <button class="ref-hub-card card-top-peach" data-open-ref="notation">
+            <div class="ref-hub-icon badge-peach">
               <svg class="icon-svg-large" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="3" y1="7" x2="21" y2="7" opacity="0.65"/>
                 <line x1="3" y1="11.5" x2="21" y2="11.5" opacity="0.65"/>
@@ -961,8 +1005,8 @@
             <span class="ref-hub-sub" data-i18n="knowledge.refNotationSub">Violin-, Bass- &amp; Altschlüssel, Hilfslinien &amp; Vorzeichen</span>
           </button>
 
-          <button class="ref-hub-card card-top-peach" data-open-ref="notation-symbols">
-            <div class="ref-hub-icon badge-peach">
+          <button class="ref-hub-card card-top-sage" data-open-ref="notation-symbols">
+            <div class="ref-hub-icon badge-sage">
               <svg class="icon-svg-large" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M5 10.5C6.5 4.8 17.5 4.8 19 10.5"/>
                 <circle cx="12" cy="9.2" r="1.35" fill="currentColor" stroke="none"/>
@@ -973,8 +1017,8 @@
             <span class="ref-hub-sub" data-i18n="knowledge.refNotationSymbolsSub">Dynamik, Tempo, Artikulation, Coda &amp; Ablauf</span>
           </button>
 
-          <button class="ref-hub-card card-top-sage" data-open-ref="vocals">
-            <div class="ref-hub-icon badge-sage">
+          <button class="ref-hub-card card-top-lilac" data-open-ref="vocals">
+            <div class="ref-hub-icon badge-lilac">
               <svg class="icon-svg-large" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="9" y="3" width="6" height="10" rx="3"/>
                 <path d="M5 11a7 7 0 0 0 14 0"/>
@@ -986,8 +1030,8 @@
             <span class="ref-hub-sub" data-i18n="knowledge.refVocalsSub">Anatomie, Register &amp; Chorsatz</span>
           </button>
 
-          <button class="ref-hub-card card-top-lilac" data-open-ref="sing-and-play">
-            <div class="ref-hub-icon badge-lilac">
+          <button class="ref-hub-card card-top-peach" data-open-ref="sing-and-play">
+            <div class="ref-hub-icon badge-peach">
               <svg class="icon-svg-large" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="6" y="2.8" width="4.4" height="6.8" rx="2.2"/>
                 <path d="M4.1 7.6 a4.1 4.1 0 0 0 8.2 0"/>
@@ -1005,8 +1049,8 @@
             <span class="ref-hub-sub" data-i18n="knowledge.refSingPlaySub">Koordination, Groove &amp; Praxis-Übungen</span>
           </button>
 
-          <button class="ref-hub-card card-top-peach" data-open-ref="physics" data-explorer-hide="1">
-            <div class="ref-hub-icon badge-peach">
+          <button class="ref-hub-card card-top-sage" data-open-ref="physics" data-explorer-hide="1">
+            <div class="ref-hub-icon badge-sage">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 12c2.5-6 5.5-6 8 0s5.5 6 8 0 3.5-3 4-2"/>
               </svg>
@@ -1015,8 +1059,23 @@
             <span class="ref-hub-sub" data-i18n="knowledge.refPhysicsSub">Wellen-Labor & Obertöne</span>
           </button>
 
-          <button class="ref-hub-card card-top-sage" data-open-ref="arranging" data-explorer-hide="1">
-            <div class="ref-hub-icon badge-sage">
+          <button class="ref-hub-card card-top-lilac" data-open-ref="production" data-explorer-hide="1">
+            <div class="ref-hub-icon badge-lilac">
+              <svg class="icon-svg-large" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="6" y1="4" x2="6" y2="20"/>
+                <line x1="12" y1="4" x2="12" y2="20"/>
+                <line x1="18" y1="4" x2="18" y2="20"/>
+                <rect x="4" y="13" width="4" height="3.2" rx="1" fill="currentColor"/>
+                <rect x="10" y="7" width="4" height="3.2" rx="1" fill="currentColor"/>
+                <rect x="16" y="11" width="4" height="3.2" rx="1" fill="currentColor"/>
+              </svg>
+            </div>
+            <span class="ref-hub-title" data-i18n="knowledge.refProduction">Produktion &amp; Mixing</span>
+            <span class="ref-hub-sub" data-i18n="knowledge.refProductionSub">Frequenzen, EQ, Stereobild, Hall &amp; Dynamik</span>
+          </button>
+
+          <button class="ref-hub-card card-top-peach" data-open-ref="arranging" data-explorer-hide="1">
+            <div class="ref-hub-icon badge-peach">
               <svg class="icon-svg-large" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="4" rx="1.2"/>
                 <rect x="3" y="10" width="12" height="4" rx="1.2"/>

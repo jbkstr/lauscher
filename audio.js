@@ -2342,8 +2342,9 @@ class AudioEngine {
     const dest = this.ensureProductionBus() || this.masterGain;
 
     const mode = options.mode || "ab-switch";
+    const filterType = options.filterType || "peaking";
     const freqHz = Math.max(40, Math.min(14000, Number(options.freqHz) || 1000));
-    const qVal = Math.max(0.7, Math.min(6.0, Number(options.q) || 2.0));
+    const qVal = Math.max(0.5, Math.min(6.0, Number(options.q) || 2.0));
     const gainDb = Math.max(-12, Math.min(11, Number(options.gainDb) ?? 9));
     const flatDur = Math.max(0.35, Math.min(2.5, Number(options.flatDurationSec) || 0.85));
     const boostDur = Math.max(0.45, Math.min(3.5, Number(options.boostDurationSec) || 1.65));
@@ -2351,13 +2352,16 @@ class AudioEngine {
     const totalDur = mode === "ab-switch" ? (flatDur + boostDur) : singleDur;
 
     const baseNoiseGain = 0.155;
-    const defaultMakeup = Math.max(0.68, Math.min(0.88, 1 - gainDb * 0.024));
+    const isCutFilter = filterType === "highpass" || filterType === "lowpass";
+    const defaultMakeup = (isCutFilter || gainDb <= 0)
+      ? 1.0
+      : Math.max(0.68, Math.min(0.88, 1 - gainDb * 0.024));
     const makeup = Number.isFinite(options.makeupGain)
       ? Math.max(0.55, Math.min(1, options.makeupGain))
       : defaultMakeup;
 
-    const entry = this.createNoiseChain(dest, freqHz, qVal, mode === "boost-only" ? gainDb : 0);
-    const { src, eqFilter, fadeGain } = entry;
+    const entry = this.createNoiseChain(dest, freqHz, qVal, (!isCutFilter && mode === "boost-only") ? gainDb : 0);
+    const { src, hpFilter, lpFilter, eqFilter, fadeGain } = entry;
     this.activeDemoNodes.push(entry);
 
     const startAt = this.getAudioTime() + 0.025;
@@ -2365,13 +2369,27 @@ class AudioEngine {
     const fadeOutSec = 0.13;
     const startGain = mode === "boost-only" ? (baseNoiseGain * makeup) : baseNoiseGain;
 
+    if (filterType === "highpass" && mode === "boost-only") {
+      hpFilter.frequency.setValueAtTime(freqHz, startAt);
+    } else if (filterType === "lowpass" && mode === "boost-only") {
+      lpFilter.frequency.setValueAtTime(freqHz, startAt);
+    }
+
     fadeGain.gain.setValueAtTime(0.0001, startAt);
     fadeGain.gain.linearRampToValueAtTime(startGain, startAt + fadeInSec);
 
     if (mode === "ab-switch") {
       const switchAt = startAt + flatDur;
-      eqFilter.gain.setValueAtTime(0, switchAt);
-      eqFilter.gain.linearRampToValueAtTime(gainDb, switchAt + 0.055);
+      if (filterType === "highpass") {
+        hpFilter.frequency.setValueAtTime(28, switchAt);
+        hpFilter.frequency.exponentialRampToValueAtTime(freqHz, switchAt + 0.075);
+      } else if (filterType === "lowpass") {
+        lpFilter.frequency.setValueAtTime(15000, switchAt);
+        lpFilter.frequency.exponentialRampToValueAtTime(freqHz, switchAt + 0.075);
+      } else {
+        eqFilter.gain.setValueAtTime(0, switchAt);
+        eqFilter.gain.linearRampToValueAtTime(gainDb, switchAt + 0.055);
+      }
       fadeGain.gain.setValueAtTime(baseNoiseGain, switchAt);
       fadeGain.gain.linearRampToValueAtTime(baseNoiseGain * makeup, switchAt + 0.055);
     }
@@ -3568,7 +3586,7 @@ class AudioEngine {
     let revSend = null;
     if (this.stemReverbBusGain && reverbSendVal > 0.005) {
       revSend = rawCtx.createGain();
-      revSend.gain.value = Math.min(0.28, reverbSendVal);
+      revSend.gain.value = Math.min(0.85, reverbSendVal);
       outGain.connect(revSend);
       revSend.connect(this.stemReverbBusGain);
     }
@@ -3622,7 +3640,9 @@ class AudioEngine {
       const duckFactor = isFocused ? 1.0 : 0.38;
       const stemMult = SAMPLED_STEM_CONFIG[track.stem]?.fallbackMult || 0.78;
       const baseGain = (Number.isFinite(track.gain) ? track.gain : 0.85) * stemMult * mixScale * duckFactor;
-      const revVal = track.stem === "bass" || track.stem === "percussion" ? 0.04 : 0.12;
+      const revVal = Number.isFinite(track.reverbSend)
+        ? Math.max(0, Math.min(0.85, track.reverbSend))
+        : (track.stem === "bass" || track.stem === "percussion" ? 0.04 : 0.12);
       const bus = this.createSoundstageTrackBus(track.pan || 0, baseGain, revVal);
       if (bus) buses.set(track.id, bus);
     });

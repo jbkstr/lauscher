@@ -5120,6 +5120,178 @@ const CHORDS_REFERENCE_COPY_PL = {
   sec7JumpArranging: "Do Aranżacji →"
 };
 
+// =========================================================================
+// MODUŁ WIEDZY: PRODUKCJA I MIKS (PL)
+// =========================================================================
+const PRODUCTION_REFERENCE_COPY_PL = {
+  sec1Tag: "1. Mapa częstotliwości",
+  sec1Chip: "63 Hz → 12 kHz",
+  sec1Title: "Widmo częstotliwości: gdzie mieszka każdy instrument",
+  sec1Lead: "Ludzki słuch obejmuje mniej więcej <strong>20 Hz do 20 kHz</strong>, ale wysokość i częstotliwości odbieramy <strong>logarytmicznie w oktawach</strong>: każde podwojenie (np. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) brzmi jak równy krok w górę. Dlatego trening EQ wykorzystuje <strong>szum różowy</strong>, który daje równą energię na każdą oktawę. Kliknij pasmo, aby usłyszeć porównanie EQ A/B lub czysty ton:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ Ton",
+  bands: [
+    { hz: 63,    title: "63 Hz • Subbas",           range: "20 – 80 Hz",       desc: "Bardziej odczuwalny niż słyszalny: głęboki dół stopy, sub 808 i kinowa potęga. Jego nadmiar błyskawicznie zjada headroom i buczy na małych głośnikach." },
+    { hz: 125,   title: "125 Hz • Bas i Uderzenie", range: "80 – 180 Hz",      desc: "Ciepło i fizyczny cios gitary basowej, korpusu stopy i niskiego wokalu. Decyduje, czy fundament jest zwarty, czy rozlazły." },
+    { hz: 250,   title: "250 Hz • Pełnia / Muł",    range: "180 – 350 Hz",     desc: "Ciało gitar, pianina i głosu — ale też klasyczna <strong>strefa mułu</strong>, gdy nakłada się tam zbyt wiele śladów. Delikatne podcięcie natychmiast oczyszcza miks." },
+    { hz: 500,   title: "500 Hz • Drewno i Karton", range: "350 – 750 Hz",     desc: "Drewniane ciepło instrumentów akustycznych; w nadmiarze miks brzmi pusto lub «jak z kartonowego pudła»." },
+    { hz: 1000,  title: "1 kHz • Rdzeń i Nosowość", range: "750 Hz – 1,5 kHz", desc: "Centralny punkt oparcia niemal każdej melodii — czytelny nawet na głośniku telefonu. Nadmiar brzmi nosowo." },
+    { hz: 2000,  title: "2 kHz • Prezencja i Atak", range: "1,5 – 3 kHz",      desc: "Zrozumiałość słów, klik kostki i trzask werbla. Ludzkie ucho jest w tym zakresie szczególnie wrażliwe." },
+    { hz: 4000,  title: "4 kHz • Krawędź i Bliskość", range: "3 – 5,5 kHz",    desc: "Spółgłoski, pazur gitar i wrażenie bezpośredniości na samym przodzie. Stosuj ostrożnie — nadmiar szybko męczy słuch." },
+    { hz: 8000,  title: "8 kHz • Blask i Świeżość", range: "6 – 10 kHz",       desc: "Sybilanty («S» ok. 6–7 kHz), migotanie talerzy i studyjna świeżość gitary akustycznej oraz wokalu." },
+    { hz: 12000, title: "12 kHz • Powietrze (Air)", range: "10 – 16 kHz",      desc: "Jedwabisty, otwarty oddech nad całym miksem — jak uchylenie okna bez dodawania ostrości." }
+  ],
+
+  sec2Tag: "2. Jak działa korektor (EQ)",
+  sec2Chip: "Filtry • Dobroć Q • Podcinanie vs Podbijanie",
+  sec2Title: "4 kształty filtrów i zasada «Najpierw posprzątaj, potem barw»",
+  sec2Lead: "<strong>Korektor (EQ)</strong> to precyzyjny suwak głośności dla wybranych pasm częstotliwości. Znając cztery podstawowe kształty, natychmiast usłyszysz każdy ruch:",
+  sec2Items: [
+    "<strong>Low-Cut (Filtr górnoprzepustowy):</strong> Wycina wszystko poniżej zadanej częstotliwości. Narzędzie nr 1 do porządkowania — usuwa dudnienie i zbędny bas z wokali, gitar, smyczków i talerzy.",
+    "<strong>High-Cut (Filtr dolnoprzepustowy):</strong> Łagodzi wszystko powyżej zadanej częstotliwości. Wygładza ostre ślady lub delikatnie cofa tło w głąb.",
+    "<strong>Filtr dzwonowy (Bell) i Dobroć Q:</strong> Podbija lub podcina wokół wybranej częstotliwości. <em>Niskie Q</em> (np. <code>0,7</code>) działa szeroko i muzykalnie; <em>wysokie Q</em> (np. <code>4–6</code>) usuwa wąsko i chirurgicznie pojedyncze rezonanse.",
+    "<strong>Półka (Low / High Shelf):</strong> Równomiernie podnosi lub obniża cały dół albo górę pasma (np. +2 dB «powietrza» powyżej 10 kHz).",
+    "<strong>Najpierw podcinaj i Maskowanie:</strong> Gdy dwa instrumenty walczą o to samo pasmo (np. stopa i bas w 80–120 Hz), delikatne <em>podcięcie</em> roli pobocznej brzmi prawie zawsze czyściej niż ciągłe podbijanie głównej."
+  ],
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1,15 kHz)",
+  sec2BtnWideQ: "▶ A/B: Szerokie Q (0,75)",
+  sec2BtnNarrowQ: "▶ A/B: Wąskie Q (4,6)",
+  sec2BtnCutMid: "▶ A/B: Podcięcie środka (−11 dB przy 500 Hz)",
+
+  sec3Tag: "3. Obraz stereo i Panorama",
+  sec3Chip: "Lewo • Środek • Prawo",
+  sec3Title: "Jak zbudować szerokość bez utraty stabilności",
+  sec3Lead: "Za pomocą <strong>panoramy</strong> rozmieszczamy instrumenty od skrajnej lewej (<code>L 100%</code>) przez środek (<code>C 0%</code>) po skrajną prawą (<code>R 100%</code>). Najlepiej słuchać na słuchawkach lub dwóch głośnikach:",
+  sec3LeftTitle: "Co należy umieścić w środku",
+  sec3LeftText: "<strong>Stopa, bas, werbel i główny wokal</strong> tworzą stabilny kręgosłup w centrum. Niskie częstotliwości niosą dużą energię — ustawione skrajnie z boku zaburzają równowagę i tracą moc w mono.",
+  sec3RightTitle: "Co może otworzyć boki",
+  sec3RightText: "<strong>Gitary rytmiczne, pianino/klawisze, chórki, perkusjonalia i kontrmelodie</strong> robią miejsce dla wokalu. Partnerzy po przeciwnych stronach (np. gitara po lewej, pianino po prawej) trzymają balans.",
+  sec3Note: "<strong>Sprawdzaj zgodność z mono:</strong> Nagłośnienie klubowe, głośniki Bluetooth i telefony często sumują L+R do <em>mono</em>. Jeśli szeroki efekt nagle robi się pusty lub cienki, fazy znoszą się nawzajem.",
+  sec3BtnMono: "▶ 1. Wąski miks mono (wszystko w środku)",
+  sec3BtnStereo: "▶ 2. Szeroki miks stereo (Gitara L · Pianino P)",
+  sec3BtnPanSweep: "▶ 3. Przejazd panoramy (Lewo → Środek → Prawo)",
+
+  sec4Tag: "4. Głębia (Blisko i Daleko)",
+  sec4Chip: "Pogłos • Delay • Dźwięk bezpośredni",
+  sec4Title: "Trzeci wymiar: na wyciągnięcie ręki czy w głębi sali",
+  sec4Lead: "Żywy miks ma trzy osie: <strong>wysokość</strong> (częstotliwości), <strong>szerokość</strong> (panorama) i <strong>głębię</strong> (przód ↔ tył). Mózg ocenia odległość po trzech wskazówkach:",
+  sec4Steps: [
+    "<strong>1. Suchy vs Pogłos (Dry/Wet):</strong> Im więcej bezpośredniego, suchego dźwięku, tym bliżej wydaje się muzyk. Dużo <em>pogłosu (reverb)</em> od razu odsuwa źródło w głąb przestrzeni.",
+    "<strong>2. Jasność (tłumienie góry):</strong> Powietrze pochłania wysokie tony na dystansie. Jasny dźwięk brzmi blisko, a lekko przyciemniony (high-cut) wydaje się dalszy.",
+    "<strong>3. Pre-Delay i Delay zamiast nadmiaru pogłosu:</strong> Krótki <em>pre-delay</em> (20–50 ms przed ogonem pogłosu) utrzymuje wokal wyraźnie z przodu. Rytmiczny <em>delay</em> często daje głębię bez zamulania miksu."
+  ],
+  sec4BtnDry: "▶ Blisko i bezpośrednio (sucho, z przodu)",
+  sec4BtnWet: "▶ Daleko i miękko (ciszej, duży pogłos)",
+
+  sec5Tag: "5. Dynamika, Kompresor i Headroom",
+  sec5Chip: "Threshold • Ratio • Attack • Release",
+  sec5Title: "Okiełznać głośność bez spłaszczania muzyki",
+  sec5Lead: "<strong>Dynamika</strong> to różnica między najcichszymi i najgłośniejszymi miejscami. <strong>Kompresor</strong> działa jak błyskawiczny automatyczny suwak, który delikatnie trzyma szczyty, by ciche detale pozostały czytelne:",
+  sec5Facts: [
+    { title: "Threshold (Próg)", text: "Poziom (np. −18 dBFS), powyżej którego kompresor zaczyna działać. Wszystko poniżej pozostaje nietknięte." },
+    { title: "Ratio (Proporcja)", text: "Jak mocno ściska sygnał ponad progiem: <code>2:1</code> łagodnie, <code>4:1</code> zdecydowanie, od <code>10:1</code> działa jak limiter." },
+    { title: "Attack (Atak)", text: "Szybkość reakcji: <em>szybki</em> (1–5 ms) wygładza ostre szczyty; <em>wolny</em> (20–40 ms) przepuszcza pierwszy cios (punch)." },
+    { title: "Release (Powrót)", text: "Jak szybko poziom wraca do normy — najmuzykalniej, gdy oddycha w rytmie utworu." }
+  ],
+  sec5Headroom: "<strong>Headroom i przester cyfrowy (<code>0 dBFS</code>):</strong> W domenie cyfrowej <code>0 dBFS</code> to twardy sufit — wszystko powyżej ostro zniekształca (clipping). Zostaw ok. <code>−6 dBFS</code> zapasu podczas miksu, a końcową głośność podnieś czystym <strong>limiterem</strong>.",
+
+  sec6Tag: "6. Praktyka odsłuchu i Ochrona słuchu",
+  sec6Chip: "Fletcher-Munson i Przerwy",
+  sec6Title: "Dlaczego cichsze słuchanie chroni uszy i poprawia miksy",
+  sec6Steps: [
+    "<strong>Pułapka głośności (krzywa Fletchera-Munsona):</strong> Głośniej oznacza dla ucha automatycznie więcej basu i góry. Dlatego «+1 dB głośniej» niemal zawsze wydaje się lepsze — przy porównaniach A/B zawsze wyrównuj głośność!",
+    "<strong>Sprawdzaj po cichu:</strong> Ścisz miks do poziomu spokojnej rozmowy. Jeśli wokal, werbel i melodia nadal są wyraźne, proporcje są trafione.",
+    "<strong>Przerwy i higiena słuchu:</strong> Po 30–45 minutach skupienia ucho przyzwyczaja się do zbyt ostrej góry lub ciężkiego basu. Już 5 minut prawdziwej ciszy kalibruje słuch na nowo i chroni go na lata."
+  ],
+  sec6JumpArticle: "Artykuł: Rdzeń, Krawędź i Powietrze →",
+  sec6JumpPhysics: "Do Fizyki i Dźwięku →",
+  sec6JumpArranging: "Do Aranżacji →"
+};
+
+// =========================================================================
+// MODUŁ WIEDZY: MELODIA, FRAZOWANIE I FORMA UTWORU (PL)
+// =========================================================================
+const MELODY_REFERENCE_COPY_PL = {
+  sec1Tag: "1. Krok, Skok i Kontur",
+  sec1Chip: "Dlaczego melodie wpadają w ucho",
+  sec1Title: "Co sprawia, że melodia zostaje w pamięci",
+  sec1Lead: "Najlepsze melodie brzmią tak, jakby same chciały się zaśpiewać — i nie jest to przypadek. Łączą <strong>płynny ruch sekundowy</strong> (krok po kroku) z kilkoma celnymi <strong>skokami</strong> jak wykrzykniki:",
+  sec1LeftTitle: "Kroki niosą płynność",
+  sec1LeftText: "Gdy melodia porusza się głównie po sąsiednich stopniach (np. <code>Do – Re – Mi – Fa – Sol</code>), ucho podąża za nią naturalnie jak za mową. Kroki dają śpiewność i bliskość.",
+  sec1RightTitle: "Skoki tworzą emocje",
+  sec1RightText: "Duży skok w górę (kwarta, kwinta, seksta lub oktawa) nagle otwiera przestrzeń — szczególnie mocno działa, gdy po nim następuje <strong>spokojny powrót krokami w przeciwną stronę</strong>.",
+  sec1Contours: "<strong>4 klasyczne kontury melodyczne:</strong> <em>Łuk</em> (wznosi się do punktu kulminacyjnego i łagodnie opada), <em>Fala</em> (kołysze się miękko), <em>Wznoszący</em> (buduje napięcie) i <em>Opadający</em> (westchnienie, odprężenie).",
+  sec1BtnStepwise: "▶ Śpiewna melodia łukowa (kroki + wyważony skok)",
+  sec1BtnJumpy: "▶ Kontrast: same duże skoki (niespokojna i trudna)",
+
+  sec2Tag: "2. Motyw, Wariacja i Sekwencja",
+  sec2Chip: "Z 3 dźwięków powstaje piosenka",
+  sec2Title: "Powtórzenie z małą zmianą: sekret przebojowych melodii",
+  sec2Lead: "<strong>Motyw</strong> to najmniejsza rozpoznawalna komórka muzyczna — często tylko 3–5 dźwięków z wyrazistym rytmem (jak słynne <em>ta-ta-ta-taaa</em> Beethovena). Dobre melodie <strong>rozwijają jeden silny motyw</strong>:",
+  sec2Items: [
+    "<strong>Dosłowne powtórzenie:</strong> Ucho kocha rozpoznawalność. Dwukrotne powtórzenie motywu od razu zakotwicza go w pamięci.",
+    "<strong>Sekwencja (progresja):</strong> Ten sam motyw wędruje o stopień wyżej lub niżej (np. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>), dając pęd przy pełnej swojskości.",
+    "<strong>Wariacja rytmiczna:</strong> Te same dźwięki w nowym rytmie (synkopa, kropka lub pauza) brzmią świeżo, a wciąż są spokrewnione.",
+    "<strong>Kulminacja (Climax):</strong> Przy trzecim powtórzeniu melodia przełamuje schemat i sięga najwyższego lub najbardziej wyrazistego dźwięku."
+  ],
+  sec2BtnSeq: "▶ Sekwencja motywiczna (ta sama figura wspina się w górę)",
+  sec2BtnVar: "▶ Motyw + wariacja rytmiczna (te same dźwięki, nowy groove)",
+
+  sec3Tag: "3. Frazowanie i Pytanie–Odpowiedź",
+  sec3Chip: "Poprzednik • Następnik • Oddech",
+  sec3Title: "Interpunkcja w muzyce: dlaczego pauzy są tak ważne jak dźwięki",
+  sec3Lead: "Melodia bez pauz brzmi jak tekst bez kropek i przecinków. Zwykle układa się w 2- lub 4-taktowe <strong>frazy</strong>, które rozmawiają jak <strong>Pytanie (poprzednik)</strong> i <strong>Odpowiedź (następnik)</strong>:",
+  sec3Steps: [
+    "<strong>1. Muzyczne pytanie (półkadencja):</strong> Kończy się na napiętym dźwięku dominanty (<code>V</code> — często <code>Re</code> lub <code>Ti</code>). Ucho od razu czuje, że to jeszcze nie koniec.",
+    "<strong>2. Oddech (pauza):</strong> Krótka chwila ciszy pozwala pytaniu wybrzmieć, daje oddech wokaliście i miejsce na drobny motyw akompaniamentu.",
+    "<strong>3. Muzyczna odpowiedź (kadencja pełna):</strong> Nawiązuje do początku pytania, lecz na końcu spokojnie ląduje na tonice (<code>I</code> / <code>Do</code>) — pełne domknięcie."
+  ],
+  sec3BtnQuestion: "▶ Otwarte pytanie (zawieszone na V)",
+  sec3BtnAnswer: "▶ Zamknięta odpowiedź (rozwiązana na I)",
+  sec3BtnPeriod: "▶ Pełny okres Pytanie–Odpowiedź",
+
+  sec4Tag: "4. Składniki akordu vs Dźwięki napięciowe",
+  sec4Chip: "Melodia spotyka harmonię",
+  sec4Title: "Jak dźwięki melodii trą o akordy i znajdują rozwiązanie",
+  sec4Lead: "Nad każdym akordem 7 stopni gamy pełni zupełnie różne role — słysząc ten kontrast, od razu rozumiesz emocjonalny rdzeń melodii:",
+  sec4Items: [
+    "<strong>Składniki akordu (<code>1, 3, 5</code> — stabilne kotwice):</strong> Należą do bieżącego akordu. Na mocnych miarach taktu brzmią czysto, pewnie i spokojnie.",
+    "<strong>Dźwięki przejściowe i sąsiednie:</strong> Zwykle na słabych częściach taktu, gładko łączą dwa składniki akordu (np. <code>C – D – E</code> nad C-dur).",
+    "<strong>Opóźnienie / Przednutka (efekt gęsiej skórki):</strong> Dźwięk spoza akordu wchodzi śmiało na <em>mocną</em> miarę (np. <code>A</code> nad C-dur) i dopiero po chwili rozwiązuje się o krok na składnik akordu (<code>G</code>) — to krótkie tarcie budzi tęsknotę!"
+  ],
+  sec4BtnChordTones: "▶ Same składniki akordu (stabilnie, prosto)",
+  sec4BtnPassing: "▶ Z dźwiękami przejściowymi i opóźnieniem (żywo i z uczuciem)",
+
+  sec5Tag: "5. Formy piosenek i Łuk napięcia",
+  sec5Chip: "Intro • Zwrotka • Refren • Mostek",
+  sec5Title: "Architektura całych utworów",
+  sec5Lead: "Pełny utwór łączy kontrastujące części w spójną opowieść. Te sześć elementów spotkasz niemal w każdym utworze pop, rock i folk:",
+  sec5Parts: [
+    { name: "Intro",           role: "Otwarcie i Klimat",    desc: "Przedstawia tempo, tonację i barwę — często głównym riffem lub pętlą akordów przed wejściem wokalu." },
+    { name: "Zwrotka (Verse)", role: "Opowieść i Baza",      desc: "Prowadzi historię w spokojniejszym, niższym rejestrze, zostawiając zapas na późniejsze otwarcie." },
+    { name: "Pre-Chorus",      role: "Rampa napięcia",       desc: "Krótki łącznik (2–4 takty), który zagęszcza harmonię i buduje wyczekiwanie na refren." },
+    { name: "Refren (Chorus)", role: "Szczyt i Hook",        desc: "Emocjonalne serce piosenki: najbardziej chwytliwa melodia, wyższy rejestr i pełniejsza aranżacja." },
+    { name: "Mostek (Bridge)", role: "Kontrast i Zwrot",     desc: "Świadomie przełamuje schemat po 2. refrenie (nowe akordy, nowy kontur), by finał znów zachwycił." },
+    { name: "Outro",           role: "Zakończenie",          desc: "Wycisza energię, powtarza motyw przewodni lub stawia wyrazisty akord końcowy." }
+  ],
+  sec5Note: "<strong>Dwa wielkie klasyki formy:</strong> Współczesne przeboje zwykle korzystają z <strong>formy Zwrotka–Refren</strong> (<code>Intro – Z1 – R – Z2 – R – Mostek – R – Outro</code>). Standardy jazzowe, musicale i wiele piosenek Beatlesów («Yesterday») używa <strong>formy AABA</strong>: dwukrotny temat główny (<code>A</code>), kontrastujący środek (<code>B</code>) i powrót do <code>A</code>.",
+
+  sec6Tag: "6. Kompas słuchowy do dyktanda melodycznego",
+  sec6Chip: "Metoda 4 kroków",
+  sec6Title: "Jak pewnie zapamiętywać i rozpoznawać melodie",
+  sec6Steps: [
+    "<strong>1. Najpierw kontur, nie pojedyncze dźwięki:</strong> Narysuj w głowie zarys — gdzie linia się wspina, opada lub robi skok?",
+    "<strong>2. Zakotwicz pierwszy i ostatni dźwięk:</strong> Zaraz po kadencji wyłap, od jakiego stopnia solfeżowego (<code>Do, Mi, Sol …</code>) fraza startuje i gdzie ląduje.",
+    "<strong>3. Oddziel rytm od wysokości:</strong> Wystukaj najpierw schemat rytmiczny (ósemki, ćwierćnuty, kropki), a potem wstaw dźwięki.",
+    "<strong>4. Od razu zanuć w myślach:</strong> Jeśli potrafisz powtórzyć frazę w pamięci po jednym odsłuchaniu, spokojnie sprawdzisz każdy jej dźwięk."
+  ],
+  sec6JumpSolfege: "Do Solfeżu i Stopni →",
+  sec6JumpIntervals: "Do Interwałów →",
+  sec6JumpRhythm: "Do Rytmu i Metrum →",
+  sec6JumpArranging: "Do Aranżacji →"
+};
+
 if (typeof registerKnowledgeBundle === "function") {
   registerKnowledgeBundle("pl", {
     data: {
@@ -5127,6 +5299,8 @@ if (typeof registerKnowledgeBundle === "function") {
       cadenceEncyclopedia: CADENCE_ENCYCLOPEDIA_PL,
       chordsEncyclopedia: CHORDS_ENCYCLOPEDIA_PL,
       chordsReferenceCopy: CHORDS_REFERENCE_COPY_PL,
+      productionReferenceCopy: PRODUCTION_REFERENCE_COPY_PL,
+      melodyReferenceCopy: MELODY_REFERENCE_COPY_PL,
       solfegeSteps: SOLFEGE_STEPS_PL,
       solfegeStepsMinor: SOLFEGE_STEPS_MINOR_PL,
       knowledgeArticles: KNOWLEDGE_ARTICLES_PL,

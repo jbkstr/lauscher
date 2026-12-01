@@ -5120,6 +5120,178 @@ const CHORDS_REFERENCE_COPY_ES = {
   sec7JumpArranging: "Ir a Arreglos →"
 };
 
+// =========================================================================
+// MÓDULO DE CONOCIMIENTO: PRODUCCIÓN Y MEZCLA (ES)
+// =========================================================================
+const PRODUCTION_REFERENCE_COPY_ES = {
+  sec1Tag: "1. Mapa de frecuencias",
+  sec1Chip: "63 Hz → 12 kHz",
+  sec1Title: "El espectro de frecuencias: dónde vive cada instrumento",
+  sec1Lead: "El oído humano capta aproximadamente de <strong>20 Hz a 20 kHz</strong>, pero percibe alturas y frecuencias de forma <strong>logarítmica por octavas</strong>: cada duplicación (p. ej. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) suena como un paso igual hacia arriba. Por eso el entrenamiento de EQ usa <strong>ruido rosa</strong>, que reparte la misma energía por octava. Pulsa cada banda para oír el EQ A/B o el tono puro:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ Tono",
+  bands: [
+    { hz: 63,    title: "63 Hz • Subgrave",        range: "20 – 80 Hz",       desc: "Se siente más que se oye: peso profundo del bombo, sub 808 y pegada de cine. En exceso devora el headroom y retumba en altavoces pequeños." },
+    { hz: 125,   title: "125 Hz • Graves y Pegada", range: "80 – 180 Hz",     desc: "Calidez y cuerpo del bajo, el bombo y las voces graves. Define si la base suena firme o emborronada." },
+    { hz: 250,   title: "250 Hz • Cuerpo / Barro", range: "180 – 350 Hz",     desc: "Cuerpo para guitarras, piano y voz, pero es la clásica <strong>zona de barro</strong> si se acumulan demasiadas pistas. Un recorte suave aclara al instante." },
+    { hz: 500,   title: "500 Hz • Madera y Cartón", range: "350 – 750 Hz",    desc: "Calidez de madera en instrumentos acústicos; si sobra, la mezcla suena hueca o «a caja de cartón»." },
+    { hz: 1000,  title: "1 kHz • Núcleo y Nasal",  range: "750 Hz – 1,5 kHz", desc: "Ancla central de casi toda melodía: se distingue incluso en altavoces de móvil. En exceso suena nasal." },
+    { hz: 2000,  title: "2 kHz • Presencia y Ataque", range: "1,5 – 3 kHz",   desc: "Inteligibilidad de la voz, ataque de púa y chasquido de caja. El oído humano es especialmente sensible aquí." },
+    { hz: 4000,  title: "4 kHz • Mordida y Cercanía", range: "3 – 5,5 kHz",   desc: "Consonantes, filo de guitarras y sensación directa al frente. Dosificar con cuidado para no fatigar el oído." },
+    { hz: 8000,  title: "8 kHz • Brillo y Chispa", range: "6 – 10 kHz",       desc: "Sibilancia («S» hacia 6–7 kHz), brillo de platos y frescura de estudio en guitarra acústica y voz." },
+    { hz: 12000, title: "12 kHz • Aire (Air)",     range: "10 – 16 kHz",      desc: "Brillo abierto y sedoso sobre toda la mezcla, como abrir una ventana sin añadir estridencia." }
+  ],
+
+  sec2Tag: "2. Entender el ecualizador (EQ)",
+  sec2Chip: "Filtros • Factor Q • Cortar vs Realzar",
+  sec2Title: "Las 4 formas de filtro y la regla «Limpiar antes de colorear»",
+  sec2Lead: "Un <strong>ecualizador</strong> es un control de volumen selectivo por zonas de frecuencia. Conocer sus cuatro formas básicas te permite oír cada ajuste al instante:",
+  sec2Items: [
+    "<strong>Corte de graves (Paso alto / Low-Cut):</strong> Elimina todo por debajo de una frecuencia. Es la herramienta n.º 1 para limpiar ruidos de manejo y graves sobrantes en voces, guitarras, cuerdas y platos.",
+    "<strong>Corte de agudos (Paso bajo / High-Cut):</strong> Suaviza todo por encima de una frecuencia. Doma pistas estridentes o empuja colchones al fondo.",
+    "<strong>Filtro de campana (Bell) y Factor Q:</strong> Sube o baja alrededor de una frecuencia. Un <em>Q bajo</em> (p. ej. <code>0,7</code>) moldea de forma amplia y musical; un <em>Q alto</em> (p. ej. <code>4–6</code>) actúa de forma estrecha y quirúrgica sobre resonancias molestas.",
+    "<strong>Estante (Low / High Shelf):</strong> Eleva o atenúa todo el extremo grave o agudo de manera uniforme (p. ej. +2 dB de «aire» desde 10 kHz).",
+    "<strong>Cortar antes de realzar y Enmascaramiento:</strong> Cuando dos instrumentos compiten en la misma banda (p. ej. bombo y bajo en 80–120 Hz), <em>recortar</em> suavemente el secundario suena casi siempre más limpio que subir sin fin el principal."
+  ],
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1,15 kHz)",
+  sec2BtnWideQ: "▶ A/B: Q ancho (0,75)",
+  sec2BtnNarrowQ: "▶ A/B: Q estrecho (4,6)",
+  sec2BtnCutMid: "▶ A/B: Corte medio (−11 dB en 500 Hz)",
+
+  sec3Tag: "3. Imagen estéreo y Paneo",
+  sec3Chip: "Izquierda • Centro • Derecha",
+  sec3Title: "Ganar amplitud sin que la mezcla pierda firmeza",
+  sec3Lead: "Con el <strong>panorama (paneo)</strong> colocamos instrumentos entre la izquierda (<code>L 100 %</code>), el centro (<code>C 0 %</code>) y la derecha (<code>R 100 %</code>). Escucha con auriculares o dos altavoces:",
+  sec3LeftTitle: "Qué va en el centro",
+  sec3LeftText: "<strong>Bombo, bajo, caja y voz principal</strong> forman la columna vertebral central. Las frecuencias graves tienen mucha energía: si van solo a un lado, la mezcla se inclina y pierde fuerza en mono.",
+  sec3RightTitle: "Qué puede abrirse a los lados",
+  sec3RightText: "<strong>Guitarras rítmicas, piano/teclados, coros, percusión y contramelodías</strong> despejan el centro para la voz. Emparejar contrapesos (p. ej. guitarra a la izquierda, piano a la derecha) mantiene el equilibrio.",
+  sec3Note: "<strong>Comprobar compatibilidad mono:</strong> Equipos de club, altavoces Bluetooth y móviles suelen sumar L+R a <em>mono</em>. Si un efecto muy abierto suena hueco o delgado en mono, hay cancelación de fase.",
+  sec3BtnMono: "▶ 1. Mezcla mono estrecha (todo al centro)",
+  sec3BtnStereo: "▶ 2. Mezcla estéreo abierta (Guitarra I · Piano D)",
+  sec3BtnPanSweep: "▶ 3. Barrido panorámico (Izq. → Centro → Der.)",
+
+  sec4Tag: "4. Profundidad (Cerca y Lejos)",
+  sec4Chip: "Reverb • Delay • Sonido directo",
+  sec4Title: "La tercera dimensión: al frente o flotando al fondo",
+  sec4Lead: "Una mezcla viva tiene tres ejes: <strong>altura</strong> (frecuencias), <strong>anchura</strong> (paneo) y <strong>profundidad</strong> (delante ↔ detrás). Nuestro cerebro calcula la distancia con tres pistas:",
+  sec4Steps: [
+    "<strong>1. Seco vs Reverb (Dry/Wet):</strong> Cuanto más sonido directo llega, más cerca se siente el músico. Mucha <em>reverb</em> empuja al instante la pista hacia el fondo de la sala.",
+    "<strong>2. Brillo (atenuación de agudos):</strong> El aire absorbe agudos con la distancia. Un sonido brillante se percibe cerca; uno algo más oscuro (high-cut) se siente más lejano.",
+    "<strong>3. Pre-Delay y Delay en lugar de reverb excesiva:</strong> Un <em>pre-delay</em> breve (20–50 ms antes de la cola) mantiene la voz delante con sensación de espacio. Los <em>delays</em> rítmicos suelen dar profundidad con menos barro."
+  ],
+  sec4BtnDry: "▶ Cerca y directo (seco, al frente)",
+  sec4BtnWet: "▶ Lejos y suave (más bajo, mucha reverb)",
+
+  sec5Tag: "5. Dinámica, Compresor y Headroom",
+  sec5Chip: "Threshold • Ratio • Attack • Release",
+  sec5Title: "Domar el volumen sin aplastar la música",
+  sec5Lead: "La <strong>dinámica</strong> es la diferencia entre los pasajes suaves y fuertes. Un <strong>compresor</strong> actúa como un fader automático rapidísimo que contiene suavemente los picos para que brillen los detalles:",
+  sec5Facts: [
+    { title: "Threshold (Umbral)", text: "Nivel (p. ej. −18 dBFS) a partir del cual actúa el compresor. Lo más suave pasa intacto." },
+    { title: "Ratio (Relación)", text: "Intensidad de reducción sobre el umbral: <code>2:1</code> suave, <code>4:1</code> firme; a partir de <code>10:1</code> actúa como limitador." },
+    { title: "Attack (Ataque)", text: "Rapidez de reacción: <em>rápido</em> (1–5 ms) suaviza picos; <em>lento</em> (20–40 ms) deja pasar el golpe inicial (punch)." },
+    { title: "Release (Relajación)", text: "Velocidad con que vuelve al nivel normal — resulta más musical siguiendo el pulso del tema." }
+  ],
+  sec5Headroom: "<strong>Headroom y recorte digital (<code>0 dBFS</code>):</strong> En audio digital <code>0 dBFS</code> es el techo duro: por encima distorsiona bruscamente (clipping). Deja alrededor de <code>−6 dBFS</code> de margen al mezclar y usa un <strong>limitador</strong> limpio al final.",
+
+  sec6Tag: "6. Escucha práctica y Cuidado auditivo",
+  sec6Chip: "Fletcher-Munson y Pausas",
+  sec6Title: "Por qué escuchar a volumen moderado mejora tus mezclas y protege tus oídos",
+  sec6Steps: [
+    "<strong>La trampa del volumen (curva Fletcher-Munson):</strong> A mayor volumen el oído percibe automáticamente más graves y agudos. Por eso «+1 dB más fuerte» engaña en pruebas A/B: ¡iguala siempre el volumen al comparar!",
+    "<strong>Comprobar a bajo volumen:</strong> Baja la mezcla a volumen de conversación. Si voz, caja y melodía siguen claras, el balance funciona.",
+    "<strong>Descansos y salud auditiva:</strong> Tras 30–45 minutos de escucha intensa, el oído se adapta a agudos duros o exceso de grave. Cinco minutos de silencio real recalibran tu percepción y protegen tu audición."
+  ],
+  sec6JumpArticle: "Artículo: Cuerpo, Filo y Aire →",
+  sec6JumpPhysics: "Ir a Física y Sonido →",
+  sec6JumpArranging: "Ir a Arreglos →"
+};
+
+// =========================================================================
+// MÓDULO DE CONOCIMIENTO: MELODÍA, FRASEO Y FORMA (ES)
+// =========================================================================
+const MELODY_REFERENCE_COPY_ES = {
+  sec1Tag: "1. Grados conjuntos, Saltos y Contorno",
+  sec1Chip: "Por qué se pega una melodía",
+  sec1Title: "Qué hace inolvidable a una melodía",
+  sec1Lead: "Las mejores melodías parecen fáciles de cantar — y no es casualidad. Combinan <strong>movimientos por grados conjuntos</strong> (segundas) con unos pocos <strong>saltos</strong> bien colocados como signos de exclamación:",
+  sec1LeftTitle: "Los pasos dan fluidez",
+  sec1LeftText: "Cuando una melodía avanza sobre todo nota a nota (p. ej. <code>Do – Re – Mi – Fa – Sol</code>), el oído la sigue sin esfuerzo como el habla natural. Los pasos aportan cercanía y cantabilidad.",
+  sec1RightTitle: "Los saltos marcan clímax",
+  sec1RightText: "Un salto amplio ascendente (4.ª, 5.ª, 6.ª u octava) abre de golpe el horizonte emocional — sobre todo si después la línea <strong>compensa bajando por grados conjuntos</strong>.",
+  sec1Contours: "<strong>Los 4 contornos melódicos clásicos:</strong> <em>Arco</em> (sube al punto álgido y desciende en calma), <em>Ola</em> (ondula suavemente), <em>Ascenso</em> (acumula tensión) y <em>Descenso</em> (suspiro, relajación).",
+  sec1BtnStepwise: "▶ Melodía en arco cantable (pasos + salto equilibrado)",
+  sec1BtnJumpy: "▶ Contraste: solo saltos amplios (inquieta y difícil)",
+
+  sec2Tag: "2. Motivo, Variación y Secuencia",
+  sec2Chip: "3 notas crean una canción",
+  sec2Title: "Repetir con un pequeño giro: el secreto de los temas pegadizos",
+  sec2Lead: "Un <strong>motivo</strong> es la célula musical mínima reconocible — a menudo solo 3 a 5 notas con un ritmo claro (como el célebre <em>ta-ta-ta-taaa</em> de Beethoven). Las buenas melodías <strong>desarrollan un único motivo</strong>:",
+  sec2Items: [
+    "<strong>Repetición literal:</strong> Al oído le encanta reconocer. Escuchar un motivo dos veces lo graba de inmediato en la memoria.",
+    "<strong>Secuencia (progresión):</strong> El mismo motivo sube o baja grado a grado (p. ej. <code>Do–Re–Mi</code> → <code>Re–Mi–Fa</code> → <code>Mi–Fa–Sol</code>), generando impulso sin perder familiaridad.",
+    "<strong>Variación rítmica:</strong> Las mismas notas con un ritmo nuevo (síncopa, puntillo o silencio) suenan frescas manteniendo el parentesco.",
+    "<strong>Clímax:</strong> En el tercer intento, la melodía rompe el patrón y alcanza su nota más alta o expresiva."
+  ],
+  sec2BtnSeq: "▶ Secuencia melódica (el mismo motivo asciende)",
+  sec2BtnVar: "▶ Motivo + variación rítmica (mismas notas, otro groove)",
+
+  sec3Tag: "3. Fraseo y Pregunta–Respuesta",
+  sec3Chip: "Antecedente • Consecuente • Respiro",
+  sec3Title: "Puntuación musical: por qué los silencios importan tanto como las notas",
+  sec3Lead: "Una melodía sin pausas suena como un párrafo sin comas ni puntos. Suelen organizarse en <strong>frases</strong> de 2 o 4 compases que dialogan como <strong>Pregunta (antecedente)</strong> y <strong>Respuesta (consecuente)</strong>:",
+  sec3Steps: [
+    "<strong>1. La pregunta musical (semicadencia):</strong> Termina en una nota tensa de la dominante (<code>V</code> — a menudo <code>Re</code> o <code>Si</code>). El oído siente enseguida que falta la continuación.",
+    "<strong>2. El respiro (silencio):</strong> Un breve silencio deja resonar la pregunta, da aire al cantante y deja sitio a un pequeño adorno instrumental.",
+    "<strong>3. La respuesta musical (cadencia perfecta):</strong> Retoma el inicio de la pregunta, pero concluye con calma en la tónica (<code>I</code> / <code>Do</code>) — sensación de llegada."
+  ],
+  sec3BtnQuestion: "▶ Pregunta abierta (suspendida en V)",
+  sec3BtnAnswer: "▶ Respuesta cerrada (resuelve en I)",
+  sec3BtnPeriod: "▶ Periodo completo Pregunta–Respuesta",
+
+  sec4Tag: "4. Notas del acorde vs Notas de tensión",
+  sec4Chip: "Melodía y Armonía",
+  sec4Title: "Cómo rozan y resuelven las notas de la melodía sobre cada acorde",
+  sec4Lead: "Sobre cualquier acorde, las 7 notas de la escala cumplen papeles muy distintos — oír esa diferencia revela el corazón emotivo de cada canción:",
+  sec4Items: [
+    "<strong>Notas del acorde (<code>1, 3, 5</code> — pilares estables):</strong> Pertenecen al acorde actual. En tiempos fuertes suenan claras, firmes y reposadas.",
+    "<strong>Notas de paso y bordaduras:</strong> Suelen caer en tiempos débiles y unen con suavidad dos notas del acorde (p. ej. <code>Do – Re – Mi</code> sobre Do mayor).",
+    "<strong>Apoyatura (el truco de piel de gallina):</strong> Una nota ajena al acorde entra con valentía en el tiempo <em>fuerte</em> (p. ej. <code>La</code> sobre Do mayor) y resuelve un paso abajo hacia la nota del acorde (<code>Sol</code>), generando pura emoción."
+  ],
+  sec4BtnChordTones: "▶ Solo notas del acorde (estable, sobrio)",
+  sec4BtnPassing: "▶ Con notas de paso y apoyatura (vivo y expresivo)",
+
+  sec5Tag: "5. Formas de canción y Arco dramático",
+  sec5Chip: "Intro • Estrofa • Estribillo • Puente",
+  sec5Title: "La arquitectura de las canciones completas",
+  sec5Lead: "Una canción completa enlaza secciones contrastantes formando una historia. Estos seis bloques aparecen en casi todo el pop, el rock y el folk:",
+  sec5Parts: [
+    { name: "Intro",         role: "Apertura y Clima",    desc: "Presenta el tempo, la tonalidad y el sonido — a menudo con el riff o la secuencia de acordes antes de la voz." },
+    { name: "Estrofa (Verse)", role: "Historia y Base",   desc: "Cuenta la letra en un registro más sereno y grave para reservar altura y energía hacia delante." },
+    { name: "Pre-estribillo", role: "Rampa de tensión",   desc: "Transición breve (2–4 compases) que tensa armonía y melodía para disparar la expectación." },
+    { name: "Estribillo (Chorus)", role: "Clímax y Gancho", desc: "El centro emocional del tema: melodía más memorable, registro más agudo y arreglo más lleno." },
+    { name: "Puente (Bridge)", role: "Contraste y Giro",  desc: "Rompe la rutina tras el 2.º estribillo (nuevos acordes y contorno) para que el cierre vuelva a brillar." },
+    { name: "Outro",         role: "Desenlace",           desc: "Recoge la energía con calma, repite el gancho o cierra con un acorde memorable." }
+  ],
+  sec5Note: "<strong>Dos grandes moldes clásicos:</strong> La música actual suele usar la <strong>forma Estrofa–Estribillo</strong> (<code>Intro – E1 – C – E2 – C – Puente – C – Outro</code>). Los estándares de jazz, musicales y muchos temas de los Beatles («Yesterday») usan la <strong>forma AABA</strong>: dos veces el tema principal (<code>A</code>), un puente contrastante (<code>B</code>) y vuelta a <code>A</code>.",
+
+  sec6Tag: "6. Brújula auditiva para el dictado melódico",
+  sec6Chip: "Método en 4 pasos",
+  sec6Title: "Cómo recordar y reconocer melodías con seguridad",
+  sec6Steps: [
+    "<strong>1. Primero el contorno, no notas sueltas:</strong> Dibuja en tu mente la silueta: ¿dónde sube, baja o salta la línea?",
+    "<strong>2. Ancla la nota inicial y final:</strong> Tras la cadencia de referencia, ubica en qué grado de solfeo (<code>Do, Mi, Sol …</code>) arranca y dónde aterriza.",
+    "<strong>3. Separa el ritmo de la altura:</strong> Marca primero el patrón rítmico (corcheas, negras, puntillos) y luego encaja las notas.",
+    "<strong>4. Tararea mentalmente al instante:</strong> Si puedes cantar la frase por dentro tras oírla una vez, queda guardada para revisar cada nota con calma."
+  ],
+  sec6JumpSolfege: "Ir a Solfeo y Grados →",
+  sec6JumpIntervals: "Ir a Intervalos →",
+  sec6JumpRhythm: "Ir a Ritmo y Compases →",
+  sec6JumpArranging: "Ir a Arreglos →"
+};
+
 if (typeof registerKnowledgeBundle === "function") {
   registerKnowledgeBundle("es", {
     data: {
@@ -5127,6 +5299,8 @@ if (typeof registerKnowledgeBundle === "function") {
       cadenceEncyclopedia: CADENCE_ENCYCLOPEDIA_ES,
       chordsEncyclopedia: CHORDS_ENCYCLOPEDIA_ES,
       chordsReferenceCopy: CHORDS_REFERENCE_COPY_ES,
+      productionReferenceCopy: PRODUCTION_REFERENCE_COPY_ES,
+      melodyReferenceCopy: MELODY_REFERENCE_COPY_ES,
       solfegeSteps: SOLFEGE_STEPS_ES,
       solfegeStepsMinor: SOLFEGE_STEPS_MINOR_ES,
       knowledgeArticles: KNOWLEDGE_ARTICLES_ES,

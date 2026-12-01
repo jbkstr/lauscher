@@ -5117,6 +5117,178 @@ const CHORDS_REFERENCE_COPY_TR = {
   sec7JumpArranging: "Aranjmana Git →"
 };
 
+// =========================================================================
+// BİLGİ MODÜLÜ: PRODÜKSİYON VE MİKS (TR)
+// =========================================================================
+const PRODUCTION_REFERENCE_COPY_TR = {
+  sec1Tag: "1. Frekans Haritası",
+  sec1Chip: "63 Hz → 12 kHz",
+  sec1Title: "Frekans Spektrumu: Her Enstrümanın Yaşadığı Yer",
+  sec1Lead: "İnsan kulağı yaklaşık <strong>20 Hz ile 20 kHz</strong> arasını duyar ve frekansları <strong>oktavlar halinde logaritmik</strong> algılar: her iki katına çıkış (örn. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) eşit bir adım gibi duyulur. EQ egzersizlerinin <strong>pembe gürültü (pink noise)</strong> kullanma nedeni budur; her oktava eşit enerji dağıtır. Her banda dokunup EQ A/B veya saf referans tonu dinle:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ Ton",
+  bands: [
+    { hz: 63,    title: "63 Hz • Sub-Bas",           range: "20 – 80 Hz",       desc: "Duyulmaktan çok hissedilir: derin kick temeli, 808 sub ve sinematik ağırlık. Fazlası headroom’u hızla tüketir ve küçük hoparlörlerde uğultu yapar." },
+    { hz: 125,   title: "125 Hz • Bas & Güç",        range: "80 – 180 Hz",      desc: "Bas gitar, kick gövdesi ve pes vokallerin sıcaklığı ve fiziksel vuruşu. Temelin sıkı mı yoksa şişkin mi olacağını belirler." },
+    { hz: 250,   title: "250 Hz • Dolgunluk / Çamur", range: "180 – 350 Hz",    desc: "Gitar, piyano ve vokal gövdesi — ancak çok kanal burada birikirse klasik <strong>çamur bölgesi</strong> olur. Hafif bir kesim miksi hemen açar." },
+    { hz: 500,   title: "500 Hz • Ahşap & Karton",   range: "350 – 750 Hz",     desc: "Akustik enstrümanların ahşap sıcaklığı; abartıldığında miks boş veya «karton kutu gibi» tınlar." },
+    { hz: 1000,  title: "1 kHz • Çekirdek & Geniz",  range: "750 Hz – 1,5 kHz", desc: "Neredeyse her melodinin merkez çıpası — minik telefon hoparlörlerinde bile duyulur. Fazlası genizden gelir." },
+    { hz: 2000,  title: "2 kHz • Parlaklık & Atak",  range: "1,5 – 3 kHz",      desc: "Konuşma anlaşılırlığı, pena vuruşu ve trampet çıtırtısı. İnsan kulağı bu bölgede özellikle hassastır." },
+    { hz: 4000,  title: "4 kHz • Keskinlik & Yakınlık", range: "3 – 5,5 kHz",   desc: "Ünsüz harfler, gitar ısırığı ve ön planda netlik. Dikkatli kullanılmalıdır; fazlası kulak yorgunluğu yapar." },
+    { hz: 8000,  title: "8 kHz • Işıltı & Parıltı",  range: "6 – 10 kHz",       desc: "Sert S sesleri (6–7 kHz sibilans), zil parıltısı ve akustik gitar ile vokalde taze stüdyo parlaklığı." },
+    { hz: 12000, title: "12 kHz • Hava (Air)",       range: "10 – 16 kHz",      desc: "Tüm miksin üzerinde ipeksi, açık «hava» parıltısı — sertlik eklemeden pencere açmak gibi." }
+  ],
+
+  sec2Tag: "2. Ekolayzeri (EQ) Anlamak",
+  sec2Chip: "Filtreler • Q Faktörü • Kesme vs Yükseltme",
+  sec2Title: "4 Filtre Şekli ve «Önce Temizle, Sonra Renklendir» Kuralı",
+  sec2Lead: "<strong>Ekolayzer</strong>, belirli frekans bölgeleri için hassas bir ses seviyesi kontrolüdür. Dört temel şekli bilince her dokunuşu anında duyarsın:",
+  sec2Items: [
+    "<strong>Low-Cut (Yüksek Geçiren / High-Pass):</strong> Belirli bir frekansın altındaki her şeyi keser. Miksin 1 numaralı temizlik aracıdır — vokal, gitar, yaylı ve zillerdeki gereksiz gürültüyü temizler.",
+    "<strong>High-Cut (Alçak Geçiren / Low-Pass):</strong> Belirli bir frekansın üstünü yumuşatır. Sert kanalları ehlileştirir veya arka plan pad’lerini geriye iter.",
+    "<strong>Çan Filtre (Bell) &amp; Q Faktörü:</strong> Seçilen bir frekans çevresini yükseltir veya indirir. <em>Düşük Q</em> (örn. <code>0,7</code>) geniş ve müzikal şekillendirir; <em>yüksek Q</em> (örn. <code>4–6</code>) dar ve cerrahi olarak tek bir rezonansı hedefler.",
+    "<strong>Raf Filtresi (Low / High Shelf):</strong> Tüm bas veya tiz ucunu bir plato gibi dengeli biçimde yükseltir ya da indirir (örn. 10 kHz üstüne +2 dB «hava»).",
+    "<strong>Önce Kes (Cut before Boost) &amp; Maskeleme:</strong> İki enstrüman aynı bölge için yarışıyorsa (örn. 80–120 Hz’de kick ve bas), yardımcı kanalı hafifçe <em>kesmek</em>, ana kanalı sürekli yükseltmekten neredeyse her zaman daha temiz duyulur."
+  ],
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1,15 kHz)",
+  sec2BtnWideQ: "▶ A/B: Geniş Q (0,75)",
+  sec2BtnNarrowQ: "▶ A/B: Dar Q (4,6)",
+  sec2BtnCutMid: "▶ A/B: Orta Kesim (500 Hz’de −11 dB)",
+
+  sec3Tag: "3. Stereo Alan & Panlama",
+  sec3Chip: "Sol • Merkez • Sağ",
+  sec3Title: "Dengeyi Bozmadan Genişlik Yaratmak",
+  sec3Lead: "<strong>Panlama (Panorama)</strong> ile enstrümanları en soldan (<code>L %100</code>) merkeze (<code>C %0</code>) ve en sağa (<code>R %100</code>) yerleştiririz. Farkı en iyi kulaklık veya iki hoparlörle duyarsın:",
+  sec3LeftTitle: "Merkezde Kalması Gerekenler",
+  sec3LeftText: "<strong>Kick, bas, trampet ve ana vokal</strong> ortadaki sağlam omurgayı kurar. Pes frekanslar yüksek enerji taşır; tek yana itildiklerinde denge bozulur ve mono sistemlerde güç kaybederler.",
+  sec3RightTitle: "Sola &amp; Sağa Açılabilecekler",
+  sec3RightText: "<strong>Ritim gitarlar, piyano/klavyeler, geri vokaller, perküsyon ve karşı melodiler</strong> vokale nefes alanı açar. Karşılıklı eşleştirme (örn. gitar sol, piyano sağ) dengeyi korur.",
+  sec3Note: "<strong>Mono uyumluluğunu kontrol et:</strong> Kulüp sistemleri, Bluetooth hoparlörler ve telefonlar sol ile sağı sıkça <em>mono</em> olarak birleştirir. Aşırı geniş bir efekt monoda boş veya cılız çıkıyorsa faz iptali yaşanıyordur.",
+  sec3BtnMono: "▶ 1. Dar Mono Miks (her şey merkezde)",
+  sec3BtnStereo: "▶ 2. Geniş Stereo Miks (Gitar Sol · Piyano Sağ)",
+  sec3BtnPanSweep: "▶ 3. Panorama Gezintisi (Sol → Merkez → Sağ)",
+
+  sec4Tag: "4. Derinlik (Yakın & Uzak)",
+  sec4Chip: "Reverb • Delay • Doğrudan Ses",
+  sec4Title: "Üçüncü Boyut: Ön Planda mı, Arka Planda mı?",
+  sec4Lead: "Canlı bir miksin üç ekseni vardır: <strong>yükseklik</strong> (frekanslar), <strong>genişlik</strong> (panlama) ve <strong>derinlik</strong> (ön ↔ arka). Beynimiz mesafeyi üç basit ipucuyla ölçer:",
+  sec4Steps: [
+    "<strong>1. Kuru vs Yankılı (Dry/Wet):</strong> Doğrudan gelen kuru ses ne kadar fazlaysa müzisyen o kadar yakın hissedilir. Yoğun <em>reverb</em> sesi hemen odanın gerisine iter.",
+    "<strong>2. Parlaklık (Tiz kaybı):</strong> Hava mesafe arttıkça tizleri emer. Parlak bir ses yakın, hafif koyulaştırılmış (high-cut) bir ses uzak algılanır.",
+    "<strong>3. Pre-Delay &amp; Delay:</strong> Yankı kuyruğundan önce kısa bir <em>pre-delay</em> (20–50 ms) vokali önde tutar. Ritmik <em>delay</em> (eko) çoğu zaman büyük yankılardan daha temiz bir derinlik sağlar."
+  ],
+  sec4BtnDry: "▶ Yakın & doğrudan (kuru, önde)",
+  sec4BtnWet: "▶ Uzak & yumuşak (daha kısık, bol yankı)",
+
+  sec5Tag: "5. Dinamik, Kompresör & Headroom",
+  sec5Chip: "Threshold • Ratio • Attack • Release",
+  sec5Title: "Müziği Ezmeden Seviyeleri Dengelemek",
+  sec5Lead: "<strong>Dinamik</strong>, en kısık ve en yüksek anlar arasındaki farktır. <strong>Kompresör</strong>, yüksek tepe noktalarını yumuşakça yakalayan çok hızlı bir otomatik ses düğmesi gibidir; böylece kısık ayrıntılar duyulur kalır:",
+  sec5Facts: [
+    { title: "Threshold (Eşik)", text: "Kompresörün devreye girdiği seviye (örn. −18 dBFS). Bunun altındaki seslere dokunulmaz." },
+    { title: "Ratio (Oran)", text: "Eşik üstünün ne kadar sıkıştırılacağı: <code>2:1</code> yumuşak, <code>4:1</code> sıkı, <code>10:1</code> ve üzeri limiter gibi davranır." },
+    { title: "Attack (Saldırı)", text: "Tepki hızı: <em>hızlı</em> (1–5 ms) sert zirveleri törpüler; <em>yavaş</em> (20–40 ms) ilk vuruşu (punch) geçirir." },
+    { title: "Release (Bırakma)", text: "Seviyenin normale dönüş hızı — şarkının ritmiyle nefes aldığında en müzikal sonucu verir." }
+  ],
+  sec5Headroom: "<strong>Headroom &amp; Dijital Clipping (<code>0 dBFS</code>):</strong> Dijital seste <code>0 dBFS</code> kesin tavandır; üstü sert bozulma (clipping) yaratır. Miks sırasında ana çıkışta yaklaşık <code>−6 dBFS</code> boşluk bırak, son ses yüksekliğini temiz bir <strong>limiter</strong> ile yükselt.",
+
+  sec6Tag: "6. Dinleme Pratiği & Kulak Sağlığı",
+  sec6Chip: "Fletcher-Munson & Molalar",
+  sec6Title: "Kısık Sesle Dinlemek Hem Kulaklarını Hem Miksini Nasıl Korur?",
+  sec6Steps: [
+    "<strong>Ses Yüksekliği Tuzağı (Fletcher-Munson Eğrisi):</strong> Ses açıldıkça insan kulağı bas ve tizleri otomatik olarak daha güçlü algılar. Bu yüzden «+1 dB daha yüksek» her zaman daha iyi sanılır — A/B karşılaştırmalarında seviyeyi mutlaka eşitle!",
+    "<strong>Kısık Seste Kontrol Et:</strong> Miksi sohbet seviyesine indir. Vokal, trampet ve ana melodi hâlâ netse dengen oturmuş demektir.",
+    "<strong>Kulak Sağlığı &amp; Molalar:</strong> 30–45 dakikalık yoğun dinlemeden sonra kulaklar sert tizlere veya fazla basa alışır. Sadece 5 dakikalık gerçek sessizlik algını sıfırlar ve işitmeni ömür boyu korur."
+  ],
+  sec6JumpArticle: "Makale: Gövde, Keskinlik & Hava →",
+  sec6JumpPhysics: "Fizik & Ses’e Git →",
+  sec6JumpArranging: "Aranjmana Git →"
+};
+
+// =========================================================================
+// BİLGİ MODÜLÜ: MELODİ, CÜMLELEME VE ŞARKI FORMU (TR)
+// =========================================================================
+const MELODY_REFERENCE_COPY_TR = {
+  sec1Tag: "1. Adım, Atlayış & Kontur",
+  sec1Chip: "Melodiler Neden Akılda Kalır?",
+  sec1Title: "Unutulmaz Bir Melodiyi Ne Yaratır?",
+  sec1Lead: "Müzik tarihinin en güçlü melodileri zahmetsizce söylenebilir — bu tesadüf değildir. <strong>Yanaşık adımlar</strong> (ikililer) ile duygusal ünlem işareti olan birkaç hedef odaklı <strong>atlayış</strong> arasında denge kurarlar:",
+  sec1LeftTitle: "Adımlar Akışı Taşır",
+  sec1LeftText: "Bir melodi çoğunlukla komşu seslerle ilerlediğinde (örn. <code>Do – Re – Mi – Fa – Sol</code>), kulak onu doğal bir konuşma gibi kolayca izler. Adımlar sıcaklık ve söylenebilirlik verir.",
+  sec1RightTitle: "Atlayışlar Doruk Yaratır",
+  sec1RightText: "Yukarı doğru geniş bir atlayış (4’lü, 5’li, 6’lı veya oktav) bir anda alanı açar — özellikle sonrasında <strong>ters yönde yanaşık adımlarla dengelendiğinde</strong> çok etkileyicidir.",
+  sec1Contours: "<strong>4 Klasik Melodi Konturu:</strong> <em>Kemer</em> (doruğa çıkıp sakin iner — zamansız klasik), <em>Dalga</em> (yumuşak salınır), <em>Yükseliş</em> (gerilim biriktirir) ve <em>İniş</em> (iç çekiş, rahatlama).",
+  sec1BtnStepwise: "▶ Söylenebilir Kemer Melodisi (adım + dengeli atlayış)",
+  sec1BtnJumpy: "▶ Karşıtlık: Sadece Geniş Atlayışlar (huzursuz & zor)",
+
+  sec2Tag: "2. Motif, Varyasyon & Sekans",
+  sec2Chip: "3 Notadan Bir Şarkı Doğar",
+  sec2Title: "Küçük Değişimle Tekrar: Akılda Kalan Ezgilerin Sırrı",
+  sec2Lead: "<strong>Motif</strong>, tanınabilen en küçük müzikal çekirdektir — çoğu zaman akılda kalıcı ritimli 3–5 nota (Beethoven’ın ünlü <em>da-da-da-daaa</em> motifi gibi). İyi melodiler <strong>tek bir güçlü motifi geliştirir</strong>:",
+  sec2Items: [
+    "<strong>Birebir Tekrar:</strong> Kulak tanımayı sever. Bir motifi iki kez duymak onu hemen hafızaya kazır.",
+    "<strong>Sekans (Basamaklı Kaydırma):</strong> Aynı motif bir derece yukarı ya da aşağı taşınır (örn. <code>C–D–E</code> → <code>D–E–F</code> → <code>E–F–G</code>); hem tanıdık kalır hem ileri iter.",
+    "<strong>Ritmik Varyasyon:</strong> Aynı notalar yeni bir ritimle (senkop, noktalı nota veya es) taze duyulur ama bağı koparmaz.",
+    "<strong>Doruk (Climax):</strong> Üçüncü tekrarda melodi kalıbı kırar ve en tiz veya en duygulu notasına ulaşır."
+  ],
+  sec2BtnSeq: "▶ Melodik Sekans (aynı motif basamakla yükseliyor)",
+  sec2BtnVar: "▶ Motif + Ritmik Varyasyon (aynı notalar, yeni groove)",
+
+  sec3Tag: "3. Cümleleme & Soru–Cevap",
+  sec3Chip: "Ön Cümle • Art Cümle • Nefes",
+  sec3Title: "Müziğin Noktalama İşaretleri: Suslar Notalar Kadar Önemlidir",
+  sec3Lead: "Susları olmayan bir melodi, noktasız ve virgülsüz bir cümle gibidir. Çoğu melodi 2 veya 4 ölçülük <strong>cümleler</strong> halinde <strong>Soru</strong> ve <strong>Cevap</strong> diyaloğu kurar:",
+  sec3Steps: [
+    "<strong>1. Müzikal Soru (Yarım Kadans):</strong> Dominantın (<code>V</code> — çoğu kez <code>Re</code> veya <code>Ti</code>) gergin bir sesinde durur. Kulak hemen devamını bekler.",
+    "<strong>2. Nefes Alanı (Sus):</strong> Kısa bir sessizlik sorunun etkisini artırır, sese nefes verir ve eşlik için küçük bir geçiş alanı açar.",
+    "<strong>3. Müzikal Cevap (Tam Kadans):</strong> Sorunun başlangıcını yankılar ama sonunda huzurla toniğe (<code>I</code> / <code>Do</code>) iner — eve varış hissi."
+  ],
+  sec3BtnQuestion: "▶ Açık Soru (V üzerinde askıda biter)",
+  sec3BtnAnswer: "▶ Kapalı Cevap (I üzerinde huzurla çözülür)",
+  sec3BtnPeriod: "▶ Tam Soru–Cevap Dönemi",
+
+  sec4Tag: "4. Akor Sesleri vs Gerilim Sesleri",
+  sec4Chip: "Melodi Armoniyle Buluşur",
+  sec4Title: "Melodi Notaları Alttaki Akorlarla Nasıl Sürtüşür ve Çözülür?",
+  sec4Lead: "Her akorun üzerinde dizinin 7 notası bambaşka roller üstlenir — bu farkı duymak her ezginin duygusal kalbini açar:",
+  sec4Items: [
+    "<strong>Akor Sesleri (<code>1, 3, 5</code> — sağlam çıpalar):</strong> Çalan akorun kendi sesleridir. Güçlü vuruşlarda net, güvenli ve dingin duyulurlar.",
+    "<strong>Geçit &amp; İşleme Sesleri:</strong> Çoğunlukla zayıf vuruşlara gelir ve iki akor sesini akıcı biçimde bağlar (örn. Do majör üstünde <code>C – D – E</code>).",
+    "<strong>Apojatur / Yaslanma Sesi (Tüyleri Diken Diken Eden Numara):</strong> Akor dışı bir ses cesurca <em>güçlü</em> vuruşa gelir (örn. Do majör üstünde <code>A</code>) ve bir adım inerek akor sesine (<code>G</code>) çözülür — bu kısa sürtünme özlem yaratır!"
+  ],
+  sec4BtnChordTones: "▶ Sadece Akor Sesleri (sağlam, yalın)",
+  sec4BtnPassing: "▶ Geçit & Yaslanma Sesiyle (canlı ve duygulu)",
+
+  sec5Tag: "5. Şarkı Formları & Dramatik Yay",
+  sec5Chip: "Intro • Kıta • Nakarat • Köprü",
+  sec5Title: "Bütün Şarkıların Mimarisi",
+  sec5Lead: "Bir şarkı, kontrast oluşturan bölümleri bir hikâye yayında birleştirir. Bu altı yapı taşı neredeyse her pop, rock ve folk şarkıda karşımıza çıkar:",
+  sec5Parts: [
+    { name: "Intro",           role: "Açılış & Atmosfer",  desc: "Tempoyu, tonu ve tını dünyasını tanıtır — çoğu zaman vokal girmeden ana riff veya akor döngüsüyle." },
+    { name: "Kıta (Verse)",    role: "Hikâye & Kurulum",   desc: "Sözleri daha sakin ve pest bir bölgede anlatır; ileride yükselmek için yer bırakır." },
+    { name: "Pre-Chorus",      role: "Gerilim Rampası",    desc: "2–4 ölçülük kısa geçiş; armoniyi ve melodiyi sıkıştırarak nakarata beklenti yaratır." },
+    { name: "Nakarat (Chorus)", role: "Doruk & Hook",      desc: "Şarkının duygusal kalbi: en akılda kalıcı melodi, daha tiz alan ve en dolgun düzenleme." },
+    { name: "Köprü (Bridge)",  role: "Kontrast & Dönüşüm", desc: "2. nakarattan sonra kalıbı bilinçli kırar (yeni akorlar, yeni kontur) ki final nakaratı yeniden parlasın." },
+    { name: "Outro",           role: "Kapanış",            desc: "Enerjiyi sakince indirir, ana motifi tekrarlar veya unutulmaz bir final akoruyla bitirir." }
+  ],
+  sec5Note: "<strong>İki Büyük Klasik Şablon:</strong> Modern şarkılar çoğunlukla <strong>Kıta–Nakarat formunu</strong> kullanır (<code>Intro – K1 – N – K2 – N – Köprü – N – Outro</code>). Caz standartları, müzikaller ve pek çok Beatles klasiği («Yesterday») ise <strong>AABA formunu</strong> izler: iki kez ana tema (<code>A</code>), kontrast orta bölüm (<code>B</code>) ve <code>A</code>’ya dönüş.",
+
+  sec6Tag: "6. Melodi Diktesi İçin Kulak Pusulası",
+  sec6Chip: "4 Adımlı Yöntem",
+  sec6Title: "Egzersizlerde Melodileri Güvenle Nasıl Hatırlarsın?",
+  sec6Steps: [
+    "<strong>1. Önce tek notaları değil konturu duy:</strong> Zihninde çizgiyi takip et — nerede yükseliyor, iniyor veya atlıyor?",
+    "<strong>2. İlk ve son notayı tona sabitle:</strong> Referans kadanstan hemen sonra cümlenin hangi solfej derecesinde (<code>Do, Mi, Sol …</code>) başlayıp bittiğini yakala.",
+    "<strong>3. Ritmi perdeden ayır:</strong> Önce ritmik kalıbı (sekizlik, dörtlük, noktalı) zihninde vur, sonra notaları yerleştir.",
+    "<strong>4. Hemen içinden mırıldan:</strong> Bir dinleyişte içinden söyleyebildiğin cümle belleğine yerleşmiştir; her notasını rahatça kontrol edebilirsin."
+  ],
+  sec6JumpSolfege: "Solfej & Derecelere Git →",
+  sec6JumpIntervals: "Aralıklara Git →",
+  sec6JumpRhythm: "Ritim & Ölçülere Git →",
+  sec6JumpArranging: "Aranjmana Git →"
+};
+
 if (typeof registerKnowledgeBundle === "function") {
   registerKnowledgeBundle("tr", {
     data: {
@@ -5124,6 +5296,8 @@ if (typeof registerKnowledgeBundle === "function") {
       cadenceEncyclopedia: CADENCE_ENCYCLOPEDIA_TR,
       chordsEncyclopedia: CHORDS_ENCYCLOPEDIA_TR,
       chordsReferenceCopy: CHORDS_REFERENCE_COPY_TR,
+      productionReferenceCopy: PRODUCTION_REFERENCE_COPY_TR,
+      melodyReferenceCopy: MELODY_REFERENCE_COPY_TR,
       solfegeSteps: SOLFEGE_STEPS_TR,
       solfegeStepsMinor: SOLFEGE_STEPS_MINOR_TR,
       knowledgeArticles: KNOWLEDGE_ARTICLES_TR,

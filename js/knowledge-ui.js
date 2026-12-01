@@ -2,10 +2,378 @@
  * Lauscher • Wissens-Hub, Artikel, Referenzen, Quintenzirkel & interaktive Theorie-Tools
  */
 
+let _knowledgeSearchBound = false;
+const _knowledgeSearchIndexCache = {};
+
+function normalizeKnowledgeSearchText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/♭/g, "b")
+    .replace(/♯/g, "#")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function stripKnowledgeHtmlToText(html) {
+  return String(html || "")
+    .replace(/<svg[\s\S]*?<\/svg>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&quot;/g, "\"")
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function extractRefBodyTextForSearch(refKey) {
+  try {
+    if (refKey === "intervals" && typeof getLocalizedIntervalEncyclopedia === "function") {
+      return getLocalizedIntervalEncyclopedia().map(i => `${i.symbol} ${i.name} ${i.mood} ${i.physics} ${i.songsAsc} ${i.songsDesc}`).join(" ");
+    }
+    if (refKey === "chords" && typeof renderChordsReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderChordsReferenceHTML("all"));
+    }
+    if (refKey === "cadences" && typeof getLocalizedCadenceEncyclopedia === "function") {
+      return getLocalizedCadenceEncyclopedia().map(c => `${c.tag} ${c.formula} ${c.name} ${c.whyItWorks} ${(c.songs || []).join(" ")}`).join(" ");
+    }
+    if (refKey === "solfege" && typeof getLocalizedSolfegeSteps === "function") {
+      const maj = getLocalizedSolfegeSteps() || [];
+      const min = typeof getLocalizedSolfegeMinorSteps === "function" ? (getLocalizedSolfegeMinorSteps() || []) : [];
+      return [...maj, ...min].map(s => `${s.syllable} ${s.name} ${s.character || ""} ${s.feel || ""}`).join(" ");
+    }
+    if (refKey === "modes" && typeof renderModesReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderModesReferenceHTML("all"));
+    }
+    if (refKey === "keys" && typeof renderKeysReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderKeysReferenceHTML("all"));
+    }
+    if (refKey === "circle-of-fifths" && typeof renderCircleOfFifthsReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderCircleOfFifthsReferenceHTML());
+    }
+    if (refKey === "melody" && typeof renderMelodyReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderMelodyReferenceHTML());
+    }
+    if (refKey === "rhythm" && typeof renderRhythmReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderRhythmReferenceHTML());
+    }
+    if (refKey === "notation" && typeof renderNotationReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderNotationReferenceHTML());
+    }
+    if (refKey === "notation-symbols" && typeof renderNotationSymbolsReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderNotationSymbolsReferenceHTML());
+    }
+    if (refKey === "vocals" && typeof renderVocalsReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderVocalsReferenceHTML());
+    }
+    if (refKey === "sing-and-play" && typeof renderSingAndPlayReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderSingAndPlayReferenceHTML());
+    }
+    if (refKey === "physics" && typeof renderPhysicsReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderPhysicsReferenceHTML());
+    }
+    if (refKey === "production" && typeof renderProductionReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderProductionReferenceHTML());
+    }
+    if (refKey === "arranging" && typeof renderArrangingReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderArrangingReferenceHTML());
+    }
+    if (refKey === "rhythm-instruments" && typeof getLocalizedRhythmInstrumentsData === "function") {
+      return getLocalizedRhythmInstrumentsData().map(i => `${i.name} ${i.origin || ""} ${i.desc || ""}`).join(" ");
+    }
+    if (typeof getLocalizedInstrumentModule === "function") {
+      const mod = getLocalizedInstrumentModule(refKey);
+      if (mod) {
+        return stripKnowledgeHtmlToText(typeof renderInstrumentModuleHTML === "function" ? renderInstrumentModuleHTML(refKey) : `${mod.title} ${mod.subtitle}`);
+      }
+    }
+  } catch (_) {}
+  return "";
+}
+
+function getKnowledgeSearchIndex() {
+  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+  const explorerOn = document.documentElement.dataset.explorerMode === "1";
+  const cacheKey = `${lang}:${explorerOn ? "ex" : "std"}`;
+  if (_knowledgeSearchIndexCache[cacheKey]) return _knowledgeSearchIndexCache[cacheKey];
+
+  const entries = [];
+  const theoryLabel = tr("Theorie", "Theory", {
+    fr: "Théorie", es: "Teoría", it: "Teoria", pl: "Teoria", tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية"
+  });
+  const articleLabel = tr("Artikel", "Article", {
+    fr: "Article", es: "Artículo", it: "Articolo", pl: "Artykuł", tr: "Makale", uk: "Стаття", ur: "مضمون", ar: "مقال"
+  });
+  const instLabel = tr("Instrumente", "Instruments", {
+    fr: "Instruments", es: "Instrumentos", it: "Strumenti", pl: "Instrumenty", tr: "Enstrümanlar", uk: "Інструменти", ur: "ساز", ar: "الآلات"
+  });
+
+  // 1. Theorie- & Instrumenten-Kacheln direkt aus #viewKnowledge
+  document.querySelectorAll("#viewKnowledge [data-open-ref]").forEach(card => {
+    if (explorerOn && card.dataset.explorerHide === "1") return;
+    const refKey = card.dataset.openRef;
+    if (!refKey) return;
+    const isInstrument = Boolean(card.closest("#knowledgeTabInstruments"));
+    const title = (card.querySelector(".ref-hub-title")?.textContent || refKey).trim();
+    const subtitle = (card.querySelector(".ref-hub-sub")?.textContent || "").trim();
+    const body = extractRefBodyTextForSearch(refKey);
+    entries.push({
+      kind: "ref",
+      key: refKey,
+      sectionLabel: isInstrument ? instLabel : theoryLabel,
+      tagClass: isInstrument ? "tag-peach" : "tag-sage",
+      title,
+      subtitle,
+      body,
+      normTitle: normalizeKnowledgeSearchText(title),
+      normSub: normalizeKnowledgeSearchText(subtitle),
+      normBody: normalizeKnowledgeSearchText(body)
+    });
+  });
+
+  // 2. Alle Artikel
+  if (typeof getLocalizedKnowledgeArticles === "function") {
+    const rawArticles = getLocalizedKnowledgeArticles() || [];
+    const articles = typeof filterExplorerKnowledgeArticles === "function"
+      ? filterExplorerKnowledgeArticles(rawArticles)
+      : rawArticles;
+    articles.forEach(art => {
+      let body = "";
+      try {
+        body = stripKnowledgeHtmlToText(typeof art.render === "function" ? art.render() : "");
+      } catch (_) {}
+      const title = stripKnowledgeHtmlToText(art.title || "");
+      const subtitle = stripKnowledgeHtmlToText(art.subtitle || art.tag || "");
+      entries.push({
+        kind: "article",
+        key: art.id,
+        sectionLabel: articleLabel,
+        tagClass: "tag-lilac",
+        title,
+        subtitle,
+        body,
+        normTitle: normalizeKnowledgeSearchText(title),
+        normSub: normalizeKnowledgeSearchText(subtitle),
+        normBody: normalizeKnowledgeSearchText(body)
+      });
+    });
+  }
+
+  _knowledgeSearchIndexCache[cacheKey] = entries;
+  return entries;
+}
+
+function isKnowledgeWordChar(ch) {
+  return !!ch && /[\p{L}\p{N}]/u.test(ch);
+}
+
+function findKnowledgeWholeWordIndex(text, term) {
+  if (!text || !term) return -1;
+  let pos = 0;
+  while (pos <= text.length - term.length) {
+    const idx = text.indexOf(term, pos);
+    if (idx === -1) break;
+    const before = idx > 0 ? text[idx - 1] : "";
+    const after = idx + term.length < text.length ? text[idx + term.length] : "";
+    if (!isKnowledgeWordChar(before) && !isKnowledgeWordChar(after)) return idx;
+    pos = idx + 1;
+  }
+  return -1;
+}
+
+function countKnowledgeWholeWordHits(text, term, cap = 5) {
+  if (!text || !term) return 0;
+  let count = 0;
+  let pos = 0;
+  while (pos <= text.length - term.length && count < cap) {
+    const idx = text.indexOf(term, pos);
+    if (idx === -1) break;
+    const before = idx > 0 ? text[idx - 1] : "";
+    const after = idx + term.length < text.length ? text[idx + term.length] : "";
+    if (!isKnowledgeWordChar(before) && !isKnowledgeWordChar(after)) count++;
+    pos = idx + term.length;
+  }
+  return count;
+}
+
+function buildKnowledgeSearchSnippet(entry, terms) {
+  const source = entry.body || entry.subtitle || "";
+  if (!source) return escapeHtml(entry.subtitle || "");
+  const normSource = normalizeKnowledgeSearchText(source);
+  let bestIdx = -1;
+  for (const t of terms) {
+    const wholeIdx = findKnowledgeWholeWordIndex(normSource, t);
+    if (wholeIdx !== -1 && (bestIdx === -1 || wholeIdx < bestIdx)) bestIdx = wholeIdx;
+  }
+  if (bestIdx === -1) {
+    for (const t of terms) {
+      const idx = normSource.indexOf(t);
+      if (idx !== -1 && (bestIdx === -1 || idx < bestIdx)) bestIdx = idx;
+    }
+  }
+  let snippet = "";
+  if (bestIdx === -1) {
+    snippet = entry.subtitle || source.slice(0, 125);
+  } else {
+    const start = Math.max(0, bestIdx - 38);
+    const end = Math.min(source.length, bestIdx + 95);
+    snippet = (start > 0 ? "… " : "") + source.slice(start, end).trim() + (end < source.length ? " …" : "");
+  }
+  let safe = escapeHtml(snippet);
+  terms.forEach(t => {
+    if (t.length < 2) return;
+    const escapedTerm = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    try {
+      safe = safe.replace(new RegExp(`(${escapedTerm})`, "gi"), "<mark>$1</mark>");
+    } catch (_) {}
+  });
+  return safe;
+}
+
+function runKnowledgeSearch(rawQuery) {
+  const query = String(rawQuery || "").trim();
+  const clearBtn = document.getElementById("knowledgeSearchClearBtn");
+  const resultsEl = document.getElementById("knowledgeSearchResults");
+  const tabsRow = document.getElementById("knowledgeTabsRow");
+  const tabEls = [
+    document.getElementById("knowledgeTabTheory"),
+    document.getElementById("knowledgeTabArticles"),
+    document.getElementById("knowledgeTabInstruments")
+  ];
+
+  const hasQuery = query.length > 0;
+  clearBtn?.classList.toggle("hidden", !hasQuery);
+
+  if (!hasQuery) {
+    resultsEl?.classList.add("hidden");
+    tabsRow?.classList.remove("hidden");
+    if (typeof setKnowledgeTab === "function") {
+      setKnowledgeTab(state.activeKnowledgeTab || "theory");
+    }
+    return;
+  }
+
+  tabsRow?.classList.add("hidden");
+  tabEls.forEach(el => el?.classList.add("hidden"));
+  if (!resultsEl) return;
+  resultsEl.classList.remove("hidden");
+
+  const normQuery = normalizeKnowledgeSearchText(query);
+  const terms = normQuery.split(" ").filter(Boolean);
+  if (!terms.length) return;
+
+  const index = getKnowledgeSearchIndex();
+  const matches = [];
+  for (const entry of index) {
+    const combined = `${entry.normTitle} ${entry.normSub} ${entry.normBody}`;
+    if (!terms.every(t => combined.includes(t))) continue;
+    let score = 1;
+    if (entry.normTitle === normQuery) score += 22;
+    else if (findKnowledgeWholeWordIndex(entry.normTitle, normQuery) !== -1) score += 15;
+    else if (entry.normTitle.includes(normQuery)) score += 10;
+    else if (terms.every(t => entry.normTitle.includes(t))) score += 7;
+
+    if (findKnowledgeWholeWordIndex(entry.normSub, normQuery) !== -1) score += 9;
+    else if (entry.normSub.includes(normQuery)) score += 4;
+    else if (terms.some(t => findKnowledgeWholeWordIndex(entry.normSub, t) !== -1)) score += 5;
+    else if (terms.some(t => entry.normSub.includes(t))) score += 2;
+
+    if (findKnowledgeWholeWordIndex(entry.normBody, normQuery) !== -1) score += 4;
+    for (const t of terms) {
+      score += countKnowledgeWholeWordHits(entry.normBody, t, 5);
+    }
+    matches.push({ entry, score });
+  }
+  matches.sort((a, b) => b.score - a.score);
+
+  if (!matches.length) {
+    resultsEl.innerHTML = `
+      <div class="knowledge-search-empty">
+        ${escapeHtml(tr(
+          "Keine Treffer gefunden. Probiere ein anderes Stichwort (z. B. Akkord, Intervall, EQ, Rhythmus).",
+          "No matches found. Try another keyword (e.g. chord, interval, EQ, rhythm).",
+          {
+            fr: "Aucun résultat. Essayez un autre mot-clé (ex. accord, intervalle, EQ, rythme).",
+            es: "Sin resultados. Prueba otra palabra clave (p. ej. acorde, intervalo, EQ, ritmo).",
+            it: "Nessun risultato. Prova un’altra parola chiave (es. accordo, intervallo, EQ, ritmo).",
+            pl: "Brak wyników. Spróbuj innego hasła (np. akord, interwał, EQ, rytm).",
+            tr: "Sonuç bulunamadı. Başka bir anahtar kelime dene (örn. akor, aralık, EQ, ritim).",
+            uk: "Нічого не знайдено. Спробуйте інше слово (напр. акорд, інтервал, EQ, ритм).",
+            ur: "کوئی نتیجہ نہیں ملا۔ کوئی دوسرا لفظ آزمائیں (مثلاً کارڈ، انٹرول، EQ، رِدھم)۔",
+            ar: "لم يتم العثور على نتائج. جرّب كلمة أخرى (مثل تآلف، مسافة، EQ، إيقاع)."
+          }
+        ))}
+      </div>
+    `;
+    return;
+  }
+
+  const countText = matches.length === 1
+    ? tr("1 Treffer", "1 match", {
+      fr: "1 résultat", es: "1 resultado", it: "1 risultato", pl: "1 wynik",
+      tr: "1 sonuç", uk: "1 результат", ur: "1 نتیجہ", ar: "نتيجة واحدة"
+    })
+    : tf("{n} Treffer", "{n} matches", { n: matches.length }, {
+      fr: "{n} résultats", es: "{n} resultados", it: "{n} risultati", pl: "{n} wyników",
+      tr: "{n} sonuç", uk: "{n} результатів", ur: "{n} نتائج", ar: "{n} نتائج"
+    });
+
+  resultsEl.innerHTML = `
+    <div class="knowledge-search-count">${escapeHtml(countText)}</div>
+    ${matches.slice(0, 24).map(({ entry }) => `
+      <button type="button" class="knowledge-search-item" data-ksearch-kind="${entry.kind}" data-ksearch-key="${escapeHtml(entry.key)}">
+        <div class="knowledge-search-item-head">
+          <span class="knowledge-search-item-title">${escapeHtml(entry.title)}</span>
+          <span class="k-card-tag ${entry.tagClass}">${escapeHtml(entry.sectionLabel)}</span>
+        </div>
+        <div class="knowledge-search-snippet">${buildKnowledgeSearchSnippet(entry, terms)}</div>
+      </button>
+    `).join("")}
+  `;
+
+  resultsEl.querySelectorAll("[data-ksearch-key]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const kind = btn.dataset.ksearchKind;
+      const key = btn.dataset.ksearchKey;
+      if (kind === "article") openKnowledgeArticle(key);
+      else openKnowledgeRef(key);
+    });
+  });
+}
+
+function initKnowledgeSearch() {
+  const inputEl = document.getElementById("knowledgeSearchInput");
+  const clearBtn = document.getElementById("knowledgeSearchClearBtn");
+  if (!inputEl || _knowledgeSearchBound) return;
+  _knowledgeSearchBound = true;
+
+  inputEl.addEventListener("input", () => {
+    runKnowledgeSearch(inputEl.value);
+  });
+  inputEl.addEventListener("keydown", ev => {
+    if (ev.key === "Escape" && inputEl.value) {
+      inputEl.value = "";
+      runKnowledgeSearch("");
+    }
+  });
+  clearBtn?.addEventListener("click", () => {
+    inputEl.value = "";
+    runKnowledgeSearch("");
+    inputEl.focus();
+  });
+}
+
 /**
  * Baut die Artikel-Liste auf der Wissens-Übersichtsseite (#viewKnowledge) auf
  */
 function renderKnowledgeHub() {
+  initKnowledgeSearch();
+  // Cache beim Sprach-/Moduswechsel leeren
+  Object.keys(_knowledgeSearchIndexCache).forEach(k => delete _knowledgeSearchIndexCache[k]);
   const listEl = document.getElementById("articlesNavList");
   if (!listEl || typeof getLocalizedKnowledgeArticles !== "function") return;
   const rawArticles = getLocalizedKnowledgeArticles();
@@ -29,6 +397,11 @@ function renderKnowledgeHub() {
       openKnowledgeArticle(btn.dataset.openArticle);
     });
   });
+
+  const searchInput = document.getElementById("knowledgeSearchInput");
+  if (searchInput && searchInput.value.trim()) {
+    runKnowledgeSearch(searchInput.value);
+  }
 }
 
 /**
@@ -550,6 +923,69 @@ function openKnowledgeRef(refKey, options = {}) {
       bindNotationSymbolsKnowledgeHandlers(container);
     }
 
+  } else if (refKey === "melody") {
+    state.knowledgeTitle = tr("Melodie & Songform", "Melody & Song Form", {
+      fr: "Mélodie & Forme",
+      es: "Melodía y Forma",
+      it: "Melodia e Forma",
+      pl: "Melodia i Forma",
+      tr: "Melodi ve Form",
+      uk: "Мелодія та Форма",
+      ur: "میلوڈی اور ساخت",
+      ar: "اللحن والصيغة"
+    });
+    state.knowledgeSub = tr(
+      "Motiv, Kontur, Frage–Antwort, Durchgangstöne & Song-Aufbau",
+      "Motifs, contour, question–answer, passing tones & song structure",
+      {
+        fr: "Motifs, contour, question-réponse, notes de passage & forme",
+        es: "Motivos, contorno, pregunta-respuesta, notas de paso y forma",
+        it: "Motivi, profilo, domanda-risposta, note di passaggio e forma",
+        pl: "Motywy, kontur, pytanie–odpowiedź, dźwięki przejściowe i forma",
+        tr: "Motifler, kontur, soru-cevap, geçit sesleri ve şarkı yapısı",
+        uk: "Мотиви, контур, питання–відповідь, прохідні звуки й форма",
+        ur: "موٹف، خاکہ، سوال و جواب، عبوری سُر اور گانے کی ساخت",
+        ar: "الزخرفة اللحنية، المنحنى، السؤال والجواب، نغمات العبور والبنية"
+      }
+    );
+
+    const html = typeof renderMelodyReferenceHTML === "function" ? renderMelodyReferenceHTML() : "";
+    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+    bindKnowledgeAudioButtons(container);
+
+  } else if (refKey === "production") {
+    state.knowledgeTitle = tr("Produktion & Mixing", "Production & Mixing", {
+      fr: "Production & Mixage",
+      es: "Producción y Mezcla",
+      it: "Produzione e Mixing",
+      pl: "Produkcja i Miks",
+      tr: "Prodüksiyon ve Miks",
+      uk: "Продакшн і Міксування",
+      ur: "پروڈکشن اور مکسنگ",
+      ar: "الإنتاج والمكساج"
+    });
+    state.knowledgeSub = tr(
+      "Frequenzen, EQ, Stereobild, Hall, Dynamik & Gehörschutz",
+      "Frequencies, EQ, stereo image, reverb, dynamics & ear care",
+      {
+        fr: "Fréquences, EQ, stéréo, réverbe, dynamique & écoute",
+        es: "Frecuencias, EQ, estéreo, reverb, dinámica y cuidado auditivo",
+        it: "Frequenze, EQ, stereo, riverbero, dinamica e ascolto",
+        pl: "Częstotliwości, EQ, stereo, pogłos, dynamika i słuch",
+        tr: "Frekanslar, EQ, stereo alan, yankı, dinamik ve kulak sağlığı",
+        uk: "Частоти, EQ, стерео, реверберація, динаміка й захист слуху",
+        ur: "فریکوئنسیز، ای کیو، اسٹیریو، ریورب، ڈائنامکس اور کان کی حفاظت",
+        ar: "الترددات، المعادل، الستيريو، الصدى، الديناميكية وحماية السمع"
+      }
+    );
+
+    const html = typeof renderProductionReferenceHTML === "function" ? renderProductionReferenceHTML() : "";
+    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+    bindKnowledgeAudioButtons(container);
+    if (typeof audioEngine?.prefetchSoundstageStems === "function") {
+      audioEngine.prefetchSoundstageStems(["piano", "guitar", "bass"]);
+    }
+
   } else if (refKey === "arranging") {
     state.knowledgeTitle = tr("Arrangieren", "Arranging", {
       fr: "Arrangement",
@@ -925,6 +1361,286 @@ function bindKnowledgeAudioButtons(rootEl) {
         flatDurationSec: 1.2,
         boostDurationSec: 2.0
       });
+    });
+  });
+
+  // Reiner Sinus-Referenzton für ein Frequenzband im Wissensmodul Produktion
+  rootEl.querySelectorAll("[data-play-prod-tone]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const freqHz = Number(btn.dataset.playProdTone);
+      if (!Number.isFinite(freqHz) || freqHz <= 0) return;
+      audioEngine.playProductionTone(freqHz, 1.3);
+    });
+  });
+
+  // EQ-Filter-Demos im Rosa Rauschen (Low-Cut, High-Cut, Breiter/Schmaler Q, Cut vs. Boost)
+  rootEl.querySelectorAll("[data-play-prod-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const kind = btn.dataset.playProdFilter;
+      if (kind === "lowcut") {
+        audioEngine.playProductionNoiseEQ({ mode: "ab-switch", filterType: "highpass", freqHz: 380, flatDurationSec: 1.15, boostDurationSec: 1.95 });
+      } else if (kind === "highcut") {
+        audioEngine.playProductionNoiseEQ({ mode: "ab-switch", filterType: "lowpass", freqHz: 1150, flatDurationSec: 1.15, boostDurationSec: 1.95 });
+      } else if (kind === "wide-q") {
+        audioEngine.playProductionNoiseEQ({ mode: "ab-switch", filterType: "peaking", freqHz: 1000, q: 0.75, gainDb: 9.5, flatDurationSec: 1.0, boostDurationSec: 1.85 });
+      } else if (kind === "narrow-q") {
+        audioEngine.playProductionNoiseEQ({ mode: "ab-switch", filterType: "peaking", freqHz: 1000, q: 4.6, gainDb: 10.5, flatDurationSec: 1.0, boostDurationSec: 1.85 });
+      } else if (kind === "cut-mid") {
+        audioEngine.playProductionNoiseEQ({ mode: "ab-switch", filterType: "peaking", freqHz: 500, q: 1.5, gainDb: -11, flatDurationSec: 1.05, boostDurationSec: 1.95 });
+      }
+    });
+  });
+
+  // Melodie- & Phrasierungs-Hörbeispiele im Wissensmodul Melodie & Songform
+  rootEl.querySelectorAll("[data-play-melody-demo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const kind = btn.dataset.playMelodyDemo;
+      const currentId = audioEngine.playbackId;
+      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+
+      const playSteps = (steps) => {
+        steps.forEach(s => {
+          audioEngine.registerTimer(() => {
+            if (audioEngine.playbackId !== currentId) return;
+            audioEngine.playStep(s.notes, s.dur, s.bass || null, s.mode || "interval", {
+              atTime: baseAt + s.ms / 1000,
+              legato: s.mode === "cadence" ? "chord" : "melody"
+            });
+          }, Math.max(0, s.ms - 85));
+        });
+      };
+
+      if (kind === "stepwise") {
+        // Bogen-Kontur: Stufenweise + gezielter Quartsprung (E->A) + ruhiger Ausgleich abwärts
+        playSteps([
+          { ms: 0,    notes: ["C4"], dur: 0.38, bass: "C3" },
+          { ms: 340,  notes: ["D4"], dur: 0.38 },
+          { ms: 680,  notes: ["E4"], dur: 0.42 },
+          { ms: 1060, notes: ["A4"], dur: 0.62, bass: "F2" },
+          { ms: 1640, notes: ["G4"], dur: 0.38, bass: "C3" },
+          { ms: 1980, notes: ["F4"], dur: 0.38 },
+          { ms: 2320, notes: ["E4"], dur: 0.38 },
+          { ms: 2660, notes: ["D4"], dur: 0.42, bass: "G2" },
+          { ms: 3060, notes: ["C4"], dur: 1.05, bass: "C3" }
+        ]);
+      } else if (kind === "jumpy") {
+        // Kontrast: Nur unruhige, weite Sprünge ohne stufenweisen Ausgleich
+        playSteps([
+          { ms: 0,    notes: ["C4"], dur: 0.36, bass: "C3" },
+          { ms: 350,  notes: ["B4"], dur: 0.36 },
+          { ms: 700,  notes: ["D4"], dur: 0.36 },
+          { ms: 1050, notes: ["A4"], dur: 0.36 },
+          { ms: 1400, notes: ["F4"], dur: 0.36 },
+          { ms: 1750, notes: ["C5"], dur: 0.36 },
+          { ms: 2100, notes: ["E4"], dur: 0.36 },
+          { ms: 2450, notes: ["B4"], dur: 0.85 }
+        ]);
+      } else if (kind === "sequence") {
+        // Motiv-Sequenz: 3-Ton-Figur klettert stufenweise aufwärts
+        playSteps([
+          { ms: 0,    notes: ["C4"], dur: 0.28, bass: "C3" },
+          { ms: 260,  notes: ["D4"], dur: 0.28 },
+          { ms: 520,  notes: ["E4"], dur: 0.56 },
+          { ms: 1120, notes: ["D4"], dur: 0.28, bass: "D3" },
+          { ms: 1380, notes: ["E4"], dur: 0.28 },
+          { ms: 1640, notes: ["F4"], dur: 0.56 },
+          { ms: 2240, notes: ["E4"], dur: 0.28, bass: "E3" },
+          { ms: 2500, notes: ["F4"], dur: 0.28 },
+          { ms: 2760, notes: ["G4"], dur: 0.62, bass: "G2" },
+          { ms: 3420, notes: ["C5"], dur: 1.05, bass: "C3" }
+        ]);
+      } else if (kind === "motif-var") {
+        // Gleiche Töne (C–E–G–E), erst gerade, dann rhythmisch variiert
+        playSteps([
+          { ms: 0,    notes: ["C4"], dur: 0.42, bass: "C3" },
+          { ms: 420,  notes: ["E4"], dur: 0.42 },
+          { ms: 840,  notes: ["G4"], dur: 0.42 },
+          { ms: 1260, notes: ["E4"], dur: 0.55 },
+          // Variation: punktiert & synkopiert
+          { ms: 2050, notes: ["C4"], dur: 0.62, bass: "C3" },
+          { ms: 2650, notes: ["E4"], dur: 0.24 },
+          { ms: 2880, notes: ["G4"], dur: 0.48, bass: "G2" },
+          { ms: 3350, notes: ["E4"], dur: 0.34 },
+          { ms: 3680, notes: ["C4"], dur: 0.95, bass: "C3" }
+        ]);
+      } else if (kind === "question") {
+        // Offene Frage (Halbschluss auf Dominante G / Ton D)
+        playSteps([
+          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 0.8, bass: "C3", mode: "cadence" },
+          { ms: 0,    notes: ["E5"], dur: 0.38 },
+          { ms: 380,  notes: ["F5"], dur: 0.38 },
+          { ms: 760,  notes: ["G5"], dur: 0.55, bass: "C3" },
+          { ms: 1320, notes: ["F5"], dur: 0.38 },
+          { ms: 1700, notes: ["E5"], dur: 0.38 },
+          { ms: 2080, notes: ["G3", "B3", "D4"], dur: 1.2, bass: "G2", mode: "cadence" },
+          { ms: 2080, notes: ["D5"], dur: 1.15 }
+        ]);
+      } else if (kind === "answer") {
+        // Geschlossene Antwort (Ganzschluss auf Tonika C)
+        playSteps([
+          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 0.8, bass: "C3", mode: "cadence" },
+          { ms: 0,    notes: ["E5"], dur: 0.38 },
+          { ms: 380,  notes: ["F5"], dur: 0.38 },
+          { ms: 760,  notes: ["G5"], dur: 0.52 },
+          { ms: 1280, notes: ["F5"], dur: 0.36, bass: "F2" },
+          { ms: 1640, notes: ["D5"], dur: 0.42, bass: "G2" },
+          { ms: 2080, notes: ["C4", "E4", "G4"], dur: 1.3, bass: "C3", mode: "cadence" },
+          { ms: 2080, notes: ["C5"], dur: 1.25 }
+        ]);
+      } else if (kind === "period") {
+        // Komplette Frage–Antwort-Periode (Vordersatz auf V, Pause, Nachsatz auf I)
+        playSteps([
+          { ms: 0,    notes: ["E4"], dur: 0.34, bass: "C3" },
+          { ms: 340,  notes: ["F4"], dur: 0.34 },
+          { ms: 680,  notes: ["G4"], dur: 0.46 },
+          { ms: 1140, notes: ["E4"], dur: 0.34 },
+          { ms: 1480, notes: ["D4"], dur: 0.85, bass: "G2" },
+          // Atem-Pause -> Antwort
+          { ms: 2560, notes: ["E4"], dur: 0.34, bass: "C3" },
+          { ms: 2900, notes: ["F4"], dur: 0.34 },
+          { ms: 3240, notes: ["G4"], dur: 0.46, bass: "F2" },
+          { ms: 3700, notes: ["D4"], dur: 0.36, bass: "G2" },
+          { ms: 4060, notes: ["C4"], dur: 1.25, bass: "C3" }
+        ]);
+      } else if (kind === "chord-tones") {
+        // Reine Akkordtöne über C-Dur (stabil, aber schlicht)
+        playSteps([
+          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 1.9, bass: "C3", mode: "cadence" },
+          { ms: 0,    notes: ["C5"], dur: 0.48 },
+          { ms: 480,  notes: ["E5"], dur: 0.48 },
+          { ms: 960,  notes: ["G5"], dur: 0.48 },
+          { ms: 1440, notes: ["E5"], dur: 0.48 },
+          { ms: 1920, notes: ["C4", "E4", "G4"], dur: 1.1, bass: "C3", mode: "cadence" },
+          { ms: 1920, notes: ["C5"], dur: 1.05 }
+        ]);
+      } else if (kind === "passing-appog") {
+        // Mit Durchgangstönen & ausdrucksstarkem Vorhalt (A -> G über C-Dur, F -> E)
+        playSteps([
+          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 1.5, bass: "C3", mode: "cadence" },
+          { ms: 0,    notes: ["C5"], dur: 0.32 },
+          { ms: 320,  notes: ["D5"], dur: 0.32 },
+          { ms: 640,  notes: ["E5"], dur: 0.36 },
+          { ms: 1000, notes: ["F5"], dur: 0.32 },
+          { ms: 1320, notes: ["C4", "E4", "G4"], dur: 1.15, bass: "C3", mode: "cadence" },
+          { ms: 1320, notes: ["A5"], dur: 0.55 },
+          { ms: 1860, notes: ["G5"], dur: 0.58 },
+          { ms: 2480, notes: ["G3", "B3", "D4"], dur: 0.85, bass: "G2", mode: "cadence" },
+          { ms: 2480, notes: ["F5"], dur: 0.42 },
+          { ms: 2900, notes: ["D5"], dur: 0.42 },
+          { ms: 3340, notes: ["C4", "E4", "G4"], dur: 1.2, bass: "C3", mode: "cadence" },
+          { ms: 3340, notes: ["C5"], dur: 1.15 }
+        ]);
+      }
+    });
+  });
+
+  // Stereo-, Panorama- und Tiefenstaffelungs-Demos im Wissensmodul Produktion
+  rootEl.querySelectorAll("[data-play-prod-demo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const kind = btn.dataset.playProdDemo;
+      if (typeof audioEngine.playSoundstageMix !== "function") return;
+
+      const buildBandMix = (guitarPan, pianoPan) => ({
+        bpm: 104,
+        durationSec: 3.4,
+        tracks: [
+          {
+            id: "kick", stem: "percussion", pan: 0, gain: 0.82, reverbSend: 0.02,
+            events: [
+              { beat: 0, durBeats: 0.5, percKind: "kick", vel: 0.9 },
+              { beat: 1, durBeats: 0.4, percKind: "hat", vel: 0.45 },
+              { beat: 2, durBeats: 0.5, percKind: "snare", vel: 0.8 },
+              { beat: 3, durBeats: 0.4, percKind: "hat", vel: 0.45 },
+              { beat: 4, durBeats: 0.5, percKind: "kick", vel: 0.9 },
+              { beat: 5, durBeats: 0.4, percKind: "hat", vel: 0.45 },
+              { beat: 6, durBeats: 0.5, percKind: "snare", vel: 0.82 }
+            ]
+          },
+          {
+            id: "bass", stem: "bass", pan: 0, gain: 0.88, reverbSend: 0.03,
+            events: [
+              { beat: 0, durBeats: 1.9, notes: ["C2"], vel: 0.86 },
+              { beat: 2, durBeats: 1.9, notes: ["G2"], vel: 0.84 },
+              { beat: 4, durBeats: 1.9, notes: ["A2"], vel: 0.86 },
+              { beat: 6, durBeats: 1.6, notes: ["F2"], vel: 0.86 }
+            ]
+          },
+          {
+            id: "guitar", stem: "guitar", pan: guitarPan, gain: 0.86, reverbSend: 0.14,
+            events: [
+              { beat: 0, durBeats: 1.8, notes: ["C4", "E4", "G4"], bassNote: "C3", guitarVoicing: true, vel: 0.78 },
+              { beat: 2, durBeats: 1.8, notes: ["G3", "B3", "D4"], bassNote: "G2", guitarVoicing: true, vel: 0.76 },
+              { beat: 4, durBeats: 1.8, notes: ["A3", "C4", "E4"], bassNote: "A2", guitarVoicing: true, vel: 0.78 },
+              { beat: 6, durBeats: 1.6, notes: ["F3", "A3", "C4"], bassNote: "F2", guitarVoicing: true, vel: 0.78 }
+            ]
+          },
+          {
+            id: "piano", stem: "piano", pan: pianoPan, gain: 0.82, reverbSend: 0.16,
+            events: [
+              { beat: 0.5, durBeats: 0.8, notes: ["E5"], vel: 0.78 },
+              { beat: 1.5, durBeats: 0.8, notes: ["G5"], vel: 0.8 },
+              { beat: 2.5, durBeats: 1.2, notes: ["D5"], vel: 0.76 },
+              { beat: 4.5, durBeats: 0.8, notes: ["E5"], vel: 0.8 },
+              { beat: 5.5, durBeats: 0.8, notes: ["C5"], vel: 0.78 },
+              { beat: 6.5, durBeats: 1.1, notes: ["A4"], vel: 0.76 }
+            ]
+          }
+        ]
+      });
+
+      if (kind === "mono-mix") {
+        audioEngine.playSoundstageMix(buildBandMix(0, 0));
+      } else if (kind === "stereo-mix") {
+        audioEngine.playSoundstageMix(buildBandMix(-0.78, 0.76));
+      } else if (kind === "pan-sweep") {
+        audioEngine.playSoundstageMix({
+          bpm: 100,
+          durationSec: 2.8,
+          tracks: [
+            { id: "pL", stem: "piano", pan: -0.9, gain: 0.92, reverbSend: 0.1, events: [{ beat: 0, durBeats: 1.15, notes: ["C4", "E4", "G4"], vel: 0.84 }] },
+            { id: "pC", stem: "piano", pan: 0,    gain: 0.92, reverbSend: 0.1, events: [{ beat: 1.4, durBeats: 1.15, notes: ["C4", "E4", "G4"], vel: 0.84 }] },
+            { id: "pR", stem: "piano", pan: 0.9,  gain: 0.92, reverbSend: 0.1, events: [{ beat: 2.8, durBeats: 1.35, notes: ["C4", "E4", "G4"], vel: 0.84 }] }
+          ]
+        });
+      } else if (kind === "depth-dry") {
+        audioEngine.playSoundstageMix({
+          bpm: 96,
+          durationSec: 2.6,
+          tracks: [
+            {
+              id: "dryLead", stem: "piano", pan: 0, gain: 1.05, reverbSend: 0,
+              events: [
+                { beat: 0, durBeats: 0.65, notes: ["C4", "E4", "G4"], vel: 0.9 },
+                { beat: 1.0, durBeats: 0.65, notes: ["D4", "G4", "B4"], vel: 0.9 },
+                { beat: 2.0, durBeats: 1.1, notes: ["E4", "G4", "C5"], vel: 0.92 }
+              ]
+            }
+          ]
+        });
+      } else if (kind === "depth-wet") {
+        audioEngine.playSoundstageMix({
+          bpm: 96,
+          durationSec: 3.1,
+          tracks: [
+            {
+              id: "wetLead", stem: "piano", pan: 0, gain: 0.52, reverbSend: 0.85,
+              events: [
+                { beat: 0, durBeats: 0.75, notes: ["C4", "E4", "G4"], vel: 0.65 },
+                { beat: 1.0, durBeats: 0.75, notes: ["D4", "G4", "B4"], vel: 0.65 },
+                { beat: 2.0, durBeats: 1.25, notes: ["E4", "G4", "C5"], vel: 0.68 }
+              ]
+            }
+          ]
+        });
+      }
     });
   });
 
