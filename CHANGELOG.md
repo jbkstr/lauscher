@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.20.0-beta (Build 16) – 2026-12-01
 
 **Added**
 - Expanded the local milestones system from 20 to 48 milestones across 5 groups (Explorer, Ear & Harmony, Notation & Active, Exams, Habit) with 19 unlockable profile titles, covering chord inversions, minor cadences, church modes, melodies, solfège, production, grand staff, chord sight-reading, odd meters, sing-back, active playing, mistake comebacks, strict exams and long-term practice totals. Existing progress and exam history are credited retroactively.
