@@ -2,10 +2,19 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.21.2-beta (Build 19) – 2026-12-01
 
 **Improved**
 - The Metal theme mascot has 12 new poses (45 in total): leaning on an amp stack, sitting on a flight case, napping on a beanbag or a backstage couch, leaning on a crowd barrier, thinking through riffs at the amp and more, so idle, waiting, question, thinking and break moments show more variety.
+- **Chromatic Tuner in phone landscape**: a new two-column layout puts the needle gauge at full readable size on the left and instrument, temperament and reference-tone controls on the right, with dropdowns opening downwards.
+- **Responsive layouts across screen shapes**: exercises now switch to the two-column layout on narrow landscape phones (from 480 px wide) as well as wide, flat laptops, add a dedicated compact reserve for narrow split-screen windows, and make better use of screen space on portrait tablets.
+- **Landscape home, onboarding and App Settings**: the home screen avoids floating-button overlap in landscape, onboarding arranges language and setup choices in columns, and App Settings group options into collapsible accordions that start collapsed on flat landscape screens.
+- **On-screen MIDI keyboard on small phones**: dense multi-octave keyboards keep keys comfortably wide to tap, scroll horizontally, and automatically center on the target notes.
+- **Accessibility & compatibility**: expanded touch hit areas to at least 44 × 44 px for compact exercise controls, refined right-to-left (Arabic) and long-label (Ukrainian) spacing, and added fallbacks for older browsers without container queries or `color-mix()` (such as iOS 15).
+
+**Fixed**
+- Fixed wrong-answer feedback banners pushing answer tiles out of bounds in landscape exercises; feedback now docks neatly under the stage in the left column and moves back in portrait.
+- Fixed vertical overflow on low-height portrait screens (for example with Ukrainian melodies, pinned tempo popovers or feedback banners) and prevented keyboards on ultra-flat landscape phones from touching the bottom transport bar.
 
 ## 0.21.1-beta (Build 18) – 2026-12-01
 
