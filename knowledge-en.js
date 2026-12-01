@@ -1744,6 +1744,337 @@ const KNOWLEDGE_ARTICLES_EN = [
         </div>
       </div>
     `
+  },
+  {
+    id: "art-review-mistakes",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5"/><path d="M20.5 3.5v5h-5"/><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3.5 15.5"/><path d="M3.5 20.5v-5h5"/><path d="M10 12.2l1.6 1.6 3-3.3"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Why Do My Mistakes Keep Coming Back?",
+    subtitle: "How Lauscher brings back what you mix up – and why spaced practice works so well",
+    tag: "Learning & Method",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Learning with a System</span>
+        <h2>Your mistakes are your personal practice plan</h2>
+        <p class="article-lead">
+          Maybe you have noticed it already: you just mistook a minor sixth for a major sixth, and a few questions later that very minor sixth shows up again. That is no coincidence. Lauscher remembers what you confuse and keeps bringing it back until it sticks – no points, no counters, quietly in the background.
+        </p>
+
+        <h3>What happens behind the scenes</h3>
+        <ul class="article-steps-list">
+          <li><strong>First a short break:</strong> A confused item never returns right away, but 2–3 questions later at the earliest. That way you have to truly recognize it instead of just remembering your last answer.</li>
+          <li><strong>Then with growing gaps:</strong> After the first correct answer it waits 5–8 questions, then 8–11. Each gap is a little longer – exactly how knowledge moves into long-term memory.</li>
+          <li><strong>Until it really sticks:</strong> It only counts as learned after 2 correct first-try answers. If you mixed it up several times, it takes 3.</li>
+          <li><strong>The other side, too:</strong> The answer you picked by mistake also comes up once. Every mix-up has two sides – you practice both.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>What this can look like in one session:</strong></div>
+          <div>Question 4: You hear the minor sixth as a major sixth. ✗</div>
+          <div>Question 7: The minor sixth returns – correct this time. ✓</div>
+          <div>Question 8: For contrast, the major sixth plays once.</div>
+          <div>Question 14: The minor sixth once more – correct again. ✓ Learned!</div>
+        </div>
+
+        <h3>Across days: your weak-spot weights</h3>
+        <p>
+          The memory for the current session only lasts while the app is open. So that difficult items don’t simply vanish after a restart, Lauscher also keeps small <strong>weak-spot weights</strong>: every mistake raises an item’s weight, every correct first-try answer lowers it. In the normal random selection, difficult candidates are then picked up to four times as often.
+        </p>
+        <p>
+          And because progress is real, the weights fade on their own: after four days an old mistake only counts half as much. Whatever you have mastered in the meantime automatically moves back into the normal mix.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Where it works</h5>
+            <p>In every exercise with fixed answers: intervals, chords, cadence degrees, modes, solfège, note reading, time signatures and frequency bands.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Where it deliberately doesn’t</h5>
+            <p>Exams stay fairly random, and Listen-Only mode isn’t scored. The weights only live locally on your device and travel with your profile backup.</p>
+          </div>
+        </div>
+
+        <h3>Why this works so well</h3>
+        <ul class="article-steps-list">
+          <li><strong>Spaced repetition:</strong> Hermann Ebbinghaus described the forgetting curve back in the 19th century. Memory research has confirmed it again and again since: what we repeat with growing breaks stays with us far longer than what we cram in one go.</li>
+          <li><strong>Recall beats re-listening:</strong> Every repetition is a small test. Actively remembering strengthens the memory trace more than simply hearing something again.</li>
+          <li><strong>Contrast sharpens the ear:</strong> Hearing similar sounds right next to each other teaches your ear exactly the difference that matters.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Listening check: a typical mix-up</h4>
+          <p>Minor and major sixths are just one semitone apart. Listen to both in a row and focus on the color: soft and wistful – or open and bright?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Minor sixth</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Major sixth</button>
+          </div>
+        </div>
+
+        <h3>How to get the most out of it</h3>
+        <ul class="article-steps-list">
+          <li><strong>Don’t skip past mistakes:</strong> After a wrong answer, use the A/B comparison buttons and listen to both sounds on purpose.</li>
+          <li><strong>Short and often:</strong> Several short sessions spread over the week fit the growing gaps perfectly.</li>
+          <li><strong>Listen, don’t guess:</strong> An honest mistake helps more than a lucky hit – it shows exactly where your ear still needs food.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: "art-modes-colors",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-3.5h4V13h4V9.5h4V6"/><circle cx="19" cy="4.5" r="1.6"/><path d="M3 20h18"/></svg>`,
+    badgeClass: "badge-lilac",
+    title: "Why Does Dorian Sound Like Santana?",
+    subtitle: "One single note makes the difference: how to recognize modes by their characteristic note",
+    tag: "Modes & Color",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Hearing Modes</span>
+        <h2>Seven colors from the same seven notes</h2>
+        <p class="article-lead">
+          Play only the white keys on a piano – once from C to C, once from D to D. They are exactly the same notes, and yet one sounds like a nursery rhyme and the other like Santana’s <em>“Oye Como Va”</em>. The reason: when the root moves, home moves with it, and the half steps land in different places. That is what gives every mode its color.
+        </p>
+
+        <h3>The trick: always compare with major or minor</h3>
+        <p>
+          Nobody memorizes seven scales by ear. Trained ears ask two questions instead: <strong>Does the home chord sound major or minor?</strong> And then: <strong>Which single note differs from normal major or minor?</strong> That note is called the <strong>characteristic note</strong> – it is the whole personality of the mode.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydian = major with #4</h5>
+            <p>The raised fourth lifts major off the ground: floating, full of wonder, cinematic. Typical of John Williams’ film scores, <em>The Simpsons</em> theme and Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Characteristic turn</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Vamp I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolydian = major with b7</h5>
+            <p>The lowered seventh makes major earthy, relaxed and rocking – without the pushy leading tone. Hear it in <em>“Sweet Home Alabama”</em>, <em>“Norwegian Wood”</em> and countless rock and folk riffs.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Characteristic turn</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Vamp I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorian = minor with ♮6</h5>
+            <p>The major sixth brightens minor: cool, groovy, a little hopeful. <em>“Oye Como Va”</em>, Miles Davis’ <em>“So What”</em> and <em>“Scarborough Fair”</em> live on it.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Characteristic turn</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Vamp i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Phrygian = minor with b2</h5>
+            <p>The lowered second right above the root sounds dark, Spanish and menacing – flamenco and metal riffs love it.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Characteristic turn</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Vamp i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Neighbors with just one difference</h3>
+        <p>Most mix-ups happen between two modes that differ in a single note. Listen to the pairs back to back, each starting on C:</p>
+        <p><strong>Ionian ↔ Lydian:</strong> only the fourth (F or F♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C Ionian</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C Lydian</button>
+        </div>
+        <p><strong>Ionian ↔ Mixolydian:</strong> only the seventh (B or B♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C Ionian</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C Mixolydian</button>
+        </div>
+        <p><strong>Aeolian ↔ Dorian:</strong> only the sixth (A♭ or A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C Aeolian</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C Dorian</button>
+        </div>
+        <p><strong>Aeolian ↔ Phrygian:</strong> only the second (D or D♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C Aeolian</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C Phrygian</button>
+        </div>
+
+        <h3>From bright to dark</h3>
+        <p>
+          Sort the seven modes by how many notes are lowered compared with Lydian, and you get a ladder from the brightest to the darkest sound: <strong>Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian</strong>. Each step to the right lowers exactly one note. Locrian sits at the very bottom: with its diminished fifth it has no stable home chord and turns up almost only in metal and jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Go to the Modes reference →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Tips for the modes exercises</h4>
+          <ul class="article-steps-list">
+            <li><strong>Decide major or minor first:</strong> The third above the root cuts the choices in half right away.</li>
+            <li><strong>Switch on the root drone:</strong> Over a sustained root you hear every rub of the characteristic note much more clearly.</li>
+            <li><strong>Hum the root along:</strong> Notice which note feels “foreign, but beautiful”. That is almost always the characteristic note.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-frequency-words",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-6"/><path d="M5 11V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M19 21v-4"/><path d="M19 13V3"/><path d="M2.5 15h5"/><path d="M9.5 8h5"/><path d="M16.5 17h5"/></svg>`,
+    badgeClass: "badge-peach",
+    title: "Core, Edge & Air",
+    subtitle: "How sound engineers talk about frequencies – and what the bands in the production exercises mean",
+    tag: "Production & Mixing",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Hearing Frequencies</span>
+        <h2>A map from 20 Hz to 20 kHz</h2>
+        <p class="article-lead">
+          In the studio, hardly anyone says: “Add 3 dB at 2.5 kHz, please.” Instead you hear: “The guitar needs more edge”, “The mix is muddy” or “Give the vocal some air”. Behind these images are fairly precise frequency ranges. Once you know them, mixing tips make sense instantly – and you place the bands faster in the production exercises.
+        </p>
+
+        <p>
+          Our ears hear roughly from 20 Hz to 20 kHz, and the upper limit drops with age. Because we perceive pitch in ratios rather than linearly, every doubling of the frequency is one octave: 63 → 125 → 250 → 500 Hz are equal steps to your ear, even though the numbers jump further and further.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Listening check: once across the spectrum</h4>
+          <p>A sine tone climbs in octaves from 63 Hz to 12 kHz. For the very bottom and top you need good headphones – phone speakers barely reproduce the extremes. Please start quietly!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sine sweep 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>The bands and their nicknames</h3>
+        <p>Each button plays pink noise, first flat and then with a strong boost in that band – just like in the EQ exercise. Notice what changes, and find your own word for it.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Lows: foundation &amp; punch</h5>
+            <p>This is home to the kick drum, the bass and the fundamentals of low instruments. You feel sub-bass in your body more than you hear it. Too much: boomy, rumbling. Too little: thin and weak.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Low mids: warmth or mud</h5>
+            <p>Almost every instrument has energy here, so this range piles up quickly. A little sounds warm and full, too much sounds muddy or boxy. This is where mixes get cut most often.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Mids: body &amp; core</h5>
+            <p>The center of guitar, piano and voice. Too much sounds nasal, tinny or like a telephone, too little sounds hollow. This decides whether an instrument stays recognizable.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Presence: edge &amp; clarity</h5>
+            <p>Our ears are most sensitive here. A small boost pushes voice and guitar forward and makes consonants clear. Too much quickly gets harsh, aggressive and tiring.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Highs: sparkle &amp; air</h5>
+            <p>Around 6–8 kHz live the S sounds and cymbals (too much: sharp and hissy), above that sparkle and the “air” that makes a mix sound open and expensive.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Why words instead of numbers?</h3>
+        <p>
+          Numbers are precise, words describe what you hear. And every frequency figure is really a range: a wide EQ (as in level 1 of the EQ exercise) works across almost an octave, a surgical EQ (level 3) only on a narrow strip. A word like “edge” therefore means a neighborhood, not an exact point.
+        </p>
+        <div class="k-song-ref">
+          <strong>Pro trick “boost &amp; sweep”:</strong> Engineers boost a narrow band hard and slowly sweep it through the spectrum until the problem jumps out. That is exactly where they cut. The EQ exercise trains this kind of listening.
+        </div>
+
+        <h3>Protect your ears</h3>
+        <p>
+          Frequency training works best at low volume. When it’s loud, lows and highs seem louder than they are, and your ears tire quickly. Set the volume so you could still hold a normal conversation next to it, and take a break after 20–30 minutes.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Go to the Production reference →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-temperament",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8"/><path d="M12 14v7.5"/><path d="M9.5 21.5h5"/><path d="M18.5 5.5c1 1.2 1 3 0 4.2"/><path d="M20.8 3.8c2 2.2 2 5.4 0 7.6"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Why Is the Piano Deliberately Out of Tune?",
+    subtitle: "Just and equal temperament, the Pythagorean comma and what “Sweetened” means in the tuner",
+    tag: "Tuning & Acoustics",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Tuning &amp; Acoustics</span>
+        <h2>A compromise you hear every day</h2>
+        <p class="article-lead">
+          Strictly speaking, a freshly tuned piano is slightly out of tune in almost every interval – and that is entirely on purpose. It is the only way to play in all 24 major and minor keys on the same keyboard. Behind it lies a math problem that has kept musicians busy for more than 2,000 years.
+        </p>
+
+        <h3>Pure intervals: simple number ratios</h3>
+        <p>
+          When two notes sound especially calm together, their frequencies form a simple ratio: octave <strong>2 : 1</strong>, fifth <strong>3 : 2</strong>, major third <strong>5 : 4</strong>. Their overtones then line up exactly, and nothing beats.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Go to “Consonance &amp; Dissonance” →</button>
+        </div>
+
+        <h3>The problem: twelve fifths don’t add up</h3>
+        <p>
+          Stack twelve pure fifths (C – G – D – A – E – …) and you arrive back at C, seven octaves higher. In theory. In reality the tower of fifths is a tiny bit too tall: (3/2)¹² is about 129.75, but seven octaves are exactly 2⁷ = 128. This gap of about 23.5 cents – almost a quarter of a semitone – is called the <strong>Pythagorean comma</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Listening check: the comma</h4>
+          <p>First the normal C, then both at once: the C at the end of twelve pure fifths (brought back to the starting octave) together with the original. The wobble is the gap that has to disappear somewhere in the system.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Original C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Fifths C + original C</button>
+          </div>
+        </div>
+
+        <h3>The solution: all semitones the same size</h3>
+        <p><strong>Equal temperament</strong> shares the comma fairly among all twelve fifths. Every semitone is exactly the same size (100 cents). The consequences:</p>
+        <ul class="article-steps-list">
+          <li><strong>Fifths:</strong> just under 2 cents too small – practically pure. At most you hear a slow beat.</li>
+          <li><strong>Major thirds:</strong> about 14 cents too wide. Listen closely and you notice a fast shimmer in the sound.</li>
+          <li><strong>In return:</strong> every key sounds equally good, and modulating or transposing has no limits.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Listening check: pure versus equal</h4>
+          <p>Listen for the fast flutter in the equal-tempered third – in the pure third the sound stands still. With the fifths the difference is much smaller.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Pure major third (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Equal-tempered major third</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Pure fifth (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Equal-tempered fifth</button>
+          </div>
+        </div>
+
+        <h3>A look back in history</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagorean (Middle Ages)</h5>
+            <p>Pure fifths, but very sharp thirds – fitting for music built mainly on fifths and octaves.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Meantone (Renaissance &amp; early Baroque)</h5>
+            <p>Pure major thirds, but an unusable “wolf fifth”. Remote keys sounded sour and were avoided.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Well-tempered &amp; equal</h5>
+            <p>Bach’s <em>Well-Tempered Clavier</em> (1722) showed that you can play in all 24 keys – still with slight differences in color. Fully equal temperament took over in the 19th century and is the standard today.</p>
+          </div>
+        </div>
+
+        <h3>What the tuner has to do with it</h3>
+        <ul class="article-steps-list">
+          <li><strong>Equal:</strong> the default setting. Every string is tuned to its equal-tempered pitch.</li>
+          <li><strong>Sweetened (guitar, under “Intonation”):</strong> The frets are placed for equal temperament, but when you fret, string tension and finger pressure pull many notes slightly sharp. Sweetened tuning therefore lowers most strings by 0.5 to just over 2 cents, with the B string as the reference. Open chords in first position sound rounder as a result.</li>
+          <li><strong>Railsback (piano, under “Stretch”):</strong> Piano strings are stiff, so their overtones sit slightly sharp. Piano tuners therefore stretch the octaves: the bass lower, the treble higher – by up to 30 cents at the extremes. The curve is named after the physicist O. L. Railsback.</li>
+          <li><strong>Concert pitch:</strong> 440 Hz for A is the international standard. Many orchestras tune slightly higher to 442 or 443 Hz, Baroque ensembles often lower to 415 Hz. In the tuner you set the value with the A control.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Open the tuner →</button>
+        </div>
+      </div>
+    `
   }
 ];
 

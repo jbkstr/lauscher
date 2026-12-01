@@ -1690,6 +1690,337 @@ const KNOWLEDGE_ARTICLES_FR = [
         </div>
       </div>
     `
+  },
+  {
+    id: "art-review-mistakes",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5"/><path d="M20.5 3.5v5h-5"/><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3.5 15.5"/><path d="M3.5 20.5v-5h5"/><path d="M10 12.2l1.6 1.6 3-3.3"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Pourquoi mes erreurs reviennent-elles ?",
+    subtitle: "Comment Lauscher fait revenir ce que tu confonds – et pourquoi la répétition espacée est si efficace",
+    tag: "Apprentissage & Méthode",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Apprendre avec méthode</span>
+        <h2>Tes erreurs sont ton programme d’entraînement personnel</h2>
+        <p class="article-lead">
+          Tu l’as peut-être déjà remarqué : tu viens de prendre une sixte mineure pour une sixte majeure, et quelques questions plus tard, cette même sixte mineure revient. Ce n’est pas un hasard. Lauscher retient ce que tu confonds et le fait revenir jusqu’à ce que ce soit acquis – sans points, sans compteur, discrètement en arrière-plan.
+        </p>
+
+        <h3>Ce qui se passe en coulisses</h3>
+        <ul class="article-steps-list">
+          <li><strong>D’abord une courte pause :</strong> Un élément confondu ne revient jamais tout de suite, mais au plus tôt 2 à 3 questions plus tard. Tu dois donc vraiment le reconnaître, au lieu de simplement te souvenir de ta dernière réponse.</li>
+          <li><strong>Puis avec des écarts croissants :</strong> Après la première bonne réponse, il attend 5 à 8 questions, puis 8 à 11. Chaque écart est un peu plus long – c’est exactement ainsi que le savoir passe dans la mémoire à long terme.</li>
+          <li><strong>Jusqu’à ce que ce soit vraiment acquis :</strong> Il n’est considéré comme appris qu’après 2 bonnes réponses du premier coup. Si tu l’as confondu plusieurs fois, il en faut 3.</li>
+          <li><strong>L’autre côté aussi :</strong> La réponse que tu as choisie par erreur revient elle aussi une fois. Une confusion a toujours deux côtés – tu travailles les deux.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Voici à quoi cela peut ressembler dans une séance :</strong></div>
+          <div>Question 4 : tu entends la sixte mineure comme une sixte majeure. ✗</div>
+          <div>Question 7 : la sixte mineure revient – juste cette fois. ✓</div>
+          <div>Question 8 : pour comparer, la sixte majeure retentit une fois.</div>
+          <div>Question 14 : encore la sixte mineure – de nouveau juste. ✓ Acquis !</div>
+        </div>
+
+        <h3>Sur plusieurs jours : tes poids de points faibles</h3>
+        <p>
+          La mémoire de la séance en cours ne dure que tant que l’application est ouverte. Pour que les éléments difficiles ne disparaissent pas après un redémarrage, Lauscher garde aussi de petits <strong>poids de points faibles</strong> : chaque erreur augmente le poids d’un élément, chaque bonne réponse du premier coup le diminue. Lors du tirage aléatoire normal, les éléments difficiles sont alors choisis jusqu’à quatre fois plus souvent.
+        </p>
+        <p>
+          Et comme les progrès sont réels, les poids s’estompent d’eux-mêmes : au bout de quatre jours, une ancienne erreur ne compte plus qu’à moitié. Ce que tu maîtrises entre-temps rejoint donc automatiquement le mélange normal.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Où cela agit</h5>
+            <p>Dans tous les exercices à réponses fixes : intervalles, accords, degrés de cadence, modes, solfège, lecture de notes, mesures et bandes de fréquences.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Où, volontairement, non</h5>
+            <p>Les examens restent équitablement aléatoires, et le mode Écoute seule n’est pas évalué. Les poids restent uniquement en local sur ton appareil et suivent ta sauvegarde de profil.</p>
+          </div>
+        </div>
+
+        <h3>Pourquoi cela fonctionne si bien</h3>
+        <ul class="article-steps-list">
+          <li><strong>Répétition espacée :</strong> Hermann Ebbinghaus décrivait déjà la courbe de l’oubli au XIXᵉ siècle. Depuis, la recherche sur la mémoire le confirme encore et encore : ce que l’on répète avec des pauses croissantes reste bien plus longtemps que ce que l’on bachote d’une traite.</li>
+          <li><strong>Se rappeler plutôt que réécouter :</strong> Chaque répétition est un petit test. Se souvenir activement renforce la trace en mémoire davantage qu’une simple nouvelle écoute.</li>
+          <li><strong>Le contraste affine l’oreille :</strong> Entendre des sons proches l’un après l’autre apprend à ton oreille exactement la différence qui compte.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : une confusion typique</h4>
+          <p>Les sixtes mineure et majeure ne sont séparées que d’un demi-ton. Écoute-les l’une après l’autre et concentre-toi sur la couleur : douce et mélancolique – ou ouverte et lumineuse ?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Sixte mineure</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Sixte majeure</button>
+          </div>
+        </div>
+
+        <h3>Comment en tirer le meilleur parti</h3>
+        <ul class="article-steps-list">
+          <li><strong>Ne zappe pas tes erreurs :</strong> Après une mauvaise réponse, utilise les boutons de comparaison A/B et écoute consciemment les deux sons.</li>
+          <li><strong>Court et souvent :</strong> Plusieurs courtes séances réparties sur la semaine correspondent parfaitement aux écarts croissants.</li>
+          <li><strong>Écouter plutôt que deviner :</strong> Une erreur honnête aide davantage qu’un coup de chance – elle montre exactement où ton oreille a encore besoin de matière.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: "art-modes-colors",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-3.5h4V13h4V9.5h4V6"/><circle cx="19" cy="4.5" r="1.6"/><path d="M3 20h18"/></svg>`,
+    badgeClass: "badge-lilac",
+    title: "Pourquoi le dorien sonne-t-il comme Santana ?",
+    subtitle: "Une seule note fait la différence : reconnaître les modes à leur note caractéristique",
+    tag: "Modes & Couleur",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Entendre les modes</span>
+        <h2>Sept couleurs à partir des mêmes sept notes</h2>
+        <p class="article-lead">
+          Joue uniquement les touches blanches d’un piano – une fois de do à do, une fois de ré à ré. Ce sont exactement les mêmes notes, et pourtant l’une sonne comme une comptine et l’autre comme <em>« Oye Como Va »</em> de Santana. La raison : quand la tonique se déplace, la « maison » se déplace avec elle, et les demi-tons tombent à d’autres endroits. C’est ce qui donne à chaque mode sa couleur.
+        </p>
+
+        <h3>L’astuce : toujours comparer avec le majeur ou le mineur</h3>
+        <p>
+          Personne n’apprend sept gammes par cœur à l’oreille. Les oreilles entraînées se posent plutôt deux questions : <strong>l’accord de base sonne-t-il majeur ou mineur ?</strong> Puis : <strong>quelle note unique s’écarte du majeur ou du mineur habituel ?</strong> Cette note s’appelle la <strong>note caractéristique</strong> – elle porte toute la personnalité du mode.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydien = majeur avec #4</h5>
+            <p>La quarte augmentée décolle le majeur du sol : flottant, émerveillé, cinématographique. Typique des musiques de film de John Williams, du générique des <em>Simpson</em> et de Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Tournure caractéristique</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Balancement I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolydien = majeur avec b7</h5>
+            <p>La septième abaissée rend le majeur terreux, détendu et rock – sans la sensible qui pousse. À écouter dans <em>« Sweet Home Alabama »</em>, <em>« Norwegian Wood »</em> et d’innombrables riffs rock et folk.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Tournure caractéristique</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Balancement I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorien = mineur avec ♮6</h5>
+            <p>La sixte majeure éclaircit le mineur : cool, groovy, un peu plein d’espoir. <em>« Oye Como Va »</em>, <em>« So What »</em> de Miles Davis et <em>« Scarborough Fair »</em> en vivent.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Tournure caractéristique</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Balancement i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Phrygien = mineur avec b2</h5>
+            <p>La seconde abaissée juste au-dessus de la tonique sonne sombre, espagnole et menaçante – le flamenco et les riffs metal l’adorent.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Tournure caractéristique</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Balancement i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Des voisins à une seule note près</h3>
+        <p>La plupart des confusions se produisent entre deux modes qui ne diffèrent que d’une note. Écoute les paires l’une après l’autre, toujours à partir de do :</p>
+        <p><strong>Ionien ↔ lydien :</strong> seulement la quarte (fa ou fa♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do ionien</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Do lydien</button>
+        </div>
+        <p><strong>Ionien ↔ mixolydien :</strong> seulement la septième (si ou si♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do ionien</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Do mixolydien</button>
+        </div>
+        <p><strong>Éolien ↔ dorien :</strong> seulement la sixte (la♭ ou la)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do éolien</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Do dorien</button>
+        </div>
+        <p><strong>Éolien ↔ phrygien :</strong> seulement la seconde (ré ou ré♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do éolien</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Do phrygien</button>
+        </div>
+
+        <h3>Du plus clair au plus sombre</h3>
+        <p>
+          Si l’on classe les sept modes selon le nombre de notes abaissées par rapport au lydien, on obtient une échelle allant du son le plus clair au plus sombre : <strong>lydien → ionien → mixolydien → dorien → éolien → phrygien → locrien</strong>. Chaque pas vers la droite abaisse exactement une note. Le locrien se trouve tout en bas : avec sa quinte diminuée, il n’a pas d’accord de base stable et n’apparaît presque que dans le metal et le jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Vers la référence des modes →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Conseils pour l’entraînement aux modes</h4>
+          <ul class="article-steps-list">
+            <li><strong>Décide d’abord majeur ou mineur :</strong> La tierce au-dessus de la tonique divise aussitôt le choix par deux.</li>
+            <li><strong>Active la nappe de tonique :</strong> Sur une tonique tenue, tu entends beaucoup plus nettement chaque frottement de la note caractéristique.</li>
+            <li><strong>Fredonne la tonique :</strong> Remarque quelle note te semble « étrangère, mais belle ». C’est presque toujours la note caractéristique.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-frequency-words",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-6"/><path d="M5 11V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M19 21v-4"/><path d="M19 13V3"/><path d="M2.5 15h5"/><path d="M9.5 8h5"/><path d="M16.5 17h5"/></svg>`,
+    badgeClass: "badge-peach",
+    title: "Médium, mordant & air",
+    subtitle: "Comment les ingénieurs du son parlent des fréquences – et ce que signifient les bandes des exercices de production",
+    tag: "Production & Mixage",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Entendre les fréquences</span>
+        <h2>Une carte de 20 Hz à 20 kHz</h2>
+        <p class="article-lead">
+          En studio, presque personne ne dit : « Ajoute 3 dB à 2,5 kHz, s’il te plaît. » On entend plutôt : « La guitare manque de mordant », « Le mix est boueux » ou « Donne un peu d’air à la voix ». Derrière ces images se cachent des plages de fréquences assez précises. Une fois que tu les connais, les conseils de mixage deviennent immédiatement clairs – et tu situes plus vite les bandes dans les exercices de production.
+        </p>
+
+        <p>
+          Notre oreille entend à peu près de 20 Hz à 20 kHz, et la limite supérieure baisse avec l’âge. Comme nous percevons les hauteurs par rapports plutôt que de façon linéaire, chaque doublement de fréquence est une octave : 63 → 125 → 250 → 500 Hz sont des pas égaux pour ton oreille, même si les nombres sautent de plus en plus loin.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : une traversée du spectre</h4>
+          <p>Un son sinusoïdal monte par octaves de 63 Hz à 12 kHz. Pour l’extrême grave et l’extrême aigu, il te faut un bon casque – les haut-parleurs de téléphone reproduisent à peine les extrêmes. Commence à faible volume !</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Balayage sinus 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Les bandes et leurs surnoms</h3>
+        <p>Chaque bouton joue un bruit rose, d’abord neutre puis avec une forte accentuation dans cette bande – exactement comme dans l’exercice d’égalisation. Observe ce qui change et trouve ton propre mot pour le décrire.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Graves : fondation &amp; impact</h5>
+            <p>C’est ici que vivent la grosse caisse, la basse et les fondamentales des instruments graves. L’infra-basse se ressent plus dans le corps qu’elle ne s’entend. Trop : ça gronde et ça bourdonne. Pas assez : maigre et sans force.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Bas-médiums : chaleur ou boue</h5>
+            <p>Presque tous les instruments ont de l’énergie ici, si bien que cette zone s’accumule vite. Un peu sonne chaud et plein, trop sonne boueux ou « carton ». C’est là qu’on coupe le plus souvent au mixage.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Médiums : corps &amp; cœur</h5>
+            <p>Le centre de la guitare, du piano et de la voix. Trop sonne nasal, métallique ou « téléphone », pas assez sonne creux. C’est ici que se joue la reconnaissance d’un instrument.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Présence : mordant &amp; intelligibilité</h5>
+            <p>C’est là que notre oreille est la plus sensible. Une légère accentuation pousse la voix et la guitare vers l’avant et rend les consonnes nettes. Trop devient vite dur, agressif et fatigant.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Aigus : brillance &amp; air</h5>
+            <p>Vers 6–8 kHz se trouvent les sifflantes et les cymbales (trop : perçant et sifflant), au-dessus la brillance et « l’air » qui donne à un mix un son ouvert et haut de gamme.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Pourquoi des mots plutôt que des chiffres ?</h3>
+        <p>
+          Les chiffres sont précis, les mots décrivent ce que tu entends. Et chaque valeur de fréquence est en réalité une zone : un égaliseur large (comme au niveau 1 de l’exercice d’égalisation) agit sur presque une octave, un égaliseur chirurgical (niveau 3) seulement sur une bande étroite. Un mot comme « mordant » désigne donc un quartier, pas un point exact.
+        </p>
+        <div class="k-song-ref">
+          <strong>Astuce de pro « boost &amp; sweep » :</strong> Les ingénieurs du son accentuent fortement une bande étroite et la déplacent lentement dans le spectre jusqu’à ce que le problème ressorte. C’est précisément là qu’ils coupent. L’exercice d’égalisation entraîne cette écoute.
+        </div>
+
+        <h3>Protège tes oreilles</h3>
+        <p>
+          L’entraînement aux fréquences fonctionne mieux à faible volume. Fort, les graves et les aigus paraissent plus présents qu’ils ne le sont, et l’oreille se fatigue vite. Règle le volume pour pouvoir encore tenir une conversation normale à côté, et fais une pause au bout de 20 à 30 minutes.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Vers la référence Production →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-temperament",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8"/><path d="M12 14v7.5"/><path d="M9.5 21.5h5"/><path d="M18.5 5.5c1 1.2 1 3 0 4.2"/><path d="M20.8 3.8c2 2.2 2 5.4 0 7.6"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Pourquoi le piano est-il volontairement faux ?",
+    subtitle: "Accord juste et tempérament égal, le comma pythagoricien et ce que signifie « Sweetened » dans l’accordeur",
+    tag: "Accord & Acoustique",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Accord &amp; Acoustique</span>
+        <h2>Un compromis que tu entends tous les jours</h2>
+        <p class="article-lead">
+          À strictement parler, un piano fraîchement accordé est légèrement faux dans presque tous les intervalles – et c’est tout à fait voulu. C’est la seule façon de jouer dans les 24 tonalités majeures et mineures sur le même clavier. Derrière cela se cache un problème de calcul qui occupe les musiciens depuis plus de 2 000 ans.
+        </p>
+
+        <h3>Les intervalles purs : des rapports simples</h3>
+        <p>
+          Quand deux notes sonnent particulièrement calmes ensemble, leurs fréquences forment un rapport simple : octave <strong>2 : 1</strong>, quinte <strong>3 : 2</strong>, tierce majeure <strong>5 : 4</strong>. Leurs harmoniques coïncident alors exactement, et rien ne bat.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Vers l’article « Consonance &amp; dissonance » →</button>
+        </div>
+
+        <h3>Le problème : douze quintes ne tombent pas juste</h3>
+        <p>
+          Empile douze quintes pures (do – sol – ré – la – mi – …) et tu reviens à do, sept octaves plus haut. En théorie. En réalité, la tour de quintes est un tout petit peu trop haute : (3/2)¹² vaut environ 129,75, mais sept octaves font exactement 2⁷ = 128. Cet écart d’environ 23,5 cents – presque un quart de demi-ton – s’appelle le <strong>comma pythagoricien</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : le comma</h4>
+          <p>D’abord le do normal, puis les deux en même temps : le do obtenu au bout de douze quintes pures (ramené dans l’octave de départ) avec l’original. Ce flottement, c’est l’écart qui doit disparaître quelque part dans le système.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Do original</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Do des quintes + do original</button>
+          </div>
+        </div>
+
+        <h3>La solution : tous les demi-tons de même taille</h3>
+        <p>Le <strong>tempérament égal</strong> répartit équitablement le comma sur les douze quintes. Chaque demi-ton a exactement la même taille (100 cents). Les conséquences :</p>
+        <ul class="article-steps-list">
+          <li><strong>Quintes :</strong> à peine 2 cents trop petites – pratiquement pures. Tout au plus entends-tu un battement lent.</li>
+          <li><strong>Tierces majeures :</strong> environ 14 cents trop grandes. En écoutant attentivement, on remarque un frémissement rapide dans le son.</li>
+          <li><strong>En échange :</strong> chaque tonalité sonne aussi bien, et moduler ou transposer devient possible sans limite.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : juste contre tempéré</h4>
+          <p>Écoute le battement rapide de la tierce tempérée – dans la tierce pure, le son reste immobile. Pour les quintes, la différence est bien plus petite.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Tierce majeure pure (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Tierce majeure tempérée</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Quinte pure (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Quinte tempérée</button>
+          </div>
+        </div>
+
+        <h3>Un coup d’œil sur l’histoire</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagoricien (Moyen Âge)</h5>
+            <p>Des quintes pures, mais des tierces très tendues – adapté à une musique fondée surtout sur les quintes et les octaves.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Mésotonique (Renaissance &amp; début du baroque)</h5>
+            <p>Des tierces majeures pures, mais une « quinte du loup » inutilisable. Les tonalités éloignées sonnaient faux et étaient évitées.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Bien tempéré &amp; égal</h5>
+            <p><em>Le Clavier bien tempéré</em> de Bach (1722) a montré qu’on pouvait jouer dans les 24 tonalités – avec encore de légères différences de couleur. Le tempérament entièrement égal s’est imposé au XIXᵉ siècle et constitue la norme aujourd’hui.</p>
+          </div>
+        </div>
+
+        <h3>Le rapport avec l’accordeur</h3>
+        <ul class="article-steps-list">
+          <li><strong>Tempéré :</strong> le réglage par défaut. Chaque corde est accordée sur sa hauteur en tempérament égal.</li>
+          <li><strong>Sweetened (guitare, sous « Intonation ») :</strong> Les frettes sont placées pour le tempérament égal, mais en appuyant, la tension des cordes et la pression du doigt font monter légèrement de nombreuses notes. L’accord Sweetened abaisse donc la plupart des cordes de 0,5 à un peu plus de 2 cents, la corde de si servant de référence. Les accords ouverts en première position sonnent ainsi plus ronds.</li>
+          <li><strong>Railsback (piano, sous « Écartement ») :</strong> Les cordes de piano sont rigides, leurs harmoniques sont donc un peu trop hautes. Les accordeurs écartent donc les octaves : les graves plus bas, les aigus plus haut – jusqu’à 30 cents aux extrémités. La courbe porte le nom du physicien O. L. Railsback.</li>
+          <li><strong>Diapason :</strong> 440 Hz pour le la est la norme internationale. Beaucoup d’orchestres accordent un peu plus haut, à 442 ou 443 Hz, les ensembles baroques souvent plus bas, à 415 Hz. Dans l’accordeur, tu règles la valeur avec le réglage du la.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Ouvrir l’accordeur →</button>
+        </div>
+      </div>
+    `
   }
 ];
 

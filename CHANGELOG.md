@@ -2,6 +2,15 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- **4 new Knowledge articles** in all 10 languages, each with listening examples:
+  - "Why Do My Mistakes Keep Coming Back?" explains how the app repeats confused answers at growing intervals and keeps weak-spot weights across sessions.
+  - "Why Does Dorian Sound Like Santana?" shows how to recognise modes by their characteristic note, with a characteristic-turn button, a drone vamp and side-by-side scales for the most confused pairs.
+  - "Core, Edge & Air" maps studio words to frequency bands, with a sine sweep and pink-noise EQ chips for every band from the production exercises.
+  - "Why Is the Piano Deliberately Out of Tune?" covers pure intervals, the Pythagorean comma, equal temperament and what the tuner's Sweetened, Railsback and reference-pitch settings do. It links straight to the tuner.
+
 ## 0.21.3-beta (Build 20) – 2026-12-01
 
 **Improved**

@@ -1834,6 +1834,337 @@ const KNOWLEDGE_ARTICLES = [
         </div>
       </div>
     `
+  },
+  {
+    id: "art-review-mistakes",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5"/><path d="M20.5 3.5v5h-5"/><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3.5 15.5"/><path d="M3.5 20.5v-5h5"/><path d="M10 12.2l1.6 1.6 3-3.3"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Warum kommen meine Fehler wieder?",
+    subtitle: "Wie Lauscher Verwechslungen gezielt wiederholt – und warum verteiltes Üben so gut wirkt",
+    tag: "Lernen & Methode",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lernen mit System</span>
+        <h2>Deine Fehler sind dein persönlicher Übungsplan</h2>
+        <p class="article-lead">
+          Vielleicht ist es dir schon aufgefallen: Hast du eben eine kleine Sexte für eine große gehalten, taucht genau diese kleine Sexte ein paar Aufgaben später wieder auf. Das ist kein Zufall. Lauscher merkt sich, was du verwechselst, und bringt es so lange zurück, bis es sitzt – ohne Punkte, ohne Anzeige, ganz nebenbei.
+        </p>
+
+        <h3>Was dabei im Hintergrund passiert</h3>
+        <ul class="article-steps-list">
+          <li><strong>Erst eine kurze Pause:</strong> Ein verwechseltes Element kommt nie sofort wieder, sondern frühestens 2–3 Aufgaben später. So musst du es wirklich wiedererkennen, statt dich nur an die letzte Antwort zu erinnern.</li>
+          <li><strong>Dann mit wachsendem Abstand:</strong> Nach dem ersten Treffer wartet es 5–8 Aufgaben, danach 8–11. Jeder Abstand ist etwas größer – genau so wandert Wissen ins Langzeitgedächtnis.</li>
+          <li><strong>Bis es wirklich sitzt:</strong> Erst nach 2 Treffern auf Anhieb gilt es als gelernt. Hast du es mehrmals verwechselt, braucht es 3.</li>
+          <li><strong>Auch die Gegenseite:</strong> Die Antwort, die du fälschlich gewählt hast, kommt ebenfalls einmal dran. Eine Verwechslung hat immer zwei Seiten – du übst beide.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>So kann das in einer Übungsrunde aussehen:</strong></div>
+          <div>Aufgabe 4: Die kleine Sexte hältst du für eine große. ✗</div>
+          <div>Aufgabe 7: Die kleine Sexte kommt wieder – diesmal richtig. ✓</div>
+          <div>Aufgabe 8: Zum Vergleich erklingt einmal die große Sexte.</div>
+          <div>Aufgabe 14: Noch einmal die kleine Sexte – wieder richtig. ✓ Gelernt!</div>
+        </div>
+
+        <h3>Über Tage hinweg: deine Schwächen-Gewichte</h3>
+        <p>
+          Das Gedächtnis für die laufende Übungsrunde gilt nur, solange die App geöffnet ist. Damit Schwieriges nach einem Neustart nicht einfach verschwindet, legt Lauscher zusätzlich kleine <strong>Schwächen-Gewichte</strong> an: Jeder Fehler erhöht das Gewicht eines Elements, jeder Treffer auf Anhieb senkt es. Bei der ganz normalen Zufallsauswahl werden schwierige Kandidaten dadurch bis zu viermal so oft gezogen.
+        </p>
+        <p>
+          Und weil Fortschritt echt ist, verblassen die Gewichte von selbst: Nach vier Tagen zählt ein alter Fehler nur noch halb so viel. Was du inzwischen kannst, rückt also automatisch wieder ins normale Mittelfeld.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Wo es wirkt</h5>
+            <p>In allen Übungen mit festen Antworten: Intervalle, Akkorde, Kadenz-Stufen, Modi, Solfège, Notenlesen, Taktarten und Frequenzbänder.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Wo bewusst nicht</h5>
+            <p>In Prüfungen bleibt alles fair zufällig, und im Nur-Hören-Modus wird nichts bewertet. Die Gewichte liegen nur lokal auf deinem Gerät und wandern mit, wenn du dein Profil sicherst.</p>
+          </div>
+        </div>
+
+        <h3>Warum das so gut funktioniert</h3>
+        <ul class="article-steps-list">
+          <li><strong>Verteiltes Wiederholen:</strong> Schon Hermann Ebbinghaus beschrieb im 19. Jahrhundert die Vergessenskurve. Seitdem bestätigt die Gedächtnisforschung immer wieder: Was wir mit wachsenden Pausen wiederholen, behalten wir viel länger als Gepauktes am Stück.</li>
+          <li><strong>Abrufen statt nur Anhören:</strong> Jede Wiederholung ist ein kleiner Test. Das aktive Erinnern festigt die Spur im Gedächtnis stärker als bloßes erneutes Zuhören.</li>
+          <li><strong>Kontrast schärft das Ohr:</strong> Ähnliche Klänge direkt gegeneinander zu hören, lehrt dein Ohr genau den Unterschied, auf den es ankommt.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Hör-Check: eine typische Verwechslung</h4>
+          <p>Kleine und große Sexte liegen nur einen Halbton auseinander. Hör beide nacheinander und achte auf die Farbe: weich und wehmütig – oder offen und strahlend?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Kleine Sexte</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Große Sexte</button>
+          </div>
+        </div>
+
+        <h3>So holst du das Meiste heraus</h3>
+        <ul class="article-steps-list">
+          <li><strong>Fehler nicht wegklicken:</strong> Nutze nach einer falschen Antwort die A/B-Vergleichsknöpfe und hör dir beide Klänge bewusst an.</li>
+          <li><strong>Lieber kurz und oft:</strong> Mehrere kurze Einheiten über die Woche verteilt passen perfekt zu den wachsenden Abständen.</li>
+          <li><strong>Hören statt raten:</strong> Ein ehrlicher Fehler hilft mehr als ein Glückstreffer – er zeigt genau, wo dein Ohr noch Futter braucht.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: "art-modes-colors",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-3.5h4V13h4V9.5h4V6"/><circle cx="19" cy="4.5" r="1.6"/><path d="M3 20h18"/></svg>`,
+    badgeClass: "badge-lilac",
+    title: "Warum klingt Dorisch nach Santana?",
+    subtitle: "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
+    tag: "Modi & Klangfarbe",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Modi hören</span>
+        <h2>Sieben Farben aus denselben sieben Tönen</h2>
+        <p class="article-lead">
+          Spiel auf dem Klavier nur die weißen Tasten – einmal von C bis C, einmal von D bis D. Es sind exakt dieselben Töne, und trotzdem klingt das eine nach Kinderlied und das andere nach Santanas <em>„Oye Como Va“</em>. Der Grund: Mit dem Grundton verschiebt sich das Zuhause, und damit liegen die Halbtonschritte an anderen Stellen. Genau das gibt jedem Modus seine Farbe.
+        </p>
+
+        <h3>Der Trick: Vergleiche immer mit Dur oder Moll</h3>
+        <p>
+          Niemand hört sieben Tonleitern auswendig. Geübte Ohren stellen stattdessen zwei Fragen: <strong>Klingt der Grundakkord nach Dur oder nach Moll?</strong> Und dann: <strong>Welcher eine Ton weicht vom normalen Dur oder Moll ab?</strong> Dieser Ton heißt <strong>Charakterton</strong> – er ist die ganze Persönlichkeit des Modus.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydisch = Dur mit #4</h5>
+            <p>Die erhöhte Quarte nimmt Dur die Bodenhaftung: schwebend, staunend, filmisch. Typisch für John Williams’ Filmmusik, das Titelthema der <em>Simpsons</em> und Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Charakter-Wendung</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Pendel I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolydisch = Dur mit b7</h5>
+            <p>Die tiefe Septime macht Dur erdig, entspannt und rockig – ohne den drängenden Leitton. Zu hören in <em>„Sweet Home Alabama“</em>, <em>„Norwegian Wood“</em> und unzähligen Rock- und Folk-Riffs.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Charakter-Wendung</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendel I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorisch = Moll mit ♮6</h5>
+            <p>Die große Sexte hellt Moll auf: cool, groovig, ein bisschen hoffnungsvoll. <em>„Oye Como Va“</em>, Miles Davis’ <em>„So What“</em> und <em>„Scarborough Fair“</em> leben davon.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Charakter-Wendung</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Pendel i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Phrygisch = Moll mit b2</h5>
+            <p>Die tiefe Sekunde direkt über dem Grundton klingt dunkel, spanisch und bedrohlich – Flamenco und Metal-Riffs lieben sie.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Charakter-Wendung</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendel i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Die Nachbarn mit nur einem Unterschied</h3>
+        <p>Die meisten Verwechslungen passieren zwischen zwei Modi, die sich nur in einem einzigen Ton unterscheiden. Hör die Paare direkt nacheinander, jeweils vom Grundton C aus:</p>
+        <p><strong>Ionisch ↔ Lydisch:</strong> nur die Quarte (F oder Fis)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-Ionisch</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C-Lydisch</button>
+        </div>
+        <p><strong>Ionisch ↔ Mixolydisch:</strong> nur die Septime (H oder B)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-Ionisch</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C-Mixolydisch</button>
+        </div>
+        <p><strong>Äolisch ↔ Dorisch:</strong> nur die Sexte (As oder A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-Äolisch</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C-Dorisch</button>
+        </div>
+        <p><strong>Äolisch ↔ Phrygisch:</strong> nur die Sekunde (D oder Des)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-Äolisch</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C-Phrygisch</button>
+        </div>
+
+        <h3>Von hell bis dunkel</h3>
+        <p>
+          Sortiert man die sieben Modi danach, wie viele Töne gegenüber Lydisch erniedrigt sind, entsteht eine Leiter vom hellsten zum dunkelsten Klang: <strong>Lydisch → Ionisch → Mixolydisch → Dorisch → Äolisch → Phrygisch → Lokrisch</strong>. Jeder Schritt nach rechts senkt genau einen Ton. Lokrisch steht ganz unten: Mit seiner verminderten Quinte hat es keinen stabilen Grundakkord und taucht fast nur in Metal und Jazz auf.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Zum Nachschlagewerk Modi →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Tipps fürs Modi-Training</h4>
+          <ul class="article-steps-list">
+            <li><strong>Erst Dur oder Moll entscheiden:</strong> Die Terz über dem Grundton halbiert die Auswahl sofort.</li>
+            <li><strong>Grundton-Fläche einschalten:</strong> Über einem liegenden Grundton hörst du jede Reibung des Charaktertons viel deutlicher.</li>
+            <li><strong>Den Grundton mitsummen:</strong> Achte darauf, welcher Ton sich „fremd, aber schön“ anfühlt. Das ist fast immer der Charakterton.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-frequency-words",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-6"/><path d="M5 11V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M19 21v-4"/><path d="M19 13V3"/><path d="M2.5 15h5"/><path d="M9.5 8h5"/><path d="M16.5 17h5"/></svg>`,
+    badgeClass: "badge-peach",
+    title: "Bauch, Kante & Luft",
+    subtitle: "Wie Tontechniker:innen über Frequenzen sprechen – und was die Bänder im Produktions-Training bedeuten",
+    tag: "Produktion & Mixing",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Frequenzen hören</span>
+        <h2>Eine Landkarte von 20 Hz bis 20 kHz</h2>
+        <p class="article-lead">
+          Im Studio sagt kaum jemand: „Bitte 3 dB mehr bei 2,5 kHz.“ Stattdessen heißt es: „Die Gitarre braucht mehr Kante“, „Der Mix ist matschig“ oder „Gib der Stimme etwas Luft“. Hinter diesen Bildern stecken ziemlich genaue Frequenzbereiche. Wer sie kennt, versteht Mixing-Tipps sofort – und ordnet im Produktions-Training die Bänder schneller zu.
+        </p>
+
+        <p>
+          Unser Ohr hört ungefähr von 20 Hz bis 20 kHz, die obere Grenze sinkt mit dem Alter. Weil wir Tonhöhen nicht linear, sondern in Verhältnissen wahrnehmen, ist jede Verdopplung der Frequenz eine Oktave: 63 → 125 → 250 → 500 Hz sind für dein Ohr gleich große Schritte, obwohl die Zahlen immer weiter springen.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hör-Check: einmal quer durchs Spektrum</h4>
+          <p>Ein Sinuston wandert in Oktaven von 63 Hz bis 12 kHz. Für ganz unten und ganz oben brauchst du gute Kopfhörer – Handy-Lautsprecher geben die Extreme kaum wieder. Bitte leise starten!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinus-Wanderung 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Die Bänder und ihre Spitznamen</h3>
+        <p>Jeder Knopf spielt Rosa Rauschen erst neutral und dann mit einer kräftigen Anhebung in diesem Band – genau wie im EQ-Training. Achte darauf, was sich verändert, und such dir ein eigenes Wort dafür.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Tiefen: Fundament &amp; Druck</h5>
+            <p>Hier sitzen Kick-Drum, Bass und der Grundton tiefer Instrumente. Subbass spürst du eher im Körper, als dass du ihn hörst. Zu viel: dröhnend, wummernd. Zu wenig: dünn und kraftlos.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Tiefmitten: Wärme oder Matsch</h5>
+            <p>Fast alle Instrumente haben hier Energie, deshalb stapelt sich dieser Bereich schnell. Ein bisschen klingt warm und voll, zu viel matschig oder wie aus einem Karton. Hier wird im Mix am häufigsten abgesenkt.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Mitten: Bauch &amp; Kern</h5>
+            <p>Das Zentrum von Gitarre, Klavier und Stimme. Zu viel klingt nasal, blechern oder nach Telefon, zu wenig hohl. Hier entscheidet sich, ob ein Instrument erkennbar bleibt.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Präsenz: Kante &amp; Verständlichkeit</h5>
+            <p>Hier ist unser Ohr am empfindlichsten. Etwas Anhebung schiebt Stimme und Gitarre nach vorn und macht Konsonanten deutlich. Zu viel wird schnell hart, aggressiv und ermüdend.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Höhen: Glanz &amp; Luft</h5>
+            <p>Um 6–8 kHz sitzen S-Laute und Becken (zu viel: scharf und zischelnd), darüber Brillanz und die „Luft“, die einen Mix offen und hochwertig klingen lässt.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Warum Wörter statt Zahlen?</h3>
+        <p>
+          Zahlen sind genau, Wörter beschreiben, was du hörst. Außerdem ist jede Frequenzangabe in Wahrheit ein Bereich: Ein breiter EQ (wie in Stufe 1 des EQ-Trainings) wirkt fast über eine Oktave, ein chirurgischer EQ (Stufe 3) nur auf einen schmalen Streifen. Ein Wort wie „Kante“ meint deshalb eine Gegend, keinen exakten Punkt.
+        </p>
+        <div class="k-song-ref">
+          <strong>Profi-Trick „Boost &amp; Sweep“:</strong> Tontechniker:innen heben ein schmales Band kräftig an und fahren damit langsam durchs Spektrum, bis das Störende laut wird. Genau dort senken sie dann ab. Das EQ-Training schult dieses Hören.
+        </div>
+
+        <h3>Schütze deine Ohren</h3>
+        <p>
+          Frequenz-Training gelingt am besten leise. Bei hoher Lautstärke wirken Bässe und Höhen lauter, als sie sind, und das Ohr ermüdet schnell. Stell die Lautstärke so ein, dass du dich daneben noch normal unterhalten könntest, und mach nach 20–30 Minuten eine Pause.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Zum Nachschlagewerk Produktion →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-temperament",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8"/><path d="M12 14v7.5"/><path d="M9.5 21.5h5"/><path d="M18.5 5.5c1 1.2 1 3 0 4.2"/><path d="M20.8 3.8c2 2.2 2 5.4 0 7.6"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Warum ist das Klavier absichtlich verstimmt?",
+    subtitle: "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
+    tag: "Stimmung & Akustik",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Stimmung &amp; Akustik</span>
+        <h2>Ein Kompromiss, den du jeden Tag hörst</h2>
+        <p class="article-lead">
+          Ein frisch gestimmtes Klavier ist streng genommen in fast allen Intervallen ein klein wenig verstimmt – und zwar mit voller Absicht. Nur so kann man auf derselben Klaviatur in allen 24 Dur- und Molltonarten spielen. Dahinter steckt ein Rechenproblem, das Musiker:innen seit über 2.000 Jahren beschäftigt.
+        </p>
+
+        <h3>Reine Intervalle: einfache Zahlenverhältnisse</h3>
+        <p>
+          Klingen zwei Töne besonders ruhig zusammen, stehen ihre Frequenzen in einem einfachen Verhältnis: Oktave <strong>2 : 1</strong>, Quinte <strong>3 : 2</strong>, große Terz <strong>5 : 4</strong>. Ihre Obertöne passen dann genau aufeinander, und nichts schwebt.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Zum Artikel „Konsonanz &amp; Dissonanz“ →</button>
+        </div>
+
+        <h3>Das Problem: Zwölf Quinten gehen nicht auf</h3>
+        <p>
+          Stapelt man zwölf reine Quinten übereinander (C – G – D – A – E – …), landet man wieder bei C, sieben Oktaven höher. Eigentlich. Tatsächlich ist der Quintenturm ein kleines Stück zu hoch: (3/2)¹² ergibt etwa 129,75, sieben Oktaven aber genau 2⁷ = 128. Diese Lücke von rund 23,5 Cent – fast ein Viertel Halbton – heißt <strong>Pythagoreisches Komma</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Hör-Check: das Komma</h4>
+          <p>Erst das normale C, dann beide gleichzeitig: das C am Ende von zwölf reinen Quinten (zurück in die Ausgangsoktave geholt) zusammen mit dem Original. Das Wabern ist die Lücke, die irgendwo im System verschwinden muss.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Original-C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Quinten-C + Original-C</button>
+          </div>
+        </div>
+
+        <h3>Die Lösung: alle Halbtöne gleich groß</h3>
+        <p>Die <strong>gleichstufige Stimmung</strong> verteilt das Komma gerecht auf alle zwölf Quinten. Jeder Halbton ist exakt gleich groß (100 Cent). Die Folgen:</p>
+        <ul class="article-steps-list">
+          <li><strong>Quinten:</strong> nur knapp 2 Cent zu klein – praktisch rein. Du hörst höchstens eine langsame Schwebung.</li>
+          <li><strong>Große Terzen:</strong> rund 14 Cent zu groß. Wer genau hinhört, bemerkt ein schnelles Flirren im Klang.</li>
+          <li><strong>Dafür:</strong> Jede Tonart klingt gleich gut, und Modulieren oder Transponieren ist grenzenlos möglich.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Hör-Check: rein gegen gleichstufig</h4>
+          <p>Achte auf das schnelle Flattern bei der gleichstufigen Terz – bei der reinen Terz steht der Klang still. Bei den Quinten ist der Unterschied viel kleiner.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Reine große Terz (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Gleichstufige große Terz</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Reine Quinte (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Gleichstufige Quinte</button>
+          </div>
+        </div>
+
+        <h3>Ein Blick in die Geschichte</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagoreisch (Mittelalter)</h5>
+            <p>Reine Quinten, dafür sehr scharfe Terzen – passend zu einer Musik, die vor allem auf Quinten und Oktaven baute.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Mitteltönig (Renaissance &amp; Frühbarock)</h5>
+            <p>Reine große Terzen, dafür eine unbrauchbare „Wolfsquinte“. Entfernte Tonarten klangen schief und wurden gemieden.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Wohltemperiert &amp; gleichstufig</h5>
+            <p>Bachs <em>Wohltemperiertes Klavier</em> (1722) zeigte, dass man in allen 24 Tonarten spielen kann – noch mit leichten Farbunterschieden. Die völlig gleichstufige Stimmung setzte sich im 19. Jahrhundert durch und ist heute Standard.</p>
+          </div>
+        </div>
+
+        <h3>Was der Tuner damit zu tun hat</h3>
+        <ul class="article-steps-list">
+          <li><strong>Gleichstufig:</strong> die Standard-Einstellung. Jede Saite wird auf ihre gleichstufige Tonhöhe gestimmt.</li>
+          <li><strong>Sweetened (Gitarre, unter „Intonation“):</strong> Die Bünde sind gleichstufig gesetzt, doch beim Greifen ziehen Saitenspannung und Fingerdruck viele Töne leicht nach oben. Die Sweetened-Stimmung stimmt deshalb die meisten Saiten um 0,5 bis gut 2 Cent tiefer, die H-Saite bleibt der Bezug. Offene Akkorde in der ersten Lage klingen dadurch runder.</li>
+          <li><strong>Railsback (Klavier, unter „Spreizung“):</strong> Klaviersaiten sind steif, ihre Obertöne liegen etwas zu hoch. Klavierstimmer:innen spreizen deshalb die Oktaven: den Bass tiefer, den Diskant höher – an den Rändern um bis zu 30 Cent. Die Kurve ist nach dem Physiker O. L. Railsback benannt.</li>
+          <li><strong>Kammerton:</strong> 440 Hz für das A ist internationaler Standard. Viele Orchester stimmen etwas höher auf 442 oder 443 Hz, Barock-Ensembles oft tiefer auf 415 Hz. Im Tuner stellst du den Wert über den A-Regler ein.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Tuner öffnen →</button>
+        </div>
+      </div>
+    `
   }
 ];
 
@@ -4273,6 +4604,7 @@ function getLocalizedSolfegeMinorSteps() {
 const KNOWLEDGE_ARTICLE_ORDER = [
   "art-why-ear-training",
   "art-functional",
+  "art-review-mistakes",
   "art-talking-about-music",
   "art-song-tricks",
   "art-mnemonics",
@@ -4280,7 +4612,10 @@ const KNOWLEDGE_ARTICLE_ORDER = [
   "art-nashville-number-system",
   "art-gravity",
   "art-minor-plagal",
+  "art-modes-colors",
   "art-physics-waves",
+  "art-temperament",
+  "art-frequency-words",
   "art-world-music-cultures"
 ];
 

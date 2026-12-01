@@ -815,6 +815,16 @@ function initPhysicsSpectrumExplorer(rootEl) {
 }
 
 /**
+ * Hör-Knopf für ein Frequenzband in Artikeln: zeigt Frequenz und Kurznamen genau so,
+ * wie sie im Produktions-Training heißen (je Sprache aus der prodFreqs-Tabelle).
+ */
+function renderKnowledgeEqChip(key) {
+  const def = typeof getLocalizedProdFreq === "function" ? getLocalizedProdFreq(key) : null;
+  if (!def) return "";
+  return `<button type="button" class="btn-tool" data-play-eq-noise="${escapeHtml(String(def.freqHz))}">▶ ${escapeHtml(def.symbol)} · ${escapeHtml(def.short)}</button>`;
+}
+
+/**
  * Verbindet alle interaktiven Audio-Buttons im Wissens-Bereich
  */
 function bindKnowledgeAudioButtons(rootEl) {
@@ -839,6 +849,67 @@ function bindKnowledgeAudioButtons(rootEl) {
       if (typeof openCapoView === "function") {
         openCapoView("knowledge-detail");
       }
+    });
+  });
+
+  rootEl.querySelectorAll("[data-open-tuner]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (typeof openTunerView === "function") openTunerView("knowledge-detail");
+    });
+  });
+
+  // Querverweis aus einem Artikel auf einen anderen Artikel
+  rootEl.querySelectorAll("[data-open-article-link]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const articleId = btn.dataset.openArticleLink;
+      if (!articleId) return;
+      const detailEl = document.getElementById("viewKnowledgeDetail");
+      if (detailEl && typeof detailEl.scrollTop === "number") detailEl.scrollTop = 0;
+      openKnowledgeArticle(articleId);
+    });
+  });
+
+  // Rosa Rauschen erst neutral, dann mit EQ-Anhebung im Band (wie im Produktions-Training)
+  rootEl.querySelectorAll("[data-play-eq-noise]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const freqHz = Number(btn.dataset.playEqNoise);
+      if (!Number.isFinite(freqHz) || freqHz <= 0) return;
+      audioEngine.playProductionNoiseEQ({
+        mode: "ab-switch",
+        freqHz,
+        q: 1.6,
+        gainDb: 10,
+        flatDurationSec: 1.2,
+        boostDurationSec: 2.0
+      });
+    });
+  });
+
+  // Charakter-Wendung eines Modus über liegendem Grundton (wie „Charakterton & Klangfarbe“)
+  rootEl.querySelectorAll("[data-play-mode-turn]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const modeDef = typeof MODES_TRAINING_DATA !== "undefined" ? MODES_TRAINING_DATA[btn.dataset.playModeTurn] : null;
+      const offsets = modeDef?.charTurn || modeDef?.intervals;
+      if (!offsets?.length) return;
+      const currentId = audioEngine.playbackId;
+      const stepMs = 420;
+      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+      audioEngine.playStep([], (offsets.length * stepMs + 900) / 1000, "C3", "cadence", { atTime: baseAt, legato: false });
+      offsets.forEach((semi, idx) => {
+        const delayMs = idx * stepMs;
+        const isLast = idx === offsets.length - 1;
+        audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== currentId) return;
+          audioEngine.playStep([midiToNote(60 + semi)], isLast ? 1.0 : (stepMs / 1000) * 1.08, null, "interval", {
+            atTime: baseAt + delayMs / 1000,
+            legato: "melody"
+          });
+        }, Math.max(0, delayMs - 85));
+      });
     });
   });
 

@@ -1699,6 +1699,337 @@ const KNOWLEDGE_ARTICLES_PL = [
         </div>
       </div>
     `
+  },
+  {
+    id: "art-review-mistakes",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5"/><path d="M20.5 3.5v5h-5"/><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3.5 15.5"/><path d="M3.5 20.5v-5h5"/><path d="M10 12.2l1.6 1.6 3-3.3"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Dlaczego moje błędy wracają?",
+    subtitle: "Jak Lauscher powtarza to, co mylisz – i dlaczego rozłożona w czasie nauka działa tak dobrze",
+    tag: "Nauka i metoda",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Nauka z systemem</span>
+        <h2>Twoje błędy to twój osobisty plan ćwiczeń</h2>
+        <p class="article-lead">
+          Może już to zauważyłeś: właśnie pomyliłeś sekstę małą z wielką, a kilka zadań później ta sama seksta mała pojawia się znowu. To nie przypadek. Lauscher zapamiętuje, co mylisz, i przywraca to tak długo, aż się utrwali – bez punktów, bez liczników, po cichu w tle.
+        </p>
+
+        <h3>Co dzieje się w tle</h3>
+        <ul class="article-steps-list">
+          <li><strong>Najpierw krótka przerwa:</strong> Pomylony element nigdy nie wraca od razu, lecz najwcześniej 2–3 zadania później. Dzięki temu musisz go naprawdę rozpoznać, a nie tylko przypomnieć sobie ostatnią odpowiedź.</li>
+          <li><strong>Potem w rosnących odstępach:</strong> Po pierwszej trafnej odpowiedzi czeka 5–8 zadań, potem 8–11. Każdy odstęp jest nieco dłuższy – dokładnie tak wiedza trafia do pamięci długotrwałej.</li>
+          <li><strong>Aż naprawdę się utrwali:</strong> Element uznaje się za opanowany dopiero po 2 trafieniach za pierwszym razem. Jeśli pomyliłeś go kilka razy, potrzeba 3.</li>
+          <li><strong>Także druga strona:</strong> Odpowiedź, którą wybrałeś przez pomyłkę, też pojawi się raz. Każda pomyłka ma dwie strony – ćwiczysz obie.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Tak może to wyglądać w jednej sesji:</strong></div>
+          <div>Zadanie 4: słyszysz sekstę małą jako wielką. ✗</div>
+          <div>Zadanie 7: seksta mała wraca – tym razem dobrze. ✓</div>
+          <div>Zadanie 8: dla porównania raz brzmi seksta wielka.</div>
+          <div>Zadanie 14: jeszcze raz seksta mała – znowu dobrze. ✓ Opanowane!</div>
+        </div>
+
+        <h3>Przez kolejne dni: twoje wagi słabych punktów</h3>
+        <p>
+          Pamięć bieżącej sesji działa tylko, dopóki aplikacja jest otwarta. Aby trudne elementy nie znikały po ponownym uruchomieniu, Lauscher prowadzi też małe <strong>wagi słabych punktów</strong>: każdy błąd zwiększa wagę elementu, każde trafienie za pierwszym razem ją zmniejsza. Przy zwykłym losowaniu trudne elementy są dzięki temu wybierane nawet cztery razy częściej.
+        </p>
+        <p>
+          A ponieważ postęp jest prawdziwy, wagi same słabną: po czterech dniach stary błąd liczy się już tylko w połowie. To, co w międzyczasie opanowałeś, automatycznie wraca do zwykłej puli.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Gdzie to działa</h5>
+            <p>We wszystkich ćwiczeniach ze stałymi odpowiedziami: interwały, akordy, stopnie kadencji, skale modalne, solmizacja, czytanie nut, metrum i pasma częstotliwości.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Gdzie celowo nie</h5>
+            <p>Egzaminy pozostają uczciwie losowe, a tryb Tylko słuchanie nie jest oceniany. Wagi są zapisywane tylko lokalnie na twoim urządzeniu i trafiają do kopii zapasowej profilu.</p>
+          </div>
+        </div>
+
+        <h3>Dlaczego to tak dobrze działa</h3>
+        <ul class="article-steps-list">
+          <li><strong>Powtórki rozłożone w czasie:</strong> Hermann Ebbinghaus opisał krzywą zapominania już w XIX wieku. Od tamtej pory badania nad pamięcią wciąż to potwierdzają: to, co powtarzamy w rosnących odstępach, pamiętamy znacznie dłużej niż to, czego uczymy się na jeden raz.</li>
+          <li><strong>Przypominanie zamiast ponownego słuchania:</strong> Każda powtórka to mały test. Aktywne przypominanie wzmacnia ślad w pamięci bardziej niż samo ponowne słuchanie.</li>
+          <li><strong>Kontrast wyostrza słuch:</strong> Słuchanie podobnych dźwięków tuż obok siebie uczy twoje ucho właśnie tej różnicy, która ma znaczenie.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: typowa pomyłka</h4>
+          <p>Seksta mała i wielka różnią się tylko o półton. Posłuchaj obu po kolei i zwróć uwagę na barwę: miękka i tęskna – czy otwarta i jasna?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Seksta mała</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Seksta wielka</button>
+          </div>
+        </div>
+
+        <h3>Jak wycisnąć z tego najwięcej</h3>
+        <ul class="article-steps-list">
+          <li><strong>Nie przeskakuj błędów:</strong> Po złej odpowiedzi użyj przycisków porównania A/B i świadomie posłuchaj obu dźwięków.</li>
+          <li><strong>Krótko i często:</strong> Kilka krótkich sesji rozłożonych na tydzień idealnie pasuje do rosnących odstępów.</li>
+          <li><strong>Słuchaj zamiast zgadywać:</strong> Uczciwy błąd pomaga bardziej niż szczęśliwe trafienie – pokazuje dokładnie, gdzie twoje ucho wciąż potrzebuje pożywki.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: "art-modes-colors",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-3.5h4V13h4V9.5h4V6"/><circle cx="19" cy="4.5" r="1.6"/><path d="M3 20h18"/></svg>`,
+    badgeClass: "badge-lilac",
+    title: "Dlaczego skala dorycka brzmi jak Santana?",
+    subtitle: "Jeden dźwięk robi różnicę: tak rozpoznasz skale modalne po ich dźwięku charakterystycznym",
+    tag: "Skale modalne i barwa",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Słuchanie skal modalnych</span>
+        <h2>Siedem barw z tych samych siedmiu dźwięków</h2>
+        <p class="article-lead">
+          Zagraj na fortepianie same białe klawisze – raz od C do C, raz od D do D. To dokładnie te same dźwięki, a jednak jedno brzmi jak dziecięca piosenka, a drugie jak <em>„Oye Como Va”</em> Santany. Powód: gdy przesuwa się tonika, przesuwa się też „dom”, a półtony wypadają w innych miejscach. To właśnie nadaje każdej skali jej barwę.
+        </p>
+
+        <h3>Sztuczka: zawsze porównuj z durem lub molem</h3>
+        <p>
+          Nikt nie uczy się na pamięć siedmiu skal ze słuchu. Wyćwiczone ucho zadaje sobie dwa pytania: <strong>czy akord podstawowy brzmi durowo, czy molowo?</strong> A potem: <strong>który jeden dźwięk odbiega od zwykłego duru lub molu?</strong> Ten dźwięk to <strong>dźwięk charakterystyczny</strong> – cała osobowość skali.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lidyjska = dur z #4</h5>
+            <p>Zwiększona kwarta odrywa dur od ziemi: unoszący się, pełen zachwytu, filmowy. Typowa dla muzyki filmowej Johna Williamsa, czołówki <em>Simpsonów</em> i Joego Satrianiego.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Wahadło I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Miksolidyjska = dur z b7</h5>
+            <p>Obniżona septyma czyni dur ziemistym, swobodnym i rockowym – bez naglącego dźwięku prowadzącego. Usłyszysz ją w <em>„Sweet Home Alabama”</em>, <em>„Norwegian Wood”</em> i niezliczonych riffach rockowych i folkowych.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Wahadło I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorycka = mol z ♮6</h5>
+            <p>Seksta wielka rozjaśnia mol: luzacki, groovy, trochę pełen nadziei. <em>„Oye Como Va”</em>, <em>„So What”</em> Milesa Davisa i <em>„Scarborough Fair”</em> żyją z niej.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Wahadło i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frygijska = mol z b2</h5>
+            <p>Obniżona sekunda tuż nad toniką brzmi mrocznie, hiszpańsko i groźnie – kochają ją flamenco i metalowe riffy.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Wahadło i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Sąsiedzi różniący się jednym dźwiękiem</h3>
+        <p>Najwięcej pomyłek zdarza się między dwiema skalami, które różnią się tylko jednym dźwiękiem. Posłuchaj par jedna po drugiej, zawsze od C:</p>
+        <p><strong>Jońska ↔ lidyjska:</strong> tylko kwarta (F lub Fis)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jońska</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C lidyjska</button>
+        </div>
+        <p><strong>Jońska ↔ miksolidyjska:</strong> tylko septyma (H lub B)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jońska</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C miksolidyjska</button>
+        </div>
+        <p><strong>Eolska ↔ dorycka:</strong> tylko seksta (As lub A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C eolska</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C dorycka</button>
+        </div>
+        <p><strong>Eolska ↔ frygijska:</strong> tylko sekunda (D lub Des)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C eolska</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C frygijska</button>
+        </div>
+
+        <h3>Od jasnej do ciemnej</h3>
+        <p>
+          Jeśli uporządkujesz siedem skal według liczby dźwięków obniżonych względem lidyjskiej, powstanie drabina od najjaśniejszego do najciemniejszego brzmienia: <strong>lidyjska → jońska → miksolidyjska → dorycka → eolska → frygijska → lokrycka</strong>. Każdy krok w prawo obniża dokładnie jeden dźwięk. Lokrycka jest na samym dole: z kwintą zmniejszoną nie ma stabilnego akordu podstawowego i pojawia się niemal wyłącznie w metalu i jazzie.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Do przewodnika po skalach modalnych →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Wskazówki do treningu skal modalnych</h4>
+          <ul class="article-steps-list">
+            <li><strong>Najpierw zdecyduj: dur czy mol:</strong> Tercja nad toniką od razu dzieli wybór na pół.</li>
+            <li><strong>Włącz podkład toniki:</strong> Nad trzymaną toniką znacznie wyraźniej słyszysz każde tarcie dźwięku charakterystycznego.</li>
+            <li><strong>Nuć tonikę:</strong> Zwróć uwagę, który dźwięk wydaje się „obcy, ale piękny”. To prawie zawsze dźwięk charakterystyczny.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-frequency-words",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-6"/><path d="M5 11V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M19 21v-4"/><path d="M19 13V3"/><path d="M2.5 15h5"/><path d="M9.5 8h5"/><path d="M16.5 17h5"/></svg>`,
+    badgeClass: "badge-peach",
+    title: "Środek, ostrość i powietrze",
+    subtitle: "Jak realizatorzy dźwięku mówią o częstotliwościach – i co oznaczają pasma w ćwiczeniach z produkcji",
+    tag: "Produkcja i miks",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Słuchanie częstotliwości</span>
+        <h2>Mapa od 20 Hz do 20 kHz</h2>
+        <p class="article-lead">
+          W studiu prawie nikt nie mówi: „Podbij proszę o 3 dB przy 2,5 kHz”. Mówi się raczej: „Gitarze brakuje ostrości”, „Miks jest zamulony” albo „Daj wokalowi trochę powietrza”. Za tymi obrazami kryją się dość dokładne zakresy częstotliwości. Gdy je znasz, od razu rozumiesz wskazówki dotyczące miksu – i szybciej przypisujesz pasma w ćwiczeniach z produkcji.
+        </p>
+
+        <p>
+          Nasze ucho słyszy mniej więcej od 20 Hz do 20 kHz, a górna granica z wiekiem się obniża. Ponieważ wysokość dźwięku postrzegamy w proporcjach, a nie liniowo, każde podwojenie częstotliwości to oktawa: 63 → 125 → 250 → 500 Hz to dla ucha równe kroki, choć liczby skaczą coraz dalej.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: raz przez całe pasmo</h4>
+          <p>Ton sinusoidalny wędruje oktawami od 63 Hz do 12 kHz. Do skrajnych basów i góry potrzebujesz dobrych słuchawek – głośniki telefonu ledwo je odtwarzają. Zacznij cicho!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Wędrówka sinusa 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Pasma i ich przydomki</h3>
+        <p>Każdy przycisk odtwarza szum różowy, najpierw neutralny, a potem z mocnym podbiciem w danym paśmie – dokładnie jak w ćwiczeniu z korekcji. Zwróć uwagę, co się zmienia, i znajdź na to własne słowo.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Niskie tony: fundament i uderzenie</h5>
+            <p>Tu mieszkają stopa, bas i dźwięki podstawowe niskich instrumentów. Subbas czujesz raczej ciałem, niż słyszysz. Za dużo: dudniąco. Za mało: cienko i bez mocy.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Niski środek: ciepło albo muł</h5>
+            <p>Prawie każdy instrument ma tu energię, więc ten zakres szybko się kumuluje. Trochę brzmi ciepło i pełnie, za dużo – mułowato albo „kartonowo”. Tu w miksie najczęściej się obcina.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Środek: ciało i rdzeń</h5>
+            <p>Centrum gitary, fortepianu i głosu. Za dużo brzmi nosowo, blaszanie albo jak telefon, za mało – pusto. Tu rozstrzyga się, czy instrument pozostaje rozpoznawalny.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Prezencja: ostrość i zrozumiałość</h5>
+            <p>Tu nasze ucho jest najbardziej czułe. Lekkie podbicie wysuwa głos i gitarę do przodu i wyostrza spółgłoski. Za dużo szybko staje się twarde, agresywne i męczące.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Wysokie tony: blask i powietrze</h5>
+            <p>W okolicach 6–8 kHz siedzą sybilanty i talerze (za dużo: ostro i sycząco), wyżej blask i „powietrze”, dzięki któremu miks brzmi otwarcie i szlachetnie.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Dlaczego słowa zamiast liczb?</h3>
+        <p>
+          Liczby są precyzyjne, słowa opisują to, co słyszysz. Poza tym każda wartość częstotliwości to w rzeczywistości obszar: szeroki korektor (jak na poziomie 1 ćwiczenia z korekcji) działa na prawie oktawę, chirurgiczny (poziom 3) tylko na wąski pasek. Słowo takie jak „ostrość” oznacza więc okolicę, a nie dokładny punkt.
+        </p>
+        <div class="k-song-ref">
+          <strong>Trik zawodowców „boost &amp; sweep”:</strong> Realizatorzy mocno podbijają wąskie pasmo i powoli przesuwają je przez spektrum, aż problem wyraźnie wybije się na wierzch. Dokładnie tam obcinają. Ćwiczenie z korekcji trenuje właśnie takie słuchanie.
+        </div>
+
+        <h3>Chroń swój słuch</h3>
+        <p>
+          Trening częstotliwości najlepiej wychodzi przy niskiej głośności. Przy dużej głośności basy i góra wydają się głośniejsze, niż są, a ucho szybko się męczy. Ustaw głośność tak, aby obok dało się jeszcze normalnie rozmawiać, i rób przerwę po 20–30 minutach.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Do przewodnika po produkcji →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-temperament",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8"/><path d="M12 14v7.5"/><path d="M9.5 21.5h5"/><path d="M18.5 5.5c1 1.2 1 3 0 4.2"/><path d="M20.8 3.8c2 2.2 2 5.4 0 7.6"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Dlaczego fortepian jest celowo rozstrojony?",
+    subtitle: "Strój naturalny i równomiernie temperowany, komat pitagorejski i co oznacza „Sweetened” w tunerze",
+    tag: "Strój i akustyka",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Strój i akustyka</span>
+        <h2>Kompromis, który słyszysz codziennie</h2>
+        <p class="article-lead">
+          Ściśle biorąc, świeżo nastrojony fortepian jest lekko rozstrojony w prawie wszystkich interwałach – i to w pełni celowo. Tylko tak można grać na tej samej klawiaturze we wszystkich 24 tonacjach durowych i molowych. Kryje się za tym problem rachunkowy, który zajmuje muzyków od ponad 2000 lat.
+        </p>
+
+        <h3>Czyste interwały: proste proporcje</h3>
+        <p>
+          Gdy dwa dźwięki brzmią razem szczególnie spokojnie, ich częstotliwości tworzą prostą proporcję: oktawa <strong>2 : 1</strong>, kwinta <strong>3 : 2</strong>, tercja wielka <strong>5 : 4</strong>. Ich alikwoty pokrywają się wtedy dokładnie i nic nie dudni.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Do artykułu „Konsonans i dysonans” →</button>
+        </div>
+
+        <h3>Problem: dwanaście kwint się nie domyka</h3>
+        <p>
+          Ułóż dwanaście czystych kwint jedna na drugiej (C – G – D – A – E – …), a znów dojdziesz do C, siedem oktaw wyżej. Teoretycznie. W rzeczywistości wieża kwint jest odrobinę za wysoka: (3/2)¹² daje około 129,75, a siedem oktaw to dokładnie 2⁷ = 128. Ta różnica około 23,5 centa – prawie ćwierć półtonu – nazywa się <strong>komatem pitagorejskim</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: komat</h4>
+          <p>Najpierw zwykłe C, potem oba naraz: C na końcu dwunastu czystych kwint (sprowadzone do wyjściowej oktawy) razem z oryginałem. To falowanie to różnica, która musi gdzieś zniknąć w systemie.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Oryginalne C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C z kwint + oryginalne C</button>
+          </div>
+        </div>
+
+        <h3>Rozwiązanie: wszystkie półtony równe</h3>
+        <p><strong>Strój równomiernie temperowany</strong> sprawiedliwie rozkłada komat na wszystkie dwanaście kwint. Każdy półton ma dokładnie tę samą wielkość (100 centów). Skutki:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kwinty:</strong> niespełna 2 centy za małe – praktycznie czyste. Słyszysz co najwyżej powolne dudnienie.</li>
+          <li><strong>Tercje wielkie:</strong> około 14 centów za duże. Przy uważnym słuchaniu zauważysz w brzmieniu szybkie drżenie.</li>
+          <li><strong>W zamian:</strong> każda tonacja brzmi równie dobrze, a modulacja i transpozycja są możliwe bez ograniczeń.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: czysto kontra równomiernie</h4>
+          <p>Zwróć uwagę na szybkie trzepotanie w tercji temperowanej – w czystej tercji brzmienie stoi w miejscu. Przy kwintach różnica jest znacznie mniejsza.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Czysta tercja wielka (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Temperowana tercja wielka</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Czysta kwinta (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Temperowana kwinta</button>
+          </div>
+        </div>
+
+        <h3>Rzut oka na historię</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pitagorejski (średniowiecze)</h5>
+            <p>Czyste kwinty, ale bardzo ostre tercje – pasujące do muzyki opartej głównie na kwintach i oktawach.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Średniotonowy (renesans i wczesny barok)</h5>
+            <p>Czyste tercje wielkie, ale bezużyteczna „wilcza kwinta”. Odległe tonacje brzmiały fałszywie i ich unikano.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dobrze temperowany i równomierny</h5>
+            <p><em>Das Wohltemperierte Klavier</em> Bacha (1722) pokazało, że można grać we wszystkich 24 tonacjach – jeszcze z lekkimi różnicami barwy. W pełni równomierny strój upowszechnił się w XIX wieku i jest dziś standardem.</p>
+          </div>
+        </div>
+
+        <h3>Co ma z tym wspólnego tuner</h3>
+        <ul class="article-steps-list">
+          <li><strong>Równomierny:</strong> ustawienie domyślne. Każda struna jest strojona na swoją wysokość w stroju równomiernie temperowanym.</li>
+          <li><strong>Sweetened (gitara, w „Intonacja”):</strong> Progi są rozmieszczone dla stroju równomiernego, ale przy dociskaniu naprężenie struny i nacisk palca lekko podwyższają wiele dźwięków. Strój Sweetened obniża więc większość strun o 0,5 do nieco ponad 2 centów, a struna H pozostaje odniesieniem. Akordy otwarte w pierwszej pozycji brzmią dzięki temu pełniej.</li>
+          <li><strong>Railsback (fortepian, w „Rozciągnięcie”):</strong> Struny fortepianu są sztywne, więc ich alikwoty leżą nieco za wysoko. Stroiciele rozciągają więc oktawy: bas niżej, górę wyżej – na krańcach nawet o 30 centów. Krzywa nosi nazwisko fizyka O. L. Railsbacka.</li>
+          <li><strong>Kamerton:</strong> 440 Hz dla dźwięku A to międzynarodowy standard. Wiele orkiestr stroi nieco wyżej, na 442 lub 443 Hz, zespoły barokowe często niżej, na 415 Hz. W tunerze ustawiasz wartość regulatorem A.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Otwórz tuner →</button>
+        </div>
+      </div>
+    `
   }
 ];
 

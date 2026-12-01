@@ -1690,6 +1690,337 @@ const KNOWLEDGE_ARTICLES_TR = [
         </div>
       </div>
     `
+  },
+  {
+    id: "art-review-mistakes",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5"/><path d="M20.5 3.5v5h-5"/><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3.5 15.5"/><path d="M3.5 20.5v-5h5"/><path d="M10 12.2l1.6 1.6 3-3.3"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Hatalarım neden geri geliyor?",
+    subtitle: "Lauscher karıştırdıklarını nasıl tekrar ettiriyor – ve aralıklı öğrenme neden bu kadar iyi işliyor",
+    tag: "Öğrenme ve yöntem",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Sistemli öğrenme</span>
+        <h2>Hataların, kişisel çalışma planındır</h2>
+        <p class="article-lead">
+          Belki fark etmişsindir: küçük altılıyı büyük altılıyla karıştırdın ve birkaç soru sonra aynı küçük altılı yeniden karşına çıkıyor. Bu tesadüf değil. Lauscher neleri karıştırdığını aklında tutar ve oturana kadar geri getirir – puan yok, sayaç yok, sessizce arka planda.
+        </p>
+
+        <h3>Arka planda neler oluyor</h3>
+        <ul class="article-steps-list">
+          <li><strong>Önce kısa bir mola:</strong> Karıştırılan öğe hiçbir zaman hemen geri gelmez, en erken 2–3 soru sonra gelir. Böylece son cevabı hatırlamakla yetinmez, onu gerçekten tanımak zorunda kalırsın.</li>
+          <li><strong>Sonra giderek artan aralıklarla:</strong> İlk doğru cevaptan sonra 5–8 soru, ardından 8–11 soru bekler. Her aralık biraz daha uzundur – bilgi tam da böyle uzun süreli belleğe geçer.</li>
+          <li><strong>Gerçekten oturana kadar:</strong> Bir öğe ancak ilk denemede 2 kez doğru bilindiğinde tamam sayılır. Birkaç kez karıştırdıysan 3 kez gerekir.</li>
+          <li><strong>Diğer taraf da:</strong> Yanlışlıkla seçtiğin cevap da bir kez gelir. Her karıştırmanın iki tarafı vardır – ikisini de çalışırsın.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Bir oturumda şöyle görünebilir:</strong></div>
+          <div>Soru 4: Küçük altılıyı büyük altılı sanıyorsun. ✗</div>
+          <div>Soru 7: Küçük altılı geri geliyor – bu kez doğru. ✓</div>
+          <div>Soru 8: Karşılaştırma için bir kez büyük altılı çalıyor.</div>
+          <div>Soru 14: Küçük altılı bir kez daha – yine doğru. ✓ Oturdu!</div>
+        </div>
+
+        <h3>Günler boyunca: zayıf nokta ağırlıkların</h3>
+        <p>
+          Oturum belleği yalnızca uygulama açıkken çalışır. Zor öğelerin yeniden başlatmadan sonra kaybolmaması için Lauscher ayrıca küçük <strong>zayıf nokta ağırlıkları</strong> tutar: her hata bir öğenin ağırlığını artırır, ilk denemedeki her doğru cevap azaltır. Normal rastgele seçimde zor öğeler böylece dört kata kadar daha sık çıkar.
+        </p>
+        <p>
+          İlerleme gerçek olduğu için ağırlıklar kendiliğinden zayıflar: dört gün sonra eski bir hata yalnızca yarı değerindedir. Bu arada öğrendiklerin kendiliğinden normal havuza döner.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Nerede etkili</h5>
+            <p>Sabit cevap seçenekli tüm alıştırmalarda: aralıklar, akorlar, kadans dereceleri, modlar, solfej, nota okuma, ölçüler ve frekans bantları.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Bilerek nerede değil</h5>
+            <p>Sınavlar adil biçimde rastgele kalır, Yalnızca dinle modu değerlendirilmez. Ağırlıklar yalnızca cihazında yerel olarak saklanır ve profil yedeğine dahil edilir.</p>
+          </div>
+        </div>
+
+        <h3>Neden bu kadar iyi işliyor</h3>
+        <ul class="article-steps-list">
+          <li><strong>Aralıklı tekrar:</strong> Hermann Ebbinghaus unutma eğrisini daha 19. yüzyılda tanımladı. Bellek araştırmaları o zamandan beri bunu defalarca doğruluyor: giderek artan aralıklarla tekrarlanan şey, tek seferde çalışılandan çok daha uzun süre akılda kalır.</li>
+          <li><strong>Yeniden dinlemek yerine hatırlamak:</strong> Her tekrar küçük bir sınavdır. Aktif olarak hatırlamak, bellekteki izi yalnızca yeniden dinlemekten daha çok güçlendirir.</li>
+          <li><strong>Karşıtlık kulağı keskinleştirir:</strong> Benzer sesleri yan yana duymak, kulağına tam da önemli olan farkı öğretir.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: klasik bir karıştırma</h4>
+          <p>Küçük ve büyük altılı arasında yalnızca yarım ses fark vardır. İkisini art arda dinle ve renge dikkat et: yumuşak ve özlemli mi – yoksa açık ve parlak mı?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Küçük altılı</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Büyük altılı</button>
+          </div>
+        </div>
+
+        <h3>En iyi nasıl yararlanırsın</h3>
+        <ul class="article-steps-list">
+          <li><strong>Hataları geçiştirme:</strong> Yanlış cevaptan sonra A/B karşılaştırma düğmelerini kullan ve iki sesi bilinçli olarak dinle.</li>
+          <li><strong>Kısa ve sık:</strong> Haftaya yayılmış birkaç kısa oturum, artan aralıklara mükemmel uyar.</li>
+          <li><strong>Tahmin etme, dinle:</strong> Dürüst bir hata, şanslı bir tahminden daha çok işe yarar – kulağının hâlâ nerede beslenmeye ihtiyacı olduğunu tam olarak gösterir.</li>
+        </ul>
+      </div>
+    `
+  },
+  {
+    id: "art-modes-colors",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h4v-3.5h4V13h4V9.5h4V6"/><circle cx="19" cy="4.5" r="1.6"/><path d="M3 20h18"/></svg>`,
+    badgeClass: "badge-lilac",
+    title: "Doryen mod neden Santana gibi tınlıyor?",
+    subtitle: "Tek bir nota farkı yaratır: modları karakteristik notalarından böyle tanırsın",
+    tag: "Modlar ve ses rengi",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Modları duymak</span>
+        <h2>Aynı yedi notadan yedi renk</h2>
+        <p class="article-lead">
+          Piyanoda yalnızca beyaz tuşları çal – bir kez Do'dan Do'ya, bir kez Re'den Re'ye. Bunlar tamamen aynı notalar, ama biri çocuk şarkısı gibi, diğeri Santana'nın <em>„Oye Como Va”</em>sı gibi tınlar. Nedeni: ana ses kayınca „ev” de kayar ve yarım sesler başka yerlere düşer. Her moda rengini veren tam olarak budur.
+        </p>
+
+        <h3>Hile: her zaman majör ya da minörle karşılaştır</h3>
+        <p>
+          Kimse yedi modu kulaktan ezberlemez. Eğitimli kulaklar kendilerine iki soru sorar: <strong>temel akor majör mü yoksa minör mü tınlıyor?</strong> Sonra: <strong>hangi tek nota normal majör ya da minörden farklı?</strong> Bu nota <strong>karakteristik notadır</strong> – modun tüm kişiliği.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lidyen = #4'lü majör</h5>
+            <p>Artık dörtlü majörü yerden kaldırır: süzülen, büyülenmiş, sinematik. John Williams'ın film müziklerinde, <em>Simpsonlar</em>'ın jeneriğinde ve Joe Satriani'de tipiktir.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Sarkaç I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Miksolidyen = b7'li majör</h5>
+            <p>Küçük yedili majörü topraksı, rahat ve rock'çı yapar – acele eden yeden ses olmadan. <em>„Sweet Home Alabama”</em>, <em>„Norwegian Wood”</em> ve sayısız rock ve folk riffinde duyarsın.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Sarkaç I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Doryen = ♮6'lı minör</h5>
+            <p>Büyük altılı minörü aydınlatır: rahat, groovy, biraz umutlu. <em>„Oye Como Va”</em>, Miles Davis'in <em>„So What”</em>ı ve <em>„Scarborough Fair”</em> onunla yaşar.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Sarkaç i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frigyen = b2'li minör</h5>
+            <p>Ana sesin hemen üstündeki küçük ikili karanlık, İspanyol ve tehditkâr tınlar – flamenko ve metal riffleri onu sever.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Sarkaç i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Tek nota farkla komşular</h3>
+        <p>En çok karıştırma, yalnızca bir notası farklı olan iki mod arasında olur. Çiftleri art arda dinle, hep Do'dan:</p>
+        <p><strong>İyonik ↔ Lidyen:</strong> yalnızca dörtlü (Fa ya da Fa diyez)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do İyonik</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Do Lidyen</button>
+        </div>
+        <p><strong>İyonik ↔ Miksolidyen:</strong> yalnızca yedili (Si ya da Si bemol)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do İyonik</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Do Miksolidyen</button>
+        </div>
+        <p><strong>Eolyen ↔ Doryen:</strong> yalnızca altılı (La bemol ya da La)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do Eolyen</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Do Doryen</button>
+        </div>
+        <p><strong>Eolyen ↔ Frigyen:</strong> yalnızca ikili (Re ya da Re bemol)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do Eolyen</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Do Frigyen</button>
+        </div>
+
+        <h3>Aydınlıktan karanlığa</h3>
+        <p>
+          Yedi modu Lidyen'e göre kaç notanın pesleştiğine göre sıralarsan, en aydınlıktan en karanlığa bir merdiven çıkar: <strong>Lidyen → İyonik → Miksolidyen → Doryen → Eolyen → Frigyen → Lokriyen</strong>. Her adım tam olarak bir notayı pesleştirir. Lokriyen en alttadır: eksik beşlisi yüzünden kararlı bir temel akoru yoktur ve neredeyse yalnızca metal ve cazda görülür.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Modlar rehberine →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Mod alıştırması için ipuçları</h4>
+          <ul class="article-steps-list">
+            <li><strong>Önce majör mü minör mü karar ver:</strong> Ana sesin üstündeki üçlü seçimi hemen ikiye böler.</li>
+            <li><strong>Ana ses bordonunu aç:</strong> Tutulan bir ana sesin üstünde karakteristik notanın her sürtünmesini çok daha net duyarsın.</li>
+            <li><strong>Ana sesi mırıldan:</strong> Hangi notanın „yabancı ama güzel” geldiğine dikkat et. Neredeyse her zaman karakteristik notadır.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-frequency-words",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21v-6"/><path d="M5 11V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M19 21v-4"/><path d="M19 13V3"/><path d="M2.5 15h5"/><path d="M9.5 8h5"/><path d="M16.5 17h5"/></svg>`,
+    badgeClass: "badge-peach",
+    title: "Gövde, keskinlik ve hava",
+    subtitle: "Ses mühendisleri frekanslar hakkında nasıl konuşur – ve prodüksiyon alıştırmalarındaki bantlar ne anlama gelir",
+    tag: "Prodüksiyon ve miks",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Frekansları duymak</span>
+        <h2>20 Hz'den 20 kHz'e bir harita</h2>
+        <p class="article-lead">
+          Stüdyoda neredeyse kimse „Lütfen 2,5 kHz'de 3 dB artır” demez. Daha çok „Gitarda keskinlik eksik”, „Miks bulanık” ya da „Vokale biraz hava ver” denir. Bu imgelerin arkasında oldukça belirli frekans aralıkları vardır. Onları bildiğinde miks ipuçlarını hemen anlarsın – ve prodüksiyon alıştırmalarında bantları daha hızlı eşleştirirsin.
+        </p>
+
+        <p>
+          Kulağımız aşağı yukarı 20 Hz ile 20 kHz arasını duyar, üst sınır yaşla birlikte düşer. Perdeyi doğrusal değil oranlarla algıladığımız için her frekans ikiye katlanışı bir oktavdır: 63 → 125 → 250 → 500 Hz kulağa eşit adımlar gibi gelir, sayılar giderek daha büyük atlasa da.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: tüm spektrum boyunca</h4>
+          <p>Bir sinüs sesi 63 Hz'den 12 kHz'e oktav oktav ilerler. En derin bas ve en tiz için iyi kulaklık gerekir – telefon hoparlörleri bunları zar zor verir. Kısık sesle başla!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinüs yolculuğu 63 Hz → 12 kHz</button>
+        </div>
+
+        <h3>Bantlar ve lakapları</h3>
+        <p>Her düğme pembe gürültü çalar, önce düz, sonra o bantta güçlü bir artışla – tıpkı EQ alıştırmasındaki gibi. Neyin değiştiğine dikkat et ve onun için kendi kelimeni bul.</p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Baslar: temel ve vuruş</h5>
+            <p>Bas davul, bas gitar ve pes çalgıların temel sesleri burada yaşar. Alt bası duymaktan çok bedeninle hissedersin. Fazlası: gümbürtülü. Azı: ince ve güçsüz.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("63")}${renderKnowledgeEqChip("125")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Alt orta: sıcaklık ya da bulanıklık</h5>
+            <p>Neredeyse her çalgının burada enerjisi vardır, bu yüzden bu bölge hızla birikir. Biraz sıcak ve dolgun, fazlası bulanık ya da „karton gibi” tınlar. Mikste en sık burada kesilir.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("250")}${renderKnowledgeEqChip("500")}</div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Orta: gövde ve çekirdek</h5>
+            <p>Gitarın, piyanonun ve sesin merkezi. Fazlası genizden, teneke gibi ya da telefon gibi, azı içi boş tınlar. Bir çalgının tanınır kalıp kalmayacağı burada belirlenir.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("800")}${renderKnowledgeEqChip("1000")}${renderKnowledgeEqChip("1600")}</div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Varlık: keskinlik ve anlaşılırlık</h5>
+            <p>Kulağımız en hassas burada. Hafif bir artış vokali ve gitarı öne çıkarır ve ünsüzleri netleştirir. Fazlası çabucak sert, saldırgan ve yorucu olur.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("2000")}${renderKnowledgeEqChip("2500")}${renderKnowledgeEqChip("4000")}</div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Tizler: parlaklık ve hava</h5>
+            <p>6–8 kHz civarında ıslıklı sesler ve ziller oturur (fazlası: keskin ve tıslayan), daha yukarıda ise miksi açık ve kaliteli gösteren parlaklık ve „hava”.</p>
+            <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
+          </div>
+        </div>
+
+        <h3>Neden sayı yerine kelime?</h3>
+        <p>
+          Sayılar kesindir, kelimeler ise duyduğunu anlatır. Üstelik her frekans değeri aslında bir bölgedir: geniş bir EQ (EQ alıştırmasının 1. seviyesindeki gibi) neredeyse bir oktavı etkiler, cerrahi bir EQ (3. seviye) yalnızca dar bir şeridi. „Keskinlik” gibi bir kelime bu yüzden tam bir noktayı değil, bir çevreyi anlatır.
+        </p>
+        <div class="k-song-ref">
+          <strong>Profesyonel hile „boost &amp; sweep”:</strong> Ses mühendisleri dar bir bandı güçlü biçimde artırır ve sorun açıkça öne çıkana kadar yavaşça spektrumda gezdirir. Tam orada keserler. EQ alıştırması tam olarak bu dinlemeyi çalıştırır.
+        </div>
+
+        <h3>Kulaklarını koru</h3>
+        <p>
+          Frekans çalışması en iyi düşük seste yapılır. Yüksek seste baslar ve tizler olduğundan daha gürültülü gelir ve kulak çabuk yorulur. Sesi yanında hâlâ normal konuşulabilecek şekilde ayarla ve 20–30 dakikada bir mola ver.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="production">Prodüksiyon rehberine →</button>
+        </div>
+      </div>
+    `
+  },
+  {
+    id: "art-temperament",
+    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8"/><path d="M12 14v7.5"/><path d="M9.5 21.5h5"/><path d="M18.5 5.5c1 1.2 1 3 0 4.2"/><path d="M20.8 3.8c2 2.2 2 5.4 0 7.6"/></svg>`,
+    badgeClass: "badge-sage",
+    title: "Piyano neden bilerek akortsuz?",
+    subtitle: "Saf ve eşit tamperaman, Pisagor koması ve akort cihazındaki „Sweetened”ın anlamı",
+    tag: "Akort ve akustik",
+    render: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Akort ve akustik</span>
+        <h2>Her gün duyduğun bir uzlaşma</h2>
+        <p class="article-lead">
+          Kesin konuşmak gerekirse, yeni akort edilmiş bir piyano neredeyse tüm aralıklarda hafifçe akortsuzdur – ve bu tamamen bilerek yapılır. Ancak böylece aynı klavyede 24 majör ve minör tonun hepsinde çalınabilir. Arkasında müzisyenleri 2000 yılı aşkın süredir uğraştıran bir hesap sorunu yatar.
+        </p>
+
+        <h3>Saf aralıklar: basit oranlar</h3>
+        <p>
+          İki ses birlikte özellikle sakin tınladığında frekansları basit bir oran oluşturur: oktav <strong>2 : 1</strong>, beşli <strong>3 : 2</strong>, büyük üçlü <strong>5 : 4</strong>. Armonikleri o zaman tam olarak çakışır ve hiçbir şey dalgalanmaz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">„Konsonans ve disonans” makalesine →</button>
+        </div>
+
+        <h3>Sorun: on iki beşli kapanmıyor</h3>
+        <p>
+          On iki saf beşliyi üst üste koy (Do – Sol – Re – La – Mi – …), yedi oktav yukarıda yeniden Do'ya varırsın. Teoride. Gerçekte beşliler kulesi biraz fazla yüksektir: (3/2)¹² yaklaşık 129,75 eder, yedi oktav ise tam olarak 2⁷ = 128'dir. Yaklaşık 23,5 sentlik bu fark – neredeyse çeyrek yarım ses – <strong>Pisagor koması</strong> olarak adlandırılır.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: koma</h4>
+          <p>Önce normal Do, sonra ikisi birlikte: on iki saf beşlinin sonundaki Do (başlangıç oktavına indirilmiş) asıl Do ile birlikte. Bu dalgalanma, sistemde bir yerde kaybolması gereken farktır.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Asıl Do</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Beşlilerden Do + asıl Do</button>
+          </div>
+        </div>
+
+        <h3>Çözüm: tüm yarım sesler eşit</h3>
+        <p><strong>Eşit tamperaman</strong> komayı on iki beşliye adilce dağıtır. Her yarım ses tam olarak aynı büyüklüktedir (100 sent). Sonuçları:</p>
+        <ul class="article-steps-list">
+          <li><strong>Beşliler:</strong> 2 sentten biraz az küçük – pratikte saf. En fazla yavaş bir dalgalanma duyarsın.</li>
+          <li><strong>Büyük üçlüler:</strong> yaklaşık 14 sent büyük. Dikkatle dinlersen tınıda hızlı bir titreşim fark edersin.</li>
+          <li><strong>Karşılığında:</strong> her ton eşit derecede iyi tınlar, modülasyon ve transpozisyon sınırsız mümkündür.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: saf ve eşit</h4>
+          <p>Tamperanlı üçlüdeki hızlı çırpıntıya dikkat et – saf üçlüde tını yerinde durur. Beşlilerde fark çok daha küçüktür.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Saf büyük üçlü (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Tamperanlı büyük üçlü</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Saf beşli (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Tamperanlı beşli</button>
+          </div>
+        </div>
+
+        <h3>Tarihe kısa bir bakış</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pisagor (Orta Çağ)</h5>
+            <p>Saf beşliler, ama çok sert üçlüler – çoğunlukla beşli ve oktavlara dayanan müziğe uygun.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Orta ton (Rönesans ve erken Barok)</h5>
+            <p>Saf büyük üçlüler, ama kullanılamaz bir „kurt beşlisi”. Uzak tonlar akortsuz tınlardı ve onlardan kaçınılırdı.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>İyi tamperanlı ve eşit</h5>
+            <p>Bach'ın <em>Das Wohltemperierte Klavier</em>'i (1722) 24 tonun hepsinde çalınabileceğini gösterdi – hâlâ hafif renk farklarıyla. Tamamen eşit akort 19. yüzyılda yaygınlaştı ve bugün standarttır.</p>
+          </div>
+        </div>
+
+        <h3>Akort cihazıyla ilgisi</h3>
+        <ul class="article-steps-list">
+          <li><strong>Eşit tampere:</strong> varsayılan ayar. Her tel eşit tamperamandaki perdesine akort edilir.</li>
+          <li><strong>Sweetened (gitar, „Entonasyon” altında):</strong> Perdeler eşit akorda göre yerleştirilmiştir, ama basarken tel gerginliği ve parmak baskısı birçok notayı hafifçe tizleştirir. Sweetened bu yüzden tellerin çoğunu 0,5 ile 2 senti biraz aşan bir miktar pes akort eder, Si teli referans kalır. Birinci pozisyondaki açık akorlar böylece daha dolgun tınlar.</li>
+          <li><strong>Railsback (piyano, „Genişletme” altında):</strong> Piyano telleri serttir, bu yüzden armonikleri biraz fazla tizdir. Akortçular bu yüzden oktavları genişletir: baslar daha pes, tizler daha tiz – uçlarda 30 sente kadar. Eğri, adını fizikçi O. L. Railsback'ten alır.</li>
+          <li><strong>Diyapazon:</strong> La için 440 Hz uluslararası standarttır. Birçok orkestra biraz daha yüksek, 442 ya da 443 Hz'e, Barok topluluklar çoğu zaman daha düşük, 415 Hz'e akort eder. Akort cihazında bunu La sürgüsüyle ayarlarsın.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Akort cihazını aç →</button>
+        </div>
+      </div>
+    `
   }
 ];
 
