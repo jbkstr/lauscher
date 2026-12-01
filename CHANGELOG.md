@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.21.4-beta (Build 21) – 2026-12-01
 
 **Added**
 - **New Chords knowledge module** (`Theory → Chords`) in all 10 languages, also linked directly from the Chords exercise category and help page:
