@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- The Metal theme mascot has 12 new poses (45 in total): leaning on an amp stack, sitting on a flight case, napping on a beanbag or a backstage couch, leaning on a crowd barrier, thinking through riffs at the amp and more, so idle, waiting, question, thinking and break moments show more variety.
+
 ## 0.21.1-beta (Build 18) – 2026-12-01
 
 **Improved**
