@@ -637,10 +637,95 @@ runTest("Nashville Number System: Stufenauflösung, Akkordtöne & deutsche Schre
 // =====================================================
 // 5. Lokale Meilensteine (Achievements)
 // =====================================================
-runTest("Meilensteine: Retroaktive Synchronisation auf Profilen", () => {
-  assert.equal(typeof sb.syncRetroactiveAchievements, "function");
-  sb.syncRetroactiveAchievements({ silent: true });
-  assert.ok(appState.profile && typeof appState.profile.achievements === "object");
+runTest("Meilensteine: Katalog, 10-Sprachen-Parität, Bonus-Themes & Titel", () => {
+  const catalog = getLex("ACHIEVEMENTS_CATALOG");
+  const groups = new Set(getLex("ACHIEVEMENT_GROUPS"));
+  const titles = getLex("ACHIEVEMENT_TITLES");
+  const bonusThemes = getLex("ACHIEVEMENT_BONUS_THEMES");
+  const validThemes = getLex("VALID_THEMES");
+  const achI18n = getLex("ACHIEVEMENTS_I18N");
+  const titleI18n = getLex("ACHIEVEMENT_TITLES_I18N");
+  const uiI18n = getLex("ACHIEVEMENTS_UI_I18N");
+  const langs = ["de", "en", "fr", "es", "it", "pl", "uk", "ur", "tr", "ar"];
+
+  assert.equal(catalog.length, 48, "Erwartet 48 Meilensteine im Katalog");
+  assert.equal(bonusThemes.length, 4, "Erwartet 4 Bonus-Themes");
+
+  const seenIds = new Set();
+  for (const item of catalog) {
+    assert.ok(!seenIds.has(item.id), `Doppelte Meilenstein-ID: ${item.id}`);
+    seenIds.add(item.id);
+    assert.ok(groups.has(item.group), `Unbekannte Gruppe ${item.group} bei ${item.id}`);
+    assert.ok(achI18n[item.id], `Fehlende i18n-Texte für ${item.id}`);
+    for (const lang of langs) {
+      assert.ok(achI18n[item.id].title?.[lang], `Fehlender Titel (${lang}) für ${item.id}`);
+      assert.ok(achI18n[item.id].desc?.[lang], `Fehlende Beschreibung (${lang}) für ${item.id}`);
+    }
+    if (item.titleRewardId) {
+      assert.ok(titles.some(t => t.id === item.titleRewardId && t.milestoneId === item.id), `Titel-Verknüpfung fehlt für ${item.id}`);
+    }
+  }
+
+  for (const t of titles) {
+    assert.ok(seenIds.has(t.milestoneId), `Titel ${t.id} verweist auf unbekannten Meilenstein ${t.milestoneId}`);
+    for (const lang of langs) {
+      assert.ok(titleI18n[t.id]?.[lang], `Fehlender Titel-Text (${lang}) für ${t.id}`);
+    }
+  }
+
+  for (const bt of bonusThemes) {
+    assert.ok(validThemes.includes(bt.id), `Bonus-Theme ${bt.id} fehlt in VALID_THEMES`);
+    for (const lang of langs) {
+      assert.ok(uiI18n[bt.nameKey]?.[lang], `Fehlender Theme-Name (${lang}) für ${bt.id}`);
+      assert.ok(uiI18n[bt.taglineKey]?.[lang], `Fehlende Theme-Tagline (${lang}) für ${bt.id}`);
+    }
+  }
+});
+
+runTest("Meilensteine: Events, Retroaktiv-Sync, Next-Up & Bonus-Theme-Schwellen", () => {
+  const prevAchievements = appState.profile.achievements;
+  const prevHistory = appState.profile.examHistory;
+  try {
+    appState.profile.achievements = sb.createDefaultAchievementsData();
+    appState.profile.examHistory = [
+      { id: "e1", categoryKey: "interval", levelId: "interval_l1", percent: 90, feedbackMode: "blind", maxReplays: 2, completedAt: Date.now() - 86400000 },
+      { id: "e2", categoryKey: "chords", levelId: "chords_l1", percent: 85, feedbackMode: "instant", maxReplays: 0, completedAt: Date.now() },
+      { id: "e3", categoryKey: "cadence", levelId: "cadence_l1", percent: 100, feedbackMode: "instant", maxReplays: 0, completedAt: Date.now() },
+      { id: "e4", categoryKey: "rhythm", levelId: "rhythm_l1", percent: 80, feedbackMode: "instant", maxReplays: 0, completedAt: Date.now() },
+      { id: "e5", categoryKey: "modes", levelId: "modes_l1", percent: 85, feedbackMode: "instant", maxReplays: 0, completedAt: Date.now() }
+    ];
+
+    sb.syncRetroactiveAchievements({ save: false });
+    const unlocked = appState.profile.achievements.unlocked;
+    assert.ok(unlocked["exam-first"], "exam-first rückwirkend");
+    assert.ok(unlocked["exam-allrounder"], "exam-allrounder rückwirkend");
+    assert.ok(unlocked["exam-perfect"], "exam-perfect rückwirkend");
+    assert.ok(unlocked["exam-five-total"], "exam-five-total rückwirkend");
+    assert.ok(unlocked["exam-strict-pass"], "exam-strict-pass rückwirkend");
+
+    // Neue Übungs-Events testen
+    sb.recordAchievementEvent({ type: "exercise-solved", mode: "cadence", isMinorCadence: true, isMaxLevel: true, streak: 1 });
+    assert.ok(appState.profile.achievements.unlocked["peak-challenge"], "peak-challenge bei höchster Stufe");
+    for (let i = 0; i < 5; i++) {
+      sb.recordAchievementEvent({ type: "exercise-solved", mode: "rhythm-meter", isOddMeter: true, streak: i + 1 });
+      sb.recordAchievementEvent({ type: "review-comeback" });
+    }
+    assert.ok(appState.profile.achievements.unlocked["odd-meter-master"], "odd-meter-master nach 5 ungeraden Takten");
+    assert.ok(appState.profile.achievements.unlocked["comeback-ear"], "comeback-ear nach 5 Comebacks");
+
+    // Next-Up liefert begonnene offene Ziele
+    const nextUp = sb.getNextUpAchievements(appState.profile.achievements, 2);
+    assert.ok(Array.isArray(nextUp) && nextUp.length > 0, "Next-Up-Liste befüllt");
+
+    // Bonus-Theme-Schwellen (5, 10, 20, 32)
+    assert.equal(sb.getBonusThemeLockInfo("konzertsaal").requiredCount, 5);
+    assert.equal(sb.getBonusThemeLockInfo("mitternacht").requiredCount, 10);
+    assert.equal(sb.getBonusThemeLockInfo("analogstudio").requiredCount, 20);
+    assert.equal(sb.getBonusThemeLockInfo("klangkosmos").requiredCount, 32);
+  } finally {
+    appState.profile.achievements = prevAchievements;
+    appState.profile.examHistory = prevHistory;
+  }
 });
 
 // =====================================================

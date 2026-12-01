@@ -8,7 +8,7 @@
 // (nochmal 7× setzt sie zum Testen wieder zurück). Vor Release auf false setzen oder entfernen.
 const DEV_ACHIEVEMENTS_TAP_UNLOCK_ENABLED = false;
 
-const ACHIEVEMENT_GROUPS = ["explore", "music", "exams", "habit"];
+const ACHIEVEMENT_GROUPS = ["explore", "music", "craft", "exams", "habit"];
 
 const ACHIEVEMENT_DEFAULT_MIX_IDS = new Set(["mix_warmup", "mix_intervals", "mix_groove"]);
 
@@ -20,6 +20,26 @@ const ACHIEVEMENT_TOOL_VIEWS = new Set([
   "circle",
   "capo",
   "nashville"
+]);
+
+const ACHIEVEMENT_INTERVAL_MODES = new Set([
+  "interval-melodic",
+  "interval-melodic-down",
+  "interval-harmonic",
+  "interval-drone"
+]);
+
+const ACHIEVEMENT_MODE_TYPES = new Set([
+  "modes-scale",
+  "modes-char",
+  "modes-cadence"
+]);
+
+const ACHIEVEMENT_RHYTHM_MODES = new Set([
+  "rhythm-meter",
+  "rhythm-dictation",
+  "rhythm-tap",
+  "rhythm-groove"
 ]);
 
 // Jedes Bonus-Theme hat ein eigenes Bühnenbild (styles.css), eine Kurzbeschreibung und
@@ -45,22 +65,55 @@ const ACHIEVEMENT_BONUS_THEMES = [
       [0.5, ["G2", "F4", "B4", "E5"], 0.6],
       [1.0, ["C3", "E4", "G4", "B4", "D5"], 2.0]
     ]
+  },
+  {
+    id: "analogstudio",
+    requiredCount: 20,
+    nameKey: "themeStudio",
+    taglineKey: "taglineStudio",
+    jingle: [
+      [0, ["F3", "A3", "C4", "E4", "G4"], 0.55],
+      [0.44, ["G3", "B3", "E4", "F4", "A4"], 0.55],
+      [0.88, ["C3", "G3", "D4", "E4", "B4"], 2.0]
+    ]
+  },
+  {
+    id: "klangkosmos",
+    requiredCount: 32,
+    nameKey: "themeCosmos",
+    taglineKey: "taglineCosmos",
+    jingle: [
+      [0, ["C4"], 0.5], [0.16, ["G4"], 0.5], [0.32, ["D5"], 0.5],
+      [0.48, ["F#5"], 0.55], [0.64, ["B5"], 0.7],
+      [0.98, ["C3", "G3", "D4", "E4", "F#4", "B4"], 2.2]
+    ]
   }
 ];
 
 const ACHIEVEMENT_TITLES = [
-  { id: "title-explorer", milestoneId: "category-explorer" },
-  { id: "title-ear",      milestoneId: "streak-10" },
-  { id: "title-reader",   milestoneId: "three-clefs" },
-  { id: "title-groove",   milestoneId: "blind-groove" },
-  { id: "title-voice",    milestoneId: "sing-session" },
-  { id: "title-gold",     milestoneId: "exam-perfect" },
-  { id: "title-allrounder", milestoneId: "exam-allrounder" },
-  { id: "title-steady",   milestoneId: "days-7" }
+  { id: "title-explorer",      milestoneId: "category-explorer" },
+  { id: "title-allworlds",     milestoneId: "all-categories" },
+  { id: "title-scholar",       milestoneId: "knowledge-scholar" },
+  { id: "title-ear",           milestoneId: "streak-10" },
+  { id: "title-virtuoso",      milestoneId: "streak-20" },
+  { id: "title-harmony",       milestoneId: "cadence-architect" },
+  { id: "title-modes",         milestoneId: "modes-traveler" },
+  { id: "title-studio",        milestoneId: "prod-studio-ear" },
+  { id: "title-reader",        milestoneId: "three-clefs" },
+  { id: "title-groove",        milestoneId: "blind-groove" },
+  { id: "title-meter",         milestoneId: "odd-meter-master" },
+  { id: "title-voice",         milestoneId: "sing-session" },
+  { id: "title-player",        milestoneId: "active-player" },
+  { id: "title-allrounder",    milestoneId: "exam-allrounder" },
+  { id: "title-gold",          milestoneId: "exam-perfect" },
+  { id: "title-master",        milestoneId: "exam-six-categories" },
+  { id: "title-kapellmeister", milestoneId: "exam-complete-all" },
+  { id: "title-steady",        milestoneId: "days-7" },
+  { id: "title-grandmaster",   milestoneId: "solved-1000" }
 ];
 
 const ACHIEVEMENTS_CATALOG = [
-  // ===== 1. ENTDECKER =====
+  // ===== 1. ENTDECKER (8) =====
   {
     id: "first-sound",
     group: "explore",
@@ -77,11 +130,27 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => Math.min(5, (stats.categoriesTried || []).length)
   },
   {
+    id: "all-categories",
+    group: "explore",
+    icon: "globe",
+    titleRewardId: "title-allworlds",
+    target: 9,
+    getValue: (stats) => Math.min(9, (stats.categoriesTried || []).length)
+  },
+  {
     id: "knowledge-reader",
     group: "explore",
     icon: "book",
     target: 4,
     getValue: (stats) => Math.min(4, (stats.knowledgeSeen || []).length)
+  },
+  {
+    id: "knowledge-scholar",
+    group: "explore",
+    icon: "library",
+    titleRewardId: "title-scholar",
+    target: 12,
+    getValue: (stats) => Math.min(12, (stats.knowledgeSeen || []).length)
   },
   {
     id: "tool-explorer",
@@ -91,6 +160,13 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => Math.min(3, (stats.toolsUsed || []).length)
   },
   {
+    id: "all-tools",
+    group: "explore",
+    icon: "wrench",
+    target: 7,
+    getValue: (stats) => Math.min(7, (stats.toolsUsed || []).length)
+  },
+  {
     id: "listen-only",
     group: "explore",
     icon: "ear",
@@ -98,7 +174,7 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => stats.usedListenOnly ? 1 : 0
   },
 
-  // ===== 2. HÖR- & SPIELPRAXIS =====
+  // ===== 2. GEHÖR & HARMONIE (14) =====
   {
     id: "streak-5",
     group: "music",
@@ -115,35 +191,12 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => Math.min(10, Number(stats.maxSessionStreak) || 0)
   },
   {
-    id: "three-clefs",
+    id: "streak-20",
     group: "music",
-    icon: "clef",
-    titleRewardId: "title-reader",
-    target: 3,
-    getValue: (stats) => Math.min(3, (stats.clefsRead || []).length)
-  },
-  {
-    id: "score-pilot",
-    group: "music",
-    icon: "coda",
-    target: 1,
-    getValue: (stats) => Math.min(1, Number(stats.flowPuzzlesSolved) || 0)
-  },
-  {
-    id: "sing-session",
-    group: "music",
-    icon: "voice",
-    titleRewardId: "title-voice",
-    target: 1,
-    getValue: (stats) => Math.min(1, Number(stats.singSessionsCompleted) || 0)
-  },
-  {
-    id: "blind-groove",
-    group: "music",
-    icon: "pulse",
-    titleRewardId: "title-groove",
-    target: 1,
-    getValue: (stats) => Math.min(1, Number(stats.blindGroovesPassed) || 0)
+    icon: "crown",
+    titleRewardId: "title-virtuoso",
+    target: 20,
+    getValue: (stats) => Math.min(20, Number(stats.maxSessionStreak) || 0)
   },
   {
     id: "tritone-tamer",
@@ -152,8 +205,158 @@ const ACHIEVEMENTS_CATALOG = [
     target: 5,
     getValue: (stats) => Math.min(5, Number(stats.tritoneSolved) || 0)
   },
+  {
+    id: "interval-all-directions",
+    group: "music",
+    icon: "arrows",
+    target: 4,
+    getValue: (stats) => Math.min(4, (stats.intervalModesSolved || []).length)
+  },
+  {
+    id: "chord-inversions-pro",
+    group: "music",
+    icon: "layers",
+    target: 10,
+    getValue: (stats) => Math.min(10, Number(stats.chordInversionsSolved) || 0)
+  },
+  {
+    id: "cadence-minor-ear",
+    group: "music",
+    icon: "moon",
+    target: 10,
+    getValue: (stats) => Math.min(10, Number(stats.minorCadencesSolved) || 0)
+  },
+  {
+    id: "cadence-architect",
+    group: "music",
+    icon: "cadence",
+    titleRewardId: "title-harmony",
+    target: 25,
+    getValue: (stats) => Math.min(25, Number(stats.cadencesSolved) || 0)
+  },
+  {
+    id: "modes-traveler",
+    group: "music",
+    icon: "prism",
+    titleRewardId: "title-modes",
+    target: 3,
+    getValue: (stats) => Math.min(3, (stats.modeTypesSolved || []).length)
+  },
+  {
+    id: "melody-catcher",
+    group: "music",
+    icon: "melody",
+    target: 10,
+    getValue: (stats) => Math.min(10, Number(stats.melodiesSolved) || 0)
+  },
+  {
+    id: "solfege-deep",
+    group: "music",
+    icon: "stairs",
+    target: 25,
+    getValue: (stats) => Math.min(25, Number(stats.solfegeSolved) || 0)
+  },
+  {
+    id: "prod-studio-ear",
+    group: "music",
+    icon: "sliders",
+    titleRewardId: "title-studio",
+    target: 10,
+    getValue: (stats) => Math.min(10, Number(stats.productionSolved) || 0)
+  },
+  {
+    id: "peak-challenge",
+    group: "music",
+    icon: "mountain",
+    target: 1,
+    getValue: (stats) => Math.min(1, Number(stats.maxLevelSolvedCount) || 0)
+  },
+  {
+    id: "comeback-ear",
+    group: "music",
+    icon: "refresh",
+    target: 5,
+    getValue: (stats) => Math.min(5, Number(stats.reviewComebacksSolved) || 0)
+  },
 
-  // ===== 3. PRÜFUNGEN =====
+  // ===== 3. NOTATION, RHYTHMUS & AKTIV (10) =====
+  {
+    id: "three-clefs",
+    group: "craft",
+    icon: "clef",
+    titleRewardId: "title-reader",
+    target: 3,
+    getValue: (stats) => Math.min(3, (stats.clefsRead || []).length)
+  },
+  {
+    id: "score-pilot",
+    group: "craft",
+    icon: "coda",
+    target: 1,
+    getValue: (stats) => Math.min(1, Number(stats.flowPuzzlesSolved) || 0)
+  },
+  {
+    id: "grand-staff-reader",
+    group: "craft",
+    icon: "grandstaff",
+    target: 10,
+    getValue: (stats) => Math.min(10, Number(stats.grandStaffSolved) || 0)
+  },
+  {
+    id: "chord-sight-reader",
+    group: "craft",
+    icon: "chordstaff",
+    target: 10,
+    getValue: (stats) => Math.min(10, Number(stats.notationChordsSolved) || 0)
+  },
+  {
+    id: "odd-meter-master",
+    group: "craft",
+    icon: "metronome",
+    titleRewardId: "title-meter",
+    target: 5,
+    getValue: (stats) => Math.min(5, Number(stats.oddMetersSolved) || 0)
+  },
+  {
+    id: "rhythm-allrounder",
+    group: "craft",
+    icon: "drum",
+    target: 4,
+    getValue: (stats) => Math.min(4, (stats.rhythmModesSolved || []).length)
+  },
+  {
+    id: "blind-groove",
+    group: "craft",
+    icon: "pulse",
+    titleRewardId: "title-groove",
+    target: 1,
+    getValue: (stats) => Math.min(1, Number(stats.blindGroovesPassed) || 0)
+  },
+  {
+    id: "sing-session",
+    group: "craft",
+    icon: "voice",
+    titleRewardId: "title-voice",
+    target: 1,
+    getValue: (stats) => Math.min(1, Number(stats.singSessionsCompleted) || 0)
+  },
+  {
+    id: "pitch-singer",
+    group: "craft",
+    icon: "target",
+    target: 10,
+    getValue: (stats) => Math.min(10, Number(stats.singMatchSolved) || 0)
+  },
+  {
+    id: "active-player",
+    group: "craft",
+    icon: "piano",
+    titleRewardId: "title-player",
+    target: 10,
+    getValue: (stats) => Math.min(10, Number(stats.midiPlaySolved) || 0)
+  },
+
+  // ===== 4. PRÜFUNGEN (8) =====
   {
     id: "exam-first",
     group: "exams",
@@ -184,8 +387,38 @@ const ACHIEVEMENTS_CATALOG = [
     target: 1,
     getValue: (stats) => stats.notationSymbolsExamPassed ? 1 : 0
   },
+  {
+    id: "exam-five-total",
+    group: "exams",
+    icon: "ribbon",
+    target: 5,
+    getValue: (stats) => Math.min(5, Number(stats.examsPassedTotal) || 0)
+  },
+  {
+    id: "exam-strict-pass",
+    group: "exams",
+    icon: "shield",
+    target: 1,
+    getValue: (stats) => stats.strictExamPassed ? 1 : 0
+  },
+  {
+    id: "exam-six-categories",
+    group: "exams",
+    icon: "trophy",
+    titleRewardId: "title-master",
+    target: 6,
+    getValue: (stats) => Math.min(6, (stats.examCategoriesPassed || []).length)
+  },
+  {
+    id: "exam-complete-all",
+    group: "exams",
+    icon: "baton",
+    titleRewardId: "title-kapellmeister",
+    target: 9,
+    getValue: (stats) => Math.min(9, (stats.examCategoriesPassed || []).length)
+  },
 
-  // ===== 4. GEWOHNHEIT & STIL =====
+  // ===== 5. GEWOHNHEIT & STIL (8) =====
   {
     id: "days-3",
     group: "habit",
@@ -209,6 +442,35 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => Math.min(21, (stats.practiceDays || []).length)
   },
   {
+    id: "days-50",
+    group: "habit",
+    icon: "constellation",
+    target: 50,
+    getValue: (stats) => Math.min(50, (stats.practiceDays || []).length)
+  },
+  {
+    id: "solved-50",
+    group: "habit",
+    icon: "flame",
+    target: 50,
+    getValue: (stats) => Math.min(50, Number(stats.solvedCount) || 0)
+  },
+  {
+    id: "solved-250",
+    group: "habit",
+    icon: "gem",
+    target: 250,
+    getValue: (stats) => Math.min(250, Number(stats.solvedCount) || 0)
+  },
+  {
+    id: "solved-1000",
+    group: "habit",
+    icon: "infinity",
+    titleRewardId: "title-grandmaster",
+    target: 1000,
+    getValue: (stats) => Math.min(1000, Number(stats.solvedCount) || 0)
+  },
+  {
     id: "personal-style",
     group: "habit",
     icon: "palette",
@@ -220,6 +482,7 @@ const ACHIEVEMENTS_CATALOG = [
 const ACHIEVEMENT_VALID_IDS = new Set(ACHIEVEMENTS_CATALOG.map(a => a.id));
 const ACHIEVEMENT_VALID_TITLE_IDS = new Set(ACHIEVEMENT_TITLES.map(t => t.id));
 let _achievementsActiveFilter = "all";
+let _achievementsActiveStatus = "all";
 
 function getAchievementLanguageCode() {
   if (typeof getAppLanguage === "function") return getAppLanguage();
@@ -302,7 +565,26 @@ function createDefaultAchievementsData() {
       perfectExamDone: false,
       notationSymbolsExamPassed: false,
       practiceDays: [],
-      personalStyleCreated: false
+      personalStyleCreated: false,
+      // Erweiterte Musik-, Aktiv- & Prüfungs-Statistiken
+      intervalModesSolved: [],
+      chordInversionsSolved: 0,
+      minorCadencesSolved: 0,
+      cadencesSolved: 0,
+      modeTypesSolved: [],
+      melodiesSolved: 0,
+      solfegeSolved: 0,
+      productionSolved: 0,
+      maxLevelSolvedCount: 0,
+      reviewComebacksSolved: 0,
+      grandStaffSolved: 0,
+      notationChordsSolved: 0,
+      oddMetersSolved: 0,
+      rhythmModesSolved: [],
+      singMatchSolved: 0,
+      midiPlaySolved: 0,
+      examsPassedTotal: 0,
+      strictExamPassed: false
     }
   };
 }
@@ -347,7 +629,25 @@ function sanitizeAchievementsData(raw) {
       perfectExamDone: Boolean(s.perfectExamDone),
       notationSymbolsExamPassed: Boolean(s.notationSymbolsExamPassed),
       practiceDays: sanitizeUniqueStringList(s.practiceDays, 400, v => /^\d{4}-\d{2}-\d{2}$/.test(v)),
-      personalStyleCreated: Boolean(s.personalStyleCreated)
+      personalStyleCreated: Boolean(s.personalStyleCreated),
+      intervalModesSolved: sanitizeUniqueStringList(s.intervalModesSolved, 8, v => ACHIEVEMENT_INTERVAL_MODES.has(v)),
+      chordInversionsSolved: clampInt(s.chordInversionsSolved, 100000),
+      minorCadencesSolved: clampInt(s.minorCadencesSolved, 100000),
+      cadencesSolved: clampInt(s.cadencesSolved, 100000),
+      modeTypesSolved: sanitizeUniqueStringList(s.modeTypesSolved, 8, v => ACHIEVEMENT_MODE_TYPES.has(v)),
+      melodiesSolved: clampInt(s.melodiesSolved, 100000),
+      solfegeSolved: clampInt(s.solfegeSolved, 100000),
+      productionSolved: clampInt(s.productionSolved, 100000),
+      maxLevelSolvedCount: clampInt(s.maxLevelSolvedCount, 100000),
+      reviewComebacksSolved: clampInt(s.reviewComebacksSolved, 100000),
+      grandStaffSolved: clampInt(s.grandStaffSolved, 100000),
+      notationChordsSolved: clampInt(s.notationChordsSolved, 100000),
+      oddMetersSolved: clampInt(s.oddMetersSolved, 100000),
+      rhythmModesSolved: sanitizeUniqueStringList(s.rhythmModesSolved, 8, v => ACHIEVEMENT_RHYTHM_MODES.has(v)),
+      singMatchSolved: clampInt(s.singMatchSolved, 100000),
+      midiPlaySolved: clampInt(s.midiPlaySolved, 100000),
+      examsPassedTotal: clampInt(s.examsPassedTotal, 10000),
+      strictExamPassed: Boolean(s.strictExamPassed)
     }
   };
 }
@@ -504,6 +804,11 @@ function addPracticeDay(stats, ts = Date.now()) {
   return addUniqueStatItem(stats.practiceDays, key, 400);
 }
 
+function isStrictExamConfig(feedbackMode, maxReplays) {
+  const replays = Number(maxReplays);
+  return feedbackMode === "blind" && Number.isFinite(replays) && replays > 0 && replays <= 2;
+}
+
 function syncRetroactiveAchievements(options = {}) {
   if (!state?.profile) return [];
   const data = ensureProfileAchievements();
@@ -512,13 +817,21 @@ function syncRetroactiveAchievements(options = {}) {
 
   // 1. Prüfungsverlauf rückwirkend anrechnen
   const history = Array.isArray(state.profile.examHistory) ? state.profile.examHistory : [];
+  let passedInHistory = 0;
   for (const entry of history) {
     if (!entry || typeof entry !== "object") continue;
     if (entry.completedAt && addPracticeDay(stats, entry.completedAt)) dirty = true;
     const pct = Number(entry.percent) || 0;
-    if (pct >= 80 && entry.categoryKey) {
-      if (addUniqueStatItem(stats.examCategoriesPassed, String(entry.categoryKey), 24)) dirty = true;
-      if (addUniqueStatItem(stats.categoriesTried, String(entry.categoryKey), 24)) dirty = true;
+    if (pct >= 80) {
+      passedInHistory += 1;
+      if (entry.categoryKey) {
+        if (addUniqueStatItem(stats.examCategoriesPassed, String(entry.categoryKey), 24)) dirty = true;
+        if (addUniqueStatItem(stats.categoriesTried, String(entry.categoryKey), 24)) dirty = true;
+      }
+      if (isStrictExamConfig(entry.feedbackMode, entry.maxReplays) && !stats.strictExamPassed) {
+        stats.strictExamPassed = true;
+        dirty = true;
+      }
     }
     if (pct >= 100 && !stats.perfectExamDone) {
       stats.perfectExamDone = true;
@@ -532,6 +845,11 @@ function syncRetroactiveAchievements(options = {}) {
       stats.solvedCount = Math.max(stats.solvedCount, Number(entry.correctCount) || 0);
       dirty = true;
     }
+  }
+
+  if (passedInHistory > (Number(stats.examsPassedTotal) || 0)) {
+    stats.examsPassedTotal = Math.min(10000, passedInHistory);
+    dirty = true;
   }
 
   // 2. Eigene Farbthemes oder selbst angelegte Übe-Mixe rückwirkend anrechnen
@@ -596,6 +914,59 @@ function recordAchievementEvent(event) {
         stats.tritoneSolved = Math.min(10000, (Number(stats.tritoneSolved) || 0) + 1);
         dirty = true;
       }
+
+      // Erweiterte Fach- und Aktiv-Meilensteine
+      if (ACHIEVEMENT_INTERVAL_MODES.has(mode)) {
+        if (addUniqueStatItem(stats.intervalModesSolved, mode, 8)) dirty = true;
+      }
+      if (mode === "chord-inversions") {
+        stats.chordInversionsSolved = Math.min(100000, (Number(stats.chordInversionsSolved) || 0) + 1);
+      }
+      if (mode === "cadence" || mode === "cadence-minor") {
+        stats.cadencesSolved = Math.min(100000, (Number(stats.cadencesSolved) || 0) + 1);
+        if (event.isMinorCadence || mode === "cadence-minor") {
+          stats.minorCadencesSolved = Math.min(100000, (Number(stats.minorCadencesSolved) || 0) + 1);
+        }
+      }
+      if (ACHIEVEMENT_MODE_TYPES.has(mode)) {
+        if (addUniqueStatItem(stats.modeTypesSolved, mode, 8)) dirty = true;
+      }
+      if (mode === "melody") {
+        stats.melodiesSolved = Math.min(100000, (Number(stats.melodiesSolved) || 0) + 1);
+      }
+      if (mode === "solfege") {
+        stats.solfegeSolved = Math.min(100000, (Number(stats.solfegeSolved) || 0) + 1);
+      }
+      if (mode === "prod-tone" || mode === "prod-eq-noise") {
+        stats.productionSolved = Math.min(100000, (Number(stats.productionSolved) || 0) + 1);
+      }
+      if (event.isMaxLevel) {
+        stats.maxLevelSolvedCount = Math.min(100000, (Number(stats.maxLevelSolvedCount) || 0) + 1);
+      }
+      if (mode === "notation-grand") {
+        stats.grandStaffSolved = Math.min(100000, (Number(stats.grandStaffSolved) || 0) + 1);
+      }
+      if (mode === "notation-chords") {
+        stats.notationChordsSolved = Math.min(100000, (Number(stats.notationChordsSolved) || 0) + 1);
+      }
+      if (event.isOddMeter) {
+        stats.oddMetersSolved = Math.min(100000, (Number(stats.oddMetersSolved) || 0) + 1);
+      }
+      if (ACHIEVEMENT_RHYTHM_MODES.has(mode)) {
+        if (addUniqueStatItem(stats.rhythmModesSolved, mode, 8)) dirty = true;
+      }
+      if (mode === "sing-interval" || mode === "sing-degree") {
+        stats.singMatchSolved = Math.min(100000, (Number(stats.singMatchSolved) || 0) + 1);
+      }
+      if (mode === "midi-interval" || mode === "midi-chord" || mode === "midi-scale") {
+        stats.midiPlaySolved = Math.min(100000, (Number(stats.midiPlaySolved) || 0) + 1);
+      }
+      break;
+    }
+
+    case "review-comeback": {
+      stats.reviewComebacksSolved = Math.min(100000, (Number(stats.reviewComebacksSolved) || 0) + 1);
+      dirty = true;
       break;
     }
 
@@ -605,8 +976,16 @@ function recordAchievementEvent(event) {
       if (event.categoryKey && addUniqueStatItem(stats.categoriesTried, String(event.categoryKey), 24)) {
         dirty = true;
       }
-      if (pct >= 80 && event.categoryKey) {
-        if (addUniqueStatItem(stats.examCategoriesPassed, String(event.categoryKey), 24)) dirty = true;
+      if (pct >= 80) {
+        stats.examsPassedTotal = Math.min(10000, (Number(stats.examsPassedTotal) || 0) + 1);
+        dirty = true;
+        if (event.categoryKey && addUniqueStatItem(stats.examCategoriesPassed, String(event.categoryKey), 24)) {
+          dirty = true;
+        }
+        if (isStrictExamConfig(event.feedbackMode, event.maxReplays) && !stats.strictExamPassed) {
+          stats.strictExamPassed = true;
+          dirty = true;
+        }
       }
       if (pct >= 100 && !stats.perfectExamDone) {
         stats.perfectExamDone = true;
@@ -686,7 +1065,10 @@ function recordAchievementEvent(event) {
       } else {
         const primary = newlyUnlocked[newlyUnlocked.length - 1];
         const copy = getLocalizedAchievementCopy(primary.id);
-        showAppToast(`${formatAchievementUI("toastPrefix")} ${copy.title}`, "success", 3600);
+        const extra = newlyUnlocked.length > 1
+          ? ` ${formatAchievementUI("toastMore", { n: newlyUnlocked.length - 1 })}`
+          : "";
+        showAppToast(`${formatAchievementUI("toastPrefix")} ${copy.title}${extra}`, "success", 3800);
       }
     }
 
@@ -705,22 +1087,50 @@ function buildAchievementIconSVG(iconKey) {
   const icons = {
     note: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="9.2" cy="17.8" rx="3.8" ry="2.6" transform="rotate(-20 9.2 17.8)" fill="currentColor"/><path d="M12.6 17V5.2l6.2-1.4v4.2l-6.2 1.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     compass: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="2"/><polygon points="15.4,8.6 13.3,13.3 8.6,15.4 10.7,10.7" fill="currentColor"/></svg>`,
+    globe: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.4" stroke="currentColor" stroke-width="1.9"/><ellipse cx="12" cy="12" rx="4" ry="8.4" stroke="currentColor" stroke-width="1.7"/><line x1="3.8" y1="12" x2="20.2" y2="12" stroke="currentColor" stroke-width="1.7"/></svg>`,
     book: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 6.2A2.5 2.5 0 0 1 7 4.2h4.2v14.8H7a2.5 2.5 0 0 0-2.5 2V6.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M19.5 6.2A2.5 2.5 0 0 0 17 4.2h-4.2v14.8H17a2.5 2.5 0 0 1 2.5 2V6.2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    library: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4.2" y="5" width="4" height="14" rx="1" stroke="currentColor" stroke-width="1.9"/><rect x="10" y="4" width="4" height="15" rx="1" stroke="currentColor" stroke-width="1.9"/><path d="M16 6.2l3.6-1 1.6 12.8-3.6 1L16 6.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`,
     tuning: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8.5 4.2v6.6a3.5 3.5 0 0 0 7 0V4.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><line x1="12" y1="14.3" x2="12" y2="20.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="12" cy="20.2" r="1.4" fill="currentColor"/></svg>`,
+    wrench: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14.7 6.3a4.3 4.3 0 0 0-5.4 5.4l-4.5 4.5a1.6 1.6 0 1 0 2.3 2.3l4.5-4.5a4.3 4.3 0 0 0 5.4-5.4l-2.4 2.4-2.3-2.3 2.4-2.4Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
     ear: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 10.5a4.8 4.8 0 0 1 9.6 0c0 3.2-2.4 4.2-3.2 6-.5 1.1-1.3 2.3-2.9 2.3a2.4 2.4 0 0 1-2.4-2.3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10.4 10.6a2 2 0 0 1 3.9.4c0 1.4-1.2 2-1.8 2.9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
     wave: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 13c2-4.8 4-4.8 6 0s4 4.8 6 0 3.5-4.4 5 0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
     spark: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.5l2.1 5.9 5.9 2.1-5.9 2.1-2.1 5.9-2.1-5.9-5.9-2.1 5.9-2.1L12 3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+    crown: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 17.5L5.8 7.5l4.4 4L12 6l1.8 5.5 4.4-4 1.8 10H4Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+    arrows: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 17L19 7M14 7h5v5M5 7l14 10M14 17h5v-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    layers: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12,4 20,8.5 12,13 4,8.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M4 12.6L12 17l8-4.4M4 16.4L12 20.5l8-4.1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    moon: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18.8 14.5A7.2 7.2 0 0 1 9.5 5.2a7.5 7.5 0 1 0 9.3 9.3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
+    cadence: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.2" cy="16" r="2.3" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="9" r="2.3" stroke="currentColor" stroke-width="1.9"/><circle cx="17.8" cy="14" r="2.3" stroke="currentColor" stroke-width="1.9"/><path d="M8 14.2l2.4-3.4M13.9 10.6l2.1 2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+    prism: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="12,4.2 20.2,18.5 3.8,18.5" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><line x1="12" y1="4.2" x2="12" y2="18.5" stroke="currentColor" stroke-width="1.6"/></svg>`,
+    melody: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.5" cy="16.8" r="2.3" fill="currentColor"/><circle cx="13" cy="14.2" r="2.3" fill="currentColor"/><circle cx="18.5" cy="9.5" r="2.1" fill="currentColor"/><path d="M8.6 16.2V8.2l11.6-2.8V9.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    stairs: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 18.5h4.5v-4.2h4.5V10h4.5V5.8h2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    sliders: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="6.5" y1="5" x2="6.5" y2="19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="17.5" y1="5" x2="17.5" y2="19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="6.5" cy="14.5" r="2.2" fill="currentColor"/><circle cx="12" cy="9" r="2.2" fill="currentColor"/><circle cx="17.5" cy="13" r="2.2" fill="currentColor"/></svg>`,
+    mountain: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18.5L10 7.2l4.1 6.5 2.4-3.2 4 8H3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+    refresh: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 8.5A7.5 7.5 0 0 0 6.2 7.2L4.5 9M5 15.5A7.5 7.5 0 0 0 17.8 16.8l1.7-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="4.5,5.2 4.5,9 8.3,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="19.5,18.8 19.5,15 15.7,15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     clef: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 17.5c2.6-.2 4-2.1 3.7-4.5-.4-2.4-2.7-3.2-4.7-2.4-2 .8-2.6 2.9-1.5 4.4.7.9 1.9 1.1 2.7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13.5 17.5c-3.8.1-5.8-2.2-5.6-5.3.3-3.3 4-5.2 6.2-7.6 1-1.1 1-2.5-.2-2.6-1.2-.1-1.7 1.2-1.6 3.1l.6 14.5c.1 1.7-1.1 2.8-2.6 2.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
     coda: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="5.5" ry="6.8" stroke="currentColor" stroke-width="2"/><line x1="12" y1="3" x2="12" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    grandstaff: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.5 4.5c-2 .5-2 3.5-2 5.2 0 1.4-.7 2-1.5 2.3.8.3 1.5.9 1.5 2.3 0 1.7 0 4.7 2 5.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="9" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><line x1="9" y1="10.2" x2="20" y2="10.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><line x1="9" y1="14" x2="20" y2="14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><line x1="9" y1="17.2" x2="20" y2="17.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
+    chordstaff: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="4" y1="8" x2="20" y2="8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="4" y1="12" x2="20" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="4" y1="16" x2="20" y2="16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="11" cy="16" r="2.1" fill="currentColor"/><circle cx="11" cy="12" r="2.1" fill="currentColor"/><circle cx="11" cy="8" r="2.1" fill="currentColor"/><line x1="13" y1="16" x2="13" y2="4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+    metronome: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 19.5h9l-2.3-14.5h-4.4L7.5 19.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><line x1="12" y1="16" x2="17.2" y2="7.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="15.3" cy="10.4" r="1.5" fill="currentColor"/></svg>`,
+    drum: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="9" rx="7.5" ry="3.2" stroke="currentColor" stroke-width="1.9"/><path d="M4.5 9v6.2c0 1.8 3.4 3.2 7.5 3.2s7.5-1.4 7.5-3.2V9" stroke="currentColor" stroke-width="1.9"/><line x1="8" y1="11.8" x2="8" y2="17.4" stroke="currentColor" stroke-width="1.6"/><line x1="16" y1="11.8" x2="16" y2="17.4" stroke="currentColor" stroke-width="1.6"/></svg>`,
     voice: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="8.8" y="4" width="6.4" height="10.2" rx="3.2" stroke="currentColor" stroke-width="2"/><path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="17.6" x2="12" y2="20.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    target: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.3" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>`,
+    piano: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" stroke="currentColor" stroke-width="1.9"/><line x1="9.2" y1="5.5" x2="9.2" y2="18.5" stroke="currentColor" stroke-width="1.5"/><line x1="14.8" y1="5.5" x2="14.8" y2="18.5" stroke="currentColor" stroke-width="1.5"/><rect x="7.6" y="5.5" width="3.2" height="7.5" rx="0.6" fill="currentColor"/><rect x="13.2" y="5.5" width="3.2" height="7.5" rx="0.6" fill="currentColor"/></svg>`,
     pulse: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 12h3.8l2.2-5.5 3.6 11 2.4-5.5h5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     bolt: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 3.5L6.5 13h5l-1 7.5 7-9.5h-5l1-7.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
     medal: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="14" r="5.5" stroke="currentColor" stroke-width="2"/><path d="M8.8 9.2L6.8 4h10.4l-2 5.2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
     laurel: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 18.5C4.8 15.5 4.8 9.5 8.2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16.5 18.5c2.7-3 2.7-9-.7-12.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.6" stroke="currentColor" stroke-width="2"/></svg>`,
     star: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4l2.4 5 5.5.7-4 3.9 1 5.4-4.9-2.6L7.1 19l1-5.4-4-3.9 5.5-.7L12 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`,
     score: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="4" y1="11.5" x2="20" y2="11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><line x1="4" y1="16" x2="20" y2="16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="13.8" r="2.2" fill="currentColor"/><line x1="12" y1="13.5" x2="12" y2="5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>`,
+    ribbon: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="9.5" r="5" stroke="currentColor" stroke-width="1.9"/><path d="M9.2 13.8L7.8 20l4.2-2 4.2 2-1.4-6.2" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+    shield: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3.8l7 2.8v5.2c0 4.2-2.9 7.3-7 8.4-4.1-1.1-7-4.2-7-8.4V6.6l7-2.8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><polyline points="9,12.2 11.2,14.4 15.5,9.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    trophy: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4.5h10v4.8a5 5 0 0 1-10 0V4.5Z" stroke="currentColor" stroke-width="1.9"/><path d="M7 6.5H4.5a2 2 0 0 0 0 4H7M17 6.5h2.5a2 2 0 0 1 0 4H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="12" y1="14.3" x2="12" y2="18.5" stroke="currentColor" stroke-width="2"/><line x1="8.2" y1="19" x2="15.8" y2="19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    baton: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="5" y1="19" x2="18.5" y2="5.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><circle cx="5.5" cy="18.5" r="2.1" fill="currentColor"/><path d="M15 4.2l1.2-1.2M20 9l1.2-1.2M19.8 4.2l.8-.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
     calendar: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5" stroke="currentColor" stroke-width="2"/><line x1="4" y1="10" x2="20" y2="10" stroke="currentColor" stroke-width="1.8"/><line x1="8.5" y1="3.5" x2="8.5" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="15.5" y1="3.5" x2="15.5" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
     sun: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="2"/><line x1="12" y1="3.5" x2="12" y2="5.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="12" y1="18.2" x2="12" y2="20.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3.5" y1="12" x2="5.8" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="18.2" y1="12" x2="20.5" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="6" y1="6" x2="7.6" y2="7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="16.4" y1="16.4" x2="18" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="18" y1="6" x2="16.4" y2="7.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="7.6" y1="16.4" x2="6" y2="18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,
+    constellation: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="5.5" cy="15.5" r="1.8" fill="currentColor"/><circle cx="10.5" cy="8" r="2" fill="currentColor"/><circle cx="16.5" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="6.2" r="1.6" fill="currentColor"/><path d="M6.8 14.1L9.5 9.6M12.2 9.1l2.8 1.9M17.4 10.3l1.1-2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`,
+    flame: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.4 3.8c1.5 3.1 5.1 5.2 5.1 9.5a5.5 5.5 0 1 1-11 0c0-2.5 1.3-4.6 3-6.1.1 1.7 1.1 2.7 2.2 2.9-.5-2.1-.2-4.4.7-6.3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
+    gem: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="6.5,5 17.5,5 20.5,10 12,19.5 3.5,10" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><line x1="3.5" y1="10" x2="20.5" y2="10" stroke="currentColor" stroke-width="1.6"/></svg>`,
+    infinity: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 8.5a3.5 3.5 0 1 0 0 7c3 0 6-7 9-7a3.5 3.5 0 1 1 0 7c-3 0-6-7-9-7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     palette: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16h1.3a2.2 2.2 0 0 0 1.6-3.7c-.7-.8-.2-2 .8-2H17a3 3 0 0 0 3-3A7.3 7.3 0 0 0 12 4Z" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="11.5" cy="8.2" r="1.2" fill="currentColor"/><circle cx="15.2" cy="9.4" r="1.2" fill="currentColor"/></svg>`
   };
   return icons[iconKey] || icons.note;
@@ -816,6 +1226,19 @@ function renderProfileTitleSelector() {
   }
 }
 
+function getNextUpAchievements(data, limit = 2) {
+  const candidates = [];
+  for (const item of ACHIEVEMENTS_CATALOG) {
+    if (data.unlocked[item.id]) continue;
+    const val = Math.min(item.target, Number(item.getValue(data.stats)) || 0);
+    if (val <= 0 || item.target <= 1) continue;
+    const ratio = val / item.target;
+    candidates.push({ item, val, ratio });
+  }
+  candidates.sort((a, b) => (b.ratio - a.ratio) || (a.item.target - b.item.target));
+  return candidates.slice(0, limit);
+}
+
 function renderSpaceAchievementsCard() {
   const card = document.getElementById("spaceAchievementsCard");
   if (!card || !state?.profile) return;
@@ -870,25 +1293,81 @@ function renderSpaceAchievementsCard() {
     `;
   }).join("");
 
+  // „Kurz vor dem Ziel“-Vorschau (bis zu 2 begonnene, noch offene Meilensteine)
+  const nextUpList = getNextUpAchievements(data, 2);
+  const nextUpHtml = nextUpList.length > 0 ? `
+    <div class="ach-nextup-block">
+      <span class="ach-bonus-label">${escapeHtml(formatAchievementUI("nextUpHeading"))}</span>
+      <div class="ach-nextup-list">
+        ${nextUpList.map(({ item, val, ratio }) => {
+          const copy = getLocalizedAchievementCopy(item.id);
+          const itemPct = Math.round(ratio * 100);
+          return `
+            <div class="ach-nextup-item">
+              <span class="ach-nextup-icon" aria-hidden="true">${buildAchievementIconSVG(item.icon)}</span>
+              <div class="ach-nextup-body">
+                <div class="ach-nextup-head">
+                  <span class="ach-nextup-title">${escapeHtml(copy.title)}</span>
+                  <span class="ach-item-ratio">${val}/${item.target}</span>
+                </div>
+                <div class="ach-item-bar"><span style="width:${itemPct}%"></span></div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  ` : "";
+
+  const countGroup = (groupKey) => {
+    const items = groupKey === "all"
+      ? ACHIEVEMENTS_CATALOG
+      : ACHIEVEMENTS_CATALOG.filter(i => i.group === groupKey);
+    const done = items.filter(i => Boolean(data.unlocked[i.id])).length;
+    return { done, total: items.length };
+  };
+
   const groupDefs = [
     { key: "all",     label: formatAchievementUI("groupAll") },
     { key: "explore", label: formatAchievementUI("groupExplore") },
     { key: "music",   label: formatAchievementUI("groupMusic") },
+    { key: "craft",   label: formatAchievementUI("groupCraft") },
     { key: "exams",   label: formatAchievementUI("groupExams") },
     { key: "habit",   label: formatAchievementUI("groupHabit") }
   ];
 
-  const filterHtml = groupDefs.map(g => `
-    <button type="button" class="k-filter-pill ${_achievementsActiveFilter === g.key ? "active" : ""}" data-ach-filter="${g.key}">
-      ${escapeHtml(g.label)}
+  const filterHtml = groupDefs.map(g => {
+    const c = countGroup(g.key);
+    return `
+      <button type="button" class="k-filter-pill ach-group-pill ${_achievementsActiveFilter === g.key ? "active" : ""}" data-ach-filter="${g.key}">
+        <span>${escapeHtml(g.label)}</span>
+        <span class="ach-pill-count">${c.done}/${c.total}</span>
+      </button>
+    `;
+  }).join("");
+
+  const statusDefs = [
+    { key: "all",      label: formatAchievementUI("statusAll") },
+    { key: "open",     label: formatAchievementUI("statusOpen") },
+    { key: "unlocked", label: formatAchievementUI("statusUnlocked") }
+  ];
+
+  const statusHtml = statusDefs.map(s => `
+    <button type="button" class="ach-status-btn ${_achievementsActiveStatus === s.key ? "active" : ""}" data-ach-status="${s.key}" aria-pressed="${_achievementsActiveStatus === s.key}">
+      ${escapeHtml(s.label)}
     </button>
   `).join("");
 
-  const visibleItems = ACHIEVEMENTS_CATALOG.filter(
-    item => _achievementsActiveFilter === "all" || item.group === _achievementsActiveFilter
-  );
+  const visibleItems = ACHIEVEMENTS_CATALOG.filter(item => {
+    const inGroup = _achievementsActiveFilter === "all" || item.group === _achievementsActiveFilter;
+    if (!inGroup) return false;
+    const isUnlocked = Boolean(data.unlocked[item.id]);
+    if (_achievementsActiveStatus === "open") return !isUnlocked;
+    if (_achievementsActiveStatus === "unlocked") return isUnlocked;
+    return true;
+  });
 
-  const cardsHtml = visibleItems.map(item => {
+  const cardsHtml = visibleItems.length > 0 ? visibleItems.map(item => {
     const unlockedTs = data.unlocked[item.id] || 0;
     const isUnlocked = Boolean(unlockedTs);
     const copy = getLocalizedAchievementCopy(item.id);
@@ -919,7 +1398,7 @@ function renderSpaceAchievementsCard() {
         </div>
       </article>
     `;
-  }).join("");
+  }).join("") : `<p class="ach-empty-note">${escapeHtml(formatAchievementUI("emptyFilter"))}</p>`;
 
   bodyEl.innerHTML = `
     <div class="ach-summary-strip">
@@ -930,6 +1409,7 @@ function renderSpaceAchievementsCard() {
         <span class="ach-bonus-label">${escapeHtml(formatAchievementUI("bonusHeading"))}</span>
         <div class="ach-bonus-pills">${bonusPillsHtml}</div>
       </div>
+      ${nextUpHtml}
     </div>
 
     <details class="ach-details"${wasOpen ? " open" : ""}>
@@ -938,7 +1418,10 @@ function renderSpaceAchievementsCard() {
         <span class="ach-details-chevron" aria-hidden="true">▾</span>
       </summary>
       <div class="ach-details-content">
-        <div class="ach-filter-row" role="tablist">${filterHtml}</div>
+        <div class="ach-filter-bar">
+          <div class="ach-filter-row" role="tablist">${filterHtml}</div>
+          <div class="ach-status-row" role="group">${statusHtml}</div>
+        </div>
         <div class="ach-grid">${cardsHtml}</div>
       </div>
     </details>
@@ -947,6 +1430,17 @@ function renderSpaceAchievementsCard() {
   bodyEl.querySelectorAll("[data-ach-filter]").forEach(btn => {
     btn.addEventListener("click", () => {
       _achievementsActiveFilter = btn.dataset.achFilter || "all";
+      const detailsEl = bodyEl.querySelector(".ach-details");
+      const keepOpen = detailsEl ? detailsEl.open : true;
+      renderSpaceAchievementsCard();
+      const reopened = bodyEl.querySelector(".ach-details");
+      if (reopened && keepOpen) reopened.open = true;
+    });
+  });
+
+  bodyEl.querySelectorAll("[data-ach-status]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      _achievementsActiveStatus = btn.dataset.achStatus || "all";
       const detailsEl = bodyEl.querySelector(".ach-details");
       const keepOpen = detailsEl ? detailsEl.open : true;
       renderSpaceAchievementsCard();

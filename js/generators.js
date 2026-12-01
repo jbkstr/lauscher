@@ -94,6 +94,7 @@ function recordSessionReviewSuccess(scope, key) {
   const bucket = getSessionReviewBucket(scope);
   const entry = bucket?.get(key);
   if (!entry) return;
+  const wasRealMistake = !entry.contrast;
   entry.hits += 1;
   entry.pending = false;
   if (entry.hits >= getSessionReviewHitsNeeded(entry)) {
@@ -101,6 +102,9 @@ function recordSessionReviewSuccess(scope, key) {
     if (bucket.size === 0) sessionReviewMemory.delete(scope);
   } else {
     entry.wait = randomSessionReviewWait(entry);
+  }
+  if (wasRealMistake && typeof recordAchievementEvent === "function") {
+    recordAchievementEvent({ type: "review-comeback" });
   }
 }
 

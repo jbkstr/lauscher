@@ -49,7 +49,7 @@
         else if (lang === "ur") document.title = "Lauscher • ذرا غور سے سنیں۔";
         else if (lang === "ar") document.title = "Lauscher • استمع بتركيز أكبر.";
         var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : "light";
-        var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht");
+        var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos");
         var isCustomTheme = (prefs.theme === "custom_1" || prefs.theme === "custom_2" || prefs.theme === "custom_3");
         var theme = (isBuiltInTheme || isCustomTheme) ? prefs.theme : "waldlichtung";
         if (prefs && prefs.explorerMode === true && theme === "metal") {
@@ -57,7 +57,7 @@
         }
         var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
         var effective = appearance === "system" ? (prefersDark ? "dark" : "light") : appearance;
-        if (theme === "metal" || theme === "mitternacht") effective = "dark";
+        if (theme === "metal" || theme === "mitternacht" || theme === "klangkosmos") effective = "dark";
         var appliedCustomBg = "";
         if (isCustomTheme) {
           try {
@@ -101,8 +101,10 @@
             morgentau: { light: "#F3F8FA", dark: "#1E232A" },
             abenddaemmerung: { light: "#F7F4F8", dark: "#22202A" },
             metal: { light: "#090A0D", dark: "#090A0D" },
-            konzertsaal: { light: "#F5EDE0", dark: "#17120D" },
-            mitternacht: { light: "#0A0F1F", dark: "#0A0F1F" }
+            konzertsaal: { light: "#FAF6F0", dark: "#141115" },
+            mitternacht: { light: "#0A0F1F", dark: "#0A0F1F" },
+            analogstudio: { light: "#F3EFE8", dark: "#161311" },
+            klangkosmos: { light: "#090B1A", dark: "#090B1A" }
           };
           meta.setAttribute("content", appliedCustomBg || (metaColors[theme] && metaColors[theme][effective]) || "#FAF7F2");
         }
@@ -2855,10 +2857,10 @@
                 <span class="theme-status">Ab 5 Meilensteinen</span>
               </div>
               <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#F5EDE0;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#D9B45A;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#872A31;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#2C5139;"></span>
+                <span class="swatch-dot" data-swatch="0" style="background:#FAF6F0;"></span>
+                <span class="swatch-dot" data-swatch="1" style="background:#D6B05A;"></span>
+                <span class="swatch-dot" data-swatch="2" style="background:#8E2434;"></span>
+                <span class="swatch-dot" data-swatch="3" style="background:#1E5643;"></span>
               </div>
             </button>
 
@@ -2872,6 +2874,32 @@
                 <span class="swatch-dot" data-swatch="1" style="background:#F4BE5E;"></span>
                 <span class="swatch-dot" data-swatch="2" style="background:#74B5FF;"></span>
                 <span class="swatch-dot" data-swatch="3" style="background:#58DCD0;"></span>
+              </div>
+            </button>
+
+            <button class="theme-preview-item is-bonus-theme" type="button" data-theme-choice="analogstudio">
+              <div class="theme-info">
+                <span class="theme-name" data-i18n="settings.themeStudio">Analog-Studio</span>
+                <span class="theme-status">Ab 20 Meilensteinen</span>
+              </div>
+              <div class="theme-swatches">
+                <span class="swatch-dot" data-swatch="0" style="background:#F3EFE8;"></span>
+                <span class="swatch-dot" data-swatch="1" style="background:#C87D2F;"></span>
+                <span class="swatch-dot" data-swatch="2" style="background:#2B6B5B;"></span>
+                <span class="swatch-dot" data-swatch="3" style="background:#A64532;"></span>
+              </div>
+            </button>
+
+            <button class="theme-preview-item is-bonus-theme" type="button" data-theme-choice="klangkosmos">
+              <div class="theme-info">
+                <span class="theme-name" data-i18n="settings.themeCosmos">Klangkosmos</span>
+                <span class="theme-status">Ab 32 Meilensteinen</span>
+              </div>
+              <div class="theme-swatches">
+                <span class="swatch-dot" data-swatch="0" style="background:#090B1A;"></span>
+                <span class="swatch-dot" data-swatch="1" style="background:#5CE6C8;"></span>
+                <span class="swatch-dot" data-swatch="2" style="background:#B996FF;"></span>
+                <span class="swatch-dot" data-swatch="3" style="background:#F5D487;"></span>
               </div>
             </button>
           </div>

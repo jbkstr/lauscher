@@ -5380,6 +5380,30 @@ registerColocatedStatic({
     tr: "Gece Yarısı Cazı",
     ar: "جاز منتصف الليل"
   },
+  "settings.themeStudio": {
+    de: "Analog-Studio",
+    en: "Analog Studio",
+    fr: "Studio analogique",
+    es: "Estudio analógico",
+    it: "Studio analogico",
+    pl: "Studio analogowe",
+    uk: "Аналогова студія",
+    ur: "اینالاگ اسٹوڈیو",
+    tr: "Analog Stüdyo",
+    ar: "الاستوديو التناظري"
+  },
+  "settings.themeCosmos": {
+    de: "Klangkosmos",
+    en: "Sound Cosmos",
+    fr: "Cosmos sonore",
+    es: "Cosmos sonoro",
+    it: "Cosmo sonoro",
+    pl: "Kosmos dźwięku",
+    uk: "Звуковий космос",
+    ur: "صوتی کائنات",
+    tr: "Ses Kozmosu",
+    ar: "كون الصوت"
+  },
   "settings.themeActive": {
     de: "Aktiv",
     en: "Active",

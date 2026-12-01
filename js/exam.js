@@ -2548,7 +2548,9 @@ function completeCategoryExam() {
       type: "exam-completed",
       categoryKey: exam.categoryKey,
       levelId: exam.levelId,
-      percent
+      percent,
+      feedbackMode: exam.feedbackMode,
+      maxReplays: exam.maxReplays
     });
   }
 

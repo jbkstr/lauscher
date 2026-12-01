@@ -2,6 +2,17 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Expanded the local milestones system from 20 to 48 milestones across 5 groups (Explorer, Ear & Harmony, Notation & Active, Exams, Habit) with 19 unlockable profile titles, covering chord inversions, minor cadences, church modes, melodies, solfège, production, grand staff, chord sight-reading, odd meters, sing-back, active playing, mistake comebacks, strict exams and long-term practice totals. Existing progress and exam history are credited retroactively.
+- Two new unlockable signature bonus themes: **Analog Studio** (unlocked at 20 milestones, light and dark, with walnut accents, VU meter glow and an animated VU reveal) and **Sound Cosmos** (unlocked at 32 milestones, starlit night theme with drifting aurora light and a polar star reveal), each with its own unlock jingle.
+
+**Improved**
+- Milestones overview in My Account now includes an "Almost there" preview of your closest open goals, group counters on every filter pill, an Open / Unlocked status filter and combined toasts when multiple milestones unlock at once.
+- Refined the **Concert Hall** bonus theme with warmer ivory, champagne gold, ruby velvet and emerald tones in both light and dark modes, and removed the misplaced accent lines beneath section headings in Concert Hall and Midnight Jazz on mobile.
+- Softened the shadow of the floating "Continue" button on the home screen across all themes so it matches its pill shape cleanly without a hard bottom edge.
+
 ## 0.19.0-beta (Build 15) – 2026-11-30
 
 **Added**

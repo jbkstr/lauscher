@@ -533,6 +533,48 @@ function resetExerciseStreakOnAttempt(ex) {
   renderStageStreakUI();
 }
 
+function getAchievementExerciseLevel(ex, mode) {
+  if (ex && ex.level != null) return ex.level;
+  const s = state?.settings;
+  if (!s) return null;
+  if (mode === "melody") return ex?.range || s.melodyRange || null;
+  if (mode === "cadence" || mode === "cadence-minor") return s.difficulty;
+  if (mode.startsWith("interval-") && mode !== "interval-chords" && mode !== "interval-custom") return s.intervalDifficulty;
+  if (mode === "interval-chords" || mode === "chord-arp-up" || mode === "chord-arp-down") return s.chordDifficulty;
+  if (mode === "chord-inversions") return s.chordInversionDifficulty;
+  if (mode === "solfege") return s.solfegeDifficulty;
+  if (mode === "rhythm-meter") return s.rhythmMeterDifficulty;
+  if (mode === "rhythm-dictation") return s.rhythmDictationDifficulty;
+  if (mode === "rhythm-tap") return s.rhythmTapDifficulty;
+  if (mode === "rhythm-groove") return s.rhythmGrooveDifficulty;
+  if (mode === "prod-tone") return s.prodToneDifficulty;
+  if (mode === "prod-eq-noise") return s.prodEqNoiseDifficulty;
+  if (mode === "modes-scale") return s.modesScaleDifficulty;
+  if (mode === "modes-char") return s.modesCharDifficulty;
+  if (mode === "modes-cadence") return s.modesCadenceDifficulty;
+  if (mode.startsWith("notation-")) return s.notationDifficulty;
+  if (mode === "sing-interval") return s.singIntervalDifficulty;
+  if (mode === "sing-degree") return s.singDegreeDifficulty;
+  if (mode === "midi-interval") return s.midiIntervalDifficulty;
+  if (mode === "midi-chord") return s.midiChordDifficulty;
+  if (mode === "midi-scale") return s.midiScaleDifficulty;
+  return null;
+}
+
+function isAchievementExerciseMaxLevel(ex, mode) {
+  if (!ex || !mode) return false;
+  const entry =
+    (typeof MIX_MODE_CATALOG !== "undefined" && MIX_MODE_CATALOG[mode]) ||
+    (typeof SING_MATCH_MODE_CATALOG !== "undefined" && SING_MATCH_MODE_CATALOG[mode]) ||
+    (typeof MIDI_PLAY_MODE_CATALOG !== "undefined" && MIDI_PLAY_MODE_CATALOG[mode]) ||
+    null;
+  const levels = entry?.levels;
+  if (!Array.isArray(levels) || levels.length < 2) return false;
+  const maxVal = levels[levels.length - 1];
+  const cur = getAchievementExerciseLevel(ex, mode);
+  return cur != null && String(cur) === String(maxVal);
+}
+
 function recordExerciseStreakSuccess(ex) {
   syncExerciseStreakScope();
   if (!ex || ex.streakCounted) {
@@ -556,6 +598,7 @@ function recordExerciseStreakSuccess(ex) {
     const mode = ex.type || state?.settings?.mode || "";
     const isNotationStaff = mode.startsWith("notation-") && mode !== "notation-symbols";
     const isIntervalMode = mode.startsWith("interval-") && mode !== "interval-chords";
+    const meterKey = String(ex.targetItem?.key || "");
     recordAchievementEvent({
       type: "exercise-solved",
       mode,
@@ -563,7 +606,10 @@ function recordExerciseStreakSuccess(ex) {
       clefId: isNotationStaff ? (ex.targetItem?.clefId || ex.baseClefId || "") : "",
       isTritone: isIntervalMode && Number(ex.targetItem?.semitones) === 6,
       isFlowOrder: mode === "notation-symbols" && ex.promptKind === "flow-order",
-      isBlindTap: mode === "rhythm-tap" && Boolean(ex.blind)
+      isBlindTap: mode === "rhythm-tap" && Boolean(ex.blind),
+      isMinorCadence: (mode === "cadence" && ex.tonality === "minor") || state?.settings?.mode === "cadence-minor",
+      isOddMeter: mode === "rhythm-meter" && (meterKey === "5/4" || meterKey === "7/8"),
+      isMaxLevel: isAchievementExerciseMaxLevel(ex, mode)
     });
   }
   return {
