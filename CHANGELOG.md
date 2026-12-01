@@ -2,6 +2,15 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- The Metal theme mascot has 5 new poses (50 in total): two new celebrations (throwing the horns while dancing and jumping for joy) and three new puzzled looks over a sheet of music, so correct answers and questions show more variety.
+
+**Fixed**
+- **Chromatic Tuner on small phones**: in landscape the start button is no longer cut off on very flat screens (such as an iPhone in Safari with its toolbars showing), and in portrait the note bubble no longer overlaps the spectrum strip with guitar strings or in strobe mode. The tuner card now compacts step by step and only scrolls on very small windows.
+- The tuner's idle spectrum now updates its string and octave markers when you switch instruments and stays sharp after being hidden and shown again.
+
 ## 0.21.2-beta (Build 19) – 2026-12-01
 
 **Improved**
