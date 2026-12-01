@@ -1637,6 +1637,35 @@ function revealListenOnlyAnswer(token) {
     return;
   }
 
+  if (ex.type === "prod-soundstage") {
+    ex.solved = true;
+    ex.soloRevealActive = true;
+    if (typeof updateSoundstageStageHeader === "function") updateSoundstageStageHeader(ex, "solved");
+    if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+    if (typeof renderSoundstageAnswerUI === "function") renderSoundstageAnswerUI(ex);
+    setCentralStageMode("stage-celebrate");
+    updateStageMascot("happy");
+    if (typeof playSoundstageExercise === "function") {
+      state.isPlaying = true;
+      updatePlayButtonUI(true);
+      audioEngine.playSoundstageMix(ex.arrangement, {
+        soloTrackId: ex.targetInstrumentId,
+        onEnded: () => {
+          state.isPlaying = false;
+          updatePlayButtonUI(false);
+          if (state.listenOnly?.active && state.listenOnly.token === token) {
+            scheduleListenOnlyStep(() => {
+              if (!state.listenOnly?.active || state.listenOnly.token !== token) return;
+              generateExercise();
+              startListenOnlyCycle();
+            }, 900, token);
+          }
+        }
+      });
+    }
+    return;
+  }
+
   const targetKey = ex.targetItem?.key;
   const targetBtn = Array.from(document.querySelectorAll("#degreeButtonsGrid .degree-btn"))
     .find(el => el.dataset.choice === targetKey) || null;
@@ -1931,6 +1960,14 @@ async function playSequence(options = {}) {
         if (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken || state.currentExercise !== ex) return;
         handleListenOnlyPromptEnded(ex);
       }, LISTEN_ONLY_EQ_FLAT_MS + LISTEN_ONLY_EQ_BOOST_MS);
+    }
+    return;
+  }
+
+  // Produktion 3: Stereobild & Panorama (Soundstage-Mix)
+  if (ex.type === "prod-soundstage") {
+    if (typeof playSoundstageExercise === "function") {
+      playSoundstageExercise(ex, currentId, listenOnlyCycleToken);
     }
     return;
   }

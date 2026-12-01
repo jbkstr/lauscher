@@ -81,7 +81,7 @@ function getTutorialGroupId(ex = state?.currentExercise) {
     if (isNotationSymbolsMode(type)) return null;
     return ex.isChordReading ? "notation-chords" : "notation-keys";
   }
-  if (type === "prod-tone" || type === "prod-eq-noise") return "production";
+  if (type === "prod-tone" || type === "prod-eq-noise" || type === "prod-soundstage") return "production";
   if (type.startsWith("modes-")) return "modes";
   if (type === "interval-chords" || type === "chord-inversions" || isChordArpeggioMode(type)) return "chord";
   if (type.startsWith("interval-")) return "interval";

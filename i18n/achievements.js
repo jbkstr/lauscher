@@ -427,16 +427,52 @@ const ACHIEVEMENTS_I18N = {
       it: "Orecchio da studio", pl: "Studyjne ucho", uk: "Студійний слух", ur: "اسٹوڈیو کان", tr: "Stüdyo Kulağı", ar: "أذن الاستوديو"
     },
     desc: {
-      de: "10 Aufgaben im Bereich Produktion gelöst (Frequenzen oder EQ im Noise).",
-      en: "Solved 10 Production exercises (Frequencies or EQ in Noise).",
-      fr: "Tu as résolu 10 exercices de production (fréquences ou EQ dans le bruit).",
-      es: "Has resuelto 10 ejercicios de producción (frecuencias o EQ en ruido).",
-      it: "Hai risolto 10 esercizi di produzione (frequenze o EQ nel rumore).",
-      pl: "Rozwiązano 10 zadań z produkcji (częstotliwości lub EQ w szumie).",
-      uk: "Розв’язано 10 завдань із продакшену (частоти або EQ у шумі).",
-      ur: "پروڈکشن میں 10 مشقیں (فریکوئنسی یا EQ) حل کیں۔",
-      tr: "Prodüksiyon alanında 10 görev çözdün (frekanslar veya gürültüde EQ).",
-      ar: "أتممت 10 تمارين في الإنتاج الصوتي (الترددات أو المعادل في الضوضاء)."
+      de: "10 Aufgaben in Frequenzen, EQ oder Stereobild gelöst.",
+      en: "Solved 10 exercises in Frequencies, EQ, or Soundstage.",
+      fr: "Tu as résolu 10 exercices en fréquences, EQ ou panorama.",
+      es: "Has resuelto 10 ejercicios de frecuencias, EQ o panorama.",
+      it: "Hai risolto 10 esercizi di frequenze, EQ o panorama.",
+      pl: "Rozwiązano 10 zadań z częstotliwości, EQ lub panoramy.",
+      uk: "Розв’язано 10 завдань із частот, EQ або панорами.",
+      ur: "فریکوئنسی، EQ یا ساؤنڈ اسٹیج کی 10 مشقیں حل کیں۔",
+      tr: "Frekans, EQ veya Ses Sahnesi alanında 10 görev çözdün.",
+      ar: "أتممت 10 تمارين في الترددات أو المعادل أو المجال الستيريو."
+    }
+  },
+  "soundstage-ear": {
+    title: {
+      de: "Raumklang-Ohr", en: "Stereo Compass", fr: "Boussole stéréo", es: "Brújula estéreo",
+      it: "Bussola stereo", pl: "Kompas stereo", uk: "Стерео-компас", ur: "اسٹیریو قطب نما", tr: "Stereo Pusula", ar: "بوصلة الستيريو"
+    },
+    desc: {
+      de: "10 Aufgaben in „Stereobild & Panorama“ erfolgreich geortet.",
+      en: "Accurately located instruments in 10 Soundstage & Panorama tasks.",
+      fr: "Tu as localisé des instruments dans 10 exercices d’image stéréo et panorama.",
+      es: "Has ubicado instrumentos en 10 tareas de imagen estéreo y panorama.",
+      it: "Hai localizzato strumenti in 10 compiti di immagine stereo e panorama.",
+      pl: "Zlokalizowano instrumenty w 10 zadaniach sceny dźwiękowej i panoramy.",
+      uk: "Точно визначено положення інструментів у 10 завданнях стереопанорами.",
+      ur: "ساؤنڈ اسٹیج اور پینوراما کی 10 مشقوں میں سازوں کی سمت درست پہچانی۔",
+      tr: "Ses Sahnesi ve Panorama alanında 10 görevi başarıyla konumlandırdın.",
+      ar: "حدّدت مواقع الآلات بدقة في 10 تمارين للمجال الستيريو والبانوراما."
+    }
+  },
+  "soundstage-architect": {
+    title: {
+      de: "Bühnen-Architekt", en: "Stage Architect", fr: "Architecte de scène", es: "Arquitecto de escena",
+      it: "Architetto del mix", pl: "Architekt sceny", uk: "Архітектор сцени", ur: "مکس معمار", tr: "Sahne Mimarı", ar: "مهندس المسرح الصوتي"
+    },
+    desc: {
+      de: "Auf Stufe 4 alle 3 Instrumente eines Mixes auf Anhieb exakt im Panorama eingeordnet.",
+      en: "Mapped all 3 instruments of a mix on Level 4 on the first try.",
+      fr: "Au niveau 4, tu as placé les 3 instruments d’un mix du premier coup.",
+      es: "En el nivel 4, has situado los 3 instrumentos de una mezcla a la primera.",
+      it: "Al livello 4 hai posizionato tutti e 3 gli strumenti di un mix al primo colpo.",
+      pl: "Na poziomie 4 bezbłędnie rozmieszczono wszystkie 3 instrumenty miksu za pierwszym razem.",
+      uk: "На рівні 4 з першої спроби точно розміщено всі 3 інструменти міксу.",
+      ur: "درجہ 4 پر ایک مکس کے تینوں ساز پہلی کوشش میں درست مقام پر رکھے۔",
+      tr: "4. seviyede bir miksin 3 enstrümanını da ilk denemede doğru konumlandırdın.",
+      ar: "وضعت الآلات الثلاث للمزيج في المستوى 4 بدقة من المحاولة الأولى."
     }
   },
   "peak-challenge": {
@@ -915,6 +951,10 @@ const ACHIEVEMENT_TITLES_I18N = {
   "title-studio": {
     de: "Tonmeister", en: "Sound Engineer", fr: "Ingénieur du son", es: "Ingeniero de sonido",
     it: "Tecnico del suono", pl: "Reżyser dźwięku", uk: "Звукорежисер", ur: "ساؤنڈ انجینئر", tr: "Ses Mühendisi", ar: "مهندس الصوت"
+  },
+  "title-soundstage": {
+    de: "Mix-Architekt", en: "Mix Architect", fr: "Architecte du mix", es: "Arquitecto de mezcla",
+    it: "Architetto del mix", pl: "Architekt miksu", uk: "Архітектор міксу", ur: "مکس معمار", tr: "Miks Mimarı", ar: "مهندس المزيج"
   },
   "title-reader": {
     de: "Blattleser", en: "Sight-Reader", fr: "Lecteur à vue", es: "Lector a vista",

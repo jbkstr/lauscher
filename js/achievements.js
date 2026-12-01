@@ -99,6 +99,7 @@ const ACHIEVEMENT_TITLES = [
   { id: "title-harmony",       milestoneId: "cadence-architect" },
   { id: "title-modes",         milestoneId: "modes-traveler" },
   { id: "title-studio",        milestoneId: "prod-studio-ear" },
+  { id: "title-soundstage",    milestoneId: "soundstage-architect" },
   { id: "title-reader",        milestoneId: "three-clefs" },
   { id: "title-groove",        milestoneId: "blind-groove" },
   { id: "title-meter",         milestoneId: "odd-meter-master" },
@@ -263,6 +264,21 @@ const ACHIEVEMENTS_CATALOG = [
     titleRewardId: "title-studio",
     target: 10,
     getValue: (stats) => Math.min(10, Number(stats.productionSolved) || 0)
+  },
+  {
+    id: "soundstage-ear",
+    group: "music",
+    icon: "headphones",
+    target: 10,
+    getValue: (stats) => Math.min(10, Number(stats.soundstageSolved) || 0)
+  },
+  {
+    id: "soundstage-architect",
+    group: "music",
+    icon: "soundstage",
+    titleRewardId: "title-soundstage",
+    target: 1,
+    getValue: (stats) => stats.soundstagePerfectMultiDone ? 1 : 0
   },
   {
     id: "peak-challenge",
@@ -575,6 +591,8 @@ function createDefaultAchievementsData() {
       melodiesSolved: 0,
       solfegeSolved: 0,
       productionSolved: 0,
+      soundstageSolved: 0,
+      soundstagePerfectMultiDone: false,
       maxLevelSolvedCount: 0,
       reviewComebacksSolved: 0,
       grandStaffSolved: 0,
@@ -638,6 +656,8 @@ function sanitizeAchievementsData(raw) {
       melodiesSolved: clampInt(s.melodiesSolved, 100000),
       solfegeSolved: clampInt(s.solfegeSolved, 100000),
       productionSolved: clampInt(s.productionSolved, 100000),
+      soundstageSolved: clampInt(s.soundstageSolved, 100000),
+      soundstagePerfectMultiDone: Boolean(s.soundstagePerfectMultiDone),
       maxLevelSolvedCount: clampInt(s.maxLevelSolvedCount, 100000),
       reviewComebacksSolved: clampInt(s.reviewComebacksSolved, 100000),
       grandStaffSolved: clampInt(s.grandStaffSolved, 100000),
@@ -937,8 +957,14 @@ function recordAchievementEvent(event) {
       if (mode === "solfege") {
         stats.solfegeSolved = Math.min(100000, (Number(stats.solfegeSolved) || 0) + 1);
       }
-      if (mode === "prod-tone" || mode === "prod-eq-noise") {
+      if (mode === "prod-tone" || mode === "prod-eq-noise" || mode === "prod-soundstage") {
         stats.productionSolved = Math.min(100000, (Number(stats.productionSolved) || 0) + 1);
+      }
+      if (mode === "prod-soundstage") {
+        stats.soundstageSolved = Math.min(100000, (Number(stats.soundstageSolved) || 0) + 1);
+        if (event.isSoundstagePerfectMulti && !stats.soundstagePerfectMultiDone) {
+          stats.soundstagePerfectMultiDone = true;
+        }
       }
       if (event.isMaxLevel) {
         stats.maxLevelSolvedCount = Math.min(100000, (Number(stats.maxLevelSolvedCount) || 0) + 1);
@@ -1104,6 +1130,8 @@ function buildAchievementIconSVG(iconKey) {
     melody: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.5" cy="16.8" r="2.3" fill="currentColor"/><circle cx="13" cy="14.2" r="2.3" fill="currentColor"/><circle cx="18.5" cy="9.5" r="2.1" fill="currentColor"/><path d="M8.6 16.2V8.2l11.6-2.8V9.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     stairs: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 18.5h4.5v-4.2h4.5V10h4.5V5.8h2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     sliders: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="6.5" y1="5" x2="6.5" y2="19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><line x1="17.5" y1="5" x2="17.5" y2="19" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="6.5" cy="14.5" r="2.2" fill="currentColor"/><circle cx="12" cy="9" r="2.2" fill="currentColor"/><circle cx="17.5" cy="13" r="2.2" fill="currentColor"/></svg>`,
+    headphones: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.2 13a7.8 7.8 0 0 1 15.6 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="3.5" y="13" width="3.8" height="6.2" rx="1.8" stroke="currentColor" stroke-width="1.9"/><rect x="16.7" y="13" width="3.8" height="6.2" rx="1.8" stroke="currentColor" stroke-width="1.9"/></svg>`,
+    soundstage: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 17.5a8.5 8.5 0 0 1 17 0" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M7.2 17.5a4.8 4.8 0 0 1 9.6 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.8" fill="currentColor"/><circle cx="7.4" cy="11" r="1.5" fill="currentColor"/><circle cx="16.8" cy="11.4" r="1.5" fill="currentColor"/></svg>`,
     mountain: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3.5 18.5L10 7.2l4.1 6.5 2.4-3.2 4 8H3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
     refresh: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 8.5A7.5 7.5 0 0 0 6.2 7.2L4.5 9M5 15.5A7.5 7.5 0 0 0 17.8 16.8l1.7-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="4.5,5.2 4.5,9 8.3,9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><polyline points="19.5,18.8 19.5,15 15.7,15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
     clef: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13.5 17.5c2.6-.2 4-2.1 3.7-4.5-.4-2.4-2.7-3.2-4.7-2.4-2 .8-2.6 2.9-1.5 4.4.7.9 1.9 1.1 2.7.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M13.5 17.5c-3.8.1-5.8-2.2-5.6-5.3.3-3.3 4-5.2 6.2-7.6 1-1.1 1-2.5-.2-2.6-1.2-.1-1.7 1.2-1.6 3.1l.6 14.5c.1 1.7-1.1 2.8-2.6 2.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`,

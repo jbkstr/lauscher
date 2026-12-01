@@ -1607,6 +1607,37 @@ function openCategoryPage(categoryKey, options = {}) {
             <span class="node-sub">${tr("Q 4,2 • 10 schmale Resonanzen", "Q 4.2 • 10 narrow resonances")}</span>
           </button>
         `
+      },
+      {
+        id: "prod-soundstage",
+        title: tr("Stereobild & Panorama", "Soundstage & Panorama"),
+        plainTitle: tr("Stereobild & Panorama", "Soundstage & Panorama"),
+        desc: tr("Orte einzelne Instrumente im nuancierten Panorama voller Studio-Mixes (am besten mit Kopfhörern)", "Pinpoint instruments across the nuanced stereo field of full studio mixes (best with headphones)"),
+        badgeHtml: `<div class="node-circle circle-peach">L·R</div>`,
+        meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+        isBeginner: true,
+        cardsHtml: `
+          <button class="subpage-node-btn" data-launch-prod="prod-soundstage" data-prod-lvl="1">
+            <div class="node-circle circle-peach node-circle-compact">5× L/R</div>
+            <span class="node-title">${tr("Stufe 1: 5 Zonen", "Level 1: 5 Zones")}</span>
+            <span class="node-sub">${tr("L 100 · L 50 · C · R 50 · R 100", "L 100 · L 50 · C · R 50 · R 100")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-prod="prod-soundstage" data-prod-lvl="2">
+            <div class="node-circle circle-peach node-circle-compact">7× L/R</div>
+            <span class="node-title">${tr("Stufe 2: 7 Nuancen", "Level 2: 7 Nuances")}</span>
+            <span class="node-sub">${tr("L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100", "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-prod="prod-soundstage" data-prod-lvl="3">
+            <div class="node-circle circle-peach node-circle-compact">±15%</div>
+            <span class="node-title">${tr("Stufe 3: Stufenlos", "Level 3: Continuous")}</span>
+            <span class="node-sub">${tr("Freier Stereo-Regler im vollen Mix", "Free stereo slider inside a full mix")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-prod="prod-soundstage" data-prod-lvl="4">
+            <div class="node-circle circle-peach node-circle-compact">3× Mix</div>
+            <span class="node-title">${tr("Stufe 4: Ganze Bühne", "Level 4: Full Stage")}</span>
+            <span class="node-sub">${tr("3 Instrumente gleichzeitig einordnen", "Map 3 instruments simultaneously")}</span>
+          </button>
+        `
       }
     ];
 

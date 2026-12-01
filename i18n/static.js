@@ -1109,16 +1109,16 @@ registerColocatedStatic({
     ar: "الإنتاج الصوتي"
   },
   "home.catProductionDesc": {
-    de: "Frequenzen & EQ-Anhebungen im Noise heraushören",
-    en: "Identify frequencies & EQ boosts in pink noise",
-    fr: "Identifier les fréquences & boosts d’égalisation dans du bruit rose",
-    es: "Identificar frecuencias y realces de ecualización en ruido rosa",
-    it: "Riconosci frequenze e boost EQ nel rumore rosa",
-    pl: "Rozpoznawaj częstotliwości oraz podbicia EQ w szumie różowym",
-    uk: "Розпізнавай частоти та підсилення еквалайзера в рожевому шумі",
-    ur: "فریکوئنسیز اور پنک نوائز میں EQ بوسٹ پہچانیں",
-    tr: "Frekansları ve pembe gürültüdeki EQ yükseltmelerini tanı",
-    ar: "تمييز الترددات وتعزيزات EQ في الضوضاء الوردية"
+    de: "Frequenzen, EQ im Noise & Stereobild (Panorama) heraushören",
+    en: "Hear out frequencies, EQ boosts & soundstage panning",
+    fr: "Identifier fréquences, boosts d’EQ & image stéréo (panorama)",
+    es: "Reconocer frecuencias, realces de EQ e imagen estéreo (panorama)",
+    it: "Riconosci frequenze, boost EQ e immagine stereo (panorama)",
+    pl: "Rozpoznawaj częstotliwości, podbicia EQ oraz panoramę stereo",
+    uk: "Розпізнавай частоти, підсилення EQ та стереопанораму",
+    ur: "فریکوئنسیز، EQ بوسٹ اور ساؤنڈ اسٹیج (پینوراما) پہچانیں",
+    tr: "Frekansları, EQ yükseltmelerini ve stereo sahneyi (panorama) tanı",
+    ar: "تمييز الترددات وتعزيزات EQ والمجال الستيريو (البانوراما)"
   },
   "home.voiceHeading": {
     de: "Stimme & Chor",

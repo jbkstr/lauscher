@@ -7660,3 +7660,338 @@ registerColocatedPhrases({
     ar: "مرتفع جدًا – أخفض بوضوح (إلى اليسار)."
   }
 });
+
+// ===== Stereobild & Panorama (Soundstage-Trainer) & Umbenennung Frequenzen & EQ =====
+registerColocatedPhrases({
+  "Frequenzen & EQ": {
+    fr: "Fréquences & EQ", es: "Frecuencias y EQ", it: "Frequenze ed EQ", pl: "Częstotliwości i EQ",
+    uk: "Частоти та EQ", ur: "فریکوئنسیز اور EQ", tr: "Frekanslar ve EQ", ar: "الترددات والمعادل EQ"
+  },
+  "Frequenzen & EQ: Sinuston": {
+    fr: "Fréquences & EQ : Onde sinusoïdale", es: "Frecuencias y EQ: Onda senoidal", it: "Frequenze ed EQ: Onda sinusoidale", pl: "Częstotliwości i EQ: Sinusoida",
+    uk: "Частоти та EQ: Синусоїда", ur: "فریکوئنسیز اور EQ: سائن ویو", tr: "Frekanslar ve EQ: Sinüs Dalgası", ar: "الترددات والمعادل: موجة جيبية"
+  },
+  "Frequenzen & EQ: EQ im Noise": {
+    fr: "Fréquences & EQ : EQ dans le bruit", es: "Frecuencias y EQ: EQ en ruido rosa", it: "Frequenze ed EQ: EQ nel rumore", pl: "Częstotliwości i EQ: EQ w szumie",
+    uk: "Частоти та EQ: EQ у шумі", ur: "فریکوئنسیز اور EQ: پنک نوائز EQ", tr: "Frekanslar ve EQ: Gürültüde EQ", ar: "الترددات والمعادل: معادل في الضوضاء"
+  },
+  "Stereobild & Panorama": {
+    fr: "Image stéréo & Panorama", es: "Imagen estéreo y Panorama", it: "Immagine stereo e Panorama", pl: "Scena stereo i Panorama",
+    uk: "Стереопанорама", ur: "ساؤنڈ اسٹیج اور پینوراما", tr: "Ses Sahnesi ve Panorama", ar: "المجال الستيريو والبانوراما"
+  },
+  "Orte einzelne Instrumente im nuancierten Panorama voller Studio-Mixes (am besten mit Kopfhörern)": {
+    fr: "Localise chaque instrument dans le panorama nuancé de vrais mixages (idéal au casque)",
+    es: "Ubica cada instrumento en el panorama matizado de mezclas completas (ideal con auriculares)",
+    it: "Individua ogni strumento nel panorama sfumato di veri mix (consigliato in cuffia)",
+    pl: "Zlokalizuj poszczególne instrumenty w panoramie pełnych miksów (najlepiej na słuchawkach)",
+    uk: "Визначай положення інструментів у стереопанорамі повних міксів (найкраще в навушниках)",
+    ur: "مکمل اسٹوڈیو مکسز میں ہر ساز کا مقام پہچانیں (ہیڈفونز کے ساتھ بہترین)",
+    tr: "Tam stüdyo mikslerinin incelikli panoramasında enstrümanların yerini bul (kulaklıkla en iyisi)",
+    ar: "حدّد موقع كل آلة في البانوراما الدقيقة لمزيج استوديو كامل (يفضّل باستخدام السماعات)"
+  },
+  "Stufe 1: 5 Zonen": {
+    fr: "Niveau 1 : 5 zones", es: "Nivel 1: 5 zonas", it: "Livello 1: 5 zone", pl: "Poziom 1: 5 stref",
+    uk: "Рівень 1: 5 зон", ur: "درجہ 1: 5 حصے", tr: "Seviye 1: 5 Bölge", ar: "المستوى 1: 5 مناطق"
+  },
+  "Stufe 2: 7 Nuancen": {
+    fr: "Niveau 2 : 7 nuances", es: "Nivel 2: 7 matices", it: "Livello 2: 7 sfumature", pl: "Poziom 2: 7 stref",
+    uk: "Рівень 2: 7 нюансів", ur: "درجہ 2: 7 باریک حصے", tr: "Seviye 2: 7 Nüans", ar: "المستوى 2: 7 درجات دقيقة"
+  },
+  "Stufe 3: Stufenlos": {
+    fr: "Niveau 3 : Continu", es: "Nivel 3: Continuo", it: "Livello 3: Continuo", pl: "Poziom 3: Płynnie",
+    uk: "Рівень 3: Плавно", ur: "درجہ 3: مسلسل سلائیڈر", tr: "Seviye 3: Kademesiz", ar: "المستوى 3: متدرّج حر"
+  },
+  "Freier Stereo-Regler im vollen Mix": {
+    fr: "Curseur stéréo libre dans un mix complet", es: "Control estéreo libre en mezcla completa", it: "Cursore stereo libero in un mix completo", pl: "Swobodny suwak stereo w pełnym miksie",
+    uk: "Вільний стерео-повзунок у повному міксі", ur: "مکمل مکس میں آزاد اسٹیریو سلائیڈر", tr: "Tam miks içinde serbest stereo sürgü", ar: "منزلق ستيريو حر داخل مزيج كامل"
+  },
+  "Stufe 4: Ganze Bühne": {
+    fr: "Niveau 4 : Toute la scène", es: "Nivel 4: Escena completa", it: "Livello 4: Palco intero", pl: "Poziom 4: Cała scena",
+    uk: "Рівень 4: Уся сцена", ur: "درجہ 4: مکمل اسٹیج", tr: "Seviye 4: Tüm Sahne", ar: "المستوى 4: المسرح الكامل"
+  },
+  "3 Instrumente gleichzeitig einordnen": {
+    fr: "Placer 3 instruments en même temps", es: "Ubicar 3 instrumentos a la vez", it: "Posiziona 3 strumenti insieme", pl: "Rozmieść 3 instrumenty jednocześnie",
+    uk: "Розмісти 3 інструменти одночасно", ur: "ایک ساتھ 3 سازوں کی جگہ متعین کریں", tr: "Aynı anda 3 enstrümanı konumlandır", ar: "حدّد مواقع 3 آلات معاً"
+  },
+  "L 100 · L 50 · C · R 50 · R 100": {
+    fr: "L 100 · L 50 · C · R 50 · R 100", es: "L 100 · L 50 · C · R 50 · R 100", it: "L 100 · L 50 · C · R 50 · R 100", pl: "L 100 · L 50 · C · R 50 · R 100",
+    uk: "L 100 · L 50 · C · R 50 · R 100", ur: "L 100 · L 50 · C · R 50 · R 100", tr: "L 100 · L 50 · C · R 50 · R 100", ar: "L 100 · L 50 · C · R 50 · R 100"
+  },
+  "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100": {
+    fr: "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100", es: "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100", it: "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100", pl: "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100",
+    uk: "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100", ur: "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100", tr: "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100", ar: "L 100 · L 65 · L 30 · C · R 30 · R 65 · R 100"
+  },
+  "5 Zonen": {
+    fr: "5 zones", es: "5 zonas", it: "5 zone", pl: "5 stref",
+    uk: "5 зон", ur: "5 حصے", tr: "5 Bölge", ar: "5 مناطق"
+  },
+  "7 Zonen (Nuancen)": {
+    fr: "7 zones (nuances)", es: "7 zonas (matices)", it: "7 zone (sfumature)", pl: "7 stref (niuanse)",
+    uk: "7 зон (нюанси)", ur: "7 حصے (باریک)", tr: "7 Bölge (Nüans)", ar: "7 مناطق (دقيقة)"
+  },
+  "Stufenlos (Profi)": {
+    fr: "Continu (Pro)", es: "Continuo (Pro)", it: "Continuo (Pro)", pl: "Płynnie (Pro)",
+    uk: "Плавно (Профі)", ur: "مسلسل (ماہر)", tr: "Kademesiz (Pro)", ar: "متدرّج (محترف)"
+  },
+  "3 Instrumente": {
+    fr: "3 instruments", es: "3 instrumentos", it: "3 strumenti", pl: "3 instrumenty",
+    uk: "3 інструменти", ur: "3 ساز", tr: "3 Enstrüman", ar: "3 آلات"
+  },
+  "Chor": {
+    fr: "Chœur", es: "Coro", it: "Coro", pl: "Chór",
+    uk: "Хор", ur: "کورس", tr: "Koro", ar: "جوقة"
+  },
+  "Percussion": {
+    fr: "Percussions", es: "Percusión", it: "Percussioni", pl: "Perkusjonalia",
+    uk: "Перкусія", ur: "پرکشن", tr: "Perküsyon", ar: "إيقاعات"
+  },
+  "Drums": {
+    fr: "Batterie", es: "Batería", it: "Batteria", pl: "Perkusja",
+    uk: "Ударні", ur: "ڈرمز", tr: "Davul", ar: "طبول"
+  },
+  "Soul / Funk": {
+    fr: "Soul / Funk", es: "Soul / Funk", it: "Soul / Funk", pl: "Soul / Funk",
+    uk: "Соул / Фанк", ur: "سول / فنک", tr: "Soul / Funk", ar: "سول / فانك"
+  },
+  "Acoustic Pop": {
+    fr: "Pop acoustique", es: "Pop acústico", it: "Pop acustico", pl: "Acoustic Pop",
+    uk: "Акустик-поп", ur: "اکوسٹک پاپ", tr: "Akustik Pop", ar: "بوب أكوستيك"
+  },
+  "Jazz / Bossa": {
+    fr: "Jazz / Bossa", es: "Jazz / Bossa", it: "Jazz / Bossa", pl: "Jazz / Bossa",
+    uk: "Джаз / Боса", ur: "جاز / بوسا", tr: "Caz / Bossa", ar: "جاز / بوسا"
+  },
+  "Kammer-Pop": {
+    fr: "Pop de chambre", es: "Pop de cámara", it: "Chamber Pop", pl: "Chamber Pop",
+    uk: "Камерний поп", ur: "چیمبر پاپ", tr: "Oda Pop", ar: "بوب حجرة"
+  },
+  "Studio-Mix": {
+    fr: "Mix studio", es: "Mezcla de estudio", it: "Mix da studio", pl: "Miks studyjny",
+    uk: "Студійний мікс", ur: "اسٹوڈیو مکس", tr: "Stüdyo Miksi", ar: "مزيج استوديو"
+  },
+  "Mitte (C)": {
+    fr: "Centre (C)", es: "Centro (C)", it: "Centro (C)", pl: "Środek (C)",
+    uk: "Центр (C)", ur: "درمیان (C)", tr: "Merkez (C)", ar: "الوسط (C)"
+  },
+  "Vollmix hören": {
+    fr: "Écouter le mix complet", es: "Escuchar mezcla completa", it: "Ascolta mix completo", pl: "Posłuchaj pełnego miksu",
+    uk: "Слухати повний мікс", ur: "مکمل مکس سنیں", tr: "Tam miksi dinle", ar: "استماع للمزيج الكامل"
+  },
+  "Solo: {inst}": {
+    fr: "Solo : {inst}", es: "Solo: {inst}", it: "Solo: {inst}", pl: "Solo: {inst}",
+    uk: "Соло: {inst}", ur: "سولو: {inst}", tr: "Solo: {inst}", ar: "منفرد: {inst}"
+  },
+  "Stereo-Position wählen": {
+    fr: "Choisir la position stéréo", es: "Elegir posición estéreo", it: "Scegli posizione stereo", pl: "Wybierz pozycję stereo",
+    uk: "Обрати стереопозицію", ur: "اسٹیریو مقام منتخب کریں", tr: "Stereo konumu seç", ar: "اختيار الموقع الستيريو"
+  },
+  "Position prüfen": {
+    fr: "Vérifier la position", es: "Comprobar posición", it: "Verifica posizione", pl: "Sprawdź pozycję",
+    uk: "Перевірити позицію", ur: "مقام جانچیں", tr: "Konumu kontrol et", ar: "تحقق من الموقع"
+  },
+  "Mix prüfen": {
+    fr: "Vérifier le mix", es: "Comprobar mezcla", it: "Verifica mix", pl: "Sprawdź miks",
+    uk: "Перевірити мікс", ur: "مکس جانچیں", tr: "Miksi kontrol et", ar: "تحقق من المزيج"
+  },
+  "Bühne komplett!": {
+    fr: "Scène complète !", es: "¡Escena completa!", it: "Palco completato!", pl: "Scena gotowa!",
+    uk: "Сцену розпізнано!", ur: "اسٹیج مکمل!", tr: "Sahne tamamlandı!", ar: "اكتمل المسرح الصوتي!"
+  },
+  "Tippe „Solo“ oder „Vollmix“, um die Position im Mix zu vergleichen.": {
+    fr: "Touche « Solo » ou « Mix complet » pour comparer la position dans le mix.",
+    es: "Toca «Solo» o «Mezcla completa» para comparar la posición en la mezcla.",
+    it: "Tocca «Solo» o «Mix completo» per confrontare la posizione nel mix.",
+    pl: "Dotknij „Solo” lub „Pełny miks”, aby porównać pozycję w miksie.",
+    uk: "Натисни «Соло» або «Повний мікс», щоб порівняти положення в міксі.",
+    ur: "مکس میں سمت کا موازنہ کرنے کے لیے ’سولو‘ یا ’مکمل مکس‘ دبائیں۔",
+    tr: "Miksteki konumu karşılaştırmak için «Solo» veya «Tam miks» düğmesine dokun.",
+    ar: "انقر على «منفرد» أو «المزيج الكامل» لمقارنة الموقع داخل المزيج."
+  },
+  "3 Instrumente orten": {
+    fr: "Localiser 3 instruments", es: "Ubicar 3 instrumentos", it: "Localizza 3 strumenti", pl: "Zlokalizuj 3 instrumenty",
+    uk: "Визнач 3 інструменти", ur: "3 ساز تلاش کریں", tr: "3 enstrümanı bul", ar: "حدّد 3 آلات"
+  },
+  "Wo sitzt: {inst}?": {
+    fr: "Où se situe : {inst} ?", es: "¿Dónde está: {inst}?", it: "Dov’è: {inst}?", pl: "Gdzie słychać: {inst}?",
+    uk: "Де звучить: {inst}?", ur: "{inst} کہاں ہے؟", tr: "{inst} nerede?", ar: "أين تقع: {inst}؟"
+  },
+  "Fokus-Hilfe aktiv: {inst} steht etwas weiter vorn im Mix.": {
+    fr: "Aide focus active : {inst} ressort un peu plus dans le mix.",
+    es: "Ayuda de foco activa: {inst} suena un poco más al frente.",
+    it: "Aiuto focus attivo: {inst} è leggermente più in primo piano.",
+    pl: "Pomoc fokusu aktywna: {inst} jest lekko wysunięty w miksie.",
+    uk: "Фокус-підказка активна: {inst} звучить трохи ближче в міксі.",
+    ur: "فوکس مدد فعال: {inst} مکس میں ذرا نمایاں ہے۔",
+    tr: "Odak yardımı aktif: {inst} mikste biraz daha öne alındı.",
+    ar: "مساعدة التركيز مفعّلة: {inst} أوضح قليلاً في المزيج."
+  },
+  "Wähle jedes Instrument und setze seine Position im Stereobild.": {
+    fr: "Choisis chaque instrument et place sa position dans le champ stéréo.",
+    es: "Elige cada instrumento y marca su posición en el campo estéreo.",
+    it: "Seleziona ogni strumento e imposta la sua posizione stereo.",
+    pl: "Wybierz każdy instrument i wskaż jego pozycję w panoramie.",
+    uk: "Обери кожен інструмент і вкажи його положення у стереополі.",
+    ur: "ہر ساز منتخب کریں اور اسٹیریو میں اس کی جگہ مقرر کریں۔",
+    tr: "Her enstrümanı seç ve stereo alandaki konumunu işaretle.",
+    ar: "اختر كل آلة وحدّد موقعها في المجال الستيريو."
+  },
+  "Höre den Mix und bestimme die Panorama-Position.": {
+    fr: "Écoute le mix et détermine la position dans le panorama.",
+    es: "Escucha la mezcla y determina la posición en el panorama.",
+    it: "Ascolta il mix e individua la posizione nel panorama.",
+    pl: "Posłuchaj miksu i wskaż pozycję w panoramie.",
+    uk: "Послухай мікс і визнач позицію в панорамі.",
+    ur: "مکس سنیں اور پینوراما میں سمت پہچانیں۔",
+    tr: "Miksi dinle ve panorama konumunu belirle.",
+    ar: "استمع إلى المزيج وحدّد موقع البانوراما."
+  },
+  "◄ Links": {
+    fr: "◄ Gauche", es: "◄ Izquierda", it: "◄ Sinistra", pl: "◄ Lewo",
+    uk: "◄ Ліво", ur: "◄ بائیں", tr: "◄ Sol", ar: "◄ يسار"
+  },
+  "Rechts ►": {
+    fr: "Droite ►", es: "Derecha ►", it: "Destra ►", pl: "Prawo ►",
+    uk: "Право ►", ur: "دائیں ►", tr: "Sağ ►", ar: "يمين ►"
+  },
+  "L / R Test": {
+    fr: "Test G / D", es: "Prueba I / D", it: "Test S / D", pl: "Test L / P",
+    uk: "Тест L / R", ur: "L / R ٹیسٹ", tr: "L / R Testi", ar: "اختبار L / R"
+  },
+  "Kurzer Links-/Rechts-Test für Kopfhörer und Stereo-Ausgabe": {
+    fr: "Court test gauche/droite pour le casque et la sortie stéréo",
+    es: "Prueba rápida izquierda/derecha para auriculares y salida estéreo",
+    it: "Breve test sinistra/destra per cuffie e uscita stereo",
+    pl: "Krótki test lewo/prawo dla słuchawek i wyjścia stereo",
+    uk: "Короткий тест ліво/право для навушників і стереовиходу",
+    ur: "ہیڈفونز اور اسٹیریو کے لیے مختصر بائیں/دائیں ٹیسٹ",
+    tr: "Kulaklık ve stereo çıkış için hızlı sol/sağ testi",
+    ar: "اختبار سريع لليسار واليمين للسماعات ومخرج الستيريو"
+  },
+  "Richtig geortet!": {
+    fr: "Bien localisé !", es: "¡Ubicado con precisión!", it: "Individuato con precisione!", pl: "Świetnie zlokalizowano!",
+    uk: "Точно визначено!", ur: "درست سمت پہچانی!", tr: "Tam isabet konum!", ar: "تحديد دقيق!"
+  },
+  "Nicht ganz ({chosen}) – hör nochmal genau hin!": {
+    fr: "Pas tout à fait ({chosen}) — réécoute attentivement !",
+    es: "No del todo ({chosen}) — ¡escucha de nuevo con atención!",
+    it: "Non proprio ({chosen}) — riascolta con attenzione!",
+    pl: "Jeszcze nie ({chosen}) — posłuchaj jeszcze raz uważnie!",
+    uk: "Не зовсім ({chosen}) — послухай ще раз уважно!",
+    ur: "بالکل درست نہیں ({chosen}) — دوبارہ غور سے سنیں!",
+    tr: "Tam değil ({chosen}) — tekrar dikkatle dinle!",
+    ar: "ليس تماماً ({chosen}) — استمع مرة أخرى بتركيز!"
+  },
+  "Noch nicht ganz – probiere es nochmal.": {
+    fr: "Pas encore — essaie encore une fois.", es: "Aún no — inténtalo de nuevo.", it: "Non ancora — riprova.", pl: "Jeszcze nie — spróbuj ponownie.",
+    uk: "Ще не зовсім — спробуй ще раз.", ur: "ابھی درست نہیں — دوبارہ کوشش کریں۔", tr: "Henüz değil — tekrar dene.", ar: "ليس بعد — حاول مجدداً."
+  },
+  "Punktlandung! {target}": {
+    fr: "En plein dans le mille ! {target}", es: "¡Exacto! {target}", it: "Centro perfetto! {target}", pl: "Strzał w dziesiątkę! {target}",
+    uk: "Точно в ціль! {target}", ur: "بالکل عین نشانے پر! {target}", tr: "Tam isabet! {target}", ar: "في الصميم! {target}"
+  },
+  "Stark! Dein Tipp: {guess} · Ziel: {target} (±{diff} %)": {
+    fr: "Bien joué ! Ton choix : {guess} · Cible : {target} (±{diff} %)",
+    es: "¡Muy bien! Tu respuesta: {guess} · Objetivo: {target} (±{diff} %)",
+    it: "Ottimo! La tua scelta: {guess} · Obiettivo: {target} (±{diff}%)",
+    pl: "Świetnie! Twój typ: {guess} · Cel: {target} (±{diff}%)",
+    uk: "Чудово! Твій вибір: {guess} · Ціль: {target} (±{diff}%)",
+    ur: "زبردست! آپ کا اندازہ: {guess} · ہدف: {target} (±{diff}%)",
+    tr: "Harika! Tahminin: {guess} · Hedef: {target} (±%{diff})",
+    ar: "رائع! تخمينك: {guess} · الهدف: {target} (±{diff}%)"
+  },
+  "etwas weiter rechts": {
+    fr: "un peu plus à droite", es: "un poco más a la derecha", it: "un po’ più a destra", pl: "nieco bardziej w prawo",
+    uk: "трохи правіше", ur: "تھوڑا اور دائیں جانب", tr: "biraz daha sağda", ar: "إلى اليمين قليلاً"
+  },
+  "etwas weiter links": {
+    fr: "un peu plus à gauche", es: "un poco más a la izquierda", it: "un po’ più a sinistra", pl: "nieco bardziej w lewo",
+    uk: "трохи лівіше", ur: "تھوڑا اور بائیں جانب", tr: "biraz daha solda", ar: "إلى اليسار قليلاً"
+  },
+  "Fast! Das Instrument sitzt {hint}.": {
+    fr: "Presque ! L’instrument se trouve {hint}.",
+    es: "¡Casi! El instrumento está {hint}.",
+    it: "Quasi! Lo strumento si trova {hint}.",
+    pl: "Blisko! Instrument znajduje się {hint}.",
+    uk: "Майже! Інструмент звучить {hint}.",
+    ur: "قریب تھے! ساز {hint} ہے۔",
+    tr: "Çok yakın! Enstrüman {hint}.",
+    ar: "قريب! الآلة تقع {hint}."
+  },
+  "Noch etwas daneben – korrigiere den Regler.": {
+    fr: "Encore un peu à côté — ajuste le curseur.", es: "Un poco desviado — ajusta el control.", it: "Ancora leggermente fuori — regola il cursore.", pl: "Nieco obok — skoryguj suwak.",
+    uk: "Ще трохи повз — підкоригуй повзунок.", ur: "تھوڑا فرق ہے — سلائیڈر درست کریں۔", tr: "Biraz dışarıda — sürgüyü düzelt.", ar: "بعيد قليلاً — عدّل المنزلق."
+  },
+  "Alle 3 Instrumente sitzen exakt an ihrem Platz!": {
+    fr: "Les 3 instruments sont exactement à leur place !",
+    es: "¡Los 3 instrumentos están exactamente en su sitio!",
+    it: "Tutti e 3 gli strumenti sono esattamente al loro posto!",
+    pl: "Wszystkie 3 instrumenty są dokładnie na swoim miejscu!",
+    uk: "Усі 3 інструменти точно на своїх місцях!",
+    ur: "تینوں ساز بالکل اپنی درست جگہ پر ہیں!",
+    tr: "3 enstrüman da tam yerinde!",
+    ar: "جميع الآلات الثلاث في موقعها الصحيح تماماً!"
+  },
+  "{ok} von {total} richtig – korrigiere die markierten Instrumente!": {
+    fr: "{ok} sur {total} justes — corrige les instruments marqués !",
+    es: "{ok} de {total} correctos — ¡corrige los instrumentos marcados!",
+    it: "{ok} su {total} corretti — correggi gli strumenti evidenziati!",
+    pl: "{ok} z {total} dobrze — popraw zaznaczone instrumenty!",
+    uk: "{ok} із {total} правильно — виправ позначені інструменти!",
+    ur: "{total} میں سے {ok} درست — نشان زد سازوں کو درست کریں!",
+    tr: "{total} enstrümandan {ok} doğru — işaretli enstrümanları düzelt!",
+    ar: "{ok} من {total} صحيحة — صحّح الآلات المحددة!"
+  },
+  "Ordne die 3 Instrumente im Panorama ein:": {
+    fr: "Place les 3 instruments dans le panorama :", es: "Ubica los 3 instrumentos en el panorama:", it: "Posiziona i 3 strumenti nel panorama:", pl: "Rozmieść 3 instrumenty w panoramie:",
+    uk: "Розмісти 3 інструменти в панорамі:", ur: "پینوراما میں 3 سازوں کی جگہ چنیں:", tr: "3 enstrümanı panoramaya yerleştir:", ar: "رتّب الآلات الثلاث في البانوراما:"
+  },
+  "Schiebe den Regler auf die gehörte Position:": {
+    fr: "Fais glisser le curseur vers la position entendue :", es: "Desliza el control hasta la posición que oyes:", it: "Sposta il cursore sulla posizione che senti:", pl: "Przesuń suwak na słyszaną pozycję:",
+    uk: "Пересунь повзунок на почуту позицію:", ur: "سلائیڈر کو سُنے ہوئے مقام پر لے جائیں:", tr: "Sürgüyü duyduğun konuma kaydır:", ar: "حرّك المنزلق إلى الموقع الذي تسمعه:"
+  },
+  "Wo sitzt das gesuchte Instrument im Stereobild?": {
+    fr: "Où se situe l’instrument recherché dans l’image stéréo ?",
+    es: "¿Dónde se sitúa el instrumento buscado en la imagen estéreo?",
+    it: "Dove si trova lo strumento cercato nell’immagine stereo?",
+    pl: "Gdzie w panoramie znajduje się szukany instrument?",
+    uk: "Де в стереополі звучить шуканий інструмент?",
+    ur: "مطلوبہ ساز اسٹیریو میں کہاں سنائی دے رہا ہے؟",
+    tr: "Aranan enstrüman stereo alanda nerede duruyor?",
+    ar: "أين تقع الآلة المطلوبة في المجال الستيريو؟"
+  }
+});
+
+registerColocatedPhrases({
+  "Hart Links": {
+    fr: "Tout à gauche", es: "Extremo izq.", it: "Tutto a sin.", pl: "Skrajnie lewo",
+    uk: "Крайньо ліво", ur: "مکمل بائیں", tr: "Tam Sol", ar: "أقصى اليسار"
+  },
+  "Halblinks": {
+    fr: "Mi-gauche", es: "Semi-izq.", it: "Mezza sin.", pl: "Pół-lewo",
+    uk: "Напівліво", ur: "نیم بائیں", tr: "Yarı Sol", ar: "نصف يسار"
+  },
+  "Mitte": {
+    fr: "Centre", es: "Centro", it: "Centro", pl: "Środek",
+    uk: "Центр", ur: "درمیان", tr: "Merkez", ar: "الوسط"
+  },
+  "Halbrechts": {
+    fr: "Mi-droite", es: "Semi-der.", it: "Mezza des.", pl: "Pół-prawo",
+    uk: "Напівправо", ur: "نیم دائیں", tr: "Yarı Sağ", ar: "نصف يمين"
+  },
+  "Hart Rechts": {
+    fr: "Tout à droite", es: "Extremo der.", it: "Tutto a des.", pl: "Skrajnie prawo",
+    uk: "Крайньо право", ur: "مکمل دائیں", tr: "Tam Sağ", ar: "أقصى اليمين"
+  },
+  "Außen": {
+    fr: "Large", es: "Extremo", it: "Esterno", pl: "Skrajnie",
+    uk: "Крайньо", ur: "باہر", tr: "Geniş", ar: "طرفي"
+  },
+  "Mittel": {
+    fr: "Moyen", es: "Medio", it: "Medio", pl: "Średnio",
+    uk: "Середньо", ur: "درمیانی", tr: "Orta", ar: "متوسط"
+  },
+  "Leicht": {
+    fr: "Léger", es: "Suave", it: "Leggero", pl: "Lekko",
+    uk: "Легко", ur: "ہلکا", tr: "Hafif", ar: "خفيف"
+  }
+});

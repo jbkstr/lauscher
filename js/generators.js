@@ -414,6 +414,8 @@ function generateExercise() {
     generateProdToneExercise();
   } else if (state.settings.mode === "prod-eq-noise") {
     generateProdEqNoiseExercise();
+  } else if (state.settings.mode === "prod-soundstage") {
+    if (typeof generateProdSoundstageExercise === "function") generateProdSoundstageExercise();
   } else if (state.settings.mode === "modes-scale") {
     generateModesScaleExercise();
   } else if (state.settings.mode === "modes-char") {
@@ -3246,6 +3248,19 @@ function refreshExerciseLocalization(ex) {
       ex.bars[1].symbol = def.symbol;
       ex.bars[1].short = def.short;
       ex.bars[1].label = def.label;
+    }
+    return;
+  }
+
+  if (ex.type === "prod-soundstage") {
+    if (typeof getSoundstageStyleLabel === "function") {
+      ex.keyName = getSoundstageStyleLabel(ex.styleId);
+    }
+    if (ex.targetItem && typeof getSoundstageInstrumentLabel === "function" && typeof formatSoundstagePanLabel === "function") {
+      const instLbl = getSoundstageInstrumentLabel(ex.targetInstrumentId);
+      ex.targetItem.label = `${instLbl}: ${formatSoundstagePanLabel(ex.targetItem.pct)}`;
+      ex.targetItem.desc = `${instLbl} • ${formatSoundstagePanLabel(ex.targetItem.pct)}`;
+      if (ex.bars?.[0]) ex.bars[0].symbol = instLbl;
     }
     return;
   }

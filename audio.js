@@ -649,7 +649,7 @@ class EarLabSampledInstrument {
       }
 
       src.connect(envGain);
-      connectAudioNodeToTarget(envGain, this.targetNode);
+      connectAudioNodeToTarget(envGain, envOverride?.outputNode || this.targetNode);
 
       const voice = {
         src,
@@ -861,7 +861,7 @@ class EarLabNativeSynth {
         gp.linearRampToValueAtTime(0, fadeEnd);
       }
 
-      connectAudioNodeToTarget(envGain, this.targetNode);
+      connectAudioNodeToTarget(envGain, envOverride?.outputNode || this.targetNode);
 
       const voice = {
         oscs,
@@ -2106,6 +2106,10 @@ class AudioEngine {
 
     this.activeDemoNodes.forEach(entry => {
       try {
+        if (entry.soundstageBus) {
+          this.stopSoundstageBusEntry(entry);
+          return;
+        }
         if (entry.noise) {
           this.stopNoiseEntryNow(entry);
           return;
@@ -3294,10 +3298,11 @@ class AudioEngine {
   /**
    * Nativer Percussion-Sample-Player mit 1-ms-Attack-Rampe gegen Nulldurchgangs-Clicks.
    */
-  playPercussionSample(entry, when, gainVal, rate = 1.0) {
+  playPercussionSample(entry, when, gainVal, rate = 1.0, outputOverride = null) {
     const buffer = entry?.buffer || entry;
     const trimOff = entry?.trimOffsetSec || 0;
-    if (!buffer || !this.percSampleRawCtx || !this.percSampleGain) return false;
+    const targetOut = outputOverride || this.percSampleGain;
+    if (!buffer || !this.percSampleRawCtx || !targetOut) return false;
     const rawCtx = this.percSampleRawCtx;
     const startAt = Math.max(when, (rawCtx.currentTime || 0) + 0.006);
     const src = rawCtx.createBufferSource();
@@ -3310,7 +3315,7 @@ class AudioEngine {
     gainNode.gain.linearRampToValueAtTime(peak, startAt + 0.0015);
 
     src.connect(gainNode);
-    gainNode.connect(this.percSampleGain);
+    gainNode.connect(targetOut);
 
     src.onended = () => {
       try { src.disconnect(); } catch (_) {}
@@ -3330,9 +3335,10 @@ class AudioEngine {
   /**
    * Schlanker nativer Percussion-Synthesizer (für Toms/Congas/Timpani sowie als Sample-Fallback).
    */
-  triggerNativePercussionSynth(kind, when, vel) {
+  triggerNativePercussionSynth(kind, when, vel, outputOverride = null) {
     const rawCtx = this.rawCtx;
-    if (!rawCtx || !this.masterGain) return;
+    const targetOut = outputOverride || this.masterGain;
+    if (!rawCtx || !targetOut) return;
     const startAt = Math.max(when, (rawCtx.currentTime || 0) + 0.006);
 
     const playMembrane = (baseNote, dur = 0.22, octaves = 3.2, level = 0.72) => {
@@ -3350,7 +3356,7 @@ class AudioEngine {
       gain.gain.linearRampToValueAtTime(0, startAt + dur + 0.01);
 
       osc.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(targetOut);
       osc.onended = () => {
         try { osc.disconnect(); } catch (_) {}
         try { gain.disconnect(); } catch (_) {}
@@ -3375,7 +3381,7 @@ class AudioEngine {
 
       src.connect(filter);
       filter.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(targetOut);
       src.onended = () => {
         try { src.disconnect(); } catch (_) {}
         try { filter.disconnect(); } catch (_) {}
@@ -3396,7 +3402,7 @@ class AudioEngine {
       gain.gain.exponentialRampToValueAtTime(0.0005, startAt + dur);
       gain.gain.linearRampToValueAtTime(0, startAt + dur + 0.01);
       osc.connect(gain);
-      gain.connect(this.masterGain);
+      gain.connect(targetOut);
       osc.onended = () => {
         try { osc.disconnect(); } catch (_) {}
         try { gain.disconnect(); } catch (_) {}
@@ -3445,7 +3451,7 @@ class AudioEngine {
     }
   }
 
-  triggerPercussion(kind, scheduledTime = null, velocity = 1) {
+  triggerPercussion(kind, scheduledTime = null, velocity = 1, outputOverride = null) {
     if (!this.isInitialized || !this.rawCtx) return;
     if ((this.rawCtx.state === "suspended" || this.rawCtx.state === "interrupted") && typeof this.rawCtx.resume === "function") {
       try { Promise.resolve(this.rawCtx.resume()).catch(() => {}); } catch (_) {}
@@ -3479,12 +3485,12 @@ class AudioEngine {
       };
       const spec = sampleTable[kind];
       const sampleEntry = spec ? this.percSamples[spec.key] : null;
-      if (sampleEntry && this.playPercussionSample(sampleEntry, when, vel * spec.gain, spec.rate)) {
+      if (sampleEntry && this.playPercussionSample(sampleEntry, when, vel * spec.gain, spec.rate, outputOverride)) {
         return;
       }
     }
 
-    this.triggerNativePercussionSynth(kind, when, vel);
+    this.triggerNativePercussionSynth(kind, when, vel, outputOverride);
   }
 
   /**
@@ -3508,6 +3514,200 @@ class AudioEngine {
         this.triggerPercussion(kind, targetAudioTime, vel !== undefined ? vel : 1);
       }, timerDelay);
     });
+  }
+
+  stopSoundstageBusEntry(entry) {
+    if (!entry || !entry.soundstageBus) return;
+    const rawCtx = this.rawCtx;
+    const now = rawCtx?.currentTime || 0;
+    try {
+      if (entry.outGain?.gain && rawCtx) {
+        entry.outGain.gain.cancelScheduledValues(now);
+        entry.outGain.gain.setTargetAtTime(0, now, 0.008);
+      }
+    } catch (_) {}
+    setTimeout(() => {
+      try { entry.monoInput?.disconnect(); } catch (_) {}
+      try { entry.panner?.disconnect(); } catch (_) {}
+      try { entry.outGain?.disconnect(); } catch (_) {}
+      try { entry.revSend?.disconnect(); } catch (_) {}
+    }, 80);
+  }
+
+  createSoundstageTrackBus(pan = 0, gainVal = 0.85, reverbSendVal = 0.12) {
+    const rawCtx = this.rawCtx;
+    if (!rawCtx || !this.masterGain) return null;
+
+    // Mono-Summierung vor dem Panner, damit auch Stereo-Samples (z. B. Klavier) punktgenau ortbar sind
+    const monoInput = rawCtx.createGain();
+    monoInput.gain.value = 1.0;
+    try {
+      monoInput.channelCount = 1;
+      monoInput.channelCountMode = "explicit";
+      monoInput.channelInterpretation = "speakers";
+    } catch (_) {}
+
+    const clampedPan = Math.max(-1, Math.min(1, Number(pan) || 0));
+    let panner = null;
+    if (typeof rawCtx.createStereoPanner === "function") {
+      panner = rawCtx.createStereoPanner();
+      panner.pan.value = clampedPan;
+    }
+
+    const outGain = rawCtx.createGain();
+    outGain.gain.value = Math.max(0.01, Math.min(1.3, Number(gainVal) || 0.8));
+
+    if (panner) {
+      monoInput.connect(panner);
+      panner.connect(outGain);
+    } else {
+      monoInput.connect(outGain);
+    }
+    outGain.connect(this.masterGain);
+
+    let revSend = null;
+    if (this.stemReverbBusGain && reverbSendVal > 0.005) {
+      revSend = rawCtx.createGain();
+      revSend.gain.value = Math.min(0.28, reverbSendVal);
+      outGain.connect(revSend);
+      revSend.connect(this.stemReverbBusGain);
+    }
+
+    const entry = { soundstageBus: true, monoInput, panner, outGain, revSend };
+    this.activeDemoNodes.push(entry);
+    return entry;
+  }
+
+  prefetchSoundstageStems(stems = ["piano", "guitar", "bass", "strings", "brass", "voice"]) {
+    if (typeof this.prefetchStem !== "function") return;
+    (Array.isArray(stems) ? stems : []).forEach(stemKey => {
+      if (SAMPLED_STEM_CONFIG[stemKey]) {
+        try { this.prefetchStem(stemKey); } catch (_) {}
+      }
+    });
+  }
+
+  /**
+   * Spielt einen mehrspurigen Soundstage-Mix mit eigenem Stereo-Panning je Instrumentenspur ab,
+   * ohne den persönlichen Mixer des Nutzers zu verändern.
+   */
+  playSoundstageMix(arrangement, options = {}) {
+    if (!this.isInitialized || !this.rawCtx || !arrangement || !Array.isArray(arrangement.tracks)) return 0;
+    if ((this.rawCtx.state === "suspended" || this.rawCtx.state === "interrupted") && typeof this.rawCtx.resume === "function") {
+      try { Promise.resolve(this.rawCtx.resume()).catch(() => {}); } catch (_) {}
+    }
+
+    const currentId = this.playbackId;
+    const bpm = Math.max(60, Math.min(160, Number(arrangement.bpm) || 100));
+    const beatSec = 60 / bpm;
+    const lookaheadMs = 120;
+    const baseAudioTime = this.getAudioTime() + Math.max(0.06, this.getScheduleLookaheadSec());
+    const soloTrackId = options.soloTrackId || null;
+    const focusTrackId = options.focusTrackId || null;
+
+    const tracks = soloTrackId
+      ? arrangement.tracks.filter(t => t && t.id === soloTrackId)
+      : arrangement.tracks;
+
+    if (!tracks.length) return 0;
+
+    // Gesamt-Pegelausgleich je nach Anzahl gleichzeitiger Spuren
+    const activeCount = tracks.length;
+    const mixScale = activeCount <= 1 ? 0.96 : Math.max(0.46, Math.min(0.84, 1 / Math.pow(activeCount / 1.5, 0.44)));
+
+    const buses = new Map();
+    tracks.forEach(track => {
+      if (!track || !Array.isArray(track.events) || !track.events.length) return;
+      const isFocused = !focusTrackId || track.id === focusTrackId;
+      const duckFactor = isFocused ? 1.0 : 0.38;
+      const stemMult = SAMPLED_STEM_CONFIG[track.stem]?.fallbackMult || 0.78;
+      const baseGain = (Number.isFinite(track.gain) ? track.gain : 0.85) * stemMult * mixScale * duckFactor;
+      const revVal = track.stem === "bass" || track.stem === "percussion" ? 0.04 : 0.12;
+      const bus = this.createSoundstageTrackBus(track.pan || 0, baseGain, revVal);
+      if (bus) buses.set(track.id, bus);
+    });
+
+    let maxEndSec = Number(arrangement.durationSec) || 4.8;
+
+    tracks.forEach(track => {
+      const bus = buses.get(track.id);
+      if (!bus) return;
+      const isPerc = track.stem === "percussion";
+      const inst = !isPerc ? this[track.stem] : null;
+      if (!isPerc && !inst) return;
+
+      track.events.forEach(ev => {
+        const startSec = Math.max(0, (Number(ev.beat) || 0) * beatSec);
+        const durSec = Math.max(0.12, (Number(ev.durBeats) || 0.5) * beatSec);
+        const endSec = startSec + durSec;
+        if (endSec > maxEndSec) maxEndSec = endSec;
+
+        const targetAudioTime = baseAudioTime + startSec;
+        const timerDelayMs = Math.max(0, Math.round(startSec * 1000) - lookaheadMs);
+        const vel = Number.isFinite(ev.vel) ? Math.max(0.12, Math.min(1, ev.vel)) : 0.78;
+
+        this.registerTimer(() => {
+          if (!this.isInitialized || this.playbackId !== currentId) return;
+          if (isPerc) {
+            this.triggerPercussion(ev.percKind || "hat", targetAudioTime, vel, bus.monoInput);
+          } else {
+            let playNotes = Array.isArray(ev.notes) ? ev.notes : [ev.notes];
+            if (track.stem === "guitar" && ev.guitarVoicing && playNotes.length >= 3) {
+              const voicing = getGuitarChordVoicing(playNotes, ev.bassNote || null);
+              if (voicing && voicing.length) playNotes = voicing;
+            }
+            const chordVel = playNotes.length > 1
+              ? Math.min(1, 0.96 / Math.sqrt(playNotes.length)) * vel
+              : vel;
+            inst.triggerAttackRelease(playNotes, durSec, targetAudioTime, chordVel, {
+              outputNode: bus.monoInput,
+              dynamic: vel
+            });
+          }
+        }, timerDelayMs);
+      });
+    });
+
+    const totalMs = Math.round((maxEndSec + 0.35) * 1000);
+    if (typeof options.onEnded === "function") {
+      this.registerTimer(() => {
+        if (this.playbackId !== currentId) return;
+        options.onEnded();
+      }, totalMs);
+    }
+    return totalMs;
+  }
+
+  /**
+   * Kurzer Stereo-Test (weicher Ton links, dann rechts), damit Nutzer ihre Kopfhörer prüfen können.
+   */
+  playStereoLRCheck(onSideChange = null, onDone = null) {
+    if (!this.isInitialized || !this.rawCtx) return;
+    this.stopPlayback();
+    const currentId = this.playbackId;
+    const busL = this.createSoundstageTrackBus(-0.95, 0.85, 0.08);
+    const busR = this.createSoundstageTrackBus(0.95, 0.85, 0.08);
+    if (!busL || !busR) return;
+
+    const inst = this.piano || this.guitar;
+    const now = this.getAudioTime() + 0.04;
+    if (typeof onSideChange === "function") onSideChange("L");
+    if (inst) {
+      inst.triggerAttackRelease(["C5"], 0.42, now, 0.78, { outputNode: busL.monoInput, dynamic: 0.75 });
+    }
+    this.registerTimer(() => {
+      if (this.playbackId !== currentId) return;
+      if (typeof onSideChange === "function") onSideChange("R");
+      const tR = this.getAudioTime() + 0.03;
+      if (inst) {
+        inst.triggerAttackRelease(["G5"], 0.48, tR, 0.78, { outputNode: busR.monoInput, dynamic: 0.75 });
+      }
+    }, 520);
+    this.registerTimer(() => {
+      if (this.playbackId !== currentId) return;
+      if (typeof onSideChange === "function") onSideChange("");
+      if (typeof onDone === "function") onDone();
+    }, 1150);
   }
 
   registerTimer(callback, delayMs) {

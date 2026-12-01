@@ -729,6 +729,10 @@ document.addEventListener("DOMContentLoaded", () => {
       if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(ex);
       return;
     }
+    if (mode === "prod-soundstage") {
+      if (typeof triggerSoundstageLRCheck === "function") triggerSoundstageLRCheck();
+      return;
+    }
     await ensureAudioReady();
 
     if (mode === "rhythm-tap") {

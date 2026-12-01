@@ -1867,6 +1867,15 @@ function getChoiceItem(exType, choiceKey) {
   if (exType === "prod-tone" || exType === "prod-eq-noise") {
     return getLocalizedProdFreq(choiceKey);
   }
+  if (exType === "prod-soundstage" && typeof getSoundstageZoneDef === "function") {
+    const z = getSoundstageZoneDef(choiceKey, state?.currentExercise?.level || 2);
+    return {
+      key: z.key,
+      symbol: z.short,
+      short: z.short,
+      label: typeof formatSoundstagePanLabel === "function" ? formatSoundstagePanLabel(z.pct) : z.short
+    };
+  }
   if (exType.startsWith("modes-")) {
     return getLocalizedModeDef(choiceKey);
   }

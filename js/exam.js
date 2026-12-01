@@ -43,6 +43,7 @@ function getLocalizedExamModeName(mode) {
     "rhythm-groove": tr("Grooves & Mikro-Timing", "Grooves & Micro-Timing"),
     "prod-tone": tr("Isolierte Frequenzen", "Isolated Frequencies"),
     "prod-eq-noise": tr("EQ-Boost im Pink Noise", "EQ Boost in Pink Noise"),
+    "prod-soundstage": tr("Stereobild & Panorama", "Soundstage & Panorama"),
     "notation-treble": tr("Violinschlüssel", "Treble Clef"),
     "notation-bass": tr("Bassschlüssel", "Bass Clef"),
     "notation-alto": tr("Altschlüssel", "Alto Clef"),
@@ -1140,6 +1141,16 @@ function buildExamChoiceSnapshot(ex, chosenKey) {
       chosenFreqHz: chosenDef?.freqHz || null,
       q: ex.q || 2.8,
       boostDb: ex.boostDb || 4,
+      chosenKey: chosenKey,
+      targetKey: targetKey
+    };
+  }
+  if (type === "prod-soundstage") {
+    return {
+      type: "prod-soundstage",
+      arrangement: ex.arrangement,
+      targetInstrumentId: ex.targetInstrumentId,
+      targetPct: ex.targetItem?.pct ?? 0,
       chosenKey: chosenKey,
       targetKey: targetKey
     };
@@ -3032,6 +3043,12 @@ function playSingleExamReviewSnapshot(snap, side) {
       });
     }
     return 1220;
+  }
+
+  if (type === "prod-soundstage" && snap.arrangement) {
+    const soloId = side === "target" ? snap.targetInstrumentId : null;
+    const totalMs = audioEngine.playSoundstageMix(snap.arrangement, { soloTrackId: soloId });
+    return Math.min(3400, totalMs || 2600);
   }
 
   if (type === "midi-interval") {

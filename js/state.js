@@ -49,6 +49,7 @@ class AppState {
       rhythmGrooveDifficulty: 1,
       prodToneDifficulty: 1,
       prodEqNoiseDifficulty: 1,
+      prodSoundstageDifficulty: 1,
       modesScaleDifficulty: 1,
       modesCharDifficulty: 1,
       modesCadenceDifficulty: 1,
@@ -303,10 +304,20 @@ class AppState {
   }
 
   setProdLevel(subMode, level) {
-    const lvl = Math.max(1, Math.min(3, parseInt(level, 10) || 1));
+    const maxLvl = subMode === "prod-soundstage" ? 4 : 3;
+    const lvl = Math.max(1, Math.min(maxLvl, parseInt(level, 10) || 1));
     this.settings.mode = subMode;
     if (subMode === "prod-tone") this.settings.prodToneDifficulty = lvl;
     else if (subMode === "prod-eq-noise") this.settings.prodEqNoiseDifficulty = lvl;
+    else if (subMode === "prod-soundstage") {
+      this.settings.prodSoundstageDifficulty = lvl;
+      if (!this.exam?.active && !this.listenOnly?.active) {
+        this.settings.loop = true;
+        if (typeof document !== "undefined") {
+          document.getElementById("loopToggleBtn")?.classList.add("btn-active");
+        }
+      }
+    }
     this.updateHeaderSubtext();
     this.updateQuickStartLabel();
   }
@@ -447,6 +458,17 @@ class AppState {
       const lvl = this.settings.prodEqNoiseDifficulty || 1;
       const prefix = includeCategory ? tr("Produktion: EQ im Noise", "Production: Pink Noise EQ") : tr("EQ im Noise", "Pink Noise EQ");
       return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("Breiter EQ", "Wide EQ")})`;
+    }
+    if (this.settings.mode === "prod-soundstage") {
+      const names = {
+        1: tr("5 Zonen", "5 Zones"),
+        2: tr("7 Zonen (Nuancen)", "7 Zones (Nuanced)"),
+        3: tr("Stufenlos (Profi)", "Continuous (Pro)"),
+        4: tr("3 Instrumente", "3 Instruments")
+      };
+      const lvl = this.settings.prodSoundstageDifficulty || 1;
+      const prefix = includeCategory ? tr("Stereobild & Panorama", "Soundstage & Panorama") : tr("Stereobild & Panorama", "Soundstage & Panorama");
+      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("5 Zonen", "5 Zones")})`;
     }
     if (this.settings.mode === "modes-scale") {
       const lvl = this.settings.modesScaleDifficulty || 1;

@@ -1296,7 +1296,7 @@ const PROFILE_FOCUS_OPTIONS = {
   melody:     { key: "melody",     label: "Melodie & Gehör",      hint: "Solfège & Melodie-Linien üben",    mode: "melody" },
   rhythm:     { key: "rhythm",     label: "Rhythmus & Groove",    hint: "Metrum, Klopfen & Mikro-Timing",   mode: "rhythm-tap" },
   notation:   { key: "notation",   label: "Notation & Lesen",     hint: "Violin-, Bass-, Altschlüssel & Hilfslinien", mode: "notation-treble" },
-  production: { key: "production", label: "Produktion & Mixing",  hint: "Frequenzen & EQ im Noise üben",    mode: "prod-eq-noise" },
+  production: { key: "production", label: "Produktion & Mixing",  hint: "Frequenzen, EQ im Noise & Stereobild üben",    mode: "prod-eq-noise" },
   modes:      { key: "modes",      label: "Tonleitern & Modi",    hint: "Kirchentonarten & Charaktertöne",  mode: "modes-scale" }
 };
 const PROFILE_FOCUS_CATEGORY_MAP = {
@@ -1425,8 +1425,9 @@ const MIX_MODE_CATALOG = {
   "rhythm-dictation":      { label: "Rhythmus • Diktat",            levels: [1, 2, 3, 4] },
   "rhythm-tap":            { label: "Rhythmus • Nachklopfen",       levels: [1, 2, 3, 4] },
   "rhythm-groove":         { label: "Rhythmus • Groove",            levels: [1, 2, 3, 4] },
-  "prod-tone":             { label: "Produktion • Frequenzen",      levels: [1, 2, 3] },
-  "prod-eq-noise":         { label: "Produktion • EQ im Noise",     levels: [1, 2, 3] },
+  "prod-tone":             { label: "Frequenzen • Reinton",          levels: [1, 2, 3] },
+  "prod-eq-noise":         { label: "EQ • Boost im Noise",           levels: [1, 2, 3] },
+  "prod-soundstage":       { label: "Stereobild & Panorama",         levels: [1, 2, 3, 4] },
   "modes-scale":           { label: "Modi • Tonleitern erkennen",   levels: [1, 2, 3] },
   "modes-char":            { label: "Modi • Charakterton",          levels: [1, 2, 3] },
   "modes-cadence":         { label: "Modi • Kadenzen & Akkordpendel",      levels: [1, 2] },
@@ -2162,6 +2163,17 @@ const EXAM_CATEGORY_LEVELS = {
         },
         modes: ["prod-tone", "prod-eq-noise"],
         apply: { prodToneDifficulty: 3, prodEqNoiseDifficulty: 3 }
+      },
+      {
+        id: "prod_l4",
+        levelNumber: 4,
+        title: { de: "Stufe 4 • Stereobild & Panorama", en: "Level 4 • Soundstage & Panorama" },
+        desc: {
+          de: "Instrumente im 7-Zonen-Stereobild voller Studio-Mixes orten",
+          en: "Pinpoint instruments across 7 stereo zones inside full studio mixes"
+        },
+        modes: ["prod-soundstage"],
+        apply: { prodSoundstageDifficulty: 2 }
       }
     ]
   },
@@ -2763,6 +2775,7 @@ const PRACTICE_LEVEL_KEYS = {
   rhythmGrooveDifficulty: "rhythm-groove",
   prodToneDifficulty: "prod-tone",
   prodEqNoiseDifficulty: "prod-eq-noise",
+  prodSoundstageDifficulty: "prod-soundstage",
   modesScaleDifficulty: "modes-scale",
   modesCharDifficulty: "modes-char",
   modesCadenceDifficulty: "modes-cadence",
@@ -3066,6 +3079,7 @@ const MODE_CATEGORY_MAP = {
   "rhythm-groove":         "rhythm",
   "prod-tone":             "production",
   "prod-eq-noise":         "production",
+  "prod-soundstage":       "production",
   "modes-scale":           "modes",
   "modes-char":            "modes",
   "modes-cadence":         "modes",

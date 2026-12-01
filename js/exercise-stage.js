@@ -549,6 +549,7 @@ function getAchievementExerciseLevel(ex, mode) {
   if (mode === "rhythm-groove") return s.rhythmGrooveDifficulty;
   if (mode === "prod-tone") return s.prodToneDifficulty;
   if (mode === "prod-eq-noise") return s.prodEqNoiseDifficulty;
+  if (mode === "prod-soundstage") return s.prodSoundstageDifficulty;
   if (mode === "modes-scale") return s.modesScaleDifficulty;
   if (mode === "modes-char") return s.modesCharDifficulty;
   if (mode === "modes-cadence") return s.modesCadenceDifficulty;
@@ -609,7 +610,8 @@ function recordExerciseStreakSuccess(ex) {
       isBlindTap: mode === "rhythm-tap" && Boolean(ex.blind),
       isMinorCadence: (mode === "cadence" && ex.tonality === "minor") || state?.settings?.mode === "cadence-minor",
       isOddMeter: mode === "rhythm-meter" && (meterKey === "5/4" || meterKey === "7/8"),
-      isMaxLevel: isAchievementExerciseMaxLevel(ex, mode)
+      isMaxLevel: isAchievementExerciseMaxLevel(ex, mode),
+      isSoundstagePerfectMulti: mode === "prod-soundstage" && ex.level === 4 && Boolean(ex.soundstagePerfectMulti)
     });
   }
   return {

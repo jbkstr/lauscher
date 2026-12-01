@@ -648,7 +648,7 @@ runTest("Meilensteine: Katalog, 10-Sprachen-Parität, Bonus-Themes & Titel", () 
   const uiI18n = getLex("ACHIEVEMENTS_UI_I18N");
   const langs = ["de", "en", "fr", "es", "it", "pl", "uk", "ur", "tr", "ar"];
 
-  assert.equal(catalog.length, 48, "Erwartet 48 Meilensteine im Katalog");
+  assert.equal(catalog.length, 50, "Erwartet 50 Meilensteine im Katalog");
   assert.equal(bonusThemes.length, 4, "Erwartet 4 Bonus-Themes");
 
   const seenIds = new Set();
@@ -722,9 +722,55 @@ runTest("Meilensteine: Events, Retroaktiv-Sync, Next-Up & Bonus-Theme-Schwellen"
     assert.equal(sb.getBonusThemeLockInfo("mitternacht").requiredCount, 10);
     assert.equal(sb.getBonusThemeLockInfo("analogstudio").requiredCount, 20);
     assert.equal(sb.getBonusThemeLockInfo("klangkosmos").requiredCount, 32);
+
+    // Soundstage-Meilensteine (soundstage-ear & soundstage-architect)
+    for (let i = 0; i < 10; i++) {
+      sb.recordAchievementEvent({
+        type: "exercise-solved",
+        mode: "prod-soundstage",
+        isSoundstagePerfectMulti: i === 9,
+        streak: i + 1
+      });
+    }
+    assert.ok(appState.profile.achievements.unlocked["soundstage-ear"], "soundstage-ear nach 10 Soundstage-Aufgaben");
+    assert.ok(appState.profile.achievements.unlocked["soundstage-architect"], "soundstage-architect nach fehlerfreier Stufe 4");
   } finally {
     appState.profile.achievements = prevAchievements;
     appState.profile.examHistory = prevHistory;
+  }
+});
+
+runTest("Stereobild & Panorama (prod-soundstage): Generator über alle 4 Stufen & Arrangements", () => {
+  const prevMode = appState.settings.mode;
+  const prevLvl = appState.settings.prodSoundstageDifficulty;
+  try {
+    for (let lvl = 1; lvl <= 4; lvl++) {
+      appState.setProdLevel("prod-soundstage", lvl);
+      sb.generateProdSoundstageExercise();
+      const ex = appState.currentExercise;
+      assert.equal(ex.type, "prod-soundstage");
+      assert.equal(ex.level, lvl);
+      assert.ok(ex.arrangement && Array.isArray(ex.arrangement.tracks) && ex.arrangement.tracks.length >= 4, `Stufe ${lvl}: mindestens 4 Spuren`);
+      ex.arrangement.tracks.forEach(t => {
+        assert.ok(t.pan >= -1 && t.pan <= 1, `Pan im Bereich [-1, 1] für ${t.id}`);
+        assert.ok(Array.isArray(t.events) && t.events.length > 0, `Events vorhanden für ${t.id}`);
+      });
+      if (lvl === 1) assert.equal(ex.choices.length, 5);
+      if (lvl === 2) assert.equal(ex.choices.length, 7);
+      if (lvl === 3) {
+        assert.ok(ex.targetItem.pct >= -100 && ex.targetItem.pct <= 100);
+        assert.equal(Math.abs(ex.targetItem.pct) % 5, 0);
+      }
+      if (lvl === 4) {
+        assert.equal(ex.targetTracks.length, 3);
+        assert.equal(ex.choices.length, 7);
+      }
+      const svg = sb.buildSoundstageVisualSVG(ex);
+      assert.ok(svg.includes("<svg") && svg.includes("ss-stage-svg"), `SVG-Bühne für Stufe ${lvl}`);
+    }
+  } finally {
+    appState.settings.mode = prevMode;
+    appState.settings.prodSoundstageDifficulty = prevLvl;
   }
 });
 

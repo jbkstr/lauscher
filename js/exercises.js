@@ -1238,21 +1238,30 @@ function renderUI() {
   const isRhythmGroove = ex.type === "rhythm-groove";
   const isProdTone = ex.type === "prod-tone";
   const isProdEqNoise = ex.type === "prod-eq-noise";
-  const isProd = isProdTone || isProdEqNoise;
+  const isProdSoundstage = ex.type === "prod-soundstage";
+  const isProd = isProdTone || isProdEqNoise || isProdSoundstage;
   const isModes = ex.type.startsWith("modes-");
   const isCadence = ex.type === "cadence";
   const isSingMatch = isSingMatchMode(ex.type);
   const isMidiPlay = isMidiPlayMode(ex.type);
 
+  if (isProdSoundstage && !state.exam?.active && !state.listenOnly?.active && state._lastAutoLoopMode !== "prod-soundstage") {
+    state.settings.loop = true;
+    document.getElementById("loopToggleBtn")?.classList.add("btn-active");
+  }
+  state._lastAutoLoopMode = ex.type;
+
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-solfege", isSolfege || isMelody);
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-melody", isMelody || isRhythmDict || isRhythmTap);
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-notation", isNotation);
   document.getElementById("exerciseModuleCard")?.classList.toggle("is-notation-symbols", isNotationSymbols);
+  document.getElementById("exerciseModuleCard")?.classList.toggle("is-soundstage", isProdSoundstage);
   document.getElementById("centralStageCard")?.classList.toggle("is-solfege", isSolfege || isMelody);
   document.getElementById("centralStageCard")?.classList.toggle("is-melody", isMelody);
   document.getElementById("centralStageCard")?.classList.toggle("is-notation", isNotation);
   document.getElementById("centralStageCard")?.classList.toggle("is-notation-symbols", isNotationSymbols);
   document.getElementById("centralStageCard")?.classList.toggle("is-rhythm-tap", isRhythmTap);
+  document.getElementById("centralStageCard")?.classList.toggle("is-soundstage", isProdSoundstage);
 
   // Im oberen Aufgabenmodul eingebettete Steuerungs-Buttons aktualisieren:
   // - Kadenzmodus: Tonart (Salbei) + Taktart (Pfirsich) + Tempo (Lila)
@@ -1447,6 +1456,9 @@ function renderUI() {
   } else if (isProdTone) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Ref: 1 kHz", "Ref: 1 kHz");
     if (tonicRefBtn) tonicRefBtn.title = tr("1 kHz-Referenzton zur Orientierung anspielen", "Play a 1 kHz reference sine tone");
+  } else if (isProdSoundstage) {
+    if (tonicRefLabel) tonicRefLabel.textContent = tr("L / R Test", "L / R Check");
+    if (tonicRefBtn) tonicRefBtn.title = tr("Kurzer Links-/Rechts-Test für Kopfhörer und Stereo-Ausgabe", "Quick Left/Right check for headphones and stereo output");
   } else if (isSingMatch) {
     if (tonicRefLabel) tonicRefLabel.textContent = ex.type === "sing-degree" ? tr("Tonika (Do)", "Tonic (Do)") : tr("Ausgangston", "Root Note");
     if (tonicRefBtn) tonicRefBtn.title = tr("Tonika / Grundton anspielen", "Play tonic / root note");
@@ -1734,6 +1746,15 @@ function renderUI() {
     if (moduleTitleEl) moduleTitleEl.textContent = tr("A/B-Referenz (Noise)", "A/B Reference (Noise)");
     if (targetBadgeEl) targetBadgeEl.textContent = ex.keyName;
     document.getElementById("inputPromptText").textContent = tr("Welche Frequenz wird per EQ angehoben?", "Which frequency is boosted by the EQ?");
+  } else if (isProdSoundstage) {
+    barsGrid.classList.add("hidden");
+    if (moduleTitleEl) moduleTitleEl.textContent = tr("Stereobild & Panorama", "Soundstage & Panorama");
+    if (targetBadgeEl) targetBadgeEl.textContent = `${ex.keyName} • ${tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level })}`;
+    document.getElementById("inputPromptText").textContent = ex.level === 4
+      ? tr("Ordne die 3 Instrumente im Panorama ein:", "Place the 3 instruments in the stereo field:")
+      : (ex.level === 3
+          ? tr("Schiebe den Regler auf die gehörte Position:", "Slide to the position you hear:")
+          : tr("Wo sitzt das gesuchte Instrument im Stereobild?", "Where does the target instrument sit in the stereo field?"));
   } else if (isSingMatch) {
     barsGrid.classList.add("cols-2");
     if (moduleTitleEl) moduleTitleEl.textContent = getSingMatchModeTitle(ex.type);
@@ -2037,6 +2058,12 @@ function renderUI() {
     solfegeWrap.classList.add("hidden");
     tapPadWrap?.classList.remove("hidden");
     renderRhythmTapPad();
+  } else if (isProdSoundstage) {
+    btnGrid.classList.add("hidden");
+    melodyRhythmPicker?.classList.add("hidden");
+    solfegeWrap.classList.add("hidden");
+    tapPadWrap?.classList.add("hidden");
+    if (typeof renderSoundstageAnswerUI === "function") renderSoundstageAnswerUI(ex);
   } else if (isSingMatch || isMidiPlay) {
     btnGrid.classList.add("hidden");
     melodyRhythmPicker?.classList.add("hidden");
@@ -2052,8 +2079,18 @@ function renderUI() {
   }
   document.getElementById("singPadWrap")?.classList.toggle("hidden", !isSingMatch);
   document.getElementById("midiPlayPadWrap")?.classList.toggle("hidden", !isMidiPlay);
+  if (!isProdSoundstage) {
+    const ssCtrl = document.getElementById("soundstageControlWrap");
+    if (ssCtrl) { ssCtrl.classList.add("hidden"); ssCtrl.innerHTML = ""; }
+    const ssVis = document.getElementById("stageSoundstageVisual");
+    if (ssVis) { ssVis.classList.add("hidden"); ssVis.innerHTML = ""; }
+  }
 
   resetCentralStage();
+  if (isProdSoundstage) {
+    if (typeof updateSoundstageStageHeader === "function") updateSoundstageStageHeader(ex, ex.solved ? "solved" : "idle");
+    if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+  }
   if (typeof renderStageIntervalVisual === "function") {
     renderStageIntervalVisual(ex, { mode: "anchor" });
   }
@@ -2579,6 +2616,7 @@ function getDiagBassButtonLabel(ex) {
   if (type.startsWith("rhythm-")) return tr("Puls / Eins hören", "Hear Pulse / One");
   if (type === "prod-eq-noise") return tr("Flat → Ziel-EQ", "Flat → Target EQ");
   if (type === "prod-tone") return tr("Ref: 1 kHz", "Ref: 1 kHz");
+  if (type === "prod-soundstage") return tr("L / R Test", "L / R Check");
   if (type.startsWith("modes-")) return tr("Anker-Quinte", "Anchor Fifth");
   if (type === "chord-inversions") return tr("Basston hören", "Hear Bass Note");
   if (type === "interval-drone") return tr("Fläche hören", "Hear Root Pad");
