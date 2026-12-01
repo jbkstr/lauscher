@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.21.0-beta (Build 17) – 2026-12-01
 
 **Added**
 - New **Soundstage & Panorama** exercise under Production (`js/soundstage.js`): train stereo panning inside full, transposable 2-bar band arrangements (Soul / Funk, Acoustic Pop, Jazz / Bossa, Chamber Pop) across 4 difficulty levels — 5 zones, 7 nuanced zones, a continuous stereo slider (±15% tolerance) and mapping 3 instruments at once. Includes an interactive semicircular soundstage reveal showing all instruments in the mix, a Solo / Full Mix A/B comparison toggle, a quick L / R headphone check, automatic loop playback, and a new Production exam level.
