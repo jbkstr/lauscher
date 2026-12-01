@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.22.0-beta (Build 22) – 2026-12-02
 
 **Added**
 - **New Production & Mixing knowledge module** (`Theory → Production & Mixing`) in all 10 languages, also fixing the previously broken link from the "Core, Edge & Air" article:
