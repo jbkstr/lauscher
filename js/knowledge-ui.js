@@ -172,6 +172,47 @@ function openKnowledgeRef(refKey, options = {}) {
       });
     });
 
+  } else if (refKey === "chords") {
+    state.knowledgeTitle = tr("Akkorde", "Chords", {
+      fr: "Accords",
+      es: "Acordes",
+      it: "Accordi",
+      pl: "Akordy",
+      tr: "Akorlar",
+      uk: "Акорди",
+      ur: "کارڈز",
+      ar: "التآلفات"
+    });
+    state.knowledgeSub = tr(
+      "Aufbau, Typen, Umkehrungen, Stufenakkorde & Symbole",
+      "Structure, chord types, inversions, diatonic chords & symbols",
+      {
+        fr: "Construction, types, renversements, degrés & symboles",
+        es: "Estructura, tipos, inversiones, grados y símbolos",
+        it: "Struttura, tipi, rivolti, gradi e simboli",
+        pl: "Budowa, typy, przewroty, stopnie i symbole",
+        tr: "Yapı, türler, çevrimler, derece akorları ve semboller",
+        uk: "Будова, типи, обернення, акорди ступенів і символи",
+        ur: "ساخت، اقسام، اُلٹ، اسکیل کارڈز اور علامات",
+        ar: "البنية، الأنواع، الانقلابات، تآلفات الدرجات والرموز"
+      }
+    );
+
+    container.innerHTML = typeof renderChordsReferenceHTML === "function" ? renderChordsReferenceHTML("all") : "";
+    bindKnowledgeAudioButtons(container);
+
+    container.querySelectorAll("[data-chfilter]").forEach(pill => {
+      pill.addEventListener("click", () => {
+        container.querySelectorAll("[data-chfilter]").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        const listEl = document.getElementById("chordsRefCards");
+        if (listEl && typeof renderChordLexiconCardsHTML === "function") {
+          listEl.innerHTML = renderChordLexiconCardsHTML(pill.dataset.chfilter || "all");
+          bindKnowledgeAudioButtons(listEl);
+        }
+      });
+    });
+
   } else if (refKey === "cadences") {
     const cadList = getLocalizedCadenceEncyclopedia();
     state.knowledgeTitle = tr("Kadenzen & Harmonien", "Cadences & Harmonies");
@@ -1562,6 +1603,101 @@ function bindKnowledgeAudioButtons(rootEl) {
           const chordNotes = step.triad.map(off => midiToNote(rootMidi + off));
           const bassNote = midiToNote(rootMidi + step.rootOff - 12);
           audioEngine.playStep(chordNotes, idx === 3 ? 1.05 : 0.77, bassNote, "cadence", {
+            atTime: baseAt + delayMs / 1000,
+            legato: "chord"
+          });
+        }, Math.max(0, delayMs - 85));
+      });
+    });
+  });
+
+  rootEl.querySelectorAll("[data-play-chord-offsets]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const offsets = String(btn.dataset.playChordOffsets || "")
+        .split(",")
+        .map(s => parseInt(s.trim(), 10))
+        .filter(n => !Number.isNaN(n));
+      if (!offsets.length) return;
+      const rootMidi = parseInt(btn.dataset.chordRoot || "60", 10);
+      const mode = btn.dataset.chordPlayMode || "block";
+      const bassAttr = btn.dataset.chordBass;
+      const bassMidi = bassAttr === "none"
+        ? null
+        : (bassAttr !== undefined && bassAttr !== "" && !Number.isNaN(parseInt(bassAttr, 10))
+          ? parseInt(bassAttr, 10)
+          : rootMidi - 12);
+      const chordNotes = offsets.map(off => midiToNote(rootMidi + off));
+      const bassNote = bassMidi !== null ? midiToNote(bassMidi) : null;
+      const currentId = audioEngine.playbackId;
+      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+
+      if (mode === "arp-up" || mode === "arp-down") {
+        const seq = mode === "arp-down" ? chordNotes.slice().reverse() : chordNotes;
+        const stepMs = 260;
+        seq.forEach((noteName, idx) => {
+          const delayMs = idx * stepMs;
+          const isLast = idx === seq.length - 1;
+          audioEngine.registerTimer(() => {
+            if (audioEngine.playbackId !== currentId) return;
+            audioEngine.playStep([noteName], isLast ? 1.15 : 0.42, null, "interval", {
+              atTime: baseAt + delayMs / 1000,
+              legato: "melody"
+            });
+          }, Math.max(0, delayMs - 85));
+        });
+      } else if (mode === "build") {
+        const stepMs = 310;
+        chordNotes.forEach((noteName, idx) => {
+          const delayMs = idx * stepMs;
+          audioEngine.registerTimer(() => {
+            if (audioEngine.playbackId !== currentId) return;
+            audioEngine.playStep([noteName], 0.48, null, "interval", {
+              atTime: baseAt + delayMs / 1000,
+              legato: "melody"
+            });
+          }, Math.max(0, delayMs - 85));
+        });
+        const fullDelayMs = chordNotes.length * stepMs + 220;
+        audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== currentId) return;
+          audioEngine.playStep(chordNotes, 1.55, bassNote, "cadence", {
+            atTime: baseAt + fullDelayMs / 1000,
+            legato: "chord"
+          });
+        }, Math.max(0, fullDelayMs - 85));
+      } else {
+        audioEngine.playStep(chordNotes, 1.55, bassNote, "cadence", { atTime: baseAt, legato: "chord" });
+      }
+    });
+  });
+
+  rootEl.querySelectorAll("[data-play-chord-seq]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const rawSteps = String(btn.dataset.playChordSeq || "").split("|").map(s => s.trim()).filter(Boolean);
+      if (!rawSteps.length) return;
+      const customStepMs = parseInt(btn.dataset.stepMs || "", 10);
+      const stepMs = Number.isFinite(customStepMs) && customStepMs > 0 ? customStepMs : 920;
+      const stepSec = stepMs / 1000;
+      const currentId = audioEngine.playbackId;
+      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+
+      rawSteps.forEach((raw, idx) => {
+        const hasBass = raw.includes(":");
+        const [bassPart, notesPart] = hasBass ? raw.split(":") : ["", raw];
+        const midis = String(notesPart || "").split(",").map(s => parseInt(s.trim(), 10)).filter(n => !Number.isNaN(n));
+        if (!midis.length) return;
+        const bassNum = hasBass && bassPart.trim() !== "" ? parseInt(bassPart.trim(), 10) : NaN;
+        const bassNote = !Number.isNaN(bassNum) ? midiToNote(bassNum) : null;
+        const chordNotes = midis.map(midiToNote);
+        const delayMs = idx * stepMs;
+        const isLast = idx === rawSteps.length - 1;
+        audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== currentId) return;
+          audioEngine.playStep(chordNotes, isLast ? Math.max(1.25, stepSec * 1.15) : stepSec * 1.06, bassNote, "cadence", {
             atTime: baseAt + delayMs / 1000,
             legato: "chord"
           });

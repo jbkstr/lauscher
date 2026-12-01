@@ -290,6 +290,55 @@ if (deGuides && typeof deGuides === "object") {
   }
 }
 
+const deChordsEnc = vm.runInContext("typeof CHORDS_ENCYCLOPEDIA !== 'undefined' ? CHORDS_ENCYCLOPEDIA : null", sandbox);
+const enChordsEnc = vm.runInContext("typeof CHORDS_ENCYCLOPEDIA_EN !== 'undefined' ? CHORDS_ENCYCLOPEDIA_EN : null", sandbox);
+const frChordsEnc = vm.runInContext("typeof CHORDS_ENCYCLOPEDIA_FR !== 'undefined' ? CHORDS_ENCYCLOPEDIA_FR : null", sandbox);
+const deChordsCopy = vm.runInContext("typeof CHORDS_REFERENCE_COPY_DE !== 'undefined' ? CHORDS_REFERENCE_COPY_DE : null", sandbox);
+const enChordsCopy = vm.runInContext("typeof CHORDS_REFERENCE_COPY_EN !== 'undefined' ? CHORDS_REFERENCE_COPY_EN : null", sandbox);
+const frChordsCopy = vm.runInContext("typeof CHORDS_REFERENCE_COPY_FR !== 'undefined' ? CHORDS_REFERENCE_COPY_FR : null", sandbox);
+
+function getChordsEncFor(lang) {
+  if (lang === "en") return enChordsEnc;
+  if (lang === "fr") return frChordsEnc;
+  return knowledgeByLang[lang]?.data?.chordsEncyclopedia || null;
+}
+function getChordsCopyFor(lang) {
+  if (lang === "en") return enChordsCopy;
+  if (lang === "fr") return frChordsCopy;
+  return knowledgeByLang[lang]?.data?.chordsReferenceCopy || null;
+}
+
+if (Array.isArray(deChordsEnc)) {
+  const deChordIds = deChordsEnc.map(c => c.id);
+  for (const lang of ["en", ...langs]) {
+    const enc = getChordsEncFor(lang);
+    if (!Array.isArray(enc) || enc.length === 0) {
+      report.errors.push(`Fehlende chordsEncyclopedia in ${lang}`);
+      continue;
+    }
+    const ids = new Set(enc.map(c => c.id));
+    const missing = deChordIds.filter(id => !ids.has(id));
+    if (missing.length > 0) {
+      report.errors.push(`chordsEncyclopedia in ${lang} fehlen Einträge (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+    }
+  }
+}
+
+if (deChordsCopy && typeof deChordsCopy === "object") {
+  const copyKeys = Object.keys(deChordsCopy);
+  for (const lang of ["en", ...langs]) {
+    const c = getChordsCopyFor(lang);
+    if (!c || typeof c !== "object") {
+      report.errors.push(`Fehlende chordsReferenceCopy in ${lang}`);
+      continue;
+    }
+    const missing = copyKeys.filter(k => !Object.prototype.hasOwnProperty.call(c, k));
+    if (missing.length > 0) {
+      report.errors.push(`chordsReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+    }
+  }
+}
+
 // 5. Scan tr("de", "en") / tf("de", "en", ...) calls in app scripts without inline 8-lang map
 const trCallRe = /\b(?:tr|tf)\(\s*"([^"\\\n]+)"\s*,\s*"([^"\\\n]+)"\s*(\)|,\s*\{)/g;
 const missingTrByLang = { fr: new Set(), es: new Set(), it: new Set(), pl: new Set(), tr: new Set(), uk: new Set(), ur: new Set(), ar: new Set() };

@@ -5,6 +5,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- **New Chords knowledge module** (`Theory → Chords`) in all 10 languages, also linked directly from the Chords exercise category and help page:
+  - Covers stacking thirds (major vs. minor), a filterable 18-chord encyclopedia (all 15 exercise chord types plus Power Chord `5`, Major `6` and `add9`) with full-chord and ascending/descending arpeggio audio demos, inversions & slash chords (including a descending bass walkdown), interactive clickable diatonic scale chords in major and natural minor, extensions (`9`, `11`, `13`) & voice-leading comparisons, a lead-sheet symbol cheat sheet, and a 4-step ear-training compass.
 - **4 new Knowledge articles** in all 10 languages, each with listening examples:
   - "Why Do My Mistakes Keep Coming Back?" explains how the app repeats confused answers at growing intervals and keeps weak-spot weights across sessions.
   - "Why Does Dorian Sound Like Santana?" shows how to recognise modes by their characteristic note, with a characteristic-turn button, a drone vamp and side-by-side scales for the most confused pairs.

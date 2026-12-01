@@ -2400,6 +2400,23 @@ function openCategoryPage(categoryKey, options = {}) {
 
   // „So funktioniert’s“-Button bleibt auf der Hauptseite der jeweiligen Übungskategorie
   if (isCategoryMainPage) {
+    const chordsKnowledgeBtnHtml = categoryKey === "chords" ? `
+        <button id="openCategoryKnowledgeRefBtn" class="category-help-btn" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+          </svg>
+          <span>${tr("Wissen: Akkorde", "Theory: Chords", {
+            fr: "Théorie : Accords",
+            es: "Teoría: Acordes",
+            it: "Teoria: Accordi",
+            pl: "Teoria: Akordy",
+            tr: "Teori: Akorlar",
+            uk: "Теорія: Акорди",
+            ur: "تھیوری: کارڈز",
+            ar: "النظرية: التآلفات"
+          })}</span>
+        </button>` : "";
     container.insertAdjacentHTML("beforeend", `
       <div class="category-help-footer">
         <button id="openCategoryHelpBtn" class="category-help-btn" type="button">
@@ -2409,12 +2426,15 @@ function openCategoryPage(categoryKey, options = {}) {
             <line x1="12" y1="17" x2="12.01" y2="17"/>
           </svg>
           <span>${tr("So funktioniert’s", "How It Works")}</span>
-        </button>
+        </button>${chordsKnowledgeBtnHtml}
       </div>
     `);
 
     document.getElementById("openCategoryHelpBtn")?.addEventListener("click", () => {
       openCategoryHelpPage(categoryKey);
+    });
+    document.getElementById("openCategoryKnowledgeRefBtn")?.addEventListener("click", () => {
+      if (typeof openKnowledgeRef === "function") openKnowledgeRef("chords", { returnView: "category" });
     });
   }
 
@@ -2447,6 +2467,19 @@ function openCategoryHelpPage(categoryKey, options = {}) {
   if (!container || !guide) return;
 
   state.activeCategory = categoryKey;
+  const chordsRefBtnHtml = categoryKey === "chords" ? `
+      <button id="openChordsRefFromHelpBtn" class="category-help-btn" type="button">
+        <span>${tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
+          fr: "Ouvrir la fiche Accords →",
+          es: "Abrir guía de Acordes →",
+          it: "Apri guida Accordi →",
+          pl: "Otwórz poradnik Akordy →",
+          tr: "Akorlar rehberini aç →",
+          uk: "Відкрити довідник «Акорди» →",
+          ur: "کارڈز گائیڈ کھولیں →",
+          ar: "فتح مرجع التآلفات →"
+        })}</span>
+      </button>` : "";
   container.innerHTML = `
     <div class="article-body">
       <span class="k-card-tag ${guide.tagClass}">${guide.tag}</span>
@@ -2457,12 +2490,15 @@ function openCategoryHelpPage(categoryKey, options = {}) {
     <div class="category-help-footer">
       <button id="closeCategoryHelpBtn" class="category-help-btn" type="button">
         <span>${tr("← Zurück zur Übungsauswahl", "← Back to Exercises")}</span>
-      </button>
+      </button>${chordsRefBtnHtml}
     </div>
   `;
 
   document.getElementById("closeCategoryHelpBtn")?.addEventListener("click", () => {
     navigateBackFromUI();
+  });
+  document.getElementById("openChordsRefFromHelpBtn")?.addEventListener("click", () => {
+    if (typeof openKnowledgeRef === "function") openKnowledgeRef("chords", { returnView: "category" });
   });
 
   if (!options.refreshOnly) {

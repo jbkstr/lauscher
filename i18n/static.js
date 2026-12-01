@@ -2296,6 +2296,30 @@ registerColocatedStatic({
     tr: "Karakter, şarkı ipuçları ve frekans oranları",
     ar: "الطابع، أمثلة الأغاني ونسب الترددات"
   },
+  "knowledge.refChords": {
+    de: "Akkorde",
+    en: "Chords",
+    fr: "Accords",
+    es: "Acordes",
+    it: "Accordi",
+    pl: "Akordy",
+    uk: "Акорди",
+    ur: "کارڈز",
+    tr: "Akorlar",
+    ar: "التآلفات"
+  },
+  "knowledge.refChordsSub": {
+    de: "Aufbau, Typen, Umkehrungen & Symbole",
+    en: "Structure, types, inversions & symbols",
+    fr: "Construction, types, renversements & symboles",
+    es: "Estructura, tipos, inversiones y símbolos",
+    it: "Struttura, tipi, rivolti e simboli",
+    pl: "Budowa, typy, przewroty i symbole",
+    uk: "Будова, типи, обернення й символи",
+    ur: "ساخت، اقسام، اُلٹ (انورژنز) اور علامات",
+    tr: "Yapı, türler, çevrimler ve semboller",
+    ar: "البنية، الأنواع، الانقلابات والرموز"
+  },
   "knowledge.refCadences": {
     de: "Kadenzen",
     en: "Cadences",

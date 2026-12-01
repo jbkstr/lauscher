@@ -5835,3 +5835,595 @@ function renderArrangingReferenceHTML() {
     </article>
   `;
 }
+
+// =========================================================================
+// WISSENSMODUL: AKKORDE & HARMONIEBAU (DE + gemeinsamer Renderer)
+// =========================================================================
+const CHORDS_ENCYCLOPEDIA = [
+  {
+    id: "maj",
+    family: "triad",
+    tagClass: "tag-peach",
+    badge: "Dreiklang • Stufe 1",
+    formula: "1 – 3 – 5",
+    name: "Dur-Dreiklang (C / Cmaj)",
+    notesC: "C · E · G",
+    structure: "große Terz (4 HT) + kleine Terz (3 HT)",
+    character: "Hell, stabil, offen und ruhend. Der akustisch ausgewogenste Dreiklang, weil seine Töne direkt aus den ersten Obertönen (4:5:6) eines Grundtons stammen.",
+    usage: "Heimathafen und Schlussakkord fast aller Dur-Stücke (Tonika I), strahlende Refrains, Hymnen und Volkslieder.",
+    offsets: [0, 4, 7],
+    bassMidi: 48
+  },
+  {
+    id: "min",
+    family: "triad",
+    tagClass: "tag-peach",
+    badge: "Dreiklang • Stufe 1",
+    formula: "1 – ♭3 – 5",
+    name: "Moll-Dreiklang (Cm / Cmin)",
+    notesC: "C · Es · G",
+    structure: "kleine Terz (3 HT) + große Terz (4 HT)",
+    character: "Warm, nachdenklich, sanft melancholisch oder ernst. Schon ein einziger Halbton tiefer auf der Terz dreht die gesamte Grundstimmung.",
+    usage: "Tonika in Moll-Stücken (i) sowie die gefühlvolle Parallelstufe (vi) in unzähligen Pop-Balladen.",
+    offsets: [0, 3, 7],
+    bassMidi: 48
+  },
+  {
+    id: "dim",
+    family: "triad",
+    tagClass: "tag-peach",
+    badge: "Dreiklang • Stufe 1",
+    formula: "1 – ♭3 – ♭5",
+    name: "Verminderter Dreiklang (C° / Cdim)",
+    notesC: "C · Es · Ges",
+    structure: "kleine Terz (3 HT) + kleine Terz (3 HT)",
+    character: "Eng, gespannt, unruhig und geheimnisvoll. Zwischen Grundton und ♭5 entsteht der spannungsgeladene Tritonus (6 HT), der dringend nach Auflösung sucht.",
+    usage: "Leitton-Akkord auf der 7. Stufe in Dur (vii°) und 2. Stufe in Moll (ii°) sowie als dramatischer Durchgangsakkord.",
+    offsets: [0, 3, 6],
+    bassMidi: 48
+  },
+  {
+    id: "aug",
+    family: "triad",
+    tagClass: "tag-peach",
+    badge: "Dreiklang • Stufe 1",
+    formula: "1 – 3 – ♯5",
+    name: "Übermäßiger Dreiklang (C+ / Caug)",
+    notesC: "C · E · Gis",
+    structure: "große Terz (4 HT) + große Terz (4 HT)",
+    character: "Schwebend, verträumt, surreal und leicht unheimlich. Da alle Abstände gleich groß sind (symmetrische Drittelung der Oktave), verliert das Ohr kurz den Boden.",
+    usage: "Chromatische Aufwärts-Übergänge (z. B. C → C+ → C6 → C7), Beatles-Balladen („Oh! Darling“), Filmmusik und Traumsequenzen.",
+    offsets: [0, 4, 8],
+    bassMidi: 48
+  },
+  {
+    id: "sus4",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Vorhalt • Stufe 2",
+    formula: "1 – 4 – 5",
+    name: "Quartvorhalt (Csus4 / Csus)",
+    notesC: "C · F · G",
+    structure: "reine Quarte (5 HT) + große Sekunde (2 HT)",
+    character: "Offen, erwartungsvoll und schwebend – weder Dur noch Moll, weil die Terz fehlt und durch die 4 ersetzt (vorgehalten) wird.",
+    usage: "Drängt klassisch zurück auf die Durterz (Csus4 → C). Berühmt in Rock-Riffs (The Who „Pinball Wizard“), Worship, Folk und feierlichen Schlüssen.",
+    offsets: [0, 5, 7],
+    bassMidi: 48
+  },
+  {
+    id: "sus2",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Vorhalt • Stufe 3",
+    formula: "1 – 2 – 5",
+    name: "Sekundvorhalt (Csus2)",
+    notesC: "C · D · G",
+    structure: "große Sekunde (2 HT) + reine Quarte (5 HT)",
+    character: "Luftig, weit, klar und modern – noch offener und weniger drängend als sus4. Lässt viel Raum für Gesang und Melodien.",
+    usage: "Akustik-Pop, Indie, Ambient, Gitarren-Arpeggios (The Police, Coldplay, Tom Petty „Free Fallin’“).",
+    offsets: [0, 2, 7],
+    bassMidi: 48
+  },
+  {
+    id: "5",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Praxis-Farbe • Zweiklang",
+    formula: "1 – 5 (– 8)",
+    name: "Powerchord (C5)",
+    notesC: "C · G (· C)",
+    structure: "reine Quinte (7 HT), bewusst ohne Terz",
+    character: "Druckvoll, roh, direkt und geschlechtsneutral. Da keine Terz mitschwingt, verschmelzen die Obertöne selbst bei starker Gitarren-Verzerrung ohne zu matschen.",
+    usage: "Das Rückgrat von Rock, Punk und Metal – lässt sich mit einem einzigen Griffmuster über das gesamte Griffbrett schieben.",
+    offsets: [0, 7, 12],
+    bassMidi: 48
+  },
+  {
+    id: "6",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Praxis-Farbe • Vierklang",
+    formula: "1 – 3 – 5 – 6",
+    name: "Dur-Sextakkord (C6)",
+    notesC: "C · E · G · A",
+    structure: "Dur-Dreiklang + große Sexte (9 HT)",
+    character: "Sonnig, charmant, nostalgisch und wohlig – wie ein warmes Vintage-Lächeln ohne die Reibung einer Septime. (Enthält dieselben Töne wie Am7!)",
+    usage: "Swing, Beatles-Schlüsse („She Loves You“), Hawaiian-Gitarre, Chanson und als weiche Alternative zu maj7 auf der Tonika.",
+    offsets: [0, 4, 7, 9],
+    bassMidi: 48
+  },
+  {
+    id: "add9",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Praxis-Farbe • Vierklang",
+    formula: "1 – 3 – 5 – 9",
+    name: "Add9-Akkord (Cadd9)",
+    notesC: "C · E · G · D",
+    structure: "Dur-Dreiklang + große None (14 HT), ohne Septime",
+    character: "Glänzend, frisch, emotional und modern. Anders als sus2 bleibt die warme Durterz erhalten; anders als maj9 fehlt die jazzige Septime.",
+    usage: "Einer der beliebtesten Pop- & Singer-Songwriter-Akkorde überhaupt (Oasis „Wonderwall“, Green Day, akustische Balladen).",
+    offsets: [0, 4, 7, 14],
+    bassMidi: 48
+  },
+  {
+    id: "7",
+    family: "seventh",
+    tagClass: "tag-lilac",
+    badge: "Septakkord • Stufe 2",
+    formula: "1 – 3 – 5 – ♭7",
+    name: "Dominantseptakkord (C7)",
+    notesC: "C · E · G · B",
+    structure: "Dur-Dreiklang + kleine Septime (10 HT)",
+    character: "Kraftvoll, bluesig und vorwärtsdrängend. Zwischen der großen Terz (E) und der kleinen Septime (B) liegt ein Tritonus, der wie ein Magnet zur Tonika (F) zieht.",
+    usage: "Der Motor der westlichen Harmonik auf der V. Stufe (V7 → I) – und im Blues sogar als erdige Grundfarbe auf allen drei Stufen (I7, IV7, V7).",
+    offsets: [0, 4, 7, 10],
+    bassMidi: 48
+  },
+  {
+    id: "maj7",
+    family: "seventh",
+    tagClass: "tag-lilac",
+    badge: "Septakkord • Stufe 2",
+    formula: "1 – 3 – 5 – 7",
+    name: "Großer Septakkord (Cmaj7 / CΔ7)",
+    notesC: "C · E · G · H",
+    structure: "Dur-Dreiklang + große Septime (11 HT)",
+    character: "Seidig, verträumt, edel, warm und schwebend. Die sanfte Reibung zwischen großer Septime und Oktave verleiht dem Dur-Klang sofort Tiefe und Eleganz.",
+    usage: "Bossa Nova, Neo-Soul, Lo-Fi-Beats, Jazz-Balladen und als edler Tonika- oder Subdominant-Akkord (Imaj7, IVmaj7).",
+    offsets: [0, 4, 7, 11],
+    bassMidi: 48
+  },
+  {
+    id: "m7",
+    family: "seventh",
+    tagClass: "tag-lilac",
+    badge: "Septakkord • Stufe 2",
+    formula: "1 – ♭3 – 5 – ♭7",
+    name: "Moll-Septakkord (Cm7 / Cmin7)",
+    notesC: "C · Es · G · B",
+    structure: "Moll-Dreiklang + kleine Septime (10 HT)",
+    character: "Samtig, entspannt, cool und weich. Die kleine Septime nimmt dem reinen Moll die Schwere und macht es rund und geschmeidig.",
+    usage: "Allgegenwärtig in Funk, R&B, Soul, Lo-Fi und als klassischer Einstieg der Jazz-Kadenz ii7 – V7 – Imaj7.",
+    offsets: [0, 3, 7, 10],
+    bassMidi: 48
+  },
+  {
+    id: "m7b5",
+    family: "seventh",
+    tagClass: "tag-lilac",
+    badge: "Septakkord • Stufe 3",
+    formula: "1 – ♭3 – ♭5 – ♭7",
+    name: "Halbverminderter Septakkord (Cm7♭5 / Cø7)",
+    notesC: "C · Es · Ges · B",
+    structure: "verminderter Dreiklang + kleine Septime (10 HT)",
+    character: "Bittersüß, sehnsüchtig, nachdenklich und edel-düster. Weniger spitz als vollvermindert, sondern voll warmer, herbstlicher Spannung.",
+    usage: "Die zentrale II. Stufe jeder Moll-Kadenz (iiø7 – V7 – i) – berühmt aus „Autumn Leaves“, Chanson und Film-Balladen.",
+    offsets: [0, 3, 6, 10],
+    bassMidi: 48
+  },
+  {
+    id: "dim7",
+    family: "seventh",
+    tagClass: "tag-lilac",
+    badge: "Septakkord • Stufe 3",
+    formula: "1 – ♭3 – ♭5 – ♭♭7",
+    name: "Vollverminderter Septakkord (C°7 / Cdim7)",
+    notesC: "C · Es · Ges · Heses (A)",
+    structure: "3 kleine Terzen übereinander (3 + 3 + 3 HT)",
+    character: "Hochdramatisch, zugespitzt, theatralisch – enthält gleich zwei ineinander verschränkte Tritoni. Vollständig symmetrisch: Jeder seiner 4 Töne kann Grundton sein!",
+    usage: "Spannungs-Steigerer in Klassik & Stummfilm, chromatischer Übergangsakkord (z. B. C → C♯°7 → Dm7) und flexibler Modulations-Joker.",
+    offsets: [0, 3, 6, 9],
+    bassMidi: 48
+  },
+  {
+    id: "mMaj7",
+    family: "seventh",
+    tagClass: "tag-lilac",
+    badge: "Septakkord • Stufe 3",
+    formula: "1 – ♭3 – 5 – 7",
+    name: "Moll-Major-7 (Cm(maj7))",
+    notesC: "C · Es · G · H",
+    structure: "Moll-Dreiklang + große Septime (11 HT)",
+    character: "Geheimnisvoll, cineastisch, spannungsgeladen und leicht zwielichtig. In den oberen drei Tönen (Es–G–H) versteckt sich ein übermäßiger Dreiklang!",
+    usage: "Der berühmte „James-Bond“- und Film-Noir-Schlussakkord sowie charakteristischer Klang chromatischer Moll-Linien („Stairway to Heaven“, „My Funny Valentine“).",
+    offsets: [0, 3, 7, 11],
+    bassMidi: 48
+  },
+  {
+    id: "maj9",
+    family: "extended",
+    tagClass: "tag-peach",
+    badge: "Jazz & Option • Stufe 4",
+    formula: "1 – 3 – 5 – 7 – 9",
+    name: "Major-9-Akkord (Cmaj9)",
+    notesC: "C · E · G · H · D",
+    structure: "Großer Septakkord + große None (14 HT)",
+    character: "Üppig, schimmernd, schwebend und luxuriös. Oben schwingt ein kompletter G-Dur-Dreiklang (G–H–D) über dem warmen C-Fundament mit.",
+    usage: "Neo-Soul, Fusion, Smooth Jazz, R&B und als weit strahlender Schlussakkord moderner Arrangements.",
+    offsets: [0, 4, 7, 11, 14],
+    bassMidi: 48
+  },
+  {
+    id: "7b9",
+    family: "extended",
+    tagClass: "tag-peach",
+    badge: "Jazz & Option • Stufe 4",
+    formula: "1 – 3 – 5 – ♭7 – ♭9",
+    name: "Dominant-7♭9 (C7♭9)",
+    notesC: "C · E · G · B · Des",
+    structure: "Dominantseptakkord + kleine None (13 HT)",
+    character: "Feurig, dramatisch, orientalisch-würzig und extrem auflösungshungrig. Über dem Grundton C steht ein kompletter vollverminderter Septakkord (E–G–B–Des)!",
+    usage: "Die klassische Jazz- & Flamenco-Dominante vor einem Moll-Akkord (V7♭9 → i) – zieht unwiderstehlich ins Ziel.",
+    offsets: [0, 4, 7, 10, 13],
+    bassMidi: 48
+  },
+  {
+    id: "7s9",
+    family: "extended",
+    tagClass: "tag-peach",
+    badge: "Jazz & Option • Stufe 4",
+    formula: "1 – 3 – 5 – ♭7 – ♯9",
+    name: "Dominant-7♯9 • „Hendrix-Akkord“ (C7♯9)",
+    notesC: "C · E · G · B · Dis",
+    structure: "Dominantseptakkord + übermäßige None (15 HT)",
+    character: "Roh, funkig, bissig und elektrisierend! Klingt wie Dur und Moll gleichzeitig, weil unten die große Terz (E) und oben die ♯9 (klingt wie Mollterz Es) aufeinanderprallen.",
+    usage: "Unsterblich gemacht durch Jimi Hendrix („Purple Haze“), Funk, Blues-Rock, Soul und moderne Jazz-Dominanten.",
+    offsets: [0, 4, 7, 10, 15],
+    bassMidi: 48
+  }
+];
+
+const CHORDS_REFERENCE_COPY_DE = {
+  sec1Tag: "1. Grundprinzip",
+  sec1Chip: "Terzschichtung",
+  sec1Title: "Was ist ein Akkord – und wie baut man ihn?",
+  sec1Lead: "Ein <strong>Akkord</strong> entsteht, sobald mindestens <strong>drei verschiedene Töne</strong> gleichzeitig (oder direkt nacheinander als zerlegtes <em>Arpeggio</em>) erklingen und eine gemeinsame harmonische Einheit bilden. Das klassische Bauprinzip heißt <strong>Terzschichtung</strong>: Man startet auf einem Ton der Tonleiter, überspringt den nächsten, nimmt den übernächsten – und stapelt so Grundton (<code>1</code>), Terz (<code>3</code>), Quinte (<code>5</code>) und bei Vierklängen die Septime (<code>7</code>).",
+  sec1MajorTitle: "Dur-Dreiklang (4 + 3 Halbtöne)",
+  sec1MajorText: "Unten liegt eine <strong>große Terz</strong> (4 HT, z. B. <code>C → E</code>), oben drauf eine <strong>kleine Terz</strong> (3 HT, <code>E → G</code>). Zusammen spannen sie eine reine Quinte (7 HT) auf – hell, klar und stabil.",
+  sec1MinorTitle: "Moll-Dreiklang (3 + 4 Halbtöne)",
+  sec1MinorText: "Unten liegt die <strong>kleine Terz</strong> (3 HT, <code>C → Es</code>), oben die <strong>große Terz</strong> (4 HT, <code>Es → G</code>). Dieselbe reine Quinte außen, aber ein Halbton tiefer in der Mitte färbt den Klang warm und nachdenklich.",
+  sec1BtnBuildMaj: "▶ Dur schichten (C – E – G)",
+  sec1BtnBuildMin: "▶ Moll schichten (C – Es – G)",
+  sec1BtnCompare: "▶ Direktvergleich: Dur ↔ Moll",
+
+  lexTag: "2. Akkord-Lexikon",
+  lexChip: "18 Typen zum Anhören",
+  lexTitle: "Alle wichtigen Akkordtypen auf einen Blick",
+  lexIntro: "Filtere nach Akkordfamilie und höre jeden Akkord über dem Grundton <code>C</code> als <strong>Vollklang</strong> oder zerlegt als <strong>Arpeggio</strong> – exakt passend zu den vier Stufen im Akkord-Training plus den wichtigsten Songbook-Farben.",
+  filterAria: "Akkordtypen filtern",
+  filterAll: "Alle",
+  filterTriad: "Dreiklänge",
+  filterSus: "Sus & Farbe",
+  filterSeventh: "Septakkorde",
+  filterExtended: "Jazz & Optionen",
+  lblNotesC: "Töne über C:",
+  lblStructure: "Aufbau:",
+  lblCharacter: "Klangcharakter:",
+  lblUsage: "Praxis & Hör-Anker:",
+  btnBlock: "▶ Vollklang",
+  btnArpUp: "▶ Arpeggio ↗",
+  btnArpDown: "▶ Arpeggio ↘",
+
+  sec3Tag: "3. Umkehrungen & Slash-Chords",
+  sec3Chip: "Bass: 1 • 3 • 5 • 7",
+  sec3Title: "Warum der tiefste Ton den Charakter eines Akkords verändert",
+  sec3Lead: "Solange ein Akkord dieselben Töne enthält (z. B. <code>C, E, G</code>), bleibt es ein C-Dur-Akkord – aber je nachdem, <strong>welcher Ton ganz unten im Bass</strong> liegt, ändert sich seine Stabilität und Bewegungsrichtung dramatisch:",
+  sec3Steps: [
+    "<strong>Grundstellung (<code>Bass: 1</code>, z. B. <code>C</code>):</strong> Der Grundton liegt unten (<code>C–E–G</code>). Maximal stabil, geerdet und ideal für Anfänge und Schlüsse.",
+    "<strong>1. Umkehrung • Sextakkord (<code>Bass: 3</code>, z. B. <code>C/E</code>, Generalbass <code>6</code>):</strong> Die Terz liegt im Bass (<code>E–G–C</code>). Klingt leichter, fließender und verbindet Nachbarakkorde geschmeidig.",
+    "<strong>2. Umkehrung • Quartsextakkord (<code>Bass: 5</code>, z. B. <code>C/G</code>, Generalbass <code>6/4</code>):</strong> Die Quinte liegt im Bass (<code>G–C–E</code>). Schwebend und gespannt – wirkt vor der Dominante oft wie ein Anlauf zur Schlusskadenz.",
+    "<strong>3. Umkehrung bei Vierklängen (<code>Bass: 7</code>, z. B. <code>G7/F</code>, Generalbass <code>2</code>):</strong> Die Septime liegt ganz unten! Sie drängt fast zwingend einen Schritt abwärts in die Terz des Zielakkords (<code>G7/F → C/E</code>).",
+    "<strong>Slash-Chords lesen (<code>Akkord/Bass</code>):</strong> Links vom Schrägstrich steht der Akkord, rechts der tiefste Basston. <code>C/E</code> ist eine Umkehrung; <code>F/G</code> setzt sogar einen akkordfremden Bass darunter (ergibt den berühmten schwebenden Pop-Klang <code>G9sus4</code>)."
+  ],
+  sec3BtnRoot: "▶ Grundstellung (C)",
+  sec3BtnInv1: "▶ 1. Umkehrung (C/E)",
+  sec3BtnInv2: "▶ 2. Umkehrung (C/G)",
+  sec3BtnInv3: "▶ 3. Umkehrung (G7/F → C/E)",
+  sec3BtnWalkdown: "▶ Bass-Walkdown (C – G/H – Am – C/G – F)",
+
+  sec4Tag: "4. Diatonische Stufenakkorde",
+  sec4Chip: "Tonleiter → Akkorde",
+  sec4Title: "Welche Akkorde automatisch in einer Tonart stecken",
+  sec4Lead: "Schichtet man auf jeder der 7 Stufen einer Tonleiter zwei Terzen <em>nur aus den eigenen Tönen der Tonleiter</em>, entsteht ein festes Muster aus Dur-, Moll- und verminderten Akkorden – <strong>in jeder Dur- oder Moll-Tonart identisch!</strong> Tippe auf eine Stufe, um sie direkt zu hören:",
+  sec4MajorLabel: "C-Dur (alle weißen Tasten) – Großbuchstabe = Dur, Kleinbuchstabe = Moll:",
+  sec4MinorLabel: "a-Moll (natürlich) – dieselben Tasten, aber ab Stufe vi gedacht:",
+  sec4MajorDegrees: [
+    { roman: "I", name: "C", sub: "Cmaj7 • Dur", cls: "is-major", seq: "48:60,64,67" },
+    { roman: "ii", name: "Dm", sub: "Dm7 • Moll", cls: "is-minor", seq: "50:62,65,69" },
+    { roman: "iii", name: "Em", sub: "Em7 • Moll", cls: "is-minor", seq: "52:64,67,71" },
+    { roman: "IV", name: "F", sub: "Fmaj7 • Dur", cls: "is-major", seq: "53:65,69,72" },
+    { roman: "V", name: "G", sub: "G7 • Dur", cls: "is-major", seq: "55:67,71,74" },
+    { roman: "vi", name: "Am", sub: "Am7 • Moll", cls: "is-minor", seq: "57:69,72,76" },
+    { roman: "vii°", name: "H°", sub: "Hm7♭5 • Verm.", cls: "is-dim", seq: "59:71,74,77" }
+  ],
+  sec4MinorDegrees: [
+    { roman: "i", name: "Am", sub: "Am7 • Moll", cls: "is-minor", seq: "45:57,60,64" },
+    { roman: "ii°", name: "H°", sub: "Hm7♭5 • Verm.", cls: "is-dim", seq: "47:59,62,65" },
+    { roman: "III", name: "C", sub: "Cmaj7 • Dur", cls: "is-major", seq: "48:60,64,67" },
+    { roman: "iv", name: "Dm", sub: "Dm7 • Moll", cls: "is-minor", seq: "50:62,65,69" },
+    { roman: "v", name: "Em", sub: "Em7 (oft E7)", cls: "is-minor", seq: "52:64,67,71" },
+    { roman: "VI", name: "F", sub: "Fmaj7 • Dur", cls: "is-major", seq: "53:65,69,72" },
+    { roman: "VII", name: "G", sub: "G7 • Dur", cls: "is-major", seq: "55:67,71,74" }
+  ],
+  sec4BtnMajScale: "▶ Alle 7 Stufen in C-Dur (I → vii° → I)",
+  sec4BtnMinScale: "▶ Alle 7 Stufen in a-Moll (i → VII → i)",
+
+  sec5Tag: "5. Optionstöne, Voicings & Stimmführung",
+  sec5Chip: "9 • 11 • 13 & Voice Leading",
+  sec5Title: "Vom Grundgriff zum edlen Klangbild",
+  sec5Items: [
+    "<strong>Was bedeuten 9, 11 und 13?</strong> Zählt man über die Oktave (<code>8</code>) weiter, landet die <code>2</code> als <strong>None (9)</strong>, die <code>4</code> als <strong>Undezime (11)</strong> und die <code>6</code> als <strong>Tredezime (13)</strong> eine Oktave höher – dort reiben sie sich kaum noch am Grundton, sondern schimmern als Klangfarbe oben drüber.",
+    "<strong>Die häufigste Verwechslung – <code>sus2</code> vs. <code>add9</code> vs. <code>maj9</code> vs. <code>9</code>:</strong> <code>Csus2</code> ersetzt die Terz (<code>1–2–5</code>). <code>Cadd9</code> behält die Terz, hat aber <em>keine</em> Septime (<code>1–3–5–9</code>). <code>Cmaj9</code> enthält die <em>große</em> Septime (<code>1–3–5–7–9</code>), während schlichtes <code>C9</code> die <em>kleine</em> Dominant-Septime (<code>1–3–5–♭7–9</code>) mitbringt!",
+    "<strong>Guide Tones (Terz &amp; Septime):</strong> Terz (<code>3</code>) und Septime (<code>7</code>) definieren den kompletten Charakter eines Vierklangs. Die reine Quinte (<code>5</code>) steckt ohnehin schon im Obertonspektrum des Grundtons und darf in vollen Jazz- oder Band-Voicings problemlos weggelassen werden.",
+    "<strong>Stimmführung (Voice Leading):</strong> Statt mit jedem Akkordwechsel die ganze Hand weit über die Tasten oder das Griffbrett springen zu lassen, lässt man <strong>gemeinsame Töne liegen</strong> und bewegt die übrigen Stimmen nur um 1–2 Halbtöne. Sofort klingt selbst eine einfache Pop-Folge ruhig, professionell und sanglich."
+  ],
+  sec5BtnCompare9: "▶ Vergleich: Csus2 → Cadd9 → Cmaj9",
+  sec5BtnJumpy: "▶ Hüpfende Grundstellungen (C – Am – F – G – C)",
+  sec5BtnSmooth: "▶ Weiches Voice Leading (gleiche Akkorde, kleinste Wege)",
+
+  sec6Tag: "6. Lead-Sheet-Spickzettel",
+  sec6Chip: "Symbole lesen",
+  sec6Title: "Akkordsymbole weltweit sicher entziffern",
+  sec6Intro: "In Songbooks, Real Books und Pop-Charts existieren oft mehrere Kurzschreibweisen für denselben Akkord. Diese Übersicht übersetzt die wichtigsten Zeichen auf einen Blick:",
+  sec6Rows: [
+    { code: "C · Cmaj · CΔ", meaning: "Dur-Dreiklang (1–3–5)" },
+    { code: "Cm · Cmin · C-", meaning: "Moll-Dreiklang (1–♭3–5)" },
+    { code: "C7", meaning: "Dominantseptakkord (Dur + kl. 7: 1–3–5–♭7)" },
+    { code: "Cmaj7 · CΔ7 · CM7", meaning: "Großer Septakkord (Dur + gr. 7: 1–3–5–7)" },
+    { code: "Cm7 · C-7", meaning: "Moll-Septakkord (Moll + kl. 7: 1–♭3–5–♭7)" },
+    { code: "C° · Cdim / C°7", meaning: "Verminderter Dreiklang / Vollvermindert 7" },
+    { code: "Cø7 · Cm7♭5", meaning: "Halbverminderter Septakkord (1–♭3–♭5–♭7)" },
+    { code: "C+ · Caug · C(♯5)", meaning: "Übermäßiger Dreiklang (1–3–♯5)" },
+    { code: "Csus4 (Csus) · Csus2", meaning: "Vorhalt: Terz durch 4 bzw. 2 ersetzt" },
+    { code: "Cadd9 · C6 · C/E", meaning: "Zusatz-9 (ohne 7) · Sextakkord · Slash-Bass E" }
+  ],
+  sec6Note: "<strong>Achtung bei Groß-/Kleinschreibung &amp; deutschem H/B:</strong> International steht <code>CM7</code> (großes M) für <em>Major 7</em>, <code>Cm7</code> (kleines m) für <em>Minor 7</em>. Im deutschsprachigen Raum heißt das internationale <code>B</code> meist <code>H</code> und <code>B♭</code> heißt <code>B</code> – in den App-Einstellungen kannst du deine bevorzugte Schreibweise frei wählen.",
+
+  sec7Tag: "7. Gehörbildungs-Kompass",
+  sec7Chip: "4-Schritte-Methode",
+  sec7Title: "So erkennst du Akkorde im Gehörtraining sicher",
+  sec7Steps: [
+    "<strong>1. Grundfarbe spüren:</strong> Klingt der Kern hell (Dur), warm-weich (Moll), schwebend-offen (sus2/sus4) oder gespannt-symmetrisch (dim/aug)?",
+    "<strong>2. Die Quinte prüfen:</strong> Ist das Gerüst stabil (reine 5), gedrückt-eng (♭5 → vermindert / halbvermindert) oder auseinandergezogen-verträumt (♯5 → übermäßig)?",
+    "<strong>3. Die Septime heraushören:</strong> Schwebt ein edler Glanz oben mit (<code>maj7</code>), drängt es stark vorwärts (<code>7</code>), oder klingt es weich-rund (<code>m7</code>)?",
+    "<strong>4. Für Umkehrungen den tiefsten Ton mitsingen:</strong> Summe erst den tiefsten Ton im Bass und teste im Kopf, ob er sich wie das stabile Fundament (<code>1</code>), die leichte Terz (<code>3</code>) oder die schwebende Quinte (<code>5</code>) anfühlt."
+  ],
+  sec7JumpIntervals: "Zu Intervallen →",
+  sec7JumpCadences: "Zu Kadenzen & Harmonien →",
+  sec7JumpCircle: "Zum Quintenzirkel →",
+  sec7JumpArranging: "Zu Arrangieren →"
+};
+
+function getLocalizedChordsEncyclopedia() {
+  return pickLocalizedKnowledgeData(
+    CHORDS_ENCYCLOPEDIA,
+    typeof CHORDS_ENCYCLOPEDIA_EN !== "undefined" ? CHORDS_ENCYCLOPEDIA_EN : null,
+    typeof CHORDS_ENCYCLOPEDIA_FR !== "undefined" ? CHORDS_ENCYCLOPEDIA_FR : null,
+    "chordsEncyclopedia"
+  );
+}
+
+function getLocalizedChordsReferenceCopy() {
+  return pickLocalizedKnowledgeData(
+    CHORDS_REFERENCE_COPY_DE,
+    typeof CHORDS_REFERENCE_COPY_EN !== "undefined" ? CHORDS_REFERENCE_COPY_EN : null,
+    typeof CHORDS_REFERENCE_COPY_FR !== "undefined" ? CHORDS_REFERENCE_COPY_FR : null,
+    "chordsReferenceCopy"
+  );
+}
+
+function renderChordLexiconCardsHTML(familyFilter = "all") {
+  const all = getLocalizedChordsEncyclopedia();
+  const copy = getLocalizedChordsReferenceCopy();
+  const filtered = familyFilter === "all"
+    ? all
+    : all.filter(ch => ch.family === familyFilter);
+
+  return filtered.map(ch => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${ch.tagClass}">${ch.badge}</span>
+        <span class="k-ratio-chip" dir="ltr">${ch.formula}</span>
+      </div>
+      <h4>${ch.name}</h4>
+      <div class="k-meta-box">
+        <div><strong>${copy.lblNotesC}</strong> <code dir="ltr">${ch.notesC}</code></div>
+        <div><strong>${copy.lblStructure}</strong> ${ch.structure}</div>
+      </div>
+      <p><strong>${copy.lblCharacter}</strong> ${ch.character}</p>
+      <p><strong>${copy.lblUsage}</strong> ${ch.usage}</p>
+      <div class="k-btn-row">
+        <button type="button" class="btn-tool" data-play-chord-offsets="${ch.offsets.join(",")}" data-chord-bass="${ch.bassMidi}" data-chord-play-mode="block">${copy.btnBlock}</button>
+        <button type="button" class="btn-tool" data-play-chord-offsets="${ch.offsets.join(",")}" data-chord-bass="none" data-chord-play-mode="arp-up">${copy.btnArpUp}</button>
+        <button type="button" class="btn-tool" data-play-chord-offsets="${ch.offsets.join(",")}" data-chord-bass="none" data-chord-play-mode="arp-down">${copy.btnArpDown}</button>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderChordsReferenceHTML(familyFilter = "all") {
+  const copy = getLocalizedChordsReferenceCopy();
+  const all = getLocalizedChordsEncyclopedia();
+  const countBy = fam => all.filter(c => c.family === fam).length;
+
+  return `
+    <div class="knowledge-list">
+      <!-- 1. Grundprinzip: Terzschichtung -->
+      <article class="knowledge-card">
+        <div class="k-card-top-row">
+          <span class="k-card-tag tag-peach">${copy.sec1Tag}</span>
+          <span class="k-ratio-chip">${copy.sec1Chip}</span>
+        </div>
+        <h4>${copy.sec1Title}</h4>
+        <p>${copy.sec1Lead}</p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>${copy.sec1MajorTitle}</h5>
+            <p>${copy.sec1MajorText}</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>${copy.sec1MinorTitle}</h5>
+            <p>${copy.sec1MinorText}</p>
+          </div>
+        </div>
+        <div class="k-btn-row" style="margin-top:0.5rem;">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,7" data-chord-bass="48" data-chord-play-mode="build">${copy.sec1BtnBuildMaj}</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,3,7" data-chord-bass="48" data-chord-play-mode="build">${copy.sec1BtnBuildMin}</button>
+          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|48:60,63,67|48:60,64,67" data-step-ms="1050">${copy.sec1BtnCompare}</button>
+        </div>
+      </article>
+
+      <!-- 2. Filterbares Akkord-Lexikon -->
+      <article class="knowledge-card chord-lexicon-heading">
+        <div class="k-card-top-row">
+          <span class="k-card-tag tag-sage">${copy.lexTag}</span>
+          <span class="k-ratio-chip">${copy.lexChip}</span>
+        </div>
+        <h4>${copy.lexTitle}</h4>
+        <p>${copy.lexIntro}</p>
+        <div class="k-filter-row" aria-label="${copy.filterAria}" style="margin-top:0.45rem;">
+          <button type="button" class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-chfilter="all">${copy.filterAll} (${all.length})</button>
+          <button type="button" class="k-filter-pill ${familyFilter === "triad" ? "active" : ""}" data-chfilter="triad">${copy.filterTriad} (${countBy("triad")})</button>
+          <button type="button" class="k-filter-pill ${familyFilter === "sus" ? "active" : ""}" data-chfilter="sus">${copy.filterSus} (${countBy("sus")})</button>
+          <button type="button" class="k-filter-pill ${familyFilter === "seventh" ? "active" : ""}" data-chfilter="seventh">${copy.filterSeventh} (${countBy("seventh")})</button>
+          <button type="button" class="k-filter-pill ${familyFilter === "extended" ? "active" : ""}" data-chfilter="extended">${copy.filterExtended} (${countBy("extended")})</button>
+        </div>
+      </article>
+
+      <div class="knowledge-list" id="chordsRefCards">
+        ${renderChordLexiconCardsHTML(familyFilter)}
+      </div>
+
+      <!-- 3. Akkordumkehrungen & Slash-Chords -->
+      <article class="knowledge-card">
+        <div class="k-card-top-row">
+          <span class="k-card-tag tag-lilac">${copy.sec3Tag}</span>
+          <span class="k-ratio-chip" dir="ltr">${copy.sec3Chip}</span>
+        </div>
+        <h4>${copy.sec3Title}</h4>
+        <p>${copy.sec3Lead}</p>
+        <ul class="article-steps-list">
+          ${copy.sec3Steps.map(step => `<li>${step}</li>`).join("")}
+        </ul>
+        <div class="k-btn-row" style="margin-top:0.5rem;">
+          <button type="button" class="btn-tool" data-play-chord-offsets="0,4,7" data-chord-bass="48" data-chord-play-mode="block">${copy.sec3BtnRoot}</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="4,7,12" data-chord-bass="52" data-chord-play-mode="block">${copy.sec3BtnInv1}</button>
+          <button type="button" class="btn-tool" data-play-chord-offsets="7,12,16" data-chord-bass="55" data-chord-play-mode="block">${copy.sec3BtnInv2}</button>
+          <button type="button" class="btn-tool" data-play-chord-seq="53:59,62,67|52:60,64,67" data-step-ms="1050">${copy.sec3BtnInv3}</button>
+          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|47:59,62,67|45:60,64,69|43:60,64,67|41:60,65,69" data-step-ms="860">${copy.sec3BtnWalkdown}</button>
+        </div>
+      </article>
+
+      <!-- 4. Diatonische Stufenakkorde -->
+      <article class="knowledge-card">
+        <div class="k-card-top-row">
+          <span class="k-card-tag tag-peach">${copy.sec4Tag}</span>
+          <span class="k-ratio-chip">${copy.sec4Chip}</span>
+        </div>
+        <h4>${copy.sec4Title}</h4>
+        <p>${copy.sec4Lead}</p>
+        <p style="margin-top:0.35rem;margin-bottom:0.15rem;"><strong>${copy.sec4MajorLabel}</strong></p>
+        <div class="chord-degree-strip">
+          ${copy.sec4MajorDegrees.map(d => `
+            <button type="button" class="chord-degree-btn ${d.cls}" data-play-chord-seq="${d.seq}">
+              <span class="chord-deg-roman" dir="ltr">${d.roman}</span>
+              <span class="chord-deg-name" dir="ltr">${d.name}</span>
+              <span class="chord-deg-sub">${d.sub}</span>
+            </button>
+          `).join("")}
+        </div>
+        <p style="margin-top:0.65rem;margin-bottom:0.15rem;"><strong>${copy.sec4MinorLabel}</strong></p>
+        <div class="chord-degree-strip">
+          ${copy.sec4MinorDegrees.map(d => `
+            <button type="button" class="chord-degree-btn ${d.cls}" data-play-chord-seq="${d.seq}">
+              <span class="chord-deg-roman" dir="ltr">${d.roman}</span>
+              <span class="chord-deg-name" dir="ltr">${d.name}</span>
+              <span class="chord-deg-sub">${d.sub}</span>
+            </button>
+          `).join("")}
+        </div>
+        <div class="k-btn-row" style="margin-top:0.6rem;">
+          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|50:62,65,69|52:64,67,71|53:65,69,72|55:67,71,74|57:69,72,76|59:71,74,77|60:72,76,79" data-step-ms="720">${copy.sec4BtnMajScale}</button>
+          <button type="button" class="btn-tool" data-play-chord-seq="45:57,60,64|47:59,62,65|48:60,64,67|50:62,65,69|52:64,67,71|53:65,69,72|55:67,71,74|57:69,72,76" data-step-ms="720">${copy.sec4BtnMinScale}</button>
+        </div>
+      </article>
+
+      <!-- 5. Optionstöne, Voicings & Stimmführung -->
+      <article class="knowledge-card">
+        <div class="k-card-top-row">
+          <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
+          <span class="k-ratio-chip" dir="ltr">${copy.sec5Chip}</span>
+        </div>
+        <h4>${copy.sec5Title}</h4>
+        <ul class="k-physics-list">
+          ${copy.sec5Items.map(item => `<li>${item}</li>`).join("")}
+        </ul>
+        <div class="k-btn-row" style="margin-top:0.5rem;">
+          <button type="button" class="btn-tool" data-play-chord-seq="48:60,62,67|48:60,64,67,74|48:60,64,67,71,74" data-step-ms="1150">${copy.sec5BtnCompare9}</button>
+          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|45:57,60,64|41:53,57,60|43:55,59,62|48:60,64,67" data-step-ms="820">${copy.sec5BtnJumpy}</button>
+          <button type="button" class="btn-tool" data-play-chord-seq="48:60,64,67|45:60,64,69|41:60,65,69|43:59,62,67|48:60,64,67" data-step-ms="820">${copy.sec5BtnSmooth}</button>
+        </div>
+      </article>
+
+      <!-- 6. Lead-Sheet-Spickzettel: Akkordsymbole lesen -->
+      <article class="knowledge-card">
+        <div class="k-card-top-row">
+          <span class="k-card-tag tag-lilac">${copy.sec6Tag}</span>
+          <span class="k-ratio-chip">${copy.sec6Chip}</span>
+        </div>
+        <h4>${copy.sec6Title}</h4>
+        <p>${copy.sec6Intro}</p>
+        <div class="chord-symbol-grid">
+          ${copy.sec6Rows.map(row => `
+            <div class="chord-symbol-row">
+              <code class="chord-symbol-code" dir="ltr">${row.code}</code>
+              <span class="chord-symbol-meaning">${row.meaning}</span>
+            </div>
+          `).join("")}
+        </div>
+        <div class="k-meta-box" style="margin-top:0.55rem;">
+          <div>${copy.sec6Note}</div>
+        </div>
+      </article>
+
+      <!-- 7. Gehörbildungs-Kompass & Querverweise -->
+      <article class="knowledge-card">
+        <div class="k-card-top-row">
+          <span class="k-card-tag tag-peach">${copy.sec7Tag}</span>
+          <span class="k-ratio-chip">${copy.sec7Chip}</span>
+        </div>
+        <h4>${copy.sec7Title}</h4>
+        <ul class="article-steps-list">
+          ${copy.sec7Steps.map(step => `<li>${step}</li>`).join("")}
+        </ul>
+        <div class="k-btn-row" style="margin-top:0.55rem;">
+          <button type="button" class="btn-tool" data-jump-ref="intervals">${copy.sec7JumpIntervals}</button>
+          <button type="button" class="btn-tool" data-jump-ref="cadences">${copy.sec7JumpCadences}</button>
+          <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">${copy.sec7JumpCircle}</button>
+          <button type="button" class="btn-tool" data-jump-ref="arranging">${copy.sec7JumpArranging}</button>
+        </div>
+      </article>
+    </div>
+  `;
+}
