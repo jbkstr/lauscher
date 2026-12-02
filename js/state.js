@@ -595,7 +595,8 @@ class AppState {
     mainTitle.classList.toggle("is-main-tab-title", ["home", "tools", "knowledge", "space"].includes(this.currentView));
 
     if (this.currentView === "home") {
-      mainTitle.textContent = tr("Übungen", "Home");
+      // Startseite trägt die Marke (wird automatisch als .brand-word fett & kursiv gesetzt)
+      mainTitle.textContent = "Lauscher";
       el.textContent = typeof getStaticI18nText === "function"
         ? (getStaticI18nText("app.tagline") || tr("Genauer hinhören.", "Listen a little closer."))
         : tr("Genauer hinhören.", "Listen a little closer.");

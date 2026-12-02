@@ -7,6 +7,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Changed**
 - About window: refreshed app description in all 10 languages (covers ear training & theory topics, exams, knowledge hub and tools); the “Support Lauscher” (Ko-fi) link is hidden for now (`ABOUT_SUPPORT_ENABLED = false`) and the links heading is now “Contact & Legal”.
 - About window: link icons now cycle evenly through sage, peach and lilac.
+- Home screen: the header title shows the brand name “Lauscher” again instead of “Exercises” (the bottom tab keeps its label).
 
 ## 0.23.0-beta (Build 23) – 2026-12-02
 
