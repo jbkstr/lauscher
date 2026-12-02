@@ -1382,6 +1382,27 @@
         </div>
         <p id="spaceOverviewSummary" class="practice-cal-summary"></p>
         <div id="spacePracticeCalendar" class="practice-cal"></div>
+        <div id="spaceWeeklyGoalWrap" class="space-weekly-goal">
+          <div class="space-weekly-goal-head">
+            <h4 class="space-weekly-goal-title" data-i18n="space.weeklyGoalTitle">Wochenziel</h4>
+            <p class="account-card-sub" data-i18n="space.weeklyGoalSub">Optional: Wie oft möchtest du pro Woche üben? Pausentage sind ausdrücklich okay.</p>
+          </div>
+          <div id="spaceWeeklyGoalProgress" class="weekly-goal-progress hidden">
+            <div class="weekly-goal-progress-row">
+              <span id="spaceWeeklyGoalStatus" class="weekly-goal-status"></span>
+              <span id="spaceWeeklyGoalBadge" class="weekly-goal-badge hidden"></span>
+            </div>
+            <div id="spaceWeeklyGoalDots" class="weekly-goal-dots" aria-hidden="true"></div>
+          </div>
+          <div class="btn-group weekly-goal-group" id="spaceWeeklyGoalGroup" role="group" aria-label="Wochenziel in Tagen pro Woche" data-i18n-aria="space.weeklyGoalGroupAria">
+            <button type="button" class="opt-btn active" data-weekly-goal="0" aria-pressed="true" data-i18n="space.intervalHelpOff">Aus</button>
+            <button type="button" class="opt-btn" data-weekly-goal="2" aria-pressed="false">2</button>
+            <button type="button" class="opt-btn" data-weekly-goal="3" aria-pressed="false">3</button>
+            <button type="button" class="opt-btn" data-weekly-goal="4" aria-pressed="false">4</button>
+            <button type="button" class="opt-btn" data-weekly-goal="5" aria-pressed="false">5</button>
+            <button type="button" class="opt-btn" data-weekly-goal="7" aria-pressed="false">7</button>
+          </div>
+        </div>
         <div id="spaceTrickyWrap" class="space-tricky hidden">
           <h4 class="space-tricky-title" data-i18n="space.trickyTitle">Gerade knifflig</h4>
           <p class="account-card-sub" data-i18n="space.trickySub">Diese Paare verwechselst du gerade öfter. Ein kurzer Vergleich mit 8 Aufgaben hilft.</p>
@@ -3106,6 +3127,24 @@
           </div>
         </div>
 
+        <div class="settings-section hidden" id="localReminderSettingsSection">
+          <h4 data-i18n="settings.localReminderHeading">Übe-Erinnerung</h4>
+          <p class="settings-hint" data-i18n="settings.localReminderHint">Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.</p>
+          <div class="btn-group" id="localReminderToggleGroup" role="group" aria-label="Lokale Übe-Erinnerung ein- oder ausschalten" data-i18n-aria="settings.localReminderToggleAria">
+            <button type="button" class="opt-btn" data-local-reminder-enabled="on" aria-pressed="false" data-i18n="settings.autoNextOn">Ein</button>
+            <button type="button" class="opt-btn active" data-local-reminder-enabled="off" aria-pressed="true" data-i18n="settings.autoNextOff">Aus</button>
+          </div>
+          <div id="localReminderConfigWrap" class="settings-sub-field hidden">
+            <span class="account-label" data-i18n="settings.localReminderDaysLabel">Wochentage</span>
+            <div id="localReminderDaysGroup" class="reminder-days-grid" role="group" aria-label="Wochentage" data-i18n-aria="settings.localReminderDaysLabel"></div>
+            <div class="reminder-time-row">
+              <label class="account-label" for="localReminderTimeInput" data-i18n="settings.localReminderTimeLabel">Uhrzeit</label>
+              <input id="localReminderTimeInput" class="account-input reminder-time-input" type="time" value="18:30">
+            </div>
+          </div>
+          <p id="localReminderStatusNote" class="settings-hint reminder-status-note hidden" role="status" aria-live="polite"></p>
+        </div>
+
         <div class="settings-section">
           <h4 data-i18n="settings.quickMixHeading">Quick-Mixe (Startseite)</h4>
           <p class="settings-hint" data-i18n="settings.quickMixHint">Verwalte deine Übe-Favoriten für die Startseite.</p>
@@ -3459,6 +3498,7 @@
           <div class="daily-round-week-wrap">
             <span class="account-label" data-i18n="dailyRound.weekLabel">Deine Woche</span>
             <ol id="dailyRoundWeek" class="daily-round-week"></ol>
+            <p id="dailyRoundWeekGoal" class="daily-round-week-goal hidden"></p>
           </div>
           <div class="daily-round-actions">
             <button id="dailyRoundDoneBtn" type="button" class="btn-primary-action" data-i18n="dailyRound.doneBtn">Fertig für heute</button>
@@ -3730,6 +3770,7 @@
   <script src="js/exam.js"></script>
   <script src="js/practice-insights.js"></script>
   <script src="js/daily-round.js"></script>
+  <script src="js/reminders.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/explorer.js"></script>
 

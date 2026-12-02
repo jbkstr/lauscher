@@ -595,7 +595,7 @@ class AppState {
     mainTitle.classList.toggle("is-main-tab-title", ["home", "tools", "knowledge", "space"].includes(this.currentView));
 
     if (this.currentView === "home") {
-      // Startseite trägt die Marke (wird automatisch als .brand-word fett & kursiv gesetzt)
+      // Startseite trägt den Markennamen
       mainTitle.textContent = "Lauscher";
       el.textContent = typeof getStaticI18nText === "function"
         ? (getStaticI18nText("app.tagline") || tr("Genauer hinhören.", "Listen a little closer."))
@@ -1008,6 +1008,7 @@ function setLanguagePreference(nextLang) {
   syncLanguageControls(lang);
   syncAnswerSoundToggleUI();
   syncBreakReminderControls();
+  if (typeof rescheduleLocalRemindersIfEnabled === "function") rescheduleLocalRemindersIfEnabled();
   syncPianoSoundControls();
   if (typeof syncAllMidiUI === "function") syncAllMidiUI();
   applyThemeAndAppearance();

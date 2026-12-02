@@ -8389,5 +8389,115 @@ registerColocatedPhrases({
     ur: "روزانہ راؤنڈ",
     tr: "Günlük tur",
     ar: "جولة اليوم"
+  },
+  "Diese Woche: {done} von {goal} Tagen": {
+    fr: "Cette semaine : {done} sur {goal} jours",
+    es: "Esta semana: {done} de {goal} días",
+    it: "Questa settimana: {done} di {goal} giorni",
+    pl: "W tym tygodniu: {done} z {goal} dni",
+    uk: "Цього тижня: {done} з {goal} дн.",
+    ur: "اس ہفتے: {goal} میں سے {done} دن",
+    tr: "Bu hafta: {goal} günden {done}",
+    ar: "هذا الأسبوع: {done} من {goal} أيام"
+  },
+  "Wochenziel erreicht ✓": {
+    fr: "Objectif hebdo atteint ✓",
+    es: "Meta semanal lograda ✓",
+    it: "Obiettivo settimanale raggiunto ✓",
+    pl: "Cel tygodniowy osiągnięty ✓",
+    uk: "Тижневу ціль досягнуто ✓",
+    ur: "ہفتہ وار ہدف مکمل ✓",
+    tr: "Haftalık hedef tamam ✓",
+    ar: "تحقّق الهدف الأسبوعي ✓"
+  },
+  "Wochenziel ✓": {
+    fr: "Objectif hebdo ✓",
+    es: "Meta semanal ✓",
+    it: "Obiettivo ✓",
+    pl: "Cel tygodnia ✓",
+    uk: "Ціль тижня ✓",
+    ur: "ہفتہ وار ہدف ✓",
+    tr: "Haftalık hedef ✓",
+    ar: "الهدف الأسبوعي ✓"
+  },
+  "Woche: {done}/{goal}": {
+    fr: "Semaine : {done}/{goal}",
+    es: "Semana: {done}/{goal}",
+    it: "Settimana: {done}/{goal}",
+    pl: "Tydzień: {done}/{goal}",
+    uk: "Тиждень: {done}/{goal}",
+    ur: "ہفتہ: {done}/{goal}",
+    tr: "Hafta: {done}/{goal}",
+    ar: "الأسبوع: {done}/{goal}"
+  },
+  "{n} Tage pro Woche": {
+    fr: "{n} jours par semaine",
+    es: "{n} días por semana",
+    it: "{n} giorni a settimana",
+    pl: "{n} dni w tygodniu",
+    uk: "{n} дн. на тиждень",
+    ur: "ہفتے میں {n} دن",
+    tr: "Haftada {n} gün",
+    ar: "{n} أيام في الأسبوع"
+  },
+  "Zeit für deine Tagesrunde? 🎧 5 Minuten reichen.": {
+    fr: "Prêt pour ta séance du jour ? 🎧 5 minutes suffisent.",
+    es: "¿Hora de tu ronda diaria? 🎧 Con 5 minutos basta.",
+    it: "È ora del tuo giro del giorno? 🎧 Bastano 5 minuti.",
+    pl: "Czas na rundę dnia? 🎧 Wystarczy 5 minut.",
+    uk: "Час на щоденне коло? 🎧 Достатньо 5 хвилин.",
+    ur: "کیا آپ کے روزانہ راؤنڈ کا وقت ہو گیا؟ 🎧 5 منٹ کافی ہیں۔",
+    tr: "Günlük turun için zamanın var mı? 🎧 5 dakika yeter.",
+    ar: "هل حان وقت جولتك اليومية؟ 🎧 تكفي 5 دقائق."
+  },
+  "Benachrichtigungen sind deaktiviert. Du kannst sie jederzeit in den Geräte-Einstellungen erlauben.": {
+    fr: "Les notifications sont désactivées. Vous pouvez les autoriser à tout moment dans les réglages de l’appareil.",
+    es: "Las notificaciones están desactivadas. Puedes activarlas en cualquier momento en los ajustes del dispositivo.",
+    it: "Le notifiche sono disattivate. Puoi consentirle in qualsiasi momento nelle impostazioni del dispositivo.",
+    pl: "Powiadomienia są wyłączone. Możesz je w każdej chwili włączyć w ustawieniach urządzenia.",
+    uk: "Сповіщення вимкнено. Ти можеш дозволити їх будь-коли в налаштуваннях пристрою.",
+    ur: "اطلاعات بند ہیں۔ آپ آلے کی ترتیبات میں کسی بھی وقت ان کی اجازت دے سکتے ہیں۔",
+    tr: "Bildirimler kapalı. İstediğin zaman cihaz ayarlarından izin verebilirsin.",
+    ar: "الإشعارات معطّلة. يمكنك السماح بها في أي وقت من إعدادات الجهاز."
+  },
+  "Wähle mindestens einen Wochentag aus.": {
+    fr: "Choisissez au moins un jour de la semaine.",
+    es: "Elige al menos un día de la semana.",
+    it: "Scegli almeno un giorno della settimana.",
+    pl: "Wybierz co najmniej jeden dzień tygodnia.",
+    uk: "Вибери принаймні один день тижня.",
+    ur: "کم از کم ایک دن منتخب کریں۔",
+    tr: "En az bir gün seç.",
+    ar: "اختر يومًا واحدًا على الأقل."
+  },
+  "Übe-Erinnerung gespeichert.": {
+    fr: "Rappel de pratique enregistré.",
+    es: "Recordatorio de práctica guardado.",
+    it: "Promemoria di pratica salvato.",
+    pl: "Przypomnienie o ćwiczeniu zapisane.",
+    uk: "Нагадування про заняття збережено.",
+    ur: "مشق کی یاددہانی محفوظ ہو گئی۔",
+    tr: "Çalışma hatırlatıcısı kaydedildi.",
+    ar: "تم حفظ تذكير التمرّن."
+  },
+  "Übe-Erinnerung ausgeschaltet.": {
+    fr: "Rappel de pratique désactivé.",
+    es: "Recordatorio de práctica desactivado.",
+    it: "Promemoria di pratica disattivato.",
+    pl: "Przypomnienie o ćwiczeniu wyłączone.",
+    uk: "Нагадування про заняття вимкнено.",
+    ur: "مشق کی یاددہانی بند کر دی گئی۔",
+    tr: "Çalışma hatırlatıcısı kapatıldı.",
+    ar: "تم إيقاف تذكير التمرّن."
+  },
+  "Erinnerung konnte nicht geplant werden.": {
+    fr: "Impossible de programmer le rappel.",
+    es: "No se pudo programar el recordatorio.",
+    it: "Impossibile programmare il promemoria.",
+    pl: "Nie udało się zaplanować przypomnienia.",
+    uk: "Не вдалося запланувати нагадування.",
+    ur: "یاددہانی طے نہیں ہو سکی۔",
+    tr: "Hatırlatıcı planlanamadı.",
+    ar: "تعذّرت جدولة التذكير."
   }
 });

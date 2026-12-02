@@ -36,7 +36,7 @@ Große Dateien nie komplett einlesen, sondern gezielt per `grep -n` suchen.
 | [js/playback.js](js/playback.js) | `handleAnswer`, Rhythmus-Tap-Pad, EQ-Vergleich, Nur-Hören & `playSequence` |
 | [js/soundstage.js](js/soundstage.js) | Produktions-Übung „Stereobild & Panorama“ (`prod-soundstage`): Panning je Spur, 4 Stufen, Halbkreis-Bühne & Solo/Vollmix-A/B |
 | [js/profile.js](js/profile.js) | Mixer-Sync, Home-Schnellmix, Pausen-Erinnerung, Konto, Farb-Editor, Toasts, Backup & Reset |
-| [app.js](app.js) | Einstiegspunkt: Markenname-Styling (`startBrandWordStyling`) & `DOMContentLoaded`-Init |
+| [app.js](app.js) | Einstiegspunkt: `DOMContentLoaded`-Init & PWA-Registrierung |
 | [js/warmup.js](js/warmup.js) | Einsing-Helfer (`#viewWarmup`) |
 | [js/metronome.js](js/metronome.js) | Praxis-Metronom (`#viewMetronome`) |
 | [js/tuner.js](js/tuner.js) | Chromatischer Tuner (`#viewTuner`) |

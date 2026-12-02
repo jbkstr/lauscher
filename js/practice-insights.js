@@ -441,7 +441,113 @@ function renderSpaceTrickyList() {
 function renderSpaceOverviewCard() {
   if (!document.getElementById("spaceOverviewCard") || !state?.profile) return;
   renderPracticeCalendar();
+  renderSpaceWeeklyGoal();
   renderSpaceTrickyList();
+}
+
+// ---------- Flexibles Wochenziel (Phase 1, Schritt 7a) ----------
+function getWeeklyGoalDays() {
+  const raw = state?.profile?.weeklyGoalDays;
+  return typeof sanitizeWeeklyGoalDays === "function" ? sanitizeWeeklyGoalDays(raw) : 0;
+}
+
+/**
+ * Zählt die Übungstage in der aktuellen Kalenderwoche (Wochenstart nach App-Sprache).
+ * Für Tests lassen sich Datum, Übungstage-Liste und Wochenstart direkt übergeben.
+ */
+function getCurrentWeekPracticeStats(nowDate = new Date(), practiceDaysInput = null, firstWeekdayOverride = null) {
+  const ref = nowDate instanceof Date && !Number.isNaN(nowDate.getTime()) ? nowDate : new Date();
+  const rawDays = Array.isArray(practiceDaysInput)
+    ? practiceDaysInput
+    : (Array.isArray(state?.profile?.achievements?.stats?.practiceDays) ? state.profile.achievements.stats.practiceDays : []);
+  const daySet = new Set(rawDays);
+  const todayKey = getLocalDateKey(ref.getTime());
+  const firstWeekday = (typeof firstWeekdayOverride === "number" && firstWeekdayOverride >= 0 && firstWeekdayOverride <= 6)
+    ? firstWeekdayOverride
+    : getPracticeCalendarFirstWeekday(getPracticeCalendarLocale());
+  const offset = (ref.getDay() - firstWeekday + 7) % 7;
+
+  let practicedCount = 0;
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - offset + i);
+    const key = getLocalDateKey(date.getTime());
+    const practiced = daySet.has(key);
+    if (practiced) practicedCount += 1;
+    return {
+      date,
+      key,
+      practiced,
+      isToday: key === todayKey,
+      isFuture: key > todayKey
+    };
+  });
+  return { firstWeekday, practicedCount, days, todayKey };
+}
+
+function setWeeklyGoalDays(days) {
+  if (!state?.profile) return;
+  const next = typeof sanitizeWeeklyGoalDays === "function" ? sanitizeWeeklyGoalDays(days) : 0;
+  state.profile.weeklyGoalDays = next;
+  if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
+  renderSpaceWeeklyGoal();
+  if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
+  if (typeof renderDailyRoundWeekStrip === "function") renderDailyRoundWeekStrip();
+}
+
+function renderSpaceWeeklyGoal() {
+  const wrap = document.getElementById("spaceWeeklyGoalWrap");
+  if (!wrap) return;
+  const goal = getWeeklyGoalDays();
+  const progressEl = document.getElementById("spaceWeeklyGoalProgress");
+  const statusEl = document.getElementById("spaceWeeklyGoalStatus");
+  const badgeEl = document.getElementById("spaceWeeklyGoalBadge");
+  const dotsEl = document.getElementById("spaceWeeklyGoalDots");
+
+  if (goal > 0) {
+    const week = getCurrentWeekPracticeStats();
+    const reached = week.practicedCount >= goal;
+    if (progressEl) {
+      progressEl.classList.remove("hidden");
+      progressEl.classList.toggle("is-reached", reached);
+    }
+    if (statusEl) {
+      statusEl.textContent = tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal} days", {
+        done: week.practicedCount,
+        goal
+      });
+    }
+    if (badgeEl) {
+      badgeEl.textContent = reached ? tr("Wochenziel erreicht ✓", "Weekly goal reached ✓") : "";
+      badgeEl.classList.toggle("hidden", !reached);
+    }
+    if (dotsEl) {
+      const filled = Math.min(week.practicedCount, goal);
+      dotsEl.innerHTML = Array.from({ length: goal }, (_, idx) =>
+        `<span class="weekly-goal-dot${idx < filled ? " is-filled" : ""}" aria-hidden="true"></span>`
+      ).join("");
+    }
+  } else {
+    if (progressEl) {
+      progressEl.classList.add("hidden");
+      progressEl.classList.remove("is-reached");
+    }
+    if (statusEl) statusEl.textContent = "";
+    if (badgeEl) {
+      badgeEl.textContent = "";
+      badgeEl.classList.add("hidden");
+    }
+    if (dotsEl) dotsEl.innerHTML = "";
+  }
+
+  wrap.querySelectorAll("[data-weekly-goal]").forEach(btn => {
+    const val = Number(btn.dataset.weeklyGoal) || 0;
+    const active = val === goal;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+    if (val > 0) {
+      btn.setAttribute("aria-label", tf("{n} Tage pro Woche", "{n} days per week", { n: val }));
+    }
+  });
 }
 
 // ---------- Einstellung „Fortschrittshinweise“ ----------
@@ -461,6 +567,7 @@ function setProgressHintsEnabled(enabled) {
   syncProgressHintsSettingsUI();
   renderHomeTrickyHint();
   renderSpaceTrickyList();
+  if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
   if (typeof refreshCategoryNodeProgress === "function") refreshCategoryNodeProgress();
 }
 
@@ -469,6 +576,11 @@ function initPracticeInsights() {
     if (btn.dataset.progressHintsBound === "1") return;
     btn.dataset.progressHintsBound = "1";
     btn.addEventListener("click", () => setProgressHintsEnabled(btn.dataset.progressHints === "on"));
+  });
+  document.querySelectorAll("[data-weekly-goal]").forEach(btn => {
+    if (btn.dataset.weeklyGoalBound === "1") return;
+    btn.dataset.weeklyGoalBound = "1";
+    btn.addEventListener("click", () => setWeeklyGoalDays(Number(btn.dataset.weeklyGoal) || 0));
   });
   const homeBtn = document.getElementById("homeTrickyHint");
   if (homeBtn && homeBtn.dataset.trickyBound !== "1") {

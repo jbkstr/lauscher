@@ -681,26 +681,38 @@ function setDailyRoundLength(len) {
 function renderDailyRoundWeekStrip() {
   const host = document.getElementById("dailyRoundWeek");
   if (!host) return;
-  const stats = state?.profile?.achievements?.stats || {};
-  const days = new Set(Array.isArray(stats.practiceDays) ? stats.practiceDays : []);
-  const now = new Date();
-  const todayKey = getLocalDateKey(now.getTime());
-  const locale = getPracticeCalendarLocale();
-  const firstWeekday = getPracticeCalendarFirstWeekday(locale);
-  const offset = (now.getDay() - firstWeekday + 7) % 7;
-  const cells = Array.from({ length: 7 }, (_, i) => {
-    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset + i);
-    const key = getLocalDateKey(date.getTime());
-    const practiced = days.has(key);
-    const isFuture = key > todayKey;
-    const narrow = formatPracticeCalendarDate(date, { weekday: "narrow" });
-    const long = formatPracticeCalendarDate(date, { weekday: "long" });
-    const detail = isFuture ? "" : `: ${practiced ? tr("Geübt", "Practised") : tr("Nicht geübt", "Not practised")}`;
-    const cls = ["daily-round-week-dot", practiced ? "is-practiced" : "", key === todayKey ? "is-today" : "", isFuture ? "is-future" : ""]
-      .filter(Boolean).join(" ");
-    return `<li class="daily-round-week-day" aria-label="${escapeHtml(long + detail)}"><span class="daily-round-week-name" aria-hidden="true">${escapeHtml(narrow)}</span><span class="${cls}" aria-hidden="true"></span></li>`;
-  });
-  host.innerHTML = cells.join("");
+  const week = typeof getCurrentWeekPracticeStats === "function"
+    ? getCurrentWeekPracticeStats()
+    : null;
+  let practicedCount = 0;
+  if (week) {
+    practicedCount = week.practicedCount;
+    host.innerHTML = week.days.map(item => {
+      const narrow = formatPracticeCalendarDate(item.date, { weekday: "narrow" });
+      const long = formatPracticeCalendarDate(item.date, { weekday: "long" });
+      const detail = item.isFuture ? "" : `: ${item.practiced ? tr("Geübt", "Practised") : tr("Nicht geübt", "Not practised")}`;
+      const cls = ["daily-round-week-dot", item.practiced ? "is-practiced" : "", item.isToday ? "is-today" : "", item.isFuture ? "is-future" : ""]
+        .filter(Boolean).join(" ");
+      return `<li class="daily-round-week-day" aria-label="${escapeHtml(long + detail)}"><span class="daily-round-week-name" aria-hidden="true">${escapeHtml(narrow)}</span><span class="${cls}" aria-hidden="true"></span></li>`;
+    }).join("");
+  }
+  const goalEl = document.getElementById("dailyRoundWeekGoal");
+  if (goalEl) {
+    const hintsOn = typeof isProgressHintsEnabled === "function" ? isProgressHintsEnabled() : true;
+    const goal = typeof getWeeklyGoalDays === "function" ? getWeeklyGoalDays() : 0;
+    if (hintsOn && goal > 0) {
+      const reached = practicedCount >= goal;
+      goalEl.textContent = reached
+        ? tr("Wochenziel erreicht ✓", "Weekly goal reached ✓")
+        : tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal} days", { done: practicedCount, goal });
+      goalEl.classList.toggle("is-reached", reached);
+      goalEl.classList.remove("hidden");
+    } else {
+      goalEl.textContent = "";
+      goalEl.classList.remove("is-reached");
+      goalEl.classList.add("hidden");
+    }
+  }
 }
 
 function openDailyRoundSummary(summary) {
@@ -736,9 +748,18 @@ function renderHomeDailyRoundRow() {
   const doneToday = stats.lastDailyRoundDay && stats.lastDailyRoundDay === getLocalDateKey(Date.now());
   const sub = document.getElementById("homeDailyRoundSub");
   const minutes = DAILY_ROUND_MINUTES[getDailyRoundLength()];
-  const subText = doneToday
+  let subText = doneToday
     ? tr("Heute geschafft ✓ · Lust auf noch eine?", "Done for today ✓ · Fancy another?")
     : tf("Aufwärmen, Feinschliff & Neues · ≈ {n} Min.", "Warm-up, fine-tuning & something new · ≈ {n} min", { n: minutes });
+  const hintsOn = typeof isProgressHintsEnabled === "function" ? isProgressHintsEnabled() : true;
+  const goal = typeof getWeeklyGoalDays === "function" ? getWeeklyGoalDays() : 0;
+  if (hintsOn && goal > 0 && typeof getCurrentWeekPracticeStats === "function") {
+    const week = getCurrentWeekPracticeStats();
+    const goalPart = week.practicedCount >= goal
+      ? tr("Wochenziel ✓", "Weekly goal ✓")
+      : tf("Woche: {done}/{goal}", "Week: {done}/{goal}", { done: week.practicedCount, goal });
+    subText = `${subText} · ${goalPart}`;
+  }
   if (sub) sub.textContent = subText;
   btn.classList.toggle("is-done-today", Boolean(doneToday));
   const title = getStaticI18nText("home.dailyRoundTitle") || tr("Tagesrunde", "Daily round");

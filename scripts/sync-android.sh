@@ -102,7 +102,7 @@ if ls "$REPO_ROOT"/icons/*.png >/dev/null 2>&1; then
   cp "$REPO_ROOT"/icons/*.png "$WWW_DIR/icons/"
 fi
 
-echo "3/4 • Prüfe Capacitor & Plugins (app, filesystem, share) in $TARGET_DIR …"
+echo "3/4 • Prüfe Capacitor & Plugins (app, filesystem, share, local-notifications) in $TARGET_DIR …"
 cd "$TARGET_DIR"
 
 if [ ! -f "$TARGET_DIR/package.json" ]; then
@@ -110,14 +110,14 @@ if [ ! -f "$TARGET_DIR/package.json" ]; then
 fi
 
 if [ ! -d "$TARGET_DIR/node_modules/@capacitor/core" ] || [ ! -d "$TARGET_DIR/node_modules/@capacitor/android" ]; then
-  npm install --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android @capacitor/app @capacitor/filesystem @capacitor/share
+  npm install --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android @capacitor/app @capacitor/filesystem @capacitor/share @capacitor/local-notifications
 fi
 
-# Native Plugins: App (Zurück-Taste), Filesystem + Share (Profil-Sicherung über das Teilen-Menü).
+# Native Plugins: App (Zurück-Taste), Filesystem + Share (Profil-Sicherung), LocalNotifications (lokale Übe-Erinnerungen).
 # Version passend zur installierten Capacitor-Hauptversion nachinstallieren, falls sie fehlen.
 CAP_MAJOR="$(node -p '(() => { try { const v = require("./node_modules/@capacitor/core/package.json").version; return String(parseInt(v, 10) || 8); } catch (_) { return "8"; } })()')"
 MISSING_PLUGINS=()
-for plugin in app filesystem share; do
+for plugin in app filesystem share local-notifications; do
   if [ ! -d "$TARGET_DIR/node_modules/@capacitor/$plugin" ]; then
     MISSING_PLUGINS+=("@capacitor/$plugin@^${CAP_MAJOR}.0.0")
   fi
@@ -170,7 +170,7 @@ fi
 # sobald die WebView getUserMedia nutzt – dafür muss sie im Manifest stehen.
 MANIFEST="$TARGET_DIR/android/app/src/main/AndroidManifest.xml"
 if [ -f "$MANIFEST" ]; then
-  for perm in RECORD_AUDIO MODIFY_AUDIO_SETTINGS; do
+  for perm in RECORD_AUDIO MODIFY_AUDIO_SETTINGS POST_NOTIFICATIONS; do
     if ! grep -q "android.permission.$perm" "$MANIFEST"; then
       python3 - "$MANIFEST" "$perm" <<'PYEOF'
 import sys

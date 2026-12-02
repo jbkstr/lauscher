@@ -2594,6 +2594,92 @@ runTest("Konto: Profil-Bearbeiten startet nur für neue Nutzer ohne Namen offen"
   assert.equal(sb.shouldAutoOpenProfileEdit(null), false);
 });
 
+runTest("Wochenziel: Sanitizing und Wochenzählung nach Wochenstart (Mo / So / Sa)", () => {
+  assert.equal(typeof sb.sanitizeWeeklyGoalDays, "function");
+  assert.equal(typeof sb.getCurrentWeekPracticeStats, "function");
+
+  // Sanitizing: 0 (Aus) und 2..7 erlaubt; alles andere -> 0
+  assert.equal(sb.sanitizeWeeklyGoalDays(0), 0);
+  assert.equal(sb.sanitizeWeeklyGoalDays(2), 2);
+  assert.equal(sb.sanitizeWeeklyGoalDays(3), 3);
+  assert.equal(sb.sanitizeWeeklyGoalDays(5), 5);
+  assert.equal(sb.sanitizeWeeklyGoalDays(7), 7);
+  assert.equal(sb.sanitizeWeeklyGoalDays(1), 0);
+  assert.equal(sb.sanitizeWeeklyGoalDays(8), 0);
+  assert.equal(sb.sanitizeWeeklyGoalDays(-3), 0);
+  assert.equal(sb.sanitizeWeeklyGoalDays(3.5), 0);
+  assert.equal(sb.sanitizeWeeklyGoalDays("invalid"), 0);
+  assert.equal(sb.sanitizeWeeklyGoalDays(undefined), 0);
+
+  // Profil-Sanitizing übernimmt weeklyGoalDays sauber
+  const clean = sb.sanitizeUserProfile({ weeklyGoalDays: 4 });
+  assert.equal(clean.weeklyGoalDays, 4);
+  const bad = sb.sanitizeUserProfile({ weeklyGoalDays: 1 });
+  assert.equal(bad.weeklyGoalDays, 0);
+
+  // Referenztag: Sonntag, 2026-12-06
+  // Tage in Liste: Sa 2026-12-05, So 2026-12-06, Mo 2026-11-30 (Beginn Mo-Woche), So 2026-11-29 (Vorwoche für Mo, Beginn So-Woche)
+  const refSun = new Date(2026, 11, 6, 12, 0, 0);
+  const practiceDays = ["2026-11-29", "2026-11-30", "2026-12-05", "2026-12-06"];
+
+  // Wochenstart Montag (1): Woche 2026-11-30 .. 2026-12-06 -> 3 Tage (30.11., 5.12., 6.12.)
+  const monWeek = sb.getCurrentWeekPracticeStats(refSun, practiceDays, 1);
+  assert.equal(monWeek.days[0].key, "2026-11-30");
+  assert.equal(monWeek.days[6].key, "2026-12-06");
+  assert.equal(monWeek.practicedCount, 3);
+
+  // Wochenstart Sonntag (0): Woche 2026-12-06 .. 2026-12-12 -> 1 Tag (nur 6.12.)
+  const sunWeek = sb.getCurrentWeekPracticeStats(refSun, practiceDays, 0);
+  assert.equal(sunWeek.days[0].key, "2026-12-06");
+  assert.equal(sunWeek.days[6].key, "2026-12-12");
+  assert.equal(sunWeek.practicedCount, 1);
+
+  // Wochenstart Samstag (6): Woche 2026-12-05 .. 2026-12-11 -> 2 Tage (5.12. & 6.12.)
+  const satWeek = sb.getCurrentWeekPracticeStats(refSun, practiceDays, 6);
+  assert.equal(satWeek.days[0].key, "2026-12-05");
+  assert.equal(satWeek.days[6].key, "2026-12-11");
+  assert.equal(satWeek.practicedCount, 2);
+});
+
+runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtigungs-Plan", () => {
+  assert.equal(typeof sb.sanitizeReminderPrefs, "function");
+  assert.equal(typeof sb.jsWeekdayToCapacitorWeekday, "function");
+  assert.equal(typeof sb.buildLocalReminderNotifications, "function");
+
+  // Default & Sanitizing
+  const def = sb.sanitizeReminderPrefs(null);
+  assert.equal(def.enabled, false);
+  assert.deepEqual([...def.days], [1, 3, 5]);
+  assert.equal(def.time, "18:30");
+
+  const cleaned = sb.sanitizeReminderPrefs({ enabled: 1, days: [5, 0, 5, 9, -1, 2], time: "07:45" });
+  assert.equal(cleaned.enabled, true);
+  assert.deepEqual([...cleaned.days], [0, 2, 5]);
+  assert.equal(cleaned.time, "07:45");
+
+  const badTime = sb.sanitizeReminderPrefs({ enabled: true, days: [1], time: "25:99" });
+  assert.equal(badTime.time, "18:30");
+
+  // JS (0=So..6=Sa) -> Capacitor (1=So..7=Sa)
+  assert.equal(sb.jsWeekdayToCapacitorWeekday(0), 1);
+  assert.equal(sb.jsWeekdayToCapacitorWeekday(1), 2);
+  assert.equal(sb.jsWeekdayToCapacitorWeekday(6), 7);
+  assert.equal(sb.jsWeekdayToCapacitorWeekday(7), null);
+
+  // Payload-Bau mit festen IDs 7101..7107
+  const list = sb.buildLocalReminderNotifications({ enabled: true, days: [0, 3, 6], time: "19:15" }, "Test-Text");
+  assert.equal(list.length, 3);
+  assert.deepEqual(list.map(n => n.id), [7101, 7104, 7107]);
+  assert.deepEqual(list.map(n => n.schedule.on.weekday), [1, 4, 7]);
+  assert.equal(list[0].schedule.on.hour, 19);
+  assert.equal(list[0].schedule.on.minute, 15);
+  assert.equal(list[0].schedule.allowWhileIdle, true);
+  assert.equal(list[0].body, "Test-Text");
+
+  // Deaktiviert -> leere Liste
+  assert.equal(sb.buildLocalReminderNotifications({ enabled: false, days: [1, 3], time: "18:30" }, "Test").length, 0);
+});
+
 // Ergebnis-Ausgabe
 const failed = results.filter(r => !r.ok);
 for (const r of results) {

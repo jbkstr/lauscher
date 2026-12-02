@@ -8116,5 +8116,101 @@ registerColocatedStatic({
     ur: "ایک اور راؤنڈ",
     tr: "Bir tur daha",
     ar: "جولة أخرى"
+  },
+  "space.weeklyGoalTitle": {
+    de: "Wochenziel",
+    en: "Weekly goal",
+    fr: "Objectif hebdomadaire",
+    es: "Meta semanal",
+    it: "Obiettivo settimanale",
+    pl: "Cel tygodniowy",
+    uk: "Тижнева ціль",
+    ur: "ہفتہ وار ہدف",
+    tr: "Haftalık hedef",
+    ar: "الهدف الأسبوعي"
+  },
+  "space.weeklyGoalSub": {
+    de: "Optional: Wie oft möchtest du pro Woche üben? Pausentage sind ausdrücklich okay.",
+    en: "Optional: how many days per week do you want to practise? Rest days are always fine.",
+    fr: "Facultatif : combien de jours par semaine souhaitez-vous pratiquer ? Les jours de pause sont bienvenus.",
+    es: "Opcional: ¿cuántos días por semana quieres practicar? Los días de descanso siempre están bien.",
+    it: "Facoltativo: quanti giorni a settimana vuoi esercitarti? I giorni di pausa vanno benissimo.",
+    pl: "Opcjonalnie: ile dni w tygodniu chcesz ćwiczyć? Dni przerwy są jak najbardziej w porządku.",
+    uk: "За бажанням: скільки днів на тиждень ти хочеш займатися? Дні відпочинку — це цілком нормально.",
+    ur: "اختیاری: آپ ہفتے میں کتنے دن مشق کرنا چاہتے ہیں؟ آرام کے دن بالکل ٹھیک ہیں۔",
+    tr: "İsteğe bağlı: Haftada kaç gün çalışmak istersin? Dinlenme günleri her zaman normaldir.",
+    ar: "اختياري: كم يومًا في الأسبوع ترغب في التمرّن؟ أيام الراحة مرحّب بها دائمًا."
+  },
+  "space.weeklyGoalGroupAria": {
+    de: "Wochenziel in Tagen pro Woche",
+    en: "Weekly goal in days per week",
+    fr: "Objectif hebdomadaire en jours par semaine",
+    es: "Meta semanal en días por semana",
+    it: "Obiettivo settimanale in giorni a settimana",
+    pl: "Cel tygodniowy w dniach na tydzień",
+    uk: "Тижнева ціль у днях на тиждень",
+    ur: "فی ہفتہ دنوں میں ہفتہ وار ہدف",
+    tr: "Haftada gün olarak haftalık hedef",
+    ar: "الهدف الأسبوعي بعدد الأيام في الأسبوع"
+  },
+  "settings.localReminderHeading": {
+    de: "Übe-Erinnerung",
+    en: "Practice reminder",
+    fr: "Rappel de pratique",
+    es: "Recordatorio de práctica",
+    it: "Promemoria di pratica",
+    pl: "Przypomnienie o ćwiczeniu",
+    uk: "Нагадування про заняття",
+    ur: "مشق کی یاددہانی",
+    tr: "Çalışma hatırlatıcısı",
+    ar: "تذكير بالتمرّن"
+  },
+  "settings.localReminderHint": {
+    de: "Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.",
+    en: "A gentle reminder directly on your device — 100% local, no cloud, and easy to turn off anytime.",
+    fr: "Un rappel discret directement sur votre appareil – 100 % local, sans cloud et désactivable à tout moment.",
+    es: "Un recordatorio amable directamente en tu dispositivo: 100 % local, sin nube y fácil de desactivar.",
+    it: "Un promemoria discreto direttamente sul tuo dispositivo: 100 % locale, senza cloud e disattivabile in qualsiasi momento.",
+    pl: "Delikatne przypomnienie prosto na Twoim urządzeniu — 100 % lokalnie, bez chmury i łatwe do wyłączenia.",
+    uk: "Лагідне нагадування прямо на твоєму пристрої — 100 % локально, без хмари й легко вимкнути будь-коли.",
+    ur: "آپ کے آلے پر براہ راست نرم یاددہانی — 100% مقامی، بغیر کلاؤڈ، اور کسی بھی وقت بند کی جا سکتی ہے۔",
+    tr: "Doğrudan cihazında nazik bir hatırlatma — %100 yerel, bulutsuz ve istediğin zaman kapatılabilir.",
+    ar: "تذكير لطيف مباشرة على جهازك — محلي 100%، دون سحابة، ويمكن إيقافه في أي وقت."
+  },
+  "settings.localReminderToggleAria": {
+    de: "Lokale Übe-Erinnerung ein- oder ausschalten",
+    en: "Toggle local practice reminder",
+    fr: "Activer ou désactiver le rappel de pratique local",
+    es: "Activar o desactivar el recordatorio local de práctica",
+    it: "Attiva o disattiva il promemoria locale di pratica",
+    pl: "Włącz lub wyłącz lokalne przypomnienie o ćwiczeniu",
+    uk: "Увімкнути або вимкнути локальне нагадування про заняття",
+    ur: "مقامی مشق کی یاددہانی آن یا آف کریں",
+    tr: "Yerel çalışma hatırlatıcısını aç veya kapat",
+    ar: "تشغيل أو إيقاف التذكير المحلي بالتمرّن"
+  },
+  "settings.localReminderDaysLabel": {
+    de: "Wochentage",
+    en: "Weekdays",
+    fr: "Jours de la semaine",
+    es: "Días de la semana",
+    it: "Giorni della settimana",
+    pl: "Dni tygodnia",
+    uk: "Дні тижня",
+    ur: "ہفتے کے دن",
+    tr: "Haftanın günleri",
+    ar: "أيام الأسبوع"
+  },
+  "settings.localReminderTimeLabel": {
+    de: "Uhrzeit",
+    en: "Time",
+    fr: "Heure",
+    es: "Hora",
+    it: "Orario",
+    pl: "Godzina",
+    uk: "Час",
+    ur: "وقت",
+    tr: "Saat",
+    ar: "الوقت"
   }
 });

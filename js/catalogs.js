@@ -2718,6 +2718,7 @@ function createDefaultProfile() {
     showAchievements: true,
     showProgressHints: true,
     dailyRoundLength: 12,
+    weeklyGoalDays: 0,
     selectedTitleId: "",
     achievements: typeof createDefaultAchievementsData === "function"
       ? createDefaultAchievementsData()
@@ -2946,6 +2947,18 @@ function sanitizeMixEntry(raw, fallbackIdx = 0) {
   };
 }
 
+// Erlaubte Stufen für das flexible Wochenziel (0 = Aus, sonst 2–7 Tage pro Woche)
+const WEEKLY_GOAL_OPTIONS = [0, 2, 3, 4, 5, 7];
+
+function sanitizeWeeklyGoalDays(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return 0;
+  const rounded = Math.round(n);
+  if (rounded === 0) return 0;
+  if (rounded >= 2 && rounded <= 7 && n === rounded) return rounded;
+  return 0;
+}
+
 function sanitizeUserProfile(raw) {
   const def = createDefaultProfile();
   if (!raw || typeof raw !== "object") return def;
@@ -3040,6 +3053,7 @@ function sanitizeUserProfile(raw) {
     showProgressHints: raw.showProgressHints !== false,
     // Tagesrunde: Kurz 6 / Normal 12 / Lang 21 Aufgaben (gleiche Werte wie DAILY_ROUND_LENGTHS in js/daily-round.js)
     dailyRoundLength: [6, 12, 21].includes(Number(raw.dailyRoundLength)) ? Number(raw.dailyRoundLength) : 12,
+    weeklyGoalDays: sanitizeWeeklyGoalDays(raw.weeklyGoalDays),
     selectedTitleId: typeof raw.selectedTitleId === "string" && /^[a-z0-9-]{2,32}$/.test(raw.selectedTitleId)
       ? raw.selectedTitleId
       : "",
