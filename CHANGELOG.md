@@ -2,16 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
-
-**Changed**
-- About window: refreshed app description in all 10 languages (covers ear training & theory topics, exams, knowledge hub and tools); the “Support Lauscher” (Ko-fi) link is hidden for now (`ABOUT_SUPPORT_ENABLED = false`) and the links heading is now “Contact & Legal”.
-- About window: link icons now cycle evenly through sage, peach and lilac.
-- Home screen: the header title shows the brand name “Lauscher” again instead of “Exercises” (the bottom tab keeps its label).
-- Home screen: the floating “Continue” button, which covered category cards while scrolling, is now a “Continue with …” row inside the welcome card. It names the exercise and level you will continue with; before your first exercise it reads “Your first step” and starts level 1 of your first training focus (all-round: ascending intervals).
-- Account tab: the profile form (name, role, instruments, focus, title) now sits in a collapsible “Edit Profile” section inside the compact profile card (open by default only before your first exercise if no name is set), bringing your Practice overview and Milestones straight to the top ahead of Exam history, Practice mixes, Colour designer and Local & Private.
-- Brand typography: removed the automatic italic wrapping of the word “Lauscher” so titles and copy stay clean without layout glitches.
-- Knowledge Hub (Theory & Instruments): icon tiles now use the same rounded-square shape as the rest of the app instead of circles.
+## 0.24.0-beta (Build 24) – 2026-12-02
 
 **Added**
 - **Practice overview** in your account: a calm month calendar of your practice days (darker dots on days with more solved tasks, browse back up to 12 months, week start and layout follow your language incl. RTL).
@@ -22,8 +13,14 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - **Local practice reminders (Android app)**: choose weekdays and a time in App Settings to receive gentle, 100% local reminders on your device (no cloud or push service; permission is requested only when you switch reminders on; hidden in the web version).
 - New setting **“Progress hints”** (on by default) hides these hints and markers for everyone who prefers practising without them.
 
-**Internal**
-- Groundwork for practice guidance (stored locally in the profile, included in the backup, nothing shown yet): the list of practice days now keeps the newest 400 days (previously no new days were recorded once 400 were stored), plus the number of solved tasks per day for the last 120 days (for a future practice calendar); wrong answers remember which answer was confused with which (`reviewConfusions`, fades with the same 4-day half-life as the review weights); and every exercise level keeps a small tally of solved tasks, practice days, the last 20 first-try results and a mastered flag (`levelStats`). Backups without these fields keep the current values on import.
+**Changed**
+- Home screen: the floating “Continue” button, which covered category cards while scrolling, is now a “Continue with …” row inside the welcome card. It names the exercise and level you will continue with; before your first exercise it reads “Your first step” and starts level 1 of your first training focus (all-round: ascending intervals).
+- Home screen: the header title shows the brand name “Lauscher” again instead of “Exercises” (the bottom tab keeps its label).
+- Account tab: the profile form (name, role, instruments, focus, title) now sits in a collapsible “Edit Profile” section inside the compact profile card (open by default only before your first exercise if no name is set), bringing your Practice overview and Milestones straight to the top ahead of Exam history, Practice mixes, Colour designer and Local & Private.
+- Brand typography: removed the automatic italic wrapping of the word “Lauscher” so titles and copy stay clean without layout glitches.
+- Knowledge Hub (Theory & Instruments): icon tiles now use the same rounded-square shape as the rest of the app instead of circles.
+- About window: refreshed app description in all 10 languages (covers ear training & theory topics, exams, knowledge hub and tools), cycled link icon colours evenly through sage, peach and lilac, hid the “Support Lauscher” link for now, and renamed the links heading to “Contact & Legal”.
+- Profile backups now include practice-day counts, confusion pairs, per-level progress stats and your weekly goal; older backups without these fields keep your current values on import.
 
 ## 0.23.0-beta (Build 23) – 2026-12-02
 
