@@ -429,6 +429,18 @@
           </div>
         </div>
 
+        <!-- Weiterüben: zuletzt geübte Übung (bzw. Einstieg für neue Nutzer), Text füllt state.updateQuickStartLabel() -->
+        <button id="quickStartBtn" type="button" class="home-continue-row">
+          <span class="home-continue-text">
+            <span id="quickStartKicker" class="home-continue-kicker" data-i18n="home.continueKicker">Weiter mit</span>
+            <span id="quickStartTitle" class="home-continue-title">Kadenzen</span>
+            <span id="quickStartSub" class="home-continue-sub"></span>
+          </span>
+          <span class="home-continue-pill">
+            <span id="quickStartLabel" data-i18n="home.continue">▶ Weiterüben</span>
+          </span>
+        </button>
+
         <div id="homeQuickMixBar" class="home-quick-mix-bar hidden"></div>
       </section>
 
@@ -621,12 +633,6 @@
             </button>
           </div>
         </div>
-      </div>
-
-      <div class="home-fab-anchor">
-        <button id="quickStartBtn" type="button" class="btn-primary-action home-continue-fab">
-          <span id="quickStartLabel" data-i18n="home.continue">▶ Weiterüben</span>
-        </button>
       </div>
     </main>
 

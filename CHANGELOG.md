@@ -8,6 +8,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - About window: refreshed app description in all 10 languages (covers ear training & theory topics, exams, knowledge hub and tools); the “Support Lauscher” (Ko-fi) link is hidden for now (`ABOUT_SUPPORT_ENABLED = false`) and the links heading is now “Contact & Legal”.
 - About window: link icons now cycle evenly through sage, peach and lilac.
 - Home screen: the header title shows the brand name “Lauscher” again instead of “Exercises” (the bottom tab keeps its label).
+- Home screen: the floating “Continue” button, which covered category cards while scrolling, is now a “Continue with …” row inside the welcome card. It names the exercise and level you will continue with; before your first exercise it reads “Your first step” and starts level 1 of your first training focus (all-round: ascending intervals).
+
+**Internal**
+- Groundwork for practice guidance (stored locally in the profile, included in the backup, nothing shown yet): the list of practice days now keeps the newest 400 days (previously no new days were recorded once 400 were stored), plus the number of solved tasks per day for the last 120 days (for a future practice calendar); wrong answers remember which answer was confused with which (`reviewConfusions`, fades with the same 4-day half-life as the review weights); and every exercise level keeps a small tally of solved tasks and the last 20 first-try results (`levelStats`, for future “mastered” markers). Backups without these fields keep the current values on import.
 
 ## 0.23.0-beta (Build 23) – 2026-12-02
 

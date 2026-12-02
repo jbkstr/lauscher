@@ -43,6 +43,104 @@ function getExerciseNodeKey(btn) {
   return null;
 }
 
+// ---------- STAND PRO STUFE (profile.levelStats, Format & Prüfung in js/catalogs.js) ----------
+// Fortschritts-Schlüssel einer Stufe: wie getExerciseNodeKey, bei Melodien zusätzlich mit Stil
+// (gleichmäßig / rhythmisch / Diktat), da jeder Stil eigene Stufen-Knöpfe hat.
+function getExerciseProgressNodeKey(btn) {
+  const base = getExerciseNodeKey(btn);
+  if (!base) return null;
+  const style = btn?.dataset?.melodyStyle;
+  return base.startsWith("melody:") && style ? `${base}:${style}` : base;
+}
+
+const PRACTICE_NODE_LEVEL_SETTING = {
+  "interval-melodic": "intervalDifficulty",
+  "interval-melodic-down": "intervalDifficulty",
+  "interval-harmonic": "intervalDifficulty",
+  "interval-drone": "intervalDifficulty",
+  "chord-arp-up": "chordDifficulty",
+  "chord-arp-down": "chordDifficulty",
+  "interval-chords": "chordDifficulty",
+  "chord-inversions": "chordInversionDifficulty",
+  "midi-chord": "midiChordDifficulty",
+  "midi-scale": "midiScaleDifficulty",
+  "solfege": "solfegeDifficulty",
+  "rhythm-meter": "rhythmMeterDifficulty",
+  "rhythm-dictation": "rhythmDictationDifficulty",
+  "rhythm-tap": "rhythmTapDifficulty",
+  "rhythm-groove": "rhythmGrooveDifficulty",
+  "prod-tone": "prodToneDifficulty",
+  "prod-eq-noise": "prodEqNoiseDifficulty",
+  "prod-soundstage": "prodSoundstageDifficulty",
+  "modes-scale": "modesScaleDifficulty",
+  "modes-char": "modesCharDifficulty",
+  "modes-cadence": "modesCadenceDifficulty"
+};
+
+/**
+ * Fortschritts-Schlüssel der gerade eingestellten Übung – muss zu getExerciseProgressNodeKey(btn) passen
+ * (ein Logik-Test vergleicht beide). null für Übungen ohne eigenen Stufen-Knopf (eigene Intervall-Auswahl,
+ * Tonarten-Trainer im Notenlesen, „… treffen“, Intervalle spielen).
+ */
+function getPracticeNodeKeyFromSettings(s = state?.settings) {
+  if (!s) return null;
+  const mode = String(s.mode || "");
+  if (mode === "cadence" || mode === "cadence-minor") {
+    return `${mode}:${s.difficulty}:${s.cadencePos === "random" ? "random" : "last"}`;
+  }
+  if (mode === "melody") {
+    return `melody:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}:${s.melodyStyle || "rhythmic"}`;
+  }
+  if (typeof isNotationMode === "function" && isNotationMode(mode)) {
+    if (s.notationKeyMode && s.notationKeyMode !== "none") return null;
+    return `${mode}:${s.notationDifficulty}`;
+  }
+  const levelKey = PRACTICE_NODE_LEVEL_SETTING[mode];
+  if (!levelKey || s[levelKey] == null) return null;
+  if (mode === "solfege") return `solfege:${s[levelKey]}`;
+  const readSuffix = mode === "rhythm-tap" && s.rhythmTapReadMode ? "-read" : "";
+  return `${mode}${readSuffix}:${s[levelKey]}`;
+}
+
+function getLevelStatsDay(nowMs = Date.now()) {
+  return Math.floor(nowMs / 86400000);
+}
+
+// Eine gelöste Übungsaufgabe für ihre Stufe zählen (firstTry: ohne Fehlversuch gelöst)
+function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSettings()) {
+  if (!state?.profile || state.exam?.active || !nodeKey || !LEVEL_STATS_KEY_RE.test(nodeKey)) return;
+  if (!state.profile.levelStats || typeof state.profile.levelStats !== "object" || Array.isArray(state.profile.levelStats)) {
+    state.profile.levelStats = {};
+  }
+  const all = state.profile.levelStats;
+  const prev = Array.isArray(all[nodeKey]) ? all[nodeKey] : [0, 0, 0];
+  const solved = Math.min(LEVEL_STATS_SOLVED_MAX, (prev[0] || 0) + 1);
+  const bits = (((prev[1] || 0) << 1) | (firstTry ? 1 : 0)) & LEVEL_STATS_WINDOW_MASK;
+  delete all[nodeKey]; // neu einfügen, damit die Reihenfolge „zuletzt geübt“ abbildet
+  all[nodeKey] = [solved, bits, getLevelStatsDay()];
+  const keys = Object.keys(all);
+  if (keys.length > LEVEL_STATS_MAX_ENTRIES) {
+    keys.sort((a, b) => all[a][2] - all[b][2])
+      .slice(0, keys.length - LEVEL_STATS_MAX_ENTRIES)
+      .forEach(k => { delete all[k]; });
+  }
+  if (typeof scheduleReviewWeightsSave === "function") scheduleReviewWeightsSave();
+}
+
+// Stand einer Stufe: gelöst gesamt, Anzahl der jüngsten Aufgaben (max. 20) und davon auf Anhieb richtig
+function getPracticeNodeStats(nodeKey) {
+  const rec = nodeKey ? state?.profile?.levelStats?.[nodeKey] : null;
+  if (!Array.isArray(rec)) return null;
+  const recentTotal = Math.min(rec[0], LEVEL_STATS_WINDOW);
+  let bits = rec[1] & ((1 << recentTotal) - 1);
+  let recentFirstTry = 0;
+  while (bits) {
+    recentFirstTry += bits & 1;
+    bits >>>= 1;
+  }
+  return { solved: rec[0], recentTotal, recentFirstTry, lastDay: rec[2] };
+}
+
 function markBeginnerExerciseNodes(container) {
   if (!container) return;
   const label = escapeHtml(tr("Einsteiger", "Beginner"));
@@ -1035,7 +1133,8 @@ function openCategoryPage(categoryKey, options = {}) {
               <button class="subpage-node-btn"
                 data-launch-melody="${sec.range}"
                 data-melody-key="${v.keyMode}"
-                data-melody-octave="${v.octave}">
+                data-melody-octave="${v.octave}"
+                data-melody-style="${selectedMelType.id}">
                 <div class="node-circle ${v.circle}">${v.badge}</div>
                 <span class="node-title">${v.title}</span>
                 <span class="node-sub">${v.sub}</span>

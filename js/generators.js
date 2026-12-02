@@ -198,12 +198,13 @@ function getReviewWeight(scope, key) {
   return rec ? getEffectiveReviewWeight(rec) : 0;
 }
 
-function adjustReviewWeight(scope, key, delta) {
+// Abklingende Werte je Übung im Profil anpassen (Schwächen-Gewichte & Verwechslungen, gleiches Format)
+function adjustDecayingProfileValue(field, scope, key, delta) {
   if (!scope || key == null || state.exam?.active || !state?.profile) return;
-  if (!state.profile.reviewWeights || typeof state.profile.reviewWeights !== "object") {
-    state.profile.reviewWeights = {};
+  if (!state.profile[field] || typeof state.profile[field] !== "object" || Array.isArray(state.profile[field])) {
+    state.profile[field] = {};
   }
-  const all = state.profile.reviewWeights;
+  const all = state.profile[field];
   const k = String(key);
   const today = getReviewWeightDay();
   const current = getEffectiveReviewWeight(all[scope]?.[k], today);
@@ -217,6 +218,41 @@ function adjustReviewWeight(scope, key, delta) {
     all[scope][k] = [Math.round(next * 100) / 100, today];
   }
   scheduleReviewWeightsSave();
+}
+
+function adjustReviewWeight(scope, key, delta) {
+  adjustDecayingProfileValue("reviewWeights", scope, key, delta);
+}
+
+// ---------- VERWECHSLUNGEN (profile.reviewConfusions, Format siehe js/catalogs.js) ----------
+// Ein Fehler merkt sich das Paar „gesucht>gewählt“; Treffer auf Anhieb beim Gesuchten bauen seine Paare ab.
+const REVIEW_CONFUSION_MISS = 1;
+
+function getReviewConfusionPairKey(target, chosen) {
+  const a = String(target ?? "");
+  const b = String(chosen ?? "");
+  if (!a || !b || a === b || a.includes(">") || b.includes(">")) return null;
+  return `${a}>${b}`;
+}
+
+function getReviewConfusion(scope, target, chosen) {
+  const pairKey = getReviewConfusionPairKey(target, chosen);
+  const rec = pairKey ? state?.profile?.reviewConfusions?.[scope]?.[pairKey] : null;
+  return rec ? getEffectiveReviewWeight(rec) : 0;
+}
+
+function noteReviewConfusion(scope, target, chosen) {
+  const pairKey = getReviewConfusionPairKey(target, chosen);
+  if (pairKey) adjustDecayingProfileValue("reviewConfusions", scope, pairKey, REVIEW_CONFUSION_MISS);
+}
+
+function easeReviewConfusionsForTarget(scope, target) {
+  const bucket = state?.profile?.reviewConfusions?.[scope];
+  if (!bucket || target == null) return;
+  const prefix = `${target}>`;
+  Object.keys(bucket)
+    .filter(k => k.startsWith(prefix))
+    .forEach(k => adjustDecayingProfileValue("reviewConfusions", scope, k, -REVIEW_WEIGHT_HIT));
 }
 
 function flushReviewWeightsSave() {
@@ -276,6 +312,7 @@ function noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey = null) {
       if (chosenReviewKey != null && chosenReviewKey !== ex.reviewKey) {
         rememberSessionMistake(ex.reviewScope, chosenReviewKey, null, false, { contrast: true });
         adjustReviewWeight(ex.reviewScope, chosenReviewKey, REVIEW_WEIGHT_CONTRAST);
+        noteReviewConfusion(ex.reviewScope, ex.reviewKey, chosenReviewKey);
       }
     }
     return;
@@ -284,6 +321,7 @@ function noteSessionReviewAnswer(ex, isCorrect, chosenReviewKey = null) {
     ex.reviewCounted = true;
     recordSessionReviewSuccess(ex.reviewScope, ex.reviewKey);
     adjustReviewWeight(ex.reviewScope, ex.reviewKey, -REVIEW_WEIGHT_HIT);
+    easeReviewConfusionsForTarget(ex.reviewScope, ex.reviewKey);
   }
 }
 

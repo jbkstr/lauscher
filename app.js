@@ -157,7 +157,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Wissenstexte der aktiven Sprache (außer DE/EN) nachladen; bis dahin gilt der englische Fallback
   requestKnowledgeLanguage(state.settings.language);
   syncLanguageControls(state.settings.language);
-  // Kopfzeilen-Titel ("Übungen") steht statisch in index.html – beim Start in der aktiven Sprache setzen.
+  // Kopfzeilen-Titel steht statisch in index.html – beim Start passend zur Ansicht & Sprache setzen.
   state.updateHeaderSubtext();
   renderHomeProfileGreeting();
   renderProfileAccountView();
@@ -572,7 +572,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  // Floating-Button auf der Übungen-Seite: Weiterüben
+  // Weiterüben-Zeile in der Hero-Karte der Startseite
   document.getElementById("quickStartBtn")?.addEventListener("click", () => {
     state.exerciseReturnView = "home";
     switchView("exercise");

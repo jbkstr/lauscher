@@ -742,13 +742,40 @@ class AppState {
     }
   }
 
+  // Weiterüben-Zeile der Startseite (#quickStartBtn): nennt die Übung, mit der es weitergeht.
+  // Vor der ersten Übung heißt sie „Dein Einstieg“ (Startpunkt: applyHomeFreshStartSuggestion in js/profile.js).
   updateQuickStartLabel() {
-    const label = document.getElementById("quickStartLabel");
-    if (label) {
-      const key = "home.continue";
-      label.setAttribute("data-i18n", key);
+    if (typeof document === "undefined") return;
+    const isFirstStart = this.profile?.hasPracticed === false;
+    const setStaticText = (el, key) => {
+      if (!el) return "";
+      el.setAttribute("data-i18n", key);
       const text = typeof getStaticI18nText === "function" ? getStaticI18nText(key) : null;
-      if (text) label.textContent = text;
+      if (text) el.textContent = text;
+      return el.textContent || "";
+    };
+    const labelText = setStaticText(document.getElementById("quickStartLabel"), isFirstStart ? "home.firstStart" : "home.continue");
+    setStaticText(document.getElementById("quickStartKicker"), isFirstStart ? "home.firstStartKicker" : "home.continueKicker");
+
+    const titleEl = document.getElementById("quickStartTitle");
+    const subEl = document.getElementById("quickStartSub");
+    if (!titleEl || !subEl) return;
+    let title = "";
+    let sub = "";
+    try {
+      title = getCategoryTitle(getCategoryForMode(this.settings.mode));
+      sub = this.getModeSummaryText(false);
+    } catch (_) {
+      // Übungs-Kataloge noch nicht geladen: Zeile bleibt bis zum nächsten Aufruf unverändert
+      return;
+    }
+    titleEl.textContent = title;
+    subEl.textContent = sub;
+    subEl.classList.toggle("hidden", !sub);
+    const btn = document.getElementById("quickStartBtn");
+    if (btn) {
+      const action = labelText.replace(/^[▶\s]+/, "").trim();
+      btn.setAttribute("aria-label", [action, title, sub].filter(Boolean).join(" – "));
     }
   }
 }

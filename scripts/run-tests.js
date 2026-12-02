@@ -562,6 +562,180 @@ runTest("Schwächen-Gewichte: lernen, abklingen, gewichtet ziehen & sichern", ()
   sb.clearSessionReviewMemory();
 });
 
+runTest("Verwechslungen: Paare merken, abbauen, prüfen & sichern", () => {
+  appState.exam = null;
+  const profileBackup = appState.profile;
+  const settingsBackup = { ...appState.settings };
+  appState.profile = sb.createDefaultProfile();
+  const scope = "interval-melodic";
+
+  sb.noteSessionReviewAnswer({ reviewScope: scope, reviewKey: "M6" }, false, "m6");
+  assert.equal(sb.getReviewConfusion(scope, "M6", "m6"), 1);
+  assert.equal(sb.getReviewConfusion(scope, "m6", "M6"), 0, "Richtung bleibt erhalten");
+  // Nur der erste Fehlversuch einer Aufgabe zählt
+  const ex = { reviewScope: scope, reviewKey: "P4" };
+  sb.noteSessionReviewAnswer(ex, false, "P5");
+  sb.noteSessionReviewAnswer(ex, false, "P5");
+  assert.equal(sb.getReviewConfusion(scope, "P4", "P5"), 1);
+  // Treffer auf Anhieb beim Gesuchten baut seine Paare ab
+  sb.noteSessionReviewAnswer({ reviewScope: scope, reviewKey: "M6" }, true);
+  assert.equal(sb.getReviewConfusion(scope, "M6", "m6"), 0.5);
+  // Prüfungen ändern nichts
+  appState.exam = { active: true };
+  sb.noteSessionReviewAnswer({ reviewScope: scope, reviewKey: "M3" }, false, "m3");
+  appState.exam = null;
+  assert.equal(sb.getReviewConfusion(scope, "M3", "m3"), 0);
+
+  // Ungültige Paare werden weder gebildet noch geladen
+  assert.equal(sb.getReviewConfusionPairKey("a>b", "c"), null);
+  assert.equal(sb.getReviewConfusionPairKey("a", "a"), null);
+  const today = sb.getReviewWeightDay();
+  const loaded = sb.sanitizeReviewConfusions({
+    [scope]: { "M6>m6": [2, today], "kaputt": [1, today], "a>a": [1, today], "P4>P5": [1, today - 30] }
+  });
+  assert.deepEqual(Object.keys(loaded[scope]), ["M6>m6"]);
+
+  // Sicherung: Paare wandern mit; alte Sicherungen ohne Feld behalten die aktuellen
+  const json = sb.exportUserProfileJSON();
+  assert.ok(JSON.parse(json).profile.reviewConfusions[scope]["M6>m6"]);
+  appState.profile = sb.createDefaultProfile();
+  sb.importUserProfileJSON(json);
+  assert.equal(sb.getReviewConfusion(scope, "M6", "m6"), 0.5);
+  const oldBackup = JSON.parse(json);
+  delete oldBackup.profile.reviewConfusions;
+  sb.importUserProfileJSON(JSON.stringify(oldBackup));
+  assert.equal(sb.getReviewConfusion(scope, "M6", "m6"), 0.5, "Import ohne Verwechslungen löscht die aktuellen");
+  sb.resetUserProfile();
+  assert.equal(sb.getReviewConfusion(scope, "M6", "m6"), 0);
+
+  appState.profile = profileBackup;
+  Object.assign(appState.settings, settingsBackup);
+  sb.clearSessionReviewMemory();
+});
+
+runTest("Übungstage: Ringpuffer, Sortierung & Aufgaben pro Tag", () => {
+  const DAY = 86400000;
+  const base = Date.UTC(2024, 0, 1, 12);
+  const stats = sb.createDefaultAchievementsData().stats;
+  for (let i = 0; i < 400; i++) sb.addPracticeDay(stats, base + i * DAY);
+  assert.equal(stats.practiceDays.length, 400);
+  const oldest = stats.practiceDays[0];
+  assert.equal(sb.addPracticeDay(stats, base + 500 * DAY), true, "neuer Tag kommt auch bei vollem Speicher dazu");
+  assert.equal(stats.practiceDays.length, 400);
+  assert.equal(stats.practiceDays.includes(oldest), false, "der älteste Tag fällt heraus");
+  assert.equal(sb.addPracticeDay(stats, base - 10 * DAY), false, "ein Tag vor dem Speicherbeginn bleibt draußen");
+  assert.deepEqual([...stats.practiceDays], [...stats.practiceDays].sort());
+
+  const clean = sb.sanitizeAchievementsData({ stats: {
+    practiceDays: ["2025-02-01", "2025-01-01", "kaputt", "2025-01-01"],
+    practiceDayCounts: { "2025-01-01": 3.4, "x": 2, "2025-01-02": 0 }
+  } }).stats;
+  assert.deepEqual([...clean.practiceDays], ["2025-01-01", "2025-02-01"]);
+  assert.deepEqual({ ...clean.practiceDayCounts }, { "2025-01-01": 3 });
+
+  // Tageszähler: nur die jüngsten 120 Tage
+  const s2 = sb.createDefaultAchievementsData().stats;
+  for (let i = 0; i < 130; i++) sb.addPracticeDayCount(s2, 2, base + i * DAY);
+  sb.addPracticeDayCount(s2, 1, base + 129 * DAY);
+  assert.equal(Object.keys(s2.practiceDayCounts).length, 120);
+  assert.equal(s2.practiceDayCounts[sb.getLocalDateKey(base + 129 * DAY)], 3);
+  assert.equal(s2.practiceDayCounts[sb.getLocalDateKey(base)], undefined);
+  assert.equal(sb.addPracticeDayCount(s2, 0), false);
+
+  // Gelöste Übungsaufgaben und beantwortete Prüfungsfragen zählen für heute
+  const profileBackup = appState.profile;
+  appState.profile = sb.createDefaultProfile();
+  sb.recordAchievementEvent({ type: "exercise-solved", mode: "solfege" });
+  sb.recordAchievementEvent({ type: "exam-completed", categoryKey: "interval", percent: 50, questionCount: 10 });
+  assert.equal(appState.profile.achievements.stats.practiceDayCounts[sb.getLocalDateKey()], 11);
+  appState.profile = profileBackup;
+});
+
+runTest("Stand pro Stufe: Schlüssel passend zu den Stufen-Knöpfen, zählen & sichern", () => {
+  appState.exam = null;
+  const profileBackup = appState.profile;
+  const settingsBackup = { ...appState.settings };
+  appState.profile = sb.createDefaultProfile();
+  const keyRe = getLex("LEVEL_STATS_KEY_RE");
+
+  // Für jede Art Stufen-Knopf: gleicher Schlüssel aus dem Knopf und aus den Einstellungen nach dem Klick
+  const cases = [
+    [{ launchCadence: "1", cadencePos: "last", cadenceTonality: "major" }, s => { s.setMode("cadence"); s.setDifficulty(1); s.setCadencePos("last"); }],
+    [{ launchCadence: "2", cadencePos: "random", cadenceTonality: "minor" }, s => { s.setMode("cadence-minor"); s.setDifficulty(2); s.setCadencePos("random"); }],
+    [{ launchInt: "interval-drone", intLvl: "6" }, s => { s.setMode("interval-drone"); s.setIntervalDifficulty(6); }],
+    [{ launchChord: "chord-arp-down", chordLvl: "3" }, s => { s.setMode("chord-arp-down"); s.setChordDifficulty(3); }],
+    [{ launchChord: "chord-inversions", chordLvl: "2" }, s => { s.setMode("chord-inversions"); s.setChordInversionDifficulty(2); }],
+    [{ launchChord: "midi-chord", chordLvl: "4" }, s => { s.setMode("midi-chord"); s.setMidiPlayLevel("midi-chord", 4); }],
+    [{ launchMelody: "sol-do", melodyKey: "random", melodyOctave: "multi", melodyStyle: "steady" }, s => { s.setMode("melody"); s.setMelodyConfig("sol-do", "random", "multi", "steady"); }],
+    [{ launchSolfege: "12" }, s => { s.setMode("solfege"); s.setSolfegeDifficulty(12); }],
+    [{ launchRhythm: "rhythm-tap", rhythmRead: "1", rhythmLvl: "3" }, s => s.setRhythmLevel("rhythm-tap", 3, true)],
+    [{ launchRhythm: "rhythm-dictation", rhythmLvl: "2" }, s => s.setRhythmLevel("rhythm-dictation", 2, false)],
+    [{ launchProd: "prod-soundstage", prodLvl: "4" }, s => s.setProdLevel("prod-soundstage", 4)],
+    [{ launchModes: "modes-cadence", modesLvl: "2" }, s => s.setModesLevel("modes-cadence", 2)],
+    [{ launchModes: "midi-scale", modesLvl: "3" }, s => { s.setMode("midi-scale"); s.setMidiPlayLevel("midi-scale", 3); }],
+    [{ launchNotation: "notation-grand", notationLvl: "5" }, s => { s.setNotationKeyMode("none"); s.setNotationLevel("notation-grand", 5); }]
+  ];
+  for (const [dataset, apply] of cases) {
+    apply(appState);
+    const expected = sb.getExerciseProgressNodeKey({ dataset });
+    assert.ok(expected && keyRe.test(expected), `Knopf-Schlüssel ungültig: ${JSON.stringify(dataset)}`);
+    assert.equal(sb.getPracticeNodeKeyFromSettings(appState.settings), expected, JSON.stringify(dataset));
+  }
+
+  // Zählen: gelöst gesamt, jüngste 20 Aufgaben, davon auf Anhieb
+  appState.setMode("interval-melodic");
+  appState.setIntervalDifficulty(3);
+  for (let i = 0; i < 25; i++) sb.recordPracticeNodeResult(i !== 3); // der Fehler bei Aufgabe 4 rutscht aus dem Fenster
+  let st = sb.getPracticeNodeStats("interval-melodic:3");
+  assert.equal(st.solved, 25);
+  assert.equal(st.recentTotal, 20);
+  assert.equal(st.recentFirstTry, 20);
+  sb.recordPracticeNodeResult(false);
+  assert.equal(sb.getPracticeNodeStats("interval-melodic:3").recentFirstTry, 19);
+  // Prüfungen und Übungen ohne eigenen Stufen-Knopf zählen nicht
+  appState.exam = { active: true };
+  sb.recordPracticeNodeResult(true);
+  appState.exam = null;
+  assert.equal(sb.getPracticeNodeStats("interval-melodic:3").solved, 26);
+  appState.settings.mode = "interval-custom";
+  sb.recordPracticeNodeResult(true);
+  assert.equal(Object.keys(appState.profile.levelStats).length, 1);
+
+  // Obergrenze: die zuletzt geübten Stufen bleiben
+  for (let i = 1; i <= 160; i++) sb.recordPracticeNodeResult(true, `solfege:${i}`);
+  const kept = appState.profile.levelStats;
+  assert.equal(Object.keys(kept).length, 150);
+  assert.equal(kept["interval-melodic:3"], undefined);
+  assert.equal(kept["solfege:10"], undefined);
+  assert.ok(kept["solfege:11"] && kept["solfege:160"]);
+
+  // Laden: kaputte Einträge raus, nur so viele Ergebnis-Bits wie gelöste Aufgaben
+  const today = sb.getLevelStatsDay();
+  const loaded = sb.sanitizeLevelStats({
+    "interval-melodic:3": [3, 0xFFFFF, today],
+    "BAD KEY": [1, 1, today],
+    "solfege:2": [0, 0, today],
+    "solfege:3": [2, -1, today]
+  });
+  assert.deepEqual(Object.keys(loaded), ["interval-melodic:3"]);
+  assert.equal(loaded["interval-melodic:3"][1], 7);
+
+  // Sicherung: wandert mit; alte Sicherungen ohne Feld behalten den aktuellen Stand
+  appState.profile.levelStats = { "interval-melodic:3": [5, 31, today] };
+  const json = sb.exportUserProfileJSON();
+  appState.profile = sb.createDefaultProfile();
+  sb.importUserProfileJSON(json);
+  assert.equal(sb.getPracticeNodeStats("interval-melodic:3").solved, 5);
+  const oldBackup = JSON.parse(json);
+  delete oldBackup.profile.levelStats;
+  appState.profile.levelStats = { "solfege:1": [2, 3, today] };
+  sb.importUserProfileJSON(JSON.stringify(oldBackup));
+  assert.equal(sb.getPracticeNodeStats("solfege:1").solved, 2, "Import ohne Stand pro Stufe löscht den aktuellen");
+
+  appState.profile = profileBackup;
+  Object.assign(appState.settings, settingsBackup);
+});
+
 // =====================================================
 // 3. Rhythmus-Auswertung & Notations-/Akkord-Helfer
 // =====================================================

@@ -549,6 +549,30 @@ function getLocalDateKey(ts = Date.now()) {
   return `${y}-${m}-${day}`;
 }
 
+// ---------- ÜBUNGSTAGE (Kalender) ----------
+// practiceDays: Liste der Übungstage ("JJJJ-MM-TT", lokal), sortiert. Bei vollem Speicher fällt der älteste
+// Tag heraus (früher wurden ab 400 Tagen keine neuen mehr aufgenommen). practiceDayCounts: gelöste
+// Aufgaben pro Tag für den Übe-Kalender (nur die jüngsten Tage), z. B. { "2026-12-02": 14 }.
+const PRACTICE_DAYS_MAX = 400;
+const PRACTICE_DAY_COUNTS_MAX_DAYS = 120;
+const PRACTICE_DAY_COUNT_MAX = 9999;
+const PRACTICE_DAY_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function sanitizePracticeDayList(raw) {
+  if (!Array.isArray(raw)) return [];
+  const days = Array.from(new Set(raw.filter(v => typeof v === "string" && PRACTICE_DAY_KEY_RE.test(v)))).sort();
+  return days.slice(-PRACTICE_DAYS_MAX);
+}
+
+function sanitizePracticeDayCounts(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const entries = Object.entries(raw)
+    .filter(([day, n]) => PRACTICE_DAY_KEY_RE.test(day) && Number.isFinite(Number(n)) && Number(n) >= 1)
+    .map(([day, n]) => [day, Math.min(PRACTICE_DAY_COUNT_MAX, Math.round(Number(n)))])
+    .sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  return Object.fromEntries(entries.slice(-PRACTICE_DAY_COUNTS_MAX_DAYS));
+}
+
 function sanitizeUniqueStringList(raw, maxLen = 64, itemFilter = null) {
   if (!Array.isArray(raw)) return [];
   const out = [];
@@ -584,6 +608,7 @@ function createDefaultAchievementsData() {
       perfectExamDone: false,
       notationSymbolsExamPassed: false,
       practiceDays: [],
+      practiceDayCounts: {},
       personalStyleCreated: false,
       // Erweiterte Musik-, Aktiv- & Prüfungs-Statistiken
       intervalModesSolved: [],
@@ -649,7 +674,8 @@ function sanitizeAchievementsData(raw) {
       examCategoriesPassed: sanitizeUniqueStringList(s.examCategoriesPassed, 24),
       perfectExamDone: Boolean(s.perfectExamDone),
       notationSymbolsExamPassed: Boolean(s.notationSymbolsExamPassed),
-      practiceDays: sanitizeUniqueStringList(s.practiceDays, 400, v => /^\d{4}-\d{2}-\d{2}$/.test(v)),
+      practiceDays: sanitizePracticeDayList(s.practiceDays),
+      practiceDayCounts: sanitizePracticeDayCounts(s.practiceDayCounts),
       personalStyleCreated: Boolean(s.personalStyleCreated),
       intervalModesSolved: sanitizeUniqueStringList(s.intervalModesSolved, 8, v => ACHIEVEMENT_INTERVAL_MODES.has(v)),
       chordInversionsSolved: clampInt(s.chordInversionsSolved, 100000),
@@ -824,7 +850,30 @@ function addUniqueStatItem(arr, value, maxLen = 64) {
 function addPracticeDay(stats, ts = Date.now()) {
   const key = getLocalDateKey(ts);
   if (!key) return false;
-  return addUniqueStatItem(stats.practiceDays, key, 400);
+  if (!Array.isArray(stats.practiceDays)) stats.practiceDays = [];
+  const days = stats.practiceDays;
+  if (days.includes(key)) return false;
+  days.push(key);
+  days.sort();
+  if (days.length > PRACTICE_DAYS_MAX) days.splice(0, days.length - PRACTICE_DAYS_MAX);
+  return days.includes(key); // ein sehr alter Tag (z. B. rückwirkend) fällt bei vollem Speicher gleich wieder heraus
+}
+
+// Gelöste Aufgaben eines Tages für den Übe-Kalender mitzählen
+function addPracticeDayCount(stats, amount = 1, ts = Date.now()) {
+  const key = getLocalDateKey(ts);
+  const n = Math.round(Number(amount));
+  if (!key || !Number.isFinite(n) || n < 1) return false;
+  if (!stats.practiceDayCounts || typeof stats.practiceDayCounts !== "object" || Array.isArray(stats.practiceDayCounts)) {
+    stats.practiceDayCounts = {};
+  }
+  const counts = stats.practiceDayCounts;
+  counts[key] = Math.min(PRACTICE_DAY_COUNT_MAX, (Number(counts[key]) || 0) + n);
+  const keys = Object.keys(counts);
+  if (keys.length > PRACTICE_DAY_COUNTS_MAX_DAYS) {
+    keys.sort().slice(0, keys.length - PRACTICE_DAY_COUNTS_MAX_DAYS).forEach(k => { delete counts[k]; });
+  }
+  return true;
 }
 
 function isStrictExamConfig(feedbackMode, maxReplays) {
@@ -909,6 +958,7 @@ function recordAchievementEvent(event) {
       stats.solvedCount = Math.min(1000000, (Number(stats.solvedCount) || 0) + 1);
       dirty = true;
       if (addPracticeDay(stats)) dirty = true;
+      addPracticeDayCount(stats, 1);
 
       const mode = typeof event.mode === "string" ? event.mode : "";
       const cat = event.categoryKey
@@ -1001,6 +1051,7 @@ function recordAchievementEvent(event) {
 
     case "exam-completed": {
       if (addPracticeDay(stats)) dirty = true;
+      if (addPracticeDayCount(stats, event.questionCount)) dirty = true;
       const pct = Number(event.percent) || 0;
       if (event.categoryKey && addUniqueStatItem(stats.categoriesTried, String(event.categoryKey), 24)) {
         dirty = true;

@@ -2559,6 +2559,7 @@ function completeCategoryExam() {
       type: "exam-completed",
       categoryKey: exam.categoryKey,
       levelId: exam.levelId,
+      questionCount: exam.questions.filter(q => q.status !== "skipped").length, // für den Übe-Kalender
       percent,
       feedbackMode: exam.feedbackMode,
       maxReplays: exam.maxReplays

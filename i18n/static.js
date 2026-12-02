@@ -832,6 +832,42 @@ registerColocatedStatic({
     tr: "▶ Devam et",
     ar: "▶ متابعة التدرّب"
   },
+  "home.continueKicker": {
+    de: "Weiter mit",
+    en: "Continue with",
+    fr: "Reprendre avec",
+    es: "Continúa con",
+    it: "Riprendi con",
+    pl: "Ostatnio ćwiczone",
+    uk: "Остання вправа",
+    ur: "پچھلی مشق",
+    tr: "Kaldığın yer",
+    ar: "آخر تمرين"
+  },
+  "home.firstStartKicker": {
+    de: "Dein Einstieg",
+    en: "Your first step",
+    fr: "Votre point de départ",
+    es: "Tu punto de partida",
+    it: "Il tuo punto di partenza",
+    pl: "Twój start",
+    uk: "Твій старт",
+    ur: "آپ کا آغاز",
+    tr: "Başlangıç noktan",
+    ar: "نقطة انطلاقك"
+  },
+  "home.firstStart": {
+    de: "▶ Loslegen",
+    en: "▶ Let’s go",
+    fr: "▶ C’est parti",
+    es: "▶ Empezar",
+    it: "▶ Inizia",
+    pl: "▶ Zaczynamy",
+    uk: "▶ Почати",
+    ur: "▶ شروع کریں",
+    tr: "▶ Başla",
+    ar: "▶ ابدأ"
+  },
   "home.startHere": {
     de: "▶ Beginne hier",
     en: "▶ Start Here",

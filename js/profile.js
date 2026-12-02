@@ -333,7 +333,37 @@ function syncHomeFocusHighlights() {
   });
 }
 
+// Einstieg für neue Nutzer: Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“
+// mit Stufe 1 des ersten Schwerpunkts statt mit dem App-Standard (Kadenzen). Allround → Intervalle aufwärts,
+// wie der empfohlene Startpunkt im Onboarding.
+const HOME_FRESH_START_BY_CATEGORY = {
+  interval:   s => { s.setMode("interval-melodic"); s.setIntervalDifficulty(1); },
+  chords:     s => { s.setMode("chord-arp-up"); s.setChordDifficulty(1); },
+  cadence:    s => { s.setMode("cadence"); s.setDifficulty(1); s.setCadencePos("last"); },
+  solfege:    s => { s.setMode("solfege"); s.setSolfegeDifficulty(1); },
+  rhythm:     s => s.setRhythmLevel("rhythm-meter", 1, false),
+  notation:   s => s.setNotationLevel("notation-treble", 1),
+  production: s => s.setProdLevel("prod-tone", 1),
+  modes:      s => s.setModesLevel("modes-scale", 1)
+};
+
+function applyHomeFreshStartSuggestion() {
+  const profile = state?.profile;
+  if (!profile || profile.hasPracticed !== false || state.exam?.active) return;
+  // Vor der ersten Übung lässt sich eine Übung nur im Onboarding bewusst wählen („Empfohlener Startpunkt“).
+  // Der App-Standard „cadence“ wird beim Start automatisch als Übungsstand gemerkt und zählt nicht als Wahl.
+  const savedMode = profile.practice?.mode;
+  if (savedMode && savedMode !== "cadence") return;
+  const explorerHidden = (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled())
+    ? EXPLORER_MODE_POLICY.hiddenCategories
+    : [];
+  const focused = typeof getFocusedHomeCategories === "function" ? [...getFocusedHomeCategories(profile)] : [];
+  const cat = focused.find(c => HOME_FRESH_START_BY_CATEGORY[c] && !explorerHidden.includes(c)) || "interval";
+  HOME_FRESH_START_BY_CATEGORY[cat](state);
+}
+
 function renderHomeProfileGreeting() {
+  applyHomeFreshStartSuggestion();
   state.updateQuickStartLabel();
   rotateMascotSlot("heroMascotSvg", "idle", true, {
     slot: "hero",
@@ -2337,11 +2367,21 @@ function importUserProfileJSON(rawText, options = {}) {
       if (!confirmed) return { ok: false, cancelled: true };
     }
     const prevReviewWeights = state.profile?.reviewWeights || {};
+    const prevReviewConfusions = state.profile?.reviewConfusions || {};
+    const prevLevelStats = state.profile?.levelStats || {};
     // Sicherungen älterer Versionen schrittweise umbauen (ohne Themes dieses Geräts: der Import ersetzt alles)
     state.profile = sanitizeUserProfile(migrateUserProfileSchema(candidate));
-    // Sicherungen ohne Schwächen-Gewichte (älter als dieses Feld): die aktuellen behalten
-    if (!candidate.reviewWeights || typeof candidate.reviewWeights !== "object") {
+    // Sicherungen ohne Schwächen-Gewichte, Verwechslungen oder Stand pro Stufe (älter als diese Felder):
+    // die aktuellen Werte behalten
+    const isMissingMap = (v) => !v || typeof v !== "object" || Array.isArray(v);
+    if (isMissingMap(candidate.reviewWeights)) {
       state.profile.reviewWeights = sanitizeReviewWeights(prevReviewWeights);
+    }
+    if (isMissingMap(candidate.reviewConfusions)) {
+      state.profile.reviewConfusions = sanitizeReviewConfusions(prevReviewConfusions);
+    }
+    if (isMissingMap(candidate.levelStats)) {
+      state.profile.levelStats = sanitizeLevelStats(prevLevelStats);
     }
     if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
     if (typeof syncRetroactiveAchievements === "function") {

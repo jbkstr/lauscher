@@ -2721,7 +2721,9 @@ function createDefaultProfile() {
       ? createDefaultAchievementsData()
       : { unlocked: {}, stats: {} },
     practice: {},
-    reviewWeights: {}
+    reviewWeights: {},
+    reviewConfusions: {},
+    levelStats: {}
   };
 }
 
@@ -2735,7 +2737,8 @@ const REVIEW_WEIGHT_MIN = 0.15;           // darunter wird ein Eintrag gelöscht
 const REVIEW_WEIGHTS_MAX_SCOPES = 48;
 const REVIEW_WEIGHTS_MAX_KEYS_PER_SCOPE = 32;
 
-function sanitizeReviewWeights(raw) {
+// Gemeinsame Prüfung für abklingende Werte je Übung: { scope: { key: [wert, tag] } }
+function sanitizeDecayingScopeMap(raw, { isValidKey, maxKeysPerScope }) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
   const out = {};
   const today = Math.floor(Date.now() / 86400000);
@@ -2745,14 +2748,35 @@ function sanitizeReviewWeights(raw) {
     if (Object.keys(out).length >= REVIEW_WEIGHTS_MAX_SCOPES) return;
     if (!/^[a-z0-9:-]{2,40}$/.test(scope) || !entries || typeof entries !== "object" || Array.isArray(entries)) return;
     const clean = Object.entries(entries)
-      .filter(([key, rec]) => key.length >= 1 && key.length <= 64 && Array.isArray(rec) && rec.length === 2 &&
+      .filter(([key, rec]) => isValidKey(key) && Array.isArray(rec) && rec.length === 2 &&
         Number.isFinite(rec[0]) && rec[0] >= REVIEW_WEIGHT_MIN && Number.isInteger(rec[1]) && rec[1] > 0 && isStillRelevant(rec))
       .map(([key, rec]) => [key, [Math.min(REVIEW_WEIGHT_MAX, Math.round(rec[0] * 100) / 100), rec[1]]])
-      .sort((a, b) => b[1][0] - a[1][0]) // bei zu vielen Einträgen die stärksten Schwächen behalten
-      .slice(0, REVIEW_WEIGHTS_MAX_KEYS_PER_SCOPE);
+      .sort((a, b) => b[1][0] - a[1][0]) // bei zu vielen Einträgen die stärksten behalten
+      .slice(0, maxKeysPerScope);
     if (clean.length) out[scope] = Object.fromEntries(clean);
   });
   return out;
+}
+
+function sanitizeReviewWeights(raw) {
+  return sanitizeDecayingScopeMap(raw, {
+    isValidKey: key => key.length >= 1 && key.length <= 64,
+    maxKeysPerScope: REVIEW_WEIGHTS_MAX_KEYS_PER_SCOPE
+  });
+}
+
+// ---------- VERWECHSLUNGEN (profile.reviewConfusions) ----------
+// Welche Antwort beim Üben für welche gehalten wurde: { scope: { "gesucht>gewählt": [gewicht, tag] } }.
+// Gleiche Regeln wie die Schwächen-Gewichte (Halbwertszeit 4 Tage, Obergrenze 4). Grundlage für Hinweise
+// wie „Kleine & große Sexte verwechselst du gerade öfter“. Nur beim Üben, nie in Prüfungen.
+const REVIEW_CONFUSIONS_MAX_PAIRS_PER_SCOPE = 24;
+const REVIEW_CONFUSION_KEY_RE = /^[^>]{1,64}>[^>]{1,64}$/;
+
+function sanitizeReviewConfusions(raw) {
+  return sanitizeDecayingScopeMap(raw, {
+    isValidKey: key => REVIEW_CONFUSION_KEY_RE.test(key) && key.split(">")[0] !== key.split(">")[1],
+    maxKeysPerScope: REVIEW_CONFUSIONS_MAX_PAIRS_PER_SCOPE
+  });
 }
 
 // ---------- ÜBUNGSSTAND ----------
@@ -2853,6 +2877,35 @@ function sanitizePracticeProgress(raw) {
     if (pool.length >= 2) out.intervalCustomPool = pool;
   }
   return out;
+}
+
+// ---------- STAND PRO STUFE (profile.levelStats) ----------
+// Pro Übungsstufe (Schlüssel wie getExerciseNodeKey in js/categories.js, z. B. "interval-melodic:3",
+// "cadence:2:last"): [gelöst, jüngste Ergebnisse, tag]. „Jüngste Ergebnisse“ sind die bis zu 20 zuletzt
+// gelösten Aufgaben als Bitfeld (Bit 0 = jüngste, 1 = auf Anhieb richtig); Tag = Tage seit 1970 (UTC).
+// Grundlage für dezente Stufen-Marker („angespielt“ / „sicher“) und Empfehlungen. Nur beim Üben.
+const LEVEL_STATS_MAX_ENTRIES = 150;
+const LEVEL_STATS_WINDOW = 20;
+const LEVEL_STATS_WINDOW_MASK = (1 << LEVEL_STATS_WINDOW) - 1;
+const LEVEL_STATS_SOLVED_MAX = 1000000;
+const LEVEL_STATS_KEY_RE = /^[a-z0-9:-]{3,48}$/;
+
+function sanitizeLevelStats(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const clean = Object.entries(raw)
+    .filter(([key, rec]) => LEVEL_STATS_KEY_RE.test(key) && Array.isArray(rec) && rec.length === 3 &&
+      Number.isInteger(rec[0]) && rec[0] >= 1 &&
+      Number.isInteger(rec[1]) && rec[1] >= 0 && rec[1] <= LEVEL_STATS_WINDOW_MASK &&
+      Number.isInteger(rec[2]) && rec[2] > 0)
+    .map(([key, rec]) => {
+      const solved = Math.min(LEVEL_STATS_SOLVED_MAX, rec[0]);
+      // Nur so viele Ergebnis-Bits, wie Aufgaben gelöst wurden
+      const bits = rec[1] & ((1 << Math.min(solved, LEVEL_STATS_WINDOW)) - 1);
+      return [key, [solved, bits, rec[2]]];
+    })
+    .sort((a, b) => b[1][2] - a[1][2]) // bei zu vielen Einträgen die zuletzt geübten behalten
+    .slice(0, LEVEL_STATS_MAX_ENTRIES);
+  return Object.fromEntries(clean);
 }
 
 function sanitizeMixEntry(raw, fallbackIdx = 0) {
@@ -2983,7 +3036,9 @@ function sanitizeUserProfile(raw) {
       ? sanitizeAchievementsData(raw.achievements)
       : (raw.achievements && typeof raw.achievements === "object" ? raw.achievements : { unlocked: {}, stats: {} }),
     practice: sanitizePracticeProgress(raw.practice),
-    reviewWeights: sanitizeReviewWeights(raw.reviewWeights)
+    reviewWeights: sanitizeReviewWeights(raw.reviewWeights),
+    reviewConfusions: sanitizeReviewConfusions(raw.reviewConfusions),
+    levelStats: sanitizeLevelStats(raw.levelStats)
   };
 }
 
