@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.23.0-beta (Build 23) – 2026-12-02
 
 **Added**
 - **New Drone & Reference Tone tool** (`Tools → Drone & Reference Tone`) in all 10 languages:
