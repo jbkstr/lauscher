@@ -7876,6 +7876,78 @@ registerColocatedStatic({
     tr: "Akor ve kadanslarda renk ipuçları, ölçülerde vuruş noktaları ve solfejde yön ipucu gösterir (Kaşif Modunda otomatik etkindir).",
     ar: "يعرض طابع التآلفات والقفلات، ونقاط الإيقاع للأوزان، وتلميحات الاتجاه في الصولفيج (مفعّل تلقائيًا في وضع المستكشف)."
   },
+  "space.progressHints": {
+    de: "Fortschrittshinweise",
+    en: "Progress hints",
+    fr: "Indications de progression",
+    es: "Indicaciones de progreso",
+    it: "Indicazioni sui progressi",
+    pl: "Wskazówki postępów",
+    uk: "Підказки щодо прогресу",
+    ur: "پیش رفت کے اشارے",
+    tr: "İlerleme ipuçları",
+    ar: "تلميحات التقدّم"
+  },
+  "space.progressHintsHint": {
+    de: "Zeigt auf der Startseite und im Konto, was du gerade öfter verwechselst.",
+    en: "Shows on the home screen and in your account what you currently mix up more often.",
+    fr: "Affiche sur l’accueil et dans ton compte ce que tu confonds souvent en ce moment.",
+    es: "Muestra en el inicio y en tu cuenta lo que confundes con más frecuencia ahora.",
+    it: "Mostra nella home e nel tuo account ciò che al momento confondi più spesso.",
+    pl: "Pokazuje na ekranie głównym i na koncie, co ostatnio częściej mylisz.",
+    uk: "Показує на головній сторінці та в обліковому записі, що ти зараз частіше плутаєш.",
+    ur: "ہوم اسکرین اور اکاؤنٹ میں دکھاتا ہے کہ آپ آج کل کیا زیادہ گڈمڈ کرتے ہیں۔",
+    tr: "Ana ekranda ve hesabında şu sıralar neyi daha sık karıştırdığını gösterir.",
+    ar: "يعرض في الشاشة الرئيسية وفي حسابك ما تخلط بينه أكثر هذه الأيام."
+  },
+  "space.overviewTitle": {
+    de: "Dein Übe-Überblick",
+    en: "Your practice overview",
+    fr: "Ton aperçu d’entraînement",
+    es: "Tu resumen de práctica",
+    it: "La tua panoramica di pratica",
+    pl: "Twój przegląd ćwiczeń",
+    uk: "Твій огляд занять",
+    ur: "آپ کی مشق کا خلاصہ",
+    tr: "Çalışma özetin",
+    ar: "نظرة على تمرّنك"
+  },
+  "space.overviewSub": {
+    de: "Deine Übungstage – lokal auf deinem Gerät, ohne Serien-Druck.",
+    en: "Your practice days – stored locally on your device, no streak pressure.",
+    fr: "Tes jours d’entraînement – en local sur ton appareil, sans pression de série.",
+    es: "Tus días de práctica: guardados en tu dispositivo, sin presión de rachas.",
+    it: "I tuoi giorni di pratica – in locale sul tuo dispositivo, senza l’ansia delle serie.",
+    pl: "Twoje dni ćwiczeń – lokalnie na urządzeniu, bez presji serii.",
+    uk: "Твої дні занять – локально на пристрої, без тиску серій.",
+    ur: "آپ کے مشق کے دن – آپ کے آلے پر مقامی، بغیر تسلسل کے دباؤ کے۔",
+    tr: "Çalıştığın günler – cihazında yerel olarak, seri baskısı olmadan.",
+    ar: "أيام تمرّنك – محفوظة على جهازك فقط، دون ضغط السلاسل."
+  },
+  "space.trickyTitle": {
+    de: "Gerade knifflig",
+    en: "Tricky right now",
+    fr: "Délicat en ce moment",
+    es: "Difícil ahora mismo",
+    it: "Difficile in questo momento",
+    pl: "Teraz trudne",
+    uk: "Зараз складно",
+    ur: "ابھی مشکل",
+    tr: "Şu an zorlayanlar",
+    ar: "صعب حاليًا"
+  },
+  "space.trickySub": {
+    de: "Diese Paare verwechselst du gerade öfter. Ein kurzer Vergleich mit 8 Aufgaben hilft.",
+    en: "You currently mix up these pairs more often. A short comparison with 8 tasks helps.",
+    fr: "Tu confonds souvent ces paires en ce moment. Une courte comparaison de 8 exercices aide.",
+    es: "Ahora confundes estos pares con más frecuencia. Una comparación corta de 8 ejercicios ayuda.",
+    it: "Al momento confondi spesso queste coppie. Un breve confronto con 8 esercizi aiuta.",
+    pl: "Te pary ostatnio częściej mylisz. Pomoże krótkie porównanie z 8 zadaniami.",
+    uk: "Ці пари ти зараз частіше плутаєш. Допоможе коротке порівняння з 8 завдань.",
+    ur: "آپ آج کل ان جوڑوں کو زیادہ گڈمڈ کرتے ہیں۔ 8 سوالات کا مختصر موازنہ مدد کرتا ہے۔",
+    tr: "Bu çiftleri şu sıralar daha sık karıştırıyorsun. 8 soruluk kısa bir karşılaştırma yardımcı olur.",
+    ar: "تخلط بين هذه الأزواج أكثر هذه الأيام. مقارنة قصيرة من 8 أسئلة تساعدك."
+  },
   "space.exerciseHintsOn": {
     de: "An",
     en: "On",

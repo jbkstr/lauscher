@@ -2716,6 +2716,7 @@ function createDefaultProfile() {
     cadenceKeyHintSeen: false,
     tuner: {},
     showAchievements: true,
+    showProgressHints: true,
     selectedTitleId: "",
     achievements: typeof createDefaultAchievementsData === "function"
       ? createDefaultAchievementsData()
@@ -3029,6 +3030,7 @@ function sanitizeUserProfile(raw) {
     cadenceKeyHintSeen: Boolean(raw.cadenceKeyHintSeen),
     tuner: sanitizeTunerPrefs(raw.tuner),
     showAchievements: raw.showAchievements !== false,
+    showProgressHints: raw.showProgressHints !== false,
     selectedTitleId: typeof raw.selectedTitleId === "string" && /^[a-z0-9-]{2,32}$/.test(raw.selectedTitleId)
       ? raw.selectedTitleId
       : "",

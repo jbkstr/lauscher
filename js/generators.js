@@ -143,6 +143,9 @@ function pickDueSessionReviewEntry(scope, isAllowed = null) {
 function pickSessionReviewKey(scope, pool, lastKey = null) {
   if (!Array.isArray(pool) || pool.length < 2) return null;
   tickSessionReview(scope);
+  // Vergleichs-Drill („Gerade knifflig“, js/practice-insights.js) hat Vorrang vor dem Sitzungs-Gedächtnis
+  const drillKey = typeof pickFocusDrillKey === "function" ? pickFocusDrillKey(scope, pool, lastKey) : null;
+  if (drillKey != null) return drillKey;
   const entry = pickDueSessionReviewEntry(scope, e => pool.includes(e.key) && e.key !== lastKey);
   if (!entry) return null;
   entry.pending = true;
@@ -528,17 +531,20 @@ function getCadenceTonicKey(tonality = "major") {
   return tonality === "minor" ? "i" : "I";
 }
 
+/** Stufen-Auswahl einer Kadenz-Stufe (Dur bzw. Moll) – auch für den Vergleichs-Drill (js/practice-insights.js) */
+function getCadencePoolForLevel(level, isMinor = false) {
+  const lvl = Math.max(1, Math.min(4, Number(level) || 1));
+  if (isMinor) return [...MINOR_CADENCE_POOLS[lvl]];
+  if (lvl === 2) return ["I", "ii", "iii", "IV", "V", "vi"];
+  if (lvl === 3) return ["I", "ii", "IV", "V", "V7", "vi", "V/V"];
+  if (lvl === 4) return ["I", "ii", "iii", "IV", "V", "V7", "vi", "V/V", "bII7"];
+  return ["I", "IV", "V", "vi"];
+}
+
 function generateCadenceExercise(rootMidi, tonality = "major") {
   const isMinor = tonality === "minor";
   const tonic = getCadenceTonicKey(tonality);
-  let available = ["I", "IV", "V", "vi"];
-  if (state.settings.difficulty === 2) available = ["I", "ii", "iii", "IV", "V", "vi"];
-  if (state.settings.difficulty === 3) available = ["I", "ii", "IV", "V", "V7", "vi", "V/V"];
-  if (state.settings.difficulty >= 4) available = ["I", "ii", "iii", "IV", "V", "V7", "vi", "V/V", "bII7"];
-  if (isMinor) {
-    const lvl = Math.max(1, Math.min(4, Number(state.settings.difficulty) || 1));
-    available = MINOR_CADENCE_POOLS[lvl];
-  }
+  const available = getCadencePoolForLevel(state.settings.difficulty, isMinor);
 
   const isRandomPos = state.settings.cadencePos === "random";
   const targetIndex = isRandomPos ? Math.floor(Math.random() * 4) : 3;
@@ -2033,15 +2039,20 @@ function getSolfegeOctaveShiftForBand(keyboardMidi, bandKey) {
   return 0;
 }
 
+/** Abgefragte Solfège-Stufen einer Stufen-Konfiguration (getSolfegeLevelConfig) */
+function getSolfegeActiveSteps(sCfg) {
+  const scaleSteps = getSolfegeScaleSteps(sCfg?.tonality);
+  if (sCfg?.range === "do-fa") return scaleSteps.slice(0, 4);
+  if (sCfg?.range === "sol-do") return scaleSteps.slice(4, 8);
+  return scaleSteps;
+}
+
 function generateSolfegeExercise(rootMidi) {
   const sCfg = getSolfegeLevelConfig(state.settings.solfegeDifficulty || 1);
   const tonality = sCfg.tonality;
   const solfegeRange = sCfg.range;
   const isMultiOctave = sCfg.isMultiOctave;
-  const scaleSteps = getSolfegeScaleSteps(tonality);
-  const activeSteps = solfegeRange === "do-fa"
-    ? scaleSteps.slice(0, 4)
-    : (solfegeRange === "sol-do" ? scaleSteps.slice(4, 8) : scaleSteps);
+  const activeSteps = getSolfegeActiveSteps(sCfg);
   const activeKeys = activeSteps.map(st => st.key);
   const activeSemitones = activeSteps.map(st => st.semitones);
   const reviewScope = tonality === "minor" ? "solfege-minor" : "solfege";

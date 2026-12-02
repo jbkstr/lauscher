@@ -374,6 +374,7 @@ function renderHomeProfileGreeting() {
   refreshCurrentQuoteLocalization();
   renderHomeQuickMixBar();
   syncHomeFocusHighlights();
+  if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
 }
 
 function getBreakReminderMinutes() {
@@ -1411,6 +1412,8 @@ function renderProfileAccountView() {
   renderExamHistoryCard();
   if (typeof renderProfileTitleSelector === "function") renderProfileTitleSelector();
   if (typeof renderSpaceAchievementsCard === "function") renderSpaceAchievementsCard();
+  if (typeof renderSpaceOverviewCard === "function") renderSpaceOverviewCard();
+  if (typeof syncProgressHintsSettingsUI === "function") syncProgressHintsSettingsUI();
   renderProfileMixes();
   renderMixCreatorDropdowns();
   renderCustomThemeSection();

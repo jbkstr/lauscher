@@ -1631,6 +1631,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initAchievementsSystem === "function") {
     initAchievementsSystem();
   }
+  if (typeof initPracticeInsights === "function") initPracticeInsights();
   applyThemeAndAppearance();
   syncAutoNextControls();
   if (typeof initTapLatencySettings === "function") initTapLatencySettings();

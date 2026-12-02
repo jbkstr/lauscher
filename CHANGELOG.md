@@ -10,6 +10,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Home screen: the header title shows the brand name “Lauscher” again instead of “Exercises” (the bottom tab keeps its label).
 - Home screen: the floating “Continue” button, which covered category cards while scrolling, is now a “Continue with …” row inside the welcome card. It names the exercise and level you will continue with; before your first exercise it reads “Your first step” and starts level 1 of your first training focus (all-round: ascending intervals).
 
+**Added**
+- **Practice overview** in your account: a calm month calendar of your practice days (darker dots on days with more solved tasks, browse back up to 12 months, week start and layout follow your language incl. RTL).
+- **“Tricky right now”**: the app notices which pairs you currently mix up more often (e.g. major ↔ minor sixth, 1st ↔ 2nd inversion) and offers a short **comparison drill** – 8 tasks in which the two answers come up more often, on the lowest level that contains both. Shown as a quiet line under “Continue” on the home screen (only for a clear candidate) and as a list of up to 3 pairs in your account. Works in intervals, chords, inversions, cadences, solfège, modes, meter, frequencies and EQ; never in exams.
+- New setting **“Progress hints”** (on by default) hides these hints for everyone who prefers practising without them.
+
 **Internal**
 - Groundwork for practice guidance (stored locally in the profile, included in the backup, nothing shown yet): the list of practice days now keeps the newest 400 days (previously no new days were recorded once 400 were stored), plus the number of solved tasks per day for the last 120 days (for a future practice calendar); wrong answers remember which answer was confused with which (`reviewConfusions`, fades with the same 4-day half-life as the review weights); and every exercise level keeps a small tally of solved tasks and the last 20 first-try results (`levelStats`, for future “mastered” markers). Backups without these fields keep the current values on import.
 

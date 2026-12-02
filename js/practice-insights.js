@@ -1,0 +1,479 @@
+/**
+ * Lauscher • Übe-Überblick (Phase 1, Schritt 3)
+ * - Übe-Kalender im Konto (#spaceOverviewCard) aus achievements.stats.practiceDays / practiceDayCounts
+ * - „Gerade knifflig“: die am häufigsten verwechselten Paare aus profile.reviewConfusions
+ *   (Startseite #homeTrickyHint, Konto #spaceTrickyList)
+ * - Vergleichs-Drill (state.focusDrill): FOCUS_DRILL_TASKS Aufgaben, in denen die beiden Elemente
+ *   bevorzugt drankommen. Greift über pickSessionReviewKey() (js/generators.js) in allen Übungen mit Review-Pool.
+ * - Schalter „Fortschrittshinweise“ (profile.showProgressHints) blendet die Knifflig-Hinweise aus.
+ */
+"use strict";
+
+const FOCUS_DRILL_TASKS = 8;
+const FOCUS_DRILL_PICK_CHANCE = 0.6;        // Anteil der Aufgaben, die eines der beiden Fokus-Elemente abfragen
+const TRICKY_MIN_SCORE = 1.5;                // Summe beider Richtungen (1 = eine frische Verwechslung)
+const TRICKY_HOME_MIN_SCORE = 2;             // Startseite nur bei klarem Kandidaten
+const PRACTICE_CALENDAR_MAX_MONTHS_BACK = 12;
+const PRACTICE_CALENDAR_LEVELS = [5, 15];   // ab 5 bzw. 15 gelösten Aufgaben kräftigerer Punkt
+
+let _practiceCalendarMonthOffset = 0;        // 0 = aktueller Monat, -1 = Vormonat …
+
+// ---------- Übungen, die Knifflig-Hinweise & Drill unterstützen ----------
+// mode: zu startende Übung, setting: Stufen-Einstellung, levels: in Frage kommende Stufen,
+// pool(lvl): abgefragte Schlüssel dieser Stufe, label(key): kurze Bezeichnung
+function makeIntervalFocusConfig(mode) {
+  return {
+    mode,
+    setting: "intervalDifficulty",
+    levels: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    pool: lvl => getIntervalPoolForLevel(lvl),
+    label: key => getLocalizedIntervalDef(key)?.label
+  };
+}
+
+function makeChordFocusConfig(mode) {
+  return {
+    mode,
+    setting: "chordDifficulty",
+    levels: [1, 2, 3, 4],
+    pool: lvl => CHORD_LEVEL_POOLS[lvl] || [],
+    label: key => getLocalizedChordDef(key)?.label
+  };
+}
+
+function makeCadenceFocusConfig(mode, isMinor) {
+  return {
+    mode,
+    setting: "difficulty",
+    levels: [1, 2, 3, 4],
+    pool: lvl => getCadencePoolForLevel(lvl, isMinor),
+    label: key => key
+  };
+}
+
+function makeSolfegeFocusConfig(isMinor) {
+  return {
+    mode: "solfege",
+    setting: "solfegeDifficulty",
+    levels: isMinor ? [9, 10, 11, 12, 13, 14, 15, 16] : [1, 2, 3, 4, 5, 6, 7, 8],
+    pool: lvl => getSolfegeActiveSteps(getSolfegeLevelConfig(lvl)).map(st => st.key),
+    label: key => {
+      const step = getSolfegeScaleSteps(isMinor ? "minor" : "major").find(st => st.key === key);
+      if (!step) return key;
+      return key === "Do_high" ? `${step.syllable} ↑` : step.syllable;
+    }
+  };
+}
+
+function makeChoicesFocusConfig(mode, setting, levelTable, labelOf) {
+  return {
+    mode,
+    setting,
+    levels: Object.keys(levelTable).map(Number),
+    pool: lvl => levelTable[lvl]?.choices || [],
+    label: labelOf
+  };
+}
+
+let _focusScopeConfig = null;
+function getFocusScopeConfig(scope) {
+  if (!_focusScopeConfig) {
+    const modeLabel = key => {
+      const def = getLocalizedModeDef(key);
+      return def?.baseRoman || def?.roman || key;
+    };
+    _focusScopeConfig = {
+      "interval-melodic": makeIntervalFocusConfig("interval-melodic"),
+      "interval-melodic-down": makeIntervalFocusConfig("interval-melodic-down"),
+      "interval-harmonic": makeIntervalFocusConfig("interval-harmonic"),
+      "interval-drone": makeIntervalFocusConfig("interval-drone"),
+      "chord-arp-up": makeChordFocusConfig("chord-arp-up"),
+      "chord-arp-down": makeChordFocusConfig("chord-arp-down"),
+      "interval-chords": makeChordFocusConfig("interval-chords"),
+      "chord-inversions": makeChoicesFocusConfig("chord-inversions", "chordInversionDifficulty", CHORD_INVERSION_LEVELS,
+        key => getLocalizedChordInversionDef(key)?.short),
+      "cadence": makeCadenceFocusConfig("cadence", false),
+      "cadence-minor": makeCadenceFocusConfig("cadence-minor", true),
+      "solfege": makeSolfegeFocusConfig(false),
+      "solfege-minor": makeSolfegeFocusConfig(true),
+      "rhythm-meter": {
+        mode: "rhythm-meter",
+        setting: "rhythmMeterDifficulty",
+        levels: Object.keys(RHYTHM_METER_LEVELS).map(Number),
+        pool: lvl => RHYTHM_METER_LEVELS[lvl] || [],
+        label: key => getLocalizedRhythmMeter(key)?.symbol || key
+      },
+      "prod-tone": makeChoicesFocusConfig("prod-tone", "prodToneDifficulty", PROD_TONE_LEVELS,
+        key => getLocalizedProdFreq(key)?.symbol || key),
+      "prod-eq-noise": makeChoicesFocusConfig("prod-eq-noise", "prodEqNoiseDifficulty", PROD_EQ_NOISE_LEVELS,
+        key => getLocalizedProdFreq(key)?.symbol || key),
+      "modes-scale": makeChoicesFocusConfig("modes-scale", "modesScaleDifficulty", MODE_SCALE_LEVELS, modeLabel),
+      "modes-char": makeChoicesFocusConfig("modes-char", "modesCharDifficulty", MODE_CHAR_LEVELS, modeLabel),
+      "modes-cadence": makeChoicesFocusConfig("modes-cadence", "modesCadenceDifficulty", MODE_CADENCE_LEVELS, modeLabel)
+    };
+  }
+  return _focusScopeConfig[scope] || null;
+}
+
+function isProgressHintsEnabled() {
+  return state?.profile?.showProgressHints !== false;
+}
+
+// ---------- „Gerade knifflig“ ----------
+/**
+ * Die stärksten Verwechslungs-Paare (beide Richtungen zusammengezählt), höchstes zuerst:
+ * [{ scope, keys: [a, b], score }]. Nur Paare, deren beide Elemente noch in einer Stufe gemeinsam vorkommen.
+ */
+function getTrickySpots(limit = 3, minScore = TRICKY_MIN_SCORE) {
+  const all = state?.profile?.reviewConfusions;
+  if (!all || typeof all !== "object") return [];
+  const today = getReviewWeightDay();
+  const spots = [];
+  Object.keys(all).forEach(scope => {
+    const cfg = getFocusScopeConfig(scope);
+    const bucket = all[scope];
+    if (!cfg || !bucket || typeof bucket !== "object") return;
+    const pairs = new Map();
+    Object.keys(bucket).forEach(pairKey => {
+      const [target, chosen] = pairKey.split(">");
+      if (!target || !chosen) return;
+      const keys = [target, chosen].sort();
+      const id = keys.join("|");
+      const score = getEffectiveReviewWeight(bucket[pairKey], today);
+      const entry = pairs.get(id) || { scope, keys, score: 0, lead: target, leadScore: -1 };
+      entry.score += score;
+      // Zuerst nennen: das Element, das häufiger gesucht und verfehlt wurde
+      if (score > entry.leadScore) {
+        entry.lead = target;
+        entry.leadScore = score;
+      }
+      pairs.set(id, entry);
+    });
+    pairs.forEach(entry => {
+      if (entry.score < minScore) return;
+      if (getFocusDrillLevel(scope, entry.keys) == null) return;
+      const other = entry.keys.find(k => k !== entry.lead) ?? entry.keys[1];
+      spots.push({ scope, keys: [entry.lead, other], score: Math.round(entry.score * 100) / 100 });
+    });
+  });
+  spots.sort((a, b) => b.score - a.score);
+  return spots.slice(0, Math.max(0, limit));
+}
+
+function getTrickySpotLabels(spot) {
+  const cfg = getFocusScopeConfig(spot?.scope);
+  if (!cfg) return null;
+  const labelOf = key => {
+    try {
+      return String(cfg.label(key) || key);
+    } catch (_) {
+      return String(key);
+    }
+  };
+  let exerciseLabel = "";
+  try {
+    exerciseLabel = getLocalizedMixModeLabel(cfg.mode) || "";
+  } catch (_) {
+    exerciseLabel = "";
+  }
+  if (spot.scope === "solfege-minor") exerciseLabel = `${exerciseLabel} (${tr("Moll", "Minor")})`;
+  return {
+    a: labelOf(spot.keys[0]),
+    b: labelOf(spot.keys[1]),
+    exercise: exerciseLabel
+  };
+}
+
+function getTrickySpotPairText(labels) {
+  return `${labels.a} ↔ ${labels.b}`;
+}
+
+// ---------- Vergleichs-Drill ----------
+/** Stufe, auf der beide Elemente abgefragt werden: die aktuelle, sonst die niedrigste passende (null = keine) */
+function getFocusDrillLevel(scope, keys) {
+  const cfg = getFocusScopeConfig(scope);
+  if (!cfg || !Array.isArray(keys) || keys.length !== 2) return null;
+  const hasBoth = lvl => {
+    try {
+      const pool = cfg.pool(lvl) || [];
+      return keys.every(k => pool.includes(k));
+    } catch (_) {
+      return false;
+    }
+  };
+  const current = parseInt(state?.settings?.[cfg.setting], 10);
+  const isSameMode = state?.settings?.mode === cfg.mode;
+  if (isSameMode && cfg.levels.includes(current) && hasBoth(current)) return current;
+  const found = cfg.levels.find(hasBoth);
+  return found ?? null;
+}
+
+function cancelFocusDrill() {
+  state.focusDrill = null;
+}
+
+function startFocusDrill(spot) {
+  if (!spot || state.exam?.active) return false;
+  const cfg = getFocusScopeConfig(spot.scope);
+  const level = getFocusDrillLevel(spot.scope, spot.keys);
+  if (!cfg || level == null) return false;
+
+  const labels = getTrickySpotLabels(spot);
+  state.settings[cfg.setting] = level;
+  state.setMode(cfg.mode);
+  state.focusDrill = {
+    scope: spot.scope,
+    keys: [...spot.keys],
+    remaining: FOCUS_DRILL_TASKS,
+    lastKey: null
+  };
+  state.exerciseReturnView = state.currentView === "space" ? "space" : "home";
+  switchView("exercise");
+  if (labels && typeof showAppToast === "function") {
+    showAppToast(tf("Vergleich: {pair}", "Comparison: {pair}", { pair: getTrickySpotPairText(labels) }), "success");
+  }
+  return true;
+}
+
+/** Aufruf aus pickSessionReviewKey(): Schlüssel des Drills oder null (= normale Auswahl) */
+function pickFocusDrillKey(scope, pool, lastKey = null) {
+  const drill = state?.focusDrill;
+  if (!drill || drill.scope !== scope || state.exam?.active || state.listenOnly?.active) return null;
+  const present = drill.keys.filter(k => pool.includes(k));
+  if (!present.length) return null;
+  if (Math.random() >= FOCUS_DRILL_PICK_CHANCE) return null;
+  const fresh = present.filter(k => k !== lastKey);
+  const options = fresh.length ? fresh : present;
+  const key = options[Math.floor(Math.random() * options.length)];
+  drill.lastKey = key;
+  return key;
+}
+
+/** Aufruf aus recordExerciseStreakSuccess() (js/exercise-stage.js): einmal pro gelöster Aufgabe */
+function noteFocusDrillSolved(ex) {
+  const drill = state?.focusDrill;
+  if (!drill || state.exam?.active) return;
+  // Andere Übung gewählt: Drill endet still
+  if (!ex || ex.reviewScope !== drill.scope) {
+    cancelFocusDrill();
+    return;
+  }
+  drill.remaining -= 1;
+  if (drill.remaining > 0) return;
+  cancelFocusDrill();
+  if (typeof showAppToast === "function") {
+    showAppToast(tr("Vergleich geschafft – weiter wie gewohnt.", "Comparison done – back to normal practice."), "success");
+  }
+}
+
+// ---------- Startseite: eine kompakte Zeile in der Hero-Karte ----------
+function renderHomeTrickyHint() {
+  const btn = document.getElementById("homeTrickyHint");
+  if (!btn) return;
+  const spot = isProgressHintsEnabled() && !state.exam?.active
+    ? getTrickySpots(1, TRICKY_HOME_MIN_SCORE)[0]
+    : null;
+  const labels = spot ? getTrickySpotLabels(spot) : null;
+  btn.classList.toggle("hidden", !labels);
+  if (!labels) {
+    btn._trickySpot = null;
+    return;
+  }
+  btn._trickySpot = spot;
+  const pairEl = document.getElementById("homeTrickyPair");
+  const contextEl = document.getElementById("homeTrickyContext");
+  const actionEl = document.getElementById("homeTrickyAction");
+  const kicker = getStaticI18nText("space.trickyTitle") || tr("Gerade knifflig", "Tricky right now");
+  const action = tr("Vergleichen", "Compare");
+  if (pairEl) pairEl.textContent = getTrickySpotPairText(labels);
+  if (contextEl) contextEl.textContent = labels.exercise ? `${kicker} · ${labels.exercise}` : kicker;
+  if (actionEl) actionEl.textContent = action;
+  btn.setAttribute("aria-label", [action, getTrickySpotPairText(labels), labels.exercise].filter(Boolean).join(" – "));
+}
+
+// ---------- Konto: Übe-Überblick ----------
+function getPracticeCalendarLocale() {
+  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+  return lang || "de";
+}
+
+/** Erster Wochentag (0 = Sonntag … 6 = Samstag) nach Sprache, Rückfall Montag */
+function getPracticeCalendarFirstWeekday(locale) {
+  try {
+    const loc = new Intl.Locale(locale);
+    const info = typeof loc.getWeekInfo === "function" ? loc.getWeekInfo() : loc.weekInfo;
+    const first = Number(info?.firstDay);
+    if (first >= 1 && first <= 7) return first % 7;
+  } catch (_) {
+    // ältere Browser: Montag
+  }
+  return 1;
+}
+
+function formatPracticeCalendarDate(date, options) {
+  try {
+    return new Intl.DateTimeFormat(getPracticeCalendarLocale(), options).format(date);
+  } catch (_) {
+    return date.toDateString();
+  }
+}
+
+function getPracticeDayLevel(count) {
+  if (count >= PRACTICE_CALENDAR_LEVELS[1]) return 3;
+  if (count >= PRACTICE_CALENDAR_LEVELS[0]) return 2;
+  return 1;
+}
+
+function renderPracticeCalendar() {
+  const host = document.getElementById("spacePracticeCalendar");
+  const summaryEl = document.getElementById("spaceOverviewSummary");
+  if (!host) return;
+  const stats = state?.profile?.achievements?.stats || {};
+  const days = new Set(Array.isArray(stats.practiceDays) ? stats.practiceDays : []);
+  const counts = stats.practiceDayCounts && typeof stats.practiceDayCounts === "object" ? stats.practiceDayCounts : {};
+
+  const now = new Date();
+  const todayKey = getLocalDateKey(now.getTime());
+  _practiceCalendarMonthOffset = Math.max(-PRACTICE_CALENDAR_MAX_MONTHS_BACK, Math.min(0, _practiceCalendarMonthOffset));
+  const monthStart = new Date(now.getFullYear(), now.getMonth() + _practiceCalendarMonthOffset, 1);
+  const year = monthStart.getFullYear();
+  const month = monthStart.getMonth();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const locale = getPracticeCalendarLocale();
+  const firstWeekday = getPracticeCalendarFirstWeekday(locale);
+  const leading = (monthStart.getDay() - firstWeekday + 7) % 7;
+
+  const monthLabel = formatPracticeCalendarDate(monthStart, { month: "long", year: "numeric" });
+  let practicedInMonth = 0;
+  const cells = [];
+  for (let i = 0; i < leading; i++) cells.push(`<span class="practice-cal-day is-empty" aria-hidden="true"></span>`);
+  for (let d = 1; d <= daysInMonth; d++) {
+    const date = new Date(year, month, d);
+    const key = getLocalDateKey(date.getTime());
+    const isFuture = key > todayKey;
+    const practiced = days.has(key);
+    const count = Number(counts[key]) || 0;
+    if (practiced) practicedInMonth += 1;
+    const level = practiced ? getPracticeDayLevel(count) : 0;
+    const dateLabel = formatPracticeCalendarDate(date, { weekday: "long", day: "numeric", month: "long" });
+    const detail = practiced
+      ? (count > 0 ? tf("Gelöste Aufgaben: {n}", "Solved tasks: {n}", { n: count }) : tr("Geübt", "Practised"))
+      : tr("Nicht geübt", "Not practised");
+    const cls = [
+      "practice-cal-day",
+      level ? `is-practiced lvl-${level}` : "",
+      key === todayKey ? "is-today" : "",
+      isFuture ? "is-future" : ""
+    ].filter(Boolean).join(" ");
+    const aria = isFuture ? dateLabel : `${dateLabel}: ${detail}`;
+    cells.push(`<span class="${cls}" role="gridcell" aria-label="${escapeHtml(aria)}" title="${escapeHtml(aria)}"><span class="practice-cal-num" aria-hidden="true">${d}</span></span>`);
+  }
+
+  // Wochentags-Köpfe (schmal) ab dem ersten Wochentag der Sprache
+  const refSunday = new Date(2024, 0, 7); // ein Sonntag
+  const heads = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(refSunday);
+    date.setDate(refSunday.getDate() + ((firstWeekday + i) % 7));
+    const narrow = formatPracticeCalendarDate(date, { weekday: "narrow" });
+    const long = formatPracticeCalendarDate(date, { weekday: "long" });
+    return `<span class="practice-cal-head" role="columnheader" aria-label="${escapeHtml(long)}">${escapeHtml(narrow)}</span>`;
+  }).join("");
+
+  const isCurrentMonth = _practiceCalendarMonthOffset === 0;
+  const isOldest = _practiceCalendarMonthOffset <= -PRACTICE_CALENDAR_MAX_MONTHS_BACK;
+  host.innerHTML = `
+    <div class="practice-cal-nav">
+      <button type="button" class="practice-cal-nav-btn" data-practice-cal-step="-1" aria-label="${escapeHtml(tr("Vorheriger Monat", "Previous month"))}"${isOldest ? " disabled" : ""}><span aria-hidden="true">‹</span></button>
+      <span class="practice-cal-month" aria-live="polite">${escapeHtml(monthLabel)}</span>
+      <button type="button" class="practice-cal-nav-btn" data-practice-cal-step="1" aria-label="${escapeHtml(tr("Nächster Monat", "Next month"))}"${isCurrentMonth ? " disabled" : ""}><span aria-hidden="true">›</span></button>
+    </div>
+    <div class="practice-cal-grid" role="grid" aria-label="${escapeHtml(monthLabel)}">
+      <div class="practice-cal-row" role="row">${heads}</div>
+      <div class="practice-cal-row practice-cal-days" role="row">${cells.join("")}</div>
+    </div>`;
+
+  host.querySelectorAll("[data-practice-cal-step]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      _practiceCalendarMonthOffset += Number(btn.dataset.practiceCalStep) || 0;
+      renderPracticeCalendar();
+      host.querySelector(`[data-practice-cal-step="${btn.dataset.practiceCalStep}"]:not([disabled])`)?.focus();
+    });
+  });
+
+  if (summaryEl) {
+    summaryEl.textContent = isCurrentMonth
+      ? tf("Übungstage diesen Monat: {n}", "Practice days this month: {n}", { n: practicedInMonth })
+      : tf("Übungstage: {n}", "Practice days: {n}", { n: practicedInMonth });
+  }
+}
+
+function renderSpaceTrickyList() {
+  const wrap = document.getElementById("spaceTrickyWrap");
+  const list = document.getElementById("spaceTrickyList");
+  if (!wrap || !list) return;
+  const spots = isProgressHintsEnabled() ? getTrickySpots(3) : [];
+  wrap.classList.toggle("hidden", !spots.length);
+  if (!spots.length) {
+    list.innerHTML = "";
+    return;
+  }
+  const action = tr("Vergleichen", "Compare");
+  list.innerHTML = spots.map((spot, idx) => {
+    const labels = getTrickySpotLabels(spot);
+    if (!labels) return "";
+    const pair = getTrickySpotPairText(labels);
+    return `
+      <li class="space-tricky-item">
+        <span class="space-tricky-copy">
+          <span class="space-tricky-pair">${escapeHtml(pair)}</span>
+          <span class="space-tricky-context">${escapeHtml(labels.exercise)}</span>
+        </span>
+        <button type="button" class="btn-tool space-tricky-btn" data-tricky-idx="${idx}" aria-label="${escapeHtml(`${action}: ${pair}`)}">${escapeHtml(action)}</button>
+      </li>`;
+  }).join("");
+  list.querySelectorAll("[data-tricky-idx]").forEach(btn => {
+    btn.addEventListener("click", () => startFocusDrill(spots[Number(btn.dataset.trickyIdx)]));
+  });
+}
+
+function renderSpaceOverviewCard() {
+  if (!document.getElementById("spaceOverviewCard") || !state?.profile) return;
+  renderPracticeCalendar();
+  renderSpaceTrickyList();
+}
+
+// ---------- Einstellung „Fortschrittshinweise“ ----------
+function syncProgressHintsSettingsUI() {
+  const enabled = isProgressHintsEnabled();
+  document.querySelectorAll("[data-progress-hints]").forEach(btn => {
+    const active = (btn.dataset.progressHints === "on") === enabled;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function setProgressHintsEnabled(enabled) {
+  if (!state?.profile) return;
+  state.profile.showProgressHints = Boolean(enabled);
+  if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
+  syncProgressHintsSettingsUI();
+  renderHomeTrickyHint();
+  renderSpaceTrickyList();
+}
+
+function initPracticeInsights() {
+  document.querySelectorAll("[data-progress-hints]").forEach(btn => {
+    if (btn.dataset.progressHintsBound === "1") return;
+    btn.dataset.progressHintsBound = "1";
+    btn.addEventListener("click", () => setProgressHintsEnabled(btn.dataset.progressHints === "on"));
+  });
+  const homeBtn = document.getElementById("homeTrickyHint");
+  if (homeBtn && homeBtn.dataset.trickyBound !== "1") {
+    homeBtn.dataset.trickyBound = "1";
+    homeBtn.addEventListener("click", () => {
+      if (homeBtn._trickySpot) startFocusDrill(homeBtn._trickySpot);
+    });
+  }
+  syncProgressHintsSettingsUI();
+  renderHomeTrickyHint();
+}

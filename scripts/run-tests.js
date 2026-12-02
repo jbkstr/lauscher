@@ -737,6 +737,82 @@ runTest("Stand pro Stufe: Schlüssel passend zu den Stufen-Knöpfen, zählen & s
 });
 
 // =====================================================
+runTest("Gerade knifflig & Vergleichs-Drill", () => {
+  appState.exam = null;
+  const profileBackup = appState.profile;
+  const settingsBackup = { ...appState.settings };
+  const toastBackup = sb.showAppToast;
+  const randomBackup = Math.random;
+  const toasts = [];
+  sb.showAppToast = (msg) => toasts.push(msg);
+  try {
+    appState.profile = sb.createDefaultProfile();
+    const scope = "interval-melodic";
+    const today = sb.getReviewWeightDay();
+    appState.profile.reviewConfusions = {
+      [scope]: { "M6>m6": [1.5, today], "m6>M6": [1, today], "P4>P5": [1, today] },
+      "chord-inversions": { "inv0>inv9": [3, today] },      // nicht in einer Stufe → kein Hinweis
+      "sing-interval": { "M6>m6": [3, today] }               // Nachsingen: in v1 ohne Hinweis
+    };
+    const spots = sb.getTrickySpots(3);
+    assert.equal(spots.length, 1, "nur Paare ab der Mindest-Summe und mit gemeinsamer Stufe");
+    assert.equal(spots[0].scope, scope);
+    assert.deepEqual([...spots[0].keys], ["M6", "m6"], "häufiger verfehltes Element zuerst");
+    assert.equal(spots[0].score, 2.5);
+    assert.equal(sb.getTrickySpots(3, 3).length, 0);
+    const labels = sb.getTrickySpotLabels(spots[0]);
+    assert.ok(labels.a && labels.a !== "M6" && labels.exercise, "lesbare Bezeichnungen");
+
+    // Stufe: aktuelle, falls beide drin sind – sonst die niedrigste passende
+    appState.settings.mode = scope;
+    appState.settings.intervalDifficulty = 3;
+    assert.equal(sb.getFocusDrillLevel(scope, ["M6", "m6"]), 5);
+    assert.equal(sb.getFocusDrillLevel(scope, ["P1", "M3"]), 1);
+    appState.settings.intervalDifficulty = 4;
+    assert.equal(sb.getFocusDrillLevel(scope, ["P1", "M3"]), 4);
+    assert.equal(sb.getFocusDrillLevel("solfege-minor", ["Me", "Le"]), 11, "Moll-Solfège nur auf Moll-Stufen");
+    assert.equal(sb.getFocusDrillLevel("cadence", ["V7", "V/V"]), 3);
+
+    // Auswahl: bevorzugt ein Fokus-Element, nicht zweimal dasselbe hintereinander
+    appState.focusDrill = { scope, keys: ["M6", "m6"], remaining: 2, lastKey: null };
+    const pool = ["P1", "M3", "M6", "m6", "P5"];
+    Math.random = () => 0;
+    assert.equal(sb.pickFocusDrillKey(scope, pool, "M6"), "m6");
+    assert.equal(sb.pickFocusDrillKey("interval-harmonic", pool, null), null, "anderer Scope");
+    assert.equal(sb.pickFocusDrillKey(scope, ["P1", "P5"], null), null, "nicht im Pool");
+    assert.ok(["M6", "m6"].includes(sb.pickSessionReviewKey(scope, pool, null)), "greift über pickSessionReviewKey");
+    Math.random = () => 0.99;
+    assert.equal(sb.pickFocusDrillKey(scope, pool, null), null, "sonst normale Auswahl");
+    appState.exam = { active: true };
+    Math.random = () => 0;
+    assert.equal(sb.pickFocusDrillKey(scope, pool, null), null, "nie in Prüfungen");
+    appState.exam = null;
+
+    // Ende nach der festgelegten Zahl gelöster Aufgaben, still bei Übungswechsel
+    sb.noteFocusDrillSolved({ reviewScope: scope });
+    assert.equal(appState.focusDrill.remaining, 1);
+    sb.noteFocusDrillSolved({ reviewScope: scope });
+    assert.equal(appState.focusDrill, null);
+    assert.equal(toasts.length, 1);
+    appState.focusDrill = { scope, keys: ["M6", "m6"], remaining: 5, lastKey: null };
+    sb.noteFocusDrillSolved({ reviewScope: "chord-arp-up" });
+    assert.equal(appState.focusDrill, null);
+    assert.equal(toasts.length, 1);
+
+    // Schalter „Fortschrittshinweise“ im Profil
+    assert.equal(sb.createDefaultProfile().showProgressHints, true);
+    assert.equal(sb.sanitizeUserProfile({ showProgressHints: false }).showProgressHints, false);
+    assert.equal(sb.sanitizeUserProfile({}).showProgressHints, true);
+  } finally {
+    Math.random = randomBackup;
+    sb.showAppToast = toastBackup;
+    appState.focusDrill = null;
+    appState.profile = profileBackup;
+    Object.assign(appState.settings, settingsBackup);
+    sb.clearSessionReviewMemory();
+  }
+});
+
 // 3. Rhythmus-Auswertung & Notations-/Akkord-Helfer
 // =====================================================
 runTest("Rhythmus-Tap-Auswertung: exakt, knapp, verpasst und Extra-Taps", () => {

@@ -441,6 +441,15 @@
           </span>
         </button>
 
+        <!-- Gerade knifflig: stärkstes Verwechslungs-Paar, startet den Vergleichs-Drill (js/practice-insights.js) -->
+        <button id="homeTrickyHint" type="button" class="home-tricky-row hidden">
+          <span class="home-tricky-text">
+            <span id="homeTrickyContext" class="home-tricky-context"></span>
+            <span id="homeTrickyPair" class="home-tricky-pair"></span>
+          </span>
+          <span id="homeTrickyAction" class="home-tricky-action"></span>
+        </button>
+
         <div id="homeQuickMixBar" class="home-quick-mix-bar hidden"></div>
       </section>
 
@@ -1345,6 +1354,23 @@
         <div id="profileAccessoryField" class="account-field hidden">
           <span class="account-label" data-i18n="space.accessoryLabel">Lauscher-Look</span>
           <div id="profileAccessoryGroup" class="profile-multi-dropdown-host"></div>
+        </div>
+      </section>
+
+      <!-- 1b. Übe-Überblick: Kalender & „Gerade knifflig“ (js/practice-insights.js) -->
+      <section class="account-card" id="spaceOverviewCard">
+        <div class="account-card-head">
+          <div>
+            <h3 data-i18n="space.overviewTitle">Dein Übe-Überblick</h3>
+            <p class="account-card-sub" data-i18n="space.overviewSub">Deine Übungstage – lokal auf deinem Gerät, ohne Serien-Druck.</p>
+          </div>
+        </div>
+        <p id="spaceOverviewSummary" class="practice-cal-summary"></p>
+        <div id="spacePracticeCalendar" class="practice-cal"></div>
+        <div id="spaceTrickyWrap" class="space-tricky hidden">
+          <h4 class="space-tricky-title" data-i18n="space.trickyTitle">Gerade knifflig</h4>
+          <p class="account-card-sub" data-i18n="space.trickySub">Diese Paare verwechselst du gerade öfter. Ein kurzer Vergleich mit 8 Aufgaben hilft.</p>
+          <ul id="spaceTrickyList" class="space-tricky-list"></ul>
         </div>
       </section>
 
@@ -3134,6 +3160,14 @@
             </div>
           </div>
           <div class="settings-sub-field">
+            <span class="account-label" data-i18n="space.progressHints">Fortschrittshinweise</span>
+            <p class="settings-hint settings-sub-hint" data-i18n="space.progressHintsHint">Zeigt auf der Startseite und im Konto, was du gerade öfter verwechselst.</p>
+            <div class="btn-group" id="profileProgressHintsGroup" role="group" aria-label="Fortschrittshinweise" data-i18n-aria="space.progressHints">
+              <button type="button" class="opt-btn" data-progress-hints="off" aria-pressed="false" data-i18n="space.intervalHelpOff">Aus</button>
+              <button type="button" class="opt-btn active" data-progress-hints="on" aria-pressed="true" data-i18n="space.exerciseHintsOn">An</button>
+            </div>
+          </div>
+          <div class="settings-sub-field">
             <span class="account-label" data-i18n="space.solfegeLabelSystem">Klaviatur-Beschriftung (Solfège &amp; Melodie)</span>
             <div class="btn-group" id="profileSolfegeLabelGroup">
               <button type="button" class="opt-btn opt-btn-stacked active" data-solfege-labels="syllables" data-i18n="space.solfegeSyllables" data-i18n-stacked="1"><span class="opt-btn-line-main">Silben</span><span class="opt-btn-line-sub">(Do – Ti)</span></button>
@@ -3640,6 +3674,7 @@
   <script src="js/piano-guide.js"></script>
   <script src="js/onboarding.js"></script>
   <script src="js/exam.js"></script>
+  <script src="js/practice-insights.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/explorer.js"></script>
 

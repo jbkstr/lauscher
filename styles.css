@@ -1487,6 +1487,250 @@ input, textarea, select, [contenteditable="true"] {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.32);
 }
 
+/* „Gerade knifflig“ unter der Weiterüben-Zeile (js/practice-insights.js) – bewusst leiser als Weiterüben */
+.home-tricky-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.4rem 0.5rem 0.4rem 0.8rem;
+  border: 1px dashed var(--peach-strong);
+  border-radius: var(--radius-md);
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.home-tricky-row:active {
+  transform: scale(0.985);
+}
+
+@media (hover: hover) {
+  .home-tricky-row:hover {
+    border-style: solid;
+  }
+}
+
+.home-tricky-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.04rem;
+}
+
+.home-tricky-context {
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--raccoon-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-tricky-pair {
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+}
+
+.home-tricky-action {
+  flex-shrink: 0;
+  max-width: 45%;
+  padding: 0.36rem 0.7rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--peach-strong);
+  background: var(--surface-white);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Übe-Überblick im Konto: Monatskalender als reines HTML-Raster */
+.practice-cal-summary {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+.practice-cal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 420px;
+}
+
+.practice-cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.practice-cal-month {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  text-align: center;
+}
+
+.practice-cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-soft);
+  border-radius: 50%;
+  background: var(--surface-soft);
+  color: var(--raccoon-dark);
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.practice-cal-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .practice-cal-nav-btn:not(:disabled):hover {
+    border-color: var(--sage-strong);
+  }
+}
+
+[dir="rtl"] .practice-cal-nav-btn span {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+.practice-cal-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.practice-cal-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.15rem 0.2rem;
+}
+
+.practice-cal-head {
+  font-size: 0.66rem;
+  font-weight: 800;
+  color: var(--raccoon-muted);
+  text-align: center;
+}
+
+.practice-cal-day {
+  position: relative;
+  justify-self: center;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+}
+
+.practice-cal-day.is-future {
+  opacity: 0.4;
+}
+
+.practice-cal-day.is-practiced {
+  color: var(--raccoon-dark);
+  font-weight: 800;
+}
+
+.practice-cal-day.lvl-1 {
+  background: var(--sage-soft);
+}
+
+.practice-cal-day.lvl-2 {
+  background: var(--sage);
+}
+
+.practice-cal-day.lvl-3 {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+
+.practice-cal-day.is-today {
+  box-shadow: inset 0 0 0 2px var(--raccoon-dark);
+}
+
+/* Gerade knifflig im Konto */
+.space-tricky {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.space-tricky-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+.space-tricky-list {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.space-tricky-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.5rem 0.45rem 0.7rem;
+  border-radius: var(--radius-md);
+  background: var(--peach-soft);
+}
+
+.space-tricky-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.04rem;
+}
+
+.space-tricky-pair {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+
+.space-tricky-context {
+  font-size: 0.72rem;
+  color: var(--raccoon-mid);
+}
+
+.space-tricky-btn {
+  flex-shrink: 0;
+}
+
 .btn-primary-action {
   flex: 1;
   background-color: var(--raccoon-dark);
@@ -22548,6 +22792,11 @@ html.is-pinch-zoomed .view-container {
   #viewHome .home-continue-pill {
     padding: 0.38rem 0.75rem;
   }
+
+  #viewHome .home-tricky-row {
+    min-height: 40px;
+    padding: 0.26rem 0.38rem 0.26rem 0.65rem;
+  }
 }
 
 /* Onboarding im Querformat: 2-Spalten-Karten & fest verankerte Weiter-Leiste */
@@ -24993,7 +25242,7 @@ html.is-pinch-zoomed .view-container {
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
-    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear) {
+    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn) {
     position: relative;
   }
 
@@ -25001,7 +25250,7 @@ html.is-pinch-zoomed .view-container {
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
-    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear)::before {
+    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn)::before {
     content: "";
     position: absolute;
     top: 50%;

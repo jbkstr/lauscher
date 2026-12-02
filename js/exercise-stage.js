@@ -620,6 +620,7 @@ function recordExerciseStreakSuccess(ex) {
   ex.streakCounted = true;
   // Stand pro Stufe (profile.levelStats): gelöst, und ob ohne Fehlversuch
   if (typeof recordPracticeNodeResult === "function") recordPracticeNodeResult(!ex.hadWrongAttempt);
+  if (typeof noteFocusDrillSolved === "function") noteFocusDrillSolved(ex);
   if (ex.hadWrongAttempt) {
     state.streakState.count = 0;
     state.streakState.activeNoticeMilestone = 0;

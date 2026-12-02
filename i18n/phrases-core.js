@@ -8123,3 +8123,59 @@ registerColocatedPhrases({
     ar: "أدخل رمز PIN للأهل للسماح بإعادة ضبط التطبيق."
   }
 });
+
+// Übe-Überblick, Gerade knifflig & Vergleichs-Drill (js/practice-insights.js)
+registerColocatedPhrases({
+  "Vergleich: {pair}": {
+    fr: "Comparaison : {pair}", es: "Comparación: {pair}", it: "Confronto: {pair}", pl: "Porównanie: {pair}",
+    uk: "Порівняння: {pair}", ur: "موازنہ: {pair}", tr: "Karşılaştırma: {pair}", ar: "مقارنة: {pair}"
+  },
+  "Vergleich geschafft – weiter wie gewohnt.": {
+    fr: "Comparaison terminée – on reprend comme d’habitude.",
+    es: "Comparación hecha: seguimos como siempre.",
+    it: "Confronto completato – si continua come al solito.",
+    pl: "Porównanie gotowe – ćwiczymy dalej jak zwykle.",
+    uk: "Порівняння завершено – продовжуємо як зазвичай.",
+    ur: "موازنہ مکمل – اب معمول کے مطابق جاری رکھیں۔",
+    tr: "Karşılaştırma tamam – her zamanki gibi devam.",
+    ar: "انتهت المقارنة – نواصل كالمعتاد."
+  },
+  "Vergleichen": {
+    fr: "Comparer", es: "Comparar", it: "Confronta", pl: "Porównaj",
+    uk: "Порівняти", ur: "موازنہ کریں", tr: "Karşılaştır", ar: "قارن"
+  },
+  "Gerade knifflig": {
+    fr: "Délicat en ce moment", es: "Difícil ahora mismo", it: "Difficile in questo momento", pl: "Teraz trudne",
+    uk: "Зараз складно", ur: "ابھی مشکل", tr: "Şu an zorlayanlar", ar: "صعب حاليًا"
+  },
+  "Gelöste Aufgaben: {n}": {
+    fr: "Exercices réussis : {n}", es: "Ejercicios resueltos: {n}", it: "Esercizi risolti: {n}", pl: "Rozwiązane zadania: {n}",
+    uk: "Розв’язані завдання: {n}", ur: "حل شدہ سوالات: {n}", tr: "Çözülen sorular: {n}", ar: "الأسئلة المحلولة: {n}"
+  },
+  "Geübt": {
+    fr: "Entraînement fait", es: "Practicado", it: "Esercitato", pl: "Ćwiczono",
+    uk: "Заняття було", ur: "مشق کی", tr: "Çalışıldı", ar: "تمرّنت"
+  },
+  "Nicht geübt": {
+    fr: "Pas d’entraînement", es: "Sin práctica", it: "Nessuna pratica", pl: "Bez ćwiczeń",
+    uk: "Без занять", ur: "مشق نہیں کی", tr: "Çalışılmadı", ar: "لم تتمرّن"
+  },
+  "Vorheriger Monat": {
+    fr: "Mois précédent", es: "Mes anterior", it: "Mese precedente", pl: "Poprzedni miesiąc",
+    uk: "Попередній місяць", ur: "پچھلا مہینہ", tr: "Önceki ay", ar: "الشهر السابق"
+  },
+  "Nächster Monat": {
+    fr: "Mois suivant", es: "Mes siguiente", it: "Mese successivo", pl: "Następny miesiąc",
+    uk: "Наступний місяць", ur: "اگلا مہینہ", tr: "Sonraki ay", ar: "الشهر التالي"
+  },
+  "Übungstage diesen Monat: {n}": {
+    fr: "Jours d’entraînement ce mois-ci : {n}", es: "Días de práctica este mes: {n}", it: "Giorni di pratica questo mese: {n}",
+    pl: "Dni ćwiczeń w tym miesiącu: {n}", uk: "Днів занять цього місяця: {n}", ur: "اس مہینے مشق کے دن: {n}",
+    tr: "Bu ay çalışılan günler: {n}", ar: "أيام التمرّن هذا الشهر: {n}"
+  },
+  "Übungstage: {n}": {
+    fr: "Jours d’entraînement : {n}", es: "Días de práctica: {n}", it: "Giorni di pratica: {n}",
+    pl: "Dni ćwiczeń: {n}", uk: "Днів занять: {n}", ur: "مشق کے دن: {n}",
+    tr: "Çalışılan günler: {n}", ar: "أيام التمرّن: {n}"
+  }
+});
