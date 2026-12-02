@@ -737,6 +737,73 @@ runTest("Stand pro Stufe: Schlüssel passend zu den Stufen-Knöpfen, zählen & s
 });
 
 // =====================================================
+runTest("Stufen-Marker: geübt, sicher ab 17/20 an 2 Tagen, Rückschritt erst unter 15/20", () => {
+  appState.exam = null;
+  const profileBackup = appState.profile;
+  const dayBackup = sb.getLevelStatsDay;
+  let day = 20000;
+  sb.getLevelStatsDay = () => day;
+  const solve = (key, n, firstTry = true) => { for (let i = 0; i < n; i++) sb.recordPracticeNodeResult(firstTry, key); };
+  try {
+    appState.profile = sb.createDefaultProfile();
+    const key = "interval-melodic:2";
+    assert.equal(sb.getPracticeNodeStatus(key), null, "nie gelöst");
+    solve(key, 1, false);
+    assert.equal(sb.getPracticeNodeStatus(key), "started");
+    // 20 gelöst, letzte 20: 19 auf Anhieb – aber alles an einem Tag → noch nicht sicher
+    solve(key, 19);
+    assert.equal(sb.getPracticeNodeStats(key).days, 1);
+    assert.equal(sb.getPracticeNodeStatus(key), "started", "2-Tage-Regel");
+    // Am nächsten Tag reicht eine weitere gelöste Aufgabe
+    day += 1;
+    solve(key, 1);
+    assert.equal(sb.getPracticeNodeStats(key).days, 2);
+    assert.equal(sb.getPracticeNodeStatus(key), "mastered");
+    // Ein schlechter Tag (4 Fehlversuche → 16/20) nimmt das Häkchen nicht weg …
+    solve(key, 4, false);
+    assert.equal(sb.getPracticeNodeStatus(key), "mastered");
+    // … erst unter 15/20 (6 Fehlversuche unter den letzten 20)
+    solve(key, 2, false);
+    assert.equal(sb.getPracticeNodeStats(key).recentFirstTry, 14);
+    assert.equal(sb.getPracticeNodeStatus(key), "started");
+    // Wieder erreichen braucht erneut 17/20: die 6 Fehlversuche müssen erst aus dem Fenster
+    solve(key, 16);
+    assert.equal(sb.getPracticeNodeStats(key).recentFirstTry, 16);
+    assert.equal(sb.getPracticeNodeStatus(key), "started", "16/20 genügt nach Rückschritt nicht");
+    solve(key, 1);
+    assert.equal(sb.getPracticeNodeStatus(key), "mastered");
+
+    // Erreichen: 16/20 reicht nicht, 17/20 schon (an 2 Tagen)
+    const other = "chord-arp-up:1";
+    solve(other, 4, false);
+    day += 1;
+    solve(other, 16);
+    assert.equal(sb.getPracticeNodeStats(other).recentFirstTry, 16);
+    assert.equal(sb.getPracticeNodeStatus(other), "started");
+    solve(other, 1);
+    assert.equal(sb.getPracticeNodeStatus(other), "mastered");
+
+    // Format: alte 3er-Einträge laden als 1 Übungstag & nicht sicher, Merker & Tage bleiben beim Sichern
+    const loaded = sb.sanitizeLevelStats({
+      "solfege:1": [30, 0xFFFFF, day],
+      "solfege:2": [30, 0xFFFFF, day, 4, 1],
+      "solfege:3": [2, 3, day, 50, 1],
+      "solfege:4": [2, 3, day, 1]
+    });
+    assert.deepEqual([...loaded["solfege:1"]], [30, 0xFFFFF, day, 1, 0]);
+    assert.deepEqual([...loaded["solfege:2"]], [30, 0xFFFFF, day, 4, 1]);
+    assert.equal(loaded["solfege:3"][3], 2, "nie mehr Übungstage als gelöste Aufgaben");
+    assert.equal(loaded["solfege:4"], undefined, "unvollständiger Eintrag");
+
+    assert.equal(sb.isProgressHintsEnabled(), true);
+    appState.profile.showProgressHints = false;
+    assert.equal(sb.isProgressHintsEnabled(), false);
+  } finally {
+    sb.getLevelStatsDay = dayBackup;
+    appState.profile = profileBackup;
+  }
+});
+
 runTest("Gerade knifflig & Vergleichs-Drill", () => {
   appState.exam = null;
   const profileBackup = appState.profile;

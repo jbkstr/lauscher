@@ -2057,6 +2057,59 @@ input, textarea, select, [contenteditable="true"] {
   hyphens: auto;
 }
 
+/* Stufen-Marker (js/categories.js, markExerciseNodeProgress): Punkt = geübt, Häkchen = sitzt sicher */
+.subpage-node-btn {
+  position: relative;
+}
+
+.node-progress-mark {
+  position: absolute;
+  top: 0.5rem;
+  inset-inline-end: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.node-progress-mark.is-started {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--sage);
+  box-shadow: 0 0 0 1.5px var(--sage-strong);
+}
+
+.node-progress-mark.is-mastered {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+
+.subpage-node-btn.is-mastered {
+  border-color: var(--sage-strong);
+}
+
+/* „Als Nächstes“: wie die Einsteiger-Markierung, aber nur umrandet */
+.node-next-badge {
+  margin-top: auto;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 0.12rem 0.55rem;
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1.5px solid var(--sage-strong);
+  color: var(--raccoon-dark);
+}
+
+.subpage-node-btn.is-next {
+  border-style: dashed;
+  border-color: var(--sage-strong);
+}
+
 /* Einsteiger-Markierung auf Übungskacheln */
 .node-beginner-badge {
   margin-top: auto;

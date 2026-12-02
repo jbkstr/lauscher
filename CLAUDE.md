@@ -14,7 +14,7 @@ Web-App für Gehörbildung und Musiktheorie mit dem Waschbär-Maskottchen „Lau
   - [js/notation-terms.js](js/notation-terms.js) (~1.300 Z.): Notationsbegriffe, Symbole & SVGs für die Übung `notation-symbols` und das Nachschlagewerk im Wissens-Hub (Texte in [i18n/notation-terms.js](i18n/notation-terms.js))
   - [js/navigation.js](js/navigation.js) (~1.510 Z.): Routing, History & Capacitor-Bridge, Tab-Swipe, Über-/Rechts-Fenster & Startseiten-Zitate
   - [js/knowledge-ui.js](js/knowledge-ui.js) (~1.500 Z.): Wissens-Hub, Artikel, Referenzen, Wellen-/Spektrum-Tools & Quintenzirkel (`#viewCircle`)
-  - [js/categories.js](js/categories.js) (~2.160 Z.): Einsteiger-Badges, Kategorie-Übersichten (`#viewCategory`) & Kategorie-Hilfeseiten (`#viewCategoryHelp`)
+  - [js/categories.js](js/categories.js) (~2.800 Z.): Einsteiger-Badges, Stufen-Stand (`profile.levelStats`, `recordPracticeNodeResult`) & Stufen-Marker geübt/sicher/„Als Nächstes“ (`markExerciseNodeProgress`, Schwelle `NODE_MASTERED_*`), Kategorie-Übersichten (`#viewCategory`) & Kategorie-Hilfeseiten (`#viewCategoryHelp`)
   - [js/generators.js](js/generators.js) (~2.550 Z.): Sitzungs-Gedächtnis (Anti-Repeat) & alle Übungs-Generatoren (`generateExercise` für alle Kategorien)
   - [js/exercises.js](js/exercises.js) (~2.420 Z.): Übungs-UI, Klaviaturen (Notation/Solfège), Melodie-Notensystem, Modi-Popovers, Mitsingen/Summ-Pause, `renderUI`, Antwort-Kacheln
   - [js/exercise-stage.js](js/exercise-stage.js) (~860 Z.): Feste Übungshöhe (`fitExerciseLayout`), Streak-Meilensteine, Music-Juice & zentrale Bühne/Maskottchen

@@ -113,11 +113,15 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
     state.profile.levelStats = {};
   }
   const all = state.profile.levelStats;
-  const prev = Array.isArray(all[nodeKey]) ? all[nodeKey] : [0, 0, 0];
-  const solved = Math.min(LEVEL_STATS_SOLVED_MAX, (prev[0] || 0) + 1);
-  const bits = (((prev[1] || 0) << 1) | (firstTry ? 1 : 0)) & LEVEL_STATS_WINDOW_MASK;
+  const prev = Array.isArray(all[nodeKey]) ? all[nodeKey] : null;
+  const today = getLevelStatsDay();
+  const solved = Math.min(LEVEL_STATS_SOLVED_MAX, (prev?.[0] || 0) + 1);
+  const bits = (((prev?.[1] || 0) << 1) | (firstTry ? 1 : 0)) & LEVEL_STATS_WINDOW_MASK;
+  const prevDays = prev ? (Number.isInteger(prev[3]) ? prev[3] : 1) : 0;
+  const days = Math.min(LEVEL_STATS_DAYS_MAX, prev && prev[2] === today ? prevDays : prevDays + 1);
+  const mastered = getNextNodeMasteredFlag(prev?.[4] === 1, solved, bits, days);
   delete all[nodeKey]; // neu einfügen, damit die Reihenfolge „zuletzt geübt“ abbildet
-  all[nodeKey] = [solved, bits, getLevelStatsDay()];
+  all[nodeKey] = [solved, bits, today, days, mastered ? 1 : 0];
   const keys = Object.keys(all);
   if (keys.length > LEVEL_STATS_MAX_ENTRIES) {
     keys.sort((a, b) => all[a][2] - all[b][2])
@@ -127,18 +131,103 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
   if (typeof scheduleReviewWeightsSave === "function") scheduleReviewWeightsSave();
 }
 
-// Stand einer Stufe: gelöst gesamt, Anzahl der jüngsten Aufgaben (max. 20) und davon auf Anhieb richtig
+function countRecentFirstTry(solved, bits) {
+  const recentTotal = Math.min(solved, LEVEL_STATS_WINDOW);
+  let rest = bits & ((1 << recentTotal) - 1);
+  let recentFirstTry = 0;
+  while (rest) {
+    recentFirstTry += rest & 1;
+    rest >>>= 1;
+  }
+  return { recentTotal, recentFirstTry };
+}
+
+// Stand einer Stufe: gelöst gesamt, Anzahl der jüngsten Aufgaben (max. 20) und davon auf Anhieb richtig,
+// Übungstage und ob die Stufe als sicher gilt
 function getPracticeNodeStats(nodeKey) {
   const rec = nodeKey ? state?.profile?.levelStats?.[nodeKey] : null;
   if (!Array.isArray(rec)) return null;
-  const recentTotal = Math.min(rec[0], LEVEL_STATS_WINDOW);
-  let bits = rec[1] & ((1 << recentTotal) - 1);
-  let recentFirstTry = 0;
-  while (bits) {
-    recentFirstTry += bits & 1;
-    bits >>>= 1;
-  }
-  return { solved: rec[0], recentTotal, recentFirstTry, lastDay: rec[2] };
+  const { recentTotal, recentFirstTry } = countRecentFirstTry(rec[0], rec[1]);
+  return {
+    solved: rec[0],
+    recentTotal,
+    recentFirstTry,
+    lastDay: rec[2],
+    days: Number.isInteger(rec[3]) ? rec[3] : 1,
+    mastered: rec[4] === 1
+  };
+}
+
+// ---------- STUFEN-MARKER (angespielt / sicher) & „ALS NÄCHSTES“ ----------
+// „Sicher“ wird erreicht mit mindestens NODE_MASTERED_MIN_SOLVED gelösten Aufgaben, an mindestens
+// NODE_MASTERED_MIN_DAYS verschiedenen Tagen, und von den letzten LEVEL_STATS_WINDOW (20) mindestens
+// NODE_MASTERED_MIN_FIRST_TRY auf Anhieb richtig (85 %). Es bleibt, bis die Quote unter
+// NODE_MASTERED_KEEP_FIRST_TRY (75 %) fällt – ein schlechter Tag nimmt das Häkchen nicht gleich weg.
+// Ausblendbar über „Fortschrittshinweise“.
+const NODE_MASTERED_MIN_SOLVED = 20;
+const NODE_MASTERED_MIN_DAYS = 2;
+const NODE_MASTERED_MIN_FIRST_TRY = 17;
+const NODE_MASTERED_KEEP_FIRST_TRY = 15;
+const NODE_MASTERED_CHECK_SVG = `<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7.5"/></svg>`;
+
+/** Neuer Sicher-Merker nach einer gelösten Aufgabe (Erreichen streng, Verlieren erst bei echtem Rückschritt) */
+function getNextNodeMasteredFlag(wasMastered, solved, bits, days) {
+  const { recentTotal, recentFirstTry } = countRecentFirstTry(solved, bits);
+  if (wasMastered) return recentTotal < LEVEL_STATS_WINDOW || recentFirstTry >= NODE_MASTERED_KEEP_FIRST_TRY;
+  return solved >= NODE_MASTERED_MIN_SOLVED
+    && days >= NODE_MASTERED_MIN_DAYS
+    && recentTotal >= LEVEL_STATS_WINDOW
+    && recentFirstTry >= NODE_MASTERED_MIN_FIRST_TRY;
+}
+
+/** null (nie gelöst), "started" oder "mastered" */
+function getPracticeNodeStatus(nodeKey) {
+  const st = getPracticeNodeStats(nodeKey);
+  if (!st || st.solved < 1) return null;
+  return st.mastered ? "mastered" : "started";
+}
+
+/**
+ * Marker auf den Stufen-Kacheln: Punkt = schon geübt, Häkchen = sitzt sicher. Pro Abschnitt (Kachel-Raster)
+ * höchstens ein „Als Nächstes“: die erste nicht sichere Stufe nach der höchsten sicheren. Ohne sichere Stufe
+ * gibt es keinen Hinweis (dann führt die Einsteiger-Markierung). Mehrfach aufrufbar.
+ */
+function markExerciseNodeProgress(container) {
+  if (!container) return;
+  container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge").forEach(el => el.remove());
+  container.querySelectorAll(".subpage-node-btn").forEach(btn => btn.classList.remove("is-started", "is-mastered", "is-next"));
+  if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return;
+
+  const statusLabels = {
+    started: tr("Geübt", "Practised"),
+    mastered: tr("Sitzt sicher", "Mastered")
+  };
+  const nextLabel = escapeHtml(tr("Als Nächstes", "Up next"));
+  container.querySelectorAll(".subpage-nodes-grid").forEach(grid => {
+    const nodes = [...grid.querySelectorAll(".subpage-node-btn")].map(btn => {
+      const key = getExerciseProgressNodeKey(btn);
+      return { btn, key, status: key ? getPracticeNodeStatus(key) : null };
+    });
+    let lastMastered = -1;
+    nodes.forEach(({ btn, status }, idx) => {
+      if (!status) return;
+      if (status === "mastered") lastMastered = idx;
+      btn.classList.add(`is-${status}`);
+      btn.insertAdjacentHTML("beforeend",
+        `<span class="node-progress-mark is-${status}" aria-hidden="true">${status === "mastered" ? NODE_MASTERED_CHECK_SVG : ""}</span>` +
+        `<span class="node-progress-sr visually-hidden">, ${escapeHtml(statusLabels[status])}</span>`);
+    });
+    if (lastMastered < 0) return;
+    const next = nodes.slice(lastMastered + 1).find(n => n.key && n.status !== "mastered");
+    if (!next || next.btn.classList.contains("is-beginner")) return;
+    next.btn.classList.add("is-next");
+    next.btn.insertAdjacentHTML("beforeend", `<span class="node-next-badge">${nextLabel}</span>`);
+  });
+}
+
+/** Marker der offenen Kategorie-Seite auffrischen (nach einer Übung oder bei geändertem Schalter) */
+function refreshCategoryNodeProgress() {
+  markExerciseNodeProgress(document.getElementById("categoryPageContent"));
 }
 
 function markBeginnerExerciseNodes(container) {
@@ -150,6 +239,7 @@ function markBeginnerExerciseNodes(container) {
     btn.classList.add("is-beginner");
     btn.insertAdjacentHTML("beforeend", `<span class="node-beginner-badge">${label}</span>`);
   });
+  markExerciseNodeProgress(container);
 }
 
 const CATEGORY_CHEVRON_SVG = `<svg class="category-type-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>`;

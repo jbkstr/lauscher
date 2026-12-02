@@ -459,6 +459,7 @@ function setProgressHintsEnabled(enabled) {
   syncProgressHintsSettingsUI();
   renderHomeTrickyHint();
   renderSpaceTrickyList();
+  if (typeof refreshCategoryNodeProgress === "function") refreshCategoryNodeProgress();
 }
 
 function initPracticeInsights() {

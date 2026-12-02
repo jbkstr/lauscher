@@ -2882,19 +2882,22 @@ function sanitizePracticeProgress(raw) {
 
 // ---------- STAND PRO STUFE (profile.levelStats) ----------
 // Pro Übungsstufe (Schlüssel wie getExerciseNodeKey in js/categories.js, z. B. "interval-melodic:3",
-// "cadence:2:last"): [gelöst, jüngste Ergebnisse, tag]. „Jüngste Ergebnisse“ sind die bis zu 20 zuletzt
-// gelösten Aufgaben als Bitfeld (Bit 0 = jüngste, 1 = auf Anhieb richtig); Tag = Tage seit 1970 (UTC).
-// Grundlage für dezente Stufen-Marker („angespielt“ / „sicher“) und Empfehlungen. Nur beim Üben.
+// "cadence:2:last"): [gelöst, jüngste Ergebnisse, tag, übungstage, sicher]. „Jüngste Ergebnisse“ sind die
+// bis zu 20 zuletzt gelösten Aufgaben als Bitfeld (Bit 0 = jüngste, 1 = auf Anhieb richtig); Tag = Tage seit
+// 1970 (UTC) der letzten Aufgabe; Übungstage = an wie vielen Tagen die Stufe geübt wurde; sicher = 0/1
+// (gemerkt, damit das Häkchen erst bei echtem Rückschritt wieder verschwindet, siehe js/categories.js).
+// Ältere Einträge mit nur 3 Werten gelten als 1 Übungstag, nicht sicher. Nur beim Üben.
 const LEVEL_STATS_MAX_ENTRIES = 150;
 const LEVEL_STATS_WINDOW = 20;
 const LEVEL_STATS_WINDOW_MASK = (1 << LEVEL_STATS_WINDOW) - 1;
 const LEVEL_STATS_SOLVED_MAX = 1000000;
 const LEVEL_STATS_KEY_RE = /^[a-z0-9:-]{3,48}$/;
+const LEVEL_STATS_DAYS_MAX = 9999;
 
 function sanitizeLevelStats(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
   const clean = Object.entries(raw)
-    .filter(([key, rec]) => LEVEL_STATS_KEY_RE.test(key) && Array.isArray(rec) && rec.length === 3 &&
+    .filter(([key, rec]) => LEVEL_STATS_KEY_RE.test(key) && Array.isArray(rec) && (rec.length === 3 || rec.length === 5) &&
       Number.isInteger(rec[0]) && rec[0] >= 1 &&
       Number.isInteger(rec[1]) && rec[1] >= 0 && rec[1] <= LEVEL_STATS_WINDOW_MASK &&
       Number.isInteger(rec[2]) && rec[2] > 0)
@@ -2902,7 +2905,10 @@ function sanitizeLevelStats(raw) {
       const solved = Math.min(LEVEL_STATS_SOLVED_MAX, rec[0]);
       // Nur so viele Ergebnis-Bits, wie Aufgaben gelöst wurden
       const bits = rec[1] & ((1 << Math.min(solved, LEVEL_STATS_WINDOW)) - 1);
-      return [key, [solved, bits, rec[2]]];
+      const rawDays = Number.isInteger(rec[3]) ? rec[3] : 1;
+      const days = Math.max(1, Math.min(LEVEL_STATS_DAYS_MAX, solved, rawDays));
+      const mastered = rec[4] === 1 ? 1 : 0;
+      return [key, [solved, bits, rec[2], days, mastered]];
     })
     .sort((a, b) => b[1][2] - a[1][2]) // bei zu vielen Einträgen die zuletzt geübten behalten
     .slice(0, LEVEL_STATS_MAX_ENTRIES);

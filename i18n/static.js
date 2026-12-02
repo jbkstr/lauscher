@@ -7889,17 +7889,18 @@ registerColocatedStatic({
     ar: "تلميحات التقدّم"
   },
   "space.progressHintsHint": {
-    de: "Zeigt auf der Startseite und im Konto, was du gerade öfter verwechselst.",
-    en: "Shows on the home screen and in your account what you currently mix up more often.",
-    fr: "Affiche sur l’accueil et dans ton compte ce que tu confonds souvent en ce moment.",
-    es: "Muestra en el inicio y en tu cuenta lo que confundes con más frecuencia ahora.",
-    it: "Mostra nella home e nel tuo account ciò che al momento confondi più spesso.",
-    pl: "Pokazuje na ekranie głównym i na koncie, co ostatnio częściej mylisz.",
-    uk: "Показує на головній сторінці та в обліковому записі, що ти зараз частіше плутаєш.",
-    ur: "ہوم اسکرین اور اکاؤنٹ میں دکھاتا ہے کہ آپ آج کل کیا زیادہ گڈمڈ کرتے ہیں۔",
-    tr: "Ana ekranda ve hesabında şu sıralar neyi daha sık karıştırdığını gösterir.",
-    ar: "يعرض في الشاشة الرئيسية وفي حسابك ما تخلط بينه أكثر هذه الأيام."
+    de: "Zeigt, was du gerade öfter verwechselst, und markiert deinen Stand auf den Übungs-Kacheln.",
+    en: "Shows what you currently mix up more often and marks your progress on the exercise tiles.",
+    fr: "Montre ce que tu confonds souvent en ce moment et indique ta progression sur les tuiles d’exercice.",
+    es: "Muestra lo que confundes con más frecuencia ahora y marca tu progreso en las fichas de ejercicios.",
+    it: "Mostra ciò che al momento confondi più spesso e segna i tuoi progressi sulle schede degli esercizi.",
+    pl: "Pokazuje, co ostatnio częściej mylisz, i zaznacza twoje postępy na kafelkach ćwiczeń.",
+    uk: "Показує, що ти зараз частіше плутаєш, і позначає твій прогрес на плитках вправ.",
+    ur: "دکھاتا ہے کہ آپ آج کل کیا زیادہ گڈمڈ کرتے ہیں، اور مشق کے خانوں پر آپ کی پیش رفت نشان زد کرتا ہے۔",
+    tr: "Şu sıralar neyi daha sık karıştırdığını gösterir ve alıştırma kutucuklarında ilerlemeni işaretler.",
+    ar: "يعرض ما تخلط بينه أكثر هذه الأيام ويضع علامة على تقدّمك في بطاقات التمارين."
   },
+
   "space.overviewTitle": {
     de: "Dein Übe-Überblick",
     en: "Your practice overview",

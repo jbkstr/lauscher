@@ -8177,5 +8177,13 @@ registerColocatedPhrases({
     fr: "Jours d’entraînement : {n}", es: "Días de práctica: {n}", it: "Giorni di pratica: {n}",
     pl: "Dni ćwiczeń: {n}", uk: "Днів занять: {n}", ur: "مشق کے دن: {n}",
     tr: "Çalışılan günler: {n}", ar: "أيام التمرّن: {n}"
+  },
+  "Sitzt sicher": {
+    fr: "Maîtrisé", es: "Dominado", it: "Padroneggiato", pl: "Opanowane",
+    uk: "Засвоєно", ur: "پختہ", tr: "Oturdu", ar: "متقَن"
+  },
+  "Als Nächstes": {
+    fr: "Ensuite", es: "Lo siguiente", it: "Prossimo passo", pl: "Następnie",
+    uk: "Далі", ur: "اگلا قدم", tr: "Sıradaki", ar: "التالي"
   }
 });

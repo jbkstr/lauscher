@@ -1499,6 +1499,8 @@ function switchView(targetView, options = {}) {
     renderHomeQuickMixBar();
   } else if (targetView === "space") {
     renderProfileAccountView();
+  } else if (targetView === "category" && typeof refreshCategoryNodeProgress === "function") {
+    refreshCategoryNodeProgress();
   } else if (targetView === "exam-result" && typeof renderExamResultView === "function") {
     renderExamResultView();
   } else if (targetView === "warmup" && typeof renderWarmupView === "function") {
