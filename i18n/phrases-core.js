@@ -8187,3 +8187,207 @@ registerColocatedPhrases({
     uk: "Далі", ur: "اگلا قدم", tr: "Sıradaki", ar: "التالي"
   }
 });
+
+// Tagesrunde (js/daily-round.js)
+registerColocatedPhrases({
+  "Aufwärmen": {
+    fr: "Échauffement",
+    es: "Calentamiento",
+    it: "Riscaldamento",
+    pl: "Rozgrzewka",
+    uk: "Розминка",
+    ur: "وارم اپ",
+    tr: "Isınma",
+    ar: "إحماء"
+  },
+  "Feinschliff": {
+    fr: "Peaufinage",
+    es: "Pulido",
+    it: "Rifinitura",
+    pl: "Szlifowanie",
+    uk: "Шліфування",
+    ur: "نکھار",
+    tr: "İnce ayar",
+    ar: "صقل"
+  },
+  "Neuer Impuls": {
+    fr: "Nouveauté",
+    es: "Algo nuevo",
+    it: "Qualcosa di nuovo",
+    pl: "Coś nowego",
+    uk: "Щось нове",
+    ur: "کچھ نیا",
+    tr: "Yeni bir şey",
+    ar: "شيء جديد"
+  },
+  "Fokus: {pair}": {
+    fr: "Focus : {pair}",
+    es: "Enfoque: {pair}",
+    it: "Focus: {pair}",
+    pl: "Skupienie: {pair}",
+    uk: "Фокус: {pair}",
+    ur: "توجہ: {pair}",
+    tr: "Odak: {pair}",
+    ar: "التركيز: {pair}"
+  },
+  "Tagesrunde • {block} • {n} / {total}": {
+    fr: "Séance du jour • {block} • {n} / {total}",
+    es: "Ronda diaria • {block} • {n} / {total}",
+    it: "Giro del giorno • {block} • {n} / {total}",
+    pl: "Runda dnia • {block} • {n} / {total}",
+    uk: "Щоденне коло • {block} • {n} / {total}",
+    ur: "روزانہ راؤنڈ • {block} • {n} / {total}",
+    tr: "Günlük tur • {block} • {n} / {total}",
+    ar: "جولة اليوم • {block} • {n} / {total}"
+  },
+  "Teil {n}: {block}": {
+    fr: "Partie {n} : {block}",
+    es: "Parte {n}: {block}",
+    it: "Parte {n}: {block}",
+    pl: "Część {n}: {block}",
+    uk: "Частина {n}: {block}",
+    ur: "حصہ {n}: {block}",
+    tr: "Bölüm {n}: {block}",
+    ar: "الجزء {n}: {block}"
+  },
+  "Tagesrunde beendet": {
+    fr: "Séance du jour terminée",
+    es: "Ronda diaria terminada",
+    it: "Giro del giorno concluso",
+    pl: "Runda dnia zakończona",
+    uk: "Щоденне коло завершено",
+    ur: "روزانہ راؤنڈ ختم",
+    tr: "Günlük tur bitti",
+    ar: "انتهت جولة اليوم"
+  },
+  "Sitzt jetzt sicher: {name}": {
+    fr: "Maîtrisé maintenant : {name}",
+    es: "Ya dominado: {name}",
+    it: "Ora padroneggiato: {name}",
+    pl: "Teraz opanowane: {name}",
+    uk: "Тепер засвоєно: {name}",
+    ur: "اب پختہ: {name}",
+    tr: "Artık oturdu: {name}",
+    ar: "أصبح متقَنًا: {name}"
+  },
+  "{item}: erst knifflig, am Ende sicher": {
+    fr: "{item} : délicat au début, sûr à la fin",
+    es: "{item}: difícil al principio, seguro al final",
+    it: "{item}: difficile all’inizio, sicuro alla fine",
+    pl: "{item}: najpierw trudne, na końcu pewne",
+    uk: "{item}: спершу складно, наприкінці впевнено",
+    ur: "{item}: پہلے مشکل، آخر میں پکا",
+    tr: "{item}: önce zordu, sonunda oturdu",
+    ar: "{item}: صعب في البداية، ثابت في النهاية"
+  },
+  "{block}: alles auf Anhieb richtig": {
+    fr: "{block} : tout juste du premier coup",
+    es: "{block}: todo correcto a la primera",
+    it: "{block}: tutto giusto al primo colpo",
+    pl: "{block}: wszystko dobrze za pierwszym razem",
+    uk: "{block}: усе правильно з першої спроби",
+    ur: "{block}: سب پہلی کوشش میں درست",
+    tr: "{block}: hepsi ilk denemede doğru",
+    ar: "{block}: كل شيء صحيح من المحاولة الأولى"
+  },
+  "Geübt: {list}": {
+    fr: "Entraîné : {list}",
+    es: "Practicado: {list}",
+    it: "Esercitato: {list}",
+    pl: "Ćwiczone: {list}",
+    uk: "Тренувалися: {list}",
+    ur: "مشق کی: {list}",
+    tr: "Çalışılanlar: {list}",
+    ar: "تمرّنت على: {list}"
+  },
+  "Aufgaben: {n}": {
+    fr: "Exercices : {n}",
+    es: "Ejercicios: {n}",
+    it: "Esercizi: {n}",
+    pl: "Zadania: {n}",
+    uk: "Завдань: {n}",
+    ur: "سوالات: {n}",
+    tr: "Sorular: {n}",
+    ar: "الأسئلة: {n}"
+  },
+  "≈ {n} Min.": {
+    fr: "≈ {n} min",
+    es: "≈ {n} min",
+    it: "≈ {n} min",
+    pl: "≈ {n} min",
+    uk: "≈ {n} хв",
+    ur: "≈ {n} منٹ",
+    tr: "≈ {n} dk",
+    ar: "≈ {n} د"
+  },
+  "Tagesrunde geschafft!": {
+    fr: "Séance du jour réussie !",
+    es: "¡Ronda diaria completada!",
+    it: "Giro del giorno completato!",
+    pl: "Runda dnia ukończona!",
+    uk: "Щоденне коло пройдено!",
+    ur: "روزانہ راؤنڈ مکمل!",
+    tr: "Günlük tur tamam!",
+    ar: "أنجزت جولة اليوم!"
+  },
+  "Runde beendet": {
+    fr: "Séance terminée",
+    es: "Ronda terminada",
+    it: "Giro concluso",
+    pl: "Runda zakończona",
+    uk: "Коло завершено",
+    ur: "راؤنڈ ختم",
+    tr: "Tur bitti",
+    ar: "انتهت الجولة"
+  },
+  "Deine Tagesrunde": {
+    fr: "Ta séance du jour",
+    es: "Tu ronda diaria",
+    it: "Il tuo giro del giorno",
+    pl: "Twoja runda dnia",
+    uk: "Твоє щоденне коло",
+    ur: "آپ کا روزانہ راؤنڈ",
+    tr: "Günlük turun",
+    ar: "جولتك اليومية"
+  },
+  "Trainierte Klänge: {n}": {
+    fr: "Sons entraînés : {n}",
+    es: "Sonidos entrenados: {n}",
+    it: "Suoni allenati: {n}",
+    pl: "Przećwiczone dźwięki: {n}",
+    uk: "Натреновані звуки: {n}",
+    ur: "مشق شدہ آوازیں: {n}",
+    tr: "Çalışılan sesler: {n}",
+    ar: "الأصوات المتدرَّب عليها: {n}"
+  },
+  "Heute geschafft ✓ · Lust auf noch eine?": {
+    fr: "Fait aujourd’hui ✓ · Envie d’une autre ?",
+    es: "Hecho hoy ✓ · ¿Otra más?",
+    it: "Fatto oggi ✓ · Ancora uno?",
+    pl: "Dziś zrobione ✓ · Jeszcze jedna?",
+    uk: "Сьогодні виконано ✓ · Ще одне?",
+    ur: "آج مکمل ✓ · ایک اور؟",
+    tr: "Bugün tamam ✓ · Bir tane daha?",
+    ar: "أُنجزت اليوم ✓ · جولة أخرى؟"
+  },
+  "Aufwärmen, Feinschliff & Neues · ≈ {n} Min.": {
+    fr: "Échauffement, peaufinage & nouveauté · ≈ {n} min",
+    es: "Calentamiento, pulido y algo nuevo · ≈ {n} min",
+    it: "Riscaldamento, rifinitura e novità · ≈ {n} min",
+    pl: "Rozgrzewka, szlifowanie i coś nowego · ≈ {n} min",
+    uk: "Розминка, шліфування й нове · ≈ {n} хв",
+    ur: "وارم اپ، نکھار اور کچھ نیا · ≈ {n} منٹ",
+    tr: "Isınma, ince ayar ve yenilik · ≈ {n} dk",
+    ar: "إحماء وصقل وشيء جديد · ≈ {n} د"
+  },
+  "Tagesrunde": {
+    fr: "Séance du jour",
+    es: "Ronda diaria",
+    it: "Giro del giorno",
+    pl: "Runda dnia",
+    uk: "Щоденне коло",
+    ur: "روزانہ راؤنڈ",
+    tr: "Günlük tur",
+    ar: "جولة اليوم"
+  }
+});

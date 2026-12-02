@@ -1,0 +1,766 @@
+/**
+ * Lauscher • Tagesrunde (Phase 1, Schritt 5)
+ * Eine kurze, geführte Übe-Runde aus bis zu drei Teilen, zusammengestellt aus dem eigenen Stand:
+ *   1. Aufwärmen     – etwas, das zuletzt gut lief (levelStats), sonst der aktuelle Übungsstand
+ *   2. Feinschliff   – stärkstes Verwechslungs-Paar mit Vergleichs-Drill (js/practice-insights.js),
+ *                      sonst die Übung mit den höchsten Schwächen-Gewichten bzw. die schwächste Stufe
+ *   3. Neuer Impuls  – nächste nicht sichere Stufe aus den Schwerpunkt-Kategorien, bevorzugt länger nicht geübt
+ * Gezählt wird nach Aufgaben (gelöst oder übersprungen), nicht nach Zeit. Während der Runde ist
+ * „Automatisch weiter“ an; Übungseinstellungen und Übungsstand werden danach exakt wiederhergestellt.
+ * Anbindung: beforeDailyRoundExercise()/afterDailyRoundExerciseGenerated() in generateExercise(),
+ * noteDailyRoundSolved() in recordExerciseStreakSuccess(), noteDailyRoundSkipped() am Überspringen-Knopf,
+ * endDailyRound() beim Verlassen der Übung (switchView), Fenster #dailyRoundBackdrop (Start & Abschluss).
+ */
+"use strict";
+
+const DAILY_ROUND_LENGTHS = [6, 12, 21];                 // Kurz / Normal / Lang
+const DAILY_ROUND_DEFAULT_LENGTH = 12;
+const DAILY_ROUND_MINUTES = { 6: 3, 12: 5, 21: 10 };
+const DAILY_ROUND_SUMMARY_MIN_TASKS = 3;                  // vorzeitiges Ende: Rückblick erst ab so vielen Aufgaben
+const DAILY_ROUND_FINISH_FALLBACK_MS = 6000;              // Sicherheitsnetz, falls nach der letzten Aufgabe keine neue erzeugt wird
+const DAILY_ROUND_PLAYBACK_BLOCK_MS = 1500;               // Wiedergabe direkt nach dem Ende unterdrücken
+const DAILY_ROUND_STALE_DAYS = 7;
+const DAILY_ROUND_WARMUP_MIN_RECENT = 5;
+const DAILY_ROUND_WARMUP_MIN_RATE = 0.8;
+const DAILY_ROUND_WEAK_SCOPE_MIN = 1.5;
+const DAILY_ROUND_BLOCK_KINDS = ["warmup", "polish", "impulse"];
+
+// Übungen der Tagesrunde (v1): ohne Zusatzgerät, eine klare Antwort pro Aufgabe, kurze Aufgaben.
+// Stufen in sinnvoller Lern-Reihenfolge (Intervalle: Dur → Moll → chromatisch; ohne eigene Auswahl).
+const DAILY_ROUND_MODE_LEVELS = {
+  "interval-melodic":      [1, 2, 3, 4, 6, 7, 8, 9, 5],
+  "interval-melodic-down": [1, 2, 3, 4, 6, 7, 8, 9, 5],
+  "interval-harmonic":     [1, 2, 3, 4, 6, 7, 8, 9, 5],
+  "interval-drone":        [1, 2, 3, 4, 6, 7, 8, 9, 5],
+  "chord-arp-up":          [1, 2, 3, 4],
+  "chord-arp-down":        [1, 2, 3, 4],
+  "interval-chords":       [1, 2, 3, 4],
+  "chord-inversions":      [1, 2, 3],
+  "cadence":               [1, 2, 3, 4],
+  "cadence-minor":         [1, 2, 3, 4],
+  "solfege":               [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
+  "modes-scale":           [1, 2, 3],
+  "modes-char":            [1, 2, 3],
+  "modes-cadence":         [1, 2],
+  "rhythm-meter":          [1, 2, 3],
+  "rhythm-dictation":      [1, 2, 3, 4],
+  "prod-tone":             [1, 2, 3],
+  "prod-eq-noise":         [1, 2, 3]
+};
+
+// „Neuer Impuls“: Übungen je Kategorie in Lern-Reihenfolge. Eine spätere Übung kommt erst in Frage,
+// wenn die vorige schon einmal geübt wurde – so bleiben Einsteiger auf dem Einsteiger-Pfad.
+const DAILY_ROUND_CATEGORY_MODES = {
+  interval: ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"],
+  chords: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"],
+  cadence: ["cadence", "cadence-minor"],
+  solfege: ["solfege"],
+  modes: ["modes-scale", "modes-char", "modes-cadence"],
+  rhythm: ["rhythm-meter", "rhythm-dictation"],
+  production: ["prod-tone", "prod-eq-noise"]
+};
+const DAILY_ROUND_CATEGORY_ORDER = ["interval", "chords", "cadence", "solfege", "modes", "rhythm", "production"];
+
+const DAILY_ROUND_AUTO_NEXT_KEYS = ["autoNextAfterCorrect", "solfegeAutoNext", "melodyAutoNext", "rhythmDictationAutoNext", "rhythmTapAutoNext"];
+
+let _dailyRoundLastEndedAt = 0;
+let _dailyRoundSuppressPlayOnce = false;
+let _dailyRoundFinishTimer = null;
+let _dailyRoundPendingPlan = null;
+let _dailyRoundLastSummary = null;
+
+// ---------- Hilfen: Stufen, Schlüssel & Einstellungen ----------
+function isDailyRoundActive() {
+  return Boolean(state?.dailyRound?.active);
+}
+
+function isDailyRoundMode(mode) {
+  return Object.prototype.hasOwnProperty.call(DAILY_ROUND_MODE_LEVELS, mode);
+}
+
+function isCadenceRoundMode(mode) {
+  return mode === "cadence" || mode === "cadence-minor";
+}
+
+function getDailyRoundLevelKey(mode) {
+  if (isCadenceRoundMode(mode)) return "difficulty";
+  return PRACTICE_NODE_LEVEL_SETTING[mode] || null;
+}
+
+function getDailyRoundNodeKey(mode, level) {
+  return isCadenceRoundMode(mode) ? `${mode}:${level}:last` : `${mode}:${level}`;
+}
+
+/** Node-Schlüssel aus profile.levelStats → { mode, level } (nur Übungen der Tagesrunde) */
+function parseDailyRoundNodeKey(key) {
+  const parts = String(key || "").split(":");
+  const mode = parts[0];
+  if (!isDailyRoundMode(mode)) return null;
+  const level = parseInt(parts[1], 10);
+  if (!DAILY_ROUND_MODE_LEVELS[mode].includes(level)) return null;
+  if (isCadenceRoundMode(mode) && parts[2] !== "last") return null;
+  if (!isCadenceRoundMode(mode) && parts.length !== 2) return null;
+  return { mode, level };
+}
+
+function makeDailyRoundTarget(mode, level, extra = {}) {
+  if (!isDailyRoundMode(mode) || !DAILY_ROUND_MODE_LEVELS[mode].includes(level)) return null;
+  return { mode, level, nodeKey: getDailyRoundNodeKey(mode, level), ...extra };
+}
+
+function getDailyRoundToday() {
+  return getLevelStatsDay();
+}
+
+function getDailyRoundStatsEntries() {
+  const all = state?.profile?.levelStats;
+  if (!all || typeof all !== "object") return [];
+  return Object.keys(all).map(key => {
+    const parsed = parseDailyRoundNodeKey(key);
+    const stats = parsed ? getPracticeNodeStats(key) : null;
+    return parsed && stats ? { ...parsed, nodeKey: key, stats } : null;
+  }).filter(Boolean);
+}
+
+function getDailyRoundAllowedCategories() {
+  const hidden = (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled() && typeof EXPLORER_MODE_POLICY === "object")
+    ? (EXPLORER_MODE_POLICY.hiddenCategories || [])
+    : [];
+  return DAILY_ROUND_CATEGORY_ORDER.filter(cat => !hidden.includes(cat));
+}
+
+function isDailyRoundModeAllowed(mode) {
+  if (!isDailyRoundMode(mode)) return false;
+  const cat = getCategoryForMode(mode);
+  return getDailyRoundAllowedCategories().includes(cat);
+}
+
+/** Aktuelle Stufe einer Übung aus den Einstellungen (bzw. dem Übungsstand), falls gültig */
+function getDailyRoundCurrentLevel(mode, settings = state?.settings) {
+  const levelKey = getDailyRoundLevelKey(mode);
+  const lvl = parseInt(settings?.[levelKey], 10);
+  return DAILY_ROUND_MODE_LEVELS[mode]?.includes(lvl) ? lvl : null;
+}
+
+/** Erste noch nicht sichere Stufe einer Übung in Lern-Reihenfolge (null = alles sicher) */
+function getDailyRoundNextLevel(mode) {
+  const levels = DAILY_ROUND_MODE_LEVELS[mode] || [];
+  return levels.find(lvl => getPracticeNodeStatus(getDailyRoundNodeKey(mode, lvl)) !== "mastered") ?? null;
+}
+
+function getDailyRoundModeLastDay(mode, entries) {
+  return entries.filter(e => e.mode === mode).reduce((max, e) => Math.max(max, e.stats.lastDay || 0), -Infinity);
+}
+
+// ---------- Blöcke wählen ----------
+/** Feinschliff: Verwechslung (mit Drill) → Schwächen-Gewichte → schwächste zuletzt geübte Stufe */
+function pickDailyRoundPolishTarget(entries) {
+  // a) Stärkstes Verwechslungs-Paar
+  const spot = typeof getTrickySpots === "function"
+    ? getTrickySpots(6, 1).find(s => isDailyRoundModeAllowed(getFocusScopeConfig(s.scope)?.mode))
+    : null;
+  if (spot) {
+    const cfg = getFocusScopeConfig(spot.scope);
+    const level = getFocusDrillLevel(spot.scope, spot.keys);
+    const target = level != null ? makeDailyRoundTarget(cfg.mode, level, { drill: { scope: spot.scope, keys: [...spot.keys] } }) : null;
+    if (target) return target;
+  }
+
+  // b) Übung mit den höchsten Schwächen-Gewichten
+  const weights = state?.profile?.reviewWeights;
+  if (weights && typeof weights === "object") {
+    const today = getReviewWeightDay();
+    const ranked = Object.keys(weights).map(scope => {
+      const cfg = getFocusScopeConfig(scope);
+      if (!cfg || !isDailyRoundModeAllowed(cfg.mode)) return null;
+      const total = Object.values(weights[scope] || {}).reduce((sum, rec) => sum + getEffectiveReviewWeight(rec, today), 0);
+      return { scope, mode: cfg.mode, total };
+    }).filter(item => item && item.total >= DAILY_ROUND_WEAK_SCOPE_MIN)
+      .sort((a, b) => b.total - a.total);
+    for (const item of ranked) {
+      const recent = entries.filter(e => e.mode === item.mode).sort((a, b) => b.stats.lastDay - a.stats.lastDay)[0];
+      const level = recent?.level ?? getDailyRoundCurrentLevel(item.mode);
+      const target = level != null ? makeDailyRoundTarget(item.mode, level) : null;
+      if (target) return target;
+    }
+  }
+
+  // c) Zuletzt geübte, noch nicht sichere Stufe mit der niedrigsten Trefferquote (letzte 14 Tage)
+  const today = getDailyRoundToday();
+  const weak = entries
+    .filter(e => isDailyRoundModeAllowed(e.mode) && !e.stats.mastered && e.stats.recentTotal >= 3 && today - e.stats.lastDay <= 14)
+    .sort((a, b) => (a.stats.recentFirstTry / a.stats.recentTotal) - (b.stats.recentFirstTry / b.stats.recentTotal)
+      || b.stats.lastDay - a.stats.lastDay)[0];
+  return weak ? makeDailyRoundTarget(weak.mode, weak.level) : null;
+}
+
+/** Aufwärmen: kürzlich geübte Stufe mit guter Trefferquote → aktueller Übungsstand → Einstieg der Schwerpunkte */
+function pickDailyRoundWarmupTarget(entries, exclude) {
+  const good = entries
+    .filter(e => isDailyRoundModeAllowed(e.mode) && e.nodeKey !== exclude?.nodeKey &&
+      e.stats.recentTotal >= DAILY_ROUND_WARMUP_MIN_RECENT &&
+      e.stats.recentFirstTry / e.stats.recentTotal >= DAILY_ROUND_WARMUP_MIN_RATE)
+    .sort((a, b) => b.stats.lastDay - a.stats.lastDay
+      || (b.stats.recentFirstTry / b.stats.recentTotal) - (a.stats.recentFirstTry / a.stats.recentTotal));
+  // Lieber eine andere Übung als der Feinschliff
+  const pick = good.find(e => e.mode !== exclude?.mode) || good[0];
+  if (pick) return makeDailyRoundTarget(pick.mode, pick.level);
+
+  const curMode = state?.settings?.mode;
+  if (isDailyRoundModeAllowed(curMode)) {
+    const level = getDailyRoundCurrentLevel(curMode);
+    const target = level != null ? makeDailyRoundTarget(curMode, level) : null;
+    if (target) return target;
+  }
+  const cats = getDailyRoundCategoryQueue();
+  for (const cat of cats) {
+    const mode = DAILY_ROUND_CATEGORY_MODES[cat][0];
+    const target = makeDailyRoundTarget(mode, DAILY_ROUND_MODE_LEVELS[mode][0]);
+    if (target) return target;
+  }
+  return null;
+}
+
+/** Kategorien für „Neuer Impuls“: Schwerpunkte zuerst (ohne Schwerpunkt alle) */
+function getDailyRoundCategoryQueue() {
+  const allowed = getDailyRoundAllowedCategories();
+  const focused = typeof getFocusedHomeCategories === "function" ? getFocusedHomeCategories(state?.profile) : new Set();
+  const focusList = allowed.filter(cat => focused.has(cat));
+  return focusList.length ? focusList : allowed;
+}
+
+/** Neuer Impuls: nächste nicht sichere Stufe, bevorzugt seit 7 Tagen nicht geübt, wechselt von Tag zu Tag */
+function pickDailyRoundImpulseTarget(entries, usedModes) {
+  const today = getDailyRoundToday();
+  const practicedModes = new Set(entries.map(e => e.mode));
+  const candidates = [];
+  getDailyRoundCategoryQueue().forEach(cat => {
+    const modes = DAILY_ROUND_CATEGORY_MODES[cat] || [];
+    modes.forEach((mode, idx) => {
+      if (usedModes.has(mode)) return;
+      if (idx > 0 && !practicedModes.has(modes[idx - 1])) return;
+      const level = getDailyRoundNextLevel(mode);
+      if (level == null) return;
+      const lastDay = getDailyRoundModeLastDay(mode, entries);
+      candidates.push({ mode, level, stale: !Number.isFinite(lastDay) || today - lastDay >= DAILY_ROUND_STALE_DAYS });
+    });
+  });
+  if (!candidates.length) return null;
+  const stale = candidates.filter(c => c.stale);
+  const group = stale.length ? stale : candidates;
+  const pick = group[today % group.length];
+  return makeDailyRoundTarget(pick.mode, pick.level);
+}
+
+/**
+ * Rundenplan: { length, blocks: [{ kind, mode, level, nodeKey, quota, drill? }] }.
+ * Fehlt ein sinnvoller Teil oder wäre er doppelt, wird er weggelassen und die Aufgaben verteilt.
+ */
+function buildDailyRoundPlan(length = getDailyRoundLength()) {
+  const total = DAILY_ROUND_LENGTHS.includes(length) ? length : DAILY_ROUND_DEFAULT_LENGTH;
+  const entries = getDailyRoundStatsEntries();
+  const polish = pickDailyRoundPolishTarget(entries);
+  const warmup = pickDailyRoundWarmupTarget(entries, polish);
+  const used = new Set([warmup?.mode, polish?.mode].filter(Boolean));
+  const impulse = pickDailyRoundImpulseTarget(entries, used);
+
+  const blocks = [];
+  const seen = new Set();
+  [["warmup", warmup], ["polish", polish], ["impulse", impulse]].forEach(([kind, target]) => {
+    if (!target || seen.has(target.nodeKey)) return;
+    seen.add(target.nodeKey);
+    blocks.push({ kind, ...target });
+  });
+  if (!blocks.length) {
+    const fallback = makeDailyRoundTarget("interval-melodic", 1);
+    blocks.push({ kind: "warmup", ...fallback });
+  }
+  const base = Math.floor(total / blocks.length);
+  let rest = total - base * blocks.length;
+  blocks.forEach(block => {
+    block.quota = base + (rest > 0 ? 1 : 0);
+    if (rest > 0) rest -= 1;
+  });
+  return { length: total, blocks };
+}
+
+function getDailyRoundLength() {
+  const raw = Number(state?.profile?.dailyRoundLength);
+  return DAILY_ROUND_LENGTHS.includes(raw) ? raw : DAILY_ROUND_DEFAULT_LENGTH;
+}
+
+// ---------- Texte ----------
+function getDailyRoundBlockLabel(kind) {
+  if (kind === "polish") return tr("Feinschliff", "Fine-tuning");
+  if (kind === "impulse") return tr("Neuer Impuls", "Something new");
+  return tr("Aufwärmen", "Warm-up");
+}
+
+/** Titel & Stufen-Text einer Übung, ohne die echten Einstellungen dauerhaft zu ändern */
+function describeDailyRoundTarget(target) {
+  if (!target) return { title: "", sub: "" };
+  const saved = state.settings;
+  let title = "";
+  let sub = "";
+  try {
+    const preview = { ...saved, mode: target.mode, rhythmTapReadMode: false };
+    preview[getDailyRoundLevelKey(target.mode)] = target.level;
+    if (isCadenceRoundMode(target.mode)) preview.cadencePos = "last";
+    state.settings = preview;
+    title = (typeof getLocalizedMixModeLabel === "function" ? getLocalizedMixModeLabel(target.mode) : "") ||
+      getCategoryTitle(getCategoryForMode(target.mode));
+    sub = state.getModeSummaryText(false) || "";
+  } catch (_) {
+    title = title || target.mode;
+  } finally {
+    state.settings = saved;
+  }
+  return { title, sub };
+}
+
+function getDailyRoundDrillText(block) {
+  if (!block?.drill || typeof getTrickySpotLabels !== "function") return "";
+  const labels = getTrickySpotLabels({ scope: block.drill.scope, keys: block.drill.keys });
+  return labels ? tf("Fokus: {pair}", "Focus: {pair}", { pair: getTrickySpotPairText(labels) }) : "";
+}
+
+function getDailyRoundHeaderText() {
+  const r = state?.dailyRound;
+  if (!r?.active) return "";
+  const block = r.plan.blocks[r.blockIdx];
+  const shown = Math.min(r.done + 1, r.plan.length);
+  return tf("Tagesrunde • {block} • {n} / {total}", "Daily round • {block} • {n} / {total}", {
+    block: getDailyRoundBlockLabel(block?.kind),
+    n: shown,
+    total: r.plan.length
+  });
+}
+
+// ---------- Ablauf ----------
+function snapshotDailyRoundSettings() {
+  const keys = new Set([
+    ...getPracticeProgressKeys(),
+    ...DAILY_ROUND_AUTO_NEXT_KEYS,
+    "loop", "bpm", "randomBpm", "rhythmTapReadMode", "difficulty", "cadencePos"
+  ]);
+  const snap = {};
+  keys.forEach(key => {
+    if (Object.prototype.hasOwnProperty.call(state.settings, key)) {
+      const val = state.settings[key];
+      snap[key] = Array.isArray(val) ? [...val] : val;
+    }
+  });
+  return snap;
+}
+
+function applyDailyRoundBlockSettings(block) {
+  const s = state.settings;
+  s.mode = block.mode;
+  s.rhythmTapReadMode = false;
+  if (block.mode === "solfege" && typeof state.setSolfegeDifficulty === "function") {
+    state.setSolfegeDifficulty(block.level);
+  } else {
+    s[getDailyRoundLevelKey(block.mode)] = block.level;
+  }
+  if (isCadenceRoundMode(block.mode)) s.cadencePos = "last";
+  DAILY_ROUND_AUTO_NEXT_KEYS.forEach(key => { s[key] = true; });
+  s.loop = false;
+  s.randomBpm = false;
+  const bpm = getDefaultExerciseBpm(block.mode);
+  s.bpm = bpm;
+  state.activeBpm = bpm;
+  state.hasManualExerciseBpm = false;
+
+  if (block.drill && typeof FOCUS_DRILL_TASKS !== "undefined") {
+    state.focusDrill = { scope: block.drill.scope, keys: [...block.drill.keys], remaining: block.quota, lastKey: null, silent: true };
+  } else if (state.focusDrill) {
+    state.focusDrill = null;
+  }
+  if (typeof syncAutoNextControls === "function") syncAutoNextControls();
+  state.updateHeaderSubtext();
+}
+
+function startDailyRound(plan = _dailyRoundPendingPlan || buildDailyRoundPlan()) {
+  if (!plan?.blocks?.length || state.exam?.active) return false;
+  if (state.listenOnly?.active && typeof setListenOnlyMode === "function") setListenOnlyMode(false);
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+  clearTimeout(_dailyRoundFinishTimer);
+  _dailyRoundPendingPlan = null;
+
+  const statusBefore = {};
+  plan.blocks.forEach(block => { statusBefore[block.nodeKey] = getPracticeNodeStatus(block.nodeKey); });
+
+  state.dailyRound = {
+    active: true,
+    plan,
+    blockIdx: 0,
+    doneInBlock: 0,
+    done: 0,
+    solved: 0,
+    firstTry: 0,
+    blockStats: plan.blocks.map(() => ({ done: 0, firstTry: 0 })),
+    results: {},
+    statusBefore,
+    prevSettings: snapshotDailyRoundSettings(),
+    prevHasManualBpm: Boolean(state.hasManualExerciseBpm),
+    prevActiveBpm: state.activeBpm,
+    finishing: false,
+    startedAt: Date.now()
+  };
+  applyDailyRoundBlockSettings(plan.blocks[0]);
+  setModalVisibility(null);
+  state.exerciseReturnView = state.currentView === "space" ? "space" : "home";
+  switchView("exercise", { preserveBpm: true });
+  state.updateHeaderSubtext();
+  showDailyRoundBlockToast(0);
+  // Erste Aufgabe gleich vorspielen (direkt im Tipp, damit iOS den Ton erlaubt) – außer ein Tutorial ist offen
+  const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
+  if (!tutorialOpen && state.currentView === "exercise") playSequence();
+  return true;
+}
+
+function showDailyRoundBlockToast(idx) {
+  const r = state.dailyRound;
+  const block = r?.plan?.blocks?.[idx];
+  if (!block || typeof showAppToast !== "function") return;
+  const desc = describeDailyRoundTarget(block);
+  const head = tf("Teil {n}: {block}", "Part {n}: {block}", { n: idx + 1, block: getDailyRoundBlockLabel(block.kind) });
+  showAppToast(desc.title ? `${head} – ${desc.title}` : head, "success");
+}
+
+/** Aufruf ganz oben in generateExercise(): Teilwechsel bzw. Ende. "ended" = keine neue Aufgabe erzeugen. */
+function beforeDailyRoundExercise() {
+  const r = state?.dailyRound;
+  if (!r?.active || state.exam?.active) return null;
+  if (r.finishing || r.done >= r.plan.length) {
+    completeDailyRound();
+    return "ended";
+  }
+  if (r.doneInBlock >= r.plan.blocks[r.blockIdx].quota && r.blockIdx < r.plan.blocks.length - 1) {
+    r.blockIdx += 1;
+    r.doneInBlock = 0;
+    applyDailyRoundBlockSettings(r.plan.blocks[r.blockIdx]);
+    r.offerTutorial = true;
+    showDailyRoundBlockToast(r.blockIdx);
+  }
+  return null;
+}
+
+/** Aufruf am Ende von generateExercise(): Aufgabe gehört zur Runde; neue Übungsart ggf. erst erklären */
+function afterDailyRoundExerciseGenerated(ex) {
+  const r = state?.dailyRound;
+  if (!r?.active || !ex) return;
+  ex.dailyRoundTask = true;
+  if (!r.offerTutorial) return;
+  r.offerTutorial = false;
+  if (typeof getTutorialGroupId !== "function" || typeof maybeOfferExerciseTutorial !== "function") return;
+  const groupId = getTutorialGroupId(ex);
+  const unseen = groupId && typeof isExerciseTutorialsEnabled === "function" && isExerciseTutorialsEnabled() &&
+    typeof getSeenTutorialSet === "function" && !getSeenTutorialSet().has(groupId);
+  if (!unseen) return;
+  // Neue Mechanik mitten in der Runde: nicht sofort abspielen, sondern zuerst die kurze Einführung anbieten
+  _dailyRoundSuppressPlayOnce = true;
+  setTimeout(() => {
+    _dailyRoundSuppressPlayOnce = false;
+    if (state.dailyRound?.active && state.currentExercise === ex) maybeOfferExerciseTutorial(ex);
+  }, 0);
+}
+
+/** Aufruf am Anfang von playSequence(): direkt nach dem Ende bzw. vor einer Einführung nichts abspielen */
+function shouldBlockDailyRoundPlayback() {
+  if (_dailyRoundSuppressPlayOnce) {
+    _dailyRoundSuppressPlayOnce = false;
+    return true;
+  }
+  return state?.currentView !== "exercise" && Date.now() - _dailyRoundLastEndedAt < DAILY_ROUND_PLAYBACK_BLOCK_MS;
+}
+
+function countDailyRoundTask(ex, { solved }) {
+  const r = state?.dailyRound;
+  if (!r?.active || r.finishing || !ex?.dailyRoundTask || ex.dailyRoundCounted || state.exam?.active) return false;
+  ex.dailyRoundCounted = true;
+  const firstTry = solved && !ex.hadWrongAttempt;
+  r.done += 1;
+  r.doneInBlock += 1;
+  if (solved) r.solved += 1;
+  if (firstTry) r.firstTry += 1;
+  const bs = r.blockStats[r.blockIdx];
+  if (bs) {
+    bs.done += 1;
+    if (firstTry) bs.firstTry += 1;
+  }
+  if (solved && ex.reviewScope && ex.reviewKey != null) {
+    const id = `${ex.reviewScope}|${ex.reviewKey}`;
+    (r.results[id] = r.results[id] || []).push(firstTry ? 1 : 0);
+  }
+  if (r.done >= r.plan.length) {
+    r.finishing = true;
+    clearTimeout(_dailyRoundFinishTimer);
+    // Normalerweise endet die Runde, sobald die nächste Aufgabe erzeugt würde (nach Feedback & Auflösung)
+    _dailyRoundFinishTimer = setTimeout(() => {
+      if (state.dailyRound === r && r.active && state.currentExercise === ex && !state.isPlaying) completeDailyRound();
+    }, DAILY_ROUND_FINISH_FALLBACK_MS);
+  }
+  state.updateHeaderSubtext();
+  return true;
+}
+
+/** Aufruf aus recordExerciseStreakSuccess(): einmal pro gelöster Aufgabe */
+function noteDailyRoundSolved(ex) {
+  countDailyRoundTask(ex, { solved: true });
+}
+
+/** Aufruf am Überspringen-Knopf (vor generateExercise): übersprungene Aufgaben zählen mit */
+function noteDailyRoundSkipped(ex) {
+  if (ex?.isSolved || ex?.dailyRoundCounted) return;
+  countDailyRoundTask(ex, { solved: false });
+}
+
+function restoreDailyRoundSettings(r) {
+  Object.assign(state.settings, r.prevSettings);
+  state.hasManualExerciseBpm = r.prevHasManualBpm;
+  state.activeBpm = r.prevActiveBpm || state.settings.bpm;
+  if (state.focusDrill?.silent) state.focusDrill = null;
+  if (typeof syncAutoNextControls === "function") syncAutoNextControls();
+  state.updateHeaderSubtext();
+  state.updateQuickStartLabel();
+}
+
+function recordDailyRoundCompletion() {
+  if (typeof ensureProfileAchievements !== "function" || !state?.profile) return;
+  const stats = ensureProfileAchievements().stats;
+  stats.dailyRoundsCompleted = Math.min(100000, (Number(stats.dailyRoundsCompleted) || 0) + 1);
+  stats.lastDailyRoundDay = getLocalDateKey(Date.now());
+  if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
+}
+
+/** Letzte Aufgabe erledigt: Einstellungen zurück, Startseite, Abschluss-Fenster */
+function completeDailyRound() {
+  const r = state?.dailyRound;
+  if (!r?.active) return;
+  clearTimeout(_dailyRoundFinishTimer);
+  r.active = false;
+  _dailyRoundLastEndedAt = Date.now();
+  restoreDailyRoundSettings(r);
+  recordDailyRoundCompletion();
+  const summary = buildDailyRoundSummary(r, { completed: true });
+  state.dailyRound = null;
+  if (state.currentView === "exercise") {
+    switchView(r.returnView || state.exerciseReturnView || "home", { skipHistoryPush: true });
+    if (typeof replaceAppHistory === "function") replaceAppHistory(null);
+  }
+  openDailyRoundSummary(summary);
+}
+
+/** Runde endet vorzeitig (Übung verlassen): Einstellungen zurück, ab 3 Aufgaben ein kurzer Rückblick */
+function endDailyRound({ reason = "left" } = {}) {
+  const r = state?.dailyRound;
+  if (!r?.active) return;
+  clearTimeout(_dailyRoundFinishTimer);
+  r.active = false;
+  _dailyRoundLastEndedAt = Date.now();
+  restoreDailyRoundSettings(r);
+  state.dailyRound = null;
+  if (r.done >= r.plan.length) {
+    // Letzte Aufgabe war schon gelöst, nur die Auflösung lief noch
+    recordDailyRoundCompletion();
+    const summary = buildDailyRoundSummary(r, { completed: true });
+    setTimeout(() => openDailyRoundSummary(summary), 0);
+    return;
+  }
+  if (reason === "left" && r.done >= DAILY_ROUND_SUMMARY_MIN_TASKS) {
+    const summary = buildDailyRoundSummary(r, { completed: false });
+    setTimeout(() => openDailyRoundSummary(summary), 0);
+  } else if (typeof showAppToast === "function") {
+    showAppToast(tr("Tagesrunde beendet", "Daily round ended"), "success");
+  }
+}
+
+// ---------- Rückblick ----------
+function buildDailyRoundSummary(r, { completed }) {
+  const notes = [];
+  // 1. Neu sichere Stufen
+  r.plan.blocks.forEach(block => {
+    if (notes.length >= 2) return;
+    if (r.statusBefore[block.nodeKey] !== "mastered" && getPracticeNodeStatus(block.nodeKey) === "mastered") {
+      const desc = describeDailyRoundTarget(block);
+      notes.push(tf("Sitzt jetzt sicher: {name}", "Now mastered: {name}", { name: [desc.title, desc.sub].filter(Boolean).join(" · ") }));
+    }
+  });
+  // 2. Erst verwechselt, am Ende zweimal richtig
+  Object.keys(r.results).forEach(id => {
+    if (notes.length >= 2) return;
+    const seq = r.results[id];
+    if (seq.length < 3 || seq[0] !== 0 || seq[seq.length - 1] !== 1 || seq[seq.length - 2] !== 1) return;
+    const sep = id.indexOf("|");
+    const scope = id.slice(0, sep);
+    const key = id.slice(sep + 1);
+    const cfg = typeof getFocusScopeConfig === "function" ? getFocusScopeConfig(scope) : null;
+    let label = "";
+    try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
+    if (label) notes.push(tf("{item}: erst knifflig, am Ende sicher", "{item}: tricky at first, solid in the end", { item: label }));
+  });
+  // 3. Ein Teil ganz ohne Fehlversuch
+  r.blockStats.forEach((bs, idx) => {
+    if (notes.length >= 2 || bs.done < 2 || bs.firstTry !== bs.done) return;
+    notes.push(tf("{block}: alles auf Anhieb richtig", "{block}: everything right on the first try", {
+      block: getDailyRoundBlockLabel(r.plan.blocks[idx].kind)
+    }));
+  });
+  // 4. Sonst: was geübt wurde
+  if (!notes.length) {
+    const titles = [...new Set(r.plan.blocks
+      .filter((_, idx) => (r.blockStats[idx]?.done || 0) > 0)
+      .map(block => describeDailyRoundTarget(block).title)
+      .filter(Boolean))];
+    if (titles.length) notes.push(tf("Geübt: {list}", "Practised: {list}", { list: titles.join(", ") }));
+  }
+  return { completed, done: r.done, notes, length: r.plan.length };
+}
+
+// ---------- Fenster: Start & Abschluss ----------
+function renderDailyRoundStartPane() {
+  const plan = _dailyRoundPendingPlan;
+  const list = document.getElementById("dailyRoundPlanList");
+  if (!plan || !list) return;
+  list.innerHTML = plan.blocks.map((block, idx) => {
+    const desc = describeDailyRoundTarget(block);
+    const drill = getDailyRoundDrillText(block);
+    return `
+      <li class="daily-round-plan-item">
+        <span class="daily-round-plan-num" aria-hidden="true">${idx + 1}</span>
+        <span class="daily-round-plan-copy">
+          <span class="daily-round-plan-kind">${escapeHtml(getDailyRoundBlockLabel(block.kind))} · ${escapeHtml(tf("Aufgaben: {n}", "Tasks: {n}", { n: block.quota }))}</span>
+          <span class="daily-round-plan-title">${escapeHtml(desc.title)}</span>
+          ${desc.sub ? `<span class="daily-round-plan-sub">${escapeHtml(desc.sub)}</span>` : ""}
+          ${drill ? `<span class="daily-round-plan-focus">${escapeHtml(drill)}</span>` : ""}
+        </span>
+      </li>`;
+  }).join("");
+  document.querySelectorAll("[data-daily-round-length]").forEach(btn => {
+    const len = Number(btn.dataset.dailyRoundLength);
+    const active = len === plan.length;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+    const sub = btn.querySelector(".opt-btn-line-sub");
+    if (sub) sub.textContent = tf("≈ {n} Min.", "≈ {n} min", { n: DAILY_ROUND_MINUTES[len] });
+  });
+}
+
+function showDailyRoundPane(pane) {
+  document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-start-pane", pane === "start");
+  document.getElementById("dailyRoundStartPane")?.classList.toggle("hidden", pane !== "start");
+  document.getElementById("dailyRoundSummaryPane")?.classList.toggle("hidden", pane !== "summary");
+  const heading = document.getElementById("dailyRoundHeading");
+  if (heading) {
+    heading.textContent = pane === "summary"
+      ? (_dailyRoundLastSummary?.completed ? tr("Tagesrunde geschafft!", "Daily round done!") : tr("Runde beendet", "Round ended"))
+      : (getStaticI18nText("dailyRound.startHeading") || tr("Deine Tagesrunde", "Your daily round"));
+  }
+}
+
+function openDailyRoundStart() {
+  if (state.exam?.active || isDailyRoundActive()) return;
+  _dailyRoundPendingPlan = buildDailyRoundPlan(getDailyRoundLength());
+  const mascot = document.getElementById("dailyRoundMascot");
+  if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("idle");
+  showDailyRoundPane("start");
+  renderDailyRoundStartPane();
+  setModalVisibility("dailyRound");
+}
+
+function setDailyRoundLength(len) {
+  if (!DAILY_ROUND_LENGTHS.includes(len) || !state?.profile) return;
+  state.profile.dailyRoundLength = len;
+  if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
+  _dailyRoundPendingPlan = buildDailyRoundPlan(len);
+  renderDailyRoundStartPane();
+  renderHomeDailyRoundRow();
+}
+
+function renderDailyRoundWeekStrip() {
+  const host = document.getElementById("dailyRoundWeek");
+  if (!host) return;
+  const stats = state?.profile?.achievements?.stats || {};
+  const days = new Set(Array.isArray(stats.practiceDays) ? stats.practiceDays : []);
+  const now = new Date();
+  const todayKey = getLocalDateKey(now.getTime());
+  const locale = getPracticeCalendarLocale();
+  const firstWeekday = getPracticeCalendarFirstWeekday(locale);
+  const offset = (now.getDay() - firstWeekday + 7) % 7;
+  const cells = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - offset + i);
+    const key = getLocalDateKey(date.getTime());
+    const practiced = days.has(key);
+    const isFuture = key > todayKey;
+    const narrow = formatPracticeCalendarDate(date, { weekday: "narrow" });
+    const long = formatPracticeCalendarDate(date, { weekday: "long" });
+    const detail = isFuture ? "" : `: ${practiced ? tr("Geübt", "Practised") : tr("Nicht geübt", "Not practised")}`;
+    const cls = ["daily-round-week-dot", practiced ? "is-practiced" : "", key === todayKey ? "is-today" : "", isFuture ? "is-future" : ""]
+      .filter(Boolean).join(" ");
+    return `<li class="daily-round-week-day" aria-label="${escapeHtml(long + detail)}"><span class="daily-round-week-name" aria-hidden="true">${escapeHtml(narrow)}</span><span class="${cls}" aria-hidden="true"></span></li>`;
+  });
+  host.innerHTML = cells.join("");
+}
+
+function openDailyRoundSummary(summary) {
+  if (!summary) return;
+  _dailyRoundLastSummary = summary;
+  const mascot = document.getElementById("dailyRoundMascot");
+  if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("happy");
+  const headline = document.getElementById("dailyRoundSummaryHeadline");
+  if (headline) headline.textContent = tf("Trainierte Klänge: {n}", "Sounds trained: {n}", { n: summary.done });
+  const notes = document.getElementById("dailyRoundSummaryNotes");
+  if (notes) {
+    notes.innerHTML = summary.notes.map(note => `<li>${escapeHtml(note)}</li>`).join("");
+    notes.classList.toggle("hidden", !summary.notes.length);
+  }
+  renderDailyRoundWeekStrip();
+  // „Noch eine Runde“ nur nach einer ganz geschafften Runde – nach einem Abbruch reicht „Fertig“
+  document.getElementById("dailyRoundAgainBtn")?.classList.toggle("hidden", !summary.completed);
+  showDailyRoundPane("summary");
+  setModalVisibility("dailyRound");
+  if (typeof announceForScreenReader === "function") {
+    announceForScreenReader(`${document.getElementById("dailyRoundHeading")?.textContent || ""} ${headline?.textContent || ""}`);
+  }
+}
+
+// ---------- Startseite: Zeile in der Hero-Karte ----------
+function renderHomeDailyRoundRow() {
+  const btn = document.getElementById("homeDailyRoundBtn");
+  if (!btn) return;
+  const visible = Boolean(state?.profile) && state.profile.hasPracticed !== false && !state.exam?.active;
+  btn.classList.toggle("hidden", !visible);
+  if (!visible) return;
+  const stats = state.profile.achievements?.stats || {};
+  const doneToday = stats.lastDailyRoundDay && stats.lastDailyRoundDay === getLocalDateKey(Date.now());
+  const sub = document.getElementById("homeDailyRoundSub");
+  const minutes = DAILY_ROUND_MINUTES[getDailyRoundLength()];
+  const subText = doneToday
+    ? tr("Heute geschafft ✓ · Lust auf noch eine?", "Done for today ✓ · Fancy another?")
+    : tf("Aufwärmen, Feinschliff & Neues · ≈ {n} Min.", "Warm-up, fine-tuning & something new · ≈ {n} min", { n: minutes });
+  if (sub) sub.textContent = subText;
+  btn.classList.toggle("is-done-today", Boolean(doneToday));
+  const title = getStaticI18nText("home.dailyRoundTitle") || tr("Tagesrunde", "Daily round");
+  btn.setAttribute("aria-label", `${title} – ${subText}`);
+}
+
+function initDailyRound() {
+  document.getElementById("homeDailyRoundBtn")?.addEventListener("click", () => openDailyRoundStart());
+  document.querySelectorAll("[data-daily-round-length]").forEach(btn => {
+    btn.addEventListener("click", () => setDailyRoundLength(Number(btn.dataset.dailyRoundLength)));
+  });
+  document.getElementById("dailyRoundStartBtn")?.addEventListener("click", () => startDailyRound());
+  document.getElementById("dailyRoundLaterBtn")?.addEventListener("click", () => setModalVisibility(null));
+  document.getElementById("closeDailyRoundBtn")?.addEventListener("click", () => setModalVisibility(null));
+  document.getElementById("dailyRoundAgainBtn")?.addEventListener("click", () => openDailyRoundStart());
+  document.getElementById("dailyRoundDoneBtn")?.addEventListener("click", () => {
+    setModalVisibility(null);
+    if (state.currentView !== "home") switchView("home");
+  });
+  const backdrop = document.getElementById("dailyRoundBackdrop");
+  backdrop?.addEventListener("click", (e) => {
+    if (e.target === backdrop) setModalVisibility(null);
+  });
+  renderHomeDailyRoundRow();
+}

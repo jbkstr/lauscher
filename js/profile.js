@@ -375,6 +375,7 @@ function renderHomeProfileGreeting() {
   renderHomeQuickMixBar();
   syncHomeFocusHighlights();
   if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
+  if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
 }
 
 function getBreakReminderMinutes() {

@@ -804,6 +804,207 @@ runTest("Stufen-Marker: geübt, sicher ab 17/20 an 2 Tagen, Rückschritt erst un
   }
 });
 
+runTest("Tagesrunde: Plan aus Aufwärmen, Feinschliff & Neuem", () => {
+  appState.exam = null;
+  const profileBackup = appState.profile;
+  const settingsBackup = { ...appState.settings };
+  const dayBackup = sb.getLevelStatsDay;
+  let day = 20000;
+  sb.getLevelStatsDay = () => day;
+  const solve = (key, n, firstTry = true) => { for (let i = 0; i < n; i++) sb.recordPracticeNodeResult(firstTry, key); };
+  const startModes = new Set(["interval-melodic", "chord-arp-up", "cadence", "solfege", "modes-scale", "rhythm-meter", "prod-tone"]);
+  try {
+    appState.profile = sb.createDefaultProfile();
+    appState.profile.focuses = ["allround"];
+    appState.profile.focus = "allround";
+    appState.settings.mode = "interval-melodic";
+    appState.settings.intervalDifficulty = 1;
+
+    // Ganz neu: Aufwärmen = aktueller Übungsstand, kein Feinschliff, Neues nur am Anfang einer Kategorie
+    let plan = sb.buildDailyRoundPlan(12);
+    assert.deepEqual([...plan.blocks.map(b => b.kind)], ["warmup", "impulse"]);
+    assert.equal(plan.blocks[0].nodeKey, "interval-melodic:1");
+    assert.ok(startModes.has(plan.blocks[1].mode) && plan.blocks[1].mode !== "interval-melodic", "Einstieg einer anderen Kategorie");
+    assert.equal(plan.blocks[1].level, 1);
+    assert.deepEqual([...plan.blocks.map(b => b.quota)], [6, 6]);
+    assert.equal(sb.buildDailyRoundPlan(21).blocks.reduce((sum, b) => sum + b.quota, 0), 21);
+    assert.equal(sb.buildDailyRoundPlan(99).length, 12, "unbekannte Länge → Normal");
+    // Wechselt von Tag zu Tag
+    const impulses = new Set();
+    for (let d = 0; d < 7; d++) { day = 20000 + d; impulses.add(sb.buildDailyRoundPlan(12).blocks[1].mode); }
+    assert.ok(impulses.size >= 3, "Neuer Impuls rotiert");
+    day = 20000;
+
+    // Mit Stand: gut sitzende Stufe wärmt auf, Verwechslung wird Feinschliff mit Drill
+    solve("chord-arp-up:2", 10);
+    solve("interval-melodic:5", 6, false);
+    solve("interval-melodic:5", 4);
+    const today = sb.getReviewWeightDay();
+    appState.profile.reviewConfusions = { "interval-melodic": { "M6>m6": [2, today] } };
+    appState.settings.intervalDifficulty = 5;
+    plan = sb.buildDailyRoundPlan(12);
+    assert.deepEqual([...plan.blocks.map(b => b.kind)], ["warmup", "polish", "impulse"]);
+    assert.equal(plan.blocks[0].nodeKey, "chord-arp-up:2");
+    assert.equal(plan.blocks[1].nodeKey, "interval-melodic:5");
+    assert.deepEqual([...plan.blocks[1].drill.keys], ["M6", "m6"]);
+    assert.deepEqual([...plan.blocks.map(b => b.quota)], [4, 4, 4]);
+    // Neues: Akkorde & Intervalle sind schon dran; der nächste Schritt in Intervallen (abwärts) ist jetzt freigeschaltet
+    assert.ok(!["chord-arp-up", "interval-melodic"].includes(plan.blocks[2].mode));
+    assert.ok(startModes.has(plan.blocks[2].mode) || ["interval-melodic-down", "chord-arp-down"].includes(plan.blocks[2].mode));
+    assert.equal(sb.getDailyRoundNextLevel("chord-arp-up"), 1, "Stufe 1 nie geübt → erste nicht sichere Stufe");
+
+    // Ohne Verwechslung: schwächste zuletzt geübte Stufe
+    appState.profile.reviewConfusions = {};
+    plan = sb.buildDailyRoundPlan(12);
+    assert.equal(plan.blocks.find(b => b.kind === "polish")?.nodeKey, "interval-melodic:5");
+    assert.equal(plan.blocks.find(b => b.kind === "polish").drill, undefined);
+
+    // Schwerpunkt Rhythmus: Neues nur aus Rhythmus
+    appState.profile.focuses = ["rhythm"];
+    appState.profile.focus = "rhythm";
+    for (let d = 0; d < 5; d++) {
+      day = 20000 + d;
+      const imp = sb.buildDailyRoundPlan(12).blocks.find(b => b.kind === "impulse");
+      assert.ok(imp && imp.mode.startsWith("rhythm-"), "Schwerpunkt bestimmt den neuen Impuls");
+    }
+
+    // Nicht erlaubte Übungen (z. B. Melodie) fallen auf einen Einstieg zurück
+    appState.profile = sb.createDefaultProfile();
+    appState.settings.mode = "melody";
+    plan = sb.buildDailyRoundPlan(6);
+    assert.ok(plan.blocks.every(b => sb.isDailyRoundMode(b.mode)));
+    assert.equal(sb.parseDailyRoundNodeKey("cadence:2:random"), null);
+    assert.deepEqual({ ...sb.parseDailyRoundNodeKey("cadence:2:last") }, { mode: "cadence", level: 2 });
+    assert.equal(sb.parseDailyRoundNodeKey("interval-melodic:10"), null, "eigene Auswahl gehört nicht in die Runde");
+
+    // Länge im Profil
+    assert.equal(sb.createDefaultProfile().dailyRoundLength, 12);
+    assert.equal(sb.sanitizeUserProfile({ dailyRoundLength: 21 }).dailyRoundLength, 21);
+    assert.equal(sb.sanitizeUserProfile({ dailyRoundLength: 7 }).dailyRoundLength, 12);
+  } finally {
+    sb.getLevelStatsDay = dayBackup;
+    appState.profile = profileBackup;
+    Object.assign(appState.settings, settingsBackup);
+  }
+});
+
+runTest("Tagesrunde: Ablauf, Zählen & Wiederherstellen", () => {
+  appState.exam = null;
+  const profileBackup = appState.profile;
+  const settingsBackup = { ...appState.settings };
+  const stubs = ["switchView", "playSequence", "showAppToast", "setModalVisibility", "openDailyRoundSummary", "saveUserProfile", "replaceAppHistory"];
+  const saved = Object.fromEntries(stubs.map(n => [n, sb[n]]));
+  const calls = { views: [], plays: 0, toasts: [], summaries: [] };
+  sb.switchView = (v) => { calls.views.push(v); appState.currentView = v; };
+  sb.playSequence = () => { calls.plays += 1; };
+  sb.showAppToast = (msg) => calls.toasts.push(msg);
+  sb.setModalVisibility = () => {};
+  sb.openDailyRoundSummary = (summary) => calls.summaries.push(summary);
+  sb.saveUserProfile = () => {};
+  sb.replaceAppHistory = () => {};
+  const viewBackup = appState.currentView;
+  try {
+    appState.profile = sb.createDefaultProfile();
+    appState.currentView = "home";
+    Object.assign(appState.settings, {
+      mode: "cadence", difficulty: 3, cadencePos: "random", autoNextAfterCorrect: false, solfegeAutoNext: false,
+      loop: true, randomBpm: true, bpm: 77, chordDifficulty: 2
+    });
+    const practiceBefore = JSON.stringify(appState.profile.practice || {});
+    const plan = {
+      length: 4,
+      blocks: [
+        { kind: "warmup", mode: "chord-arp-up", level: 1, nodeKey: "chord-arp-up:1", quota: 2 },
+        { kind: "impulse", mode: "cadence", level: 2, nodeKey: "cadence:2:last", quota: 2 }
+      ]
+    };
+    assert.equal(sb.startDailyRound(plan), true);
+    assert.equal(appState.dailyRound.active, true);
+    assert.equal(appState.settings.mode, "chord-arp-up");
+    assert.equal(appState.settings.chordDifficulty, 1);
+    assert.equal(appState.settings.autoNextAfterCorrect, true, "Automatisch weiter an");
+    assert.equal(appState.settings.loop, false);
+    assert.equal(calls.views.at(-1), "exercise");
+    assert.equal(calls.plays, 1, "erste Aufgabe wird gleich vorgespielt");
+    assert.ok(/1 \/ 4/.test(sb.getDailyRoundHeaderText()));
+
+    // Aufgaben lösen (Fehlversuch zählt als gelöst, aber nicht auf Anhieb) und überspringen
+    const task = (extra = {}) => { const ex = { dailyRoundTask: true, ...extra }; return ex; };
+    const t1 = task({ reviewScope: "chord-arp-up", reviewKey: "maj", hadWrongAttempt: true });
+    sb.noteDailyRoundSolved(t1);
+    sb.noteDailyRoundSolved(t1);
+    assert.equal(appState.dailyRound.done, 1, "pro Aufgabe nur einmal");
+    sb.noteDailyRoundSkipped(task());
+    assert.equal(appState.dailyRound.done, 2);
+    assert.equal(appState.dailyRound.solved, 1);
+    assert.equal(appState.dailyRound.firstTry, 0);
+    sb.noteDailyRoundSolved({ reviewScope: "chord-arp-up" });
+    assert.equal(appState.dailyRound.done, 2, "Aufgaben von außerhalb der Runde zählen nicht");
+
+    // Nächste Aufgabe → Teil 2 mit eigener Stufe & Kadenz-Position „Takt 4“
+    assert.equal(sb.beforeDailyRoundExercise(), null);
+    assert.equal(appState.dailyRound.blockIdx, 1);
+    assert.equal(appState.settings.mode, "cadence");
+    assert.equal(appState.settings.difficulty, 2);
+    assert.equal(appState.settings.cadencePos, "last");
+    assert.ok(calls.toasts.some(t => /Teil 2/.test(t)));
+    assert.equal(JSON.stringify(appState.profile.practice || {}), practiceBefore, "Übungsstand bleibt unberührt");
+
+    sb.noteDailyRoundSolved(task());
+    sb.noteDailyRoundSolved(task());
+    assert.equal(appState.dailyRound.finishing, true);
+    // Die nächste Aufgabe würde erzeugt → Runde endet
+    assert.equal(sb.beforeDailyRoundExercise(), "ended");
+    assert.equal(appState.dailyRound, null);
+    assert.equal(calls.views.at(-1), "home");
+    assert.equal(calls.summaries.length, 1);
+    assert.equal(calls.summaries[0].completed, true);
+    assert.equal(calls.summaries[0].done, 4);
+    assert.ok(calls.summaries[0].notes.some(n => /Kadenzen|Impuls/.test(n)), "Teil ohne Fehlversuch wird genannt");
+    // Einstellungen exakt zurück
+    assert.equal(appState.settings.mode, "cadence");
+    assert.equal(appState.settings.difficulty, 3);
+    assert.equal(appState.settings.cadencePos, "random");
+    assert.equal(appState.settings.autoNextAfterCorrect, false);
+    assert.equal(appState.settings.solfegeAutoNext, false);
+    assert.equal(appState.settings.loop, true);
+    assert.equal(appState.settings.randomBpm, true);
+    assert.equal(appState.settings.bpm, 77);
+    assert.equal(appState.settings.chordDifficulty, 2);
+    const stats = appState.profile.achievements.stats;
+    assert.equal(stats.dailyRoundsCompleted, 1);
+    assert.equal(stats.lastDailyRoundDay, sb.getLocalDateKey(Date.now()));
+    assert.equal(sb.sanitizeUserProfile(JSON.parse(JSON.stringify(appState.profile))).achievements.stats.dailyRoundsCompleted, 1);
+
+    // Vorzeitiges Ende: unter 3 Aufgaben nur ein Hinweis, ab 3 ein Rückblick ohne „geschafft“
+    calls.summaries.length = 0;
+    sb.startDailyRound({ length: 6, blocks: [{ kind: "warmup", mode: "solfege", level: 3, nodeKey: "solfege:3", quota: 6 }] });
+    assert.equal(appState.settings.solfegeDifficulty, 3);
+    assert.equal(appState.settings.solfegeAutoNext, true);
+    sb.noteDailyRoundSolved(task());
+    sb.endDailyRound({ reason: "left" });
+    assert.equal(appState.dailyRound, null);
+    assert.equal(appState.settings.mode, "cadence");
+    assert.ok(calls.toasts.at(-1).includes("beendet"));
+    assert.equal(appState.profile.achievements.stats.dailyRoundsCompleted, 1, "abgebrochene Runde zählt nicht");
+    sb.startDailyRound({ length: 6, blocks: [{ kind: "warmup", mode: "solfege", level: 3, nodeKey: "solfege:3", quota: 6 }] });
+    for (let i = 0; i < 3; i++) sb.noteDailyRoundSolved(task());
+    sb.endDailyRound({ reason: "left" });
+    assert.equal(appState.dailyRound, null);
+
+    // Nie während einer Prüfung
+    appState.exam = { active: true };
+    assert.equal(sb.startDailyRound(plan), false);
+  } finally {
+    appState.exam = null;
+    appState.dailyRound = null;
+    stubs.forEach(n => { sb[n] = saved[n]; });
+    appState.currentView = viewBackup;
+    appState.profile = profileBackup;
+    Object.assign(appState.settings, settingsBackup);
+  }
+});
+
 runTest("Gerade knifflig & Vergleichs-Drill", () => {
   appState.exam = null;
   const profileBackup = appState.profile;

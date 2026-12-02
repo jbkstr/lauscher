@@ -39,6 +39,8 @@ function getOpenModalName() {
   if (hwStart && !hwStart.classList.contains("modal-hidden")) return "homeworkStart";
   const explorerPin = document.getElementById("explorerPinBackdrop");
   if (explorerPin && !explorerPin.classList.contains("modal-hidden")) return "explorerPin";
+  const dailyRound = document.getElementById("dailyRoundBackdrop");
+  if (dailyRound && !dailyRound.classList.contains("modal-hidden")) return "dailyRound";
   return null;
 }
 
@@ -505,7 +507,8 @@ const MODAL_BACKDROP_IDS = {
   themeUnlock: "themeUnlockBackdrop",
   homeworkShare: "homeworkShareBackdrop",
   homeworkStart: "homeworkStartBackdrop",
-  explorerPin: "explorerPinBackdrop"
+  explorerPin: "explorerPinBackdrop",
+  dailyRound: "dailyRoundBackdrop"
 };
 let _modalA11yOpenName = null;
 let _modalReturnFocusEl = null;
@@ -550,6 +553,7 @@ function setModalVisibility(modalName) {
   document.getElementById("homeworkShareBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkShare");
   document.getElementById("homeworkStartBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkStart");
   document.getElementById("explorerPinBackdrop")?.classList.toggle("modal-hidden", modalName !== "explorerPin");
+  document.getElementById("dailyRoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "dailyRound");
   if (modalName !== "settings") {
     if (typeof cancelTapLatencyCalibration === "function") cancelTapLatencyCalibration("");
     if (typeof stopNativeBleScan === "function") stopNativeBleScan();
@@ -1343,6 +1347,9 @@ function switchView(targetView, options = {}) {
   }
   if (prevView === "exercise" && targetView !== "exercise" && typeof stopExerciseTutorial === "function") {
     stopExerciseTutorial({ keepPlayback: true });
+  }
+  if (prevView === "exercise" && targetView !== "exercise" && state.dailyRound?.active && typeof endDailyRound === "function") {
+    endDailyRound({ reason: "left" });
   }
   if (prevView === "exercise" && targetView !== "exercise" && state.exam?.active) {
     cleanupActiveExamState({ restoreSettings: !options.examCompletedTransition });

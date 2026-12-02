@@ -609,6 +609,8 @@ function createDefaultAchievementsData() {
       notationSymbolsExamPassed: false,
       practiceDays: [],
       practiceDayCounts: {},
+      dailyRoundsCompleted: 0,
+      lastDailyRoundDay: "",
       personalStyleCreated: false,
       // Erweiterte Musik-, Aktiv- & Prüfungs-Statistiken
       intervalModesSolved: [],
@@ -676,6 +678,8 @@ function sanitizeAchievementsData(raw) {
       notationSymbolsExamPassed: Boolean(s.notationSymbolsExamPassed),
       practiceDays: sanitizePracticeDayList(s.practiceDays),
       practiceDayCounts: sanitizePracticeDayCounts(s.practiceDayCounts),
+      dailyRoundsCompleted: clampInt(s.dailyRoundsCompleted, 100000),
+      lastDailyRoundDay: typeof s.lastDailyRoundDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDailyRoundDay) ? s.lastDailyRoundDay : "",
       personalStyleCreated: Boolean(s.personalStyleCreated),
       intervalModesSolved: sanitizeUniqueStringList(s.intervalModesSolved, 8, v => ACHIEVEMENT_INTERVAL_MODES.has(v)),
       chordInversionsSolved: clampInt(s.chordInversionsSolved, 100000),

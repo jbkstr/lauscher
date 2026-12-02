@@ -441,6 +441,16 @@
           </span>
         </button>
 
+        <!-- Tagesrunde: geführte Runde aus Aufwärmen, Feinschliff & Neuem (js/daily-round.js) -->
+        <button id="homeDailyRoundBtn" type="button" class="home-daily-row hidden">
+          <span class="home-daily-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
+          <span class="home-daily-text">
+            <span class="home-daily-title" data-i18n="home.dailyRoundTitle">Tagesrunde</span>
+            <span id="homeDailyRoundSub" class="home-daily-sub"></span>
+          </span>
+          <span class="home-daily-pill" data-i18n="home.dailyRoundStart">Starten</span>
+        </button>
+
         <!-- Gerade knifflig: stärkstes Verwechslungs-Paar, startet den Vergleichs-Drill (js/practice-insights.js) -->
         <button id="homeTrickyHint" type="button" class="home-tricky-row hidden">
           <span class="home-tricky-text">
@@ -3415,6 +3425,45 @@
     </div>
   </div>
 
+  <!-- Tagesrunde: Start (Plan & Länge) und Rückblick am Ende (js/daily-round.js) -->
+  <div id="dailyRoundBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="dailyRoundHeading">
+    <div class="modal-dialog daily-round-dialog">
+      <div class="modal-header">
+        <h3 id="dailyRoundHeading" data-i18n="dailyRound.startHeading">Deine Tagesrunde</h3>
+        <button id="closeDailyRoundBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body daily-round-body">
+        <div id="dailyRoundMascot" class="daily-round-mascot" aria-hidden="true"></div>
+        <div id="dailyRoundStartPane" class="daily-round-pane">
+          <p class="daily-round-intro" data-i18n="dailyRound.startSub">Drei kurze Teile, passend zu deinem Stand. Nach jeder richtigen Antwort geht es automatisch weiter.</p>
+          <span class="account-label" data-i18n="dailyRound.lengthLabel">Länge</span>
+          <div class="btn-group daily-round-length-group">
+            <button type="button" class="opt-btn opt-btn-stacked" data-daily-round-length="6" aria-pressed="false"><span class="opt-btn-line-main" data-i18n="dailyRound.lengthShort">Kurz</span><span class="opt-btn-line-sub"></span></button>
+            <button type="button" class="opt-btn opt-btn-stacked active" data-daily-round-length="12" aria-pressed="true"><span class="opt-btn-line-main" data-i18n="dailyRound.lengthNormal">Normal</span><span class="opt-btn-line-sub"></span></button>
+            <button type="button" class="opt-btn opt-btn-stacked" data-daily-round-length="21" aria-pressed="false"><span class="opt-btn-line-main" data-i18n="dailyRound.lengthLong">Lang</span><span class="opt-btn-line-sub"></span></button>
+          </div>
+          <ol id="dailyRoundPlanList" class="daily-round-plan"></ol>
+          <div class="daily-round-actions">
+            <button id="dailyRoundStartBtn" type="button" class="btn-primary-action" data-i18n="dailyRound.startBtn">▶ Runde starten</button>
+            <button id="dailyRoundLaterBtn" type="button" class="theme-unlock-later" data-i18n="homework.laterBtn">Später</button>
+          </div>
+        </div>
+        <div id="dailyRoundSummaryPane" class="daily-round-pane hidden">
+          <p id="dailyRoundSummaryHeadline" class="daily-round-headline"></p>
+          <ul id="dailyRoundSummaryNotes" class="daily-round-notes"></ul>
+          <div class="daily-round-week-wrap">
+            <span class="account-label" data-i18n="dailyRound.weekLabel">Deine Woche</span>
+            <ol id="dailyRoundWeek" class="daily-round-week"></ol>
+          </div>
+          <div class="daily-round-actions">
+            <button id="dailyRoundDoneBtn" type="button" class="btn-primary-action" data-i18n="dailyRound.doneBtn">Fertig für heute</button>
+            <button id="dailyRoundAgainBtn" type="button" class="btn-secondary-action" data-i18n="dailyRound.againBtn">Noch eine Runde</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Eigenständiges Modal: Eltern-/Lehrkraft-PIN für den Entdecker-Modus -->
   <div id="explorerPinBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="explorerPinModalTitle">
     <div class="modal-dialog explorer-pin-dialog">
@@ -3675,6 +3724,7 @@
   <script src="js/onboarding.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/practice-insights.js"></script>
+  <script src="js/daily-round.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/explorer.js"></script>
 

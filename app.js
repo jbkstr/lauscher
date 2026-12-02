@@ -585,7 +585,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setPlayCorrectAnswerAudioPreference(!(state.settings.playCorrectAnswerAudio !== false));
   });
   document.getElementById("listenOnlyBtn")?.addEventListener("click", () => {
-    if (state.exam?.active || isNotationSymbolsMode(state.currentExercise?.type)) return;
+    if (state.exam?.active || state.dailyRound?.active || isNotationSymbolsMode(state.currentExercise?.type)) return;
     setListenOnlyMode(!state.listenOnly.active);
   });
 
@@ -639,6 +639,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     stopPlayback();
+    if (typeof noteDailyRoundSkipped === "function") noteDailyRoundSkipped(state.currentExercise);
     generateExercise();
     if (state.settings.mode === "solfege" || state.settings.mode === "melody" || state.settings.mode === "rhythm-dictation" || isSingMatchMode(state.settings.mode)) {
       playSequence();
@@ -1632,6 +1633,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initAchievementsSystem();
   }
   if (typeof initPracticeInsights === "function") initPracticeInsights();
+  if (typeof initDailyRound === "function") initDailyRound();
   applyThemeAndAppearance();
   syncAutoNextControls();
   if (typeof initTapLatencySettings === "function") initTapLatencySettings();

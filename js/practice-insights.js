@@ -261,6 +261,8 @@ function noteFocusDrillSolved(ex) {
   drill.remaining -= 1;
   if (drill.remaining > 0) return;
   cancelFocusDrill();
+  // Drill als Teil der Tagesrunde: kein eigener Abschluss-Hinweis
+  if (drill.silent) return;
   if (typeof showAppToast === "function") {
     showAppToast(tr("Vergleich geschafft – weiter wie gewohnt.", "Comparison done – back to normal practice."), "success");
   }
