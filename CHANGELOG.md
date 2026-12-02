@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.24.1-beta (Build 25) – 2026-12-02
 
 **Improved**
 - **Solfège auto-advance pacing**: added a calmer pause after the tonic resolution chord fades out, so consecutive Solfège tasks no longer feel rushed.
