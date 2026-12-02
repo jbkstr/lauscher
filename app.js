@@ -530,17 +530,26 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("openTunerBtn")?.addEventListener("click", () => {
     openTunerView("tools");
   });
+  document.getElementById("openDroneBtn")?.addEventListener("click", () => {
+    openDroneView("tools");
+  });
   document.getElementById("openFreeplayBtn")?.addEventListener("click", () => {
     openFreeplayView("tools");
   });
   document.getElementById("openFretboardBtn")?.addEventListener("click", () => {
     openFretboardView("tools");
   });
+  document.getElementById("openPianoGuideBtn")?.addEventListener("click", () => {
+    openPianoGuideView("tools");
+  });
   document.getElementById("openCircleBtn")?.addEventListener("click", () => {
     openCircleOfFifthsView("tools");
   });
   document.getElementById("openCapoBtn")?.addEventListener("click", () => {
     openCapoView("tools");
+  });
+  document.getElementById("openTransposeBtn")?.addEventListener("click", () => {
+    openTransposeView("tools");
   });
   document.getElementById("openNashvilleBtn")?.addEventListener("click", () => {
     openNashvilleView("tools");

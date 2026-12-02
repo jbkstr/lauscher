@@ -1048,6 +1048,7 @@ class AudioEngine {
     this.activeTimers = [];
     this.activeDemoNodes = [];
     this.activeNoiseSession = null;
+    this.activeDroneSession = null;
     this.playbackId = 0;
 
     // Trockener Schutz-Limiter für Frequenz- & Noise-Training (-14 dBFS vor Master)
@@ -3728,6 +3729,227 @@ class AudioEngine {
       if (typeof onSideChange === "function") onSideChange("");
       if (typeof onDone === "function") onDone();
     }, 1150);
+  }
+
+  /**
+   * Eigenständiger kontinuierlicher Bordun- / Stimmton-Generator (#viewDrone).
+   * Läuft entkoppelt von stopPlayback() auf einem eigenen Bus in masterGain
+   * und wird über stopDroneGenerator() knacksfrei ausgeblendet.
+   */
+  isDroneGeneratorRunning() {
+    return Boolean(this.activeDroneSession);
+  }
+
+  getDroneVoiceSpecs(baseHz, voicing = "fifth") {
+    const f = Math.max(32, Math.min(2093, Number(baseHz) || 130.81));
+    if (voicing === "root") {
+      return [{ hz: f, gain: 1.0 }];
+    }
+    if (voicing === "octave") {
+      return [
+        { hz: f, gain: 0.78 },
+        { hz: f * 2.0, gain: 0.40 }
+      ];
+    }
+    if (voicing === "full") {
+      return [
+        { hz: f, gain: 0.70 },
+        { hz: f * 1.5, gain: 0.36 },
+        { hz: f * 2.0, gain: 0.30 }
+      ];
+    }
+    // Standard: Grundton + reine Quinte (3:2)
+    return [
+      { hz: f, gain: 0.78 },
+      { hz: f * 1.5, gain: 0.45 }
+    ];
+  }
+
+  startDroneGenerator(options = {}) {
+    if ((!this.isInitialized && !this.graphBuilt) || !this.rawCtx || !this.masterGain) return false;
+    if ((this.rawCtx.state === "suspended" || this.rawCtx.state === "interrupted") && typeof this.rawCtx.resume === "function") {
+      try { Promise.resolve(this.rawCtx.resume()).catch(() => {}); } catch (_) {}
+    }
+
+    const baseHz = Math.max(32, Math.min(2093, Number(options.baseHz) || 130.81));
+    const voicing = ["root", "fifth", "octave", "full"].includes(options.voicing) ? options.voicing : "fifth";
+    const timbre = ["strings", "tanpura", "organ", "sine"].includes(options.timbre) ? options.timbre : "strings";
+    const volume = Math.max(0.05, Math.min(1, Number.isFinite(options.volume) ? options.volume : 0.65));
+
+    // Laufende Session weich überblenden
+    if (this.activeDroneSession) {
+      this.stopDroneGenerator(0.14);
+    }
+
+    const rawCtx = this.rawCtx;
+    const now = rawCtx.currentTime || 0;
+    const voices = this.getDroneVoiceSpecs(baseHz, voicing);
+    const oscs = [];
+    const nodes = [];
+
+    const voiceSum = rawCtx.createGain();
+    voiceSum.gain.value = 1.0;
+    nodes.push(voiceSum);
+
+    let chainOut = voiceSum;
+
+    if (timbre === "strings") {
+      const lp = rawCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      const cutoff = Math.min(1900, Math.max(460, baseHz * 4.4));
+      lp.frequency.setValueAtTime(cutoff, now);
+      lp.Q.value = 0.75;
+      voiceSum.connect(lp);
+      nodes.push(lp);
+
+      // Sanfte Atmung des Tiefpassfilters
+      const lfo = rawCtx.createOscillator();
+      lfo.type = "sine";
+      lfo.frequency.setValueAtTime(0.18, now);
+      const lfoGain = rawCtx.createGain();
+      lfoGain.gain.setValueAtTime(Math.min(120, cutoff * 0.14), now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(lp.frequency);
+      lfo.start(now);
+      oscs.push(lfo);
+      nodes.push(lfoGain);
+
+      chainOut = lp;
+    } else if (timbre === "tanpura") {
+      const lp = rawCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(Math.min(2600, Math.max(950, baseHz * 8.0)), now);
+      lp.Q.value = 0.8;
+
+      const formant = rawCtx.createBiquadFilter();
+      formant.type = "peaking";
+      const formantHz = Math.min(1600, Math.max(580, baseHz * 5.0));
+      formant.frequency.setValueAtTime(formantHz, now);
+      formant.Q.value = 2.1;
+      formant.gain.setValueAtTime(4.8, now);
+
+      voiceSum.connect(lp);
+      lp.connect(formant);
+      nodes.push(lp, formant);
+
+      const lfo = rawCtx.createOscillator();
+      lfo.type = "sine";
+      lfo.frequency.setValueAtTime(0.24, now);
+      const lfoGain = rawCtx.createGain();
+      lfoGain.gain.setValueAtTime(Math.min(180, formantHz * 0.18), now);
+      lfo.connect(lfoGain);
+      lfoGain.connect(formant.frequency);
+      lfo.start(now);
+      oscs.push(lfo);
+      nodes.push(lfoGain);
+
+      chainOut = formant;
+    } else if (timbre === "organ") {
+      const lp = rawCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.setValueAtTime(2400, now);
+      lp.Q.value = 0.6;
+      voiceSum.connect(lp);
+      nodes.push(lp);
+      chainOut = lp;
+    }
+
+    const addOsc = (type, freq, detuneCents, gainVal) => {
+      if (freq > 14000) return;
+      const osc = rawCtx.createOscillator();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (detuneCents) osc.detune.setValueAtTime(detuneCents, now);
+      const g = rawCtx.createGain();
+      g.gain.setValueAtTime(gainVal, now);
+      osc.connect(g);
+      g.connect(voiceSum);
+      osc.start(now);
+      oscs.push(osc);
+      nodes.push(g);
+    };
+
+    voices.forEach((v) => {
+      if (timbre === "strings") {
+        addOsc("triangle", v.hz, 0, v.gain * 0.56);
+        addOsc("sawtooth", v.hz, -4.0, v.gain * 0.18);
+        addOsc("sawtooth", v.hz, 4.2, v.gain * 0.18);
+      } else if (timbre === "tanpura") {
+        addOsc("triangle", v.hz, -2.5, v.gain * 0.44);
+        addOsc("triangle", v.hz, 2.2, v.gain * 0.40);
+        addOsc("sawtooth", v.hz, 0.8, v.gain * 0.22);
+        addOsc("sine", v.hz * 3.0, 0, v.gain * 0.08);
+      } else if (timbre === "organ") {
+        addOsc("sine", v.hz, 0, v.gain * 0.66);
+        addOsc("sine", v.hz * 2.0, 0, v.gain * 0.24);
+        addOsc("sine", v.hz * 3.0, 0, v.gain * 0.10);
+      } else {
+        addOsc("sine", v.hz, 0, v.gain * 0.88);
+      }
+    });
+
+    const busGain = rawCtx.createGain();
+    const timbreScale = timbre === "sine" ? 0.34 : (timbre === "organ" ? 0.36 : 0.40);
+    const targetGain = volume * timbreScale;
+    busGain.gain.setValueAtTime(0.0001, now);
+    busGain.gain.linearRampToValueAtTime(targetGain, now + 0.22);
+
+    chainOut.connect(busGain);
+    busGain.connect(this.masterGain);
+    nodes.push(busGain);
+
+    // Dezenter Raumhall für Streicher- & Tanpura-Bordun
+    if ((timbre === "strings" || timbre === "tanpura") && this.stemReverbBusGain) {
+      const revSend = rawCtx.createGain();
+      revSend.gain.setValueAtTime(timbre === "tanpura" ? 0.28 : 0.22, now);
+      busGain.connect(revSend);
+      revSend.connect(this.stemReverbBusGain);
+      nodes.push(revSend);
+    }
+
+    this.activeDroneSession = {
+      busGain,
+      timbreScale,
+      oscs,
+      nodes,
+      options: { baseHz, voicing, timbre, volume }
+    };
+    return true;
+  }
+
+  setDroneGeneratorVolume(volume) {
+    const session = this.activeDroneSession;
+    if (!session || !this.rawCtx) return;
+    const clamped = Math.max(0.05, Math.min(1, Number.isFinite(volume) ? volume : 0.65));
+    session.options.volume = clamped;
+    const target = clamped * (session.timbreScale || 0.38);
+    smoothSetAudioParam(session.busGain.gain, target, this.rawCtx, 0.05);
+  }
+
+  stopDroneGenerator(fadeSec = 0.16) {
+    const session = this.activeDroneSession;
+    if (!session) return;
+    this.activeDroneSession = null;
+    const rawCtx = this.rawCtx;
+    const dur = Math.max(0.04, Number(fadeSec) || 0.16);
+    try {
+      if (rawCtx && session.busGain) {
+        const now = rawCtx.currentTime || 0;
+        session.busGain.gain.cancelScheduledValues(now);
+        const cur = Math.max(0.0001, session.busGain.gain.value || 0.0001);
+        session.busGain.gain.setValueAtTime(cur, now);
+        session.busGain.gain.linearRampToValueAtTime(0.0001, now + dur);
+      }
+    } catch (_) {}
+    setTimeout(() => {
+      session.oscs.forEach(o => {
+        try { o.stop(); } catch (_) {}
+        try { o.disconnect(); } catch (_) {}
+      });
+      session.nodes.forEach(n => {
+        try { n.disconnect(); } catch (_) {}
+      });
+    }, Math.round((dur + 0.06) * 1000));
   }
 
   registerTimer(callback, delayMs) {

@@ -165,6 +165,12 @@ class AppState {
     this.circleOfFifthsState = { idx: 0, ringMode: "major", tab: "chords" };
     this.capoState = { keyIdx: 0, mode: "major", fret: 0 };
     this.capoReturnView = "tools";
+    this.droneState = { pc: 0, octave: 3, voicing: "fifth", timbre: "strings", volume: 0.65 };
+    this.droneReturnView = "tools";
+    this.transposeState = { instrumentId: "bb-trumpet", concertKeyIdx: 0, mode: "major", selectedNotePc: 0, noteDirection: "concert-to-written" };
+    this.transposeReturnView = "tools";
+    this.pianoGuideState = { tab: "chords", rootPc: 0, qualityId: "maj", inversion: 0, scaleId: "major", showIntervals: false, reverseMidis: [] };
+    this.pianoGuideReturnView = "tools";
     this.nashvilleState = { keyIdx: 0, mode: "major" };
     this.nashvilleReturnView = "tools";
     this.wavePaused = false;
@@ -667,12 +673,59 @@ class AppState {
     } else if (this.currentView === "fretboard") {
       mainTitle.textContent = tr("Griffbrett", "Fretboard");
       el.textContent = tr("Gitarren-Akkorde, Umkehrsuche & Tonleitern", "Guitar chords, reverse finder & scales");
+    } else if (this.currentView === "piano-guide") {
+      mainTitle.textContent = tr("Klaviatur", "Piano Guide", {
+        fr: "Clavier", es: "Teclado", it: "Tastiera", pl: "Klawiatura",
+        tr: "Klavye Rehberi", uk: "Клавіатура", ur: "پیانو کی بورڈ", ar: "مرجع البيانو"
+      });
+      el.textContent = tr("Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche", "Piano chords, inversions, scales & reverse chord finder", {
+        fr: "Accords au piano, renversements, gammes & recherche inverse",
+        es: "Acordes de piano, inversiones, escalas y buscador inverso",
+        it: "Accordi al piano, rivolti, scale e ricerca inversa",
+        pl: "Akordy fortepianowe, przewroty, skale i wyszukiwarka akordów",
+        tr: "Piyano akorları, çevrimler, gamlar ve ters akor arama",
+        uk: "Фортепіанні акорди, обернення, гами й пошук акорду",
+        ur: "پیانو کورڈز، انورژنز، اسکیلز اور الٹا کورڈ تلاش کنندہ",
+        ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي"
+      });
     } else if (this.currentView === "circle") {
       mainTitle.textContent = tr("Quintenzirkel", "Circle of Fifths");
       el.textContent = tr("Interaktives Klangrad, Akkorde, Vorzeichen & Modulation", "Interactive key wheel, chords, key signatures & modulation");
     } else if (this.currentView === "capo") {
       mainTitle.textContent = tr("Kapodaster-Übersetzer", "Capo Translator");
       el.textContent = tr("Klingende Tonart, Kapo-Bund & Greif-Formen direkt umrechnen", "Convert sounding key, capo fret & chord shapes instantly");
+    } else if (this.currentView === "drone") {
+      mainTitle.textContent = tr("Bordun & Stimmton", "Drone & Reference Tone", {
+        fr: "Bourdon & Diapason", es: "Bordón y Tono de referencia", it: "Bordone e Nota di riferimento",
+        pl: "Burdon i Kamerton", tr: "Dem Sesi & Referans Ton", uk: "Бурдон і Камертон",
+        ur: "ڈروون اور حوالہ سُر", ar: "البوردون والنغمة المرجعية"
+      });
+      el.textContent = tr("Dauerhafter Grundton, reine Quinte & Kammerton zum Üben", "Continuous root drone, pure fifth & A4 tuning reference for practice", {
+        fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
+        es: "Tónica continua, quinta justa y afinación La4 para practicar",
+        it: "Fondamentale continua, quinta giusta e diapason La4 per esercitarti",
+        pl: "Ciągły dźwięk podstawowy, czysta kwinta i strój A4 do ćwiczeń",
+        tr: "Çalışma için kesintisiz kök ses, tam beşli ve A4 referans ayarı",
+        uk: "Безперервний основний тон, чиста квінта й камертон A4 для занять",
+        ur: "مشق کے لیے مسلسل بنیادی سُر، خالص ففتھ اور A4 حوالہ پِچ",
+        ar: "نغمة أساسية مستمرة وخامسة نقية وتردد A4 للتدريب والعزف"
+      });
+    } else if (this.currentView === "transpose") {
+      mainTitle.textContent = tr("Transponierende Instrumente", "Transposing Instruments", {
+        fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori",
+        pl: "Instrumenty transponujące", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
+        ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام"
+      });
+      el.textContent = tr("Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente", "Concert & written keys for B♭, E♭, F, A & G instruments", {
+        fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
+        es: "Tonalidad real y escrita para instrumentos en Si♭, Mi♭, Fa, La y Sol",
+        it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol",
+        pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
+        tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",
+        uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",
+        ur: "B♭، E♭، F، A اور G سازوں کے لیے کنسرٹ اور لکھی گئی کی",
+        ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol"
+      });
     } else if (this.currentView === "nashville") {
       mainTitle.textContent = tr("Nashville-Zahlensystem", "Nashville Number System");
       el.textContent = tr("Tonarten-Diagramm & 12-Tonarten-Matrix", "Key diagram & 12-key matrix");
@@ -958,6 +1011,12 @@ function setLanguagePreference(nextLang) {
     renderCircleOfFifthsView();
   } else if (state.currentView === "capo" && typeof renderCapoView === "function") {
     renderCapoView();
+  } else if (state.currentView === "drone" && typeof renderDroneView === "function") {
+    renderDroneView();
+  } else if (state.currentView === "transpose" && typeof renderTransposeView === "function") {
+    renderTransposeView();
+  } else if (state.currentView === "piano-guide" && typeof renderPianoGuideView === "function") {
+    renderPianoGuideView();
   } else if (state.currentView === "nashville" && typeof renderNashvilleView === "function") {
     renderNashvilleView();
   } else if (state.currentView === "knowledge-detail" && state.activeKnowledgeDetail) {

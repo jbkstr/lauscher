@@ -5,7 +5,7 @@
 // - Samples (große *-bundle.js): ein dauerhafter Cache, Einträge pro Datei mit Inhalts-Hash im Schlüssel.
 //   Ein Update lädt nur Sample-Dateien neu, die sich wirklich geändert haben.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.22.0-beta-b22-0cf3c3ed8665";
+const CACHE_NAME = "lauscher-0.22.0-beta-b22-2d46e46e32d6";
 const SAMPLES_CACHE_NAME = "lauscher-samples";
 const PRECACHE_URLS = [
   "./",
@@ -69,6 +69,9 @@ const PRECACHE_URLS = [
   "./js/fretboard.js",
   "./js/nashville.js",
   "./js/capo.js",
+  "./js/drone.js",
+  "./js/transpose.js",
+  "./js/piano-guide.js",
   "./js/onboarding.js",
   "./js/exam.js",
   "./js/homework.js",

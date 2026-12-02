@@ -1970,6 +1970,102 @@ runTest("Soundstage-Feinschliff: Bühne, Tutorial-Gruppe, Auto-Weiter & Kachelbr
   }
 });
 
+runTest("Bordun-Generator: Frequenzen (A4=440/442) & reine Quinte (3:2)", () => {
+  assert.equal(typeof sb.computeDroneFrequencyHz, "function");
+  assert.equal(typeof sb.getDroneVoicingReadout, "function");
+  // A4 = 440 Hz, A4 = 442 Hz
+  assert.ok(Math.abs(sb.computeDroneFrequencyHz(9, 4, 440) - 440) < 0.001);
+  assert.ok(Math.abs(sb.computeDroneFrequencyHz(9, 4, 442) - 442) < 0.001);
+  // C3 @ 440 Hz ≈ 130.8128 Hz
+  const c3 = sb.computeDroneFrequencyHz(0, 3, 440);
+  assert.ok(Math.abs(c3 - 130.8128) < 0.01);
+  // Voicing "full" liefert Grundton, reine Quinte (3:2) & Oktave (2:1)
+  const full = sb.getDroneVoicingReadout(0, 3, "full", 440);
+  assert.equal(full.items.length, 3);
+  assert.ok(Math.abs(full.items[1].hz - c3 * 1.5) < 0.001, "Quinte muss reine 3:2-Quinte sein");
+  assert.ok(Math.abs(full.items[2].hz - c3 * 2.0) < 0.001, "Oktave muss 2:1 sein");
+});
+
+runTest("Transponierende Instrumente: Konzert <-> Notiert für alle 9 Instrumente", () => {
+  const insts = vm.runInContext("TRANSPOSE_INSTRUMENTS", sb);
+  assert.ok(Array.isArray(insts) && insts.length === 9);
+  const byId = id => sb.getTransposeInstrumentById(id);
+
+  // Konzert C (pc 0) -> notiert:
+  assert.equal(sb.concertToWrittenPc(0, byId("bb-trumpet")), 2, "B-Trompete: C klingt -> D notiert");
+  assert.equal(sb.concertToWrittenPc(0, byId("bb-tenor-sax")), 2, "B-Tenorsax: C klingt -> D notiert");
+  assert.equal(sb.concertToWrittenPc(0, byId("eb-alto-sax")), 9, "Es-Altsax: C klingt -> A notiert");
+  assert.equal(sb.concertToWrittenPc(0, byId("f-horn")), 7, "F-Horn: C klingt -> G notiert");
+  assert.equal(sb.concertToWrittenPc(0, byId("a-clarinet")), 3, "A-Klarinette: C klingt -> Eb notiert");
+  assert.equal(sb.concertToWrittenPc(0, byId("g-alto-flute")), 5, "G-Altflöte: C klingt -> F notiert");
+
+  // Umgekehrt: notiertes C (pc 0) klingt wie Stimmung des Instruments
+  assert.equal(sb.writtenToConcertPc(0, byId("bb-trumpet")), 10, "B-Trompete: notiertes C -> klingt Bb");
+  assert.equal(sb.writtenToConcertPc(0, byId("eb-alto-sax")), 3, "Es-Altsax: notiertes C -> klingt Eb");
+  assert.equal(sb.writtenToConcertPc(0, byId("f-horn")), 5, "F-Horn: notiertes C -> klingt F");
+  assert.equal(sb.writtenToConcertPc(0, byId("a-clarinet")), 9, "A-Klarinette: notiertes C -> klingt A");
+  assert.equal(sb.writtenToConcertPc(0, byId("g-alto-flute")), 7, "G-Altflöte: notiertes C -> klingt G");
+
+  // Vollständige Hin-und-Zurück-Inversion über alle 9 Instrumente und alle 12 Tonarten
+  for (const inst of insts) {
+    for (let pc = 0; pc < 12; pc++) {
+      const w = sb.concertToWrittenPc(pc, inst);
+      assert.equal(sb.writtenToConcertPc(w, inst), pc);
+    }
+  }
+  for (let pc = 0; pc < 12; pc++) {
+    const lbl = sb.formatTransposePcLabel(pc);
+    assert.ok(typeof lbl === "string" && lbl.length > 0, `Pitch-Label für pc ${pc} darf nicht leer sein`);
+  }
+});
+
+runTest("Klaviatur-Nachschlagewerk: Akkord-Umkehrungen, 9er-Voicings, Skalen & Rückwärtssuche", () => {
+  assert.equal(typeof sb.computePianoChordVoicing, "function");
+  assert.equal(typeof sb.computePianoScaleNotes, "function");
+  assert.equal(typeof sb.identifyPianoChordsFromMidis, "function");
+
+  // C-Dur Grundstellung, 1. und 2. Umkehrung
+  const c0 = sb.computePianoChordVoicing(0, "maj", 0);
+  assert.deepEqual(Array.from(c0.midis), [48, 52, 55]);
+  assert.equal(c0.slashSymbol, "C");
+
+  const c1 = sb.computePianoChordVoicing(0, "maj", 1);
+  assert.deepEqual(Array.from(c1.midis), [52, 55, 60]);
+  assert.equal(c1.slashSymbol, "C/E");
+
+  const c2 = sb.computePianoChordVoicing(0, "maj", 2);
+  assert.deepEqual(Array.from(c2.midis), [55, 60, 64]);
+  assert.equal(c2.slashSymbol, "C/G");
+
+  // 9er-Akkord (C9) nutzt echte None (+14) statt Sekund-Cluster (+2) und passt in [48..76]
+  const c9 = sb.computePianoChordVoicing(0, "9", 0);
+  assert.deepEqual(Array.from(c9.midis), [48, 52, 55, 58, 62]);
+  // Selbst höchster Grundton (B=11) mit 9er-Akkord in allen Umkehrungen bleibt im Tastaturbereich
+  const qualities = vm.runInContext("FB_CHORD_QUALITIES", sb);
+  for (const q of qualities) {
+    for (let rootPc = 0; rootPc < 12; rootPc++) {
+      for (let inv = 0; inv <= 3; inv++) {
+        const v = sb.computePianoChordVoicing(rootPc, q.id, inv);
+        assert.ok(v.midis[0] >= 48 && v.midis[v.midis.length - 1] <= 76,
+          `Voicing ${q.id} root=${rootPc} inv=${inv} außerhalb [48..76]: ${v.midis}`);
+      }
+    }
+  }
+
+  // Skala D Dorisch: 8 Töne im Run, Charakterton B (pc 11, offset 9) markiert
+  const dDor = sb.computePianoScaleNotes(2, "dorian");
+  assert.equal(dDor.runMidis.length, 8);
+  assert.equal(dDor.pcMap.get(11)?.isChar, true);
+
+  // Rückwärtssuche: E3-G3-C4 -> C/E (1. Umkehrung)
+  const revC1 = sb.identifyPianoChordsFromMidis([52, 55, 60]);
+  assert.ok(revC1.length > 0 && revC1[0].slashSymbol === "C/E" && revC1[0].inversionIdx === 1);
+
+  // Rückwärtssuche: A3-C4-E4-G4 -> Am7 (Grundstellung)
+  const revAm7 = sb.identifyPianoChordsFromMidis([57, 60, 64, 67]);
+  assert.ok(revAm7.length > 0 && revAm7[0].symbol === "Am7" && revAm7[0].isRootInBass);
+});
+
 // Ergebnis-Ausgabe
 const failed = results.filter(r => !r.ok);
 for (const r of results) {

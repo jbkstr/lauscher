@@ -1300,6 +1300,78 @@ registerColocatedStatic({
     tr: "Duyulan ton, kapo perdesi ve akor kalıplarını anında çevir",
     ar: "تحويل فوري للمقام المسموع وموضع الكابو وأشكال التآلفات"
   },
+  "tools.droneTitle": {
+    de: "Bordun & Stimmton",
+    en: "Drone & Reference Tone",
+    fr: "Bourdon & Diapason",
+    es: "Bordón y Tono de referencia",
+    it: "Bordone e Nota di riferimento",
+    pl: "Burdon i Kamerton",
+    uk: "Бурдон і Камертон",
+    ur: "ڈروون اور حوالہ سُر",
+    tr: "Dem Sesi & Referans Ton",
+    ar: "البوردون والنغمة المرجعية"
+  },
+  "tools.droneSub": {
+    de: "Dauerhafter Grundton, reine Quinte & Kammerton zum Üben",
+    en: "Continuous root drone, pure fifth & A4 tuning reference for practice",
+    fr: "Fondamentale continue, quinte juste & diapason A4 pour pratiquer",
+    es: "Tónica continua, quinta justa y afinación La4 para practicar",
+    it: "Fondamentale continua, quinta giusta e diapason La4 per esercitarti",
+    pl: "Ciągły dźwięk podstawowy, czysta kwinta i strój A4 do ćwiczeń",
+    uk: "Безперервний основний тон, чиста квінта й камертон A4 для занять",
+    ur: "مشق کے لیے مسلسل بنیادی سُر، خالص ففتھ اور A4 حوالہ پِچ",
+    tr: "Çalışma için kesintisiz kök ses, tam beşli ve A4 referans ayarı",
+    ar: "نغمة أساسية مستمرة وخامسة نقية وتردد A4 للتدريب والعزف"
+  },
+  "tools.transposeTitle": {
+    de: "Transponierende Instrumente",
+    en: "Transposing Instruments",
+    fr: "Instruments transpositeurs",
+    es: "Instrumentos transpositores",
+    it: "Strumenti traspositori",
+    pl: "Instrumenty transponujące",
+    uk: "Транспонуючі інструменти",
+    ur: "ٹرانسپوزنگ ساز",
+    tr: "Transpoze Enstrümanlar",
+    ar: "الآلات المحوِّلة للمقام"
+  },
+  "tools.transposeSub": {
+    de: "Konzert- & Noten-Tonart für B♭-, E♭-, F-, A- & G-Instrumente",
+    en: "Concert & written keys for B♭, E♭, F, A & G instruments",
+    fr: "Tonalité réelle & écrite pour instruments en Si♭, Mi♭, Fa, La & Sol",
+    es: "Tonalidad real y escrita para instrumentos en Si♭, Mi♭, Fa, La y Sol",
+    it: "Tonalità reale e scritta per strumenti in Si♭, Mi♭, Fa, La e Sol",
+    pl: "Tonacja koncertowa i zapisana dla instrumentów B♭, E♭, F, A i G",
+    uk: "Концертна й нотна тональність для інструментів B♭, E♭, F, A та G",
+    ur: "B♭، E♭، F، A اور G سازوں کے لیے کنسرٹ اور لکھی گئی کی",
+    tr: "Si♭, Mi♭, Fa, La ve Sol enstrümanlar için konser & yazılı ton çevirici",
+    ar: "تحويل المقام الفعلي والمكتوب لآلات Si♭ وMi♭ وFa وLa وSol"
+  },
+  "tools.pianoGuideTitle": {
+    de: "Klaviatur",
+    en: "Piano Guide",
+    fr: "Clavier",
+    es: "Teclado",
+    it: "Tastiera",
+    pl: "Klawiatura",
+    uk: "Клавіатура",
+    ur: "پیانو کی بورڈ",
+    tr: "Klavye Rehberi",
+    ar: "مرجع البيانو"
+  },
+  "tools.pianoGuideSub": {
+    de: "Klavier-Akkorde, Umkehrungen, Tonleitern & Rückwärtssuche",
+    en: "Piano chords, inversions, scales & reverse chord finder",
+    fr: "Accords au piano, renversements, gammes & recherche inverse",
+    es: "Acordes de piano, inversiones, escalas y buscador inverso",
+    it: "Accordi al piano, rivolti, scale e ricerca inversa",
+    pl: "Akordy fortepianowe, przewroty, skale i wyszukiwarka akordów",
+    uk: "Фортепіанні акорди, обернення, гами й пошук акорду",
+    ur: "پیانو کورڈز، انورژنز، اسکیلز اور الٹا کورڈ تلاش کنندہ",
+    tr: "Piyano akorları, çevrimler, gamlar ve ters akor arama",
+    ar: "تآلفات البيانو والانقلابات والسلالم والتعرّف العكسي"
+  },
   "tools.nashvilleTitle": {
     de: "Nashville-Zahlensystem",
     en: "Nashville Number System",

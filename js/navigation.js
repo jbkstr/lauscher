@@ -607,6 +607,7 @@ function closeTransientPopovers() {
   });
   if (typeof closeTunerDropdowns === "function") closeTunerDropdowns();
   if (typeof closeCapoDropdowns === "function") closeCapoDropdowns();
+  if (typeof closeTransposeDropdowns === "function") closeTransposeDropdowns();
   if (_openProfileDropdownKey) {
     const prevKey = _openProfileDropdownKey;
     _openProfileDropdownKey = null;
@@ -640,6 +641,9 @@ function captureHistorySnapshot(modalName = getOpenModalName()) {
     fretboardReturnView: state.fretboardReturnView,
     circleReturnView: state.circleReturnView,
     capoReturnView: state.capoReturnView,
+    droneReturnView: state.droneReturnView,
+    transposeReturnView: state.transposeReturnView,
+    pianoGuideReturnView: state.pianoGuideReturnView,
     nashvilleReturnView: state.nashvilleReturnView,
     modal: modalName
   };
@@ -695,6 +699,15 @@ function applyHistorySnapshot(snapshot) {
     }
     if (snapshot.capoReturnView) {
       state.capoReturnView = snapshot.capoReturnView;
+    }
+    if (snapshot.droneReturnView) {
+      state.droneReturnView = snapshot.droneReturnView;
+    }
+    if (snapshot.transposeReturnView) {
+      state.transposeReturnView = snapshot.transposeReturnView;
+    }
+    if (snapshot.pianoGuideReturnView) {
+      state.pianoGuideReturnView = snapshot.pianoGuideReturnView;
     }
     if (snapshot.nashvilleReturnView) {
       state.nashvilleReturnView = snapshot.nashvilleReturnView;
@@ -796,6 +809,12 @@ function navigateBackFromUI() {
     switchView(state.circleReturnView || "tools", { skipHistoryPush: true });
   } else if (state.currentView === "capo") {
     switchView(state.capoReturnView || "tools", { skipHistoryPush: true });
+  } else if (state.currentView === "drone") {
+    switchView(state.droneReturnView || "tools", { skipHistoryPush: true });
+  } else if (state.currentView === "transpose") {
+    switchView(state.transposeReturnView || "tools", { skipHistoryPush: true });
+  } else if (state.currentView === "piano-guide") {
+    switchView(state.pianoGuideReturnView || "tools", { skipHistoryPush: true });
   } else if (state.currentView === "nashville") {
     switchView(state.nashvilleReturnView || "tools", { skipHistoryPush: true });
   } else if (state.currentView === "exam-result") {
@@ -832,7 +851,7 @@ function hasOpenTransientPopover() {
   ].some(id => {
     const el = document.getElementById(id);
     return Boolean(el && !el.classList.contains("hidden") && !el.classList.contains("is-pinned"));
-  }) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
+  }) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _transposeOpenDropdown !== "undefined" && _transposeOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
 }
 
 function minimizeOrExitNativeApp() {
@@ -957,11 +976,13 @@ function stopAllAudioSessionsForBackground() {
   if (typeof stopMetronome === "function") stopMetronome();
   if (typeof pauseWarmupSession === "function") pauseWarmupSession({ keepPlayback: false });
   if (typeof stopTunerSession === "function") stopTunerSession();
+  if (typeof stopDroneSession === "function") stopDroneSession();
   if (typeof stopSingMatchCapture === "function") stopSingMatchCapture();
   if (typeof cancelMidiPlayTimers === "function") cancelMidiPlayTimers();
   if (typeof onMidiAppBackground === "function") onMidiAppBackground();
   if (typeof stopFreeplaySession === "function") stopFreeplaySession();
   if (typeof stopFretboardSession === "function") stopFretboardSession();
+  if (typeof stopPianoGuideSession === "function") stopPianoGuideSession();
   // Nur-Hören-Modus stellt sonst per Timer weiter Aufgaben, Nashville/Kapodaster und Tutorial-Vorspiel laufen weiter
   if (state.listenOnly?.active && typeof setListenOnlyMode === "function") setListenOnlyMode(false);
   if (typeof stopNashvillePlayback === "function") stopNashvillePlayback();
@@ -985,7 +1006,7 @@ function prefersReducedMotion() {
 
 function getTabForView(view) {
   if (view === "home" || view === "category" || view === "category-help" || view === "exam-setup") return "home";
-  if (view === "tools" || view === "metronome" || view === "tuner" || view === "freeplay" || view === "fretboard" || view === "circle" || view === "capo" || view === "nashville") return "tools";
+  if (view === "tools" || view === "metronome" || view === "tuner" || view === "drone" || view === "freeplay" || view === "fretboard" || view === "piano-guide" || view === "circle" || view === "capo" || view === "transpose" || view === "nashville") return "tools";
   if (view === "exam-result") return state.examResultReturnView === "space" ? "space" : "home";
   if (view === "knowledge" || view === "knowledge-detail") return "knowledge";
   if (view === "space") return "space";
@@ -996,7 +1017,7 @@ function getViewOrderInfo(view) {
   const tab = getTabForView(view) || "home";
   const tabIdx = MAIN_TAB_ORDER.indexOf(tab);
   let depth = 0;
-  if (view === "category" || view === "knowledge-detail" || view === "metronome" || view === "tuner" || view === "freeplay" || view === "fretboard" || view === "circle" || view === "capo" || view === "nashville") depth = 1;
+  if (view === "category" || view === "knowledge-detail" || view === "metronome" || view === "tuner" || view === "drone" || view === "freeplay" || view === "fretboard" || view === "piano-guide" || view === "circle" || view === "capo" || view === "transpose" || view === "nashville") depth = 1;
   else if (view === "category-help" || view === "exam-setup") depth = 2;
   else if (view === "exercise" || view === "warmup") depth = 3;
   else if (view === "exam-result") depth = 4;
@@ -1099,7 +1120,7 @@ function navigateToMainTab(targetTab, swipeDir = null) {
 
   if (
     targetTab === "tools" &&
-    (state.currentView === "metronome" || state.currentView === "tuner" || state.currentView === "freeplay" || state.currentView === "fretboard" || state.currentView === "circle" || state.currentView === "capo" || state.currentView === "nashville") &&
+    (state.currentView === "metronome" || state.currentView === "tuner" || state.currentView === "drone" || state.currentView === "freeplay" || state.currentView === "fretboard" || state.currentView === "piano-guide" || state.currentView === "circle" || state.currentView === "capo" || state.currentView === "transpose" || state.currentView === "nashville") &&
     canHistory &&
     appHistoryState.idx >= 1 &&
     window.history.state?.idx >= 1
@@ -1159,7 +1180,7 @@ function hasHorizontalScrollableAncestor(target) {
 }
 
 function isTabSwipeBlockedView(view) {
-  return view === "exercise" || view === "warmup" || view === "metronome" || view === "tuner" || view === "freeplay" || view === "fretboard" || view === "circle" || view === "capo" || view === "nashville";
+  return view === "exercise" || view === "warmup" || view === "metronome" || view === "tuner" || view === "drone" || view === "freeplay" || view === "fretboard" || view === "piano-guide" || view === "circle" || view === "capo" || view === "transpose" || view === "nashville";
 }
 
 function handleHorizontalTabSwipe({ startX, startY, endX, endY, durationMs, viewportWidth, target }) {
@@ -1335,6 +1356,9 @@ function switchView(targetView, options = {}) {
   if (prevView === "tuner" && targetView !== "tuner" && typeof stopTunerSession === "function") {
     stopTunerSession();
   }
+  if (prevView === "drone" && targetView !== "drone" && typeof stopDroneSession === "function") {
+    stopDroneSession();
+  }
   if (prevView === "exercise" && targetView !== "exercise" && typeof stopSingMatchCapture === "function") {
     stopSingMatchCapture();
   }
@@ -1343,6 +1367,9 @@ function switchView(targetView, options = {}) {
   }
   if (prevView === "fretboard" && targetView !== "fretboard" && typeof stopFretboardSession === "function") {
     stopFretboardSession();
+  }
+  if (prevView === "piano-guide" && targetView !== "piano-guide" && typeof stopPianoGuideSession === "function") {
+    stopPianoGuideSession();
   }
   if (prevView === "space" && targetView !== "space") {
     state.examHistoryClearArmed = false;
@@ -1397,6 +1424,9 @@ function switchView(targetView, options = {}) {
     fretboard: document.getElementById("viewFretboard"),
     circle: document.getElementById("viewCircle"),
     capo: document.getElementById("viewCapo"),
+    drone: document.getElementById("viewDrone"),
+    transpose: document.getElementById("viewTranspose"),
+    "piano-guide": document.getElementById("viewPianoGuide"),
     nashville: document.getElementById("viewNashville")
   };
 
@@ -1485,6 +1515,12 @@ function switchView(targetView, options = {}) {
     renderCircleOfFifthsView();
   } else if (targetView === "capo" && typeof renderCapoView === "function") {
     renderCapoView();
+  } else if (targetView === "drone" && typeof renderDroneView === "function") {
+    renderDroneView();
+  } else if (targetView === "transpose" && typeof renderTransposeView === "function") {
+    renderTransposeView();
+  } else if (targetView === "piano-guide" && typeof renderPianoGuideView === "function") {
+    renderPianoGuideView();
   } else if (targetView === "nashville" && typeof renderNashvilleView === "function") {
     renderNashvilleView();
   }

@@ -15,10 +15,13 @@ const ACHIEVEMENT_DEFAULT_MIX_IDS = new Set(["mix_warmup", "mix_intervals", "mix
 const ACHIEVEMENT_TOOL_VIEWS = new Set([
   "metronome",
   "tuner",
+  "drone",
   "freeplay",
   "fretboard",
+  "piano-guide",
   "circle",
   "capo",
+  "transpose",
   "nashville"
 ]);
 
