@@ -167,9 +167,9 @@ class AppState {
     this.capoReturnView = "tools";
     this.droneState = { pc: 0, octave: 3, voicing: "fifth", timbre: "strings", volume: 0.65 };
     this.droneReturnView = "tools";
-    this.transposeState = { instrumentId: "bb-trumpet", concertKeyIdx: 0, mode: "major", selectedNotePc: 0, noteDirection: "concert-to-written" };
+    this.transposeState = { instrumentId: "bb-trumpet", concertKeyIdx: 0, mode: "major", keyInputSide: "concert", selectedNotePc: 0, noteDirection: "concert-to-written" };
     this.transposeReturnView = "tools";
-    this.pianoGuideState = { tab: "chords", rootPc: 0, qualityId: "maj", inversion: 0, scaleId: "major", showIntervals: false, reverseMidis: [] };
+    this.pianoGuideState = { tab: "chords", rootPc: 0, qualityId: "maj", inversion: 0, scaleId: "major", labelMode: "notes", reverseMidis: [] };
     this.pianoGuideReturnView = "tools";
     this.nashvilleState = { keyIdx: 0, mode: "major" };
     this.nashvilleReturnView = "tools";

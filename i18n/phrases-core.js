@@ -524,15 +524,15 @@ registerColocatedPhrases({
     tr: "Tüm Aralıklar",
     ar: "جميع المسافات"
   },
-  "Alle Signale laufen über einen integrierten -14 dBFS Schutz-Limiter mit Lautheits-Ausgleich (insbesondere bei 2–4 kHz) und weichen Ein- und Ausblenden. Übe dennoch bei moderater Abhörlautstärke.": {
-    fr: "Tous les signaux passent par un limiteur de protection à -14 dBFS avec compensation isosonique (notamment vers 2–4 kHz) et fondus doux. Pratiquez toujours à volume modéré.",
-    es: "Todas las señales pasan por un limitador de protección a -14 dBFS con compensación de sonoridad (sobre todo hacia 2–4 kHz) y fundidos suaves. Practica siempre a volumen moderado.",
-    it: "Tutti i segnali passano attraverso un limiter di protezione integrato a -14 dBFS con compensazione del volume percepito (soprattutto tra 2 e 4 kHz) e dissolvenze morbide. Esercitati comunque a un volume moderato.",
-    pl: "Wszystkie sygnały przechodzą przez wbudowany limiter ochronny -14 dBFS z kompensacją głośności (zwłaszcza 2–4 kHz) oraz łagodnymi przejściami. Mimo to zawsze ćwicz przy umiarkowanym poziomie dźwięku.",
-    uk: "Усі сигнали проходять через вбудований захисний лімітер -14 dBFS із корекцією рівної гучності (особливо на 2–4 кГц) та м’яким фейдом. Проте завжди займайся на помірній гучності.",
-    ur: "تمام آوازیں بلٹ ان -14 dBFS حفاظتی لِمٹر اور مساوی آواز متوازن فلٹر (خاص طور پر 2–4 kHz پر) سے گزرتی ہیں۔ پھر بھی معتدل والیوم پر مشق کریں۔",
-    tr: "Tüm sinyaller, ses yüksekliği dengelemeli (özellikle 2–4 kHz’de) ve yumuşak giriş-çıkışlı yerleşik -14 dBFS koruma sınırlayıcısından geçer. Yine de orta düzey bir dinleme sesinde çalış.",
-    ar: "تمرّ جميع الإشارات عبر محدِّد حماية مدمج عند -14 dBFS مع موازنة الجهورة (خصوصًا بين 2–4 kHz) وتدرّج ناعم في الدخول والخروج. ومع ذلك، تدرّب بمستوى استماع معتدل."
+  "Die App begrenzt die Lautstärke automatisch und blendet Töne sanft ein und aus. Stell dein Gerät trotzdem auf eine angenehme, nicht zu laute Stufe – am besten mit Kopfhörern.": {
+    fr: "L’app limite automatiquement le volume et fait apparaître et disparaître les sons en douceur. Réglez tout de même votre appareil à un niveau agréable, pas trop fort – idéalement avec un casque.",
+    es: "La app limita el volumen automáticamente y hace que los sonidos entren y salgan con suavidad. Aun así, pon tu dispositivo a un nivel cómodo, no demasiado alto; mejor con auriculares.",
+    it: "L’app limita automaticamente il volume e fa entrare e uscire i suoni con dolcezza. Tieni comunque il dispositivo a un livello piacevole, non troppo alto – meglio con le cuffie.",
+    pl: "Aplikacja automatycznie ogranicza głośność i łagodnie wycisza dźwięki na początku i końcu. Mimo to ustaw urządzenie na przyjemny, niezbyt głośny poziom – najlepiej ze słuchawkami.",
+    uk: "Застосунок автоматично обмежує гучність і м’яко вмикає та вимикає звуки. Та все ж ставте на пристрої приємну, не надто гучну гучність – найкраще в навушниках.",
+    ur: "ایپ آواز کو خود بخود محدود رکھتی ہے اور سُروں کو نرمی سے شروع اور ختم کرتی ہے۔ پھر بھی اپنے آلے کی آواز آرام دہ اور زیادہ اونچی نہ رکھیں – بہتر ہے ہیڈفون کے ساتھ۔",
+    tr: "Uygulama ses seviyesini otomatik olarak sınırlar ve sesleri yumuşakça açıp kapatır. Yine de cihazını rahat, çok yüksek olmayan bir seviyede tut – en iyisi kulaklıkla.",
+    ar: "يحدّ التطبيق من مستوى الصوت تلقائيًا ويُدخل الأصوات ويُخرجها بنعومة. ومع ذلك اضبط جهازك على مستوى مريح وغير مرتفع – ويُفضَّل مع سماعات الرأس."
   },
   "Alle leitereigenen Stufen": {
     fr: "Tous les degrés diatoniques",
@@ -1314,15 +1314,15 @@ registerColocatedPhrases({
     tr: "Nefes ipuçları, piyano/koro eşliği, canlı klavye ve yarım ton kontrolüyle rehberli ses ısıtma",
     ar: "إحماء صوتي موجّه بإشارات تنفّس ومرافقة بيانو/كورال ولوحة مفاتيح حية وتحكم بنصف النغمة"
   },
-  "Gehörschutz &amp; Rosa Rauschen:": {
-    fr: "Protection auditive &amp; Bruit rose :",
-    es: "Protección auditiva &amp; ruido rosa:",
-    it: "Protezione dell’udito &amp; Rumore rosa:",
-    pl: "Ochrona słuchu i szum różowy:",
-    uk: "Захист слуху та рожевий шум:",
-    ur: "سماعت کا تحفظ اور پنک نوائز:",
-    tr: "İşitme Koruması &amp; Pembe Gürültü:",
-    ar: "حماية السمع &amp; الضوضاء الوردية:"
+  "Schone deine Ohren:": {
+    fr: "Protégez vos oreilles :",
+    es: "Cuida tus oídos:",
+    it: "Proteggi le tue orecchie:",
+    pl: "Chroń swój słuch:",
+    uk: "Бережіть слух:",
+    ur: "اپنے کانوں کا خیال رکھیں:",
+    tr: "Kulaklarını koru:",
+    ar: "احمِ أذنيك:"
   },
   "Gehörtraining": {
     fr: "Formation de l’oreille",

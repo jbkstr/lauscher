@@ -1552,7 +1552,7 @@ function openCategoryPage(categoryKey, options = {}) {
   } else if (categoryKey === "production") {
     const safetyBannerHtml = `
       <div class="prod-safety-banner">
-        <strong>${tr("Gehörschutz &amp; Rosa Rauschen:", "Hearing Protection &amp; Pink Noise:")}</strong> ${tr("Alle Signale laufen über einen integrierten -14 dBFS Schutz-Limiter mit Lautheits-Ausgleich (insbesondere bei 2–4 kHz) und weichen Ein- und Ausblenden. Übe dennoch bei moderater Abhörlautstärke.", "All signals pass through a built-in -14 dBFS safety limiter with equal-loudness compensation (especially around 2–4 kHz) and smooth fades. Always practice at a comfortable listening level.")}
+        <strong>${tr("Schone deine Ohren:", "Protect your ears:")}</strong> ${tr("Die App begrenzt die Lautstärke automatisch und blendet Töne sanft ein und aus. Stell dein Gerät trotzdem auf eine angenehme, nicht zu laute Stufe – am besten mit Kopfhörern.", "The app limits the volume automatically and fades sounds in and out gently. Still, keep your device at a comfortable, not-too-loud level – ideally with headphones.")}
       </div>
     `;
     const PROD_SECTIONS = [

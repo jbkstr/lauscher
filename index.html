@@ -656,6 +656,10 @@
          ===================================================== -->
     <main id="viewTools" class="view-container hidden">
       <div class="category-nav-list tools-card-list">
+        <div class="section-heading-row tools-group-heading">
+          <h2 class="section-heading" data-i18n="tools.groupPractice">Üben &amp; Stimmen</h2>
+        </div>
+
         <button id="openMetronomeBtn" class="category-nav-card card-accent-sage category-card-wide" type="button" data-open-tool="metronome">
           <div class="cat-icon-box badge-sage">
             <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -672,8 +676,118 @@
           <span class="cat-chevron">›</span>
         </button>
 
-        <button id="openCircleBtn" class="category-nav-card card-accent-lilac category-card-wide" type="button" data-open-tool="circle" data-explorer-hide="1">
+        <button id="openTunerBtn" class="category-nav-card card-accent-lilac category-card-wide" type="button" data-open-tool="tuner">
           <div class="cat-icon-box badge-lilac">
+            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M9.5 4.5V12C9.5 14.4853 11.5147 16.5 14 16.5C16.4853 16.5 18.5 14.4853 18.5 12V4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+              <line x1="14" y1="16.5" x2="14" y2="23.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+              <circle cx="14" cy="23.5" r="1.6" fill="currentColor"/>
+              <path d="M5.8 6.8C4.6 8.3 4.6 10.7 5.8 12.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+              <path d="M22.2 6.8C23.4 8.3 23.4 10.7 22.2 12.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
+            </svg>
+          </div>
+          <div class="cat-text-box">
+            <div class="tool-card-title-row">
+              <h3 data-i18n="tools.tunerTitle">Tuner</h3>
+            </div>
+            <p data-i18n="tools.tunerSub">Stimmgerät &amp; präzise Tonhöhen-Anzeige per Mikrofon</p>
+          </div>
+          <span class="cat-chevron">›</span>
+        </button>
+
+        <button id="openDroneBtn" class="category-nav-card card-accent-peach category-card-wide" type="button" data-open-tool="drone">
+          <div class="cat-icon-box badge-peach">
+            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="14" cy="14" r="3.2" fill="currentColor"/>
+              <circle cx="14" cy="14" r="7.2" stroke="currentColor" stroke-width="1.8" opacity="0.78"/>
+              <circle cx="14" cy="14" r="10.8" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3.2 2.6" opacity="0.52"/>
+            </svg>
+          </div>
+          <div class="cat-text-box">
+            <div class="tool-card-title-row">
+              <h3 data-i18n="tools.droneTitle">Bordun &amp; Stimmton</h3>
+            </div>
+            <p data-i18n="tools.droneSub">Dauerhafter Grundton, reine Quinte &amp; Kammerton zum Üben</p>
+          </div>
+          <span class="cat-chevron">›</span>
+        </button>
+
+        <div class="section-heading-row tools-group-heading">
+          <h2 class="section-heading" data-i18n="tools.groupInstruments">Instrumente</h2>
+        </div>
+
+        <button id="openFreeplayBtn" class="category-nav-card card-accent-sage category-card-wide" type="button" data-open-tool="freeplay">
+          <div class="cat-icon-box badge-sage">
+            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="4" y="6" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2"/>
+              <line x1="10.67" y1="6" x2="10.67" y2="22" stroke="currentColor" stroke-width="1.6"/>
+              <line x1="17.33" y1="6" x2="17.33" y2="22" stroke="currentColor" stroke-width="1.6"/>
+              <rect x="8.7" y="6" width="3.9" height="9.5" rx="1" fill="currentColor"/>
+              <rect x="15.4" y="6" width="3.9" height="9.5" rx="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="cat-text-box">
+            <div class="tool-card-title-row">
+              <h3 data-i18n="tools.freeplayTitle">Freies Spiel</h3>
+            </div>
+            <p data-i18n="tools.freeplaySub">Freie Klaviatur &amp; Akkord-Flächen mit allen Mixer-Klängen</p>
+          </div>
+          <span class="cat-chevron">›</span>
+        </button>
+
+        <button id="openPianoGuideBtn" class="category-nav-card card-accent-lilac category-card-wide" type="button" data-open-tool="piano-guide">
+          <div class="cat-icon-box badge-lilac">
+            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3.5" y="6" width="21" height="16" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+              <line x1="8.75" y1="6" x2="8.75" y2="22" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+              <line x1="14" y1="6" x2="14" y2="22" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+              <line x1="19.25" y1="6" x2="19.25" y2="22" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
+              <rect x="7.2" y="6" width="3.1" height="9.2" rx="0.9" fill="currentColor"/>
+              <rect x="12.45" y="6" width="3.1" height="9.2" rx="0.9" fill="currentColor"/>
+              <circle cx="6.1" cy="18.6" r="1.5" fill="currentColor"/>
+              <circle cx="16.6" cy="18.6" r="1.5" fill="currentColor"/>
+              <circle cx="21.9" cy="18.6" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="cat-text-box">
+            <div class="tool-card-title-row">
+              <h3 data-i18n="tools.pianoGuideTitle">Klaviatur</h3>
+            </div>
+            <p data-i18n="tools.pianoGuideSub">Klavier-Akkorde, Umkehrungen, Tonleitern &amp; Rückwärtssuche</p>
+          </div>
+          <span class="cat-chevron">›</span>
+        </button>
+
+        <button id="openFretboardBtn" class="category-nav-card card-accent-peach category-card-wide" type="button" data-open-tool="fretboard">
+          <div class="cat-icon-box badge-peach">
+            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect x="3.5" y="5.5" width="21" height="17" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+              <line x1="9.5" y1="5.5" x2="9.5" y2="22.5" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+              <line x1="15.5" y1="5.5" x2="15.5" y2="22.5" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+              <line x1="21" y1="5.5" x2="21" y2="22.5" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
+              <line x1="3.5" y1="9.8" x2="24.5" y2="9.8" stroke="currentColor" stroke-width="1.35" opacity="0.75"/>
+              <line x1="3.5" y1="14" x2="24.5" y2="14" stroke="currentColor" stroke-width="1.55" opacity="0.8"/>
+              <line x1="3.5" y1="18.2" x2="24.5" y2="18.2" stroke="currentColor" stroke-width="1.8" opacity="0.85"/>
+              <circle cx="6.5" cy="9.8" r="2.0" fill="currentColor"/>
+              <circle cx="12.5" cy="14" r="2.0" fill="currentColor"/>
+              <circle cx="18.25" cy="18.2" r="2.0" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="cat-text-box">
+            <div class="tool-card-title-row">
+              <h3 data-i18n="tools.fretboardTitle">Griffbrett</h3>
+            </div>
+            <p data-i18n="tools.fretboardSub">Gitarren-Akkorde, Lagen, Rückwärtssuche &amp; Tonleitern</p>
+          </div>
+          <span class="cat-chevron">›</span>
+        </button>
+
+        <div class="section-heading-row tools-group-heading" data-explorer-hide="1">
+          <h2 class="section-heading" data-i18n="tools.groupTheory">Theorie &amp; Umrechnen</h2>
+        </div>
+
+        <button id="openCircleBtn" class="category-nav-card card-accent-sage category-card-wide" type="button" data-open-tool="circle" data-explorer-hide="1">
+          <div class="cat-icon-box badge-sage">
             <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M 5.49 5.49 A 9.2 9.2 0 0 1 9.62 3.11 L 10.73 7.27 A 4.9 4.9 0 0 0 8.54 8.54 Z" fill="currentColor" fill-opacity="0.14" stroke="none"/>
               <path d="M 14.38 3.11 A 9.2 9.2 0 0 1 18.51 5.49 L 15.46 8.54 A 4.9 4.9 0 0 0 13.27 7.27 Z" fill="currentColor" fill-opacity="0.14" stroke="none"/>
@@ -707,110 +821,8 @@
           <span class="cat-chevron">›</span>
         </button>
 
-        <button id="openFreeplayBtn" class="category-nav-card card-accent-peach category-card-wide" type="button" data-open-tool="freeplay">
-          <div class="cat-icon-box badge-peach">
-            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="4" y="6" width="20" height="16" rx="2.5" stroke="currentColor" stroke-width="2"/>
-              <line x1="10.67" y1="6" x2="10.67" y2="22" stroke="currentColor" stroke-width="1.6"/>
-              <line x1="17.33" y1="6" x2="17.33" y2="22" stroke="currentColor" stroke-width="1.6"/>
-              <rect x="8.7" y="6" width="3.9" height="9.5" rx="1" fill="currentColor"/>
-              <rect x="15.4" y="6" width="3.9" height="9.5" rx="1" fill="currentColor"/>
-            </svg>
-          </div>
-          <div class="cat-text-box">
-            <div class="tool-card-title-row">
-              <h3 data-i18n="tools.freeplayTitle">Freies Spiel</h3>
-            </div>
-            <p data-i18n="tools.freeplaySub">Freie Klaviatur &amp; Akkord-Flächen mit allen Mixer-Klängen</p>
-          </div>
-          <span class="cat-chevron">›</span>
-        </button>
-
-        <button id="openTunerBtn" class="category-nav-card card-accent-lilac category-card-wide" type="button" data-open-tool="tuner">
+        <button id="openCapoBtn" class="category-nav-card card-accent-lilac category-card-wide" type="button" data-open-tool="capo" data-explorer-hide="1">
           <div class="cat-icon-box badge-lilac">
-            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path d="M9.5 4.5V12C9.5 14.4853 11.5147 16.5 14 16.5C16.4853 16.5 18.5 14.4853 18.5 12V4.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-              <line x1="14" y1="16.5" x2="14" y2="23.5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-              <circle cx="14" cy="23.5" r="1.6" fill="currentColor"/>
-              <path d="M5.8 6.8C4.6 8.3 4.6 10.7 5.8 12.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
-              <path d="M22.2 6.8C23.4 8.3 23.4 10.7 22.2 12.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.72"/>
-            </svg>
-          </div>
-          <div class="cat-text-box">
-            <div class="tool-card-title-row">
-              <h3 data-i18n="tools.tunerTitle">Tuner</h3>
-            </div>
-            <p data-i18n="tools.tunerSub">Stimmgerät &amp; präzise Tonhöhen-Anzeige per Mikrofon</p>
-          </div>
-          <span class="cat-chevron">›</span>
-        </button>
-
-        <button id="openDroneBtn" class="category-nav-card card-accent-sage category-card-wide" type="button" data-open-tool="drone">
-          <div class="cat-icon-box badge-sage">
-            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <circle cx="14" cy="14" r="3.2" fill="currentColor"/>
-              <circle cx="14" cy="14" r="7.2" stroke="currentColor" stroke-width="1.8" opacity="0.78"/>
-              <circle cx="14" cy="14" r="10.8" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3.2 2.6" opacity="0.52"/>
-            </svg>
-          </div>
-          <div class="cat-text-box">
-            <div class="tool-card-title-row">
-              <h3 data-i18n="tools.droneTitle">Bordun &amp; Stimmton</h3>
-            </div>
-            <p data-i18n="tools.droneSub">Dauerhafter Grundton, reine Quinte &amp; Kammerton zum Üben</p>
-          </div>
-          <span class="cat-chevron">›</span>
-        </button>
-
-        <button id="openFretboardBtn" class="category-nav-card card-accent-peach category-card-wide" type="button" data-open-tool="fretboard">
-          <div class="cat-icon-box badge-peach">
-            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="3.5" y="5.5" width="21" height="17" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
-              <line x1="9.5" y1="5.5" x2="9.5" y2="22.5" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
-              <line x1="15.5" y1="5.5" x2="15.5" y2="22.5" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
-              <line x1="21" y1="5.5" x2="21" y2="22.5" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
-              <line x1="3.5" y1="9.8" x2="24.5" y2="9.8" stroke="currentColor" stroke-width="1.35" opacity="0.75"/>
-              <line x1="3.5" y1="14" x2="24.5" y2="14" stroke="currentColor" stroke-width="1.55" opacity="0.8"/>
-              <line x1="3.5" y1="18.2" x2="24.5" y2="18.2" stroke="currentColor" stroke-width="1.8" opacity="0.85"/>
-              <circle cx="6.5" cy="9.8" r="2.0" fill="currentColor"/>
-              <circle cx="12.5" cy="14" r="2.0" fill="currentColor"/>
-              <circle cx="18.25" cy="18.2" r="2.0" fill="currentColor"/>
-            </svg>
-          </div>
-          <div class="cat-text-box">
-            <div class="tool-card-title-row">
-              <h3 data-i18n="tools.fretboardTitle">Griffbrett</h3>
-            </div>
-            <p data-i18n="tools.fretboardSub">Gitarren-Akkorde, Lagen, Rückwärtssuche &amp; Tonleitern</p>
-          </div>
-          <span class="cat-chevron">›</span>
-        </button>
-
-        <button id="openPianoGuideBtn" class="category-nav-card card-accent-lilac category-card-wide" type="button" data-open-tool="piano-guide">
-          <div class="cat-icon-box badge-lilac">
-            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <rect x="3.5" y="6" width="21" height="16" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
-              <line x1="8.75" y1="6" x2="8.75" y2="22" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
-              <line x1="14" y1="6" x2="14" y2="22" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
-              <line x1="19.25" y1="6" x2="19.25" y2="22" stroke="currentColor" stroke-width="1.4" opacity="0.75"/>
-              <rect x="7.2" y="6" width="3.1" height="9.2" rx="0.9" fill="currentColor"/>
-              <rect x="12.45" y="6" width="3.1" height="9.2" rx="0.9" fill="currentColor"/>
-              <circle cx="6.1" cy="18.6" r="1.5" fill="currentColor"/>
-              <circle cx="16.6" cy="18.6" r="1.5" fill="currentColor"/>
-              <circle cx="21.9" cy="18.6" r="1.5" fill="currentColor"/>
-            </svg>
-          </div>
-          <div class="cat-text-box">
-            <div class="tool-card-title-row">
-              <h3 data-i18n="tools.pianoGuideTitle">Klaviatur</h3>
-            </div>
-            <p data-i18n="tools.pianoGuideSub">Klavier-Akkorde, Umkehrungen, Tonleitern &amp; Rückwärtssuche</p>
-          </div>
-          <span class="cat-chevron">›</span>
-        </button>
-
-        <button id="openCapoBtn" class="category-nav-card card-accent-sage category-card-wide" type="button" data-open-tool="capo" data-explorer-hide="1">
-          <div class="cat-icon-box badge-sage">
             <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="4" y="6.5" width="20" height="15" rx="2.4" stroke="currentColor" stroke-width="1.8" opacity="0.65"/>
               <line x1="4" y1="10.8" x2="24" y2="10.8" stroke="currentColor" stroke-width="1.25" opacity="0.6"/>
@@ -830,8 +842,8 @@
           <span class="cat-chevron">›</span>
         </button>
 
-        <button id="openTransposeBtn" class="category-nav-card card-accent-sage category-card-wide" type="button" data-open-tool="transpose" data-explorer-hide="1">
-          <div class="cat-icon-box badge-sage">
+        <button id="openTransposeBtn" class="category-nav-card card-accent-peach category-card-wide" type="button" data-open-tool="transpose" data-explorer-hide="1">
+          <div class="cat-icon-box badge-peach">
             <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path d="M6 10.5h15.5m0 0-3.8-3.8m3.8 3.8-3.8 3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               <path d="M22 17.5H6.5m0 0 3.8-3.8m-3.8 3.8 3.8 3.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
@@ -846,8 +858,8 @@
           <span class="cat-chevron">›</span>
         </button>
 
-        <button id="openNashvilleBtn" class="category-nav-card card-accent-peach category-card-wide" type="button" data-open-tool="nashville" data-explorer-hide="1">
-          <div class="cat-icon-box badge-peach">
+        <button id="openNashvilleBtn" class="category-nav-card card-accent-sage category-card-wide" type="button" data-open-tool="nashville" data-explorer-hide="1">
+          <div class="cat-icon-box badge-sage">
             <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <rect x="4" y="4.5" width="20" height="19" rx="3" stroke="currentColor" stroke-width="1.9"/>
               <line x1="4" y1="14" x2="24" y2="14" stroke="currentColor" stroke-width="1.35" opacity="0.5"/>
@@ -2506,21 +2518,201 @@
          ANSICHT 13: BORDUN- & STIMMTON-GENERATOR (#viewDrone)
          ===================================================== -->
     <main id="viewDrone" class="view-container drone-view hidden">
-      <div id="droneToolContent" class="knowledge-list"></div>
+
+      <!-- 1. Bühne: klingender Ton, Frequenzen & Start/Stopp -->
+      <section id="droneHeroCard" class="module-card drone-hero-card">
+        <div class="drone-hero-top">
+          <div class="drone-hero-copy">
+            <span id="droneStatusBadge" class="k-card-tag tag-sage">Bereit</span>
+            <h2 id="droneNoteTitle" class="drone-note-title" dir="ltr">C3</h2>
+            <p id="droneNoteSub" class="drone-note-sub">Grundton + Quinte · Streicher</p>
+          </div>
+          <div id="droneRings" class="drone-rings" aria-hidden="true">
+            <span class="drone-ring drone-ring-1"></span>
+            <span class="drone-ring drone-ring-2"></span>
+            <span class="drone-ring drone-ring-3"></span>
+            <span class="drone-ring-core"></span>
+          </div>
+        </div>
+
+        <div id="droneFreqRow" class="freeplay-notes-row drone-freq-row" dir="ltr"></div>
+
+        <button id="droneToggleBtn" class="dock-action-btn metro-play-btn" type="button" aria-pressed="false">▶ Bordun starten</button>
+      </section>
+
+      <!-- 2. Grundton, Oktave, Schichtung & Klangfarbe -->
+      <section class="module-card fb-params-card drone-params-card">
+        <div class="fb-param-block">
+          <div class="fb-param-head">
+            <span class="fb-param-label" data-i18n="fb.rootLabel">Grundton</span>
+            <div class="drone-oct-controls">
+              <button id="droneOctDownBtn" type="button" class="metro-mini-btn" aria-label="Oktave tiefer" data-i18n-aria="freeplay.octDownAria">−</button>
+              <span id="droneOctLabel" class="drone-oct-label" dir="ltr">C3</span>
+              <button id="droneOctUpBtn" type="button" class="metro-mini-btn" aria-label="Oktave höher" data-i18n-aria="freeplay.octUpAria">+</button>
+            </div>
+          </div>
+          <div id="droneRootGrid" class="fb-root-grid" role="radiogroup" aria-label="Grundton" data-i18n-aria="fb.rootLabel"></div>
+        </div>
+
+        <div class="fb-param-block">
+          <span class="fb-param-label" data-i18n="drone.voicingLabel">Schichtung</span>
+          <div id="droneVoicingGrid" class="drone-option-grid" role="radiogroup" aria-label="Schichtung" data-i18n-aria="drone.voicingLabel"></div>
+        </div>
+
+        <div class="fb-param-block">
+          <span class="fb-param-label" data-i18n="drone.timbreLabel">Klangfarbe</span>
+          <div id="droneTimbreGrid" class="drone-option-grid" role="radiogroup" aria-label="Klangfarbe" data-i18n-aria="drone.timbreLabel"></div>
+        </div>
+      </section>
+
+      <!-- 3. Zieltöne über dem Bordun (Intonation) -->
+      <section class="module-card drone-targets-card">
+        <div class="freeplay-section-head">
+          <div>
+            <h3 class="freeplay-section-title" data-i18n="drone.targetsTitle">Zieltöne darüber</h3>
+            <p class="freeplay-section-sub" data-i18n="drone.targetsSub">Tippe ein Intervall an, hör es über dem Bordun und sing oder spiel es nach.</p>
+          </div>
+        </div>
+        <div id="droneTargetGrid" class="drone-target-grid" dir="ltr"></div>
+      </section>
+
+      <!-- 4. Lautstärke & Kammerton -->
+      <section class="module-card drone-level-card">
+        <div class="metro-mix-list">
+          <label class="metro-mix-row" for="droneVolumeSlider">
+            <span class="metro-mix-name" data-i18n="drone.volumeLabel">Lautstärke</span>
+            <input id="droneVolumeSlider" class="metro-mix-slider metro-mix-slider--normal" type="range" min="10" max="100" step="1" value="65" aria-label="Lautstärke" data-i18n-aria="drone.volumeLabel" />
+            <span id="droneVolumeVal" class="metro-mix-val" dir="ltr">65%</span>
+          </label>
+          <div class="metro-mix-row drone-a4-row">
+            <span class="metro-mix-name" data-i18n="drone.a4Label">Kammerton</span>
+            <div class="tuner-a4-stepper">
+              <button id="droneA4DownBtn" type="button" class="metro-mini-btn" aria-label="Kammerton −1 Hz" data-i18n-aria="drone.a4DownAria">−</button>
+              <span id="droneA4Val" class="tuner-a4-value" dir="ltr">A = 440 Hz</span>
+              <button id="droneA4UpBtn" type="button" class="metro-mini-btn" aria-label="Kammerton +1 Hz" data-i18n-aria="drone.a4UpAria">+</button>
+            </div>
+          </div>
+        </div>
+        <p class="drone-level-hint" data-i18n="drone.a4Hint">Der Kammerton gilt auch für den Tuner.</p>
+      </section>
     </main>
 
     <!-- =====================================================
          ANSICHT 14: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
          ===================================================== -->
     <main id="viewTranspose" class="view-container transpose-view hidden">
-      <div id="transposeToolContent" class="knowledge-list"></div>
+      <div id="transposeToolContent" class="transpose-content"></div>
     </main>
 
     <!-- =====================================================
          ANSICHT 15: KLAVIATUR-NACHSCHLAGEWERK (#viewPianoGuide)
          ===================================================== -->
     <main id="viewPianoGuide" class="view-container piano-guide-view hidden">
-      <div id="pianoGuideToolContent" class="knowledge-list"></div>
+
+      <!-- 3-Wege Modus-Umschalter wie im Griffbrett: Akkorde | Akkord finden | Tonleitern -->
+      <div class="knowledge-tabs fb-mode-tabs" role="tablist" aria-label="Klaviatur-Bereiche" data-i18n-aria="pg.tabsAria">
+        <button type="button" class="knowledge-tab-btn active" role="tab" aria-selected="true" data-pg-tab="chords" data-i18n="fb.tabChords">Akkorde</button>
+        <button type="button" class="knowledge-tab-btn" role="tab" aria-selected="false" data-pg-tab="reverse" data-i18n="fb.tabReverse">Akkord finden</button>
+        <button type="button" class="knowledge-tab-btn" role="tab" aria-selected="false" data-pg-tab="scales" data-i18n="fb.tabScales">Tonleitern</button>
+      </div>
+
+      <!-- 1. Ergebnis- & Aktions-Bühne -->
+      <section class="module-card fb-stage-card pg-stage-card">
+        <div class="fb-stage-top">
+          <div class="fb-stage-copy">
+            <div class="fb-badge-row">
+              <span id="pgTypeBadge" class="k-card-tag tag-peach">Akkord</span>
+            </div>
+            <h2 id="pgMainTitle" class="fb-main-title">C</h2>
+            <p id="pgSubInfo" class="fb-sub-info">Dur-Dreiklang (1–3–5) • Grundstellung</p>
+          </div>
+          <div id="pgStaffBox" class="freeplay-staff-box fb-staff-box" aria-hidden="true"></div>
+        </div>
+
+        <div id="pgNotesRow" class="freeplay-notes-row fb-notes-row"></div>
+        <div id="pgAltRow" class="fb-alt-row hidden"></div>
+
+        <div class="fb-stage-actions">
+          <button id="pgPrimaryBtn" type="button" class="btn-tool fb-play-primary">
+            <span id="pgPrimaryLabel">▶ Akkord</span>
+          </button>
+          <button id="pgSecondaryBtn" type="button" class="btn-tool fb-play-secondary">
+            <span id="pgSecondaryLabel">↗ Arpeggio</span>
+          </button>
+          <button id="pgClearBtn" type="button" class="btn-tool fb-play-secondary hidden">
+            <span data-i18n="freeplay.clear">✕ Leeren</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Interaktive Klaviatur C3–E5 -->
+      <section class="module-card fb-neck-card pg-kb-card">
+        <div class="fb-neck-toolbar">
+          <span id="pgRangeLabel" class="fb-pos-counter pg-range-label" dir="ltr">C3–E5</span>
+          <div class="fb-label-mode-group" role="group" aria-label="Beschriftung" data-i18n-aria="fb.labelModeAria">
+            <button type="button" class="k-filter-pill active" data-pg-label-mode="notes" data-i18n="fb.lblNotes">Noten</button>
+            <button type="button" class="k-filter-pill" data-pg-label-mode="intervals" data-i18n="fb.lblIntervals">Stufen</button>
+            <button type="button" class="k-filter-pill" data-pg-label-mode="fingers" id="pgFingerModeBtn" data-i18n="fb.lblFingers">Finger</button>
+          </div>
+        </div>
+
+        <div id="pgKeyboardScroll" class="pg-kb-scroll" data-no-swipe="true">
+          <div id="pgKeyboardHost" class="pg-kb-host"></div>
+        </div>
+
+        <div class="fb-neck-footer">
+          <span id="pgKbHint" class="fb-neck-hint">Tippe Tasten zum Anhören.</span>
+          <span id="pgFingerReadout" class="fb-fret-readout hidden"></span>
+        </div>
+
+        <!-- Umkehrungen (Akkord-Modus) -->
+        <div id="pgInversionPills" class="fb-voicing-pills" role="radiogroup"></div>
+      </section>
+
+      <!-- 3a. Parameter: Akkorde -->
+      <section id="pgChordParamsCard" class="module-card fb-params-card">
+        <div class="fb-param-block">
+          <span class="fb-param-label" data-i18n="fb.rootLabel">Grundton</span>
+          <div id="pgChordRootGrid" class="fb-root-grid" role="radiogroup" aria-label="Grundton" data-i18n-aria="fb.rootLabel"></div>
+        </div>
+        <div class="fb-param-block">
+          <span class="fb-param-label" data-i18n="fb.qualityLabel">Akkordtyp / Qualität</span>
+          <div id="pgQualityGrid" class="fb-quality-grid" role="radiogroup" aria-label="Akkordtyp / Qualität" data-i18n-aria="fb.qualityLabel"></div>
+        </div>
+        <div class="fb-legend-row">
+          <span class="fb-legend-item"><span class="pg-legend-dot is-root"></span><span data-i18n="fb.legendRoot">Grundton (1)</span></span>
+          <span class="fb-legend-item"><span class="pg-legend-dot is-tone"></span><span data-i18n="fb.legendTone">Akkordton</span></span>
+        </div>
+      </section>
+
+      <!-- 3b. Parameter: Akkord finden -->
+      <section id="pgReverseParamsCard" class="module-card fb-params-card hidden">
+        <div>
+          <h3 class="freeplay-section-title" data-i18n="pg.reverseCardTitle">Eigene Akkorde entschlüsseln</h3>
+          <p class="freeplay-section-sub" data-i18n="pg.reverseCardSub">Greife bis zu 7 Töne auf der Klaviatur – Akkord, Umkehrung und Basston erscheinen oben live. Nochmal tippen nimmt einen Ton weg.</p>
+        </div>
+        <div class="fb-legend-row">
+          <span class="fb-legend-item"><span class="pg-legend-dot is-root"></span><span data-i18n="fb.legendRoot">Grundton (1)</span></span>
+          <span class="fb-legend-item"><span class="pg-legend-dot is-tone"></span><span data-i18n="fb.legendTone">Akkordton</span></span>
+        </div>
+      </section>
+
+      <!-- 3c. Parameter: Tonleitern & Modi -->
+      <section id="pgScaleParamsCard" class="module-card fb-params-card hidden">
+        <div class="fb-param-block">
+          <span class="fb-param-label" data-i18n="fb.scaleRootLabel">Grundton der Tonleiter</span>
+          <div id="pgScaleRootGrid" class="fb-root-grid" role="radiogroup" aria-label="Grundton der Tonleiter" data-i18n-aria="fb.scaleRootLabel"></div>
+        </div>
+        <div class="fb-param-block">
+          <span class="fb-param-label" data-i18n="fb.scaleTypeLabel">Tonleiter / Modus</span>
+          <div id="pgScaleTypeGrid" class="fb-scale-type-grid" role="radiogroup" aria-label="Tonleiter / Modus" data-i18n-aria="fb.scaleTypeLabel"></div>
+        </div>
+        <div class="fb-legend-row">
+          <span class="fb-legend-item"><span class="pg-legend-dot is-root"></span><span data-i18n="fb.legendRoot">Grundton (1)</span></span>
+          <span class="fb-legend-item"><span class="pg-legend-dot is-char"></span><span data-i18n="fb.legendChar">Charakterton / Blue Note</span></span>
+          <span class="fb-legend-item"><span class="pg-legend-dot is-tone"></span><span data-i18n="fb.legendScaleTone">Leiterton</span></span>
+        </div>
+      </section>
     </main>
 
     </div><!-- /.views-stage -->

@@ -229,6 +229,45 @@ PYEOF
     echo "  → android:allowBackup=\"false\" im AndroidManifest gesetzt"
   fi
 
+  # allowBackup="false" sperrt ab Android 12 nur die Cloud-Sicherung. Geräte-Übertragung (D2D) und
+  # Hersteller-Wiederherstellungen spielten alte Daten sonst nach einer Neuinstallation zurück
+  # (Onboarding wurde übersprungen). Deshalb alle Bereiche ausdrücklich ausschließen.
+  RULES_DIR="$TARGET_DIR/android/app/src/main/res/xml"
+  mkdir -p "$RULES_DIR"
+  cat > "$RULES_DIR/lauscher_data_extraction_rules.xml" <<'XMLEOF'
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Von scripts/sync-android.sh erzeugt: Lauscher-Daten bleiben auf dem Gerät -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>
+XMLEOF
+  python3 - "$MANIFEST" <<'PYEOF'
+import sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+s_new = s
+if 'android:dataExtractionRules=' not in s_new:
+    s_new = s_new.replace('android:allowBackup="false"', 'android:allowBackup="false"\n        android:dataExtractionRules="@xml/lauscher_data_extraction_rules"', 1)
+if 'android:fullBackupContent=' not in s_new:
+    s_new = s_new.replace('android:allowBackup="false"', 'android:allowBackup="false"\n        android:fullBackupContent="false"', 1)
+if s_new != s:
+    open(path, "w", encoding="utf-8").write(s_new)
+    print("  → Geräte-Übertragung & Hersteller-Sicherung im AndroidManifest ausgeschlossen")
+PYEOF
+
   # Hoch- und Querformat (Klavierpult / Tablet / Smartphone) erlauben
   python3 - "$MANIFEST" <<'PYEOF'
 import re, sys

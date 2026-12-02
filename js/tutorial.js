@@ -16,7 +16,8 @@ const _exTutorial = {
   demoEx: null
 };
 
-const TUTORIAL_AUTO_START_DELAY_MS = 950;
+// Nutzer-Feedback: längere Pausen wirkten, als hinge die App
+const TUTORIAL_AUTO_START_DELAY_MS = 600;
 
 function isExerciseTutorialsEnabled() {
   return state?.profile?.exerciseTutorials !== false;
@@ -418,37 +419,37 @@ function scheduleTutorialTimer(fn, delayMs, token = _exTutorial.token) {
 function getTutorialTimingProfile(groupId, ex) {
   switch (groupId) {
     case "cadence":
-      return { readLeadMs: 2400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
+      return { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
     case "interval":
-      return { readLeadMs: 2300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
+      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
     case "chord":
-      return { readLeadMs: 2300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
+      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
     case "modes":
-      return { readLeadMs: 2400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
+      return { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
     case "solfege":
-      return { readLeadMs: 2500, postAudioPauseMs: 1300, answerLeadMs: 1100, stepMs: 0 };
+      return { readLeadMs: 1500, postAudioPauseMs: 1300, answerLeadMs: 1100, stepMs: 0 };
     case "melody":
-      return { readLeadMs: 2300, postAudioPauseMs: 1300, answerLeadMs: 2000, stepMs: 1050 };
+      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 2000, stepMs: 1050 };
     case "melody-dictation":
-      return { readLeadMs: 2600, postAudioPauseMs: 1300, answerLeadMs: 2300, stepMs: 1450 };
+      return { readLeadMs: 1600, postAudioPauseMs: 1300, answerLeadMs: 2300, stepMs: 1450 };
     case "rhythm-dictation":
-      return { readLeadMs: 2500, postAudioPauseMs: 1300, answerLeadMs: 2100, stepMs: 1100 };
+      return { readLeadMs: 1500, postAudioPauseMs: 1300, answerLeadMs: 2100, stepMs: 1100 };
     case "rhythm-tap":
-      return { readLeadMs: 2600, postAudioPauseMs: 1100, answerLeadMs: 2200, stepMs: 0 };
+      return { readLeadMs: 1600, postAudioPauseMs: 1100, answerLeadMs: 2200, stepMs: 0 };
     case "rhythm-choice":
-      return { readLeadMs: 2300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
+      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
     case "notation-keys":
-      return { readLeadMs: 2300, postAudioPauseMs: 2000, answerLeadMs: 900, stepMs: 0 };
+      return { readLeadMs: 1300, postAudioPauseMs: 2000, answerLeadMs: 900, stepMs: 0 };
     case "notation-chords":
-      return { readLeadMs: 2500, postAudioPauseMs: 2300, answerLeadMs: 900, stepMs: 0 };
+      return { readLeadMs: 1500, postAudioPauseMs: 2300, answerLeadMs: 900, stepMs: 0 };
     case "soundstage":
-      return { readLeadMs: 2400, postAudioPauseMs: 900, answerLeadMs: 850, stepMs: 1100 };
+      return { readLeadMs: 1400, postAudioPauseMs: 900, answerLeadMs: 850, stepMs: 1100 };
     case "production":
       return ex?.type === "prod-eq-noise"
-        ? { readLeadMs: 2600, postAudioPauseMs: 1100, answerLeadMs: 900, stepMs: 0 }
-        : { readLeadMs: 2400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
+        ? { readLeadMs: 1600, postAudioPauseMs: 1100, answerLeadMs: 900, stepMs: 0 }
+        : { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
     default:
-      return { readLeadMs: 2300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
+      return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
   }
 }
 
@@ -1272,13 +1273,11 @@ function runExerciseTutorialAnswerPhase(ex, groupId, meta, token) {
       || document.querySelector(`#solfegeKeyboardWrap [data-syllable="${target?.syllable}"]`);
     if (keyBtn) markTutorialTargetEl(keyBtn, ["key-correct"]);
     if (target && Array.isArray(target.audioResolveMidis) && target.audioResolveMidis.length) {
-      const steps = buildSolfegeResolutionSchedule(target.audioResolveMidis.length, state.activeBpm || 120);
       scheduleTutorialTimer(() => {
-        target.audioResolveMidis.forEach((midi, idx) => {
-          const st = steps[idx] || { delayMs: idx * 320, durationSec: 0.5 };
-          scheduleTutorialTimer(() => {
-            audioEngine.playStep([midiToNote(midi)], st.durationSec, null, "interval");
-          }, st.delayMs, token);
+        scheduleSolfegeResolution(target.audioResolveMidis, {
+          bpm: state.activeBpm,
+          tonality: ex.tonality,
+          registerTimer: (fn, ms) => scheduleTutorialTimer(fn, ms, token)
         });
       }, timing.answerLeadMs, token);
     }

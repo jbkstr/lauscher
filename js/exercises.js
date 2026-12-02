@@ -2324,6 +2324,8 @@ const SOLFEGE_RESOLUTION_BEATS = {
  * - 3 Töne (z. B. Mi/La → Do): Punktierte Viertel, Achtel, Halbe [1.5, 0.5, 2.0]
  * - 2 Töne (z. B. Re/Ti → Do): Viertel, Punktierte Halbe [1.0, 3.0]
  * - 1 Ton  (Do):               Halbe [2.0]
+ * Die Töne sind gebunden (volle Notenlänge statt abgesetzt), vor dem Ziel-Do steht ein
+ * kleines Ritardando, damit die Auflösung wie gespielt und nicht wie getaktet klingt.
  */
 function buildSolfegeResolutionSchedule(noteCount, bpm) {
   const beatValues = SOLFEGE_RESOLUTION_BEATS[noteCount]
@@ -2331,20 +2333,77 @@ function buildSolfegeResolutionSchedule(noteCount, bpm) {
   const clampedBpm = Math.max(55, Math.min(125, Number(bpm) || 90));
   const beatSec = 60 / clampedBpm;
   const startDelayMs = 240;
+  const ritardBeats = beatValues.length > 1 ? 0.14 : 0;
 
   let elapsedBeats = 0;
   const steps = beatValues.map((beats, idx) => {
-    const delayMs = Math.round(startDelayMs + elapsedBeats * beatSec * 1000);
     const isLast = idx === beatValues.length - 1;
+    if (isLast) elapsedBeats += ritardBeats;
+    const delayMs = Math.round(startDelayMs + elapsedBeats * beatSec * 1000);
     const durationSec = isLast
-      ? Math.max(1.05, Number((beats * beatSec * 0.95).toFixed(2)))
-      : Math.max(0.11, Number((beats * beatSec * 0.90).toFixed(2)));
+      ? Math.max(1.3, Number((beats * beatSec * 1.05).toFixed(2)))
+      : Math.max(0.16, Number(((beats + (idx === beatValues.length - 2 ? ritardBeats : 0)) * beatSec).toFixed(2)));
     elapsedBeats += beats;
     return { beats, delayMs, durationSec, isLast };
   });
 
   const totalEndMs = Math.round(startDelayMs + elapsedBeats * beatSec * 1000);
   return { steps, totalEndMs };
+}
+
+// Audio wird so viele ms vor dem Ton auf der Audio-Uhr eingeplant (sample-genau statt Timer-Jitter)
+const SOLFEGE_RESOLUTION_PRESCHEDULE_MS = 120;
+
+/** Weicher Tonika-Akkord unter dem Schluss-Do: gibt der Auflösung harmonischen Halt. */
+function playSolfegeTonicPad(finalMidi, tonality, durationSec, atTime) {
+  const third = tonality === "minor" ? 3 : 4;
+  // Akkord eine Oktave unter dem Ziel-Do; in tiefer Lage nicht weiter nach unten (sonst matschig)
+  const root = finalMidi - 12 >= 45 ? finalMidi - 12 : finalMidi;
+  const notes = [root, root + third, root + 7].map(m => midiToNote(m));
+  const bass = root - 12 >= 36 ? midiToNote(root - 12) : null;
+  audioEngine.playStep(notes, durationSec + 0.25, bass, "cadence", {
+    atTime: atTime + 0.012,
+    velocity: 0.5,
+    legato: false,
+    guitarVoicing: false
+  });
+}
+
+/**
+ * Spielt die Auflösung zur Tonika natürlich phrasiert: gebunden, mit leichtem Bogen in der
+ * Dynamik (Start etwas betonter, Durchgangstöne leiser) und weichem Tonika-Akkord unter dem Ziel.
+ * registerTimer(fn, ms) muss abbrechbare Timer liefern (Übung: audioEngine, Tutorial: eigener Token).
+ * onStep(idx) läuft genau beim Erklingen eines Tons (z. B. für die grüne Taste).
+ */
+function scheduleSolfegeResolution(audioMidis, options = {}) {
+  const midis = Array.isArray(audioMidis) ? audioMidis : [];
+  const schedule = buildSolfegeResolutionSchedule(midis.length, options.bpm);
+  const registerTimer = typeof options.registerTimer === "function"
+    ? options.registerTimer
+    : (fn, ms) => audioEngine.registerTimer(fn, ms);
+  const ctx = typeof audioEngine.getRawAudioContext === "function" ? audioEngine.getRawAudioContext() : null;
+  const lead = typeof audioEngine.getScheduleLookaheadSec === "function" ? audioEngine.getScheduleLookaheadSec() : 0.04;
+  const baseTime = (ctx?.currentTime || 0) + lead;
+  const isPhrase = midis.length > 1;
+
+  schedule.steps.forEach((st, idx) => {
+    const midi = midis[idx];
+    if (!Number.isFinite(midi)) return;
+    const atTime = baseTime + st.delayMs / 1000;
+    const velocity = !isPhrase ? 0.76 : (idx === 0 ? 0.82 : (st.isLast ? 0.74 : 0.66));
+    registerTimer(() => {
+      audioEngine.playStep([midiToNote(midi)], st.durationSec, null, "interval", {
+        atTime,
+        velocity,
+        legato: isPhrase ? "melody" : false
+      });
+      if (st.isLast) playSolfegeTonicPad(midi, options.tonality, st.durationSec, atTime);
+    }, Math.max(0, st.delayMs - SOLFEGE_RESOLUTION_PRESCHEDULE_MS));
+    if (typeof options.onStep === "function") {
+      registerTimer(() => options.onStep(idx), st.delayMs);
+    }
+  });
+  return schedule;
 }
 
 /**

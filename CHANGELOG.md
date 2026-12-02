@@ -7,10 +7,20 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - **New Drone & Reference Tone tool** (`Tools → Drone & Reference Tone`) in all 10 languages:
   - Continuous offline practice drone with 12 chromatic root notes, octaves 2–5, four voicings (`Root`, `Root + pure 3:2 Fifth`, `Root + Octave`, `Full 1 + 5 + 8`), four timbres (`Strings`, `Tanpura`, `Organ`, `Pure Sine`), synced A4 concert-pitch stepper (`415–466 Hz`) with live Hz readout, and smooth volume control.
+  - Breathing hero card with live status, note & Hz readout, octave stepper, and a **target-note pad**: tap any interval from `1` to `8` above the drone to hear it on the piano, then sing or play it against the drone. The A4 setting is shared with the Tuner.
 - **New Transposing Instruments tool** (`Tools → Transposing Instruments`) in all 10 languages:
-  - Two-way concert-key ↔ written-key converter for 9 wind & orchestra instruments (`B♭ Trumpet`, `B♭ Clarinet`, `B♭ Tenor Sax`, `E♭ Alto Sax`, `E♭ Baritone Sax`, `French Horn in F`, `English Horn in F`, `A Clarinet`, `Alto Flute in G`) in major and minor, with playable diatonic chords, a 12-note single-pitch converter with audio reference, and a quick key-signature cheat sheet.
+  - Two-way concert-key ↔ written-key converter for 9 wind & orchestra instruments (`B♭ Trumpet`, `B♭ Clarinet`, `B♭ Tenor Sax`, `E♭ Alto Sax`, `E♭ Baritone Sax`, `French Horn in F`, `English Horn in F`, `A Clarinet`, `Alto Flute in G`) in major and minor, with instrument and key pickers as tiles (pick the key as concert or written), playable diatonic chords, a 12-note single-pitch converter with audio reference, and a quick key-signature cheat sheet.
 - **New Piano Guide tool** (`Tools → Piano Guide`) in all 10 languages — the keyboard counterpart to the Guitar Fretboard:
-  - Interactive 29-key piano (`C3`–`E5`) with **Chords & Inversions** (all 24 chord types, root position through 3rd inversion, slash-chord notation, right-hand fingering, block-chord & arpeggio playback, and Note/Interval key-label toggle), **Scales & Modes** (14 scales & modes with characteristic-note highlights, step formula, ascending/descending & backing-chord playback), and a live **Reverse Chord Finder** that detects chords and inversions as you tap keys.
+  - Interactive 29-key piano (`C3`–`E5`) with **Chords & Inversions** (all 24 chord types, root position through 3rd inversion, slash-chord notation, right-hand fingering, block-chord & arpeggio playback, and Notes / Degrees / Fingers key labels), **Scales & Modes** (14 scales & modes with characteristic-note highlights, step formula, ascending/descending & backing-chord playback), and a live **Reverse Chord Finder** that detects chords and inversions as you tap keys, shows a mini staff, and opens any match in the Chords tab with one tap. Same tab → stage → instrument → parameters layout as the Guitar Fretboard.
+- **Tools tab grouped** into `Practice & Tuning` (Metronome, Tuner, Drone), `Instruments` (Free Play, Piano Guide, Guitar Fretboard) and `Theory & Converters` (Circle of Fifths, Capo, Transposing, Nashville).
+
+**Improved**
+- **Solfège resolutions sound more natural**: the run back to the tonic is now played legato with gentle phrasing (slightly accented start, softer passing notes, a small ritardando before the final Do) and a soft tonic chord underneath the final note. Notes are scheduled on the audio clock instead of timers, so the rhythm no longer wobbles. The walkthrough demo now uses the same resolution (it previously ignored the rhythm and played evenly spaced notes).
+- **Faster exercise walkthrough demos**: the first sound now starts about one second sooner after tapping "Show me once", and "Try it myself" starts the exercise sooner, so the app no longer feels stuck.
+- **Simpler hearing-protection note** at the top of the Production category, without technical jargon.
+
+**Fixed**
+- **Android: onboarding skipped after reinstalling**: besides cloud backup, device-to-device transfer and manufacturer restore are now excluded as well, so old settings can no longer come back after an app reset and reinstall.
 
 ## 0.22.0-beta (Build 22) – 2026-12-02
 

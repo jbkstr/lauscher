@@ -1157,21 +1157,20 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
 
   updatePlayButtonUI(false);
 
-  // Auflösung zur Tonika abspielen (takt-technisch gestaffelt & gekoppelt an state.activeBpm)
-  const resolutionSchedule = buildSolfegeResolutionSchedule(keyboardResolveSeq.length, state.activeBpm);
-
-  keyboardResolveSeq.forEach((kbMidi, idx) => {
-    const soundMidi = audioResolveSeq[idx] !== undefined ? audioResolveSeq[idx] : kbMidi;
-    const step = resolutionSchedule.steps[idx];
-    audioEngine.registerTimer(() => {
+  // Auflösung zur Tonika abspielen (takttreu, gebunden & phrasiert, gekoppelt an state.activeBpm)
+  const resolutionSchedule = scheduleSolfegeResolution(audioResolveSeq, {
+    bpm: state.activeBpm,
+    tonality: ex.tonality,
+    registerTimer: (fn, ms) => audioEngine.registerTimer(() => {
       if (audioEngine.playbackId !== currentId) return;
-
+      fn();
+    }, ms),
+    onStep: (idx) => {
+      const kbMidi = keyboardResolveSeq[idx];
       document.querySelectorAll("#solfegeKeyboardWrap .piano-white-key, #solfegeKeyboardWrap .piano-black-key").forEach(el => {
         el.classList.toggle("key-correct", parseInt(el.dataset.midi, 10) === kbMidi);
       });
-
-      audioEngine.playStep([midiToNote(soundMidi)], step.durationSec, null, "interval");
-    }, step.delayMs);
+    }
   });
 
   // Falls Auto-Weiter oder der Nur-Hören-Modus aktiv ist:

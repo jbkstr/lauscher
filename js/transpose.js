@@ -163,8 +163,7 @@ const TRANSPOSE_INSTRUMENTS = [
   }
 ];
 
-let _transposeOpenDropdown = null; // "concert" | "instrument" | "written" | null
-let _transposeOutsideClickBound = false;
+let _transposeBound = false;
 
 function getTransposeInstrumentById(id) {
   return TRANSPOSE_INSTRUMENTS.find(item => item.id === id) || TRANSPOSE_INSTRUMENTS[0];
@@ -190,22 +189,18 @@ function getTransposeState() {
   if (!state.transposeState) {
     state.transposeState = {
       instrumentId: "bb-trumpet",
-      concertKeyIdx: 0, // C
+      concertKeyIdx: 0, // Index in NNS_KEYS (C)
       mode: "major",
+      keyInputSide: "concert", // Tonart-Raster wählt "concert" (klingend) oder "written" (notiert)
       selectedNotePc: 0,
       noteDirection: "concert-to-written" // "concert-to-written" | "written-to-concert"
     };
   }
   const ts = state.transposeState;
-  if (!TRANSPOSE_INSTRUMENTS.some(i => i.id === ts.instrumentId)) {
-    ts.instrumentId = "bb-trumpet";
-  }
-  if (typeof ts.concertKeyIdx !== "number" || Number.isNaN(ts.concertKeyIdx)) {
-    ts.concertKeyIdx = 0;
-  }
-  if (ts.mode !== "major" && ts.mode !== "minor") {
-    ts.mode = "major";
-  }
+  if (!TRANSPOSE_INSTRUMENTS.some(i => i.id === ts.instrumentId)) ts.instrumentId = "bb-trumpet";
+  if (typeof ts.concertKeyIdx !== "number" || Number.isNaN(ts.concertKeyIdx)) ts.concertKeyIdx = 0;
+  if (ts.mode !== "major" && ts.mode !== "minor") ts.mode = "major";
+  if (ts.keyInputSide !== "concert" && ts.keyInputSide !== "written") ts.keyInputSide = "concert";
   ts.selectedNotePc = ((parseInt(ts.selectedNotePc, 10) || 0) % 12 + 12) % 12;
   if (ts.noteDirection !== "concert-to-written" && ts.noteDirection !== "written-to-concert") {
     ts.noteDirection = "concert-to-written";
@@ -213,45 +208,72 @@ function getTransposeState() {
   return ts;
 }
 
-function bindTransposeOutsideClickCloser() {
-  if (_transposeOutsideClickBound || typeof document === "undefined") return;
-  _transposeOutsideClickBound = true;
-  document.addEventListener("click", (ev) => {
-    if (!_transposeOpenDropdown) return;
-    if (ev.target?.closest?.(".nns-capo-dropdown-anchor")) return;
-    closeTransposeDropdowns();
-  });
-}
-
-function closeTransposeDropdowns() {
-  if (!_transposeOpenDropdown) return false;
-  _transposeOpenDropdown = null;
-  const root = document.getElementById("transposeToolContent");
-  if (root) {
-    root.querySelectorAll("[data-nns-dropdown-menu]").forEach(m => m.classList.add("hidden"));
-    root.querySelectorAll("[data-nns-dropdown-trigger]").forEach(btn => {
-      btn.classList.remove("is-open");
-      btn.setAttribute("aria-expanded", "false");
-    });
-  }
-  return true;
-}
-
 function formatTransposeBadgePitch(badge) {
   if (typeof formatNnsPitch === "function") return formatNnsPitch(badge);
   return badge;
 }
 
+// Einzeltöne wie im Bordun: Es/As/B mit ♭, sonst ♯ (Notations-Einstellung über js/freeplay.js)
 function formatTransposePcLabel(pc) {
-  const keyObj = typeof getNnsKeyByPc === "function" ? getNnsKeyByPc(pc) : null;
-  const raw = keyObj?.majorScale?.[0] || ["C", "D♭", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"][((pc % 12) + 12) % 12];
-  return typeof formatNnsPitch === "function" ? formatNnsPitch(raw) : raw;
+  const norm = ((pc % 12) + 12) % 12;
+  const preferFlat = [3, 8, 10].includes(norm);
+  if (typeof formatFreeplayPitchClass === "function") return formatFreeplayPitchClass(norm, preferFlat);
+  return ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"][norm];
+}
+
+// Tonartname nach Tonart-Vorzeichen (Des-Dur, Fis-Dur …) statt NNS-Rohnamen
+function getTransposeKeyRootLabel(keyEntry, mode) {
+  const raw = mode === "minor" ? keyEntry.minorScale[0] : keyEntry.majorScale[0];
+  if (typeof formatFreeplayPitchClass === "function") {
+    return formatFreeplayPitchClass(keyEntry.pc, raw.includes("♭"));
+  }
+  return formatTransposeBadgePitch(raw);
+}
+
+function formatTransposeKeyTitle(keyEntry, mode) {
+  const root = getTransposeKeyRootLabel(keyEntry, mode);
+  return mode === "minor"
+    ? tf("{root}-Moll", "{root} Minor", { root })
+    : tf("{root}-Dur", "{root} Major", { root });
+}
+
+function formatTransposeSig(sig) {
+  if (sig === "0") {
+    return tr("ohne Vorzeichen", "no sharps or flats", {
+      fr: "sans altération", es: "sin alteraciones", it: "senza alterazioni", pl: "bez znaków",
+      tr: "donanımsız", uk: "без знаків", ur: "بغیر علامات", ar: "بلا علامات تحويل"
+    });
+  }
+  return sig;
+}
+
+function getTransposeOctaveHint(inst) {
+  if (inst.soundingSemitonesFromWritten === -14) {
+    return tr("klingt 1 Oktave + gr. Sekunde tiefer", "sounds 1 octave + M2 lower", {
+      fr: "sonne 1 octave + 2de maj. plus bas", es: "suena 1 octava + 2.ª M más grave",
+      it: "suona 1 ottava + 2ª magg. sotto", pl: "brzmi o oktawę + sekundę wielką niżej",
+      tr: "1 oktav + büyük ikili pes tınlar", uk: "звучить на октаву + велику секунду нижче",
+      ur: "1 آکٹیو + میجر سیکنڈ نیچے بجتا ہے", ar: "يصدر أخفض بأوكتاف وثانية كبرى"
+    });
+  }
+  if (inst.soundingSemitonesFromWritten === -21) {
+    return tr("klingt 1 Oktave + gr. Sexte tiefer", "sounds 1 octave + M6 lower", {
+      fr: "sonne 1 octave + 6te maj. plus bas", es: "suena 1 octava + 6.ª M más grave",
+      it: "suona 1 ottava + 6ª magg. sotto", pl: "brzmi o oktawę + sekstę wielką niżej",
+      tr: "1 oktav + büyük altılı pes tınlar", uk: "звучить на октаву + велику сексту нижче",
+      ur: "1 آکٹیو + میجر سکستھ نیچے بجتا ہے", ar: "يصدر أخفض بأوكتاف وسادسة كبرى"
+    });
+  }
+  return tf("notiertes C klingt wie {pitch}", "written C sounds as {pitch}", { pitch: formatTransposePcLabel(writtenToConcertPc(0, inst)) }, {
+    fr: "un Do écrit sonne {pitch}", es: "un Do escrito suena como {pitch}",
+    it: "un Do scritto suona {pitch}", pl: "zapisane C brzmi jak {pitch}",
+    tr: "yazılan Do, {pitch} olarak tınlar", uk: "написане C звучить як {pitch}",
+    ur: "لکھا ہوا C سنائی دیتا ہے {pitch}", ar: "النغمة المكتوبة C تصدر كـ {pitch}"
+  });
 }
 
 function playTransposeReferencePitch(concertPc, inst) {
-  if (typeof prepareAudioNonBlocking === "function") {
-    prepareAudioNonBlocking();
-  }
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
   const chromaticAscii = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
   const noteBase = chromaticAscii[((concertPc % 12) + 12) % 12];
   const oct = inst && inst.soundingSemitonesFromWritten <= -14 ? 3 : 4;
@@ -263,279 +285,208 @@ function playTransposeReferencePitch(concertPc, inst) {
       audioEngine.playStep([noteName], 1.0, null, "melody");
     }
   }
+  if (typeof markSessionActivity === "function") markSessionActivity();
+}
+
+function renderTransposeModePills(mode) {
+  const items = [
+    ["major", tr("Dur", "Major", { fr: "Majeur", es: "Mayor", it: "Maggiore", pl: "Dur", tr: "Majör", uk: "Мажор", ur: "میجر", ar: "كبير" })],
+    ["minor", tr("Moll", "Minor", { fr: "Mineur", es: "Menor", it: "Minore", pl: "Moll", tr: "Minör", uk: "Мінор", ur: "مائنر", ar: "صغير" })]
+  ];
+  return items.map(([id, label]) => `
+    <button type="button" class="k-filter-pill${mode === id ? " active" : ""}" data-tr-mode="${id}" aria-pressed="${mode === id}">${escapeHtml(label)}</button>`).join("");
 }
 
 function renderTransposeView() {
   const container = document.getElementById("transposeToolContent");
   if (!container || typeof NNS_KEYS === "undefined") return;
-  bindTransposeOutsideClickCloser();
+  initTransposeEventListeners(container);
 
   const ts = getTransposeState();
   const safeConcertIdx = ((ts.concertKeyIdx % NNS_KEYS.length) + NNS_KEYS.length) % NNS_KEYS.length;
   ts.concertKeyIdx = safeConcertIdx;
   const inst = getTransposeInstrumentById(ts.instrumentId);
+  const instName = getTransposeInstrumentName(inst);
   const mode = ts.mode === "minor" ? "minor" : "major";
 
   const concertKey = NNS_KEYS[safeConcertIdx];
-  const writtenPc = concertToWrittenPc(concertKey.pc, inst);
-  const writtenKey = getNnsKeyByPc(writtenPc);
-
-  const concertTitle = formatNnsKeyTitle(concertKey, mode);
+  const writtenKey = getNnsKeyByPc(concertToWrittenPc(concertKey.pc, inst));
   const concertSig = mode === "minor" ? concertKey.minorSig : concertKey.sig;
-  const writtenTitle = formatNnsKeyTitle(writtenKey, mode);
   const writtenSig = mode === "minor" ? writtenKey.minorSig : writtenKey.sig;
 
   const degrees = mode === "minor" ? NNS_MINOR_DEGREES : NNS_MAJOR_DEGREES;
   const concertResolved = degrees.map(d => resolveNnsToken(d.token, concertKey, mode));
   const writtenResolved = degrees.map(d => resolveNnsToken(d.token, writtenKey, mode));
 
-  const isConcertOpen = _transposeOpenDropdown === "concert";
-  const isInstOpen = _transposeOpenDropdown === "instrument";
-  const isWrittenOpen = _transposeOpenDropdown === "written";
+  const lblConcert = tr("Klingend", "Concert", {
+    fr: "Son réel", es: "Real", it: "Reale", pl: "Brzmi", tr: "Gerçek", uk: "Звучить", ur: "اصل آواز", ar: "فعلي"
+  });
+  const lblWritten = tr("Notiert", "Written", {
+    fr: "Écrit", es: "Escrito", it: "Scritto", pl: "Zapis", tr: "Yazılı", uk: "В нотах", ur: "لکھا ہوا", ar: "مكتوب"
+  });
+
+  // Tonart-Raster: chromatisch sortiert, wählt je nach Umschalter klingende oder notierte Tonart
+  const keySide = ts.keyInputSide;
+  const activeKeyPc = keySide === "written" ? writtenKey.pc : concertKey.pc;
+  const keysByPc = Array.from({ length: 12 }, (_, pc) => getNnsKeyByPc(pc));
 
   // Einzelton-Übersetzer
   const selPc = ts.selectedNotePc;
-  const noteConcertPc = ts.noteDirection === "concert-to-written" ? selPc : writtenToConcertPc(selPc, inst);
-  const noteWrittenPc = ts.noteDirection === "concert-to-written" ? concertToWrittenPc(selPc, inst) : selPc;
-  const noteConcertLabel = formatTransposePcLabel(noteConcertPc);
-  const noteWrittenLabel = formatTransposePcLabel(noteWrittenPc);
-  const octaveHint = inst.soundingSemitonesFromWritten === -14
-    ? tr("klingt 1 Oktave + gr. Sekunde tiefer", "sounds 1 octave + M2 lower", {
-      fr: "sonne 1 octave + 2de maj. plus bas", es: "suena 1 octava + 2.ª M más grave",
-      it: "suona 1 ottava + 2ª magg. sotto", pl: "brzmi o oktawę + sekundę wielką niżej",
-      tr: "1 oktav + büyük ikili pes tınlar", uk: "звучить на октаву + велику секунду нижче",
-      ur: "1 آکٹیو + میجر سیکنڈ نیچے بجتا ہے", ar: "يصدر أخفض بأوكتاف وثانية كبرى"
-    })
-    : inst.soundingSemitonesFromWritten === -21
-      ? tr("klingt 1 Oktave + gr. Sexte tiefer", "sounds 1 octave + M6 lower", {
-        fr: "sonne 1 octave + 6te maj. plus bas", es: "suena 1 octava + 6.ª M más grave",
-        it: "suona 1 ottava + 6ª magg. sotto", pl: "brzmi o oktawę + sekstę wielką niżej",
-        tr: "1 oktav + büyük altılı pes tınlar", uk: "звучить на октаву + велику сексту нижче",
-        ur: "1 آکٹیو + میجر سکستھ نیچے بجتا ہے", ar: "يصدر أخفض بأوكتاف وسادسة كبرى"
-      })
-      : tf("notiertes C klingt wie {pitch}", "written C sounds as {pitch}", { pitch: formatTransposeBadgePitch(inst.pitchBadge) }, {
-        fr: "un Do écrit sonne {pitch}", es: "un Do escrito suena como {pitch}",
-        it: "un Do scritto suona {pitch}", pl: "zapisane C brzmi jak {pitch}",
-        tr: "yazılan Do, {pitch} olarak tınlar", uk: "написане C звучить як {pitch}",
-        ur: "لکھا ہوا C سنائی دیتا ہے {pitch}", ar: "النغمة المكتوبة C تصدر كـ {pitch}"
-      });
+  const isC2W = ts.noteDirection === "concert-to-written";
+  const noteConcertPc = isC2W ? selPc : writtenToConcertPc(selPc, inst);
+  const noteWrittenPc = isC2W ? concertToWrittenPc(selPc, inst) : selPc;
+  const dirArrow = document.documentElement.getAttribute("dir") === "rtl" ? "←" : "→";
+  const hearLabel = tr("Klingend hören", "Hear concert pitch", {
+    fr: "Écouter le son réel", es: "Oír el sonido real", it: "Ascolta il suono reale", pl: "Posłuchaj brzmienia",
+    tr: "Gerçek sesi dinle", uk: "Послухати звучання", ur: "اصل سُر سنیں", ar: "استمع للنغمة الفعلية"
+  });
+
+  const concertBox = `
+    <div class="transpose-key-box">
+      <span class="transpose-key-lbl">${escapeHtml(lblConcert)}</span>
+      <strong class="transpose-key-val">${escapeHtml(formatTransposeKeyTitle(concertKey, mode))}</strong>
+      <span class="transpose-key-sig" dir="ltr">${escapeHtml(formatTransposeSig(concertSig))}</span>
+    </div>`;
+  const writtenBox = `
+    <div class="transpose-key-box is-written">
+      <span class="transpose-key-lbl">${escapeHtml(lblWritten)}</span>
+      <strong class="transpose-key-val">${escapeHtml(formatTransposeKeyTitle(writtenKey, mode))}</strong>
+      <span class="transpose-key-sig" dir="ltr">${escapeHtml(formatTransposeSig(writtenSig))}</span>
+    </div>`;
 
   container.innerHTML = `
-    <section class="k-card nns-card nns-capo-card">
-      <div class="nns-card-head">
-        <div>
-          <span class="k-card-tag tag-lilac">${tr("Bläser & Ensemble", "Winds & Ensemble", {
-            fr: "Vents & Ensemble", es: "Vientos y Ensamble", it: "Fiati ed Ensemble",
-            pl: "Dęte i Zespół", tr: "Üflemeliler & Topluluk", uk: "Духові й Ансамбль",
-            ur: "ہوا کے ساز اور بینڈ", ar: "آلات النفخ والفرقة"
-          })}</span>
-          <h3 class="nns-section-title">${tr("Transponierende Instrumente", "Transposing Instruments", {
-            fr: "Instruments transpositeurs", es: "Instrumentos transpositores", it: "Strumenti traspositori",
-            pl: "Instrumenty transponujące", tr: "Transpoze Enstrümanlar", uk: "Транспонуючі інструменти",
-            ur: "ٹرانسپوزنگ ساز", ar: "الآلات المحوِّلة للمقام"
-          })}</h3>
-        </div>
-        <div class="nns-mode-toggle" role="tablist" aria-label="${escapeHtml(tr("Tongeschlecht", "Key Mode"))}">
-          <button type="button" class="nns-mode-btn${mode === "major" ? " active" : ""}" data-tr-mode="major" role="tab" aria-selected="${mode === "major"}">${tr("Dur (Standard)", "Major (Standard)")}</button>
-          <button type="button" class="nns-mode-btn${mode === "minor" ? " active" : ""}" data-tr-mode="minor" role="tab" aria-selected="${mode === "minor"}">${tr("Moll (1-)", "Minor (1-)")}</button>
-        </div>
+    <!-- 1. Bühne: klingende ↔ notierte Tonart & Stufenakkorde -->
+    <section class="module-card transpose-hero-card">
+      <div class="transpose-hero-head">
+        <span class="k-card-tag tag-lilac">${escapeHtml(instName)}</span>
+        <div class="fb-label-mode-group" role="group">${renderTransposeModePills(mode)}</div>
       </div>
 
-      <div class="nns-capo-summary">
-        <!-- 1. Klingende Tonart (Konzerttonart) -->
-        <div class="nns-capo-dropdown-anchor">
-          <button type="button"
-                  class="nns-capo-stat is-interactive${isConcertOpen ? " is-open" : ""}"
-                  data-nns-dropdown-trigger="concert"
-                  aria-haspopup="listbox"
-                  aria-expanded="${isConcertOpen}">
-            <span class="nns-capo-stat-lbl">${tr("Klingend (Konzert)", "Concert Pitch", {
-              fr: "Son réel (Ut)", es: "Tono real (Concierto)", it: "Suono reale (Concerto)",
-              pl: "Brzmienie (Koncert)", tr: "Konser Tonu (Gerçek)", uk: "Звучить (Концерт)",
-              ur: "اصل آواز (کنسرٹ)", ar: "المقام الفعلي (كونسرت)"
-            })} ${buildNnsChevronSvg()}</span>
-            <strong class="nns-capo-stat-val">${escapeHtml(concertTitle)}</strong>
-            <small class="transpose-sig-sub">${escapeHtml(concertSig)}</small>
-          </button>
-          <div class="nns-capo-dropdown-menu${isConcertOpen ? "" : " hidden"}" data-nns-dropdown-menu="concert" role="listbox">
-            ${NNS_KEYS.map((k, idx) => {
-              const title = formatNnsKeyTitle(k, mode);
-              const sig = mode === "minor" ? k.minorSig : k.sig;
-              const isSel = idx === safeConcertIdx;
-              return `
-                <button type="button" class="nns-capo-dropdown-opt${isSel ? " is-selected" : ""}" data-tr-concert="${idx}" role="option" aria-selected="${isSel}">
-                  <span>${escapeHtml(title)}</span>
-                  <small>${escapeHtml(sig)}</small>
-                </button>
-              `;
-            }).join("")}
-          </div>
-        </div>
-
-        <span class="nns-capo-arrow" aria-hidden="true">→</span>
-
-        <!-- 2. Instrument -->
-        <div class="nns-capo-dropdown-anchor">
-          <button type="button"
-                  class="nns-capo-stat is-capo is-interactive${isInstOpen ? " is-open" : ""}"
-                  data-nns-dropdown-trigger="instrument"
-                  aria-haspopup="listbox"
-                  aria-expanded="${isInstOpen}">
-            <span class="nns-capo-stat-lbl">${tr("Instrument", "Instrument", {
-              fr: "Instrument", es: "Instrumento", it: "Strumento", pl: "Instrument",
-              tr: "Enstrüman", uk: "Інструмент", ur: "ساز", ar: "الآلة"
-            })} ${buildNnsChevronSvg()}</span>
-            <strong class="nns-capo-stat-val">${escapeHtml(getTransposeInstrumentName(inst))}</strong>
-            <small class="transpose-sig-sub" dir="ltr">+${inst.writtenOffsetPc} ST · ${escapeHtml(inst.keySigDelta)}</small>
-          </button>
-          <div class="nns-capo-dropdown-menu${isInstOpen ? "" : " hidden"}" data-nns-dropdown-menu="instrument" role="listbox">
-            ${TRANSPOSE_INSTRUMENTS.map(item => {
-              const isSel = item.id === inst.id;
-              return `
-                <button type="button" class="nns-capo-dropdown-opt${isSel ? " is-selected" : ""}" data-tr-inst="${item.id}" role="option" aria-selected="${isSel}">
-                  <span>${escapeHtml(getTransposeInstrumentName(item))}</span>
-                  <small dir="ltr">${escapeHtml(formatTransposeBadgePitch(item.pitchBadge))} (${escapeHtml(item.keySigDelta)})</small>
-                </button>
-              `;
-            }).join("")}
-          </div>
-        </div>
-
-        <span class="nns-capo-arrow" aria-hidden="true">→</span>
-
-        <!-- 3. Notierte Tonart (Instrument) -->
-        <div class="nns-capo-dropdown-anchor">
-          <button type="button"
-                  class="nns-capo-stat is-shape is-interactive${isWrittenOpen ? " is-open" : ""}"
-                  data-nns-dropdown-trigger="written"
-                  aria-haspopup="listbox"
-                  aria-expanded="${isWrittenOpen}">
-            <span class="nns-capo-stat-lbl">${tr("Notiert / Spielen", "Written / Play", {
-              fr: "Écrit / Jouer", es: "Escrito / Tocar", it: "Scritto / Suona",
-              pl: "Zapisane / Graj", tr: "Yazılı / Çal", uk: "В нотах / Грати",
-              ur: "لکھا ہوا / بجائیں", ar: "المكتوب / للعزف"
-            })} ${buildNnsChevronSvg()}</span>
-            <strong class="nns-capo-stat-val">${escapeHtml(writtenTitle)}</strong>
-            <small class="transpose-sig-sub">${escapeHtml(writtenSig)}</small>
-          </button>
-          <div class="nns-capo-dropdown-menu${isWrittenOpen ? "" : " hidden"}" data-nns-dropdown-menu="written" role="listbox">
-            ${NNS_KEYS.map(k => {
-              const title = formatNnsKeyTitle(k, mode);
-              const sig = mode === "minor" ? k.minorSig : k.sig;
-              const isSel = k.pc === writtenKey.pc;
-              return `
-                <button type="button" class="nns-capo-dropdown-opt${isSel ? " is-selected" : ""}" data-tr-written-pc="${k.pc}" role="option" aria-selected="${isSel}">
-                  <span>${escapeHtml(title)}</span>
-                  <small>${escapeHtml(sig)}</small>
-                </button>
-              `;
-            }).join("")}
-          </div>
-        </div>
+      <div class="transpose-key-flow">
+        ${concertBox}
+        <span class="transpose-key-arrow" aria-hidden="true">
+          <span class="transpose-key-arrow-icon">→</span>
+          <span class="transpose-key-arrow-delta" dir="ltr">${escapeHtml(inst.keySigDelta)}</span>
+        </span>
+        ${writtenBox}
       </div>
 
-      <p class="transpose-rule-banner">
-        <strong>${escapeHtml(getTransposeInstrumentName(inst))}:</strong> ${escapeHtml(octaveHint)}
-      </p>
+      <p class="transpose-rule-line">${escapeHtml(getTransposeOctaveHint(inst))}</p>
 
-      <!-- 7 Stufenakkorde: groß = notiert, klein = klingend (Klick spielt klingenden Akkord) -->
-      <div class="nns-capo-grid">
-        ${writtenResolved.map((writtenItem, idx) => {
-          const concertItem = concertResolved[idx];
-          return `
-            <button type="button" class="nns-capo-tile nns-fn-${writtenItem.fnKey}"
-                    data-tr-play="${escapeHtml(concertItem.token)}"
-                    data-tr-flash="${escapeHtml(concertItem.token)}">
-              <span class="nns-capo-num">${escapeHtml(writtenItem.roman)}</span>
-              <span class="nns-capo-shape-chord">${escapeHtml(writtenItem.chordName)}</span>
-              <span class="nns-capo-sound-chord">${tf("= {chord}", "= {chord}", { chord: concertItem.chordName })}</span>
-            </button>
-          `;
-        }).join("")}
+      <div class="transpose-chords-block">
+        <span class="fb-param-label">${escapeHtml(tr("Stufenakkorde: groß notiert, klein klingend", "Scale chords: large = written, small = concert", {
+          fr: "Accords de la gamme : grand = écrit, petit = réel", es: "Acordes de la escala: grande = escrito, pequeño = real",
+          it: "Accordi della scala: grande = scritto, piccolo = reale", pl: "Akordy skali: duże = zapis, małe = brzmienie",
+          tr: "Dizi akorları: büyük = yazılı, küçük = gerçek", uk: "Акорди ступенів: великі – в нотах, малі – звучання",
+          ur: "اسکیل کورڈز: بڑا = لکھا ہوا، چھوٹا = اصل", ar: "تآلفات السلم: الكبير = المكتوب، الصغير = الفعلي"
+        }))}</span>
+        <div class="nns-capo-grid transpose-chord-grid">
+          ${writtenResolved.map((writtenItem, idx) => {
+            const concertItem = concertResolved[idx];
+            return `
+              <button type="button" class="nns-capo-tile nns-fn-${writtenItem.fnKey}"
+                      data-tr-play="${escapeHtml(concertItem.token)}"
+                      data-tr-flash="${escapeHtml(concertItem.token)}">
+                <span class="nns-capo-num">${escapeHtml(writtenItem.roman)}</span>
+                <span class="nns-capo-shape-chord">${escapeHtml(writtenItem.chordName)}</span>
+                <span class="nns-capo-sound-chord">= ${escapeHtml(concertItem.chordName)}</span>
+              </button>`;
+          }).join("")}
+        </div>
       </div>
     </section>
 
-    <!-- Einzelton-Übersetzer -->
-    <section class="k-card transpose-note-card">
-      <div class="nns-card-head">
+    <!-- 2. Instrument & Tonart -->
+    <section class="module-card fb-params-card transpose-params-card">
+      <div class="fb-param-block">
+        <span class="fb-param-label">${escapeHtml(tr("Instrument", "Instrument", {
+          fr: "Instrument", es: "Instrumento", it: "Strumento", pl: "Instrument",
+          tr: "Enstrüman", uk: "Інструмент", ur: "ساز", ar: "الآلة"
+        }))}</span>
+        <div class="transpose-inst-grid" role="radiogroup">
+          ${TRANSPOSE_INSTRUMENTS.map(item => {
+            const active = item.id === inst.id;
+            return `
+              <button type="button" class="opt-btn opt-btn-stacked drone-opt-btn transpose-inst-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-tr-inst="${item.id}">
+                <span class="opt-btn-line-main">${escapeHtml(getTransposeInstrumentName(item))}</span>
+                <span class="opt-btn-line-sub" dir="ltr">${escapeHtml(formatTransposePcLabel(writtenToConcertPc(0, item)))} · ${escapeHtml(item.keySigDelta)}</span>
+              </button>`;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="fb-param-block">
+        <div class="fb-param-head">
+          <span class="fb-param-label">${escapeHtml(tr("Tonart", "Key", {
+            fr: "Tonalité", es: "Tonalidad", it: "Tonalità", pl: "Tonacja",
+            tr: "Ton", uk: "Тональність", ur: "اسکیل", ar: "المقام"
+          }))}</span>
+          <div class="fb-label-mode-group" role="group">
+            <button type="button" class="k-filter-pill${keySide === "concert" ? " active" : ""}" data-tr-key-side="concert" aria-pressed="${keySide === "concert"}">${escapeHtml(lblConcert)}</button>
+            <button type="button" class="k-filter-pill${keySide === "written" ? " active" : ""}" data-tr-key-side="written" aria-pressed="${keySide === "written"}">${escapeHtml(lblWritten)}</button>
+          </div>
+        </div>
+        <div class="fb-root-grid" role="radiogroup" dir="ltr">
+          ${keysByPc.map(k => {
+            const active = k.pc === activeKeyPc;
+            return `<button type="button" class="fb-root-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-tr-key-pc="${k.pc}">${escapeHtml(getTransposeKeyRootLabel(k, mode))}</button>`;
+          }).join("")}
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Einzelton-Übersetzer -->
+    <section class="module-card transpose-note-card">
+      <div class="freeplay-section-head">
         <div>
-          <span class="k-card-tag tag-sage">${tr("Einzelton-Übersetzer", "Single-Note Converter", {
-            fr: "Convertisseur de note", es: "Conversor de nota", it: "Convertitore di nota",
-            pl: "Przelicznik dźwięków", tr: "Tek Nota Çevirici", uk: "Перекладач окремих нот",
-            ur: "انفرادی سُر مترجم", ar: "محوّل النغمة الواحدة"
-          })}</span>
-          <h3 class="nns-section-title">${tr("Ton für Ton umrechnen & hören", "Convert & hear note by note", {
-            fr: "Convertir et écouter note par note", es: "Convertir y escuchar nota por nota",
-            it: "Converti e ascolta nota per nota", pl: "Przelicz i posłuchaj dźwięk po dźwięku",
-            tr: "Nota nota çevir ve dinle", uk: "Переводьте та слухайте ноту за нотою",
-            ur: "ہر سُر کو بدلیں اور سنیں", ar: "حوّل واستمع نغمةً بنغمة"
-          })}</h3>
+          <h3 class="freeplay-section-title">${escapeHtml(tr("Einzelton umrechnen", "Convert a single note", {
+            fr: "Convertir une note", es: "Convertir una nota", it: "Converti una nota", pl: "Przelicz pojedynczy dźwięk",
+            tr: "Tek nota çevir", uk: "Перерахувати окрему ноту", ur: "ایک سُر بدلیں", ar: "حوّل نغمة واحدة"
+          }))}</h3>
+          <p class="freeplay-section-sub">${escapeHtml(tr("Tippe einen Ton – du hörst ihn so, wie er klingt.", "Tap a note – you'll hear how it actually sounds.", {
+            fr: "Touchez une note – vous l’entendez telle qu’elle sonne.", es: "Toca una nota: la oirás tal como suena.",
+            it: "Tocca una nota: la senti come suona davvero.", pl: "Dotknij dźwięku – usłyszysz, jak naprawdę brzmi.",
+            tr: "Bir notaya dokun – gerçekte nasıl tınladığını duyarsın.", uk: "Торкніться ноти – почуєте, як вона звучить насправді.",
+            ur: "کوئی سُر دبائیں – آپ سنیں گے کہ وہ اصل میں کیسا لگتا ہے۔", ar: "اضغط على نغمة – ستسمعها كما تبدو فعلاً."
+          }))}</p>
         </div>
-        <div class="nns-mode-toggle" role="tablist">
-          <button type="button" class="nns-mode-btn${ts.noteDirection === "concert-to-written" ? " active" : ""}" data-tr-dir="concert-to-written" role="tab" aria-selected="${ts.noteDirection === "concert-to-written"}">${tr("Klingend → Notiert", "Concert → Written", {
-            fr: "Réel → Écrit", es: "Real → Escrito", it: "Reale → Scritto", pl: "Brzmi → Zapis",
-            tr: "Gerçek → Yazılı", uk: "Звучить → В нотах", ur: "اصل → لکھا ہوا", ar: "فعلي ← مكتوب"
-          })}</button>
-          <button type="button" class="nns-mode-btn${ts.noteDirection === "written-to-concert" ? " active" : ""}" data-tr-dir="written-to-concert" role="tab" aria-selected="${ts.noteDirection === "written-to-concert"}">${tr("Notiert → Klingend", "Written → Concert", {
-            fr: "Écrit → Réel", es: "Escrito → Real", it: "Scritto → Reale", pl: "Zapis → Brzmi",
-            tr: "Yazılı → Gerçek", uk: "В нотах → Звучить", ur: "لکھا ہوا → اصل", ar: "مكتوب ← فعلي"
-          })}</button>
-        </div>
+      </div>
+
+      <div class="transpose-dir-group" role="group">
+        <button type="button" class="k-filter-pill${isC2W ? " active" : ""}" data-tr-dir="concert-to-written" aria-pressed="${isC2W}">${escapeHtml(lblConcert)} ${dirArrow} ${escapeHtml(lblWritten)}</button>
+        <button type="button" class="k-filter-pill${!isC2W ? " active" : ""}" data-tr-dir="written-to-concert" aria-pressed="${!isC2W}">${escapeHtml(lblWritten)} ${dirArrow} ${escapeHtml(lblConcert)}</button>
       </div>
 
       <div class="transpose-note-result">
         <div class="transpose-note-box">
-          <span class="transpose-note-lbl">${tr("Klingt als (Konzert)", "Sounds as (Concert)", {
-            fr: "Son réel (Ut)", es: "Suena como (Real)", it: "Suona come (Reale)",
-            pl: "Brzmi jak (Koncert)", tr: "Duyulan (Konser)", uk: "Звучить як (Концерт)",
-            ur: "سنائی دیتا ہے (کنسرٹ)", ar: "يصدر كـ (كونسرت)"
-          })}</span>
-          <strong class="transpose-note-val" dir="ltr">${escapeHtml(noteConcertLabel)}</strong>
+          <span class="transpose-key-lbl">${escapeHtml(lblConcert)}</span>
+          <strong class="transpose-note-val" dir="ltr">${escapeHtml(formatTransposePcLabel(noteConcertPc))}</strong>
         </div>
-        <span class="nns-capo-arrow" aria-hidden="true">↔</span>
+        <span class="transpose-note-arrow" aria-hidden="true">⇄</span>
         <div class="transpose-note-box is-written">
-          <span class="transpose-note-lbl">${tr("Steht in den Noten", "Written on Staff", {
-            fr: "Écrit sur la partition", es: "Escrito en partitura", it: "Scritto sullo spartito",
-            pl: "Zapisane w nutach", tr: "Notada yazılı", uk: "Написано в нотах",
-            ur: "نوٹس میں لکھا ہوا", ar: "مكتوب في النوتة"
-          })}</span>
-          <strong class="transpose-note-val" dir="ltr">${escapeHtml(noteWrittenLabel)}</strong>
+          <span class="transpose-key-lbl">${escapeHtml(lblWritten)}</span>
+          <strong class="transpose-note-val" dir="ltr">${escapeHtml(formatTransposePcLabel(noteWrittenPc))}</strong>
         </div>
-        <button type="button" class="btn-tool transpose-hear-btn" id="transposeHearNoteBtn">${tr("▶ Klingend hören", "▶ Hear Concert", {
-          fr: "▶ Écouter (réel)", es: "▶ Oír (real)", it: "▶ Ascolta (reale)",
-          pl: "▶ Posłuchaj", tr: "▶ Duyulanı dinle", uk: "▶ Послухати",
-          ur: "▶ اصل سُر سنیں", ar: "▶ استمع للنغمة"
-        })}</button>
+        <button type="button" class="transpose-hear-btn" data-tr-hear="1" aria-label="${escapeHtml(hearLabel)}" title="${escapeHtml(hearLabel)}">▶</button>
       </div>
 
-      <div class="drone-note-grid" role="radiogroup">
+      <div class="fb-root-grid" role="radiogroup" dir="ltr">
         ${Array.from({ length: 12 }, (_, pc) => {
           const active = pc === selPc;
-          return `
-            <button type="button"
-                    class="drone-note-btn${active ? " active" : ""}"
-                    data-tr-note-pc="${pc}"
-                    role="radio"
-                    aria-checked="${active}"
-                    dir="ltr">${escapeHtml(formatTransposePcLabel(pc))}</button>
-          `;
+          return `<button type="button" class="fb-root-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-tr-note-pc="${pc}">${escapeHtml(formatTransposePcLabel(pc))}</button>`;
         }).join("")}
       </div>
     </section>
 
-    <!-- Kompakter Spickzettel: Warum transponieren Instrumente? -->
-    <section class="k-card transpose-guide-card">
-      <span class="k-card-tag tag-peach">${tr("Kurz erklärt", "Quick Guide", {
-        fr: "En bref", es: "Guía rápida", it: "In breve", pl: "W skrócie",
-        tr: "Kısa Rehber", uk: "Коротко про головне", ur: "مختصر رہنمائی", ar: "دليل سريع"
-      })}</span>
-      <h3 class="nns-section-title">${tr("Warum transponieren Instrumente überhaupt?", "Why do instruments transpose at all?", {
+    <!-- 4. Kurz erklärt -->
+    <section class="module-card transpose-guide-card">
+      <h3 class="freeplay-section-title">${escapeHtml(tr("Warum transponieren Instrumente überhaupt?", "Why do instruments transpose at all?", {
         fr: "Pourquoi certains instruments transposent-ils ?", es: "¿Por qué transponen algunos instrumentos?",
         it: "Perché alcuni strumenti sono traspositori?", pl: "Dlaczego instrumenty w ogóle transponują?",
         tr: "Enstrümanlar neden transpoze edilir?", uk: "Навіщо інструменти взагалі транспонують?",
         ur: "ساز آخر ٹرانسپوز کیوں کرتے ہیں؟", ar: "لماذا تحوّل بعض الآلات المقام أصلاً؟"
-      })}</h3>
-      <ul class="k-bullet-list">
+      }))}</h3>
+      <ul class="transpose-guide-list">
         <li>${tr(
           "<strong>Goldene Merkregel:</strong> Spielt ein Instrument ein notiertes <code>C</code>, erklingt immer sein Namens-Ton – auf der B-Trompete ein klingendes <code>B</code> (<code>B♭</code>), auf dem Es-Altsaxophon ein <code>Es</code> (<code>E♭</code>), auf dem F-Horn ein <code>F</code>.",
           "<strong>Golden Rule:</strong> When an instrument plays a written <code>C</code>, it always sounds its own name — a B♭ trumpet sounds concert <code>B♭</code>, an E♭ alto sax sounds concert <code>E♭</code>, and an F horn sounds concert <code>F</code>.",
@@ -581,111 +532,99 @@ function renderTransposeView() {
       </ul>
     </section>
   `;
-
-  bindTransposeViewEvents(container);
 }
 
-function bindTransposeViewEvents(container) {
-  const ts = getTransposeState();
-  const inst = getTransposeInstrumentById(ts.instrumentId);
+// Eine Klick-Delegation für die ganze Ansicht (das Markup wird bei jeder Änderung neu gezeichnet)
+function initTransposeEventListeners(container) {
+  if (_transposeBound || !container) return;
+  _transposeBound = true;
 
-  container.querySelectorAll("[data-tr-mode]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      if (typeof stopNashvillePlayback === "function") stopNashvillePlayback();
-      _transposeOpenDropdown = null;
-      const nextMode = btn.dataset.trMode === "minor" ? "minor" : "major";
+  container.addEventListener("click", (ev) => {
+    const target = ev.target?.closest?.("button");
+    if (!target || !container.contains(target)) return;
+    const ts = getTransposeState();
+    const inst = getTransposeInstrumentById(ts.instrumentId);
+    const stopChords = () => { if (typeof stopNashvillePlayback === "function") stopNashvillePlayback(); };
+
+    if (target.dataset.trMode) {
+      const nextMode = target.dataset.trMode === "minor" ? "minor" : "major";
       if (ts.mode !== nextMode) {
+        stopChords();
         ts.mode = nextMode;
         renderTransposeView();
       }
-    });
-  });
+      return;
+    }
 
-  container.querySelectorAll("[data-nns-dropdown-trigger]").forEach(btn => {
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      const targetKey = btn.dataset.nnsDropdownTrigger;
-      _transposeOpenDropdown = (_transposeOpenDropdown === targetKey) ? null : targetKey;
-      renderTransposeView();
-      if (_transposeOpenDropdown) {
-        const opened = document.querySelector(`#transposeToolContent [data-nns-dropdown-menu="${_transposeOpenDropdown}"]`);
-        opened?.querySelector(".is-selected")?.scrollIntoView?.({ block: "nearest" });
+    if (target.dataset.trInst) {
+      if (ts.instrumentId !== target.dataset.trInst) {
+        stopChords();
+        ts.instrumentId = target.dataset.trInst;
+        renderTransposeView();
       }
-    });
-  });
+      return;
+    }
 
-  container.querySelectorAll("[data-tr-concert]").forEach(btn => {
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      if (typeof stopNashvillePlayback === "function") stopNashvillePlayback();
-      _transposeOpenDropdown = null;
-      ts.concertKeyIdx = parseInt(btn.dataset.trConcert || "0", 10);
-      renderTransposeView();
-    });
-  });
+    if (target.dataset.trKeySide) {
+      const nextSide = target.dataset.trKeySide === "written" ? "written" : "concert";
+      if (ts.keyInputSide !== nextSide) {
+        ts.keyInputSide = nextSide;
+        renderTransposeView();
+      }
+      return;
+    }
 
-  container.querySelectorAll("[data-tr-inst]").forEach(btn => {
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      if (typeof stopNashvillePlayback === "function") stopNashvillePlayback();
-      _transposeOpenDropdown = null;
-      ts.instrumentId = btn.dataset.trInst || "bb-trumpet";
-      renderTransposeView();
-    });
-  });
+    if (target.dataset.trKeyPc !== undefined) {
+      const pickedPc = parseInt(target.dataset.trKeyPc, 10) || 0;
+      const concertPc = ts.keyInputSide === "written" ? writtenToConcertPc(pickedPc, inst) : pickedPc;
+      const idx = NNS_KEYS.findIndex(k => k.pc === concertPc);
+      if (idx >= 0 && idx !== ts.concertKeyIdx) {
+        stopChords();
+        ts.concertKeyIdx = idx;
+        renderTransposeView();
+      }
+      return;
+    }
 
-  container.querySelectorAll("[data-tr-written-pc]").forEach(btn => {
-    btn.addEventListener("click", (ev) => {
-      ev.stopPropagation();
-      if (typeof stopNashvillePlayback === "function") stopNashvillePlayback();
-      _transposeOpenDropdown = null;
-      const wPc = parseInt(btn.dataset.trWrittenPc || "0", 10);
-      const cPc = writtenToConcertPc(wPc, inst);
-      const idx = NNS_KEYS.findIndex(k => k.pc === cPc);
-      if (idx >= 0) ts.concertKeyIdx = idx;
-      renderTransposeView();
-    });
-  });
-
-  container.querySelectorAll("[data-tr-play]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const tok = btn.dataset.trPlay;
+    if (target.dataset.trPlay) {
+      const tok = target.dataset.trPlay;
       if (typeof playNnsSingleToken === "function") {
         playNnsSingleToken(tok, ts.concertKeyIdx, ts.mode, "data-tr-flash", tok, false, "transposeToolContent");
       }
-    });
-  });
+      return;
+    }
 
-  container.querySelectorAll("[data-tr-dir]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const nextDir = btn.dataset.trDir === "written-to-concert" ? "written-to-concert" : "concert-to-written";
+    if (target.dataset.trDir) {
+      const nextDir = target.dataset.trDir === "written-to-concert" ? "written-to-concert" : "concert-to-written";
       if (ts.noteDirection !== nextDir) {
         ts.noteDirection = nextDir;
         renderTransposeView();
       }
-    });
-  });
+      return;
+    }
 
-  container.querySelectorAll("[data-tr-note-pc]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const nextPc = parseInt(btn.dataset.trNotePc || "0", 10);
+    if (target.dataset.trNotePc !== undefined) {
+      const nextPc = parseInt(target.dataset.trNotePc, 10) || 0;
       ts.selectedNotePc = nextPc;
       const concertPc = ts.noteDirection === "concert-to-written" ? nextPc : writtenToConcertPc(nextPc, inst);
       playTransposeReferencePitch(concertPc, inst);
       renderTransposeView();
-    });
-  });
+      return;
+    }
 
-  container.querySelector("#transposeHearNoteBtn")?.addEventListener("click", () => {
-    const concertPc = ts.noteDirection === "concert-to-written"
-      ? ts.selectedNotePc
-      : writtenToConcertPc(ts.selectedNotePc, inst);
-    playTransposeReferencePitch(concertPc, inst);
+    if (target.dataset.trHear) {
+      const concertPc = ts.noteDirection === "concert-to-written"
+        ? ts.selectedNotePc
+        : writtenToConcertPc(ts.selectedNotePc, inst);
+      playTransposeReferencePitch(concertPc, inst);
+    }
   });
 }
 
 function openTransposeView(returnView = "tools") {
-  _transposeOpenDropdown = null;
   state.transposeReturnView = returnView;
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+    audioEngine.prefetchStem("brass");
+  }
   switchView("transpose");
 }

@@ -1,47 +1,53 @@
 // =====================================================
 // WERKZEUG: BORDUN- & STIMMTON-GENERATOR (#viewDrone)
 // Kontinuierlicher Stimmton / Bordun mit 12 Grundtönen,
-// Oktave 2–5, Voicing (Grundton, Reine Quinte 3:2, Oktave, Voll),
-// 4 Klangfarben (Streicher, Tanpura, Orgel, Sinus), Kammerton-A4-Sync
-// und Lautstärke-Regler.
+// Oktave 2–5, Schichtung (Grundton, reine Quinte 3:2, Oktave, Voll),
+// 4 Klangfarben (Streicher, Tanpura, Orgel, Sinus), Zieltöne (Klavier)
+// über dem Bordun, Kammerton-A4-Sync mit dem Tuner und Lautstärke.
+// Das Markup steht statisch in index.html; renderDroneView() füllt nur
+// die dynamischen Teile, Klicks aktualisieren per syncDroneView().
 // =====================================================
 "use strict";
 
-const DRONE_PITCH_CLASSES = [
-  { pc: 0,  intl: "C",  de: "C" },
-  { pc: 1,  intl: "C♯/D♭", de: "C♯/D♭" },
-  { pc: 2,  intl: "D",  de: "D" },
-  { pc: 3,  intl: "E♭", de: "E♭" },
-  { pc: 4,  intl: "E",  de: "E" },
-  { pc: 5,  intl: "F",  de: "F" },
-  { pc: 6,  intl: "F♯/G♭", de: "F♯/G♭" },
-  { pc: 7,  intl: "G",  de: "G" },
-  { pc: 8,  intl: "A♭", de: "A♭" },
-  { pc: 9,  intl: "A",  de: "A" },
-  { pc: 10, intl: "B♭", de: "B" },
-  { pc: 11, intl: "B",  de: "H" }
+const DRONE_OCTAVES = [2, 3, 4, 5];
+const DRONE_VOICINGS = ["root", "fifth", "octave", "full"];
+const DRONE_TIMBRES = ["strings", "tanpura", "organ", "sine"];
+// Zieltöne: Halbtonabstand zum Grundton + Intervall-Kürzel (Stufen-Schreibweise wie im Griffbrett)
+const DRONE_TARGETS = [
+  { semis: 0, sym: "1" },
+  { semis: 1, sym: "♭2" },
+  { semis: 2, sym: "2" },
+  { semis: 3, sym: "♭3" },
+  { semis: 4, sym: "3" },
+  { semis: 5, sym: "4" },
+  { semis: 6, sym: "♯4" },
+  { semis: 7, sym: "5" },
+  { semis: 8, sym: "♭6" },
+  { semis: 9, sym: "6" },
+  { semis: 10, sym: "♭7" },
+  { semis: 11, sym: "7" },
+  { semis: 12, sym: "8" }
 ];
 
-const DRONE_OCTAVES = [2, 3, 4, 5];
+let _droneBound = false;
 
 function getDroneState() {
   if (!state.droneState) {
-    state.droneState = {
-      pc: 0,           // C
-      octave: 3,       // C3
-      voicing: "fifth", // "root" | "fifth" | "octave" | "full"
-      timbre: "strings", // "strings" | "tanpura" | "organ" | "sine"
-      volume: 0.65
-    };
+    state.droneState = { pc: 0, octave: 3, voicing: "fifth", timbre: "strings", volume: 0.65 };
   }
   const ds = state.droneState;
   ds.pc = ((parseInt(ds.pc, 10) || 0) % 12 + 12) % 12;
   if (!DRONE_OCTAVES.includes(ds.octave)) ds.octave = 3;
-  if (!["root", "fifth", "octave", "full"].includes(ds.voicing)) ds.voicing = "fifth";
-  if (!["strings", "tanpura", "organ", "sine"].includes(ds.timbre)) ds.timbre = "strings";
+  if (!DRONE_VOICINGS.includes(ds.voicing)) ds.voicing = "fifth";
+  if (!DRONE_TIMBRES.includes(ds.timbre)) ds.timbre = "strings";
   if (!Number.isFinite(ds.volume)) ds.volume = 0.65;
   ds.volume = Math.max(0.1, Math.min(1, ds.volume));
   return ds;
+}
+
+function droneText(key, fallback) {
+  const txt = typeof getStaticI18nText === "function" ? getStaticI18nText(key) : null;
+  return txt || fallback;
 }
 
 function getDroneA4Hz() {
@@ -52,23 +58,18 @@ function getDroneA4Hz() {
   return 440;
 }
 
-function stepDroneA4Hz(delta) {
-  const minHz = typeof TUNER_A4_MIN === "number" ? TUNER_A4_MIN : 415;
-  const maxHz = typeof TUNER_A4_MAX === "number" ? TUNER_A4_MAX : 466;
-  const next = Math.max(minHz, Math.min(maxHz, getDroneA4Hz() + delta));
-  if (typeof setTunerPrefs === "function") {
-    setTunerPrefs({ a4: next });
-  }
-  if (typeof audioEngine !== "undefined" && audioEngine.isDroneGeneratorRunning?.()) {
-    restartDroneWithCurrentState();
-  }
-  renderDroneView();
+function isDroneRunning() {
+  return typeof audioEngine !== "undefined" && Boolean(audioEngine.isDroneGeneratorRunning?.());
 }
 
-function formatDronePitchClass(pc) {
-  const entry = DRONE_PITCH_CLASSES[((pc % 12) + 12) % 12] || DRONE_PITCH_CLASSES[0];
-  const useGerman = typeof nnsUseGermanH === "function" ? nnsUseGermanH() : (state?.profile?.notation === "de");
-  return useGerman ? entry.de : entry.intl;
+// Bevorzugte Vorzeichen wie im Griffbrett-Grundtonraster (Es, As, B statt Dis, Gis, Ais)
+function getDronePreferFlat(pc) {
+  return [3, 8, 10].includes(((pc % 12) + 12) % 12);
+}
+
+function formatDronePitchClass(pc, preferFlat = getDronePreferFlat(pc)) {
+  if (typeof formatFreeplayPitchClass === "function") return formatFreeplayPitchClass(pc, preferFlat);
+  return ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"][((pc % 12) + 12) % 12];
 }
 
 function computeDroneFrequencyHz(pc, octave, a4Hz = 440) {
@@ -79,19 +80,22 @@ function computeDroneFrequencyHz(pc, octave, a4Hz = 440) {
   return safeA4 * Math.pow(2, (midi - 69) / 12);
 }
 
+/**
+ * Klingende Töne der Schichtung: Grundton, reine Quinte (3:2) und Oktave (2:1)
+ * mit Namen (Oktavlage) und Frequenz.
+ */
 function getDroneVoicingReadout(pc, octave, voicing, a4Hz = 440) {
   const baseHz = computeDroneFrequencyHz(pc, octave, a4Hz);
-  const rootName = `${formatDronePitchClass(pc)}${octave}`;
+  const preferFlat = getDronePreferFlat(pc);
+  const rootName = `${formatDronePitchClass(pc, preferFlat)}${octave}`;
   const fifthPc = (pc + 7) % 12;
   const fifthOct = pc + 7 >= 12 ? octave + 1 : octave;
-  const fifthName = `${formatDronePitchClass(fifthPc)}${fifthOct}`;
-  const octName = `${formatDronePitchClass(pc)}${octave + 1}`;
   const items = [{ label: rootName, hz: baseHz, tag: "1" }];
   if (voicing === "fifth" || voicing === "full") {
-    items.push({ label: fifthName, hz: baseHz * 1.5, tag: "5 (3:2)" });
+    items.push({ label: `${formatDronePitchClass(fifthPc, preferFlat)}${fifthOct}`, hz: baseHz * 1.5, tag: "5" });
   }
   if (voicing === "octave" || voicing === "full") {
-    items.push({ label: octName, hz: baseHz * 2.0, tag: "8" });
+    items.push({ label: `${formatDronePitchClass(pc, preferFlat)}${octave + 1}`, hz: baseHz * 2.0, tag: "8" });
   }
   return { baseHz, rootName, items };
 }
@@ -100,6 +104,24 @@ function formatDroneHz(hz) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const rounded = hz.toFixed(1);
   return lang === "en" ? `${rounded} Hz` : `${rounded.replace(".", ",")} Hz`;
+}
+
+function getDroneVoicingOptions() {
+  return [
+    { id: "root", main: "1", sub: droneText("drone.voicingRoot", "Grundton") },
+    { id: "fifth", main: "1 + 5", sub: droneText("drone.voicingFifth", "Reine Quinte") },
+    { id: "octave", main: "1 + 8", sub: droneText("drone.voicingOctave", "Oktave") },
+    { id: "full", main: "1 + 5 + 8", sub: droneText("drone.voicingFull", "Voll") }
+  ];
+}
+
+function getDroneTimbreOptions() {
+  return [
+    { id: "strings", label: droneText("drone.timbreStrings", "Streicher") },
+    { id: "tanpura", label: droneText("drone.timbreTanpura", "Tanpura") },
+    { id: "organ", label: droneText("drone.timbreOrgan", "Orgel") },
+    { id: "sine", label: droneText("drone.timbreSine", "Sinus") }
+  ];
 }
 
 function restartDroneWithCurrentState() {
@@ -116,16 +138,22 @@ function restartDroneWithCurrentState() {
       volume: ds.volume
     });
   }
+  if (typeof markSessionActivity === "function") markSessionActivity();
+}
+
+// Läuft der Bordun, wird er mit den neuen Einstellungen weich neu gestartet
+function applyDroneChange() {
+  if (isDroneRunning()) restartDroneWithCurrentState();
+  syncDroneView();
 }
 
 function toggleDronePlayback() {
-  const running = typeof audioEngine !== "undefined" && audioEngine.isDroneGeneratorRunning?.();
-  if (running) {
+  if (isDroneRunning()) {
     audioEngine.stopDroneGenerator(0.18);
   } else {
     restartDroneWithCurrentState();
   }
-  renderDroneView();
+  syncDroneView();
 }
 
 function stopDroneSession() {
@@ -133,324 +161,247 @@ function stopDroneSession() {
     audioEngine.stopDroneGenerator(0.12);
   }
   if (state?.currentView === "drone") {
-    renderDroneView();
+    syncDroneView();
   }
 }
 
-function renderDroneView() {
-  const container = document.getElementById("droneToolContent");
-  if (!container) return;
-
-  const ds = getDroneState();
-  const a4Hz = getDroneA4Hz();
-  const running = typeof audioEngine !== "undefined" && audioEngine.isDroneGeneratorRunning?.();
-  const readout = getDroneVoicingReadout(ds.pc, ds.octave, ds.voicing, a4Hz);
-  const volPct = Math.round(ds.volume * 100);
-
-  const voicingOptions = [
-    {
-      id: "root",
-      label: tr("Grundton (1)", "Root (1)", {
-        fr: "Fondamentale (1)", es: "Tónica (1)", it: "Fondamentale (1)", pl: "Pryma (1)",
-        tr: "Kök ses (1)", uk: "Основний тон (1)", ur: "بنیادی سُر (1)", ar: "القرار (1)"
-      })
-    },
-    {
-      id: "fifth",
-      label: tr("Grundton + Quinte", "Root + Fifth", {
-        fr: "Fondamentale + Quinte", es: "Tónica + Quinta", it: "Fondamentale + Quinta", pl: "Pryma + Kwinta",
-        tr: "Kök + Beşli", uk: "Тон + Квінта", ur: "بنیادی + ففتھ", ar: "القرار + الخامسة"
-      })
-    },
-    {
-      id: "octave",
-      label: tr("Grundton + Oktave", "Root + Octave", {
-        fr: "Fondamentale + Octave", es: "Tónica + Octava", it: "Fondamentale + Ottava", pl: "Pryma + Oktawa",
-        tr: "Kök + Oktav", uk: "Тон + Октава", ur: "بنیادی + آکٹیو", ar: "القرار + الأوكتاف"
-      })
-    },
-    {
-      id: "full",
-      label: tr("Voll (1 + 5 + 8)", "Full (1 + 5 + 8)", {
-        fr: "Complet (1 + 5 + 8)", es: "Completo (1 + 5 + 8)", it: "Pieno (1 + 5 + 8)", pl: "Pełny (1 + 5 + 8)",
-        tr: "Tam (1 + 5 + 8)", uk: "Повний (1 + 5 + 8)", ur: "مکمل (1 + 5 + 8)", ar: "كامل (1 + 5 + 8)"
-      })
-    }
-  ];
-
-  const timbreOptions = [
-    {
-      id: "strings",
-      label: tr("Streicher", "Strings", {
-        fr: "Cordes", es: "Cuerdas", it: "Archi", pl: "Smyczki",
-        tr: "Yaylılar", uk: "Струнні", ur: "اسٹرنگز", ar: "وتريات"
-      })
-    },
-    {
-      id: "tanpura",
-      label: tr("Tanpura", "Tanpura", {
-        fr: "Tanpura", es: "Tanpura", it: "Tanpura", pl: "Tanpura",
-        tr: "Tanpura", uk: "Танпура", ur: "تنبورہ", ar: "تانبورا"
-      })
-    },
-    {
-      id: "organ",
-      label: tr("Orgel", "Organ", {
-        fr: "Orgue", es: "Órgano", it: "Organo", pl: "Organy",
-        tr: "Org", uk: "Орган", ur: "آرگن", ar: "أورغن"
-      })
-    },
-    {
-      id: "sine",
-      label: tr("Sinus pur", "Pure Sine", {
-        fr: "Sinus pur", es: "Seno puro", it: "Seno puro", pl: "Czysty sinus",
-        tr: "Saf sinüs", uk: "Чистий синус", ur: "خالص سائن", ar: "موجة جيبية نقية"
-      })
-    }
-  ];
-
-  const startLabel = tr("Bordun starten", "Start Drone", {
-    fr: "Lancer le bourdon", es: "Iniciar bordón", it: "Avvia bordone", pl: "Uruchom burdon",
-    tr: "Dem sesini başlat", uk: "Увімкнути бурдон", ur: "ڈروون شروع کریں", ar: "تشغيل النغمة المستمرة"
-  });
-  const stopLabel = tr("Bordun stoppen", "Stop Drone", {
-    fr: "Arrêter le bourdon", es: "Detener bordón", it: "Ferma bordone", pl: "Zatrzymaj burdon",
-    tr: "Dem sesini durdur", uk: "Зупинити бурдон", ur: "ڈروون روکیں", ar: "إيقاف النغمة المستمرة"
-  });
-
-  container.innerHTML = `
-    <section class="k-card drone-card">
-      <div class="drone-hero${running ? " is-playing" : ""}">
-        <div class="drone-hero-top">
-          <span class="k-card-tag tag-sage">${tr("Stimmton & Bordun", "Reference Tone & Drone", {
-            fr: "Diapason & Bourdon", es: "Tono de referencia y Bordón", it: "Nota di riferimento e Bordone",
-            pl: "Kamerton i Burdon", tr: "Referans Sesi & Dem", uk: "Камертон і Бурдон",
-            ur: "حوالہ سُر اور ڈروون", ar: "نغمة مرجعية وبوردون"
-          })}</span>
-          <div class="drone-a4-stepper" aria-label="${escapeHtml(tr("Kammerton A4", "Reference Pitch A4", {
-            fr: "Diapason La4", es: "Afinación La4", it: "Diapason La4", pl: "Strój A4",
-            tr: "Referans A4", uk: "Камертон A4", ur: "حوالہ پِچ A4", ar: "التردد المرجعي A4"
-          }))}">
-            <button type="button" class="drone-a4-btn" id="droneA4DownBtn" aria-label="${escapeHtml(tr("Kammerton −1 Hz", "Reference pitch −1 Hz", {
-              fr: "Diapason −1 Hz", es: "Afinación −1 Hz", it: "Diapason −1 Hz", pl: "Strój −1 Hz",
-              tr: "Referans −1 Hz", uk: "Камертон −1 Гц", ur: "پِچ −1 Hz", ar: "التردد −1 هرتز"
-            }))}">−</button>
-            <span class="drone-a4-val" dir="ltr">A4 = ${a4Hz} Hz</span>
-            <button type="button" class="drone-a4-btn" id="droneA4UpBtn" aria-label="${escapeHtml(tr("Kammerton +1 Hz", "Reference pitch +1 Hz", {
-              fr: "Diapason +1 Hz", es: "Afinación +1 Hz", it: "Diapason +1 Hz", pl: "Strój +1 Hz",
-              tr: "Referans +1 Hz", uk: "Камертон +1 Гц", ur: "پِچ +1 Hz", ar: "التردد +1 هرتز"
-            }))}">+</button>
-          </div>
-        </div>
-
-        <div class="drone-readout-row">
-          <div class="drone-note-display">
-            <strong class="drone-main-note" dir="ltr">${escapeHtml(readout.rootName)}</strong>
-            <div class="drone-freq-pills">
-              ${readout.items.map(item => `
-                <span class="drone-freq-pill" dir="ltr">
-                  <strong>${escapeHtml(item.label)}</strong> · ${escapeHtml(formatDroneHz(item.hz))}
-                  ${item.tag === "5 (3:2)" ? `<small>3:2</small>` : ""}
-                </span>
-              `).join("")}
-            </div>
-          </div>
-
-          <button type="button" id="droneToggleBtn" class="drone-play-btn${running ? " is-active" : ""}" aria-pressed="${running}">
-            <span class="drone-play-dot" aria-hidden="true"></span>
-            <span>${running ? stopLabel : startLabel}</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 12 Grundtöne -->
-      <div class="drone-control-group">
-        <div class="drone-control-label">${tr("Grundton", "Root Note", {
-          fr: "Fondamentale", es: "Tónica", it: "Fondamentale", pl: "Dźwięk podstawowy",
-          tr: "Kök Ses", uk: "Основний тон", ur: "بنیادی سُر", ar: "النغمة الأساسية"
-        })}</div>
-        <div class="drone-note-grid" role="radiogroup" aria-label="${escapeHtml(tr("Grundton wählen", "Choose root note", {
-          fr: "Choisir la fondamentale", es: "Elegir tónica", it: "Scegli la fondamentale",
-          pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Виберіть основний тон",
-          ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية"
-        }))}">
-          ${DRONE_PITCH_CLASSES.map(item => {
-            const active = item.pc === ds.pc;
-            const lbl = formatDronePitchClass(item.pc);
-            return `
-              <button type="button"
-                      class="drone-note-btn${active ? " active" : ""}"
-                      data-drone-pc="${item.pc}"
-                      role="radio"
-                      aria-checked="${active}"
-                      dir="ltr">${escapeHtml(lbl)}</button>
-            `;
-          }).join("")}
-        </div>
-      </div>
-
-      <!-- Oktave & Klangfarbe -->
-      <div class="drone-two-col">
-        <div class="drone-control-group">
-          <div class="drone-control-label">${tr("Oktave", "Octave", {
-            fr: "Octave", es: "Octava", it: "Ottava", pl: "Oktawa",
-            tr: "Oktav", uk: "Октава", ur: "آکٹیو", ar: "الأوكتاف"
-          })}</div>
-          <div class="drone-pill-row">
-            ${DRONE_OCTAVES.map(oct => `
-              <button type="button"
-                      class="drone-pill-btn${oct === ds.octave ? " active" : ""}"
-                      data-drone-oct="${oct}"
-                      aria-pressed="${oct === ds.octave}"
-                      dir="ltr">${escapeHtml(formatDronePitchClass(ds.pc))}${oct}</button>
-            `).join("")}
-          </div>
-        </div>
-
-        <div class="drone-control-group">
-          <div class="drone-control-label">${tr("Klangfarbe", "Timbre", {
-            fr: "Timbre", es: "Timbre", it: "Timbro", pl: "Barwa",
-            tr: "Tını", uk: "Тембр", ur: "آواز کا رنگ", ar: "لون الصوت"
-          })}</div>
-          <div class="drone-pill-row">
-            ${timbreOptions.map(opt => `
-              <button type="button"
-                      class="drone-pill-btn${opt.id === ds.timbre ? " active" : ""}"
-                      data-drone-timbre="${opt.id}"
-                      aria-pressed="${opt.id === ds.timbre}">${escapeHtml(opt.label)}</button>
-            `).join("")}
-          </div>
-        </div>
-      </div>
-
-      <!-- Schichtung / Voicing -->
-      <div class="drone-control-group">
-        <div class="drone-control-label">${tr("Schichtung (Voicing)", "Voicing", {
-          fr: "Empilement (Voicing)", es: "Disposición (Voicing)", it: "Disposizione (Voicing)",
-          pl: "Układ dźwięków", tr: "Ses katmanı", uk: "Склад бурдону",
-          ur: "سُروں کی تہہ", ar: "توزيع النغمات"
-        })}</div>
-        <div class="drone-pill-row">
-          ${voicingOptions.map(opt => `
-            <button type="button"
-                    class="drone-pill-btn${opt.id === ds.voicing ? " active" : ""}"
-                    data-drone-voicing="${opt.id}"
-                    aria-pressed="${opt.id === ds.voicing}">${escapeHtml(opt.label)}</button>
-          `).join("")}
-        </div>
-      </div>
-
-      <!-- Lautstärke -->
-      <div class="drone-control-group">
-        <div class="drone-vol-head">
-          <label class="drone-control-label" for="droneVolumeSlider">${tr("Bordun-Lautstärke", "Drone Volume", {
-            fr: "Volume du bourdon", es: "Volumen del bordón", it: "Volume del bordone",
-            pl: "Głośność burdonu", tr: "Dem sesi seviyesi", uk: "Гучність бурдону",
-            ur: "ڈروون والیوم", ar: "مستوى صوت البوردون"
-          })}</label>
-          <span id="droneVolumeVal" class="drone-vol-val" dir="ltr">${volPct} %</span>
-        </div>
-        <input type="range" id="droneVolumeSlider" class="drone-vol-slider" min="10" max="100" step="1" value="${volPct}" />
-      </div>
-    </section>
-
-    <section class="k-card drone-tip-card">
-      <p class="drone-tip-text">${tr(
-        "<strong>Übe-Tipp:</strong> Lass den Bordun auf <strong>Grundton + Quinte (reine 3:2-Quinte)</strong> laufen und singe oder spiele langsam Tonleitern, Modi (z. B. Dorisch oder Lydisch) oder Zielintervalle darüber. Sobald dein Ton exakt rein schwingt, verschwindet jede Schwebung.",
-        "<strong>Practice Tip:</strong> Run the drone on <strong>Root + Fifth (pure 3:2 just fifth)</strong> and slowly sing or play scales, modes (such as Dorian or Lydian), or target intervals above it. When your pitch locks in purely, any beating disappears.",
-        {
-          fr: "<strong>Astuce :</strong> Laissez tourner le bourdon sur <strong>Fondamentale + Quinte (quinte juste 3:2)</strong> et chantez ou jouez lentement des gammes, des modes (dorien, lydien…) ou des intervalles par-dessus. Quand la justesse est parfaite, tout battement disparaît.",
-          es: "<strong>Consejo:</strong> Deja sonar el bordón en <strong>Tónica + Quinta (quinta justa 3:2)</strong> y canta o toca despacio escalas, modos (dórico, lidio…) o intervalos encima. Cuando la afinación encaja, desaparece cualquier batimiento.",
-          it: "<strong>Consiglio:</strong> Lascia suonare il bordone su <strong>Fondamentale + Quinta (quinta giusta 3:2)</strong> e canta o suona lentamente scale, modi (dorico, lidio…) o intervalli sopra. Quando l’intonazione è pura, ogni battimento scompare.",
-          pl: "<strong>Wskazówka:</strong> Uruchom burdon na <strong>Prymie + Kwincie (czysta kwinta 3:2)</strong> i powoli śpiewaj lub graj nad nim skale, mody (np. dorycki, lidyjski) albo interwały. Gdy strój jest idealnie czysty, zanika wszelkie dudnienie.",
-          tr: "<strong>Çalışma ipucu:</strong> Dem sesini <strong>Kök + Beşli (tam 3:2 beşli)</strong> üzerinde açıp üstüne yavaşça gamlar, modlar (Doryen, Lidyen gibi) veya aralıklar söyleyip çal. Entonasyon tam oturduğunda dalgalanma kaybolur.",
-          uk: "<strong>Порада для занять:</strong> Увімкніть бурдон на <strong>Основний тон + Квінта (чиста квінта 3:2)</strong> і повільно співайте чи грайте зверху гами, лади (дорійський, лідійський) або інтервали. Коли інтонація стає чистою, биття зникає.",
-          ur: "<strong>مشق کا مشورہ:</strong> ڈروون کو <strong>بنیادی سُر + ففتھ (خالص 3:2 ففتھ)</strong> پر چلائیں اور اس کے اوپر آہستہ آہستہ اسکیلز، موڈز یا انٹرولز گائیں یا بجائیں۔ جب سُر بالکل ٹھیک بیٹھتا ہے تو لرزش ختم ہو جاتی ہے۔",
-          ar: "<strong>نصيحة للتدريب:</strong> شغّل البوردون على <strong>القرار + الخامسة (خامسة نقية 3:2)</strong> وغنِّ أو اعزف ببطء سلالم أو مقامات (مثل الدوريان أو الليديان) أو مسافات فوقه. عندما يستقر النغم بدقة، يختفي أي تذبذب."
-        }
-      )}</p>
-    </section>
-  `;
-
-  bindDroneViewEvents(container);
+function stepDroneA4Hz(delta) {
+  const minHz = typeof TUNER_A4_MIN === "number" ? TUNER_A4_MIN : 415;
+  const maxHz = typeof TUNER_A4_MAX === "number" ? TUNER_A4_MAX : 466;
+  const next = Math.max(minHz, Math.min(maxHz, getDroneA4Hz() + delta));
+  if (typeof setTunerPrefs === "function") {
+    setTunerPrefs({ a4: next });
+  }
+  applyDroneChange();
 }
 
-function bindDroneViewEvents(container) {
+function stepDroneOctave(delta) {
   const ds = getDroneState();
+  const idx = DRONE_OCTAVES.indexOf(ds.octave) + delta;
+  if (idx < 0 || idx >= DRONE_OCTAVES.length) return;
+  ds.octave = DRONE_OCTAVES[idx];
+  applyDroneChange();
+}
 
-  container.querySelector("#droneToggleBtn")?.addEventListener("click", () => {
-    toggleDronePlayback();
+/**
+ * Spielt einen Zielton (Klavier) über dem Bordun. Tiefe Borduns (bis G3) bekommen
+ * die Zieltöne eine Oktave höher, damit sie gut hörbar und singbar bleiben.
+ */
+function playDroneTargetTone(semis) {
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+  const ds = getDroneState();
+  const rootMidi = (ds.octave + 1) * 12 + ds.pc;
+  const baseMidi = rootMidi < 55 ? rootMidi + 12 : rootMidi;
+  const midi = baseMidi + semis;
+  const noteName = typeof midiToNote === "function" ? midiToNote(midi) : null;
+  if (!noteName || typeof audioEngine === "undefined") return;
+  if (typeof audioEngine.playInstrumentSample === "function") {
+    audioEngine.playInstrumentSample("piano", [noteName], 1.6, 0, 0.95);
+  }
+  if (typeof markSessionActivity === "function") markSessionActivity();
+}
+
+function renderDroneRootGrid() {
+  const host = document.getElementById("droneRootGrid");
+  if (!host) return;
+  const ds = getDroneState();
+  host.innerHTML = Array.from({ length: 12 }, (_, pc) => {
+    const active = pc === ds.pc;
+    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-drone-pc="${pc}">${escapeHtml(formatDronePitchClass(pc))}</button>`;
+  }).join("");
+}
+
+function renderDroneOptionGrids() {
+  const ds = getDroneState();
+  const voicingHost = document.getElementById("droneVoicingGrid");
+  if (voicingHost) {
+    voicingHost.innerHTML = getDroneVoicingOptions().map(opt => {
+      const active = opt.id === ds.voicing;
+      return `
+        <button type="button" class="opt-btn opt-btn-stacked drone-opt-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-drone-voicing="${opt.id}">
+          <span class="opt-btn-line-main" dir="ltr">${escapeHtml(opt.main)}</span>
+          <span class="opt-btn-line-sub">${escapeHtml(opt.sub)}</span>
+        </button>`;
+    }).join("");
+  }
+  const timbreHost = document.getElementById("droneTimbreGrid");
+  if (timbreHost) {
+    timbreHost.innerHTML = getDroneTimbreOptions().map(opt => {
+      const active = opt.id === ds.timbre;
+      return `<button type="button" class="opt-btn drone-opt-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-drone-timbre="${opt.id}">${escapeHtml(opt.label)}</button>`;
+    }).join("");
+  }
+}
+
+function renderDroneTargetGrid() {
+  const host = document.getElementById("droneTargetGrid");
+  if (!host) return;
+  const ds = getDroneState();
+  const preferFlat = getDronePreferFlat(ds.pc);
+  host.innerHTML = DRONE_TARGETS.map(t => {
+    const pc = (ds.pc + t.semis) % 12;
+    // Vermindertes/übermäßiges Intervall bekommt passende Vorzeichen (♭-Stufen → b, ♯4 → Kreuz)
+    const notePf = t.sym.startsWith("♭") ? true : (t.sym.startsWith("♯") ? false : preferFlat);
+    const isAnchor = t.semis === 0 || t.semis === 7 || t.semis === 12;
+    return `
+      <button type="button" class="drone-target-btn${isAnchor ? " is-anchor" : ""}" data-drone-target="${t.semis}">
+        <span class="drone-target-sym">${escapeHtml(t.sym)}</span>
+        <span class="drone-target-note">${escapeHtml(formatDronePitchClass(pc, notePf))}</span>
+      </button>`;
+  }).join("");
+}
+
+/** Aktualisiert Anzeige & Zustände, ohne das Markup neu aufzubauen (Ringe laufen weiter). */
+function syncDroneView() {
+  const ds = getDroneState();
+  const a4Hz = getDroneA4Hz();
+  const running = isDroneRunning();
+  const readout = getDroneVoicingReadout(ds.pc, ds.octave, ds.voicing, a4Hz);
+  const voicing = getDroneVoicingOptions().find(o => o.id === ds.voicing);
+  const timbre = getDroneTimbreOptions().find(o => o.id === ds.timbre);
+
+  const heroCard = document.getElementById("droneHeroCard");
+  heroCard?.classList.toggle("is-playing", running);
+  document.getElementById("droneRings")?.classList.toggle("is-playing", running);
+
+  const badge = document.getElementById("droneStatusBadge");
+  if (badge) {
+    badge.textContent = running ? droneText("drone.statusPlaying", "Klingt") : droneText("drone.statusReady", "Bereit");
+    badge.className = `k-card-tag ${running ? "tag-peach" : "tag-sage"}`;
+  }
+
+  const titleEl = document.getElementById("droneNoteTitle");
+  if (titleEl) titleEl.textContent = readout.rootName;
+  const subEl = document.getElementById("droneNoteSub");
+  if (subEl) subEl.textContent = `${voicing?.sub || ""} · ${timbre?.label || ""}`;
+
+  const freqRow = document.getElementById("droneFreqRow");
+  if (freqRow) {
+    freqRow.innerHTML = readout.items.map(item => `
+      <span class="freeplay-note-pill drone-freq-pill${item.tag === "1" ? " is-root" : ""}">
+        <span>${escapeHtml(item.label)}</span>
+        <span class="freeplay-note-pill-role">${escapeHtml(formatDroneHz(item.hz))}${item.tag === "5" ? " · 3:2" : ""}</span>
+      </span>
+    `).join("");
+  }
+
+  const toggleBtn = document.getElementById("droneToggleBtn");
+  if (toggleBtn) {
+    toggleBtn.textContent = running
+      ? droneText("drone.stopBtn", "■ Bordun stoppen")
+      : droneText("drone.startBtn", "▶ Bordun starten");
+    toggleBtn.classList.toggle("is-playing", running);
+    toggleBtn.setAttribute("aria-pressed", String(running));
+  }
+
+  const octLabel = document.getElementById("droneOctLabel");
+  if (octLabel) octLabel.textContent = readout.rootName;
+  const octDown = document.getElementById("droneOctDownBtn");
+  const octUp = document.getElementById("droneOctUpBtn");
+  if (octDown) octDown.disabled = ds.octave <= DRONE_OCTAVES[0];
+  if (octUp) octUp.disabled = ds.octave >= DRONE_OCTAVES[DRONE_OCTAVES.length - 1];
+
+  document.querySelectorAll("#droneRootGrid [data-drone-pc]").forEach(btn => {
+    const active = Number(btn.dataset.dronePc) === ds.pc;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-checked", String(active));
+  });
+  document.querySelectorAll("#droneVoicingGrid [data-drone-voicing]").forEach(btn => {
+    const active = btn.dataset.droneVoicing === ds.voicing;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-checked", String(active));
+  });
+  document.querySelectorAll("#droneTimbreGrid [data-drone-timbre]").forEach(btn => {
+    const active = btn.dataset.droneTimbre === ds.timbre;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-checked", String(active));
   });
 
-  container.querySelector("#droneA4DownBtn")?.addEventListener("click", () => {
-    stepDroneA4Hz(-1);
-  });
+  renderDroneTargetGrid();
 
-  container.querySelector("#droneA4UpBtn")?.addEventListener("click", () => {
-    stepDroneA4Hz(1);
-  });
+  const a4Val = document.getElementById("droneA4Val");
+  if (a4Val) a4Val.textContent = `A = ${a4Hz} Hz`;
+  const a4Down = document.getElementById("droneA4DownBtn");
+  const a4Up = document.getElementById("droneA4UpBtn");
+  if (a4Down) a4Down.disabled = a4Hz <= (typeof TUNER_A4_MIN === "number" ? TUNER_A4_MIN : 415);
+  if (a4Up) a4Up.disabled = a4Hz >= (typeof TUNER_A4_MAX === "number" ? TUNER_A4_MAX : 466);
 
-  container.querySelectorAll("[data-drone-pc]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const nextPc = parseInt(btn.dataset.dronePc || "0", 10);
-      if (ds.pc === nextPc) return;
-      ds.pc = nextPc;
-      if (typeof audioEngine !== "undefined" && audioEngine.isDroneGeneratorRunning?.()) {
-        restartDroneWithCurrentState();
+  const volPct = Math.round(ds.volume * 100);
+  const slider = document.getElementById("droneVolumeSlider");
+  if (slider && Number(slider.value) !== volPct) slider.value = String(volPct);
+  const volVal = document.getElementById("droneVolumeVal");
+  if (volVal) volVal.textContent = `${volPct}%`;
+}
+
+function renderDroneView() {
+  if (!document.getElementById("viewDrone")) return;
+  initDroneEventListeners();
+  renderDroneRootGrid();
+  renderDroneOptionGrids();
+  syncDroneView();
+}
+
+function initDroneEventListeners() {
+  if (_droneBound) return;
+  const view = document.getElementById("viewDrone");
+  if (!view) return;
+  _droneBound = true;
+
+  document.getElementById("droneToggleBtn")?.addEventListener("click", toggleDronePlayback);
+  document.getElementById("droneA4DownBtn")?.addEventListener("click", () => stepDroneA4Hz(-1));
+  document.getElementById("droneA4UpBtn")?.addEventListener("click", () => stepDroneA4Hz(1));
+  document.getElementById("droneOctDownBtn")?.addEventListener("click", () => stepDroneOctave(-1));
+  document.getElementById("droneOctUpBtn")?.addEventListener("click", () => stepDroneOctave(1));
+
+  // Delegation: Raster werden bei Sprachwechsel neu aufgebaut
+  view.addEventListener("click", (e) => {
+    const ds = getDroneState();
+    const pcBtn = e.target.closest("[data-drone-pc]");
+    if (pcBtn) {
+      const nextPc = Number(pcBtn.dataset.dronePc);
+      if (ds.pc !== nextPc) {
+        ds.pc = nextPc;
+        applyDroneChange();
       }
-      renderDroneView();
-    });
-  });
-
-  container.querySelectorAll("[data-drone-oct]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const nextOct = parseInt(btn.dataset.droneOct || "3", 10);
-      if (ds.octave === nextOct) return;
-      ds.octave = nextOct;
-      if (typeof audioEngine !== "undefined" && audioEngine.isDroneGeneratorRunning?.()) {
-        restartDroneWithCurrentState();
+      return;
+    }
+    const voicingBtn = e.target.closest("[data-drone-voicing]");
+    if (voicingBtn) {
+      if (ds.voicing !== voicingBtn.dataset.droneVoicing) {
+        ds.voicing = voicingBtn.dataset.droneVoicing;
+        applyDroneChange();
       }
-      renderDroneView();
-    });
-  });
-
-  container.querySelectorAll("[data-drone-timbre]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const nextTimbre = btn.dataset.droneTimbre || "strings";
-      if (ds.timbre === nextTimbre) return;
-      ds.timbre = nextTimbre;
-      if (typeof audioEngine !== "undefined" && audioEngine.isDroneGeneratorRunning?.()) {
-        restartDroneWithCurrentState();
+      return;
+    }
+    const timbreBtn = e.target.closest("[data-drone-timbre]");
+    if (timbreBtn) {
+      if (ds.timbre !== timbreBtn.dataset.droneTimbre) {
+        ds.timbre = timbreBtn.dataset.droneTimbre;
+        applyDroneChange();
       }
-      renderDroneView();
-    });
+      return;
+    }
+    const targetBtn = e.target.closest("[data-drone-target]");
+    if (targetBtn) {
+      playDroneTargetTone(Number(targetBtn.dataset.droneTarget) || 0);
+    }
   });
 
-  container.querySelectorAll("[data-drone-voicing]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const nextVoicing = btn.dataset.droneVoicing || "fifth";
-      if (ds.voicing === nextVoicing) return;
-      ds.voicing = nextVoicing;
-      if (typeof audioEngine !== "undefined" && audioEngine.isDroneGeneratorRunning?.()) {
-        restartDroneWithCurrentState();
-      }
-      renderDroneView();
-    });
-  });
-
-  const slider = container.querySelector("#droneVolumeSlider");
-  const valEl = container.querySelector("#droneVolumeVal");
+  const slider = document.getElementById("droneVolumeSlider");
   slider?.addEventListener("input", () => {
+    const ds = getDroneState();
     const pct = Math.max(10, Math.min(100, parseInt(slider.value, 10) || 65));
     ds.volume = pct / 100;
-    if (valEl) valEl.textContent = `${pct} %`;
-    if (typeof audioEngine !== "undefined" && audioEngine.isDroneGeneratorRunning?.()) {
-      audioEngine.setDroneGeneratorVolume(ds.volume);
-    }
+    const volVal = document.getElementById("droneVolumeVal");
+    if (volVal) volVal.textContent = `${pct}%`;
+    if (isDroneRunning()) audioEngine.setDroneGeneratorVolume(ds.volume);
   });
 }
 
 function openDroneView(returnView = "tools") {
   state.droneReturnView = returnView;
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+    try { audioEngine.prefetchStem("piano"); } catch (_) {}
+  }
   switchView("drone");
 }

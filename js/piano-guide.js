@@ -1,23 +1,23 @@
 // =====================================================
-// WERKZEUG: KLAVIATUR-NACHSCHLAGEWERK (#viewPianoGuide)
-// Klavier-Pendant zum Gitarren-Griffbrett:
-//   1. Akkorde & Umkehrungen (24 Typen, Grundstellung bis 3. Umkehrung,
-//      Slash-Notation, rechte Hand Fingersatz, Akkord & Arpeggio)
-//   2. Tonleitern & Modi (14 Skalen über die Klaviatur, Charaktertöne,
-//      Schrittformel, Auf-/Abwärts-Vorspiel & Begleitakkord)
-//   3. Rückwärtssuche (Tasten frei antippen → Live-Akkord- & Umkehrungserkennung)
-// Nutzt FB_CHORD_QUALITIES & FB_SCALES aus js/fretboard.js.
+// WERKZEUG: KLAVIATUR (#viewPianoGuide)
+// Klavier-Pendant zum Gitarren-Griffbrett mit demselben Aufbau
+// (Reiter → Bühne → Instrument → Parameter):
+//   1. Akkorde & Umkehrungen (alle Griffbrett-Akkordtypen, Grundstellung bis
+//      3. Umkehrung, Slash-Notation, Fingersatz rechte Hand, Akkord & Arpeggio)
+//   2. Akkord finden (Tasten frei antippen → Live-Erkennung wie im Freien Spiel)
+//   3. Tonleitern & Modi (Charaktertöne, Schrittformel, Auf-/Abwärts & Begleitakkord)
+// Das Markup steht statisch in index.html. Nutzt FB_CHORD_QUALITIES & FB_SCALES
+// (js/fretboard.js) sowie Notennamen, Mini-Notensystem & Akkordanalyse aus js/freeplay.js.
 // =====================================================
 "use strict";
 
 const PG_MIN_MIDI = 48; // C3
 const PG_MAX_MIDI = 76; // E5 (29 Tasten = 17 weiße Tasten: jede 9er-Umkehrung passt)
 const PG_BLACK_PCS = new Set([1, 3, 6, 8, 10]);
+const PG_WHITE_KEY_COUNT = 17;
+const PG_REVERSE_MAX_NOTES = 7;
 
 const PG_ASCII_NOTES = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
-const PG_SHARP_LABELS_INTL = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-const PG_FLAT_LABELS_INTL  = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
-const PG_FLAT_ROOTS = new Set([1, 3, 5, 8, 10]); // Db, Eb, F, Ab, Bb bevorzugen b-Vorzeichen
 
 const PG_INTERVAL_LABELS = {
   0: "1",
@@ -38,24 +38,31 @@ const PG_INTERVAL_LABELS = {
 };
 
 let _pgPlayTimers = [];
+let _pgBound = false;
 
 function getPianoGuideState() {
   if (!state.pianoGuideState) {
     state.pianoGuideState = {
-      tab: "chords",      // "chords" | "scales" | "reverse"
-      rootPc: 0,          // 0..11
-      qualityId: "maj",   // ID aus FB_CHORD_QUALITIES
-      inversion: 0,       // 0..3
-      scaleId: "major",   // ID aus FB_SCALES
-      showIntervals: false,
-      reverseMidis: []    // sortierte MIDI-Nummern
+      tab: "chords",       // "chords" | "reverse" | "scales"
+      rootPc: 0,           // 0..11
+      qualityId: "maj",    // ID aus FB_CHORD_QUALITIES
+      inversion: 0,        // 0..3
+      scaleId: "major",    // ID aus FB_SCALES
+      labelMode: "notes",  // "notes" | "intervals" | "fingers"
+      reverseMidis: []     // sortierte MIDI-Nummern
     };
   }
   const pg = state.pianoGuideState;
   if (!["chords", "scales", "reverse"].includes(pg.tab)) pg.tab = "chords";
   pg.rootPc = ((parseInt(pg.rootPc, 10) || 0) % 12 + 12) % 12;
+  if (!["notes", "intervals", "fingers"].includes(pg.labelMode)) pg.labelMode = "notes";
   if (!Array.isArray(pg.reverseMidis)) pg.reverseMidis = [];
   return pg;
+}
+
+function pgText(key, fallback) {
+  const txt = typeof getStaticI18nText === "function" ? getStaticI18nText(key) : null;
+  return txt || fallback;
 }
 
 function clearPianoGuideTimers() {
@@ -76,10 +83,23 @@ function pgMidiToAsciiNote(midi) {
   return `${PG_ASCII_NOTES[pc]}${oct}`;
 }
 
+// Gleiche Vorzeichen-Logik wie Griffbrett & Freies Spiel
+function getPianoPreferFlat(rootPc, qualityId = "") {
+  if (typeof getFreeplayPreferFlatForRoot === "function") return getFreeplayPreferFlatForRoot(rootPc, qualityId);
+  return [1, 3, 5, 8, 10].includes(((rootPc % 12) + 12) % 12);
+}
+
+// Notennamen folgen der Notations-Einstellung (deutsch: Cis/Es/H, international: C♯/E♭/B)
 function pgFormatPc(pc, preferFlat = true) {
+  if (typeof formatFreeplayPitchClass === "function") return formatFreeplayPitchClass(pc, preferFlat);
   const idx = ((pc % 12) + 12) % 12;
-  const raw = preferFlat ? PG_FLAT_LABELS_INTL[idx] : PG_SHARP_LABELS_INTL[idx];
-  return typeof formatNnsPitch === "function" ? formatNnsPitch(raw) : raw;
+  return (preferFlat
+    ? ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"]
+    : ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"])[idx];
+}
+
+function pgFormatMidi(midi, preferFlat = true) {
+  return `${pgFormatPc(midi, preferFlat)}${Math.floor(midi / 12) - 1}`;
 }
 
 function pgGetChordQualityDef(qualityId) {
@@ -205,7 +225,7 @@ function computePianoChordVoicing(rootPc, qualityId, inversionIdx = 0) {
     notes = notes.map(n => ({ ...n, midi: n.midi + 12 }));
   }
 
-  const preferFlat = PG_FLAT_ROOTS.has(safeRoot) || q.id === "min" || q.id === "m7" || q.id === "dim" || q.id === "dim7" || q.id === "m7b5";
+  const preferFlat = getPianoPreferFlat(safeRoot, q.id);
   const rootLabel = pgFormatPc(safeRoot, preferFlat);
   const baseSymbol = `${rootLabel}${q.suffix || ""}`;
   const bassPc = ((notes[0].midi % 12) + 12) % 12;
@@ -242,7 +262,7 @@ function computePianoChordVoicing(rootPc, qualityId, inversionIdx = 0) {
 function computePianoScaleNotes(rootPc, scaleId) {
   const safeRoot = ((rootPc % 12) + 12) % 12;
   const scale = pgGetScaleDef(scaleId);
-  const preferFlat = PG_FLAT_ROOTS.has(safeRoot) || Boolean(scale.isMinor);
+  const preferFlat = getPianoPreferFlat(safeRoot, scale.isMinor ? "min" : "maj");
   const baseMidi = PG_MIN_MIDI + safeRoot;
   const runMidis = [...scale.intervals, 12].map(off => baseMidi + off);
 
@@ -265,9 +285,9 @@ function computePianoScaleNotes(rootPc, scaleId) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   for (let i = 0; i < fullSteps.length - 1; i++) {
     const diff = fullSteps[i + 1] - fullSteps[i];
-    if (diff === 1) stepTokens.push(lang === "de" ? "H" : "H");
+    if (diff === 1) stepTokens.push("H");
     else if (diff === 2) stepTokens.push(lang === "de" ? "G" : "W");
-    else if (diff === 3) stepTokens.push(lang === "de" ? "1½" : "1½");
+    else if (diff === 3) stepTokens.push("1½");
     else stepTokens.push(String(diff));
   }
 
@@ -330,7 +350,7 @@ function identifyPianoChordsFromMidis(selectedMidis) {
       const qRank = qualities.indexOf(q);
       score -= qRank * 0.4;
 
-      const preferFlat = PG_FLAT_ROOTS.has(rootPc) || q.id === "min" || q.id === "m7" || q.id === "dim" || q.id === "dim7" || q.id === "m7b5";
+      const preferFlat = getPianoPreferFlat(rootPc, q.id);
       const rootLabel = pgFormatPc(rootPc, preferFlat);
       const baseSymbol = `${rootLabel}${q.suffix || ""}`;
       const bassLabel = pgFormatPc(bassPc, preferFlat);
@@ -357,10 +377,10 @@ function identifyPianoChordsFromMidis(selectedMidis) {
   return candidates.slice(0, 6);
 }
 
+// ---------- Klang ----------
+
 function playPianoGuideNote(midi, durSec = 1.0) {
-  if (typeof prepareAudioNonBlocking === "function") {
-    prepareAudioNonBlocking();
-  }
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
   const noteName = pgMidiToAsciiNote(midi);
   if (typeof audioEngine !== "undefined") {
     if (typeof audioEngine.playInstrumentSample === "function") {
@@ -369,15 +389,14 @@ function playPianoGuideNote(midi, durSec = 1.0) {
       audioEngine.playStep([noteName], durSec, null, "melody");
     }
   }
-  flashPianoGuideKey(midi, 320);
+  if (typeof markSessionActivity === "function") markSessionActivity();
+  flashPianoGuideKey(midi, 260);
 }
 
 function playPianoGuideChord(midis, arpeggio = false) {
   if (!Array.isArray(midis) || !midis.length) return;
   clearPianoGuideTimers();
-  if (typeof prepareAudioNonBlocking === "function") {
-    prepareAudioNonBlocking();
-  }
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
   if (!arpeggio) {
     const names = midis.map(pgMidiToAsciiNote);
     if (typeof audioEngine !== "undefined") {
@@ -387,601 +406,513 @@ function playPianoGuideChord(midis, arpeggio = false) {
         audioEngine.playStep(names, 1.4, null, "cadence");
       }
     }
-    midis.forEach(m => flashPianoGuideKey(m, 550));
+    if (typeof markSessionActivity === "function") markSessionActivity();
+    midis.forEach(m => flashPianoGuideKey(m, 420));
     return;
   }
-
   midis.forEach((m, idx) => {
-    const tid = setTimeout(() => {
-      playPianoGuideNote(m, 0.95);
-    }, idx * 145);
-    _pgPlayTimers.push(tid);
+    _pgPlayTimers.push(setTimeout(() => {
+      if (state.currentView !== "piano-guide") return;
+      playPianoGuideNote(m, idx === midis.length - 1 ? 1.2 : 0.9);
+    }, idx * 150));
   });
 }
 
-function playPianoGuideScale(runMidis, descending = false) {
+// Tonleiter auf- und wieder abwärts (Grundton oben nur einmal)
+function playPianoGuideScale(runMidis) {
   if (!Array.isArray(runMidis) || !runMidis.length) return;
   clearPianoGuideTimers();
-  const seq = descending ? runMidis.slice().reverse() : runMidis.slice();
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+  const seq = runMidis.concat(runMidis.slice(0, -1).reverse());
   seq.forEach((m, idx) => {
-    const tid = setTimeout(() => {
-      playPianoGuideNote(m, idx === seq.length - 1 ? 0.95 : 0.42);
-    }, idx * 185);
-    _pgPlayTimers.push(tid);
+    _pgPlayTimers.push(setTimeout(() => {
+      if (state.currentView !== "piano-guide") return;
+      playPianoGuideNote(m, idx === seq.length - 1 ? 1.1 : 0.42);
+    }, idx * 190));
   });
 }
 
-function flashPianoGuideKey(midi, ms = 320) {
-  const el = document.querySelector(`#pianoGuideToolContent [data-pg-midi="${midi}"]`);
+function flashPianoGuideKey(midi, ms = 260) {
+  const el = document.querySelector(`#pgKeyboardHost [data-pg-midi="${midi}"]`);
   if (!el) return;
-  el.classList.remove("pg-key-flash");
+  el.classList.remove("is-pressed");
   void el.offsetWidth;
-  el.classList.add("pg-key-flash");
-  setTimeout(() => el.classList.remove("pg-key-flash"), ms);
+  el.classList.add("is-pressed");
+  setTimeout(() => el.classList.remove("is-pressed"), ms);
 }
 
+// ---------- Ansicht ----------
+
 /**
- * Baut die interaktive 29-Tasten-Klaviatur (C3–E5, 17 weiße Tasten).
- * Immer dir="ltr" (Klaviatur verläuft auch in RTL-Sprachen von tief links nach hoch rechts).
+ * Baut die Klaviatur C3–E5 (17 weiße Tasten) im Stil des Freien Spiels.
+ * keyMeta: Map midi → { role: "root" | "tone" | "char", label }
+ * Immer LTR (Klaviatur verläuft auch in RTL-Sprachen von tief links nach hoch rechts).
  */
-function renderPianoGuideKeyboardHTML(keyMetaMap, showIntervals = false) {
+function renderPianoGuideKeyboard(keyMeta) {
+  const host = document.getElementById("pgKeyboardHost");
+  if (!host) return;
   const whites = [];
   const blacks = [];
   let whiteIdx = 0;
+  const blackWidthPct = (100 / PG_WHITE_KEY_COUNT) * 0.62;
 
   for (let midi = PG_MIN_MIDI; midi <= PG_MAX_MIDI; midi++) {
     const pc = midi % 12;
-    const isBlack = PG_BLACK_PCS.has(pc);
-    const meta = keyMetaMap.get(midi) || null;
-    const oct = Math.floor(midi / 12) - 1;
-    const noteLabel = meta?.noteName || pgFormatPc(pc, true);
-    const badgeText = meta
-      ? (showIntervals && meta.intervalLabel ? meta.intervalLabel : noteLabel)
-      : (pc === 0 ? `C${oct}` : "");
-    const roleClass = meta
-      ? (meta.isRoot ? " is-root" : (meta.isChar ? " is-char" : " is-active"))
+    const meta = keyMeta.get(midi) || null;
+    const roleCls = meta
+      ? (meta.role === "root" ? " is-active is-root-key" : (meta.role === "char" ? " is-active is-char-key" : " is-active"))
       : "";
-    const bassClass = meta?.isBass && !meta?.isRoot ? " is-bass" : "";
+    const ariaName = pgFormatMidi(midi, [1, 3, 6, 8, 10].includes(pc) ? true : false);
 
-    if (!isBlack) {
+    if (!PG_BLACK_PCS.has(pc)) {
+      const isC = pc === 0;
+      const label = meta ? meta.label : (isC ? `C${Math.floor(midi / 12) - 1}` : "");
       whites.push(`
-        <button type="button"
-                class="pg-key pg-white${roleClass}${bassClass}"
-                data-pg-midi="${midi}"
-                aria-label="${escapeHtml(noteLabel)}${oct}"
-                aria-pressed="${Boolean(meta)}">
-          ${badgeText ? `<span class="pg-key-badge">${escapeHtml(badgeText)}</span>` : ""}
-        </button>
-      `);
+        <button type="button" class="freeplay-kb-white pg-key${isC ? " is-c-key" : ""}${roleCls}" data-pg-midi="${midi}" aria-label="${escapeHtml(ariaName)}" aria-pressed="${Boolean(meta)}">
+          ${label ? `<span class="freeplay-kb-white-label">${escapeHtml(label)}</span>` : ""}
+        </button>`);
       whiteIdx++;
     } else {
-      // Position relativ zu 17 weißen Tasten (in %)
-      const leftPct = ((whiteIdx - 0.31) / 17) * 100;
+      const label = meta ? meta.label : "";
       blacks.push(`
-        <button type="button"
-                class="pg-key pg-black${roleClass}${bassClass}"
-                data-pg-midi="${midi}"
-                style="left:${leftPct.toFixed(3)}%"
-                aria-label="${escapeHtml(noteLabel)}${oct}"
-                aria-pressed="${Boolean(meta)}">
-          ${badgeText ? `<span class="pg-key-badge">${escapeHtml(badgeText)}</span>` : ""}
-        </button>
-      `);
+        <button type="button" class="freeplay-kb-black pg-key${roleCls}" data-pg-midi="${midi}" style="left:${((whiteIdx / PG_WHITE_KEY_COUNT) * 100).toFixed(3)}%;width:${blackWidthPct.toFixed(3)}%" aria-label="${escapeHtml(ariaName)}" aria-pressed="${Boolean(meta)}">
+          ${label ? `<span class="freeplay-kb-black-label">${escapeHtml(label)}</span>` : ""}
+        </button>`);
     }
   }
 
-  return `
-    <div class="pg-keyboard-scroll" id="pgKeyboardScroll" dir="ltr" data-no-swipe="true">
-      <div class="pg-keyboard" role="group" aria-label="${escapeHtml(tr("Klaviatur C3 bis E5", "Piano keyboard C3 to E5", {
-        fr: "Clavier de Do3 à Mi5", es: "Teclado de Do3 a Mi5", it: "Tastiera da Do3 a Mi5",
-        pl: "Klawiatura od C3 do E5", tr: "C3 – E5 Piyano Klavyesi", uk: "Клавіатура від C3 до E5",
-        ur: "پیانو کی بورڈ C3 سے E5", ar: "لوحة مفاتيح البيانو من C3 إلى E5"
-      }))}">
-        <div class="pg-whites">${whites.join("")}</div>
-        <div class="pg-blacks">${blacks.join("")}</div>
-      </div>
-    </div>
-  `;
+  host.innerHTML = `
+    <div class="freeplay-kb pg-kb" role="group" aria-label="${escapeHtml(tr("Klaviatur C3 bis E5", "Piano keyboard C3 to E5", {
+      fr: "Clavier de Do3 à Mi5", es: "Teclado de Do3 a Mi5", it: "Tastiera da Do3 a Mi5",
+      pl: "Klawiatura od C3 do E5", tr: "C3 – E5 Piyano Klavyesi", uk: "Клавіатура від C3 до E5",
+      ur: "پیانو کی بورڈ C3 سے E5", ar: "لوحة مفاتيح البيانو من C3 إلى E5"
+    }))}">
+      ${whites.join("")}
+      ${blacks.join("")}
+    </div>`;
 }
 
 function centerPianoGuideKeyboardOnMidis(midis) {
   const scroller = document.getElementById("pgKeyboardScroll");
   if (!scroller || !Array.isArray(midis) || !midis.length) return;
   if (scroller.scrollWidth <= scroller.clientWidth + 2) return;
-  const firstEl = scroller.querySelector(`[data-pg-midi="${midis[0]}"]`);
-  const lastEl = scroller.querySelector(`[data-pg-midi="${midis[midis.length - 1]}"]`);
+  const sorted = midis.slice().sort((a, b) => a - b);
+  const firstEl = scroller.querySelector(`[data-pg-midi="${sorted[0]}"]`);
+  const lastEl = scroller.querySelector(`[data-pg-midi="${sorted[sorted.length - 1]}"]`);
   if (!firstEl || !lastEl) return;
-  const centerX = (firstEl.offsetLeft + lastEl.offsetLeft + lastEl.offsetWidth) / 2;
-  scroller.scrollLeft = Math.max(0, Math.round(centerX - scroller.clientWidth / 2));
+  const left = Math.min(firstEl.offsetLeft, lastEl.offsetLeft);
+  const right = Math.max(firstEl.offsetLeft + firstEl.offsetWidth, lastEl.offsetLeft + lastEl.offsetWidth);
+  const target = Math.round((left + right) / 2 - scroller.clientWidth / 2);
+  scroller.scrollTo({ left: Math.max(0, target), behavior: prefersReducedMotion() ? "auto" : "smooth" });
 }
 
-function renderPianoGuideView() {
-  const container = document.getElementById("pianoGuideToolContent");
-  if (!container) return;
+function renderPianoGuideRootGrid(hostId, activePc) {
+  const host = document.getElementById(hostId);
+  if (!host) return;
+  host.innerHTML = Array.from({ length: 12 }, (_, pc) => {
+    const active = pc === activePc;
+    const label = pgFormatPc(pc, [3, 8, 10].includes(pc));
+    return `<button type="button" class="fb-root-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-pg-root="${pc}">${escapeHtml(label)}</button>`;
+  }).join("");
+}
 
-  const pg = getPianoGuideState();
-  const qualities = typeof FB_CHORD_QUALITIES !== "undefined" ? FB_CHORD_QUALITIES : [];
-  const scales = typeof FB_SCALES !== "undefined" ? FB_SCALES : [];
+function renderPianoGuideQualityGrid(pg) {
+  const host = document.getElementById("pgQualityGrid");
+  if (!host || typeof FB_CHORD_QUALITIES === "undefined") return;
+  host.innerHTML = FB_CHORD_QUALITIES.map(q => {
+    const active = q.id === pg.qualityId;
+    const lbl = q.id === "maj" ? tr(q.btn, q.btnEn) : q.btn;
+    return `<button type="button" class="fb-quality-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-pg-quality="${q.id}" title="${escapeHtml(getFretboardQualityLabel(q) || lbl)}">${escapeHtml(lbl)}</button>`;
+  }).join("");
+}
 
-  const tabChordsLbl = tr("Akkorde", "Chords", {
-    fr: "Accords", es: "Acordes", it: "Accordi", pl: "Akordy",
-    tr: "Akorlar", uk: "Акорди", ur: "کورڈز", ar: "التآلفات"
+function renderPianoGuideScaleGrid(pg) {
+  const host = document.getElementById("pgScaleTypeGrid");
+  if (!host || typeof FB_SCALES === "undefined") return;
+  host.innerHTML = FB_SCALES.map(sc => {
+    const active = sc.id === pg.scaleId;
+    return `
+      <button type="button" class="fb-scale-btn${active ? " active" : ""}" role="radio" aria-checked="${active}" data-pg-scale="${sc.id}">
+        <span class="fb-scale-btn-name">${escapeHtml(tr(sc.de, sc.en))}</span>
+        <span class="fb-scale-btn-formula" dir="ltr">${escapeHtml(sc.degrees.join("–"))}</span>
+      </button>`;
+  }).join("");
+}
+
+function renderPianoGuideNotePills(items) {
+  const row = document.getElementById("pgNotesRow");
+  if (!row) return;
+  if (!items.length) {
+    row.innerHTML = `<span class="freeplay-notes-placeholder">${escapeHtml(tr("Noch keine Töne ausgewählt", "No notes selected yet"))}</span>`;
+    return;
+  }
+  row.innerHTML = items.map(it => `
+    <button type="button" class="freeplay-note-pill${it.isRoot ? " is-root" : ""}" data-pg-pill-midi="${it.midi}" dir="ltr">
+      <span>${escapeHtml(it.label)}</span>
+      ${it.role ? `<span class="freeplay-note-pill-role">${escapeHtml(it.role)}</span>` : ""}
+    </button>
+  `).join("");
+}
+
+function setPianoGuideStage({ badge, badgeClass, title, sub }) {
+  const badgeEl = document.getElementById("pgTypeBadge");
+  if (badgeEl) {
+    badgeEl.textContent = badge;
+    badgeEl.className = `k-card-tag ${badgeClass}`;
+  }
+  const titleEl = document.getElementById("pgMainTitle");
+  if (titleEl) titleEl.textContent = title;
+  const subEl = document.getElementById("pgSubInfo");
+  if (subEl) subEl.textContent = sub;
+}
+
+function setPianoGuideActions({ primary, secondary, primaryDisabled = false, secondaryDisabled = false, showClear = false }) {
+  const pLbl = document.getElementById("pgPrimaryLabel");
+  const sLbl = document.getElementById("pgSecondaryLabel");
+  const pBtn = document.getElementById("pgPrimaryBtn");
+  const sBtn = document.getElementById("pgSecondaryBtn");
+  const cBtn = document.getElementById("pgClearBtn");
+  if (pLbl) pLbl.textContent = primary;
+  if (sLbl) sLbl.textContent = secondary;
+  if (pBtn) pBtn.disabled = primaryDisabled;
+  if (sBtn) sBtn.disabled = secondaryDisabled;
+  if (cBtn) {
+    cBtn.classList.toggle("hidden", !showClear);
+    cBtn.disabled = !showClear;
+  }
+}
+
+function renderPianoGuideChordsTab(pg) {
+  const voicing = computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion);
+  pg.inversion = voicing.inversion;
+  const qLabel = typeof getFretboardQualityLabel === "function" ? getFretboardQualityLabel(voicing.quality) : (voicing.quality.de || "");
+  const fingers = voicing.fingering.split(" – ");
+  const preferFlat = getPianoPreferFlat(voicing.rootPc, voicing.quality.id);
+
+  setPianoGuideStage({
+    badge: voicing.inversion > 0 ? tr("Umkehrung", "Inversion") : tr("Akkord", "Chord"),
+    badgeClass: voicing.inversion > 0 ? "tag-lilac" : "tag-peach",
+    title: voicing.slashSymbol,
+    sub: `${qLabel} • ${getPianoInversionLabel(voicing.inversion)}`
   });
-  const tabScalesLbl = tr("Tonleitern", "Scales", {
-    fr: "Gammes", es: "Escalas", it: "Scale", pl: "Skale",
-    tr: "Gamlar", uk: "Гами", ur: "اسکیلز", ar: "السلالم"
+
+  const keyMeta = new Map();
+  voicing.tones.forEach((t, idx) => {
+    const label = pg.labelMode === "intervals" ? t.intervalLabel
+      : (pg.labelMode === "fingers" ? (fingers[idx] || "") : t.noteName);
+    keyMeta.set(t.midi, { role: t.isRoot ? "root" : "tone", label });
   });
-  const tabReverseLbl = tr("Rückwärtssuche", "Reverse Finder", {
-    fr: "Recherche inverse", es: "Buscador inverso", it: "Ricerca inversa", pl: "Wyszukiwarka",
-    tr: "Ters Arama", uk: "Пошук акорду", ur: "الٹا تلاش کنندہ", ar: "التعرّف العكسي"
-  });
+  renderPianoGuideKeyboard(keyMeta);
 
-  // Je nach aktivem Reiter Tasten-Markierungen & Body zusammenbauen
-  const keyMetaMap = new Map();
-  let focusMidis = [];
-  let tabSpecificHtml = "";
-
-  if (pg.tab === "chords") {
-    const voicing = computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion);
-    pg.inversion = voicing.inversion;
-    focusMidis = voicing.midis;
-    voicing.tones.forEach(t => keyMetaMap.set(t.midi, t));
-    const qLabel = typeof getFretboardQualityLabel === "function" ? getFretboardQualityLabel(voicing.quality) : (voicing.quality.de || "");
-
-    tabSpecificHtml = `
-      <div class="pg-summary-bar">
-        <div class="pg-summary-main">
-          <strong class="pg-chord-symbol" dir="ltr">${escapeHtml(voicing.slashSymbol)}</strong>
-          <span class="pg-chord-meta">${escapeHtml(qLabel)} · ${escapeHtml(getPianoInversionLabel(voicing.inversion))}</span>
-        </div>
-        <div class="pg-action-btns">
-          <button type="button" class="btn-tool" id="pgPlayChordBtn">${tr("▶ Akkord", "▶ Chord", {
-            fr: "▶ Accord", es: "▶ Acorde", it: "▶ Accordo", pl: "▶ Akord",
-            tr: "▶ Akor", uk: "▶ Акорд", ur: "▶ کورڈ", ar: "▶ التآلف"
-          })}</button>
-          <button type="button" class="btn-tool" id="pgPlayArpBtn">${tr("↗ Arpeggio", "↗ Arpeggio", {
-            fr: "↗ Arpège", es: "↗ Arpegio", it: "↗ Arpeggio", pl: "↗ Arpeggio",
-            tr: "↗ Arpej", uk: "↗ Арпеджіо", ur: "↗ آرپیجیو", ar: "↗ أربيجيو"
-          })}</button>
-        </div>
-      </div>
-
-      ${renderPianoGuideKeyboardHTML(keyMetaMap, pg.showIntervals)}
-
-      <div class="pg-info-strip">
-        <div class="pg-tone-chips">
-          ${voicing.tones.map(t => `
-            <span class="pg-tone-chip${t.isRoot ? " is-root" : ""}" dir="ltr">
-              <strong>${escapeHtml(t.noteName)}</strong>
-              <small>${escapeHtml(t.intervalLabel)}</small>
-            </span>
-          `).join("")}
-        </div>
-        <div class="pg-meta-right">
-          <span class="pg-finger-badge" dir="ltr">${tr("Rechte Hand:", "Right Hand:", {
-            fr: "Main droite :", es: "Mano derecha:", it: "Mano destra:", pl: "Prawa ręka:",
-            tr: "Sağ el:", uk: "Права рука:", ur: "دایاں ہاتھ:", ar: "اليد اليمنى:"
-          })} <strong>${escapeHtml(voicing.fingering)}</strong></span>
-          <button type="button" class="pg-label-toggle" id="pgLabelToggleBtn">
-            ${pg.showIntervals
-              ? tr("Tasten: Intervalle", "Keys: Intervals", {
-                fr: "Touches : Intervalles", es: "Teclas: Intervalos", it: "Tasti: Intervalli",
-                pl: "Klawisze: Interwały", tr: "Tuşlar: Aralıklar", uk: "Клавіші: Інтервали",
-                ur: "چابیاں: انٹرولز", ar: "المفاتيح: المسافات"
-              })
-              : tr("Tasten: Noten", "Keys: Notes", {
-                fr: "Touches : Notes", es: "Teclas: Notas", it: "Tasti: Note",
-                pl: "Klawisze: Nuty", tr: "Tuşlar: Notalar", uk: "Клавіші: Ноти",
-                ur: "چابیاں: نوٹس", ar: "المفاتيح: النغمات"
-              })}
-          </button>
-        </div>
-      </div>
-
-      <!-- Umkehrungen -->
-      <div class="drone-control-group">
-        <div class="drone-control-label">${tr("Umkehrung", "Inversion", {
-          fr: "Renversement", es: "Inversión", it: "Rivolto", pl: "Przewrót",
-          tr: "Çevrim", uk: "Обернення", ur: "الٹ پوزیشن", ar: "الانقلاب"
-        })}</div>
-        <div class="drone-pill-row">
-          ${Array.from({ length: voicing.maxInversion + 1 }, (_, i) => `
-            <button type="button"
-                    class="drone-pill-btn${i === voicing.inversion ? " active" : ""}"
-                    data-pg-inv="${i}"
-                    aria-pressed="${i === voicing.inversion}">${escapeHtml(getPianoInversionLabel(i))}</button>
-          `).join("")}
-        </div>
-      </div>
-
-      <!-- Grundton -->
-      <div class="drone-control-group">
-        <div class="drone-control-label">${tr("Grundton", "Root Note", {
-          fr: "Fondamentale", es: "Tónica", it: "Fondamentale", pl: "Dźwięk podstawowy",
-          tr: "Kök Ses", uk: "Основний тон", ur: "بنیادی سُر", ar: "النغمة الأساسية"
-        })}</div>
-        <div class="drone-note-grid" role="radiogroup">
-          ${Array.from({ length: 12 }, (_, pc) => `
-            <button type="button"
-                    class="drone-note-btn${pc === pg.rootPc ? " active" : ""}"
-                    data-pg-root="${pc}"
-                    role="radio"
-                    aria-checked="${pc === pg.rootPc}"
-                    dir="ltr">${escapeHtml(pgFormatPc(pc, true))}</button>
-          `).join("")}
-        </div>
-      </div>
-
-      <!-- Akkordtyp -->
-      <div class="drone-control-group">
-        <div class="drone-control-label">${tr("Akkordtyp", "Chord Type", {
-          fr: "Type d’accord", es: "Tipo de acorde", it: "Tipo di accordo", pl: "Rodzaj akordu",
-          tr: "Akor Türü", uk: "Тип акорду", ur: "کورڈ کی قسم", ar: "نوع التآلف"
-        })}</div>
-        <div class="pg-quality-grid">
-          ${qualities.map(q => {
-            const btnLbl = tr(q.btn, q.btnEn || q.btn);
-            const active = q.id === pg.qualityId;
-            return `
-              <button type="button"
-                      class="pg-quality-btn${active ? " active" : ""}"
-                      data-pg-quality="${q.id}"
-                      aria-pressed="${active}"
-                      dir="ltr">${escapeHtml(btnLbl)}</button>
-            `;
-          }).join("")}
-        </div>
-      </div>
-    `;
-  } else if (pg.tab === "scales") {
-    const sc = computePianoScaleNotes(pg.rootPc, pg.scaleId);
-    focusMidis = sc.runMidis;
-    // Alle Oktaven auf der 29-Tasten-Klaviatur einfärben
-    for (let midi = PG_MIN_MIDI; midi <= PG_MAX_MIDI; midi++) {
-      const info = sc.pcMap.get(midi % 12);
-      if (info) {
-        keyMetaMap.set(midi, {
-          midi,
-          pc: info.pc,
-          noteName: info.noteName,
-          intervalLabel: info.degree,
-          isRoot: info.isRoot,
-          isChar: info.isChar,
-          isBass: false
-        });
-      }
-    }
-    const scaleTitle = `${sc.rootLabel} ${tr(sc.scale.de, sc.scale.en)}`;
-
-    tabSpecificHtml = `
-      <div class="pg-summary-bar">
-        <div class="pg-summary-main">
-          <strong class="pg-chord-symbol">${escapeHtml(scaleTitle)}</strong>
-          <span class="pg-chord-meta" dir="ltr">${escapeHtml(sc.stepFormula)}</span>
-        </div>
-        <div class="pg-action-btns">
-          <button type="button" class="btn-tool" id="pgPlayScaleUpBtn">${tr("↗ Aufwärts", "↗ Ascending", {
-            fr: "↗ Ascendante", es: "↗ Ascendente", it: "↗ Ascendente", pl: "↗ W górę",
-            tr: "↗ Çıkıcı", uk: "↗ Вгору", ur: "↗ اوپر کی طرف", ar: "↗ صعوداً"
-          })}</button>
-          <button type="button" class="btn-tool" id="pgPlayScaleDownBtn">${tr("↘ Abwärts", "↘ Descending", {
-            fr: "↘ Descendante", es: "↘ Descendente", it: "↘ Discendente", pl: "↘ W dół",
-            tr: "↘ İnici", uk: "↘ Вниз", ur: "↘ نیچے کی طرف", ar: "↘ هبوطاً"
-          })}</button>
-          <button type="button" class="btn-tool" id="pgPlayScaleChordBtn">${tr("▶ Begleitakkord", "▶ Backing Chord", {
-            fr: "▶ Accord d’appui", es: "▶ Acorde base", it: "▶ Accordo base", pl: "▶ Akord bazowy",
-            tr: "▶ Eşlik akoru", uk: "▶ Акорд ладу", ur: "▶ ساتھی کورڈ", ar: "▶ التآلف المرافق"
-          })}</button>
-        </div>
-      </div>
-
-      ${renderPianoGuideKeyboardHTML(keyMetaMap, pg.showIntervals)}
-
-      <div class="pg-info-strip">
-        <div class="pg-tone-chips">
-          ${sc.scale.intervals.map((off, idx) => {
-            const pc = (sc.rootPc + off) % 12;
-            const info = sc.pcMap.get(pc);
-            return `
-              <span class="pg-tone-chip${info.isRoot ? " is-root" : (info.isChar ? " is-char" : "")}" dir="ltr">
-                <strong>${escapeHtml(info.noteName)}</strong>
-                <small>${escapeHtml(sc.scale.degrees[idx] || "")}</small>
-              </span>
-            `;
-          }).join("")}
-        </div>
-        <div class="pg-meta-right">
-          <button type="button" class="pg-label-toggle" id="pgLabelToggleBtn">
-            ${pg.showIntervals
-              ? tr("Tasten: Stufen", "Keys: Degrees", {
-                fr: "Touches : Degrés", es: "Teclas: Grados", it: "Tasti: Gradi",
-                pl: "Klawisze: Stopnie", tr: "Tuşlar: Dereceler", uk: "Клавіші: Щаблі",
-                ur: "چابیاں: درجات", ar: "المفاتيح: الدرجات"
-              })
-              : tr("Tasten: Noten", "Keys: Notes", {
-                fr: "Touches : Notes", es: "Teclas: Notas", it: "Tasti: Note",
-                pl: "Klawisze: Nuty", tr: "Tuşlar: Notalar", uk: "Клавіші: Ноти",
-                ur: "چابیاں: نوٹس", ar: "المفاتيح: النغمات"
-              })}
-          </button>
-        </div>
-      </div>
-
-      <!-- Grundton -->
-      <div class="drone-control-group">
-        <div class="drone-control-label">${tr("Grundton", "Root Note", {
-          fr: "Fondamentale", es: "Tónica", it: "Fondamentale", pl: "Dźwięk podstawowy",
-          tr: "Kök Ses", uk: "Основний тон", ur: "بنیادی سُر", ar: "النغمة الأساسية"
-        })}</div>
-        <div class="drone-note-grid" role="radiogroup">
-          ${Array.from({ length: 12 }, (_, pc) => `
-            <button type="button"
-                    class="drone-note-btn${pc === pg.rootPc ? " active" : ""}"
-                    data-pg-root="${pc}"
-                    role="radio"
-                    aria-checked="${pc === pg.rootPc}"
-                    dir="ltr">${escapeHtml(pgFormatPc(pc, true))}</button>
-          `).join("")}
-        </div>
-      </div>
-
-      <!-- Tonleiter / Modus -->
-      <div class="drone-control-group">
-        <div class="drone-control-label">${tr("Tonleiter / Modus", "Scale / Mode", {
-          fr: "Gamme / Mode", es: "Escala / Modo", it: "Scala / Modo", pl: "Skala / Modus",
-          tr: "Gam / Mod", uk: "Гама / Лад", ur: "اسکیل / موڈ", ar: "السلم / المقام"
-        })}</div>
-        <div class="drone-pill-row">
-          ${scales.map(s => `
-            <button type="button"
-                    class="drone-pill-btn${s.id === pg.scaleId ? " active" : ""}"
-                    data-pg-scale="${s.id}"
-                    aria-pressed="${s.id === pg.scaleId}">${escapeHtml(tr(s.de, s.en))}</button>
-          `).join("")}
-        </div>
-      </div>
-    `;
-  } else {
-    // Rückwärtssuche (Reverse Chord Finder)
-    const selected = pg.reverseMidis.slice().sort((a, b) => a - b);
-    focusMidis = selected.length ? selected : [60];
-    selected.forEach((midi, idx) => {
-      const pc = midi % 12;
-      keyMetaMap.set(midi, {
-        midi,
-        pc,
-        noteName: pgFormatPc(pc, true),
-        intervalLabel: pgFormatPc(pc, true),
-        isRoot: idx === 0,
-        isChar: false,
-        isBass: idx === 0
-      });
-    });
-    const matches = identifyPianoChordsFromMidis(selected);
-
-    tabSpecificHtml = `
-      <div class="pg-summary-bar">
-        <div class="pg-summary-main">
-          <strong class="pg-chord-symbol">${selected.length
-            ? escapeHtml(selected.map(m => pgFormatPc(m % 12, true)).join(" – "))
-            : escapeHtml(tr("Tasten antippen …", "Tap piano keys …", {
-              fr: "Touchez des touches …", es: "Pulsa teclas …", it: "Tocca i tasti …",
-              pl: "Dotknij klawiszy …", tr: "Tuşlara dokun …", uk: "Натисніть клавіші …",
-              ur: "چابیاں دبائیں …", ar: "اضغط على المفاتيح …"
-            }))}</strong>
-          <span class="pg-chord-meta">${tr(
-            "Tippe mindestens 2 Tasten an, um Akkorde und Umkehrungen live zu erkennen.",
-            "Tap at least 2 keys to detect chords and inversions live.",
-            {
-              fr: "Touchez au moins 2 touches pour identifier accords et renversements en direct.",
-              es: "Pulsa al menos 2 teclas para detectar acordes e inversiones en directo.",
-              it: "Tocca almeno 2 tasti per riconoscere accordi e rivolti dal vivo.",
-              pl: "Dotknij co najmniej 2 klawiszy, aby rozpoznać akordy i przewroty.",
-              tr: "Akorları ve çevrimleri canlı tanımak için en az 2 tuşa dokun.",
-              uk: "Натисніть щонайменше 2 клавіші, щоб визначити акорди й обернення.",
-              ur: "کورڈز اور انورژنز پہچاننے کے لیے کم از کم 2 چابیاں دبائیں۔",
-              ar: "اضغط على مفتاحين على الأقل للتعرّف الفوري على التآلفات والانقلابات."
-            }
-          )}</span>
-        </div>
-        <div class="pg-action-btns">
-          <button type="button" class="btn-tool" id="pgReversePlayBtn"${selected.length ? "" : " disabled"}>${tr("▶ Zusammen hören", "▶ Hear Together", {
-            fr: "▶ Écouter ensemble", es: "▶ Escuchar juntos", it: "▶ Ascolta insieme", pl: "▶ Posłuchaj razem",
-            tr: "▶ Birlikte dinle", uk: "▶ Послухати разом", ur: "▶ اکٹھے سنیں", ar: "▶ استمع معاً"
-          })}</button>
-          <button type="button" class="btn-tool" id="pgReverseClearBtn"${selected.length ? "" : " disabled"}>${tr("Leeren", "Clear", {
-            fr: "Effacer", es: "Limpiar", it: "Pulisci", pl: "Wyczyść",
-            tr: "Temizle", uk: "Очистити", ur: "صاف کریں", ar: "مسح"
-          })}</button>
-        </div>
-      </div>
-
-      ${renderPianoGuideKeyboardHTML(keyMetaMap, false)}
-
-      <div class="pg-reverse-results">
-        ${selected.length < 2
-          ? `<div class="pg-reverse-empty">${tr("Wähle 2 oder mehr Tasten auf der Klaviatur oben.", "Select 2 or more keys on the keyboard above.", {
-            fr: "Sélectionnez au moins 2 touches sur le clavier ci-dessus.",
-            es: "Selecciona 2 o más teclas en el teclado de arriba.",
-            it: "Seleziona 2 o più tasti sulla tastiera qui sopra.",
-            pl: "Zaznacz 2 lub więcej klawiszy na klawiaturze powyżej.",
-            tr: "Yukarıdaki klavyeden 2 veya daha fazla tuş seç.",
-            uk: "Виберіть 2 або більше клавіш на клавіатурі вище.",
-            ur: "اوپر کی بورڈ پر 2 یا زیادہ چابیاں منتخب کریں۔",
-            ar: "اختر مفتاحين أو أكثر على لوحة المفاتيح أعلاه."
-          })}</div>`
-          : matches.length === 0
-            ? `<div class="pg-reverse-empty">${tr("Keine Standard-Akkordform erkannt – probiere einen Ton hinzuzufügen oder wegzunehmen.", "No standard chord matched — try adding or removing a note.", {
-              fr: "Aucun accord standard reconnu — essayez d’ajouter ou retirer une note.",
-              es: "No se reconoció ningún acorde estándar; prueba añadir o quitar una nota.",
-              it: "Nessun accordo standard riconosciuto: prova ad aggiungere o togliere una nota.",
-              pl: "Nie rozpoznano standardowego akordu — spróbuj dodać lub usunąć dźwięk.",
-              tr: "Standart bir akor eşleşmedi — bir nota eklemeyi veya çıkarmayı dene.",
-              uk: "Стандартного акорду не знайдено — спробуйте додати або прибрати ноту.",
-              ur: "کوئی معیاری کورڈ نہیں ملا — کوئی سُر شامل یا کم کر کے دیکھیں۔",
-              ar: "لم يتم التعرّف على تآلف قياسي — جرّب إضافة نغمة أو إزالتها."
-            })}</div>`
-            : matches.map((m, idx) => `
-              <button type="button" class="pg-match-card${idx === 0 ? " is-best" : ""}"
-                      data-pg-jump-root="${m.rootPc}"
-                      data-pg-jump-quality="${m.qualityId}"
-                      data-pg-jump-inv="${m.inversionIdx}">
-                <span class="pg-match-symbol" dir="ltr">${escapeHtml(m.slashSymbol)}</span>
-                <span class="pg-match-meta">${escapeHtml(m.qualityLabel)}${!m.isRootInBass ? ` · ${escapeHtml(m.inversionLabel)}` : ""}</span>
-                <span class="pg-match-arrow" aria-hidden="true">→</span>
-              </button>
-            `).join("")}
-      </div>
-    `;
+  renderPianoGuideNotePills(voicing.tones.map(t => ({
+    midi: t.midi,
+    label: pgFormatMidi(t.midi, preferFlat),
+    role: t.intervalLabel,
+    isRoot: t.isRoot
+  })));
+  if (typeof renderFreeplayMiniStaff === "function") {
+    renderFreeplayMiniStaff(voicing.midis, voicing.rootPc, preferFlat, "pgStaffBox");
   }
 
-  container.innerHTML = `
-    <section class="k-card pg-card">
-      <div class="pg-header-row">
-        <span class="k-card-tag tag-peach">${tr("Klaviatur-Nachschlagewerk", "Piano Reference", {
-          fr: "Référence clavier", es: "Referencia de piano", it: "Guida tastiera",
-          pl: "Przewodnik klawiatury", tr: "Piyano Rehberi", uk: "Довідник клавіатури",
-          ur: "پیانو رہنما", ar: "مرجع البيانو"
-        })}</span>
-        <div class="nns-mode-toggle pg-tab-bar" role="tablist">
-          <button type="button" class="nns-mode-btn${pg.tab === "chords" ? " active" : ""}" data-pg-tab="chords" role="tab" aria-selected="${pg.tab === "chords"}">${escapeHtml(tabChordsLbl)}</button>
-          <button type="button" class="nns-mode-btn${pg.tab === "scales" ? " active" : ""}" data-pg-tab="scales" role="tab" aria-selected="${pg.tab === "scales"}">${escapeHtml(tabScalesLbl)}</button>
-          <button type="button" class="nns-mode-btn${pg.tab === "reverse" ? " active" : ""}" data-pg-tab="reverse" role="tab" aria-selected="${pg.tab === "reverse"}">${escapeHtml(tabReverseLbl)}</button>
-        </div>
-      </div>
-      ${tabSpecificHtml}
-    </section>
-  `;
-
-  bindPianoGuideViewEvents(container, focusMidis);
-  requestAnimationFrame(() => centerPianoGuideKeyboardOnMidis(focusMidis));
-}
-
-function bindPianoGuideViewEvents(container) {
-  const pg = getPianoGuideState();
-
-  container.querySelectorAll("[data-pg-tab]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      clearPianoGuideTimers();
-      const nextTab = btn.dataset.pgTab;
-      if (nextTab && pg.tab !== nextTab) {
-        pg.tab = nextTab;
-        renderPianoGuideView();
-      }
-    });
+  setPianoGuideActions({
+    primary: pgText("freeplay.playChord", "▶ Akkord"),
+    secondary: pgText("freeplay.playArp", "↗ Arpeggio")
   });
 
-  // Tasten-Klicks
-  container.querySelectorAll("[data-pg-midi]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const midi = parseInt(btn.dataset.pgMidi || "60", 10);
+  const readout = document.getElementById("pgFingerReadout");
+  if (readout) {
+    readout.classList.remove("hidden");
+    readout.textContent = `${pgText("pg.rightHand", "Rechte Hand")}: ${fingers.join(" · ")}`;
+  }
+
+  const invHost = document.getElementById("pgInversionPills");
+  if (invHost) {
+    invHost.classList.remove("hidden");
+    invHost.innerHTML = Array.from({ length: voicing.maxInversion + 1 }, (_, i) => {
+      const active = i === voicing.inversion;
+      return `<button type="button" class="fb-voicing-pill${active ? " active" : ""}" role="radio" aria-checked="${active}" data-pg-inv="${i}">${escapeHtml(getPianoInversionLabel(i))}</button>`;
+    }).join("");
+  }
+
+  return voicing.midis;
+}
+
+function renderPianoGuideReverseTab(pg) {
+  const selected = pg.reverseMidis.slice().sort((a, b) => a - b);
+  const analysis = typeof analyzeFreeplayMidis === "function" ? analyzeFreeplayMidis(selected) : null;
+
+  if (!selected.length || !analysis) {
+    setPianoGuideStage({
+      badge: tr("Umkehrsuche", "Reverse Finder"),
+      badgeClass: "tag-lilac",
+      title: pgText("pg.emptyTitle", "Tippe Tasten an"),
+      sub: pgText("pg.emptySub", "Wähle Töne auf der Klaviatur – hier erscheint live der erkannte Akkord.")
+    });
+  } else {
+    setPianoGuideStage(analysis);
+  }
+
+  const roleByMidi = new Map((analysis?.noteRoles || []).map(n => [n.midi, n]));
+  const keyMeta = new Map();
+  selected.forEach(midi => {
+    const info = roleByMidi.get(midi);
+    const label = pg.labelMode === "intervals" ? (info?.role || "") : (info?.label?.replace(/-?\d+$/, "") || pgFormatPc(midi, true));
+    keyMeta.set(midi, { role: info?.isRoot && selected.length >= 2 ? "root" : "tone", label });
+  });
+  renderPianoGuideKeyboard(keyMeta);
+
+  renderPianoGuideNotePills((analysis?.noteRoles || []).map(n => ({ midi: n.midi, label: n.label, role: n.role, isRoot: n.isRoot })));
+  if (typeof renderFreeplayMiniStaff === "function") {
+    renderFreeplayMiniStaff(selected, analysis?.rootPc ?? null, Boolean(analysis?.preferFlat), "pgStaffBox");
+  }
+
+  // Erkannte Akkorde direkt im Akkord-Reiter (mit passender Umkehrung) öffnen
+  const altRow = document.getElementById("pgAltRow");
+  if (altRow) {
+    const matches = selected.length >= 2 ? identifyPianoChordsFromMidis(selected).slice(0, 4) : [];
+    if (matches.length) {
+      altRow.classList.remove("hidden");
+      altRow.innerHTML = `
+        <span class="fb-alt-label">${escapeHtml(pgText("pg.openAsChord", "Im Akkord-Reiter öffnen:"))}</span>
+        ${matches.map(m => `
+          <button type="button" class="fb-alt-chip" dir="ltr" data-pg-jump-root="${m.rootPc}" data-pg-jump-quality="${m.qualityId}" data-pg-jump-inv="${m.inversionIdx}">${escapeHtml(m.slashSymbol)} →</button>
+        `).join("")}`;
+    } else {
+      altRow.classList.add("hidden");
+      altRow.innerHTML = "";
+    }
+  }
+
+  setPianoGuideActions({
+    primary: pgText("freeplay.playChord", "▶ Akkord"),
+    secondary: pgText("freeplay.playArp", "↗ Arpeggio"),
+    primaryDisabled: selected.length === 0,
+    secondaryDisabled: selected.length < 2,
+    showClear: selected.length > 0
+  });
+
+  document.getElementById("pgFingerReadout")?.classList.add("hidden");
+  const invHost = document.getElementById("pgInversionPills");
+  if (invHost) {
+    invHost.classList.add("hidden");
+    invHost.innerHTML = "";
+  }
+  return selected.length ? selected : [60];
+}
+
+function renderPianoGuideScalesTab(pg) {
+  const sc = computePianoScaleNotes(pg.rootPc, pg.scaleId);
+  const scaleName = tr(sc.scale.de, sc.scale.en);
+
+  setPianoGuideStage({
+    badge: tr("Tonleiter", "Scale"),
+    badgeClass: "tag-sage",
+    title: `${sc.rootLabel} ${scaleName}`,
+    sub: sc.stepFormula
+  });
+
+  // Ganze Klaviatur einfärben: Grundton, Charaktertöne, übrige Leitertöne
+  const keyMeta = new Map();
+  for (let midi = PG_MIN_MIDI; midi <= PG_MAX_MIDI; midi++) {
+    const info = sc.pcMap.get(midi % 12);
+    if (!info) continue;
+    keyMeta.set(midi, {
+      role: info.isRoot ? "root" : (info.isChar ? "char" : "tone"),
+      label: pg.labelMode === "intervals" ? info.degree : info.noteName
+    });
+  }
+  renderPianoGuideKeyboard(keyMeta);
+
+  renderPianoGuideNotePills(sc.scale.intervals.map(off => {
+    const info = sc.pcMap.get((sc.rootPc + off) % 12);
+    return { midi: PG_MIN_MIDI + sc.rootPc + off, label: info.noteName, role: info.degree, isRoot: info.isRoot };
+  }));
+  if (typeof renderFreeplayMiniStaff === "function") {
+    const flats = sc.scale.degrees.map(deg => deg.includes("♭") ? true : (deg.includes("♯") ? false : sc.preferFlat)).concat([sc.preferFlat]);
+    renderFreeplayMiniStaff(sc.runMidis, sc.rootPc, sc.preferFlat, "pgStaffBox", {
+      octaveShift: 12,
+      forceTreble: true,
+      spreadHorizontal: true,
+      perNotePreferFlat: flats
+    });
+  }
+
+  setPianoGuideActions({
+    primary: tr("▶ Tonleiter spielen", "▶ Play Scale"),
+    secondary: tr("▶ Begleit-Akkord", "▶ Backing Chord")
+  });
+
+  document.getElementById("pgFingerReadout")?.classList.add("hidden");
+  const invHost = document.getElementById("pgInversionPills");
+  if (invHost) {
+    invHost.classList.add("hidden");
+    invHost.innerHTML = "";
+  }
+  return sc.runMidis;
+}
+
+function renderPianoGuideView(options = {}) {
+  if (!document.getElementById("viewPianoGuide")) return;
+  initPianoGuideEventListeners();
+  const pg = getPianoGuideState();
+
+  // Finger-Beschriftung gibt es nur bei Akkorden
+  const effectiveMode = pg.tab !== "chords" && pg.labelMode === "fingers" ? "notes" : pg.labelMode;
+  if (effectiveMode !== pg.labelMode) pg.labelMode = effectiveMode;
+
+  document.querySelectorAll("#viewPianoGuide [data-pg-tab]").forEach(btn => {
+    const active = btn.dataset.pgTab === pg.tab;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", String(active));
+  });
+  document.querySelectorAll("#viewPianoGuide [data-pg-label-mode]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.pgLabelMode === pg.labelMode);
+    btn.setAttribute("aria-pressed", String(btn.dataset.pgLabelMode === pg.labelMode));
+  });
+  document.getElementById("pgFingerModeBtn")?.classList.toggle("hidden", pg.tab !== "chords");
+
+  document.getElementById("pgChordParamsCard")?.classList.toggle("hidden", pg.tab !== "chords");
+  document.getElementById("pgReverseParamsCard")?.classList.toggle("hidden", pg.tab !== "reverse");
+  document.getElementById("pgScaleParamsCard")?.classList.toggle("hidden", pg.tab !== "scales");
+  if (pg.tab !== "reverse") document.getElementById("pgAltRow")?.classList.add("hidden");
+
+  const hint = document.getElementById("pgKbHint");
+  if (hint) {
+    hint.textContent = pg.tab === "reverse"
+      ? pgText("pg.hintReverse", "Tippe Tasten an – nochmal tippen nimmt sie weg.")
+      : pgText("pg.hintPlay", "Tippe Tasten zum Anhören.");
+  }
+
+  let focusMidis;
+  if (pg.tab === "chords") {
+    renderPianoGuideRootGrid("pgChordRootGrid", pg.rootPc);
+    renderPianoGuideQualityGrid(pg);
+    focusMidis = renderPianoGuideChordsTab(pg);
+  } else if (pg.tab === "scales") {
+    renderPianoGuideRootGrid("pgScaleRootGrid", pg.rootPc);
+    renderPianoGuideScaleGrid(pg);
+    focusMidis = renderPianoGuideScalesTab(pg);
+  } else {
+    focusMidis = renderPianoGuideReverseTab(pg);
+  }
+
+  if (options.autoScroll !== false) {
+    requestAnimationFrame(() => centerPianoGuideKeyboardOnMidis(focusMidis));
+  }
+}
+
+function jumpPianoGuideToChord(rootPc, qualityId, inversion) {
+  const pg = getPianoGuideState();
+  pg.rootPc = ((rootPc % 12) + 12) % 12;
+  pg.qualityId = qualityId || "maj";
+  pg.inversion = Math.max(0, parseInt(inversion, 10) || 0);
+  pg.tab = "chords";
+  renderPianoGuideView();
+  playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
+}
+
+function initPianoGuideEventListeners() {
+  if (_pgBound) return;
+  const view = document.getElementById("viewPianoGuide");
+  if (!view) return;
+  _pgBound = true;
+
+  // Alle Knöpfe per Delegation, da Raster & Klaviatur neu aufgebaut werden
+  view.addEventListener("click", (e) => {
+    const pg = getPianoGuideState();
+    const el = e.target.closest("button");
+    if (!el || !view.contains(el)) return;
+
+    if (el.dataset.pgTab) {
+      if (pg.tab !== el.dataset.pgTab) {
+        clearPianoGuideTimers();
+        pg.tab = el.dataset.pgTab;
+        renderPianoGuideView();
+      }
+      return;
+    }
+    if (el.dataset.pgLabelMode) {
+      pg.labelMode = el.dataset.pgLabelMode;
+      renderPianoGuideView({ autoScroll: false });
+      return;
+    }
+    if (el.dataset.pgMidi) {
+      const midi = Number(el.dataset.pgMidi);
       playPianoGuideNote(midi, 0.95);
       if (pg.tab === "reverse") {
         const idx = pg.reverseMidis.indexOf(midi);
         if (idx >= 0) pg.reverseMidis.splice(idx, 1);
-        else if (pg.reverseMidis.length < 7) pg.reverseMidis.push(midi);
+        else if (pg.reverseMidis.length < PG_REVERSE_MAX_NOTES) pg.reverseMidis.push(midi);
         pg.reverseMidis.sort((a, b) => a - b);
-        renderPianoGuideView();
+        renderPianoGuideView({ autoScroll: false });
+        flashPianoGuideKey(midi, 260);
       }
-    });
-  });
-
-  // Grundton
-  container.querySelectorAll("[data-pg-root]").forEach(btn => {
-    btn.addEventListener("click", () => {
+      return;
+    }
+    if (el.dataset.pgPillMidi) {
+      playPianoGuideNote(Number(el.dataset.pgPillMidi), 0.95);
+      return;
+    }
+    if (el.dataset.pgRoot) {
       clearPianoGuideTimers();
-      pg.rootPc = parseInt(btn.dataset.pgRoot || "0", 10);
+      pg.rootPc = Number(el.dataset.pgRoot);
       renderPianoGuideView();
-      if (pg.tab === "chords") {
-        playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
-      }
-    });
-  });
-
-  // Akkordtyp
-  container.querySelectorAll("[data-pg-quality]").forEach(btn => {
-    btn.addEventListener("click", () => {
+      if (pg.tab === "chords") playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
+      return;
+    }
+    if (el.dataset.pgQuality) {
       clearPianoGuideTimers();
-      pg.qualityId = btn.dataset.pgQuality || "maj";
+      pg.qualityId = el.dataset.pgQuality;
       pg.inversion = 0;
       renderPianoGuideView();
       playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
-    });
-  });
-
-  // Umkehrung
-  container.querySelectorAll("[data-pg-inv]").forEach(btn => {
-    btn.addEventListener("click", () => {
+      return;
+    }
+    if (el.dataset.pgInv) {
       clearPianoGuideTimers();
-      pg.inversion = parseInt(btn.dataset.pgInv || "0", 10);
+      pg.inversion = Number(el.dataset.pgInv);
       renderPianoGuideView();
       playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
-    });
-  });
-
-  // Tonleiter
-  container.querySelectorAll("[data-pg-scale]").forEach(btn => {
-    btn.addEventListener("click", () => {
+      return;
+    }
+    if (el.dataset.pgScale) {
       clearPianoGuideTimers();
-      pg.scaleId = btn.dataset.pgScale || "major";
+      pg.scaleId = el.dataset.pgScale;
       renderPianoGuideView();
-    });
-  });
-
-  // Noten / Intervalle umschalten
-  container.querySelector("#pgLabelToggleBtn")?.addEventListener("click", () => {
-    pg.showIntervals = !pg.showIntervals;
-    renderPianoGuideView();
-  });
-
-  // Audio-Buttons
-  container.querySelector("#pgPlayChordBtn")?.addEventListener("click", () => {
-    playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
-  });
-
-  container.querySelector("#pgPlayArpBtn")?.addEventListener("click", () => {
-    playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, true);
-  });
-
-  container.querySelector("#pgPlayScaleUpBtn")?.addEventListener("click", () => {
-    playPianoGuideScale(computePianoScaleNotes(pg.rootPc, pg.scaleId).runMidis, false);
-  });
-
-  container.querySelector("#pgPlayScaleDownBtn")?.addEventListener("click", () => {
-    playPianoGuideScale(computePianoScaleNotes(pg.rootPc, pg.scaleId).runMidis, true);
-  });
-
-  container.querySelector("#pgPlayScaleChordBtn")?.addEventListener("click", () => {
-    const sc = computePianoScaleNotes(pg.rootPc, pg.scaleId);
-    const compId = sc.scale.companion || "maj";
-    playPianoGuideChord(computePianoChordVoicing(pg.rootPc, compId, 0).midis, false);
-  });
-
-  container.querySelector("#pgReversePlayBtn")?.addEventListener("click", () => {
-    if (pg.reverseMidis.length) playPianoGuideChord(pg.reverseMidis, false);
-  });
-
-  container.querySelector("#pgReverseClearBtn")?.addEventListener("click", () => {
-    clearPianoGuideTimers();
-    pg.reverseMidis = [];
-    renderPianoGuideView();
-  });
-
-  // Sprung aus Rückwärtssuche direkt in den Akkord-Reiter
-  container.querySelectorAll("[data-pg-jump-quality]").forEach(btn => {
-    btn.addEventListener("click", () => {
+      return;
+    }
+    if (el.dataset.pgJumpQuality) {
       clearPianoGuideTimers();
-      pg.rootPc = parseInt(btn.dataset.pgJumpRoot || "0", 10);
-      pg.qualityId = btn.dataset.pgJumpQuality || "maj";
-      pg.inversion = parseInt(btn.dataset.pgJumpInv || "0", 10);
-      pg.tab = "chords";
-      renderPianoGuideView();
-      playPianoGuideChord(computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis, false);
-    });
+      jumpPianoGuideToChord(Number(el.dataset.pgJumpRoot), el.dataset.pgJumpQuality, Number(el.dataset.pgJumpInv));
+      return;
+    }
+
+    if (el.id === "pgPrimaryBtn" || el.id === "pgSecondaryBtn") {
+      const isPrimary = el.id === "pgPrimaryBtn";
+      if (pg.tab === "scales") {
+        const sc = computePianoScaleNotes(pg.rootPc, pg.scaleId);
+        if (isPrimary) playPianoGuideScale(sc.runMidis);
+        else playPianoGuideChord(computePianoChordVoicing(pg.rootPc, sc.scale.companion || "maj", 0).midis, false);
+      } else {
+        const midis = pg.tab === "chords"
+          ? computePianoChordVoicing(pg.rootPc, pg.qualityId, pg.inversion).midis
+          : pg.reverseMidis.slice().sort((a, b) => a - b);
+        playPianoGuideChord(midis, !isPrimary);
+      }
+      return;
+    }
+    if (el.id === "pgClearBtn") {
+      clearPianoGuideTimers();
+      pg.reverseMidis = [];
+      renderPianoGuideView({ autoScroll: false });
+    }
   });
 }
 
 function openPianoGuideView(returnView = "tools") {
   state.pianoGuideReturnView = returnView;
+  if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+    try { audioEngine.prefetchStem("piano"); } catch (_) {}
+  }
   switchView("piano-guide");
 }
