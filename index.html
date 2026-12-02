@@ -1335,39 +1335,44 @@
           </div>
         </div>
 
-        <div class="account-field">
-          <label class="account-label" for="profileNameInput" data-i18n="space.nameLabel">Rufname für die Begrüßung</label>
-          <input id="profileNameInput" class="account-input" type="text" maxlength="24" placeholder="z. B. Dein Name (optional)" data-i18n-placeholder="space.namePlaceholder">
-        </div>
+        <details class="account-disclosure account-profile-disclosure" id="spaceProfileEditDisclosure">
+          <summary data-i18n="space.profileEditSummary">Profil bearbeiten</summary>
+          <div class="account-disclosure-body">
+            <div class="account-field">
+              <label class="account-label" for="profileNameInput" data-i18n="space.nameLabel">Rufname für die Begrüßung</label>
+              <input id="profileNameInput" class="account-input" type="text" maxlength="24" placeholder="z. B. Dein Name (optional)" data-i18n-placeholder="space.namePlaceholder">
+            </div>
 
-        <div class="account-field">
-          <span class="account-label" id="profileRoleLabel" data-i18n="space.roleLabel">Deine Rolle</span>
-          <div id="profileRoleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-        </div>
+            <div class="account-field">
+              <span class="account-label" id="profileRoleLabel" data-i18n="space.roleLabel">Deine Rolle</span>
+              <div id="profileRoleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+            </div>
 
-        <div class="account-field">
-          <span class="account-label" data-i18n="space.instrumentsLabel">Deine Instrumente</span>
-          <div id="profileInstrumentsGroup" class="profile-multi-dropdown-host"></div>
-        </div>
+            <div class="account-field">
+              <span class="account-label" data-i18n="space.instrumentsLabel">Deine Instrumente</span>
+              <div id="profileInstrumentsGroup" class="profile-multi-dropdown-host"></div>
+            </div>
 
-        <div class="account-field">
-          <span class="account-label" data-i18n="space.focusLabel">Trainings-Schwerpunkte</span>
-          <div id="profileFocusGroup" class="profile-multi-dropdown-host"></div>
-          <div id="spaceFocusSuggestionRow" class="account-focus-suggestion hidden"></div>
-        </div>
+            <div class="account-field">
+              <span class="account-label" data-i18n="space.focusLabel">Trainings-Schwerpunkte</span>
+              <div id="profileFocusGroup" class="profile-multi-dropdown-host"></div>
+              <div id="spaceFocusSuggestionRow" class="account-focus-suggestion hidden"></div>
+            </div>
 
-        <div id="profileTitleField" class="account-field hidden">
-          <span class="account-label" id="profileTitleLabel">Freigeschalteter Profil-Titel</span>
-          <div id="profileTitleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-        </div>
+            <div id="profileTitleField" class="account-field hidden">
+              <span class="account-label" id="profileTitleLabel">Freigeschalteter Profil-Titel</span>
+              <div id="profileTitleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+            </div>
 
-        <div id="profileAccessoryField" class="account-field hidden">
-          <span class="account-label" data-i18n="space.accessoryLabel">Lauscher-Look</span>
-          <div id="profileAccessoryGroup" class="profile-multi-dropdown-host"></div>
-        </div>
+            <div id="profileAccessoryField" class="account-field hidden">
+              <span class="account-label" data-i18n="space.accessoryLabel">Lauscher-Look</span>
+              <div id="profileAccessoryGroup" class="profile-multi-dropdown-host"></div>
+            </div>
+          </div>
+        </details>
       </section>
 
-      <!-- 1b. Übe-Überblick: Kalender & „Gerade knifflig“ (js/practice-insights.js) -->
+      <!-- 2. Übe-Überblick: Kalender & „Gerade knifflig“ (js/practice-insights.js) -->
       <section class="account-card" id="spaceOverviewCard">
         <div class="account-card-head">
           <div>
@@ -1384,7 +1389,26 @@
         </div>
       </section>
 
-      <!-- 2. Prüfungsverlauf & Bestwerte -->
+      <!-- 3. Meilensteine (lokal, optional & abschaltbar) -->
+      <section class="account-card" id="spaceAchievementsCard">
+        <div class="account-card-head ach-card-head">
+          <div>
+            <div class="ach-title-row">
+              <h3 data-i18n="space.achievementsTitle">Meilensteine</h3>
+              <span id="spaceAchievementsCountBadge" class="ach-count-badge">0 / 20</span>
+            </div>
+            <p class="account-card-sub" data-i18n="space.achievementsSub">Kleine musikalische Erinnerungen – 100 % lokal, ohne Zwang und jederzeit abschaltbar.</p>
+          </div>
+          <div class="btn-group ach-toggle-group" role="group" aria-label="Meilensteine anzeigen" data-i18n-aria="space.achievementsToggleAria">
+            <button type="button" class="opt-btn active" data-achievements-toggle="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
+            <button type="button" class="opt-btn" data-achievements-toggle="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
+          </div>
+        </div>
+        <p id="spaceAchievementsHiddenNote" class="ach-hidden-note hidden"></p>
+        <div id="spaceAchievementsBody" class="ach-body"></div>
+      </section>
+
+      <!-- 4. Prüfungsverlauf & Bestwerte -->
       <section class="account-card" id="spaceExamHistoryCard">
         <div class="account-card-head">
           <div>
@@ -1410,25 +1434,6 @@
         <div id="spaceExamHistoryFooter" class="exam-history-footer hidden">
           <button type="button" class="btn-tool" id="toggleAllExamHistoryBtn"></button>
         </div>
-      </section>
-
-      <!-- 2b. Meilensteine (lokal, optional & abschaltbar) -->
-      <section class="account-card" id="spaceAchievementsCard">
-        <div class="account-card-head ach-card-head">
-          <div>
-            <div class="ach-title-row">
-              <h3 data-i18n="space.achievementsTitle">Meilensteine</h3>
-              <span id="spaceAchievementsCountBadge" class="ach-count-badge">0 / 20</span>
-            </div>
-            <p class="account-card-sub" data-i18n="space.achievementsSub">Kleine musikalische Erinnerungen – 100 % lokal, ohne Zwang und jederzeit abschaltbar.</p>
-          </div>
-          <div class="btn-group ach-toggle-group" role="group" aria-label="Meilensteine anzeigen" data-i18n-aria="space.achievementsToggleAria">
-            <button type="button" class="opt-btn active" data-achievements-toggle="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn" data-achievements-toggle="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
-          </div>
-        </div>
-        <p id="spaceAchievementsHiddenNote" class="ach-hidden-note hidden"></p>
-        <div id="spaceAchievementsBody" class="ach-body"></div>
       </section>
 
       <!-- 3. Meine Übe-Mixe (Favoriten zum Direktstart) -->

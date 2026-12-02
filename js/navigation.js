@@ -1505,6 +1505,9 @@ function switchView(targetView, options = {}) {
     renderHomeProfileGreeting();
     renderHomeQuickMixBar();
   } else if (targetView === "space") {
+    if (typeof syncSpaceProfileEditDisclosure === "function") {
+      syncSpaceProfileEditDisclosure();
+    }
     renderProfileAccountView();
   } else if (targetView === "category" && typeof refreshCategoryNodeProgress === "function") {
     refreshCategoryNodeProgress();

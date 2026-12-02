@@ -1197,6 +1197,44 @@ function renderProfileMultiDropdown({
   restoreProfileDropdownFocus(containerEl, key, focusSnapshot);
 }
 
+const PROFILE_EDIT_DROPDOWN_KEYS = new Set([
+  "profile-role",
+  "instruments",
+  "focus",
+  "profile-title",
+  "accessory"
+]);
+let _spaceProfileEditUserToggled = false;
+
+function shouldAutoOpenProfileEdit(profile) {
+  if (!profile || typeof profile !== "object") return false;
+  return !String(profile.name || "").trim() && profile.hasPracticed === false;
+}
+
+function syncSpaceProfileEditDisclosure(options = {}) {
+  const disc = document.getElementById("spaceProfileEditDisclosure");
+  if (!disc) return;
+  if (options.force) {
+    _spaceProfileEditUserToggled = false;
+  } else if (_spaceProfileEditUserToggled) {
+    return;
+  }
+  const shouldOpen = shouldAutoOpenProfileEdit(state.profile);
+  disc.open = shouldOpen;
+  if (!shouldOpen) disc.removeAttribute?.("open");
+}
+
+function openSpaceProfileEditDisclosure(scrollToEl) {
+  const disc = document.getElementById("spaceProfileEditDisclosure");
+  if (disc && !disc.open) {
+    disc.open = true;
+    _spaceProfileEditUserToggled = true;
+  }
+  if (scrollToEl && typeof scrollToEl.scrollIntoView === "function") {
+    scrollToEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
 function renderProfileAccountView() {
   const p = state.profile || createDefaultProfile();
   rotateMascotSlot("spaceMascotSvg", "idle", true, { slot: "space", forceRotate: true });
@@ -2626,6 +2664,7 @@ function performFullAppReset() {
     backupDisc.open = false;
     backupDisc.removeAttribute?.("open");
   }
+  syncSpaceProfileEditDisclosure({ force: true });
   const resetBtn = document.getElementById("resetProfileBtn");
   if (resetBtn) {
     resetBtn.textContent = tr("Konto zurücksetzen", "Reset Account");

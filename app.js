@@ -161,6 +161,9 @@ document.addEventListener("DOMContentLoaded", () => {
   state.updateHeaderSubtext();
   renderHomeProfileGreeting();
   renderProfileAccountView();
+  if (typeof syncSpaceProfileEditDisclosure === "function") {
+    syncSpaceProfileEditDisclosure({ force: true });
+  }
   populateMixCreatorControls();
 
   pickRandomQuote();
@@ -434,6 +437,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("spaceBackupDisclosure")?.addEventListener("toggle", (e) => {
     if (!e?.target?.open) hideProfileExportChooser();
+  });
+  const profileEditDisc = document.getElementById("spaceProfileEditDisclosure");
+  profileEditDisc?.querySelector("summary")?.addEventListener("click", () => {
+    _spaceProfileEditUserToggled = true;
+  });
+  profileEditDisc?.addEventListener("toggle", (e) => {
+    if (!e?.target?.open && _openProfileDropdownKey && PROFILE_EDIT_DROPDOWN_KEYS.has(_openProfileDropdownKey)) {
+      _openProfileDropdownKey = null;
+      renderProfileAccountView();
+    }
   });
   document.getElementById("importProfileBtn")?.addEventListener("click", () => {
     const input = document.getElementById("importProfileFile");

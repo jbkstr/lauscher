@@ -2584,6 +2584,16 @@ runTest("Klaviatur-Nachschlagewerk: Akkord-Umkehrungen, 9er-Voicings, Skalen & R
   assert.ok(revAm7.length > 0 && revAm7[0].symbol === "Am7" && revAm7[0].isRootInBass);
 });
 
+runTest("Konto: Profil-Bearbeiten startet nur für neue Nutzer ohne Namen offen", () => {
+  assert.equal(typeof sb.shouldAutoOpenProfileEdit, "function");
+  assert.equal(sb.shouldAutoOpenProfileEdit({ name: "", hasPracticed: false }), true);
+  assert.equal(sb.shouldAutoOpenProfileEdit({ name: "   ", hasPracticed: false }), true);
+  assert.equal(sb.shouldAutoOpenProfileEdit({ name: "Lena", hasPracticed: false }), false);
+  assert.equal(sb.shouldAutoOpenProfileEdit({ name: "", hasPracticed: true }), false);
+  assert.equal(sb.shouldAutoOpenProfileEdit({ name: "Lena", hasPracticed: true }), false);
+  assert.equal(sb.shouldAutoOpenProfileEdit(null), false);
+});
+
 // Ergebnis-Ausgabe
 const failed = results.filter(r => !r.ok);
 for (const r of results) {

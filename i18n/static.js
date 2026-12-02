@@ -3448,6 +3448,18 @@ registerColocatedStatic({
     tr: "Puan Baskısı Yok",
     ar: "بلا نقاط"
   },
+  "space.profileEditSummary": {
+    de: "Profil bearbeiten",
+    en: "Edit Profile",
+    fr: "Modifier le profil",
+    es: "Editar perfil",
+    it: "Modifica profilo",
+    pl: "Edytuj profil",
+    uk: "Редагувати профіль",
+    ur: "پروفائل میں ترمیم کریں",
+    tr: "Profili düzenle",
+    ar: "تعديل الملف الشخصي"
+  },
   "space.profileTitleDefault": {
     de: "Dein Musiker-Profil",
     en: "Your Musician Profile",

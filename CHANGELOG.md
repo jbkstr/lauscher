@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - About window: link icons now cycle evenly through sage, peach and lilac.
 - Home screen: the header title shows the brand name “Lauscher” again instead of “Exercises” (the bottom tab keeps its label).
 - Home screen: the floating “Continue” button, which covered category cards while scrolling, is now a “Continue with …” row inside the welcome card. It names the exercise and level you will continue with; before your first exercise it reads “Your first step” and starts level 1 of your first training focus (all-round: ascending intervals).
+- Account tab: the profile form (name, role, instruments, focus, title) now sits in a collapsible “Edit Profile” section inside the compact profile card (open by default only before your first exercise if no name is set), bringing your Practice overview and Milestones straight to the top ahead of Exam history, Practice mixes, Colour designer and Local & Private.
 
 **Added**
 - **Practice overview** in your account: a calm month calendar of your practice days (darker dots on days with more solved tasks, browse back up to 12 months, week start and layout follow your language incl. RTL).

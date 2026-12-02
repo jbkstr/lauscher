@@ -7960,6 +7960,15 @@ body,
   border-top: 1px solid var(--border-soft);
 }
 
+.account-profile-disclosure {
+  margin-top: 0.12rem;
+  background: var(--surface-white);
+}
+
+.account-profile-disclosure .account-disclosure-body {
+  padding-top: 0.55rem;
+}
+
 /* Was die Profil-Sicherung enthält */
 .account-backup-contents {
   margin: 0.45rem 0 0;
