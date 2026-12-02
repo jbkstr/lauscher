@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Changed**
+- About window: refreshed app description in all 10 languages (covers ear training & theory topics, exams, knowledge hub and tools); the “Support Lauscher” (Ko-fi) link is hidden for now (`ABOUT_SUPPORT_ENABLED = false`) and the links heading is now “Contact & Legal”.
+
 ## 0.23.0-beta (Build 23) – 2026-12-02
 
 **Added**

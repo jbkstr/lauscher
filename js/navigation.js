@@ -148,8 +148,9 @@ const LAUSCHER_CONTACT_EMAIL = "lauscher.privacy772@passfwd.com";
 // „App bewerten“ erst einblenden, wenn Lauscher in den App-Stores ist (dann Store-Link in handleAboutAction ergänzen).
 const ABOUT_RATE_ENABLED = false;
 // Freiwillige Unterstützung (Ko-fi). Bei späterer Store-Einreichung prüfen, ob externe Links zulässig sind.
+// Vorerst ausgeblendet; zum Reaktivieren auf true setzen (dann auch „about.linksHeading“ wieder um „Unterstützung“ ergänzen).
 const LAUSCHER_SUPPORT_URL = "https://ko-fi.com/lauscher";
-const ABOUT_SUPPORT_ENABLED = true;
+const ABOUT_SUPPORT_ENABLED = false;
 
 function handleAboutAction(action) {
   document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");

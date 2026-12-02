@@ -6869,28 +6869,28 @@ registerColocatedStatic({
     ar: "الإصدار"
   },
   "about.description": {
-    de: "Lauscher ist dein ruhiger, werbe- und trackingfreier Begleiter für musikalisches Gehörtraining, Notenlesen, Musiktheorie, Einsingen und Studio-Hören – komplett lokal auf deinem Gerät und ohne Punktedruck.",
-    en: "Lauscher is your calm, ad-free, and tracker-free companion for musical ear training, sight-reading, music theory, vocal warmup, and studio listening — running 100% locally on your device without score pressure.",
-    fr: "Lauscher est votre compagnon calme, sans publicité ni pistage, pour l'entraînement de l'oreille, la lecture de notes, la théorie musicale, l'échauffement vocal et l'écoute studio — 100 % en local sur votre appareil, sans pression de score.",
-    es: "Lauscher es tu compañero tranquilo, sin publicidad ni rastreo, para el entrenamiento auditivo, la lectura de notas, la teoría musical, el calentamiento vocal y la escucha de estudio: 100 % local en tu dispositivo y sin presión de puntuación.",
-    it: "Lauscher è il tuo compagno tranquillo, senza pubblicità né tracciamento, per l’allenamento dell’orecchio musicale, la lettura delle note, la teoria musicale, il riscaldamento vocale e l’ascolto da studio – completamente in locale sul tuo dispositivo e senza pressione da punteggio.",
-    pl: "Lauscher to Twój spokojny, wolny od reklam i śledzenia towarzysz do kształcenia słuchu, czytania nut, teorii muzyki, rozśpiewki i słuchania studyjnego — w 100% lokalnie na Twoim urządzeniu i bez presji punktów.",
-    uk: "Lauscher — ваш спокійний супутник без реклами та відстеження для розвитку музичного слуху, читання нот, теорії музики, розспівування та студійного слухання — повністю локально на вашому пристрої та без тиску балів.",
-    ur: "Lauscher موسیقی کی سماعت کی تربیت، نوٹ پڑھنے، میوزک تھیوری، ووکل وارم اپ اور اسٹوڈیو سننے کے لیے آپ کا پرسکون، اشتہارات اور ٹریکنگ سے پاک ساتھی ہے — بغیر کسی اسکور کے دباؤ کے مکمل طور پر آپ کے آلے پر۔",
-    tr: "Lauscher; kulak eğitimi, nota okuma, müzik teorisi, ses ısıtma ve stüdyo dinlemesi için sakin, reklamsız ve takipçisiz yol arkadaşındır — puan baskısı olmadan cihazında %100 yerel olarak çalışır.",
-    ar: "Lauscher هو رفيقك الهادئ والخالي من الإعلانات والتتبّع لتدريب الأذن الموسيقية، قراءة النوتة، نظريات الموسيقى، الإحماء الصوتي والاستماع الاستوديوي — يعمل محليًا 100% على جهازك دون أي ضغط للنقاط."
+    de: "Lauscher ist dein ruhiger Begleiter für Gehörbildung und Musiktheorie: Intervalle, Akkorde, Tonleitern, Rhythmus, Notenlesen, Singen und Studio-Hören – mit Prüfungen, Wissensbereich und Werkzeugen wie Tuner, Metronom und Quintenzirkel. Ohne Werbung, Konto und Tracking, komplett lokal auf deinem Gerät.",
+    en: "Lauscher is your calm companion for ear training and music theory: intervals, chords, scales, rhythm, sight-reading, singing, and studio listening – with exams, a knowledge hub, and tools like a tuner, metronome, and circle of fifths. No ads, no account, no tracking – everything runs locally on your device.",
+    fr: "Lauscher est votre compagnon serein pour l’éducation de l’oreille et la théorie musicale : intervalles, accords, gammes, rythme, lecture de notes, chant et écoute studio – avec des examens, un espace savoir et des outils comme un accordeur, un métronome et le cercle des quintes. Sans publicité, sans compte ni pistage, entièrement en local sur votre appareil.",
+    es: "Lauscher es tu compañero tranquilo para el entrenamiento auditivo y la teoría musical: intervalos, acordes, escalas, ritmo, lectura de notas, canto y escucha de estudio, con exámenes, un apartado de saber y herramientas como afinador, metrónomo y círculo de quintas. Sin anuncios, sin cuenta y sin rastreo, totalmente local en tu dispositivo.",
+    it: "Lauscher è il tuo compagno tranquillo per l’educazione dell’orecchio e la teoria musicale: intervalli, accordi, scale, ritmo, lettura delle note, canto e ascolto da studio – con esami, una sezione di sapere e strumenti come accordatore, metronomo e circolo delle quinte. Senza pubblicità, account o tracciamento, tutto in locale sul tuo dispositivo.",
+    pl: "Lauscher to Twój spokojny towarzysz do kształcenia słuchu i teorii muzyki: interwały, akordy, skale, rytm, czytanie nut, śpiew i słuchanie studyjne – z egzaminami, działem wiedzy i narzędziami takimi jak tuner, metronom i koło kwintowe. Bez reklam, konta i śledzenia, w całości lokalnie na Twoim urządzeniu.",
+    uk: "Lauscher — ваш спокійний супутник для розвитку слуху та вивчення теорії музики: інтервали, акорди, гами, ритм, читання нот, спів і студійне слухання — з іспитами, розділом знань та інструментами на кшталт тюнера, метронома й квінтового кола. Без реклами, облікового запису та відстеження, повністю локально на вашому пристрої.",
+    ur: "Lauscher سماعت کی تربیت اور میوزک تھیوری کے لیے آپ کا پرسکون ساتھی ہے: انٹرولز، کورڈز، اسکیلز، تال، نوٹ پڑھنا، گانا اور اسٹوڈیو سننا — امتحانات، علم کے حصے اور ٹیونر، میٹرونوم اور سرکل آف ففتھس جیسے اوزاروں کے ساتھ۔ نہ اشتہارات، نہ اکاؤنٹ، نہ ٹریکنگ — سب کچھ مکمل طور پر آپ کے آلے پر۔",
+    tr: "Lauscher, kulak eğitimi ve müzik teorisi için sakin yol arkadaşındır: aralıklar, akorlar, gamlar, ritim, nota okuma, şarkı söyleme ve stüdyo dinlemesi – sınavlar, bilgi bölümü ve akort cihazı, metronom ve beşliler çemberi gibi araçlarla. Reklam, hesap ve takip yok; her şey tamamen cihazında yerel olarak çalışır.",
+    ar: "Lauscher هو رفيقك الهادئ لتدريب الأذن الموسيقية ونظريات الموسيقى: الفواصل والأكوردات والسلالم والإيقاع وقراءة النوتة والغناء والاستماع الاستوديوي — مع اختبارات وقسم للمعرفة وأدوات مثل الموالف والمترونوم ودائرة الخامسات. بلا إعلانات ولا حساب ولا تتبّع، ويعمل محليًا بالكامل على جهازك."
   },
   "about.linksHeading": {
-    de: "Kontakt, Unterstützung & Rechtliches",
-    en: "Contact, Support & Legal",
-    fr: "Contact, soutien et mentions légales",
-    es: "Contacto, apoyo e información legal",
-    it: "Contatti, supporto e note legali",
-    pl: "Kontakt, wsparcie i informacje prawne",
-    uk: "Контакти, підтримка та правова інформація",
-    ur: "رابطہ، تعاون اور قانونی معلومات",
-    tr: "İletişim, Destek ve Yasal",
-    ar: "التواصل والدعم والشؤون القانونية"
+    de: "Kontakt & Rechtliches",
+    en: "Contact & Legal",
+    fr: "Contact et mentions légales",
+    es: "Contacto e información legal",
+    it: "Contatti e note legali",
+    pl: "Kontakt i informacje prawne",
+    uk: "Контакти та правова інформація",
+    ur: "رابطہ اور قانونی معلومات",
+    tr: "İletişim ve Yasal",
+    ar: "التواصل والشؤون القانونية"
   },
   "about.linkContact": {
     de: "Nachricht an den Entwickler / Kontakt",
