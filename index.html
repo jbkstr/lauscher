@@ -328,6 +328,50 @@
         </div>
       </div>
 
+      <!-- Optionaler Schritt (nur native Android-App): Lokale Erinnerung an die Tagesrunde -->
+      <div id="welcomeStepReminder" class="welcome-step hidden">
+        <h2 id="welcomeReminderTitle" class="welcome-step-title" data-i18n="welcome.reminderTitle">Erinnerung an deine Tagesrunde?</h2>
+        <p id="welcomeReminderSub" class="welcome-step-sub" data-i18n="welcome.reminderSub">Wenn du möchtest, erinnert dich Lauscher freundlich an deinen Wunschtagen – 100 % lokal auf deinem Gerät und jederzeit abschaltbar.</p>
+
+        <div class="welcome-panel">
+          <div class="btn-group" id="welcomeReminderToggleGroup" role="group" aria-label="Lokale Übe-Erinnerung ein- oder ausschalten" data-i18n-aria="settings.localReminderToggleAria">
+            <button type="button" class="opt-btn active" data-welcome-reminder-enabled="off" aria-pressed="true" data-i18n="welcome.reminderOptNo">Lieber ohne</button>
+            <button type="button" class="opt-btn" data-welcome-reminder-enabled="on" aria-pressed="false" data-i18n="welcome.reminderOptYes">Ja, erinnern</button>
+          </div>
+          <div id="welcomeReminderConfigWrap" class="settings-sub-field hidden">
+            <span class="account-label" data-i18n="settings.localReminderDaysLabel">Wochentage</span>
+            <div id="welcomeReminderDaysGroup" class="reminder-days-grid" role="group" aria-label="Wochentage" data-i18n-aria="settings.localReminderDaysLabel"></div>
+            <span class="account-label reminder-time-heading" data-i18n="settings.localReminderTimeLabel">Uhrzeit</span>
+            <div class="reminder-time-picker" id="welcomeReminderTimePicker" dir="ltr" role="group" aria-label="Uhrzeit" data-i18n-aria="settings.localReminderTimeLabel">
+              <div class="reminder-time-unit">
+                <button type="button" class="reminder-time-step-btn" data-reminder-step="hour" data-reminder-delta="-1" aria-label="Stunde verringern" data-i18n-aria="settings.localReminderHourDownAria">−</button>
+                <span id="welcomeReminderHourVal" class="reminder-time-val" aria-live="polite">18</span>
+                <button type="button" class="reminder-time-step-btn" data-reminder-step="hour" data-reminder-delta="1" aria-label="Stunde erhöhen" data-i18n-aria="settings.localReminderHourUpAria">+</button>
+              </div>
+              <span class="reminder-time-colon" aria-hidden="true">:</span>
+              <div class="reminder-time-unit">
+                <button type="button" class="reminder-time-step-btn" data-reminder-step="minute" data-reminder-delta="-5" aria-label="Minuten verringern" data-i18n-aria="settings.localReminderMinDownAria">−</button>
+                <span id="welcomeReminderMinVal" class="reminder-time-val" aria-live="polite">30</span>
+                <button type="button" class="reminder-time-step-btn" data-reminder-step="minute" data-reminder-delta="5" aria-label="Minuten erhöhen" data-i18n-aria="settings.localReminderMinUpAria">+</button>
+              </div>
+            </div>
+            <div id="welcomeReminderTimePresets" class="account-chip-group reminder-time-presets">
+              <button type="button" class="k-filter-pill" data-reminder-time-preset="08:00">08:00</button>
+              <button type="button" class="k-filter-pill" data-reminder-time-preset="12:30">12:30</button>
+              <button type="button" class="k-filter-pill" data-reminder-time-preset="17:30">17:30</button>
+              <button type="button" class="k-filter-pill active" data-reminder-time-preset="18:30">18:30</button>
+              <button type="button" class="k-filter-pill" data-reminder-time-preset="20:00">20:00</button>
+            </div>
+          </div>
+          <p id="welcomeReminderStatusNote" class="settings-hint reminder-status-note hidden" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="welcome-nav-row">
+          <button type="button" id="welcomeReminderBackBtn" class="btn-tool welcome-back-btn" data-welcome-nav="prev" data-i18n="welcome.backBtn">← Zurück</button>
+          <button type="button" id="welcomeReminderNextBtn" class="btn-primary-action welcome-next-btn" data-welcome-nav="next" data-i18n="welcome.nextBtn">Weiter →</button>
+        </div>
+      </div>
+
       <!-- Seite 6: Begrüßung & Start -->
       <div id="welcomeStepGreet" class="welcome-step welcome-step-greet hidden" aria-live="polite">
         <div class="welcome-mascot-stage is-greet">
@@ -3137,9 +3181,26 @@
           <div id="localReminderConfigWrap" class="settings-sub-field hidden">
             <span class="account-label" data-i18n="settings.localReminderDaysLabel">Wochentage</span>
             <div id="localReminderDaysGroup" class="reminder-days-grid" role="group" aria-label="Wochentage" data-i18n-aria="settings.localReminderDaysLabel"></div>
-            <div class="reminder-time-row">
-              <label class="account-label" for="localReminderTimeInput" data-i18n="settings.localReminderTimeLabel">Uhrzeit</label>
-              <input id="localReminderTimeInput" class="account-input reminder-time-input" type="time" value="18:30">
+            <span class="account-label reminder-time-heading" data-i18n="settings.localReminderTimeLabel">Uhrzeit</span>
+            <div class="reminder-time-picker" id="localReminderTimePicker" dir="ltr" role="group" aria-label="Uhrzeit" data-i18n-aria="settings.localReminderTimeLabel">
+              <div class="reminder-time-unit">
+                <button type="button" class="reminder-time-step-btn" data-reminder-step="hour" data-reminder-delta="-1" aria-label="Stunde verringern" data-i18n-aria="settings.localReminderHourDownAria">−</button>
+                <span id="localReminderHourVal" class="reminder-time-val" aria-live="polite">18</span>
+                <button type="button" class="reminder-time-step-btn" data-reminder-step="hour" data-reminder-delta="1" aria-label="Stunde erhöhen" data-i18n-aria="settings.localReminderHourUpAria">+</button>
+              </div>
+              <span class="reminder-time-colon" aria-hidden="true">:</span>
+              <div class="reminder-time-unit">
+                <button type="button" class="reminder-time-step-btn" data-reminder-step="minute" data-reminder-delta="-5" aria-label="Minuten verringern" data-i18n-aria="settings.localReminderMinDownAria">−</button>
+                <span id="localReminderMinVal" class="reminder-time-val" aria-live="polite">30</span>
+                <button type="button" class="reminder-time-step-btn" data-reminder-step="minute" data-reminder-delta="5" aria-label="Minuten erhöhen" data-i18n-aria="settings.localReminderMinUpAria">+</button>
+              </div>
+            </div>
+            <div id="localReminderTimePresets" class="account-chip-group reminder-time-presets">
+              <button type="button" class="k-filter-pill" data-reminder-time-preset="08:00">08:00</button>
+              <button type="button" class="k-filter-pill" data-reminder-time-preset="12:30">12:30</button>
+              <button type="button" class="k-filter-pill" data-reminder-time-preset="17:30">17:30</button>
+              <button type="button" class="k-filter-pill active" data-reminder-time-preset="18:30">18:30</button>
+              <button type="button" class="k-filter-pill" data-reminder-time-preset="20:00">20:00</button>
             </div>
           </div>
           <p id="localReminderStatusNote" class="settings-hint reminder-status-note hidden" role="status" aria-live="polite"></p>

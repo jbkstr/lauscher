@@ -8212,5 +8212,101 @@ registerColocatedStatic({
     ur: "وقت",
     tr: "Saat",
     ar: "الوقت"
+  },
+  "settings.localReminderHourDownAria": {
+    de: "Stunde verringern",
+    en: "Decrease hour",
+    fr: "Diminuer l’heure",
+    es: "Disminuir hora",
+    it: "Diminuisci ora",
+    pl: "Zmniejsz godzinę",
+    uk: "Зменшити годину",
+    ur: "گھنٹہ کم کریں",
+    tr: "Saati azalt",
+    ar: "إنقاص الساعة"
+  },
+  "settings.localReminderHourUpAria": {
+    de: "Stunde erhöhen",
+    en: "Increase hour",
+    fr: "Augmenter l’heure",
+    es: "Aumentar hora",
+    it: "Aumenta ora",
+    pl: "Zwiększ godzinę",
+    uk: "Збільшити годину",
+    ur: "گھنٹہ بڑھائیں",
+    tr: "Saati artır",
+    ar: "زيادة الساعة"
+  },
+  "settings.localReminderMinDownAria": {
+    de: "Minuten verringern",
+    en: "Decrease minutes",
+    fr: "Diminuer les minutes",
+    es: "Disminuir minutos",
+    it: "Diminuisci minuti",
+    pl: "Zmniejsz minuty",
+    uk: "Зменшити хвилини",
+    ur: "منٹ کم کریں",
+    tr: "Dakikayı azalt",
+    ar: "إنقاص الدقائق"
+  },
+  "settings.localReminderMinUpAria": {
+    de: "Minuten erhöhen",
+    en: "Increase minutes",
+    fr: "Augmenter les minutes",
+    es: "Aumentar minutos",
+    it: "Aumenta minuti",
+    pl: "Zwiększ minuty",
+    uk: "Збільшити хвилини",
+    ur: "منٹ بڑھائیں",
+    tr: "Dakikayı artır",
+    ar: "زيادة الدقائق"
+  },
+  "welcome.reminderTitle": {
+    de: "Erinnerung an deine Tagesrunde?",
+    en: "A reminder for your daily round?",
+    fr: "Un rappel pour ta séance du jour ?",
+    es: "¿Un recordatorio para tu ronda diaria?",
+    it: "Un promemoria per il tuo giro del giorno?",
+    pl: "Przypomnienie o rundzie dnia?",
+    uk: "Нагадування про щоденне коло?",
+    ur: "کیا روزانہ راؤنڈ کی یاددہانی چاہیے؟",
+    tr: "Günlük turun için hatırlatma ister misin?",
+    ar: "تذكير لجولتك اليومية؟"
+  },
+  "welcome.reminderSub": {
+    de: "Wenn du möchtest, erinnert dich Lauscher freundlich an deinen Wunschtagen – 100 % lokal auf deinem Gerät und jederzeit abschaltbar.",
+    en: "If you like, Lauscher can send a gentle reminder on your chosen days — 100% local on your device and easy to turn off anytime.",
+    fr: "Si tu le souhaites, Lauscher t’envoie un rappel discret les jours de ton choix — 100 % local sur ton appareil et désactivable à tout moment.",
+    es: "Si quieres, Lauscher te enviará un recordatorio amable los días que elijas: 100 % local en tu dispositivo y fácil de desactivar.",
+    it: "Se vuoi, Lauscher può inviarti un promemoria discreto nei giorni scelti — 100 % locale sul tuo dispositivo e disattivabile in qualsiasi momento.",
+    pl: "Jeśli chcesz, Lauscher delikatnie przypomni Ci w wybrane dni — w 100 % lokalnie na Twoim urządzeniu i w każdej chwili do wyłączenia.",
+    uk: "За бажанням Lauscher лагідно нагадає у вибрані дні — на 100 % локально на пристрої й легко вимкнути будь-коли.",
+    ur: "اگر آپ چاہیں تو Lauscher آپ کے منتخب دنوں میں نرم یاددہانی بھیج سکتا ہے — 100% مقامی اور کسی بھی وقت بند کیا جا سکتا ہے۔",
+    tr: "İstersen Lauscher seçtiğin günlerde sana nazik bir hatırlatma gönderebilir — tamamen cihazında yerel ve her an kapatılabilir.",
+    ar: "إن رغبت، يمكن لـ Lauscher إرسال تذكير لطيف في الأيام التي تختارها — محلي 100% على جهازك ويمكن إيقافه في أي وقت."
+  },
+  "welcome.reminderOptNo": {
+    de: "Lieber ohne",
+    en: "No thanks",
+    fr: "Plutôt sans",
+    es: "Prefiero sin",
+    it: "Preferisco senza",
+    pl: "Wolę bez",
+    uk: "Краще без",
+    ur: "نہیں، شکریہ",
+    tr: "Gerek yok",
+    ar: "أفضّل بدون"
+  },
+  "welcome.reminderOptYes": {
+    de: "Ja, erinnern",
+    en: "Yes, remind me",
+    fr: "Oui, me rappeler",
+    es: "Sí, recuérdamelo",
+    it: "Sì, ricordamelo",
+    pl: "Tak, przypomnij",
+    uk: "Так, нагадуй",
+    ur: "جی ہاں، یاد دلائیں",
+    tr: "Evet, hatırlat",
+    ar: "نعم، ذكّرني"
   }
 });

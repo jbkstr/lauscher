@@ -2678,6 +2678,45 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
 
   // Deaktiviert -> leere Liste
   assert.equal(sb.buildLocalReminderNotifications({ enabled: false, days: [1, 3], time: "18:30" }, "Test").length, 0);
+
+  // In-App-Zeitauswahl: Stepper mit Überlauf & 5-Minuten-Raster
+  assert.equal(typeof sb.stepReminderTime, "function");
+  assert.equal(sb.stepReminderTime("18:30", "hour", 1), "19:30");
+  assert.equal(sb.stepReminderTime("23:30", "hour", 1), "00:30");
+  assert.equal(sb.stepReminderTime("00:15", "hour", -1), "23:15");
+  assert.equal(sb.stepReminderTime("18:30", "minute", 5), "18:35");
+  assert.equal(sb.stepReminderTime("18:55", "minute", 5), "18:00");
+  assert.equal(sb.stepReminderTime("18:00", "minute", -5), "18:55");
+  assert.equal(sb.stepReminderTime("18:32", "minute", 5), "18:35");
+  assert.equal(sb.stepReminderTime("18:32", "minute", -5), "18:30");
+
+  // Abwechslungsreiche & standabhängige Benachrichtigungen (jeder Wochentag ein eigener Text)
+  assert.equal(typeof sb.buildLocalReminderMessageCandidates, "function");
+  const cands = sb.buildLocalReminderMessageCandidates({
+    topicLabel: "Intervalle",
+    trickyPair: "kl. Sexte ↔ gr. Sexte",
+    hasWeeklyGoal: true,
+    rotationOffset: 0
+  });
+  assert.ok(cands.length >= 9);
+  assert.ok(cands.some(t => t.includes("Intervalle")));
+  assert.ok(cands.some(t => t.includes("kl. Sexte ↔ gr. Sexte")));
+  const multiDay = sb.buildLocalReminderNotifications({ enabled: true, days: [1, 3, 5, 6], time: "18:30" }, cands);
+  assert.equal(new Set(multiDay.map(n => n.body)).size, 4, "Jeder geplante Tag soll einen eigenen Text erhalten");
+
+  // Onboarding: Erinnerungs-Schritt nur sichtbar, wenn LocalNotifications-Plugin vorhanden ist
+  assert.equal(typeof sb.getActiveWelcomeWizardSteps, "function");
+  const webSteps = [...sb.getActiveWelcomeWizardSteps()];
+  assert.equal(webSteps.includes("welcomeStepReminder"), false);
+  const origGetPlugin = sb.getLocalNotificationsPlugin;
+  try {
+    sb.getLocalNotificationsPlugin = () => ({ schedule() {} });
+    const appSteps = [...sb.getActiveWelcomeWizardSteps()];
+    assert.equal(appSteps.includes("welcomeStepReminder"), true);
+    assert.equal(appSteps[appSteps.length - 1], "welcomeStepGreet");
+  } finally {
+    sb.getLocalNotificationsPlugin = origGetPlugin;
+  }
 });
 
 // Ergebnis-Ausgabe

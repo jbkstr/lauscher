@@ -2,6 +2,16 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Solfège auto-advance pacing**: added a calmer pause after the tonic resolution chord fades out, so consecutive Solfège tasks no longer feel rushed.
+- **Local practice reminders (Android app)**:
+  - Replaced the native OS clock dialog with an in-app time stepper (hours & 5-minute steps plus quick presets `08:00`, `12:30`, `17:30`, `18:30`, `20:00`) matching Lauscher’s design language and themes.
+  - Added an optional reminder setup step right in the first-run onboarding (Android app only; hidden in the web version; permission is only requested if you choose to enable reminders).
+  - Varied reminder messages across weekdays and subtly tailored them to your current practice topic, tricky pair or weekly goal (100% local, refreshed silently on app launch/background).
+- **Home screen quotes**: removed a duplicate chord-progression quote, updated the theme-count tip, and added 10 new quotes covering the Daily Round, Practice Overview, Tricky Right Now drills, Weekly Goal, Drone, Piano Guide, Transposing Instruments, Knowledge Search and Soundstage (all 10 languages).
+
 ## 0.24.0-beta (Build 24) – 2026-12-02
 
 **Added**

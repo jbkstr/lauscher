@@ -1174,8 +1174,12 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
   });
 
   // Falls Auto-Weiter oder der Nur-Hören-Modus aktiv ist:
-  // Nach dem Ausklingen der Auflösung automatisch die nächste Abfrage starten!
-  const autoNextDelayMs = resolutionSchedule.totalEndMs + 320;
+  // Nach dem vollständigen Ausklingen der Auflösung (inkl. Tonika-Akkord) mit ruhiger Atempause weiter
+  const lastStep = resolutionSchedule.steps?.[resolutionSchedule.steps.length - 1];
+  const audioTailEndMs = lastStep
+    ? Math.round(lastStep.delayMs + (lastStep.durationSec + 0.25) * 1000)
+    : resolutionSchedule.totalEndMs;
+  const autoNextDelayMs = Math.max(resolutionSchedule.totalEndMs, audioTailEndMs) + 750;
   audioEngine.registerTimer(() => {
     if (audioEngine.playbackId !== currentId) return;
     if ((state.settings.solfegeAutoNext || isListenOnly) && state.currentView === "exercise" && state.settings.mode === "solfege") {

@@ -3,20 +3,26 @@
 // =====================================================
 "use strict";
 
-const WELCOME_WIZARD_STEPS = [
+const WELCOME_WIZARD_BASE_STEPS = [
   "welcomeStepLang",
   "welcomeStepProfile",
-  "welcomeStepFocus",
-  "welcomeStepGreet"
+  "welcomeStepFocus"
 ];
 
-const BEGINNER_WELCOME_WIZARD_STEPS = [
+const WELCOME_WIZARD_BEGINNER_STEPS = [
+  "welcomeStepBeginner1",
+  "welcomeStepBeginner2",
+  "welcomeStepBeginner3"
+];
+
+const ALL_WELCOME_WIZARD_STEPS = [
   "welcomeStepLang",
   "welcomeStepProfile",
   "welcomeStepFocus",
   "welcomeStepBeginner1",
   "welcomeStepBeginner2",
   "welcomeStepBeginner3",
+  "welcomeStepReminder",
   "welcomeStepGreet"
 ];
 
@@ -68,10 +74,20 @@ function triggerWelcomeOnboardingMelody() {
   startNow();
 }
 
+function hasLocalReminderOnboardingStep() {
+  return typeof getLocalNotificationsPlugin === "function" && Boolean(getLocalNotificationsPlugin());
+}
+
 function getActiveWelcomeWizardSteps() {
-  return _welcomeOnboardingState.beginnerIntroOptIn
-    ? BEGINNER_WELCOME_WIZARD_STEPS
-    : WELCOME_WIZARD_STEPS;
+  const steps = [...WELCOME_WIZARD_BASE_STEPS];
+  if (_welcomeOnboardingState.beginnerIntroOptIn) {
+    steps.push(...WELCOME_WIZARD_BEGINNER_STEPS);
+  }
+  if (hasLocalReminderOnboardingStep()) {
+    steps.push("welcomeStepReminder");
+  }
+  steps.push("welcomeStepGreet");
+  return steps;
 }
 
 function clearWelcomeOnboardingTimers() {
@@ -310,7 +326,7 @@ function bindWelcomeOnboardingControls() {
   });
   document.getElementById("welcomeGreetBeginnerBtn")?.addEventListener("click", () => {
     setWelcomeBeginnerIntroOptIn(true);
-    goToWelcomeStep(BEGINNER_WELCOME_WIZARD_STEPS.indexOf("welcomeStepBeginner1"));
+    goToWelcomeStep(getActiveWelcomeWizardSteps().indexOf("welcomeStepBeginner1"));
   });
 
   const nameInput = document.getElementById("welcomeProfileNameInput");
@@ -334,6 +350,7 @@ function bindWelcomeOnboardingControls() {
     "welcomeBeginner1BackBtn", "welcomeBeginner1NextBtn",
     "welcomeBeginner2BackBtn", "welcomeBeginner2NextBtn",
     "welcomeBeginner3BackBtn", "welcomeBeginner3NextBtn",
+    "welcomeReminderBackBtn", "welcomeReminderNextBtn",
     "welcomeGreetBackBtn"
   ].forEach(btnId => {
     const btn = document.getElementById(btnId);
@@ -352,7 +369,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
   const total = activeSteps.length;
   const nextIdx = Math.max(0, Math.min(total - 1, Number(targetIdx) || 0));
   const prevIdx = _welcomeOnboardingState.currentStep;
-  const prevStepId = activeSteps[prevIdx] || WELCOME_WIZARD_STEPS[prevIdx];
+  const prevStepId = activeSteps[prevIdx] || ALL_WELCOME_WIZARD_STEPS[prevIdx];
   const nextStepId = activeSteps[nextIdx];
 
   clearWelcomeOnboardingTimers();
@@ -370,13 +387,16 @@ function goToWelcomeStep(targetIdx, options = {}) {
     if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
   }
   if (nextStepId === "welcomeStepBeginner2") syncWelcomeBeginnerOptInUI();
+  if (nextStepId === "welcomeStepReminder" && typeof renderLocalReminderSettingsUI === "function") {
+    renderLocalReminderSettingsUI();
+  }
   if (nextStepId === "welcomeStepGreet") {
     if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
     renderWelcomeGreetStep();
   }
 
   const applyStepVisibility = () => {
-    BEGINNER_WELCOME_WIZARD_STEPS.forEach((stepId) => {
+    ALL_WELCOME_WIZARD_STEPS.forEach((stepId) => {
       const el = document.getElementById(stepId);
       if (!el) return;
       el.classList.remove("is-step-exiting");

@@ -8450,6 +8450,86 @@ registerColocatedPhrases({
     tr: "Günlük turun için zamanın var mı? 🎧 5 dakika yeter.",
     ar: "هل حان وقت جولتك اليومية؟ 🎧 تكفي 5 دقائق."
   },
+  "Na, hast du heute Lust auf eine kleine Runde „{topic}“? 🎧": {
+    fr: "Envie d’une petite séance « {topic} » aujourd’hui ? 🎧",
+    es: "¿Te apetece una pequeña ronda de «{topic}» hoy? 🎧",
+    it: "Ti va un breve giro di «{topic}» oggi? 🎧",
+    pl: "Masz dziś ochotę na krótką rundę „{topic}”? 🎧",
+    uk: "Маєш сьогодні бажання на коротке коло «{topic}»? 🎧",
+    ur: "کیا آج «{topic}» کا مختصر راؤنڈ لگانا چاہیں گے؟ 🎧",
+    tr: "Bugün kısa bir “{topic}” turuna ne dersin? 🎧",
+    ar: "هل تود خوض جولة قصيرة في «{topic}» اليوم؟ 🎧"
+  },
+  "Lust auf einen kurzen Vergleich ({pair})? 5 Minuten reichen. 🎧": {
+    fr: "Envie d’une courte comparaison ({pair}) ? 5 minutes suffisent. 🎧",
+    es: "¿Te apetece una comparación breve ({pair})? Con 5 minutos basta. 🎧",
+    it: "Ti va un rapido confronto ({pair})? Bastano 5 minuti. 🎧",
+    pl: "Masz ochotę na krótkie porównanie ({pair})? Wystarczy 5 minut. 🎧",
+    uk: "Хочеш коротке порівняння ({pair})? Достатньо 5 хвилин. 🎧",
+    ur: "کیا مختصر موازنہ ({pair}) کرنا چاہیں گے؟ 5 منٹ کافی ہیں۔ 🎧",
+    tr: "Kısa bir karşılaştırma ister misin ({pair})? 5 dakika yeter. 🎧",
+    ar: "هل تود مقارنة سريعة ({pair})؟ تكفي 5 دقائق. 🎧"
+  },
+  "Noch ein ruhiger Baustein für dein Wochenziel – deine Tagesrunde wartet. 🎧": {
+    fr: "Encore une étape sereine pour ton objectif hebdo — ta séance du jour t’attend. 🎧",
+    es: "Un paso tranquilo más hacia tu meta semanal: tu ronda diaria te espera. 🎧",
+    it: "Un altro passo tranquillo verso il tuo obiettivo settimanale: il giro del giorno ti aspetta. 🎧",
+    pl: "Jeszcze jeden spokojny krok do celu tygodniowego — runda dnia już czeka. 🎧",
+    uk: "Ще один спокійний крок до тижневої цілі — щоденне коло вже чекає. 🎧",
+    ur: "اپنے ہفتہ وار ہدف کی طرف ایک اور پرسکون قدم — روزانہ راؤنڈ تیار ہے۔ 🎧",
+    tr: "Haftalık hedefine bir sakin adım daha — günlük turun seni bekliyor. 🎧",
+    ar: "خطوة هادئة أخرى نحو هدفك الأسبوعي — جولتك اليومية جاهزة. 🎧"
+  },
+  "Kleine Hörpause gefällig? Deine Tagesrunde wartet auf dich. 🎧": {
+    fr: "Une petite pause d’écoute ? Ta séance du jour t’attend. 🎧",
+    es: "¿Una pequeña pausa musical? Tu ronda diaria te está esperando. 🎧",
+    it: "Una piccola pausa d’ascolto? Il tuo giro del giorno ti aspetta. 🎧",
+    pl: "Krótka przerwa na słuchanie? Twoja runda dnia czeka. 🎧",
+    uk: "Коротка пауза для слуху? Твоє щоденне коло чекає. 🎧",
+    ur: "تھوڑا سا سننے کا وقفہ؟ آپ کا روزانہ راؤنڈ منتظر ہے۔ 🎧",
+    tr: "Kısa bir dinleme molası? Günlük turun seni bekliyor. 🎧",
+    ar: "استراحة استماع قصيرة؟ جولتك اليومية بانتظارك. 🎧"
+  },
+  "Ein paar Klänge zwischendurch? Deine Ohren lernen bei jeder kleinen Runde. 🎧": {
+    fr: "Quelques sons entre deux ? Tes oreilles progressent à chaque courte séance. 🎧",
+    es: "¿Unos sonidos de paso? Tus oídos aprenden con cada pequeña ronda. 🎧",
+    it: "Qualche suono al volo? Il tuo orecchio cresce a ogni piccolo giro. 🎧",
+    pl: "Kilka dźwięków w przerwie? Twoje ucho uczy się w każdej krótkiej rundzie. 🎧",
+    uk: "Кілька звуків між справами? Твій слух зростає з кожним коротким колом. 🎧",
+    ur: "درمیان میں چند سُر؟ ہر مختصر راؤنڈ کے ساتھ آپ کے کان مزید سیکھتے ہیں۔ 🎧",
+    tr: "Arada birkaç tını? Kulağın her kısa turda biraz daha gelişir. 🎧",
+    ar: "بعض الأصوات بين مشاغلك؟ أذنك تنمو مع كل جولة قصيرة. 🎧"
+  },
+  "Lust auf 5 Minuten entspanntes Lauschen? Kein Punktestand, nur Klang. 🎧": {
+    fr: "Envie de 5 minutes d’écoute détendue ? Aucun score, juste le son. 🎧",
+    es: "¿5 minutos de escucha relajada? Sin puntuación, solo sonido. 🎧",
+    it: "Ti vanno 5 minuti di ascolto rilassato? Nessun punteggio, solo suono. 🎧",
+    pl: "5 minut spokojnego słuchania? Bez punktów, sam dźwięk. 🎧",
+    uk: "5 хвилин спокійного слухання? Без оцінок, лише звук. 🎧",
+    ur: "5 منٹ پرسکون سماعت؟ کوئی اسکور نہیں، صرف سُر۔ 🎧",
+    tr: "5 dakika rahat bir dinlemeye ne dersin? Puan yok, sadece ses. 🎧",
+    ar: "5 دقائق من الاستماع الهادئ؟ بلا نقاط، مجرد صوت. 🎧"
+  },
+  "Ohren spitzen? Eine kurze Tagesrunde hält dein Gehör spielend fit. 🎧": {
+    fr: "On tend l’oreille ? Une courte séance du jour garde ton oreille agile en douceur. 🎧",
+    es: "¿Afinamos el oído? Una ronda diaria breve mantiene tu oído en forma sin esfuerzo. 🎧",
+    it: "Tendi l’orecchio? Un breve giro del giorno tiene vivo il tuo ascolto con leggerezza. 🎧",
+    pl: "Nadstawiasz ucha? Krótka runda dnia utrzymuje słuch w formie bez wysiłku. 🎧",
+    uk: "Нашорошимо вуха? Коротке щоденне коло легко тримає слух у формі. 🎧",
+    ur: "سننے کے لیے تیار؟ ایک مختصر روزانہ راؤنڈ آپ کی سماعت کو آسانی سے تازہ رکھتا ہے۔ 🎧",
+    tr: "Kulak kabartalım mı? Kısa bir günlük tur kulağını zahmetsizce zinde tutar. 🎧",
+    ar: "جاهز للإنصات؟ جولة يومية قصيرة تحافظ على لياقة أذنك بكل سهولة. 🎧"
+  },
+  "Kurzer Klang-Check heute? Ein paar Minuten am Tag machen den Unterschied. 🎧": {
+    fr: "Petit bilan sonore aujourd’hui ? Quelques minutes par jour font la différence. 🎧",
+    es: "¿Un breve repaso sonoro hoy? Unos minutos al día marcan la diferencia. 🎧",
+    it: "Breve ascolto oggi? Pochi minuti al giorno fanno la differenza. 🎧",
+    pl: "Krótki przegląd dźwięków dziś? Kilka minut dziennie robi różnicę. 🎧",
+    uk: "Коротка звукова розминка сьогодні? Кілька хвилин на день роблять велику різницю. 🎧",
+    ur: "آج مختصر ساؤنڈ چیک؟ روزانہ چند منٹ بڑا فرق ڈالتے ہیں۔ 🎧",
+    tr: "Bugün kısa bir ses yoklaması? Günde birkaç dakika fark yaratır. 🎧",
+    ar: "جولة سريعة للصوت اليوم؟ بضع دقائق يوميًا تصنع الفارق. 🎧"
+  },
   "Benachrichtigungen sind deaktiviert. Du kannst sie jederzeit in den Geräte-Einstellungen erlauben.": {
     fr: "Les notifications sont désactivées. Vous pouvez les autoriser à tout moment dans les réglages de l’appareil.",
     es: "Las notificaciones están desactivadas. Puedes activarlas en cualquier momento en los ajustes del dispositivo.",

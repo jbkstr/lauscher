@@ -956,6 +956,7 @@ function initCapacitorNativeBridge() {
   capApp.addListener("appStateChange", ({ isActive } = {}) => {
     if (isActive === false) {
       if (typeof syncNativeStorageMirror === "function") syncNativeStorageMirror(true);
+      if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
       stopAllAudioSessionsForBackground();
       stopBreakReminderTicker();
     } else if (isActive === true) {
