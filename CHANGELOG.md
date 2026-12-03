@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Improved**
+- **Knowledge hub and instrument guide tiles**: the coloured top stripes are gone; colour now only shows in the icon tile and follows the learning area, like the exercise and tool cards.
 - **Loading a profile backup**: the plain system “Continue?” box is replaced by an in-app dialog in the app’s own style. Before anything is replaced it shows what the backup contains (name, date saved, app version, number of exams and milestones) and warns when the file comes from a newer Lauscher version. Cancel, ✕, Escape, Android “Back” or tapping outside close it without changing anything (all 10 languages, RTL).
 - **Shorter confirmation after loading**: a compact “✓ Profile loaded” toast instead of a four-line message plus a duplicate status box.
 
