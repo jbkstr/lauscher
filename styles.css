@@ -24129,6 +24129,144 @@ html.is-pinch-zoomed .view-container {
 }
 
 /* ==========================================
+   PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
+   ========================================== */
+.profile-import-dialog {
+  max-width: 420px;
+}
+
+.profile-import-body {
+  gap: 0.8rem;
+}
+
+.profile-import-intro {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--raccoon-dark);
+}
+
+.profile-import-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.8rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-soft);
+  background-color: var(--surface-white);
+}
+
+.profile-import-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.profile-import-file-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: var(--radius-md);
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.profile-import-file-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.profile-import-card-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-import-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+
+.profile-import-version {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.profile-import-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.profile-import-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+  padding: 0.45rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-warm);
+  text-align: center;
+}
+
+.profile-import-stat dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--raccoon-muted);
+}
+
+.profile-import-stat dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+
+.profile-import-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--raccoon-muted);
+}
+
+.profile-import-note.is-warn {
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--status-warn);
+  color: var(--status-warn-text);
+  font-weight: 700;
+}
+
+.profile-import-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.1rem;
+}
+
+.profile-import-actions > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* ==========================================
    INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
    ========================================== */
 .settings-sub-hint {

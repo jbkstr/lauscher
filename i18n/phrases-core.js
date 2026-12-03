@@ -4,6 +4,86 @@
  */
 
 registerColocatedPhrases({
+  "Die Datei ist leer.": {
+    fr: "Le fichier est vide.",
+    es: "El archivo está vacío.",
+    it: "Il file è vuoto.",
+    pl: "Plik jest pusty.",
+    uk: "Файл порожній.",
+    ur: "فائل خالی ہے۔",
+    tr: "Dosya boş.",
+    ar: "الملف فارغ."
+  },
+  "Die Datei ist zu groß für eine Profil-Sicherung.": {
+    fr: "Le fichier est trop volumineux pour une sauvegarde de profil.",
+    es: "El archivo es demasiado grande para una copia de perfil.",
+    it: "Il file è troppo grande per un backup del profilo.",
+    pl: "Plik jest za duży jak na kopię profilu.",
+    uk: "Файл завеликий для резервної копії профілю.",
+    ur: "یہ فائل پروفائل بیک اپ کے لیے بہت بڑی ہے۔",
+    tr: "Dosya bir profil yedeği için fazla büyük.",
+    ar: "الملف كبير جدًا بالنسبة لنسخة احتياطية من الملف الشخصي."
+  },
+  "Die Datei konnte nicht gelesen werden – bitte erneut versuchen.": {
+    fr: "Impossible de lire le fichier – réessaie.",
+    es: "No se pudo leer el archivo. Inténtalo de nuevo.",
+    it: "Impossibile leggere il file: riprova.",
+    pl: "Nie udało się odczytać pliku – spróbuj ponownie.",
+    uk: "Не вдалося прочитати файл – спробуй ще раз.",
+    ur: "فائل پڑھی نہیں جا سکی – دوبارہ کوشش کریں۔",
+    tr: "Dosya okunamadı – lütfen tekrar dene.",
+    ar: "تعذّرت قراءة الملف – حاول مرة أخرى."
+  },
+  "Speichern fehlgeschlagen (Speicher voll oder blockiert) – dein bisheriges Profil bleibt unverändert.": {
+    fr: "Échec de l’enregistrement (stockage plein ou bloqué) – ton profil actuel reste inchangé.",
+    es: "No se pudo guardar (almacenamiento lleno o bloqueado): tu perfil actual no cambia.",
+    it: "Salvataggio non riuscito (spazio pieno o bloccato): il tuo profilo attuale resta invariato.",
+    pl: "Zapis nie powiódł się (pamięć pełna lub zablokowana) – twój obecny profil pozostaje bez zmian.",
+    uk: "Не вдалося зберегти (сховище заповнене або заблоковане) – твій поточний профіль не змінено.",
+    ur: "محفوظ نہیں ہو سکا (اسٹوریج بھرا ہوا یا بند ہے) – آپ کا موجودہ پروفائل جوں کا توں رہے گا۔",
+    tr: "Kaydedilemedi (depolama dolu veya engelli) – mevcut profilin değişmeden kalır.",
+    ar: "فشل الحفظ (مساحة التخزين ممتلئة أو محظورة) – يبقى ملفك الحالي دون تغيير."
+  },
+  "Diese Datei ist keine Lauscher-Sicherung. Wähle eine Datei „lauscher-profil-….json“.": {
+    fr: "Ce fichier n’est pas une sauvegarde Lauscher. Choisis un fichier « lauscher-profil-….json ».",
+    es: "Este archivo no es una copia de Lauscher. Elige un archivo «lauscher-profil-….json».",
+    it: "Questo file non è un backup di Lauscher. Scegli un file «lauscher-profil-….json».",
+    pl: "Ten plik nie jest kopią Lauschera. Wybierz plik „lauscher-profil-….json”.",
+    uk: "Цей файл не є резервною копією Lauscher. Обери файл «lauscher-profil-….json».",
+    ur: "یہ فائل Lauscher کا بیک اپ نہیں ہے۔ „lauscher-profil-….json“ والی فائل منتخب کریں۔",
+    tr: "Bu dosya bir Lauscher yedeği değil. “lauscher-profil-….json” adlı bir dosya seç.",
+    ar: "هذا الملف ليس نسخة احتياطية من Lauscher. اختر ملفًا باسم «lauscher-profil-….json»."
+  },
+  "Profil nicht geladen": {
+    fr: "Profil non chargé",
+    es: "Perfil no cargado",
+    it: "Profilo non caricato",
+    pl: "Profil nie został wczytany",
+    uk: "Профіль не завантажено",
+    ur: "پروفائل لوڈ نہیں ہوا",
+    tr: "Profil yüklenmedi",
+    ar: "لم يُحمَّل الملف الشخصي"
+  },
+  "Profil geladen": {
+    fr: "Profil chargé",
+    es: "Perfil cargado",
+    it: "Profilo caricato",
+    pl: "Profil wczytany",
+    uk: "Профіль завантажено",
+    ur: "پروفائل لوڈ ہو گیا",
+    tr: "Profil yüklendi",
+    ar: "تم تحميل الملف الشخصي"
+  },
+  "Lauscher-Sicherung": {
+    fr: "Sauvegarde Lauscher",
+    es: "Copia de Lauscher",
+    it: "Backup di Lauscher",
+    pl: "Kopia Lauschera",
+    uk: "Резервна копія Lauscher",
+    ur: "Lauscher بیک اپ",
+    tr: "Lauscher yedeği",
+    ar: "نسخة Lauscher الاحتياطية"
+  },
   "Pendel": {
     fr: "Boucle",
     es: "Bucle",
@@ -873,16 +953,6 @@ registerColocatedPhrases({
     ur: "آپ کا موجودہ پروفائل، مشق کی پیش رفت، امتحانات اور سنگ میل سمیت، بیک اپ سے بدل دیا جائے گا۔ جاری رکھیں؟",
     tr: "Mevcut profilin; ilerlemen, sınavların ve başarıların dahil yedekle değiştirilecek. Devam edilsin mi?",
     ar: "سيتم استبدال ملفك الحالي، بما في ذلك تقدّمك في التمرين والاختبارات والإنجازات، بالنسخة الاحتياطية. هل تريد المتابعة؟"
-  },
-  "Datei konnte nicht als Profil gelesen werden.": {
-    fr: "Impossible de lire ce fichier comme profil.",
-    es: "No se puede leer este archivo como perfil.",
-    it: "Impossibile leggere questo file come profilo.",
-    pl: "Nie udało się wczytać pliku jako profilu.",
-    uk: "Не вдалося прочитати файл як профіль.",
-    ur: "فائل کو پروفائل کے طور پر پڑھا نہیں جا سکا۔",
-    tr: "Dosya profil olarak okunamadı.",
-    ar: "تعذّرت قراءة الملف كملف شخصي."
   },
   "Dein Musiker-Profil": {
     fr: "Votre profil de musicien",
@@ -2664,26 +2734,6 @@ registerColocatedPhrases({
     tr: "Prodüksiyon: Frekanslar",
     ar: "الإنتاج: الترددات"
   },
-  "Profil erfolgreich geladen!": {
-    fr: "Profil chargé avec succès !",
-    es: "¡Perfil cargado correctamente!",
-    it: "Profilo caricato con successo!",
-    pl: "Profil wczytany pomyślnie!",
-    uk: "Профіль успішно завантажено!",
-    ur: "پروفائل کامیابی سے لوڈ ہو گیا!",
-    tr: "Profil başarıyla yüklendi!",
-    ar: "تم تحميل الملف الشخصي بنجاح!"
-  },
-  "Sicherung geladen: Profil, Übungsstand, Prüfungsverlauf und Meilensteine.": {
-    fr: "Sauvegarde chargée : profil, progression, historique des examens et jalons.",
-    es: "Copia cargada: perfil, progreso de práctica, historial de exámenes y logros.",
-    it: "Backup caricato: profilo, progressi, cronologia degli esami e traguardi.",
-    pl: "Kopia wczytana: profil, postępy w ćwiczeniach, historia egzaminów i kamienie milowe.",
-    uk: "Резервну копію завантажено: профіль, прогрес вправ, історія іспитів і досягнення.",
-    ur: "بیک اپ لوڈ ہو گیا: پروفائل، مشق کی پیش رفت، امتحانات کی تاریخ اور سنگِ میل۔",
-    tr: "Yedek yüklendi: profil, alıştırma ilerlemesi, sınav geçmişi ve dönüm noktaları.",
-    ar: "تم تحميل النسخة الاحتياطية: الملف الشخصي وتقدم التمارين وسجل الاختبارات والإنجازات."
-  },
   "Profil, Mixe & Vorlieben": {
     fr: "Profil, mix & préférences",
     es: "Perfil, mezclas y preferencias",
@@ -4149,16 +4199,6 @@ registerColocatedPhrases({
     ur: "طاق تال",
     tr: "Aksak Ölçüler",
     ar: "أوزان فردية"
-  },
-  "Ungültiges Profil-Format.": {
-    fr: "Format de profil invalide.",
-    es: "Formato de perfil no válido.",
-    it: "Formato del profilo non valido.",
-    pl: "Nieprawidłowy format pliku profilu.",
-    uk: "Неприпустимий формат файлу профілю.",
-    ur: "ناقص پروفائل فارمیٹ۔",
-    tr: "Geçersiz profil biçimi.",
-    ar: "تنسيق ملف شخصي غير صالح."
   },
   "Vierer-, Achtel- &amp; 16tel-Kombis": {
     fr: "4 doubles, croches &amp; formules mixtes",

@@ -2719,6 +2719,104 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
   }
 });
 
+// =====================================================
+runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher ändern nichts", () => {
+  appState.exam = null;
+  const profileBackup = appState.profile;
+  const settingsBackup = { ...appState.settings };
+  const ls = sb.localStorage;
+  const PROFILE_KEY = "lauschebaer_profile_v1";
+  try {
+    appState.profile = sb.createDefaultProfile();
+    appState.profile.name = "Mira";
+    appState.profile.examHistory = sb.sanitizeExamHistoryArray([
+      { categoryKey: "interval", percent: 90, earnedScore: 9, totalQuestions: 10, completedAt: Date.now() - 86400000 }
+    ]);
+    appState.profile.reviewWeights = { "interval-melodic": { M6: [3, sb.getReviewWeightDay()] } };
+    // wie in der App: Meilensteine aus dem Prüfungsverlauf sind schon angerechnet
+    sb.syncRetroactiveAchievements({ save: false });
+    sb.saveUserProfile(appState.profile);
+
+    // Rundlauf: Sichern → Konto zurücksetzen → Laden → erneut sichern ergibt dieselbe Datei
+    const first = sb.exportUserProfileJSON();
+    sb.resetUserProfile();
+    assert.equal(appState.profile.name, "");
+    const res = sb.importUserProfileJSON(first);
+    assert.equal(res.ok, true);
+    assert.equal(appState.profile.name, "Mira");
+    assert.equal(JSON.parse(ls.getItem(PROFILE_KEY)).name, "Mira", "geladenes Profil steht im Speicher");
+    const strip = (j) => { const o = JSON.parse(j); delete o.exportedAt; return JSON.stringify(o); };
+    assert.equal(strip(sb.exportUserProfileJSON()), strip(first), "Export → Import → Export ist identisch");
+
+    // Kaputte, fremde und leere Dateien: klare Fehlercodes, nichts wird verändert
+    const stored = ls.getItem(PROFILE_KEY);
+    const cases = {
+      "": "empty",
+      "   \n": "empty",
+      "{kaputt": "invalid",
+      "[1,2]": "invalid",
+      "null": "invalid",
+      "42": "invalid",
+      [JSON.stringify({ app: "Andere App", profile: { name: "X" } })]: "invalid",
+      [JSON.stringify({ app: "Lauschebaer", version: 2 })]: "invalid",
+      [JSON.stringify({ app: "Lauschebaer", profile: [] })]: "invalid",
+      [JSON.stringify({ irgendwas: 1 })]: "invalid",
+      ["x".repeat(getLex("PROFILE_IMPORT_MAX_CHARS") + 1)]: "too-large"
+    };
+    for (const [text, code] of Object.entries(cases)) {
+      const r = sb.importUserProfileJSON(text);
+      assert.equal(r.ok, false, `ungültige Datei angenommen: ${text.slice(0, 40)}`);
+      assert.equal(r.error, code, `Fehlercode für ${text.slice(0, 40)}`);
+    }
+    assert.equal(ls.getItem(PROFILE_KEY), stored, "Fehlerfälle verändern den Speicher nicht");
+    assert.equal(appState.profile.name, "Mira");
+
+    // UTF-8-BOM (z. B. nach Bearbeiten unter Windows) und ältere Formate werden angenommen
+    assert.equal(sb.prepareProfileImport("﻿" + first).ok, true);
+    const v1 = JSON.parse(first);
+    v1.version = 1;
+    delete v1.display;
+    delete v1.profile.practice;
+    delete v1.profile.reviewWeights;
+    delete v1.profile.schemaVersion;
+    const v1Prepared = sb.prepareProfileImport(JSON.stringify(v1));
+    assert.equal(v1Prepared.ok, true);
+    assert.ok(v1Prepared.profile.reviewWeights["interval-melodic"].M6, "v1 ohne Gewichte behält die aktuellen");
+    assert.equal(v1Prepared.meta.isNewer, false);
+    assert.equal(sb.prepareProfileImport(JSON.stringify(JSON.parse(first).profile)).ok, true, "reines Profil-Objekt");
+    const newer = JSON.parse(first);
+    newer.version = 99;
+    assert.equal(sb.prepareProfileImport(JSON.stringify(newer)).meta.isNewer, true);
+    assert.equal(sb.prepareProfileImport(first).meta.examCount, 1);
+
+    // Speicher voll: bisheriges Profil bleibt im Speicher und im Zustand erhalten
+    const other = JSON.parse(first);
+    other.profile.name = "Neu";
+    const origSet = ls.setItem;
+    ls.setItem = (k, v) => {
+      if (k === PROFILE_KEY) throw new Error("QuotaExceededError");
+      return origSet(k, v);
+    };
+    let failed;
+    try {
+      failed = sb.importUserProfileJSON(JSON.stringify(other));
+    } finally {
+      ls.setItem = origSet;
+    }
+    assert.equal(failed.ok, false);
+    assert.equal(failed.error, "storage");
+    assert.equal(appState.profile.name, "Mira", "Zustand zurückgerollt");
+    assert.equal(ls.getItem(PROFILE_KEY), stored, "Speicher unverändert");
+
+    // Sicherung prüft sich selbst
+    assert.equal(sb.prepareProfileImport(sb.buildVerifiedProfileBackupJSON()).ok, true);
+  } finally {
+    appState.profile = profileBackup;
+    Object.assign(appState.settings, settingsBackup);
+    sb.saveUserProfile(appState.profile);
+  }
+});
+
 // Ergebnis-Ausgabe
 const failed = results.filter(r => !r.ok);
 for (const r of results) {

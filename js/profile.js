@@ -2060,6 +2060,9 @@ function setSettingsAppResetStatus(msg) {
   el.classList.toggle("hidden", !msg);
 }
 
+// Format-Version der Sicherungsdatei (lauscher-profil-JJJJ-MM-TT.json)
+const PROFILE_BACKUP_FORMAT_VERSION = 2;
+
 function exportUserProfileJSON() {
   const cleanProf = sanitizeUserProfile(state.profile);
   cleanProf.customThemes = cleanProf.customThemes.map(t => t ? {
@@ -2078,7 +2081,7 @@ function exportUserProfileJSON() {
   // Bewusst nicht enthalten: gerätespezifische Werte wie die Tap-Latenz.
   const payload = {
     app: "Lauschebaer",
-    version: 2,
+    version: PROFILE_BACKUP_FORMAT_VERSION,
     exportedAt: new Date().toISOString(),
     appVersion: typeof LAUSCHER_VERSION === "object" ? `${LAUSCHER_VERSION.name} (${LAUSCHER_VERSION.build})` : "",
     progressStored: true,
@@ -2222,18 +2225,54 @@ function canShareProfileBackup() {
   }
 }
 
+/**
+ * Erzeugt die Sicherung und prüft sie sofort wie beim Laden – so landet nie eine Datei auf dem Gerät,
+ * die sich später nicht wieder laden ließe. null, wenn etwas schiefgeht.
+ */
+function buildVerifiedProfileBackupJSON() {
+  try {
+    const json = exportUserProfileJSON();
+    return prepareProfileImport(json).ok ? json : null;
+  } catch (_err) {
+    return null;
+  }
+}
+
+// Doppeltipp-Schutz: Ein laufendes Teilen-Menü bzw. Speichern wird nicht ein zweites Mal gestartet
+let _profileBackupBusy = false;
+
+async function runProfileBackupOnce(task) {
+  if (_profileBackupBusy) return;
+  _profileBackupBusy = true;
+  try {
+    await task();
+  } catch (_err) {
+    setSpaceBackupStatus(tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again."), true);
+  } finally {
+    _profileBackupBusy = false;
+  }
+}
+
 function hideProfileExportChooser() {
   const chooser = document.getElementById("spaceBackupExportChooser");
   chooser?.classList.add("hidden");
   document.getElementById("exportProfileBtn")?.setAttribute("aria-expanded", "false");
 }
 
-async function saveProfileBackupLocally() {
+function saveProfileBackupLocally() {
+  return runProfileBackupOnce(saveProfileBackupLocallyNow);
+}
+
+async function saveProfileBackupLocallyNow() {
   hideProfileExportChooser();
-  const json = exportUserProfileJSON();
+  const failMsg = tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again.");
+  const json = buildVerifiedProfileBackupJSON();
+  if (!json) {
+    setSpaceBackupStatus(failMsg, true);
+    return;
+  }
   const fileName = getProfileBackupFileName();
   const toastOk = `✓ ${tr("Profil lokal gespeichert", "Profile saved locally")}`;
-  const failMsg = tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again.");
 
   const fsPlugin = getCapacitorNativePlugin("Filesystem");
   if (fsPlugin) {
@@ -2310,9 +2349,17 @@ async function saveProfileBackupLocally() {
   }
 }
 
-async function shareProfileBackup() {
+function shareProfileBackup() {
+  return runProfileBackupOnce(shareProfileBackupNow);
+}
+
+async function shareProfileBackupNow() {
   hideProfileExportChooser();
-  const json = exportUserProfileJSON();
+  const json = buildVerifiedProfileBackupJSON();
+  if (!json) {
+    setSpaceBackupStatus(tr("Sicherung fehlgeschlagen – bitte erneut versuchen.", "Backup failed – please try again."), true);
+    return;
+  }
   const fileName = getProfileBackupFileName();
   const shareTitle = tr("Lauscher-Profil sichern", "Back up Lauscher profile");
   const sharedMsg = `✓ ${tf("Profil-Sicherung geteilt ({file})", "Profile backup shared ({file})", { file: fileName })}`;
@@ -2353,7 +2400,8 @@ async function shareProfileBackup() {
     }
   }
 
-  await saveProfileBackupLocally();
+  // Teilen nicht möglich: lokal speichern (läuft noch im selben Doppeltipp-Schutz)
+  await saveProfileBackupLocallyNow();
 }
 
 async function exportUserProfileBackup() {
@@ -2390,58 +2438,101 @@ function getProfileBackupCandidate(parsed) {
   return hits >= 2 ? parsed : null;
 }
 
-function importUserProfileJSON(rawText, options = {}) {
+// ---------- Profil laden (Import) ----------
+// Ablauf: Datei lesen (loadProfileBackupFromFile) → komplett prüfen & aufbereiten (prepareProfileImport,
+// ändert noch nichts) → Bestätigung im App-Fenster #profileImportBackdrop → atomar übernehmen
+// (commitProfileImport). Klappt das Speichern nicht, bleibt der bisherige Stand vollständig erhalten.
+const PROFILE_IMPORT_MAX_CHARS = 5 * 1024 * 1024;
+let _pendingProfileImport = null;
+let _profileImportReading = false;
+
+/**
+ * Prüft eine Sicherung vollständig, ohne etwas zu ändern.
+ * Ergebnis: { ok: true, profile, display, meta } oder { ok: false, error: "empty" | "too-large" | "invalid" }.
+ */
+function prepareProfileImport(rawText) {
+  const text = String(rawText ?? "").replace(/^﻿/, "").trim();
+  if (!text) return { ok: false, error: "empty" };
+  if (text.length > PROFILE_IMPORT_MAX_CHARS) return { ok: false, error: "too-large" };
+  let parsed = null;
   try {
-    let parsed = null;
-    try {
-      parsed = JSON.parse(String(rawText || ""));
-    } catch (_parseErr) {
-      parsed = null;
-    }
-    const candidate = getProfileBackupCandidate(parsed);
-    if (!candidate) {
-      setSpaceBackupStatus(tr("Datei konnte nicht als Profil gelesen werden.", "Could not read file as a profile."), true);
-      return { ok: false, error: tr("Ungültiges Profil-Format.", "Invalid profile format.") };
-    }
-    if (options.confirmOverwrite && typeof window !== "undefined" && typeof window.confirm === "function") {
-      const confirmed = window.confirm(tr(
-        "Dein aktuelles Profil mit Übungsstand, Prüfungen und Meilensteinen wird durch die Sicherung ersetzt. Fortfahren?",
-        "Your current profile, including practice progress, exams and milestones, will be replaced by the backup. Continue?"
-      ));
-      if (!confirmed) return { ok: false, cancelled: true };
-    }
-    const prevReviewWeights = state.profile?.reviewWeights || {};
-    const prevReviewConfusions = state.profile?.reviewConfusions || {};
-    const prevLevelStats = state.profile?.levelStats || {};
+    parsed = JSON.parse(text);
+  } catch (_parseErr) {
+    return { ok: false, error: "invalid" };
+  }
+  const candidate = getProfileBackupCandidate(parsed);
+  if (!candidate) return { ok: false, error: "invalid" };
+  let profile = null;
+  try {
     // Sicherungen älterer Versionen schrittweise umbauen (ohne Themes dieses Geräts: der Import ersetzt alles)
-    state.profile = sanitizeUserProfile(migrateUserProfileSchema(candidate));
-    // Sicherungen ohne Schwächen-Gewichte, Verwechslungen oder Stand pro Stufe (älter als diese Felder):
-    // die aktuellen Werte behalten
-    const isMissingMap = (v) => !v || typeof v !== "object" || Array.isArray(v);
-    if (isMissingMap(candidate.reviewWeights)) {
-      state.profile.reviewWeights = sanitizeReviewWeights(prevReviewWeights);
-    }
-    if (isMissingMap(candidate.reviewConfusions)) {
-      state.profile.reviewConfusions = sanitizeReviewConfusions(prevReviewConfusions);
-    }
-    if (isMissingMap(candidate.levelStats)) {
-      state.profile.levelStats = sanitizeLevelStats(prevLevelStats);
-    }
-    if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
+    profile = sanitizeUserProfile(migrateUserProfileSchema(candidate));
+  } catch (_sanitizeErr) {
+    return { ok: false, error: "invalid" };
+  }
+  // Sicherungen ohne Schwächen-Gewichte, Verwechslungen oder Stand pro Stufe (älter als diese Felder):
+  // die aktuellen Werte behalten
+  const current = state.profile || {};
+  const isMissingMap = (v) => !v || typeof v !== "object" || Array.isArray(v);
+  if (isMissingMap(candidate.reviewWeights)) {
+    profile.reviewWeights = sanitizeReviewWeights(current.reviewWeights || {});
+  }
+  if (isMissingMap(candidate.reviewConfusions)) {
+    profile.reviewConfusions = sanitizeReviewConfusions(current.reviewConfusions || {});
+  }
+  if (isMissingMap(candidate.levelStats)) {
+    profile.levelStats = sanitizeLevelStats(current.levelStats || {});
+  }
+  const isBackupFile = parsed.app === "Lauschebaer";
+  const display = isBackupFile && parsed.display && typeof parsed.display === "object" && !Array.isArray(parsed.display)
+    ? parsed.display
+    : null;
+  const exportedAt = isBackupFile && typeof parsed.exportedAt === "string" ? Date.parse(parsed.exportedAt) : NaN;
+  const meta = {
+    name: profile.name,
+    exportedAt: Number.isFinite(exportedAt) ? exportedAt : null,
+    appVersion: isBackupFile && typeof parsed.appVersion === "string" ? parsed.appVersion.trim().slice(0, 40) : "",
+    examCount: Array.isArray(profile.examHistory) ? profile.examHistory.length : 0,
+    milestoneCount: Object.keys(profile.achievements?.unlocked || {}).length,
+    // Sicherung aus einer neueren App-Version: Unbekanntes fällt beim Prüfen weg
+    isNewer: (isBackupFile && Number(parsed.version) > PROFILE_BACKUP_FORMAT_VERSION)
+      || Number(candidate.schemaVersion) > PROFILE_SCHEMA_VERSION
+  };
+  return { ok: true, profile, display, meta };
+}
+
+/**
+ * Übernimmt eine mit prepareProfileImport geprüfte Sicherung. Erst wenn das Profil sicher gespeichert ist,
+ * ändern sich Einstellungen und Darstellung; schlägt das Speichern fehl, bleibt alles beim Alten.
+ */
+function commitProfileImport(prepared) {
+  if (!prepared?.ok || !prepared.profile) return { ok: false, error: "invalid" };
+  const prevProfile = state.profile;
+  const next = prepared.profile;
+  let hasPractice = false;
+  try {
+    state.profile = next;
     if (typeof syncRetroactiveAchievements === "function") {
       syncRetroactiveAchievements({ save: false });
     }
     // Ältere Sicherungen (Version 1) enthalten keinen Übungsstand: dann den aktuellen behalten
-    const hasPractice = Object.keys(state.profile.practice || {}).length > 0;
-    if (hasPractice) {
-      applyPracticeProgressToSettings(state.profile.practice);
-    } else if (typeof snapshotPracticeSettings === "function") {
-      state.profile.practice = snapshotPracticeSettings();
+    hasPractice = Object.keys(next.practice || {}).length > 0;
+    if (!hasPractice && typeof snapshotPracticeSettings === "function") {
+      next.practice = snapshotPracticeSettings();
     }
-    saveUserProfile(state.profile);
-    if (parsed && parsed.profile && parsed.display) {
-      applyImportedDisplayPrefs(parsed.display);
+    if (saveUserProfile(next, { silent: true }) !== true) {
+      throw new Error("profile-not-saved");
     }
+  } catch (_saveErr) {
+    state.profile = prevProfile;
+    try { applyThemeAndAppearance(); } catch (_) {}
+    return { ok: false, error: "storage" };
+  }
+
+  // Ab hier ist die Sicherung gespeichert; Fehler beim Neuzeichnen dürfen sie nicht mehr zurückdrehen
+  try {
+    if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
+    if (hasPractice) applyPracticeProgressToSettings(next.practice);
+    if (prepared.display) applyImportedDisplayPrefs(prepared.display);
     if (state.customThemeEditor) state.customThemeEditor.open = false;
     applyThemeAndAppearance();
     applyProfileDisplayChanges();
@@ -2460,14 +2551,169 @@ function importUserProfileJSON(rawText, options = {}) {
     resetBreakReminderTimer();
     syncBreakReminderControls();
     if (typeof renderMetronomeProfiles === "function") renderMetronomeProfiles();
-    setSpaceBackupStatus(hasPractice
-      ? tr("Sicherung geladen: Profil, Übungsstand, Prüfungsverlauf und Meilensteine.", "Backup loaded: profile, practice progress, exam history and milestones.")
-      : tr("Profil erfolgreich geladen!", "Profile loaded successfully!"));
-    return { ok: true };
-  } catch (_err) {
-    setSpaceBackupStatus(tr("Datei konnte nicht als Profil gelesen werden.", "Could not read file as a profile."), true);
-    return { ok: false, error: "Parse error" };
+  } catch (renderErr) {
+    if (typeof console !== "undefined") console.warn("Profil geladen, Ansicht nicht vollständig aktualisiert:", renderErr);
   }
+  // Android: Spiegel-Datei sofort schreiben, damit ein frisch geladenes Profil nicht verloren geht
+  if (typeof syncNativeStorageMirror === "function") syncNativeStorageMirror(true);
+  return { ok: true };
+}
+
+function getProfileImportErrorText(code) {
+  switch (code) {
+    case "empty":
+      return tr("Die Datei ist leer.", "The file is empty.");
+    case "too-large":
+      return tr("Die Datei ist zu groß für eine Profil-Sicherung.", "The file is too large for a profile backup.");
+    case "read":
+      return tr("Die Datei konnte nicht gelesen werden – bitte erneut versuchen.", "The file could not be read – please try again.");
+    case "storage":
+      return tr(
+        "Speichern fehlgeschlagen (Speicher voll oder blockiert) – dein bisheriges Profil bleibt unverändert.",
+        "Saving failed (storage full or blocked) – your current profile stays unchanged."
+      );
+    default:
+      return tr(
+        "Diese Datei ist keine Lauscher-Sicherung. Wähle eine Datei „lauscher-profil-….json“.",
+        "This file is not a Lauscher backup. Choose a “lauscher-profil-….json” file."
+      );
+  }
+}
+
+function reportProfileImportError(code) {
+  setSpaceBackupStatus(getProfileImportErrorText(code), true, {
+    toastText: tr("Profil nicht geladen", "Profile not loaded")
+  });
+}
+
+function finishProfileImport(prepared) {
+  const result = commitProfileImport(prepared);
+  if (result.ok) {
+    // Kurz & kompakt wie alle Bestätigungen; die Statuszeile darunter wird geleert statt doppelt zu melden
+    setSpaceBackupStatus("", false, { toast: false });
+    showAppToast(`✓ ${tr("Profil geladen", "Profile loaded")}`, "success");
+  } else {
+    reportProfileImportError(result.error);
+  }
+  return result;
+}
+
+/**
+ * Lädt eine Sicherung aus Text. options.confirmOverwrite: erst im Bestätigungsfenster nachfragen
+ * (Ergebnis dann { ok: false, pending: true }); ohne die Option wird direkt übernommen (Logik-Tests).
+ */
+function importUserProfileJSON(rawText, options = {}) {
+  const prepared = prepareProfileImport(rawText);
+  if (!prepared.ok) {
+    reportProfileImportError(prepared.error);
+    return prepared;
+  }
+  if (options.confirmOverwrite) {
+    if (openProfileImportConfirm(prepared)) return { ok: false, pending: true };
+  }
+  return finishProfileImport(prepared);
+}
+
+function formatProfileBackupDate(ts) {
+  if (!Number.isFinite(ts)) return "";
+  try {
+    const lang = state.settings?.language || "de";
+    return new Date(ts).toLocaleDateString(lang === "de" ? "de-DE" : lang, {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  } catch (_err) {
+    return "";
+  }
+}
+
+/** Zeigt das Bestätigungsfenster; false, wenn es fehlt (dann ohne Rückfrage nicht übernehmen). */
+function openProfileImportConfirm(prepared) {
+  const backdrop = typeof document !== "undefined" ? document.getElementById("profileImportBackdrop") : null;
+  if (!backdrop || typeof setModalVisibility !== "function") return false;
+  const meta = prepared.meta || {};
+  const setText = (id, text) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = text;
+  };
+  setText("profileImportName", meta.name || tr("Lauscher-Sicherung", "Lauscher backup"));
+  const versionEl = document.getElementById("profileImportVersion");
+  if (versionEl) {
+    versionEl.textContent = meta.appVersion ? `Lauscher ${meta.appVersion}` : "";
+    versionEl.classList.toggle("hidden", !meta.appVersion);
+  }
+  setText("profileImportDate", formatProfileBackupDate(meta.exportedAt) || "–");
+  setText("profileImportExams", String(meta.examCount || 0));
+  setText("profileImportMilestones", String(meta.milestoneCount || 0));
+  document.getElementById("profileImportNewerHint")?.classList.toggle("hidden", !meta.isNewer);
+  _pendingProfileImport = prepared;
+  setModalVisibility("profileImport");
+  return true;
+}
+
+/** Wird von setModalVisibility aufgerufen, sobald das Fenster auf irgendeinem Weg schließt. */
+function discardPendingProfileImport() {
+  _pendingProfileImport = null;
+}
+
+function confirmPendingProfileImport() {
+  const prepared = _pendingProfileImport;
+  _pendingProfileImport = null;
+  if (typeof getOpenModalName === "function" && getOpenModalName() === "profileImport") {
+    setModalVisibility(null);
+  }
+  // Doppeltipp: der zweite Tipp findet nichts mehr vor
+  if (!prepared) return;
+  finishProfileImport(prepared);
+}
+
+function cancelPendingProfileImport() {
+  _pendingProfileImport = null;
+  if (typeof getOpenModalName === "function" && getOpenModalName() === "profileImport") {
+    setModalVisibility(null);
+  }
+}
+
+/** Liest die gewählte Datei; abgebrochene Auswahl (kein file) und Doppelauslösung tun nichts. */
+function loadProfileBackupFromFile(file) {
+  if (!file || _profileImportReading || _pendingProfileImport) return;
+  if (Number(file.size) > PROFILE_IMPORT_MAX_CHARS * 2) {
+    reportProfileImportError("too-large");
+    return;
+  }
+  if (typeof FileReader === "undefined") {
+    reportProfileImportError("read");
+    return;
+  }
+  _profileImportReading = true;
+  const reader = new FileReader();
+  const fail = () => {
+    _profileImportReading = false;
+    reportProfileImportError("read");
+  };
+  reader.onload = () => {
+    _profileImportReading = false;
+    importUserProfileJSON(reader.result, { confirmOverwrite: true });
+  };
+  reader.onerror = fail;
+  reader.onabort = fail;
+  try {
+    reader.readAsText(file);
+  } catch (_readErr) {
+    fail();
+  }
+}
+
+function initProfileImportModal() {
+  const backdrop = document.getElementById("profileImportBackdrop");
+  if (!backdrop) return;
+  document.getElementById("profileImportConfirmBtn")?.addEventListener("click", confirmPendingProfileImport);
+  document.getElementById("profileImportCancelBtn")?.addEventListener("click", cancelPendingProfileImport);
+  document.getElementById("closeProfileImportBtn")?.addEventListener("click", cancelPendingProfileImport);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) cancelPendingProfileImport();
+  });
 }
 
 function resetUserProfile() {

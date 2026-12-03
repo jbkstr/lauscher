@@ -387,14 +387,11 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("importProfileFile")?.addEventListener("change", (e) => {
     const file = e.target?.files?.[0];
-    if (!file || typeof FileReader === "undefined") return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      importUserProfileJSON(reader.result, { confirmOverwrite: true });
-    };
-    reader.readAsText(file);
-    e.target.value = "";
+    // Zurücksetzen, damit dieselbe Datei erneut gewählt werden kann (die File-Referenz bleibt gültig)
+    if (e.target) e.target.value = "";
+    loadProfileBackupFromFile(file);
   });
+  initProfileImportModal();
   document.getElementById("resetProfileBtn")?.addEventListener("click", () => {
     const btn = document.getElementById("resetProfileBtn");
     if (!state.resetConfirmArmed) {

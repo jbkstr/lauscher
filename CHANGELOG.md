@@ -2,6 +2,17 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Loading a profile backup**: the plain system “Continue?” box is replaced by an in-app dialog in the app’s own style. Before anything is replaced it shows what the backup contains (name, date saved, app version, number of exams and milestones) and warns when the file comes from a newer Lauscher version. Cancel, ✕, Escape, Android “Back” or tapping outside close it without changing anything (all 10 languages, RTL).
+- **Shorter confirmation after loading**: a compact “✓ Profile loaded” toast instead of a four-line message plus a duplicate status box.
+
+**Fixed**
+- **Profile import is now all-or-nothing**: the backup is fully checked first and only then saved in one step. If saving fails (storage full or blocked), the previous profile, settings and display stay exactly as they were – no more half-imported state.
+- **Clear messages for unusable files**: empty files, files that are not Lauscher backups, oversized files and read errors each get their own short explanation; files saved with a UTF-8 byte order mark (e.g. after editing on Windows) now load.
+- **Backup reliability**: every backup is re-checked as loadable before it is saved or shared, double taps no longer start a second save or share sheet, and a freshly loaded profile is mirrored immediately in the Android app.
+
 ## 0.25.0-beta (Build 26) – 2026-12-03
 
 **Added**

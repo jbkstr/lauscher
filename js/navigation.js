@@ -43,6 +43,8 @@ function getOpenModalName() {
   if (dailyRound && !dailyRound.classList.contains("modal-hidden")) return "dailyRound";
   const whySound = document.getElementById("whySoundBackdrop");
   if (whySound && !whySound.classList.contains("modal-hidden")) return "whySound";
+  const profileImport = document.getElementById("profileImportBackdrop");
+  if (profileImport && !profileImport.classList.contains("modal-hidden")) return "profileImport";
   return null;
 }
 
@@ -511,7 +513,8 @@ const MODAL_BACKDROP_IDS = {
   homeworkStart: "homeworkStartBackdrop",
   explorerPin: "explorerPinBackdrop",
   dailyRound: "dailyRoundBackdrop",
-  whySound: "whySoundBackdrop"
+  whySound: "whySoundBackdrop",
+  profileImport: "profileImportBackdrop"
 };
 let _modalA11yOpenName = null;
 let _modalReturnFocusEl = null;
@@ -558,6 +561,11 @@ function setModalVisibility(modalName) {
   document.getElementById("explorerPinBackdrop")?.classList.toggle("modal-hidden", modalName !== "explorerPin");
   document.getElementById("dailyRoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "dailyRound");
   document.getElementById("whySoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "whySound");
+  document.getElementById("profileImportBackdrop")?.classList.toggle("modal-hidden", modalName !== "profileImport");
+  // Profil laden: Schließen auf jedem Weg (Abbrechen, ✕, Escape, „Zurück“, Außenklick) verwirft die vorbereitete Sicherung
+  if (modalName !== "profileImport" && typeof discardPendingProfileImport === "function") {
+    discardPendingProfileImport();
+  }
   if (modalName !== "settings") {
     if (typeof cancelTapLatencyCalibration === "function") cancelTapLatencyCalibration("");
     if (typeof stopNativeBleScan === "function") stopNativeBleScan();

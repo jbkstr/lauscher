@@ -3133,10 +3133,15 @@ function loadUserProfile() {
   }
 }
 
-function saveUserProfile(profile) {
-  const sanitized = sanitizeUserProfile(profile);
+/**
+ * Speichert das Profil. Rückgabe true, wenn das Profil selbst sicher im localStorage steht
+ * (der Theme-Darstellungs-Cache zählt nicht). options.silent: keinen allgemeinen Speicher-Hinweis zeigen.
+ */
+function saveUserProfile(profile, options = null) {
+  let sanitized = null;
   try {
-    if (typeof localStorage === "undefined") return;
+    if (typeof localStorage === "undefined") return false;
+    sanitized = sanitizeUserProfile(profile);
     const compactThemes = sanitized.customThemes.map(t => t ? {
       id: t.id,
       slotIndex: t.slotIndex,
@@ -3145,11 +3150,15 @@ function saveUserProfile(profile) {
       updatedAt: t.updatedAt
     } : null);
     localStorage.setItem(PERSONAL_PROFILE_STORAGE_KEY, JSON.stringify({ ...sanitized, customThemes: compactThemes }));
+  } catch (_err) {
+    if (!options?.silent) notifyStorageSaveFailed();
+    return false;
+  }
+  try {
     saveCustomThemesToStorage(sanitized.customThemes);
     syncNativeStorageMirror();
-  } catch (_err) {
-    notifyStorageSaveFailed();
-  }
+  } catch (_cacheErr) {}
+  return true;
 }
 
 function formatSessionMMSS(totalSec) {
