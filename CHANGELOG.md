@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.27.0-beta (Build 29) – 2026-12-03
 
 **Added**
 - **Load a backup right in the welcome wizard**: on a new phone or after reinstalling, the profile page of the welcome wizard now asks “Used Lauscher before?” with a “Load backup” button. Pick your `lauscher-profil-….json` and Lauscher is back exactly as before – name, practice progress, exams, milestones, theme and language – and the rest of the setup is skipped. The confirmation explains that nothing is replaced yet; a wrong file is explained right on the card. All 10 languages.
