@@ -689,6 +689,12 @@ document.addEventListener("DOMContentLoaded", () => {
       if (typeof triggerSoundstageLRCheck === "function") triggerSoundstageLRCheck();
       return;
     }
+    // Intonation: nur den Bezug (Bordun bzw. Akkord) – direkt im Tipp (iOS)
+    if (mode === "intonation" && ex?.type === "intonation") {
+      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+      playIntonationReference(ex);
+      return;
+    }
     await ensureAudioReady();
 
     if (mode === "rhythm-tap") {
@@ -1235,6 +1241,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const ex = state.currentExercise;
     if (ex.type === "cadence") {
       audioEngine.playStep([], 1.2, state.wrongAnswerData.target.bass, "cadence");
+    } else if (ex.type === "intonation") {
+      playIntonationReference(ex);
     } else if (ex.type === "prod-tone") {
       stopPlayback();
       audioEngine.playProductionTone(1000, 0.95);
@@ -1286,7 +1294,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const ex = state.currentExercise;
     const rootMidi = HARMONIC_DATA.roots[state.currentKey].midi;
 
-    if (ex.type === "prod-tone") {
+    if (ex.type === "intonation") {
+      playIntonationComparison(ex, diag.chosen?.key);
+    } else if (ex.type === "prod-tone") {
       stopPlayback();
       audioEngine.playProductionTone(diag.chosen.freqHz, 0.85);
       audioEngine.registerTimer(() => {

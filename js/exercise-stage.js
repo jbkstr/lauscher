@@ -524,6 +524,9 @@ function getExerciseStreakScopeKey() {
   if (mode.startsWith("prod-")) {
     return `${mode}:${s.prodDifficulty}`;
   }
+  if (mode === "intonation") {
+    return `intonation:${s.intonationDifficulty}`;
+  }
   if (mode.startsWith("modes-")) {
     return `${mode}:${s.modesDifficulty}`;
   }
@@ -583,6 +586,7 @@ function getAchievementExerciseLevel(ex, mode) {
   if (mode === "prod-tone") return s.prodToneDifficulty;
   if (mode === "prod-eq-noise") return s.prodEqNoiseDifficulty;
   if (mode === "prod-soundstage") return s.prodSoundstageDifficulty;
+  if (mode === "intonation") return s.intonationDifficulty;
   if (mode === "modes-scale") return s.modesScaleDifficulty;
   if (mode === "modes-char") return s.modesCharDifficulty;
   if (mode === "modes-cadence") return s.modesCadenceDifficulty;

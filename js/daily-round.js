@@ -32,6 +32,7 @@ const DAILY_ROUND_MODE_LEVELS = {
   "interval-melodic-down": [1, 2, 3, 4, 6, 7, 8, 9, 5],
   "interval-harmonic":     [1, 2, 3, 4, 6, 7, 8, 9, 5],
   "interval-drone":        [1, 2, 3, 4, 6, 7, 8, 9, 5],
+  "intonation":            [1, 2, 3, 4, 5],
   "chord-arp-up":          [1, 2, 3, 4],
   "chord-arp-down":        [1, 2, 3, 4],
   "interval-chords":       [1, 2, 3, 4],
@@ -51,7 +52,7 @@ const DAILY_ROUND_MODE_LEVELS = {
 // „Neuer Impuls“: Übungen je Kategorie in Lern-Reihenfolge. Eine spätere Übung kommt erst in Frage,
 // wenn die vorige schon einmal geübt wurde – so bleiben Einsteiger auf dem Einsteiger-Pfad.
 const DAILY_ROUND_CATEGORY_MODES = {
-  interval: ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"],
+  interval: ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone", "intonation"],
   chords: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"],
   cadence: ["cadence", "cadence-minor"],
   solfege: ["solfege"],

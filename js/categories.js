@@ -33,6 +33,7 @@ function getExerciseNodeKey(btn) {
   const d = btn?.dataset || {};
   if (d.launchCadence) return `${d.cadenceTonality === "minor" ? "cadence-minor" : "cadence"}:${d.launchCadence}:${d.cadencePos}`;
   if (d.launchInt) return `${d.launchInt}:${d.intLvl}`;
+  if (d.launchInton) return `intonation:${d.launchInton}`;
   if (d.launchChord) return `${d.launchChord}:${d.chordLvl}`;
   if (d.launchMelody) return `melody:${d.launchMelody}:${d.melodyKey}:${d.melodyOctave}`;
   if (d.launchSolfege) return `solfege:${d.launchSolfege}`;
@@ -58,6 +59,7 @@ const PRACTICE_NODE_LEVEL_SETTING = {
   "interval-melodic-down": "intervalDifficulty",
   "interval-harmonic": "intervalDifficulty",
   "interval-drone": "intervalDifficulty",
+  "intonation": "intonationDifficulty",
   "chord-arp-up": "chordDifficulty",
   "chord-arp-down": "chordDifficulty",
   "interval-chords": "chordDifficulty",
@@ -378,6 +380,8 @@ function formatStackedParenTitle(title) {
 
 // Mikrofon-Symbol für die „… treffen“-Karten (Nachsingen mit Rückmeldung)
 const SING_MATCH_NODE_MIC_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.5" x2="12" y2="21.5"/><line x1="8.5" y1="21.5" x2="15.5" y2="21.5"/></svg>`;
+// Intonations-Trainer: kleines Stimmgerät-Zeigerinstrument als Abzeichen
+const INTONATION_NODE_METER_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5a8.5 8.5 0 0 1 17 0"/><path d="M12 16.5l3.6-5.6"/><path d="M12 6.4v1.8M5.4 9.6l1.3 1.1M18.6 9.6l-1.3 1.1"/><circle cx="12" cy="16.5" r="1.4" fill="currentColor"/></svg>`;
 
 function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
   const visibleItems = typeof filterExplorerCategoryItems === "function"
@@ -565,6 +569,17 @@ function openCategoryPage(categoryKey, options = {}) {
         meta: tr("9 Stufen • Dur, Moll & Chromatisch", "9 Levels • Major, Minor & Chromatic"),
         isBeginner: sec.isBeginner
       })),
+      {
+        id: "intonation",
+        title: tr("Intonation: zu tief, sauber, zu hoch", "Intonation: Flat, In Tune, Sharp"),
+        desc: tr(
+          "Über einem Bordun erklingt ein zweiter Ton – ist er zu tief, sauber oder zu hoch? Schärft das Gehör für Schwebungen, wie es Streicher, Bläser und Chöre brauchen.",
+          "A second tone sounds over a drone — is it flat, in tune or sharp? Trains your ear for beating, just as string, wind and choir musicians need it."
+        ),
+        badgeHtml: `<div class="node-circle circle-lilac">${INTONATION_NODE_METER_SVG}</div>`,
+        meta: tr("5 Stufen • 35 bis 5 Cent", "5 Levels • 35 down to 5 cents"),
+        isBeginner: false
+      },
       {
         id: "interval-custom",
         title: tr("Freie Tonart & Modi", "Custom Key & Modes"),
@@ -802,6 +817,38 @@ function openCategoryPage(categoryKey, options = {}) {
         });
       };
       renderMidiIntervalSubpage();
+    } else if (selectedIntItem.id === "intonation") {
+      state.activeCategorySectionTitle = selectedIntItem.title;
+      const intonCards = Object.keys(INTONATION_LEVELS).map(Number).map(lvl => {
+        const cfg = INTONATION_LEVELS[lvl];
+        const refText = cfg.ref === "chord"
+          ? tr("im Dur- & Moll-Akkord", "within major & minor chords")
+          : tr("über dem Bordun", "over a drone");
+        return `
+          <button class="subpage-node-btn" data-launch-inton="${lvl}">
+            <div class="node-circle circle-lilac node-circle-compact node-circle-nowrap" dir="ltr">±${cfg.cents[1]}</div>
+            <span class="node-title">${tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getIntonationLevelLabel(lvl) })}</span>
+            <span class="node-sub">${getIntonationCentsRangeLabel(lvl)} • ${refText}</span>
+          </button>
+        `;
+      }).join("");
+      container.innerHTML = `
+        <div class="subpage-section">
+          <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
+          <p class="subpage-section-desc">${tr(
+            "„Sauber“ heißt hier rein gestimmt zum Bezug (Terz 5:4, Quinte 3:2) – so intonieren Streicher, Bläser und Chöre über einem liegenden Ton. Mit Kopfhörern hörst du die Schwebung am deutlichsten.",
+            "“In tune” means justly tuned to the reference (third 5:4, fifth 3:2) — the way strings, winds and choirs tune against a sustained tone. Headphones make the beating easiest to hear."
+          )}</p>
+          <div class="subpage-nodes-grid">${intonCards}</div>
+        </div>
+      `;
+      container.querySelectorAll("[data-launch-inton]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.setIntonationLevel(btn.dataset.launchInton);
+          state.exerciseReturnView = "category";
+          switchView("exercise");
+        });
+      });
     } else if (selectedIntItem.id === "interval-custom") {
       state.activeCategorySectionTitle = selectedIntItem.title;
       const renderCustomIntervalSubpage = () => {

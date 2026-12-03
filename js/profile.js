@@ -47,6 +47,12 @@ function getLevelDisplayForMix(mode, level) {
       lbl: getLocalizedProdLevelLabel("tone", level)
     });
   }
+  if (mode === "intonation" && typeof INTONATION_LEVELS !== "undefined" && INTONATION_LEVELS[level]) {
+    return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", {
+      lvl: level,
+      lbl: getIntonationLevelLabel(level)
+    });
+  }
   if (mode === "prod-eq-noise" && PROD_EQ_NOISE_LEVELS[level]) {
     return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", {
       lvl: level,
@@ -131,7 +137,7 @@ function formatMixSubtitle(mix) {
   const lvlText = getLevelDisplayForMix(mix.mode, mix.level);
   const notKeyMode = isNotationStaffMode(mix.mode) ? normalizeNotationKeyMode(mix.notationKeyMode) : "none";
   const notKeyText = notKeyMode !== "none" ? ` • ${getLocalizedNotationKeyModeLabel(notKeyMode, true)}` : "";
-  const bpmText = !mix.mode.startsWith("prod-") && !mix.mode.startsWith("modes-") && !isNotationMode(mix.mode) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
+  const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !isNotationMode(mix.mode) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
   return `${modeLabel} • ${lvlText}${notKeyText}${bpmText}`;
 }
 
@@ -160,6 +166,8 @@ function applyModeAndLevelFromConfig(cfg) {
     state.setRhythmLevel(mode, cfg.level || 1);
   } else if (mode.startsWith("prod-")) {
     state.setProdLevel(mode, cfg.level || 1);
+  } else if (mode === "intonation") {
+    state.setIntonationLevel(cfg.level || 1);
   } else if (mode.startsWith("modes-")) {
     state.setModesLevel(mode, cfg.level || 1);
   } else {
@@ -201,6 +209,7 @@ function captureCurrentExerciseAsMix(customTitle = "") {
   else if (mode === "rhythm-groove") level = state.settings.rhythmGrooveDifficulty;
   else if (mode === "prod-tone") level = state.settings.prodToneDifficulty;
   else if (mode === "prod-eq-noise") level = state.settings.prodEqNoiseDifficulty;
+  else if (mode === "intonation") level = state.settings.intonationDifficulty;
   else if (mode === "modes-scale") level = state.settings.modesScaleDifficulty;
   else if (mode === "modes-char") level = state.settings.modesCharDifficulty;
   else if (mode === "modes-cadence") level = state.settings.modesCadenceDifficulty;
@@ -218,7 +227,7 @@ function captureCurrentExerciseAsMix(customTitle = "") {
     melodyStyle: state.settings.melodyStyle,
     melodyPulse: state.settings.melodyPulse,
     notationKeyMode: isNotationMode(mode) ? normalizeNotationKeyMode(state.settings.notationKeyMode) : "none",
-    bpm: !mode.startsWith("prod-") && !mode.startsWith("modes-") && !isNotationMode(mode) && !isBlockChordMode(mode) && state.hasManualExerciseBpm ? state.activeBpm : 0
+    bpm: !mode.startsWith("prod-") && mode !== "intonation" && !mode.startsWith("modes-") && !isNotationMode(mode) && !isBlockChordMode(mode) && state.hasManualExerciseBpm ? state.activeBpm : 0
   });
   if (!mix) return null;
 

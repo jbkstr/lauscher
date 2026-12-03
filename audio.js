@@ -3196,6 +3196,62 @@ class AudioEngine {
   }
 
   /**
+   * Intonations-Trainer (js/intonation.js): Bezugsklang (Bordun bzw. Akkord) und Zielton als
+   * exakte Frequenzen. Bewusst ohne Chorus-Verstimmung (detuneSpread 0), Vibrato und Samples,
+   * damit Abweichungen ab 5 Cent als Schwebung hörbar bleiben. Obertonreicher, gefilterter
+   * Sägezahn, weil die Schwebungen bei Quinten & Terzen zwischen den Obertönen entstehen.
+   */
+  playIntonationCue(options = {}) {
+    if (!this.isInitialized || !this.masterGain || !this.rawCtx) return;
+    const refFreqs = (Array.isArray(options.refFreqs) ? options.refFreqs : [])
+      .filter(f => Number.isFinite(f) && f > 20 && f < 5000);
+    const targetHz = Number(options.targetHz);
+    const hasTarget = Number.isFinite(targetHz) && targetHz > 20 && targetHz < 5000;
+    if (refFreqs.length === 0 && !hasTarget) return;
+
+    const startAt = this.getAudioTime() + this.getScheduleLookaheadSec();
+    const refDurSec = Math.max(0.6, Math.min(8, Number(options.refDurSec) || 3.2));
+    const targetDelaySec = Math.max(0, Math.min(4, Number(options.targetDelaySec) || 0));
+    const targetDurSec = Math.max(0.4, Math.min(6, Number(options.targetDurSec) || 2.0));
+    const voiceHooks = {
+      onVoiceStart: (v) => this.registerVoice(v),
+      onVoiceEnd: (v) => this.unregisterVoice(v)
+    };
+    const addSynth = (freqs, when, durSec, synthOpts) => {
+      const outGain = this.rawCtx.createGain();
+      outGain.gain.value = 1;
+      outGain.connect(this.masterGain);
+      const synth = new EarLabNativeSynth(this.rawCtx, outGain, {
+        oscType: "sawtooth",
+        detuneSpread: 0,
+        maxPolyphony: 6,
+        ...synthOpts,
+        ...voiceHooks
+      });
+      const entry = { nativeSynth: synth, gain: outGain };
+      this.activeDemoNodes.push(entry);
+      synth.triggerAttackRelease(freqs, durSec, when, 1.0);
+      const cleanupMs = Math.round((when - this.getAudioTime() + durSec + (synthOpts.release || 0.5) + 0.5) * 1000);
+      setTimeout(() => {
+        try { outGain.disconnect(); } catch (_) {}
+        this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
+      }, Math.max(400, cleanupMs));
+    };
+
+    if (refFreqs.length > 0) {
+      // Bordun/Akkord: weicher Einsatz, dunkler gefiltert, leiser als der Zielton
+      addSynth(refFreqs, startAt, refDurSec, {
+        filterHz: 1500, attack: 0.22, decay: 0.3, sustain: 0.9, release: 0.55, baseGain: 0.12
+      });
+    }
+    if (hasTarget) {
+      addSynth([targetHz], startAt + targetDelaySec, targetDurSec, {
+        filterHz: 2600, attack: 0.07, decay: 0.2, sustain: 0.88, release: 0.4, baseGain: 0.085
+      });
+    }
+  }
+
+  /**
    * Spielt eine weiche Streicher-Fläche auf dem Bezugsgrundton (z. B. unter Modi-Übungen).
    */
   playRootPad(padNotes, durSec, options = {}) {

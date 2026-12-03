@@ -1893,6 +1893,12 @@ async function playSequence(options = {}) {
     return;
   }
 
+  // Intonation: Bordun/Akkord → Zielton darüber (js/intonation.js)
+  if (ex.type === "intonation") {
+    playIntonationExercise(ex, currentId, keepPromptLooping);
+    return;
+  }
+
   // Produktion 1: Isolierte Sinus-Frequenz erkennen
   if (ex.type === "prod-tone") {
     const isListenOnlyProd = Boolean(state.listenOnly?.active);

@@ -2,6 +2,12 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- **Intonation trainer** (Intervals category): a second tone sounds over a drone – is it flat, in tune or sharp? Five levels from 35 down to 5 cents: unison & octave, then fifths and fourths, just thirds & sixths, and finally chord tones inside a sustained major or minor chord. “In tune” means justly tuned to the reference (third 5:4, fifth 3:2), the way strings, winds and choirs tune against a sustained tone. Pure listening test, no microphone. Uses the tuner’s concert pitch (A4).
+- After a mistake, “A/B compare” plays your pick and then the task, and “Hear reference” plays the drone or chord alone. Works with the Daily Round, “Tricky right now”, practice mixes, homework links, level markers and all 10 languages (RTL included).
+
 ## 0.25.1-beta (Build 27) – 2026-12-03
 
 **Improved**

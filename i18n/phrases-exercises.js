@@ -8149,3 +8149,307 @@ registerColocatedPhrases({
     ar: "تقع «{inst}» في {lbl} — انقر البطاقة المميزة بالأسفل. ستسمعها الآن منفردة مرة واحدة."
   }
 });
+
+// ---------- Intonations-Trainer (js/intonation.js) ----------
+registerColocatedPhrases({
+  "Intonation: zu tief, sauber, zu hoch": {
+    fr: "Intonation : trop bas, juste, trop haut",
+    es: "Afinación: bajo, afinado, alto",
+    it: "Intonazione: calante, intonato, crescente",
+    pl: "Intonacja: za nisko, czysto, za wysoko",
+    uk: "Інтонація: занизько, чисто, зависоко",
+    ur: "انٹونیشن: نیچا، درست، اونچا",
+    tr: "Entonasyon: pes, temiz, tiz",
+    ar: "دقة التنغيم: منخفض، مضبوط، مرتفع"
+  },
+  "Über einem Bordun erklingt ein zweiter Ton – ist er zu tief, sauber oder zu hoch? Schärft das Gehör für Schwebungen, wie es Streicher, Bläser und Chöre brauchen.": {
+    fr: "Un second son retentit sur un bourdon : est-il trop bas, juste ou trop haut ? Affine l’oreille pour les battements, comme en ont besoin cordes, vents et chœurs.",
+    es: "Sobre un bordón suena una segunda nota: ¿está baja, afinada o alta? Afina el oído para los batimientos, como lo necesitan cuerdas, vientos y coros.",
+    it: "Sopra un bordone suona una seconda nota: è calante, intonata o crescente? Allena l’orecchio ai battimenti, come serve ad archi, fiati e cori.",
+    pl: "Nad burdonem brzmi drugi dźwięk – jest za nisko, czysto czy za wysoko? Wyostrza słuch na dudnienia, czego potrzebują smyczki, dęte i chóry.",
+    uk: "Над бурдоном звучить другий тон – він занизький, чистий чи зависокий? Загострює слух до биття, як це потрібно струнним, духовим і хорам.",
+    ur: "ڈروون کے اوپر ایک دوسرا سُر بجتا ہے – کیا وہ نیچا، درست یا اونچا ہے؟ یہ دھڑکن (بیٹنگ) کے لیے کان کو تیز کرتا ہے، جیسا تار، پھونک والے سازوں اور کوائر کو چاہیے۔",
+    tr: "Dem sesinin üzerinde ikinci bir ton çalar – pes mi, temiz mi, tiz mi? Yaylıların, üflemelilerin ve koroların ihtiyaç duyduğu gibi kulağı vurumlara karşı keskinleştirir.",
+    ar: "فوق البوردون تُعزف نغمة ثانية – هل هي منخفضة أم مضبوطة أم مرتفعة؟ يشحذ الأذن لسماع الخفقان، كما يحتاجه عازفو الوتريات والنفخ والجوقات."
+  },
+  "5 Stufen • 35 bis 5 Cent": {
+    fr: "5 niveaux • de 35 à 5 cents",
+    es: "5 niveles • de 35 a 5 cents",
+    it: "5 livelli • da 35 a 5 cent",
+    pl: "5 poziomów • od 35 do 5 centów",
+    uk: "5 рівнів • від 35 до 5 центів",
+    ur: "5 درجے • 35 سے 5 سینٹ تک",
+    tr: "5 seviye • 35'ten 5 sente",
+    ar: "5 مستويات • من 35 إلى 5 سنت"
+  },
+  "im Dur- & Moll-Akkord": {
+    fr: "dans un accord majeur ou mineur",
+    es: "en acordes mayores y menores",
+    it: "in accordi maggiori e minori",
+    pl: "w akordzie durowym i molowym",
+    uk: "у мажорному й мінорному акорді",
+    ur: "میجر اور مائنر کورڈ میں",
+    tr: "majör ve minör akor içinde",
+    ar: "داخل تآلف كبير أو صغير"
+  },
+  "über dem Bordun": {
+    fr: "sur le bourdon",
+    es: "sobre el bordón",
+    it: "sopra il bordone",
+    pl: "nad burdonem",
+    uk: "над бурдоном",
+    ur: "ڈروون کے اوپر",
+    tr: "dem sesinin üzerinde",
+    ar: "فوق البوردون"
+  },
+  "Stufe {lvl}: {lbl}": {
+    fr: "Niveau {lvl} : {lbl}",
+    es: "Nivel {lvl}: {lbl}",
+    it: "Livello {lvl}: {lbl}",
+    pl: "Poziom {lvl}: {lbl}",
+    uk: "Рівень {lvl}: {lbl}",
+    ur: "درجہ {lvl}: {lbl}",
+    tr: "Seviye {lvl}: {lbl}",
+    ar: "المستوى {lvl}: {lbl}"
+  },
+  "„Sauber“ heißt hier rein gestimmt zum Bezug (Terz 5:4, Quinte 3:2) – so intonieren Streicher, Bläser und Chöre über einem liegenden Ton. Mit Kopfhörern hörst du die Schwebung am deutlichsten.": {
+    fr: "« Juste » signifie ici accordé purement sur la référence (tierce 5:4, quinte 3:2) – c’est ainsi que cordes, vents et chœurs intonent sur un son tenu. Avec un casque, tu entends le mieux les battements.",
+    es: "«Afinado» significa aquí afinación justa respecto a la referencia (tercera 5:4, quinta 3:2): así afinan cuerdas, vientos y coros sobre una nota tenida. Con auriculares oirás mejor los batimientos.",
+    it: "«Intonato» qui significa accordato in modo naturale rispetto al riferimento (terza 5:4, quinta 3:2): così intonano archi, fiati e cori su una nota tenuta. Con le cuffie senti meglio i battimenti.",
+    pl: "„Czysto” oznacza tu strój naturalny względem odniesienia (tercja 5:4, kwinta 3:2) – tak intonują smyczki, dęte i chóry nad trzymanym dźwiękiem. Na słuchawkach dudnienia słychać najwyraźniej.",
+    uk: "«Чисто» тут означає натуральний стрій відносно опори (терція 5:4, квінта 3:2) – так інтонують струнні, духові та хори над витриманим тоном. У навушниках биття чути найкраще.",
+    ur: "یہاں „درست“ کا مطلب ہے حوالہ سُر کے ساتھ خالص ٹیوننگ (تھرڈ 5:4، ففتھ 3:2) – تار، پھونک والے ساز اور کوائر ایک مسلسل سُر پر ایسے ہی سُر لگاتے ہیں۔ ہیڈفون کے ساتھ دھڑکن سب سے واضح سنائی دیتی ہے۔",
+    tr: "Burada „temiz“, referansa göre saf akort demektir (üçlü 5:4, beşli 3:2) – yaylılar, üflemeliler ve korolar uzatılan bir sesin üzerinde böyle entone eder. Kulaklıkla vurumu en net duyarsın.",
+    ar: "«مضبوط» هنا يعني ضبطًا نقيًا بالنسبة إلى المرجع (الثالثة 5:4، الخامسة 3:2) – هكذا يضبط عازفو الوتريات والنفخ والجوقات نغماتهم فوق نغمة ممتدة. مع سماعات الرأس تسمع الخفقان بأوضح صورة."
+  },
+  "Bordun": {
+    fr: "Bourdon",
+    es: "Bordón",
+    it: "Bordone",
+    pl: "Burdon",
+    uk: "Бурдон",
+    ur: "ڈروون",
+    tr: "Dem sesi",
+    ar: "بوردون"
+  },
+  "Nur den Bezugsklang ohne Zielton anhören": {
+    fr: "Écouter seulement le son de référence, sans la note cible",
+    es: "Escuchar solo el sonido de referencia, sin la nota objetivo",
+    it: "Ascolta solo il suono di riferimento, senza la nota obiettivo",
+    pl: "Posłuchaj tylko brzmienia odniesienia, bez dźwięku docelowego",
+    uk: "Послухати лише опорне звучання без цільового тону",
+    ur: "صرف حوالہ آواز سنیں، ہدف سُر کے بغیر",
+    tr: "Yalnızca referans sesi, hedef ton olmadan dinle",
+    ar: "استمع إلى الصوت المرجعي فقط دون النغمة المستهدفة"
+  },
+  "Ist der Zielton zu tief, sauber oder zu hoch?": {
+    fr: "La note cible est-elle trop basse, juste ou trop haute ?",
+    es: "¿La nota objetivo está baja, afinada o alta?",
+    it: "La nota obiettivo è calante, intonata o crescente?",
+    pl: "Dźwięk docelowy jest za nisko, czysto czy za wysoko?",
+    uk: "Цільовий тон занизький, чистий чи зависокий?",
+    ur: "کیا ہدف سُر نیچا، درست یا اونچا ہے؟",
+    tr: "Hedef ton pes mi, temiz mi, tiz mi?",
+    ar: "هل النغمة المستهدفة منخفضة أم مضبوطة أم مرتفعة؟"
+  },
+  "Zielton": {
+    fr: "Note cible",
+    es: "Nota objetivo",
+    it: "Nota obiettivo",
+    pl: "Dźwięk docelowy",
+    uk: "Цільовий тон",
+    ur: "ہدف سُر",
+    tr: "Hedef ton",
+    ar: "النغمة المستهدفة"
+  },
+  "Bezug hören": {
+    fr: "Écouter la référence",
+    es: "Escuchar referencia",
+    it: "Ascolta il riferimento",
+    pl: "Posłuchaj odniesienia",
+    uk: "Почути опору",
+    ur: "حوالہ سنیں",
+    tr: "Referansı dinle",
+    ar: "استمع إلى المرجع"
+  },
+  "Prime & Oktave": {
+    fr: "Unisson & octave",
+    es: "Unísono y octava",
+    it: "Unisono e ottava",
+    pl: "Pryma i oktawa",
+    uk: "Прима й октава",
+    ur: "یونیسن اور آکٹیو",
+    tr: "Bir ses ve oktav",
+    ar: "التوافق والأوكتاف"
+  },
+  "Prime, Quinte & Oktave": {
+    fr: "Unisson, quinte & octave",
+    es: "Unísono, quinta y octava",
+    it: "Unisono, quinta e ottava",
+    pl: "Pryma, kwinta i oktawa",
+    uk: "Прима, квінта й октава",
+    ur: "یونیسن، ففتھ اور آکٹیو",
+    tr: "Bir ses, beşli ve oktav",
+    ar: "التوافق والخامسة والأوكتاف"
+  },
+  "Quarte, Quinte & Oktave": {
+    fr: "Quarte, quinte & octave",
+    es: "Cuarta, quinta y octava",
+    it: "Quarta, quinta e ottava",
+    pl: "Kwarta, kwinta i oktawa",
+    uk: "Кварта, квінта й октава",
+    ur: "فورتھ، ففتھ اور آکٹیو",
+    tr: "Dörtlü, beşli ve oktav",
+    ar: "الرابعة والخامسة والأوكتاف"
+  },
+  "Reine Terzen & Sexten": {
+    fr: "Tierces & sixtes pures",
+    es: "Terceras y sextas justas",
+    it: "Terze e seste naturali",
+    pl: "Czyste tercje i seksty",
+    uk: "Чисті терції та сексти",
+    ur: "خالص تھرڈز اور سکستھس",
+    tr: "Saf üçlüler ve altılılar",
+    ar: "الثالثات والسادسات النقية"
+  },
+  "Im Akkord (Profi)": {
+    fr: "Dans l’accord (pro)",
+    es: "Dentro del acorde (pro)",
+    it: "Nell’accordo (pro)",
+    pl: "W akordzie (pro)",
+    uk: "В акорді (профі)",
+    ur: "کورڈ کے اندر (پرو)",
+    tr: "Akor içinde (profesyonel)",
+    ar: "داخل التآلف (محترف)"
+  },
+  "Zu tief": {
+    fr: "Trop bas",
+    es: "Bajo",
+    it: "Calante",
+    pl: "Za nisko",
+    uk: "Занизько",
+    ur: "نیچا",
+    tr: "Pes",
+    ar: "منخفض"
+  },
+  "Zu hoch": {
+    fr: "Trop haut",
+    es: "Alto",
+    it: "Crescente",
+    pl: "Za wysoko",
+    uk: "Зависоко",
+    ur: "اونچا",
+    tr: "Tiz",
+    ar: "مرتفع"
+  },
+  "Sauber": {
+    fr: "Juste",
+    es: "Afinado",
+    it: "Intonato",
+    pl: "Czysto",
+    uk: "Чисто",
+    ur: "درست",
+    tr: "Temiz",
+    ar: "مضبوط"
+  },
+  "Moll-Akkord": {
+    fr: "Accord mineur",
+    es: "Acorde menor",
+    it: "Accordo minore",
+    pl: "Akord molowy",
+    uk: "Мінорний акорд",
+    ur: "مائنر کورڈ",
+    tr: "Minör akor",
+    ar: "تآلف صغير"
+  },
+  "Dur-Akkord": {
+    fr: "Accord majeur",
+    es: "Acorde mayor",
+    it: "Accordo maggiore",
+    pl: "Akord durowy",
+    uk: "Мажорний акорд",
+    ur: "میجر کورڈ",
+    tr: "Majör akor",
+    ar: "تآلف كبير"
+  },
+  "Grundton + Quinte": {
+    fr: "Fondamentale + quinte",
+    es: "Fundamental + quinta",
+    it: "Fondamentale + quinta",
+    pl: "Dźwięk podstawowy + kwinta",
+    uk: "Основний тон + квінта",
+    ur: "بنیادی سُر + ففتھ",
+    tr: "Kök ses + beşli",
+    ar: "النغمة الأساسية + الخامسة"
+  },
+  "{n} Cent zu hoch": {
+    fr: "{n} cents trop haut",
+    es: "{n} cents alto",
+    it: "{n} cent crescente",
+    pl: "{n} centów za wysoko",
+    uk: "на {n} центів зависоко",
+    ur: "{n} سینٹ اونچا",
+    tr: "{n} sent tiz",
+    ar: "مرتفع بمقدار {n} سنت"
+  },
+  "{n} Cent zu tief": {
+    fr: "{n} cents trop bas",
+    es: "{n} cents bajo",
+    it: "{n} cent calante",
+    pl: "{n} centów za nisko",
+    uk: "на {n} центів занизько",
+    ur: "{n} سینٹ نیچا",
+    tr: "{n} sent pes",
+    ar: "منخفض بمقدار {n} سنت"
+  },
+  "Sauber (rein gestimmt)": {
+    fr: "Juste (accord pur)",
+    es: "Afinado (afinación justa)",
+    it: "Intonato (accordatura naturale)",
+    pl: "Czysto (strój naturalny)",
+    uk: "Чисто (натуральний стрій)",
+    ur: "درست (خالص ٹیوننگ)",
+    tr: "Temiz (saf akort)",
+    ar: "مضبوط (ضبط نقي)"
+  },
+  "Intervalle: Intonation": {
+    fr: "Intervalles : intonation",
+    es: "Intervalos: afinación",
+    it: "Intervalli: intonazione",
+    pl: "Interwały: intonacja",
+    uk: "Інтервали: інтонація",
+    ur: "وقفے: انٹونیشن",
+    tr: "Aralıklar: entonasyon",
+    ar: "الفواصل: دقة التنغيم"
+  },
+  "INTONATION • STUFE {lvl}": {
+    fr: "INTONATION • NIVEAU {lvl}",
+    es: "AFINACIÓN • NIVEL {lvl}",
+    it: "INTONAZIONE • LIVELLO {lvl}",
+    pl: "INTONACJA • POZIOM {lvl}",
+    uk: "ІНТОНАЦІЯ • РІВЕНЬ {lvl}",
+    ur: "انٹونیشن • درجہ {lvl}",
+    tr: "ENTONASYON • SEVİYE {lvl}",
+    ar: "دقة التنغيم • المستوى {lvl}"
+  },
+  "Hör auf die Schwebung: zu tief, sauber oder zu hoch?": {
+    fr: "Écoute les battements : trop bas, juste ou trop haut ?",
+    es: "Escucha los batimientos: ¿bajo, afinado o alto?",
+    it: "Ascolta i battimenti: calante, intonato o crescente?",
+    pl: "Wsłuchaj się w dudnienie: za nisko, czysto czy za wysoko?",
+    uk: "Слухай биття: занизько, чисто чи зависоко?",
+    ur: "دھڑکن پر دھیان دیں: نیچا، درست یا اونچا؟",
+    tr: "Vuruma kulak ver: pes mi, temiz mi, tiz mi?",
+    ar: "أنصت إلى الخفقان: منخفض أم مضبوط أم مرتفع؟"
+  },
+  "Erst „{a}“ ({ca}), dann die Aufgabe ({cb}).": {
+    fr: "D’abord « {a} » ({ca}), puis l’exercice ({cb}).",
+    es: "Primero «{a}» ({ca}), luego el ejercicio ({cb}).",
+    it: "Prima «{a}» ({ca}), poi l’esercizio ({cb}).",
+    pl: "Najpierw „{a}” ({ca}), potem zadanie ({cb}).",
+    uk: "Спершу «{a}» ({ca}), потім завдання ({cb}).",
+    ur: "پہلے «{a}» ({ca})، پھر مشق ({cb})۔",
+    tr: "Önce “{a}” ({ca}), sonra görev ({cb}).",
+    ar: "أولًا «{a}» ({ca})، ثم التمرين ({cb})."
+  }
+});

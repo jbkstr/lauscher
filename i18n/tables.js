@@ -519,6 +519,17 @@ registerColocatedTables({
       tr: "Prodüksiyon • Frekanslar",
       ar: "الإنتاج • الترددات"
     },
+    "intonation": {
+      en: "Intonation (sharp / flat)",
+      fr: "Intonation (trop haut / trop bas)",
+      es: "Afinación (alto / bajo)",
+      it: "Intonazione (crescente / calante)",
+      pl: "Intonacja (za wysoko / za nisko)",
+      uk: "Інтонація (зависоко / занизько)",
+      ur: "انٹونیشن (اونچا / نیچا)",
+      tr: "Entonasyon (tiz / pes)",
+      ar: "دقة التنغيم (مرتفع / منخفض)"
+    },
     "prod-eq-noise": {
       en: "Production • Pink Noise EQ",
       fr: "Production • Égalisation bruit rose",

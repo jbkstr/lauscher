@@ -110,7 +110,7 @@ function getReminderTopicCategoryKey(mode) {
   const m = String(mode || "");
   if (!m) return "";
   if (m === "interval-chords" || m.startsWith("chord-")) return "home.catChords";
-  if (m.startsWith("interval-") || m === "midi-interval") return "home.catIntervals";
+  if (m.startsWith("interval-") || m === "midi-interval" || m === "intonation") return "home.catIntervals";
   if (m === "cadence" || m === "cadence-minor") return "home.catCadences";
   if (m === "solfege") return "home.catSolfege";
   if (m === "melody") return "home.catMelodies";

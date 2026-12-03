@@ -103,6 +103,8 @@ function getFocusScopeConfig(scope) {
         pool: lvl => RHYTHM_METER_LEVELS[lvl] || [],
         label: key => getLocalizedRhythmMeter(key)?.symbol || key
       },
+      "intonation": makeChoicesFocusConfig("intonation", "intonationDifficulty", INTONATION_LEVELS,
+        key => getIntonationChoiceItem(key)?.short || key),
       "prod-tone": makeChoicesFocusConfig("prod-tone", "prodToneDifficulty", PROD_TONE_LEVELS,
         key => getLocalizedProdFreq(key)?.symbol || key),
       "prod-eq-noise": makeChoicesFocusConfig("prod-eq-noise", "prodEqNoiseDifficulty", PROD_EQ_NOISE_LEVELS,

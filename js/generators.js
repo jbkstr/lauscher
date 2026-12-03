@@ -459,6 +459,8 @@ function generateExercise() {
     generateProdEqNoiseExercise();
   } else if (state.settings.mode === "prod-soundstage") {
     if (typeof generateProdSoundstageExercise === "function") generateProdSoundstageExercise();
+  } else if (state.settings.mode === "intonation") {
+    generateIntonationExercise();
   } else if (state.settings.mode === "modes-scale") {
     generateModesScaleExercise();
   } else if (state.settings.mode === "modes-char") {
@@ -3301,6 +3303,11 @@ function refreshExerciseLocalization(ex) {
       ex.bars[1].short = def.short;
       ex.bars[1].label = def.label;
     }
+    return;
+  }
+
+  if (ex.type === "intonation") {
+    if (typeof refreshIntonationExerciseLabels === "function") refreshIntonationExerciseLabels(ex);
     return;
   }
 

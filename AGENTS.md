@@ -34,6 +34,7 @@ Große Dateien nie komplett einlesen, sondern gezielt per `grep -n` suchen.
 | [js/exercise-stage.js](js/exercise-stage.js) | Feste Übungshöhe (`fitExerciseLayout`), Streak, Music-Juice & zentrale Bühne/Maskottchen |
 | [js/exercise-notation.js](js/exercise-notation.js) | Notenlesen- & Symbol-Übungs-UI, Inline-Notationskopf, Warteschlange & Nur-Hören |
 | [js/playback.js](js/playback.js) | `handleAnswer`, Rhythmus-Tap-Pad, EQ-Vergleich, Nur-Hören & `playSequence` |
+| [js/intonation.js](js/intonation.js) | Intonations-Trainer (`intonation`, Kategorie Intervalle): zu tief / sauber / zu hoch über Bordun bzw. Akkord, 5 Stufen (35 → 5 Cent), rein gestimmter Bezug |
 | [js/soundstage.js](js/soundstage.js) | Produktions-Übung „Stereobild & Panorama“ (`prod-soundstage`): Panning je Spur, 4 Stufen, Halbkreis-Bühne & Solo/Vollmix-A/B |
 | [js/profile.js](js/profile.js) | Mixer-Sync, Home-Schnellmix, Pausen-Erinnerung, Konto, Farb-Editor, Toasts, Backup & Reset |
 | [app.js](app.js) | Einstiegspunkt: `DOMContentLoaded`-Init & PWA-Registrierung |

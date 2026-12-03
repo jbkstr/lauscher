@@ -1240,6 +1240,7 @@ function renderUI() {
   const isProdEqNoise = ex.type === "prod-eq-noise";
   const isProdSoundstage = ex.type === "prod-soundstage";
   const isProd = isProdTone || isProdEqNoise || isProdSoundstage;
+  const isIntonation = ex.type === "intonation";
   const isModes = ex.type.startsWith("modes-");
   const isCadence = ex.type === "cadence";
   const isSingMatch = isSingMatchMode(ex.type);
@@ -1324,7 +1325,7 @@ function renderUI() {
   const isBlockChord = isBlockChordMode(ex.type);
   const isChordTempoPinned = isChordArpeggioMode(ex.type) && !state.exam?.active;
   if (moduleBpmBtn) {
-    moduleBpmBtn.classList.toggle("hidden", isProd || isModes || isNotation || isBlockChord || isChordTempoPinned || isSingMatch || isMidiPlay);
+    moduleBpmBtn.classList.toggle("hidden", isProd || isIntonation || isModes || isNotation || isBlockChord || isChordTempoPinned || isSingMatch || isMidiPlay);
     moduleBpmBtn.textContent = `${state.activeBpm} BPM`;
     if (isChordTempoPinned || isBlockChord) moduleBpmBtn.classList.remove("chip-open");
   }
@@ -1359,7 +1360,7 @@ function renderUI() {
     document.getElementById("inlineNotationPacePopover")?.classList.add("hidden");
     moduleNotationPaceBtn?.classList.remove("chip-open");
   }
-  if (isProd || isModes || isNotation || isBlockChord || isSingMatch) {
+  if (isProd || isIntonation || isModes || isNotation || isBlockChord || isSingMatch) {
     document.getElementById("inlineBpmPopover")?.classList.add("hidden");
     moduleBpmBtn?.classList.remove("chip-open");
   }
@@ -1456,6 +1457,9 @@ function renderUI() {
   } else if (isProdTone) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Ref: 1 kHz", "Ref: 1 kHz");
     if (tonicRefBtn) tonicRefBtn.title = tr("1 kHz-Referenzton zur Orientierung anspielen", "Play a 1 kHz reference sine tone");
+  } else if (isIntonation) {
+    if (tonicRefLabel) tonicRefLabel.textContent = typeof getIntonationRefTag === "function" ? getIntonationRefTag(ex) : tr("Bordun", "Drone");
+    if (tonicRefBtn) tonicRefBtn.title = tr("Nur den Bezugsklang ohne Zielton anhören", "Hear the reference sound without the target tone");
   } else if (isProdSoundstage) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("L / R Test", "L / R Check");
     if (tonicRefBtn) tonicRefBtn.title = tr("Kurzer Links-/Rechts-Test für Kopfhörer und Stereo-Ausgabe", "Quick Left/Right check for headphones and stereo output");
@@ -1741,6 +1745,11 @@ function renderUI() {
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Sinus-Spektrum", "Sine Spectrum");
     if (targetBadgeEl) targetBadgeEl.textContent = tf("Stufe {lvl} • {lbl}", "Level {lvl} • {lbl}", { lvl: ex.level, lbl: ex.levelLabel });
     document.getElementById("inputPromptText").textContent = tr("Welcher Frequenzbereich erklingt?", "Which frequency band is playing?");
+  } else if (isIntonation) {
+    barsGrid.classList.add("cols-2");
+    if (moduleTitleEl) moduleTitleEl.textContent = tr("Intonation", "Intonation");
+    if (targetBadgeEl) targetBadgeEl.textContent = getIntonationModuleBadgeText(ex);
+    document.getElementById("inputPromptText").textContent = tr("Ist der Zielton zu tief, sauber oder zu hoch?", "Is the target tone too low, in tune or too high?");
   } else if (isProdEqNoise) {
     barsGrid.classList.add("cols-2");
     if (moduleTitleEl) moduleTitleEl.textContent = tr("A/B-Referenz (Noise)", "A/B Reference (Noise)");
@@ -1951,7 +1960,7 @@ function renderUI() {
       const isMelodicIntervalCard = ex.type === "interval-melodic" || ex.type === "interval-melodic-down" || ex.type === "sing-interval";
       const hideBarTag = ex.type === "interval-harmonic" || isChordQualityMode(ex.type) || ex.type === "chord-inversions";
       const card = document.createElement("div");
-      card.className = `bar-card ${isTarget ? "bar-target" : ""}${isProdEqNoise || ((isModes || isDroneCard) && idx === 0) ? " bar-card-clickable" : ""}`;
+      card.className = `bar-card ${isTarget ? "bar-target" : ""}${isProdEqNoise || ((isModes || isDroneCard || isIntonation) && idx === 0) ? " bar-card-clickable" : ""}`;
       card.id = `barCard_${idx}`;
 
       const tag = document.createElement("span");
@@ -1977,11 +1986,12 @@ function renderUI() {
       if (isSingMatch && isTarget) tag.textContent = tr("Dein Ton", "Your Note");
       if (isMidiPlay && !isTarget) tag.textContent = tr("Ausgangston", "Root Note");
       if (isMidiPlay && isTarget) tag.textContent = tr("Spiele per MIDI", "Play via MIDI");
+      if (isIntonation) tag.textContent = idx === 0 ? getIntonationRefTag(ex) : tr("Zielton", "Target Tone");
 
       const lbl = document.createElement("span");
       lbl.className = "bar-label";
       lbl.textContent = isTarget
-        ? (isSingMatch ? tr("Sing es!", "Sing it!") : (isMidiPlay ? bar.label : ex.type === "cadence"
+        ? (isSingMatch ? tr("Sing es!", "Sing it!") : ((isMidiPlay || isIntonation) ? bar.label : ex.type === "cadence"
             ? tr("Gesucht", "Target")
             : (isChordQualityMode(ex.type)
                 ? tr("Akkord ?", "Chord ?")
@@ -2017,6 +2027,8 @@ function renderUI() {
           await ensureAudioReady();
           audioEngine.playStep(ex.anchorNotes, 1.15, null, "cadence");
         });
+      } else if (isIntonation && idx === 0) {
+        card.addEventListener("click", () => playIntonationReference(ex));
       } else if (isDroneCard && idx === 0) {
         card.addEventListener("click", async () => {
           await ensureAudioReady();
@@ -2679,6 +2691,7 @@ function getDiagBassButtonLabel(ex) {
   if (type.startsWith("modes-")) return tr("Anker-Quinte", "Anchor Fifth");
   if (type === "chord-inversions") return tr("Basston hören", "Hear Bass Note");
   if (type === "interval-drone") return tr("Fläche hören", "Hear Root Pad");
+  if (type === "intonation") return tr("Bezug hören", "Hear Reference");
   return tr("Bass / Grundton", "Bass / Root");
 }
 

@@ -50,6 +50,7 @@ class AppState {
       prodToneDifficulty: 1,
       prodEqNoiseDifficulty: 1,
       prodSoundstageDifficulty: 1,
+      intonationDifficulty: 1,   // Intonations-Trainer (js/intonation.js), Stufen 1–5
       modesScaleDifficulty: 1,
       modesCharDifficulty: 1,
       modesCadenceDifficulty: 1,
@@ -309,6 +310,14 @@ class AppState {
     this.updateQuickStartLabel();
   }
 
+  setIntonationLevel(level) {
+    const max = typeof INTONATION_MAX_LEVEL === "number" ? INTONATION_MAX_LEVEL : 5;
+    this.settings.mode = "intonation";
+    this.settings.intonationDifficulty = Math.max(1, Math.min(max, parseInt(level, 10) || 1));
+    this.updateHeaderSubtext();
+    this.updateQuickStartLabel();
+  }
+
   setProdLevel(subMode, level) {
     const maxLvl = subMode === "prod-soundstage" ? 4 : 3;
     const lvl = Math.max(1, Math.min(maxLvl, parseInt(level, 10) || 1));
@@ -397,6 +406,9 @@ class AppState {
       return includeCategory
         ? `${tr("Melodien", "Melodies")} • ${styleTag} • ${rangeInfo.label} (${keyLabel}, ${octLabel})`
         : `${styleTag} • ${rangeInfo.label} • ${keyLabel}, ${octLabel}`;
+    }
+    if (this.settings.mode === "intonation" && typeof getIntonationSummaryText === "function") {
+      return getIntonationSummaryText(includeCategory);
     }
     if (isSingMatchMode(this.settings.mode) && typeof getSingMatchSummaryText === "function") {
       return getSingMatchSummaryText(this.settings.mode, includeCategory);

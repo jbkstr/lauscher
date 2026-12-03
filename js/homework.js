@@ -442,6 +442,7 @@ function getCurrentExerciseLevelForMode(mode) {
   if (mode === "rhythm-groove") return s.rhythmGrooveDifficulty;
   if (mode === "prod-tone") return s.prodToneDifficulty;
   if (mode === "prod-eq-noise") return s.prodEqNoiseDifficulty;
+  if (mode === "intonation") return s.intonationDifficulty;
   if (mode === "modes-scale") return s.modesScaleDifficulty;
   if (mode === "modes-char") return s.modesCharDifficulty;
   if (mode === "modes-cadence") return s.modesCadenceDifficulty;
@@ -457,7 +458,7 @@ function getCurrentExerciseLevelForMode(mode) {
 
 function homeworkModeSupportsBpm(mode) {
   if (!mode) return false;
-  if (mode.startsWith("prod-") || mode.startsWith("modes-")) return false;
+  if (mode.startsWith("prod-") || mode.startsWith("modes-") || mode === "intonation") return false;
   if (isNotationMode(mode) || isBlockChordMode(mode)) return false;
   if (isSingMatchMode(mode) || isMidiPlayMode(mode)) return false;
   return true;
