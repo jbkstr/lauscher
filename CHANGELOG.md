@@ -2,6 +2,14 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Account header like the home screen**: in “My account” Lauscher now stands freely on the right instead of sitting in a framed square, and your profile greeting appears as his speech bubble on the left (mirrored for Arabic and Urdu). “No score” sits above the text, your unlocked title in the top right corner.
+
+**Fixed**
+- **Cleaner cut-out on two new mascot poses**: the white gaps inside the trophy handles (cheering with a trophy) and between the guitar stand and the tail (waiting beside the guitar) are now transparent. Large mascot spots now also match the redrawn small poses exactly in size and position.
+
 ## 0.26.0-beta (Build 28) – 2026-12-03
 
 **Added**

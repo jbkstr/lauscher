@@ -39,7 +39,7 @@ MATCH_MAX = 16.0       # mittlere Abweichung (0–255) bis zu der ein Original a
 THUMB = 56
 HOLE_MIN_SHARE = 0.001   # eingeschlossene weiße Fläche: ab 0,1 % des Bildes prüfen (Augenweiß liegt darunter)
 HOLE_MIN_WHITE = 248     # … und nur, wenn sie fast reinweiß ist (Buchseiten, Bauch sind dunkler)
-HOLE_AUTO_SHARE = 0.002  # ohne kleine Pose als Vorbild (neue Posen): ab 0,2 % freistellen
+HOLE_AUTO_SHARE = 0.001  # ohne kleine Pose als Vorbild (neue Posen): ab 0,1 % freistellen (Lücken in Pokal-Henkeln, Gitarrenständer)
 MOODS = ["idle", "listening", "happy", "awaiting", "question", "thinking", "break"]
 
 

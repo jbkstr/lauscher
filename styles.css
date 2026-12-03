@@ -2648,45 +2648,95 @@ input, textarea, select, [contenteditable="true"] {
   box-shadow: var(--shadow-card);
 }
 
+/* Kopfzeile: „Kein Punktestand“ links über dem Text, freigeschalteter Titel rechts oben */
 .account-hero-top-row {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
-  margin-bottom: -0.25rem;
+  margin-bottom: 0.2rem;
 }
 
+/* Wie die Startseite (.hero-top), aber gespiegelt: Sprechblase links, Lauschebär frei rechts.
+   Große Anzeige → HD-Pose (Slot "space"). */
 .account-hero-head {
   display: flex;
-  align-items: center;
-  gap: 0.8rem;
+  align-items: flex-end;
+  gap: 0.35rem;
 }
 
-.account-avatar-box {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-md);
-  background-color: var(--surface-white);
-  border: 2px solid var(--sage);
-  box-shadow: var(--shadow-card);
+.account-hero-mascot {
+  position: relative;
+  width: 92px;
+  height: 92px;
+  margin-inline-end: -0.2rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   flex-shrink: 0;
 }
 
-.account-avatar-box svg {
-  width: 52px;
-  height: 52px;
+/* weicher Bodenschatten unter den Pfoten (wie .hero-mascot-btn::after) */
+.account-hero-mascot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 66px;
+  height: 11px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(40, 60, 48, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+:root[data-appearance="dark"] .account-hero-mascot::after {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42), transparent 70%);
+}
+
+.account-hero-mascot svg {
+  position: relative;
+  z-index: 1;
+  width: 92px;
+  height: 92px;
   display: block;
 }
 
 .account-hero-copy {
+  flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.22rem;
+  position: relative;
+  background: var(--surface-white);
+  border-radius: 18px;
+  border-end-end-radius: 6px;
+  padding: 0.6rem 0.8rem 0.62rem;
+  margin-bottom: 1.4rem;
+  box-shadow: 0 2px 10px rgba(40, 60, 48, 0.08);
+}
+
+/* Zipfel unten zum Bären hin (rechts, RTL links) */
+.account-hero-copy::before {
+  content: "";
+  position: absolute;
+  inset-inline-end: -9px;
+  bottom: 10px;
+  width: 18px;
+  height: 14px;
+  background: inherit;
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+[dir="rtl"] .account-hero-copy::before {
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+}
+
+/* Dunkel: Blase eine Stufe heller als die Karte (wie .hero-bubble) */
+:root[data-appearance="dark"] .account-hero-copy {
+  background: var(--surface-warm);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
 }
 
 .account-hero-tag,
@@ -19606,6 +19656,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .account-title-badge {
   display: inline-flex;
   align-items: center;
+  margin-inline-start: auto; /* bleibt rechts oben, auch wenn die Zeile umbricht */
   padding: 0.2rem 0.62rem;
   border-radius: 999px;
   font-size: 0.74rem;
