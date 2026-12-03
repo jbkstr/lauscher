@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - **Sharper mascot on large spots**: the home screen, account, break reminder, welcome screens, Daily Round and homework cards now show the raccoon from its original artwork (384 px instead of 168 px), so it no longer looks soft on high-resolution phone screens. The 41 HD poses load in the background after start; the exercise stage keeps the small poses, which are sharp enough at that size.
+- **Calmer account cards**: the cards in “My Account” lose their coloured side stripe, matching the exercise, tool and knowledge cards.
 - Kid-friendly wording for playing along on an instrument: wherever the app asked to connect "MIDI", it now talks about your keyboard or digital piano ("Switch it on and connect it with a USB cable or Bluetooth", "Play on your keyboard", settings section "Keyboard & Digital Piano"). Only technical browser notes (Web MIDI support, permissions) still mention MIDI. All 10 languages.
 
 **Fixed**
