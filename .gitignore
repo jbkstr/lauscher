@@ -17,6 +17,8 @@ lauscher-mobile.html
 
 # Rohbilder aus Gemini (groß, nur Ausgangsmaterial; eingebaut über samples/mascot-bundle.js bzw. scripts/build-mascot-hd.py)
 design/gemini-output/
+# Vorlagen zum Neuzeichnen in Gemini (scripts/export-mascot-redraw-templates.py, nur lokal)
+design/gemini-redraw/
 
 # Editoren & Tools
 .vscode/

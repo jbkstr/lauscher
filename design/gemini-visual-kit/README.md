@@ -10,6 +10,7 @@ Mit diesem Paket kann Gemini neue Bilder von Lauscher erstellen (neue Posen, Loo
 | `task-prompts.md` | Fertige Prompts zum Kopieren: neue Varianten, neuer Look, Umziehen, Szenen, Nachbessern, Übergabe. Kann zusätzlich in den Skill, dann reicht im Chat z. B. „Mach Schritt 2a für den Look Studio“. |
 | `references/` | Die Referenzbilder aus der PDF als einzelne Bilddateien, **zum Anhängen im Chat**: Modellblatt, Übersichtsbögen, Farbpalette, App-Icon, Screenshots sowie die 8 Grundstimmungen (`ref_*.png`) und 5 Metal-Grundposen (`metal_ref_*.png`), 512 × 512 px auf Weiß. Weiß statt transparent, weil manche Bild-KIs Transparenz als Schwarz lesen. Aus 128–168 px hochgerechnet, daher etwas weich. |
 | `poses/standard/*.png`, `poses/metal/*.png` | Alle 67 Posen, so wie sie in der App stecken (transparent, 128–168 px) |
+| `redraw-hd.md` | **Anleitung: bestehende Posen in HD neu zeichnen lassen** (Vorlagen mit Namen in `design/gemini-redraw/templates/`, Prompt, Checkliste, Rückweg ins HD-Bundle). |
 
 ## Einrichten (einmalig, ca. 2 Minuten)
 
@@ -45,7 +46,7 @@ Gemini hat Gems im November 2026 durch **Skills** ersetzt. Ein Skill ist ein Ord
 - **Echte Transparenz kann Gemini nicht.** Deshalb verlangt der Leitfaden einen rein weißen Hintergrund. Das Freistellen übernimmt Claude Code beim Einbauen. Erscheint ein Schachbrettmuster, das Bild neu anfordern.
 - **Wasserzeichen:** Je nach Abo setzt Gemini ein kleines sichtbares Symbol unten rechts. Deshalb soll die Figur dort nicht hinreichen; beim Freistellen fällt es weg. Zusätzlich steckt ein unsichtbares SynthID-Wasserzeichen im Bild, das stört nicht.
 - **Auflösung:** Gemini liefert meist ca. 1024 px. In der App werden die Bilder auf ca. 168 px verkleinert. Was bei 48 px nicht mehr erkennbar ist, bringt nichts.
-- Die Referenzbilder sind klein (128–168 px), weil es von den Posen keine größeren Originale im Repo gibt. Liegen die Originale noch irgendwo (z. B. in einem früheren Gemini- oder ChatGPT-Chat), sind sie als Anhang noch besser.
+- Die Referenzbilder sind klein (128–168 px), weil es von den Posen keine größeren Originale im Repo gibt. Wie man sie in HD neu zeichnen lässt, steht in [redraw-hd.md](redraw-hd.md). Liegen die Originale noch irgendwo (z. B. in einem früheren Gemini- oder ChatGPT-Chat), sind sie als Anhang noch besser.
 
 ## Zurück ins Projekt
 

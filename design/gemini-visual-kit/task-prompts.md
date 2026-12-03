@@ -98,3 +98,9 @@ Häufige Abweichungen, auf die du achten solltest:
 > Übersicht. Liste nur die freigegebenen Bilder mit Dateiname und einer Zeile Beschreibung auf.
 
 Bilder dann herunterladen, nach der Liste benennen und in einen Ordner legen, z. B. `design/gemini-output/[datum]/`. Den Ordner gibst du anschließend Claude Code zum Einbauen.
+
+---
+
+## 7. Bestehende Pose in HD neu zeichnen
+
+Eigene Anleitung mit Vorlagen, Prompt und Checkliste: [redraw-hd.md](redraw-hd.md). Kurzfassung: Vorlage `hd_<look>_<stimmung>_<nr>.png` plus `quality_reference_<look>.jpg` anhängen, Pose exakt übernehmen lassen, Ergebnis unter genau dem Vorlagen-Namen in `design/gemini-output/<datum>/` ablegen.

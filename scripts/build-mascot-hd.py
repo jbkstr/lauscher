@@ -9,6 +9,8 @@ kleine Pose). Dann wird der weiße Hintergrund freigestellt, auf HD_SIZE px verk
 Die Farben werden pro Bild an die kleine Pose angeglichen (Gemini liefert hellere Ohren & Fell als der
 eingebaute Bestand), damit der Bär groß und klein gleich aussieht.
 Originale ohne passende Pose im Bundle werden übersprungen (erst ins normale Bundle einbauen).
+Neuzeichnungen nach den Vorlagen aus scripts/export-mascot-redraw-templates.py tragen den Posen-Namen
+(hd_standard_idle_03.jpg) und werden direkt über den Namen zugeordnet.
 
 Aufruf:
   python3 scripts/build-mascot-hd.py                 # Quelle: design/gemini-output/
@@ -66,6 +68,25 @@ def pose_thumb(uri: str):
     return thumb(bg.convert("RGB").crop(bbox)), fill
 
 
+def remove_corner_watermark(alpha: Image.Image, corner: float = 0.86) -> None:
+    """Entfernt freistehende Inseln ganz in der Ecke unten rechts (sichtbares Gemini-Wasserzeichen).
+    Kleine Inseln anderswo (Noten, Funken) bleiben erhalten."""
+    w, h = alpha.size
+    small = alpha.resize((256, 256), Image.NEAREST).point(lambda v: 255 if v > 127 else 0)
+    sx, sy = w / 256, h / 256
+    label = 1
+    for y in range(256):
+        for x in range(256):
+            if small.getpixel((x, y)) != 255 or label > 250:
+                continue
+            ImageDraw.floodfill(small, (x, y), label)
+            box = small.point(lambda v, lab=label: 255 if v == lab else 0).getbbox()
+            if box and box[0] >= 256 * corner and box[1] >= 256 * corner:
+                ImageDraw.Draw(alpha).rectangle(
+                    [int((box[0] - 1) * sx), int((box[1] - 1) * sy), int((box[2] + 1) * sx), int((box[3] + 1) * sy)], fill=0)
+            label += 1
+
+
 def cutout(im: Image.Image):
     """Weißen, mit dem Rand verbundenen Hintergrund freistellen (helle Flächen in der Figur bleiben)."""
     w, h = im.size
@@ -76,6 +97,7 @@ def cutout(im: Image.Image):
         if cand.getpixel(p) == 255:
             ImageDraw.floodfill(cand, p, 128)
     alpha = cand.point(lambda v: 0 if v == 128 else 255)
+    remove_corner_watermark(alpha)
     # weißen Saum entfernen: Maske minimal schrumpfen, dann weich auslaufen lassen
     k = max(3, round(w / 700) * 2 + 1)
     return alpha.filter(ImageFilter.MinFilter(k)).filter(ImageFilter.GaussianBlur(w / 1400))
@@ -166,22 +188,48 @@ def parse_metal(src: str):
     return poses
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--src", type=Path, default=ROOT / "design" / "gemini-output", help="Ordner mit Gemini-Originalen")
-    args = ap.parse_args()
-    if not features.check("webp"):
-        sys.exit("Fehler: Pillow wurde ohne WebP-Unterstützung gebaut.")
-    if not args.src.is_dir():
-        sys.exit(f"Fehler: Quellordner fehlt: {args.src} (in Worktrees ggf. --src auf den Haupt-Checkout setzen)")
+TEMPLATE_RE = re.compile(r"^hd_(standard|metal)_([a-z]+)_(\d+)")
 
+
+def template_name(pool: str, mood: str, idx: int) -> str:
+    """Name einer Pose für Gemini-Neuzeichnungen, z. B. hd_standard_idle_03 (Nummer = Platz in der Varianten-Liste, ab 1)."""
+    return f"hd_{'standard' if pool == 'std' else 'metal'}_{mood}_{idx + 1:02d}"
+
+
+def load_poses():
     poses = parse_std((ROOT / "samples" / "mascot-bundle.js").read_text(encoding="utf-8"))
     poses += parse_metal((ROOT / "samples" / "mascot-metal-bundle.js").read_text(encoding="utf-8"))
-    pose_data = [(p, *pose_thumb(p[3])) for p in poses]
+    return poses
 
-    files = sorted(f for f in args.src.rglob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png"))
-    entries, skipped = [], []
+
+def match_originals(src: Path, poses):
+    """Ordnet Originale den Posen zu: Dateien mit Vorlagen-Namen (hd_standard_idle_03.jpg) direkt,
+    alle anderen per Bildvergleich. Liefert ({(pool, mood, idx): eintrag}, [(datei, grund)])."""
+    pose_data = [(p, *pose_thumb(p[3])) for p in poses]
+    by_key = {p[:3]: (p, fl) for p, _, fl in pose_data}
+    files = sorted(f for f in src.rglob("*") if f.suffix.lower() in (".jpg", ".jpeg", ".png"))
+    entries, skipped, best, used_files = [], [], {}, set()
+
+    # 1) Neuzeichnungen mit Vorlagen-Namen: Zuordnung steht im Namen
     for f in files:
+        m = TEMPLATE_RE.match(f.stem)
+        if not m:
+            continue
+        key = ("std" if m.group(1) == "standard" else "metal", m.group(2), int(m.group(3)) - 1)
+        if key not in by_key:
+            skipped.append((f, "Name passt zu keiner Pose im Bundle"))
+            continue
+        if key in best:
+            skipped.append((f, f"{best[key]['file'].name} hat denselben Namen"))
+            continue
+        pose, fill = by_key[key]
+        best[key] = {"file": f, "pool": key[0], "mood": key[1], "idx": key[2], "fill": fill, "score": 0.0, "uri": pose[3]}
+        used_files.add(f)
+
+    # 2) Übrige Originale per Bildvergleich
+    for f in files:
+        if f in used_files or TEMPLATE_RE.match(f.stem):
+            continue
         im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
         prev = im.copy()
         prev.thumbnail((512, 512))
@@ -200,7 +248,6 @@ def main():
 
     # Eindeutige Zuordnung: bester Treffer zuerst, jedes Original und jede Pose nur einmal
     # (ähnliche Originale, z. B. zwei Fragen-Posen, landen so bei ihrer jeweils eigenen Pose)
-    best, used_files = {}, set()
     for score, f, pose, fill in sorted(entries, key=lambda s: s[0]):
         key = pose[:3]
         if key in best or f in used_files:
@@ -210,6 +257,19 @@ def main():
     for f in files:
         if f not in used_files and not any(s[0] == f for s in skipped):
             skipped.append((f, "Pose schon durch ein ähnlicheres Original belegt"))
+    return best, skipped
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--src", type=Path, default=ROOT / "design" / "gemini-output", help="Ordner mit Gemini-Originalen")
+    args = ap.parse_args()
+    if not features.check("webp"):
+        sys.exit("Fehler: Pillow wurde ohne WebP-Unterstützung gebaut.")
+    if not args.src.is_dir():
+        sys.exit(f"Fehler: Quellordner fehlt: {args.src} (in Worktrees ggf. --src auf den Haupt-Checkout setzen)")
+
+    best, skipped = match_originals(args.src, load_poses())
 
     out = {"std": {m: [] for m in MOODS}, "metal": {m: [] for m in MOODS}}
     total = 0
@@ -218,7 +278,8 @@ def main():
         im = ImageOps.exif_transpose(Image.open(e["file"])).convert("RGB")
         webp = render_hd(im, e["fill"], pose_image(e["uri"]))
         total += len(webp)
-        out[e["pool"]][e["mood"]].append((e["file"].name, "data:image/webp;base64," + base64.b64encode(webp).decode("ascii")))
+        label = f"{template_name(e['pool'], e['mood'], e['idx'])} ← {e['file'].name}"
+        out[e["pool"]][e["mood"]].append((label, "data:image/webp;base64," + base64.b64encode(webp).decode("ascii")))
 
     def js_map(name, data):
         lines = [f"const {name} = {{"]
