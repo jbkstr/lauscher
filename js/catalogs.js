@@ -382,7 +382,7 @@ function getMascotSVG(mood = "idle", showAccessory = false, options = null) {
 const VISUAL_PREFS_STORAGE_KEY = "lauschebaer_visual_prefs_v1";
 const CUSTOM_THEMES_STORAGE_KEY = "lauschebaer_custom_themes_v1";
 const VALID_APPEARANCES = ["light", "dark", "system"];
-const VALID_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "metal", "konzertsaal", "mitternacht", "analogstudio", "klangkosmos"];
+const VALID_THEMES = ["waldlichtung", "morgentau", "abenddaemmerung", "ambient", "metal", "konzertsaal", "mitternacht", "analogstudio", "klangkosmos"];
 const CUSTOM_THEME_SLOT_IDS = ["custom_1", "custom_2", "custom_3"];
 const ALL_VALID_THEMES = [...VALID_THEMES, ...CUSTOM_THEME_SLOT_IDS];
 
@@ -478,6 +478,24 @@ const CUSTOM_THEME_TEMPLATES = {
     lilac: "#4E3E73", lilacStrong: "#CDB8FF",
     statusOk: "#5EC09B", statusWarn: "#ED8D69", statusErr: "#E67984",
     borderStrong: "rgba(236, 233, 244, 0.22)"
+  },
+  "ambient-light": {
+    bgBase: "#F4F5F7", surfaceWhite: "#FFFFFF", surfaceWarm: "#EBEDF1", surfaceHover: "#E0E3E9",
+    raccoonDark: "#23272F", raccoonMid: "#4A505C",
+    sage: "#CFE0D8", sageStrong: "#2F6150",
+    peach: "#EADBC8", peachStrong: "#85501F",
+    lilac: "#CED8E8", lilacStrong: "#34527E",
+    statusOk: "#3F9A72", statusWarn: "#D98A3D", statusErr: "#D06868",
+    borderStrong: "rgba(35, 39, 47, 0.22)"
+  },
+  "ambient-dark": {
+    bgBase: "#16181C", surfaceWhite: "#1F2228", surfaceWarm: "#282C33", surfaceHover: "#323740",
+    raccoonDark: "#E3E6EB", raccoonMid: "#B2B8C2",
+    sage: "#2F4A40", sageStrong: "#92CDB4",
+    peach: "#5A4634", peachStrong: "#E7C39C",
+    lilac: "#34445E", lilacStrong: "#A9C3E6",
+    statusOk: "#5FBF94", statusWarn: "#E69A55", statusErr: "#E17C7C",
+    borderStrong: "rgba(227, 230, 235, 0.22)"
   },
   "metal-dark": {
     bgBase: "#090A0D", surfaceWhite: "#121419", surfaceWarm: "#191C22", surfaceHover: "#232730",
@@ -967,6 +985,32 @@ const THEME_PALETTE_META = {
       wave1: "#5EC09B",
       wave2: "#ED8D69",
       wave3: "#CDB8FF"
+    }
+  },
+  ambient: {
+    light: {
+      bg: "#F4F5F7",
+      swatches: ["#F4F5F7", "#CFE0D8", "#EADBC8", "#CED8E8"],
+      grid: "rgba(35, 39, 47, 0.25)",
+      zeroLine: "rgba(35, 39, 47, 0.12)",
+      track1Label: "#2F6150",
+      track2Label: "#85501F",
+      track3Label: "#23272F",
+      wave1: "#3F9A72",
+      wave2: "#D98A3D",
+      wave3: "#34527E"
+    },
+    dark: {
+      bg: "#16181C",
+      swatches: ["#16181C", "#2F4A40", "#5A4634", "#34445E"],
+      grid: "rgba(227, 230, 235, 0.22)",
+      zeroLine: "rgba(227, 230, 235, 0.12)",
+      track1Label: "#92CDB4",
+      track2Label: "#E7C39C",
+      track3Label: "#E3E6EB",
+      wave1: "#5FBF94",
+      wave2: "#E69A55",
+      wave3: "#A9C3E6"
     }
   },
   metal: {
@@ -1725,7 +1769,7 @@ const EXAM_CATEGORY_LEVELS = {
     ]
   },
   cadence: {
-    accent: "lilac",
+    accent: "sage",
     presets: [
       {
         id: "cadence_l1",
@@ -2020,7 +2064,7 @@ const EXAM_CATEGORY_LEVELS = {
     ]
   },
   melody: {
-    accent: "lilac",
+    accent: "peach",
     presets: [
       {
         id: "melody_l1",
@@ -2080,7 +2124,7 @@ const EXAM_CATEGORY_LEVELS = {
     ]
   },
   rhythm: {
-    accent: "peach",
+    accent: "lilac",
     presets: [
       {
         id: "rhythm_l1",
@@ -2129,7 +2173,7 @@ const EXAM_CATEGORY_LEVELS = {
     ]
   },
   production: {
-    accent: "sage",
+    accent: "lilac",
     presets: [
       {
         id: "prod_l1",
@@ -2178,7 +2222,7 @@ const EXAM_CATEGORY_LEVELS = {
     ]
   },
   notation: {
-    accent: "sage",
+    accent: "lilac",
     presets: [
       {
         id: "notation_l1",

@@ -4,6 +4,14 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**New**
+- **“Ambient” theme**: a fifth standard theme in calm, neutral greys with a quiet blue accent, in light and dark, available from day one (also as a template in the colour designer). Text and status colours meet WCAG AA (≥ 4.5:1) on every surface.
+
+**Improved**
+- **Softer primary buttons in dark mode**: Folk, Classical and Jazz now use their accent colour instead of bright white for “Play” and other primary buttons; Metal uses a slightly dimmed steel white. Less glare in the dark, contrast stays ≥ 9:1.
+- **Calmer cards, colours by learning area**: the coloured side and bottom stripes on category, tool and exam cards are gone. Colour now only shows in the icon tile and follows the learning area: green for harmony (Chords, Cadences, Scales & Modes, Metronome/Tuner/Drone), warm for melody & voice (Intervals, Solfège, Melodies, Warm-up, instruments), blue for rhythm, reading & studio (Rhythm, Notation, Production, theory helpers).
+- **Tools subtitle**: now reads “Practice & tuning, instruments, theory helpers” instead of listing four individual tools (all 10 languages).
+
 **Fixed**
 - **Home screen daily-round row**: the weekly-goal status (“Week: 2/3”) now comes first in the subtitle, so it is no longer cut off on narrow phones (it was hidden at 360 px width in most languages).
 - **Root Pad intervals on small screens**: the two volume sliders now stay side by side on narrow phones (≤ 350 px) and, in very flat landscape windows, shrink to a single compact row. After a wrong answer the stage keeps its status line instead of collapsing to a thin strip (e.g. 320×568 in Ukrainian, 568×320 landscape).

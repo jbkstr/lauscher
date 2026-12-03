@@ -5968,6 +5968,18 @@ registerColocatedStatic({
     tr: "Caz",
     ar: "جاز"
   },
+  "settings.themeAmbient": {
+    de: "Ambient",
+    en: "Ambient",
+    fr: "Ambient",
+    es: "Ambient",
+    it: "Ambient",
+    pl: "Ambient",
+    uk: "Ембієнт",
+    ur: "ایمبیئنٹ",
+    tr: "Ambient",
+    ar: "أمبينت"
+  },
   "settings.themeMetal": {
     de: "Metal",
     en: "Metal",
@@ -6339,6 +6351,30 @@ registerColocatedStatic({
     ur: "جاز • تاریک",
     tr: "Caz • Karanlık",
     ar: "جاز • داكن"
+  },
+  "space.tplAmbientLight": {
+    de: "Ambient • Hell",
+    en: "Ambient • Light",
+    fr: "Ambient • Clair",
+    es: "Ambient • Claro",
+    it: "Ambient • Chiaro",
+    pl: "Ambient • Jasny",
+    uk: "Ембієнт • Світла",
+    ur: "ایمبیئنٹ • روشن",
+    tr: "Ambient • Açık",
+    ar: "أمبينت • فاتح"
+  },
+  "space.tplAmbientDark": {
+    de: "Ambient • Dunkel",
+    en: "Ambient • Dark",
+    fr: "Ambient • Sombre",
+    es: "Ambient • Oscuro",
+    it: "Ambient • Scuro",
+    pl: "Ambient • Ciemny",
+    uk: "Ембієнт • Темна",
+    ur: "ایمبیئنٹ • تاریک",
+    tr: "Ambient • Karanlık",
+    ar: "أمبينت • داكن"
   },
   "space.tplMetal": {
     de: "Metal • Dunkel",

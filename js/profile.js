@@ -1810,7 +1810,9 @@ function selectCustomThemeEditorSlot(slotIndex) {
       ? "metal-dark"
       : (state.settings.theme === "morgentau"
           ? "morgentau-light"
-          : (state.settings.theme === "abenddaemmerung" ? "abenddaemmerung-light" : "waldlichtung-light"));
+          : (state.settings.theme === "abenddaemmerung"
+              ? "abenddaemmerung-light"
+              : (state.settings.theme === "ambient" ? "ambient-light" : "waldlichtung-light")));
     ed.colors = getThemeEditorTemplateColors(tplKey);
   }
   const activeRgba = parseCssColorToRgba(ed.colors.bgBase);

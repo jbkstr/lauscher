@@ -602,7 +602,7 @@ class AppState {
         : tr("Genauer hinhören.", "Listen a little closer.");
     } else if (this.currentView === "tools") {
       mainTitle.textContent = tr("Werkzeuge", "Tools");
-      el.textContent = tr("Metronom, Tuner, Freies Spiel & Griffbrett", "Metronome, Tuner, Free Play & Fretboard");
+      el.textContent = tr("Üben & Stimmen, Instrumente, Theorie-Helfer", "Practice & tuning, instruments, theory helpers");
     } else if (this.currentView === "knowledge") {
       mainTitle.textContent = tr("Wissen", "Knowledge");
       if (this.activeKnowledgeTab === "instruments") {

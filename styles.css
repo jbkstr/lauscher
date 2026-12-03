@@ -187,6 +187,57 @@
   --shadow-float: 0 10px 28px rgba(62, 53, 79, 0.14);
 }
 
+/* Theme 5 (Hell): Ambient – neutral & erwachsen, kühles Papierweiß mit ruhigem Blau */
+:root[data-theme="ambient"] {
+  --bg-base: #F4F5F7;
+  --surface-white: #FFFFFF;
+  --surface-warm: #EBEDF1;
+  --surface-hover: #E0E3E9;
+
+  --sage: #CFE0D8;
+  --sage-soft: #EEF4F1;
+  --sage-strong: #2F6150;
+
+  --peach: #EADBC8;
+  --peach-soft: #F7F1E9;
+  --peach-strong: #85501F;
+
+  --lilac: #CED8E8;
+  --lilac-soft: #EEF2F8;
+  --lilac-strong: #34527E;
+
+  --icon-ink: #1C1F26;
+  --raccoon-dark: #23272F;
+  --raccoon-mid: #4A505C;
+  --raccoon-muted: #5C6270; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(35, 39, 47, 0.11);
+  --border-strong: rgba(35, 39, 47, 0.22);
+  --tint-subtle: rgba(35, 39, 47, 0.07);
+  --tint-subtle-soft: rgba(35, 39, 47, 0.05);
+
+  --btn-primary-bg: #34527E;
+  --btn-primary-fg: #FFFFFF;
+  --dot-idle-bg: #CBCFD6;
+  --piano-black-bg-top: #2E333D;
+  --piano-black-bg-bottom: #1C1F26;
+  --piano-black-border: #14161B;
+  --piano-black-solfege-bg: #F4F5F7;
+  --piano-black-solfege-ink: #23272F;
+  --key-wrong-ink: #23272F;
+  --backdrop-scrim: rgba(28, 31, 38, 0.45);
+
+  --status-ok: #3F9A72;
+  --status-warn: #D98A3D;
+  --status-err: #D06868;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: #086A47;
+  --status-warn-text: #8F4A00;
+  --status-err-text: #A03E40;
+  --shadow-card: 0 4px 16px rgba(35, 39, 47, 0.06);
+  --shadow-float: 0 10px 28px rgba(35, 39, 47, 0.14);
+  --tactile-edge: rgba(35, 39, 47, 0.13);
+}
+
 /* Bonus-Theme 5 (Hell – Matinee): Konzertsaal (veredelt: warmes Elfenbein, Champagner-Gold, Opern-Bordeaux & Philharmonie-Smaragd) */
 :root[data-theme="konzertsaal"] {
   --bg-base: #FAF6F0;
@@ -347,8 +398,8 @@
   --tint-subtle: rgba(236, 237, 243, 0.09);
   --tint-subtle-soft: rgba(236, 237, 243, 0.07);
 
-  --btn-primary-bg: #E6E8F0;
-  --btn-primary-fg: #1F2127;
+  --btn-primary-bg: #8FD7B0; /* Akzentton statt Reinweiß: weicher im Dunkeln */
+  --btn-primary-fg: #16201B;
   --on-strong-accent: #1B1E24;
   --mute-bg: #4A2B2F;
   --mute-border: rgba(230, 126, 126, 0.42);
@@ -411,8 +462,8 @@
   --border-strong: rgba(232, 238, 244, 0.22);
   --tint-subtle: rgba(232, 238, 244, 0.09);
   --tint-subtle-soft: rgba(232, 238, 244, 0.07);
-  --btn-primary-bg: #E4ECF4;
-  --btn-primary-fg: #1C2128;
+  --btn-primary-bg: #87D4E6;
+  --btn-primary-fg: #132028;
 
   --status-ok: #59B9CE;
   --status-warn: #EC9854;
@@ -450,8 +501,8 @@
   --border-strong: rgba(236, 233, 244, 0.22);
   --tint-subtle: rgba(236, 233, 244, 0.09);
   --tint-subtle-soft: rgba(236, 233, 244, 0.07);
-  --btn-primary-bg: #EBE7F4;
-  --btn-primary-fg: #201E28;
+  --btn-primary-bg: #CDB8FF;
+  --btn-primary-fg: #1E1830;
 
   --status-ok: #5EC09B;
   --status-warn: #ED8D69;
@@ -460,6 +511,47 @@
   --status-ok-text: var(--status-ok);
   --status-warn-text: var(--status-warn);
   --status-err-text: #E97C87;
+}
+
+/* Theme 5 (Dunkel): Ambient – Anthrazit */
+:root[data-theme="ambient"][data-appearance="dark"] {
+  --bg-base: #16181C;
+  --surface-white: #1F2228;
+  --surface-warm: #282C33;
+  --surface-hover: #323740;
+
+  --sage: #2F4A40;
+  --sage-soft: #222E2A;
+  --sage-strong: #92CDB4;
+
+  --peach: #5A4634;
+  --peach-soft: #2E2721;
+  --peach-strong: #E7C39C;
+
+  --lilac: #34445E;
+  --lilac-soft: #232B38;
+  --lilac-strong: #A9C3E6;
+
+  --icon-ink: #EEF0F3;
+  --raccoon-dark: #E3E6EB;
+  --raccoon-mid: #B2B8C2;
+  --raccoon-muted: #9CA3AF; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(227, 230, 235, 0.10);
+  --border-strong: rgba(227, 230, 235, 0.22);
+  --tint-subtle: rgba(227, 230, 235, 0.08);
+  --tint-subtle-soft: rgba(227, 230, 235, 0.06);
+  --btn-primary-bg: #8DB3E2;
+  --btn-primary-fg: #121821;
+  --piano-black-solfege-bg: #2B3038;
+  --piano-black-solfege-ink: #E3E6EB;
+
+  --status-ok: #5FBF94;
+  --status-warn: #E69A55;
+  --status-err: #E17C7C;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: #EA8888;
 }
 
 /* Bonus-Theme 5 (Dunkel – Gala-Abend): Konzertsaal (veredelt: Ebenholz-Anthrazit, Champagner-Gold & Opern-Rubin) */
@@ -783,7 +875,7 @@
   --tint-subtle: rgba(255, 255, 255, 0.08);
   --tint-subtle-soft: rgba(255, 255, 255, 0.05);
 
-  --btn-primary-bg: #ECEFF4;
+  --btn-primary-bg: #D3D9E2; /* Stahlweiß, leicht gedämpft */
   --btn-primary-fg: #090A0D;
   --on-strong-accent: #090A0D;
   --mute-bg: #3D141B;
@@ -2111,9 +2203,8 @@ input, textarea, select, [contenteditable="true"] {
   background-color: var(--surface-warm);
 }
 
-.card-accent-sage { border-inline-start: 5px solid var(--sage); }
-.card-accent-peach { border-inline-start: 5px solid var(--peach); }
-.card-accent-lilac { border-inline-start: 5px solid var(--lilac); }
+/* card-accent-*: Farbe nach Lernbereich, sichtbar nur über die Icon-Kachel (badge-*) und
+   Schwerpunkt-Markierungen – bewusst kein farbiger Seitenstreifen mehr (ruhigere Karten). */
 
 .cat-icon-box {
   width: 48px;
@@ -12661,22 +12752,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   margin-top: 0.55rem;
 }
 
-.tools-card-list .category-nav-card {
-  border-inline-start: 1px solid var(--border-soft);
-}
-
-.tools-card-list .category-nav-card.card-accent-sage {
-  border-bottom: 5px solid var(--sage);
-}
-
-.tools-card-list .category-nav-card.card-accent-peach {
-  border-bottom: 5px solid var(--peach);
-}
-
-.tools-card-list .category-nav-card.card-accent-lilac {
-  border-bottom: 5px solid var(--lilac);
-}
-
 .tool-card-title-row {
   display: flex;
   align-items: center;
@@ -16535,6 +16610,21 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   --fb-barre-border: rgba(39, 104, 82, 0.5);
 }
 
+:root[data-theme="ambient"] {
+  --fb-board-bg: #EEF0F3;
+  --fb-board-box-bg: rgba(206, 216, 232, 0.32);
+  --fb-nut-bg: #E3E6EB;
+  --fb-nut-wire: #5A606C;
+  --fb-fret-wire: rgba(35, 39, 47, 0.28);
+  --fb-string-color: #838A96;
+  --fb-string-wound: #646B77;
+  --fb-root-bg: #A85A26;
+  --fb-tone-bg: #2F6150;
+  --fb-char-bg: #34527E;
+  --fb-barre-bg: rgba(47, 97, 80, 0.26);
+  --fb-barre-border: rgba(47, 97, 80, 0.5);
+}
+
 :root[data-theme="konzertsaal"] {
   --fb-board-bg: #F4EDE2;
   --fb-board-box-bg: rgba(229, 205, 138, 0.32);
@@ -19980,7 +20070,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 :root[data-theme="konzertsaal"] .category-nav-card {
-  border-inline-start-width: 4px;
   background-image: linear-gradient(180deg, rgba(229, 204, 138, 0.09) 0%, transparent 45%);
   box-shadow: inset 0 0 0 1px var(--concert-gold-soft), 0 2px 0 var(--tactile-edge), var(--shadow-card);
 }
@@ -20107,18 +20196,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 :root[data-theme="mitternacht"] .category-nav-card {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 2px 0 var(--tactile-edge), var(--shadow-card);
-}
-
-:root[data-theme="mitternacht"] .category-nav-card.card-accent-sage {
-  border-inline-start-color: var(--jazz-blue);
-}
-
-:root[data-theme="mitternacht"] .category-nav-card.card-accent-peach {
-  border-inline-start-color: var(--jazz-amber);
-}
-
-:root[data-theme="mitternacht"] .category-nav-card.card-accent-lilac {
-  border-inline-start-color: var(--jazz-teal);
 }
 
 :root[data-theme="mitternacht"] .cat-icon-box,
@@ -20545,10 +20622,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 :root[data-theme="analogstudio"] .modal-dialog {
   border-color: var(--border-strong);
   box-shadow: inset 0 1px 0 rgba(255, 248, 236, 0.16), var(--shadow-card);
-}
-
-:root[data-theme="analogstudio"] .category-nav-card {
-  border-inline-start-width: 4px;
 }
 
 :root[data-theme="analogstudio"] .bottom-nav {

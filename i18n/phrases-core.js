@@ -7509,15 +7509,15 @@ registerColocatedPhrases({
     tr: "Araçlar",
     ar: "الأدوات"
   },
-  "Metronom, Tuner, Freies Spiel & Griffbrett": {
-    fr: "Métronome, accordeur, jeu libre & manche",
-    es: "Metrónomo, afinador, juego libre y mástil",
-    it: "Metronomo, accordatore, suono libero e tastiera chitarra",
-    pl: "Metronom, stroik, swobodna gra i gryf",
-    uk: "Метроном, тюнер, вільна гра та гриф",
-    ur: "میٹرونوم، ٹیونر، آزاد مشق اور فریٹ بورڈ",
-    tr: "Metronom, Akort Aleti, Ses Laboratuvarı ve Gitar Klavyesi",
-    ar: "المترونوم، الموالِف، العزف الحر ورقبة الجيتار"
+  "Üben & Stimmen, Instrumente, Theorie-Helfer": {
+    fr: "Pratique & accordage, instruments, aides théoriques",
+    es: "Práctica y afinación, instrumentos, ayudas de teoría",
+    it: "Pratica e accordatura, strumenti, aiuti di teoria",
+    pl: "Ćwiczenie i strojenie, instrumenty, pomoce teoretyczne",
+    uk: "Практика й налаштування, інструменти, теорія",
+    ur: "مشق اور سُر ملانا، ساز، تھیوری کے مددگار",
+    tr: "Pratik ve akort, enstrümanlar, teori yardımcıları",
+    ar: "التمرين والضبط، الآلات، أدوات النظرية"
   },
   "Tuner": {
     fr: "Accordeur",

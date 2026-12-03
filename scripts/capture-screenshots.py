@@ -92,6 +92,7 @@ THEME_LABELS = {
     "waldlichtung": {"de": "Folk", "en": "Folk"},
     "morgentau": {"de": "Klassik", "en": "Classical"},
     "abenddaemmerung": {"de": "Jazz", "en": "Jazz"},
+    "ambient": {"de": "Ambient", "en": "Ambient"},
     "metal": {"de": "Metal", "en": "Metal"},
 }
 
@@ -1006,6 +1007,7 @@ def generate_gallery_html(manifest: dict, out_dir: Path):
       <button class="pill" data-val="waldlichtung">Folk</button>
       <button class="pill" data-val="morgentau">Klassik</button>
       <button class="pill" data-val="abenddaemmerung">Jazz</button>
+      <button class="pill" data-val="ambient">Ambient</button>
       <button class="pill" data-val="metal">Metal</button>
     </div>
     <input id="searchInput" class="search" type="search" placeholder="Suchen (z. B. Metronom, Metal, Exam)…">
