@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.25.0-beta (Build 26) – 2026-12-03
 
 **Added**
 - **“Why does it sound like that?” after mistakes**: after a wrong answer in Intervals, Chords, Scales & Modes or Cadences, a new “Why?” button next to A/B compare opens a side-by-side view of the target and your pick – character, mnemonic or structure, frequency ratio for harmonic intervals, the scale degree’s feel for cadences, and a listening example for each, taken from the Knowledge hub. The exercise stays open; a link leads to the full chapter and back to the same task (hidden during the Daily Round). The button shares the existing row, so exercises get no taller.
