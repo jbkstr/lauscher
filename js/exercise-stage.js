@@ -1220,3 +1220,37 @@ function completePromptPlayback(ex = state.currentExercise) {
   }
 }
 
+// ---------- LAUSCHEBÄR-STICKER AUF DER ÜBUNGSBÜHNE ----------
+// Schalter in den Einstellungen (Optik & Farbschema), gespeichert in profile.showStageSticker.
+// Aus: <html data-stage-sticker="off"> blendet #stageMascotWrap aus (Bühne & Querformat-Referenzleiste).
+function isStageStickerEnabled() {
+  return state?.profile?.showStageSticker !== false;
+}
+
+function syncStageStickerControls() {
+  const on = isStageStickerEnabled();
+  document.documentElement.setAttribute("data-stage-sticker", on ? "on" : "off");
+  document.querySelectorAll("button[data-stage-sticker]").forEach(btn => {
+    const active = (btn.dataset.stageSticker === "on") === on;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
+function setStageStickerPreference(enabled) {
+  if (!state.profile) state.profile = createDefaultProfile();
+  state.profile.showStageSticker = Boolean(enabled);
+  saveUserProfile(state.profile);
+  syncStageStickerControls();
+  // Höhe der Bühne/Referenzleiste kann sich ändern → in der Übung neu einpassen
+  if (state.currentView === "exercise" && typeof fitExerciseLayout === "function") {
+    requestAnimationFrame(() => fitExerciseLayout());
+  }
+}
+
+function initStageStickerControls() {
+  document.querySelectorAll("button[data-stage-sticker]").forEach(btn => {
+    btn.addEventListener("click", () => setStageStickerPreference(btn.dataset.stageSticker === "on"));
+  });
+  syncStageStickerControls();
+}

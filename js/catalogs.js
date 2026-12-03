@@ -2829,6 +2829,8 @@ function createDefaultProfile() {
     tuner: {},
     showAchievements: true,
     showProgressHints: true,
+    // Lauschebär-Sticker auf der Übungsbühne (Einstellungen → Optik & Farbschema)
+    showStageSticker: true,
     dailyRoundLength: 12,
     weeklyGoalDays: 0,
     selectedTitleId: "",
@@ -3164,6 +3166,7 @@ function sanitizeUserProfile(raw) {
     tuner: sanitizeTunerPrefs(raw.tuner),
     showAchievements: raw.showAchievements !== false,
     showProgressHints: raw.showProgressHints !== false,
+    showStageSticker: raw.showStageSticker !== false,
     // Tagesrunde: Kurz 6 / Normal 12 / Lang 21 Aufgaben (gleiche Werte wie DAILY_ROUND_LENGTHS in js/daily-round.js)
     dailyRoundLength: [6, 12, 21].includes(Number(raw.dailyRoundLength)) ? Number(raw.dailyRoundLength) : 12,
     weeklyGoalDays: sanitizeWeeklyGoalDays(raw.weeklyGoalDays),

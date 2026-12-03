@@ -4430,6 +4430,17 @@ input, textarea, select, [contenteditable="true"] {
   rotate: 8deg;
 }
 
+/* Einstellung „Lauschebär-Sticker in Übungen“ aus (profile.showStageSticker, js/exercise-stage.js) */
+/* nur dort, wo er Sticker bzw. Eck-Begleiter ist; bei „… treffen“ & Stereobild gehört er zum Bühnen-Raster */
+:root[data-stage-sticker="off"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > #stageMascotWrap,
+:root[data-stage-sticker="off"] #stageMascotWrap.is-landscape-docked {
+  display: none !important;
+}
+
+:root[data-stage-sticker="off"] #viewExercise .tonic-ref-row:has(.stage-mascot.is-landscape-docked) {
+  padding-inline: 0;
+}
+
 @container exstage (min-height: 185px) {
   #centralStageCard:not(.is-sing-match):not(.is-soundstage) {
     overflow: visible;

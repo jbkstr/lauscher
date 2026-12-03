@@ -397,6 +397,9 @@ function syncBreakReminderControls() {
   if (typeof syncTutorialSettingsControls === "function") {
     syncTutorialSettingsControls();
   }
+  if (typeof syncStageStickerControls === "function") {
+    syncStageStickerControls();
+  }
   const enabled = state?.profile?.breakReminderEnabled !== false;
   const mins = getBreakReminderMinutes();
 

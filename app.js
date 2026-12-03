@@ -74,6 +74,9 @@ document.addEventListener("DOMContentLoaded", () => {
   applyPracticeProgressToSettings();
   initExerciseFitObserver();
   initAnswerFeedbackAnnouncer();
+  if (typeof initStageStickerControls === "function") {
+    initStageStickerControls();
+  }
   if (typeof initExerciseTutorialUI === "function") {
     initExerciseTutorialUI();
   }

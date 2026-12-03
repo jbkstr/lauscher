@@ -5980,6 +5980,42 @@ registerColocatedStatic({
     tr: "Açık, koyu veya cihazına uygun.",
     ar: "فاتح، داكن، أو مطابق لجهازك."
   },
+  "settings.stageStickerHeading": {
+    de: "Lauschebär-Sticker in Übungen",
+    en: "Lauscher sticker in exercises",
+    fr: "Autocollant Lauscher dans les exercices",
+    es: "Pegatina de Lauscher en los ejercicios",
+    it: "Adesivo di Lauscher negli esercizi",
+    pl: "Naklejka Lauschera w ćwiczeniach",
+    uk: "Наліпка Lauscher у вправах",
+    ur: "مشقوں میں Lauscher اسٹیکر",
+    tr: "Alıştırmalarda Lauscher çıkartması",
+    ar: "ملصق Lauscher في التمارين"
+  },
+  "settings.stageStickerHint": {
+    de: "Zeigt Lauschebär als kleinen Sticker auf der Übungsbühne. Ausgeschaltet bleibt die Bühne ganz schlicht.",
+    en: "Shows the raccoon as a small sticker on the exercise stage. Turned off, the stage stays plain.",
+    fr: "Affiche le raton laveur sous forme de petit autocollant sur la scène d’exercice. Désactivé, la scène reste sobre.",
+    es: "Muestra al mapache como una pequeña pegatina en el escenario del ejercicio. Si lo desactivas, el escenario queda sencillo.",
+    it: "Mostra il procione come piccolo adesivo sul palco dell’esercizio. Se disattivato, il palco resta essenziale.",
+    pl: "Pokazuje szopa jako małą naklejkę na scenie ćwiczenia. Po wyłączeniu scena pozostaje prosta.",
+    uk: "Показує єнота як маленьку наліпку на сцені вправи. Якщо вимкнено, сцена лишається простою.",
+    ur: "مشق کے اسٹیج پر ریکون کو چھوٹے اسٹیکر کے طور پر دکھاتا ہے۔ بند ہونے پر اسٹیج سادہ رہتا ہے۔",
+    tr: "Rakunu alıştırma sahnesinde küçük bir çıkartma olarak gösterir. Kapalıyken sahne sade kalır.",
+    ar: "يعرض الراكون كملصق صغير على منصة التمرين. عند الإيقاف تبقى المنصة بسيطة."
+  },
+  "settings.stageStickerAria": {
+    de: "Lauschebär-Sticker auf der Übungsbühne zeigen",
+    en: "Show the Lauscher sticker on the exercise stage",
+    fr: "Afficher l’autocollant Lauscher sur la scène d’exercice",
+    es: "Mostrar la pegatina de Lauscher en el escenario del ejercicio",
+    it: "Mostra l’adesivo di Lauscher sul palco dell’esercizio",
+    pl: "Pokazuj naklejkę Lauschera na scenie ćwiczenia",
+    uk: "Показувати наліпку Lauscher на сцені вправи",
+    ur: "مشق کے اسٹیج پر Lauscher اسٹیکر دکھائیں",
+    tr: "Alıştırma sahnesinde Lauscher çıkartmasını göster",
+    ar: "إظهار ملصق Lauscher على منصة التمرين"
+  },
   "settings.appearanceLight": {
     de: "Hell",
     en: "Light",
