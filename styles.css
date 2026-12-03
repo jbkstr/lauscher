@@ -1385,27 +1385,52 @@ input, textarea, select, [contenteditable="true"] {
   gap: 0.8rem;
 }
 
+/* Lauschebär frei auf der Fläche (ohne Rahmen-Kästchen, Idee 10 Variante A): steht unten bündig neben
+   dem Zitat, das als Sprechblase mit Zipfel zu ihm zeigt. Große Anzeige → HD-Pose (Slot "hero"). */
 .hero-top {
   display: flex;
-  align-items: stretch;
-  gap: 0.8rem;
+  align-items: flex-end;
+  gap: 0.35rem;
 }
 
 .hero-mascot-btn {
-  background: var(--surface-white);
-  border: 2px solid var(--sage);
+  position: relative;
+  background: none;
+  border: 0;
   border-radius: var(--radius-md);
-  width: 74px;
-  height: 86px;
+  width: 92px;
   padding: 0;
+  margin-inline-start: -0.2rem;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  align-self: center;
+  align-self: flex-end;
   cursor: pointer;
   flex-shrink: 0;
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
   transition: transform 0.15s ease;
+}
+
+/* weicher Bodenschatten unter den Pfoten */
+.hero-mascot-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 66px;
+  height: 11px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(40, 60, 48, 0.22), transparent 70%);
+  pointer-events: none;
+}
+
+:root[data-appearance="dark"] .hero-mascot-btn::after {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42), transparent 70%);
+}
+
+.hero-mascot-btn:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 2px;
 }
 
 .hero-mascot-btn:active {
@@ -1413,16 +1438,18 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 .hero-mascot-avatar {
-  width: 60px;
-  height: 60px;
+  position: relative;
+  z-index: 1;
+  width: 92px;
+  height: 92px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .hero-mascot-avatar svg {
-  width: 60px;
-  height: 60px;
+  width: 92px;
+  height: 92px;
   display: block;
 }
 
@@ -1432,6 +1459,36 @@ input, textarea, select, [contenteditable="true"] {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
+  position: relative;
+  background: var(--surface-white);
+  border-radius: 18px;
+  border-end-start-radius: 6px;
+  padding: 0.65rem 0.8rem 0.55rem;
+  margin-bottom: 1.6rem;
+  box-shadow: 0 2px 10px rgba(40, 60, 48, 0.08);
+}
+
+/* Zipfel unten zum Bären hin (RTL gespiegelt) */
+.hero-bubble::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -9px;
+  bottom: 10px;
+  width: 18px;
+  height: 14px;
+  background: inherit;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  pointer-events: none;
+}
+
+[dir="rtl"] .hero-bubble::before {
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+
+/* Dunkel: Blase eine Stufe heller als die Karte, sonst verschwimmt sie im Verlauf */
+:root[data-appearance="dark"] .hero-bubble {
+  background: var(--surface-warm);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
 }
 
 .hero-bubble-footer {
@@ -4355,6 +4412,38 @@ input, textarea, select, [contenteditable="true"] {
   .stage-awaiting .stage-mascot {
     animation: none;
     transform: scale(1.06);
+  }
+}
+
+/* Übungsbühne: Lauschebär als kleiner Sticker (weiße Stanzkante, leicht schräg; Idee 10).
+   Mit genug Platz klebt er über der Ecke der Karte; sobald sich die Bühne verdichtet, sitzt er wie
+   bisher innen in der Ecke. Nur #centralStageCard (nicht Einsingen, „… treffen“ oder Stereobild). */
+#centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  rotate: -8deg;
+  filter:
+    drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
+    drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
+    drop-shadow(0 2px 2.5px rgba(30, 40, 35, 0.24));
+}
+
+[dir="rtl"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  rotate: 8deg;
+}
+
+@container exstage (min-height: 185px) {
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+    overflow: visible;
+  }
+  /* Noten-Partikel bleiben wie bisher in der Karte */
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-burst-layer {
+    overflow: hidden;
+    border-radius: inherit;
+  }
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+    width: 46px;
+    height: 46px;
+    top: -0.7rem;
+    inset-inline-start: -0.25rem;
   }
 }
 
@@ -23678,19 +23767,23 @@ html.is-pinch-zoomed .view-container {
   }
 
   #viewHome .hero-top {
-    align-items: center;
-    gap: 0.55rem;
+    align-items: flex-end;
+    gap: 0.4rem;
   }
 
   #viewHome .hero-mascot-btn {
-    width: 48px;
-    height: 48px;
+    width: 54px;
+  }
+
+  #viewHome .hero-mascot-btn::after {
+    width: 40px;
+    height: 7px;
   }
 
   #viewHome .hero-mascot-avatar,
   #viewHome .hero-mascot-avatar svg {
-    width: 38px;
-    height: 38px;
+    width: 54px;
+    height: 54px;
   }
 
   #viewHome .hero-bubble {
@@ -23698,6 +23791,17 @@ html.is-pinch-zoomed .view-container {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.16rem 0.5rem;
+    padding: 0.36rem 0.6rem;
+    border-radius: 14px;
+    border-end-start-radius: 5px;
+    margin-bottom: 0.55rem;
+  }
+
+  #viewHome .hero-bubble::before {
+    bottom: 6px;
+    width: 14px;
+    height: 11px;
+    inset-inline-start: -7px;
   }
 
   #viewHome .hero-quote-text {
