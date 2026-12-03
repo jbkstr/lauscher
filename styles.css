@@ -14341,6 +14341,40 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-size: 0.66rem;
   line-height: 1.15;
 }
+/* Flaches Querformat, Notreserve (z. B. 568×320): Modulkopf kompakt, damit die Bühne in der schmalen
+   linken Spalte nicht unter EXERCISE_MIN_STAGE_PX_FIT4 fällt – Titel & Ziel-Badge teilen sich eine Zeile,
+   die Chips bleiben einzeilig und lassen sich waagerecht wischen, statt in 2–3 Zeilen umzubrechen.
+   (Die Popovers liegen außerhalb der Chip-Zeile und werden nicht abgeschnitten.) */
+@media (orientation: landscape) and (max-height: 400px) {
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .module-title {
+    flex: 1 1 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .module-badge {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 58%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .module-inline-controls {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .module-inline-controls::-webkit-scrollbar {
+    display: none;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .module-inline-controls > .module-chip-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
 /* Flaches Querformat (z. B. 568×320): Beschriftung & Regler je Spalte in einer Zeile, Prozentwert aus */
 @media (orientation: landscape) and (max-height: 400px) {
   #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-strip {
@@ -14704,6 +14738,19 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   min-height: 28px;
   padding: 0.26rem 0.5rem;
   font-size: 0.72rem;
+}
+/* „Warum?“ (js/knowledge-bridge.js) teilt sich die Zeile mit A/B & Bass, statt eine eigene Zeile zu öffnen */
+.feedback-tools:has(.btn-why-sound:not(.hidden)) {
+  flex-wrap: nowrap;
+}
+.feedback-tools:has(.btn-why-sound:not(.hidden)) .btn-tool {
+  flex: 1 1 0;
+  min-width: 0;
+}
+.feedback-tools:has(.btn-why-sound:not(.hidden)) .btn-tool.btn-why-sound {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-weight: 700;
 }
 /* Notreserve fit-4: Vergleichs-Karte einzeilig (Text + A/B-Knöpfe nebeneinander) */
 #viewExercise.fit-3.fit-4 .feedback-card {
@@ -22313,6 +22360,163 @@ html.is-pinch-zoomed .view-container {
 .homework-start-body .homework-summary-card {
   width: 100%;
   box-sizing: border-box;
+}
+
+/* „Warum klingt das so?“ nach Fehlern & „Jetzt im Gehör trainieren“ (js/knowledge-bridge.js) */
+.why-sound-dialog {
+  max-width: 560px;
+}
+
+.why-sound-body {
+  gap: 0.75rem;
+}
+
+.why-sound-intro {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--raccoon-mid);
+}
+
+.why-sound-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+@media (min-width: 560px) {
+  .why-sound-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.why-sound-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  overflow-wrap: break-word;
+}
+
+.why-sound-card.is-target {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+}
+
+.why-sound-card.is-chosen {
+  background: var(--peach-soft);
+  border-color: var(--peach);
+}
+
+.why-sound-tag {
+  align-self: flex-start;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.why-sound-card.is-target .why-sound-tag {
+  background: var(--sage);
+  color: var(--sage-strong);
+}
+
+.why-sound-card.is-chosen .why-sound-tag {
+  background: var(--peach);
+  color: var(--peach-strong);
+}
+
+.why-sound-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--raccoon-dark);
+}
+
+.why-sound-char,
+.why-sound-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--raccoon-dark);
+}
+
+.why-sound-meta {
+  color: var(--raccoon-mid);
+  font-size: 0.8rem;
+}
+
+.why-sound-play {
+  margin-top: auto;
+  padding-top: 0.2rem;
+}
+
+.why-sound-play .btn-tool {
+  width: 100%;
+  justify-content: center;
+}
+
+.why-sound-diff {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  text-align: center;
+}
+
+.why-sound-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.why-sound-actions > button {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.train-ear-cta {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  background: var(--sage-soft);
+  border-color: var(--sage);
+}
+
+.train-ear-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.train-ear-cta-text strong {
+  font-size: 0.95rem;
+  color: var(--raccoon-dark);
+}
+
+.train-ear-cta-text span {
+  font-size: 0.82rem;
+  color: var(--raccoon-mid);
+}
+
+.train-ear-cta-btn {
+  flex-shrink: 0;
+  width: auto;
+  padding-inline: 1.1rem;
+}
+
+.tool-train-bridge-wrap {
+  margin-top: 0.9rem;
 }
 
 /* Tagesrunde: Start- & Rückblick-Fenster (js/daily-round.js) */

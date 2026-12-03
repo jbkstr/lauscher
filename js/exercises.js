@@ -2701,6 +2701,7 @@ function renderWrongChoiceFeedbackCard(ex, chosenDef, fallbackKey = "?", showCar
       lbl: chosenDef.label || fallbackKey
     });
   }
+  if (typeof syncWhySoundButton === "function") syncWhySoundButton(ex);
   const fb = document.getElementById("feedbackContainer");
   if (fb && showCard) {
     fb.classList.remove("hidden");

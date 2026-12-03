@@ -1912,6 +1912,7 @@
             <div class="feedback-tools">
               <button id="btnDiagCompare" class="btn-tool" data-i18n="ex.diagCompare">A/B Vergleich</button>
               <button id="btnDiagBass" class="btn-tool" data-i18n="ex.diagBass">Bass / Grundton</button>
+              <button id="btnWhySound" class="btn-tool btn-why-sound hidden" type="button" title="Warum klingt das so?" data-i18n-title="whySound.heading" data-i18n="whySound.btn">Warum?</button>
             </div>
           </div>
         </div>
@@ -2627,6 +2628,15 @@
          ===================================================== -->
     <main id="viewNashville" class="view-container nashville-view hidden">
       <div id="nashvilleToolContent" class="knowledge-list"></div>
+      <section class="tool-train-bridge-wrap">
+        <div class="freeplay-bridge-box tool-train-bridge">
+          <span class="freeplay-bridge-label" data-i18n="freeplay.bridgeLabel">Direkt weiterüben:</span>
+          <div class="freeplay-bridge-actions">
+            <button type="button" class="k-filter-pill freeplay-bridge-btn" data-train-ear-category="cadence" data-i18n="freeplay.jumpCadences">Kadenzen →</button>
+            <button type="button" class="k-filter-pill freeplay-bridge-btn" data-train-ear-category="chords" data-i18n="freeplay.jumpChords">Akkorde →</button>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- =====================================================
@@ -2709,6 +2719,13 @@
           </div>
         </div>
         <p class="drone-level-hint" data-i18n="drone.a4Hint">Der Kammerton gilt auch für den Tuner.</p>
+        <div class="freeplay-bridge-box tool-train-bridge">
+          <span class="freeplay-bridge-label" data-i18n="freeplay.bridgeLabel">Direkt weiterüben:</span>
+          <div class="freeplay-bridge-actions">
+            <button type="button" class="k-filter-pill freeplay-bridge-btn" data-train-ear-category="interval" data-i18n="freeplay.jumpIntervals">Intervalle →</button>
+            <button type="button" class="k-filter-pill freeplay-bridge-btn" data-train-ear-category="modes" data-explorer-hide="1" data-i18n="fb.jumpModes">Tonleitern &amp; Modi →</button>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -2826,6 +2843,16 @@
           <span class="fb-legend-item"><span class="pg-legend-dot is-root"></span><span data-i18n="fb.legendRoot">Grundton (1)</span></span>
           <span class="fb-legend-item"><span class="pg-legend-dot is-char"></span><span data-i18n="fb.legendChar">Charakterton / Blue Note</span></span>
           <span class="fb-legend-item"><span class="pg-legend-dot is-tone"></span><span data-i18n="fb.legendScaleTone">Leiterton</span></span>
+        </div>
+      </section>
+      <section class="tool-train-bridge-wrap">
+        <div class="freeplay-bridge-box tool-train-bridge">
+          <span class="freeplay-bridge-label" data-i18n="freeplay.bridgeLabel">Direkt weiterüben:</span>
+          <div class="freeplay-bridge-actions">
+            <button type="button" class="k-filter-pill freeplay-bridge-btn" data-train-ear-category="chords" data-i18n="freeplay.jumpChords">Akkorde →</button>
+            <button type="button" class="k-filter-pill freeplay-bridge-btn" data-train-ear-category="interval" data-i18n="freeplay.jumpIntervals">Intervalle →</button>
+            <button type="button" class="k-filter-pill freeplay-bridge-btn" data-train-ear-category="modes" data-explorer-hide="1" data-i18n="fb.jumpModes">Tonleitern &amp; Modi →</button>
+          </div>
         </div>
       </section>
     </main>
@@ -3546,6 +3573,25 @@
     </div>
   </div>
 
+  <!-- „Warum klingt das so?“ nach Fehlern: Vergleich mit Wissenstexten & Hörbeispielen (js/knowledge-bridge.js) -->
+  <div id="whySoundBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="whySoundHeading">
+    <div class="modal-dialog why-sound-dialog">
+      <div class="modal-header">
+        <h3 id="whySoundHeading" data-i18n="whySound.heading">Warum klingt das so?</h3>
+        <button id="closeWhySoundBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body why-sound-body">
+        <p class="why-sound-intro" data-i18n="whySound.intro">Gesucht und gewählt im direkten Vergleich. Hör dir beide in Ruhe an:</p>
+        <div id="whySoundCards" class="why-sound-cards"></div>
+        <p id="whySoundDiff" class="why-sound-diff hidden"></p>
+        <div class="why-sound-actions">
+          <button id="whySoundBackBtn" type="button" class="btn-primary-action" data-i18n="whySound.backBtn">Weiter üben</button>
+          <button id="whySoundChapterBtn" type="button" class="btn-secondary-action"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Tagesrunde: Start (Plan & Länge) und Rückblick am Ende (js/daily-round.js) -->
   <div id="dailyRoundBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="dailyRoundHeading">
     <div class="modal-dialog daily-round-dialog">
@@ -3850,6 +3896,7 @@
   <script src="js/reminders.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/explorer.js"></script>
+  <script src="js/knowledge-bridge.js"></script>
 
 </body>
 </html>

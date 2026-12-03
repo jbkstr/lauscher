@@ -4,7 +4,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
-**New**
+**Added**
+- **“Why does it sound like that?” after mistakes**: after a wrong answer in Intervals, Chords, Scales & Modes or Cadences, a new “Why?” button next to A/B compare opens a side-by-side view of the target and your pick – character, mnemonic or structure, frequency ratio for harmonic intervals, the scale degree’s feel for cadences, and a listening example for each, taken from the Knowledge hub. The exercise stays open; a link leads to the full chapter and back to the same task (hidden during the Daily Round). The button shares the existing row, so exercises get no taller.
+- **“Now train your ear ▶”**: knowledge chapters and articles end with a card that opens the matching exercise category; Piano Guide, Drone and Nashville get the “Continue practicing” row known from Free Play and Fretboard. Explorer mode hides categories it does not offer.
 - **“Ambient” theme**: a fifth standard theme in calm, neutral greys with a quiet blue accent, in light and dark, available from day one (also as a template in the colour designer). Text and status colours meet WCAG AA (≥ 4.5:1) on every surface.
 
 **Improved**
@@ -15,6 +17,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Fixed**
 - **Home screen daily-round row**: the weekly-goal status (“Week: 2/3”) now comes first in the subtitle, so it is no longer cut off on narrow phones (it was hidden at 360 px width in most languages).
 - **Root Pad intervals on small screens**: the two volume sliders now stay side by side on narrow phones (≤ 350 px) and, in very flat landscape windows, shrink to a single compact row. After a wrong answer the stage keeps its status line instead of collapsing to a thin strip (e.g. 320×568 in Ukrainian, 568×320 landscape).
+- **Exercise header in very flat landscape windows** (e.g. 568×320): when space is at its tightest, the exercise title and target badge now share one line and the option chips stay in a single row you can swipe sideways instead of wrapping onto two or three lines. The stage keeps its status line in every language (Arabic was squeezed to a 14 px strip in Root Pad intervals after a wrong answer).
 
 ## 0.24.1-beta (Build 25) – 2026-12-02
 

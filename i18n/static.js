@@ -7384,6 +7384,54 @@ registerColocatedStatic({
     tr: "Nota okurken tam oktavı kontrol eder (küçük klavyelerde kapat).",
     ar: "يتحقق من الأوكتاف الدقيق عند قراءة النوتة (أوقِفه مع لوحات المفاتيح الصغيرة)."
   },
+  "whySound.heading": {
+    de: "Warum klingt das so?",
+    en: "Why does it sound like that?",
+    fr: "Pourquoi ça sonne comme ça ?",
+    es: "¿Por qué suena así?",
+    it: "Perché suona così?",
+    pl: "Dlaczego to tak brzmi?",
+    uk: "Чому це так звучить?",
+    ur: "یہ ایسا کیوں لگتا ہے؟",
+    tr: "Neden böyle duyuluyor?",
+    ar: "لماذا يبدو الصوت هكذا؟"
+  },
+  "whySound.btn": {
+    de: "Warum?",
+    en: "Why?",
+    fr: "Pourquoi ?",
+    es: "¿Por qué?",
+    it: "Perché?",
+    pl: "Dlaczego?",
+    uk: "Чому?",
+    ur: "کیوں؟",
+    tr: "Neden?",
+    ar: "لماذا؟"
+  },
+  "whySound.intro": {
+    de: "Gesucht und gewählt im direkten Vergleich. Hör dir beide in Ruhe an:",
+    en: "Target and your pick side by side. Take your time and listen to both:",
+    fr: "La réponse recherchée et ton choix côte à côte. Écoute les deux tranquillement :",
+    es: "Lo buscado y tu elección, uno al lado del otro. Escucha ambos con calma:",
+    it: "Risposta cercata e tua scelta a confronto. Ascoltale entrambe con calma:",
+    pl: "Szukana odpowiedź i twój wybór obok siebie. Posłuchaj spokojnie obu:",
+    uk: "Шукана відповідь і твій вибір поруч. Спокійно прослухай обидва:",
+    ur: "مطلوب جواب اور آپ کا انتخاب آمنے سامنے۔ دونوں کو آرام سے سنیں:",
+    tr: "Aranan cevap ve senin seçimin yan yana. İkisini de sakince dinle:",
+    ar: "المطلوب واختيارك جنبًا إلى جنب. استمع إلى كليهما بهدوء:"
+  },
+  "whySound.backBtn": {
+    de: "Weiter üben",
+    en: "Keep practicing",
+    fr: "Continuer à s’exercer",
+    es: "Seguir practicando",
+    it: "Continua a esercitarti",
+    pl: "Ćwicz dalej",
+    uk: "Вправлятися далі",
+    ur: "مشق جاری رکھیں",
+    tr: "Çalışmaya devam et",
+    ar: "تابع التمرين"
+  },
   "common.close": {
     de: "Schließen",
     en: "Close",

@@ -41,6 +41,8 @@ function getOpenModalName() {
   if (explorerPin && !explorerPin.classList.contains("modal-hidden")) return "explorerPin";
   const dailyRound = document.getElementById("dailyRoundBackdrop");
   if (dailyRound && !dailyRound.classList.contains("modal-hidden")) return "dailyRound";
+  const whySound = document.getElementById("whySoundBackdrop");
+  if (whySound && !whySound.classList.contains("modal-hidden")) return "whySound";
   return null;
 }
 
@@ -508,7 +510,8 @@ const MODAL_BACKDROP_IDS = {
   homeworkShare: "homeworkShareBackdrop",
   homeworkStart: "homeworkStartBackdrop",
   explorerPin: "explorerPinBackdrop",
-  dailyRound: "dailyRoundBackdrop"
+  dailyRound: "dailyRoundBackdrop",
+  whySound: "whySoundBackdrop"
 };
 let _modalA11yOpenName = null;
 let _modalReturnFocusEl = null;
@@ -554,6 +557,7 @@ function setModalVisibility(modalName) {
   document.getElementById("homeworkStartBackdrop")?.classList.toggle("modal-hidden", modalName !== "homeworkStart");
   document.getElementById("explorerPinBackdrop")?.classList.toggle("modal-hidden", modalName !== "explorerPin");
   document.getElementById("dailyRoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "dailyRound");
+  document.getElementById("whySoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "whySound");
   if (modalName !== "settings") {
     if (typeof cancelTapLatencyCalibration === "function") cancelTapLatencyCalibration("");
     if (typeof stopNativeBleScan === "function") stopNativeBleScan();
@@ -826,7 +830,8 @@ function navigateBackFromUI() {
   } else if (state.currentView === "exam-setup") {
     openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
   } else if (state.currentView === "knowledge-detail") {
-    switchView(state.knowledgeReturnView || "knowledge", { skipHistoryPush: true });
+    // Aus „Warum klingt das so?“ zurück in die laufende Übung: Tempo nicht zurücksetzen
+    switchView(state.knowledgeReturnView || "knowledge", { skipHistoryPush: true, preserveBpm: state.knowledgeReturnView === "exercise" });
   } else if (state.currentView === "category-help") {
     openCategoryPage(state.activeCategory, { sectionId: null, skipHistoryPush: true });
   } else if (state.currentView === "category" && state.activeCategorySection) {

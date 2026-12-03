@@ -1025,6 +1025,11 @@ function openKnowledgeRef(refKey, options = {}) {
     bindKnowledgeAudioButtons(container);
   }
 
+  // „Jetzt im Gehör trainieren ▶“ (js/knowledge-bridge.js)
+  if (typeof appendKnowledgeTrainEarCta === "function") {
+    appendKnowledgeTrainEarCta(container, { kind: "ref", key: refKey });
+  }
+
   if (!options.refreshOnly) {
     switchView("knowledge-detail");
   }
@@ -1058,6 +1063,9 @@ function openKnowledgeArticle(articleId, options = {}) {
 
   container.innerHTML = art.render();
   bindKnowledgeAudioButtons(container);
+  if (typeof appendKnowledgeTrainEarCta === "function") {
+    appendKnowledgeTrainEarCta(container, { kind: "article", id: articleId });
+  }
   if (!options.refreshOnly) {
     switchView("knowledge-detail");
   }

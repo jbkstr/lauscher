@@ -1,0 +1,374 @@
+// =====================================================
+// BRÜCKE WISSEN ↔ ÜBUNG (js/knowledge-bridge.js)
+// =====================================================
+// 1. „Warum klingt das so?“ nach einer falschen Antwort: Fenster #whySoundBackdrop stellt
+//    gesuchte Antwort und eigene Wahl mit Wissenstexten & Hörbeispielen aus dem Wissens-Hub
+//    gegenüber (Intervalle, Akkordtypen, Modi, Kadenz-Stufen). Die Übung bleibt dabei offen.
+// 2. „Jetzt im Gehör trainieren ▶“ am Ende passender Wissensmodule & Artikel
+//    (Werkzeuge nutzen die vorhandene Zeile „Direkt weiterüben“, Attribut data-train-ear-category).
+"use strict";
+
+// Wissensmodul → Übungskategorie (für „Jetzt im Gehör trainieren“)
+const KNOWLEDGE_REF_TRAIN_CATEGORY = {
+  intervals: "interval",
+  chords: "chords",
+  cadences: "cadence",
+  solfege: "solfege",
+  modes: "modes",
+  melody: "melody",
+  rhythm: "rhythm",
+  "rhythm-instruments": "rhythm",
+  notation: "notation",
+  "notation-symbols": "notation",
+  vocals: "warmup",
+  "sing-and-play": "warmup",
+  production: "production"
+};
+
+// Artikel → Übungskategorie
+const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
+  "art-4chords": "cadence",
+  "art-minor-plagal": "cadence",
+  "art-nashville-number-system": "cadence",
+  "art-gravity": "solfege",
+  "art-functional": "solfege",
+  "art-physics-waves": "interval",
+  "art-song-tricks": "interval",
+  "art-temperament": "interval",
+  "art-modes-colors": "modes",
+  "art-frequency-words": "production"
+};
+
+// Akkordtyp einer Kadenz-Stufe → Eintrag im Akkord-Lexikon
+const WHY_SOUND_DEGREE_CHORD_TYPE = {
+  maj: "maj", min: "min", dom7: "7", maj7: "maj7", sus4: "sus4", dim: "dim", m7b5: "m7b5"
+};
+
+let _whySoundContext = null;
+
+function isTrainEarCategoryAvailable(categoryKey) {
+  if (!categoryKey) return false;
+  if (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled()
+    && typeof EXPLORER_MODE_POLICY !== "undefined"
+    && EXPLORER_MODE_POLICY.hiddenCategories.includes(categoryKey)) {
+    return false;
+  }
+  return true;
+}
+
+function escapeWhySoundHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+// ---------- 1. „WARUM KLINGT DAS SO?“ ----------
+
+/** Welche Wissens-Art passt zur Übung? null = kein Vergleich auf Element-Ebene vorhanden. */
+function getWhySoundKind(ex) {
+  const type = ex?.type || "";
+  if (type.startsWith("interval-") && type !== "interval-chords") return "interval";
+  if (typeof isChordQualityMode === "function" && isChordQualityMode(type)) return "chord";
+  if (type.startsWith("modes-")) return "mode";
+  if (type === "cadence") return "cadence";
+  return null;
+}
+
+function getWhySoundCategory(kind) {
+  return { interval: "interval", chord: "chords", mode: "modes", cadence: "cadence" }[kind] || null;
+}
+
+function getWhySoundPlayLabel() {
+  return tr("▶ Anhören", "▶ Listen", {
+    fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", pl: "▶ Posłuchaj",
+    tr: "▶ Dinle", uk: "▶ Прослухати", ur: "▶ سنیں", ar: "▶ استمع"
+  });
+}
+
+function buildWhySoundIntervalCard(key, ex) {
+  const list = typeof getLocalizedIntervalEncyclopedia === "function" ? getLocalizedIntervalEncyclopedia() : [];
+  const item = list.find(it => it.key === key);
+  const def = typeof getLocalizedIntervalDef === "function" ? getLocalizedIntervalDef(key) : null;
+  if (!item && !def) return null;
+  const semis = Number.isFinite(item?.semitones) ? item.semitones : def?.semitones;
+  const isDown = ex.type === "interval-melodic-down";
+  const isHarm = ex.type === "interval-harmonic" || ex.type === "interval-drone";
+  const playAttr = isHarm ? "data-play-int-harm" : (isDown ? "data-play-int-desc" : "data-play-int-asc");
+  const songs = isDown ? item?.songsDesc : item?.songsAsc;
+  const lines = [];
+  if (item?.mood) lines.push(`<p class="why-sound-char">${escapeWhySoundHtml(item.mood)}</p>`);
+  if (songs && !isHarm) {
+    lines.push(`<p class="why-sound-meta"><strong>${tr("Eselsbrücke:", "Mnemonic:", {
+      fr: "Moyen mnémotechnique :", es: "Truco para recordar:", it: "Promemoria:", pl: "Skojarzenie:",
+      tr: "Akılda tutma ipucu:", uk: "Підказка:", ur: "یاد رکھنے کا طریقہ:", ar: "طريقة للتذكر:"
+    })}</strong> ${escapeWhySoundHtml(songs)}</p>`);
+  }
+  // Zusammenklang: das Schwingungsverhältnis erklärt, warum es rein oder reibend klingt
+  if (isHarm && item?.ratio) {
+    lines.push(`<p class="why-sound-meta"><strong>${tr("Frequenzverhältnis:", "Frequency ratio:", {
+      fr: "Rapport de fréquences :", es: "Relación de frecuencias:", it: "Rapporto di frequenza:", pl: "Stosunek częstotliwości:",
+      tr: "Frekans oranı:", uk: "Співвідношення частот:", ur: "فریکوئنسی کا تناسب:", ar: "نسبة التردد:"
+    })}</strong> <span dir="ltr">${escapeWhySoundHtml(item.ratio)}</span></p>`);
+  }
+  return {
+    title: `${escapeWhySoundHtml(def?.symbol || item?.symbol || key)} · ${escapeWhySoundHtml(item?.name || def?.label || key)}`,
+    body: lines.join(""),
+    play: Number.isFinite(semis) ? `<button type="button" class="btn-tool" ${playAttr}="${semis}">${getWhySoundPlayLabel()}</button>` : "",
+    semitones: semis
+  };
+}
+
+function buildWhySoundChordCard(key, ex, overrides = {}) {
+  const list = typeof getLocalizedChordsEncyclopedia === "function" ? getLocalizedChordsEncyclopedia() : [];
+  const item = list.find(it => it.id === key);
+  const def = typeof getLocalizedChordDef === "function" ? getLocalizedChordDef(key) : null;
+  if (!item && !def) return null;
+  const offsets = item?.offsets || def?.offsets || [];
+  const lines = [];
+  if (item?.character) lines.push(`<p class="why-sound-char">${escapeWhySoundHtml(item.character)}</p>`);
+  const structure = item?.structure || "";
+  const formula = item?.formula || "";
+  if (structure || formula) {
+    lines.push(`<p class="why-sound-meta"><strong>${tr("Aufbau:", "Structure:", {
+      fr: "Structure :", es: "Estructura:", it: "Struttura:", pl: "Budowa:",
+      tr: "Yapı:", uk: "Будова:", ur: "ساخت:", ar: "البنية:"
+    })}</strong> <span dir="ltr">${escapeWhySoundHtml(formula)}</span>${structure ? ` · ${escapeWhySoundHtml(structure)}` : ""}</p>`);
+  }
+  const playMode = ex.type === "chord-arp-up" ? "arp-up" : (ex.type === "chord-arp-down" ? "arp-down" : "block");
+  const rootMidi = Number.isFinite(overrides.rootMidi) ? overrides.rootMidi : 60;
+  const bassAttr = playMode === "block" ? String(rootMidi - 12) : "none";
+  return {
+    title: escapeWhySoundHtml(overrides.title || item?.name || def?.label || key),
+    body: lines.join(""),
+    play: offsets.length
+      ? `<button type="button" class="btn-tool" data-play-chord-offsets="${offsets.join(",")}" data-chord-root="${rootMidi}" data-chord-bass="${bassAttr}" data-chord-play-mode="${playMode}">${getWhySoundPlayLabel()}</button>`
+      : ""
+  };
+}
+
+function buildWhySoundModeCard(key, ex) {
+  const list = typeof getLocalizedModesEncyclopedia === "function" ? getLocalizedModesEncyclopedia() : [];
+  const item = list.find(it => it.id === key);
+  const def = typeof getLocalizedModeDef === "function" ? getLocalizedModeDef(key) : null;
+  if (!item && !def) return null;
+  const lines = [];
+  if (item?.brightness) lines.push(`<p class="why-sound-char">${escapeWhySoundHtml(item.brightness)}</p>`);
+  if (item?.charNote) {
+    lines.push(`<p class="why-sound-meta"><strong>${tr("Charakterton:", "Character note:", {
+      fr: "Note caractéristique :", es: "Nota característica:", it: "Nota caratteristica:", pl: "Dźwięk charakterystyczny:",
+      tr: "Karakter notası:", uk: "Характерний тон:", ur: "خاص سُر:", ar: "النغمة المميزة:"
+    })}</strong> ${escapeWhySoundHtml(item.charNote)}</p>`);
+  }
+  if (item?.formula) lines.push(`<p class="why-sound-meta" dir="ltr">${escapeWhySoundHtml(item.formula)}</p>`);
+  const playAttr = ex.type === "modes-char" ? "data-play-mode-turn"
+    : (ex.type === "modes-cadence" && item?.vampChords?.length ? "data-play-mode-vamp" : "data-play-mode-scale");
+  const canPlay = playAttr === "data-play-mode-turn" ? Boolean(typeof MODES_TRAINING_DATA !== "undefined" && MODES_TRAINING_DATA[key]) : Boolean(item);
+  return {
+    title: escapeWhySoundHtml(item?.name || def?.label || key),
+    body: lines.join(""),
+    play: canPlay ? `<button type="button" class="btn-tool" ${playAttr}="${escapeWhySoundHtml(key)}">${getWhySoundPlayLabel()}</button>` : ""
+  };
+}
+
+function buildWhySoundCadenceCard(key, ex) {
+  const def = typeof getLocalizedDegreeDef === "function" ? getLocalizedDegreeDef(key) : null;
+  if (!def) return null;
+  const isMinor = ex.reviewScope === "cadence-minor" || state?.settings?.mode === "cadence-minor";
+  const steps = isMinor
+    ? (typeof getLocalizedSolfegeMinorSteps === "function" ? getLocalizedSolfegeMinorSteps() : [])
+    : (typeof getLocalizedSolfegeSteps === "function" ? getLocalizedSolfegeSteps() : []);
+  const step = steps.find(s => s.semitones === def.semitones);
+  const prefix = step?.character
+    ? `<p class="why-sound-char">${tf("Grundton auf {syl}: {txt}", "Root on {syl}: {txt}", {
+        syl: escapeWhySoundHtml(step.syllable), txt: escapeWhySoundHtml(step.character)
+      }, {
+        fr: "Fondamentale sur {syl} : {txt}", es: "Fundamental en {syl}: {txt}", it: "Fondamentale su {syl}: {txt}",
+        pl: "Pryma na {syl}: {txt}", tr: "Kök ses {syl}: {txt}", uk: "Основний тон на {syl}: {txt}",
+        ur: "بنیادی سُر {syl} پر: {txt}", ar: "الأساس على {syl}: {txt}"
+      })}</p>`
+    : "";
+  const tonicMidi = HARMONIC_DATA?.roots?.[state.currentKey]?.midi ?? 60;
+  // Akkord in der aktuellen Tonart, mittlere Lage
+  let rootMidi = tonicMidi + (def.semitones || 0);
+  while (rootMidi > 67) rootMidi -= 12;
+  while (rootMidi < 55) rootMidi += 12;
+  const chordKey = WHY_SOUND_DEGREE_CHORD_TYPE[def.type] || "maj";
+  const title = `${def.roman || key} · ${def.label || ""}`;
+  const card = buildWhySoundChordCard(chordKey, { type: "interval-chords" }, { rootMidi, title });
+  if (!card) return null;
+  // Bei Stufen erklärt die Lage des Grundtons den Unterschied besser als die Akkordfarbe:
+  // dann Stufen-Charakter statt Akkord-Charakter, der Aufbau bleibt.
+  if (prefix) {
+    card.body = prefix + card.body.replace(/^<p class="why-sound-char">[\s\S]*?<\/p>/, "");
+  }
+  return card;
+}
+
+function buildWhySoundCard(kind, key, ex) {
+  if (kind === "interval") return buildWhySoundIntervalCard(key, ex);
+  if (kind === "chord") return buildWhySoundChordCard(key, ex);
+  if (kind === "mode") return buildWhySoundModeCard(key, ex);
+  if (kind === "cadence") return buildWhySoundCadenceCard(key, ex);
+  return null;
+}
+
+/** Gibt es zur aktuellen falschen Antwort einen Vergleich? (Knopf „Warum?“ nur dann zeigen) */
+function canShowWhySound(ex) {
+  if (!ex || state?.exam?.active || state?.listenOnly?.active) return false;
+  const kind = getWhySoundKind(ex);
+  if (!kind) return false;
+  const diag = state.wrongAnswerData;
+  const targetKey = ex.targetItem?.key;
+  const chosenKey = diag?.chosen?.key;
+  return Boolean(targetKey && chosenKey && targetKey !== chosenKey);
+}
+
+function syncWhySoundButton(ex) {
+  const btn = document.getElementById("btnWhySound");
+  if (!btn) return;
+  btn.classList.toggle("hidden", !canShowWhySound(ex));
+}
+
+function renderWhySoundCardHtml(card, role) {
+  const isTarget = role === "target";
+  const tag = isTarget
+    ? tr("Gesucht", "Target", { fr: "Recherché", es: "Buscado", it: "Cercato", pl: "Szukane", tr: "Aranan", uk: "Шукане", ur: "مطلوب", ar: "المطلوب" })
+    : tr("Deine Wahl", "Your pick", { fr: "Ton choix", es: "Tu elección", it: "La tua scelta", pl: "Twój wybór", tr: "Senin seçimin", uk: "Твій вибір", ur: "آپ کا انتخاب", ar: "اختيارك" });
+  return `
+    <article class="why-sound-card ${isTarget ? "is-target" : "is-chosen"}">
+      <span class="why-sound-tag">${tag}</span>
+      <h4 class="why-sound-title">${card.title}</h4>
+      ${card.body}
+      ${card.play ? `<div class="why-sound-play">${card.play}</div>` : ""}
+    </article>`;
+}
+
+function openWhySoundModal() {
+  const ex = state.currentExercise;
+  if (!canShowWhySound(ex)) return;
+  const kind = getWhySoundKind(ex);
+  const targetKey = ex.targetItem.key;
+  const chosenKey = state.wrongAnswerData.chosen.key;
+  const targetCard = buildWhySoundCard(kind, targetKey, ex);
+  const chosenCard = buildWhySoundCard(kind, chosenKey, ex);
+  if (!targetCard || !chosenCard) return;
+
+  _whySoundContext = { kind, category: getWhySoundCategory(kind) };
+
+  const cardsEl = document.getElementById("whySoundCards");
+  if (cardsEl) {
+    cardsEl.innerHTML = renderWhySoundCardHtml(targetCard, "target") + renderWhySoundCardHtml(chosenCard, "chosen");
+    if (typeof bindKnowledgeAudioButtons === "function") bindKnowledgeAudioButtons(cardsEl);
+  }
+
+  const diffEl = document.getElementById("whySoundDiff");
+  if (diffEl) {
+    let diffText = "";
+    if (kind === "interval" && Number.isFinite(targetCard.semitones) && Number.isFinite(chosenCard.semitones)) {
+      const n = Math.abs(targetCard.semitones - chosenCard.semitones);
+      diffText = n === 1
+        ? tr("Unterschied: nur 1 Halbton – genau hinhören lohnt sich.", "Difference: just 1 semitone – worth a careful listen.", {
+            fr: "Différence : seulement 1 demi-ton – écoute attentivement.", es: "Diferencia: solo 1 semitono; escucha con atención.",
+            it: "Differenza: solo 1 semitono – ascolta con attenzione.", pl: "Różnica: tylko 1 półton – warto wsłuchać się uważnie.",
+            tr: "Fark: yalnızca 1 yarım ses – dikkatle dinlemeye değer.", uk: "Різниця: лише 1 півтон – варто уважно прислухатися.",
+            ur: "فرق: صرف 1 نیم سُر – غور سے سننا فائدہ مند ہے۔", ar: "الفرق: نصف نغمة واحدة فقط – يستحق الإصغاء بعناية."
+          })
+        : tf("Unterschied: {n} Halbtöne.", "Difference: {n} semitones.", { n }, {
+            fr: "Différence : {n} demi-tons.", es: "Diferencia: {n} semitonos.", it: "Differenza: {n} semitoni.",
+            pl: "Różnica: {n} półtonów.", tr: "Fark: {n} yarım ses.", uk: "Різниця: {n} півтонів.",
+            ur: "فرق: {n} نیم سُر۔", ar: "الفرق: {n} أنصاف نغمات."
+          });
+    }
+    diffEl.textContent = diffText;
+    diffEl.classList.toggle("hidden", !diffText);
+  }
+
+  // Kapitel-Link: nicht in der Tagesrunde (Verlassen der Übung würde sie beenden)
+  const chapterBtn = document.getElementById("whySoundChapterBtn");
+  const refInfo = typeof getCategoryKnowledgeRefInfo === "function" ? getCategoryKnowledgeRefInfo(_whySoundContext.category) : null;
+  if (chapterBtn) {
+    const showChapter = Boolean(refInfo) && !state.dailyRound?.active;
+    chapterBtn.classList.toggle("hidden", !showChapter);
+    if (refInfo) chapterBtn.textContent = refInfo.openLabel;
+  }
+
+  if (typeof setModalVisibility === "function") setModalVisibility("whySound");
+}
+
+function closeWhySoundModal() {
+  if (typeof getOpenModalName === "function" && getOpenModalName() === "whySound") {
+    audioEngine?.stopPlayback?.();
+    setModalVisibility(null);
+  }
+}
+
+function openWhySoundChapter() {
+  const category = _whySoundContext?.category;
+  const refInfo = typeof getCategoryKnowledgeRefInfo === "function" ? getCategoryKnowledgeRefInfo(category) : null;
+  closeWhySoundModal();
+  if (!refInfo || typeof openKnowledgeRef !== "function") return;
+  const detailEl = document.getElementById("viewKnowledgeDetail");
+  if (detailEl && typeof detailEl.scrollTop === "number") detailEl.scrollTop = 0;
+  openKnowledgeRef(refInfo.refKey, { returnView: "exercise" });
+}
+
+// ---------- 2. „JETZT IM GEHÖR TRAINIEREN“ ----------
+
+function getTrainEarCtaHtml(categoryKey) {
+  if (!isTrainEarCategoryAvailable(categoryKey) || typeof getCategoryTitle !== "function") return "";
+  const heading = tr("Jetzt im Gehör trainieren", "Now train your ear", {
+    fr: "Entraîne maintenant ton oreille", es: "Ahora entrena tu oído", it: "Ora allena l’orecchio",
+    pl: "Teraz trenuj słuch", tr: "Şimdi kulağını çalıştır", uk: "Тепер потренуй слух",
+    ur: "اب اپنے کان کی تربیت کریں", ar: "درّب أذنك الآن"
+  });
+  const btnLabel = tr("▶ Üben", "▶ Practice", {
+    fr: "▶ S’exercer", es: "▶ Practicar", it: "▶ Esercitati", pl: "▶ Ćwicz",
+    tr: "▶ Çalış", uk: "▶ Вправлятися", ur: "▶ مشق کریں", ar: "▶ تمرّن"
+  });
+  return `
+    <aside class="knowledge-card train-ear-cta">
+      <div class="train-ear-cta-text">
+        <strong>${heading}</strong>
+        <span>${escapeWhySoundHtml(getCategoryTitle(categoryKey))}</span>
+      </div>
+      <button type="button" class="btn-primary-action train-ear-cta-btn" data-train-ear-category="${categoryKey}">${btnLabel}</button>
+    </aside>`;
+}
+
+/** Hängt die Übungs-Karte an ein geöffnetes Wissensmodul bzw. einen Artikel an. */
+function appendKnowledgeTrainEarCta(container, detail) {
+  if (!container || !detail) return;
+  // Aus einer laufenden Übung („Warum klingt das so?“) geöffnet: zurück geht es über den Pfeil
+  if (state?.knowledgeReturnView === "exercise") return;
+  const categoryKey = detail.kind === "article"
+    ? KNOWLEDGE_ARTICLE_TRAIN_CATEGORY[detail.id]
+    : KNOWLEDGE_REF_TRAIN_CATEGORY[detail.key];
+  const html = getTrainEarCtaHtml(categoryKey);
+  if (html) container.insertAdjacentHTML("beforeend", html);
+}
+
+function openTrainEarCategory(categoryKey) {
+  if (!isTrainEarCategoryAvailable(categoryKey) || typeof openCategoryPage !== "function") return;
+  if (typeof stopPlayback === "function") stopPlayback();
+  openCategoryPage(categoryKey);
+}
+
+function initKnowledgeBridge() {
+  document.getElementById("btnWhySound")?.addEventListener("click", () => {
+    openWhySoundModal();
+  });
+  document.getElementById("closeWhySoundBtn")?.addEventListener("click", closeWhySoundModal);
+  document.getElementById("whySoundBackBtn")?.addEventListener("click", closeWhySoundModal);
+  document.getElementById("whySoundChapterBtn")?.addEventListener("click", openWhySoundChapter);
+  document.getElementById("whySoundBackdrop")?.addEventListener("click", (e) => {
+    if (e.target?.id === "whySoundBackdrop") closeWhySoundModal();
+  });
+  // Ein Handler für alle „Jetzt im Gehör trainieren“- & „Direkt weiterüben“-Knöpfe mit data-train-ear-category
+  document.addEventListener("click", (e) => {
+    const btn = e.target?.closest?.("[data-train-ear-category]");
+    if (!btn) return;
+    openTrainEarCategory(btn.dataset.trainEarCategory);
+  });
+}

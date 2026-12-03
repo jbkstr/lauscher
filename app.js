@@ -803,6 +803,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const explorerPinModal = document.getElementById("explorerPinBackdrop");
   if (typeof initHomeworkControls === "function") initHomeworkControls();
   if (typeof initExplorerModeControls === "function") initExplorerModeControls();
+  if (typeof initKnowledgeBridge === "function") initKnowledgeBridge();
 
   document.getElementById("openAboutFromSettingsBtn")?.addEventListener("click", () => {
     openAboutModal();
