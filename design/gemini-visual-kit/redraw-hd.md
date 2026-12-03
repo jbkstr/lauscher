@@ -1,6 +1,8 @@
 # Lauscher-Posen in HD neu zeichnen lassen (Gemini)
 
-**Worum es geht:** 41 Posen gibt es schon scharf, weil die Gemini-Originale (1024–2048 px) noch da sind. Für die übrigen **59 Posen** (26 Standard, 33 Metal) gibt es nur die kleinen 168-px-Bilder aus der App. Gemini soll genau diese Posen noch einmal sauber und groß zeichnen. Danach baut Claude Code sie ins HD-Bundle ein (`samples/mascot-hd-bundle.js`), und die Posen erscheinen auch auf der Startseite, im Konto, in der Pause und in den Fenstern scharf.
+**Worum es geht:** Ursprünglich gab es 41 Posen scharf, weil die Gemini-Originale (1024–2048 px) noch da sind. Für die übrigen **59 Posen** (26 Standard, 33 Metal) gab es nur die kleinen 168-px-Bilder aus der App. Gemini soll genau diese Posen noch einmal sauber und groß zeichnen. Danach baut Claude Code sie ins HD-Bundle ein (`samples/mascot-hd-bundle.js`), und die Posen erscheinen auch auf der Startseite, im Konto, in der Pause und in den Fenstern scharf.
+
+> **Stand 03.12.:** Alle 26 Standard-Posen sind neu gezeichnet und eingebaut. Offen sind noch die 33 Metal-Posen (`hd_metal_*`).
 
 Es geht **nicht** um neue Posen. Pose, Ausdruck und Gegenstände bleiben genau gleich, nur die Bildqualität wird besser. Einzige gewollte Änderung: Alte „Knopfaugen“ (kleine dunkle Punkte ohne Weiß) bekommen dabei den aktuellen Augen-Stil, siehe [Augen angleichen](#augen-angleichen).
 
@@ -47,7 +49,7 @@ Es muss nicht alles auf einmal sein. Jede fertige Pose wird beim nächsten Einba
    3. nur wenn die Pose **offene Knopfaugen** hat (Liste unten): `eye_reference.jpg`
 3. Den **Prompt unten** einfügen (bei Knopfaugen plus den Augen-Absatz), den Dateinamen anpassen, abschicken.
 4. Ergebnis mit der **Checkliste** prüfen und bei Bedarf nachbessern lassen (ein Punkt pro Nachricht).
-5. Das freigegebene Bild herunterladen und **exakt wie die Vorlage benennen**, nur die Endung darf anders sein: `hd_standard_break_01.png` oder `hd_standard_break_01.jpg`.
+5. Das freigegebene Bild herunterladen und **exakt wie die Vorlage benennen**, nur die Endung darf anders sein: `hd_standard_break_01.png` oder `hd_standard_break_01.jpg`. Kurzformen wie `metal-idle01.jpg` erkennt das Build-Skript **nicht** als Platz in der Liste (so heißen schon die alten Metal-Originale vom 01.12., deren Nummer nichts mit der Pose zu tun hat), sie werden dann nur per Bildvergleich zugeordnet, und der scheitert bei geänderten Augen oder Kopfhaltung leicht.
 6. In einen Datumsordner legen: `design/gemini-output/<JJJJ-MM-TT>/` (z. B. `design/gemini-output/2026-12-05/`).
 
 Ab der zweiten Pose im selben Chat reicht: Vorlage anhängen und „Gleiche Aufgabe für `hd_standard_break_02`“. Gemini kennt den Auftrag dann schon. Wird der Stil im Lauf des Chats ungenauer, die Qualitäts-Referenz noch einmal mitschicken.
@@ -126,6 +128,9 @@ Sag Claude Code einfach: **„Neue HD-Posen liegen in `design/gemini-output/<dat
 
 Dabei passiert:
 - `python3 scripts/build-mascot-hd.py` ordnet jede Datei über ihren Namen der Pose zu, stellt sie frei, übernimmt Bildausschnitt und Lage der App-Pose und gleicht Ohren- und Fellfarben an die kleine Pose an, damit groß und klein gleich aussehen.
+- Eingeschlossene weiße Flächen (z. B. unter einem Kopfhörerbügel) werden durchsichtig, wenn sie es in der kleinen Pose auch sind; Glas, Buchseiten und Augenweiß bleiben.
 - Projekt-Check, Service Worker, Mobile-Bundle, Commit und Android-Sync.
+
+**Ganz neue Posen** (nicht neu gezeichnet, sondern zusätzlich) kommen zuerst ins kleine Bundle: `python3 scripts/build-mascot-small.py add --look standard --mood idle <bild> …` (stellt frei, gleicht die Farben an den Look an und hängt die Pose hinten an die Stimmung). Danach ordnet das HD-Skript sie per Bildvergleich zu.
 
 Die Originale in `design/gemini-output/` bitte **aufheben**: Aus ihnen wird das HD-Bundle bei jedem Neubau erzeugt.

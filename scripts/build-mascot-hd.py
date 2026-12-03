@@ -8,7 +8,8 @@ zugeordnet. Daraus ergeben sich Stimmung, Standard/Metal und der Bildausschnitt 
 kleine Pose). Dann wird der weiße Hintergrund freigestellt, auf HD_SIZE px verkleinert und als WebP eingebettet.
 Die Farben werden pro Bild an die kleine Pose angeglichen (Gemini liefert hellere Ohren & Fell als der
 eingebaute Bestand), damit der Bär groß und klein gleich aussieht.
-Originale ohne passende Pose im Bundle werden übersprungen (erst ins normale Bundle einbauen).
+Originale ohne passende Pose im Bundle werden übersprungen (erst per scripts/build-mascot-small.py add ins normale
+Bundle einbauen). Eingeschlossene reinweiße Flächen werden durchsichtig, wenn die kleine Pose dort durchsichtig ist.
 Neuzeichnungen nach den Vorlagen aus scripts/export-mascot-redraw-templates.py tragen den Posen-Namen
 (hd_standard_idle_03.jpg) und werden direkt über den Namen zugeordnet.
 
@@ -36,6 +37,9 @@ HD_SIZE = 384          # Kantenlänge: reicht für ~128 CSS-px auf 3×-Displays
 WEBP_QUALITY = 86
 MATCH_MAX = 16.0       # mittlere Abweichung (0–255) bis zu der ein Original als Treffer gilt
 THUMB = 56
+HOLE_MIN_SHARE = 0.001   # eingeschlossene weiße Fläche: ab 0,1 % des Bildes prüfen (Augenweiß liegt darunter)
+HOLE_MIN_WHITE = 248     # … und nur, wenn sie fast reinweiß ist (Buchseiten, Bauch sind dunkler)
+HOLE_AUTO_SHARE = 0.002  # ohne kleine Pose als Vorbild (neue Posen): ab 0,2 % freistellen
 MOODS = ["idle", "listening", "happy", "awaiting", "question", "thinking", "break"]
 
 
@@ -87,8 +91,34 @@ def remove_corner_watermark(alpha: Image.Image, corner: float = 0.86) -> None:
             label += 1
 
 
-def cutout(im: Image.Image):
-    """Weißen, mit dem Rand verbundenen Hintergrund freistellen (helle Flächen in der Figur bleiben)."""
+def enclosed_white(cand: Image.Image, mn: Image.Image):
+    """Reinweiße Flächen, die vom Rand aus nicht erreichbar sind (z. B. Lücke unter dem Kopfhörerbügel,
+    Felder im Absperrgitter). Augenweiß & Glanzpunkte sind kleiner bzw. nicht so rein und bleiben außen vor.
+    Liefert [(maske in voller Größe, mittelpunkt, fläche_anteil)]."""
+    w, h = cand.size
+    small = cand.resize((512, 512), Image.NEAREST)
+    mn_s = mn.resize((512, 512), Image.BOX)
+    holes, label = [], 1
+    for y in range(512):
+        for x in range(512):
+            if small.getpixel((x, y)) != 255 or label > 250:
+                continue
+            ImageDraw.floodfill(small, (x, y), label)
+            m = small.point(lambda v, lab=label: 255 if v == lab else 0)
+            label += 1
+            share = ImageStat.Stat(m).sum[0] / 255 / (512 * 512)
+            if share < HOLE_MIN_SHARE or ImageStat.Stat(mn_s, m).mean[0] < HOLE_MIN_WHITE:
+                continue
+            box = m.getbbox()
+            full = ImageChops.multiply(m.resize((w, h), Image.NEAREST).filter(ImageFilter.MaxFilter(5)), cand.point(lambda v: 255 if v == 255 else 0))
+            holes.append((full, ((box[0] + box[2]) / 2 * w / 512, (box[1] + box[3]) / 2 * h / 512), share))
+    return holes
+
+
+def cutout(im: Image.Image, hole_is_background=None):
+    """Weißen, mit dem Rand verbundenen Hintergrund freistellen (helle Flächen in der Figur bleiben).
+    Eingeschlossene reinweiße Flächen werden ebenfalls durchsichtig, wenn hole_is_background(mitte, figur_bbox)
+    zustimmt (HD: dort ist auch die kleine Pose durchsichtig); ohne Prüffunktion ab HOLE_AUTO_SHARE Bildanteil."""
     w, h = im.size
     mn = ImageChops.darker(ImageChops.darker(im.getchannel("R"), im.getchannel("G")), im.getchannel("B"))
     cand = mn.point(lambda v: 255 if v >= 232 else 0)
@@ -98,9 +128,19 @@ def cutout(im: Image.Image):
             ImageDraw.floodfill(cand, p, 128)
     alpha = cand.point(lambda v: 0 if v == 128 else 255)
     remove_corner_watermark(alpha)
+    bbox = alpha_bbox(alpha)
+    for mask, center, share in enclosed_white(cand, mn):
+        if (hole_is_background(center, bbox) if hole_is_background else share >= HOLE_AUTO_SHARE):
+            alpha.paste(0, mask=mask)
     # weißen Saum entfernen: Maske minimal schrumpfen, dann weich auslaufen lassen
     k = max(3, round(w / 700) * 2 + 1)
     return alpha.filter(ImageFilter.MinFilter(k)).filter(ImageFilter.GaussianBlur(w / 1400))
+
+
+def ref_alpha_at(ref: Image.Image, x: float, y: float) -> float:
+    """Mittlere Deckkraft der kleinen Pose rund um (x, y) in ihren Pixel-Koordinaten."""
+    xi, yi = clampi(round(x), 2, ref.width - 3), clampi(round(y), 2, ref.height - 3)
+    return ImageStat.Stat(ref.getchannel("A").crop((xi - 2, yi - 2, xi + 3, yi + 3))).mean[0]
 
 
 def _bands(px):
@@ -112,17 +152,18 @@ def _bands(px):
         h, sat, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
         if (h < 0.08 or h > 0.95) and sat > 0.35 and v > 0.45:
             ear.append((h if h < 0.5 else h - 1, sat, v))
-        elif sat < 0.25 and 0.35 < v < 0.85:
+        elif sat < 0.32 and 0.35 < v < 0.85:
             fur.append((h, sat, v))
     avg = lambda lst: tuple(sum(x[i] for x in lst) / len(lst) for i in range(3)) if len(lst) > 40 else None
     return avg(ear), avg(fur)
 
 
-def color_match(hd: Image.Image, ref: Image.Image) -> Image.Image:
-    """Gleicht Ohren/Wangen und Fell-Mitteltöne der HD-Pose an die kleine Bestands-Pose an."""
+def color_match(hd: Image.Image, ref: Image.Image = None, target=None) -> Image.Image:
+    """Gleicht Ohren/Wangen und Fell-Mitteltöne der HD-Pose an die kleine Bestands-Pose an.
+    Ohne Bestands-Pose (neue Posen) gibt target = (ohren, fell) das Farbziel vor (siehe build-mascot-small.py)."""
     clamp = lambda x, lo, hi: max(lo, min(hi, x))
-    e_hd, f_hd = _bands(hd.resize(ref.size, Image.LANCZOS).getdata())
-    e_ref, f_ref = _bands(ref.getdata())
+    e_hd, f_hd = _bands(hd.resize(ref.size, Image.LANCZOS).getdata() if ref else hd.getdata())
+    e_ref, f_ref = _bands(ref.getdata()) if ref else target
     ear = (0.0, 1.0, 1.0)
     fur = (1.0, 1.0)
     if e_hd and e_ref:
@@ -149,19 +190,28 @@ def color_match(hd: Image.Image, ref: Image.Image) -> Image.Image:
     return res
 
 
-def render_hd(im: Image.Image, fill: float, ref: Image.Image) -> bytes:
-    alpha = cutout(im)
-    rgba = im.copy()
-    rgba.putalpha(alpha)
-    fig = rgba.crop(alpha_bbox(alpha))
-    side = round(max(fig.size) / fill)
-    canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
-    # Lage wie die kleine Pose (Bestand ist unten bündig gesetzt): Mitte der Figur waagerecht, Unterkante gleich
+def hd_placement(fig_w: int, fig_h: int, fill: float, ref: Image.Image):
+    """Seitenlänge und Lage der Figur: wie die kleine Pose (Bestand ist unten bündig gesetzt),
+    Mitte der Figur waagerecht und Unterkante gleich."""
+    side = round(max(fig_w, fig_h) / fill)
     rb = alpha_bbox(ref.getchannel("A"))
     cx = (rb[0] + rb[2]) / 2 / ref.width * side
     bottom = rb[3] / ref.height * side
-    x = clampi(round(cx - fig.width / 2), 0, side - fig.width)
-    y = clampi(round(bottom - fig.height), 0, side - fig.height)
+    return side, clampi(round(cx - fig_w / 2), 0, side - fig_w), clampi(round(bottom - fig_h), 0, side - fig_h)
+
+
+def render_hd(im: Image.Image, fill: float, ref: Image.Image) -> bytes:
+    def hole_is_background(center, bbox):
+        side, x, y = hd_placement(bbox[2] - bbox[0], bbox[3] - bbox[1], fill, ref)
+        sc = ref.width / side
+        return ref_alpha_at(ref, (center[0] - bbox[0] + x) * sc, (center[1] - bbox[1] + y) * sc) < 128
+
+    alpha = cutout(im, hole_is_background)
+    rgba = im.copy()
+    rgba.putalpha(alpha)
+    fig = rgba.crop(alpha_bbox(alpha))
+    side, x, y = hd_placement(fig.width, fig.height, fill, ref)
+    canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
     canvas.paste(fig, (x, y), fig)
     small = color_match(canvas.resize((HD_SIZE, HD_SIZE), Image.LANCZOS), ref)
     buf = io.BytesIO()
