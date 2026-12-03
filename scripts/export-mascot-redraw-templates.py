@@ -5,7 +5,8 @@ Jede Vorlage heißt wie die Pose, die sie ersetzen soll (z. B. hd_standard_idle_
 auf weißem Hintergrund und auf 512 px vergrößert (wie die Referenzen im Gemini-Kit). Unter genau diesem Namen
 kommt die Neuzeichnung zurück nach design/gemini-output/<datum>/; scripts/build-mascot-hd.py ordnet sie dann
 über den Namen zu. Dazu entstehen overview.jpg (alle Vorlagen mit Namen) und quality_reference_standard.jpg /
-quality_reference_metal.jpg (je ein scharfes Gemini-Original als Maßstab für Linien & Fell).
+quality_reference_metal.jpg (je ein scharfes Gemini-Original als Maßstab für Linien & Fell) sowie
+eye_reference.jpg (Köpfe mit dem aktuellen Augen-Stil, zum Angleichen alter „Knopfaugen“).
 
 Aufruf:
   python3 scripts/export-mascot-redraw-templates.py                       # nach design/gemini-redraw/templates/
@@ -18,7 +19,7 @@ import math
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("build_mascot_hd", ROOT / "scripts" / "build-mascot-hd.py")
@@ -28,6 +29,17 @@ spec.loader.exec_module(hd)
 SIZE = 512
 # Reihenfolge = Priorität: Stimmungen, die groß zu sehen sind (Startseite, Pause, Willkommen) zuerst
 PRIORITY = ["idle", "break", "happy", "listening", "awaiting", "question", "thinking"]
+# Originale für eye_reference.jpg (Dateiname ohne Endung): geradeaus, zur Seite, nach oben – Standard & Metal
+EYE_REFERENCE_SOURCES = ["gemini-idle02", "gemini-question03", "gemini-thinking03",
+                         "metal-awaiting01", "metal-idle03", "metal-thinking01"]
+
+
+def head_crop(im):
+    """Schneidet den Kopf (oberer Teil der Figur) aus einem Original auf weißem Grund."""
+    im = im.convert("RGB")
+    mn = ImageChops.darker(ImageChops.darker(im.getchannel("R"), im.getchannel("G")), im.getchannel("B"))
+    x0, y0, x1, y1 = mn.point(lambda v: 255 if v < 225 else 0).getbbox()
+    return im.crop((x0, y0, x1, y0 + round((y1 - y0) * 0.5)))
 
 
 def main():
@@ -64,6 +76,22 @@ def main():
             ref = Image.open(refs[0]["file"]).convert("RGB")
             ref.thumbnail((1024, 1024), Image.LANCZOS)
             ref.save(args.out / f"quality_reference_{label}.jpg", quality=92)
+
+    # Augen-Referenz: Köpfe aus scharfen Originalen mit offenen Augen in verschiedenen Blickrichtungen.
+    # Damit gleicht Gemini alte „Knopfaugen“ an den aktuellen Augen-Stil an (siehe redraw-hd.md).
+    heads = []
+    for name in EYE_REFERENCE_SOURCES:
+        hit = next(iter(sorted(args.src.rglob(name + ".*"))), None)
+        if hit:
+            heads.append(head_crop(Image.open(hit)))
+    if heads:
+        cols_e = 3
+        cw, ch = 480, 360
+        eyes = Image.new("RGB", (cols_e * cw, math.ceil(len(heads) / cols_e) * ch), (255, 255, 255))
+        for i, head in enumerate(heads):
+            head.thumbnail((cw - 20, ch - 20), Image.LANCZOS)
+            eyes.paste(head, ((i % cols_e) * cw + (cw - head.width) // 2, (i // cols_e) * ch + (ch - head.height) // 2))
+        eyes.save(args.out / "eye_reference.jpg", quality=92)
 
     # Übersicht mit Namen
     cols, tile, label_h = 8, 200, 26
