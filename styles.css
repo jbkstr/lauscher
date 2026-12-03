@@ -6293,6 +6293,77 @@ input, textarea, select, [contenteditable="true"] {
   max-width: 36ch;
 }
 
+/* Willkommens-Assistent, Profil-Schritt: „Sicherung laden“ für Neuinstallation & Gerätewechsel */
+.welcome-restore-card {
+  width: 100%;
+  margin-bottom: 0.75rem;
+  padding: 0.62rem 0.75rem;
+  border-radius: var(--radius-lg);
+  background-color: var(--sage-soft);
+  border: 1px solid rgba(46, 111, 78, 0.18);
+  text-align: start;
+}
+
+.welcome-restore-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.welcome-restore-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.welcome-restore-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  line-height: 1.25;
+}
+
+.welcome-restore-sub {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+  line-height: 1.34;
+}
+
+.welcome-restore-btn {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.welcome-restore-status {
+  margin: 0.45rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.34;
+  color: var(--status-err-text);
+}
+
+/* sehr schmal: Knopf unter den Text */
+@media (max-width: 359px) {
+  .welcome-restore-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+}
+
+/* Bestätigungsfenster „Profil laden“ muss auch über dem Willkommens-Assistenten (z-index 210) liegen */
+#profileImportBackdrop {
+  z-index: 230;
+}
+
+#profileImportBackdrop:not(.is-welcome) .profile-import-welcome-only,
+#profileImportBackdrop.is-welcome .profile-import-replace-only {
+  display: none;
+}
+
 .welcome-panel {
   width: 100%;
   background-color: var(--surface-white);

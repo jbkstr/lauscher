@@ -2593,6 +2593,7 @@ function getProfileImportErrorText(code) {
 }
 
 function reportProfileImportError(code) {
+  if (typeof setWelcomeRestoreStatus === "function") setWelcomeRestoreStatus(getProfileImportErrorText(code));
   setSpaceBackupStatus(getProfileImportErrorText(code), true, {
     toastText: tr("Profil nicht geladen", "Profile not loaded")
   });
@@ -2604,6 +2605,8 @@ function finishProfileImport(prepared) {
     // Kurz & kompakt wie alle Bestätigungen; die Statuszeile darunter wird geleert statt doppelt zu melden
     setSpaceBackupStatus("", false, { toast: false });
     showAppToast(`✓ ${tr("Profil geladen", "Profile loaded")}`, "success");
+    // Sicherung im Willkommens-Assistenten geladen (z. B. nach Neuinstallation): Einrichtung ist damit erledigt
+    if (typeof finishWelcomeOnboardingAfterRestore === "function") finishWelcomeOnboardingAfterRestore();
   } else {
     reportProfileImportError(result.error);
   }
@@ -2659,6 +2662,10 @@ function openProfileImportConfirm(prepared) {
   setText("profileImportExams", String(meta.examCount || 0));
   setText("profileImportMilestones", String(meta.milestoneCount || 0));
   document.getElementById("profileImportNewerHint")?.classList.toggle("hidden", !meta.isNewer);
+  // Im Willkommens-Assistenten gibt es noch kein Profil zum Ersetzen: passender Text & Knopf
+  const fromWelcome = typeof isWelcomeOnboardingOpen === "function" && isWelcomeOnboardingOpen();
+  backdrop.classList.toggle("is-welcome", fromWelcome);
+  backdrop.setAttribute("aria-describedby", fromWelcome ? "profileImportIntroWelcome" : "profileImportIntro");
   _pendingProfileImport = prepared;
   setModalVisibility("profileImport");
   return true;
@@ -2685,6 +2692,16 @@ function cancelPendingProfileImport() {
   if (typeof getOpenModalName === "function" && getOpenModalName() === "profileImport") {
     setModalVisibility(null);
   }
+}
+
+/** Öffnet die Dateiauswahl für eine Profil-Sicherung (Konto & Willkommens-Assistent). */
+function openProfileBackupFilePicker() {
+  const input = typeof document !== "undefined" ? document.getElementById("importProfileFile") : null;
+  if (!input) return;
+  // Android-Dateiauswahl graut .json aus Drive/Downloads oft aus (falscher MIME-Typ) –
+  // in der App deshalb ohne Filter; ungültige Dateien fängt importUserProfileJSON ab.
+  if (getCapacitorNativePlugin("Filesystem")) input.removeAttribute?.("accept");
+  input.click?.();
 }
 
 /** Liest die gewählte Datei; abgebrochene Auswahl (kein file) und Doppelauslösung tun nichts. */

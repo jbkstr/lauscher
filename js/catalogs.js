@@ -3205,11 +3205,27 @@ function loadUserProfile() {
   }
 }
 
+// Die Start-Aufgabe, die app.js beim Laden im Hintergrund erzeugt, darf nichts speichern: Bei einem Erststart
+// stünde sonst schon ein Profil im Speicher, isFirstRunOnboardingNeeded() wäre falsch und der Willkommens-
+// Assistent würde übersprungen (u. a. nach dem Neuinstallieren der Android-App). Änderungen bleiben im
+// Arbeitsspeicher und landen mit dem nächsten echten Speichern im Profil.
+let _profilePersistSuspendDepth = 0;
+
+function runWithoutProfilePersist(fn) {
+  _profilePersistSuspendDepth += 1;
+  try {
+    return fn();
+  } finally {
+    _profilePersistSuspendDepth -= 1;
+  }
+}
+
 /**
  * Speichert das Profil. Rückgabe true, wenn das Profil selbst sicher im localStorage steht
  * (der Theme-Darstellungs-Cache zählt nicht). options.silent: keinen allgemeinen Speicher-Hinweis zeigen.
  */
 function saveUserProfile(profile, options = null) {
+  if (_profilePersistSuspendDepth > 0) return true;
   let sanitized = null;
   try {
     if (typeof localStorage === "undefined") return false;

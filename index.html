@@ -190,6 +190,18 @@
         <h2 id="welcomeProfileTitle" class="welcome-step-title" data-i18n="welcome.profileTitle">Dein Musiker-Profil</h2>
         <p id="welcomeProfileSub" class="welcome-step-sub" data-i18n="welcome.profileSub">Wie darf dich Lauscher begrüßen und welche Instrumente spielst du?</p>
 
+        <!-- Neues Gerät oder neu installiert: Sicherung laden statt neu einrichten (js/onboarding.js, js/profile.js) -->
+        <div id="welcomeRestoreCard" class="welcome-restore-card">
+          <div class="welcome-restore-row">
+            <div class="welcome-restore-copy">
+              <strong class="welcome-restore-title" data-i18n="welcome.restoreTitle">Schon mal mit Lauscher geübt?</strong>
+              <span class="welcome-restore-sub" data-i18n="welcome.restoreSub">Lade deine Sicherung – Name, Übungsstand, Prüfungen und Meilensteine sind sofort wieder da.</span>
+            </div>
+            <button type="button" id="welcomeRestoreBtn" class="btn-tool welcome-restore-btn" data-i18n="welcome.restoreBtn">Sicherung laden</button>
+          </div>
+          <p id="welcomeRestoreStatus" class="welcome-restore-status hidden" role="alert"></p>
+        </div>
+
         <div class="welcome-panel">
           <div class="welcome-field">
             <label class="account-label" for="welcomeProfileNameInput" data-i18n="space.nameLabel">Dein Name (optional)</label>
@@ -3682,7 +3694,9 @@
         <button id="closeProfileImportBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
       </div>
       <div class="modal-body profile-import-body">
-        <p id="profileImportIntro" class="profile-import-intro" data-i18n="profileImport.intro">Die Sicherung ersetzt dein aktuelles Profil auf diesem Gerät – mit Übungsstand, Prüfungen und Meilensteinen.</p>
+        <p id="profileImportIntro" class="profile-import-intro profile-import-replace-only" data-i18n="profileImport.intro">Die Sicherung ersetzt dein aktuelles Profil auf diesem Gerät – mit Übungsstand, Prüfungen und Meilensteinen.</p>
+        <!-- aus dem Willkommens-Assistenten (.is-welcome): es gibt noch kein Profil, das ersetzt würde -->
+        <p id="profileImportIntroWelcome" class="profile-import-intro profile-import-welcome-only" data-i18n="profileImport.introWelcome">Lauscher übernimmt diese Sicherung mit Übungsstand, Prüfungen und Meilensteinen – die Einrichtung entfällt.</p>
         <div class="profile-import-card">
           <div class="profile-import-card-head">
             <span class="profile-import-file-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 3h7l5 5v11.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3H7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 14.5 2 2 4-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
@@ -3707,10 +3721,10 @@
           </dl>
         </div>
         <p id="profileImportNewerHint" class="profile-import-note is-warn hidden" data-i18n="profileImport.newerHint">Diese Sicherung stammt aus einer neueren Lauscher-Version. Was diese Version noch nicht kennt, wird nicht übernommen.</p>
-        <p class="profile-import-note" data-i18n="profileImport.tip">Tipp: Sichere vorher dein aktuelles Profil, wenn du es behalten möchtest.</p>
+        <p class="profile-import-note profile-import-replace-only" data-i18n="profileImport.tip">Tipp: Sichere vorher dein aktuelles Profil, wenn du es behalten möchtest.</p>
         <div class="profile-import-actions">
           <button id="profileImportCancelBtn" type="button" class="btn-secondary-action" data-i18n="profileImport.cancelBtn">Abbrechen</button>
-          <button id="profileImportConfirmBtn" type="button" class="btn-primary-action" data-i18n="profileImport.confirmBtn">Laden &amp; ersetzen</button>
+          <button id="profileImportConfirmBtn" type="button" class="btn-primary-action"><span class="profile-import-replace-only" data-i18n="profileImport.confirmBtn">Laden &amp; ersetzen</span><span class="profile-import-welcome-only" data-i18n="welcome.restoreBtn">Sicherung laden</span></button>
         </div>
       </div>
     </div>

@@ -103,7 +103,8 @@ document.addEventListener("DOMContentLoaded", () => {
   pickRandomQuote();
   state.updateQuickStartLabel();
   renderKnowledgeHub();
-  generateExercise();
+  // Start-Aufgabe nur vorbereiten, nicht speichern (sonst wird beim Erststart der Willkommens-Assistent übersprungen)
+  runWithoutProfilePersist(() => generateExercise());
 
   // Globale Aktivitätserfassung für die Hintergrund-Pausen-Erinnerung
   let lastActivitySampleMs = 0;
@@ -382,14 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
       renderProfileAccountView();
     }
   });
-  document.getElementById("importProfileBtn")?.addEventListener("click", () => {
-    const input = document.getElementById("importProfileFile");
-    if (!input) return;
-    // Android-Dateiauswahl graut .json aus Drive/Downloads oft aus (falscher MIME-Typ) –
-    // in der App deshalb ohne Filter; ungültige Dateien fängt importUserProfileJSON ab.
-    if (getCapacitorNativePlugin("Filesystem")) input.removeAttribute?.("accept");
-    input.click?.();
-  });
+  document.getElementById("importProfileBtn")?.addEventListener("click", openProfileBackupFilePicker);
   document.getElementById("importProfileFile")?.addEventListener("change", (e) => {
     const file = e.target?.files?.[0];
     // Zurücksetzen, damit dieselbe Datei erneut gewählt werden kann (die File-Referenz bleibt gültig)

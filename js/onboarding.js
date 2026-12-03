@@ -315,6 +315,10 @@ function bindWelcomeOnboardingControls() {
   if (!overlay || overlay._welcomeWizardBound) return;
   overlay._welcomeWizardBound = true;
 
+  document.getElementById("welcomeRestoreBtn")?.addEventListener("click", () => {
+    setWelcomeRestoreStatus("");
+    if (typeof openProfileBackupFilePicker === "function") openProfileBackupFilePicker();
+  });
   document.getElementById("welcomeBeginnerOptInNoBtn")?.addEventListener("click", () => {
     setWelcomeBeginnerIntroOptIn(false);
   });
@@ -426,6 +430,26 @@ function goToWelcomeStep(targetIdx, options = {}) {
     _welcomeOnboardingState.stepTimer = null;
     applyStepVisibility();
   }, prefersReduced ? 80 : 210);
+}
+
+function isWelcomeOnboardingOpen() {
+  const overlay = typeof document !== "undefined" ? document.getElementById("welcomeOnboarding") : null;
+  return Boolean(overlay && !overlay.classList.contains("hidden") && !_welcomeOnboardingState.exiting);
+}
+
+/** Fehlermeldung unter „Sicherung laden“ im Assistenten (leer = ausblenden). */
+function setWelcomeRestoreStatus(text) {
+  const el = typeof document !== "undefined" ? document.getElementById("welcomeRestoreStatus") : null;
+  if (!el) return;
+  el.textContent = text || "";
+  el.classList.toggle("hidden", !text);
+}
+
+/** Sicherung im Assistenten geladen: Profil & Anzeige stehen schon, also direkt zur Startseite. */
+function finishWelcomeOnboardingAfterRestore() {
+  if (!isWelcomeOnboardingOpen()) return;
+  setWelcomeRestoreStatus("");
+  completeWelcomeOnboarding();
 }
 
 function completeWelcomeOnboarding() {

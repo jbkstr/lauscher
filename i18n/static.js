@@ -160,6 +160,42 @@ registerColocatedStatic({
     tr: "Lauscher sana nasıl hitap etsin ve hangi enstrümanları çalıyorsun?",
     ar: "بأي اسم تودّ أن يرحّب بك Lauscher، وما الآلات التي تعزفها؟"
   },
+  "welcome.restoreTitle": {
+    de: "Schon mal mit Lauscher geübt?",
+    en: "Used Lauscher before?",
+    fr: "Vous avez déjà utilisé Lauscher ?",
+    es: "¿Ya has practicado con Lauscher?",
+    it: "Hai già usato Lauscher?",
+    pl: "Znasz już Lauschera?",
+    uk: "Уже знаєш Lauscher?",
+    ur: "کیا آپ پہلے Lauscher استعمال کر چکے ہیں؟",
+    tr: "Lauscher'ı daha önce kullandın mı?",
+    ar: "هل استخدمت Lauscher من قبل؟"
+  },
+  "welcome.restoreSub": {
+    de: "Lade deine Sicherung – Name, Übungsstand, Prüfungen und Meilensteine sind sofort wieder da.",
+    en: "Load your backup – your name, practice progress, exams and milestones are back right away.",
+    fr: "Chargez votre sauvegarde : nom, progression, examens et étapes reviennent aussitôt.",
+    es: "Carga tu copia de seguridad: tu nombre, tu progreso, tus exámenes y tus hitos vuelven al instante.",
+    it: "Carica il tuo backup: nome, progressi, esami e traguardi tornano subito.",
+    pl: "Wczytaj kopię zapasową – imię, postępy, egzaminy i osiągnięcia od razu wrócą.",
+    uk: "Завантаж резервну копію – ім’я, прогрес, іспити та досягнення одразу повернуться.",
+    ur: "اپنا بیک اپ لوڈ کریں – نام، مشق کی پیش رفت، امتحانات اور سنگِ میل فوراً واپس آ جائیں گے۔",
+    tr: "Yedeğini yükle – adın, ilerlemen, sınavların ve kilometre taşların hemen geri gelir.",
+    ar: "حمّل نسختك الاحتياطية – يعود اسمك وتقدّمك والاختبارات والإنجازات فورًا."
+  },
+  "welcome.restoreBtn": {
+    de: "Sicherung laden",
+    en: "Load backup",
+    fr: "Charger la sauvegarde",
+    es: "Cargar copia",
+    it: "Carica backup",
+    pl: "Wczytaj kopię",
+    uk: "Завантажити копію",
+    ur: "بیک اپ لوڈ کریں",
+    tr: "Yedeği yükle",
+    ar: "تحميل النسخة"
+  },
   "welcome.focusTitle": {
     de: "Dein Lernschwerpunkt",
     en: "Your Learning Focus",
@@ -4023,6 +4059,18 @@ registerColocatedStatic({
     ur: "پروفائل لوڈ کریں؟",
     tr: "Profil yüklensin mi?",
     ar: "تحميل الملف الشخصي؟"
+  },
+  "profileImport.introWelcome": {
+    de: "Lauscher übernimmt diese Sicherung mit Übungsstand, Prüfungen und Meilensteinen – die Einrichtung entfällt.",
+    en: "Lauscher takes over this backup with your practice progress, exams and milestones – no setup needed.",
+    fr: "Lauscher reprend cette sauvegarde avec ta progression, tes examens et tes étapes – plus besoin de configuration.",
+    es: "Lauscher recupera esta copia con tu progreso, tus exámenes e hitos: no hace falta configurar nada.",
+    it: "Lauscher riprende questo backup con progressi, esami e traguardi: nessuna configurazione necessaria.",
+    pl: "Lauscher przejmie tę kopię razem z postępami, egzaminami i osiągnięciami – konfiguracja nie będzie potrzebna.",
+    uk: "Lauscher відновить цю копію разом із прогресом, іспитами та досягненнями – налаштування не знадобиться.",
+    ur: "Lauscher یہ بیک اپ مشق کی پیش رفت، امتحانات اور سنگِ میل سمیت لے لے گا – سیٹ اپ کی ضرورت نہیں۔",
+    tr: "Lauscher bu yedeği çalışma ilerlemen, sınavların ve kilometre taşlarınla birlikte alır – kurulum gerekmez.",
+    ar: "يستعيد Lauscher هذه النسخة مع تقدّم التمرين والاختبارات والإنجازات – دون الحاجة إلى إعداد."
   },
   "profileImport.intro": {
     de: "Die Sicherung ersetzt dein aktuelles Profil auf diesem Gerät – mit Übungsstand, Prüfungen und Meilensteinen.",

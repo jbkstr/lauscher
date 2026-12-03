@@ -895,6 +895,11 @@ function minimizeOrExitNativeApp() {
 function handleNativeBackButton() {
   const welcome = document.getElementById("welcomeOnboarding");
   if (welcome && !welcome.classList.contains("hidden")) {
+    // „Sicherung laden“ im Assistenten: das Bestätigungsfenster liegt darüber und schließt zuerst
+    if (getOpenModalName()) {
+      setModalVisibility(null);
+      return true;
+    }
     if (_welcomeOnboardingState.currentStep > 0) {
       goToWelcomeStep(_welcomeOnboardingState.currentStep - 1);
       return true;

@@ -4,11 +4,15 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- **Load a backup right in the welcome wizard**: on a new phone or after reinstalling, the profile page of the welcome wizard now asks “Used Lauscher before?” with a “Load backup” button. Pick your `lauscher-profil-….json` and Lauscher is back exactly as before – name, practice progress, exams, milestones, theme and language – and the rest of the setup is skipped. The confirmation explains that nothing is replaced yet; a wrong file is explained right on the card. All 10 languages.
+
 **Improved**
 - **Account header like the home screen**: in “My account” Lauscher now stands freely on the right instead of sitting in a framed square, and your profile greeting appears as his speech bubble on the left (mirrored for Arabic and Urdu). “No score” sits above the text, your unlocked title in the top right corner.
 - **Calmer sticker edge in dark themes**: the die-cut edge around the stage sticker is now a soft ivory in dark mode instead of a glaring white halo. In light mode it stays white and gets a hairline outline, so it still looks cut out where it overlaps the white card.
 
 **Fixed**
+- **Welcome wizard skipped on first start**: the welcome screen only flashed up for a moment and the app then opened with a plain default profile (no name, piano, light Folk theme) – for example after reinstalling the Android app. The first exercise prepared in the background at start-up no longer saves anything, so the wizard stays open until you finish it or load a backup.
 - **Cleaner cut-out on two new mascot poses**: the white gaps inside the trophy handles (cheering with a trophy) and between the guitar stand and the tail (waiting beside the guitar) are now transparent. Large mascot spots now also match the redrawn small poses exactly in size and position.
 
 ## 0.26.0-beta (Build 28) – 2026-12-03
