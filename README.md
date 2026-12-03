@@ -15,6 +15,7 @@ Web app: **https://jbkstr.github.io/lauscher/**
 - [Languages, Themes & Account](#languages-themes--account)
 - [Project Structure](#project-structure)
 - [Run Locally & Test](#run-locally--test)
+- [Browser Support](#browser-support)
 - [Deployment & Android App](#deployment--android-app)
 
 ---
@@ -126,6 +127,18 @@ python3 scripts/check-project.py
 ```
 
 **Single-file bundle:** `scripts/build-mobile-bundle.py` builds `lauscher-mobile.html`, a self-contained file with all CSS, JS, fonts and samples inline (not committed, because it contains the samples). `--check` tells you whether it is up to date.
+
+---
+
+## Browser Support
+
+| | Fully supported | Works with fallbacks |
+|---|---|---|
+| Safari (iOS / iPadOS / macOS) | 16.2+ | 15.4–16.1 |
+| Chrome, Edge, Android WebView | 111+ | 105–110 |
+| Firefox | 121+ | – |
+
+The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mix()` declaration has a plain colour before it, and browsers without container queries get the `no-container-queries` class (set in `app.js`), which compacts the exercise stage via the `.fit-*` classes instead. Older browsers (e.g. iOS 15.0–15.3) are not supported: `:has()` is missing there, so some highlights and layout details break.
 
 ---
 

@@ -23128,6 +23128,26 @@ html.is-pinch-zoomed .view-container {
     font-size: 0.67rem;
   }
 
+  /* Notreserve fit-4 mit drei Knöpfen („Warum?“): Die linke Spalte ist hier nur ~200–280 px breit.
+     Die Knöpfe bekommen die volle Breite, sonst ragte „A/B Vergleich“ bei 568×320 links aus dem Bild
+     bzw. wurde bei 667×375 auf 40 px gequetscht. „Gewählt: …“ entfällt dafür: Die gewählte Kachel
+     trägt ihr ✗, die Bühne sagt „Knapp daneben“ und #a11yAnnouncer liest die Antwort vor. */
+  #viewExercise.fit-3.fit-4 > #feedbackContainer .feedback-content:has(.btn-why-sound:not(.hidden)) .feedback-text {
+    display: none;
+  }
+
+  #viewExercise.fit-3.fit-4 > #feedbackContainer .feedback-content:has(.btn-why-sound:not(.hidden)) .feedback-tools {
+    flex: 1 1 100%;
+    width: 100%;
+  }
+
+  #viewExercise.fit-3.fit-4 > #feedbackContainer .feedback-content:has(.btn-why-sound:not(.hidden)) .btn-tool:not(.btn-why-sound) {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0.3rem;
+    white-space: normal;
+  }
+
   /* Doppelsystem: Die mittlere Bühne entfällt im flachen Querformat ganz (sie bliebe neben dem hohen
      Klaviersystem ohnehin nur ein Streifen). Das obere Modul mit dem Notensystem nutzt die ganze linke Spalte;
      fitExerciseLayout() überspringt die Mindesthöhe der ausgeblendeten Bühne. */
@@ -24523,6 +24543,16 @@ html.is-pinch-zoomed .view-container {
     padding: 0.08rem 0.1rem;
   }
 
+  /* Andikas Standard-Zeilenhöhe macht die Unterzeile ~15 px hoch; bei 3 Kachelreihen
+     (Frequenzen, Kadenzen) lief die rechte Spalte bei 667×300 sonst 5–9 px über. */
+  #viewExercise.fit-3.fit-4 .degree-btn .degree-roman {
+    line-height: 1.02;
+  }
+
+  #viewExercise.fit-3.fit-4 .degree-btn .degree-label {
+    line-height: 1.1;
+  }
+
   #viewExercise.fit-3.fit-4 .degree-btn.has-exercise-hint {
     min-height: 31px;
     padding: 0.06rem 0.1rem;
@@ -25536,6 +25566,16 @@ html.is-pinch-zoomed .view-container {
 
 #viewExercise.fit-3.fit-4 .stage-soundstage-visual {
   display: none;
+}
+
+/* Notreserve Stufe 4 (3 Instrumente): Instrument-Reihe, Zonen und „Mix prüfen“
+   enger setzen – bei 667×300 lief die rechte Spalte sonst 6 px über. */
+#viewExercise.fit-3.fit-4 .soundstage-control-wrap {
+  gap: 0.3rem;
+}
+
+#viewExercise.fit-3.fit-4 .ss-submit-btn {
+  padding: 0.4rem 0.9rem;
 }
 
 /* Fallback für ältere Browser ohne CSS-Container-Queries (z. B. iOS 15):
