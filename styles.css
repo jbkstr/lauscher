@@ -4465,15 +4465,28 @@ input, textarea, select, [contenteditable="true"] {
   }
 }
 
-/* Übungsbühne: Lauschebär als kleiner Sticker (weiße Stanzkante, leicht schräg; Idee 10).
+/* Übungsbühne: Lauschebär als kleiner Sticker (Stanzkante, leicht schräg; Idee 10).
    Mit genug Platz klebt er über der Ecke der Karte; sobald sich die Bühne verdichtet, sitzt er wie
-   bisher innen in der Ecke. Nur #centralStageCard (nicht Einsingen, „… treffen“ oder Stereobild). */
+   bisher innen in der Ecke. Nur #centralStageCard (nicht Einsingen, „… treffen“ oder Stereobild).
+   Rand bewusst nicht in Theme-Farbe (Sticker = Papier): hell Weiß mit feiner Kontur, damit er auch über
+   der weißen Karte ausgestanzt wirkt; dunkel gedämpftes Elfenbein statt grellem Weiß-Halo. */
 #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  --stage-sticker-edge: #fff;
+  --stage-sticker-outline: rgba(60, 50, 40, 0.35);
+  --stage-sticker-shadow: rgba(30, 40, 35, 0.24);
   rotate: -8deg;
   filter:
-    drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
-    drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff)
-    drop-shadow(0 2px 2.5px rgba(30, 40, 35, 0.24));
+    drop-shadow(1.5px 0 0 var(--stage-sticker-edge)) drop-shadow(-1.5px 0 0 var(--stage-sticker-edge))
+    drop-shadow(0 1.5px 0 var(--stage-sticker-edge)) drop-shadow(0 -1.5px 0 var(--stage-sticker-edge))
+    drop-shadow(0 0 0.5px var(--stage-sticker-outline))
+    drop-shadow(0 2px 2.5px var(--stage-sticker-shadow));
+}
+
+/* auch die nur-dunklen Themes (Metal, Mitternacht, Klangkosmos) und dunkle eigene Themes setzen data-appearance="dark" */
+:root[data-appearance="dark"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  --stage-sticker-edge: #E6DED0;
+  --stage-sticker-outline: rgba(0, 0, 0, 0.3);
+  --stage-sticker-shadow: rgba(0, 0, 0, 0.45);
 }
 
 [dir="rtl"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {

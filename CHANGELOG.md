@@ -6,6 +6,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - **Account header like the home screen**: in “My account” Lauscher now stands freely on the right instead of sitting in a framed square, and your profile greeting appears as his speech bubble on the left (mirrored for Arabic and Urdu). “No score” sits above the text, your unlocked title in the top right corner.
+- **Calmer sticker edge in dark themes**: the die-cut edge around the stage sticker is now a soft ivory in dark mode instead of a glaring white halo. In light mode it stays white and gets a hairline outline, so it still looks cut out where it overlaps the white card.
 
 **Fixed**
 - **Cleaner cut-out on two new mascot poses**: the white gaps inside the trophy handles (cheering with a trophy) and between the guitar stand and the tail (waiting beside the guitar) are now transparent. Large mascot spots now also match the redrawn small poses exactly in size and position.
