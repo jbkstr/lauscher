@@ -2,7 +2,7 @@
 
 **Worum es geht:** Ursprünglich gab es 41 Posen scharf, weil die Gemini-Originale (1024–2048 px) noch da sind. Für die übrigen **59 Posen** (26 Standard, 33 Metal) gab es nur die kleinen 168-px-Bilder aus der App. Gemini soll genau diese Posen noch einmal sauber und groß zeichnen. Danach baut Claude Code sie ins HD-Bundle ein (`samples/mascot-hd-bundle.js`), und die Posen erscheinen auch auf der Startseite, im Konto, in der Pause und in den Fenstern scharf.
 
-> **Stand 03.12.:** Alle 26 Standard-Posen sind neu gezeichnet und eingebaut. Offen sind noch die 33 Metal-Posen (`hd_metal_*`).
+> **Stand 03.12.:** Alle 26 Standard-Posen sind neu gezeichnet und eingebaut, groß wie klein (die kleinen 168-px-Posen kommen per `python3 scripts/build-mascot-small.py replace <ordner>` aus derselben Neuzeichnung). Offen sind noch die 33 Metal-Posen (`hd_metal_*`), danach genauso klein ersetzen.
 
 Es geht **nicht** um neue Posen. Pose, Ausdruck und Gegenstände bleiben genau gleich, nur die Bildqualität wird besser. Einzige gewollte Änderung: Alte „Knopfaugen“ (kleine dunkle Punkte ohne Weiß) bekommen dabei den aktuellen Augen-Stil, siehe [Augen angleichen](#augen-angleichen).
 

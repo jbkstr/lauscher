@@ -94,7 +94,7 @@ const PRECACHE_URLS = [
 ];
 // Sample-Datei → versionierter Cache-Schlüssel
 const SAMPLE_CACHE_KEYS = {
-  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=065d0ea6434f",
+  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=495f3e516b1f",
   "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=623178219010",
   "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=48a43fce030f",
   "./samples/piano-bundle.js": "./samples/piano-bundle.js?h=af6fe2445048",
