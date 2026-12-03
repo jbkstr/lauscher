@@ -17,6 +17,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Fixed**
 - **Very flat landscape screens** (e.g. iPhone SE sideways at 568×320): after a wrong answer, the “A/B compare” button no longer sticks out of the screen when the “Why?” button is shown too. All three buttons now share the full width.
 - **667×300 landscape**: Frequencies, Cadences and Stereo image (level 4) no longer push the last answer row behind the play bar.
+- **Clef mix in very flat landscape** (667×300): the clef label above the staff no longer squeezes the status card below its minimum height; the staff gives up a little height instead.
 - Grand staff exercises in phone landscape: notes with many ledger lines were cut off at the bottom of the left column. The staff now scales down to fit, after the header has been compacted first.
 
 **Docs**

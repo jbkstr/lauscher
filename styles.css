@@ -23276,6 +23276,16 @@ html.is-pinch-zoomed .view-container {
     max-height: 100%;
   }
 
+  /* Schlüssel-Mix: Die Schlüssel-Pille über dem Einzelsystem kostet eine Zeile. In der Notreserve (fit-4) gibt
+     das System dafür etwas Höhe ab, damit die Bühne links ihre Mindesthöhe (64 px) behält (667×300). */
+  #viewExercise.fit-3.fit-4 .notation-staff-panel:has(> .notation-queue-strip) > .notation-staff-svg:not(.is-grand-staff) {
+    max-height: 60px;
+  }
+
+  #viewExercise.fit-3.fit-4 .notation-staff-panel > .notation-queue-strip {
+    padding-block: 0;
+  }
+
   /* „… treffen“ (Nachsingen): Die Bühne mit der Singspur bekommt die volle Höhe der linken Spalte,
      das obere Modul rückt rechts über das Mikrofon-Feld (dort war ohnehin Leerraum). So bleibt die
      Singspur auch auf flachen Phones (Safari mit Leisten) groß genug zum Mitverfolgen. */
