@@ -368,10 +368,10 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
       </section>
       <section class="exam-group-section">
         <div class="exam-group-header">
-          <h3 class="exam-group-title">${escapeHtml(tr("Aktiv spielen (MIDI / Klaviatur)", "Active Playing (MIDI / Keyboard)"))}</h3>
+          <h3 class="exam-group-title">${escapeHtml(tr("Aktiv spielen (Keyboard / Bildschirm)", "Active Playing (Keyboard / Screen)"))}</h3>
           <p class="exam-group-sub">${escapeHtml(tr(
-            "Spiele deine Antworten direkt am MIDI-Keyboard oder auf der Bildschirm-Klaviatur.",
-            "Play your answers directly on your MIDI keyboard or the on-screen keyboard."
+            "Spiele deine Antworten direkt auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.",
+            "Play your answers directly on your keyboard, digital piano or the on-screen keyboard."
           ))}</p>
         </div>
         <div class="exam-level-grid">${playPresets.map(renderPresetCard).join("")}</div>

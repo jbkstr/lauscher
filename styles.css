@@ -23166,7 +23166,24 @@ html.is-pinch-zoomed .view-container {
     overflow: hidden;
   }
 
+  /* Noten mit vielen Hilfslinien machen das Doppelsystem-SVG höher (größere viewBox). Damit es unten nicht
+     abgeschnitten wird, laufen Raster & Panel als schrumpfbare Flex-Spalten: Das SVG gibt Höhe ab und skaliert
+     sein Notenbild (preserveAspectRatio „meet“) in den verfügbaren Platz, statt über die Karte hinauszuragen. */
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard > .bars-grid,
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard .notation-staff-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard .notation-staff-panel > :not(svg) {
+    flex-shrink: 0;
+  }
+
   #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard .notation-staff-svg.is-grand-staff {
+    flex: 0 1 auto;
+    min-height: 0;
     max-height: 100%;
   }
 

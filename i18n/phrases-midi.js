@@ -4,15 +4,15 @@
  */
 
 registerColocatedPhrases({
-  "Suche nach Bluetooth-MIDI-Instrumenten …": {
-    fr: "Recherche d’instruments MIDI Bluetooth …",
-    es: "Buscando instrumentos MIDI Bluetooth …",
-    it: "Ricerca di strumenti MIDI Bluetooth …",
-    pl: "Szukam instrumentów Bluetooth MIDI …",
-    uk: "Пошук Bluetooth MIDI-інструментів …",
-    ur: "بلوٹوتھ MIDI آلات تلاش کیے جا رہے ہیں …",
-    tr: "Bluetooth MIDI enstrümanları aranıyor …",
-    ar: "جارٍ البحث عن آلات MIDI عبر بلوتوث …"
+  "Suche nach Keyboards und Digitalpianos per Bluetooth …": {
+    fr: "Recherche de claviers et pianos numériques Bluetooth …",
+    es: "Buscando teclados y pianos digitales Bluetooth …",
+    it: "Ricerca di tastiere e pianoforti digitali Bluetooth …",
+    pl: "Szukam keyboardów i pianin cyfrowych przez Bluetooth …",
+    uk: "Пошук синтезаторів і цифрових піаніно через Bluetooth …",
+    ur: "بلوٹوتھ کی بورڈ اور ڈیجیٹل پیانو تلاش کیے جا رہے ہیں …",
+    tr: "Bluetooth org ve dijital piyanolar aranıyor …",
+    ar: "جارٍ البحث عن كيبورد أو بيانو رقمي عبر بلوتوث …"
   },
   "Bitte schalte Bluetooth auf deinem Gerät ein.": {
     fr: "Active le Bluetooth sur ton appareil.",
@@ -64,25 +64,25 @@ registerColocatedPhrases({
     tr: "{name} bağlandı!",
     ar: "تم الاتصال بـ {name}!"
   },
-  "MIDI verbunden: {name}": {
-    fr: "MIDI connecté : {name}",
-    es: "MIDI conectado: {name}",
-    it: "MIDI connesso: {name}",
-    pl: "Połączono MIDI: {name}",
-    uk: "MIDI підключено: {name}",
-    ur: "MIDI منسلک: {name}",
-    tr: "MIDI bağlandı: {name}",
-    ar: "تم توصيل MIDI: {name}"
+  "Keyboard verbunden: {name}": {
+    fr: "Clavier connecté : {name}",
+    es: "Teclado conectado: {name}",
+    it: "Tastiera collegata: {name}",
+    pl: "Keyboard połączony: {name}",
+    uk: "Синтезатор підключено: {name}",
+    ur: "کی بورڈ جڑ گیا: {name}",
+    tr: "Org bağlandı: {name}",
+    ar: "تم توصيل الكيبورد: {name}"
   },
-  "Verbindung fehlgeschlagen – schalte Bluetooth-MIDI am Instrument ein und versuche es erneut.": {
-    fr: "Échec de la connexion – vérifie que le MIDI Bluetooth est actif sur ton instrument et réessaie.",
-    es: "Error de conexión: asegúrate de que el MIDI Bluetooth esté activado en tu instrumento e inténtalo de nuevo.",
-    it: "Connessione non riuscita: assicurati che il MIDI Bluetooth sia attivo sullo strumento e riprova.",
-    pl: "Połączenie nie powiodło się – włącz Bluetooth MIDI w instrumencie i spróbuj ponownie.",
-    uk: "Не вдалося підключитися – увімкни Bluetooth MIDI на інструменті та спробуй ще раз.",
-    ur: "کنکشن ناکام رہا – آلے پر بلوٹوتھ MIDI آن کریں اور دوبارہ کوشش کریں۔",
-    tr: "Bağlantı başarısız – enstrümanda Bluetooth MIDI’nin açık olduğundan emin ol ve tekrar dene.",
-    ar: "فشل الاتصال – تأكد من تشغيل بلوتوث MIDI في الآلة وحاول مجددًا."
+  "Verbindung fehlgeschlagen – schalte dein Keyboard ein, aktiviere dort Bluetooth und versuche es noch einmal.": {
+    fr: "Échec de la connexion – allume ton clavier, active son Bluetooth et réessaie.",
+    es: "Error de conexión: enciende tu teclado, activa su Bluetooth e inténtalo de nuevo.",
+    it: "Connessione non riuscita – accendi la tastiera, attiva il suo Bluetooth e riprova.",
+    pl: "Połączenie nieudane – włącz keyboard, włącz w nim Bluetooth i spróbuj ponownie.",
+    uk: "Не вдалося підключити – увімкни синтезатор, увімкни на ньому Bluetooth і спробуй ще раз.",
+    ur: "کنکشن ناکام – اپنا کی بورڈ آن کریں، اس کا بلوٹوتھ چالو کریں اور دوبارہ کوشش کریں۔",
+    tr: "Bağlantı başarısız – orgunu aç, Bluetooth’unu etkinleştir ve tekrar dene.",
+    ar: "فشل الاتصال – شغّل الكيبورد وفعّل البلوتوث فيه ثم حاول مرة أخرى."
   },
   "Anschlag": {
     fr: "Vél.",
@@ -224,15 +224,15 @@ registerColocatedPhrases({
     tr: "Mevcut tarayıcın Web MIDI desteklemiyor (ör. Safari/iOS). Bilgisayarda Chrome, Edge veya Firefox ya da Lauscher Android uygulamasını kullan.",
     ar: "متصفحك الحالي لا يدعم Web MIDI (مثل Safari/iOS). استخدم Chrome أو Edge أو Firefox على الكمبيوتر، أو تطبيق Lauscher لنظام Android."
   },
-  "Ausgeschaltet – aktiviere MIDI, um ein Digitalpiano oder Keyboard per Bluetooth/USB zu nutzen.": {
-    fr: "Désactivé – active MIDI pour jouer avec un piano numérique ou un clavier en Bluetooth/USB.",
-    es: "Desactivado: activa MIDI para usar un piano digital o teclado por Bluetooth/USB.",
-    it: "Disattivato: attiva MIDI per usare un pianoforte digitale o una tastiera via Bluetooth/USB.",
-    pl: "Wyłączone – włącz MIDI, aby korzystać z pianina cyfrowego lub klawiatury przez Bluetooth/USB.",
-    uk: "Вимкнено – увімкни MIDI, щоб грати на цифровому піаніно або клавіатурі через Bluetooth/USB.",
-    ur: "بند ہے – بلوٹوتھ یا USB کے ذریعے ڈیجیٹل پیانو یا کی بورڈ استعمال کرنے کے لیے MIDI آن کریں۔",
-    tr: "Kapalı – Bluetooth veya USB dijital piyano ya da klavye kullanmak için MIDI’yi aç.",
-    ar: "متوقف – فعّل MIDI لاستخدام بيانو رقمي أو كيبورد عبر بلوتوث أو USB."
+  "Ausgeschaltet – schalte es ein, um mit deinem Keyboard oder Digitalpiano (Kabel oder Bluetooth) zu spielen.": {
+    fr: "Désactivé – active-le pour jouer avec ton clavier ou piano numérique (câble ou Bluetooth).",
+    es: "Desactivado: actívalo para tocar con tu teclado o piano digital (cable o Bluetooth).",
+    it: "Disattivato – attivalo per suonare con la tua tastiera o il pianoforte digitale (cavo o Bluetooth).",
+    pl: "Wyłączone – włącz, aby grać na swoim keyboardzie lub pianinie cyfrowym (kabel lub Bluetooth).",
+    uk: "Вимкнено – увімкни, щоб грати на синтезаторі або цифровому піаніно (кабель чи Bluetooth).",
+    ur: "بند ہے – اپنے کی بورڈ یا ڈیجیٹل پیانو (کیبل یا بلوٹوتھ) کے ساتھ بجانے کے لیے اسے آن کریں۔",
+    tr: "Kapalı – orgun veya dijital piyanonla (kablo ya da Bluetooth) çalmak için aç.",
+    ar: "متوقف – فعّله للعزف على الكيبورد أو البيانو الرقمي (بكابل أو بلوتوث)."
   },
   "MIDI-Zugriff wurde verweigert. Bitte in den Browser- oder App-Einstellungen erlauben.": {
     fr: "L’accès MIDI a été refusé. Autorise-le dans les réglages du navigateur ou de l’application.",
@@ -254,35 +254,35 @@ registerColocatedPhrases({
     tr: "MIDI erişimi reddedildi. Firefox bir yardımcı eklentiye (site izni) ihtiyaç duyar ve yalnızca açılışta bağlı olan cihazları tanır: klavyeni bağla, Firefox’u tamamen yeniden başlat, MIDI’yi aç ve kuruluma izin ver. Daha önce reddettin mi? Eklentiler → Site izinleri bölümünü kontrol et.",
     ar: "تم رفض الوصول إلى MIDI. يحتاج Firefox إلى إضافة مساعدة (إذن الموقع) ولا يتعرّف إلا على الأجهزة الموصولة عند تشغيله: صِل لوحة المفاتيح، وأعد تشغيل Firefox بالكامل، وفعّل MIDI، واسمح بالتثبيت. هل رفضت ذلك سابقًا؟ تحقق من الإضافات ← أذونات المواقع."
   },
-  "Verbinde mit MIDI … Erlaube den Zugriff, falls dein Browser nachfragt.": {
-    fr: "Connexion MIDI … Autorise l’accès si ton navigateur le demande.",
-    es: "Conectando con MIDI … Permite el acceso si tu navegador lo pide.",
-    it: "Connessione MIDI … Consenti l’accesso se il browser lo chiede.",
-    pl: "Łączenie z MIDI … Zezwól na dostęp, jeśli przeglądarka o to zapyta.",
-    uk: "Підключення до MIDI … Дозволь доступ, якщо браузер запитає.",
-    ur: "MIDI سے رابطہ ہو رہا ہے … اگر براؤزر پوچھے تو رسائی کی اجازت دیں۔",
-    tr: "MIDI’ye bağlanılıyor … Tarayıcın sorarsa erişime izin ver.",
-    ar: "جارٍ الاتصال بـ MIDI … اسمح بالوصول إذا طلب المتصفح ذلك."
+  "Verbinde mit deinem Keyboard … Erlaube den Zugriff, falls dein Browser nachfragt.": {
+    fr: "Connexion à ton clavier … Autorise l’accès si ton navigateur le demande.",
+    es: "Conectando con tu teclado … Permite el acceso si tu navegador lo pide.",
+    it: "Connessione alla tastiera … Consenti l’accesso se il browser lo chiede.",
+    pl: "Łączę z keyboardem … Zezwól na dostęp, jeśli przeglądarka zapyta.",
+    uk: "Підключення до синтезатора … Дозволь доступ, якщо браузер запитає.",
+    ur: "آپ کے کی بورڈ سے جوڑا جا رہا ہے … اگر براؤزر پوچھے تو اجازت دیں۔",
+    tr: "Orguna bağlanılıyor … Tarayıcın sorarsa erişime izin ver.",
+    ar: "جارٍ الاتصال بالكيبورد … اسمح بالوصول إذا طلب المتصفح ذلك."
   },
-  "Warte auf MIDI-Gerät … Schließe ein USB-Keyboard an oder verbinde dein Digitalpiano per Bluetooth.": {
-    fr: "En attente d’un appareil MIDI … Branche un clavier USB ou connecte ton piano numérique en Bluetooth.",
-    es: "Esperando dispositivo MIDI … Conecta un teclado USB o vincula tu piano digital por Bluetooth.",
-    it: "In attesa di un dispositivo MIDI … Collega una tastiera USB o connetti il pianoforte digitale via Bluetooth.",
-    pl: "Czekam na urządzenie MIDI … Podłącz klawiaturę USB lub połącz pianino cyfrowe przez Bluetooth.",
-    uk: "Очікування MIDI-пристрою … Під’єднай USB-клавіатуру або підключи цифрове піаніно через Bluetooth.",
-    ur: "MIDI آلے کا انتظار ہے … USB کی بورڈ لگائیں یا بلوٹوتھ کے ذریعے ڈیجیٹل پیانو جوڑیں۔",
-    tr: "MIDI cihazı bekleniyor … Bir USB klavye bağla veya dijital piyanoyu Bluetooth ile eşleştir.",
-    ar: "بانتظار جهاز MIDI … وصّل كيبورد USB أو اربط البيانو الرقمي عبر بلوتوث."
+  "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel oder Bluetooth.": {
+    fr: "En attente de ton clavier … Allume-le et connecte-le avec un câble USB ou en Bluetooth.",
+    es: "Esperando tu teclado … Enciéndelo y conéctalo con un cable USB o por Bluetooth.",
+    it: "In attesa della tastiera … Accendila e collegala con un cavo USB o via Bluetooth.",
+    pl: "Czekam na keyboard … Włącz go i podłącz kablem USB lub przez Bluetooth.",
+    uk: "Очікування синтезатора … Увімкни його й підключи USB-кабелем або через Bluetooth.",
+    ur: "آپ کے کی بورڈ کا انتظار … اسے آن کریں اور USB کیبل یا بلوٹوتھ سے جوڑیں۔",
+    tr: "Orgun bekleniyor … Onu aç ve USB kablosuyla ya da Bluetooth ile bağla.",
+    ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB أو عبر بلوتوث."
   },
-  "Warte auf MIDI-Gerät … Schließe ein USB-Keyboard an oder kopple dein Bluetooth-Piano in den Systemeinstellungen.": {
-    fr: "En attente d’un appareil MIDI … Branche un clavier USB ou couple ton piano Bluetooth dans les réglages système.",
-    es: "Esperando dispositivo MIDI … Conecta un teclado USB o empareja tu piano Bluetooth en los ajustes del sistema.",
-    it: "In attesa di un dispositivo MIDI … Collega una tastiera USB o abbina il pianoforte Bluetooth nelle impostazioni di sistema.",
-    pl: "Czekam na urządzenie MIDI … Podłącz klawiaturę USB lub sparuj pianino Bluetooth w ustawieniach systemu.",
-    uk: "Очікування MIDI-пристрою … Під’єднай USB-клавіатуру або підключи Bluetooth-піаніно в системних налаштуваннях.",
-    ur: "MIDI آلے کا انتظار ہے … USB کی بورڈ لگائیں یا سسٹم ترتیبات میں بلوٹوتھ پیانو جوڑیں۔",
-    tr: "MIDI cihazı bekleniyor … Bir USB klavye bağla veya Bluetooth piyanoyu sistem ayarlarından eşleştir.",
-    ar: "بانتظار جهاز MIDI … وصّل كيبورد USB أو أقرن البيانو البلوتوث في إعدادات النظام."
+  "Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel – oder kopple es in den Bluetooth-Einstellungen deines Geräts.": {
+    fr: "En attente de ton clavier … Allume-le et connecte-le avec un câble USB – ou associe-le dans les réglages Bluetooth de ton appareil.",
+    es: "Esperando tu teclado … Enciéndelo y conéctalo con un cable USB, o vincúlalo en los ajustes de Bluetooth de tu dispositivo.",
+    it: "In attesa della tastiera … Accendila e collegala con un cavo USB – oppure associala nelle impostazioni Bluetooth del dispositivo.",
+    pl: "Czekam na keyboard … Włącz go i podłącz kablem USB – albo sparuj go w ustawieniach Bluetooth urządzenia.",
+    uk: "Очікування синтезатора … Увімкни його й підключи USB-кабелем – або спари його в налаштуваннях Bluetooth пристрою.",
+    ur: "آپ کے کی بورڈ کا انتظار … اسے آن کریں اور USB کیبل سے جوڑیں – یا اپنے آلے کی بلوٹوتھ سیٹنگز میں اسے پیئر کریں۔",
+    tr: "Orgun bekleniyor … Onu aç ve USB kablosuyla bağla – ya da cihazının Bluetooth ayarlarında eşleştir.",
+    ar: "في انتظار الكيبورد … شغّله ثم وصّله بكابل USB – أو اقرنه من إعدادات البلوتوث في جهازك."
   },
   "Verbunden: {name}": {
     fr: "Connecté : {name}",
@@ -294,15 +294,15 @@ registerColocatedPhrases({
     tr: "Bağlı: {name}",
     ar: "متصل: {name}"
   },
-  "{n} MIDI-Geräte verbunden": {
-    fr: "{n} appareils MIDI connectés",
-    es: "{n} dispositivos MIDI conectados",
-    it: "{n} dispositivi MIDI connessi",
-    pl: "Połączono {n} urządzenia MIDI",
-    uk: "Підключено {n} MIDI-пристрої",
-    ur: "{n} MIDI آلات منسلک ہیں",
-    tr: "{n} MIDI cihazı bağlı",
-    ar: "{n} أجهزة MIDI متصلة"
+  "{n} Keyboards verbunden": {
+    fr: "{n} claviers connectés",
+    es: "{n} teclados conectados",
+    it: "{n} tastiere collegate",
+    pl: "Połączone keyboardy: {n}",
+    uk: "Підключено синтезаторів: {n}",
+    ur: "{n} کی بورڈ جڑے ہیں",
+    tr: "{n} org bağlı",
+    ar: "عدد الكيبوردات المتصلة: {n}"
   },
   "● Empfangen: {note} (Anschlag {vel}) • {dev}": {
     fr: "● Reçu : {note} (vél. {vel}) • {dev}",
@@ -334,15 +334,15 @@ registerColocatedPhrases({
     tr: "Aramayı durdur",
     ar: "إيقاف البحث"
   },
-  "Bluetooth-MIDI-Instrument suchen": {
-    fr: "Rechercher un instrument MIDI Bluetooth",
-    es: "Buscar instrumento MIDI Bluetooth",
-    it: "Cerca strumento MIDI Bluetooth",
-    pl: "Szukaj instrumentu Bluetooth MIDI",
-    uk: "Знайти Bluetooth MIDI-інструмент",
-    ur: "بلوٹوتھ MIDI آلہ تلاش کریں",
-    tr: "Bluetooth MIDI enstrüman ara",
-    ar: "البحث عن آلة MIDI عبر بلوتوث"
+  "Keyboard per Bluetooth suchen": {
+    fr: "Rechercher un clavier Bluetooth",
+    es: "Buscar teclado por Bluetooth",
+    it: "Cerca tastiera Bluetooth",
+    pl: "Szukaj keyboardu przez Bluetooth",
+    uk: "Знайти синтезатор через Bluetooth",
+    ur: "بلوٹوتھ سے کی بورڈ تلاش کریں",
+    tr: "Bluetooth ile org ara",
+    ar: "البحث عن كيبورد عبر بلوتوث"
   },
   "Verbinden": {
     fr: "Connecter",
@@ -354,25 +354,25 @@ registerColocatedPhrases({
     tr: "Bağlan",
     ar: "اتصال"
   },
-  "Spiele eine Taste auf deinem MIDI-Instrument zum Testen …": {
-    fr: "Appuie sur une touche de ton instrument MIDI pour tester …",
-    es: "Pulsa una tecla de tu instrumento MIDI para probar …",
-    it: "Premi un tasto del tuo strumento MIDI per provare …",
-    pl: "Naciśnij klawisz na instrumencie MIDI, aby przetestować …",
-    uk: "Натисни клавішу на MIDI-інструменті для перевірки …",
-    ur: "جانچ کے لیے اپنے MIDI آلے پر کوئی بٹن دبائیں …",
-    tr: "Test etmek için MIDI enstrümanında bir tuşa bas …",
-    ar: "اضغط على مفتاح في آلة MIDI للاختبار …"
+  "Drück zum Testen eine Taste auf deinem Keyboard …": {
+    fr: "Appuie sur une touche de ton clavier pour tester …",
+    es: "Pulsa una tecla de tu teclado para probar …",
+    it: "Premi un tasto della tastiera per provare …",
+    pl: "Naciśnij klawisz na keyboardzie, aby przetestować …",
+    uk: "Натисни клавішу на синтезаторі для перевірки …",
+    ur: "جانچ کے لیے اپنے کی بورڈ کی کوئی کلید دبائیں …",
+    tr: "Denemek için orgunda bir tuşa bas …",
+    ar: "اضغط مفتاحًا على الكيبورد للتجربة …"
   },
-  "MIDI warten": {
-    fr: "MIDI en attente",
-    es: "MIDI en espera",
-    it: "MIDI in attesa",
-    pl: "MIDI czeka",
-    uk: "MIDI очікує",
-    ur: "MIDI منتظر",
-    tr: "MIDI bekliyor",
-    ar: "MIDI بالانتظار"
+  "Kein Keyboard": {
+    fr: "Pas de clavier",
+    es: "Sin teclado",
+    it: "Nessuna tastiera",
+    pl: "Brak keyboardu",
+    uk: "Немає синтезатора",
+    ur: "کی بورڈ نہیں",
+    tr: "Org yok",
+    ar: "لا يوجد كيبورد"
   },
   "{n} Geräte": {
     fr: "{n} appareils",
@@ -394,15 +394,15 @@ registerColocatedPhrases({
     tr: "Bağlı cihaz yok",
     ar: "لا يوجد جهاز متصل"
   },
-  "MIDI-Gerät:": {
-    fr: "Appareil MIDI :",
-    es: "Dispositivo MIDI:",
-    it: "Dispositivo MIDI:",
-    pl: "Urządzenie MIDI:",
-    uk: "Пристрій MIDI:",
-    ur: "MIDI آلہ:",
-    tr: "MIDI cihazı:",
-    ar: "جهاز MIDI:"
+  "Keyboard:": {
+    fr: "Clavier :",
+    es: "Teclado:",
+    it: "Tastiera:",
+    pl: "Keyboard:",
+    uk: "Синтезатор:",
+    ur: "کی بورڈ:",
+    tr: "Org:",
+    ar: "الكيبورد:"
   },
   "App-Klang: Ein": {
     fr: "Son de l’app : Activé",
@@ -684,25 +684,25 @@ registerColocatedPhrases({
     tr: "{root} ile başla ve tüm {n} notayı yukarı doğru çal.",
     ar: "ابدأ من {root} واعزف جميع النغمات الـ {n} صعودًا."
   },
-  "Warte auf MIDI-Gerät …": {
-    fr: "En attente de MIDI …",
-    es: "Esperando MIDI …",
-    it: "In attesa di MIDI …",
-    pl: "Czekam na MIDI …",
-    uk: "Очікування MIDI …",
-    ur: "MIDI کا انتظار …",
-    tr: "MIDI bekleniyor …",
-    ar: "بانتظار جهاز MIDI …"
+  "Warte auf dein Keyboard …": {
+    fr: "En attente de ton clavier …",
+    es: "Esperando tu teclado …",
+    it: "In attesa della tastiera …",
+    pl: "Czekam na keyboard …",
+    uk: "Очікування синтезатора …",
+    ur: "آپ کے کی بورڈ کا انتظار …",
+    tr: "Orgun bekleniyor …",
+    ar: "في انتظار الكيبورد …"
   },
-  "MIDI verbinden …": {
-    fr: "Connecter MIDI …",
-    es: "Conectar MIDI …",
-    it: "Connetti MIDI …",
-    pl: "Połącz MIDI …",
-    uk: "Підключити MIDI …",
-    ur: "MIDI جوڑیں …",
-    tr: "MIDI bağla …",
-    ar: "توصيل MIDI …"
+  "Keyboard verbinden …": {
+    fr: "Connecter le clavier …",
+    es: "Conectar teclado …",
+    it: "Collega la tastiera …",
+    pl: "Podłącz keyboard …",
+    uk: "Підключити синтезатор …",
+    ur: "کی بورڈ جوڑیں …",
+    tr: "Org bağla …",
+    ar: "وصّل الكيبورد …"
   },
   "Zuletzt: {note}": {
     fr: "Dernière : {note}",
@@ -894,45 +894,45 @@ registerColocatedPhrases({
     tr: "+ Armonik/melodik minör ve pentatonik",
     ar: "+ صغير هارموني/ميلودي وخماسي"
   },
-  "Greife den Akkord auf deinem MIDI-Keyboard:": {
-    fr: "Joue l’accord sur ton clavier MIDI :",
-    es: "Toca el acorde en tu teclado MIDI:",
-    it: "Suona l’accordo sulla tua tastiera MIDI:",
-    pl: "Chwyć akord na klawiaturze MIDI:",
-    uk: "Зіграй акорд на MIDI-клавіатурі:",
-    ur: "اپنے MIDI کی بورڈ پر کارڈ بجائیں:",
-    tr: "MIDI klavyende akoru çal:",
-    ar: "اعزف الكورد على كيبورد MIDI:"
+  "Greife den Akkord auf deinem Keyboard:": {
+    fr: "Joue l’accord sur ton clavier :",
+    es: "Toca el acorde en tu teclado:",
+    it: "Suona l’accordo sulla tua tastiera:",
+    pl: "Chwyć akord na keyboardzie:",
+    uk: "Зіграй акорд на синтезаторі:",
+    ur: "اپنے کی بورڈ پر کارڈ بجائیں:",
+    tr: "Akoru orgunda çal:",
+    ar: "اعزف الكورد على الكيبورد:"
   },
-  "Spiele die Tonleiter aufwärts auf deinem MIDI-Keyboard:": {
-    fr: "Joue la gamme en montant sur ton clavier MIDI :",
-    es: "Toca la escala hacia arriba en tu teclado MIDI:",
-    it: "Suona la scala salendo sulla tua tastiera MIDI:",
-    pl: "Zagraj gamę w górę na klawiaturze MIDI:",
-    uk: "Зіграй гаму вгору на MIDI-клавіатурі:",
-    ur: "اپنے MIDI کی بورڈ پر اسکیل اوپر کی طرف بجائیں:",
-    tr: "MIDI klavyende gamı yukarı doğru çal:",
-    ar: "اعزف السلم صعودًا على كيبورد MIDI:"
+  "Spiele die Tonleiter aufwärts auf deinem Keyboard:": {
+    fr: "Joue la gamme en montant sur ton clavier :",
+    es: "Toca la escala hacia arriba en tu teclado:",
+    it: "Suona la scala salendo sulla tua tastiera:",
+    pl: "Zagraj gamę w górę na keyboardzie:",
+    uk: "Зіграй гаму вгору на синтезаторі:",
+    ur: "اپنے کی بورڈ پر اسکیل اوپر کی طرف بجائیں:",
+    tr: "Gamı orgunda yukarı doğru çal:",
+    ar: "اعزف السلم صعودًا على الكيبورد:"
   },
-  "Spiele das gesuchte Intervall auf deinem MIDI-Keyboard:": {
-    fr: "Joue l’intervalle demandé sur ton clavier MIDI :",
-    es: "Toca el intervalo buscado en tu teclado MIDI:",
-    it: "Suona l’intervallo richiesto sulla tua tastiera MIDI:",
-    pl: "Zagraj szukany interwał na klawiaturze MIDI:",
-    uk: "Зіграй потрібний інтервал на MIDI-клавіатурі:",
-    ur: "اپنے MIDI کی بورڈ پر مطلوبہ وقفہ بجائیں:",
-    tr: "MIDI klavyende istenen aralığı çal:",
-    ar: "اعزف الفاصل المطلوب على كيبورد MIDI:"
+  "Spiele das gesuchte Intervall auf deinem Keyboard:": {
+    fr: "Joue l’intervalle demandé sur ton clavier :",
+    es: "Toca el intervalo buscado en tu teclado:",
+    it: "Suona l’intervallo richiesto sulla tua tastiera:",
+    pl: "Zagraj szukany interwał na keyboardzie:",
+    uk: "Зіграй потрібний інтервал на синтезаторі:",
+    ur: "اپنے کی بورڈ پر مطلوبہ وقفہ بجائیں:",
+    tr: "İstenen aralığı orgunda çal:",
+    ar: "اعزف الفاصل المطلوب على الكيبورد:"
   },
-  "Spiele per MIDI": {
-    fr: "Jouer en MIDI",
-    es: "Tocar por MIDI",
-    it: "Suona via MIDI",
-    pl: "Graj przez MIDI",
-    uk: "Грай через MIDI",
-    ur: "MIDI سے بجائیں",
-    tr: "MIDI ile çal",
-    ar: "اعزف عبر MIDI"
+  "Spiele auf dem Keyboard": {
+    fr: "Joue au clavier",
+    es: "Toca en el teclado",
+    it: "Suona sulla tastiera",
+    pl: "Graj na keyboardzie",
+    uk: "Грай на синтезаторі",
+    ur: "کی بورڈ پر بجائیں",
+    tr: "Orgda çal",
+    ar: "اعزف على الكيبورد"
   },
   "Major 7": {
     fr: "Majeur 7",
@@ -1084,15 +1084,15 @@ registerColocatedPhrases({
     tr: "Klavyede {root} sesinden hedef sese dokun.",
     ar: "المس النغمة المستهدفة من {root} على لوحة المفاتيح."
   },
-  "Spiele den Zielton ab {root} auf deinem MIDI-Keyboard.": {
-    fr: "Joue la note cible à partir de {root} sur ton clavier MIDI.",
-    es: "Toca la nota objetivo desde {root} en tu teclado MIDI.",
-    it: "Suona la nota di arrivo a partire da {root} sulla tua tastiera MIDI.",
-    pl: "Zagraj dźwięk docelowy od {root} na swojej klawiaturze MIDI.",
-    uk: "Зіграй цільовий звук від {root} на своїй MIDI-клавіатурі.",
-    ur: "اپنے MIDI کی بورڈ پر {root} سے ہدف سُر بجائیں۔",
-    tr: "MIDI klavyende {root} sesinden hedef sesi çal.",
-    ar: "اعزف النغمة المستهدفة من {root} على لوحة MIDI الخاصة بك."
+  "Spiele den Zielton ab {root} auf deinem Keyboard.": {
+    fr: "Joue la note cible à partir de {root} sur ton clavier.",
+    es: "Toca la nota objetivo desde {root} en tu teclado.",
+    it: "Suona la nota di arrivo a partire da {root} sulla tua tastiera.",
+    pl: "Zagraj dźwięk docelowy od {root} na swoim keyboardzie.",
+    uk: "Зіграй цільовий звук від {root} на своєму синтезаторі.",
+    ur: "اپنے کی بورڈ پر {root} سے ہدف سُر بجائیں۔",
+    tr: "Orgunda {root} sesinden hedef sesi çal.",
+    ar: "اعزف النغمة المستهدفة من {root} على الكيبورد."
   },
   "Tippe alle Akkordtöne an.": {
     fr: "Touche toutes les notes de l’accord.",
@@ -1124,95 +1124,95 @@ registerColocatedPhrases({
     tr: "{bass} en alttaki ses olmalı.",
     ar: "يجب أن تكون {bass} أخفض نغمة."
   },
-  "Der Ausgangston erklingt, du spielst das angezeigte Intervall auf deinem MIDI-Keyboard – ohne Gerät auf der Bildschirm-Klaviatur.": {
-    fr: "La note de départ retentit, tu joues l’intervalle affiché sur ton clavier MIDI – sans appareil, sur le clavier à l’écran.",
-    es: "Suena la nota de partida y tocas el intervalo mostrado en tu teclado MIDI; sin dispositivo, en el teclado en pantalla.",
-    it: "Suona la nota di partenza e tu suoni l’intervallo indicato sulla tua tastiera MIDI – senza dispositivo, sulla tastiera a schermo.",
-    pl: "Brzmi dźwięk wyjściowy, a ty grasz pokazany interwał na klawiaturze MIDI – bez urządzenia na klawiaturze ekranowej.",
-    uk: "Звучить вихідний звук, а ти граєш показаний інтервал на MIDI-клавіатурі – без пристрою на екранній клавіатурі.",
-    ur: "ابتدائی سُر بجتا ہے، آپ دکھایا گیا وقفہ اپنے MIDI کی بورڈ پر بجاتے ہیں – آلے کے بغیر اسکرین کی بورڈ پر۔",
-    tr: "Başlangıç sesi çalar, gösterilen aralığı MIDI klavyende çalarsın – cihaz yoksa ekran klavyesinde.",
-    ar: "تُعزف نغمة البداية، وتعزف المسافة المعروضة على لوحة MIDI – وبدون جهاز على لوحة المفاتيح على الشاشة."
+  "Der Ausgangston erklingt, du spielst das angezeigte Intervall auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.": {
+    fr: "La note de départ retentit, tu joues l’intervalle affiché sur ton clavier ou piano numérique – sans instrument, sur le clavier à l’écran.",
+    es: "Suena la nota de partida y tocas el intervalo mostrado en tu teclado o piano digital; sin instrumento, en el teclado en pantalla.",
+    it: "Suona la nota di partenza e tu suoni l’intervallo indicato sulla tua tastiera o pianoforte digitale – senza strumento, sulla tastiera a schermo.",
+    pl: "Brzmi dźwięk wyjściowy, a ty grasz pokazany interwał na keyboardzie lub pianinie cyfrowym – bez instrumentu na klawiaturze ekranowej.",
+    uk: "Звучить вихідний звук, а ти граєш показаний інтервал на синтезаторі чи цифровому піаніно – без інструмента на екранній клавіатурі.",
+    ur: "ابتدائی سُر بجتا ہے، آپ دکھایا گیا وقفہ اپنے کی بورڈ یا ڈیجیٹل پیانو پر بجاتے ہیں – ساز کے بغیر اسکرین کی بورڈ پر۔",
+    tr: "Başlangıç sesi çalar, gösterilen aralığı orgunda veya dijital piyanonda çalarsın – çalgı yoksa ekran klavyesinde.",
+    ar: "تُعزف نغمة البداية، وتعزف المسافة المعروضة على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة."
   },
-  "9 Stufen • MIDI oder Bildschirm": {
-    fr: "9 niveaux • MIDI ou écran",
-    es: "9 niveles • MIDI o pantalla",
-    it: "9 livelli • MIDI o schermo",
-    pl: "9 poziomów • MIDI lub ekran",
-    uk: "9 рівнів • MIDI або екран",
-    ur: "9 درجے • MIDI یا اسکرین",
-    tr: "9 seviye • MIDI veya ekran",
-    ar: "9 مستويات • MIDI أو الشاشة"
+  "9 Stufen • Keyboard oder Bildschirm": {
+    fr: "9 niveaux • clavier ou écran",
+    es: "9 niveles • teclado o pantalla",
+    it: "9 livelli • tastiera o schermo",
+    pl: "9 poziomów • keyboard lub ekran",
+    uk: "9 рівнів • синтезатор або екран",
+    ur: "9 درجے • کی بورڈ یا اسکرین",
+    tr: "9 seviye • org veya ekran",
+    ar: "9 مستويات • الكيبورد أو الشاشة"
   },
-  "Greife den angezeigten Akkord (inkl. Umkehrungen & Vierklängen) auf deinem MIDI-Keyboard – ohne Gerät auf der Bildschirm-Klaviatur.": {
-    fr: "Joue l’accord affiché (renversements et accords de septième inclus) sur ton clavier MIDI – sans appareil, sur le clavier à l’écran.",
-    es: "Toca el acorde mostrado (con inversiones y cuatriadas) en tu teclado MIDI; sin dispositivo, en el teclado en pantalla.",
-    it: "Suona l’accordo indicato (rivolti e quadriadi inclusi) sulla tua tastiera MIDI – senza dispositivo, sulla tastiera a schermo.",
-    pl: "Zagraj pokazany akord (z przewrotami i czterodźwiękami) na klawiaturze MIDI – bez urządzenia na klawiaturze ekranowej.",
-    uk: "Зіграй показаний акорд (з оберненнями й септакордами) на MIDI-клавіатурі – без пристрою на екранній клавіатурі.",
-    ur: "دکھایا گیا کورڈ (الٹ پلٹ اور سیونتھ کورڈز سمیت) اپنے MIDI کی بورڈ پر بجائیں – آلے کے بغیر اسکرین کی بورڈ پر۔",
-    tr: "Gösterilen akoru (çevrimler ve dörtlü akorlar dahil) MIDI klavyende çal – cihaz yoksa ekran klavyesinde.",
-    ar: "اعزف الوتر المعروض (مع الانقلابات والأوتار الرباعية) على لوحة MIDI – وبدون جهاز على لوحة المفاتيح على الشاشة."
+  "Greife den angezeigten Akkord (inkl. Umkehrungen & Vierklängen) auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.": {
+    fr: "Joue l’accord affiché (renversements et accords de septième inclus) sur ton clavier ou piano numérique – sans instrument, sur le clavier à l’écran.",
+    es: "Toca el acorde mostrado (con inversiones y cuatriadas) en tu teclado o piano digital; sin instrumento, en el teclado en pantalla.",
+    it: "Suona l’accordo indicato (rivolti e quadriadi inclusi) sulla tua tastiera o pianoforte digitale – senza strumento, sulla tastiera a schermo.",
+    pl: "Zagraj pokazany akord (z przewrotami i czterodźwiękami) na keyboardzie lub pianinie cyfrowym – bez instrumentu na klawiaturze ekranowej.",
+    uk: "Зіграй показаний акорд (з оберненнями й септакордами) на синтезаторі чи цифровому піаніно – без інструмента на екранній клавіатурі.",
+    ur: "دکھایا گیا کورڈ (الٹ پلٹ اور سیونتھ کورڈز سمیت) اپنے کی بورڈ یا ڈیجیٹل پیانو پر بجائیں – ساز کے بغیر اسکرین کی بورڈ پر۔",
+    tr: "Gösterilen akoru (çevrimler ve dörtlü akorlar dahil) orgunda veya dijital piyanonda çal – çalgı yoksa ekran klavyesinde.",
+    ar: "اعزف الوتر المعروض (مع الانقلابات والأوتار الرباعية) على الكيبورد أو البيانو الرقمي – وبدون آلة على لوحة المفاتيح على الشاشة."
   },
-  "4 Stufen • MIDI oder Bildschirm": {
-    fr: "4 niveaux • MIDI ou écran",
-    es: "4 niveles • MIDI o pantalla",
-    it: "4 livelli • MIDI o schermo",
-    pl: "4 poziomy • MIDI lub ekran",
-    uk: "4 рівні • MIDI або екран",
-    ur: "4 درجے • MIDI یا اسکرین",
-    tr: "4 seviye • MIDI veya ekran",
-    ar: "4 مستويات • MIDI أو الشاشة"
+  "4 Stufen • Keyboard oder Bildschirm": {
+    fr: "4 niveaux • clavier ou écran",
+    es: "4 niveles • teclado o pantalla",
+    it: "4 livelli • tastiera o schermo",
+    pl: "4 poziomy • keyboard lub ekran",
+    uk: "4 рівні • синтезатор або екран",
+    ur: "4 درجے • کی بورڈ یا اسکرین",
+    tr: "4 seviye • org veya ekran",
+    ar: "4 مستويات • الكيبورد أو الشاشة"
   },
-  "Spiele die angezeigte Tonleiter oder Kirchentonart Schritt für Schritt aufwärts – auf deinem MIDI-Keyboard oder der Bildschirm-Klaviatur.": {
-    fr: "Joue la gamme ou le mode affiché note par note en montant – sur ton clavier MIDI ou le clavier à l’écran.",
-    es: "Toca la escala o el modo mostrado paso a paso en sentido ascendente, en tu teclado MIDI o en el teclado en pantalla.",
-    it: "Suona la scala o il modo indicato nota per nota in salita – sulla tua tastiera MIDI o sulla tastiera a schermo.",
-    pl: "Zagraj pokazaną gamę lub skalę modalną krok po kroku w górę – na klawiaturze MIDI lub ekranowej.",
-    uk: "Зіграй показану гаму чи лад крок за кроком угору – на MIDI-клавіатурі або на екранній клавіатурі.",
-    ur: "دکھایا گیا اسکیل یا موڈ قدم بہ قدم اوپر کی طرف بجائیں – اپنے MIDI کی بورڈ یا اسکرین کی بورڈ پر۔",
-    tr: "Gösterilen diziyi veya modu adım adım yukarı doğru çal – MIDI klavyende ya da ekran klavyesinde.",
-    ar: "اعزف السلم أو المقام المعروض خطوة بخطوة صعودًا – على لوحة MIDI أو لوحة المفاتيح على الشاشة."
+  "Spiele die angezeigte Tonleiter oder Kirchentonart Schritt für Schritt aufwärts – auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.": {
+    fr: "Joue la gamme ou le mode affiché note par note en montant – sur ton clavier, ton piano numérique ou le clavier à l’écran.",
+    es: "Toca la escala o el modo mostrado paso a paso en sentido ascendente, en tu teclado, tu piano digital o el teclado en pantalla.",
+    it: "Suona la scala o il modo indicato nota per nota in salita – sulla tua tastiera, sul pianoforte digitale o sulla tastiera a schermo.",
+    pl: "Zagraj pokazaną gamę lub skalę modalną krok po kroku w górę – na keyboardzie, pianinie cyfrowym lub klawiaturze ekranowej.",
+    uk: "Зіграй показану гаму чи лад крок за кроком угору – на синтезаторі, цифровому піаніно або екранній клавіатурі.",
+    ur: "دکھایا گیا اسکیل یا موڈ قدم بہ قدم اوپر کی طرف بجائیں – اپنے کی بورڈ، ڈیجیٹل پیانو یا اسکرین کی بورڈ پر۔",
+    tr: "Gösterilen diziyi veya modu adım adım yukarı doğru çal – orgunda, dijital piyanonda ya da ekran klavyesinde.",
+    ar: "اعزف السلم أو المقام المعروض خطوة بخطوة صعودًا – على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة."
   },
-  "3 Stufen • MIDI oder Bildschirm": {
-    fr: "3 niveaux • MIDI ou écran",
-    es: "3 niveles • MIDI o pantalla",
-    it: "3 livelli • MIDI o schermo",
-    pl: "3 poziomy • MIDI lub ekran",
-    uk: "3 рівні • MIDI або екран",
-    ur: "3 درجے • MIDI یا اسکرین",
-    tr: "3 seviye • MIDI veya ekran",
-    ar: "3 مستويات • MIDI أو الشاشة"
+  "3 Stufen • Keyboard oder Bildschirm": {
+    fr: "3 niveaux • clavier ou écran",
+    es: "3 niveles • teclado o pantalla",
+    it: "3 livelli • tastiera o schermo",
+    pl: "3 poziomy • keyboard lub ekran",
+    uk: "3 рівні • синтезатор або екран",
+    ur: "3 درجے • کی بورڈ یا اسکرین",
+    tr: "3 seviye • org veya ekran",
+    ar: "3 مستويات • الكيبورد أو الشاشة"
   },
-  "{n} MIDI-Gerät(e) gefunden": {
-    fr: "{n} appareil(s) MIDI trouvé(s)",
-    es: "{n} dispositivo(s) MIDI encontrado(s)",
-    it: "{n} dispositivo/i MIDI trovato/i",
-    pl: "Znaleziono urządzenia MIDI: {n}",
-    uk: "Знайдено MIDI-пристроїв: {n}",
-    ur: "{n} MIDI آلات ملے",
-    tr: "{n} MIDI cihazı bulundu",
-    ar: "تم العثور على {n} جهاز MIDI"
+  "{n} Keyboard(s) gefunden": {
+    fr: "{n} clavier(s) trouvé(s)",
+    es: "{n} teclado(s) encontrado(s)",
+    it: "{n} tastiera/e trovata/e",
+    pl: "Znalezione keyboardy: {n}",
+    uk: "Знайдено синтезаторів: {n}",
+    ur: "{n} کی بورڈ ملے",
+    tr: "{n} org bulundu",
+    ar: "تم العثور على {n} كيبورد"
   },
-  "Kein MIDI-Gerät gefunden – prüfe Kabel/Bluetooth": {
-    fr: "Aucun appareil MIDI trouvé – vérifie le câble ou le Bluetooth",
-    es: "No se encontró ningún dispositivo MIDI: revisa el cable o Bluetooth",
-    it: "Nessun dispositivo MIDI trovato: controlla cavo o Bluetooth",
-    pl: "Nie znaleziono urządzenia MIDI – sprawdź kabel/Bluetooth",
-    uk: "MIDI-пристрій не знайдено – перевір кабель/Bluetooth",
-    ur: "کوئی MIDI آلہ نہیں ملا – کیبل/بلوٹوتھ چیک کریں",
-    tr: "MIDI cihazı bulunamadı – kabloyu veya Bluetooth’u kontrol et",
-    ar: "لم يُعثر على جهاز MIDI – تحقّق من الكابل أو البلوتوث"
+  "Kein Keyboard gefunden – ist es eingeschaltet und per Kabel oder Bluetooth verbunden?": {
+    fr: "Aucun clavier trouvé – est-il allumé et connecté par câble ou Bluetooth ?",
+    es: "No se encontró ningún teclado: ¿está encendido y conectado por cable o Bluetooth?",
+    it: "Nessuna tastiera trovata: è accesa e collegata via cavo o Bluetooth?",
+    pl: "Nie znaleziono keyboardu – czy jest włączony i podłączony kablem lub przez Bluetooth?",
+    uk: "Синтезатор не знайдено – чи він увімкнений і підключений кабелем або через Bluetooth?",
+    ur: "کوئی کی بورڈ نہیں ملا – کیا یہ آن ہے اور کیبل یا بلوٹوتھ سے جڑا ہے؟",
+    tr: "Org bulunamadı – açık mı ve kabloyla ya da Bluetooth ile bağlı mı?",
+    ar: "لم يُعثر على كيبورد – هل هو مشغّل ومتصل بكابل أو عبر بلوتوث؟"
   },
-  "Dein Browser braucht einen kurzen Klick, um MIDI für diese Sitzung freizugeben.": {
-    fr: "Ton navigateur a besoin d’un clic pour activer le MIDI pour cette session.",
-    es: "Tu navegador necesita un clic para activar MIDI en esta sesión.",
-    it: "Il browser richiede un clic per attivare il MIDI in questa sessione.",
-    pl: "Przeglądarka wymaga kliknięcia, aby włączyć MIDI w tej sesji.",
-    uk: "Браузеру потрібен один клік, щоб увімкнути MIDI для цієї сесії.",
-    ur: "اس سیشن کے لیے MIDI فعال کرنے کو آپ کے براؤزر کو ایک کلک درکار ہے۔",
-    tr: "Tarayıcının bu oturumda MIDI’yi etkinleştirmesi için kısa bir tıklama gerekiyor.",
-    ar: "يحتاج متصفحك إلى نقرة سريعة لتفعيل MIDI لهذه الجلسة."
+  "Dein Browser braucht einen kurzen Klick, um dein Keyboard für diese Sitzung freizugeben.": {
+    fr: "Ton navigateur a besoin d’un clic pour activer ton clavier pour cette session.",
+    es: "Tu navegador necesita un clic para activar tu teclado en esta sesión.",
+    it: "Il browser richiede un clic per attivare la tastiera in questa sessione.",
+    pl: "Przeglądarka wymaga kliknięcia, aby włączyć keyboard w tej sesji.",
+    uk: "Браузеру потрібен один клік, щоб увімкнути синтезатор для цієї сесії.",
+    ur: "اس سیشن کے لیے کی بورڈ فعال کرنے کو آپ کے براؤزر کو ایک کلک درکار ہے۔",
+    tr: "Tarayıcının bu oturumda orgunu etkinleştirmesi için kısa bir tıklama gerekiyor.",
+    ar: "يحتاج متصفحك إلى نقرة سريعة لتفعيل الكيبورد لهذه الجلسة."
   },
   "Hinweis für Firefox: Firefox macht Web MIDI leider umständlich (eigenes Berechtigungs-Add-on, kein MIDI in lokalen Dateien, oft kein Plug & Play nach Browserstart). Für reibungsloses MIDI am Computer empfehlen wir Chrome, Edge oder Brave – oder die Lauscher Android-App.": {
     fr: "Info pour Firefox : Firefox rend Web MIDI contraignant (module d’autorisation dédié, pas de MIDI sur fichiers locaux, détection souvent absente après démarrage). Pour un MIDI fluide sur ordinateur, nous recommandons Chrome, Edge ou Brave – ou l’app Android Lauscher.",
@@ -1284,25 +1284,25 @@ registerColocatedPhrases({
     tr: "Dinleme ve Tanıma",
     ar: "الاستماع والتمييز"
   },
-  "Aktiv spielen (MIDI / Klaviatur)": {
-    fr: "Jeu actif (MIDI / clavier)",
-    es: "Interpretación activa (MIDI / teclado)",
-    it: "Esecuzione attiva (MIDI / tastiera)",
-    pl: "Aktywne granie (MIDI / klawiatura)",
-    uk: "Активна гра (MIDI / клавіатура)",
-    ur: "عملی بجاؤ (MIDI / کی بورڈ)",
-    tr: "Aktif Çalma (MIDI / Klavye)",
-    ar: "العزف التفاعلي (MIDI / لوحة المفاتيح)"
+  "Aktiv spielen (Keyboard / Bildschirm)": {
+    fr: "Jeu actif (clavier / écran)",
+    es: "Interpretación activa (teclado / pantalla)",
+    it: "Esecuzione attiva (tastiera / schermo)",
+    pl: "Aktywne granie (keyboard / ekran)",
+    uk: "Активна гра (синтезатор / екран)",
+    ur: "عملی بجاؤ (کی بورڈ / اسکرین)",
+    tr: "Aktif Çalma (Org / Ekran)",
+    ar: "العزف التفاعلي (الكيبورد / الشاشة)"
   },
-  "Spiele deine Antworten direkt am MIDI-Keyboard oder auf der Bildschirm-Klaviatur.": {
-    fr: "Joue tes réponses directement sur ton clavier MIDI ou sur le clavier à l’écran.",
-    es: "Toca tus respuestas directamente en tu teclado MIDI o en el teclado en pantalla.",
-    it: "Suona le tue risposte direttamente sulla tastiera MIDI o sulla tastiera su schermo.",
-    pl: "Zagraj odpowiedzi bezpośrednio na klawiaturze MIDI lub na klawiaturze ekranowej.",
-    uk: "Грай відповіді безпосередньо на MIDI-клавіатурі або на екранній клавіатурі.",
-    ur: "اپنے جوابات براہِ راست MIDI کی بورڈ یا اسکرین کی بورڈ پر بجائیں۔",
-    tr: "Yanıtlarını doğrudan MIDI klavyende veya ekran klavyesinde çal.",
-    ar: "اعزف إجاباتك مباشرة على لوحة مفاتيح MIDI أو لوحة المفاتيح على الشاشة."
+  "Spiele deine Antworten direkt auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.": {
+    fr: "Joue tes réponses directement sur ton clavier, ton piano numérique ou le clavier à l’écran.",
+    es: "Toca tus respuestas directamente en tu teclado, tu piano digital o el teclado en pantalla.",
+    it: "Suona le tue risposte direttamente sulla tastiera, sul pianoforte digitale o sulla tastiera su schermo.",
+    pl: "Zagraj odpowiedzi bezpośrednio na keyboardzie, pianinie cyfrowym lub klawiaturze ekranowej.",
+    uk: "Грай відповіді безпосередньо на синтезаторі, цифровому піаніно або екранній клавіатурі.",
+    ur: "اپنے جوابات براہِ راست کی بورڈ، ڈیجیٹل پیانو یا اسکرین کی بورڈ پر بجائیں۔",
+    tr: "Yanıtlarını doğrudan orgunda, dijital piyanonda veya ekran klavyesinde çal.",
+    ar: "اعزف إجاباتك مباشرة على الكيبورد أو البيانو الرقمي أو لوحة المفاتيح على الشاشة."
   },
   "Spielen • Stufe 1": {
     fr: "Jeu • Niveau 1",
@@ -1354,15 +1354,15 @@ registerColocatedPhrases({
     tr: "Aralık Çalma • Temeller",
     ar: "عزف المسافات • الأساسيات"
   },
-  "Prime, Terzen, Quarte, Quinte & Oktave aufwärts am MIDI-Keyboard oder auf der Klaviatur": {
-    fr: "Unisson, tierces, quarte, quinte et octave ascendants au clavier MIDI ou à l’écran",
-    es: "Unísono, terceras, cuarta, quinta y octava ascendentes en teclado MIDI o en pantalla",
-    it: "Unisono, terze, quarta, quinta e ottava ascendenti su tastiera MIDI o su schermo",
-    pl: "Pryma, tercje, kwarta, kwinta i oktawa w górę na klawiaturze MIDI lub ekranowej",
-    uk: "Прима, терції, кварта, квінта й октава вгору на MIDI- або екранній клавіатурі",
-    ur: "یونی سن، تھرڈز، فورتھ، ففتھ اور اوکٹیو اوپر کی طرف MIDI یا اسکرین کی بورڈ پر",
-    tr: "MIDI veya ekran klavyesinde çıkıcı ünison, üçlüler, dörtlü, beşli ve oktav",
-    ar: "الموحدة والثالثات والرابعة والخامسة والأوكتاف صعودًا على MIDI أو لوحة المفاتيح"
+  "Prime, Terzen, Quarte, Quinte & Oktave aufwärts auf dem Keyboard oder der Bildschirm-Klaviatur": {
+    fr: "Unisson, tierces, quarte, quinte et octave ascendants au clavier ou à l’écran",
+    es: "Unísono, terceras, cuarta, quinta y octava ascendentes en el teclado o en pantalla",
+    it: "Unisono, terze, quarta, quinta e ottava ascendenti sulla tastiera o su schermo",
+    pl: "Pryma, tercje, kwarta, kwinta i oktawa w górę na keyboardzie lub klawiaturze ekranowej",
+    uk: "Прима, терції, кварта, квінта й октава вгору на синтезаторі або екранній клавіатурі",
+    ur: "یونی سن، تھرڈز، فورتھ، ففتھ اور اوکٹیو اوپر کی طرف کی بورڈ یا اسکرین کی بورڈ پر",
+    tr: "Orgda veya ekran klavyesinde çıkıcı ünison, üçlüler, dörtlü, beşli ve oktav",
+    ar: "الموحدة والثالثات والرابعة والخامسة والأوكتاف صعودًا على الكيبورد أو لوحة المفاتيح على الشاشة"
   },
   "Intervalle spielen • Alle Oktav-Intervalle": {
     fr: "Jouer les intervalles • Toute l’octave",
@@ -1414,15 +1414,15 @@ registerColocatedPhrases({
     tr: "Akor Basma • Majör ve Minör",
     ar: "عزف الكوردات • كبير وصغير"
   },
-  "Dur- und Moll-Dreiklänge direkt auf dem MIDI-Keyboard oder der Klaviatur greifen": {
-    fr: "Plaque des triades majeures et mineures au clavier MIDI ou à l’écran",
-    es: "Toca tríadas mayores y menores en el teclado MIDI o en pantalla",
-    it: "Suona triadi maggiori e minori sulla tastiera MIDI o su schermo",
-    pl: "Zagraj trójdźwięki durowe i molowe na klawiaturze MIDI lub ekranowej",
-    uk: "Бери мажорні та мінорні тризвуки на MIDI- або екранній клавіатурі",
-    ur: "میجر اور مائنر ٹرائیڈز براہِ راست MIDI یا اسکرین کی بورڈ پر بجائیں",
-    tr: "Majör ve minör üçlü akorları doğrudan MIDI veya ekran klavyesinde bas",
-    ar: "اعزف الثلاثيات الكبيرة والصغيرة مباشرة على لوحة مفاتيح MIDI أو الشاشة"
+  "Dur- und Moll-Dreiklänge direkt auf dem Keyboard oder der Bildschirm-Klaviatur greifen": {
+    fr: "Plaque des triades majeures et mineures au clavier ou à l’écran",
+    es: "Toca tríadas mayores y menores en el teclado o en pantalla",
+    it: "Suona triadi maggiori e minori sulla tastiera o su schermo",
+    pl: "Zagraj trójdźwięki durowe i molowe na keyboardzie lub klawiaturze ekranowej",
+    uk: "Бери мажорні та мінорні тризвуки на синтезаторі або екранній клавіатурі",
+    ur: "میجر اور مائنر ٹرائیڈز براہِ راست کی بورڈ یا اسکرین کی بورڈ پر بجائیں",
+    tr: "Majör ve minör üçlü akorları doğrudan orgda veya ekran klavyesinde bas",
+    ar: "اعزف الثلاثيات الكبيرة والصغيرة مباشرة على الكيبورد أو لوحة المفاتيح على الشاشة"
   },
   "Akkorde greifen • Alle Dreiklänge": {
     fr: "Jouer les accords • Toutes les triades",
@@ -1804,15 +1804,15 @@ registerColocatedPhrases({
     tr: "Her iki portede karışık çift sesler, üçlüler ve yedili akorlar",
     ar: "مزيج من الثنائيات والثلاثيات والكوردات السباعية في المدرّجين"
   },
-  "Beide Systeme links am MIDI-Keyboard greifen:": {
-    fr: "Joue les deux portées à gauche sur ton clavier MIDI :",
-    es: "Toca ambos pentagramas de la izquierda en tu teclado MIDI:",
-    it: "Suona entrambi i pentagrammi a sinistra sulla tastiera MIDI:",
-    pl: "Zagraj oba systemy po lewej na klawiaturze MIDI:",
-    uk: "Зіграй обидві системи ліворуч на MIDI-клавіатурі:",
-    ur: "بائیں جانب دونوں اسٹافز کو MIDI کی بورڈ پر بجائیں:",
-    tr: "Soldaki her iki porteyi MIDI klavyende çal:",
-    ar: "اعزف المدرّجين على اليسار باستخدام لوحة مفاتيح MIDI:"
+  "Beide Systeme links auf deinem Keyboard greifen:": {
+    fr: "Joue les deux portées à gauche sur ton clavier :",
+    es: "Toca ambos pentagramas de la izquierda en tu teclado:",
+    it: "Suona entrambi i pentagrammi a sinistra sulla tastiera:",
+    pl: "Zagraj oba systemy po lewej na keyboardzie:",
+    uk: "Зіграй обидві системи ліворуч на синтезаторі:",
+    ur: "بائیں جانب دونوں اسٹافز کو اپنے کی بورڈ پر بجائیں:",
+    tr: "Soldaki her iki porteyi orgunda çal:",
+    ar: "اعزف المدرّجين على اليسار على الكيبورد:"
   },
   "Alle Töne links auf der Klaviatur antippen:": {
     fr: "Appuie sur toutes les notes à gauche sur le clavier :",
@@ -1923,5 +1923,15 @@ registerColocatedPhrases({
     ur: "دونوں اسٹافز کے تمام سُر ایک ساتھ دبائے رکھیں!",
     tr: "Her iki portedeki tüm notaları aynı anda basılı tut!",
     ar: "اضغط معًا على جميع النغمات في كلا المدرّجين!"
+  },
+  "Keyboard": {
+    fr: "Clavier",
+    es: "Teclado",
+    it: "Tastiera",
+    pl: "Keyboard",
+    uk: "Синтезатор",
+    ur: "کی بورڈ",
+    tr: "Org",
+    ar: "كيبورد"
   }
 });

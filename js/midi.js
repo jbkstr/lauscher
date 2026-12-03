@@ -778,8 +778,8 @@ async function rescanMidiDevices({ userInitiated = true } = {}) {
       const n = getSelectedMidiDevices().length;
       showAppToast(
         n > 0
-          ? tf("{n} MIDI-Gerät(e) gefunden", "{n} MIDI device(s) found", { n })
-          : tr("Kein MIDI-Gerät gefunden – prüfe Kabel/Bluetooth", "No MIDI device found — check cable/Bluetooth"),
+          ? tf("{n} Keyboard(s) gefunden", "{n} keyboard(s) found", { n })
+          : tr("Kein Keyboard gefunden – ist es eingeschaltet und per Kabel oder Bluetooth verbunden?", "No keyboard found — is it switched on and connected by cable or Bluetooth?"),
         n > 0 ? "success" : "error"
       );
     }
@@ -859,7 +859,7 @@ async function startNativeBleScan() {
   const plugin = getNativeMidiPlugin();
   if (!plugin || typeof plugin.scanBluetoothDevices !== "function") return;
   _midi.bleFoundDevices = [];
-  _midi.bleStatusText = tr("Suche nach Bluetooth-MIDI-Instrumenten …", "Searching for Bluetooth MIDI instruments …");
+  _midi.bleStatusText = tr("Suche nach Keyboards und Digitalpianos per Bluetooth …", "Searching for Bluetooth keyboards and digital pianos …");
   _midi.bleScanning = true;
   renderMidiBleDevicesUI();
   try {
@@ -898,10 +898,10 @@ async function connectNativeBleDevice(address, name) {
     _midi.bleStatusText = tf("Verbunden mit {name}!", "Connected to {name}!", { name });
     updateNativeDeviceList(res?.devices || []);
     if (typeof showAppToast === "function") {
-      showAppToast(tf("MIDI verbunden: {name}", "MIDI connected: {name}", { name }), "success");
+      showAppToast(tf("Keyboard verbunden: {name}", "Keyboard connected: {name}", { name }), "success");
     }
   } catch (err) {
-    _midi.bleStatusText = tr("Verbindung fehlgeschlagen – schalte Bluetooth-MIDI am Instrument ein und versuche es erneut.", "Connection failed — make sure Bluetooth MIDI is on at your instrument and try again.");
+    _midi.bleStatusText = tr("Verbindung fehlgeschlagen – schalte dein Keyboard ein, aktiviere dort Bluetooth und versuche es noch einmal.", "Connection failed — switch on your keyboard, turn on its Bluetooth and try again.");
     renderMidiBleDevicesUI();
   }
 }
@@ -1394,26 +1394,26 @@ function getMidiStatusSummaryText() {
   }
   if (_midi.status === "needs-activation") {
     return tr(
-      "Dein Browser braucht einen kurzen Klick, um MIDI für diese Sitzung freizugeben.",
-      "Your browser needs a quick click to activate MIDI for this session."
+      "Dein Browser braucht einen kurzen Klick, um dein Keyboard für diese Sitzung freizugeben.",
+      "Your browser needs a quick click to enable your keyboard for this session."
     );
   }
   if (!_midi.prefs.enabled) {
-    return tr("Ausgeschaltet – aktiviere MIDI, um ein Digitalpiano oder Keyboard per Bluetooth/USB zu nutzen.", "Off — enable MIDI to play with a Bluetooth or USB digital piano or keyboard.");
+    return tr("Ausgeschaltet – schalte es ein, um mit deinem Keyboard oder Digitalpiano (Kabel oder Bluetooth) zu spielen.", "Off — turn it on to play with your keyboard or digital piano (cable or Bluetooth).");
   }
   if (_midi.status === "connecting") {
-    return tr("Verbinde mit MIDI … Erlaube den Zugriff, falls dein Browser nachfragt.", "Connecting to MIDI … Allow access if your browser asks.");
+    return tr("Verbinde mit deinem Keyboard … Erlaube den Zugriff, falls dein Browser nachfragt.", "Connecting to your keyboard … Allow access if your browser asks.");
   }
   const devs = getSelectedMidiDevices();
   if (devs.length === 0) {
     return _midi.transport === "native"
-      ? tr("Warte auf MIDI-Gerät … Schließe ein USB-Keyboard an oder verbinde dein Digitalpiano per Bluetooth.", "Waiting for MIDI device … Plug in a USB keyboard or connect your digital piano via Bluetooth.")
-      : tr("Warte auf MIDI-Gerät … Schließe ein USB-Keyboard an oder kopple dein Bluetooth-Piano in den Systemeinstellungen.", "Waiting for MIDI device … Plug in a USB keyboard or pair your Bluetooth piano in system settings.");
+      ? tr("Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel oder Bluetooth.", "Waiting for your keyboard … Switch it on and connect it with a USB cable or Bluetooth.")
+      : tr("Warte auf dein Keyboard … Schalte es ein und verbinde es per USB-Kabel – oder kopple es in den Bluetooth-Einstellungen deines Geräts.", "Waiting for your keyboard … Switch it on and connect it with a USB cable — or pair it in your device’s Bluetooth settings.");
   }
   if (devs.length === 1) {
     return tf("Verbunden: {name}", "Connected: {name}", { name: devs[0].name });
   }
-  return tf("{n} MIDI-Geräte verbunden", "{n} MIDI devices connected", { n: devs.length });
+  return tf("{n} Keyboards verbunden", "{n} keyboards connected", { n: devs.length });
 }
 
 function updateMidiLiveTesterUI(noteLabel, velocity, deviceName) {
@@ -1470,7 +1470,7 @@ function renderMidiBleDevicesUI() {
   if (scanBtn) {
     scanBtn.textContent = _midi.bleScanning
       ? tr("Suche stoppen", "Stop scan")
-      : tr("Bluetooth-MIDI-Instrument suchen", "Scan for Bluetooth MIDI instrument");
+      : tr("Keyboard per Bluetooth suchen", "Find keyboard via Bluetooth");
     scanBtn.classList.toggle("active", _midi.bleScanning);
   }
   const statusEl = document.getElementById("midiBleStatus");
@@ -1580,7 +1580,7 @@ function syncMidiSettingsUI(options = {}) {
 
   const tester = document.getElementById("midiLiveTester");
   if (tester && !_midi.lastEventText) {
-    tester.textContent = tr("Spiele eine Taste auf deinem MIDI-Instrument zum Testen …", "Press a key on your MIDI instrument to test …");
+    tester.textContent = tr("Drück zum Testen eine Taste auf deinem Keyboard …", "Press a key on your keyboard to test …");
   }
 
   // Offenes Geräte-Dropdown nicht während eines stillen Polling-Ticks schließen
@@ -1637,7 +1637,7 @@ function syncMidiStatusChips() {
     const show = Boolean(state?.currentView === "exercise" && ex && (enabled && isMidiSupportedForExercise(ex) || isMidiEx));
     exChip.classList.toggle("hidden", !show);
     exChip.classList.toggle("is-connected", connected);
-    exChip.innerHTML = `<span class="midi-dot" aria-hidden="true"></span><span>MIDI</span>`;
+    exChip.innerHTML = `<span class="midi-dot" aria-hidden="true"></span><span>${escapeHtml(tr("Keyboard", "Keyboard"))}</span>`;
     exChip.title = getMidiStatusSummaryText();
   }
 
@@ -1647,7 +1647,7 @@ function syncMidiStatusChips() {
     const showFp = Boolean(enabled);
     fpChip.classList.toggle("hidden", !showFp);
     fpChip.classList.toggle("is-connected", connected);
-    fpChip.innerHTML = `<span class="midi-dot" aria-hidden="true"></span><span>${escapeHtml(connected ? "MIDI" : tr("MIDI warten", "MIDI idle"))}</span>`;
+    fpChip.innerHTML = `<span class="midi-dot" aria-hidden="true"></span><span>${escapeHtml(connected ? tr("Keyboard", "Keyboard") : tr("Kein Keyboard", "No keyboard"))}</span>`;
     fpChip.title = getMidiStatusSummaryText();
   }
 }
@@ -1665,7 +1665,7 @@ function renderInlineMidiPopover() {
 
   pop.innerHTML = `
     <div class="midi-pop-row">
-      <span class="popover-label">${escapeHtml(tr("MIDI-Gerät:", "MIDI device:"))}</span>
+      <span class="popover-label">${escapeHtml(tr("Keyboard:", "Keyboard:"))}</span>
       <span class="midi-pop-status${connected ? " is-connected" : ""}">${escapeHtml(devLabel)}</span>
     </div>
     <div class="midi-pop-controls">
