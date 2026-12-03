@@ -2,6 +2,12 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Fixed**
+- **Home screen daily-round row**: the weekly-goal status (“Week: 2/3”) now comes first in the subtitle, so it is no longer cut off on narrow phones (it was hidden at 360 px width in most languages).
+- **Root Pad intervals on small screens**: the two volume sliders now stay side by side on narrow phones (≤ 350 px) and, in very flat landscape windows, shrink to a single compact row. After a wrong answer the stage keeps its status line instead of collapsing to a thin strip (e.g. 320×568 in Ukrainian, 568×320 landscape).
+
 ## 0.24.1-beta (Build 25) – 2026-12-02
 
 **Improved**

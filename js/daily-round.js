@@ -758,7 +758,8 @@ function renderHomeDailyRoundRow() {
     const goalPart = week.practicedCount >= goal
       ? tr("Wochenziel ✓", "Weekly goal ✓")
       : tf("Woche: {done}/{goal}", "Week: {done}/{goal}", { done: week.practicedCount, goal });
-    subText = `${subText} · ${goalPart}`;
+    // Wochenstand vorn: Wird die Zeile gekürzt, trifft es die gleichbleibende Beschreibung, nicht den Stand
+    subText = `${goalPart} · ${subText}`;
   }
   if (sub) sub.textContent = subText;
   btn.classList.toggle("is-done-today", Boolean(doneToday));

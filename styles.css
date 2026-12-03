@@ -14253,6 +14253,52 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   padding-top: 0.34rem;
   gap: 0.5rem;
 }
+/* Notreserve: Regler auch auf schmalen Phones (≤ 350 px) nebeneinander statt untereinander */
+#viewExercise.fit-3.fit-4 .drone-mix-strip {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.3rem;
+  padding-top: 0.28rem;
+}
+#viewExercise.fit-3.fit-4 .drone-mix-control {
+  gap: 0.08rem;
+}
+#viewExercise.fit-3.fit-4 .drone-mix-head {
+  font-size: 0.66rem;
+  line-height: 1.15;
+}
+/* Flaches Querformat (z. B. 568×320): Beschriftung & Regler je Spalte in einer Zeile, Prozentwert aus */
+@media (orientation: landscape) and (max-height: 400px) {
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-strip {
+    margin-top: 0.18rem;
+    padding-top: 0.18rem;
+    padding-bottom: 0.12rem;
+    gap: 0.55rem;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-control {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-head {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 48%;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-label {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-val {
+    display: none;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .drone-mix-control input[type="range"] {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+  }
+}
 #viewExercise.fit-1 .bottom-dock,
 #viewExercise.fit-2 .bottom-dock,
 #viewExercise.fit-3 .bottom-dock {
