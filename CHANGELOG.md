@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.25.1-beta (Build 27) – 2026-12-03
 
 **Improved**
 - **Knowledge hub and instrument guide tiles**: the coloured top stripes are gone; colour now only shows in the icon tile and follows the learning area, like the exercise and tool cards.
