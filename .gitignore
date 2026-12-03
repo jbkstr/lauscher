@@ -10,11 +10,12 @@ daw-sampling/
 samples/*
 !samples/mascot-bundle.js
 !samples/mascot-metal-bundle.js
+!samples/mascot-hd-bundle.js
 
 # Mobile-Bundle enthält alle Samples inline → nur lokal bauen (scripts/build-mobile-bundle.py)
 lauscher-mobile.html
 
-# Rohbilder aus Gemini (groß, nur Ausgangsmaterial; eingebaut wird über samples/mascot-bundle.js)
+# Rohbilder aus Gemini (groß, nur Ausgangsmaterial; eingebaut über samples/mascot-bundle.js bzw. scripts/build-mascot-hd.py)
 design/gemini-output/
 
 # Editoren & Tools

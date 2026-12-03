@@ -137,6 +137,9 @@
        (nicht erst, wenn alle Klang-Bundles und app.js geladen sind) -->
   <script src="samples/mascot-bundle.js"></script>
   <script src="samples/mascot-metal-bundle.js"></script>
+  <!-- HD-Posen (~1,4 MB) für große Anzeigen: lädt loadMascotHdBundle (js/catalogs.js) nach dem Start im Hintergrund.
+       Build-, Sync-, SW- und Prüfskripte finden die Datei über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
+  <script type="text/plain" data-lazy-mascot="hd" data-lazy-src="samples/mascot-hd-bundle.js"></script>
   <script>
     (function () {
       var isMetal = document.documentElement && document.documentElement.getAttribute("data-theme") === "metal";

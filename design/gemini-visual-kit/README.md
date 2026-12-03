@@ -54,5 +54,6 @@ Gemini hat Gems im November 2026 durch **Skills** ersetzt. Ein Skill ist ein Ord
 3. Claude Code bitten, sie einzubauen. Dabei passiert:
    - weißen Hintergrund freistellen, zuschneiden, auf 168 px verkleinern
    - neue Standard-Varianten in `samples/mascot-bundle.js` ergänzen
+   - danach `python3 scripts/build-mascot-hd.py` laufen lassen: baut aus denselben Originalen die scharfen 384-px-Versionen (`samples/mascot-hd-bundle.js`) für große Anzeigen. Originale deshalb in `design/gemini-output/` aufheben.
    - für Looks ein eigenes Bundle anlegen (wie `samples/mascot-metal-bundle.js`) und das Look-System (`MASCOT_LOOKS_ENABLED`, siehe `docs/ideas.md`) darauf umstellen
    - Projekt-Check, Mobile-Bundle und Android-Sync

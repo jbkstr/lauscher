@@ -80,6 +80,8 @@ document.addEventListener("DOMContentLoaded", () => {
   bindGlobalPointerInputTracker();
   hydrateMascotStaticSlots();
   startMascotAmbientRotation();
+  // Scharfe HD-Posen für große Maskottchen (Startseite, Konto, Fenster) im Hintergrund nachladen
+  loadMascotHdBundle();
   if (typeof applyStaticDomLanguage === "function") {
     applyStaticDomLanguage(state.settings.language);
   }

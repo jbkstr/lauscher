@@ -664,7 +664,7 @@ function openDailyRoundStart() {
   if (state.exam?.active || isDailyRoundActive()) return;
   _dailyRoundPendingPlan = buildDailyRoundPlan(getDailyRoundLength());
   const mascot = document.getElementById("dailyRoundMascot");
-  if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("idle");
+  if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("idle", false, { slot: "dailyRound" });
   showDailyRoundPane("start");
   renderDailyRoundStartPane();
   setModalVisibility("dailyRound");
@@ -720,7 +720,7 @@ function openDailyRoundSummary(summary) {
   if (!summary) return;
   _dailyRoundLastSummary = summary;
   const mascot = document.getElementById("dailyRoundMascot");
-  if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("happy");
+  if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("happy", false, { slot: "dailyRound" });
   const headline = document.getElementById("dailyRoundSummaryHeadline");
   if (headline) headline.textContent = tf("Trainierte Klänge: {n}", "Sounds trained: {n}", { n: summary.done });
   const notes = document.getElementById("dailyRoundSummaryNotes");

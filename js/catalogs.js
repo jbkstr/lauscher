@@ -63,6 +63,71 @@ function getMascotVariantsForMood(mood = "idle") {
   return fallback ? [fallback] : [];
 }
 
+// HD-Posen (samples/mascot-hd-bundle.js, 384 px aus den Gemini-Originalen) für große Anzeigen.
+// Die kleinen 168-px-Posen reichen bis ~56 CSS-px auf 3×-Displays (Übungsbühne, Einsingen, Tutorial);
+// diese Slots ziehen ihre Posen aus dem HD-Pool, sobald er geladen ist und die Stimmung dort vorkommt.
+const MASCOT_HD_SLOTS = new Set(["hero", "space", "break", "welcomeLang", "welcomeGreet", "dailyRound", "homework"]);
+let _mascotHdBundleLoad = null;
+
+function isMascotHdBundleReady() {
+  return typeof LAUSCHER_MASCOT_HD_VARIANTS !== "undefined";
+}
+
+function getMascotHdVariantsForMood(key) {
+  if (key === "logo" || !isMascotHdBundleReady()) return [];
+  const map = isMetalMascotThemeActive()
+    ? (typeof LAUSCHER_MASCOT_METAL_HD_VARIANTS !== "undefined" ? LAUSCHER_MASCOT_METAL_HD_VARIANTS : null)
+    : LAUSCHER_MASCOT_HD_VARIANTS;
+  return map && Array.isArray(map[key]) ? map[key].filter(Boolean) : [];
+}
+
+function wantsMascotHd(options) {
+  return Boolean(options?.hd || (options?.slot && MASCOT_HD_SLOTS.has(options.slot)));
+}
+
+// Lädt das HD-Bundle im Hintergrund nach (im Mobile-Bundle ist es schon eingebettet) und tauscht danach
+// die sichtbaren großen Maskottchen gegen HD-Posen derselben Stimmung.
+function loadMascotHdBundle() {
+  if (isMascotHdBundleReady()) return Promise.resolve(true);
+  if (_mascotHdBundleLoad) return _mascotHdBundleLoad;
+  const placeholder = typeof document !== "undefined"
+    ? document.querySelector("script[data-lazy-mascot][data-lazy-src]")
+    : null;
+  if (!placeholder) return Promise.resolve(false);
+  _mascotHdBundleLoad = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = placeholder.getAttribute("data-lazy-src");
+    script.async = true;
+    script.onload = () => {
+      const ok = isMascotHdBundleReady();
+      if (ok) refreshVisibleHdMascots();
+      resolve(ok);
+    };
+    script.onerror = () => resolve(false);
+    document.head.appendChild(script);
+  });
+  return _mascotHdBundleLoad;
+}
+
+function refreshVisibleHdMascots() {
+  if (typeof document === "undefined") return;
+  const specs = [
+    { id: "heroMascotSvg", slot: "hero", mood: "idle", showAccessory: true },
+    { id: "spaceMascotSvg", slot: "space", mood: "idle", showAccessory: true },
+    { id: "breakReminderMascot", slot: "break", mood: "break", showAccessory: true },
+    { id: "welcomeLangMascot", slot: "welcomeLang", mood: "idle", showAccessory: false },
+    { id: "welcomeGreetMascot", slot: "welcomeGreet", mood: "happy", showAccessory: false },
+    { id: "dailyRoundMascot", slot: "dailyRound", mood: "idle", showAccessory: false },
+    { id: "homeworkStartMascot", slot: "homework", mood: "happy", showAccessory: false }
+  ];
+  specs.forEach(({ id, slot, mood, showAccessory }) => {
+    const el = document.getElementById(id);
+    if (!el || !el.innerHTML.trim()) return;
+    const curMood = el.querySelector?.("svg[data-mascot-mood]")?.getAttribute("data-mascot-mood") || mood;
+    rotateMascotSlot(el, curMood, showAccessory, { slot, forceRotate: true, animate: true });
+  });
+}
+
 function pickNextMascotVariantIndex(bagKey, count) {
   if (count <= 1) return 0;
   let bag = _mascotRotationState.bags[bagKey];
@@ -99,7 +164,9 @@ function resetMascotSlot(slotName) {
 function getMascotAssetUri(mood = "idle", options = null) {
   const key = normalizeMascotMoodKey(mood);
   const useMetal = isMetalMascotThemeActive();
-  const variants = getMascotVariantsForMood(key);
+  const hdVariants = wantsMascotHd(options) ? getMascotHdVariantsForMood(key) : [];
+  const useHd = hdVariants.length > 0;
+  const variants = useHd ? hdVariants : getMascotVariantsForMood(key);
   if (variants.length === 0) return "";
   if (variants.length === 1) {
     if (options?.slot) {
@@ -119,7 +186,7 @@ function getMascotAssetUri(mood = "idle", options = null) {
     }
   }
 
-  const bagKey = (useMetal ? "metal:" : "std:") + key;
+  const bagKey = (useHd ? "hd:" : "") + (useMetal ? "metal:" : "std:") + key;
   const idx = pickNextMascotVariantIndex(bagKey, variants.length);
   const uri = variants[idx] || variants[0];
   if (slotName) {
