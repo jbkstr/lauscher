@@ -2623,7 +2623,7 @@ input, textarea, select, [contenteditable="true"] {
 .account-card {
   background-color: var(--surface-white);
   border: 1px solid var(--border-soft);
-  border-inline-end: 5px solid var(--sage);
+  /* Bewusst kein farbiger Seitenstreifen mehr – wie bei Übungs-, Werkzeug- und Wissenskarten. */
   border-radius: var(--radius-lg);
   padding: 0.85rem 0.95rem;
   margin-bottom: 0;
@@ -2631,14 +2631,6 @@ input, textarea, select, [contenteditable="true"] {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-}
-
-#spaceExamHistoryCard {
-  border-inline-end-color: var(--peach);
-}
-
-#spaceThemesCard {
-  border-inline-end-color: var(--lilac);
 }
 
 .account-hero-card {
