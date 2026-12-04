@@ -6084,6 +6084,13 @@ input, textarea, select, [contenteditable="true"] {
   inset: auto 0 0;
 }
 
+/* Posen aus getMascotSVG (z. B. Begrüßungsschritt) füllen die Bühne wie das Bild */
+.splash-mascot > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .splash-mascot-img {
   display: block;
   width: 100%;
@@ -6167,36 +6174,6 @@ input, textarea, select, [contenteditable="true"] {
   100% { opacity: 1; transform: translateX(-50%) scaleX(1); }
 }
 
-/* Kreis-Badge & Ringe des Begrüßungs-Schritts im Willkommens-Assistenten (.welcome-mascot-stage) */
-.splash-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.splash-ring-1 {
-  border: 2px solid var(--sage);
-  animation: splashPulse 1.15s cubic-bezier(0.18, 0.8, 0.3, 1) 0.12s both;
-}
-
-.splash-ring-2 {
-  border: 2px solid var(--lilac);
-  animation: splashPulse 1.15s cubic-bezier(0.18, 0.8, 0.3, 1) 0.28s both;
-}
-
-@keyframes splashBadgePop {
-  0%   { opacity: 0; transform: scale(0.55) translateY(10px); }
-  70%  { opacity: 1; transform: scale(1.06) translateY(-2px); }
-  100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-@keyframes splashPulse {
-  0%   { opacity: 0; transform: scale(0.82); }
-  30%  { opacity: 0.85; }
-  100% { opacity: 0; transform: scale(1.42); }
-}
-
 @keyframes splashWaveIn {
   0%   { opacity: 0; transform: translateX(-3px) scale(0.85); }
   60%  { opacity: 0.95; transform: translateX(0) scale(1); }
@@ -6215,9 +6192,7 @@ input, textarea, select, [contenteditable="true"] {
   .splash-wave-1,
   .splash-wave-2,
   .splash-title,
-  .splash-sub,
-  .splash-ring-1,
-  .splash-ring-2 {
+  .splash-sub {
     animation: none !important;
     opacity: 1 !important;
   }
@@ -6627,45 +6602,14 @@ input, textarea, select, [contenteditable="true"] {
   animation: welcomeGreetIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.welcome-mascot-stage {
-  position: relative;
-  width: 92px;
-  height: 92px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.72rem;
-}
-
-.welcome-mascot-stage.is-greet {
-  width: 118px;
-  height: 118px;
-  margin-bottom: 0.92rem;
-}
-
-.welcome-mascot-badge {
-  width: 82px;
-  height: 82px;
-  border-radius: 50%;
-  background-color: var(--sage);
-  border: 2px solid var(--border-soft);
-  box-shadow: 0 10px 24px rgba(46, 111, 78, 0.15);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-  animation: splashBadgePop 0.55s cubic-bezier(0.22, 1.28, 0.36, 1) both;
-}
-
-.welcome-mascot-badge.is-greet {
-  width: 98px;
-  height: 98px;
-}
-
-.welcome-mascot-badge.is-greet svg {
-  width: 72px;
-  height: 72px;
+/* Erste (Sprache) und letzte Seite (Begrüßung): Lauschebär frei und groß wie im Startbildschirm
+   (.splash-mascot-stage), etwas kleiner, damit Sprachliste bzw. Knöpfe sichtbar bleiben */
+.splash-mascot-stage.welcome-lang-stage,
+.splash-mascot-stage.welcome-greet-stage {
+  --splash-mascot-size: 150px;
+  --splash-mascot-size: clamp(96px, min(44vw, 25vh), 180px);
+  --splash-mascot-size: clamp(96px, min(44vw, 25svh), 180px);
+  margin-bottom: 0.4rem;
 }
 
 .welcome-brand-title {
@@ -6853,7 +6797,6 @@ input, textarea, select, [contenteditable="true"] {
   .welcome-step {
     transition-duration: 0.16s !important;
   }
-  .welcome-mascot-badge,
   .welcome-lang-btn,
   .welcome-step-greet,
   #viewHome.home-welcome-enter {
@@ -24076,15 +24019,11 @@ html.is-pinch-zoomed .view-container {
     max-width: 780px;
   }
 
-  .welcome-mascot-stage {
-    width: 64px;
-    height: 64px;
-    margin-bottom: 0.4rem;
-  }
-
-  .welcome-mascot-badge {
-    width: 58px;
-    height: 58px;
+  .splash-mascot-stage.welcome-lang-stage,
+  .splash-mascot-stage.welcome-greet-stage {
+    --splash-mascot-size: 84px;
+    --splash-mascot-size: clamp(72px, 26svh, 110px);
+    margin-bottom: 0.2rem;
   }
 
   .welcome-step-title {

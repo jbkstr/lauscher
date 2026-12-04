@@ -290,7 +290,6 @@ function renderWelcomeGreetStep() {
 
   if (greetMascot) {
     greetMascot.innerHTML = getMascotSVG("happy", false, { slot: "welcomeGreet" });
-    greetMascot.classList.add("mascot-happy-hop");
   }
   const userName = String(state.profile?.name || "").trim();
   if (greetTitle) {
@@ -535,7 +534,7 @@ function openFirstRunOnboarding() {
   }
   bindWelcomeOnboardingControls();
   const langMascot = document.getElementById("welcomeLangMascot");
-  if (langMascot) langMascot.innerHTML = getMascotSVG("idle", false, { slot: "welcomeLang" });
+  if (langMascot) renderSplashMascotInto(langMascot);
   renderWelcomeLanguageList();
   applyThemeAndAppearance();
   renderWelcomeProfileStep();

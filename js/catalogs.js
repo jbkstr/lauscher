@@ -66,7 +66,7 @@ function getMascotVariantsForMood(mood = "idle") {
 // HD-Posen (samples/mascot-hd-bundle.js, 384 px aus den Gemini-Originalen) für große Anzeigen.
 // Die kleinen 168-px-Posen reichen bis ~56 CSS-px auf 3×-Displays (Übungsbühne, Einsingen, Tutorial);
 // diese Slots ziehen ihre Posen aus dem HD-Pool, sobald er geladen ist und die Stimmung dort vorkommt.
-const MASCOT_HD_SLOTS = new Set(["hero", "space", "break", "welcomeLang", "welcomeGreet", "dailyRound", "homework"]);
+const MASCOT_HD_SLOTS = new Set(["hero", "space", "break", "welcomeGreet", "dailyRound", "homework"]);
 let _mascotHdBundleLoad = null;
 
 function isMascotHdBundleReady() {
@@ -115,7 +115,6 @@ function refreshVisibleHdMascots() {
     { id: "heroMascotSvg", slot: "hero", mood: "idle", showAccessory: true },
     { id: "spaceMascotSvg", slot: "space", mood: "idle", showAccessory: true },
     { id: "breakReminderMascot", slot: "break", mood: "break", showAccessory: true },
-    { id: "welcomeLangMascot", slot: "welcomeLang", mood: "idle", showAccessory: false },
     { id: "welcomeGreetMascot", slot: "welcomeGreet", mood: "happy", showAccessory: false },
     { id: "dailyRoundMascot", slot: "dailyRound", mood: "idle", showAccessory: false },
     { id: "homeworkStartMascot", slot: "homework", mood: "happy", showAccessory: false }
@@ -208,7 +207,6 @@ function refreshAllVisibleMascotsForTheme(force = false) {
     { id: "stageMascotWrap", slot: "stage", defaultMood: "idle", showAccessory: false },
     { id: "warmupMascotWrap", slot: "warmup", defaultMood: "idle", showAccessory: false },
     { id: "breakReminderMascot", slot: "break", defaultMood: "break", showAccessory: true },
-    { id: "welcomeLangMascot", slot: "welcomeLang", defaultMood: "idle", showAccessory: false },
     { id: "welcomeGreetMascot", slot: "welcomeGreet", defaultMood: "happy", showAccessory: false }
   ];
 
@@ -219,6 +217,10 @@ function refreshAllVisibleMascotsForTheme(force = false) {
     const mood = curSvg?.getAttribute("data-mascot-mood") || defaultMood;
     rotateMascotSlot(el, mood, showAccessory, { slot, forceRotate: true, animate: true });
   });
+
+  // Großer Lauschebär auf der ersten Seite des Willkommens-Assistenten (Startbildschirm-Posen)
+  const welcomeLang = document.getElementById("welcomeLangMascot");
+  if (welcomeLang && welcomeLang.innerHTML.trim()) renderSplashMascotInto(welcomeLang);
 }
 
 function rotateMascotSlot(elOrId, mood = "idle", showAccessory = false, options = null) {
@@ -355,6 +357,47 @@ function getMascotAccessorySVG(activeAccessories = []) {
     `;
   }
   return accessoryMarkup;
+}
+
+// Großer, freigestellter Lauschebär wie im Startbildschirm: lauschende Posen in 576 px aus
+// samples/mascot-splash-bundle.js (lädt früh, ist also schon beim Erststart scharf), mit Schallwellen am Ohr.
+// Genutzt von der ersten Seite des Willkommens-Assistenten (#welcomeLangMascot); den Startbildschirm selbst
+// füllt das Inline-Skript in index.html, bevor dieses Skript lädt. Die Pose bleibt je Look fest, damit sie
+// beim Zurückblättern nicht wechselt. Ohne Datei springt eine kleine lauschende Pose ein (.is-lowres).
+const _splashMascotPoseIndex = {};
+
+function getSplashMascotPose() {
+  const bundle = typeof LAUSCHER_MASCOT_SPLASH !== "undefined" ? LAUSCHER_MASCOT_SPLASH : null;
+  if (!bundle) return null;
+  const look = isMetalMascotThemeActive() && Array.isArray(bundle.metal) && bundle.metal.length > 0 ? "metal" : "standard";
+  const pool = Array.isArray(bundle[look]) ? bundle[look].filter(p => p && p.src) : [];
+  if (pool.length === 0) return null;
+  if (!Number.isInteger(_splashMascotPoseIndex[look]) || !pool[_splashMascotPoseIndex[look]]) {
+    _splashMascotPoseIndex[look] = Math.floor(Math.random() * pool.length);
+  }
+  return pool[_splashMascotPoseIndex[look]];
+}
+
+function renderSplashMascotInto(host) {
+  if (!host) return false;
+  const pose = getSplashMascotPose();
+  if (!pose) {
+    const uri = getMascotAssetUri("listening");
+    if (!uri) return false;
+    host.classList.add("is-lowres");
+    host.innerHTML = `<img class="splash-mascot-img" src="${uri}" alt="" draggable="false">`;
+    return true;
+  }
+  const wave = Array.isArray(pose.wave) ? pose.wave : [80, 18];
+  host.classList.remove("is-lowres");
+  host.style.setProperty("--splash-wave-x", `${Number(wave[0]) || 80}%`);
+  host.style.setProperty("--splash-wave-y", `${Number(wave[1]) || 18}%`);
+  host.innerHTML = `<img class="splash-mascot-img" src="${pose.src}" alt="" draggable="false">`
+    + `<svg class="splash-waves" viewBox="0 0 20 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">`
+    + `<path class="splash-wave splash-wave-1" d="M4 7 C7.6 10 7.6 14 4 17" stroke-width="2.2" stroke-linecap="round"/>`
+    + `<path class="splash-wave splash-wave-2" d="M9.5 3 C15.6 8 15.6 16 9.5 21" stroke-width="2" stroke-linecap="round"/>`
+    + `</svg>`;
+  return true;
 }
 
 function hydrateMascotStaticSlots() {
