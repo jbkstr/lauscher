@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.28.3-beta (Build 33) – 2026-12-04
 
 **Fixed**
 - **Sound waves back to size**: on the start screen and the first page of the welcome wizard, the little sound waves next to Lauscher's ear were drawn as large as the whole mascot.
