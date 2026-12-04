@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.28.2-beta (Build 32) – 2026-12-04
 
 **Improved**
 - **Welcome wizard to match the start screen**: the first page (language choice) and the last page (greeting) of the welcome wizard now also show Lauscher large and free instead of the small round badge – listening with sound waves at his ear at the start, cheering at the end.
