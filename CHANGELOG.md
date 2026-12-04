@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Follows your device from the start**: on first launch (and after a full app reset) Lauscher now uses your system's light or dark mode right away, so the welcome wizard no longer opens bright on a phone set to dark mode. The appearance setting starts on “System”; existing settings stay as they are.
+
 ## 0.28.4-beta (Build 34) – 2026-12-04
 
 **Improved**

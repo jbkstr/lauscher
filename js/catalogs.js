@@ -1275,7 +1275,8 @@ function loadVisualPrefs() {
     const raw = localStorage.getItem(VISUAL_PREFS_STORAGE_KEY);
     if (!raw) {
       const hasProfile = Boolean(localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY));
-      return { appearance: "light", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, onboardingDone: hasProfile, explorerMode: false, explorerPinHash: "" };
+      // Erststart: Hell/Dunkel des Systems übernehmen (bestehende Profile bleiben bei „Hell“)
+      return { appearance: hasProfile ? "light" : "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, onboardingDone: hasProfile, explorerMode: false, explorerPinHash: "" };
     }
     const parsed = JSON.parse(raw);
     const pinHash = typeof parsed?.explorerPinHash === "string" && /^v1:[0-9a-f]{16}$/.test(parsed.explorerPinHash)

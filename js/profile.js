@@ -2896,7 +2896,8 @@ function performFullAppReset() {
   if (typeof renderStageStreakUI === "function") renderStageStreakUI();
 
   state.profile = createDefaultProfile();
-  state.settings.appearance = "light";
+  // Wie beim Erststart: Hell/Dunkel des Systems übernehmen
+  state.settings.appearance = "system";
   state.settings.theme = "waldlichtung";
   state.settings.language = "de";
   state.settings.autoNextAfterCorrect = true;
