@@ -13010,10 +13010,16 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 /* =====================================================
    METRONOM-ANSICHT (#viewMetronome)
    ===================================================== */
+/* Kopfkarte im gleichen Verlauf wie Bordun, Klang-Labor & Griffbrett; läuft das Metronom, wechselt sie (wie Bordun) auf Pfirsich */
 .metro-hero-card {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+  background: linear-gradient(155deg, var(--surface-white) 0%, var(--sage-soft) 100%);
+}
+
+.metro-hero-card.is-playing {
+  background: linear-gradient(155deg, var(--surface-white) 0%, var(--peach-soft) 100%);
 }
 
 .metro-top-row {
@@ -15146,12 +15152,18 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   gap: 0.7rem;
 }
 
+/* Kopfkarte im gleichen Verlauf wie Bordun, Klang-Labor & Griffbrett; hört der Tuner zu, wechselt sie (wie Bordun) auf Pfirsich */
 .tuner-main-card {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
   padding: 0.8rem 0.85rem 0.85rem;
+  background: linear-gradient(155deg, var(--surface-white) 0%, var(--sage-soft) 100%);
+}
+
+.tuner-main-card.is-playing {
+  background: linear-gradient(155deg, var(--surface-white) 0%, var(--peach-soft) 100%);
 }
 
 .tuner-display {

@@ -1405,6 +1405,7 @@ function syncTunerStartButton() {
   btn.textContent = _tuner.running ? tr("Tuner stoppen", "Stop tuner") : tr("Tuner starten", "Start tuner");
   btn.classList.toggle("btn-stop", _tuner.running);
   btn.disabled = _tuner.starting;
+  btn.closest(".tuner-main-card")?.classList.toggle("is-playing", _tuner.running);
 }
 
 // ---------- Mikrofon ----------

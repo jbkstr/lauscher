@@ -108,6 +108,7 @@ function syncMetronomeTransportUI() {
     playBtn.classList.toggle("is-playing", running);
     playBtn.classList.toggle("btn-stop", running);
   }
+  document.querySelector("#viewMetronome .metro-hero-card")?.classList.toggle("is-playing", running);
   const track = document.getElementById("metroPendulumTrack");
   if (track) {
     track.classList.toggle("is-running", running);
