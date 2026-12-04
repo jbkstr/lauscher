@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.29.0-beta (Build 35) – 2026-12-04
 
 **Added**
 - **Gentle refreshers for mastered levels**: levels you've mastered now come back after growing breaks – 7, 14, 30, 60 and finally 120 days. When one is due, the daily round opens with a short “Refresher” part instead of the warm-up; get at least 4 of 5 right on the first try and the next break gets longer, otherwise it simply comes back in a week. Your checkmark always stays. On the level tiles a due level shows a lighter, hollow checkmark, and a calm note above the tiles takes you straight to it. Levels you mastered before this update are spread over the next three weeks, so nothing piles up at once.
