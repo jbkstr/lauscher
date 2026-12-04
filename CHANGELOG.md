@@ -4,7 +4,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
-**New**
+**Added**
 - **Gentle refreshers for mastered levels**: levels you've mastered now come back after growing breaks – 7, 14, 30, 60 and finally 120 days. When one is due, the daily round opens with a short “Refresher” part instead of the warm-up; get at least 4 of 5 right on the first try and the next break gets longer, otherwise it simply comes back in a week. Your checkmark always stays. On the level tiles a due level shows a lighter, hollow checkmark, and a calm note above the tiles takes you straight to it. Levels you mastered before this update are spread over the next three weeks, so nothing piles up at once.
 - **Repeat exams, if you like**: once you pass a category exam with at least 80 %, the exam card asks after 30 days whether you fancy a repeat – then after 90 and 180 days. Passing the repeat earns a small “Repeat passed” badge; if it doesn't go so well, it simply asks again in 30 days. Exams you passed before this update are picked up from your history. Clearing the exam history also clears these reminders.
 
