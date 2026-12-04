@@ -8592,7 +8592,8 @@ body,
   content: "";
   width: 7px;
   height: 7px;
-  border-inline-end: 2px solid currentColor;
+  /* physisch rechts statt inline-end: sonst zeigt der Pfeil in RTL zur Seite statt auf/ab */
+  border-right: 2px solid currentColor;
   border-bottom: 2px solid currentColor;
   transform: rotate(45deg);
   transition: transform 0.16s ease;
@@ -8610,6 +8611,155 @@ body,
 
 .settings-sub-field {
   margin-top: 0.72rem;
+}
+
+/* App-Einstellungen (#settingsBackdrop): ruhiger, einheitlicher vertikaler Rhythmus.
+   Drei Abstands-Stufen: Gruppe (Übungen, Sprache, Optik …) > Abschnitt (mit Trennlinie)
+   > Unterfeld. Bewusst auf das Einstellungs-Fenster begrenzt – der Mixer und der
+   Willkommens-Assistent nutzen dieselben Klassen, bleiben aber kompakt. */
+#settingsBackdrop {
+  --settings-group-gap: 1.75rem;
+  --settings-section-gap: 1.3rem;
+  --settings-field-gap: 1.1rem;
+  --settings-label-gap: 0.5rem;
+}
+
+#settingsBackdrop .modal-body {
+  gap: var(--settings-group-gap);
+  padding-bottom: 1.5rem;
+}
+
+#settingsBackdrop .settings-accordion {
+  margin-bottom: 0;
+}
+
+#settingsBackdrop .settings-accordion-body {
+  padding-top: 0;
+}
+
+#settingsBackdrop .settings-group-label {
+  padding: 0.3rem 0 0.6rem;
+  border-bottom: 1.5px solid var(--border-strong);
+  margin-bottom: var(--settings-section-gap);
+}
+
+#settingsBackdrop .settings-accordion:not([open]) > .settings-group-label {
+  margin-bottom: 0;
+}
+
+/* Abschnittstitel klar unter dem Gruppen-Label: normale Schreibung, dunkler */
+#settingsBackdrop .settings-section h4 {
+  font-size: 0.9rem;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--raccoon-dark);
+  margin-bottom: 0.3rem;
+}
+
+/* Abschnitte innerhalb einer Gruppe: Luft und feine Trennlinie. Ausgeblendete
+   Abschnitte (.hidden) zählen nicht – die Linie erscheint nur zwischen sichtbaren. */
+#settingsBackdrop .settings-accordion-body > .settings-section:not(.hidden) ~ .settings-section {
+  margin-top: var(--settings-section-gap);
+  padding-top: var(--settings-section-gap);
+  border-top: 1px solid var(--border-soft);
+}
+
+#settingsBackdrop .settings-hint {
+  line-height: 1.45;
+  margin-bottom: 0.8rem;
+}
+
+#settingsBackdrop .settings-section > h4 + .settings-hint {
+  margin-top: 0;
+}
+
+/* Abschnitt ohne Hinweistext (z. B. „Über die App“): Titel nicht ans Element kleben */
+#settingsBackdrop .settings-section > h4 + :not(.settings-hint) {
+  margin-top: 0.5rem;
+}
+
+#settingsBackdrop .settings-hint:last-child {
+  margin-bottom: 0;
+}
+
+/* Erklärung unter einem Schalter gehört sichtbar zu ihm: näher dran als das nächste Feld */
+#settingsBackdrop .btn-group + .settings-hint {
+  margin-top: 0.6rem;
+}
+
+#settingsBackdrop .settings-section .account-label {
+  display: block;
+  line-height: 1.35;
+  margin-bottom: var(--settings-label-gap);
+}
+
+#settingsBackdrop .settings-section .settings-sub-hint {
+  margin-top: calc(var(--settings-label-gap) * -0.5);
+  margin-bottom: 0.65rem;
+}
+
+#settingsBackdrop .settings-sub-field,
+#settingsBackdrop .tap-latency-calib,
+#settingsBackdrop .explorer-pin-settings-box,
+#settingsBackdrop .midi-live-tester:not(:empty) {
+  margin-top: var(--settings-field-gap);
+}
+
+#settingsBackdrop .reminder-time-heading {
+  margin-top: var(--settings-field-gap);
+}
+
+/* Unterfelder bringen ihren Abstand selbst mit, sonst addieren sich Lücke & Rand */
+#settingsBackdrop .midi-options-wrap {
+  margin-top: 0;
+  gap: 0;
+}
+
+#settingsBackdrop .midi-device-head {
+  margin-bottom: var(--settings-label-gap);
+}
+
+#settingsBackdrop .midi-device-head .account-label {
+  margin-bottom: 0;
+}
+
+#settingsBackdrop .tap-latency-val {
+  font-size: 0.95rem;
+}
+
+/* Zeit-Vorgaben gleichmäßig in einer Reihe statt einzelner Nachzügler in Zeile 2 */
+#settingsBackdrop .break-preset-row,
+#settingsBackdrop .reminder-time-presets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+#settingsBackdrop .break-preset-row .k-filter-pill,
+#settingsBackdrop .reminder-time-presets .k-filter-pill {
+  min-width: 0;
+  min-height: 34px;
+  padding-inline: 0.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Reset & „Über die App“: gleiche Linie-plus-Luft wie die Abschnitte */
+#settingsBackdrop .settings-reset-section,
+#settingsBackdrop .settings-about-section {
+  padding-top: var(--settings-section-gap);
+}
+
+/* Flaches Querformat: Rhythmus beibehalten, nur etwas enger */
+@media (max-height: 540px) {
+  #settingsBackdrop {
+    --settings-group-gap: 1.35rem;
+    --settings-section-gap: 1rem;
+    --settings-field-gap: 0.9rem;
+  }
 }
 
 /* Rhythmus: Tap-Verzögerung einmessen */
