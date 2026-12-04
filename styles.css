@@ -6084,8 +6084,9 @@ input, textarea, select, [contenteditable="true"] {
   inset: auto 0 0;
 }
 
-/* Posen aus getMascotSVG (z. B. Begrüßungsschritt) füllen die Bühne wie das Bild */
-.splash-mascot > svg {
+/* Posen aus getMascotSVG (z. B. Begrüßungsschritt) füllen die Bühne wie das Bild.
+   Nur diese SVGs (data-mascot-mood), nicht die Schallwellen (.splash-waves), die sonst bühnengroß würden. */
+.splash-mascot > svg[data-mascot-mood] {
   display: block;
   width: 100%;
   height: 100%;
