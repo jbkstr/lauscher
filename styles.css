@@ -2528,6 +2528,61 @@ input, textarea, select, [contenteditable="true"] {
   border-color: var(--sage-strong);
 }
 
+/* Auffrischen fällig (Wiederholen mit wachsenden Abständen): Häkchen bleibt, wird nur hohl & blasser */
+.node-progress-mark.is-mastered.is-refresh {
+  background-color: var(--surface-white);
+  color: var(--sage-strong);
+  box-shadow: inset 0 0 0 2px var(--sage-strong);
+  opacity: 0.8;
+}
+
+.subpage-node-btn.is-mastered.is-refresh {
+  border-color: var(--sage);
+}
+
+/* Hinweis über den Stufen-Kacheln (renderNodeRefreshHint in js/categories.js) */
+.node-refresh-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.75rem;
+  padding-block: 0.55rem;
+  padding-inline: 0.85rem 0.6rem;
+  border: 1.5px dashed var(--sage-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-soft);
+}
+
+.node-refresh-hint-text {
+  flex: 1 1 12rem;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--raccoon-dark);
+}
+
+.node-refresh-hint-btn {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 0.3rem 0.9rem;
+  border: 1.5px solid var(--sage-strong);
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-white);
+  color: var(--raccoon-dark);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .node-refresh-hint-btn:hover {
+    background-color: var(--sage);
+  }
+}
+
 /* „Als Nächstes“: wie die Einsteiger-Markierung, aber nur umrandet */
 .node-next-badge {
   margin-top: auto;
@@ -11326,6 +11381,19 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   margin-top: 2px;
 }
 
+/* Wiederholungsprüfung fällig (js/exam.js, getDueExamRefreshLevels) */
+.category-exam-refresh {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 2px 9px;
+  border: 1.5px dashed var(--sage-strong);
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--raccoon-dark);
+}
+
 .category-exam-cta {
   font-size: 0.78rem;
   font-weight: 800;
@@ -11568,6 +11636,27 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   line-height: 1.4;
   color: var(--raccoon-mid);
   margin: 0;
+}
+
+.exam-level-refresh-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 6px 10px;
+  border: 1.5px dashed var(--sage-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-soft);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--raccoon-dark);
+}
+
+.exam-level-refresh-note .exam-svg-icon {
+  flex: 0 0 auto;
+  margin-top: 1px;
+  color: var(--sage-strong);
 }
 
 .exam-level-modes {
@@ -11867,6 +11956,12 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   background: var(--peach-soft);
   color: var(--peach-strong);
   border: 1px solid var(--peach);
+}
+
+.exam-new-best-pill.is-refresh {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  border-color: var(--sage);
 }
 
 .exam-result-score {
@@ -26766,7 +26861,7 @@ html.is-pinch-zoomed .view-container {
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
-    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn) {
+    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn) {
     position: relative;
   }
 
@@ -26774,7 +26869,7 @@ html.is-pinch-zoomed .view-container {
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
-    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn)::before {
+    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn)::before {
     content: "";
     position: absolute;
     top: 50%;

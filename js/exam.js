@@ -72,6 +72,56 @@ function getCategoryBestExamPercent(categoryKey, levelId = null) {
   return best;
 }
 
+// ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Format in js/catalogs.js) ----------
+// Bestanden (ab EXAM_REFRESH_PASS_PERCENT) → nach 30 Tagen fragt die Prüfungskarte sanft nach einer Wiederholung,
+// nach jeder bestandenen Wiederholung später (90, dann 180 Tage). Eine nicht bestandene Wiederholung zählt nicht
+// als Durchfallen: Sie fängt nur wieder bei 30 Tagen an. Freiwillige Prüfungen vor dem Fällig-Tag verschieben
+// den nächsten Termin (bestanden) bzw. ändern nichts (nicht bestanden).
+
+/** Neuer Eintrag [stufe, fällig-tag, bestanden-tag] nach einer Prüfung (null = kein Eintrag) */
+function getNextExamRefreshState(prev, percent, today) {
+  const intervals = EXAM_REFRESH_INTERVAL_DAYS;
+  const passed = Number(percent) >= EXAM_REFRESH_PASS_PERCENT;
+  if (!Array.isArray(prev)) return passed ? [0, today + intervals[0], today] : null;
+  const [stage, due, passedDay] = prev;
+  const isDue = today >= due;
+  if (passed) {
+    const next = isDue ? Math.min(intervals.length - 1, stage + 1) : stage;
+    return [next, today + intervals[next], today];
+  }
+  return isDue ? [0, today + intervals[0], passedDay] : prev;
+}
+
+/** Nach einer abgeschlossenen Prüfung aufrufen; true = fällige Wiederholung bestanden */
+function recordExamRefreshResult(categoryKey, levelId, percent) {
+  if (!state?.profile) return false;
+  const key = getExamRefreshKey(categoryKey, levelId);
+  if (!getExamRefreshPreset(key)) return false;
+  if (!state.profile.examRefresh || typeof state.profile.examRefresh !== "object" || Array.isArray(state.profile.examRefresh)) {
+    state.profile.examRefresh = {};
+  }
+  const today = getLevelStatsDay();
+  const prev = state.profile.examRefresh[key] || null;
+  const next = getNextExamRefreshState(prev, percent, today);
+  if (next) state.profile.examRefresh[key] = next;
+  return Boolean(prev && today >= prev[1] && Number(percent) >= EXAM_REFRESH_PASS_PERCENT);
+}
+
+/** Fällige Wiederholungen einer Kategorie (nur sichtbare Stufen), am längsten fällige zuerst */
+function getDueExamRefreshLevels(categoryKey) {
+  const all = state?.profile?.examRefresh;
+  const cat = EXAM_CATEGORY_LEVELS[categoryKey];
+  if (!all || !cat) return [];
+  if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return [];
+  const presets = typeof filterExplorerExamPresets === "function" ? filterExplorerExamPresets(categoryKey, cat.presets) : cat.presets;
+  const today = getLevelStatsDay();
+  return presets
+    .map(preset => ({ preset, rec: all[getExamRefreshKey(categoryKey, preset.id)] }))
+    .filter(item => Array.isArray(item.rec) && today >= item.rec[1])
+    .map(item => ({ preset: item.preset, dueDay: item.rec[1], daysSincePass: today - item.rec[2] }))
+    .sort((a, b) => a.dueDay - b.dueDay);
+}
+
 function formatExamDuration(sec) {
   const clean = Math.max(0, Math.round(Number(sec) || 0));
   const mins = Math.floor(clean / 60);
@@ -134,6 +184,9 @@ function getExamIconSVG(kind, size = 16) {
   }
   if (kind === "play") {
     return `${open}<path d="M7.5 5.8 18.2 12 7.5 18.2V5.8Z" fill="currentColor" fill-opacity="0.22"/></svg>`;
+  }
+  if (kind === "refresh") {
+    return `${open}<path d="M19.2 11.5a7.2 7.2 0 0 1-12.6 4.3"/><path d="M4.8 12.5a7.2 7.2 0 0 1 12.6-4.3"/><path d="M17.8 4.4v4h-4"/><path d="M6.2 19.6v-4h4"/></svg>`;
   }
   if (kind === "compare") {
     return `${open}<path d="M15.8 4.8 19.5 8.5l-3.7 3.7"/><path d="M19.2 8.5H5.5"/><path d="M8.2 19.2 4.5 15.5l3.7-3.7"/><path d="M4.8 15.5h13.7"/></svg>`;
@@ -317,8 +370,18 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     ? `<span class="exam-best-pill">${getExamIconSVG("star", 12)}<span>${escapeHtml(tf("Bestwert: {pct}%", "Best: {pct}%", { pct: catBest }))}</span></span>`
     : "";
 
+  const dueRefresh = new Map(getDueExamRefreshLevels(categoryKey).map(item => [item.preset.id, item]));
+
   const renderPresetCard = (preset) => {
     const levelBest = getCategoryBestExamPercent(categoryKey, preset.id);
+    const refreshItem = dueRefresh.get(preset.id);
+    const refreshHtml = refreshItem
+      ? `<p class="exam-level-refresh-note">${getExamIconSVG("refresh", 13)}<span>${escapeHtml(tf(
+        "Vor {n} Tagen bestanden – Lust auf eine Wiederholung?",
+        "Passed {n} days ago – fancy a repeat?",
+        { n: refreshItem.daysSincePass }
+      ))}</span></p>`
+      : "";
     const bestHtml = levelBest !== null
       ? `<span class="exam-best-pill">${getExamIconSVG("star", 12)}<span>${escapeHtml(tf("Bestwert: {pct}%", "Best: {pct}%", { pct: levelBest }))}</span></span>`
       : "";
@@ -343,6 +406,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
             </div>
             <h3 class="exam-level-title">${escapeHtml(tr(preset.title.de, preset.title.en))}</h3>
             <p class="exam-level-desc">${escapeHtml(tr(preset.desc.de, preset.desc.en))}</p>
+            ${refreshHtml}
           </div>
         </div>
         ${customBoxHtml}
@@ -2548,10 +2612,12 @@ function completeCategoryExam() {
     reviewItems: exam.questions
   });
 
+  let refreshPassed = false;
   if (entry) {
     if (!Array.isArray(state.profile.examHistory)) state.profile.examHistory = [];
     state.profile.examHistory.unshift(entry);
     state.profile.examHistory = state.profile.examHistory.slice(0, 25);
+    refreshPassed = recordExamRefreshResult(exam.categoryKey, exam.levelId, percent);
     saveUserProfile(state.profile);
   }
   if (typeof recordAchievementEvent === "function") {
@@ -2570,6 +2636,7 @@ function completeCategoryExam() {
   openExamResultView(entry?.id || null, {
     entryObj: entry,
     isNewBest: isNewBest,
+    refreshPassed,
     returnView: "exam-setup"
   });
 }
@@ -2585,6 +2652,7 @@ function openExamResultView(examId, options = {}) {
   state.examResultReturnView = options.returnView || state.examResultReturnView || "exam-setup";
   state.examResultReviewFilter = "all";
   state.activeExamIsNewBest = Boolean(options.isNewBest);
+  state.activeExamRefreshPassed = Boolean(options.refreshPassed);
 
   renderExamResultView();
   switchView("exam-result", {
@@ -2711,6 +2779,10 @@ function renderExamResultView() {
     ? `<span class="exam-new-best-pill">${getExamIconSVG("star", 13)}<span>${escapeHtml(tr("Neuer Bestwert!", "New Best!"))}</span></span>`
     : "";
 
+  const refreshBadge = state.activeExamRefreshPassed
+    ? `<span class="exam-new-best-pill is-refresh">${getExamIconSVG("refresh", 13)}<span>${escapeHtml(tr("Wiederholung bestanden", "Repeat passed"))}</span></span>`
+    : "";
+
   container.innerHTML = `
     <section class="exam-result-hero ${badge.tierCls}">
       <h2 class="exam-result-hero-heading">${escapeHtml(tr("Prüfungsübersicht", "Exam Overview"))}</h2>
@@ -2718,6 +2790,7 @@ function renderExamResultView() {
       <div class="exam-result-badge-row">
         <span class="exam-badge-pill ${badge.emblemCls}">${escapeHtml(badge.title)}</span>
         ${newBestBadge}
+        ${refreshBadge}
       </div>
       <div class="exam-result-score">${entry.percent}%</div>
       <h3 class="exam-result-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} • ${levelTitle}`)}</h3>
@@ -3223,6 +3296,7 @@ function confirmClearExamHistory() {
   state.examHistoryShowAll = false;
   if (state.profile) {
     state.profile.examHistory = [];
+    state.profile.examRefresh = {}; // mit dem Verlauf auch die Wiederholungs-Erinnerungen
     saveUserProfile(state.profile);
   }
   renderExamHistoryCard();

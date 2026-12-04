@@ -790,8 +790,8 @@ runTest("Stufen-Marker: geübt, sicher ab 17/20 an 2 Tagen, Rückschritt erst un
       "solfege:3": [2, 3, day, 50, 1],
       "solfege:4": [2, 3, day, 1]
     });
-    assert.deepEqual([...loaded["solfege:1"]], [30, 0xFFFFF, day, 1, 0]);
-    assert.deepEqual([...loaded["solfege:2"]], [30, 0xFFFFF, day, 4, 1]);
+    assert.deepEqual([...loaded["solfege:1"]], [30, 0xFFFFF, day, 1, 0, 0, 0, 0]);
+    assert.deepEqual([...loaded["solfege:2"]], [30, 0xFFFFF, day, 4, 1, 0, day + 7, 0], "sicher ohne Plan → 7 Tage nach dem letzten Üben fällig");
     assert.equal(loaded["solfege:3"][3], 2, "nie mehr Übungstage als gelöste Aufgaben");
     assert.equal(loaded["solfege:4"], undefined, "unvollständiger Eintrag");
 
@@ -801,6 +801,252 @@ runTest("Stufen-Marker: geübt, sicher ab 17/20 an 2 Tagen, Rückschritt erst un
   } finally {
     sb.getLevelStatsDay = dayBackup;
     appState.profile = profileBackup;
+  }
+});
+
+runTest("Auffrischen: sichere Stufen kommen nach 7 → 14 → 30 → 60 → 120 Tagen wieder", () => {
+  appState.exam = null;
+  const profileBackup = appState.profile;
+  const dayBackup = sb.getLevelStatsDay;
+  let day = 20000;
+  sb.getLevelStatsDay = () => day;
+  const solve = (key, n, firstTry = true) => { for (let i = 0; i < n; i++) sb.recordPracticeNodeResult(firstTry, key); };
+  try {
+    appState.profile = sb.createDefaultProfile();
+    const key = "interval-melodic:2";
+    solve(key, 20);
+    assert.equal(sb.getPracticeNodeStats(key).refreshDueDay, 0, "nicht sicher → kein Plan");
+    day += 1;
+    solve(key, 1);
+    let st = sb.getPracticeNodeStats(key);
+    assert.equal(st.mastered, true);
+    assert.equal(st.refreshStage, 0);
+    assert.equal(st.refreshDueDay, 20001 + 7, "erster Abstand: 7 Tage");
+    assert.equal(st.needsRefresh, false);
+
+    // Üben vor dem Fällig-Tag verschiebt nichts und startet keinen Check
+    day = 20005;
+    solve(key, 3);
+    st = sb.getPracticeNodeStats(key);
+    assert.equal(st.refreshDueDay, 20008);
+    assert.equal(st.refreshCheck, 0);
+    // Fällig, aber gerade erst geübt → noch keine Erinnerung; erst nach 7 Tagen Pause
+    day = 20008;
+    assert.equal(sb.getPracticeNodeStats(key).needsRefresh, false);
+    day = 20012;
+    assert.equal(sb.getPracticeNodeStats(key).needsRefresh, true);
+    assert.equal(sb.getPracticeNodesNeedingRefresh()[0].nodeKey, key);
+
+    // Auffrisch-Check: 5 Aufgaben, der Stand bleibt auch zwischendurch erhalten
+    solve(key, 4);
+    st = sb.getPracticeNodeStats(key);
+    assert.equal(st.refreshCheck, 4);
+    assert.equal(st.needsRefresh, true, "angefangener Check bleibt dran");
+    solve(key, 1);
+    st = sb.getPracticeNodeStats(key);
+    assert.equal(st.refreshStage, 1);
+    assert.equal(st.refreshDueDay, 20012 + 14, "bestanden → 14 Tage");
+    assert.equal(st.refreshCheck, 0);
+    assert.equal(st.needsRefresh, false);
+
+    // Nicht bestanden (3 von 5 auf Anhieb): zurück auf 7 Tage, das Häkchen bleibt
+    day = 20040;
+    assert.equal(sb.getPracticeNodeStats(key).needsRefresh, true);
+    solve(key, 2, false);
+    solve(key, 3);
+    st = sb.getPracticeNodeStats(key);
+    assert.equal(st.refreshStage, 0);
+    assert.equal(st.refreshDueDay, 20040 + 7);
+    assert.equal(sb.getPracticeNodeStatus(key), "mastered", "Häkchen bleibt nach einem schwachen Check");
+
+    // Bestandene Checks: 14 → 30 → 60 → 120 → 120 Tage
+    const seen = [];
+    for (let i = 0; i < 5; i++) {
+      day = sb.getPracticeNodeStats(key).refreshDueDay;
+      assert.equal(sb.getPracticeNodeStats(key).needsRefresh, true, "am Fällig-Tag dran (Abstand ≥ 7 Tage seit dem letzten Üben)");
+      solve(key, 5);
+      st = sb.getPracticeNodeStats(key);
+      seen.push(st.refreshDueDay - day);
+    }
+    assert.deepEqual(seen, [14, 30, 60, 120, 120]);
+
+    // Häkchen verloren (Rückschritt) → Plan entfällt; wieder sicher → neu ab 7 Tagen
+    solve(key, 6, false);
+    st = sb.getPracticeNodeStats(key);
+    assert.equal(st.mastered, false);
+    assert.deepEqual([...appState.profile.levelStats[key].slice(5)], [0, 0, 0]);
+    assert.equal(sb.getPracticeNodesNeedingRefresh().length, 0);
+
+    // Laden: kaputte Plan-Werte werden repariert, nicht sichere Stufen tragen keinen Plan
+    const loaded = sb.sanitizeLevelStats({
+      "solfege:1": [30, 0xFFFFF, 20000, 3, 1, 9, -4, 7],
+      "solfege:2": [30, 0xFFFFF, 20000, 3, 0, 2, 20050, 1],
+      "solfege:3": [30, 0xFFFFF, 20000, 3, 1, 3, 20100, 2],
+      "solfege:4": [30, 0xFFFFF, 20000, 3, 1, 0]
+    });
+    assert.deepEqual([...loaded["solfege:1"]], [30, 0xFFFFF, 20000, 3, 1, 0, 20007, 0]);
+    assert.deepEqual([...loaded["solfege:2"]], [30, 0xFFFFF, 20000, 3, 0, 0, 0, 0]);
+    assert.deepEqual([...loaded["solfege:3"]], [30, 0xFFFFF, 20000, 3, 1, 3, 20100, 2]);
+    assert.equal(loaded["solfege:4"], undefined, "unvollständiger Eintrag");
+
+    // Schema 2 → 3: vorhandene sichere Stufen werden ab morgen über 3 Wochen verteilt, älteste zuerst
+    const today = 21000;
+    const migrated = sb.migrateLevelStatsRefreshPlan({
+      "a:1": [30, 1, 20500, 3, 1],
+      "a:2": [30, 1, 20100, 3, 1],
+      "a:3": [30, 1, 20999, 3, 1],
+      "a:4": [30, 1, 20100, 3, 0]
+    }, today);
+    assert.equal(migrated["a:2"][6], today + 1, "am längsten nicht geübt → zuerst");
+    assert.equal(migrated["a:1"][6], today + 1 + 7);
+    assert.equal(migrated["a:3"][6], today + 1 + 14, "über 3 Wochen verteilt");
+    assert.equal(sb.migrateLevelStatsRefreshPlan({ "b:1": [30, 1, today - 1, 3, 1] }, today)["b:1"][6], today + 6,
+      "gerade geübt → frühestens 7 Tage danach");
+    assert.equal(migrated["a:4"].length, 5, "nicht sicher bleibt unverändert");
+    const migratedProfile = sb.sanitizeUserProfile(sb.migrateUserProfileSchema({ schemaVersion: 2, levelStats: { "solfege:5": [30, 1, 20100, 3, 1] } }));
+    assert.equal(migratedProfile.schemaVersion, 3);
+    assert.equal(migratedProfile.levelStats["solfege:5"].length, 8);
+    assert.ok(migratedProfile.levelStats["solfege:5"][6] > sb.getLevelStatsDay(), "fällig frühestens ab morgen");
+    assert.equal(sb.migrateUserProfileSchema({ schemaVersion: 2 }).levelStats, undefined);
+  } finally {
+    sb.getLevelStatsDay = dayBackup;
+    appState.profile = profileBackup;
+  }
+});
+
+runTest("Wiederholungsprüfung: bestanden ab 80 %, fällig nach 30 → 90 → 180 Tagen", () => {
+  const profileBackup = appState.profile;
+  const dayBackup = sb.getLevelStatsDay;
+  let day = 20000;
+  sb.getLevelStatsDay = () => day;
+  try {
+    appState.profile = sb.createDefaultProfile();
+    assert.deepEqual({ ...appState.profile.examRefresh }, {});
+    const key = "interval:interval_l1";
+    // Nicht bestanden → kein Eintrag; bestanden → fällig nach 30 Tagen
+    assert.equal(sb.recordExamRefreshResult("interval", "interval_l1", 79), false);
+    assert.equal(appState.profile.examRefresh[key], undefined);
+    sb.recordExamRefreshResult("interval", "interval_l1", 80);
+    assert.deepEqual([...appState.profile.examRefresh[key]], [0, 20030, 20000]);
+    assert.equal(sb.getDueExamRefreshLevels("interval").length, 0);
+
+    // Vor dem Fällig-Tag: bestanden schiebt den Termin, nicht bestanden ändert nichts
+    day = 20010;
+    sb.recordExamRefreshResult("interval", "interval_l1", 40);
+    assert.deepEqual([...appState.profile.examRefresh[key]], [0, 20030, 20000]);
+    sb.recordExamRefreshResult("interval", "interval_l1", 90);
+    assert.deepEqual([...appState.profile.examRefresh[key]], [0, 20040, 20010]);
+
+    // Fällig: die Karte fragt nach
+    day = 20040;
+    const due = sb.getDueExamRefreshLevels("interval");
+    assert.equal(due.length, 1);
+    assert.equal(due[0].preset.id, "interval_l1");
+    assert.equal(due[0].daysSincePass, 30);
+    appState.profile.showProgressHints = false;
+    assert.equal(sb.getDueExamRefreshLevels("interval").length, 0, "Fortschrittshinweise aus");
+    appState.profile.showProgressHints = true;
+
+    // Wiederholungen bestanden: 90, dann 180, dann bleibt es bei 180
+    const gaps = [];
+    for (let i = 0; i < 3; i++) {
+      day = appState.profile.examRefresh[key][1];
+      assert.equal(sb.recordExamRefreshResult("interval", "interval_l1", 80), true, "fällige Wiederholung bestanden");
+      gaps.push(appState.profile.examRefresh[key][1] - day);
+    }
+    assert.deepEqual(gaps, [90, 180, 180]);
+    // Fällige Wiederholung nicht bestanden: kein Durchfallen, nur wieder 30 Tage
+    day = appState.profile.examRefresh[key][1];
+    const passedDay = appState.profile.examRefresh[key][2];
+    assert.equal(sb.recordExamRefreshResult("interval", "interval_l1", 50), false);
+    assert.deepEqual([...appState.profile.examRefresh[key]], [0, day + 30, passedDay]);
+
+    // Eigene Auswahl-Prüfungen zählen nicht
+    sb.recordExamRefreshResult("interval", "interval_custom", 100);
+    assert.equal(appState.profile.examRefresh["interval:interval_custom"], undefined);
+
+    // Laden: nur bekannte, wiederholbare Stufen mit gültigen Werten
+    const clean = sb.sanitizeExamRefresh({
+      "interval:interval_l1": [7, 20100, 20000],
+      "interval:interval_custom": [0, 20100, 20000],
+      "interval:nope": [0, 20100, 20000],
+      "rhythm": [0, 20100, 20000],
+      "interval:interval_l2": [0, -1, 20000]
+    });
+    assert.deepEqual(Object.keys(clean), ["interval:interval_l1"]);
+    assert.equal(clean["interval:interval_l1"][0], 0, "unbekannte Stufe → 0");
+    assert.equal(JSON.stringify(sb.sanitizeUserProfile({ examRefresh: { "interval:interval_l1": [1, 20100, 20000] } }).examRefresh),
+      JSON.stringify({ "interval:interval_l1": [1, 20100, 20000] }));
+
+    // Schema 2 → 3: aus dem Verlauf (letzte bestandene Prüfung je Stufe), verteilt ab morgen
+    const today = 21000;
+    const ms = (d) => d * 86400000 + 3600000;
+    const derived = sb.deriveExamRefreshFromHistory([
+      { categoryKey: "interval", levelId: "interval_l1", percent: 80, completedAt: ms(20500) },
+      { categoryKey: "interval", levelId: "interval_l1", percent: 95, completedAt: ms(20400) },
+      { categoryKey: "interval", levelId: "interval_l2", percent: 79, completedAt: ms(20990) },
+      { categoryKey: "interval", levelId: "interval_l2", percent: 81, completedAt: ms(20990) },
+      { categoryKey: "interval", levelId: "interval_custom", percent: 100, completedAt: ms(20000) }
+    ], today);
+    assert.deepEqual(Object.keys(derived).sort(), ["interval:interval_l1", "interval:interval_l2"]);
+    assert.deepEqual([...derived["interval:interval_l1"]], [0, today + 1, 20500], "älteste zuerst, ab morgen");
+    assert.deepEqual([...derived["interval:interval_l2"]], [0, 20990 + 30, 20990], "frühestens 30 Tage nach dem Bestehen");
+    const migrated = sb.migrateUserProfileSchema({
+      schemaVersion: 2,
+      examHistory: [{ categoryKey: "interval", levelId: "interval_l1", percent: 90, completedAt: ms(20000) }]
+    });
+    assert.ok(Array.isArray(migrated.examRefresh["interval:interval_l1"]));
+    assert.equal(JSON.stringify(sb.migrateUserProfileSchema({ schemaVersion: 2, examRefresh: { a: 1 }, examHistory: [] }).examRefresh), JSON.stringify({ a: 1 }),
+      "vorhandener Plan wird nicht überschrieben");
+  } finally {
+    sb.getLevelStatsDay = dayBackup;
+    appState.profile = profileBackup;
+  }
+});
+
+runTest("Tagesrunde: fällige sichere Stufe wird zum Teil „Auffrischen“", () => {
+  appState.exam = null;
+  const profileBackup = appState.profile;
+  const settingsBackup = { ...appState.settings };
+  const dayBackup = sb.getLevelStatsDay;
+  let day = 20000;
+  sb.getLevelStatsDay = () => day;
+  const solve = (key, n, firstTry = true) => { for (let i = 0; i < n; i++) sb.recordPracticeNodeResult(firstTry, key); };
+  try {
+    appState.profile = sb.createDefaultProfile();
+    appState.settings.mode = "interval-melodic";
+    appState.settings.intervalDifficulty = 1;
+    solve("chord-arp-up:2", 20);
+    day += 1;
+    solve("chord-arp-up:2", 1);
+    solve("interval-melodic:1", 10);
+    // Noch nicht fällig → normales Aufwärmen
+    let plan = sb.buildDailyRoundPlan(12);
+    assert.equal(plan.blocks[0].kind, "warmup");
+    assert.equal(sb.pickDailyRoundRefreshTarget(), null);
+
+    day += 10;
+    plan = sb.buildDailyRoundPlan(12);
+    assert.equal(plan.blocks[0].kind, "refresh");
+    assert.equal(plan.blocks[0].nodeKey, "chord-arp-up:2");
+    assert.equal(plan.blocks[0].quota, 5, "genug Aufgaben für den ganzen Check");
+    assert.equal(plan.blocks.reduce((sum, b) => sum + b.quota, 0), 12);
+    assert.ok(plan.blocks.filter(b => b.kind === "refresh").length === 1);
+    assert.equal(sb.buildDailyRoundPlan(21).blocks.reduce((sum, b) => sum + b.quota, 0), 21);
+    const short = sb.buildDailyRoundPlan(6);
+    assert.equal(short.blocks.reduce((sum, b) => sum + b.quota, 0), 6, "kurze Runde: Check läuft über mehrere Runden");
+    assert.ok(/Zuletzt geübt vor 10 Tagen/.test(sb.getDailyRoundRefreshText(plan.blocks[0])));
+    assert.equal(sb.getDailyRoundBlockLabel("refresh"), "Auffrischen");
+
+    // Im Entdecker-Modus ausgeblendete Kategorien werden nicht aufgefrischt
+    const allowedBackup = sb.isDailyRoundModeAllowed;
+    sb.isDailyRoundModeAllowed = (mode) => mode !== "chord-arp-up" && allowedBackup(mode);
+    assert.equal(sb.pickDailyRoundRefreshTarget(), null);
+    sb.isDailyRoundModeAllowed = allowedBackup;
+  } finally {
+    sb.getLevelStatsDay = dayBackup;
+    appState.profile = profileBackup;
+    Object.assign(appState.settings, settingsBackup);
   }
 });
 

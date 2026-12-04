@@ -1,7 +1,9 @@
 /**
  * Lauscher • Tagesrunde (Phase 1, Schritt 5)
  * Eine kurze, geführte Übe-Runde aus bis zu drei Teilen, zusammengestellt aus dem eigenen Stand:
- *   1. Aufwärmen     – etwas, das zuletzt gut lief (levelStats), sonst der aktuelle Übungsstand
+ *   1. Aufwärmen     – etwas, das zuletzt gut lief (levelStats), sonst der aktuelle Übungsstand.
+ *      Auffrischen   – statt Aufwärmen, wenn eine sichere Stufe wieder fällig ist (Auffrisch-Plan in
+ *                      js/categories.js); der Teil hat dann genug Aufgaben für den Auffrisch-Check
  *   2. Feinschliff   – stärkstes Verwechslungs-Paar mit Vergleichs-Drill (js/practice-insights.js),
  *                      sonst die Übung mit den höchsten Schwächen-Gewichten bzw. die schwächste Stufe
  *   3. Neuer Impuls  – nächste nicht sichere Stufe aus den Schwerpunkt-Kategorien, bevorzugt länger nicht geübt
@@ -23,7 +25,7 @@ const DAILY_ROUND_STALE_DAYS = 7;
 const DAILY_ROUND_WARMUP_MIN_RECENT = 5;
 const DAILY_ROUND_WARMUP_MIN_RATE = 0.8;
 const DAILY_ROUND_WEAK_SCOPE_MIN = 1.5;
-const DAILY_ROUND_BLOCK_KINDS = ["warmup", "polish", "impulse"];
+const DAILY_ROUND_BLOCK_KINDS = ["refresh", "warmup", "polish", "impulse"];
 
 // Übungen der Tagesrunde (v1): ohne Zusatzgerät, eine klare Antwort pro Aufgabe, kurze Aufgaben.
 // Stufen in sinnvoller Lern-Reihenfolge (Intervalle: Dur → Moll → chromatisch; ohne eigene Auswahl).
@@ -195,6 +197,18 @@ function pickDailyRoundPolishTarget(entries) {
   return weak ? makeDailyRoundTarget(weak.mode, weak.level) : null;
 }
 
+/** Auffrischen: die am längsten überfällige sichere Stufe der Runde (null = nichts fällig) */
+function pickDailyRoundRefreshTarget() {
+  if (typeof getPracticeNodesNeedingRefresh !== "function") return null;
+  const due = getPracticeNodesNeedingRefresh(key => {
+    const parsed = parseDailyRoundNodeKey(key);
+    return Boolean(parsed && isDailyRoundModeAllowed(parsed.mode));
+  })[0];
+  if (!due) return null;
+  const parsed = parseDailyRoundNodeKey(due.nodeKey);
+  return makeDailyRoundTarget(parsed.mode, parsed.level);
+}
+
 /** Aufwärmen: kürzlich geübte Stufe mit guter Trefferquote → aktueller Übungsstand → Einstieg der Schwerpunkte */
 function pickDailyRoundWarmupTarget(entries, exclude) {
   const good = entries
@@ -260,14 +274,18 @@ function pickDailyRoundImpulseTarget(entries, usedModes) {
 function buildDailyRoundPlan(length = getDailyRoundLength()) {
   const total = DAILY_ROUND_LENGTHS.includes(length) ? length : DAILY_ROUND_DEFAULT_LENGTH;
   const entries = getDailyRoundStatsEntries();
+  const refresh = pickDailyRoundRefreshTarget();
   const polish = pickDailyRoundPolishTarget(entries);
-  const warmup = pickDailyRoundWarmupTarget(entries, polish);
-  const used = new Set([warmup?.mode, polish?.mode].filter(Boolean));
+  // Ist eine sichere Stufe wieder fällig, ersetzt „Auffrischen“ das Aufwärmen – sie ist ein angenehmer Einstieg
+  const opener = refresh
+    ? ["refresh", refresh]
+    : ["warmup", pickDailyRoundWarmupTarget(entries, polish)];
+  const used = new Set([opener[1]?.mode, polish?.mode].filter(Boolean));
   const impulse = pickDailyRoundImpulseTarget(entries, used);
 
   const blocks = [];
   const seen = new Set();
-  [["warmup", warmup], ["polish", polish], ["impulse", impulse]].forEach(([kind, target]) => {
+  [opener, ["polish", polish], ["impulse", impulse]].forEach(([kind, target]) => {
     if (!target || seen.has(target.nodeKey)) return;
     seen.add(target.nodeKey);
     blocks.push({ kind, ...target });
@@ -276,9 +294,21 @@ function buildDailyRoundPlan(length = getDailyRoundLength()) {
     const fallback = makeDailyRoundTarget("interval-melodic", 1);
     blocks.push({ kind: "warmup", ...fallback });
   }
-  const base = Math.floor(total / blocks.length);
-  let rest = total - base * blocks.length;
+  // Auffrischen bekommt (ab der normalen Länge) genug Aufgaben für den ganzen Auffrisch-Check; in der kurzen
+  // Runde läuft der Check über mehrere Runden weiter (sein Stand wird gespeichert)
+  let remaining = total;
+  let open = blocks.length;
+  const checkTasks = typeof NODE_REFRESH_CHECK_TASKS === "number" ? NODE_REFRESH_CHECK_TASKS : 5;
+  const refreshBlock = blocks.find(b => b.kind === "refresh");
+  if (refreshBlock && blocks.length > 1 && total >= DAILY_ROUND_DEFAULT_LENGTH) {
+    refreshBlock.quota = Math.max(Math.ceil(total / blocks.length), checkTasks);
+    remaining -= refreshBlock.quota;
+    open -= 1;
+  }
+  const base = Math.floor(remaining / open);
+  let rest = remaining - base * open;
   blocks.forEach(block => {
+    if (block.quota) return;
     block.quota = base + (rest > 0 ? 1 : 0);
     if (rest > 0) rest -= 1;
   });
@@ -294,6 +324,7 @@ function getDailyRoundLength() {
 function getDailyRoundBlockLabel(kind) {
   if (kind === "polish") return tr("Feinschliff", "Fine-tuning");
   if (kind === "impulse") return tr("Neuer Impuls", "Something new");
+  if (kind === "refresh") return tr("Auffrischen", "Refresher");
   return tr("Aufwärmen", "Warm-up");
 }
 
@@ -317,6 +348,16 @@ function describeDailyRoundTarget(target) {
     state.settings = saved;
   }
   return { title, sub };
+}
+
+/** Zusatzzeile im Rundenplan: beim Auffrischen, wie lange die Stufe her ist */
+function getDailyRoundRefreshText(block) {
+  if (block?.kind !== "refresh") return "";
+  const stats = getPracticeNodeStats(block.nodeKey);
+  const ago = stats ? getDailyRoundToday() - stats.lastDay : 0;
+  return ago >= 7
+    ? tf("Zuletzt geübt vor {n} Tagen · kurzer Check", "Last practised {n} days ago · quick check", { n: ago })
+    : tr("Kurzer Auffrisch-Check", "Quick refresher check");
 }
 
 function getDailyRoundDrillText(block) {
@@ -389,7 +430,14 @@ function startDailyRound(plan = _dailyRoundPendingPlan || buildDailyRoundPlan())
   _dailyRoundPendingPlan = null;
 
   const statusBefore = {};
-  plan.blocks.forEach(block => { statusBefore[block.nodeKey] = getPracticeNodeStatus(block.nodeKey); });
+  const refreshBefore = {};
+  plan.blocks.forEach(block => {
+    statusBefore[block.nodeKey] = getPracticeNodeStatus(block.nodeKey);
+    if (block.kind === "refresh") {
+      const st = getPracticeNodeStats(block.nodeKey);
+      refreshBefore[block.nodeKey] = st ? { stage: st.refreshStage, dueDay: st.refreshDueDay } : null;
+    }
+  });
 
   state.dailyRound = {
     active: true,
@@ -402,6 +450,7 @@ function startDailyRound(plan = _dailyRoundPendingPlan || buildDailyRoundPlan())
     blockStats: plan.blocks.map(() => ({ done: 0, firstTry: 0 })),
     results: {},
     statusBefore,
+    refreshBefore,
     prevSettings: snapshotDailyRoundSettings(),
     prevHasManualBpm: Boolean(state.hasManualExerciseBpm),
     prevActiveBpm: state.activeBpm,
@@ -580,6 +629,20 @@ function endDailyRound({ reason = "left" } = {}) {
 // ---------- Rückblick ----------
 function buildDailyRoundSummary(r, { completed }) {
   const notes = [];
+  // 0. Auffrisch-Check bestanden (nächster, längerer Abstand)
+  r.plan.blocks.forEach(block => {
+    const before = r.refreshBefore?.[block.nodeKey];
+    if (block.kind !== "refresh" || !before) return;
+    const after = getPracticeNodeStats(block.nodeKey);
+    if (!after?.mastered || after.refreshDueDay === before.dueDay) return;
+    const maxStage = NODE_REFRESH_INTERVAL_DAYS.length - 1;
+    const passed = after.refreshStage > before.stage || (before.stage === maxStage && after.refreshStage === maxStage);
+    if (!passed) return;
+    const desc = describeDailyRoundTarget(block);
+    notes.push(tf("Aufgefrischt – sitzt weiter sicher: {name}", "Refreshed – still mastered: {name}", {
+      name: [desc.title, desc.sub].filter(Boolean).join(" · ")
+    }));
+  });
   // 1. Neu sichere Stufen
   r.plan.blocks.forEach(block => {
     if (notes.length >= 2) return;
@@ -626,7 +689,7 @@ function renderDailyRoundStartPane() {
   if (!plan || !list) return;
   list.innerHTML = plan.blocks.map((block, idx) => {
     const desc = describeDailyRoundTarget(block);
-    const drill = getDailyRoundDrillText(block);
+    const drill = getDailyRoundDrillText(block) || getDailyRoundRefreshText(block);
     return `
       <li class="daily-round-plan-item">
         <span class="daily-round-plan-num" aria-hidden="true">${idx + 1}</span>
@@ -751,7 +814,9 @@ function renderHomeDailyRoundRow() {
   const minutes = DAILY_ROUND_MINUTES[getDailyRoundLength()];
   let subText = doneToday
     ? tr("Heute geschafft ✓ · Lust auf noch eine?", "Done for today ✓ · Fancy another?")
-    : tf("Aufwärmen, Feinschliff & Neues · ≈ {n} Min.", "Warm-up, fine-tuning & something new · ≈ {n} min", { n: minutes });
+    : (pickDailyRoundRefreshTarget()
+      ? tf("Auffrischen, Feinschliff & Neues · ≈ {n} Min.", "Refresher, fine-tuning & something new · ≈ {n} min", { n: minutes })
+      : tf("Aufwärmen, Feinschliff & Neues · ≈ {n} Min.", "Warm-up, fine-tuning & something new · ≈ {n} min", { n: minutes }));
   const hintsOn = typeof isProgressHintsEnabled === "function" ? isProgressHintsEnabled() : true;
   const goal = typeof getWeeklyGoalDays === "function" ? getWeeklyGoalDays() : 0;
   if (hintsOn && goal > 0 && typeof getCurrentWeekPracticeStats === "function") {

@@ -8621,3 +8621,128 @@ registerColocatedPhrases({
     ar: "تعذّرت جدولة التذكير."
   }
 });
+
+// Auffrischen sicherer Stufen (js/categories.js, js/daily-round.js)
+registerColocatedPhrases({
+  "Sitzt sicher · mal wieder anhören?": {
+    fr: "Maîtrisé · on le réécoute ?",
+    es: "Dominado · ¿lo repasamos?",
+    it: "Padroneggiato · un ripasso?",
+    pl: "Opanowane · czas na powtórkę?",
+    uk: "Засвоєно · час повторити?",
+    ur: "پختہ · پھر سے سنیں؟",
+    tr: "Oturdu · tekrar dinlesek mi?",
+    ar: "متقَن · هل نراجعه؟"
+  },
+  "Eine Stufe hast du länger nicht gehört.": {
+    fr: "Il y a un niveau que tu n’as pas écouté depuis un moment.",
+    es: "Hay un nivel que no escuchas desde hace tiempo.",
+    it: "C’è un livello che non ascolti da un po’.",
+    pl: "Jest poziom, którego dawno nie słuchałeś(-aś).",
+    uk: "Є рівень, який ти давно не слухав(-ла).",
+    ur: "ایک سطح ہے جو آپ نے کافی عرصے سے نہیں سنی۔",
+    tr: "Bir süredir dinlemediğin bir seviye var.",
+    ar: "هناك مستوى لم تستمع إليه منذ فترة."
+  },
+  "{n} Stufen hast du länger nicht gehört.": {
+    fr: "Niveaux pas écoutés depuis un moment : {n}.",
+    es: "Niveles que no escuchas desde hace tiempo: {n}.",
+    it: "Livelli che non ascolti da un po’: {n}.",
+    pl: "Poziomy, których dawno nie słuchałeś(-aś): {n}.",
+    uk: "Рівні, які ти давно не слухав(-ла): {n}.",
+    ur: "سطحیں جو آپ نے کافی عرصے سے نہیں سنیں: {n}۔",
+    tr: "Bir süredir dinlemediğin seviyeler: {n}.",
+    ar: "مستويات لم تستمع إليها منذ فترة: {n}."
+  },
+  "Auffrischen": {
+    fr: "Révision",
+    es: "Repaso",
+    it: "Ripasso",
+    pl: "Powtórka",
+    uk: "Повторення",
+    ur: "دہرائی",
+    tr: "Tazeleme",
+    ar: "مراجعة"
+  },
+  "Jetzt auffrischen": {
+    fr: "Réviser",
+    es: "Repasar",
+    it: "Ripassa",
+    pl: "Powtórz",
+    uk: "Повторити",
+    ur: "ابھی دہرائیں",
+    tr: "Şimdi tazele",
+    ar: "راجِع الآن"
+  },
+  "Zuletzt geübt vor {n} Tagen · kurzer Check": {
+    fr: "Dernière pratique : il y a {n} j · petit test",
+    es: "Última práctica: hace {n} días · repaso breve",
+    it: "Ultima pratica: {n} giorni fa · breve verifica",
+    pl: "Ostatnio ćwiczone: {n} dni temu · krótki test",
+    uk: "Востаннє: {n} дн. тому · коротка перевірка",
+    ur: "آخری مشق: {n} دن پہلے · مختصر جانچ",
+    tr: "Son çalışma: {n} gün önce · kısa kontrol",
+    ar: "آخر تمرين: قبل {n} يوم · فحص قصير"
+  },
+  "Kurzer Auffrisch-Check": {
+    fr: "Petit test de révision",
+    es: "Repaso breve",
+    it: "Breve ripasso",
+    pl: "Krótka powtórka",
+    uk: "Коротке повторення",
+    ur: "مختصر دہرائی",
+    tr: "Kısa tazeleme kontrolü",
+    ar: "مراجعة قصيرة"
+  },
+  "Aufgefrischt – sitzt weiter sicher: {name}": {
+    fr: "Révisé – toujours maîtrisé : {name}",
+    es: "Repasado – sigue dominado: {name}",
+    it: "Ripassato – ancora padroneggiato: {name}",
+    pl: "Powtórzone – nadal opanowane: {name}",
+    uk: "Повторено – досі засвоєно: {name}",
+    ur: "دہرایا گیا – اب بھی پختہ: {name}",
+    tr: "Tazelendi – hâlâ oturmuş: {name}",
+    ar: "تمت المراجعة – ما زال متقَنًا: {name}"
+  },
+  "Auffrischen, Feinschliff & Neues · ≈ {n} Min.": {
+    fr: "Révision, peaufinage & nouveauté · ≈ {n} min",
+    es: "Repaso, pulido y algo nuevo · ≈ {n} min",
+    it: "Ripasso, rifinitura e novità · ≈ {n} min",
+    pl: "Powtórka, szlifowanie i coś nowego · ≈ {n} min",
+    uk: "Повторення, шліфування й нове · ≈ {n} хв",
+    ur: "دہرائی، نکھار اور کچھ نیا · ≈ {n} منٹ",
+    tr: "Tazeleme, ince ayar ve yenilik · ≈ {n} dk",
+    ar: "مراجعة وصقل وشيء جديد · ≈ {n} د"
+  },
+  // Wiederholungsprüfung (js/exam.js, js/categories.js)
+  "Lust auf eine Wiederholungsprüfung?": {
+    fr: "Envie de repasser l’examen ?",
+    es: "¿Te apetece repetir el examen?",
+    it: "Ti va di ripetere l’esame?",
+    pl: "Masz ochotę powtórzyć egzamin?",
+    uk: "Хочеш повторити іспит?",
+    ur: "کیا امتحان دوبارہ دینا چاہیں گے؟",
+    tr: "Sınavı tekrar etmeye ne dersin?",
+    ar: "هل تودّ إعادة الاختبار؟"
+  },
+  "Vor {n} Tagen bestanden – Lust auf eine Wiederholung?": {
+    fr: "Réussi il y a {n} jours – envie de le repasser ?",
+    es: "Aprobado hace {n} días – ¿te apetece repetirlo?",
+    it: "Superato {n} giorni fa – ti va di ripeterlo?",
+    pl: "Zdane {n} dni temu – masz ochotę powtórzyć?",
+    uk: "Складено {n} дн. тому – хочеш повторити?",
+    ur: "{n} دن پہلے پاس کیا – دوبارہ دینا چاہیں گے؟",
+    tr: "{n} gün önce geçtin – tekrar etmeye ne dersin?",
+    ar: "نجحت قبل {n} يوم – هل تودّ الإعادة؟"
+  },
+  "Wiederholung bestanden": {
+    fr: "Révision réussie",
+    es: "Repaso aprobado",
+    it: "Ripasso superato",
+    pl: "Powtórka zdana",
+    uk: "Повторення складено",
+    ur: "دہرائی میں کامیاب",
+    tr: "Tekrar başarılı",
+    ar: "نجحت في الإعادة"
+  }
+});

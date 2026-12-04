@@ -121,9 +121,11 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
   const bits = (((prev?.[1] || 0) << 1) | (firstTry ? 1 : 0)) & LEVEL_STATS_WINDOW_MASK;
   const prevDays = prev ? (Number.isInteger(prev[3]) ? prev[3] : 1) : 0;
   const days = Math.min(LEVEL_STATS_DAYS_MAX, prev && prev[2] === today ? prevDays : prevDays + 1);
-  const mastered = getNextNodeMasteredFlag(prev?.[4] === 1, solved, bits, days);
+  const wasMastered = prev?.[4] === 1;
+  const mastered = getNextNodeMasteredFlag(wasMastered, solved, bits, days);
+  const refresh = getNextNodeRefreshState(wasMastered, mastered, prev ? prev.slice(5, 8) : null, bits, today);
   delete all[nodeKey]; // neu einfügen, damit die Reihenfolge „zuletzt geübt“ abbildet
-  all[nodeKey] = [solved, bits, today, days, mastered ? 1 : 0];
+  all[nodeKey] = [solved, bits, today, days, mastered ? 1 : 0, ...refresh];
   const keys = Object.keys(all);
   if (keys.length > LEVEL_STATS_MAX_ENTRIES) {
     keys.sort((a, b) => all[a][2] - all[b][2])
@@ -145,19 +147,76 @@ function countRecentFirstTry(solved, bits) {
 }
 
 // Stand einer Stufe: gelöst gesamt, Anzahl der jüngsten Aufgaben (max. 20) und davon auf Anhieb richtig,
-// Übungstage und ob die Stufe als sicher gilt
+// Übungstage, ob die Stufe als sicher gilt und ihr Auffrisch-Plan
 function getPracticeNodeStats(nodeKey) {
   const rec = nodeKey ? state?.profile?.levelStats?.[nodeKey] : null;
   if (!Array.isArray(rec)) return null;
   const { recentTotal, recentFirstTry } = countRecentFirstTry(rec[0], rec[1]);
+  const mastered = rec[4] === 1;
+  const refreshStage = mastered && Number.isInteger(rec[5]) ? rec[5] : 0;
+  const refreshDueDay = mastered && Number.isInteger(rec[6]) ? rec[6] : 0;
+  const refreshCheck = mastered && Number.isInteger(rec[7]) ? rec[7] : 0;
   return {
     solved: rec[0],
     recentTotal,
     recentFirstTry,
     lastDay: rec[2],
     days: Number.isInteger(rec[3]) ? rec[3] : 1,
-    mastered: rec[4] === 1
+    mastered,
+    refreshStage,
+    refreshDueDay,
+    refreshCheck,
+    needsRefresh: isNodeRefreshNeeded(mastered, refreshDueDay, refreshCheck, rec[2])
   };
+}
+
+// ---------- AUFFRISCHEN (Wiederholen mit wachsenden Abständen) ----------
+// Sichere Stufen kommen nach NODE_REFRESH_INTERVAL_DAYS (js/catalogs.js: 7 → 14 → 30 → 60 → 120 Tage) wieder
+// dran. Ab dem Fällig-Tag zählen die nächsten NODE_REFRESH_CHECK_TASKS gelösten Aufgaben der Stufe als kurzer
+// Auffrisch-Check (auch über mehrere Tage): mindestens NODE_REFRESH_CHECK_MIN_FIRST_TRY auf Anhieb richtig →
+// nächster, längerer Abstand; sonst wieder 7 Tage. Das Häkchen bleibt dabei – es verschwindet weiter nur nach
+// der 75-%-Regel. Erinnert wird sanft: Tagesrunde (Teil „Auffrischen“), blasses Häkchen & Hinweis auf der
+// Kategorie-Seite. Wer die Stufe ohnehin übt, wird nicht erinnert (erst nach NODE_REFRESH_IDLE_DAYS Pause).
+const NODE_REFRESH_CHECK_MIN_FIRST_TRY = 4;
+const NODE_REFRESH_IDLE_DAYS = 7;
+
+/** Neue Auffrisch-Felder [stufe, fällig-tag, check-aufgaben] nach einer gelösten Aufgabe (bits inkl. dieser) */
+function getNextNodeRefreshState(wasMastered, mastered, prevRefresh, bits, today) {
+  if (!mastered) return [0, 0, 0];
+  const intervals = NODE_REFRESH_INTERVAL_DAYS;
+  const prev = Array.isArray(prevRefresh) ? prevRefresh : [];
+  const stage = Number.isInteger(prev[0]) ? prev[0] : 0;
+  const due = Number.isInteger(prev[1]) ? prev[1] : 0;
+  const check = Number.isInteger(prev[2]) ? prev[2] : 0;
+  // Gerade sicher geworden (oder Eintrag ohne Plan): erster Abstand
+  if (!wasMastered || !(due > 0)) return [0, today + intervals[0], 0];
+  if (today < due) return [stage, due, 0];
+  const done = check + 1;
+  if (done < NODE_REFRESH_CHECK_TASKS) return [stage, due, done];
+  const { recentFirstTry } = countRecentFirstTry(NODE_REFRESH_CHECK_TASKS, bits);
+  if (recentFirstTry >= NODE_REFRESH_CHECK_MIN_FIRST_TRY) {
+    const next = Math.min(intervals.length - 1, stage + 1);
+    return [next, today + intervals[next], 0];
+  }
+  return [0, today + intervals[0], 0];
+}
+
+/** Fällig und länger nicht geübt (bzw. Check schon angefangen) → sanft erinnern */
+function isNodeRefreshNeeded(mastered, dueDay, check, lastDay, today = getLevelStatsDay()) {
+  if (!mastered || !(dueDay > 0) || today < dueDay) return false;
+  return check > 0 || today - lastDay >= NODE_REFRESH_IDLE_DAYS;
+}
+
+/** Alle Stufen, die gerade aufgefrischt werden wollen – am längsten überfällige zuerst */
+function getPracticeNodesNeedingRefresh(filterFn = null) {
+  const all = state?.profile?.levelStats;
+  if (!all || typeof all !== "object") return [];
+  const today = getLevelStatsDay();
+  return Object.keys(all)
+    .map(key => ({ nodeKey: key, stats: getPracticeNodeStats(key) }))
+    .filter(item => item.stats?.needsRefresh && (!filterFn || filterFn(item.nodeKey)))
+    .map(item => ({ ...item, overdueDays: today - item.stats.refreshDueDay }))
+    .sort((a, b) => b.overdueDays - a.overdueDays || a.stats.lastDay - b.stats.lastDay);
 }
 
 // ---------- STUFEN-MARKER (angespielt / sicher) & „ALS NÄCHSTES“ ----------
@@ -196,28 +255,36 @@ function getPracticeNodeStatus(nodeKey) {
  */
 function markExerciseNodeProgress(container) {
   if (!container) return;
-  container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge").forEach(el => el.remove());
-  container.querySelectorAll(".subpage-node-btn").forEach(btn => btn.classList.remove("is-started", "is-mastered", "is-next"));
+  container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge, .node-refresh-hint").forEach(el => el.remove());
+  container.querySelectorAll(".subpage-node-btn").forEach(btn => btn.classList.remove("is-started", "is-mastered", "is-refresh", "is-next"));
   if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return;
 
   const statusLabels = {
     started: tr("Geübt", "Practised"),
-    mastered: tr("Sitzt sicher", "Mastered")
+    mastered: tr("Sitzt sicher", "Mastered"),
+    refresh: tr("Sitzt sicher · mal wieder anhören?", "Mastered · time for a refresher?")
   };
   const nextLabel = escapeHtml(tr("Als Nächstes", "Up next"));
+  const refreshNodes = [];
   container.querySelectorAll(".subpage-nodes-grid").forEach(grid => {
     const nodes = [...grid.querySelectorAll(".subpage-node-btn")].map(btn => {
       const key = getExerciseProgressNodeKey(btn);
-      return { btn, key, status: key ? getPracticeNodeStatus(key) : null };
+      const stats = key ? getPracticeNodeStats(key) : null;
+      const status = stats && stats.solved >= 1 ? (stats.mastered ? "mastered" : "started") : null;
+      return { btn, key, status, stats };
     });
     let lastMastered = -1;
-    nodes.forEach(({ btn, status }, idx) => {
+    nodes.forEach(({ btn, status, stats }, idx) => {
       if (!status) return;
       if (status === "mastered") lastMastered = idx;
+      // Fällige Auffrischung: Häkchen bleibt, wird nur blasser – nichts wird weggenommen
+      const refresh = status === "mastered" && stats.needsRefresh;
+      if (refresh) refreshNodes.push({ btn, grid, stats });
       btn.classList.add(`is-${status}`);
+      btn.classList.toggle("is-refresh", refresh);
       btn.insertAdjacentHTML("beforeend",
-        `<span class="node-progress-mark is-${status}" aria-hidden="true">${status === "mastered" ? NODE_MASTERED_CHECK_SVG : ""}</span>` +
-        `<span class="node-progress-sr visually-hidden">, ${escapeHtml(statusLabels[status])}</span>`);
+        `<span class="node-progress-mark is-${status}${refresh ? " is-refresh" : ""}" aria-hidden="true">${status === "mastered" ? NODE_MASTERED_CHECK_SVG : ""}</span>` +
+        `<span class="node-progress-sr visually-hidden">, ${escapeHtml(statusLabels[refresh ? "refresh" : status])}</span>`);
     });
     if (lastMastered < 0) return;
     const next = nodes.slice(lastMastered + 1).find(n => n.key && n.status !== "mastered");
@@ -225,6 +292,26 @@ function markExerciseNodeProgress(container) {
     next.btn.classList.add("is-next");
     next.btn.insertAdjacentHTML("beforeend", `<span class="node-next-badge">${nextLabel}</span>`);
   });
+  renderNodeRefreshHint(refreshNodes);
+}
+
+/** Ruhiger Satz über den Stufen-Kacheln, wenn hier etwas aufgefrischt werden will; der Knopf startet die älteste */
+function renderNodeRefreshHint(refreshNodes) {
+  if (!refreshNodes.length) return;
+  const oldest = refreshNodes.reduce((best, n) =>
+    (n.stats.refreshDueDay < best.stats.refreshDueDay ||
+      (n.stats.refreshDueDay === best.stats.refreshDueDay && n.stats.lastDay < best.stats.lastDay)) ? n : best);
+  const firstGrid = refreshNodes[0].grid;
+  const text = refreshNodes.length === 1
+    ? tr("Eine Stufe hast du länger nicht gehört.", "There's a level you haven't heard in a while.")
+    : tf("{n} Stufen hast du länger nicht gehört.", "{n} levels you haven't heard in a while.", { n: refreshNodes.length });
+  const hint = document.createElement("div");
+  hint.className = "node-refresh-hint";
+  hint.innerHTML =
+    `<span class="node-refresh-hint-text">${escapeHtml(text)}</span>` +
+    `<button type="button" class="node-refresh-hint-btn">${escapeHtml(tr("Jetzt auffrischen", "Refresh now"))}</button>`;
+  hint.querySelector("button").addEventListener("click", () => oldest.btn.click());
+  firstGrid.insertAdjacentElement("beforebegin", hint);
 }
 
 /** Marker der offenen Kategorie-Seite auffrischen (nach einer Übung oder bei geändertem Schalter) */
@@ -2607,6 +2694,11 @@ function openCategoryPage(categoryKey, options = {}) {
     const catBestHtml = catBest !== null
       ? `<span class="category-exam-best">${escapeHtml(tf("Dein Bestwert: {pct}%", "Personal Best: {pct}%", { pct: catBest }))}</span>`
       : "";
+    // Bestandene Prüfung länger her → freiwillige Wiederholung anbieten (js/exam.js, profile.examRefresh)
+    const hasDueRefresh = typeof getDueExamRefreshLevels === "function" && getDueExamRefreshLevels(categoryKey).length > 0;
+    const refreshHtml = hasDueRefresh
+      ? `<span class="category-exam-refresh">${escapeHtml(tr("Lust auf eine Wiederholungsprüfung?", "Fancy a repeat exam?"))}</span>`
+      : "";
     container.insertAdjacentHTML("beforeend", `
       <button id="openCategoryExamBtn" class="category-exam-entry-card accent-${examCfg.accent || "sage"}" type="button">
         <span class="category-exam-entry-left">
@@ -2622,6 +2714,7 @@ function openCategoryPage(categoryKey, options = {}) {
             <span class="category-exam-title">${escapeHtml(tr("Kategorie-Prüfung ablegen", "Take Category Exam"))}</span>
             <span class="category-exam-sub">${escapeHtml(tr("1 Versuch pro Frage • verschiedene Stufen & Hör-Auswertung", "1 try per question • selectable levels & audio review"))}</span>
             ${catBestHtml}
+            ${refreshHtml}
           </span>
         </span>
         <span class="category-exam-cta">${escapeHtml(tr("Prüfung →", "Exam →"))}</span>

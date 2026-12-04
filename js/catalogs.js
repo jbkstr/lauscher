@@ -2543,6 +2543,73 @@ function sanitizeExamHistoryArray(arr) {
   return arr.map((e, i) => sanitizeExamHistoryEntry(e, i)).filter(Boolean).slice(0, 25);
 }
 
+// ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Logik in js/exam.js) ----------
+// Bestandene Prüfungen (ab EXAM_REFRESH_PASS_PERCENT) bekommen einen eigenen, vom 25er-Verlauf unabhängigen
+// Eintrag je Kategorie & Stufe: { "kategorie:stufen-id": [stufe, fällig-tag, bestanden-tag] }. Stufe = Index in
+// EXAM_REFRESH_INTERVAL_DAYS, Tage wie in profile.levelStats (Tage seit 1970, UTC). Ab dem Fällig-Tag fragt die
+// Prüfungskarte freiwillig nach einer Wiederholung. Eigene Auswahl-Prüfungen (Intervalle/Solfège) zählen nicht,
+// weil ihr Inhalt jedes Mal ein anderer sein kann.
+const EXAM_REFRESH_INTERVAL_DAYS = [30, 90, 180];
+const EXAM_REFRESH_PASS_PERCENT = 80;
+
+function getExamRefreshKey(categoryKey, levelId) {
+  return `${categoryKey}:${levelId}`;
+}
+
+function isExamPresetRefreshable(preset) {
+  return Boolean(preset && !preset.isCustomIntervalExam && !preset.isCustomSolfegeExam);
+}
+
+/** Preset zu einem examRefresh-Schlüssel (null = unbekannt oder nicht wiederholbar) */
+function getExamRefreshPreset(key) {
+  const sep = String(key || "").indexOf(":");
+  if (sep < 1) return null;
+  const categoryKey = key.slice(0, sep);
+  const levelId = key.slice(sep + 1);
+  if (!Object.prototype.hasOwnProperty.call(EXAM_CATEGORY_LEVELS, categoryKey)) return null;
+  const preset = EXAM_CATEGORY_LEVELS[categoryKey].presets.find(p => p.id === levelId);
+  return isExamPresetRefreshable(preset) ? preset : null;
+}
+
+function sanitizeExamRefresh(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const maxStage = EXAM_REFRESH_INTERVAL_DAYS.length - 1;
+  const clean = {};
+  Object.keys(raw).forEach(key => {
+    const rec = raw[key];
+    if (!getExamRefreshPreset(key) || !Array.isArray(rec) || rec.length !== 3) return;
+    const [stage, due, passedDay] = rec;
+    if (!Number.isInteger(due) || due <= 0 || !Number.isInteger(passedDay) || passedDay <= 0) return;
+    clean[key] = [Number.isInteger(stage) && stage >= 0 && stage <= maxStage ? stage : 0, due, passedDay];
+  });
+  return clean;
+}
+
+/**
+ * Schema 3: Wiederholungs-Plan aus dem bisherigen Prüfungsverlauf ableiten (letzte bestandene Prüfung je Stufe).
+ * Fällig frühestens EXAM_REFRESH_INTERVAL_DAYS[0] Tage nach dem Bestehen, sonst verteilt über die nächsten 3 Wochen.
+ */
+function deriveExamRefreshFromHistory(history, today = Math.floor(Date.now() / 86400000)) {
+  if (!Array.isArray(history)) return {};
+  const lastPass = {};
+  history.forEach(entry => {
+    if (!entry || typeof entry !== "object") return;
+    const key = getExamRefreshKey(entry.categoryKey, entry.levelId);
+    const pct = Number(entry.percent);
+    const at = Number(entry.completedAt);
+    if (!getExamRefreshPreset(key) || !(pct >= EXAM_REFRESH_PASS_PERCENT) || !(at > 0)) return;
+    const day = Math.floor(at / 86400000);
+    if (!lastPass[key] || day > lastPass[key]) lastPass[key] = day;
+  });
+  const keys = Object.keys(lastPass).sort((a, b) => lastPass[a] - lastPass[b]);
+  const out = {};
+  keys.forEach((key, idx) => {
+    const spread = Math.floor(idx * NODE_REFRESH_MIGRATION_SPREAD_DAYS / keys.length);
+    out[key] = [0, Math.max(lastPass[key] + EXAM_REFRESH_INTERVAL_DAYS[0], today + 1 + spread), lastPass[key]];
+  });
+  return out;
+}
+
 const METRONOME_MIN_BPM = 30;
 const METRONOME_MAX_BPM = 240;
 const METRONOME_DEFAULT_BPM = 120;
@@ -2787,8 +2854,25 @@ function sanitizeDroneMix(raw) {
 
 // Struktur-Version des gespeicherten Profils (lauschebaer_profile_v1). Ändert sich die Struktur so, dass
 // alte Daten umgebaut werden müssen: hochzählen und in migrateUserProfileSchema() einen Schritt ergänzen.
-// 1 = alles vor Einführung des Felds, 2 = eigene Themes nur noch im Profil (Theme-Speicher ist reiner Cache).
-const PROFILE_SCHEMA_VERSION = 2;
+// 1 = alles vor Einführung des Felds, 2 = eigene Themes nur noch im Profil (Theme-Speicher ist reiner Cache),
+// 3 = Auffrisch-Plan für sichere Stufen in profile.levelStats & Wiederholungsprüfungen (profile.examRefresh).
+const PROFILE_SCHEMA_VERSION = 3;
+
+/** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
+function migrateLevelStatsRefreshPlan(rawStats, today = Math.floor(Date.now() / 86400000)) {
+  if (!rawStats || typeof rawStats !== "object" || Array.isArray(rawStats)) return rawStats;
+  const out = { ...rawStats };
+  const mastered = Object.keys(out)
+    .filter(key => Array.isArray(out[key]) && out[key].length === 5 && out[key][4] === 1 && Number.isInteger(out[key][2]))
+    .sort((a, b) => out[a][2] - out[b][2]);
+  mastered.forEach((key, idx) => {
+    const rec = out[key];
+    const spread = Math.floor(idx * NODE_REFRESH_MIGRATION_SPREAD_DAYS / mastered.length);
+    const due = Math.max(rec[2] + NODE_REFRESH_INTERVAL_DAYS[0], today + 1 + spread);
+    out[key] = [...rec, 0, due, 0];
+  });
+  return out;
+}
 
 /**
  * Bringt ein gespeichertes bzw. importiertes Roh-Profil schrittweise auf PROFILE_SCHEMA_VERSION.
@@ -2812,6 +2896,14 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.customThemes = slots;
     }
     version = 2;
+  }
+  if (version < 3) {
+    // 2 → 3: Sichere Stufen bekommen einen Auffrisch-Plan. Damit nach dem Update nicht alles auf einmal
+    // fällig ist, werden sie über die nächsten 3 Wochen verteilt – am längsten nicht geübte zuerst.
+    if (out.levelStats) out.levelStats = migrateLevelStatsRefreshPlan(out.levelStats);
+    // Bestandene Prüfungen aus dem Verlauf bekommen ihren Wiederholungs-Plan
+    if (!out.examRefresh && Array.isArray(out.examHistory)) out.examRefresh = deriveExamRefreshFromHistory(out.examHistory);
+    version = 3;
   }
   out.schemaVersion = version;
   return out;
@@ -2855,6 +2947,7 @@ function createDefaultProfile() {
     droneMixDefaultV3: true,
     customThemes: [null, null, null],
     examHistory: [],
+    examRefresh: {},
     hasPracticed: false,
     showHomeQuickMixes: false,
     singAlongTips: true,
@@ -3044,17 +3137,39 @@ function sanitizePracticeProgress(raw) {
 // 1970 (UTC) der letzten Aufgabe; Übungstage = an wie vielen Tagen die Stufe geübt wurde; sicher = 0/1
 // (gemerkt, damit das Häkchen erst bei echtem Rückschritt wieder verschwindet, siehe js/categories.js).
 // Ältere Einträge mit nur 3 Werten gelten als 1 Übungstag, nicht sicher. Nur beim Üben.
+// Ab Schema 3 folgt der Auffrisch-Plan sicherer Stufen (js/categories.js, Wiederholen mit wachsenden Abständen):
+// [..., auffrisch-stufe, fällig-tag, check-aufgaben]. Auffrisch-Stufe = Index in NODE_REFRESH_INTERVAL_DAYS,
+// fällig-tag = Tag (wie oben), ab dem die Stufe wieder dran ist, check-aufgaben = wie viele Aufgaben des
+// laufenden Auffrisch-Checks schon gelöst sind (ihre Ergebnisse stehen in den jüngsten Bits). Nicht sichere
+// Stufen tragen [0, 0, 0].
 const LEVEL_STATS_MAX_ENTRIES = 150;
 const LEVEL_STATS_WINDOW = 20;
 const LEVEL_STATS_WINDOW_MASK = (1 << LEVEL_STATS_WINDOW) - 1;
 const LEVEL_STATS_SOLVED_MAX = 1000000;
 const LEVEL_STATS_KEY_RE = /^[a-z0-9:-]{3,48}$/;
 const LEVEL_STATS_DAYS_MAX = 9999;
+// Auffrisch-Abstände in Tagen: nach dem Sicher-Werden 7 Tage, nach jedem bestandenen Auffrisch-Check der nächste
+const NODE_REFRESH_INTERVAL_DAYS = [7, 14, 30, 60, 120];
+const NODE_REFRESH_CHECK_TASKS = 5;           // so viele Aufgaben umfasst ein Auffrisch-Check
+const NODE_REFRESH_MIGRATION_SPREAD_DAYS = 21; // Schema 3: vorhandene sichere Stufen über 3 Wochen verteilen
+
+/**
+ * Auffrisch-Felder eines levelStats-Eintrags: [stufe, fällig-tag, check-aufgaben]. Sichere Stufen ohne Plan
+ * (Einträge mit 5 Werten) sind 7 Tage nach dem letzten Üben fällig; nicht sichere tragen keinen Plan.
+ */
+function sanitizeNodeRefreshFields(rec, mastered) {
+  if (!mastered) return [0, 0, 0];
+  const maxStage = NODE_REFRESH_INTERVAL_DAYS.length - 1;
+  const stage = Number.isInteger(rec[5]) && rec[5] >= 0 && rec[5] <= maxStage ? rec[5] : 0;
+  const due = Number.isInteger(rec[6]) && rec[6] > 0 ? rec[6] : rec[2] + NODE_REFRESH_INTERVAL_DAYS[0];
+  const check = Number.isInteger(rec[7]) && rec[7] >= 0 && rec[7] < NODE_REFRESH_CHECK_TASKS ? rec[7] : 0;
+  return [stage, due, check];
+}
 
 function sanitizeLevelStats(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
   const clean = Object.entries(raw)
-    .filter(([key, rec]) => LEVEL_STATS_KEY_RE.test(key) && Array.isArray(rec) && (rec.length === 3 || rec.length === 5) &&
+    .filter(([key, rec]) => LEVEL_STATS_KEY_RE.test(key) && Array.isArray(rec) && (rec.length === 3 || rec.length === 5 || rec.length === 8) &&
       Number.isInteger(rec[0]) && rec[0] >= 1 &&
       Number.isInteger(rec[1]) && rec[1] >= 0 && rec[1] <= LEVEL_STATS_WINDOW_MASK &&
       Number.isInteger(rec[2]) && rec[2] > 0)
@@ -3065,7 +3180,7 @@ function sanitizeLevelStats(raw) {
       const rawDays = Number.isInteger(rec[3]) ? rec[3] : 1;
       const days = Math.max(1, Math.min(LEVEL_STATS_DAYS_MAX, solved, rawDays));
       const mastered = rec[4] === 1 ? 1 : 0;
-      return [key, [solved, bits, rec[2], days, mastered]];
+      return [key, [solved, bits, rec[2], days, mastered, ...sanitizeNodeRefreshFields(rec, mastered)]];
     })
     .sort((a, b) => b[1][2] - a[1][2]) // bei zu vielen Einträgen die zuletzt geübten behalten
     .slice(0, LEVEL_STATS_MAX_ENTRIES);
@@ -3184,6 +3299,7 @@ function sanitizeUserProfile(raw) {
     droneMixDefaultV3: true,
     customThemes: customThemes,
     examHistory: examHistory,
+    examRefresh: sanitizeExamRefresh(raw.examRefresh),
     // Ältere Profile (vor Einführung des Felds) gelten als „schon geübt“
     hasPracticed: raw.hasPracticed === undefined ? true : Boolean(raw.hasPracticed),
     showHomeQuickMixes: Boolean(raw.showHomeQuickMixes),
