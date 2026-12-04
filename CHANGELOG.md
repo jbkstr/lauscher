@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.28.1-beta (Build 31) – 2026-12-04
 
 **Improved**
 - **New start screen**: instead of a small round badge, Lauscher now stands large and free on the start screen – in a sharp listening pose with sound waves at his ear, just like on the home screen. In the Metal look he wears his studded vest or headphones.
