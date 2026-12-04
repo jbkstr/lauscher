@@ -7125,16 +7125,6 @@ registerColocatedPhrases({
     tr: "İpucu",
     ar: "تلميح"
   },
-  "💡 Hinweis": {
-    fr: "💡 Indice",
-    es: "💡 Pista",
-    it: "💡 Indizio",
-    pl: "💡 Podpowiedź",
-    uk: "💡 Підказка",
-    ur: "💡 اشارہ",
-    tr: "💡 İpucu",
-    ar: "💡 تلميح"
-  },
   "Das war „{term}“ ({short}). Probier es nochmal!": {
     fr: "C’était « {term} » ({short}). Essaie encore !",
     es: "Eso era «{term}» ({short}). ¡Inténtalo de nuevo!",

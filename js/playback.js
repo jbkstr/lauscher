@@ -2989,6 +2989,9 @@ function stopPlayback(options = {}) {
   }
 }
 
+// Einfarbige Strich-Glühbirne (Stil wie getExamIconSVG) statt bunten Emojis – folgt der Knopf-Schriftfarbe
+const NOTATION_HINT_ICON_SVG = '<svg class="dock-btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.2h6"/><path d="M10 20.5h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.6.9.6 1.4v2h6v-2c0-.5.1-1 .6-1.4A6 6 0 0 0 12 3Z" fill="currentColor" fill-opacity="0.18"/></svg>';
+
 function updatePlayButtonUI(isPlaying) {
   const btn = document.getElementById("playBtn");
   if (!btn) return;
@@ -3021,7 +3024,7 @@ function updatePlayButtonUI(isPlaying) {
       btn.classList.remove("hidden");
       btn.innerHTML = symSolved
         ? tr("Nächste Frage →", "Next Question →")
-        : tr("💡 Hinweis", "💡 Hint");
+        : `${NOTATION_HINT_ICON_SVG}<span>${tr("Hinweis", "Hint")}</span>`;
       btn.classList.remove("btn-stop");
     }
   } else if (isNotationMode(state.currentExercise?.type)) {

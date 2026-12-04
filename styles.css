@@ -5388,6 +5388,11 @@ input, textarea, select, [contenteditable="true"] {
   opacity: 0.92;
 }
 
+.dock-action-btn .dock-btn-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
 .dock-action-btn.btn-stop {
   background-color: var(--peach);
   color: var(--raccoon-dark);
