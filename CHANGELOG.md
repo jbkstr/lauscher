@@ -4,7 +4,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- **New Metal idle pose**: in the Metal look Lauscher now also stands relaxed in his studded vest, one paw on his hip – one more variation on the home screen, in your account and on the exercise stage.
+
 **Improved**
+- **Sharp Metal mascot everywhere**: all Metal poses now come in HD (50 instead of 17), so in the Metal look the large mascot on the home screen, in your account, in the break reminder, the welcome wizard, the daily round and homework links is as crisp as in the standard look.
 - **Calmer account cards**: the cards in “My Account” lose their coloured side stripe (green, peach for the exam history, lilac for the colour designer), matching the exercise, tool and knowledge cards. In the bonus themes this also removes the thick grey edge.
 
 ## 0.27.0-beta (Build 29) – 2026-12-03
