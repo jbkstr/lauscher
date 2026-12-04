@@ -2,6 +2,12 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.28.4-beta (Build 34) – 2026-12-04
+
+**Improved**
+- **Roomier settings**: on phones the app settings now breathe – even spacing between all options, fine dividing lines between sections and clearer section titles beneath the group labels. The break and reminder time presets sit neatly in one row. In Arabic and Urdu the open/close arrow of each group now points up and down as it should.
+- **Calmer hint button**: in the notation symbols exercise the hint button shows a simple line-drawn light bulb in the button's colour instead of a colourful emoji.
+
 ## 0.28.3-beta (Build 33) – 2026-12-04
 
 **Fixed**
