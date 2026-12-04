@@ -2,6 +2,14 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **New start screen**: instead of a small round badge, Lauscher now stands large and free on the start screen – in a sharp listening pose with sound waves at his ear, just like on the home screen. In the Metal look he wears his studded vest or headphones.
+
+**Fixed**
+- **Colour designer keeps dark mode**: creating a new custom theme while a dark theme was active switched the app to light colours, although “Dark” was still selected in the settings. A new theme now starts from the dark variant of your current theme.
+
 ## 0.28.0-beta (Build 30) – 2026-12-04
 
 **Added**

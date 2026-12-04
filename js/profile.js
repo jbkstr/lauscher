@@ -1471,6 +1471,20 @@ function renderProfileAccountView() {
   if (typeof syncHomeworkRoleCopy === "function") syncHomeworkRoleCopy();
 }
 
+// Startvorlage für einen leeren Theme-Platz: passend zum aktiven Theme UND zum gerade sichtbaren Hell/Dunkel-Modus.
+// Sonst würde die Live-Vorschau eine helle Vorlage über ein dunkles Theme legen und die App sprünge auf hell,
+// während in den Einstellungen weiter „Dunkel“ aktiv ist.
+function getCustomThemeStartTemplateKey() {
+  const theme = state.settings.theme;
+  if (theme === "metal") return "metal-dark";
+  const customEntry = typeof getCustomThemeEntry === "function" ? getCustomThemeEntry(theme) : null;
+  const isDark = customEntry
+    ? Boolean(customEntry.isDark)
+    : (theme === "mitternacht" || theme === "klangkosmos" || resolveEffectiveAppearance(state.settings.appearance) === "dark");
+  const base = ["morgentau", "abenddaemmerung", "ambient"].includes(theme) ? theme : "waldlichtung";
+  return `${base}-${isDark ? "dark" : "light"}`;
+}
+
 function getThemeEditorTemplateColors(templateKey) {
   const tpl = CUSTOM_THEME_TEMPLATES[templateKey] || CUSTOM_THEME_TEMPLATES["waldlichtung-light"];
   return sanitizeCustomThemeColors(tpl);
@@ -1818,14 +1832,7 @@ function selectCustomThemeEditorSlot(slotIndex) {
     ed.colors = sanitizeCustomThemeColors(existing.colors);
   } else {
     ed.name = tf("Eigenes Theme {n}", "Custom Theme {n}", { n: idx + 1 });
-    const tplKey = state.settings.theme === "metal"
-      ? "metal-dark"
-      : (state.settings.theme === "morgentau"
-          ? "morgentau-light"
-          : (state.settings.theme === "abenddaemmerung"
-              ? "abenddaemmerung-light"
-              : (state.settings.theme === "ambient" ? "ambient-light" : "waldlichtung-light")));
-    ed.colors = getThemeEditorTemplateColors(tplKey);
+    ed.colors = getThemeEditorTemplateColors(getCustomThemeStartTemplateKey());
   }
   const activeRgba = parseCssColorToRgba(ed.colors.bgBase);
   ed.pickerHsv = rgbToHsv(activeRgba);

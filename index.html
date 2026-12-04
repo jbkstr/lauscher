@@ -120,50 +120,49 @@
 </head>
 <body>
 
-  <!-- Kurze Startup-Animation mit dem Lauscher-Logo -->
+  <!-- Kurze Startup-Animation: Lauschebär frei und groß (HD-Pose aus samples/mascot-splash-bundle.js) -->
   <div id="startupSplash" class="startup-splash" aria-hidden="true">
     <div class="splash-center">
-      <div class="splash-logo-stage">
-        <span class="splash-ring splash-ring-1"></span>
-        <span class="splash-ring splash-ring-2"></span>
-        <div class="splash-badge"></div>
+      <div class="splash-mascot-stage">
+        <div class="splash-mascot"></div>
       </div>
       <div class="splash-title">Lauscher</div>
       <div class="splash-sub" data-i18n="app.tagline">Genauer hinhören.</div>
     </div>
   </div>
 
-  <!-- Maskottchen-Grafiken früh laden, damit der Startbildschirm sofort den aktuellen Lauschebär zeigt
+  <!-- Startbildschirm-Posen (~190 KB, 576 px) zuerst laden und sofort einsetzen, noch vor den großen Maskottchen-Bundles.
+       Fehlt die Datei, setzt hydrateMascotStaticSlots (js/catalogs.js) eine kleine Pose ein. -->
+  <script src="samples/mascot-splash-bundle.js"></script>
+  <script>
+    (function () {
+      var host = document.querySelector("#startupSplash .splash-mascot");
+      if (!host || typeof LAUSCHER_MASCOT_SPLASH === "undefined" || !LAUSCHER_MASCOT_SPLASH) return;
+      var isMetal = document.documentElement && document.documentElement.getAttribute("data-theme") === "metal";
+      var pool = (isMetal && LAUSCHER_MASCOT_SPLASH.metal && LAUSCHER_MASCOT_SPLASH.metal.length > 0)
+        ? LAUSCHER_MASCOT_SPLASH.metal
+        : LAUSCHER_MASCOT_SPLASH.standard;
+      if (!pool || pool.length === 0) return;
+      var pose = pool[Math.floor(Math.random() * pool.length)];
+      if (!pose || !pose.src) return;
+      var wave = Array.isArray(pose.wave) ? pose.wave : [80, 18];
+      host.style.setProperty("--splash-wave-x", wave[0] + "%");
+      host.style.setProperty("--splash-wave-y", wave[1] + "%");
+      host.innerHTML = '<img class="splash-mascot-img" src="' + pose.src + '" alt="" draggable="false">'
+        + '<svg class="splash-waves" viewBox="0 0 20 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
+        + '<path class="splash-wave splash-wave-1" d="M4 7 C7.6 10 7.6 14 4 17" stroke-width="2.2" stroke-linecap="round"/>'
+        + '<path class="splash-wave splash-wave-2" d="M9.5 3 C15.6 8 15.6 16 9.5 21" stroke-width="2" stroke-linecap="round"/>'
+        + '</svg>';
+    })();
+  </script>
+
+  <!-- Maskottchen-Grafiken früh laden, damit Startseite & Assistent sofort den aktuellen Lauschebär zeigen
        (nicht erst, wenn alle Klang-Bundles und app.js geladen sind) -->
   <script src="samples/mascot-bundle.js"></script>
   <script src="samples/mascot-metal-bundle.js"></script>
   <!-- HD-Posen (~2,4 MB) für große Anzeigen: lädt loadMascotHdBundle (js/catalogs.js) nach dem Start im Hintergrund.
        Build-, Sync-, SW- und Prüfskripte finden die Datei über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
   <script type="text/plain" data-lazy-mascot="hd" data-lazy-src="samples/mascot-hd-bundle.js"></script>
-  <script>
-    (function () {
-      var isMetal = document.documentElement && document.documentElement.getAttribute("data-theme") === "metal";
-      var map = typeof LAUSCHER_MASCOT_DATA_URIS !== "undefined" ? LAUSCHER_MASCOT_DATA_URIS : null;
-      var metalVariants = isMetal && typeof LAUSCHER_MASCOT_METAL_VARIANTS !== "undefined" && LAUSCHER_MASCOT_METAL_VARIANTS && Array.isArray(LAUSCHER_MASCOT_METAL_VARIANTS.listening)
-        ? LAUSCHER_MASCOT_METAL_VARIANTS.listening
-        : null;
-      var variants = (metalVariants && metalVariants.length > 0)
-        ? metalVariants
-        : (typeof LAUSCHER_MASCOT_VARIANTS !== "undefined" && LAUSCHER_MASCOT_VARIANTS && Array.isArray(LAUSCHER_MASCOT_VARIANTS.listening)
-          ? LAUSCHER_MASCOT_VARIANTS.listening
-          : null);
-      var uri = (variants && variants.length > 0)
-        ? variants[Math.floor(Math.random() * variants.length)]
-        : (map && (map.listening || map.logo || map.idle));
-      var badge = document.querySelector("#startupSplash .splash-badge");
-      if (!uri || !badge) return;
-      badge.innerHTML = '<svg class="splash-mascot-svg" width="84" height="84" viewBox="-1 0 68 64" fill="none" xmlns="http://www.w3.org/2000/svg">'
-        + '<image href="' + uri + '" x="0" y="2" width="60" height="60" preserveAspectRatio="xMidYMid meet"/>'
-        + '<path class="splash-wave splash-wave-1" d="M56.5 14 C60.2 17.5 60.2 24 56.5 27.5" stroke="var(--sage-strong, #2E6F4E)" stroke-width="2.3" stroke-linecap="round"/>'
-        + '<path class="splash-wave splash-wave-2" d="M60.2 11.2 C64.8 16.2 64.8 25.2 60.2 30.2" stroke="var(--sage-strong, #2E6F4E)" stroke-width="1.9" stroke-linecap="round"/>'
-        + '</svg>';
-    })();
-  </script>
 
   <!-- Erststart-Einrichtung: Schritt-für-Schritt-Assistent (Sprache, Look, Profil, Schwerpunkt & Begrüßung) -->
   <div id="welcomeOnboarding" class="welcome-onboarding hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeLangTitle">

@@ -6036,31 +6036,138 @@ input, textarea, select, [contenteditable="true"] {
   align-items: center;
 }
 
-.splash-logo-stage {
+/* Lauschebär frei und groß (HD-Pose aus samples/mascot-splash-bundle.js, 576 px) mit Bodenschatten
+   und Schallwellen neben dem lauschenden Ohr (Lage je Pose über --splash-wave-x/-y). */
+.splash-mascot-stage {
+  --splash-mascot-size: 200px;
+  --splash-mascot-size: min(260px, 64vw, 42vh);
+  --splash-mascot-size: min(260px, 64vw, 42svh);
   position: relative;
-  width: 116px;
-  height: 116px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 0.95rem;
+  width: var(--splash-mascot-size);
+  height: var(--splash-mascot-size);
+  margin-bottom: 0.7rem;
 }
 
-.splash-badge {
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  background-color: var(--sage);
-  border: 2px solid rgba(61, 64, 91, 0.12);
-  box-shadow: 0 12px 28px rgba(46, 111, 78, 0.16);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 2;
-  animation: splashBadgePop 0.62s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+/* weicher Bodenschatten unter den Pfoten (wie .hero-mascot-btn::after) */
+.splash-mascot-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 62%;
+  height: 7%;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(40, 60, 48, 0.24), transparent 70%);
+  pointer-events: none;
+  animation: splashShadowIn 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+:root[data-appearance="dark"] .splash-mascot-stage::after {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.5), transparent 70%);
+}
+
+.splash-mascot {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+  animation: splashMascotIn 0.7s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+}
+
+/* Rückfall ohne HD-Datei: kleine Pose nicht unscharf aufblasen */
+.splash-mascot.is-lowres {
+  width: min(100%, 128px);
+  height: min(100%, 128px);
+  margin: auto auto 0;
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.splash-mascot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  transform-origin: 50% 100%;
+  /* „Lauschen“: kurzes Neigen zum Ohr, nachdem der Bär gelandet ist */
+  animation: splashMascotListen 0.9s ease-in-out 0.55s both;
+}
+
+.splash-waves {
+  position: absolute;
+  left: var(--splash-wave-x, 80%);
+  top: var(--splash-wave-y, 18%);
+  width: 14%;
+  height: auto;
+  transform: translate(-30%, -50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.splash-wave {
+  stroke: var(--sage-strong, #2E6F4E);
+  opacity: 0;
+}
+
+.splash-wave-1 {
+  animation: splashWaveIn 0.48s ease-out 0.5s forwards;
+}
+
+.splash-wave-2 {
+  animation: splashWaveIn 0.48s ease-out 0.64s forwards;
+}
+
+.splash-title {
+  font-size: 1.78rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  letter-spacing: -0.02em;
+  animation: splashTextUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.splash-sub {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  max-width: min(92vw, 400px);
+  margin-top: 0.22rem;
+  animation: splashTextUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.32s both;
+}
+
+/* flaches Querformat: Bär etwas kleiner, Text enger */
+@media (max-height: 420px) {
+  .splash-mascot-stage {
+    margin-bottom: 0.35rem;
+  }
+
+  .splash-title {
+    font-size: 1.45rem;
+  }
+}
+
+@keyframes splashMascotIn {
+  0%   { opacity: 0; transform: translateY(18px) scale(0.9); }
+  65%  { opacity: 1; transform: translateY(-3px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes splashMascotListen {
+  0%, 100% { transform: rotate(0deg); }
+  45%      { transform: rotate(2.2deg); }
+}
+
+@keyframes splashShadowIn {
+  0%   { opacity: 0; transform: translateX(-50%) scaleX(0.5); }
+  100% { opacity: 1; transform: translateX(-50%) scaleX(1); }
+}
+
+/* Kreis-Badge & Ringe des Begrüßungs-Schritts im Willkommens-Assistenten (.welcome-mascot-stage) */
 .splash-ring {
   position: absolute;
   inset: 0;
@@ -6078,53 +6185,6 @@ input, textarea, select, [contenteditable="true"] {
   animation: splashPulse 1.15s cubic-bezier(0.18, 0.8, 0.3, 1) 0.28s both;
 }
 
-.splash-ear-left {
-  transform-origin: 20px 22px;
-  animation: splashEarLeft 0.72s ease-in-out 0.36s both;
-}
-
-.splash-ear-right {
-  transform-origin: 44px 22px;
-  animation: splashEarRight 0.72s ease-in-out 0.36s both;
-}
-
-.splash-eyes {
-  transform-origin: 32px 34px;
-  animation: splashBlink 0.28s ease-in-out 0.74s both;
-}
-
-.splash-wave {
-  opacity: 0;
-}
-
-.splash-wave-1 {
-  animation: splashWaveIn 0.48s ease-out 0.38s forwards;
-}
-
-.splash-wave-2 {
-  animation: splashWaveIn 0.48s ease-out 0.52s forwards;
-}
-
-.splash-title {
-  font-size: 1.78rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  letter-spacing: -0.02em;
-  animation: splashTextUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
-}
-
-.splash-sub {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--raccoon-mid);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  line-height: 1.4;
-  max-width: min(92vw, 400px);
-  margin-top: 0.22rem;
-  animation: splashTextUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
-}
-
 @keyframes splashBadgePop {
   0%   { opacity: 0; transform: scale(0.55) translateY(10px); }
   70%  { opacity: 1; transform: scale(1.06) translateY(-2px); }
@@ -6137,27 +6197,10 @@ input, textarea, select, [contenteditable="true"] {
   100% { opacity: 0; transform: scale(1.42); }
 }
 
-@keyframes splashEarLeft {
-  0%, 100% { transform: rotate(0deg); }
-  35%      { transform: rotate(-11deg); }
-  70%      { transform: rotate(3deg); }
-}
-
-@keyframes splashEarRight {
-  0%, 100% { transform: rotate(0deg); }
-  35%      { transform: rotate(12deg); }
-  70%      { transform: rotate(-3deg); }
-}
-
-@keyframes splashBlink {
-  0%, 100% { transform: scaleY(1); }
-  50%      { transform: scaleY(0.14); }
-}
-
 @keyframes splashWaveIn {
   0%   { opacity: 0; transform: translateX(-3px) scale(0.85); }
   60%  { opacity: 0.95; transform: translateX(0) scale(1); }
-  100% { opacity: 0.72; transform: translateX(0) scale(1); }
+  100% { opacity: 0.8; transform: translateX(0) scale(1); }
 }
 
 @keyframes splashTextUp {
@@ -6166,23 +6209,23 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .splash-badge,
-  .splash-ring-1,
-  .splash-ring-2,
-  .splash-ear-left,
-  .splash-ear-right,
-  .splash-eyes,
+  .splash-mascot,
+  .splash-mascot-img,
+  .splash-mascot-stage::after,
   .splash-wave-1,
   .splash-wave-2,
   .splash-title,
-  .splash-sub {
+  .splash-sub,
+  .splash-ring-1,
+  .splash-ring-2 {
     animation: none !important;
     opacity: 1 !important;
   }
-}
 
-.splash-wave {
-  stroke: var(--sage-strong);
+  .splash-wave-1,
+  .splash-wave-2 {
+    opacity: 0.8 !important;
+  }
 }
 
 /* ==========================================
@@ -6876,11 +6919,6 @@ body,
 
 [data-appearance="dark"] .nav-tab.active .nav-icon-pill {
   box-shadow: 0 3px 10px rgba(8, 10, 14, 0.32);
-}
-
-[data-appearance="dark"] .splash-badge {
-  border-color: var(--border-strong);
-  box-shadow: 0 12px 28px rgba(8, 10, 14, 0.42);
 }
 
 /* Einheitliche Klaviaturen im Dark Mode (Freies Spiel, Übungen & Einsing-Helfer): matte Elfenbein-Tasten & hoher Kontrast */

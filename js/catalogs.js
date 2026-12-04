@@ -358,17 +358,13 @@ function getMascotAccessorySVG(activeAccessories = []) {
 }
 
 function hydrateMascotStaticSlots() {
-  const splashBadge = document.querySelector("#startupSplash .splash-badge");
-  const listenUri = getMascotAssetUri("listening");
-  // index.html setzt das Bild meist schon direkt nach dem Laden des Maskottchen-Bundles
-  if (splashBadge && listenUri && !splashBadge.querySelector("image")) {
-    splashBadge.innerHTML = `
-      <svg class="splash-mascot-svg" width="84" height="84" viewBox="-1 0 68 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <image href="${listenUri}" x="0" y="2" width="60" height="60" preserveAspectRatio="xMidYMid meet"/>
-        <path class="splash-wave splash-wave-1" d="M56.5 14 C60.2 17.5 60.2 24 56.5 27.5" stroke="var(--sage-strong, #2E6F4E)" stroke-width="2.3" stroke-linecap="round"/>
-        <path class="splash-wave splash-wave-2" d="M60.2 11.2 C64.8 16.2 64.8 25.2 60.2 30.2" stroke="var(--sage-strong, #2E6F4E)" stroke-width="1.9" stroke-linecap="round"/>
-      </svg>
-    `;
+  // index.html setzt die HD-Pose aus samples/mascot-splash-bundle.js schon direkt nach dem Splash ein.
+  // Fehlt sie (Datei nicht geladen), springt hier eine kleine lauschende Pose in reduzierter Größe ein.
+  const splashMascot = document.querySelector("#startupSplash .splash-mascot");
+  const listenUri = splashMascot && !splashMascot.querySelector("img") ? getMascotAssetUri("listening") : "";
+  if (splashMascot && listenUri) {
+    splashMascot.classList.add("is-lowres");
+    splashMascot.innerHTML = `<img class="splash-mascot-img" src="${listenUri}" alt="" draggable="false">`;
   }
 }
 

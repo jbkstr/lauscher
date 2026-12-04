@@ -13,6 +13,9 @@ Bundle einbauen). Eingeschlossene reinweiße Flächen werden durchsichtig, wenn 
 Neuzeichnungen nach den Vorlagen aus scripts/export-mascot-redraw-templates.py tragen den Posen-Namen
 (hd_standard_idle_03.jpg) und werden direkt über den Namen zugeordnet.
 
+Zusätzlich entsteht samples/mascot-splash-bundle.js: wenige lauschende Posen (SPLASH_POSES) in SPLASH_SIZE px für
+den Startbildschirm. Es lädt früh als normales Skript, weil das HD-Bundle beim Start noch nicht da ist.
+
 Aufruf:
   python3 scripts/build-mascot-hd.py                 # Quelle: design/gemini-output/
   python3 scripts/build-mascot-hd.py --src <ordner>  # z. B. aus einem Worktree den Haupt-Checkout nutzen
@@ -33,6 +36,7 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "samples" / "mascot-hd-bundle.js"
+SPLASH_OUT = ROOT / "samples" / "mascot-splash-bundle.js"
 HD_SIZE = 384          # Kantenlänge: reicht für ~128 CSS-px auf 3×-Displays
 WEBP_QUALITY = 86
 MATCH_MAX = 16.0       # mittlere Abweichung (0–255) bis zu der ein Original als Treffer gilt
@@ -40,6 +44,16 @@ THUMB = 56
 HOLE_MIN_SHARE = 0.001   # eingeschlossene weiße Fläche: ab 0,1 % des Bildes prüfen (Augenweiß liegt darunter)
 HOLE_MIN_WHITE = 248     # … und nur, wenn sie fast reinweiß ist (Buchseiten, Bauch sind dunkler)
 HOLE_AUTO_SHARE = 0.001  # ohne kleine Pose als Vorbild (neue Posen): ab 0,1 % freistellen (Lücken in Pokal-Henkeln, Gitarrenständer)
+# Startbildschirm (#startupSplash): Bär frei und groß (~240 CSS-px) → eigene, größere Fassung weniger Posen.
+# wave = Mitte der Schallwellen-Bögen neben dem lauschenden Ohr, in Prozent des Bildes (x, y).
+SPLASH_SIZE = 576
+SPLASH_WEBP_QUALITY = 82
+SPLASH_POSES = {
+    "hd_standard_listening_01": {"wave": (84, 13)},
+    "hd_standard_listening_03": {"wave": (87, 14)},
+    "hd_metal_listening_01": {"wave": (87, 14)},
+    "hd_metal_listening_02": {"wave": (87, 22)},
+}
 MOODS = ["idle", "listening", "happy", "awaiting", "question", "thinking", "break"]
 
 
@@ -200,7 +214,7 @@ def hd_placement(fig_w: int, fig_h: int, fill: float, ref: Image.Image):
     return side, clampi(round(cx - fig_w / 2), 0, side - fig_w), clampi(round(bottom - fig_h), 0, side - fig_h)
 
 
-def render_hd(im: Image.Image, fill: float, ref: Image.Image) -> bytes:
+def render_hd(im: Image.Image, fill: float, ref: Image.Image, size: int = HD_SIZE, quality: int = WEBP_QUALITY) -> bytes:
     def hole_is_background(center, bbox):
         side, x, y = hd_placement(bbox[2] - bbox[0], bbox[3] - bbox[1], fill, ref)
         sc = ref.width / side
@@ -213,9 +227,9 @@ def render_hd(im: Image.Image, fill: float, ref: Image.Image) -> bytes:
     side, x, y = hd_placement(fig.width, fig.height, fill, ref)
     canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
     canvas.paste(fig, (x, y), fig)
-    small = color_match(canvas.resize((HD_SIZE, HD_SIZE), Image.LANCZOS), ref)
+    small = color_match(canvas.resize((size, size), Image.LANCZOS), ref)
     buf = io.BytesIO()
-    small.save(buf, "WEBP", quality=WEBP_QUALITY, method=6)
+    small.save(buf, "WEBP", quality=quality, method=6)
     return buf.getvalue()
 
 
@@ -322,13 +336,18 @@ def main():
     best, skipped = match_originals(args.src, load_poses())
 
     out = {"std": {m: [] for m in MOODS}, "metal": {m: [] for m in MOODS}}
+    splash = {"std": [], "metal": []}
     total = 0
     for key in sorted(best, key=lambda k: (k[0], MOODS.index(k[1]), k[2])):
         e = best[key]
         im = ImageOps.exif_transpose(Image.open(e["file"])).convert("RGB")
         webp = render_hd(im, e["fill"], pose_image(e["uri"]))
         total += len(webp)
-        label = f"{template_name(e['pool'], e['mood'], e['idx'])} ← {e['file'].name}"
+        name = template_name(e["pool"], e["mood"], e["idx"])
+        label = f"{name} ← {e['file'].name}"
+        if name in SPLASH_POSES:
+            big = render_hd(im, e["fill"], pose_image(e["uri"]), SPLASH_SIZE, SPLASH_WEBP_QUALITY)
+            splash[e["pool"]].append((label, "data:image/webp;base64," + base64.b64encode(big).decode("ascii"), SPLASH_POSES[name]["wave"]))
         out[e["pool"]][e["mood"]].append((label, "data:image/webp;base64," + base64.b64encode(webp).decode("ascii")))
 
     def js_map(name, data):
@@ -356,12 +375,45 @@ def main():
         "",
     ])
     OUT.write_text(js, encoding="utf-8")
+    write_splash_bundle(splash)
 
     for pool in ("std", "metal"):
         print(f"{pool:5}: " + ", ".join(f"{m} {len(out[pool][m])}" for m in MOODS))
     for f, why in skipped:
         print(f"  übersprungen: {f.name} ({why})")
     print(f"✓ {OUT.relative_to(ROOT)} erzeugt: {count} Posen, {total / 1024:.0f} KB WebP, Datei {OUT.stat().st_size / 1024:.0f} KB.")
+
+
+def write_splash_bundle(splash):
+    missing = sorted(set(SPLASH_POSES) - {lab.split(" ")[0] for pool in splash.values() for lab, _, _ in pool})
+    if missing:
+        sys.exit("Fehler: Splash-Posen ohne Original: " + ", ".join(missing))
+
+    def js_list(items):
+        lines = []
+        for i, (label, uri, wave) in enumerate(items):
+            lines.append(f"    // {label}")
+            lines.append(f'    {{ src: "{uri}", wave: [{wave[0]}, {wave[1]}] }}' + ("," if i < len(items) - 1 else ""))
+        return "\n".join(lines)
+
+    count = sum(len(v) for v in splash.values())
+    js = "\n".join([
+        f"// Lauscher • Startbildschirm-Maskottchen ({count} lauschende Posen, {SPLASH_SIZE} px WebP, transparent).",
+        "// Erzeugt von scripts/build-mascot-hd.py (SPLASH_POSES) – nicht von Hand bearbeiten.",
+        "// Lädt früh als normales Skript; das Inline-Skript nach #startupSplash in index.html wählt je Look eine Pose.",
+        "// wave: Mitte der Schallwellen neben dem Ohr in Prozent des Bildes (x, y).",
+        "const LAUSCHER_MASCOT_SPLASH = {",
+        "  standard: [",
+        js_list(splash["std"]),
+        "  ],",
+        "  metal: [",
+        js_list(splash["metal"]),
+        "  ]",
+        "};",
+        "",
+    ])
+    SPLASH_OUT.write_text(js, encoding="utf-8")
+    print(f"✓ {SPLASH_OUT.relative_to(ROOT)} erzeugt: {count} Posen, Datei {SPLASH_OUT.stat().st_size / 1024:.0f} KB.")
 
 
 if __name__ == "__main__":
