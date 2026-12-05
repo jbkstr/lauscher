@@ -56,14 +56,6 @@ function isTrainEarCategoryAvailable(categoryKey) {
   return true;
 }
 
-function escapeWhySoundHtml(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 // ---------- 1. „WARUM KLINGT DAS SO?“ ----------
 
 /** Welche Wissens-Art passt zur Übung? null = kein Vergleich auf Element-Ebene vorhanden. */
@@ -98,22 +90,22 @@ function buildWhySoundIntervalCard(key, ex) {
   const playAttr = isHarm ? "data-play-int-harm" : (isDown ? "data-play-int-desc" : "data-play-int-asc");
   const songs = isDown ? item?.songsDesc : item?.songsAsc;
   const lines = [];
-  if (item?.mood) lines.push(`<p class="why-sound-char">${escapeWhySoundHtml(item.mood)}</p>`);
+  if (item?.mood) lines.push(`<p class="why-sound-char">${escapeHtml(item.mood)}</p>`);
   if (songs && !isHarm) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Eselsbrücke:", "Mnemonic:", {
       fr: "Moyen mnémotechnique :", es: "Truco para recordar:", it: "Promemoria:", pl: "Skojarzenie:",
       tr: "Akılda tutma ipucu:", uk: "Підказка:", ur: "یاد رکھنے کا طریقہ:", ar: "طريقة للتذكر:"
-    })}</strong> ${escapeWhySoundHtml(songs)}</p>`);
+    })}</strong> ${escapeHtml(songs)}</p>`);
   }
   // Zusammenklang: das Schwingungsverhältnis erklärt, warum es rein oder reibend klingt
   if (isHarm && item?.ratio) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Frequenzverhältnis:", "Frequency ratio:", {
       fr: "Rapport de fréquences :", es: "Relación de frecuencias:", it: "Rapporto di frequenza:", pl: "Stosunek częstotliwości:",
       tr: "Frekans oranı:", uk: "Співвідношення частот:", ur: "فریکوئنسی کا تناسب:", ar: "نسبة التردد:"
-    })}</strong> <span dir="ltr">${escapeWhySoundHtml(item.ratio)}</span></p>`);
+    })}</strong> <span dir="ltr">${escapeHtml(item.ratio)}</span></p>`);
   }
   return {
-    title: `${escapeWhySoundHtml(def?.symbol || item?.symbol || key)} · ${escapeWhySoundHtml(item?.name || def?.label || key)}`,
+    title: `${escapeHtml(def?.symbol || item?.symbol || key)} · ${escapeHtml(item?.name || def?.label || key)}`,
     body: lines.join(""),
     play: Number.isFinite(semis) ? `<button type="button" class="btn-tool" ${playAttr}="${semis}">${getWhySoundPlayLabel()}</button>` : "",
     semitones: semis
@@ -127,20 +119,20 @@ function buildWhySoundChordCard(key, ex, overrides = {}) {
   if (!item && !def) return null;
   const offsets = item?.offsets || def?.offsets || [];
   const lines = [];
-  if (item?.character) lines.push(`<p class="why-sound-char">${escapeWhySoundHtml(item.character)}</p>`);
+  if (item?.character) lines.push(`<p class="why-sound-char">${escapeHtml(item.character)}</p>`);
   const structure = item?.structure || "";
   const formula = item?.formula || "";
   if (structure || formula) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Aufbau:", "Structure:", {
       fr: "Structure :", es: "Estructura:", it: "Struttura:", pl: "Budowa:",
       tr: "Yapı:", uk: "Будова:", ur: "ساخت:", ar: "البنية:"
-    })}</strong> <span dir="ltr">${escapeWhySoundHtml(formula)}</span>${structure ? ` · ${escapeWhySoundHtml(structure)}` : ""}</p>`);
+    })}</strong> <span dir="ltr">${escapeHtml(formula)}</span>${structure ? ` · ${escapeHtml(structure)}` : ""}</p>`);
   }
   const playMode = ex.type === "chord-arp-up" ? "arp-up" : (ex.type === "chord-arp-down" ? "arp-down" : "block");
   const rootMidi = Number.isFinite(overrides.rootMidi) ? overrides.rootMidi : 60;
   const bassAttr = playMode === "block" ? String(rootMidi - 12) : "none";
   return {
-    title: escapeWhySoundHtml(overrides.title || item?.name || def?.label || key),
+    title: escapeHtml(overrides.title || item?.name || def?.label || key),
     body: lines.join(""),
     play: offsets.length
       ? `<button type="button" class="btn-tool" data-play-chord-offsets="${offsets.join(",")}" data-chord-root="${rootMidi}" data-chord-bass="${bassAttr}" data-chord-play-mode="${playMode}">${getWhySoundPlayLabel()}</button>`
@@ -154,21 +146,21 @@ function buildWhySoundModeCard(key, ex) {
   const def = typeof getLocalizedModeDef === "function" ? getLocalizedModeDef(key) : null;
   if (!item && !def) return null;
   const lines = [];
-  if (item?.brightness) lines.push(`<p class="why-sound-char">${escapeWhySoundHtml(item.brightness)}</p>`);
+  if (item?.brightness) lines.push(`<p class="why-sound-char">${escapeHtml(item.brightness)}</p>`);
   if (item?.charNote) {
     lines.push(`<p class="why-sound-meta"><strong>${tr("Charakterton:", "Character note:", {
       fr: "Note caractéristique :", es: "Nota característica:", it: "Nota caratteristica:", pl: "Dźwięk charakterystyczny:",
       tr: "Karakter notası:", uk: "Характерний тон:", ur: "خاص سُر:", ar: "النغمة المميزة:"
-    })}</strong> ${escapeWhySoundHtml(item.charNote)}</p>`);
+    })}</strong> ${escapeHtml(item.charNote)}</p>`);
   }
-  if (item?.formula) lines.push(`<p class="why-sound-meta" dir="ltr">${escapeWhySoundHtml(item.formula)}</p>`);
+  if (item?.formula) lines.push(`<p class="why-sound-meta" dir="ltr">${escapeHtml(item.formula)}</p>`);
   const playAttr = ex.type === "modes-char" ? "data-play-mode-turn"
     : (ex.type === "modes-cadence" && item?.vampChords?.length ? "data-play-mode-vamp" : "data-play-mode-scale");
   const canPlay = playAttr === "data-play-mode-turn" ? Boolean(typeof MODES_TRAINING_DATA !== "undefined" && MODES_TRAINING_DATA[key]) : Boolean(item);
   return {
-    title: escapeWhySoundHtml(item?.name || def?.label || key),
+    title: escapeHtml(item?.name || def?.label || key),
     body: lines.join(""),
-    play: canPlay ? `<button type="button" class="btn-tool" ${playAttr}="${escapeWhySoundHtml(key)}">${getWhySoundPlayLabel()}</button>` : ""
+    play: canPlay ? `<button type="button" class="btn-tool" ${playAttr}="${escapeHtml(key)}">${getWhySoundPlayLabel()}</button>` : ""
   };
 }
 
@@ -182,7 +174,7 @@ function buildWhySoundCadenceCard(key, ex) {
   const step = steps.find(s => s.semitones === def.semitones);
   const prefix = step?.character
     ? `<p class="why-sound-char">${tf("Grundton auf {syl}: {txt}", "Root on {syl}: {txt}", {
-        syl: escapeWhySoundHtml(step.syllable), txt: escapeWhySoundHtml(step.character)
+        syl: escapeHtml(step.syllable), txt: escapeHtml(step.character)
       }, {
         fr: "Fondamentale sur {syl} : {txt}", es: "Fundamental en {syl}: {txt}", it: "Fondamentale su {syl}: {txt}",
         pl: "Pryma na {syl}: {txt}", tr: "Kök ses {syl}: {txt}", uk: "Основний тон на {syl}: {txt}",
@@ -331,7 +323,7 @@ function getTrainEarCtaHtml(categoryKey) {
     <aside class="knowledge-card train-ear-cta">
       <div class="train-ear-cta-text">
         <strong>${heading}</strong>
-        <span>${escapeWhySoundHtml(getCategoryTitle(categoryKey))}</span>
+        <span>${escapeHtml(getCategoryTitle(categoryKey))}</span>
       </div>
       <button type="button" class="btn-primary-action train-ear-cta-btn" data-train-ear-category="${categoryKey}">${btnLabel}</button>
     </aside>`;

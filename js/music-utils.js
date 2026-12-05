@@ -1,0 +1,85 @@
+/**
+ * Lauscher • Zentrale Musik- & Ton-Hilfsfunktionen (js/music-utils.js)
+ * Einzige Quelle für Tonnamen (DE/Intl, ♯/♭), Pitch-Class-Normalisierung sowie
+ * MIDI ↔ Note ↔ Frequenz-Umrechnungen. Früh in index.html geladen.
+ */
+"use strict";
+
+const NOTE_NAMES = Object.freeze(["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]);
+const GERMAN_SHARP_NAMES = Object.freeze(["C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "B", "H"]);
+const GERMAN_FLAT_NAMES  = Object.freeze(["C", "Des", "D", "Es",  "E", "F", "Ges", "G", "As",  "A", "B", "H"]);
+const INTL_SHARP_NAMES   = Object.freeze(["C", "C#",  "D", "D#",  "E", "F", "F#",  "G", "G#",  "A", "A#", "B"]);
+const INTL_FLAT_NAMES    = Object.freeze(["C", "Db",  "D", "Eb",  "E", "F", "Gb",  "G", "Ab",  "A", "Bb", "B"]);
+const UNICODE_GERMAN_DISPLAY_NAMES = Object.freeze(["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B", "H"]);
+const UNICODE_INTL_DISPLAY_NAMES   = Object.freeze(["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"]);
+const GERMAN_WHITE_LABELS = Object.freeze({ 0: "C", 2: "D", 4: "E", 5: "F", 7: "G", 9: "A", 11: "H" });
+const INTL_WHITE_LABELS   = Object.freeze({ 0: "C", 2: "D", 4: "E", 5: "F", 7: "G", 9: "A", 11: "B" });
+
+const _NOTE_LETTER_TO_PC = Object.freeze({ C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11, H: 11 });
+
+function normalizePitchClass(pc) {
+  const n = Math.round(Number(pc));
+  if (!Number.isFinite(n)) return 0;
+  return ((n % 12) + 12) % 12;
+}
+
+function midiToFreq(midi, a4 = 440) {
+  const ref = Number.isFinite(Number(a4)) && Number(a4) > 0 ? Number(a4) : 440;
+  return ref * Math.pow(2, (Number(midi) - 69) / 12);
+}
+
+function freqToMidi(freq, a4 = 440) {
+  const f = Number(freq);
+  const ref = Number.isFinite(Number(a4)) && Number(a4) > 0 ? Number(a4) : 440;
+  if (!Number.isFinite(f) || f <= 0) return NaN;
+  return 69 + 12 * Math.log2(f / ref);
+}
+
+function midiToNote(midi) {
+  const m = Math.round(Number(midi));
+  const octave = Math.floor(m / 12) - 1;
+  const name = NOTE_NAMES[((m % 12) + 12) % 12];
+  return `${name}${octave}`;
+}
+
+/**
+ * Parst einen Notennamen wie "C4", "F#3", "Bb2", "C♯4", "E♭4" oder deutsches "H3" in eine MIDI-Nummer.
+ * Gibt null zurück, wenn die Eingabe ungültig ist.
+ */
+function noteToMidi(noteStr) {
+  if (typeof noteStr !== "string") return null;
+  const trimmed = noteStr.trim();
+  const m = /^([A-GH])([#♯b♭]?)(-?\d+)$/i.exec(trimmed);
+  if (!m) return null;
+  const letter = m[1].toUpperCase();
+  const basePc = _NOTE_LETTER_TO_PC[letter];
+  if (basePc === undefined) return null;
+  const accRaw = m[2];
+  const acc = (accRaw === "#" || accRaw === "♯") ? 1 : ((accRaw === "b" || accRaw === "♭") ? -1 : 0);
+  const oct = parseInt(m[3], 10);
+  return (oct + 1) * 12 + basePc + acc;
+}
+
+function midiToGermanNote(midi, preferFlat = false) {
+  const octave = Math.floor(midi / 12) - 1;
+  const pc = ((midi % 12) + 12) % 12;
+  const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
+  const names = useIntl
+    ? (preferFlat ? INTL_FLAT_NAMES : INTL_SHARP_NAMES)
+    : (preferFlat ? GERMAN_FLAT_NAMES : GERMAN_SHARP_NAMES);
+  return `${names[pc]}${octave}`;
+}
+
+function formatPitchClassDisplay(pc, options = null) {
+  const idx = normalizePitchClass(pc);
+  const german = Boolean(options?.german);
+  const style = options?.style || "unicode";
+  const preferFlat = Boolean(options?.preferFlat);
+  if (style === "unicode") {
+    return (german ? UNICODE_GERMAN_DISPLAY_NAMES : UNICODE_INTL_DISPLAY_NAMES)[idx];
+  }
+  const table = german
+    ? (preferFlat ? GERMAN_FLAT_NAMES : GERMAN_SHARP_NAMES)
+    : (preferFlat ? INTL_FLAT_NAMES : INTL_SHARP_NAMES);
+  return table[idx];
+}

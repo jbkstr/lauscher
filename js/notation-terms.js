@@ -1030,7 +1030,7 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
   const query = String(searchQuery || "").trim().toLowerCase();
   const hasSearch = query.length > 0;
 
-  const esc = typeof escapeHtml === "function" ? escapeHtml : (s => String(s || ""));
+  const esc = escapeHtml;
   const listenLabel = getNotationRefUIText("listenBtn");
 
   const matchesItem = (entry) => {
@@ -1308,7 +1308,7 @@ function bindNotationSymbolsKnowledgeHandlers(container) {
  */
 function buildNotationSymbolReviewHTML(snap) {
   if (!snap) return "";
-  const esc = typeof escapeHtml === "function" ? escapeHtml : (s => String(s || ""));
+  const esc = escapeHtml;
   if (snap.promptKind === "flow-order" && snap.flowScenarioId) {
     return `
       <div class="exam-notation-review-staff exam-nts-review-box" dir="ltr">

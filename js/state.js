@@ -1416,9 +1416,6 @@ function setDroneMixValue(channel, mixNormalized) {
   syncDroneMixControls();
 }
 
-const NOTE_NAMES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
-const GERMAN_WHITE_LABELS = { 0: "C", 2: "D", 4: "E", 5: "F", 7: "G", 9: "A", 11: "H" };
-const INTL_WHITE_LABELS   = { 0: "C", 2: "D", 4: "E", 5: "F", 7: "G", 9: "A", 11: "B" };
 const INTL_KEY_NAMES = {
   "Bb": "Bb-Dur", "Eb": "Eb-Dur", "Ab": "Ab-Dur", "B": "B-Dur", "F#": "F#-Dur", "Db": "Db-Dur"
 };

@@ -4091,6 +4091,31 @@ runTest("Architektur (Paket 5.1): Zentrale EXERCISE_MODE_REGISTRY konsistent üb
   assert.equal(sb.doesExerciseModeSupportBpm("cadence"), true);
 });
 
+// =====================================================
+runTest("Architektur (Paket 5.2): js/music-utils.js & zentraler HTML-Escaper (A-29)", () => {
+  assert.equal(sb.midiToNote(60), "C4");
+  assert.equal(sb.midiToNote(69), "A4");
+  assert.equal(sb.midiToNote(61), "C#4");
+  assert.equal(sb.noteToMidi("C4"), 60);
+  assert.equal(sb.noteToMidi("A4"), 69);
+  assert.equal(sb.noteToMidi("F#3"), 54);
+  assert.equal(sb.noteToMidi("F♯3"), 54);
+  assert.equal(sb.noteToMidi("Bb2"), 46);
+  assert.equal(sb.noteToMidi("E♭4"), 63);
+  assert.equal(sb.noteToMidi("H3"), 59);
+  assert.equal(sb.noteToMidi("ungueltig"), null);
+  assert.ok(Math.abs(sb.midiToFreq(69) - 440) < 1e-9);
+  assert.ok(Math.abs(sb.midiToFreq(69, 442) - 442) < 1e-9);
+  assert.ok(Math.abs(sb.freqToMidi(440) - 69) < 1e-9);
+  assert.ok(Math.abs(sb.freqToMidi(261.625565) - 60) < 1e-4);
+  assert.equal(sb.normalizePitchClass(-1), 11);
+  assert.equal(sb.formatPitchClassDisplay(11, { german: true, style: "unicode" }), "H");
+  assert.equal(sb.formatPitchClassDisplay(11, { german: false, style: "unicode" }), "B");
+  assert.equal(sb.escapeHtml(`<a "x"&'y'>`), "&lt;a &quot;x&quot;&amp;&#39;y&#39;&gt;");
+  assert.equal(typeof sb.escapeIntervalSvgText, "undefined", "Duplikat escapeIntervalSvgText muss entfernt sein");
+  assert.equal(typeof sb.escapeWhySoundHtml, "undefined", "Duplikat escapeWhySoundHtml muss entfernt sein");
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

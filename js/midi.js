@@ -325,14 +325,10 @@ function evaluateMidiChordMatch(targetMidis, heldMidis, options = {}) {
 function formatMidiNoteDisplay(midi) {
   const m = Math.round(Number(midi));
   if (!Number.isFinite(m) || m < 0 || m > 127) return "?";
-  const pc = ((m % 12) + 12) % 12;
   const oct = Math.floor(m / 12) - 1;
   // Deutsche H/B-Schreibweise wie im Nashville-Werkzeug (Sprache Deutsch, Notenschrift nicht international)
   const useGerman = typeof nnsUseGermanH === "function" ? nnsUseGermanH() : false;
-  const names = useGerman
-    ? ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B", "H"]
-    : ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
-  return `${names[pc]}${oct}`;
+  return `${formatPitchClassDisplay(m, { german: useGerman, style: "unicode" })}${oct}`;
 }
 
 // ---------- Persistenz (gerätespezifisch) ----------

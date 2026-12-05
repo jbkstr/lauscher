@@ -278,14 +278,6 @@ function syncIntervalHelpChipUI(ex) {
 
 // ---------- MINI-KLAVIATUR & MINI-GRIFFBRETT (SVG) ----------
 
-function escapeIntervalSvgText(str) {
-  return String(str ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
 function getIntervalShortNoteName(midi, preferFlat = false) {
   if (!Number.isFinite(midi)) return "";
   return midiToGermanNote(midi, preferFlat).replace(/-?\d+$/, "");
@@ -304,7 +296,7 @@ function buildIntervalAnchorMarkerSvgMarkup(opts) {
   return `
     <line class="ivis-stem is-${variant}" x1="${startX.toFixed(1)}" y1="17" x2="${startX.toFixed(1)}" y2="24.5" />
     <rect class="ivis-pill is-${variant}" x="${pillX.toFixed(1)}" y="1.5" width="${pillW.toFixed(1)}" height="15.5" rx="7.75" />
-    <text class="ivis-pill-text is-${variant}" x="${(pillX + pillW / 2).toFixed(1)}" y="12.2" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(badgeText)}</text>
+    <text class="ivis-pill-text is-${variant}" x="${(pillX + pillW / 2).toFixed(1)}" y="12.2" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(badgeText)}</text>
   `;
 }
 
@@ -322,7 +314,7 @@ function buildIntervalArcSvgMarkup(opts) {
     return `
       <path class="ivis-arc is-${variant}" d="M ${(startX - 7).toFixed(1)} ${yBase} C ${(startX - 7).toFixed(1)} 13, ${(startX + 7).toFixed(1)} 13, ${(startX + 7).toFixed(1)} ${yBase}" fill="none" />
       <rect class="ivis-pill is-${variant}" x="${pillX.toFixed(1)}" y="1.5" width="${pillW.toFixed(1)}" height="15.5" rx="7.75" />
-      <text class="ivis-pill-text is-${variant}" x="${(pillX + pillW / 2).toFixed(1)}" y="12.2" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(badgeText)}</text>
+      <text class="ivis-pill-text is-${variant}" x="${(pillX + pillW / 2).toFixed(1)}" y="12.2" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(badgeText)}</text>
     `;
   }
 
@@ -344,7 +336,7 @@ function buildIntervalArcSvgMarkup(opts) {
     <path class="ivis-arc is-${variant}" d="M ${startX.toFixed(1)} ${yBase} Q ${midX.toFixed(1)} ${ctrlY.toFixed(1)} ${endX.toFixed(1)} ${yBase}" fill="none" />
     ${arrowMarkup}
     <rect class="ivis-pill is-${variant}" x="${pillX.toFixed(1)}" y="1.5" width="${pillW.toFixed(1)}" height="15.5" rx="7.75" />
-    <text class="ivis-pill-text is-${variant}" x="${(pillX + pillW / 2).toFixed(1)}" y="12.2" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(badgeText)}</text>
+    <text class="ivis-pill-text is-${variant}" x="${(pillX + pillW / 2).toFixed(1)}" y="12.2" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(badgeText)}</text>
   `;
 }
 
@@ -448,11 +440,11 @@ function buildIntervalMiniKeyboardSVG(params) {
 
     if (m === rootMidi) {
       whiteDecor.push(
-        `<text class="ikb-key-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + whiteH - 6}" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(rootLabel)}</text>`
+        `<text class="ikb-key-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + whiteH - 6}" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(rootLabel)}</text>`
       );
     } else if (hasEnd && m === endMidi) {
       whiteDecor.push(
-        `<text class="ikb-key-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + whiteH - 6}" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(endLabel)}</text>`
+        `<text class="ikb-key-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + whiteH - 6}" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(endLabel)}</text>`
       );
     } else if (stepOrderByMidi.has(m)) {
       const stepNum = stepOrderByMidi.get(m);
@@ -484,11 +476,11 @@ function buildIntervalMiniKeyboardSVG(params) {
 
     if (m === rootMidi) {
       blackDecor.push(
-        `<text class="ikb-key-lbl is-black-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + blackH - 5}" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(rootLabel)}</text>`
+        `<text class="ikb-key-lbl is-black-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + blackH - 5}" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(rootLabel)}</text>`
       );
     } else if (hasEnd && m === endMidi) {
       blackDecor.push(
-        `<text class="ikb-key-lbl is-black-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + blackH - 5}" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(endLabel)}</text>`
+        `<text class="ikb-key-lbl is-black-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + blackH - 5}" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(endLabel)}</text>`
       );
     } else if (stepOrderByMidi.has(m)) {
       const stepNum = stepOrderByMidi.get(m);
@@ -612,13 +604,13 @@ function buildIntervalMiniFretboardSVG(params) {
 
   if (isSameTone) {
     elements.push(`<circle class="ifb-dot is-same is-${variant}" cx="${startX.toFixed(1)}" cy="${stringY}" r="8.5" />`);
-    elements.push(`<text class="ifb-dot-lbl" x="${startX.toFixed(1)}" y="${stringY + 3.1}" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(rootLabel)}</text>`);
+    elements.push(`<text class="ifb-dot-lbl" x="${startX.toFixed(1)}" y="${stringY + 3.1}" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(rootLabel)}</text>`);
   } else {
     elements.push(`<circle class="ifb-dot is-root" cx="${startX.toFixed(1)}" cy="${stringY}" r="8.2" />`);
-    elements.push(`<text class="ifb-dot-lbl" x="${startX.toFixed(1)}" y="${stringY + 3.1}" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(rootLabel)}</text>`);
+    elements.push(`<text class="ifb-dot-lbl" x="${startX.toFixed(1)}" y="${stringY + 3.1}" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(rootLabel)}</text>`);
     if (hasEnd) {
       elements.push(`<circle class="ifb-dot is-end is-${variant}" cx="${endX.toFixed(1)}" cy="${stringY}" r="8.2" />`);
-      elements.push(`<text class="ifb-dot-lbl" x="${endX.toFixed(1)}" y="${stringY + 3.1}" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(endLabel)}</text>`);
+      elements.push(`<text class="ifb-dot-lbl" x="${endX.toFixed(1)}" y="${stringY + 3.1}" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(endLabel)}</text>`);
     }
   }
 
@@ -1106,7 +1098,7 @@ function buildChordMiniKeyboardSVG(params) {
     if (isRoot || isChordTone) {
       const lbl = getIntervalShortNoteName(m, preferFlat);
       whiteDecor.push(
-        `<text class="ikb-key-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + whiteH - 6}" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(lbl)}</text>`
+        `<text class="ikb-key-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + whiteH - 6}" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(lbl)}</text>`
       );
     }
   });
@@ -1130,7 +1122,7 @@ function buildChordMiniKeyboardSVG(params) {
     if (isRoot || isChordTone) {
       const lbl = getIntervalShortNoteName(m, preferFlat);
       blackDecor.push(
-        `<text class="ikb-key-lbl is-black-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + blackH - 5}" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(lbl)}</text>`
+        `<text class="ikb-key-lbl is-black-lbl is-on-fill" x="${cx.toFixed(1)}" y="${kbTop + blackH - 5}" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(lbl)}</text>`
       );
     }
   });
@@ -1152,7 +1144,7 @@ function buildChordMiniKeyboardSVG(params) {
     topMarkup = `
       <line class="ivis-chord-bracket is-${variant}" x1="${rootX.toFixed(1)}" y1="22.5" x2="${endX.toFixed(1)}" y2="22.5" />
       <rect class="ivis-pill is-${variant}" x="${pillX.toFixed(1)}" y="1.5" width="${pillW.toFixed(1)}" height="15.5" rx="7.75" />
-      <text class="ivis-pill-text is-${variant}" x="${(pillX + pillW / 2).toFixed(1)}" y="12.2" text-anchor="middle" font-family="Andika, sans-serif">${escapeIntervalSvgText(badgeText)}</text>
+      <text class="ivis-pill-text is-${variant}" x="${(pillX + pillW / 2).toFixed(1)}" y="12.2" text-anchor="middle" font-family="Andika, sans-serif">${escapeHtml(badgeText)}</text>
     `;
   }
 

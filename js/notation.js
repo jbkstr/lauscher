@@ -1185,28 +1185,9 @@ function getValidOctaveShifts(keyboardMidi, minMidi = 45, maxMidi = 84) {
   });
 }
 
-function midiToNote(midi) {
-  const octave = Math.floor(midi / 12) - 1;
-  const name = NOTE_NAMES[((midi % 12) + 12) % 12];
-  return `${name}${octave}`;
-}
-
-const GERMAN_SHARP_NAMES = ["C", "Cis", "D", "Dis", "E", "F", "Fis", "G", "Gis", "A", "B", "H"];
-const GERMAN_FLAT_NAMES  = ["C", "Des", "D", "Es",  "E", "F", "Ges", "G", "As",  "A", "B", "H"];
-const INTL_SHARP_NAMES   = ["C", "C#",  "D", "D#",  "E", "F", "F#",  "G", "G#",  "A", "A#", "B"];
-const INTL_FLAT_NAMES    = ["C", "Db",  "D", "Eb",  "E", "F", "Gb",  "G", "Ab",  "A", "Bb", "B"];
+// Tonnamen-Tabellen, midiToNote & midiToGermanNote liegen zentral in js/music-utils.js
 const FLAT_KEYS = new Set(["F", "Bb", "Eb", "Ab", "Db"]);
 const MINOR_INTERVAL_KEYS = new Set(["m2", "m3", "m6", "m7", "m9"]);
-
-function midiToGermanNote(midi, preferFlat = false) {
-  const octave = Math.floor(midi / 12) - 1;
-  const pc = ((midi % 12) + 12) % 12;
-  const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
-  const names = useIntl
-    ? (preferFlat ? INTL_FLAT_NAMES : INTL_SHARP_NAMES)
-    : (preferFlat ? GERMAN_FLAT_NAMES : GERMAN_SHARP_NAMES);
-  return `${names[pc]}${octave}`;
-}
 
 const HARMONIC_DATA = {
   roots: {

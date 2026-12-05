@@ -298,11 +298,11 @@ function tunerNoteToMidi(name) {
 }
 
 function tunerMidiToFreq(midi, a4 = TUNER_A4_DEFAULT) {
-  return a4 * Math.pow(2, (midi - 69) / 12);
+  return midiToFreq(midi, a4);
 }
 
 function tunerFreqToMidiFloat(freq, a4 = TUNER_A4_DEFAULT) {
-  return 69 + 12 * Math.log2(freq / a4);
+  return freqToMidi(freq, a4);
 }
 
 function tunerRmsToDb(rms) {
