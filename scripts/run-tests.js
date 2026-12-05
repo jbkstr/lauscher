@@ -4116,6 +4116,123 @@ runTest("Architektur (Paket 5.2): js/music-utils.js & zentraler HTML-Escaper (A-
   assert.equal(typeof sb.escapeWhySoundHtml, "undefined", "Duplikat escapeWhySoundHtml muss entfernt sein");
 });
 
+// =====================================================
+runTest("Architektur & Audio-Mocks (Paket 5.3 / 5.4): Strict-Mode-Wache, Builder-Vollständigkeit & AudioEngine Voice-Budget (A-27)", () => {
+  // 1. Dauerhafte Strict-Mode-Wache für alle App-JS-Dateien
+  const jsFiles = [
+    "app.js", "audio.js", "i18n.js", "legal.js", "version.js",
+    ...fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => path.join("js", f))
+  ];
+  for (const rel of jsFiles) {
+    const head = fs.readFileSync(path.join(ROOT, rel), "utf8").split("\n").slice(0, 25).join("\n");
+    assert.ok(
+      head.includes('"use strict"') || head.includes("'use strict'"),
+      `${rel} muss mit "use strict"; beginnen`
+    );
+  }
+
+  // 2. Zerlegte Dispatch-Maps vollständig vorhanden
+  const catBuilders = getLex("CATEGORY_PAGE_BUILDERS");
+  for (const cat of ["cadence", "interval", "chords", "melody", "solfege", "rhythm", "production", "modes", "notation", "warmup"]) {
+    assert.equal(typeof catBuilders[cat], "function", `CATEGORY_PAGE_BUILDERS.${cat} muss eine Funktion sein`);
+  }
+  const playHandlers = getLex("PLAY_SEQUENCE_EXACT_HANDLERS");
+  for (const m of ["intonation", "prod-tone", "prod-eq-noise", "prod-soundstage", "rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove", "melody", "solfege", "interval-melodic", "interval-drone"]) {
+    assert.equal(typeof playHandlers[m], "function", `PLAY_SEQUENCE_EXACT_HANDLERS["${m}"] muss eine Funktion sein`);
+  }
+
+  // 3. WebAudio-Mock-Schicht: EarLabSampledInstrument Voice-Budget & releaseAll
+  const makeParam = (initial = 1) => ({
+    value: initial,
+    cancelScheduledValues() {},
+    setValueAtTime(v) { this.value = v; },
+    linearRampToValueAtTime(v) { this.value = v; },
+    exponentialRampToValueAtTime(v) { this.value = v; },
+    setTargetAtTime(v) { this.value = v; }
+  });
+  const createdSources = [];
+  const mockRawCtx = {
+    currentTime: 5.0,
+    createGain() {
+      return { gain: makeParam(1), connect() {}, disconnect() {} };
+    },
+    createBufferSource() {
+      const src = {
+        buffer: null,
+        playbackRate: makeParam(1),
+        onended: null,
+        started: false,
+        stopped: false,
+        connect() {},
+        disconnect() {},
+        start() { this.started = true; },
+        stop() { this.stopped = true; }
+      };
+      createdSources.push(src);
+      return src;
+    }
+  };
+  const mockTarget = { connect() {}, disconnect() {} };
+  const SampledCtor = getLex("EarLabSampledInstrument");
+  const sampler = new SampledCtor(
+    { C4: { buffer: { duration: 4.0 }, trimOffsetSec: 0 } },
+    mockTarget,
+    { rawCtx: mockRawCtx, maxPolyphony: 4 }
+  );
+  for (let i = 0; i < 10; i++) {
+    sampler.triggerAttackRelease([60 + i], 1.2, 5.0 + i * 0.05, 0.8);
+    assert.ok(sampler.activeVoices.length <= 4, `Voice-Budget verletzt nach Note ${i + 1}: ${sampler.activeVoices.length} > 4`);
+  }
+  assert.equal(createdSources.length, 10);
+  assert.ok(createdSources.slice(0, 6).every(s => s.stopped), "Verdrängte ältere Stimmen müssen gestoppt werden");
+  sampler.releaseAll();
+  assert.equal(sampler.activeVoices.length, 0, "releaseAll() muss alle aktiven Stimmen aufräumen");
+
+  // 4. AudioEngine.stopPlayback(): erhöht playbackId, bricht Timer ab, stoppt Demo-Nodes & Soundstage-Busse
+  const eng = getLex("new AudioEngine()");
+  eng.rawCtx = mockRawCtx;
+  const origSetTimeout = sb.setTimeout;
+  const origClearTimeout = sb.clearTimeout;
+  const clearedIds = [];
+  const scheduledCallbacks = [];
+  let nextTimerId = 100;
+  try {
+    sb.setTimeout = (fn) => {
+      scheduledCallbacks.push(fn);
+      return ++nextTimerId;
+    };
+    sb.clearTimeout = (id) => { clearedIds.push(id); };
+    const idBefore = eng.playbackId;
+    eng.registerTimer(() => {}, 500);
+    eng.registerTimer(() => {}, 1000);
+    let demoReleased = false;
+    let busDisconnected = false;
+    const busEntry = {
+      soundstageBus: true,
+      monoInput: { disconnect() { busDisconnected = true; } },
+      panner: { disconnect() {} },
+      outGain: { gain: makeParam(0.8), disconnect() {} },
+      revSend: { disconnect() {} }
+    };
+    eng.activeDemoNodes.push({
+      demoSampler: { releaseAll() { demoReleased = true; } }
+    });
+    eng.activeDemoNodes.push(busEntry);
+    eng.stopPlayback();
+    assert.equal(eng.playbackId, idBefore + 1, "stopPlayback() muss playbackId erhöhen");
+    assert.equal(clearedIds.length, 2, "stopPlayback() muss alle registrierten Timer abbrechen");
+    assert.equal(demoReleased, true, "stopPlayback() muss aktive Demo-Sampler beenden");
+    assert.equal(busEntry.stopped, true, "stopPlayback() muss aktive Soundstage-Busse als gestoppt markieren");
+    assert.equal(eng.activeDemoNodes.length, 0, "activeDemoNodes muss nach stopPlayback() leer sein");
+    // 80-ms-Fadeout-Callback ausführen → Nodes werden getrennt
+    scheduledCallbacks.slice(2).forEach(fn => fn());
+    assert.equal(busDisconnected, true, "Nach dem Fadeout müssen Soundstage-Bus-Nodes getrennt werden");
+  } finally {
+    sb.setTimeout = origSetTimeout;
+    sb.clearTimeout = origClearTimeout;
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {
