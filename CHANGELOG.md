@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.30.1-beta (Build 38) – 2026-12-05
+
+**Improved**
+- **Automatic web app updates**: on the web, Lauscher now actively checks for updates on start-up and when returning to the tab, applies a newly cached version automatically once you are idle on the home screen (never interrupting an active exercise, exam or audio session), and briefly shows a small “Updated to version …” notice afterwards.
+
 ## 0.30.0-beta (Build 37) – 2026-12-05
 
 **Improved**
