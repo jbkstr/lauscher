@@ -22,7 +22,7 @@ import sys
 from pathlib import Path
 
 STYLESHEET_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>')
-SCRIPT_RE = re.compile(r'<script\b[^>]*\bsrc="([^"]+)"[^>]*></script>')
+SCRIPT_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
 VERSION_NAME_RE = re.compile(r'\bname\s*:\s*"([^"]+)"')
 VERSION_BUILD_RE = re.compile(r'\bbuild\s*:\s*(\d+)')
 

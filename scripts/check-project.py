@@ -19,7 +19,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-SCRIPT_SRC_RE = re.compile(r'<script\b[^>]*\bsrc="([^"]+)"[^>]*></script>')
+SCRIPT_SRC_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
 STYLESHEET_HREF_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>')
 DATA_I18N_ATTR_RE = re.compile(r'\bdata-i18n(?:-(?:title|placeholder|aria))?="([^"]+)"')
 SKIP_SYNTAX_PREFIXES = ("samples/",)
@@ -386,7 +386,68 @@ if (deMelodyCopy && typeof deMelodyCopy === "object") {
 }
 
 // 5. Scan tr("de", "en") / tf("de", "en", ...) calls in app scripts without inline 8-lang map
-const trCallRe = /\b(?:tr|tf)\(\s*"([^"\\\n]+)"\s*,\s*"([^"\\\n]+)"\s*(\)|,\s*\{)/g;
+function extractCallSkeleton(src, openParenIdx) {
+  let out = "";
+  let depth = 0;
+  let quote = null;
+  let escaped = false;
+  let inLineComment = false;
+  let inBlockComment = false;
+
+  for (let i = openParenIdx; i < src.length; i++) {
+    const ch = src[i];
+    const next = src[i + 1] || "";
+
+    if (inLineComment) {
+      if (ch === "\n") inLineComment = false;
+      continue;
+    }
+    if (inBlockComment) {
+      if (ch === "*" && next === "/") {
+        inBlockComment = false;
+        i++;
+      }
+      continue;
+    }
+    if (quote) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === quote) {
+        quote = null;
+      }
+      continue;
+    }
+
+    if (ch === "/" && next === "/") {
+      inLineComment = true;
+      i++;
+      continue;
+    }
+    if (ch === "/" && next === "*") {
+      inBlockComment = true;
+      i++;
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === "`") {
+      quote = ch;
+      out += " ";
+      continue;
+    }
+
+    out += ch;
+    if (ch === "(") {
+      depth++;
+    } else if (ch === ")") {
+      depth--;
+      if (depth === 0) break;
+    }
+  }
+  return out;
+}
+
+const trCallRe = /\b(?:tr|tf)\(\s*"([^"\\\n]+)"\s*,\s*"([^"\\\n]+)"\s*(\)|,)/g;
 const missingTrByLang = { fr: new Set(), es: new Set(), it: new Set(), pl: new Set(), tr: new Set(), uk: new Set(), ur: new Set(), ar: new Set() };
 for (const rel of appScripts) {
   const src = fs.readFileSync(path.join(root, rel), "utf8");
@@ -395,9 +456,12 @@ for (const rel of appScripts) {
     const deStr = m[1];
     const enStr = m[2];
     const tail = m[3];
-    // Look ahead for inline { fr: ..., es: ..., it: ..., pl: ..., tr: ..., uk: ..., ur: ..., ar: ... } (also for longer multi-line calls)
-    const slice = src.slice(m.index, m.index + 3200);
-    const hasInlineMap = tail !== ")" && /\bfr\s*:/.test(slice) && /\bes\s*:/.test(slice) && /\bit\s*:/.test(slice) && /\bpl\s*:/.test(slice) && /\btr\s*:/.test(slice) && /\buk\s*:/.test(slice) && /\bur\s*:/.test(slice) && /\bar\s*:/.test(slice);
+    let hasInlineMap = false;
+    if (tail !== ")") {
+      const openParenIdx = src.indexOf("(", m.index);
+      const callSkeleton = openParenIdx >= 0 ? extractCallSkeleton(src, openParenIdx) : "";
+      hasInlineMap = langs.every(lang => new RegExp(`\\b${lang}\\s*:`).test(callSkeleton));
+    }
     if (hasInlineMap) continue;
     for (const lang of langs) {
       const dict = TRANSLATIONS_BY_LANG[lang] || {};
@@ -539,7 +603,8 @@ def main() -> int:
     scripts, styles = extract_index_assets(index_html)
     check_files_exist(root, scripts + styles, errors)
     js_checked = check_js_syntax(root, node_bin, scripts, errors)
-    if not errors:
+    core_js_ok = not errors
+    if core_js_ok:
         check_undefined_identifiers(root, scripts, errors)
 
     i18n_knowledge_scripts = [
@@ -554,7 +619,8 @@ def main() -> int:
     check_pwa(root, node_bin, errors)
     check_legal_pages(root, errors)
     tests_passed = 0
-    if not args.no_tests and not errors:
+    # Logik-Tests nur bei echten JS-Syntax-/Datei-Fehlern überspringen – nicht z. B. wegen veraltetem Bundle
+    if not args.no_tests and core_js_ok:
         tests_passed = check_logic_tests(root, node_bin, errors)
 
     if args.strict and warnings:

@@ -8,6 +8,7 @@
 #   ./scripts/sync-android.sh /pfad/zum/projekt   # Eigenes Zielverzeichnis verwenden
 #   ./scripts/sync-android.sh --fresh             # Erstellt android/-Ordner komplett neu (Standard-Icons!)
 #   ./scripts/sync-android.sh --no-open           # Nur klonen & syncen, Android Studio nicht öffnen
+#   ./scripts/sync-android.sh --audit             # Führt zusätzlich npm audit im Android-Projekt aus (vor Releases)
 
 set -euo pipefail
 
@@ -17,11 +18,21 @@ if [ -s "$HOME/.nvm/nvm.sh" ]; then
   . "$HOME/.nvm/nvm.sh"
 fi
 
+# Gepinnte Capacitor-Versionen (müssen mit legal.js synchron bleiben; keine offenen ^/~-Bereiche)
+CAP_CORE_VERSION="8.6.2"
+CAP_CLI_VERSION="8.6.2"
+CAP_ANDROID_VERSION="8.6.2"
+CAP_APP_VERSION="8.1.2"
+CAP_FILESYSTEM_VERSION="8.1.5"
+CAP_SHARE_VERSION="8.0.3"
+CAP_LOCAL_NOTIFICATIONS_VERSION="8.3.1"
+
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 TARGET_DIR="$HOME/Documents/lauscher-android"
 FRESH_ANDROID=0
 OPEN_STUDIO=1
+RUN_AUDIT=0
 
 for arg in "$@"; do
   case "$arg" in
@@ -31,8 +42,11 @@ for arg in "$@"; do
     --no-open)
       OPEN_STUDIO=0
       ;;
+    --audit)
+      RUN_AUDIT=1
+      ;;
     -h|--help)
-      sed -n '2,11p' "$0"
+      sed -n '2,12p' "$0"
       exit 0
       ;;
     *)
@@ -75,7 +89,7 @@ html = index_path.read_text(encoding="utf-8")
 rels = ["index.html"]
 for pattern in (
     r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>',
-    r'<script\b[^>]*\bsrc="([^"]+)"[^>]*></script>',
+    r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>',
 ):
     for match in re.findall(pattern, html):
         if re.match(r"^(https?:|//|data:)", match, re.I):
@@ -109,21 +123,58 @@ if [ ! -f "$TARGET_DIR/package.json" ]; then
   npm init -y >/dev/null
 fi
 
+NPM_INSTALL_FLAGS=(--save-exact --no-fund)
+if [ "$RUN_AUDIT" -eq 0 ]; then
+  NPM_INSTALL_FLAGS+=(--no-audit)
+fi
+
 if [ ! -d "$TARGET_DIR/node_modules/@capacitor/core" ] || [ ! -d "$TARGET_DIR/node_modules/@capacitor/android" ]; then
-  npm install --no-audit --no-fund @capacitor/core @capacitor/cli @capacitor/android @capacitor/app @capacitor/filesystem @capacitor/share @capacitor/local-notifications
+  npm install "${NPM_INSTALL_FLAGS[@]}" \
+    "@capacitor/core@${CAP_CORE_VERSION}" \
+    "@capacitor/cli@${CAP_CLI_VERSION}" \
+    "@capacitor/android@${CAP_ANDROID_VERSION}" \
+    "@capacitor/app@${CAP_APP_VERSION}" \
+    "@capacitor/filesystem@${CAP_FILESYSTEM_VERSION}" \
+    "@capacitor/share@${CAP_SHARE_VERSION}" \
+    "@capacitor/local-notifications@${CAP_LOCAL_NOTIFICATIONS_VERSION}"
 fi
 
 # Native Plugins: App (Zurück-Taste), Filesystem + Share (Profil-Sicherung), LocalNotifications (lokale Übe-Erinnerungen).
-# Version passend zur installierten Capacitor-Hauptversion nachinstallieren, falls sie fehlen.
-CAP_MAJOR="$(node -p '(() => { try { const v = require("./node_modules/@capacitor/core/package.json").version; return String(parseInt(v, 10) || 8); } catch (_) { return "8"; } })()')"
+# Exakt gepinnte Versionen nachinstallieren, falls ein Plugin fehlt.
 MISSING_PLUGINS=()
-for plugin in app filesystem share local-notifications; do
-  if [ ! -d "$TARGET_DIR/node_modules/@capacitor/$plugin" ]; then
-    MISSING_PLUGINS+=("@capacitor/$plugin@^${CAP_MAJOR}.0.0")
-  fi
-done
+[ ! -d "$TARGET_DIR/node_modules/@capacitor/app" ] && MISSING_PLUGINS+=("@capacitor/app@${CAP_APP_VERSION}")
+[ ! -d "$TARGET_DIR/node_modules/@capacitor/filesystem" ] && MISSING_PLUGINS+=("@capacitor/filesystem@${CAP_FILESYSTEM_VERSION}")
+[ ! -d "$TARGET_DIR/node_modules/@capacitor/share" ] && MISSING_PLUGINS+=("@capacitor/share@${CAP_SHARE_VERSION}")
+[ ! -d "$TARGET_DIR/node_modules/@capacitor/local-notifications" ] && MISSING_PLUGINS+=("@capacitor/local-notifications@${CAP_LOCAL_NOTIFICATIONS_VERSION}")
 if [ ${#MISSING_PLUGINS[@]} -gt 0 ]; then
-  npm install --no-audit --no-fund "${MISSING_PLUGINS[@]}"
+  npm install "${NPM_INSTALL_FLAGS[@]}" "${MISSING_PLUGINS[@]}"
+fi
+
+# Prüfen, ob lokal installierte Capacitor-Versionen von den gepinnten Konstanten (und legal.js) abweichen
+node -e '
+  const fs = require("fs");
+  const expected = {
+    "@capacitor/core": process.argv[1],
+    "@capacitor/cli": process.argv[2],
+    "@capacitor/android": process.argv[3],
+    "@capacitor/app": process.argv[4],
+    "@capacitor/filesystem": process.argv[5],
+    "@capacitor/share": process.argv[6],
+    "@capacitor/local-notifications": process.argv[7]
+  };
+  for (const [pkg, want] of Object.entries(expected)) {
+    try {
+      const got = JSON.parse(fs.readFileSync(`node_modules/${pkg}/package.json`, "utf8")).version;
+      if (got !== want) {
+        console.warn(`  ⚠ ${pkg}: installiert ${got}, gepinnt ${want} (ggf. sync-android.sh & legal.js abgleichen)`);
+      }
+    } catch (_) {}
+  }
+' "$CAP_CORE_VERSION" "$CAP_CLI_VERSION" "$CAP_ANDROID_VERSION" "$CAP_APP_VERSION" "$CAP_FILESYSTEM_VERSION" "$CAP_SHARE_VERSION" "$CAP_LOCAL_NOTIFICATIONS_VERSION"
+
+if [ "$RUN_AUDIT" -eq 1 ]; then
+  echo "  → Sicherheitsprüfung (npm audit --omit=dev) …"
+  npm audit --omit=dev
 fi
 
 if [ ! -f "$TARGET_DIR/capacitor.config.json" ] && [ ! -f "$TARGET_DIR/capacitor.config.ts" ] && [ ! -f "$TARGET_DIR/capacitor.config.js" ]; then
@@ -224,10 +275,14 @@ PYEOF
 
   # Keine automatische Android-Sicherung ins Google-Konto: Profil & Einstellungen bleiben auf dem Gerät
   # (Datenschutzversprechen; Umzug aufs neue Handy über „Profil sichern“)
-  if grep -q 'android:allowBackup="true"' "$MANIFEST"; then
-    sed -i '' 's/android:allowBackup="true"/android:allowBackup="false"/' "$MANIFEST"
-    echo "  → android:allowBackup=\"false\" im AndroidManifest gesetzt"
-  fi
+  python3 - "$MANIFEST" <<'PYEOF'
+import sys
+path = sys.argv[1]
+s = open(path, encoding="utf-8").read()
+if 'android:allowBackup="true"' in s:
+    open(path, "w", encoding="utf-8").write(s.replace('android:allowBackup="true"', 'android:allowBackup="false"', 1))
+    print('  → android:allowBackup="false" im AndroidManifest gesetzt')
+PYEOF
 
   # allowBackup="false" sperrt ab Android 12 nur die Cloud-Sicherung. Geräte-Übertragung (D2D) und
   # Hersteller-Wiederherstellungen spielten alte Daten sonst nach einer Neuinstallation zurück
