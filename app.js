@@ -12,6 +12,110 @@ try {
   }
 } catch (_) {}
 
+// Zeigt nach einer automatischen Web-App-Aktualisierung kurz einen Hinweis-Toast („Auf Version … aktualisiert.“).
+// Auf false setzen, damit Updates künftig völlig still im Hintergrund laufen.
+const PWA_UPDATE_TOAST_ENABLED = true;
+const PWA_UPDATE_TOAST_KEY = "lauscher_pwa_updated_v1";
+const PWA_UPDATE_RELOAD_GUARD_KEY = "lauscher_pwa_reload_at_v1";
+const PWA_UPDATE_RELOAD_GUARD_MS = 10000;
+const PWA_UPDATE_CHECK_COOLDOWN_MS = 5 * 60 * 1000;
+
+const _pwaUpdateState = {
+  registration: null,
+  pendingWorker: null,
+  reloadInFlight: false,
+  lastCheckAt: 0,
+  hadControllerAtBoot: false,
+  listenersBound: false
+};
+
+function canApplyPwaUpdateNow() {
+  if (typeof state !== "undefined" && state) {
+    if (state.currentView && state.currentView !== "home") return false;
+    if (state.exam?.active || state.dailyRound?.active) return false;
+    if (state.isPlaying || state.metronome?.running) return false;
+  }
+  if (typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting)) return false;
+  if (typeof audioEngine !== "undefined" && typeof audioEngine?.isDroneGeneratorRunning === "function" && audioEngine.isDroneGeneratorRunning()) {
+    return false;
+  }
+  if (typeof document !== "undefined") {
+    const onboarding = document.getElementById("welcomeOnboarding");
+    if (onboarding && !onboarding.classList.contains("hidden")) return false;
+    if (typeof document.querySelector === "function" && document.querySelector(".modal-backdrop:not(.modal-hidden)")) {
+      return false;
+    }
+  }
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      const lastReload = Number(sessionStorage.getItem(PWA_UPDATE_RELOAD_GUARD_KEY) || 0);
+      if (lastReload > 0 && Date.now() - lastReload < PWA_UPDATE_RELOAD_GUARD_MS) {
+        return false;
+      }
+    }
+  } catch (_) {}
+  return true;
+}
+
+function tryActivatePendingPwaUpdate() {
+  const waiting = _pwaUpdateState.pendingWorker || _pwaUpdateState.registration?.waiting || null;
+  if (!waiting) return false;
+  if (typeof navigator === "undefined" || !navigator.serviceWorker?.controller) return false;
+  if (!canApplyPwaUpdateNow()) return false;
+  _pwaUpdateState.pendingWorker = null;
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      sessionStorage.setItem(PWA_UPDATE_RELOAD_GUARD_KEY, String(Date.now()));
+      if (PWA_UPDATE_TOAST_ENABLED) {
+        sessionStorage.setItem(PWA_UPDATE_TOAST_KEY, "1");
+      }
+    }
+  } catch (_) {}
+  try {
+    waiting.postMessage({ type: "SKIP_WAITING" });
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+function showPendingPwaUpdatedNotice() {
+  let flag = null;
+  try {
+    if (typeof sessionStorage !== "undefined") {
+      flag = sessionStorage.getItem(PWA_UPDATE_TOAST_KEY);
+      if (flag) sessionStorage.removeItem(PWA_UPDATE_TOAST_KEY);
+    }
+  } catch (_) {}
+  if (!flag || !PWA_UPDATE_TOAST_ENABLED) return;
+  setTimeout(() => {
+    if (typeof showAppToast !== "function") return;
+    const ver = (typeof LAUSCHER_VERSION !== "undefined" && LAUSCHER_VERSION?.name) ? LAUSCHER_VERSION.name : "";
+    const msg = ver
+      ? tf("Auf Version {ver} aktualisiert.", "Updated to version {ver}.", { ver }, {
+          fr: "Mis à jour vers la version {ver}.",
+          es: "Actualizado a la versión {ver}.",
+          it: "Aggiornato alla versione {ver}.",
+          pl: "Zaktualizowano do wersji {ver}.",
+          tr: "{ver} sürümüne güncellendi.",
+          uk: "Оновлено до версії {ver}.",
+          ur: "ورژن {ver} پر اپ ڈیٹ ہو گیا۔",
+          ar: "تم التحديث إلى الإصدار {ver}."
+        })
+      : tr("Neue Version geladen.", "Updated to the latest version.", {
+          fr: "Nouvelle version chargée.",
+          es: "Nueva versión cargada.",
+          it: "Nuova versione caricata.",
+          pl: "Załadowano nową wersję.",
+          tr: "Yeni sürüm yüklendi.",
+          uk: "Завантажено нову версію.",
+          ur: "نیا ورژن لوڈ ہو گیا۔",
+          ar: "تم تحميل الإصدار الجديد."
+        });
+    showAppToast(msg, "success", 3600);
+  }, 700);
+}
+
 function initPwaServiceWorker() {
   if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
   if (typeof window === "undefined" || !window.location) return;
@@ -25,8 +129,63 @@ function initPwaServiceWorker() {
   const isLocal = host === "localhost" || host === "127.0.0.1" || host === "[::1]";
   if (proto !== "https:" && !(proto === "http:" && isLocal)) return;
 
+  showPendingPwaUpdatedNotice();
+
+  const queueWaitingWorker = (worker) => {
+    if (!worker) return;
+    _pwaUpdateState.pendingWorker = worker;
+    tryActivatePendingPwaUpdate();
+  };
+
+  if (!_pwaUpdateState.listenersBound) {
+    _pwaUpdateState.listenersBound = true;
+    _pwaUpdateState.hadControllerAtBoot = Boolean(navigator.serviceWorker.controller);
+
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      if (!_pwaUpdateState.hadControllerAtBoot || _pwaUpdateState.reloadInFlight) return;
+      _pwaUpdateState.reloadInFlight = true;
+      window.location.reload();
+    });
+
+    if (typeof document !== "undefined") {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible") return;
+        const reg = _pwaUpdateState.registration;
+        if (!reg) return;
+        if (reg.waiting) {
+          queueWaitingWorker(reg.waiting);
+          return;
+        }
+        const now = Date.now();
+        if (now - _pwaUpdateState.lastCheckAt >= PWA_UPDATE_CHECK_COOLDOWN_MS) {
+          _pwaUpdateState.lastCheckAt = now;
+          reg.update().catch(() => {});
+        }
+      });
+    }
+  }
+
   const register = () => {
-    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((reg) => {
+      _pwaUpdateState.registration = reg;
+      _pwaUpdateState.lastCheckAt = Date.now();
+
+      if (reg.waiting && navigator.serviceWorker.controller) {
+        queueWaitingWorker(reg.waiting);
+      }
+
+      reg.addEventListener("updatefound", () => {
+        const installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener("statechange", () => {
+          if (installing.state === "installed" && navigator.serviceWorker.controller) {
+            queueWaitingWorker(reg.waiting || installing);
+          }
+        });
+      });
+
+      reg.update().catch(() => {});
+    }).catch(() => {});
   };
   if (document.readyState === "complete") {
     register();

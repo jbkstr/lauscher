@@ -4233,6 +4233,52 @@ runTest("Architektur & Audio-Mocks (Paket 5.3 / 5.4): Strict-Mode-Wache, Builder
   }
 });
 
+// =====================================================
+runTest("PWA-Auto-Update: aktiviert wartenden SW nur in Ruhe & schützt vor Reload-Schleifen", () => {
+  const pwaState = getLex("_pwaUpdateState");
+  const prevView = appState.currentView;
+  const prevExam = appState.exam;
+  const prevPlaying = appState.isPlaying;
+  const prevSw = sb.navigator.serviceWorker;
+  const ss = sb.sessionStorage;
+  const posted = [];
+  const fakeWorker = { postMessage(msg) { posted.push(msg); } };
+
+  try {
+    sb.navigator.serviceWorker = { controller: {} };
+    ss.clear();
+    pwaState.pendingWorker = fakeWorker;
+    pwaState.registration = { waiting: fakeWorker };
+
+    // Während einer Übung oder Prüfung darf KEIN Auto-Reload starten
+    appState.currentView = "exercise";
+    appState.isPlaying = false;
+    appState.exam = null;
+    assert.equal(sb.tryActivatePendingPwaUpdate(), false, "In Übung darf kein automatisches Update auslösen");
+    assert.equal(posted.length, 0);
+
+    // Auf der Startseite in Ruhe löst SKIP_WAITING aus + setzt Toast-Flag & Reload-Guard
+    appState.currentView = "home";
+    assert.equal(sb.tryActivatePendingPwaUpdate(), true, "Auf Startseite in Ruhe muss SKIP_WAITING ausgelöst werden");
+    assert.equal(posted.length, 1);
+    assert.equal(posted[0].type, "SKIP_WAITING");
+    assert.equal(ss.getItem(getLex("PWA_UPDATE_TOAST_KEY")), "1");
+
+    // Reload-Schleifen-Schutz: direkt danach darf kein zweiter Auto-Reload starten
+    pwaState.pendingWorker = fakeWorker;
+    assert.equal(sb.tryActivatePendingPwaUpdate(), false, "Reload-Guard muss wiederholten Auto-Reload blockieren");
+    assert.equal(posted.length, 1);
+  } finally {
+    pwaState.pendingWorker = null;
+    pwaState.registration = null;
+    sb.navigator.serviceWorker = prevSw;
+    appState.currentView = prevView;
+    appState.exam = prevExam;
+    appState.isPlaying = prevPlaying;
+    ss.clear();
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

@@ -1525,6 +1525,9 @@ function switchView(targetView, options = {}) {
   if (targetView === "home") {
     renderHomeProfileGreeting();
     renderHomeQuickMixBar();
+    if (typeof tryActivatePendingPwaUpdate === "function") {
+      tryActivatePendingPwaUpdate();
+    }
   } else if (targetView === "space") {
     if (typeof syncSpaceProfileEditDisclosure === "function") {
       syncSpaceProfileEditDisclosure();
