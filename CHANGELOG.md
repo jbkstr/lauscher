@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Cleaner exercise selection pages**: all 10 category pages (both the exercise-type menu and the level pickers) now match the new grouped-card look of the home screen, account tab and settings. Exercise types use grouped white cards with section headings, 40 px rounded-square tiles instead of 56/64 px circles and no grey meta pills; exam entry, “How it works” and the theory reference share one quiet “Exam & Theory” card at the bottom. Level selection pages now render as full-width grouped list rows with calm right-aligned progress markers (check, progress ring, “Start” or “Refresh” chip) and segmented pickers for 2- and 3-way sub-filters.
+
 ## 0.31.0-beta (Build 39) – 2026-12-05
 
 **Improved**

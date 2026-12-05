@@ -238,13 +238,36 @@ function getPracticeNodeStatus(nodeKey) {
 }
 
 /**
- * Marker auf den Stufen-Kacheln: Punkt = schon geübt, Häkchen = sitzt sicher. Pro Abschnitt (Kachel-Raster)
- * höchstens ein „Als Nächstes“: die erste nicht sichere Stufe nach der höchsten sicheren. Ohne sichere Stufe
- * gibt es keinen Hinweis (dann führt die Einsteiger-Markierung). Mehrfach aufrufbar.
+ * Stufen-Karten (.subpage-node-btn) im Clean-Design einmalig zu gruppierten Listen-Zeilen strukturieren:
+ * [40px-Kachel] [Titel + Beschreibung] [Fortschritts-Signal] [Chevron ›]. Idempotent.
+ */
+function enhanceCategoryLevelRows(container) {
+  if (!container) return;
+  container.querySelectorAll(".subpage-node-btn").forEach(btn => {
+    if (btn.querySelector(".node-row-body")) return;
+    const body = document.createElement("span");
+    body.className = "node-row-body";
+    const titleEl = btn.querySelector(".node-title");
+    const subEl = btn.querySelector(".node-sub");
+    if (titleEl) body.appendChild(titleEl);
+    if (subEl) body.appendChild(subEl);
+    const trail = document.createElement("span");
+    trail.className = "node-row-trail";
+    btn.appendChild(body);
+    btn.appendChild(trail);
+    btn.insertAdjacentHTML("beforeend", CATEGORY_CHEVRON_SVG);
+  });
+}
+
+/**
+ * Marker auf den Stufen-Zeilen: Ring = schon geübt, Häkchen = sitzt sicher, Chip = Auffrischen.
+ * Pro Abschnitt höchstens ein „Als Nächstes“: die erste nicht sichere Stufe nach der höchsten sicheren.
+ * Ohne sichere Stufe führt die „Start“-Markierung. Mehrfach aufrufbar.
  */
 function markExerciseNodeProgress(container) {
   if (!container) return;
-  container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge, .node-refresh-hint").forEach(el => el.remove());
+  enhanceCategoryLevelRows(container);
+  container.querySelectorAll(".node-progress-mark, .node-progress-sr, .node-next-badge, .node-refresh-chip, .node-refresh-hint").forEach(el => el.remove());
   container.querySelectorAll(".subpage-node-btn").forEach(btn => btn.classList.remove("is-started", "is-mastered", "is-refresh", "is-next"));
   if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return;
 
@@ -254,6 +277,7 @@ function markExerciseNodeProgress(container) {
     refresh: tr("Sitzt sicher · mal wieder anhören?", "Mastered · time for a refresher?")
   };
   const nextLabel = escapeHtml(tr("Als Nächstes", "Up next"));
+  const refreshChipLabel = escapeHtml(tr("Auffrischen", "Refresh"));
   const refreshNodes = [];
   container.querySelectorAll(".subpage-nodes-grid").forEach(grid => {
     const nodes = [...grid.querySelectorAll(".subpage-node-btn")].map(btn => {
@@ -266,20 +290,27 @@ function markExerciseNodeProgress(container) {
     nodes.forEach(({ btn, status, stats }, idx) => {
       if (!status) return;
       if (status === "mastered") lastMastered = idx;
-      // Fällige Auffrischung: Häkchen bleibt, wird nur blasser – nichts wird weggenommen
       const refresh = status === "mastered" && stats.needsRefresh;
       if (refresh) refreshNodes.push({ btn, grid, stats });
       btn.classList.add(`is-${status}`);
       btn.classList.toggle("is-refresh", refresh);
-      btn.insertAdjacentHTML("beforeend",
-        `<span class="node-progress-mark is-${status}${refresh ? " is-refresh" : ""}" aria-hidden="true">${status === "mastered" ? NODE_MASTERED_CHECK_SVG : ""}</span>` +
-        `<span class="node-progress-sr visually-hidden">, ${escapeHtml(statusLabels[refresh ? "refresh" : status])}</span>`);
+      const trail = btn.querySelector(".node-row-trail") || btn;
+      if (refresh) {
+        trail.insertAdjacentHTML("beforeend",
+          `<span class="node-refresh-chip" aria-hidden="true">${refreshChipLabel}</span>` +
+          `<span class="node-progress-sr visually-hidden">, ${escapeHtml(statusLabels.refresh)}</span>`);
+      } else {
+        trail.insertAdjacentHTML("beforeend",
+          `<span class="node-progress-mark is-${status}" aria-hidden="true">${status === "mastered" ? NODE_MASTERED_CHECK_SVG : ""}</span>` +
+          `<span class="node-progress-sr visually-hidden">, ${escapeHtml(statusLabels[status])}</span>`);
+      }
     });
     if (lastMastered < 0) return;
     const next = nodes.slice(lastMastered + 1).find(n => n.key && n.status !== "mastered");
     if (!next || next.btn.classList.contains("is-beginner")) return;
     next.btn.classList.add("is-next");
-    next.btn.insertAdjacentHTML("beforeend", `<span class="node-next-badge">${nextLabel}</span>`);
+    const nextTrail = next.btn.querySelector(".node-row-trail") || next.btn;
+    nextTrail.insertAdjacentHTML("beforeend", `<span class="node-next-badge">${nextLabel}</span>`);
   });
   renderNodeRefreshHint(refreshNodes);
 }
@@ -310,12 +341,14 @@ function refreshCategoryNodeProgress() {
 
 function markBeginnerExerciseNodes(container) {
   if (!container) return;
-  const label = escapeHtml(tr("Einsteiger", "Beginner"));
+  enhanceCategoryLevelRows(container);
+  const label = escapeHtml(tr("Start", "Start"));
   container.querySelectorAll(".subpage-node-btn").forEach(btn => {
     if (!BEGINNER_EXERCISES.has(getExerciseNodeKey(btn))) return;
     if (btn.querySelector(".node-beginner-badge")) return;
     btn.classList.add("is-beginner");
-    btn.insertAdjacentHTML("beforeend", `<span class="node-beginner-badge">${label}</span>`);
+    const trail = btn.querySelector(".node-row-trail") || btn;
+    trail.insertAdjacentHTML("beforeend", `<span class="node-beginner-badge">${label}</span>`);
   });
   markExerciseNodeProgress(container);
 }
@@ -463,21 +496,39 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
   const visibleItems = typeof filterExplorerCategoryItems === "function"
     ? filterExplorerCategoryItems(categoryKey, items)
     : items;
+
+  const groups = [];
+  visibleItems.forEach(item => {
+    const label = item.group || "";
+    const last = groups[groups.length - 1];
+    if (!last || last.label !== label) {
+      groups.push({ label, items: [item] });
+    } else {
+      last.items.push(item);
+    }
+  });
+  const showGroupHeads = groups.length > 1 || (groups.length === 1 && Boolean(groups[0].label));
+
   container.innerHTML = `
     ${options.introHtml || ""}
-    <div class="category-types-list">
-      ${visibleItems.map(item => `
-        <button type="button" class="category-type-card" data-open-cat-section="${escapeHtml(item.id)}">
-          <span class="category-type-badge-wrap" aria-hidden="true">${item.badgeHtml}</span>
-          <span class="category-type-body">
-            <span class="category-type-title">${item.titleHtml || item.title}</span>
-            <span class="category-type-desc">${item.desc}</span>
-            ${item.meta ? `<span class="category-type-meta">${escapeHtml(item.meta)}</span>` : ""}
-          </span>
-          ${CATEGORY_CHEVRON_SVG}
-        </button>
-      `).join("")}
-    </div>
+    ${groups.map(grp => `
+      <section class="cat-group">
+        ${showGroupHeads && grp.label ? `<div class="cat-sec-head"><h3>${escapeHtml(grp.label)}</h3></div>` : ""}
+        <div class="category-types-list">
+          ${grp.items.map(item => `
+            <button type="button" class="category-type-card" data-open-cat-section="${escapeHtml(item.id)}">
+              <span class="category-type-badge-wrap" aria-hidden="true">${item.badgeHtml}</span>
+              <span class="category-type-body">
+                <span class="category-type-title">${item.titleHtml || item.title}</span>
+                <span class="category-type-desc">${item.desc}</span>
+                ${item.meta ? `<span class="category-type-meta">${escapeHtml(item.meta)}</span>` : ""}
+              </span>
+              ${CATEGORY_CHEVRON_SVG}
+            </button>
+          `).join("")}
+        </div>
+      </section>
+    `).join("")}
   `;
 
   container.querySelectorAll("[data-open-cat-section]").forEach(btn => {
@@ -625,9 +676,19 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     }
   ];
 
+  const groupListen = tr("Hören", "Listening", {
+    fr: "Écoute", es: "Escucha", it: "Ascolto", pl: "Słuchanie",
+    tr: "Dinleme", uk: "Слухання", ur: "سننا", ar: "الاستماع"
+  });
+  const groupActiveFree = tr("Aktiv & Frei", "Active & Custom", {
+    fr: "Actif & libre", es: "Activo y libre", it: "Attivo e libero", pl: "Aktywne i własne",
+    tr: "Aktif ve serbest", uk: "Активно й вільно", ur: "فعال اور آزاد", ar: "نشط وحر"
+  });
+
   const INTERVAL_TYPE_ITEMS = [
     ...INTERVAL_PLAY_SECTIONS.map(sec => ({
       id: sec.mode,
+      group: groupListen,
       title: sec.title,
       desc: sec.desc,
       badgeHtml: sec.badgeHtml,
@@ -636,6 +697,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     })),
     {
       id: "intonation",
+      group: groupListen,
       title: tr("Intonation: zu tief, sauber, zu hoch", "Intonation: Flat, In Tune, Sharp"),
       desc: tr(
         "Über einem Bordun erklingt ein zweiter Ton – ist er zu tief, sauber oder zu hoch? Schärft das Gehör für Schwebungen, wie es Streicher, Bläser und Chöre brauchen.",
@@ -647,6 +709,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     },
     {
       id: "interval-custom",
+      group: groupActiveFree,
       title: tr("Freie Tonart & Modi", "Custom Key & Modes"),
       desc: tr(
         "Wähle deinen festen Grundton (oder Zufall), eine Tonleiter bzw. Kirchentonart und passe die abgefragten Intervalle beliebig an.",
@@ -658,6 +721,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     },
     {
       id: "sing-interval",
+      group: groupActiveFree,
       title: getSingMatchModeTitle("sing-interval"),
       desc: tr(
         "Der Ausgangston erklingt, du singst das angezeigte Intervall – Lauscher hört über das Mikrofon zu und sagt dir, ob du getroffen hast.",
@@ -669,6 +733,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     },
     {
       id: "midi-interval",
+      group: groupActiveFree,
       title: typeof getMidiPlayModeTitle === "function" ? getMidiPlayModeTitle("midi-interval") : tr("Intervalle spielen", "Play Intervals"),
       desc: tr(
         "Der Ausgangston erklingt, du spielst das angezeigte Intervall auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.",
@@ -820,6 +885,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
           switchView("exercise");
         });
       });
+      markBeginnerExerciseNodes(container);
     };
     renderSingIntervalSubpage();
   } else if (selectedIntItem.id === "midi-interval") {
@@ -880,6 +946,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
           switchView("exercise");
         });
       });
+      markBeginnerExerciseNodes(container);
     };
     renderMidiIntervalSubpage();
   } else if (selectedIntItem.id === "intonation") {
@@ -1057,6 +1124,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
           switchView("exercise");
         });
       });
+      markBeginnerExerciseNodes(container);
     };
     renderCustomIntervalSubpage();
   } else {
@@ -1135,9 +1203,19 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     { lvl: 4, badge: "7♯9", title: tr("Stufe 4: Jazz &amp; Optionstöne", "Level 4: Jazz &amp; Tensions"),   sub: "+ maj9, 7♭9 &amp; 7♯9" }
   ];
 
+  const chordListenGroup = tr("Hören", "Listening", {
+    fr: "Écoute", es: "Escucha", it: "Ascolto", pl: "Słuchanie",
+    tr: "Dinleme", uk: "Слухання", ur: "سننا", ar: "الاستماع"
+  });
+  const chordActiveGroup = tr("Aktiv spielen", "Play Active", {
+    fr: "Jouer", es: "Tocar", it: "Suonare", pl: "Granie",
+    tr: "Çalma", uk: "Грати", ur: "بجانا", ar: "العزف"
+  });
+
   const CHORD_TYPE_ITEMS = [
     ...CHORD_QUALITY_SECTIONS.map(sec => ({
       id: sec.mode,
+      group: chordListenGroup,
       title: sec.title,
       desc: sec.desc,
       badgeHtml: sec.badgeHtml,
@@ -1146,6 +1224,7 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     })),
     {
       id: "chord-inversions",
+      group: chordListenGroup,
       title: tr("Akkordumkehrungen", "Chord Inversions"),
       desc: tr("Erkenne, welcher Akkordton ganz unten im Bass liegt (Grundstellung, 1., 2. oder 3. Umkehrung)", "Identify which chord tone sits lowest in the bass (Root Position, 1st, 2nd or 3rd Inversion)"),
       badgeHtml: `<div class="node-circle circle-sage node-circle-compact node-circle-nowrap">1/3/5</div>`,
@@ -1154,6 +1233,7 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     },
     {
       id: "midi-chord",
+      group: chordActiveGroup,
       title: typeof getMidiPlayModeTitle === "function" ? getMidiPlayModeTitle("midi-chord") : tr("Akkorde greifen", "Play Chords"),
       desc: tr(
         "Greife den angezeigten Akkord (inkl. Umkehrungen & Vierklängen) auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.",
@@ -1675,6 +1755,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
         });
       });
       bindSolfegeLaunchButtons(container);
+      markBeginnerExerciseNodes(container);
     };
     renderSolfegeCustomSection();
   }
@@ -1835,10 +1916,23 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
     }
   ].map(item => ({ ...item, titleHtml: formatStackedParenTitle(item.title) }));
 
+  const rhythmListenGroup = tr("Hören & Takt", "Listening & Meter", {
+    fr: "Écoute & mesure", es: "Escucha y compás", it: "Ascolto e metro", pl: "Słuchanie i metrum",
+    tr: "Dinleme ve ölçü", uk: "Слухання й такт", ur: "سننا اور تال", ar: "الاستماع والإيقاع"
+  });
+  const rhythmTapGroup = tr("Aktiv klopfen", "Tap Along", {
+    fr: "Frapper le rythme", es: "Marcar el ritmo", it: "Batti il ritmo", pl: "Wystukiwanie",
+    tr: "Ritim vurma", uk: "Відстукування", ur: "تالی / ٹیپ", ar: "النقر الإيقاعي"
+  });
   const selectedRhythm = activeSection ? RHYTHM_SECTIONS.find(s => s.id === activeSection) : null;
   if (!selectedRhythm) {
     state.activeCategorySection = null;
-    renderCategoryTypeMenu(container, categoryKey, RHYTHM_SECTIONS);
+    const listenIds = new Set(["rhythm-meter", "rhythm-dictation", "rhythm-groove"]);
+    const groupedRhythm = [
+      ...RHYTHM_SECTIONS.filter(s => listenIds.has(s.id)).map(s => ({ ...s, group: rhythmListenGroup })),
+      ...RHYTHM_SECTIONS.filter(s => !listenIds.has(s.id)).map(s => ({ ...s, group: rhythmTapGroup }))
+    ];
+    renderCategoryTypeMenu(container, categoryKey, groupedRhythm);
   } else {
     state.activeCategorySectionTitle = selectedRhythm.plainTitle;
     container.innerHTML = `
@@ -2321,7 +2415,19 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
   const renderNotationCategoryBody = () => {
     if (!selectedNotType) {
       state.activeCategorySection = null;
-      renderCategoryTypeMenu(container, categoryKey, NOTATION_TYPE_ITEMS);
+      const groupNotes = tr("Noten & Schlüssel", "Notes & Clefs", {
+        fr: "Notes & clés", es: "Notas y claves", it: "Note e chiavi", pl: "Nuty i klucze",
+        tr: "Notalar ve anahtarlar", uk: "Ноти й ключі", ur: "نوٹس اور کلیفس", ar: "النوتات والمفاتيح"
+      });
+      const groupKeysSymbols = tr("Tonarten & Symbole", "Keys & Symbols", {
+        fr: "Tonalités & symboles", es: "Tonalidades y símbolos", it: "Tonalità e simboli", pl: "Tonacje i symbole",
+        tr: "Tonlar ve semboller", uk: "Тональності й символи", ur: "ٹونز اور علامات", ar: "المقامات والرموز"
+      });
+      const groupedNotation = NOTATION_TYPE_ITEMS.map(item => ({
+        ...item,
+        group: (item.id === "notation-keys" || item.id === "notation-symbols") ? groupKeysSymbols : groupNotes
+      }));
+      renderCategoryTypeMenu(container, categoryKey, groupedNotation);
       return;
     }
     state.activeCategorySectionTitle = selectedNotType.title.replace(/&amp;/g, "&");
@@ -2681,71 +2787,98 @@ function appendCategoryPageFooter(container, categoryKey) {
   }
 
   const isCategoryMainPage = !state.activeCategorySection;
+  const hasExam = Boolean(isCategoryMainPage && categoryKey !== "warmup" && EXAM_CATEGORY_LEVELS[categoryKey]);
 
-  // Prüfungs-Einstieg nur auf der Hauptseite der Übungskategorie (nicht beim Einsing-Helfer, nicht auf Aufgabentyp-Unterseiten)
-  if (isCategoryMainPage && categoryKey !== "warmup" && EXAM_CATEGORY_LEVELS[categoryKey]) {
-    const examCfg = EXAM_CATEGORY_LEVELS[categoryKey];
-    const catBest = getCategoryBestExamPercent(categoryKey);
-    const catBestHtml = catBest !== null
-      ? `<span class="category-exam-best">${escapeHtml(tf("Dein Bestwert: {pct}%", "Personal Best: {pct}%", { pct: catBest }))}</span>`
-      : "";
-    // Bestandene Prüfung länger her → freiwillige Wiederholung anbieten (js/exam.js, profile.examRefresh)
-    const hasDueRefresh = typeof getDueExamRefreshLevels === "function" && getDueExamRefreshLevels(categoryKey).length > 0;
-    const refreshHtml = hasDueRefresh
-      ? `<span class="category-exam-refresh">${escapeHtml(tr("Lust auf eine Wiederholungsprüfung?", "Fancy a repeat exam?"))}</span>`
-      : "";
-    container.insertAdjacentHTML("beforeend", `
-      <button id="openCategoryExamBtn" class="category-exam-entry-card accent-${examCfg.accent || "sage"}" type="button">
-        <span class="category-exam-entry-left">
-          <span class="category-exam-icon" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+  if (isCategoryMainPage) {
+    const kRefInfo = getCategoryKnowledgeRefInfo(categoryKey);
+    const footerHeading = hasExam
+      ? tr("Prüfung & Wissen", "Exam & Theory", {
+        fr: "Examen & théorie", es: "Examen y teoría", it: "Esame e teoria", pl: "Egzamin i teoria",
+        tr: "Sınav ve teori", uk: "Іспит і теорія", ur: "امتحان اور تھیوری", ar: "الاختبار والنظرية"
+      })
+      : tr("Hilfe & Theorie", "Help & Theory", {
+        fr: "Aide & théorie", es: "Ayuda y teoría", it: "Guida e teoria", pl: "Pomoc i teoria",
+        tr: "Yardım ve teori", uk: "Довідка й теорія", ur: "مدد اور تھیوری", ar: "المساعدة والنظرية"
+      });
+
+    let examRowHtml = "";
+    if (hasExam) {
+      const examCfg = EXAM_CATEGORY_LEVELS[categoryKey];
+      const catBest = getCategoryBestExamPercent(categoryKey);
+      const bestLabel = escapeHtml(tr("Bestwert", "Best"));
+      const catBestHtml = catBest !== null
+        ? `<span class="category-exam-score"><b>${escapeHtml(`${catBest} %`)}</b><small>${bestLabel}</small></span>`
+        : "";
+      const hasDueRefresh = typeof getDueExamRefreshLevels === "function" && getDueExamRefreshLevels(categoryKey).length > 0;
+      const refreshHtml = hasDueRefresh
+        ? `<span class="category-exam-refresh">${escapeHtml(tr("Lust auf eine Wiederholungsprüfung?", "Fancy a repeat exam?"))}</span>`
+        : "";
+      examRowHtml = `
+        <button id="openCategoryExamBtn" class="category-footer-row category-exam-entry-card accent-${examCfg.accent || "sage"}" type="button">
+          <span class="category-footer-tile t-${examCfg.accent || "sage"}" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
               <rect x="5" y="4.5" width="14" height="16.5" rx="2.6"/>
               <path d="M9.2 4.5V3.6c0-.6.5-1.1 1.1-1.1h3.4c.6 0 1.1.5 1.1 1.1v.9"/>
               <path d="M9 12.6l2.2 2.2 4-4.3"/>
               <path d="M9 18h6"/>
             </svg>
           </span>
-          <span class="category-exam-copy">
-            <span class="category-exam-title">${escapeHtml(tr("Kategorie-Prüfung ablegen", "Take Category Exam"))}</span>
-            <span class="category-exam-sub">${escapeHtml(tr("1 Versuch pro Frage • verschiedene Stufen & Hör-Auswertung", "1 try per question • selectable levels & audio review"))}</span>
-            ${catBestHtml}
+          <span class="category-type-body">
+            <span class="category-type-title">${escapeHtml(tr("Kategorie-Prüfung ablegen", "Take Category Exam"))}</span>
+            <span class="category-type-desc">${escapeHtml(tr("1 Versuch pro Frage • verschiedene Stufen & Hör-Auswertung", "1 try per question • selectable levels & audio review"))}</span>
             ${refreshHtml}
           </span>
-        </span>
-        <span class="category-exam-cta">${escapeHtml(tr("Prüfung →", "Exam →"))}</span>
-      </button>
+          ${catBestHtml}
+          ${CATEGORY_CHEVRON_SVG}
+        </button>`;
+    }
+
+    const theorySub = escapeHtml(tr("Theorie & Hörbeispiele", "Theory & audio examples", {
+      fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio",
+      pl: "Teoria i przykłady audio", tr: "Teori ve ses örnekleri", uk: "Теорія та аудіоприклади",
+      ur: "تھیوری اور آڈیو مثالیں", ar: "النظرية وأمثلة صوتية"
+    }));
+    const knowledgeRefRowHtml = kRefInfo ? `
+        <button id="openCategoryKnowledgeRefBtn" class="category-footer-row category-help-btn" type="button">
+          <span class="category-footer-tile t-lilac" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </span>
+          <span class="category-type-body">
+            <span class="category-type-title">${kRefInfo.shortLabel}</span>
+            <span class="category-type-desc">${theorySub}</span>
+          </span>
+          ${CATEGORY_CHEVRON_SVG}
+        </button>` : "";
+
+    container.insertAdjacentHTML("beforeend", `
+      <section class="cat-group cat-footer-group">
+        <div class="cat-sec-head"><h3>${escapeHtml(footerHeading)}</h3></div>
+        <div class="category-types-list category-footer-card">
+          ${examRowHtml}
+          <button id="openCategoryHelpBtn" class="category-footer-row category-help-btn" type="button">
+            <span class="category-footer-tile t-grey" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9.5"/>
+                <path d="M9.2 9.2a2.8 2.8 0 0 1 5.5 1c0 1.8-2.7 2.5-2.7 2.5"/>
+                <line x1="12" y1="16.8" x2="12.01" y2="16.8"/>
+              </svg>
+            </span>
+            <span class="category-type-body">
+              <span class="category-type-title">${tr("So funktioniert’s", "How It Works")}</span>
+            </span>
+            ${CATEGORY_CHEVRON_SVG}
+          </button>
+          ${knowledgeRefRowHtml}
+        </div>
+      </section>
     `);
+
     document.getElementById("openCategoryExamBtn")?.addEventListener("click", () => {
       openExamSetupPage(categoryKey);
     });
-  }
-
-  markBeginnerExerciseNodes(container);
-
-  // „So funktioniert’s“-Button + direkter Wissensmodul-Link auf der Hauptseite jeder Übungskategorie
-  if (isCategoryMainPage) {
-    const kRefInfo = getCategoryKnowledgeRefInfo(categoryKey);
-    const knowledgeRefBtnHtml = kRefInfo ? `
-        <button id="openCategoryKnowledgeRefBtn" class="category-help-btn" type="button">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
-            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-          </svg>
-          <span>${kRefInfo.shortLabel}</span>
-        </button>` : "";
-    container.insertAdjacentHTML("beforeend", `
-      <div class="category-help-footer">
-        <button id="openCategoryHelpBtn" class="category-help-btn" type="button">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
-            <line x1="12" y1="17" x2="12.01" y2="17"/>
-          </svg>
-          <span>${tr("So funktioniert’s", "How It Works")}</span>
-        </button>${knowledgeRefBtnHtml}
-      </div>
-    `);
-
     document.getElementById("openCategoryHelpBtn")?.addEventListener("click", () => {
       openCategoryHelpPage(categoryKey);
     });
@@ -2756,6 +2889,7 @@ function appendCategoryPageFooter(container, categoryKey) {
     });
   }
 
+  markBeginnerExerciseNodes(container);
 }
 
 const CATEGORY_PAGE_BUILDERS = {
