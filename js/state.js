@@ -2,6 +2,8 @@
  * Lauscher • AppState, AudioEngine-Instanz & Einstellungs-/Theme-/Sprach-Synchronisation
  */
 
+"use strict";
+
 class AppState {
   constructor() {
     this.currentView = "home"; // 'home' | 'category' | 'knowledge' | 'knowledge-detail' | 'space' | 'exercise'

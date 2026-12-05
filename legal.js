@@ -22,6 +22,8 @@
  * Deutsch ist die maßgebliche Fassung; andere App-Sprachen zeigen die englische Übersetzung.
  */
 
+"use strict";
+
 const LAUSCHER_LEGAL_DRAFT = true;
 const LAUSCHER_PRIVACY_URL = "https://jbkstr.github.io/lauscher/privacy.html";
 const LAUSCHER_TERMS_URL = "https://jbkstr.github.io/lauscher/terms.html";

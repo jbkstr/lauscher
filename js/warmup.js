@@ -1,6 +1,7 @@
 // =====================================================
 // EINSING-HELFER / VOCAL WARMUP ENGINE (#viewWarmup)
 // =====================================================
+"use strict";
 
 const WARMUP_KEY_CODES_BY_PC = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
 const WARMUP_FLAT_PITCH_CLASSES = new Set([1, 3, 5, 8, 10]);

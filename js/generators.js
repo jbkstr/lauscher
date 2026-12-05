@@ -11,6 +11,8 @@
 //   einer Verwechslung (z. B. kleine/große Sexte) geübt werden.
 // Das Sitzungs-Gedächtnis liegt nur im Arbeitsspeicher. Über Neustarts hinweg wirken die
 // Schwächen-Gewichte (siehe unten), die lokal im Profil liegen. Keine Anzeige, keine Punkte.
+"use strict";
+
 const SESSION_REVIEW_HITS_NEEDED = 2;
 const SESSION_REVIEW_HITS_NEEDED_REPEATED = 3; // bei mehrfach verwechselten Elementen
 const SESSION_REVIEW_MAX_PER_SCOPE = 6;

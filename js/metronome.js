@@ -1,6 +1,7 @@
 // =====================================================
 // PRAXIS-METRONOM (#viewMetronome)
 // =====================================================
+"use strict";
 
 const METRONOME_TAP_TIMEOUT_MS = 2200;
 const METRONOME_TAP_MIN_INTERVAL_MS = 110;

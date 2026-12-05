@@ -2,6 +2,8 @@
  * Lauscher • Routing, History, Capacitor-Bridge, Über/Rechtliches & Startseiten-Zitate
  */
 
+"use strict";
+
 function stopWaveAnimation() {
   if (state.waveAnimFrame) {
     cancelAnimationFrame(state.waveAnimFrame);

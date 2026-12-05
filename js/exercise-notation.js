@@ -2,6 +2,8 @@
  * Lauscher • Notenlesen- & Notationssymbol-Übungs-UI, Inline-Kopf, Warteschlange & Nur-Hören
  */
 
+"use strict";
+
 function getNotationLedgerLevelTag(ex) {
   const lvlCfg = NOTATION_LEVELS[ex?.level] || NOTATION_LEVELS[1];
   const hasKeySig = ex?.keySignatureId && ex.keySignatureId !== "none";

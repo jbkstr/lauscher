@@ -3,6 +3,8 @@
  * Zentrale Datenquelle für den Übungstyp „notation-symbols“ und das Nachschlagewerk im Wissens-Hub.
  */
 
+"use strict";
+
 const NOTATION_TERMS_GROUPS = [
   { id: "dynamics",     level: 1, tagClass: "tag-peach",  uiKey: "secDynamics",     filterKey: "filterDynamics" },
   { id: "tempo",        level: 2, tagClass: "tag-sage",   uiKey: "secTempo",        filterKey: "filterTempo" },

@@ -2,6 +2,8 @@
  * Lauscher • Antwort-Auswertung (handleAnswer), Rhythmus-Tap, Nur-Hören & Audio-Wiedergabe (playSequence)
  */
 
+"use strict";
+
 function handleAnswer(selectedKey, btnElement, options = {}) {
   const ex = state.currentExercise;
   if (!ex) return;

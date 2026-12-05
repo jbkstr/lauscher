@@ -2,6 +2,8 @@
  * Lauscher • Wissens-Hub, Artikel, Referenzen, Quintenzirkel & interaktive Theorie-Tools
  */
 
+"use strict";
+
 let _knowledgeSearchBound = false;
 const _knowledgeSearchIndexCache = {};
 

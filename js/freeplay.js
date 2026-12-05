@@ -1,6 +1,8 @@
 // =====================================================
 // WERKZEUG: FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
 // =====================================================
+"use strict";
+
 const FREEPLAY_WHITE_OFFSETS = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16]; // C bis E (+1 Oktave + gr. Terz)
 const FREEPLAY_BLACK_SPECS = [
   { offset: 1,  afterWhite: 0 },

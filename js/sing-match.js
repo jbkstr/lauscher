@@ -8,6 +8,8 @@
 // =====================================================
 
 // Bequemer Tonraum je Stimmlage (MIDI), passend zu den Stimmlagen des Einsing-Helfers
+"use strict";
+
 const SING_MATCH_VOICE_SPANS = {
   mixed:   [60, 76],
   soprano: [62, 81],

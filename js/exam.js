@@ -1,6 +1,7 @@
 // =====================================================
 // KATEGORIE-PRÜFUNGSMODUS, AUSWERTUNG & VERLAUF
 // =====================================================
+"use strict";
 
 function getExamPresetById(categoryKey, levelId = null) {
   const cat = EXAM_CATEGORY_LEVELS[categoryKey];

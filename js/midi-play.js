@@ -8,6 +8,7 @@
 // auf deinem MIDI-Instrument. Ohne verbundenes Gerät erscheint eine
 // Bildschirm-Klaviatur im Antwortbereich (#solfegeKeyboardWrap.is-midi-fallback).
 // =====================================================
+"use strict";
 
 const MIDI_PLAY_CONFIG = Object.freeze({
   autoNextDelayMs: 1450,

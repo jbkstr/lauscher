@@ -14,6 +14,8 @@
 /**
  * Dreiecksverteilter Zufallswert in [0, 1] (häuft sich organisch um 0,5, vermeidet harte Ausreißer).
  */
+"use strict";
+
 function triRand01() {
   return (Math.random() + Math.random()) * 0.5;
 }

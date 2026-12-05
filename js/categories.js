@@ -6,6 +6,8 @@
  * Baut die Auswahl-Unterseite (#viewCategory) für den gewählten Übungstyp auf
  */
 // Einsteiger-Übungen (zentral gepflegt): Schlüssel siehe getExerciseNodeKey()
+"use strict";
+
 const BEGINNER_EXERCISES = new Set([
   "cadence:1:last",
   "interval-melodic:1",

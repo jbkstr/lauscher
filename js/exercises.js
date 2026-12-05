@@ -9,6 +9,8 @@
  * - Alle schwarzen Tasten besitzen dieselbe Breite (62 % einer weißen Taste) und sitzen zentriert
  *   auf der Trennlinie zwischen zwei vollen weißen Tasten.
  */
+"use strict";
+
 const PIANO_BLACK_KEY_RATIO = 0.62;
 
 function applyPianoKeyboardGeometry(whiteKeyEls, whiteKeys, blackKeyEls, blackKeys) {

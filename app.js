@@ -4,6 +4,8 @@
  */
 
 // Fallback-Klasse für ältere Browser ohne CSS-Container-Queries (z. B. iOS 15)
+"use strict";
+
 try {
   if (typeof CSS === "undefined" || typeof CSS.supports !== "function" || !CSS.supports("container-type: size")) {
     document.documentElement?.classList?.add("no-container-queries");

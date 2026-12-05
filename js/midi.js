@@ -7,6 +7,7 @@
 // Digitalpiano stumm bleibt und stattdessen die App-Klänge erklingen,
 // und stellt beim Deaktivieren/Hintergrund CC 122 = 127 wieder her.
 // =====================================================
+"use strict";
 
 const MIDI_PREFS_STORAGE_KEY = "lauschebaer_midi_prefs_v1";
 

@@ -3,6 +3,8 @@
  * (Startseiten-Zitate `LAUSCHEBAER_QUOTES` liegen ko-lokalisiert in i18n/quotes.js.)
  */
 
+"use strict";
+
 const _mascotRotationState = {
   bags: {},
   lastIdx: {},

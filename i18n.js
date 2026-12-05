@@ -4,6 +4,8 @@
  * werden in den ko-lokalisierten Dateien unter i18n/*.js gepflegt.
  */
 
+"use strict";
+
 const APP_LANGUAGES = {
   de: {
     code: "de",

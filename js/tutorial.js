@@ -3,6 +3,7 @@
 // Zeigt pro Übungsmechanik eine kompakte Live-Beispielrunde
 // mit Audio, Fokus-Spotlight und visueller Antwort-Hervorhebung.
 // =====================================================
+"use strict";
 
 const _exTutorial = {
   active: false,

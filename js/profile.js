@@ -2,6 +2,8 @@
  * Lauscher • Mixer-Sync, Home-Schnellmix, Pausen-Erinnerung, Konto, Farb-Editor, Toasts, Profil-Backup & Reset
  */
 
+"use strict";
+
 function syncMixerSliders() {
   const map = { Piano: "piano", Guitar: "guitar", Strings: "strings", Brass: "brass", Voice: "voice", Bass: "bass" };
   Object.entries(map).forEach(([label, key]) => {

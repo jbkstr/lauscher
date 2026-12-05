@@ -10,6 +10,7 @@
 // → Median-Filter + EMA mit Sprung-Reset → Zeiger / Strobe, Spektrum & Saiten.
 // Alles läuft lokal; das Mikrofon wird beim Verlassen sofort freigegeben.
 // =====================================================
+"use strict";
 
 function getTunerPrefs() {
   const raw = state.profile?.tuner || {};

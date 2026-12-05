@@ -1,6 +1,8 @@
 /* =====================================================
    NOTATION (NOTENLESEN) • SCHLÜSSEL, HILFSLINIEN & SVG
    ===================================================== */
+"use strict";
+
 const NOTATION_LETTERS = ["C", "D", "E", "F", "G", "A", "B"];
 const NOTATION_LETTER_PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const NOTATION_GERMAN_SPELLED = {

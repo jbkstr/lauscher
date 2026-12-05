@@ -7,6 +7,8 @@
 // (#viewExercise.fit-1 … fit-4 in styles.css). Die Bühne selbst passt sich per Container-Query an.
 // fit-4 ist die Notreserve für sehr niedrige Fenster (z. B. iPhone SE in Safari mit Leisten, ~480 px
 // Übungshöhe): Sie baut auf fit-3 auf (beide Klassen aktiv) und lässt die Bühne bis zur Statuszeile schrumpfen.
+"use strict";
+
 const EXERCISE_FIT_LEVELS = 4;
 // Mindesthöhe der Bühne: knapp über der Container-Query-Stufe (max-height: 96px), ab der die
 // Beschreibung auf eine Zeile gekürzt wird. Darunter werden lieber Kacheln/Knöpfe verdichtet,

@@ -3,6 +3,8 @@
 // Akkord-Bibliothek & Lagen, direktes Abwandeln,
 // Umkehrsuche (Reverse Chord Finder) & Tonleitern (0–15)
 // =====================================================
+"use strict";
+
 const FB_MAX_FRET = 15;
 const FB_FRET_PX = 44;
 const FB_INLAY_FRETS = new Set([3, 5, 7, 9, 12, 15]);
