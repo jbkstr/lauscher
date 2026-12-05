@@ -67,7 +67,9 @@ function haveMidiDeviceListsChanged(prevList, nextList) {
 
 /**
  * Zerlegt 1–3 Bytes (oder einen ganzen Byte-Puffer) einer MIDI-Nachricht.
- * Wandelt Note-On mit Velocity 0 sauber in Note-Off um und filtert Echtzeit/SysEx.
+ * Wandelt Note-On mit Velocity 0 sauber in Note-Off um, filtert eingeschobene
+ * Echtzeit-Bytes (0xF8..0xFF) nach MIDI-1.0-Spec auch zwischen Datenbytes und
+ * resynchronisiert bei unerwarteten Statusbytes.
  */
 function parseMidiMessageBytes(bytes) {
   if (!bytes || typeof bytes.length !== "number" || bytes.length === 0) return [];
@@ -78,22 +80,51 @@ function parseMidiMessageBytes(bytes) {
 
   while (i < len) {
     const b = bytes[i] & 0xFF;
+    // Echtzeit-Nachrichten (0xF8..0xFF) überspringen, ohne Running Status zu löschen
     if (b >= 0xF8) {
       i++;
       continue;
     }
+    // SysEx (0xF0 ... 0xF7): Realtime-Bytes im Innern ignorieren,
+    // bei unerwartetem Non-Realtime-Statusbyte (0x80..0xF6) sofort resynchronisieren
     if (b === 0xF0) {
       runningStatus = 0;
       i++;
-      while (i < len && (bytes[i] & 0xFF) !== 0xF7) i++;
-      if (i < len) i++;
+      while (i < len) {
+        const sb = bytes[i] & 0xFF;
+        if (sb >= 0xF8) {
+          i++;
+          continue;
+        }
+        if (sb === 0xF7) {
+          i++;
+          break;
+        }
+        if ((sb & 0x80) !== 0) {
+          break;
+        }
+        i++;
+      }
       continue;
     }
+    // System Common (0xF1..0xF7): Realtime-Bytes dazwischen überspringen, bei Statusbyte resync
     if (b >= 0xF1) {
       runningStatus = 0;
-      if (b === 0xF1 || b === 0xF3) i += 2;
-      else if (b === 0xF2) i += 3;
-      else i += 1;
+      const commonDataLen = (b === 0xF1 || b === 0xF3) ? 1 : (b === 0xF2 ? 2 : 0);
+      i++;
+      let skipped = 0;
+      while (skipped < commonDataLen && i < len) {
+        const db = bytes[i] & 0xFF;
+        if (db >= 0xF8) {
+          i++;
+          continue;
+        }
+        if ((db & 0x80) !== 0) {
+          break;
+        }
+        skipped++;
+        i++;
+      }
       continue;
     }
 
@@ -113,11 +144,29 @@ function parseMidiMessageBytes(bytes) {
     const high = status & 0xF0;
     const channel = status & 0x0F;
     const dataLen = (high === 0xC0 || high === 0xD0) ? 1 : 2;
-    if (i + dataLen > len) break;
+    let d1 = 0;
+    let d2 = 0;
+    let collected = 0;
+    let resync = false;
 
-    const d1 = bytes[i] & 0x7F;
-    const d2 = dataLen === 2 ? (bytes[i + 1] & 0x7F) : 0;
-    i += dataLen;
+    while (collected < dataLen && i < len) {
+      const db = bytes[i] & 0xFF;
+      if (db >= 0xF8) {
+        i++;
+        continue;
+      }
+      if ((db & 0x80) !== 0) {
+        resync = true;
+        break;
+      }
+      if (collected === 0) d1 = db;
+      else d2 = db;
+      collected++;
+      i++;
+    }
+
+    if (resync) continue;
+    if (collected < dataLen) break;
 
     if (high === 0x90) {
       if (d2 === 0) {

@@ -21,6 +21,8 @@ import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Lauscher • Natives Android-Rohmikrofon-Plugin für den chromatischen Tuner.
@@ -81,17 +83,19 @@ public class RawAudioTunerPlugin extends Plugin {
         }
     }
 
+    private final Object lifecycleLock = new Object();
     private final Object ringLock = new Object();
     private final short[] ringBuffer = new short[RING_SIZE];
-    private final byte[] readBytes = new byte[RING_SIZE * 2];
     private int ringWritePos = 0;
     private long totalSamples = 0;
 
-    private volatile boolean running = false;
+    private final AtomicInteger sessionSeq = new AtomicInteger(0);
+    private final AtomicInteger activeSessionGen = new AtomicInteger(0);
     private AudioRecord audioRecord = null;
+    private AtomicBoolean audioRecordReleased = null;
     private Thread captureThread = null;
-    private int activeSampleRate = 48000;
-    private String activeSourceName = "unprocessed";
+    private volatile int activeSampleRate = 48000;
+    private volatile String activeSourceName = "unprocessed";
     private boolean activeBluetoothMic = false;
     private String activeDeviceName = "";
 
@@ -115,142 +119,186 @@ public class RawAudioTunerPlugin extends Plugin {
 
     @SuppressLint("MissingPermission")
     private void startCaptureInternal(PluginCall call) {
-        stopCaptureInternal();
+        JSObject res = null;
+        String rejectMsg = null;
+        String rejectCode = null;
 
-        int[] candidateSources = buildSourceFallbackOrder();
-        int[] candidateRates = buildSampleRateOrder();
-        AudioDeviceInfo builtInMic = findBuiltInMic();
-        AudioRecord created = null;
-        int chosenRate = 48000;
-        String chosenSource = "mic";
-        int readChunk = 960;
+        synchronized (lifecycleLock) {
+            stopCaptureLocked();
 
-        for (int source : candidateSources) {
-            for (int rate : candidateRates) {
-                int minBuf = AudioRecord.getMinBufferSize(
-                    rate,
-                    AudioFormat.CHANNEL_IN_MONO,
-                    AudioFormat.ENCODING_PCM_16BIT
-                );
-                if (minBuf == AudioRecord.ERROR || minBuf == AudioRecord.ERROR_BAD_VALUE || minBuf <= 0) {
-                    continue;
-                }
-                int bufBytes = Math.max(minBuf * 2, 4096 * 2);
-                AudioRecord candidate = null;
-                try {
-                    candidate = new AudioRecord(
-                        source,
+            int[] candidateSources = buildSourceFallbackOrder();
+            int[] candidateRates = buildSampleRateOrder();
+            AudioDeviceInfo builtInMic = findBuiltInMic();
+            AudioRecord created = null;
+            int chosenRate = 48000;
+            String chosenSource = "mic";
+            int readChunk = 960;
+
+            for (int source : candidateSources) {
+                for (int rate : candidateRates) {
+                    int minBuf = AudioRecord.getMinBufferSize(
                         rate,
                         AudioFormat.CHANNEL_IN_MONO,
-                        AudioFormat.ENCODING_PCM_16BIT,
-                        bufBytes
+                        AudioFormat.ENCODING_PCM_16BIT
                     );
-                    if (candidate.getState() == AudioRecord.STATE_INITIALIZED) {
-                        if (builtInMic != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                    if (minBuf == AudioRecord.ERROR || minBuf == AudioRecord.ERROR_BAD_VALUE || minBuf <= 0) {
+                        continue;
+                    }
+                    int bufBytes = Math.max(minBuf * 2, 4096 * 2);
+                    AudioRecord candidate = null;
+                    try {
+                        candidate = new AudioRecord(
+                            source,
+                            rate,
+                            AudioFormat.CHANNEL_IN_MONO,
+                            AudioFormat.ENCODING_PCM_16BIT,
+                            bufBytes
+                        );
+                        if (candidate.getState() == AudioRecord.STATE_INITIALIZED) {
+                            if (builtInMic != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                try {
+                                    candidate.setPreferredDevice(builtInMic);
+                                } catch (Exception ignored) {}
+                            }
+                            candidate.startRecording();
+                            if (candidate.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
+                                created = candidate;
+                                chosenRate = rate;
+                                chosenSource = sourceName(source);
+                                // ~20 ms Hop-Fortschritt im Ringpuffer für flüssige 20–30 ms Auswertung
+                                int targetChunk = (int) Math.round(rate * 0.020);
+                                readChunk = Math.max(512, Math.min(2048, targetChunk));
+                                break;
+                            }
+                        }
+                    } catch (Exception ignored) {
+                        // Nächste Kombination probieren
+                    }
+                    if (candidate != null) {
+                        try {
+                            candidate.release();
+                        } catch (Exception ignored) {}
+                    }
+                }
+                if (created != null) break;
+            }
+
+            if (created == null) {
+                rejectMsg = "Could not initialize AudioRecord";
+                rejectCode = "INIT_FAILED";
+            } else {
+                synchronized (ringLock) {
+                    for (int i = 0; i < RING_SIZE; i++) ringBuffer[i] = 0;
+                    ringWritePos = 0;
+                    totalSamples = 0;
+                    activeSampleRate = chosenRate;
+                    activeSourceName = chosenSource;
+                }
+
+                final int gen = sessionSeq.incrementAndGet();
+                final AtomicBoolean recReleased = new AtomicBoolean(false);
+                audioRecord = created;
+                audioRecordReleased = recReleased;
+                activeBluetoothMic = isBluetoothInputActive(created);
+                activeDeviceName = getRoutedDeviceLabel(created);
+                activeSessionGen.set(gen);
+
+                final AudioRecord rec = created;
+                final int chunkLen = readChunk;
+                final double sr = chosenRate;
+                final Biquad[] bandpass = new Biquad[] {
+                    new Biquad(true, HP_HZ, BW4_Q1, sr),
+                    new Biquad(true, HP_HZ, BW4_Q2, sr),
+                    new Biquad(false, LP_HZ, BW4_Q1, sr),
+                    new Biquad(false, LP_HZ, BW4_Q2, sr)
+                };
+                Thread thread = new Thread(() -> {
+                    try {
+                        try {
+                            Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
+                        } catch (Exception ignored) {}
+                        short[] local = new short[chunkLen];
+                        while (activeSessionGen.get() == gen) {
+                            int read;
                             try {
-                                candidate.setPreferredDevice(builtInMic);
+                                read = rec.read(local, 0, local.length);
+                            } catch (Exception e) {
+                                break;
+                            }
+                            if (read > 0) {
+                                // Kontinuierlicher 4.-Ordnung-Butterworth-Bandpass (25 Hz – 4,2 kHz) im laufenden Stream
+                                for (int i = 0; i < read; i++) {
+                                    double v = local[i] / 32768.0;
+                                    v = bandpass[0].process(v);
+                                    v = bandpass[1].process(v);
+                                    v = bandpass[2].process(v);
+                                    v = bandpass[3].process(v);
+                                    int q = (int) Math.round(Math.max(-1.0, Math.min(1.0, v)) * 32767.0);
+                                    local[i] = (short) q;
+                                }
+                                synchronized (ringLock) {
+                                    for (int i = 0; i < read; i++) {
+                                        ringBuffer[ringWritePos] = local[i];
+                                        ringWritePos = (ringWritePos + 1) % RING_SIZE;
+                                    }
+                                    totalSamples += read;
+                                }
+                            } else if (read < 0) {
+                                break;
+                            }
+                        }
+                    } finally {
+                        activeSessionGen.compareAndSet(gen, 0);
+                        if (recReleased.compareAndSet(false, true)) {
+                            try {
+                                rec.stop();
+                            } catch (Exception ignored) {}
+                            try {
+                                rec.release();
                             } catch (Exception ignored) {}
                         }
-                        candidate.startRecording();
-                        if (candidate.getRecordingState() == AudioRecord.RECORDSTATE_RECORDING) {
-                            created = candidate;
-                            chosenRate = rate;
-                            chosenSource = sourceName(source);
-                            // ~20 ms Hop-Fortschritt im Ringpuffer für flüssige 20–30 ms Auswertung
-                            int targetChunk = (int) Math.round(rate * 0.020);
-                            readChunk = Math.max(512, Math.min(2048, targetChunk));
-                            break;
-                        }
                     }
-                } catch (Exception ignored) {
-                    // Nächste Kombination probieren
-                }
-                if (candidate != null) {
-                    try {
-                        candidate.release();
-                    } catch (Exception ignored) {}
-                }
-            }
-            if (created != null) break;
-        }
-
-        if (created == null) {
-            call.reject("Could not initialize AudioRecord", "INIT_FAILED");
-            return;
-        }
-
-        synchronized (ringLock) {
-            for (int i = 0; i < RING_SIZE; i++) ringBuffer[i] = 0;
-            ringWritePos = 0;
-            totalSamples = 0;
-        }
-
-        audioRecord = created;
-        activeSampleRate = chosenRate;
-        activeSourceName = chosenSource;
-        activeBluetoothMic = isBluetoothInputActive(created);
-        activeDeviceName = getRoutedDeviceLabel(created);
-        running = true;
-
-        final AudioRecord rec = created;
-        final int chunkLen = readChunk;
-        final double sr = chosenRate;
-        final Biquad[] bandpass = new Biquad[] {
-            new Biquad(true, HP_HZ, BW4_Q1, sr),
-            new Biquad(true, HP_HZ, BW4_Q2, sr),
-            new Biquad(false, LP_HZ, BW4_Q1, sr),
-            new Biquad(false, LP_HZ, BW4_Q2, sr)
-        };
-        captureThread = new Thread(() -> {
-            try {
-                Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO);
-            } catch (Exception ignored) {}
-            short[] local = new short[chunkLen];
-            while (running) {
-                int read;
+                }, "lauscher-tuner-raw-audio");
+                captureThread = thread;
                 try {
-                    read = rec.read(local, 0, local.length);
-                } catch (Exception e) {
-                    break;
-                }
-                if (read > 0) {
-                    // Kontinuierlicher 4.-Ordnung-Butterworth-Bandpass (25 Hz – 4,2 kHz) im laufenden Stream
-                    for (int i = 0; i < read; i++) {
-                        double v = local[i] / 32768.0;
-                        v = bandpass[0].process(v);
-                        v = bandpass[1].process(v);
-                        v = bandpass[2].process(v);
-                        v = bandpass[3].process(v);
-                        int q = (int) Math.round(Math.max(-1.0, Math.min(1.0, v)) * 32767.0);
-                        local[i] = (short) q;
+                    thread.start();
+                    res = new JSObject();
+                    res.put("sampleRate", chosenRate);
+                    res.put("source", chosenSource);
+                    res.put("bufferSize", RING_SIZE);
+                    res.put("bandpassApplied", true);
+                    res.put("bluetoothMic", activeBluetoothMic);
+                    res.put("deviceName", activeDeviceName);
+                } catch (Throwable t) {
+                    activeSessionGen.compareAndSet(gen, 0);
+                    audioRecord = null;
+                    audioRecordReleased = null;
+                    captureThread = null;
+                    if (recReleased.compareAndSet(false, true)) {
+                        try {
+                            created.stop();
+                        } catch (Exception ignored) {}
+                        try {
+                            created.release();
+                        } catch (Exception ignored) {}
                     }
-                    synchronized (ringLock) {
-                        for (int i = 0; i < read; i++) {
-                            ringBuffer[ringWritePos] = local[i];
-                            ringWritePos = (ringWritePos + 1) % RING_SIZE;
-                        }
-                        totalSamples += read;
-                    }
-                } else if (read < 0) {
-                    break;
+                    rejectMsg = "Could not start capture thread";
+                    rejectCode = "INIT_FAILED";
                 }
             }
-        }, "lauscher-tuner-raw-audio");
-        captureThread.start();
+        }
 
-        JSObject res = new JSObject();
-        res.put("sampleRate", activeSampleRate);
-        res.put("source", activeSourceName);
-        res.put("bufferSize", RING_SIZE);
-        res.put("bandpassApplied", true);
-        res.put("bluetoothMic", activeBluetoothMic);
-        res.put("deviceName", activeDeviceName);
-        call.resolve(res);
+        if (res != null) {
+            call.resolve(res);
+        } else {
+            call.reject(rejectMsg != null ? rejectMsg : "Could not initialize AudioRecord",
+                rejectCode != null ? rejectCode : "INIT_FAILED");
+        }
     }
 
     @PluginMethod
     public void readBuffer(PluginCall call) {
-        if (!running) {
+        if (activeSessionGen.get() == 0) {
             JSObject res = new JSObject();
             res.put("running", false);
             call.resolve(res);
@@ -259,36 +307,54 @@ public class RawAudioTunerPlugin extends Plugin {
 
         long lastSeq = call.getLong("lastSeq", -1L);
         long seq;
-        String encoded;
+        int sampleRate;
+        String sourceName;
+        byte[] pcmCopy = null;
+        boolean stillRunning;
 
         synchronized (ringLock) {
+            stillRunning = activeSessionGen.get() != 0;
             seq = totalSamples;
-            if (seq < 1024 || seq == lastSeq) {
-                JSObject res = new JSObject();
-                res.put("running", true);
-                res.put("unchanged", true);
-                res.put("seq", seq);
-                res.put("sampleRate", activeSampleRate);
-                call.resolve(res);
-                return;
+            sampleRate = activeSampleRate;
+            sourceName = activeSourceName;
+            if (stillRunning && seq >= 1024 && seq != lastSeq) {
+                pcmCopy = new byte[RING_SIZE * 2];
+                int idx = ringWritePos;
+                for (int i = 0; i < RING_SIZE; i++) {
+                    short s = ringBuffer[idx];
+                    pcmCopy[2 * i] = (byte) (s & 0xff);
+                    pcmCopy[2 * i + 1] = (byte) ((s >>> 8) & 0xff);
+                    idx++;
+                    if (idx == RING_SIZE) idx = 0;
+                }
             }
-            int idx = ringWritePos;
-            for (int i = 0; i < RING_SIZE; i++) {
-                short s = ringBuffer[idx];
-                readBytes[2 * i] = (byte) (s & 0xff);
-                readBytes[2 * i + 1] = (byte) ((s >>> 8) & 0xff);
-                idx++;
-                if (idx == RING_SIZE) idx = 0;
-            }
-            encoded = Base64.encodeToString(readBytes, Base64.NO_WRAP);
         }
+
+        if (!stillRunning) {
+            JSObject res = new JSObject();
+            res.put("running", false);
+            call.resolve(res);
+            return;
+        }
+
+        if (pcmCopy == null) {
+            JSObject res = new JSObject();
+            res.put("running", true);
+            res.put("unchanged", true);
+            res.put("seq", seq);
+            res.put("sampleRate", sampleRate);
+            call.resolve(res);
+            return;
+        }
+
+        String encoded = Base64.encodeToString(pcmCopy, Base64.NO_WRAP);
 
         JSObject res = new JSObject();
         res.put("running", true);
         res.put("unchanged", false);
         res.put("seq", seq);
-        res.put("sampleRate", activeSampleRate);
-        res.put("source", activeSourceName);
+        res.put("sampleRate", sampleRate);
+        res.put("source", sourceName);
         res.put("bandpassApplied", true);
         res.put("pcm16Base64", encoded);
         call.resolve(res);
@@ -313,48 +379,45 @@ public class RawAudioTunerPlugin extends Plugin {
     }
 
     private void stopCaptureInternal() {
-        running = false;
+        synchronized (lifecycleLock) {
+            stopCaptureLocked();
+        }
+    }
+
+    private void stopCaptureLocked() {
+        activeSessionGen.set(0);
         AudioRecord rec = audioRecord;
         audioRecord = null;
+        AtomicBoolean released = audioRecordReleased;
+        audioRecordReleased = null;
+        Thread t = captureThread;
+        captureThread = null;
         if (rec != null) {
             try {
                 rec.stop();
             } catch (Exception ignored) {}
         }
-        Thread t = captureThread;
-        captureThread = null;
-        if (t != null) {
+        if (t != null && t != Thread.currentThread()) {
             try {
-                t.join(250);
+                t.join(500);
             } catch (InterruptedException ignored) {
                 Thread.currentThread().interrupt();
             }
         }
-        if (rec != null) {
-            try {
-                rec.release();
-            } catch (Exception ignored) {}
+        // AudioRecord hier nur freigeben, wenn kein Capture-Thread mehr in rec.read() steckt;
+        // andernfalls erledigt der Capture-Thread das release() nach Rückkehr im finally-Block.
+        if (rec != null && (t == null || !t.isAlive())) {
+            if (released == null || released.compareAndSet(false, true)) {
+                try {
+                    rec.release();
+                } catch (Exception ignored) {}
+            }
         }
     }
 
     private int[] buildSourceFallbackOrder() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            boolean supportsUnprocessed = false;
-            try {
-                AudioManager am = (AudioManager) getContext().getSystemService(Context.AUDIO_SERVICE);
-                if (am != null) {
-                    String prop = am.getProperty(AudioManager.PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED);
-                    supportsUnprocessed = "true".equalsIgnoreCase(prop);
-                }
-            } catch (Exception ignored) {}
-            if (supportsUnprocessed) {
-                return new int[] {
-                    MediaRecorder.AudioSource.UNPROCESSED,
-                    MediaRecorder.AudioSource.VOICE_RECOGNITION,
-                    MediaRecorder.AudioSource.MIC
-                };
-            }
-            // Auch ohne PROPERTY-Flag zuerst UNPROCESSED versuchen (einige Geräte liefern es dennoch sauber)
+            // Ab API 24 immer zuerst UNPROCESSED versuchen (fällt bei Bedarf sauber auf VOICE_RECOGNITION → MIC zurück)
             return new int[] {
                 MediaRecorder.AudioSource.UNPROCESSED,
                 MediaRecorder.AudioSource.VOICE_RECOGNITION,

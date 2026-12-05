@@ -37,11 +37,11 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * Lauscher • Natives Android-MIDI-Plugin (USB-MIDI & Bluetooth-LE-MIDI).
@@ -96,7 +96,6 @@ public class MidiInputPlugin extends Plugin {
         MidiDevice keepAliveDevice;
         final List<MidiOutputPort> outputPorts = new ArrayList<>(); // Gerät -> App (Empfang)
         final List<MidiInputPort> inputPorts = new ArrayList<>();   // App -> Gerät (Senden, z. B. CC 122)
-        int runningStatus = 0;
 
         OpenMidiConn(String id, String name, String manufacturer, String type, MidiDeviceInfo info) {
             this.id = id;
@@ -108,10 +107,11 @@ public class MidiInputPlugin extends Plugin {
     }
 
     private final Map<String, OpenMidiConn> connections = new HashMap<>();
-    private final Map<String, BluetoothDevice> discoveredBleDevices = new HashMap<>();
+    private final Map<String, BluetoothDevice> discoveredBleDevices = new ConcurrentHashMap<>();
+    private final Object bleLock = new Object();
     private BluetoothLeScanner activeBleScanner = null;
     private ScanCallback activeBleCallback = null;
-    private boolean bleScanning = false;
+    private volatile boolean bleScanning = false;
     private Runnable bleScanStopRunnable = null;
 
     @PluginMethod
@@ -154,7 +154,7 @@ public class MidiInputPlugin extends Plugin {
     @PluginMethod
     public void stop(PluginCall call) {
         stopBleScanInternal();
-        closeAllDevices(true);
+        closeAllDevices(true, true);
         synchronized (lock) {
             if (started && midiManager != null && deviceCallback != null) {
                 try {
@@ -259,7 +259,8 @@ public class MidiInputPlugin extends Plugin {
     @Override
     protected void handleOnDestroy() {
         stopBleScanInternal();
-        closeAllDevices(true);
+        // UI-Thread beim Beenden nie per Thread.sleep blockieren
+        closeAllDevices(true, false);
         synchronized (lock) {
             if (started && midiManager != null && deviceCallback != null) {
                 try {
@@ -392,45 +393,59 @@ public class MidiInputPlugin extends Plugin {
         }, mainHandler);
     }
 
-    private void attachOpenedDevice(OpenMidiConn conn, MidiDevice device) {
+    private boolean attachOpenedDevice(OpenMidiConn conn, MidiDevice device) {
+        MidiDeviceInfo info = device.getInfo();
+        boolean attached = false;
         synchronized (lock) {
-            if (!started || connections.get(conn.id) != conn) {
-                try {
-                    device.close();
-                } catch (IOException ignored) {}
-                return;
-            }
-            conn.device = device;
-            MidiDeviceInfo info = device.getInfo();
-            int outCount = info.getOutputPortCount();
-            for (int i = 0; i < outCount; i++) {
-                MidiOutputPort outPort = device.openOutputPort(i);
-                if (outPort != null) {
-                    outPort.connect(new MidiReceiver() {
-                        @Override
-                        public void onSend(byte[] msg, int offset, int count, long timestamp) {
-                            handleIncomingMidiPacket(conn, msg, offset, count, timestamp);
-                        }
-                    });
-                    conn.outputPorts.add(outPort);
+            if (started && info != null && connections.get(conn.id) == conn) {
+                conn.device = device;
+                int outCount = info.getOutputPortCount();
+                for (int i = 0; i < outCount; i++) {
+                    MidiOutputPort outPort = device.openOutputPort(i);
+                    if (outPort != null) {
+                        final int[] portRunningStatus = new int[] { 0 };
+                        outPort.connect(new MidiReceiver() {
+                            @Override
+                            public void onSend(byte[] msg, int offset, int count, long timestamp) {
+                                handleIncomingMidiPacket(conn, portRunningStatus, msg, offset, count, timestamp);
+                            }
+                        });
+                        conn.outputPorts.add(outPort);
+                    }
                 }
-            }
-            int inCount = info.getInputPortCount();
-            for (int i = 0; i < inCount; i++) {
-                MidiInputPort inPort = device.openInputPort(i);
-                if (inPort != null) {
-                    conn.inputPorts.add(inPort);
+                int inCount = info.getInputPortCount();
+                for (int i = 0; i < inCount; i++) {
+                    MidiInputPort inPort = device.openInputPort(i);
+                    if (inPort != null) {
+                        conn.inputPorts.add(inPort);
+                    }
                 }
+                attached = true;
             }
         }
+        if (!attached) {
+            try {
+                device.close();
+            } catch (IOException ignored) {}
+            return false;
+        }
         emitDevicesChanged();
+        return true;
     }
 
     /**
-     * Zerlegt eingehende MIDI-Byte-Pakete (inkl. Running Status & mehrere Events pro Paket)
-     * in saubere Kurznachrichten und reicht Note-On/Off sowie CC-Events an JavaScript weiter.
+     * Zerlegt eingehende MIDI-Byte-Pakete (inkl. Running Status, eingeschobenen Realtime-Bytes
+     * nach MIDI-1.0-Spec & mehreren Events pro Paket) in saubere Kurznachrichten und reicht
+     * Note-On/Off sowie CC-Events an JavaScript weiter.
      */
-    private void handleIncomingMidiPacket(OpenMidiConn conn, byte[] msg, int offset, int count, long timestamp) {
+    private void handleIncomingMidiPacket(
+        OpenMidiConn conn,
+        int[] portRunningStatus,
+        byte[] msg,
+        int offset,
+        int count,
+        long timestamp
+    ) {
         if (msg == null || count <= 0) return;
         int end = Math.min(msg.length, offset + count);
         int i = offset;
@@ -438,39 +453,64 @@ public class MidiInputPlugin extends Plugin {
         while (i < end) {
             int b = msg[i] & 0xFF;
 
-            // Echtzeit-Nachrichten (0xF8..0xFF: Clock, Active Sensing etc.) überspringen
+            // Echtzeit-Nachrichten (0xF8..0xFF: Clock, Active Sensing etc.) überspringen,
+            // ohne Running Status zu löschen
             if (b >= 0xF8) {
                 i++;
                 continue;
             }
 
-            // SysEx (0xF0 ... 0xF7) überspringen
+            // SysEx (0xF0 ... 0xF7) überspringen; Realtime-Bytes im Innern ignorieren,
+            // bei unerwartetem Non-Realtime-Statusbyte (0x80..0xF6) sofort resynchronisieren
             if (b == 0xF0) {
-                conn.runningStatus = 0;
+                portRunningStatus[0] = 0;
                 i++;
-                while (i < end && (msg[i] & 0xFF) != 0xF7) {
+                while (i < end) {
+                    int sb = msg[i] & 0xFF;
+                    if (sb >= 0xF8) {
+                        i++;
+                        continue;
+                    }
+                    if (sb == 0xF7) {
+                        i++;
+                        break;
+                    }
+                    if ((sb & 0x80) != 0) {
+                        break;
+                    }
                     i++;
                 }
-                if (i < end) i++;
                 continue;
             }
 
-            // System-Common-Nachrichten (0xF1..0xF7)
+            // System-Common-Nachrichten (0xF1..0xF7) überspringen (inkl. Realtime-Filter & Resync)
             if (b >= 0xF1) {
-                conn.runningStatus = 0;
-                if (b == 0xF1 || b == 0xF3) i += 2;
-                else if (b == 0xF2) i += 3;
-                else i += 1;
+                portRunningStatus[0] = 0;
+                int commonDataLen = (b == 0xF1 || b == 0xF3) ? 1 : (b == 0xF2 ? 2 : 0);
+                i++;
+                int skipped = 0;
+                while (skipped < commonDataLen && i < end) {
+                    int db = msg[i] & 0xFF;
+                    if (db >= 0xF8) {
+                        i++;
+                        continue;
+                    }
+                    if ((db & 0x80) != 0) {
+                        break;
+                    }
+                    skipped++;
+                    i++;
+                }
                 continue;
             }
 
             int status;
             if ((b & 0x80) != 0) {
                 status = b;
-                conn.runningStatus = status;
+                portRunningStatus[0] = status;
                 i++;
             } else {
-                status = conn.runningStatus;
+                status = portRunningStatus[0];
                 if (status == 0) {
                     i++;
                     continue;
@@ -479,11 +519,31 @@ public class MidiInputPlugin extends Plugin {
 
             int high = status & 0xF0;
             int dataLen = (high == 0xC0 || high == 0xD0) ? 1 : 2;
-            if (i + dataLen > end) break;
+            int d1 = 0;
+            int d2 = 0;
+            int collected = 0;
+            boolean resync = false;
 
-            int d1 = msg[i] & 0x7F;
-            int d2 = (dataLen == 2) ? (msg[i + 1] & 0x7F) : 0;
-            i += dataLen;
+            while (collected < dataLen && i < end) {
+                int db = msg[i] & 0xFF;
+                if (db >= 0xF8) {
+                    // Echtzeit-Byte mitten zwischen Status-/Datenbytes ignorieren
+                    i++;
+                    continue;
+                }
+                if ((db & 0x80) != 0) {
+                    // Unerwartetes Statusbyte -> ab hier neu parsen
+                    resync = true;
+                    break;
+                }
+                if (collected == 0) d1 = db;
+                else d2 = db;
+                collected++;
+                i++;
+            }
+
+            if (resync) continue;
+            if (collected < dataLen) break;
 
             // Nur Kanal-Nachrichten weiterleiten, die Lauscher nutzt (Note-Off, Note-On, CC)
             if (high == 0x80 || high == 0x90 || high == 0xB0) {
@@ -500,19 +560,19 @@ public class MidiInputPlugin extends Plugin {
     }
 
     private int sendBytesToDevices(String targetDeviceId, byte[] bytes) {
-        int sent = 0;
-        List<OpenMidiConn> snapshot;
+        List<MidiInputPort> targetPorts = new ArrayList<>();
         synchronized (lock) {
-            snapshot = new ArrayList<>(connections.values());
-        }
-        for (OpenMidiConn conn : snapshot) {
-            if (!"all".equals(targetDeviceId) && !conn.id.equals(targetDeviceId)) continue;
-            for (MidiInputPort inPort : conn.inputPorts) {
-                try {
-                    inPort.send(bytes, 0, bytes.length);
-                    sent++;
-                } catch (IOException ignored) {}
+            for (OpenMidiConn conn : connections.values()) {
+                if (!"all".equals(targetDeviceId) && !conn.id.equals(targetDeviceId)) continue;
+                targetPorts.addAll(conn.inputPorts);
             }
+        }
+        int sent = 0;
+        for (MidiInputPort inPort : targetPorts) {
+            try {
+                inPort.send(bytes, 0, bytes.length);
+                sent++;
+            } catch (IOException ignored) {}
         }
         return sent;
     }
@@ -532,23 +592,24 @@ public class MidiInputPlugin extends Plugin {
         if (conn == null) return;
         List<OpenMidiConn> single = new ArrayList<>();
         single.add(conn);
-        closeConnections(single, restoreLocalControl);
+        closeConnections(single, restoreLocalControl, false);
     }
 
-    private void closeAllDevices(boolean restoreLocalControl) {
+    private void closeAllDevices(boolean restoreLocalControl, boolean allowBlockingWait) {
         List<OpenMidiConn> snapshot;
         synchronized (lock) {
             snapshot = new ArrayList<>(connections.values());
             connections.clear();
         }
-        closeConnections(snapshot, restoreLocalControl);
+        closeConnections(snapshot, restoreLocalControl, allowBlockingWait);
     }
 
     /**
      * Schickt (falls gewünscht) Local Control On an alle Verbindungen, wartet einmal gemeinsam,
      * bis die Bytes draußen sind, und schließt erst dann Ports und Geräte.
+     * Blockiert niemals den Android-UI-Thread.
      */
-    private void closeConnections(List<OpenMidiConn> conns, boolean restoreLocalControl) {
+    private void closeConnections(List<OpenMidiConn> conns, boolean restoreLocalControl, boolean allowBlockingWait) {
         if (conns.isEmpty()) return;
         long waitMs = 0;
         if (restoreLocalControl) {
@@ -562,6 +623,25 @@ public class MidiInputPlugin extends Plugin {
             }
         }
         if (waitMs > 0) {
+            boolean onMainThread = Looper.myLooper() == Looper.getMainLooper();
+            if (!allowBlockingWait || onMainThread) {
+                final long delayMs = waitMs;
+                final List<OpenMidiConn> toClose = new ArrayList<>(conns);
+                Thread closer = new Thread(() -> {
+                    try {
+                        Thread.sleep(delayMs);
+                    } catch (InterruptedException e) {
+                        Thread.currentThread().interrupt();
+                    } finally {
+                        for (OpenMidiConn conn : toClose) {
+                            closeConnectionResources(conn);
+                        }
+                    }
+                }, "lauscher-midi-close");
+                closer.setDaemon(true);
+                closer.start();
+                return;
+            }
             try {
                 Thread.sleep(waitMs);
             } catch (InterruptedException e) {
@@ -575,7 +655,11 @@ public class MidiInputPlugin extends Plugin {
 
     /** Local Control On (CC 122 = 127) wie in js/midi.js auf allen 16 Kanälen. true = mindestens ein Port hat gesendet. */
     private boolean sendLocalControlRestore(OpenMidiConn conn) {
-        if (conn.inputPorts.isEmpty()) return false;
+        List<MidiInputPort> ports;
+        synchronized (lock) {
+            if (conn.inputPorts.isEmpty()) return false;
+            ports = new ArrayList<>(conn.inputPorts);
+        }
         byte[] restore = new byte[48];
         for (int ch = 0; ch < 16; ch++) {
             restore[ch * 3] = (byte) (0xB0 | ch);
@@ -583,7 +667,7 @@ public class MidiInputPlugin extends Plugin {
             restore[ch * 3 + 2] = 127;
         }
         boolean sent = false;
-        for (MidiInputPort inPort : conn.inputPorts) {
+        for (MidiInputPort inPort : ports) {
             try {
                 inPort.send(restore, 0, restore.length);
                 sent = true;
@@ -593,21 +677,31 @@ public class MidiInputPlugin extends Plugin {
     }
 
     private void closeConnectionResources(OpenMidiConn conn) {
-        for (MidiOutputPort p : conn.outputPorts) {
-            try { p.close(); } catch (IOException ignored) {}
-        }
-        conn.outputPorts.clear();
-        for (MidiInputPort p : conn.inputPorts) {
-            try { p.close(); } catch (IOException ignored) {}
-        }
-        conn.inputPorts.clear();
-        if (conn.device != null) {
-            try { conn.device.close(); } catch (IOException ignored) {}
+        List<MidiOutputPort> outPorts;
+        List<MidiInputPort> inPorts;
+        MidiDevice dev;
+        MidiDevice keepAlive;
+        synchronized (lock) {
+            outPorts = new ArrayList<>(conn.outputPorts);
+            conn.outputPorts.clear();
+            inPorts = new ArrayList<>(conn.inputPorts);
+            conn.inputPorts.clear();
+            dev = conn.device;
             conn.device = null;
-        }
-        if (conn.keepAliveDevice != null) {
-            try { conn.keepAliveDevice.close(); } catch (IOException ignored) {}
+            keepAlive = conn.keepAliveDevice;
             conn.keepAliveDevice = null;
+        }
+        for (MidiOutputPort p : outPorts) {
+            try { p.close(); } catch (IOException ignored) {}
+        }
+        for (MidiInputPort p : inPorts) {
+            try { p.close(); } catch (IOException ignored) {}
+        }
+        if (dev != null) {
+            try { dev.close(); } catch (IOException ignored) {}
+        }
+        if (keepAlive != null) {
+            try { keepAlive.close(); } catch (IOException ignored) {}
         }
     }
 
@@ -674,15 +768,14 @@ public class MidiInputPlugin extends Plugin {
             .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
             .build();
 
-        final Set<String> seen = new HashSet<>();
-        activeBleCallback = new ScanCallback() {
+        final Set<String> seen = Collections.newSetFromMap(new ConcurrentHashMap<>());
+        ScanCallback callback = new ScanCallback() {
             @Override
             public void onScanResult(int callbackType, ScanResult result) {
                 if (result == null || result.getDevice() == null) return;
                 BluetoothDevice dev = result.getDevice();
                 String addr = dev.getAddress();
-                if (addr == null || addr.isEmpty() || seen.contains(addr)) return;
-                seen.add(addr);
+                if (addr == null || addr.isEmpty() || !seen.add(addr)) return;
                 discoveredBleDevices.put(addr, dev);
                 String name = dev.getName();
                 if (name == null || name.trim().isEmpty()) {
@@ -699,7 +792,9 @@ public class MidiInputPlugin extends Plugin {
 
             @Override
             public void onScanFailed(int errorCode) {
-                bleScanning = false;
+                synchronized (bleLock) {
+                    bleScanning = false;
+                }
                 JSObject payload = new JSObject();
                 payload.put("scanning", false);
                 payload.put("errorCode", errorCode);
@@ -707,13 +802,17 @@ public class MidiInputPlugin extends Plugin {
             }
         };
 
-        activeBleScanner = scanner;
-        bleScanning = true;
-        scanner.startScan(Collections.singletonList(filter), settings, activeBleCallback);
+        Runnable stopRunnable = () -> stopBleScanInternal();
+        synchronized (bleLock) {
+            activeBleCallback = callback;
+            activeBleScanner = scanner;
+            bleScanning = true;
+            bleScanStopRunnable = stopRunnable;
+        }
+        scanner.startScan(Collections.singletonList(filter), settings, callback);
 
         // Suche nach 12 Sekunden automatisch beenden (spart Akku)
-        bleScanStopRunnable = () -> stopBleScanInternal();
-        mainHandler.postDelayed(bleScanStopRunnable, 12000);
+        mainHandler.postDelayed(stopRunnable, 12000);
 
         JSObject ret = new JSObject();
         ret.put("scanning", true);
@@ -722,18 +821,28 @@ public class MidiInputPlugin extends Plugin {
 
     @SuppressLint("MissingPermission")
     private void stopBleScanInternal() {
-        if (bleScanStopRunnable != null) {
-            mainHandler.removeCallbacks(bleScanStopRunnable);
+        Runnable stopRunnable;
+        BluetoothLeScanner scanner;
+        ScanCallback callback;
+        boolean wasScanning;
+        synchronized (bleLock) {
+            stopRunnable = bleScanStopRunnable;
             bleScanStopRunnable = null;
+            scanner = activeBleScanner;
+            callback = activeBleCallback;
+            wasScanning = bleScanning;
+            bleScanning = false;
+            activeBleCallback = null;
+            activeBleScanner = null;
         }
-        if (bleScanning && activeBleScanner != null && activeBleCallback != null) {
+        if (stopRunnable != null) {
+            mainHandler.removeCallbacks(stopRunnable);
+        }
+        if (wasScanning && scanner != null && callback != null) {
             try {
-                activeBleScanner.stopScan(activeBleCallback);
+                scanner.stopScan(callback);
             } catch (Exception ignored) {}
         }
-        bleScanning = false;
-        activeBleCallback = null;
-        activeBleScanner = null;
 
         JSObject payload = new JSObject();
         payload.put("scanning", false);
@@ -782,32 +891,54 @@ public class MidiInputPlugin extends Plugin {
                 return;
             }
             MidiDeviceInfo info = device.getInfo();
+            if (info == null) {
+                try { device.close(); } catch (IOException ignored) {}
+                call.reject("Bluetooth MIDI device info unavailable", "CONNECT_FAILED");
+                return;
+            }
             String id = String.valueOf(info.getId());
             // MidiManager meldet das neue BLE-Gerät zusätzlich über onDeviceAdded. Je nach Reihenfolge
             // ist es dort schon (fertig oder gerade) geöffnet worden – dann nicht doppelt öffnen.
-            boolean attachNew;
-            OpenMidiConn conn;
+            boolean attachNew = false;
+            boolean stoppedWhileConnecting = false;
+            boolean closeDuplicate = false;
+            OpenMidiConn conn = null;
             synchronized (lock) {
-                OpenMidiConn existing = connections.get(id);
-                if (existing != null && existing.device != null) {
-                    // Schon über onDeviceAdded verbunden: diesen Handle nur als Verbindungshalter behalten
-                    if (existing.keepAliveDevice == null) {
-                        existing.keepAliveDevice = device;
-                    } else {
-                        try { device.close(); } catch (IOException ignored) {}
-                    }
-                    conn = existing;
-                    attachNew = false;
+                if (!started) {
+                    stoppedWhileConnecting = true;
                 } else {
-                    // Noch nicht (fertig) geöffnet: dieser Handle übernimmt; ein parallel laufendes
-                    // openDevice() erkennt in attachOpenedDevice die ersetzte Verbindung und schließt sich.
-                    conn = new OpenMidiConn(id, btName, "", "bluetooth", info);
-                    connections.put(id, conn);
-                    attachNew = true;
+                    OpenMidiConn existing = connections.get(id);
+                    if (existing != null && existing.device != null) {
+                        // Schon über onDeviceAdded verbunden: diesen Handle nur als Verbindungshalter behalten
+                        if (existing.keepAliveDevice == null) {
+                            existing.keepAliveDevice = device;
+                        } else {
+                            closeDuplicate = true;
+                        }
+                        conn = existing;
+                        attachNew = false;
+                    } else {
+                        // Noch nicht (fertig) geöffnet: dieser Handle übernimmt; ein parallel laufendes
+                        // openDevice() erkennt in attachOpenedDevice die ersetzte Verbindung und schließt sich.
+                        conn = new OpenMidiConn(id, btName, "", "bluetooth", info);
+                        connections.put(id, conn);
+                        attachNew = true;
+                    }
                 }
             }
+            if (stoppedWhileConnecting) {
+                try { device.close(); } catch (IOException ignored) {}
+                call.reject("Stopped", "CANCELLED");
+                return;
+            }
+            if (closeDuplicate) {
+                try { device.close(); } catch (IOException ignored) {}
+            }
             if (attachNew) {
-                attachOpenedDevice(conn, device);
+                if (!attachOpenedDevice(conn, device)) {
+                    call.reject("Stopped", "CANCELLED");
+                    return;
+                }
             } else {
                 emitDevicesChanged();
             }

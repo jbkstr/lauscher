@@ -1816,6 +1816,43 @@ runTest("MIDI: Protokoll-Parser (NoteOn, Vel0-Off, Running Status, Sustain, Real
   assert.equal(ev4[0].midi, 64);
 });
 
+runTest("MIDI: Realtime-Bytes zwischen Datenbytes & Statusbyte-Resync (A-16)", () => {
+  // MIDI-Clock (0xF8) und Active Sensing (0xFE) mitten in einem Note-On
+  const evInterleaved = sb.parseMidiMessageBytes([0x90, 0xF8, 60, 0xFE, 100]);
+  assert.equal(evInterleaved.length, 1);
+  assert.deepEqual({ ...evInterleaved[0] }, { type: "noteon", midi: 60, velocity: 100, channel: 0 });
+
+  // Running Status bleibt über Realtime-Bytes erhalten (auch mitten in Datenbytes)
+  const evRunning = sb.parseMidiMessageBytes([0x90, 60, 80, 0xF8, 64, 0xFE, 75]);
+  assert.equal(evRunning.length, 2);
+  assert.deepEqual({ ...evRunning[0] }, { type: "noteon", midi: 60, velocity: 80, channel: 0 });
+  assert.deepEqual({ ...evRunning[1] }, { type: "noteon", midi: 64, velocity: 75, channel: 0 });
+
+  // Unerwartetes Statusbyte in Datenbyte-Position bricht aktuelle Nachricht ab und resynchronisiert
+  const evResync = sb.parseMidiMessageBytes([0x90, 60, 0x80, 60, 0]);
+  assert.equal(evResync.length, 1);
+  assert.deepEqual({ ...evResync[0] }, { type: "noteoff", midi: 60, velocity: 0, channel: 0 });
+
+  // 1-Byte Channel Message (Program Change 0xC0) mit Realtime-Byte vor Datenbyte
+  const evProg = sb.parseMidiMessageBytes([0xC0, 0xF8, 12, 0x90, 69, 95]);
+  assert.equal(evProg.length, 1);
+  assert.deepEqual({ ...evProg[0] }, { type: "noteon", midi: 69, velocity: 95, channel: 0 });
+
+  // System Common (0xF2 Song Position) mit Realtime-Byte dazwischen
+  const evSysCommon = sb.parseMidiMessageBytes([0xF2, 0xF8, 1, 2, 0x90, 62, 90]);
+  assert.equal(evSysCommon.length, 1);
+  assert.deepEqual({ ...evSysCommon[0] }, { type: "noteon", midi: 62, velocity: 90, channel: 0 });
+
+  // SysEx mit Realtime-Byte dazwischen sowie SysEx-Abbruch durch Non-Realtime-Statusbyte
+  const evSysExRt = sb.parseMidiMessageBytes([0xF0, 0x7E, 0xF8, 0x01, 0xF7, 0x90, 65, 85]);
+  assert.equal(evSysExRt.length, 1);
+  assert.deepEqual({ ...evSysExRt[0] }, { type: "noteon", midi: 65, velocity: 85, channel: 0 });
+
+  const evSysExAbort = sb.parseMidiMessageBytes([0xF0, 0x7E, 0x90, 67, 88]);
+  assert.equal(evSysExAbort.length, 1);
+  assert.deepEqual({ ...evSysExAbort[0] }, { type: "noteon", midi: 67, velocity: 88, channel: 0 });
+});
+
 runTest("MIDI: Geräteauswahl übersteht geänderte IDs und blockiert nie still", () => {
   const devices = [
     { id: "3Kb9+/Zq7w==", name: "Digital Piano", hasInput: true },
