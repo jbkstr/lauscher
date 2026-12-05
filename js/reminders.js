@@ -438,15 +438,27 @@ function renderLocalReminderSettingsUI() {
   const prefs = getReminderPrefs();
   const daysHtml = plugin ? buildReminderDaysButtonsHtml(prefs.days) : "";
 
-  // 1. App-Einstellungen
+  // 1. App-Einstellungen (Hauptzeile + Unter-Ansicht)
+  const row = document.getElementById("localReminderRow");
+  const rowVal = document.getElementById("localReminderRowVal");
+  if (row) {
+    row.classList.toggle("hidden", !plugin);
+  }
+  if (rowVal && plugin) {
+    const offTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.autoNextOff") : "Aus";
+    rowVal.textContent = prefs.enabled ? prefs.time : (offTxt || "Aus");
+    rowVal.classList.toggle("is-ok", Boolean(prefs.enabled));
+  }
   const section = document.getElementById("localReminderSettingsSection");
   if (section) {
-    section.classList.toggle("hidden", !plugin);
     if (plugin) {
       section.querySelectorAll("[data-local-reminder-enabled]").forEach(btn => {
         const active = (btn.dataset.localReminderEnabled === "on") === prefs.enabled;
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-pressed", String(active));
+      });
+      section.querySelectorAll("[data-local-reminder-switch]").forEach(btn => {
+        btn.setAttribute("aria-checked", String(Boolean(prefs.enabled)));
       });
       const configWrap = document.getElementById("localReminderConfigWrap");
       if (configWrap) configWrap.classList.toggle("hidden", !prefs.enabled);
@@ -599,6 +611,9 @@ function initLocalReminders() {
     section.dataset.reminderBound = "1";
     section.querySelectorAll("[data-local-reminder-enabled]").forEach(btn => {
       btn.addEventListener("click", () => setLocalReminderEnabled(btn.dataset.localReminderEnabled === "on", { showToast: true }));
+    });
+    section.querySelectorAll("[data-local-reminder-switch]").forEach(btn => {
+      btn.addEventListener("click", () => setLocalReminderEnabled(!getReminderPrefs().enabled, { showToast: true }));
     });
     bindReminderPickerControls("localReminderDaysGroup", "localReminderTimePicker", "localReminderTimePresets", true);
   }

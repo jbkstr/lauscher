@@ -256,19 +256,35 @@ function syncExplorerModeUI() {
     }
   }
 
-  // Einstellungs-Schalter
+  // Einstellungs-Schalter (alte Knopfpaare + neuer Switch)
   document.querySelectorAll("[data-explorer-mode-opt]").forEach(btn => {
     const active = (btn.dataset.explorerModeOpt === "on") === enabled;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+  document.querySelectorAll("[data-explorer-mode-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(enabled));
+  });
 
-  // PIN-Steuerung in den Einstellungen
-  const pinBox = document.getElementById("explorerPinSettingsBox");
+  // PIN-Zeile & Unter-Ansicht in den Einstellungen
+  const pinRow = document.getElementById("explorerPinRow");
+  const pinRowVal = document.getElementById("explorerPinRowVal");
   const pinBadge = document.getElementById("explorerPinStatusBadge");
   const setPinBtn = document.getElementById("explorerSetPinBtn");
   const removePinBtn = document.getElementById("explorerRemovePinBtn");
-  if (pinBox) pinBox.classList.toggle("hidden", !enabled);
+  if (pinRow) pinRow.classList.toggle("hidden", !enabled);
+  if (pinRowVal) {
+    const activeTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.themeActive") : "Aktiv";
+    const offTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.autoNextOff") : "Aus";
+    pinRowVal.textContent = pinned ? (activeTxt || "Aktiv") : (offTxt || "Aus");
+    pinRowVal.classList.toggle("is-ok", pinned);
+  }
+  if (!enabled && typeof isSettingsSubViewOpen === "function" && isSettingsSubViewOpen()) {
+    const subPanel = document.querySelector('#settingsSubPane [data-settings-sub="explorer-pin"]');
+    if (subPanel && !subPanel.classList.contains("hidden") && typeof closeSettingsSubView === "function") {
+      closeSettingsSubView();
+    }
+  }
   if (pinBadge) {
     pinBadge.textContent = pinned
       ? tr("🔒 Eltern-PIN aktiv", "🔒 Parent PIN active")
@@ -573,6 +589,11 @@ function initExplorerModeControls() {
   document.querySelectorAll("[data-explorer-mode-opt]").forEach(btn => {
     btn.addEventListener("click", () => {
       requestExplorerModeToggle(btn.dataset.explorerModeOpt === "on");
+    });
+  });
+  document.querySelectorAll("[data-explorer-mode-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      requestExplorerModeToggle(!isExplorerModeEnabled());
     });
   });
 

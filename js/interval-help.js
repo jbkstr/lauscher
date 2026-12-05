@@ -68,11 +68,30 @@ function setIntervalDistanceHelpPreference(mode) {
 
 function syncIntervalHelpSettingsUI() {
   const effective = getEffectiveIntervalDistanceHelp({ ignoreExam: true });
+  let activeLabel = "";
   document.querySelectorAll("[data-interval-distance-help]").forEach(btn => {
     const isActive = btn.dataset.intervalDistanceHelp === effective;
     btn.classList.toggle("active", isActive);
     btn.setAttribute("aria-pressed", String(isActive));
+    if (isActive) {
+      const textEl = btn.querySelector("b") || btn;
+      activeLabel = (textEl.textContent || "").trim();
+    }
   });
+  const valEl = document.getElementById("settingsDistanceHelpVal");
+  if (valEl) {
+    if (!activeLabel && typeof getStaticI18nText === "function") {
+      const keyMap = {
+        off: "space.intervalHelpOff",
+        semitones: "space.intervalHelpSemitones",
+        keys: "space.intervalHelpKeys",
+        frets: "space.intervalHelpFrets"
+      };
+      activeLabel = getStaticI18nText(keyMap[effective] || keyMap.off) || "";
+    }
+    valEl.textContent = activeLabel;
+    valEl.classList.toggle("is-ok", effective !== "off");
+  }
 }
 
 function formatIntervalUnitCount(semitones, helpMode, options = {}) {
@@ -801,6 +820,9 @@ function syncExerciseHintsSettingsUI() {
     const isMatch = (btn.dataset.exerciseHints === "on") === active;
     btn.classList.toggle("active", isMatch);
     btn.setAttribute("aria-pressed", String(isMatch));
+  });
+  document.querySelectorAll("[data-exercise-hints-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(active));
   });
 }
 

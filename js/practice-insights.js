@@ -595,6 +595,9 @@ function syncProgressHintsSettingsUI() {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+  document.querySelectorAll("[data-progress-hints-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(enabled));
+  });
 }
 
 function setProgressHintsEnabled(enabled) {
@@ -613,6 +616,11 @@ function initPracticeInsights() {
     if (btn.dataset.progressHintsBound === "1") return;
     btn.dataset.progressHintsBound = "1";
     btn.addEventListener("click", () => setProgressHintsEnabled(btn.dataset.progressHints === "on"));
+  });
+  document.querySelectorAll("[data-progress-hints-switch]").forEach(btn => {
+    if (btn.dataset.progressHintsBound === "1") return;
+    btn.dataset.progressHintsBound = "1";
+    btn.addEventListener("click", () => setProgressHintsEnabled(!isProgressHintsEnabled()));
   });
   document.querySelectorAll("[data-weekly-goal]").forEach(btn => {
     if (btn.dataset.weeklyGoalBound === "1") return;

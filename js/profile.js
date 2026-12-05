@@ -391,11 +391,15 @@ function syncBreakReminderControls() {
       btn.classList?.toggle("active", active);
       btn.setAttribute?.("aria-pressed", String(active));
     });
+    document.querySelectorAll("[data-break-enabled-switch]").forEach(btn => {
+      btn.setAttribute?.("aria-checked", String(enabled));
+    });
     document.querySelectorAll("[data-break-preset]").forEach(btn => {
       const val = parseInt(btn.dataset?.breakPreset, 10);
       btn.classList?.toggle("active", val === mins);
+      btn.setAttribute?.("aria-pressed", String(val === mins));
       if (Number.isFinite(val)) {
-        btn.textContent = tf("{mins} Min", "{mins} min", { mins: val });
+        btn.textContent = String(val);
       }
     });
   }
@@ -405,7 +409,7 @@ function syncBreakReminderControls() {
   const valEl = document.getElementById("breakReminderVal");
   if (valEl) valEl.textContent = tf("{mins} Min", "{mins} min", { mins });
   const rowEl = document.getElementById("breakReminderDurationRow");
-  if (rowEl) rowEl.classList.toggle("is-disabled", !enabled);
+  if (rowEl) rowEl.classList.toggle("hidden", !enabled);
 
   if (state?.breakReminder?.promptOpen) {
     renderBreakReminderModalContent();
@@ -799,36 +803,40 @@ function renderProfileSingleDropdown({
 
 function renderSettingsLanguageDropdown(lang = state?.settings?.language || "de") {
   const host = document.getElementById("settingsLanguageDropdown");
-  if (!host) return;
   const active = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(lang) : "de";
   const ordered = typeof getOrderedDropdownLanguages === "function"
     ? getOrderedDropdownLanguages(active)
     : [{ code: active, nativeName: active === "en" ? "English" : "Deutsch", disabled: false }];
   const soonTag = typeof getLanguageSoonLabel === "function" ? getLanguageSoonLabel(active) : "demnächst";
 
-  const options = ordered.map(item => ({
-    key: item.code,
-    label: item.nativeName || item.label || item.code,
-    disabled: Boolean(item.disabled),
-    metaTag: item.disabled ? soonTag : ""
-  }));
+  const activeItem = ordered.find(item => item.code === active);
+  const rowValEl = document.getElementById("settingsLanguageRowVal");
+  if (rowValEl) {
+    rowValEl.textContent = activeItem?.nativeName || activeItem?.label || active;
+  }
+  if (!host) return;
 
-  renderProfileSingleDropdown({
-    containerEl: host,
-    key: "settings-language",
-    options,
-    selectedKey: active,
-    ariaLabelledBy: "settingsLanguageHeading",
-    onToggle: () => {
-      renderSettingsLanguageDropdown(state?.settings?.language || active);
-    },
-    onSelect: (nextLang) => {
-      if (typeof isLanguageAvailable === "function" && !isLanguageAvailable(nextLang)) {
-        renderSettingsLanguageDropdown(state?.settings?.language || active);
-        return;
-      }
+  host.innerHTML = ordered.map(item => {
+    const isSel = item.code === active && !item.disabled;
+    const label = escapeHtml(item.nativeName || item.label || item.code);
+    const meta = item.disabled ? `<span class="settings-row-val settings-lang-soon">${escapeHtml(soonTag)}</span>` : "";
+    const check = !item.disabled
+      ? `<span class="settings-radio-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>`
+      : "";
+    return `
+      <button type="button" class="settings-row settings-row-compact settings-row-btn settings-radio-row${isSel ? " active" : ""}${item.disabled ? " is-disabled" : ""}" role="option" aria-selected="${String(isSel)}" data-lang-choice="${escapeHtml(item.code)}"${item.disabled ? " disabled" : ""}>
+        <div class="settings-row-txt"><b>${label}</b></div>
+        ${meta}${check}
+      </button>
+    `;
+  }).join("");
+
+  host.querySelectorAll("[data-lang-choice]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const nextLang = btn.dataset.langChoice;
+      if (typeof isLanguageAvailable === "function" && !isLanguageAvailable(nextLang)) return;
       setLanguagePreference(nextLang);
-    }
+    });
   });
 }
 
@@ -1680,28 +1688,34 @@ function renderCustomThemeSlots() {
 
 function renderSettingsCustomThemes() {
   const wrap = document.getElementById("settingsCustomThemeList");
+  const outerWrap = document.getElementById("settingsCustomThemeWrap");
   if (!wrap) return;
   const slots = Array.isArray(state.profile?.customThemes) ? state.profile.customThemes : [];
   const saved = slots.filter(Boolean);
   if (saved.length === 0) {
     wrap.classList.add("hidden");
+    outerWrap?.classList.add("hidden");
     wrap.innerHTML = "";
     return;
   }
 
   wrap.classList.remove("hidden");
+  outerWrap?.classList.remove("hidden");
   const activeTheme = state.settings.theme;
   wrap.innerHTML = saved.map(entry => {
     const isSel = activeTheme === entry.id;
     const sw = entry.paletteMeta?.swatches || [entry.colors.bgBase, entry.colors.sage, entry.colors.peach, entry.colors.lilac];
     return `
-      <button class="theme-preview-item ${isSel ? "active" : ""}" type="button" data-theme-choice="${escapeHtml(entry.id)}" aria-pressed="${String(isSel)}">
-        <div class="theme-info">
-          <span class="theme-name">${escapeHtml(entry.name)} (${escapeHtml(getCustomThemeSlotLabel(entry.slotIndex))})</span>
-          <span class="theme-status">${isSel ? tr("Aktiv", "Active") : tr("Auswählen", "Select")}</span>
+      <button class="theme-preview-item settings-theme-card ${isSel ? "active" : ""}" type="button" data-theme-choice="${escapeHtml(entry.id)}" aria-pressed="${String(isSel)}">
+        <div class="settings-theme-top">
+          <div class="theme-swatches">
+            ${sw.map((col, sIdx) => `<span class="swatch-dot swatch-dot-checker"><span class="swatch-dot-fill" data-swatch="${sIdx}" style="background:${escapeHtml(col)};"></span></span>`).join("")}
+          </div>
+          <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
         </div>
-        <div class="theme-swatches">
-          ${sw.map((col, sIdx) => `<span class="swatch-dot swatch-dot-checker"><span class="swatch-dot-fill" data-swatch="${sIdx}" style="background:${escapeHtml(col)};"></span></span>`).join("")}
+        <div class="theme-info">
+          <span class="theme-name">${escapeHtml(entry.name)}</span>
+          <span class="theme-status">${isSel ? tr("Aktiv", "Active") : escapeHtml(getCustomThemeSlotLabel(entry.slotIndex))}</span>
         </div>
       </button>
     `;
@@ -3038,10 +3052,16 @@ function armAppResetConfirm() {
   setSettingsAppResetStatus("");
 
   const btn = document.getElementById("appResetBtn");
-  if (btn) {
-    btn.textContent = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء" });
-    btn.classList.add("is-cancel-mode");
+  const titleEl = document.getElementById("appResetBtnTitle");
+  const subEl = document.getElementById("appResetBtnSub");
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء" });
+  if (titleEl) {
+    titleEl.textContent = cancelLabel;
+    subEl?.classList.add("hidden");
+  } else if (btn) {
+    btn.textContent = cancelLabel;
   }
+  btn?.classList.add("is-cancel-mode");
   const panel = document.getElementById("appResetConfirmPanel");
   const text = document.getElementById("appResetConfirmText");
   const confirmBtn = document.getElementById("appResetConfirmBtn");
@@ -3083,10 +3103,18 @@ function disarmAppResetConfirm() {
   state.appResetConfirmArmed = false;
   state.appResetConfirmReadyAt = 0;
   const btn = document.getElementById("appResetBtn");
-  if (btn) {
-    btn.textContent = tr("App-Reset", "App Reset");
-    btn.classList.remove("is-confirm-armed", "is-cancel-mode");
+  const titleEl = document.getElementById("appResetBtnTitle");
+  const subEl = document.getElementById("appResetBtnSub");
+  const resetLabel = typeof getStaticI18nText === "function"
+    ? (getStaticI18nText("settings.appResetHeading") || "App zurücksetzen")
+    : "App zurücksetzen";
+  if (titleEl) {
+    titleEl.textContent = resetLabel;
+    subEl?.classList.remove("hidden");
+  } else if (btn) {
+    btn.textContent = resetLabel;
   }
+  btn?.classList.remove("is-confirm-armed", "is-cancel-mode");
   document.getElementById("appResetConfirmPanel")?.classList.add("hidden");
   const confirmBtn = document.getElementById("appResetConfirmBtn");
   if (confirmBtn) confirmBtn.disabled = true;

@@ -488,6 +488,13 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+  document.querySelectorAll("[data-exercise-hints-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (typeof setExerciseHintsPreference === "function") {
+        setExerciseHintsPreference(!isExerciseHintsActive({ ignoreExam: true }));
+      }
+    });
+  });
   document.querySelectorAll("[data-solfege-labels]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.profile.solfegeLabels = btn.dataset.solfegeLabels === "numbers" ? "numbers" : "syllables";
@@ -946,24 +953,31 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.getElementById("closeMixerBtn")?.addEventListener("click", () => closeActiveModal());
 
-  const syncSettingsAccordions = (expandGroupId = null) => {
-    const isFlatLandscape = Boolean(window.matchMedia?.("(orientation: landscape) and (max-height: 540px)")?.matches);
-    document.querySelectorAll("#settingsBackdrop details.settings-accordion").forEach(el => {
-      if (expandGroupId && el.id === expandGroupId) {
-        el.open = true;
-      } else {
-        el.open = !isFlatLandscape;
-      }
-    });
-  };
-
   document.getElementById("openSettingsBtn")?.addEventListener("click", () => {
     if (getOpenModalName() === "settings") return;
-    syncSettingsAccordions();
+    if (typeof closeSettingsSubView === "function") closeSettingsSubView();
     setModalVisibility("settings");
     pushAppHistory("settings");
   });
   document.getElementById("closeSettingsBtn")?.addEventListener("click", () => closeActiveModal());
+  document.getElementById("settingsSubBackBtn")?.addEventListener("click", () => {
+    if (typeof closeSettingsSubView === "function") closeSettingsSubView();
+  });
+  document.querySelectorAll("[data-settings-sub-open]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (typeof openSettingsSubView === "function") {
+        openSettingsSubView(btn.dataset.settingsSubOpen);
+      }
+    });
+  });
+  // Ganze Schalter-Zeile tippbar machen (wie native App-Einstellungen)
+  document.querySelectorAll("#settingsBackdrop .settings-switch-row").forEach(row => {
+    row.addEventListener("click", (e) => {
+      if (e.target.closest("button, a, input, select")) return;
+      const sw = row.querySelector('button[role="switch"]');
+      if (sw && !sw.disabled) sw.click();
+    });
+  });
   document.getElementById("settingsManageMixesBtn")?.addEventListener("click", () => {
     setModalVisibility(null);
     switchView("space", { skipHistoryPush: true });
@@ -974,7 +988,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   // Farbdesigner im Konto → Theme-Auswahl gibt es nur in den App-Einstellungen
   document.getElementById("spaceChooseThemeBtn")?.addEventListener("click", () => {
-    syncSettingsAccordions("settingsGroupAppearance");
+    if (typeof closeSettingsSubView === "function") closeSettingsSubView();
     if (getOpenModalName() !== "settings") {
       setModalVisibility("settings");
       pushAppHistory("settings");
@@ -1005,6 +1019,11 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-break-enabled]").forEach(btn => {
     btn.addEventListener("click", () => {
       setBreakReminderEnabled(btn.dataset.breakEnabled !== "off");
+    });
+  });
+  document.querySelectorAll("[data-break-enabled-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setBreakReminderEnabled(!(state?.profile?.breakReminderEnabled !== false));
     });
   });
   document.getElementById("breakReminderSlider")?.addEventListener("input", (e) => {
@@ -1117,8 +1136,14 @@ document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll("[data-sing-tips]").forEach(btn => {
     btn.addEventListener("click", () => setSingAlongPreference("singAlongTips", btn.dataset.singTips === "on"));
   });
+  document.querySelectorAll("[data-sing-tips-switch]").forEach(btn => {
+    btn.addEventListener("click", () => setSingAlongPreference("singAlongTips", !isSingAlongTipsEnabled()));
+  });
   document.querySelectorAll("[data-sing-pause]").forEach(btn => {
     btn.addEventListener("click", () => setSingAlongPreference("singAlongPause", btn.dataset.singPause === "on"));
+  });
+  document.querySelectorAll("[data-sing-pause-switch]").forEach(btn => {
+    btn.addEventListener("click", () => setSingAlongPreference("singAlongPause", !Boolean(state?.profile?.singAlongPause)));
   });
 
   // Tonleitern & Modi: Flächen-Chip öffnet An/Aus + Lautstärke
@@ -1766,6 +1791,11 @@ document.addEventListener("DOMContentLoaded", () => {
       setAutoNextPreference(btn.dataset.autoNext);
     });
   });
+  document.querySelectorAll("[data-auto-next-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setAutoNextPreference(state.settings.autoNextAfterCorrect === false ? "on" : "off");
+    });
+  });
 
   document.querySelectorAll("button[data-appearance]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -1856,9 +1886,13 @@ document.addEventListener("DOMContentLoaded", () => {
       dismissExerciseTutorialByUser();
       return;
     }
-    // Escape schließt das offene Modal (offene Dropdowns fangen Escape vorher selbst ab)
+    // Escape schließt das offene Modal (oder zuerst die Unter-Ansicht in den Einstellungen)
     if (e.key === "Escape" && !e.defaultPrevented && getOpenModalName()) {
       e.preventDefault();
+      if (getOpenModalName() === "settings" && typeof isSettingsSubViewOpen === "function" && isSettingsSubViewOpen()) {
+        closeSettingsSubView();
+        return;
+      }
       closeActiveModal();
       return;
     }

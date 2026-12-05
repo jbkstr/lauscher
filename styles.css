@@ -27108,6 +27108,13 @@ html.is-pinch-zoomed .view-container {
 #viewSpace .account-hero-head {
   align-items: flex-end;
   gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewSpace .account-hero-head {
+    margin-top: 0;
+  }
 }
 
 #viewSpace .account-hero-mascot {
@@ -28005,6 +28012,711 @@ button.account-row:focus-visible {
 }
 
 /* ==========================================
+   APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
+   ========================================== */
+#settingsBackdrop .settings-dialog {
+  max-width: 500px;
+}
+
+#settingsBackdrop .settings-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  background: var(--surface-white);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+#settingsBackdrop .settings-modal-header h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--raccoon-dark);
+  margin: 0;
+}
+
+#settingsBackdrop .settings-sub-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: center;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#settingsBackdrop .settings-sub-back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  background: none;
+  border: 0;
+  padding: 0.25rem 0.2rem;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--sage-strong);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#settingsBackdrop .settings-sub-back svg {
+  width: 16px;
+  height: 16px;
+}
+
+#settingsBackdrop .settings-sub-back:focus:not(:focus-visible) {
+  outline: none;
+}
+
+#settingsBackdrop .settings-sub-back:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+[dir="rtl"] #settingsBackdrop .settings-back-chevron,
+[dir="rtl"] #settingsBackdrop .settings-chev,
+[dir="rtl"] #settingsBackdrop .settings-customize-link svg {
+  transform: scaleX(-1);
+}
+
+#settingsBackdrop .settings-close-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+#settingsBackdrop .settings-close-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+#settingsBackdrop .settings-modal-body {
+  padding: 1rem 1rem 1.75rem;
+  gap: 0;
+  background: var(--bg-base);
+}
+
+#settingsBackdrop .settings-main-pane,
+#settingsBackdrop .settings-sub-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 1.45rem;
+}
+
+#settingsBackdrop .settings-main-pane.hidden,
+#settingsBackdrop .settings-sub-pane.hidden,
+#settingsBackdrop .settings-sub-panel.hidden {
+  display: none;
+}
+
+#settingsBackdrop .settings-sub-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+#settingsBackdrop .settings-sub-intro {
+  margin: 0;
+  padding: 0 0.2rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--raccoon-mid);
+}
+
+#settingsBackdrop .settings-block {
+  display: flex;
+  flex-direction: column;
+}
+
+#settingsBackdrop .settings-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.65rem;
+  padding: 0 0.15rem;
+  min-height: 22px;
+}
+
+#settingsBackdrop .settings-sec-head h4 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--raccoon-dark);
+}
+
+#settingsBackdrop .settings-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 0;
+  overflow: hidden;
+}
+
+#settingsBackdrop .settings-sub-pad {
+  padding: 1rem;
+}
+
+/* Zeilen & Felder mit 1-px-Trennlinie (unsichtbare .hidden werden übersprungen) */
+#settingsBackdrop .settings-card > :not(.hidden) ~ :not(.hidden) {
+  border-top: 1px solid var(--border-soft);
+}
+
+#settingsBackdrop .settings-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  min-height: 58px;
+  background: transparent;
+  border: 0;
+  text-align: start;
+  font-family: inherit;
+  color: var(--raccoon-dark);
+}
+
+#settingsBackdrop .settings-row.hidden {
+  display: none;
+}
+
+#settingsBackdrop .settings-row-compact {
+  min-height: 50px;
+}
+
+#settingsBackdrop .settings-row-sublink {
+  min-height: 44px;
+  padding-top: 0.6rem;
+  padding-bottom: 0.6rem;
+}
+
+#settingsBackdrop .settings-row-sublink .settings-row-txt b {
+  font-size: 0.85rem;
+  color: var(--sage-strong);
+}
+
+#settingsBackdrop .settings-row-btn,
+#settingsBackdrop .settings-switch-row {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease;
+}
+
+@media (hover: hover) {
+  #settingsBackdrop .settings-row-btn:not(:disabled):hover,
+  #settingsBackdrop .settings-switch-row:hover {
+    background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
+  }
+}
+
+#settingsBackdrop .settings-row-btn:not(:disabled):active {
+  background: var(--surface-warm);
+}
+
+#settingsBackdrop .settings-row-btn.is-disabled,
+#settingsBackdrop .settings-row-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+#settingsBackdrop .settings-tile {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+}
+
+#settingsBackdrop .settings-tile svg {
+  width: 20px;
+  height: 20px;
+}
+
+#settingsBackdrop .settings-tile.t-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#settingsBackdrop .settings-tile.t-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#settingsBackdrop .settings-tile.t-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+#settingsBackdrop .settings-tile.t-grey {
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+}
+
+#settingsBackdrop .settings-tile.t-danger {
+  background: rgba(217, 107, 107, 0.14);
+  color: var(--status-err-text);
+}
+
+#settingsBackdrop .settings-row-txt {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+#settingsBackdrop .settings-row-txt b {
+  display: block;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.22;
+  color: var(--raccoon-dark);
+}
+
+#settingsBackdrop .settings-row-txt span {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.32;
+  color: var(--raccoon-mid);
+}
+
+#settingsBackdrop .settings-row-txt .settings-row-sub-note {
+  margin-top: 0.25rem;
+  font-size: 0.74rem;
+  color: var(--raccoon-muted);
+}
+
+#settingsBackdrop .settings-row-danger .settings-row-txt b {
+  color: var(--status-err-text);
+}
+
+#settingsBackdrop .settings-row-danger.is-cancel-mode .settings-row-txt b {
+  color: var(--raccoon-dark);
+}
+
+#settingsBackdrop .settings-row-val {
+  flex: none;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+#settingsBackdrop .settings-row-val.is-ok {
+  color: var(--status-ok-text);
+}
+
+#settingsBackdrop .settings-chev {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--raccoon-muted);
+}
+
+/* Radio-Auswahlzeilen in Unter-Ansichten (Sprache, Abstandshilfe) */
+#settingsBackdrop .settings-radio-check {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  color: var(--sage-strong);
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+#settingsBackdrop .settings-radio-check svg {
+  width: 18px;
+  height: 18px;
+}
+
+#settingsBackdrop .settings-radio-row.active .settings-radio-check {
+  opacity: 1;
+}
+
+#settingsBackdrop .settings-radio-row.active .settings-row-txt b {
+  color: var(--sage-strong);
+}
+
+#settingsBackdrop .settings-lang-soon {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--raccoon-muted);
+}
+
+/* Felder mit Segment-Leiste oder Regler innerhalb einer Karte */
+#settingsBackdrop .settings-field {
+  padding: 0.8rem 1rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+#settingsBackdrop .settings-field.hidden {
+  display: none;
+}
+
+#settingsBackdrop .settings-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+#settingsBackdrop .settings-field-head b {
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+}
+
+#settingsBackdrop .settings-field-val {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  white-space: nowrap;
+}
+
+#settingsBackdrop .settings-slider-row {
+  display: flex;
+  align-items: center;
+}
+
+#settingsBackdrop .settings-slider-row input[type="range"] {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--sage-strong);
+}
+
+/* Segment-Leiste (Außen Radius 12, Padding 4 → Innen Radius 8) */
+#settingsBackdrop .settings-seg {
+  display: grid;
+  background: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 2px;
+}
+
+#settingsBackdrop .settings-seg-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#settingsBackdrop .settings-seg-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#settingsBackdrop .settings-seg-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+#settingsBackdrop .settings-seg-btn {
+  min-height: 34px;
+  padding: 0.32rem 0.45rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--raccoon-mid);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#settingsBackdrop .settings-seg-btn .opt-btn-line-main {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+#settingsBackdrop .settings-seg-btn .opt-btn-line-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--raccoon-muted);
+  margin-top: 2px;
+}
+
+#settingsBackdrop .settings-seg-btn.active {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+#settingsBackdrop .settings-seg-btn.active .opt-btn-line-sub {
+  color: var(--raccoon-mid);
+}
+
+#settingsBackdrop .settings-seg-btn:focus-visible,
+#settingsBackdrop .settings-row-btn:focus-visible,
+#settingsBackdrop .settings-theme-card:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+}
+
+/* Farbschema: 2-Spalten-Kachelraster mit überlappenden Farbtupfern */
+#settingsBackdrop .settings-customize-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+#settingsBackdrop .settings-customize-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+#settingsBackdrop .settings-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+#settingsBackdrop .settings-theme-grid.hidden {
+  display: none;
+}
+
+#settingsBackdrop .theme-preview-item.settings-theme-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 76px;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background: var(--bg-base);
+  background-image: none;
+  box-shadow: none;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+#settingsBackdrop .theme-preview-item.settings-theme-card::before,
+#settingsBackdrop .theme-preview-item.settings-theme-card::after,
+#settingsBackdrop .theme-preview-item.settings-theme-card.is-bonus-theme .theme-name::before {
+  content: none;
+}
+
+#settingsBackdrop .theme-preview-item.settings-theme-card.is-bonus-theme[data-theme-choice] {
+  background: var(--bg-base);
+  background-image: none;
+  border-color: transparent;
+}
+
+#settingsBackdrop .theme-preview-item.settings-theme-card.active,
+#settingsBackdrop .theme-preview-item.settings-theme-card.is-bonus-theme.active[data-theme-choice] {
+  background: var(--sage-soft);
+  border-color: color-mix(in srgb, var(--sage-strong) 40%, transparent);
+}
+
+#settingsBackdrop .theme-preview-item.settings-theme-card.is-bonus-locked {
+  opacity: 0.68;
+}
+
+#settingsBackdrop .settings-theme-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+#settingsBackdrop .settings-theme-card .theme-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+#settingsBackdrop .settings-theme-card .swatch-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 0;
+  box-shadow: 0 0 0 2px var(--bg-base), inset 0 0 0 1px rgba(61, 64, 91, 0.22);
+}
+
+#settingsBackdrop .settings-theme-card.active .swatch-dot {
+  box-shadow: 0 0 0 2px var(--sage-soft), inset 0 0 0 1px rgba(61, 64, 91, 0.22);
+}
+
+#settingsBackdrop .settings-theme-card .swatch-dot + .swatch-dot {
+  margin-inline-start: -5px;
+}
+
+#settingsBackdrop .settings-theme-check {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sage-strong);
+  color: #fff;
+  display: none;
+  place-items: center;
+}
+
+#settingsBackdrop .settings-theme-check svg {
+  width: 11px;
+  height: 11px;
+}
+
+#settingsBackdrop .settings-theme-card.active .settings-theme-check {
+  display: grid;
+}
+
+#settingsBackdrop .settings-theme-lock {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--raccoon-muted);
+  display: none;
+}
+
+#settingsBackdrop .settings-theme-card.is-bonus-locked .settings-theme-lock {
+  display: block;
+}
+
+#settingsBackdrop .settings-theme-card .theme-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+#settingsBackdrop .settings-theme-card .theme-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+
+#settingsBackdrop .settings-theme-card .theme-status {
+  font-size: 0.69rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--raccoon-mid);
+}
+
+#settingsBackdrop .settings-theme-card .theme-status:empty {
+  display: none;
+}
+
+#settingsBackdrop .settings-theme-card.active .theme-status {
+  color: var(--status-ok-text);
+  font-weight: 700;
+}
+
+#settingsBackdrop .settings-sub-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  margin-bottom: 0.05rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--raccoon-muted);
+}
+
+/* App-Reset Bestätigung innerhalb der Karte */
+#settingsBackdrop .settings-reset-confirm {
+  margin: 0;
+  padding: 0.85rem 1rem 1rem;
+  border-radius: 0;
+  border: 0;
+  background: rgba(217, 107, 107, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+#settingsBackdrop .settings-reset-confirm.hidden {
+  display: none;
+}
+
+#settingsBackdrop .settings-reset-status {
+  margin: 0;
+  padding: 0.65rem 1rem;
+}
+
+#settingsBackdrop .settings-reset-status.hidden {
+  display: none;
+}
+
+/* Ruhige Fußnote ganz unten */
+#settingsBackdrop .settings-footnote {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  margin: 0.65rem 0 0;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--raccoon-muted);
+}
+
+#settingsBackdrop .settings-footnote svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 1px;
+}
+
+/* MIDI-Unter-Ansicht: Live-Tester & Options-Abstand */
+#settingsBackdrop .midi-options-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+#settingsBackdrop .midi-options-wrap.hidden {
+  display: none;
+}
+
+#settingsBackdrop .midi-status-text.is-connected {
+  color: var(--status-ok-text);
+}
+
+#settingsBackdrop .midi-rescan-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.8rem;
+}
+
+/* ==========================================
    BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
    ========================================== */
 /* Auf Touch-Geräten wächst nur die unsichtbare Tippfläche (zentriertes ::before), das Layout bleibt gleich –
@@ -28017,7 +28729,7 @@ button.account-row:focus-visible {
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-text-link) {
+    .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn) {
     position: relative;
   }
 
@@ -28026,7 +28738,7 @@ button.account-row:focus-visible {
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-text-link)::before {
+    .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn)::before {
     content: "";
     position: absolute;
     top: 50%;

@@ -1214,6 +1214,9 @@ function syncStageStickerControls() {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+  document.querySelectorAll("[data-stage-sticker-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(on));
+  });
 }
 
 function setStageStickerPreference(enabled) {
@@ -1230,6 +1233,9 @@ function setStageStickerPreference(enabled) {
 function initStageStickerControls() {
   document.querySelectorAll("button[data-stage-sticker]").forEach(btn => {
     btn.addEventListener("click", () => setStageStickerPreference(btn.dataset.stageSticker === "on"));
+  });
+  document.querySelectorAll("[data-stage-sticker-switch]").forEach(btn => {
+    btn.addEventListener("click", () => setStageStickerPreference(!isStageStickerEnabled()));
   });
   syncStageStickerControls();
 }

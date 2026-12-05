@@ -511,12 +511,19 @@ function getRhythmTapLatencyMs() {
 
 function renderTapLatencySettings() {
   const valEl = document.getElementById("tapLatencyVal");
+  const extraMs = loadTapLatencyExtraMs();
+  const displayMs = extraMs === null ? getAutoOutputLatencyMs() : getRhythmTapLatencyMs();
   if (valEl) {
-    valEl.textContent = loadTapLatencyExtraMs() === null
-      ? tf("Automatisch ({ms} ms)", "Automatic ({ms} ms)", { ms: getAutoOutputLatencyMs() })
-      : tf("Eingemessen: {ms} ms", "Calibrated: {ms} ms", { ms: getRhythmTapLatencyMs() });
+    valEl.textContent = extraMs === null
+      ? tf("Automatisch ({ms} ms)", "Automatic ({ms} ms)", { ms: displayMs })
+      : tf("Eingemessen: {ms} ms", "Calibrated: {ms} ms", { ms: displayMs });
   }
-  document.getElementById("tapLatencyResetBtn")?.classList.toggle("hidden", loadTapLatencyExtraMs() === null);
+  const rowValEl = document.getElementById("settingsTapLatencyVal");
+  if (rowValEl) {
+    rowValEl.textContent = `${displayMs} ms`;
+    rowValEl.classList.toggle("is-ok", extraMs !== null);
+  }
+  document.getElementById("tapLatencyResetBtn")?.classList.toggle("hidden", extraMs === null);
   const calibBtn = document.getElementById("tapLatencyCalibrateBtn");
   if (calibBtn) calibBtn.disabled = Boolean(_tapLatencyCalib);
 }

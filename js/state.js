@@ -905,7 +905,7 @@ function applyThemeAndAppearance() {
         if (isLocked && typeof formatAchievementUI === "function") {
           statusEl.textContent = formatAchievementUI("lockAt", { n: bonusInfo.requiredCount });
         } else {
-          statusEl.textContent = isSelected ? tr("Aktiv", "Active") : tr("Auswählen", "Select");
+          statusEl.textContent = isSelected ? tr("Aktiv", "Active") : "";
         }
       }
 
@@ -1093,6 +1093,9 @@ function refreshLanguageDependentUI(lang) {
     renderTunerPreviewView();
   }
 
+  if (typeof syncSettingsSubViewTitle === "function") syncSettingsSubViewTitle();
+  if (typeof syncSettingsAboutSubtitle === "function") syncSettingsAboutSubtitle();
+  if (typeof syncIntervalHelpSettingsUI === "function") syncIntervalHelpSettingsUI();
   state.updateHeaderSubtext();
 }
 
@@ -1132,6 +1135,9 @@ function syncAutoNextControls() {
     const isMatch = (rawVal !== "off") === enabled;
     btn.classList?.toggle("active", isMatch);
     btn.setAttribute?.("aria-pressed", String(isMatch));
+  });
+  document.querySelectorAll("[data-auto-next-switch]").forEach(btn => {
+    btn.setAttribute?.("aria-checked", String(enabled));
   });
   const loopBtn = document.getElementById("loopToggleBtn");
   if (loopBtn) {

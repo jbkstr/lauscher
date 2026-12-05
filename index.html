@@ -2836,462 +2836,668 @@
 
   <!-- Eigenständiges Modal: Einstellungen -->
   <div id="settingsBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
+    <div class="modal-dialog settings-dialog">
+      <div class="modal-header settings-modal-header">
+        <button type="button" id="settingsSubBackBtn" class="settings-sub-back hidden">
+          <svg class="settings-back-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          <span data-i18n="settings.subBack">Zurück</span>
+        </button>
         <h3 id="settingsModalTitle" data-i18n="settings.title">App-Einstellungen</h3>
-        <button id="closeSettingsBtn" class="modal-close-btn">✕</button>
+        <h3 id="settingsSubTitle" class="settings-sub-title hidden"></h3>
+        <button type="button" id="closeSettingsBtn" class="modal-close-btn settings-close-btn" aria-label="Schließen" data-i18n-aria="common.close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body settings-modal-body" id="settingsModalBody">
 
-        <div class="settings-section explorer-settings-section" id="explorerModeSettingsSection">
-          <h4 data-i18n="explorer.settingsHeading">Entdecker-Modus (Kinder &amp; Einsteiger)</h4>
-          <p class="settings-hint" data-i18n="explorer.settingsHint">Zeigt nur die wichtigsten Übungen und kurze 10-Fragen-Prüfungen. Hausaufgaben-Links funktionieren immer.</p>
-          <div id="explorerModeGroup" class="btn-group" role="group" aria-label="Entdecker-Modus" data-i18n-aria="explorer.badge">
-            <button type="button" class="opt-btn active" data-explorer-mode-opt="off" aria-pressed="true" data-i18n="explorer.optAll">Alle Inhalte</button>
-            <button type="button" class="opt-btn" data-explorer-mode-opt="on" aria-pressed="false" data-i18n="explorer.optOn">Entdecker-Modus</button>
-          </div>
-          <div id="explorerPinSettingsBox" class="explorer-pin-settings-box hidden">
-            <div class="explorer-pin-status-row">
-              <span id="explorerPinStatusBadge" class="explorer-pin-status-badge">Keine PIN gesetzt</span>
-            </div>
-            <p class="settings-hint" data-i18n="explorer.pinSettingsHint">Schützt den Entdecker-Modus und das Zurücksetzen mit einer 4-stelligen PIN.</p>
-            <div class="explorer-pin-btn-row">
-              <button type="button" id="explorerSetPinBtn" class="btn-tool" data-i18n="explorer.setPinBtn">Eltern-PIN festlegen</button>
-              <button type="button" id="explorerRemovePinBtn" class="btn-tool account-btn-danger hidden" data-i18n="explorer.removePinBtn">PIN entfernen</button>
-            </div>
-          </div>
-        </div>
+        <!-- Hauptansicht der App-Einstellungen -->
+        <div id="settingsMainPane" class="settings-main-pane">
 
-        <details class="settings-accordion" id="settingsGroupAudio" open>
-          <summary class="settings-group-label" data-i18n="settings.groupAudio">Übungen</summary>
-          <div class="settings-accordion-body">
-
-        <div class="settings-section">
-          <h4 data-i18n="settings.tutorialsHeading">Übungs-Tutorials (Vormachen)</h4>
-          <p class="settings-hint" data-i18n="settings.tutorialsHint">Zeigt bei neuen Übungen zuerst eine kurze Beispielrunde.</p>
-          <div id="exerciseTutorialsGroup" class="btn-group" role="group" aria-label="Übungs-Tutorials automatisch zeigen" data-i18n-aria="settings.tutorialsAria">
-            <button type="button" class="opt-btn active" data-ex-tutorials="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn" data-ex-tutorials="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
-          </div>
-          <div class="settings-sub-field">
-            <button type="button" id="resetTutorialsBtn" class="btn-tool" data-i18n="settings.tutorialsResetBtn">Alle Einführungen erneut zeigen</button>
-          </div>
-        </div>
-
-        <div class="settings-section">
-          <h4 data-i18n="settings.singHeading">Mitsingen</h4>
-          <p class="settings-hint" data-i18n="settings.singHint">Erinnert dich beim Üben ans Mitsingen und Mitsummen.</p>
-          <span class="account-label" data-i18n="settings.singTipsLabel">Mitsing-Tipps</span>
-          <div id="singTipsGroup" class="btn-group" role="group" aria-label="Mitsing-Tipps" data-i18n-aria="settings.singTipsLabel">
-            <button type="button" class="opt-btn active" data-sing-tips="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn" data-sing-tips="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
-          </div>
-          <div class="settings-sub-field">
-            <span class="account-label" data-i18n="settings.singPauseLabel">Summ-Pause nach dem Abspielen (3 Sek.)</span>
-            <div id="singPauseGroup" class="btn-group" role="group" aria-label="Summ-Pause" data-i18n-aria="settings.singPauseLabel">
-              <button type="button" class="opt-btn" data-sing-pause="on" aria-pressed="false" data-i18n="settings.autoNextOn">Ein</button>
-              <button type="button" class="opt-btn active" data-sing-pause="off" aria-pressed="true" data-i18n="settings.autoNextOff">Aus</button>
+          <!-- 1. Entdecker-Modus -->
+          <div class="settings-block" id="explorerModeSettingsSection">
+            <div class="settings-card">
+              <div class="settings-row settings-switch-row">
+                <span class="settings-tile t-sage" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.7 13.7 8.2 15.8 10.3 10.3 15.8 8.2"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b id="explorerModeSwitchLabel" data-i18n="explorer.optOn">Entdecker-Modus</b>
+                  <span data-i18n="settings.explorerSub">Kinder &amp; Einsteiger · kurze Prüfungen</span>
+                </div>
+                <button type="button" id="explorerModeSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="explorerModeSwitchLabel" data-explorer-mode-switch="1"></button>
+              </div>
+              <button type="button" id="explorerPinRow" class="settings-row settings-row-compact settings-row-btn hidden" data-settings-sub-open="explorer-pin">
+                <span class="settings-tile t-grey" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.explorerPinLabel">Eltern-PIN</b>
+                  <span data-i18n="settings.explorerPinSub">Schützt Entdecker-Modus &amp; Reset</span>
+                </div>
+                <span id="explorerPinRowVal" class="settings-row-val">Aus</span>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
             </div>
           </div>
-        </div>
 
-        <div class="settings-section">
-          <h4 data-i18n="settings.autoNextHeading">Nächste Abfragung automatisch abspielen</h4>
-          <p class="settings-hint" data-i18n="settings.autoNextHint">Spielt nach einer richtigen Lösung automatisch die nächste Aufgabe ab.</p>
-          <div id="autoNextGroup" class="btn-group" role="group" aria-label="Nächste Abfragung automatisch abspielen" data-i18n-aria="settings.autoNextAria">
-            <button type="button" class="opt-btn active" data-auto-next="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn" data-auto-next="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
-          </div>
-        </div>
-
-        <div class="settings-section" id="tapLatencySection">
-          <h4 data-i18n="settings.tapLatencyHeading">Rhythmus: Tap-Verzögerung</h4>
-          <p class="settings-hint" data-i18n="settings.tapLatencyHint">Gleicht verzögerten Ton bei Bluetooth-Kopfhörern fürs Nachklopfen aus.</p>
-          <div class="tap-latency-row">
-            <span id="tapLatencyVal" class="tap-latency-val"></span>
-            <button type="button" id="tapLatencyResetBtn" class="btn-tool hidden" data-i18n="settings.tapLatencyResetBtn">Zurücksetzen</button>
-          </div>
-          <div class="settings-sub-field">
-            <button type="button" id="tapLatencyCalibrateBtn" class="btn-tool" data-i18n="settings.tapLatencyCalibrateBtn">Verzögerung messen</button>
-          </div>
-          <div id="tapLatencyCalib" class="tap-latency-calib hidden">
-            <button type="button" id="tapLatencyPad" class="tap-latency-pad" data-i18n="settings.tapLatencyPad">Hier im Takt tippen</button>
-          </div>
-          <p id="tapLatencyStatus" class="settings-hint tap-latency-status" aria-live="polite"></p>
-        </div>
-
-        <div class="settings-section" id="midiSettingsSection">
-          <h4 data-i18n="settings.midiHeading">Keyboard &amp; Digitalpiano (USB &amp; Bluetooth)</h4>
-          <p class="settings-hint" data-i18n="settings.midiHint">Verbinde dein E-Piano oder Keyboard, um direkt in den Übungen mitzuspielen.</p>
-          <p id="midiFirefoxHint" class="settings-hint midi-firefox-hint hidden" aria-live="polite"></p>
-          <div id="midiEnabledGroup" class="btn-group" role="group" aria-label="Keyboard verbinden" data-i18n-aria="settings.midiAria">
-            <button type="button" class="opt-btn" data-midi-enabled="on" aria-pressed="false" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn active" data-midi-enabled="off" aria-pressed="true" data-i18n="settings.autoNextOff">Aus</button>
-          </div>
-          <p id="midiStatusText" class="settings-hint midi-status-text" aria-live="polite"></p>
-          <div id="midiQuickActionsRow" class="midi-quick-actions hidden">
-            <button type="button" id="midiActivateBtn" class="btn-tool hidden" data-i18n="settings.midiActivateBtn">Keyboard jetzt verbinden</button>
-          </div>
-
-          <div id="midiOptionsWrap" class="midi-options-wrap hidden">
-            <div class="settings-sub-field">
-              <div class="midi-device-head">
-                <span class="account-label" data-i18n="settings.midiDeviceLabel">Dein Keyboard</span>
-                <button type="button" id="midiRescanBtn" class="btn-tool midi-rescan-btn" data-i18n="settings.midiRescanBtn">Geräte neu suchen</button>
+          <!-- 2. Übungen & Lernhilfen -->
+          <div class="settings-block" id="settingsGroupAudio">
+            <div class="settings-sec-head">
+              <h4 data-i18n="settings.groupPracticeHelp">Übungen &amp; Lernhilfen</h4>
+            </div>
+            <div class="settings-card">
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="tutorialsSwitchLabel" data-i18n="settings.tutorialsShort">Übungs-Tutorials</b>
+                  <span data-i18n="settings.tutorialsHint">Zeigt bei neuen Übungen zuerst eine kurze Beispielrunde.</span>
+                </div>
+                <button type="button" id="exerciseTutorialsSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="tutorialsSwitchLabel" data-ex-tutorials-switch="1"></button>
               </div>
-              <div id="midiDeviceDropdownWrap" class="midi-device-dropdown-wrap"></div>
-            </div>
-
-            <div id="midiBleWrap" class="settings-sub-field midi-ble-wrap hidden">
-              <button type="button" id="midiBleScanBtn" class="btn-tool midi-ble-scan-btn" data-i18n="settings.midiBleScanBtn">Keyboard per Bluetooth suchen</button>
-              <p id="midiBleStatus" class="settings-hint midi-ble-status hidden" aria-live="polite"></p>
-              <div id="midiBleList" class="midi-ble-list hidden"></div>
-            </div>
-
-            <div class="settings-sub-field">
-              <span class="account-label" data-i18n="settings.midiAppSoundLabel">App-Klang beim Spielen auf dem Keyboard</span>
-              <div id="midiAppSoundGroup" class="btn-group" role="group" aria-label="App-Klang beim Spielen auf dem Keyboard" data-i18n-aria="settings.midiAppSoundAria">
-                <button type="button" class="opt-btn active" data-midi-app-sound="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-                <button type="button" class="opt-btn" data-midi-app-sound="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
+              <button type="button" id="resetTutorialsBtn" class="settings-row settings-row-sublink settings-row-btn">
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.tutorialsResetBtn">Alle Einführungen erneut zeigen</b>
+                </div>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="singTipsSwitchLabel" data-i18n="settings.singTipsLabel">Mitsing-Tipps</b>
+                  <span data-i18n="settings.singHint">Erinnert dich beim Üben ans Mitsingen und Mitsummen.</span>
+                </div>
+                <button type="button" id="singTipsSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="singTipsSwitchLabel" data-sing-tips-switch="1"></button>
               </div>
-              <p class="settings-hint" data-i18n="settings.midiAppSoundHint">Aus, wenn du lieber den eigenen Klang deines Instruments hörst.</p>
-            </div>
-
-            <div id="midiLocalCtrlRow" class="settings-sub-field">
-              <span class="account-label" data-i18n="settings.midiLocalCtrlLabel">Eigenklang des Instruments stummschalten</span>
-              <div id="midiLocalCtrlGroup" class="btn-group" role="group" aria-label="Keyboard-Eigenklang stummschalten" data-i18n-aria="settings.midiLocalCtrlAria">
-                <button type="button" class="opt-btn active" data-midi-local-off="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-                <button type="button" class="opt-btn" data-midi-local-off="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="singPauseSwitchLabel" data-i18n="settings.singPauseShort">Summ-Pause (3 Sek.)</b>
+                  <span data-i18n="settings.singPauseSub">Kurze Pause nach dem Abspielen</span>
+                </div>
+                <button type="button" id="singPauseSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="singPauseSwitchLabel" data-sing-pause-switch="1"></button>
               </div>
-              <p class="settings-hint" data-i18n="settings.midiLocalCtrlHint">Verhindert doppelten Klang beim Spielen. Klingt dein Instrument trotzdem mit, dreh einfach seine Lautstärke leise.</p>
-              <p class="settings-hint" data-i18n="settings.midiLocalCtrlRecoverHint">Bleibt dein Instrument später stumm, schalte es kurz aus und wieder ein.</p>
-            </div>
-
-            <div class="settings-sub-field">
-              <span class="account-label" data-i18n="settings.midiExactOctaveLabel">Notenlesen: Exakte Oktave verlangen</span>
-              <div id="midiExactOctaveGroup" class="btn-group" role="group" aria-label="Notenlesen exakte Oktave" data-i18n-aria="settings.midiExactOctaveAria">
-                <button type="button" class="opt-btn active" data-midi-exact-oct="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-                <button type="button" class="opt-btn" data-midi-exact-oct="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="autoNextSwitchLabel" data-i18n="settings.autoNextShort">Automatisch weiter</b>
+                  <span data-i18n="settings.autoNextHint">Spielt nach einer richtigen Lösung automatisch die nächste Aufgabe ab.</span>
+                </div>
+                <button type="button" id="autoNextSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="autoNextSwitchLabel" data-auto-next-switch="1"></button>
               </div>
-              <p class="settings-hint" data-i18n="settings.midiExactOctaveHint">Prüft beim Notenlesen die genaue Oktave (bei kleinen Keyboards ausschalten).</p>
-            </div>
-
-            <div id="midiLiveTester" class="midi-live-tester" aria-live="polite"></div>
-          </div>
-        </div>
-
-        <div class="settings-section">
-          <h4 data-i18n="settings.breakReminderHeading">Pausen-Erinnerung bei Übungen</h4>
-          <p class="settings-hint" data-i18n="settings.breakReminderHint">Erinnert dich beim Üben nach der gewählten Zeit an eine Pause.</p>
-          <div id="breakReminderGroup" class="btn-group" role="group" aria-label="Pausen-Erinnerung bei Übungen" data-i18n-aria="settings.breakReminderAria">
-            <button type="button" class="opt-btn active" data-break-enabled="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn" data-break-enabled="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
-          </div>
-          <div id="breakReminderDurationRow" class="settings-sub-field">
-            <span class="account-label" data-i18n="settings.breakReminderIntervalLabel">Erinnerung nach</span>
-            <div class="tempo-control-row">
-              <input type="range" id="breakReminderSlider" min="5" max="30" step="1" value="15" aria-label="Pausen-Erinnerung nach Minuten" data-i18n-aria="settings.breakReminderSliderAria">
-              <span id="breakReminderVal" class="tempo-val">15 Min</span>
-            </div>
-            <div id="breakReminderPresets" class="account-chip-group break-preset-row">
-              <button type="button" class="k-filter-pill" data-break-preset="5">5 Min</button>
-              <button type="button" class="k-filter-pill" data-break-preset="10">10 Min</button>
-              <button type="button" class="k-filter-pill active" data-break-preset="15">15 Min</button>
-              <button type="button" class="k-filter-pill" data-break-preset="20">20 Min</button>
-              <button type="button" class="k-filter-pill" data-break-preset="25">25 Min</button>
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="exerciseHintsSwitchLabel" data-i18n="space.exerciseHints">Lernhilfen in Übungen</b>
+                  <span data-i18n="settings.exerciseHintsShortSub">Klangfarben, Wegweiser &amp; Takt-Punkte</span>
+                </div>
+                <button type="button" id="exerciseHintsSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="exerciseHintsSwitchLabel" data-exercise-hints-switch="1"></button>
+              </div>
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="progressHintsSwitchLabel" data-i18n="space.progressHints">Fortschrittshinweise</b>
+                  <span data-i18n="settings.progressHintsShortSub">Knifflige Paare &amp; Stand auf Kacheln</span>
+                </div>
+                <button type="button" id="progressHintsSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="progressHintsSwitchLabel" data-progress-hints-switch="1"></button>
+              </div>
+              <button type="button" id="settingsDistanceHelpRow" class="settings-row settings-row-btn" data-settings-sub-open="distance-help">
+                <div class="settings-row-txt">
+                  <b data-i18n="space.intervalDistanceHelp">Intervall-Abstandshilfe</b>
+                  <span data-i18n="settings.distanceHelpShortSub">Halbtöne, Klaviertasten oder Bünde</span>
+                </div>
+                <span id="settingsDistanceHelpVal" class="settings-row-val">Aus</span>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
             </div>
           </div>
-        </div>
 
-        <div class="settings-section hidden" id="localReminderSettingsSection">
-          <h4 data-i18n="settings.localReminderHeading">Übe-Erinnerung</h4>
-          <p class="settings-hint" data-i18n="settings.localReminderHint">Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.</p>
-          <div class="btn-group" id="localReminderToggleGroup" role="group" aria-label="Lokale Übe-Erinnerung ein- oder ausschalten" data-i18n-aria="settings.localReminderToggleAria">
-            <button type="button" class="opt-btn" data-local-reminder-enabled="on" aria-pressed="false" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn active" data-local-reminder-enabled="off" aria-pressed="true" data-i18n="settings.autoNextOff">Aus</button>
-          </div>
-          <div id="localReminderConfigWrap" class="settings-sub-field hidden">
-            <span class="account-label" data-i18n="settings.localReminderDaysLabel">Wochentage</span>
-            <div id="localReminderDaysGroup" class="reminder-days-grid" role="group" aria-label="Wochentage" data-i18n-aria="settings.localReminderDaysLabel"></div>
-            <span class="account-label reminder-time-heading" data-i18n="settings.localReminderTimeLabel">Uhrzeit</span>
-            <div class="reminder-time-picker" id="localReminderTimePicker" dir="ltr" role="group" aria-label="Uhrzeit" data-i18n-aria="settings.localReminderTimeLabel">
-              <div class="reminder-time-unit">
-                <button type="button" class="reminder-time-step-btn" data-reminder-step="hour" data-reminder-delta="-1" aria-label="Stunde verringern" data-i18n-aria="settings.localReminderHourDownAria">−</button>
-                <span id="localReminderHourVal" class="reminder-time-val" aria-live="polite">18</span>
-                <button type="button" class="reminder-time-step-btn" data-reminder-step="hour" data-reminder-delta="1" aria-label="Stunde erhöhen" data-i18n-aria="settings.localReminderHourUpAria">+</button>
-              </div>
-              <span class="reminder-time-colon" aria-hidden="true">:</span>
-              <div class="reminder-time-unit">
-                <button type="button" class="reminder-time-step-btn" data-reminder-step="minute" data-reminder-delta="-5" aria-label="Minuten verringern" data-i18n-aria="settings.localReminderMinDownAria">−</button>
-                <span id="localReminderMinVal" class="reminder-time-val" aria-live="polite">30</span>
-                <button type="button" class="reminder-time-step-btn" data-reminder-step="minute" data-reminder-delta="5" aria-label="Minuten erhöhen" data-i18n-aria="settings.localReminderMinUpAria">+</button>
-              </div>
+          <!-- 3. Pausen (und Android-Übe-Erinnerung) -->
+          <div class="settings-block" id="settingsGroupBreaks">
+            <div class="settings-sec-head">
+              <h4 data-i18n="settings.groupBreaks">Pausen</h4>
             </div>
-            <div id="localReminderTimePresets" class="account-chip-group reminder-time-presets">
-              <button type="button" class="k-filter-pill" data-reminder-time-preset="08:00">08:00</button>
-              <button type="button" class="k-filter-pill" data-reminder-time-preset="12:30">12:30</button>
-              <button type="button" class="k-filter-pill" data-reminder-time-preset="17:30">17:30</button>
-              <button type="button" class="k-filter-pill active" data-reminder-time-preset="18:30">18:30</button>
-              <button type="button" class="k-filter-pill" data-reminder-time-preset="20:00">20:00</button>
-            </div>
-          </div>
-          <p id="localReminderStatusNote" class="settings-hint reminder-status-note hidden" role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="settings-section">
-          <h4 data-i18n="settings.quickMixHeading">Quick-Mixe (Startseite)</h4>
-          <p class="settings-hint" data-i18n="settings.quickMixHint">Verwalte deine Übe-Favoriten für die Startseite.</p>
-          <button id="settingsManageMixesBtn" class="btn-tool" type="button" data-i18n="settings.manageMixesBtn">Quick-Mixe anpassen →</button>
-        </div>
-
-          </div>
-        </details>
-
-        <details class="settings-accordion" id="settingsGroupLanguage" open>
-          <summary class="settings-group-label" data-i18n="settings.groupLanguageNotation">Sprache &amp; Schreibweise</summary>
-          <div class="settings-accordion-body">
-
-        <div class="settings-section">
-          <h4 id="settingsLanguageHeading" data-i18n="settings.languageHeading">Anwendungssprache</h4>
-          <p class="settings-hint" data-i18n="settings.languageHint">Sprache der App sofort wechseln.</p>
-          <div id="settingsLanguageDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host settings-language-dropdown-host"></div>
-          <select id="languageSelect" class="account-select settings-language-select hidden" aria-hidden="true" tabindex="-1" data-i18n-aria="settings.languageSelectAria" aria-label="Anwendungssprache wählen">
-            <option value="de" selected>Deutsch</option>
-            <option value="en">English</option>
-            <option value="es">Español</option>
-            <option value="fr">Français</option>
-            <option value="it">Italiano</option>
-            <option value="nl" disabled>Nederlands (demnächst)</option>
-            <option value="no" disabled>Norsk (demnächst)</option>
-            <option value="pl">Polski</option>
-            <option value="sv" disabled>Svenska (demnächst)</option>
-            <option value="tr">Türkçe</option>
-            <option value="el" disabled>Ελληνικά (demnächst)</option>
-            <option value="uk">Українська</option>
-            <option value="ur">اردو</option>
-            <option value="ar">العربية</option>
-          </select>
-        </div>
-
-        <div class="settings-section">
-          <h4 data-i18n="space.notationTitle">Musikalische Schreibweise</h4>
-          <p class="settings-hint" data-i18n="space.notationSub">Tonnamen und Beschriftungen in deinen Übungen.</p>
-          <span class="account-label" data-i18n="space.notationSystem">Notensystem</span>
-          <div class="btn-group" id="profileNotationGroup">
-            <button type="button" class="opt-btn opt-btn-stacked active" data-notation="de" data-i18n="space.notationDe" data-i18n-stacked="1"><span class="opt-btn-line-main">Deutsch</span><span class="opt-btn-line-sub">(H / B / Cis)</span></button>
-            <button type="button" class="opt-btn opt-btn-stacked" data-notation="intl" data-i18n="space.notationIntl" data-i18n-stacked="1"><span class="opt-btn-line-main">International</span><span class="opt-btn-line-sub">(B / Bb / C#)</span></button>
-          </div>
-          <div class="settings-sub-field">
-            <span class="account-label" data-i18n="space.intervalNotationSystem">Intervall-Namensgebung</span>
-            <div class="btn-group" id="profileIntervalNotationGroup">
-              <button type="button" class="opt-btn opt-btn-stacked active" data-interval-notation="de" data-i18n="space.intervalNotationDe" data-i18n-stacked="1"><span class="opt-btn-line-main">Deutsch</span><span class="opt-btn-line-sub">(P / G / k)</span></button>
-              <button type="button" class="opt-btn opt-btn-stacked" data-interval-notation="intl" data-i18n="space.intervalNotationIntl" data-i18n-stacked="1"><span class="opt-btn-line-main">International</span><span class="opt-btn-line-sub">(P / M / m)</span></button>
+            <div class="settings-card">
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="breakReminderSwitchLabel" data-i18n="settings.breakReminderShort">Pausen-Erinnerung</b>
+                  <span data-i18n="settings.breakReminderHint">Erinnert dich beim Üben nach der gewählten Zeit an eine Pause.</span>
+                </div>
+                <button type="button" id="breakReminderSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="breakReminderSwitchLabel" data-break-enabled-switch="1"></button>
+              </div>
+              <div id="breakReminderDurationRow" class="settings-field">
+                <div class="settings-field-head">
+                  <b data-i18n="settings.breakReminderIntervalLabel">Erinnerung nach</b>
+                  <span id="breakReminderVal" class="settings-field-val">15 Min</span>
+                </div>
+                <div class="settings-slider-row">
+                  <input type="range" id="breakReminderSlider" min="5" max="30" step="1" value="15" aria-label="Pausen-Erinnerung nach Minuten" data-i18n-aria="settings.breakReminderSliderAria">
+                </div>
+                <div id="breakReminderPresets" class="settings-seg settings-seg-5" role="group" aria-label="Erinnerung nach" data-i18n-aria="settings.breakReminderIntervalLabel">
+                  <button type="button" class="settings-seg-btn" data-break-preset="5">5</button>
+                  <button type="button" class="settings-seg-btn" data-break-preset="10">10</button>
+                  <button type="button" class="settings-seg-btn active" data-break-preset="15">15</button>
+                  <button type="button" class="settings-seg-btn" data-break-preset="20">20</button>
+                  <button type="button" class="settings-seg-btn" data-break-preset="25">25</button>
+                </div>
+              </div>
+              <button type="button" id="localReminderRow" class="settings-row settings-row-btn hidden" data-settings-sub-open="local-reminder">
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.localReminderHeading">Übe-Erinnerung</b>
+                  <span id="localReminderRowSub" data-i18n="settings.localReminderHint">Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.</span>
+                </div>
+                <span id="localReminderRowVal" class="settings-row-val">Aus</span>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
             </div>
           </div>
-          <div class="settings-sub-field">
-            <span class="account-label" data-i18n="space.intervalDistanceHelp">Intervall-Abstandshilfe</span>
-            <p class="settings-hint settings-sub-hint" data-i18n="space.intervalDistanceHelpHint">Zeigt Schritte &amp; eine Mini-Ansicht für Anfänger und Kinder (im Entdecker-Modus automatisch aktiv).</p>
-            <div class="btn-group" id="profileIntervalDistanceHelpGroup" role="group" aria-label="Intervall-Abstandshilfe" data-i18n-aria="space.intervalDistanceHelp">
-              <button type="button" class="opt-btn active" data-interval-distance-help="off" aria-pressed="true" data-i18n="space.intervalHelpOff">Aus</button>
-              <button type="button" class="opt-btn" data-interval-distance-help="semitones" aria-pressed="false" data-i18n="space.intervalHelpSemitones">Halbtöne</button>
-              <button type="button" class="opt-btn" data-interval-distance-help="keys" aria-pressed="false" data-i18n="space.intervalHelpKeys">Klaviertasten</button>
-              <button type="button" class="opt-btn" data-interval-distance-help="frets" aria-pressed="false" data-i18n="space.intervalHelpFrets">Gitarrenbünde</button>
+
+          <!-- 4. Geräte & Timing -->
+          <div class="settings-block" id="settingsGroupDevices">
+            <div class="settings-sec-head">
+              <h4 data-i18n="settings.groupDevices">Geräte &amp; Timing</h4>
+            </div>
+            <div class="settings-card">
+              <button type="button" id="settingsTapLatencyRow" class="settings-row settings-row-btn" data-settings-sub-open="tap-latency">
+                <span class="settings-tile t-peach" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.tapLatencyShort">Tap-Verzögerung</b>
+                  <span data-i18n="settings.tapLatencyShortSub">Ausgleich für Bluetooth-Kopfhörer</span>
+                </div>
+                <span id="settingsTapLatencyVal" class="settings-row-val"></span>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+              <button type="button" id="settingsMidiRow" class="settings-row settings-row-btn" data-settings-sub-open="midi">
+                <span class="settings-tile t-lilac" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v8M12 5v8M16 5v8M7 13h2M11 13h2M15 13h2"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.midiShort">Keyboard &amp; E-Piano</b>
+                  <span data-i18n="settings.midiShortSub">USB &amp; Bluetooth (MIDI)</span>
+                </div>
+                <span id="settingsMidiRowVal" class="settings-row-val">Aus</span>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
             </div>
           </div>
-          <div class="settings-sub-field">
-            <span class="account-label" data-i18n="space.exerciseHints">Lernhilfen in Übungen</span>
-            <p class="settings-hint settings-sub-hint" data-i18n="space.exerciseHintsHint">Zeigt Klangfarben &amp; Tasten bei Akkorden, Wegweiser bei Kadenzen, Puls-Punkte bei Taktarten &amp; Richtungs-Tipps in Solfège (im Entdecker-Modus aktiv).</p>
-            <div class="btn-group" id="profileExerciseHintsGroup" role="group" aria-label="Lernhilfen in Übungen" data-i18n-aria="space.exerciseHints">
-              <button type="button" class="opt-btn active" data-exercise-hints="off" aria-pressed="true" data-i18n="space.intervalHelpOff">Aus</button>
-              <button type="button" class="opt-btn" data-exercise-hints="on" aria-pressed="false" data-i18n="space.exerciseHintsOn">An</button>
+
+          <!-- 5. Sprache & Schreibweise -->
+          <div class="settings-block" id="settingsGroupLanguage">
+            <div class="settings-sec-head">
+              <h4 data-i18n="settings.groupLanguageNotation">Sprache &amp; Schreibweise</h4>
+            </div>
+            <div class="settings-card">
+              <button type="button" id="settingsLanguageRow" class="settings-row settings-row-compact settings-row-btn" data-settings-sub-open="language">
+                <div class="settings-row-txt">
+                  <b id="settingsLanguageHeading" data-i18n="settings.languageShort">Sprache</b>
+                </div>
+                <span id="settingsLanguageRowVal" class="settings-row-val">Deutsch</span>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+
+              <div class="settings-field">
+                <div class="settings-field-head">
+                  <b data-i18n="space.notationSystem">Notensystem</b>
+                </div>
+                <div class="settings-seg settings-seg-2" id="profileNotationGroup" role="group" aria-label="Notensystem" data-i18n-aria="space.notationSystem">
+                  <button type="button" class="settings-seg-btn opt-btn-stacked active" data-notation="de" data-i18n="space.notationDe" data-i18n-stacked="1"><span class="opt-btn-line-main">Deutsch</span><span class="opt-btn-line-sub">(H / B / Cis)</span></button>
+                  <button type="button" class="settings-seg-btn opt-btn-stacked" data-notation="intl" data-i18n="space.notationIntl" data-i18n-stacked="1"><span class="opt-btn-line-main">International</span><span class="opt-btn-line-sub">(B / Bb / C#)</span></button>
+                </div>
+              </div>
+
+              <div class="settings-field">
+                <div class="settings-field-head">
+                  <b data-i18n="space.intervalNotationSystem">Intervall-Namensgebung</b>
+                </div>
+                <div class="settings-seg settings-seg-2" id="profileIntervalNotationGroup" role="group" aria-label="Intervall-Namensgebung" data-i18n-aria="space.intervalNotationSystem">
+                  <button type="button" class="settings-seg-btn opt-btn-stacked active" data-interval-notation="de" data-i18n="space.intervalNotationDe" data-i18n-stacked="1"><span class="opt-btn-line-main">Deutsch</span><span class="opt-btn-line-sub">(P / G / k)</span></button>
+                  <button type="button" class="settings-seg-btn opt-btn-stacked" data-interval-notation="intl" data-i18n="space.intervalNotationIntl" data-i18n-stacked="1"><span class="opt-btn-line-main">International</span><span class="opt-btn-line-sub">(P / M / m)</span></button>
+                </div>
+              </div>
+
+              <div class="settings-field">
+                <div class="settings-field-head">
+                  <b data-i18n="space.solfegeLabelSystem">Klaviatur-Beschriftung (Solfège &amp; Melodie)</b>
+                </div>
+                <div class="settings-seg settings-seg-2" id="profileSolfegeLabelGroup" role="group" aria-label="Klaviatur-Beschriftung (Solfège &amp; Melodie)" data-i18n-aria="space.solfegeLabelSystem">
+                  <button type="button" class="settings-seg-btn opt-btn-stacked active" data-solfege-labels="syllables" data-i18n="space.solfegeSyllables" data-i18n-stacked="1"><span class="opt-btn-line-main">Silben</span><span class="opt-btn-line-sub">(Do – Ti)</span></button>
+                  <button type="button" class="settings-seg-btn opt-btn-stacked" data-solfege-labels="numbers" data-i18n="space.solfegeNumbers" data-i18n-stacked="1"><span class="opt-btn-line-main">Stufenzahlen</span><span class="opt-btn-line-sub">(1 – 7)</span></button>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="settings-sub-field">
-            <span class="account-label" data-i18n="space.progressHints">Fortschrittshinweise</span>
-            <p class="settings-hint settings-sub-hint" data-i18n="space.progressHintsHint">Zeigt, was du gerade öfter verwechselst, und markiert deinen Stand auf den Übungs-Kacheln.</p>
-            <div class="btn-group" id="profileProgressHintsGroup" role="group" aria-label="Fortschrittshinweise" data-i18n-aria="space.progressHints">
-              <button type="button" class="opt-btn" data-progress-hints="off" aria-pressed="false" data-i18n="space.intervalHelpOff">Aus</button>
-              <button type="button" class="opt-btn active" data-progress-hints="on" aria-pressed="true" data-i18n="space.exerciseHintsOn">An</button>
+
+          <!-- 6. Optik & Farbschema -->
+          <div class="settings-block" id="settingsGroupAppearance">
+            <div class="settings-sec-head">
+              <h4 id="settingsAppearanceGroupLabel" data-i18n="settings.groupAppearance">Optik &amp; Farbschema</h4>
+            </div>
+            <div class="settings-card">
+              <div class="settings-field">
+                <div class="settings-field-head">
+                  <b data-i18n="settings.appearanceHeading">Erscheinungsbild</b>
+                </div>
+                <div class="settings-seg settings-seg-3" id="appearanceGroup" role="group" aria-label="Erscheinungsbild" data-i18n-aria="settings.appearanceAria">
+                  <button class="settings-seg-btn active" type="button" data-appearance="light" data-i18n="settings.appearanceLight">Hell</button>
+                  <button class="settings-seg-btn" type="button" data-appearance="dark" data-i18n="settings.appearanceDark">Dunkel</button>
+                  <button class="settings-seg-btn" type="button" data-appearance="system" data-i18n="settings.appearanceSystem">System</button>
+                </div>
+              </div>
+
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="stageStickerSwitchLabel" data-i18n="settings.stageStickerShort">Lauschebär-Sticker</b>
+                  <span data-i18n="settings.stageStickerShortSub">Als Sticker auf der Übungsbühne</span>
+                </div>
+                <button type="button" id="stageStickerSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="stageStickerSwitchLabel" data-stage-sticker-switch="1"></button>
+              </div>
+
+              <div class="settings-field">
+                <div class="settings-field-head">
+                  <b data-i18n="settings.themeShort">Farbschema</b>
+                  <button type="button" class="account-text-link settings-customize-link" id="settingsCustomizeThemesBtn">
+                    <span data-i18n="settings.customizeThemesLink">Im Konto gestalten</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                </div>
+
+                <div class="settings-theme-grid" id="themeList">
+                  <button class="theme-preview-item settings-theme-card active" type="button" data-theme-choice="waldlichtung">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#FAF7F2;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#B8E0C8;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#FFD6BA;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#DCD3FF;"></span>
+                      </div>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeForest">Folk</span>
+                      <span class="theme-status">Aktiv</span>
+                    </div>
+                  </button>
+
+                  <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="morgentau">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#F3F8FA;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#B5DCE8;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#F9DFC6;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#C8D3F5;"></span>
+                      </div>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeCoast">Klassik</span>
+                      <span class="theme-status"></span>
+                    </div>
+                  </button>
+
+                  <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="abenddaemmerung">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#F7F4F8;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#BFE0D4;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#F5CDC4;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#D8C7F5;"></span>
+                      </div>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeDusk">Jazz</span>
+                      <span class="theme-status"></span>
+                    </div>
+                  </button>
+
+                  <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="ambient">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#F4F5F7;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#CFE0D8;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#EADBC8;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#CED8E8;"></span>
+                      </div>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeAmbient">Ambient</span>
+                      <span class="theme-status"></span>
+                    </div>
+                  </button>
+
+                  <button class="theme-preview-item settings-theme-card" type="button" data-theme-choice="metal" data-explorer-hide="1">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#090A0D;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#2D6394;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#B52B3B;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#9EA6B4;"></span>
+                      </div>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeMetal">Metal</span>
+                      <span class="theme-status"></span>
+                    </div>
+                  </button>
+                </div>
+
+                <div class="settings-sub-cap">
+                  <span data-i18n="settings.bonusThemesCap">Bonus-Themes</span>
+                  <span data-i18n="settings.bonusThemesMilestoneCap">Meilensteine</span>
+                </div>
+                <div class="settings-theme-grid" id="bonusThemeList">
+                  <button class="theme-preview-item settings-theme-card is-bonus-theme" type="button" data-theme-choice="konzertsaal">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#FAF6F0;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#D6B05A;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#8E2434;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#1E5643;"></span>
+                      </div>
+                      <svg class="settings-theme-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeConcert">Konzertsaal</span>
+                      <span class="theme-status">Ab 5 Meilensteinen</span>
+                    </div>
+                  </button>
+
+                  <button class="theme-preview-item settings-theme-card is-bonus-theme" type="button" data-theme-choice="mitternacht">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#0A0F1F;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#F4BE5E;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#74B5FF;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#58DCD0;"></span>
+                      </div>
+                      <svg class="settings-theme-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeMidnight">Mitternachts-Jazz</span>
+                      <span class="theme-status">Ab 10 Meilensteinen</span>
+                    </div>
+                  </button>
+
+                  <button class="theme-preview-item settings-theme-card is-bonus-theme" type="button" data-theme-choice="analogstudio">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#F3EFE8;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#C87D2F;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#2B6B5B;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#A64532;"></span>
+                      </div>
+                      <svg class="settings-theme-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeStudio">Analog-Studio</span>
+                      <span class="theme-status">Ab 20 Meilensteinen</span>
+                    </div>
+                  </button>
+
+                  <button class="theme-preview-item settings-theme-card is-bonus-theme" type="button" data-theme-choice="klangkosmos">
+                    <div class="settings-theme-top">
+                      <div class="theme-swatches">
+                        <span class="swatch-dot" data-swatch="0" style="background:#090B1A;"></span>
+                        <span class="swatch-dot" data-swatch="1" style="background:#5CE6C8;"></span>
+                        <span class="swatch-dot" data-swatch="2" style="background:#B996FF;"></span>
+                        <span class="swatch-dot" data-swatch="3" style="background:#F5D487;"></span>
+                      </div>
+                      <svg class="settings-theme-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                      <span class="settings-theme-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                    </div>
+                    <div class="theme-info">
+                      <span class="theme-name" data-i18n="settings.themeCosmos">Klangkosmos</span>
+                      <span class="theme-status">Ab 32 Meilensteinen</span>
+                    </div>
+                  </button>
+                </div>
+
+                <div id="settingsCustomThemeWrap" class="hidden">
+                  <div class="settings-sub-cap">
+                    <span data-i18n="settings.customThemesCap">Eigene Themes</span>
+                  </div>
+                  <div class="settings-theme-grid custom-themes-settings-list" id="settingsCustomThemeList"></div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="settings-sub-field">
-            <span class="account-label" data-i18n="space.solfegeLabelSystem">Klaviatur-Beschriftung (Solfège &amp; Melodie)</span>
-            <div class="btn-group" id="profileSolfegeLabelGroup">
-              <button type="button" class="opt-btn opt-btn-stacked active" data-solfege-labels="syllables" data-i18n="space.solfegeSyllables" data-i18n-stacked="1"><span class="opt-btn-line-main">Silben</span><span class="opt-btn-line-sub">(Do – Ti)</span></button>
-              <button type="button" class="opt-btn opt-btn-stacked" data-solfege-labels="numbers" data-i18n="space.solfegeNumbers" data-i18n-stacked="1"><span class="opt-btn-line-main">Stufenzahlen</span><span class="opt-btn-line-sub">(1 – 7)</span></button>
+
+          <!-- 7. App & Daten -->
+          <div class="settings-block" id="settingsGroupAppData">
+            <div class="settings-sec-head">
+              <h4 data-i18n="settings.groupAppData">App &amp; Daten</h4>
+            </div>
+            <div class="settings-card">
+              <button id="settingsManageMixesBtn" class="settings-row settings-row-compact settings-row-btn" type="button">
+                <span class="settings-tile t-sage" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="17.5" cy="15.5" r="3"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.manageMixesTitle">Übe-Mixe verwalten</b>
+                  <span data-i18n="settings.manageMixesShortSub">Schnellstart-Favoriten im Konto</span>
+                </div>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+
+              <button type="button" class="settings-row settings-row-compact settings-row-btn" id="openAboutFromSettingsBtn">
+                <span class="settings-tile t-grey" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b data-i18n="settings.aboutRowTitle">Über Lauscher</b>
+                  <span id="settingsAboutSubtitle">Version 0.30.1-beta</span>
+                </div>
+                <svg class="settings-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
+
+              <button id="appResetBtn" type="button" class="settings-row settings-row-compact settings-row-btn settings-row-danger">
+                <span class="settings-tile t-danger" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b id="appResetBtnTitle" data-i18n="settings.appResetHeading">App zurücksetzen</b>
+                  <span id="appResetBtnSub" data-i18n="settings.appResetHint">Löscht alle Daten auf diesem Gerät und startet neu.</span>
+                </div>
+              </button>
+
+              <!-- Bestätigung bewusst an anderer Stelle + kurze Sperrzeit, damit ein Doppeltipp nichts löscht -->
+              <div id="appResetConfirmPanel" class="settings-reset-confirm hidden" role="alertdialog" aria-labelledby="appResetConfirmText">
+                <p id="appResetConfirmText" class="settings-reset-confirm-text"></p>
+                <button id="appResetConfirmBtn" type="button" class="btn-tool account-btn-danger is-confirm-armed settings-reset-confirm-btn" disabled></button>
+              </div>
+              <p id="settingsAppResetStatus" class="settings-hint settings-reset-status hidden"></p>
+            </div>
+            <p class="settings-footnote">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <span data-i18n="settings.localFootnote">Alle Einstellungen bleiben lokal auf diesem Gerät.</span>
+            </p>
+          </div>
+
+        </div><!-- /#settingsMainPane -->
+
+        <!-- Unter-Ansichten im selben Einstellungs-Fenster -->
+        <div id="settingsSubPane" class="settings-sub-pane hidden">
+
+          <!-- Sub 1: Eltern-PIN -->
+          <div class="settings-sub-panel hidden" data-settings-sub="explorer-pin" id="explorerPinSettingsBox">
+            <div class="settings-card settings-sub-pad">
+              <div class="explorer-pin-status-row">
+                <span id="explorerPinStatusBadge" class="explorer-pin-status-badge">Keine PIN gesetzt</span>
+              </div>
+              <p class="settings-hint" data-i18n="explorer.pinSettingsHint">Schützt den Entdecker-Modus und das Zurücksetzen mit einer 4-stelligen PIN.</p>
+              <div class="explorer-pin-btn-row">
+                <button type="button" id="explorerSetPinBtn" class="btn-tool" data-i18n="explorer.setPinBtn">Eltern-PIN festlegen</button>
+                <button type="button" id="explorerRemovePinBtn" class="btn-tool account-btn-danger hidden" data-i18n="explorer.removePinBtn">PIN entfernen</button>
+              </div>
             </div>
           </div>
-        </div>
 
+          <!-- Sub 2: Intervall-Abstandshilfe -->
+          <div class="settings-sub-panel hidden" data-settings-sub="distance-help">
+            <p class="settings-sub-intro" data-i18n="space.intervalDistanceHelpHint">Zeigt Schritte &amp; eine Mini-Ansicht für Anfänger und Kinder (im Entdecker-Modus automatisch aktiv).</p>
+            <div class="settings-card" id="profileIntervalDistanceHelpGroup" role="group" aria-label="Intervall-Abstandshilfe" data-i18n-aria="space.intervalDistanceHelp">
+              <button type="button" class="settings-row settings-row-compact settings-row-btn settings-radio-row active" data-interval-distance-help="off" aria-pressed="true">
+                <div class="settings-row-txt"><b data-i18n="space.intervalHelpOff">Aus</b></div>
+                <span class="settings-radio-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+              </button>
+              <button type="button" class="settings-row settings-row-compact settings-row-btn settings-radio-row" data-interval-distance-help="semitones" aria-pressed="false">
+                <div class="settings-row-txt"><b data-i18n="space.intervalHelpSemitones">Halbtöne</b></div>
+                <span class="settings-radio-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+              </button>
+              <button type="button" class="settings-row settings-row-compact settings-row-btn settings-radio-row" data-interval-distance-help="keys" aria-pressed="false">
+                <div class="settings-row-txt"><b data-i18n="space.intervalHelpKeys">Klaviertasten</b></div>
+                <span class="settings-radio-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+              </button>
+              <button type="button" class="settings-row settings-row-compact settings-row-btn settings-radio-row" data-interval-distance-help="frets" aria-pressed="false">
+                <div class="settings-row-txt"><b data-i18n="space.intervalHelpFrets">Gitarrenbünde</b></div>
+                <span class="settings-radio-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+              </button>
+            </div>
           </div>
-        </details>
 
-        <details class="settings-accordion" id="settingsGroupAppearance" open>
-          <summary class="settings-group-label" id="settingsAppearanceGroupLabel" data-i18n="settings.groupAppearance">Optik &amp; Farbschema</summary>
-          <div class="settings-accordion-body">
-
-        <div class="settings-section">
-          <h4 data-i18n="settings.appearanceHeading">Erscheinungsbild</h4>
-          <p class="settings-hint" data-i18n="settings.appearanceHint">Hell, Dunkel oder wie auf deinem Gerät.</p>
-          <div class="btn-group btn-group-3" id="appearanceGroup" role="group" aria-label="Erscheinungsbild" data-i18n-aria="settings.appearanceAria">
-            <button class="opt-btn active" type="button" data-appearance="light" data-i18n="settings.appearanceLight">Hell</button>
-            <button class="opt-btn" type="button" data-appearance="dark" data-i18n="settings.appearanceDark">Dunkel</button>
-            <button class="opt-btn" type="button" data-appearance="system" data-i18n="settings.appearanceSystem">System</button>
+          <!-- Sub 3: Lokale Übe-Erinnerung (nur Android-App) -->
+          <div class="settings-sub-panel hidden" data-settings-sub="local-reminder" id="localReminderSettingsSection">
+            <p class="settings-sub-intro" data-i18n="settings.localReminderHint">Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.</p>
+            <div class="settings-card">
+              <div class="settings-row settings-switch-row" id="localReminderToggleGroup">
+                <div class="settings-row-txt">
+                  <b id="localReminderSwitchLabel" data-i18n="settings.localReminderHeading">Übe-Erinnerung</b>
+                </div>
+                <button type="button" id="localReminderSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="localReminderSwitchLabel" data-local-reminder-switch="1"></button>
+              </div>
+              <div id="localReminderConfigWrap" class="settings-field hidden">
+                <span class="account-label" data-i18n="settings.localReminderDaysLabel">Wochentage</span>
+                <div id="localReminderDaysGroup" class="reminder-days-grid" role="group" aria-label="Wochentage" data-i18n-aria="settings.localReminderDaysLabel"></div>
+                <span class="account-label reminder-time-heading" data-i18n="settings.localReminderTimeLabel">Uhrzeit</span>
+                <div class="reminder-time-picker" id="localReminderTimePicker" dir="ltr" role="group" aria-label="Uhrzeit" data-i18n-aria="settings.localReminderTimeLabel">
+                  <div class="reminder-time-unit">
+                    <button type="button" class="reminder-time-step-btn" data-reminder-step="hour" data-reminder-delta="-1" aria-label="Stunde verringern" data-i18n-aria="settings.localReminderHourDownAria">−</button>
+                    <span id="localReminderHourVal" class="reminder-time-val" aria-live="polite">18</span>
+                    <button type="button" class="reminder-time-step-btn" data-reminder-step="hour" data-reminder-delta="1" aria-label="Stunde erhöhen" data-i18n-aria="settings.localReminderHourUpAria">+</button>
+                  </div>
+                  <span class="reminder-time-colon" aria-hidden="true">:</span>
+                  <div class="reminder-time-unit">
+                    <button type="button" class="reminder-time-step-btn" data-reminder-step="minute" data-reminder-delta="-5" aria-label="Minuten verringern" data-i18n-aria="settings.localReminderMinDownAria">−</button>
+                    <span id="localReminderMinVal" class="reminder-time-val" aria-live="polite">30</span>
+                    <button type="button" class="reminder-time-step-btn" data-reminder-step="minute" data-reminder-delta="5" aria-label="Minuten erhöhen" data-i18n-aria="settings.localReminderMinUpAria">+</button>
+                  </div>
+                </div>
+                <div id="localReminderTimePresets" class="account-chip-group reminder-time-presets">
+                  <button type="button" class="k-filter-pill" data-reminder-time-preset="08:00">08:00</button>
+                  <button type="button" class="k-filter-pill" data-reminder-time-preset="12:30">12:30</button>
+                  <button type="button" class="k-filter-pill" data-reminder-time-preset="17:30">17:30</button>
+                  <button type="button" class="k-filter-pill active" data-reminder-time-preset="18:30">18:30</button>
+                  <button type="button" class="k-filter-pill" data-reminder-time-preset="20:00">20:00</button>
+                </div>
+              </div>
+            </div>
+            <p id="localReminderStatusNote" class="settings-hint reminder-status-note hidden" role="status" aria-live="polite"></p>
           </div>
-        </div>
 
-        <div class="settings-section">
-          <h4 data-i18n="settings.stageStickerHeading">Lauschebär-Sticker in Übungen</h4>
-          <p class="settings-hint" data-i18n="settings.stageStickerHint">Zeigt Lauschebär als kleinen Sticker auf der Übungsbühne. Ausgeschaltet bleibt die Bühne ganz schlicht.</p>
-          <div id="stageStickerGroup" class="btn-group" role="group" aria-label="Lauschebär-Sticker auf der Übungsbühne zeigen" data-i18n-aria="settings.stageStickerAria">
-            <button type="button" class="opt-btn active" data-stage-sticker="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn" data-stage-sticker="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
+          <!-- Sub 4: Rhythmus: Tap-Verzögerung -->
+          <div class="settings-sub-panel hidden" data-settings-sub="tap-latency" id="tapLatencySection">
+            <p class="settings-sub-intro" data-i18n="settings.tapLatencyHint">Gleicht verzögerten Ton bei Bluetooth-Kopfhörern fürs Nachklopfen aus.</p>
+            <div class="settings-card settings-sub-pad">
+              <div class="tap-latency-row">
+                <span id="tapLatencyVal" class="tap-latency-val"></span>
+                <button type="button" id="tapLatencyResetBtn" class="btn-tool hidden" data-i18n="settings.tapLatencyResetBtn">Zurücksetzen</button>
+              </div>
+              <div class="settings-sub-field">
+                <button type="button" id="tapLatencyCalibrateBtn" class="btn-tool" data-i18n="settings.tapLatencyCalibrateBtn">Verzögerung messen</button>
+              </div>
+              <div id="tapLatencyCalib" class="tap-latency-calib hidden">
+                <button type="button" id="tapLatencyPad" class="tap-latency-pad" data-i18n="settings.tapLatencyPad">Hier im Takt tippen</button>
+              </div>
+              <p id="tapLatencyStatus" class="settings-hint tap-latency-status" aria-live="polite"></p>
+            </div>
           </div>
-        </div>
 
-        <div class="settings-section">
-          <h4 data-i18n="settings.themeHeading">Farbschema / Themes</h4>
-          <p class="settings-hint" data-i18n="settings.themeHint">Farben für hellen und dunklen Modus.</p>
-          <div class="theme-preview-list" id="themeList">
-            <button class="theme-preview-item active" type="button" data-theme-choice="waldlichtung">
-              <div class="theme-info">
-                <span class="theme-name" data-i18n="settings.themeForest">Folk</span>
-                <span class="theme-status">Aktiv</span>
+          <!-- Sub 5: Keyboard & E-Piano (MIDI) -->
+          <div class="settings-sub-panel hidden" data-settings-sub="midi" id="midiSettingsSection">
+            <p class="settings-sub-intro" data-i18n="settings.midiHint">Verbinde dein E-Piano oder Keyboard, um direkt in den Übungen mitzuspielen.</p>
+            <p id="midiFirefoxHint" class="settings-hint midi-firefox-hint hidden" aria-live="polite"></p>
+            <div class="settings-card">
+              <div class="settings-row settings-switch-row" id="midiEnabledGroup">
+                <div class="settings-row-txt">
+                  <b id="midiEnabledSwitchLabel" data-i18n="settings.midiEnableLabel">MIDI aktivieren</b>
+                  <span id="midiStatusText" class="midi-status-text" aria-live="polite"></span>
+                </div>
+                <button type="button" id="midiEnabledSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="midiEnabledSwitchLabel" data-midi-enabled-switch="1"></button>
               </div>
-              <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#FAF7F2;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#B8E0C8;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#FFD6BA;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#DCD3FF;"></span>
+              <div id="midiQuickActionsRow" class="settings-field midi-quick-actions hidden">
+                <button type="button" id="midiActivateBtn" class="btn-tool hidden" data-i18n="settings.midiActivateBtn">Keyboard jetzt verbinden</button>
               </div>
-            </button>
+            </div>
 
-            <button class="theme-preview-item" type="button" data-theme-choice="morgentau">
-              <div class="theme-info">
-                <span class="theme-name" data-i18n="settings.themeCoast">Klassik</span>
-                <span class="theme-status">Auswählen</span>
-              </div>
-              <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#F3F8FA;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#B5DCE8;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#F9DFC6;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#C8D3F5;"></span>
-              </div>
-            </button>
+            <div id="midiOptionsWrap" class="midi-options-wrap hidden">
+              <div class="settings-card">
+                <div class="settings-field">
+                  <div class="midi-device-head">
+                    <span class="account-label" data-i18n="settings.midiDeviceLabel">Dein Keyboard</span>
+                    <button type="button" id="midiRescanBtn" class="account-text-link midi-rescan-btn" data-i18n="settings.midiRescanBtn">Geräte neu suchen</button>
+                  </div>
+                  <div id="midiDeviceDropdownWrap" class="midi-device-dropdown-wrap"></div>
+                </div>
 
-            <button class="theme-preview-item" type="button" data-theme-choice="abenddaemmerung">
-              <div class="theme-info">
-                <span class="theme-name" data-i18n="settings.themeDusk">Jazz</span>
-                <span class="theme-status">Auswählen</span>
-              </div>
-              <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#F7F4F8;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#BFE0D4;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#F5CDC4;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#D8C7F5;"></span>
-              </div>
-            </button>
+                <div id="midiBleWrap" class="settings-field midi-ble-wrap hidden">
+                  <button type="button" id="midiBleScanBtn" class="btn-tool midi-ble-scan-btn" data-i18n="settings.midiBleScanBtn">Keyboard per Bluetooth suchen</button>
+                  <p id="midiBleStatus" class="settings-hint midi-ble-status hidden" aria-live="polite"></p>
+                  <div id="midiBleList" class="midi-ble-list hidden"></div>
+                </div>
 
-            <button class="theme-preview-item" type="button" data-theme-choice="ambient">
-              <div class="theme-info">
-                <span class="theme-name" data-i18n="settings.themeAmbient">Ambient</span>
-                <span class="theme-status">Auswählen</span>
-              </div>
-              <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#F4F5F7;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#CFE0D8;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#EADBC8;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#CED8E8;"></span>
-              </div>
-            </button>
+                <div class="settings-row settings-switch-row" id="midiAppSoundGroup">
+                  <div class="settings-row-txt">
+                    <b id="midiAppSoundSwitchLabel" data-i18n="settings.midiAppSoundLabel">App-Klang beim Spielen auf dem Keyboard</b>
+                    <span data-i18n="settings.midiAppSoundHint">Aus, wenn du lieber den eigenen Klang deines Instruments hörst.</span>
+                  </div>
+                  <button type="button" id="midiAppSoundSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="midiAppSoundSwitchLabel" data-midi-app-sound-switch="1"></button>
+                </div>
 
-            <button class="theme-preview-item" type="button" data-theme-choice="metal" data-explorer-hide="1">
-              <div class="theme-info">
-                <span class="theme-name" data-i18n="settings.themeMetal">Metal</span>
-                <span class="theme-status">Auswählen</span>
-              </div>
-              <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#090A0D;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#2D6394;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#B52B3B;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#9EA6B4;"></span>
-              </div>
-            </button>
+                <div id="midiLocalCtrlRow" class="settings-row settings-switch-row">
+                  <div class="settings-row-txt" id="midiLocalCtrlGroup">
+                    <b id="midiLocalCtrlSwitchLabel" data-i18n="settings.midiLocalCtrlLabel">Eigenklang des Instruments stummschalten</b>
+                    <span data-i18n="settings.midiLocalCtrlHint">Verhindert doppelten Klang beim Spielen. Klingt dein Instrument trotzdem mit, dreh einfach seine Lautstärke leise.</span>
+                    <span class="settings-row-sub-note" data-i18n="settings.midiLocalCtrlRecoverHint">Bleibt dein Instrument später stumm, schalte es kurz aus und wieder ein.</span>
+                  </div>
+                  <button type="button" id="midiLocalCtrlSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="midiLocalCtrlSwitchLabel" data-midi-local-off-switch="1"></button>
+                </div>
 
-            <button class="theme-preview-item is-bonus-theme" type="button" data-theme-choice="konzertsaal">
-              <div class="theme-info">
-                <span class="theme-name" data-i18n="settings.themeConcert">Konzertsaal</span>
-                <span class="theme-status">Ab 5 Meilensteinen</span>
+                <div class="settings-row settings-switch-row" id="midiExactOctaveGroup">
+                  <div class="settings-row-txt">
+                    <b id="midiExactOctaveSwitchLabel" data-i18n="settings.midiExactOctaveLabel">Notenlesen: Exakte Oktave verlangen</b>
+                    <span data-i18n="settings.midiExactOctaveHint">Prüft beim Notenlesen die genaue Oktave (bei kleinen Keyboards ausschalten).</span>
+                  </div>
+                  <button type="button" id="midiExactOctaveSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="midiExactOctaveSwitchLabel" data-midi-exact-oct-switch="1"></button>
+                </div>
               </div>
-              <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#FAF6F0;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#D6B05A;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#8E2434;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#1E5643;"></span>
-              </div>
-            </button>
 
-            <button class="theme-preview-item is-bonus-theme" type="button" data-theme-choice="mitternacht">
-              <div class="theme-info">
-                <span class="theme-name" data-i18n="settings.themeMidnight">Mitternachts-Jazz</span>
-                <span class="theme-status">Ab 10 Meilensteinen</span>
-              </div>
-              <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#0A0F1F;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#F4BE5E;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#74B5FF;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#58DCD0;"></span>
-              </div>
-            </button>
-
-            <button class="theme-preview-item is-bonus-theme" type="button" data-theme-choice="analogstudio">
-              <div class="theme-info">
-                <span class="theme-name" data-i18n="settings.themeStudio">Analog-Studio</span>
-                <span class="theme-status">Ab 20 Meilensteinen</span>
-              </div>
-              <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#F3EFE8;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#C87D2F;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#2B6B5B;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#A64532;"></span>
-              </div>
-            </button>
-
-            <button class="theme-preview-item is-bonus-theme" type="button" data-theme-choice="klangkosmos">
-              <div class="theme-info">
-                <span class="theme-name" data-i18n="settings.themeCosmos">Klangkosmos</span>
-                <span class="theme-status">Ab 32 Meilensteinen</span>
-              </div>
-              <div class="theme-swatches">
-                <span class="swatch-dot" data-swatch="0" style="background:#090B1A;"></span>
-                <span class="swatch-dot" data-swatch="1" style="background:#5CE6C8;"></span>
-                <span class="swatch-dot" data-swatch="2" style="background:#B996FF;"></span>
-                <span class="swatch-dot" data-swatch="3" style="background:#F5D487;"></span>
-              </div>
-            </button>
+              <div id="midiLiveTester" class="midi-live-tester" aria-live="polite"></div>
+            </div>
           </div>
-          <div class="theme-preview-list custom-themes-settings-list hidden" id="settingsCustomThemeList"></div>
-          <button type="button" class="btn-tool settings-sub-field" id="settingsCustomizeThemesBtn" data-i18n="settings.customizeThemesBtn">Eigenes Theme im Konto gestalten →</button>
-        </div>
-          </div>
-        </details>
 
-        <div class="settings-section settings-reset-section">
-          <h4 data-i18n="settings.appResetHeading">App zurücksetzen</h4>
-          <p class="settings-hint" data-i18n="settings.appResetHint">Löscht alle Daten auf diesem Gerät und startet neu.</p>
-          <button id="appResetBtn" type="button" class="btn-tool account-btn-danger settings-reset-btn" data-i18n="space.appResetBtn">App-Reset</button>
-          <!-- Bestätigung bewusst an anderer Stelle + kurze Sperrzeit, damit ein Doppeltipp nichts löscht -->
-          <div id="appResetConfirmPanel" class="settings-reset-confirm hidden" role="alertdialog" aria-labelledby="appResetConfirmText">
-            <p id="appResetConfirmText" class="settings-reset-confirm-text"></p>
-            <button id="appResetConfirmBtn" type="button" class="btn-tool account-btn-danger is-confirm-armed settings-reset-confirm-btn" disabled></button>
+          <!-- Sub 6: Sprache -->
+          <div class="settings-sub-panel hidden" data-settings-sub="language">
+            <p class="settings-sub-intro" data-i18n="settings.languageHint">Sprache der App sofort wechseln.</p>
+            <div id="settingsLanguageDropdown" class="settings-card settings-lang-list" role="listbox" aria-labelledby="settingsLanguageHeading"></div>
+            <select id="languageSelect" class="account-select settings-language-select hidden" aria-hidden="true" tabindex="-1" data-i18n-aria="settings.languageSelectAria" aria-label="Anwendungssprache wählen">
+              <option value="de" selected>Deutsch</option>
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="fr">Français</option>
+              <option value="it">Italiano</option>
+              <option value="nl" disabled>Nederlands (demnächst)</option>
+              <option value="no" disabled>Norsk (demnächst)</option>
+              <option value="pl">Polski</option>
+              <option value="sv" disabled>Svenska (demnächst)</option>
+              <option value="tr">Türkçe</option>
+              <option value="el" disabled>Ελληνικά (demnächst)</option>
+              <option value="uk">Українська</option>
+              <option value="ur">اردو</option>
+              <option value="ar">العربية</option>
+            </select>
           </div>
-          <p id="settingsAppResetStatus" class="settings-hint settings-reset-status hidden"></p>
-        </div>
 
-        <div class="settings-section settings-about-section">
-          <h4 data-i18n="settings.aboutHeading">Über die App</h4>
-          <button type="button" class="btn-tool settings-about-btn" id="openAboutFromSettingsBtn" data-i18n="settings.openAboutBtn">Über Lauscher →</button>
-        </div>
+        </div><!-- /#settingsSubPane -->
 
       </div>
     </div>

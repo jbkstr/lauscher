@@ -1153,10 +1153,16 @@ function syncSingAlongSettingsControls() {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+  document.querySelectorAll("[data-sing-tips-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(tipsOn));
+  });
   document.querySelectorAll("[data-sing-pause]").forEach(btn => {
     const active = (btn.dataset.singPause === "on") === pauseOn;
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
+  });
+  document.querySelectorAll("[data-sing-pause-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(pauseOn));
   });
 }
 

@@ -556,6 +556,120 @@ function syncModalAccessibility(modalName) {
   }
 }
 
+let _activeSettingsSubView = null;
+
+function isSettingsSubViewOpen() {
+  return Boolean(_activeSettingsSubView);
+}
+
+function getSettingsSubViewTitle(subKey) {
+  const keyMap = {
+    "explorer-pin": "settings.explorerPinLabel",
+    "distance-help": "space.intervalDistanceHelp",
+    "local-reminder": "settings.localReminderHeading",
+    "tap-latency": "settings.tapLatencyShort",
+    midi: "settings.midiShort",
+    language: "settings.languageShort"
+  };
+  const key = keyMap[subKey];
+  if (!key) return "";
+  return typeof getStaticI18nText === "function" ? (getStaticI18nText(key) || "") : "";
+}
+
+function syncSettingsSubViewTitle() {
+  if (!_activeSettingsSubView) return;
+  const subTitleEl = document.getElementById("settingsSubTitle");
+  if (subTitleEl) subTitleEl.textContent = getSettingsSubViewTitle(_activeSettingsSubView);
+}
+
+function syncSettingsAboutSubtitle() {
+  const el = document.getElementById("settingsAboutSubtitle");
+  if (!el) return;
+  const ver = typeof LAUSCHER_VERSION === "object" && LAUSCHER_VERSION?.name ? LAUSCHER_VERSION.name : "";
+  const legalLabel = tr("Rechtliches", "Legal", {
+    fr: "Mentions légales", es: "Aviso legal", it: "Note legali", pl: "Informacje prawne",
+    uk: "Правова інфо", ur: "قانونی معلومات", tr: "Yasal", ar: "قانوني"
+  });
+  el.textContent = ver ? `Version ${ver} · ${legalLabel}` : legalLabel;
+}
+
+function openSettingsSubView(subKey) {
+  const mainPane = document.getElementById("settingsMainPane");
+  const subPane = document.getElementById("settingsSubPane");
+  const mainTitle = document.getElementById("settingsModalTitle");
+  const subTitle = document.getElementById("settingsSubTitle");
+  const backBtn = document.getElementById("settingsSubBackBtn");
+  const dialog = document.querySelector("#settingsBackdrop .modal-dialog");
+  if (!mainPane || !subPane) return;
+
+  const targetPanel = subPane.querySelector(`[data-settings-sub="${subKey}"]`);
+  if (!targetPanel) return;
+
+  _activeSettingsSubView = subKey;
+  mainPane.classList.add("hidden");
+  subPane.classList.remove("hidden");
+  subPane.querySelectorAll(".settings-sub-panel").forEach(panel => {
+    panel.classList.toggle("hidden", panel !== targetPanel);
+  });
+  if (mainTitle) mainTitle.classList.add("hidden");
+  if (subTitle) {
+    subTitle.textContent = getSettingsSubViewTitle(subKey);
+    subTitle.classList.remove("hidden");
+  }
+  if (backBtn) backBtn.classList.remove("hidden");
+  if (dialog) dialog.classList.add("is-settings-sub");
+
+  if (subKey === "language" && typeof renderSettingsLanguageDropdown === "function") {
+    renderSettingsLanguageDropdown();
+  } else if (subKey === "midi" && typeof syncMidiSettingsUI === "function") {
+    syncMidiSettingsUI();
+  } else if (subKey === "tap-latency" && typeof renderTapLatencySettings === "function") {
+    if (typeof setTapLatencyCalibStatus === "function") setTapLatencyCalibStatus("");
+    renderTapLatencySettings();
+  } else if (subKey === "local-reminder" && typeof renderLocalReminderSettingsUI === "function") {
+    renderLocalReminderSettingsUI();
+  } else if (subKey === "distance-help" && typeof syncIntervalHelpSettingsUI === "function") {
+    syncIntervalHelpSettingsUI();
+  } else if (subKey === "explorer-pin" && typeof syncExplorerModeUI === "function") {
+    syncExplorerModeUI();
+  }
+
+  const body = document.getElementById("settingsModalBody");
+  if (body) body.scrollTop = 0;
+  try { backBtn?.focus({ preventScroll: true }); } catch (_) {}
+}
+
+function closeSettingsSubView() {
+  if (!_activeSettingsSubView) return;
+  const prevSub = _activeSettingsSubView;
+  _activeSettingsSubView = null;
+  if (prevSub === "tap-latency" && typeof cancelTapLatencyCalibration === "function") {
+    cancelTapLatencyCalibration("");
+  }
+  if (prevSub === "midi" && typeof stopNativeBleScan === "function") {
+    stopNativeBleScan();
+  }
+  if (typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey === "settings-midi-device") {
+    _openProfileDropdownKey = null;
+    if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
+  }
+  const mainPane = document.getElementById("settingsMainPane");
+  const subPane = document.getElementById("settingsSubPane");
+  const mainTitle = document.getElementById("settingsModalTitle");
+  const subTitle = document.getElementById("settingsSubTitle");
+  const backBtn = document.getElementById("settingsSubBackBtn");
+  const dialog = document.querySelector("#settingsBackdrop .modal-dialog");
+  if (subPane) {
+    subPane.classList.add("hidden");
+    subPane.querySelectorAll(".settings-sub-panel").forEach(p => p.classList.add("hidden"));
+  }
+  if (mainPane) mainPane.classList.remove("hidden");
+  if (mainTitle) mainTitle.classList.remove("hidden");
+  if (subTitle) subTitle.classList.add("hidden");
+  if (backBtn) backBtn.classList.add("hidden");
+  if (dialog) dialog.classList.remove("is-settings-sub");
+}
+
 function setModalVisibility(modalName) {
   document.getElementById("mixerBackdrop")?.classList.toggle("modal-hidden", modalName !== "mixer");
   document.getElementById("settingsBackdrop")?.classList.toggle("modal-hidden", modalName !== "settings");
@@ -577,6 +691,7 @@ function setModalVisibility(modalName) {
     discardPendingProfileImport();
   }
   if (modalName !== "settings") {
+    closeSettingsSubView();
     if (typeof cancelTapLatencyCalibration === "function") cancelTapLatencyCalibration("");
     if (typeof stopNativeBleScan === "function") stopNativeBleScan();
     if (state.appResetConfirmArmed && typeof disarmAppResetConfirm === "function") {
@@ -588,8 +703,12 @@ function setModalVisibility(modalName) {
       if (typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
     }
   } else {
+    syncSettingsAboutSubtitle();
     if (typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
     if (typeof syncMidiSettingsUI === "function") syncMidiSettingsUI();
+    if (typeof syncIntervalHelpSettingsUI === "function") syncIntervalHelpSettingsUI();
+    if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
+    if (typeof renderLocalReminderSettingsUI === "function") renderLocalReminderSettingsUI();
     if (typeof renderTapLatencySettings === "function") {
       if (typeof setTapLatencyCalibStatus === "function") setTapLatencyCalibStatus("");
       renderTapLatencySettings();
@@ -924,6 +1043,10 @@ function handleNativeBackButton() {
       _openProfileDropdownKey = null;
       if (prevKey === "settings-language" && typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
       if (prevKey === "settings-midi-device" && typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
+      return true;
+    }
+    if (getOpenModalName() === "settings" && isSettingsSubViewOpen()) {
+      closeSettingsSubView();
       return true;
     }
     if (getOpenModalName() === "about" && isAboutLegalOpen()) {

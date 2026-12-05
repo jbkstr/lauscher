@@ -1557,6 +1557,32 @@ function syncMidiSettingsUI(options = {}) {
       btn.setAttribute("aria-pressed", active ? "true" : "false");
       btn.disabled = unsupported && btn.dataset.midiEnabled === "on";
     });
+    toggleGroup.querySelectorAll("[data-midi-enabled-switch]").forEach(btn => {
+      btn.setAttribute("aria-checked", Boolean(_midi.prefs.enabled) ? "true" : "false");
+      btn.disabled = unsupported && !_midi.prefs.enabled;
+    });
+  }
+
+  const midiRowVal = document.getElementById("settingsMidiRowVal");
+  if (midiRowVal) {
+    const connected = isMidiConnected();
+    const offTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.autoNextOff") : "Aus";
+    if (connected) {
+      midiRowVal.textContent = tr("Verbunden", "Connected", {
+        fr: "Connecté", es: "Conectado", it: "Connesso", pl: "Połączono",
+        tr: "Bağlı", uk: "Підключено", ur: "منسلک", ar: "متصل"
+      });
+    } else if (_midi.prefs.enabled) {
+      midiRowVal.textContent = unsupported
+        ? tr("Nicht verfügbar", "Unavailable", {
+          fr: "Indisponible", es: "No disponible", it: "Non disponibile", pl: "Niedostępne",
+          tr: "Kullanılamıyor", uk: "Недоступно", ur: "دستیاب نہیں", ar: "غير متوفر"
+        })
+        : tr("Bereit", "Ready");
+    } else {
+      midiRowVal.textContent = offTxt || "Aus";
+    }
+    midiRowVal.classList.toggle("is-ok", connected);
   }
 
   const statusEl = document.getElementById("midiStatusText");
@@ -1600,6 +1626,9 @@ function syncMidiSettingsUI(options = {}) {
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
+    appSoundGroup.querySelectorAll("[data-midi-app-sound-switch]").forEach(btn => {
+      btn.setAttribute("aria-checked", Boolean(_midi.prefs.appSound) ? "true" : "false");
+    });
   }
 
   const localCtrlRow = document.getElementById("midiLocalCtrlRow");
@@ -1614,6 +1643,9 @@ function syncMidiSettingsUI(options = {}) {
       btn.setAttribute("aria-pressed", active ? "true" : "false");
     });
   }
+  document.querySelectorAll("[data-midi-local-off-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", Boolean(_midi.prefs.localControlOff) ? "true" : "false");
+  });
 
   const exactOctGroup = document.getElementById("midiExactOctaveGroup");
   if (exactOctGroup) {
@@ -1621,6 +1653,9 @@ function syncMidiSettingsUI(options = {}) {
       const active = (btn.dataset.midiExactOct === "on") === Boolean(_midi.prefs.notationExactOctave);
       btn.classList.toggle("active", active);
       btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    exactOctGroup.querySelectorAll("[data-midi-exact-oct-switch]").forEach(btn => {
+      btn.setAttribute("aria-checked", Boolean(_midi.prefs.notationExactOctave) ? "true" : "false");
     });
   }
 
@@ -1827,7 +1862,7 @@ function initMidiModule() {
   _midi.prefs = loadMidiPrefs();
   _midi.transport = detectMidiTransport();
 
-  // Einstellungs-Buttons verdrahten
+  // Einstellungs-Buttons & Schalter verdrahten
   document.querySelectorAll("#midiEnabledGroup [data-midi-enabled]").forEach(btn => {
     btn.addEventListener("click", () => {
       if (btn.dataset.midiEnabled === "on") {
@@ -1837,10 +1872,24 @@ function initMidiModule() {
       }
     });
   });
+  document.querySelectorAll("[data-midi-enabled-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (_midi.prefs.enabled) disableMidiInput();
+      else enableMidiInput(true);
+    });
+  });
 
   document.querySelectorAll("#midiAppSoundGroup [data-midi-app-sound]").forEach(btn => {
     btn.addEventListener("click", () => {
       _midi.prefs.appSound = btn.dataset.midiAppSound === "on";
+      saveMidiPrefs();
+      syncMidiLocalControlState();
+      syncAllMidiUI();
+    });
+  });
+  document.querySelectorAll("[data-midi-app-sound-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      _midi.prefs.appSound = !_midi.prefs.appSound;
       saveMidiPrefs();
       syncMidiLocalControlState();
       syncAllMidiUI();
@@ -1855,10 +1904,25 @@ function initMidiModule() {
       syncAllMidiUI();
     });
   });
+  document.querySelectorAll("[data-midi-local-off-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      _midi.prefs.localControlOff = !_midi.prefs.localControlOff;
+      saveMidiPrefs();
+      syncMidiLocalControlState();
+      syncAllMidiUI();
+    });
+  });
 
   document.querySelectorAll("#midiExactOctaveGroup [data-midi-exact-oct]").forEach(btn => {
     btn.addEventListener("click", () => {
       _midi.prefs.notationExactOctave = btn.dataset.midiExactOct === "on";
+      saveMidiPrefs();
+      syncAllMidiUI();
+    });
+  });
+  document.querySelectorAll("[data-midi-exact-oct-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      _midi.prefs.notationExactOctave = !_midi.prefs.notationExactOctave;
       saveMidiPrefs();
       syncAllMidiUI();
     });

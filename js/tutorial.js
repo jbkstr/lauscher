@@ -68,6 +68,9 @@ function syncTutorialSettingsControls() {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+  document.querySelectorAll("[data-ex-tutorials-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(on));
+  });
 }
 
 function getTutorialGroupId(ex = state?.currentExercise) {
@@ -1333,6 +1336,11 @@ function initExerciseTutorialUI() {
   document.querySelectorAll("[data-ex-tutorials]").forEach(btn => {
     btn.addEventListener("click", () => {
       setExerciseTutorialsPreference(btn.dataset.exTutorials === "on");
+    });
+  });
+  document.querySelectorAll("[data-ex-tutorials-switch]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setExerciseTutorialsPreference(!isExerciseTutorialsEnabled());
     });
   });
   document.getElementById("resetTutorialsBtn")?.addEventListener("click", () => {
