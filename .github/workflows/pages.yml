@@ -43,13 +43,40 @@ jobs:
           # Projekt-Check (Syntax, undefinierte Namen, tote DOM-IDs, i18n, PWA, Logik-Tests)
           # – schlägt er fehl, geht nichts live. Das Mobile-Bundle wird hier nicht gebaut.
           python3 scripts/check-project.py --no-bundle
+          rm -rf _site
           mkdir -p _site
-          rsync -a ./ _site/ \
-            --exclude '.git' --exclude '.github' --exclude '_samples' --exclude '_site' \
-            --exclude 'daw-sampling' --exclude '.claude'
-          # Pflichtdateien prüfen, damit nie eine Website ohne Samples oder PWA live geht
-          for f in index.html manifest.webmanifest sw.js samples/piano-bundle.js samples/guitar-bundle.js; do
+          # Strikte Allowlist: nur echte Web-Runtime-Dateien aus index.html, Rechtstexten,
+          # manifest.webmanifest, sw.js, fonts/ und icons/ veröffentlichen (keine scripts/, design/, docs/, *.md)
+          python3 - <<'PYEOF'
+          import importlib.util, shutil
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          site = root / "_site"
+          spec = importlib.util.spec_from_file_location("build_sw", root / "scripts" / "build-sw.py")
+          mod = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(mod)
+
+          rels = list(mod.collect_assets(root))
+          for extra in ("sw.js", "fonts/Andika/OFL.txt"):
+              if (root / extra).is_file() and extra not in rels:
+                  rels.append(extra)
+
+          for rel in rels:
+              src = root / rel
+              dst = site / rel
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+
+          print(f"✓ {len(rels)} Runtime-Dateien nach _site/ kopiert (Allowlist).")
+          PYEOF
+          # Pflichtdateien prüfen, damit nie eine Website ohne Samples, Rechtstexte oder PWA live geht
+          for f in index.html privacy.html terms.html licenses.html manifest.webmanifest sw.js samples/piano-bundle.js samples/guitar-bundle.js; do
             test -s "_site/$f" || { echo "Fehlt: $f"; exit 1; }
+          done
+          # Sicherstellen, dass interne Entwicklungs-/Design-Dateien nie in _site/ landen
+          for forbidden in CLAUDE.md AGENTS.md README.md scripts design .gemini; do
+            test ! -e "_site/$forbidden" || { echo "Unerlaubt in _site/: $forbidden"; exit 1; }
           done
 
       - uses: actions/configure-pages@v6
