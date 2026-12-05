@@ -3206,6 +3206,76 @@ function playExamReviewAudio(entry, itemIdx, side = "target") {
   playSingleExamReviewSnapshot(snap, side === "chosen" ? "chosen" : "target");
 }
 
+// Konto: Bestwert je Kategorie (zuletzt geprüfte zuerst, höchstens 3); der volle Verlauf steht im Konto-Blatt
+const EXAM_BEST_LIST_LIMIT = 3;
+
+function renderExamBestList(history) {
+  const listEl = document.getElementById("spaceExamBestList");
+  const allBtn = document.getElementById("spaceExamAllBtn");
+  if (allBtn) {
+    allBtn.classList.toggle("hidden", history.length === 0);
+    allBtn.textContent = history.length > 0 ? tf("Alle ({n})", "All ({n})", { n: history.length }) : "";
+  }
+  if (!listEl) return;
+  if (history.length === 0) {
+    listEl.innerHTML = `
+      <div class="account-row account-row-empty">
+        <span class="account-row-tile tile-neutral" aria-hidden="true">${getExamIconSVG("trophy", 20)}</span>
+        <span class="account-row-sub">${escapeHtml(tr(
+          "Noch keine Prüfung abgelegt. Öffne auf dem Startbildschirm eine Kategorie und wähle „Kategorie-Prüfung ablegen“.",
+          "No exams completed yet. Open any category on Home and tap “Take Category Exam”."
+        ))}</span>
+      </div>
+    `;
+    return;
+  }
+
+  const byCategory = new Map();
+  history.forEach(entry => {
+    const key = entry.categoryKey;
+    const pct = Number(entry.percent) || 0;
+    const ts = Number(entry.completedAt) || 0;
+    const cur = byCategory.get(key);
+    if (!cur) {
+      byCategory.set(key, { best: entry, lastAt: ts });
+      return;
+    }
+    cur.lastAt = Math.max(cur.lastAt, ts);
+    const bestPct = Number(cur.best.percent) || 0;
+    if (pct > bestPct || (pct === bestPct && ts > (Number(cur.best.completedAt) || 0))) cur.best = entry;
+  });
+  const rows = [...byCategory.entries()]
+    .sort((a, b) => b[1].lastAt - a[1].lastAt)
+    .slice(0, EXAM_BEST_LIST_LIMIT);
+
+  const bestLabel = tr("Bestwert", "Best");
+  listEl.innerHTML = rows.map(([categoryKey, { best }]) => {
+    const preset = getExamPresetById(best.categoryKey, best.levelId);
+    const levelShort = preset ? tr(preset.title.de, preset.title.en) : tf("Stufe {n}", "Level {n}", { n: best.levelNumber });
+    const pctCls = best.percent >= 80 ? "is-ok" : (best.percent >= 50 ? "is-mid" : "is-low");
+    const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(categoryKey) : "";
+    return `
+      <button type="button" class="account-row account-exam-row" data-open-exam-result="${escapeHtml(best.id)}">
+        ${tile}
+        <span class="account-row-text">
+          <span class="account-row-title">${escapeHtml(getCategoryTitle(categoryKey))}</span>
+          <span class="account-row-sub">${escapeHtml(`${levelShort} · ${formatExamDate(best.completedAt)}`)}</span>
+        </span>
+        <span class="account-exam-score">
+          <span class="exam-history-pct ${pctCls}">${best.percent}%</span>
+          <span class="account-exam-score-label">${escapeHtml(bestLabel)}</span>
+        </span>
+      </button>
+    `;
+  }).join("");
+
+  listEl.querySelectorAll("[data-open-exam-result]").forEach(rowBtn => {
+    rowBtn.addEventListener("click", () => {
+      openExamResultView(rowBtn.dataset.openExamResult, { returnView: "space" });
+    });
+  });
+}
+
 function renderExamHistoryCard() {
   const summaryEl = document.getElementById("spaceExamHistorySummary");
   const listEl = document.getElementById("spaceExamHistoryList");
@@ -3219,6 +3289,7 @@ function renderExamHistoryCard() {
   if (history.length === 0) {
     state.examHistoryClearArmed = false;
   }
+  renderExamBestList(history);
   if (clearBtn) {
     clearBtn.classList.toggle("hidden", history.length === 0);
     clearBtn.classList.toggle("is-armed", Boolean(state.examHistoryClearArmed && history.length > 0));
@@ -3281,6 +3352,8 @@ function renderExamHistoryCard() {
 
   listEl.querySelectorAll("[data-open-exam-result]").forEach(rowBtn => {
     rowBtn.addEventListener("click", () => {
+      // Die Zeilen stehen im Konto-Blatt: erst schließen (ohne history.back), dann wechseln
+      if (typeof dismissAccountSheetForNavigation === "function") dismissAccountSheetForNavigation();
       openExamResultView(rowBtn.dataset.openExamResult, { returnView: "space" });
     });
   });
@@ -3319,4 +3392,5 @@ function confirmClearExamHistory() {
     saveUserProfile(state.profile);
   }
   renderExamHistoryCard();
+  if (typeof closeAccountSheet === "function") closeAccountSheet();
 }

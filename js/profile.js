@@ -282,11 +282,7 @@ function markPracticeStarted() {
 
 function syncHomeQuickMixToggle() {
   const enabled = Boolean(state.profile?.showHomeQuickMixes);
-  document.querySelectorAll("[data-home-mixes]").forEach(btn => {
-    const active = (btn.dataset.homeMixes === "on") === enabled;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  });
+  document.getElementById("homeQuickMixToggle")?.setAttribute("aria-checked", String(enabled));
 }
 
 function setHomeQuickMixesEnabled(enabled) {
@@ -570,6 +566,33 @@ function tickBreakReminder(nowWallMs = Date.now()) {
   }
 }
 
+// „⋯“-Menü einer Mix-Zeile (Teilen per Link/QR-Code, Entfernen); immer nur eines offen
+let _openMixMenuId = null;
+let _mixMenuCloserBound = false;
+
+function closeProfileMixMenu() {
+  if (!_openMixMenuId) return false;
+  _openMixMenuId = null;
+  renderProfileMixes();
+  return true;
+}
+
+function bindProfileMixMenuCloser() {
+  if (_mixMenuCloserBound) return;
+  _mixMenuCloserBound = true;
+  document.addEventListener("click", (ev) => {
+    if (!_openMixMenuId) return;
+    if (ev.target?.closest?.(".account-mix-menu, [data-mix-menu]")) return;
+    closeProfileMixMenu();
+  });
+  document.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Escape" || !_openMixMenuId) return;
+    const btnId = _openMixMenuId;
+    closeProfileMixMenu();
+    document.querySelector(`[data-mix-menu="${CSS.escape(btnId)}"]`)?.focus();
+  });
+}
+
 function renderProfileMixes() {
   syncHomeQuickMixToggle();
   const listEl = document.getElementById("spaceMixList");
@@ -577,10 +600,12 @@ function renderProfileMixes() {
     renderHomeQuickMixBar();
     return;
   }
+  bindProfileMixMenuCloser();
 
   const mixes = state.profile?.mixes || [];
+  if (!mixes.some(m => m.id === _openMixMenuId)) _openMixMenuId = null;
   if (mixes.length === 0) {
-    listEl.innerHTML = `<p class="account-card-sub">${tr("Noch keine eigenen Mixe gespeichert – erstelle oben einen Favoriten.", "No custom mixes saved yet — create a favorite above.")}</p>`;
+    listEl.innerHTML = `<p class="account-row account-row-empty">${escapeHtml(tr("Noch keine eigenen Mixe – stelle unten deinen ersten Favoriten zusammen.", "No custom mixes yet — put together your first favorite below."))}</p>`;
     renderHomeQuickMixBar();
     return;
   }
@@ -588,38 +613,64 @@ function renderProfileMixes() {
   const shareMixLabel = typeof getHomeworkShareActionLabel === "function"
     ? getHomeworkShareActionLabel()
     : tr("Übung teilen", "Share exercise");
+  const removeLabel = tr("Mix entfernen", "Remove mix");
+  const moreLabel = tr("Weitere Aktionen", "More actions");
 
-  listEl.innerHTML = mixes.map(mix => `
-    <div class="account-mix-item" data-mix-id="${escapeHtml(mix.id)}">
-      <div class="account-mix-info">
-        <div class="account-mix-title">${escapeHtml(getLocalizedMixTitle(mix))}</div>
-        <div class="account-mix-meta">${escapeHtml(formatMixSubtitle(mix))}</div>
-      </div>
-      <div class="account-mix-actions">
-        <button type="button" class="btn-tool" data-launch-mix="${escapeHtml(mix.id)}">${tr("▶ Starten", "▶ Start")}</button>
-        <button type="button" class="account-mix-share" data-share-mix="${escapeHtml(mix.id)}" title="${escapeHtml(shareMixLabel)}" aria-label="${escapeHtml(shareMixLabel)}">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7" rx="1"/>
-            <rect x="14" y="3" width="7" height="7" rx="1"/>
-            <rect x="3" y="14" width="7" height="7" rx="1"/>
-            <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/>
-          </svg>
+  listEl.innerHTML = mixes.map(mix => {
+    const id = escapeHtml(mix.id);
+    const title = getLocalizedMixTitle(mix);
+    const isMenuOpen = _openMixMenuId === mix.id;
+    const category = typeof MODE_CATEGORY_MAP !== "undefined" ? MODE_CATEGORY_MAP[mix.mode] : "";
+    return `
+    <div class="account-row account-mix-row${isMenuOpen ? " is-menu-open" : ""}" data-mix-id="${id}">
+      ${getAccountCategoryTileHtml(category)}
+      <span class="account-row-text">
+        <span class="account-row-title">${escapeHtml(title)}</span>
+        <span class="account-row-sub">${escapeHtml(formatMixSubtitle(mix))}</span>
+      </span>
+      <button type="button" class="account-icon-btn is-play" data-launch-mix="${id}" aria-label="${escapeHtml(tf("{name} starten", "Start {name}", { name: title }))}">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      </button>
+      <button type="button" class="account-icon-btn is-ghost" data-mix-menu="${id}" aria-haspopup="menu" aria-expanded="${isMenuOpen}" aria-label="${escapeHtml(`${moreLabel}: ${title}`)}">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+      </button>
+      ${isMenuOpen ? `
+      <div class="account-mix-menu" role="menu">
+        <button type="button" role="menuitem" data-share-mix="${id}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/></svg>
+          <span>${escapeHtml(shareMixLabel)}</span>
         </button>
-        <button type="button" class="account-mix-del" data-delete-mix="${escapeHtml(mix.id)}" title="${tr("Mix entfernen", "Remove mix")}" aria-label="${tr("Mix entfernen", "Remove mix")}">✕</button>
-      </div>
-    </div>
-  `).join("");
+        <button type="button" role="menuitem" class="is-danger" data-delete-mix="${id}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+          <span>${escapeHtml(removeLabel)}</span>
+        </button>
+      </div>` : ""}
+    </div>`;
+  }).join("");
 
   listEl.querySelectorAll("[data-launch-mix]").forEach(btn => {
     btn.addEventListener("click", () => launchProfileMix(btn.dataset.launchMix));
   });
+  listEl.querySelectorAll("[data-mix-menu]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const mixId = btn.dataset.mixMenu;
+      _openMixMenuId = _openMixMenuId === mixId ? null : mixId;
+      renderProfileMixes();
+      if (_openMixMenuId) listEl.querySelector(".account-mix-menu [role=\"menuitem\"]")?.focus();
+    });
+  });
   listEl.querySelectorAll("[data-share-mix]").forEach(btn => {
     btn.addEventListener("click", () => {
+      _openMixMenuId = null;
+      renderProfileMixes();
       if (typeof openHomeworkShareForMix === "function") openHomeworkShareForMix(btn.dataset.shareMix);
     });
   });
   listEl.querySelectorAll("[data-delete-mix]").forEach(btn => {
-    btn.addEventListener("click", () => deleteProfileMix(btn.dataset.deleteMix));
+    btn.addEventListener("click", () => {
+      _openMixMenuId = null;
+      deleteProfileMix(btn.dataset.deleteMix);
+    });
   });
   renderHomeQuickMixBar();
 }
@@ -1201,40 +1252,130 @@ const PROFILE_EDIT_DROPDOWN_KEYS = new Set([
   "profile-title",
   "accessory"
 ]);
-let _spaceProfileEditUserToggled = false;
-
+// Leeres Profil ohne Übung: „Profil bearbeiten“ im Konto hervorheben (früher klappte das Formular automatisch auf)
 function shouldAutoOpenProfileEdit(profile) {
   if (!profile || typeof profile !== "object") return false;
   return !String(profile.name || "").trim() && profile.hasPracticed === false;
 }
 
-function syncSpaceProfileEditDisclosure(options = {}) {
-  const disc = document.getElementById("spaceProfileEditDisclosure");
-  if (!disc) return;
-  if (options.force) {
-    _spaceProfileEditUserToggled = false;
-  } else if (_spaceProfileEditUserToggled) {
-    return;
-  }
-  const shouldOpen = shouldAutoOpenProfileEdit(state.profile);
-  disc.open = shouldOpen;
-  if (!shouldOpen) disc.removeAttribute?.("open");
+// ---------- Konto-Blatt (#accountSheetBackdrop) ----------
+// Ein Fenster für alles, was früher in den Konto-Karten aufklappte: Profil bearbeiten, Meilenstein-Sammlung,
+// Prüfungsverlauf, neuer Mix und Farb-Editor. Die Inhalte bleiben dauerhaft im DOM (IDs unverändert),
+// sichtbar ist nur das Panel der geöffneten Art.
+const ACCOUNT_SHEET_KINDS = ["profile", "achievements", "exams", "mix", "theme"];
+// Titel des Blatts = bereits übersetzter Text aus dem Konto (keine eigenen Übersetzungen nötig)
+const ACCOUNT_SHEET_TITLE_SOURCES = {
+  profile: "#spaceProfileEditBtn span",
+  achievements: "#spaceAchievementsHeading",
+  exams: "#spaceExamHistoryHeading",
+  mix: "#mixNewRowTitle",
+  theme: "#spaceThemesHeading"
+};
+let _accountSheetKind = null;
+
+function getAccountSheetKind() {
+  return _accountSheetKind;
 }
 
-function openSpaceProfileEditDisclosure(scrollToEl) {
-  const disc = document.getElementById("spaceProfileEditDisclosure");
-  if (disc && !disc.open) {
-    disc.open = true;
-    _spaceProfileEditUserToggled = true;
+function openAccountSheet(kind) {
+  if (!ACCOUNT_SHEET_KINDS.includes(kind)) return;
+  const backdrop = document.getElementById("accountSheetBackdrop");
+  if (!backdrop) return;
+  const alreadyOpen = getOpenModalName() === "accountSheet";
+  _accountSheetKind = kind;
+  backdrop.dataset.sheet = kind;
+  backdrop.querySelectorAll("[data-account-sheet-panel]").forEach(panel => {
+    panel.classList.toggle("hidden", panel.dataset.accountSheetPanel !== kind);
+  });
+  const headingEl = document.getElementById("accountSheetHeading");
+  const titleSrc = document.querySelector(ACCOUNT_SHEET_TITLE_SOURCES[kind]);
+  if (headingEl) headingEl.textContent = String(titleSrc?.textContent || "").trim();
+
+  if (kind === "profile") {
+    renderProfileAccountView({ keepMascot: true });
+  } else if (kind === "achievements" && typeof renderSpaceAchievementsCollection === "function") {
+    renderSpaceAchievementsCollection();
+  } else if (kind === "exams" && typeof renderExamHistoryCard === "function") {
+    renderExamHistoryCard();
+  } else if (kind === "mix") {
+    populateMixCreatorControls();
   }
-  if (scrollToEl && typeof scrollToEl.scrollIntoView === "function") {
-    scrollToEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+  if (!alreadyOpen) {
+    setModalVisibility("accountSheet");
+    pushAppHistory("accountSheet");
+  }
+  // Erst nach dem Einblenden zurückscrollen (ausgeblendet merkt sich der Browser die alte Position)
+  const body = backdrop.querySelector(".account-sheet-body");
+  if (body) body.scrollTop = 0;
+}
+
+function closeAccountSheet() {
+  if (getOpenModalName() === "accountSheet") closeActiveModal();
+}
+
+// Vor einem Ansichtswechsel aus dem Blatt heraus: ohne history.back (der Rücksprung käme sonst erst nach dem Wechsel an)
+function dismissAccountSheetForNavigation() {
+  if (getOpenModalName() !== "accountSheet") return;
+  setModalVisibility(null);
+  replaceAppHistory(null);
+}
+
+// Läuft bei jedem Schließen (✕, Escape, Außenklick, „Zurück“) aus setModalVisibility
+function handleAccountSheetHidden() {
+  if (!_accountSheetKind) return;
+  const kind = _accountSheetKind;
+  _accountSheetKind = null;
+  if (state.customThemeEditor?.open) {
+    closeCustomThemeEditor(true);
+  }
+  const openKey = String(_openProfileDropdownKey || "");
+  if (openKey && (PROFILE_EDIT_DROPDOWN_KEYS.has(openKey) || openKey.startsWith("mix-"))) {
+    _openProfileDropdownKey = null;
+    if (kind === "profile") renderProfileAccountView({ keepMascot: true });
+    else renderMixCreatorDropdowns();
+  }
+  if (state.examHistoryClearArmed) {
+    state.examHistoryClearArmed = false;
+    if (typeof renderExamHistoryCard === "function") renderExamHistoryCard();
   }
 }
 
-function renderProfileAccountView() {
+function initAccountSheet() {
+  const backdrop = document.getElementById("accountSheetBackdrop");
+  if (!backdrop) return;
+  document.getElementById("closeAccountSheetBtn")?.addEventListener("click", closeAccountSheet);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeAccountSheet();
+  });
+  // Auslöser im Konto (auch nachträglich gerenderte wie „Sammlung anzeigen“)
+  document.getElementById("viewSpace")?.addEventListener("click", (e) => {
+    const trigger = e.target?.closest?.("[data-account-sheet-open]");
+    if (trigger) openAccountSheet(trigger.dataset.accountSheetOpen);
+  });
+}
+
+// Kategorie-Kachel wie auf der Startseite (gleiches Symbol & gleiche Farbe), für Mixe und Prüfungen
+function getAccountCategoryTileHtml(categoryKey) {
+  const key = /^[a-z-]+$/.test(String(categoryKey || "")) ? categoryKey : "";
+  const src = key ? document.querySelector(`[data-open-category="${key}"] .cat-icon-box`) : null;
+  if (src) {
+    const clone = src.cloneNode(true);
+    clone.classList.add("account-row-tile");
+    clone.setAttribute("aria-hidden", "true");
+    return clone.outerHTML;
+  }
+  return `<span class="account-row-tile tile-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="7" cy="17" r="3"/><circle cx="17" cy="14" r="3"/><path d="M9 17V6l11-3v11h-1.6V5.2L10.6 7.4V17z"/></svg></span>`;
+}
+
+const ACCOUNT_ROW_CHEVRON_SVG = `<svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
+
+function renderProfileAccountView(options = {}) {
   const p = state.profile || createDefaultProfile();
-  rotateMascotSlot("spaceMascotSvg", "idle", true, { slot: "space", forceRotate: true });
+  if (!options.keepMascot) {
+    rotateMascotSlot("spaceMascotSvg", "idle", true, { slot: "space", forceRotate: true });
+  }
+  document.getElementById("spaceProfileEditBtn")?.classList.toggle("is-suggested", shouldAutoOpenProfileEdit(p));
 
   const titleEl = document.getElementById("spaceGreetingTitle");
   const subEl = document.getElementById("spaceGreetingSub");
@@ -1479,21 +1620,21 @@ function getCustomThemeSlotLabel(slotIndex) {
   return tf("Platz {n}", "Slot {n}", { n: (Number(slotIndex) || 0) + 1 });
 }
 
+// Nur wenn dauerhafter Browser-Speicher fehlt (im Farb-Editor); sonst ist alles wie gewohnt lokal gesichert
 function renderCustomThemeStorageHint() {
   const el = document.getElementById("customThemeStorageHint");
   if (!el) return;
   const writable = isCustomThemeStorageWritable();
+  el.classList.toggle("hidden", writable);
   el.textContent = writable
-    ? tr(
-        "Lokal im Browser gespeichert (3 Plätze + .json-Backup im Profil unten). Cloud-Synchronisation folgt in einer späteren Version.",
-        "Saved locally in your browser (3 slots + .json backup below). Cross-device cloud sync is planned for a future version."
-      )
+    ? ""
     : tr(
         "Hinweis: Dauerhafter Browser-Speicher ist hier eingeschränkt – deine 3 Themes gelten für diese Sitzung (über .json unten sicherbar).",
         "Note: Persistent browser storage is restricted here — your 3 custom themes stay active for this session (back up via .json below)."
       );
 }
 
+// Drei Plätze als gleich große Kacheln: belegt = Farbtupfer + Name (Antippen bearbeitet), frei = „+“
 function renderCustomThemeSlots() {
   const listEl = document.getElementById("spaceCustomThemeSlots");
   if (!listEl) return;
@@ -1505,52 +1646,34 @@ function renderCustomThemeSlots() {
     const entry = slots[idx];
     const slotBadge = getCustomThemeSlotLabel(idx);
     if (!entry) {
+      const aria = `${slotBadge}: ${tr("Freier Speicherplatz", "Empty Save Slot")} – ${tr("+ Gestalten", "+ Design")}`;
       return `
-        <div class="custom-theme-slot-card is-empty" data-slot-card="${idx}">
-          <div class="custom-theme-slot-main">
-            <div class="custom-theme-slot-head">
-              <span class="custom-theme-slot-badge">${escapeHtml(slotBadge)}</span>
-              <span class="custom-theme-slot-name">${escapeHtml(tr("Freier Speicherplatz", "Empty Save Slot"))}</span>
-            </div>
-            <div class="custom-theme-slot-sub">${escapeHtml(tr("Noch kein eigenes Theme gespeichert", "No custom theme saved yet"))}</div>
-          </div>
-          <div class="custom-theme-slot-actions">
-            <button type="button" class="btn-tool" data-edit-custom-slot="${idx}">${tr("+ Gestalten", "+ Design")}</button>
-          </div>
-        </div>
+        <button type="button" class="custom-theme-tile is-empty" data-edit-custom-slot="${idx}" aria-label="${escapeHtml(aria)}">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="custom-theme-tile-meta">${escapeHtml(slotBadge)}</span>
+        </button>
       `;
     }
 
     const isActive = activeTheme === entry.id;
-    const sw = entry.paletteMeta?.swatches || [entry.colors.bgBase, entry.colors.sage, entry.colors.peach, entry.colors.lilac];
+    const sw = (entry.paletteMeta?.swatches || [entry.colors.bgBase, entry.colors.sage, entry.colors.peach, entry.colors.lilac]).slice(0, 3);
+    const meta = isActive ? `${slotBadge} · ${tr("Aktiv", "Active")}` : slotBadge;
     return `
-      <div class="custom-theme-slot-card ${isActive ? "active" : ""}" data-slot-card="${idx}">
-        <div class="custom-theme-slot-main">
-          <div class="custom-theme-slot-head">
-            <span class="custom-theme-slot-badge">${escapeHtml(slotBadge)}</span>
-            <span class="custom-theme-slot-name">${escapeHtml(entry.name)}</span>
-            ${isActive ? `<span class="custom-theme-slot-active">${escapeHtml(tr("Aktiv", "Active"))}</span>` : ""}
-          </div>
-          <div class="theme-swatches">
-            ${sw.map(col => `<span class="swatch-dot swatch-dot-checker"><span class="swatch-dot-fill" style="background:${escapeHtml(col)};"></span></span>`).join("")}
-          </div>
-        </div>
-        <div class="custom-theme-slot-actions">
-          <button type="button" class="btn-tool" data-edit-custom-slot="${idx}" title="${escapeHtml(tr("Theme bearbeiten", "Edit theme"))}">${tr("Bearbeiten", "Edit")}</button>
-          <button type="button" class="account-mix-del" data-delete-custom-slot="${idx}" title="${escapeHtml(tr("Theme löschen", "Delete theme"))}" aria-label="${escapeHtml(tr("Theme löschen", "Delete theme"))}">✕</button>
-        </div>
-      </div>
+      <button type="button" class="custom-theme-tile is-filled${isActive ? " is-active" : ""}" data-edit-custom-slot="${idx}" aria-label="${escapeHtml(`${tr("Theme bearbeiten", "Edit theme")}: ${entry.name} (${meta})`)}">
+        <span class="custom-theme-tile-swatches" aria-hidden="true">
+          ${sw.map(col => `<span class="swatch-dot swatch-dot-checker"><span class="swatch-dot-fill" style="background:${escapeHtml(col)};"></span></span>`).join("")}
+        </span>
+        <span class="custom-theme-tile-text">
+          <span class="custom-theme-tile-name">${escapeHtml(entry.name)}</span>
+          <span class="custom-theme-tile-meta">${escapeHtml(meta)}</span>
+        </span>
+      </button>
     `;
   }).join("");
 
   listEl.querySelectorAll("[data-edit-custom-slot]").forEach(btn => {
     btn.addEventListener("click", () => {
       openCustomThemeEditor(parseInt(btn.dataset.editCustomSlot, 10) || 0);
-    });
-  });
-  listEl.querySelectorAll("[data-delete-custom-slot]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      deleteCustomThemeSlot(parseInt(btn.dataset.deleteCustomSlot, 10));
     });
   });
 }
@@ -1846,6 +1969,8 @@ function renderCustomThemeEditor() {
 
   const liveChk = document.getElementById("customThemeLivePreviewChk");
   if (liveChk) liveChk.checked = Boolean(ed.livePreview);
+  // Löschen nur für einen belegten Platz
+  document.getElementById("customThemeDeleteBtn")?.classList.toggle("hidden", !state.profile?.customThemes?.[ed.slotIndex]);
 
   const roleGrid = document.getElementById("customThemeRoleGrid");
   if (roleGrid) {
@@ -1900,11 +2025,12 @@ function renderCustomThemeEditor() {
   }
 }
 
+// Der Farb-Editor lebt im Konto-Blatt; Schließen des Blatts (auf jedem Weg) schließt auch den Editor
 function openCustomThemeEditor(slotIndex = 0) {
   selectCustomThemeEditorSlot(slotIndex);
   state.customThemeEditor.open = true;
   renderCustomThemeEditor();
-  document.getElementById("customThemeEditor")?.scrollIntoView?.({ behavior: "smooth", block: "nearest" });
+  openAccountSheet("theme");
 }
 
 function closeCustomThemeEditor(revertPreview = true) {
@@ -1915,6 +2041,7 @@ function closeCustomThemeEditor(revertPreview = true) {
   if (revertPreview) {
     applyThemeAndAppearance();
   }
+  if (getAccountSheetKind() === "theme") closeAccountSheet();
 }
 
 function saveCustomThemeSlot() {
@@ -1937,6 +2064,7 @@ function saveCustomThemeSlot() {
   ed.activeRole = null;
   rescueColorPickerToHost();
   document.getElementById("customThemeEditor")?.classList.add("hidden");
+  if (getAccountSheetKind() === "theme") closeAccountSheet();
   setThemePreference(entry.id);
   if (typeof recordAchievementEvent === "function") {
     recordAchievementEvent({ type: "personal-style" });
@@ -2830,6 +2958,14 @@ function initProfileImportModal() {
   });
 }
 
+// „Konto zurücksetzen“ ist eine Listen-Zeile mit Symbol: beim Scharfschalten wechselt nur der Text
+function syncResetProfileButtonLabel(armed) {
+  const btn = document.getElementById("resetProfileBtn");
+  const label = document.getElementById("resetProfileBtnLabel");
+  if (label) label.textContent = armed ? tr("Wirklich leeren?", "Confirm reset?") : tr("Konto zurücksetzen", "Reset Account");
+  btn?.classList.toggle("is-confirm-armed", Boolean(armed));
+}
+
 function resetUserProfile() {
   state.profile = createDefaultProfile();
   // Schwächen-Gewichte sind mit dem neuen Profil leer; das Sitzungs-Gedächtnis ebenfalls leeren
@@ -2864,11 +3000,7 @@ function resetUserProfile() {
   applyProfileDisplayChanges();
   renderProfileAccountView();
   renderHomeProfileGreeting();
-  const resetBtn = document.getElementById("resetProfileBtn");
-  if (resetBtn) {
-    resetBtn.textContent = tr("Konto zurücksetzen", "Reset Account");
-    resetBtn.classList.remove("is-confirm-armed");
-  }
+  syncResetProfileButtonLabel(false);
   disarmAppResetConfirm();
   setSettingsAppResetStatus("");
   setSpaceBackupStatus(tr("Lokales Konto auf Standardwerte zurückgesetzt.", "Local account reset to defaults."));
@@ -3024,17 +3156,8 @@ function performFullAppReset() {
   syncPianoSoundControls();
   syncDroneMixControls();
 
-  const backupDisc = document.getElementById("spaceBackupDisclosure");
-  if (backupDisc) {
-    backupDisc.open = false;
-    backupDisc.removeAttribute?.("open");
-  }
-  syncSpaceProfileEditDisclosure({ force: true });
-  const resetBtn = document.getElementById("resetProfileBtn");
-  if (resetBtn) {
-    resetBtn.textContent = tr("Konto zurücksetzen", "Reset Account");
-    resetBtn.classList.remove("is-confirm-armed");
-  }
+  hideProfileExportChooser();
+  syncResetProfileButtonLabel(false);
   disarmAppResetConfirm();
   setSettingsAppResetStatus("");
   const statusEl = document.getElementById("spaceBackupStatus");

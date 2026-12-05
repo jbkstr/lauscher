@@ -1385,371 +1385,152 @@
          ANSICHT 3: BENUTZERKONTO OHNE FORTSCHRITTSZWANG (#viewSpace)
          ===================================================== -->
     <main id="viewSpace" class="view-container hidden">
-
-      <!-- 1. Musiker-Steckbrief & Gefährte -->
-      <section class="account-card account-hero-card">
-        <div class="account-hero-top-row">
-          <span class="k-card-tag tag-sage account-hero-tag" data-i18n="space.localTag">Kein Punktestand</span>
-          <span id="spaceProfileTitleBadge" class="account-title-badge hidden"></span>
-        </div>
-        <!-- Wie die Startseite, aber gespiegelt: Text als Sprechblase links, Lauschebär frei rechts (RTL umgekehrt) -->
+      <!-- 1. Profil: wie die Startseite, aber gespiegelt – Sprechblase links, Lauschebär frei rechts (RTL umgekehrt).
+           Keine Karte um die Blase; „Profil bearbeiten“ öffnet das Konto-Blatt (#accountSheetBackdrop). -->
+      <section class="account-hero" aria-labelledby="spaceGreetingTitle">
         <div class="account-hero-head">
           <div class="account-hero-copy">
+            <span class="account-eyebrow" data-i18n="space.localTag">Kein Punktestand</span>
             <h2 id="spaceGreetingTitle">Dein Musiker-Profil</h2>
             <p id="spaceGreetingSub">Persönliche Vorlieben &amp; entspannte Routinen – ganz ohne Fortschrittsdruck.</p>
+            <div class="account-hero-foot">
+              <span id="spaceProfileTitleBadge" class="account-title-badge hidden"></span>
+              <button id="spaceProfileEditBtn" type="button" class="account-text-link" data-account-sheet-open="profile">
+                <span data-i18n="space.profileEditSummary">Profil bearbeiten</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+              </button>
+            </div>
           </div>
           <div class="account-hero-mascot" id="spaceMascotSvg" aria-hidden="true"></div>
         </div>
-
-        <details class="account-disclosure account-profile-disclosure" id="spaceProfileEditDisclosure">
-          <summary data-i18n="space.profileEditSummary">Profil bearbeiten</summary>
-          <div class="account-disclosure-body">
-            <div class="account-field">
-              <label class="account-label" for="profileNameInput" data-i18n="space.nameLabel">Rufname für die Begrüßung</label>
-              <input id="profileNameInput" class="account-input" type="text" maxlength="24" placeholder="z. B. Dein Name (optional)" data-i18n-placeholder="space.namePlaceholder">
-            </div>
-
-            <div class="account-field">
-              <span class="account-label" id="profileRoleLabel" data-i18n="space.roleLabel">Deine Rolle</span>
-              <div id="profileRoleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-            </div>
-
-            <div class="account-field">
-              <span class="account-label" data-i18n="space.instrumentsLabel">Deine Instrumente</span>
-              <div id="profileInstrumentsGroup" class="profile-multi-dropdown-host"></div>
-            </div>
-
-            <div class="account-field">
-              <span class="account-label" data-i18n="space.focusLabel">Trainings-Schwerpunkte</span>
-              <div id="profileFocusGroup" class="profile-multi-dropdown-host"></div>
-              <div id="spaceFocusSuggestionRow" class="account-focus-suggestion hidden"></div>
-            </div>
-
-            <div id="profileTitleField" class="account-field hidden">
-              <span class="account-label" id="profileTitleLabel">Freigeschalteter Profil-Titel</span>
-              <div id="profileTitleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-            </div>
-
-            <div id="profileAccessoryField" class="account-field hidden">
-              <span class="account-label" data-i18n="space.accessoryLabel">Lauscher-Look</span>
-              <div id="profileAccessoryGroup" class="profile-multi-dropdown-host"></div>
-            </div>
-          </div>
-        </details>
       </section>
 
-      <!-- 2. Übe-Überblick: Kalender & „Gerade knifflig“ (js/practice-insights.js) -->
-      <section class="account-card" id="spaceOverviewCard">
-        <div class="account-card-head">
-          <div>
-            <h3 data-i18n="space.overviewTitle">Dein Übe-Überblick</h3>
-            <p class="account-card-sub" data-i18n="space.overviewSub">Deine Übungstage – lokal auf deinem Gerät, ohne Serien-Druck.</p>
-          </div>
+      <!-- 2. Übe-Überblick: Kalender & Wochenziel (js/practice-insights.js) -->
+      <section class="account-section" id="spaceOverviewCard">
+        <div class="account-sec-head">
+          <h3 data-i18n="space.overviewTitle">Dein Übe-Überblick</h3>
         </div>
-        <p id="spaceOverviewSummary" class="practice-cal-summary"></p>
-        <div id="spacePracticeCalendar" class="practice-cal"></div>
-        <div id="spaceWeeklyGoalWrap" class="space-weekly-goal">
-          <div class="space-weekly-goal-head">
-            <h4 class="space-weekly-goal-title" data-i18n="space.weeklyGoalTitle">Wochenziel</h4>
-            <p class="account-card-sub" data-i18n="space.weeklyGoalSub">Optional: Wie oft möchtest du pro Woche üben? Pausentage sind ausdrücklich okay.</p>
-          </div>
-          <div id="spaceWeeklyGoalProgress" class="weekly-goal-progress hidden">
-            <div class="weekly-goal-progress-row">
-              <span id="spaceWeeklyGoalStatus" class="weekly-goal-status"></span>
+        <div class="account-card account-card-group">
+          <div id="spacePracticeCalendar" class="practice-cal"></div>
+          <div id="spaceWeeklyGoalWrap" class="space-weekly-goal">
+            <div class="space-weekly-goal-head">
+              <div class="space-weekly-goal-copy">
+                <h4 class="space-weekly-goal-title" data-i18n="space.weeklyGoalTitle">Wochenziel</h4>
+                <p id="spaceWeeklyGoalSub" class="account-row-sub" data-i18n="space.weeklyGoalSub">Optional: Wie oft möchtest du pro Woche üben? Pausentage sind ausdrücklich okay.</p>
+                <p id="spaceWeeklyGoalStatus" class="account-row-sub weekly-goal-status hidden"></p>
+              </div>
               <span id="spaceWeeklyGoalBadge" class="weekly-goal-badge hidden"></span>
             </div>
-            <div id="spaceWeeklyGoalDots" class="weekly-goal-dots" aria-hidden="true"></div>
+            <div id="spaceWeeklyGoalProgress" class="weekly-goal-progress hidden">
+              <div id="spaceWeeklyGoalDots" class="weekly-goal-week" aria-hidden="true"></div>
+            </div>
+            <div class="btn-group weekly-goal-group account-segmented" id="spaceWeeklyGoalGroup" role="group" aria-label="Wochenziel in Tagen pro Woche" data-i18n-aria="space.weeklyGoalGroupAria">
+              <button type="button" class="opt-btn active" data-weekly-goal="0" aria-pressed="true" data-i18n="space.intervalHelpOff">Aus</button>
+              <button type="button" class="opt-btn" data-weekly-goal="2" aria-pressed="false">2</button>
+              <button type="button" class="opt-btn" data-weekly-goal="3" aria-pressed="false">3</button>
+              <button type="button" class="opt-btn" data-weekly-goal="4" aria-pressed="false">4</button>
+              <button type="button" class="opt-btn" data-weekly-goal="5" aria-pressed="false">5</button>
+              <button type="button" class="opt-btn" data-weekly-goal="7" aria-pressed="false">7</button>
+            </div>
           </div>
-          <div class="btn-group weekly-goal-group" id="spaceWeeklyGoalGroup" role="group" aria-label="Wochenziel in Tagen pro Woche" data-i18n-aria="space.weeklyGoalGroupAria">
-            <button type="button" class="opt-btn active" data-weekly-goal="0" aria-pressed="true" data-i18n="space.intervalHelpOff">Aus</button>
-            <button type="button" class="opt-btn" data-weekly-goal="2" aria-pressed="false">2</button>
-            <button type="button" class="opt-btn" data-weekly-goal="3" aria-pressed="false">3</button>
-            <button type="button" class="opt-btn" data-weekly-goal="4" aria-pressed="false">4</button>
-            <button type="button" class="opt-btn" data-weekly-goal="5" aria-pressed="false">5</button>
-            <button type="button" class="opt-btn" data-weekly-goal="7" aria-pressed="false">7</button>
-          </div>
-        </div>
-        <div id="spaceTrickyWrap" class="space-tricky hidden">
-          <h4 class="space-tricky-title" data-i18n="space.trickyTitle">Gerade knifflig</h4>
-          <p class="account-card-sub" data-i18n="space.trickySub">Diese Paare verwechselst du gerade öfter. Ein kurzer Vergleich mit 8 Aufgaben hilft.</p>
-          <ul id="spaceTrickyList" class="space-tricky-list"></ul>
         </div>
       </section>
 
-      <!-- 3. Meilensteine (lokal, optional & abschaltbar) -->
-      <section class="account-card" id="spaceAchievementsCard">
-        <div class="account-card-head ach-card-head">
-          <div>
-            <div class="ach-title-row">
-              <h3 data-i18n="space.achievementsTitle">Meilensteine</h3>
-              <span id="spaceAchievementsCountBadge" class="ach-count-badge">0 / 20</span>
-            </div>
-            <p class="account-card-sub" data-i18n="space.achievementsSub">Kleine musikalische Erinnerungen – 100 % lokal, ohne Zwang und jederzeit abschaltbar.</p>
-          </div>
-          <div class="btn-group ach-toggle-group" role="group" aria-label="Meilensteine anzeigen" data-i18n-aria="space.achievementsToggleAria">
-            <button type="button" class="opt-btn active" data-achievements-toggle="on" aria-pressed="true" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn" data-achievements-toggle="off" aria-pressed="false" data-i18n="settings.autoNextOff">Aus</button>
-          </div>
+      <!-- 3. Gerade knifflig: jedes Paar startet den Vergleichs-Drill (nur sichtbar, wenn es Paare gibt) -->
+      <section class="account-section hidden" id="spaceTrickyWrap">
+        <div class="account-sec-head">
+          <h3 data-i18n="space.trickyTitle">Gerade knifflig</h3>
         </div>
-        <p id="spaceAchievementsHiddenNote" class="ach-hidden-note hidden"></p>
+        <ul id="spaceTrickyList" class="account-card account-card-group account-list"></ul>
+      </section>
+
+      <!-- 4. Meilensteine (lokal, optional & per Schalter abschaltbar); Sammlung im Konto-Blatt -->
+      <section class="account-section" id="spaceAchievementsCard">
+        <div class="account-sec-head">
+          <h3><span id="spaceAchievementsHeading" data-i18n="space.achievementsTitle">Meilensteine</span> <span id="spaceAchievementsCountBadge" class="account-count-chip">0 / 20</span></h3>
+          <button type="button" id="spaceAchievementsSwitch" class="account-switch" role="switch" aria-checked="true" aria-label="Meilensteine anzeigen" data-i18n-aria="space.achievementsToggleAria"></button>
+        </div>
+        <p id="spaceAchievementsHiddenNote" class="account-footnote ach-hidden-note hidden"></p>
         <div id="spaceAchievementsBody" class="ach-body"></div>
       </section>
 
-      <!-- 4. Prüfungsverlauf & Bestwerte -->
-      <section class="account-card" id="spaceExamHistoryCard">
-        <div class="account-card-head">
-          <div>
-            <h3 data-i18n="space.examHistoryTitle">Prüfungsverlauf</h3>
-            <p class="account-card-sub" data-i18n="space.examHistorySub">Deine abgeschlossenen Kategorie-Prüfungen &amp; Bestwerte (lokal auf deinem Gerät).</p>
-          </div>
-          <button type="button" class="btn-tool exam-history-clear-btn hidden" id="clearExamHistoryBtn" data-i18n="space.examHistoryClear">Verlauf löschen</button>
+      <!-- 5. Prüfungen: Bestwerte je Kategorie; voller Verlauf im Konto-Blatt -->
+      <section class="account-section" id="spaceExamHistoryCard">
+        <div class="account-sec-head">
+          <h3 id="spaceExamHistoryHeading" data-i18n="space.examHistoryTitle">Prüfungsverlauf</h3>
+          <button type="button" id="spaceExamAllBtn" class="account-text-link hidden" data-account-sheet-open="exams"></button>
         </div>
-
-        <div id="examHistoryClearConfirm" class="exam-history-clear-confirm hidden" role="alertdialog" aria-live="polite">
-          <div class="exam-history-clear-copy">
-            <strong data-i18n="space.examHistoryConfirmTitle">Prüfungsverlauf wirklich löschen?</strong>
-            <span data-i18n="space.examHistoryConfirmSub">Alle gespeicherten Prüfungsergebnisse und Bestwerte werden dauerhaft entfernt.</span>
-          </div>
-          <div class="exam-history-clear-actions">
-            <button type="button" class="btn-tool exam-history-confirm-danger-btn" id="confirmClearExamHistoryBtn" data-i18n="space.examHistoryConfirmBtn">Endgültig löschen</button>
-            <button type="button" class="btn-tool" id="cancelClearExamHistoryBtn" data-i18n="space.examHistoryCancelBtn">Abbrechen</button>
-          </div>
-        </div>
-
-        <div id="spaceExamHistorySummary" class="exam-history-summary"></div>
-        <div id="spaceExamHistoryList" class="exam-history-list"></div>
-        <div id="spaceExamHistoryFooter" class="exam-history-footer hidden">
-          <button type="button" class="btn-tool" id="toggleAllExamHistoryBtn"></button>
-        </div>
+        <div id="spaceExamBestList" class="account-card account-card-group account-list"></div>
       </section>
 
-      <!-- 3. Meine Übe-Mixe (Favoriten zum Direktstart) -->
-      <section class="account-card" id="spaceMixesCard">
-        <div class="account-card-head">
-          <div>
-            <h3 data-i18n="space.mixesTitle">Meine Übe-Mixe</h3>
-            <p class="account-card-sub" data-i18n="space.mixesSub">Persönliche Favoriten-Konfigurationen – direkt startbar, ganz ohne Bewertung.</p>
-          </div>
+      <!-- 6. Meine Übe-Mixe (Favoriten zum Direktstart); neuer Mix im Konto-Blatt -->
+      <section class="account-section" id="spaceMixesCard">
+        <div class="account-sec-head">
+          <h3 data-i18n="space.mixesTitle">Meine Übe-Mixe</h3>
         </div>
-
-        <div class="settings-sub-field account-home-mixes-toggle">
-          <span class="account-label" data-i18n="space.mixesHomeToggleLabel">Schnellstart auf der Startseite anzeigen</span>
-          <div id="homeQuickMixToggleGroup" class="btn-group" role="group" aria-label="Schnellstart auf der Startseite anzeigen" data-i18n-aria="space.mixesHomeToggleLabel">
-            <button type="button" class="opt-btn" data-home-mixes="on" aria-pressed="false" data-i18n="settings.autoNextOn">Ein</button>
-            <button type="button" class="opt-btn active" data-home-mixes="off" aria-pressed="true" data-i18n="settings.autoNextOff">Aus</button>
-          </div>
-        </div>
-
-        <div id="spaceMixList" class="account-mix-list"></div>
-
-        <div class="account-btn-row account-mix-toolbar">
-          <button id="mixToggleCreateBtn" type="button" class="btn-tool" data-i18n="space.mixCreateBtn">+ Neuen Mix erstellen</button>
-          <button id="mixSaveCurrentBtn" type="button" class="btn-tool" data-i18n="space.mixSaveCurrentBtn">Aktuelle Übung merken</button>
-        </div>
-
-        <div id="mixCreatorForm" class="account-mix-form hidden">
-          <div class="account-field">
-            <label class="account-label" for="mixNameInput" data-i18n="space.mixNameLabel">Name des Mixes</label>
-            <input id="mixNameInput" class="account-input" type="text" maxlength="32" placeholder="z. B. Abend-Diktat" data-i18n-placeholder="space.mixNamePlaceholder">
-          </div>
-          <div class="account-field">
-            <span class="account-label" id="mixModeLabel" data-i18n="space.mixModuleLabel">Übungsmodul</span>
-            <div id="mixModeDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-            <select id="mixModeSelect" class="account-select hidden" aria-hidden="true" tabindex="-1"></select>
-          </div>
-          <div class="account-form-grid">
-            <div class="account-field">
-              <span class="account-label" id="mixLevelLabel" data-i18n="space.mixLevelLabel">Stufe / Umfang</span>
-              <div id="mixLevelDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-              <select id="mixLevelSelect" class="account-select hidden" aria-hidden="true" tabindex="-1"></select>
-            </div>
-            <div class="account-field">
-              <span class="account-label" id="mixBpmLabel" data-i18n="space.mixBpmLabel">Tempo</span>
-              <div id="mixBpmDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-              <select id="mixBpmSelect" class="account-select hidden" aria-hidden="true" tabindex="-1">
-                <option value="0" data-i18n="space.mixBpmDefault">Standardtempo</option>
-                <option value="70" data-i18n="space.mixBpm70">70 BPM (Ruhig)</option>
-                <option value="85" data-i18n="space.mixBpm85">85 BPM (Entspannt)</option>
-                <option value="95" data-i18n="space.mixBpm95">95 BPM (Mittel)</option>
-                <option value="110" data-i18n="space.mixBpm110">110 BPM (Flott)</option>
-                <option value="125" data-i18n="space.mixBpm125">125 BPM (Sportlich)</option>
-              </select>
-            </div>
-          </div>
-          <div class="account-btn-row">
-            <button id="mixCreateSaveBtn" type="button" class="btn-primary-action account-action-main" data-i18n="space.mixSaveBtn">Mix speichern</button>
-            <button id="mixCreateCancelBtn" type="button" class="btn-tool" data-i18n="space.mixCancelBtn">Abbrechen</button>
+        <div class="account-card account-card-group">
+          <div id="spaceMixList" class="account-list"></div>
+          <button id="mixToggleCreateBtn" type="button" class="account-row account-row-add" data-account-sheet-open="mix">
+            <span class="account-row-tile tile-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span class="account-row-text">
+              <span id="mixNewRowTitle" class="account-row-title" data-i18n="space.mixNewRowTitle">Neuer Mix</span>
+              <span class="account-row-sub" data-i18n="space.mixNewRowSub">Selbst zusammenstellen oder aktuelle Übung merken</span>
+            </span>
+          </button>
+          <div class="account-row account-row-switch">
+            <span id="spaceHomeMixesLabel" class="account-row-title" data-i18n="space.mixesHomeToggleLabel">Schnellstart auf der Startseite anzeigen</span>
+            <button type="button" id="homeQuickMixToggle" class="account-switch" role="switch" aria-checked="false" aria-labelledby="spaceHomeMixesLabel"></button>
           </div>
         </div>
       </section>
 
-      <!-- 4. Farbdesigner: eigene Themes gestalten (#spaceThemesCard). Ausgewählt werden Themes nur in den
-           App-Einstellungen („Optik & Farbschema“), damit es dafür genau einen Ort gibt. -->
-      <section class="account-card" id="spaceThemesCard">
-        <div class="account-card-head">
-          <div>
-            <h3 data-i18n="space.themesTitle">Farbdesigner</h3>
-            <p class="account-card-sub" data-i18n="space.themesSub">Gestalte bis zu 3 eigene Farbschemas mit R/G/B/A-Farbwähler. Auswählen kannst du sie – wie alle Themes – in den App-Einstellungen unter „Optik &amp; Farbschema“.</p>
-          </div>
+      <!-- 7. Farbdesigner: 3 eigene Plätze als Kacheln; der Editor öffnet im Konto-Blatt. Ausgewählt werden Themes
+           nur in den App-Einstellungen („Optik & Farbschema“), damit es dafür genau einen Ort gibt. -->
+      <section class="account-section" id="spaceThemesCard">
+        <div class="account-sec-head">
+          <h3 id="spaceThemesHeading" data-i18n="space.themesTitle">Farbdesigner</h3>
+          <button id="spaceChooseThemeBtn" type="button" class="account-text-link"><span data-i18n="space.chooseThemeInSettingsBtn">Theme auswählen →</span></button>
         </div>
-
-        <div class="account-field">
-          <span class="account-label" data-i18n="space.customSlotsLabel">Deine 3 eigenen Theme-Plätze</span>
+        <div class="account-card account-card-pad">
           <div id="spaceCustomThemeSlots" class="custom-theme-slots-list"></div>
         </div>
-
-        <div class="account-btn-row account-mix-toolbar">
-          <button id="toggleCustomThemeEditorBtn" type="button" class="btn-tool" data-i18n="space.createCustomThemeBtn">Eigenes Theme kreieren</button>
-          <button id="spaceChooseThemeBtn" type="button" class="btn-tool" data-i18n="space.chooseThemeInSettingsBtn">Theme auswählen →</button>
-        </div>
-        <p id="customThemeStorageHint" class="account-card-sub custom-theme-storage-hint"></p>
-
-        <div id="customThemeEditor" class="account-mix-form theme-editor-panel hidden">
-          <div class="account-field">
-            <span class="account-label" data-i18n="space.editorSlotLabel">Speicherplatz (1–3)</span>
-            <div id="customThemeEditorSlotGroup" class="account-chip-group">
-              <button type="button" class="k-filter-pill active" data-editor-slot="0">Platz 1</button>
-              <button type="button" class="k-filter-pill" data-editor-slot="1">Platz 2</button>
-              <button type="button" class="k-filter-pill" data-editor-slot="2">Platz 3</button>
-            </div>
-          </div>
-
-          <div class="account-form-grid">
-            <div class="account-field">
-              <label class="account-label" for="customThemeNameInput" data-i18n="space.customThemeNameLabel">Name des Themes</label>
-              <input id="customThemeNameInput" class="account-input" type="text" maxlength="28" placeholder="z. B. Studio Warm" data-i18n-placeholder="space.customThemeNamePlaceholder">
-            </div>
-            <div class="account-field">
-              <label class="account-label" for="customThemeTemplateSelect" data-i18n="space.templateLabel">Basis-Vorlage</label>
-              <div class="cp-template-row">
-                <select id="customThemeTemplateSelect" class="account-select">
-                  <option value="waldlichtung-light" data-i18n="space.tplForestLight">Folk • Hell</option>
-                  <option value="waldlichtung-dark" data-i18n="space.tplForestDark">Folk • Dunkel</option>
-                  <option value="morgentau-light" data-i18n="space.tplCoastLight">Klassik • Hell</option>
-                  <option value="morgentau-dark" data-i18n="space.tplCoastDark">Klassik • Dunkel</option>
-                  <option value="abenddaemmerung-light" data-i18n="space.tplDuskLight">Jazz • Hell</option>
-                  <option value="abenddaemmerung-dark" data-i18n="space.tplDuskDark">Jazz • Dunkel</option>
-                  <option value="ambient-light" data-i18n="space.tplAmbientLight">Ambient • Hell</option>
-                  <option value="ambient-dark" data-i18n="space.tplAmbientDark">Ambient • Dunkel</option>
-                  <option value="metal-dark" data-i18n="space.tplMetal">Metal • Dunkel</option>
-                </select>
-                <button id="customThemeLoadTemplateBtn" type="button" class="btn-tool" data-i18n="space.loadTemplateBtn">Laden</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="account-field">
-            <span class="account-label" data-i18n="space.pickRoleLabel">Farben anpassen (Antippen öffnet / schließt Color-Picker)</span>
-            <div id="customThemeRoleGrid" class="theme-role-grid"></div>
-          </div>
-
-          <div id="customThemePickerHost" class="hidden">
-            <div id="rgbaColorPicker" class="rgba-picker-wrap hidden">
-              <div class="rgba-picker-box">
-                <div class="cp-inline-label" data-i18n="space.rgbaPickerLabel">Farbe per Color-Picker (R, G, B, A) anpassen</div>
-                <div class="cp-preview-row">
-                <div class="cp-preview-checker">
-                  <div id="cpPreviewSwatch" class="cp-preview-fill"></div>
-                </div>
-                <div class="cp-preview-info">
-                  <div id="cpActiveRoleName" class="cp-active-role-name">Hintergrund</div>
-                  <div class="cp-readouts">
-                    <code id="cpReadoutRgba" class="cp-code">rgba(250, 247, 242, 1.00)</code>
-                    <code id="cpReadoutHex" class="cp-code">#FAF7F2FF</code>
-                  </div>
-                </div>
-                <label class="cp-native-btn" title="System-Farbwähler" data-i18n-title="space.nativePickerTitle">
-                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L17 11l-4-4z"/><path d="M13 7 4.3 15.7a2 2 0 0 0-.5.9L3 21l4.4-.8a2 2 0 0 0 .9-.5L17 11"/><path d="m11 9 4 4"/></svg>
-                  <input id="cpNativeColorInput" type="color" value="#FAF7F2">
-                </label>
-              </div>
-
-              <div id="cpSvPad" class="cp-sv-pad" role="slider" aria-label="Sättigung und Helligkeit">
-                <div class="cp-sv-white"></div>
-                <div class="cp-sv-black"></div>
-                <div id="cpSvThumb" class="cp-sv-thumb"></div>
-              </div>
-
-              <div class="cp-hue-row">
-                <span class="cp-ch-badge ch-hue" data-i18n="space.hueLabel">Farbton</span>
-                <input id="cpHueSlider" class="cp-range cp-range-hue" type="range" min="0" max="360" step="1" value="38">
-                <span id="cpHueVal" class="cp-hue-val">38°</span>
-              </div>
-
-              <div class="cp-rgba-rows">
-                <div class="cp-channel-row">
-                  <span class="cp-ch-badge ch-r">R</span>
-                  <input id="cpRangeR" class="cp-range" type="range" min="0" max="255" step="1" value="250" aria-label="Rot (R)">
-                  <input id="cpNumR" class="cp-num-input" type="number" min="0" max="255" step="1" value="250" aria-label="Rot Wert">
-                </div>
-                <div class="cp-channel-row">
-                  <span class="cp-ch-badge ch-g">G</span>
-                  <input id="cpRangeG" class="cp-range" type="range" min="0" max="255" step="1" value="247" aria-label="Grün (G)">
-                  <input id="cpNumG" class="cp-num-input" type="number" min="0" max="255" step="1" value="247" aria-label="Grün Wert">
-                </div>
-                <div class="cp-channel-row">
-                  <span class="cp-ch-badge ch-b">B</span>
-                  <input id="cpRangeB" class="cp-range" type="range" min="0" max="255" step="1" value="242" aria-label="Blau (B)">
-                  <input id="cpNumB" class="cp-num-input" type="number" min="0" max="255" step="1" value="242" aria-label="Blau Wert">
-                </div>
-                <div class="cp-channel-row">
-                  <span class="cp-ch-badge ch-a">A</span>
-                  <div class="cp-alpha-slider-wrap">
-                    <div id="cpAlphaTrackFill" class="cp-alpha-track-fill"></div>
-                    <input id="cpRangeA" class="cp-range cp-range-alpha" type="range" min="0" max="100" step="1" value="100" aria-label="Deckkraft / Alpha (A)">
-                  </div>
-                  <input id="cpNumA" class="cp-num-input" type="number" min="0" max="1" step="0.01" value="1.00" aria-label="Alpha Wert">
-                </div>
-              </div>
-            </div>
-          </div>
-          </div>
-
-          <div id="customThemeMiniPreview" class="theme-mini-preview"></div>
-
-          <label class="cp-live-check">
-            <input id="customThemeLivePreviewChk" type="checkbox" checked>
-            <span data-i18n="space.livePreviewLabel">Live in der App ansehen</span>
-          </label>
-
-          <div class="account-btn-row">
-            <button id="customThemeSaveBtn" type="button" class="btn-primary-action account-action-main" data-i18n="space.saveCustomThemeBtn">Theme speichern &amp; aktivieren</button>
-            <button id="customThemeCancelBtn" type="button" class="btn-tool" data-i18n="space.cancelCustomThemeBtn">Schließen</button>
-          </div>
-        </div>
       </section>
 
-      <!-- 5. Lokal-Konto & Datensicherung (kompakt einklappbar) -->
-      <section class="account-card">
-        <div class="account-card-head">
-          <div>
-            <h3 data-i18n="space.backupTitle">Lokal &amp; Privat</h3>
-            <p class="account-card-sub" data-i18n="space.backupSub">Kein Server, kein Tracking – deine Vorlieben &amp; Prüfungen bleiben lokal und lassen sich als Datei sichern.</p>
-          </div>
+      <!-- 8. Lokal & Privat: Datensicherung als Aktionsliste -->
+      <section class="account-section" id="spaceBackupCard">
+        <div class="account-sec-head">
+          <h3 data-i18n="space.backupTitle">Lokal &amp; Privat</h3>
         </div>
-
         <p id="spaceStorageHint" class="account-storage-hint hidden" data-i18n="space.safariStorageHint">Hinweis für Safari: iOS löscht lokale Daten von Webseiten, die 7 Tage lang nicht geöffnet wurden. Sichere dein Profil ab und zu. Als App auf dem Home-Bildschirm („Teilen → Zum Home-Bildschirm“) bleiben die Daten erhalten – sie startet aber mit eigenem Speicher, also vorher Profil sichern und dort laden.</p>
-
-        <details class="account-disclosure" id="spaceBackupDisclosure">
-          <summary data-i18n="space.backupDisclosureSummary">Datensicherung &amp; Konto zurücksetzen</summary>
-          <div class="account-disclosure-body">
-            <p class="account-backup-contents" data-i18n="space.backupContents">„Profil sichern“ speichert alles für einen Gerätewechsel in einer Datei: Profil, Übungsstand, Prüfungsverlauf, Meilensteine und Darstellung.</p>
-            <div class="account-btn-row account-backup-row">
-              <button id="exportProfileBtn" type="button" class="btn-tool" data-i18n="space.exportBtn">Profil sichern</button>
-              <button id="importProfileBtn" type="button" class="btn-tool" data-i18n="space.importBtn">Profil laden</button>
-              <button id="resetProfileBtn" type="button" class="btn-tool account-btn-danger" data-i18n="space.resetBtn">Konto zurücksetzen</button>
+        <div class="account-card account-card-group">
+          <button id="exportProfileBtn" type="button" class="account-row account-row-action">
+            <span class="account-row-tile tile-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+            <span class="account-row-title" data-i18n="space.exportBtn">Profil sichern</span>
+            <svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <div id="spaceBackupExportChooser" class="account-export-chooser hidden">
+            <span class="account-export-chooser-hint" data-i18n="space.exportChooseHint">Wie möchtest du dein Profil sichern?</span>
+            <div class="account-btn-row">
+              <button id="exportSaveLocalBtn" type="button" class="btn-tool account-export-local-btn" data-i18n="space.exportSaveLocalBtn">Auf Gerät speichern</button>
+              <button id="exportShareBtn" type="button" class="btn-tool" data-i18n="space.exportShareBtn">Teilen …</button>
             </div>
-            <div id="spaceBackupExportChooser" class="account-export-chooser hidden">
-              <span class="account-export-chooser-hint" data-i18n="space.exportChooseHint">Wie möchtest du dein Profil sichern?</span>
-              <div class="account-btn-row">
-                <button id="exportSaveLocalBtn" type="button" class="btn-tool account-export-local-btn" data-i18n="space.exportSaveLocalBtn">Auf Gerät speichern</button>
-                <button id="exportShareBtn" type="button" class="btn-tool" data-i18n="space.exportShareBtn">Teilen …</button>
-              </div>
-            </div>
-            <input id="importProfileFile" type="file" accept=".json,application/json" class="hidden">
           </div>
-        </details>
+          <button id="importProfileBtn" type="button" class="account-row account-row-action">
+            <span class="account-row-tile tile-neutral" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg></span>
+            <span class="account-row-title" data-i18n="space.importBtn">Profil laden</span>
+            <svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button id="resetProfileBtn" type="button" class="account-row account-row-action is-danger">
+            <span class="account-row-tile tile-danger" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg></span>
+            <span id="resetProfileBtnLabel" class="account-row-title" data-i18n="space.resetBtn">Konto zurücksetzen</span>
+          </button>
+          <input id="importProfileFile" type="file" accept=".json,application/json" class="hidden">
+        </div>
         <p id="spaceBackupStatus" class="account-status-msg hidden" role="status" aria-live="polite"></p>
+        <p class="account-footnote account-privacy-note">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span><span data-i18n="space.backupSub">Kein Server, kein Tracking – deine Vorlieben &amp; Prüfungen bleiben lokal und lassen sich als Datei sichern.</span> <span data-i18n="space.backupContents">„Profil sichern“ speichert alles für einen Gerätewechsel in einer Datei: Profil, Übungsstand, Prüfungsverlauf, Meilensteine und Darstellung.</span></span>
+        </p>
       </section>
 
     </main>
@@ -3687,6 +3468,226 @@
             <button type="submit" id="explorerPinSubmitBtn" class="btn-primary-action" data-i18n="explorer.pinSubmitBtn">Entsperren</button>
           </div>
         </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Konto-Blatt: Profil bearbeiten, Meilenstein-Sammlung, Prüfungsverlauf, neuer Mix & Farb-Editor (js/profile.js, openAccountSheet) -->
+  <div id="accountSheetBackdrop" class="modal-backdrop modal-hidden account-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountSheetHeading">
+    <div class="modal-dialog account-sheet-dialog">
+      <div class="modal-header">
+        <h3 id="accountSheetHeading"></h3>
+        <button id="closeAccountSheetBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+      </div>
+      <div class="modal-body account-sheet-body">
+        <div class="account-sheet-panel hidden" data-account-sheet-panel="profile">
+        <div class="account-field">
+          <label class="account-label" for="profileNameInput" data-i18n="space.nameLabel">Rufname für die Begrüßung</label>
+          <input id="profileNameInput" class="account-input" type="text" maxlength="24" placeholder="z. B. Dein Name (optional)" data-i18n-placeholder="space.namePlaceholder">
+        </div>
+
+        <div class="account-field">
+          <span class="account-label" id="profileRoleLabel" data-i18n="space.roleLabel">Deine Rolle</span>
+          <div id="profileRoleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+        </div>
+
+        <div class="account-field">
+          <span class="account-label" data-i18n="space.instrumentsLabel">Deine Instrumente</span>
+          <div id="profileInstrumentsGroup" class="profile-multi-dropdown-host"></div>
+        </div>
+
+        <div class="account-field">
+          <span class="account-label" data-i18n="space.focusLabel">Trainings-Schwerpunkte</span>
+          <div id="profileFocusGroup" class="profile-multi-dropdown-host"></div>
+          <div id="spaceFocusSuggestionRow" class="account-focus-suggestion hidden"></div>
+        </div>
+
+        <div id="profileTitleField" class="account-field hidden">
+          <span class="account-label" id="profileTitleLabel">Freigeschalteter Profil-Titel</span>
+          <div id="profileTitleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+        </div>
+
+        <div id="profileAccessoryField" class="account-field hidden">
+          <span class="account-label" data-i18n="space.accessoryLabel">Lauscher-Look</span>
+          <div id="profileAccessoryGroup" class="profile-multi-dropdown-host"></div>
+        </div>
+        </div>
+        <div class="account-sheet-panel hidden" data-account-sheet-panel="achievements">
+          <div id="spaceAchievementsCollection" class="ach-collection"></div>
+        </div>
+        <div class="account-sheet-panel hidden" data-account-sheet-panel="exams">
+          <div id="spaceExamHistorySummary" class="exam-history-summary"></div>
+          <div id="spaceExamHistoryList" class="exam-history-list"></div>
+          <div id="spaceExamHistoryFooter" class="exam-history-footer hidden">
+            <button type="button" class="btn-tool" id="toggleAllExamHistoryBtn"></button>
+          </div>
+          <div id="examHistoryClearConfirm" class="exam-history-clear-confirm hidden" role="alertdialog" aria-live="polite">
+            <div class="exam-history-clear-copy">
+              <strong data-i18n="space.examHistoryConfirmTitle">Prüfungsverlauf wirklich löschen?</strong>
+              <span data-i18n="space.examHistoryConfirmSub">Alle gespeicherten Prüfungsergebnisse und Bestwerte werden dauerhaft entfernt.</span>
+            </div>
+            <div class="exam-history-clear-actions">
+              <button type="button" class="btn-tool exam-history-confirm-danger-btn" id="confirmClearExamHistoryBtn" data-i18n="space.examHistoryConfirmBtn">Endgültig löschen</button>
+              <button type="button" class="btn-tool" id="cancelClearExamHistoryBtn" data-i18n="space.examHistoryCancelBtn">Abbrechen</button>
+            </div>
+          </div>
+          <div class="account-sheet-actions">
+            <button type="button" class="btn-tool account-btn-danger exam-history-clear-btn hidden" id="clearExamHistoryBtn" data-i18n="space.examHistoryClear">Verlauf löschen</button>
+          </div>
+        </div>
+        <div class="account-sheet-panel hidden" data-account-sheet-panel="mix">
+        <div id="mixCreatorForm" class="account-mix-form">
+          <div class="account-field">
+            <label class="account-label" for="mixNameInput" data-i18n="space.mixNameLabel">Name des Mixes</label>
+            <input id="mixNameInput" class="account-input" type="text" maxlength="32" placeholder="z. B. Abend-Diktat" data-i18n-placeholder="space.mixNamePlaceholder">
+          </div>
+          <div class="account-field">
+            <span class="account-label" id="mixModeLabel" data-i18n="space.mixModuleLabel">Übungsmodul</span>
+            <div id="mixModeDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+            <select id="mixModeSelect" class="account-select hidden" aria-hidden="true" tabindex="-1"></select>
+          </div>
+          <div class="account-form-grid">
+            <div class="account-field">
+              <span class="account-label" id="mixLevelLabel" data-i18n="space.mixLevelLabel">Stufe / Umfang</span>
+              <div id="mixLevelDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+              <select id="mixLevelSelect" class="account-select hidden" aria-hidden="true" tabindex="-1"></select>
+            </div>
+            <div class="account-field">
+              <span class="account-label" id="mixBpmLabel" data-i18n="space.mixBpmLabel">Tempo</span>
+              <div id="mixBpmDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+              <select id="mixBpmSelect" class="account-select hidden" aria-hidden="true" tabindex="-1">
+                <option value="0" data-i18n="space.mixBpmDefault">Standardtempo</option>
+                <option value="70" data-i18n="space.mixBpm70">70 BPM (Ruhig)</option>
+                <option value="85" data-i18n="space.mixBpm85">85 BPM (Entspannt)</option>
+                <option value="95" data-i18n="space.mixBpm95">95 BPM (Mittel)</option>
+                <option value="110" data-i18n="space.mixBpm110">110 BPM (Flott)</option>
+                <option value="125" data-i18n="space.mixBpm125">125 BPM (Sportlich)</option>
+              </select>
+            </div>
+          </div>
+          <div class="account-sheet-actions">
+            <button id="mixCreateSaveBtn" type="button" class="btn-primary-action account-action-main" data-i18n="space.mixSaveBtn">Mix speichern</button>
+            <button id="mixSaveCurrentBtn" type="button" class="btn-tool" data-i18n="space.mixSaveCurrentBtn">Aktuelle Übung merken</button>
+          </div>
+        </div>
+        </div>
+        <div class="account-sheet-panel hidden" data-account-sheet-panel="theme">
+        <div id="customThemeEditor" class="account-mix-form theme-editor-panel hidden">
+          <div class="account-field">
+            <span class="account-label" data-i18n="space.editorSlotLabel">Speicherplatz (1–3)</span>
+            <div id="customThemeEditorSlotGroup" class="account-chip-group">
+              <button type="button" class="k-filter-pill active" data-editor-slot="0">Platz 1</button>
+              <button type="button" class="k-filter-pill" data-editor-slot="1">Platz 2</button>
+              <button type="button" class="k-filter-pill" data-editor-slot="2">Platz 3</button>
+            </div>
+          </div>
+
+          <div class="account-form-grid">
+            <div class="account-field">
+              <label class="account-label" for="customThemeNameInput" data-i18n="space.customThemeNameLabel">Name des Themes</label>
+              <input id="customThemeNameInput" class="account-input" type="text" maxlength="28" placeholder="z. B. Studio Warm" data-i18n-placeholder="space.customThemeNamePlaceholder">
+            </div>
+            <div class="account-field">
+              <label class="account-label" for="customThemeTemplateSelect" data-i18n="space.templateLabel">Basis-Vorlage</label>
+              <div class="cp-template-row">
+                <select id="customThemeTemplateSelect" class="account-select">
+                  <option value="waldlichtung-light" data-i18n="space.tplForestLight">Folk • Hell</option>
+                  <option value="waldlichtung-dark" data-i18n="space.tplForestDark">Folk • Dunkel</option>
+                  <option value="morgentau-light" data-i18n="space.tplCoastLight">Klassik • Hell</option>
+                  <option value="morgentau-dark" data-i18n="space.tplCoastDark">Klassik • Dunkel</option>
+                  <option value="abenddaemmerung-light" data-i18n="space.tplDuskLight">Jazz • Hell</option>
+                  <option value="abenddaemmerung-dark" data-i18n="space.tplDuskDark">Jazz • Dunkel</option>
+                  <option value="ambient-light" data-i18n="space.tplAmbientLight">Ambient • Hell</option>
+                  <option value="ambient-dark" data-i18n="space.tplAmbientDark">Ambient • Dunkel</option>
+                  <option value="metal-dark" data-i18n="space.tplMetal">Metal • Dunkel</option>
+                </select>
+                <button id="customThemeLoadTemplateBtn" type="button" class="btn-tool" data-i18n="space.loadTemplateBtn">Laden</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="account-field">
+            <span class="account-label" data-i18n="space.pickRoleLabel">Farben anpassen (Antippen öffnet / schließt Color-Picker)</span>
+            <div id="customThemeRoleGrid" class="theme-role-grid"></div>
+          </div>
+
+          <div id="customThemePickerHost" class="hidden">
+            <div id="rgbaColorPicker" class="rgba-picker-wrap hidden">
+              <div class="rgba-picker-box">
+                <div class="cp-inline-label" data-i18n="space.rgbaPickerLabel">Farbe per Color-Picker (R, G, B, A) anpassen</div>
+                <div class="cp-preview-row">
+                <div class="cp-preview-checker">
+                  <div id="cpPreviewSwatch" class="cp-preview-fill"></div>
+                </div>
+                <div class="cp-preview-info">
+                  <div id="cpActiveRoleName" class="cp-active-role-name">Hintergrund</div>
+                  <div class="cp-readouts">
+                    <code id="cpReadoutRgba" class="cp-code">rgba(250, 247, 242, 1.00)</code>
+                    <code id="cpReadoutHex" class="cp-code">#FAF7F2FF</code>
+                  </div>
+                </div>
+                <label class="cp-native-btn" title="System-Farbwähler" data-i18n-title="space.nativePickerTitle">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L17 11l-4-4z"/><path d="M13 7 4.3 15.7a2 2 0 0 0-.5.9L3 21l4.4-.8a2 2 0 0 0 .9-.5L17 11"/><path d="m11 9 4 4"/></svg>
+                  <input id="cpNativeColorInput" type="color" value="#FAF7F2">
+                </label>
+              </div>
+
+              <div id="cpSvPad" class="cp-sv-pad" role="slider" aria-label="Sättigung und Helligkeit">
+                <div class="cp-sv-white"></div>
+                <div class="cp-sv-black"></div>
+                <div id="cpSvThumb" class="cp-sv-thumb"></div>
+              </div>
+
+              <div class="cp-hue-row">
+                <span class="cp-ch-badge ch-hue" data-i18n="space.hueLabel">Farbton</span>
+                <input id="cpHueSlider" class="cp-range cp-range-hue" type="range" min="0" max="360" step="1" value="38">
+                <span id="cpHueVal" class="cp-hue-val">38°</span>
+              </div>
+
+              <div class="cp-rgba-rows">
+                <div class="cp-channel-row">
+                  <span class="cp-ch-badge ch-r">R</span>
+                  <input id="cpRangeR" class="cp-range" type="range" min="0" max="255" step="1" value="250" aria-label="Rot (R)">
+                  <input id="cpNumR" class="cp-num-input" type="number" min="0" max="255" step="1" value="250" aria-label="Rot Wert">
+                </div>
+                <div class="cp-channel-row">
+                  <span class="cp-ch-badge ch-g">G</span>
+                  <input id="cpRangeG" class="cp-range" type="range" min="0" max="255" step="1" value="247" aria-label="Grün (G)">
+                  <input id="cpNumG" class="cp-num-input" type="number" min="0" max="255" step="1" value="247" aria-label="Grün Wert">
+                </div>
+                <div class="cp-channel-row">
+                  <span class="cp-ch-badge ch-b">B</span>
+                  <input id="cpRangeB" class="cp-range" type="range" min="0" max="255" step="1" value="242" aria-label="Blau (B)">
+                  <input id="cpNumB" class="cp-num-input" type="number" min="0" max="255" step="1" value="242" aria-label="Blau Wert">
+                </div>
+                <div class="cp-channel-row">
+                  <span class="cp-ch-badge ch-a">A</span>
+                  <div class="cp-alpha-slider-wrap">
+                    <div id="cpAlphaTrackFill" class="cp-alpha-track-fill"></div>
+                    <input id="cpRangeA" class="cp-range cp-range-alpha" type="range" min="0" max="100" step="1" value="100" aria-label="Deckkraft / Alpha (A)">
+                  </div>
+                  <input id="cpNumA" class="cp-num-input" type="number" min="0" max="1" step="0.01" value="1.00" aria-label="Alpha Wert">
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+
+          <div id="customThemeMiniPreview" class="theme-mini-preview"></div>
+
+          <label class="cp-live-check">
+            <input id="customThemeLivePreviewChk" type="checkbox" checked>
+            <span data-i18n="space.livePreviewLabel">Live in der App ansehen</span>
+          </label>
+
+          <p id="customThemeStorageHint" class="account-footnote custom-theme-storage-hint hidden"></p>
+
+          <div class="account-sheet-actions">
+            <button id="customThemeSaveBtn" type="button" class="btn-primary-action account-action-main" data-i18n="space.saveCustomThemeBtn">Theme speichern &amp; aktivieren</button>
+            <button id="customThemeDeleteBtn" type="button" class="btn-tool account-btn-danger hidden" data-i18n="space.deleteCustomThemeBtn">Theme löschen</button>
+          </div>
+        </div>
+        </div>
       </div>
     </div>
   </div>

@@ -8213,6 +8213,43 @@ registerColocatedPhrases({
     pl: "Dni ćwiczeń w tym miesiącu: {n}", uk: "Днів занять цього місяця: {n}", ur: "اس مہینے مشق کے دن: {n}",
     tr: "Bu ay çalışılan günler: {n}", ar: "أيام التمرّن هذا الشهر: {n}"
   },
+  "Übungstage: {days} · Aufgaben: {tasks}": {
+    fr: "Jours d’entraînement : {days} · Exercices : {tasks}", es: "Días de práctica: {days} · Ejercicios: {tasks}",
+    it: "Giorni di pratica: {days} · Esercizi: {tasks}", pl: "Dni ćwiczeń: {days} · Zadania: {tasks}",
+    uk: "Днів занять: {days} · Завдань: {tasks}", ur: "مشق کے دن: {days} · مشقیں: {tasks}",
+    tr: "Çalışılan günler: {days} · Görevler: {tasks}", ar: "أيام التمرّن: {days} · المهام: {tasks}"
+  },
+  "Vergleich mit {n} Aufgaben": {
+    fr: "Comparaison en {n} exercices", es: "Comparación con {n} ejercicios", it: "Confronto con {n} esercizi",
+    pl: "Porównanie w {n} zadaniach", uk: "Порівняння в {n} завданнях", ur: "{n} مشقوں میں موازنہ",
+    tr: "{n} görevle karşılaştırma", ar: "مقارنة عبر {n} مهام"
+  },
+  "Bestwert": {
+    fr: "Meilleur", es: "Mejor", it: "Migliore", pl: "Najlepszy",
+    uk: "Найкраще", ur: "بہترین", tr: "En iyi", ar: "الأفضل"
+  },
+  "Alle ({n})": {
+    fr: "Tout ({n})", es: "Todo ({n})", it: "Tutti ({n})", pl: "Wszystkie ({n})",
+    uk: "Усі ({n})", ur: "سب ({n})", tr: "Tümü ({n})", ar: "الكل ({n})"
+  },
+  "{name} starten": {
+    fr: "Lancer {name}", es: "Iniciar {name}", it: "Avvia {name}", pl: "Uruchom {name}",
+    uk: "Запустити {name}", ur: "{name} شروع کریں", tr: "{name} başlat", ar: "بدء {name}"
+  },
+  "Weitere Aktionen": {
+    fr: "Autres actions", es: "Más acciones", it: "Altre azioni", pl: "Więcej działań",
+    uk: "Інші дії", ur: "مزید اقدامات", tr: "Diğer işlemler", ar: "إجراءات أخرى"
+  },
+  "Noch keine eigenen Mixe – stelle unten deinen ersten Favoriten zusammen.": {
+    fr: "Pas encore de mix personnel – compose ton premier favori ci-dessous.",
+    es: "Aún no tienes mezclas propias: crea abajo tu primer favorito.",
+    it: "Ancora nessun mix personale – crea qui sotto il tuo primo preferito.",
+    pl: "Nie masz jeszcze własnych miksów – utwórz poniżej swój pierwszy ulubiony.",
+    uk: "Ще немає власних міксів – створи нижче свій перший улюблений.",
+    ur: "ابھی کوئی اپنا مکس نہیں – نیچے اپنا پہلا پسندیدہ مکس بنائیں۔",
+    tr: "Henüz kendi karışımın yok – ilk favorini aşağıda oluştur.",
+    ar: "لا توجد خلطات خاصة بعد – أنشئ مفضّلتك الأولى في الأسفل."
+  },
   "Übungstage: {n}": {
     fr: "Jours d’entraînement : {n}", es: "Días de práctica: {n}", it: "Giorni di pratica: {n}",
     pl: "Dni ćwiczeń: {n}", uk: "Днів занять: {n}", ur: "مشق کے دن: {n}",

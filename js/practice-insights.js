@@ -351,7 +351,6 @@ function getPracticeDayLevel(count) {
 
 function renderPracticeCalendar() {
   const host = document.getElementById("spacePracticeCalendar");
-  const summaryEl = document.getElementById("spaceOverviewSummary");
   if (!host) return;
   const stats = state?.profile?.achievements?.stats || {};
   const days = new Set(Array.isArray(stats.practiceDays) ? stats.practiceDays : []);
@@ -370,6 +369,7 @@ function renderPracticeCalendar() {
 
   const monthLabel = formatPracticeCalendarDate(monthStart, { month: "long", year: "numeric" });
   let practicedInMonth = 0;
+  let tasksInMonth = 0;
   const cells = [];
   for (let i = 0; i < leading; i++) cells.push(`<span class="practice-cal-day is-empty" aria-hidden="true"></span>`);
   for (let d = 1; d <= daysInMonth; d++) {
@@ -379,6 +379,7 @@ function renderPracticeCalendar() {
     const practiced = days.has(key);
     const count = Number(counts[key]) || 0;
     if (practiced) practicedInMonth += 1;
+    tasksInMonth += count;
     const level = practiced ? getPracticeDayLevel(count) : 0;
     const dateLabel = formatPracticeCalendarDate(date, { weekday: "long", day: "numeric", month: "long" });
     const detail = practiced
@@ -406,11 +407,19 @@ function renderPracticeCalendar() {
 
   const isCurrentMonth = _practiceCalendarMonthOffset === 0;
   const isOldest = _practiceCalendarMonthOffset <= -PRACTICE_CALENDAR_MAX_MONTHS_BACK;
+  // Kopf: Monat + Zusammenfassung links, Blätter-Knöpfe rechts
+  const summary = tasksInMonth > 0
+    ? tf("Übungstage: {days} · Aufgaben: {tasks}", "Practice days: {days} · Tasks: {tasks}", { days: practicedInMonth, tasks: tasksInMonth })
+    : tf("Übungstage: {n}", "Practice days: {n}", { n: practicedInMonth });
+  const chevron = (dir) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir < 0 ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6"}"/></svg>`;
   host.innerHTML = `
     <div class="practice-cal-nav">
-      <button type="button" class="practice-cal-nav-btn" data-practice-cal-step="-1" aria-label="${escapeHtml(tr("Vorheriger Monat", "Previous month"))}"${isOldest ? " disabled" : ""}><span aria-hidden="true">‹</span></button>
-      <span class="practice-cal-month" aria-live="polite">${escapeHtml(monthLabel)}</span>
-      <button type="button" class="practice-cal-nav-btn" data-practice-cal-step="1" aria-label="${escapeHtml(tr("Nächster Monat", "Next month"))}"${isCurrentMonth ? " disabled" : ""}><span aria-hidden="true">›</span></button>
+      <span class="practice-cal-titles" aria-live="polite">
+        <span class="practice-cal-month">${escapeHtml(monthLabel)}</span>
+        <span class="practice-cal-summary">${escapeHtml(summary)}</span>
+      </span>
+      <button type="button" class="practice-cal-nav-btn" data-practice-cal-step="-1" aria-label="${escapeHtml(tr("Vorheriger Monat", "Previous month"))}"${isOldest ? " disabled" : ""}>${chevron(-1)}</button>
+      <button type="button" class="practice-cal-nav-btn" data-practice-cal-step="1" aria-label="${escapeHtml(tr("Nächster Monat", "Next month"))}"${isCurrentMonth ? " disabled" : ""}>${chevron(1)}</button>
     </div>
     <div class="practice-cal-grid" role="grid" aria-label="${escapeHtml(monthLabel)}">
       <div class="practice-cal-row" role="row">${heads}</div>
@@ -424,12 +433,6 @@ function renderPracticeCalendar() {
       host.querySelector(`[data-practice-cal-step="${btn.dataset.practiceCalStep}"]:not([disabled])`)?.focus();
     });
   });
-
-  if (summaryEl) {
-    summaryEl.textContent = isCurrentMonth
-      ? tf("Übungstage diesen Monat: {n}", "Practice days this month: {n}", { n: practicedInMonth })
-      : tf("Übungstage: {n}", "Practice days: {n}", { n: practicedInMonth });
-  }
 }
 
 function renderSpaceTrickyList() {
@@ -443,17 +446,21 @@ function renderSpaceTrickyList() {
     return;
   }
   const action = tr("Vergleichen", "Compare");
+  const drillHint = tf("Vergleich mit {n} Aufgaben", "Comparison with {n} tasks", { n: FOCUS_DRILL_TASKS });
   list.innerHTML = spots.map((spot, idx) => {
     const labels = getTrickySpotLabels(spot);
     if (!labels) return "";
     const pair = getTrickySpotPairText(labels);
     return `
-      <li class="space-tricky-item">
-        <span class="space-tricky-copy">
-          <span class="space-tricky-pair">${escapeHtml(pair)}</span>
-          <span class="space-tricky-context">${escapeHtml(labels.exercise)}</span>
-        </span>
-        <button type="button" class="btn-tool space-tricky-btn" data-tricky-idx="${idx}" aria-label="${escapeHtml(`${action}: ${pair}`)}">${escapeHtml(action)}</button>
+      <li>
+        <button type="button" class="account-row account-tricky-row" data-tricky-idx="${idx}" aria-label="${escapeHtml(`${action}: ${pair}`)}">
+          <span class="account-row-tile tile-peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg></span>
+          <span class="account-row-text">
+            <span class="account-row-title">${escapeHtml(pair)}</span>
+            <span class="account-row-sub">${escapeHtml(`${labels.exercise} · ${drillHint}`)}</span>
+          </span>
+          <svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+        </button>
       </li>`;
   }).join("");
   list.querySelectorAll("[data-tricky-idx]").forEach(btn => {
@@ -526,14 +533,17 @@ function renderSpaceWeeklyGoal() {
   const badgeEl = document.getElementById("spaceWeeklyGoalBadge");
   const dotsEl = document.getElementById("spaceWeeklyGoalDots");
 
+  const subEl = document.getElementById("spaceWeeklyGoalSub");
   if (goal > 0) {
     const week = getCurrentWeekPracticeStats();
     const reached = week.practicedCount >= goal;
+    if (subEl) subEl.classList.add("hidden");
     if (progressEl) {
       progressEl.classList.remove("hidden");
       progressEl.classList.toggle("is-reached", reached);
     }
     if (statusEl) {
+      statusEl.classList.remove("hidden");
       statusEl.textContent = tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal} days", {
         done: week.practicedCount,
         goal
@@ -544,17 +554,21 @@ function renderSpaceWeeklyGoal() {
       badgeEl.classList.toggle("hidden", !reached);
     }
     if (dotsEl) {
-      const filled = Math.min(week.practicedCount, goal);
-      dotsEl.innerHTML = Array.from({ length: goal }, (_, idx) =>
-        `<span class="weekly-goal-dot${idx < filled ? " is-filled" : ""}" aria-hidden="true"></span>`
+      // Sieben Balken für die laufende Woche: geübte Tage gefüllt, heute markiert
+      dotsEl.innerHTML = week.days.map(day =>
+        `<span class="weekly-goal-day${day.practiced ? " is-done" : ""}${day.isToday ? " is-today" : ""}"></span>`
       ).join("");
     }
   } else {
+    if (subEl) subEl.classList.remove("hidden");
     if (progressEl) {
       progressEl.classList.add("hidden");
       progressEl.classList.remove("is-reached");
     }
-    if (statusEl) statusEl.textContent = "";
+    if (statusEl) {
+      statusEl.textContent = "";
+      statusEl.classList.add("hidden");
+    }
     if (badgeEl) {
       badgeEl.textContent = "";
       badgeEl.classList.add("hidden");

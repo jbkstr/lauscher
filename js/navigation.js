@@ -47,6 +47,8 @@ function getOpenModalName() {
   if (whySound && !whySound.classList.contains("modal-hidden")) return "whySound";
   const profileImport = document.getElementById("profileImportBackdrop");
   if (profileImport && !profileImport.classList.contains("modal-hidden")) return "profileImport";
+  const accountSheet = document.getElementById("accountSheetBackdrop");
+  if (accountSheet && !accountSheet.classList.contains("modal-hidden")) return "accountSheet";
   return null;
 }
 
@@ -516,7 +518,8 @@ const MODAL_BACKDROP_IDS = {
   explorerPin: "explorerPinBackdrop",
   dailyRound: "dailyRoundBackdrop",
   whySound: "whySoundBackdrop",
-  profileImport: "profileImportBackdrop"
+  profileImport: "profileImportBackdrop",
+  accountSheet: "accountSheetBackdrop"
 };
 let _modalA11yOpenName = null;
 let _modalReturnFocusEl = null;
@@ -564,6 +567,11 @@ function setModalVisibility(modalName) {
   document.getElementById("dailyRoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "dailyRound");
   document.getElementById("whySoundBackdrop")?.classList.toggle("modal-hidden", modalName !== "whySound");
   document.getElementById("profileImportBackdrop")?.classList.toggle("modal-hidden", modalName !== "profileImport");
+  document.getElementById("accountSheetBackdrop")?.classList.toggle("modal-hidden", modalName !== "accountSheet");
+  // Konto-Blatt: Schließen auf jedem Weg setzt Farb-Editor-Vorschau, offene Dropdowns & Lösch-Bestätigung zurück
+  if (modalName !== "accountSheet" && typeof handleAccountSheetHidden === "function") {
+    handleAccountSheetHidden();
+  }
   // Profil laden: Schließen auf jedem Weg (Abbrechen, ✕, Escape, „Zurück“, Außenklick) verwirft die vorbereitete Sicherung
   if (modalName !== "profileImport" && typeof discardPendingProfileImport === "function") {
     discardPendingProfileImport();
@@ -626,6 +634,7 @@ function closeTransientPopovers() {
   });
   if (typeof closeTunerDropdowns === "function") closeTunerDropdowns();
   if (typeof closeCapoDropdowns === "function") closeCapoDropdowns();
+  if (typeof closeProfileMixMenu === "function") closeProfileMixMenu();
   if (_openProfileDropdownKey) {
     const prevKey = _openProfileDropdownKey;
     _openProfileDropdownKey = null;
@@ -870,7 +879,7 @@ function hasOpenTransientPopover() {
   ].some(id => {
     const el = document.getElementById(id);
     return Boolean(el && !el.classList.contains("hidden") && !el.classList.contains("is-pinned"));
-  }) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
+  }) || Boolean(typeof _openMixMenuId !== "undefined" && _openMixMenuId) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
 }
 
 function minimizeOrExitNativeApp() {
@@ -1529,9 +1538,6 @@ function switchView(targetView, options = {}) {
       tryActivatePendingPwaUpdate();
     }
   } else if (targetView === "space") {
-    if (typeof syncSpaceProfileEditDisclosure === "function") {
-      syncSpaceProfileEditDisclosure();
-    }
     renderProfileAccountView();
   } else if (targetView === "category" && typeof refreshCategoryNodeProgress === "function") {
     refreshCategoryNodeProgress();

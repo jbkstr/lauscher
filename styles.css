@@ -3179,7 +3179,9 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 #viewSpace .btn-tool,
-[data-appearance="dark"] #viewSpace .btn-tool {
+#accountSheetBackdrop .btn-tool,
+[data-appearance="dark"] #viewSpace .btn-tool,
+[data-appearance="dark"] #accountSheetBackdrop .btn-tool {
   background-color: var(--surface-warm);
   color: var(--raccoon-dark);
   border: 1px solid var(--border-soft);
@@ -3190,11 +3192,13 @@ input, textarea, select, [contenteditable="true"] {
   box-shadow: 0 2px 0 var(--tactile-edge);
 }
 
-#viewSpace .btn-tool:active {
+#viewSpace .btn-tool:active,
+#accountSheetBackdrop .btn-tool:active {
   background-color: var(--surface-hover);
 }
 
-#viewSpace .btn-tool.account-btn-danger {
+#viewSpace .btn-tool.account-btn-danger,
+#accountSheetBackdrop .btn-tool.account-btn-danger {
   color: var(--status-err-text);
   border-color: rgba(217, 107, 107, 0.4);
 }
@@ -12406,8 +12410,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   flex-wrap: wrap;
 }
 
-#viewSpace .btn-tool.exam-history-confirm-danger-btn,
-[data-appearance="dark"] #viewSpace .btn-tool.exam-history-confirm-danger-btn {
+#accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn,
+[data-appearance="dark"] #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn {
   background-color: var(--status-err);
   border-color: var(--status-err);
   color: #FFFFFF;
@@ -12415,13 +12419,13 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   box-shadow: 0 2px 0 rgba(138, 38, 38, 0.35);
 }
 
-#viewSpace .btn-tool.exam-history-confirm-danger-btn:active,
-[data-appearance="dark"] #viewSpace .btn-tool.exam-history-confirm-danger-btn:active {
+#accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn:active,
+[data-appearance="dark"] #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn:active {
   background-color: #C25858;
   border-color: #C25858;
 }
 
-#viewSpace .exam-history-clear-btn.is-armed {
+#accountSheetBackdrop .exam-history-clear-btn.is-armed {
   opacity: 0.52;
 }
 
@@ -26994,6 +26998,1013 @@ html.is-pinch-zoomed .view-container {
 }
 
 /* ==========================================
+   KONTO „CLEAN“ (#viewSpace, Dez. 2026)
+   Titel über den Karten, Listenzeilen wie die Startseiten-Gruppe, Schalter statt Ein/Aus-Paaren,
+   Detail-Ansichten im Konto-Blatt (#accountSheetBackdrop). Radien 8/12/16, ein Kartenschatten, 8-px-Raster.
+   ========================================== */
+#viewSpace {
+  gap: 1.5rem;
+}
+
+.account-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.account-sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 28px;
+  padding: 0 0.25rem;
+}
+
+.account-sec-head h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+}
+
+.account-count-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.account-footnote {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--raccoon-muted);
+}
+
+.account-footnote svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* Text-Link (Profil bearbeiten, Alle, Theme auswählen) */
+.account-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--sage-strong);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.account-text-link svg {
+  flex: none;
+}
+
+.account-text-link:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .account-text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Leerer Rufname/Interessen: dezenter Hinweis statt automatisch geöffnetem Formular */
+.account-text-link.is-suggested > span {
+  text-decoration: underline;
+  text-decoration-color: var(--peach-strong);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Hero: Sprechblase links, Lauschebär frei rechts ---------- */
+#viewSpace .account-hero-head {
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+#viewSpace .account-hero-mascot {
+  margin-inline-end: 0;
+}
+
+#viewSpace .account-hero-copy {
+  gap: 0;
+  padding: 1rem;
+  margin-bottom: 0.85rem;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* Zipfel wie auf der Startseite (gedrehtes Quadrat), nur gespiegelt zum Bären rechts */
+#viewSpace .account-hero-copy::before {
+  inset-inline-end: -6px;
+  bottom: 22px;
+  width: 14px;
+  height: 14px;
+  clip-path: none;
+  transform: rotate(45deg);
+}
+
+[dir="rtl"] #viewSpace .account-hero-copy::before {
+  clip-path: none;
+  transform: rotate(-45deg);
+}
+
+.account-eyebrow {
+  color: var(--sage-strong);
+  font-size: 0.66rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+#viewSpace .account-hero-copy h2 {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  line-height: 1.2;
+}
+
+#viewSpace .account-hero-copy p {
+  margin-top: 0.25rem;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.account-hero-foot {
+  align-self: stretch;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.account-hero-foot .account-text-link {
+  margin-inline-start: auto;
+}
+
+#viewSpace .account-title-badge {
+  min-height: 24px;
+  margin-inline-start: 0;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* ---------- Karten & Listenzeilen ---------- */
+#viewSpace .account-card.account-card-group {
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+}
+
+#viewSpace .account-card.account-card-pad {
+  padding: 1rem;
+  gap: 1rem;
+}
+
+#viewSpace .account-card-group > :not(.hidden) ~ :not(.hidden),
+#viewSpace .account-list > * + * {
+  border-top: 1px solid var(--border-soft);
+}
+
+ul.account-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.account-list:empty {
+  display: none;
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 64px;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--raccoon-dark);
+  font: inherit;
+  text-align: start;
+}
+
+button.account-row {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+button.account-row:active {
+  background: var(--tint-subtle-soft);
+}
+
+button.account-row:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  button.account-row:hover {
+    background: var(--tint-subtle-soft);
+  }
+}
+
+.account-row-tile {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.account-row-tile svg {
+  width: 20px;
+  height: 20px;
+}
+
+.account-row-tile.tile-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.account-row-tile.tile-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+.account-row-tile.tile-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+.account-row-tile.tile-neutral {
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+}
+
+.account-row-tile.tile-danger {
+  background: rgba(217, 107, 107, 0.14);
+  color: var(--status-err-text);
+}
+
+/* Kategorie-Symbol von der Startseite (geklont), auf Zeilengröße */
+.account-row-tile.cat-icon-box {
+  width: 40px;
+  height: 40px;
+}
+
+.account-row-tile.cat-icon-box svg {
+  width: 22px;
+  height: 22px;
+}
+
+.account-row-tile.cat-icon-box .icon-text-glyph {
+  font-size: 0.9rem;
+}
+
+.account-row-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.account-row-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+
+.account-row-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--raccoon-mid);
+}
+
+.account-row-chevron {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-inline-start: auto;
+  color: var(--raccoon-muted);
+}
+
+[dir="rtl"] .account-row-chevron {
+  transform: scaleX(-1);
+}
+
+.account-row-action,
+.account-row-add,
+.account-row-switch,
+.account-row-link {
+  min-height: 56px;
+}
+
+.account-row-action > .account-row-title,
+.account-row-switch > .account-row-title,
+.account-row-link > .account-row-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-row-add .account-row-title {
+  color: var(--sage-strong);
+}
+
+.account-row-switch .account-row-title {
+  font-size: 0.9rem;
+}
+
+.account-row-action.is-danger .account-row-title {
+  color: var(--status-err-text);
+}
+
+.account-row-action.is-danger.is-confirm-armed {
+  background: rgba(217, 107, 107, 0.12);
+}
+
+.account-row-action.is-danger.is-confirm-armed .account-row-tile {
+  background: var(--status-err, #d96b6b);
+  color: #fff;
+}
+
+.account-row-empty {
+  min-height: 56px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--raccoon-mid);
+}
+
+/* ---------- Schalter (role="switch") ---------- */
+.account-switch {
+  flex: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: #c9c6be;
+  background: color-mix(in srgb, var(--raccoon-muted) 42%, transparent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.18s ease;
+}
+
+.account-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.18s ease;
+}
+
+.account-switch[aria-checked="true"] {
+  background: var(--sage-strong);
+}
+
+.account-switch[aria-checked="true"]::after {
+  transform: translateX(18px);
+}
+
+[dir="rtl"] .account-switch[aria-checked="true"]::after {
+  transform: translateX(-18px);
+}
+
+.account-switch:focus-visible {
+  outline: 3px solid var(--sage);
+  outline-offset: 2px;
+}
+
+/* ---------- Übe-Überblick: Kalender & Wochenziel ---------- */
+#viewSpace .practice-cal {
+  max-width: none;
+  padding: 1rem;
+  gap: 0.75rem;
+}
+
+#viewSpace .practice-cal-nav {
+  justify-content: flex-start;
+  gap: 0.5rem;
+}
+
+.practice-cal-titles {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+#viewSpace .practice-cal-month {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+  text-align: start;
+}
+
+#viewSpace .practice-cal-summary {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--raccoon-mid);
+}
+
+#viewSpace .practice-cal-nav-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  background: var(--surface-white);
+  border-color: var(--border-soft);
+}
+
+.practice-cal-nav-btn svg {
+  display: block;
+}
+
+[dir="rtl"] .practice-cal-nav-btn svg {
+  transform: scaleX(-1);
+}
+
+#viewSpace .practice-cal-day {
+  width: 32px;
+  height: 32px;
+  font-size: 0.78rem;
+}
+
+#viewSpace .practice-cal-day.is-today {
+  box-shadow: inset 0 0 0 2px var(--sage-strong);
+}
+
+#viewSpace .space-weekly-goal {
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+#viewSpace .space-weekly-goal-head {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.space-weekly-goal-copy {
+  flex: 1 1 9rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+#viewSpace .space-weekly-goal-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+#viewSpace .weekly-goal-status {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+}
+
+#viewSpace .weekly-goal-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 0.55rem;
+  border-radius: var(--radius-pill);
+  background: var(--sage-soft);
+  color: var(--status-ok-text);
+  font-size: 0.7rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+#viewSpace .weekly-goal-progress,
+#viewSpace .weekly-goal-progress.is-reached {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.weekly-goal-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.weekly-goal-day {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--surface-warm);
+}
+
+.weekly-goal-day.is-today {
+  background: var(--sage);
+}
+
+.weekly-goal-day.is-done {
+  background: var(--sage-strong);
+}
+
+/* Segment-Leiste: außen 12 px, innen 8 px Radius */
+#viewSpace .btn-group.account-segmented {
+  grid-template-columns: minmax(0, 1.3fr) repeat(5, minmax(0, 1fr));
+  gap: 2px;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+}
+
+#viewSpace .account-segmented .opt-btn {
+  min-height: 32px;
+  padding: 0.3rem 0.25rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  box-shadow: none;
+  color: var(--raccoon-mid);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+#viewSpace .account-segmented .opt-btn.active {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] #viewSpace .account-segmented .opt-btn.active {
+  background: var(--surface-hover);
+}
+
+/* ---------- Meilensteine ---------- */
+#viewSpace .ach-hidden-note {
+  margin: 0;
+}
+
+#viewSpace .ach-body {
+  gap: 0.5rem;
+}
+
+.ach-next-theme {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ach-next-bar {
+  display: block;
+  height: 8px;
+  margin-top: 0.4rem;
+  border-radius: 4px;
+  background: var(--surface-warm);
+  overflow: hidden;
+}
+
+.ach-next-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--lilac-strong);
+  transition: width 0.35s ease;
+}
+
+.ach-recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.ach-recent-tile {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.375rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  text-align: center;
+}
+
+.ach-recent-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.ach-recent-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ach-recent-title {
+  max-width: 100%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Sammlung im Konto-Blatt */
+.ach-collection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.ach-bonus-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ach-bonus-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+}
+
+.ach-bonus-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--raccoon-mid);
+}
+
+.ach-bonus-item + .ach-bonus-item {
+  border-top: 1px solid var(--border-soft);
+}
+
+.ach-bonus-item .ach-bonus-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--raccoon-muted);
+  opacity: 0.5;
+}
+
+.ach-bonus-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.ach-bonus-meta {
+  flex: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.ach-bonus-item.is-unlocked {
+  color: var(--raccoon-dark);
+}
+
+.ach-bonus-item.is-unlocked .ach-bonus-dot {
+  background: var(--sage-strong);
+  opacity: 1;
+}
+
+.ach-bonus-item.is-unlocked .ach-bonus-meta {
+  color: var(--status-ok-text);
+}
+
+/* ---------- Prüfungen: Bestwerte ---------- */
+.account-exam-score {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+  text-align: end;
+}
+
+.account-exam-score .exam-history-pct {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.account-exam-score-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--raccoon-muted);
+}
+
+/* ---------- Übe-Mixe: Zeile mit ▶ und ⋯-Menü ---------- */
+.account-mix-row {
+  flex-wrap: wrap;
+  row-gap: 0.5rem;
+}
+
+.account-mix-row.is-menu-open {
+  background: var(--tint-subtle-soft);
+}
+
+.account-icon-btn {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--raccoon-mid);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.account-icon-btn.is-play {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.account-icon-btn:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .account-icon-btn.is-play:hover {
+    background: var(--sage);
+  }
+
+  .account-icon-btn.is-ghost:hover {
+    background: var(--surface-warm);
+  }
+}
+
+/* Menü klappt als eigene Zeile unter dem Mix auf (bleibt in der Karte, kein Abschneiden) */
+.account-mix-menu {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-inline-start: calc(40px + 0.75rem);
+}
+
+.account-mix-menu button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-mix-menu button.is-danger {
+  color: var(--status-err-text);
+}
+
+.account-mix-menu button:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .account-mix-menu button:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+/* ---------- Farbdesigner: 3 Kacheln ---------- */
+#viewSpace #spaceCustomThemeSlots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.custom-theme-tile {
+  min-width: 0;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  color: var(--raccoon-dark);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.custom-theme-tile.is-empty {
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--border-strong);
+  background: transparent;
+  color: var(--raccoon-muted);
+  text-align: center;
+}
+
+.custom-theme-tile.is-active {
+  border-color: var(--sage-strong);
+}
+
+.custom-theme-tile:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .custom-theme-tile:hover {
+    border-color: var(--border-strong);
+  }
+
+  .custom-theme-tile.is-active:hover {
+    border-color: var(--sage-strong);
+  }
+}
+
+.custom-theme-tile-swatches {
+  display: flex;
+}
+
+.custom-theme-tile-swatches .swatch-dot {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  box-shadow: 0 0 0 2px var(--bg-base), inset 0 0 0 1px rgba(61, 64, 91, 0.18);
+}
+
+.custom-theme-tile-swatches .swatch-dot + .swatch-dot {
+  margin-inline-start: -6px;
+}
+
+.custom-theme-tile-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.custom-theme-tile-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.custom-theme-tile-meta {
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--raccoon-muted);
+}
+
+.custom-theme-tile.is-empty .custom-theme-tile-meta {
+  color: var(--raccoon-mid);
+  font-weight: 700;
+}
+
+/* ---------- Lokal & Privat ---------- */
+#viewSpace .account-export-chooser {
+  margin: 0;
+  padding: 0.75rem 1rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--tint-subtle-soft);
+}
+
+#viewSpace .account-privacy-note {
+  margin: 0;
+}
+
+#viewSpace .account-storage-hint,
+#viewSpace .account-status-msg {
+  margin: 0;
+}
+
+/* ---------- Konto-Blatt (ein Modal für Profil, Sammlung, Prüfungen, Mix & Farbeditor) ---------- */
+.account-sheet-dialog {
+  max-width: 520px;
+}
+
+.account-sheet-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.account-sheet-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.account-sheet-panel.hidden {
+  display: none;
+}
+
+.account-sheet-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-top: 0.25rem;
+}
+
+.account-sheet-actions .btn-primary-action {
+  flex: 1 1 auto;
+}
+
+#accountSheetBackdrop .account-mix-form {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+/* ==========================================
    BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
    ========================================== */
 /* Auf Touch-Geräten wächst nur die unsichtbare Tippfläche (zentriertes ::before), das Layout bleibt gleich –
@@ -27005,7 +28016,8 @@ html.is-pinch-zoomed .view-container {
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
-    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn) {
+    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn,
+    .account-switch, .account-icon-btn, .account-text-link) {
     position: relative;
   }
 
@@ -27013,7 +28025,8 @@ html.is-pinch-zoomed .view-container {
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
-    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn)::before {
+    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn,
+    .account-switch, .account-icon-btn, .account-text-link)::before {
     content: "";
     position: absolute;
     top: 50%;

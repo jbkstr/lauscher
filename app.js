@@ -257,9 +257,6 @@ document.addEventListener("DOMContentLoaded", () => {
   state.updateHeaderSubtext();
   renderHomeProfileGreeting();
   renderProfileAccountView();
-  if (typeof syncSpaceProfileEditDisclosure === "function") {
-    syncSpaceProfileEditDisclosure({ force: true });
-  }
   populateMixCreatorControls();
 
   pickRandomQuote();
@@ -306,22 +303,8 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("mixModeSelect")?.addEventListener("change", () => {
     populateMixCreatorControls();
   });
-  document.getElementById("mixToggleCreateBtn")?.addEventListener("click", () => {
-    const form = document.getElementById("mixCreatorForm");
-    if (!form) return;
-    if (String(_openProfileDropdownKey || "").startsWith("mix-")) {
-      _openProfileDropdownKey = null;
-    }
-    populateMixCreatorControls();
-    form.classList.toggle("hidden");
-  });
-  document.getElementById("mixCreateCancelBtn")?.addEventListener("click", () => {
-    if (String(_openProfileDropdownKey || "").startsWith("mix-")) {
-      _openProfileDropdownKey = null;
-    }
-    document.getElementById("mixCreatorForm")?.classList.add("hidden");
-    renderMixCreatorDropdowns();
-  });
+  // Konto-Blatt (Profil bearbeiten, Sammlung, Prüfungsverlauf, neuer Mix, Farb-Editor)
+  initAccountSheet();
   document.getElementById("mixCreateSaveBtn")?.addEventListener("click", () => {
     const title = document.getElementById("mixNameInput")?.value || "";
     const mode = document.getElementById("mixModeSelect")?.value || "cadence";
@@ -346,26 +329,15 @@ document.addEventListener("DOMContentLoaded", () => {
       if (String(_openProfileDropdownKey || "").startsWith("mix-")) {
         _openProfileDropdownKey = null;
       }
-      document.getElementById("mixCreatorForm")?.classList.add("hidden");
       renderMixCreatorDropdowns();
+      closeAccountSheet();
     }
   });
   document.getElementById("mixSaveCurrentBtn")?.addEventListener("click", () => {
-    captureCurrentExerciseAsMix();
+    if (captureCurrentExerciseAsMix()) closeAccountSheet();
   });
 
   // Nutzer-Reiter: Eigene Themes (3 Speicherplätze) & RGBA Color-Picker
-  document.getElementById("toggleCustomThemeEditorBtn")?.addEventListener("click", () => {
-    if (state.customThemeEditor.open) {
-      closeCustomThemeEditor(true);
-      return;
-    }
-    const activeSlotIdx = CUSTOM_THEME_SLOT_IDS.indexOf(state.settings.theme);
-    const firstEmptyIdx = (state.profile?.customThemes || []).findIndex(slot => !slot);
-    const targetSlot = activeSlotIdx >= 0 ? activeSlotIdx : (firstEmptyIdx >= 0 ? firstEmptyIdx : 0);
-    openCustomThemeEditor(targetSlot);
-  });
-
   document.querySelectorAll("[data-editor-slot]").forEach(btn => {
     btn.addEventListener("click", () => {
       const idx = parseInt(btn.dataset.editorSlot, 10) || 0;
@@ -478,8 +450,10 @@ document.addEventListener("DOMContentLoaded", () => {
     saveCustomThemeSlot();
   });
 
-  document.getElementById("customThemeCancelBtn")?.addEventListener("click", () => {
+  document.getElementById("customThemeDeleteBtn")?.addEventListener("click", () => {
+    const idx = state.customThemeEditor.slotIndex;
     closeCustomThemeEditor(true);
+    deleteCustomThemeSlot(idx);
   });
 
   document.querySelectorAll("[data-notation]").forEach(btn => {
@@ -532,19 +506,6 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("exportShareBtn")?.addEventListener("click", () => {
     shareProfileBackup();
   });
-  document.getElementById("spaceBackupDisclosure")?.addEventListener("toggle", (e) => {
-    if (!e?.target?.open) hideProfileExportChooser();
-  });
-  const profileEditDisc = document.getElementById("spaceProfileEditDisclosure");
-  profileEditDisc?.querySelector("summary")?.addEventListener("click", () => {
-    _spaceProfileEditUserToggled = true;
-  });
-  profileEditDisc?.addEventListener("toggle", (e) => {
-    if (!e?.target?.open && _openProfileDropdownKey && PROFILE_EDIT_DROPDOWN_KEYS.has(_openProfileDropdownKey)) {
-      _openProfileDropdownKey = null;
-      renderProfileAccountView();
-    }
-  });
   document.getElementById("importProfileBtn")?.addEventListener("click", openProfileBackupFilePicker);
   document.getElementById("importProfileFile")?.addEventListener("change", (e) => {
     const file = e.target?.files?.[0];
@@ -554,21 +515,13 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   initProfileImportModal();
   document.getElementById("resetProfileBtn")?.addEventListener("click", () => {
-    const btn = document.getElementById("resetProfileBtn");
     if (!state.resetConfirmArmed) {
       state.resetConfirmArmed = true;
-      if (btn) {
-        btn.textContent = tr("Wirklich leeren?", "Confirm reset?");
-        btn.classList.add("is-confirm-armed");
-      }
+      syncResetProfileButtonLabel(true);
       setSpaceBackupStatus(tr("Tippe erneut auf „Wirklich leeren?“, um das Konto zurückzusetzen.", "Tap “Confirm reset?” again to reset your local account."), true, { toast: false });
       setTimeout(() => {
         state.resetConfirmArmed = false;
-        const b = document.getElementById("resetProfileBtn");
-        if (b) {
-          b.textContent = tr("Konto zurücksetzen", "Reset Account");
-          b.classList.remove("is-confirm-armed");
-        }
+        syncResetProfileButtonLabel(false);
       }, 4200);
       return;
     }
@@ -1044,10 +997,8 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   // Schnellstart-Mixe auf der Startseite ein-/ausblenden
-  document.querySelectorAll("[data-home-mixes]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      setHomeQuickMixesEnabled(btn.dataset.homeMixes === "on");
-    });
+  document.getElementById("homeQuickMixToggle")?.addEventListener("click", () => {
+    setHomeQuickMixesEnabled(!state.profile?.showHomeQuickMixes);
   });
 
   // Pausen-Erinnerung bei Übungen: Einstellungen & Dialog-Aktionen

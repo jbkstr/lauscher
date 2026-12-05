@@ -916,6 +916,42 @@ registerColocatedStatic({
     tr: "▶ Buradan Başla",
     ar: "▶ ابدأ من هنا"
   },
+  "space.mixNewRowTitle": {
+    de: "Neuer Mix",
+    en: "New mix",
+    fr: "Nouveau mix",
+    es: "Nueva mezcla",
+    it: "Nuovo mix",
+    pl: "Nowy miks",
+    uk: "Новий мікс",
+    ur: "نیا مکس",
+    tr: "Yeni karışım",
+    ar: "خلطة جديدة"
+  },
+  "space.mixNewRowSub": {
+    de: "Selbst zusammenstellen oder aktuelle Übung merken",
+    en: "Build your own or save the current exercise",
+    fr: "Compose-le toi-même ou garde l’exercice en cours",
+    es: "Créala tú o guarda el ejercicio actual",
+    it: "Crealo tu o salva l’esercizio attuale",
+    pl: "Ułóż sam lub zapisz bieżące ćwiczenie",
+    uk: "Склади сам або збережи поточну вправу",
+    ur: "خود بنائیں یا موجودہ مشق محفوظ کریں",
+    tr: "Kendin oluştur ya da mevcut alıştırmayı kaydet",
+    ar: "أنشئها بنفسك أو احفظ التمرين الحالي"
+  },
+  "space.deleteCustomThemeBtn": {
+    de: "Theme löschen",
+    en: "Delete theme",
+    fr: "Supprimer le thème",
+    es: "Eliminar tema",
+    it: "Elimina tema",
+    pl: "Usuń motyw",
+    uk: "Видалити тему",
+    ur: "تھیم حذف کریں",
+    tr: "Temayı sil",
+    ar: "حذف السمة"
+  },
   "space.mixesHomeToggleLabel": {
     de: "Schnellstart auf der Startseite anzeigen",
     en: "Show quick start on home screen",

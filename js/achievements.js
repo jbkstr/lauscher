@@ -1327,6 +1327,8 @@ function getNextUpAchievements(data, limit = 2) {
   return candidates.slice(0, limit);
 }
 
+// Konto-Karte: Fortschritt zum nächsten Bonus-Theme + die drei neuesten Meilensteine.
+// Die ganze Sammlung (Bonus-Themes, „Kurz vor dem Ziel“, Filter & Karten) steht im Konto-Blatt.
 function renderSpaceAchievementsCard() {
   const card = document.getElementById("spaceAchievementsCard");
   if (!card || !state?.profile) return;
@@ -1336,12 +1338,7 @@ function renderSpaceAchievementsCard() {
   const totalCount = ACHIEVEMENTS_CATALOG.length;
   const unlockedCount = getUnlockedAchievementCount();
 
-  // Ein/Aus-Schalter synchronisieren
-  card.querySelectorAll("[data-achievements-toggle]").forEach(btn => {
-    const active = (btn.dataset.achievementsToggle === "on") === enabled;
-    btn.classList.toggle("active", active);
-    btn.setAttribute("aria-pressed", String(active));
-  });
+  document.getElementById("spaceAchievementsSwitch")?.setAttribute("aria-checked", String(enabled));
 
   const counterBadge = document.getElementById("spaceAchievementsCountBadge");
   if (counterBadge) {
@@ -1363,21 +1360,78 @@ function renderSpaceAchievementsCard() {
   hiddenNoteEl.classList.add("hidden");
   bodyEl.classList.remove("hidden");
 
-  const wasOpen = Boolean(bodyEl.querySelector(".ach-details")?.open);
-  const pct = totalCount > 0 ? Math.round((unlockedCount / totalCount) * 100) : 0;
+  // Nächstes Bonus-Theme (oder alle freigeschaltet → Gesamtfortschritt)
+  const nextTheme = ACHIEVEMENT_BONUS_THEMES.find(t => unlockedCount < t.requiredCount) || null;
+  const nextTitle = nextTheme ? formatAchievementUI(nextTheme.nameKey) : formatAchievementUI("allThemesTitle");
+  const nextSub = nextTheme
+    ? formatAchievementUI("nextThemeSub", { n: nextTheme.requiredCount - unlockedCount })
+    : `${unlockedCount} / ${totalCount}`;
+  const nextPct = nextTheme
+    ? Math.round((unlockedCount / nextTheme.requiredCount) * 100)
+    : (totalCount > 0 ? Math.round((unlockedCount / totalCount) * 100) : 0);
 
-  // Bonus-Theme-Fortschritt (ruhige Hinweiszeile)
-  const bonusPillsHtml = ACHIEVEMENT_BONUS_THEMES.map(themeDef => {
+  // Die drei zuletzt freigeschalteten Meilensteine
+  const recent = ACHIEVEMENTS_CATALOG
+    .filter(item => Boolean(data.unlocked[item.id]))
+    .sort((a, b) => (Number(data.unlocked[b.id]) || 0) - (Number(data.unlocked[a.id]) || 0))
+    .slice(0, 3);
+  const recentHtml = recent.length > 0 ? `
+      <div class="ach-recent-grid">
+        ${recent.map(item => {
+          const copy = getLocalizedAchievementCopy(item.id);
+          return `
+          <div class="ach-recent-tile" title="${escapeHtml(copy.desc)}">
+            <span class="ach-recent-icon" aria-hidden="true">${buildAchievementIconSVG(item.icon)}</span>
+            <span class="ach-recent-title">${escapeHtml(copy.title)}</span>
+          </div>`;
+        }).join("")}
+      </div>` : "";
+
+  bodyEl.innerHTML = `
+    <div class="account-card account-card-pad ach-overview-card">
+      <div class="ach-next-theme">
+        <span class="account-row-tile tile-lilac" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 14l5-4 4 3 3-2 6 4"/></svg>
+        </span>
+        <span class="account-row-text">
+          <span class="account-row-title">${escapeHtml(nextTitle)}</span>
+          <span class="account-row-sub">${escapeHtml(nextSub)}</span>
+          <span class="ach-next-bar" aria-hidden="true"><span style="width:${nextPct}%"></span></span>
+        </span>
+      </div>
+      ${recentHtml}
+    </div>
+    <div class="account-card account-card-group">
+      <button type="button" class="account-row account-row-link" data-account-sheet-open="achievements">
+        <span class="account-row-title">${escapeHtml(formatAchievementUI("expandSummary", { unlocked: unlockedCount, total: totalCount }))}</span>
+        <svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+      </button>
+    </div>
+  `;
+
+  renderSpaceAchievementsCollection();
+}
+
+// Volle Sammlung im Konto-Blatt (#spaceAchievementsCollection)
+function renderSpaceAchievementsCollection() {
+  const hostEl = document.getElementById("spaceAchievementsCollection");
+  if (!hostEl || !state?.profile) return;
+  const data = ensureProfileAchievements();
+  const unlockedCount = getUnlockedAchievementCount();
+
+  // Bonus-Themes als ruhige Liste
+  const bonusRowsHtml = ACHIEVEMENT_BONUS_THEMES.map(themeDef => {
     const unlocked = unlockedCount >= themeDef.requiredCount;
     const name = formatAchievementUI(themeDef.nameKey);
     const meta = unlocked
       ? formatAchievementUI("unlockedWord")
       : formatAchievementUI("lockAt", { n: themeDef.requiredCount });
     return `
-      <span class="ach-bonus-pill ${unlocked ? "is-unlocked" : ""}">
+      <li class="ach-bonus-item ${unlocked ? "is-unlocked" : ""}">
         <span class="ach-bonus-dot" aria-hidden="true"></span>
-        <span><strong>${escapeHtml(name)}</strong> · ${escapeHtml(meta)}</span>
-      </span>
+        <span class="ach-bonus-name">${escapeHtml(name)}</span>
+        <span class="ach-bonus-meta">${escapeHtml(meta)}</span>
+      </li>
     `;
   }).join("");
 
@@ -1488,52 +1542,30 @@ function renderSpaceAchievementsCard() {
     `;
   }).join("") : `<p class="ach-empty-note">${escapeHtml(formatAchievementUI("emptyFilter"))}</p>`;
 
-  bodyEl.innerHTML = `
-    <div class="ach-summary-strip">
-      <div class="ach-overall-bar" aria-hidden="true">
-        <span class="ach-overall-fill" style="width:${pct}%"></span>
-      </div>
-      <div class="ach-bonus-row">
-        <span class="ach-bonus-label">${escapeHtml(formatAchievementUI("bonusHeading"))}</span>
-        <div class="ach-bonus-pills">${bonusPillsHtml}</div>
-      </div>
-      ${nextUpHtml}
+  hostEl.innerHTML = `
+    <div class="ach-bonus-block">
+      <span class="ach-bonus-label">${escapeHtml(formatAchievementUI("bonusHeading"))}</span>
+      <ul class="ach-bonus-list">${bonusRowsHtml}</ul>
     </div>
-
-    <details class="ach-details"${wasOpen ? " open" : ""}>
-      <summary class="ach-details-summary">
-        <span>${escapeHtml(formatAchievementUI("expandSummary", { unlocked: unlockedCount, total: totalCount }))}</span>
-        <span class="ach-details-chevron" aria-hidden="true">▾</span>
-      </summary>
-      <div class="ach-details-content">
-        <div class="ach-filter-bar">
-          <div class="ach-filter-row" role="tablist">${filterHtml}</div>
-          <div class="ach-status-row" role="group">${statusHtml}</div>
-        </div>
-        <div class="ach-grid">${cardsHtml}</div>
-      </div>
-    </details>
+    ${nextUpHtml}
+    <div class="ach-filter-bar">
+      <div class="ach-filter-row" role="tablist">${filterHtml}</div>
+      <div class="ach-status-row" role="group">${statusHtml}</div>
+    </div>
+    <div class="ach-grid">${cardsHtml}</div>
   `;
 
-  bodyEl.querySelectorAll("[data-ach-filter]").forEach(btn => {
+  hostEl.querySelectorAll("[data-ach-filter]").forEach(btn => {
     btn.addEventListener("click", () => {
       _achievementsActiveFilter = btn.dataset.achFilter || "all";
-      const detailsEl = bodyEl.querySelector(".ach-details");
-      const keepOpen = detailsEl ? detailsEl.open : true;
-      renderSpaceAchievementsCard();
-      const reopened = bodyEl.querySelector(".ach-details");
-      if (reopened && keepOpen) reopened.open = true;
+      renderSpaceAchievementsCollection();
     });
   });
 
-  bodyEl.querySelectorAll("[data-ach-status]").forEach(btn => {
+  hostEl.querySelectorAll("[data-ach-status]").forEach(btn => {
     btn.addEventListener("click", () => {
       _achievementsActiveStatus = btn.dataset.achStatus || "all";
-      const detailsEl = bodyEl.querySelector(".ach-details");
-      const keepOpen = detailsEl ? detailsEl.open : true;
-      renderSpaceAchievementsCard();
-      const reopened = bodyEl.querySelector(".ach-details");
-      if (reopened && keepOpen) reopened.open = true;
+      renderSpaceAchievementsCollection();
     });
   });
 }
@@ -1613,13 +1645,13 @@ function initAchievementsSystem() {
   if (!state?.profile) return;
   syncRetroactiveAchievements({ save: true });
 
-  document.querySelectorAll("[data-achievements-toggle]").forEach(btn => {
-    if (btn.dataset.achBound === "1") return;
-    btn.dataset.achBound = "1";
-    btn.addEventListener("click", () => {
-      setAchievementsEnabled(btn.dataset.achievementsToggle === "on");
+  const achSwitch = document.getElementById("spaceAchievementsSwitch");
+  if (achSwitch && achSwitch.dataset.achBound !== "1") {
+    achSwitch.dataset.achBound = "1";
+    achSwitch.addEventListener("click", () => {
+      setAchievementsEnabled(state.profile?.showAchievements === false);
     });
-  });
+  }
 
   bindDevAchievementsVersionTap();
   initBonusThemeUnlockModal();
