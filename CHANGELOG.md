@@ -2,6 +2,19 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.30.0-beta (Build 37) – 2026-12-05
+
+**Improved**
+- **Much faster web start-up & lighter offline install**: on the web, Lauscher now loads only German and English UI packs on start-up and loads the other 8 languages and the Metal mascot artwork only when you actually use them. The offline Service Worker now installs only the core app shell (~7.6 MB instead of ~29 MB) and caches instrument samples, HD artwork and optional languages on demand by content hash – installing reliably even on slow mobile connections without interrupting open tabs during updates.
+- **Hardened web & legal pages**: the public Privacy Policy, Terms of Use and Licenses pages now include the same strict Content-Security-Policy as the app, and the web release publishes only runtime app files.
+- **Cleaner, future-proof foundation**: all exercise modes now share a single central registry, note/pitch helpers and HTML escaping are unified, every app script runs in strict mode, and the main playback and category builders are modularised and guarded by 72 automated tests.
+
+**Fixed**
+- **Android tuner & microphone interruptions**: when Android interrupts microphone access (e.g. an incoming call or headset switch), the tuner and singing exercises now stop cleanly and release the microphone instead of freezing silently.
+- **Android USB & Bluetooth MIDI stability**: closing the app with a connected Bluetooth MIDI instrument no longer blocks the Android UI thread while restoring Local Control, hot-unplugging during MIDI output is thread-safe, and cancelled Bluetooth connections no longer report a false success.
+- **Digital pianos with MIDI Clock & Active Sensing**: MIDI 1.0 real-time bytes sent between status and data bytes are now filtered out cleanly in both Web MIDI and Android MIDI, preventing phantom notes and desynchronisation; each Android MIDI output port also tracks its own running status.
+- **Local midnight for mastery days & safer profile import**: level mastery (“practised on 2 days”) and refresher intervals now follow local midnight rather than UTC (including across DST changes), and importing a profile backup now saves profile, custom themes and display settings atomically – rolling everything back cleanly if storage is full.
+
 ## 0.29.1-beta (Build 36) – 2026-12-05
 
 **Improved**
