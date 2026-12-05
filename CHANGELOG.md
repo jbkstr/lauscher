@@ -2,6 +2,19 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.29.1-beta (Build 36) – 2026-12-05
+
+**Improved**
+- **Even spacing on the home screen**: “Voice & Choir” and “Studio & Mixing” now have the same breathing room between their heading and exercise card as “Ear training & Music”, both on phones and wide screens.
+- **Smoother singing trace & crisper metronome**: the live pitch trace in the singing exercises caches its theme colours instead of reading styles on every frame, and changing the tempo, time signature or subdivision while the metronome is running cancels stale upcoming clicks cleanly.
+- **More resilient instrument audio & fairer soundstage mixes**: a single failed audio sample no longer drops a whole sampled instrument back to the synth fallback, and soundstage mixes shuffle instruments and pan zones evenly.
+
+**Fixed**
+- **Explorer Mode respected everywhere**: the Daily Round and “Tricky right now” drills now strictly stay within Explorer Mode's allowed exercises and levels, so hidden modes and advanced levels never slip through.
+- **Soundstage exams & long loops**: in Production exams with instant feedback, Soundstage questions now highlight the right and wrong zones, reveal the true position on the stage and lock the buttons after answering. Looping Soundstage mixes also clean up finished audio buses cleanly instead of building up over time.
+- **Homework links & practice mixes**: malformed `#mix=` links no longer stall app start-up, homework links keep the chosen time signature, Soundstage level and your note naming preference (`H`/`B`), and practice mixes now save Soundstage levels properly and show the mix title when undoing a deletion.
+- **Clean audio, tuner & reminder timing**: leaving an exercise or double-tapping Play while audio is still waking up no longer plays on the home screen or burns two exam replays; stopping the tuner or backgrounding the app during microphone start-up cancels it cleanly; quick weekday taps in local reminder settings no longer overwrite each other; drone and Soundstage room reverb keep working even when all mixer reverb sliders are at 0 %; and “Auto-next” stays in sync with singing exercises.
+
 ## 0.29.0-beta (Build 35) – 2026-12-04
 
 **Added**
