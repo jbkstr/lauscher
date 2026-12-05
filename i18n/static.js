@@ -845,16 +845,16 @@ registerColocatedStatic({
     ar: "اضغط لنصيحة جديدة"
   },
   "home.newQuote": {
-    de: "Neu",
-    en: "New",
-    fr: "Nouveau",
-    es: "Nuevo",
-    it: "Nuovo",
-    pl: "Nowa",
-    uk: "Нова",
-    ur: "نیا",
-    tr: "Yeni",
-    ar: "جديد"
+    de: "Neuer Gedanke",
+    en: "New thought",
+    fr: "Nouvelle pensée",
+    es: "Nueva idea",
+    it: "Nuovo pensiero",
+    pl: "Nowa myśl",
+    uk: "Нова думка",
+    ur: "نئی سوچ",
+    tr: "Yeni düşünce",
+    ar: "فكرة جديدة"
   },
   "home.continue": {
     de: "▶ Weiterüben",
