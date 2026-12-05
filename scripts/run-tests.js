@@ -3829,6 +3829,71 @@ runTest("Audit-Regressionen (Paket 3.3): Lokale Kalendertage (A-23) & atomarer P
   }
 });
 
+// =====================================================
+runTest("Audit-Regressionen (Paket 4.1): Metal-Maskottchen-Bundle wird lazy geladen (A-11)", () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(
+    !indexHtml.includes('<script src="samples/mascot-metal-bundle.js"></script>'),
+    "mascot-metal-bundle.js darf nicht mehr synchron in index.html geladen werden"
+  );
+  assert.ok(
+    indexHtml.includes('data-lazy-mascot="metal" data-lazy-src="samples/mascot-metal-bundle.js"'),
+    "mascot-metal-bundle.js muss als lazy Platzhalter in index.html stehen"
+  );
+
+  // Selektoren für metal & hd sind sauber getrennt; nur Metal-Theme löst Nachladen aus
+  const origQuery = sb.document.querySelector;
+  const origCreate = sb.document.createElement;
+  const origAppend = sb.document.head.appendChild;
+  const prevSettings = { ...appState.settings };
+  const prevDataTheme = sb.document.documentElement.getAttribute("data-theme");
+  const prevMetalGlobal = sb.LAUSCHER_MASCOT_METAL_VARIANTS;
+  const prevStdGlobal = sb.LAUSCHER_MASCOT_VARIANTS;
+  const appendedSrcs = [];
+
+  try {
+    sb.LAUSCHER_MASCOT_METAL_VARIANTS = undefined;
+    sb.LAUSCHER_MASCOT_VARIANTS = { idle: ["data:image/png;base64,STD"] };
+    sb.document.querySelector = (sel) => {
+      if (sel === 'script[data-lazy-mascot="metal"][data-lazy-src]') {
+        return { getAttribute: (k) => (k === "data-lazy-src" ? "samples/mascot-metal-bundle.js" : null) };
+      }
+      if (sel === 'script[data-lazy-mascot="hd"][data-lazy-src]') {
+        return { getAttribute: (k) => (k === "data-lazy-src" ? "samples/mascot-hd-bundle.js" : null) };
+      }
+      return null;
+    };
+    sb.document.createElement = () => ({ src: "", async: false, onload: null, onerror: null });
+    sb.document.head.appendChild = (el) => {
+      appendedSrcs.push(el.src);
+      return el;
+    };
+
+    // Standard-Theme lädt kein Metal-Bundle nach
+    appState.settings.theme = "waldlichtung";
+    sb.applyThemeAndAppearance();
+    assert.deepEqual(appendedSrcs, [], "Standard-Theme darf mascot-metal-bundle.js nicht nachladen");
+
+    // Im Metal-Theme ohne geladenes Bundle greift sofort der Standard-Fallback + Nachladen startet
+    sb.document.documentElement.setAttribute("data-theme", "metal");
+    const fallbackVariants = sb.getMascotVariantsForMood("idle");
+    assert.equal(fallbackVariants[0], "data:image/png;base64,STD", "Ohne geladenes Metal-Bundle muss Standard-Pose als Fallback dienen");
+    sb.loadMascotMetalBundle();
+    assert.deepEqual(appendedSrcs, ["samples/mascot-metal-bundle.js"], "loadMascotMetalBundle muss gezielt das Metal-Bundle laden");
+  } finally {
+    sb.document.querySelector = origQuery;
+    sb.document.createElement = origCreate;
+    sb.document.head.appendChild = origAppend;
+    sb.LAUSCHER_MASCOT_METAL_VARIANTS = prevMetalGlobal;
+    sb.LAUSCHER_MASCOT_VARIANTS = prevStdGlobal;
+    if (prevDataTheme === null) sb.document.documentElement.removeAttribute("data-theme");
+    else sb.document.documentElement.setAttribute("data-theme", prevDataTheme);
+    Object.assign(appState.settings, prevSettings);
+    // Promise-Cache zurücksetzen
+    vm.runInContext("_mascotMetalBundleLoad = null; _mascotHdBundleLoad = null;", sb);
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

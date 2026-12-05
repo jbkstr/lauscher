@@ -852,6 +852,9 @@ function applyThemeAndAppearance() {
     document.documentElement.setAttribute("data-theme", theme);
     document.documentElement.setAttribute("data-appearance", effective);
   }
+  if (theme === "metal" && typeof loadMascotMetalBundle === "function") {
+    loadMascotMetalBundle();
+  }
   if (typeof refreshAllVisibleMascotsForTheme === "function") {
     refreshAllVisibleMascotsForTheme();
   }

@@ -68,6 +68,41 @@ function getMascotVariantsForMood(mood = "idle") {
 // diese Slots ziehen ihre Posen aus dem HD-Pool, sobald er geladen ist und die Stimmung dort vorkommt.
 const MASCOT_HD_SLOTS = new Set(["hero", "space", "break", "welcomeGreet", "dailyRound", "homework"]);
 let _mascotHdBundleLoad = null;
+let _mascotMetalBundleLoad = null;
+
+function isMascotMetalBundleReady() {
+  return typeof LAUSCHER_MASCOT_METAL_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_VARIANTS);
+}
+
+// Lädt das Metal-Maskottchen-Bundle erst, wenn das Metal-Theme aktiv ist oder gewählt wird
+// (im Mobile-Bundle ist es bereits eingebettet). Bis dahin dienen Standard-Posen als sofortiger Fallback.
+function loadMascotMetalBundle() {
+  if (isMascotMetalBundleReady()) return Promise.resolve(true);
+  if (_mascotMetalBundleLoad) return _mascotMetalBundleLoad;
+  const placeholder = typeof document !== "undefined"
+    ? document.querySelector('script[data-lazy-mascot="metal"][data-lazy-src]')
+    : null;
+  if (!placeholder) return Promise.resolve(false);
+  _mascotMetalBundleLoad = new Promise(resolve => {
+    const script = document.createElement("script");
+    script.src = placeholder.getAttribute("data-lazy-src");
+    script.async = true;
+    script.onload = () => {
+      const ok = isMascotMetalBundleReady();
+      if (!ok) _mascotMetalBundleLoad = null;
+      if (ok && isMetalMascotThemeActive()) {
+        refreshAllVisibleMascotsForTheme(true);
+      }
+      resolve(ok);
+    };
+    script.onerror = () => {
+      _mascotMetalBundleLoad = null;
+      resolve(false);
+    };
+    document.head.appendChild(script);
+  });
+  return _mascotMetalBundleLoad;
+}
 
 function isMascotHdBundleReady() {
   return typeof LAUSCHER_MASCOT_HD_VARIANTS !== "undefined";
@@ -91,7 +126,7 @@ function loadMascotHdBundle() {
   if (isMascotHdBundleReady()) return Promise.resolve(true);
   if (_mascotHdBundleLoad) return _mascotHdBundleLoad;
   const placeholder = typeof document !== "undefined"
-    ? document.querySelector("script[data-lazy-mascot][data-lazy-src]")
+    ? document.querySelector('script[data-lazy-mascot="hd"][data-lazy-src]')
     : null;
   if (!placeholder) return Promise.resolve(false);
   _mascotHdBundleLoad = new Promise(resolve => {
@@ -100,10 +135,14 @@ function loadMascotHdBundle() {
     script.async = true;
     script.onload = () => {
       const ok = isMascotHdBundleReady();
+      if (!ok) _mascotHdBundleLoad = null;
       if (ok) refreshVisibleHdMascots();
       resolve(ok);
     };
-    script.onerror = () => resolve(false);
+    script.onerror = () => {
+      _mascotHdBundleLoad = null;
+      resolve(false);
+    };
     document.head.appendChild(script);
   });
   return _mascotHdBundleLoad;
@@ -166,10 +205,13 @@ function getMascotAssetUri(mood = "idle", options = null) {
   const hdVariants = wantsMascotHd(options) ? getMascotHdVariantsForMood(key) : [];
   const useHd = hdVariants.length > 0;
   const variants = useHd ? hdVariants : getMascotVariantsForMood(key);
+  const effectiveMetal = useMetal && (useHd
+    ? (typeof LAUSCHER_MASCOT_METAL_HD_VARIANTS !== "undefined" && Boolean(LAUSCHER_MASCOT_METAL_HD_VARIANTS))
+    : isMascotMetalBundleReady());
   if (variants.length === 0) return "";
   if (variants.length === 1) {
     if (options?.slot) {
-      _mascotRotationState.slots[options.slot] = { mood: key, uri: variants[0], idx: 0, isMetal: useMetal };
+      _mascotRotationState.slots[options.slot] = { mood: key, uri: variants[0], idx: 0, isMetal: effectiveMetal };
     }
     return variants[0];
   }
@@ -180,22 +222,25 @@ function getMascotAssetUri(mood = "idle", options = null) {
 
   if (slotName && keepIfSameMood && !forceRotate) {
     const existing = _mascotRotationState.slots[slotName];
-    if (existing && existing.mood === key && existing.isMetal === useMetal && existing.uri) {
+    if (existing && existing.mood === key && existing.isMetal === effectiveMetal && existing.uri) {
       return existing.uri;
     }
   }
 
-  const bagKey = (useHd ? "hd:" : "") + (useMetal ? "metal:" : "std:") + key;
+  const bagKey = (useHd ? "hd:" : "") + (effectiveMetal ? "metal:" : "std:") + key;
   const idx = pickNextMascotVariantIndex(bagKey, variants.length);
   const uri = variants[idx] || variants[0];
   if (slotName) {
-    _mascotRotationState.slots[slotName] = { mood: key, uri, idx, isMetal: useMetal };
+    _mascotRotationState.slots[slotName] = { mood: key, uri, idx, isMetal: effectiveMetal };
   }
   return uri;
 }
 
 function refreshAllVisibleMascotsForTheme(force = false) {
   const nextMetal = isMetalMascotThemeActive();
+  if (nextMetal && !isMascotMetalBundleReady()) {
+    loadMascotMetalBundle();
+  }
   if (!force && _mascotRotationState.lastMetalMode === nextMetal) return;
   _mascotRotationState.lastMetalMode = nextMetal;
   _mascotRotationState.slots = {};
@@ -207,7 +252,9 @@ function refreshAllVisibleMascotsForTheme(force = false) {
     { id: "stageMascotWrap", slot: "stage", defaultMood: "idle", showAccessory: false },
     { id: "warmupMascotWrap", slot: "warmup", defaultMood: "idle", showAccessory: false },
     { id: "breakReminderMascot", slot: "break", defaultMood: "break", showAccessory: true },
-    { id: "welcomeGreetMascot", slot: "welcomeGreet", defaultMood: "happy", showAccessory: false }
+    { id: "welcomeGreetMascot", slot: "welcomeGreet", defaultMood: "happy", showAccessory: false },
+    { id: "dailyRoundMascot", slot: "dailyRound", defaultMood: "idle", showAccessory: false },
+    { id: "homeworkStartMascot", slot: "homework", defaultMood: "happy", showAccessory: false }
   ];
 
   slotSpecs.forEach(({ id, slot, defaultMood, showAccessory }) => {
