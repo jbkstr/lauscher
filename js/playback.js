@@ -1795,796 +1795,603 @@ function setListenOnlyMode(enabled, options = {}) {
   startListenOnlyCycle();
 }
 
-async function playSequence(options = {}) {
-  // Tagesrunde: direkt nach dem Ende bzw. vor der Einführung einer neuen Übungsart nichts abspielen
-  if (typeof shouldBlockDailyRoundPlayback === "function" && shouldBlockDailyRoundPlayback()) return;
-  cancelHumPause();
-  // „… treffen“: Vorspielen & Zuhören laufen über js/sing-match.js
-  if (isSingMatchMode(state.currentExercise?.type)) {
-    if (state.currentExercise.isSolved) generateExercise();
-    startSingMatchRound({ withPrompt: true });
-    return;
-  }
-  // Aktive MIDI-Spielübungen: Grundton/Referenz anspielen (oder nächste Aufgabe wenn gelöst)
-  if (isMidiPlayMode(state.currentExercise?.type)) {
-    if (state.exam?.active) {
-      if (state.exam.currentAnswered) {
-        if (state.exam.feedbackMode === "instant") advanceExamQuestion();
-        return;
-      }
-      if (!tryConsumeExamReplay({ isInitialAuto: Boolean(options.examAutoStart) })) return;
-      if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(state.currentExercise);
-      return;
+function playNotationSequence(ctx) {
+  const { ex, currentId, keepPromptLooping, listenOnlyCycleToken } = ctx;
+  const target = ex.targetItem;
+  const clefId = target?.clefId || ex.baseClefId || "treble";
+  if (state.listenOnly?.active) {
+    const targetNotes = getNotationPlayNotes(target);
+    setCentralStageMode("stage-target");
+    updateStageMascot("listening");
+    document.getElementById("stageSubtext").textContent = tr("NUR HÖREN • NOTENLESEN", "LISTEN ONLY • SIGHT-READ");
+    document.getElementById("stageMainText").textContent = getLocalizedNotationClefName(clefId);
+    document.getElementById("stageFunctionText").textContent = ex.isChordReading
+      ? tr("Höre den Akkord & schau auf den ersten Akkord links…", "Hear the chord & read the leftmost chord…")
+      : tr("Höre den Ton & schau auf die erste Note links…", "Hear the tone & read the leftmost note…");
+    if (shouldPlayCorrectAnswerAudio()) {
+      audioEngine.playStep(
+        targetNotes,
+        ex.isChordReading ? Math.max(1.05, getNotationListenOnlyToneDurationSec()) : getNotationListenOnlyToneDurationSec(),
+        null,
+        "interval"
+      );
     }
-    if (state.currentExercise.isSolved) generateExercise();
-    if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(state.currentExercise);
-    return;
-  }
-  if (isNotationSymbolsMode(state.currentExercise?.type)) {
-    if (state.exam?.active) {
-      if (state.exam.currentAnswered && state.exam.feedbackMode === "instant") {
-        advanceExamQuestion();
-      }
-      return;
-    }
-    const symEx = state.currentExercise;
-    if (symEx?.isSolved) {
-      cancelNotationSymbolAdvance(symEx);
-      generateExercise();
-    } else {
-      showNotationSymbolHint(symEx);
-    }
-    return;
-  }
-  const ex = state.currentExercise;
-  if (!ex) return;
-  const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
-  const reqGen = ++_playRequestGen;
-  await ensureAudioReady();
-  if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
-    return;
-  }
-  if (listenOnlyCycleToken !== null && (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken)) {
-    return;
-  }
-  if (state.exam?.active && !tryConsumeExamReplay({ isInitialAuto: Boolean(options.examAutoStart) })) {
-    return;
-  }
-  audioEngine.stopPlayback();
-  state.rhythmTapSession = null;
-  state.isPlaying = true;
-  updatePlayButtonUI(true);
-
-  const currentId = audioEngine.playbackId;
-  const keepPromptLooping = () => Boolean(
-    state.settings.loop
-    && !state.listenOnly?.active
-    && !(typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning())
-  );
-
-  // Notation (Notenlesen):
-  // - Im Nur-Hören-Modus: linke Note markieren & kurz Zeit zum Mitlesen lassen
-  // - Im Prüfungs-Modus: nur Schlüssel-Ankerton spielen (niemals Zielton vorspielen!)
-  // - Im freien Training: als optionale Hörhilfe die aktuelle Zielnote links anspielen
-  if (isNotationMode(ex?.type)) {
-    const target = ex.targetItem;
-    const clefId = target?.clefId || ex.baseClefId || "treble";
-    if (state.listenOnly?.active) {
-      const targetNotes = getNotationPlayNotes(target);
-      setCentralStageMode("stage-target");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tr("NUR HÖREN • NOTENLESEN", "LISTEN ONLY • SIGHT-READ");
-      document.getElementById("stageMainText").textContent = getLocalizedNotationClefName(clefId);
-      document.getElementById("stageFunctionText").textContent = ex.isChordReading
-        ? tr("Höre den Akkord & schau auf den ersten Akkord links…", "Hear the chord & read the leftmost chord…")
-        : tr("Höre den Ton & schau auf die erste Note links…", "Hear the tone & read the leftmost note…");
-      if (shouldPlayCorrectAnswerAudio()) {
-        audioEngine.playStep(
-          targetNotes,
-          ex.isChordReading ? Math.max(1.05, getNotationListenOnlyToneDurationSec()) : getNotationListenOnlyToneDurationSec(),
-          null,
-          "interval"
-        );
-      }
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        state.isPlaying = false;
-        updatePlayButtonUI(false);
-        if (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken || state.currentView !== "exercise" || state.currentExercise !== ex) {
-          return;
-        }
-        revealNotationListenOnly(ex, listenOnlyCycleToken);
-      }, getNotationListenOnlyKeyRevealDelayMs());
-      return;
-    }
-
-    const previewNotes = state.exam?.active
-      ? [NOTATION_CLEFS[clefId]?.anchorNote || "G4"]
-      : getNotationPlayNotes(target);
-    audioEngine.playStep(previewNotes, target?.isChord ? 1.15 : 0.95, null, "interval");
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
       state.isPlaying = false;
       updatePlayButtonUI(false);
-    }, target?.isChord ? 1150 : 980);
-    return;
-  }
-
-  // Intonation: Bordun/Akkord → Zielton darüber (js/intonation.js)
-  if (ex.type === "intonation") {
-    playIntonationExercise(ex, currentId, keepPromptLooping);
-    return;
-  }
-
-  // Produktion 1: Isolierte Sinus-Frequenz erkennen
-  if (ex.type === "prod-tone") {
-    const isListenOnlyProd = Boolean(state.listenOnly?.active);
-    const toneDurSec = isListenOnlyProd ? 1.95 : 1.45;
-    const toneWaitMs = isListenOnlyProd ? 2020 : 1520;
-    function runProdToneLoopCycle() {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-
-      document.getElementById("barCard_0")?.classList.add("bar-active");
-      setCentralStageMode("stage-target");
-      updateStageMascot("question");
-      document.getElementById("stageSubtext").textContent = tf("SINUSTON • STUFE {lvl}", "SINE WAVE • LEVEL {lvl}", { lvl: ex.level });
-      document.getElementById("stageMainText").textContent = "?";
-      document.getElementById("stageFunctionText").textContent =
-        tr("Höre genau hin – zu welchem Frequenzband gehört dieser Ton?", "Listen closely — which frequency band does this tone belong to?");
-
-      audioEngine.playProductionTone(ex.targetItem.freqHz, toneDurSec);
-
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        document.getElementById("barCard_0")?.classList.remove("bar-active");
-        if (keepPromptLooping()) {
-          audioEngine.registerTimer(() => {
-            if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-            runProdToneLoopCycle();
-          }, 380);
-        } else {
-          completePromptPlayback(ex);
-        }
-      }, toneWaitMs);
-    }
-
-    runProdToneLoopCycle();
-    return;
-  }
-
-  // Produktion 2: EQ-Boost im Pink Noise (im Nur-Hören-Modus zuerst Flat, dann länger EQ-Boost)
-  if (ex.type === "prod-eq-noise") {
-    const isListenOnlyProd = Boolean(state.listenOnly?.active);
-    applyProdEqNoiseComparisonUI(ex, isListenOnlyProd);
-    audioEngine.startProductionNoiseContinuous({
-      freqHz: ex.targetItem.freqHz,
-      q: ex.q,
-      gainDb: ex.boostDb,
-      startBypassed: isListenOnlyProd,
-      maxDurationSec: 120,
-      onAutoStop: () => {
-        if (state.isPlaying && state.currentExercise?.type === "prod-eq-noise") {
-          if (!state.listenOnly?.active) {
-            completePromptPlayback(ex);
-          } else {
-            stopPlayback();
-          }
-        }
+      if (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken || state.currentView !== "exercise" || state.currentExercise !== ex) {
+        return;
       }
-    });
-    if (isListenOnlyProd) {
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        if (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken || state.currentExercise !== ex) return;
-        audioEngine.setProductionNoiseBypass(false);
-        applyProdEqNoiseComparisonUI(ex, false);
-      }, LISTEN_ONLY_EQ_FLAT_MS);
-
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        if (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken || state.currentExercise !== ex) return;
-        handleListenOnlyPromptEnded(ex);
-      }, LISTEN_ONLY_EQ_FLAT_MS + LISTEN_ONLY_EQ_BOOST_MS);
-    }
+      revealNotationListenOnly(ex, listenOnlyCycleToken);
+    }, getNotationListenOnlyKeyRevealDelayMs());
     return;
   }
 
-  // Produktion 3: Stereobild & Panorama (Soundstage-Mix)
-  if (ex.type === "prod-soundstage") {
-    if (typeof playSoundstageExercise === "function") {
-      playSoundstageExercise(ex, currentId, listenOnlyCycleToken);
-    }
-    return;
-  }
+  const previewNotes = state.exam?.active
+    ? [NOTATION_CLEFS[clefId]?.anchorNote || "G4"]
+    : getNotationPlayNotes(target);
+  audioEngine.playStep(previewNotes, target?.isChord ? 1.15 : 0.95, null, "interval");
+  audioEngine.registerTimer(() => {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    state.isPlaying = false;
+    updatePlayButtonUI(false);
+  }, target?.isChord ? 1150 : 980);
+}
 
-  // Tonleitern & Modi: Phase 1 Anker-Quinte -> Phase 2 Modus-Tonleiter / Charakterton / Modales Akkordpendel
-  if (ex.type.startsWith("modes-")) {
-    function runModeLoopCycle() {
+function playProdToneSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  const isListenOnlyProd = Boolean(state.listenOnly?.active);
+  const toneDurSec = isListenOnlyProd ? 1.95 : 1.45;
+  const toneWaitMs = isListenOnlyProd ? 2020 : 1520;
+  function runProdToneLoopCycle() {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+
+    document.getElementById("barCard_0")?.classList.add("bar-active");
+    setCentralStageMode("stage-target");
+    updateStageMascot("question");
+    document.getElementById("stageSubtext").textContent = tf("SINUSTON • STUFE {lvl}", "SINE WAVE • LEVEL {lvl}", { lvl: ex.level });
+    document.getElementById("stageMainText").textContent = "?";
+    document.getElementById("stageFunctionText").textContent =
+      tr("Höre genau hin – zu welchem Frequenzband gehört dieser Ton?", "Listen closely — which frequency band does this tone belong to?");
+
+    audioEngine.playProductionTone(ex.targetItem.freqHz, toneDurSec);
+
+    audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-
-      document.getElementById("barCard_0")?.classList.add("bar-active");
-      document.getElementById("barCard_1")?.classList.remove("bar-active");
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      document.getElementById("stageSubtext").textContent = tf("PHASE 1 • {k}", "PHASE 1 • {k}", { k: ex.keyName.toUpperCase() });
-      document.getElementById("stageMainText").textContent = `${ex.rootLabel}5`;
-      document.getElementById("stageFunctionText").textContent =
-        tr("Neutrale Grundton-Quinte (ohne Terz) – gleich erklingt der Modus…", "Neutral open fifth (no 3rd) — target mode coming up…");
-
-      audioEngine.playStep(ex.anchorNotes, 0.95, null, "cadence");
-
-      const phase2DelayMs = 1620;
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        document.getElementById("barCard_0")?.classList.remove("bar-active");
-        document.getElementById("barCard_1")?.classList.add("bar-active");
-        setCentralStageMode("stage-target");
-        updateStageMascot("question");
-        document.getElementById("stageSubtext").textContent =
-          ex.type === "modes-cadence" ? tr("MODALES AKKORDPENDEL", "MODAL CHORD LOOP") : (ex.type === "modes-char" ? tr("CHARAKTERTON", "COLOR TONE") : tr("KIRCHENTONART", "SCALE MODE"));
-        document.getElementById("stageMainText").textContent = "?";
-        document.getElementById("stageFunctionText").textContent =
-          ex.type === "modes-cadence"
-            ? tr("Welcher modale Klang prägt diese Akkordfolge?", "Which modal sound colors this progression?")
-            : tr("Welche Tonleiter bzw. Klangfarbe hörst du?", "Which mode or tonal color do you hear?");
-      }, phase2DelayMs);
-
-      const patternDurMs = playModeExercisePattern(ex, ex.targetItem, phase2DelayMs);
-      const cycleEndMs = phase2DelayMs + patternDurMs + 220;
-
-      // Optional: Bezugsgrundton (Grundton des Modus) als Fläche unter dem ganzen Durchlauf
-      if (state.settings.modesRootPad && !state.exam?.active) {
-        audioEngine.playRootPad(
-          [midiToNote(ex.rootMidi - 12), midiToNote(ex.rootMidi)],
-          (cycleEndMs + 300) / 1000
-        );
-      }
-
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        document.getElementById("barCard_0")?.classList.remove("bar-active");
-        document.getElementById("barCard_1")?.classList.remove("bar-active");
-        if (keepPromptLooping()) {
-          audioEngine.registerTimer(() => {
-            if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-            runModeLoopCycle();
-          }, 420);
-        } else {
-          completePromptPlayback(ex);
-        }
-      }, cycleEndMs);
-    }
-
-    runModeLoopCycle();
-    return;
-  }
-
-  // 1. Taktart & Metrum (Rhythmus)
-  if (ex.type === "rhythm-meter") {
-    function runMeterLoopCycle() {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      const { events, barMs, totalMs } = buildRhythmMeterEvents(ex.targetItem.key, state.activeBpm, 2, false);
-      const audioEpochSec = getAudioClockSec();
-      const baseAudioSec = audioEpochSec + 0.04;
-      audioEngine.playRhythmSequence(events, baseAudioSec);
-
-      for (let bar = 0; bar < 2; bar++) {
+      document.getElementById("barCard_0")?.classList.remove("bar-active");
+      if (keepPromptLooping()) {
         audioEngine.registerTimer(() => {
           if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-          for (let i = 0; i < 2; i++) {
-            document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === bar);
-          }
-          setCentralStageMode("stage-target");
-          updateStageMascot("question");
-          document.getElementById("stageSubtext").textContent = tf("METRUM • TAKT {n}/2", "METER • BAR {n}/2", { n: bar + 1 });
-          document.getElementById("stageMainText").textContent = "?";
-          document.getElementById("stageFunctionText").textContent = tr("Achte auf die betonte Eins – welche Taktart erklingt?", "Feel the accented downbeat — which meter do you hear?");
-        }, 40 + Math.round(bar * barMs));
+          runProdToneLoopCycle();
+        }, 380);
+      } else {
+        completePromptPlayback(ex);
       }
-
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        if (keepPromptLooping()) {
-          runMeterLoopCycle();
-        } else {
-          completePromptPlayback(ex);
-        }
-      }, 40 + Math.round(totalMs));
-    }
-
-    runMeterLoopCycle();
-    return;
+    }, toneWaitMs);
   }
 
-  // 2. Rhythmus-Diktat (4 Zählzeiten nach 1 Takt Vorzähler)
-  if (ex.type === "rhythm-dictation") {
-    const beatMs = 60000 / (state.activeBpm || 90);
-    const barMs = 4 * beatMs;
-    const events = [];
+  runProdToneLoopCycle();
+}
 
-    for (let b = 0; b < 4; b++) {
-      events.push([Math.round(b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.92 : 0.7]);
+function playProdEqNoiseSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  const isListenOnlyProd = Boolean(state.listenOnly?.active);
+  applyProdEqNoiseComparisonUI(ex, isListenOnlyProd);
+  audioEngine.startProductionNoiseContinuous({
+    freqHz: ex.targetItem.freqHz,
+    q: ex.q,
+    gainDb: ex.boostDb,
+    startBypassed: isListenOnlyProd,
+    maxDurationSec: 120,
+    onAutoStop: () => {
+      if (state.isPlaying && state.currentExercise?.type === "prod-eq-noise") {
+        if (!state.listenOnly?.active) {
+          completePromptPlayback(ex);
+        } else {
+          stopPlayback();
+        }
+      }
     }
-    for (let b = 0; b < 4; b++) {
-      events.push([Math.round(barMs + b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.48 : 0.34]);
-    }
-    ex.rhythmSlots.forEach((slot, idx) => {
-      slot.cell.offsets.forEach(off => {
-        events.push([Math.round(barMs + (idx + off) * beatMs), "clave", 0.96]);
-      });
-    });
+  });
+  if (isListenOnlyProd) {
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      if (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken || state.currentExercise !== ex) return;
+      audioEngine.setProductionNoiseBypass(false);
+      applyProdEqNoiseComparisonUI(ex, false);
+    }, LISTEN_ONLY_EQ_FLAT_MS);
 
-    const baseAudioSec = getAudioClockSec() + 0.04;
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      if (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken || state.currentExercise !== ex) return;
+      handleListenOnlyPromptEnded(ex);
+    }, LISTEN_ONLY_EQ_FLAT_MS + LISTEN_ONLY_EQ_BOOST_MS);
+  }
+}
+
+function playModesSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  function runModeLoopCycle() {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+
+    document.getElementById("barCard_0")?.classList.add("bar-active");
+    document.getElementById("barCard_1")?.classList.remove("bar-active");
+    setCentralStageMode("stage-playing");
+    updateStageMascot("listening");
+    document.getElementById("stageSubtext").textContent = tf("PHASE 1 • {k}", "PHASE 1 • {k}", { k: ex.keyName.toUpperCase() });
+    document.getElementById("stageMainText").textContent = `${ex.rootLabel}5`;
+    document.getElementById("stageFunctionText").textContent =
+      tr("Neutrale Grundton-Quinte (ohne Terz) – gleich erklingt der Modus…", "Neutral open fifth (no 3rd) — target mode coming up…");
+
+    audioEngine.playStep(ex.anchorNotes, 0.95, null, "cadence");
+
+    const phase2DelayMs = 1620;
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      document.getElementById("barCard_0")?.classList.remove("bar-active");
+      document.getElementById("barCard_1")?.classList.add("bar-active");
+      setCentralStageMode("stage-target");
+      updateStageMascot("question");
+      document.getElementById("stageSubtext").textContent =
+        ex.type === "modes-cadence" ? tr("MODALES AKKORDPENDEL", "MODAL CHORD LOOP") : (ex.type === "modes-char" ? tr("CHARAKTERTON", "COLOR TONE") : tr("KIRCHENTONART", "SCALE MODE"));
+      document.getElementById("stageMainText").textContent = "?";
+      document.getElementById("stageFunctionText").textContent =
+        ex.type === "modes-cadence"
+          ? tr("Welcher modale Klang prägt diese Akkordfolge?", "Which modal sound colors this progression?")
+          : tr("Welche Tonleiter bzw. Klangfarbe hörst du?", "Which mode or tonal color do you hear?");
+    }, phase2DelayMs);
+
+    const patternDurMs = playModeExercisePattern(ex, ex.targetItem, phase2DelayMs);
+    const cycleEndMs = phase2DelayMs + patternDurMs + 220;
+
+    // Optional: Bezugsgrundton (Grundton des Modus) als Fläche unter dem ganzen Durchlauf
+    if (state.settings.modesRootPad && !state.exam?.active) {
+      audioEngine.playRootPad(
+        [midiToNote(ex.rootMidi - 12), midiToNote(ex.rootMidi)],
+        (cycleEndMs + 300) / 1000
+      );
+    }
+
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      document.getElementById("barCard_0")?.classList.remove("bar-active");
+      document.getElementById("barCard_1")?.classList.remove("bar-active");
+      if (keepPromptLooping()) {
+        audioEngine.registerTimer(() => {
+          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+          runModeLoopCycle();
+        }, 420);
+      } else {
+        completePromptPlayback(ex);
+      }
+    }, cycleEndMs);
+  }
+
+  runModeLoopCycle();
+}
+
+function playRhythmMeterSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  function runMeterLoopCycle() {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    const { events, barMs, totalMs } = buildRhythmMeterEvents(ex.targetItem.key, state.activeBpm, 2, false);
+    const audioEpochSec = getAudioClockSec();
+    const baseAudioSec = audioEpochSec + 0.04;
     audioEngine.playRhythmSequence(events, baseAudioSec);
 
-    ex.rhythmSlots.forEach((_, i) => {
-      document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
-    });
-
-    for (let b = 0; b < 4; b++) {
+    for (let bar = 0; bar < 2; bar++) {
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        setCentralStageMode("stage-playing");
-        updateStageMascot("listening");
-        document.getElementById("stageSubtext").textContent = tf("VORZÄHLER ({n}/4)", "COUNT-IN ({n}/4)", { n: b + 1 });
-        document.getElementById("stageMainText").textContent = `${b + 1}`;
-        document.getElementById("stageFunctionText").textContent = tf("Tempo {bpm} BPM – gleich folgt die Clave", "Tempo {bpm} BPM — clave entering next", { bpm: state.activeBpm });
-      }, 40 + Math.round(b * beatMs));
+        for (let i = 0; i < 2; i++) {
+          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === bar);
+        }
+        setCentralStageMode("stage-target");
+        updateStageMascot("question");
+        document.getElementById("stageSubtext").textContent = tf("METRUM • TAKT {n}/2", "METER • BAR {n}/2", { n: bar + 1 });
+        document.getElementById("stageMainText").textContent = "?";
+        document.getElementById("stageFunctionText").textContent = tr("Achte auf die betonte Eins – welche Taktart erklingt?", "Feel the accented downbeat — which meter do you hear?");
+      }, 40 + Math.round(bar * barMs));
     }
 
-    ex.rhythmSlots.forEach((slot, idx) => {
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        for (let i = 0; i < ex.rhythmSlots.length; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
-        }
-        setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
-        updateStageMascot(slot.solved ? "listening" : "question");
-        document.getElementById("stageSubtext").textContent = tf("RHYTHMUS • SCHLAG {n}/4", "RHYTHM • BEAT {n}/4", { n: idx + 1 });
-        document.getElementById("stageMainText").textContent = slot.solved ? slot.cell.short : "?";
-        document.getElementById("stageFunctionText").textContent = slot.solved
-          ? tf("Bereits gelöst ({lbl})", "Already solved ({lbl})", { lbl: slot.cell.label })
-          : tr("Welcher Rhythmus-Baustein erklingt auf diesem Schlag?", "Which rhythm cell plays on this beat?");
-      }, 40 + Math.round(barMs + idx * beatMs));
-    });
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      if (keepPromptLooping()) {
+        runMeterLoopCycle();
+      } else {
+        completePromptPlayback(ex);
+      }
+    }, 40 + Math.round(totalMs));
+  }
 
+  runMeterLoopCycle();
+}
+
+function playRhythmDictationSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  const beatMs = 60000 / (state.activeBpm || 90);
+  const barMs = 4 * beatMs;
+  const events = [];
+
+  for (let b = 0; b < 4; b++) {
+    events.push([Math.round(b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.92 : 0.7]);
+  }
+  for (let b = 0; b < 4; b++) {
+    events.push([Math.round(barMs + b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.48 : 0.34]);
+  }
+  ex.rhythmSlots.forEach((slot, idx) => {
+    slot.cell.offsets.forEach(off => {
+      events.push([Math.round(barMs + (idx + off) * beatMs), "clave", 0.96]);
+    });
+  });
+
+  const baseAudioSec = getAudioClockSec() + 0.04;
+  audioEngine.playRhythmSequence(events, baseAudioSec);
+
+  ex.rhythmSlots.forEach((_, i) => {
+    document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
+  });
+
+  for (let b = 0; b < 4; b++) {
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      setCentralStageMode("stage-playing");
+      updateStageMascot("listening");
+      document.getElementById("stageSubtext").textContent = tf("VORZÄHLER ({n}/4)", "COUNT-IN ({n}/4)", { n: b + 1 });
+      document.getElementById("stageMainText").textContent = `${b + 1}`;
+      document.getElementById("stageFunctionText").textContent = tf("Tempo {bpm} BPM – gleich folgt die Clave", "Tempo {bpm} BPM — clave entering next", { bpm: state.activeBpm });
+    }, 40 + Math.round(b * beatMs));
+  }
+
+  ex.rhythmSlots.forEach((slot, idx) => {
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
       for (let i = 0; i < ex.rhythmSlots.length; i++) {
-        document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
+        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
       }
-      state.isPlaying = false;
-      updatePlayButtonUI(false);
+      setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
+      updateStageMascot(slot.solved ? "listening" : "question");
+      document.getElementById("stageSubtext").textContent = tf("RHYTHMUS • SCHLAG {n}/4", "RHYTHM • BEAT {n}/4", { n: idx + 1 });
+      document.getElementById("stageMainText").textContent = slot.solved ? slot.cell.short : "?";
+      document.getElementById("stageFunctionText").textContent = slot.solved
+        ? tf("Bereits gelöst ({lbl})", "Already solved ({lbl})", { lbl: slot.cell.label })
+        : tr("Welcher Rhythmus-Baustein erklingt auf diesem Schlag?", "Which rhythm cell plays on this beat?");
+    }, 40 + Math.round(barMs + idx * beatMs));
+  });
 
-      if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
-        onExerciseTutorialPlaybackEnded(ex);
-      } else if (state.listenOnly?.active) {
-        handleListenOnlyPromptEnded(ex);
-      } else if (!state.rhythmDictationCompleted) {
-        showAwaitingAnswerStage(ex);
-      }
-    }, 40 + Math.round(2 * barMs + 80));
+  audioEngine.registerTimer(() => {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    for (let i = 0; i < ex.rhythmSlots.length; i++) {
+      document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
+    }
+    state.isPlaying = false;
+    updatePlayButtonUI(false);
 
+    if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
+      onExerciseTutorialPlaybackEnded(ex);
+    } else if (state.listenOnly?.active) {
+      handleListenOnlyPromptEnded(ex);
+    } else if (!state.rhythmDictationCompleted) {
+      showAwaitingAnswerStage(ex);
+    }
+  }, 40 + Math.round(2 * barMs + 80));
+
+}
+
+async function playRhythmTapSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  if (state.listenOnly?.active) {
+    await playRhythmTapDemoOnly({ fromListenOnly: true, token: state.listenOnly.token });
     return;
   }
+  ex.tapEvaluated = false;
+  ex.lastEvaluation = null;
+  document.getElementById("rhythmTapTimeline")?.remove();
+  queueFitExerciseLayout(true);
 
-  // 3. Rhythmus nachklopfen (Tap-Pad): 1 Takt Vorzähler -> 1 Takt Demo -> 1 Takt Nachklopfen (im Nur-Hören-Modus nur Demo)
-  if (ex.type === "rhythm-tap") {
-    if (state.listenOnly?.active) {
-      await playRhythmTapDemoOnly({ fromListenOnly: true, token: state.listenOnly.token });
-      return;
+  const beatMs = 60000 / (state.activeBpm || 90);
+  const beatsPerBar = ex.beatsPerBar;
+  const barMs = beatsPerBar * beatMs;
+  const isReadMode = Boolean(ex.readMode);
+  const playerBarIdx = isReadMode ? 1 : 2; // Vom Blatt: kein Demo-Takt
+  const badge = document.getElementById("targetBarBadge");
+  if (badge) badge.textContent = `${ex.meterKey} • ±${ex.toleranceMs} ms`;
+
+  ex.tapSlots.forEach((slot, i) => {
+    const card = document.getElementById(`barCard_${i}`);
+    if (card) {
+      card.className = `bar-card${ex.blind ? " melody-slot-pending" : ""}`;
+      const lbl = card.querySelector(".bar-label");
+      if (lbl) lbl.textContent = slot.cell.short;
     }
-    ex.tapEvaluated = false;
-    ex.lastEvaluation = null;
-    document.getElementById("rhythmTapTimeline")?.remove();
-    queueFitExerciseLayout(true);
+  });
 
-    const beatMs = 60000 / (state.activeBpm || 90);
-    const beatsPerBar = ex.beatsPerBar;
-    const barMs = beatsPerBar * beatMs;
-    const isReadMode = Boolean(ex.readMode);
-    const playerBarIdx = isReadMode ? 1 : 2; // Vom Blatt: kein Demo-Takt
-    const badge = document.getElementById("targetBarBadge");
-    if (badge) badge.textContent = `${ex.meterKey} • ±${ex.toleranceMs} ms`;
-
-    ex.tapSlots.forEach((slot, i) => {
-      const card = document.getElementById(`barCard_${i}`);
-      if (card) {
-        card.className = `bar-card${ex.blind ? " melody-slot-pending" : ""}`;
-        const lbl = card.querySelector(".bar-label");
-        if (lbl) lbl.textContent = slot.cell.short;
-      }
-    });
-
-    const events = [];
-    // Takt 1: Vorzähler
+  const events = [];
+  // Takt 1: Vorzähler
+  for (let b = 0; b < beatsPerBar; b++) {
+    events.push([Math.round(b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.94 : 0.72]);
+  }
+  // Takt 2: Demo (leiser Referenz-Puls + Clave-Muster) – entfällt beim Lesen vom Blatt
+  if (!isReadMode) {
     for (let b = 0; b < beatsPerBar; b++) {
-      events.push([Math.round(b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.94 : 0.72]);
+      events.push([Math.round(barMs + b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.55 : 0.36]);
     }
-    // Takt 2: Demo (leiser Referenz-Puls + Clave-Muster) – entfällt beim Lesen vom Blatt
-    if (!isReadMode) {
-      for (let b = 0; b < beatsPerBar; b++) {
-        events.push([Math.round(barMs + b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.55 : 0.36]);
-      }
-    }
-    const expectedEvents = [];
-    ex.tapSlots.forEach((slot, beatIdx) => {
-      slot.cell.offsets.forEach(off => {
-        const relMs = Math.round((beatIdx + off) * beatMs);
-        expectedEvents.push({ relMs, beatIdx, offset: off, cellKey: slot.cellKey });
-        if (!isReadMode) events.push([Math.round(barMs + relMs), "clave", 0.96]);
-      });
+  }
+  const expectedEvents = [];
+  ex.tapSlots.forEach((slot, beatIdx) => {
+    slot.cell.offsets.forEach(off => {
+      const relMs = Math.round((beatIdx + off) * beatMs);
+      expectedEvents.push({ relMs, beatIdx, offset: off, cellKey: slot.cellKey });
+      if (!isReadMode) events.push([Math.round(barMs + relMs), "clave", 0.96]);
     });
-    // Eingabe-Takt: Metronom-Klick (nur wenn aktiviert und NICHT Blindflug)
-    if (!ex.blind && state.settings.rhythmTapClick) {
-      for (let b = 0; b < beatsPerBar; b++) {
-        events.push([Math.round(playerBarIdx * barMs + b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.65 : 0.48]);
-      }
-    }
-
-    const audioEpochSec = getAudioClockSec();
-    const baseAudioSec = audioEpochSec + 0.05;
-    const wallEpochMs = Date.now();
-
-    state.rhythmTapSession = {
-      playbackId: currentId,
-      phase: "counting",
-      audioEpochSec: audioEpochSec,
-      baseAudioSec: baseAudioSec,
-      playerBarAudioStartSec: baseAudioSec + (playerBarIdx * barMs) / 1000,
-      playerBarWallStartMs: wallEpochMs + Math.round(50 + playerBarIdx * barMs),
-      barMs: barMs,
-      beatMs: beatMs,
-      beatsPerBar: beatsPerBar,
-      expectedEvents: expectedEvents,
-      tapsMs: [],
-      ended: false
-    };
-
-    audioEngine.playRhythmSequence(events, baseAudioSec);
-
-    const padBtn = document.getElementById("rhythmTapPadBtn");
-    const padTitle = document.getElementById("rhythmPadTitle");
-    const padSub = document.getElementById("rhythmPadSub");
-    padBtn?.classList.remove("is-ready", "is-hit");
-    padBtn?.classList.add("is-counting");
-
+  });
+  // Eingabe-Takt: Metronom-Klick (nur wenn aktiviert und NICHT Blindflug)
+  if (!ex.blind && state.settings.rhythmTapClick) {
     for (let b = 0; b < beatsPerBar; b++) {
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        setCentralStageMode("stage-playing");
-        updateStageMascot("listening");
-        document.getElementById("stageSubtext").textContent = tf("VORZÄHLER • {m}", "COUNT-IN • {m}", { m: ex.meterKey });
-        document.getElementById("stageMainText").textContent = `${b + 1}`;
-        document.getElementById("stageFunctionText").textContent = isReadMode
-          ? tr("Lies den Rhythmus mit – nach dem Vorzähler tippst du ihn zum Metronom", "Read along — after the count-in, tap it with the metronome")
-          : tr("Merke dir den Puls – gleich folgt die Demo", "Lock into the pulse — demo coming up next");
-        if (padTitle) padTitle.textContent = tf("Vorzähler: {n}", "Count-in: {n}", { n: b + 1 });
-        if (padSub) padSub.textContent = isReadMode
-          ? tr("Gleich geht's los – Einsatz auf der Eins!", "Get ready — come in on beat one!")
-          : tr("Noch warten – erst zuhören", "Wait — listen first");
-      }, 50 + Math.round(b * beatMs));
-
-      if (isReadMode) continue;
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        if (state.rhythmTapSession?.playbackId === currentId) {
-          state.rhythmTapSession.phase = "demo";
-        }
-        for (let i = 0; i < beatsPerBar; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === b);
-        }
-        document.getElementById("stageSubtext").textContent = tf("VORSPIEL • SCHLAG {n}/{tot}", "DEMO • BEAT {n}/{tot}", { n: b + 1, tot: beatsPerBar });
-        document.getElementById("stageMainText").textContent = ex.tapSlots[b].cell.short;
-        document.getElementById("stageFunctionText").textContent = tr("Höre zu und bereite deinen Einsatz vor…", "Listen closely and get ready to tap…");
-        if (padTitle) padTitle.textContent = tf("Demo: Schlag {n}", "Demo: Beat {n}", { n: b + 1 });
-        if (padSub) padSub.textContent = tr("Danach sofort nachklopfen!", "Tap right back after this!");
-      }, 50 + Math.round(barMs + b * beatMs));
+      events.push([Math.round(playerBarIdx * barMs + b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.65 : 0.48]);
     }
+  }
 
-    // Leicht vorgezogener Start der „listen“-Phase (-140 ms vor dem Eingabe-Takt), damit minimal verfrühte Schläge auf die 1 zählen
-    const listenGateDelayMs = Math.max(20, 50 + Math.round(playerBarIdx * barMs - 140));
+  const audioEpochSec = getAudioClockSec();
+  const baseAudioSec = audioEpochSec + 0.05;
+  const wallEpochMs = Date.now();
+
+  state.rhythmTapSession = {
+    playbackId: currentId,
+    phase: "counting",
+    audioEpochSec: audioEpochSec,
+    baseAudioSec: baseAudioSec,
+    playerBarAudioStartSec: baseAudioSec + (playerBarIdx * barMs) / 1000,
+    playerBarWallStartMs: wallEpochMs + Math.round(50 + playerBarIdx * barMs),
+    barMs: barMs,
+    beatMs: beatMs,
+    beatsPerBar: beatsPerBar,
+    expectedEvents: expectedEvents,
+    tapsMs: [],
+    ended: false
+  };
+
+  audioEngine.playRhythmSequence(events, baseAudioSec);
+
+  const padBtn = document.getElementById("rhythmTapPadBtn");
+  const padTitle = document.getElementById("rhythmPadTitle");
+  const padSub = document.getElementById("rhythmPadSub");
+  padBtn?.classList.remove("is-ready", "is-hit");
+  padBtn?.classList.add("is-counting");
+
+  for (let b = 0; b < beatsPerBar; b++) {
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      setCentralStageMode("stage-playing");
+      updateStageMascot("listening");
+      document.getElementById("stageSubtext").textContent = tf("VORZÄHLER • {m}", "COUNT-IN • {m}", { m: ex.meterKey });
+      document.getElementById("stageMainText").textContent = `${b + 1}`;
+      document.getElementById("stageFunctionText").textContent = isReadMode
+        ? tr("Lies den Rhythmus mit – nach dem Vorzähler tippst du ihn zum Metronom", "Read along — after the count-in, tap it with the metronome")
+        : tr("Merke dir den Puls – gleich folgt die Demo", "Lock into the pulse — demo coming up next");
+      if (padTitle) padTitle.textContent = tf("Vorzähler: {n}", "Count-in: {n}", { n: b + 1 });
+      if (padSub) padSub.textContent = isReadMode
+        ? tr("Gleich geht's los – Einsatz auf der Eins!", "Get ready — come in on beat one!")
+        : tr("Noch warten – erst zuhören", "Wait — listen first");
+    }, 50 + Math.round(b * beatMs));
+
+    if (isReadMode) continue;
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
       if (state.rhythmTapSession?.playbackId === currentId) {
-        state.rhythmTapSession.phase = "listen";
+        state.rhythmTapSession.phase = "demo";
       }
-      padBtn?.classList.remove("is-counting");
-      padBtn?.classList.add("is-ready");
-      if (padTitle) padTitle.textContent = isReadMode
-        ? (ex.blind ? tr("Blindflug: Jetzt vom Blatt tappen!", "Blind Mode: Tap from the page!") : tr("Jetzt vom Blatt tappen!", "Tap what you read!"))
-        : (ex.blind ? tr("Blindflug: Jetzt klopfen!", "Blind Mode: Tap Now!") : tr("Jetzt nachklopfen!", "Tap It Back Now!"));
-      if (padSub) padSub.textContent = tr("Tippe auf das Pad oder die Leertaste", "Tap the pad or press Spacebar");
-
-      setCentralStageMode("stage-target");
-      updateStageMascot("question");
-      document.getElementById("stageSubtext").textContent = ex.blind ? tr("BLINDFLUG • DEIN EINSATZ!", "BLIND MODE • YOUR TURN!") : tr("DEIN EINSATZ!", "YOUR TURN!");
-      document.getElementById("stageMainText").textContent = tr("Klopfen!", "Tap!");
-      document.getElementById("stageFunctionText").textContent = ex.blind
-        ? tr("Kein Klick, keine Anzeige – zähle im Kopf weiter!", "No click, no display — keep counting silently!")
-        : (isReadMode
-            ? tf("Tippe den notierten Rhythmus im {m}-Takt zum Metronom.", "Tap the written rhythm in {m} time with the metronome.", { m: ex.meterKey })
-            : tf("Klopfe das Muster im {m}-Takt nach.", "Tap the pattern back in {m} time.", { m: ex.meterKey }));
-
-      if (ex.blind && !isReadMode) {
-        for (let i = 0; i < beatsPerBar; i++) {
-          const card = document.getElementById(`barCard_${i}`);
-          card?.classList.remove("bar-active");
-          card?.classList.add("rhythm-blind");
-        }
+      for (let i = 0; i < beatsPerBar; i++) {
+        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === b);
       }
-    }, listenGateDelayMs);
-
-    if (!ex.blind) {
-      for (let b = 0; b < beatsPerBar; b++) {
-        audioEngine.registerTimer(() => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-          for (let i = 0; i < beatsPerBar; i++) {
-            document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === b);
-          }
-        }, 50 + Math.round(playerBarIdx * barMs + b * beatMs));
-      }
-    }
-
-    const roundEndMs = 50 + Math.round((playerBarIdx + 1) * barMs + ex.toleranceMs * 1.45);
-    audioEngine.registerTimer(() => {
-      if (audioEngine.playbackId !== currentId) return;
-      finishRhythmTapRound();
-    }, roundEndMs);
-
-    return;
+      document.getElementById("stageSubtext").textContent = tf("VORSPIEL • SCHLAG {n}/{tot}", "DEMO • BEAT {n}/{tot}", { n: b + 1, tot: beatsPerBar });
+      document.getElementById("stageMainText").textContent = ex.tapSlots[b].cell.short;
+      document.getElementById("stageFunctionText").textContent = tr("Höre zu und bereite deinen Einsatz vor…", "Listen closely and get ready to tap…");
+      if (padTitle) padTitle.textContent = tf("Demo: Schlag {n}", "Demo: Beat {n}", { n: b + 1 });
+      if (padSub) padSub.textContent = tr("Danach sofort nachklopfen!", "Tap right back after this!");
+    }, 50 + Math.round(barMs + b * beatMs));
   }
 
-  // 4. Groove, Offbeat & Mikro-Timing (Rhythmus)
-  if (ex.type === "rhythm-groove") {
-    function runGrooveLoopCycle() {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      const { events, totalMs, barMs } = buildRhythmGrooveEvents(ex, null, state.activeBpm);
-      const baseAudioSec = getAudioClockSec() + 0.04;
-      audioEngine.playRhythmSequence(events, baseAudioSec);
-
-      const barCount = ex.bars.length;
-      for (let bar = 0; bar < barCount; bar++) {
-        audioEngine.registerTimer(() => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-          for (let i = 0; i < barCount; i++) {
-            document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === bar);
-          }
-          if (ex.grooveKind === "offbeat" && bar === 0) {
-            setCentralStageMode("stage-playing");
-            updateStageMascot("listening");
-            document.getElementById("stageSubtext").textContent = tr("TAKT 1 • REFERENZ-PULS", "BAR 1 • REFERENCE PULSE");
-            document.getElementById("stageMainText").textContent = "1–4";
-            document.getElementById("stageFunctionText").textContent = tr("Spüre die Zählzeiten – gleich kommt der Cowbell-Akzent", "Feel the beats — cowbell accent coming in Bar 2");
-          } else {
-            setCentralStageMode("stage-target");
-            updateStageMascot("question");
-            document.getElementById("stageSubtext").textContent =
-              ex.grooveKind === "micro" ? tr("MIKRO-TIMING", "MICRO-TIMING") : (ex.grooveKind === "offbeat" ? tr("TAKT 2 • AKZENT", "BAR 2 • ACCENT") : tf("GROOVE • TAKT {n}/2", "GROOVE • BAR {n}/2", { n: bar + 1 }));
-            document.getElementById("stageMainText").textContent = "?";
-            document.getElementById("stageFunctionText").textContent =
-              ex.grooveKind === "micro"
-                ? tr("Höre genau auf die Snare (2 & 4): zu früh, exakt oder zu spät?", "Focus on the snare (2 & 4): ahead, in the pocket, or laid back?")
-                : (ex.grooveKind === "offbeat"
-                    ? tr("Wo sitzt der Cowbell-Schlag (1, 1-und … 4-und)?", "Where does the cowbell accent fall (1, 1-and … 4-and)?")
-                    : tr("Welcher Groove-Charakter erklingt?", "Which groove feel do you hear?"));
-          }
-        }, 40 + Math.round(bar * barMs));
-      }
-
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        if (keepPromptLooping()) {
-          runGrooveLoopCycle();
-        } else {
-          completePromptPlayback(ex);
-        }
-      }, 40 + Math.round(totalMs));
+  // Leicht vorgezogener Start der „listen“-Phase (-140 ms vor dem Eingabe-Takt), damit minimal verfrühte Schläge auf die 1 zählen
+  const listenGateDelayMs = Math.max(20, 50 + Math.round(playerBarIdx * barMs - 140));
+  audioEngine.registerTimer(() => {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    if (state.rhythmTapSession?.playbackId === currentId) {
+      state.rhythmTapSession.phase = "listen";
     }
+    padBtn?.classList.remove("is-counting");
+    padBtn?.classList.add("is-ready");
+    if (padTitle) padTitle.textContent = isReadMode
+      ? (ex.blind ? tr("Blindflug: Jetzt vom Blatt tappen!", "Blind Mode: Tap from the page!") : tr("Jetzt vom Blatt tappen!", "Tap what you read!"))
+      : (ex.blind ? tr("Blindflug: Jetzt klopfen!", "Blind Mode: Tap Now!") : tr("Jetzt nachklopfen!", "Tap It Back Now!"));
+    if (padSub) padSub.textContent = tr("Tippe auf das Pad oder die Leertaste", "Tap the pad or press Spacebar");
 
-    runGrooveLoopCycle();
-    return;
-  }
+    setCentralStageMode("stage-target");
+    updateStageMascot("question");
+    document.getElementById("stageSubtext").textContent = ex.blind ? tr("BLINDFLUG • DEIN EINSATZ!", "BLIND MODE • YOUR TURN!") : tr("DEIN EINSATZ!", "YOUR TURN!");
+    document.getElementById("stageMainText").textContent = tr("Klopfen!", "Tap!");
+    document.getElementById("stageFunctionText").textContent = ex.blind
+      ? tr("Kein Klick, keine Anzeige – zähle im Kopf weiter!", "No click, no display — keep counting silently!")
+      : (isReadMode
+          ? tf("Tippe den notierten Rhythmus im {m}-Takt zum Metronom.", "Tap the written rhythm in {m} time with the metronome.", { m: ex.meterKey })
+          : tf("Klopfe das Muster im {m}-Takt nach.", "Tap the pattern back in {m} time.", { m: ex.meterKey }));
 
-  // Spezieller Ablauf für Melodieübungen (4-Akkord-Kadenz bleibt stabil, danach je nach Stil):
-  // 1. Kontext-Kadenz (I - vi - IV - V)
-  // 2. Im Basis-Stil: Pause + 4 halbe Noten; im Takt-/Diktat-Stil: 1 Takt Einzähler + samplegenaue rhythmische Phrasen-Noten
-  if (ex.type === "melody") {
-    const bpm = state.activeBpm || 90;
-    const beatSec = 60 / bpm;
-    const beatMs = Math.round(beatSec * 1000);
-    const chordSec = beatSec * 1.45;
-    const chordMs = Math.round(chordSec * 1000);
-    const totalChords = ex.cadenceBars.length;
-    const slots = ex.melodySlots || [];
-    const tot = slots.length || 4;
-    const isSteady = ex.melodyStyle === "steady";
-    const isDictation = ex.melodyStyle === "dictation";
-    const pulseEnabled = Boolean(state.settings.melodyPulse);
-
-    const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-    const lookaheadMs = 95;
-
-    slots.forEach((_, i) => {
-      document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
-    });
-
-    ex.cadenceBars.forEach((bar, index) => {
-      const chordDelayMs = index * chordMs;
-      const chordAudioTime = baseAudioTime + chordDelayMs / 1000;
-      const isLastChord = index === totalChords - 1;
-      const chordDurSec = chordSec * (isLastChord ? 0.98 : 1.06);
-
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        audioEngine.playStep(bar.notes, chordDurSec, bar.bass, "cadence", {
-          atTime: chordAudioTime,
-          legato: "chord"
-        });
-      }, Math.max(0, chordDelayMs - lookaheadMs));
-
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-
-        setCentralStageMode("stage-playing");
-        updateStageMascot("listening");
-        document.getElementById("stageSubtext").textContent = tf("KONTEXT-KADENZ ({n}/4)", "CONTEXT CADENCE ({n}/4)", { n: index + 1 });
-        document.getElementById("stageMainText").textContent = bar.symbol;
-        document.getElementById("stageFunctionText").textContent = bar.label;
-      }, chordDelayMs);
-    });
-
-    if (isSteady) {
-      const pauseAfterCadenceMs = Math.round(beatSec * 1.35 * 1000);
-      const melodyStartMs = totalChords * chordMs + pauseAfterCadenceMs;
-      const halfNoteSec = 2 * beatSec;
-      const halfNoteMs = Math.round(halfNoteSec * 1000);
-
-      if (pulseEnabled) {
-        const steadyClicks = [];
-        for (let b = 0; b < tot * 2; b++) {
-          steadyClicks.push([
-            melodyStartMs + b * beatMs,
-            b % 4 === 0 ? "accent" : "tick",
-            b % 4 === 0 ? 0.52 : 0.34
-          ]);
-        }
-        audioEngine.playRhythmSequence(steadyClicks, baseAudioTime);
+    if (ex.blind && !isReadMode) {
+      for (let i = 0; i < beatsPerBar; i++) {
+        const card = document.getElementById(`barCard_${i}`);
+        card?.classList.remove("bar-active");
+        card?.classList.add("rhythm-blind");
       }
-
-      slots.forEach((slot, idx) => {
-        const noteDelayMs = melodyStartMs + idx * halfNoteMs;
-        const targetAudioTime = baseAudioTime + noteDelayMs / 1000;
-        const isLastNote = idx === slots.length - 1;
-        const nextSlot = slots[idx + 1];
-        const isRepeat = Boolean(nextSlot && nextSlot.noteName === slot.noteName);
-        const halfPlaySec = Math.max(0.32, halfNoteSec * (isLastNote ? 1.02 : (isRepeat ? 0.96 : 1.06)));
-
-        audioEngine.registerTimer(() => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-          audioEngine.playStep([slot.noteName], halfPlaySec, null, "melody-note", {
-            atTime: targetAudioTime,
-            legato: "melody"
-          });
-        }, Math.max(0, noteDelayMs - lookaheadMs));
-
-        audioEngine.registerTimer(() => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-
-          for (let i = 0; i < slots.length; i++) {
-            document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
-          }
-
-          setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
-          updateStageMascot(slot.solved ? "listening" : "question");
-          document.getElementById("stageSubtext").textContent = tf("MELODIE • TON {n}/{tot}", "MELODY • NOTE {n}/{tot}", { n: idx + 1, tot });
-          document.getElementById("stageMainText").textContent = slot.solved ? getSolfegeDisplayLabel(slot.syllable) : "?";
-          document.getElementById("stageFunctionText").textContent = slot.solved
-            ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
-            : tf("Halbe Note ({bpm} BPM) • Höre genau hin", "Half note ({bpm} BPM) • Listen closely", { bpm });
-        }, noteDelayMs);
-      });
-
-      const melodyEndMs = melodyStartMs + slots.length * halfNoteMs;
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        for (let i = 0; i < slots.length; i++) {
-          document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
-        }
-        state.isPlaying = false;
-        updatePlayButtonUI(false);
-
-        if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
-          onExerciseTutorialPlaybackEnded(ex);
-        } else if (state.listenOnly?.active) {
-          handleListenOnlyPromptEnded(ex);
-        } else if (!state.melodyCompleted) {
-          showAwaitingAnswerStage(ex);
-        }
-      }, melodyEndMs);
-
-      return;
     }
+  }, listenGateDelayMs);
 
-    // Rhythmische Phrase oder Melodiediktat: 1 Takt Einzähler + samplegenaue WebAudio-Planung
-    const beatsPerBar = ex.beatsPerBar || 4;
-    const totalMelodyBeats = ex.totalMelodyBeats || 4;
-    const pauseAfterCadenceMs = Math.round(beatSec * 0.9 * 1000);
-    const countInStartMs = totalChords * chordMs + pauseAfterCadenceMs;
-    const melodyStartMs = countInStartMs + beatsPerBar * beatMs;
-
-    const pulseEvents = [];
+  if (!ex.blind) {
     for (let b = 0; b < beatsPerBar; b++) {
-      const clickDelayMs = countInStartMs + b * beatMs;
-      pulseEvents.push([clickDelayMs, b === 0 ? "accent" : "tick", b === 0 ? 0.68 : 0.44]);
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        setCentralStageMode("stage-playing");
-        updateStageMascot("listening");
-        document.getElementById("stageSubtext").textContent = tf("EINZÄHLER • {meter}", "COUNT-IN • {meter}", { meter: ex.meterKey || "4/4" });
-        document.getElementById("stageMainText").textContent = String(b + 1);
-        document.getElementById("stageFunctionText").textContent = tr("Fühle den Puls… gleich startet die Melodie", "Feel the pulse… melody enters on 1");
-      }, clickDelayMs);
+        for (let i = 0; i < beatsPerBar; i++) {
+          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === b);
+        }
+      }, 50 + Math.round(playerBarIdx * barMs + b * beatMs));
     }
+  }
+
+  const roundEndMs = 50 + Math.round((playerBarIdx + 1) * barMs + ex.toleranceMs * 1.45);
+  audioEngine.registerTimer(() => {
+    if (audioEngine.playbackId !== currentId) return;
+    finishRhythmTapRound();
+  }, roundEndMs);
+
+}
+
+function playRhythmGrooveSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  function runGrooveLoopCycle() {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    const { events, totalMs, barMs } = buildRhythmGrooveEvents(ex, null, state.activeBpm);
+    const baseAudioSec = getAudioClockSec() + 0.04;
+    audioEngine.playRhythmSequence(events, baseAudioSec);
+
+    const barCount = ex.bars.length;
+    for (let bar = 0; bar < barCount; bar++) {
+      audioEngine.registerTimer(() => {
+        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+        for (let i = 0; i < barCount; i++) {
+          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === bar);
+        }
+        if (ex.grooveKind === "offbeat" && bar === 0) {
+          setCentralStageMode("stage-playing");
+          updateStageMascot("listening");
+          document.getElementById("stageSubtext").textContent = tr("TAKT 1 • REFERENZ-PULS", "BAR 1 • REFERENCE PULSE");
+          document.getElementById("stageMainText").textContent = "1–4";
+          document.getElementById("stageFunctionText").textContent = tr("Spüre die Zählzeiten – gleich kommt der Cowbell-Akzent", "Feel the beats — cowbell accent coming in Bar 2");
+        } else {
+          setCentralStageMode("stage-target");
+          updateStageMascot("question");
+          document.getElementById("stageSubtext").textContent =
+            ex.grooveKind === "micro" ? tr("MIKRO-TIMING", "MICRO-TIMING") : (ex.grooveKind === "offbeat" ? tr("TAKT 2 • AKZENT", "BAR 2 • ACCENT") : tf("GROOVE • TAKT {n}/2", "GROOVE • BAR {n}/2", { n: bar + 1 }));
+          document.getElementById("stageMainText").textContent = "?";
+          document.getElementById("stageFunctionText").textContent =
+            ex.grooveKind === "micro"
+              ? tr("Höre genau auf die Snare (2 & 4): zu früh, exakt oder zu spät?", "Focus on the snare (2 & 4): ahead, in the pocket, or laid back?")
+              : (ex.grooveKind === "offbeat"
+                  ? tr("Wo sitzt der Cowbell-Schlag (1, 1-und … 4-und)?", "Where does the cowbell accent fall (1, 1-and … 4-and)?")
+                  : tr("Welcher Groove-Charakter erklingt?", "Which groove feel do you hear?"));
+        }
+      }, 40 + Math.round(bar * barMs));
+    }
+
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      if (keepPromptLooping()) {
+        runGrooveLoopCycle();
+      } else {
+        completePromptPlayback(ex);
+      }
+    }, 40 + Math.round(totalMs));
+  }
+
+  runGrooveLoopCycle();
+}
+
+function playMelodySequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  const bpm = state.activeBpm || 90;
+  const beatSec = 60 / bpm;
+  const beatMs = Math.round(beatSec * 1000);
+  const chordSec = beatSec * 1.45;
+  const chordMs = Math.round(chordSec * 1000);
+  const totalChords = ex.cadenceBars.length;
+  const slots = ex.melodySlots || [];
+  const tot = slots.length || 4;
+  const isSteady = ex.melodyStyle === "steady";
+  const isDictation = ex.melodyStyle === "dictation";
+  const pulseEnabled = Boolean(state.settings.melodyPulse);
+
+  const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+  const lookaheadMs = 95;
+
+  slots.forEach((_, i) => {
+    document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
+  });
+
+  ex.cadenceBars.forEach((bar, index) => {
+    const chordDelayMs = index * chordMs;
+    const chordAudioTime = baseAudioTime + chordDelayMs / 1000;
+    const isLastChord = index === totalChords - 1;
+    const chordDurSec = chordSec * (isLastChord ? 0.98 : 1.06);
+
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      audioEngine.playStep(bar.notes, chordDurSec, bar.bass, "cadence", {
+        atTime: chordAudioTime,
+        legato: "chord"
+      });
+    }, Math.max(0, chordDelayMs - lookaheadMs));
+
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+
+      setCentralStageMode("stage-playing");
+      updateStageMascot("listening");
+      document.getElementById("stageSubtext").textContent = tf("KONTEXT-KADENZ ({n}/4)", "CONTEXT CADENCE ({n}/4)", { n: index + 1 });
+      document.getElementById("stageMainText").textContent = bar.symbol;
+      document.getElementById("stageFunctionText").textContent = bar.label;
+    }, chordDelayMs);
+  });
+
+  if (isSteady) {
+    const pauseAfterCadenceMs = Math.round(beatSec * 1.35 * 1000);
+    const melodyStartMs = totalChords * chordMs + pauseAfterCadenceMs;
+    const halfNoteSec = 2 * beatSec;
+    const halfNoteMs = Math.round(halfNoteSec * 1000);
 
     if (pulseEnabled) {
-      const totalClicks = Math.ceil(totalMelodyBeats);
-      for (let b = 0; b < totalClicks; b++) {
-        pulseEvents.push([
+      const steadyClicks = [];
+      for (let b = 0; b < tot * 2; b++) {
+        steadyClicks.push([
           melodyStartMs + b * beatMs,
-          b % beatsPerBar === 0 ? "accent" : "tick",
-          b % beatsPerBar === 0 ? 0.56 : 0.36
+          b % 4 === 0 ? "accent" : "tick",
+          b % 4 === 0 ? 0.52 : 0.34
         ]);
       }
+      audioEngine.playRhythmSequence(steadyClicks, baseAudioTime);
     }
 
-    audioEngine.playRhythmSequence(pulseEvents, baseAudioTime);
-
     slots.forEach((slot, idx) => {
-      const slotOffsetBeats = Number(slot.beatOffset) || 0;
-      const slotDurBeats = Number(slot.durationBeats) || 1;
-      const offsetMs = Math.round(slotOffsetBeats * beatMs);
-      const noteDelayMs = melodyStartMs + offsetMs;
-      const timerAudioDelayMs = Math.max(0, noteDelayMs - lookaheadMs);
+      const noteDelayMs = melodyStartMs + idx * halfNoteMs;
       const targetAudioTime = baseAudioTime + noteDelayMs / 1000;
+      const isLastNote = idx === slots.length - 1;
       const nextSlot = slots[idx + 1];
-      const hasImmediateNext = Boolean(
-        nextSlot && Math.abs((Number(nextSlot.beatOffset) || 0) - (slotOffsetBeats + slotDurBeats)) < 0.06
-      );
-      const isRepeat = Boolean(hasImmediateNext && nextSlot.noteName === slot.noteName);
-      const gateFactor = hasImmediateNext ? (isRepeat ? 0.95 : 1.06) : 0.97;
-      const durSec = Math.max(0.16, slotDurBeats * beatSec * gateFactor);
-      const rDef = getLocalizedMelodyRhythmValue(slot.rhythmKey);
+      const isRepeat = Boolean(nextSlot && nextSlot.noteName === slot.noteName);
+      const halfPlaySec = Math.max(0.32, halfNoteSec * (isLastNote ? 1.02 : (isRepeat ? 0.96 : 1.06)));
 
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        audioEngine.playStep([slot.noteName], durSec, null, "melody-note", {
+        audioEngine.playStep([slot.noteName], halfPlaySec, null, "melody-note", {
           atTime: targetAudioTime,
-          velocity: slot.velocity || 0.88,
           legato: "melody"
         });
-      }, timerAudioDelayMs);
+      }, Math.max(0, noteDelayMs - lookaheadMs));
 
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+
         for (let i = 0; i < slots.length; i++) {
           document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
         }
+
         setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
         updateStageMascot(slot.solved ? "listening" : "question");
         document.getElementById("stageSubtext").textContent = tf("MELODIE • TON {n}/{tot}", "MELODY • NOTE {n}/{tot}", { n: idx + 1, tot });
-        document.getElementById("stageMainText").textContent = (slot.pitchSolved || slot.solved)
-          ? getSolfegeDisplayLabel(slot.syllable)
-          : "?";
+        document.getElementById("stageMainText").textContent = slot.solved ? getSolfegeDisplayLabel(slot.syllable) : "?";
         document.getElementById("stageFunctionText").textContent = slot.solved
           ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
-          : (isDictation
-              ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
-              : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }));
+          : tf("Halbe Note ({bpm} BPM) • Höre genau hin", "Half note ({bpm} BPM) • Listen closely", { bpm });
       }, noteDelayMs);
     });
 
-    const melodyEndMs = melodyStartMs + Math.round(totalMelodyBeats * beatMs + 140);
+    const melodyEndMs = melodyStartMs + slots.length * halfNoteMs;
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
       for (let i = 0; i < slots.length; i++) {
@@ -2605,272 +2412,369 @@ async function playSequence(options = {}) {
     return;
   }
 
-  // Spezieller Ablauf für Solfège (abhängig vom eingestellten Tempo state.activeBpm!):
-  // 1. Ruhige Kadenz (I - vi - IV - V) -> 2. Deutliche Pause -> 3. Einzelner Zielton (optional alle 3 s im Loop)
-  if (ex.type === "solfege") {
-    ex.solfegePromptPlayed = false;
-    const beatSec = 60 / state.activeBpm;
-    // Jeder Akkord der Kadenz dauert 1,45 Schläge (bei 90 BPM ca. 970 ms pro Akkord)
-    const chordSec = beatSec * 1.45;
-    const chordMs = Math.round(chordSec * 1000);
-    // Nach dem Ausklingen des 4. Akkords folgt eine deutliche Pause (bei 90 BPM ca. 900 ms echte Stille)
-    const pauseAfterCadenceMs = Math.round(beatSec * 1.35 * 1000);
-    const totalChords = ex.bars.length;
+  // Rhythmische Phrase oder Melodiediktat: 1 Takt Einzähler + samplegenaue WebAudio-Planung
+  const beatsPerBar = ex.beatsPerBar || 4;
+  const totalMelodyBeats = ex.totalMelodyBeats || 4;
+  const pauseAfterCadenceMs = Math.round(beatSec * 0.9 * 1000);
+  const countInStartMs = totalChords * chordMs + pauseAfterCadenceMs;
+  const melodyStartMs = countInStartMs + beatsPerBar * beatMs;
+
+  const pulseEvents = [];
+  for (let b = 0; b < beatsPerBar; b++) {
+    const clickDelayMs = countInStartMs + b * beatMs;
+    pulseEvents.push([clickDelayMs, b === 0 ? "accent" : "tick", b === 0 ? 0.68 : 0.44]);
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      setCentralStageMode("stage-playing");
+      updateStageMascot("listening");
+      document.getElementById("stageSubtext").textContent = tf("EINZÄHLER • {meter}", "COUNT-IN • {meter}", { meter: ex.meterKey || "4/4" });
+      document.getElementById("stageMainText").textContent = String(b + 1);
+      document.getElementById("stageFunctionText").textContent = tr("Fühle den Puls… gleich startet die Melodie", "Feel the pulse… melody enters on 1");
+    }, clickDelayMs);
+  }
+
+  if (pulseEnabled) {
+    const totalClicks = Math.ceil(totalMelodyBeats);
+    for (let b = 0; b < totalClicks; b++) {
+      pulseEvents.push([
+        melodyStartMs + b * beatMs,
+        b % beatsPerBar === 0 ? "accent" : "tick",
+        b % beatsPerBar === 0 ? 0.56 : 0.36
+      ]);
+    }
+  }
+
+  audioEngine.playRhythmSequence(pulseEvents, baseAudioTime);
+
+  slots.forEach((slot, idx) => {
+    const slotOffsetBeats = Number(slot.beatOffset) || 0;
+    const slotDurBeats = Number(slot.durationBeats) || 1;
+    const offsetMs = Math.round(slotOffsetBeats * beatMs);
+    const noteDelayMs = melodyStartMs + offsetMs;
+    const timerAudioDelayMs = Math.max(0, noteDelayMs - lookaheadMs);
+    const targetAudioTime = baseAudioTime + noteDelayMs / 1000;
+    const nextSlot = slots[idx + 1];
+    const hasImmediateNext = Boolean(
+      nextSlot && Math.abs((Number(nextSlot.beatOffset) || 0) - (slotOffsetBeats + slotDurBeats)) < 0.06
+    );
+    const isRepeat = Boolean(hasImmediateNext && nextSlot.noteName === slot.noteName);
+    const gateFactor = hasImmediateNext ? (isRepeat ? 0.95 : 1.06) : 0.97;
+    const durSec = Math.max(0.16, slotDurBeats * beatSec * gateFactor);
+    const rDef = getLocalizedMelodyRhythmValue(slot.rhythmKey);
+
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      audioEngine.playStep([slot.noteName], durSec, null, "melody-note", {
+        atTime: targetAudioTime,
+        velocity: slot.velocity || 0.88,
+        legato: "melody"
+      });
+    }, timerAudioDelayMs);
+
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      for (let i = 0; i < slots.length; i++) {
+        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === idx);
+      }
+      setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
+      updateStageMascot(slot.solved ? "listening" : "question");
+      document.getElementById("stageSubtext").textContent = tf("MELODIE • TON {n}/{tot}", "MELODY • NOTE {n}/{tot}", { n: idx + 1, tot });
+      document.getElementById("stageMainText").textContent = (slot.pitchSolved || slot.solved)
+        ? getSolfegeDisplayLabel(slot.syllable)
+        : "?";
+      document.getElementById("stageFunctionText").textContent = slot.solved
+        ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
+        : (isDictation
+            ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
+            : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }));
+    }, noteDelayMs);
+  });
+
+  const melodyEndMs = melodyStartMs + Math.round(totalMelodyBeats * beatMs + 140);
+  audioEngine.registerTimer(() => {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    for (let i = 0; i < slots.length; i++) {
+      document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
+    }
+    state.isPlaying = false;
+    updatePlayButtonUI(false);
+
+    if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
+      onExerciseTutorialPlaybackEnded(ex);
+    } else if (state.listenOnly?.active) {
+      handleListenOnlyPromptEnded(ex);
+    } else if (!state.melodyCompleted) {
+      showAwaitingAnswerStage(ex);
+    }
+  }, melodyEndMs);
+
+}
+
+function playSolfegeSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  ex.solfegePromptPlayed = false;
+  const beatSec = 60 / state.activeBpm;
+  // Jeder Akkord der Kadenz dauert 1,45 Schläge (bei 90 BPM ca. 970 ms pro Akkord)
+  const chordSec = beatSec * 1.45;
+  const chordMs = Math.round(chordSec * 1000);
+  // Nach dem Ausklingen des 4. Akkords folgt eine deutliche Pause (bei 90 BPM ca. 900 ms echte Stille)
+  const pauseAfterCadenceMs = Math.round(beatSec * 1.35 * 1000);
+  const totalChords = ex.bars.length;
+  const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+  const lookaheadMs = 85;
+
+  ex.bars.forEach((bar, index) => {
+    const chordDelayMs = index * chordMs;
+    const targetAudioTime = baseAudioTime + chordDelayMs / 1000;
+    const isLastChord = index === totalChords - 1;
+    const chordDurSec = chordSec * (isLastChord ? 0.98 : 1.06);
+
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      audioEngine.playStep(bar.notes, chordDurSec, bar.bass, "cadence", {
+        atTime: targetAudioTime,
+        legato: "chord"
+      });
+    }, Math.max(0, chordDelayMs - lookaheadMs));
+
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+
+      for (let i = 0; i < totalChords; i++) {
+        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === index);
+      }
+
+      setCentralStageMode("stage-playing");
+      updateStageMascot("listening");
+      document.getElementById("stageSubtext").textContent = tf("KONTEXT-KADENZ ({n}/4)", "CONTEXT CADENCE ({n}/4)", { n: index + 1 });
+      document.getElementById("stageMainText").textContent = bar.symbol;
+      document.getElementById("stageFunctionText").textContent = bar.label;
+    }, chordDelayMs);
+  });
+
+  // Nach deutlicher Pause: Einzelner abgefragter Ton (bei Loop alle 3 s nur Zielton wiederholen)
+  const targetDelayMs = totalChords * chordMs + pauseAfterCadenceMs;
+  const targetNoteAudioTime = baseAudioTime + targetDelayMs / 1000;
+
+  audioEngine.registerTimer(() => {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    audioEngine.playStep(getNotationPlayNotes(ex.targetItem), 1.15, null, "interval", {
+      atTime: targetNoteAudioTime,
+      legato: false
+    });
+  }, Math.max(0, targetDelayMs - lookaheadMs));
+
+  audioEngine.registerTimer(() => {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+
+    ex.solfegePromptPlayed = true;
+    for (let i = 0; i < totalChords; i++) {
+      document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
+    }
+
+    setCentralStageMode("stage-target");
+    updateStageMascot("question");
+    document.getElementById("stageSubtext").textContent = tr("GESUCHTER TON", "TARGET NOTE");
+    document.getElementById("stageMainText").textContent = "?";
+    document.getElementById("stageFunctionText").textContent = tr("Tippe die Stufe auf der Klaviatur an!", "Tap the scale degree on the keyboard!");
+
+    if (keepPromptLooping() && !state.solfegeAnswered) {
+      scheduleSolfegeTargetLoopTick(ex, currentId, SOLFEGE_LOOP_INTERVAL_MS);
+    } else {
+      audioEngine.registerTimer(() => {
+        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+        if (keepPromptLooping() && !state.solfegeAnswered) {
+          scheduleSolfegeTargetLoopTick(ex, currentId, Math.max(0, SOLFEGE_LOOP_INTERVAL_MS - 1150));
+        } else {
+          state.isPlaying = false;
+          updatePlayButtonUI(false);
+          if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
+            onExerciseTutorialPlaybackEnded(ex);
+          } else if (state.listenOnly?.active) {
+            handleListenOnlyPromptEnded(ex);
+          } else if (!state.solfegeAnswered) {
+            showAwaitingAnswerStage(ex);
+          }
+        }
+      }, 1150);
+    }
+  }, targetDelayMs);
+
+}
+
+function playIntervalMelodicSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  function runMelodicIntervalLoopCycle() {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    const { stepMs, note1DurSec, note2DurSec, cycleMs } = getMelodicIntervalTiming(state.activeBpm);
     const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
     const lookaheadMs = 85;
 
     ex.bars.forEach((bar, index) => {
-      const chordDelayMs = index * chordMs;
-      const targetAudioTime = baseAudioTime + chordDelayMs / 1000;
-      const isLastChord = index === totalChords - 1;
-      const chordDurSec = chordSec * (isLastChord ? 0.98 : 1.06);
+      const delay = index === 0 ? 0 : stepMs;
+      const noteDur = index === 0 ? note1DurSec : note2DurSec;
+      const targetAudioTime = baseAudioTime + delay / 1000;
 
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        audioEngine.playStep(bar.notes, chordDurSec, bar.bass, "cadence", {
+        audioEngine.playStep(bar.notes, noteDur, null, "interval", {
           atTime: targetAudioTime,
-          legato: "chord"
+          legato: "melody"
         });
-      }, Math.max(0, chordDelayMs - lookaheadMs));
+      }, Math.max(0, delay - lookaheadMs));
 
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
 
-        for (let i = 0; i < totalChords; i++) {
+        for (let i = 0; i < ex.bars.length; i++) {
           document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === index);
         }
 
-        setCentralStageMode("stage-playing");
-        updateStageMascot("listening");
-        document.getElementById("stageSubtext").textContent = tf("KONTEXT-KADENZ ({n}/4)", "CONTEXT CADENCE ({n}/4)", { n: index + 1 });
-        document.getElementById("stageMainText").textContent = bar.symbol;
-        document.getElementById("stageFunctionText").textContent = bar.label;
-      }, chordDelayMs);
-    });
-
-    // Nach deutlicher Pause: Einzelner abgefragter Ton (bei Loop alle 3 s nur Zielton wiederholen)
-    const targetDelayMs = totalChords * chordMs + pauseAfterCadenceMs;
-    const targetNoteAudioTime = baseAudioTime + targetDelayMs / 1000;
-
-    audioEngine.registerTimer(() => {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      audioEngine.playStep(getNotationPlayNotes(ex.targetItem), 1.15, null, "interval", {
-        atTime: targetNoteAudioTime,
-        legato: false
-      });
-    }, Math.max(0, targetDelayMs - lookaheadMs));
-
-    audioEngine.registerTimer(() => {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-
-      ex.solfegePromptPlayed = true;
-      for (let i = 0; i < totalChords; i++) {
-        document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
-      }
-
-      setCentralStageMode("stage-target");
-      updateStageMascot("question");
-      document.getElementById("stageSubtext").textContent = tr("GESUCHTER TON", "TARGET NOTE");
-      document.getElementById("stageMainText").textContent = "?";
-      document.getElementById("stageFunctionText").textContent = tr("Tippe die Stufe auf der Klaviatur an!", "Tap the scale degree on the keyboard!");
-
-      if (keepPromptLooping() && !state.solfegeAnswered) {
-        scheduleSolfegeTargetLoopTick(ex, currentId, SOLFEGE_LOOP_INTERVAL_MS);
-      } else {
-        audioEngine.registerTimer(() => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-          if (keepPromptLooping() && !state.solfegeAnswered) {
-            scheduleSolfegeTargetLoopTick(ex, currentId, Math.max(0, SOLFEGE_LOOP_INTERVAL_MS - 1150));
-          } else {
-            state.isPlaying = false;
-            updatePlayButtonUI(false);
-            if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) {
-              onExerciseTutorialPlaybackEnded(ex);
-            } else if (state.listenOnly?.active) {
-              handleListenOnlyPromptEnded(ex);
-            } else if (!state.solfegeAnswered) {
-              showAwaitingAnswerStage(ex);
-            }
-          }
-        }, 1150);
-      }
-    }, targetDelayMs);
-
-    return;
-  }
-
-  // Ablauf für Kadenzen, harmonische Intervalle & Akkordtypen — sowie schnelles, tempo-gesteuertes Spiel für melodische Intervalle
-  if (ex.type === "interval-melodic" || ex.type === "interval-melodic-down") {
-    function runMelodicIntervalLoopCycle() {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      const { stepMs, note1DurSec, note2DurSec, cycleMs } = getMelodicIntervalTiming(state.activeBpm);
-      const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      const lookaheadMs = 85;
-
-      ex.bars.forEach((bar, index) => {
-        const delay = index === 0 ? 0 : stepMs;
-        const noteDur = index === 0 ? note1DurSec : note2DurSec;
-        const targetAudioTime = baseAudioTime + delay / 1000;
-
-        audioEngine.registerTimer(() => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-          audioEngine.playStep(bar.notes, noteDur, null, "interval", {
-            atTime: targetAudioTime,
-            legato: "melody"
-          });
-        }, Math.max(0, delay - lookaheadMs));
-
-        audioEngine.registerTimer(() => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-
-          for (let i = 0; i < ex.bars.length; i++) {
-            document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === index);
-          }
-
-          if (index === ex.targetIndex) {
-            setCentralStageMode("stage-target");
-            updateStageMascot("question");
-            document.getElementById("stageSubtext").textContent = tf("TON {n} • GESUCHT", "NOTE {n} • TARGET", { n: index + 1 });
-            document.getElementById("stageMainText").textContent = "?";
-            document.getElementById("stageFunctionText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
-              ? getIntervalPlainPromptText(ex.type)
-              : tr("Welches Intervall erklingt jetzt?", "Which interval plays now?");
-          } else {
-            setCentralStageMode("stage-playing");
-            updateStageMascot("listening");
-            if (!ex.isSolved && typeof renderStageIntervalVisual === "function") {
-              renderStageIntervalVisual(ex, { mode: "anchor" });
-            }
-            document.getElementById("stageSubtext").textContent = tf("TON 1 • {bpm} BPM", "NOTE 1 • {bpm} BPM", { bpm: state.activeBpm });
-            document.getElementById("stageMainText").textContent = bar.symbol;
-            document.getElementById("stageFunctionText").textContent = bar.label;
-          }
-        }, delay);
-      });
-
-      audioEngine.registerTimer(() => {
-        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        if (keepPromptLooping()) {
-          runMelodicIntervalLoopCycle();
-        } else {
-          completePromptPlayback(ex);
-        }
-      }, cycleMs);
-    }
-
-    runMelodicIntervalLoopCycle();
-    return;
-  }
-
-  if (ex.type === "interval-drone") {
-    function runDroneIntervalLoopCycle() {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      const { delayMs, pianoDurSec, padDurSec, cycleMs } = getDroneIntervalTiming(state.activeBpm);
-
-      document.getElementById("barCard_0")?.classList.add("bar-active");
-      document.getElementById("barCard_1")?.classList.remove("bar-active");
-      setCentralStageMode("stage-playing");
-      updateStageMascot("listening");
-      if (!ex.isSolved && typeof renderStageIntervalVisual === "function") {
-        renderStageIntervalVisual(ex, { mode: "anchor" });
-      }
-      document.getElementById("stageSubtext").textContent = tf("FLÄCHE • {bpm} BPM", "PAD • {bpm} BPM", { bpm: state.activeBpm });
-      document.getElementById("stageMainText").textContent = ex.bars[0]?.symbol || "?";
-      document.getElementById("stageFunctionText").textContent =
-        tr("Streicher-Fläche hält den Grundton – gleich folgt das Klavier…", "Strings pad sustains the root — piano pitch coming up…");
-
-      audioEngine.playDroneIntervalCue(ex.padNotes, [ex.targetItem.targetNote], {
-        delayMs,
-        padDurSec,
-        pianoDurSec,
-        onTargetStart: () => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-          document.getElementById("barCard_0")?.classList.remove("bar-active");
-          document.getElementById("barCard_1")?.classList.add("bar-active");
+        if (index === ex.targetIndex) {
           setCentralStageMode("stage-target");
           updateStageMascot("question");
-          document.getElementById("stageSubtext").textContent = tr("KLAVIER • GESUCHT", "PIANO • TARGET");
+          document.getElementById("stageSubtext").textContent = tf("TON {n} • GESUCHT", "NOTE {n} • TARGET", { n: index + 1 });
           document.getElementById("stageMainText").textContent = "?";
           document.getElementById("stageFunctionText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
-            ? getIntervalPlainPromptText("interval-drone")
-            : tr("Welches Intervall erklingt über der Grundton-Fläche?", "Which interval plays over the root pad?");
+            ? getIntervalPlainPromptText(ex.type)
+            : tr("Welches Intervall erklingt jetzt?", "Which interval plays now?");
+        } else {
+          setCentralStageMode("stage-playing");
+          updateStageMascot("listening");
+          if (!ex.isSolved && typeof renderStageIntervalVisual === "function") {
+            renderStageIntervalVisual(ex, { mode: "anchor" });
+          }
+          document.getElementById("stageSubtext").textContent = tf("TON 1 • {bpm} BPM", "NOTE 1 • {bpm} BPM", { bpm: state.activeBpm });
+          document.getElementById("stageMainText").textContent = bar.symbol;
+          document.getElementById("stageFunctionText").textContent = bar.label;
         }
-      });
+      }, delay);
+    });
 
-      audioEngine.registerTimer(() => {
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      if (keepPromptLooping()) {
+        runMelodicIntervalLoopCycle();
+      } else {
+        completePromptPlayback(ex);
+      }
+    }, cycleMs);
+  }
+
+  runMelodicIntervalLoopCycle();
+}
+
+function playIntervalDroneSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  function runDroneIntervalLoopCycle() {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    const { delayMs, pianoDurSec, padDurSec, cycleMs } = getDroneIntervalTiming(state.activeBpm);
+
+    document.getElementById("barCard_0")?.classList.add("bar-active");
+    document.getElementById("barCard_1")?.classList.remove("bar-active");
+    setCentralStageMode("stage-playing");
+    updateStageMascot("listening");
+    if (!ex.isSolved && typeof renderStageIntervalVisual === "function") {
+      renderStageIntervalVisual(ex, { mode: "anchor" });
+    }
+    document.getElementById("stageSubtext").textContent = tf("FLÄCHE • {bpm} BPM", "PAD • {bpm} BPM", { bpm: state.activeBpm });
+    document.getElementById("stageMainText").textContent = ex.bars[0]?.symbol || "?";
+    document.getElementById("stageFunctionText").textContent =
+      tr("Streicher-Fläche hält den Grundton – gleich folgt das Klavier…", "Strings pad sustains the root — piano pitch coming up…");
+
+    audioEngine.playDroneIntervalCue(ex.padNotes, [ex.targetItem.targetNote], {
+      delayMs,
+      padDurSec,
+      pianoDurSec,
+      onTargetStart: () => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
         document.getElementById("barCard_0")?.classList.remove("bar-active");
-        document.getElementById("barCard_1")?.classList.remove("bar-active");
-        if (keepPromptLooping()) {
-          runDroneIntervalLoopCycle();
-        } else {
-          completePromptPlayback(ex);
-        }
-      }, cycleMs);
-    }
+        document.getElementById("barCard_1")?.classList.add("bar-active");
+        setCentralStageMode("stage-target");
+        updateStageMascot("question");
+        document.getElementById("stageSubtext").textContent = tr("KLAVIER • GESUCHT", "PIANO • TARGET");
+        document.getElementById("stageMainText").textContent = "?";
+        document.getElementById("stageFunctionText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
+          ? getIntervalPlainPromptText("interval-drone")
+          : tr("Welches Intervall erklingt über der Grundton-Fläche?", "Which interval plays over the root pad?");
+      }
+    });
 
-    runDroneIntervalLoopCycle();
-    return;
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      document.getElementById("barCard_0")?.classList.remove("bar-active");
+      document.getElementById("barCard_1")?.classList.remove("bar-active");
+      if (keepPromptLooping()) {
+        runDroneIntervalLoopCycle();
+      } else {
+        completePromptPlayback(ex);
+      }
+    }, cycleMs);
   }
 
-  if (isChordArpeggioMode(ex.type)) {
-    function runChordArpeggioLoopCycle() {
-      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-      const rawNotes = Array.isArray(ex.targetItem?.notes) ? ex.targetItem.notes : [];
-      const seqNotes = ex.type === "chord-arp-down" ? [...rawNotes].reverse() : rawNotes;
-      const { stepMs, noteDurSec, lastNoteDurSec, cycleMs } = getChordArpeggioPromptTiming(
-        seqNotes.length,
-        state.activeBpm
-      );
-      const dirArrow = ex.type === "chord-arp-down" ? "↘" : "↗";
-      const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
-      const lookaheadMs = 85;
+  runDroneIntervalLoopCycle();
+}
 
-      seqNotes.forEach((note, idx) => {
-        const delay = idx * stepMs;
-        const isLast = idx === seqNotes.length - 1;
-        const remainingSec = (seqNotes.length - 1 - idx) * (stepMs / 1000);
-        const noteDur = Math.min(1.85, Math.max(isLast ? lastNoteDurSec : noteDurSec, remainingSec + Math.max(0.42, lastNoteDurSec * 0.85)));
-        const targetAudioTime = baseAudioTime + delay / 1000;
+function playChordArpeggioSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
+  function runChordArpeggioLoopCycle() {
+    if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+    const rawNotes = Array.isArray(ex.targetItem?.notes) ? ex.targetItem.notes : [];
+    const seqNotes = ex.type === "chord-arp-down" ? [...rawNotes].reverse() : rawNotes;
+    const { stepMs, noteDurSec, lastNoteDurSec, cycleMs } = getChordArpeggioPromptTiming(
+      seqNotes.length,
+      state.activeBpm
+    );
+    const dirArrow = ex.type === "chord-arp-down" ? "↘" : "↗";
+    const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+    const lookaheadMs = 85;
 
-        audioEngine.registerTimer(() => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-          audioEngine.playStep([note], noteDur, null, "interval", {
-            atTime: targetAudioTime,
-            legato: false
-          });
-        }, Math.max(0, delay - lookaheadMs));
-
-        audioEngine.registerTimer(() => {
-          if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-          for (let i = 0; i < ex.bars.length; i++) {
-            document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === 0);
-          }
-          setCentralStageMode("stage-target");
-          updateStageMascot("question");
-          document.getElementById("stageSubtext").textContent = tf("ARPEGGIO {dir} • {bpm} BPM", "ARPEGGIO {dir} • {bpm} BPM", {
-            dir: dirArrow,
-            bpm: state.activeBpm
-          });
-          document.getElementById("stageMainText").textContent = "?";
-          document.getElementById("stageFunctionText").textContent = tr("Welcher Akkord erklingt jetzt?", "Which chord quality plays now?");
-        }, delay);
-      });
+    seqNotes.forEach((note, idx) => {
+      const delay = idx * stepMs;
+      const isLast = idx === seqNotes.length - 1;
+      const remainingSec = (seqNotes.length - 1 - idx) * (stepMs / 1000);
+      const noteDur = Math.min(1.85, Math.max(isLast ? lastNoteDurSec : noteDurSec, remainingSec + Math.max(0.42, lastNoteDurSec * 0.85)));
+      const targetAudioTime = baseAudioTime + delay / 1000;
 
       audioEngine.registerTimer(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-        if (keepPromptLooping()) {
-          runChordArpeggioLoopCycle();
-        } else {
-          completePromptPlayback(ex);
-        }
-      }, cycleMs);
-    }
+        audioEngine.playStep([note], noteDur, null, "interval", {
+          atTime: targetAudioTime,
+          legato: false
+        });
+      }, Math.max(0, delay - lookaheadMs));
 
-    runChordArpeggioLoopCycle();
-    return;
+      audioEngine.registerTimer(() => {
+        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+        for (let i = 0; i < ex.bars.length; i++) {
+          document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === 0);
+        }
+        setCentralStageMode("stage-target");
+        updateStageMascot("question");
+        document.getElementById("stageSubtext").textContent = tf("ARPEGGIO {dir} • {bpm} BPM", "ARPEGGIO {dir} • {bpm} BPM", {
+          dir: dirArrow,
+          bpm: state.activeBpm
+        });
+        document.getElementById("stageMainText").textContent = "?";
+        document.getElementById("stageFunctionText").textContent = tr("Welcher Akkord erklingt jetzt?", "Which chord quality plays now?");
+      }, delay);
+    });
+
+    audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      if (keepPromptLooping()) {
+        runChordArpeggioLoopCycle();
+      } else {
+        completePromptPlayback(ex);
+      }
+    }, cycleMs);
   }
 
+  runChordArpeggioLoopCycle();
+}
+
+function playHarmonicBarsSequence(ctx) {
+  const { ex, currentId, keepPromptLooping } = ctx;
   // Ablauf für Kadenzen (kompakter Legato-Wechsel), harmonische Intervalle & Akkordtypen
   const totalBars = ex.bars.length;
   let stepScheduleMs;
@@ -2963,6 +2867,108 @@ async function playSequence(options = {}) {
   }
 
   runLoopCycle();
+}
+
+const PLAY_SEQUENCE_EXACT_HANDLERS = {
+  "intonation": ({ ex, currentId, keepPromptLooping }) => playIntonationExercise(ex, currentId, keepPromptLooping),
+  "prod-tone": playProdToneSequence,
+  "prod-eq-noise": playProdEqNoiseSequence,
+  "prod-soundstage": ({ ex, currentId, listenOnlyCycleToken }) => {
+    if (typeof playSoundstageExercise === "function") {
+      playSoundstageExercise(ex, currentId, listenOnlyCycleToken);
+    }
+  },
+  "rhythm-meter": playRhythmMeterSequence,
+  "rhythm-dictation": playRhythmDictationSequence,
+  "rhythm-tap": playRhythmTapSequence,
+  "rhythm-groove": playRhythmGrooveSequence,
+  "melody": playMelodySequence,
+  "solfege": playSolfegeSequence,
+  "interval-melodic": playIntervalMelodicSequence,
+  "interval-melodic-down": playIntervalMelodicSequence,
+  "interval-drone": playIntervalDroneSequence
+};
+
+function dispatchPlaySequence(ctx) {
+  const type = ctx.ex?.type || "";
+  if (isNotationMode(type)) return playNotationSequence(ctx);
+  if (Object.prototype.hasOwnProperty.call(PLAY_SEQUENCE_EXACT_HANDLERS, type)) {
+    return PLAY_SEQUENCE_EXACT_HANDLERS[type](ctx);
+  }
+  if (type.startsWith("modes-")) return playModesSequence(ctx);
+  if (isChordArpeggioMode(type)) return playChordArpeggioSequence(ctx);
+  return playHarmonicBarsSequence(ctx);
+}
+
+async function playSequence(options = {}) {
+  // Tagesrunde: direkt nach dem Ende bzw. vor der Einführung einer neuen Übungsart nichts abspielen
+  if (typeof shouldBlockDailyRoundPlayback === "function" && shouldBlockDailyRoundPlayback()) return;
+  cancelHumPause();
+  // „… treffen“: Vorspielen & Zuhören laufen über js/sing-match.js
+  if (isSingMatchMode(state.currentExercise?.type)) {
+    if (state.currentExercise.isSolved) generateExercise();
+    startSingMatchRound({ withPrompt: true });
+    return;
+  }
+  // Aktive MIDI-Spielübungen: Grundton/Referenz anspielen (oder nächste Aufgabe wenn gelöst)
+  if (isMidiPlayMode(state.currentExercise?.type)) {
+    if (state.exam?.active) {
+      if (state.exam.currentAnswered) {
+        if (state.exam.feedbackMode === "instant") advanceExamQuestion();
+        return;
+      }
+      if (!tryConsumeExamReplay({ isInitialAuto: Boolean(options.examAutoStart) })) return;
+      if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(state.currentExercise);
+      return;
+    }
+    if (state.currentExercise.isSolved) generateExercise();
+    if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(state.currentExercise);
+    return;
+  }
+  if (isNotationSymbolsMode(state.currentExercise?.type)) {
+    if (state.exam?.active) {
+      if (state.exam.currentAnswered && state.exam.feedbackMode === "instant") {
+        advanceExamQuestion();
+      }
+      return;
+    }
+    const symEx = state.currentExercise;
+    if (symEx?.isSolved) {
+      cancelNotationSymbolAdvance(symEx);
+      generateExercise();
+    } else {
+      showNotationSymbolHint(symEx);
+    }
+    return;
+  }
+  const ex = state.currentExercise;
+  if (!ex) return;
+  const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
+  const reqGen = ++_playRequestGen;
+  await ensureAudioReady();
+  if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
+    return;
+  }
+  if (listenOnlyCycleToken !== null && (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken)) {
+    return;
+  }
+  if (state.exam?.active && !tryConsumeExamReplay({ isInitialAuto: Boolean(options.examAutoStart) })) {
+    return;
+  }
+  audioEngine.stopPlayback();
+  state.rhythmTapSession = null;
+  state.isPlaying = true;
+  updatePlayButtonUI(true);
+
+  const currentId = audioEngine.playbackId;
+  const keepPromptLooping = () => Boolean(
+    state.settings.loop
+    && !state.listenOnly?.active
+    && !(typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning())
+  );
+
+
+  await dispatchPlaySequence({ ex, currentId, keepPromptLooping, listenOnlyCycleToken });
 }
 
 function stopPlayback(options = {}) {
