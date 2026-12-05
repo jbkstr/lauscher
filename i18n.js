@@ -120,6 +120,15 @@ const TRANSLATIONS_BY_LANG = Object.create(null);
 const I18N_STATIC_BY_LANG = Object.create(null);
 const LOCALIZED_TABLES_BY_LANG = Object.create(null);
 const LAUSCHEBAER_QUOTES = [];
+const ACHIEVEMENTS_I18N = {};
+const ACHIEVEMENT_TITLES_I18N = {};
+const ACHIEVEMENTS_UI_I18N = {};
+const NOTATION_TERMS_I18N = {};
+const NOTATION_FLOW_I18N = {};
+const NOTATION_REF_UI_I18N = {};
+
+const _loadedI18nLangs = new Set();
+const _i18nLazyLoads = {};
 
 function isLanguageAvailable(lang) {
   const clean = typeof lang === "string" ? lang.trim().toLowerCase() : "";
@@ -248,6 +257,147 @@ function registerColocatedPhrases(entries) {
       TRANSLATIONS_BY_LANG[lang][deKey] = text;
     }
   }
+}
+
+/**
+ * Registriert ein von scripts/build-i18n.py erzeugtes Pro-Sprache-Bundle (i18n/dist/lang-*.js).
+ * Befüllt exakt dieselben Datenstrukturen wie die ko-lokalisierten Quellen in i18n/*.js.
+ */
+function registerCompiledLanguagePack(langCode, pack = {}) {
+  const code = normalizeAppLanguage(langCode);
+  if (!pack || typeof pack !== "object") return;
+
+  if (pack.staticStrings && typeof pack.staticStrings === "object") {
+    for (const [key, text] of Object.entries(pack.staticStrings)) {
+      if (code === "de" || code === "en") {
+        if (!I18N_STATIC[key]) I18N_STATIC[key] = {};
+        I18N_STATIC[key][code] = text;
+      } else {
+        if (!I18N_STATIC_BY_LANG[code]) I18N_STATIC_BY_LANG[code] = {};
+        I18N_STATIC_BY_LANG[code][key] = text;
+      }
+    }
+  }
+
+  if (pack.phrases && typeof pack.phrases === "object") {
+    if (!TRANSLATIONS_BY_LANG[code]) TRANSLATIONS_BY_LANG[code] = {};
+    Object.assign(TRANSLATIONS_BY_LANG[code], pack.phrases);
+  }
+
+  if (pack.tables && typeof pack.tables === "object") {
+    if (!LOCALIZED_TABLES_BY_LANG[code]) LOCALIZED_TABLES_BY_LANG[code] = {};
+    for (const [tableName, entries] of Object.entries(pack.tables)) {
+      if (!entries || typeof entries !== "object") continue;
+      if (!LOCALIZED_TABLES_BY_LANG[code][tableName]) {
+        LOCALIZED_TABLES_BY_LANG[code][tableName] = {};
+      }
+      Object.assign(LOCALIZED_TABLES_BY_LANG[code][tableName], entries);
+    }
+  }
+
+  if (Array.isArray(pack.quotes)) {
+    if (code === "de") {
+      LAUSCHEBAER_QUOTES.length = 0;
+      pack.quotes.forEach(q => LAUSCHEBAER_QUOTES.push(q));
+    } else {
+      if (!LOCALIZED_TABLES_BY_LANG[code]) LOCALIZED_TABLES_BY_LANG[code] = {};
+      LOCALIZED_TABLES_BY_LANG[code].quotes = pack.quotes.slice();
+    }
+  }
+
+  if (pack.achievements && typeof pack.achievements === "object") {
+    for (const [id, rec] of Object.entries(pack.achievements)) {
+      if (!rec || typeof rec !== "object") continue;
+      if (!ACHIEVEMENTS_I18N[id]) ACHIEVEMENTS_I18N[id] = { title: {}, desc: {} };
+      if (Object.prototype.hasOwnProperty.call(rec, "title")) ACHIEVEMENTS_I18N[id].title[code] = rec.title;
+      if (Object.prototype.hasOwnProperty.call(rec, "desc")) ACHIEVEMENTS_I18N[id].desc[code] = rec.desc;
+    }
+  }
+
+  if (pack.achievementTitles && typeof pack.achievementTitles === "object") {
+    for (const [id, text] of Object.entries(pack.achievementTitles)) {
+      if (!ACHIEVEMENT_TITLES_I18N[id]) ACHIEVEMENT_TITLES_I18N[id] = {};
+      ACHIEVEMENT_TITLES_I18N[id][code] = text;
+    }
+  }
+
+  if (pack.achievementsUi && typeof pack.achievementsUi === "object") {
+    for (const [key, text] of Object.entries(pack.achievementsUi)) {
+      if (!ACHIEVEMENTS_UI_I18N[key]) ACHIEVEMENTS_UI_I18N[key] = {};
+      ACHIEVEMENTS_UI_I18N[key][code] = text;
+    }
+  }
+
+  if (pack.notationTerms && typeof pack.notationTerms === "object") {
+    for (const [id, rec] of Object.entries(pack.notationTerms)) {
+      if (!rec || typeof rec !== "object") continue;
+      if (!NOTATION_TERMS_I18N[id]) NOTATION_TERMS_I18N[id] = { short: {}, desc: {} };
+      if (Object.prototype.hasOwnProperty.call(rec, "short")) NOTATION_TERMS_I18N[id].short[code] = rec.short;
+      if (Object.prototype.hasOwnProperty.call(rec, "desc")) NOTATION_TERMS_I18N[id].desc[code] = rec.desc;
+      if (Object.prototype.hasOwnProperty.call(rec, "tip")) {
+        if (!NOTATION_TERMS_I18N[id].tip) NOTATION_TERMS_I18N[id].tip = {};
+        NOTATION_TERMS_I18N[id].tip[code] = rec.tip;
+      }
+    }
+  }
+
+  if (pack.notationFlow && typeof pack.notationFlow === "object") {
+    for (const [id, rec] of Object.entries(pack.notationFlow)) {
+      if (!rec || typeof rec !== "object") continue;
+      if (!NOTATION_FLOW_I18N[id]) NOTATION_FLOW_I18N[id] = { title: {}, prompt: {}, desc: {} };
+      if (Object.prototype.hasOwnProperty.call(rec, "title")) NOTATION_FLOW_I18N[id].title[code] = rec.title;
+      if (Object.prototype.hasOwnProperty.call(rec, "prompt")) NOTATION_FLOW_I18N[id].prompt[code] = rec.prompt;
+      if (Object.prototype.hasOwnProperty.call(rec, "desc")) NOTATION_FLOW_I18N[id].desc[code] = rec.desc;
+    }
+  }
+
+  if (pack.notationRefUi && typeof pack.notationRefUi === "object") {
+    for (const [key, text] of Object.entries(pack.notationRefUi)) {
+      if (!NOTATION_REF_UI_I18N[key]) NOTATION_REF_UI_I18N[key] = {};
+      NOTATION_REF_UI_I18N[key][code] = text;
+    }
+  }
+
+  _loadedI18nLangs.add(code);
+}
+
+function isI18nLanguageLoaded(lang) {
+  return _loadedI18nLangs.has(normalizeAppLanguage(lang));
+}
+
+/**
+ * Lädt das kompilierte i18n-Sprachpaket einer Sprache (außer DE/EN) nach, falls es noch nicht
+ * geladen ist. Im Mobile-Bundle sind alle Sprachen inline eingebettet (kein Platzhalter vorhanden).
+ */
+function ensureI18nLanguageLoaded(lang, onLoaded) {
+  const code = normalizeAppLanguage(lang);
+  if (isI18nLanguageLoaded(code)) return false;
+  if (typeof document === "undefined" || !document.querySelector) return false;
+  const placeholder = document.querySelector(`script[data-lazy-i18n="${code}"][data-lazy-src]`);
+  if (!placeholder) return false;
+  const entry = _i18nLazyLoads[code];
+  if (entry?.done) return false;
+  if (!entry) {
+    const record = { done: false, callbacks: [] };
+    _i18nLazyLoads[code] = record;
+    const script = document.createElement("script");
+    script.src = placeholder.getAttribute("data-lazy-src");
+    script.async = true;
+    script.onload = () => {
+      record.done = true;
+      record.callbacks.splice(0).forEach(fn => {
+        try { fn(code); } catch (err) { console.warn("UI-Ansicht nach i18n-Nachladen:", err); }
+      });
+    };
+    script.onerror = () => {
+      // Beim nächsten Sprachwechsel bzw. Start erneut versuchen (z. B. offline ohne Cache)
+      delete _i18nLazyLoads[code];
+      if (typeof script.remove === "function") script.remove();
+    };
+    document.head.appendChild(script);
+  }
+  if (typeof onLoaded === "function") _i18nLazyLoads[code].callbacks.push(onLoaded);
+  return true;
 }
 
 function readStoredAppLanguage() {

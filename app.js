@@ -89,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     applyStaticDomLanguage(state.settings.language);
   }
   // Wissenstexte der aktiven Sprache (außer DE/EN) nachladen; bis dahin gilt der englische Fallback
+  requestI18nLanguage(state.settings.language);
   requestKnowledgeLanguage(state.settings.language);
   syncLanguageControls(state.settings.language);
   // Kopfzeilen-Titel steht statisch in index.html – beim Start passend zur Ansicht & Sprache setzen.

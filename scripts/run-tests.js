@@ -88,7 +88,7 @@ function createStubElement() {
 
 function loadAppSandbox() {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const scriptRe = /<script\b[^>]*\bsrc="([^"]+)"[^>]*><\/script>/g;
+  const scriptRe = /<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*><\/script>/g;
   const scripts = [];
   let match;
   while ((match = scriptRe.exec(indexHtml)) !== null) {
@@ -3991,6 +3991,62 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   const r2 = await secondResp;
   assert.equal(r2.body, r1.body);
   assert.equal(fetchCalls, beforeFetches + 1, "Zweiter Abruf eines Runtime-Assets muss aus dem Runtime-Cache kommen");
+});
+
+// =====================================================
+runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader (A-11)", () => {
+  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(indexHtml.includes('<script src="i18n/dist/lang-de.js"></script>'), "lang-de.js muss synchron geladen werden");
+  assert.ok(indexHtml.includes('<script src="i18n/dist/lang-en.js"></script>'), "lang-en.js muss synchron geladen werden");
+  assert.ok(!indexHtml.includes('<script src="i18n/phrases-core.js"></script>'), "Ko-lokalisierte Quellen dürfen nicht mehr direkt in index.html geladen werden");
+  for (const lazyLang of ["fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+    assert.ok(
+      indexHtml.includes(`data-lazy-i18n="${lazyLang}" data-lazy-src="i18n/dist/lang-${lazyLang}.js"`),
+      `i18n/dist/lang-${lazyLang}.js muss als lazy Platzhalter in index.html stehen`
+    );
+  }
+
+  // Alle 10 Sprachen sind in der Test-Sandbox über registerCompiledLanguagePack geladen
+  for (const lang of ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+    assert.equal(sb.isI18nLanguageLoaded(lang), true, `Sprache ${lang} muss geladen sein`);
+  }
+
+  // Lazy-Loader: für noch nicht geladene Sprache wird exakt der data-lazy-i18n-Platzhalter geladen & Callback gefeuert
+  const origQuery = sb.document.querySelector;
+  const origCreate = sb.document.createElement;
+  const origAppend = sb.document.head.appendChild;
+  const loadedScripts = [];
+  let callbackLang = null;
+
+  try {
+    vm.runInContext('_loadedI18nLangs.delete("fr"); delete _i18nLazyLoads["fr"];', sb);
+    assert.equal(sb.isI18nLanguageLoaded("fr"), false);
+    sb.document.querySelector = (sel) => (
+      sel === 'script[data-lazy-i18n="fr"][data-lazy-src]'
+        ? { getAttribute: (k) => (k === "data-lazy-src" ? "i18n/dist/lang-fr.js" : null) }
+        : null
+    );
+    sb.document.createElement = () => ({ src: "", async: false, onload: null, onerror: null, remove() {} });
+    sb.document.head.appendChild = (el) => {
+      loadedScripts.push(el);
+      return el;
+    };
+
+    const started = sb.ensureI18nLanguageLoaded("fr", (l) => { callbackLang = l; });
+    assert.equal(started, true, "Lazy-Load für noch nicht geladene Sprache muss starten");
+    assert.equal(loadedScripts.length, 1);
+    assert.equal(loadedScripts[0].src, "i18n/dist/lang-fr.js");
+    // Simuliere abgeschlossenes Nachladen
+    vm.runInContext('_loadedI18nLangs.add("fr");', sb);
+    loadedScripts[0].onload();
+    assert.equal(callbackLang, "fr", "Callback muss nach dem Laden mit Sprachcode aufgerufen werden");
+    assert.equal(sb.ensureI18nLanguageLoaded("de"), false, "Bereits geladene Sprache (de) darf nicht nachgeladen werden");
+  } finally {
+    sb.document.querySelector = origQuery;
+    sb.document.createElement = origCreate;
+    sb.document.head.appendChild = origAppend;
+    vm.runInContext('_loadedI18nLangs.add("fr"); delete _i18nLazyLoads["fr"];', sb);
+  }
 });
 
 // Ergebnis-Ausgabe (inkl. Async-Tests)

@@ -998,31 +998,17 @@ function requestKnowledgeLanguage(lang) {
   }
 }
 
-function setLanguagePreference(nextLang) {
-  const lang = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(nextLang) : (nextLang === "en" ? "en" : "de");
-  const langCfg = typeof getLanguageConfig === "function" ? getLanguageConfig(lang) : null;
-  state.settings.language = lang;
-  saveVisualPrefs(state.settings.appearance, state.settings.theme, lang);
-  requestKnowledgeLanguage(lang);
-
-  if (state.profile) {
-    let profileUpdated = false;
-    if (!state.profile.notationManual) {
-      state.profile.notation = langCfg ? langCfg.defaultNotation : (lang === "en" ? "intl" : "de");
-      profileUpdated = true;
-    }
-    if (!state.profile.intervalNotationManual) {
-      state.profile.intervalNotation = langCfg ? langCfg.defaultIntervalNotation : (lang === "en" ? "intl" : "de");
-      profileUpdated = true;
-    }
-    if (profileUpdated) {
-      saveUserProfile(state.profile);
-      if (state.currentExercise) {
-        applyProfileDisplayChanges();
+function requestI18nLanguage(lang) {
+  if (typeof ensureI18nLanguageLoaded === "function") {
+    ensureI18nLanguageLoaded(lang, (loadedLang) => {
+      if (state.settings.language === loadedLang) {
+        refreshLanguageDependentUI(loadedLang);
       }
-    }
+    });
   }
+}
 
+function refreshLanguageDependentUI(lang) {
   if (typeof applyStaticDomLanguage === "function") {
     applyStaticDomLanguage(lang);
   }
@@ -1106,6 +1092,35 @@ function setLanguagePreference(nextLang) {
   }
 
   state.updateHeaderSubtext();
+}
+
+function setLanguagePreference(nextLang) {
+  const lang = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(nextLang) : (nextLang === "en" ? "en" : "de");
+  const langCfg = typeof getLanguageConfig === "function" ? getLanguageConfig(lang) : null;
+  state.settings.language = lang;
+  saveVisualPrefs(state.settings.appearance, state.settings.theme, lang);
+  requestI18nLanguage(lang);
+  requestKnowledgeLanguage(lang);
+
+  if (state.profile) {
+    let profileUpdated = false;
+    if (!state.profile.notationManual) {
+      state.profile.notation = langCfg ? langCfg.defaultNotation : (lang === "en" ? "intl" : "de");
+      profileUpdated = true;
+    }
+    if (!state.profile.intervalNotationManual) {
+      state.profile.intervalNotation = langCfg ? langCfg.defaultIntervalNotation : (lang === "en" ? "intl" : "de");
+      profileUpdated = true;
+    }
+    if (profileUpdated) {
+      saveUserProfile(state.profile);
+      if (state.currentExercise) {
+        applyProfileDisplayChanges();
+      }
+    }
+  }
+
+  refreshLanguageDependentUI(lang);
 }
 
 function syncAutoNextControls() {

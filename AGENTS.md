@@ -8,10 +8,11 @@ Die vollständigen Konventionen, Layout-Regeln, i18n-Details und Release-Abläuf
 - **Dateinamen im Repository sind immer auf Englisch.**
 - **Kein npm, kein Bundler, keine ES-Module, keine CDNs/Netzwerkaufrufe.** Alle Skripte laufen als klassische globale `<script>`-Tags in [index.html](index.html).
 - Nach Änderungen an Web-Dateien (`index.html`, `styles.css`, JS, Fonts, Samples) immer ausführen:
-  1. `python3 scripts/build-sw.py`
-  2. `python3 scripts/build-mobile-bundle.py`
-  3. `python3 scripts/check-project.py`
-  4. `./scripts/sync-android.sh --no-open`
+  1. `python3 scripts/build-i18n.py` *(nach Änderungen an `i18n/*.js`)*
+  2. `python3 scripts/build-sw.py`
+  3. `python3 scripts/build-mobile-bundle.py`
+  4. `python3 scripts/check-project.py`
+  5. `./scripts/sync-android.sh --no-open`
 - **Releases:** immer exakt nach [RELEASING.md](RELEASING.md) (Schritt für Schritt, mit Pause für den APK-Build durch den Nutzer).
 - Neue JS-/CSS-Dateien nur in [index.html](index.html) einbinden – sowohl `scripts/build-sw.py`, `scripts/build-mobile-bundle.py` als auch `scripts/sync-android.sh` und `scripts/check-project.py` lesen sie dort automatisch aus.
 
@@ -45,7 +46,7 @@ Große Dateien nie komplett einlesen, sondern gezielt per `grep -n` suchen.
 | [js/fretboard.js](js/fretboard.js) | Gitarren-Griffbrett (`#viewFretboard`) |
 | [js/onboarding.js](js/onboarding.js) | Willkommens-Wizard & Startup-Splash (`#welcomeOnboarding`, `#startupSplash`) |
 | [js/exam.js](js/exam.js) | Kategorie-Prüfungsmodus, Auswertung, Audio-Review & Verlauf |
-| [i18n.js](i18n.js) + `i18n/*.js` | Runtime-Engine + ko-lokalisierte Übersetzungen (`static.js`, `quotes.js`, `tables.js`, `phrases-{core,exercises,tools}.js`, `notation-terms.js`, `achievements.js`) für alle 10 Sprachen |
+| [i18n.js](i18n.js) + `i18n/*.js` → `i18n/dist/lang-*.js` | Runtime-Engine + ko-lokalisierte Quellen (`static.js`, `quotes.js`, `tables.js`, `phrases-{core,exercises,tools,sing,midi}.js`, `notation-terms.js`, `achievements.js`) → per [scripts/build-i18n.py](scripts/build-i18n.py) in Pro-Sprache-Bundles aufgeteilt (DE/EN synchron, 8 weitere lazy) |
 | `knowledge.js`, `knowledge-{ar,en,es,fr,it,pl,tr,uk,ur}.js` | Wissensartikel, interaktive Theorie-Tools & Kategorie-Hilfen (10 Sprachen) |
 | [legal.js](legal.js) | Datenschutzerklärung, Nutzungsbedingungen & Open-Source-Lizenzen (auch für `privacy.html`, `terms.html`, `licenses.html`) |
 | [version.js](version.js) | Einzige Quelle für Version & Build-Nummer (`scripts/bump-version.py`) |

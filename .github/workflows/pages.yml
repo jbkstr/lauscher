@@ -39,6 +39,7 @@ jobs:
           for i in bass brass guitar percussion piano strings voice; do
             cp _samples/$i-bundle.js samples/
           done
+          python3 scripts/build-i18n.py
           python3 scripts/build-sw.py
           # Projekt-Check (Syntax, undefinierte Namen, tote DOM-IDs, i18n, PWA, Logik-Tests)
           # – schlägt er fehl, geht nichts live. Das Mobile-Bundle wird hier nicht gebaut.

@@ -66,6 +66,18 @@ def check_js_syntax(root: Path, node_bin: str, scripts: list[str], errors: list[
             msg = (res.stderr or res.stdout or "").strip()
             errors.append(f"JS-Syntaxfehler in {rel}:\n{msg}")
 
+    # Ko-lokalisierte i18n-Quelldateien ebenfalls syntaktisch prüfen (Source of Truth für build-i18n.py)
+    i18n_src_dir = root / "i18n"
+    if i18n_src_dir.is_dir():
+        for src_file in sorted(i18n_src_dir.glob("*.js")):
+            rel = src_file.relative_to(root).as_posix()
+            if rel in checked_files:
+                continue
+            res = subprocess.run([node_bin, "--check", str(src_file)], capture_output=True, text=True)
+            if res.returncode != 0:
+                msg = (res.stderr or res.stdout or "").strip()
+                errors.append(f"JS-Syntaxfehler in {rel}:\n{msg}")
+
     # Prüfe zusätzlich auf globale const/let/class-Kollisionen und sequenzielle Lade-Reihenfolge (TDZ/Hoisting)
     if checked_files and not errors:
         collision_script = r"""
@@ -503,6 +515,17 @@ process.stdout.write(JSON.stringify(report));
     return data.get("stats", {})
 
 
+def check_i18n_bundles(root: Path, errors: list[str]) -> None:
+    res = subprocess.run(
+        [sys.executable, str(root / "scripts" / "build-i18n.py"), "--check"],
+        capture_output=True,
+        text=True,
+    )
+    if res.returncode != 0:
+        msg = (res.stdout or res.stderr).strip()
+        errors.append(f"i18n-Sprachpakete veraltet (build-i18n.py --check):\n{msg}")
+
+
 def check_mobile_bundle(root: Path, errors: list[str]) -> None:
     res = subprocess.run(
         [sys.executable, str(root / "scripts" / "build-mobile-bundle.py"), "--check"],
@@ -614,6 +637,7 @@ def main() -> int:
     app_scripts = [s for s in scripts if s == "app.js" or s.startswith("js/")]
     stats = check_i18n_and_knowledge(root, node_bin, index_html, i18n_knowledge_scripts, app_scripts, errors, warnings)
 
+    check_i18n_bundles(root, errors)
     if not args.no_bundle:
         check_mobile_bundle(root, errors)
     check_pwa(root, node_bin, errors)

@@ -3903,16 +3903,19 @@
   <script type="text/plain" data-lazy-sample="voice" data-lazy-src="samples/voice-bundle.js"></script>
   <script src="audio.js"></script>
   <script src="i18n.js"></script>
-  <script src="i18n/static.js"></script>
-  <script src="i18n/quotes.js"></script>
-  <script src="i18n/tables.js"></script>
-  <script src="i18n/phrases-core.js"></script>
-  <script src="i18n/phrases-exercises.js"></script>
-  <script src="i18n/phrases-tools.js"></script>
-  <script src="i18n/phrases-sing.js"></script>
-  <script src="i18n/phrases-midi.js"></script>
-  <script src="i18n/notation-terms.js"></script>
-  <script src="i18n/achievements.js"></script>
+  <script src="i18n/dist/lang-de.js"></script>
+  <script src="i18n/dist/lang-en.js"></script>
+  <!-- i18n-Sprachen außer DE/EN werden nur bei Bedarf geladen (ensureI18nLanguageLoaded in i18n.js).
+       Ko-lokalisierte Quellen liegen in i18n/*.js (neu erzeugen: python3 scripts/build-i18n.py).
+       Build-, Sync-, SW- und Prüfskripte finden die Dateien über data-lazy-src; das Mobile-Bundle bettet sie normal ein. -->
+  <script type="text/plain" data-lazy-i18n="fr" data-lazy-src="i18n/dist/lang-fr.js"></script>
+  <script type="text/plain" data-lazy-i18n="es" data-lazy-src="i18n/dist/lang-es.js"></script>
+  <script type="text/plain" data-lazy-i18n="it" data-lazy-src="i18n/dist/lang-it.js"></script>
+  <script type="text/plain" data-lazy-i18n="pl" data-lazy-src="i18n/dist/lang-pl.js"></script>
+  <script type="text/plain" data-lazy-i18n="tr" data-lazy-src="i18n/dist/lang-tr.js"></script>
+  <script type="text/plain" data-lazy-i18n="uk" data-lazy-src="i18n/dist/lang-uk.js"></script>
+  <script type="text/plain" data-lazy-i18n="ur" data-lazy-src="i18n/dist/lang-ur.js"></script>
+  <script type="text/plain" data-lazy-i18n="ar" data-lazy-src="i18n/dist/lang-ar.js"></script>
   <script src="knowledge-en.js"></script>
   <script src="knowledge.js"></script>
   <!-- Wissens-Sprachen außer DE/EN werden nur bei Bedarf geladen (ensureKnowledgeLanguageLoaded in knowledge.js).
