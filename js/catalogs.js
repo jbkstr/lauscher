@@ -960,7 +960,7 @@ function notifyStorageSaveFailed() {
   ), "error", 6500);
 }
 
-function saveCustomThemesToStorage(slots) {
+function buildCustomThemesRenderCache(slots) {
   const clean = sanitizeCustomThemesArray(slots);
   // Nur was das <head>-Skript braucht (siehe loadLegacyCustomThemesFromStorage)
   const renderCache = clean.map(t => t ? {
@@ -970,6 +970,11 @@ function saveCustomThemesToStorage(slots) {
     metaBg: t.metaBg,
     cssVars: t.cssVars
   } : null);
+  return { clean, renderCache };
+}
+
+function saveCustomThemesToStorage(slots) {
+  const { clean, renderCache } = buildCustomThemesRenderCache(slots);
   try {
     if (typeof localStorage !== "undefined") {
       localStorage.setItem(CUSTOM_THEMES_STORAGE_KEY, JSON.stringify(renderCache));
@@ -1392,6 +1397,36 @@ async function restoreNativeStorageMirrorIfNeeded() {
   }
 }
 
+function buildVisualPrefsPayload(
+  appearance,
+  theme,
+  language = (typeof state !== "undefined" ? state?.settings?.language : null),
+  autoNextAfterCorrect = (typeof state !== "undefined" ? state?.settings?.autoNextAfterCorrect : true),
+  playCorrectAnswerAudio = (typeof state !== "undefined" ? state?.settings?.playCorrectAnswerAudio : true),
+  onboardingDone = (typeof state !== "undefined" ? state?.settings?.onboardingDone : true),
+  explorerMode = (typeof state !== "undefined" ? Boolean(state?.settings?.explorerMode) : false),
+  explorerPinHash = (typeof state !== "undefined" ? (state?.settings?.explorerPinHash || "") : "")
+) {
+  const validLang = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(language) : (language === "en" ? "en" : "de");
+  const validAutoNext = autoNextAfterCorrect !== false;
+  const validAnswerAudio = playCorrectAnswerAudio !== false;
+  const validOnboardingDone = onboardingDone !== false;
+  const validExplorerMode = explorerMode === true;
+  const validPinHash = typeof explorerPinHash === "string" && /^v1:[0-9a-f]{16}$/.test(explorerPinHash)
+    ? explorerPinHash
+    : "";
+  return {
+    appearance,
+    theme,
+    language: validLang,
+    autoNextAfterCorrect: validAutoNext,
+    playCorrectAnswerAudio: validAnswerAudio,
+    onboardingDone: validOnboardingDone,
+    explorerMode: validExplorerMode,
+    explorerPinHash: validPinHash
+  };
+}
+
 function saveVisualPrefs(
   appearance,
   theme,
@@ -1404,27 +1439,17 @@ function saveVisualPrefs(
 ) {
   try {
     if (typeof localStorage === "undefined") return;
-    const validLang = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(language) : (language === "en" ? "en" : "de");
-    const validAutoNext = autoNextAfterCorrect !== false;
-    const validAnswerAudio = playCorrectAnswerAudio !== false;
-    const validOnboardingDone = onboardingDone !== false;
-    const validExplorerMode = explorerMode === true;
-    const validPinHash = typeof explorerPinHash === "string" && /^v1:[0-9a-f]{16}$/.test(explorerPinHash)
-      ? explorerPinHash
-      : "";
-    localStorage.setItem(
-      VISUAL_PREFS_STORAGE_KEY,
-      JSON.stringify({
-        appearance,
-        theme,
-        language: validLang,
-        autoNextAfterCorrect: validAutoNext,
-        playCorrectAnswerAudio: validAnswerAudio,
-        onboardingDone: validOnboardingDone,
-        explorerMode: validExplorerMode,
-        explorerPinHash: validPinHash
-      })
+    const payload = buildVisualPrefsPayload(
+      appearance,
+      theme,
+      language,
+      autoNextAfterCorrect,
+      playCorrectAnswerAudio,
+      onboardingDone,
+      explorerMode,
+      explorerPinHash
     );
+    localStorage.setItem(VISUAL_PREFS_STORAGE_KEY, JSON.stringify(payload));
     syncNativeStorageMirror();
   } catch (_err) {
     notifyStorageSaveFailed();
@@ -3376,6 +3401,21 @@ function runWithoutProfilePersist(fn) {
   }
 }
 
+function buildPersistedUserProfile(profile) {
+  const sanitized = sanitizeUserProfile(profile);
+  const compactThemes = sanitized.customThemes.map(t => t ? {
+    id: t.id,
+    slotIndex: t.slotIndex,
+    name: t.name,
+    colors: t.colors,
+    updatedAt: t.updatedAt
+  } : null);
+  return {
+    sanitized,
+    persisted: { ...sanitized, customThemes: compactThemes }
+  };
+}
+
 /**
  * Speichert das Profil. Rückgabe true, wenn das Profil selbst sicher im localStorage steht
  * (der Theme-Darstellungs-Cache zählt nicht). options.silent: keinen allgemeinen Speicher-Hinweis zeigen.
@@ -3385,15 +3425,9 @@ function saveUserProfile(profile, options = null) {
   let sanitized = null;
   try {
     if (typeof localStorage === "undefined") return false;
-    sanitized = sanitizeUserProfile(profile);
-    const compactThemes = sanitized.customThemes.map(t => t ? {
-      id: t.id,
-      slotIndex: t.slotIndex,
-      name: t.name,
-      colors: t.colors,
-      updatedAt: t.updatedAt
-    } : null);
-    localStorage.setItem(PERSONAL_PROFILE_STORAGE_KEY, JSON.stringify({ ...sanitized, customThemes: compactThemes }));
+    const built = buildPersistedUserProfile(profile);
+    sanitized = built.sanitized;
+    localStorage.setItem(PERSONAL_PROFILE_STORAGE_KEY, JSON.stringify(built.persisted));
   } catch (_err) {
     if (!options?.silent) notifyStorageSaveFailed();
     return false;

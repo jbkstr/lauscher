@@ -2118,42 +2118,70 @@ function exportUserProfileJSON() {
   return JSON.stringify(payload, null, 2);
 }
 
-/** Darstellung aus einer Sicherung übernehmen (Theme, Hell/Dunkel, Sprache, Automatisch weiter, Notenton). */
-function applyImportedDisplayPrefs(display) {
-  if (!display || typeof display !== "object") return;
-  if (typeof display.autoNextAfterCorrect === "boolean" && display.autoNextAfterCorrect !== (state.settings.autoNextAfterCorrect !== false)) {
-    setAutoNextPreference(display.autoNextAfterCorrect);
-  }
-  if (typeof display.playCorrectAnswerAudio === "boolean" && display.playCorrectAnswerAudio !== (state.settings.playCorrectAnswerAudio !== false)) {
-    setPlayCorrectAnswerAudioPreference(display.playCorrectAnswerAudio);
-  }
-  if (VALID_APPEARANCES.includes(display.appearance)) {
-    state.settings.appearance = display.appearance;
-  }
-  if (typeof display.explorerMode === "boolean") {
+/** Berechnet die aus einer Sicherung übernehmbaren Darstellungs-Einstellungen (ohne Nebenwirkungen). */
+function resolveImportedDisplayPrefs(display) {
+  const s = state.settings;
+  const nextAutoNext = typeof display?.autoNextAfterCorrect === "boolean"
+    ? display.autoNextAfterCorrect
+    : (s.autoNextAfterCorrect !== false);
+  const nextAnswerAudio = typeof display?.playCorrectAnswerAudio === "boolean"
+    ? display.playCorrectAnswerAudio
+    : (s.playCorrectAnswerAudio !== false);
+  const nextAppearance = VALID_APPEARANCES.includes(display?.appearance)
+    ? display.appearance
+    : s.appearance;
+  let nextExplorerMode = Boolean(s.explorerMode);
+  if (typeof display?.explorerMode === "boolean") {
     const pinLocked = typeof isExplorerPinLockActive === "function" && isExplorerPinLockActive();
     if (!pinLocked) {
-      state.settings.explorerMode = display.explorerMode;
+      nextExplorerMode = display.explorerMode;
     }
   }
   // Theme nur, wenn es mit dem geladenen Profil verfügbar ist (Bonus-Theme freigeschaltet, eigenes Theme vorhanden, im Entdecker-Modus erlaubt)
-  const theme = display.theme;
+  const theme = display?.theme;
   const bonusInfo = typeof getBonusThemeLockInfo === "function" ? getBonusThemeLockInfo(theme) : { isBonus: false };
-  const allowedInExplorer = typeof isThemeAllowedInExplorer !== "function" || isThemeAllowedInExplorer(theme);
+  const allowedInExplorer = !nextExplorerMode
+    || typeof isThemeAllowedInExplorer !== "function"
+    || isThemeAllowedInExplorer(theme);
   const themeOk = ALL_VALID_THEMES.includes(theme)
     && allowedInExplorer
     && !(bonusInfo.isBonus && !bonusInfo.unlocked)
     && (!CUSTOM_THEME_SLOT_IDS.includes(theme) || Boolean(getCustomThemeEntry(theme)));
+  let nextTheme = s.theme;
   if (themeOk) {
-    state.settings.theme = theme;
-  } else if (typeof isThemeAllowedInExplorer === "function" && !isThemeAllowedInExplorer(state.settings.theme)) {
-    state.settings.theme = "waldlichtung";
+    nextTheme = theme;
+  } else if (nextExplorerMode && typeof isThemeAllowedInExplorer === "function" && !isThemeAllowedInExplorer(s.theme)) {
+    nextTheme = "waldlichtung";
   }
+  const normalizedLang = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(display?.language) : null;
+  const nextLanguage = normalizedLang || s.language;
+  return {
+    appearance: nextAppearance,
+    theme: nextTheme,
+    language: nextLanguage,
+    autoNextAfterCorrect: nextAutoNext,
+    playCorrectAnswerAudio: nextAnswerAudio,
+    explorerMode: nextExplorerMode
+  };
+}
+
+/** Darstellung aus einer Sicherung übernehmen (Theme, Hell/Dunkel, Sprache, Automatisch weiter, Notenton). */
+function applyImportedDisplayPrefs(display) {
+  if (!display || typeof display !== "object") return;
+  const resolved = resolveImportedDisplayPrefs(display);
+  if (resolved.autoNextAfterCorrect !== (state.settings.autoNextAfterCorrect !== false)) {
+    setAutoNextPreference(resolved.autoNextAfterCorrect);
+  }
+  if (resolved.playCorrectAnswerAudio !== (state.settings.playCorrectAnswerAudio !== false)) {
+    setPlayCorrectAnswerAudioPreference(resolved.playCorrectAnswerAudio);
+  }
+  state.settings.appearance = resolved.appearance;
+  state.settings.explorerMode = resolved.explorerMode;
+  state.settings.theme = resolved.theme;
   saveVisualPrefs(state.settings.appearance, state.settings.theme, state.settings.language);
   if (typeof syncExplorerModeUI === "function") syncExplorerModeUI();
-  const lang = typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(display.language) : null;
-  if (lang && lang !== state.settings.language) {
-    setLanguagePreference(lang);
+  if (resolved.language && resolved.language !== state.settings.language) {
+    setLanguagePreference(resolved.language);
   }
 }
 
@@ -2521,15 +2549,59 @@ function prepareProfileImport(rawText) {
 }
 
 /**
- * Übernimmt eine mit prepareProfileImport geprüfte Sicherung. Erst wenn das Profil sicher gespeichert ist,
- * ändern sich Einstellungen und Darstellung; schlägt das Speichern fehl, bleibt alles beim Alten.
+ * Übernimmt eine mit prepareProfileImport geprüfte Sicherung atomar über alle drei localStorage-Schlüssel
+ * (Profil, Custom-Themes-Cache, Darstellungs-Einstellungen). Schlägt einer der Schreibvorgänge fehl,
+ * werden alle vorherigen Schlüssel und der In-Memory-Zustand vollständig wiederhergestellt.
  */
 function commitProfileImport(prepared) {
   if (!prepared?.ok || !prepared.profile) return { ok: false, error: "invalid" };
   const prevProfile = state.profile;
+  const prevSettingsSnapshot = {
+    appearance: state.settings.appearance,
+    theme: state.settings.theme,
+    language: state.settings.language,
+    autoNextAfterCorrect: state.settings.autoNextAfterCorrect,
+    singMatchAutoNext: state.settings.singMatchAutoNext,
+    playCorrectAnswerAudio: state.settings.playCorrectAnswerAudio,
+    explorerMode: state.settings.explorerMode
+  };
+  const storageKeys = [PERSONAL_PROFILE_STORAGE_KEY, CUSTOM_THEMES_STORAGE_KEY, VISUAL_PREFS_STORAGE_KEY];
+  const prevStorage = {};
+  if (typeof localStorage !== "undefined") {
+    for (const key of storageKeys) {
+      try {
+        prevStorage[key] = localStorage.getItem(key);
+      } catch (_) {
+        prevStorage[key] = null;
+      }
+    }
+  }
+
+  const rollbackImport = () => {
+    state.profile = prevProfile;
+    Object.assign(state.settings, prevSettingsSnapshot);
+    if (typeof localStorage !== "undefined") {
+      // Erst zuvor nicht vorhandene Schlüssel entfernen (schafft Platz bei knapper Quota), dann Altwerte wiederherstellen
+      for (const key of storageKeys) {
+        if (prevStorage[key] === null || prevStorage[key] === undefined) {
+          try { localStorage.removeItem(key); } catch (_) {}
+        }
+      }
+      for (const key of storageKeys) {
+        if (prevStorage[key] !== null && prevStorage[key] !== undefined) {
+          try { localStorage.setItem(key, prevStorage[key]); } catch (_) {}
+        }
+      }
+    }
+    try { applyThemeAndAppearance(); } catch (_) {}
+  };
+
   const next = prepared.profile;
   let hasPractice = false;
   try {
+    if (typeof localStorage === "undefined") {
+      throw new Error("storage-unavailable");
+    }
     state.profile = next;
     if (typeof syncRetroactiveAchievements === "function") {
       syncRetroactiveAchievements({ save: false });
@@ -2539,16 +2611,37 @@ function commitProfileImport(prepared) {
     if (!hasPractice && typeof snapshotPracticeSettings === "function") {
       next.practice = snapshotPracticeSettings();
     }
-    if (saveUserProfile(next, { silent: true }) !== true) {
-      throw new Error("profile-not-saved");
+
+    const builtProfile = buildPersistedUserProfile(next);
+    const { renderCache } = buildCustomThemesRenderCache(builtProfile.sanitized.customThemes);
+    const writes = [
+      [PERSONAL_PROFILE_STORAGE_KEY, JSON.stringify(builtProfile.persisted)],
+      [CUSTOM_THEMES_STORAGE_KEY, JSON.stringify(renderCache)]
+    ];
+    if (prepared.display) {
+      const resolvedDisplay = resolveImportedDisplayPrefs(prepared.display);
+      const visualPayload = buildVisualPrefsPayload(
+        resolvedDisplay.appearance,
+        resolvedDisplay.theme,
+        resolvedDisplay.language,
+        resolvedDisplay.autoNextAfterCorrect,
+        resolvedDisplay.playCorrectAnswerAudio,
+        state.settings.onboardingDone,
+        resolvedDisplay.explorerMode,
+        state.settings.explorerPinHash || ""
+      );
+      writes.push([VISUAL_PREFS_STORAGE_KEY, JSON.stringify(visualPayload)]);
+    }
+
+    for (const [key, serialized] of writes) {
+      localStorage.setItem(key, serialized);
     }
   } catch (_saveErr) {
-    state.profile = prevProfile;
-    try { applyThemeAndAppearance(); } catch (_) {}
+    rollbackImport();
     return { ok: false, error: "storage" };
   }
 
-  // Ab hier ist die Sicherung gespeichert; Fehler beim Neuzeichnen dürfen sie nicht mehr zurückdrehen
+  // Ab hier sind alle Schlüssel sicher gespeichert; Fehler beim Neuzeichnen dürfen sie nicht mehr zurückdrehen
   try {
     if (typeof clearSessionReviewMemory === "function") clearSessionReviewMemory();
     if (hasPractice) applyPracticeProgressToSettings(next.practice);

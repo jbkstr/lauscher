@@ -3744,6 +3744,91 @@ runTest("Audit-Regressionen (Paket 1.3): Soundstage-Prüfung & Sing-Match-Farbca
   }
 });
 
+// =====================================================
+runTest("Audit-Regressionen (Paket 3.3): Lokale Kalendertage (A-23) & atomarer Profil-Import (A-26)", () => {
+  // 1. A-23: getLevelStatsDay wechselt exakt um lokale Mitternacht (nicht UTC)
+  const localMorning = new Date(2026, 6, 15, 0, 15, 0).getTime();   // 15.07.2026 00:15 lokal
+  const localNoon = new Date(2026, 6, 15, 12, 0, 0).getTime();      // 15.07.2026 12:00 lokal
+  const localLate = new Date(2026, 6, 15, 23, 55, 0).getTime();     // 15.07.2026 23:55 lokal
+  const localNextDay = new Date(2026, 6, 16, 0, 5, 0).getTime();    // 16.07.2026 00:05 lokal
+  assert.equal(sb.getLevelStatsDay(localMorning), sb.getLevelStatsDay(localNoon), "00:15 und 12:00 desselben lokalen Tages müssen denselben Tages-Integer liefern");
+  assert.equal(sb.getLevelStatsDay(localNoon), sb.getLevelStatsDay(localLate), "12:00 und 23:55 desselben lokalen Tages müssen denselben Tages-Integer liefern");
+  assert.equal(sb.getLevelStatsDay(localNextDay), sb.getLevelStatsDay(localLate) + 1, "Nach lokaler Mitternacht muss der Tages-Integer genau um +1 steigen");
+  // Sommer-/Winterzeitumstellung (23h-/25h-Tag) bleibt exakt +1 pro Kalendertag
+  const dstSpringBefore = new Date(2026, 2, 28, 12, 0, 0).getTime();
+  const dstSpringDay = new Date(2026, 2, 29, 12, 0, 0).getTime();
+  const dstSpringAfter = new Date(2026, 2, 30, 12, 0, 0).getTime();
+  assert.equal(sb.getLevelStatsDay(dstSpringDay) - sb.getLevelStatsDay(dstSpringBefore), 1);
+  assert.equal(sb.getLevelStatsDay(dstSpringAfter) - sb.getLevelStatsDay(dstSpringDay), 1);
+
+  // 2. A-26: Profil-Import rollt bei Quota-Fehler auf Schlüssel 2 oder 3 alle 3 localStorage-Schlüssel zurück
+  const prevProfile = appState.profile;
+  const prevSettings = { ...appState.settings };
+  const ls = sb.localStorage;
+  const PROFILE_KEY = getLex("PERSONAL_PROFILE_STORAGE_KEY");
+  const THEMES_KEY = getLex("CUSTOM_THEMES_STORAGE_KEY");
+  const VISUAL_KEY = getLex("VISUAL_PREFS_STORAGE_KEY");
+  const origSetItem = ls.setItem;
+
+  try {
+    appState.profile = sb.createDefaultProfile();
+    appState.profile.name = "Bestand";
+    appState.settings.theme = "waldlichtung";
+    appState.settings.appearance = "light";
+    appState.settings.language = "de";
+    sb.saveUserProfile(appState.profile);
+    sb.saveVisualPrefs("light", "waldlichtung", "de");
+
+    const beforeProfileRaw = ls.getItem(PROFILE_KEY);
+    const beforeThemesRaw = ls.getItem(THEMES_KEY);
+    const beforeVisualRaw = ls.getItem(VISUAL_KEY);
+
+    const backupObj = JSON.parse(sb.exportUserProfileJSON());
+    backupObj.profile.name = "Importiert";
+    backupObj.display = {
+      ...(backupObj.display || {}),
+      appearance: "dark",
+      theme: "nachthimmel",
+      language: "en"
+    };
+    const backupJson = JSON.stringify(backupObj);
+
+    // Fall A: Quota-Fehler beim Schreiben von CUSTOM_THEMES_STORAGE_KEY (2. Schlüssel)
+    ls.setItem = (k, v) => {
+      if (k === THEMES_KEY) throw new Error("QuotaExceededError");
+      return origSetItem(k, v);
+    };
+    const resThemesFail = sb.importUserProfileJSON(backupJson);
+    ls.setItem = origSetItem;
+    assert.equal(resThemesFail.ok, false);
+    assert.equal(resThemesFail.error, "storage");
+    assert.equal(appState.profile.name, "Bestand", "Profilname muss nach Fehler auf Themes-Key zurückgerollt sein");
+    assert.equal(ls.getItem(PROFILE_KEY), beforeProfileRaw, "Profil-Key muss zurückgerollt sein");
+    assert.equal(ls.getItem(THEMES_KEY), beforeThemesRaw, "Themes-Key muss unverändert bleiben");
+    assert.equal(ls.getItem(VISUAL_KEY), beforeVisualRaw, "Visual-Key muss unverändert bleiben");
+
+    // Fall B: Quota-Fehler beim Schreiben von VISUAL_PREFS_STORAGE_KEY (3. Schlüssel)
+    ls.setItem = (k, v) => {
+      if (k === VISUAL_KEY) throw new Error("QuotaExceededError");
+      return origSetItem(k, v);
+    };
+    const resVisualFail = sb.importUserProfileJSON(backupJson);
+    ls.setItem = origSetItem;
+    assert.equal(resVisualFail.ok, false);
+    assert.equal(resVisualFail.error, "storage");
+    assert.equal(appState.profile.name, "Bestand", "Profilname muss nach Fehler auf Visual-Key zurückgerollt sein");
+    assert.equal(appState.settings.theme, "waldlichtung", "Theme muss nach Fehler auf Visual-Key zurückgerollt sein");
+    assert.equal(appState.settings.appearance, "light", "Appearance muss nach Fehler auf Visual-Key zurückgerollt sein");
+    assert.equal(ls.getItem(PROFILE_KEY), beforeProfileRaw, "Profil-Key muss nach Fehler auf Visual-Key zurückgerollt sein");
+    assert.equal(ls.getItem(THEMES_KEY), beforeThemesRaw, "Themes-Key muss nach Fehler auf Visual-Key zurückgerollt sein");
+    assert.equal(ls.getItem(VISUAL_KEY), beforeVisualRaw, "Visual-Key muss unverändert bleiben");
+  } finally {
+    ls.setItem = origSetItem;
+    appState.profile = prevProfile;
+    Object.assign(appState.settings, prevSettings);
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {
