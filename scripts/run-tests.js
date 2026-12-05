@@ -3894,6 +3894,105 @@ runTest("Audit-Regressionen (Paket 4.1): Metal-Maskottchen-Bundle wird lazy gela
   }
 });
 
+// =====================================================
+runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime-Cache & skipWaiting-Schutz (A-11)", async () => {
+  const swCode = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
+  const listeners = {};
+  const cacheStore = new Map();
+  let skipWaitingCalls = 0;
+  let openClientsCount = 1;
+  let fetchCalls = 0;
+
+  const makeCache = (name) => {
+    if (!cacheStore.has(name)) cacheStore.set(name, new Map());
+    const map = cacheStore.get(name);
+    return {
+      async put(key, res) { map.set(String(key), res); },
+      async match(req) {
+        const k = typeof req === "string" ? req : req.url;
+        return map.get(k) || null;
+      },
+      async keys() { return [...map.keys()].map(u => ({ url: u })); },
+      async delete(req) { return map.delete(typeof req === "string" ? req : req.url); }
+    };
+  };
+
+  const swCtx = {
+    URL,
+    Map,
+    Set,
+    Promise,
+    Array,
+    Object,
+    Request: function Request(url) { this.url = url; },
+    self: {
+      location: { origin: "https://example.test", href: "https://example.test/sw.js", toString() { return this.href; } },
+      addEventListener(type, fn) { listeners[type] = fn; },
+      async skipWaiting() { skipWaitingCalls += 1; },
+      clients: {
+        async matchAll() { return Array.from({ length: openClientsCount }, () => ({})); }
+      }
+    },
+    caches: {
+      async open(name) { return makeCache(name); },
+      async keys() { return [...cacheStore.keys()]; },
+      async delete(name) { return cacheStore.delete(name); }
+    },
+    async fetch(req) {
+      fetchCalls += 1;
+      const body = `resp:${typeof req === "string" ? req : req.url}`;
+      return { ok: true, status: 200, body, clone() { return { ...this }; } };
+    }
+  };
+  swCtx.globalThis = swCtx;
+  vm.createContext(swCtx);
+  vm.runInContext(swCode, swCtx);
+
+  const precacheUrls = vm.runInContext("PRECACHE_URLS", swCtx);
+  const runtimeKeys = vm.runInContext("RUNTIME_CACHE_KEYS", swCtx);
+
+  // Core-Shell enthält Startdateien, aber KEINE großen Lazy-/Sample-/Sprach-Bundles
+  assert.ok(precacheUrls.includes("./index.html"), "index.html muss im Core-Precache sein");
+  assert.ok(precacheUrls.includes("./samples/mascot-bundle.js"), "Standard-Maskottchen muss im Core-Precache sein");
+  assert.ok(precacheUrls.includes("./fonts/Andika/Andika-Regular.ttf"), "Aktive Schrift Regular muss im Core-Precache sein");
+  for (const lazyRel of [
+    "./samples/piano-bundle.js",
+    "./samples/mascot-hd-bundle.js",
+    "./samples/mascot-metal-bundle.js",
+    "./knowledge-fr.js",
+    "./fonts/Andika/Andika-Italic.ttf"
+  ]) {
+    assert.ok(!precacheUrls.includes(lazyRel), `${lazyRel} darf nicht im blockierenden Core-Precache liegen`);
+    assert.ok(typeof runtimeKeys[lazyRel] === "string" && runtimeKeys[lazyRel].includes("?h="), `${lazyRel} muss im hash-versionierten Runtime-Cache stehen`);
+  }
+
+  // Install mit offenem Tab darf skipWaiting() NICHT erzwingen (Version-Skew-Schutz)
+  let installPromise = null;
+  listeners.install({ waitUntil(p) { installPromise = p; } });
+  await installPromise;
+  assert.equal(skipWaitingCalls, 0, "Bei offenen Tabs darf install kein skipWaiting() erzwingen");
+
+  // Runtime-Cache: 1. Abruf lädt vom Netz & cacht unter Hash-Key; 2. Abruf kommt direkt aus dem Cache
+  const beforeFetches = fetchCalls;
+  let firstResp = null;
+  listeners.fetch({
+    request: { method: "GET", mode: "no-cors", url: "https://example.test/samples/piano-bundle.js" },
+    respondWith(p) { firstResp = p; }
+  });
+  const r1 = await firstResp;
+  assert.equal(r1.ok, true);
+  assert.equal(fetchCalls, beforeFetches + 1, "Erster Abruf eines Runtime-Assets muss vom Netz laden");
+
+  let secondResp = null;
+  listeners.fetch({
+    request: { method: "GET", mode: "no-cors", url: "https://example.test/samples/piano-bundle.js" },
+    respondWith(p) { secondResp = p; }
+  });
+  const r2 = await secondResp;
+  assert.equal(r2.body, r1.body);
+  assert.equal(fetchCalls, beforeFetches + 1, "Zweiter Abruf eines Runtime-Assets muss aus dem Runtime-Cache kommen");
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

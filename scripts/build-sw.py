@@ -23,6 +23,8 @@ from pathlib import Path
 
 STYLESHEET_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>')
 SCRIPT_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
+LAZY_SCRIPT_RE = re.compile(r'<script\b[^>]*\sdata-lazy-src="([^"]+)"[^>]*></script>')
+PRELOAD_FONT_RE = re.compile(r'<link\b[^>]*\brel="preload"[^>]*\bhref="([^"]+\.ttf)"[^>]*>')
 VERSION_NAME_RE = re.compile(r'\bname\s*:\s*"([^"]+)"')
 VERSION_BUILD_RE = re.compile(r'\bbuild\s*:\s*(\d+)')
 
@@ -84,9 +86,32 @@ def collect_assets(root: Path) -> list[str]:
     return rels
 
 
-def is_sample_asset(rel: str) -> bool:
-    """Große Sample-Bundles liegen in einem eigenen, dauerhaften Cache (siehe render_sw)."""
-    return rel.startswith("samples/")
+def split_sw_assets(root: Path, rels: list[str]) -> tuple[list[str], list[str]]:
+    """Trennt Assets in Core-Precache (Install) und inhalts-versionierten Runtime-Cache (On-Demand).
+
+    Alle per data-lazy-src markierten Dateien (Audio-Samples, HD-/Metal-Maskottchen, Lazy-Sprachen)
+    sowie nicht vorgeladene Fonts (z. B. Andika-Italic) landen im Runtime-Cache, damit die
+    Service-Worker-Installation auch bei schwachem Mobilfunk klein, schnell und stabil bleibt.
+    """
+    html = (root / "index.html").read_text(encoding="utf-8")
+    lazy_scripts = {
+        m for m in LAZY_SCRIPT_RE.findall(html)
+        if not re.match(r"^(https?:|//|data:)", m, re.I)
+    }
+    preloaded_fonts = {
+        m for m in PRELOAD_FONT_RE.findall(html)
+        if not re.match(r"^(https?:|//|data:)", m, re.I)
+    }
+
+    core_rels: list[str] = []
+    runtime_rels: list[str] = []
+    for rel in rels:
+        is_lazy_font = rel.startswith("fonts/") and rel.endswith(".ttf") and rel not in preloaded_fonts
+        if rel in lazy_scripts or is_lazy_font:
+            runtime_rels.append(rel)
+        else:
+            core_rels.append(rel)
+    return core_rels, runtime_rels
 
 
 def compute_content_hash(root: Path, rels: list[str]) -> str:
@@ -106,18 +131,19 @@ def file_hash(root: Path, rel: str) -> str:
 SW_TEMPLATE = r"""// Lauscher • Service Worker (automatisch erzeugt von scripts/build-sw.py – nicht von Hand bearbeiten)
 //
 // Zwei Caches:
-// - App-Hülle (Code, Styles, Fonts, Icons): Name enthält Version + Inhalts-Hash, wird bei jeder Änderung neu geladen.
-// - Samples (große *-bundle.js): ein dauerhafter Cache, Einträge pro Datei mit Inhalts-Hash im Schlüssel.
-//   Ein Update lädt nur Sample-Dateien neu, die sich wirklich geändert haben.
+// - App-Shell (CACHE_NAME): Core-Code, Styles, aktive Fonts, Standard-Maskottchen & Icons – beim Install precacht.
+// - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, optionale Sprachen & Zusatz-Fonts –
+//   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
+//   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
 const CACHE_NAME = __CACHE_NAME__;
-const SAMPLES_CACHE_NAME = "lauscher-samples";
+const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = __PRECACHE_URLS__;
-// Sample-Datei → versionierter Cache-Schlüssel
-const SAMPLE_CACHE_KEYS = __SAMPLE_CACHE_KEYS__;
+// Lazy-Asset → inhalts-versionierter Cache-Schlüssel
+const RUNTIME_CACHE_KEYS = __RUNTIME_CACHE_KEYS__;
 
-const SAMPLE_KEY_BY_HREF = new Map(
-  Object.entries(SAMPLE_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
+const RUNTIME_KEY_BY_HREF = new Map(
+  Object.entries(RUNTIME_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
 );
 
 async function runQueue(items, concurrency, task) {
@@ -140,13 +166,18 @@ self.addEventListener("install", (event) => {
     await runQueue(PRECACHE_URLS, 6, async (url) => {
       await shell.put(url, await fetchForCache(url));
     });
-    const samples = await caches.open(SAMPLES_CACHE_NAME);
-    await runQueue(Object.entries(SAMPLE_CACHE_KEYS), 3, async ([url, key]) => {
-      if (await samples.match(key)) return; // unverändert → nicht erneut laden
-      await samples.put(key, await fetchForCache(url));
-    });
-    await self.skipWaiting();
+    // Version-Skew vermeiden: nur sofort aktivieren, wenn keine offenen Fenster auf einer älteren Version laufen
+    const openClients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    if (openClients.length === 0) {
+      await self.skipWaiting();
+    }
   })());
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {
@@ -154,14 +185,14 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== SAMPLES_CACHE_NAME)
+        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== RUNTIME_CACHE_NAME)
         .map((key) => caches.delete(key))
     );
-    // Veraltete Sample-Versionen entfernen
-    const samples = await caches.open(SAMPLES_CACHE_NAME);
-    const wanted = new Set(Object.values(SAMPLE_CACHE_KEYS).map((key) => new URL(key, self.location).href));
-    const entries = await samples.keys();
-    await Promise.all(entries.filter((req) => !wanted.has(req.url)).map((req) => samples.delete(req)));
+    // Veraltete Runtime-Asset-Versionen entfernen
+    const runtime = await caches.open(RUNTIME_CACHE_NAME);
+    const wanted = new Set(Object.values(RUNTIME_CACHE_KEYS).map((key) => new URL(key, self.location).href));
+    const entries = await runtime.keys();
+    await Promise.all(entries.filter((req) => !wanted.has(req.url)).map((req) => runtime.delete(req)));
   })());
 });
 
@@ -174,37 +205,46 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match(request, { ignoreSearch: true }).then((cached) => {
-        if (cached) return cached;
-        return caches.match("./index.html").then((indexCached) => indexCached || fetch(request));
-      })
+      caches.open(CACHE_NAME).then((shell) =>
+        shell.match(request, { ignoreSearch: true }).then((cached) => {
+          if (cached) return cached;
+          return shell.match("./index.html").then((indexCached) => indexCached || fetch(request));
+        })
+      )
     );
     return;
   }
 
-  const sampleKey = SAMPLE_KEY_BY_HREF.get(url.origin + url.pathname);
-  if (sampleKey) {
-    event.respondWith(
-      caches.open(SAMPLES_CACHE_NAME)
-        .then((samples) => samples.match(sampleKey))
-        .then((cached) => cached || fetch(request))
-    );
+  const runtimeKey = RUNTIME_KEY_BY_HREF.get(url.origin + url.pathname);
+  if (runtimeKey) {
+    event.respondWith((async () => {
+      const runtime = await caches.open(RUNTIME_CACHE_NAME);
+      const cached = await runtime.match(runtimeKey);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response && response.ok) {
+        runtime.put(runtimeKey, response.clone()).catch(() => {});
+      }
+      return response;
+    })());
     return;
   }
 
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cached) => cached || fetch(request))
+    caches.open(CACHE_NAME).then((shell) =>
+      shell.match(request, { ignoreSearch: true }).then((cached) => cached || fetch(request))
+    )
   );
 });
 """
 
 
-def render_sw(cache_name: str, shell_rels: list[str], sample_keys: dict[str, str]) -> str:
-    urls = ["./"] + [f"./{rel}" for rel in shell_rels]
+def render_sw(cache_name: str, core_rels: list[str], runtime_keys: dict[str, str]) -> str:
+    urls = ["./"] + [f"./{rel}" for rel in core_rels]
     return (SW_TEMPLATE
             .replace("__CACHE_NAME__", json.dumps(cache_name))
             .replace("__PRECACHE_URLS__", json.dumps(urls, indent=2, ensure_ascii=False))
-            .replace("__SAMPLE_CACHE_KEYS__", json.dumps(sample_keys, indent=2, ensure_ascii=False)))
+            .replace("__RUNTIME_CACHE_KEYS__", json.dumps(runtime_keys, indent=2, ensure_ascii=False)))
 
 
 def main() -> int:
@@ -218,23 +258,23 @@ def main() -> int:
     root = args.root.resolve()
     out = root / "sw.js"
     rels = collect_assets(root)
-    shell_rels = [rel for rel in rels if not is_sample_asset(rel)]
-    sample_keys = {f"./{rel}": f"./{rel}?h={file_hash(root, rel)}" for rel in rels if is_sample_asset(rel)}
+    core_rels, runtime_rels = split_sw_assets(root, rels)
+    runtime_keys = {f"./{rel}": f"./{rel}?h={file_hash(root, rel)}" for rel in runtime_rels}
     version_tag = read_version_tag(root)
-    digest = compute_content_hash(root, shell_rels)
+    digest = compute_content_hash(root, core_rels)
     cache_name = f"lauscher-{version_tag}-{digest}"
-    result = render_sw(cache_name, shell_rels, sample_keys)
+    result = render_sw(cache_name, core_rels, runtime_keys)
 
     if args.check:
         current = out.read_text(encoding="utf-8") if out.is_file() else None
         if current == result:
-            print(f"✓ sw.js ist aktuell ({len(rels) + 1} Einträge, {cache_name}).")
+            print(f"✓ sw.js ist aktuell ({len(core_rels) + 1} Core + {len(runtime_rels)} Runtime, {cache_name}).")
             return 0
         print("✗ sw.js ist veraltet. Neu erzeugen mit: python3 scripts/build-sw.py")
         return 1
 
     out.write_text(result, encoding="utf-8")
-    print(f"✓ sw.js erzeugt ({len(rels) + 1} Einträge, {cache_name}).")
+    print(f"✓ sw.js erzeugt ({len(core_rels) + 1} Core + {len(runtime_rels)} Runtime, {cache_name}).")
     return 0
 
 

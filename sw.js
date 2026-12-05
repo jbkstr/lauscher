@@ -1,12 +1,13 @@
 // Lauscher • Service Worker (automatisch erzeugt von scripts/build-sw.py – nicht von Hand bearbeiten)
 //
 // Zwei Caches:
-// - App-Hülle (Code, Styles, Fonts, Icons): Name enthält Version + Inhalts-Hash, wird bei jeder Änderung neu geladen.
-// - Samples (große *-bundle.js): ein dauerhafter Cache, Einträge pro Datei mit Inhalts-Hash im Schlüssel.
-//   Ein Update lädt nur Sample-Dateien neu, die sich wirklich geändert haben.
+// - App-Shell (CACHE_NAME): Core-Code, Styles, aktive Fonts, Standard-Maskottchen & Icons – beim Install precacht.
+// - Runtime-Assets (RUNTIME_CACHE_NAME): Audio-Samples, HD-/Metal-Maskottchen, optionale Sprachen & Zusatz-Fonts –
+//   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
+//   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.29.1-beta-b36-4132e2b6a164";
-const SAMPLES_CACHE_NAME = "lauscher-samples";
+const CACHE_NAME = "lauscher-0.29.1-beta-b36-e934535e5e73";
+const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
   "./index.html",
@@ -15,6 +16,8 @@ const PRECACHE_URLS = [
   "./terms.html",
   "./licenses.html",
   "./styles.css",
+  "./samples/mascot-splash-bundle.js",
+  "./samples/mascot-bundle.js",
   "./audio.js",
   "./i18n.js",
   "./i18n/static.js",
@@ -29,14 +32,6 @@ const PRECACHE_URLS = [
   "./i18n/achievements.js",
   "./knowledge-en.js",
   "./knowledge.js",
-  "./knowledge-fr.js",
-  "./knowledge-es.js",
-  "./knowledge-it.js",
-  "./knowledge-pl.js",
-  "./knowledge-tr.js",
-  "./knowledge-uk.js",
-  "./knowledge-ur.js",
-  "./knowledge-ar.js",
   "./version.js",
   "./legal.js",
   "./js/catalogs.js",
@@ -83,7 +78,6 @@ const PRECACHE_URLS = [
   "./js/knowledge-bridge.js",
   "./fonts/Andika/Andika-Bold.ttf",
   "./fonts/Andika/Andika-BoldItalic.ttf",
-  "./fonts/Andika/Andika-Italic.ttf",
   "./fonts/Andika/Andika-Regular.ttf",
   "./icons/app-icon.jpg",
   "./icons/apple-touch-icon.png",
@@ -92,10 +86,8 @@ const PRECACHE_URLS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png"
 ];
-// Sample-Datei → versionierter Cache-Schlüssel
-const SAMPLE_CACHE_KEYS = {
-  "./samples/mascot-splash-bundle.js": "./samples/mascot-splash-bundle.js?h=5eec37f95666",
-  "./samples/mascot-bundle.js": "./samples/mascot-bundle.js?h=61e6084fac68",
+// Lazy-Asset → inhalts-versionierter Cache-Schlüssel
+const RUNTIME_CACHE_KEYS = {
   "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=cb19f4fe4261",
   "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=761fd01ecb34",
   "./samples/piano-bundle.js": "./samples/piano-bundle.js?h=af6fe2445048",
@@ -104,11 +96,20 @@ const SAMPLE_CACHE_KEYS = {
   "./samples/strings-bundle.js": "./samples/strings-bundle.js?h=c85d47494fa7",
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
-  "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc"
+  "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
+  "./knowledge-fr.js": "./knowledge-fr.js?h=500e87b1f3d8",
+  "./knowledge-es.js": "./knowledge-es.js?h=3bfb09a2001b",
+  "./knowledge-it.js": "./knowledge-it.js?h=47dec48e24b8",
+  "./knowledge-pl.js": "./knowledge-pl.js?h=d2a36bd38f74",
+  "./knowledge-tr.js": "./knowledge-tr.js?h=a68d4de85de3",
+  "./knowledge-uk.js": "./knowledge-uk.js?h=eb1f85b99734",
+  "./knowledge-ur.js": "./knowledge-ur.js?h=f090e0f6f8e1",
+  "./knowledge-ar.js": "./knowledge-ar.js?h=9b1824449458",
+  "./fonts/Andika/Andika-Italic.ttf": "./fonts/Andika/Andika-Italic.ttf?h=185e027baa8d"
 };
 
-const SAMPLE_KEY_BY_HREF = new Map(
-  Object.entries(SAMPLE_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
+const RUNTIME_KEY_BY_HREF = new Map(
+  Object.entries(RUNTIME_CACHE_KEYS).map(([url, key]) => [new URL(url, self.location).href, key])
 );
 
 async function runQueue(items, concurrency, task) {
@@ -131,13 +132,18 @@ self.addEventListener("install", (event) => {
     await runQueue(PRECACHE_URLS, 6, async (url) => {
       await shell.put(url, await fetchForCache(url));
     });
-    const samples = await caches.open(SAMPLES_CACHE_NAME);
-    await runQueue(Object.entries(SAMPLE_CACHE_KEYS), 3, async ([url, key]) => {
-      if (await samples.match(key)) return; // unverändert → nicht erneut laden
-      await samples.put(key, await fetchForCache(url));
-    });
-    await self.skipWaiting();
+    // Version-Skew vermeiden: nur sofort aktivieren, wenn keine offenen Fenster auf einer älteren Version laufen
+    const openClients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    if (openClients.length === 0) {
+      await self.skipWaiting();
+    }
   })());
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener("activate", (event) => {
@@ -145,14 +151,14 @@ self.addEventListener("activate", (event) => {
     const keys = await caches.keys();
     await Promise.all(
       keys
-        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== SAMPLES_CACHE_NAME)
+        .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME && key !== RUNTIME_CACHE_NAME)
         .map((key) => caches.delete(key))
     );
-    // Veraltete Sample-Versionen entfernen
-    const samples = await caches.open(SAMPLES_CACHE_NAME);
-    const wanted = new Set(Object.values(SAMPLE_CACHE_KEYS).map((key) => new URL(key, self.location).href));
-    const entries = await samples.keys();
-    await Promise.all(entries.filter((req) => !wanted.has(req.url)).map((req) => samples.delete(req)));
+    // Veraltete Runtime-Asset-Versionen entfernen
+    const runtime = await caches.open(RUNTIME_CACHE_NAME);
+    const wanted = new Set(Object.values(RUNTIME_CACHE_KEYS).map((key) => new URL(key, self.location).href));
+    const entries = await runtime.keys();
+    await Promise.all(entries.filter((req) => !wanted.has(req.url)).map((req) => runtime.delete(req)));
   })());
 });
 
@@ -165,25 +171,34 @@ self.addEventListener("fetch", (event) => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      caches.match(request, { ignoreSearch: true }).then((cached) => {
-        if (cached) return cached;
-        return caches.match("./index.html").then((indexCached) => indexCached || fetch(request));
-      })
+      caches.open(CACHE_NAME).then((shell) =>
+        shell.match(request, { ignoreSearch: true }).then((cached) => {
+          if (cached) return cached;
+          return shell.match("./index.html").then((indexCached) => indexCached || fetch(request));
+        })
+      )
     );
     return;
   }
 
-  const sampleKey = SAMPLE_KEY_BY_HREF.get(url.origin + url.pathname);
-  if (sampleKey) {
-    event.respondWith(
-      caches.open(SAMPLES_CACHE_NAME)
-        .then((samples) => samples.match(sampleKey))
-        .then((cached) => cached || fetch(request))
-    );
+  const runtimeKey = RUNTIME_KEY_BY_HREF.get(url.origin + url.pathname);
+  if (runtimeKey) {
+    event.respondWith((async () => {
+      const runtime = await caches.open(RUNTIME_CACHE_NAME);
+      const cached = await runtime.match(runtimeKey);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response && response.ok) {
+        runtime.put(runtimeKey, response.clone()).catch(() => {});
+      }
+      return response;
+    })());
     return;
   }
 
   event.respondWith(
-    caches.match(request, { ignoreSearch: true }).then((cached) => cached || fetch(request))
+    caches.open(CACHE_NAME).then((shell) =>
+      shell.match(request, { ignoreSearch: true }).then((cached) => cached || fetch(request))
+    )
   );
 });
