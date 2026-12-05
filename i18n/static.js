@@ -845,16 +845,16 @@ registerColocatedStatic({
     ar: "اضغط لنصيحة جديدة"
   },
   "home.newQuote": {
-    de: "Neu",
-    en: "New",
-    fr: "Nouveau",
-    es: "Nuevo",
-    it: "Nuovo",
-    pl: "Nowa",
-    uk: "Нова",
-    ur: "نیا",
-    tr: "Yeni",
-    ar: "جديد"
+    de: "Neuer Gedanke",
+    en: "New thought",
+    fr: "Nouvelle pensée",
+    es: "Nueva idea",
+    it: "Nuovo pensiero",
+    pl: "Nowa myśl",
+    uk: "Нова думка",
+    ur: "نئی سوچ",
+    tr: "Yeni düşünce",
+    ar: "فكرة جديدة"
   },
   "home.continue": {
     de: "▶ Weiterüben",
@@ -989,16 +989,16 @@ registerColocatedStatic({
     ar: "المسافات الموسيقية"
   },
   "home.catIntervalsDesc": {
-    de: "Aufwärts, abwärts & harmonisch gleichzeitig",
-    en: "Ascending, descending & harmonic simultaneously",
-    fr: "Ascendants, descendants et harmoniques simultanés",
-    es: "Ascendentes, descendentes y armónicos simultáneos",
-    it: "Ascendenti, discendenti e armonici simultanei",
-    pl: "W górę, w dół oraz współbrzmienia harmoniczne",
-    uk: "Висхідні, низхідні та гармонічні одночасно",
-    ur: "چڑھتے، اترتے اور بیک وقت ہارمونک فاصلے",
-    tr: "Çıkıcı, inici ve eş zamanlı armonik aralıklar",
-    ar: "صاعدة وهابطة وهارمونية متزامنة"
+    de: "Auf-, abwärts & harmonisch",
+    en: "Up, down & harmonic",
+    fr: "Mélodiques & harmoniques",
+    es: "Melódicos y armónicos",
+    it: "Melodici e armonici",
+    pl: "Melodyczne i harmoniczne",
+    uk: "Мелодичні й гармонічні",
+    ur: "اوپر، نیچے اور ہارمونک",
+    tr: "Çıkıcı, inici ve armonik",
+    ar: "صاعدة وهابطة وهارمونية"
   },
   "home.catChords": {
     de: "Akkorde",
@@ -1013,16 +1013,16 @@ registerColocatedStatic({
     ar: "التآلفات"
   },
   "home.catChordsDesc": {
-    de: "Arpeggios auf-/abwärts, Vollklänge & Umkehrungen",
-    en: "Ascending/descending arpeggios, block chords & inversions",
-    fr: "Arpèges ascendants/descendants, accords plaqués & renversements",
-    es: "Arpegios ascendentes/descendentes, acordes plaqué e inversiones",
-    it: "Arpeggi ascendenti/discendenti, accordi pieni e rivolti",
-    pl: "Arpeggia w górę/dół, akordy pełne i przewroty",
-    uk: "Арпеджіо вгору/вниз, співзвуччя та обернення",
-    ur: "اوپر/نیچے آرپیجیو، مکمل کارڈز اور اُلٹاؤ (Inversions)",
-    tr: "Çıkıcı/inici arpejler, blok akorlar ve çevrimler",
-    ar: "أربيجيو صاعد وهابط، تآلفات كاملة وانقلابات"
+    de: "Arpeggios, Vollklänge, Umkehrungen",
+    en: "Arpeggios, block chords, inversions",
+    fr: "Arpèges, accords plaqués, renversements",
+    es: "Arpegios, acordes e inversiones",
+    it: "Arpeggi, accordi pieni, rivolti",
+    pl: "Arpeggia, akordy, przewroty",
+    uk: "Арпеджіо, співзвуччя, обернення",
+    ur: "آرپیجیو، کارڈز اور اُلٹاؤ",
+    tr: "Arpejler, blok akorlar, çevrimler",
+    ar: "أربيجيو وتآلفات وانقلابات"
   },
   "home.catCadences": {
     de: "Kadenzen",
@@ -1037,16 +1037,16 @@ registerColocatedStatic({
     ar: "القفلات الموسيقية"
   },
   "home.catCadencesDesc": {
-    de: "Harmonien & Akkordfolgen im Kontext erkennen",
-    en: "Hear chords & progressions in harmonic context",
-    fr: "Reconnaître les degrés & progressions en contexte tonal",
-    es: "Reconocer grados y progresiones en contexto tonal",
-    it: "Riconosci armonie e giri di accordi nel contesto",
-    pl: "Rozpoznawaj funkcje i następstwa akordów w kontekście",
-    uk: "Розпізнавай акорди й звороти в тональному контексті",
-    ur: "اسکیل کے سیاق و سباق میں کارڈز اور ہارمونی پہچانیں",
-    tr: "Akorları ve dizileri armonik bağlamda duy",
-    ar: "تمييز التآلفات والتتابعات في السياق الهارموني"
+    de: "Akkordfolgen im Kontext",
+    en: "Progressions in context",
+    fr: "Progressions en contexte",
+    es: "Progresiones en contexto",
+    it: "Giri di accordi nel contesto",
+    pl: "Następstwa akordów w kontekście",
+    uk: "Акордові звороти в контексті",
+    ur: "سیاق میں کارڈ پروگریشن",
+    tr: "Bağlamda akor dizileri",
+    ar: "تتابعات التآلفات في سياقها"
   },
   "home.catSolfege": {
     de: "Solfège",
@@ -1061,16 +1061,16 @@ registerColocatedStatic({
     ar: "الصولفيج"
   },
   "home.catSolfegeDesc": {
-    de: "Tonstufen mit Do, Re, Mi in einer Tonart erleben",
-    en: "Feel scale degrees (Do–Re–Mi) inside a key",
-    fr: "Ressentir les degrés Do–Re–Mi au sein d’une tonalité",
-    es: "Sentir los grados Do–Re–Mi dentro de una tonalidad",
-    it: "Senti i gradi Do, Re, Mi all’interno di una tonalità",
-    pl: "Czuj stopnie gamy (Do–Re–Mi) wewnątrz tonacji",
-    uk: "Відчувай ступені ладу (Do–Re–Mi) всередині тональності",
-    ur: "کسی کلید میں Do–Re–Mi کے درجات اور ذائقہ محسوس کریں",
-    tr: "Bir ton içindeki gam derecelerini (Do–Re–Mi) hisset",
-    ar: "استشعار درجات السلم (Do–Re–Mi) داخل المقام"
+    de: "Do, Re, Mi in einer Tonart",
+    en: "Do, Re, Mi within a key",
+    fr: "Do, Ré, Mi dans une tonalité",
+    es: "Do, Re, Mi en una tonalidad",
+    it: "Do, Re, Mi in una tonalità",
+    pl: "Do, Re, Mi w tonacji",
+    uk: "Do, Re, Mi в тональності",
+    ur: "کسی کلید میں Do–Re–Mi",
+    tr: "Bir tonda Do, Re, Mi",
+    ar: "درجات Do–Re–Mi في المقام"
   },
   "home.catModes": {
     de: "Tonleitern & Modi",
@@ -1085,16 +1085,16 @@ registerColocatedStatic({
     ar: "السلالم والأنماط"
   },
   "home.catModesDesc": {
-    de: "Kirchentonarten, Charaktertöne & modale Kadenzen",
-    en: "Church modes, characteristic notes & modal chord loops",
-    fr: "Modes ecclésiastiques, notes caractéristiques & boucles d’accords modales",
-    es: "Modos eclesiásticos, notas características y bucles de acordes modales",
-    it: "Modi ecclesiastici, note caratteristiche e cadenze modali",
-    pl: "Skale kościelne, dźwięki charakterystyczne i kadencje modalne",
-    uk: "Натуральні лади, характерні ступені й модальні кріплення",
-    ur: "چرچ موڈز، خاص امتیازی سُر اور موڈل کارڈ لوپس",
-    tr: "Kilise modları, karakteristik sesler ve modal döngüler",
-    ar: "الأنماط الكنسية، النغمات المميّزة ودورات التآلفات النمطية"
+    de: "Kirchentonarten & Charaktertöne",
+    en: "Church modes & colour notes",
+    fr: "Modes & notes caractéristiques",
+    es: "Modos y notas características",
+    it: "Modi e note caratteristiche",
+    pl: "Skale kościelne i ich barwa",
+    uk: "Лади та характерні ступені",
+    ur: "چرچ موڈز اور خاص سُر",
+    tr: "Kilise modları ve karakter sesleri",
+    ar: "الأنماط الكنسية ونغماتها المميّزة"
   },
   "home.catMelodies": {
     de: "Melodien",
@@ -1109,16 +1109,16 @@ registerColocatedStatic({
     ar: "الألحان"
   },
   "home.catMelodiesDesc": {
-    de: "Kurze Tonfolgen nach Gehör Schritt für Schritt nachbauen",
-    en: "Transcribe short melodies step by step by ear",
-    fr: "Relever pas à pas de courtes phrases mélodiques à l’oreille",
-    es: "Transcribir paso a paso frases melódicas cortas de oído",
-    it: "Ricostruisci brevi frasi melodiche a orecchio passo dopo passo",
-    pl: "Odwzorowuj ze słuchu krótkie frazy krok po kroku",
-    uk: "Підбирай короткі мелодичні фрази крок за кроком на слух",
-    ur: "چھوٹی دھنیں کان سے سن کر قدم بہ قدم ترتیب دیں",
-    tr: "Kısa ezgileri kulaktan adım adım çöz",
-    ar: "تدوين ألحان قصيرة خطوة بخطوة عن طريق السمع"
+    de: "Kurze Melodien nach Gehör",
+    en: "Short melodies by ear",
+    fr: "Courtes mélodies à l’oreille",
+    es: "Melodías cortas de oído",
+    it: "Brevi melodie a orecchio",
+    pl: "Krótkie melodie ze słuchu",
+    uk: "Короткі мелодії на слух",
+    ur: "چھوٹی دھنیں کان سے",
+    tr: "Kulaktan kısa ezgiler",
+    ar: "ألحان قصيرة عن طريق السمع"
   },
   "home.catRhythm": {
     de: "Rhythmus",
@@ -1133,16 +1133,16 @@ registerColocatedStatic({
     ar: "الإيقاع"
   },
   "home.catRhythmDesc": {
-    de: "Taktarten, Puls und Notenwerte sicher erfassen",
-    en: "Master time signatures, beat pulse & subdivisions",
-    fr: "Maîtriser les mesures, la pulsation et les figures rythmiques",
-    es: "Dominar compases, pulso y figuras rítmicas",
-    it: "Padroneggia tempi, pulsazione e valori ritmici",
-    pl: "Opanuj metrum, puls i wartości rytmiczne",
-    uk: "Опановуй розміри, пульс і ритмічні поділки",
-    ur: "ٹائم سگنیچرز، نبض (Beat) اور تقسیموں پر مہارت",
-    tr: "Ölçü birimleri, vuruş nabzı ve alt bölümlerde ustalaş",
-    ar: "إتقان الأوزان الإيقاعية والنبض والتقسيمات"
+    de: "Takt, Puls & Notenwerte",
+    en: "Time, pulse & note values",
+    fr: "Mesure, pulsation & figures",
+    es: "Compás, pulso y figuras",
+    it: "Tempo, pulsazione e valori",
+    pl: "Metrum, puls i wartości",
+    uk: "Розмір, пульс і тривалості",
+    ur: "تال، نبض اور نوٹ ویلیوز",
+    tr: "Ölçü, nabız ve nota değerleri",
+    ar: "الوزن والنبض وقيم النوتات"
   },
   "home.catNotation": {
     de: "Notation",
@@ -1157,16 +1157,16 @@ registerColocatedStatic({
     ar: "التدوين الموسيقي"
   },
   "home.catNotationDesc": {
-    de: "Noten lesen im Violin-, Bass- & Altschlüssel mit Hilfslinien",
-    en: "Read notes across Treble, Bass & Alto clefs with ledger lines",
-    fr: "Lire en clés de Sol, Fa & Ut 3 avec lignes supplémentaires",
-    es: "Leer en clave de sol, de fa y de do en 3.ª con líneas adicionales",
-    it: "Leggi in chiave di violino, basso e contralto con tagli addizionali",
-    pl: "Czytaj nuty w kluczu wiolinowym, basowym i altowym z liniami dodanymi",
-    uk: "Читання нот у скрипковому, басовому й альтовому ключах",
-    ur: "ٹریبل، باس اور آلٹو کلیف میں لیجر لائنز کے ساتھ نوٹ پڑھیں",
-    tr: "Sol, Fa ve Alto anahtarlarında ek çizgilerle nota oku",
-    ar: "قراءة النوتات في مفاتيح صول وفا وألتو مع الخطوط الإضافية"
+    de: "Violin-, Bass- & Altschlüssel",
+    en: "Treble, bass & alto clefs",
+    fr: "Clés de sol, fa & ut",
+    es: "Claves de sol, fa y do",
+    it: "Chiavi di violino, basso e contralto",
+    pl: "Klucz wiolinowy, basowy i altowy",
+    uk: "Скрипковий, басовий та альтовий ключі",
+    ur: "ٹریبل، باس اور آلٹو کلیف",
+    tr: "Sol, Fa ve Alto anahtarları",
+    ar: "مفاتيح صول وفا وألتو"
   },
   "home.catProduction": {
     de: "Produktion",

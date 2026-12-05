@@ -485,12 +485,14 @@
             </p>
             <div class="hero-bubble-footer">
               <button id="refreshQuoteBtn" type="button" class="hero-quote-new-btn" title="Tippe für einen neuen Gedanken" data-i18n-title="home.refreshQuoteTitle">
-                <span data-i18n="home.newQuote">Neu</span><svg class="inline-glyph inline-glyph-after" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.5v4.6h-4.6"/></svg>
+                <span data-i18n="home.newQuote">Neuer Gedanke</span><svg class="inline-glyph inline-glyph-after" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.5v4.6h-4.6"/></svg>
               </button>
             </div>
           </div>
         </div>
 
+        <!-- Weiterüben, Tagesrunde & „Gerade knifflig“ als eine gruppierte Karte (Zeilen mit Trennlinie) -->
+        <div class="home-action-group">
         <!-- Weiterüben: zuletzt geübte Übung (bzw. Einstieg für neue Nutzer), Text füllt state.updateQuickStartLabel() -->
         <button id="quickStartBtn" type="button" class="home-continue-row">
           <span class="home-continue-text">
@@ -510,7 +512,7 @@
             <span class="home-daily-title" data-i18n="home.dailyRoundTitle">Tagesrunde</span>
             <span id="homeDailyRoundSub" class="home-daily-sub"></span>
           </span>
-          <span class="home-daily-pill" data-i18n="home.dailyRoundStart">Starten</span>
+          <span class="home-row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
         </button>
 
         <!-- Gerade knifflig: stärkstes Verwechslungs-Paar, startet den Vergleichs-Drill (js/practice-insights.js) -->
@@ -521,6 +523,7 @@
           </span>
           <span id="homeTrickyAction" class="home-tricky-action"></span>
         </button>
+        </div>
 
         <div id="homeQuickMixBar" class="home-quick-mix-bar hidden"></div>
       </section>
@@ -551,7 +554,7 @@
           </div>
           <div class="cat-text-box">
             <h3 data-i18n="home.catIntervals">Intervalle</h3>
-            <p data-i18n="home.catIntervalsDesc">Aufwärts, abwärts &amp; harmonisch gleichzeitig</p>
+            <p data-i18n="home.catIntervalsDesc">Auf-, abwärts &amp; harmonisch</p>
           </div>
           <span class="cat-chevron">›</span>
         </button>
@@ -569,7 +572,7 @@
           </div>
           <div class="cat-text-box">
             <h3 data-i18n="home.catChords">Akkorde</h3>
-            <p data-i18n="home.catChordsDesc">Arpeggios auf-/abwärts, Vollklänge &amp; Umkehrungen</p>
+            <p data-i18n="home.catChordsDesc">Arpeggios, Vollklänge, Umkehrungen</p>
           </div>
           <span class="cat-chevron">›</span>
         </button>
@@ -580,7 +583,7 @@
           </div>
           <div class="cat-text-box">
             <h3 data-i18n="home.catCadences">Kadenzen</h3>
-            <p data-i18n="home.catCadencesDesc">Harmonien & Akkordfolgen im Kontext erkennen</p>
+            <p data-i18n="home.catCadencesDesc">Akkordfolgen im Kontext</p>
           </div>
           <span class="cat-chevron">›</span>
         </button>
@@ -591,7 +594,7 @@
           </div>
           <div class="cat-text-box">
             <h3 data-i18n="home.catSolfege">Solfège</h3>
-            <p data-i18n="home.catSolfegeDesc">Tonstufen mit Do, Re, Mi in einer Tonart erleben</p>
+            <p data-i18n="home.catSolfegeDesc">Do, Re, Mi in einer Tonart</p>
           </div>
           <span class="cat-chevron">›</span>
         </button>
@@ -605,7 +608,7 @@
           </div>
           <div class="cat-text-box">
             <h3 data-i18n="home.catModes">Tonleitern &amp; Modi</h3>
-            <p data-i18n="home.catModesDesc">Kirchentonarten, Charaktertöne &amp; modale Kadenzen</p>
+            <p data-i18n="home.catModesDesc">Kirchentonarten &amp; Charaktertöne</p>
           </div>
           <span class="cat-chevron">›</span>
         </button>
@@ -620,7 +623,7 @@
           </div>
           <div class="cat-text-box">
             <h3 data-i18n="home.catMelodies">Melodien</h3>
-            <p data-i18n="home.catMelodiesDesc">Kurze Tonfolgen nach Gehör Schritt für Schritt nachbauen</p>
+            <p data-i18n="home.catMelodiesDesc">Kurze Melodien nach Gehör</p>
           </div>
           <span class="cat-chevron">›</span>
         </button>
@@ -636,7 +639,7 @@
           </div>
           <div class="cat-text-box">
             <h3 data-i18n="home.catRhythm">Rhythmus</h3>
-            <p data-i18n="home.catRhythmDesc">Taktarten, Puls und Notenwerte sicher erfassen</p>
+            <p data-i18n="home.catRhythmDesc">Takt, Puls &amp; Notenwerte</p>
           </div>
           <span class="cat-chevron">›</span>
         </button>
@@ -656,7 +659,7 @@
           </div>
           <div class="cat-text-box">
             <h3 data-i18n="home.catNotation">Notation</h3>
-            <p data-i18n="home.catNotationDesc">Noten lesen im Violin-, Bass- &amp; Altschlüssel mit Hilfslinien</p>
+            <p data-i18n="home.catNotationDesc">Violin-, Bass- &amp; Altschlüssel</p>
           </div>
           <span class="cat-chevron">›</span>
         </button>

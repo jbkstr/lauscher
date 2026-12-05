@@ -2,6 +2,13 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Cleaner look, step 1**: text now sits optically centred in buttons, pills and rows (balanced Andika font metrics; Chrome, Android & Firefox), the default theme uses a tighter three-step corner scale (8 / 12 / 16 px) with loose fixed radii folded into it, cards use one soft shadow instead of the hard bottom edge, and all 1.5 px outlines are now a uniform 1 px.
+- **Calmer home screen**: the mascot and quote bubble now stand freely instead of sitting in an extra card, the quote bubble has more air (evenly rounded, slightly larger text, more space below the header), the quote category is a quiet label and “New thought” a simple text link, “Continue”, the daily round and the “tricky right now” hint share one grouped card with dividers and a single primary button (the daily round row opens with a chevron), and the category tiles drop their chevrons and use shorter descriptions in all 10 languages.
+- **Bottom navigation**: on phones in portrait the tab bar now sits flush at the bottom edge instead of floating as a pill and is a little taller, and the active tab is marked with a rounded tile instead of a raised pill.
+
 ## 0.30.1-beta (Build 38) – 2026-12-05
 
 **Improved**
