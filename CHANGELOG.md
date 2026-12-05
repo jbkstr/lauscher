@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.31.0-beta (Build 39) – 2026-12-05
 
 **Improved**
 - **Cleaner look, step 1**: text now sits optically centred in buttons, pills and rows (balanced Andika font metrics; Chrome, Android & Firefox), the default theme uses a tighter three-step corner scale (8 / 12 / 16 px) with loose fixed radii folded into it, cards use one soft shadow instead of the hard bottom edge, and all 1.5 px outlines are now a uniform 1 px.
