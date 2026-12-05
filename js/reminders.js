@@ -18,6 +18,8 @@ let _localReminderStatusIsError = false;
 let _localReminderActionBound = false;
 let _localReminderScheduleTimer = null;
 let _localReminderLastSignature = "";
+let _localReminderSyncGen = 0;
+let _localReminderSyncChain = Promise.resolve();
 
 function createDefaultReminderPrefs() {
   return {
@@ -125,7 +127,7 @@ function getReminderTopicCategoryKey(mode) {
 
 function getReminderCurrentTopicLabel() {
   if (!state?.profile || state.profile.hasPracticed === false) return "";
-  const lastMode = state.profile.practice?.lastMode || state.settings?.mode || "";
+  const lastMode = state.profile.practice?.mode || state.settings?.mode || "";
   const i18nKey = getReminderTopicCategoryKey(lastMode);
   if (!i18nKey) return "";
   return (typeof getStaticI18nText === "function" && getStaticI18nText(i18nKey)) || "";
@@ -307,12 +309,28 @@ async function cancelAllLocalReminders(plugin) {
   }
 }
 
-async function syncLocalRemindersSchedule(options = {}) {
+function syncLocalRemindersSchedule(options = {}) {
+  const syncGen = ++_localReminderSyncGen;
+  const run = async () => {
+    if (syncGen !== _localReminderSyncGen) {
+      return { ok: true, skipped: true };
+    }
+    return syncLocalRemindersScheduleNow(options, syncGen);
+  };
+  const next = _localReminderSyncChain.then(run, run);
+  _localReminderSyncChain = next.catch(() => {});
+  return next;
+}
+
+async function syncLocalRemindersScheduleNow(options = {}, syncGen = _localReminderSyncGen) {
   const plugin = getLocalNotificationsPlugin();
   if (!plugin) return { ok: false, reason: "no-plugin" };
   const prefs = getReminderPrefs();
 
   await cancelAllLocalReminders(plugin);
+  if (syncGen !== _localReminderSyncGen) {
+    return { ok: true, skipped: true };
+  }
 
   if (!prefs.enabled) {
     _localReminderLastSignature = "";
@@ -332,8 +350,14 @@ async function syncLocalRemindersSchedule(options = {}) {
     let perm = typeof plugin.checkPermissions === "function"
       ? await plugin.checkPermissions()
       : { display: "granted" };
+    if (syncGen !== _localReminderSyncGen) {
+      return { ok: true, skipped: true };
+    }
     if (perm?.display !== "granted" && options.requestPermission && typeof plugin.requestPermissions === "function") {
       perm = await plugin.requestPermissions();
+      if (syncGen !== _localReminderSyncGen) {
+        return { ok: true, skipped: true };
+      }
     }
     if (perm?.display !== "granted") {
       saveReminderPrefs({ ...prefs, enabled: false });
@@ -349,8 +373,14 @@ async function syncLocalRemindersSchedule(options = {}) {
     const ctx = getCurrentReminderContext();
     const messages = buildLocalReminderMessageCandidates(ctx);
     const notifications = buildLocalReminderNotifications(prefs, messages);
+    if (syncGen !== _localReminderSyncGen) {
+      return { ok: true, skipped: true };
+    }
     if (typeof plugin.schedule === "function" && notifications.length > 0) {
       await plugin.schedule({ notifications });
+    }
+    if (syncGen !== _localReminderSyncGen) {
+      return { ok: true, skipped: true };
     }
     _localReminderLastSignature = computeReminderContentSignature(prefs, ctx);
     setLocalReminderStatus("");
@@ -359,6 +389,9 @@ async function syncLocalRemindersSchedule(options = {}) {
     }
     return { ok: true, scheduled: notifications.length };
   } catch (_) {
+    if (syncGen !== _localReminderSyncGen) {
+      return { ok: true, skipped: true };
+    }
     const errMsg = tr("Erinnerung konnte nicht geplant werden.", "Could not schedule reminder.");
     setLocalReminderStatus(errMsg, true);
     if (options.showToast && typeof showAppToast === "function") showAppToast(errMsg, "error");

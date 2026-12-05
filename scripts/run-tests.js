@@ -189,6 +189,7 @@ function centsDiff(measuredHz, expectedHz) {
 }
 
 const results = [];
+const asyncTests = [];
 function runTest(name, fn) {
   try {
     fn();
@@ -196,6 +197,9 @@ function runTest(name, fn) {
   } catch (err) {
     results.push({ name, ok: false, err });
   }
+}
+function runAsyncTest(name, fn) {
+  asyncTests.push({ name, fn });
 }
 
 const sb = loadAppSandbox();
@@ -2282,10 +2286,52 @@ runTest("Hausaufgaben-Links & Offline-QR-Code: Roundtrip, Sanitization & ISO-Str
   assert.equal(reEncoded.level, 2);
   assert.equal(reEncoded.bpm, 85);
 
-  // Ungültige / bösartige Hashes werden abgelehnt
+  // Ungültige / bösartige Hashes (inkl. defekter Prozent-Codierung) werden sicher abgelehnt
   assert.equal(sb.parseHomeworkHash("#hw=m=evil-mode&l=1"), null);
   assert.equal(sb.parseHomeworkHash("#hw=" + "a".repeat(600)), null);
   assert.equal(sb.parseHomeworkHash("#other=123"), null);
+  assert.equal(sb.parseHomeworkHash("#mix=%E0%A4%A"), null);
+  assert.equal(sb.parseHomeworkHash("#mix=cadence%2"), null);
+
+  // End-to-End: Kadenz-Taktart (timeSig) und Stereobild-Stufe (prod-soundstage) im Export/Launch & Mix
+  const st = getLex("state");
+  const prevSettings = { ...st.settings };
+  const prevNotation = st.profile.notation;
+  const prevMixes = [...(st.profile.mixes || [])];
+  try {
+    st.settings.mode = "cadence";
+    st.settings.difficulty = 2;
+    st.settings.cadencePos = "random";
+    st.settings.keyMode = "easy";
+    st.settings.timeSig = "3/4";
+    const cadPayload = sb.buildHomeworkPayloadFromCurrentExercise();
+    assert.equal(cadPayload?.timeSignature, "3/4", "Kadenz-Taktart muss aus state.settings.timeSig übernommen werden");
+    const cadParsed = sb.parseHomeworkHash(sb.encodeHomeworkHash(cadPayload));
+    assert.equal(cadParsed?.timeSignature, "3/4");
+    st.settings.timeSig = "4/4";
+    sb.applyHomeworkConfigAndLaunch(cadParsed);
+    assert.equal(st.settings.timeSig, "3/4", "Hausaufgaben-Start muss state.settings.timeSig setzen");
+
+    st.settings.mode = "prod-soundstage";
+    st.settings.intervalDifficulty = 1;
+    st.settings.prodSoundstageDifficulty = 4;
+    const ssPayload = sb.buildHomeworkPayloadFromCurrentExercise();
+    assert.equal(ssPayload?.level, 4, "Soundstage-Hausaufgabe muss prodSoundstageDifficulty statt intervalDifficulty nutzen");
+    const ssMix = sb.captureCurrentExerciseAsMix("Soundstage Test");
+    assert.equal(ssMix?.mode, "prod-soundstage");
+    assert.equal(ssMix?.level, 4, "captureCurrentExerciseAsMix muss prodSoundstageDifficulty nutzen");
+
+    // Grundton-Notation richtet sich nach profile.notation statt nur nach App-Sprache
+    st.settings.language = "de";
+    st.profile.notation = "intl";
+    assert.equal(sb.getHomeworkPitchClassName("11"), "B", "Internationale Notation zeigt B auch bei deutscher App-Sprache");
+    st.profile.notation = "de";
+    assert.equal(sb.getHomeworkPitchClassName("11"), "H", "Deutsche Notation zeigt H");
+  } finally {
+    Object.assign(st.settings, prevSettings);
+    st.profile.notation = prevNotation;
+    st.profile.mixes = prevMixes;
+  }
 
   // Offline-QR-Code: gültige Matrix, Finder-Ecken, Reed-Solomon-Syndrome = 0 und sauberes SVG
   const url = sb.buildHomeworkShareUrl({ mode: "interval-melodic", level: 2, bpm: 85 });
@@ -3117,19 +3163,574 @@ runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher
   }
 });
 
-// Ergebnis-Ausgabe
-const failed = results.filter(r => !r.ok);
-for (const r of results) {
-  if (r.ok) {
-    console.log(`  ✓ ${r.name}`);
-  } else {
-    console.error(`  ✗ ${r.name}`);
-    console.error(`    ${r.err && r.err.stack ? r.err.stack : r.err}`);
-  }
-}
+// =====================================================
+runTest("Audit-Regressionen (Paket 0.2): Auto-Weiter, Mix-Undo-Titel, Erinnerungs-Thema & Null-Button", () => {
+  const prevSettings = { ...appState.settings };
+  const prevProfile = appState.profile;
+  const prevExam = appState.exam;
+  const prevEx = appState.currentExercise;
+  const prevLastWrong = appState.lastAnswerWasWrong;
+  const origShowUndoToast = sb.showUndoToast;
+  const origGetById = sb.document.getElementById;
+  try {
+    // 1. setAutoNextPreference synchronisiert auch singMatchAutoNext
+    sb.setAutoNextPreference(false);
+    assert.equal(appState.settings.singMatchAutoNext, false, "singMatchAutoNext muss bei Auto-Weiter=Aus ebenfalls false sein");
+    sb.setAutoNextPreference(true);
+    assert.equal(appState.settings.singMatchAutoNext, true, "singMatchAutoNext muss bei Auto-Weiter=An ebenfalls true sein");
 
-if (failed.length > 0) {
-  console.error(`\n✗ ${failed.length} von ${results.length} Logik-Tests fehlgeschlagen.`);
-  process.exit(1);
-}
-console.log(`✓ ${results.length} Logik-Tests bestanden.`);
+    // 2. deleteProfileMix nutzt removed.title statt removed.name im Undo-Toast
+    let capturedToastMsg = "";
+    sb.showUndoToast = (msg) => { capturedToastMsg = String(msg || ""); };
+    appState.profile = sb.createDefaultProfile();
+    appState.profile.mixes = [sb.sanitizeMixEntry({ id: "mix_undo_test", title: "Konzert-Mix", mode: "cadence", level: 2 })];
+    sb.deleteProfileMix("mix_undo_test");
+    assert.ok(capturedToastMsg.includes("Konzert-Mix"), `Undo-Toast muss Mix-Titel enthalten, war: ${capturedToastMsg}`);
+
+    // 3. getReminderCurrentTopicLabel liest profile.practice.mode (nicht lastMode)
+    appState.profile.hasPracticed = true;
+    appState.profile.practice = { mode: "rhythm-meter" };
+    appState.settings.mode = "cadence";
+    const topicLabel = sb.getReminderCurrentTopicLabel();
+    assert.ok(topicLabel && /rhyth/i.test(topicLabel), `Erinnerungsthema muss aus practice.mode kommen, war: ${topicLabel}`);
+
+    // 4. handleAnswer darf bei btnElement === null und falscher Antwort nicht werfen
+    appState.exam = null;
+    appState.lastAnswerWasWrong = false;
+    appState.settings.mode = "interval-melodic";
+    appState.settings.intervalDifficulty = 1;
+    sb.generateExercise();
+    const ex = appState.currentExercise;
+    const wrongChoice = (ex.choices || []).find(k => k !== ex.targetItem?.key);
+    assert.ok(wrongChoice, "Braucht mindestens eine falsche Auswahlmöglichkeit");
+    const stubEls = new Map();
+    sb.document.getElementById = (id) => {
+      if (!stubEls.has(id)) {
+        const el = createStubElement();
+        el.id = id;
+        el.remove = () => {};
+        stubEls.set(id, el);
+      }
+      return stubEls.get(id);
+    };
+    assert.doesNotThrow(() => sb.handleAnswer(wrongChoice, null));
+    assert.equal(appState.lastAnswerWasWrong, true, "Falsche Antwort ohne Button muss trotzdem gewertet werden");
+  } finally {
+    sb.document.getElementById = origGetById;
+    sb.showUndoToast = origShowUndoToast;
+    appState.profile = prevProfile;
+    Object.assign(appState.settings, prevSettings);
+    appState.exam = prevExam;
+    appState.currentExercise = prevEx;
+    appState.lastAnswerWasWrong = prevLastWrong;
+    sb.saveUserProfile(appState.profile);
+  }
+});
+
+// =====================================================
+runTest("Audit-Regressionen (Paket 0.3): Entdecker-Modus in Tagesrunde & „Gerade knifflig“", () => {
+  const prevSettings = { ...appState.settings };
+  const prevProfile = appState.profile;
+  const prevExam = appState.exam;
+  const prevDrill = appState.focusDrill;
+  try {
+    const policy = getLex("EXPLORER_MODE_POLICY");
+    const today = sb.getReviewWeightDay();
+    const statDay = sb.getLevelStatsDay();
+    appState.exam = null;
+    appState.profile = sb.createDefaultProfile();
+    appState.settings.explorerMode = true;
+    appState.settings.mode = "interval-melodic";
+    appState.settings.intervalDifficulty = 7;
+
+    // 1. Versteckte Modi und zu hohe Stufen in levelStats werden ausgefiltert
+    appState.profile.levelStats = {
+      "intonation:2": { recent: [1, 1, 1, 1, 1], lastDay: statDay, mastered: true },
+      "interval-drone:1": { recent: [1, 1, 1, 1, 1], lastDay: statDay, mastered: true },
+      "chord-inversions:1": { recent: [1, 1, 1, 1, 1], lastDay: statDay, mastered: true },
+      "prod-tone:1": { recent: [1, 1, 1, 1, 1], lastDay: statDay, mastered: true },
+      "modes-scale:1": { recent: [1, 1, 1, 1, 1], lastDay: statDay, mastered: true },
+      "interval-melodic:7": { recent: [1, 1, 1, 1, 1], lastDay: statDay, mastered: false },
+      "solfege:11": { recent: [1, 1, 1, 1, 1], lastDay: statDay, mastered: false },
+      "cadence:4:last": { recent: [1, 1, 1, 1, 1], lastDay: statDay, mastered: false },
+      "rhythm-dictation:3": { recent: [1, 1, 1, 1, 1], lastDay: statDay, mastered: false }
+    };
+
+    assert.equal(sb.parseDailyRoundNodeKey("intonation:2"), null, "intonation im Entdecker-Modus gesperrt");
+    assert.equal(sb.parseDailyRoundNodeKey("interval-drone:1"), null, "interval-drone im Entdecker-Modus gesperrt");
+    assert.equal(sb.parseDailyRoundNodeKey("chord-inversions:1"), null, "chord-inversions im Entdecker-Modus gesperrt");
+    assert.equal(sb.parseDailyRoundNodeKey("prod-tone:1"), null, "prod-tone im Entdecker-Modus gesperrt");
+    assert.equal(sb.parseDailyRoundNodeKey("interval-melodic:7"), null, "Intervalle Stufe 7 über Entdecker-Limit");
+    assert.equal(sb.parseDailyRoundNodeKey("solfege:11"), null, "Moll-Solfège über Entdecker-Limit");
+    assert.equal(sb.parseDailyRoundNodeKey("cadence:4:last"), null, "Kadenz Stufe 4 über Entdecker-Limit");
+    assert.equal(sb.parseDailyRoundNodeKey("rhythm-dictation:3"), null, "Rhythmus-Diktat Stufe 3 über Entdecker-Limit");
+    assert.deepEqual({ ...sb.parseDailyRoundNodeKey("interval-melodic:3") }, { mode: "interval-melodic", level: 3 });
+    assert.deepEqual({ ...sb.parseDailyRoundNodeKey("solfege:4") }, { mode: "solfege", level: 4 });
+    assert.deepEqual({ ...sb.parseDailyRoundNodeKey("cadence:2:last") }, { mode: "cadence", level: 2 });
+
+    // 2. reviewConfusions & reviewWeights mit versteckten Modi und Profi-Paaren
+    appState.profile.reviewWeights = {
+      "intonation": { "flat": [4, today] },
+      "prod-tone": { "250": [4, today] },
+      "interval-drone": { "P1": [4, today] },
+      "chord-inversions": { "root": [4, today] }
+    };
+    appState.profile.reviewConfusions = {
+      "intonation": { "flat>clean": [4, today] },
+      "prod-tone": { "250>500": [4, today] },
+      "modes-scale": { "dorian>aeolian": [4, today] },
+      "chord-inversions": { "root>inv1": [4, today] },
+      "interval-drone": { "P1>M3": [4, today] },
+      "solfege-minor": { "Me>Le": [4, today] },
+      "cadence": { "V7>V/V": [4, today] },
+      "interval-melodic": { "M6>m6": [4, today], "P1>M3": [2.5, today] }
+    };
+
+    const spots = sb.getTrickySpots(10, 1);
+    assert.equal(spots.length, 1, `Im Entdecker-Modus darf nur das erlaubte Paar P1/M3 übrig bleiben, war: ${JSON.stringify(spots)}`);
+    assert.equal(spots[0].scope, "interval-melodic");
+    assert.deepEqual([...spots[0].keys].sort(), ["M3", "P1"]);
+
+    // 3. getFocusDrillLevel & startFocusDrill respektieren Entdecker-Limits
+    assert.equal(sb.getFocusDrillLevel("interval-melodic", ["P1", "M3"]), 1, "Aktuelle Stufe 7 darf im Entdecker-Modus nicht übernommen werden");
+    assert.equal(sb.getFocusDrillLevel("interval-melodic", ["M6", "m6"]), null, "Paar erst ab Stufe 5 → im Entdecker-Modus null");
+    assert.equal(sb.getFocusDrillLevel("solfege-minor", ["Me", "Le"]), null, "Moll-Solfège im Entdecker-Modus gesperrt");
+    assert.equal(sb.getFocusDrillLevel("intonation", ["flat", "clean"]), null, "Intonation im Entdecker-Modus gesperrt");
+    assert.equal(sb.startFocusDrill({ scope: "prod-tone", keys: ["250", "500"], score: 4 }), false);
+    assert.equal(sb.startFocusDrill({ scope: "solfege-minor", keys: ["Me", "Le"], score: 4 }), false);
+
+    // 4. buildDailyRoundPlan liefert ausschließlich erlaubte Modi & Stufen
+    const plan = sb.buildDailyRoundPlan(12);
+    assert.ok(plan.blocks.length >= 1, "Tagesrunde hat mindestens einen Block");
+    for (const block of plan.blocks) {
+      assert.equal(sb.isModeAllowedInExplorerMix(block.mode), true, `Block-Modus ${block.mode} im Entdecker-Modus nicht erlaubt`);
+      const maxLvl = policy.maxLevelsByMode[block.mode];
+      assert.ok(typeof maxLvl === "number" && block.level <= maxLvl, `Block ${block.mode}:${block.level} überschreitet Entdecker-Limit ${maxLvl}`);
+    }
+
+    // 5. Bei deaktiviertem Entdecker-Modus sind Profi-Stufen wieder normal verfügbar
+    appState.settings.explorerMode = false;
+    assert.equal(sb.getFocusDrillLevel("solfege-minor", ["Me", "Le"]), 11);
+    assert.equal(sb.getFocusDrillLevel("interval-melodic", ["M6", "m6"]), 5);
+    assert.deepEqual({ ...sb.parseDailyRoundNodeKey("interval-melodic:7") }, { mode: "interval-melodic", level: 7 });
+  } finally {
+    appState.profile = prevProfile;
+    Object.assign(appState.settings, prevSettings);
+    appState.exam = prevExam;
+    appState.focusDrill = prevDrill;
+    sb.saveUserProfile(appState.profile);
+  }
+});
+
+// =====================================================
+runTest("Audit-Regressionen (Paket 1.1): Soundstage-Bus-Cleanup, Hall-Return, Metronom-Abbruch & Fisher-Yates", () => {
+  const makeAudioParam = (v = 0) => ({
+    value: v,
+    setValueAtTime(val) { this.value = val; },
+    linearRampToValueAtTime(val) { this.value = val; },
+    setTargetAtTime(val) { this.value = val; },
+    cancelScheduledValues() {}
+  });
+  const makeMockNode = () => ({
+    gain: makeAudioParam(1),
+    pan: makeAudioParam(0),
+    connectedTo: [],
+    disconnected: false,
+    stopped: false,
+    connect(dest) { this.connectedTo.push(dest); return dest; },
+    disconnect() { this.disconnected = true; },
+    stop() { this.stopped = true; }
+  });
+
+  // 1. A-03 & A-20: Soundstage-Bus-Cleanup & Hall-Return bei 0 % Mixer-Hall
+  const eng = getLex("new AudioEngine()");
+  const mockCtx = {
+    state: "running",
+    currentTime: 10.0,
+    createGain: () => makeMockNode(),
+    createStereoPanner: () => makeMockNode(),
+    createBufferSource: () => makeMockNode()
+  };
+  eng.isInitialized = true;
+  eng.rawCtx = mockCtx;
+  eng.masterGain = makeMockNode();
+  eng.stemReverbBusGain = makeMockNode();
+  eng.pianoReverbReturn = makeMockNode();
+  eng.instrumentReverbMix = { piano: 0, guitar: 0, strings: 0, brass: 0, voice: 0, bass: 0 };
+  eng.piano = { triggerAttackRelease() {} };
+
+  assert.equal(eng.hasAnyActiveReverb(), false, "Bei 0 % Mixer-Hall ohne Bordun/Soundstage kein aktiver Hall");
+
+  // Bordun (Streicher/Tanpura vs. Sinus)
+  eng.activeDroneSession = { options: { timbre: "strings" } };
+  assert.equal(eng.hasAnyActiveReverb(), true, "Streicher-Bordun muss Hall-Return aktiv halten");
+  eng.activeDroneSession = { options: { timbre: "tanpura" } };
+  assert.equal(eng.hasAnyActiveReverb(), true, "Tanpura-Bordun muss Hall-Return aktiv halten");
+  eng.activeDroneSession = { options: { timbre: "sine" } };
+  assert.equal(eng.hasAnyActiveReverb(), false, "Sinus-Bordun braucht keinen Hall-Return");
+  eng.activeDroneSession = null;
+
+  // Soundstage-Mix erzeugt Busse, aktiviert Hall-Return und räumt sie nach Ablauf auf
+  const timers = [];
+  eng.registerTimer = (cb, delayMs) => {
+    timers.push({ cb, delayMs });
+    return timers.length;
+  };
+  const arrangement = {
+    bpm: 120,
+    durationSec: 2.0,
+    tracks: [
+      { id: "piano", stem: "piano", pan: -0.6, gain: 0.8, reverbSend: 0.15, events: [{ beat: 0, durBeats: 1, notes: ["C4"] }] },
+      { id: "guitar", stem: "piano", pan: 0.6, gain: 0.8, reverbSend: 0.15, events: [{ beat: 1, durBeats: 1, notes: ["E4"] }] }
+    ]
+  };
+  const totalMs = eng.playSoundstageMix(arrangement, {});
+  assert.equal(eng.activeDemoNodes.length, 2, "2 Soundstage-Busse angelegt");
+  assert.equal(eng.hasAnyActiveReverb(), true, "Aktiver Soundstage-Bus mit Reverb-Send muss Hall-Return aktiv halten");
+  assert.ok(eng.pianoReverbReturn.gain.value > 0, "syncReverbReturnState muss Hall-Return öffnen");
+
+  const cleanupTimers = timers.filter(t => t.delayMs === totalMs + 450);
+  assert.equal(cleanupTimers.length, 1, "Cleanup-Timer bei totalMs + 450 ms geplant");
+  cleanupTimers[0].cb();
+  assert.equal(eng.activeDemoNodes.length, 0, "Soundstage-Busse müssen nach Ablauf aus activeDemoNodes entfernt sein");
+  assert.equal(eng.hasAnyActiveReverb(), false, "Nach Bus-Ende darf Hall-Return bei 0 % Mixer-Hall wieder schließen");
+
+  // 2. A-31: cancelPendingPercussion bricht nur zukünftige Metronom-Klicks ab
+  const pastSrc = makeMockNode();
+  const futureMetroSrc = makeMockNode();
+  const futureOtherSrc = makeMockNode();
+  eng.registerScheduledPercNode(pastSrc, makeMockNode(), 9.9, "metronome");
+  eng.registerScheduledPercNode(futureMetroSrc, makeMockNode(), 10.08, "metronome");
+  eng.registerScheduledPercNode(futureOtherSrc, makeMockNode(), 10.08, "exercise");
+  eng.cancelPendingPercussion("metronome");
+  assert.equal(pastSrc.stopped, false, "Bereits gestarteter Klick bleibt unberührt");
+  assert.equal(futureMetroSrc.stopped, true, "Vorausgeplanter Metronom-Klick muss gestoppt werden");
+  assert.equal(futureOtherSrc.stopped, false, "Anderer Tag darf nicht abgebrochen werden");
+
+  // Metronom-Reschedule leert visuelle Timer & ruft cancelPendingPercussion("metronome")
+  const origRunning = appState.metronome.running;
+  const origBpm = appState.metronome.bpm;
+  const origBeats = appState.metronome.beats.slice();
+  const realAudio = getLex("audioEngine");
+  const origCancelPerc = realAudio.cancelPendingPercussion;
+  let cancelCalls = 0;
+  try {
+    realAudio.cancelPendingPercussion = (tag) => { if (tag === "metronome") cancelCalls += 1; };
+    appState.metronome.running = true;
+    const rt = getLex("_metroRuntime");
+    rt.visualTimers.push(setTimeout(() => {}, 5000));
+    rt.nextNoteTime = realAudio.getAudioTime() + 5;
+    sb.setMetronomeBpm(140, { reschedule: true });
+    assert.ok(cancelCalls >= 1, "setMetronomeBpm(reschedule) muss cancelPendingPercussion('metronome') aufrufen");
+    sb.applyMetronomeMeterPreset(3);
+    assert.ok(cancelCalls >= 2, "Taktwechsel muss ausstehende Metronom-Klicks abbrechen");
+  } finally {
+    sb.stopMetronome();
+    realAudio.cancelPendingPercussion = origCancelPerc;
+    appState.metronome.running = origRunning;
+    appState.metronome.bpm = origBpm;
+    appState.metronome.beats = origBeats;
+  }
+
+  // 3. A-32: Fisher-Yates-Helper in soundstage.js erhält alle Elemente & mutiert Eingabe nicht
+  const srcList = [1, 2, 3, 4, 5, 6, 7];
+  const shuffled = sb.shuffleSoundstageList(srcList);
+  assert.deepEqual(srcList, [1, 2, 3, 4, 5, 6, 7], "Original-Array darf nicht mutiert werden");
+  assert.deepEqual(shuffled.slice().sort((a, b) => a - b), srcList, "Permutation muss exakt dieselben Elemente enthalten");
+});
+
+// =====================================================
+runAsyncTest("Audit-Regressionen (Paket 1.1): Sample-Decode-Teilfehler & Velocity-Layer-Retry", async () => {
+  const eng = getLex("new AudioEngine()");
+  eng.rawCtx = { createBufferSource: () => ({}) };
+  eng.liteReverb = false;
+  eng.yieldToMainThread = async () => {};
+  eng.findLeadingSilenceOffsetSec = () => 0;
+  eng.base64ToArrayBuffer = (b64) => ({ tag: b64 });
+
+  const origWarn = console.warn;
+  console.warn = () => {};
+  try {
+    // 1. 1 fehlerhaftes von 3 Samples darf die anderen 2 nicht verwerfen
+    eng.decodeAudioBufferCompat = async (buf) => {
+      if (buf.tag === "BAD") throw new Error("decode timeout");
+      return { duration: 1.0, sampleRate: 44100 };
+    };
+    const partial = await eng.decodeSamplePackBuffers({ notes: { C4: "OK1", D4: "BAD", E4: "OK2" } }, true, false);
+    assert.ok(partial && partial.bufferMap, "Teil-Decode muss gültige Puffer behalten");
+    assert.equal(Object.keys(partial.bufferMap).length, 2, "2 von 3 gültigen Samples müssen erhalten bleiben");
+    assert.ok(partial.bufferMap.C4 && partial.bufferMap.E4 && !partial.bufferMap.D4);
+
+    // 2. 0 gültige Samples liefert null statt Exception
+    eng.decodeAudioBufferCompat = async () => { throw new Error("all bad"); };
+    const none = await eng.decodeSamplePackBuffers({ notes: { C4: "BAD1", D4: "BAD2" } }, true, false);
+    assert.equal(none, null, "Bei 0 gültigen Samples muss null zurückgegeben werden");
+
+    // 3. Velocity-Layer gibt store.loading[name] nach Fehler wieder frei (Retry möglich)
+    let attempt = 0;
+    eng.decodeSamplePackBuffers = async () => {
+      attempt += 1;
+      if (attempt === 1) throw new Error("transient decode error");
+      return { bufferMap: { C4: { buffer: { duration: 1.0 }, trimOffsetSec: 0 } }, rawCtx: eng.rawCtx };
+    };
+    const store = eng.createVelocityLayerStore("piano", {
+      velocityLayers: { soft: { maxDynamic: 0.45, notes: { C4: "AAA" } } }
+    });
+    assert.equal(store.pick(0.3), null);
+    await new Promise(r => setTimeout(r, 10));
+    assert.equal(store.loading.soft, undefined, "loading-Flag muss nach Fehler gelöscht werden");
+    assert.equal(store.pick(0.3), null, "Zweiter Aufruf startet Retry");
+    await new Promise(r => setTimeout(r, 10));
+    assert.ok(Array.isArray(store.samples.soft) && store.samples.soft.length === 1, "Retry muss Velocity-Layer laden");
+  } finally {
+    console.warn = origWarn;
+  }
+});
+
+// =====================================================
+runAsyncTest("Audit-Regressionen (Paket 1.2): Playback-, Tuner- & Erinnerungs-Race-Conditions", async () => {
+  const prevView = appState.currentView;
+  const prevEx = appState.currentExercise;
+  const prevExam = appState.exam;
+  const prevPlaying = appState.isPlaying;
+  const prevSettings = { ...appState.settings };
+  const origEnsureAudioReady = sb.ensureAudioReady;
+  const origAudioStop = getLex("audioEngine").stopPlayback;
+  const origPlayInterval = getLex("audioEngine").playInterval;
+  const origPlayChord = getLex("audioEngine").playChord;
+  const origPlayNotes = getLex("audioEngine").playNoteSequence;
+  const origNativePlugin = sb.getNativeRawAudioTunerPlugin;
+  const origReminderPlugin = sb.getLocalNotificationsPlugin;
+  const origCap = sb.window.Capacitor;
+  const eng = getLex("audioEngine");
+
+  try {
+    // 1. A-14a: Verlassen der Übung während ensureAudioReady() verhindert Audio-Start & Replay-Verbrauch
+    let resolveAudio1;
+    sb.ensureAudioReady = () => new Promise(res => { resolveAudio1 = res; });
+    let engineStopCalls = 0;
+    eng.stopPlayback = () => { engineStopCalls += 1; eng.playbackId += 1; };
+    appState.currentView = "exercise";
+    appState.settings.mode = "interval-melodic";
+    appState.settings.intervalDifficulty = 1;
+    appState.exam = null;
+    sb.generateExercise();
+    appState.exam = { active: true, plan: ["interval-melodic"], currentAnswered: false, currentPromptPlayedOnce: true, currentReplaysUsed: 0, maxReplays: 2, feedbackMode: "instant", totalQuestions: 5, currentIdx: 0 };
+    appState.isPlaying = false;
+
+    const pLeave = sb.playSequence();
+    appState.currentView = "home";
+    resolveAudio1();
+    await pLeave;
+    assert.equal(appState.isPlaying, false, "Nach View-Wechsel darf playSequence nicht starten");
+    assert.equal(appState.exam.currentReplaysUsed, 0, "Nach abgebrochenem Start darf kein Exam-Replay verbraucht werden");
+    assert.equal(engineStopCalls, 0, "Abgebrochenes playSequence darf audioEngine.stopPlayback nicht nachziehen");
+
+    // 1b. A-14b: Doppeltipp während ensureAudioReady() im Prüfungsmodus verbraucht genau 1 Replay
+    const resolvers = [];
+    sb.ensureAudioReady = () => new Promise(res => resolvers.push(res));
+    appState.currentView = "exercise";
+    appState.exam = { active: true, plan: ["interval-melodic"], currentAnswered: false, currentPromptPlayedOnce: true, currentReplaysUsed: 0, maxReplays: 3, feedbackMode: "instant", totalQuestions: 5, currentIdx: 0 };
+    eng.playInterval = () => 100;
+    eng.playChord = () => 100;
+    eng.playNoteSequence = () => 100;
+
+    const pTap1 = sb.playSequence();
+    const pTap2 = sb.playSequence();
+    assert.equal(appState.exam.currentReplaysUsed, 0, "Replay darf erst nach dem Guard abgebucht werden");
+    resolvers.forEach(r => r());
+    await Promise.all([pTap1, pTap2]);
+    assert.equal(appState.exam.currentReplaysUsed, 1, "Doppeltipp während ensureAudioReady() darf nur 1 Replay verbrauchen");
+
+    // 1c. A-14c: repeatMelodySlotTone bei Doppeltipp während ensureAudioReady()
+    const melResolvers = [];
+    sb.ensureAudioReady = () => new Promise(res => melResolvers.push(res));
+    appState.currentExercise = {
+      type: "melody",
+      melodyStep: 0,
+      melodyStyle: "steady",
+      melodySlots: [{ note: "C4", syllable: "Do", germanNote: "C", solved: false, pitchSolved: false }]
+    };
+    appState.exam = { active: true, plan: ["melody"], currentAnswered: false, currentPromptPlayedOnce: true, currentReplaysUsed: 0, maxReplays: 3, feedbackMode: "instant", totalQuestions: 5, currentIdx: 0 };
+    const pMel1 = sb.repeatMelodySlotTone(0);
+    const pMel2 = sb.repeatMelodySlotTone(0);
+    melResolvers.forEach(r => r());
+    await Promise.all([pMel1, pMel2]);
+    assert.equal(appState.exam.currentReplaysUsed, 1, "Doppeltipp bei repeatMelodySlotTone darf nur 1 Replay verbrauchen");
+
+    // 2. A-15: stopTunerSession() während laufendem nativePlugin.start() bricht Start ab & ruft stop()
+    const tuner = getLex("_tuner");
+    appState.currentView = "tuner";
+    let resolveNativeStart;
+    let nativeStopCount = 0;
+    sb.getNativeRawAudioTunerPlugin = () => ({
+      start: () => new Promise(res => { resolveNativeStart = res; }),
+      stop: async () => { nativeStopCount += 1; }
+    });
+    const pTuner = sb.startTunerSession();
+    assert.equal(tuner.starting, true, "Tuner muss während des Starts starting=true melden");
+    sb.stopTunerSession();
+    assert.equal(tuner.starting, false, "stopTunerSession muss starting zurücksetzen");
+    resolveNativeStart({ sampleRate: 48000, bufferSize: 4096, source: "unprocessed" });
+    await pTuner;
+    assert.equal(tuner.running, false, "Abgebrochener Tuner-Start darf nicht nachträglich running=true setzen");
+    assert.equal(nativeStopCount, 1, "Abgebrochener nativer Tuner-Start muss nativePlugin.stop() aufrufen");
+
+    // 3. A-22: Parallele syncLocalRemindersSchedule()-Aufrufe werden serialisiert; nur der letzte Stand plant
+    let releaseFirstCancel;
+    let cancelCount = 0;
+    const scheduledBatches = [];
+    const mockRemPlugin = {
+      cancel: () => {
+        cancelCount += 1;
+        if (cancelCount === 1) {
+          return new Promise(res => { releaseFirstCancel = res; });
+        }
+        return Promise.resolve();
+      },
+      checkPermissions: async () => ({ display: "granted" }),
+      schedule: async ({ notifications }) => {
+        scheduledBatches.push(notifications.map(n => n.schedule?.on?.weekday));
+      }
+    };
+    sb.getLocalNotificationsPlugin = () => mockRemPlugin;
+    sb.saveReminderPrefs({ enabled: true, days: [1], time: "18:30" });
+    const s1 = sb.syncLocalRemindersSchedule();
+    sb.saveReminderPrefs({ enabled: true, days: [1, 2], time: "18:30" });
+    const s2 = sb.syncLocalRemindersSchedule();
+    sb.saveReminderPrefs({ enabled: true, days: [1, 2, 4], time: "18:30" });
+    const s3 = sb.syncLocalRemindersSchedule();
+
+    await new Promise(r => setTimeout(r, 10));
+    releaseFirstCancel();
+    const [r1, r2, r3] = await Promise.all([s1, s2, s3]);
+    assert.equal(r1.skipped, true, "Überholter 1. Sync-Aufruf muss vor schedule() abbrechen");
+    assert.equal(r2.skipped, true, "Überholter 2. Sync-Aufruf muss übersprungen werden");
+    assert.equal(r3.ok, true);
+    assert.equal(r3.scheduled, 3, "Letzter Sync-Aufruf muss alle 3 aktuellen Tage planen");
+    assert.equal(scheduledBatches.length, 1, "plugin.schedule() darf nur einmal für den finalen Stand laufen");
+    assert.deepEqual(scheduledBatches[0], [2, 3, 5], "Finale Wochentage (Capacitor 1=So → Mo=2, Di=3, Do=5) müssen exakt passen");
+  } finally {
+    sb.ensureAudioReady = origEnsureAudioReady;
+    eng.stopPlayback = origAudioStop;
+    eng.playInterval = origPlayInterval;
+    eng.playChord = origPlayChord;
+    eng.playNoteSequence = origPlayNotes;
+    sb.getNativeRawAudioTunerPlugin = origNativePlugin;
+    sb.getLocalNotificationsPlugin = origReminderPlugin;
+    sb.window.Capacitor = origCap;
+    appState.currentView = prevView;
+    appState.currentExercise = prevEx;
+    appState.exam = prevExam;
+    appState.isPlaying = prevPlaying;
+    Object.assign(appState.settings, prevSettings);
+  }
+});
+
+// =====================================================
+runTest("Audit-Regressionen (Paket 1.3): Soundstage-Prüfung & Sing-Match-Farbcache", () => {
+  const prevExam = appState.exam;
+  const prevEx = appState.currentExercise;
+  const prevSettings = { ...appState.settings };
+  const origGetById = sb.document.getElementById;
+  const origGetComputedStyle = sb.getComputedStyle;
+  try {
+    // 1. A-09: Soundstage im Prüfungsmodus (Sofort-Feedback) setzt ex.solved, markiert Zonen & rendert Bühne
+    const stubEls = new Map();
+    sb.document.getElementById = (id) => {
+      if (!stubEls.has(id)) {
+        const el = createStubElement();
+        el.id = id;
+        stubEls.set(id, el);
+      }
+      return stubEls.get(id);
+    };
+    appState.settings.mode = "prod-soundstage";
+    appState.settings.prodSoundstageDifficulty = 1;
+    appState.exam = null;
+    sb.generateProdSoundstageExercise();
+    const ex = appState.currentExercise;
+    const wrongZone = (ex.choices || []).find(z => z !== ex.targetItem.key);
+    assert.ok(wrongZone, "Braucht eine falsche Zone");
+
+    appState.exam = {
+      active: true,
+      plan: ["prod-soundstage"],
+      questions: [],
+      currentAnswered: false,
+      currentPromptPlayedOnce: true,
+      currentReplaysUsed: 0,
+      maxReplays: 2,
+      feedbackMode: "instant",
+      totalQuestions: 5,
+      currentIdx: 0
+    };
+    sb.handleSoundstageZoneAnswer(wrongZone, createStubElement());
+    assert.equal(ex.solved, true, "Soundstage-Prüfung (Sofort-Feedback) muss ex.solved=true setzen");
+    assert.ok(Array.isArray(ex.wrongZoneKeys) && ex.wrongZoneKeys.includes(wrongZone), "Falsche Zone muss in ex.wrongZoneKeys vermerkt werden");
+    const wrapHtml = stubEls.get("soundstageControlWrap")?.innerHTML || "";
+    assert.ok(wrapHtml.includes("btn-correct"), "Richtige Soundstage-Zone muss mit btn-correct gerendert werden");
+    assert.ok(wrapHtml.includes("btn-wrong"), "Falsch gewählte Soundstage-Zone muss mit btn-wrong gerendert werden");
+    assert.ok(wrapHtml.includes("disabled"), "Soundstage-Zonen-Knöpfe müssen nach Antwort gesperrt sein");
+    const stageHtml = stubEls.get("stageSoundstageVisual")?.innerHTML || "";
+    assert.ok(stageHtml.includes("<svg"), "Soundstage-Bühne muss nach Antwort aktualisiert/aufgedeckt werden");
+
+    // 2. A-24: readSingMatchColors cacht bis invalidateSingMatchColors / applyThemeAndAppearance
+    let styleCalls = 0;
+    let themeColor = "#112233";
+    sb.getComputedStyle = () => {
+      styleCalls += 1;
+      return { getPropertyValue: (name) => (name === "--raccoon-dark" ? themeColor : "") };
+    };
+    sb.invalidateSingMatchColors();
+    const dummyStage = createStubElement();
+    const c1 = sb.readSingMatchColors(dummyStage);
+    const c2 = sb.readSingMatchColors(dummyStage);
+    const c3 = sb.readSingMatchColors(dummyStage);
+    assert.equal(styleCalls, 1, "readSingMatchColors darf getComputedStyle() im Render-Loop nicht wiederholt aufrufen");
+    assert.equal(c1.line, "#112233");
+    assert.strictEqual(c1, c2);
+    assert.strictEqual(c2, c3);
+
+    themeColor = "#445566";
+    sb.applyThemeAndAppearance();
+    const c4 = sb.readSingMatchColors(dummyStage);
+    assert.equal(styleCalls, 2, "Theme-Wechsel muss den Sing-Match-Farbcache invalidieren");
+    assert.equal(c4.line, "#445566");
+  } finally {
+    sb.document.getElementById = origGetById;
+    sb.getComputedStyle = origGetComputedStyle;
+    sb.invalidateSingMatchColors();
+    appState.exam = prevExam;
+    appState.currentExercise = prevEx;
+    Object.assign(appState.settings, prevSettings);
+  }
+});
+
+// Ergebnis-Ausgabe (inkl. Async-Tests)
+(async () => {
+  for (const t of asyncTests) {
+    try {
+      await t.fn();
+      results.push({ name: t.name, ok: true });
+    } catch (err) {
+      results.push({ name: t.name, ok: false, err });
+    }
+  }
+  const failed = results.filter(r => !r.ok);
+  for (const r of results) {
+    if (r.ok) {
+      console.log(`  ✓ ${r.name}`);
+    } else {
+      console.error(`  ✗ ${r.name}`);
+      console.error(`    ${r.err && r.err.stack ? r.err.stack : r.err}`);
+    }
+  }
+
+  if (failed.length > 0) {
+    console.error(`\n✗ ${failed.length} von ${results.length} Logik-Tests fehlgeschlagen.`);
+    process.exit(1);
+  }
+  console.log(`✓ ${results.length} Logik-Tests bestanden.`);
+  process.exit(0);
+})();

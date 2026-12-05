@@ -51,7 +51,8 @@ const _singMatch = {
   lastFrame: null,
   result: null,
   showGuide: false,
-  micError: ""
+  micError: "",
+  colors: null
 };
 
 // ---------- Stimmlage ----------
@@ -650,6 +651,7 @@ function syncSingMatchStage(ex = state.currentExercise) {
     return;
   }
   ensureSingMatchTraceCanvas();
+  invalidateSingMatchColors();
   // Läuft gerade eine Runde zu dieser Aufgabe oder steht ihr Ergebnis: Bühne nicht auf „bereit“ zurücksetzen
   // (z. B. wenn renderUI/resetCentralStage nachträglich durch einen anderen Ablauf ausgelöst wird)
   if (_singMatch.ex === ex && _singMatch.phase !== "idle" && _singMatch.stageText) {
@@ -672,10 +674,15 @@ function syncSingMatchStage(ex = state.currentExercise) {
   drawSingMatchTrace();
 }
 
-function readSingMatchColors(stage) {
-  const cs = stage ? getComputedStyle(stage) : null;
+function invalidateSingMatchColors() {
+  _singMatch.colors = null;
+}
+
+function readSingMatchColors(stage, force = false) {
+  if (!force && _singMatch.colors) return _singMatch.colors;
+  const cs = stage && typeof getComputedStyle === "function" ? getComputedStyle(stage) : null;
   const v = (name, fallback) => (cs?.getPropertyValue(name) || "").trim() || fallback;
-  return {
+  const colors = {
     grid: v("--border-soft", "rgba(0,0,0,0.12)"),
     text: v("--raccoon-muted", "#7a7a7a"),
     ref: v("--lilac-strong", "#7d6bb3"),
@@ -684,6 +691,8 @@ function readSingMatchColors(stage) {
     line: v("--raccoon-dark", "#333"),
     miss: v("--peach-strong", "#c46b3c")
   };
+  if (cs) _singMatch.colors = colors;
+  return colors;
 }
 
 function startSingMatchTraceLoop() {

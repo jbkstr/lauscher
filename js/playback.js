@@ -191,7 +191,7 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
 
   } else {
     if (!isListenOnly) resetExerciseStreakOnAttempt(ex);
-    btnElement.classList.add("btn-wrong");
+    btnElement?.classList.add("btn-wrong");
     state.lastAnswerWasWrong = true;
     const rawChosenDef = getChoiceItem(ex.type, selectedKey);
     const chosenDef = rawChosenDef ? { ...rawChosenDef, key: rawChosenDef.key || selectedKey } : rawChosenDef;
@@ -700,15 +700,21 @@ function renderRhythmTapPad() {
   });
 }
 
+let _playRequestGen = 0;
+
 async function playRhythmTapDemoOnly(options = {}) {
   const ex = state.currentExercise;
   if (!ex || ex.type !== "rhythm-tap") return;
-  if (state.exam?.active && !options.fromListenOnly && !tryConsumeExamReplay()) return;
+  const reqGen = ++_playRequestGen;
 
   await ensureAudioReady();
-  if (options.fromListenOnly && (!state.listenOnly?.active || state.listenOnly.token !== options.token || state.currentView !== "exercise" || state.currentExercise !== ex)) {
+  if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;
   }
+  if (options.fromListenOnly && (!state.listenOnly?.active || state.listenOnly.token !== options.token)) {
+    return;
+  }
+  if (state.exam?.active && !options.fromListenOnly && !tryConsumeExamReplay()) return;
   audioEngine.stopPlayback();
   state.rhythmTapSession = null;
   state.isPlaying = true;
@@ -1039,17 +1045,21 @@ async function ensureAudioReady() {
 async function repeatMelodySlotTone(slotIdx = null) {
   const ex = state.currentExercise;
   if (!ex || ex.type !== "melody") return;
-  if (state.exam?.active && !tryConsumeExamReplay()) return;
-  if (state.listenOnly?.active) {
-    setListenOnlyMode(false, { keepPlayback: true });
-  }
   const slots = ex.melodySlots || [];
   const tot = slots.length || 4;
   const idx = typeof slotIdx === "number" ? slotIdx : ex.melodyStep;
   const slot = slots[idx];
   if (!slot) return;
+  if (state.listenOnly?.active) {
+    setListenOnlyMode(false, { keepPlayback: true });
+  }
+  const reqGen = ++_playRequestGen;
 
   await ensureAudioReady();
+  if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
+    return;
+  }
+  if (state.exam?.active && !tryConsumeExamReplay()) return;
   audioEngine.stopPlayback();
   state.isPlaying = false;
   updatePlayButtonUI(false);
@@ -1824,12 +1834,18 @@ async function playSequence(options = {}) {
     }
     return;
   }
-  if (state.exam?.active && !tryConsumeExamReplay({ isInitialAuto: Boolean(options.examAutoStart) })) {
+  const ex = state.currentExercise;
+  if (!ex) return;
+  const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
+  const reqGen = ++_playRequestGen;
+  await ensureAudioReady();
+  if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;
   }
-  const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
-  await ensureAudioReady();
-  if (listenOnlyCycleToken !== null && (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken || state.currentView !== "exercise")) {
+  if (listenOnlyCycleToken !== null && (!state.listenOnly?.active || state.listenOnly.token !== listenOnlyCycleToken)) {
+    return;
+  }
+  if (state.exam?.active && !tryConsumeExamReplay({ isInitialAuto: Boolean(options.examAutoStart) })) {
     return;
   }
   audioEngine.stopPlayback();
@@ -1837,7 +1853,6 @@ async function playSequence(options = {}) {
   state.isPlaying = true;
   updatePlayButtonUI(true);
 
-  const ex = state.currentExercise;
   const currentId = audioEngine.playbackId;
   const keepPromptLooping = () => Boolean(
     state.settings.loop
@@ -2949,6 +2964,7 @@ async function playSequence(options = {}) {
 }
 
 function stopPlayback(options = {}) {
+  _playRequestGen += 1;
   state.isPlaying = false;
   state.rhythmTapSession = null;
   if (typeof abortSingMatchRound === "function") abortSingMatchRound();

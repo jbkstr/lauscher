@@ -1047,6 +1047,7 @@ class AudioEngine {
 
     this.activeTimers = [];
     this.activeDemoNodes = [];
+    this.scheduledPercNodes = [];
     this.activeNoiseSession = null;
     this.activeDroneSession = null;
     this.playbackId = 0;
@@ -1231,7 +1232,17 @@ class AudioEngine {
   }
 
   hasAnyActiveReverb() {
-    return Object.values(this.instrumentReverbMix || {}).some(v => Number(v) > 0.005);
+    if (Object.values(this.instrumentReverbMix || {}).some(v => Number(v) > 0.005)) {
+      return true;
+    }
+    const droneTimbre = this.activeDroneSession?.options?.timbre;
+    if (this.activeDroneSession && (droneTimbre === "strings" || droneTimbre === "tanpura")) {
+      return true;
+    }
+    if (Array.isArray(this.activeDemoNodes) && this.activeDemoNodes.some(n => n && n.soundstageBus && n.revSend && !n.stopped)) {
+      return true;
+    }
+    return false;
   }
 
   syncReverbReturnState() {
@@ -1639,6 +1650,7 @@ class AudioEngine {
     const yieldMs = isBackgroundWave ? 14 : (isConstrained ? 8 : 2);
     const bufferMap = {};
     let cursor = 0;
+    let failedCount = 0;
 
     const worker = async () => {
       while (cursor < entries.length) {
@@ -1648,11 +1660,20 @@ class AudioEngine {
         const idx = cursor++;
         if (idx >= entries.length) break;
         const [key, b64] = entries[idx];
-        const arrBuf = this.base64ToArrayBuffer(b64);
-        const decoded = await this.decodeAudioBufferCompat(arrBuf);
-        const trimOffsetSec = this.findLeadingSilenceOffsetSec(decoded);
-        const outKey = normalizeNoteKeys ? this.normalizeSamplerNoteKey(key) : key;
-        bufferMap[outKey] = { buffer: decoded, trimOffsetSec };
+        try {
+          const arrBuf = this.base64ToArrayBuffer(b64);
+          const decoded = await this.decodeAudioBufferCompat(arrBuf);
+          if (decoded) {
+            const trimOffsetSec = this.findLeadingSilenceOffsetSec(decoded);
+            const outKey = normalizeNoteKeys ? this.normalizeSamplerNoteKey(key) : key;
+            bufferMap[outKey] = { buffer: decoded, trimOffsetSec };
+          } else {
+            failedCount++;
+          }
+        } catch (err) {
+          failedCount++;
+          console.warn(`Sample "${key}" konnte nicht decodiert werden und wird übersprungen:`, err);
+        }
         if (yieldMs > 0) await this.yieldToMainThread(yieldMs);
       }
     };
@@ -1663,6 +1684,13 @@ class AudioEngine {
       workers.push(worker());
     }
     await Promise.all(workers);
+
+    if (Object.keys(bufferMap).length === 0) {
+      if (failedCount > 0) {
+        console.warn("Sample-Pack konnte nicht decodiert werden (0 gültige Samples).");
+      }
+      return null;
+    }
 
     return { bufferMap, rawCtx };
   }
@@ -1845,9 +1873,12 @@ class AudioEngine {
               if (list.length > 0) {
                 store.samples[name] = list;
                 engine.releasePackSourceStrings(defs[name]);
+              } else {
+                delete store.loading[name];
               }
             })
             .catch(err => {
+              delete store.loading[name];
               console.warn(`Velocity-Layer "${stemKey}/${name}" konnte nicht decodiert werden:`, err);
             });
         }
@@ -2135,6 +2166,7 @@ class AudioEngine {
       } catch (_) {}
     });
     this.activeDemoNodes = [];
+    this.syncReverbReturnState();
 
     if (!this.isInitialized) return;
     [this.piano, this.guitar, this.strings, this.brass, this.voice, this.bass].forEach(inst => {
@@ -3370,10 +3402,46 @@ class AudioEngine {
     }
   }
 
+  registerScheduledPercNode(src, gain, startAt, tag = null, extraNodes = []) {
+    if (!src) return null;
+    const entry = { src, gain, startAt: Number(startAt) || 0, tag, extraNodes };
+    this.scheduledPercNodes.push(entry);
+    return entry;
+  }
+
+  unregisterScheduledPercNode(entry) {
+    if (!entry) return;
+    this.scheduledPercNodes = this.scheduledPercNodes.filter(item => item !== entry);
+  }
+
+  /**
+   * Bricht noch nicht gestartete, vorausgeplante Percussion-Clicks (z. B. Metronom-Lookahead) sauber ab.
+   */
+  cancelPendingPercussion(tag = null, afterTimeSec = null) {
+    if (!Array.isArray(this.scheduledPercNodes) || this.scheduledPercNodes.length === 0) return;
+    const now = this.rawCtx?.currentTime || 0;
+    const cutoff = Number.isFinite(afterTimeSec) ? afterTimeSec : (now + 0.004);
+    const keep = [];
+    for (const entry of this.scheduledPercNodes) {
+      const matchesTag = !tag || entry.tag === tag;
+      if (matchesTag && entry.startAt > cutoff) {
+        try { entry.src?.stop?.(now); } catch (_) {}
+        try { entry.src?.disconnect?.(); } catch (_) {}
+        try { entry.gain?.disconnect?.(); } catch (_) {}
+        if (Array.isArray(entry.extraNodes)) {
+          entry.extraNodes.forEach(n => { try { n?.disconnect?.(); } catch (_) {} });
+        }
+      } else {
+        keep.push(entry);
+      }
+    }
+    this.scheduledPercNodes = keep;
+  }
+
   /**
    * Nativer Percussion-Sample-Player mit 1-ms-Attack-Rampe gegen Nulldurchgangs-Clicks.
    */
-  playPercussionSample(entry, when, gainVal, rate = 1.0, outputOverride = null) {
+  playPercussionSample(entry, when, gainVal, rate = 1.0, outputOverride = null, tag = null) {
     const buffer = entry?.buffer || entry;
     const trimOff = entry?.trimOffsetSec || 0;
     const targetOut = outputOverride || this.percSampleGain;
@@ -3392,7 +3460,9 @@ class AudioEngine {
     src.connect(gainNode);
     gainNode.connect(targetOut);
 
+    const tracked = tag ? this.registerScheduledPercNode(src, gainNode, startAt, tag) : null;
     src.onended = () => {
+      this.unregisterScheduledPercNode(tracked);
       try { src.disconnect(); } catch (_) {}
       try { gainNode.disconnect(); } catch (_) {}
     };
@@ -3410,7 +3480,7 @@ class AudioEngine {
   /**
    * Schlanker nativer Percussion-Synthesizer (für Toms/Congas/Timpani sowie als Sample-Fallback).
    */
-  triggerNativePercussionSynth(kind, when, vel, outputOverride = null) {
+  triggerNativePercussionSynth(kind, when, vel, outputOverride = null, tag = null) {
     const rawCtx = this.rawCtx;
     const targetOut = outputOverride || this.masterGain;
     if (!rawCtx || !targetOut) return;
@@ -3432,7 +3502,9 @@ class AudioEngine {
 
       osc.connect(gain);
       gain.connect(targetOut);
+      const tracked = tag ? this.registerScheduledPercNode(osc, gain, startAt, tag) : null;
       osc.onended = () => {
+        this.unregisterScheduledPercNode(tracked);
         try { osc.disconnect(); } catch (_) {}
         try { gain.disconnect(); } catch (_) {}
       };
@@ -3457,7 +3529,9 @@ class AudioEngine {
       src.connect(filter);
       filter.connect(gain);
       gain.connect(targetOut);
+      const tracked = tag ? this.registerScheduledPercNode(src, gain, startAt, tag, [filter]) : null;
       src.onended = () => {
+        this.unregisterScheduledPercNode(tracked);
         try { src.disconnect(); } catch (_) {}
         try { filter.disconnect(); } catch (_) {}
         try { gain.disconnect(); } catch (_) {}
@@ -3478,7 +3552,9 @@ class AudioEngine {
       gain.gain.linearRampToValueAtTime(0, startAt + dur + 0.01);
       osc.connect(gain);
       gain.connect(targetOut);
+      const tracked = tag ? this.registerScheduledPercNode(osc, gain, startAt, tag) : null;
       osc.onended = () => {
+        this.unregisterScheduledPercNode(tracked);
         try { osc.disconnect(); } catch (_) {}
         try { gain.disconnect(); } catch (_) {}
       };
@@ -3526,7 +3602,7 @@ class AudioEngine {
     }
   }
 
-  triggerPercussion(kind, scheduledTime = null, velocity = 1, outputOverride = null) {
+  triggerPercussion(kind, scheduledTime = null, velocity = 1, outputOverride = null, tag = null) {
     if (!this.isInitialized || !this.rawCtx) return;
     if ((this.rawCtx.state === "suspended" || this.rawCtx.state === "interrupted") && typeof this.rawCtx.resume === "function") {
       try { Promise.resolve(this.rawCtx.resume()).catch(() => {}); } catch (_) {}
@@ -3560,12 +3636,12 @@ class AudioEngine {
       };
       const spec = sampleTable[kind];
       const sampleEntry = spec ? this.percSamples[spec.key] : null;
-      if (sampleEntry && this.playPercussionSample(sampleEntry, when, vel * spec.gain, spec.rate, outputOverride)) {
+      if (sampleEntry && this.playPercussionSample(sampleEntry, when, vel * spec.gain, spec.rate, outputOverride, tag)) {
         return;
       }
     }
 
-    this.triggerNativePercussionSynth(kind, when, vel, outputOverride);
+    this.triggerNativePercussionSynth(kind, when, vel, outputOverride, tag);
   }
 
   /**
@@ -3592,7 +3668,9 @@ class AudioEngine {
   }
 
   stopSoundstageBusEntry(entry) {
-    if (!entry || !entry.soundstageBus) return;
+    if (!entry || !entry.soundstageBus || entry.stopped) return;
+    entry.stopped = true;
+    this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
     const rawCtx = this.rawCtx;
     const now = rawCtx?.currentTime || 0;
     try {
@@ -3607,6 +3685,7 @@ class AudioEngine {
       try { entry.outGain?.disconnect(); } catch (_) {}
       try { entry.revSend?.disconnect(); } catch (_) {}
     }, 80);
+    this.syncReverbReturnState();
   }
 
   createSoundstageTrackBus(pan = 0, gainVal = 0.85, reverbSendVal = 0.12) {
@@ -3650,6 +3729,7 @@ class AudioEngine {
 
     const entry = { soundstageBus: true, monoInput, panner, outGain, revSend };
     this.activeDemoNodes.push(entry);
+    if (revSend) this.syncReverbReturnState();
     return entry;
   }
 
@@ -3746,6 +3826,12 @@ class AudioEngine {
     });
 
     const totalMs = Math.round((maxEndSec + 0.35) * 1000);
+    const createdBuses = Array.from(buses.values());
+    if (createdBuses.length) {
+      this.registerTimer(() => {
+        createdBuses.forEach(bus => this.stopSoundstageBusEntry(bus));
+      }, totalMs + 450);
+    }
     if (typeof options.onEnded === "function") {
       this.registerTimer(() => {
         if (this.playbackId !== currentId) return;
@@ -3785,6 +3871,10 @@ class AudioEngine {
       if (typeof onSideChange === "function") onSideChange("");
       if (typeof onDone === "function") onDone();
     }, 1150);
+    this.registerTimer(() => {
+      this.stopSoundstageBusEntry(busL);
+      this.stopSoundstageBusEntry(busR);
+    }, 1650);
   }
 
   /**
@@ -3970,6 +4060,7 @@ class AudioEngine {
       nodes,
       options: { baseHz, voicing, timbre, volume }
     };
+    this.syncReverbReturnState();
     return true;
   }
 
@@ -4005,6 +4096,7 @@ class AudioEngine {
       session.nodes.forEach(n => {
         try { n.disconnect(); } catch (_) {}
       });
+      this.syncReverbReturnState();
     }, Math.round((dur + 0.06) * 1000));
   }
 

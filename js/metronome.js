@@ -198,6 +198,23 @@ function clearPendingMetronomeVisualTimers() {
   _metroRuntime.visualTimers = [];
 }
 
+function resetMetronomePendingSchedule({ resetToNow = false } = {}) {
+  if (!state.metronome?.running) return;
+  _metroRuntime.runToken += 1;
+  clearPendingMetronomeVisualTimers();
+  audioEngine?.cancelPendingPercussion?.("metronome");
+  const nowAudio = (typeof audioEngine !== "undefined" && typeof audioEngine.getAudioTime === "function")
+    ? audioEngine.getAudioTime()
+    : 0;
+  const secPerStep = getMetronomeShortestStepSec(
+    normalizeMetronomeSubdivision(state.metronome.subdivision),
+    clampMetronomeBpm(state.metronome.bpm)
+  );
+  if (resetToNow || _metroRuntime.nextNoteTime < nowAudio + 0.02 || _metroRuntime.nextNoteTime > nowAudio + secPerStep) {
+    _metroRuntime.nextNoteTime = nowAudio + Math.min(0.05, secPerStep);
+  }
+}
+
 function advanceMetronomePointer() {
   const beats = state.metronome.beats || ["accent", "normal", "normal", "normal"];
   const beatCount = Math.max(1, beats.length);
@@ -228,7 +245,7 @@ function scheduleSingleMetronomeStep(beatIdx, subIdx, whenSec, nowAudioSec, runT
       : masterVel * sanitizeMetronomeMixValue(mix.normal, DEFAULT_METRONOME_MIX.normal) * 0.38;
     if (vel > 0.001) {
       const kind = resolveMetronomePercussionKind(getMetronomeSoundProfile(), beatState, subIdx);
-      audioEngine.triggerPercussion(kind, whenSec, Math.min(1, vel));
+      audioEngine.triggerPercussion(kind, whenSec, Math.min(1, vel), null, "metronome");
     }
   }
 
@@ -303,6 +320,7 @@ function stopMetronome() {
     _metroRuntime.intervalId = null;
   }
   clearPendingMetronomeVisualTimers();
+  audioEngine?.cancelPendingPercussion?.("metronome");
   _metroRuntime.activeBeatIndex = -1;
   if (state?.metronome) {
     state.metronome.running = false;
@@ -375,11 +393,12 @@ function setMetronomeBpm(nextBpm, options = {}) {
   if (state.metronome?.running) {
     const nowAudio = (typeof audioEngine !== "undefined" && typeof audioEngine.getAudioTime === "function") ? audioEngine.getAudioTime() : 0;
     const secPerStep = getMetronomeShortestStepSec(normalizeMetronomeSubdivision(state.metronome.subdivision), clamped);
-    if (_metroRuntime.nextNoteTime > nowAudio + secPerStep) {
-      _metroRuntime.nextNoteTime = nowAudio + secPerStep;
-    }
-    if (options.reschedule) {
-      scheduleMetronomeLoop();
+    const needsPullIn = _metroRuntime.nextNoteTime > nowAudio + secPerStep;
+    if (options.reschedule || needsPullIn) {
+      resetMetronomePendingSchedule({ resetToNow: false });
+      if (options.reschedule) {
+        scheduleMetronomeLoop();
+      }
     }
   }
   return clamped;
@@ -541,6 +560,10 @@ function setMetronomeBeatCount(nextCount) {
   state.metronome.activeProfileId = null;
   if (_metroRuntime.currentBeatIndex >= targetCount) _metroRuntime.currentBeatIndex = 0;
   if (_metroRuntime.activeBeatIndex >= targetCount) _metroRuntime.activeBeatIndex = 0;
+  if (state.metronome?.running) {
+    resetMetronomePendingSchedule({ resetToNow: false });
+    scheduleMetronomeLoop();
+  }
   renderMetronomeBeatGrid();
   renderMetronomeProfiles();
   return cur.length;
@@ -551,7 +574,12 @@ function applyMetronomeMeterPreset(beatCount) {
   state.metronome.beats = getDefaultMeterBeats(n);
   state.metronome.activeProfileId = null;
   _metroRuntime.currentBeatIndex = 0;
+  _metroRuntime.currentSubIndex = 0;
   _metroRuntime.activeBeatIndex = -1;
+  if (state.metronome?.running) {
+    resetMetronomePendingSchedule({ resetToNow: true });
+    scheduleMetronomeLoop();
+  }
   renderMetronomeBeatGrid();
   renderMetronomeProfiles();
   return state.metronome.beats.slice();
@@ -561,6 +589,10 @@ function setMetronomeSubdivision(sub) {
   const valid = normalizeMetronomeSubdivision(sub);
   state.metronome.subdivision = valid;
   _metroRuntime.currentSubIndex = 0;
+  if (state.metronome?.running) {
+    resetMetronomePendingSchedule({ resetToNow: false });
+    scheduleMetronomeLoop();
+  }
   renderMetronomeBeatGrid();
   renderMetronomeProfiles();
   return valid;

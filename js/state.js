@@ -62,7 +62,7 @@ class AppState {
       singIntervalDifficulty: 1,   // „Intervalle treffen“ (gleiche Stufen wie die Intervall-Übungen, ohne „Frei“)
       singIntervalDirection: "up", // "up" | "down" | "mixed"
       singDegreeDifficulty: 1,     // „Stufen treffen“
-      singMatchAutoNext: true,     // Nach einem Treffer automatisch die nächste Aufgabe vorspielen
+      singMatchAutoNext: initialVisual.autoNextAfterCorrect, // Nach einem Treffer automatisch die nächste Aufgabe vorspielen
       midiIntervalDifficulty: 1,   // „Intervalle spielen“ (MIDI)
       midiIntervalDirection: "up", // "up" | "down" | "mixed"
       midiChordDifficulty: 1,      // „Akkorde greifen“ (MIDI)
@@ -855,6 +855,12 @@ function applyThemeAndAppearance() {
   if (typeof refreshAllVisibleMascotsForTheme === "function") {
     refreshAllVisibleMascotsForTheme();
   }
+  if (typeof invalidateSingMatchColors === "function") {
+    invalidateSingMatchColors();
+    if (state.currentView === "exercise" && typeof isSingMatchExercise === "function" && isSingMatchExercise(state.currentExercise) && typeof drawSingMatchTrace === "function") {
+      drawSingMatchTrace();
+    }
+  }
 
   const activeMeta = customEntry?.paletteMeta || (THEME_PALETTE_META[theme] || THEME_PALETTE_META.waldlichtung)[effective];
   const metaEl = typeof document !== "undefined" ? document.getElementById("metaThemeColor") : null;
@@ -1112,7 +1118,9 @@ function syncAutoNextControls() {
     const modeAutoNextMap = {
       melody: state.settings.melodyAutoNext,
       "rhythm-dictation": state.settings.rhythmDictationAutoNext,
-      "rhythm-tap": state.settings.rhythmTapAutoNext
+      "rhythm-tap": state.settings.rhythmTapAutoNext,
+      "sing-interval": state.settings.singMatchAutoNext,
+      "sing-degree": state.settings.singMatchAutoNext
     };
     if (Object.prototype.hasOwnProperty.call(modeAutoNextMap, state.settings.mode)) {
       loopBtn.classList.toggle("btn-active", Boolean(modeAutoNextMap[state.settings.mode]));
@@ -1243,6 +1251,7 @@ function setAutoNextPreference(nextEnabled) {
   state.settings.melodyAutoNext = enabled;
   state.settings.rhythmDictationAutoNext = enabled;
   state.settings.rhythmTapAutoNext = enabled;
+  state.settings.singMatchAutoNext = enabled;
   saveVisualPrefs(
     state.settings.appearance,
     state.settings.theme,

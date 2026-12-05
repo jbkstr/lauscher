@@ -446,9 +446,18 @@ function buildSoundstageArrangement(styleId, rootOffset = 0, trackPans = {}, tar
 const SOUNDSTAGE_STYLES = ["soul-funk", "acoustic-pop", "jazz-bossa", "chamber-pop"];
 const SOUNDSTAGE_KEY_OFFSETS = [-3, -2, 0, 2, 3, 5];
 
+function shuffleSoundstageList(list) {
+  const arr = Array.isArray(list) ? list.slice() : [];
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
 function pickDistinctPanValues(count, pool, excludeValues = [], minDist = 0.3) {
   const chosen = [];
-  const shuffled = pool.slice().sort(() => Math.random() - 0.5);
+  const shuffled = shuffleSoundstageList(pool);
   for (const val of shuffled) {
     if (chosen.length >= count) break;
     const okExclude = excludeValues.every(ex => Math.abs(val - ex) >= minDist);
@@ -475,7 +484,7 @@ function generateProdSoundstageExercise() {
   // In Stufe 1: 4 Spuren insgesamt (Drums + 3 melodische/Perc-Spuren) für klare Ortung
   let activeTracksIds;
   if (lvl === 1) {
-    const core = queryableTracks.filter(t => t.id !== "bass").sort(() => Math.random() - 0.5).slice(0, 3);
+    const core = shuffleSoundstageList(queryableTracks.filter(t => t.id !== "bass")).slice(0, 3);
     activeTracksIds = ["drums", "bass", ...core.map(t => t.id)];
   } else {
     activeTracksIds = probe.tracks.map(t => t.id);
@@ -557,7 +566,7 @@ function generateProdSoundstageExercise() {
   } else {
     // Stufe 4: 3 Instrumente gleichzeitig auf das 7-Zonen-Raster mappen
     const zones = SOUNDSTAGE_ZONES_7;
-    const picked = preferredTargets.slice().sort(() => Math.random() - 0.5).slice(0, 3);
+    const picked = shuffleSoundstageList(preferredTargets).slice(0, 3);
     const pickedPans = pickDistinctPanValues(picked.length, zones.map(z => z.pan), [], 0.28);
 
     picked.forEach((t, idx) => {
@@ -1186,7 +1195,7 @@ function finalizeSoundstageCorrect(ex, btnEl = null, inputEvent = null, customFe
 
 function handleSoundstageZoneAnswer(zoneKey, btnEl, inputEvent = null) {
   const ex = state.currentExercise;
-  if (!ex || ex.type !== "prod-soundstage" || ex.solved) return;
+  if (!ex || ex.type !== "prod-soundstage" || ex.solved || ex.isSolved) return;
 
   if (state.exam?.active && typeof handleExamChoiceAnswer === "function") {
     handleExamChoiceAnswer(ex, zoneKey, btnEl);

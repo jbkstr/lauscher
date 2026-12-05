@@ -209,6 +209,7 @@ function captureCurrentExerciseAsMix(customTitle = "") {
   else if (mode === "rhythm-groove") level = state.settings.rhythmGrooveDifficulty;
   else if (mode === "prod-tone") level = state.settings.prodToneDifficulty;
   else if (mode === "prod-eq-noise") level = state.settings.prodEqNoiseDifficulty;
+  else if (mode === "prod-soundstage") level = state.settings.prodSoundstageDifficulty;
   else if (mode === "intonation") level = state.settings.intonationDifficulty;
   else if (mode === "modes-scale") level = state.settings.modesScaleDifficulty;
   else if (mode === "modes-char") level = state.settings.modesCharDifficulty;
@@ -248,7 +249,7 @@ function deleteProfileMix(mixId) {
   state.profile.mixes = mixes.filter(m => m.id !== mixId);
   saveUserProfile(state.profile);
   renderProfileMixes();
-  showUndoToast(tf("Mix „{name}“ gelöscht.", "Mix “{name}” deleted.", { name: removed.name || "" }), () => {
+  showUndoToast(tf("Mix „{name}“ gelöscht.", "Mix “{name}” deleted.", { name: removed.title || "" }), () => {
     const current = state.profile.mixes || [];
     if (current.some(m => m.id === removed.id)) return;
     const next = current.slice();
@@ -2906,6 +2907,7 @@ function performFullAppReset() {
   state.settings.melodyAutoNext = true;
   state.settings.rhythmDictationAutoNext = true;
   state.settings.rhythmTapAutoNext = true;
+  state.settings.singMatchAutoNext = true;
   state.settings.onboardingDone = false;
   state.settings.explorerMode = false;
   state.settings.explorerPinHash = "";

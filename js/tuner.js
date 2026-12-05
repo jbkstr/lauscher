@@ -74,7 +74,7 @@ const _tuner = {
   ctx: null, stream: null, source: null, filterNodes: [], analyser: null, sink: null,
   nativeActive: false, nativeSampleRate: 0, nativeSource: "", nativeSeq: -1, nativePending: false,
   activeSampleRate: 0, windowSize: TUNER_CONFIG.windowSize, bluetoothMic: false,
-  running: false, starting: false, rafId: 0, lastHopAt: 0, lastFrameAt: 0,
+  running: false, starting: false, startGen: 0, rafId: 0, lastHopAt: 0, lastFrameAt: 0,
   // Wiederverwendete TypedArrays für GC-freien Audio-Analyse-Loop
   timeBuf: null, filteredBuf: null, freqBuf: null, work: null, nsdf: null,
   fftRe: null, fftIm: null, fftWin: null, fftMag: null, fftBitRev: null, fftSizeWork: 0,
@@ -1568,6 +1568,8 @@ async function startTunerSession() {
     return;
   }
   _tuner.starting = true;
+  const gen = ++_tuner.startGen;
+  const isStartCancelled = () => gen !== _tuner.startGen || state.currentView !== "tuner" || (typeof document !== "undefined" && Boolean(document.hidden));
   syncTunerStartButton();
   setTunerBluetoothNotice(false);
   setTunerStatus(tr("Mikrofon wird gestartet …", "Starting microphone …"));
@@ -1579,8 +1581,8 @@ async function startTunerSession() {
     if (nativePlugin) {
       try {
         const info = await nativePlugin.start();
-        if (state.currentView !== "tuner") {
-          nativePlugin.stop?.().catch(() => {});
+        if (isStartCancelled()) {
+          try { nativePlugin.stop?.()?.catch?.(() => {}); } catch (_) {}
           return;
         }
         const sr = Number(info?.sampleRate) || 48000;
@@ -1612,6 +1614,7 @@ async function startTunerSession() {
         _tuner.rafId = requestAnimationFrame(tunerLoop);
         return;
       } catch (nativeErr) {
+        if (isStartCancelled()) return;
         const code = String(nativeErr?.code || nativeErr?.message || "");
         if (/PERMISSION_DENIED|denied/i.test(code)) {
           const permErr = new Error(code);
@@ -1632,7 +1635,7 @@ async function startTunerSession() {
     if (!ctx || ctx.state === "closed") throw new Error("No AudioContext");
     const { stream, bluetoothMic } = await requestRawTunerMediaStream();
     pendingStream = stream;
-    if (state.currentView !== "tuner") {
+    if (isStartCancelled()) {
       return;
     }
     // resume() kann auf iOS hängen bzw. der Kontext "interrupted" sein → mit Zeitlimit abwarten
@@ -1642,8 +1645,8 @@ async function startTunerSession() {
         new Promise(resolve => setTimeout(resolve, 1500))
       ]);
     }
-    // Während des Wartens verlassen: Stream schließt der finally-Block
-    if (state.currentView !== "tuner") {
+    // Während des Wartens verlassen oder gestoppt: Stream schließt der finally-Block
+    if (isStartCancelled()) {
       return;
     }
     if (ctx.state !== "running") {
@@ -1713,6 +1716,9 @@ async function startTunerSession() {
     if (!_tuner.running) {
       setTunerCaptureSession(false);
     }
+    if (isStartCancelled()) {
+      return;
+    }
     if (name === "NotAllowedError" || name === "SecurityError") {
       setTunerStatus(tr("Mikrofon-Zugriff verweigert – bitte in den Browser- bzw. App-Einstellungen erlauben.", "Microphone access denied — please allow it in your browser or app settings."), "warn");
     } else if (name === "NotFoundError" || name === "OverconstrainedError") {
@@ -1721,12 +1727,14 @@ async function startTunerSession() {
       setTunerStatus(tr("Das Mikrofon konnte nicht gestartet werden.", "The microphone could not be started."), "warn");
     }
   } finally {
-    // Ansicht während des Starts verlassen: offenes Mikrofon wieder schließen
+    // Ansicht während des Starts verlassen oder gestoppt: offenes Mikrofon wieder schließen
     if (pendingStream) {
       try { pendingStream.getTracks().forEach(t => t.stop()); } catch (_) {}
       if (!_tuner.running) setTunerCaptureSession(false);
     }
-    _tuner.starting = false;
+    if (gen === _tuner.startGen) {
+      _tuner.starting = false;
+    }
     syncTunerStartButton();
   }
 }
@@ -1771,11 +1779,13 @@ function releaseTunerMicStream() {
 }
 
 function stopTunerSession() {
+  _tuner.startGen += 1;
   _tuner.openDropdown = null;
   if (_tuner.rafId) cancelAnimationFrame(_tuner.rafId);
   _tuner.rafId = 0;
-  const wasRunning = _tuner.running;
+  const wasRunning = _tuner.running || _tuner.starting;
   _tuner.running = false;
+  _tuner.starting = false;
   releaseTunerMicStream();
   stopTunerReference();
   releaseTunerWakeLock();
@@ -2422,7 +2432,7 @@ function bindTunerControls() {
   root._tunerBound = true;
 
   document.getElementById("tunerStartBtn")?.addEventListener("click", () => {
-    if (_tuner.running) stopTunerSession();
+    if (_tuner.running || _tuner.starting) stopTunerSession();
     else startTunerSession();
   });
   document.addEventListener("click", (e) => {
@@ -2526,6 +2536,6 @@ function bindTunerControls() {
     });
   }
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden && _tuner.running) stopTunerSession();
+    if (document.hidden && (_tuner.running || _tuner.starting)) stopTunerSession();
   });
 }

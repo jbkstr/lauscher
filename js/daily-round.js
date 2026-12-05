@@ -98,16 +98,16 @@ function getDailyRoundNodeKey(mode, level) {
 function parseDailyRoundNodeKey(key) {
   const parts = String(key || "").split(":");
   const mode = parts[0];
-  if (!isDailyRoundMode(mode)) return null;
+  if (!isDailyRoundModeAllowed(mode)) return null;
   const level = parseInt(parts[1], 10);
-  if (!DAILY_ROUND_MODE_LEVELS[mode].includes(level)) return null;
+  if (!getDailyRoundAllowedLevels(mode).includes(level)) return null;
   if (isCadenceRoundMode(mode) && parts[2] !== "last") return null;
   if (!isCadenceRoundMode(mode) && parts.length !== 2) return null;
   return { mode, level };
 }
 
 function makeDailyRoundTarget(mode, level, extra = {}) {
-  if (!isDailyRoundMode(mode) || !DAILY_ROUND_MODE_LEVELS[mode].includes(level)) return null;
+  if (!isDailyRoundModeAllowed(mode) || !getDailyRoundAllowedLevels(mode).includes(level)) return null;
   return { mode, level, nodeKey: getDailyRoundNodeKey(mode, level), ...extra };
 }
 
@@ -135,19 +135,37 @@ function getDailyRoundAllowedCategories() {
 function isDailyRoundModeAllowed(mode) {
   if (!isDailyRoundMode(mode)) return false;
   const cat = getCategoryForMode(mode);
-  return getDailyRoundAllowedCategories().includes(cat);
+  if (!getDailyRoundAllowedCategories().includes(cat)) return false;
+  if (typeof isModeAllowedInExplorerMix === "function" && !isModeAllowedInExplorerMix(mode)) return false;
+  return true;
+}
+
+function getDailyRoundAllowedLevels(mode) {
+  if (!isDailyRoundModeAllowed(mode)) return [];
+  const raw = DAILY_ROUND_MODE_LEVELS[mode] || [];
+  if (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled()) {
+    const filtered = typeof getExplorerAllowedLevelsForMix === "function"
+      ? getExplorerAllowedLevelsForMix(mode, raw)
+      : raw;
+    const maxLvl = typeof EXPLORER_MODE_POLICY === "object"
+      ? EXPLORER_MODE_POLICY.maxLevelsByMode?.[mode]
+      : null;
+    if (typeof maxLvl !== "number") return [];
+    return filtered.filter(lvl => Number(lvl) <= maxLvl);
+  }
+  return raw;
 }
 
 /** Aktuelle Stufe einer Übung aus den Einstellungen (bzw. dem Übungsstand), falls gültig */
 function getDailyRoundCurrentLevel(mode, settings = state?.settings) {
   const levelKey = getDailyRoundLevelKey(mode);
   const lvl = parseInt(settings?.[levelKey], 10);
-  return DAILY_ROUND_MODE_LEVELS[mode]?.includes(lvl) ? lvl : null;
+  return getDailyRoundAllowedLevels(mode).includes(lvl) ? lvl : null;
 }
 
 /** Erste noch nicht sichere Stufe einer Übung in Lern-Reihenfolge (null = alles sicher) */
 function getDailyRoundNextLevel(mode) {
-  const levels = DAILY_ROUND_MODE_LEVELS[mode] || [];
+  const levels = getDailyRoundAllowedLevels(mode);
   return levels.find(lvl => getPracticeNodeStatus(getDailyRoundNodeKey(mode, lvl)) !== "mastered") ?? null;
 }
 
@@ -229,9 +247,12 @@ function pickDailyRoundWarmupTarget(entries, exclude) {
   }
   const cats = getDailyRoundCategoryQueue();
   for (const cat of cats) {
-    const mode = DAILY_ROUND_CATEGORY_MODES[cat][0];
-    const target = makeDailyRoundTarget(mode, DAILY_ROUND_MODE_LEVELS[mode][0]);
-    if (target) return target;
+    const modes = (DAILY_ROUND_CATEGORY_MODES[cat] || []).filter(isDailyRoundModeAllowed);
+    for (const mode of modes) {
+      const levels = getDailyRoundAllowedLevels(mode);
+      const target = levels.length ? makeDailyRoundTarget(mode, levels[0]) : null;
+      if (target) return target;
+    }
   }
   return null;
 }
@@ -250,7 +271,7 @@ function pickDailyRoundImpulseTarget(entries, usedModes) {
   const practicedModes = new Set(entries.map(e => e.mode));
   const candidates = [];
   getDailyRoundCategoryQueue().forEach(cat => {
-    const modes = DAILY_ROUND_CATEGORY_MODES[cat] || [];
+    const modes = (DAILY_ROUND_CATEGORY_MODES[cat] || []).filter(isDailyRoundModeAllowed);
     modes.forEach((mode, idx) => {
       if (usedModes.has(mode)) return;
       if (idx > 0 && !practicedModes.has(modes[idx - 1])) return;

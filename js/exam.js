@@ -649,6 +649,7 @@ function applyExamLevelSettings(preset, targetMode, overrideDifficulty = null) {
   state.settings.melodyAutoNext = false;
   state.settings.rhythmDictationAutoNext = false;
   state.settings.rhythmTapAutoNext = false;
+  state.settings.singMatchAutoNext = false;
   state.settings.randomBpm = false;
   const stdBpm = getDefaultExerciseBpm(targetMode);
   state.settings.bpm = stdBpm;
@@ -1300,6 +1301,11 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
 
   if (exam.feedbackMode === "blind") {
     btnElement?.classList.add("exam-choice-recorded");
+    if (ex.type === "prod-soundstage") {
+      document.querySelectorAll("#soundstageControlWrap [data-ss-zone]").forEach(el => {
+        el.disabled = true;
+      });
+    }
     if (document.getElementById("centralStageCard")) {
       setCentralStageMode("stage-playing");
       updateStageMascot("listening");
@@ -1329,6 +1335,16 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     document.getElementById("stageSubtext").textContent = tr("KNAPP DANEBEN", "NOT QUITE");
   }
 
+  if (ex.type === "prod-soundstage") {
+    ex.solved = true;
+    if (!isCorrect) {
+      if (!Array.isArray(ex.wrongZoneKeys)) ex.wrongZoneKeys = [];
+      if (!ex.wrongZoneKeys.includes(selectedKey)) ex.wrongZoneKeys.push(selectedKey);
+    }
+    if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+    if (typeof renderSoundstageAnswerUI === "function") renderSoundstageAnswerUI(ex);
+  }
+
   document.getElementById("stageMainText").textContent = ex.targetItem.roman || ex.targetItem.symbol;
   document.getElementById("stageFunctionText").textContent = ex.targetItem.label;
 
@@ -1337,8 +1353,10 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     if (i === ex.targetIndex || (revealAllNonRef && bar.key !== "ref")) {
       const card = document.getElementById(`barCard_${i}`);
       if (card) {
-        card.querySelector(".bar-roman").textContent = ex.targetItem.displayMain || ex.targetItem.roman || ex.targetItem.symbol;
-        card.querySelector(".bar-label").textContent = ex.type === "chord-inversions" ? (bar.short || ex.targetItem.short) : ex.targetItem.short;
+        const romanEl = card.querySelector(".bar-roman");
+        if (romanEl) romanEl.textContent = ex.targetItem.displayMain || ex.targetItem.roman || ex.targetItem.symbol;
+        const labelEl = card.querySelector(".bar-label");
+        if (labelEl) labelEl.textContent = ex.type === "chord-inversions" ? (bar.short || ex.targetItem.short) : ex.targetItem.short;
         card.classList.remove("bar-target");
         card.classList.add("bar-active");
       }

@@ -121,6 +121,24 @@ function isProgressHintsEnabled() {
   return state?.profile?.showProgressHints !== false;
 }
 
+function getFocusScopeAllowedLevels(cfg) {
+  if (!cfg || !Array.isArray(cfg.levels)) return [];
+  if (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled()) {
+    if (typeof isModeAllowedInExplorerMix === "function" && !isModeAllowedInExplorerMix(cfg.mode)) {
+      return [];
+    }
+    const maxLvl = typeof EXPLORER_MODE_POLICY === "object"
+      ? EXPLORER_MODE_POLICY.maxLevelsByMode?.[cfg.mode]
+      : null;
+    if (typeof maxLvl !== "number") return [];
+    const filtered = typeof getExplorerAllowedLevelsForMix === "function"
+      ? getExplorerAllowedLevelsForMix(cfg.mode, cfg.levels)
+      : cfg.levels;
+    return filtered.filter(lvl => Number(lvl) <= maxLvl);
+  }
+  return cfg.levels;
+}
+
 // ---------- „Gerade knifflig“ ----------
 /**
  * Die stärksten Verwechslungs-Paare (beide Richtungen zusammengezählt), höchstes zuerst:
@@ -135,6 +153,7 @@ function getTrickySpots(limit = 3, minScore = TRICKY_MIN_SCORE) {
     const cfg = getFocusScopeConfig(scope);
     const bucket = all[scope];
     if (!cfg || !bucket || typeof bucket !== "object") return;
+    if (!getFocusScopeAllowedLevels(cfg).length) return;
     const pairs = new Map();
     Object.keys(bucket).forEach(pairKey => {
       const [target, chosen] = pairKey.split(">");
@@ -195,6 +214,8 @@ function getTrickySpotPairText(labels) {
 function getFocusDrillLevel(scope, keys) {
   const cfg = getFocusScopeConfig(scope);
   if (!cfg || !Array.isArray(keys) || keys.length !== 2) return null;
+  const allowedLevels = getFocusScopeAllowedLevels(cfg);
+  if (!allowedLevels.length) return null;
   const hasBoth = lvl => {
     try {
       const pool = cfg.pool(lvl) || [];
@@ -205,8 +226,8 @@ function getFocusDrillLevel(scope, keys) {
   };
   const current = parseInt(state?.settings?.[cfg.setting], 10);
   const isSameMode = state?.settings?.mode === cfg.mode;
-  if (isSameMode && cfg.levels.includes(current) && hasBoth(current)) return current;
-  const found = cfg.levels.find(hasBoth);
+  if (isSameMode && allowedLevels.includes(current) && hasBoth(current)) return current;
+  const found = allowedLevels.find(hasBoth);
   return found ?? null;
 }
 

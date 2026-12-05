@@ -677,7 +677,7 @@ function renderMelodyRhythmPicker(ex = state.currentExercise) {
   const idx = Math.min(ex.melodyStep || 0, tot - 1);
   const slot = slots[idx];
   const isExam = Boolean(state.exam?.active);
-  const examLocked = isExam && Boolean(state.exam?.answered);
+  const examLocked = isExam && Boolean(state.exam?.currentAnswered);
   const solvedAll = Boolean(state.melodyCompleted) || examLocked;
 
   let statusText = tf("Ton {n} / {tot}: Reihenfolge egal", "Note {n} / {tot}: Either order", { n: idx + 1, tot });

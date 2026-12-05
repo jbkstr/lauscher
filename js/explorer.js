@@ -348,7 +348,7 @@ function setExplorerMode(enabled, options = {}) {
     }
     // Falls die zuletzt gewählte Übung im Entdecker-Modus ausgeblendet ist, auf freundlichen Startpunkt setzen
     const curMode = state.settings.mode || "";
-    if (curMode.startsWith("prod-") || curMode.startsWith("modes-")) {
+    if (!isModeAllowedInExplorerMix(curMode)) {
       state.settings.mode = "interval-melodic";
       state.settings.intervalDifficulty = 1;
       if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
@@ -385,6 +385,8 @@ function setExplorerMode(enabled, options = {}) {
   if (typeof populateMixCreatorControls === "function") populateMixCreatorControls({ forceRepopulate: true });
   if (typeof renderHomeQuickMixBar === "function") renderHomeQuickMixBar();
   if (typeof renderHomeProfileGreeting === "function") renderHomeProfileGreeting();
+  if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
+  if (typeof renderSpaceTrickyList === "function") renderSpaceTrickyList();
   if (typeof state.updateQuickStartLabel === "function") state.updateQuickStartLabel();
 
   // Laufende Kategorie-/Werkzeugansicht aktualisieren oder bei ausgeblendeter Ansicht sauber nach Home

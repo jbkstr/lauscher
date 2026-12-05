@@ -442,6 +442,7 @@ function getCurrentExerciseLevelForMode(mode) {
   if (mode === "rhythm-groove") return s.rhythmGrooveDifficulty;
   if (mode === "prod-tone") return s.prodToneDifficulty;
   if (mode === "prod-eq-noise") return s.prodEqNoiseDifficulty;
+  if (mode === "prod-soundstage") return s.prodSoundstageDifficulty;
   if (mode === "intonation") return s.intonationDifficulty;
   if (mode === "modes-scale") return s.modesScaleDifficulty;
   if (mode === "modes-char") return s.modesCharDifficulty;
@@ -590,7 +591,7 @@ function buildHomeworkPayloadFromCurrentExercise() {
     bpm: homeworkModeSupportsBpm(mode) && state.hasManualExerciseBpm ? state.activeBpm : 0,
     cadencePos: s.cadencePos,
     keyMode: s.keyMode,
-    timeSignature: s.timeSignature,
+    timeSignature: s.timeSig,
     intervalCustomRoot: s.intervalCustomRoot,
     intervalCustomScale: s.intervalCustomScale,
     intervalCustomScope: s.intervalCustomScope,
@@ -678,7 +679,12 @@ function parseHomeworkHash(hashStr) {
 
   // Kurzform #mix=interval-melodic:2 (auch manuell leicht tippbar)
   if (stripped.startsWith("mix=")) {
-    const body = decodeURIComponent(stripped.slice(4)).trim();
+    let body;
+    try {
+      body = decodeURIComponent(stripped.slice(4)).trim();
+    } catch (_) {
+      return null;
+    }
     const parts = body.split(":");
     const mode = parts[0] || "";
     const level = parts[1] || "";
@@ -850,10 +856,15 @@ function formatHomeworkSummaryChips(hw) {
 
 function getHomeworkPitchClassName(pcStr) {
   const pc = parseInt(pcStr, 10);
-  const names = typeof getAppLanguage === "function" && getAppLanguage() === "de"
+  if (!Number.isInteger(pc) || pc < 0 || pc >= 12) return String(pcStr || "");
+  if (typeof formatDronePitchClass === "function") return formatDronePitchClass(pc);
+  const useGerman = typeof state !== "undefined" && state?.profile?.notation
+    ? state.profile.notation !== "intl"
+    : (typeof getAppLanguage === "function" && getAppLanguage() === "de");
+  const names = useGerman
     ? ["C", "Cis", "D", "Es", "E", "F", "Fis", "G", "As", "A", "B", "H"]
-    : ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
-  return Number.isInteger(pc) && pc >= 0 && pc < 12 ? names[pc] : String(pcStr || "");
+    : ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
+  return names[pc];
 }
 
 function applyHomeworkConfigAndLaunch(hw) {
@@ -900,7 +911,7 @@ function applyHomeworkConfigAndLaunch(hw) {
   if (isCadenceMode(mode)) {
     state.settings.cadencePos = clean.cadencePos === "random" ? "random" : "last";
     state.settings.keyMode = clean.keyMode || "fixed";
-    state.settings.timeSignature = clean.timeSignature || "4/4";
+    state.settings.timeSig = clean.timeSignature || "4/4";
   }
   if (mode === "solfege" && clean.level === 17) {
     state.settings.solfegeCustomKey = clean.solfegeCustomKey || "C";
@@ -1193,9 +1204,13 @@ function openHomeworkStartModal(hw) {
 
 function capturePendingHomeworkFromLocation() {
   if (typeof window === "undefined" || !window.location) return null;
-  const parsed = parseHomeworkHash(window.location.hash);
-  if (parsed) _pendingHomeworkFromUrl = parsed;
-  return parsed;
+  try {
+    const parsed = parseHomeworkHash(window.location.hash);
+    if (parsed) _pendingHomeworkFromUrl = parsed;
+    return parsed;
+  } catch (_) {
+    return null;
+  }
 }
 
 function consumePendingHomeworkIfAny() {

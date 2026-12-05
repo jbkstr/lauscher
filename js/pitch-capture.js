@@ -97,7 +97,7 @@ function startPitchCapture() {
 }
 
 async function startPitchCaptureInternal() {
-  if (typeof _tuner !== "undefined" && _tuner.running && typeof stopTunerSession === "function") {
+  if (typeof _tuner !== "undefined" && (_tuner.running || _tuner.starting) && typeof stopTunerSession === "function") {
     stopTunerSession();
   }
   const nativePlugin = typeof getNativeRawAudioTunerPlugin === "function" ? getNativeRawAudioTunerPlugin() : null;
