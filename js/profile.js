@@ -197,25 +197,7 @@ function launchProfileMix(mixId, returnView = state.currentView === "home" ? "ho
 
 function captureCurrentExerciseAsMix(customTitle = "") {
   const mode = state.settings.mode;
-  let level = 1;
-  if (isCadenceMode(mode)) level = state.settings.difficulty;
-  else if (isChordQualityMode(mode)) level = state.settings.chordDifficulty;
-  else if (mode === "chord-inversions") level = state.settings.chordInversionDifficulty;
-  else if (mode === "solfege") level = state.settings.solfegeDifficulty;
-  else if (mode === "melody") level = state.settings.melodyRange;
-  else if (mode === "rhythm-meter") level = state.settings.rhythmMeterDifficulty;
-  else if (mode === "rhythm-dictation") level = state.settings.rhythmDictationDifficulty;
-  else if (mode === "rhythm-tap") level = state.settings.rhythmTapDifficulty;
-  else if (mode === "rhythm-groove") level = state.settings.rhythmGrooveDifficulty;
-  else if (mode === "prod-tone") level = state.settings.prodToneDifficulty;
-  else if (mode === "prod-eq-noise") level = state.settings.prodEqNoiseDifficulty;
-  else if (mode === "prod-soundstage") level = state.settings.prodSoundstageDifficulty;
-  else if (mode === "intonation") level = state.settings.intonationDifficulty;
-  else if (mode === "modes-scale") level = state.settings.modesScaleDifficulty;
-  else if (mode === "modes-char") level = state.settings.modesCharDifficulty;
-  else if (mode === "modes-cadence") level = state.settings.modesCadenceDifficulty;
-  else if (isNotationMode(mode)) level = state.settings.notationDifficulty;
-  else level = state.settings.intervalDifficulty;
+  const level = getExerciseModeCurrentLevel(mode, state.settings);
 
   const mix = sanitizeMixEntry({
     id: `mix_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
@@ -228,7 +210,7 @@ function captureCurrentExerciseAsMix(customTitle = "") {
     melodyStyle: state.settings.melodyStyle,
     melodyPulse: state.settings.melodyPulse,
     notationKeyMode: isNotationMode(mode) ? normalizeNotationKeyMode(state.settings.notationKeyMode) : "none",
-    bpm: !mode.startsWith("prod-") && mode !== "intonation" && !mode.startsWith("modes-") && !isNotationMode(mode) && !isBlockChordMode(mode) && state.hasManualExerciseBpm ? state.activeBpm : 0
+    bpm: doesExerciseModeSupportBpm(mode) && state.hasManualExerciseBpm ? state.activeBpm : 0
   });
   if (!mix) return null;
 

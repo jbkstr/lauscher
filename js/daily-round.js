@@ -27,29 +27,13 @@ const DAILY_ROUND_WARMUP_MIN_RATE = 0.8;
 const DAILY_ROUND_WEAK_SCOPE_MIN = 1.5;
 const DAILY_ROUND_BLOCK_KINDS = ["refresh", "warmup", "polish", "impulse"];
 
-// Übungen der Tagesrunde (v1): ohne Zusatzgerät, eine klare Antwort pro Aufgabe, kurze Aufgaben.
+// Übungen der Tagesrunde (v1): aus EXERCISE_MODE_REGISTRY (js/catalogs.js) abgeleitet.
 // Stufen in sinnvoller Lern-Reihenfolge (Intervalle: Dur → Moll → chromatisch; ohne eigene Auswahl).
-const DAILY_ROUND_MODE_LEVELS = {
-  "interval-melodic":      [1, 2, 3, 4, 6, 7, 8, 9, 5],
-  "interval-melodic-down": [1, 2, 3, 4, 6, 7, 8, 9, 5],
-  "interval-harmonic":     [1, 2, 3, 4, 6, 7, 8, 9, 5],
-  "interval-drone":        [1, 2, 3, 4, 6, 7, 8, 9, 5],
-  "intonation":            [1, 2, 3, 4, 5],
-  "chord-arp-up":          [1, 2, 3, 4],
-  "chord-arp-down":        [1, 2, 3, 4],
-  "interval-chords":       [1, 2, 3, 4],
-  "chord-inversions":      [1, 2, 3],
-  "cadence":               [1, 2, 3, 4],
-  "cadence-minor":         [1, 2, 3, 4],
-  "solfege":               [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
-  "modes-scale":           [1, 2, 3],
-  "modes-char":            [1, 2, 3],
-  "modes-cadence":         [1, 2],
-  "rhythm-meter":          [1, 2, 3],
-  "rhythm-dictation":      [1, 2, 3, 4],
-  "prod-tone":             [1, 2, 3],
-  "prod-eq-noise":         [1, 2, 3]
-};
+const DAILY_ROUND_MODE_LEVELS = Object.fromEntries(
+  Object.entries(EXERCISE_MODE_REGISTRY)
+    .filter(([, spec]) => Array.isArray(spec.dailyRoundLevels))
+    .map(([mode, spec]) => [mode, spec.dailyRoundLevels.slice()])
+);
 
 // „Neuer Impuls“: Übungen je Kategorie in Lern-Reihenfolge. Eine spätere Übung kommt erst in Frage,
 // wenn die vorige schon einmal geübt wurde – so bleiben Einsteiger auf dem Einsteiger-Pfad.

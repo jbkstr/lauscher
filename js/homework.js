@@ -423,46 +423,15 @@ let _activeHomeworkShareData = null;
 let _activeHomeworkStartData = null;
 
 function getHomeworkValidLevelsForMode(mode) {
-  if (mode === "interval-custom") return [1];
-  const entry = MIX_MODE_CATALOG[mode] || SING_MATCH_MODE_CATALOG[mode] || MIDI_PLAY_MODE_CATALOG[mode];
-  return entry?.levels || [];
+  return getExerciseModeSpec(mode)?.levels || [];
 }
 
 function getCurrentExerciseLevelForMode(mode) {
-  const s = state?.settings;
-  if (!s) return 1;
-  if (isCadenceMode(mode)) return s.difficulty;
-  if (isChordQualityMode(mode)) return s.chordDifficulty;
-  if (mode === "chord-inversions") return s.chordInversionDifficulty;
-  if (mode === "solfege") return s.solfegeDifficulty;
-  if (mode === "melody") return s.melodyRange;
-  if (mode === "rhythm-meter") return s.rhythmMeterDifficulty;
-  if (mode === "rhythm-dictation") return s.rhythmDictationDifficulty;
-  if (mode === "rhythm-tap") return s.rhythmTapDifficulty;
-  if (mode === "rhythm-groove") return s.rhythmGrooveDifficulty;
-  if (mode === "prod-tone") return s.prodToneDifficulty;
-  if (mode === "prod-eq-noise") return s.prodEqNoiseDifficulty;
-  if (mode === "prod-soundstage") return s.prodSoundstageDifficulty;
-  if (mode === "intonation") return s.intonationDifficulty;
-  if (mode === "modes-scale") return s.modesScaleDifficulty;
-  if (mode === "modes-char") return s.modesCharDifficulty;
-  if (mode === "modes-cadence") return s.modesCadenceDifficulty;
-  if (isNotationMode(mode)) return s.notationDifficulty;
-  if (mode === "sing-interval") return s.singIntervalDifficulty;
-  if (mode === "sing-degree") return s.singDegreeDifficulty;
-  if (mode === "midi-interval") return s.midiIntervalDifficulty;
-  if (mode === "midi-chord") return s.midiChordDifficulty;
-  if (mode === "midi-scale") return s.midiScaleDifficulty;
-  if (mode === "interval-custom") return 1;
-  return s.intervalDifficulty;
+  return getExerciseModeCurrentLevel(mode, state?.settings);
 }
 
 function homeworkModeSupportsBpm(mode) {
-  if (!mode) return false;
-  if (mode.startsWith("prod-") || mode.startsWith("modes-") || mode === "intonation") return false;
-  if (isNotationMode(mode) || isBlockChordMode(mode)) return false;
-  if (isSingMatchMode(mode) || isMidiPlayMode(mode)) return false;
-  return true;
+  return doesExerciseModeSupportBpm(mode);
 }
 
 function sanitizeHomeworkPayload(raw) {

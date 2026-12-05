@@ -54,30 +54,12 @@ function getExerciseProgressNodeKey(btn) {
   return base.startsWith("melody:") && style ? `${base}:${style}` : base;
 }
 
-const PRACTICE_NODE_LEVEL_SETTING = {
-  "interval-melodic": "intervalDifficulty",
-  "interval-melodic-down": "intervalDifficulty",
-  "interval-harmonic": "intervalDifficulty",
-  "interval-drone": "intervalDifficulty",
-  "intonation": "intonationDifficulty",
-  "chord-arp-up": "chordDifficulty",
-  "chord-arp-down": "chordDifficulty",
-  "interval-chords": "chordDifficulty",
-  "chord-inversions": "chordInversionDifficulty",
-  "midi-chord": "midiChordDifficulty",
-  "midi-scale": "midiScaleDifficulty",
-  "solfege": "solfegeDifficulty",
-  "rhythm-meter": "rhythmMeterDifficulty",
-  "rhythm-dictation": "rhythmDictationDifficulty",
-  "rhythm-tap": "rhythmTapDifficulty",
-  "rhythm-groove": "rhythmGrooveDifficulty",
-  "prod-tone": "prodToneDifficulty",
-  "prod-eq-noise": "prodEqNoiseDifficulty",
-  "prod-soundstage": "prodSoundstageDifficulty",
-  "modes-scale": "modesScaleDifficulty",
-  "modes-char": "modesCharDifficulty",
-  "modes-cadence": "modesCadenceDifficulty"
-};
+// Abgeleitet aus der zentralen EXERCISE_MODE_REGISTRY (js/catalogs.js)
+const PRACTICE_NODE_LEVEL_SETTING = Object.fromEntries(
+  Object.entries(EXERCISE_MODE_REGISTRY)
+    .filter(([, spec]) => Boolean(spec.practiceNodeLevelKey))
+    .map(([mode, spec]) => [mode, spec.practiceNodeLevelKey])
+);
 
 /**
  * Fortschritts-Schlüssel der gerade eingestellten Übung – muss zu getExerciseProgressNodeKey(btn) passen

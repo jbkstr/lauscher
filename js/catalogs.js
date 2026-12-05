@@ -1631,60 +1631,274 @@ function toggleProfileAccessoryValue(currentList, nextKey) {
   else set.add(nextKey);
   return validOrder.filter(k => set.has(k));
 }
-const MIX_MODE_CATALOG = {
-  "cadence":               { label: "Kadenzen",                     levels: [1, 2, 3, 4] },
-  "cadence-minor":         { label: "Kadenzen (Moll)",              levels: [1, 2, 3, 4] },
-  "interval-melodic":      { label: "Intervalle (Aufwärts)",          levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
-  "interval-melodic-down": { label: "Intervalle (Abwärts)",           levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
-  "interval-harmonic":     { label: "Intervalle (Gleichz.)",          levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
-  "interval-drone":        { label: "Intervalle (Grundton-Fläche)",   levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
-  "intonation":            { label: "Intonation (zu hoch / zu tief)", levels: [1, 2, 3, 4, 5] },
-  "chord-arp-up":          { label: "Akkorde (Arpeggio ↗)",         levels: [1, 2, 3, 4] },
-  "chord-arp-down":        { label: "Akkorde (Arpeggio ↘)",         levels: [1, 2, 3, 4] },
-  "interval-chords":       { label: "Akkorde (Gleichz.)",           levels: [1, 2, 3, 4] },
-  "chord-inversions":      { label: "Akkordumkehrungen",            levels: [1, 2, 3] },
-  "solfege":               { label: "Solfège",                      levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17] },
-  "melody":                { label: "Melodie-Phrasen",              levels: ["do-fa", "sol-do", "full"] },
-  "rhythm-meter":          { label: "Rhythmus • Taktart",           levels: [1, 2, 3] },
-  "rhythm-dictation":      { label: "Rhythmus • Diktat",            levels: [1, 2, 3, 4] },
-  "rhythm-tap":            { label: "Rhythmus • Nachklopfen",       levels: [1, 2, 3, 4] },
-  "rhythm-groove":         { label: "Rhythmus • Groove",            levels: [1, 2, 3, 4] },
-  "prod-tone":             { label: "Frequenzen • Reinton",          levels: [1, 2, 3] },
-  "prod-eq-noise":         { label: "EQ • Boost im Noise",           levels: [1, 2, 3] },
-  "prod-soundstage":       { label: "Stereobild & Panorama",         levels: [1, 2, 3, 4] },
-  "modes-scale":           { label: "Modi • Tonleitern erkennen",   levels: [1, 2, 3] },
-  "modes-char":            { label: "Modi • Charakterton",          levels: [1, 2, 3] },
-  "modes-cadence":         { label: "Modi • Kadenzen & Akkordpendel",      levels: [1, 2] },
-  "notation-treble":       { label: "Notation • Violinschlüssel",   levels: [1, 2, 3, 4] },
-  "notation-bass":         { label: "Notation • Bassschlüssel",     levels: [1, 2, 3, 4] },
-  "notation-alto":         { label: "Notation • Altschlüssel",      levels: [1, 2, 3, 4] },
-  "notation-mixed":        { label: "Notation • Schlüssel-Mix",     levels: [1, 2, 3, 4] },
-  "notation-grand":        { label: "Notation • Doppelsystem",      levels: [1, 2, 3, 4, 5] },
-  "notation-chords":       { label: "Notation • Akkorde lesen",     levels: [1, 2, 3, 4] },
-  "notation-symbols":      { label: "Notation • Symbole & Begriffe", levels: [1, 2, 3, 4, 5] }
-};
+// Zentrale deklarative Registry für alle Übungsmodi (Single Source of Truth).
+// Daraus werden MIX_MODE_CATALOG, SING_MATCH_MODE_CATALOG, MIDI_PLAY_MODE_CATALOG, MODE_CATEGORY_MAP,
+// PRACTICE_LEVEL_KEYS, PRACTICE_NODE_LEVEL_SETTING, EXPLORER_MODE_POLICY.maxLevelsByMode und
+// DAILY_ROUND_MODE_LEVELS automatisch abgeleitet – verhindert „vergessener Modus“-Bugs.
+const EXERCISE_MODE_REGISTRY = Object.freeze({
+  "cadence": Object.freeze({
+    label: "Kadenzen", category: "cadence", kind: "mix",
+    levelSettingKey: "difficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+  }),
+  "cadence-minor": Object.freeze({
+    label: "Kadenzen (Moll)", category: "cadence", kind: "mix",
+    levelSettingKey: "difficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+  }),
+  "interval-melodic": Object.freeze({
+    label: "Intervalle (Aufwärts)", category: "interval", kind: "mix",
+    levelSettingKey: "intervalDifficulty", practiceNodeLevelKey: "intervalDifficulty",
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), supportsBpm: true,
+    explorerMaxLevel: 3, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 6, 7, 8, 9, 5])
+  }),
+  "interval-melodic-down": Object.freeze({
+    label: "Intervalle (Abwärts)", category: "interval", kind: "mix",
+    levelSettingKey: "intervalDifficulty", practiceNodeLevelKey: "intervalDifficulty",
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), supportsBpm: true,
+    explorerMaxLevel: 3, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 6, 7, 8, 9, 5])
+  }),
+  "interval-harmonic": Object.freeze({
+    label: "Intervalle (Gleichz.)", category: "interval", kind: "mix",
+    levelSettingKey: "intervalDifficulty", practiceNodeLevelKey: "intervalDifficulty",
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), supportsBpm: true,
+    explorerMaxLevel: 3, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 6, 7, 8, 9, 5])
+  }),
+  "interval-drone": Object.freeze({
+    label: "Intervalle (Grundton-Fläche)", category: "interval", kind: "mix",
+    levelSettingKey: "intervalDifficulty", practiceNodeLevelKey: "intervalDifficulty",
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 6, 7, 8, 9, 5])
+  }),
+  "intonation": Object.freeze({
+    label: "Intonation (zu hoch / zu tief)", category: "interval", kind: "mix",
+    levelSettingKey: "intonationDifficulty", practiceNodeLevelKey: "intonationDifficulty",
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 5])
+  }),
+  "chord-arp-up": Object.freeze({
+    label: "Akkorde (Arpeggio ↗)", category: "chords", kind: "mix",
+    levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+  }),
+  "chord-arp-down": Object.freeze({
+    label: "Akkorde (Arpeggio ↘)", category: "chords", kind: "mix",
+    levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+  }),
+  "interval-chords": Object.freeze({
+    label: "Akkorde (Gleichz.)", category: "chords", kind: "mix",
+    levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+  }),
+  "chord-inversions": Object.freeze({
+    label: "Akkordumkehrungen", category: "chords", kind: "mix",
+    levelSettingKey: "chordInversionDifficulty", practiceNodeLevelKey: "chordInversionDifficulty",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2, 3])
+  }),
+  "solfege": Object.freeze({
+    label: "Solfège", category: "solfege", kind: "mix",
+    levelSettingKey: "solfegeDifficulty", practiceNodeLevelKey: "solfegeDifficulty",
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]), supportsBpm: true,
+    explorerMaxLevel: 4, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])
+  }),
+  "melody": Object.freeze({
+    label: "Melodie-Phrasen", category: "melody", kind: "mix",
+    levelSettingKey: "melodyRange", practiceNodeLevelKey: null,
+    levels: Object.freeze(["do-fa", "sol-do", "full"]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "rhythm-meter": Object.freeze({
+    label: "Rhythmus • Taktart", category: "rhythm", kind: "mix",
+    levelSettingKey: "rhythmMeterDifficulty", practiceNodeLevelKey: "rhythmMeterDifficulty",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3])
+  }),
+  "rhythm-dictation": Object.freeze({
+    label: "Rhythmus • Diktat", category: "rhythm", kind: "mix",
+    levelSettingKey: "rhythmDictationDifficulty", practiceNodeLevelKey: "rhythmDictationDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: 1, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+  }),
+  "rhythm-tap": Object.freeze({
+    label: "Rhythmus • Nachklopfen", category: "rhythm", kind: "mix",
+    levelSettingKey: "rhythmTapDifficulty", practiceNodeLevelKey: "rhythmTapDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: 2, dailyRoundLevels: null
+  }),
+  "rhythm-groove": Object.freeze({
+    label: "Rhythmus • Groove", category: "rhythm", kind: "mix",
+    levelSettingKey: "rhythmGrooveDifficulty", practiceNodeLevelKey: "rhythmGrooveDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "prod-tone": Object.freeze({
+    label: "Frequenzen • Reinton", category: "production", kind: "mix",
+    levelSettingKey: "prodToneDifficulty", practiceNodeLevelKey: "prodToneDifficulty",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2, 3])
+  }),
+  "prod-eq-noise": Object.freeze({
+    label: "EQ • Boost im Noise", category: "production", kind: "mix",
+    levelSettingKey: "prodEqNoiseDifficulty", practiceNodeLevelKey: "prodEqNoiseDifficulty",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2, 3])
+  }),
+  "prod-soundstage": Object.freeze({
+    label: "Stereobild & Panorama", category: "production", kind: "mix",
+    levelSettingKey: "prodSoundstageDifficulty", practiceNodeLevelKey: "prodSoundstageDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "modes-scale": Object.freeze({
+    label: "Modi • Tonleitern erkennen", category: "modes", kind: "mix",
+    levelSettingKey: "modesScaleDifficulty", practiceNodeLevelKey: "modesScaleDifficulty",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2, 3])
+  }),
+  "modes-char": Object.freeze({
+    label: "Modi • Charakterton", category: "modes", kind: "mix",
+    levelSettingKey: "modesCharDifficulty", practiceNodeLevelKey: "modesCharDifficulty",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2, 3])
+  }),
+  "modes-cadence": Object.freeze({
+    label: "Modi • Kadenzen & Akkordpendel", category: "modes", kind: "mix",
+    levelSettingKey: "modesCadenceDifficulty", practiceNodeLevelKey: "modesCadenceDifficulty",
+    levels: Object.freeze([1, 2]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2])
+  }),
+  "notation-treble": Object.freeze({
+    label: "Notation • Violinschlüssel", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: 2, dailyRoundLevels: null
+  }),
+  "notation-bass": Object.freeze({
+    label: "Notation • Bassschlüssel", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: 2, dailyRoundLevels: null
+  }),
+  "notation-alto": Object.freeze({
+    label: "Notation • Altschlüssel", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-mixed": Object.freeze({
+    label: "Notation • Schlüssel-Mix", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-grand": Object.freeze({
+    label: "Notation • Doppelsystem", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: 2, dailyRoundLevels: null
+  }),
+  "notation-chords": Object.freeze({
+    label: "Notation • Akkorde lesen", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-symbols": Object.freeze({
+    label: "Notation • Symbole & Begriffe", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: 2, dailyRoundLevels: null
+  }),
+  // Unterübungen „… treffen“ (Mikrofon, js/sing-match.js – nicht in MIX_MODE_CATALOG)
+  "sing-interval": Object.freeze({
+    label: "Intervalle treffen", category: "interval", kind: "sing",
+    levelSettingKey: "singIntervalDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9]), supportsBpm: false,
+    explorerMaxLevel: 3, dailyRoundLevels: null
+  }),
+  "sing-degree": Object.freeze({
+    label: "Stufen treffen", category: "solfege", kind: "sing",
+    levelSettingKey: "singDegreeDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: 2, dailyRoundLevels: null
+  }),
+  // Aktive MIDI-Spielübungen (js/midi-play.js – nicht in MIX_MODE_CATALOG)
+  "midi-interval": Object.freeze({
+    label: "Intervalle spielen", category: "interval", kind: "midi",
+    levelSettingKey: "midiIntervalDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9]), supportsBpm: false,
+    explorerMaxLevel: 3, dailyRoundLevels: null
+  }),
+  "midi-chord": Object.freeze({
+    label: "Akkorde greifen", category: "chords", kind: "midi",
+    levelSettingKey: "midiChordDifficulty", practiceNodeLevelKey: "midiChordDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: 2, dailyRoundLevels: null
+  }),
+  "midi-scale": Object.freeze({
+    label: "Tonleitern & Modi spielen", category: "modes", kind: "midi",
+    levelSettingKey: "midiScaleDifficulty", practiceNodeLevelKey: "midiScaleDifficulty",
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  // Individuelle Intervall-Auswahl (kein Übe-Mix, 1 virtuelle Stufe)
+  "interval-custom": Object.freeze({
+    label: "Intervalle (Eigene Auswahl)", category: "interval", kind: "custom",
+    levelSettingKey: null, practiceNodeLevelKey: null,
+    levels: Object.freeze([1]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  })
+});
 
-// Unterübungen „… treffen“: Lauscher hört per Mikrofon zu, ob du den gesuchten Ton singst
-// (js/sing-match.js). Bewusst nicht in MIX_MODE_CATALOG (keine Übe-Mixe mit Mikrofon).
-const SING_MATCH_MODE_CATALOG = {
-  "sing-interval": { label: "Intervalle treffen", levels: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
-  "sing-degree":   { label: "Stufen treffen",     levels: [1, 2, 3, 4, 5] }
-};
-
-function isSingMatchMode(mode) {
-  return Object.prototype.hasOwnProperty.call(SING_MATCH_MODE_CATALOG, String(mode || ""));
+function getExerciseModeSpec(mode) {
+  return Object.prototype.hasOwnProperty.call(EXERCISE_MODE_REGISTRY, String(mode || ""))
+    ? EXERCISE_MODE_REGISTRY[String(mode)]
+    : null;
 }
 
-// Aktive MIDI-Spielübungen (js/midi-play.js): Intervalle spielen, Akkorde greifen,
-// Tonleitern & Modi spielen. Bewusst nicht in MIX_MODE_CATALOG (erwarten ein MIDI-Instrument).
-const MIDI_PLAY_MODE_CATALOG = {
-  "midi-interval": { label: "Intervalle spielen",         levels: [1, 2, 3, 4, 5, 6, 7, 8, 9] },
-  "midi-chord":    { label: "Akkorde greifen",            levels: [1, 2, 3, 4] },
-  "midi-scale":    { label: "Tonleitern & Modi spielen",  levels: [1, 2, 3] }
-};
+function getExerciseModeLevelSettingKey(mode) {
+  return getExerciseModeSpec(mode)?.levelSettingKey || null;
+}
+
+function getExerciseModeCurrentLevel(mode, settings = (typeof state !== "undefined" ? state?.settings : null)) {
+  const spec = getExerciseModeSpec(mode);
+  if (!settings || !spec) return 1;
+  if (!spec.levelSettingKey) return spec.levels[0] ?? 1;
+  const val = settings[spec.levelSettingKey];
+  return val != null ? val : (spec.levels[0] ?? 1);
+}
+
+function doesExerciseModeSupportBpm(mode) {
+  return Boolean(getExerciseModeSpec(mode)?.supportsBpm);
+}
+
+function buildModeSubCatalog(kind) {
+  const out = {};
+  for (const [mode, spec] of Object.entries(EXERCISE_MODE_REGISTRY)) {
+    if (spec.kind === kind) {
+      out[mode] = { label: spec.label, levels: spec.levels.slice() };
+    }
+  }
+  return out;
+}
+
+const MIX_MODE_CATALOG = buildModeSubCatalog("mix");
+const SING_MATCH_MODE_CATALOG = buildModeSubCatalog("sing");
+const MIDI_PLAY_MODE_CATALOG = buildModeSubCatalog("midi");
+
+function isSingMatchMode(mode) {
+  return getExerciseModeSpec(mode)?.kind === "sing";
+}
 
 function isMidiPlayMode(mode) {
-  return Object.prototype.hasOwnProperty.call(MIDI_PLAY_MODE_CATALOG, String(mode || ""));
+  return getExerciseModeSpec(mode)?.kind === "midi";
 }
 
 function createDefaultMixes() {
@@ -3108,31 +3322,20 @@ function sanitizeReviewConfusions(raw) {
 // generators.js geladen sind); die Feinprüfung gegen die Musik-Kataloge macht
 // applyPracticeProgressToSettings() in js/state.js.
 
-// Stufen-Schlüssel in state.settings → Übung in MIX_MODE_CATALOG, deren Stufenliste die Obergrenze liefert
-const PRACTICE_LEVEL_KEYS = {
-  difficulty: "cadence",
-  intervalDifficulty: "interval-melodic",
-  chordDifficulty: "interval-chords",
-  chordInversionDifficulty: "chord-inversions",
-  solfegeDifficulty: "solfege",
-  rhythmMeterDifficulty: "rhythm-meter",
-  rhythmDictationDifficulty: "rhythm-dictation",
-  rhythmTapDifficulty: "rhythm-tap",
-  rhythmGrooveDifficulty: "rhythm-groove",
-  prodToneDifficulty: "prod-tone",
-  prodEqNoiseDifficulty: "prod-eq-noise",
-  prodSoundstageDifficulty: "prod-soundstage",
-  intonationDifficulty: "intonation",
-  modesScaleDifficulty: "modes-scale",
-  modesCharDifficulty: "modes-char",
-  modesCadenceDifficulty: "modes-cadence",
-  notationDifficulty: "notation-symbols",
-  singIntervalDifficulty: "sing-interval",
-  singDegreeDifficulty: "sing-degree",
-  midiIntervalDifficulty: "midi-interval",
-  midiChordDifficulty: "midi-chord",
-  midiScaleDifficulty: "midi-scale"
-};
+// Stufen-Schlüssel in state.settings → Übung aus EXERCISE_MODE_REGISTRY mit maximaler Stufenliste (Obergrenze)
+const PRACTICE_LEVEL_KEYS = (() => {
+  const out = {};
+  for (const [mode, spec] of Object.entries(EXERCISE_MODE_REGISTRY)) {
+    const key = spec.levelSettingKey;
+    if (!key || key === "melodyRange") continue;
+    const prevMode = out[key];
+    const prevLen = prevMode ? EXERCISE_MODE_REGISTRY[prevMode].levels.length : -1;
+    if (!prevMode || spec.levels.length > prevLen) {
+      out[key] = mode;
+    }
+  }
+  return out;
+})();
 
 const PRACTICE_PITCH_CLASS_VALUES = Array.from({ length: 12 }, (_, pc) => String(pc));
 
@@ -3162,22 +3365,17 @@ const PRACTICE_OPTION_RULES = {
 };
 
 function getPracticeValidModes() {
-  return [
-    ...Object.keys(MIX_MODE_CATALOG),
-    ...Object.keys(SING_MATCH_MODE_CATALOG),
-    ...Object.keys(MIDI_PLAY_MODE_CATALOG),
-    "interval-custom"
-  ];
+  return Object.keys(EXERCISE_MODE_REGISTRY);
 }
 
 function sanitizePracticeProgress(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
   const out = {};
-  if (typeof raw.mode === "string" && getPracticeValidModes().includes(raw.mode)) {
+  if (typeof raw.mode === "string" && getExerciseModeSpec(raw.mode)) {
     out.mode = raw.mode;
   }
   Object.entries(PRACTICE_LEVEL_KEYS).forEach(([key, catalogMode]) => {
-    const levels = (MIX_MODE_CATALOG[catalogMode] || SING_MATCH_MODE_CATALOG[catalogMode] || MIDI_PLAY_MODE_CATALOG[catalogMode])?.levels || [];
+    const levels = getExerciseModeSpec(catalogMode)?.levels || [];
     const lvl = parseInt(raw[key], 10);
     if (levels.includes(lvl)) out[key] = lvl;
   });
@@ -3518,43 +3716,9 @@ const EXERCISE_DEFAULT_BPM = 90;
 const WARMUP_DEFAULT_BPM = 80;
 const SOLFEGE_LOOP_INTERVAL_MS = 3000;
 
-const MODE_CATEGORY_MAP = {
-  "cadence":               "cadence",
-  "cadence-minor":         "cadence",
-  "interval-melodic":      "interval",
-  "interval-melodic-down": "interval",
-  "interval-harmonic":     "interval",
-  "interval-drone":        "interval",
-  "intonation":            "interval",
-  "chord-arp-up":          "chords",
-  "chord-arp-down":        "chords",
-  "interval-chords":       "chords",
-  "chord-inversions":      "chords",
-  "melody":                "melody",
-  "solfege":               "solfege",
-  "rhythm-meter":          "rhythm",
-  "rhythm-dictation":      "rhythm",
-  "rhythm-tap":            "rhythm",
-  "rhythm-groove":         "rhythm",
-  "prod-tone":             "production",
-  "prod-eq-noise":         "production",
-  "prod-soundstage":       "production",
-  "modes-scale":           "modes",
-  "modes-char":            "modes",
-  "modes-cadence":         "modes",
-  "notation-treble":       "notation",
-  "notation-bass":         "notation",
-  "notation-alto":         "notation",
-  "notation-mixed":        "notation",
-  "notation-grand":        "notation",
-  "notation-chords":       "notation",
-  "notation-symbols":      "notation",
-  "sing-interval":         "interval",
-  "sing-degree":           "solfege",
-  "midi-interval":         "interval",
-  "midi-chord":            "chords",
-  "midi-scale":            "modes"
-};
+const MODE_CATEGORY_MAP = Object.fromEntries(
+  Object.entries(EXERCISE_MODE_REGISTRY).map(([mode, spec]) => [mode, spec.category])
+);
 
 /**
  * Liefert den Kategorie-Schlüssel (z. B. "interval", "chords") für einen Übungsmodus.

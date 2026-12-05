@@ -25,28 +25,12 @@ const EXPLORER_MODE_POLICY = {
     rhythm:   ["rhythm-meter", "rhythm-tap", "rhythm-dictation"],
     notation: ["notation-treble", "notation-bass", "notation-grand", "notation-symbols"]
   },
-  maxLevelsByMode: {
-    "cadence": 2,
-    "cadence-minor": 2,
-    "interval-melodic": 3,
-    "interval-melodic-down": 3,
-    "interval-harmonic": 3,
-    "sing-interval": 3,
-    "midi-interval": 3,
-    "chord-arp-up": 2,
-    "chord-arp-down": 2,
-    "interval-chords": 2,
-    "midi-chord": 2,
-    "solfege": 4,
-    "sing-degree": 2,
-    "rhythm-meter": 2,
-    "rhythm-tap": 2,
-    "rhythm-dictation": 1,
-    "notation-treble": 2,
-    "notation-bass": 2,
-    "notation-grand": 2,
-    "notation-symbols": 2
-  },
+  // Abgeleitet aus der zentralen EXERCISE_MODE_REGISTRY (js/catalogs.js)
+  maxLevelsByMode: Object.fromEntries(
+    Object.entries(EXERCISE_MODE_REGISTRY)
+      .filter(([, spec]) => typeof spec.explorerMaxLevel === "number")
+      .map(([mode, spec]) => [mode, spec.explorerMaxLevel])
+  ),
   allowedMelodyRanges: ["do-fa", "sol-do"],
   examMaxLevelNumber: 2
 };

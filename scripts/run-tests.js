@@ -4049,6 +4049,48 @@ runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader 
   }
 });
 
+// =====================================================
+runTest("Architektur (Paket 5.1): Zentrale EXERCISE_MODE_REGISTRY konsistent über alle Kataloge (A-29)", () => {
+  const reg = getLex("EXERCISE_MODE_REGISTRY");
+  const mixCat = getLex("MIX_MODE_CATALOG");
+  const singCat = getLex("SING_MATCH_MODE_CATALOG");
+  const midiCat = getLex("MIDI_PLAY_MODE_CATALOG");
+  const catMap = getLex("MODE_CATEGORY_MAP");
+  const nodeKeys = getLex("PRACTICE_NODE_LEVEL_SETTING");
+  const explorerPolicy = getLex("EXPLORER_MODE_POLICY");
+  const dailyLevels = getLex("DAILY_ROUND_MODE_LEVELS");
+
+  const validCats = new Set(["cadence", "interval", "chords", "melody", "solfege", "rhythm", "production", "modes", "notation"]);
+  const entries = Object.entries(reg);
+  assert.ok(entries.length >= 35, "EXERCISE_MODE_REGISTRY muss alle Übungsmodi enthalten");
+
+  for (const [mode, spec] of entries) {
+    assert.ok(validCats.has(spec.category), `Ungültige Kategorie für ${mode}: ${spec.category}`);
+    assert.ok(typeof spec.label === "string" && spec.label.length > 0, `Fehlendes Label für ${mode}`);
+    assert.ok(Array.isArray(spec.levels) && spec.levels.length >= 1, `Fehlende Stufenliste für ${mode}`);
+    assert.equal(typeof spec.supportsBpm, "boolean", `supportsBpm muss Boolean sein für ${mode}`);
+    assert.equal(catMap[mode], spec.category, `MODE_CATEGORY_MAP für ${mode} muss aus Registry stammen`);
+    if (spec.levelSettingKey) {
+      assert.ok(
+        Object.prototype.hasOwnProperty.call(appState.settings, spec.levelSettingKey),
+        `levelSettingKey "${spec.levelSettingKey}" von ${mode} muss in state.settings existieren`
+      );
+    }
+    if (spec.kind === "mix") assert.ok(mixCat[mode], `${mode} muss in MIX_MODE_CATALOG sein`);
+    if (spec.kind === "sing") assert.ok(singCat[mode], `${mode} muss in SING_MATCH_MODE_CATALOG sein`);
+    if (spec.kind === "midi") assert.ok(midiCat[mode], `${mode} muss in MIDI_PLAY_MODE_CATALOG sein`);
+    if (spec.practiceNodeLevelKey) assert.equal(nodeKeys[mode], spec.practiceNodeLevelKey);
+    if (typeof spec.explorerMaxLevel === "number") assert.equal(explorerPolicy.maxLevelsByMode[mode], spec.explorerMaxLevel);
+    if (Array.isArray(spec.dailyRoundLevels)) {
+      assert.deepEqual([...dailyLevels[mode]], [...spec.dailyRoundLevels]);
+    }
+  }
+  assert.equal(sb.getCategoryForMode("interval-custom"), "interval");
+  assert.equal(sb.getExerciseModeLevelSettingKey("prod-soundstage"), "prodSoundstageDifficulty");
+  assert.equal(sb.doesExerciseModeSupportBpm("prod-soundstage"), false);
+  assert.equal(sb.doesExerciseModeSupportBpm("cadence"), true);
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {
