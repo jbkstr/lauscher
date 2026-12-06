@@ -29277,6 +29277,852 @@ button.account-row:focus-visible {
 }
 
 /* ==========================================
+   WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+   Gruppierte weiße Karten mit thematischen Überschriften, 40-px-Kacheln (Radius 12),
+   Segment-Reiter & 2er-/3er-Filter (12/8 px), ruhige Salbei-Hörknöpfe, ein klarer CTA.
+   ========================================== */
+#viewKnowledge {
+  gap: 0.9rem;
+}
+
+#viewKnowledge > * {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+/* Gleicher Abstand zum Header wie Startseite (.hero-top) & Mein Konto (.account-hero-head) */
+#viewKnowledge .knowledge-search-wrap {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewKnowledge .knowledge-search-wrap {
+    margin-top: 0;
+  }
+}
+
+#viewKnowledge .knowledge-search-icon {
+  inset-inline-start: 0.9rem;
+}
+
+#viewKnowledge .knowledge-search-input {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card);
+  padding: 0.66rem 2.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+#viewKnowledge .knowledge-search-input::placeholder {
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+#viewKnowledge .knowledge-search-input:focus {
+  box-shadow: 0 0 0 2px var(--sage-strong), var(--shadow-card);
+}
+
+#viewKnowledge .knowledge-search-clear {
+  inset-inline-end: 0.5rem;
+  width: 28px;
+  height: 28px;
+}
+
+/* Segment-Leiste Theorie | Artikel | Instrumente (wie .settings-seg & .account-segmented) */
+#viewKnowledge .knowledge-tabs {
+  background: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 2px;
+  margin-bottom: 0.1rem;
+}
+
+#viewKnowledge .knowledge-tab-btn {
+  min-height: 36px;
+  padding: 0.36rem 0.45rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  box-shadow: none;
+}
+
+#viewKnowledge .knowledge-tab-btn.active {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] #viewKnowledge .knowledge-tab-btn.active {
+  background: var(--surface-hover);
+}
+
+#viewKnowledge .knowledge-tab-btn:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+}
+
+/* Tab-Inhalte & thematische Abschnitte */
+#viewKnowledge #knowledgeTabTheory,
+#viewKnowledge #knowledgeTabArticles,
+#viewKnowledge #knowledgeTabInstruments,
+#viewKnowledge .k-articles-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+#viewKnowledge .k-tab-intro {
+  margin: 0 0 -0.45rem;
+  padding: 0 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.44;
+  color: var(--raccoon-mid);
+}
+
+#viewKnowledge .k-hub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+#viewKnowledge .k-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+  padding: 0 0.2rem;
+}
+
+#viewKnowledge .k-sec-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: start;
+  color: var(--raccoon-dark);
+}
+
+/* Gruppierte weiße Karten (Variante A) */
+#viewKnowledge .k-card-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 0;
+  overflow: hidden;
+}
+
+#viewKnowledge .k-card-group > :not(.hidden) ~ :not(.hidden) {
+  border-top: 1px solid var(--border-soft);
+}
+
+#viewKnowledge .ref-hub-card,
+#viewKnowledge .knowledge-search-item {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.78rem 1rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-align: start;
+  font-family: inherit;
+  color: var(--raccoon-dark);
+  cursor: pointer;
+  transform: none;
+  transition: background-color 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  #viewKnowledge .ref-hub-card:hover,
+  #viewKnowledge .knowledge-search-item:hover {
+    background: var(--tint-subtle-soft);
+    background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+#viewKnowledge .ref-hub-card:active,
+#viewKnowledge .knowledge-search-item:active {
+  background: var(--surface-warm);
+  transform: none;
+}
+
+#viewKnowledge .ref-hub-card:focus-visible,
+#viewKnowledge .knowledge-search-item:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+}
+
+/* 40×40-px Pastell-Kacheln (Radius 12) mit starker Akzent-Tinte */
+#viewKnowledge .ref-hub-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: var(--radius-md);
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#viewKnowledge .ref-hub-icon svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+#viewKnowledge .ref-hub-icon .icon-text-glyph {
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+#viewKnowledge .ref-hub-icon.badge-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#viewKnowledge .ref-hub-icon.badge-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#viewKnowledge .ref-hub-icon.badge-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+#viewKnowledge .ref-hub-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
+}
+
+#viewKnowledge .ref-hub-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--raccoon-dark);
+  width: auto;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+#viewKnowledge .ref-hub-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.34;
+  color: var(--raccoon-mid);
+  width: auto;
+  max-width: 100%;
+}
+
+#viewKnowledge .k-row-chevron {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-inline-start: 0.15rem;
+  color: var(--raccoon-muted);
+}
+
+[dir="rtl"] #viewKnowledge .k-row-chevron {
+  transform: scaleX(-1);
+}
+
+/* Suchergebnisse im Clean-Look */
+#viewKnowledge .knowledge-search-results {
+  gap: 0;
+  margin-bottom: 0.5rem;
+}
+
+#viewKnowledge .knowledge-search-count {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+  padding: 0;
+}
+
+#viewKnowledge .knowledge-search-item-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
+#viewKnowledge .knowledge-search-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+#viewKnowledge .knowledge-search-item-title {
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--raccoon-dark);
+}
+
+#viewKnowledge .knowledge-search-snippet {
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: var(--raccoon-mid);
+}
+
+#viewKnowledge .knowledge-search-snippet mark {
+  background: var(--sage-soft);
+  color: var(--raccoon-dark);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+#viewKnowledge .knowledge-search-empty {
+  background: var(--surface-white);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.25rem 1.1rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--raccoon-mid);
+  text-align: center;
+}
+
+/* ---------- Detail-Unterseiten (#viewKnowledgeDetail & #viewCategoryHelp) ---------- */
+#viewKnowledgeDetail .knowledge-detail-content,
+#viewCategoryHelp .knowledge-detail-content {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  padding-top: 0.35rem;
+  padding-bottom: 1.4rem;
+  gap: 1rem;
+}
+
+#viewKnowledgeDetail .knowledge-list,
+#viewCategoryHelp .knowledge-list {
+  gap: 0.95rem;
+}
+
+#viewKnowledgeDetail .knowledge-card,
+#viewKnowledgeDetail .wave-lab-card,
+#viewKnowledgeDetail .article-body,
+#viewCategoryHelp .knowledge-card,
+#viewCategoryHelp .article-body {
+  background: var(--surface-white);
+  background-image: none;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 1.1rem;
+  gap: 0.65rem;
+}
+
+#viewKnowledgeDetail .article-body,
+#viewCategoryHelp .article-body {
+  padding: 1.2rem;
+  gap: 0.85rem;
+}
+
+#viewKnowledgeDetail .knowledge-card h4,
+#viewKnowledgeDetail .wave-lab-card h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+  line-height: 1.26;
+  color: var(--raccoon-dark);
+}
+
+#viewKnowledgeDetail .knowledge-card p,
+#viewKnowledgeDetail .wave-lab-card p,
+#viewKnowledgeDetail .article-body p,
+#viewCategoryHelp .article-body p {
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: var(--raccoon-mid);
+}
+
+#viewKnowledgeDetail .knowledge-card p strong,
+#viewKnowledgeDetail .article-body p strong,
+#viewCategoryHelp .article-body p strong {
+  color: var(--raccoon-dark);
+}
+
+#viewKnowledgeDetail .article-body h2,
+#viewCategoryHelp .article-body h2 {
+  font-size: 1.18rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+#viewKnowledgeDetail .article-body h3,
+#viewCategoryHelp .article-body h3 {
+  font-size: 0.96rem;
+  font-weight: 800;
+  margin-top: 0.35rem;
+}
+
+#viewKnowledgeDetail .article-lead,
+#viewCategoryHelp .article-lead {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--raccoon-dark);
+}
+
+#viewKnowledgeDetail .article-steps-list,
+#viewKnowledgeDetail .k-physics-list,
+#viewCategoryHelp .article-steps-list {
+  font-size: 0.83rem;
+  line-height: 1.48;
+  gap: 0.45rem;
+}
+
+/* Sanfte Pastell-Tags & Chips (weiche Fläche + starke Akzent-Tinte, ohne Rahmen) */
+#viewKnowledge .k-card-tag,
+#viewKnowledgeDetail .k-card-tag,
+#viewCategoryHelp .k-card-tag {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 0.18rem 0.56rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+}
+
+#viewKnowledge .tag-sage,
+#viewKnowledgeDetail .tag-sage,
+#viewCategoryHelp .tag-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#viewKnowledge .tag-peach,
+#viewKnowledgeDetail .tag-peach,
+#viewCategoryHelp .tag-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#viewKnowledge .tag-lilac,
+#viewKnowledgeDetail .tag-lilac,
+#viewCategoryHelp .tag-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+#viewKnowledgeDetail .k-ratio-chip {
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  border: 0;
+  font-size: 0.72rem;
+  padding: 0.2rem 0.6rem;
+}
+
+#viewKnowledgeDetail .k-ratio-btn {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  border: 0;
+  padding: 0.24rem 0.65rem;
+  font-size: 0.73rem;
+  box-shadow: none;
+}
+
+#viewKnowledgeDetail .k-ratio-btn.active {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+
+@media (hover: hover) {
+  #viewKnowledgeDetail .k-ratio-btn:not(.active):hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
+}
+
+/* Filter-Leisten: 2er/3er als Segment-Leiste (12/8 px), 4+ als ruhige Chips */
+#viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:nth-child(2):last-child),
+#viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:nth-child(3):last-child) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  background: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 2px;
+  width: 100%;
+}
+
+#viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:nth-child(2):last-child) > .k-filter-pill,
+#viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:nth-child(3):last-child) > .k-filter-pill {
+  min-height: 34px;
+  padding: 0.34rem 0.5rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-align: center;
+  justify-content: center;
+  animation: none;
+}
+
+#viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:nth-child(2):last-child) > .k-filter-pill.active,
+#viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:nth-child(3):last-child) > .k-filter-pill.active {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:nth-child(2):last-child) > .k-filter-pill.active,
+:root[data-appearance="dark"] #viewKnowledgeDetail .k-filter-row:has(> .k-filter-pill:nth-child(3):last-child) > .k-filter-pill.active {
+  background: var(--surface-hover);
+}
+
+#viewKnowledgeDetail .k-filter-pill,
+#viewKnowledgeDetail .nts-filter-row .k-filter-pill {
+  min-height: 32px;
+  padding: 0.34rem 0.78rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-white);
+  color: var(--raccoon-mid);
+  box-shadow: var(--shadow-card);
+  font-size: 0.78rem;
+  font-weight: 700;
+  animation: none;
+}
+
+#viewKnowledgeDetail .knowledge-card .k-filter-pill {
+  background: var(--surface-warm);
+  box-shadow: none;
+}
+
+#viewKnowledgeDetail .k-filter-pill.active,
+#viewKnowledgeDetail .knowledge-card .k-filter-pill.active,
+#viewKnowledgeDetail .nts-filter-row .k-filter-pill.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+}
+
+#viewKnowledgeDetail .k-filter-pill:active {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Innere Info-, Vergleichs- & Labor-Boxen: Flächenkontrast statt doppelter 1-px-Rahmen */
+#viewKnowledgeDetail .k-meta-box,
+#viewKnowledgeDetail .k-ratio-explain-box,
+#viewKnowledgeDetail .article-highlight-box,
+#viewKnowledgeDetail .k-compare-box,
+#viewKnowledgeDetail .physics-fact-item,
+#viewKnowledgeDetail .physics-fact-chip,
+#viewKnowledgeDetail .spectrum-row,
+#viewKnowledgeDetail .song-cheat-row,
+#viewKnowledgeDetail .chord-symbol-row,
+#viewKnowledgeDetail .prod-band-card,
+#viewKnowledgeDetail .wave-canvas-wrap,
+#viewKnowledgeDetail .wave-explain-banner,
+#viewKnowledgeDetail .wave-compare-card,
+#viewKnowledgeDetail .freq-spec-box,
+#viewKnowledgeDetail .freq-spec-bars,
+#viewKnowledgeDetail .freq-spec-caption,
+#viewKnowledgeDetail .overtone-btn,
+#viewKnowledgeDetail .chord-degree-btn,
+#viewKnowledgeDetail .nts-card,
+#viewKnowledgeDetail .nts-flow-card,
+#viewKnowledgeDetail .nts-svg-box,
+#viewKnowledgeDetail .nts-flow-svg-box,
+#viewKnowledgeDetail .nts-ladder-step,
+#viewKnowledgeDetail .nts-tempo-chip-btn,
+#viewKnowledgeDetail .k-sibling-bar,
+#viewCategoryHelp .article-highlight-box,
+#viewCategoryHelp .k-meta-box,
+#viewCategoryHelp .k-compare-box {
+  border: 0;
+}
+
+#viewKnowledgeDetail .k-meta-box,
+#viewKnowledgeDetail .k-ratio-explain-box,
+#viewKnowledgeDetail .article-highlight-box,
+#viewKnowledgeDetail .k-compare-box,
+#viewKnowledgeDetail .physics-fact-item,
+#viewKnowledgeDetail .physics-fact-chip,
+#viewKnowledgeDetail .spectrum-row,
+#viewKnowledgeDetail .song-cheat-row,
+#viewKnowledgeDetail .chord-symbol-row,
+#viewKnowledgeDetail .prod-band-card,
+#viewKnowledgeDetail .nts-card,
+#viewKnowledgeDetail .nts-flow-card,
+#viewCategoryHelp .article-highlight-box {
+  border-radius: var(--radius-md);
+  padding: 0.75rem 0.88rem;
+}
+
+#viewKnowledgeDetail .k-meta-box,
+#viewKnowledgeDetail .chord-symbol-row,
+#viewKnowledgeDetail .prod-band-card,
+#viewKnowledgeDetail .nts-card,
+#viewKnowledgeDetail .nts-flow-card,
+#viewKnowledgeDetail .nts-ladder-step,
+#viewKnowledgeDetail .nts-tempo-chip-btn,
+#viewKnowledgeDetail .k-sibling-bar {
+  background: var(--bg-base);
+}
+
+#viewKnowledgeDetail .article-highlight-box,
+#viewKnowledgeDetail .k-ratio-explain-box,
+#viewCategoryHelp .article-highlight-box {
+  background: var(--sage-soft);
+}
+
+#viewKnowledgeDetail .article-highlight-box h4,
+#viewCategoryHelp .article-highlight-box h4 {
+  color: var(--sage-strong);
+  font-size: 0.86rem;
+}
+
+#viewKnowledgeDetail .k-compare-box.is-sage h5 { color: var(--sage-strong); }
+#viewKnowledgeDetail .k-compare-box.is-peach h5 { color: var(--peach-strong); }
+#viewKnowledgeDetail .k-compare-box.is-lilac h5 { color: var(--lilac-strong); }
+
+#viewKnowledgeDetail .k-song-ref {
+  background: var(--bg-base);
+  border-inline-start: 3px solid var(--lilac-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.78rem;
+  font-size: 0.8rem;
+  line-height: 1.44;
+}
+
+#viewKnowledgeDetail .prod-band-range {
+  border: 0;
+  background: var(--surface-white);
+  color: var(--raccoon-mid);
+}
+
+#viewKnowledgeDetail .nts-search-input {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card);
+  padding: 0.64rem 0.88rem;
+}
+
+#viewKnowledgeDetail .nts-search-input:focus {
+  box-shadow: 0 0 0 2px var(--sage-strong), var(--shadow-card);
+}
+
+/* Akkordeon-Karten */
+#viewKnowledgeDetail .k-accordion {
+  padding: 0;
+  gap: 0;
+}
+
+#viewKnowledgeDetail .k-accordion-summary {
+  padding: 0.95rem 1.1rem;
+  align-items: center;
+}
+
+#viewKnowledgeDetail .k-accordion-body {
+  padding: 0 1.1rem 1.1rem;
+}
+
+/* Ruhige Salbei-Hörbeispiel-Knöpfe (statt schwerer dunkler 3D-Pillen) */
+#viewKnowledgeDetail .btn-tool,
+#viewCategoryHelp .btn-tool {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  min-height: 36px;
+  padding: 0.42rem 0.82rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+@media (hover: hover) {
+  #viewKnowledgeDetail .btn-tool:not(.active):hover,
+  #viewCategoryHelp .btn-tool:not(.active):hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
+}
+
+#viewKnowledgeDetail .btn-tool:active,
+#viewCategoryHelp .btn-tool:active {
+  transform: scale(0.97);
+  box-shadow: none;
+  opacity: 1;
+}
+
+#viewKnowledgeDetail .btn-tool.active {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+  box-shadow: none;
+}
+
+/* Auf getönten Innen-Boxen weiß abgesetzt */
+#viewKnowledgeDetail .article-highlight-box .btn-tool,
+#viewKnowledgeDetail .prod-band-card .btn-tool,
+#viewKnowledgeDetail .song-cheat-row .btn-tool,
+#viewKnowledgeDetail .nts-card .btn-tool,
+#viewKnowledgeDetail .k-compare-box .btn-tool,
+#viewCategoryHelp .article-highlight-box .btn-tool {
+  background: var(--surface-white);
+  color: var(--sage-strong);
+  box-shadow: 0 1px 3px rgba(61, 64, 91, 0.10);
+}
+
+:root[data-appearance="dark"] #viewKnowledgeDetail .article-highlight-box .btn-tool,
+:root[data-appearance="dark"] #viewKnowledgeDetail .prod-band-card .btn-tool,
+:root[data-appearance="dark"] #viewKnowledgeDetail .song-cheat-row .btn-tool,
+:root[data-appearance="dark"] #viewKnowledgeDetail .nts-card .btn-tool,
+:root[data-appearance="dark"] #viewKnowledgeDetail .k-compare-box .btn-tool,
+:root[data-appearance="dark"] #viewCategoryHelp .article-highlight-box .btn-tool {
+  background: var(--surface-hover);
+  color: var(--sage-strong);
+}
+
+/* Abschluss-CTA „Jetzt im Gehör trainieren“: weiße Karte + 40-px-Kachel + ein klarer Primär-Knopf */
+#viewKnowledgeDetail .train-ear-cta {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+  padding: 0.9rem 1rem;
+  background: var(--surface-white);
+  border: 0;
+  box-shadow: var(--shadow-card);
+}
+
+#viewKnowledgeDetail .train-ear-cta-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  display: grid;
+  place-items: center;
+}
+
+#viewKnowledgeDetail .train-ear-cta-text {
+  flex: 1;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+#viewKnowledgeDetail .train-ear-cta-text strong {
+  font-size: 0.93rem;
+  line-height: 1.24;
+  color: var(--raccoon-dark);
+}
+
+#viewKnowledgeDetail .train-ear-cta-text span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--raccoon-mid);
+}
+
+#viewKnowledgeDetail .train-ear-cta-btn {
+  flex: none;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  font-size: 0.84rem;
+}
+
+#viewKnowledgeDetail .nts-crosslink-card .btn-primary-action,
+#viewKnowledgeDetail .nts-intro-cta-row .btn-primary-action {
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+/* Kategorie-Hilfe Fußzeile im gleichen Clean-Stil */
+#viewCategoryHelp .category-help-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-top: 0.15rem;
+  padding: 0;
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+#viewCategoryHelp .category-help-footer > button + button {
+  border-top: 1px solid var(--border-soft);
+}
+
+#viewCategoryHelp .category-help-footer .category-help-btn {
+  width: 100%;
+  min-height: 54px;
+  padding: 0.75rem 1rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--sage-strong);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: start;
+  justify-content: flex-start;
+  transform: none;
+}
+
+@media (hover: hover) {
+  #viewCategoryHelp .category-help-footer .category-help-btn:hover {
+    background: var(--tint-subtle-soft);
+    background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
+    transform: none;
+  }
+}
+
+/* ==========================================
    BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
    ========================================== */
 /* Auf Touch-Geräten wächst nur die unsichtbare Tippfläche (zentriertes ::before), das Layout bleibt gleich –
@@ -29287,7 +30133,7 @@ button.account-row:focus-visible {
   :where(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .module-chip-btn,
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
-    .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
+    .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn,
     .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn) {
     position: relative;
@@ -29296,7 +30142,7 @@ button.account-row:focus-visible {
   :is(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .module-chip-btn,
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
-    .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
+    .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn,
     .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn)::before {
     content: "";

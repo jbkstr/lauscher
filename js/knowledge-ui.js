@@ -324,17 +324,32 @@ function runKnowledgeSearch(rawQuery) {
       tr: "{n} sonuç", uk: "{n} результатів", ur: "{n} نتائج", ar: "{n} نتائج"
     });
 
+  const resultsTitle = tr("Suchergebnisse", "Search results", {
+    fr: "Résultats", es: "Resultados", it: "Risultati", pl: "Wyniki wyszukiwania",
+    tr: "Arama sonuçları", uk: "Результати пошуку", ur: "تلاش کے نتائج", ar: "نتائج البحث"
+  });
+
   resultsEl.innerHTML = `
-    <div class="knowledge-search-count">${escapeHtml(countText)}</div>
-    ${matches.slice(0, 24).map(({ entry }) => `
-      <button type="button" class="knowledge-search-item" data-ksearch-kind="${entry.kind}" data-ksearch-key="${escapeHtml(entry.key)}">
-        <div class="knowledge-search-item-head">
-          <span class="knowledge-search-item-title">${escapeHtml(entry.title)}</span>
-          <span class="k-card-tag ${entry.tagClass}">${escapeHtml(entry.sectionLabel)}</span>
-        </div>
-        <div class="knowledge-search-snippet">${buildKnowledgeSearchSnippet(entry, terms)}</div>
-      </button>
-    `).join("")}
+    <section class="k-hub-section">
+      <div class="k-sec-head">
+        <h2 class="k-sec-title">${escapeHtml(resultsTitle)}</h2>
+        <span class="knowledge-search-count">${escapeHtml(countText)}</span>
+      </div>
+      <div class="k-card-group">
+        ${matches.slice(0, 24).map(({ entry }) => `
+          <button type="button" class="knowledge-search-item" data-ksearch-kind="${entry.kind}" data-ksearch-key="${escapeHtml(entry.key)}">
+            <span class="knowledge-search-item-body">
+              <span class="knowledge-search-item-head">
+                <span class="knowledge-search-item-title">${escapeHtml(entry.title)}</span>
+                <span class="k-card-tag ${entry.tagClass}">${escapeHtml(entry.sectionLabel)}</span>
+              </span>
+              <span class="knowledge-search-snippet">${buildKnowledgeSearchSnippet(entry, terms)}</span>
+            </span>
+            ${KNOWLEDGE_ROW_CHEVRON_SVG}
+          </button>
+        `).join("")}
+      </div>
+    </section>
   `;
 
   resultsEl.querySelectorAll("[data-ksearch-key]").forEach(btn => {
@@ -346,6 +361,71 @@ function runKnowledgeSearch(rawQuery) {
     });
   });
 }
+
+const KNOWLEDGE_ROW_CHEVRON_SVG = `<svg class="k-row-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+const KNOWLEDGE_ARTICLE_GROUPS = [
+  {
+    key: "listening",
+    ids: [
+      "art-why-ear-training",
+      "art-talking-about-music",
+      "art-functional",
+      "art-review-mistakes",
+      "art-song-tricks",
+      "art-mnemonics"
+    ],
+    getTitle: () => tr("Hören & Lernen", "Listening & Learning", {
+      fr: "Écoute & Apprentissage",
+      es: "Escucha y aprendizaje",
+      it: "Ascolto e studio",
+      pl: "Słuch i nauka",
+      tr: "Dinleme ve Öğrenme",
+      uk: "Слух і навчання",
+      ur: "سننا اور سیکھنا",
+      ar: "الاستماع والتعلّم"
+    })
+  },
+  {
+    key: "harmony",
+    ids: [
+      "art-4chords",
+      "art-gravity",
+      "art-minor-plagal",
+      "art-modes-colors",
+      "art-nashville-number-system"
+    ],
+    getTitle: () => tr("Harmonie & Songwriting", "Harmony & Songwriting", {
+      fr: "Harmonie & Composition",
+      es: "Armonía y composición",
+      it: "Armonia e songwriting",
+      pl: "Harmonia i tworzenie",
+      tr: "Armoni ve Şarkı Yazımı",
+      uk: "Гармонія й пісні",
+      ur: "ہم آہنگی اور نغمہ نگاری",
+      ar: "الهارموني والتأليف"
+    })
+  },
+  {
+    key: "sound-world",
+    ids: [
+      "art-physics-waves",
+      "art-temperament",
+      "art-frequency-words",
+      "art-world-music-cultures"
+    ],
+    getTitle: () => tr("Klang, Physik & Welt", "Sound, Physics & World", {
+      fr: "Son, Physique & Monde",
+      es: "Sonido, física y mundo",
+      it: "Suono, fisica e mondo",
+      pl: "Brzmienie, fizyka i świat",
+      tr: "Ses, Fizik ve Dünya",
+      uk: "Звук, фізика й світ",
+      ur: "آواز، طبیعیات اور دنیا",
+      ar: "الصوت والفيزياء والعالم"
+    })
+  }
+];
 
 function initKnowledgeSearch() {
   const inputEl = document.getElementById("knowledgeSearchInput");
@@ -370,7 +450,7 @@ function initKnowledgeSearch() {
 }
 
 /**
- * Baut die Artikel-Liste auf der Wissens-Übersichtsseite (#viewKnowledge) auf
+ * Baut die thematisch gruppierte Artikel-Liste auf der Wissens-Übersichtsseite (#viewKnowledge) auf
  */
 function renderKnowledgeHub() {
   initKnowledgeSearch();
@@ -383,16 +463,50 @@ function renderKnowledgeHub() {
     ? filterExplorerKnowledgeArticles(rawArticles)
     : rawArticles;
 
-  listEl.innerHTML = articles.map(art => `
-    <button class="category-nav-card" data-open-article="${art.id}">
-      <div class="cat-icon-box ${art.badgeClass}">${art.icon}</div>
-      <div class="cat-text-box">
-        <h3>${art.title}</h3>
-        <p>${art.subtitle}</p>
-      </div>
-      <span class="cat-chevron">›</span>
+  const byId = new Map();
+  articles.forEach(art => { if (art?.id) byId.set(art.id, art); });
+
+  const usedIds = new Set();
+  const sections = KNOWLEDGE_ARTICLE_GROUPS.map(grp => {
+    const items = [];
+    grp.ids.forEach(id => {
+      if (byId.has(id)) {
+        items.push(byId.get(id));
+        usedIds.add(id);
+      }
+    });
+    return { title: grp.getTitle(), items };
+  });
+
+  // Eventuelle weitere Artikel sauber anhängen, damit nie etwas verloren geht
+  const remaining = articles.filter(art => art?.id && !usedIds.has(art.id));
+  if (remaining.length) {
+    sections[sections.length - 1].items.push(...remaining);
+  }
+
+  const renderArticleRow = art => `
+    <button type="button" class="ref-hub-card" data-open-article="${escapeHtml(art.id)}">
+      <div class="ref-hub-icon ${escapeHtml(art.badgeClass || "badge-sage")}">${art.icon}</div>
+      <span class="ref-hub-body">
+        <span class="ref-hub-title">${art.title}</span>
+        <span class="ref-hub-sub">${art.subtitle}</span>
+      </span>
+      ${KNOWLEDGE_ROW_CHEVRON_SVG}
     </button>
-  `).join("");
+  `;
+
+  listEl.innerHTML = sections
+    .filter(sec => sec.items.length > 0)
+    .map(sec => `
+      <section class="k-hub-section">
+        <div class="k-sec-head">
+          <h2 class="k-sec-title">${escapeHtml(sec.title)}</h2>
+        </div>
+        <div class="k-card-group">
+          ${sec.items.map(renderArticleRow).join("")}
+        </div>
+      </section>
+    `).join("");
 
   listEl.querySelectorAll("[data-open-article]").forEach(btn => {
     btn.addEventListener("click", () => {
