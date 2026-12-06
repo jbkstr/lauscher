@@ -2,6 +2,15 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.33.0-beta (Build 43) – 2026-12-06
+
+**Added**
+- **Interactive Rhythm Wheel in Knowledge → Rhythm & Meter**: explore 9 beat subdivisions around a steady quarter-note pulse (quarter note, eighth notes, triplet, gallop and reverse gallop, `16th–8th–16th` syncopation, dotted eighth + 16th, Scotch snap and four sixteenths). Tap any pattern to switch seamlessly on the next beat with live notehead highlighting, turn on Auto-Tour to cycle clockwise, adjust the tempo (60 BPM default), mute or keep the centre pulse, and switch between Word Cues (default in German and English), Takadimi (default in all other languages), Counting and Kodály syllables.
+
+**Improved**
+- **Cleaner Mixer & updated room reverb defaults**: the volume & sound mixer window now matches the grouped-card style of Settings and Account, with refreshed room reverb defaults for a clearer, more balanced instrument mix.
+- **Sharper stage sticker poses**: the Lauschebär sticker on the exercise stage now uses HD artwork with consistent anchor sizes and an unclipped left overhang.
+
 ## 0.32.1-beta (Build 42) – 2026-12-06
 
 **Improved**
