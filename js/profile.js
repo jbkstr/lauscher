@@ -248,12 +248,92 @@ function deleteProfileMix(mixId) {
   });
 }
 
+const HOME_QUICK_MIX_CHEVRON_SVG = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
+const HOME_QUICK_MIX_PLAY_SVG = `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>`;
+
+function getHomeQuickMixMode() {
+  const p = state?.profile;
+  return typeof sanitizeHomeQuickMixMode === "function"
+    ? sanitizeHomeQuickMixMode(p?.homeQuickMixMode, p?.showHomeQuickMixes ? "custom" : "auto")
+    : (p?.homeQuickMixMode === "custom" ? "custom" : "auto");
+}
+
+function openQuickMixSettingsFromHome() {
+  if (typeof switchView === "function") switchView("space");
+  setTimeout(() => {
+    document.getElementById("spaceMixesCard")?.scrollIntoView?.({ behavior: "smooth", block: "start" });
+  }, 60);
+}
+
 function renderHomeQuickMixBar() {
   const wrap = document.getElementById("homeQuickMixBar");
   if (!wrap) return;
 
-  const mixes = state.profile?.mixes || [];
-  if (mixes.length === 0 || !state.profile?.showHomeQuickMixes) {
+  if (!state.profile?.showHomeQuickMixes) {
+    wrap.classList.add("hidden");
+    wrap.innerHTML = "";
+    return;
+  }
+
+  const mode = getHomeQuickMixMode();
+  const maxItems = typeof AUTO_QUICK_MIX_MAX === "number" ? AUTO_QUICK_MIX_MAX : 3;
+
+  if (mode === "auto" && typeof getAutoQuickMixSuggestions === "function") {
+    const autoData = getAutoQuickMixSuggestions(maxItems);
+    const items = (autoData?.items || []).slice(0, maxItems);
+    if (items.length === 0) {
+      wrap.classList.add("hidden");
+      wrap.innerHTML = "";
+      return;
+    }
+
+    const nextBadgeLabel = tr("Als Nächstes", "Up next");
+    const startBadgeLabel = tr("Start", "Start");
+    wrap.classList.remove("hidden");
+    wrap.innerHTML = `
+      <div class="section-heading-row home-quick-mix-head">
+        <h2 class="section-heading">${escapeHtml(tr("Schnellstart", "Quick Start"))}</h2>
+        <button type="button" class="home-quick-mix-manage-link" data-open-quick-mix-settings="1">
+          <span>${escapeHtml(tr("Automatisch · Anpassen", "Automatic · Customize"))}</span>
+          <span class="home-quick-mix-link-chevron" aria-hidden="true">${HOME_QUICK_MIX_CHEVRON_SVG}</span>
+        </button>
+      </div>
+      <div class="home-quick-mix-card">
+        ${items.map((item, idx) => {
+          const disp = typeof formatAutoQuickMixDisplay === "function"
+            ? formatAutoQuickMixDisplay(item)
+            : { title: item.mode, subtitle: "", category: item.category };
+          const isStart = item.badgeKind === "start";
+          const badgeLabel = isStart ? startBadgeLabel : nextBadgeLabel;
+          return `
+            <button type="button" class="home-quick-mix-row" data-home-launch-auto="${idx}">
+              ${getAccountCategoryTileHtml(disp.category)}
+              <span class="home-quick-mix-body">
+                <span class="home-quick-mix-title">${escapeHtml(disp.title)}</span>
+                <span class="home-quick-mix-sub">${escapeHtml(disp.subtitle)}</span>
+              </span>
+              <span class="home-quick-mix-badge ${isStart ? "is-start" : "is-next"}">${escapeHtml(badgeLabel)}</span>
+              <span class="home-row-chevron" aria-hidden="true">${HOME_QUICK_MIX_CHEVRON_SVG}</span>
+            </button>`;
+        }).join("")}
+      </div>
+    `;
+
+    wrap.querySelector("[data-open-quick-mix-settings]")?.addEventListener("click", openQuickMixSettingsFromHome);
+    wrap.querySelectorAll("[data-home-launch-auto]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = parseInt(btn.dataset.homeLaunchAuto || "-1", 10);
+        const target = items[idx];
+        if (target && typeof launchAutoQuickMixItem === "function") {
+          launchAutoQuickMixItem(target, "home");
+        }
+      });
+    });
+    return;
+  }
+
+  const mixes = (state.profile?.mixes || []).slice(0, maxItems);
+  if (mixes.length === 0) {
     wrap.classList.add("hidden");
     wrap.innerHTML = "";
     return;
@@ -261,17 +341,31 @@ function renderHomeQuickMixBar() {
 
   wrap.classList.remove("hidden");
   wrap.innerHTML = `
-    <span class="home-quick-mix-label">${tr("Schnellstart • Deine Mixe", "Quick Start • Your Mixes")}</span>
-    <div class="home-quick-mix-chips">
-      ${mixes.slice(0, 4).map(mix => `
-        <button type="button" class="quick-mix-chip" data-home-launch-mix="${escapeHtml(mix.id)}" title="${escapeHtml(formatMixSubtitle(mix))}">
-          <span class="quick-mix-play" aria-hidden="true">▶</span>
-          <span class="quick-mix-name">${escapeHtml(getLocalizedMixTitle(mix))}</span>
-        </button>
-      `).join("")}
+    <div class="section-heading-row home-quick-mix-head">
+      <h2 class="section-heading">${escapeHtml(tr("Schnellstart", "Quick Start"))}</h2>
+      <button type="button" class="home-quick-mix-manage-link" data-open-quick-mix-settings="1">
+        <span>${escapeHtml(tr("Eigene Mixe · Anpassen", "Custom Mixes · Customize"))}</span>
+        <span class="home-quick-mix-link-chevron" aria-hidden="true">${HOME_QUICK_MIX_CHEVRON_SVG}</span>
+      </button>
+    </div>
+    <div class="home-quick-mix-card">
+      ${mixes.map(mix => {
+        const category = typeof MODE_CATEGORY_MAP !== "undefined" ? MODE_CATEGORY_MAP[mix.mode] : "";
+        return `
+          <button type="button" class="home-quick-mix-row" data-home-launch-mix="${escapeHtml(mix.id)}">
+            ${getAccountCategoryTileHtml(category)}
+            <span class="home-quick-mix-body">
+              <span class="home-quick-mix-title">${escapeHtml(getLocalizedMixTitle(mix))}</span>
+              <span class="home-quick-mix-sub">${escapeHtml(formatMixSubtitle(mix))}</span>
+            </span>
+            <span class="home-quick-mix-play" aria-hidden="true">${HOME_QUICK_MIX_PLAY_SVG}</span>
+            <span class="home-row-chevron" aria-hidden="true">${HOME_QUICK_MIX_CHEVRON_SVG}</span>
+          </button>`;
+      }).join("")}
     </div>
   `;
 
+  wrap.querySelector("[data-open-quick-mix-settings]")?.addEventListener("click", openQuickMixSettingsFromHome);
   wrap.querySelectorAll("[data-home-launch-mix]").forEach(btn => {
     btn.addEventListener("click", () => launchProfileMix(btn.dataset.homeLaunchMix, "home"));
   });
@@ -286,15 +380,29 @@ function markPracticeStarted() {
 
 function syncHomeQuickMixToggle() {
   const enabled = Boolean(state.profile?.showHomeQuickMixes);
+  const mode = getHomeQuickMixMode();
   document.getElementById("homeQuickMixToggle")?.setAttribute("aria-checked", String(enabled));
+  document.querySelectorAll("#spaceMixModeGroup [data-quick-mix-mode]").forEach(btn => {
+    const active = btn.dataset.quickMixMode === mode;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
 }
 
 function setHomeQuickMixesEnabled(enabled) {
   if (!state.profile) state.profile = createDefaultProfile();
   state.profile.showHomeQuickMixes = Boolean(enabled);
   saveUserProfile(state.profile);
-  syncHomeQuickMixToggle();
-  renderHomeQuickMixBar();
+  renderProfileMixes();
+}
+
+function setHomeQuickMixMode(mode) {
+  if (!state.profile) state.profile = createDefaultProfile();
+  state.profile.homeQuickMixMode = typeof sanitizeHomeQuickMixMode === "function"
+    ? sanitizeHomeQuickMixMode(mode, "auto")
+    : (mode === "custom" ? "custom" : "auto");
+  saveUserProfile(state.profile);
+  renderProfileMixes();
 }
 
 function syncHomeFocusHighlights() {
@@ -641,11 +749,103 @@ function bindProfileMixMenuCloser() {
 
 function renderProfileMixes() {
   syncHomeQuickMixToggle();
+  const bodyEl = document.getElementById("spaceMixesBody");
+  const hiddenNoteEl = document.getElementById("spaceMixesHiddenNote");
+  const autoListEl = document.getElementById("spaceAutoMixList");
   const listEl = document.getElementById("spaceMixList");
+  const createBtn = document.getElementById("mixToggleCreateBtn");
+  const modeHintEl = document.getElementById("spaceMixModeHint");
   if (!listEl) {
     renderHomeQuickMixBar();
     return;
   }
+
+  const enabled = Boolean(state.profile?.showHomeQuickMixes);
+  const mode = getHomeQuickMixMode();
+
+  if (bodyEl && hiddenNoteEl) {
+    if (!enabled) {
+      bodyEl.classList.add("hidden");
+      hiddenNoteEl.textContent = tr(
+        "Schnellstart ist auf der Startseite ausgeblendet. Einschalten, um automatische Vorschläge oder eigene Mixe anzuzeigen.",
+        "Quick start is hidden on the home screen. Turn it on to show automatic suggestions or your own mixes."
+      );
+      hiddenNoteEl.classList.remove("hidden");
+      renderHomeQuickMixBar();
+      return;
+    }
+    hiddenNoteEl.classList.add("hidden");
+    bodyEl.classList.remove("hidden");
+  }
+
+  if (mode === "auto" && autoListEl && typeof getAutoQuickMixSuggestions === "function") {
+    _openMixMenuId = null;
+    listEl.classList.add("hidden");
+    createBtn?.classList.add("hidden");
+    autoListEl.classList.remove("hidden");
+
+    const maxItems = typeof AUTO_QUICK_MIX_MAX === "number" ? AUTO_QUICK_MIX_MAX : 3;
+    const autoData = getAutoQuickMixSuggestions(maxItems);
+    const items = (autoData?.items || []).slice(0, maxItems);
+    if (modeHintEl) {
+      modeHintEl.textContent = autoData?.kind === "start"
+        ? tr(
+            "Noch keine Stufe sitzt sicher – deshalb werden passende Start-Übungen vorgeschlagen.",
+            "No level mastered yet — suggesting suitable starter exercises to jump right in."
+          )
+        : tr(
+            "Bis zu 3 Übungen mit der Markierung „Als Nächstes“ – bevorzugt aus deinem Fokus und zuletzt geübten Bereichen.",
+            "Up to 3 exercises marked “Up next” — prioritizing your focus and recently practiced areas."
+          );
+    }
+
+    const nextBadgeLabel = tr("Als Nächstes", "Up next");
+    const startBadgeLabel = tr("Start", "Start");
+    if (items.length === 0) {
+      autoListEl.innerHTML = `<p class="account-row account-row-empty">${escapeHtml(tr("Aktuell sind keine automatischen Vorschläge verfügbar.", "No automatic suggestions available right now."))}</p>`;
+    } else {
+      autoListEl.innerHTML = items.map((item, idx) => {
+        const disp = typeof formatAutoQuickMixDisplay === "function"
+          ? formatAutoQuickMixDisplay(item)
+          : { title: item.mode, subtitle: "", category: item.category };
+        const isStart = item.badgeKind === "start";
+        const badgeLabel = isStart ? startBadgeLabel : nextBadgeLabel;
+        return `
+          <button type="button" class="account-row account-auto-mix-row" data-launch-auto-mix="${idx}">
+            ${getAccountCategoryTileHtml(disp.category)}
+            <span class="account-row-text">
+              <span class="account-row-title">${escapeHtml(disp.title)}</span>
+              <span class="account-row-sub">${escapeHtml(disp.subtitle)}</span>
+            </span>
+            <span class="home-quick-mix-badge ${isStart ? "is-start" : "is-next"}">${escapeHtml(badgeLabel)}</span>
+            <span class="home-quick-mix-play" aria-hidden="true">${HOME_QUICK_MIX_PLAY_SVG}</span>
+          </button>`;
+      }).join("");
+
+      autoListEl.querySelectorAll("[data-launch-auto-mix]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = parseInt(btn.dataset.launchAutoMix || "-1", 10);
+          const target = items[idx];
+          if (target && typeof launchAutoQuickMixItem === "function") {
+            launchAutoQuickMixItem(target, "space");
+          }
+        });
+      });
+    }
+    renderHomeQuickMixBar();
+    return;
+  }
+
+  autoListEl?.classList.add("hidden");
+  listEl.classList.remove("hidden");
+  createBtn?.classList.remove("hidden");
+  if (modeHintEl) {
+    modeHintEl.textContent = tr(
+      "Zeigt bis zu 3 deiner eigenen Mixe direkt auf der Startseite.",
+      "Shows up to 3 of your custom mixes right on the home screen."
+    );
+  }
+
   bindProfileMixMenuCloser();
 
   const mixes = state.profile?.mixes || [];

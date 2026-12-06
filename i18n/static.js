@@ -964,6 +964,54 @@ registerColocatedStatic({
     tr: "Ana sayfada hızlı başlatmayı göster",
     ar: "إظهار البدء السريع في الشاشة الرئيسية"
   },
+  "home.quickStartAria": {
+    de: "Schnellstart",
+    en: "Quick Start",
+    fr: "Démarrage rapide",
+    es: "Inicio rápido",
+    it: "Avvio rapido",
+    pl: "Szybki start",
+    uk: "Швидкий старт",
+    ur: "فوری آغاز",
+    tr: "Hızlı başlat",
+    ar: "بدء سريع"
+  },
+  "space.mixModeGroupAria": {
+    de: "Schnellstart-Quelle",
+    en: "Quick start source",
+    fr: "Source du démarrage rapide",
+    es: "Fuente de inicio rápido",
+    it: "Origine avvio rapido",
+    pl: "Źródło szybkiego startu",
+    uk: "Джерело швидкого старту",
+    ur: "فوری آغاز کا ذریعہ",
+    tr: "Hızlı başlatma kaynağı",
+    ar: "مصدر البدء السريع"
+  },
+  "space.mixModeAuto": {
+    de: "Automatisch",
+    en: "Automatic",
+    fr: "Automatique",
+    es: "Automático",
+    it: "Automatico",
+    pl: "Automatycznie",
+    uk: "Автоматично",
+    ur: "خودکار",
+    tr: "Otomatik",
+    ar: "تلقائي"
+  },
+  "space.mixModeCustom": {
+    de: "Eigene Mixe",
+    en: "Custom Mixes",
+    fr: "Mes mix",
+    es: "Mis mezclas",
+    it: "I miei mix",
+    pl: "Własne miksy",
+    uk: "Власні мікси",
+    ur: "اپنے مکسز",
+    tr: "Kendi karışımlarım",
+    ar: "خَلطاتي"
+  },
   "home.surpriseTitle": {
     de: "Zufällige Übung starten",
     en: "Start a random exercise",
@@ -3725,16 +3773,16 @@ registerColocatedStatic({
     ar: "مظهر Lauscher"
   },
   "space.mixesTitle": {
-    de: "Meine Übe-Mixe",
-    en: "My Practice Mixes",
-    fr: "Mes mix d’entraînement",
-    es: "Mis mezclas de entrenamiento",
-    it: "I miei mix di esercizi",
-    pl: "Moje miksy ćwiczeń",
-    uk: "Мої мікси для занять",
-    ur: "میرے پریکٹس مکسز",
-    tr: "Çalışma Karışımlarım",
-    ar: "خَلطات التدرّب الخاصة بي"
+    de: "Schnellstart",
+    en: "Quick Start",
+    fr: "Démarrage rapide",
+    es: "Inicio rápido",
+    it: "Avvio rapido",
+    pl: "Szybki start",
+    uk: "Швидкий старт",
+    ur: "فوری آغاز",
+    tr: "Hızlı başlat",
+    ar: "البدء السريع"
   },
   "space.mixesSub": {
     de: "Persönliche Favoriten-Konfigurationen – direkt startbar, ganz ohne Bewertung.",

@@ -4655,6 +4655,98 @@ runTest("Transportleiste: Vektor-Icons statt Emojis in Solfège, Prüfung & Symb
   }
 });
 
+runTest("Schnellstart-Automatik: Einsteiger-Fallback, Als-Nächstes, Fokus/Zeit-Sortierung & Migration", () => {
+  // 1. Profil-Migration für homeQuickMixMode
+  const def = sb.createDefaultProfile();
+  assert.equal(def.showHomeQuickMixes, false);
+  assert.equal(def.homeQuickMixMode, "auto");
+  const legacyEnabled = sb.sanitizeUserProfile({ showHomeQuickMixes: true });
+  assert.equal(legacyEnabled.homeQuickMixMode, "custom", "Alt-Profil mit aktivem Schnellstart bleibt bei eigenen Mixen");
+  const legacyDisabled = sb.sanitizeUserProfile({ showHomeQuickMixes: false });
+  assert.equal(legacyDisabled.homeQuickMixMode, "auto", "Alt-Profil ohne aktiven Schnellstart startet im Auto-Modus");
+  const explicitAuto = sb.sanitizeUserProfile({ showHomeQuickMixes: true, homeQuickMixMode: "auto" });
+  assert.equal(explicitAuto.homeQuickMixMode, "auto");
+
+  const prevLevelStats = appState.profile.levelStats;
+  const prevFocus = appState.profile.focus;
+  const prevFocuses = appState.profile.focuses;
+  const prevExplorer = appState.settings.explorerMode;
+  try {
+    appState.settings.explorerMode = false;
+
+    // 2. Einsteiger-Fallback (noch keine sichere Stufe) → 3 Start-Übungen, Fokus zuerst
+    appState.profile.levelStats = {};
+    appState.profile.focus = "rhythm";
+    appState.profile.focuses = ["rhythm", "notation"];
+    const starterRes = sb.getAutoQuickMixSuggestions(3);
+    assert.equal(starterRes.kind, "start");
+    assert.equal(starterRes.items.length, 3);
+    assert.ok(starterRes.items.every(it => it.badgeKind === "start"), "Alle Einträge tragen Start-Badge");
+    assert.ok(
+      new Set(starterRes.items.slice(0, 2).map(it => it.category)).has("rhythm") &&
+      new Set(starterRes.items.slice(0, 2).map(it => it.category)).has("notation"),
+      "Beide Fokus-Kategorien belegen die ersten beiden Plätze"
+    );
+
+    // 3. Echte „Als Nächstes“-Kandidaten (5 Kategorien → max. 3, Fokus + Aktualität nach Zeit)
+    const fullBits = (1 << 20) - 1;
+    // levelStats in zeitlicher Einfügereihenfolge: älteste zuerst, neueste zuletzt
+    appState.profile.levelStats = {
+      "notation-treble:1": [20, fullBits, 20010, 3, 1, 0, 0, 0],
+      "rhythm-meter:1":    [20, fullBits, 20012, 3, 1, 0, 0, 0],
+      "chord-arp-up:1":    [20, fullBits, 20015, 3, 1, 0, 0, 0],
+      "cadence:1:last":    [20, fullBits, 20018, 3, 1, 0, 0, 0],
+      "interval-melodic:1":[20, fullBits, 20020, 3, 1, 0, 0, 0]
+    };
+
+    // Ohne speziellen Fokus (allround): die 3 zeitlich aktuellsten Übungsgebiete gewinnen
+    appState.profile.focus = "allround";
+    appState.profile.focuses = ["allround"];
+    const byRecency = sb.getAutoQuickMixSuggestions(3);
+    assert.equal(byRecency.kind, "next");
+    assert.equal(byRecency.totalAvailable, 5);
+    assert.deepEqual(
+      Array.from(byRecency.items, it => it.key),
+      ["interval-melodic:2", "cadence:2:last", "chord-arp-up:2"],
+      "Ohne Fokus gewinnen die 3 zeitlich aktuellsten Als-Nächstes-Übungen"
+    );
+
+    // Mit Fokus auf Notenlesen & Rhythmus: Fokus zuerst (nach Zeit geordnet), 3. Platz = aktuellstes übriges Gebiet
+    appState.profile.focus = "notation";
+    appState.profile.focuses = ["notation", "rhythm"];
+    const byFocusAndTime = sb.getAutoQuickMixSuggestions(3);
+    assert.equal(byFocusAndTime.kind, "next");
+    assert.deepEqual(
+      Array.from(byFocusAndTime.items, it => it.key),
+      ["rhythm-meter:2", "notation-treble:2", "interval-melodic:2"],
+      "Fokus-Kategorien zuerst (nach Zeit), dritter Platz aus aktuellstem übrigen Gebiet"
+    );
+
+    // 4. Explorer-Modus blendet versteckte Kategorien (production/modes) & zu hohe Stufen aus
+    appState.settings.explorerMode = true;
+    appState.profile.focus = "allround";
+    appState.profile.focuses = ["allround"];
+    appState.profile.levelStats = {
+      "prod-tone:1":       [20, fullBits, 20030, 3, 1, 0, 0, 0],
+      "modes-scale:1":     [20, fullBits, 20029, 3, 1, 0, 0, 0],
+      "cadence:2:last":    [20, fullBits, 20028, 3, 1, 0, 0, 0], // Stufe 3 > Explorer-Limit 2
+      "interval-melodic:1":[20, fullBits, 20025, 3, 1, 0, 0, 0]
+    };
+    const explorerRes = sb.getAutoQuickMixSuggestions(3);
+    assert.equal(explorerRes.kind, "next");
+    assert.deepEqual(
+      Array.from(explorerRes.items, it => it.key),
+      ["interval-melodic:2"],
+      "Explorer-Modus filtert Produktion, Modi und Stufen über dem Explorer-Limit heraus"
+    );
+  } finally {
+    appState.profile.levelStats = prevLevelStats;
+    appState.profile.focus = prevFocus;
+    appState.profile.focuses = prevFocuses;
+    appState.settings.explorerMode = prevExplorer;
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

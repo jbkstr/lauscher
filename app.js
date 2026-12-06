@@ -1015,9 +1015,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 60);
   });
 
-  // Schnellstart-Mixe auf der Startseite ein-/ausblenden
+  // Schnellstart-Mixe auf der Startseite ein-/ausblenden & Quelle (Automatisch | Eigene Mixe)
   document.getElementById("homeQuickMixToggle")?.addEventListener("click", () => {
     setHomeQuickMixesEnabled(!state.profile?.showHomeQuickMixes);
+  });
+  document.querySelectorAll("#spaceMixModeGroup [data-quick-mix-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setHomeQuickMixMode(btn.dataset.quickMixMode);
+    });
   });
 
   // Pausen-Erinnerung bei Übungen: Einstellungen & Dialog-Aktionen

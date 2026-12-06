@@ -3231,6 +3231,13 @@ function sanitizeIntervalDistanceHelp(raw) {
   return VALID_INTERVAL_DISTANCE_HELP.includes(val) ? val : "off";
 }
 
+const VALID_HOME_QUICK_MIX_MODES = ["auto", "custom"];
+function sanitizeHomeQuickMixMode(raw, fallback = "auto") {
+  const val = String(raw || "").trim().toLowerCase();
+  if (VALID_HOME_QUICK_MIX_MODES.includes(val)) return val;
+  return VALID_HOME_QUICK_MIX_MODES.includes(fallback) ? fallback : "auto";
+}
+
 function createDefaultProfile() {
   return {
     schemaVersion: PROFILE_SCHEMA_VERSION,
@@ -3266,6 +3273,7 @@ function createDefaultProfile() {
     examRefresh: {},
     hasPracticed: false,
     showHomeQuickMixes: false,
+    homeQuickMixMode: "auto",
     singAlongTips: true,
     singAlongPause: false,
     singAlongIntroCounts: {},
@@ -3605,6 +3613,7 @@ function sanitizeUserProfile(raw) {
     // Ältere Profile (vor Einführung des Felds) gelten als „schon geübt“
     hasPracticed: raw.hasPracticed === undefined ? true : Boolean(raw.hasPracticed),
     showHomeQuickMixes: Boolean(raw.showHomeQuickMixes),
+    homeQuickMixMode: sanitizeHomeQuickMixMode(raw.homeQuickMixMode, raw.showHomeQuickMixes ? "custom" : "auto"),
     singAlongTips: raw.singAlongTips !== false,
     singAlongPause: Boolean(raw.singAlongPause),
     singAlongIntroCounts: (raw.singAlongIntroCounts && typeof raw.singAlongIntroCounts === "object")

@@ -9181,5 +9181,106 @@ registerColocatedPhrases({
     ur: "دہرائی میں کامیاب",
     tr: "Tekrar başarılı",
     ar: "نجحت في الإعادة"
+  },
+  // Schnellstart & automatische „Als Nächstes“-Vorschläge
+  "Schnellstart": {
+    fr: "Démarrage rapide",
+    es: "Inicio rápido",
+    it: "Avvio rapido",
+    pl: "Szybki start",
+    uk: "Швидкий старт",
+    ur: "فوری آغاز",
+    tr: "Hızlı başlat",
+    ar: "بدء سريع"
+  },
+  "Automatisch · Anpassen": {
+    fr: "Automatique · Régler",
+    es: "Automático · Ajustar",
+    it: "Automatico · Personalizza",
+    pl: "Automatycznie · Zmień",
+    uk: "Автоматично · Налаштувати",
+    ur: "خودکار · ترتیب دیں",
+    tr: "Otomatik · Ayarla",
+    ar: "تلقائي · تخصيص"
+  },
+  "Eigene Mixe · Anpassen": {
+    fr: "Mes mix · Régler",
+    es: "Mis mezclas · Ajustar",
+    it: "I miei mix · Personalizza",
+    pl: "Własne miksy · Zmień",
+    uk: "Власні мікси · Налаштувати",
+    ur: "اپنے مکسز · ترتیب دیں",
+    tr: "Kendi karışımlarım · Ayarla",
+    ar: "خَلطاتي · تخصيص"
+  },
+  "Schnellstart ist auf der Startseite ausgeblendet. Einschalten, um automatische Vorschläge oder eigene Mixe anzuzeigen.": {
+    fr: "Le démarrage rapide est masqué sur l’accueil. Activez-le pour afficher les suggestions automatiques ou vos propres mix.",
+    es: "El inicio rápido está oculto en la portada. Actívalo para mostrar sugerencias automáticas o tus propias mezclas.",
+    it: "L’avvio rapido è nascosto nella Home. Attivalo per mostrare i suggerimenti automatici o i tuoi mix.",
+    pl: "Szybki start jest ukryty na ekranie głównym. Włącz go, aby widzieć automatyczne propozycje lub własne miksy.",
+    uk: "Швидкий старт приховано на головній. Увімкни, щоб бачити автоматичні пропозиції або власні мікси.",
+    ur: "فوری آغاز ہوم اسکرین پر پوشیدہ ہے۔ خودکار تجاویز یا اپنے مکسز دکھانے کے لیے اسے آن کریں۔",
+    tr: "Hızlı başlatma ana sayfada gizli. Otomatik önerileri veya kendi karışımlarını göstermek için aç.",
+    ar: "البدء السريع مخفي في الشاشة الرئيسية. فعّله لعرض الاقتراحات التلقائية أو خلطاتك الخاصة."
+  },
+  "Bis zu 3 Übungen mit der Markierung „Als Nächstes“ – bevorzugt aus deinem Fokus und zuletzt geübten Bereichen.": {
+    fr: "Jusqu’à 3 exercices marqués « Ensuite » – en priorité selon votre objectif et vos domaines récents.",
+    es: "Hasta 3 ejercicios marcados como «Lo siguiente», priorizando tu enfoque y las áreas practicadas recientemente.",
+    it: "Fino a 3 esercizi contrassegnati con «Prossimo passo», dando priorità al tuo focus e alle aree recenti.",
+    pl: "Do 3 ćwiczeń oznaczonych jako „Następnie” — z priorytetem dla Twojego celu i ostatnio ćwiczonych działów.",
+    uk: "До 3 вправ із позначкою «Далі» — з пріоритетом для твого фокусу та нещодавніх розділів.",
+    ur: "«اگلا قدم» کے نشان والی 3 تک مشقیں — آپ کی ترجیح اور حال ہی میں مشق کیے گئے شعبوں کو اولویت۔",
+    tr: "“Sıradaki” işaretli en fazla 3 alıştırma — odağına ve son çalıştığın alanlara öncelik verilir.",
+    ar: "حتى 3 تمارين موسومة بـ «التالي» — مع أولوية لتركيزك والمجالات التي تدرّبت عليها مؤخرًا."
+  },
+  "Noch keine Stufe sitzt sicher – deshalb werden passende Start-Übungen vorgeschlagen.": {
+    fr: "Aucun niveau n’est encore maîtrisé – des exercices de départ adaptés sont proposés.",
+    es: "Aún no dominas ningún nivel; por eso se proponen ejercicios de inicio adecuados.",
+    it: "Nessun livello ancora padroneggiato: vengono proposti esercizi di partenza adatti.",
+    pl: "Żaden poziom nie jest jeszcze opanowany — dlatego proponowane są ćwiczenia startowe.",
+    uk: "Ще жоден рівень не засвоєно впевнено — тому пропонуються стартові вправи.",
+    ur: "ابھی کوئی سطح پختہ نہیں ہوئی — اس لیے موزوں ابتدائی مشقیں تجویز کی جا رہی ہیں۔",
+    tr: "Henüz tam oturan bir seviye yok — bu yüzden uygun başlangıç alıştırmaları öneriliyor.",
+    ar: "لا يوجد مستوى متقَن بعد — لذلك تُقترَح تمارين بداية مناسبة لتنطلق فورًا."
+  },
+  "Aktuell sind keine automatischen Vorschläge verfügbar.": {
+    fr: "Aucune suggestion automatique disponible pour le moment.",
+    es: "No hay sugerencias automáticas disponibles en este momento.",
+    it: "Nessun suggerimento automatico disponibile al momento.",
+    pl: "Obecnie brak automatycznych propozycji.",
+    uk: "Наразі автоматичних пропозицій немає.",
+    ur: "اس وقت کوئی خودکار تجاویز دستیاب نہیں ہیں۔",
+    tr: "Şu anda otomatik öneri bulunmuyor.",
+    ar: "لا تتوفر اقتراحات تلقائية حاليًا."
+  },
+  "Zeigt bis zu 3 deiner eigenen Mixe direkt auf der Startseite.": {
+    fr: "Affiche jusqu’à 3 de vos propres mix directement sur l’accueil.",
+    es: "Muestra hasta 3 de tus propias mezclas directamente en la portada.",
+    it: "Mostra fino a 3 dei tuoi mix direttamente nella Home.",
+    pl: "Pokazuje do 3 Twoich własnych miksów bezpośrednio na ekranie głównym.",
+    uk: "Показує до 3 твоїх власних міксів просто на головній сторінці.",
+    ur: "ہوم اسکرین پر براہِ راست آپ کے اپنے 3 تک مکسز دکھاتا ہے۔",
+    tr: "Kendi karışımlarından en fazla 3 tanesini doğrudan ana sayfada gösterir.",
+    ar: "يعرض حتى 3 من خلطاتك الخاصة مباشرة على الشاشة الرئيسية."
+  },
+  "C-Dur": {
+    fr: "Do majeur",
+    es: "Do mayor",
+    it: "Do maggiore",
+    pl: "C-dur",
+    uk: "До мажор",
+    ur: "سی میجر",
+    tr: "Do majör",
+    ar: "دو كبير"
+  },
+  "Zufallstonarten": {
+    fr: "Tonalités aléatoires",
+    es: "Tonalidades aleatorias",
+    it: "Tonalità casuali",
+    pl: "Losowe tonacje",
+    uk: "Випадкові тональності",
+    ur: "بے ترتیب سُر",
+    tr: "Rastgele tonlar",
+    ar: "مقامات عشوائية"
   }
 });

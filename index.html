@@ -524,9 +524,10 @@
           <span id="homeTrickyAction" class="home-tricky-action"></span>
         </button>
         </div>
-
-        <div id="homeQuickMixBar" class="home-quick-mix-bar hidden"></div>
       </section>
+
+      <!-- Schnellstart (Variante A1: gruppierte Clean-Card für automatische „Als Nächstes“-Vorschläge oder eigene Mixe) -->
+      <section id="homeQuickMixBar" class="home-quick-mix-section hidden" aria-label="Schnellstart" data-i18n-aria="home.quickStartAria"></section>
 
       <div class="section-heading-row">
         <h2 class="section-heading" data-i18n="home.exercisesHeading">Gehörtraining &amp; Musik</h2>
@@ -1581,12 +1582,22 @@
         <div id="spaceExamBestList" class="account-card account-card-group account-list"></div>
       </section>
 
-      <!-- 6. Meine Übe-Mixe (Favoriten zum Direktstart); neuer Mix im Konto-Blatt -->
+      <!-- 6. Schnellstart & Übe-Mixe: Ein/Aus wie bei Meilensteinen, 2er-Segment (Automatisch | Eigene Mixe) -->
       <section class="account-section" id="spaceMixesCard">
         <div class="account-sec-head">
-          <h3 data-i18n="space.mixesTitle">Meine Übe-Mixe</h3>
+          <h3 id="spaceMixesHeading" data-i18n="space.mixesTitle">Schnellstart</h3>
+          <button type="button" id="homeQuickMixToggle" class="account-switch" role="switch" aria-checked="false" aria-label="Schnellstart auf der Startseite anzeigen" data-i18n-aria="space.mixesHomeToggleLabel"></button>
         </div>
-        <div class="account-card account-card-group">
+        <p id="spaceMixesHiddenNote" class="account-footnote mixes-hidden-note hidden"></p>
+        <div id="spaceMixesBody" class="account-card account-card-group">
+          <div class="space-mix-mode-bar">
+            <div class="btn-group account-segmented space-mix-segmented" id="spaceMixModeGroup" role="group" aria-label="Schnellstart-Quelle" data-i18n-aria="space.mixModeGroupAria">
+              <button type="button" class="opt-btn" data-quick-mix-mode="auto" aria-pressed="false" data-i18n="space.mixModeAuto">Automatisch</button>
+              <button type="button" class="opt-btn" data-quick-mix-mode="custom" aria-pressed="false" data-i18n="space.mixModeCustom">Eigene Mixe</button>
+            </div>
+            <p id="spaceMixModeHint" class="account-row-sub space-mix-mode-hint"></p>
+          </div>
+          <div id="spaceAutoMixList" class="account-list hidden"></div>
           <div id="spaceMixList" class="account-list"></div>
           <button id="mixToggleCreateBtn" type="button" class="account-row account-row-add" data-account-sheet-open="mix">
             <span class="account-row-tile tile-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
@@ -1595,10 +1606,6 @@
               <span class="account-row-sub" data-i18n="space.mixNewRowSub">Selbst zusammenstellen oder aktuelle Übung merken</span>
             </span>
           </button>
-          <div class="account-row account-row-switch">
-            <span id="spaceHomeMixesLabel" class="account-row-title" data-i18n="space.mixesHomeToggleLabel">Schnellstart auf der Startseite anzeigen</span>
-            <button type="button" id="homeQuickMixToggle" class="account-switch" role="switch" aria-checked="false" aria-labelledby="spaceHomeMixesLabel"></button>
-          </div>
         </div>
       </section>
 
