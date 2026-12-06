@@ -2646,9 +2646,21 @@ function renderRhythmReferenceHTML_UR() {
       </div>
     </article>
 
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. ردھم وہیل</span>
+        <span class="k-ratio-chip">9 شکلیں · 1 بیٹ</span>
+      </div>
+      <h4>ایک ہی مستحکم نبض پر تمام ذیلی تقسیم سنیں</h4>
+      <p>
+        درمیان میں کوارٹر نوٹ مسلسل نبض برقرار رکھتا ہے۔ اگلی بیٹ پر بغیر رکے بدلنے کے لیے باہر کسی بھی شکل پر ٹیپ کریں — یا گھڑی کی سمت <strong>آٹو ٹور</strong> شروع کریں۔
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. گروو، بیک بیٹ اور سوئنگ</span>
+        <span class="k-card-tag tag-peach">4. گروو، بیک بیٹ اور سوئنگ</span>
         <span class="k-ratio-chip">آن بیٹ بمقابلہ آف بیٹ</span>
       </div>
       <h4>ایک ہی 4/4 بار کا مزاج دن رات کیسے بدل سکتا ہے</h4>
@@ -2673,7 +2685,7 @@ function renderRhythmReferenceHTML_UR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. پولی ردھم اور مشہور گانے</span>
+        <span class="k-card-tag tag-sage">5. پولی ردھم اور مشہور گانے</span>
         <span class="k-ratio-chip">3 بمقابلہ 2</span>
       </div>
       <h4>بیک وقت دو گھڑیاں + یادگار گانوں کے حوالے</h4>

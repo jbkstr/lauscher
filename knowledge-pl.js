@@ -2654,9 +2654,21 @@ function renderRhythmReferenceHTML_PL() {
       </div>
     </article>
 
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Koło Rytmiczne</span>
+        <span class="k-ratio-chip">9 figur · 1 miara</span>
+      </div>
+      <h4>Usłysz wszystkie podziały na tym samym pulsie</h4>
+      <p>
+        Ćwierćnuta w środku trzyma stały puls. Dotknij dowolnej figury na zewnątrz, aby płynnie przejść w kolejnym uderzeniu – lub włącz <strong>Auto-przegląd</strong> zgodnie z ruchem wskazówek zegara.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Groove, backbeat i swing</span>
+        <span class="k-card-tag tag-peach">4. Groove, backbeat i swing</span>
         <span class="k-ratio-chip">Onbeat vs. offbeat</span>
       </div>
       <h4>Dlaczego ten sam takt 4/4 może bujać zupełnie inaczej</h4>
@@ -2681,7 +2693,7 @@ function renderRhythmReferenceHTML_PL() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Polirytmia i piosenki-klucze</span>
+        <span class="k-card-tag tag-sage">5. Polirytmia i piosenki-klucze</span>
         <span class="k-ratio-chip">3 przeciw 2</span>
       </div>
       <h4>Dwa zegary naraz + niezapomniane utwory</h4>

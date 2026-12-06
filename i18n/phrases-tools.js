@@ -5235,5 +5235,325 @@ registerColocatedPhrases({
     ur: "سننے کے لیے ٹیپ کریں",
     tr: "Dinlemek için dokunun",
     ar: "اضغط للاستماع"
+  },
+  "1 Schlag": {
+    fr: "1 temps",
+    es: "1 pulso",
+    it: "1 battito",
+    pl: "1 miara",
+    uk: "1 доля",
+    ur: "1 بیٹ",
+    tr: "1 vuruş",
+    ar: "نبضة واحدة"
+  },
+  "Viertelnote": {
+    fr: "Noire",
+    es: "Negra",
+    it: "Semiminima",
+    pl: "Ćwierćnuta",
+    uk: "Чвертна нота",
+    ur: "کوارٹر نوٹ",
+    tr: "Dörtlük nota",
+    ar: "نغمة ربع (نوار)"
+  },
+  "Ein ruhiger Schlag – exakt synchron mit dem Grundpuls in der Mitte.": {
+    fr: "Un seul coup régulier, exactement calé sur la pulsation centrale.",
+    es: "Un golpe estable, exactamente sincronizado con el pulso central.",
+    it: "Un colpo regolare, perfettamente sincronizzato con l'impulso centrale.",
+    pl: "Jedno spokojne uderzenie – idealnie zsynchronizowane ze środkowym pulsem.",
+    uk: "Один рівний удар — точно в унісон із центральним пульсом.",
+    ur: "ایک مستحکم ضرب — درمیان کی بنیادی نبض کے عین مطابق۔",
+    tr: "Tek bir sakin vuruş — ortadaki sabit nabızla birebir eşzamanlı.",
+    ar: "ضربة واحدة ثابتة — متزامنة تماماً مع النبض الأساسي في الوسط."
+  },
+  "2 Achtelnoten": {
+    fr: "2 croches",
+    es: "2 corcheas",
+    it: "2 crome",
+    pl: "2 ósemki",
+    uk: "2 восьмі ноти",
+    ur: "2 آٹھویں نوٹس",
+    tr: "2 sekizlik nota",
+    ar: "نغمتا ثُمن"
+  },
+  "Teilt den Grundschlag in zwei genau gleich lange Hälften (Onbeat + Offbeat).": {
+    fr: "Divise le temps en deux moitiés parfaitement égales (temps + contretemps).",
+    es: "Divide el pulso en dos mitades exactamente iguales (tiempo + contratiempo).",
+    it: "Divide il battito in due metà perfettamente uguali (battere + levare).",
+    pl: "Dzieli miarę na dwie idealnie równe połowy (na raz i na „i”).",
+    uk: "Ділить долю на дві абсолютно рівні половини (сильна + слабка).",
+    ur: "بنیادی بیٹ کو دو بالکل برابر حصوں میں بانٹتا ہے (آن بیٹ + آف بیٹ)۔",
+    tr: "Temel vuruşu tam eşit iki yarıya böler (vuruş + ara vuruş).",
+    ar: "يقسم النبضة الأساسية إلى نصفين متساويين تماماً (على النبضة وخارجها)."
+  },
+  "Achteltriole": {
+    fr: "Triolet de croches",
+    es: "Tresillo de corcheas",
+    it: "Terzina di crome",
+    pl: "Triola ósemkowa",
+    uk: "Восьма тріоль",
+    ur: "آٹھویں ٹرپلٹ",
+    tr: "Sekizlik üçleme",
+    ar: "ثلاثية أثمان"
+  },
+  "Drei gleichmäßige Schläge in der Zeit eines einzelnen Viertelschlags.": {
+    fr: "Trois notes régulières dans la durée d'une seule noire.",
+    es: "Tres golpes regulares en el espacio de una sola negra.",
+    it: "Tre colpi regolari nello spazio di una singola semiminima.",
+    pl: "Trzy równomierne uderzenia w czasie jednej ćwierćnuty.",
+    uk: "Три рівномірні удари в межах однієї чвертної долі.",
+    ur: "ایک کوارٹر بیٹ کے وقت میں تین برابر ضربیں۔",
+    tr: "Tek bir dörtlük vuruş süresi içinde üç eşit darbe.",
+    ar: "ثلاث ضربات متساوية ضمن مدة نبضة ربع واحدة."
+  },
+  "Achtel + 2 Sechzehntel": {
+    fr: "Croche + 2 doubles croches",
+    es: "Corchea + 2 semicorcheas",
+    it: "Croma + 2 semicrome",
+    pl: "Ósemka + 2 szesnastki",
+    uk: "Восьма + 2 шістнадцяті",
+    ur: "آٹھویں + 2 سولہویں",
+    tr: "Sekizlik + 2 onaltılık",
+    ar: "ثُمن + سُدسا عشر"
+  },
+  "Lang – kurz – kurz: klassischer vorwärtsdrängender Galopp-Rhythmus.": {
+    fr: "Long – court – court : le rythme de galop classique qui porte vers l'avant.",
+    es: "Largo – corto – corto: el clásico ritmo de galope con impulso hacia adelante.",
+    it: "Lungo – breve – breve: il classico ritmo galoppante che spinge in avanti.",
+    pl: "Długa – krótka – krótka: klasyczny galopujący rytm napędzający naprzód.",
+    uk: "Довга – коротка – коротка: класичний енергійний ритм галопу.",
+    ur: "لمبا – مختصر – مختصر: آگے بڑھتا ہوا کلاسک گیلپ ردھم۔",
+    tr: "Uzun – kısa – kısa: ileri doğru akan klasik dörtnala ritim.",
+    ar: "طويل – قصير – قصير: إيقاع العدو الكلاسيكي المندفع للأمام."
+  },
+  "2 Sechzehntel + Achtel": {
+    fr: "2 doubles croches + croche",
+    es: "2 semicorcheas + corchea",
+    it: "2 semicrome + croma",
+    pl: "2 szesnastki + ósemka",
+    uk: "2 шістнадцяті + восьма",
+    ur: "2 سولہویں + آٹھویں",
+    tr: "2 onaltılık + sekizlik",
+    ar: "سُدسا عشر + ثُمن"
+  },
+  "Kurz – kurz – lang: umgekehrter Galopp mit zwei schnellen Startimpulsen.": {
+    fr: "Court – court – long : galop inversé démarrant par deux attaques rapides.",
+    es: "Corto – corto – largo: galope invertido con dos impulsos rápidos al inicio.",
+    it: "Breve – breve – lungo: galoppo inverso con due attacchi rapidi iniziali.",
+    pl: "Krótka – krótka – długa: odwrócony galop z dwoma szybkimi impulsami na starcie.",
+    uk: "Коротка – коротка – довга: зворотний галоп із двома швидкими початковими імпульсами.",
+    ur: "مختصر – مختصر – لمبا: دو تیز ابتدائی ضربوں کے ساتھ الٹا گیلپ۔",
+    tr: "Kısa – kısa – uzun: iki hızlı başlangıç vuruşuyla ters dörtnala.",
+    ar: "قصير – قصير – طويل: عدو معكوس يبدأ بضربتين سريعتين."
+  },
+  "Synkope (16tel–8tel–16tel)": {
+    fr: "Syncope (double–croche–double)",
+    es: "Síncopa (semi–corchea–semi)",
+    it: "Sincope (semi–croma–semi)",
+    pl: "Synkopa (16–8–16)",
+    uk: "Синкопа (16–8–16)",
+    ur: "سنکوپیشن (16–8–16)",
+    tr: "Senkop (16'lık–8'lik–16'lık)",
+    ar: "سنكوب (16–8–16)"
+  },
+  "Kurz – LANG – kurz: die längste Note liegt auf dem unbetonten zweiten Sechzehntel.": {
+    fr: "Court – LONG – court : la note la plus longue tombe sur la 2e double croche faible.",
+    es: "Corto – LARGO – corto: la nota más larga cae en la segunda semicorchea débil.",
+    it: "Breve – LUNGO – breve: la nota più lunga cade sulla seconda semicroma debole.",
+    pl: "Krótka – DŁUGA – krótka: najdłuższa nuta przypada na nieakcentowaną drugą szesnastkę.",
+    uk: "Коротка – ДОВГА – коротка: найдовша нота припадає на слабку другу шістнадцяту.",
+    ur: "مختصر – لمبا – مختصر: سب سے لمبا نوٹ کمزور دوسری سولہویں پر آتا ہے۔",
+    tr: "Kısa – UZUN – kısa: en uzun nota vurgusuz ikinci onaltılığa düşer.",
+    ar: "قصير – طويل – قصير: تقع أطول نغمة على سدس العشر الثاني غير المنبور."
+  },
+  "Punktierte Achtel + Sechzehntel": {
+    fr: "Croche pointée + double croche",
+    es: "Corchea con puntillo + semicorchea",
+    it: "Croma puntata + semicroma",
+    pl: "Ósemka z kropką + szesnastka",
+    uk: "Восьма з крапкою + шістнадцята",
+    ur: "نقطہ دار آٹھویں + سولہویں",
+    tr: "Noktalı sekizlik + onaltılık",
+    ar: "ثُمن منقوط + سدس عشر"
+  },
+  "Sehr lang – kurz: dreiviertel des Schlages halten, dann ein knackiger Nachschlag.": {
+    fr: "Très long – court : tenir trois quarts du temps avant une attaque brève.",
+    es: "Muy largo – corto: mantiene tres cuartos del pulso antes de un remate breve.",
+    it: "Molto lungo – breve: tiene tre quarti del battito prima di un guizzo finale.",
+    pl: "Bardzo długa – krótka: trwa trzy czwarte miary przed krótkim domknięciem.",
+    uk: "Дуже довга – коротка: тримає три чверті долі перед чітким коротким ударом.",
+    ur: "بہت لمبا – مختصر: بیٹ کے تین چوتھائی حصے تک ٹھہرتا ہے، پھر تیز جھٹکا۔",
+    tr: "Çok uzun – kısa: vuruşun dörtte üçü boyunca uzar, ardından keskin kısa bir vuruş gelir.",
+    ar: "طويل جداً – قصير: يستمر لثلاثة أرباع النبضة تليها ضربة قصيرة حادة."
+  },
+  "Sechzehntel + punkt. Achtel": {
+    fr: "Double croche + croche pointée",
+    es: "Semicorchea + corchea con puntillo",
+    it: "Semicroma + croma puntata",
+    pl: "Szesnastka + ósemka z kropką",
+    uk: "Шістнадцята + восьма з крапкою",
+    ur: "سولہویں + نقطہ دار آٹھویں",
+    tr: "Onaltılık + noktalı sekizlik",
+    ar: "سدس عشر + ثُمن منقوط"
+  },
+  "Umgekehrte Punktierung („Scotch Snap“): ganz kurzer Auftakt, dann sofort lang.": {
+    fr: "Rythme lombard (Scotch Snap) : attaque très brève suivie d'une longue tenue.",
+    es: "Puntillo invertido (Scotch Snap): ataque brevísimo y de inmediato una nota larga.",
+    it: "Ritmo lombardo (Scotch Snap): attacco rapidissimo seguito subito da una nota lunga.",
+    pl: "Odwrócony rytm punktowany (Scotch Snap): bardzo krótki start, potem od razu długa nuta.",
+    uk: "Зворотний пунктир (Scotch Snap): зовсім короткий початок і одразу довга нота.",
+    ur: "الٹا نقطہ دار ردھم (اسکاچ سنیپ): بالکل مختصر آغاز اور فوراً لمبا نوٹ۔",
+    tr: "Ters noktalı ritim (Scotch Snap): çok kısa bir başlangıç ve hemen ardından uzun nota.",
+    ar: "تنقيط معكوس (Scotch Snap): ضربة قصيرة جداً يتبعها صوت طويل فوراً."
+  },
+  "4 Sechzehntelnoten": {
+    fr: "4 doubles croches",
+    es: "4 semicorcheas",
+    it: "4 semicrome",
+    pl: "4 szesnastki",
+    uk: "4 шістнадцяті ноти",
+    ur: "4 سولہویں نوٹس",
+    tr: "4 onaltılık nota",
+    ar: "4 أسداس عشر"
+  },
+  "Vier gleichmäßig schnelle Schritte – das feine 16tel-Raster für Funk & Pop.": {
+    fr: "Quatre pas rapides et réguliers : la grille fine en doubles croches du funk et de la pop.",
+    es: "Cuatro pasos rápidos e iguales: la malla de semicorcheas base del funk y el pop.",
+    it: "Quattro passi rapidi e regolari: la griglia in semicrome motore di funk e pop.",
+    pl: "Cztery równomierne, szybkie kroki – drobna siatka szesnastek dla funku i popu.",
+    uk: "Чотири рівномірні швидкі кроки — точна сітка шістнадцятих для фанку та попу.",
+    ur: "چار برابر تیز قدم — فنک اور پاپ کے لیے باریک سولہویں گرِڈ۔",
+    tr: "Dört eşit ve hızlı adım — funk ve pop için ince onaltılık akışı.",
+    ar: "أربع خطوات سريعة ومتساوية — شبكة أسداس العشر الدقيقة للفانك والبوب."
+  },
+  "Merkwörter": {
+    fr: "Mots repères",
+    es: "Palabras guía",
+    it: "Parole guida",
+    pl: "Słowa-klucze",
+    uk: "Слова-підказки",
+    ur: "الفاظی اشارے",
+    tr: "Kelime ipuçları",
+    ar: "كلمات مساعدة"
+  },
+  "Zählzeiten": {
+    fr: "Décompte",
+    es: "Conteo",
+    it: "Conteggio",
+    pl: "Liczenie",
+    uk: "Рахунок",
+    ur: "گنتی",
+    tr: "Sayma",
+    ar: "العدّ"
+  },
+  "Rhythmus-Rad starten": {
+    fr: "Démarrer la roue des rythmes",
+    es: "Iniciar la rueda rítmica",
+    it: "Avvia la ruota del ritmo",
+    pl: "Uruchom koło rytmiczne",
+    uk: "Запустити ритмічне колесо",
+    ur: "ردھم وہیل شروع کریں",
+    tr: "Ritim çarkını başlat",
+    ar: "تشغيل عجلة الإيقاع"
+  },
+  "Rhythmus-Rad stoppen": {
+    fr: "Arrêter la roue des rythmes",
+    es: "Detener la rueda rítmica",
+    it: "Ferma la ruota del ritmo",
+    pl: "Zatrzymaj koło rytmiczne",
+    uk: "Зупинити ритмічне колесо",
+    ur: "ردھم وہیل روکیں",
+    tr: "Ritim çarkını durdur",
+    ar: "إيقاف عجلة الإيقاع"
+  },
+  "Stopp": {
+    fr: "Arrêter",
+    es: "Detener",
+    it: "Stop",
+    pl: "Stop",
+    uk: "Стоп",
+    ur: "روکیں",
+    tr: "Durdur",
+    ar: "إيقاف"
+  },
+  "Abspielen": {
+    fr: "Écouter",
+    es: "Reproducir",
+    it: "Riproduci",
+    pl: "Odtwórz",
+    uk: "Грати",
+    ur: "چلائیں",
+    tr: "Çal",
+    ar: "تشغيل"
+  },
+  "Beschriftung": {
+    fr: "Syllabes",
+    es: "Etiquetas",
+    it: "Etichette",
+    pl: "Oznaczenia",
+    uk: "Підписи",
+    ur: "لیبلز",
+    tr: "Etiketler",
+    ar: "التسميات"
+  },
+  "Rhythmus-Beschriftung wählen": {
+    fr: "Choisir le système de syllabes rythmiques",
+    es: "Elegir etiquetas rítmicas",
+    it: "Scegli le etichette ritmiche",
+    pl: "Wybierz oznaczenia rytmiczne",
+    uk: "Вибрати ритмічні підписи",
+    ur: "ردھم کے لیبلز منتخب کریں",
+    tr: "Ritim etiketlerini seç",
+    ar: "اختر تسميات الإيقاع"
+  },
+  "Interaktives Rhythmus-Rad mit 9 Unterteilungen": {
+    fr: "Roue des rythmes interactive à 9 subdivisions",
+    es: "Rueda rítmica interactiva con 9 subdivisiones",
+    it: "Ruota del ritmo interattiva con 9 suddivisioni",
+    pl: "Interaktywne koło rytmiczne z 9 podziałami",
+    uk: "Інтерактивне ритмічне колесо з 9 поділами",
+    ur: "9 ذیلی تقسیمات والا انٹرایکٹو ردھم وہیل",
+    tr: "9 alt bölümlü etkileşimli ritim çarkı",
+    ar: "عجلة إيقاع تفاعلية بـ 9 تقسيمات"
+  },
+  "Auto-Tour": {
+    fr: "Tour auto",
+    es: "Recorrido auto",
+    it: "Tour auto",
+    pl: "Auto-przegląd",
+    uk: "Авто-тур",
+    ur: "آٹو ٹور",
+    tr: "Oto Tur",
+    ar: "جولة تلقائية"
+  },
+  "Grundpuls": {
+    fr: "Pulsation",
+    es: "Pulso",
+    it: "Impulso",
+    pl: "Puls",
+    uk: "Пульс",
+    ur: "نبض",
+    tr: "Nabız",
+    ar: "النبض"
+  },
+  "Tempo": {
+    fr: "Tempo",
+    es: "Tempo",
+    it: "Tempo",
+    pl: "Tempo",
+    uk: "Темп",
+    ur: "ٹیمپو",
+    tr: "Tempo",
+    ar: "السرعة"
+  },
+  "Tempo in BPM": {
+    fr: "Tempo en BPM",
+    es: "Tempo en BPM",
+    it: "Tempo in BPM",
+    pl: "Tempo w BPM",
+    uk: "Темп у BPM",
+    ur: "BPM میں ٹیمپو",
+    tr: "BPM cinsinden tempo",
+    ar: "السرعة بوحدة BPM"
   }
 });

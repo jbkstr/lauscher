@@ -2643,9 +2643,21 @@ function renderRhythmReferenceHTML_UK() {
       </div>
     </article>
 
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Ритмічне колесо</span>
+        <span class="k-ratio-chip">9 фігур · 1 доля</span>
+      </div>
+      <h4>Почуй усі поділи на одному сталому пульсі</h4>
+      <p>
+        Чвертна нота в центрі тримає незмінний пульс. Торкнися будь-якої фігури по колу, щоб плавно перейти на наступній долі — або ввімкни <strong>Авто-тур</strong> за годинниковою стрілкою.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Ґрув, бекбіт і свінг</span>
+        <span class="k-card-tag tag-peach">4. Ґрув, бекбіт і свінг</span>
         <span class="k-ratio-chip">Онбіт vs. офбіт</span>
       </div>
       <h4>Чому той самий такт 4/4 може качати зовсім по-різному</h4>
@@ -2670,7 +2682,7 @@ function renderRhythmReferenceHTML_UK() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Поліритмія й пісенні орієнтири</span>
+        <span class="k-card-tag tag-sage">5. Поліритмія й пісенні орієнтири</span>
         <span class="k-ratio-chip">3 проти 2</span>
       </div>
       <h4>Два годинники одночасно + впізнавані хіти</h4>

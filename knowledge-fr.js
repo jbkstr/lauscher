@@ -2642,9 +2642,21 @@ function renderRhythmReferenceHTML_FR() {
       </div>
     </article>
 
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. La Roue des Rythmes</span>
+        <span class="k-ratio-chip">9 figures · 1 temps</span>
+      </div>
+      <h4>Entendre chaque subdivision sur la même pulsation</h4>
+      <p>
+        La noire au centre bat une pulsation constante. Touche une figure autour pour basculer sans coupure sur le temps suivant – ou active le <strong>Tour auto</strong> dans le sens horaire.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Groove, Backbeat &amp; Swing</span>
+        <span class="k-card-tag tag-peach">4. Groove, Backbeat &amp; Swing</span>
         <span class="k-ratio-chip">Temps vs Contretemps</span>
       </div>
       <h4>Pourquoi une même mesure à 4/4 change totalement d’âme</h4>
@@ -2669,7 +2681,7 @@ function renderRhythmReferenceHTML_FR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Polyrythmie &amp; Repères célèbres</span>
+        <span class="k-card-tag tag-sage">5. Polyrythmie &amp; Repères célèbres</span>
         <span class="k-ratio-chip">3 pour 2</span>
       </div>
       <h4>Deux horloges simultanées + Morceaux repères inoubliables</h4>

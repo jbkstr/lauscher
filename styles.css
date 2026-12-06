@@ -34798,6 +34798,357 @@ button.account-row:focus-visible {
   }
 }
 
+/* =========================================================================
+   Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
+   ========================================================================= */
+.rhythm-wheel-mount {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+}
+
+.rw-seg-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.6rem;
+}
+
+.rw-seg-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.rw-seg-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-warm);
+}
+
+.rw-seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--raccoon-mid);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.3rem 0.68rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+}
+
+@media (hover: hover) {
+  .rw-seg-btn:not(.is-active):hover {
+    color: var(--raccoon-dark);
+  }
+}
+
+.rw-seg-btn.is-active {
+  background-color: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 3px rgba(61, 64, 91, 0.12);
+}
+
+:root[data-appearance="dark"] .rw-seg-btn.is-active {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+}
+
+.rw-stage-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 0.15rem 0;
+}
+
+.rw-wheel-svg {
+  width: 100%;
+  max-width: 470px;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.rw-wheel-svg text {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rw-node-hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.rw-node-hit:focus-visible .rw-node-bg,
+.rw-hub-hit:focus-visible circle {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+.rw-node-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.14s ease;
+}
+
+@media (hover: hover) {
+  .rw-node-hit:hover .rw-node-inner {
+    transform: scale(1.045);
+  }
+  .rw-node-hit:hover .rw-node-bg {
+    stroke: var(--sage-strong);
+  }
+  .rw-hub-hit:hover .rw-hub-inner {
+    transform: scale(1.04);
+  }
+}
+
+.rw-node-hit:active .rw-node-inner {
+  transform: scale(0.97);
+}
+
+.rw-node-bg {
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.rw-note-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.06s ease;
+}
+
+.rw-note-pop.is-lit {
+  transform: scale(1.3);
+}
+
+.rw-note-ellipse {
+  transition: fill 0.06s ease;
+}
+
+.rw-note-pop.is-lit .rw-note-ellipse {
+  fill: var(--peach-strong);
+}
+
+.rw-note-ring {
+  opacity: 0;
+  transition: opacity 0.08s ease;
+}
+
+.rw-note-ring.is-lit {
+  opacity: 0.48;
+}
+
+.rw-hub-hit {
+  cursor: pointer;
+  outline: none;
+}
+
+.rw-hub-inner {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.09s ease;
+}
+
+.rw-hub-inner.is-pulsing {
+  transform: scale(1.09);
+}
+
+@keyframes rwHubRipple {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.52); opacity: 0; }
+}
+
+.rw-hub-wave {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+
+.rw-hub-wave.animate {
+  animation: rwHubRipple 0.38s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rw-hub-wave.animate {
+    animation: none;
+  }
+  .rw-node-inner,
+  .rw-hub-inner,
+  .rw-note-pop {
+    transition: none;
+  }
+}
+
+.rw-spoke {
+  transition: stroke 0.18s ease, stroke-width 0.18s ease, opacity 0.18s ease;
+}
+
+.rw-info-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  background-color: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 0.58rem 0.78rem;
+}
+
+.rw-info-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.rw-info-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+}
+
+.rw-info-desc {
+  font-size: 0.75rem;
+  color: var(--raccoon-mid);
+  line-height: 1.4;
+}
+
+.rw-info-ratio {
+  font-size: 0.71rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--sage-strong);
+  background-color: var(--sage-soft);
+  border-radius: var(--radius-pill);
+  padding: 0.16rem 0.56rem;
+  flex-shrink: 0;
+}
+
+.rw-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.55rem 0.75rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border-soft);
+}
+
+.rw-controls-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+#viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-radius: var(--radius-md);
+  min-height: 36px;
+  padding: 0.42rem 0.92rem;
+}
+
+#viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn.is-running {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+@media (hover: hover) {
+  #viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn:not(.is-running):hover {
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-fg);
+    opacity: 0.92;
+  }
+  #viewKnowledgeDetail .knowledge-card .btn-tool.rw-play-btn.is-running:hover {
+    background: var(--peach);
+    color: var(--raccoon-dark);
+  }
+}
+
+.rw-toggle-pill {
+  background-color: var(--surface-warm);
+  color: var(--raccoon-mid);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  min-height: 36px;
+  padding: 0.38rem 0.74rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+@media (hover: hover) {
+  .rw-toggle-pill:hover {
+    background-color: var(--surface-hover);
+    color: var(--raccoon-dark);
+  }
+}
+
+.rw-toggle-pill.is-on {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+  color: var(--sage-strong);
+}
+
+.rw-toggle-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--dot-idle-bg);
+  flex-shrink: 0;
+}
+
+.rw-toggle-pill.is-on .rw-toggle-dot {
+  background-color: var(--sage-strong);
+}
+
+.rw-tempo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.rw-tempo-slider {
+  width: 104px;
+  accent-color: var(--sage-strong);
+  cursor: pointer;
+}
+
+.rw-tempo-val {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  min-width: 54px;
+  text-align: end;
+}
+
+@media (max-width: 420px) {
+  .rw-tempo {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .rw-tempo-slider {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
 /* ==========================================
    BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
    ========================================== */
@@ -34806,12 +35157,13 @@ button.account-row:focus-visible {
    eigene position-Werte (z. B. absolute) gewinnen. Neue kleine Knöpfe hier ergänzen, sofern sie
    ::before nicht selbst nutzen und nicht overflow: hidden haben. */
 @media (pointer: coarse) {
+
   :where(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .module-chip-btn,
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn) {
+    .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill) {
     position: relative;
   }
 
@@ -34820,7 +35172,7 @@ button.account-row:focus-visible {
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn)::before {
+    .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill)::before {
     content: "";
     position: absolute;
     top: 50%;

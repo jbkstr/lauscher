@@ -2983,6 +2983,7 @@ function stopPlayback(options = {}) {
   state.isPlaying = false;
   state.rhythmTapSession = null;
   if (typeof abortSingMatchRound === "function") abortSingMatchRound();
+  if (!options?.keepRhythmWheel && typeof stopRhythmWheel === "function") stopRhythmWheel();
   audioEngine.stopPlayback();
   updatePlayButtonUI(false);
 

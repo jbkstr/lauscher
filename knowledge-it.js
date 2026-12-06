@@ -2641,9 +2641,21 @@ function renderRhythmReferenceHTML_IT() {
       </div>
     </article>
 
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. La Ruota del Ritmo</span>
+        <span class="k-ratio-chip">9 figure · 1 battito</span>
+      </div>
+      <h4>Ascoltare ogni suddivisione sullo stesso impulso</h4>
+      <p>
+        La semiminima al centro mantiene una pulsazione costante. Tocca una figura esterna per passare senza interruzioni sul battito successivo – oppure avvia il <strong>Tour automatico</strong> in senso orario.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Groove, backbeat &amp; swing</span>
+        <span class="k-card-tag tag-peach">4. Groove, backbeat &amp; swing</span>
         <span class="k-ratio-chip">Battere vs. levare</span>
       </div>
       <h4>Perché lo stesso tempo di 4/4 cambia completamente anima</h4>
@@ -2668,7 +2680,7 @@ function renderRhythmReferenceHTML_IT() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Poliritmia &amp; brani di riferimento</span>
+        <span class="k-card-tag tag-sage">5. Poliritmia &amp; brani di riferimento</span>
         <span class="k-ratio-chip">3 contro 2</span>
       </div>
       <h4>Due orologi simultanei + brani di riferimento indimenticabili</h4>

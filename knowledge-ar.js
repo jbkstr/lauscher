@@ -2695,9 +2695,21 @@ function renderRhythmReferenceHTML_AR() {
       </div>
     </article>
 
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. عجلة الإيقاع</span>
+        <span class="k-ratio-chip">9 أشكال · نبضة واحدة</span>
+      </div>
+      <h4>اسمع كل التقسيمات فوق النبض الثابت نفسه</h4>
+      <p>
+        تحافظ نغمة الربع في الوسط على نبض ثابت. المس أي شكل في الخارج للانتقال بسلاسة في النبضة التالية — أو شغّل <strong>الجولة التلقائية</strong> باتجاه عقارب الساعة.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. الغروف، الباكبيت والسوينغ</span>
+        <span class="k-card-tag tag-peach">4. الغروف، الباكبيت والسوينغ</span>
         <span class="k-ratio-chip">على النبضة ضد خارجها</span>
       </div>
       <h4>لماذا يختلف إحساس مازورة 4/4 نفسها كالليل والنهار؟</h4>
@@ -2722,7 +2734,7 @@ function renderRhythmReferenceHTML_AR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. تعدد الإيقاعات وأغانٍ مرجعية</span>
+        <span class="k-card-tag tag-sage">5. تعدد الإيقاعات وأغانٍ مرجعية</span>
         <span class="k-ratio-chip">3 ضد 2</span>
       </div>
       <h4>ساعتان في آنٍ واحد + أغانٍ أيقونية</h4>

@@ -4357,6 +4357,40 @@ runTest("Raumklang-Standardwerte (Natürlich & Konzertsaal) + einmalige Migratio
   assert.equal(custom.pianoSound.instruments.brass, 0.26);
 });
 
+runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhängige Standard-Beschriftung", () => {
+  const defaultBpm = getLex("RHYTHM_WHEEL_DEFAULT_BPM");
+  const figures = getLex("RHYTHM_WHEEL_FIGURES");
+  assert.equal(defaultBpm, 60);
+  assert.equal(figures.length, 9);
+  const ids = figures.map(f => f.id);
+  assert.ok(ids.includes("syncopation"), "Synkope fehlt im Rhythmus-Rad");
+
+  for (const fig of figures) {
+    assert.equal(fig.onsets.length, fig.durations.length, `Onsets/Durations passen bei ${fig.id} nicht`);
+    const durSum = fig.durations.reduce((a, b) => a + b, 0);
+    assert.ok(Math.abs(durSum - 1) < 1e-6, `Dauernsumme ≠ 1 bei ${fig.id}: ${durSum}`);
+    for (const o of fig.onsets) {
+      assert.ok(o >= 0 && o < 1, `Onset außerhalb [0,1) bei ${fig.id}: ${o}`);
+    }
+    const svg = sb.buildRhythmWheelNotationSvg(fig.id);
+    const noteMatches = svg.match(/data-rw-note="/g) || [];
+    assert.equal(noteMatches.length, fig.onsets.length, `Notenkopf-Anzahl falsch bei ${fig.id}`);
+  }
+
+  assert.equal(sb.getRhythmWheelDefaultLabelMode("de"), "words");
+  assert.equal(sb.getRhythmWheelDefaultLabelMode("en"), "words");
+  for (const lang of ["fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+    assert.equal(sb.getRhythmWheelDefaultLabelMode(lang), "takadimi", `Standard für ${lang} sollte takadimi sein`);
+    const modes = [...sb.getRhythmWheelAvailableModes(lang)].map(m => m.id);
+    assert.deepEqual(modes, ["takadimi", "count", "kodaly"]);
+  }
+  assert.deepEqual([...sb.getRhythmWheelAvailableModes("de")].map(m => m.id), ["words", "count", "takadimi", "kodaly"]);
+  assert.deepEqual([...sb.getRhythmWheelAvailableModes("en")].map(m => m.id), ["words", "count", "takadimi", "kodaly"]);
+
+  const refHtml = sb.renderRhythmReferenceHTML();
+  assert.ok(refHtml.includes("data-rhythm-wheel-mount"), "Mount-Container fehlt in renderRhythmReferenceHTML");
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

@@ -567,8 +567,9 @@ let knowledgeSolfegeTonality = "major";
 function openKnowledgeRef(refKey, options = {}) {
   const container = document.getElementById("knowledgeDetailContent");
   if (!container) return;
-  // Querverweise wechseln die Seite ohne Ansichtswechsel – laufende Wellen-Animation hier beenden
+  // Querverweise wechseln die Seite ohne Ansichtswechsel – laufende Wellen-Animation & Rhythmus-Rad hier beenden
   stopWaveAnimation();
+  if (typeof stopRhythmWheel === "function") stopRhythmWheel();
 
   if (!options.refreshOnly) {
     state.knowledgeReturnView = options.returnView || (state.currentView === "circle" ? "circle" : "knowledge");
@@ -918,6 +919,7 @@ function openKnowledgeRef(refKey, options = {}) {
 
     container.innerHTML = `<div class="knowledge-list">${renderRhythmReferenceHTML()}</div>`;
     bindKnowledgeAudioButtons(container);
+    if (typeof mountRhythmWheel === "function") mountRhythmWheel(container);
 
   } else if (refKey === "rhythm-instruments") {
     const rInstList = getLocalizedRhythmInstrumentsData();
@@ -1474,6 +1476,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-eq-noise]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const freqHz = Number(btn.dataset.playEqNoise);
       if (!Number.isFinite(freqHz) || freqHz <= 0) return;
@@ -1492,6 +1495,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-prod-tone]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const freqHz = Number(btn.dataset.playProdTone);
       if (!Number.isFinite(freqHz) || freqHz <= 0) return;
@@ -1503,6 +1507,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-prod-filter]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const kind = btn.dataset.playProdFilter;
       if (kind === "lowcut") {
@@ -1523,6 +1528,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-melody-demo]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const kind = btn.dataset.playMelodyDemo;
       const currentId = audioEngine.playbackId;
@@ -1668,6 +1674,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-prod-demo]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const kind = btn.dataset.playProdDemo;
       if (typeof audioEngine.playSoundstageMix !== "function") return;
@@ -1772,6 +1779,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-mode-turn]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const modeDef = typeof MODES_TRAINING_DATA !== "undefined" ? MODES_TRAINING_DATA[btn.dataset.playModeTurn] : null;
       const offsets = modeDef?.charTurn || modeDef?.intervals;
@@ -1807,6 +1815,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-int-asc]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const semi = parseInt(btn.dataset.playIntAsc, 10);
       const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
@@ -1820,6 +1829,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-int-desc]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const semi = parseInt(btn.dataset.playIntDesc, 10);
       const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
@@ -1833,6 +1843,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-int-harm]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const semi = parseInt(btn.dataset.playIntHarm, 10);
       audioEngine.playStep(["C4", midiToNote(60 + semi)], 1.3, null, "interval-harmonic");
@@ -1842,6 +1853,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-interval-mel]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const def = HARMONIC_DATA.intervals[btn.dataset.playIntervalMel];
       if (!def) return;
@@ -1856,6 +1868,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-interval-harm]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const def = HARMONIC_DATA.intervals[btn.dataset.playIntervalHarm];
       if (!def) return;
@@ -1866,6 +1879,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-progression]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const degrees = btn.dataset.playProgression.split(",");
       const customStepMs = parseInt(btn.dataset.stepMs || "", 10);
@@ -1897,6 +1911,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-note]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       audioEngine.playStep(["C2", btn.dataset.playNote], 1.15, "C2", "interval");
     });
@@ -1905,6 +1920,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-solo-note]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const note = btn.dataset.playSoloNote;
       if (note) {
@@ -1916,6 +1932,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-freqs]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const freqs = btn.dataset.playFreqs.split(",").map(Number).filter(f => !Number.isNaN(f) && f > 0);
       if (!freqs.length) return;
@@ -1938,6 +1955,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-rhythm]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const pattern = typeof RHYTHM_KNOWLEDGE_PATTERNS !== "undefined"
         ? RHYTHM_KNOWLEDGE_PATTERNS[btn.dataset.playRhythm]
@@ -1953,6 +1971,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-solfege-functional]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
 
       const semi = parseInt(btn.dataset.playSolfegeFunctional, 10);
@@ -2007,6 +2026,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-custom]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const type = btn.dataset.playCustom;
 
@@ -2354,6 +2374,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-inst]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const style = btn.dataset.style || "piano";
       const notes = (btn.dataset.notes || "").split(",").map(s => s.trim()).filter(Boolean);
@@ -2366,6 +2387,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-mode-scale]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const modeObj = typeof MODES_ENCYCLOPEDIA !== "undefined"
         ? MODES_ENCYCLOPEDIA.find(m => m.id === btn.dataset.playModeScale)
@@ -2392,6 +2414,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-mode-vamp]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const modeObj = typeof MODES_ENCYCLOPEDIA !== "undefined"
         ? MODES_ENCYCLOPEDIA.find(m => m.id === btn.dataset.playModeVamp)
@@ -2418,6 +2441,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-key-cadence]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const rootMidi = parseInt(btn.dataset.playKeyCadence || "60", 10);
       const keyMode = btn.dataset.keyMode === "minor" ? "minor" : "major";
@@ -2454,6 +2478,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-chord-offsets]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const offsets = String(btn.dataset.playChordOffsets || "")
         .split(",")
@@ -2516,6 +2541,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-chord-seq]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const rawSteps = String(btn.dataset.playChordSeq || "").split("|").map(s => s.trim()).filter(Boolean);
       if (!rawSteps.length) return;
@@ -2549,6 +2575,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-cof-chord]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const midis = String(btn.dataset.playCofChord || "").split(",").map(Number).filter(n => !Number.isNaN(n));
       if (!midis.length) return;
@@ -2562,6 +2589,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-cof-scale]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const midis = String(btn.dataset.playCofScale || "").split(",").map(Number).filter(n => !Number.isNaN(n));
       if (!midis.length) return;
@@ -2584,6 +2612,7 @@ function bindKnowledgeAudioButtons(rootEl) {
   rootEl.querySelectorAll("[data-play-cof-mod]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const baseMidi = parseInt(btn.dataset.playCofMod || "60", 10);
       const keyMode = btn.dataset.keyMode === "minor" ? "minor" : "major";

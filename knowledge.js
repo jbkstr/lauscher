@@ -2923,10 +2923,23 @@ function renderRhythmReferenceHTML() {
       </div>
     </article>
 
-    <!-- 3. Backbeat, Synkope & Swing -->
+    <!-- 3. Das Rhythmus-Rad (interaktiv) -->
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Das Rhythmus-Rad</span>
+        <span class="k-ratio-chip">9 Figuren · 1 Schlag</span>
+      </div>
+      <h4>Alle Unterteilungen auf demselben Puls erleben</h4>
+      <p>
+        In der Mitte läuft der konstante Viertelpuls. Tippe außen eine Figur an, um sie nahtlos über demselben Puls zu hören – oder starte die <strong>Auto-Tour</strong> im Uhrzeigersinn.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
+    <!-- 4. Backbeat, Synkope & Swing -->
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Groove &amp; Timing</span>
+        <span class="k-card-tag tag-peach">4. Groove &amp; Timing</span>
         <span class="k-ratio-chip">Onbeat vs. Offbeat</span>
       </div>
       <h4>Warum derselbe 4/4-Takt völlig anders grooven kann</h4>
@@ -2949,10 +2962,10 @@ function renderRhythmReferenceHTML() {
       </div>
     </article>
 
-    <!-- 4. Polyrhythmik & Song-Anker -->
+    <!-- 5. Polyrhythmik & Song-Anker -->
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Polyrhythmik &amp; Song-Anker</span>
+        <span class="k-card-tag tag-sage">5. Polyrhythmik &amp; Song-Anker</span>
         <span class="k-ratio-chip">3 gegen 2</span>
       </div>
       <h4>Zwei Zeitebenen gleichzeitig + bekannte Song-Beispiele</h4>

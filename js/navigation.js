@@ -1131,6 +1131,7 @@ function stopAllAudioSessionsForBackground() {
   stopPlayback();
   audioEngine?.stopOnboardingWelcomeMelody?.();
   if (typeof stopMetronome === "function") stopMetronome();
+  if (typeof stopRhythmWheel === "function") stopRhythmWheel();
   if (typeof pauseWarmupSession === "function") pauseWarmupSession({ keepPlayback: false });
   if (typeof stopTunerSession === "function") stopTunerSession();
   if (typeof stopDroneSession === "function") stopDroneSession();
@@ -1539,6 +1540,7 @@ function switchView(targetView, options = {}) {
     stopNashvillePlayback(true);
   }
   stopWaveAnimation();
+  if (typeof stopRhythmWheel === "function") stopRhythmWheel();
   closeTransientPopovers();
   dismissModesRootHint(false);
   dismissCadenceKeyHint(false);

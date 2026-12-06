@@ -2695,9 +2695,21 @@ function renderRhythmReferenceHTML_EN() {
       </div>
     </article>
 
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. The Rhythm Wheel</span>
+        <span class="k-ratio-chip">9 Patterns · 1 Beat</span>
+      </div>
+      <h4>Hear Every Subdivision Over the Same Steady Pulse</h4>
+      <p>
+        The steady quarter-note pulse sits in the center. Tap any outer pattern to switch seamlessly on the next beat – or turn on <strong>Auto-Tour</strong> clockwise.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Groove, Backbeat &amp; Swing</span>
+        <span class="k-card-tag tag-peach">4. Groove, Backbeat &amp; Swing</span>
         <span class="k-ratio-chip">Onbeat vs. Offbeat</span>
       </div>
       <h4>Why the Same 4/4 Bar Can Groove Night and Day</h4>
@@ -2722,7 +2734,7 @@ function renderRhythmReferenceHTML_EN() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Polyrhythm &amp; Song Anchors</span>
+        <span class="k-card-tag tag-sage">5. Polyrhythm &amp; Song Anchors</span>
         <span class="k-ratio-chip">3 against 2</span>
       </div>
       <h4>Two Clocks at Once + Iconic Song Cues</h4>

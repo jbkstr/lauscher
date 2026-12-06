@@ -2642,9 +2642,21 @@ function renderRhythmReferenceHTML_TR() {
       </div>
     </article>
 
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. Ritim Çarkı</span>
+        <span class="k-ratio-chip">9 kalıp · 1 vuruş</span>
+      </div>
+      <h4>Tüm alt bölümleri aynı sabit nabız üzerinde duy</h4>
+      <p>
+        Ortadaki dörtlük nota sabit nabzı tutar. Bir sonraki vuruşta kesintisiz geçmek için dıştaki herhangi bir kalıba dokun – ya da saat yönünde <strong>Oto Tur</strong>u aç.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Groove, backbeat &amp; swing</span>
+        <span class="k-card-tag tag-peach">4. Groove, backbeat &amp; swing</span>
         <span class="k-ratio-chip">Güçlü vs. zayıf zaman</span>
       </div>
       <h4>Aynı 4/4 ölçü neden bambaşka bir ruha bürünür?</h4>
@@ -2669,7 +2681,7 @@ function renderRhythmReferenceHTML_TR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Poliritim &amp; referans şarkılar</span>
+        <span class="k-card-tag tag-sage">5. Poliritim &amp; referans şarkılar</span>
         <span class="k-ratio-chip">3'e karşı 2</span>
       </div>
       <h4>Aynı anda çalışan iki saat + unutulmaz referans parçalar</h4>

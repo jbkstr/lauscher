@@ -2642,9 +2642,21 @@ function renderRhythmReferenceHTML_ES() {
       </div>
     </article>
 
+    <article class="knowledge-card rhythm-wheel-card" data-rhythm-wheel-card>
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">3. La Rueda Rítmica</span>
+        <span class="k-ratio-chip">9 figuras · 1 pulso</span>
+      </div>
+      <h4>Escuchar cada subdivisión sobre el mismo pulso</h4>
+      <p>
+        La negra del centro mantiene un pulso constante. Toca cualquier figura exterior para cambiar sin cortes en el siguiente pulso – o activa el <strong>Recorrido auto</strong> en sentido horario.
+      </p>
+      <div class="rhythm-wheel-mount" data-rhythm-wheel-mount></div>
+    </article>
+
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Groove, backbeat &amp; swing</span>
+        <span class="k-card-tag tag-peach">4. Groove, backbeat &amp; swing</span>
         <span class="k-ratio-chip">Tiempo vs. contratiempo</span>
       </div>
       <h4>Por qué un mismo compás de 4/4 cambia totalmente de alma</h4>
@@ -2669,7 +2681,7 @@ function renderRhythmReferenceHTML_ES() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Polirritmia &amp; referencias famosas</span>
+        <span class="k-card-tag tag-sage">5. Polirritmia &amp; referencias famosas</span>
         <span class="k-ratio-chip">3 contra 2</span>
       </div>
       <h4>Dos relojes simultáneos + canciones de referencia inolvidables</h4>
