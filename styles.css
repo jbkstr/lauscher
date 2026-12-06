@@ -33620,6 +33620,425 @@ button.account-row:focus-visible {
 }
 
 /* ==========================================
+   ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
+   ========================================== */
+#viewSpace .account-sec-hint {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--raccoon-muted);
+  white-space: nowrap;
+}
+
+#viewSpace button.practice-cal-day {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 11px;
+  font-family: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#viewSpace button.practice-cal-day:disabled {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  #viewSpace button.practice-cal-day:not(:disabled):hover {
+    transform: scale(1.06);
+  }
+}
+
+#viewSpace button.practice-cal-day:not(:disabled):active {
+  transform: scale(0.96);
+}
+
+#viewSpace button.practice-cal-day:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+#viewSpace .practice-cal-exam-dot {
+  position: absolute;
+  bottom: 4px;
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: var(--radius-pill);
+  background: var(--peach-strong);
+  pointer-events: none;
+}
+
+#viewSpace .practice-cal-day.lvl-3 .practice-cal-exam-dot {
+  background: var(--on-strong-accent);
+  opacity: 0.92;
+}
+
+#viewSpace .practice-cal-legend {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-top: 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--raccoon-muted);
+}
+
+#viewSpace .practice-cal-legend-exam,
+#viewSpace .practice-cal-legend-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+#viewSpace .practice-cal-legend-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--peach-strong);
+}
+
+#viewSpace .practice-cal-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+
+#viewSpace .practice-cal-swatch.lvl-1 {
+  background: var(--sage-soft);
+}
+
+#viewSpace .practice-cal-swatch.lvl-2 {
+  background: var(--sage);
+}
+
+#viewSpace .practice-cal-swatch.lvl-3 {
+  background: var(--sage-strong);
+}
+
+/* Tages-Überblick-Blatt (#accountSheetBackdrop[data-sheet="day"]) */
+#accountSheetBackdrop .practice-day-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+#accountSheetBackdrop .practice-day-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--surface-white);
+  border-radius: var(--radius-md);
+  padding: 0.4rem 0.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+#accountSheetBackdrop .practice-day-step-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease, opacity 0.14s ease;
+}
+
+#accountSheetBackdrop .practice-day-step-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  #accountSheetBackdrop .practice-day-step-btn:not(:disabled):hover {
+    background: var(--surface-hover);
+  }
+}
+
+#accountSheetBackdrop .practice-day-step-btn:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+#accountSheetBackdrop .practice-day-step-date {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+}
+
+#accountSheetBackdrop .practice-day-metrics {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 0.8rem 0.25rem;
+}
+
+#accountSheetBackdrop .practice-day-metrics .exam-metric-val.is-ok {
+  color: var(--status-ok-text);
+}
+
+#accountSheetBackdrop .practice-day-metrics .exam-metric-val.is-mid {
+  color: var(--status-warn-text);
+}
+
+#accountSheetBackdrop .practice-day-metrics .exam-metric-val.is-low {
+  color: var(--status-err-text);
+}
+
+#accountSheetBackdrop .practice-day-metrics .exam-metric-val.is-muted {
+  color: var(--raccoon-muted);
+}
+
+#accountSheetBackdrop .practice-day-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: -0.25rem;
+}
+
+#accountSheetBackdrop .practice-day-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.2rem 0.62rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+#accountSheetBackdrop .practice-day-pill.t-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#accountSheetBackdrop .practice-day-pill.t-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#accountSheetBackdrop .practice-day-pill.t-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+#accountSheetBackdrop .practice-day-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+#accountSheetBackdrop .practice-day-section .exam-sec-head {
+  margin-bottom: 0.45rem;
+}
+
+#accountSheetBackdrop .practice-day-section .exam-sec-title {
+  font-size: 0.92rem;
+}
+
+#accountSheetBackdrop .practice-day-row {
+  width: 100%;
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.72rem;
+  padding: 0.7rem 0.9rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: start;
+  font-family: inherit;
+  color: var(--raccoon-dark);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease;
+}
+
+@media (hover: hover) {
+  #accountSheetBackdrop .practice-day-row:hover {
+    background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
+  }
+}
+
+#accountSheetBackdrop .practice-day-row:active {
+  background: var(--surface-warm);
+}
+
+#accountSheetBackdrop .practice-day-row:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+}
+
+#accountSheetBackdrop .practice-day-row .account-row-tile {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: var(--radius-md);
+  margin: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+#accountSheetBackdrop .practice-day-row-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+#accountSheetBackdrop .practice-day-row-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--raccoon-dark);
+}
+
+#accountSheetBackdrop .practice-day-row-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.34;
+  color: var(--raccoon-mid);
+}
+
+#accountSheetBackdrop .practice-day-row-stat {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.12rem;
+  line-height: 1.05;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+#accountSheetBackdrop .practice-day-row-stat b {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+#accountSheetBackdrop .practice-day-row-stat b.is-ok {
+  color: var(--status-ok-text);
+}
+
+#accountSheetBackdrop .practice-day-row-stat b.is-mid {
+  color: var(--status-warn-text);
+}
+
+#accountSheetBackdrop .practice-day-row-stat b.is-low {
+  color: var(--status-err-text);
+}
+
+#accountSheetBackdrop .practice-day-row-stat small {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--raccoon-muted);
+}
+
+#accountSheetBackdrop .practice-day-chev {
+  flex: none;
+  color: var(--raccoon-muted);
+}
+
+[dir="rtl"] #accountSheetBackdrop .practice-day-chev {
+  transform: scaleX(-1);
+}
+
+#accountSheetBackdrop .practice-day-info-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+#accountSheetBackdrop .practice-day-cta-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+@media (hover: hover) {
+  #accountSheetBackdrop .practice-day-cta-btn:hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
+}
+
+/* Konto zurücksetzen: zweistufige Bestätigung analog App-Einstellungen */
+#viewSpace .account-row-action.is-cancel-mode .account-row-title {
+  color: var(--raccoon-dark);
+}
+
+#viewSpace .account-reset-confirm {
+  margin: 0;
+  padding: 0.85rem 1rem 1rem;
+  border-radius: 0;
+  border: 0;
+  background: rgba(217, 107, 107, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+:root[data-appearance="dark"] #viewSpace .account-reset-confirm {
+  background: rgba(230, 126, 126, 0.12);
+}
+
+#viewSpace .account-reset-confirm.hidden {
+  display: none;
+}
+
+#viewSpace .account-reset-confirm .settings-reset-confirm-text {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.44;
+  color: var(--raccoon-dark);
+}
+
+#viewSpace .account-reset-confirm .settings-reset-confirm-btn {
+  min-height: 42px;
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  font-weight: 800;
+  transform: none;
+}
+
+/* ==========================================
    BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
    ========================================== */
 /* Auf Touch-Geräten wächst nur die unsichtbare Tippfläche (zentriertes ::before), das Layout bleibt gleich –
@@ -33631,7 +34050,7 @@ button.account-row:focus-visible {
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
-    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn,
+    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
     .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn) {
     position: relative;
   }
@@ -33640,7 +34059,7 @@ button.account-row:focus-visible {
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
-    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .node-refresh-hint-btn,
+    .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
     .account-switch, .account-icon-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn)::before {
     content: "";
     position: absolute;

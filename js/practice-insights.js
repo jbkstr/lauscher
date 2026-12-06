@@ -17,6 +17,7 @@ const PRACTICE_CALENDAR_MAX_MONTHS_BACK = 12;
 const PRACTICE_CALENDAR_LEVELS = [5, 15];   // ab 5 bzw. 15 gelösten Aufgaben kräftigerer Punkt
 
 let _practiceCalendarMonthOffset = 0;        // 0 = aktueller Monat, -1 = Vormonat …
+let _practiceDaySheetKey = null;             // "JJJJ-MM-TT" im geöffneten Tages-Überblick-Fenster
 
 // ---------- Übungen, die Knifflig-Hinweise & Drill unterstützen ----------
 // mode: zu startende Übung, setting: Stufen-Einstellung, levels: in Frage kommende Stufen,
@@ -349,12 +350,55 @@ function getPracticeDayLevel(count) {
   return 1;
 }
 
+function parsePracticeDayKey(key) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ""));
+  if (!m) return null;
+  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function shiftPracticeDayKey(key, deltaDays) {
+  const d = parsePracticeDayKey(key);
+  if (!d) return null;
+  d.setDate(d.getDate() + (Number(deltaDays) || 0));
+  return getLocalDateKey(d.getTime());
+}
+
+function getPracticeDayRangeBounds(nowDate = new Date()) {
+  const minDate = new Date(nowDate.getFullYear(), nowDate.getMonth() - PRACTICE_CALENDAR_MAX_MONTHS_BACK, 1);
+  return {
+    minKey: getLocalDateKey(minDate.getTime()),
+    maxKey: getLocalDateKey(nowDate.getTime())
+  };
+}
+
+function getPracticeDayModeLabel(mode) {
+  if (mode === "intonation") return tr("Intonation", "Intonation");
+  if ((mode === "sing-interval" || mode === "sing-degree") && typeof getSingMatchModeTitle === "function") {
+    return getSingMatchModeTitle(mode);
+  }
+  if (typeof getLocalizedExamModeName === "function") return getLocalizedExamModeName(mode);
+  return String(mode || "");
+}
+
+function getPracticeCalendarExamDays() {
+  const set = new Set();
+  const history = Array.isArray(state?.profile?.examHistory) ? state.profile.examHistory : [];
+  for (const entry of history) {
+    if (!entry || !entry.completedAt) continue;
+    const key = getLocalDateKey(entry.completedAt);
+    if (key) set.add(key);
+  }
+  return set;
+}
+
 function renderPracticeCalendar() {
   const host = document.getElementById("spacePracticeCalendar");
   if (!host) return;
   const stats = state?.profile?.achievements?.stats || {};
   const days = new Set(Array.isArray(stats.practiceDays) ? stats.practiceDays : []);
   const counts = stats.practiceDayCounts && typeof stats.practiceDayCounts === "object" ? stats.practiceDayCounts : {};
+  const examDays = getPracticeCalendarExamDays();
 
   const now = new Date();
   const todayKey = getLocalDateKey(now.getTime());
@@ -376,7 +420,8 @@ function renderPracticeCalendar() {
     const date = new Date(year, month, d);
     const key = getLocalDateKey(date.getTime());
     const isFuture = key > todayKey;
-    const practiced = days.has(key);
+    const hasExam = examDays.has(key);
+    const practiced = days.has(key) || hasExam;
     const count = Number(counts[key]) || 0;
     if (practiced) practicedInMonth += 1;
     tasksInMonth += count;
@@ -388,11 +433,17 @@ function renderPracticeCalendar() {
     const cls = [
       "practice-cal-day",
       level ? `is-practiced lvl-${level}` : "",
+      hasExam ? "has-exam" : "",
       key === todayKey ? "is-today" : "",
       isFuture ? "is-future" : ""
     ].filter(Boolean).join(" ");
     const aria = isFuture ? dateLabel : `${dateLabel}: ${detail}`;
-    cells.push(`<span class="${cls}" role="gridcell" aria-label="${escapeHtml(aria)}" title="${escapeHtml(aria)}"><span class="practice-cal-num" aria-hidden="true">${d}</span></span>`);
+    if (isFuture) {
+      cells.push(`<button type="button" class="${cls}" disabled aria-label="${escapeHtml(aria)}"><span class="practice-cal-num" aria-hidden="true">${d}</span></button>`);
+    } else {
+      const dotHtml = hasExam ? `<span class="practice-cal-exam-dot" aria-hidden="true"></span>` : "";
+      cells.push(`<button type="button" class="${cls}" data-practice-cal-day="${escapeHtml(key)}" aria-label="${escapeHtml(aria)}" title="${escapeHtml(aria)}"><span class="practice-cal-num" aria-hidden="true">${d}</span>${dotHtml}</button>`);
+    }
   }
 
   // Wochentags-Köpfe (schmal) ab dem ersten Wochentag der Sprache
@@ -424,6 +475,19 @@ function renderPracticeCalendar() {
     <div class="practice-cal-grid" role="grid" aria-label="${escapeHtml(monthLabel)}">
       <div class="practice-cal-row" role="row">${heads}</div>
       <div class="practice-cal-row practice-cal-days" role="row">${cells.join("")}</div>
+    </div>
+    <div class="practice-cal-legend" aria-hidden="true">
+      <span class="practice-cal-legend-exam">
+        <span class="practice-cal-legend-dot"></span>
+        <span>${escapeHtml(tr("Mit Prüfung", "With exam"))}</span>
+      </span>
+      <span class="practice-cal-legend-scale">
+        <span>${escapeHtml(tr("wenig", "less"))}</span>
+        <span class="practice-cal-swatch lvl-1"></span>
+        <span class="practice-cal-swatch lvl-2"></span>
+        <span class="practice-cal-swatch lvl-3"></span>
+        <span>${escapeHtml(tr("viel", "more"))}</span>
+      </span>
     </div>`;
 
   host.querySelectorAll("[data-practice-cal-step]").forEach(btn => {
@@ -432,6 +496,297 @@ function renderPracticeCalendar() {
       renderPracticeCalendar();
       host.querySelector(`[data-practice-cal-step="${btn.dataset.practiceCalStep}"]:not([disabled])`)?.focus();
     });
+  });
+
+  host.querySelectorAll("[data-practice-cal-day]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      openPracticeDaySheet(btn.dataset.practiceCalDay);
+    });
+  });
+}
+
+function openPracticeDaySheet(dayKey) {
+  const { minKey, maxKey } = getPracticeDayRangeBounds();
+  const clean = parsePracticeDayKey(dayKey) ? dayKey : maxKey;
+  _practiceDaySheetKey = clean < minKey ? minKey : (clean > maxKey ? maxKey : clean);
+  if (typeof openAccountSheet === "function") {
+    openAccountSheet("day");
+  }
+}
+
+function renderPracticeDaySheet(dayKeyOverride = null) {
+  const host = document.getElementById("spacePracticeDaySheet");
+  if (!host) return;
+  const now = new Date();
+  const { minKey, maxKey } = getPracticeDayRangeBounds(now);
+  let key = dayKeyOverride || _practiceDaySheetKey || maxKey;
+  if (!parsePracticeDayKey(key)) key = maxKey;
+  if (key < minKey) key = minKey;
+  if (key > maxKey) key = maxKey;
+  _practiceDaySheetKey = key;
+
+  const dateObj = parsePracticeDayKey(key) || now;
+  const isToday = key === maxKey;
+  const dateLabel = formatPracticeCalendarDate(dateObj, { weekday: "long", day: "numeric", month: "long" });
+  const canPrev = key > minKey;
+  const canNext = key < maxKey;
+
+  const stats = state?.profile?.achievements?.stats || {};
+  const daysSet = new Set(Array.isArray(stats.practiceDays) ? stats.practiceDays : []);
+  const dayCount = Number(stats.practiceDayCounts?.[key]) || 0;
+  const log = stats.practiceDayLog && typeof stats.practiceDayLog === "object" ? stats.practiceDayLog[key] : null;
+  const rawModes = log && log.modes && typeof log.modes === "object" ? log.modes : {};
+
+  // Prüfungen dieses Tages (neueste zuerst)
+  const history = Array.isArray(state?.profile?.examHistory) ? state.profile.examHistory : [];
+  const dayExams = history
+    .filter(e => e && e.completedAt && getLocalDateKey(e.completedAt) === key)
+    .sort((a, b) => (Number(b.completedAt) || 0) - (Number(a.completedAt) || 0));
+
+  // Freigeschaltete Meilensteine dieses Tages
+  const unlockedMap = state?.profile?.achievements?.unlocked || {};
+  const dayAchievements = Object.entries(unlockedMap)
+    .filter(([, ts]) => Number.isFinite(Number(ts)) && getLocalDateKey(Number(ts)) === key)
+    .map(([id]) => (typeof getLocalizedAchievementCopy === "function" ? getLocalizedAchievementCopy(id).title : id))
+    .filter(Boolean);
+
+  const warmups = Number(log?.warmups) || 0;
+  const dailyRoundDone = Boolean(log?.dailyRound) || stats.lastDailyRoundDay === key;
+
+  // Geübte Modi nach Kategorie gruppieren
+  const byCategory = new Map();
+  let logSolvedTotal = 0;
+  let logFirstTryTotal = 0;
+  for (const [modeKey, pair] of Object.entries(rawModes)) {
+    if (!Array.isArray(pair)) continue;
+    const solved = Number(pair[0]) || 0;
+    const firstTry = Math.min(solved, Number(pair[1]) || 0);
+    if (solved < 1) continue;
+    logSolvedTotal += solved;
+    logFirstTryTotal += firstTry;
+    const catKey = (typeof MODE_CATEGORY_MAP !== "undefined" && MODE_CATEGORY_MAP[modeKey]) || "interval";
+    let group = byCategory.get(catKey);
+    if (!group) {
+      group = { catKey, solved: 0, firstTry: 0, modes: [] };
+      byCategory.set(catKey, group);
+    }
+    group.solved += solved;
+    group.firstTry += firstTry;
+    group.modes.push({ modeKey, solved });
+  }
+  const categoryRows = [...byCategory.values()].sort((a, b) => b.solved - a.solved);
+
+  const examQuestionTotal = dayExams.reduce((s, e) => s + (Number(e.totalQuestions) || 0), 0);
+  const totalTasks = Math.max(dayCount, logSolvedTotal + examQuestionTotal);
+  const practiced = daysSet.has(key) || totalTasks > 0 || dayExams.length > 0 || warmups > 0 || dailyRoundDone;
+
+  const pctClsOf = (p) => (p >= 80 ? "is-ok" : (p >= 50 ? "is-mid" : "is-low"));
+  const chevSvg = (dir) => `<svg class="practice-day-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${dir < 0 ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6"}"/></svg>`;
+  const checkSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.5"/></svg>`;
+  const musicSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`;
+  const starSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.4l2.55 5.18 5.72.83-4.14 4.03.98 5.7L12 16.45l-5.11 2.69.98-5.7-4.14-4.03 5.72-.83L12 3.4Z"/></svg>`;
+  const leafSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 4.8C13.4 4.8 7 8.4 6.2 15.2c-.2 1.7.7 3.1 2.4 3.2 6.8.3 10.9-5.8 10.9-13.6Z" fill="currentColor" fill-opacity="0.16"/><path d="M5.5 19.5c2.4-2.8 5.6-5.7 9.6-8.2"/></svg>`;
+  const infoSvg = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>`;
+
+  const stepperHtml = `
+    <div class="practice-day-stepper">
+      <button type="button" class="practice-day-step-btn" data-day-step="-1" ${canPrev ? "" : "disabled"} aria-label="${escapeHtml(tr("Vorheriger Tag", "Previous day"))}">${chevSvg(-1)}</button>
+      <div class="practice-day-step-date">
+        <span>${escapeHtml(dateLabel)}</span>
+        ${isToday ? `<span class="practice-day-pill t-sage">${escapeHtml(tr("Heute", "Today"))}</span>` : ""}
+      </div>
+      <button type="button" class="practice-day-step-btn" data-day-step="1" ${canNext ? "" : "disabled"} aria-label="${escapeHtml(tr("Nächster Tag", "Next day"))}">${chevSvg(1)}</button>
+    </div>
+  `;
+
+  const examsSectionHtml = dayExams.length > 0
+    ? `
+      <section class="practice-day-section">
+        <div class="exam-sec-head">
+          <h4 class="exam-sec-title">${escapeHtml(dayExams.length === 1
+            ? tr("Prüfung an diesem Tag", "Exam on this day")
+            : tf("Prüfungen an diesem Tag ({n})", "Exams on this day ({n})", { n: dayExams.length }))}</h4>
+        </div>
+        <div class="exam-card-group">
+          ${dayExams.map(entry => {
+            const preset = typeof getExamPresetById === "function" ? getExamPresetById(entry.categoryKey, entry.levelId) : null;
+            const levelShort = preset ? tr(preset.title.de, preset.title.en) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
+            const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
+            const timeStr = formatPracticeCalendarDate(new Date(Number(entry.completedAt) || Date.now()), { hour: "2-digit", minute: "2-digit" });
+            const durStr = typeof formatExamDuration === "function" ? formatExamDuration(entry.durationSec) : "";
+            const pctCls = pctClsOf(Number(entry.percent) || 0);
+            return `
+              <button type="button" class="practice-day-row" data-day-open-exam="${escapeHtml(entry.id)}">
+                ${tile}
+                <span class="practice-day-row-body">
+                  <span class="practice-day-row-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelShort}`)}</span>
+                  <span class="practice-day-row-sub">${escapeHtml(`${timeStr} · ${entry.totalQuestions} ${tr("Fragen", "Questions")}${durStr ? ` · ${durStr}` : ""}`)}</span>
+                </span>
+                <span class="practice-day-row-stat">
+                  <b class="${pctCls}">${escapeHtml(`${entry.percent} %`)}</b>
+                </span>
+                ${chevSvg(1)}
+              </button>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    `
+    : "";
+
+  const highlights = [];
+  if (dailyRoundDone) {
+    highlights.push(`<span class="practice-day-pill t-sage">${checkSvg}<span>${escapeHtml(tr("Tagesrunde geschafft", "Daily round done"))}</span></span>`);
+  }
+  if (warmups > 0) {
+    highlights.push(`<span class="practice-day-pill t-lilac">${musicSvg}<span>${escapeHtml(tf("{n}× Einsingen", "{n}× Warm-up", { n: warmups }))}</span></span>`);
+  }
+  dayAchievements.slice(0, 3).forEach(title => {
+    highlights.push(`<span class="practice-day-pill t-peach">${starSvg}<span>${escapeHtml(tf("Meilenstein: {title}", "Milestone: {title}", { title }))}</span></span>`);
+  });
+  const highlightsHtml = highlights.length > 0
+    ? `<div class="practice-day-highlights">${highlights.join("")}</div>`
+    : "";
+
+  let bodyHtml = "";
+  if (!practiced) {
+    const canStartDaily = isToday && typeof openDailyRoundStart === "function" && state?.profile?.hasPracticed !== false;
+    bodyHtml = `
+      <div class="practice-day-info-card">
+        <span class="exam-row-tile t-sage" aria-hidden="true">${leafSvg}</span>
+        <div class="practice-day-row-body">
+          <span class="practice-day-row-title">${escapeHtml(tr("Ruhetag", "Rest day"))}</span>
+          <span class="practice-day-row-sub">${escapeHtml(tr(
+            "An diesem Tag wurde nicht geübt – Pausentage gehören zum Gehörtraining ausdrücklich dazu.",
+            "No practice on this day — rest days are a welcome part of ear training."
+          ))}</span>
+        </div>
+      </div>
+      ${canStartDaily ? `
+        <button type="button" class="practice-day-cta-btn" data-day-start-daily="1">
+          ${escapeHtml(tr("Tagesrunde starten", "Start daily round"))}
+        </button>
+      ` : ""}
+    `;
+  } else {
+    const hasDetailedLog = logSolvedTotal > 0;
+    const firstTryPct = hasDetailedLog ? Math.round((logFirstTryTotal / logSolvedTotal) * 100) : null;
+    const areaCount = categoryRows.length > 0
+      ? categoryRows.length
+      : new Set(dayExams.map(e => e.categoryKey).filter(Boolean)).size;
+    const thirdVal = areaCount > 0 ? String(areaCount) : String(dayExams.length);
+    const thirdLbl = areaCount > 0
+      ? (areaCount === 1 ? tr("Bereich", "Area") : tr("Bereiche", "Areas"))
+      : tr("Prüfungen", "Exams");
+
+    const metricsHtml = `
+      <div class="exam-metrics-strip practice-day-metrics">
+        <div class="exam-metric-cell">
+          <span class="exam-metric-val">${escapeHtml(String(totalTasks))}</span>
+          <span class="exam-metric-lbl">${escapeHtml(tr("Aufgaben", "Tasks"))}</span>
+        </div>
+        <div class="exam-metric-cell">
+          <span class="exam-metric-val ${firstTryPct !== null ? pctClsOf(firstTryPct) : "is-muted"}">${escapeHtml(firstTryPct !== null ? `${firstTryPct} %` : "–")}</span>
+          <span class="exam-metric-lbl">${escapeHtml(tr("Auf Anhieb", "First try"))}</span>
+        </div>
+        <div class="exam-metric-cell">
+          <span class="exam-metric-val">${escapeHtml(thirdVal)}</span>
+          <span class="exam-metric-lbl">${escapeHtml(thirdLbl)}</span>
+        </div>
+      </div>
+    `;
+
+    const catsSectionHtml = categoryRows.length > 0
+      ? `
+        <section class="practice-day-section">
+          <div class="exam-sec-head">
+            <h4 class="exam-sec-title">${escapeHtml(tr("Geübte Bereiche", "Practised areas"))}</h4>
+          </div>
+          <div class="exam-card-group">
+            ${categoryRows.map(group => {
+              const pct = Math.round((group.firstTry / Math.max(1, group.solved)) * 100);
+              const modeNames = group.modes
+                .sort((a, b) => b.solved - a.solved)
+                .map(m => getPracticeDayModeLabel(m.modeKey))
+                .join(" · ");
+              const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(group.catKey) : "";
+              return `
+                <button type="button" class="practice-day-row" data-day-open-cat="${escapeHtml(group.catKey)}">
+                  ${tile}
+                  <span class="practice-day-row-body">
+                    <span class="practice-day-row-title">${escapeHtml(getCategoryTitle(group.catKey))}</span>
+                    <span class="practice-day-row-sub">${escapeHtml(modeNames)}</span>
+                  </span>
+                  <span class="practice-day-row-stat">
+                    <b class="${pctClsOf(pct)}">${escapeHtml(`${pct} %`)}</b>
+                    <small>${escapeHtml(tf("{n} Aufg.", "{n} tasks", { n: group.solved }))}</small>
+                  </span>
+                  ${chevSvg(1)}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </section>
+      `
+      : "";
+
+    const legacyNoticeHtml = (!hasDetailedLog && dayExams.length === 0 && warmups === 0 && !dailyRoundDone)
+      ? `
+        <div class="practice-day-info-card">
+          <span class="exam-row-tile t-grey" aria-hidden="true">${infoSvg}</span>
+          <div class="practice-day-row-body">
+            <span class="practice-day-row-title">${escapeHtml(tr("Älterer Übungstag", "Earlier practice day"))}</span>
+            <span class="practice-day-row-sub">${escapeHtml(tr(
+              "Genaue Bereiche und Trefferquote werden ab diesem Update für neue Übungstage automatisch mitgespeichert.",
+              "Detailed areas and first-try accuracy are automatically saved for new practice days starting with this update."
+            ))}</span>
+          </div>
+        </div>
+      `
+      : "";
+
+    bodyHtml = `
+      ${metricsHtml}
+      ${highlightsHtml}
+      ${catsSectionHtml}
+      ${examsSectionHtml}
+      ${legacyNoticeHtml}
+    `;
+  }
+
+  host.innerHTML = `${stepperHtml}${bodyHtml}`;
+
+  host.querySelectorAll("[data-day-step]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const next = shiftPracticeDayKey(key, Number(btn.dataset.dayStep) || 0);
+      if (next && next >= minKey && next <= maxKey) {
+        renderPracticeDaySheet(next);
+        host.querySelector(`[data-day-step="${btn.dataset.dayStep}"]:not([disabled])`)?.focus();
+      }
+    });
+  });
+
+  host.querySelectorAll("[data-day-open-cat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const cat = btn.dataset.dayOpenCat;
+      if (typeof dismissAccountSheetForNavigation === "function") dismissAccountSheetForNavigation();
+      if (typeof openCategoryPage === "function" && cat) openCategoryPage(cat);
+    });
+  });
+
+  host.querySelectorAll("[data-day-open-exam]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const examId = btn.dataset.dayOpenExam;
+      if (typeof dismissAccountSheetForNavigation === "function") dismissAccountSheetForNavigation();
+      if (typeof openExamResultView === "function" && examId) {
+        openExamResultView(examId, { returnView: "space" });
+      }
+    });
+  });
+
+  host.querySelector("[data-day-start-daily]")?.addEventListener("click", () => {
+    if (typeof dismissAccountSheetForNavigation === "function") dismissAccountSheetForNavigation();
+    if (typeof openDailyRoundStart === "function") openDailyRoundStart();
   });
 }
 

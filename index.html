@@ -1516,6 +1516,7 @@
       <section class="account-section" id="spaceOverviewCard">
         <div class="account-sec-head">
           <h3 data-i18n="space.overviewTitle">Dein Übe-Überblick</h3>
+          <span class="account-sec-hint" data-i18n="space.calTapHint">Tag antippen für Details</span>
         </div>
         <div class="account-card account-card-group">
           <div id="spacePracticeCalendar" class="practice-cal"></div>
@@ -1631,6 +1632,11 @@
             <span class="account-row-tile tile-danger" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg></span>
             <span id="resetProfileBtnLabel" class="account-row-title" data-i18n="space.resetBtn">Konto zurücksetzen</span>
           </button>
+          <!-- Bestätigung bewusst unterhalb an anderer Stelle + kurze Sperrzeit, damit ein Doppeltipp nichts löscht -->
+          <div id="profileResetConfirmPanel" class="settings-reset-confirm account-reset-confirm hidden" role="alertdialog" aria-labelledby="profileResetConfirmText">
+            <p id="profileResetConfirmText" class="settings-reset-confirm-text"></p>
+            <button id="profileResetConfirmBtn" type="button" class="btn-tool account-btn-danger is-confirm-armed settings-reset-confirm-btn" disabled></button>
+          </div>
           <input id="importProfileFile" type="file" accept=".json,application/json" class="hidden">
         </div>
         <p id="spaceBackupStatus" class="account-status-msg hidden" role="status" aria-live="polite"></p>
@@ -3862,6 +3868,9 @@
         </div>
         <div class="account-sheet-panel hidden" data-account-sheet-panel="achievements">
           <div id="spaceAchievementsCollection" class="ach-collection"></div>
+        </div>
+        <div class="account-sheet-panel hidden" data-account-sheet-panel="day">
+          <div id="spacePracticeDaySheet" class="practice-day-sheet"></div>
         </div>
         <div class="account-sheet-panel hidden" data-account-sheet-panel="exams">
           <div id="spaceExamHistorySummary" class="exam-history-summary"></div>

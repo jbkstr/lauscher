@@ -8717,6 +8717,18 @@ registerColocatedStatic({
     tr: "Çalışma özetin",
     ar: "نظرة على تمرّنك"
   },
+  "space.calTapHint": {
+    de: "Tag antippen für Details",
+    en: "Tap a day for details",
+    fr: "Toucher un jour pour les détails",
+    es: "Toca un día para ver detalles",
+    it: "Tocca un giorno per i dettagli",
+    pl: "Dotknij dnia, aby zobaczyć szczegóły",
+    uk: "Торкнись дня для деталей",
+    ur: "تفصیلات کے لیے دن پر ٹیپ کریں",
+    tr: "Detaylar için bir güne dokun",
+    ar: "انقر على يوم للتفاصيل"
+  },
   "space.overviewSub": {
     de: "Deine Übungstage – lokal auf deinem Gerät, ohne Serien-Druck.",
     en: "Your practice days – stored locally on your device, no streak pressure.",

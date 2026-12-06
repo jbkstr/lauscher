@@ -522,16 +522,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   initProfileImportModal();
   document.getElementById("resetProfileBtn")?.addEventListener("click", () => {
-    if (!state.resetConfirmArmed) {
-      state.resetConfirmArmed = true;
-      syncResetProfileButtonLabel(true);
-      setSpaceBackupStatus(tr("Tippe erneut auf „Wirklich leeren?“, um das Konto zurückzusetzen.", "Tap “Confirm reset?” again to reset your local account."), true, { toast: false });
-      setTimeout(() => {
-        state.resetConfirmArmed = false;
-        syncResetProfileButtonLabel(false);
-      }, 4200);
-      return;
+    // Erster Tipp öffnet die Bestätigung unterhalb, ein zweiter Tipp an derselben Stelle bricht ab.
+    if (state.resetConfirmArmed) {
+      disarmProfileResetConfirm();
+    } else {
+      armProfileResetConfirm();
     }
+  });
+  document.getElementById("profileResetConfirmBtn")?.addEventListener("click", () => {
+    if (!state.resetConfirmArmed || Date.now() < (state.resetConfirmReadyAt || 0)) return;
     resetUserProfile();
   });
   document.getElementById("appResetBtn")?.addEventListener("click", () => {

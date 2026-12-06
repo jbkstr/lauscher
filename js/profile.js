@@ -1270,7 +1270,7 @@ function shouldAutoOpenProfileEdit(profile) {
 // Ein Fenster für alles, was früher in den Konto-Karten aufklappte: Profil bearbeiten, Meilenstein-Sammlung,
 // Prüfungsverlauf, neuer Mix und Farb-Editor. Die Inhalte bleiben dauerhaft im DOM (IDs unverändert),
 // sichtbar ist nur das Panel der geöffneten Art.
-const ACCOUNT_SHEET_KINDS = ["profile", "achievements", "exams", "mix", "theme"];
+const ACCOUNT_SHEET_KINDS = ["profile", "achievements", "day", "exams", "mix", "theme"];
 // Titel des Blatts = bereits übersetzter Text aus dem Konto (keine eigenen Übersetzungen nötig)
 const ACCOUNT_SHEET_TITLE_SOURCES = {
   profile: "#spaceProfileEditBtn span",
@@ -1296,13 +1296,19 @@ function openAccountSheet(kind) {
     panel.classList.toggle("hidden", panel.dataset.accountSheetPanel !== kind);
   });
   const headingEl = document.getElementById("accountSheetHeading");
-  const titleSrc = document.querySelector(ACCOUNT_SHEET_TITLE_SOURCES[kind]);
-  if (headingEl) headingEl.textContent = String(titleSrc?.textContent || "").trim();
+  if (kind === "day") {
+    if (headingEl) headingEl.textContent = tr("Tages-Überblick", "Day Overview");
+  } else {
+    const titleSrc = document.querySelector(ACCOUNT_SHEET_TITLE_SOURCES[kind]);
+    if (headingEl) headingEl.textContent = String(titleSrc?.textContent || "").trim();
+  }
 
   if (kind === "profile") {
     renderProfileAccountView({ keepMascot: true });
   } else if (kind === "achievements" && typeof renderSpaceAchievementsCollection === "function") {
     renderSpaceAchievementsCollection();
+  } else if (kind === "day" && typeof renderPracticeDaySheet === "function") {
+    renderPracticeDaySheet();
   } else if (kind === "exams" && typeof renderExamHistoryCard === "function") {
     renderExamHistoryCard();
   } else if (kind === "mix") {
@@ -2972,12 +2978,93 @@ function initProfileImportModal() {
   });
 }
 
-// „Konto zurücksetzen“ ist eine Listen-Zeile mit Symbol: beim Scharfschalten wechselt nur der Text
-function syncResetProfileButtonLabel(armed) {
+// Konto-Reset: zweistufig wie beim App-Reset. Der eigentliche Lösch-Knopf liegt unterhalb
+// (andere Stelle) und ist erst nach kurzer Sperrzeit aktiv – ein Doppeltipp bricht ab.
+const PROFILE_RESET_CONFIRM_DELAY_MS = 2000;
+const PROFILE_RESET_CONFIRM_TIMEOUT_MS = 15000;
+let profileResetConfirmTimers = [];
+
+function clearProfileResetConfirmTimers() {
+  profileResetConfirmTimers.forEach(id => clearTimeout(id));
+  profileResetConfirmTimers = [];
+}
+
+function getProfileResetConfirmLabel(secondsLeft = 0) {
+  const base = tr("Endgültig zurücksetzen", "Permanently reset", {
+    fr: "Réinitialiser définitivement",
+    es: "Restablecer definitivamente",
+    it: "Reimposta definitivamente",
+    pl: "Zresetuj na stałe",
+    tr: "Kalıcı olarak sıfırla",
+    uk: "Остаточно скинути",
+    ur: "مستقل طور پر ری سیٹ کریں",
+    ar: "إعادة التعيين نهائياً"
+  });
+  return secondsLeft > 0 ? `${base} (${secondsLeft})` : base;
+}
+
+function armProfileResetConfirm() {
+  clearProfileResetConfirmTimers();
+  state.resetConfirmArmed = true;
+  state.resetConfirmReadyAt = Date.now() + PROFILE_RESET_CONFIRM_DELAY_MS;
+  setSpaceBackupStatus("");
+
   const btn = document.getElementById("resetProfileBtn");
   const label = document.getElementById("resetProfileBtnLabel");
-  if (label) label.textContent = armed ? tr("Wirklich leeren?", "Confirm reset?") : tr("Konto zurücksetzen", "Reset Account");
-  btn?.classList.toggle("is-confirm-armed", Boolean(armed));
+  const cancelLabel = tr("Abbrechen", "Cancel", { fr: "Annuler", es: "Cancelar", it: "Annulla", pl: "Anuluj", tr: "İptal", uk: "Скасувати", ur: "منسوخ کریں", ar: "إلغاء" });
+  if (label) label.textContent = cancelLabel;
+  btn?.classList.add("is-cancel-mode");
+
+  const panel = document.getElementById("profileResetConfirmPanel");
+  const text = document.getElementById("profileResetConfirmText");
+  const confirmBtn = document.getElementById("profileResetConfirmBtn");
+  if (text) {
+    text.textContent = tr(
+      "Konto wirklich zurücksetzen? Name, Übungsstand, Prüfungsverlauf, Meilensteine und eigene Themes gehen verloren – das lässt sich nicht rückgängig machen. Tipp: Sichere vorher dein Profil oben über „Profil sichern“.",
+      "Really reset your account? Name, practice progress, exam history, milestones and custom themes will be lost – this cannot be undone. Tip: back up your profile first using “Save Profile” above.",
+      {
+        fr: "Vraiment réinitialiser le compte ? Nom, progression, examens, étapes et thèmes personnalisés seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil ci-dessus.",
+        es: "¿De verdad quieres restablecer tu cuenta? Se perderán el nombre, el progreso, los exámenes, los hitos y los temas propios, y no se puede deshacer. Consejo: guarda antes tu perfil arriba.",
+        it: "Vuoi davvero reimpostare l’account? Nome, progressi, esami, traguardi e temi personalizzati andranno persi: non si può annullare. Consiglio: salva prima il profilo qui sopra.",
+        pl: "Na pewno zresetować konto? Imię, postępy, egzaminy, kamienie milowe i własne motywy zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil powyżej.",
+        tr: "Hesabı gerçekten sıfırlamak istiyor musun? İsim, alıştırma durumu, sınav geçmişi, kilometre taşları ve özel temalar kaybolacak – geri alınamaz. İpucu: Önce yukarıdan profilini yedekle.",
+        uk: "Справді скинути профіль? Ім’я, прогрес, історію іспитів, досягнення та власні теми буде втрачено – це не можна скасувати. Порада: спершу збережи профіль вище.",
+        ur: "کیا واقعی اکاؤنٹ ری سیٹ کرنا ہے؟ نام، مشق کی پیش رفت، امتحانات، سنگ میل اور ذاتی تھیمز ختم ہو جائیں گے – یہ واپس نہیں ہو سکتا۔ مشورہ: پہلے اوپر پروفائل محفوظ کریں۔",
+        ar: "هل تريد حقاً إعادة تعيين الحساب؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى."
+      }
+    );
+  }
+  if (panel) panel.classList.remove("hidden");
+  if (confirmBtn) {
+    confirmBtn.disabled = true;
+    const totalSec = Math.ceil(PROFILE_RESET_CONFIRM_DELAY_MS / 1000);
+    confirmBtn.textContent = getProfileResetConfirmLabel(totalSec);
+    for (let i = 1; i <= totalSec; i++) {
+      profileResetConfirmTimers.push(setTimeout(() => {
+        if (!state.resetConfirmArmed) return;
+        const left = totalSec - i;
+        confirmBtn.textContent = getProfileResetConfirmLabel(left);
+        if (left <= 0) confirmBtn.disabled = false;
+      }, i * 1000));
+    }
+  }
+  profileResetConfirmTimers.push(setTimeout(disarmProfileResetConfirm, PROFILE_RESET_CONFIRM_TIMEOUT_MS));
+}
+
+function disarmProfileResetConfirm() {
+  clearProfileResetConfirmTimers();
+  state.resetConfirmArmed = false;
+  state.resetConfirmReadyAt = 0;
+  const btn = document.getElementById("resetProfileBtn");
+  const label = document.getElementById("resetProfileBtnLabel");
+  const resetLabel = typeof getStaticI18nText === "function"
+    ? (getStaticI18nText("space.resetBtn") || "Konto zurücksetzen")
+    : "Konto zurücksetzen";
+  if (label) label.textContent = resetLabel;
+  btn?.classList.remove("is-confirm-armed", "is-cancel-mode");
+  document.getElementById("profileResetConfirmPanel")?.classList.add("hidden");
+  const confirmBtn = document.getElementById("profileResetConfirmBtn");
+  if (confirmBtn) confirmBtn.disabled = true;
 }
 
 function resetUserProfile() {
@@ -3014,7 +3101,7 @@ function resetUserProfile() {
   applyProfileDisplayChanges();
   renderProfileAccountView();
   renderHomeProfileGreeting();
-  syncResetProfileButtonLabel(false);
+  disarmProfileResetConfirm();
   disarmAppResetConfirm();
   setSettingsAppResetStatus("");
   setSpaceBackupStatus(tr("Lokales Konto auf Standardwerte zurückgesetzt.", "Local account reset to defaults."));
@@ -3185,7 +3272,7 @@ function performFullAppReset() {
   syncDroneMixControls();
 
   hideProfileExportChooser();
-  syncResetProfileButtonLabel(false);
+  disarmProfileResetConfirm();
   disarmAppResetConfirm();
   setSettingsAppResetStatus("");
   const statusEl = document.getElementById("spaceBackupStatus");

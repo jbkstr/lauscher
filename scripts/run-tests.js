@@ -4279,6 +4279,32 @@ runTest("PWA-Auto-Update: aktiviert wartenden SW nur in Ruhe & schützt vor Relo
   }
 });
 
+runTest("practiceDayLog: protokollieren, begrenzen und bereinigen", () => {
+  const stats = sb.createDefaultAchievementsData().stats;
+  const ts1 = new Date(2026, 11, 6, 10, 30).getTime();
+  assert.equal(sb.addPracticeDayLogEntry(stats, { mode: "interval-melodic", firstTry: true }, ts1), true);
+  assert.equal(sb.addPracticeDayLogEntry(stats, { mode: "interval-melodic", firstTry: false }, ts1), true);
+  assert.equal(sb.addPracticeDayLogEntry(stats, { warmup: true }, ts1), true);
+  assert.equal(sb.addPracticeDayLogEntry(stats, { dailyRound: true }, ts1), true);
+
+  const key = sb.getLocalDateKey(ts1);
+  assert.deepEqual(Array.from(stats.practiceDayLog[key].modes["interval-melodic"]), [2, 1]);
+  assert.equal(stats.practiceDayLog[key].warmups, 1);
+  assert.equal(stats.practiceDayLog[key].dailyRound, true);
+
+  // Sanitizer verwirft ungültige Tage/Modi und klemmt firstTry <= solved
+  const clean = sb.sanitizePracticeDayLog({
+    "invalid": { modes: { cadence: [2, 1] } },
+    "2026-12-06": { modes: { cadence: [3, 99], "bad key!": [1, 1], empty: [0, 0] }, warmups: 2, dailyRound: true },
+    "2026-12-05": { modes: {}, warmups: 0, dailyRound: false }
+  });
+  assert.deepEqual(Object.keys(clean), ["2026-12-06"]);
+  assert.deepEqual(Object.keys(clean["2026-12-06"].modes), ["cadence"]);
+  assert.deepEqual(Array.from(clean["2026-12-06"].modes.cadence), [3, 3]);
+  assert.equal(clean["2026-12-06"].warmups, 2);
+  assert.equal(clean["2026-12-06"].dailyRound, true);
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

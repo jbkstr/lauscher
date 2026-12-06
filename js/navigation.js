@@ -1660,6 +1660,10 @@ function switchView(targetView, options = {}) {
 
   state.updateHeaderSubtext();
 
+  if (prevView === "space" && targetView !== "space" && state.resetConfirmArmed && typeof disarmProfileResetConfirm === "function") {
+    disarmProfileResetConfirm();
+  }
+
   if (targetView === "home") {
     renderHomeProfileGreeting();
     renderHomeQuickMixBar();

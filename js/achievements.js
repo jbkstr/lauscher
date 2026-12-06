@@ -558,7 +558,10 @@ function getLocalDateKey(ts = Date.now()) {
 const PRACTICE_DAYS_MAX = 400;
 const PRACTICE_DAY_COUNTS_MAX_DAYS = 120;
 const PRACTICE_DAY_COUNT_MAX = 9999;
+const PRACTICE_DAY_LOG_MAX_DAYS = 120;
+const PRACTICE_DAY_LOG_MAX_MODES = 36;
 const PRACTICE_DAY_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
+const PRACTICE_DAY_MODE_KEY_RE = /^[a-z0-9-]{1,40}$/;
 
 function sanitizePracticeDayList(raw) {
   if (!Array.isArray(raw)) return [];
@@ -573,6 +576,37 @@ function sanitizePracticeDayCounts(raw) {
     .map(([day, n]) => [day, Math.min(PRACTICE_DAY_COUNT_MAX, Math.round(Number(n)))])
     .sort((a, b) => (a[0] < b[0] ? -1 : 1));
   return Object.fromEntries(entries.slice(-PRACTICE_DAY_COUNTS_MAX_DAYS));
+}
+
+function sanitizePracticeDayLog(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const out = [];
+  for (const [day, entry] of Object.entries(raw)) {
+    if (!PRACTICE_DAY_KEY_RE.test(day) || !entry || typeof entry !== "object" || Array.isArray(entry)) continue;
+    const modes = {};
+    if (entry.modes && typeof entry.modes === "object" && !Array.isArray(entry.modes)) {
+      let modeCount = 0;
+      for (const [modeKey, pair] of Object.entries(entry.modes)) {
+        if (modeCount >= PRACTICE_DAY_LOG_MAX_MODES) break;
+        if (!PRACTICE_DAY_MODE_KEY_RE.test(modeKey) || !Array.isArray(pair)) continue;
+        const solved = Math.min(PRACTICE_DAY_COUNT_MAX, Math.max(0, Math.round(Number(pair[0]) || 0)));
+        if (solved < 1) continue;
+        const firstTry = Math.min(solved, Math.max(0, Math.round(Number(pair[1]) || 0)));
+        modes[modeKey] = [solved, firstTry];
+        modeCount += 1;
+      }
+    }
+    const warmups = Math.min(99, Math.max(0, Math.round(Number(entry.warmups) || 0)));
+    const dailyRound = Boolean(entry.dailyRound);
+    if (Object.keys(modes).length === 0 && warmups === 0 && !dailyRound) continue;
+    const clean = {};
+    if (Object.keys(modes).length > 0) clean.modes = modes;
+    if (warmups > 0) clean.warmups = warmups;
+    if (dailyRound) clean.dailyRound = true;
+    out.push([day, clean]);
+  }
+  out.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  return Object.fromEntries(out.slice(-PRACTICE_DAY_LOG_MAX_DAYS));
 }
 
 function sanitizeUniqueStringList(raw, maxLen = 64, itemFilter = null) {
@@ -611,6 +645,7 @@ function createDefaultAchievementsData() {
       notationSymbolsExamPassed: false,
       practiceDays: [],
       practiceDayCounts: {},
+      practiceDayLog: {},
       dailyRoundsCompleted: 0,
       lastDailyRoundDay: "",
       personalStyleCreated: false,
@@ -680,6 +715,7 @@ function sanitizeAchievementsData(raw) {
       notationSymbolsExamPassed: Boolean(s.notationSymbolsExamPassed),
       practiceDays: sanitizePracticeDayList(s.practiceDays),
       practiceDayCounts: sanitizePracticeDayCounts(s.practiceDayCounts),
+      practiceDayLog: sanitizePracticeDayLog(s.practiceDayLog),
       dailyRoundsCompleted: clampInt(s.dailyRoundsCompleted, 100000),
       lastDailyRoundDay: typeof s.lastDailyRoundDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDailyRoundDay) ? s.lastDailyRoundDay : "",
       personalStyleCreated: Boolean(s.personalStyleCreated),
@@ -882,6 +918,50 @@ function addPracticeDayCount(stats, amount = 1, ts = Date.now()) {
   return true;
 }
 
+// Kompaktes Tages-Protokoll für das Tages-Überblick-Fenster im Übe-Kalender (letzte 120 Tage)
+function addPracticeDayLogEntry(stats, entry, ts = Date.now()) {
+  const key = getLocalDateKey(ts);
+  if (!key || !stats || !entry || typeof entry !== "object") return false;
+  if (!stats.practiceDayLog || typeof stats.practiceDayLog !== "object" || Array.isArray(stats.practiceDayLog)) {
+    stats.practiceDayLog = {};
+  }
+  const log = stats.practiceDayLog;
+  let dayRec = log[key];
+  if (!dayRec || typeof dayRec !== "object" || Array.isArray(dayRec)) {
+    dayRec = {};
+    log[key] = dayRec;
+  }
+  let changed = false;
+  if (typeof entry.mode === "string" && PRACTICE_DAY_MODE_KEY_RE.test(entry.mode)) {
+    if (!dayRec.modes || typeof dayRec.modes !== "object" || Array.isArray(dayRec.modes)) {
+      dayRec.modes = {};
+    }
+    const modeKeys = Object.keys(dayRec.modes);
+    if (dayRec.modes[entry.mode] || modeKeys.length < PRACTICE_DAY_LOG_MAX_MODES) {
+      const prev = Array.isArray(dayRec.modes[entry.mode]) ? dayRec.modes[entry.mode] : [0, 0];
+      const solved = Math.min(PRACTICE_DAY_COUNT_MAX, (Number(prev[0]) || 0) + 1);
+      const firstTry = Math.min(solved, (Number(prev[1]) || 0) + (entry.firstTry !== false ? 1 : 0));
+      dayRec.modes[entry.mode] = [solved, firstTry];
+      changed = true;
+    }
+  }
+  if (entry.warmup) {
+    dayRec.warmups = Math.min(99, (Number(dayRec.warmups) || 0) + 1);
+    changed = true;
+  }
+  if (entry.dailyRound) {
+    dayRec.dailyRound = true;
+    changed = true;
+  }
+  if (changed) {
+    const keys = Object.keys(log);
+    if (keys.length > PRACTICE_DAY_LOG_MAX_DAYS) {
+      keys.sort().slice(0, keys.length - PRACTICE_DAY_LOG_MAX_DAYS).forEach(k => { delete log[k]; });
+    }
+  }
+  return changed;
+}
+
 function isStrictExamConfig(feedbackMode, maxReplays) {
   const replays = Number(maxReplays);
   return feedbackMode === "blind" && Number.isFinite(replays) && replays > 0 && replays <= 2;
@@ -967,6 +1047,7 @@ function recordAchievementEvent(event) {
       addPracticeDayCount(stats, 1);
 
       const mode = typeof event.mode === "string" ? event.mode : "";
+      if (mode) addPracticeDayLogEntry(stats, { mode, firstTry: event.firstTry !== false });
       const cat = event.categoryKey
         || (typeof MODE_CATEGORY_MAP !== "undefined" && MODE_CATEGORY_MAP[mode])
         || "";
@@ -1087,6 +1168,7 @@ function recordAchievementEvent(event) {
     case "warmup-finished": {
       stats.singSessionsCompleted = Math.min(10000, (Number(stats.singSessionsCompleted) || 0) + 1);
       addPracticeDay(stats);
+      addPracticeDayLogEntry(stats, { warmup: true });
       dirty = true;
       break;
     }

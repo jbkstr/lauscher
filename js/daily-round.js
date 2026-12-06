@@ -586,6 +586,8 @@ function recordDailyRoundCompletion() {
   const stats = ensureProfileAchievements().stats;
   stats.dailyRoundsCompleted = Math.min(100000, (Number(stats.dailyRoundsCompleted) || 0) + 1);
   stats.lastDailyRoundDay = getLocalDateKey(Date.now());
+  if (typeof addPracticeDay === "function") addPracticeDay(stats);
+  if (typeof addPracticeDayLogEntry === "function") addPracticeDayLogEntry(stats, { dailyRound: true });
   if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
 }
 

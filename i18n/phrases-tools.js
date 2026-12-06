@@ -1514,6 +1514,236 @@ registerColocatedPhrases({
     tr: "Mod",
     ar: "الوضع"
   },
+  "Tages-Überblick": {
+    fr: "Résumé du jour",
+    es: "Resumen del día",
+    it: "Riepilogo del giorno",
+    pl: "Podsumowanie dnia",
+    uk: "Огляд дня",
+    ur: "دن کا خلاصہ",
+    tr: "Gün Özeti",
+    ar: "ملخص اليوم"
+  },
+  "Mit Prüfung": {
+    fr: "Avec examen",
+    es: "Con examen",
+    it: "Con esame",
+    pl: "Z egzaminem",
+    uk: "З іспитом",
+    ur: "امتحان کے ساتھ",
+    tr: "Sınavlı",
+    ar: "مع اختبار"
+  },
+  "wenig": {
+    fr: "peu",
+    es: "poco",
+    it: "poco",
+    pl: "mało",
+    uk: "мало",
+    ur: "کم",
+    tr: "az",
+    ar: "قليل"
+  },
+  "viel": {
+    fr: "beaucoup",
+    es: "mucho",
+    it: "molto",
+    pl: "dużo",
+    uk: "багато",
+    ur: "زیادہ",
+    tr: "çok",
+    ar: "كثير"
+  },
+  "Vorheriger Tag": {
+    fr: "Jour précédent",
+    es: "Día anterior",
+    it: "Giorno precedente",
+    pl: "Poprzedni dzień",
+    uk: "Попередній день",
+    ur: "پچھلا دن",
+    tr: "Önceki gün",
+    ar: "اليوم السابق"
+  },
+  "Nächster Tag": {
+    fr: "Jour suivant",
+    es: "Día siguiente",
+    it: "Giorno successivo",
+    pl: "Następny dzień",
+    uk: "Наступний день",
+    ur: "اگلا دن",
+    tr: "Sonraki gün",
+    ar: "اليوم التالي"
+  },
+  "Heute": {
+    fr: "Aujourd’hui",
+    es: "Hoy",
+    it: "Oggi",
+    pl: "Dzisiaj",
+    uk: "Сьогодні",
+    ur: "آج",
+    tr: "Bugün",
+    ar: "اليوم"
+  },
+  "Prüfung an diesem Tag": {
+    fr: "Examen ce jour-là",
+    es: "Examen de este día",
+    it: "Esame di questo giorno",
+    pl: "Egzamin tego dnia",
+    uk: "Іспит цього дня",
+    ur: "اس دن کا امتحان",
+    tr: "Bu günün sınavı",
+    ar: "اختبار هذا اليوم"
+  },
+  "Prüfungen an diesem Tag ({n})": {
+    fr: "Examens ce jour-là ({n})",
+    es: "Exámenes de este día ({n})",
+    it: "Esami di questo giorno ({n})",
+    pl: "Egzaminy tego dnia ({n})",
+    uk: "Іспити цього дня ({n})",
+    ur: "اس دن کے امتحانات ({n})",
+    tr: "Bu günün sınavları ({n})",
+    ar: "اختبارات هذا اليوم ({n})"
+  },
+  "Tagesrunde geschafft": {
+    fr: "Tour du jour terminé",
+    es: "Ronda diaria completada",
+    it: "Giro del giorno completato",
+    pl: "Runda dnia ukończona",
+    uk: "Денний раунд пройдено",
+    ur: "یومیہ راؤنڈ مکمل",
+    tr: "Günlük tur tamamlandı",
+    ar: "تمت الجولة اليومية"
+  },
+  "{n}× Einsingen": {
+    fr: "{n}× Échauffement vocal",
+    es: "{n}× Calentamiento vocal",
+    it: "{n}× Riscaldamento vocale",
+    pl: "{n}× Rozśpiewka",
+    uk: "{n}× Розспівка",
+    ur: "{n}× آواز کی مشق",
+    tr: "{n}× Ses ısınması",
+    ar: "{n}× إحماء صوتي"
+  },
+  "Meilenstein: {title}": {
+    fr: "Étape : {title}",
+    es: "Hito: {title}",
+    it: "Traguardo: {title}",
+    pl: "Kamień milowy: {title}",
+    uk: "Досягнення: {title}",
+    ur: "سنگ میل: {title}",
+    tr: "Kilometre taşı: {title}",
+    ar: "إنجاز: {title}"
+  },
+  "Ruhetag": {
+    fr: "Jour de repos",
+    es: "Día de descanso",
+    it: "Giorno di riposo",
+    pl: "Dzień odpoczynku",
+    uk: "День відпочинку",
+    ur: "آرام کا دن",
+    tr: "Dinlenme günü",
+    ar: "يوم راحة"
+  },
+  "An diesem Tag wurde nicht geübt – Pausentage gehören zum Gehörtraining ausdrücklich dazu.": {
+    fr: "Pas d’entraînement ce jour-là – les jours de pause font pleinement partie de la formation de l’oreille.",
+    es: "No practicaste este día: los días de descanso forman parte del entrenamiento auditivo.",
+    it: "Nessuna pratica in questo giorno: i giorni di pausa fanno parte dell’allenamento dell’orecchio.",
+    pl: "Tego dnia nie było ćwiczeń – dni przerwy są ważną częścią kształcenia słuchu.",
+    uk: "Цього дня занять не було — дні відпочинку є важливою частиною тренування слуху.",
+    ur: "اس دن مشق نہیں ہوئی — آرام کے دن کان کی تربیت کا اہم حصہ ہیں۔",
+    tr: "Bu gün çalışma yapılmadı – dinlenme günleri kulak eğitiminin önemli bir parçasıdır.",
+    ar: "لم يكن هناك تدريب في هذا اليوم – أيام الراحة جزء مهم من تدريب الأذن."
+  },
+  "Tagesrunde starten": {
+    fr: "Lancer le tour du jour",
+    es: "Iniciar ronda diaria",
+    it: "Avvia giro del giorno",
+    pl: "Rozpocznij rundę dnia",
+    uk: "Почати денний раунд",
+    ur: "یومیہ راؤنڈ شروع کریں",
+    tr: "Günlük turu başlat",
+    ar: "بدء الجولة اليومية"
+  },
+  "Aufgaben": {
+    fr: "Exercices",
+    es: "Ejercicios",
+    it: "Esercizi",
+    pl: "Zadania",
+    uk: "Завдання",
+    ur: "مشقیں",
+    tr: "Görevler",
+    ar: "التمارين"
+  },
+  "Auf Anhieb": {
+    fr: "Du 1er coup",
+    es: "A la primera",
+    it: "Al primo colpo",
+    pl: "Za 1. razem",
+    uk: "З першого разу",
+    ur: "پہلی کوشش",
+    tr: "İlk denemede",
+    ar: "من أول محاولة"
+  },
+  "Bereich": {
+    fr: "Domaine",
+    es: "Área",
+    it: "Area",
+    pl: "Dział",
+    uk: "Розділ",
+    ur: "شعبہ",
+    tr: "Alan",
+    ar: "مجال"
+  },
+  "Bereiche": {
+    fr: "Domaines",
+    es: "Áreas",
+    it: "Aree",
+    pl: "Działy",
+    uk: "Розділи",
+    ur: "شعبے",
+    tr: "Alanlar",
+    ar: "مجالات"
+  },
+  "Geübte Bereiche": {
+    fr: "Domaines travaillés",
+    es: "Áreas practicadas",
+    it: "Aree esercitate",
+    pl: "Ćwiczone działy",
+    uk: "Опрацьовані розділи",
+    ur: "مشق کیے گئے شعبے",
+    tr: "Çalışılan alanlar",
+    ar: "المجالات المُدرَّب عليها"
+  },
+  "{n} Aufg.": {
+    fr: "{n} ex.",
+    es: "{n} ej.",
+    it: "{n} es.",
+    pl: "{n} zad.",
+    uk: "{n} завд.",
+    ur: "{n} مشق",
+    tr: "{n} gör.",
+    ar: "{n} تمرين"
+  },
+  "Älterer Übungstag": {
+    fr: "Jour d’entraînement antérieur",
+    es: "Día de práctica anterior",
+    it: "Giorno di pratica precedente",
+    pl: "Wcześniejszy dzień ćwiczeń",
+    uk: "Раніший день занять",
+    ur: "پچھلا مشق کا دن",
+    tr: "Önceki çalışma günü",
+    ar: "يوم تدريب سابق"
+  },
+  "Genaue Bereiche und Trefferquote werden ab diesem Update für neue Übungstage automatisch mitgespeichert.": {
+    fr: "Les domaines précis et le taux de réussite du premier coup sont enregistrés automatiquement pour les nouveaux jours dès cette mise à jour.",
+    es: "A partir de esta actualización se guardan automáticamente las áreas concretas y el porcentaje de acierto a la primera para cada nuevo día.",
+    it: "Da questo aggiornamento aree e precisione al primo tentativo vengono salvate automaticamente per ogni nuovo giorno di pratica.",
+    pl: "Od tej aktualizacji konkretne działy i skuteczność za pierwszym razem zapisują się automatycznie dla nowych dni ćwiczeń.",
+    uk: "Починаючи з цього оновлення, конкретні розділи та точність з першого разу автоматично зберігаються для нових днів занять.",
+    ur: "اس اپ ڈیٹ سے نئے مشق کے دنوں کے لیے تفصیلی شعبے اور پہلی کوشش کی درستگی خودکار طور پر محفوظ کی جاتی ہے۔",
+    tr: "Bu güncellemeden itibaren yeni çalışma günleri için çalışılan alanlar ve ilk deneme başarısı otomatik olarak kaydedilir.",
+    ar: "بدءاً من هذا التحديث، تُحفظ المجالات الدقيقة ونسبة النجاح من أول محاولة تلقائياً لكل يوم تدريب جديد."
+  },
   "Punkte": {
     fr: "Points",
     es: "Puntos",

@@ -622,6 +622,7 @@ function recordExerciseStreakSuccess(ex) {
     recordAchievementEvent({
       type: "exercise-solved",
       mode,
+      firstTry: !ex.hadWrongAttempt,
       streak: state.streakState.count,
       clefId: isNotationStaff ? (ex.targetItem?.clefId || ex.baseClefId || "") : "",
       isTritone: isIntervalMode && Number(ex.targetItem?.semitones) === 6,
