@@ -310,9 +310,11 @@ function renderHomeQuickMixBar() {
               ${getAccountCategoryTileHtml(disp.category)}
               <span class="home-quick-mix-body">
                 <span class="home-quick-mix-title">${escapeHtml(disp.title)}</span>
-                <span class="home-quick-mix-sub">${escapeHtml(disp.subtitle)}</span>
+                <span class="quick-mix-meta-row">
+                  <span class="home-quick-mix-badge ${isStart ? "is-start" : "is-next"}">${escapeHtml(badgeLabel)}</span>
+                  ${disp.subtitle ? `<span class="home-quick-mix-sub">${escapeHtml(disp.subtitle)}</span>` : ""}
+                </span>
               </span>
-              <span class="home-quick-mix-badge ${isStart ? "is-start" : "is-next"}">${escapeHtml(badgeLabel)}</span>
               <span class="home-row-chevron" aria-hidden="true">${HOME_QUICK_MIX_CHEVRON_SVG}</span>
             </button>`;
         }).join("")}
@@ -815,9 +817,11 @@ function renderProfileMixes() {
             ${getAccountCategoryTileHtml(disp.category)}
             <span class="account-row-text">
               <span class="account-row-title">${escapeHtml(disp.title)}</span>
-              <span class="account-row-sub">${escapeHtml(disp.subtitle)}</span>
+              <span class="quick-mix-meta-row">
+                <span class="home-quick-mix-badge ${isStart ? "is-start" : "is-next"}">${escapeHtml(badgeLabel)}</span>
+                ${disp.subtitle ? `<span class="account-row-sub">${escapeHtml(disp.subtitle)}</span>` : ""}
+              </span>
             </span>
-            <span class="home-quick-mix-badge ${isStart ? "is-start" : "is-next"}">${escapeHtml(badgeLabel)}</span>
             <span class="home-quick-mix-play" aria-hidden="true">${HOME_QUICK_MIX_PLAY_SVG}</span>
           </button>`;
       }).join("");
