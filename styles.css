@@ -4545,31 +4545,66 @@ input, textarea, select, [contenteditable="true"] {
   }
 }
 
-/* Übungsbühne: Lauschebär als kleiner Sticker (Stanzkante, leicht schräg; Idee 10).
-   Mit genug Platz klebt er über der Ecke der Karte; sobald sich die Bühne verdichtet, sitzt er wie
-   bisher innen in der Ecke. Nur #centralStageCard (nicht Einsingen, „… treffen“ oder Stereobild).
+/* Übungsbühne: Lauschebär als ruhiger Eck-Sticker mit fester Ankergröße pro Geräteklasse
+   (64 px App, 96 px Tablet/Web; sanft über die obere linke Ecke geklebt, Stanzkante sublinear skaliert).
+   Erst bei sehr knapper Bühnenhöhe (≤ 94 px) wandert er nach innen.
+   Nur #centralStageCard (nicht Einsingen, „… treffen“ oder Stereobild).
    Rand bewusst nicht in Theme-Farbe (Sticker = Papier): hell Weiß mit feiner Kontur, damit er auch über
    der weißen Karte ausgestanzt wirkt; dunkel gedämpftes Elfenbein statt grellem Weiß-Halo. */
-#centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+#centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+  overflow: visible;
+}
+
+/* Noten-Partikel bleiben wie bisher in der Karte */
+#centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-burst-layer {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+#centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot,
+#stageMascotWrap.is-landscape-docked {
   --stage-sticker-edge: #fff;
+  --stage-sticker-edge-w: 1.9px;
   --stage-sticker-outline: rgba(60, 50, 40, 0.35);
   --stage-sticker-shadow: rgba(30, 40, 35, 0.24);
+  --stage-sticker-shadow-y: 2.4px;
+  --stage-sticker-shadow-blur: 3.2px;
   rotate: -8deg;
   filter:
-    drop-shadow(1.5px 0 0 var(--stage-sticker-edge)) drop-shadow(-1.5px 0 0 var(--stage-sticker-edge))
-    drop-shadow(0 1.5px 0 var(--stage-sticker-edge)) drop-shadow(0 -1.5px 0 var(--stage-sticker-edge))
-    drop-shadow(0 0 0.5px var(--stage-sticker-outline))
-    drop-shadow(0 2px 2.5px var(--stage-sticker-shadow));
+    drop-shadow(var(--stage-sticker-edge-w) 0 0 var(--stage-sticker-edge))
+    drop-shadow(calc(var(--stage-sticker-edge-w) * -1) 0 0 var(--stage-sticker-edge))
+    drop-shadow(0 var(--stage-sticker-edge-w) 0 var(--stage-sticker-edge))
+    drop-shadow(0 calc(var(--stage-sticker-edge-w) * -1) 0 var(--stage-sticker-edge))
+    drop-shadow(0 0 0.55px var(--stage-sticker-outline))
+    drop-shadow(0 var(--stage-sticker-shadow-y) var(--stage-sticker-shadow-blur) var(--stage-sticker-shadow));
+}
+
+#centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  width: 64px;
+  height: 64px;
+  top: -0.85rem;
+  inset-inline-start: -0.55rem;
+}
+
+:root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-sub,
+:root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main {
+  padding-inline: 3.5rem;
+}
+
+:root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-desc {
+  padding-inline: 3.25rem;
 }
 
 /* auch die nur-dunklen Themes (Metal, Mitternacht, Klangkosmos) und dunkle eigene Themes setzen data-appearance="dark" */
-:root[data-appearance="dark"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+:root[data-appearance="dark"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot,
+:root[data-appearance="dark"] #stageMascotWrap.is-landscape-docked {
   --stage-sticker-edge: #E6DED0;
   --stage-sticker-outline: rgba(0, 0, 0, 0.3);
   --stage-sticker-shadow: rgba(0, 0, 0, 0.45);
 }
 
-[dir="rtl"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+[dir="rtl"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot,
+[dir="rtl"] #stageMascotWrap.is-landscape-docked {
   rotate: 8deg;
 }
 
@@ -4582,23 +4617,6 @@ input, textarea, select, [contenteditable="true"] {
 
 :root[data-stage-sticker="off"] #viewExercise .tonic-ref-row:has(.stage-mascot.is-landscape-docked) {
   padding-inline: 0;
-}
-
-@container exstage (min-height: 185px) {
-  #centralStageCard:not(.is-sing-match):not(.is-soundstage) {
-    overflow: visible;
-  }
-  /* Noten-Partikel bleiben wie bisher in der Karte */
-  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-burst-layer {
-    overflow: hidden;
-    border-radius: inherit;
-  }
-  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
-    width: 46px;
-    height: 46px;
-    top: -0.7rem;
-    inset-inline-start: -0.25rem;
-  }
 }
 
 .stage-sub {
@@ -14775,7 +14793,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
    Reicht das nicht, setzt app.js (fitExerciseLayout) stufenweise .fit-1 … .fit-3.
    ========================================== */
 .view-exercise-container {
-  overflow: hidden;
+  overflow-y: hidden;
+  overflow-y: clip;
+  overflow-x: visible;
 }
 
 .stage-wrapper {
@@ -14786,12 +14806,22 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   overflow: hidden;
 }
 
+/* Eck-Sticker darf auf normaler Übungsbühne sanft über die Kartenkante (und links ins .app-shell-Padding) ragen */
+:root:not([data-stage-sticker="off"]) #viewExercise > .stage-wrapper:has(> #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-detached-mascot)) {
+  overflow: visible;
+  z-index: 2;
+}
+
 .central-stage {
   max-height: 100%;
   overflow: hidden;
 }
 
-/* Mittlere Platzhöhe: ruhige, zentrierte Karte ohne Layout-Sprung (Eck-Begleiter spart vertikale Höhe) */
+#centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+  overflow: visible;
+}
+
+/* Mittlere Platzhöhe: ruhige, zentrierte Karte (Eck-Sticker behält konstante Ankergröße 64 px / 96 px) */
 @container exstage (max-height: 184px) {
   .central-stage:not(.is-sing-match):not(.is-soundstage) {
     min-height: 78px;
@@ -14824,7 +14854,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   }
 }
 
-/* Wenig vertikaler Platz: bleibt zentriert ohne Umbruch auf 2-Spalten-Grid – nur sanft verdichtet */
+/* Wenig vertikaler Platz: Text sanft verdichtet, Eck-Sticker bleibt ruhig bei fester Ankergröße */
 @container exstage (max-height: 140px) {
   .central-stage:not(.is-sing-match):not(.is-soundstage) {
     min-height: 62px;
@@ -14855,17 +14885,29 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   }
 }
 
-/* Knapp (z. B. mit eingeblendetem Tap-Zeitstrahl oder Feedback-Karte): Beschreibung einzeilig, ohne Zusatzbanner */
+/* Knapp (z. B. mit eingeblendetem Tap-Zeitstrahl oder Feedback-Karte): Sticker wandert sanft in die Karte */
 @container exstage (max-height: 94px) {
   .central-stage:not(.is-sing-match):not(.is-soundstage) {
     min-height: 50px;
     padding: 0.2rem 0.64rem;
+  }
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+    overflow: hidden;
   }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot {
     width: 28px;
     height: 28px;
     top: 0.22rem;
     inset-inline-start: 0.36rem;
+  }
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+    --stage-sticker-edge-w: 1.5px;
+    --stage-sticker-shadow-y: 1.8px;
+    --stage-sticker-shadow-blur: 2.2px;
+    width: 44px;
+    height: 44px;
+    top: 0.14rem;
+    inset-inline-start: 0.28rem;
   }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-sub,
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-main {
@@ -14881,6 +14923,13 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     padding-inline: 2.15rem;
     -webkit-line-clamp: 1;
   }
+  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-sub,
+  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main {
+    padding-inline: 2.8rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-desc {
+    padding-inline: 2.65rem;
+  }
 }
 
 /* Sehr wenig Platz (Notreserve fit-4): nur Status & Hauptzeile mit kleinem zentrierten Eck-Begleiter */
@@ -14889,6 +14938,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     padding: 0.14rem 0.6rem;
     min-height: 0;
   }
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+    overflow: hidden;
+  }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot {
     width: 24px;
     height: 24px;
@@ -14896,6 +14948,17 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     bottom: 0;
     margin-block: auto;
     inset-inline-start: 0.36rem;
+  }
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+    --stage-sticker-edge-w: 1.4px;
+    --stage-sticker-shadow-y: 1.5px;
+    --stage-sticker-shadow-blur: 2px;
+    width: 34px;
+    height: 34px;
+    top: 0;
+    bottom: 0;
+    margin-block: auto;
+    inset-inline-start: 0.3rem;
   }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
     display: none;
@@ -14906,6 +14969,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-main {
     font-size: 0.9rem;
     padding-inline: 2.05rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-sub,
+  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main {
+    padding-inline: 2.5rem;
   }
 }
 
@@ -15403,6 +15470,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 /* Allerletzte Reserve (sollte praktisch nie greifen): lieber scrollen als Antworten abschneiden */
 #viewExercise.fit-overflow {
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 /* Stufen-Symbole mit Richtungspfeil (melodische Intervalle): Pfeil mittig über bzw. unter dem Wort */
@@ -23529,11 +23597,6 @@ html.is-pinch-zoomed .view-container {
     gap: 0.24rem;
   }
 
-  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot {
-    width: 64px;
-    height: 64px;
-  }
-
   #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-sub {
     font-size: 0.68rem;
   }
@@ -23858,21 +23921,24 @@ html.is-pinch-zoomed .view-container {
   #viewExercise .tonic-ref-row:has(.stage-mascot.is-landscape-docked) {
     position: relative;
     width: 100%;
-    min-height: 34px;
+    min-height: 46px;
     justify-content: center;
     align-items: center;
-    padding-inline: 38px;
+    padding-inline: 52px;
     box-sizing: border-box;
   }
 
   #viewExercise .tonic-ref-row .stage-mascot.is-landscape-docked {
+    --stage-sticker-edge-w: 1.6px;
+    --stage-sticker-shadow-y: 1.8px;
+    --stage-sticker-shadow-blur: 2.4px;
     position: absolute;
     inset-inline-start: 0;
     top: 0;
     bottom: 0;
     margin-block: auto;
-    width: 34px;
-    height: 34px;
+    width: 46px;
+    height: 46px;
     flex-shrink: 0;
     pointer-events: none;
   }
@@ -23950,13 +24016,14 @@ html.is-pinch-zoomed .view-container {
   }
 
   :where(#viewExercise.fit-3) > .bottom-dock .tonic-ref-row:has(.stage-mascot.is-landscape-docked) {
-    min-height: 26px;
-    padding-inline: 30px;
+    min-height: 34px;
+    padding-inline: 40px;
   }
 
   :where(#viewExercise.fit-3) > .bottom-dock .tonic-ref-row .stage-mascot.is-landscape-docked {
-    width: 26px;
-    height: 26px;
+    --stage-sticker-edge-w: 1.4px;
+    width: 34px;
+    height: 34px;
   }
 
   :where(#viewExercise) > .bottom-dock .degree-distance-sub {
@@ -25319,6 +25386,16 @@ html.is-pinch-zoomed .view-container {
   inset-inline-start: 0.42rem;
 }
 
+#centralStageCard.has-interval-visual > .stage-mascot {
+  --stage-sticker-edge-w: 1.8px;
+  --stage-sticker-shadow-y: 2.2px;
+  --stage-sticker-shadow-blur: 2.8px;
+  width: 56px;
+  height: 56px;
+  top: -0.75rem;
+  inset-inline-start: -0.5rem;
+}
+
 .central-stage.has-interval-visual .stage-sub {
   font-size: 0.52rem;
   line-height: 1.1;
@@ -25342,6 +25419,12 @@ html.is-pinch-zoomed .view-container {
   padding-inline: 2.35rem;
 }
 
+:root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-sub,
+:root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-main,
+:root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-desc {
+  padding-inline: 3.15rem;
+}
+
 .central-stage.has-interval-visual .stage-streak-notice {
   margin-top: 0.1rem;
   font-size: 0.58rem;
@@ -25352,11 +25435,21 @@ html.is-pinch-zoomed .view-container {
   .central-stage.has-interval-visual {
     padding: 0.24rem 0.56rem;
   }
+  #centralStageCard.has-interval-visual {
+    overflow: hidden;
+  }
   .central-stage.has-interval-visual .stage-mascot {
     width: 28px;
     height: 28px;
     top: 0.24rem;
     inset-inline-start: 0.36rem;
+  }
+  #centralStageCard.has-interval-visual > .stage-mascot {
+    --stage-sticker-edge-w: 1.5px;
+    width: 42px;
+    height: 42px;
+    top: 0.16rem;
+    inset-inline-start: 0.3rem;
   }
   .central-stage.has-interval-visual .stage-sub {
     display: none;
@@ -25370,6 +25463,10 @@ html.is-pinch-zoomed .view-container {
     font-size: 0.61rem;
     line-height: 1.14;
     padding-inline: 2.1rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-main,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-desc {
+    padding-inline: 2.75rem;
   }
   .central-stage.has-interval-visual .stage-interval-visual {
     margin-top: 0.14rem;
@@ -25387,11 +25484,21 @@ html.is-pinch-zoomed .view-container {
   .central-stage.has-interval-visual {
     padding: 0.16rem 0.5rem 0.18rem;
   }
+  #centralStageCard.has-interval-visual {
+    overflow: hidden;
+  }
   .central-stage.has-interval-visual .stage-mascot {
     width: 20px;
     height: 20px;
     top: 0.2rem;
     inset-inline-start: 0.34rem;
+  }
+  #centralStageCard.has-interval-visual > .stage-mascot {
+    --stage-sticker-edge-w: 1.3px;
+    width: 28px;
+    height: 28px;
+    top: 0.16rem;
+    inset-inline-start: 0.3rem;
   }
   .central-stage.has-interval-visual .stage-desc {
     display: none;
@@ -25401,6 +25508,9 @@ html.is-pinch-zoomed .view-container {
     line-height: 1.15;
     min-height: 20px;
     padding-inline: 1.85rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-main {
+    padding-inline: 2.15rem;
   }
   .central-stage.has-interval-visual .stage-interval-visual {
     margin-top: 0.12rem;
@@ -26242,18 +26352,19 @@ html.is-pinch-zoomed .view-container {
   min-height: 62px;
   padding: 0.28rem 0.64rem;
 }
-:root.no-container-queries #viewExercise.fit-1 .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot,
-:root.no-container-queries #viewExercise.fit-2 .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot {
-  width: 32px;
-  height: 32px;
-}
 :root.no-container-queries #viewExercise.fit-3 .central-stage:not(.is-sing-match):not(.is-soundstage) {
   min-height: 46px;
   padding: 0.18rem 0.56rem;
 }
-:root.no-container-queries #viewExercise.fit-3 .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot {
-  width: 24px;
-  height: 24px;
+:root.no-container-queries #viewExercise.fit-3 #centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+  overflow: hidden;
+}
+:root.no-container-queries #viewExercise.fit-3 #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  --stage-sticker-edge-w: 1.4px;
+  width: 40px;
+  height: 40px;
+  top: 0.14rem;
+  inset-inline-start: 0.28rem;
 }
 :root.no-container-queries #viewExercise.fit-3.fit-4 .central-stage:not(.is-sing-match):not(.is-soundstage) {
   min-height: 0;
@@ -31871,6 +31982,88 @@ button.account-row:focus-visible {
   }
 }
 
+/* Tablet & Web (ab 720×600 px): feste, ruhige Eck-Sticker-Ankergröße (96 px, HD-Posen),
+   ragt sauber links in das .app-shell-Padding und springt bei Übungswechsel/Feedback nicht mehr. */
+@media (min-width: 720px) and (min-height: 600px) {
+  #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+    --stage-sticker-edge-w: 2.2px;
+    --stage-sticker-shadow-y: 3px;
+    --stage-sticker-shadow-blur: 4px;
+    width: 96px;
+    height: 96px;
+    top: -1.35rem;
+    inset-inline-start: -0.95rem;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-sub,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main {
+    padding-inline: 5.35rem;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-desc {
+    padding-inline: 5.1rem;
+  }
+  #viewExercise #centralStageCard.has-interval-visual > .stage-mascot {
+    --stage-sticker-edge-w: 2px;
+    --stage-sticker-shadow-y: 2.6px;
+    --stage-sticker-shadow-blur: 3.5px;
+    width: 80px;
+    height: 80px;
+    top: -1.1rem;
+    inset-inline-start: -0.8rem;
+  }
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.has-interval-visual .stage-sub,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.has-interval-visual .stage-main,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.has-interval-visual .stage-desc {
+    padding-inline: 4.5rem;
+  }
+  /* Sicherstellen, dass der 96-px-Sticker bei 95–140 px Container-Höhe nie über die Unterkante der Karte ragt */
+  @container exstage (max-height: 140px) {
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) {
+      min-height: 82px;
+    }
+  }
+  /* Erst bei extrem flacher Bühne (≤ 94 px) sanft nach innen dämpfen */
+  @container exstage (max-height: 94px) {
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) {
+      min-height: 50px;
+      overflow: hidden;
+    }
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+      --stage-sticker-edge-w: 1.6px;
+      --stage-sticker-shadow-y: 1.8px;
+      --stage-sticker-shadow-blur: 2.4px;
+      width: 48px;
+      height: 48px;
+      top: 0.06rem;
+      inset-inline-start: 0.28rem;
+    }
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main {
+      padding-inline: 3.1rem;
+    }
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-desc {
+      padding-inline: 2.95rem;
+    }
+  }
+  @container exstage (max-height: 66px) {
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) {
+      min-height: 0;
+    }
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+      --stage-sticker-edge-w: 1.4px;
+      width: 36px;
+      height: 36px;
+      top: 0;
+      bottom: 0;
+      margin-block: auto;
+      inset-inline-start: 0.3rem;
+    }
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main {
+      padding-inline: 2.65rem;
+    }
+  }
+}
+
 /* Tablet & Web (fit-0): ruhige, breite Standard-Bühne (116 px statt 156 px) – lässt Puffer für Diagnose-Karten */
 @media (min-width: 720px) and (min-height: 760px) {
   #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) {
@@ -31878,10 +32071,6 @@ button.account-row:focus-visible {
     min-height: 116px;
     padding: 0.85rem 1.25rem;
     gap: 0.16rem;
-  }
-  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot {
-    width: 48px;
-    height: 48px;
   }
   #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-main {
     font-size: 1.62rem;

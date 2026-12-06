@@ -66,9 +66,10 @@ function getMascotVariantsForMood(mood = "idle") {
 }
 
 // HD-Posen (samples/mascot-hd-bundle.js, 384 px aus den Gemini-Originalen) für große Anzeigen.
-// Die kleinen 168-px-Posen reichen bis ~56 CSS-px auf 3×-Displays (Übungsbühne, Einsingen, Tutorial);
-// diese Slots ziehen ihre Posen aus dem HD-Pool, sobald er geladen ist und die Stimmung dort vorkommt.
-const MASCOT_HD_SLOTS = new Set(["hero", "space", "break", "welcomeGreet", "dailyRound", "homework"]);
+// Die kleinen 168-px-Posen reichen bis ~56 CSS-px auf 3×-Displays (Einsingen, Tutorial);
+// diese Slots (inkl. Übungsbühnen-Sticker „stage“) ziehen ihre Posen aus dem HD-Pool,
+// sobald er geladen ist und die Stimmung dort vorkommt.
+const MASCOT_HD_SLOTS = new Set(["hero", "space", "stage", "break", "welcomeGreet", "dailyRound", "homework"]);
 let _mascotHdBundleLoad = null;
 let _mascotMetalBundleLoad = null;
 
@@ -155,6 +156,7 @@ function refreshVisibleHdMascots() {
   const specs = [
     { id: "heroMascotSvg", slot: "hero", mood: "idle", showAccessory: true },
     { id: "spaceMascotSvg", slot: "space", mood: "idle", showAccessory: true },
+    { id: "stageMascotWrap", slot: "stage", mood: "idle", showAccessory: false },
     { id: "breakReminderMascot", slot: "break", mood: "break", showAccessory: true },
     { id: "welcomeGreetMascot", slot: "welcomeGreet", mood: "happy", showAccessory: false },
     { id: "dailyRoundMascot", slot: "dailyRound", mood: "idle", showAccessory: false },
@@ -213,7 +215,7 @@ function getMascotAssetUri(mood = "idle", options = null) {
   if (variants.length === 0) return "";
   if (variants.length === 1) {
     if (options?.slot) {
-      _mascotRotationState.slots[options.slot] = { mood: key, uri: variants[0], idx: 0, isMetal: effectiveMetal };
+      _mascotRotationState.slots[options.slot] = { mood: key, uri: variants[0], idx: 0, isMetal: effectiveMetal, isHd: useHd };
     }
     return variants[0];
   }
@@ -224,7 +226,7 @@ function getMascotAssetUri(mood = "idle", options = null) {
 
   if (slotName && keepIfSameMood && !forceRotate) {
     const existing = _mascotRotationState.slots[slotName];
-    if (existing && existing.mood === key && existing.isMetal === effectiveMetal && existing.uri) {
+    if (existing && existing.mood === key && existing.isMetal === effectiveMetal && existing.isHd === useHd && existing.uri) {
       return existing.uri;
     }
   }
@@ -233,7 +235,7 @@ function getMascotAssetUri(mood = "idle", options = null) {
   const idx = pickNextMascotVariantIndex(bagKey, variants.length);
   const uri = variants[idx] || variants[0];
   if (slotName) {
-    _mascotRotationState.slots[slotName] = { mood: key, uri, idx, isMetal: effectiveMetal };
+    _mascotRotationState.slots[slotName] = { mood: key, uri, idx, isMetal: effectiveMetal, isHd: useHd };
   }
   return uri;
 }
