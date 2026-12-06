@@ -2,6 +2,18 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.32.0-beta (Build 41) – 2026-12-06
+
+**Added**
+- **Interactive practice calendar & day overview**: tapping any past or current day in “Your practice overview” now opens a dedicated day-overview window (with ‹ / › buttons to step from day to day). See how many tasks you solved, your first-try accuracy, daily highlights (daily round, vocal warm-ups, unlocked milestones), every practised area grouped by category (tap to jump straight back in), and any exams completed that day (tap to open the full audio review). Days with an exam are marked with a subtle dot in the calendar, and rest days show a calm reminder that breaks are part of ear training.
+
+**Improved**
+- **Cleaner Knowledge hub & theory modules**: the Knowledge tab now groups Theory, Articles and Instruments into clear thematic white list cards with 40 px pastel tiles, segmented tabs and matching header spacing. Detail articles and category guides use borderless cards, inset contrast boxes, calm sage audio buttons, segmented 2- and 3-way filters and a single unified “Train your ear” card at the bottom.
+- **Cleaner Tools hub & all 10 tool views**: the Tools tab groups all 10 tools into three thematic white list cards, and every tool (Metronome, Tuner, Drone, Freeplay, Piano Guide, Fretboard, Circle of Fifths, Capo, Transpose and Nashville) adopts borderless cards, segmented controls, calm audio buttons and unified “Practice directly” footer cards.
+- **Cleaner exercise views & consistent bottom dock**: exercises, vocal warm-up and the “Why does it sound like this?” diagnostic sheet now use borderless cards, crisp parameter chips with chevrons, segmented popovers, balanced module proportions across phones, tablets and desktop, and a persistent flush bottom dock with a centred transport cluster and crisp vector icons.
+- **Cleaner exam selection, results & history sheet**: category exam pages replace repetitive cards and start buttons with grouped white level lists (tap any level directly to start), segmented exam options, a shared module summary per group and a dedicated “Custom Setup” card for Intervals and Solfège. Exam results feature a calmer borderless hero card, a unified 3-column metric strip, headings above each card and a single grouped audio-review list with 32 px status tiles; the exam history sheet in the account tab matches the same clean list style.
+- **Safer “Reset Account” confirmation**: resetting your local account in the account tab now uses the same double-tap-safe two-step confirmation panel with a 2-second countdown delay as “Reset App” in Settings, so an accidental double-tap cancels instead of erasing data.
+
 ## 0.31.1-beta (Build 40) – 2026-12-05
 
 **Improved**
