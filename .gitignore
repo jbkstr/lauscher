@@ -43,3 +43,6 @@ screenshots/
 
 # Interne Doku (Audit-Berichte, Konzepte, Ideen) bleibt nur lokal im Haupt-Checkout
 docs/
+
+# Lokaler Xcode-Starter (Doppelklick zum iOS-Sync & Öffnen von Xcode)
+Start-Xcode.command

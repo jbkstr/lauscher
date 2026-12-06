@@ -1,0 +1,306 @@
+#!/bin/bash
+# Lauscher • Klont alle benötigten Web-Dateien in das Capacitor-iOS-Projekt (/www),
+# richtet Capacitor 8 (SPM), Safe-Area-/WebView-Optionen (contentInset: "never",
+# scrollEnabled: false) und Info.plist ein, synchronisiert iOS und öffnet Xcode.
+#
+# Verwendung:
+#   ./scripts/sync-ios.sh                     # Synct nach ~/Documents/lauscher-ios & öffnet Xcode
+#   ./scripts/sync-ios.sh /pfad/zum/projekt   # Eigenes Zielverzeichnis verwenden
+#   ./scripts/sync-ios.sh --fresh             # Erstellt ios/-Ordner komplett neu
+#   ./scripts/sync-ios.sh --no-open           # Nur klonen & syncen, Xcode nicht öffnen
+#   ./scripts/sync-ios.sh --audit             # Führt zusätzlich npm audit im iOS-Projekt aus
+
+set -euo pipefail
+
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+if [ -s "$HOME/.nvm/nvm.sh" ]; then
+  # shellcheck disable=SC1091
+  . "$HOME/.nvm/nvm.sh"
+fi
+
+# Gepinnte Capacitor-Versionen (synchron mit scripts/sync-android.sh & legal.js)
+CAP_CORE_VERSION="8.6.2"
+CAP_CLI_VERSION="8.6.2"
+CAP_IOS_VERSION="8.6.2"
+CAP_APP_VERSION="8.1.2"
+CAP_FILESYSTEM_VERSION="8.1.5"
+CAP_SHARE_VERSION="8.0.3"
+CAP_LOCAL_NOTIFICATIONS_VERSION="8.3.1"
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+TARGET_DIR="$HOME/Documents/lauscher-ios"
+FRESH_IOS=0
+OPEN_XCODE=1
+RUN_AUDIT=0
+
+for arg in "$@"; do
+  case "$arg" in
+    --fresh)
+      FRESH_IOS=1
+      ;;
+    --no-open)
+      OPEN_XCODE=0
+      ;;
+    --audit)
+      RUN_AUDIT=1
+      ;;
+    -h|--help)
+      sed -n '2,12p' "$0"
+      exit 0
+      ;;
+    *)
+      TARGET_DIR="$arg"
+      ;;
+  esac
+done
+
+for cmd in node npm npx python3; do
+  if ! command -v "$cmd" >/dev/null 2>&1; then
+    echo "Fehler: '$cmd' nicht im PATH gefunden ($PATH)." >&2
+    exit 1
+  fi
+done
+
+if ! xcodebuild -version >/dev/null 2>&1; then
+  echo "Hinweis: Xcode scheint noch nicht aktiv zu sein (xcodebuild -version fehlgeschlagen)." >&2
+  echo "         Prüfe ggf.: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer" >&2
+fi
+
+mkdir -p "$TARGET_DIR"
+TARGET_DIR="$(cd "$TARGET_DIR" && pwd)"
+WWW_DIR="$TARGET_DIR/www"
+
+echo "1/4 • Prüfe Projekt-Skripte & baue Mobile-Bundle …"
+"$REPO_ROOT/scripts/samples.sh" pull --if-missing
+python3 "$REPO_ROOT/scripts/build-i18n.py" >/dev/null
+python3 "$REPO_ROOT/scripts/build-sw.py" >/dev/null
+python3 "$REPO_ROOT/scripts/check-project.py" --no-bundle
+python3 "$REPO_ROOT/scripts/build-mobile-bundle.py" >/dev/null
+
+echo "2/4 • Klone Lauscher-Webdateien sauber nach $WWW_DIR …"
+rm -rf "$WWW_DIR"
+mkdir -p "$WWW_DIR/fonts/Andika" "$WWW_DIR/samples"
+
+# Alle lokalen CSS- und JS-Dateien dynamisch aus index.html auslesen (inkl. Unterordner wie js/*.js)
+python3 - "$REPO_ROOT/index.html" "$REPO_ROOT" "$WWW_DIR" <<'PYEOF'
+import re, shutil, sys
+from pathlib import Path
+
+index_path = Path(sys.argv[1])
+repo_root = Path(sys.argv[2])
+www_dir = Path(sys.argv[3])
+html = index_path.read_text(encoding="utf-8")
+
+rels = ["index.html"]
+for pattern in (
+    r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>',
+    r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>',
+):
+    for match in re.findall(pattern, html):
+        if re.match(r"^(https?:|//|data:)", match, re.I):
+            continue
+        if match not in rels:
+            rels.append(match)
+
+for rel in rels:
+    src = repo_root / rel
+    if not src.is_file():
+        sys.exit(f"Fehler: In index.html referenzierte Datei fehlt: {rel}")
+    dst = www_dir / rel
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src, dst)
+PYEOF
+
+cp "$REPO_ROOT"/fonts/Andika/*.ttf "$WWW_DIR/fonts/Andika/"
+if [ -f "$REPO_ROOT/fonts/Andika/OFL.txt" ]; then
+  cp "$REPO_ROOT/fonts/Andika/OFL.txt" "$WWW_DIR/fonts/Andika/"
+fi
+mkdir -p "$WWW_DIR/icons"
+cp "$REPO_ROOT"/icons/*.jpg "$WWW_DIR/icons/"
+if ls "$REPO_ROOT"/icons/*.png >/dev/null 2>&1; then
+  cp "$REPO_ROOT"/icons/*.png "$WWW_DIR/icons/"
+fi
+
+echo "3/4 • Prüfe Capacitor & Plugins (ios, app, filesystem, share, local-notifications) in $TARGET_DIR …"
+cd "$TARGET_DIR"
+
+if [ ! -f "$TARGET_DIR/package.json" ]; then
+  npm init -y >/dev/null
+fi
+
+NPM_INSTALL_FLAGS=(--save-exact --no-fund)
+if [ "$RUN_AUDIT" -eq 0 ]; then
+  NPM_INSTALL_FLAGS+=(--no-audit)
+fi
+
+if [ ! -d "$TARGET_DIR/node_modules/@capacitor/core" ] || [ ! -d "$TARGET_DIR/node_modules/@capacitor/ios" ]; then
+  npm install "${NPM_INSTALL_FLAGS[@]}" \
+    "@capacitor/core@${CAP_CORE_VERSION}" \
+    "@capacitor/cli@${CAP_CLI_VERSION}" \
+    "@capacitor/ios@${CAP_IOS_VERSION}" \
+    "@capacitor/app@${CAP_APP_VERSION}" \
+    "@capacitor/filesystem@${CAP_FILESYSTEM_VERSION}" \
+    "@capacitor/share@${CAP_SHARE_VERSION}" \
+    "@capacitor/local-notifications@${CAP_LOCAL_NOTIFICATIONS_VERSION}"
+fi
+
+MISSING_PLUGINS=()
+[ ! -d "$TARGET_DIR/node_modules/@capacitor/app" ] && MISSING_PLUGINS+=("@capacitor/app@${CAP_APP_VERSION}")
+[ ! -d "$TARGET_DIR/node_modules/@capacitor/filesystem" ] && MISSING_PLUGINS+=("@capacitor/filesystem@${CAP_FILESYSTEM_VERSION}")
+[ ! -d "$TARGET_DIR/node_modules/@capacitor/share" ] && MISSING_PLUGINS+=("@capacitor/share@${CAP_SHARE_VERSION}")
+[ ! -d "$TARGET_DIR/node_modules/@capacitor/local-notifications" ] && MISSING_PLUGINS+=("@capacitor/local-notifications@${CAP_LOCAL_NOTIFICATIONS_VERSION}")
+if [ ${#MISSING_PLUGINS[@]} -gt 0 ]; then
+  npm install "${NPM_INSTALL_FLAGS[@]}" "${MISSING_PLUGINS[@]}"
+fi
+
+node -e '
+  const fs = require("fs");
+  const expected = {
+    "@capacitor/core": process.argv[1],
+    "@capacitor/cli": process.argv[2],
+    "@capacitor/ios": process.argv[3],
+    "@capacitor/app": process.argv[4],
+    "@capacitor/filesystem": process.argv[5],
+    "@capacitor/share": process.argv[6],
+    "@capacitor/local-notifications": process.argv[7]
+  };
+  for (const [pkg, want] of Object.entries(expected)) {
+    try {
+      const got = JSON.parse(fs.readFileSync(`node_modules/${pkg}/package.json`, "utf8")).version;
+      if (got !== want) {
+        console.warn(`  ⚠ ${pkg}: installiert ${got}, gepinnt ${want} (ggf. sync-ios.sh & legal.js abgleichen)`);
+      }
+    } catch (_) {}
+  }
+' "$CAP_CORE_VERSION" "$CAP_CLI_VERSION" "$CAP_IOS_VERSION" "$CAP_APP_VERSION" "$CAP_FILESYSTEM_VERSION" "$CAP_SHARE_VERSION" "$CAP_LOCAL_NOTIFICATIONS_VERSION"
+
+if [ "$RUN_AUDIT" -eq 1 ]; then
+  echo "  → Sicherheitsprüfung (npm audit --omit=dev) …"
+  npm audit --omit=dev
+fi
+
+if [ ! -f "$TARGET_DIR/capacitor.config.json" ] && [ ! -f "$TARGET_DIR/capacitor.config.ts" ] && [ ! -f "$TARGET_DIR/capacitor.config.js" ]; then
+  cat > "$TARGET_DIR/capacitor.config.json" <<'EOF'
+{
+  "appId": "de.jbkstr.lauscher",
+  "appName": "Lauscher",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "style": "LIGHT",
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover"
+    }
+  }
+}
+EOF
+elif [ -f "$TARGET_DIR/capacitor.config.json" ]; then
+  node -e '
+    const fs = require("fs");
+    const p = process.argv[1];
+    const cfg = JSON.parse(fs.readFileSync(p, "utf8"));
+    cfg.ios = {
+      ...(cfg.ios || {}),
+      contentInset: "never",
+      scrollEnabled: false,
+      allowsLinkPreview: false
+    };
+    cfg.plugins = cfg.plugins || {};
+    cfg.plugins.SystemBars = {
+      style: "LIGHT",
+      insetsHandling: "css",
+      initialViewportFitValueHint: "cover",
+      ...(cfg.plugins.SystemBars || {})
+    };
+    fs.writeFileSync(p, JSON.stringify(cfg, null, 2) + "\n");
+  ' "$TARGET_DIR/capacitor.config.json"
+fi
+
+if [ "$FRESH_IOS" -eq 1 ] && [ -d "$TARGET_DIR/ios" ]; then
+  echo "  → --fresh aktiv: Erstelle ios/-Ordner neu …"
+  rm -rf "$TARGET_DIR/ios"
+fi
+
+if [ ! -d "$TARGET_DIR/ios" ]; then
+  npx cap add ios --packagemanager SPM
+fi
+
+# Info.plist pflegen: Statusbar-Steuerung zur Laufzeit, Mikrofon-Erklärung (Tuner/Singen),
+# Hoch- & Querformat sowie App-Export-Flag.
+INFO_PLIST="$TARGET_DIR/ios/App/App/Info.plist"
+if [ -f "$INFO_PLIST" ]; then
+  python3 - "$INFO_PLIST" <<'PYEOF'
+import plistlib, sys
+from pathlib import Path
+
+plist_path = Path(sys.argv[1])
+with plist_path.open("rb") as f:
+    data = plistlib.load(f)
+
+changed = False
+updates = {
+    "UIViewControllerBasedStatusBarAppearance": True,
+    "NSMicrophoneUsageDescription": "Lauscher nutzt das Mikrofon ausschließlich lokal auf dem Gerät für das Stimmgerät und Mitsing-Übungen. Es wird nichts aufgenommen oder übertragen.",
+    "UISupportedInterfaceOrientations": [
+        "UIInterfaceOrientationPortrait",
+        "UIInterfaceOrientationLandscapeLeft",
+        "UIInterfaceOrientationLandscapeRight",
+    ],
+    "UISupportedInterfaceOrientations~ipad": [
+        "UIInterfaceOrientationPortrait",
+        "UIInterfaceOrientationPortraitUpsideDown",
+        "UIInterfaceOrientationLandscapeLeft",
+        "UIInterfaceOrientationLandscapeRight",
+    ],
+    "ITSAppUsesNonExemptEncryption": False,
+}
+
+for key, value in updates.items():
+    if data.get(key) != value:
+        data[key] = value
+        changed = True
+
+if changed:
+    with plist_path.open("wb") as f:
+        plistlib.dump(data, f, sort_keys=False)
+    print("  → Info.plist aktualisiert (StatusBarAppearance, Mikrofon-Hinweis, Hoch-/Querformat)")
+PYEOF
+fi
+
+# Version aus version.js → MARKETING_VERSION (ohne -beta) & CURRENT_PROJECT_VERSION in project.pbxproj
+PBXPROJ="$TARGET_DIR/ios/App/App.xcodeproj/project.pbxproj"
+if [ -f "$PBXPROJ" ]; then
+  python3 - "$REPO_ROOT/version.js" "$PBXPROJ" <<'PYEOF'
+import re, sys
+from pathlib import Path
+
+version_js = Path(sys.argv[1]).read_text(encoding="utf-8")
+pbx_path = Path(sys.argv[2])
+raw_name = re.search(r'name:\s*"([^"]+)"', version_js).group(1)
+marketing = raw_name.split("-", 1)[0]
+build = int(re.search(r'build:\s*(\d+)', version_js).group(1))
+
+s = pbx_path.read_text(encoding="utf-8")
+s_new = re.sub(r'MARKETING_VERSION = [^;]+;', f'MARKETING_VERSION = {marketing};', s)
+s_new = re.sub(r'CURRENT_PROJECT_VERSION = [^;]+;', f'CURRENT_PROJECT_VERSION = {build};', s_new)
+if s_new != s:
+    pbx_path.write_text(s_new, encoding="utf-8")
+print(f"  → Version {marketing} (Build {build}) in project.pbxproj")
+PYEOF
+fi
+
+echo "4/4 • Synchronisiere Capacitor → iOS …"
+npx cap sync ios
+
+echo "✓ Sync abgeschlossen: $TARGET_DIR"
+
+if [ "$OPEN_XCODE" -eq 1 ]; then
+  echo "  → Starte Xcode …"
+  npx cap open ios
+fi

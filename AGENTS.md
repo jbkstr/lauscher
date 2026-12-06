@@ -13,8 +13,9 @@ Die vollständigen Konventionen, Layout-Regeln, i18n-Details und Release-Abläuf
   3. `python3 scripts/build-mobile-bundle.py`
   4. `python3 scripts/check-project.py`
   5. `./scripts/sync-android.sh --no-open`
+  6. `./scripts/sync-ios.sh --no-open`
 - **Releases:** immer exakt nach [RELEASING.md](RELEASING.md) (Schritt für Schritt, mit Pause für den APK-Build durch den Nutzer).
-- Neue JS-/CSS-Dateien nur in [index.html](index.html) einbinden – sowohl `scripts/build-sw.py`, `scripts/build-mobile-bundle.py` als auch `scripts/sync-android.sh` und `scripts/check-project.py` lesen sie dort automatisch aus.
+- Neue JS-/CSS-Dateien nur in [index.html](index.html) einbinden – sowohl `scripts/build-sw.py`, `scripts/build-mobile-bundle.py` als auch `scripts/sync-android.sh`, `scripts/sync-ios.sh` und `scripts/check-project.py` lesen sie dort automatisch aus.
 
 ## Modul- & Dateikarte
 Große Dateien nie komplett einlesen, sondern gezielt per `grep -n` suchen.
@@ -55,3 +56,4 @@ Große Dateien nie komplett einlesen, sondern gezielt per `grep -n` suchen.
 | [scripts/build-sw.py](scripts/build-sw.py) | Erzeugt [sw.js](sw.js) für PWA & Offline-Betrieb (`--check` prüft den Stand) |
 | [scripts/build-mobile-bundle.py](scripts/build-mobile-bundle.py) | Erzeugt die Einzeldatei [lauscher-mobile.html](lauscher-mobile.html) (nie direkt bearbeiten) |
 | [scripts/sync-android.sh](scripts/sync-android.sh) | Prüft, baut Bundle, klont Webdateien dynamisch nach `~/Documents/lauscher-android/www/` & führt `cap sync android` aus |
+| [scripts/sync-ios.sh](scripts/sync-ios.sh) | Prüft, baut Bundle, klont Webdateien dynamisch nach `~/Documents/lauscher-ios/www/`, pflegt `Info.plist`/`capacitor.config.json` & führt `cap sync ios` (SPM) aus |

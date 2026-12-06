@@ -531,6 +531,8 @@ function syncModalAccessibility(modalName) {
   _modalA11yOpenName = name;
   const shell = document.querySelector(".app-shell");
   if (shell) shell.inert = Boolean(name);
+  const bottomBar = document.getElementById("appBottomBar");
+  if (bottomBar) bottomBar.inert = Boolean(name);
   Object.entries(MODAL_BACKDROP_IDS).forEach(([key, id]) => {
     const el = document.getElementById(id);
     if (el) el.setAttribute("aria-hidden", key === name ? "false" : "true");
@@ -1087,9 +1089,19 @@ function syncNativeSystemBars(effectiveAppearance = null) {
   const resolved = effectiveAppearance
     || (typeof document !== "undefined" ? document.documentElement?.getAttribute("data-appearance") : null)
     || "light";
+  const activeTheme = (typeof document !== "undefined" ? document.documentElement?.getAttribute("data-theme") : null)
+    || (typeof state !== "undefined" ? state?.settings?.theme : null)
+    || "";
+  // Konzertsaal (dunkelroter Samtvolant) & Analog-Studio (dunkelbraune Walnussleiste) füllen
+  // im Safe-Area-Top-Bereich die Statusleiste mit einem dunklen Balken – auch im hellen Theme
+  // müssen Uhrzeit, WLAN & Akku dort hell ("DARK") bleiben, während die untere Leiste hell bleibt.
+  const hasDarkStatusBarBackdrop = activeTheme === "konzertsaal" || activeTheme === "analogstudio";
   // Capacitor SystemBars: "LIGHT" = helle App-Oberfläche (dunkle Indikatoren), "DARK" = dunkle App (helle Indikatoren)
-  const targetStyle = resolved === "dark" ? "DARK" : "LIGHT";
-  Promise.resolve(sysBars.setStyle({ style: targetStyle })).catch(() => {});
+  const baseStyle = resolved === "dark" ? "DARK" : "LIGHT";
+  const baseCall = Promise.resolve(sysBars.setStyle({ style: baseStyle })).catch(() => {});
+  if (hasDarkStatusBarBackdrop && baseStyle !== "DARK") {
+    baseCall.then(() => Promise.resolve(sysBars.setStyle({ style: "DARK", bar: "StatusBar" })).catch(() => {}));
+  }
 }
 
 function initCapacitorNativeBridge() {
@@ -1398,6 +1410,7 @@ function initPinchZoomStateTracking() {
 
 function initTabSwipeNavigation() {
   initPinchZoomStateTracking();
+  initIosEdgeBackGesture();
   const swipeSurface = document.querySelector(".app-shell") || document.body || document.documentElement;
   if (!swipeSurface || typeof swipeSurface.addEventListener !== "function") return;
 
@@ -1482,6 +1495,365 @@ function initTabSwipeNavigation() {
 
   swipeSurface.addEventListener("touchcancel", () => {
     tracker = null;
+  }, { passive: true });
+}
+
+// =====================================================
+// iOS RAND-ZURÜCK-GESTE (NATIVE iOS-APP & HOME-SCREEN-PWA)
+// =====================================================
+// Auf iOS gibt es keine systemweite Zurück-Geste wie auf Android. Im normalen Safari-Browser
+// übernimmt Safari den Bildschirmrand selbst; in der nativen Capacitor-iOS-App (WKWebView)
+// und als iOS-Home-Screen-PWA ermöglicht diese Rand-Geste das gewohnte Zurückwischen vom
+// linken Rand (bei RTL vom rechten Rand) – mit strengem Schutz gegen Fehlauslöser auf
+// Klaviaturen, Griffbrett, Schiebereglern, Farbwähler, Tap-Pads & horizontalen Scroll-Bereichen.
+
+const IOS_EDGE_BACK_BLOCKED_CLASSES = [
+  "piano-keyboard",
+  "piano-key",
+  "freeplay-kb-white",
+  "freeplay-kb-black",
+  "pg-key",
+  "solfege-keyboard-wrap",
+  "warmup-keyboard-wrap",
+  "freeplay-keyboard-wrap",
+  "pg-kb-scroll",
+  "fb-neck-scroll",
+  "fb-neck-host",
+  "fb-nut-cell",
+  "fb-board",
+  "rhythm-tap-wrap",
+  "rhythm-tap-pad",
+  "metro-tap-circle",
+  "cp-sv-pad"
+];
+
+function isIosEdgeBackGestureEnabled() {
+  if (typeof window === "undefined") return false;
+  try {
+    const cap = window.Capacitor;
+    if (cap) {
+      if (typeof cap.getPlatform === "function") {
+        const platform = cap.getPlatform();
+        if (platform === "ios") return true;
+        if (platform === "android") return false;
+      }
+      if (typeof cap.isNativePlatform === "function" && cap.isNativePlatform()) {
+        return typeof isIOSLikeDevice === "function" && isIOSLikeDevice();
+      }
+    }
+  } catch (_) {}
+  // iOS Home-Screen-PWA (Standalone): ebenfalls ohne Safari-Browser-Wischgeste
+  const isStandalone = typeof navigator !== "undefined" && navigator.standalone === true;
+  return isStandalone && typeof isIOSLikeDevice === "function" && isIOSLikeDevice();
+}
+
+function isMainTabRootView(view) {
+  return view === "home" || view === "tools" || view === "knowledge" || view === "space";
+}
+
+function canTriggerIosEdgeBack() {
+  const splash = document.getElementById("startupSplash");
+  if (splash && !splash.classList.contains("splash-hidden")) return false;
+
+  const welcome = document.getElementById("welcomeOnboarding");
+  if (welcome && !welcome.classList.contains("hidden")) {
+    if (getOpenModalName() !== null) return true;
+    return typeof _welcomeOnboardingState !== "undefined" && _welcomeOnboardingState.currentStep > 0;
+  }
+
+  if (getOpenModalName() !== null) return true;
+  if (hasOpenTransientPopover()) return true;
+  if (typeof isExerciseTutorialRunning === "function" && isExerciseTutorialRunning()) return true;
+
+  const examBanner = document.getElementById("examAbortConfirmBanner");
+  if (examBanner && !examBanner.classList.contains("hidden")) return true;
+
+  return !isMainTabRootView(state.currentView);
+}
+
+function isIosEdgeBackBlockedTarget(target) {
+  let node = target;
+  while (node && node !== document.body && node !== document.documentElement) {
+    if (node.dataset?.noSwipe === "true" || node.dataset?.noEdgeBack === "true") {
+      return true;
+    }
+    const tag = (node.tagName || "").toUpperCase();
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || node.isContentEditable) {
+      return true;
+    }
+    const role = typeof node.getAttribute === "function" ? node.getAttribute("role") : null;
+    if (role === "slider") {
+      return true;
+    }
+    if (node.id === "tapLatencyPad" || node.id === "cpSvPad" || node.id === "fbNeckScroll" || node.id === "pgKeyboardScroll") {
+      return true;
+    }
+    if (node.classList && typeof node.classList.contains === "function") {
+      for (let i = 0; i < IOS_EDGE_BACK_BLOCKED_CLASSES.length; i++) {
+        if (node.classList.contains(IOS_EDGE_BACK_BLOCKED_CLASSES[i])) {
+          return true;
+        }
+      }
+    }
+    if (typeof window !== "undefined" && typeof window.getComputedStyle === "function" && node.nodeType === 1) {
+      const style = window.getComputedStyle(node);
+      if (style && (style.overflowX === "auto" || style.overflowX === "scroll")) {
+        if (typeof node.scrollWidth === "number" && typeof node.clientWidth === "number") {
+          if (node.scrollWidth > node.clientWidth + 2) {
+            return true;
+          }
+        }
+      }
+    }
+    node = node.parentElement || node.parentNode || null;
+  }
+  return false;
+}
+
+function getIosEdgeBackZonePx(isRtl) {
+  const basePx = 24;
+  if (typeof document === "undefined" || typeof window === "undefined" || typeof window.getComputedStyle !== "function") {
+    return basePx;
+  }
+  const shell = document.querySelector(".app-shell");
+  if (!shell) return basePx;
+  const style = window.getComputedStyle(shell);
+  if (!style) return basePx;
+  // Im Querformat mit Dynamic Island/Notch links (bzw. rechts bei RTL) liegt die physische Kante
+  // vor der Aussparung – das berechnete Shell-Padding enthält bereits safe-area-inset-left/right.
+  const padPx = parseFloat(isRtl ? style.paddingRight : style.paddingLeft) || 0;
+  const safeApprox = Math.max(0, padPx - 14);
+  if (safeApprox <= 6) return basePx;
+  return Math.min(84, Math.max(basePx, Math.round(safeApprox + 18)));
+}
+
+function evaluateIosEdgeBackGesture({
+  startX,
+  startY,
+  endX,
+  endY,
+  durationMs,
+  viewportWidth = 390,
+  edgeZonePx = 24,
+  isRtl = false,
+  target = null
+}) {
+  if (target && isIosEdgeBackBlockedTarget(target)) return false;
+  const vw = typeof viewportWidth === "number" && viewportWidth > 0 ? viewportWidth : 390;
+  const zone = typeof edgeZonePx === "number" && edgeZonePx > 0 ? edgeZonePx : 24;
+  const inStartZone = isRtl ? (startX >= vw - zone) : (startX <= zone);
+  if (!inStartZone) return false;
+
+  const inwardDx = isRtl ? (startX - endX) : (endX - startX);
+  const absDy = Math.abs(endY - startY);
+  if (inwardDx <= 0 || durationMs > 1200) return false;
+
+  const fullThreshold = Math.max(64, Math.min(110, vw * 0.22));
+  const isQuickFlick = durationMs <= 280 && inwardDx >= 52 && inwardDx > absDy * 1.8;
+  const isFullDrag = inwardDx >= fullThreshold && inwardDx > absDy * 1.35;
+  return isQuickFlick || isFullDrag;
+}
+
+function handleIosEdgeBack() {
+  if (!canTriggerIosEdgeBack()) return false;
+
+  const welcome = document.getElementById("welcomeOnboarding");
+  if (welcome && !welcome.classList.contains("hidden")) {
+    if (getOpenModalName()) {
+      setModalVisibility(null);
+      return true;
+    }
+    if (typeof _welcomeOnboardingState !== "undefined" && _welcomeOnboardingState.currentStep > 0) {
+      goToWelcomeStep(_welcomeOnboardingState.currentStep - 1);
+      return true;
+    }
+    return false;
+  }
+
+  if (getOpenModalName()) {
+    if (getOpenModalName() === "settings" && typeof _openProfileDropdownKey !== "undefined" && (_openProfileDropdownKey === "settings-language" || _openProfileDropdownKey === "settings-midi-device")) {
+      const prevKey = _openProfileDropdownKey;
+      _openProfileDropdownKey = null;
+      if (prevKey === "settings-language" && typeof renderSettingsLanguageDropdown === "function") renderSettingsLanguageDropdown();
+      if (prevKey === "settings-midi-device" && typeof renderMidiDeviceDropdown === "function") renderMidiDeviceDropdown();
+      return true;
+    }
+    if (getOpenModalName() === "settings" && isSettingsSubViewOpen()) {
+      closeSettingsSubView();
+      return true;
+    }
+    if (getOpenModalName() === "about" && isAboutLegalOpen()) {
+      closeAboutLegal();
+      return true;
+    }
+    closeActiveModal();
+    return true;
+  }
+
+  if (hasOpenTransientPopover()) {
+    closeTransientPopovers();
+    return true;
+  }
+
+  if (typeof dismissExerciseTutorialByUser === "function" && dismissExerciseTutorialByUser()) {
+    return true;
+  }
+
+  const examBanner = document.getElementById("examAbortConfirmBanner");
+  if (examBanner && !examBanner.classList.contains("hidden")) {
+    cancelExamAbort();
+    return true;
+  }
+
+  if (!isMainTabRootView(state.currentView)) {
+    // Sanfte Rückwärts-Slide-Animation bei normalem Zurück-Wischen (nicht bei Prüfungs-Abbruch-Banner)
+    const isExamGuard = state.currentView === "exercise" && state.exam?.active;
+    if (!isExamGuard) {
+      pendingSwipeDir = "prev";
+    }
+    navigateBackFromUI();
+    return true;
+  }
+
+  return false;
+}
+
+function initIosEdgeBackGesture() {
+  if (!isIosEdgeBackGestureEnabled()) return;
+  if (typeof document === "undefined" || typeof document.addEventListener !== "function") return;
+  if (initIosEdgeBackGesture._bound) return;
+  initIosEdgeBackGesture._bound = true;
+
+  const indicator = document.getElementById("iosEdgeBackIndicator");
+  let tracker = null;
+  let suppressClickUntil = 0;
+
+  const resetIndicator = () => {
+    if (!indicator) return;
+    indicator.classList.remove("is-dragging", "is-armed");
+    indicator.style.opacity = "";
+    indicator.style.transform = "";
+    indicator.style.top = "";
+  };
+
+  const updateIndicator = (progress, armed, yPx, isRtl) => {
+    if (!indicator) return;
+    const clamped = Math.max(0, Math.min(1, progress));
+    const vh = window.innerHeight || document.documentElement?.clientHeight || 700;
+    const safeTopY = Math.max(88, Math.min(vh - 88, yPx));
+    const travel = Math.round(-44 + clamped * 60);
+    const tx = isRtl ? -travel : travel;
+    const scale = (0.82 + clamped * 0.18 + (armed ? 0.06 : 0)).toFixed(3);
+    indicator.classList.add("is-dragging");
+    indicator.classList.toggle("is-armed", armed);
+    indicator.style.top = `${safeTopY}px`;
+    indicator.style.opacity = String(Math.min(0.96, clamped * 1.15).toFixed(2));
+    indicator.style.transform = `translate3d(${tx}px, -50%, 0) scale(${scale})`;
+  };
+
+  // Nach eingerasteter Rand-Geste versehentliche Klicks auf darunterliegende Elemente unterdrücken
+  document.addEventListener("click", (e) => {
+    if (Date.now() < suppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+
+  document.addEventListener("touchstart", (e) => {
+    const touches = e.touches;
+    if (!touches || touches.length !== 1 || isPagePinchZoomed() || !canTriggerIosEdgeBack()) {
+      tracker = null;
+      resetIndicator();
+      return;
+    }
+
+    const t = touches[0];
+    const vw = window.innerWidth || document.documentElement?.clientWidth || 390;
+    const isRtl = document.documentElement?.dir === "rtl";
+    const edgeZonePx = getIosEdgeBackZonePx(isRtl);
+    const inStartZone = isRtl ? (t.clientX >= vw - edgeZonePx) : (t.clientX <= edgeZonePx);
+    if (!inStartZone || isIosEdgeBackBlockedTarget(e.target)) {
+      tracker = null;
+      resetIndicator();
+      return;
+    }
+
+    tracker = {
+      startX: t.clientX,
+      startY: t.clientY,
+      startTime: Date.now(),
+      viewportWidth: vw,
+      edgeZonePx,
+      isRtl,
+      target: e.target,
+      engaged: false,
+      aborted: false
+    };
+  }, { passive: true });
+
+  document.addEventListener("touchmove", (e) => {
+    if (!tracker || tracker.aborted) return;
+    if (!e.touches || e.touches.length !== 1) {
+      tracker.aborted = true;
+      resetIndicator();
+      return;
+    }
+    const t = e.touches[0];
+    const inwardDx = tracker.isRtl ? (tracker.startX - t.clientX) : (t.clientX - tracker.startX);
+    const absDy = Math.abs(t.clientY - tracker.startY);
+
+    if (!tracker.engaged) {
+      // Bewegung nach außen oder klares vertikales Scrollen bricht sofort ab
+      if (inwardDx < -8 || (absDy > 18 && absDy > Math.abs(inwardDx) * 0.85)) {
+        tracker.aborted = true;
+        resetIndicator();
+        return;
+      }
+      if (inwardDx >= 14 && inwardDx > absDy * 1.25) {
+        tracker.engaged = true;
+      } else {
+        return;
+      }
+    }
+
+    const fullThreshold = Math.max(64, Math.min(110, tracker.viewportWidth * 0.22));
+    const progress = inwardDx / fullThreshold;
+    const armed = inwardDx >= fullThreshold && inwardDx > absDy * 1.35;
+    updateIndicator(progress, armed, t.clientY, tracker.isRtl);
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    if (!tracker) return;
+    const current = tracker;
+    tracker = null;
+    resetIndicator();
+    if (current.aborted) return;
+
+    const changed = e.changedTouches && e.changedTouches[0];
+    if (!changed) return;
+
+    const shouldBack = evaluateIosEdgeBackGesture({
+      startX: current.startX,
+      startY: current.startY,
+      endX: changed.clientX,
+      endY: changed.clientY,
+      durationMs: Date.now() - current.startTime,
+      viewportWidth: current.viewportWidth,
+      edgeZonePx: current.edgeZonePx,
+      isRtl: current.isRtl,
+      target: current.target
+    });
+    if (shouldBack) {
+      suppressClickUntil = Date.now() + 360;
+      handleIosEdgeBack();
+    } else if (current.engaged) {
+      suppressClickUntil = Date.now() + 240;
+    }
+  }, { passive: true });
+
+  document.addEventListener("touchcancel", () => {
+    tracker = null;
+    resetIndicator();
   }, { passive: true });
 }
 
@@ -1648,6 +2020,7 @@ function switchView(targetView, options = {}) {
   const showWarmupDock = targetView === "warmup";
   const showAnyBottomBar = showBottomNav || showExerciseDock || showWarmupDock;
   document.getElementById("appBottomBar")?.classList.toggle("hidden", !showAnyBottomBar);
+  document.querySelector(".app-shell")?.classList.toggle("has-bottom-bar", showAnyBottomBar);
   document.getElementById("bottomNav")?.classList.toggle("hidden", !showBottomNav);
   document.getElementById("exerciseDockBar")?.classList.toggle("hidden", !showExerciseDock);
   document.getElementById("warmupDockBar")?.classList.toggle("hidden", !showWarmupDock);

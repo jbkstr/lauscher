@@ -414,7 +414,7 @@
     </div>
   </div>
 
-  <div class="app-shell">
+  <div class="app-shell has-bottom-bar">
 
     <!-- ==========================================
          TOP APP BAR
@@ -2776,81 +2776,82 @@
 
     </div><!-- /.views-stage -->
 
-    <!-- =====================================================
-         EINHEITLICHE UNTERE ABSCHLUSS-LEISTE (Menüs, Übungen & Einsingen)
-         Bleibt beim Ansichtswechsel ruhig stehen – nur der Inhalt blendet sanft um.
-         ===================================================== -->
-    <div id="appBottomBar" class="app-bottom-bar">
-      <nav id="bottomNav" class="bottom-nav" aria-label="Hauptnavigation" data-i18n-aria="nav.mainAria">
-        <button class="nav-tab active" data-nav="home" title="Startseite" aria-label="Startseite" data-i18n-title="nav.home" data-i18n-aria="nav.home">
-          <span class="nav-icon-pill">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 9.5L12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V9.5z"/>
-              <polyline points="9 21.5 9 13 15 13 15 21.5"/>
-            </svg>
-          </span>
-        </button>
+  </div>
 
-        <button class="nav-tab" data-nav="tools" title="Werkzeuge" aria-label="Werkzeuge" data-i18n-title="nav.tools" data-i18n-aria="nav.tools">
-          <span class="nav-icon-pill">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 3h6l4.5 18h-15L9 3z"/>
-              <path d="M6.2 15.5h11.6"/>
-              <path d="M12 15.5L16.5 6.5"/>
-            </svg>
-          </span>
-        </button>
-
-        <button class="nav-tab" data-nav="knowledge" title="Wissen" aria-label="Wissen" data-i18n-title="nav.knowledge" data-i18n-aria="nav.knowledge">
-          <span class="nav-icon-pill">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/>
-              <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>
-            </svg>
-          </span>
-        </button>
-
-        <button class="nav-tab" data-nav="space" title="Mein Konto" aria-label="Mein Konto" data-i18n-title="nav.space" data-i18n-aria="nav.space">
-          <span class="nav-icon-pill">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
-            </svg>
-          </span>
-        </button>
-      </nav>
-
-      <div id="exerciseDockBar" class="dock-bar hidden">
-        <button id="loopToggleBtn" class="dock-icon-btn" title="Endlosschleife umschalten" aria-label="Loop" data-i18n-title="ex.loopTitle" data-i18n-aria="ex.loopAria">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
-            <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+  <!-- =====================================================
+       EINHEITLICHE UNTERE ABSCHLUSS-LEISTE (Menüs, Übungen & Einsingen)
+       Bleibt beim Ansichtswechsel ruhig stehen – nur der Inhalt blendet sanft um.
+       Liegt direkt unterhalb von .app-shell auf body-Ebene (width: 100%, eigene Safe-Area-Paddings).
+       ===================================================== -->
+  <div id="appBottomBar" class="app-bottom-bar">
+    <nav id="bottomNav" class="bottom-nav" aria-label="Hauptnavigation" data-i18n-aria="nav.mainAria">
+      <button class="nav-tab active" data-nav="home" title="Startseite" aria-label="Startseite" data-i18n-title="nav.home" data-i18n-aria="nav.home">
+        <span class="nav-icon-pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5L12 3l9 6.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20V9.5z"/>
+            <polyline points="9 21.5 9 13 15 13 15 21.5"/>
           </svg>
-        </button>
-        <button id="playBtn" class="dock-action-btn">▶ Abspielen</button>
-        <button id="skipBtn" class="dock-icon-btn" title="Nächste Abfrage" aria-label="Nächste Abfrage" data-i18n-title="ex.skipTitle" data-i18n-aria="ex.skipTitle">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
-          </svg>
-          <span id="skipBtnLabel" class="skip-btn-label hidden" data-i18n="ex.skipLabel">Überspringen</span>
-        </button>
-      </div>
+        </span>
+      </button>
 
-      <div id="warmupDockBar" class="dock-bar hidden">
-        <button id="warmupPrevBtn" class="dock-icon-btn" type="button" title="Vorherige Übung" aria-label="Vorherige Übung" data-i18n-title="warmup.prevTitle" data-i18n-aria="warmup.prevTitle">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>
+      <button class="nav-tab" data-nav="tools" title="Werkzeuge" aria-label="Werkzeuge" data-i18n-title="nav.tools" data-i18n-aria="nav.tools">
+        <span class="nav-icon-pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 3h6l4.5 18h-15L9 3z"/>
+            <path d="M6.2 15.5h11.6"/>
+            <path d="M12 15.5L16.5 6.5"/>
           </svg>
-        </button>
-        <button id="warmupPlayBtn" class="dock-action-btn" type="button" data-i18n="warmup.startBtn">▶ Singen starten</button>
-        <button id="warmupNextBtn" class="dock-icon-btn" type="button" title="Nächste Übung" aria-label="Nächste Übung" data-i18n-title="warmup.nextTitle" data-i18n-aria="warmup.nextTitle">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+        </span>
+      </button>
+
+      <button class="nav-tab" data-nav="knowledge" title="Wissen" aria-label="Wissen" data-i18n-title="nav.knowledge" data-i18n-aria="nav.knowledge">
+        <span class="nav-icon-pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>
           </svg>
-        </button>
-      </div>
+        </span>
+      </button>
+
+      <button class="nav-tab" data-nav="space" title="Mein Konto" aria-label="Mein Konto" data-i18n-title="nav.space" data-i18n-aria="nav.space">
+        <span class="nav-icon-pill">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </span>
+      </button>
+    </nav>
+
+    <div id="exerciseDockBar" class="dock-bar hidden">
+      <button id="loopToggleBtn" class="dock-icon-btn" title="Endlosschleife umschalten" aria-label="Loop" data-i18n-title="ex.loopTitle" data-i18n-aria="ex.loopAria">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+      </button>
+      <button id="playBtn" class="dock-action-btn">▶ Abspielen</button>
+      <button id="skipBtn" class="dock-icon-btn" title="Nächste Abfrage" aria-label="Nächste Abfrage" data-i18n-title="ex.skipTitle" data-i18n-aria="ex.skipTitle">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+        </svg>
+        <span id="skipBtnLabel" class="skip-btn-label hidden" data-i18n="ex.skipLabel">Überspringen</span>
+      </button>
     </div>
 
+    <div id="warmupDockBar" class="dock-bar hidden">
+      <button id="warmupPrevBtn" class="dock-icon-btn" type="button" title="Vorherige Übung" aria-label="Vorherige Übung" data-i18n-title="warmup.prevTitle" data-i18n-aria="warmup.prevTitle">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/>
+        </svg>
+      </button>
+      <button id="warmupPlayBtn" class="dock-action-btn" type="button" data-i18n="warmup.startBtn">▶ Singen starten</button>
+      <button id="warmupNextBtn" class="dock-icon-btn" type="button" title="Nächste Übung" aria-label="Nächste Übung" data-i18n-title="warmup.nextTitle" data-i18n-aria="warmup.nextTitle">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="5 4 15 12 5 20 5 4"/><line x1="19" y1="5" x2="19" y2="19"/>
+        </svg>
+      </button>
+    </div>
   </div>
 
   <!-- Eigenständiges Modal: Lautstärke & Mixer -->
@@ -4264,6 +4265,13 @@
   </div>
 
   <div id="appToast" class="app-toast hidden" role="status" aria-live="polite"></div>
+
+  <!-- Dezenter Rand-Pfeil-Indikator für die iOS-Zurück-Wischgeste (nur native iOS-App / Standalone-PWA) -->
+  <div id="iosEdgeBackIndicator" class="ios-edge-back-indicator" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="15 18 9 12 15 6"/>
+    </svg>
+  </div>
 
   <!-- Instrument-Samples (~12 MB) blockieren den Start nicht: audio.js lädt sie sofort im Hintergrund nach
        (startSamplePackBundleLoading). Build-, Sync-, SW- und Prüfskripte finden sie über data-lazy-src;

@@ -4391,6 +4391,132 @@ runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhäng
   assert.ok(refHtml.includes("data-rhythm-wheel-mount"), "Mount-Container fehlt in renderRhythmReferenceHTML");
 });
 
+runTest("iOS Rand-Zurück-Geste: Erkennung, RTL & Fehlauslöser-Schutz", () => {
+  // LTR: gültiger voller Wisch vom linken Rand nach rechts
+  assert.equal(sb.evaluateIosEdgeBackGesture({
+    startX: 10, startY: 300, endX: 110, endY: 312, durationMs: 320, viewportWidth: 390, edgeZonePx: 24, isRtl: false
+  }), true, "Voller LTR-Randwisch sollte auslösen");
+
+  // LTR: schneller Flick ab 52 px
+  assert.equal(sb.evaluateIosEdgeBackGesture({
+    startX: 12, startY: 300, endX: 70, endY: 306, durationMs: 180, viewportWidth: 390, edgeZonePx: 24, isRtl: false
+  }), true, "Schneller LTR-Flick sollte auslösen");
+
+  // Zu weit innen gestartet (> edgeZonePx)
+  assert.equal(sb.evaluateIosEdgeBackGesture({
+    startX: 40, startY: 300, endX: 160, endY: 305, durationMs: 260, viewportWidth: 390, edgeZonePx: 24, isRtl: false
+  }), false, "Wisch außerhalb der Randzone darf nicht auslösen");
+
+  // Vertikales Scrollen entlang der Kante darf nicht auslösen
+  assert.equal(sb.evaluateIosEdgeBackGesture({
+    startX: 10, startY: 200, endX: 90, endY: 340, durationMs: 280, viewportWidth: 390, edgeZonePx: 24, isRtl: false
+  }), false, "Steil vertikaler Wisch darf nicht auslösen");
+
+  // Zu kurz / zurückgezogen (abgebrochen)
+  assert.equal(sb.evaluateIosEdgeBackGesture({
+    startX: 10, startY: 300, endX: 42, endY: 302, durationMs: 350, viewportWidth: 390, edgeZonePx: 24, isRtl: false
+  }), false, "Zu kurzer Wisch darf nicht auslösen");
+
+  // RTL: rechter Rand nach links
+  assert.equal(sb.evaluateIosEdgeBackGesture({
+    startX: 382, startY: 300, endX: 270, endY: 308, durationMs: 300, viewportWidth: 390, edgeZonePx: 24, isRtl: true
+  }), true, "RTL-Randwisch vom rechten Rand nach links sollte auslösen");
+  assert.equal(sb.evaluateIosEdgeBackGesture({
+    startX: 10, startY: 300, endX: 120, endY: 308, durationMs: 300, viewportWidth: 390, edgeZonePx: 24, isRtl: true
+  }), false, "Linker Rand darf bei RTL nicht auslösen");
+
+  // Fehlauslöser-Schutz auf interaktiven Widgets
+  const plain = createStubElement();
+  assert.equal(sb.isIosEdgeBackBlockedTarget(plain), false, "Normales Element darf nicht blockiert sein");
+
+  const slider = createStubElement();
+  slider.tagName = "INPUT";
+  assert.equal(sb.isIosEdgeBackBlockedTarget(slider), true, "Input/Range-Slider muss blockiert sein");
+
+  const svPad = createStubElement();
+  svPad.setAttribute("role", "slider");
+  assert.equal(sb.isIosEdgeBackBlockedTarget(svPad), true, "2D-Farbwähler (role=slider) muss blockiert sein");
+
+  const pianoKey = createStubElement();
+  pianoKey.classList.add("freeplay-kb-white");
+  const pianoLabel = createStubElement();
+  pianoLabel.parentElement = pianoKey;
+  assert.equal(sb.isIosEdgeBackBlockedTarget(pianoLabel), true, "Klaviaturtaste (inkl. Kind-Element) muss blockiert sein");
+
+  const nutCell = createStubElement();
+  nutCell.classList.add("fb-nut-cell");
+  assert.equal(sb.isIosEdgeBackBlockedTarget(nutCell), true, "Griffbrett-Sattel muss blockiert sein");
+
+  const tapPad = createStubElement();
+  tapPad.classList.add("rhythm-tap-pad");
+  assert.equal(sb.isIosEdgeBackBlockedTarget(tapPad), true, "Rhythmus-Tap-Pad muss blockiert sein");
+
+  const noSwipeEl = createStubElement();
+  noSwipeEl.dataset = { noSwipe: "true" };
+  assert.equal(sb.isIosEdgeBackBlockedTarget(noSwipeEl), true, "data-no-swipe='true' muss blockiert sein");
+
+  assert.equal(sb.evaluateIosEdgeBackGesture({
+    startX: 8, startY: 300, endX: 120, endY: 305, durationMs: 250, viewportWidth: 390, edgeZonePx: 24, isRtl: false, target: pianoLabel
+  }), false, "Randwisch auf Klaviaturtaste darf nicht auslösen");
+});
+
+runAsyncTest("syncNativeSystemBars: Statusbar-Kontrast bei Konzertsaal & Analog-Studio", async () => {
+  const calls = [];
+  const origCap = sb.window.Capacitor;
+  const origTheme = sb.document.documentElement.getAttribute("data-theme");
+  const origApp = sb.document.documentElement.getAttribute("data-appearance");
+  sb.window.Capacitor = {
+    Plugins: {
+      SystemBars: {
+        setStyle(opts) {
+          calls.push({ ...opts });
+          return Promise.resolve();
+        }
+      }
+    }
+  };
+  try {
+    sb.document.documentElement.setAttribute("data-theme", "waldlichtung");
+    sb.document.documentElement.setAttribute("data-appearance", "light");
+    sb.syncNativeSystemBars("light");
+    await Promise.resolve();
+    assert.deepEqual(calls, [{ style: "LIGHT" }], "Waldlichtung hell setzt LIGHT");
+
+    calls.length = 0;
+    sb.document.documentElement.setAttribute("data-theme", "konzertsaal");
+    sb.document.documentElement.setAttribute("data-appearance", "light");
+    sb.syncNativeSystemBars("light");
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.deepEqual(calls, [
+      { style: "LIGHT" },
+      { style: "DARK", bar: "StatusBar" }
+    ], "Konzertsaal hell setzt Basis LIGHT + StatusBar DARK");
+
+    calls.length = 0;
+    sb.document.documentElement.setAttribute("data-theme", "analogstudio");
+    sb.document.documentElement.setAttribute("data-appearance", "light");
+    sb.syncNativeSystemBars("light");
+    await Promise.resolve();
+    await Promise.resolve();
+    assert.deepEqual(calls, [
+      { style: "LIGHT" },
+      { style: "DARK", bar: "StatusBar" }
+    ], "Analog-Studio hell setzt Basis LIGHT + StatusBar DARK");
+
+    calls.length = 0;
+    sb.document.documentElement.setAttribute("data-theme", "klangkosmos");
+    sb.document.documentElement.setAttribute("data-appearance", "dark");
+    sb.syncNativeSystemBars("dark");
+    await Promise.resolve();
+    assert.deepEqual(calls, [{ style: "DARK" }], "Klangkosmos dunkel setzt nur DARK");
+  } finally {
+    sb.window.Capacitor = origCap;
+    if (origTheme !== null) sb.document.documentElement.setAttribute("data-theme", origTheme);
+    if (origApp !== null) sb.document.documentElement.setAttribute("data-appearance", origApp);
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

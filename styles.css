@@ -963,10 +963,16 @@ html, body {
   max-height: 100vh;
   max-height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
   /* iOS: kein Kontextmenü/Lupe bei langem Druck auf Bilder, Tasten & Kacheln */
   -webkit-touch-callout: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
 }
 
 input, textarea, select, [contenteditable="true"] {
@@ -976,7 +982,8 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 .app-shell {
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
   width: 100%;
   max-width: 540px;
   margin: 0 auto;
@@ -3386,10 +3393,13 @@ input, textarea, select, [contenteditable="true"] {
 .app-toast {
   position: fixed;
   left: 50%;
-  top: calc(70px + env(safe-area-inset-top, 0px));
+  top: calc(70px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
   transform: translateX(-50%) translateY(-10px);
   z-index: 1200;
-  max-width: min(calc(100vw - 2rem), 380px);
+  max-width: min(
+    calc(100vw - 2rem - max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)) - max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px))),
+    380px
+  );
   padding: 0.58rem 1rem;
   border-radius: var(--radius-pill);
   background-color: var(--raccoon-dark);
@@ -3403,6 +3413,61 @@ input, textarea, select, [contenteditable="true"] {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .app-toast {
+    top: calc(46px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
+  }
+}
+
+/* Dezenter Rand-Indikator für die iOS-Zurück-Wischgeste (nur native iOS-App / Home-Screen-PWA) */
+.ios-edge-back-indicator {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  z-index: 1250;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-white);
+  color: var(--raccoon-dark);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-float);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(-44px, -50%, 0) scale(0.82);
+  transition: opacity 0.14s ease, transform 0.16s ease, background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+  will-change: transform, opacity;
+}
+
+.ios-edge-back-indicator.is-dragging {
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.ios-edge-back-indicator.is-armed {
+  background-color: var(--sage);
+  color: #FFFFFF;
+  border-color: var(--sage-strong);
+}
+
+:root[dir="rtl"] .ios-edge-back-indicator {
+  left: auto;
+  right: 0;
+  transform: translate3d(44px, -50%, 0) scale(0.82);
+}
+
+:root[dir="rtl"] .ios-edge-back-indicator svg {
+  transform: scaleX(-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-edge-back-indicator {
+    transition: none;
+  }
 }
 
 .app-toast.is-visible {
@@ -5558,28 +5623,6 @@ input, textarea, select, [contenteditable="true"] {
   animation: navPillSelect 280ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* Hochformat-Handy: feste Leiste bündig am unteren Rand statt schwebender Pille
-   (hebt den Innenabstand von .app-shell auf und übernimmt die Safe-Area selbst). */
-@media (max-width: 599px) {
-  /* ID-Selektor, damit die Theme-Varianten (Rahmen, Radius, Schatten) hier nicht greifen */
-  #bottomNav.bottom-nav {
-    margin-left: calc(-0.85rem - max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
-    margin-right: calc(-0.85rem - max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)));
-    margin-bottom: calc(-0.75rem - max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
-    padding: 0.6rem calc(0.85rem + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)))
-      calc(0.6rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)))
-      calc(0.85rem + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
-    border-width: 1px 0 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  #bottomNav .nav-icon-pill {
-    width: 64px;
-    height: 40px;
-  }
-}
-
 /* ==========================================
    MODALS & DIALOGE
    ========================================== */
@@ -5605,7 +5648,8 @@ input, textarea, select, [contenteditable="true"] {
   border-radius: var(--radius-lg);
   width: 100%;
   max-width: 480px;
-  max-height: 85vh;
+  max-height: min(85vh, 100%);
+  max-height: min(85dvh, 100%);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -6146,7 +6190,10 @@ input, textarea, select, [contenteditable="true"] {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding-top: calc(1.5rem + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
+  padding-right: calc(1.5rem + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)));
+  padding-bottom: calc(1.5rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  padding-left: calc(1.5rem + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
   opacity: 1;
   transition: opacity 0.36s ease, transform 0.36s ease;
 }
@@ -6282,6 +6329,11 @@ input, textarea, select, [contenteditable="true"] {
 
 /* flaches Querformat: Bär etwas kleiner, Text enger */
 @media (max-height: 420px) {
+  .startup-splash {
+    padding-top: calc(0.75rem + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
+    padding-bottom: calc(0.75rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  }
+
   .splash-mascot-stage {
     margin-bottom: 0.35rem;
   }
@@ -11092,10 +11144,14 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
 
 .stage-streak-notice {
   position: fixed;
-  top: calc(58px + env(safe-area-inset-top, 0px));
+  top: calc(58px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
   left: 50%;
   transform: translateX(-50%);
-  max-width: min(92vw, 380px);
+  max-width: min(
+    92vw,
+    calc(100vw - 2rem - max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)) - max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px))),
+    380px
+  );
   padding: 0.3rem 0.85rem;
   border-radius: var(--radius-pill);
   background-color: var(--peach-soft);
@@ -11121,17 +11177,17 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
 }
 
 body:has(#appToast:not(.hidden)) .stage-streak-notice {
-  top: calc(114px + env(safe-area-inset-top, 0px));
+  top: calc(114px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
 }
 
 @media (orientation: landscape) and (max-height: 540px) {
   .stage-streak-notice {
-    top: calc(46px + env(safe-area-inset-top, 0px));
+    top: calc(46px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
     padding: 0.22rem 0.7rem;
     font-size: 0.68rem;
   }
   body:has(#appToast:not(.hidden)) .stage-streak-notice {
-    top: calc(96px + env(safe-area-inset-top, 0px));
+    top: calc(96px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
   }
 }
 
@@ -24342,7 +24398,7 @@ html.is-pinch-zoomed .view-container {
   }
 
   .modal-dialog {
-    max-height: min(92dvh, 92vh);
+    max-height: 100%;
   }
 
   .modal-header {
@@ -32758,18 +32814,21 @@ button.account-row:focus-visible {
   to   { opacity: 1; }
 }
 
+.app-shell.has-bottom-bar {
+  padding-bottom: 0;
+}
+
 #appBottomBar.app-bottom-bar {
   flex-shrink: 0;
   position: relative;
   z-index: 25;
-  width: 100vw;
+  width: 100%;
   max-width: none;
-  margin-top: 0;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-  margin-bottom: calc(-0.75rem - max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  margin: 0;
   height: calc(57px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
-  padding: 0 0 max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)) 0;
+  padding: 0 max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px))
+    max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px))
+    max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
   box-sizing: border-box;
   background: var(--surface-white);
   border-top: 1px solid var(--border-soft);
@@ -32780,18 +32839,6 @@ button.account-row:focus-visible {
 
 #appBottomBar.app-bottom-bar.hidden {
   display: none;
-}
-
-@media (min-width: 640px) {
-  #appBottomBar.app-bottom-bar {
-    margin-bottom: calc(-1.15rem - max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
-  }
-}
-
-@media (orientation: landscape) and (max-height: 500px) {
-  #appBottomBar.app-bottom-bar {
-    margin-bottom: calc(-0.28rem - max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
-  }
 }
 
 /* Luftiger Abstand zwischen letztem Übungselement und der 1-px-Oberkante der Abschluss-Leiste */
