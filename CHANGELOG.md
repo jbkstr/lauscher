@@ -2,6 +2,17 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.35.0-beta (Build 45) – 2026-12-06
+
+**Added**
+- **Automatic “Up next” quick-start suggestions**: under *My account → Quick Start*, you can now turn Quick Start on or off with a header switch (matching Milestones) and choose between **Automatic** and **Custom Mixes**. In Automatic mode, Lauscher suggests up to 3 exercises marked “Up next” from your categories—prioritizing your chosen learning focus and recently practised areas—and offers up to 3 beginner “Start” exercises right away if no level is mastered yet.
+
+**Improved**
+- **Redesigned Quick Start card on the home screen**: replaced the old chip strip with a dedicated grouped white card matching the new clean design—complete with category tiles, exercise level details, “Up next” / “Start” badges (or a play indicator for custom mixes) and a direct “Customize” link to the account tab.
+
+**Fixed**
+- **Bottom dock label clipping**: kept letter descenders fully visible while keeping the main action label optically centred in the bottom bar.
+
 ## 0.34.0-beta (Build 44) – 2026-12-06
 
 **Added**
