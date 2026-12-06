@@ -2,6 +2,20 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.34.0-beta (Build 44) – 2026-12-06
+
+**Added**
+- **Personalised, tracking-aware practice reminders**: local reminders in the Android and iOS app now adapt to your actual practice rhythm in Lauscher's warm, pressure-free voice across all 10 languages. If you have already practised today, today's reminder is automatically skipped; upcoming notifications naturally reflect whether you practised yesterday, are on a multi-day streak or took a short break, occasionally highlight your progress (weekly goal, mastered levels, practice days, solved tasks, daily rounds, milestones, refresh-ready levels or tricky pairs), and greet you by name now and then if you set one.
+- **Native iOS app foundation & edge-back gesture**: added a Capacitor iOS build setup with a crisp 1024 px app icon, Dynamic Island / notch & home-indicator safe-area handling, and a smooth left-edge swipe-back gesture on iOS.
+
+**Improved**
+- **Calmer home focus marker & cleaner Chords list**: replaced loud focus pills on home category cards with a subtle accent dot, soft border tint and a quiet focus legend; in English, Chords arpeggio direction labels now sit cleanly on their own line.
+- **Unified Lauschebär stage sticker in singing exercises**: vocal warm-up and pitch-matching exercises now share the same crisp stage sticker presentation and placement.
+- **Centred bottom transport bar with uniform vector icons**: the main action button and its label now stay centred horizontally and vertically in the bottom bar (even when the loop button is hidden in Notation or Exams), with crisp monochrome icons aligned vertically to the text.
+
+**Fixed**
+- **No more system emojis on iOS action buttons**: replaced the `⏭` symbol on the Solfège “Next Prompt” button, the text arrows in exams and Notation Symbols, and the Unicode media glyphs on the Metronome, Drone and Physics Wave buttons with monochrome vector icons matching Lauscher's design language.
+
 ## 0.33.0-beta (Build 43) – 2026-12-06
 
 **Added**
