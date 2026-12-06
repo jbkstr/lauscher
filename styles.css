@@ -31218,6 +31218,1614 @@ button.account-row:focus-visible {
 }
 
 /* ==========================================
+   ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
+   Rahmenlose weiße 16-px-Karten ohne 3D-Kanten/Diagonal-Verläufe, volle Bühnenbreite (100 %),
+   8-px-Parameter-Chips mit Popover-Chevron, 12/8-px-Segment-Leisten in Popovers & A/B-Umschaltern,
+   ruhige Salbei-/Flieder-Diagnoseknöpfe, einheitliche 16/12-px-Transportleiste mit frei stehenden
+   Loop-/Weiter-Symbolen sowie saubere Prüfungsleiste & -auswertung.
+   Wichtig: Feste Übungshöhe (.fit-1…4, @container exstage, Landscape-Split) bleibt 100 % unangetastet.
+   ========================================== */
+
+/* ---------- 1. KOPFZEILE & PRÜFUNGS-STATUSLEISTE ---------- */
+#stageStreakPill.stage-streak-pill {
+  border: 0;
+  background-color: var(--peach-soft);
+  color: var(--peach-strong);
+  box-shadow: none;
+}
+
+#examStatusBar.exam-status-bar {
+  background: var(--surface-white);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+#examStatusBar .exam-status-pill {
+  border: 0;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+}
+
+#examStatusBar .exam-status-pill.is-accent {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+#examStatusBar .exam-status-pill.is-warn {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#examStatusBar .exam-status-pill.is-exhausted {
+  background: var(--mute-bg);
+  color: var(--status-err-text);
+}
+
+#examStatusBar .exam-abort-btn {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  font-weight: 700;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+@media (hover: hover) {
+  #examStatusBar .exam-abort-btn:hover {
+    background: var(--surface-hover);
+    color: var(--raccoon-dark);
+  }
+}
+
+#examStatusBar .exam-abort-btn:active {
+  transform: scale(0.96);
+  box-shadow: none;
+}
+
+#examStatusBar .exam-progress-track {
+  border: 0;
+  background: var(--surface-warm);
+}
+
+#examStatusBar .exam-progress-fill {
+  background: var(--sage-strong);
+}
+
+#examAbortConfirmBanner.exam-abort-banner {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card);
+  padding-inline-start: 1rem;
+}
+
+#examAbortConfirmBanner.exam-abort-banner::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--status-warn);
+}
+
+#examAbortConfirmBanner .btn-tool {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#examAbortConfirmBanner .account-btn-danger {
+  background: var(--mute-bg);
+  color: var(--status-err-text);
+}
+
+#examPostAnswerBar .exam-next-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+  font-weight: 800;
+}
+
+#examPostAnswerBar .exam-next-btn:active {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+/* ---------- 2. OBERES MODUL, PARAMETER-CHIPS & POPOVERS ---------- */
+:where(#viewExercise, #viewWarmup) .module-card {
+  background: var(--surface-white);
+  background-image: none;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+:is(#viewExercise, #viewWarmup) .module-title {
+  color: var(--raccoon-dark);
+  font-weight: 800;
+}
+
+:is(#viewExercise, #viewWarmup) .module-badge {
+  border: 0;
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+}
+
+:is(#viewExercise, #viewWarmup) .module-badge.module-badge-btn {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+:is(#viewExercise, #viewWarmup) .module-badge.module-badge-btn.chip-open {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+
+@media (hover: hover) {
+  :is(#viewExercise, #viewWarmup) .module-badge.module-badge-btn:hover {
+    background: var(--sage-strong);
+    color: var(--on-strong-accent);
+  }
+}
+
+/* Parameter-Chips: 8 px Radius, rahmenlos, ruhige Pastell-Flächen */
+:is(#viewExercise, #viewWarmup) .module-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+:is(#viewExercise, #viewWarmup) .module-chip-btn.chip-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+:is(#viewExercise, #viewWarmup) .module-chip-btn.chip-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+:is(#viewExercise, #viewWarmup) .module-chip-btn.chip-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+@media (hover: hover) {
+  :is(#viewExercise, #viewWarmup) .module-chip-btn.chip-sage:not(.exam-locked):hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
+  :is(#viewExercise, #viewWarmup) .module-chip-btn.chip-peach:not(.exam-locked):hover {
+    background: var(--peach);
+    color: var(--raccoon-dark);
+  }
+  :is(#viewExercise, #viewWarmup) .module-chip-btn.chip-lilac:not(.exam-locked):hover {
+    background: var(--lilac);
+    color: var(--raccoon-dark);
+  }
+}
+
+:is(#viewExercise, #viewWarmup) .module-chip-btn.chip-sage.chip-open,
+:is(#viewExercise, #viewWarmup) .module-chip-btn.chip-sage:active {
+  background: var(--sage);
+  color: var(--raccoon-dark);
+}
+
+:is(#viewExercise, #viewWarmup) .module-chip-btn.chip-peach.chip-open,
+:is(#viewExercise, #viewWarmup) .module-chip-btn.chip-peach:active {
+  background: var(--peach);
+  color: var(--raccoon-dark);
+}
+
+:is(#viewExercise, #viewWarmup) .module-chip-btn.chip-lilac.chip-open,
+:is(#viewExercise, #viewWarmup) .module-chip-btn.chip-lilac:active {
+  background: var(--lilac);
+  color: var(--raccoon-dark);
+}
+
+/* Dezenter Ausklapp-Pfeil (::after, kollidiert nicht mit ::before-44px-Touchfläche) */
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #intervalHelpChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn):not(.exam-locked)::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-right: 1.7px solid currentColor;
+  border-bottom: 1.7px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  opacity: 0.78;
+  transition: transform 0.16s ease;
+}
+
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #intervalHelpChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn).chip-open:not(.exam-locked)::after {
+  transform: translateY(1.5px) rotate(-135deg);
+}
+
+/* Schwebende Inline-Popovers: weiße Floating-Karte + 12/8-px-Segment-Leisten */
+:is(#viewExercise, #viewWarmup) .module-inline-popover {
+  background: var(--surface-white);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+}
+
+:is(#viewExercise, #viewWarmup) .module-inline-popover.is-pinned {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+:is(#viewExercise, #viewWarmup) .module-inline-popover input[type="range"] {
+  accent-color: var(--sage-strong);
+}
+
+:is(#viewExercise, #viewWarmup) .popover-val {
+  color: var(--raccoon-dark);
+}
+
+/* 5+-Optionen-Popovers (z. B. 12 Grundtöne, 5 Taktarten, 15 Generalvorzeichen): rahmenlose 8-px-Chips */
+:is(#viewExercise, #viewWarmup) .popover-pill-btn {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+:is(#viewExercise, #viewWarmup) .popover-pill-btn:active {
+  transform: scale(0.96);
+  box-shadow: none;
+}
+
+:is(#viewExercise, #viewWarmup) .popover-pill-btn.active {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
+}
+
+/* 2er–4er Popover-Auswahlen automatisch als Segment-Leiste (12 / 8 px) */
+:is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) {
+  background: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 2px;
+}
+
+:is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) .popover-pill-btn {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  font-weight: 700;
+  padding: 0.28rem 0.56rem;
+  transform: none;
+}
+
+:is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) .popover-pill-btn.active {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) .popover-pill-btn.active {
+  background: var(--surface-hover);
+  color: var(--raccoon-dark);
+}
+
+/* ---------- 3. TAKTKARTEN, NOTENSYSTEME, MIX-LEISTE & MITSING-HINWEIS ---------- */
+#viewExercise .bars-grid:not(.rhythm-staff-grid) .bar-card {
+  background-color: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+/* Einlinien-Rhythmus-Notensystem als zusammenhängende Flächenkontrast-Box mit gestrichelten Taktstrichen */
+#viewExercise .bars-grid.rhythm-staff-grid {
+  background-color: var(--bg-base);
+  border-radius: var(--radius-md);
+  padding-inline: 0.28rem;
+}
+
+#viewExercise .rhythm-staff-meter {
+  background-color: var(--bg-base);
+}
+
+#viewExercise .bar-card.bar-target {
+  background-color: var(--peach-soft);
+  box-shadow: inset 0 0 0 1.5px var(--peach);
+}
+
+#viewExercise .bar-card.bar-target .bar-tag,
+#viewExercise .bar-card.bar-target .bar-roman,
+#viewExercise .bar-card.bar-target .bar-label {
+  color: var(--peach-strong);
+}
+
+#viewExercise .bar-card.bar-active {
+  background-color: var(--sage-soft) !important;
+  border-color: transparent !important;
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
+}
+
+#viewExercise .bar-card.bar-active .bar-roman,
+#viewExercise .bar-card.bar-active .bar-label {
+  color: var(--sage-strong);
+}
+
+#viewExercise .bar-card.exam-slot-neutral {
+  background: var(--lilac-soft);
+  box-shadow: inset 0 0 0 1.5px var(--lilac);
+  color: var(--lilac-strong);
+}
+
+#viewExercise .bar-card.rhythm-tap-exact {
+  background-color: var(--sage-soft);
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
+}
+
+#viewExercise .bar-card.rhythm-tap-close {
+  background-color: var(--peach-soft);
+  box-shadow: inset 0 0 0 1.5px var(--peach-strong);
+}
+
+#viewExercise .bar-card.rhythm-tap-missed {
+  background-color: var(--key-wrong-bg);
+  box-shadow: inset 0 0 0 1.5px var(--status-err);
+}
+
+#viewExercise .notation-staff-panel,
+#viewExercise .notation-symbol-panel {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+#viewExercise .notation-staff-panel.is-correct {
+  background: var(--sage-soft);
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
+}
+
+#viewExercise .notation-staff-panel.is-wrong {
+  background: var(--peach-soft);
+  box-shadow: inset 0 0 0 1.5px var(--peach-strong);
+}
+
+#viewExercise .notation-clef-pill,
+#viewExercise .notation-keysig-pill,
+#viewExercise .melody-rhythm-chip {
+  border: 0;
+  box-shadow: none;
+}
+
+#viewExercise .drone-mix-control input[type="range"] {
+  accent-color: var(--sage-strong);
+}
+
+#viewExercise .sing-along-hint {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+}
+
+#viewExercise .sing-along-icon {
+  border-radius: var(--radius-sm);
+  background: var(--surface-white);
+  color: var(--sage-strong);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .sing-along-action {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#viewExercise .sing-along-action.is-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+#viewExercise .sing-along-action.is-on {
+  background: var(--surface-white);
+  color: var(--sage-strong);
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
+}
+
+/* ---------- 4. ZENTRALE BÜHNE (100 % BREITE, RAHMENLOS, PASTELL-ZUSTÄNDE) ---------- */
+/* :where() bewahrt die Signature-Themes (Konzertsaal, Mitternacht, Analogstudio, Klangkosmos) */
+:where(#viewExercise, #viewWarmup) .central-stage {
+  background-color: var(--surface-white);
+  background-image: none;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* Durchgehende 100-%-Spaltenbreite auf allen Geräten (kein 440/480-px-Breiten-Zickzack auf Tablet & Web) */
+#viewExercise .central-stage,
+#viewExercise .central-stage.is-sing-match,
+#viewExercise .central-stage.is-soundstage,
+#viewWarmup .warmup-stage-card {
+  width: 100%;
+  max-width: 100%;
+}
+
+@container exstage (max-height: 152px) {
+  #viewExercise .central-stage.is-sing-match {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* Tablet & Web (fit-0): ruhige, breite Standard-Bühne (116 px statt 156 px) – lässt Puffer für Diagnose-Karten */
+@media (min-width: 720px) and (min-height: 760px) {
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) {
+    max-width: 100%;
+    min-height: 116px;
+    padding: 0.85rem 1.25rem;
+    gap: 0.16rem;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot {
+    width: 48px;
+    height: 48px;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-main {
+    font-size: 1.62rem;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
+    font-size: 0.82rem;
+  }
+}
+
+/* Harmonische Modulgrößen aus dem Geräte-Audit (Doppelsystem, Stereobild, Notationssymbole & Klaviatur-Kästchen) */
+#viewExercise .notation-staff-svg.is-grand-staff {
+  max-height: 176px;
+}
+
+#viewExercise.has-midi-kb-collapsed .notation-staff-svg.is-grand-staff {
+  max-height: 240px;
+}
+
+#viewExercise.fit-1 .notation-staff-svg.is-grand-staff {
+  max-height: 186px;
+}
+
+#viewExercise.fit-2 .notation-staff-svg.is-grand-staff {
+  max-height: 158px;
+}
+
+#viewExercise.fit-3 .notation-staff-svg.is-grand-staff {
+  max-height: 136px;
+}
+
+#viewExercise.fit-3.fit-4 .notation-staff-svg.is-grand-staff {
+  max-height: 116px;
+}
+
+@media (min-width: 640px) {
+  #viewExercise .notation-staff-svg {
+    max-height: 144px;
+  }
+  #viewExercise .notation-staff-svg.is-grand-staff {
+    max-height: 215px;
+  }
+  #viewExercise.has-midi-kb-collapsed .notation-staff-svg.is-grand-staff {
+    max-height: 275px;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage.is-soundstage {
+    padding: 0.82rem 1.15rem;
+    gap: 0.42rem;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .ss-stage-canvas {
+    max-width: 440px;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .ss-stage-svg {
+    max-height: 172px;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .notation-symbol-panel {
+    min-height: 112px;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .nts-prompt-svg-wrap {
+    max-width: 240px;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .nts-prompt-svg-wrap .nts-symbol-svg {
+    max-height: 96px;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .nts-choice-svg-wrap {
+    max-width: 164px;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .nts-choice-svg-wrap .nts-symbol-svg {
+    max-height: 68px;
+  }
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .degrees-grid.grid-notation-symbols .degree-btn.nts-choice-btn {
+    min-height: 86px;
+  }
+  #viewExercise .solfege-key-box {
+    width: min(74%, 3.1rem);
+    font-size: 0.86rem;
+  }
+  #viewExercise .notation-key-box-black {
+    width: 92%;
+    font-size: 0.62rem;
+  }
+}
+
+@media (min-width: 768px) and (min-height: 860px) {
+  #viewExercise .notation-staff-svg.is-grand-staff {
+    max-height: 236px;
+  }
+  #viewExercise.has-midi-kb-collapsed .notation-staff-svg.is-grand-staff {
+    max-height: 295px;
+  }
+}
+
+:where(#viewExercise) .central-stage.stage-playing {
+  background-color: var(--sage-soft);
+}
+
+:where(#viewExercise) .central-stage.stage-playing .stage-sub,
+:where(#viewExercise) .central-stage.stage-celebrate .stage-sub {
+  color: var(--sage-strong);
+}
+
+:where(#viewExercise) .central-stage.stage-target,
+:where(#viewExercise) .central-stage.stage-awaiting {
+  background-color: var(--peach-soft);
+}
+
+:where(#viewExercise) .central-stage.stage-target .stage-sub,
+:where(#viewExercise) .central-stage.stage-awaiting .stage-sub {
+  color: var(--peach-strong);
+}
+
+:where(#viewExercise) .central-stage.stage-wrong {
+  background-color: var(--lilac-soft);
+}
+
+:where(#viewExercise) .central-stage.stage-wrong .stage-sub {
+  color: var(--lilac-strong);
+}
+
+/* Singspur-Canvas kontrastreich in der Pastell-Bühne */
+#viewExercise .central-stage.is-sing-match .sing-trace-canvas {
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+}
+
+#viewExercise .central-stage.is-sing-match.stage-idle .sing-trace-canvas {
+  background: var(--bg-base);
+}
+
+/* Stereobild-Instrumenten-Chips unter der Halbkreis-Bühne */
+#viewExercise .ss-cast-chip {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+}
+
+#viewExercise .ss-cast-chip.is-target {
+  background: var(--surface-white);
+  box-shadow: inset 0 0 0 1.5px var(--ss-inst-color, var(--sage-strong)), var(--shadow-card);
+}
+
+/* Einsing-Helfer (#viewWarmup): Segment-Phasen, saubere Bühne ohne Diagonal-Verläufe */
+#viewWarmup .warmup-phase-pills {
+  background: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 2px;
+}
+
+#viewWarmup .warmup-phase-pill {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#viewWarmup .warmup-phase-pill.is-done {
+  background: transparent;
+  color: var(--sage-strong);
+}
+
+#viewWarmup .warmup-phase-pill.is-active {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] #viewWarmup .warmup-phase-pill.is-active {
+  background: var(--surface-hover);
+  color: var(--raccoon-dark);
+}
+
+#viewWarmup .warmup-progress-track {
+  border: 0;
+  background: var(--surface-warm);
+}
+
+#viewWarmup .warmup-progress-fill {
+  background: var(--sage-strong);
+}
+
+#viewWarmup .warmup-stage-card {
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  background-image: none;
+  box-shadow: var(--shadow-card);
+}
+
+#viewWarmup .warmup-stage-card.phase-breath,
+#viewWarmup .warmup-stage-card.phase-choir {
+  background: var(--sage-soft);
+}
+
+#viewWarmup .warmup-stage-card.phase-breath .stage-sub,
+#viewWarmup .warmup-stage-card.phase-choir .stage-sub {
+  color: var(--sage-strong);
+}
+
+#viewWarmup .warmup-stage-card.phase-resonance {
+  background: var(--lilac-soft);
+}
+
+#viewWarmup .warmup-stage-card.phase-resonance .stage-sub {
+  color: var(--lilac-strong);
+}
+
+#viewWarmup .warmup-stage-card.phase-arpeggio {
+  background: var(--peach-soft);
+}
+
+#viewWarmup .warmup-stage-card.phase-arpeggio .stage-sub {
+  color: var(--peach-strong);
+}
+
+#viewWarmup .warmup-pattern-degrees,
+#viewWarmup .warmup-key-pill,
+#viewWarmup .warmup-breath-legend-chip {
+  border: 0;
+  background: var(--surface-white);
+  box-shadow: none;
+}
+
+#viewWarmup .warmup-key-pill {
+  color: var(--sage-strong);
+}
+
+/* ---------- 5. DIAGNOSE- / FEEDBACK-KARTE (RUHIGE SALBEI-/FLIEDER-HÖRKNÖPFE) ---------- */
+#viewExercise #feedbackContainer {
+  position: relative;
+  background: var(--surface-white);
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding-inline-start: 0.95rem;
+}
+
+#viewExercise #feedbackContainer::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--lilac-strong);
+}
+
+#viewExercise #feedbackContainer .feedback-tools .btn-tool {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  box-shadow: none;
+  font-weight: 700;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+#viewExercise #feedbackContainer .feedback-tools .btn-why-sound {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+@media (hover: hover) {
+  #viewExercise #feedbackContainer .feedback-tools .btn-tool:hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
+  #viewExercise #feedbackContainer .feedback-tools .btn-why-sound:hover {
+    background: var(--lilac);
+    color: var(--raccoon-dark);
+  }
+}
+
+#viewExercise #feedbackContainer .feedback-tools .btn-tool:active {
+  transform: scale(0.97);
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* ---------- 6. REFERENZ-ZEILE & PROMPT-AKTIONEN ---------- */
+:is(#viewExercise, #viewWarmup) .tonic-btn {
+  border: 0;
+  border-radius: var(--radius-pill);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+:is(#viewExercise, #viewWarmup) .tonic-btn:active {
+  transform: scale(0.96);
+  box-shadow: none;
+}
+
+:is(#viewExercise, #viewWarmup) .tonic-btn.click-muted {
+  background: var(--surface-warm);
+  color: var(--raccoon-muted);
+}
+
+#viewExercise.answer-cue .input-prompt::before {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#viewExercise :is(.answer-sound-btn, .exercise-demo-btn, .listen-only-btn) {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#viewExercise .answer-sound-btn:not(.is-muted),
+#viewExercise .listen-only-btn.btn-active {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#viewExercise .exercise-demo-btn.is-active {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+/* ---------- 7. ANTWORT-MODULE (KACHELN, KLAVIATUR, TAP, SINGEN, MIDI, STEREOBILD) ---------- */
+#viewExercise.answer-cue .degrees-grid::before {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background-color: var(--peach-soft);
+}
+
+#viewExercise .degree-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise.answer-ready .degree-btn:not(:disabled):not(.btn-correct):not(.btn-wrong) {
+  box-shadow: var(--shadow-card);
+}
+
+@media (hover: hover) {
+  #viewExercise .degree-btn:not(:disabled):not(.btn-correct):not(.btn-wrong):not(.exam-choice-recorded):not(.is-selected):hover {
+    background-color: var(--surface-warm);
+    background-color: color-mix(in srgb, var(--surface-warm) 55%, var(--surface-white));
+  }
+}
+
+#viewExercise .degree-btn:active {
+  transform: scale(0.97);
+  background-color: var(--surface-warm);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .degree-btn.btn-correct {
+  background-color: var(--sage-soft) !important;
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong), var(--shadow-card) !important;
+}
+
+#viewExercise .degree-btn.btn-correct :is(.degree-roman, .degree-label, .degree-step, .ss-zone-short, .ss-zone-sub, .nts-choice-svg-wrap, .nts-choice-meaning-text, .nts-choice-flow-text) {
+  color: var(--sage-strong);
+}
+
+#viewExercise .degree-btn.btn-wrong {
+  background-color: var(--peach-soft) !important;
+  box-shadow: inset 0 0 0 1.5px var(--peach-strong), var(--shadow-card) !important;
+}
+
+#viewExercise .degree-btn.btn-wrong :is(.degree-roman, .degree-label, .degree-step, .ss-zone-short, .ss-zone-sub, .nts-choice-svg-wrap, .nts-choice-meaning-text, .nts-choice-flow-text) {
+  color: var(--peach-strong);
+}
+
+#viewExercise .degree-btn.exam-choice-recorded {
+  background-color: var(--lilac-soft);
+  box-shadow: inset 0 0 0 1.5px var(--lilac-strong), var(--shadow-card);
+}
+
+#viewExercise .degree-btn.exam-choice-recorded :is(.degree-roman, .degree-label, .degree-step, .nts-choice-svg-wrap, .nts-choice-meaning-text, .nts-choice-flow-text) {
+  color: var(--lilac-strong);
+}
+
+/* Klaviatur sauber eingebettet (Notenlesen, Solfège, Melodie, MIDI-Fallback, Einsingen) */
+:where(#viewExercise) .solfege-keyboard-wrap {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  padding: 0.28rem;
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise.fit-1 .solfege-keyboard-wrap,
+#viewExercise.fit-2 .solfege-keyboard-wrap,
+#viewExercise.fit-3 .solfege-keyboard-wrap {
+  padding: 0.16rem;
+}
+
+:is(#viewExercise, #viewWarmup) .piano-keyboard {
+  border: 1px solid var(--border-soft);
+  box-shadow: none;
+  border-radius: var(--radius-md);
+}
+
+#viewExercise .solfege-key-box {
+  border: 0;
+  box-shadow: 0 1px 3px rgba(61, 64, 91, 0.14);
+}
+
+#viewWarmup .warmup-keyboard-wrap {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  padding: 0.28rem;
+  box-shadow: var(--shadow-card);
+}
+
+/* Rhythmus-Tap-Pad & Zeitstrahl */
+#viewExercise .rhythm-tap-pad {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  background-image: none;
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .rhythm-tap-pad.is-counting {
+  background: var(--lilac-soft);
+}
+
+#viewExercise .rhythm-tap-pad.is-ready {
+  background: var(--sage-soft);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .rhythm-tap-pad.is-ready.is-hit {
+  background: var(--sage);
+}
+
+#viewExercise .rhythm-tap-pad:active,
+#viewExercise .rhythm-tap-pad.is-hit {
+  transform: scale(0.985);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .rhythm-pad-icon {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+}
+
+#viewExercise .rhythm-tap-pad.is-ready .rhythm-pad-icon {
+  background: var(--surface-white);
+  color: var(--sage-strong);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .rhythm-tap-timeline {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+}
+
+/* Sing-Pad („Intervalle / Stufen treffen“) */
+#viewExercise .sing-pad {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  background-image: none;
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .sing-pad.is-busy {
+  background: var(--lilac-soft);
+}
+
+#viewExercise .sing-pad.is-listening,
+#viewExercise .sing-pad.is-hit {
+  background: var(--sage-soft);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .sing-pad-icon {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+}
+
+#viewExercise .sing-pad.is-listening .sing-pad-icon {
+  background: var(--surface-white);
+  color: var(--sage-strong);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .sing-pad-level {
+  border: 0;
+  background: var(--bg-base);
+}
+
+#viewExercise .sing-pad.is-listening .sing-pad-level {
+  background: var(--surface-white);
+}
+
+/* MIDI-Spiel-Pad & Notenlesen-MIDI-Leiste */
+#viewExercise .midi-pad-card {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  background-image: none;
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .midi-pad-conn.is-disconnected {
+  border: 0;
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#viewExercise .midi-pad-pill,
+#viewExercise .midi-step-dot {
+  border: 0;
+  background: var(--surface-warm);
+}
+
+#viewExercise .midi-pad-pill.is-root {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+#viewExercise .midi-pad-btn,
+#viewExercise .notation-midi-kb-toggle {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#viewExercise .notation-midi-bar {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  background-image: none;
+}
+
+#viewExercise .notation-midi-bar-held {
+  border: 0;
+}
+
+/* Melodie-Rhythmus-Picker */
+#viewExercise .melody-rhythm-picker {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+}
+
+#viewExercise .melody-rhythm-btn {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .melody-rhythm-btn:active {
+  transform: scale(0.96);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .melody-rhythm-btn.is-selected {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+  box-shadow: inset 0 0 0 1.5px var(--lilac-strong);
+}
+
+#viewExercise .melody-rhythm-btn.is-correct {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
+}
+
+#viewExercise .melody-rhythm-btn.is-wrong {
+  background: var(--key-wrong-bg);
+  color: var(--status-err-text);
+  box-shadow: inset 0 0 0 1.5px var(--status-err);
+}
+
+#viewExercise .melody-rhythm-btn.is-recorded {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+  box-shadow: inset 0 0 0 1.5px var(--peach-strong);
+}
+
+/* Stereobild & Panorama (#soundstageControlWrap) */
+#viewExercise .ss-reveal-compare {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: min(100%, 280px);
+  margin-inline: auto;
+  background: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 2px;
+}
+
+#viewExercise .ss-compare-btn {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  padding: 0.34rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  transform: none;
+}
+
+#viewExercise .ss-compare-btn.active {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] #viewExercise .ss-compare-btn.active {
+  background: var(--surface-hover);
+  color: var(--raccoon-dark);
+}
+
+#viewExercise .ss-slider-panel {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .ss-submit-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+}
+
+#viewExercise .ss-submit-btn:active {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+#viewExercise .ss-multi-inst-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExercise .ss-multi-inst-btn:active {
+  transform: scale(0.97);
+}
+
+#viewExercise .ss-multi-inst-btn.active {
+  box-shadow: inset 0 0 0 1.5px var(--ss-inst-color, var(--sage-strong)), var(--shadow-card);
+}
+
+#viewExercise .ss-multi-inst-btn.is-ok {
+  background: var(--sage-soft);
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong), var(--shadow-card);
+}
+
+#viewExercise .ss-multi-inst-btn.is-wrong {
+  background: var(--peach-soft);
+  box-shadow: inset 0 0 0 1.5px var(--peach-strong), var(--shadow-card);
+}
+
+#viewExercise .degree-btn.ss-zone-btn.is-selected {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  box-shadow: inset 0 0 0 1.5px var(--sage-strong), var(--shadow-card);
+}
+
+/* ---------- 8. EINHEITLICHE UNTERE ABSCHLUSS-LEISTE (#appBottomBar: #bottomNav, #exerciseDockBar, #warmupDockBar) ----------
+   Liegt außerhalb von .views-stage, sodass die Leiste beim Ansichtswechsel ruhig stehen bleibt (kein Neu-Rendern,
+   kein Sprung, kein position:fixed-Snap bei Slide-Übergängen). Menüs (#bottomNav) und Übungen (.dock-bar)
+   teilen exakt dieselbe Höhe (58 px + Safe-Area; flaches Querformat 48 px + Safe-Area). */
+@keyframes bottomBarSlotFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+#appBottomBar.app-bottom-bar {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 25;
+  width: 100vw;
+  max-width: none;
+  margin-top: 0;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  margin-bottom: calc(-0.75rem - max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  height: calc(57px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  padding: 0 0 max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)) 0;
+  box-sizing: border-box;
+  background: var(--surface-white);
+  border-top: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#appBottomBar.app-bottom-bar.hidden {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  #appBottomBar.app-bottom-bar {
+    margin-bottom: calc(-1.15rem - max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  #appBottomBar.app-bottom-bar {
+    margin-bottom: calc(-0.28rem - max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  }
+}
+
+/* Luftiger Abstand zwischen letztem Übungselement und der 1-px-Oberkante der Abschluss-Leiste */
+#viewExercise,
+#viewWarmup {
+  padding-bottom: 0.55rem;
+}
+
+/* Menü-Leiste (#bottomNav) – exakt an die Höhe der Übungs-Leiste angepasst */
+#appBottomBar > #bottomNav.bottom-nav {
+  width: 100%;
+  max-width: 520px;
+  height: 100%;
+  margin: 0;
+  padding: 0 0.85rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  animation: bottomBarSlotFadeIn 150ms ease;
+}
+
+#appBottomBar > #bottomNav.bottom-nav.hidden {
+  display: none;
+}
+
+#appBottomBar #bottomNav .nav-tab {
+  padding: 0;
+  height: 100%;
+}
+
+#appBottomBar #bottomNav .nav-icon-pill {
+  width: 62px;
+  height: 40px;
+}
+
+/* Übungs- & Einsing-Transportleiste (#exerciseDockBar, #warmupDockBar) */
+#appBottomBar > .dock-bar {
+  width: 100%;
+  max-width: 460px;
+  height: 100%;
+  margin: 0;
+  padding: 0 0.85rem;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  animation: bottomBarSlotFadeIn 150ms ease;
+}
+
+#appBottomBar > .dock-bar.hidden {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #appBottomBar > #bottomNav.bottom-nav,
+  #appBottomBar > .dock-bar {
+    animation: none;
+  }
+}
+
+/* Loop- & Weiter-Symbole: frei stehend ohne Rahmen/Kachel, exakt zentriert */
+#appBottomBar .dock-icon-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  line-height: 1;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+#appBottomBar .dock-icon-btn svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+#appBottomBar .dock-icon-btn.is-labeled {
+  width: auto;
+  padding: 0 0.72rem;
+}
+
+#appBottomBar .dock-icon-btn .skip-btn-label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  transform: translateY(0.1em);
+}
+
+@media (hover: hover) {
+  #appBottomBar .dock-icon-btn:hover {
+    background: var(--tint-subtle-soft);
+    color: var(--raccoon-dark);
+  }
+}
+
+#appBottomBar .dock-icon-btn:active {
+  transform: scale(0.94);
+  background: var(--surface-warm);
+}
+
+#appBottomBar .dock-icon-btn.btn-active {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+  box-shadow: none;
+}
+
+/* Haupt-Transport-CTA (#playBtn / #warmupPlayBtn): Vektor-Icon & Andika-Text exakt mittig */
+#appBottomBar .dock-action-btn {
+  flex: 1;
+  height: 42px;
+  padding: 0 1rem;
+  line-height: 1;
+  gap: 0.48rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+#appBottomBar .dock-action-btn .dock-btn-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+#appBottomBar .dock-action-btn .dock-btn-label {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1;
+  transform: translateY(0.1em);
+}
+
+#appBottomBar .dock-action-btn:active {
+  transform: scale(0.985);
+  box-shadow: none;
+  opacity: 0.96;
+}
+
+#appBottomBar .dock-action-btn.btn-stop {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+  box-shadow: none;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  #appBottomBar.app-bottom-bar {
+    height: calc(48px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  }
+  #viewExercise,
+  #viewWarmup {
+    padding-bottom: 0.3rem;
+  }
+  #viewExercise > .bottom-dock {
+    border: 0;
+  }
+  #viewExercise > .bottom-dock .degree-btn:not(.btn-correct):not(.btn-wrong):not(.exam-choice-recorded):not(.is-selected) {
+    background-color: var(--bg-base);
+    box-shadow: none;
+  }
+  #appBottomBar #bottomNav .nav-icon-pill {
+    height: 34px;
+  }
+  #appBottomBar .dock-action-btn,
+  #appBottomBar .dock-icon-btn {
+    height: 36px;
+  }
+  #appBottomBar .dock-icon-btn:not(.is-labeled) {
+    width: 36px;
+  }
+}
+
+/* ---------- 9. VORMACHEN-TUTORIAL-KARTE & „WARUM?“-DIALOG ---------- */
+#exerciseTutorialCard.ex-tutorial-card {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-float);
+}
+
+#exerciseTutorialCard .ex-tutorial-close {
+  border: 0;
+  background: var(--surface-warm);
+}
+
+#exerciseTutorialCard .ex-tutorial-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#exerciseTutorialCard .ex-tutorial-btn.is-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+#exerciseTutorialCard .ex-tutorial-btn.is-secondary {
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+}
+
+#whySoundBackdrop .why-sound-card {
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+#whySoundBackdrop .why-sound-play .btn-tool {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  color: var(--sage-strong);
+  box-shadow: var(--shadow-card);
+  font-weight: 700;
+}
+
+#whySoundBackdrop .why-sound-card.is-chosen .why-sound-play .btn-tool {
+  color: var(--peach-strong);
+}
+
+#whySoundBackdrop .why-sound-actions .btn-primary-action {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#whySoundBackdrop .why-sound-actions .btn-tool {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+}
+
+/* ---------- 10. PRÜFUNGSAUSWERTUNG (#viewExamResult) ---------- */
+#viewExamResult .exam-result-content {
+  max-width: 720px;
+  padding-top: 0.35rem;
+}
+
+#viewExamResult .exam-result-hero {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  background-image: none;
+  box-shadow: var(--shadow-card);
+}
+
+#viewExamResult .exam-result-emblem {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewExamResult .exam-badge-pill,
+#viewExamResult .exam-new-best-pill {
+  border: 0;
+}
+
+#viewExamResult .exam-metric-box {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+}
+
+#viewExamResult .exam-result-card {
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card);
+}
+
+#viewExamResult .exam-breakdown-bar {
+  border: 0;
+}
+
+#viewExamResult .exam-result-actions .btn-primary-action {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewExamResult .exam-result-actions-row .exam-retry-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#viewExamResult .exam-result-actions-row .exam-more-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#viewExamResult .exam-review-filter-row {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  background: var(--surface-warm);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 2px;
+}
+
+#viewExamResult .exam-review-filter-row .k-filter-pill {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  font-weight: 700;
+  transform: none;
+}
+
+#viewExamResult .exam-review-filter-row .k-filter-pill.active {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] #viewExamResult .exam-review-filter-row .k-filter-pill.active {
+  background: var(--surface-hover);
+  color: var(--raccoon-dark);
+}
+
+#viewExamResult .exam-review-item {
+  position: relative;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  padding-inline-start: 0.95rem;
+}
+
+#viewExamResult .exam-review-item::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+  background: var(--border-strong);
+}
+
+#viewExamResult .exam-review-item.is-correct::before {
+  background: var(--status-ok);
+}
+
+#viewExamResult .exam-review-item.is-partial::before {
+  background: var(--status-warn);
+}
+
+#viewExamResult .exam-review-item.is-wrong::before {
+  background: var(--status-err);
+}
+
+#viewExamResult .exam-review-status {
+  border: 0;
+  border-radius: var(--radius-pill);
+}
+
+#viewExamResult .exam-review-status.is-ok {
+  background: var(--sage-soft);
+}
+
+#viewExamResult .exam-review-status.is-warn {
+  background: var(--peach-soft);
+}
+
+#viewExamResult .exam-review-status.is-err {
+  background: var(--mute-bg);
+}
+
+#viewExamResult .exam-review-audio-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+@media (hover: hover) {
+  #viewExamResult .exam-review-audio-btn:hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
+}
+
+/* ==========================================
    BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
    ========================================== */
 /* Auf Touch-Geräten wächst nur die unsichtbare Tippfläche (zentriertes ::before), das Layout bleibt gleich –

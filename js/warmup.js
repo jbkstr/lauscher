@@ -1369,16 +1369,16 @@ function renderWarmupView() {
   const playBtn = document.getElementById("warmupPlayBtn");
   if (playBtn) {
     if (w.status === "running") {
-      playBtn.textContent = tr("⏸ Pause", "⏸ Pause");
+      setDockActionButtonContent(playBtn, tr("⏸ Pause", "⏸ Pause"));
       playBtn.classList.add("btn-stop");
     } else if (w.status === "paused") {
-      playBtn.textContent = tr("▶ Weiter", "▶ Resume");
+      setDockActionButtonContent(playBtn, tr("▶ Weiter", "▶ Resume"));
       playBtn.classList.remove("btn-stop");
     } else if (w.status === "completed") {
-      playBtn.innerHTML = `${REFRESH_ICON_SVG}${escapeHtml(tr("Nochmal singen", "Sing Again"))}`;
+      playBtn.innerHTML = `${REFRESH_ICON_SVG}<span class="dock-btn-label">${escapeHtml(tr("Nochmal singen", "Sing Again"))}</span>`;
       playBtn.classList.remove("btn-stop");
     } else {
-      playBtn.textContent = tr("▶ Singen starten", "▶ Start Singing");
+      setDockActionButtonContent(playBtn, tr("▶ Singen starten", "▶ Start Singing"));
       playBtn.classList.remove("btn-stop");
     }
   }

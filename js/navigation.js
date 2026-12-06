@@ -1642,7 +1642,13 @@ function switchView(targetView, options = {}) {
   const isMainTabView = targetView === "home" || targetView === "tools" || targetView === "knowledge" || targetView === "space";
   const activeTab = getTabForView(targetView);
   const showBottomNav = !isTabSwipeBlockedView(targetView);
+  const showExerciseDock = targetView === "exercise";
+  const showWarmupDock = targetView === "warmup";
+  const showAnyBottomBar = showBottomNav || showExerciseDock || showWarmupDock;
+  document.getElementById("appBottomBar")?.classList.toggle("hidden", !showAnyBottomBar);
   document.getElementById("bottomNav")?.classList.toggle("hidden", !showBottomNav);
+  document.getElementById("exerciseDockBar")?.classList.toggle("hidden", !showExerciseDock);
+  document.getElementById("warmupDockBar")?.classList.toggle("hidden", !showWarmupDock);
   document.getElementById("backBtn")?.classList.toggle("hidden", isMainTabView);
   if (typeof syncExerciseHomeworkButtonVisibility === "function") {
     syncExerciseHomeworkButtonVisibility();

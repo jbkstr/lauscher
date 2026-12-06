@@ -778,7 +778,7 @@ function getSingAlongHintText(type) {
 function syncModesPadButton(btn) {
   if (!btn) return;
   const padOn = Boolean(state.settings.modesRootPad);
-  btn.textContent = `${padOn ? tr("Grundton-Fläche: An", "Root Pad: On") : tr("Grundton-Fläche: Aus", "Root Pad: Off")} ▾`;
+  btn.textContent = padOn ? tr("Grundton-Fläche: An", "Root Pad: On") : tr("Grundton-Fläche: Aus", "Root Pad: Off");
   btn.classList.toggle("btn-active", padOn);
   btn.classList.toggle("click-muted", !padOn);
   btn.setAttribute("aria-haspopup", "true");

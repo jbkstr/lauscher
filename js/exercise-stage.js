@@ -42,9 +42,8 @@ function isExerciseLandscapeSplit(view) {
 function syncExerciseLandscapeDock(view) {
   if (!view) return;
   const dock = view.querySelector(":scope > .bottom-dock");
-  const bar = view.querySelector(":scope > .dock-bar") || dock?.querySelector(":scope > .dock-bar");
   const stageWrap = view.querySelector(":scope > .stage-wrapper");
-  if (!dock || !bar || !stageWrap) return;
+  if (!dock || !stageWrap) return;
   const isSplit = isExerciseLandscapeSplit(view);
 
   if (view.id === "viewExercise") {
@@ -56,16 +55,6 @@ function syncExerciseLandscapeDock(view) {
         dock.prepend(fb);
       }
     }
-  }
-
-  if (isSplit) {
-    if (bar.parentElement !== view) {
-      const fb = view.id === "viewExercise" ? document.getElementById("feedbackContainer") : null;
-      if (fb && fb.parentElement === view) fb.after(bar);
-      else stageWrap.after(bar);
-    }
-  } else if (bar.parentElement !== dock) {
-    dock.appendChild(bar);
   }
 
   if (view.id !== "viewExercise") return;
@@ -309,7 +298,7 @@ function fitExerciseLayout(reset = true) {
     if (singHintEl) {
       singHintEl.style.display = "";
       // Querformat: Die schwebende Mitsing-Karte darf die Abspiel-Leiste unter der Bühne nicht verdecken
-      const bar = view.querySelector(":scope > .dock-bar");
+      const bar = document.getElementById("exerciseDockBar");
       if (bar && card && view.classList.contains("sing-hint-float")) {
         const room = bar.getBoundingClientRect().top - card.getBoundingClientRect().bottom - 10;
         singHintEl.style.maxHeight = `${Math.max(72, Math.floor(room))}px`;

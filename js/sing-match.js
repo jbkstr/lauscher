@@ -981,7 +981,7 @@ function syncSingMatchVoiceChip() {
     chip.classList.toggle("hidden", !show);
     if (show) {
       const voice = getSingMatchVoiceLabel();
-      chip.textContent = `${tr("Stimme", "Voice")}: ${voice.label} ▾`;
+      chip.textContent = `${tr("Stimme", "Voice")}: ${voice.label}`;
       chip.title = tr("Stimmlage wählen", "Choose your voice range");
     }
   }

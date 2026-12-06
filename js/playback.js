@@ -3020,8 +3020,26 @@ function stopPlayback(options = {}) {
   }
 }
 
-// Einfarbige Strich-Glühbirne (Stil wie getExamIconSVG) statt bunten Emojis – folgt der Knopf-Schriftfarbe
+// Einfarbige Vektor-Icons für den Haupt-Transportknopf (.dock-action-btn) – exakt zentriert statt schief sitzender Unicode-Glyphen
 const NOTATION_HINT_ICON_SVG = '<svg class="dock-btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.2h6"/><path d="M10 20.5h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.6.9.6 1.4v2h6v-2c0-.5.1-1 .6-1.4A6 6 0 0 0 12 3Z" fill="currentColor" fill-opacity="0.18"/></svg>';
+const DOCK_PLAY_ICON_SVG = '<svg class="dock-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+const DOCK_STOP_ICON_SVG = '<svg class="dock-btn-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="2.6"/></svg>';
+const DOCK_PAUSE_ICON_SVG = '<svg class="dock-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="14" y="4" width="4.5" height="16" rx="1.4"/></svg>';
+
+/** Ersetzt führende Play-/Stop-/Pause-Unicode-Zeichen durch exakt zentrierte SVGs + optisch ausgerichteten Text-Span. */
+function setDockActionButtonContent(btn, rawLabel) {
+  if (!btn) return;
+  const text = String(rawLabel || "");
+  if (/^\s*▶\s*/.test(text)) {
+    btn.innerHTML = `${DOCK_PLAY_ICON_SVG}<span class="dock-btn-label">${escapeHtml(text.replace(/^\s*▶\s*/, ""))}</span>`;
+  } else if (/^\s*■\s*/.test(text)) {
+    btn.innerHTML = `${DOCK_STOP_ICON_SVG}<span class="dock-btn-label">${escapeHtml(text.replace(/^\s*■\s*/, ""))}</span>`;
+  } else if (/^\s*⏸\s*/.test(text)) {
+    btn.innerHTML = `${DOCK_PAUSE_ICON_SVG}<span class="dock-btn-label">${escapeHtml(text.replace(/^\s*⏸\s*/, ""))}</span>`;
+  } else {
+    btn.innerHTML = `<span class="dock-btn-label">${escapeHtml(text)}</span>`;
+  }
+}
 
 function updatePlayButtonUI(isPlaying) {
   const btn = document.getElementById("playBtn");
@@ -3029,22 +3047,22 @@ function updatePlayButtonUI(isPlaying) {
   btn.classList.remove("hidden");
   if (state.exam?.active && state.exam.currentAnswered && state.exam.feedbackMode === "instant") {
     const isLast = state.exam.currentIdx >= state.exam.totalQuestions - 1;
-    btn.innerHTML = isLast ? tr("Auswertung →", "Results →") : tr("Nächste Frage →", "Next Question →");
+    setDockActionButtonContent(btn, isLast ? tr("Auswertung →", "Results →") : tr("Nächste Frage →", "Next Question →"));
     btn.classList.remove("btn-stop");
     return;
   }
   if (state.listenOnly?.active && state.currentView === "exercise") {
-    btn.innerHTML = tr("■ Stopp", "■ Stop");
+    setDockActionButtonContent(btn, tr("■ Stopp", "■ Stop"));
     btn.classList.add("btn-stop");
     return;
   }
   if (state.solfegeAnswered && !isPlaying && state.settings.mode === "solfege") {
-    btn.innerHTML = tr("Nächste Abfrage ⏭", "Next Prompt ⏭");
+    setDockActionButtonContent(btn, tr("Nächste Abfrage ⏭", "Next Prompt ⏭"));
     btn.classList.remove("btn-stop");
     return;
   }
   if (isPlaying) {
-    btn.innerHTML = tr("■ Stopp", "■ Stop");
+    setDockActionButtonContent(btn, tr("■ Stopp", "■ Stop"));
     btn.classList.add("btn-stop");
   } else if (isNotationSymbolsMode(state.currentExercise?.type)) {
     const symSolved = Boolean(state.currentExercise?.isSolved);
@@ -3053,22 +3071,24 @@ function updatePlayButtonUI(isPlaying) {
       btn.classList.remove("btn-stop");
     } else {
       btn.classList.remove("hidden");
-      btn.innerHTML = symSolved
-        ? tr("Nächste Frage →", "Next Question →")
-        : `${NOTATION_HINT_ICON_SVG}<span>${tr("Hinweis", "Hint")}</span>`;
+      if (symSolved) {
+        setDockActionButtonContent(btn, tr("Nächste Frage →", "Next Question →"));
+      } else {
+        btn.innerHTML = `${NOTATION_HINT_ICON_SVG}<span class="dock-btn-label">${escapeHtml(tr("Hinweis", "Hint"))}</span>`;
+      }
       btn.classList.remove("btn-stop");
     }
   } else if (isNotationMode(state.currentExercise?.type)) {
     btn.classList.remove("hidden");
-    btn.innerHTML = state.exam?.active
+    setDockActionButtonContent(btn, state.exam?.active
       ? tr("▶ Ankerton", "▶ Anchor Pitch")
       : (isNotationChordMode(state.currentExercise?.type)
           ? tr("▶ Akkord anhören", "▶ Hear Chord")
-          : tr("▶ Ton anhören", "▶ Hear Note"));
+          : tr("▶ Ton anhören", "▶ Hear Note")));
     btn.classList.remove("btn-stop");
   } else {
     btn.classList.remove("hidden");
-    btn.innerHTML = tr("▶ Abspielen", "▶ Play");
+    setDockActionButtonContent(btn, tr("▶ Abspielen", "▶ Play"));
     btn.classList.remove("btn-stop");
   }
 }
