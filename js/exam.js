@@ -192,6 +192,18 @@ function getExamIconSVG(kind, size = 16) {
   if (kind === "compare") {
     return `${open}<path d="M15.8 4.8 19.5 8.5l-3.7 3.7"/><path d="M19.2 8.5H5.5"/><path d="M8.2 19.2 4.5 15.5l3.7-3.7"/><path d="M4.8 15.5h13.7"/></svg>`;
   }
+  if (kind === "sliders") {
+    return `${open}<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="17" r="2" fill="currentColor"/></svg>`;
+  }
+  if (kind === "keys") {
+    return `${open}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9 5v14M15 5v14"/><rect x="7" y="5" width="3.2" height="8" rx="0.8" fill="currentColor" stroke="none"/><rect x="13.8" y="5" width="3.2" height="8" rx="0.8" fill="currentColor" stroke="none"/></svg>`;
+  }
+  if (kind === "compass") {
+    return `${open}<circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8" fill="currentColor" fill-opacity="0.2"/></svg>`;
+  }
+  if (kind === "chevron") {
+    return `<svg class="exam-row-chevron" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
+  }
   return "";
 }
 
@@ -345,6 +357,51 @@ function buildExamCustomSolfegeControlsHtml() {
   `;
 }
 
+function isExamMinorPreset(preset) {
+  if (!preset) return false;
+  return Boolean(
+    (preset.badge && typeof preset.badge.en === "string" && preset.badge.en.startsWith("Minor")) ||
+    /minor/i.test(String(preset.id || ""))
+  );
+}
+
+function getCleanExamLevelRowTitle(preset, stripLevelPrefix) {
+  const raw = tr(preset.title.de, preset.title.en);
+  if (stripLevelPrefix && preset.levelNumber && raw.includes(" • ")) {
+    const idx = raw.indexOf(" • ");
+    const prefix = raw.slice(0, idx);
+    if (prefix.includes(String(preset.levelNumber))) {
+      return raw.slice(idx + 3);
+    }
+  }
+  return raw;
+}
+
+function buildExamLevelTileHtml(preset, catAccent) {
+  if (preset.examGroup === "play") {
+    return `<span class="exam-row-tile t-peach" aria-hidden="true">${getExamIconSVG("keys", 20)}</span>`;
+  }
+  if (preset.isCustomIntervalExam || preset.isCustomSolfegeExam) {
+    return `<span class="exam-row-tile t-sage" aria-hidden="true">${getExamIconSVG("sliders", 20)}</span>`;
+  }
+  if (isExamMinorPreset(preset)) {
+    return `<span class="exam-row-tile t-lilac is-stacked" aria-hidden="true"><span class="exam-tile-sub">${escapeHtml(tr("Moll", "Minor"))}</span><span>${escapeHtml(String(preset.levelNumber || ""))}</span></span>`;
+  }
+  if (preset.badge && preset.badge.en === "Master") {
+    return `<span class="exam-row-tile t-peach" aria-hidden="true">${getExamIconSVG("trophy", 19)}</span>`;
+  }
+  const tone = ["sage", "peach", "lilac"].includes(catAccent) ? catAccent : "sage";
+  return `<span class="exam-row-tile t-${tone}" aria-hidden="true">${escapeHtml(String(preset.levelNumber || ""))}</span>`;
+}
+
+function getSharedExamGroupModes(presets) {
+  if (!Array.isArray(presets) || presets.length === 0) return null;
+  const firstKey = (presets[0].modes || []).join("|");
+  if (!firstKey) return null;
+  const allMatch = presets.every(p => (p.modes || []).join("|") === firstKey);
+  return allMatch ? presets[0].modes : null;
+}
+
 function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   if (!categoryKey || !EXAM_CATEGORY_LEVELS[categoryKey]) return;
   state.activeCategory = categoryKey;
@@ -367,148 +424,206 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     ? filterExplorerExamPresets(categoryKey, catCfg.presets)
     : catCfg.presets;
   const catBest = getCategoryBestExamPercent(categoryKey);
-  const catBestPill = catBest !== null
-    ? `<span class="exam-best-pill">${getExamIconSVG("star", 12)}<span>${escapeHtml(tf("Bestwert: {pct}%", "Best: {pct}%", { pct: catBest }))}</span></span>`
+  const catBestHtml = catBest !== null
+    ? `<span class="exam-sec-meta">${escapeHtml(tf("Bestwert: {pct}%", "Best: {pct}%", { pct: catBest }))}</span>`
     : "";
 
   const dueRefresh = new Map(getDueExamRefreshLevels(categoryKey).map(item => [item.preset.id, item]));
+  const bestLabel = tr("Bestwert", "Best");
 
-  const renderPresetCard = (preset) => {
+  const renderLevelRow = (preset, sharedModes) => {
     const levelBest = getCategoryBestExamPercent(categoryKey, preset.id);
     const refreshItem = dueRefresh.get(preset.id);
     const refreshHtml = refreshItem
-      ? `<p class="exam-level-refresh-note">${getExamIconSVG("refresh", 13)}<span>${escapeHtml(tf(
+      ? `<span class="exam-level-refresh-note">${getExamIconSVG("refresh", 13)}<span>${escapeHtml(tf(
         "Vor {n} Tagen bestanden – Lust auf eine Wiederholung?",
         "Passed {n} days ago – fancy a repeat?",
         { n: refreshItem.daysSincePass }
-      ))}</span></p>`
+      ))}</span></span>`
       : "";
+    const pctCls = levelBest !== null ? (levelBest >= 80 ? "is-ok" : (levelBest >= 50 ? "is-mid" : "is-low")) : "";
     const bestHtml = levelBest !== null
-      ? `<span class="exam-best-pill">${getExamIconSVG("star", 12)}<span>${escapeHtml(tf("Bestwert: {pct}%", "Best: {pct}%", { pct: levelBest }))}</span></span>`
+      ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
       : "";
-    const pillText = preset.badge
-      ? tr(preset.badge.de, preset.badge.en)
-      : tf("Stufe {n}", "Level {n}", { n: preset.levelNumber });
-    const modeChipsHtml = preset.modes.map(m =>
-      `<span class="exam-mode-chip">${escapeHtml(getLocalizedExamModeName(m))}</span>`
-    ).join("");
-    const customBoxHtml = preset.isCustomIntervalExam
-      ? buildExamCustomIntervalControlsHtml()
-      : (preset.isCustomSolfegeExam ? buildExamCustomSolfegeControlsHtml() : "");
-    const isPlayGroup = preset.examGroup === "play";
+    const isStandardNumeric = !preset.examGroup && !isExamMinorPreset(preset) && !(preset.badge && preset.badge.en === "Master");
+    const rowTitle = getCleanExamLevelRowTitle(preset, isStandardNumeric);
+    const showRowModes = !sharedModes && Array.isArray(preset.modes) && preset.modes.length > 0;
+    const rowModesHtml = showRowModes
+      ? `<span class="exam-row-modes">${escapeHtml(preset.modes.map(getLocalizedExamModeName).join(" · "))}</span>`
+      : "";
 
     return `
-      <article class="exam-level-card${isPlayGroup ? " is-play-exam" : ""}" data-exam-level-card="${escapeHtml(preset.id)}">
-        <div class="exam-level-top">
-          <div>
-            <div class="exam-level-badges">
-              <span class="exam-level-pill${isPlayGroup ? " is-play-pill" : ""}">${escapeHtml(pillText)}</span>
-              ${bestHtml}
-            </div>
-            <h3 class="exam-level-title">${escapeHtml(tr(preset.title.de, preset.title.en))}</h3>
-            <p class="exam-level-desc">${escapeHtml(tr(preset.desc.de, preset.desc.en))}</p>
-            ${refreshHtml}
-          </div>
-        </div>
-        ${customBoxHtml}
-        <div class="exam-level-modes">${modeChipsHtml}</div>
-        <div class="exam-level-footer">
-          <button type="button" class="btn-primary-action exam-start-btn" data-start-exam-level="${escapeHtml(preset.id)}">
-            ${escapeHtml(tr("Prüfung starten →", "Start Exam →"))}
-          </button>
-        </div>
-      </article>
+      <button type="button" class="exam-level-row${preset.examGroup === "play" ? " is-play-exam" : ""}" data-exam-level-card="${escapeHtml(preset.id)}" data-start-exam-level="${escapeHtml(preset.id)}">
+        ${buildExamLevelTileHtml(preset, catCfg.accent)}
+        <span class="exam-level-row-body">
+          <span class="exam-level-title">${escapeHtml(rowTitle)}</span>
+          <span class="exam-level-desc">${escapeHtml(tr(preset.desc.de, preset.desc.en))}</span>
+          ${rowModesHtml}
+          ${refreshHtml}
+        </span>
+        ${bestHtml}
+        ${getExamIconSVG("chevron", 18)}
+      </button>
     `;
   };
 
-  const listenPresets = visiblePresets.filter(p => p.examGroup !== "play");
-  const playPresets = visiblePresets.filter(p => p.examGroup === "play");
-  const levelsSectionsHtml = (listenPresets.length > 0 && playPresets.length > 0)
-    ? `
-      <section class="exam-group-section">
-        <div class="exam-group-header">
-          <h3 class="exam-group-title">${escapeHtml(tr("Hören & Erkennen", "Listening & Recognition"))}</h3>
+  const renderCustomCard = (preset) => {
+    const levelBest = getCategoryBestExamPercent(categoryKey, preset.id);
+    const pctCls = levelBest !== null ? (levelBest >= 80 ? "is-ok" : (levelBest >= 50 ? "is-mid" : "is-low")) : "";
+    const bestHtml = levelBest !== null
+      ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
+      : "";
+    const customBoxHtml = preset.isCustomIntervalExam
+      ? buildExamCustomIntervalControlsHtml()
+      : (preset.isCustomSolfegeExam ? buildExamCustomSolfegeControlsHtml() : "");
+    return `
+      <section class="exam-setup-section" data-exam-level-card="${escapeHtml(preset.id)}">
+        <div class="exam-sec-head">
+          <h2 class="exam-sec-title">${escapeHtml(tr("Eigene Zusammenstellung", "Custom Setup"))}</h2>
         </div>
-        <div class="exam-level-grid">${listenPresets.map(renderPresetCard).join("")}</div>
+        <div class="exam-card-group">
+          <div class="exam-custom-card-body">
+            <div class="exam-custom-head">
+              ${buildExamLevelTileHtml(preset, catCfg.accent)}
+              <div class="exam-level-row-body">
+                <h3 class="exam-level-title">${escapeHtml(tr(preset.title.de, preset.title.en))}</h3>
+                <p class="exam-level-desc">${escapeHtml(tr(preset.desc.de, preset.desc.en))}</p>
+              </div>
+              ${bestHtml}
+            </div>
+            ${customBoxHtml}
+            <button type="button" class="btn-primary-action exam-start-btn" data-start-exam-level="${escapeHtml(preset.id)}">
+              ${escapeHtml(tr("Prüfung starten →", "Start Exam →"))}
+            </button>
+          </div>
+        </div>
       </section>
-      <section class="exam-group-section">
-        <div class="exam-group-header">
-          <h3 class="exam-group-title">${escapeHtml(tr("Aktiv spielen (Keyboard / Bildschirm)", "Active Playing (Keyboard / Screen)"))}</h3>
-          <p class="exam-group-sub">${escapeHtml(tr(
-            "Spiele deine Antworten direkt auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.",
-            "Play your answers directly on your keyboard, digital piano or the on-screen keyboard."
-          ))}</p>
+    `;
+  };
+
+  const customPresets = visiblePresets.filter(p => p.isCustomIntervalExam || p.isCustomSolfegeExam);
+  const listenPresets = visiblePresets.filter(p => p.examGroup !== "play" && !p.isCustomIntervalExam && !p.isCustomSolfegeExam);
+  const playPresets = visiblePresets.filter(p => p.examGroup === "play");
+
+  const sharedListenModes = getSharedExamGroupModes(listenPresets);
+  const listenHeading = playPresets.length > 0
+    ? tr("Hören & Erkennen", "Listening & Recognition")
+    : tr("Prüfungsstufen", "Exam Levels");
+  const listenSubHtml = (sharedListenModes && sharedListenModes.length > 1)
+    ? `<p class="exam-sec-sub">${escapeHtml(tf("Enthält: {list}", "Includes: {list}", { list: sharedListenModes.map(getLocalizedExamModeName).join(" · ") }))}</p>`
+    : "";
+
+  const listenSectionHtml = listenPresets.length > 0
+    ? `
+      <section class="exam-setup-section">
+        <div class="exam-sec-head">
+          <h2 class="exam-sec-title">${escapeHtml(listenHeading)}</h2>
+          ${catBestHtml}
         </div>
-        <div class="exam-level-grid">${playPresets.map(renderPresetCard).join("")}</div>
+        ${listenSubHtml}
+        <div class="exam-card-group exam-level-list">
+          ${listenPresets.map(p => renderLevelRow(p, sharedListenModes)).join("")}
+        </div>
       </section>
     `
-    : `<div class="exam-level-grid">${visiblePresets.map(renderPresetCard).join("")}</div>`;
+    : "";
+
+  const customSectionsHtml = customPresets.map(renderCustomCard).join("");
+
+  const sharedPlayModes = getSharedExamGroupModes(playPresets);
+  const playSectionHtml = playPresets.length > 0
+    ? `
+      <section class="exam-setup-section">
+        <div class="exam-sec-head">
+          <h2 class="exam-sec-title">${escapeHtml(tr("Aktiv spielen (Keyboard / Bildschirm)", "Active Playing (Keyboard / Screen)"))}</h2>
+        </div>
+        <p class="exam-sec-sub">${escapeHtml(tr(
+          "Spiele deine Antworten direkt auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.",
+          "Play your answers directly on your keyboard, digital piano or the on-screen keyboard."
+        ))}</p>
+        <div class="exam-card-group exam-level-list">
+          ${playPresets.map(p => renderLevelRow(p, sharedPlayModes)).join("")}
+        </div>
+      </section>
+    `
+    : "";
 
   const configPanelHtml = explorerActive
     ? `
-      <section class="exam-config-panel explorer-exam-banner" aria-label="${escapeHtml(tr("Prüfungsoptionen", "Exam options"))}">
-        <p class="explorer-exam-note">${escapeHtml(tr(
-          "Entdecker-Prüfung: 10 kurze Fragen mit direktem Sofort-Feedback und unbegrenztem Anhören.",
-          "Explorer Exam: 10 short questions with instant feedback and unlimited replays."
-        ))}</p>
+      <section class="exam-setup-section" aria-label="${escapeHtml(tr("Prüfungsoptionen", "Exam options"))}">
+        <div class="exam-card-group explorer-exam-banner">
+          <div class="exam-explorer-row">
+            <span class="exam-row-tile t-sage" aria-hidden="true">${getExamIconSVG("compass", 20)}</span>
+            <span class="exam-level-row-body">
+              <span class="exam-level-title">${escapeHtml(tr("Entdecker-Prüfung", "Explorer Exam"))}</span>
+              <span class="exam-level-desc">${escapeHtml(tr(
+                "Entdecker-Prüfung: 10 kurze Fragen mit direktem Sofort-Feedback und unbegrenztem Anhören.",
+                "Explorer Exam: 10 short questions with instant feedback and unlimited replays."
+              ))}</span>
+            </span>
+          </div>
+        </div>
       </section>
     `
     : `
-      <section class="exam-config-panel" aria-label="${escapeHtml(tr("Prüfungsoptionen", "Exam options"))}">
-        <div class="exam-config-row">
-          <span class="exam-config-label">${escapeHtml(tr("Fragenanzahl", "Questions"))}</span>
-          <div class="account-chip-group">
-            ${[10, 20, 50].map(n => `
-              <button type="button" class="k-filter-pill ${cfg.count === n ? "active" : ""}" data-exam-count="${n}">
-                ${escapeHtml(tf("{n} Fragen", "{n} Questions", { n }))}
+      <section class="exam-setup-section" aria-label="${escapeHtml(tr("Prüfungsoptionen", "Exam options"))}">
+        <div class="exam-sec-head">
+          <h2 class="exam-sec-title">${escapeHtml(tr("Prüfungsoptionen", "Exam options"))}</h2>
+        </div>
+        <div class="exam-card-group exam-config-panel">
+          <div class="exam-config-field">
+            <span class="exam-config-label">${escapeHtml(tr("Fragenanzahl", "Questions"))}</span>
+            <div class="exam-seg exam-seg-3" role="group" aria-label="${escapeHtml(tr("Fragenanzahl", "Questions"))}">
+              ${[10, 20, 50].map(n => `
+                <button type="button" class="exam-seg-btn ${cfg.count === n ? "active" : ""}" aria-pressed="${cfg.count === n ? "true" : "false"}" data-exam-count="${n}">
+                  ${escapeHtml(tf("{n} Fragen", "{n} Questions", { n }))}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="exam-config-field">
+            <span class="exam-config-label">${escapeHtml(tr("Rückmeldung", "Feedback Mode"))}</span>
+            <div class="exam-seg exam-seg-2" role="group" aria-label="${escapeHtml(tr("Rückmeldung", "Feedback Mode"))}">
+              <button type="button" class="exam-seg-btn ${cfg.feedbackMode === "blind" ? "active" : ""}" aria-pressed="${cfg.feedbackMode === "blind" ? "true" : "false"}" data-exam-feedback="blind">
+                ${escapeHtml(tr("Auswertung am Ende (Blind)", "Evaluate at End (Blind)"))}
               </button>
-            `).join("")}
+              <button type="button" class="exam-seg-btn ${cfg.feedbackMode === "instant" ? "active" : ""}" aria-pressed="${cfg.feedbackMode === "instant" ? "true" : "false"}" data-exam-feedback="instant">
+                ${escapeHtml(tr("Sofort-Feedback", "Instant Feedback"))}
+              </button>
+            </div>
           </div>
-        </div>
 
-        <div class="exam-config-row">
-          <span class="exam-config-label">${escapeHtml(tr("Rückmeldung", "Feedback Mode"))}</span>
-          <div class="account-chip-group">
-            <button type="button" class="k-filter-pill ${cfg.feedbackMode === "blind" ? "active" : ""}" data-exam-feedback="blind">
-              ${escapeHtml(tr("Auswertung am Ende (Blind)", "Evaluate at End (Blind)"))}
-            </button>
-            <button type="button" class="k-filter-pill ${cfg.feedbackMode === "instant" ? "active" : ""}" data-exam-feedback="instant">
-              ${escapeHtml(tr("Sofort-Feedback", "Instant Feedback"))}
-            </button>
-          </div>
-        </div>
-
-        <div class="exam-config-row">
-          <span class="exam-config-label">${escapeHtml(tr("Wiederholungs-Limit", "Replay Limit"))}</span>
-          <div class="account-chip-group">
-            <button type="button" class="k-filter-pill ${cfg.maxReplays === 2 ? "active" : ""}" data-exam-replays="2">
-              ${escapeHtml(tr("Max. 2× anhören", "Max 2 Replays"))}
-            </button>
-            <button type="button" class="k-filter-pill ${cfg.maxReplays === 0 ? "active" : ""}" data-exam-replays="0">
-              ${escapeHtml(tr("Unbegrenzt", "Unlimited"))}
-            </button>
+          <div class="exam-config-field">
+            <span class="exam-config-label">${escapeHtml(tr("Wiederholungs-Limit", "Replay Limit"))}</span>
+            <div class="exam-seg exam-seg-2" role="group" aria-label="${escapeHtml(tr("Wiederholungs-Limit", "Replay Limit"))}">
+              <button type="button" class="exam-seg-btn ${cfg.maxReplays === 2 ? "active" : ""}" aria-pressed="${cfg.maxReplays === 2 ? "true" : "false"}" data-exam-replays="2">
+                ${escapeHtml(tr("Max. 2× anhören", "Max 2 Replays"))}
+              </button>
+              <button type="button" class="exam-seg-btn ${cfg.maxReplays === 0 ? "active" : ""}" aria-pressed="${cfg.maxReplays === 0 ? "true" : "false"}" data-exam-replays="0">
+                ${escapeHtml(tr("Unbegrenzt", "Unlimited"))}
+              </button>
+            </div>
           </div>
         </div>
       </section>
     `;
 
   container.innerHTML = `
-    <div class="exam-setup-hero">
-      <div class="exam-setup-hero-head">
-        <h2 class="exam-setup-hero-title">${escapeHtml(tf("Prüfung • {cat}", "Exam • {cat}", { cat: getCategoryTitle(categoryKey) }))}</h2>
-        ${catBestPill}
-      </div>
-      <p class="exam-setup-hero-desc">
-        ${escapeHtml(tr(
-          "1 Versuch pro Frage – prüfungsfest ohne Hilfsschleifen. Am Ende warten Lauscher-Bewertung, Modul-Aufschlüsselung und direkter Hör-Vergleich.",
-          "1 try per question under exam conditions — no unlimited retries. Afterwards you’ll get a Lauscher summary, module breakdown, and instant audio comparison."
-        ))}
-      </p>
-    </div>
+    <p class="exam-setup-intro">
+      ${escapeHtml(tr(
+        "1 Versuch pro Frage – prüfungsfest ohne Hilfsschleifen. Am Ende warten Lauscher-Bewertung, Modul-Aufschlüsselung und direkter Hör-Vergleich.",
+        "1 try per question under exam conditions — no unlimited retries. Afterwards you’ll get a Lauscher summary, module breakdown, and instant audio comparison."
+      ))}
+    </p>
 
     ${configPanelHtml}
 
-    ${levelsSectionsHtml}
+    ${listenSectionHtml}
+
+    ${customSectionsHtml}
+
+    ${playSectionHtml}
   `;
 
   container.querySelectorAll("[data-exam-custom-select]").forEach(sel => {
@@ -570,7 +685,11 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
       const val = parseInt(btn.dataset.examCount, 10);
       if ([10, 20, 50].includes(val)) {
         state.examConfig.count = val;
-        container.querySelectorAll("[data-exam-count]").forEach(b => b.classList.toggle("active", b === btn));
+        container.querySelectorAll("[data-exam-count]").forEach(b => {
+          const isAct = b === btn;
+          b.classList.toggle("active", isAct);
+          b.setAttribute("aria-pressed", isAct ? "true" : "false");
+        });
       }
     });
   });
@@ -578,14 +697,22 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   container.querySelectorAll("[data-exam-feedback]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.examConfig.feedbackMode = btn.dataset.examFeedback === "instant" ? "instant" : "blind";
-      container.querySelectorAll("[data-exam-feedback]").forEach(b => b.classList.toggle("active", b === btn));
+      container.querySelectorAll("[data-exam-feedback]").forEach(b => {
+        const isAct = b === btn;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-pressed", isAct ? "true" : "false");
+      });
     });
   });
 
   container.querySelectorAll("[data-exam-replays]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.examConfig.maxReplays = btn.dataset.examReplays === "0" ? 0 : 2;
-      container.querySelectorAll("[data-exam-replays]").forEach(b => b.classList.toggle("active", b === btn));
+      container.querySelectorAll("[data-exam-replays]").forEach(b => {
+        const isAct = b === btn;
+        b.classList.toggle("active", isAct);
+        b.setAttribute("aria-pressed", isAct ? "true" : "false");
+      });
     });
   });
 
@@ -2703,15 +2830,15 @@ function renderExamResultView() {
     if (!weakest || pct < weakest.pct) {
       weakest = { mode: b.mode, pct: pct };
     }
-    const barCls = pct >= 80 ? "" : (pct >= 50 ? "is-mid" : "is-low");
+    const barCls = pct >= 80 ? "is-ok" : (pct >= 50 ? "is-mid" : "is-low");
     return `
       <div class="exam-breakdown-row">
         <div class="exam-breakdown-meta">
-          <span>${escapeHtml(getLocalizedExamModeName(b.mode))}</span>
-          <span>${escapeHtml(`${formatExamScoreVal(b.earned)} / ${b.total} (${pct}%)`)}</span>
+          <span class="exam-breakdown-name">${escapeHtml(getLocalizedExamModeName(b.mode))}</span>
+          <span class="exam-breakdown-val ${barCls}">${escapeHtml(`${formatExamScoreVal(b.earned)} / ${b.total} · ${pct} %`)}</span>
         </div>
         <div class="exam-breakdown-bar">
-          <div class="exam-breakdown-fill ${barCls}" style="width:${pct}%;"></div>
+          <div class="exam-breakdown-fill ${barCls}" style="width:${Math.max(pct > 0 ? 4 : 0, pct)}%;"></div>
         </div>
       </div>
     `;
@@ -2729,25 +2856,26 @@ function renderExamResultView() {
     const snap = item.audioSnapshot;
     const isOk = item.status === "correct";
     const isPartial = item.status === "partial";
-    const cardCls = isOk ? "is-correct" : (isPartial ? "is-partial" : "is-wrong");
-    const statusCls = isOk ? "is-ok" : (isPartial ? "is-warn" : "is-err");
+    const isSkipped = item.status === "skipped";
+    const cardCls = isOk ? "is-correct" : (isPartial ? "is-partial" : (isSkipped ? "is-skipped" : "is-wrong"));
+    const statusCls = isOk ? "is-ok" : (isPartial ? "is-warn" : (isSkipped ? "is-skip" : "is-err"));
     const statusIconKey = isOk
       ? "check"
-      : (isPartial ? "partial" : (item.status === "skipped" ? "skip" : "cross"));
+      : (isPartial ? "partial" : (isSkipped ? "skip" : "cross"));
     const statusText = isOk
       ? tr("Richtig", "Correct")
       : (isPartial
           ? tf("{pts} Pkt.", "{pts} pts", { pts: formatExamScoreVal(item.score) })
-          : (item.status === "skipped" ? tr("Übersprungen", "Skipped") : tr("Falsch", "Wrong")));
+          : (isSkipped ? tr("Übersprungen", "Skipped") : tr("Falsch", "Wrong")));
 
     const targetDisplay = item.targetLabel || getExamChoiceDisplayText(item.mode, item.targetKey);
-    const chosenDisplay = item.status === "skipped"
+    const chosenDisplay = isSkipped
       ? tr("Übersprungen", "Skipped")
       : (item.chosenLabel || getExamChoiceDisplayText(item.mode, item.chosenKey));
 
     const canPlayTarget = Boolean(snap && !snap.isVisualOnly);
     const canPlayChosen = Boolean(
-      snap && !snap.isVisualOnly && item.status !== "skipped" && (
+      snap && !snap.isVisualOnly && !isSkipped && (
         snap.chosenKey || snap.chosenNoteName || snap.chosenFreqHz ||
         (Array.isArray(snap.chosenNotes) && snap.chosenNotes.length > 0) ||
         (Array.isArray(snap.chosenSlots) && snap.chosenSlots.length > 0) ||
@@ -2763,67 +2891,82 @@ function renderExamResultView() {
 
     return `
       <article class="exam-review-item ${cardCls}" data-review-idx="${itemIdx}">
-        <div class="exam-review-head">
-          <span class="exam-review-q">${escapeHtml(tf("Frage {n} • {mod}", "Question {n} • {mod}", { n: item.qIndex || (visiblePos + 1), mod: getLocalizedExamModeName(item.mode) }))}</span>
-          <span class="exam-review-status ${statusCls}">${getExamIconSVG(statusIconKey, 12)}<span>${escapeHtml(statusText)}</span></span>
-        </div>
-        ${isNotationSymbolsMode(item.mode) && snap && typeof buildNotationSymbolReviewHTML === "function" ? buildNotationSymbolReviewHTML(snap) : ""}
-        ${isNotationStaffMode(item.mode) && snap && Number.isFinite(Number(snap.staffStep)) ? `
-          <div class="exam-notation-review-staff">${buildNotationMiniStaffSVG(snap)}</div>
-        ` : ""}
-        <div class="exam-review-answers">
-          <div class="exam-review-line">
-            <span class="exam-review-lbl">${escapeHtml(isMidiPlayItem ? tr("Dein Spiel:", "Your play:") : tr("Deine Wahl:", "Your pick:"))}</span>
-            <span>${escapeHtml(chosenDisplay)}${item.detailNote ? ` (${escapeHtml(item.detailNote)})` : ""}</span>
+        <span class="exam-review-tile ${statusCls}" aria-hidden="true">${getExamIconSVG(statusIconKey, 16)}</span>
+        <div class="exam-review-body">
+          <div class="exam-review-head">
+            <span class="exam-review-q">${escapeHtml(tf("Frage {n} • {mod}", "Question {n} • {mod}", { n: item.qIndex || (visiblePos + 1), mod: getLocalizedExamModeName(item.mode) }))}</span>
+            <span class="exam-review-status ${statusCls}">${escapeHtml(statusText)}</span>
           </div>
-          ${!isOk ? `
+          ${isNotationSymbolsMode(item.mode) && snap && typeof buildNotationSymbolReviewHTML === "function" ? buildNotationSymbolReviewHTML(snap) : ""}
+          ${isNotationStaffMode(item.mode) && snap && Number.isFinite(Number(snap.staffStep)) ? `
+            <div class="exam-notation-review-staff">${buildNotationMiniStaffSVG(snap)}</div>
+          ` : ""}
+          <div class="exam-review-answers">
             <div class="exam-review-line">
-              <span class="exam-review-lbl">${escapeHtml(tr("Richtig:", "Target:"))}</span>
-              <span>${escapeHtml(targetDisplay)}</span>
+              <span class="exam-review-lbl">${escapeHtml(isMidiPlayItem ? tr("Dein Spiel:", "Your play:") : tr("Deine Wahl:", "Your pick:"))}</span>
+              <span>${escapeHtml(chosenDisplay)}${item.detailNote ? ` (${escapeHtml(item.detailNote)})` : ""}</span>
+            </div>
+            ${!isOk ? `
+              <div class="exam-review-line">
+                <span class="exam-review-lbl">${escapeHtml(tr("Richtig:", "Target:"))}</span>
+                <strong class="exam-review-target">${escapeHtml(targetDisplay)}</strong>
+              </div>
+            ` : ""}
+          </div>
+          ${canPlayTarget ? `
+            <div class="exam-review-audio">
+              ${canPlayChosen ? `<button type="button" class="btn-tool exam-review-audio-btn" data-review-play="${itemIdx}:chosen">${getExamIconSVG("play", 12)}<span>${escapeHtml(isMidiPlayItem ? tr("Mein Spiel", "My Play") : tr("Meine Wahl", "My Choice"))}</span></button>` : ""}
+              <button type="button" class="btn-tool exam-review-audio-btn" data-review-play="${itemIdx}:target">${getExamIconSVG("play", 12)}<span>${escapeHtml(tr("Richtige Lösung", "Target Sound"))}</span></button>
+              ${canCompareAB ? `<button type="button" class="btn-tool exam-review-audio-btn" data-review-play="${itemIdx}:compare">${getExamIconSVG("compare", 12)}<span>${escapeHtml(tr("A/B Vergleich", "A/B Compare"))}</span></button>` : ""}
             </div>
           ` : ""}
         </div>
-        ${canPlayTarget ? `
-          <div class="exam-review-audio">
-            ${canPlayChosen ? `<button type="button" class="btn-tool exam-review-audio-btn" data-review-play="${itemIdx}:chosen">${getExamIconSVG("play", 12)}<span>${escapeHtml(isMidiPlayItem ? tr("Mein Spiel", "My Play") : tr("Meine Wahl", "My Choice"))}</span></button>` : ""}
-            <button type="button" class="btn-tool exam-review-audio-btn" data-review-play="${itemIdx}:target">${getExamIconSVG("play", 12)}<span>${escapeHtml(tr("Richtige Lösung", "Target Sound"))}</span></button>
-            ${canCompareAB ? `<button type="button" class="btn-tool exam-review-audio-btn" data-review-play="${itemIdx}:compare">${getExamIconSVG("compare", 12)}<span>${escapeHtml(tr("A/B Vergleich", "A/B Compare"))}</span></button>` : ""}
-          </div>
-        ` : ""}
       </article>
     `;
   }).join("");
 
   const newBestBadge = state.activeExamIsNewBest
-    ? `<span class="exam-new-best-pill">${getExamIconSVG("star", 13)}<span>${escapeHtml(tr("Neuer Bestwert!", "New Best!"))}</span></span>`
+    ? `<span class="exam-new-best-pill">${getExamIconSVG("star", 12)}<span>${escapeHtml(tr("Neuer Bestwert!", "New Best!"))}</span></span>`
     : "";
 
   const refreshBadge = state.activeExamRefreshPassed
-    ? `<span class="exam-new-best-pill is-refresh">${getExamIconSVG("refresh", 13)}<span>${escapeHtml(tr("Wiederholung bestanden", "Repeat passed"))}</span></span>`
+    ? `<span class="exam-new-best-pill is-refresh">${getExamIconSVG("refresh", 12)}<span>${escapeHtml(tr("Wiederholung bestanden", "Repeat passed"))}</span></span>`
+    : "";
+
+  const reviewFilterHtml = errItemsCount > 0
+    ? `
+      <div class="exam-seg exam-seg-2 exam-review-filter-row" role="group" aria-label="${escapeHtml(tr("Fragen- & Fehler-Rückschau", "Question & Error Audio Review"))}">
+        <button type="button" class="exam-seg-btn ${filterMode === "all" ? "active" : ""}" aria-pressed="${filterMode === "all" ? "true" : "false"}" data-review-filter="all">
+          ${escapeHtml(tf("Alle ({tot})", "All ({tot})", { tot: (entry.reviewItems || []).length }))}
+        </button>
+        <button type="button" class="exam-seg-btn ${filterMode === "wrong" ? "active" : ""}" aria-pressed="${filterMode === "wrong" ? "true" : "false"}" data-review-filter="wrong">
+          ${escapeHtml(tf("Nur Fehler ({n})", "Errors Only ({n})", { n: errItemsCount }))}
+        </button>
+      </div>
+    `
     : "";
 
   container.innerHTML = `
     <section class="exam-result-hero ${badge.tierCls}">
-      <h2 class="exam-result-hero-heading">${escapeHtml(tr("Prüfungsübersicht", "Exam Overview"))}</h2>
-      <div class="exam-result-emblem ${badge.emblemCls}" aria-hidden="true">${getExamIconSVG(badge.iconKey, 28)}</div>
+      <div class="exam-result-emblem ${badge.emblemCls}" aria-hidden="true">${getExamIconSVG(badge.iconKey, 24)}</div>
+      <div class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
+      <h2 class="exam-result-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelTitle}`)}</h2>
       <div class="exam-result-badge-row">
         <span class="exam-badge-pill ${badge.emblemCls}">${escapeHtml(badge.title)}</span>
         ${newBestBadge}
         ${refreshBadge}
       </div>
-      <div class="exam-result-score">${entry.percent}%</div>
-      <h3 class="exam-result-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} • ${levelTitle}`)}</h3>
       <p class="exam-result-sub">${escapeHtml(badge.sub)}</p>
-      <div class="exam-metrics-row">
-        <div class="exam-metric-box">
+      <div class="exam-metrics-strip">
+        <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(`${formatExamScoreVal(entry.earnedScore)} / ${entry.totalQuestions}`)}</span>
           <span class="exam-metric-lbl">${escapeHtml(tr("Punkte", "Points"))}</span>
         </div>
-        <div class="exam-metric-box">
+        <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(formatExamDuration(entry.durationSec))}</span>
           <span class="exam-metric-lbl">${escapeHtml(tr("Dauer", "Duration"))}</span>
         </div>
-        <div class="exam-metric-box">
+        <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(entry.feedbackMode === "instant" ? tr("Sofort", "Instant") : tr("Blind", "Blind"))}</span>
           <span class="exam-metric-lbl">${escapeHtml(entry.maxReplays === 0 ? tr("Unbegrenzt", "Unlimited") : tr("Max. 2× Replay", "Max 2× Replay"))}</span>
         </div>
@@ -2843,29 +2986,20 @@ function renderExamResultView() {
     </section>
 
     ${breakdownRows ? `
-      <section class="exam-result-card">
-        <div class="exam-section-head">
-          <h3>${escapeHtml(tr("Aufschlüsselung nach Modulen", "Module Breakdown"))}</h3>
+      <section class="exam-result-section">
+        <div class="exam-sec-head">
+          <h3 class="exam-sec-title">${escapeHtml(tr("Aufschlüsselung nach Modulen", "Module Breakdown"))}</h3>
         </div>
-        <div class="exam-breakdown-list">${breakdownRows}</div>
+        <div class="exam-card-group exam-breakdown-list">${breakdownRows}</div>
       </section>
     ` : ""}
 
-    <section class="exam-result-card">
-      <div class="exam-section-head">
-        <h3>${escapeHtml(tr("Fragen- & Fehler-Rückschau", "Question & Error Audio Review"))}</h3>
+    <section class="exam-result-section">
+      <div class="exam-sec-head">
+        <h3 class="exam-sec-title">${escapeHtml(tr("Fragen- & Fehler-Rückschau", "Question & Error Audio Review"))}</h3>
       </div>
-      <div class="exam-review-filter-row">
-        <button type="button" class="k-filter-pill ${filterMode === "all" ? "active" : ""}" data-review-filter="all">
-          ${escapeHtml(tf("Alle ({tot})", "All ({tot})", { tot: (entry.reviewItems || []).length }))}
-        </button>
-        ${errItemsCount > 0 ? `
-          <button type="button" class="k-filter-pill ${filterMode === "wrong" ? "active" : ""}" data-review-filter="wrong">
-            ${escapeHtml(tf("Nur Fehler ({n})", "Errors Only ({n})", { n: errItemsCount }))}
-          </button>
-        ` : ""}
-      </div>
-      <div class="exam-review-list">${reviewHtml}</div>
+      ${reviewFilterHtml}
+      <div class="exam-card-group exam-review-list">${reviewHtml}</div>
     </section>
   `;
 
@@ -3319,36 +3453,52 @@ function renderExamHistoryCard() {
 
   if (summaryEl) {
     summaryEl.innerHTML = `
-      <span class="k-ratio-chip">${escapeHtml(tf("Prüfungen: {n}", "Exams: {n}", { n: history.length }))}</span>
-      <span class="k-ratio-chip">${escapeHtml(tf("Ø {pct}%", "Avg {pct}%", { pct: avgPct }))}</span>
-      <span class="k-ratio-chip">${escapeHtml(tf("Bestwert: {pct}%", "Best: {pct}%", { pct: bestPct }))}</span>
+      <div class="exam-metrics-strip exam-history-metrics">
+        <div class="exam-metric-cell">
+          <span class="exam-metric-val">${escapeHtml(String(history.length))}</span>
+          <span class="exam-metric-lbl">${escapeHtml(tr("Prüfungen", "Exams"))}</span>
+        </div>
+        <div class="exam-metric-cell">
+          <span class="exam-metric-val">${escapeHtml(`${avgPct} %`)}</span>
+          <span class="exam-metric-lbl">${escapeHtml(tr("Durchschnitt", "Average"))}</span>
+        </div>
+        <div class="exam-metric-cell">
+          <span class="exam-metric-val is-best">${escapeHtml(`${bestPct} %`)}</span>
+          <span class="exam-metric-lbl">${escapeHtml(tr("Bestwert", "Best"))}</span>
+        </div>
+      </div>
     `;
   }
 
   const showAll = Boolean(state.examHistoryShowAll);
   const visible = showAll ? history : history.slice(0, 5);
 
-  listEl.innerHTML = visible.map(entry => {
+  const rowsHtml = visible.map(entry => {
     const preset = getExamPresetById(entry.categoryKey, entry.levelId);
     const levelShort = preset ? tr(preset.title.de, preset.title.en) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
-    const badge = getLauschebaerExamBadge(entry.percent);
     const pctCls = entry.percent >= 80 ? "is-ok" : (entry.percent >= 50 ? "is-mid" : "is-low");
+    const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
     return `
       <button type="button" class="exam-history-row" data-open-exam-result="${escapeHtml(entry.id)}">
+        ${tile}
         <span class="exam-history-main">
-          <span class="exam-history-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} • ${levelShort}`)}</span>
-          <span class="exam-history-meta">
-            <span>${escapeHtml(`${formatExamDate(entry.completedAt)} • ${entry.totalQuestions} ${tr("Fragen", "Questions")} • ${formatExamDuration(entry.durationSec)}`)}</span>
-            <span class="exam-history-badge-ico ${badge.emblemCls}" title="${escapeHtml(badge.title)}" aria-hidden="true">${getExamIconSVG(badge.iconKey, 13)}</span>
-          </span>
+          <span class="exam-history-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelShort}`)}</span>
+          <span class="exam-history-meta">${escapeHtml(`${formatExamDate(entry.completedAt)} · ${entry.totalQuestions} ${tr("Fragen", "Questions")} · ${formatExamDuration(entry.durationSec)}`)}</span>
         </span>
         <span class="exam-history-score">
-          <span class="exam-history-pct ${pctCls}">${entry.percent}%</span>
-          <span class="exam-history-open-hint">${escapeHtml(tr("Details & Audio ›", "Details & Audio ›"))}</span>
+          <span class="exam-history-pct ${pctCls}">${escapeHtml(`${entry.percent} %`)}</span>
         </span>
+        ${getExamIconSVG("chevron", 18)}
       </button>
     `;
   }).join("");
+
+  listEl.innerHTML = `
+    <div class="exam-sec-head">
+      <h4 class="exam-sec-title">${escapeHtml(tr("Letzte Prüfungen", "Recent Exams"))}</h4>
+    </div>
+    <div class="exam-card-group exam-history-group">${rowsHtml}</div>
+  `;
 
   listEl.querySelectorAll("[data-open-exam-result]").forEach(rowBtn => {
     rowBtn.addEventListener("click", () => {

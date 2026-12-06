@@ -1434,6 +1434,86 @@ registerColocatedPhrases({
     tr: "Sınav Seçenekleri",
     ar: "خيارات الاختبار"
   },
+  "Prüfungsstufen": {
+    fr: "Niveaux d’examen",
+    es: "Niveles de examen",
+    it: "Livelli d’esame",
+    pl: "Poziomy egzaminu",
+    uk: "Рівні іспиту",
+    ur: "امتحان کی سطحیں",
+    tr: "Sınav Seviyeleri",
+    ar: "مستويات الاختبار"
+  },
+  "Eigene Zusammenstellung": {
+    fr: "Sélection libre",
+    es: "Configuración propia",
+    it: "Selezione libera",
+    pl: "Własny zestaw",
+    uk: "Власний набір",
+    ur: "اپنا انتخاب",
+    tr: "Özel Kurulum",
+    ar: "إعداد مخصّص"
+  },
+  "Enthält: {list}": {
+    fr: "Inclut : {list}",
+    es: "Incluye: {list}",
+    it: "Include: {list}",
+    pl: "Zawiera: {list}",
+    uk: "Містить: {list}",
+    ur: "شامل: {list}",
+    tr: "İçerik: {list}",
+    ar: "يشمل: {list}"
+  },
+  "Entdecker-Prüfung": {
+    fr: "Examen Découverte",
+    es: "Examen Explorador",
+    it: "Esame Esploratore",
+    pl: "Egzamin Odkrywcy",
+    uk: "Іспит дослідника",
+    ur: "ایکسپلورر امتحان",
+    tr: "Kaşif Sınavı",
+    ar: "اختبار المستكشف"
+  },
+  "Prüfungen": {
+    fr: "Examens",
+    es: "Exámenes",
+    it: "Esami",
+    pl: "Egzaminy",
+    uk: "Іспити",
+    ur: "امتحانات",
+    tr: "Sınavlar",
+    ar: "الاختبارات"
+  },
+  "Durchschnitt": {
+    fr: "Moyenne",
+    es: "Promedio",
+    it: "Media",
+    pl: "Średnia",
+    uk: "Середній",
+    ur: "اوسط",
+    tr: "Ortalama",
+    ar: "المتوسط"
+  },
+  "Letzte Prüfungen": {
+    fr: "Derniers examens",
+    es: "Últimos exámenes",
+    it: "Ultimi esami",
+    pl: "Ostatnie egzaminy",
+    uk: "Останні іспити",
+    ur: "حالیہ امتحانات",
+    tr: "Son Sınavlar",
+    ar: "أحدث الاختبارات"
+  },
+  "Modus": {
+    fr: "Mode",
+    es: "Modo",
+    it: "Modalità",
+    pl: "Tryb",
+    uk: "Режим",
+    ur: "موڈ",
+    tr: "Mod",
+    ar: "الوضع"
+  },
   "Punkte": {
     fr: "Points",
     es: "Puntos",
