@@ -33073,7 +33073,9 @@ button.account-row:focus-visible {
   height: 40px;
 }
 
-/* Übungs- & Einsing-Transportleiste (#exerciseDockBar, #warmupDockBar) */
+/* Übungs- & Einsing-Transportleiste (#exerciseDockBar, #warmupDockBar)
+   Symmetrisches 3-Spalten-Raster, damit der Hauptknopf (#playBtn / #warmupPlayBtn) und sein Text
+   auch bei ausgeblendetem Loop-Knopf (Notenlesen, Prüfungen) exakt horizontal mittig bleiben. */
 #appBottomBar > .dock-bar {
   width: 100%;
   max-width: 460px;
@@ -33084,10 +33086,29 @@ button.account-row:focus-visible {
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  display: flex;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
   align-items: center;
-  gap: 0.42rem;
+  column-gap: 0.42rem;
   animation: bottomBarSlotFadeIn 150ms ease;
+}
+
+#appBottomBar > .dock-bar > #loopToggleBtn,
+#appBottomBar > .dock-bar > #warmupPrevBtn {
+  grid-column: 1;
+  justify-self: start;
+}
+
+#appBottomBar > .dock-bar > .dock-action-btn {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+}
+
+#appBottomBar > .dock-bar > #skipBtn,
+#appBottomBar > .dock-bar > #warmupNextBtn {
+  grid-column: 3;
+  justify-self: end;
 }
 
 #appBottomBar > .dock-bar.hidden {
@@ -33129,10 +33150,8 @@ button.account-row:focus-visible {
 }
 
 #appBottomBar .dock-icon-btn .skip-btn-label {
-  display: inline-flex;
-  align-items: center;
+  display: block;
   line-height: 1;
-  transform: translateY(0.1em);
 }
 
 @media (hover: hover) {
@@ -33153,35 +33172,83 @@ button.account-row:focus-visible {
   box-shadow: none;
 }
 
-/* Haupt-Transport-CTA (#playBtn / #warmupPlayBtn): Vektor-Icon & Andika-Text exakt mittig */
+/* Haupt-Transport-CTA (#playBtn / #warmupPlayBtn): Text exakt horizontal & vertikal zur Leiste zentriert,
+   führende/nachgestellte Vektor-Icons sitzen symmetrisch daneben und vertikal mittig zum Text */
 #appBottomBar .dock-action-btn {
-  flex: 1;
+  width: 100%;
+  min-width: 0;
   height: 42px;
-  padding: 0 1rem;
+  padding: 0 0.85rem;
   line-height: 1;
-  gap: 0.48rem;
+  column-gap: 0.48rem;
   border: 0;
   border-radius: var(--radius-md);
   background: var(--btn-primary-bg);
   color: var(--btn-primary-fg);
   box-shadow: none;
   font-weight: 800;
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: minmax(18px, 1fr) minmax(0, auto) minmax(18px, 1fr);
   align-items: center;
-  justify-content: center;
+  justify-items: center;
+  text-align: center;
   transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
 }
 
 #appBottomBar .dock-action-btn .dock-btn-icon {
   display: block;
   flex-shrink: 0;
+  align-self: center;
+}
+
+#appBottomBar .dock-action-btn .dock-btn-icon-lead {
+  grid-column: 1;
+  justify-self: end;
+}
+
+#appBottomBar .dock-action-btn .dock-btn-icon-trail {
+  grid-column: 3;
+  justify-self: start;
+}
+
+[dir="rtl"] .dock-btn-icon-dir {
+  transform: scaleX(-1);
 }
 
 #appBottomBar .dock-action-btn .dock-btn-label {
-  display: inline-flex;
-  align-items: center;
+  grid-column: 2;
+  justify-self: center;
+  align-self: center;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
   line-height: 1;
-  transform: translateY(0.1em);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+[data-lang="ur"] #appBottomBar .dock-action-btn .dock-btn-label,
+[data-lang="ar"] #appBottomBar .dock-action-btn .dock-btn-label {
+  line-height: 1.35;
+  overflow: visible;
+}
+
+/* iOS/WebKit ohne ascent-override & ohne text-box-trim: Andika-Versalien liegen ~0,052 em zu tief → sanft anheben */
+@supports (-webkit-touch-callout: none) and (not (text-box-trim: trim-both)) {
+  :root:not([data-lang="ur"]):not([data-lang="ar"]) .dock-action-btn .dock-btn-label,
+  :root:not([data-lang="ur"]):not([data-lang="ar"]) #appBottomBar .dock-icon-btn .skip-btn-label {
+    transform: translateY(-0.055em);
+  }
+}
+
+/* Moderne Browser (Safari 18.2+ / iOS 18.2+ / Chrome 133+): exakte optische Versal-Mitte ohne Schätzwert */
+@supports (text-box-trim: trim-both) and (text-box-edge: cap alphabetic) {
+  :root:not([data-lang="ur"]):not([data-lang="ar"]) .dock-action-btn .dock-btn-label,
+  :root:not([data-lang="ur"]):not([data-lang="ar"]) #appBottomBar .dock-icon-btn .skip-btn-label {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
 }
 
 #appBottomBar .dock-action-btn:active {
@@ -33199,6 +33266,9 @@ button.account-row:focus-visible {
 @media (orientation: landscape) and (max-height: 540px) {
   #appBottomBar.app-bottom-bar {
     height: calc(48px + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  }
+  #appBottomBar > .dock-bar {
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
   }
   #viewExercise,
   #viewWarmup {

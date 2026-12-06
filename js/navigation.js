@@ -1126,6 +1126,7 @@ function initCapacitorNativeBridge() {
     } else if (isActive === true) {
       syncNativeSystemBars();
       if (typeof onMidiAppForeground === "function") onMidiAppForeground();
+      if (typeof refreshLocalRemindersContentIfEnabled === "function") refreshLocalRemindersContentIfEnabled();
       if (state?.currentView === "exercise" && state.breakReminder?.pausedOnBreak === false && state.profile?.breakReminderEnabled) {
         state.breakReminder.lastActivityWallMs = Date.now();
         startBreakReminderTicker();

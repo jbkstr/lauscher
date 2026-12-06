@@ -1314,16 +1314,6 @@ registerColocatedPhrases({
     tr: "Sadece dinleme modu çalışıyor (Bitirmek için dokun)",
     ar: "وضع الاستماع فقط قيد التشغيل (انقر للإنهاء)"
   },
-  "Nächste Abfrage ⏭": {
-    fr: "Question suivante ⏭",
-    es: "Pregunta siguiente ⏭",
-    it: "Prossima domanda ⏭",
-    pl: "Następne pytanie ⏭",
-    uk: "Наступне завдання ⏭",
-    ur: "اگلی مشق ⏭",
-    tr: "Sonraki soru ⏭",
-    ar: "السؤال التالي ⏭"
-  },
   "Nächste Aufgabe wird geladen…": {
     fr: "Chargement du prochain exercice…",
     es: "Cargando el siguiente ejercicio…",

@@ -779,11 +779,19 @@ function openKnowledgeRef(refKey, options = {}) {
     // Wellen-Labor startet erst nach dem Ansichtswechsel (siehe Ende der Funktion)
 
     const pauseBtn = document.getElementById("toggleWavePauseBtn");
+    if (pauseBtn && typeof setDockActionButtonContent === "function") {
+      setDockActionButtonContent(pauseBtn, pauseBtn.textContent);
+    }
     pauseBtn?.addEventListener("click", () => {
       state.wavePaused = !state.wavePaused;
-      pauseBtn.textContent = state.wavePaused
+      const label = state.wavePaused
         ? tr("▶ Welle bewegen", "▶ Animate Wave")
         : tr("⏸ Welle anhalten", "⏸ Pause Wave");
+      if (typeof setDockActionButtonContent === "function") {
+        setDockActionButtonContent(pauseBtn, label);
+      } else {
+        pauseBtn.textContent = label;
+      }
       if (!state.wavePaused && typeof state.waveResume === "function") state.waveResume();
     });
 

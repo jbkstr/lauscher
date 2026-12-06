@@ -1375,7 +1375,7 @@ function renderWarmupView() {
       setDockActionButtonContent(playBtn, tr("▶ Weiter", "▶ Resume"));
       playBtn.classList.remove("btn-stop");
     } else if (w.status === "completed") {
-      playBtn.innerHTML = `${REFRESH_ICON_SVG}<span class="dock-btn-label">${escapeHtml(tr("Nochmal singen", "Sing Again"))}</span>`;
+      setDockActionButtonContent(playBtn, tr("Nochmal singen", "Sing Again"), { leadingIcon: DOCK_REFRESH_ICON_SVG });
       playBtn.classList.remove("btn-stop");
     } else {
       setDockActionButtonContent(playBtn, tr("▶ Singen starten", "▶ Start Singing"));

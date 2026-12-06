@@ -8607,6 +8607,406 @@ registerColocatedPhrases({
     tr: "Bugün kısa bir ses yoklaması? Günde birkaç dakika fark yaratır. 🎧",
     ar: "جولة سريعة للصوت اليوم؟ بضع دقائق يوميًا تصنع الفارق. 🎧"
   },
+  "Hey {name}! {msg}": {
+    fr: "Salut {name} ! {msg}",
+    es: "¡Hola, {name}! {msg}",
+    it: "Ehi {name}! {msg}",
+    pl: "Hej {name}! {msg}",
+    uk: "Привіт, {name}! {msg}",
+    ur: "ہیلو {name}! {msg}",
+    tr: "Selam {name}! {msg}",
+    ar: "مرحبًا {name}! {msg}"
+  },
+  "Hallo {name}! {msg}": {
+    fr: "Coucou {name} ! {msg}",
+    es: "¡Buenas, {name}! {msg}",
+    it: "Ciao {name}! {msg}",
+    pl: "Cześć {name}! {msg}",
+    uk: "Вітаю, {name}! {msg}",
+    ur: "السلام علیکم {name}! {msg}",
+    tr: "Merhaba {name}! {msg}",
+    ar: "أهلًا {name}! {msg}"
+  },
+  "Na, {name}? {msg}": {
+    fr: "Prêt, {name} ? {msg}",
+    es: "¿Qué tal, {name}? {msg}",
+    it: "Pronto, {name}? {msg}",
+    pl: "Gotowy, {name}? {msg}",
+    uk: "Ну що, {name}? {msg}",
+    ur: "کیسے ہیں {name}؟ {msg}",
+    tr: "Hazır mısın, {name}? {msg}",
+    ar: "هل أنت مستعد يا {name}؟ {msg}"
+  },
+  "Bereit für deine erste kleine Hörrunde? Kein Druck, einfach mal reinlauschen. 🎧": {
+    fr: "Prêt pour ta toute première petite séance d’écoute ? Aucune pression, viens juste tendre l’oreille. 🎧",
+    es: "¿Listo para tu primera pequeña ronda de escucha? Sin presión, solo ven a escuchar. 🎧",
+    it: "Pronto per il tuo primissimo breve giro d’ascolto? Nessuna pressione, basta curiosare. 🎧",
+    pl: "Gotowy na swoją pierwszą krótką rundę słuchania? Bez presji, po prostu posłuchaj. 🎧",
+    uk: "Готовий до свого першого короткого кола? Без тиску, просто вслухайся. 🎧",
+    ur: "اپنے پہلے مختصر سننے کے راؤنڈ کے لیے تیار ہیں؟ کوئی دباؤ نہیں، بس آرام سے سنیں۔ 🎧",
+    tr: "İlk kısa dinleme turuna hazır mısın? Baskı yok, sadece kulak kabart. 🎧",
+    ar: "هل أنت مستعد لأول جولة استماع قصيرة؟ بلا أي ضغط، فقط أنصت واستكشف. 🎧"
+  },
+  "Meine Waschbär-Ohren warten auf unsere erste Runde – 5 Minuten reichen zum Kennenlernen. 🎧": {
+    fr: "Mes oreilles de raton laveur attendent notre première séance — 5 minutes suffisent pour se lancer. 🎧",
+    es: "Mis orejas de mapache esperan nuestra primera ronda: con 5 minutos basta para empezar. 🎧",
+    it: "Le mie orecchie da procione aspettano il nostro primo giro: bastano 5 minuti per iniziare. 🎧",
+    pl: "Moje uszy szopa czekają na naszą pierwszą rundę — 5 minut wystarczy na początek. 🎧",
+    uk: "Мої вуха єнота чекають на наше перше коло — 5 хвилин вистачить для знайомства. 🎧",
+    ur: "میرے ریکون کان ہمارے پہلے راؤنڈ کے منتظر ہیں — شروعات کے لیے 5 منٹ کافی ہیں۔ 🎧",
+    tr: "Rakun kulaklarım ilk turumuzu bekliyor — tanışmak için 5 dakika yeter. 🎧",
+    ar: "أذنا الراكون لديّ تنتظران جولتنا الأولى — تكفي 5 دقائق للبداية. 🎧"
+  },
+  "Lust auf die ersten paar Klänge? Einfach auf Play tippen und entdecken, wie’s klingt. 🎧": {
+    fr: "Envie des premiers sons ? Touche simplement Lecture et découvre comment ils sonnent. 🎧",
+    es: "¿Te apetecen los primeros sonidos? Solo toca Reproducir y descubre cómo suenan. 🎧",
+    it: "Voglia dei primi suoni? Tocca Play e scopri che sensazione ti danno. 🎧",
+    pl: "Masz ochotę na pierwsze dźwięki? Po prostu naciśnij Odtwórz i zobacz, jak brzmią. 🎧",
+    uk: "Хочеш почути перші звуки? Просто натисни «Слухати» й відкрий їхнє звучання. 🎧",
+    ur: "پہلے چند سُر سننا چاہیں گے؟ بس پلے دبائیں اور محسوس کریں کہ یہ کیسے لگتے ہیں۔ 🎧",
+    tr: "İlk birkaç tınıya ne dersin? Sadece Çal’a dokun ve nasıl duyulduğunu keşfet. 🎧",
+    ar: "هل تود سماع أولى النغمات؟ اضغط تشغيل فقط واكتشف كيف تبدو. 🎧"
+  },
+  "Du hast gestern fleißig geübt – warum nicht auch heute eine kleine Runde? 🎧": {
+    fr: "Tu t’es super bien entraîné hier — pourquoi pas une petite séance aujourd’hui aussi ? 🎧",
+    es: "Ayer practicaste de maravilla: ¿por qué no una pequeña ronda hoy también? 🎧",
+    it: "Ieri ti sei allenato alla grande: perché non fare un breve giro anche oggi? 🎧",
+    pl: "Wczoraj świetnie poćwiczyłeś — może dziś też krótka runda? 🎧",
+    uk: "Учора ти чудово попрацював — чому б не зробити коротке коло і сьогодні? 🎧",
+    ur: "آپ نے کل خوب مشق کی — کیوں نہ آج بھی ایک مختصر راؤنڈ لگایا جائے؟ 🎧",
+    tr: "Dün harika çalıştın — bugün de kısa bir tura ne dersin? 🎧",
+    ar: "لقد تدربت بجد أمس — لمَ لا تخوض جولة قصيرة اليوم أيضًا؟ 🎧"
+  },
+  "Schon {n} Tage am Stück geübt – warum nicht auch heute kurz reinlauschen? 🎧": {
+    fr: "Déjà {n} jours de suite d’entraînement — pourquoi ne pas tendre l’oreille un moment aujourd’hui aussi ? 🎧",
+    es: "Ya llevas {n} días seguidos practicando: ¿por qué no escuchar un ratito hoy también? 🎧",
+    it: "Già {n} giorni di fila di allenamento: perché non ascoltare un po’ anche oggi? 🎧",
+    pl: "Już {n} dni z rzędu ćwiczeń — może dziś też na chwilę nadstawisz ucha? 🎧",
+    uk: "Уже {n} дні поспіль із практикою — чому б не зазирнути на хвилинку і сьогодні? 🎧",
+    ur: "مسلسل {n} دن کی مشق ہو چکی ہے — کیوں نہ آج بھی تھوڑی دیر سن لیا جائے؟ 🎧",
+    tr: "Şimdiden {n} gün üst üste çalıştın — bugün de kısaca kulak kabartmaya ne dersin? 🎧",
+    ar: "لقد تدربت {n} أيام متتالية بالفعل — لمَ لا تستمع قليلًا اليوم أيضًا؟ 🎧"
+  },
+  "{n} Übungstage in Folge – deine Ohren sind im Schwung! Heute wieder 5 Minuten? 🎧": {
+    fr: "{n} jours d’entraînement d’affilée — tes oreilles sont lancées ! Encore 5 minutes aujourd’hui ? 🎧",
+    es: "{n} días seguidos practicando: ¡tus oídos están en racha! ¿5 minutos hoy también? 🎧",
+    it: "{n} giorni di pratica di fila: il tuo orecchio è in piena forma! Altri 5 minuti oggi? 🎧",
+    pl: "{n} dni ćwiczeń z rzędu — Twoje ucho jest w gazie! Dziś znów 5 minut? 🎧",
+    uk: "{n} днів практики поспіль — твій слух у чудовому ритмі! Сьогодні знову 5 хвилин? 🎧",
+    ur: "مسلسل {n} دن مشق — آپ کے کان خوب روانی میں ہیں! آج پھر 5 منٹ؟ 🎧",
+    tr: "Üst üste {n} çalışma günü — kulağın harika bir ivme yakaladı! Bugün yine 5 dakika? 🎧",
+    ar: "{n} أيام تدريب متتالية — أذنك في أفضل حال! هل نخصص 5 دقائق اليوم أيضًا؟ 🎧"
+  },
+  "Stark, dass du gestern eine Prüfung gemeistert hast! Heute ganz entspannt ein paar Klänge? 🎧": {
+    fr: "Bravo pour ton examen d’hier ! Aujourd’hui, quelques sons tout en douceur ? 🎧",
+    es: "¡Genial haber superado un examen ayer! ¿Hoy unos sonidos sin prisas? 🎧",
+    it: "Fantastico aver affrontato un esame ieri! Oggi qualche suono in pieno relax? 🎧",
+    pl: "Świetnie, że wczoraj zmierzyłeś się z egzaminem! Dziś na luzie kilka dźwięków? 🎧",
+    uk: "Чудово, що вчора ти пройшов іспит! Сьогодні зовсім спокійно послухаємо кілька звуків? 🎧",
+    ur: "کل امتحان مکمل کرنے پر شاباش! آج بالکل پرسکون انداز میں چند سُر سنیں؟ 🎧",
+    tr: "Dün bir sınavı tamamlaman harika! Bugün tamamen rahat birkaç tınıya ne dersin? 🎧",
+    ar: "رائع أنك خضت اختبارًا أمس! ما رأيك ببضع نغمات هادئة اليوم؟ 🎧"
+  },
+  "Deine Tagesrunde gestern war klasse – Lust, auch heute kurz die Ohren zu spitzen? 🎧": {
+    fr: "Super séance du jour hier — envie de tendre l’oreille quelques minutes aujourd’hui aussi ? 🎧",
+    es: "Tu ronda diaria de ayer fue genial: ¿te apetece afinar el oído un momento hoy también? 🎧",
+    it: "Il tuo giro del giorno di ieri è stato ottimo: ti va di tendere l’orecchio anche oggi? 🎧",
+    pl: "Twoja wczorajsza runda dnia była świetna — masz ochotę dziś też nadstawić ucha? 🎧",
+    uk: "Твоє вчорашнє щоденне коло було чудовим — нашорошимо вуха на кілька хвилин і сьогодні? 🎧",
+    ur: "کل کا روزانہ راؤنڈ شاندار تھا — کیا آج بھی تھوڑی دیر توجہ سے سننا چاہیں گے؟ 🎧",
+    tr: "Dünkü günlük turun harikaydı — bugün de kısaca kulak kabartmak ister misin? 🎧",
+    ar: "جولتك اليومية أمس كانت رائعة — هل تود الإنصات لدقائق اليوم أيضًا؟ 🎧"
+  },
+  "Gestern lief’s rund bei „{topic}“ – heute Lust auf eine kleine Zugabe? 🎧": {
+    fr: "« {topic} » a bien roulé hier — envie d’un petit rappel aujourd’hui ? 🎧",
+    es: "Ayer «{topic}» salió genial: ¿te apetece un pequeño bis hoy? 🎧",
+    it: "Ieri «{topic}» è andato alla grande: ti va un piccolo bis oggi? 🎧",
+    pl: "Wczoraj świetnie szło z „{topic}” — masz dziś ochotę na mały bis? 🎧",
+    uk: "Учора «{topic}» пішло як по маслу — хочеш сьогодні невеликий біс? 🎧",
+    ur: "کل «{topic}» خوب چلا — کیا آج مختصر سا دوبارہ مزہ لینا چاہیں گے؟ 🎧",
+    tr: "Dün “{topic}” harika gitti — bugün kısa bir bis ister misin? 🎧",
+    ar: "سار موضوع «{topic}» بسلاسة أمس — هل تود جولة إضافية قصيرة اليوم؟ 🎧"
+  },
+  "Gestern warst du richtig im Hör-Flow! Lust, heute noch ein paar Klänge dranzuhängen? 🎧": {
+    fr: "Tu étais vraiment dans le rythme hier ! Envie d’ajouter quelques sons aujourd’hui ? 🎧",
+    es: "¡Ayer estuviste totalmente en sintonía! ¿Te apetece sumar unos sonidos más hoy? 🎧",
+    it: "Ieri eri davvero nel pieno del flusso d’ascolto! Ti va di aggiungere qualche suono oggi? 🎧",
+    pl: "Wczoraj byłeś w świetnym rytmie słuchania! Masz ochotę dorzucić dziś kilka dźwięków? 🎧",
+    uk: "Учора ти був у справжньому потоці слухання! Додамо ще кілька звуків сьогодні? 🎧",
+    ur: "کل آپ سننے کی بہترین روانی میں تھے! کیا آج چند مزید سُر جوڑنا چاہیں گے؟ 🎧",
+    tr: "Dün tam bir dinleme akışındaydın! Bugün birkaç tını daha eklemek ister misin? 🎧",
+    ar: "كنت في انسجام رائع مع الاستماع أمس! هل تود إضافة بضع نغمات اليوم؟ 🎧"
+  },
+  "Schön, dass du gestern kurz reingehört hast – Lust auf die nächste kleine Runde heute? 🎧": {
+    fr: "Sympa d’avoir pris un moment d’écoute hier — partant pour une petite séance aujourd’hui ? 🎧",
+    es: "Qué bien que escucharas un ratito ayer: ¿te animas a otra pequeña ronda hoy? 🎧",
+    it: "Bello che ieri tu abbia ascoltato un po’: ti va un altro breve giro oggi? 🎧",
+    pl: "Fajnie, że wczoraj zajrzałeś na chwilę — masz dziś ochotę na kolejną krótką rundę? 🎧",
+    uk: "Класно, що вчора ти ненадовго зазирнув — хочеш ще одне маленьке коло сьогодні? 🎧",
+    ur: "اچھا لگا کہ آپ نے کل تھوڑی دیر سنا — کیا آج اگلے مختصر راؤنڈ کے لیے تیار ہیں؟ 🎧",
+    tr: "Dün kısaca kulak kabartman çok güzeldi — bugün bir sonraki kısa tura ne dersin? 🎧",
+    ar: "جميل أنك استمعت قليلًا أمس — هل تود خوض جولة قصيرة أخرى اليوم؟ 🎧"
+  },
+  "Gestern kurz bei „{topic}“ reingelauscht – Lust, heute entspannt weiterzumachen? 🎧": {
+    fr: "Tu as exploré « {topic} » hier — envie de continuer tranquillement aujourd’hui ? 🎧",
+    es: "Ayer te asomaste a «{topic}»: ¿te apetece seguir con calma hoy? 🎧",
+    it: "Ieri hai sbirciato «{topic}»: ti va di proseguire con calma oggi? 🎧",
+    pl: "Wczoraj zajrzałeś do „{topic}” — masz dziś ochotę spokojnie pójść dalej? 🎧",
+    uk: "Учора ти зазирнув у «{topic}» — продовжимо спокійно сьогодні? 🎧",
+    ur: "کل آپ نے «{topic}» کی جھلک دیکھی — کیا آج آرام سے آگے بڑھنا چاہیں گے؟ 🎧",
+    tr: "Dün “{topic}” konusuna kısaca göz attın — bugün sakince devam etmek ister misin? 🎧",
+    ar: "تعرّفت قليلًا على «{topic}» أمس — هل تود المتابعة بهدوء اليوم؟ 🎧"
+  },
+  "Gestern ein paar Töne, heute wieder ein paar – so lernt dein Gehör am liebsten. 🎧": {
+    fr: "Quelques notes hier, quelques-unes aujourd’hui — c’est ainsi que ton oreille apprend le mieux. 🎧",
+    es: "Unas notas ayer, otras hoy: así es como mejor aprende tu oído. 🎧",
+    it: "Qualche nota ieri, qualcuna oggi: è così che il tuo orecchio impara più volentieri. 🎧",
+    pl: "Kilka dźwięków wczoraj, kilka dzisiaj — tak Twoje ucho uczy się najchętniej. 🎧",
+    uk: "Кілька звуків учора, ще кілька сьогодні — саме так твій слух вчиться найкраще. 🎧",
+    ur: "کل چند سُر، آج پھر چند سُر — آپ کا کان اسی طرح سب سے بہتر سیکھتا ہے۔ 🎧",
+    tr: "Dün birkaç nota, bugün yine birkaç tane — kulağın en çok böyle öğrenmeyi sever. 🎧",
+    ar: "بضع نغمات أمس وبضع أخرى اليوم — هكذا تتعلّم أذنك بأفضل شكل. 🎧"
+  },
+  "Deine Ohren hatten kurz Verschnaufpause – Lust auf eine kleine Runde heute? 🎧": {
+    fr: "Tes oreilles ont eu un petit moment de repos — envie d’une courte séance aujourd’hui ? 🎧",
+    es: "Tus oídos tuvieron un breve respiro: ¿te apetece una pequeña ronda hoy? 🎧",
+    it: "Le tue orecchie hanno avuto una breve pausa: ti va un piccolo giro oggi? 🎧",
+    pl: "Twoje uszy miały krótką chwilę wytchnienia — masz dziś ochotę na małą rundę? 🎧",
+    uk: "Твої вуха трохи перепочили — хочеш сьогодні коротке коло? 🎧",
+    ur: "آپ کے کانوں نے تھوڑا آرام کر لیا — کیا آج ایک مختصر راؤنڈ ہو جائے؟ 🎧",
+    tr: "Kulakların kısa bir nefes aldı — bugün küçük bir tura ne dersin? 🎧",
+    ar: "أخذت أذنك استراحة قصيرة — هل تود جولة صغيرة اليوم؟ 🎧"
+  },
+  "Neulich lief „{topic}“ bei dir – Lust, heute gemütlich anzuknüpfen? 🎧": {
+    fr: "Tu as récemment travaillé « {topic} » — envie de reprendre tranquillement aujourd’hui ? 🎧",
+    es: "Hace poco practicaste «{topic}»: ¿te apetece retomarlo con calma hoy? 🎧",
+    it: "Di recente ti sei dedicato a «{topic}»: ti va di riprendere con calma oggi? 🎧",
+    pl: "Niedawno ćwiczyłeś „{topic}” — masz dziś ochotę spokojnie do tego wrócić? 🎧",
+    uk: "Нещодавно ти займався «{topic}» — хочеш сьогодні спокійно продовжити? 🎧",
+    ur: "حال ہی میں آپ نے «{topic}» کیا تھا — کیا آج آرام سے وہیں سے آگے بڑھیں؟ 🎧",
+    tr: "Geçenlerde “{topic}” çalışmıştın — bugün rahatça kaldığın yerden devam etmek ister misin? 🎧",
+    ar: "تدربت مؤخرًا على «{topic}» — هل تود استكماله بهدوء اليوم؟ 🎧"
+  },
+  "Ein kurzer Hör-Impuls zwischendurch? Deine Ohren merken sich mehr, als du denkst. 🎧": {
+    fr: "Un petit élan d’écoute entre deux ? Tes oreilles retiennent plus que tu ne le crois. 🎧",
+    es: "¿Un breve impulso auditivo de paso? Tus oídos recuerdan más de lo que crees. 🎧",
+    it: "Un piccolo stimolo d’ascolto al volo? Le tue orecchie ricordano più di quanto pensi. 🎧",
+    pl: "Krótki impuls dla słuchu w przerwie? Twoje uszy zapamiętują więcej, niż myślisz. 🎧",
+    uk: "Короткий імпульс для слуху між справами? Твої вуха запам’ятовують більше, ніж здається. 🎧",
+    ur: "درمیان میں سننے کی ایک مختصر جھلک؟ آپ کے کان آپ کے اندازے سے زیادہ یاد رکھتے ہیں۔ 🎧",
+    tr: "Arada kısa bir dinleme kıvılcımı? Kulakların düşündüğünden çok daha fazlasını hatırlar. 🎧",
+    ar: "دفعة استماع قصيرة بين مشاغلك؟ أذنك تتذكر أكثر مما تظن. 🎧"
+  },
+  "Ein paar ruhige Tage gehören dazu! Lust, heute wieder kurz reinzulauschen? 🎧": {
+    fr: "Quelques jours de calme font partie du chemin ! Envie de revenir écouter un peu aujourd’hui ? 🎧",
+    es: "¡Unos días tranquilos forman parte del camino! ¿Te apetece volver a escuchar hoy? 🎧",
+    it: "Qualche giorno di pausa fa parte del percorso! Ti va di tornare ad ascoltare un po’ oggi? 🎧",
+    pl: "Kilka spokojnych dni też jest potrzebne! Masz dziś ochotę znów na chwilę posłuchać? 🎧",
+    uk: "Кілька спокійних днів — це частина шляху! Хочеш сьогодні знову трохи послухати? 🎧",
+    ur: "چند پرسکون دن اس سفر کا حصہ ہیں! کیا آج پھر تھوڑی دیر سننا چاہیں گے؟ 🎧",
+    tr: "Birkaç sakin gün bu yolculuğun parçası! Bugün yeniden kısaca kulak kabartmak ister misin? 🎧",
+    ar: "بضعة أيام هادئة جزء طبيعي من الرحلة! هل تود العودة للاستماع قليلًا اليوم؟ 🎧"
+  },
+  "Kein Druck, kein Aufholen – 5 entspannte Minuten reichen, und deine Ohren sind wieder da. 🎧": {
+    fr: "Aucune pression, rien à rattraper — 5 minutes détendues et tes oreilles sont de retour. 🎧",
+    es: "Sin presión ni nada que recuperar: 5 minutos relajados y tus oídos vuelven al ritmo. 🎧",
+    it: "Nessuna pressione, niente da recuperare: bastano 5 minuti rilassati per rimettere in moto l’orecchio. 🎧",
+    pl: "Bez presji i nadrabiania — 5 spokojnych minut wystarczy, by Twoje ucho znów było w rytmie. 🎧",
+    uk: "Без тиску й наздоганянь — 5 спокійних хвилин, і твій слух знову в строю. 🎧",
+    ur: "کوئی دباؤ نہیں، کچھ پورا کرنے کی فکر نہیں — 5 پرسکون منٹ اور آپ کے کان پھر تیار۔ 🎧",
+    tr: "Baskı yok, telafi derdi yok — 5 rahat dakika yeter, kulakların hemen ritme döner. 🎧",
+    ar: "بلا ضغط ولا تعويض — 5 دقائق هادئة وتعود أذنك للانسجام فورًا. 🎧"
+  },
+  "Wie wär’s nach ein paar ruhigen Tagen mit einer gemütlichen Runde „{topic}“? 🎧": {
+    fr: "Après quelques jours calmes, que dirais-tu d’une séance tranquille de « {topic} » ? 🎧",
+    es: "Tras unos días tranquilos, ¿qué tal una ronda agradable de «{topic}»? 🎧",
+    it: "Dopo qualche giorno di calma, che ne dici di un giro rilassato di «{topic}»? 🎧",
+    pl: "Po kilku spokojnych dniach — może przyjemna runda „{topic}”? 🎧",
+    uk: "Після кількох тихих днів — як щодо затишного кола «{topic}»? 🎧",
+    ur: "چند پرسکون دنوں کے بعد «{topic}» کا ایک آرام دہ راؤنڈ کیسا رہے گا؟ 🎧",
+    tr: "Birkaç sakin günün ardından rahat bir “{topic}” turuna ne dersin? 🎧",
+    ar: "بعد بضعة أيام هادئة، ما رأيك بجولة لطيفة في «{topic}»؟ 🎧"
+  },
+  "Pause tut dem Gehör oft richtig gut – Lust zu hören, was sich gesetzt hat? 🎧": {
+    fr: "Une pause fait souvent beaucoup de bien à l’oreille — curieux d’entendre ce qui s’est ancré ? 🎧",
+    es: "Descansar suele sentarle genial al oído: ¿te pica la curiosidad por ver qué ha madurado? 🎧",
+    it: "Una pausa fa spesso benissimo all’orecchio: curioso di sentire cosa si è sedimentato? 🎧",
+    pl: "Przerwa często świetnie służy słuchowi — ciekaw, co już się utrwaliło? 🎧",
+    uk: "Пауза часто йде слуху на користь — цікаво почути, що вже встигло закріпитися? 🎧",
+    ur: "وقفہ اکثر سماعت کے لیے بہت اچھا ہوتا ہے — دیکھنا چاہیں گے کہ کیا پختہ ہو چکا ہے؟ 🎧",
+    tr: "Mola kulağa çoğu zaman çok iyi gelir — neler oturdu diye duymak ister misin? 🎧",
+    ar: "الاستراحة تفيد الأذن كثيرًا — هل تود اكتشاف ما ترسّخ في سمعك؟ 🎧"
+  },
+  "Meine Waschbär-Ohren sind hellwach – Lust auf ein ganz entspanntes Wiederhören? 🎧": {
+    fr: "Mes oreilles de raton laveur sont bien réveillées — partant pour des retrouvailles sonores tout en douceur ? 🎧",
+    es: "Mis orejas de mapache están bien despiertas: ¿te apetece un reencuentro musical relajado? 🎧",
+    it: "Le mie orecchie da procione sono belle sveglie: ti va un ritorno all’ascolto in pieno relax? 🎧",
+    pl: "Moje uszy szopa są w pełnej gotowości — masz ochotę na zupełnie spokojny powrót do dźwięków? 🎧",
+    uk: "Мої вуха єнота вже нашорошені — як щодо зовсім спокійного повернення до звуків? 🎧",
+    ur: "میرے ریکون کان پوری طرح چوکنا ہیں — کیا بالکل پرسکون واپسی کے لیے تیار ہیں؟ 🎧",
+    tr: "Rakun kulaklarım dimdik ayakta — tamamen rahat bir yeniden kavuşmaya ne dersin? 🎧",
+    ar: "أذنا الراكون لديّ صاغيتان تمامًا — ما رأيك بعودة هادئة جدًا إلى الاستماع؟ 🎧"
+  },
+  "Auch nach einer längeren Pause finden deine Ohren schnell wieder rein – 3 Minuten reichen. 🎧": {
+    fr: "Même après une plus longue pause, tes oreilles reprennent vite leurs repères — 3 minutes suffisent. 🎧",
+    es: "Incluso tras una pausa larga, tus oídos recuperan rápido el hilo: con 3 minutos basta. 🎧",
+    it: "Anche dopo una pausa più lunga, le tue orecchie ritrovano subito il filo: bastano 3 minuti. 🎧",
+    pl: "Nawet po dłuższej przerwie Twoje ucho szybko wraca na właściwe tory — wystarczą 3 minuty. 🎧",
+    uk: "Навіть після довшої паузи твій слух швидко повертається в ритм — вистачить 3 хвилин. 🎧",
+    ur: "طویل وقفے کے بعد بھی آپ کے کان جلدی دوبارہ روانی میں آ جاتے ہیں — 3 منٹ کافی ہیں۔ 🎧",
+    tr: "Uzun bir aradan sonra bile kulakların çabucak alışır — 3 dakika yeter. 🎧",
+    ar: "حتى بعد استراحة طويلة، تستعيد أذنك إيقاعها بسرعة — تكفي 3 دقائق. 🎧"
+  },
+  "Kein Punktestand, kein Stress: Einfach Play drücken und ein paar vertrauten Klängen lauschen. 🎧": {
+    fr: "Pas de score, pas de stress : appuie juste sur Lecture et écoute quelques sons familiers. 🎧",
+    es: "Sin puntuación ni estrés: solo pulsa Reproducir y escucha unos sonidos familiares. 🎧",
+    it: "Nessun punteggio, nessuno stress: premi Play e ascolta qualche suono familiare. 🎧",
+    pl: "Bez punktów i bez stresu: po prostu wciśnij Odtwórz i posłuchaj znajomych dźwięków. 🎧",
+    uk: "Без балів і стресу: просто тисни «Слухати» й насолодися знайомими звуками. 🎧",
+    ur: "نہ کوئی اسکور، نہ کوئی تناؤ: بس پلے دبائیں اور چند مانوس سُر سنیں۔ 🎧",
+    tr: "Puan yok, stres yok: sadece Çal’a bas ve birkaç tanıdık tınıya kulak ver. 🎧",
+    ar: "بلا نقاط ولا توتر: اضغط تشغيل فقط واستمع لبضع نغمات مألوفة. 🎧"
+  },
+  "Schön, wenn du mal wieder reinschaust – deine Tagesrunde wartet ganz geduldig auf dich. 🎧": {
+    fr: "Toujours ravi quand tu repasses — ta séance du jour t’attend patiemment. 🎧",
+    es: "Siempre alegra verte volver: tu ronda diaria te espera con toda la paciencia. 🎧",
+    it: "È sempre bello quando ripassi: il tuo giro del giorno ti aspetta con pazienza. 🎧",
+    pl: "Zawsze miło, gdy znowu zaglądasz — Twoja runda dnia cierpliwie na Ciebie czeka. 🎧",
+    uk: "Завжди приємно, коли ти повертаєшся — твоє щоденне коло терпляче чекає на тебе. 🎧",
+    ur: "آپ کی واپسی ہمیشہ خوشی دیتی ہے — آپ کا روزانہ راؤنڈ صبر سے منتظر ہے۔ 🎧",
+    tr: "Tekrar uğradığında hep çok güzel oluyor — günlük turun seni sabırla bekliyor. 🎧",
+    ar: "يسعدنا دائمًا عودتك — جولتك اليومية تنتظرك بكل صبر. 🎧"
+  },
+  "Dein Wochenziel ({goal} Tage) hast du schon geschafft – heute nur ganz nach Lust und Laune? 🎧": {
+    fr: "Tu as déjà atteint ton objectif hebdo ({goal} jours) — aujourd’hui, c’est uniquement si le cœur t’en dit ! 🎧",
+    es: "Ya cumpliste tu meta semanal ({goal} días): hoy solo si te apetece disfrutar un rato. 🎧",
+    it: "Hai già raggiunto il tuo obiettivo settimanale ({goal} giorni): oggi solo se ne hai voglia! 🎧",
+    pl: "Cel tygodniowy ({goal} dni) już osiągnięty — dziś tylko wtedy, gdy masz ochotę! 🎧",
+    uk: "Ти вже досяг тижневої цілі ({goal} дн.) — сьогодні лише за бажанням! 🎧",
+    ur: "آپ اپنا ہفتہ وار ہدف ({goal} دن) پورا کر چکے ہیں — آج صرف اپنے شوق کے لیے؟ 🎧",
+    tr: "Haftalık hedefine ({goal} gün) şimdiden ulaştın — bugün tamamen keyfine göre! 🎧",
+    ar: "لقد حققت هدفك الأسبوعي ({goal} أيام) بالفعل — اليوم للمتعة فقط متى شئت! 🎧"
+  },
+  "Nur noch 1 Tag bis zu deinem Wochenziel ({done}/{goal}) – deine Ohren schaffen das im Vorbeigehen! 🎧": {
+    fr: "Plus qu’1 jour pour atteindre ton objectif hebdo ({done}/{goal}) — tes oreilles vont y arriver sans effort ! 🎧",
+    es: "Solo falta 1 día para tu meta semanal ({done}/{goal}): ¡tus oídos lo logran sin esfuerzo! 🎧",
+    it: "Manca solo 1 giorno al tuo obiettivo settimanale ({done}/{goal}): le tue orecchie ce la fanno in un attimo! 🎧",
+    pl: "Został już tylko 1 dzień do celu tygodniowego ({done}/{goal}) — Twoje uszy zrobią to z łatwością! 🎧",
+    uk: "Лишився всього 1 день до тижневої цілі ({done}/{goal}) — твої вуха впораються граючи! 🎧",
+    ur: "آپ کے ہفتہ وار ہدف ({done}/{goal}) میں صرف 1 دن باقی ہے — آپ کے کان یہ آسانی سے کر لیں گے! 🎧",
+    tr: "Haftalık hedefine sadece 1 gün kaldı ({done}/{goal}) — kulakların bunu kolayca başarır! 🎧",
+    ar: "بقي يوم واحد فقط على هدفك الأسبوعي ({done}/{goal}) — أذنك ستنجزه بكل سهولة! 🎧"
+  },
+  "Diese Woche schon {done} von {goal} Tagen geschafft – noch ein ruhiger Baustein für dein Wochenziel? 🎧": {
+    fr: "Déjà {done} jours sur {goal} cette semaine — prêt pour une autre étape sereine vers ton objectif ? 🎧",
+    es: "Ya llevas {done} de {goal} días esta semana: ¿un paso tranquilo más hacia tu meta? 🎧",
+    it: "Questa settimana già {done} giorni su {goal}: pronto per un altro passo tranquillo verso l’obiettivo? 🎧",
+    pl: "W tym tygodniu już {done} z {goal} dni za Tobą — jeszcze jeden spokojny krok do celu? 🎧",
+    uk: "Цього тижня вже {done} із {goal} днів позаду — ще один спокійний крок до цілі? 🎧",
+    ur: "اس ہفتے {goal} میں سے {done} دن مکمل ہو چکے ہیں — ہدف کی طرف ایک اور پرسکون قدم؟ 🎧",
+    tr: "Bu hafta şimdiden {done}/{goal} gün tamam — hedefine bir sakin adım daha atalım mı? 🎧",
+    ar: "أنجزت بالفعل {done} من أصل {goal} أيام هذا الأسبوع — هل نخطو خطوة هادئة أخرى نحو هدفك؟ 🎧"
+  },
+  "Frischer Start fürs Wochenziel ({goal} Tage) – wie wär’s heute mit dem ersten kleinen Baustein? 🎧": {
+    fr: "Nouveau départ pour ton objectif hebdo ({goal} jours) — prêt pour la première petite étape aujourd’hui ? 🎧",
+    es: "Nuevo comienzo para tu meta semanal ({goal} días): ¿qué tal el primer pequeño paso hoy? 🎧",
+    it: "Nuovo inizio per il tuo obiettivo settimanale ({goal} giorni): che ne dici del primo piccolo passo oggi? 🎧",
+    pl: "Świeży start dla celu tygodniowego ({goal} dni) — może dziś pierwszy mały krok? 🎧",
+    uk: "Свіжий старт для тижневої цілі ({goal} дн.) — як щодо першого маленького кроку сьогодні? 🎧",
+    ur: "ہفتہ وار ہدف ({goal} دن) کی نئی شروعات — آج پہلا چھوٹا قدم کیسا رہے گا؟ 🎧",
+    tr: "Haftalık hedefin ({goal} gün) için taze bir başlangıç — bugün ilk küçük adıma ne dersin? 🎧",
+    ar: "بداية جديدة لهدفك الأسبوعي ({goal} أيام) — ما رأيك بأول خطوة صغيرة اليوم؟ 🎧"
+  },
+  "Deine erste Stufe sitzt schon sicher im Ohr – Lust, heute den nächsten Klang zu entdecken? 🎧": {
+    fr: "Ton premier niveau est déjà bien ancré — envie de découvrir le prochain son aujourd’hui ? 🎧",
+    es: "Tu primer nivel ya está bien asentado: ¿listo para descubrir el siguiente sonido hoy? 🎧",
+    it: "Il tuo primo livello è già ben saldo: pronto a scoprire il prossimo suono oggi? 🎧",
+    pl: "Twój pierwszy poziom jest już pewnie opanowany — masz dziś ochotę odkryć kolejne brzmienie? 🎧",
+    uk: "Твій перший рівень уже впевнено закріплено — відкриємо наступне звучання сьогодні? 🎧",
+    ur: "آپ کا پہلا درجہ مضبوطی سے ذہن میں بیٹھ چکا ہے — کیا آج اگلا سُر دریافت کریں؟ 🎧",
+    tr: "İlk seviyen şimdiden kulağına oturdu — bugün bir sonraki tınıyı keşfetmeye ne dersin? 🎧",
+    ar: "أول مستوى ترسّخ في أذنك بثقة — هل تود استكشاف النغمة التالية اليوم؟ 🎧"
+  },
+  "Schon {n} Stufen sicher im Ohr – dein Fortschritt kann sich hören lassen! Lust auf die nächste Runde? 🎧": {
+    fr: "Déjà {n} niveaux maîtrisés — tes progrès s’entendent vraiment ! Prêt pour la prochaine séance ? 🎧",
+    es: "Ya dominas {n} niveles: ¡tu progreso se nota de verdad! ¿Listo para la siguiente ronda? 🎧",
+    it: "Già {n} livelli sicuri nell’orecchio: i tuoi progressi si fanno sentire! Pronto per il prossimo giro? 🎧",
+    pl: "Już {n} poziomów pewnie w uchu — Twoje postępy robią wrażenie! Gotowy na kolejną rundę? 🎧",
+    uk: "Уже {n} рівнів упевнено засвоєно — твій прогрес вражає! Готовий до наступного кола? 🎧",
+    ur: "آپ {n} درجے پختگی سے سیکھ چکے ہیں — آپ کی پیش رفت واقعی قابلِ دید ہے! اگلے راؤنڈ کے لیے تیار ہیں؟ 🎧",
+    tr: "Şimdiden {n} seviye kulağında sağlam — ilerlemen gerçekten duyuluyor! Sıradaki tura var mısın? 🎧",
+    ar: "أتقنت بالفعل {n} مستويات — تقدّمك يستحق الإعجاب حقًا! هل أنت مستعد للجولة التالية؟ 🎧"
+  },
+  "Schon {n} Übungstage gesammelt – genau diese kleinen Schritte machen dein Gehör so stark. 🎧": {
+    fr: "Déjà {n} jours d’entraînement cumulés — ce sont ces petits pas qui rendent ton oreille si solide. 🎧",
+    es: "Ya sumas {n} días de práctica: justo estos pequeños pasos fortalecen tanto tu oído. 🎧",
+    it: "Già {n} giorni di pratica raccolti: sono proprio questi piccoli passi a rendere forte il tuo orecchio. 🎧",
+    pl: "Już {n} dni ćwiczeń na koncie — właśnie te małe kroki tak wzmacniają Twój słuch. 🎧",
+    uk: "Уже {n} днів практики у скарбничці — саме ці маленькі кроки роблять твій слух таким сильним. 🎧",
+    ur: "آپ {n} مشقی دن جمع کر چکے ہیں — یہی چھوٹے قدم آپ کی سماعت کو مضبوط بناتے ہیں۔ 🎧",
+    tr: "Şimdiden {n} çalışma günü biriktirdin — kulağını asıl güçlendiren işte bu küçük adımlar. 🎧",
+    ar: "جمعت بالفعل {n} أيام تدريب — هذه الخطوات الصغيرة هي ما يجعل أذنك قوية فعلًا. 🎧"
+  },
+  "Mehr als {n} Aufgaben hast du schon gelöst – deine Ohren leisten ganze Arbeit! Lust auf ein paar neue Klänge? 🎧": {
+    fr: "Tu as déjà résolu plus de {n} exercices — tes oreilles font un travail remarquable ! Envie de nouveaux sons ? 🎧",
+    es: "Ya has resuelto más de {n} ejercicios: ¡tus oídos hacen un gran trabajo! ¿Unos sonidos nuevos hoy? 🎧",
+    it: "Hai già risolto più di {n} esercizi: le tue orecchie fanno un lavoro splendido! Ti va qualche nuovo suono? 🎧",
+    pl: "Rozwiązałeś już ponad {n} zadań — Twoje uszy wykonują świetną robotę! Masz ochotę na nowe dźwięki? 🎧",
+    uk: "Ти вже розв’язав понад {n} завдань — твій слух працює чудово! Хочеш кілька нових звуків? 🎧",
+    ur: "آپ {n} سے زیادہ مشقیں حل کر چکے ہیں — آپ کے کان کمال کر رہے ہیں! چند نئے سُر سنیں؟ 🎧",
+    tr: "Şimdiden {n}’den fazla soru çözdün — kulakların harika iş çıkarıyor! Birkaç yeni tınıya ne dersin? 🎧",
+    ar: "حللت بالفعل أكثر من {n} تمرين — أذنك تقوم بعمل رائع! هل تود سماع بعض النغمات الجديدة؟ 🎧"
+  },
+  "Schon {n} Tagesrunden geschafft – deine Ohren lieben diese kleinen Hörpausen. 🎧": {
+    fr: "Déjà {n} séances du jour terminées — tes oreilles adorent ces petites pauses musicales. 🎧",
+    es: "Ya completaste {n} rondas diarias: a tus oídos les encantan estas pequeñas pausas musicales. 🎧",
+    it: "Già {n} giri del giorno completati: le tue orecchie adorano queste brevi pause d’ascolto. 🎧",
+    pl: "Już {n} rund dnia za Tobą — Twoje uszy uwielbiają te krótkie przerwy na słuchanie. 🎧",
+    uk: "Уже {n} щоденних кіл позаду — твої вуха обожнюють ці короткі звукові паузи. 🎧",
+    ur: "آپ {n} روزانہ راؤنڈ مکمل کر چکے ہیں — آپ کے کانوں کو یہ مختصر وقفے بہت پسند ہیں۔ 🎧",
+    tr: "Şimdiden {n} günlük tur tamamladın — kulakların bu kısa dinleme molalarına bayılıyor. 🎧",
+    ar: "أنهيت بالفعل {n} جولات يومية — أذنك تحب هذه الاستراحات الصوتية القصيرة. 🎧"
+  },
+  "Schon {n} Meilensteine gesammelt – Lust, heute gemütlich weiterzulauschen? 🎧": {
+    fr: "Déjà {n} étapes franchies — envie de continuer à écouter tranquillement aujourd’hui ? 🎧",
+    es: "Ya reuniste {n} hitos: ¿te apetece seguir escuchando con calma hoy? 🎧",
+    it: "Già {n} traguardi raggiunti: ti va di continuare ad ascoltare con calma oggi? 🎧",
+    pl: "Masz już {n} kamieni milowych — masz dziś ochotę spokojnie posłuchać dalej? 🎧",
+    uk: "Уже зібрано {n} віх — продовжимо сьогодні спокійно слухати? 🎧",
+    ur: "آپ {n} سنگِ میل حاصل کر چکے ہیں — کیا آج آرام سے سننا جاری رکھیں؟ 🎧",
+    tr: "Şimdiden {n} dönüm noktası topladın — bugün rahatça dinlemeye devam etmek ister misin? 🎧",
+    ar: "جمعت بالفعل {n} إنجازات — هل تود مواصلة الاستماع بهدوء اليوم؟ 🎧"
+  },
+  "Eine sichere Stufe bei „{topic}“ freut sich aufs kurze Auffrischen – 5 Minuten reichen. 🎧": {
+    fr: "Un niveau acquis en « {topic} » serait ravi d’une petite révision — 5 minutes suffisent. 🎧",
+    es: "Un nivel ya dominado en «{topic}» agradece un breve repaso: con 5 minutos basta. 🎧",
+    it: "Un livello sicuro di «{topic}» è pronto per un breve ripasso: bastano 5 minuti. 🎧",
+    pl: "Opanowany poziom w „{topic}” chętnie się krótko odświeży — wystarczy 5 minut. 🎧",
+    uk: "Закріплений рівень у «{topic}» радий короткому освіженню — достатньо 5 хвилин. 🎧",
+    ur: "«{topic}» کا ایک پختہ درجہ مختصر دہرائی کے لیے تیار ہے — 5 منٹ کافی ہیں۔ 🎧",
+    tr: "“{topic}” konusunda sağlam bir seviye kısa bir tazeleme bekliyor — 5 dakika yeter. 🎧",
+    ar: "مستوى متقن في «{topic}» جاهز لمراجعة سريعة — تكفي 5 دقائق. 🎧"
+  },
+  "Waschbär-Tipp: Schon zwei Minuten genaues Hinhören bringen dein Ohr weiter. 🎧": {
+    fr: "Astuce de raton laveur : même deux minutes d’écoute attentive font progresser ton oreille. 🎧",
+    es: "Consejo de mapache: incluso dos minutos de escucha atenta hacen avanzar tu oído. 🎧",
+    it: "Consiglio da procione: anche solo due minuti di ascolto attento fanno crescere il tuo orecchio. 🎧",
+    pl: "Wskazówka szopa: już dwie minuty uważnego słuchania rozwijają Twoje ucho. 🎧",
+    uk: "Порада єнота: навіть дві хвилини уважного слухання рухають твій слух уперед. 🎧",
+    ur: "ریکون مشورہ: محض دو منٹ غور سے سننا بھی آپ کی سماعت کو آگے بڑھاتا ہے۔ 🎧",
+    tr: "Rakun ipucu: iki dakikalık dikkatli bir dinleme bile kulağını ileri taşır. 🎧",
+    ar: "نصيحة الراكون: حتى دقيقتان من الإنصات الدقيق تطوّران أذنك للأمام. 🎧"
+  },
+  "Kurz abschalten und nur dem Klang folgen – deine Tagesrunde steht bereit. 🎧": {
+    fr: "Déconnecte un instant et suis simplement le son — ta séance du jour est prête. 🎧",
+    es: "Desconecta un momento y déjate llevar por el sonido: tu ronda diaria está lista. 🎧",
+    it: "Stacca un attimo e segui solo il suono: il tuo giro del giorno è pronto. 🎧",
+    pl: "Wyłącz się na chwilę i podążaj tylko za dźwiękiem — Twoja runda dnia jest gotowa. 🎧",
+    uk: "Відпочинь хвилинку й просто йди за звуком — твоє щоденне коло вже готове. 🎧",
+    ur: "تھوڑی دیر سب بھول کر صرف سُر کے ساتھ بہیں — آپ کا روزانہ راؤنڈ تیار ہے۔ 🎧",
+    tr: "Kısa bir mola ver ve sadece tınıyı takip et — günlük turun hazır. 🎧",
+    ar: "افصل قليلًا واتبع الصوت وحده — جولتك اليومية جاهزة. 🎧"
+  },
   "Benachrichtigungen sind deaktiviert. Du kannst sie jederzeit in den Geräte-Einstellungen erlauben.": {
     fr: "Les notifications sont désactivées. Vous pouvez les autoriser à tout moment dans les réglages de l’appareil.",
     es: "Las notificaciones están desactivadas. Puedes activarlas en cualquier momento en los ajustes del dispositivo.",

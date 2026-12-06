@@ -287,9 +287,14 @@ function syncDroneView() {
 
   const toggleBtn = document.getElementById("droneToggleBtn");
   if (toggleBtn) {
-    toggleBtn.textContent = running
+    const label = running
       ? droneText("drone.stopBtn", "■ Bordun stoppen")
       : droneText("drone.startBtn", "▶ Bordun starten");
+    if (typeof setDockActionButtonContent === "function") {
+      setDockActionButtonContent(toggleBtn, label);
+    } else {
+      toggleBtn.textContent = label;
+    }
     toggleBtn.classList.toggle("is-playing", running);
     toggleBtn.setAttribute("aria-pressed", String(running));
   }

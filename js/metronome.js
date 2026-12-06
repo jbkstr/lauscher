@@ -103,9 +103,14 @@ function syncMetronomeTransportUI() {
   const playBtn = document.getElementById("metroPlayStopBtn");
   const running = Boolean(state.metronome?.running);
   if (playBtn) {
-    playBtn.textContent = running
+    const label = running
       ? tr("■ Metronom stoppen", "■ Stop Metronome")
       : tr("▶ Metronom starten", "▶ Start Metronome");
+    if (typeof setDockActionButtonContent === "function") {
+      setDockActionButtonContent(playBtn, label);
+    } else {
+      playBtn.textContent = label;
+    }
     playBtn.classList.toggle("is-playing", running);
     playBtn.classList.toggle("btn-stop", running);
   }

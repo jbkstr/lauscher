@@ -295,6 +295,30 @@ print(f"  → Version {marketing} (Build {build}) in project.pbxproj")
 PYEOF
 fi
 
+# App-Icon (1024×1024, RGB ohne Alpha) in den iOS-Asset-Katalog übernehmen
+APPICON_SRC="$REPO_ROOT/design/app-icon-ios-1024.png"
+APPICON_SET="$TARGET_DIR/ios/App/App/Assets.xcassets/AppIcon.appiconset"
+if [ -f "$APPICON_SRC" ] && [ -d "$APPICON_SET" ]; then
+  cp "$APPICON_SRC" "$APPICON_SET/AppIcon-512@2x.png"
+  cat > "$APPICON_SET/Contents.json" <<'EOF'
+{
+  "images" : [
+    {
+      "filename" : "AppIcon-512@2x.png",
+      "idiom" : "universal",
+      "platform" : "ios",
+      "size" : "1024x1024"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}
+EOF
+  echo "  → App-Icon (1024×1024) in AppIcon.appiconset übernommen"
+fi
+
 echo "4/4 • Synchronisiere Capacitor → iOS …"
 npx cap sync ios
 

@@ -3021,25 +3021,38 @@ function stopPlayback(options = {}) {
   }
 }
 
-// Einfarbige Vektor-Icons für den Haupt-Transportknopf (.dock-action-btn) – exakt zentriert statt schief sitzender Unicode-Glyphen
-const NOTATION_HINT_ICON_SVG = '<svg class="dock-btn-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.2h6"/><path d="M10 20.5h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.6.9.6 1.4v2h6v-2c0-.5.1-1 .6-1.4A6 6 0 0 0 12 3Z" fill="currentColor" fill-opacity="0.18"/></svg>';
-const DOCK_PLAY_ICON_SVG = '<svg class="dock-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
-const DOCK_STOP_ICON_SVG = '<svg class="dock-btn-icon" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="2.6"/></svg>';
-const DOCK_PAUSE_ICON_SVG = '<svg class="dock-btn-icon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="14" y="4" width="4.5" height="16" rx="1.4"/></svg>';
+// Einfarbige Vektor-Icons für den Haupt-Transportknopf (.dock-action-btn) – exakt zentriert statt schief sitzender Unicode-/Emoji-Glyphen
+const NOTATION_HINT_ICON_SVG = '<svg class="dock-btn-icon dock-btn-icon-lead" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.2h6"/><path d="M10 20.5h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.6.9.6 1.4v2h6v-2c0-.5.1-1 .6-1.4A6 6 0 0 0 12 3Z" fill="currentColor" fill-opacity="0.18"/></svg>';
+const DOCK_PLAY_ICON_SVG = '<svg class="dock-btn-icon dock-btn-icon-lead" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+const DOCK_STOP_ICON_SVG = '<svg class="dock-btn-icon dock-btn-icon-lead" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="4.5" y="4.5" width="15" height="15" rx="2.6"/></svg>';
+const DOCK_PAUSE_ICON_SVG = '<svg class="dock-btn-icon dock-btn-icon-lead" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="4" width="4.5" height="16" rx="1.4"/><rect x="14" y="4" width="4.5" height="16" rx="1.4"/></svg>';
+const DOCK_NEXT_ICON_SVG = '<svg class="dock-btn-icon dock-btn-icon-trail dock-btn-icon-dir" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
+const DOCK_REFRESH_ICON_SVG = '<svg class="dock-btn-icon dock-btn-icon-lead" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.5v4.6h-4.6"/></svg>';
 
-/** Ersetzt führende Play-/Stop-/Pause-Unicode-Zeichen durch exakt zentrierte SVGs + optisch ausgerichteten Text-Span. */
-function setDockActionButtonContent(btn, rawLabel) {
+/** Ersetzt führende Play-/Stop-/Pause- oder nachgestellte Weiter-Unicode-Zeichen durch exakt zentrierte SVGs + optisch ausgerichteten Text-Span. */
+function setDockActionButtonContent(btn, rawLabel, options = null) {
   if (!btn) return;
-  const text = String(rawLabel || "");
-  if (/^\s*▶\s*/.test(text)) {
-    btn.innerHTML = `${DOCK_PLAY_ICON_SVG}<span class="dock-btn-label">${escapeHtml(text.replace(/^\s*▶\s*/, ""))}</span>`;
-  } else if (/^\s*■\s*/.test(text)) {
-    btn.innerHTML = `${DOCK_STOP_ICON_SVG}<span class="dock-btn-label">${escapeHtml(text.replace(/^\s*■\s*/, ""))}</span>`;
-  } else if (/^\s*⏸\s*/.test(text)) {
-    btn.innerHTML = `${DOCK_PAUSE_ICON_SVG}<span class="dock-btn-label">${escapeHtml(text.replace(/^\s*⏸\s*/, ""))}</span>`;
-  } else {
-    btn.innerHTML = `<span class="dock-btn-label">${escapeHtml(text)}</span>`;
+  let text = String(rawLabel || "");
+  let leadingIcon = options?.leadingIcon || "";
+  let trailingIcon = options?.trailingIcon || "";
+
+  if (!leadingIcon && /^\s*▶\s*/.test(text)) {
+    leadingIcon = DOCK_PLAY_ICON_SVG;
+    text = text.replace(/^\s*▶\s*/, "");
+  } else if (!leadingIcon && /^\s*■\s*/.test(text)) {
+    leadingIcon = DOCK_STOP_ICON_SVG;
+    text = text.replace(/^\s*■\s*/, "");
+  } else if (!leadingIcon && /^\s*⏸\s*/.test(text)) {
+    leadingIcon = DOCK_PAUSE_ICON_SVG;
+    text = text.replace(/^\s*⏸\s*/, "");
   }
+
+  if (!trailingIcon && /\s*(?:→|⏭)\s*$/.test(text)) {
+    trailingIcon = DOCK_NEXT_ICON_SVG;
+    text = text.replace(/\s*(?:→|⏭)\s*$/, "");
+  }
+
+  btn.innerHTML = `${leadingIcon}<span class="dock-btn-label">${escapeHtml(text.trim())}</span>${trailingIcon}`;
 }
 
 function updatePlayButtonUI(isPlaying) {
@@ -3058,7 +3071,7 @@ function updatePlayButtonUI(isPlaying) {
     return;
   }
   if (state.solfegeAnswered && !isPlaying && state.settings.mode === "solfege") {
-    setDockActionButtonContent(btn, tr("Nächste Abfrage ⏭", "Next Prompt ⏭"));
+    setDockActionButtonContent(btn, tr("Nächste Abfrage", "Next Prompt"), { trailingIcon: DOCK_NEXT_ICON_SVG });
     btn.classList.remove("btn-stop");
     return;
   }
@@ -3075,7 +3088,7 @@ function updatePlayButtonUI(isPlaying) {
       if (symSolved) {
         setDockActionButtonContent(btn, tr("Nächste Frage →", "Next Question →"));
       } else {
-        btn.innerHTML = `${NOTATION_HINT_ICON_SVG}<span class="dock-btn-label">${escapeHtml(tr("Hinweis", "Hint"))}</span>`;
+        setDockActionButtonContent(btn, tr("Hinweis", "Hint"), { leadingIcon: NOTATION_HINT_ICON_SVG });
       }
       btn.classList.remove("btn-stop");
     }

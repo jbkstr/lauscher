@@ -3713,6 +3713,7 @@ function saveUserProfile(profile, options = null) {
   try {
     saveCustomThemesToStorage(sanitized.customThemes);
     syncNativeStorageMirror();
+    if (typeof scheduleLocalRemindersContentRefresh === "function") scheduleLocalRemindersContentRefresh();
   } catch (_cacheErr) {}
   return true;
 }
