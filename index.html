@@ -530,13 +530,19 @@
 
       <div class="section-heading-row">
         <h2 class="section-heading" data-i18n="home.exercisesHeading">Gehörtraining &amp; Musik</h2>
-        <button id="homeExplorerBadge" type="button" class="home-explorer-badge hidden" title="Entdecker-Modus in den Einstellungen verwalten" data-i18n-title="explorer.homeBadgeTitle">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"/>
-            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
-          </svg>
-          <span id="homeExplorerBadgeLabel" data-i18n="explorer.badge">Entdecker-Modus</span>
-        </button>
+        <div class="section-heading-meta">
+          <span id="homeFocusLegend" class="home-focus-legend hidden" aria-hidden="true">
+            <span class="home-focus-legend-dot"></span>
+            <span data-i18n="home.focusLegend">Dein Fokus</span>
+          </span>
+          <button id="homeExplorerBadge" type="button" class="home-explorer-badge hidden" title="Entdecker-Modus in den Einstellungen verwalten" data-i18n-title="explorer.homeBadgeTitle">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"/>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+            </svg>
+            <span id="homeExplorerBadgeLabel" data-i18n="explorer.badge">Entdecker-Modus</span>
+          </button>
+        </div>
       </div>
 
       <div class="category-nav-list category-grid-home">
@@ -695,6 +701,10 @@
         <div class="home-extra-group" data-explorer-hide="1">
           <div class="section-heading-row">
             <h2 class="section-heading" data-i18n="home.studioHeading">Studio &amp; Mixing</h2>
+            <span id="homeStudioFocusLegend" class="home-focus-legend hidden" aria-hidden="true">
+              <span class="home-focus-legend-dot"></span>
+              <span data-i18n="home.focusLegend">Dein Fokus</span>
+            </span>
           </div>
 
           <div class="category-nav-list">

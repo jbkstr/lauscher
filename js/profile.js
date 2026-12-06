@@ -303,28 +303,66 @@ function syncHomeFocusHighlights() {
   if (!homeView) return;
 
   const focusedCats = getFocusedHomeCategories(state?.profile);
-  const topLabel = tr("Dein", "Your");
-  const bottomLabel = tr("Fokus", "Focus");
+  const focusLabel = (typeof getStaticI18nText === "function" && getStaticI18nText("home.focusLegend"))
+    || "Dein Fokus";
+  const explorerHidden = (typeof isExplorerModeEnabled === "function"
+    && isExplorerModeEnabled()
+    && typeof EXPLORER_MODE_POLICY !== "undefined")
+    ? EXPLORER_MODE_POLICY.hiddenCategories
+    : [];
+
+  const gridAccents = new Set();
+  let gridMatchCount = 0;
+  let studioMatch = false;
 
   homeView.querySelectorAll(".category-nav-card[data-open-category]").forEach(card => {
     const cat = card.dataset?.openCategory;
     const isMatch = Boolean(cat && focusedCats.has(cat));
     card.classList.toggle("is-focus-match", isMatch);
 
-    let pill = card.querySelector(".cat-focus-pill");
+    const legacyPill = card.querySelector(".cat-focus-pill");
+    if (legacyPill) legacyPill.remove();
+
+    let dot = card.querySelector(".cat-focus-dot");
     if (isMatch) {
-      if (!pill) {
-        pill = document.createElement("span");
-        pill.className = "cat-focus-pill";
+      if (!dot) {
+        dot = document.createElement("span");
+        dot.className = "cat-focus-dot";
         const chevron = card.querySelector(".cat-chevron");
-        if (chevron) card.insertBefore(pill, chevron);
-        else card.appendChild(pill);
+        if (chevron) card.insertBefore(dot, chevron);
+        else card.appendChild(dot);
       }
-      pill.innerHTML = `<span class="cat-focus-line-top">${escapeHtml(topLabel)}</span><span class="cat-focus-line-bottom"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.3l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg><span>${escapeHtml(bottomLabel)}</span></span>`;
-    } else if (pill) {
-      pill.remove();
+      dot.setAttribute("title", focusLabel);
+      dot.innerHTML = `<span class="cat-focus-dot-core" aria-hidden="true"></span><span class="visually-hidden">${escapeHtml(focusLabel)}</span>`;
+
+      const isVisible = !explorerHidden.includes(cat);
+      if (isVisible) {
+        if (card.closest(".category-grid-home")) {
+          gridMatchCount += 1;
+          if (card.classList.contains("card-accent-peach")) gridAccents.add("peach");
+          else if (card.classList.contains("card-accent-lilac")) gridAccents.add("lilac");
+          else gridAccents.add("sage");
+        } else if (cat === "production") {
+          studioMatch = true;
+        }
+      }
+    } else if (dot) {
+      dot.remove();
     }
   });
+
+  const mainLegend = document.getElementById("homeFocusLegend");
+  if (mainLegend) {
+    mainLegend.classList.toggle("hidden", gridMatchCount === 0);
+    const accent = gridAccents.size === 1 ? [...gridAccents][0] : "sage";
+    mainLegend.dataset.focusAccent = accent;
+  }
+
+  const studioLegend = document.getElementById("homeStudioFocusLegend");
+  if (studioLegend) {
+    studioLegend.classList.toggle("hidden", !(studioMatch && gridMatchCount === 0));
+    studioLegend.dataset.focusAccent = "lilac";
+  }
 }
 
 // Einstieg für neue Nutzer: Vor der ersten Übung (und ohne gemerkten Übungsstand) startet „Weiterüben“

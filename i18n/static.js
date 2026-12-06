@@ -1000,6 +1000,18 @@ registerColocatedStatic({
     tr: "Kulak Eğitimi ve Müzik",
     ar: "تدريب الأذن والموسيقى"
   },
+  "home.focusLegend": {
+    de: "Dein Fokus",
+    en: "Your focus",
+    fr: "Ton focus",
+    es: "Tu enfoque",
+    it: "Il tuo focus",
+    pl: "Twój cel",
+    uk: "Твій фокус",
+    ur: "آپ کا فوکس",
+    tr: "Odağın",
+    ar: "مجال تركيزك"
+  },
   "home.studioHeading": {
     de: "Studio & Mixing",
     en: "Studio & Mixing",

@@ -324,6 +324,8 @@ function syncExplorerModeUI() {
       tplSelect.value = "waldlichtung-light";
     }
   }
+
+  if (typeof syncHomeFocusHighlights === "function") syncHomeFocusHighlights();
 }
 
 function setExplorerMode(enabled, options = {}) {

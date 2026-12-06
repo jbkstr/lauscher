@@ -1338,11 +1338,15 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     tr: "Çalma", uk: "Грати", ur: "بجانا", ar: "العزف"
   });
 
+  const stackEnglishArpTitle = typeof isEnglishLang === "function" && isEnglishLang();
   const CHORD_TYPE_ITEMS = [
     ...CHORD_QUALITY_SECTIONS.map(sec => ({
       id: sec.mode,
       group: chordListenGroup,
       title: sec.title,
+      titleHtml: stackEnglishArpTitle && (sec.mode === "chord-arp-up" || sec.mode === "chord-arp-down")
+        ? formatStackedParenTitle(sec.title.replace(/\s+([↗↘]\))/, "\u00A0$1"))
+        : undefined,
       desc: sec.desc,
       badgeHtml: sec.badgeHtml,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
