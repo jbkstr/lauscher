@@ -13,6 +13,9 @@ Aufruf:
   python3 scripts/build-mascot-small.py replace <hd_standard_idle_03.jpg> [<datei|ordner> …]
   # nur Vorschau (bisher | neu), am Bundle ändert sich nichts
   python3 scripts/build-mascot-small.py replace <ordner> --preview vorschau.png
+  # Lücken aus BACKGROUND_HOLES (scripts/build-mascot-hd.py), die in den kleinen Posen noch weiß sind, durchsichtig
+  # machen – nur dort, der Rest der Pose bleibt unverändert (ältere Posen sind anders aufbereitet als ihr Original)
+  python3 scripts/build-mascot-small.py fix-holes [--preview vorschau.png]
 Danach python3 scripts/build-mascot-hd.py laufen lassen (HD-Bundle ordnet die neuen Posen per Bildvergleich zu).
 """
 import argparse
@@ -35,25 +38,105 @@ MOTIF = 156
 BUNDLES = {"standard": ROOT / "samples" / "mascot-bundle.js", "metal": ROOT / "samples" / "mascot-metal-bundle.js"}
 
 
-def render_small(im: Image.Image, ref: Image.Image = None, target=None) -> Image.Image:
-    """Original (weißer Hintergrund) → 168-px-Pose. ref: bisherige kleine Pose, target: Farbziel des Looks."""
+def render_small(im: Image.Image, ref: Image.Image = None, target=None, name: str = "", like_ref: bool = False) -> Image.Image:
+    """Original (weißer Hintergrund) → 168-px-Pose. ref: bisherige kleine Pose, target: Farbziel des Looks,
+    name: Posen-Name (hd_standard_idle_03) für die geprüften Lücken aus BACKGROUND_HOLES.
+    like_ref: Figur so groß und so platziert wie in ref (wie das HD-Skript) statt Motiv mittig in MOTIF px."""
+    def placement(bbox):
+        """(Skalierung, x, y) der Figur auf der 168-px-Fläche."""
+        bw, bh = bbox[2] - bbox[0], bbox[3] - bbox[1]
+        if like_ref:
+            rb = hd.alpha_bbox(ref.getchannel("A"))
+            side, x, y = hd.hd_placement(bw, bh, max(rb[2] - rb[0], rb[3] - rb[1]) / ref.width, ref)
+            return SIZE / side, x * SIZE / side, y * SIZE / side
+        sc = MOTIF / max(bw, bh)
+        return sc, (SIZE - bw * sc) / 2, (SIZE - bh * sc) / 2
+
     def hole_is_background(center, bbox):
         # eingeschlossene weiße Fläche: durchsichtig, wenn sie es in der bisherigen kleinen Pose auch ist
-        sc = MOTIF / max(bbox[2] - bbox[0], bbox[3] - bbox[1])
-        x = (center[0] - bbox[0]) * sc + (SIZE - (bbox[2] - bbox[0]) * sc) / 2
-        y = (center[1] - bbox[1]) * sc + (SIZE - (bbox[3] - bbox[1]) * sc) / 2
-        return hd.ref_alpha_at(ref, x, y) < 128
+        sc, ox, oy = placement(bbox)
+        return hd.ref_alpha_at(ref, (center[0] - bbox[0]) * sc + ox, (center[1] - bbox[1]) * sc + oy) < 128
 
-    alpha = hd.cutout(im, hole_is_background if ref is not None else None)
+    def background_points(bbox):
+        sc, ox, oy = placement(bbox)
+        return [((px / 100 * SIZE - ox) / sc + bbox[0], (py / 100 * SIZE - oy) / sc + bbox[1]) for px, py, *_ in hd.BACKGROUND_HOLES.get(name, ())]
+
+    alpha = hd.cutout(im, hole_is_background if ref is not None else None, background_points, name)
     rgba = im.convert("RGB").copy()
     rgba.putalpha(alpha)
-    fig = rgba.crop(hd.alpha_bbox(alpha))
-    scale = MOTIF / max(fig.size)
-    w, h = max(1, round(fig.width * scale)), max(1, round(fig.height * scale))
+    box = hd.alpha_bbox(alpha)
+    fig = rgba.crop(box)
+    sc, ox, oy = placement(box)
+    w, h = max(1, round(fig.width * sc)), max(1, round(fig.height * sc))
     fig = fig.convert("RGBa").resize((w, h), Image.LANCZOS).convert("RGBA")
     canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
-    canvas.paste(fig, ((SIZE - w) // 2, (SIZE - h) // 2), fig)
+    canvas.paste(fig, (round(ox), round(oy)), fig)
     return hd.color_match(canvas, ref, target=target)
+
+
+HOLE_LIGHT = 215   # fix-holes: Lücke gilt in der kleinen Pose als noch weiß ab diesem dunkelsten Farbkanal
+HOLE_DARK = 140    # … Randpixel bis zu diesem Wert bleiben unverändert (Kontur), hellere werden entmischt
+HOLE_MAX_PX = 260  # … größere helle Flächen sind keine Lücke (Bauch, Buchseite): Abbruch
+
+
+def _hole_seed(px, w, h, point):
+    """Hellster fast neutraler, deckender Pixel bis 1 px um den Punkt (Prozent der Pose) oder None."""
+    cx, cy = round(point[0] / 100 * w), round(point[1] / 100 * h)
+    best = None
+    for y in range(max(0, cy - 1), min(h, cy + 2)):
+        for x in range(max(0, cx - 1), min(w, cx + 2)):
+            r, g, b, a = px[x, y]
+            v = min(r, g, b)
+            if a > 200 and v >= HOLE_LIGHT and max(r, g, b) - v <= 40 and (best is None or v > best[0]):
+                best = (v, (x, y))
+    return best and best[1]
+
+
+def has_light_hole(im: Image.Image, point) -> bool:
+    """Ist die kleine Pose beim Punkt (Prozent der Pose, ±1 px) noch deckend hell (weiße Lücke)?"""
+    return _hole_seed(im.load(), *im.size, point) is not None
+
+
+def clear_small_hole(im: Image.Image, point) -> int:
+    """Macht die helle Lücke beim Punkt (Prozent der Pose) in der kleinen Pose durchsichtig, ohne den Rest
+    anzufassen: Kernpixel werden durchsichtig, Mischpixel am Rand zur Kontur werden entmischt (Weißanteil →
+    Durchsichtigkeit). Liefert die Pixelzahl (0 = dort ist nichts Helles); ValueError, wenn die Fläche ausläuft."""
+    px = im.load()
+    w, h = im.size
+    seed = _hole_seed(px, w, h, point)
+    if seed is None:
+        return 0
+
+    def grows(p):
+        r, g, b, a = px[p]
+        return a > 200 and min(r, g, b) >= HOLE_LIGHT and max(r, g, b) - min(r, g, b) <= 40
+
+    # helle Kernfläche (auch schräg verbunden: in 168 px sind schmale Lücken oft nur diagonale Pixelketten)
+    region, todo = {seed}, [seed]
+    while todo:
+        x, y = todo.pop()
+        for q in ((x + dx, y + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)):
+            if 0 <= q[0] < w and 0 <= q[1] < h and q not in region and grows(q):
+                region.add(q)
+                todo.append(q)
+                if len(region) > HOLE_MAX_PX:
+                    raise ValueError(f"helle Fläche bei {point} größer als {HOLE_MAX_PX} px – keine Lücke?")
+    hole = tuple(sum(px[p][i] for p in region) / len(region) for i in range(3))
+    hv = min(hole)
+    ring = {(x + dx, y + dy) for x, y in region for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    for x, y in ring:
+        if not (0 <= x < w and 0 <= y < h):
+            continue
+        r, g, b, a = px[x, y]
+        v = min(r, g, b)
+        if a == 0 or v <= HOLE_DARK:
+            continue
+        k = min(1.0, (v - HOLE_DARK) / max(1.0, hv - HOLE_DARK))  # Weißanteil des Pixels
+        if k >= 0.95:
+            px[x, y] = (r, g, b, 0)
+        else:
+            px[x, y] = tuple(max(0, min(255, round((c - k * hc) / (1 - k)))) for c, hc in zip((r, g, b), hole)) + (round(a * (1 - k)),)
+    return len(region)
 
 
 def png_uri(im: Image.Image) -> str:
@@ -182,12 +265,38 @@ def main():
     a.add_argument("files", type=Path, nargs="+")
     r = sub.add_parser("replace", help="Posen durch Neuzeichnungen (hd_<look>_<stimmung>_<nr>.*) ersetzen")
     r.add_argument("files", type=Path, nargs="+", help="Dateien oder Ordner")
-    for p in (a, r):
+    fx = sub.add_parser("fix-holes", help="noch weiße BACKGROUND_HOLES-Lücken in den kleinen Posen durchsichtig machen")
+    for p in (a, r, fx):
         p.add_argument("--preview", type=Path, help="nur Vorschau-Bild schreiben, Bundle unverändert")
     args = ap.parse_args()
 
     rows, edits = [], {}
-    if args.cmd == "add":
+    if args.cmd == "fix-holes":
+        poses = {hd.template_name(*p[:3]): p for p in hd.load_poses()}
+        unknown = sorted(set(hd.BACKGROUND_HOLES) - set(poses))
+        if unknown:
+            sys.exit("Fehler: BACKGROUND_HOLES nennt unbekannte Posen: " + ", ".join(unknown))
+        for name, points in hd.BACKGROUND_HOLES.items():
+            points = [pt[:2] for pt in points if pt[2:] != ("hd",)]
+            pool, mood, idx, uri = poses[name]
+            old = hd.pose_image(uri)
+            new = old.copy()
+            sizes = []
+            for pt in points:
+                try:
+                    sizes.append(clear_small_hole(new, pt))
+                except ValueError as err:  # kleine Pose ist dort anders gezeichnet: Punkt auslassen
+                    print(f"  übersprungen: {name}: {err}")
+                    sizes.append(0)
+            if not any(sizes):
+                continue
+            rows.append((f"{name}: {sum(1 for n in sizes if n)} Lücke(n), {sum(sizes)} px", old, new))
+            look = "standard" if pool == "std" else "metal"
+            edits.setdefault(look, []).append(("replace", mood, idx, png_uri(new), "Lücken freigestellt"))
+        if not rows:
+            print("✓ Keine kleine Pose ist an den BACKGROUND_HOLES-Punkten noch weiß.")
+            return
+    elif args.cmd == "add":
         target = look_target(args.look)
         for f in args.files:
             new = render_small(load_original(f), target=target)
@@ -206,7 +315,7 @@ def main():
                 continue
             pool, mood, idx, uri = poses[name]
             old = hd.pose_image(uri)
-            new = render_small(load_original(f), ref=old)
+            new = render_small(load_original(f), ref=old, name=name)
             rows.append((f"{name} ← {f.name}", old, new))
             look = "standard" if pool == "std" else "metal"
             edits.setdefault(look, []).append(("replace", mood, idx, png_uri(new), f.name))

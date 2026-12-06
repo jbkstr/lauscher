@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.32.0-beta-b41-6370005e34b8";
+const CACHE_NAME = "lauscher-0.32.0-beta-b41-d09509f28169";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -81,8 +81,8 @@ const PRECACHE_URLS = [
 ];
 // Lazy-Asset → inhalts-versionierter Cache-Schlüssel
 const RUNTIME_CACHE_KEYS = {
-  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=cb19f4fe4261",
-  "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=761fd01ecb34",
+  "./samples/mascot-metal-bundle.js": "./samples/mascot-metal-bundle.js?h=0a5da5bed804",
+  "./samples/mascot-hd-bundle.js": "./samples/mascot-hd-bundle.js?h=d6548249520a",
   "./samples/piano-bundle.js": "./samples/piano-bundle.js?h=af6fe2445048",
   "./samples/percussion-bundle.js": "./samples/percussion-bundle.js?h=330c2f47200a",
   "./samples/guitar-bundle.js": "./samples/guitar-bundle.js?h=6aedc8876231",

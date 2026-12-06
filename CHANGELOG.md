@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Fixed**
+- **No more white specks around Lauschebär in dark mode**: every mascot pose (standard & metal, small, HD and splash screen) was reviewed on a dark background. Small enclosed gaps that still showed the white background of the original artwork – between arms and body, inside cable and stand loops, behind instruments and the hourglass – are now transparent, while eyes, teeth, sheet music and book pages stay white.
+
 ## 0.32.0-beta (Build 41) – 2026-12-06
 
 **Added**

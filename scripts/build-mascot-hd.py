@@ -9,7 +9,8 @@ kleine Pose). Dann wird der weiße Hintergrund freigestellt, auf HD_SIZE px verk
 Die Farben werden pro Bild an die kleine Pose angeglichen (Gemini liefert hellere Ohren & Fell als der
 eingebaute Bestand), damit der Bär groß und klein gleich aussieht.
 Originale ohne passende Pose im Bundle werden übersprungen (erst per scripts/build-mascot-small.py add ins normale
-Bundle einbauen). Eingeschlossene reinweiße Flächen werden durchsichtig, wenn die kleine Pose dort durchsichtig ist.
+Bundle einbauen). Eingeschlossene reinweiße Flächen (Lücke zwischen Arm und Körper, Felder im Absperrgitter …) werden
+durchsichtig, wenn die kleine Pose dort durchsichtig ist oder die Lücke in BACKGROUND_HOLES steht (einzeln geprüft).
 Neuzeichnungen nach den Vorlagen aus scripts/export-mascot-redraw-templates.py tragen den Posen-Namen
 (hd_standard_idle_03.jpg) und werden direkt über den Namen zugeordnet.
 
@@ -41,9 +42,64 @@ HD_SIZE = 384          # Kantenlänge: reicht für ~128 CSS-px auf 3×-Displays
 WEBP_QUALITY = 86
 MATCH_MAX = 16.0       # mittlere Abweichung (0–255) bis zu der ein Original als Treffer gilt
 THUMB = 56
-HOLE_MIN_SHARE = 0.001   # eingeschlossene weiße Fläche: ab 0,1 % des Bildes prüfen (Augenweiß liegt darunter)
-HOLE_MIN_WHITE = 248     # … und nur, wenn sie fast reinweiß ist (Buchseiten, Bauch sind dunkler)
-HOLE_AUTO_SHARE = 0.001  # ohne kleine Pose als Vorbild (neue Posen): ab 0,1 % freistellen (Lücken in Pokal-Henkeln, Gitarrenständer)
+HOLE_FIND_SHARE = 0.00003  # eingeschlossene weiße Flächen ab 0,003 % des Bildes finden (für BACKGROUND_HOLES auch schmale Lücken)
+HOLE_MIN_SHARE = 0.001     # automatisch (Abgleich mit der kleinen Pose) erst ab 0,1 % – Augenweiß & Zähne liegen meist darunter,
+HOLE_MIN_WHITE = 248       # … und nur, wenn sie fast reinweiß ist (Buchseiten, Bauch sind dunkler). Kleinere Lücken: BACKGROUND_HOLES
+HOLE_AUTO_SHARE = 0.001    # ohne kleine Pose als Vorbild (neue Posen): ab 0,1 % freistellen (Lücken in Pokal-Henkeln, Gitarrenständer)
+HOLE_SEARCH = 0.01         # BACKGROUND_HOLES: Suchradius um den Punkt, in Bildbreiten
+# Einzeln geprüfte Lücken, durch die im Original der weiße Hintergrund scheint (zwischen Arm und Körper, Kabel-
+# und Ständer-Schlaufen, Stuhlbeine …). Sie werden immer durchsichtig – auch wenn die kleine Pose dort noch weiß ist
+# (dann per scripts/build-mascot-small.py fix-holes nachziehen) oder die Fläche klein bzw. nicht ganz reinweiß ist.
+# Punkte in Prozent der Pose (x, y), gleich für HD und klein. Ein drittes Element "hd" heißt: fix-holes lässt den
+# Punkt aus, weil die ältere kleine Pose dort anders gezeichnet ist (Denkblase statt Striche, andere Haltung).
+# Gewolltes Weiß (Augen, Zähne, Notenblätter, Buchseiten, Lupenglas) steht hier nicht.
+# Stand: alle Posen am 06.12.2026 einzeln auf dunklem Grund geprüft.
+BACKGROUND_HOLES = {
+    "hd_standard_idle_01": [(55.1, 54.7), (24.9, 55.0)],
+    "hd_standard_idle_02": [(55.3, 54.7)],
+    "hd_standard_idle_07": [(72.7, 67.4)],
+    "hd_standard_idle_09": [(13.6, 83.2)],
+    "hd_standard_listening_01": [(71.3, 34.4)],
+    "hd_standard_listening_03": [(43.5, 22.7), (44.7, 36.6)],
+    "hd_standard_listening_05": [(37.9, 44.9)],
+    "hd_standard_happy_06": [(10.6, 30.1)],
+    "hd_standard_happy_08": [(70.5, 24.7)],
+    "hd_standard_awaiting_05": [(71.1, 67.1), (86.3, 69.9), (92.6, 74.8), (86.9, 75.8), (87.7, 78.2)],
+    "hd_standard_awaiting_06": [(75.2, 23.1)],
+    "hd_standard_awaiting_08": [(24.6, 41.6)],
+    "hd_standard_question_04": [(34.1, 34.8), (37.8, 44.5)],
+    "hd_standard_question_05": [(38.8, 41.1)],
+    "hd_standard_question_08": [(38.4, 41.6)],
+    "hd_standard_thinking_01": [(36.7, 28.1)],
+    "hd_standard_thinking_04": [(26.0, 24.9), (59.8, 55.1)],
+    "hd_standard_thinking_05": [(33.5, 36.5, "hd"), (29.7, 36.7, "hd")],
+    "hd_standard_thinking_06": [(24.1, 34.1, "hd")],
+    "hd_standard_thinking_08": [(63.7, 38.2)],
+    "hd_standard_thinking_09": [(66.5, 42.2)],
+    "hd_metal_idle_02": [(66.1, 52.6)],
+    "hd_metal_idle_03": [(22.0, 55.5)],
+    "hd_metal_idle_04": [(37.9, 72.7)],
+    "hd_metal_idle_07": [(49.5, 64.0)],
+    "hd_metal_idle_08": [(66.1, 86.7)],
+    "hd_metal_listening_01": [(74.4, 39.8)],
+    "hd_metal_listening_03": [(72.0, 40.6), (64.0, 47.6)],
+    "hd_metal_listening_04": [(37.6, 41.4)],
+    "hd_metal_happy_03": [(46.1, 90.5), (49.8, 90.6)],
+    "hd_metal_awaiting_03": [(41.2, 89.0), (47.0, 88.9)],
+    "hd_metal_awaiting_04": [(67.1, 41.0), (66.3, 57.0), (36.1, 56.6)],
+    "hd_metal_awaiting_06": [(71.8, 58.1), (72.7, 63.0)],
+    "hd_metal_question_01": [(86.8, 36.2)],
+    "hd_metal_question_02": [(74.5, 40.9), (43.3, 42.6, "hd")],
+    "hd_metal_question_05": [(31.8, 37.8)],
+    "hd_metal_question_07": [(73.4, 41.2)],
+    "hd_metal_question_08": [(61.8, 41.2)],
+    "hd_metal_thinking_02": [(82.5, 62.7), (76.4, 65.8), (81.2, 68.4)],
+    "hd_metal_thinking_04": [(74.2, 24.6), (73.8, 37.4)],
+    "hd_metal_thinking_07": [(77.9, 77.1)],
+    "hd_metal_break_02": [(41.8, 72.6)],
+    "hd_metal_break_06": [(63.6, 92.9), (59.8, 93.5), (66.2, 93.9)],
+    "hd_metal_break_07": [(9.0, 76.7), (65.0, 93.0), (61.4, 93.7), (67.4, 94.0)],
+}
 # Startbildschirm (#startupSplash): Bär frei und groß (~240 CSS-px) → eigene, größere Fassung weniger Posen.
 # wave = Mitte der Schallwellen-Bögen neben dem lauschenden Ohr, in Prozent des Bildes (x, y).
 SPLASH_SIZE = 576
@@ -106,33 +162,50 @@ def remove_corner_watermark(alpha: Image.Image, corner: float = 0.86) -> None:
 
 
 def enclosed_white(cand: Image.Image, mn: Image.Image):
-    """Reinweiße Flächen, die vom Rand aus nicht erreichbar sind (z. B. Lücke unter dem Kopfhörerbügel,
-    Felder im Absperrgitter). Augenweiß & Glanzpunkte sind kleiner bzw. nicht so rein und bleiben außen vor.
-    Liefert [(maske in voller Größe, mittelpunkt, fläche_anteil)]."""
+    """Weiße Flächen, die vom Rand aus nicht erreichbar sind (z. B. Lücke unter dem Kopfhörerbügel, zwischen Arm
+    und Körper, Felder im Absperrgitter). Gesucht wird in höchstens 1024 px; Flächen unter HOLE_FIND_SHARE bleiben
+    außen vor. Liefert [(maske in voller Größe, mittelpunkt, fläche_anteil, mittlere_helligkeit)]."""
     w, h = cand.size
-    small = cand.resize((512, 512), Image.NEAREST)
-    mn_s = mn.resize((512, 512), Image.BOX)
-    holes, label = [], 1
-    for y in range(512):
-        for x in range(512):
-            if small.getpixel((x, y)) != 255 or label > 250:
-                continue
-            ImageDraw.floodfill(small, (x, y), label)
-            m = small.point(lambda v, lab=label: 255 if v == lab else 0)
-            label += 1
-            share = ImageStat.Stat(m).sum[0] / 255 / (512 * 512)
-            if share < HOLE_MIN_SHARE or ImageStat.Stat(mn_s, m).mean[0] < HOLE_MIN_WHITE:
-                continue
-            box = m.getbbox()
-            full = ImageChops.multiply(m.resize((w, h), Image.NEAREST).filter(ImageFilter.MaxFilter(5)), cand.point(lambda v: 255 if v == 255 else 0))
-            holes.append((full, ((box[0] + box[2]) / 2 * w / 512, (box[1] + box[3]) / 2 * h / 512), share))
+    n = min(1024, max(w, h))
+    small = cand.resize((n, n), Image.NEAREST).point(lambda v: 255 if v == 255 else 0)
+    # Startpunkte nur in Flächen, die eine Erosion überstehen (Fell-Sprenkel fallen weg, schmale Ausläufer
+    # gehören über die Flutfüllung trotzdem zur Fläche)
+    seeds = small.filter(ImageFilter.MinFilter(3))
+    mn_s = mn.resize((n, n), Image.BOX)
+    white = cand.point(lambda v: 255 if v == 255 else 0)
+    holes = []
+    while True:
+        box = seeds.getbbox()
+        if not box:
+            break
+        row = seeds.crop((box[0], box[1], box[2], box[1] + 1)).tobytes()
+        seed = (box[0] + row.index(255), box[1])
+        ImageDraw.floodfill(seeds, seed, 0)
+        if small.getpixel(seed) != 255:  # Fläche schon über eine andere Startstelle erfasst
+            continue
+        ImageDraw.floodfill(small, seed, 128)
+        share = small.histogram()[128] / (n * n)
+        if share < HOLE_FIND_SHARE:
+            ImageDraw.floodfill(small, seed, 0)
+            continue
+        m = small.point(lambda v: 255 if v == 128 else 0)
+        ImageDraw.floodfill(small, seed, 0)
+        b = m.getbbox()
+        # nur im Umfeld der Fläche auf volle Größe bringen und um 2 px weiten (Kante zur Kontur)
+        fb = (max(0, int(b[0] * w / n) - 4), max(0, int(b[1] * h / n) - 4), min(w, -(-b[2] * w // n) + 4), min(h, -(-b[3] * h // n) + 4))
+        part = m.resize((w, h), Image.NEAREST).crop(fb).filter(ImageFilter.MaxFilter(5))
+        full = Image.new("L", (w, h), 0)
+        full.paste(ImageChops.multiply(part, white.crop(fb)), fb[:2])
+        holes.append((full, ((b[0] + b[2]) / 2 * w / n, (b[1] + b[3]) / 2 * h / n), share, ImageStat.Stat(mn_s, m).mean[0]))
     return holes
 
 
-def cutout(im: Image.Image, hole_is_background=None):
+def cutout(im: Image.Image, hole_is_background=None, background_points=None, label: str = ""):
     """Weißen, mit dem Rand verbundenen Hintergrund freistellen (helle Flächen in der Figur bleiben).
     Eingeschlossene reinweiße Flächen werden ebenfalls durchsichtig, wenn hole_is_background(mitte, figur_bbox)
-    zustimmt (HD: dort ist auch die kleine Pose durchsichtig); ohne Prüffunktion ab HOLE_AUTO_SHARE Bildanteil."""
+    zustimmt (HD: dort ist auch die kleine Pose durchsichtig); ohne Prüffunktion ab HOLE_AUTO_SHARE Bildanteil.
+    background_points(figur_bbox) liefert Punkte in Original-Pixeln (aus BACKGROUND_HOLES): Die weiße Fläche dort
+    wird immer durchsichtig."""
     w, h = im.size
     mn = ImageChops.darker(ImageChops.darker(im.getchannel("R"), im.getchannel("G")), im.getchannel("B"))
     cand = mn.point(lambda v: 255 if v >= 232 else 0)
@@ -143,9 +216,20 @@ def cutout(im: Image.Image, hole_is_background=None):
     alpha = cand.point(lambda v: 0 if v == 128 else 255)
     remove_corner_watermark(alpha)
     bbox = alpha_bbox(alpha)
-    for mask, center, share in enclosed_white(cand, mn):
-        if (hole_is_background(center, bbox) if hole_is_background else share >= HOLE_AUTO_SHARE):
+    points = background_points(bbox) if background_points else []
+    r = HOLE_SEARCH * w
+    hit = set()
+    for mask, center, share, white in enclosed_white(cand, mn):
+        near = [i for i, (x, y) in enumerate(points) if mask.crop((round(x - r), round(y - r), round(x + r), round(y + r))).getbbox()]
+        hit.update(near)
+        if hole_is_background:
+            auto = share >= HOLE_MIN_SHARE and hole_is_background(center, bbox)
+        else:
+            auto = share >= HOLE_AUTO_SHARE
+        if near or (auto and white >= HOLE_MIN_WHITE):
             alpha.paste(0, mask=mask)
+    for i in sorted(set(range(len(points))) - hit):
+        print(f"  Warnung: {label} – BACKGROUND_HOLES-Punkt Nr. {i + 1} trifft keine weiße Fläche.")
     # weißen Saum entfernen: Maske minimal schrumpfen, dann weich auslaufen lassen
     k = max(3, round(w / 700) * 2 + 1)
     return alpha.filter(ImageFilter.MinFilter(k)).filter(ImageFilter.GaussianBlur(w / 1400))
@@ -214,13 +298,17 @@ def hd_placement(fig_w: int, fig_h: int, fill: float, ref: Image.Image):
     return side, clampi(round(cx - fig_w / 2), 0, side - fig_w), clampi(round(bottom - fig_h), 0, side - fig_h)
 
 
-def render_hd(im: Image.Image, fill: float, ref: Image.Image, size: int = HD_SIZE, quality: int = WEBP_QUALITY) -> bytes:
+def render_hd(im: Image.Image, fill: float, ref: Image.Image, size: int = HD_SIZE, quality: int = WEBP_QUALITY, name: str = "") -> bytes:
     def hole_is_background(center, bbox):
         side, x, y = hd_placement(bbox[2] - bbox[0], bbox[3] - bbox[1], fill, ref)
         sc = ref.width / side
         return ref_alpha_at(ref, (center[0] - bbox[0] + x) * sc, (center[1] - bbox[1] + y) * sc) < 128
 
-    alpha = cutout(im, hole_is_background)
+    def background_points(bbox):
+        side, x, y = hd_placement(bbox[2] - bbox[0], bbox[3] - bbox[1], fill, ref)
+        return [(px / 100 * side - x + bbox[0], py / 100 * side - y + bbox[1]) for px, py, *_ in BACKGROUND_HOLES.get(name, ())]
+
+    alpha = cutout(im, hole_is_background, background_points, name)
     rgba = im.copy()
     rgba.putalpha(alpha)
     fig = rgba.crop(alpha_bbox(alpha))
@@ -341,12 +429,12 @@ def main():
     for key in sorted(best, key=lambda k: (k[0], MOODS.index(k[1]), k[2])):
         e = best[key]
         im = ImageOps.exif_transpose(Image.open(e["file"])).convert("RGB")
-        webp = render_hd(im, e["fill"], pose_image(e["uri"]))
-        total += len(webp)
         name = template_name(e["pool"], e["mood"], e["idx"])
+        webp = render_hd(im, e["fill"], pose_image(e["uri"]), name=name)
+        total += len(webp)
         label = f"{name} ← {e['file'].name}"
         if name in SPLASH_POSES:
-            big = render_hd(im, e["fill"], pose_image(e["uri"]), SPLASH_SIZE, SPLASH_WEBP_QUALITY)
+            big = render_hd(im, e["fill"], pose_image(e["uri"]), SPLASH_SIZE, SPLASH_WEBP_QUALITY, name)
             splash[e["pool"]].append((label, "data:image/webp;base64," + base64.b64encode(big).decode("ascii"), SPLASH_POSES[name]["wave"]))
         out[e["pool"]][e["mood"]].append((label, "data:image/webp;base64," + base64.b64encode(webp).decode("ascii")))
 
