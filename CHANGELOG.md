@@ -2,6 +2,12 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.35.1-beta (Build 46) – 2026-12-06
+
+**Improved**
+- **Cleaner Quick Start exercise rows (My account & Home)**: moved the “Up next” / “Start” badge underneath the exercise title alongside the level details so exercise names have plenty of room and wrap cleanly at word boundaries instead of squeezing mid-word on narrow phone screens.
+- **Balanced icon & label centering in the bottom bar**: the icon and text inside the main play/next button are now centred together as one unified group with equal breathing room on both sides, while staying centred in the bar even when the loop button is hidden.
+
 ## 0.35.0-beta (Build 45) – 2026-12-06
 
 **Added**
