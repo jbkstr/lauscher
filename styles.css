@@ -33224,14 +33224,12 @@ button.account-row:focus-visible {
   max-width: 100%;
   line-height: 1;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
 }
 
 [data-lang="ur"] #appBottomBar .dock-action-btn .dock-btn-label,
 [data-lang="ar"] #appBottomBar .dock-action-btn .dock-btn-label {
   line-height: 1.35;
-  overflow: visible;
 }
 
 /* iOS/WebKit ohne ascent-override & ohne text-box-trim: Andika-Versalien liegen ~0,052 em zu tief → sanft anheben */
