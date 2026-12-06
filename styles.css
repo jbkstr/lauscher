@@ -4619,23 +4619,26 @@ input, textarea, select, [contenteditable="true"] {
   }
 }
 
-/* Übungsbühne: Lauschebär als ruhiger Eck-Sticker mit fester Ankergröße pro Geräteklasse
-   (64 px App, 96 px Tablet/Web; sanft über die obere linke Ecke geklebt, Stanzkante sublinear skaliert).
-   Erst bei sehr knapper Bühnenhöhe (≤ 94 px) wandert er nach innen.
-   Nur #centralStageCard (nicht Einsingen, „… treffen“ oder Stereobild).
+/* Übungs- & Sing-Bühne: Lauschebär als ruhiger Eck-Sticker mit fester Ankergröße pro Geräteklasse
+   (64 px App, 96 px Tablet/Web bzw. 80 px bei Intervall-Grafik & Nachsingen; sanft über die obere
+   linke Ecke geklebt, Stanzkante sublinear skaliert).
+   Erst bei sehr knapper Bühnenhöhe wandert er sanft in die Karte.
+   Gilt einheitlich für #centralStageCard (außer Stereobild) und #warmupStageCard (Singen).
    Rand bewusst nicht in Theme-Farbe (Sticker = Papier): hell Weiß mit feiner Kontur, damit er auch über
    der weißen Karte ausgestanzt wirkt; dunkel gedämpftes Elfenbein statt grellem Weiß-Halo. */
-#centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+#centralStageCard:not(.is-soundstage),
+#warmupStageCard {
   overflow: visible;
 }
 
 /* Noten-Partikel bleiben wie bisher in der Karte */
-#centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-burst-layer {
+#centralStageCard:not(.is-soundstage) > .stage-burst-layer {
   overflow: hidden;
   border-radius: inherit;
 }
 
-#centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot,
+#centralStageCard:not(.is-soundstage) > .stage-mascot,
+#warmupStageCard > .stage-mascot,
 #stageMascotWrap.is-landscape-docked {
   --stage-sticker-edge: #fff;
   --stage-sticker-edge-w: 1.9px;
@@ -4653,7 +4656,8 @@ input, textarea, select, [contenteditable="true"] {
     drop-shadow(0 var(--stage-sticker-shadow-y) var(--stage-sticker-shadow-blur) var(--stage-sticker-shadow));
 }
 
-#centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+#centralStageCard:not(.is-soundstage) > .stage-mascot,
+#warmupStageCard > .stage-mascot {
   width: 64px;
   height: 64px;
   top: -0.85rem;
@@ -4661,7 +4665,9 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-sub,
-:root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main {
+:root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main,
+:root:not([data-stage-sticker="off"]) #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+:root:not([data-stage-sticker="off"]) #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
   padding-inline: 3.5rem;
 }
 
@@ -4669,22 +4675,30 @@ input, textarea, select, [contenteditable="true"] {
   padding-inline: 3.25rem;
 }
 
+:root:not([data-stage-sticker="off"]) #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-syllable-main {
+  padding-inline: 2.6rem;
+  box-sizing: border-box;
+}
+
 /* auch die nur-dunklen Themes (Metal, Mitternacht, Klangkosmos) und dunkle eigene Themes setzen data-appearance="dark" */
-:root[data-appearance="dark"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot,
+:root[data-appearance="dark"] #centralStageCard:not(.is-soundstage) > .stage-mascot,
+:root[data-appearance="dark"] #warmupStageCard > .stage-mascot,
 :root[data-appearance="dark"] #stageMascotWrap.is-landscape-docked {
   --stage-sticker-edge: #E6DED0;
   --stage-sticker-outline: rgba(0, 0, 0, 0.3);
   --stage-sticker-shadow: rgba(0, 0, 0, 0.45);
 }
 
-[dir="rtl"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot,
+[dir="rtl"] #centralStageCard:not(.is-soundstage) > .stage-mascot,
+[dir="rtl"] #warmupStageCard > .stage-mascot,
 [dir="rtl"] #stageMascotWrap.is-landscape-docked {
   rotate: 8deg;
 }
 
 /* Einstellung „Lauschebär-Sticker in Übungen“ aus (profile.showStageSticker, js/exercise-stage.js) */
-/* nur dort, wo er Sticker bzw. Eck-Begleiter ist; bei „… treffen“ & Stereobild gehört er zum Bühnen-Raster */
-:root[data-stage-sticker="off"] #centralStageCard:not(.is-sing-match):not(.is-soundstage) > #stageMascotWrap,
+/* blendet den Bühnen-Sticker einheitlich in Übungen, Nachsingen, Singen und Querformat-Referenzleiste aus */
+:root[data-stage-sticker="off"] #centralStageCard:not(.is-soundstage) > #stageMascotWrap,
+:root[data-stage-sticker="off"] #warmupStageCard > #warmupMascotWrap,
 :root[data-stage-sticker="off"] #stageMascotWrap.is-landscape-docked {
   display: none !important;
 }
@@ -10438,17 +10452,7 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   background: linear-gradient(160deg, var(--surface-white) 0%, var(--sage-soft) 100%);
 }
 
-.warmup-mascot {
-  width: 44px;
-  height: 42px;
-  margin-bottom: 0;
-}
-
-.warmup-mascot svg {
-  width: 44px;
-  height: 42px;
-}
-
+/* Größe & Sticker-Look von #warmupMascotWrap folgen den zentralen Eck-Sticker-Regeln */
 .warmup-stage-card .stage-sub {
   font-size: 0.62rem;
 }
@@ -10854,11 +10858,6 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
     width: 95%;
     padding: 0.68rem 0.88rem;
     gap: 0.3rem;
-  }
-  .warmup-mascot,
-  .warmup-mascot svg {
-    width: 38px;
-    height: 36px;
   }
   .warmup-step-title {
     font-size: 0.94rem;
@@ -14900,8 +14899,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   overflow: hidden;
 }
 
-/* Eck-Sticker darf auf normaler Übungsbühne sanft über die Kartenkante (und links ins .app-shell-Padding) ragen */
-:root:not([data-stage-sticker="off"]) #viewExercise > .stage-wrapper:has(> #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-detached-mascot)) {
+/* Eck-Sticker darf auf Übungs- und Sing-Bühne sanft über die Kartenkante (und links ins .app-shell-Padding) ragen */
+:root:not([data-stage-sticker="off"]) #viewExercise > .stage-wrapper:has(> #centralStageCard:not(.is-soundstage):not(.has-detached-mascot)),
+:root:not([data-stage-sticker="off"]) #viewWarmup > .warmup-stage-wrapper:has(> #warmupStageCard:not(.is-breath-step):not(.is-siren-step)) {
   overflow: visible;
   z-index: 2;
 }
@@ -14911,7 +14911,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   overflow: hidden;
 }
 
-#centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+#centralStageCard:not(.is-soundstage),
+#warmupStageCard {
   overflow: visible;
 }
 
@@ -14985,7 +14986,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     min-height: 50px;
     padding: 0.2rem 0.64rem;
   }
-  #centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage),
+  #warmupStageCard {
     overflow: hidden;
   }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot {
@@ -14994,7 +14996,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     top: 0.22rem;
     inset-inline-start: 0.36rem;
   }
-  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot,
+  #warmupStageCard > .stage-mascot {
     --stage-sticker-edge-w: 1.5px;
     --stage-sticker-shadow-y: 1.8px;
     --stage-sticker-shadow-blur: 2.2px;
@@ -15018,10 +15021,13 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     -webkit-line-clamp: 1;
   }
   :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-sub,
-  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main {
+  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main,
+  :root:not([data-stage-sticker="off"]) #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+  :root:not([data-stage-sticker="off"]) #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
     padding-inline: 2.8rem;
   }
-  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-desc {
+  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-desc,
+  :root:not([data-stage-sticker="off"]) #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-syllable-main {
     padding-inline: 2.65rem;
   }
 }
@@ -15032,7 +15038,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     padding: 0.14rem 0.6rem;
     min-height: 0;
   }
-  #centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage),
+  #warmupStageCard {
     overflow: hidden;
   }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-mascot {
@@ -15043,7 +15050,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     margin-block: auto;
     inset-inline-start: 0.36rem;
   }
-  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot,
+  #warmupStageCard > .stage-mascot {
     --stage-sticker-edge-w: 1.4px;
     --stage-sticker-shadow-y: 1.5px;
     --stage-sticker-shadow-blur: 2px;
@@ -15065,7 +15073,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     padding-inline: 2.05rem;
   }
   :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-sub,
-  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main {
+  :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main,
+  :root:not([data-stage-sticker="off"]) #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+  :root:not([data-stage-sticker="off"]) #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
     padding-inline: 2.5rem;
   }
 }
@@ -22079,23 +22089,22 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   min-height: 0;
   padding: 0.42rem 0.8rem 0.5rem;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto auto auto minmax(0, 1fr) auto;
   align-items: center;
   justify-content: stretch;
   align-content: stretch;
   text-align: start;
-  gap: 0.04rem 0.6rem;
+  gap: 0.04rem 0;
 }
 .central-stage.is-sing-match .stage-mascot {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  width: 40px;
-  height: 40px;
+  position: absolute;
   margin: 0;
+  pointer-events: none;
+  z-index: 3;
 }
 .central-stage.is-sing-match .stage-sub {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 1;
   padding-inline-end: 2.1rem;
   white-space: nowrap;
@@ -22103,7 +22112,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   text-overflow: ellipsis;
 }
 .central-stage.is-sing-match .stage-main {
-  grid-column: 2;
+  grid-column: 1;
   grid-row: 2;
   font-size: clamp(1rem, 4.4vw, 1.24rem);
   line-height: 1.14;
@@ -22113,7 +22122,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   text-overflow: ellipsis;
 }
 .central-stage.is-sing-match .stage-desc {
-  grid-column: 1 / -1;
+  grid-column: 1;
   grid-row: 3;
   font-size: 0.68rem;
   line-height: 1.2;
@@ -22122,6 +22131,11 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+:root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-sub,
+:root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-main,
+:root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-desc {
+  padding-inline-start: 3.25rem;
 }
 .central-stage.is-sing-match .stage-streak-notice {
   grid-column: 1 / -1;
@@ -22146,7 +22160,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   background: var(--surface-warm);
 }
 
-/* Bühne wird knapp: erst Beschreibung kürzen, dann Maskottchen weg, zuletzt nur Hauptzeile + Spur */
+/* Bühne wird knapp: erst Sticker nach innen & Beschreibung kürzen, dann Sticker weg, zuletzt nur Hauptzeile + Spur */
 @container exstage (max-height: 152px) {
   .central-stage.is-sing-match {
     width: 92%;
@@ -22154,9 +22168,22 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     padding: 0.3rem 0.7rem 0.36rem;
     grid-template-rows: auto auto auto minmax(0, 1fr) auto;
   }
-  .central-stage.is-sing-match .stage-mascot {
-    width: 30px;
-    height: 30px;
+  #centralStageCard.is-sing-match {
+    overflow: hidden;
+  }
+  #centralStageCard.is-sing-match > .stage-mascot {
+    --stage-sticker-edge-w: 1.5px;
+    --stage-sticker-shadow-y: 1.8px;
+    --stage-sticker-shadow-blur: 2.2px;
+    width: 42px;
+    height: 42px;
+    top: 0.22rem;
+    inset-inline-start: 0.32rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-sub,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-main,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-desc {
+    padding-inline-start: 2.65rem;
   }
   .central-stage.is-sing-match .stage-desc {
     -webkit-line-clamp: 1;
@@ -22166,13 +22193,14 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   }
 }
 @container exstage (max-height: 112px) {
-  .central-stage.is-sing-match .stage-mascot,
+  #centralStageCard.is-sing-match > .stage-mascot,
   .central-stage.is-sing-match .stage-streak-notice {
     display: none;
   }
-  .central-stage.is-sing-match .stage-sub,
-  .central-stage.is-sing-match .stage-main {
-    grid-column: 1 / -1;
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-sub,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-main,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-desc {
+    padding-inline-start: 0;
   }
 }
 @container exstage (max-height: 80px) {
@@ -23988,6 +24016,53 @@ html.is-pinch-zoomed .view-container {
     grid-row: 3 / 5;
   }
 
+  /* Im flachen Querformat sitzt die Singspur-Bühne direkt am oberen Rand: Sticker sauber innen in der Ecke */
+  #viewExercise #centralStageCard.is-sing-match {
+    overflow: hidden;
+  }
+
+  #viewExercise #centralStageCard.is-sing-match > .stage-mascot {
+    --stage-sticker-edge-w: 1.6px;
+    --stage-sticker-shadow-y: 1.8px;
+    --stage-sticker-shadow-blur: 2.4px;
+    width: 48px;
+    height: 48px;
+    top: 0.24rem;
+    inset-inline-start: 0.34rem;
+  }
+
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-sub,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-main,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-desc {
+    padding-inline-start: 3.1rem;
+  }
+
+  @container exstage (max-height: 152px) {
+    #viewExercise #centralStageCard.is-sing-match > .stage-mascot {
+      --stage-sticker-edge-w: 1.4px;
+      width: 38px;
+      height: 38px;
+      top: 0.18rem;
+      inset-inline-start: 0.28rem;
+    }
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-main,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-desc {
+      padding-inline-start: 2.45rem;
+    }
+  }
+
+  @container exstage (max-height: 112px) {
+    #viewExercise #centralStageCard.is-sing-match > .stage-mascot {
+      display: none;
+    }
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-main,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-desc {
+      padding-inline-start: 0;
+    }
+  }
+
   #viewExercise:has(> .stage-wrapper .central-stage.is-sing-match) > .bottom-dock {
     grid-row: 4 / 6;
   }
@@ -24298,6 +24373,23 @@ html.is-pinch-zoomed .view-container {
     justify-content: center;
     padding: 0.56rem 0.8rem;
     gap: 0.26rem;
+    overflow: hidden;
+  }
+
+  /* Im flachen Querformat füllt die Sing-Bühne die rechte Spalte bis oben: Sticker sauber innen in der Ecke */
+  #viewWarmup #warmupStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.7px;
+    --stage-sticker-shadow-y: 2px;
+    --stage-sticker-shadow-blur: 2.6px;
+    width: 56px;
+    height: 56px;
+    top: 0.32rem;
+    inset-inline-start: 0.4rem;
+  }
+
+  :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+  :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
+    padding-inline: 3.7rem;
   }
 
   #viewWarmup > .dock-bar {
@@ -24329,10 +24421,18 @@ html.is-pinch-zoomed .view-container {
     #viewWarmup .warmup-siren-svg {
       max-height: 54px;
     }
-    #viewWarmup .warmup-mascot,
-    #viewWarmup .warmup-mascot svg {
-      width: 30px;
-      height: 29px;
+    #viewWarmup #warmupStageCard > .stage-mascot {
+      --stage-sticker-edge-w: 1.5px;
+      --stage-sticker-shadow-y: 1.8px;
+      --stage-sticker-shadow-blur: 2.2px;
+      width: 44px;
+      height: 44px;
+      top: 0.24rem;
+      inset-inline-start: 0.34rem;
+    }
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
+      padding-inline: 3rem;
     }
     #viewWarmup .warmup-step-title {
       font-size: 0.86rem;
@@ -24356,9 +24456,13 @@ html.is-pinch-zoomed .view-container {
   }
 
   @container exstage (max-height: 236px) {
-    #viewWarmup .warmup-mascot,
+    #viewWarmup #warmupStageCard > .stage-mascot,
     #viewWarmup .warmup-stage-card .stage-sub {
       display: none;
+    }
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title,
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-syllable-main {
+      padding-inline: 0;
     }
     #viewWarmup .warmup-breath-orb-wrap {
       zoom: 0.66;
@@ -26455,10 +26559,10 @@ html.is-pinch-zoomed .view-container {
   min-height: 46px;
   padding: 0.18rem 0.56rem;
 }
-:root.no-container-queries #viewExercise.fit-3 #centralStageCard:not(.is-sing-match):not(.is-soundstage) {
+:root.no-container-queries #viewExercise.fit-3 #centralStageCard:not(.is-soundstage) {
   overflow: hidden;
 }
-:root.no-container-queries #viewExercise.fit-3 #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+:root.no-container-queries #viewExercise.fit-3 #centralStageCard:not(.is-soundstage) > .stage-mascot {
   --stage-sticker-edge-w: 1.4px;
   width: 40px;
   height: 40px;
@@ -32081,10 +32185,11 @@ button.account-row:focus-visible {
   }
 }
 
-/* Tablet & Web (ab 720×600 px): feste, ruhige Eck-Sticker-Ankergröße (96 px, HD-Posen),
-   ragt sauber links in das .app-shell-Padding und springt bei Übungswechsel/Feedback nicht mehr. */
+/* Tablet & Web (ab 720×600 px): feste, ruhige Eck-Sticker-Ankergröße (96 px Standard & Singen,
+   80 px bei Intervall-Grafik & Nachsingen; HD-Posen), ragt sauber links in das .app-shell-Padding. */
 @media (min-width: 720px) and (min-height: 600px) {
-  #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+  #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot,
+  #viewWarmup #warmupStageCard > .stage-mascot {
     --stage-sticker-edge-w: 2.2px;
     --stage-sticker-shadow-y: 3px;
     --stage-sticker-shadow-blur: 4px;
@@ -32094,13 +32199,17 @@ button.account-row:focus-visible {
     inset-inline-start: -0.95rem;
   }
   :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-sub,
-  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main {
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main,
+  :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+  :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
     padding-inline: 5.35rem;
   }
-  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-desc {
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-desc,
+  :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-syllable-main {
     padding-inline: 5.1rem;
   }
-  #viewExercise #centralStageCard.has-interval-visual > .stage-mascot {
+  #viewExercise #centralStageCard.has-interval-visual > .stage-mascot,
+  #viewExercise #centralStageCard.is-sing-match > .stage-mascot {
     --stage-sticker-edge-w: 2px;
     --stage-sticker-shadow-y: 2.6px;
     --stage-sticker-shadow-blur: 3.5px;
@@ -32114,6 +32223,40 @@ button.account-row:focus-visible {
   :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.has-interval-visual .stage-desc {
     padding-inline: 4.5rem;
   }
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-sub,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-main,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-desc {
+    padding-inline-start: 4.15rem;
+  }
+  @container exstage (max-height: 152px) {
+    #viewExercise #centralStageCard.is-sing-match {
+      overflow: hidden;
+    }
+    #viewExercise #centralStageCard.is-sing-match > .stage-mascot {
+      --stage-sticker-edge-w: 1.5px;
+      --stage-sticker-shadow-y: 1.8px;
+      --stage-sticker-shadow-blur: 2.2px;
+      width: 44px;
+      height: 44px;
+      top: 0.2rem;
+      inset-inline-start: 0.32rem;
+    }
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-main,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-desc {
+      padding-inline-start: 2.75rem;
+    }
+  }
+  @container exstage (max-height: 112px) {
+    #viewExercise #centralStageCard.is-sing-match > .stage-mascot {
+      display: none;
+    }
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-main,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-desc {
+      padding-inline-start: 0;
+    }
+  }
   /* Sicherstellen, dass der 96-px-Sticker bei 95–140 px Container-Höhe nie über die Unterkante der Karte ragt */
   @container exstage (max-height: 140px) {
     #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) {
@@ -32122,11 +32265,13 @@ button.account-row:focus-visible {
   }
   /* Erst bei extrem flacher Bühne (≤ 94 px) sanft nach innen dämpfen */
   @container exstage (max-height: 94px) {
-    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) {
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual),
+    #viewWarmup #warmupStageCard {
       min-height: 50px;
       overflow: hidden;
     }
-    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot,
+    #viewWarmup #warmupStageCard > .stage-mascot {
       --stage-sticker-edge-w: 1.6px;
       --stage-sticker-shadow-y: 1.8px;
       --stage-sticker-shadow-blur: 2.4px;
@@ -32136,18 +32281,23 @@ button.account-row:focus-visible {
       inset-inline-start: 0.28rem;
     }
     :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-sub,
-    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main {
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main,
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
       padding-inline: 3.1rem;
     }
-    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-desc {
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-desc,
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-syllable-main {
       padding-inline: 2.95rem;
     }
   }
   @container exstage (max-height: 66px) {
-    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) {
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual),
+    #viewWarmup #warmupStageCard {
       min-height: 0;
     }
-    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+    #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot,
+    #viewWarmup #warmupStageCard > .stage-mascot {
       --stage-sticker-edge-w: 1.4px;
       width: 36px;
       height: 36px;
@@ -32157,7 +32307,9 @@ button.account-row:focus-visible {
       inset-inline-start: 0.3rem;
     }
     :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-sub,
-    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main {
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main,
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
       padding-inline: 2.65rem;
     }
   }
