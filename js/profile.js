@@ -8,10 +8,14 @@ function syncMixerSliders() {
   const map = { Piano: "piano", Guitar: "guitar", Strings: "strings", Brass: "brass", Voice: "voice", Bass: "bass" };
   Object.entries(map).forEach(([label, key]) => {
     const val = Number.isFinite(state.mixer[key]) ? state.mixer[key] : 0;
+    const pct = Math.round(val * 100);
     const slider = document.getElementById(`mix${label}`);
     const valEl = document.getElementById(`val${label}`);
     if (slider) slider.value = val;
-    if (valEl) valEl.textContent = `${Math.round(val * 100)}%`;
+    if (valEl) {
+      valEl.textContent = `${pct}%`;
+      valEl.classList.toggle("is-zero", pct === 0);
+    }
   });
   if (typeof renderFreeplayInstrumentGrid === "function") {
     renderFreeplayInstrumentGrid();

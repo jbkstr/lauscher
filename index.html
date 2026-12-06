@@ -2855,12 +2855,14 @@
 
   <!-- Eigenständiges Modal: Lautstärke & Mixer -->
   <div id="mixerBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="mixerModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
+    <div class="modal-dialog mixer-dialog">
+      <div class="modal-header mixer-modal-header">
         <h3 id="mixerModalTitle" data-i18n="mixer.title">Lautstärke</h3>
-        <button id="closeMixerBtn" class="modal-close-btn">✕</button>
+        <button type="button" id="closeMixerBtn" class="modal-close-btn mixer-close-btn" aria-label="Schließen" data-i18n-aria="common.close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
-      <div class="modal-body">
+      <div class="modal-body mixer-modal-body">
         <div class="settings-section mixer-master-section">
           <h4 data-i18n="header.masterVolTitle">Master-Lautstärke</h4>
           <div class="tempo-control-row mixer-master-row">
@@ -2887,52 +2889,56 @@
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.guitar">Gitarre</span>
                 <input type="range" id="mixGuitar" min="0" max="1" step="0.05" value="0.00">
-                <span id="valGuitar" class="mixer-val">0%</span>
+                <span id="valGuitar" class="mixer-val is-zero">0%</span>
               </div>
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.strings">Streicher</span>
                 <input type="range" id="mixStrings" min="0" max="1" step="0.05" value="0.00">
-                <span id="valStrings" class="mixer-val">0%</span>
+                <span id="valStrings" class="mixer-val is-zero">0%</span>
               </div>
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.brass">Bläser</span>
                 <input type="range" id="mixBrass" min="0" max="1" step="0.05" value="0.00">
-                <span id="valBrass" class="mixer-val">0%</span>
+                <span id="valBrass" class="mixer-val is-zero">0%</span>
               </div>
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.voice">Stimme</span>
                 <input type="range" id="mixVoice" min="0" max="1" step="0.05" value="0.00">
-                <span id="valVoice" class="mixer-val">0%</span>
+                <span id="valVoice" class="mixer-val is-zero">0%</span>
               </div>
               <div class="mixer-row">
                 <span class="mixer-name" data-i18n="mixer.bass">Bass</span>
                 <input type="range" id="mixBass" min="0" max="1" step="0.05" value="0.00">
-                <span id="valBass" class="mixer-val">0%</span>
+                <span id="valBass" class="mixer-val is-zero">0%</span>
               </div>
             </div>
           </div>
 
           <div class="settings-section">
             <h4 data-i18n="mixer.presetsHeading">Mix-Presets</h4>
-            <div class="btn-group">
-              <button class="opt-btn" data-preset="duo" data-i18n="mixer.presetDuo">Duo (Klavier &amp; Gitarre)</button>
-              <button class="opt-btn" data-preset="ensemble" data-i18n="mixer.presetEnsemble">Ensemble</button>
-              <button class="opt-btn" data-preset="orchestra" data-i18n="mixer.presetOrchestra">Orchester (Streicher &amp; Bläser)</button>
-              <button class="opt-btn active" data-preset="piano" data-i18n="mixer.presetPiano">Solo Klavier (Standard)</button>
-              <button class="opt-btn opt-btn-wide" data-preset="custom" data-i18n="mixer.presetCustom">Benutzerdefiniert</button>
+            <div class="mixer-card-pad mixer-presets-card">
+              <div class="btn-group">
+                <button type="button" class="opt-btn" data-preset="duo" data-i18n="mixer.presetDuo">Duo (Klavier &amp; Gitarre)</button>
+                <button type="button" class="opt-btn" data-preset="ensemble" data-i18n="mixer.presetEnsemble">Ensemble</button>
+                <button type="button" class="opt-btn" data-preset="orchestra" data-i18n="mixer.presetOrchestra">Orchester (Streicher &amp; Bläser)</button>
+                <button type="button" class="opt-btn active" data-preset="piano" data-i18n="mixer.presetPiano">Solo Klavier (Standard)</button>
+                <button type="button" class="opt-btn opt-btn-wide" data-preset="custom" data-i18n="mixer.presetCustom">Benutzerdefiniert</button>
+              </div>
+              <p class="settings-hint mixer-preset-hint" data-i18n="mixer.presetHint">Eigene Regler-Änderungen werden als „Benutzerdefiniert“ übernommen.</p>
             </div>
-            <p class="settings-hint mixer-preset-hint" data-i18n="mixer.presetHint">Eigene Regler-Änderungen werden als „Benutzerdefiniert“ übernommen.</p>
           </div>
         </div>
 
         <div id="mixerTabReverb" class="mixer-tab-panel hidden" role="tabpanel">
           <div class="settings-section">
             <h4 data-i18n="settings.pianoSoundHeading">Raumklang &amp; Hall</h4>
-            <p class="settings-hint" data-i18n="settings.pianoSoundHint">Wähle den Raumklang und passe den Hall je Instrument an.</p>
-            <div id="pianoCharacterGroup" class="btn-group btn-group-3" role="group" aria-label="Raumcharakter" data-i18n-aria="settings.pianoCharAria">
-              <button type="button" class="opt-btn" data-piano-char="dry" aria-pressed="false" data-i18n="settings.pianoCharDry">Trocken</button>
-              <button type="button" class="opt-btn active" data-piano-char="natural" aria-pressed="true" data-i18n="settings.pianoCharNatural">Natürlich</button>
-              <button type="button" class="opt-btn" data-piano-char="concert" aria-pressed="false" data-i18n="settings.pianoCharConcert">Konzertsaal</button>
+            <div class="mixer-card-pad mixer-character-card">
+              <p class="settings-hint" data-i18n="settings.pianoSoundHint">Wähle den Raumklang und passe den Hall je Instrument an.</p>
+              <div id="pianoCharacterGroup" class="btn-group btn-group-3" role="group" aria-label="Raumcharakter" data-i18n-aria="settings.pianoCharAria">
+                <button type="button" class="opt-btn" data-piano-char="dry" aria-pressed="false" data-i18n="settings.pianoCharDry">Trocken</button>
+                <button type="button" class="opt-btn active" data-piano-char="natural" aria-pressed="true" data-i18n="settings.pianoCharNatural">Natürlich</button>
+                <button type="button" class="opt-btn" data-piano-char="concert" aria-pressed="false" data-i18n="settings.pianoCharConcert">Konzertsaal</button>
+              </div>
             </div>
           </div>
 
@@ -2943,37 +2949,37 @@
                 <span class="mixer-name" data-i18n="mixer.piano">Klavier</span>
                 <input type="range" id="pianoReverbSlider" data-reverb-slider="piano" min="0" max="100" step="2" value="24" aria-label="Instrumenten-Raumhall" data-i18n-aria="settings.pianoReverbAria">
                 <span id="pianoReverbDisplay" class="mixer-val">24%</span>
-                <button id="testPianoSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="piano" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Klavier">▶</button>
+                <button id="testPianoSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="piano" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Klavier"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.guitar">Gitarre</span>
-                <input type="range" id="reverbGuitarSlider" data-reverb-slider="guitar" min="0" max="100" step="2" value="22" aria-label="Gitarre" data-i18n-aria="mixer.guitar">
-                <span id="reverbGuitarDisplay" class="mixer-val">22%</span>
-                <button id="testGuitarSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="guitar" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Gitarre">▶</button>
+                <input type="range" id="reverbGuitarSlider" data-reverb-slider="guitar" min="0" max="100" step="2" value="28" aria-label="Gitarre" data-i18n-aria="mixer.guitar">
+                <span id="reverbGuitarDisplay" class="mixer-val">28%</span>
+                <button id="testGuitarSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="guitar" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Gitarre"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.strings">Streicher</span>
                 <input type="range" id="reverbStringsSlider" data-reverb-slider="strings" min="0" max="100" step="2" value="34" aria-label="Streicher" data-i18n-aria="mixer.strings">
                 <span id="reverbStringsDisplay" class="mixer-val">34%</span>
-                <button id="testStringsSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="strings" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Streicher">▶</button>
+                <button id="testStringsSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="strings" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Streicher"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.brass">Bläser</span>
-                <input type="range" id="reverbBrassSlider" data-reverb-slider="brass" min="0" max="100" step="2" value="26" aria-label="Bläser" data-i18n-aria="mixer.brass">
-                <span id="reverbBrassDisplay" class="mixer-val">26%</span>
-                <button id="testBrassSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="brass" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Bläser">▶</button>
+                <input type="range" id="reverbBrassSlider" data-reverb-slider="brass" min="0" max="100" step="2" value="40" aria-label="Bläser" data-i18n-aria="mixer.brass">
+                <span id="reverbBrassDisplay" class="mixer-val">40%</span>
+                <button id="testBrassSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="brass" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Bläser"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.voice">Stimme</span>
-                <input type="range" id="reverbVoiceSlider" data-reverb-slider="voice" min="0" max="100" step="2" value="30" aria-label="Stimme" data-i18n-aria="mixer.voice">
-                <span id="reverbVoiceDisplay" class="mixer-val">30%</span>
-                <button id="testVoiceSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="voice" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Stimme">▶</button>
+                <input type="range" id="reverbVoiceSlider" data-reverb-slider="voice" min="0" max="100" step="2" value="40" aria-label="Stimme" data-i18n-aria="mixer.voice">
+                <span id="reverbVoiceDisplay" class="mixer-val">40%</span>
+                <button id="testVoiceSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="voice" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Stimme"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.bass">Bass</span>
                 <input type="range" id="reverbBassSlider" data-reverb-slider="bass" min="0" max="100" step="2" value="6" aria-label="Bass" data-i18n-aria="mixer.bass">
                 <span id="reverbBassDisplay" class="mixer-val">6%</span>
-                <button id="testBassSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="bass" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Bass">▶</button>
+                <button id="testBassSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="bass" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Bass"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
             </div>
           </div>

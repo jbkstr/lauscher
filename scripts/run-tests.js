@@ -4315,6 +4315,48 @@ runTest("practiceDayLog: protokollieren, begrenzen und bereinigen", () => {
   assert.equal(clean["2026-12-06"].dailyRound, true);
 });
 
+runTest("Raumklang-Standardwerte (Natürlich & Konzertsaal) + einmalige Migration", () => {
+  const presets = getLex("STEM_REVERB_PRESETS");
+  const audioPresets = getLex("STEM_REVERB_BY_CHAR");
+  const expectedNatural = { piano: 0.24, guitar: 0.28, strings: 0.34, brass: 0.40, voice: 0.40, bass: 0.06 };
+  const expectedConcert = { piano: 0.48, guitar: 0.60, strings: 0.66, brass: 0.80, voice: 0.74, bass: 0.16 };
+  assert.deepEqual({ ...presets.natural }, expectedNatural);
+  assert.deepEqual({ ...presets.concert }, expectedConcert);
+  assert.deepEqual({ ...audioPresets.natural }, expectedNatural);
+  assert.deepEqual({ ...audioPresets.concert }, expectedConcert);
+
+  // Unveränderte Alt-Profile wandern einmalig auf die neuen Standards
+  const migratedNat = sb.sanitizeUserProfile({
+    pianoSound: {
+      character: "natural",
+      reverb: 0.24,
+      instruments: { piano: 0.24, guitar: 0.22, strings: 0.34, brass: 0.26, voice: 0.30, bass: 0.06 }
+    }
+  });
+  assert.deepEqual({ ...migratedNat.pianoSound.instruments }, expectedNatural);
+  assert.equal(migratedNat.pianoSoundDefaultV2, true);
+
+  const migratedConcert = sb.sanitizeUserProfile({
+    pianoSound: {
+      character: "concert",
+      reverb: 0.48,
+      instruments: { piano: 0.48, guitar: 0.42, strings: 0.56, brass: 0.46, voice: 0.52, bass: 0.16 }
+    }
+  });
+  assert.deepEqual({ ...migratedConcert.pianoSound.instruments }, expectedConcert);
+
+  // Manuell veränderte Werte bleiben unangetastet
+  const custom = sb.sanitizeUserProfile({
+    pianoSound: {
+      character: "natural",
+      reverb: 0.24,
+      instruments: { piano: 0.24, guitar: 0.50, strings: 0.34, brass: 0.26, voice: 0.30, bass: 0.06 }
+    }
+  });
+  assert.equal(custom.pianoSound.instruments.guitar, 0.50);
+  assert.equal(custom.pianoSound.instruments.brass, 0.26);
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

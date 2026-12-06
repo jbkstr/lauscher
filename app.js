@@ -883,8 +883,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const muteBtn = document.getElementById("masterMuteToggle");
 
   const syncMasterVolumeControls = () => {
+    const pct = Math.round(state.master.volume * 100);
     if (volSlider) volSlider.value = String(state.master.volume);
-    if (volVal) volVal.textContent = `${Math.round(state.master.volume * 100)}%`;
+    if (volVal) {
+      volVal.textContent = `${pct}%`;
+      volVal.classList.toggle("is-zero", pct === 0);
+    }
     if (muteBtn) {
       muteBtn.textContent = state.master.muted ? tr("Stumm", "Muted") : tr("An", "On");
       muteBtn.title = state.master.muted ? tr("Ton einschalten", "Unmute Audio") : tr("Stummschalten", "Mute Audio");
@@ -901,7 +905,9 @@ document.addEventListener("DOMContentLoaded", () => {
       muteBtn.title = tr("Stummschalten", "Mute Audio");
       muteBtn.classList.remove("muted");
     }
-    volVal.textContent = `${Math.round(state.master.volume * 100)}%`;
+    const pct = Math.round(state.master.volume * 100);
+    volVal.textContent = `${pct}%`;
+    volVal.classList.toggle("is-zero", pct === 0);
     await ensureAudioReady();
     audioEngine.setMasterVolume(state.master.volume, state.master.muted);
   });
@@ -1281,7 +1287,12 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById(`mix${ch}`)?.addEventListener("input", async (e) => {
       const key = ch.toLowerCase();
       state.mixer[key] = parseFloat(e.target.value);
-      document.getElementById(`val${ch}`).textContent = `${Math.round(state.mixer[key] * 100)}%`;
+      const pct = Math.round(state.mixer[key] * 100);
+      const valEl = document.getElementById(`val${ch}`);
+      if (valEl) {
+        valEl.textContent = `${pct}%`;
+        valEl.classList.toggle("is-zero", pct === 0);
+      }
       // Sobald ein Preset manuell verändert wird, automatisch "Benutzerdefiniert" aktivieren & Stand sichern
       state.customMixer = { ...state.mixer };
       state.activePreset = "custom";
@@ -1656,7 +1667,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initStartupSplash();
   const initPianoPrefs = getActivePianoSoundSettings();
   const initDroneMix = getActiveDroneMixSettings();
-  audioEngine?.setPianoSoundProfile?.(initPianoPrefs.character, initPianoPrefs.reverb);
+  audioEngine?.setPianoSoundProfile?.(initPianoPrefs.character, initPianoPrefs.instruments);
   audioEngine?.setDroneIntervalMix?.(initDroneMix.pad, initDroneMix.tone);
   if (typeof audioEngine?.preload === "function") {
     Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});

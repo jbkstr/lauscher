@@ -3073,6 +3073,10 @@ function sanitizeMetronomeMix(raw) {
 const REVERB_INSTRUMENT_KEYS = ["piano", "guitar", "strings", "brass", "voice", "bass"];
 const STEM_REVERB_PRESETS = Object.freeze({
   dry:     Object.freeze({ piano: 0.00, guitar: 0.00, strings: 0.00, brass: 0.00, voice: 0.00, bass: 0.00 }),
+  natural: Object.freeze({ piano: 0.24, guitar: 0.28, strings: 0.34, brass: 0.40, voice: 0.40, bass: 0.06 }),
+  concert: Object.freeze({ piano: 0.48, guitar: 0.60, strings: 0.66, brass: 0.80, voice: 0.74, bass: 0.16 })
+});
+const LEGACY_STEM_REVERB_PRESETS_V1 = Object.freeze({
   natural: Object.freeze({ piano: 0.24, guitar: 0.22, strings: 0.34, brass: 0.26, voice: 0.30, bass: 0.06 }),
   concert: Object.freeze({ piano: 0.48, guitar: 0.42, strings: 0.56, brass: 0.46, voice: 0.52, bass: 0.16 })
 });
@@ -3120,6 +3124,26 @@ function sanitizePianoSound(raw) {
     reverb: instruments.piano,
     instruments: instruments
   };
+}
+
+// Ältere Raumklang-Standards wandern einmalig auf die neuen Standardwerte (Merker: pianoSoundDefaultV2),
+// solange der Nutzer die Hall-Regler nicht manuell angepasst hat.
+function migratePianoSoundDefaults(raw) {
+  const ps = raw?.pianoSound;
+  if (raw?.pianoSoundDefaultV2 || !ps || typeof ps !== "object") return ps;
+  const charKey = ps.character === "concert" ? "concert" : (ps.character === "natural" ? "natural" : "");
+  const legacyMap = charKey ? LEGACY_STEM_REVERB_PRESETS_V1[charKey] : null;
+  const nextMap = charKey ? STEM_REVERB_PRESETS[charKey] : null;
+  if (!legacyMap || !nextMap) return ps;
+  const inst = (ps.instruments && typeof ps.instruments === "object") ? ps.instruments : null;
+  if (!inst) return { ...ps, instruments: { ...nextMap } };
+  const matchesLegacy = REVERB_INSTRUMENT_KEYS.every(stemKey => {
+    if (!Object.prototype.hasOwnProperty.call(inst, stemKey)) return true;
+    const num = Number(inst[stemKey]);
+    return Number.isFinite(num) && Math.abs(num - legacyMap[stemKey]) < 0.001;
+  });
+  if (!matchesLegacy) return ps;
+  return { ...ps, reverb: nextMap.piano, instruments: { ...nextMap } };
 }
 
 // Ältere Flächen-Standards (70 % bzw. 60 %) wandern einmalig auf den neuen Standard 50 % (Merker: droneMixDefaultV3).
@@ -3232,6 +3256,7 @@ function createDefaultProfile() {
     metronomeMix: sanitizeMetronomeMix(DEFAULT_METRONOME_MIX),
     metronomeSound: DEFAULT_METRONOME_SOUND,
     pianoSound: sanitizePianoSound(DEFAULT_PIANO_SOUND),
+    pianoSoundDefaultV2: true,
     droneMix: sanitizeDroneMix(DEFAULT_DRONE_MIX),
     droneMixDefaultV2: true,
     droneMixDefaultV3: true,
@@ -3568,7 +3593,8 @@ function sanitizeUserProfile(raw) {
     metronomeProfiles: metronomeProfiles,
     metronomeMix: sanitizeMetronomeMix(raw.metronomeMix),
     metronomeSound: normalizeMetronomeSoundProfile(raw.metronomeSound),
-    pianoSound: sanitizePianoSound(raw.pianoSound),
+    pianoSound: sanitizePianoSound(migratePianoSoundDefaults(raw)),
+    pianoSoundDefaultV2: true,
     droneMix: sanitizeDroneMix(migrateDroneMixDefault(raw)),
     droneMixDefaultV2: true,
     droneMixDefaultV3: true,

@@ -1351,7 +1351,10 @@ function syncPianoSoundControls() {
     const slider = sliderId ? document.getElementById(sliderId) : null;
     const display = displayId ? document.getElementById(displayId) : null;
     if (slider) slider.value = String(pct);
-    if (display) display.textContent = `${pct}%`;
+    if (display) {
+      display.textContent = `${pct}%`;
+      display.classList.toggle("is-zero", pct === 0);
+    }
   });
 
   audioEngine?.setPianoSoundProfile?.(character, instruments);
