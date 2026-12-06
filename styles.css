@@ -29199,6 +29199,196 @@ button.account-row:focus-visible {
   font-size: 0.78rem;
 }
 
+/* Kompakt-/Detail-Umschalter inline in der ersten Abschnitts-Überschrift (#viewCategory) */
+#viewCategory .cat-sec-head {
+  align-items: center;
+}
+
+#viewCategory .cat-sec-head h3 {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#viewCategory .cat-sec-head.cat-sec-head-subpage {
+  margin: 0 0 0.45rem;
+  padding: 0 0.2rem;
+}
+
+#viewCategory .cat-sec-head.cat-sec-head-subpage .subpage-section-title,
+#viewCategory .subpage-section-head-row .subpage-section-title {
+  margin: 0;
+  padding: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+#viewCategory .subpage-section-head-row {
+  margin: 0 0 0.45rem;
+  padding: 0 0.2rem;
+  gap: 0.35rem 0.6rem;
+}
+
+#viewCategory .category-details-inline-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin: 0;
+  padding: 0.18rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--raccoon-mid);
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 0.14s ease;
+}
+
+@media (hover: hover) {
+  #viewCategory .category-details-inline-toggle:hover {
+    color: var(--raccoon-dark);
+  }
+}
+
+#viewCategory .category-details-inline-toggle:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+#viewCategory .category-details-inline-toggle.is-active {
+  color: var(--sage-strong);
+}
+
+#viewCategory .category-details-mini-switch {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 20px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  transition: background-color 0.16s ease;
+}
+
+#viewCategory .category-details-mini-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  inset-inline-start: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--surface-white);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 0.16s ease;
+}
+
+#viewCategory .category-details-inline-toggle.is-active .category-details-mini-switch {
+  background: var(--sage-strong);
+}
+
+#viewCategory .category-details-inline-toggle.is-active .category-details-mini-switch::after {
+  transform: translateX(14px);
+}
+
+[dir="rtl"] #viewCategory .category-details-inline-toggle.is-active .category-details-mini-switch::after {
+  transform: translateX(-14px);
+}
+
+#viewCategory .category-type-meta-compact {
+  flex: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--raccoon-muted);
+  white-space: nowrap;
+  text-align: end;
+}
+
+#viewCategory.show-category-details .category-type-meta-compact {
+  display: none;
+}
+
+/* Standard-Kompaktansicht (Details aus): nur Kachel, Titel, kompakte Stufenzahl & Chevron */
+#viewCategory:not(.show-category-details) .category-page-content {
+  gap: 1.05rem;
+}
+
+#viewCategory:not(.show-category-details) .cat-sec-head,
+#viewCategory:not(.show-category-details) .subpage-section-head-row,
+#viewCategory:not(.show-category-details) .subpage-section-title {
+  margin-bottom: 0.42rem;
+}
+
+#viewCategory:not(.show-category-details) .cat-sec-head.cat-sec-head-subpage .subpage-section-title,
+#viewCategory:not(.show-category-details) .subpage-section-head-row .subpage-section-title {
+  margin-bottom: 0;
+}
+
+#viewCategory:not(.show-category-details) .category-type-desc,
+#viewCategory:not(.show-category-details) .category-type-meta,
+#viewCategory:not(.show-category-details) .subpage-section-desc,
+#viewCategory:not(.show-category-details) .node-sub {
+  display: none;
+}
+
+#viewCategory:not(.show-category-details) .category-type-card,
+#viewCategory:not(.show-category-details) .subpage-node-btn,
+#viewCategory:not(.show-category-details) .category-footer-row {
+  min-height: 52px;
+  padding: 0.56rem 0.9rem;
+  gap: 0.68rem;
+}
+
+#viewCategory:not(.show-category-details) .category-footer-row.category-help-btn {
+  min-height: 50px;
+  padding-top: 0.54rem;
+  padding-bottom: 0.54rem;
+}
+
+#viewCategory:not(.show-category-details) .node-circle,
+#viewCategory:not(.show-category-details) .category-footer-tile {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 10px;
+  font-size: 0.74rem;
+}
+
+#viewCategory:not(.show-category-details) .node-circle svg,
+#viewCategory:not(.show-category-details) .category-footer-tile svg {
+  width: 18px;
+  height: 18px;
+}
+
+#viewCategory:not(.show-category-details) .node-circle.node-circle-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+#viewCategory:not(.show-category-details) .node-circle.node-circle-compact.node-circle-nowrap {
+  font-size: 0.58rem;
+}
+
+#viewCategory:not(.show-category-details) .node-circle.node-circle-dir .node-dir-arrow svg {
+  width: 11px;
+  height: 11px;
+}
+
+#viewCategory:not(.show-category-details) .node-circle.node-circle-dir .node-dir-word {
+  font-size: 0.6rem;
+}
+
+@media (max-width: 360px) {
+  #viewCategory .category-type-meta-compact {
+    font-size: 0.68rem;
+  }
+}
+
 /* Sonder-Steuerungen auf Unterseiten (Notenlesen, Freie Auswahl, Solfège, Singen/MIDI Richtung) */
 #viewCategory .notation-key-toolbar,
 #viewCategory .notation-key-collapse {

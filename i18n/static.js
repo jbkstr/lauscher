@@ -7852,6 +7852,66 @@ registerColocatedStatic({
     tr: "Zor çiftler ve kutucuklardaki durum",
     ar: "الأزواج الصعبة والتقدم على البطاقات"
   },
+  "settings.categoryDetails": {
+    de: "Beschreibungen auf Auswahlseiten",
+    en: "Descriptions on selection pages",
+    fr: "Descriptions sur les pages de choix",
+    es: "Descripciones en las páginas de selección",
+    it: "Descrizioni nelle pagine di scelta",
+    pl: "Opisy na stronach wyboru",
+    uk: "Описи на сторінках вибору",
+    ur: "انتخاب کے صفحات پر تفصیلات",
+    tr: "Seçim sayfalarında açıklamalar",
+    ar: "الأوصاف في صفحات الاختيار"
+  },
+  "settings.categoryDetailsShortSub": {
+    de: "Erklärtexte bei Übungen & Stufen direkt anzeigen",
+    en: "Show explanations on exercise & level lists",
+    fr: "Afficher les explications sur les listes d’exercices",
+    es: "Mostrar explicaciones en ejercicios y niveles",
+    it: "Mostra le spiegazioni su esercizi e livelli",
+    pl: "Pokazuj objaśnienia przy ćwiczeniach i poziomach",
+    uk: "Показувати пояснення біля вправ і рівнів",
+    ur: "مشقوں اور سطحوں کے ساتھ وضاحت دکھائیں",
+    tr: "Alıştırma ve seviye açıklamalarını doğrudan göster",
+    ar: "إظهار الشروحات مباشرة في قوائم التمارين والمستويات"
+  },
+  "category.detailsLabel": {
+    de: "Details",
+    en: "Details",
+    fr: "Détails",
+    es: "Detalles",
+    it: "Dettagli",
+    pl: "Szczegóły",
+    uk: "Деталі",
+    ur: "تفصیلات",
+    tr: "Detay",
+    ar: "التفاصيل"
+  },
+  "category.exerciseTypesHeading": {
+    de: "Aufgabentypen",
+    en: "Exercise Types",
+    fr: "Types d’exercices",
+    es: "Tipos de ejercicio",
+    it: "Tipi di esercizio",
+    pl: "Rodzaje ćwiczeń",
+    uk: "Типи вправ",
+    ur: "مشق کی اقسام",
+    tr: "Alıştırma türleri",
+    ar: "أنواع التمارين"
+  },
+  "category.detailsToggleAria": {
+    de: "Beschreibungen auf Auswahlseiten ein- oder ausblenden",
+    en: "Show or hide descriptions on selection pages",
+    fr: "Afficher ou masquer les descriptions sur les pages de choix",
+    es: "Mostrar u ocultar las descripciones en las páginas de selección",
+    it: "Mostra o nascondi le descrizioni nelle pagine di scelta",
+    pl: "Pokaż lub ukryj opisy na stronach wyboru",
+    uk: "Показати або приховати описи на сторінках вибору",
+    ur: "انتخاب کے صفحات پر تفصیلات دکھائیں یا چھپائیں",
+    tr: "Seçim sayfalarındaki açıklamaları göster veya gizle",
+    ar: "إظهار أو إخفاء الأوصاف في صفحات الاختيار"
+  },
   "settings.distanceHelpShortSub": {
     de: "Halbtöne, Klaviertasten oder Bünde",
     en: "Semitones, piano keys or frets",

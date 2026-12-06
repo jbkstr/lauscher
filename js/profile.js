@@ -1605,6 +1605,7 @@ function renderProfileAccountView(options = {}) {
   if (typeof renderSpaceAchievementsCard === "function") renderSpaceAchievementsCard();
   if (typeof renderSpaceOverviewCard === "function") renderSpaceOverviewCard();
   if (typeof syncProgressHintsSettingsUI === "function") syncProgressHintsSettingsUI();
+  if (typeof syncCategoryDetailsUI === "function") syncCategoryDetailsUI();
   renderProfileMixes();
   renderMixCreatorDropdowns();
   renderCustomThemeSection();

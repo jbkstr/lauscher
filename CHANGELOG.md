@@ -2,7 +2,10 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.32.1-beta (Build 42) – 2026-12-06
+
+**Improved**
+- **Calmer, compact exercise selection pages**: exercise type and level selection pages now show clean single-line rows by default (tile, title and compact level count) so you can scan categories at a glance without walls of text. Whenever you want the full descriptions, flip the inline “Details” switch in the first section heading (also synced under Settings → Practice & learning aids).
 
 **Fixed**
 - **No more white specks around Lauschebär in dark mode**: every mascot pose (standard & metal, small, HD and splash screen) was reviewed on a dark background. Small enclosed gaps that still showed the white background of the original artwork – between arms and body, inside cable and stand loops, behind instruments and the hourglass – are now transparent, while eyes, teeth, sheet music and book pages stay white.

@@ -1719,6 +1719,7 @@ document.addEventListener("DOMContentLoaded", () => {
     initAchievementsSystem();
   }
   if (typeof initPracticeInsights === "function") initPracticeInsights();
+  if (typeof initCategoryDetailsToggle === "function") initCategoryDetailsToggle();
   if (typeof initDailyRound === "function") initDailyRound();
   if (typeof initLocalReminders === "function") initLocalReminders();
   applyThemeAndAppearance();

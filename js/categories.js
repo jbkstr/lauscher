@@ -351,6 +351,7 @@ function markBeginnerExerciseNodes(container) {
     trail.insertAdjacentHTML("beforeend", `<span class="node-beginner-badge">${label}</span>`);
   });
   markExerciseNodeProgress(container);
+  mountCategoryDetailsToggle(container);
 }
 
 const CATEGORY_CHEVRON_SVG = `<svg class="category-type-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>`;
@@ -492,6 +493,127 @@ const SING_MATCH_NODE_MIC_SVG = `<svg width="22" height="22" viewBox="0 0 24 24"
 // Intonations-Trainer: kleines Stimmgerät-Zeigerinstrument als Abzeichen
 const INTONATION_NODE_METER_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5a8.5 8.5 0 0 1 17 0"/><path d="M12 16.5l3.6-5.6"/><path d="M12 6.4v1.8M5.4 9.6l1.3 1.1M18.6 9.6l-1.3 1.1"/><circle cx="12" cy="16.5" r="1.4" fill="currentColor"/></svg>`;
 
+/**
+ * Kompakt-/Detail-Ansicht für die Übungs-Auswahlseiten (#viewCategory).
+ * Standardmäßig (showCategoryDetails === false) werden lange Beschreibungen ausgeblendet
+ * und nur Symbol, Titel sowie die kompakte Stufenzahl angezeigt.
+ */
+function isCategoryDetailsEnabled() {
+  return state?.profile?.showCategoryDetails === true;
+}
+
+function getCompactCategoryMeta(meta) {
+  if (!meta || typeof meta !== "string") return "";
+  return meta.split(/\s*[•·]\s*/)[0].trim();
+}
+
+function syncCategoryDetailsUI() {
+  const enabled = isCategoryDetailsEnabled();
+  const viewEl = document.getElementById("viewCategory");
+  if (viewEl) {
+    viewEl.classList.toggle("show-category-details", enabled);
+  }
+  const labelText = typeof getStaticI18nText === "function"
+    ? (getStaticI18nText("category.detailsLabel") || "Details")
+    : "Details";
+  const ariaText = typeof getStaticI18nText === "function"
+    ? (getStaticI18nText("category.detailsToggleAria") || "Beschreibungen auf Auswahlseiten ein- oder ausblenden")
+    : "Beschreibungen auf Auswahlseiten ein- oder ausblenden";
+
+  document.querySelectorAll("[data-category-details-toggle]").forEach(btn => {
+    btn.classList.toggle("is-active", enabled);
+    btn.setAttribute("aria-checked", String(enabled));
+    btn.setAttribute("aria-label", ariaText);
+    const lbl = btn.querySelector(".category-details-inline-label");
+    if (lbl) lbl.textContent = labelText;
+  });
+  document.querySelectorAll("[data-category-details-switch]").forEach(btn => {
+    btn.setAttribute("aria-checked", String(enabled));
+  });
+}
+
+function mountCategoryDetailsToggle(container) {
+  if (!container) return;
+  if (container.querySelector("[data-category-details-toggle]")) {
+    syncCategoryDetailsUI();
+    return;
+  }
+
+  const labelText = typeof getStaticI18nText === "function"
+    ? (getStaticI18nText("category.detailsLabel") || "Details")
+    : "Details";
+  const ariaText = typeof getStaticI18nText === "function"
+    ? (getStaticI18nText("category.detailsToggleAria") || "Beschreibungen auf Auswahlseiten ein- oder ausblenden")
+    : "Beschreibungen auf Auswahlseiten ein- oder ausblenden";
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "category-details-inline-toggle";
+  btn.setAttribute("role", "switch");
+  btn.setAttribute("aria-checked", String(isCategoryDetailsEnabled()));
+  btn.setAttribute("aria-label", ariaText);
+  btn.dataset.categoryDetailsToggle = "1";
+  btn.innerHTML =
+    `<span class="category-details-inline-label">${escapeHtml(labelText)}</span>` +
+    `<span class="category-details-mini-switch" aria-hidden="true"></span>`;
+  btn.addEventListener("click", () => setCategoryDetailsEnabled(!isCategoryDetailsEnabled()));
+
+  const firstGroup = container.querySelector(".cat-group:not(.cat-footer-group)");
+  if (firstGroup) {
+    let head = firstGroup.querySelector(":scope > .cat-sec-head");
+    if (!head) {
+      const headingText = typeof getStaticI18nText === "function"
+        ? (getStaticI18nText("category.exerciseTypesHeading") || "Aufgabentypen")
+        : "Aufgabentypen";
+      head = document.createElement("div");
+      head.className = "cat-sec-head";
+      head.innerHTML = `<h3>${escapeHtml(headingText)}</h3>`;
+      firstGroup.insertBefore(head, firstGroup.firstChild);
+    }
+    head.appendChild(btn);
+    syncCategoryDetailsUI();
+    return;
+  }
+
+  const firstSection = container.querySelector(".subpage-section");
+  if (firstSection) {
+    const headRow = firstSection.querySelector(":scope > .subpage-section-head-row");
+    if (headRow) {
+      headRow.appendChild(btn);
+      syncCategoryDetailsUI();
+      return;
+    }
+    const titleEl = firstSection.querySelector(":scope > .subpage-section-title");
+    if (titleEl) {
+      const head = document.createElement("div");
+      head.className = "cat-sec-head cat-sec-head-subpage";
+      titleEl.parentNode.insertBefore(head, titleEl);
+      head.appendChild(titleEl);
+      head.appendChild(btn);
+      syncCategoryDetailsUI();
+      return;
+    }
+  }
+
+  syncCategoryDetailsUI();
+}
+
+function setCategoryDetailsEnabled(enabled) {
+  if (!state?.profile) return;
+  state.profile.showCategoryDetails = Boolean(enabled);
+  if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
+  syncCategoryDetailsUI();
+}
+
+function initCategoryDetailsToggle() {
+  document.querySelectorAll("[data-category-details-switch]").forEach(btn => {
+    if (btn.dataset.categoryDetailsBound === "1") return;
+    btn.dataset.categoryDetailsBound = "1";
+    btn.addEventListener("click", () => setCategoryDetailsEnabled(!isCategoryDetailsEnabled()));
+  });
+  syncCategoryDetailsUI();
+}
+
 function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
   const visibleItems = typeof filterExplorerCategoryItems === "function"
     ? filterExplorerCategoryItems(categoryKey, items)
@@ -515,7 +637,9 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
       <section class="cat-group">
         ${showGroupHeads && grp.label ? `<div class="cat-sec-head"><h3>${escapeHtml(grp.label)}</h3></div>` : ""}
         <div class="category-types-list">
-          ${grp.items.map(item => `
+          ${grp.items.map(item => {
+            const compactMeta = getCompactCategoryMeta(item.meta);
+            return `
             <button type="button" class="category-type-card" data-open-cat-section="${escapeHtml(item.id)}">
               <span class="category-type-badge-wrap" aria-hidden="true">${item.badgeHtml}</span>
               <span class="category-type-body">
@@ -523,9 +647,11 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
                 <span class="category-type-desc">${item.desc}</span>
                 ${item.meta ? `<span class="category-type-meta">${escapeHtml(item.meta)}</span>` : ""}
               </span>
+              ${compactMeta ? `<span class="category-type-meta-compact">${escapeHtml(compactMeta)}</span>` : ""}
               ${CATEGORY_CHEVRON_SVG}
             </button>
-          `).join("")}
+          `;
+          }).join("")}
         </div>
       </section>
     `).join("")}
@@ -2926,6 +3052,7 @@ function openCategoryPage(categoryKey, options = {}) {
   }
 
   appendCategoryPageFooter(container, categoryKey);
+  syncCategoryDetailsUI();
 
   if (!options.refreshOnly) {
     if (wasSameView) {

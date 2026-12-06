@@ -1321,6 +1321,16 @@ runTest("Gerade knifflig & Vergleichs-Drill", () => {
     assert.equal(sb.createDefaultProfile().showProgressHints, true);
     assert.equal(sb.sanitizeUserProfile({ showProgressHints: false }).showProgressHints, false);
     assert.equal(sb.sanitizeUserProfile({}).showProgressHints, true);
+
+    // Schalter „Beschreibungen auf Auswahlseiten“ (Standard: kompakt/aus) & kompakte Meta-Kürzung
+    assert.equal(sb.createDefaultProfile().showCategoryDetails, false);
+    assert.equal(sb.sanitizeUserProfile({ showCategoryDetails: true }).showCategoryDetails, true);
+    assert.equal(sb.sanitizeUserProfile({ showCategoryDetails: "yes" }).showCategoryDetails, false);
+    assert.equal(sb.sanitizeUserProfile({}).showCategoryDetails, false);
+    assert.equal(sb.getCompactCategoryMeta("9 Stufen • Dur, Moll & Chromatisch"), "9 Stufen");
+    assert.equal(sb.getCompactCategoryMeta("4 Stufen"), "4 Stufen");
+    assert.equal(sb.getCompactCategoryMeta("Frei wählbar · alle 4 Spielarten"), "Frei wählbar");
+    assert.equal(sb.getCompactCategoryMeta(""), "");
   } finally {
     Math.random = randomBackup;
     sb.showAppToast = toastBackup;
