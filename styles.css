@@ -30123,6 +30123,1101 @@ button.account-row:focus-visible {
 }
 
 /* ==========================================
+   WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+   Hub: 3 thematische Abschnitte als gruppierte weiße Karten mit 40-px-Pastell-Kacheln & SVG-Chevron.
+   Unteransichten: rahmenlose weiße Karten ohne Verläufe/3D-Kanten, Flächenkontrast-Innenboxen,
+   12/8-px-Segment-Leisten, ruhige Salbei-Hörknöpfe, edles Griffbrett & einheitliche Weiterüben-Karte.
+   ========================================== */
+
+/* ---------- 1. WERKZEUGE-HUB (#viewTools) ---------- */
+#viewTools {
+  gap: 0;
+}
+
+#viewTools .tools-hub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  margin-top: 0.75rem;
+  padding-bottom: 1rem;
+}
+
+@media (orientation: landscape) and (max-height: 540px) {
+  #viewTools .tools-hub-list {
+    margin-top: 0;
+  }
+}
+
+.tools-hub-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.tools-sec-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0 0 0.55rem;
+  padding: 0 0.2rem;
+}
+
+.tools-sec-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: start;
+  color: var(--raccoon-dark);
+}
+
+.tools-card-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 0;
+  overflow: hidden;
+}
+
+.tools-card-group > :not(.hidden) ~ :not(.hidden) {
+  border-top: 1px solid var(--border-soft);
+}
+
+.tool-hub-row {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.78rem 1rem;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  background-image: none;
+  box-shadow: none;
+  text-align: start;
+  font-family: inherit;
+  color: var(--raccoon-dark);
+  cursor: pointer;
+  transform: none;
+  transition: background-color 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .tool-hub-row:hover {
+    background: var(--tint-subtle-soft);
+    background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
+    transform: none;
+    box-shadow: none;
+  }
+}
+
+.tool-hub-row:active {
+  background: var(--surface-warm);
+  transform: none;
+}
+
+.tool-hub-row:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+}
+
+.tool-hub-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: var(--radius-md);
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tool-hub-icon svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.tool-hub-icon.badge-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.tool-hub-icon.badge-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+.tool-hub-icon.badge-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+.tool-hub-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.14rem;
+}
+
+.tool-hub-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--raccoon-dark);
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+}
+
+.tool-hub-sub {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.34;
+  color: var(--raccoon-mid);
+  max-width: 100%;
+}
+
+.tool-row-chevron {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-inline-start: 0.15rem;
+  color: var(--raccoon-muted);
+}
+
+[dir="rtl"] .tool-row-chevron {
+  transform: scaleX(-1);
+}
+
+/* ---------- 2. GEMEINSAME BASIS FÜR ALLE 10 WERKZEUG-UNTERANSICHTEN ---------- */
+:is(#viewMetronome, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewCircle, #viewCapo, #viewTranspose, #viewNashville) {
+  gap: 0.9rem;
+  padding-top: 0.35rem;
+}
+
+:is(#viewMetronome, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewCircle, #viewCapo, #viewTranspose, #viewNashville) > * {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+@media (min-width: 600px) and (min-height: 541px) {
+  #viewTuner > * {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+}
+
+/* Rahmenlose weiße Karten ohne Diagonal-Verläufe */
+:is(#viewMetronome, #viewTuner, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewCircle, #viewCapo, #viewTranspose, #viewNashville)
+  :is(.module-card, .k-card, .nns-card, .cof-lab-card) {
+  background: var(--surface-white);
+  background-image: none;
+  border: 0;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+:is(#viewMetronome, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewTranspose)
+  .module-card {
+  padding: 1rem 1.05rem;
+}
+
+:is(#viewNashville, #viewCapo) .nns-card,
+#viewCircle .cof-lab-card {
+  padding: 1rem 1.05rem;
+}
+
+/* Einheitliche Pastell-Tags & Badges (rahmenlos, Soft-Fläche + Strong-Tinte) */
+:is(#viewMetronome, #viewTuner, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewCircle, #viewCapo, #viewTranspose, #viewNashville) .k-card-tag {
+  font-size: 0.67rem;
+  font-weight: 800;
+  padding: 0.18rem 0.56rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  letter-spacing: 0.04em;
+}
+
+:is(#viewMetronome, #viewTuner, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewCircle, #viewCapo, #viewTranspose, #viewNashville) .tag-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+:is(#viewMetronome, #viewTuner, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewCircle, #viewCapo, #viewTranspose, #viewNashville) .tag-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+:is(#viewMetronome, #viewTuner, #viewDrone, #viewFreeplay, #viewPianoGuide, #viewFretboard, #viewCircle, #viewCapo, #viewTranspose, #viewNashville) .tag-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+/* ---------- 3. EINHEITLICHE SEGMENT-LEISTEN (12 / 8 px) ---------- */
+:is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs,
+:is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group,
+#viewTuner .tuner-view-toggle,
+#viewTuner .tuner-mode-toggle,
+#viewFreeplay .freeplay-mode-group,
+:is(#viewNashville, #viewCapo) .nns-mode-toggle,
+#viewTranspose .transpose-dir-group,
+#viewCircle .k-filter-row,
+#viewMetronome .metro-subdiv-pills {
+  background: var(--surface-warm);
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 4px;
+  gap: 2px;
+  box-shadow: none;
+}
+
+:is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs,
+#viewTuner .tuner-mode-toggle,
+#viewFreeplay .freeplay-mode-group,
+#viewTranspose .transpose-dir-group,
+#viewCircle .k-filter-row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+:is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group,
+#viewTuner .tuner-view-toggle,
+:is(#viewNashville, #viewCapo) .nns-mode-toggle,
+#viewMetronome .metro-subdiv-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+:is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs .knowledge-tab-btn,
+:is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group .k-filter-pill,
+#viewTuner .tuner-view-btn,
+#viewTuner .tuner-mode-btn,
+#viewFreeplay .freeplay-mode-btn,
+:is(#viewNashville, #viewCapo) .nns-mode-btn,
+#viewTranspose .transpose-dir-group .k-filter-pill,
+#viewCircle .k-filter-row .k-filter-pill,
+#viewMetronome .metro-sub-btn {
+  min-height: 32px;
+  padding: 0.32rem 0.55rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  justify-content: center;
+  transform: none;
+  animation: none;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+:is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs .knowledge-tab-btn {
+  min-height: 36px;
+  font-size: 0.84rem;
+}
+
+#viewTuner .tuner-view-btn,
+:is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group .k-filter-pill,
+#viewMetronome .metro-sub-btn {
+  min-height: 28px;
+  padding: 0.24rem 0.56rem;
+  font-size: 0.74rem;
+}
+
+:is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs .knowledge-tab-btn.active,
+:is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group .k-filter-pill.active,
+#viewTuner .tuner-view-btn.active,
+#viewTuner .tuner-mode-btn.active,
+#viewFreeplay .freeplay-mode-btn.active,
+:is(#viewNashville, #viewCapo) .nns-mode-btn.active,
+#viewTranspose .transpose-dir-group .k-filter-pill.active,
+#viewCircle .k-filter-row .k-filter-pill.active,
+#viewMetronome .metro-sub-btn.active {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs .knowledge-tab-btn.active,
+:root[data-appearance="dark"] :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group .k-filter-pill.active,
+:root[data-appearance="dark"] #viewTuner .tuner-view-btn.active,
+:root[data-appearance="dark"] #viewTuner .tuner-mode-btn.active,
+:root[data-appearance="dark"] #viewFreeplay .freeplay-mode-btn.active,
+:root[data-appearance="dark"] :is(#viewNashville, #viewCapo) .nns-mode-btn.active,
+:root[data-appearance="dark"] #viewTranspose .transpose-dir-group .k-filter-pill.active,
+:root[data-appearance="dark"] #viewCircle .k-filter-row .k-filter-pill.active,
+:root[data-appearance="dark"] #viewMetronome .metro-sub-btn.active {
+  background: var(--surface-hover);
+  color: var(--raccoon-dark);
+}
+
+/* ---------- 4. HAUPT-TRANSPORT-CTAS & RUHIGE SALBEI-HÖRKNÖPFE ---------- */
+#viewMetronome #metroPlayStopBtn,
+#viewTuner #tunerStartBtn,
+#viewDrone #droneToggleBtn {
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+  font-size: 0.9rem;
+  font-weight: 800;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+#viewMetronome #metroPlayStopBtn:active,
+#viewTuner #tunerStartBtn:active,
+#viewDrone #droneToggleBtn:active {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+#viewMetronome #metroPlayStopBtn.is-playing,
+#viewTuner #tunerStartBtn.is-running,
+#viewTuner #tunerStartBtn.is-playing,
+#viewDrone #droneToggleBtn.is-playing,
+#viewDrone #droneToggleBtn[aria-pressed="true"] {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+  border: 0;
+  box-shadow: none;
+}
+
+/* Ruhige Salbei-Hör- & Primär-Aktionsknöpfe (wie in Wissen) */
+#viewFreeplay #freeplayPlayChordBtn,
+#viewFreeplay #freeplayPlayArpBtn,
+#viewFretboard #fbPrimaryPlayBtn,
+#viewPianoGuide #pgPrimaryBtn,
+#viewTuner #tunerRefBtn,
+#viewMetronome #metroSaveProfileBtn,
+#viewCircle .btn-tool,
+#viewTranspose .transpose-hear-btn {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  font-weight: 700;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+#viewTranspose .transpose-hear-btn {
+  border-radius: 50%;
+}
+
+@media (hover: hover) {
+  #viewFreeplay #freeplayPlayChordBtn:not(:disabled):hover,
+  #viewFreeplay #freeplayPlayArpBtn:not(:disabled):hover,
+  #viewFretboard #fbPrimaryPlayBtn:not(:disabled):hover,
+  #viewPianoGuide #pgPrimaryBtn:not(:disabled):hover,
+  #viewTuner #tunerRefBtn:hover,
+  #viewMetronome #metroSaveProfileBtn:hover,
+  #viewCircle .btn-tool:hover,
+  #viewTranspose .transpose-hear-btn:hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
+}
+
+#viewTuner #tunerRefBtn.is-playing,
+#viewCircle .btn-tool.active {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+
+/* Neutrale Sekundär-Knöpfe in den Bühnen */
+#viewFreeplay #freeplayClearBtn,
+#viewFretboard #fbSecondaryPlayBtn,
+#viewFretboard #fbResetOrClearBtn,
+#viewPianoGuide #pgSecondaryBtn,
+#viewPianoGuide #pgClearBtn,
+#viewFreeplay #freeplayOpenMixerBtn,
+#viewCircle .cof-step-btn {
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+  font-weight: 700;
+  transition: background-color 0.14s ease, transform 0.1s ease;
+}
+
+@media (hover: hover) {
+  #viewFreeplay #freeplayClearBtn:not(:disabled):hover,
+  #viewFretboard #fbSecondaryPlayBtn:not(:disabled):hover,
+  #viewFretboard #fbResetOrClearBtn:not(:disabled):hover,
+  #viewPianoGuide #pgSecondaryBtn:not(:disabled):hover,
+  #viewPianoGuide #pgClearBtn:not(:disabled):hover,
+  #viewFreeplay #freeplayOpenMixerBtn:hover,
+  #viewCircle .cof-step-btn:hover {
+    background: var(--surface-hover);
+  }
+}
+
+/* Einheitliche Stepper-Mini-Knöpfe (− / + / ‹ / ›) */
+:is(#viewMetronome, #viewTuner, #viewDrone, #viewFreeplay, #viewFretboard, #viewPianoGuide) :is(.metro-step-btn, .metro-mini-btn) {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+  transition: background-color 0.14s ease, transform 0.1s ease;
+}
+
+@media (hover: hover) {
+  :is(#viewMetronome, #viewTuner, #viewDrone, #viewFreeplay, #viewFretboard, #viewPianoGuide) :is(.metro-step-btn, .metro-mini-btn):not(:disabled):hover {
+    background: var(--surface-hover);
+  }
+}
+
+/* ---------- 5. METRONOM (#viewMetronome) ---------- */
+#viewMetronome .metro-hero-card.is-playing {
+  background: var(--surface-white);
+  background-image: none;
+}
+
+#viewMetronome .metro-tempo-name {
+  color: var(--sage-strong);
+  font-weight: 700;
+}
+
+#viewMetronome .metro-tap-circle {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  border: 0;
+  box-shadow: none;
+}
+
+#viewMetronome .metro-tap-circle .metro-tap-label,
+#viewMetronome .metro-tap-circle .metro-tap-sub {
+  color: inherit;
+}
+
+#viewMetronome .metro-tap-circle.is-beat-accent {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#viewMetronome .metro-tap-circle.is-beat-normal {
+  background: var(--sage);
+  color: var(--raccoon-dark);
+}
+
+#viewMetronome .metro-tap-circle.is-beat-muted {
+  background: var(--surface-warm);
+  color: var(--raccoon-muted);
+}
+
+#viewMetronome .metro-pendulum-track {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewMetronome .metro-chip,
+#viewMetronome .metro-sound-chip {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+  box-shadow: none;
+  font-weight: 700;
+}
+
+#viewMetronome .metro-chip.active,
+#viewMetronome .metro-sound-chip.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+}
+
+#viewMetronome .metro-beat-tile {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewMetronome .metro-beat-tile.state-accent {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#viewMetronome .metro-beat-tile.state-accent::before {
+  display: none;
+}
+
+#viewMetronome .metro-beat-tile.state-normal {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#viewMetronome .metro-beat-tile.state-muted {
+  background: var(--surface-warm);
+  color: var(--raccoon-muted);
+}
+
+#viewMetronome .metro-beat-tile.is-current.state-accent {
+  background: var(--peach);
+  color: var(--peach-strong);
+  box-shadow: 0 0 0 2px var(--peach-strong);
+}
+
+#viewMetronome .metro-beat-tile.is-current.state-normal {
+  background: var(--sage);
+  color: var(--raccoon-dark);
+  box-shadow: 0 0 0 2px var(--sage-strong);
+}
+
+#viewMetronome .metro-count-badge {
+  border: 0;
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  border-radius: var(--radius-pill);
+}
+
+#viewMetronome .metro-profile-input {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewMetronome .metro-profile-input:focus {
+  box-shadow: 0 0 0 2px var(--sage-strong);
+}
+
+#viewMetronome .metro-profile-list {
+  gap: 0;
+  background: var(--bg-base);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+#viewMetronome .metro-profile-row {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+#viewMetronome .metro-profile-row + .metro-profile-row {
+  border-top: 1px solid var(--border-soft);
+}
+
+#viewMetronome .metro-profile-row.is-active {
+  background: var(--sage-soft);
+}
+
+#viewMetronome .metro-profile-icon-btn {
+  border: 0;
+  background: var(--surface-white);
+  box-shadow: none;
+}
+
+/* ---------- 6. TUNER (#viewTuner) ---------- */
+#viewTuner .tuner-display,
+#viewTuner .tuner-spectrum-wrap {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewTuner .tuner-dropdown-host .multi-dropdown-trigger,
+#viewTuner .tuner-select {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewTuner .tuner-dropdown-host .multi-dropdown-menu {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+}
+
+#viewTuner .tuner-string-chip {
+  border: 0;
+  background: var(--surface-warm);
+  box-shadow: none;
+}
+
+#viewTuner .tuner-string-chip.is-target {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#viewTuner .tuner-string-chip.is-sounding {
+  background: var(--lilac-soft);
+  box-shadow: 0 0 0 2px var(--lilac-strong);
+}
+
+#viewTuner .tool-env-notice {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  background: var(--surface-white);
+}
+
+#viewTuner .tool-env-notice.is-warning {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+  box-shadow: none;
+}
+
+/* ---------- 7. BORDUN & STIMMTON (#viewDrone) ---------- */
+#viewDrone .drone-hero-card.is-playing {
+  background: var(--surface-white);
+  background-image: none;
+}
+
+#viewDrone .freeplay-note-pill,
+#viewDrone .drone-freq-pill {
+  background: var(--bg-base);
+  border: 0;
+  box-shadow: none;
+}
+
+#viewDrone .drone-opt-btn,
+#viewDrone .drone-target-btn {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+}
+
+#viewDrone .drone-opt-btn.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+#viewDrone .drone-opt-btn.active .opt-btn-line-sub {
+  color: inherit;
+  opacity: 0.85;
+}
+
+#viewDrone .drone-target-btn.is-anchor {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#viewDrone .drone-target-btn:active {
+  transform: scale(0.96);
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+/* ---------- 8. FREIES SPIEL (#viewFreeplay) ---------- */
+#viewFreeplay .freeplay-staff-box,
+:is(#viewFretboard, #viewPianoGuide) .freeplay-staff-box {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+:is(#viewFreeplay, #viewFretboard, #viewPianoGuide) .freeplay-note-pill {
+  background: var(--bg-base);
+  border: 0;
+  box-shadow: none;
+}
+
+:is(#viewFreeplay, #viewFretboard, #viewPianoGuide) .freeplay-note-pill.is-root {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+#viewFreeplay .freeplay-kb,
+#viewPianoGuide .freeplay-kb {
+  border: 1px solid var(--border-soft);
+  box-shadow: inset 0 2px 6px rgba(61, 64, 91, 0.06);
+}
+
+#viewFreeplay .freeplay-labels-btn,
+#viewFreeplay .midi-status-chip,
+#viewFreeplay .freeplay-preset-row .k-filter-pill {
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+  box-shadow: none;
+}
+
+#viewFreeplay .freeplay-labels-btn.active,
+#viewFreeplay .freeplay-preset-row .k-filter-pill.active {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#viewFreeplay .freeplay-inst-chip,
+#viewFreeplay .freeplay-pad-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  box-shadow: none;
+}
+
+#viewFreeplay .freeplay-inst-chip.is-on {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#viewFreeplay .freeplay-pad-btn.is-active {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+/* ---------- 9. GRIFFBRETT (#viewFretboard) & KLAVIATUR (#viewPianoGuide) ---------- */
+/* Griffbrett-Fläche: bewahrt die warme, fühlbare Instrumenten-Oberfläche (--fb-board-bg je Theme)
+   und bettet sie mit weicher Tiefen-Schattierung und ruhigem Rahmen harmonisch in die weiße Clean-Karte ein */
+#viewFretboard .fb-neck-scroll {
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background-color: var(--fb-board-bg);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.04) 36%,
+    rgba(61, 64, 91, 0.05) 100%
+  );
+  box-shadow: inset 0 2px 8px rgba(61, 64, 91, 0.09);
+}
+
+:root[data-appearance="dark"] #viewFretboard .fb-neck-scroll {
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(0, 0, 0, 0.22) 100%
+  );
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.32);
+}
+
+#viewFretboard .fb-scale-pos-label {
+  border: 0;
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#viewFretboard .fb-reverse-quick .k-filter-pill {
+  border: 0;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+}
+
+#viewFretboard #fbInspectPositionsBtn {
+  border: 0;
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+:is(#viewFretboard, #viewPianoGuide) .fb-alt-chip,
+:is(#viewFretboard, #viewPianoGuide) .fb-voicing-pill,
+:is(#viewFretboard, #viewPianoGuide, #viewDrone, #viewTranspose) .fb-root-btn,
+:is(#viewFretboard, #viewPianoGuide) .fb-quality-btn,
+#viewFretboard .fb-scale-pos-row .k-filter-pill {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+:is(#viewFretboard, #viewPianoGuide) .fb-voicing-pill,
+:is(#viewFretboard, #viewPianoGuide) .fb-alt-chip {
+  border-radius: var(--radius-pill);
+}
+
+:is(#viewFretboard, #viewPianoGuide) .fb-voicing-pill.active,
+:is(#viewFretboard, #viewPianoGuide, #viewDrone, #viewTranspose) .fb-root-btn.active,
+:is(#viewFretboard, #viewPianoGuide) .fb-quality-btn.active,
+#viewFretboard .fb-scale-pos-row .k-filter-pill.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: none;
+}
+
+#viewFretboard .fb-mini-select,
+#viewFretboard .fb-bass-select {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewFretboard .fb-mini-select:focus,
+#viewFretboard .fb-bass-select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--sage-strong);
+}
+
+/* ---------- 10. THEORIE-TOOLS: QUINTENZIRKEL, KAPODASTER, TRANSPONIEREN, NASHVILLE ---------- */
+#viewCircle .cof-wheel-wrap,
+#viewCircle .cof-detail-panel,
+#viewCircle .cof-scale-strip,
+#viewCircle .cof-mod-box {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewCircle .cof-detail-panel {
+  padding: 0.9rem;
+}
+
+#viewCircle .cof-scale-strip,
+#viewCircle .cof-mod-box {
+  background: var(--surface-white);
+  padding: 0.72rem 0.82rem;
+}
+
+#viewCircle .cof-chord-btn {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  box-shadow: none;
+}
+
+#viewCircle .cof-chord-btn.is-primary {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+#viewCircle .k-ratio-chip {
+  border: 0;
+  background: var(--surface-white);
+  color: var(--raccoon-mid);
+}
+
+/* Kapodaster & Nashville */
+:is(#viewNashville, #viewCapo) .nns-key-sig-pill {
+  border: 0;
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+}
+
+:is(#viewNashville, #viewCapo) .nns-diagram-wrap,
+#viewNashville .nns-matrix-scroll {
+  background: var(--bg-base);
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+#viewNashville .nns-key-pill {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  box-shadow: none;
+}
+
+#viewNashville .nns-key-pill.active {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+  box-shadow: none;
+}
+
+#viewCapo .nns-capo-stat {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  box-shadow: none;
+}
+
+#viewCapo .nns-capo-stat.is-capo {
+  background: var(--peach-soft);
+}
+
+#viewCapo .nns-capo-stat.is-shape {
+  background: var(--sage-soft);
+}
+
+#viewCapo .nns-capo-stat.is-interactive.is-open {
+  box-shadow: 0 0 0 2px var(--sage-strong);
+}
+
+#viewCapo .nns-capo-dropdown-menu {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
+}
+
+:is(#viewCapo, #viewTranspose, #viewNashville) :is(.nns-capo-tile, .nns-degree-tile) {
+  border: 0;
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+
+:is(#viewCapo, #viewTranspose, #viewNashville) :is(.nns-capo-tile, .nns-degree-tile).nns-fn-tonic {
+  background: var(--sage-soft);
+}
+
+:is(#viewCapo, #viewTranspose, #viewNashville) :is(.nns-capo-tile, .nns-degree-tile).nns-fn-subdom {
+  background: var(--lilac-soft);
+}
+
+:is(#viewCapo, #viewTranspose, #viewNashville) :is(.nns-capo-tile, .nns-degree-tile).nns-fn-dom {
+  background: var(--peach-soft);
+}
+
+#viewNashville .nns-article-card-group {
+  margin-top: 0.1rem;
+}
+
+/* Transponierende Instrumente */
+#viewTranspose .transpose-key-box,
+#viewTranspose .transpose-note-box {
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+}
+
+#viewTranspose .transpose-key-box.is-written,
+#viewTranspose .transpose-note-box.is-written {
+  background: var(--lilac-soft);
+}
+
+#viewTranspose .transpose-key-box.is-written .transpose-key-lbl,
+#viewTranspose .transpose-note-box.is-written .transpose-key-lbl,
+#viewTranspose .transpose-key-box.is-written .transpose-key-val,
+#viewTranspose .transpose-note-box.is-written .transpose-note-val {
+  color: var(--lilac-strong);
+}
+
+#viewTranspose .transpose-inst-btn {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: none;
+}
+
+#viewTranspose .transpose-inst-btn.active {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+#viewTranspose .transpose-inst-btn.active .opt-btn-line-sub {
+  color: inherit;
+  opacity: 0.85;
+}
+
+#viewTranspose .transpose-guide-list code {
+  border: 0;
+  background: var(--bg-base);
+}
+
+/* ---------- 11. EINHEITLICHE ABSCHLUSS-KARTE „DIREKT WEITERÜBEN“ ---------- */
+.tool-train-bridge-wrap {
+  margin: 0;
+  padding: 0;
+}
+
+.tool-train-bridge-wrap .tool-train-bridge {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--surface-white);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+}
+
+.tool-train-bridge-head {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.tool-train-bridge-icon {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  display: grid;
+  place-items: center;
+}
+
+.tool-train-bridge-wrap .freeplay-bridge-label {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.24;
+  color: var(--raccoon-dark);
+}
+
+.tool-train-bridge-wrap .freeplay-bridge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.tool-train-bridge-wrap .freeplay-bridge-btn {
+  min-height: 36px;
+  padding: 0.42rem 0.82rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  box-shadow: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  animation: none;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+@media (hover: hover) {
+  .tool-train-bridge-wrap .freeplay-bridge-btn:hover {
+    background: var(--sage);
+    color: var(--raccoon-dark);
+  }
+}
+
+.tool-train-bridge-wrap .freeplay-bridge-btn:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================
    BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
    ========================================== */
 /* Auf Touch-Geräten wächst nur die unsichtbare Tippfläche (zentriertes ::before), das Layout bleibt gleich –

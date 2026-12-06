@@ -506,19 +506,21 @@ function renderNashvilleView() {
     </section>
 
     <!-- 4. DIREKT-LINK ZUM WISSENSARTIKEL -->
-    <button type="button" id="nnsOpenArticleBtn" class="category-nav-card card-accent-lilac category-card-wide nns-article-link-card">
-      <div class="cat-icon-box badge-lilac">
-        <svg class="icon-svg-large" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/>
-          <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>
-        </svg>
-      </div>
-      <div class="cat-text-box">
-        <h3>${tr("Artikel: Wie das Nashville-Zahlensystem funktioniert & entstand", "Article: How the Nashville Number System Works & Began")}</h3>
-        <p>${tr("Geschichte, Studio-Zeichen, Slash-Akkorde & Hörbeispiele", "History, chart symbols, slash chords & audio examples")}</p>
-      </div>
-      <span class="cat-chevron">›</span>
-    </button>
+    <div class="tools-card-group nns-article-card-group">
+      <button type="button" id="nnsOpenArticleBtn" class="tool-hub-row nns-article-link-card">
+        <div class="tool-hub-icon badge-lilac">
+          <svg class="icon-svg-large" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>
+          </svg>
+        </div>
+        <span class="tool-hub-body">
+          <span class="tool-hub-title">${tr("Artikel: Wie das Nashville-Zahlensystem funktioniert & entstand", "Article: How the Nashville Number System Works & Began")}</span>
+          <span class="tool-hub-sub">${tr("Geschichte, Studio-Zeichen, Slash-Akkorde & Hörbeispiele", "History, chart symbols, slash chords & audio examples")}</span>
+        </span>
+        <svg class="tool-row-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
   `;
 
   bindNashvilleViewEvents(container);
