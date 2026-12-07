@@ -2,6 +2,14 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.36.2-beta (Build 50) – 2026-12-07
+
+**Improved**
+- **Consistent demo button placement**: across all 3 Listening Lens cards, fallback demos, practice-run coaches and the rhythm slow-motion lens, secondary actions (Back, Skip, Repeat) now always sit on the start side and primary forward/start actions stay consistently anchored on the trailing side (automatically mirrored in RTL), with “Don’t show automatically” cleanly separated underneath.
+- **Full-width stage demos in landscape**: when the Lauscher sticker is docked on the input side in landscape split view, practice-run coaches and the rhythm slow-motion lens now use the full width of the stage instead of reserving empty sticker space.
+- **Cleaner “Local & Private” section in My Account**: replaced the bottom privacy footnote with a subtle round info button (`ⓘ`) in the section header that opens a structured info sheet explaining local storage, backup contents, device transfer and backup tips; renamed “Reset Account” to “Reset Profile” across all 10 languages to match “Back Up Profile” and “Load Profile”.
+- **Refreshed Home screen quotes (all 10 languages)**: removed redundant duplicates and overly dry acoustics trivia, updated labels (*Quick Start*, *Local & Private*, tappable calendar days), and added 9 new tips highlighting interactive demos, the Intonation Trainer, the “Why?” sound comparison, Singing pitch match, On the Keyboard (MIDI), Notation Symbols, the Rhythm Wheel, gentle refreshers and minimal themes.
+
 ## 0.36.1-beta (Build 49) – 2026-12-07
 
 **Improved**
