@@ -293,18 +293,6 @@ registerColocatedQuotes([
     ar: { cat: "تشجيع", text: "«لاحظ كيف ينجذب الصوت الحسّاس (Ti) بقوة صعوداً نحو (Do) — اشعر بمدى هذا الشد!»" }
   },
   {
-    de: { cat: "Mutmacher", text: "„Daneben getippt? Prima! Genau durch diesen direkten Vergleich schärfst du dein Gehör am allerbesten.“" },
-    en: { cat: "Encouragement", text: "“Picked the wrong answer? Great! That A/B comparison right afterward is ear-training gold.”" },
-    fr: { cat: "Encouragement", text: "« Une erreur ? Tant mieux ! La comparaison A/B juste après vaut de l’or pour ton oreille. »" },
-    es: { cat: "Ánimo", text: "«¿Un error? ¡Mejor! La comparación A/B justo después vale oro para tu oído.»" },
-    it: { cat: "Incoraggiamento", text: "«Hai scelto la risposta sbagliata? Benissimo! Il confronto diretto A/B subito dopo è oro puro per affinare l’orecchio.»" },
-    pl: { cat: "Motywacja", text: "„Nietrafiony przycisk? Świetnie! Porównanie A/B zaraz potem daje uchu bezcenną wskazówkę.”" },
-    uk: { cat: "Підбадьорення", text: "«Натиснув не ту кнопку? Чудово! Порівняння A/B одразу після цього — справжнє золото для слуху.»" },
-    ur: { cat: "حوصلہ افزائی", text: "«غلط جواب چن لیا؟ زبردست! اس کے فوراً بعد ملنے والا A/B موازنہ کان کی تربیت کے لیے سونا ہے۔»" },
-    tr: { cat: "Motivasyon", text: "“Yanlış mı seçtin? Harika! Hemen ardından yapılan bu bire bir karşılaştırma, kulak eğitiminin en verimli anıdır.”" },
-    ar: { cat: "تشجيع", text: "«أخطأت التخمين؟ ممتاز! المقارنة المباشرة بين إجابتك والإجابة الصحيحة هي ذهب تدريب الأذن.»" }
-  },
-  {
     de: { cat: "Mutmacher", text: "„Zehn ruhige Minuten jeden Tag schlagen langes Pauken am Stück – dein Ohr sortiert die Klänge sogar im Schlaf.“" },
     en: { cat: "Encouragement", text: "“Ten calm minutes a day beats cramming for hours — your brain sorts out pitch patterns even while you sleep.”" },
     fr: { cat: "Encouragement", text: "« Dix minutes calmes par jour battent deux heures d’affilée : ton cerveau trie les sons même la nuit. »" },
@@ -485,16 +473,16 @@ registerColocatedQuotes([
     ar: { cat: "نصيحة", text: "«الإضاءة ساطعة مساءً؟ من أيقونة الترس في الأعلى انتقل إلى الوضع الداكن أو غيّر سمة الألوان — منها Metal.»" }
   },
   {
-    de: { cat: "Tipp", text: "„Deine Quick-Mixe auf der Startseite verwaltest du jederzeit unter ‚Mein Konto‘ – dort legst du auch eigene Favoriten an!“" },
-    en: { cat: "Tip", text: "“You manage your home-screen Quick Mixes anytime inside ‘My Account’ — and add your own favorites right there!”" },
-    fr: { cat: "Astuce", text: "« Tu gères tes Quick-Mix de l’accueil quand tu veux dans « Mon compte » — et tu peux y créer tes propres favoris ! »" },
-    es: { cat: "Consejo", text: "«Gestiona cuando quieras tus mezclas rápidas del inicio en «Mi cuenta», ¡y crea allí tus propias favoritas!»" },
-    it: { cat: "Consiglio", text: "«Puoi gestire i tuoi Mix rapidi della Home quando vuoi in “Il mio account” — e crearci subito i tuoi preferiti!»" },
-    pl: { cat: "Wskazówka", text: "„W zakładce «Mój profil» możesz w dowolnej chwili edytować swoje szybkie miksy z ekranu głównego i dodawać własne ulubione!”" },
-    uk: { cat: "Порада", text: "«Ти можеш будь-коли змінювати швидкі мікси для головного екрана та додавати власні в розділі «Мій профіль»!»" },
-    ur: { cat: "مشورہ", text: "«آپ ہوم اسکرین کے کوئیک مکسز ‹میرا اکاؤنٹ› میں کسی بھی وقت بدل سکتے اور نئے پسندیدہ شامل کر سکتے ہیں!»" },
-    tr: { cat: "İpucu", text: "“Ana sayfadaki Hızlı Karışımlarını istediğin zaman ‘Hesabım’ bölümünden yönetebilir ve kendi favorilerini ekleyebilirsin!”" },
-    ar: { cat: "نصيحة", text: "«يمكنك إدارة أمزجة التدريب السريعة على الشاشة الرئيسية في أي وقت من «حسابي» — وإضافة مفضلاتك هناك!»" }
+    de: { cat: "Tipp", text: "„Unter ‚Mein Konto → Schnellstart‘ schaltest du automatische ‚Als Nächstes‘-Vorschläge oder deine eigenen Übe-Mixe direkt auf die Startseite!“" },
+    en: { cat: "Tip", text: "“Under ‘My Account → Quick Start’, put automatic ‘Up Next’ suggestions or your own custom mixes right onto the Home screen!”" },
+    fr: { cat: "Astuce", text: "« Dans « Mon compte → Démarrage rapide », affiche des suggestions automatiques « À suivre » ou tes propres mix directement sur l’accueil ! »" },
+    es: { cat: "Consejo", text: "«En «Mi cuenta → Inicio rápido» puedes mostrar sugerencias automáticas «A continuación» o tus propias mezclas directamente en el inicio.»" },
+    it: { cat: "Consiglio", text: "«In “Il mio account → Avvio rapido” puoi mostrare suggerimenti automatici “A seguire” o i tuoi mix personali direttamente nella Home!»" },
+    pl: { cat: "Wskazówka", text: "„W zakładce «Mój profil → Szybki start» włączysz automatyczne podpowiedzi «Następne» albo własne miksy prosto na ekranie głównym!”" },
+    uk: { cat: "Порада", text: "«У розділі «Мій профіль → Швидкий старт» можна вивести на головний екран автоматичні підказки «Далі» або власні мікси!»" },
+    ur: { cat: "مشورہ", text: "«‹میرا اکاؤنٹ ← فوری آغاز› میں آپ خودکار ‹اگلا قدم› تجاویز یا اپنے ذاتی مکس براہِ راست ہوم اسکرین پر دکھا سکتے ہیں!»" },
+    tr: { cat: "İpucu", text: "“‘Hesabım → Hızlı Başlangıç’ altından otomatik ‘Sıradaki’ önerilerini veya kendi alıştırma karışımlarını doğrudan ana sayfaya ekleyebilirsin!”" },
+    ar: { cat: "نصيحة", text: "«من «حسابي ← البدء السريع» يمكنك عرض اقتراحات «التالي» التلقائية أو توليفاتك الخاصة مباشرة على الشاشة الرئيسية!»" }
   },
   {
     de: { cat: "Tipp", text: "„Profi-Geheimnis beim Notenlesen: Während dein Finger links die aktuelle Taste sucht, wandert dein Blick schon zur nächsten Note rechts!“" },
@@ -725,18 +713,6 @@ registerColocatedQuotes([
     ar: { cat: "هل تعلم؟", text: "«لماذا يضع مفتاح ألتو نغمة C الوسطى على الخط الأوسط تماماً؟ ليبقي ألحان الفيولا داخل المدرج دون خطوط إضافية لا تنتهي!»" }
   },
   {
-    de: { cat: "Wusstest du?", text: "„Rosa Rauschen (Pink Noise) fällt zu den Höhen sanft um 3 dB pro Oktave ab – dadurch besitzt jede Oktave für unser Ohr dieselbe Energie!“" },
-    en: { cat: "Did You Know?", text: "“Pink noise drops gently by 3 dB per octave toward the treble — matching human hearing so every octave packs equal perceived energy!”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Le bruit rose diminue doucement de 3 dB par octave vers les aigus : pour l’oreille humaine, chaque octave y porte exactement la même énergie ! »" },
-    es: { cat: "¿Lo sabías?", text: "«El ruido rosa baja suavemente 3 dB por octava hacia los agudos: para el oído humano, ¡cada octava lleva exactamente la misma energía!»" },
-    it: { cat: "Lo sapevi?", text: "«Il rumore rosa cala dolcemente di 3 dB per ottava verso gli alti: così, per il nostro orecchio, ogni ottava ha la stessa energia percepita!»" },
-    pl: { cat: "Czy wiesz, że…", text: "„Szum różowy opada o 3 dB na oktawę ku górze — dzięki temu ludzkie ucho odbiera każdą oktawę z równą głośnością!”" },
-    uk: { cat: "Цікавий факт", text: "«Рожевий шум спадає до високих частот на 3 дБ за октаву — завдяки цьому людське вухо чує однакову гучність у кожній октаві!»" },
-    ur: { cat: "کیا آپ جانتے ہیں؟", text: "«پنک نوائز ہر آکٹیو کے ساتھ اونچے سُروں کی طرف 3 dB کم ہوتا جاتا ہے — بالکل انسانی کان کی طرح تاکہ ہر آکٹیو میں برابر توانائی محسوس ہو!»" },
-    tr: { cat: "Biliyor muydun?", text: "“Pembe gürültü (Pink Noise) tizlere doğru oktav başına 3 dB azalır — böylece insan kulağı için her oktav eşit enerji taşır!”" },
-    ar: { cat: "هل تعلم؟", text: "«الضوضاء الوردية (Pink Noise) تنخفض بلطف بمقدار 3 dB لكل أوكتاف نحو الترددات العالية — فتبدو طاقتها متساوية لأذن الإنسان في كل أوكتاف!»" }
-  },
-  {
     de: { cat: "Wusstest du?", text: "„Schon zehn Millisekunden formen einen Groove: Minimal vor dem Click klingt drängend und wach, knapp dahinter herrlich ‚laid-back‘!“" },
     en: { cat: "Did You Know?", text: "“Just ten milliseconds transforms a groove’s feel: nudging ahead of the beat sounds urgent and driving, while sitting behind feels laid-back!”" },
     fr: { cat: "Le saviez-vous ?", text: "« Dix millisecondes suffisent à changer l’âme d’un groove : un poil avant le clic paraît pressant et vif, un poil après devient délicieusement « laid-back » ! »" },
@@ -761,16 +737,16 @@ registerColocatedQuotes([
     ar: { cat: "هل تعلم؟", text: "«لماذا يبدو النمط الدوري حالماً ومفعماً بالأمل في آنٍ واحد؟ لأنه يُدخل سادسة كبيرة مشرقة وسط سلم صغير!»" }
   },
   {
-    de: { cat: "Tipp", text: "„Gerätewechsel oder Backup? Unter ‚Mein Konto → Datensicherung‘ speicherst du dein gesamtes Profil inklusive Mixe, Themes und Metronom-Profilen als JSON-Datei – und lädst es jederzeit wieder!“" },
-    en: { cat: "Tip", text: "“Switching devices or backing up? In ‘My Account → Data Backup’, save your full profile — including mixes, custom themes, and metronome profiles — as a JSON file and reload it anytime!”" },
-    fr: { cat: "Astuce", text: "« Changement d’appareil ou sauvegarde ? Dans « Mon compte → Sauvegarde », exporte tout ton profil (mix, thèmes, profils de métronome) en fichier JSON et recharge-le à tout moment ! »" },
-    es: { cat: "Consejo", text: "«¿Cambias de dispositivo o quieres una copia? En «Mi cuenta → Copia de seguridad», exporta todo tu perfil (mezclas, temas, perfiles de metrónomo) como archivo JSON y vuelve a cargarlo cuando quieras.»" },
-    it: { cat: "Consiglio", text: "«Cambi dispositivo o vuoi un backup? In “Il mio account → Backup dei dati” salvi l’intero profilo — inclusi mix, temi e profili del metronomo — in un file JSON da ricaricare quando vuoi!»" },
-    pl: { cat: "Wskazówka", text: "„Zmiana urządzenia lub kopia zapasowa? W zakładce «Mój profil → Kopia zapasowa» zapiszesz cały profil — z miksami, motywami i profilami metronomu — jako plik JSON i wczytasz go w dowolnej chwili!”" },
-    uk: { cat: "Порада", text: "«Зміна пристрою чи резервна копія? У «Мій профіль → Резервне копіювання» збережи весь профіль із міксами, темами та профілями метронома у файл JSON — і завантаж його будь-коли знову!»" },
-    ur: { cat: "مشورہ", text: "«فون بدلنا ہو یا بیک اپ لینا ہو؟ ‹میرا اکاؤنٹ ← ڈیٹا بیک اپ› میں اپنا پورا پروفائل — مکسز، تھیمز اور میٹرونوم پروفائلز سمیت — JSON فائل کے طور پر محفوظ کریں اور جب چاہیں دوبارہ لوڈ کریں!»" },
-    tr: { cat: "İpucu", text: "“Cihaz mı değiştiriyorsun ya da yedek mi alacaksın? ‘Hesabım → Veri Yedekleme’ altında karışımların, temaların ve metronom profillerin dahil tüm profilini JSON dosyası olarak kaydedip istediğin zaman geri yükleyebilirsin!”" },
-    ar: { cat: "نصيحة", text: "«تنتقل إلى جهاز جديد أو تريد نسخة احتياطية؟ من «حسابي ← النسخ الاحتياطي» احفظ ملفك الكامل بما فيه الأمزجة والسمات وإعدادات المترونوم كملف JSON واستعده متى شئت!»" }
+    de: { cat: "Tipp", text: "„Gerätewechsel oder Backup? Unter ‚Mein Konto → Lokal & Privat‘ sicherst du dein gesamtes Profil inklusive Mixe, Themes und Prüfungen in einer Datei – und lädst es jederzeit wieder!“" },
+    en: { cat: "Tip", text: "“Switching devices or backing up? Under ‘My Account → Local & Private’, back up your full profile — mixes, themes, exams and all — in one file and restore it anytime!”" },
+    fr: { cat: "Astuce", text: "« Changement d’appareil ou sauvegarde ? Dans « Mon compte → Local & Privé », sauvegarde tout ton profil (mix, thèmes, examens) dans un seul fichier et recharge-le quand tu veux ! »" },
+    es: { cat: "Consejo", text: "«¿Cambias de dispositivo o quieres una copia? En «Mi cuenta → Local y privado» guardas todo tu perfil (mezclas, temas, exámenes) en un solo archivo y lo restauras cuando quieras.»" },
+    it: { cat: "Consiglio", text: "«Cambi dispositivo o vuoi un backup? In “Il mio account → Locale e privato” salvi l’intero profilo — mix, temi ed esami inclusi — in un unico file da ricaricare quando vuoi!»" },
+    pl: { cat: "Wskazówka", text: "„Zmiana urządzenia lub kopia zapasowa? W zakładce «Mój profil → Lokalnie i prywatnie» zapiszesz cały profil z miksami, motywami i egzaminami w jednym pliku i wczytasz go w każdej chwili!”" },
+    uk: { cat: "Порада", text: "«Зміна пристрою чи резервна копія? У «Мій профіль → Локально й приватно» збережи весь профіль із міксами, темами та іспитами в один файл — і віднови його будь-коли!»" },
+    ur: { cat: "مشورہ", text: "«فون بدلنا ہو یا بیک اپ لینا ہو؟ ‹میرا اکاؤنٹ ← مقامی اور نجی› میں اپنا پورا پروفائل — مکسز، تھیمز اور امتحانات سمیت — ایک فائل میں محفوظ کریں اور جب چاہیں بحال کریں!»" },
+    tr: { cat: "İpucu", text: "“Cihaz mı değiştiriyorsun ya da yedek mi alacaksın? ‘Hesabım → Yerel ve Gizli’ altında karışımların, temaların ve sınavların dahil tüm profilini tek bir dosyada yedekleyip istediğin zaman geri yükleyebilirsin!”" },
+    ar: { cat: "نصيحة", text: "«تنتقل إلى جهاز جديد أو تريد نسخة احتياطية؟ من «حسابي ← محلي وخاص» احفظ ملفك الكامل بما فيه التوليفات والسمات والاختبارات في ملف واحد واستعده متى شئت!»" }
   },
   {
     de: { cat: "Willkommen", text: "„Alles bleibt direkt auf deinem Gerät: keine Werbung, kein Login-Zwang und alle Klänge funktionieren komplett offline – ideal auch unterwegs!“" },
@@ -833,18 +809,6 @@ registerColocatedQuotes([
     ar: { cat: "هل تعلم؟", text: "«ما الذي يميّز موجة جيبية نقية عن نغمة بيانو دافئة؟ في وحدة «الفيزياء والصوت» تسمع وترى في الطيف الترددي كيف تصوغ التوافقيات كل لون صوتي!»" }
   },
   {
-    de: { cat: "Tipp", text: "„Zeigst du bei bestimmten Tönen, Intervallen oder Akkorden noch Unsicherheiten, merkt sich Lauscher das im Hintergrund und fragt sie ganz von selbst gezielt wieder ab, bis sie sicher sitzen!“" },
-    en: { cat: "Tip", text: "“Whenever certain notes, intervals, or chords trip you up, Lauscher quietly remembers your weak spots and automatically weaves them back in until they feel rock-solid!”" },
-    fr: { cat: "Astuce", text: "« Si certaines notes, intervalles ou accords te posent encore problème, Lauscher repère tes points faibles en arrière-plan et te réinterroge dessus de lui-même jusqu’à ce qu’ils soient acquis ! »" },
-    es: { cat: "Consejo", text: "«Si algunas notas, intervalos o acordes todavía se te resisten, Lauscher detecta tus puntos débiles en segundo plano y te los vuelve a preguntar por su cuenta hasta que los domines.»" },
-    it: { cat: "Consiglio", text: "«Se alcune note, intervalli o accordi ti mettono ancora in difficoltà, Lauscher se lo ricorda in background e te li ripropone in automatico finché non diventano sicuri!»" },
-    pl: { cat: "Wskazówka", text: "„Gdy przy niektórych dźwiękach, interwałach lub akordach pojawia się niepewność, Lauscher sam to zapamiętuje i automatycznie odpytuje Cię z tych słabszych punktów, aż pewnie wejdą w ucho!”" },
-    uk: { cat: "Порада", text: "«Якщо певні ноти, інтервали чи акорди ще викликають труднощі, Lauscher сам помічає слабкі місця й автоматично запитує їх знову, доки вони не закріпляться впевнено!»" },
-    ur: { cat: "مشورہ", text: "«جہاں کسی سُر، وقفے یا کارڈ میں آپ کو مشکل پیش آئے، Lauscher خود بخود ان کمزور پہلوؤں کو یاد رکھتا ہے اور ازخود دوبارہ پوچھتا ہے جب تک وہ پختہ نہ ہو جائیں!»" },
-    tr: { cat: "İpucu", text: "“Belirli seslerde, aralıklarda veya akorlarda hâlâ tereddüt ediyorsan, Lauscher bunu arka planda hatırlar ve tam oturana kadar kendiliğinden tekrar sorar!”" },
-    ar: { cat: "نصيحة", text: "«عندما تتردد في نغمات أو مسافات أو تآلفات معينة، يتذكرها Lauscher بهدوء في الخلفية ويعيد طرحها بذكاء حتى تتقنها تماماً!»" }
-  },
-  {
     de: { cat: "Mutmacher", text: "„Spürst du beim Hören deiner Lieblingsmusik schon einen Unterschied – wie du Bassläufe, Akkordfarben oder kleine Intervalle plötzlich viel bewusster wahrnimmst?“" },
     en: { cat: "Encouragement", text: "“Do you already feel a difference when listening to your favorite music — noticing bass lines, chord colors, or small intervals with completely new clarity?”" },
     fr: { cat: "Encouragement", text: "« Sens-tu déjà une différence en écoutant ta musique préférée — quand les lignes de basse, les couleurs d’accords ou les intervalles deviennent soudain beaucoup plus clairs ? »" },
@@ -879,18 +843,6 @@ registerColocatedQuotes([
     ur: { cat: "کیا آپ جانتے ہیں؟", text: "«چپکے سے بتاؤں… کیا آپ نے سیٹنگز میں Metal تھیم آزمائی ہے؟ سنا ہے اس میں Lauscher خفیہ طور پر اسٹڈڈ جیکٹ پہن کر الیکٹرک گٹار اٹھا لیتا ہے اور مکمل راک اسٹار بن جاتا ہے!»" },
     tr: { cat: "Biliyor muydun?", text: "“Şşşt… Ayarlar'daki Metal temasını denedin mi? Söylentilere göre Lauscher bunun için gizlice zımbalı yeleğini giyip elektro gitarını kapıyor ve tam bir rock yıldızına dönüşüyor!”" },
     ar: { cat: "هل تعلم؟", text: "«هل جرّبت سمة Metal في الإعدادات بعد؟ يُشاع أن Lauscher يرتدي سراً سترة الروك ويلتقط جيتاراً كهربائياً ليعيش أجواء الحفلة!»" }
-  },
-  {
-    de: { cat: "Tipp", text: "„Lust auf einen kleinen Stilbruch beim Üben? Schalte mal auf das Metal-Theme um – Lauscher hat dafür extra seinen geheimen Backstage-Look ausgepackt!“" },
-    en: { cat: "Tip", text: "“In the mood for a cheeky change of vibe while practicing? Switch to the Metal theme — Lauscher pulled out a secret backstage look just for it!”" },
-    fr: { cat: "Astuce", text: "« Envie de changer complètement d’ambiance pendant l’entraînement ? Passe au thème Metal — Lauscher a sorti son look secret de coulisses rien que pour ça ! »" },
-    es: { cat: "Consejo", text: "«¿Te apetece cambiar de aires mientras practicas? Activa el tema Metal: ¡Lauscher ha sacado su look secreto de backstage solo para la ocasión!»" },
-    it: { cat: "Consiglio", text: "«Voglia di cambiare atmosfera mentre ti eserciti? Passa al tema Metal: Lauscher ha tirato fuori apposta il suo look segreto da backstage!»" },
-    pl: { cat: "Wskazówka", text: "„Masz ochotę na małą zmianę klimatu podczas ćwiczeń? Przełącz na motyw Metal — Lauscher wyciągnął specjalnie na tę okazję swój sekretny backstage’owy look!”" },
-    uk: { cat: "Порада", text: "«Хочеться змінити настрій під час занять? Перемкнись на тему Metal — Lauscher підготував для неї свій секретний бекстейдж-образ!»" },
-    ur: { cat: "مشورہ", text: "«مشق کے دوران تھوڑا انداز بدلنے کا دل چاہتا ہے؟ Metal تھیم آن کر کے دیکھیں — Lauscher نے خاص اسی کے لیے اپنا خفیہ بیک اسٹیج انداز نکالا ہے!»" },
-    tr: { cat: "İpucu", text: "“Çalışırken küçük bir tarz değişikliğine ne dersin? Metal temasına geç — Lauscher bunun için gizli kulis görünümünü hazırladı!”" },
-    ar: { cat: "نصيحة", text: "«ترغب بتغيير الأجواء أثناء التدريب؟ جرّب سمة Metal — لقد أعدّ لها Lauscher إطلالته السرية الخاصة!»" }
   },
   {
     de: { cat: "Wusstest du?", text: "„Tipp mich hier oben ruhig mal an – ich habe ein ganzes Repertoire neuer Posen einstudiert und wechsle zwischendurch auch ganz von allein meine Stimmung!“" },
@@ -1193,18 +1145,6 @@ registerColocatedQuotes([
     ar: { cat: "هل تعلم؟", text: "«نغمة لا المرجعية (A4) تهتز عادةً بتردد 440 هرتز — لكن كثيراً من الأوركسترات تضبط أعلى قليلاً، غالباً على 442 أو 443 هرتز، لصوت أكثر لمعاناً.»" }
   },
   {
-    de: { cat: "Wusstest du?", text: "„Ein Halbton liegt nur etwa sechs Prozent über dem vorigen Ton – und genau zwölf solcher Schritte ergeben eine Oktave.“" },
-    en: { cat: "Did You Know?", text: "“A semitone is only about six percent higher than the note before — and exactly twelve of those steps make an octave.”" },
-    fr: { cat: "Le saviez-vous ?", text: "« Un demi-ton n’est qu’environ six pour cent plus aigu que la note précédente — et exactement douze de ces pas forment une octave. »" },
-    es: { cat: "¿Lo sabías?", text: "«Un semitono está solo un seis por ciento por encima de la nota anterior, y exactamente doce de esos pasos forman una octava.»" },
-    it: { cat: "Lo sapevi?", text: "«Un semitono è solo circa il sei per cento più acuto della nota precedente, ed esattamente dodici di questi passi formano un’ottava.»" },
-    pl: { cat: "Czy wiesz, że…", text: "„Półton jest zaledwie o około sześć procent wyższy od poprzedniego dźwięku — a dokładnie dwanaście takich kroków daje oktawę.”" },
-    uk: { cat: "Цікавий факт", text: "«Півтон лише приблизно на шість відсотків вищий за попередній звук — і рівно дванадцять таких кроків складають октаву.»" },
-    ur: { cat: "کیا آپ جانتے ہیں؟", text: "«ایک سیمی ٹون پچھلے سُر سے صرف تقریباً چھ فیصد اونچا ہوتا ہے — اور ٹھیک بارہ ایسے قدم مل کر ایک آکٹیو بناتے ہیں۔»" },
-    tr: { cat: "Biliyor muydun?", text: "“Bir yarım ses, önceki sesten yalnızca yaklaşık yüzde altı daha tizdir — ve tam on iki böyle adım bir oktav eder.”" },
-    ar: { cat: "هل تعلم؟", text: "«نصف الدرجة أعلى من النغمة السابقة بنحو ستة بالمئة فقط — واثنتا عشرة خطوة كهذه بالضبط تشكّل أوكتافاً.»" }
-  },
-  {
     de: { cat: "Wusstest du?", text: "„Die große Terz auf dem Klavier ist rund 14 Cent höher als die ‚reine‘ Terz aus der Natur – Chöre und Streicher gleichen das oft ganz unbewusst aus.“" },
     en: { cat: "Did You Know?", text: "“The major third on a piano is about 14 cents wider than the ‘pure’ natural third — choirs and string players often adjust for it without even noticing.”" },
     fr: { cat: "Le saviez-vous ?", text: "« La tierce majeure du piano est environ 14 cents plus large que la tierce “pure” naturelle — chœurs et cordes la corrigent souvent sans même s’en rendre compte. »" },
@@ -1263,18 +1203,6 @@ registerColocatedQuotes([
     ur: { cat: "مشورہ", text: "«انٹرولز میں نئے ہیں؟ مشق کے اوپر «مدد» پر ٹیپ کریں اور فاصلے سیمی ٹونز، پیانو کیز یا گٹار فریٹس میں دیکھیں!»" },
     tr: { cat: "İpucu", text: "“Aralıklarda yeni misin? Alıştırmanın üstündeki ‘Yardım’ düğmesiyle adımları yarım ton, piyano tuşu veya gitar perdesi olarak görebilirsin!”" },
     ar: { cat: "نصيحة", text: "«جديد في الأبعاد الموسيقية؟ اضغط على «المساعدة» أعلى التمرين لعرض الخطوات بأنصاف النغمات أو مفاتيح البيانو أو عتبات الجيتار!»" }
-  },
-  {
-    de: { cat: "Tipp", text: "„Bei eingeschalteter Intervall-Abstandshilfe zeigt dir eine Mini-Klaviatur oder ein Mini-Griffbrett nach der Antwort genau, wie weit der Sprung war.“" },
-    en: { cat: "Tip", text: "“With Interval Distance Help turned on, a mini keyboard or fretboard shows you right after answering how wide the leap actually was.”" },
-    fr: { cat: "Astuce", text: "« Avec l’aide de distance activée, un mini-clavier ou un mini-manche te montre juste après ta réponse l’amplitude exacte du saut. »" },
-    es: { cat: "Consejo", text: "«Con la ayuda de distancia activada, un mini teclado o mástil te muestra justo tras responder cuán grande fue realmente el salto.»" },
-    it: { cat: "Consiglio", text: "«Con l’aiuto distanza attivo, una mini tastiera o un mini manico ti mostra subito dopo la risposta quanto era ampio il salto.»" },
-    pl: { cat: "Wskazówka", text: "„Gdy włączysz pomoc odległości w interwałach, miniklawiatura lub minigryf od razu po odpowiedzi pokaże Ci dokładną wielkość skoku.”" },
-    uk: { cat: "Порада", text: "«Коли ввімкнена підказка відстані, мініклавіатура або мінігриф одразу після відповіді покаже, яким саме був стрибок.»" },
-    ur: { cat: "مشورہ", text: "«انٹرول فاصلے کی مدد آن ہونے پر جواب کے فوراً بعد منی کی بورڈ یا فریٹ بورڈ آپ کو دکھاتا ہے کہ چھلانگ کتنی بڑی تھی۔»" },
-    tr: { cat: "İpucu", text: "“Aralık Mesafe Yardımı açıkken, cevabın ardından mini klavye veya mini klavye sapı sıçramanın ne kadar geniş olduğunu hemen gösterir.”" },
-    ar: { cat: "نصيحة", text: "«عند تفعيل مساعدة المسافة، تعرض لك لوحة مفاتيح مصغّرة أو رقبة جيتار بعد الإجابة مباشرةً مقدار القفزة بدقة.»" }
   },
   {
     de: { cat: "Tipp", text: "„Dur klingt ‚hell & offen‘, Moll ‚weich & warm‘: Schalte bei Akkorden ‚Hilfe: An‘ ein – dann unterstützen dich Klangfarben und eine Mini-Klaviatur beim Auflösen!“" },
@@ -1457,16 +1385,16 @@ registerColocatedQuotes([
     ar: { cat: "نصيحة", text: "«هل تخلط مؤخرًا بين مسافتين أو تآلفين؟ تمرين المقارنة تحت «صعب حاليًا» يضع هذا الزوج تحديدًا وجهًا لوجه لثماني مهام.»" }
   },
   {
-    de: { cat: "Tipp", text: "„Unter ‚Mein Konto‘ siehst du im Übe-Überblick deinen ruhigen Monatskalender – ganz ohne Serien-Druck, einfach als ehrlicher Blick auf deine Übungstage.“" },
-    en: { cat: "Tip", text: "“Inside ‘My Account’, your Practice overview shows a calm month calendar — no streak pressure, just an honest view of the days you practised.”" },
-    fr: { cat: "Astuce", text: "« Dans ‹ Mon compte ›, ton aperçu d’entraînement affiche un calendrier mensuel apaisé — sans pression de série, juste un regard sincère sur tes jours de pratique. »" },
-    es: { cat: "Consejo", text: "«En «Mi cuenta», el resumen de práctica muestra un calendario mensual tranquilo: sin presión de rachas, solo una mirada sincera a tus días de práctica.»" },
-    it: { cat: "Consiglio", text: "«In ‹ Il mio account ›, la panoramica mostra un calendario mensile tranquillo — nessuna pressione di serie, solo uno sguardo sincero sui tuoi giorni di pratica.»" },
-    pl: { cat: "Wskazówka", text: "„W ‚Moim koncie’ przegląd ćwiczeń pokazuje spokojny kalendarz miesiąca — bez presji serii, po prostu szczery wgląd w dni Twoich ćwiczeń.”" },
-    uk: { cat: "Порада", text: "«У розділі «Мій профіль» огляд занять показує спокійний календар місяця — без тиску серій, просто чесний погляд на твої дні практики.»" },
-    ur: { cat: "مشورہ", text: "««میرا اکاؤنٹ» میں آپ کی مشق کا خلاصہ ایک پرسکون ماہانہ کیلنڈر دکھاتا ہے — سلسلہ ٹوٹنے کے دباؤ کے بغیر آپ کے مشق کے دنوں کی صاف جھلک۔»" },
-    tr: { cat: "İpucu", text: "“‘Hesabım’ altındaki çalışma özetinde sakin bir aylık takvim görürsün — seri baskısı yok, sadece çalıştığın günlere dürüst bir bakış.”" },
-    ar: { cat: "نصيحة", text: "«في «حسابي»، تعرض نظرة التمرّن تقويمًا شهريًا هادئًا — بلا ضغط للسلاسل، فقط نظرة صادقة على أيام تمرّنك.»" }
+    de: { cat: "Tipp", text: "„Unter ‚Mein Konto‘ siehst du deinen ruhigen Monatskalender ganz ohne Serien-Druck – tipp einfach auf einen Übungstag, um deinen Tages-Überblick zu öffnen.“" },
+    en: { cat: "Tip", text: "“Inside ‘My Account’, your calm month calendar comes with zero streak pressure — tap any practice day to open your day overview.”" },
+    fr: { cat: "Astuce", text: "« Dans « Mon compte », ton calendrier mensuel reste apaisé et sans pression de série — touche un jour d’entraînement pour ouvrir ton aperçu du jour. »" },
+    es: { cat: "Consejo", text: "«En «Mi cuenta», tu calendario mensual tranquilo no mete presión de rachas: toca cualquier día de práctica para abrir el resumen del día.»" },
+    it: { cat: "Consiglio", text: "«In “Il mio account” il calendario mensile resta tranquillo e senza pressione di serie: tocca un giorno di pratica per aprire la panoramica del giorno.»" },
+    pl: { cat: "Wskazówka", text: "„W zakładce «Mój profil» czeka spokojny kalendarz miesiąca bez presji serii — kliknij dowolny dzień ćwiczeń, aby otworzyć jego podsumowanie.”" },
+    uk: { cat: "Порада", text: "«У розділі «Мій профіль» на тебе чекає спокійний календар місяця без тиску серій — натисни будь-який день занять, щоб відкрити огляд дня.»" },
+    ur: { cat: "مشورہ", text: "«‹میرا اکاؤنٹ› میں آپ کا پرسکون ماہانہ کیلنڈر کسی سلسلے کے دباؤ کے بغیر ہے — کسی بھی مشق کے دن پر ٹیپ کر کے اس دن کا خلاصہ دیکھیں۔»" },
+    tr: { cat: "İpucu", text: "“‘Hesabım’ altındaki sakin aylık takvimde seri baskısı yok — gün özetini görmek için çalıştığın herhangi bir güne dokunman yeterli.”" },
+    ar: { cat: "نصيحة", text: "«في «حسابي» يعرض التقويم الشهري الهادئ أيامك بلا ضغط للسلاسل — اضغط على أي يوم تمرّن لفتح ملخص ذلك اليوم.»" }
   },
   {
     de: { cat: "Mutmacher", text: "„Ein flexibles Wochenziel wie ‚3 Tage pro Woche‘ im Konto verzeiht Pausentage ganz bewusst – dranbleiben zählt mehr als lückenlose Serien.“" },
@@ -1551,6 +1479,114 @@ registerColocatedQuotes([
     ur: { cat: "مشورہ", text: "««پروڈکشن • اسٹیریو امیج اور پیننگ» میں آپ ایک نیم دائرہ اسٹیج پر سازوں کی جگہ پہچانتے ہیں — ہیڈ فون اور مختصر سولو موازنے کے ساتھ بہترین!»" },
     tr: { cat: "İpucu", text: "“‘Prodüksiyon • Stereo Alan ve Pan’ çalışmasında enstrümanları yarım daire bir sahnede konumlandırırsın — kulaklık ve kısa Solo karşılaştırmasıyla harika!”" },
     ar: { cat: "نصيحة", text: "«في «الإنتاج • الصورة الستيريو والتوزيع» تحدّد مواقع الآلات على مسرح نصف دائري — الأفضل بسماعات الرأس ومقارنة سريعة بوضع المنفرد!»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Neu in einer Übung? Tipp oben auf ‚Demo‘ – in drei kurzen Schritten hörst du erst den Unterschied, probierst 1× gemeinsam und startest mit sanften Stützrädern.“" },
+    en: { cat: "Tip", text: "“New to an exercise? Tap ‘Demo’ at the top — in three quick steps you hear the contrast first, try one together, and start with gentle training wheels.”" },
+    fr: { cat: "Astuce", text: "« Nouveau sur un exercice ? Touche « Démo » en haut : en trois courtes étapes, tu entends d’abord le contraste, tu essaies 1× ensemble et tu démarres en douceur. »" },
+    es: { cat: "Consejo", text: "«¿Nuevo en un ejercicio? Toca «Demo» arriba: en tres pasos breves escuchas primero el contraste, pruebas 1× acompañado y empiezas con ruedines suaves.»" },
+    it: { cat: "Consiglio", text: "«Nuovo in un esercizio? Tocca «Demo» in alto: in tre brevi passi ascolti prima il contrasto, provi 1× insieme e inizi con rotelle di supporto.»" },
+    pl: { cat: "Wskazówka", text: "„Nowe ćwiczenie? Stuknij «Demo» u góry — w trzech krótkich krokach najpierw usłyszysz kontrast, spróbujesz 1× razem i zaczniesz z delikatnym wsparciem.”" },
+    uk: { cat: "Порада", text: "«Нова вправа? Натисни «Демо» вгорі — за три короткі кроки спершу почуєш контраст, спробуєш 1× разом і почнеш із м’якими підказками.»" },
+    ur: { cat: "مشورہ", text: "«کسی مشق میں نئے ہیں؟ اوپر «ڈیمو» پر ٹیپ کریں — تین مختصر مراحل میں پہلے فرق سنیں، 1 بار مل کر آزمائیں اور نرم رہنمائی کے ساتھ شروع کریں۔»" },
+    tr: { cat: "İpucu", text: "“Bir alıştırmada yeni misin? Yukarıdan ‘Demo’ya dokun — üç kısa adımda önce farkı dinle, birlikte 1 kez dene ve yumuşak destekle başla.”" },
+    ar: { cat: "نصيحة", text: "«جديد على هذا التمرين؟ اضغط على «عرض» في الأعلى — في ثلاث خطوات قصيرة تسمع الفرق أولاً، وتجرّب مرة معاً، ثم تبدأ بدعم لطيف.»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Feintuning fürs Ohr: Im Intonations-Trainer hörst du über einem Grundton oder Akkord heraus, ob ein Ton sauber sitzt – oder winzige Cent zu tief oder zu hoch liegt.“" },
+    en: { cat: "Tip", text: "“Fine-tuning for your ear: in the Intonation Trainer you listen over a drone or chord to tell if a note is cleanly in tune — or just a few cents flat or sharp.”" },
+    fr: { cat: "Astuce", text: "« Réglage fin pour l’oreille : dans l’entraîneur d’intonation, tu écoutes sur un bourdon ou un accord si la note est juste — ou légèrement trop basse ou trop haute. »" },
+    es: { cat: "Consejo", text: "«Afinación fina para el oído: en el entrenador de afinación escuchas sobre un bordón o acorde si una nota está justa o unos pocos cents baja o alta.»" },
+    it: { cat: "Consiglio", text: "«Accordatura fine per l’orecchio: nell’allenatore di intonazione ascolti su un bordone o un accordo se la nota è intonata o pochi cent calante o crescente.»" },
+    pl: { cat: "Wskazówka", text: "„Strojenie ucha: w trenerze intonacji sprawdzasz na tle burdonu lub akordu, czy dźwięk jest czysty — czy odrobinę za niski albo za wysoki.”" },
+    uk: { cat: "Порада", text: "«Тонке налаштування слуху: у тренажері інтонації ти слухаєш на тлі бурдона чи акорду, чи звучить нота чисто — чи на кілька центів нижче або вище.»" },
+    ur: { cat: "مشورہ", text: "«کان کی باریک سُر شناسی: انٹونیشن ٹرینر میں ڈرون یا کارڈ کے اوپر سن کر پہچانیں کہ سُر بالکل ٹھیک ہے یا چند سینٹ نیچا یا اونچا۔»" },
+    tr: { cat: "İpucu", text: "“Kulak için ince ayar: Entonasyon Çalışması’nda bir dem sesi veya akor üzerinde notanın temiz mi, yoksa birkaç sent pes ya da tiz mi olduğunu ayırt edersin.”" },
+    ar: { cat: "نصيحة", text: "«ضبط دقيق للأذن: في مدرّب الانضباط النغمي تستمع فوق نغمة ممتدة أو تآلف لتميّز إن كانت النغمة مضبوطة أم منخفضة أو مرتفعة بضع سنتات.»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Mal daneben getippt und neugierig auf das Warum? Über den ‚Warum?‘-Knopf vergleichst du deinen Tipp und die Lösung direkt im Klang – mit kurzer Erklärung!“" },
+    en: { cat: "Tip", text: "“Missed an answer and curious why? Tap the ‘Why?’ button to compare your guess and the solution side by side in sound — with a short explanation!”" },
+    fr: { cat: "Astuce", text: "« Tu t’es trompé et tu veux savoir pourquoi ? Touche « Pourquoi ? » pour comparer directement ta réponse et la solution au son — avec une courte explication ! »" },
+    es: { cat: "Consejo", text: "«¿Fallaste una respuesta y quieres saber por qué? Toca «¿Por qué?» para comparar tu elección y la solución directamente al oído, con una breve explicación.»" },
+    it: { cat: "Consiglio", text: "«Risposta sbagliata e curiosità di capire il motivo? Tocca «Perché?» per confrontare subito al suono la tua scelta e la soluzione — con una breve spiegazione!»" },
+    pl: { cat: "Wskazówka", text: "„Nietrafiona odpowiedź i ciekawość, skąd różnica? Kliknij «Dlaczego?», aby bezpośrednio porównać brzmienie swojego wyboru z rozwiązaniem — z krótkim wyjaśnieniem!”" },
+    uk: { cat: "Порада", text: "«Помилився й цікаво чому? Натисни «Чому?», щоб одразу порівняти на слух свій варіант і правильну відповідь — із коротким поясненням!»" },
+    ur: { cat: "مشورہ", text: "«غلط جواب پر وجہ جاننے کا تجسس ہے؟ «کیوں؟» بٹن پر ٹیپ کر کے اپنے اندازے اور درست جواب کی آواز کا براہِ راست موازنہ اور مختصر وضاحت دیکھیں!»" },
+    tr: { cat: "İpucu", text: "“Yanlış tahmin ettin ve nedenini mi merak ediyorsun? ‘Neden?’ düğmesiyle seçimin ile doğru cevabı kısa bir açıklamayla hemen sesli karşılaştır!”" },
+    ar: { cat: "نصيحة", text: "«أخطأت التخمين وتتساءل عن السبب؟ اضغط على «لماذا؟» لمقارنة اختيارك مع الإجابة الصحيحة صوتياً مباشرة مع شرح موجز!»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Stimme als Trainingspartner: Unter ‚Singen‘ triffst du Intervalle und Stufen direkt übers Mikrofon – die Live-Tonspur zeigt dir sofort, wie genau du liegst.“" },
+    en: { cat: "Tip", text: "“Use your voice as a training partner: under ‘Singing’, sing intervals and scale degrees into your microphone — the live pitch trace shows right away how close you are.”" },
+    fr: { cat: "Astuce", text: "« Ta voix comme partenaire : dans « Chant », chante des intervalles et des degrés au micro — la courbe en direct te montre aussitôt ta justesse. »" },
+    es: { cat: "Consejo", text: "«Tu voz como compañera: en «Canto» entonas intervalos y grados con el micrófono, y el trazo en vivo te muestra al instante qué tan afinado vas.»" },
+    it: { cat: "Consiglio", text: "«La tua voce come alleata: in «Canto» intoni intervalli e gradi al microfono e la traccia dal vivo ti mostra subito quanto sei preciso.»" },
+    pl: { cat: "Wskazówka", text: "„Głos jako partner do ćwiczeń: w dziale «Śpiew» śpiewasz interwały i stopnie do mikrofonu — linia wysokości na żywo od razu pokazuje Twoją celność.”" },
+    uk: { cat: "Порада", text: "«Голос як партнер у тренуванні: у розділі «Спів» ти співаєш інтервали й ступені в мікрофон — жива лінія висоти одразу показує твою точність.»" },
+    ur: { cat: "مشورہ", text: "«اپنی آواز کو ساتھی بنائیں: «گانا» میں مائیکروفون کے ذریعے وقفے اور درجات گائیں — لائیو پِچ لائن فوراً دکھاتی ہے کہ آپ کتنے درست ہیں۔»" },
+    tr: { cat: "İpucu", text: "“Sesin en iyi çalışma arkadaşın: ‘Şan’ bölümünde mikrofonla aralıkları ve dereceleri söyle — canlı perde çizgisi ne kadar isabetli olduğunu anında gösterir.”" },
+    ar: { cat: "نصيحة", text: "«صوتك شريكك في التدريب: في قسم «الغناء» تغنّي المسافات والدرجات عبر الميكروفون — ويُظهر لك خط النغمة المباشر فوراً مدى دقتك.»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Keyboard oder E-Piano griffbereit? Unter ‚Am Keyboard‘ spielst du Intervalle, Akkorde und Tonleitern direkt per MIDI – oder zum Ausprobieren einfach auf der Bildschirm-Klaviatur.“" },
+    en: { cat: "Tip", text: "“Got a keyboard or digital piano nearby? Under ‘On the Keyboard’, play intervals, chords and scales directly via MIDI — or try them right on the on-screen keys.”" },
+    fr: { cat: "Astuce", text: "« Un clavier ou piano numérique à portée ? Dans « Au clavier », joue intervalles, accords et gammes en MIDI — ou directement sur le clavier à l’écran. »" },
+    es: { cat: "Consejo", text: "«¿Tienes un teclado o piano digital a mano? En «Al teclado» tocas intervalos, acordes y escalas por MIDI, o directamente en el teclado en pantalla.»" },
+    it: { cat: "Consiglio", text: "«Hai una tastiera o un piano digitale a portata di mano? In «Alla tastiera» suoni intervalli, accordi e scale via MIDI — oppure direttamente sui tasti a schermo.»" },
+    pl: { cat: "Wskazówka", text: "„Masz pod ręką klawiaturę lub pianino cyfrowe? W «Na klawiaturze» grasz interwały, akordy i skale przez MIDI — albo po prostu na klawiszach ekranowych.”" },
+    uk: { cat: "Порада", text: "«Поруч є клавіатура чи цифрове піаніно? У розділі «На клавіатурі» грай інтервали, акорди й гами через MIDI — або просто на екранних клавішах.»" },
+    ur: { cat: "مشورہ", text: "«کی بورڈ یا ڈیجیٹل پیانو پاس ہے؟ «کی بورڈ پر» میں وقفے، کارڈز اور اسکیلز براہِ راست MIDI سے بجائیں — یا اسکرین کی بورڈ پر آزمائیں۔»" },
+    tr: { cat: "İpucu", text: "“Yakınında klavye veya dijital piyano var mı? ‘Klavyede’ bölümünde aralıkları, akorları ve gamları doğrudan MIDI ile — ya da ekran klavyesinde — çalabilirsin.”" },
+    ar: { cat: "نصيحة", text: "«لديك لوحة مفاتيح أو بيانو رقمي؟ في قسم «على لوحة المفاتيح» اعزف المسافات والتآلفات والسلالم مباشرة عبر MIDI — أو على مفاتيح الشاشة.»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Segno, Coda, sforzato oder ritardando? Im Notenbereich trainierst du jetzt auch Symbole, Spielanweisungen und Sprungzeichen – inklusive Klangbeispielen im Wissen!“" },
+    en: { cat: "Tip", text: "“Segno, Coda, sforzato or ritardando? In Reading Music you can now practise symbols, performance markings and jump signs too — complete with audio examples in Knowledge!”" },
+    fr: { cat: "Astuce", text: "« Segno, Coda, sforzato ou ritardando ? Dans Lecture de notes, tu entraînes aussi symboles, nuances et signes de reprise — avec exemples sonores dans Savoir ! »" },
+    es: { cat: "Consejo", text: "«¿Segno, Coda, sforzato o ritardando? En Lectura musical también practicas símbolos, indicaciones y signos de salto, ¡con ejemplos sonoros en Conocimiento!»" },
+    it: { cat: "Consiglio", text: "«Segno, Coda, sforzato o ritardando? In Lettura musicale alleni anche simboli, segni espressivi e salti — con esempi audio nella sezione Conoscenza!»" },
+    pl: { cat: "Wskazówka", text: "„Segno, Coda, sforzato czy ritardando? W dziale Nuty poćwiczysz też symbole, oznaczenia wykonawcze i znaki skoku — z przykładami audio w Wiedzy!”" },
+    uk: { cat: "Порада", text: "«Segno, Coda, sforzato чи ritardando? У розділі Ноти тепер можна тренувати символи, штрихи й знаки переходу — зі звуковими прикладами у Знаннях!»" },
+    ur: { cat: "مشورہ", text: "«Segno، Coda، sforzato یا ritardando؟ نوٹس پڑھنے میں اب آپ علامات، اظہار کے اشارے اور جمپ نشانات کی مشق بھی کر سکتے ہیں — علم میں آڈیو مثالوں کے ساتھ!»" },
+    tr: { cat: "İpucu", text: "“Segno, Coda, sforzato ya da ritardando? Nota Okuma’da artık sembolleri, çalım işaretlerini ve atlama işaretlerini de çalışabilirsin — Bilgi’deki ses örnekleriyle!”" },
+    ar: { cat: "نصيحة", text: "«Segno أم Coda أم sforzato أم ritardando؟ في قراءة النوتة يمكنك الآن تدريب الرموز وتعليمات الأداء وعلامات القفز — مع أمثلة صوتية في المعرفة!»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Schon das Rhythmus-Rad im Wissensbereich gedreht? Dort hörst du neun Unterteilungen von Vierteln bis Triolen und Sechzehnteln direkt im laufenden Puls.“" },
+    en: { cat: "Tip", text: "“Have you spun the Rhythm Wheel in Knowledge yet? Hear nine subdivisions from quarters to triplets and sixteenths right inside a live steady pulse.”" },
+    fr: { cat: "Astuce", text: "« As-tu déjà fait tourner la roue des rythmes dans Savoir ? Tu y écoutes neuf subdivisions, des noires aux triolets et doubles croches, dans une pulsation continue. »" },
+    es: { cat: "Consejo", text: "«¿Ya giraste la rueda del ritmo en Conocimiento? Allí escuchas nueve subdivisiones, de negras a tresillos y semicorcheas, sobre un pulso vivo.»" },
+    it: { cat: "Consiglio", text: "«Hai già girato la Ruota del ritmo in Conoscenza? Lì ascolti nove suddivisioni, dai quarti alle terzine e ai sedicesimi, su una pulsazione continua.»" },
+    pl: { cat: "Wskazówka", text: "„Kręciłeś już Kołem rytmu w sekcji Wiedza? Usłyszysz tam dziewięć podziałów — od ćwierćnut po triole i szesnastki — w równym, żywym pulsie.”" },
+    uk: { cat: "Порада", text: "«Вже крутив Колесо ритму в розділі Знання? Там звучать дев’ять поділів — від чвертей до тріолей і шістнадцятих — у живому рівному пульсі.»" },
+    ur: { cat: "مشورہ", text: "«کیا آپ نے علم کے حصے میں ردم وہیل گھمایا ہے؟ وہاں چوتھائی سے لے کر ٹرپلیٹس اور سولہویں تک نو تقسیمیں مسلسل نبض کے ساتھ سن سکتے ہیں۔»" },
+    tr: { cat: "İpucu", text: "“Bilgi bölümündeki Ritim Çarkı’nı çevirdin mi? Dörtlüklerden üçlemelere ve onaltılıklara kadar dokuz bölünmeyi canlı bir nabız üstünde dinleyebilirsin.”" },
+    ar: { cat: "نصيحة", text: "«هل جرّبت عجلة الإيقاع في قسم المعرفة؟ تستمع فيها إلى تسع تقسيمات من النوار حتى الثلاثيات والدوبل كروش ضمن نبض حي ومستمر.»" }
+  },
+  {
+    de: { cat: "Mutmacher", text: "„Was lange ruht, rostet ein bisschen: Wenn eine gemeisterte Stufe wieder reif zum Auffrischen ist, meldet sich Lauscher sanft – ein kurzer Check hält sie frisch.“" },
+    en: { cat: "Encouragement", text: "“Skills that sit too long get a bit dusty: when a mastered level is ready for a refresher, Lauscher gently nudges you — one quick check keeps it sharp.”" },
+    fr: { cat: "Encouragement", text: "« Ce qui dort longtemps rouille un peu : quand un niveau acquis mérite un petit rappel, Lauscher te fait signe en douceur — un bref tour suffit à le garder frais. »" },
+    es: { cat: "Ánimo", text: "«Lo que reposa demasiado se oxida un poco: cuando un nivel dominado pide un repaso, Lauscher te avisa con suavidad; una vuelta breve lo mantiene fresco.»" },
+    it: { cat: "Incoraggiamento", text: "«Ciò che riposa a lungo si arrugginisce un po’: quando un livello acquisito è pronto per un ripasso, Lauscher ti avvisa con discrezione e un breve check lo tiene vivo.»" },
+    pl: { cat: "Motywacja", text: "„Niećwiczone umiejętności lekko rdzewieją: gdy opanowany poziom warto odświeżyć, Lauscher delikatnie o tym przypomni — szybka powtórka utrzyma formę.”" },
+    uk: { cat: "Підбадьорення", text: "«Те, що довго лежить без діла, трохи іржавіє: коли опанований рівень час освіжити, Lauscher лагідно нагадає — коротка перевірка збереже його свіжим.»" },
+    ur: { cat: "حوصلہ افزائی", text: "«جو مہارت دیر تک نہ دہرائی جائے وہ ذرا مدھم پڑ جاتی ہے: جب کوئی مکمل سطح تازہ کرنے کے قابل ہو تو Lauscher نرمی سے یاد دلاتا ہے۔»" },
+    tr: { cat: "Motivasyon", text: "“Uzun süre bekleyen beceri biraz paslanır: tamamladığın bir seviye tazeleme zamanına geldiğinde Lauscher nazikçe haber verir — kısa bir tekrar onu diri tutar.”" },
+    ar: { cat: "تشجيع", text: "«ما يُترك طويلاً يصدأ قليلاً: عندما يحين وقت إنعاش مستوى أتقنته سابقاً يذكّرك Lauscher بلطف — ومراجعة قصيرة تبقيه حاضراً في أذنك.»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Lieber ganz schlicht beim Üben? In den Einstellungen warten ruhige Themes wie ‚Ambient‘ – und selbst meinen Bühnen-Sticker kannst du dort jederzeit ausblenden.“" },
+    en: { cat: "Tip", text: "“Prefer a super minimal look while practising? Settings has calm themes like ‘Ambient’ — and you can even hide my stage sticker there whenever you like.”" },
+    fr: { cat: "Astuce", text: "« Tu préfères un style très épuré pour t’entraîner ? Les réglages proposent des thèmes sobres comme « Ambient » — et tu peux même y masquer mon autocollant de scène. »" },
+    es: { cat: "Consejo", text: "«¿Prefieres un aspecto bien sobrio al practicar? En Ajustes tienes temas tranquilos como «Ambient», e incluso puedes ocultar allí mi pegatina en el escenario.»" },
+    it: { cat: "Consiglio", text: "«Preferisci uno stile essenziale mentre ti eserciti? Nelle Impostazioni trovi temi pacati come «Ambient» — e puoi persino nascondere il mio sticker sul palco.»" },
+    pl: { cat: "Wskazówka", text: "„Wolisz maksymalny spokój podczas ćwiczeń? W ustawieniach czekają stonowane motywy jak «Ambient» — możesz tam nawet ukryć moją naklejkę na scenie.”" },
+    uk: { cat: "Порада", text: "«Полюбляєш стриманий мінімалізм під час занять? У налаштуваннях є спокійні теми на кшталт «Ambient» — і там же можна приховати мій стікер на сцені.»" },
+    ur: { cat: "مشورہ", text: "«مشق کے دوران بالکل سادہ انداز پسند ہے؟ سیٹنگز میں «Ambient» جیسی پرسکون تھیمز موجود ہیں — اور آپ وہاں میرا اسٹیج اسٹیکر بھی چھپا سکتے ہیں۔»" },
+    tr: { cat: "İpucu", text: "“Çalışırken daha sade bir görünüm mü istersin? Ayarlar’da ‘Ambient’ gibi sakin temalar var — istersen sahnedeki çıkartmamı bile oradan gizleyebilirsin.”" },
+    ar: { cat: "نصيحة", text: "«تفضّل مظهراً هادئاً وبسيطاً أثناء التمرين؟ في الإعدادات تنتظرك سمات هادئة مثل «Ambient» — ويمكنك حتى إخفاء ملصقي على المنصة متى شئت.»" }
   },
   {
     weight: 4,
