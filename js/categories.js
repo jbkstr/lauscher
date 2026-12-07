@@ -1338,13 +1338,12 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     tr: "Çalma", uk: "Грати", ur: "بجانا", ar: "العزف"
   });
 
-  const stackEnglishArpTitle = typeof isEnglishLang === "function" && isEnglishLang();
   const CHORD_TYPE_ITEMS = [
     ...CHORD_QUALITY_SECTIONS.map(sec => ({
       id: sec.mode,
       group: chordListenGroup,
       title: sec.title,
-      titleHtml: stackEnglishArpTitle && (sec.mode === "chord-arp-up" || sec.mode === "chord-arp-down")
+      titleHtml: (sec.mode === "chord-arp-up" || sec.mode === "chord-arp-down")
         ? formatStackedParenTitle(sec.title.replace(/\s+([↗↘]\))/, "\u00A0$1"))
         : undefined,
       desc: sec.desc,
@@ -1439,7 +1438,7 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     state.activeCategorySectionTitle = sec.title;
     container.innerHTML = `
       <div class="subpage-section">
-        <h3 class="subpage-section-title">${sec.title}</h3>
+        <h3 class="subpage-section-title">${selectedChordType.titleHtml || sec.title}</h3>
         <p class="subpage-section-desc">${sec.desc}</p>
         <div class="subpage-nodes-grid">
           ${CHORD_QUALITY_LEVELS.map(lv => `

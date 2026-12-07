@@ -8036,9 +8036,9 @@ registerColocatedPhrases({
     fr: "Mode Découverte", es: "Modo Explorador", it: "Modalità Esploratore", pl: "Tryb Odkrywcy",
     uk: "Режим відкривача", ur: "ایکسپلورر موڈ", tr: "Kaşif Modu", ar: "وضع الاستكشاف"
   },
-  "🔒 Eltern-PIN aktiv": {
-    fr: "🔒 PIN parental actif", es: "🔒 PIN parental activo", it: "🔒 PIN genitori attivo", pl: "🔒 PIN rodzicielski aktywny",
-    uk: "🔒 Батьківський PIN активний", ur: "🔒 والدین کا PIN فعال ہے", tr: "🔒 Ebeveyn PIN’i etkin", ar: "🔒 رمز PIN للأهل مُفعّل"
+  "Eltern-PIN aktiv": {
+    fr: "PIN parental actif", es: "PIN parental activo", it: "PIN genitori attivo", pl: "PIN rodzicielski aktywny",
+    uk: "Батьківський PIN активний", ur: "والدین کا PIN فعال ہے", tr: "Ebeveyn PIN’i etkin", ar: "رمز PIN للأهل مُفعّل"
   },
   "Keine PIN gesetzt": {
     fr: "Aucun PIN défini", es: "Sin PIN configurado", it: "Nessun PIN impostato", pl: "Brak ustawionego PIN-u",

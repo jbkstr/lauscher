@@ -269,14 +269,18 @@ function syncExplorerModeUI() {
   // PIN-Zeile & Unter-Ansicht in den Einstellungen
   const pinRow = document.getElementById("explorerPinRow");
   const pinRowVal = document.getElementById("explorerPinRowVal");
+  const pinStatusRow = document.getElementById("explorerPinStatusRow");
+  const pinStatusTile = document.getElementById("explorerPinStatusTile");
+  const pinStatusPill = document.getElementById("explorerPinStatusPill");
   const pinBadge = document.getElementById("explorerPinStatusBadge");
   const setPinBtn = document.getElementById("explorerSetPinBtn");
   const removePinBtn = document.getElementById("explorerRemovePinBtn");
+  const activeTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.themeActive") : "Aktiv";
+  const offTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.autoNextOff") : "Aus";
+  const statusShortLabel = pinned ? (activeTxt || "Aktiv") : (offTxt || "Aus");
   if (pinRow) pinRow.classList.toggle("hidden", !enabled);
   if (pinRowVal) {
-    const activeTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.themeActive") : "Aktiv";
-    const offTxt = typeof getStaticI18nText === "function" ? getStaticI18nText("settings.autoNextOff") : "Aus";
-    pinRowVal.textContent = pinned ? (activeTxt || "Aktiv") : (offTxt || "Aus");
+    pinRowVal.textContent = statusShortLabel;
     pinRowVal.classList.toggle("is-ok", pinned);
   }
   if (!enabled && typeof isSettingsSubViewOpen === "function" && isSettingsSubViewOpen()) {
@@ -285,9 +289,20 @@ function syncExplorerModeUI() {
       closeSettingsSubView();
     }
   }
+  if (pinStatusRow) {
+    pinStatusRow.classList.toggle("is-locked", pinned);
+  }
+  if (pinStatusTile) {
+    pinStatusTile.classList.toggle("t-sage", pinned);
+    pinStatusTile.classList.toggle("t-grey", !pinned);
+  }
+  if (pinStatusPill) {
+    pinStatusPill.textContent = statusShortLabel;
+    pinStatusPill.classList.toggle("is-locked", pinned);
+  }
   if (pinBadge) {
     pinBadge.textContent = pinned
-      ? tr("🔒 Eltern-PIN aktiv", "🔒 Parent PIN active")
+      ? tr("Eltern-PIN aktiv", "Parent PIN active")
       : tr("Keine PIN gesetzt", "No PIN set");
     pinBadge.classList.toggle("is-locked", pinned);
   }

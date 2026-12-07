@@ -3499,15 +3499,22 @@
 
           <!-- Sub 1: Eltern-PIN -->
           <div class="settings-sub-panel hidden" data-settings-sub="explorer-pin" id="explorerPinSettingsBox">
-            <div class="settings-card settings-sub-pad">
-              <div class="explorer-pin-status-row">
-                <span id="explorerPinStatusBadge" class="explorer-pin-status-badge">Keine PIN gesetzt</span>
+            <p class="settings-sub-intro" data-i18n="explorer.pinSettingsHint">Schützt den Entdecker-Modus und das Zurücksetzen mit einer 4-stelligen PIN.</p>
+            <div class="settings-card">
+              <div id="explorerPinStatusRow" class="settings-row explorer-pin-status-row">
+                <span id="explorerPinStatusTile" class="settings-tile t-grey explorer-pin-status-tile" aria-hidden="true">
+                  <svg class="explorer-pin-ico-unlocked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.46-2"/></svg>
+                  <svg class="explorer-pin-ico-locked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                </span>
+                <div class="settings-row-txt">
+                  <b id="explorerPinStatusBadge" class="explorer-pin-status-title">Keine PIN gesetzt</b>
+                </div>
+                <span id="explorerPinStatusPill" class="explorer-pin-status-pill">Aus</span>
               </div>
-              <p class="settings-hint" data-i18n="explorer.pinSettingsHint">Schützt den Entdecker-Modus und das Zurücksetzen mit einer 4-stelligen PIN.</p>
-              <div class="explorer-pin-btn-row">
-                <button type="button" id="explorerSetPinBtn" class="btn-tool" data-i18n="explorer.setPinBtn">Eltern-PIN festlegen</button>
-                <button type="button" id="explorerRemovePinBtn" class="btn-tool account-btn-danger hidden" data-i18n="explorer.removePinBtn">PIN entfernen</button>
-              </div>
+            </div>
+            <div class="explorer-pin-btn-row">
+              <button type="button" id="explorerSetPinBtn" class="btn-primary-action explorer-pin-primary-btn" data-i18n="explorer.setPinBtn">Eltern-PIN festlegen</button>
+              <button type="button" id="explorerRemovePinBtn" class="btn-secondary-action explorer-pin-danger-btn hidden" data-i18n="explorer.removePinBtn">PIN entfernen</button>
             </div>
           </div>
 
