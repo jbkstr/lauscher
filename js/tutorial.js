@@ -1674,7 +1674,7 @@ function renderTutorialLensStep() {
     const hintText = bothHeard ? lens.contrastDoneHint(ex) : lens.contrastHint(ex);
     const gridCls = opts.length === 3 ? "ex-lens-contrast-grid is-three" : "ex-lens-contrast-grid";
     const richHtml = `
-      <div class="ex-lens-visual">${lens.contrastSvg(ls.activeContrastId, ex)}</div>
+      <div class="ex-lens-visual${opts.length === 3 ? " is-compact" : ""}">${lens.contrastSvg(ls.activeContrastId, ex)}</div>
       <div class="${gridCls}">${cardsHtml}</div>
       <div class="ex-lens-note${bothHeard ? " is-done" : ""}">${escapeHtml(hintText)}</div>
     `;
@@ -1745,7 +1745,7 @@ function renderTutorialLensStep() {
   `;
 
   updateTutorialCardUI({
-    badge: tr("DEIN HÖR-TRICK · 3 / 3", "YOUR LISTENING TRICK · 3 / 3"),
+    badge: tr("ZUM MERKEN · 3 / 3", "REMEMBER · 3 / 3"),
     title: lens.trickTitle(ex),
     text: "",
     mood: "happy",
@@ -1843,6 +1843,14 @@ function playGuidedDemoAudio(ex, recipe) {
   playSequence();
 }
 
+// Coach-Knopf mit führendem Symbol (▶ / ↻ / ↺): Symbol & Text getrennt, damit der Text in schmalen,
+// flachen Bühnen (Querformat-Phone) weichen kann – Screenreader lesen immer den Text (visually-hidden)
+function coachIconBtnInnerHtml(text) {
+  const m = /^([▶↻↺])\s*(.+)$/u.exec(String(text || ""));
+  if (!m) return escapeHtml(text);
+  return `<span aria-hidden="true">${m[1]}</span><span class="coach-btn-lbl" aria-hidden="true"> ${escapeHtml(m[2])}</span><span class="visually-hidden">${escapeHtml(m[2])}</span>`;
+}
+
 function renderGuidedStageCoach(ex, recipe) {
   const coach = document.getElementById("stageTutorialCoach");
   const stage = document.getElementById("centralStageCard");
@@ -1869,7 +1877,7 @@ function renderGuidedStageCoach(ex, recipe) {
         <div class="coach-actions">
           ${!hideReplay ? `
             <button type="button" class="coach-btn ${_exTutorial.guidedHeard ? "is-secondary" : "is-primary"}" data-coach-action="replay">
-              ${escapeHtml(_exTutorial.guidedHeard ? tr("↻ Nochmal hören", "↻ Listen again") : tr("▶ Anhören", "▶ Listen"))}
+              ${coachIconBtnInnerHtml(_exTutorial.guidedHeard ? tr("↻ Nochmal hören", "↻ Listen again") : tr("▶ Anhören", "▶ Listen"))}
             </button>
           ` : ""}
           ${extra ? `<button type="button" class="coach-btn is-sage" data-coach-action="extra">${escapeHtml(extra.label(ex))}</button>` : ""}
@@ -1894,7 +1902,7 @@ function renderGuidedStageCoach(ex, recipe) {
         <strong class="coach-title">${escapeHtml(recipe.guided.actTitle(ex, stepState))}</strong>
         <p class="coach-text">${escapeHtml(actTextStr)}</p>
         <div class="coach-actions">
-          ${!hideReplay ? `<button type="button" class="coach-btn is-secondary" data-coach-action="replay">${escapeHtml(tr("↻ Nochmal hören", "↻ Listen again"))}</button>` : ""}
+          ${!hideReplay ? `<button type="button" class="coach-btn is-secondary" data-coach-action="replay">${coachIconBtnInnerHtml(tr("↻ Nochmal hören", "↻ Listen again"))}</button>` : ""}
           ${extraAct ? `<button type="button" class="coach-btn is-sage" data-coach-action="extra-act">${escapeHtml(extraAct.label(ex))}</button>` : ""}
           ${actSkip ? `<button type="button" class="coach-btn is-secondary" data-coach-action="skip-act">${escapeHtml(actSkip.label(ex))}</button>` : `<span class="coach-tap-hint">${escapeHtml(tr("Unten antippen ↓", "Tap below ↓"))}</span>`}
         </div>
@@ -1911,7 +1919,7 @@ function renderGuidedStageCoach(ex, recipe) {
         <p class="coach-text">${escapeHtml(recipe.guided.doneText(ex))}</p>
         <div class="coach-actions">
           <button type="button" class="coach-btn is-primary" data-coach-action="start-real">${escapeHtml(tr("▶ Aufgabe 1 starten", "▶ Start task 1"))}</button>
-          <button type="button" class="coach-btn is-secondary" data-coach-action="restart-guided">${escapeHtml(tr("↺ Nochmal", "↺ Again"))}</button>
+          <button type="button" class="coach-btn is-secondary" data-coach-action="restart-guided">${coachIconBtnInnerHtml(tr("↺ Nochmal", "↺ Again"))}</button>
         </div>
       </div>
     `;
@@ -2647,7 +2655,7 @@ function renderRhythmLupeCoach(ex, recipe) {
 
       <div class="coach-actions">
         <button type="button" class="coach-btn ${ls.playedOnce ? "is-secondary" : "is-primary"}" data-coach-action="lupe-play">
-          ${escapeHtml(ls.running ? tr("↻ Neu starten", "↻ Restart") : (ls.playedOnce ? tr("↻ Nochmal schauen", "↻ Watch again") : tr("▶ Zeitlupe starten", "▶ Start slow-mo")))}
+          ${coachIconBtnInnerHtml(ls.running ? tr("↻ Neu starten", "↻ Restart") : (ls.playedOnce ? tr("↻ Nochmal schauen", "↻ Watch again") : tr("▶ Zeitlupe starten", "▶ Start slow-mo")))}
         </button>
         <button type="button" class="coach-btn ${ls.playedOnce ? "is-primary" : "is-secondary"}" data-coach-action="start-real">
           ${escapeHtml(tr("▶ Aufgabe 1 starten", "▶ Start task 1"))}
@@ -2864,12 +2872,22 @@ function onExerciseGeneratedForScaffold(ex) {
       _exScaffold.graduated = true;
       _exScaffold.graduatedText = pickNextGraduatedScaffoldText();
       _exScaffold.tipOpen = false;
+      deferSingAlongIntroForScaffold(ex);
       syncExerciseTutorialStageUI(ex);
       return;
     }
   }
   _exScaffold.tipOpen = false;
+  deferSingAlongIntroForScaffold(ex);
   syncExerciseTutorialStageUI(ex);
+}
+
+/** Solange die Stützräder in der Bühne stehen, schwebt nicht zusätzlich die Mitsing-Einführung darüber
+ *  (sonst zwei Hinweise gleichzeitig) – sie kommt bei einer späteren Aufgabe. */
+function deferSingAlongIntroForScaffold(ex) {
+  if (!ex?.singIntroShown || typeof deferSingAlongIntroForTutorial !== "function") return;
+  deferSingAlongIntroForTutorial(ex);
+  if (typeof syncSingAlongUI === "function") syncSingAlongUI(ex);
 }
 
 /** Für Warteschlangen-Übungen (Notenlesen/Akkorde lesen), die ohne generateExercise() weiterschalten. */

@@ -19716,11 +19716,27 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .ex-tutorial-card.is-lens-mode {
   max-width: 460px;
   min-height: min(476px, calc(100% - 2.2rem));
-  padding: 1.15rem 1.2rem 1.05rem;
+  --lens-pad-b: 1.05rem;
+  padding: 1.15rem 1.2rem 0;
   gap: 0.78rem;
   justify-content: space-between;
   max-height: calc(100% - 1.2rem);
   overflow-y: auto;
+}
+
+/* Zentrierte Karte: Einblenden ohne das translateY(-50%) zu überschreiben (sonst springt die Karte nach dem Einblenden) */
+.ex-tutorial-card.is-pos-center {
+  animation-name: exTutorialCardInCenter;
+}
+
+@keyframes exTutorialCardInCenter {
+  from { opacity: 0; transform: translateY(calc(-50% - 4px)); }
+  to   { opacity: 1; transform: translateY(-50%); }
+}
+
+/* Kopf bleibt ruhig oben: Schließen-Knopf & Maskottchen springen nicht mit, wenn der Titel umbricht */
+.ex-tutorial-card.is-lens-mode .ex-tutorial-head {
+  align-items: flex-start;
 }
 
 .ex-tutorial-card.is-lens-mode .ex-tutorial-title {
@@ -19732,12 +19748,25 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   line-height: 1.46;
 }
 
+/* Feste Kartenhöhe über alle 3 Schritte: Inhalt oben, Knöpfe immer unten (kein schwebender Leerraum).
+   Reicht die Höhe trotzdem nicht (lange Übersetzungen, sehr flache Fenster), scrollt nur der Inhalt –
+   die Knopfleiste bleibt unten angeheftet sichtbar. */
+.ex-tutorial-card.is-lens-mode .ex-tutorial-actions {
+  margin-top: auto;
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  padding-top: 0.2rem;
+  padding-bottom: var(--lens-pad-b);
+  background: var(--surface-white);
+}
+
 .ex-tutorial-rich-body {
   display: flex;
   flex-direction: column;
   gap: 0.68rem;
-  flex: 1 1 auto;
-  justify-content: center;
+  flex: 0 1 auto;
+  justify-content: flex-start;
 }
 
 .ex-lens-visual {
@@ -19778,8 +19807,53 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   gap: 0.56rem;
 }
 
-.ex-lens-contrast-grid.is-three .ex-lens-contrast-btn:nth-child(3) {
-  grid-column: 1 / -1;
+/* 3 Kontraste als ruhige Liste (Hören-Pille links, Titel & Untertitel rechts) statt 2 + 1 breiter Kachel –
+   gleich hohe Zeilen, lange Titel (z. B. „Ganze Kadenz (I → IV → V → I)“) brechen sauber um */
+.ex-lens-contrast-grid.is-three {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+}
+
+.ex-lens-contrast-grid.is-three .ex-lens-contrast-btn {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    "top title"
+    "top sub";
+  align-items: center;
+  column-gap: 0.62rem;
+  row-gap: 0.04rem;
+  position: relative;
+  padding-block: 0.5rem;
+  padding-inline: 0.7rem 1.9rem;
+}
+
+/* Häkchen am Zeilenende, damit alle Titel bündig untereinander stehen */
+.ex-lens-contrast-grid.is-three .ex-lens-heard-mark {
+  position: absolute;
+  inset-inline-end: 0.72rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.ex-lens-contrast-grid.is-three .ex-lens-contrast-top {
+  grid-area: top;
+  margin-bottom: 0;
+  justify-content: flex-start;
+}
+
+.ex-lens-contrast-grid.is-three .ex-lens-contrast-title {
+  grid-area: title;
+  font-size: 0.84rem;
+}
+
+.ex-lens-contrast-grid.is-three .ex-lens-contrast-sub {
+  grid-area: sub;
+}
+
+.ex-lens-play-pill,
+.ex-lens-heard-mark {
+  white-space: nowrap;
 }
 
 .ex-lens-contrast-btn {
@@ -19971,8 +20045,58 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   }
 }
 
+/* Proberunde: ruhige, neutrale Bühne (keine wechselnden Pfirsich-/Salbei-Töne beim Abspielen),
+   damit die farbigen Coach-Badges & Knöpfe immer sichtbar bleiben; erst „Geschafft“ wird salbeigrün */
+#centralStageCard.has-tutorial-coach.is-coach-guided:not(.is-coach-done) {
+  background-color: var(--surface-white);
+}
+
 #centralStageCard.has-tutorial-coach.is-coach-done {
   background: var(--sage-soft);
+}
+
+/* Auf getönter Fläche (Geschafft-Zustand, Aha-/Abschluss-Leiste) Badges & Zweitknöpfe weiß absetzen */
+#centralStageCard.has-tutorial-coach.is-coach-done .coach-badge,
+#centralStageCard.has-tutorial-coach.is-coach-done .coach-close-btn,
+#centralStageCard.has-tutorial-coach.is-coach-done .coach-btn.is-secondary,
+.scaffold-bar.is-aha .coach-badge,
+.scaffold-bar.is-graduated .coach-badge,
+.scaffold-bar.is-graduated .coach-close-btn {
+  background: var(--surface-white);
+}
+
+/* Stützräder-Leiste: auf getönter Bühne (Abspielen, Antwort gesucht, falsch) als weiße Innenbox statt Creme */
+#centralStageCard:is(.stage-playing, .stage-target, .stage-awaiting, .stage-wrong, .stage-celebrate) .scaffold-bar:not(.is-aha):not(.is-graduated) {
+  background: var(--surface-white);
+}
+
+/* Stützräder in der Bühne: Status-Texte nie zusammenquetschen – bei wenig Höhe lieber ausblenden */
+#centralStageCard.has-tutorial-coach.is-coach-scaffold > .stage-sub,
+#centralStageCard.has-tutorial-coach.is-coach-scaffold > .stage-main,
+#centralStageCard.has-tutorial-coach.is-coach-scaffold > .stage-desc {
+  flex-shrink: 0;
+}
+
+@container exstage (max-height: 184px) {
+  #centralStageCard.has-tutorial-coach.is-coach-scaffold:not(.is-sing-match):not(.is-soundstage) > .stage-desc {
+    -webkit-line-clamp: 1;
+  }
+}
+
+@container exstage (max-height: 150px) {
+  #centralStageCard.has-tutorial-coach.is-coach-scaffold:not(.is-sing-match):not(.is-soundstage) > .stage-desc {
+    display: none;
+  }
+}
+
+@container exstage (max-height: 108px) {
+  #centralStageCard.has-tutorial-coach.is-coach-scaffold:not(.is-sing-match):not(.is-soundstage) > .stage-sub {
+    display: none;
+  }
+}
+
+:root.no-container-queries #viewExercise.fit-2 #centralStageCard.has-tutorial-coach.is-coach-scaffold:not(.is-sing-match):not(.is-soundstage) > .stage-desc {
+  display: none;
 }
 
 .coach-box {
@@ -20257,19 +20381,57 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   background: var(--sage-soft);
 }
 
+/* Breite Bühne: Badge · Hinweis · Knöpfe in einer Zeile; schmale Bühne (Phones): Badge & Knöpfe oben, Hinweis darunter in voller Breite */
 .scaffold-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "badge text btns";
   align-items: center;
-  gap: 0.38rem;
-  flex-wrap: wrap;
+  column-gap: 0.42rem;
+  row-gap: 0.22rem;
+}
+
+.scaffold-row > .coach-badge {
+  grid-area: badge;
+  justify-self: start;
+}
+
+.scaffold-row > .scaffold-text {
+  grid-area: text;
+}
+
+.scaffold-row > .scaffold-btns {
+  grid-area: btns;
+}
+
+@container exstage (max-width: 520px) {
+  .scaffold-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "badge btns"
+      "text text";
+  }
+}
+
+@media (max-width: 600px) {
+  :root.no-container-queries .scaffold-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "badge btns"
+      "text text";
+  }
 }
 
 .scaffold-text {
   font-size: 0.72rem;
   line-height: 1.28;
   color: var(--raccoon-dark);
-  flex: 1 1 130px;
   min-width: 0;
+}
+
+.scaffold-bar.is-aha .scaffold-text,
+.scaffold-bar.is-graduated .scaffold-text {
+  flex: 1 1 auto;
 }
 
 .scaffold-bar.is-aha .scaffold-text,
@@ -20341,6 +20503,201 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   .scaffold-bar { margin-top: 0.14rem; padding: 0.24rem 0.42rem; }
 }
 
+/* Schmale Bühne mittlerer Höhe (Querformat-Phone, z. B. Stereobild): Beschreibung auf 3 Zeilen,
+   Zweitknöpfe mit Symbol nur als Symbol – so passen „↻“ & „Unten antippen ↓“ in eine Zeile */
+@container exstage (max-height: 230px) and (max-width: 300px) {
+  .coach-box.is-guided .coach-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .coach-box.is-guided .coach-btn.is-secondary .coach-btn-lbl {
+    display: none;
+  }
+}
+
+/* Proberunde in knapper Bühne (z. B. 375×548 mit Klaviatur oder Doppelsystem): zuerst Sticker-Einzug lösen
+   & Beschreibung kürzen, dann Beschreibung ausblenden, zuletzt Badge-Zeile einklappen – Titel & Knöpfe
+   bleiben immer vollständig sichtbar (zu breite Knopfreihen scrollen seitlich statt abgeschnitten zu werden) */
+@container exstage (max-height: 150px) {
+  #centralStageCard.has-tutorial-coach.is-coach-guided:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+    display: none;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-tutorial-coach.is-coach-guided:not(.is-sing-match):not(.is-soundstage) .coach-box.is-guided,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-tutorial-coach.is-coach-lupe .coach-head {
+    padding-inline-start: 0;
+  }
+  .coach-box.is-guided .coach-text,
+  .coach-box.is-lupe .coach-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+@container exstage (max-height: 124px) {
+  .coach-box.is-guided .coach-text {
+    display: none;
+  }
+  .coach-box.is-guided .coach-actions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .coach-box.is-guided .coach-actions::-webkit-scrollbar {
+    display: none;
+  }
+  .coach-box.is-guided .coach-btn,
+  .coach-box.is-guided .coach-tap-hint {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .coach-box.is-guided .coach-head .coach-badge {
+    font-size: 0.6rem;
+    padding: 0.08rem 0.4rem;
+  }
+  .coach-box.is-guided .coach-close-btn {
+    width: 22px;
+    height: 22px;
+    font-size: 0.66rem;
+  }
+}
+
+/* Stützräder-Leiste in schmaler, flacher Bühne (Querformat-Phone): Sticker läge sonst halb hinter der Leiste */
+@container exstage (max-height: 150px) and (max-width: 300px) {
+  #centralStageCard.has-tutorial-coach.is-coach-scaffold:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+    display: none;
+  }
+}
+
+/* Schmale & flache Bühne (Querformat-Phone, linke Spalte): Badge-Zeile einklappen (✕ wandert neben den
+   Titel), Symbol-Knöpfe (▶ / ↻ / ↺) nur mit Symbol, Knopfreihe darf wieder umbrechen statt seitlich zu scrollen */
+@container exstage (max-height: 140px) and (max-width: 300px) {
+  .coach-box.is-guided {
+    position: relative;
+    gap: 0.2rem;
+  }
+  .coach-box.is-guided .coach-head {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+  }
+  .coach-box.is-guided .coach-head .coach-badge {
+    display: none;
+  }
+  .coach-box.is-guided .coach-title {
+    padding-inline-end: 1.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .coach-box.is-guided .coach-btn-lbl {
+    display: none;
+  }
+  .coach-box.is-guided .coach-actions {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 0.24rem 0.3rem;
+  }
+  .coach-box.is-guided .coach-btn {
+    padding: 0.22rem 0.5rem;
+  }
+}
+
+/* Klang-Lupe (Rhythmus-Proberunde) in knapper Bühne: Kopfzeile einzeilig ohne Badge, Takt-Labels
+   einzeilig & kleiner, Status zuerst 1 Zeile, dann ausgeblendet (Spur & Playhead zeigen den Ablauf) */
+@container exstage (max-height: 150px) {
+  #centralStageCard.has-tutorial-coach.is-coach-lupe {
+    padding-block: 0.36rem;
+    padding-inline: 0.6rem;
+  }
+  .coach-box.is-lupe { gap: 0.22rem; }
+  .coach-box.is-lupe .coach-head { flex-wrap: nowrap; }
+  .coach-box.is-lupe .coach-head .coach-badge { display: none; }
+  .coach-box.is-lupe .lupe-speed-seg { margin-inline-start: 0; }
+  .coach-box.is-lupe .lupe-speed-btn { white-space: nowrap; }
+  .coach-box.is-lupe .coach-close-btn { width: 22px; height: 22px; font-size: 0.66rem; flex-shrink: 0; }
+  .coach-box.is-lupe .lupe-bar-labels { font-size: 0.56rem; letter-spacing: 0.01em; }
+  .coach-box.is-lupe .lupe-bar-labels > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .coach-box.is-lupe .lupe-track { height: 26px; }
+  .coach-box.is-lupe .coach-text { -webkit-line-clamp: 1; font-size: 0.7rem; }
+  .coach-box.is-lupe .coach-actions {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .coach-box.is-lupe .coach-actions::-webkit-scrollbar { display: none; }
+  .coach-box.is-lupe .coach-btn { flex-shrink: 0; white-space: nowrap; padding: 0.24rem 0.5rem; font-size: 0.7rem; }
+}
+
+@container exstage (max-height: 132px) {
+  .coach-box.is-lupe .coach-text { display: none; }
+}
+
+@container exstage (max-height: 150px) and (max-width: 300px) {
+  .coach-box.is-lupe .coach-btn-lbl { display: none; }
+}
+
+@container exstage (max-height: 96px) {
+  .coach-box.is-guided {
+    position: relative;
+  }
+  .coach-box.is-guided .coach-head {
+    position: absolute;
+    top: 0;
+    inset-inline-end: 0;
+  }
+  .coach-box.is-guided .coach-head .coach-badge {
+    display: none;
+  }
+  .coach-box.is-guided .coach-title {
+    padding-inline-end: 1.7rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* „… treffen“-Proberunde auf Phones: Singspur + Coach teilen sich die Bühne – Sticker raus, Spur flacher,
+   Beschreibung auf 2 Zeilen, kompaktere Knöpfe (sonst ragt „Weiter →“ unten aus der Bühne) */
+@container exstage (max-height: 260px) {
+  #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided > .stage-mascot {
+    display: none;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided .coach-box.is-guided {
+    padding-inline-start: 0;
+  }
+  #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided > .sing-trace-canvas {
+    height: 40px;
+    min-height: 32px;
+  }
+  #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided .coach-text {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided .coach-btn {
+    padding: 0.3rem 0.6rem;
+    font-size: 0.72rem;
+  }
+  /* Beim Selbst-Singen stehen „Ausgangston“ & „Ziel anhören“ direkt unter der Bühne –
+     der Coach zeigt dann nur noch den Ausweg „Ohne Mikro weiter →“ (eine Knopfzeile statt zwei) */
+  #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided .coach-box.is-act [data-coach-action="replay"],
+  #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided .coach-box.is-act [data-coach-action="extra-act"] {
+    display: none;
+  }
+}
+
+@container exstage (max-height: 132px) {
+  #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided > .sing-trace-canvas {
+    height: 34px;
+    min-height: 28px;
+  }
+}
+
 :root.no-container-queries #viewExercise.fit-1 #centralStageCard.has-tutorial-coach.is-coach-guided,
 :root.no-container-queries #viewExercise.fit-2 #centralStageCard.has-tutorial-coach.is-coach-guided {
   padding-block: 0.38rem;
@@ -20351,6 +20708,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 :root.no-container-queries #viewExercise.fit-2 .coach-btn { padding: 0.26rem 0.56rem; font-size: 0.71rem; }
 :root.no-container-queries #viewExercise.fit-2 .lupe-track { height: 28px; }
 :root.no-container-queries #viewExercise.fit-2 #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided > .sing-trace-canvas { height: 34px; min-height: 28px; }
+:root.no-container-queries #viewExercise.fit-3 .coach-box.is-guided .coach-text { display: none; }
+:root.no-container-queries #viewExercise.fit-3 .coach-box.is-guided .coach-actions { flex-wrap: nowrap; }
+:root.no-container-queries #viewExercise.fit-3 .coach-box.is-guided .coach-btn { white-space: nowrap; }
 
 #viewExercise.fit-2 .scaffold-bar,
 #viewExercise.fit-3 .scaffold-bar {
@@ -20362,25 +20722,189 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-size: 0.68rem;
 }
 
+/* Notreserve: Stützräder nicht verstecken, sondern als einzeilige Leiste (Hinweis · Tipp · ✕) zeigen */
 #viewExercise.fit-3.fit-4 .scaffold-bar {
+  margin-top: 0.08rem;
+  padding: 0.16rem 0.36rem;
+  gap: 0.16rem;
+}
+
+#viewExercise.fit-3.fit-4 .scaffold-row > .coach-badge,
+#viewExercise.fit-3.fit-4 .scaffold-bar.is-aha > .coach-badge,
+#viewExercise.fit-3.fit-4 .scaffold-bar.is-graduated > .coach-badge {
   display: none;
 }
 
-@media (max-height: 540px) and (min-width: 600px) {
+#viewExercise.fit-3.fit-4 .scaffold-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "text btns";
+}
+
+#viewExercise.fit-3.fit-4 .scaffold-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#viewExercise.fit-3.fit-4 .scaffold-tip-line {
+  padding: 0.12rem 0.4rem;
+  font-size: 0.66rem;
+  line-height: 1.22;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Offener Tipp in der Notreserve (flaches Querformat): Tipp ersetzt die Statuszeile („Bereit“) */
+#viewExercise.fit-3.fit-4 #centralStageCard.has-tutorial-coach.is-coach-scaffold:has(.scaffold-tip-line) > :is(.stage-sub, .stage-main, .stage-desc) {
+  display: none;
+}
+#viewExercise.fit-3.fit-4 #centralStageCard.has-tutorial-coach.is-coach-scaffold:has(.scaffold-tip-line) {
+  padding-block: 0.22rem;
+}
+#viewExercise.fit-3.fit-4 #centralStageCard.has-tutorial-coach.is-coach-scaffold:has(.scaffold-tip-line) .scaffold-bar {
+  margin-top: 0;
+}
+
+/* Hör-Brille auf kleineren Phones (z. B. 375×667, 360×640, iPhone SE mit Safari-Leisten 375×548):
+   Bild & Abstände verdichten, damit alle Knöpfe ohne Scrollen in der Karte sichtbar bleiben */
+@media (max-height: 720px) {
+  .ex-tutorial-card.is-lens-mode {
+    --lens-pad-b: 0.9rem;
+    padding: 0.92rem 1rem 0;
+    gap: 0.62rem;
+  }
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body {
+    gap: 0.56rem;
+  }
+  .ex-lens-visual {
+    padding: 0.5rem 0.6rem;
+  }
+  .ex-lens-svg {
+    max-height: 116px;
+  }
+}
+
+/* Kontrast-Schritt mit 3 Beispielen: Grafik flacher, damit die drei Hör-Zeilen & der Hinweis ohne Scrollen passen */
+@media (max-height: 760px) {
+  .ex-lens-visual.is-compact {
+    padding-block: 0.36rem;
+  }
+  .ex-lens-visual.is-compact .ex-lens-svg {
+    max-height: 70px;
+  }
+}
+
+@media (max-height: 620px) {
+  .ex-lens-visual.is-compact .ex-lens-svg {
+    max-height: 56px;
+  }
+}
+
+@media (max-height: 620px) {
+  .ex-tutorial-card.is-lens-mode {
+    --lens-pad-b: 0.74rem;
+    padding: 0.72rem 0.84rem 0;
+    gap: 0.48rem;
+  }
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-mascot {
+    width: 34px;
+    height: 34px;
+  }
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-title {
+    font-size: 0.96rem;
+  }
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-text {
+    font-size: 0.8rem;
+    line-height: 1.36;
+  }
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body {
+    gap: 0.44rem;
+  }
+  .ex-lens-svg {
+    max-height: 74px;
+  }
+  .ex-lens-contrast-btn {
+    padding: 0.44rem 0.56rem;
+    gap: 0.1rem;
+  }
+  .ex-lens-contrast-grid.is-three .ex-lens-contrast-btn {
+    padding-block: 0.38rem;
+    padding-inline: 0.62rem 1.8rem;
+  }
+  .ex-lens-contrast-grid.is-three .ex-lens-contrast-sub {
+    font-size: 0.7rem;
+  }
+  .ex-lens-contrast-top {
+    margin-bottom: 0;
+  }
+  .ex-lens-note {
+    padding: 0.44rem 0.64rem;
+    font-size: 0.76rem;
+    line-height: 1.34;
+  }
+  .ex-lens-trick-row {
+    padding: 0.5rem 0.62rem;
+  }
+  .ex-lens-trick-text {
+    font-size: 0.8rem;
+    line-height: 1.36;
+  }
+}
+
+/* Flaches Querformat (auch 568×320, das unter der 600-px-Grenze des Übungs-Splits liegt) */
+@media (max-height: 540px) and (orientation: landscape) {
   .ex-tutorial-card.is-lens-mode {
     max-width: 560px;
     min-height: 0;
-    padding: 0.64rem 0.82rem;
+    --lens-pad-b: 0.64rem;
+    padding: 0.64rem 0.82rem 0;
     gap: 0.38rem;
   }
   .ex-lens-visual {
     padding: 0.36rem 0.5rem;
   }
   .ex-lens-svg {
-    max-height: 78px;
+    max-height: 104px;
   }
   .ex-lens-contrast-btn {
     padding: 0.44rem 0.56rem;
+  }
+  /* Flaches Querformat: Bild links, Kontraste & Hinweis rechts (2 Spalten statt alles untereinander) */
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    column-gap: 0.6rem;
+    row-gap: 0.4rem;
+    align-items: start;
+  }
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body > .ex-lens-visual {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    align-self: start;
+    position: sticky;
+    top: 0;
+  }
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-title {
+    font-size: 0.94rem;
+  }
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body > :not(.ex-lens-visual) {
+    grid-column: 2;
+  }
+  .ex-tutorial-card.is-lens-mode .ex-tutorial-rich-body > .ex-lens-tricks {
+    grid-column: 1 / -1;
+  }
+  .ex-lens-visual.is-compact .ex-lens-svg {
+    max-height: 104px;
+  }
+  .ex-lens-contrast-grid.is-three .ex-lens-contrast-btn {
+    padding-block: 0.32rem;
+  }
+  .ex-lens-note {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.74rem;
+    line-height: 1.3;
   }
 }
 

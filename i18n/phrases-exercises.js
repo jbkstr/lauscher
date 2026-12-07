@@ -8861,16 +8861,6 @@ registerColocatedPhrases({
     fr: "{lbl} reconnu ✓", es: "{lbl} reconocido ✓", it: "{lbl} riconosciuto ✓", pl: "Rozpoznano: {lbl} ✓",
     uk: "{lbl} розпізнано ✓", ur: "{lbl} پہچان لیا ✓", tr: "{lbl} tanındı ✓", ar: "تم تمييز {lbl} ✓"
   },
-  "Genau so geht’s! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.": {
-    fr: "C’est exactement ça ! Tes 2 premiers exercices démarrent avec de petites aides.",
-    es: "¡Así se hace! Tus 2 primeros ejercicios empiezan con pequeñas ayudas.",
-    it: "Proprio così! I primi 2 esercizi partono con un piccolo aiuto guidato.",
-    pl: "Dokładnie tak! Pierwsze 2 zadania zaczną się z delikatnym wsparciem.",
-    uk: "Саме так! Перші 2 завдання почнуться з м’якими підказками.",
-    ur: "بالکل ایسے ہی! پہلی 2 مشقیں ہلکی مدد کے ساتھ شروع ہوں گی۔",
-    tr: "Aynen böyle! İlk 2 alıştırma küçük destek ipuçlarıyla başlayacak.",
-    ar: "هكذا تمامًا! ستبدأ أول مهمتين بمساعدة لطيفة."
-  },
   "Nah wie ein Schritt oder weiter Sprung?": {
     fr: "Proche comme un pas ou grand saut ?", es: "¿Cerca como un paso o un gran salto?", it: "Vicino come un passo o un grande salto?", pl: "Blisko jak krok czy szeroki skok?",
     uk: "Близько як крок чи широкий стрибок?", ur: "قدم کی طرح قریب یا بڑی چھلانگ؟", tr: "Adım gibi yakın mı, geniş atlama mı?", ar: "قريبة كخطوة أم قفزة واسعة؟"
@@ -9363,9 +9353,9 @@ registerColocatedPhrases({
     fr: "Astuce d’écoute →", es: "Truco de oído →", it: "Trucco d’ascolto →", pl: "Trik słuchowy →",
     uk: "До підказки →", ur: "سننے کا گر →", tr: "Dinleme ipucu →", ar: "حيلة الاستماع →"
   },
-  "DEIN HÖR-TRICK · 3 / 3": {
-    fr: "TON ASTUCE · 3 / 3", es: "TU TRUCO · 3 / 3", it: "IL TUO TRUCCO · 3 / 3", pl: "TWÓJ TRIK · 3 / 3",
-    uk: "ТВОЯ ПІДКАЗКА · 3 / 3", ur: "آپ کا گر · 3 / 3", tr: "İPUCUN · 3 / 3", ar: "حيلتك · 3 / 3"
+  "ZUM MERKEN · 3 / 3": {
+    fr: "À RETENIR · 3 / 3", es: "PARA RECORDAR · 3 / 3", it: "DA RICORDARE · 3 / 3", pl: "DO ZAPAMIĘTANIA · 3 / 3",
+    uk: "ЗАПАМ’ЯТАЙ · 3 / 3", ur: "یاد رکھیں · 3 / 3", tr: "AKILDA TUT · 3 / 3", ar: "للتذكّر · 3 / 3"
   },
   "PROBERUNDE · 1 / 2": {
     fr: "ESSAI GUIDÉ · 1 / 2", es: "PRÁCTICA GUIADA · 1 / 2", it: "PROVA GUIDATA · 1 / 2", pl: "RUNDA PRÓBNA · 1 / 2",

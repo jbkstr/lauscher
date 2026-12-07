@@ -21,7 +21,6 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
   const jumpHighlight = activeKind === "jump";
   const isOverview = !stepHighlight && !jumpHighlight;
 
-  const lblStart = escapeHtml(tr("Start", "Start"));
   const lblNear = escapeHtml(tr("nah", "near"));
   const lblFar = escapeHtml(tr("weit", "far"));
   const lblStepCap = escapeHtml(tr("kleiner Schritt", "small step"));
@@ -36,7 +35,7 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
         <path d="M20 30 H62 V46 H104 V62 H146 V78 H188 V94 H242"
               fill="none" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round"/>
         <circle cx="42" cy="22" r="10.5" fill="var(--raccoon-dark)"/>
-        <text x="42" y="25.5" text-anchor="middle" fill="var(--btn-primary-fg)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${isOverview ? "1" : lblStart}</text>
+        <text x="42" y="25.5" text-anchor="middle" fill="var(--btn-primary-fg)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">1</text>
         ${(isOverview || stepHighlight) ? `
           <path d="M52 26 Q72 28 84 36" fill="none" stroke="var(--peach-strong)" stroke-width="${stepHighlight ? 3.4 : 2.5}" stroke-dasharray="${stepHighlight ? "none" : "4 3"}" stroke-linecap="round"/>
           <circle cx="88" cy="40" r="${stepHighlight ? 10.5 : 8}" fill="${stepHighlight ? "var(--peach-strong)" : "var(--peach)"}" stroke="var(--peach-strong)" stroke-width="2"/>
@@ -111,7 +110,7 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
       <path d="M20 98 H62 V82 H104 V66 H146 V50 H188 V34 H242"
             fill="none" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round"/>
       <circle cx="42" cy="90" r="10.5" fill="var(--raccoon-dark)"/>
-      <text x="42" y="93.5" text-anchor="middle" fill="var(--btn-primary-fg)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${isOverview ? "1" : lblStart}</text>
+      <text x="42" y="93.5" text-anchor="middle" fill="var(--btn-primary-fg)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">1</text>
       ${(isOverview || stepHighlight) ? `
         <path d="M51 82 Q68 62 82 73" fill="none" stroke="var(--peach-strong)" stroke-width="${stepHighlight ? 3.4 : 2.5}" stroke-dasharray="${stepHighlight ? "none" : "4 3"}" stroke-linecap="round"/>
         <circle cx="88" cy="74" r="${stepHighlight ? 10.5 : 8}" fill="${stepHighlight ? "var(--peach-strong)" : "var(--peach)"}" stroke="var(--peach-strong)" stroke-width="2"/>
@@ -710,8 +709,8 @@ const TUTORIAL_RECIPES = {
       ),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr(
-        "Genau so geht’s! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.",
-        "That’s how it works! Your first 2 tasks start with gentle training wheels."
+        "Klasse! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.",
+        "Great! Your first 2 tasks start with gentle training wheels."
       ),
       playConfirmation: (ex) => {
         if (!ex || !audioEngine?.isInitialized) return;
@@ -1703,7 +1702,7 @@ Object.assign(TUTORIAL_RECIPES, {
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
       actText: (lbl) => tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
-      doneText: () => tr("Genau so geht’s! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.", "That’s how it works! Your first 2 tasks start with gentle training wheels."),
+      doneText: () => tr("Klasse! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.", "Great! Your first 2 tasks start with gentle training wheels."),
       playConfirmation: (ex) => {
         if (ex?.targetItem?.notes && audioEngine?.isInitialized) {
           audioEngine.playStep(ex.targetItem.notes, 1.2, null, "cadence");
