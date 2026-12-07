@@ -2,6 +2,19 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.35.3-beta (Build 47) – 2026-12-07
+
+**Added**
+- **Practice reminders in profile backups**: exporting your profile now also saves your local practice reminder schedule (active state, weekdays and time). Restoring a backup on a new device brings your reminders right back and stays fully compatible with older backup files.
+
+**Improved**
+- **Cleaner “Edit profile” & Parent PIN windows**: both modals now match the grouped white-card design of Settings and Mixer, with soft sage removable chips under the profile dropdowns, a lock-tile intro and live 4-dot progress feedback in the Parent PIN dialog.
+
+**Fixed**
+- **Notation → Symbols & Markings heading layout**: the heading now wraps cleanly onto two lines on narrow screens so the inline “Details” toggle stays aligned on the right like everywhere else.
+- **Singing → Arpeggio & Register Drill tile**: stacked the `1·3` / `5·8` badge neatly across two rows so it never looks squeezed or clipped in compact or detailed view.
+- **Metronome BPM tile alignment**: optically centred both the BPM digits inside the button tile and the “BPM” label beside it.
+
 ## 0.35.1-beta (Build 46) – 2026-12-06
 
 **Improved**
