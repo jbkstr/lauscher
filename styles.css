@@ -13647,7 +13647,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .metro-bpm-readout {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
 }
 
 .metro-bpm-number {
@@ -13655,7 +13655,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   line-height: 1;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--raccoon-dark);
 }
 
@@ -13663,17 +13663,24 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 96px;
+  min-width: 100px;
+  height: 58px;
   text-align: center;
   background-color: var(--surface-warm);
-  border: 1px solid var(--border-soft);
+  border: 1.5px solid transparent;
   border-radius: var(--radius-md);
-  line-height: 0.88;
-  padding: 0.04em 0.54rem 0.145em;
+  line-height: 1;
+  padding: 0 0.72rem;
   font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 2px 0 var(--tactile-edge);
-  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease, box-shadow 0.1s ease;
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.metro-bpm-trigger .metro-bpm-digits {
+  display: block;
+  line-height: 1;
 }
 
 .metro-bpm-trigger:focus-visible {
@@ -13690,24 +13697,25 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 .metro-bpm-trigger:active {
-  transform: translateY(1.5px);
-  box-shadow: 0 0.5px 0 var(--tactile-edge);
+  transform: scale(0.98);
 }
 
 .metro-bpm-input {
   width: 4.1ch;
-  min-width: 96px;
+  min-width: 100px;
+  height: 58px;
   font-family: inherit;
   font-size: 2.75rem;
-  line-height: 0.88;
+  line-height: 1;
   font-weight: 900;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: var(--raccoon-dark);
-  background-color: var(--surface-warm);
-  border: 2px solid var(--sage-strong);
+  background-color: var(--surface-white);
+  border: 1.5px solid var(--sage-strong);
   border-radius: var(--radius-md);
-  padding: 0.04em 0.44rem 0.145em;
+  box-shadow: 0 0 0 3px var(--sage-soft);
+  padding: 0 0.62rem;
   text-align: center;
   appearance: textfield;
   -moz-appearance: textfield;
@@ -13731,6 +13739,23 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-weight: 800;
   letter-spacing: 0.06em;
   color: var(--sage-strong);
+}
+
+/* iOS/WebKit ohne ascent-override & ohne text-box-trim: Andika-Ziffern/-Versalien liegen ~0,0525 em zu tief → exakt anheben */
+@supports (-webkit-touch-callout: none) and (not (text-box-trim: trim-both)) {
+  .metro-bpm-trigger .metro-bpm-digits,
+  .metro-bpm-unit {
+    transform: translateY(-0.0525em);
+  }
+}
+
+/* Moderne Browser (Safari 18.2+ / iOS 18.2+ / Chrome 133+): exakte optische Versal-/Ziffern-Mitte zur Kachel */
+@supports (text-box-trim: trim-both) and (text-box-edge: cap alphabetic) {
+  .metro-bpm-trigger .metro-bpm-digits,
+  .metro-bpm-unit {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
 }
 
 .metro-tempo-name {
@@ -14454,7 +14479,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   }
   .metro-bpm-trigger,
   .metro-bpm-input {
-    min-width: 82px;
+    min-width: 86px;
+    height: 50px;
+    padding: 0 0.58rem;
   }
   .metro-tap-wrap {
     width: 102px;
@@ -25144,59 +25171,262 @@ html.is-pinch-zoomed .view-container {
   line-height: 1.38;
 }
 
+/* Eltern-PIN-Modal „CLEAN“ (#explorerPinBackdrop): angeglichen an Einstellungen, Mixer & Konto-Blatt */
 .explorer-pin-dialog {
-  max-width: 390px;
+  max-width: 420px;
+}
+
+#explorerPinBackdrop .explorer-pin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  background: var(--surface-white);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+#explorerPinBackdrop .explorer-pin-header h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--raccoon-dark);
+  margin: 0;
+}
+
+#explorerPinBackdrop .explorer-pin-close-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+#explorerPinBackdrop .explorer-pin-close-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+#explorerPinBackdrop .explorer-pin-body {
+  padding: 1rem 1rem 1.25rem;
+  background: var(--bg-base);
+  gap: 0.9rem;
+}
+
+#explorerPinBackdrop .explorer-pin-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+#explorerPinBackdrop .explorer-pin-hero-tile {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  display: grid;
+  place-items: center;
+}
+
+#explorerPinBackdrop .explorer-pin-hero-tile svg {
+  width: 20px;
+  height: 20px;
+  display: block;
 }
 
 .explorer-pin-desc {
-  margin: 0 0 0.75rem;
-  font-size: 0.86rem;
-  line-height: 1.42;
-  color: var(--raccoon-muted);
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.44;
+  color: var(--raccoon-mid);
 }
 
 .explorer-pin-form {
   display: flex;
   flex-direction: column;
-  gap: 0.72rem;
+  gap: 0.85rem;
+}
+
+#explorerPinBackdrop .explorer-pin-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .explorer-pin-field {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
+  gap: 0.48rem;
+  padding: 0.9rem 1rem;
+}
+
+.explorer-pin-field.hidden {
+  display: none;
+}
+
+#explorerPinBackdrop .explorer-pin-card > :not(.hidden) ~ :not(.hidden) {
+  border-top: 1px solid var(--border-soft);
+}
+
+#explorerPinBackdrop .explorer-pin-card .account-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
 }
 
 .explorer-pin-input {
   width: 100%;
   box-sizing: border-box;
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-white);
+  min-height: 50px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-warm);
   color: var(--raccoon-dark);
-  padding: 0.56rem 0.75rem;
-  font-size: 1.35rem;
+  padding-block: 0.56rem;
+  padding-inline-start: calc(0.75rem + 0.45em);
+  padding-inline-end: 0.75rem;
+  font-family: inherit;
+  font-size: 1.5rem;
   font-weight: 800;
-  letter-spacing: 0.35em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.45em;
   text-align: center;
   direction: ltr;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.explorer-pin-input::placeholder {
+  color: var(--raccoon-muted);
+  opacity: 0.55;
+}
+
+.explorer-pin-input:focus {
+  outline: none;
+  background-color: var(--surface-white);
+  border-color: var(--sage-strong);
+  box-shadow: 0 0 0 3px var(--sage-soft);
+}
+
+.explorer-pin-input.has-error,
+.explorer-pin-input.has-error:focus {
+  border-color: var(--status-err-text);
+  box-shadow: 0 0 0 3px rgba(217, 107, 107, 0.18);
+}
+
+.explorer-pin-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.1rem;
+}
+
+.explorer-pin-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.explorer-pin-dots span.is-filled {
+  background: var(--sage-strong);
+  transform: scale(1.18);
+}
+
+.explorer-pin-setup-note {
+  margin: 0;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.explorer-pin-setup-note.hidden {
+  display: none;
 }
 
 .explorer-pin-error {
   margin: 0;
-  font-size: 0.82rem;
-  font-weight: 800;
+  padding: 0.58rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: rgba(217, 107, 107, 0.14);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35;
   color: var(--status-err-text);
 }
 
-.explorer-pin-actions {
-  display: flex;
-  gap: 0.5rem;
-  margin-top: 0.15rem;
+.explorer-pin-error.hidden {
+  display: none;
 }
 
-.explorer-pin-actions > button {
-  flex: 1 1 0;
+.explorer-pin-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.1rem;
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-secondary-action,
+#explorerPinBackdrop .explorer-pin-actions .btn-primary-action {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  line-height: 1.15;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-secondary-action {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+
+@media (hover: hover) {
+  #explorerPinBackdrop .explorer-pin-actions .btn-secondary-action:hover {
+    background: var(--surface-warm);
+  }
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-primary-action {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  font-weight: 800;
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-secondary-action:active,
+#explorerPinBackdrop .explorer-pin-actions .btn-primary-action:active {
+  transform: scale(0.985);
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-secondary-action:focus-visible,
+#explorerPinBackdrop .explorer-pin-actions .btn-primary-action:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
 }
 
 /* ==========================================
@@ -28449,10 +28679,48 @@ button.account-row:focus-visible {
 
 /* ---------- Konto-Blatt (ein Modal für Profil, Sammlung, Prüfungen, Mix & Farbeditor) ---------- */
 .account-sheet-dialog {
-  max-width: 520px;
+  max-width: 500px;
+}
+
+#accountSheetBackdrop .account-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  background: var(--surface-white);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+#accountSheetBackdrop .account-sheet-header h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--raccoon-dark);
+  margin: 0;
+}
+
+#accountSheetBackdrop .account-sheet-close-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+#accountSheetBackdrop .account-sheet-close-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
 }
 
 .account-sheet-body {
+  padding: 1rem 1rem 1.5rem;
+  background: var(--bg-base);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
@@ -28465,6 +28733,219 @@ button.account-row:focus-visible {
 
 .account-sheet-panel.hidden {
   display: none;
+}
+
+/* Profil bearbeiten „CLEAN“: rahmenlose weiße Gruppierungs-Karte mit 1-px-Trennlinien,
+   ruhigen Tonal-Eingabefeldern & sanften Salbei-Auswahlchips unter den Dropdowns */
+#accountSheetBackdrop .account-profile-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+#accountSheetBackdrop .account-profile-card > .account-field {
+  padding: 0.88rem 1rem;
+  gap: 0.45rem;
+}
+
+#accountSheetBackdrop .account-profile-card > .account-field.hidden {
+  display: none;
+}
+
+#accountSheetBackdrop .account-profile-card > :not(.hidden) ~ :not(.hidden) {
+  border-top: 1px solid var(--border-soft);
+}
+
+#accountSheetBackdrop .account-profile-card .account-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+}
+
+#accountSheetBackdrop .account-profile-card .account-input,
+#accountSheetBackdrop .account-profile-card .multi-dropdown-trigger {
+  min-height: 42px;
+  padding: 0.54rem 0.78rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  border: 1.5px solid transparent;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#accountSheetBackdrop .account-profile-card .account-input::placeholder {
+  color: var(--raccoon-muted);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  #accountSheetBackdrop .account-profile-card .multi-dropdown-trigger:not(.is-open):hover {
+    background: var(--surface-hover);
+  }
+}
+
+#accountSheetBackdrop .account-profile-card .account-input:focus,
+#accountSheetBackdrop .account-profile-card .multi-dropdown-trigger.is-open {
+  background: var(--surface-white);
+  border-color: var(--sage-strong);
+  box-shadow: 0 0 0 3px var(--sage-soft);
+}
+
+#accountSheetBackdrop .account-profile-card .multi-dropdown-trigger:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+#accountSheetBackdrop .account-profile-card .profile-multi-dropdown-host {
+  gap: 0.5rem;
+}
+
+#accountSheetBackdrop .account-profile-card .multi-dropdown-menu {
+  margin-top: 0.42rem;
+  background: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 0.32rem;
+  gap: 0.14rem;
+}
+
+:root[data-appearance="dark"] #accountSheetBackdrop .account-profile-card .multi-dropdown-menu {
+  box-shadow: 0 12px 28px rgba(8, 10, 14, 0.48);
+}
+
+#accountSheetBackdrop .account-profile-card .multi-dropdown-option {
+  padding: 0.52rem 0.62rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+}
+
+#accountSheetBackdrop .account-profile-card .multi-dropdown-check {
+  border-radius: 6px;
+}
+
+#accountSheetBackdrop .multi-selected-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  padding-top: 0.06rem;
+}
+
+#accountSheetBackdrop .multi-selected-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  min-height: 30px;
+  padding-block: 0.24rem;
+  padding-inline-start: 0.7rem;
+  padding-inline-end: 0.3rem;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  animation: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+@media (hover: hover) {
+  #accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover {
+    background: color-mix(in srgb, var(--sage-soft) 72%, var(--sage) 28%);
+  }
+}
+
+#accountSheetBackdrop .multi-selected-tag:not(.is-fixed):active {
+  transform: scale(0.97);
+}
+
+#accountSheetBackdrop .multi-selected-tag:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+#accountSheetBackdrop .multi-selected-tag.is-fixed {
+  padding-inline: 0.7rem;
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+  cursor: default;
+}
+
+#accountSheetBackdrop .multi-selected-remove {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--sage-strong) 14%, transparent);
+  color: currentColor;
+  display: inline-grid;
+  place-items: center;
+  opacity: 1;
+  transition: background-color 0.14s ease;
+}
+
+#accountSheetBackdrop .multi-selected-remove svg {
+  width: 10px;
+  height: 10px;
+  display: block;
+}
+
+@media (hover: hover) {
+  #accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover .multi-selected-remove {
+    background: color-mix(in srgb, var(--sage-strong) 24%, transparent);
+  }
+}
+
+#accountSheetBackdrop .multi-empty-note {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--raccoon-muted);
+  padding: 0.08rem 0.1rem;
+}
+
+#accountSheetBackdrop .account-focus-suggestion {
+  margin-top: 0.25rem;
+  padding: 0.65rem 0.78rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.38;
+  gap: 0.55rem;
+}
+
+#accountSheetBackdrop .account-focus-suggestion .account-focus-actions {
+  gap: 0.38rem;
+}
+
+#accountSheetBackdrop .account-focus-suggestion .btn-tool,
+:root[data-appearance="dark"] #accountSheetBackdrop .account-focus-suggestion .btn-tool {
+  background: var(--surface-white);
+  color: var(--sage-strong);
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 0.36rem 0.76rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
+}
+
+:root[data-appearance="dark"] #accountSheetBackdrop .account-focus-suggestion .btn-tool {
+  background: var(--surface-hover);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
 }
 
 .account-sheet-actions {
@@ -29457,6 +29938,18 @@ button.account-row:focus-visible {
   font-size: 0.7rem;
 }
 
+#viewCategory .node-circle.node-circle-arpeggio {
+  gap: 1px;
+  font-size: 0.66rem;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+}
+
+#viewCategory .node-circle.node-circle-arpeggio > span {
+  display: block;
+  white-space: nowrap;
+}
+
 #viewCategory .node-circle-stack .node-stack-sub {
   font-size: 0.56rem;
   line-height: 1;
@@ -29845,8 +30338,25 @@ button.account-row:focus-visible {
   height: 24px;
 }
 
+#viewCategory:not(.show-category-details) .node-circle.node-circle-compact {
+  font-size: 0.64rem;
+}
+
 #viewCategory:not(.show-category-details) .node-circle.node-circle-compact.node-circle-nowrap {
   font-size: 0.58rem;
+}
+
+#viewCategory:not(.show-category-details) .node-circle.node-circle-dense {
+  font-size: 0.54rem;
+}
+
+#viewCategory:not(.show-category-details) .node-circle.node-circle-stack {
+  font-size: 0.66rem;
+}
+
+#viewCategory:not(.show-category-details) .node-circle.node-circle-arpeggio {
+  font-size: 0.6rem;
+  line-height: 1.04;
 }
 
 #viewCategory:not(.show-category-details) .node-circle.node-circle-dir .node-dir-arrow svg {

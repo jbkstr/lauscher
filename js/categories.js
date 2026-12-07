@@ -2770,12 +2770,15 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     } else {
       const sec = NOTATION_SECTIONS.find(s => s.mode === selectedNotType.id);
       const isSymbolsSec = sec.mode === "notation-symbols";
+      const sectionHeadHtml = isSymbolsSec
+        ? `<h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>`
+        : `<div class="subpage-section-head-row">
+            <h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>
+            <span class="subpage-section-key-pill">${escapeHtml(getLocalizedNotationKeyModeLabel(selectedKeyMode, true))}</span>
+          </div>`;
       container.innerHTML = `
         <div class="subpage-section">
-          <div class="subpage-section-head-row">
-            <h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>
-            ${isSymbolsSec ? "" : `<span class="subpage-section-key-pill">${escapeHtml(getLocalizedNotationKeyModeLabel(selectedKeyMode, true))}</span>`}
-          </div>
+          ${sectionHeadHtml}
           <p class="subpage-section-desc">${sec.desc}</p>
           <div class="subpage-nodes-grid">
             ${(sec.levels || NOTATION_DIFFICULTY_CARDS).map(lv => `

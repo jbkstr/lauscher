@@ -440,6 +440,26 @@ function saveExplorerPinHash(nextHash) {
 
 // ---------- 4. ELTERN-/LEHRKRAFT-PIN-MODAL (#explorerPinBackdrop) ----------
 
+function syncExplorerPinDots(inputEl) {
+  if (!inputEl || !inputEl.id) return;
+  const dotsWrap = document.querySelector(`[data-pin-dots-for="${inputEl.id}"]`);
+  if (!dotsWrap) return;
+  const len = String(inputEl.value || "").replace(/\D/g, "").slice(0, 4).length;
+  dotsWrap.querySelectorAll("span").forEach((dot, idx) => {
+    dot.classList.toggle("is-filled", idx < len);
+  });
+}
+
+function clearExplorerPinModalError() {
+  const errorEl = document.getElementById("explorerPinError");
+  if (errorEl) {
+    errorEl.textContent = "";
+    errorEl.classList.add("hidden");
+  }
+  document.getElementById("explorerPinInput")?.classList.remove("has-error");
+  document.getElementById("explorerPinConfirmInput")?.classList.remove("has-error");
+}
+
 function openExplorerPinModal(mode, options = {}) {
   const isSetup = mode === "setup";
   _explorerPinModalState = {
@@ -454,7 +474,6 @@ function openExplorerPinModal(mode, options = {}) {
   const input1 = document.getElementById("explorerPinInput");
   const confirmWrap = document.getElementById("explorerPinConfirmWrap");
   const input2 = document.getElementById("explorerPinConfirmInput");
-  const errorEl = document.getElementById("explorerPinError");
   const submitBtn = document.getElementById("explorerPinSubmitBtn");
 
   if (titleEl) {
@@ -469,12 +488,15 @@ function openExplorerPinModal(mode, options = {}) {
   }
   if (noteEl) noteEl.classList.toggle("hidden", !isSetup);
   if (confirmWrap) confirmWrap.classList.toggle("hidden", !isSetup);
-  if (input1) input1.value = "";
-  if (input2) input2.value = "";
-  if (errorEl) {
-    errorEl.textContent = "";
-    errorEl.classList.add("hidden");
+  if (input1) {
+    input1.value = "";
+    syncExplorerPinDots(input1);
   }
+  if (input2) {
+    input2.value = "";
+    syncExplorerPinDots(input2);
+  }
+  clearExplorerPinModalError();
   if (submitBtn) {
     submitBtn.textContent = isSetup
       ? tr("PIN speichern", "Save PIN")
@@ -499,11 +521,15 @@ function closeExplorerPinModalToReturn() {
   }
 }
 
-function showExplorerPinModalError(msg) {
+function showExplorerPinModalError(msg, targetInput = null) {
   const errorEl = document.getElementById("explorerPinError");
-  if (!errorEl) return;
-  errorEl.textContent = msg;
-  errorEl.classList.remove("hidden");
+  if (errorEl) {
+    errorEl.textContent = msg;
+    errorEl.classList.remove("hidden");
+  }
+  document.getElementById("explorerPinInput")?.classList.remove("has-error");
+  document.getElementById("explorerPinConfirmInput")?.classList.remove("has-error");
+  targetInput?.classList.add("has-error");
 }
 
 function handleExplorerPinFormSubmit(e) {
@@ -513,7 +539,7 @@ function handleExplorerPinFormSubmit(e) {
   const pin1 = String(input1?.value || "").replace(/\D/g, "").slice(0, 4);
 
   if (!isValidExplorerPin(pin1)) {
-    showExplorerPinModalError(tr("Bitte gib genau 4 Ziffern ein.", "Please enter exactly 4 digits."));
+    showExplorerPinModalError(tr("Bitte gib genau 4 Ziffern ein.", "Please enter exactly 4 digits."), input1);
     input1?.focus();
     return;
   }
@@ -521,9 +547,10 @@ function handleExplorerPinFormSubmit(e) {
   if (_explorerPinModalState.mode === "setup") {
     const pin2 = String(input2?.value || "").replace(/\D/g, "").slice(0, 4);
     if (pin1 !== pin2) {
-      showExplorerPinModalError(tr("Die beiden PINs stimmen nicht überein.", "The two PINs do not match."));
+      showExplorerPinModalError(tr("Die beiden PINs stimmen nicht überein.", "The two PINs do not match."), input2);
       if (input2) {
         input2.value = "";
+        syncExplorerPinDots(input2);
         input2.focus();
       }
       return;
@@ -541,9 +568,10 @@ function handleExplorerPinFormSubmit(e) {
 
   // Verify-Modus
   if (!verifyExplorerPin(pin1)) {
-    showExplorerPinModalError(tr("Falsche PIN – bitte erneut versuchen.", "Wrong PIN — please try again."));
+    showExplorerPinModalError(tr("Falsche PIN – bitte erneut versuchen.", "Wrong PIN — please try again."), input1);
     if (input1) {
       input1.value = "";
+      syncExplorerPinDots(input1);
       input1.focus();
     }
     return;
@@ -650,12 +678,18 @@ function initExplorerModeControls() {
   document.getElementById("explorerPinForm")?.addEventListener("submit", handleExplorerPinFormSubmit);
   document.getElementById("closeExplorerPinBtn")?.addEventListener("click", () => closeExplorerPinModalToReturn());
   document.getElementById("explorerPinCancelBtn")?.addEventListener("click", () => closeExplorerPinModalToReturn());
+  const pinBackdrop = document.getElementById("explorerPinBackdrop");
+  pinBackdrop?.addEventListener("click", (e) => {
+    if (e.target === pinBackdrop) closeExplorerPinModalToReturn();
+  });
   ["explorerPinInput", "explorerPinConfirmInput"].forEach(id => {
     const el = document.getElementById(id);
     if (!el) return;
     el.addEventListener("input", () => {
       const digits = String(el.value || "").replace(/\D/g, "").slice(0, 4);
       if (el.value !== digits) el.value = digits;
+      syncExplorerPinDots(el);
+      clearExplorerPinModalError();
     });
   });
 }

@@ -1476,7 +1476,7 @@ function renderProfileMultiDropdown({
     selectedOptions.forEach(opt => {
       if (opt.fixed) {
         const fixedEl = document.createElement("span");
-        fixedEl.className = "k-filter-pill active";
+        fixedEl.className = "multi-selected-tag is-fixed";
         fixedEl.dataset.selectedBadge = opt.key;
         fixedEl.textContent = opt.label;
         tagsRow.appendChild(fixedEl);
@@ -1484,10 +1484,10 @@ function renderProfileMultiDropdown({
       }
       const chipBtn = document.createElement("button");
       chipBtn.type = "button";
-      chipBtn.className = "k-filter-pill active multi-selected-tag";
+      chipBtn.className = "multi-selected-tag";
       chipBtn.dataset.dropdownRemove = opt.key;
       chipBtn.setAttribute?.("aria-label", tf("{item} entfernen", "Remove {item}", { item: opt.label }));
-      chipBtn.innerHTML = `<span>${escapeHtml(opt.label)}</span><span class="multi-selected-remove" aria-hidden="true">×</span>`;
+      chipBtn.innerHTML = `<span>${escapeHtml(opt.label)}</span><span class="multi-selected-remove" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></span>`;
       chipBtn.addEventListener("click", (e) => {
         e?.stopPropagation?.();
         onToggle(opt.key);
@@ -2476,8 +2476,12 @@ function exportUserProfileJSON() {
     cleanProf.practice = snapshotPracticeSettings();
   }
   // Version 2: komplette Sicherung für den Gerätewechsel. profile enthält Profil, Übungsstand (practice),
-  // Prüfungsverlauf (examHistory) und Meilensteine (achievements); display die Darstellung.
+  // Prüfungsverlauf (examHistory) und Meilensteine (achievements); display die Darstellung;
+  // reminders die lokalen Übe-Erinnerungen (Tage, Uhrzeit, Aktiv-Status).
   // Bewusst nicht enthalten: gerätespezifische Werte wie die Tap-Latenz.
+  const reminderPrefs = typeof getReminderPrefs === "function" && typeof sanitizeReminderPrefs === "function"
+    ? sanitizeReminderPrefs(getReminderPrefs())
+    : null;
   const payload = {
     app: "Lauschebaer",
     version: PROFILE_BACKUP_FORMAT_VERSION,
@@ -2492,6 +2496,7 @@ function exportUserProfileJSON() {
       playCorrectAnswerAudio: state.settings.playCorrectAnswerAudio !== false,
       explorerMode: Boolean(state.settings.explorerMode)
     },
+    ...(reminderPrefs ? { reminders: reminderPrefs } : {}),
     profile: cleanProf
   };
   return JSON.stringify(payload, null, 2);
@@ -2913,6 +2918,9 @@ function prepareProfileImport(rawText) {
   const display = isBackupFile && parsed.display && typeof parsed.display === "object" && !Array.isArray(parsed.display)
     ? parsed.display
     : null;
+  const reminders = isBackupFile && parsed.reminders && typeof parsed.reminders === "object" && !Array.isArray(parsed.reminders)
+    ? (typeof sanitizeReminderPrefs === "function" ? sanitizeReminderPrefs(parsed.reminders) : null)
+    : null;
   const exportedAt = isBackupFile && typeof parsed.exportedAt === "string" ? Date.parse(parsed.exportedAt) : NaN;
   const meta = {
     name: profile.name,
@@ -2924,7 +2932,7 @@ function prepareProfileImport(rawText) {
     isNewer: (isBackupFile && Number(parsed.version) > PROFILE_BACKUP_FORMAT_VERSION)
       || Number(candidate.schemaVersion) > PROFILE_SCHEMA_VERSION
   };
-  return { ok: true, profile, display, meta };
+  return { ok: true, profile, display, reminders, meta };
 }
 
 /**
@@ -2945,6 +2953,9 @@ function commitProfileImport(prepared) {
     explorerMode: state.settings.explorerMode
   };
   const storageKeys = [PERSONAL_PROFILE_STORAGE_KEY, CUSTOM_THEMES_STORAGE_KEY, VISUAL_PREFS_STORAGE_KEY];
+  if (typeof REMINDER_PREFS_STORAGE_KEY === "string") {
+    storageKeys.push(REMINDER_PREFS_STORAGE_KEY);
+  }
   const prevStorage = {};
   if (typeof localStorage !== "undefined") {
     for (const key of storageKeys) {
@@ -2972,6 +2983,9 @@ function commitProfileImport(prepared) {
         }
       }
     }
+    try {
+      if (typeof reloadReminderPrefsFromStorage === "function") reloadReminderPrefsFromStorage();
+    } catch (_) {}
     try { applyThemeAndAppearance(); } catch (_) {}
   };
 
@@ -3011,6 +3025,9 @@ function commitProfileImport(prepared) {
       );
       writes.push([VISUAL_PREFS_STORAGE_KEY, JSON.stringify(visualPayload)]);
     }
+    if (prepared.reminders && typeof REMINDER_PREFS_STORAGE_KEY === "string") {
+      writes.push([REMINDER_PREFS_STORAGE_KEY, JSON.stringify(prepared.reminders)]);
+    }
 
     for (const [key, serialized] of writes) {
       localStorage.setItem(key, serialized);
@@ -3042,6 +3059,11 @@ function commitProfileImport(prepared) {
     syncDroneMixControls();
     resetBreakReminderTimer();
     syncBreakReminderControls();
+    if (prepared.reminders && typeof applyImportedReminderPrefs === "function") {
+      applyImportedReminderPrefs(prepared.reminders);
+    } else if (typeof refreshLocalRemindersContentIfEnabled === "function") {
+      refreshLocalRemindersContentIfEnabled();
+    }
     if (typeof renderMetronomeProfiles === "function") renderMetronomeProfiles();
   } catch (renderErr) {
     if (typeof console !== "undefined") console.warn("Profil geladen, Ansicht nicht vollständig aktualisiert:", renderErr);

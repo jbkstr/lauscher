@@ -2039,7 +2039,7 @@
         <div class="metro-top-row">
           <div class="metro-bpm-block">
             <div class="metro-bpm-readout">
-              <button id="metroBpmValue" class="metro-bpm-number metro-bpm-trigger" type="button" title="Tippen, um BPM genau einzugeben" aria-label="BPM genau eingeben" data-i18n-title="metro.bpmEditTitle" data-i18n-aria="metro.bpmEditAria">120</button>
+              <button id="metroBpmValue" class="metro-bpm-number metro-bpm-trigger" type="button" title="Tippen, um BPM genau einzugeben" aria-label="BPM genau eingeben" data-i18n-title="metro.bpmEditTitle" data-i18n-aria="metro.bpmEditAria"><span class="metro-bpm-digits">120</span></button>
               <input id="metroBpmInput" class="metro-bpm-input hidden" type="number" inputmode="numeric" min="30" max="240" step="1" aria-label="Genaue BPM eingeben" data-i18n-aria="metro.bpmInputAria">
               <span class="metro-bpm-unit">BPM</span>
             </div>
@@ -3831,22 +3831,33 @@
   <!-- Eigenständiges Modal: Eltern-/Lehrkraft-PIN für den Entdecker-Modus -->
   <div id="explorerPinBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="explorerPinModalTitle">
     <div class="modal-dialog explorer-pin-dialog">
-      <div class="modal-header">
+      <div class="modal-header explorer-pin-header">
         <h3 id="explorerPinModalTitle" data-i18n="explorer.pinModalTitle">Eltern-PIN eingeben</h3>
-        <button id="closeExplorerPinBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+        <button id="closeExplorerPinBtn" class="modal-close-btn explorer-pin-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
-      <div class="modal-body">
-        <p id="explorerPinModalDesc" class="explorer-pin-desc"></p>
+      <div class="modal-body explorer-pin-body">
+        <div class="explorer-pin-intro">
+          <span class="explorer-pin-hero-tile" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+          <p id="explorerPinModalDesc" class="explorer-pin-desc"></p>
+        </div>
         <form id="explorerPinForm" class="explorer-pin-form" novalidate>
-          <div class="explorer-pin-field">
-            <label for="explorerPinInput" class="account-label" data-i18n="explorer.pinLabel">4-stellige PIN</label>
-            <input id="explorerPinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" class="explorer-pin-input" placeholder="••••">
+          <div class="explorer-pin-card">
+            <div class="explorer-pin-field">
+              <label for="explorerPinInput" class="account-label" data-i18n="explorer.pinLabel">4-stellige PIN</label>
+              <input id="explorerPinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" class="explorer-pin-input" placeholder="••••">
+              <div class="explorer-pin-dots" data-pin-dots-for="explorerPinInput" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div id="explorerPinConfirmWrap" class="explorer-pin-field hidden">
+              <label for="explorerPinConfirmInput" class="account-label" data-i18n="explorer.pinConfirmLabel">PIN wiederholen</label>
+              <input id="explorerPinConfirmInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" class="explorer-pin-input" placeholder="••••">
+              <div class="explorer-pin-dots" data-pin-dots-for="explorerPinConfirmInput" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+            </div>
           </div>
-          <div id="explorerPinConfirmWrap" class="explorer-pin-field hidden">
-            <label for="explorerPinConfirmInput" class="account-label" data-i18n="explorer.pinConfirmLabel">PIN wiederholen</label>
-            <input id="explorerPinConfirmInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" class="explorer-pin-input" placeholder="••••">
-          </div>
-          <p id="explorerPinSetupNote" class="settings-hint hidden" data-i18n="explorer.pinSetupNote">Bitte notiere dir diese PIN – da Lauscher ohne Konto und Server läuft, gibt es kein „PIN vergessen“ per E-Mail.</p>
+          <p id="explorerPinSetupNote" class="explorer-pin-setup-note hidden" data-i18n="explorer.pinSetupNote">Bitte notiere dir diese PIN – da Lauscher ohne Konto und Server läuft, gibt es kein „PIN vergessen“ per E-Mail.</p>
           <p id="explorerPinError" class="explorer-pin-error hidden" role="alert"></p>
           <div class="explorer-pin-actions">
             <button type="button" id="explorerPinCancelBtn" class="btn-secondary-action" data-i18n="explorer.pinCancelBtn">Abbrechen</button>
@@ -3860,41 +3871,45 @@
   <!-- Konto-Blatt: Profil bearbeiten, Meilenstein-Sammlung, Prüfungsverlauf, neuer Mix & Farb-Editor (js/profile.js, openAccountSheet) -->
   <div id="accountSheetBackdrop" class="modal-backdrop modal-hidden account-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountSheetHeading">
     <div class="modal-dialog account-sheet-dialog">
-      <div class="modal-header">
+      <div class="modal-header account-sheet-header">
         <h3 id="accountSheetHeading"></h3>
-        <button id="closeAccountSheetBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+        <button id="closeAccountSheetBtn" class="modal-close-btn account-sheet-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
       </div>
       <div class="modal-body account-sheet-body">
         <div class="account-sheet-panel hidden" data-account-sheet-panel="profile">
-        <div class="account-field">
-          <label class="account-label" for="profileNameInput" data-i18n="space.nameLabel">Rufname für die Begrüßung</label>
-          <input id="profileNameInput" class="account-input" type="text" maxlength="24" placeholder="z. B. Dein Name (optional)" data-i18n-placeholder="space.namePlaceholder">
-        </div>
+        <div class="account-profile-card">
+          <div class="account-field">
+            <label class="account-label" for="profileNameInput" data-i18n="space.nameLabel">Rufname für die Begrüßung</label>
+            <input id="profileNameInput" class="account-input" type="text" maxlength="24" placeholder="z. B. Dein Name (optional)" data-i18n-placeholder="space.namePlaceholder">
+          </div>
 
-        <div class="account-field">
-          <span class="account-label" id="profileRoleLabel" data-i18n="space.roleLabel">Deine Rolle</span>
-          <div id="profileRoleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-        </div>
+          <div class="account-field">
+            <span class="account-label" id="profileRoleLabel" data-i18n="space.roleLabel">Deine Rolle</span>
+            <div id="profileRoleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+          </div>
 
-        <div class="account-field">
-          <span class="account-label" data-i18n="space.instrumentsLabel">Deine Instrumente</span>
-          <div id="profileInstrumentsGroup" class="profile-multi-dropdown-host"></div>
-        </div>
+          <div class="account-field">
+            <span class="account-label" data-i18n="space.instrumentsLabel">Deine Instrumente</span>
+            <div id="profileInstrumentsGroup" class="profile-multi-dropdown-host"></div>
+          </div>
 
-        <div class="account-field">
-          <span class="account-label" data-i18n="space.focusLabel">Trainings-Schwerpunkte</span>
-          <div id="profileFocusGroup" class="profile-multi-dropdown-host"></div>
-          <div id="spaceFocusSuggestionRow" class="account-focus-suggestion hidden"></div>
-        </div>
+          <div class="account-field">
+            <span class="account-label" data-i18n="space.focusLabel">Trainings-Schwerpunkte</span>
+            <div id="profileFocusGroup" class="profile-multi-dropdown-host"></div>
+            <div id="spaceFocusSuggestionRow" class="account-focus-suggestion hidden"></div>
+          </div>
 
-        <div id="profileTitleField" class="account-field hidden">
-          <span class="account-label" id="profileTitleLabel">Freigeschalteter Profil-Titel</span>
-          <div id="profileTitleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-        </div>
+          <div id="profileTitleField" class="account-field hidden">
+            <span class="account-label" id="profileTitleLabel">Freigeschalteter Profil-Titel</span>
+            <div id="profileTitleDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+          </div>
 
-        <div id="profileAccessoryField" class="account-field hidden">
-          <span class="account-label" data-i18n="space.accessoryLabel">Lauscher-Look</span>
-          <div id="profileAccessoryGroup" class="profile-multi-dropdown-host"></div>
+          <div id="profileAccessoryField" class="account-field hidden">
+            <span class="account-label" data-i18n="space.accessoryLabel">Lauscher-Look</span>
+            <div id="profileAccessoryGroup" class="profile-multi-dropdown-host"></div>
+          </div>
         </div>
         </div>
         <div class="account-sheet-panel hidden" data-account-sheet-panel="achievements">

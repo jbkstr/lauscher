@@ -485,8 +485,8 @@ const WARMUP_STEP_CATALOG = {
 const WARMUP_PRESETS = [
   {
     id: "arpeggio-focus",
-    badge: "1·3·5·8",
-    circle: "circle-peach node-circle-dense",
+    badge: `<span>1·3</span><span>5·8</span>`,
+    circle: "circle-peach node-circle-stack node-circle-arpeggio",
     titleDe: "Arpeggio & Register-Training",
     titleEn: "Arpeggio & Register Drill",
     descDe: "Fokus auf Beweglichkeit, Staccato-Oktaven und sanften Lagen-Ausgleich",

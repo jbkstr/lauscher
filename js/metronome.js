@@ -374,7 +374,11 @@ function closeMetronomeBpmEditor(commit = true) {
 function renderMetronomeBpmUI() {
   const bpm = clampMetronomeBpm(state.metronome?.bpm);
   const valEl = document.getElementById("metroBpmValue");
-  if (valEl) valEl.textContent = String(bpm);
+  if (valEl) {
+    const digitsEl = valEl.querySelector?.(".metro-bpm-digits");
+    if (digitsEl) digitsEl.textContent = String(bpm);
+    else valEl.textContent = String(bpm);
+  }
   const inputEl = document.getElementById("metroBpmInput");
   if (inputEl && document?.activeElement !== inputEl) {
     inputEl.value = String(bpm);

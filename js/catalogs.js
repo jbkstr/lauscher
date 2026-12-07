@@ -1374,8 +1374,11 @@ function writeNativeStorageMirrorNow() {
     const visual = localStorage.getItem(VISUAL_PREFS_STORAGE_KEY);
     const profile = localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY);
     const customThemes = localStorage.getItem(CUSTOM_THEMES_STORAGE_KEY);
-    if (!visual && !profile && !customThemes) return;
-    const payload = JSON.stringify({ v: 1, visual, profile, customThemes });
+    const reminders = typeof REMINDER_PREFS_STORAGE_KEY === "string"
+      ? localStorage.getItem(REMINDER_PREFS_STORAGE_KEY)
+      : null;
+    if (!visual && !profile && !customThemes && !reminders) return;
+    const payload = JSON.stringify({ v: 1, visual, profile, customThemes, reminders });
     Promise.resolve(fs.writeFile({
       path: NATIVE_STORAGE_MIRROR_PATH,
       data: payload,
@@ -1441,6 +1444,10 @@ async function restoreNativeStorageMirrorIfNeeded() {
     }
     if (typeof parsed.customThemes === "string" && parsed.customThemes) {
       localStorage.setItem(CUSTOM_THEMES_STORAGE_KEY, parsed.customThemes);
+      restoredAny = true;
+    }
+    if (typeof REMINDER_PREFS_STORAGE_KEY === "string" && typeof parsed.reminders === "string" && parsed.reminders) {
+      localStorage.setItem(REMINDER_PREFS_STORAGE_KEY, parsed.reminders);
       restoredAny = true;
     }
     return restoredAny;

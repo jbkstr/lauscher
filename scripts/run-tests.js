@@ -3214,6 +3214,7 @@ runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher
   appState.exam = null;
   const profileBackup = appState.profile;
   const settingsBackup = { ...appState.settings };
+  const remindersBackup = sb.getReminderPrefs();
   const ls = sb.localStorage;
   const PROFILE_KEY = "lauschebaer_profile_v1";
   try {
@@ -3226,17 +3227,30 @@ runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher
     // wie in der App: Meilensteine aus dem Prüfungsverlauf sind schon angerechnet
     sb.syncRetroactiveAchievements({ save: false });
     sb.saveUserProfile(appState.profile);
+    sb.saveReminderPrefs({ enabled: true, days: [2, 4, 6], time: "20:15" });
 
-    // Rundlauf: Sichern → Konto zurücksetzen → Laden → erneut sichern ergibt dieselbe Datei
+    // Rundlauf: Sichern → Konto & Erinnerungen zurücksetzen → Laden → erneut sichern ergibt dieselbe Datei
     const first = sb.exportUserProfileJSON();
+    const firstParsed = JSON.parse(first);
+    assert.deepEqual(firstParsed.reminders, { enabled: true, days: [2, 4, 6], time: "20:15" }, "Export enthält Erinnerungs-Einstellungen");
     sb.resetUserProfile();
+    sb.resetLocalRemindersForAppReset();
     assert.equal(appState.profile.name, "");
+    assert.equal(sb.getReminderPrefs().enabled, false);
     const res = sb.importUserProfileJSON(first);
     assert.equal(res.ok, true);
     assert.equal(appState.profile.name, "Mira");
     assert.equal(JSON.parse(ls.getItem(PROFILE_KEY)).name, "Mira", "geladenes Profil steht im Speicher");
+    assert.deepEqual(JSON.parse(JSON.stringify(sb.getReminderPrefs())), { enabled: true, days: [2, 4, 6], time: "20:15" }, "Import stellt Erinnerungs-Einstellungen wieder her");
+    assert.deepEqual(JSON.parse(ls.getItem(getLex("REMINDER_PREFS_STORAGE_KEY"))), { enabled: true, days: [2, 4, 6], time: "20:15" }, "Erinnerungen stehen im Speicher");
     const strip = (j) => { const o = JSON.parse(j); delete o.exportedAt; return JSON.stringify(o); };
     assert.equal(strip(sb.exportUserProfileJSON()), strip(first), "Export → Import → Export ist identisch");
+
+    // Ältere Sicherung ohne reminders-Block lässt bestehende Erinnerungen unangetastet
+    const withoutReminders = JSON.parse(first);
+    delete withoutReminders.reminders;
+    assert.equal(sb.importUserProfileJSON(JSON.stringify(withoutReminders)).ok, true);
+    assert.deepEqual(JSON.parse(JSON.stringify(sb.getReminderPrefs())), { enabled: true, days: [2, 4, 6], time: "20:15" }, "Sicherung ohne reminders überschreibt bestehende Erinnerungen nicht");
 
     // Kaputte, fremde und leere Dateien: klare Fehlercodes, nichts wird verändert
     const stored = ls.getItem(PROFILE_KEY);
@@ -3304,6 +3318,7 @@ runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher
     appState.profile = profileBackup;
     Object.assign(appState.settings, settingsBackup);
     sb.saveUserProfile(appState.profile);
+    sb.saveReminderPrefs(remindersBackup);
   }
 });
 

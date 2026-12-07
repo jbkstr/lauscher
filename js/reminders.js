@@ -1,7 +1,7 @@
 /**
  * Lauscher • Lokale Übe-Erinnerungen (native Android- & iOS-App)
  * - Nur sichtbar, wenn das Capacitor-Plugin LocalNotifications vorhanden ist (im Browser ausgeblendet).
- * - Gerätespezifische Einstellungen in localStorage (lauschebaer_reminder_prefs_v1, bewusst nicht im Profil-Export).
+ * - Einstellungen in localStorage (lauschebaer_reminder_prefs_v1); werden auch im Profil-Export mitgesichert.
  * - Fragt die Berechtigung erst an, wenn der Nutzer Erinnerungen aktiv einschaltet (Onboarding oder Einstellungen).
  * - Koppelt die Erinnerungen an das App-interne Übungs-Tracking (Übungstage, Tagesleistung, Serie, Wochenziel,
  *   sichere Stufen, Auffrisch-Bedarf, knifflige Paare, Meilensteine & Profilname) und plant konkrete kommende
@@ -969,6 +969,30 @@ function saveReminderPrefs(prefs) {
     }
   } catch (_) {
     // Speicherfehler ignorieren
+  }
+  if (typeof syncNativeStorageMirror === "function") syncNativeStorageMirror();
+  return safe;
+}
+
+function reloadReminderPrefsFromStorage() {
+  _localReminderPrefs = loadReminderPrefs();
+  return _localReminderPrefs;
+}
+
+function applyImportedReminderPrefs(rawPrefs) {
+  if (_localReminderScheduleTimer) {
+    clearTimeout(_localReminderScheduleTimer);
+    _localReminderScheduleTimer = null;
+  }
+  cancelPendingReminderContentRefresh();
+  const safe = sanitizeReminderPrefs(rawPrefs);
+  _localReminderPrefs = safe;
+  _localReminderStatusText = "";
+  _localReminderStatusIsError = false;
+  _localReminderLastSignature = "";
+  renderLocalReminderSettingsUI();
+  if (getLocalNotificationsPlugin()) {
+    syncLocalRemindersSchedule({ requestPermission: Boolean(safe.enabled), showToast: false });
   }
   return safe;
 }
