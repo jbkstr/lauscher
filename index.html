@@ -1832,6 +1832,7 @@
           <span id="stageFunctionText" class="stage-desc">Drücke unten auf Abspielen</span>
           <div id="stageIntervalVisual" class="stage-interval-visual hidden" dir="ltr" aria-hidden="true"></div>
           <div id="stageSoundstageVisual" class="stage-soundstage-visual hidden"></div>
+          <div id="stageTutorialCoach" class="stage-tutorial-coach hidden" aria-live="polite"></div>
         </div>
       </div>
       <div id="stageStreakNotice" class="stage-streak-notice hidden" aria-live="polite"></div>
@@ -1916,12 +1917,16 @@
         <div class="ex-tutorial-head">
           <div id="exTutorialMascot" class="ex-tutorial-mascot" aria-hidden="true"></div>
           <div class="ex-tutorial-head-copy">
-            <span id="exTutorialStepBadge" class="ex-tutorial-badge">VORMACHEN</span>
+            <div class="ex-tutorial-badge-row">
+              <span id="exTutorialStepBadge" class="ex-tutorial-badge">VORMACHEN</span>
+              <div id="exTutorialDots" class="ex-tutorial-dots hidden" aria-hidden="true"></div>
+            </div>
             <strong id="exTutorialTitle" class="ex-tutorial-title">So funktioniert diese Übung</strong>
           </div>
           <button type="button" id="exTutorialCloseBtn" class="ex-tutorial-close" aria-label="Schließen">✕</button>
         </div>
         <p id="exTutorialText" class="ex-tutorial-text"></p>
+        <div id="exTutorialRichBody" class="ex-tutorial-rich-body hidden"></div>
         <div id="exTutorialActions" class="ex-tutorial-actions"></div>
       </div>
     </main>
@@ -4368,6 +4373,7 @@
   <script src="js/exercise-stage.js"></script>
   <script src="js/exercise-notation.js"></script>
   <script src="js/playback.js"></script>
+  <script src="js/tutorial-recipes.js"></script>
   <script src="js/tutorial.js"></script>
   <script src="js/profile.js"></script>
   <script src="app.js"></script>

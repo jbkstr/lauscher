@@ -19665,15 +19665,733 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 #viewExercise.is-tutorial-running .bottom-dock .solfege-keyboard-wrap,
 #viewExercise.is-tutorial-running .bottom-dock .rhythm-tap-wrap,
 #viewExercise.is-tutorial-running .bottom-dock .melody-rhythm-picker,
+#viewExercise.is-tutorial-running .bottom-dock .sing-pad-wrap,
+#viewExercise.is-tutorial-running .bottom-dock .midi-pad-card,
 #viewExercise.is-tutorial-running #exerciseModuleCard {
   pointer-events: none;
+}
+
+#viewExercise.is-tutorial-guided-act #exerciseModuleCard {
+  pointer-events: none;
+}
+
+.tutorial-choice-dimmed {
+  opacity: 0.34 !important;
+  pointer-events: none !important;
+  transition: opacity 0.18s ease;
+}
+
+.tutorial-choice-target {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- 4-STUFEN-DEMO: STUFE 1 (HÖR-BRILLE) ---------- */
+.ex-tutorial-badge-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ex-tutorial-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ex-tutorial-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.ex-tutorial-dot.is-active {
+  width: 18px;
+  background: var(--sage-strong);
+}
+
+.ex-tutorial-card.is-lens-mode {
+  max-width: 460px;
+  min-height: min(476px, calc(100% - 2.2rem));
+  padding: 1.15rem 1.2rem 1.05rem;
+  gap: 0.78rem;
+  justify-content: space-between;
+  max-height: calc(100% - 1.2rem);
+  overflow-y: auto;
+}
+
+.ex-tutorial-card.is-lens-mode .ex-tutorial-title {
+  font-size: 1.06rem;
+}
+
+.ex-tutorial-card.is-lens-mode .ex-tutorial-text {
+  font-size: 0.87rem;
+  line-height: 1.46;
+}
+
+.ex-tutorial-rich-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.ex-lens-visual {
+  background: var(--bg-base);
+  border-radius: var(--radius-md);
+  padding: 0.82rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ex-lens-svg {
+  width: 100%;
+  max-width: 316px;
+  height: auto;
+  max-height: 168px;
+  display: block;
+}
+
+.ex-lens-note {
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  border-radius: var(--radius-md);
+  padding: 0.58rem 0.78rem;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.ex-lens-note.is-done {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  font-weight: 700;
+}
+
+.ex-lens-contrast-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.56rem;
+}
+
+.ex-lens-contrast-grid.is-three .ex-lens-contrast-btn:nth-child(3) {
+  grid-column: 1 / -1;
+}
+
+.ex-lens-contrast-btn {
+  font: inherit;
+  text-align: start;
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  padding: 0.72rem 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.ex-lens-contrast-btn:active {
+  transform: scale(0.97);
+}
+
+.ex-lens-contrast-btn.is-peach.is-active {
+  background: var(--peach-soft);
+  border-color: var(--peach-strong);
+}
+
+.ex-lens-contrast-btn.is-sage.is-active {
+  background: var(--sage-soft);
+  border-color: var(--sage-strong);
+}
+
+.ex-lens-contrast-btn.is-lilac.is-active {
+  background: var(--lilac-soft);
+  border-color: var(--lilac-strong);
+}
+
+.ex-lens-contrast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  margin-bottom: 0.14rem;
+}
+
+.ex-lens-play-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.14rem 0.46rem;
+  border-radius: var(--radius-sm);
+}
+
+.ex-lens-contrast-btn.is-peach .ex-lens-play-pill {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+.ex-lens-contrast-btn.is-sage .ex-lens-play-pill {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.ex-lens-contrast-btn.is-lilac .ex-lens-play-pill {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+.ex-lens-heard-mark {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--status-ok-text);
+}
+
+.ex-lens-contrast-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.24;
+}
+
+.ex-lens-contrast-sub {
+  font-size: 0.74rem;
+  color: var(--raccoon-muted);
+  line-height: 1.28;
+}
+
+.ex-lens-tricks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.56rem;
+}
+
+.ex-lens-trick-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.62rem;
+  background: var(--bg-base);
+  border-radius: var(--radius-md);
+  padding: 0.68rem 0.76rem;
+}
+
+.ex-lens-trick-num {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ex-lens-trick-row:nth-child(2) .ex-lens-trick-num {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+.ex-lens-trick-text {
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: var(--raccoon-dark);
+}
+
+/* ---------- 4-STUFEN-DEMO: STUFE 2 (HAND-IN-HAND / KLANG-LUPE) & STUFE 3 (STÜTZRÄDER) ---------- */
+.stage-tutorial-coach {
+  width: 100%;
+  position: relative;
+  z-index: 4;
+}
+
+#centralStageCard.has-tutorial-coach.is-coach-guided > #stageSubtext,
+#centralStageCard.has-tutorial-coach.is-coach-guided > #stageMainText,
+#centralStageCard.has-tutorial-coach.is-coach-guided > #stageFunctionText,
+#centralStageCard.has-tutorial-coach.is-coach-guided > #stageIntervalVisual {
+  display: none !important;
+}
+
+#centralStageCard.has-tutorial-coach.is-coach-guided {
+  padding-block: 0.62rem;
+  padding-inline: 0.82rem;
+  text-align: start;
+  align-items: stretch;
+  justify-content: center;
+}
+
+#centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+}
+
+#centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided > .sing-trace-canvas {
+  height: 50px;
+  min-height: 42px;
+  flex: 0 0 auto;
+  margin-top: 0;
+}
+
+#centralStageCard.is-sing-match.has-tutorial-coach.is-coach-scaffold > #stageTutorialCoach {
+  grid-column: 1 / -1;
+  grid-row: 5;
+}
+
+/* Sticker-Freiraum: Text & Buttons der Proberunde laufen sauber rechts neben dem Lauschebär-Sticker */
+:root:not([data-stage-sticker="off"]) #centralStageCard.has-tutorial-coach.is-coach-guided:not(.is-soundstage) .coach-box.is-guided {
+  padding-inline-start: 3.65rem;
+}
+
+:root:not([data-stage-sticker="off"]) #centralStageCard.has-tutorial-coach.is-coach-lupe .coach-head {
+  padding-inline-start: 3.55rem;
+}
+
+@media (min-width: 720px) and (min-height: 600px) {
+  #viewExercise #centralStageCard.has-tutorial-coach.is-coach-guided:not(.is-soundstage) > .stage-mascot {
+    --stage-sticker-edge-w: 2px;
+    --stage-sticker-shadow-y: 2.6px;
+    --stage-sticker-shadow-blur: 3.5px;
+    width: 80px;
+    height: 80px;
+    top: -1.05rem;
+    inset-inline-start: -0.75rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-tutorial-coach.is-coach-guided:not(.is-soundstage) .coach-box.is-guided {
+    padding-inline-start: 4.85rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-tutorial-coach.is-coach-lupe .coach-head {
+    padding-inline-start: 4.75rem;
+  }
+}
+
+#centralStageCard.has-tutorial-coach.is-coach-done {
+  background: var(--sage-soft);
+}
+
+.coach-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  width: 100%;
+}
+
+.coach-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.coach-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+}
+
+.coach-badge.is-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+.coach-badge.is-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.coach-badge.is-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+.coach-close-btn {
+  font: inherit;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.coach-close-btn.is-mini {
+  width: 22px;
+  height: 22px;
+  font-size: 0.68rem;
+}
+
+.coach-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  line-height: 1.2;
+}
+
+.coach-text {
+  font-size: 0.77rem;
+  line-height: 1.34;
+  color: var(--raccoon-mid);
+  margin: 0;
+}
+
+.coach-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.12rem;
+}
+
+.coach-btn {
+  font: inherit;
+  border: 0;
+  border-radius: var(--radius-md);
+  padding: 0.38rem 0.72rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, filter 0.15s ease;
+}
+
+.coach-btn:active {
+  transform: scale(0.97);
+}
+
+.coach-btn.is-primary {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.coach-btn.is-secondary {
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+}
+
+.coach-btn.is-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.coach-tap-hint {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--status-ok-text);
+  margin-inline-start: auto;
+}
+
+/* ---------- STUFE 2b: KLANG-LUPE (TIMELINE & ZEITLUPE) ---------- */
+.lupe-speed-seg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-warm);
+  gap: 2px;
+  margin-inline-start: auto;
+}
+
+.lupe-speed-btn {
+  font: inherit;
+  border: 0;
+  border-radius: 6px;
+  padding: 0.16rem 0.44rem;
+  font-size: 0.67rem;
+  font-weight: 700;
+  background: transparent;
+  color: var(--raccoon-muted);
+  cursor: pointer;
+}
+
+.lupe-speed-btn.is-active {
+  background: var(--surface-white);
+  color: var(--sage-strong);
+  box-shadow: 0 1px 3px rgba(61, 64, 91, 0.12);
+}
+
+.lupe-timeline-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.lupe-bar-labels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  padding-inline: 2px;
+}
+
+.lupe-lbl-count {
+  color: var(--peach-strong);
+}
+
+.lupe-lbl-tap {
+  color: var(--sage-strong);
+  padding-inline-start: 6px;
+}
+
+.lupe-track {
+  position: relative;
+  height: 34px;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.lupe-half {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.lupe-half.is-left {
+  left: 0;
+}
+
+.lupe-half.is-left.is-active {
+  background: var(--peach-soft);
+}
+
+.lupe-half.is-right {
+  left: 50%;
+  border-left: 2px solid var(--border-strong);
+}
+
+.lupe-half.is-right.is-active {
+  background: var(--sage-soft);
+}
+
+.lupe-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 0.65rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.lupe-dot.is-count {
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+}
+
+.lupe-dot.is-count.is-accent {
+  background: var(--peach);
+  color: var(--peach-strong);
+}
+
+.lupe-dot.is-target {
+  background: var(--sage-strong);
+  color: #FFFFFF;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.lupe-dot.is-target.is-hit {
+  background: var(--status-ok);
+  transform: translate(-50%, -50%) scale(1.18);
+}
+
+.lupe-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--raccoon-dark);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ---------- STUFE 3: STÜTZRÄDER-COACH (INLINE IN BÜHNE) ---------- */
+#centralStageCard.has-tutorial-coach.is-coach-scaffold {
+  justify-content: center;
+  gap: 0.24rem;
+}
+
+.scaffold-bar {
+  width: 100%;
+  margin-top: 0.26rem;
+  padding: 0.34rem 0.5rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-base);
+  display: flex;
+  flex-direction: column;
+  gap: 0.26rem;
+  text-align: start;
+}
+
+.scaffold-bar.is-aha,
+.scaffold-bar.is-graduated {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.42rem;
+  background: var(--sage-soft);
+}
+
+.scaffold-row {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  flex-wrap: wrap;
+}
+
+.scaffold-text {
+  font-size: 0.72rem;
+  line-height: 1.28;
+  color: var(--raccoon-dark);
+  flex: 1 1 130px;
+  min-width: 0;
+}
+
+.scaffold-bar.is-aha .scaffold-text,
+.scaffold-bar.is-graduated .scaffold-text {
+  color: var(--sage-strong);
+  font-weight: 700;
+}
+
+.scaffold-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.scaffold-chip-btn {
+  font: inherit;
+  border: 0;
+  border-radius: var(--radius-sm);
+  padding: 0.18rem 0.46rem;
+  font-size: 0.69rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scaffold-chip-btn.is-sage {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.scaffold-chip-btn.is-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+.scaffold-tip-line {
+  font-size: 0.71rem;
+  line-height: 1.3;
+  color: var(--peach-strong);
+  background: var(--peach-soft);
+  border-radius: var(--radius-sm);
+  padding: 0.28rem 0.46rem;
+}
+
+/* Hover-Effekte nur auf Geräten mit echtem Hover */
+@media (hover: hover) {
+  .ex-lens-contrast-btn:hover {
+    background: var(--surface-hover);
+  }
+  .coach-btn:hover,
+  .scaffold-chip-btn:hover {
+    filter: brightness(0.96);
+  }
+}
+
+/* Verdichtung bei knapper Bühnenhöhe (.fit-* & @container exstage) – #viewExercise scrollt nie */
+@container exstage (max-height: 132px) {
+  #centralStageCard.has-tutorial-coach.is-coach-guided {
+    padding-block: 0.38rem;
+    padding-inline: 0.62rem;
+  }
+  .coach-box { gap: 0.2rem; }
+  .coach-title { font-size: 0.82rem; }
+  .coach-text { font-size: 0.71rem; line-height: 1.24; }
+  .coach-btn { padding: 0.26rem 0.56rem; font-size: 0.71rem; }
+  .lupe-track { height: 28px; }
+  #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided > .sing-trace-canvas { height: 34px; min-height: 28px; }
+  .scaffold-bar { margin-top: 0.14rem; padding: 0.24rem 0.42rem; }
+}
+
+:root.no-container-queries #viewExercise.fit-1 #centralStageCard.has-tutorial-coach.is-coach-guided,
+:root.no-container-queries #viewExercise.fit-2 #centralStageCard.has-tutorial-coach.is-coach-guided {
+  padding-block: 0.38rem;
+  padding-inline: 0.62rem;
+}
+:root.no-container-queries #viewExercise.fit-2 .coach-title { font-size: 0.82rem; }
+:root.no-container-queries #viewExercise.fit-2 .coach-text { font-size: 0.71rem; line-height: 1.24; }
+:root.no-container-queries #viewExercise.fit-2 .coach-btn { padding: 0.26rem 0.56rem; font-size: 0.71rem; }
+:root.no-container-queries #viewExercise.fit-2 .lupe-track { height: 28px; }
+:root.no-container-queries #viewExercise.fit-2 #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided > .sing-trace-canvas { height: 34px; min-height: 28px; }
+
+#viewExercise.fit-2 .scaffold-bar,
+#viewExercise.fit-3 .scaffold-bar {
+  margin-top: 0.12rem;
+  padding: 0.22rem 0.4rem;
+}
+
+#viewExercise.fit-3 .scaffold-text {
+  font-size: 0.68rem;
+}
+
+#viewExercise.fit-3.fit-4 .scaffold-bar {
+  display: none;
+}
+
+@media (max-height: 540px) and (min-width: 600px) {
+  .ex-tutorial-card.is-lens-mode {
+    max-width: 560px;
+    min-height: 0;
+    padding: 0.64rem 0.82rem;
+    gap: 0.38rem;
+  }
+  .ex-lens-visual {
+    padding: 0.36rem 0.5rem;
+  }
+  .ex-lens-svg {
+    max-height: 78px;
+  }
+  .ex-lens-contrast-btn {
+    padding: 0.44rem 0.56rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ex-tutorial-backdrop,
   .ex-tutorial-card,
-  .tutorial-target-pulse {
+  .tutorial-target-pulse,
+  .ex-tutorial-dot,
+  .lupe-dot {
     animation: none;
+    transition: none;
   }
 }
 
@@ -36186,7 +36904,7 @@ button.account-row:focus-visible {
    ::before nicht selbst nutzen und nicht overflow: hidden haben. */
 @media (pointer: coarse) {
 
-  :where(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .module-chip-btn,
+  :where(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .coach-close-btn, .coach-btn, .scaffold-chip-btn, .lupe-speed-btn, .module-chip-btn,
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
@@ -36195,7 +36913,7 @@ button.account-row:focus-visible {
     position: relative;
   }
 
-  :is(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .module-chip-btn,
+  :is(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .coach-close-btn, .coach-btn, .scaffold-chip-btn, .lupe-speed-btn, .module-chip-btn,
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,

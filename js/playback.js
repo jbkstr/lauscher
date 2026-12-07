@@ -67,6 +67,9 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
     document.getElementById("stageFunctionText").textContent = hintRevealDesc || intervalRevealDesc || ex.targetItem.label;
     const showedIntervalVisual = (typeof renderStageIntervalVisual === "function" && renderStageIntervalVisual(ex, { mode: "reveal" }))
       || (typeof renderStageChordVisual === "function" && renderStageChordVisual(ex, { mode: "reveal" }));
+    if (!isListenOnly && typeof onExerciseSolvedForScaffold === "function") {
+      onExerciseSolvedForScaffold(ex, true);
+    }
 
     const revealAllNonRef = ex.type === "rhythm-meter" ||
       (ex.type === "rhythm-groove" && ex.grooveKind === "style");
@@ -341,6 +344,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
   if (promptEl) promptEl.textContent = tr("Alle 4 Zählzeiten gelöst – weiter geht’s!", "All 4 beats solved — moving on!");
 
   const streakRes = recordExerciseStreakSuccess(ex);
+  if (typeof onExerciseSolvedForScaffold === "function") onExerciseSolvedForScaffold(ex, true);
   setCentralStageMode("stage-playing");
   updateStageMascot("happy");
   triggerCelebrationFeedback(btnElement, { isMilestone: streakRes.isMilestone, inputPoint: capturedInputPoint });
@@ -932,6 +936,9 @@ function finishRhythmTapRound() {
   const streakRes = res.passed
     ? recordExerciseStreakSuccess(ex)
     : (resetExerciseStreakOnAttempt(ex), { count: 0, isMilestone: false });
+  if (res.passed && typeof onExerciseSolvedForScaffold === "function") {
+    onExerciseSolvedForScaffold(ex, true);
+  }
 
   if (document.getElementById("centralStageCard")) {
     const tapPadBtn = document.getElementById("rhythmTapPadBtn");

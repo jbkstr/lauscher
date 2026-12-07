@@ -903,36 +903,29 @@ function syncAnswerCueState(stageStateClass = null) {
 function setCentralStageMode(stageStateClass) {
   const stage = document.getElementById("centralStageCard");
   if (!stage) return;
+  const coachClasses = ["has-tutorial-coach", "is-coach-guided", "is-coach-lupe", "is-coach-scaffold", "is-coach-done"]
+    .filter(c => stage.classList.contains(c));
   syncAnswerCueState(stageStateClass);
   const exType = state.currentExercise?.type;
   if (isNotationSymbolsMode(exType)) {
     stage.className = `central-stage ${stageStateClass} is-notation is-notation-symbols`;
-    return;
-  }
-  if (isNotationMode(exType)) {
+  } else if (isNotationMode(exType)) {
     stage.className = `central-stage ${stageStateClass} is-notation`;
-    return;
-  }
-  if (exType === "rhythm-tap") {
+  } else if (exType === "rhythm-tap") {
     stage.className = `central-stage ${stageStateClass} is-rhythm-tap`;
-    return;
-  }
-  if (isSingMatchMode(exType)) {
+  } else if (isSingMatchMode(exType)) {
     stage.className = `central-stage ${stageStateClass} is-sing-match`;
-    return;
-  }
-  if (isMidiPlayMode(exType)) {
+  } else if (isMidiPlayMode(exType)) {
     stage.className = `central-stage ${stageStateClass} is-midi-play`;
-    return;
-  }
-  if (exType === "prod-soundstage") {
+  } else if (exType === "prod-soundstage") {
     stage.className = `central-stage ${stageStateClass} is-soundstage`;
-    return;
+  } else {
+    const isKeyboardLayout = exType === "solfege" || exType === "melody";
+    stage.className = isKeyboardLayout
+      ? `central-stage ${stageStateClass} is-solfege${exType === "melody" ? " is-melody" : ""}`
+      : `central-stage ${stageStateClass}`;
   }
-  const isKeyboardLayout = exType === "solfege" || exType === "melody";
-  stage.className = isKeyboardLayout
-    ? `central-stage ${stageStateClass} is-solfege${exType === "melody" ? " is-melody" : ""}`
-    : `central-stage ${stageStateClass}`;
+  if (coachClasses.length) stage.classList.add(...coachClasses);
 }
 
 function resetCentralStage() {
@@ -999,6 +992,9 @@ function resetCentralStage() {
       ? tr("Starte unten die Runde und klopfe danach im Takt mit!", "Press Play below and tap along in time!")
       : tr("Drücke unten auf Abspielen", "Press Play below to listen");
   renderStageStreakUI();
+  if (typeof syncExerciseTutorialStageUI === "function") {
+    syncExerciseTutorialStageUI(ex);
+  }
 }
 
 const AWAITING_STAGE_HEADLINES = [

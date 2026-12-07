@@ -1875,6 +1875,9 @@ function switchView(targetView, options = {}) {
   if (prevView === "exercise" && targetView !== "exercise" && typeof stopExerciseTutorial === "function") {
     stopExerciseTutorial({ keepPlayback: true });
   }
+  if (prevView === "exercise" && targetView !== "exercise" && typeof clearExerciseScaffold === "function") {
+    clearExerciseScaffold();
+  }
   if (prevView === "exercise" && targetView !== "exercise" && state.dailyRound?.active && typeof endDailyRound === "function") {
     endDailyRound({ reason: "left" });
   }

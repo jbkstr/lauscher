@@ -7,15 +7,54 @@
 
 const _exTutorial = {
   active: false,
-  phase: "idle", // "idle" | "intro" | "listen" | "demo" | "done"
+  phase: "idle", // "idle" | "intro" | "lens" | "guided-listen" | "guided-act" | "guided-done" | "guided-lupe" | "listen" | "demo" | "done"
   token: 0,
   groupId: null,
   timers: [],
   autoPlayTimer: null,
   spotlightEls: [],
   markedEls: [],
-  demoEx: null
+  demoEx: null,
+  lensState: null,
+  guidedHeard: false,
+  lupeState: null,
+  lupeRafId: null,
+  multiStepState: null,
+  midiStepState: null,
+  singDemoHint: "",
+  captureCleanup: null
 };
+
+// Stufe 3 (Stützräder): reine Sitzungs-Hilfe für die ersten 2 echten Aufgaben nach der Demo
+const _exScaffold = {
+  active: false,
+  groupId: null,
+  remaining: 0,
+  total: 2,
+  tipOpen: false,
+  justActivated: false,
+  solvedEx: null,
+  graduated: false,
+  graduatedText: "",
+  lastGraduatedIdx: -1
+};
+
+function pickNextGraduatedScaffoldText() {
+  const pool = [
+    () => tr("Stark gemacht – jetzt bist du bereit, alleine weiterzuüben!", "Great job — you’re ready to practice on your own now!"),
+    () => tr("Du hast den Dreh raus – ab jetzt übernimmt dein eigenes Ohr!", "You’ve got the hang of it — your own ear takes over from here!"),
+    () => tr("Klasse Aufwärmrunde! Ab jetzt geht es frei weiter.", "Awesome warm-up! You’re flying solo from here."),
+    () => tr("Sitzt! Die Stützräder sind ab – viel Spaß beim freien Üben!", "Locked in! Training wheels are off — enjoy practicing freely!"),
+    () => tr("Super Einstieg! Vertrau ab hier einfach deinem Gehör.", "Great start! Trust your ear from here on out."),
+    () => tr("Bereit zum Abheben – ab jetzt übst du ganz selbstständig!", "Ready for takeoff — you’re practicing all on your own now!")
+  ];
+  let idx = Math.floor(Math.random() * pool.length);
+  if (pool.length > 1 && idx === _exScaffold.lastGraduatedIdx) {
+    idx = (idx + 1) % pool.length;
+  }
+  _exScaffold.lastGraduatedIdx = idx;
+  return pool[idx]();
+}
 
 // Nutzer-Feedback: längere Pausen wirkten, als hinge die App
 const TUTORIAL_AUTO_START_DELAY_MS = 600;
@@ -83,13 +122,16 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   if (type === "rhythm-tap") return "rhythm-tap";
   if (type === "rhythm-meter" || type === "rhythm-groove") return "rhythm-choice";
   if (isNotationMode(type)) {
-    if (isNotationSymbolsMode(type)) return null;
+    if (isNotationSymbolsMode(type)) return "notation-symbols";
     return ex.isChordReading ? "notation-chords" : "notation-keys";
   }
   if (type === "prod-soundstage") return "soundstage";
   if (type === "prod-tone" || type === "prod-eq-noise") return "production";
   if (type.startsWith("modes-")) return "modes";
   if (type === "interval-chords" || type === "chord-inversions" || isChordArpeggioMode(type)) return "chord";
+  if (type === "intonation") return "intonation";
+  if (type === "sing-interval" || type === "sing-degree") return "sing-match";
+  if (type === "midi-interval" || type === "midi-chord" || type === "midi-scale") return "midi-play";
   if (type.startsWith("interval-")) return "interval";
   return null;
 }
@@ -296,6 +338,57 @@ function getTutorialMeta(groupId, ex) {
           { lbl }
         )
       };
+    case "notation-symbols":
+      return {
+        title: tr("So funktioniert: Symbole & Begriffe", "How it works: Symbols & Terms"),
+        intro: tr(
+          "Sieh dir das Zeichen oder die Frage oben an und wähle unten die passende Bedeutung.",
+          "Look at the symbol or prompt above and pick the matching meaning below."
+        ),
+        listen: tr(
+          "Schau genau hin – das Zeichen bestimmt Lautstärke, Tempo oder Ablauf.",
+          "Take a close look — the marking tells you dynamics, tempo, or flow."
+        ),
+        answerPrompt: (lbl) => tf(
+          "Die richtige Antwort ist {lbl} – tippe unten auf diese Kachel.",
+          "The right answer is {lbl} — tap this tile below.",
+          { lbl }
+        )
+      };
+    case "sing-match":
+      return {
+        title: tr("So funktioniert: Nachsingen", "How it works: Sing Match"),
+        intro: tr(
+          "Lauscher spielt dir zuerst den Startton vor – danach singst oder summst du den gesuchten Ton nach (Oktave egal).",
+          "Lauscher plays the reference first — then you sing or hum the target note (any octave)."
+        ),
+        listen: tr(
+          "Hör dir den Ausgangston an und merke dir die Zielhöhe.",
+          "Listen to the starting note and hear the target pitch in your head."
+        ),
+        answerPrompt: (lbl) => tf(
+          "Gesucht ist {lbl} – sing den Ton kurz und ruhig über das Mikrofon-Pad.",
+          "The target is {lbl} — sing the note steadily using the microphone pad.",
+          { lbl }
+        )
+      };
+    case "midi-play":
+      return {
+        title: tr("So funktioniert: Aktiv spielen", "How it works: Active Playing"),
+        intro: tr(
+          "Spiele das gesuchte Intervall, den Akkord oder die Tonleiter direkt auf deinem MIDI-Keyboard oder der Bildschirm-Klaviatur.",
+          "Play the target interval, chord, or scale directly on your MIDI keyboard or the on-screen keyboard."
+        ),
+        listen: tr(
+          "Hör dir zuerst den Ausgangston an.",
+          "Listen to the starting note first."
+        ),
+        answerPrompt: (lbl) => tf(
+          "Spiele {lbl} auf den grün markierten Tasten.",
+          "Play {lbl} on the green highlighted keys.",
+          { lbl }
+        )
+      };
     case "soundstage": {
       const instName = typeof getSoundstageInstrumentLabel === "function"
         ? getSoundstageInstrumentLabel(ex?.targetInstrumentId)
@@ -373,6 +466,23 @@ function getTutorialMeta(groupId, ex) {
           { lbl }
         )
       };
+    case "intonation":
+      return {
+        title: tr("So funktioniert: Intonation", "How it works: Intonation"),
+        intro: tr(
+          "Höre den Zielton über dem Bezug und entscheide, ob er zu tief, sauber oder zu hoch klingt.",
+          "Listen to the target pitch over the reference and decide if it is too low, in tune, or too high."
+        ),
+        listen: tr(
+          "Hör auf Schwebung („Wabern“) – ruhig bedeutet sauber.",
+          "Listen for beating (“wobbling”) — smooth means in tune."
+        ),
+        answerPrompt: (lbl) => tf(
+          "Die passende Antwort ist {lbl} – tippe unten auf die hervorgehobene Kachel.",
+          "The matching answer is {lbl} — tap the highlighted tile below.",
+          { lbl }
+        )
+      };
     default:
       return {
         title: tr("So funktioniert diese Übung", "How this exercise works"),
@@ -391,7 +501,21 @@ function isExerciseTutorialActive() {
 }
 
 function isExerciseTutorialRunning() {
-  return Boolean(_exTutorial.active && (_exTutorial.phase === "listen" || _exTutorial.phase === "demo"));
+  return Boolean(
+    _exTutorial.active && (
+      _exTutorial.phase === "listen"
+      || _exTutorial.phase === "demo"
+      || _exTutorial.phase === "guided-listen"
+      || _exTutorial.phase === "guided-lupe"
+    )
+  );
+}
+
+function detachTutorialCaptureListeners() {
+  if (typeof _exTutorial.captureCleanup === "function") {
+    try { _exTutorial.captureCleanup(); } catch (_) {}
+  }
+  _exTutorial.captureCleanup = null;
 }
 
 function clearTutorialTimers() {
@@ -400,6 +524,10 @@ function clearTutorialTimers() {
   if (_exTutorial.autoPlayTimer !== null) {
     clearTimeout(_exTutorial.autoPlayTimer);
     _exTutorial.autoPlayTimer = null;
+  }
+  if (_exTutorial.lupeRafId !== null && typeof cancelAnimationFrame === "function") {
+    cancelAnimationFrame(_exTutorial.lupeRafId);
+    _exTutorial.lupeRafId = null;
   }
 }
 
@@ -474,10 +602,20 @@ function clearTutorialSpotlights() {
   _exTutorial.spotlightEls.forEach(el => el?.classList?.remove("tutorial-spotlight"));
   _exTutorial.spotlightEls = [];
   _exTutorial.markedEls.forEach(el => {
-    el?.classList?.remove("tutorial-target-pulse", "btn-correct", "key-correct", "is-hit", "bar-active", "tile-selected-pulse");
+    el?.classList?.remove("tutorial-target-pulse", "btn-correct", "key-correct", "is-correct", "is-hit", "bar-active", "tile-selected-pulse", "tutorial-choice-target");
   });
   _exTutorial.markedEls = [];
-  document.getElementById("viewExercise")?.classList.remove("is-tutorial-running");
+  document.querySelectorAll(".tutorial-choice-dimmed, .tutorial-choice-target").forEach(el => {
+    el.classList.remove("tutorial-choice-dimmed", "tutorial-choice-target");
+    el.removeAttribute("aria-disabled");
+    if (el.dataset.prevTabindex !== undefined) {
+      if (el.dataset.prevTabindex === "") el.removeAttribute("tabindex");
+      else el.setAttribute("tabindex", el.dataset.prevTabindex);
+      delete el.dataset.prevTabindex;
+    }
+  });
+  const view = document.getElementById("viewExercise");
+  view?.classList.remove("is-tutorial-running", "is-tutorial-guided-act");
 }
 
 function setTutorialSpotlight(elements) {
@@ -498,23 +636,49 @@ function markTutorialTargetEl(el, extraClasses = []) {
   }
 }
 
-function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = false, position = "center", actions = [] }) {
+function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = false, position = "center", actions = [], lensMode = false, dots = null, richHtml = "" }) {
   const card = document.getElementById("exerciseTutorialCard");
   if (!card) return;
   setTutorialBackdropVisible(true);
-  card.classList.remove("hidden", "is-compact", "is-pos-top", "is-pos-bottom", "is-pos-center");
+  card.classList.remove("hidden", "is-compact", "is-pos-top", "is-pos-bottom", "is-pos-center", "is-lens-mode");
   if (compact) card.classList.add("is-compact");
+  if (lensMode) card.classList.add("is-lens-mode");
   card.classList.add(position === "top" ? "is-pos-top" : (position === "bottom" ? "is-pos-bottom" : "is-pos-center"));
 
   const badgeEl = document.getElementById("exTutorialStepBadge");
+  const dotsEl = document.getElementById("exTutorialDots");
   const titleEl = document.getElementById("exTutorialTitle");
   const textEl = document.getElementById("exTutorialText");
+  const richEl = document.getElementById("exTutorialRichBody");
   const actionsEl = document.getElementById("exTutorialActions");
   const mascotEl = document.getElementById("exTutorialMascot");
 
   if (badgeEl) badgeEl.textContent = badge || "";
+  if (dotsEl) {
+    if (dots && dots.total > 1) {
+      dotsEl.classList.remove("hidden");
+      dotsEl.innerHTML = Array.from({ length: dots.total }, (_, idx) =>
+        `<span class="ex-tutorial-dot${idx === dots.active ? " is-active" : ""}"></span>`
+      ).join("");
+    } else {
+      dotsEl.classList.add("hidden");
+      dotsEl.innerHTML = "";
+    }
+  }
   if (titleEl) titleEl.textContent = title || "";
-  if (textEl) textEl.textContent = text || "";
+  if (textEl) {
+    textEl.textContent = text || "";
+    textEl.classList.toggle("hidden", !text);
+  }
+  if (richEl) {
+    if (richHtml) {
+      richEl.innerHTML = richHtml;
+      richEl.classList.remove("hidden");
+    } else {
+      richEl.innerHTML = "";
+      richEl.classList.add("hidden");
+    }
+  }
 
   if (mascotEl && typeof rotateMascotSlot === "function") {
     rotateMascotSlot(mascotEl, mood, false, { slot: "tutorial", keepIfSameMood: true });
@@ -547,23 +711,50 @@ function syncExerciseDemoButtonUI() {
 function stopExerciseTutorial(options = {}) {
   const wasRunning = isExerciseTutorialRunning();
   const hadCard = _exTutorial.active;
+  const wasCuratedDemo = Boolean(_exTutorial.demoEx?.isTutorialDemo || state.currentExercise?.isTutorialDemo);
+  const wasSingDemo = Boolean(_exTutorial.groupId === "sing-match" && _exTutorial.active);
   _exTutorial.token += 1;
   _exTutorial.active = false;
   _exTutorial.phase = "idle";
   _exTutorial.demoEx = null;
+  _exTutorial.lensState = null;
+  _exTutorial.guidedHeard = false;
+  _exTutorial.lupeState = null;
+  _exTutorial.multiStepState = null;
+  _exTutorial.midiStepState = null;
+  _exTutorial.singDemoHint = "";
+  if (wasSingDemo && typeof stopSingMatchCapture === "function") {
+    stopSingMatchCapture();
+  }
+  detachTutorialCaptureListeners();
   clearTutorialTimers();
   clearTutorialSpotlights();
   setTutorialBackdropVisible(false);
 
   const card = document.getElementById("exerciseTutorialCard");
-  card?.classList.add("hidden");
+  if (card) {
+    card.classList.add("hidden");
+    card.classList.remove("is-lens-mode");
+  }
+  const richEl = document.getElementById("exTutorialRichBody");
+  if (richEl) {
+    richEl.innerHTML = "";
+    richEl.classList.add("hidden");
+  }
+  const dotsEl = document.getElementById("exTutorialDots");
+  if (dotsEl) {
+    dotsEl.innerHTML = "";
+    dotsEl.classList.add("hidden");
+  }
+  hideStageTutorialCoach();
   syncExerciseDemoButtonUI();
   if (hadCard) syncSingAlongForTutorial(false);
 
   if ((wasRunning || hadCard) && !options.keepPlayback) {
     stopPlayback();
   }
-  if (options.refreshExercise && hadCard && state.currentView === "exercise" && !state.exam?.active) {
+  const shouldRefresh = Boolean(options.refreshExercise || (wasCuratedDemo && options.refreshExercise !== false));
+  if (shouldRefresh && (hadCard || wasCuratedDemo) && state.currentView === "exercise" && !state.exam?.active) {
     generateExercise();
     const freshEx = state.currentExercise;
     if (options.autoPlay && freshEx && !isNotationMode(freshEx.type)) {
@@ -581,19 +772,26 @@ function stopExerciseTutorial(options = {}) {
           return;
         }
         playSequence();
-      }, TUTORIAL_AUTO_START_DELAY_MS);
+      }, options.autoPlayDelayMs || TUTORIAL_AUTO_START_DELAY_MS);
     }
+  } else if (_exScaffold.active && state.currentView === "exercise") {
+    syncExerciseTutorialStageUI(state.currentExercise);
   }
 }
 
 /**
  * Nutzer schließt das Tutorial (✕, Escape, Android-„Zurück“): Einführung gilt als gesehen,
- * nach einer Vorführung gibt es eine frische Aufgabe.
+ * nach einer Vorführung oder einem kuratierten Beispiel gibt es eine frische Aufgabe.
  */
 function dismissExerciseTutorialByUser() {
   if (!isExerciseTutorialActive()) return false;
-  const shouldRefresh = _exTutorial.phase === "demo" || _exTutorial.phase === "done";
-  if (_exTutorial.groupId && _exTutorial.phase === "intro") {
+  const shouldRefresh = _exTutorial.phase === "demo"
+    || _exTutorial.phase === "done"
+    || _exTutorial.phase === "guided-listen"
+    || _exTutorial.phase === "guided-act"
+    || _exTutorial.phase === "guided-done"
+    || _exTutorial.phase === "guided-lupe";
+  if (_exTutorial.groupId && (_exTutorial.phase === "intro" || _exTutorial.phase === "lens")) {
     markTutorialGroupSeen(_exTutorial.groupId);
   }
   stopExerciseTutorial({ refreshExercise: shouldRefresh });
@@ -607,14 +805,20 @@ function maybeOfferExerciseTutorial(ex = state?.currentExercise) {
   const groupId = getTutorialGroupId(ex);
   if (!groupId || getSeenTutorialSet().has(groupId)) return false;
 
-  openExerciseTutorialIntro(ex, groupId);
+  openExerciseTutorialIntro(ex, groupId, { autoOffered: true });
   return true;
 }
 
-function openExerciseTutorialIntro(ex = state?.currentExercise, explicitGroupId = null) {
+function openExerciseTutorialIntro(ex = state?.currentExercise, explicitGroupId = null, options = {}) {
   if (!ex || state.currentView !== "exercise" || state.exam?.active) return;
   const groupId = explicitGroupId || getTutorialGroupId(ex);
   if (!groupId) return;
+
+  // Für Übungsgruppen mit neuem 4-Stufen-Rezept startet Stufe 1 (Hör-Brille) direkt
+  if (typeof getTutorialRecipe === "function" && getTutorialRecipe(groupId)) {
+    openExerciseTutorialLens(ex, groupId, 0, { autoOffered: Boolean(options.autoOffered) });
+    return;
+  }
 
   stopExerciseTutorial({ keepPlayback: false });
   if (typeof closeTransientPopovers === "function") closeTransientPopovers();
@@ -664,7 +868,14 @@ async function startExerciseTutorialManually() {
   const ex = state?.currentExercise;
   if (!ex || state.currentView !== "exercise" || state.exam?.active) return;
   if (isExerciseTutorialActive()) {
-    stopExerciseTutorial({ refreshExercise: _exTutorial.phase === "demo" || _exTutorial.phase === "done" });
+    const refresh = _exTutorial.phase !== "intro" && _exTutorial.phase !== "lens";
+    stopExerciseTutorial({ refreshExercise: refresh });
+    return;
+  }
+  const groupId = getTutorialGroupId(ex);
+  if (groupId && typeof getTutorialRecipe === "function" && getTutorialRecipe(groupId)) {
+    if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+    openExerciseTutorialLens(ex, groupId, 0, { autoOffered: false });
     return;
   }
   await runExerciseTutorialDemo();
@@ -692,6 +903,9 @@ function getTutorialTargetDisplayLabel(ex, groupId) {
   }
   if (groupId === "notation-chords") {
     return ex.targetItem?.displayName || ex.targetItem?.label || "";
+  }
+  if (groupId === "notation-symbols") {
+    return ex.targetItem?.displayName || ex.targetItem?.termLabel || ex.targetItem?.key || "";
   }
   const item = ex.targetItem;
   if (!item) return "";
@@ -801,8 +1015,15 @@ async function runExerciseTutorialDemo(options = {}) {
 }
 
 function onExerciseTutorialPlaybackEnded(ex) {
-  if (!_exTutorial.active || _exTutorial.phase !== "listen") return;
+  if (!_exTutorial.active) return;
   if (!ex || ex !== _exTutorial.demoEx) return;
+  if (_exTutorial.phase === "guided-listen") {
+    _exTutorial.guidedHeard = true;
+    const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(_exTutorial.groupId) : null;
+    if (recipe) renderGuidedStageCoach(ex, recipe);
+    return;
+  }
+  if (_exTutorial.phase !== "listen") return;
   const token = _exTutorial.token;
   const groupId = _exTutorial.groupId;
   const meta = getTutorialMeta(groupId, ex);
@@ -1322,6 +1543,1463 @@ function runExerciseTutorialAnswerPhase(ex, groupId, meta, token) {
   scheduleTutorialTimer(() => {
     playTutorialConfirmationAudio(ex, groupId);
   }, timing.answerLeadMs, token);
+}
+
+// =====================================================
+// 4-STUFEN-DEMO-ENGINE (Hör-Brille → Hand-in-Hand / Lupe → Stützräder)
+// =====================================================
+
+function hideStageTutorialCoach() {
+  const coach = document.getElementById("stageTutorialCoach");
+  const stage = document.getElementById("centralStageCard");
+  if (coach) {
+    coach.innerHTML = "";
+    coach.classList.add("hidden");
+  }
+  if (stage) {
+    stage.classList.remove("has-tutorial-coach", "is-coach-guided", "is-coach-lupe", "is-coach-scaffold", "is-coach-done");
+  }
+  if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
+}
+
+// ---------- STUFE 1: HÖR-BRILLE (3-Karten-Sheet mit interaktivem Kontrast) ----------
+
+function openExerciseTutorialLens(ex, groupId, step = 0, options = {}) {
+  const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(groupId) : null;
+  if (!recipe || !ex || state.currentView !== "exercise" || state.exam?.active) return;
+
+  if (state.listenOnly?.active && typeof setListenOnlyMode === "function") {
+    setListenOnlyMode(false, { keepPlayback: false });
+  }
+  clearExerciseScaffold();
+  stopExerciseTutorial({ keepPlayback: false, refreshExercise: false });
+  if (typeof closeTransientPopovers === "function") closeTransientPopovers();
+  if (typeof cancelHumPause === "function") cancelHumPause(false);
+
+  _exTutorial.token += 1;
+  _exTutorial.active = true;
+  _exTutorial.phase = "lens";
+  _exTutorial.groupId = groupId;
+  _exTutorial.demoEx = ex;
+  _exTutorial.lensState = {
+    step: Math.max(0, Math.min(2, step)),
+    activeContrastId: null,
+    heardIds: new Set(),
+    sourceEx: ex,
+    autoOffered: Boolean(options.autoOffered)
+  };
+  syncExerciseDemoButtonUI();
+  syncSingAlongForTutorial(true);
+  renderTutorialLensStep();
+}
+
+function renderTutorialLensStep() {
+  if (!_exTutorial.active || _exTutorial.phase !== "lens" || !_exTutorial.lensState) return;
+  const groupId = _exTutorial.groupId;
+  const recipe = getTutorialRecipe(groupId);
+  if (!recipe) return;
+
+  const ls = _exTutorial.lensState;
+  const step = ls.step;
+  const lens = recipe.lens;
+  const ex = ls.sourceEx || state.currentExercise;
+
+  if (step === 0) {
+    const richHtml = `
+      <div class="ex-lens-visual">${lens.ideaSvg(ex)}</div>
+      <div class="ex-lens-note">${escapeHtml(lens.ideaMascotNote(ex))}</div>
+    `;
+    const actions = [
+      {
+        label: tr("Unterschied hören →", "Hear the difference →"),
+        cls: "ex-tutorial-btn is-primary",
+        onClick: () => {
+          if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          ls.step = 1;
+          renderTutorialLensStep();
+        }
+      },
+      {
+        label: tr("Direkt starten", "Start right away"),
+        cls: "ex-tutorial-btn is-secondary",
+        onClick: () => {
+          markTutorialGroupSeen(groupId);
+          stopExerciseTutorial();
+        }
+      }
+    ];
+    if (ls.autoOffered) {
+      actions.push({
+        label: tr("Nicht mehr automatisch zeigen", "Don’t show automatically"),
+        cls: "ex-tutorial-btn is-ghost",
+        onClick: () => {
+          setExerciseTutorialsPreference(false);
+          stopExerciseTutorial();
+        }
+      });
+    }
+    updateTutorialCardUI({
+      badge: tr("HÖR-IDEE · 1 / 3", "LISTENING IDEA · 1 / 3"),
+      title: lens.ideaTitle(ex),
+      text: lens.ideaText(ex),
+      mood: "idle",
+      position: "center",
+      lensMode: true,
+      dots: { active: 0, total: 3 },
+      richHtml,
+      actions
+    });
+    return;
+  }
+
+  if (step === 1) {
+    const opts = lens.contrastOptions(ex) || [];
+    const bothHeard = opts.length >= 2 && opts.every(o => ls.heardIds.has(o.id));
+    const cardsHtml = opts.map(o => {
+      const isActive = ls.activeContrastId === o.id;
+      const isHeard = ls.heardIds.has(o.id);
+      const toneCls = o.tone === "peach" ? "is-peach" : (o.tone === "lilac" ? "is-lilac" : "is-sage");
+      return `
+        <button type="button" class="ex-lens-contrast-btn ${toneCls}${isActive ? " is-active" : ""}" data-lens-contrast="${escapeHtml(o.id)}">
+          <span class="ex-lens-contrast-top">
+            <span class="ex-lens-play-pill">▶ ${escapeHtml(tr("Hören", "Listen"))}</span>
+            ${isHeard ? `<span class="ex-lens-heard-mark" aria-hidden="true">✓</span>` : ""}
+          </span>
+          <strong class="ex-lens-contrast-title">${escapeHtml(o.title)}</strong>
+          <span class="ex-lens-contrast-sub">${escapeHtml(o.sub)}</span>
+        </button>
+      `;
+    }).join("");
+
+    const hintText = bothHeard ? lens.contrastDoneHint(ex) : lens.contrastHint(ex);
+    const gridCls = opts.length === 3 ? "ex-lens-contrast-grid is-three" : "ex-lens-contrast-grid";
+    const richHtml = `
+      <div class="ex-lens-visual">${lens.contrastSvg(ls.activeContrastId, ex)}</div>
+      <div class="${gridCls}">${cardsHtml}</div>
+      <div class="ex-lens-note${bothHeard ? " is-done" : ""}">${escapeHtml(hintText)}</div>
+    `;
+
+    updateTutorialCardUI({
+      badge: tr("DIREKT-KONTRAST · 2 / 3", "DIRECT CONTRAST · 2 / 3"),
+      title: lens.contrastTitle(ex),
+      text: "",
+      mood: bothHeard ? "happy" : "listening",
+      position: "center",
+      lensMode: true,
+      dots: { active: 1, total: 3 },
+      richHtml,
+      actions: [
+        {
+          label: tr("← Zurück", "← Back"),
+          cls: "ex-tutorial-btn is-secondary",
+          onClick: () => {
+            clearTutorialTimers();
+            if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
+            ls.step = 0;
+            renderTutorialLensStep();
+          }
+        },
+        {
+          label: tr("Zum Hör-Trick →", "Listening trick →"),
+          cls: "ex-tutorial-btn is-primary",
+          onClick: () => {
+            clearTutorialTimers();
+            if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
+            ls.step = 2;
+            renderTutorialLensStep();
+          }
+        }
+      ]
+    });
+
+    // Interaktive Kontrast-Buttons binden (synchroner iOS-Audio-Unlock direkt im Tipp!)
+    const richEl = document.getElementById("exTutorialRichBody");
+    richEl?.querySelectorAll("[data-lens-contrast]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const opt = opts.find(o => o.id === btn.dataset.lensContrast);
+        if (!opt) return;
+        if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+        clearTutorialTimers();
+        if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
+        ls.activeContrastId = opt.id;
+        ls.heardIds.add(opt.id);
+        try { opt.play(); } catch (_) {}
+        renderTutorialLensStep();
+      });
+    });
+    return;
+  }
+
+  // Schritt 3: Hör-Trick + direkter Start in Stufe 2 (Hand-in-Hand / Klang-Lupe)
+  const tricks = lens.tricks(ex) || [];
+  const tricksHtml = `
+    <div class="ex-lens-tricks">
+      ${tricks.map((line, i) => `
+        <div class="ex-lens-trick-row">
+          <span class="ex-lens-trick-num">${i + 1}</span>
+          <span class="ex-lens-trick-text">${escapeHtml(line)}</span>
+        </div>
+      `).join("")}
+    </div>
+  `;
+
+  updateTutorialCardUI({
+    badge: tr("DEIN HÖR-TRICK · 3 / 3", "YOUR LISTENING TRICK · 3 / 3"),
+    title: lens.trickTitle(ex),
+    text: "",
+    mood: "happy",
+    position: "center",
+    lensMode: true,
+    dots: { active: 2, total: 3 },
+    richHtml: tricksHtml,
+    actions: [
+      {
+        label: tr("← Zurück", "← Back"),
+        cls: "ex-tutorial-btn is-secondary",
+        onClick: () => {
+          ls.step = 1;
+          renderTutorialLensStep();
+        }
+      },
+      {
+        label: lens.startCta(ex),
+        cls: "ex-tutorial-btn is-primary",
+        onClick: () => {
+          if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          startGuidedTutorialStep(groupId, ex);
+        }
+      }
+    ]
+  });
+}
+
+// ---------- STUFE 2: HAND-IN-HAND & KLANG-LUPE (IM ECHTEN ÜBUNGSSCREEN) ----------
+
+function startGuidedTutorialStep(groupId, baseEx) {
+  const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(groupId) : null;
+  if (!recipe || state.currentView !== "exercise" || state.exam?.active) return;
+
+  clearTutorialTimers();
+  clearTutorialSpotlights();
+  detachTutorialCaptureListeners();
+  stopPlayback();
+
+  // Overlay-Karte schließen – Stufe 2 lebt ruhig direkt in der Bühne!
+  setTutorialBackdropVisible(false);
+  const card = document.getElementById("exerciseTutorialCard");
+  if (card) {
+    card.classList.add("hidden");
+    card.classList.remove("is-lens-mode");
+  }
+
+  // Kuratiertes Paradebeispiel erzeugen & rendern (ohne Statistik/Profil zu berühren)
+  const demoEx = recipe.buildCuratedExample(baseEx || state.currentExercise);
+  state.currentExercise = demoEx;
+  state.exerciseSolved = false;
+  state.lastAnswerWasWrong = false;
+  state.wrongAnswerData = null;
+  state.rhythmTapSession = null;
+  renderUI();
+
+  _exTutorial.token += 1;
+  const token = _exTutorial.token;
+  _exTutorial.active = true;
+  _exTutorial.groupId = groupId;
+  _exTutorial.demoEx = demoEx;
+  _exTutorial.guidedHeard = false;
+  syncExerciseDemoButtonUI();
+  syncSingAlongForTutorial(true);
+
+  if (recipe.guided.mode === "rhythm-lupe") {
+    startGuidedRhythmLupe(demoEx, recipe, token);
+    return;
+  }
+
+  _exTutorial.phase = "guided-listen";
+  _exTutorial.guidedHeard = Boolean(recipe.guided.skipListenAudio || typeof recipe.guided.playPrompt === "function");
+  document.getElementById("viewExercise")?.classList.add("is-tutorial-running");
+  renderGuidedStageCoach(demoEx, recipe);
+
+  // Nach kurzem, ruhigem Atemzug einmal automatisch anspielen (Audio ist durch Klick bereits entsperrt)
+  if (!recipe.guided.skipListenAudio) {
+    scheduleTutorialTimer(() => {
+      if (!_exTutorial.active || _exTutorial.token !== token || _exTutorial.phase !== "guided-listen") return;
+      playGuidedDemoAudio(demoEx, recipe);
+    }, 380, token);
+  }
+}
+
+function playGuidedDemoAudio(ex, recipe) {
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+  if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
+  if (typeof recipe?.guided?.playPrompt === "function") {
+    recipe.guided.playPrompt(ex);
+    _exTutorial.guidedHeard = true;
+    renderGuidedStageCoach(ex, recipe);
+    return;
+  }
+  // Nach dem Abspielen bleibt der Coach ruhig in der Bühne
+  playSequence();
+}
+
+function renderGuidedStageCoach(ex, recipe) {
+  const coach = document.getElementById("stageTutorialCoach");
+  const stage = document.getElementById("centralStageCard");
+  if (!coach || !stage || !recipe) return;
+
+  const phase = _exTutorial.phase;
+  const lbl = getTutorialTargetDisplayLabel(ex, recipe.groupId);
+  stage.classList.add("has-tutorial-coach", "is-coach-guided");
+  stage.classList.remove("is-coach-lupe", "is-coach-scaffold");
+  stage.classList.toggle("is-coach-done", phase === "guided-done");
+  coach.classList.remove("hidden");
+
+  if (phase === "guided-listen") {
+    const extra = recipe.guided.extraListenAction;
+    const hideReplay = Boolean(recipe.guided.skipListenAudio);
+    coach.innerHTML = `
+      <div class="coach-box is-guided">
+        <div class="coach-head">
+          <span class="coach-badge is-peach">${escapeHtml(tr("PROBERUNDE · 1 / 2", "PRACTICE RUN · 1 / 2"))}</span>
+          <button type="button" class="coach-close-btn" data-coach-action="close" aria-label="${escapeHtml(tr("Schließen", "Close"))}">✕</button>
+        </div>
+        <strong class="coach-title">${escapeHtml(recipe.guided.listenTitle(ex))}</strong>
+        <p class="coach-text">${escapeHtml(recipe.guided.listenText(ex))}</p>
+        <div class="coach-actions">
+          ${!hideReplay ? `
+            <button type="button" class="coach-btn ${_exTutorial.guidedHeard ? "is-secondary" : "is-primary"}" data-coach-action="replay">
+              ${escapeHtml(_exTutorial.guidedHeard ? tr("↻ Nochmal hören", "↻ Listen again") : tr("▶ Anhören", "▶ Listen"))}
+            </button>
+          ` : ""}
+          ${extra ? `<button type="button" class="coach-btn is-sage" data-coach-action="extra">${escapeHtml(extra.label(ex))}</button>` : ""}
+          <button type="button" class="coach-btn ${_exTutorial.guidedHeard ? "is-primary" : "is-secondary"}" data-coach-action="next">
+            ${escapeHtml(tr("Weiter →", "Next →"))}
+          </button>
+        </div>
+      </div>
+    `;
+  } else if (phase === "guided-act") {
+    const hideReplay = Boolean(recipe.guided.skipListenAudio);
+    const stepState = _exTutorial.midiStepState || _exTutorial.multiStepState;
+    const actSkip = recipe.guided.actSkipAction;
+    const extraAct = recipe.guided.extraActAction;
+    const actTextStr = _exTutorial.singDemoHint || recipe.guided.actText(lbl, ex, stepState);
+    coach.innerHTML = `
+      <div class="coach-box is-guided is-act">
+        <div class="coach-head">
+          <span class="coach-badge is-sage">${escapeHtml(tr("PROBERUNDE · 2 / 2", "PRACTICE RUN · 2 / 2"))}</span>
+          <button type="button" class="coach-close-btn" data-coach-action="close" aria-label="${escapeHtml(tr("Schließen", "Close"))}">✕</button>
+        </div>
+        <strong class="coach-title">${escapeHtml(recipe.guided.actTitle(ex, stepState))}</strong>
+        <p class="coach-text">${escapeHtml(actTextStr)}</p>
+        <div class="coach-actions">
+          ${!hideReplay ? `<button type="button" class="coach-btn is-secondary" data-coach-action="replay">${escapeHtml(tr("↻ Nochmal hören", "↻ Listen again"))}</button>` : ""}
+          ${extraAct ? `<button type="button" class="coach-btn is-sage" data-coach-action="extra-act">${escapeHtml(extraAct.label(ex))}</button>` : ""}
+          ${actSkip ? `<button type="button" class="coach-btn is-secondary" data-coach-action="skip-act">${escapeHtml(actSkip.label(ex))}</button>` : `<span class="coach-tap-hint">${escapeHtml(tr("Unten antippen ↓", "Tap below ↓"))}</span>`}
+        </div>
+      </div>
+    `;
+  } else if (phase === "guided-done") {
+    coach.innerHTML = `
+      <div class="coach-box is-guided is-done">
+        <div class="coach-head">
+          <span class="coach-badge is-sage">${escapeHtml(tr("GENAU SO GEHT’S!", "THAT’S HOW IT WORKS!"))}</span>
+          <button type="button" class="coach-close-btn" data-coach-action="close" aria-label="${escapeHtml(tr("Schließen", "Close"))}">✕</button>
+        </div>
+        <strong class="coach-title">${escapeHtml(recipe.guided.doneTitle(lbl, ex))}</strong>
+        <p class="coach-text">${escapeHtml(recipe.guided.doneText(ex))}</p>
+        <div class="coach-actions">
+          <button type="button" class="coach-btn is-primary" data-coach-action="start-real">${escapeHtml(tr("▶ Aufgabe 1 starten", "▶ Start task 1"))}</button>
+          <button type="button" class="coach-btn is-secondary" data-coach-action="restart-guided">${escapeHtml(tr("↺ Nochmal", "↺ Again"))}</button>
+        </div>
+      </div>
+    `;
+  }
+
+  coach.querySelector("[data-coach-action='close']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dismissExerciseTutorialByUser();
+  });
+  coach.querySelector("[data-coach-action='replay']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    playGuidedDemoAudio(ex, recipe);
+  });
+  coach.querySelector("[data-coach-action='extra']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    recipe.guided.extraListenAction?.onClick?.(ex);
+  });
+  coach.querySelector("[data-coach-action='extra-act']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    recipe.guided.extraActAction?.onClick?.(ex);
+  });
+  coach.querySelector("[data-coach-action='skip-act']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (typeof stopSingMatchCapture === "function" && recipe.groupId === "sing-match") stopSingMatchCapture();
+    detachTutorialCaptureListeners();
+    clearTutorialSpotlights();
+    _exTutorial.phase = "guided-done";
+    _exTutorial.singDemoHint = "";
+    document.getElementById("viewExercise")?.classList.remove("is-tutorial-guided-act");
+    markTutorialGroupSeen(recipe.groupId);
+    renderGuidedStageCoach(ex, recipe);
+  });
+  coach.querySelector("[data-coach-action='next']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    enterGuidedActPhase(ex, recipe);
+  });
+  coach.querySelector("[data-coach-action='start-real']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    finishGuidedTutorialIntoScaffold(recipe.groupId);
+  });
+  coach.querySelector("[data-coach-action='restart-guided']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+    startGuidedTutorialStep(recipe.groupId, ex);
+  });
+
+  if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
+}
+
+function enterGuidedActPhase(ex, recipe) {
+  if (!_exTutorial.active || ex !== _exTutorial.demoEx) return;
+  if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
+  clearTutorialTimers();
+  clearTutorialSpotlights();
+  detachTutorialCaptureListeners();
+
+  _exTutorial.phase = "guided-act";
+  const view = document.getElementById("viewExercise");
+  view?.classList.remove("is-tutorial-running");
+  view?.classList.add("is-tutorial-guided-act");
+
+  if (recipe.guided.mode === "multi-keyboard") {
+    const slots = (ex.melodySlots || []).slice(0, 4);
+    _exTutorial.multiStepState = { index: 0, total: slots.length, subStep: "pitch", slots };
+    setupGuidedMultiKeyboardStep(ex, recipe);
+    return;
+  }
+
+  if (recipe.guided.mode === "multi-tiles") {
+    const slots = (ex.rhythmSlots || []).slice(0, 4);
+    _exTutorial.multiStepState = { index: 0, total: slots.length, slots };
+    setupGuidedMultiTileStep(ex, recipe);
+    return;
+  }
+
+  if (recipe.guided.mode === "soundstage") {
+    setupGuidedSoundstageAct(ex, recipe);
+    return;
+  }
+
+  if (recipe.guided.mode === "sing-demo") {
+    setupGuidedSingDemoAct(ex, recipe);
+    return;
+  }
+
+  if (recipe.guided.mode === "midi-play") {
+    const task = ex.midiTask || {};
+    const targetMidis = ex.type === "midi-chord"
+      ? (task.targetMidis || []).map(Number)
+      : (ex.type === "midi-scale"
+          ? (task.scaleMidis || []).map(Number)
+          : [Number(task.targetMidi)].filter(Number.isFinite));
+    _exTutorial.midiStepState = {
+      mode: ex.type,
+      targetMidis,
+      doneMidis: new Set(),
+      stepIdx: 0,
+      total: targetMidis.length
+    };
+    setupGuidedMidiPlayStep(ex, recipe);
+    return;
+  }
+
+  if (recipe.guided.mode === "keyboard") {
+    const kb = document.getElementById("solfegeKeyboardWrap");
+    let targetKey = null;
+    if (kb) {
+      if (recipe.groupId === "solfege") {
+        targetKey = document.getElementById(`solfegeKey_${ex.targetItem?.midi}`)
+          || kb.querySelector(`[data-syllable="${ex.targetItem?.syllable}"]`);
+      } else {
+        const targetPc = Number(ex.targetItem?.pc);
+        const targetMidi = Number(ex.targetItem?.midi);
+        const allKeys = Array.from(kb.querySelectorAll(".piano-white-key, .piano-black-key"));
+        targetKey = allKeys.find(el => Number.isFinite(targetMidi) && el.id === `solfegeKey_${targetMidi}`)
+          || allKeys.find(el => Number(el.dataset.pc) === targetPc)
+          || null;
+      }
+
+      kb.querySelectorAll(".piano-white-key, .piano-black-key").forEach(kEl => {
+        if (kEl === targetKey) {
+          markTutorialTargetEl(kEl, ["tutorial-choice-target", "key-correct"]);
+        } else {
+          kEl.dataset.prevTabindex = kEl.getAttribute("tabindex") ?? "";
+          kEl.setAttribute("tabindex", "-1");
+          kEl.setAttribute("aria-disabled", "true");
+          kEl.classList.add("tutorial-choice-dimmed");
+        }
+      });
+
+      const onCaptureKb = (e) => {
+        if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+        const clickedKey = e.target?.closest?.(".piano-white-key, .piano-black-key");
+        if (clickedKey && clickedKey === targetKey) {
+          if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          completeGuidedKeyboardAct(ex, recipe, targetKey);
+        }
+      };
+      kb.addEventListener("click", onCaptureKb, true);
+      _exTutorial.captureCleanup = () => kb.removeEventListener("click", onCaptureKb, true);
+    }
+    renderGuidedStageCoach(ex, recipe);
+    return;
+  }
+
+  const grid = document.getElementById("degreeButtonsGrid");
+  const targetKey = ex.targetItem?.key;
+  let targetBtn = null;
+
+  if (grid) {
+    grid.querySelectorAll(".degree-btn").forEach(btn => {
+      if (btn.dataset.choice === targetKey) {
+        targetBtn = btn;
+        markTutorialTargetEl(btn, ["tutorial-choice-target"]);
+      } else {
+        btn.dataset.prevTabindex = btn.getAttribute("tabindex") ?? "";
+        btn.setAttribute("tabindex", "-1");
+        btn.setAttribute("aria-disabled", "true");
+        btn.classList.add("tutorial-choice-dimmed");
+      }
+    });
+
+    const onCaptureClick = (e) => {
+      if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      const clickedBtn = e.target?.closest?.(".degree-btn");
+      if (clickedBtn && clickedBtn === targetBtn) {
+        if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+        completeGuidedTileAct(ex, recipe, targetBtn);
+      }
+    };
+    grid.addEventListener("click", onCaptureClick, true);
+    _exTutorial.captureCleanup = () => grid.removeEventListener("click", onCaptureClick, true);
+  }
+
+  renderGuidedStageCoach(ex, recipe);
+}
+
+function completeGuidedKeyboardAct(ex, recipe, targetKeyEl) {
+  detachTutorialCaptureListeners();
+  _exTutorial.phase = "guided-done";
+  document.getElementById("viewExercise")?.classList.remove("is-tutorial-guided-act");
+
+  if (targetKeyEl) {
+    targetKeyEl.classList.remove("tutorial-target-pulse");
+    targetKeyEl.classList.add("key-correct");
+  }
+  if (typeof updateStageMascot === "function") updateStageMascot("happy");
+  if (typeof triggerCelebrationFeedback === "function" && targetKeyEl) {
+    triggerCelebrationFeedback(targetKeyEl, { isMilestone: false });
+  }
+  try { recipe.guided.playConfirmation?.(ex); } catch (_) {}
+
+  markTutorialGroupSeen(recipe.groupId);
+  renderGuidedStageCoach(ex, recipe);
+}
+
+function completeGuidedTileAct(ex, recipe, targetBtn) {
+  detachTutorialCaptureListeners();
+  _exTutorial.phase = "guided-done";
+  document.getElementById("viewExercise")?.classList.remove("is-tutorial-guided-act");
+
+  if (targetBtn) {
+    targetBtn.classList.remove("tutorial-target-pulse");
+    targetBtn.classList.add("btn-correct");
+  }
+  if (Number.isFinite(ex.targetIndex)) {
+    const barCard = document.getElementById(`barCard_${ex.targetIndex}`);
+    if (barCard) {
+      barCard.classList.remove("bar-target");
+      barCard.classList.add("bar-active");
+      const romanEl = barCard.querySelector(".bar-roman");
+      const lblEl = barCard.querySelector(".bar-label");
+      if (romanEl) romanEl.textContent = ex.targetItem?.displayMain || ex.targetItem?.roman || ex.targetItem?.symbol || "";
+      if (lblEl && ex.targetItem?.short) lblEl.textContent = ex.targetItem.short;
+    }
+  }
+  if (typeof updateStageMascot === "function") updateStageMascot("happy");
+  if (typeof triggerCelebrationFeedback === "function" && targetBtn) {
+    triggerCelebrationFeedback(targetBtn, { isMilestone: false });
+  }
+  try { recipe.guided.playConfirmation?.(ex); } catch (_) {}
+
+  markTutorialGroupSeen(recipe.groupId);
+  renderGuidedStageCoach(ex, recipe);
+}
+
+// ---------- MEHR-SCHRITT HAND-IN-HAND: MELODIE / DIKTAT / RHYTHMUS-DIKTAT / SOUNDSTAGE ----------
+
+function setupGuidedMultiKeyboardStep(ex, recipe) {
+  clearTutorialSpotlights();
+  detachTutorialCaptureListeners();
+  document.getElementById("viewExercise")?.classList.add("is-tutorial-guided-act");
+
+  const ms = _exTutorial.multiStepState;
+  const isDictation = ex.melodyStyle === "dictation";
+  if (!ms || ms.index >= ms.total) {
+    _exTutorial.phase = "guided-done";
+    document.getElementById("viewExercise")?.classList.remove("is-tutorial-guided-act");
+    if (isDictation && typeof renderMelodyRhythmPicker === "function") {
+      renderMelodyRhythmPicker(ex);
+    }
+    if (typeof triggerCelebrationFeedback === "function") {
+      triggerCelebrationFeedback(document.getElementById("centralStageCard"), { isMilestone: false });
+    }
+    markTutorialGroupSeen(recipe.groupId);
+    renderGuidedStageCoach(ex, recipe);
+    return;
+  }
+
+  ex.melodyStep = ms.index;
+  const slot = ms.slots[ms.index];
+  const card = document.getElementById(`barCard_${ms.index}`);
+  if (card) markTutorialTargetEl(card, ["bar-active"]);
+
+  const kb = document.getElementById("solfegeKeyboardWrap");
+  const picker = document.getElementById("melodyRhythmPicker");
+
+  if (ms.subStep === "rhythm" && isDictation && picker && !picker.classList.contains("hidden")) {
+    if (typeof renderMelodyRhythmPicker === "function") {
+      renderMelodyRhythmPicker(ex);
+    }
+    const rButtons = picker.querySelectorAll("[data-rhythm-key]");
+    let targetRBtn = document.getElementById(`melodyRhythmBtn_${slot.rhythmKey}`) || null;
+    rButtons.forEach(btn => {
+      if (btn === targetRBtn || btn.dataset.rhythmKey === slot.rhythmKey) {
+        targetRBtn = btn;
+        markTutorialTargetEl(btn, ["tutorial-choice-target", "is-correct"]);
+      } else {
+        btn.classList.add("tutorial-choice-dimmed");
+      }
+    });
+    if (!targetRBtn) {
+      slot.rhythmSolved = true;
+      slot.solved = true;
+      ms.index += 1;
+      ms.subStep = "pitch";
+      setupGuidedMultiKeyboardStep(ex, recipe);
+      return;
+    }
+    if (kb) kb.querySelectorAll(".piano-white-key, .piano-black-key").forEach(k => k.classList.add("tutorial-choice-dimmed"));
+
+    const onRhythmClick = (e) => {
+      if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      const clicked = e.target?.closest?.("[data-rhythm-key]");
+      if (clicked && clicked === targetRBtn) {
+        if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+        if (audioEngine?.isInitialized) audioEngine.triggerPercussion("clave", null, 0.8);
+        slot.rhythmSolved = true;
+        slot.solved = true;
+        if (typeof syncMelodySlotCardUI === "function") syncMelodySlotCardUI(ex, ms.index);
+        ms.index += 1;
+        ms.subStep = "pitch";
+        ex.melodyStep = Math.min(ms.index, ms.total - 1);
+        if (typeof renderMelodyRhythmPicker === "function") renderMelodyRhythmPicker(ex);
+        setupGuidedMultiKeyboardStep(ex, recipe);
+      }
+    };
+    picker.addEventListener("click", onRhythmClick, true);
+    _exTutorial.captureCleanup = () => picker.removeEventListener("click", onRhythmClick, true);
+    renderGuidedStageCoach(ex, recipe);
+    return;
+  }
+
+  let targetKey = null;
+  if (kb) {
+    targetKey = document.getElementById(`solfegeKey_${slot.midi}`)
+      || document.getElementById(`solfegeKey_${slot.playedMidi}`)
+      || kb.querySelector(`[data-syllable="${slot.syllable}"]`);
+    kb.querySelectorAll(".piano-white-key, .piano-black-key").forEach(kEl => {
+      if (kEl === targetKey) {
+        markTutorialTargetEl(kEl, ["tutorial-choice-target", "key-correct"]);
+      } else {
+        kEl.classList.add("tutorial-choice-dimmed");
+      }
+    });
+    if (picker) picker.querySelectorAll("[data-rhythm-key]").forEach(b => b.classList.add("tutorial-choice-dimmed"));
+
+    const onPitchClick = (e) => {
+      if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      const clickedKey = e.target?.closest?.(".piano-white-key, .piano-black-key");
+      if (clickedKey && clickedKey === targetKey) {
+        if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+        if (Number.isFinite(slot.playedMidi) && audioEngine?.isInitialized) {
+          audioEngine.playStep([midiToNote(slot.playedMidi)], 0.6, null, "interval");
+        }
+        slot.pitchSolved = true;
+        if (!isDictation) slot.solved = true;
+        if (typeof syncMelodySlotCardUI === "function") {
+          syncMelodySlotCardUI(ex, ms.index);
+        } else if (card) {
+          const romanEl = card.querySelector(".bar-roman");
+          if (romanEl) romanEl.textContent = getSolfegeDisplayLabel(slot.syllable);
+        }
+        if (isDictation && picker && !picker.classList.contains("hidden") && slot.rhythmKey) {
+          ms.subStep = "rhythm";
+          setupGuidedMultiKeyboardStep(ex, recipe);
+        } else {
+          ms.index += 1;
+          setupGuidedMultiKeyboardStep(ex, recipe);
+        }
+      }
+    };
+    kb.addEventListener("click", onPitchClick, true);
+    _exTutorial.captureCleanup = () => kb.removeEventListener("click", onPitchClick, true);
+  }
+  renderGuidedStageCoach(ex, recipe);
+}
+
+function setupGuidedMultiTileStep(ex, recipe) {
+  clearTutorialSpotlights();
+  detachTutorialCaptureListeners();
+  document.getElementById("viewExercise")?.classList.add("is-tutorial-guided-act");
+
+  const ms = _exTutorial.multiStepState;
+  if (!ms || ms.index >= ms.total) {
+    _exTutorial.phase = "guided-done";
+    document.getElementById("viewExercise")?.classList.remove("is-tutorial-guided-act");
+    markTutorialGroupSeen(recipe.groupId);
+    renderGuidedStageCoach(ex, recipe);
+    return;
+  }
+
+  const slot = ms.slots[ms.index];
+  const card = document.getElementById(`barCard_${ms.index}`);
+  if (card) markTutorialTargetEl(card, ["bar-active"]);
+
+  const grid = document.getElementById("degreeButtonsGrid");
+  let targetBtn = null;
+  if (grid) {
+    grid.querySelectorAll(".degree-btn").forEach(btn => {
+      if (btn.dataset.choice === slot.cellKey) {
+        targetBtn = btn;
+        markTutorialTargetEl(btn, ["tutorial-choice-target"]);
+      } else {
+        btn.classList.add("tutorial-choice-dimmed");
+      }
+    });
+
+    const onTileClick = (e) => {
+      if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      const clicked = e.target?.closest?.(".degree-btn");
+      if (clicked && clicked === targetBtn) {
+        if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+        const beatMs = 60000 / (state.activeBpm || 90);
+        const evs = (slot.cell?.offsets || []).map(off => [Math.round(off * beatMs), "clave", 0.92]);
+        if (evs.length && audioEngine?.isInitialized) audioEngine.playRhythmSequence(evs);
+        if (card) {
+          const romanEl = card.querySelector(".bar-roman");
+          const lblEl = card.querySelector(".bar-label");
+          if (romanEl && typeof getRhythmCellSVG === "function") romanEl.innerHTML = getRhythmCellSVG(slot.cellKey, 40, 22);
+          if (lblEl && slot.cell?.short) lblEl.textContent = slot.cell.short;
+        }
+        ms.index += 1;
+        setupGuidedMultiTileStep(ex, recipe);
+      }
+    };
+    grid.addEventListener("click", onTileClick, true);
+    _exTutorial.captureCleanup = () => grid.removeEventListener("click", onTileClick, true);
+  }
+  renderGuidedStageCoach(ex, recipe);
+}
+
+function setupGuidedSoundstageAct(ex, recipe) {
+  const wrap = document.getElementById("soundstageControlWrap");
+  const lvl = ex.level || 1;
+  let targetEl = null;
+
+  if (wrap) {
+    if (lvl === 4) {
+      ex.multiAssignments = {};
+      (ex.targetTracks || []).forEach(t => { ex.multiAssignments[t.id] = t.zoneKey; });
+      if (typeof renderSoundstageAnswerUI === "function") renderSoundstageAnswerUI(ex);
+      if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+      targetEl = document.getElementById("ssMultiSubmitBtn");
+      if (targetEl) markTutorialTargetEl(targetEl, ["tutorial-choice-target"]);
+    } else if (lvl === 3) {
+      const targetPct = Number(ex.targetItem?.pct) || 0;
+      ex.sliderPct = targetPct;
+      const slider = document.getElementById("ssPanSlider");
+      const readout = document.getElementById("ssSliderReadout");
+      if (slider) slider.value = String(targetPct);
+      if (readout && typeof formatSoundstagePanLabel === "function") readout.textContent = formatSoundstagePanLabel(targetPct);
+      if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+      targetEl = document.getElementById("ssSliderSubmitBtn");
+      if (targetEl) markTutorialTargetEl(targetEl, ["tutorial-choice-target"]);
+    } else {
+      wrap.querySelectorAll("[data-ss-zone]").forEach(btn => {
+        if (btn.dataset.ssZone === ex.targetItem?.key) {
+          targetEl = btn;
+          markTutorialTargetEl(btn, ["tutorial-choice-target"]);
+        } else {
+          btn.classList.add("tutorial-choice-dimmed");
+        }
+      });
+    }
+
+    const onSsClick = (e) => {
+      if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      const clicked = e.target?.closest?.("button");
+      if (clicked && clicked === targetEl) {
+        if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+        detachTutorialCaptureListeners();
+        _exTutorial.phase = "guided-done";
+        document.getElementById("viewExercise")?.classList.remove("is-tutorial-guided-act");
+        ex.solved = true;
+        if (typeof renderSoundstageVisual === "function") renderSoundstageVisual(ex);
+        if (targetEl) {
+          targetEl.classList.remove("tutorial-target-pulse");
+          targetEl.classList.add("btn-correct");
+        }
+        if (typeof triggerCelebrationFeedback === "function" && targetEl) {
+          triggerCelebrationFeedback(targetEl, { isMilestone: false });
+        }
+        try { recipe.guided.playConfirmation?.(ex); } catch (_) {}
+        markTutorialGroupSeen(recipe.groupId);
+        renderGuidedStageCoach(ex, recipe);
+      }
+    };
+    wrap.addEventListener("click", onSsClick, true);
+    _exTutorial.captureCleanup = () => wrap.removeEventListener("click", onSsClick, true);
+  }
+  renderGuidedStageCoach(ex, recipe);
+}
+
+// ---------- WELLE 4: NACHSINGEN (MIKROFON) & AKTIV SPIELEN (MIDI / BILDSCHIRM) ----------
+
+function setupGuidedSingDemoAct(ex, recipe) {
+  clearTutorialSpotlights();
+  detachTutorialCaptureListeners();
+  _exTutorial.singDemoHint = "";
+  document.getElementById("viewExercise")?.classList.add("is-tutorial-guided-act");
+  if (typeof setSingMatchDemoGuideVisible === "function") {
+    setSingMatchDemoGuideVisible(true);
+  }
+  const padBtn = document.getElementById("singPadBtn");
+  if (padBtn) markTutorialTargetEl(padBtn, ["tutorial-choice-target"]);
+  renderGuidedStageCoach(ex, recipe);
+}
+
+function onTutorialSingDemoResult(ex, res) {
+  if (!_exTutorial.active || _exTutorial.groupId !== "sing-match" || _exTutorial.phase !== "guided-act") return;
+  const recipe = getTutorialRecipe("sing-match");
+  if (!recipe) return;
+
+  if (res?.status === "hit") {
+    clearTutorialSpotlights();
+    _exTutorial.phase = "guided-done";
+    _exTutorial.singDemoHint = "";
+    document.getElementById("viewExercise")?.classList.remove("is-tutorial-guided-act");
+    if (typeof triggerCelebrationFeedback === "function") {
+      triggerCelebrationFeedback(document.getElementById("singPadBtn") || document.getElementById("centralStageCard"), { isMilestone: false });
+    }
+    markTutorialGroupSeen("sing-match");
+    renderGuidedStageCoach(ex, recipe);
+    return;
+  }
+
+  if (res?.status === "none") {
+    _exTutorial.singDemoHint = tr(
+      "Nichts gehört – sing ruhig etwas lauter und halte den Ton 1 Sekunde (oder tippe „Ohne Mikro weiter“).",
+      "Nothing heard — sing a bit louder and hold the note for 1 second (or tap “Continue without mic”)."
+    );
+  } else {
+    _exTutorial.singDemoHint = res?.deviation < 0
+      ? tr("Schon nah dran – etwas höher zielen! Probier’s gern nochmal oder tippe auf „Zielton vorhören“.", "Close — aim a little higher! Try again or tap “Preview target”.")
+      : tr("Schon nah dran – etwas tiefer zielen! Probier’s gern nochmal oder tippe auf „Zielton vorhören“.", "Close — aim a little lower! Try again or tap “Preview target”.");
+  }
+  renderGuidedStageCoach(ex, recipe);
+}
+
+function setupGuidedMidiPlayStep(ex, recipe) {
+  clearTutorialSpotlights();
+  detachTutorialCaptureListeners();
+  document.getElementById("viewExercise")?.classList.add("is-tutorial-guided-act");
+
+  const ms = _exTutorial.midiStepState;
+  const isDone = !ms || (ms.mode === "midi-chord" ? ms.doneMidis.size >= ms.total : ms.stepIdx >= ms.total);
+  if (isDone) {
+    _exTutorial.phase = "guided-done";
+    document.getElementById("viewExercise")?.classList.remove("is-tutorial-guided-act");
+    ex.isSolved = true;
+    if (typeof renderMidiPlayPad === "function") renderMidiPlayPad(ex);
+    if (typeof triggerCelebrationFeedback === "function") {
+      triggerCelebrationFeedback(document.getElementById("solfegeKeyboardWrap") || document.getElementById("midiPlayPadWrap"), { isMilestone: false });
+    }
+    try { recipe.guided.playConfirmation?.(ex); } catch (_) {}
+    markTutorialGroupSeen(recipe.groupId);
+    renderGuidedStageCoach(ex, recipe);
+    return;
+  }
+
+  const kb = document.getElementById("solfegeKeyboardWrap");
+  const expectedMidis = ms.mode === "midi-chord"
+    ? ms.targetMidis.filter(m => !ms.doneMidis.has(m))
+    : [ms.targetMidis[ms.stepIdx]];
+  const expectedSet = new Set(expectedMidis);
+
+  if (kb && !kb.classList.contains("hidden")) {
+    kb.querySelectorAll(".piano-white-key, .piano-black-key").forEach(kEl => {
+      const m = parseInt(kEl.dataset.midi, 10);
+      if (expectedSet.has(m)) {
+        markTutorialTargetEl(kEl, ["tutorial-choice-target", "key-correct"]);
+      } else if (ms.doneMidis.has(m)) {
+        kEl.classList.add("is-done");
+      } else {
+        kEl.classList.add("tutorial-choice-dimmed");
+      }
+    });
+
+    const onMidiKbClick = (e) => {
+      if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      const clickedKey = e.target?.closest?.(".piano-white-key, .piano-black-key");
+      if (!clickedKey) return;
+      const m = parseInt(clickedKey.dataset.midi, 10);
+      if (!Number.isFinite(m)) return;
+      if (expectedSet.has(m)) {
+        if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+        if (typeof playMidiPlayScreenTone === "function") playMidiPlayScreenTone(m, 0.7);
+        handleTutorialMidiNoteOn(m, { fromScreen: true });
+      }
+    };
+    kb.addEventListener("click", onMidiKbClick, true);
+    _exTutorial.captureCleanup = () => kb.removeEventListener("click", onMidiKbClick, true);
+  }
+  renderGuidedStageCoach(ex, recipe);
+}
+
+function handleTutorialMidiNoteOn(midi, options = {}) {
+  if (!_exTutorial.active || _exTutorial.groupId !== "midi-play") return false;
+  if (_exTutorial.phase !== "guided-act") return true;
+  const ex = _exTutorial.demoEx;
+  const ms = _exTutorial.midiStepState;
+  const recipe = getTutorialRecipe("midi-play");
+  if (!ex || !ms || !recipe) return true;
+
+  const pMidi = Math.round(Number(midi));
+  const pPc = ((pMidi % 12) + 12) % 12;
+
+  if (ms.mode === "midi-chord") {
+    const matched = ms.targetMidis.find(m => !ms.doneMidis.has(m) && (m === pMidi || (((m % 12) + 12) % 12) === pPc));
+    if (matched !== undefined) {
+      ms.doneMidis.add(matched);
+      setupGuidedMidiPlayStep(ex, recipe);
+    }
+    return true;
+  }
+
+  const expected = ms.targetMidis[ms.stepIdx];
+  const expectedPc = ((expected % 12) + 12) % 12;
+  const ok = ms.mode === "midi-scale"
+    ? (pMidi === expected || (!options.fromScreen && pPc === expectedPc))
+    : (pMidi === expected || (!options.fromScreen && pPc === expectedPc));
+
+  if (ok) {
+    ms.doneMidis.add(expected);
+    ms.stepIdx += 1;
+    if (ex.midiTask && ms.mode === "midi-scale") ex.midiTask.currentStep = ms.stepIdx;
+    setupGuidedMidiPlayStep(ex, recipe);
+  }
+  return true;
+}
+
+// ---------- STUFE 2b: KLANG-LUPE & ZEITLUPE (RHYTHMUS KLOPFEN) ----------
+
+function startGuidedRhythmLupe(ex, recipe, token) {
+  _exTutorial.phase = "guided-lupe";
+  _exTutorial.lupeState = {
+    speed: "slow", // "slow" | "normal"
+    running: false,
+    phaseLabel: "idle",
+    playedOnce: false
+  };
+
+  // Pad bleibt für fehlerfreies Mitklopfen aktiv (ohne echte Auswertung)
+  const padBtn = document.getElementById("rhythmTapPadBtn");
+  const padTitle = document.getElementById("rhythmPadTitle");
+  const padSub = document.getElementById("rhythmPadSub");
+  if (padTitle) padTitle.textContent = tr("Übungs-Pad (fehlerfrei)", "Practice pad (no penalties)");
+  if (padSub) padSub.textContent = tr("Klopfe in Takt 2 einfach mit!", "Just tap along in bar 2!");
+
+  if (padBtn) {
+    const onPadTap = (e) => {
+      if (!_exTutorial.active || _exTutorial.phase !== "guided-lupe") return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+      if (audioEngine?.isInitialized) {
+        audioEngine.triggerPercussion("clave", null, 0.92);
+      }
+      padBtn.classList.remove("is-hit");
+      void padBtn.offsetWidth;
+      padBtn.classList.add("is-hit");
+      scheduleTutorialTimer(() => padBtn.classList.remove("is-hit"), 150, token);
+    };
+    padBtn.addEventListener("pointerdown", onPadTap, true);
+    padBtn.addEventListener("click", onPadTap, true);
+    _exTutorial.captureCleanup = () => {
+      padBtn.removeEventListener("pointerdown", onPadTap, true);
+      padBtn.removeEventListener("click", onPadTap, true);
+    };
+  }
+
+  renderRhythmLupeCoach(ex, recipe);
+  scheduleTutorialTimer(() => {
+    if (!_exTutorial.active || _exTutorial.token !== token || _exTutorial.phase !== "guided-lupe") return;
+    runRhythmLupePass(ex, recipe);
+  }, 450, token);
+}
+
+function renderRhythmLupeCoach(ex, recipe) {
+  const coach = document.getElementById("stageTutorialCoach");
+  const stage = document.getElementById("centralStageCard");
+  if (!coach || !stage || !_exTutorial.lupeState) return;
+
+  const ls = _exTutorial.lupeState;
+  const beatsPerBar = ex.beatsPerBar || 4;
+  const normalBpm = Math.max(76, Number(state.activeBpm || state.settings?.bpm || 90));
+  const slowBpm = recipe.guided.slowBpm || 68;
+  const isSlow = ls.speed === "slow";
+
+  const countInDots = Array.from({ length: beatsPerBar }, (_, b) => {
+    const xPct = (b / beatsPerBar) * 50 + (50 / beatsPerBar) * 0.28;
+    return `<span class="lupe-dot is-count${b === 0 ? " is-accent" : ""}" style="left:${xPct.toFixed(1)}%">${b + 1}</span>`;
+  }).join("");
+
+  const targetDots = [];
+  (ex.tapSlots || []).forEach((slot, beatIdx) => {
+    (slot.cell?.offsets || []).forEach(off => {
+      const idx = targetDots.length;
+      const xPct = 50 + ((beatIdx + off) / beatsPerBar) * 50 + (50 / beatsPerBar) * 0.16;
+      targetDots.push(`<span class="lupe-dot is-target" data-lupe-dot="${idx}" style="left:${Math.min(96, xPct).toFixed(1)}%">●</span>`);
+    });
+  });
+
+  stage.classList.add("has-tutorial-coach", "is-coach-guided", "is-coach-lupe");
+  stage.classList.remove("is-coach-scaffold", "is-coach-done");
+  coach.classList.remove("hidden");
+
+  const statusText = ls.phaseLabel === "countin"
+    ? recipe.guided.countInText(ex)
+    : (ls.phaseLabel === "tap"
+        ? recipe.guided.tapText(ex)
+        : (ls.playedOnce ? recipe.guided.doneText(ex) : recipe.guided.idleText(ex)));
+
+  coach.innerHTML = `
+    <div class="coach-box is-lupe">
+      <div class="coach-head">
+        <span class="coach-badge is-lilac">${escapeHtml(recipe.guided.title(ex))}</span>
+        <div class="lupe-speed-seg" role="group" aria-label="${escapeHtml(tr("Demo-Tempo", "Demo tempo"))}">
+          <button type="button" class="lupe-speed-btn${isSlow ? " is-active" : ""}" data-lupe-speed="slow">${escapeHtml(tf("Langsam ({bpm})", "Slow ({bpm})", { bpm: slowBpm }))}</button>
+          <button type="button" class="lupe-speed-btn${!isSlow ? " is-active" : ""}" data-lupe-speed="normal">${escapeHtml(tf("Normal ({bpm})", "Normal ({bpm})", { bpm: normalBpm }))}</button>
+        </div>
+        <button type="button" class="coach-close-btn" data-coach-action="close" aria-label="${escapeHtml(tr("Schließen", "Close"))}">✕</button>
+      </div>
+
+      <div class="lupe-timeline-wrap" dir="ltr">
+        <div class="lupe-bar-labels">
+          <span class="lupe-lbl-count">${escapeHtml(tr("Takt 1 · Einzählen", "Bar 1 · Count-in"))}</span>
+          <span class="lupe-lbl-tap">${escapeHtml(tr("Takt 2 · Hier klopfen", "Bar 2 · Tap here"))}</span>
+        </div>
+        <div class="lupe-track">
+          <div class="lupe-half is-left" id="tutorialLupeHalf1"></div>
+          <div class="lupe-half is-right" id="tutorialLupeHalf2"></div>
+          ${countInDots}
+          ${targetDots.join("")}
+          <div class="lupe-playhead" id="tutorialLupePlayhead" style="left:0%; display:none;"></div>
+        </div>
+      </div>
+
+      <p class="coach-text lupe-status" id="tutorialLupeStatus">${escapeHtml(statusText)}</p>
+
+      <div class="coach-actions">
+        <button type="button" class="coach-btn ${ls.playedOnce ? "is-secondary" : "is-primary"}" data-coach-action="lupe-play">
+          ${escapeHtml(ls.running ? tr("↻ Neu starten", "↻ Restart") : (ls.playedOnce ? tr("↻ Nochmal schauen", "↻ Watch again") : tr("▶ Zeitlupe starten", "▶ Start slow-mo")))}
+        </button>
+        <button type="button" class="coach-btn ${ls.playedOnce ? "is-primary" : "is-secondary"}" data-coach-action="start-real">
+          ${escapeHtml(tr("▶ Aufgabe 1 starten", "▶ Start task 1"))}
+        </button>
+      </div>
+    </div>
+  `;
+
+  coach.querySelector("[data-coach-action='close']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dismissExerciseTutorialByUser();
+  });
+  coach.querySelector("[data-coach-action='lupe-play']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+    runRhythmLupePass(ex, recipe);
+  });
+  coach.querySelector("[data-coach-action='start-real']")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    finishGuidedTutorialIntoScaffold(recipe.groupId);
+  });
+  coach.querySelectorAll("[data-lupe-speed]").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+      ls.speed = btn.dataset.lupeSpeed === "normal" ? "normal" : "slow";
+      runRhythmLupePass(ex, recipe);
+    });
+  });
+
+  if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
+}
+
+function runRhythmLupePass(ex, recipe) {
+  if (!_exTutorial.active || _exTutorial.phase !== "guided-lupe" || !_exTutorial.lupeState) return;
+  clearTutorialTimers();
+  if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
+
+  const token = _exTutorial.token;
+  const ls = _exTutorial.lupeState;
+  const beatsPerBar = ex.beatsPerBar || 4;
+  const normalBpm = Math.max(76, Number(state.activeBpm || state.settings?.bpm || 90));
+  const bpm = ls.speed === "slow" ? (recipe.guided.slowBpm || 68) : normalBpm;
+  const beatMs = 60000 / bpm;
+  const barMs = beatsPerBar * beatMs;
+  const totalMs = barMs * 2;
+
+  ls.running = true;
+  ls.phaseLabel = "countin";
+  renderRhythmLupeCoach(ex, recipe);
+
+  const half1 = document.getElementById("tutorialLupeHalf1");
+  const half2 = document.getElementById("tutorialLupeHalf2");
+  const playhead = document.getElementById("tutorialLupePlayhead");
+  const statusEl = document.getElementById("tutorialLupeStatus");
+  const padBtn = document.getElementById("rhythmTapPadBtn");
+  const padTitle = document.getElementById("rhythmPadTitle");
+  half1?.classList.add("is-active");
+
+  const events = [];
+  const targetHits = [];
+  for (let b = 0; b < beatsPerBar; b++) {
+    events.push([Math.round(b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.92 : 0.68]);
+    events.push([Math.round(barMs + b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.54 : 0.36]);
+  }
+  (ex.tapSlots || []).forEach((slot, beatIdx) => {
+    (slot.cell?.offsets || []).forEach(off => {
+      const relMs = Math.round((beatIdx + off) * beatMs);
+      targetHits.push({ idx: targetHits.length, relMs, beatIdx });
+      events.push([Math.round(barMs + relMs), "clave", 0.96]);
+    });
+  });
+
+  if (audioEngine?.isInitialized) {
+    audioEngine.playRhythmSequence(events, audioEngine.getAudioTime() + 0.05);
+  }
+
+  for (let b = 0; b < beatsPerBar; b++) {
+    scheduleTutorialTimer(() => {
+      if (padTitle) padTitle.textContent = tf("Einzähler: {n}", "Count-in: {n}", { n: b + 1 });
+    }, 50 + Math.round(b * beatMs), token);
+    scheduleTutorialTimer(() => {
+      for (let i = 0; i < beatsPerBar; i++) {
+        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === b);
+      }
+    }, 50 + Math.round(barMs + b * beatMs), token);
+  }
+
+  scheduleTutorialTimer(() => {
+    ls.phaseLabel = "tap";
+    half1?.classList.remove("is-active");
+    half2?.classList.add("is-active");
+    if (statusEl) statusEl.textContent = recipe.guided.tapText(ex);
+    if (padTitle) padTitle.textContent = tr("Jetzt im Takt mitklopfen!", "Tap along in time now!");
+  }, 50 + Math.round(barMs), token);
+
+  targetHits.forEach(({ idx, relMs }) => {
+    scheduleTutorialTimer(() => {
+      const dot = document.querySelector(`#stageTutorialCoach [data-lupe-dot="${idx}"]`);
+      if (dot) {
+        dot.classList.add("is-hit");
+        dot.textContent = "✓";
+      }
+      if (padBtn) {
+        padBtn.classList.add("is-hit");
+        scheduleTutorialTimer(() => padBtn.classList.remove("is-hit"), Math.min(200, Math.round(beatMs * 0.4)), token);
+      }
+    }, 50 + Math.round(barMs + relMs), token);
+  });
+
+  const startWall = performance.now() + 50;
+  const tickPlayhead = () => {
+    if (!_exTutorial.active || _exTutorial.token !== token || _exTutorial.phase !== "guided-lupe") return;
+    const elapsed = Math.max(0, performance.now() - startWall);
+    const pct = Math.min(100, (elapsed / totalMs) * 100);
+    if (playhead) {
+      playhead.style.display = "block";
+      playhead.style.left = `${pct.toFixed(1)}%`;
+    }
+    if (elapsed < totalMs) {
+      _exTutorial.lupeRafId = requestAnimationFrame(tickPlayhead);
+    } else {
+      _exTutorial.lupeRafId = null;
+      for (let i = 0; i < beatsPerBar; i++) {
+        document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
+      }
+      ls.running = false;
+      ls.playedOnce = true;
+      ls.phaseLabel = "done";
+      markTutorialGroupSeen(recipe.groupId);
+      renderRhythmLupeCoach(ex, recipe);
+    }
+  };
+  _exTutorial.lupeRafId = requestAnimationFrame(tickPlayhead);
+}
+
+// ---------- FLIESSENDER ÜBERGANG: DEMO → AUFGABE 1 MIT STÜTZRÄDERN ----------
+
+function finishGuidedTutorialIntoScaffold(groupId) {
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+  markTutorialGroupSeen(groupId);
+  activateExerciseScaffold(groupId);
+  stopExerciseTutorial({ keepPlayback: false, refreshExercise: true, autoPlay: true, autoPlayDelayMs: 360 });
+}
+
+// ---------- STUFE 3: STÜTZRÄDER-COACH (AUFGABE 1 & 2, KEIN OVERLAY) ----------
+
+function activateExerciseScaffold(groupId) {
+  const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(groupId) : null;
+  if (!recipe?.scaffold) return;
+  _exScaffold.active = true;
+  _exScaffold.groupId = groupId;
+  _exScaffold.remaining = 2;
+  _exScaffold.total = 2;
+  _exScaffold.tipOpen = false;
+  _exScaffold.justActivated = true;
+  _exScaffold.solvedEx = null;
+  _exScaffold.graduated = false;
+}
+
+function getExerciseScaffoldState() {
+  return {
+    active: _exScaffold.active,
+    groupId: _exScaffold.groupId,
+    remaining: _exScaffold.remaining,
+    total: _exScaffold.total,
+    tipOpen: _exScaffold.tipOpen,
+    graduated: _exScaffold.graduated
+  };
+}
+
+function clearExerciseScaffold() {
+  const wasActive = _exScaffold.active || _exScaffold.graduated;
+  _exScaffold.active = false;
+  _exScaffold.groupId = null;
+  _exScaffold.remaining = 0;
+  _exScaffold.tipOpen = false;
+  _exScaffold.justActivated = false;
+  _exScaffold.solvedEx = null;
+  _exScaffold.graduated = false;
+  if (wasActive && !_exTutorial.active) {
+    hideStageTutorialCoach();
+  }
+}
+
+function onExerciseGeneratedForScaffold(ex) {
+  if (_exTutorial.active) return;
+  if (!_exScaffold.active) {
+    hideStageTutorialCoach();
+    return;
+  }
+  if (!ex || ex.isTutorialDemo || state.exam?.active || state.listenOnly?.active) {
+    clearExerciseScaffold();
+    return;
+  }
+  const groupId = getTutorialGroupId(ex);
+  if (!groupId || groupId !== _exScaffold.groupId) {
+    clearExerciseScaffold();
+    return;
+  }
+  // Abschluss-Meldung („Bereit alleine weiterzuüben!“) galt nur für genau diese 1 Runde → jetzt ausblenden
+  if (_exScaffold.graduated) {
+    clearExerciseScaffold();
+    return;
+  }
+  if (_exScaffold.justActivated) {
+    _exScaffold.justActivated = false;
+  } else if (_exScaffold.solvedEx) {
+    _exScaffold.solvedEx = null;
+    _exScaffold.remaining -= 1;
+    if (_exScaffold.remaining <= 0) {
+      // Nach den 2 Stützräder-Aufgaben: kurze, abwechslungsreiche Abschluss-Meldung in der Bühne zeigen
+      _exScaffold.remaining = 0;
+      _exScaffold.graduated = true;
+      _exScaffold.graduatedText = pickNextGraduatedScaffoldText();
+      _exScaffold.tipOpen = false;
+      syncExerciseTutorialStageUI(ex);
+      return;
+    }
+  }
+  _exScaffold.tipOpen = false;
+  syncExerciseTutorialStageUI(ex);
+}
+
+/** Für Warteschlangen-Übungen (Notenlesen/Akkorde lesen), die ohne generateExercise() weiterschalten. */
+function advanceExerciseScaffoldStep(ex) {
+  if (!_exScaffold.active || _exTutorial.active || !ex) return;
+  if (getTutorialGroupId(ex) !== _exScaffold.groupId) return;
+  if (_exScaffold.graduated) {
+    clearExerciseScaffold();
+    return;
+  }
+  _exScaffold.justActivated = false;
+  _exScaffold.solvedEx = null;
+  _exScaffold.remaining -= 1;
+  _exScaffold.tipOpen = false;
+  if (_exScaffold.remaining <= 0) {
+    _exScaffold.remaining = 0;
+    _exScaffold.graduated = true;
+    _exScaffold.graduatedText = pickNextGraduatedScaffoldText();
+  }
+  syncExerciseTutorialStageUI(ex);
+}
+
+function onExerciseSolvedForScaffold(ex, isCorrect) {
+  if (!_exScaffold.active || _exTutorial.active || !ex || !isCorrect) return;
+  if (getTutorialGroupId(ex) !== _exScaffold.groupId) return;
+  if (_exScaffold.graduated) {
+    clearExerciseScaffold();
+    return;
+  }
+  _exScaffold.solvedEx = ex;
+  _exScaffold.tipOpen = false;
+  syncExerciseTutorialStageUI(ex);
+}
+
+function syncExerciseTutorialStageUI(ex = state?.currentExercise) {
+  if (_exTutorial.active) {
+    const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(_exTutorial.groupId) : null;
+    if (!recipe) return;
+    if (_exTutorial.phase === "guided-lupe") {
+      renderRhythmLupeCoach(_exTutorial.demoEx || ex, recipe);
+    } else if (_exTutorial.phase === "guided-listen" || _exTutorial.phase === "guided-act" || _exTutorial.phase === "guided-done") {
+      renderGuidedStageCoach(_exTutorial.demoEx || ex, recipe);
+    }
+    return;
+  }
+
+  if (!_exScaffold.active || !ex || state.exam?.active || state.listenOnly?.active) {
+    hideStageTutorialCoach();
+    return;
+  }
+  const recipe = typeof getTutorialRecipe === "function" ? getTutorialRecipe(_exScaffold.groupId) : null;
+  if (!recipe?.scaffold) {
+    hideStageTutorialCoach();
+    return;
+  }
+
+  const coach = document.getElementById("stageTutorialCoach");
+  const stage = document.getElementById("centralStageCard");
+  if (!coach || !stage) return;
+
+  stage.classList.add("has-tutorial-coach", "is-coach-scaffold");
+  stage.classList.remove("is-coach-guided", "is-coach-lupe", "is-coach-done");
+  coach.classList.remove("hidden");
+
+  // Kurze Abschluss-Mitteilung nach den 2 Stützräder-Aufgaben (abwechslungsreich rotiert)
+  if (_exScaffold.graduated) {
+    const gradText = _exScaffold.graduatedText || pickNextGraduatedScaffoldText();
+    coach.innerHTML = `
+      <div class="scaffold-bar is-graduated">
+        <span class="coach-badge is-sage">${escapeHtml(tr("STÜTZRÄDER AB!", "TRAINING WHEELS OFF!"))}</span>
+        <span class="scaffold-text">${escapeHtml(gradText)}</span>
+        <button type="button" class="coach-close-btn is-mini" data-scaffold-action="dismiss" aria-label="${escapeHtml(tr("Hinweis schließen", "Dismiss note"))}">✕</button>
+      </div>
+    `;
+    coach.querySelector("[data-scaffold-action='dismiss']")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearExerciseScaffold();
+    });
+    if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
+    return;
+  }
+
+  const isSolvedNow = _exScaffold.solvedEx === ex;
+  const taskNum = Math.min(_exScaffold.total, Math.max(1, _exScaffold.total - _exScaffold.remaining + 1));
+  const isFirstTask = taskNum === 1;
+
+  if (isSolvedNow) {
+    coach.innerHTML = `
+      <div class="scaffold-bar is-aha">
+        <span class="coach-badge is-sage">${escapeHtml(tr("AHA-TIPP", "AHA TIP"))}</span>
+        <span class="scaffold-text">${escapeHtml(recipe.scaffold.ahaText(ex))}</span>
+      </div>
+    `;
+  } else {
+    const showCompareClean = Boolean(recipe.scaffold.compareCleanAction && isFirstTask && ex.type === "intonation");
+    coach.innerHTML = `
+      <div class="scaffold-bar">
+        <div class="scaffold-row">
+          <span class="coach-badge ${isFirstTask ? "is-sage" : "is-lilac"}">${escapeHtml(tf("Stützräder {n}/{tot}", "Training wheels {n}/{tot}", { n: taskNum, tot: _exScaffold.total }))}</span>
+          <span class="scaffold-text">${escapeHtml(recipe.scaffold.anchorText(ex))}</span>
+          <div class="scaffold-btns">
+            ${showCompareClean ? `<button type="button" class="scaffold-chip-btn is-sage" data-scaffold-action="compare-clean">${escapeHtml(tr("Sauber", "In tune"))}</button>` : ""}
+            <button type="button" class="scaffold-chip-btn is-peach" data-scaffold-action="tip" aria-expanded="${String(_exScaffold.tipOpen)}">${escapeHtml(tr("Tipp", "Tip"))}</button>
+            <button type="button" class="coach-close-btn is-mini" data-scaffold-action="dismiss" aria-label="${escapeHtml(tr("Stützräder ausblenden", "Hide training wheels"))}">✕</button>
+          </div>
+        </div>
+        ${_exScaffold.tipOpen ? `<div class="scaffold-tip-line">${escapeHtml(recipe.scaffold.tipText(ex))}</div>` : ""}
+      </div>
+    `;
+
+    coach.querySelector("[data-scaffold-action='compare-clean']")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+      if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
+      if (typeof playIntonationCueForExercise === "function") {
+        playIntonationCueForExercise(ex, 0, { targetDelaySec: 0.3, targetDurSec: 1.4 });
+      }
+    });
+    coach.querySelector("[data-scaffold-action='tip']")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      _exScaffold.tipOpen = !_exScaffold.tipOpen;
+      syncExerciseTutorialStageUI(ex);
+    });
+    coach.querySelector("[data-scaffold-action='dismiss']")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearExerciseScaffold();
+    });
+  }
+
+  if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(false);
 }
 
 function initExerciseTutorialUI() {

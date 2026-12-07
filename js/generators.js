@@ -507,6 +507,7 @@ function generateExercise() {
   if (typeof onSingMatchExerciseGenerated === "function") onSingMatchExerciseGenerated(state.currentExercise);
   markSingAlongIntroForExercise(state.currentExercise);
   renderUI();
+  if (typeof onExerciseGeneratedForScaffold === "function") onExerciseGeneratedForScaffold(state.currentExercise);
   if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
   if (typeof afterDailyRoundExerciseGenerated === "function") afterDailyRoundExerciseGenerated(state.currentExercise);
 }

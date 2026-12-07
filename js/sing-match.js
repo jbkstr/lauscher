@@ -528,13 +528,34 @@ function revealSingMatchTargetCard(ex) {
   card.classList.add("bar-active");
 }
 
+function setSingMatchDemoGuideVisible(visible) {
+  _singMatch.showGuide = Boolean(visible);
+  drawSingMatchTrace();
+}
+
 function applySingMatchResult(ex, res) {
   const padBtn = document.getElementById("singPadBtn");
+  if (ex?.isTutorialDemo && typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) {
+    _singMatch.showGuide = true;
+    drawSingMatchTrace();
+    if (res.status === "hit") {
+      ex.isSolved = true;
+      revealSingMatchTargetCard(ex);
+      audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.85, null, "interval");
+    }
+    if (typeof onTutorialSingDemoResult === "function") {
+      onTutorialSingDemoResult(ex, res);
+    }
+    return;
+  }
   const isReplay = Boolean(ex.singReplay);
   if (res.status === "hit") {
     if (!isReplay) noteSessionReviewAnswer(ex, true);
     ex.isSolved = true;
     state.exerciseSolved = true;
+    if (!isReplay && typeof onExerciseSolvedForScaffold === "function") {
+      onExerciseSolvedForScaffold(ex, true);
+    }
     const streakRes = isReplay
       ? { count: state.streakState?.count || 0, isMilestone: false }
       : recordExerciseStreakSuccess(ex);

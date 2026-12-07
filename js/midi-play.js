@@ -396,6 +396,7 @@ function handleMidiPlaySolved(ex, headline, subline) {
   cancelMidiPlayTimers();
 
   if (typeof noteSessionReviewAnswer === "function") noteSessionReviewAnswer(ex, true);
+  if (typeof onExerciseSolvedForScaffold === "function") onExerciseSolvedForScaffold(ex, true);
   const streakRes = typeof recordExerciseStreakSuccess === "function"
     ? recordExerciseStreakSuccess(ex)
     : { count: 0, isMilestone: false };
@@ -448,6 +449,10 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
   if (fromScreen) playMidiPlayScreenTone(midi);
   else playMidiAppTone(midi, velocity, 0.85);
   _midiPlay.lastPlayedMidi = midi;
+
+  if (typeof handleTutorialMidiNoteOn === "function" && handleTutorialMidiNoteOn(midi, { fromScreen })) {
+    return { ok: true, status: "tutorial" };
+  }
 
   const isExam = Boolean(state?.exam?.active);
   if (isExam) {

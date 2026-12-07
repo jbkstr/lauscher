@@ -1161,6 +1161,7 @@ function finalizeSoundstageCorrect(ex, btnEl = null, inputEvent = null, customFe
   const streakRes = typeof recordExerciseStreakSuccess === "function"
     ? recordExerciseStreakSuccess(ex)
     : { count: 0, isMilestone: false };
+  if (typeof onExerciseSolvedForScaffold === "function") onExerciseSolvedForScaffold(ex, true);
 
   document.getElementById("feedbackContainer")?.classList.add("hidden");
   setCentralStageMode("stage-playing");

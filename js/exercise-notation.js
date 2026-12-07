@@ -530,6 +530,7 @@ async function handleNotationChordChoice(selectedKey, btnElement, options = {}) 
 
   if (!isListenOnly) {
     triggerCelebrationFeedback(btnElement, { isMilestone: streakRes.isMilestone, inputPoint: capturedInputPoint });
+    if (typeof advanceExerciseScaffoldStep === "function") advanceExerciseScaffoldStep(ex);
   }
 
   const stageSub = tr("RICHTIG GELESEN!", "READ CORRECTLY!");
@@ -627,6 +628,7 @@ function handleNotationGrandMultiSolved(ex, options = {}) {
   recordExerciseStreakSuccess(ex);
   noteNotationReviewAnswer(ex, target, true);
   triggerCelebrationFeedback(document.getElementById("notationStaffPanel"), {});
+  if (typeof advanceExerciseScaffoldStep === "function") advanceExerciseScaffoldStep(ex);
 
   if (!options.skipCorrectAudio && shouldPlayCorrectAnswerAudio()) {
     audioEngine.playStep(getNotationPlayNotes(target), 0.95, null, "chord");
@@ -776,6 +778,7 @@ async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
 
   if (!isListenOnly) {
     triggerCelebrationFeedback(keyBtn, { isMilestone: streakRes.isMilestone, inputPoint: capturedInputPoint });
+    if (typeof advanceExerciseScaffoldStep === "function") advanceExerciseScaffoldStep(ex);
   }
 
   shiftAndAdvanceNotationQueue(
@@ -915,6 +918,7 @@ function handleNotationSymbolChoice(selectedKey, btnElement, options = {}) {
       : `${target.termLabel} (${target.abbr})`;
     document.getElementById("stageFunctionText").textContent = target.explanation || target.shortMeaning || "";
     renderStageStreakUI();
+    if (typeof onExerciseSolvedForScaffold === "function") onExerciseSolvedForScaffold(ex, true);
   }
   updatePlayButtonUI(false);
   queueFitExerciseLayout(false);
@@ -1156,6 +1160,9 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
   document.getElementById("stageSubtext").textContent = tr("RICHTIG! AUFLÖSUNG ZUR TONIKA", "CORRECT! RESOLVING TO TONIC");
   document.getElementById("stageMainText").textContent = getSolfegeDisplayLabel(target.syllable);
   document.getElementById("stageFunctionText").textContent = target.label;
+  if (!isListenOnly && typeof onExerciseSolvedForScaffold === "function") {
+    onExerciseSolvedForScaffold(ex, true);
+  }
 
   updatePlayButtonUI(false);
 

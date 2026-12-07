@@ -2493,6 +2493,7 @@ function completeMelodyFreeSlot(ex, currentSlotIdx, triggerEl, options = {}) {
 
   syncMelodyHeaderAndPromptUI(ex);
   const streakRes = recordExerciseStreakSuccess(ex);
+  if (typeof onExerciseSolvedForScaffold === "function") onExerciseSolvedForScaffold(ex, true);
   setCentralStageMode("stage-playing");
   updateStageMascot("happy");
   triggerCelebrationFeedback(triggerEl || keyToMark, { isMilestone: streakRes.isMilestone, inputPoint: resolvedPoint });
