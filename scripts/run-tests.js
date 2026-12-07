@@ -5062,6 +5062,108 @@ runTest("4-Stufen-Demo-System (Welle 4): Nachsingen (Mikrofon), Aktiv spielen (M
   }
 });
 
+runTest("4-Stufen-Demo-Buttons: einheitliche Position (Sekundär links, Primär rechts, Ghost in Meta-Zeile)", () => {
+  const doneActs = sb.buildTutorialDoneActions("interval");
+  assert.equal(doneActs.length, 2);
+  assert.ok(doneActs[0].cls.includes("is-secondary"), "Abschluss-Demo: Sekundär-Button zuerst (links)");
+  assert.ok(doneActs[1].cls.includes("is-primary"), "Abschluss-Demo: Primär-Button zuletzt (rechts)");
+
+  // Hilfs-DOM für renderTutorialCardActions & openExerciseTutorialLens (Schritte 0, 1, 2)
+  const makeNode = (tag) => {
+    const n = {
+      tagName: String(tag || "div").toUpperCase(),
+      className: "",
+      textContent: "",
+      children: [],
+      _listeners: {},
+      classList: {
+        add() {},
+        remove() {},
+        toggle() {}
+      },
+      appendChild(c) { this.children.push(c); return c; },
+      addEventListener(ev, fn) { this._listeners[ev] = fn; },
+      querySelectorAll() { return []; },
+      set innerHTML(v) { if (v === "") this.children = []; this._html = v; },
+      get innerHTML() { return this._html || ""; }
+    };
+    return n;
+  };
+
+  const origGetById = sb.document.getElementById;
+  const origCreate = sb.document.createElement;
+  const prevView = appState.currentView;
+  const actionsEl = makeNode("div");
+  const cardEl = makeNode("div");
+  const stubs = {
+    exerciseTutorialCard: cardEl,
+    exTutorialActions: actionsEl,
+    exTutorialStepBadge: makeNode("span"),
+    exTutorialDots: makeNode("div"),
+    exTutorialTitle: makeNode("strong"),
+    exTutorialText: makeNode("p"),
+    exTutorialRichBody: makeNode("div"),
+    exTutorialMascot: makeNode("div")
+  };
+
+  try {
+    sb.document.getElementById = (id) => stubs[id] || null;
+    sb.document.createElement = (tag) => makeNode(tag);
+    appState.currentView = "exercise";
+    const seedEx = { type: "interval-melodic", choices: ["m2", "M2", "P5", "P8"] };
+
+    // Schritt 1 (Hör-Idee) mit autoOffered: Sekundär links, Primär rechts, Ghost separat in Meta-Zeile
+    sb.openExerciseTutorialLens(seedEx, "interval", 0, { autoOffered: true });
+    assert.equal(actionsEl.children.length, 2, "Schritt 1 (autoOffered) hat Hauptzeile + Meta-Zeile");
+    const step0Row = actionsEl.children[0];
+    const step0Meta = actionsEl.children[1];
+    assert.equal(step0Row.className, "ex-tutorial-actions-row");
+    assert.equal(step0Meta.className, "ex-tutorial-actions-meta");
+    assert.ok(step0Row.children[0].className.includes("is-secondary"), "Schritt 1: Sekundär-Button links");
+    assert.ok(step0Row.children[1].className.includes("is-primary"), "Schritt 1: Primär-Button rechts");
+    assert.ok(step0Meta.children[0].className.includes("is-ghost"), "Schritt 1: Ghost-Link in eigener Meta-Zeile");
+
+    // Schritt 2 (Direkt-Kontrast): Sekundär links, Primär rechts
+    sb.openExerciseTutorialLens(seedEx, "interval", 1, { autoOffered: false });
+    assert.equal(actionsEl.children.length, 1);
+    const step1Row = actionsEl.children[0];
+    assert.ok(step1Row.children[0].className.includes("is-secondary"), "Schritt 2: Zurück-Button links");
+    assert.ok(step1Row.children[1].className.includes("is-primary"), "Schritt 2: Weiter-Button rechts");
+
+    // Schritt 3 (Dein Hör-Trick): Sekundär links, Primär rechts
+    sb.openExerciseTutorialLens(seedEx, "interval", 2, { autoOffered: false });
+    assert.equal(actionsEl.children.length, 1);
+    const step2Row = actionsEl.children[0];
+    assert.ok(step2Row.children[0].className.includes("is-secondary"), "Schritt 3: Zurück-Button links");
+    assert.ok(step2Row.children[1].className.includes("is-primary"), "Schritt 3: Start-CTA rechts");
+
+    // Querformat-Bühne: setCentralStageMode behält has-detached-mascot & Coach-Klassen bei
+    const stageClasses = new Set(["central-stage", "has-tutorial-coach", "is-coach-guided", "has-detached-mascot"]);
+    const stageStub = {
+      set className(v) {
+        stageClasses.clear();
+        String(v || "").split(/\s+/).filter(Boolean).forEach(c => stageClasses.add(c));
+      },
+      get className() { return Array.from(stageClasses).join(" "); },
+      classList: {
+        contains: (c) => stageClasses.has(c),
+        add: (...cs) => cs.forEach(c => stageClasses.add(c)),
+        remove: (...cs) => cs.forEach(c => stageClasses.delete(c)),
+        toggle: (c, f) => { if (f === undefined ? !stageClasses.has(c) : f) stageClasses.add(c); else stageClasses.delete(c); }
+      }
+    };
+    stubs.centralStageCard = stageStub;
+    sb.setCentralStageMode("stage-playing");
+    assert.ok(stageStub.classList.contains("has-detached-mascot"), "has-detached-mascot bleibt bei setCentralStageMode erhalten");
+    assert.ok(stageStub.classList.contains("is-coach-guided"), "Coach-Klassen bleiben bei setCentralStageMode erhalten");
+  } finally {
+    sb.stopExerciseTutorial({ keepPlayback: true, refreshExercise: false });
+    sb.document.getElementById = origGetById;
+    sb.document.createElement = origCreate;
+    appState.currentView = prevView;
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

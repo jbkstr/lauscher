@@ -903,8 +903,17 @@ function syncAnswerCueState(stageStateClass = null) {
 function setCentralStageMode(stageStateClass) {
   const stage = document.getElementById("centralStageCard");
   if (!stage) return;
-  const coachClasses = ["has-tutorial-coach", "is-coach-guided", "is-coach-lupe", "is-coach-scaffold", "is-coach-done"]
+  const preservedClasses = ["has-tutorial-coach", "is-coach-guided", "is-coach-lupe", "is-coach-scaffold", "is-coach-done", "has-detached-mascot"]
     .filter(c => stage.classList.contains(c));
+  const mascot = document.getElementById("stageMascotWrap");
+  if (
+    !preservedClasses.includes("has-detached-mascot")
+    && mascot
+    && mascot.classList.contains("is-landscape-docked")
+    && mascot.parentElement !== stage
+  ) {
+    preservedClasses.push("has-detached-mascot");
+  }
   syncAnswerCueState(stageStateClass);
   const exType = state.currentExercise?.type;
   if (isNotationSymbolsMode(exType)) {
@@ -925,7 +934,7 @@ function setCentralStageMode(stageStateClass) {
       ? `central-stage ${stageStateClass} is-solfege${exType === "melody" ? " is-melody" : ""}`
       : `central-stage ${stageStateClass}`;
   }
-  if (coachClasses.length) stage.classList.add(...coachClasses);
+  if (preservedClasses.length) stage.classList.add(...preservedClasses);
 }
 
 function resetCentralStage() {

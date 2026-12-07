@@ -4120,6 +4120,126 @@ registerColocatedStatic({
     tr: "Yerel ve Gizli",
     ar: "محلي وخاص"
   },
+  "space.backupInfoAria": {
+    de: "Infos zu Lokal & Privat",
+    en: "Info about Local & Private",
+    fr: "Infos sur Local & Privé",
+    es: "Información sobre Local y privado",
+    it: "Informazioni su Locale e privato",
+    pl: "Informacje o Lokalnie i prywatnie",
+    uk: "Детальніше про «Локально й приватно»",
+    ur: "مقامی اور نجی کے بارے میں معلومات",
+    tr: "Yerel ve Gizli hakkında bilgi",
+    ar: "معلومات حول محلي وخاص"
+  },
+  "space.privacyInfoLocalTitle": {
+    de: "100 % lokal auf deinem Gerät",
+    en: "100% local on your device",
+    fr: "100 % local sur ton appareil",
+    es: "100 % local en tu dispositivo",
+    it: "100 % locale sul tuo dispositivo",
+    pl: "W 100 % lokalnie na Twoim urządzeniu",
+    uk: "100 % локально на твоєму пристрої",
+    ur: "آپ کی ڈیوائس پر 100% مقامی",
+    tr: "Cihazında %100 yerel",
+    ar: "محلي بنسبة 100% على جهازك"
+  },
+  "space.privacyInfoLocalBody": {
+    de: "Kein Konto, kein Server, kein Tracking – dein Profil, dein Übungsstand und alle Einstellungen bleiben ausschließlich auf diesem Gerät. Mikrofon-Eingaben werden nur live ausgewertet und nie gespeichert.",
+    en: "No account, no server, no tracking — your profile, practice progress and all settings stay exclusively on this device. Microphone input is only analysed live and never saved.",
+    fr: "Aucun compte, aucun serveur, aucun pistage : ton profil, ta progression et tous tes réglages restent uniquement sur cet appareil. Le micro est analysé en direct et n’est jamais enregistré.",
+    es: "Sin cuenta, sin servidor y sin rastreo: tu perfil, tu progreso y todos tus ajustes permanecen solo en este dispositivo. El micrófono se analiza en directo y nunca se guarda.",
+    it: "Nessun account, nessun server, nessun tracciamento: profilo, progressi e impostazioni restano esclusivamente su questo dispositivo. Il microfono viene analizzato solo dal vivo e mai salvato.",
+    pl: "Bez konta, bez serwera i bez śledzenia — Twój profil, postępy i wszystkie ustawienia zostają wyłącznie na tym urządzeniu. Dźwięk z mikrofonu jest analizowany na żywo i nigdy nie jest zapisywany.",
+    uk: "Без облікового запису, без серверів і без стеження — твій профіль, прогрес і всі налаштування зберігаються лише на цьому пристрої. Мікрофон аналізується лише наживо й ніколи не записується.",
+    ur: "کوئی اکاؤنٹ نہیں، کوئی سرور نہیں، کوئی ٹریکنگ نہیں — آپ کا پروفائل، مشق کی پیش رفت اور تمام ترتیبات صرف اسی ڈیوائس پر رہتی ہیں۔ مائیکروفون کی آواز صرف لائیو پرکھی جاتی ہے اور کبھی محفوظ نہیں کی جاتی۔",
+    tr: "Hesap yok, sunucu yok, takip yok — profilin, alıştırma ilerlemen ve tüm ayarların yalnızca bu cihazda kalır. Mikrofon girişi yalnızca canlı olarak analiz edilir ve asla kaydedilmez.",
+    ar: "بلا حساب، بلا خادم، وبلا تتبّع — يبقى ملفك الشخصي وتقدمك في التمارين وجميع إعداداتك على هذا الجهاز فقط. يُحلَّل صوت الميكروفون مباشرةً ولا يُحفظ أبدًا."
+  },
+  "space.privacyInfoBackupTitle": {
+    de: "Was „Profil sichern“ enthält",
+    en: "What “Back Up Profile” includes",
+    fr: "Ce que contient « Sauvegarder le profil »",
+    es: "Qué incluye «Guardar perfil»",
+    it: "Cosa include «Salva profilo»",
+    pl: "Co zawiera „Zapisz profil”",
+    uk: "Що містить «Зберегти профіль»",
+    ur: "„پروفائل محفوظ کریں“ میں کیا شامل ہے",
+    tr: "„Profili Yedekle“ neleri içerir",
+    ar: "ماذا يشمل «نسخ احتياطي للملف»"
+  },
+  "space.privacyInfoBackupBody": {
+    de: "Eine einzige Sicherungsdatei (.json) mit allem für den Gerätewechsel: Name & Instrumente, Übungsstand & Serien, Prüfungsverlauf, Meilensteine, eigene Mixe, eigene Themes, Erinnerungen und Darstellung.",
+    en: "One single backup file (.json) with everything you need to switch devices: name & instruments, practice progress & streaks, exam history, milestones, custom mixes, custom themes, reminders and display settings.",
+    fr: "Un seul fichier de sauvegarde (.json) avec tout le nécessaire pour changer d’appareil : nom et instruments, progression et séries, examens, jalons, mix personnels, thèmes personnalisés, rappels et affichage.",
+    es: "Un único archivo de copia (.json) con todo lo necesario para cambiar de dispositivo: nombre e instrumentos, progreso y rachas, exámenes, logros, mezclas propias, temas propios, recordatorios y apariencia.",
+    it: "Un unico file di backup (.json) con tutto il necessario per cambiare dispositivo: nome e strumenti, progressi e serie, cronologia esami, traguardi, mix personali, temi personalizzati, promemoria e aspetto.",
+    pl: "Jeden plik kopii zapasowej (.json) ze wszystkim do przeniesienia na inne urządzenie: imię i instrumenty, postępy i serie, historia egzaminów, kamienie milowe, własne miksy, własne motywy, przypomnienia i wygląd.",
+    uk: "Один файл резервної копії (.json) з усім для переходу на інший пристрій: ім’я й інструменти, прогрес і серії, історія іспитів, досягнення, власні мікси, власні теми, нагадування та вигляд.",
+    ur: "ڈیوائس بدلنے کے لیے سب کچھ ایک ہی بیک اپ فائل (.json) میں: نام اور ساز، مشق کی پیش رفت اور سلسلے، امتحانات کی تاریخ، سنگِ میل، ذاتی مکس، ذاتی تھیمز، یاد دہانیاں اور ظاہری ترتیبات۔",
+    tr: "Cihaz değiştirmek için gereken her şeyi içeren tek bir yedek dosyası (.json): ad ve enstrümanlar, alıştırma ilerlemesi ve seriler, sınav geçmişi, dönüm noktaları, özel miksler, özel temalar, hatırlatıcılar ve görünüm.",
+    ar: "ملف نسخ احتياطي واحد (.json) يضم كل ما تحتاجه للانتقال إلى جهاز آخر: الاسم والآلات، وتقدم التمارين والسلاسل، وسجل الاختبارات، والإنجازات، والتوليفات الخاصة، والسمات المخصّصة، والتذكيرات، وإعدادات العرض."
+  },
+  "space.privacyInfoTransferTitle": {
+    de: "Gerätewechsel & Wiederherstellen",
+    en: "Switching devices & restoring",
+    fr: "Changer d’appareil & restaurer",
+    es: "Cambiar de dispositivo y restaurar",
+    it: "Cambio dispositivo e ripristino",
+    pl: "Zmiana urządzenia i przywracanie",
+    uk: "Перехід на інший пристрій і відновлення",
+    ur: "ڈیوائس بدلنا اور بحالی",
+    tr: "Cihaz değiştirme ve geri yükleme",
+    ar: "الانتقال إلى جهاز جديد والاستعادة"
+  },
+  "space.privacyInfoTransferBody": {
+    de: "Öffne Lauscher auf dem neuen Gerät und tippe auf „Profil laden“ – dein gesamter Stand ist sofort wieder da. Die Datei lässt sich bequem direkt über „Teilen“ übertragen.",
+    en: "Open Lauscher on your new device and tap “Load Profile” — your entire progress is right back. You can easily transfer the file directly via “Share”.",
+    fr: "Ouvre Lauscher sur le nouvel appareil et touche « Charger le profil » : toute ta progression revient aussitôt. Tu peux transférer le fichier directement via « Partager ».",
+    es: "Abre Lauscher en el nuevo dispositivo y toca «Cargar perfil»: todo tu progreso vuelve al instante. Puedes enviar el archivo cómodamente con «Compartir».",
+    it: "Apri Lauscher sul nuovo dispositivo e tocca «Carica profilo»: tutti i tuoi progressi tornano subito. Puoi trasferire il file comodamente tramite «Condividi».",
+    pl: "Otwórz Lauscher na nowym urządzeniu i wybierz „Wczytaj profil” — cały Twój postęp od razu wróci. Plik łatwo prześlesz bezpośrednio przez „Udostępnij”.",
+    uk: "Відкрий Lauscher на новому пристрої й натисни «Завантажити профіль» — увесь твій прогрес одразу повернеться. Файл зручно передати напряму через «Поширити».",
+    ur: "نئی ڈیوائس پر Lauscher کھولیں اور „پروفائل لوڈ کریں“ پر ٹیپ کریں — آپ کی تمام پیش رفت فوراً واپس آ جائے گی۔ فائل کو „شیئر کریں“ کے ذریعے آسانی سے منتقل کیا جا سکتا ہے۔",
+    tr: "Yeni cihazında Lauscher’ı aç ve „Profil Yükle“ye dokun — tüm ilerlemen anında geri gelir. Dosyayı „Paylaş“ üzerinden doğrudan kolayca aktarabilirsin.",
+    ar: "افتح Lauscher على جهازك الجديد واضغط على «استعادة ملف» — فيعود كامل تقدمك فورًا. يمكنك نقل الملف بسهولة مباشرة عبر «مشاركة»."
+  },
+  "space.privacyInfoTipTitle": {
+    de: "Wann sich eine Sicherung lohnt",
+    en: "When a backup is especially useful",
+    fr: "Quand faire une sauvegarde",
+    es: "Cuándo conviene hacer una copia",
+    it: "Quando conviene fare un backup",
+    pl: "Kiedy warto zrobić kopię zapasową",
+    uk: "Коли варто зробити резервну копію",
+    ur: "بیک اپ کب خاص طور پر مفید ہے",
+    tr: "Yedekleme ne zaman işe yarar",
+    ar: "متى يُنصح بأخذ نسخة احتياطية"
+  },
+  "space.privacyInfoTipBody": {
+    de: "Vor einem Gerätewechsel, einer Neuinstallation oder dem Löschen von Browser-Daten. Im mobilen Safari empfiehlt sich eine gelegentliche Sicherung, da iOS ungenutzte Website-Daten nach 7 Tagen bereinigen kann.",
+    en: "Before switching devices, reinstalling the app or clearing browser data. In mobile Safari, backing up now and then is recommended because iOS may clear unused website data after 7 days.",
+    fr: "Avant un changement d’appareil, une réinstallation ou l’effacement des données du navigateur. Dans Safari mobile, une sauvegarde occasionnelle est conseillée car iOS peut supprimer les données d’un site après 7 jours sans ouverture.",
+    es: "Antes de cambiar de dispositivo, reinstalar la app o borrar los datos del navegador. En Safari móvil conviene guardar una copia de vez en cuando, ya que iOS puede borrar datos web tras 7 días sin abrir la página.",
+    it: "Prima di cambiare dispositivo, reinstallare l’app o cancellare i dati del browser. In Safari mobile conviene salvare ogni tanto il profilo, perché iOS può rimuovere i dati dei siti non aperti da 7 giorni.",
+    pl: "Przed zmianą urządzenia, ponowną instalacją aplikacji lub czyszczeniem danych przeglądarki. W mobilnym Safari warto czasem zapisać kopię, bo iOS może usuwać dane nieotwieranych stron po 7 dniach.",
+    uk: "Перед переходом на інший пристрій, перевстановленням застосунку або очищенням даних браузера. У мобільному Safari варто час від часу робити копію, оскільки iOS може видаляти дані сайтів після 7 днів без відкриття.",
+    ur: "ڈیوائس بدلنے، ایپ دوبارہ انسٹال کرنے یا براؤزر کا ڈیٹا صاف کرنے سے پہلے۔ موبائل Safari میں کبھی کبھار بیک اپ لینا بہتر ہے، کیونکہ iOS 7 دن تک نہ کھلنے والی ویب سائٹس کا ڈیٹا حذف کر سکتا ہے۔",
+    tr: "Cihaz değiştirmeden, uygulamayı yeniden yüklemeden veya tarayıcı verilerini temizlemeden önce. Mobil Safari’de arada bir yedek alman önerilir; çünkü iOS 7 gün açılmayan site verilerini temizleyebilir.",
+    ar: "قبل تغيير الجهاز أو إعادة تثبيت التطبيق أو مسح بيانات المتصفح. وفي Safari على الجوال يُنصح بأخذ نسخة من حين لآخر لأن iOS قد يحذف بيانات المواقع التي لم تُفتح لمدة 7 أيام."
+  },
+  "space.privacyInfoDoneBtn": {
+    de: "Verstanden",
+    en: "Got it",
+    fr: "Compris",
+    es: "Entendido",
+    it: "Ho capito",
+    pl: "Rozumiem",
+    uk: "Зрозуміло",
+    ur: "سمجھ گیا",
+    tr: "Anladım",
+    ar: "فهمت"
+  },
   "space.safariStorageHint": {
     de: "Hinweis für Safari: iOS löscht lokale Daten von Webseiten, die 7 Tage lang nicht geöffnet wurden. Sichere dein Profil ab und zu. Als App auf dem Home-Bildschirm („Teilen → Zum Home-Bildschirm“) bleiben die Daten erhalten – sie startet aber mit eigenem Speicher, also vorher Profil sichern und dort laden.",
     en: "Note for Safari: iOS deletes local data of websites that haven’t been opened for 7 days. Back up your profile now and then. As an app on your Home Screen (“Share → Add to Home Screen”) your data is kept – but it starts with its own storage, so back up your profile first and load it there.",
@@ -4133,16 +4253,16 @@ registerColocatedStatic({
     ar: "ملاحظة لـ Safari: يحذف iOS البيانات المحلية للمواقع التي لم تُفتح منذ 7 أيام. احفظ نسخة من ملفك الشخصي من حين لآخر. كتطبيق على الشاشة الرئيسية («مشاركة ← إضافة إلى الشاشة الرئيسية») تبقى البيانات محفوظة، لكنه يبدأ بتخزين خاص به، لذا احفظ ملفك الشخصي أولًا ثم حمّله هناك."
   },
   "space.backupDisclosureSummary": {
-    de: "Datensicherung & Konto zurücksetzen",
-    en: "Backup & Reset Account",
-    fr: "Sauvegarde & réinitialisation du compte",
-    es: "Copia de seguridad y restablecimiento de la cuenta",
-    it: "Backup e ripristino account",
+    de: "Datensicherung & Profil zurücksetzen",
+    en: "Backup & Reset Profile",
+    fr: "Sauvegarde & réinitialisation du profil",
+    es: "Copia de seguridad y restablecimiento del perfil",
+    it: "Backup e ripristino profilo",
     pl: "Kopia zapasowa i reset profilu",
     uk: "Резервна копія та скидання профілю",
-    ur: "بیک اپ اور اکاؤنٹ ری سیٹ",
-    tr: "Hesabı Yedekle ve Sıfırla",
-    ar: "النسخ الاحتياطي وإعادة ضبط الحساب"
+    ur: "بیک اپ اور پروفائل ری سیٹ",
+    tr: "Profili Yedekle ve Sıfırla",
+    ar: "النسخ الاحتياطي وإعادة ضبط الملف الشخصي"
   },
   "space.backupSub": {
     de: "Kein Server, kein Tracking – deine Vorlieben & Prüfungen bleiben lokal und lassen sich als Datei sichern.",
@@ -4349,16 +4469,16 @@ registerColocatedStatic({
     ar: "تحميل واستبدال"
   },
   "space.resetBtn": {
-    de: "Konto zurücksetzen",
-    en: "Reset Account",
-    fr: "Réinitialiser le compte",
-    es: "Restablecer cuenta",
-    it: "Ripristina account",
+    de: "Profil zurücksetzen",
+    en: "Reset Profile",
+    fr: "Réinitialiser le profil",
+    es: "Restablecer perfil",
+    it: "Ripristina profilo",
     pl: "Wyczyść profil",
     uk: "Скинути профіль",
-    ur: "اکاؤنٹ ری سیٹ",
-    tr: "Hesabı Sıfırla",
-    ar: "إعادة ضبط الحساب"
+    ur: "پروفائل ری سیٹ",
+    tr: "Profili Sıfırla",
+    ar: "إعادة ضبط الملف الشخصي"
   },
   "space.appResetBtn": {
     de: "App-Reset",

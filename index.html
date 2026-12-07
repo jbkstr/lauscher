@@ -1624,7 +1624,14 @@
       <!-- 8. Lokal & Privat: Datensicherung als Aktionsliste -->
       <section class="account-section" id="spaceBackupCard">
         <div class="account-sec-head">
-          <h3 data-i18n="space.backupTitle">Lokal &amp; Privat</h3>
+          <h3 id="spaceBackupHeading" data-i18n="space.backupTitle">Lokal &amp; Privat</h3>
+          <button id="spaceBackupInfoBtn" type="button" class="account-sec-info-btn" data-account-sheet-open="privacy" aria-label="Infos zu Lokal &amp; Privat" title="Infos zu Lokal &amp; Privat" data-i18n-aria="space.backupInfoAria" data-i18n-title="space.backupInfoAria">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M12 11v5"/>
+              <circle cx="12" cy="7.75" r="0.85" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
         </div>
         <p id="spaceStorageHint" class="account-storage-hint hidden" data-i18n="space.safariStorageHint">Hinweis für Safari: iOS löscht lokale Daten von Webseiten, die 7 Tage lang nicht geöffnet wurden. Sichere dein Profil ab und zu. Als App auf dem Home-Bildschirm („Teilen → Zum Home-Bildschirm“) bleiben die Daten erhalten – sie startet aber mit eigenem Speicher, also vorher Profil sichern und dort laden.</p>
         <div class="account-card account-card-group">
@@ -1647,7 +1654,7 @@
           </button>
           <button id="resetProfileBtn" type="button" class="account-row account-row-action is-danger">
             <span class="account-row-tile tile-danger" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.3-5.7M4 4v5h5"/></svg></span>
-            <span id="resetProfileBtnLabel" class="account-row-title" data-i18n="space.resetBtn">Konto zurücksetzen</span>
+            <span id="resetProfileBtnLabel" class="account-row-title" data-i18n="space.resetBtn">Profil zurücksetzen</span>
           </button>
           <!-- Bestätigung bewusst unterhalb an anderer Stelle + kurze Sperrzeit, damit ein Doppeltipp nichts löscht -->
           <div id="profileResetConfirmPanel" class="settings-reset-confirm account-reset-confirm hidden" role="alertdialog" aria-labelledby="profileResetConfirmText">
@@ -1657,10 +1664,6 @@
           <input id="importProfileFile" type="file" accept=".json,application/json" class="hidden">
         </div>
         <p id="spaceBackupStatus" class="account-status-msg hidden" role="status" aria-live="polite"></p>
-        <p class="account-footnote account-privacy-note">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
-          <span><span data-i18n="space.backupSub">Kein Server, kein Tracking – deine Vorlieben &amp; Prüfungen bleiben lokal und lassen sich als Datei sichern.</span> <span data-i18n="space.backupContents">„Profil sichern“ speichert alles für einen Gerätewechsel in einer Datei: Profil, Übungsstand, Prüfungsverlauf, Meilensteine und Darstellung.</span></span>
-        </p>
       </section>
 
     </main>
@@ -4102,6 +4105,51 @@
             <button id="customThemeDeleteBtn" type="button" class="btn-tool account-btn-danger hidden" data-i18n="space.deleteCustomThemeBtn">Theme löschen</button>
           </div>
         </div>
+        </div>
+
+        <!-- 7. Lokal & Privat: kompakte Infos zu Speicherung, Backup & Gerätewechsel -->
+        <div class="account-sheet-panel hidden" data-account-sheet-panel="privacy">
+          <div class="account-privacy-info-card">
+            <div class="account-privacy-info-row">
+              <span class="account-row-tile tile-sage" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              </span>
+              <div class="account-privacy-info-copy">
+                <strong class="account-privacy-info-title" data-i18n="space.privacyInfoLocalTitle">100 % lokal auf deinem Gerät</strong>
+                <p class="account-privacy-info-text" data-i18n="space.privacyInfoLocalBody">Kein Konto, kein Server, kein Tracking – dein Profil, dein Übungsstand und alle Einstellungen bleiben ausschließlich auf diesem Gerät. Mikrofon-Eingaben werden nur live ausgewertet und nie gespeichert.</p>
+              </div>
+            </div>
+            <div class="account-privacy-info-row">
+              <span class="account-row-tile tile-lilac" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v11.5A1.5 1.5 0 0 1 17.5 21h-11A1.5 1.5 0 0 1 5 19.5v-15A1.5 1.5 0 0 1 6.5 3H7Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>
+              </span>
+              <div class="account-privacy-info-copy">
+                <strong class="account-privacy-info-title" data-i18n="space.privacyInfoBackupTitle">Was „Profil sichern“ enthält</strong>
+                <p class="account-privacy-info-text" data-i18n="space.privacyInfoBackupBody">Eine einzige Sicherungsdatei (.json) mit allem für den Gerätewechsel: Name &amp; Instrumente, Übungsstand &amp; Serien, Prüfungsverlauf, Meilensteine, eigene Mixe, eigene Themes, Erinnerungen und Darstellung.</p>
+              </div>
+            </div>
+            <div class="account-privacy-info-row">
+              <span class="account-row-tile tile-peach" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11m0 0-3-3m3 3-3 3"/><path d="M17 17H6m0 0 3-3m-3 3 3 3"/></svg>
+              </span>
+              <div class="account-privacy-info-copy">
+                <strong class="account-privacy-info-title" data-i18n="space.privacyInfoTransferTitle">Gerätewechsel &amp; Wiederherstellen</strong>
+                <p class="account-privacy-info-text" data-i18n="space.privacyInfoTransferBody">Öffne Lauscher auf dem neuen Gerät und tippe auf „Profil laden“ – dein gesamter Stand ist sofort wieder da. Die Datei lässt sich bequem direkt über „Teilen“ übertragen.</p>
+              </div>
+            </div>
+            <div class="account-privacy-info-row">
+              <span class="account-row-tile tile-neutral" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v4.8l3 1.7"/></svg>
+              </span>
+              <div class="account-privacy-info-copy">
+                <strong class="account-privacy-info-title" data-i18n="space.privacyInfoTipTitle">Wann sich eine Sicherung lohnt</strong>
+                <p class="account-privacy-info-text" data-i18n="space.privacyInfoTipBody">Vor einem Gerätewechsel, einer Neuinstallation oder dem Löschen von Browser-Daten. Im mobilen Safari empfiehlt sich eine gelegentliche Sicherung, da iOS ungenutzte Website-Daten nach 7 Tagen bereinigen kann.</p>
+              </div>
+            </div>
+          </div>
+          <div class="account-sheet-actions">
+            <button id="privacyInfoCloseBtn" type="button" class="btn-primary-action account-action-main" data-account-sheet-close="1" data-i18n="space.privacyInfoDoneBtn">Verstanden</button>
+          </div>
         </div>
       </div>
     </div>

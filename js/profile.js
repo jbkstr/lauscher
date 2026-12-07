@@ -1516,14 +1516,15 @@ function shouldAutoOpenProfileEdit(profile) {
 // Ein Fenster für alles, was früher in den Konto-Karten aufklappte: Profil bearbeiten, Meilenstein-Sammlung,
 // Prüfungsverlauf, neuer Mix und Farb-Editor. Die Inhalte bleiben dauerhaft im DOM (IDs unverändert),
 // sichtbar ist nur das Panel der geöffneten Art.
-const ACCOUNT_SHEET_KINDS = ["profile", "achievements", "day", "exams", "mix", "theme"];
+const ACCOUNT_SHEET_KINDS = ["profile", "achievements", "day", "exams", "mix", "theme", "privacy"];
 // Titel des Blatts = bereits übersetzter Text aus dem Konto (keine eigenen Übersetzungen nötig)
 const ACCOUNT_SHEET_TITLE_SOURCES = {
   profile: "#spaceProfileEditBtn span",
   achievements: "#spaceAchievementsHeading",
   exams: "#spaceExamHistoryHeading",
   mix: "#mixNewRowTitle",
-  theme: "#spaceThemesHeading"
+  theme: "#spaceThemesHeading",
+  privacy: "#spaceBackupHeading"
 };
 let _accountSheetKind = null;
 
@@ -1606,7 +1607,7 @@ function initAccountSheet() {
   if (!backdrop) return;
   document.getElementById("closeAccountSheetBtn")?.addEventListener("click", closeAccountSheet);
   backdrop.addEventListener("click", (e) => {
-    if (e.target === backdrop) closeAccountSheet();
+    if (e.target === backdrop || e.target?.closest?.("[data-account-sheet-close]")) closeAccountSheet();
   });
   // Auslöser im Konto (auch nachträglich gerenderte wie „Sammlung anzeigen“)
   document.getElementById("viewSpace")?.addEventListener("click", (e) => {
@@ -3289,17 +3290,17 @@ function armProfileResetConfirm() {
   const confirmBtn = document.getElementById("profileResetConfirmBtn");
   if (text) {
     text.textContent = tr(
-      "Konto wirklich zurücksetzen? Name, Übungsstand, Prüfungsverlauf, Meilensteine und eigene Themes gehen verloren – das lässt sich nicht rückgängig machen. Tipp: Sichere vorher dein Profil oben über „Profil sichern“.",
-      "Really reset your account? Name, practice progress, exam history, milestones and custom themes will be lost – this cannot be undone. Tip: back up your profile first using “Save Profile” above.",
+      "Profil wirklich zurücksetzen? Name, Übungsstand, Prüfungsverlauf, Meilensteine und eigene Themes gehen verloren – das lässt sich nicht rückgängig machen. Tipp: Sichere vorher dein Profil oben über „Profil sichern“.",
+      "Really reset your profile? Name, practice progress, exam history, milestones and custom themes will be lost – this cannot be undone. Tip: back up your profile first using “Back Up Profile” above.",
       {
-        fr: "Vraiment réinitialiser le compte ? Nom, progression, examens, étapes et thèmes personnalisés seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil ci-dessus.",
-        es: "¿De verdad quieres restablecer tu cuenta? Se perderán el nombre, el progreso, los exámenes, los hitos y los temas propios, y no se puede deshacer. Consejo: guarda antes tu perfil arriba.",
-        it: "Vuoi davvero reimpostare l’account? Nome, progressi, esami, traguardi e temi personalizzati andranno persi: non si può annullare. Consiglio: salva prima il profilo qui sopra.",
-        pl: "Na pewno zresetować konto? Imię, postępy, egzaminy, kamienie milowe i własne motywy zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil powyżej.",
-        tr: "Hesabı gerçekten sıfırlamak istiyor musun? İsim, alıştırma durumu, sınav geçmişi, kilometre taşları ve özel temalar kaybolacak – geri alınamaz. İpucu: Önce yukarıdan profilini yedekle.",
+        fr: "Vraiment réinitialiser le profil ? Nom, progression, examens, étapes et thèmes personnalisés seront perdus – impossible d’annuler. Astuce : sauvegarde d’abord ton profil ci-dessus.",
+        es: "¿De verdad quieres restablecer tu perfil? Se perderán el nombre, el progreso, los exámenes, los hitos y los temas propios, y no se puede deshacer. Consejo: guarda antes tu perfil arriba.",
+        it: "Vuoi davvero ripristinare il profilo? Nome, progressi, esami, traguardi e temi personalizzati andranno persi: non si può annullare. Consiglio: salva prima il profilo qui sopra.",
+        pl: "Na pewno wyczyścić profil? Imię, postępy, egzaminy, kamienie milowe i własne motywy zostaną utracone – tego nie da się cofnąć. Wskazówka: najpierw zapisz profil powyżej.",
+        tr: "Profili gerçekten sıfırlamak istiyor musun? İsim, alıştırma durumu, sınav geçmişi, kilometre taşları ve özel temalar kaybolacak – geri alınamaz. İpucu: Önce yukarıdan profilini yedekle.",
         uk: "Справді скинути профіль? Ім’я, прогрес, історію іспитів, досягнення та власні теми буде втрачено – це не можна скасувати. Порада: спершу збережи профіль вище.",
-        ur: "کیا واقعی اکاؤنٹ ری سیٹ کرنا ہے؟ نام، مشق کی پیش رفت، امتحانات، سنگ میل اور ذاتی تھیمز ختم ہو جائیں گے – یہ واپس نہیں ہو سکتا۔ مشورہ: پہلے اوپر پروفائل محفوظ کریں۔",
-        ar: "هل تريد حقاً إعادة تعيين الحساب؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى."
+        ur: "کیا واقعی پروفائل ری سیٹ کرنا ہے؟ نام، مشق کی پیش رفت، امتحانات، سنگ میل اور ذاتی تھیمز ختم ہو جائیں گے – یہ واپس نہیں ہو سکتا۔ مشورہ: پہلے اوپر پروفائل محفوظ کریں۔",
+        ar: "هل تريد حقاً إعادة ضبط الملف الشخصي؟ سيُفقد الاسم وتقدم التدريب وسجل الاختبارات والإنجازات والسمات المخصّصة – ولا يمكن التراجع. نصيحة: احفظ ملفك أولاً من الأعلى."
       }
     );
   }
@@ -3327,8 +3328,8 @@ function disarmProfileResetConfirm() {
   const btn = document.getElementById("resetProfileBtn");
   const label = document.getElementById("resetProfileBtnLabel");
   const resetLabel = typeof getStaticI18nText === "function"
-    ? (getStaticI18nText("space.resetBtn") || "Konto zurücksetzen")
-    : "Konto zurücksetzen";
+    ? (getStaticI18nText("space.resetBtn") || "Profil zurücksetzen")
+    : "Profil zurücksetzen";
   if (label) label.textContent = resetLabel;
   btn?.classList.remove("is-confirm-armed", "is-cancel-mode");
   document.getElementById("profileResetConfirmPanel")?.classList.add("hidden");
@@ -3373,7 +3374,7 @@ function resetUserProfile() {
   disarmProfileResetConfirm();
   disarmAppResetConfirm();
   setSettingsAppResetStatus("");
-  setSpaceBackupStatus(tr("Lokales Konto auf Standardwerte zurückgesetzt.", "Local account reset to defaults."));
+  setSpaceBackupStatus(tr("Lokales Profil auf Standardwerte zurückgesetzt.", "Local profile reset to defaults."));
 }
 
 // App-Reset: zweistufig. Der eigentliche Lösch-Knopf liegt unterhalb (andere Stelle)

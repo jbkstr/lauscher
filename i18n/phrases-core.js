@@ -2094,15 +2094,15 @@ registerColocatedPhrases({
     tr: "Tık: Kapalı",
     ar: "النقر: إيقاف"
   },
-  "Konto zurücksetzen": {
-    fr: "Réinitialiser le compte",
-    es: "Restablecer la cuenta",
-    it: "Ripristina account",
+  "Profil zurücksetzen": {
+    fr: "Réinitialiser le profil",
+    es: "Restablecer perfil",
+    it: "Ripristina profilo",
     pl: "Wyczyść profil",
     uk: "Скинути профіль",
-    ur: "اکاؤنٹ ری سیٹ",
-    tr: "Hesabı sıfırla",
-    ar: "إعادة ضبط الحساب"
+    ur: "پروفائل ری سیٹ",
+    tr: "Profili sıfırla",
+    ar: "إعادة ضبط الملف الشخصي"
   },
   "Koordination, Unabhängigkeit & effektive Praxis-Übungen": {
     fr: "Coordination, indépendance voix-instrument & exercices pratiques",
@@ -2144,15 +2144,15 @@ registerColocatedPhrases({
     tr: "Tarayıcıda yerel olarak saklanır (3 yuva + aşağıdaki profilde .json yedeği). Bulut senkronizasyonu ilerleyen bir sürümde eklenecek.",
     ar: "محفوظ محليًا في المتصفح (3 خانات + نسخة احتياطية .json في الملف الشخصي أدناه). المزامنة السحابية ستأتي في إصدار لاحق."
   },
-  "Lokales Konto auf Standardwerte zurückgesetzt.": {
-    fr: "Compte local réinitialisé aux valeurs par défaut.",
-    es: "Cuenta local restablecida a los valores predeterminados.",
-    it: "Account locale ripristinato ai valori predefiniti.",
+  "Lokales Profil auf Standardwerte zurückgesetzt.": {
+    fr: "Profil local réinitialisé aux valeurs par défaut.",
+    es: "Perfil local restablecido a los valores predeterminados.",
+    it: "Profilo locale ripristinato ai valori predefiniti.",
     pl: "Przywrócono domyślne ustawienia profilu lokalnego.",
     uk: "Локальний профіль скинуто до початкових налаштувань.",
-    ur: "مقامی اکاؤنٹ طے شدہ حالت پر بحال ہو گیا۔",
-    tr: "Yerel hesap varsayılan değerlere sıfırlandı.",
-    ar: "تمت إعادة ضبط الحساب المحلي إلى الإعدادات الافتراضية."
+    ur: "مقامی پروفائل طے شدہ حالت پر بحال ہو گیا۔",
+    tr: "Yerel profil varsayılan değerlere sıfırlandı.",
+    ar: "تمت إعادة ضبط الملف الشخصي المحلي إلى الإعدادات الافتراضية."
   },
   "Loop": {
     fr: "Boucle",
