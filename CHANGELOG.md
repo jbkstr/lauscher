@@ -2,6 +2,18 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.36.1-beta (Build 49) – 2026-12-07
+
+**Improved**
+- **More consistent exercise demos**: the practice run keeps a calm white stage until you’ve made it, badges and secondary buttons stand out cleanly on tinted surfaces, and the third demo card is now labelled “Remember · 3 / 3” in all 10 languages.
+- **Listening Lens on small phones**: the action buttons always stay visible at the bottom of the card, three-way sound comparisons are shown as a tidy list instead of cramped columns, and in landscape the illustration sits next to the comparisons.
+
+**Fixed**
+- **Demos on small screens and in landscape**: the practice-run coach, the rhythm slow-motion timeline and the training-wheels bar no longer get cut off or overflow on compact phones (e.g. iPhone SE with Safari bars) and in flat landscape—buttons wrap instead of disappearing sideways, and play/replay buttons shrink to their icon when space is tight.
+- **Training-wheels tip in landscape**: an opened tip now replaces the status line instead of being clipped, and the sticker no longer hides behind the bar.
+- **Demo card no longer jumps** right after fading in, and the sing-along hint no longer covers the training-wheels bar.
+- **Demo step graphic**: the start circle now shows “1” instead of an overflowing “Start”.
+
 ## 0.36.0-beta (Build 48) – 2026-12-07
 
 **Added**
