@@ -2,6 +2,18 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.36.0-beta (Build 48) – 2026-12-07
+
+**Added**
+- **Interactive 4-stage exercise demos across all 18 exercise groups**: completely redesigned beginner-friendly tutorials that teach you *how to listen*, not just where to tap—now covering every single exercise in Lauscher, including Intonation, Notation Symbols, Sing Match (microphone) and Active Playing (MIDI / on-screen keyboard):
+  - **Stage 1 – Listening Lens**: 3-card interactive intro with dedicated illustrations for each exercise sub-type (such as ascending/descending/harmonic/drone intervals, chord inversions, clefs, groove levels, modes and EQ vs. sine frequencies), clickable contextual audio contrasts you can compare at your own pace, and short listening tricks.
+  - **Stage 2 – Hand-in-Hand & Sound Magnifier**: curated crystal-clear practice runs right inside the real exercise stage where you actively tap, play or sing the glowing target yourself—complete with a slow-motion 2-bar timeline for rhythm tapping, live pitch-band guidance (plus a pressure-free “Continue without mic” option) for singing, and full MIDI & on-screen keyboard support.
+  - **Stage 3 – Gentle Training Wheels**: seamless transition directly into your first two real tasks with a compact inline stage coach (listening anchor, optional tip/reference and one-line “aha” takeaway), followed by a rotating graduation message once you’re ready to fly solo.
+  - Re-opening the **Demo** button anytime restarts the full walkthrough from Stage 1; fully translated across all 10 languages.
+
+**Improved**
+- **Cleaner Parent PIN settings & Chords arpeggio headings**: updated the Parent PIN settings sub-view to match the grouped card layout and stacked arpeggio direction titles cleanly across all 10 languages.
+
 ## 0.35.3-beta (Build 47) – 2026-12-07
 
 **Added**
