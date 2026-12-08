@@ -138,9 +138,11 @@
     const problems = [];
     if (view.scrollHeight > view.clientHeight + 1) problems.push(`scrollt +${view.scrollHeight - view.clientHeight}px`);
     if (!stageHidden && stageH < minStage) problems.push(`Bühne ${stageH}px < ${minStage}px`);
-    if (stageCard && !stageHidden && stageCard.scrollHeight > stageCard.clientHeight + 2) {
-      problems.push(`Bühnenkarte läuft über +${stageCard.scrollHeight - stageCard.clientHeight}px`);
-    }
+    // Wie fits(): ohne die Wackel-Animation des Stickers messen (getStageCardOverflowPx, js/exercise-stage.js)
+    const stageOverflow = stageCard && !stageHidden
+      ? (typeof w.getStageCardOverflowPx === "function" ? w.getStageCardOverflowPx(stageCard) : stageCard.scrollHeight - stageCard.clientHeight)
+      : 0;
+    if (stageOverflow > 2) problems.push(`Bühnenkarte läuft über +${stageOverflow}px`);
     if (isLandscape && dock && dock.scrollHeight > dock.clientHeight + 2) {
       problems.push(`Antwortbereich läuft über +${dock.scrollHeight - dock.clientHeight}px`);
     }

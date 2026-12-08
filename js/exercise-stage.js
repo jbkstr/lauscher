@@ -163,6 +163,31 @@ function positionOpenModulePopovers() {
 // reset = neue Aufgabe, neue Fenstergröße oder größerer Layoutwechsel (z. B. Popover/MIDI-Klaviatur zu).
 // Bei reset = false (z. B. ResizeObserver innerhalb derselben Aufgabe) wird nur weiter verdichtet, nie zurück –
 // so bleiben Antwortknöpfe & Klaviatur ruhig und ein Oszillieren zwischen fit-Stufen ist ausgeschlossen.
+/**
+ * Überlauf der Bühnenkarte in px, ohne die Wackel-/Pose-Animation des Stickers: Dessen Transform
+ * (Drehung + Skalierung) vergrößert scrollHeight je nach Animationsphase um ein paar Pixel, sodass
+ * fitExerciseLayout() sonst zufällig eine Stufe zu stark verdichten würde. Die Transform wird nur für
+ * die synchrone Messung per !important neutralisiert (kein Neuzeichnen, Animation läuft weiter).
+ */
+function getStageCardOverflowPx(stageCard) {
+  if (!stageCard) return 0;
+  const mascot = stageCard.querySelector(":scope > .stage-mascot");
+  if (!mascot) return stageCard.scrollHeight - stageCard.clientHeight;
+  // Transitions stehen in der Kaskade über !important – daher auch die Transition kurz abschalten
+  const saved = ["transition", "transform"].map((prop) => [prop, mascot.style.getPropertyValue(prop), mascot.style.getPropertyPriority(prop)]);
+  mascot.style.setProperty("transition", "none", "important");
+  mascot.style.setProperty("transform", "none", "important");
+  const overflow = stageCard.scrollHeight - stageCard.clientHeight;
+  const restore = ([prop, value, prio]) => {
+    if (value) mascot.style.setProperty(prop, value, prio);
+    else mascot.style.removeProperty(prop);
+  };
+  restore(saved[1]);
+  void getComputedStyle(mascot).transform; // Stil festschreiben, damit die Rückkehr nicht animiert
+  restore(saved[0]);
+  return overflow;
+}
+
 function fitExerciseLayout(reset = true) {
   if (exerciseFitTimerId) {
     clearTimeout(exerciseFitTimerId);
@@ -220,7 +245,7 @@ function fitExerciseLayout(reset = true) {
         : (isLandscape && view.clientHeight <= 480 ? EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT : EXERCISE_MIN_STAGE_PX);
       return view.scrollHeight <= view.clientHeight + 1 &&
         (!stageWrap || isStageHidden() || stageWrap.clientHeight >= minStageH) &&
-        (!stageCard || stageCard.scrollHeight <= stageCard.clientHeight + 2) &&
+        (!stageCard || getStageCardOverflowPx(stageCard) <= 2) &&
         (!isLandscape || !dock || dock.scrollHeight <= dock.clientHeight + 2) &&
         (!isLandscape || !card || card.scrollHeight <= card.clientHeight + 2) &&
         grandStaffUnscaled();
