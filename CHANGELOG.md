@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Fixed**
 - **More room for the exercise stage on small phones**: on very short portrait screens (e.g. iPhone SE with Safari bars), the option chips above the exercise now stay on one swipeable line instead of wrapping, so long labels (e.g. Arabic, Ukrainian) no longer squeeze the stage – cadences after a wrong answer now keep 83–96 px instead of 35–49 px.
+- **Flat landscape phones**: the compact answer area now really shrinks the docked Lauscher sticker and reference row as intended, so the answer buttons no longer overflow by a few pixels in Arabic (chord arpeggios at 667×300).
 
 ## 0.37.0-beta (Build 51) – 2026-12-08
 

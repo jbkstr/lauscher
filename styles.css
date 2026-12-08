@@ -25771,12 +25771,12 @@ html.is-pinch-zoomed .view-container {
     margin-top: 0;
   }
 
-  :where(#viewExercise.fit-3) > .bottom-dock .tonic-ref-row:has(.stage-mascot.is-landscape-docked) {
+  /* Ohne :where(), sonst schlägt die Grundregel `#viewExercise .tonic-ref-row…` (46 px) diese Verdichtung */
+  #viewExercise.fit-3 > .bottom-dock .tonic-ref-row:has(.stage-mascot.is-landscape-docked) {
     min-height: 34px;
-    padding-inline: 40px;
   }
 
-  :where(#viewExercise.fit-3) > .bottom-dock .tonic-ref-row .stage-mascot.is-landscape-docked {
+  #viewExercise.fit-3 > .bottom-dock .tonic-ref-row .stage-mascot.is-landscape-docked {
     --stage-sticker-edge-w: 1.4px;
     width: 34px;
     height: 34px;
