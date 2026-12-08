@@ -1458,7 +1458,7 @@ function syncListenOnlyUI() {
   const btn = document.getElementById("listenOnlyBtn");
   const lbl = document.getElementById("listenOnlyBtnLabel");
   const active = Boolean(state.listenOnly?.active);
-  const hideForMode = Boolean(state.exam?.active) || Boolean(state.dailyRound?.active) || isNotationSymbolsMode(state.currentExercise?.type) || isSingMatchMode(state.currentExercise?.type) || isMidiPlayMode(state.currentExercise?.type);
+  const hideForMode = Boolean(state.exam?.active) || Boolean(state.dailyRound?.active) || Boolean(state.practiceMix?.active) || isNotationSymbolsMode(state.currentExercise?.type) || isSingMatchMode(state.currentExercise?.type) || isMidiPlayMode(state.currentExercise?.type);
   if (syncNotationPaceVisibility() && typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(true);
   if (btn) {
     btn.classList.toggle("hidden", hideForMode);
@@ -2915,8 +2915,9 @@ function dispatchPlaySequence(ctx) {
 }
 
 async function playSequence(options = {}) {
-  // Tagesrunde: direkt nach dem Ende bzw. vor der Einführung einer neuen Übungsart nichts abspielen
+  // Tagesrunde & Übe-Mix: direkt nach dem Ende bzw. vor der Einführung einer neuen Übungsart nichts abspielen
   if (typeof shouldBlockDailyRoundPlayback === "function" && shouldBlockDailyRoundPlayback()) return;
+  if (typeof shouldBlockPracticeMixPlayback === "function" && shouldBlockPracticeMixPlayback()) return;
   cancelHumPause();
   // „… treffen“: Vorspielen & Zuhören laufen über js/sing-match.js
   if (isSingMatchMode(state.currentExercise?.type)) {

@@ -154,7 +154,7 @@ function closeAboutLegal() {
 
 // ---------- Über-Fenster: Aktionen ----------
 // Kontakt läuft über eine Weiterleitungs-Adresse (Alias), damit die private Adresse verborgen bleibt.
-const LAUSCHER_CONTACT_EMAIL = "lauscher.privacy772@passfwd.com";
+const LAUSCHER_CONTACT_EMAIL = "lauscher-app@proton.me";
 // „App bewerten“ erst einblenden, wenn Lauscher in den App-Stores ist (dann Store-Link in handleAboutAction ergänzen).
 const ABOUT_RATE_ENABLED = false;
 // Freiwillige Unterstützung (Ko-fi). Bei späterer Store-Einreichung prüfen, ob externe Links zulässig sind.
@@ -1880,6 +1880,9 @@ function switchView(targetView, options = {}) {
   }
   if (prevView === "exercise" && targetView !== "exercise" && state.dailyRound?.active && typeof endDailyRound === "function") {
     endDailyRound({ reason: "left" });
+  }
+  if (prevView === "exercise" && targetView !== "exercise" && state.practiceMix?.active && typeof endPracticeMix === "function") {
+    endPracticeMix({ reason: "left" });
   }
   if (prevView === "exercise" && targetView !== "exercise" && state.exam?.active) {
     cleanupActiveExamState({ restoreSettings: !options.examCompletedTransition });

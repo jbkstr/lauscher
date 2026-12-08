@@ -754,6 +754,10 @@ class AppState {
       // Tagesrunde: Teil & Fortschritt statt der Stufen-Zusammenfassung
       mainTitle.textContent = getCategoryTitle(getCategoryForMode(this.settings.mode));
       el.textContent = getDailyRoundHeaderText();
+    } else if (this.currentView === "exercise" && this.practiceMix?.active && typeof getPracticeMixHeaderText === "function") {
+      // Eigener Übe-Mix: Schritt & Aufgaben/Restzeit
+      mainTitle.textContent = getCategoryTitle(getCategoryForMode(this.settings.mode));
+      el.textContent = getPracticeMixHeaderText();
     } else {
       mainTitle.textContent = getCategoryTitle(getCategoryForMode(this.settings.mode));
       el.textContent = this.getModeSummaryText(false);
@@ -1212,8 +1216,8 @@ function snapshotPracticeSettings(settings = state.settings) {
 }
 
 function rememberPracticeProgress() {
-  // Prüfung & Tagesrunde stellen eigene Stufen ein – der Übungsstand bleibt davon unberührt
-  if (typeof state === "undefined" || !state?.profile || state.exam?.active || state.dailyRound?.active) return;
+  // Prüfung, Tagesrunde & Übe-Mix stellen eigene Stufen ein – der Übungsstand bleibt davon unberührt
+  if (typeof state === "undefined" || !state?.profile || state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return;
   if (!_practiceDefaultSettings) _practiceDefaultSettings = snapshotPracticeSettings();
   const snap = snapshotPracticeSettings();
   const prev = state.profile.practice || {};
@@ -1227,7 +1231,7 @@ function rememberPracticeProgress() {
  * resetMissing: Schlüssel ohne gespeicherten Wert auf die App-Standards zurücksetzen (Konto zurücksetzen).
  */
 function applyPracticeProgressToSettings(practice = state?.profile?.practice, { resetMissing = false } = {}) {
-  if (typeof state === "undefined" || !state?.settings || state.exam?.active || state.dailyRound?.active) return false;
+  if (typeof state === "undefined" || !state?.settings || state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
   if (!_practiceDefaultSettings) _practiceDefaultSettings = snapshotPracticeSettings();
   const saved = sanitizePracticeProgress(practice);
   const next = resetMissing ? { ..._practiceDefaultSettings, ...saved } : saved;

@@ -604,6 +604,7 @@ function recordExerciseStreakSuccess(ex) {
   if (typeof recordPracticeNodeResult === "function") recordPracticeNodeResult(!ex.hadWrongAttempt);
   if (typeof noteFocusDrillSolved === "function") noteFocusDrillSolved(ex);
   if (typeof noteDailyRoundSolved === "function") noteDailyRoundSolved(ex);
+  if (typeof notePracticeMixSolved === "function") notePracticeMixSolved(ex);
   if (ex.hadWrongAttempt) {
     state.streakState.count = 0;
     state.streakState.activeNoticeMilestone = 0;

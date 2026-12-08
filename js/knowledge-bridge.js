@@ -281,7 +281,7 @@ function openWhySoundModal() {
   const chapterBtn = document.getElementById("whySoundChapterBtn");
   const refInfo = typeof getCategoryKnowledgeRefInfo === "function" ? getCategoryKnowledgeRefInfo(_whySoundContext.category) : null;
   if (chapterBtn) {
-    const showChapter = Boolean(refInfo) && !state.dailyRound?.active;
+    const showChapter = Boolean(refInfo) && !state.dailyRound?.active && !state.practiceMix?.active;
     chapterBtn.classList.toggle("hidden", !showChapter);
     if (refInfo) chapterBtn.textContent = refInfo.openLabel;
   }

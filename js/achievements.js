@@ -1015,7 +1015,9 @@ function syncRetroactiveAchievements(options = {}) {
     && state.profile.customThemes.some(Boolean);
   const hasCustomMix = Array.isArray(state.profile.mixes)
     && state.profile.mixes.some(m => m && m.id && !ACHIEVEMENT_DEFAULT_MIX_IDS.has(m.id));
-  if ((hasCustomTheme || hasCustomMix) && !stats.personalStyleCreated) {
+  const hasSavedExercise = Array.isArray(state.profile.savedExercises)
+    && state.profile.savedExercises.length > 0;
+  if ((hasCustomTheme || hasCustomMix || hasSavedExercise) && !stats.personalStyleCreated) {
     stats.personalStyleCreated = true;
     dirty = true;
   }

@@ -9282,5 +9282,525 @@ registerColocatedPhrases({
     ur: "بے ترتیب سُر",
     tr: "Rastgele tonlar",
     ar: "مقامات عشوائية"
+  },
+  "{n} Min.": {
+    fr: "{n} min",
+    es: "{n} min",
+    it: "{n} min",
+    pl: "{n} min",
+    uk: "{n} хв",
+    ur: "{n} منٹ",
+    tr: "{n} dk",
+    ar: "{n} د"
+  },
+  "1 Aufgabe": {
+    fr: "1 exercice",
+    es: "1 tarea",
+    it: "1 prova",
+    pl: "1 zadanie",
+    uk: "1 завдання",
+    ur: "1 سوال",
+    tr: "1 soru",
+    ar: "مهمة واحدة"
+  },
+  "{n} Aufgaben": {
+    fr: "{n} exercices",
+    es: "{n} tareas",
+    it: "{n} prove",
+    pl: "{n} zadań",
+    uk: "{n} завдань",
+    ur: "{n} سوالات",
+    tr: "{n} soru",
+    ar: "{n} مهام"
+  },
+  "1 Übung": {
+    fr: "1 exercice",
+    es: "1 ejercicio",
+    it: "1 esercizio",
+    pl: "1 ćwiczenie",
+    uk: "1 вправа",
+    ur: "1 مشق",
+    tr: "1 alıştırma",
+    ar: "تمرين واحد"
+  },
+  "{n} Übungen": {
+    fr: "{n} exercices",
+    es: "{n} ejercicios",
+    it: "{n} esercizi",
+    pl: "{n} ćwiczeń",
+    uk: "{n} вправ",
+    ur: "{n} مشقیں",
+    tr: "{n} alıştırma",
+    ar: "{n} تمارين"
+  },
+  "Übung „{name}“ entfernt.": {
+    fr: "Exercice « {name} » supprimé.",
+    es: "Ejercicio «{name}» eliminado.",
+    it: "Esercizio «{name}» rimosso.",
+    pl: "Usunięto ćwiczenie „{name}”.",
+    uk: "Вправу «{name}» видалено.",
+    ur: "مشق «{name}» ہٹا دی گئی۔",
+    tr: "“{name}” alıştırması kaldırıldı.",
+    ar: "تمت إزالة التمرين «{name}»."
+  },
+  "Diese Übung ist im Entdecker-Modus ausgeblendet.": {
+    fr: "Cet exercice est masqué en mode Découverte.",
+    es: "Este ejercicio está oculto en el modo Explorador.",
+    it: "Questo esercizio è nascosto in modalità Esploratore.",
+    pl: "To ćwiczenie jest ukryte w trybie Odkrywcy.",
+    uk: "Ця вправа прихована в режимі Дослідника.",
+    ur: "یہ مشق ایکسپلورر موڈ میں چھپی ہوئی ہے۔",
+    tr: "Bu alıştırma Keşif Modu’nda gizlidir.",
+    ar: "هذا التمرين مخفي في وضع المستكشف."
+  },
+  "Zeit um – noch diese letzte Aufgabe.": {
+    fr: "Temps écoulé – termine simplement ce dernier exercice.",
+    es: "Tiempo cumplido: termina solo esta última tarea.",
+    it: "Tempo scaduto: completa solo quest’ultima prova.",
+    pl: "Czas minął — dokończ tylko to ostatnie zadanie.",
+    uk: "Час вийшов — заверш це останнє завдання.",
+    ur: "وقت ختم — بس یہ آخری سوال مکمل کریں۔",
+    tr: "Süre doldu — sadece bu son soruyu tamamla.",
+    ar: "انتهى الوقت — أكمل هذه المهمة الأخيرة فقط."
+  },
+  "Zeit um – nach dieser Aufgabe geht es weiter.": {
+    fr: "Temps écoulé – passage à la suite après cet exercice.",
+    es: "Tiempo cumplido: seguimos tras esta tarea.",
+    it: "Tempo scaduto: si passa oltre dopo questa prova.",
+    pl: "Czas minął — po tym zadaniu przejdziemy dalej.",
+    uk: "Час вийшов — після цього завдання перейдемо далі.",
+    ur: "وقت ختم — اس سوال کے بعد آگے بڑھیں گے۔",
+    tr: "Süre doldu — bu sorudan sonra devam edilecek.",
+    ar: "انتهى الوقت — سننتقل للجزء التالي بعد هذه المهمة."
+  },
+  "Teil {n}/{total}: {title} ({limit})": {
+    fr: "Partie {n}/{total} : {title} ({limit})",
+    es: "Parte {n}/{total}: {title} ({limit})",
+    it: "Parte {n}/{total}: {title} ({limit})",
+    pl: "Część {n}/{total}: {title} ({limit})",
+    uk: "Частина {n}/{total}: {title} ({limit})",
+    ur: "حصہ {n}/{total}: {title} ({limit})",
+    tr: "Bölüm {n}/{total}: {title} ({limit})",
+    ar: "الجزء {n}/{total}: {title} ({limit})"
+  },
+  "Die Übungen dieses Mixes sind im Entdecker-Modus ausgeblendet.": {
+    fr: "Les exercices de ce mix sont masqués en mode Découverte.",
+    es: "Los ejercicios de esta mezcla están ocultos en el modo Explorador.",
+    it: "Gli esercizi di questo mix sono nascosti in modalità Esploratore.",
+    pl: "Ćwiczenia z tego miksu są ukryte w trybie Odkrywcy.",
+    uk: "Вправи цього міксу приховані в режимі Дослідника.",
+    ur: "اس مکس کی مشقیں ایکسپلورر موڈ میں چھپی ہوئی ہیں۔",
+    tr: "Bu karışımdaki alıştırmalar Keşif Modu’nda gizlidir.",
+    ar: "تمارين هذه الخلطة مخفية في وضع المستكشف."
+  },
+  "{tasks} Aufgaben · {time}": {
+    fr: "{tasks} exercices · {time}",
+    es: "{tasks} tareas · {time}",
+    it: "{tasks} prove · {time}",
+    pl: "{tasks} zadań · {time}",
+    uk: "{tasks} завдань · {time}",
+    ur: "{tasks} سوالات · {time}",
+    tr: "{tasks} soru · {time}",
+    ar: "{tasks} مهام · {time}"
+  },
+  "{done} Aufgaben (alles auf Anhieb)": {
+    fr: "{done} exercices (tout du premier coup)",
+    es: "{done} tareas (todo a la primera)",
+    it: "{done} prove (tutto al primo tentativo)",
+    pl: "{done} zadań (wszystko za pierwszym razem)",
+    uk: "{done} завдань (усе з першої спроби)",
+    ur: "{done} سوالات (سب پہلی بار میں درست)",
+    tr: "{done} soru (hepsi ilk seferde)",
+    ar: "{done} مهام (الكل من المحاولة الأولى)"
+  },
+  "{done} Aufgaben": {
+    fr: "{done} exercices",
+    es: "{done} tareas",
+    it: "{done} prove",
+    pl: "{done} zadań",
+    uk: "{done} завдань",
+    ur: "{done} سوالات",
+    tr: "{done} soru",
+    ar: "{done} مهام"
+  },
+  "Mix beendet": {
+    fr: "Mix terminé",
+    es: "Mezcla terminada",
+    it: "Mix concluso",
+    pl: "Miks zakończony",
+    uk: "Мікс завершено",
+    ur: "مکس ختم",
+    tr: "Karışım tamamlandı",
+    ar: "انتهت الخلطة"
+  },
+  "Mix bearbeiten": {
+    fr: "Modifier le mix",
+    es: "Editar mezcla",
+    it: "Modifica mix",
+    pl: "Edytuj miks",
+    uk: "Редагувати мікс",
+    ur: "مکس میں ترمیم کریں",
+    tr: "Karışımı düzenle",
+    ar: "تعديل الخلطة"
+  },
+  "Neuer Mix": {
+    fr: "Nouveau mix",
+    es: "Nueva mezcla",
+    it: "Nuovo mix",
+    pl: "Nowy miks",
+    uk: "Новий мікс",
+    ur: "نیا مکس",
+    tr: "Yeni karışım",
+    ar: "خلطة جديدة"
+  },
+  "Maximal {n} Übungen pro Mix möglich.": {
+    fr: "Maximum {n} exercices par mix.",
+    es: "Máximo {n} ejercicios por mezcla.",
+    it: "Massimo {n} esercizi per mix.",
+    pl: "Maksymalnie {n} ćwiczeń w jednym miksie.",
+    uk: "Максимум {n} вправ в одному міксі.",
+    ur: "ایک مکس میں زیادہ سے زیادہ {n} مشقیں ممکن ہیں۔",
+    tr: "Bir karışımda en fazla {n} alıştırma olabilir.",
+    ar: "الحد الأقصى {n} تمارين لكل خلطة."
+  },
+  "Noch keine Übungen in der Reihe – wähle unten gemerkte Übungen oder eine Übung aus dem Katalog aus.": {
+    fr: "Aucun exercice dans la séquence — choisis ci-dessous tes exercices mémorisés ou un exercice du catalogue.",
+    es: "Aún no hay ejercicios en la secuencia: elige abajo tus ejercicios guardados o uno del catálogo.",
+    it: "Nessun esercizio nella sequenza: scegli qui sotto gli esercizi salvati o uno dal catalogo.",
+    pl: "Brak ćwiczeń w serii — wybierz poniżej zapisane ćwiczenia lub ćwiczenie z katalogu.",
+    uk: "У ланцюжку ще немає вправ — обери нижче збережені вправи або вправу з каталогу.",
+    ur: "اس سلسلے میں ابھی کوئی مشق نہیں — نیچے محفوظ مشقوں یا کیٹلاگ میں سے منتخب کریں۔",
+    tr: "Seride henüz alıştırma yok — aşağıdan kaydettiklerini veya katalogdan bir alıştırma seç.",
+    ar: "لا توجد تمارين في السلسلة بعد — اختر أدناه من تمارينك المحفوظة أو من الدليل."
+  },
+  "Min.": {
+    fr: "Min",
+    es: "Min",
+    it: "Min",
+    pl: "Min",
+    uk: "Хв",
+    ur: "منٹ",
+    tr: "Dk",
+    ar: "دقيقة"
+  },
+  "Nach oben": {
+    fr: "Monter",
+    es: "Subir",
+    it: "Sposta su",
+    pl: "Przesuń w górę",
+    uk: "Перемістити вгору",
+    ur: "اوپر لے جائیں",
+    tr: "Yukarı taşı",
+    ar: "تحريك للأعلى"
+  },
+  "Nach unten": {
+    fr: "Descendre",
+    es: "Bajar",
+    it: "Sposta giù",
+    pl: "Przesuń w dół",
+    uk: "Перемістити вниз",
+    ur: "نیچے لے جائیں",
+    tr: "Aşağı taşı",
+    ar: "تحريك للأسفل"
+  },
+  "Schritt entfernen": {
+    fr: "Retirer l’étape",
+    es: "Quitar paso",
+    it: "Rimuovi passaggio",
+    pl: "Usuń krok",
+    uk: "Видалити крок",
+    ur: "مرحلہ ہٹائیں",
+    tr: "Adımı kaldır",
+    ar: "إزالة الخطوة"
+  },
+  "Weniger": {
+    fr: "Moins",
+    es: "Menos",
+    it: "Meno",
+    pl: "Mniej",
+    uk: "Менше",
+    ur: "کم",
+    tr: "Azalt",
+    ar: "أقل"
+  },
+  "Mehr": {
+    fr: "Plus",
+    es: "Más",
+    it: "Più",
+    pl: "Więcej",
+    uk: "Більше",
+    ur: "زیادہ",
+    tr: "Artır",
+    ar: "أكثر"
+  },
+  "Aufgabe": {
+    fr: "exercice",
+    es: "tarea",
+    it: "prova",
+    pl: "zadanie",
+    uk: "завдання",
+    ur: "سوال",
+    tr: "soru",
+    ar: "مهمة"
+  },
+  "Art der Begrenzung": {
+    fr: "Type de limite",
+    es: "Tipo de límite",
+    it: "Tipo di limite",
+    pl: "Rodzaj limitu",
+    uk: "Тип обмеження",
+    ur: "حد کی قسم",
+    tr: "Sınır türü",
+    ar: "نوع الحد"
+  },
+  "Gesamt: {summary}": {
+    fr: "Total : {summary}",
+    es: "Total: {summary}",
+    it: "Totale: {summary}",
+    pl: "Razem: {summary}",
+    uk: "Разом: {summary}",
+    ur: "کل: {summary}",
+    tr: "Toplam: {summary}",
+    ar: "المجموع: {summary}"
+  },
+  "Änderungen speichern": {
+    fr: "Enregistrer les modifications",
+    es: "Guardar cambios",
+    it: "Salva modifiche",
+    pl: "Zapisz zmiany",
+    uk: "Зберегти зміни",
+    ur: "تبدیلیاں محفوظ کریں",
+    tr: "Değişiklikleri kaydet",
+    ar: "حفظ التغييرات"
+  },
+  "Mix speichern": {
+    fr: "Enregistrer le mix",
+    es: "Guardar mezcla",
+    it: "Salva mix",
+    pl: "Zapisz miks",
+    uk: "Зберегти мікс",
+    ur: "مکس محفوظ کریں",
+    tr: "Karışımı kaydet",
+    ar: "حفظ الخلطة"
+  },
+  "Füge zuerst mindestens eine Übung zur Reihe hinzu.": {
+    fr: "Ajoute d’abord au moins un exercice à la séquence.",
+    es: "Añade primero al menos un ejercicio a la secuencia.",
+    it: "Aggiungi prima almeno un esercizio alla sequenza.",
+    pl: "Najpierw dodaj co najmniej jedno ćwiczenie do serii.",
+    uk: "Спочатку додай принаймні одну вправу до ланцюжка.",
+    ur: "پہلے سلسلے میں کم از کم ایک مشق شامل کریں۔",
+    tr: "Önce seriye en az bir alıştırma ekle.",
+    ar: "أضف تمرينًا واحدًا على الأقل إلى السلسلة أولًا."
+  },
+  "{first} + {n} weitere": {
+    fr: "{first} + {n} autre(s)",
+    es: "{first} + {n} más",
+    it: "{first} + altri {n}",
+    pl: "{first} + {n} więcej",
+    uk: "{first} + ще {n}",
+    ur: "{first} + {n} مزید",
+    tr: "{first} + {n} diğer",
+    ar: "{first} + {n} أخرى"
+  },
+  "Mix gespeichert": {
+    fr: "Mix enregistré",
+    es: "Mezcla guardada",
+    it: "Mix salvato",
+    pl: "Miks zapisany",
+    uk: "Мікс збережено",
+    ur: "مکس محفوظ ہو گیا",
+    tr: "Karışım kaydedildi",
+    ar: "تم حفظ الخلطة"
+  },
+  "Mix „{name}“ erstellt": {
+    fr: "Mix « {name} » créé",
+    es: "Mezcla «{name}» creada",
+    it: "Mix «{name}» creato",
+    pl: "Utworzono miks „{name}”",
+    uk: "Мікс «{name}» створено",
+    ur: "مکس «{name}» بنایا گیا",
+    tr: "“{name}” karışımı oluşturuldu",
+    ar: "تم إنشاء الخلطة «{name}»"
+  },
+  "Schnellstart ist auf der Startseite ausgeblendet – deine Übe-Mixe und gemerkten Übungen kannst du hier trotzdem jederzeit starten.": {
+    fr: "Le démarrage rapide est masqué sur l’accueil — tu peux quand même lancer tes mix et exercices mémorisés ici à tout moment.",
+    es: "El inicio rápido está oculto en la pantalla principal, pero aquí puedes iniciar tus mezclas y ejercicios guardados en cualquier momento.",
+    it: "L’avvio rapido è nascosto nella schermata iniziale, ma qui puoi avviare in qualsiasi momento i tuoi mix ed esercizi salvati.",
+    pl: "Szybki start jest ukryty na ekranie głównym — tutaj nadal możesz w każdej chwili uruchomić swoje miksy i zapisane ćwiczenia.",
+    uk: "Швидкий старт приховано на головній сторінці — але тут ти завжди можеш запустити свої мікси та збережені вправи.",
+    ur: "ہوم اسکرین پر فوری آغاز چھپا ہوا ہے — آپ یہاں سے اپنے مکس اور محفوظ مشقیں کسی بھی وقت شروع کر سکتے ہیں۔",
+    tr: "Hızlı başlat ana sayfada gizli — yine de karışımlarını ve kaydettiğin alıştırmaları buradan istediğin zaman başlatabilirsin.",
+    ar: "البدء السريع مخفي في الشاشة الرئيسية — ومع ذلك يمكنك تشغيل خلطاتك وتمارينك المحفوظة من هنا في أي وقت."
+  },
+  "Zeigt bis zu 3 deiner eigenen Übe-Mixe direkt auf der Startseite.": {
+    fr: "Affiche jusqu’à 3 de tes propres mix directement sur l’accueil.",
+    es: "Muestra hasta 3 de tus propias mezclas directamente en la pantalla principal.",
+    it: "Mostra fino a 3 dei tuoi mix direttamente nella schermata iniziale.",
+    pl: "Pokazuje do 3 Twoich własnych miksów bezpośrednio na ekranie głównym.",
+    uk: "Показує до 3 твоїх власних міксів просто на головній сторінці.",
+    ur: "ہوم اسکرین پر براہِ راست آپ کے اپنے 3 تک مشقی مکس دکھاتا ہے۔",
+    tr: "Kendi çalışma karmalarından en fazla 3 tanesini doğrudan ana sayfada gösterir.",
+    ar: "يعرض حتى 3 من خلطاتك الخاصة مباشرة على الشاشة الرئيسية."
+  },
+  "Übung entfernen": {
+    fr: "Supprimer l’exercice",
+    es: "Eliminar ejercicio",
+    it: "Rimuovi esercizio",
+    pl: "Usuń ćwiczenie",
+    uk: "Видалити вправу",
+    ur: "مشق ہٹائیں",
+    tr: "Alıştırmayı kaldır",
+    ar: "إزالة التمرين"
+  },
+  "Noch keine eigenen Mixe – verbinde unten mehrere Übungen zu deiner ersten Übungsreihe.": {
+    fr: "Aucun mix pour l’instant — combine plusieurs exercices ci-dessous pour créer ta première séquence.",
+    es: "Aún no tienes mezclas: combina varios ejercicios abajo para crear tu primera secuencia.",
+    it: "Nessun mix ancora — collega qui sotto più esercizi nella tua prima sequenza.",
+    pl: "Nie masz jeszcze własnych miksów — połącz poniżej kilka ćwiczeń w swoją pierwszą serię.",
+    uk: "Ще немає власних міксів — об’єднай кілька вправ нижче у свій перший ланцюжок.",
+    ur: "ابھی تک کوئی ذاتی مکس نہیں — نیچے متعدد مشقوں کو جوڑ کر اپنا پہلا سلسلہ بنائیں۔",
+    tr: "Henüz kendi karışımın yok — aşağıda birden fazla alıştırmayı birleştirerek ilk serini oluştur.",
+    ar: "لا توجد خلطات خاصة بك بعد — ادمج عدة تمارين أدناه لإنشاء أول سلسلة تدريب."
+  },
+  "Noch keine Übungen gemerkt – tippe in einer Übung oben rechts auf das Teilen-Symbol und wähle „Übung merken“.": {
+    fr: "Aucun exercice mémorisé — touche l’icône de partage en haut à droite d’un exercice puis choisis « Mémoriser l’exercice ».",
+    es: "Aún no hay ejercicios guardados: toca el icono de compartir arriba a la derecha en un ejercicio y elige «Guardar ejercicio».",
+    it: "Nessun esercizio salvato: tocca l’icona di condivisione in alto a destra in un esercizio e scegli «Salva esercizio».",
+    pl: "Brak zapisanych ćwiczeń — dotknij ikony udostępniania w prawym górnym rogu ćwiczenia i wybierz „Zapisz ćwiczenie”.",
+    uk: "Ще немає збережених вправ — натисни значок «Поділитися» вгорі праворуч у вправі та обери «Зберегти вправу».",
+    ur: "ابھی تک کوئی مشق محفوظ نہیں — کسی مشق میں اوپر دائیں جانب شیئر آئیکن پر ٹیپ کریں اور «مشق محفوظ کریں» منتخب کریں۔",
+    tr: "Henüz kaydedilmiş alıştırma yok — bir alıştırmada sağ üstteki paylaş simgesine dokun ve «Alıştırmayı kaydet» seçeneğini seç.",
+    ar: "لا توجد تمارين محفوظة بعد — اضغط على أيقونة المشاركة أعلى يسار التمرين واختر «حفظ التمرين»."
+  },
+  "Bereits gemerkt": {
+    fr: "Déjà mémorisé",
+    es: "Ya guardado",
+    it: "Già salvato",
+    pl: "Już zapisano",
+    uk: "Уже збережено",
+    ur: "پہلے سے محفوظ",
+    tr: "Zaten kaydedildi",
+    ar: "محفوظ بالفعل"
+  },
+  "Übung merken": {
+    fr: "Mémoriser l’exercice",
+    es: "Guardar ejercicio",
+    it: "Salva esercizio",
+    pl: "Zapisz ćwiczenie",
+    uk: "Зберегти вправу",
+    ur: "مشق محفوظ کریں",
+    tr: "Alıştırmayı kaydet",
+    ar: "حفظ التمرين"
+  },
+  "Übung gemerkt": {
+    fr: "Exercice mémorisé",
+    es: "Ejercicio guardado",
+    it: "Esercizio salvato",
+    pl: "Ćwiczenie zapisane",
+    uk: "Вправу збережено",
+    ur: "مشق محفوظ ہو گئی",
+    tr: "Alıştırma kaydedildi",
+    ar: "تم حفظ التمرين"
+  },
+  "Diese Übung ist bereits gemerkt.": {
+    fr: "Cet exercice est déjà mémorisé.",
+    es: "Este ejercicio ya está guardado.",
+    it: "Questo esercizio è già salvato.",
+    pl: "To ćwiczenie jest już zapisane.",
+    uk: "Цю вправу вже збережено.",
+    ur: "یہ مشق پہلے سے محفوظ ہے۔",
+    tr: "Bu alıştırma zaten kaydedilmiş.",
+    ar: "هذا التمرين محفوظ بالفعل."
+  },
+  "Übung gemerkt – unter Konto → Schnellstart & Mixe verfügbar": {
+    fr: "Exercice mémorisé — disponible dans Compte → Démarrage rapide & Mix",
+    es: "Ejercicio guardado — disponible en Cuenta → Inicio rápido y mezclas",
+    it: "Esercizio salvato — disponibile in Account → Avvio rapido e mix",
+    pl: "Ćwiczenie zapisane — dostępne w Konto → Szybki start i miksy",
+    uk: "Вправу збережено — доступна в Профіль → Швидкий старт і мікси",
+    ur: "مشق محفوظ ہو گئی — اکاؤنٹ → فوری آغاز اور مکس میں دستیاب ہے",
+    tr: "Alıştırma kaydedildi — Hesap → Hızlı Başlat ve Karmalar altında hazır",
+    ar: "تم حفظ التمرين — متاح في الحساب ← البدء السريع والخلطات"
+  },
+  "Hausaufgabe lokal gemerkt": {
+    fr: "Devoir mémorisé localement",
+    es: "Tarea guardada en local",
+    it: "Compito salvato in locale",
+    pl: "Zadanie zapisane lokalnie",
+    uk: "Домашнє завдання збережено локально",
+    ur: "ہوم ورک مقامی طور پر محفوظ ہو گیا",
+    tr: "Ödev yerel olarak kaydedildi",
+    ar: "تم حفظ الواجب محليًا"
+  },
+  "Übung lokal gemerkt": {
+    fr: "Exercice mémorisé localement",
+    es: "Ejercicio guardado en local",
+    it: "Esercizio salvato in locale",
+    pl: "Ćwiczenie zapisane lokalnie",
+    uk: "Вправу збережено локально",
+    ur: "مشق مقامی طور پر محفوظ ہو گئی",
+    tr: "Alıştırma yerel olarak kaydedildi",
+    ar: "تم حفظ التمرين محليًا"
+  },
+  "{name} geschafft!": {
+    fr: "{name} terminé !",
+    es: "¡{name} completado!",
+    it: "{name} completato!",
+    pl: "{name} ukończony!",
+    uk: "{name} виконано!",
+    ur: "{name} مکمل!",
+    tr: "{name} tamamlandı!",
+    ar: "أنجزت {name}!"
+  },
+  "Mix geschafft!": {
+    fr: "Mix terminé !",
+    es: "¡Mezcla completada!",
+    it: "Mix completato!",
+    pl: "Miks ukończony!",
+    uk: "Мікс виконано!",
+    ur: "مکس مکمل!",
+    tr: "Karışım tamamlandı!",
+    ar: "أنجزت الخلطة!"
+  },
+  "Fertig": {
+    fr: "Terminé",
+    es: "Listo",
+    it: "Fatto",
+    pl: "Gotowe",
+    uk: "Готово",
+    ur: "مکمل",
+    tr: "Bitti",
+    ar: "تم"
+  },
+  "Fertig für heute": {
+    fr: "Terminé pour aujourd’hui",
+    es: "Listo por hoy",
+    it: "Fatto per oggi",
+    pl: "Gotowe na dziś",
+    uk: "На сьогодні готово",
+    ur: "آج کے لیے کافی",
+    tr: "Bugünlük tamam",
+    ar: "انتهيت لليوم"
+  },
+  "Mix wiederholen": {
+    fr: "Refaire ce mix",
+    es: "Repetir mezcla",
+    it: "Ripeti mix",
+    pl: "Powtórz miks",
+    uk: "Повторити мікс",
+    ur: "مکس دہرائیں",
+    tr: "Karışımı tekrarla",
+    ar: "إعادة الخلطة"
+  },
+  "Noch eine Runde": {
+    fr: "Encore une session",
+    es: "Otra ronda",
+    it: "Un altro giro",
+    pl: "Jeszcze jedna runda",
+    uk: "Ще одне коло",
+    ur: "ایک اور دور",
+    tr: "Bir tur daha",
+    ar: "جولة أخرى"
   }
 });

@@ -24475,17 +24475,119 @@ html.is-pinch-zoomed .view-container {
   max-width: 440px;
 }
 
+.homework-modal-header {
+  gap: 0.5rem;
+}
+
+.homework-header-actions {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.homework-info-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background-color: var(--surface-soft);
+  color: var(--raccoon-mid);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+
+.homework-info-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .homework-info-btn:hover {
+    background-color: var(--surface-hover);
+    color: var(--raccoon-dark);
+  }
+}
+
+.homework-info-btn:active {
+  transform: scale(0.94);
+}
+
+.homework-info-btn.is-active {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+  color: var(--sage-strong);
+}
+
 .homework-modal-body {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.8rem;
+}
+
+.homework-info-panel {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 0.72rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
 }
 
 .homework-modal-intro {
   margin: 0;
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: var(--raccoon-muted);
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: var(--raccoon-mid);
+}
+
+.homework-save-exercise-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--sage-strong);
+  color: var(--on-strong-accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0.74rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.homework-save-exercise-btn svg {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .homework-save-exercise-btn:not(:disabled):hover {
+    opacity: 0.93;
+  }
+}
+
+.homework-save-exercise-btn:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+.homework-save-exercise-btn.is-saved,
+.homework-save-exercise-btn:disabled {
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+  border-color: var(--sage);
+  box-shadow: none;
+  cursor: default;
 }
 
 .homework-summary-card {
@@ -29734,6 +29836,410 @@ button.account-row:focus-visible {
 
 #viewSpace .account-mix-row {
   gap: 0.6rem;
+}
+
+.account-subsec-head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0.35rem;
+  padding: 0 0.15rem;
+}
+
+.account-subsec-title {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--raccoon-mid);
+  letter-spacing: 0.01em;
+}
+
+.mix-tile-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.mix-step-count-badge {
+  position: absolute;
+  bottom: -4px;
+  inset-inline-end: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background-color: var(--sage-strong);
+  color: var(--on-strong-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 18px;
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--surface-card);
+}
+
+.mix-chain-flow-line {
+  font-size: 0.74rem;
+  color: var(--raccoon-muted);
+  opacity: 0.92;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Mix-Builder im Konto-Blatt ---------- */
+.mix-builder-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mix-builder-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mix-builder-total-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.55rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+  font-size: 0.74rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.mix-builder-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mix-builder-empty,
+.mix-builder-hint {
+  margin: 0;
+  padding: 0.72rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-soft);
+  border: 1px dashed var(--border-strong);
+  color: var(--raccoon-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.mix-step-card {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 0.68rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mix-step-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.mix-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+.mix-step-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.mix-step-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  line-height: 1.25;
+}
+
+.mix-step-sub {
+  font-size: 0.75rem;
+  color: var(--raccoon-muted);
+  line-height: 1.3;
+}
+
+.mix-step-order-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  flex-shrink: 0;
+}
+
+.mix-step-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background-color: var(--surface-card);
+  color: var(--raccoon-mid);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+}
+
+.mix-step-icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.mix-step-icon-btn.is-danger {
+  color: var(--status-err-text);
+}
+
+@media (hover: hover) {
+  .mix-step-icon-btn:not(:disabled):hover {
+    background-color: var(--surface-hover);
+    color: var(--raccoon-dark);
+  }
+  .mix-step-icon-btn.is-danger:not(:disabled):hover {
+    color: var(--status-err-text);
+  }
+}
+
+.mix-step-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mix-step-type-seg {
+  display: inline-grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 3px;
+  border-radius: 10px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  gap: 2px;
+}
+
+.mix-step-seg-btn {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--raccoon-mid);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 0.32rem 0.62rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.mix-step-seg-btn.active {
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.mix-step-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+  padding: 2px 4px;
+}
+
+.mix-step-stepper-btn {
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 7px;
+  background-color: var(--surface-soft);
+  color: var(--raccoon-dark);
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mix-step-stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .mix-step-stepper-btn:not(:disabled):hover {
+    background-color: var(--surface-hover);
+  }
+}
+
+.mix-step-stepper-val {
+  min-width: 5.4rem;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  white-space: nowrap;
+}
+
+.mix-step-stepper-val small {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.mix-saved-pick-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-inline-end: 2px;
+}
+
+.mix-saved-pick-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.52rem 0.65rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background-color: var(--surface-card);
+  color: var(--raccoon-dark);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.mix-saved-pick-row:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .mix-saved-pick-row:not(:disabled):hover {
+    background-color: var(--surface-soft);
+    border-color: var(--sage);
+  }
+}
+
+.mix-saved-pick-row:not(:disabled):active {
+  transform: scale(0.99);
+}
+
+.mix-saved-pick-row .account-row-tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.mix-saved-pick-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.08rem;
+}
+
+.mix-saved-pick-title {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  line-height: 1.25;
+}
+
+.mix-saved-pick-sub {
+  font-size: 0.74rem;
+  color: var(--raccoon-muted);
+  line-height: 1.25;
+}
+
+.mix-saved-pick-add {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mix-catalog-disclosure {
+  border-top: 1px solid var(--border-soft);
+  padding-top: 0.75rem;
+}
+
+.mix-catalog-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.58rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background-color: var(--surface-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mix-catalog-chevron {
+  flex-shrink: 0;
+  color: var(--raccoon-muted);
+  transition: transform 0.16s ease;
+}
+
+.mix-catalog-toggle-btn.is-open .mix-catalog-chevron {
+  transform: rotate(180deg);
+}
+
+.mix-catalog-panel {
+  margin-top: 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mix-add-catalog-btn {
+  align-self: flex-start;
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+  border-color: var(--sage);
+  font-weight: 800;
 }
 
 #viewSpace .ach-body {
@@ -37601,7 +38107,7 @@ button.account-row:focus-visible {
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-sec-info-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill) {
+    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill) {
     position: relative;
   }
 
@@ -37610,7 +38116,7 @@ button.account-row:focus-visible {
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-sec-info-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill)::before {
+    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill)::before {
     content: "";
     position: absolute;
     top: 50%;

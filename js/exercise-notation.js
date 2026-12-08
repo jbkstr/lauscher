@@ -371,6 +371,9 @@ function advanceNotationPhraseKeyIfNeeded(ex) {
 
 function shiftAndAdvanceNotationQueue(ex, feedbackKind, stageSub, stageMain, stageDesc, keyBtn) {
   if (!ex) return;
+  if (typeof handlePracticeMixNotationAdvance === "function" && handlePracticeMixNotationAdvance(ex, feedbackKind)) {
+    return;
+  }
   cancelNotationChordAdvance(ex);
   ex.chordFoundPcs = [];
   ex.grandFoundMidis = [];
@@ -942,6 +945,7 @@ function skipNotationSymbol() {
     generateExercise();
     return;
   }
+  if (typeof notePracticeMixSkipped === "function") notePracticeMixSkipped(ex);
   const target = ex.targetItem;
   resetExerciseStreakOnAttempt(ex);
   if (ex.reviewScope && ex.reviewKey) {

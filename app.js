@@ -32,7 +32,7 @@ const _pwaUpdateState = {
 function canApplyPwaUpdateNow() {
   if (typeof state !== "undefined" && state) {
     if (state.currentView && state.currentView !== "home") return false;
-    if (state.exam?.active || state.dailyRound?.active) return false;
+    if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
     if (state.isPlaying || state.metronome?.running) return false;
   }
   if (typeof _tuner === "object" && _tuner && (_tuner.running || _tuner.starting)) return false;
@@ -303,39 +303,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("mixModeSelect")?.addEventListener("change", () => {
     populateMixCreatorControls();
   });
-  // Konto-Blatt (Profil bearbeiten, Sammlung, Prüfungsverlauf, neuer Mix, Farb-Editor)
+  // Konto-Blatt (Profil bearbeiten, Sammlung, Prüfungsverlauf, Mix-Builder, Farb-Editor)
   initAccountSheet();
-  document.getElementById("mixCreateSaveBtn")?.addEventListener("click", () => {
-    const title = document.getElementById("mixNameInput")?.value || "";
-    const mode = document.getElementById("mixModeSelect")?.value || "cadence";
-    const level = document.getElementById("mixLevelSelect")?.value || 1;
-    const bpm = parseInt(document.getElementById("mixBpmSelect")?.value || "0", 10);
-    const created = sanitizeMixEntry({
-      id: `mix_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-      title: title,
-      mode: mode,
-      level: level,
-      melodyRange: mode === "melody" ? level : "do-fa",
-      bpm: bpm
-    });
-    if (created) {
-      state.profile.mixes = [created, ...(state.profile.mixes || [])].slice(0, 16);
-      saveUserProfile(state.profile);
-      renderProfileMixes();
-      if (typeof recordAchievementEvent === "function") {
-        recordAchievementEvent({ type: "personal-style" });
-      }
-      if (document.getElementById("mixNameInput")) document.getElementById("mixNameInput").value = "";
-      if (String(_openProfileDropdownKey || "").startsWith("mix-")) {
-        _openProfileDropdownKey = null;
-      }
-      renderMixCreatorDropdowns();
-      closeAccountSheet();
-    }
+  document.getElementById("mixToggleCreateBtn")?.addEventListener("click", () => {
+    if (typeof openMixEditor === "function") openMixEditor(null);
+    else openAccountSheet("mix");
   });
-  document.getElementById("mixSaveCurrentBtn")?.addEventListener("click", () => {
-    if (captureCurrentExerciseAsMix()) closeAccountSheet();
-  });
+  if (typeof initPracticeMixControls === "function") initPracticeMixControls();
 
   // Nutzer-Reiter: Eigene Themes (3 Speicherplätze) & RGBA Color-Picker
   document.querySelectorAll("[data-editor-slot]").forEach(btn => {
@@ -644,7 +618,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setPlayCorrectAnswerAudioPreference(!(state.settings.playCorrectAnswerAudio !== false));
   });
   document.getElementById("listenOnlyBtn")?.addEventListener("click", () => {
-    if (state.exam?.active || state.dailyRound?.active || isNotationSymbolsMode(state.currentExercise?.type)) return;
+    if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active || isNotationSymbolsMode(state.currentExercise?.type)) return;
     setListenOnlyMode(!state.listenOnly.active);
   });
 
@@ -699,6 +673,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     stopPlayback();
     if (typeof noteDailyRoundSkipped === "function") noteDailyRoundSkipped(state.currentExercise);
+    if (typeof notePracticeMixSkipped === "function") notePracticeMixSkipped(state.currentExercise);
     generateExercise();
     if (state.settings.mode === "solfege" || state.settings.mode === "melody" || state.settings.mode === "rhythm-dictation" || isSingMatchMode(state.settings.mode)) {
       playSequence();

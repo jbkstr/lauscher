@@ -587,20 +587,24 @@ function buildHomeworkPayloadFromCurrentExercise() {
 
 function buildHomeworkPayloadFromMix(mix) {
   if (!mix || typeof mix !== "object") return null;
+  const source = Array.isArray(mix.steps) && mix.steps.length > 0 ? mix.steps[0] : mix;
   const localizedTitle = typeof getLocalizedMixTitle === "function" ? getLocalizedMixTitle(mix) : (mix.title || "");
-  const defaultModeLabel = typeof getLocalizedMixModeLabel === "function" ? getLocalizedMixModeLabel(mix.mode) : "";
+  const defaultModeLabel = typeof getLocalizedMixModeLabel === "function" ? getLocalizedMixModeLabel(source.mode) : "";
   const title = localizedTitle && localizedTitle !== defaultModeLabel ? localizedTitle : "";
   return sanitizeHomeworkPayload({
-    mode: mix.mode,
-    level: mix.level,
-    title,
-    bpm: mix.bpm,
-    melodyRange: mix.melodyRange,
-    melodyKeyMode: mix.melodyKeyMode,
-    melodyOctaveMode: mix.melodyOctaveMode,
-    melodyStyle: mix.melodyStyle,
-    melodyPulse: mix.melodyPulse,
-    notationKeyMode: mix.notationKeyMode
+    ...source,
+    title
+  });
+}
+
+function buildHomeworkPayloadFromSavedExercise(entry) {
+  if (!entry || typeof entry !== "object") return null;
+  const localizedTitle = typeof getSavedExerciseDisplayTitle === "function" ? getSavedExerciseDisplayTitle(entry) : (entry.title || "");
+  const defaultModeLabel = typeof getHomeworkModeDisplayName === "function" ? getHomeworkModeDisplayName(entry.mode) : "";
+  const title = localizedTitle && localizedTitle !== defaultModeLabel ? localizedTitle : "";
+  return sanitizeHomeworkPayload({
+    ...entry,
+    title
   });
 }
 
@@ -917,29 +921,12 @@ function applyHomeworkConfigAndLaunch(hw) {
 
 function saveHomeworkAsProfileMix(hw) {
   const clean = sanitizeHomeworkPayload(hw);
-  if (!clean || !Object.prototype.hasOwnProperty.call(MIX_MODE_CATALOG, clean.mode)) return null;
-  if (!state.profile) state.profile = createDefaultProfile();
-
-  const title = clean.title || getHomeworkModeDisplayName(clean.mode);
-  const entry = sanitizeMixEntry({
-    id: `mix_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-    title,
-    mode: clean.mode,
-    level: clean.level,
-    melodyRange: clean.melodyRange || (clean.mode === "melody" ? clean.level : "do-fa"),
-    melodyKeyMode: clean.melodyKeyMode || "fixed",
-    melodyOctaveMode: clean.melodyOctaveMode || "single",
-    melodyStyle: clean.melodyStyle || "steady",
-    melodyPulse: clean.melodyPulse !== false,
-    notationKeyMode: clean.notationKeyMode || "none",
-    bpm: clean.bpm || 0
-  });
-  if (!entry) return null;
-
-  state.profile.mixes = [entry, ...(state.profile.mixes || [])].slice(0, 16);
-  saveUserProfile(state.profile);
-  if (typeof renderProfileMixes === "function") renderProfileMixes();
-  return entry;
+  if (!clean) return null;
+  if (typeof saveExerciseToProfile === "function") {
+    const res = saveExerciseToProfile(clean, { title: clean.title || "" });
+    return res?.entry || null;
+  }
+  return null;
 }
 
 function clearHomeworkUrlHash() {
@@ -1015,11 +1002,21 @@ function syncHomeworkRoleCopy() {
     const txt = getText(
       key,
       asTeacher
-        ? "Lass deine Schülerin oder deinen Schüler den QR-Code scannen oder schicke den Link – er öffnet genau diese Übung mit den aktuellen Einstellungen, ganz ohne Konto oder Server."
-        : "Teile den QR-Code oder schicke den Link – er öffnet genau diese Übung mit den aktuellen Einstellungen, ganz ohne Konto oder Server."
+        ? "Teilen (Link & QR-Code): Lass deine Schülerin oder deinen Schüler den QR-Code scannen oder schicke den Link – er öffnet genau diese Übung mit den aktuellen Einstellungen, ganz ohne Konto oder Server."
+        : "Teilen (Link & QR-Code): Andere können den QR-Code scannen oder deinen Direktlink öffnen – die Übung startet dann exakt mit diesen Einstellungen, ganz ohne Konto oder Server."
     );
     if (typeof setElementLocalizedText === "function") setElementLocalizedText(shareIntroEl, txt);
     else shareIntroEl.textContent = txt;
+  }
+
+  const saveIntroEl = document.getElementById("homeworkShareSaveIntro");
+  if (saveIntroEl) {
+    const txt = getText(
+      "homework.saveIntro",
+      "Übung merken (lokal speichern): Sichert genau diese Übung auf deinem Gerät. Unter Konto → Schnellstart & Mixe kannst du sie jederzeit einzeln starten oder mit anderen Übungen zu einer eigenen Übungsreihe verbinden."
+    );
+    if (typeof setElementLocalizedText === "function") setElementLocalizedText(saveIntroEl, txt);
+    else saveIntroEl.textContent = txt;
   }
 
   const startHeadingEl = document.getElementById("homeworkStartHeading");
@@ -1039,11 +1036,40 @@ function syncExerciseHomeworkButtonVisibility() {
   btn.classList.toggle("hidden", !visible);
 }
 
+function setHomeworkShareInfoExpanded(expanded) {
+  const btn = document.getElementById("homeworkShareInfoBtn");
+  const panel = document.getElementById("homeworkShareInfoPanel");
+  const isOpen = Boolean(expanded);
+  if (btn) {
+    btn.setAttribute("aria-expanded", String(isOpen));
+    btn.classList.toggle("is-active", isOpen);
+  }
+  if (panel) {
+    panel.classList.toggle("hidden", !isOpen);
+  }
+}
+
+function syncHomeworkShareSaveButton(hw) {
+  const btn = document.getElementById("homeworkShareSaveBtn");
+  const labelEl = document.getElementById("homeworkShareSaveBtnLabel");
+  if (!btn) return;
+  const alreadySaved = Boolean(hw && typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(hw));
+  btn.disabled = alreadySaved;
+  btn.classList.toggle("is-saved", alreadySaved);
+  const text = alreadySaved
+    ? `✓ ${tr("Bereits gemerkt", "Already saved")}`
+    : ((typeof getStaticI18nText === "function" ? getStaticI18nText("homework.saveExerciseBtn") : "") || tr("Übung merken", "Save exercise"));
+  if (labelEl) labelEl.textContent = text;
+  else btn.textContent = text;
+}
+
 function openHomeworkShareModal(payload = null) {
   const hw = sanitizeHomeworkPayload(payload || buildHomeworkPayloadFromCurrentExercise());
   if (!hw) return;
   _activeHomeworkShareData = hw;
   syncHomeworkRoleCopy();
+  setHomeworkShareInfoExpanded(false);
+  syncHomeworkShareSaveButton(hw);
 
   const url = buildHomeworkShareUrl(hw);
   const titleEl = document.getElementById("homeworkShareSummaryTitle");
@@ -1087,6 +1113,13 @@ function openHomeworkShareForMix(mixId) {
   const mix = (state.profile?.mixes || []).find(m => m.id === mixId);
   if (!mix) return;
   const payload = buildHomeworkPayloadFromMix(mix);
+  if (payload) openHomeworkShareModal(payload);
+}
+
+function openHomeworkShareForSavedExercise(savedId) {
+  const entry = (state.profile?.savedExercises || []).find(e => e.id === savedId);
+  if (!entry) return;
+  const payload = buildHomeworkPayloadFromSavedExercise(entry);
   if (payload) openHomeworkShareModal(payload);
 }
 
@@ -1160,10 +1193,12 @@ function openHomeworkStartModal(hw) {
     chipsEl.innerHTML = chips.map(c => `<span class="homework-chip">${escapeHtml(c)}</span>`).join("");
   }
   if (saveMixBtn) {
-    const canSaveMix = Object.prototype.hasOwnProperty.call(MIX_MODE_CATALOG, clean.mode);
-    saveMixBtn.classList.toggle("hidden", !canSaveMix);
-    saveMixBtn.disabled = false;
-    saveMixBtn.textContent = tr("Als Übe-Mix speichern", "Save as practice mix");
+    const alreadySaved = typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(clean);
+    saveMixBtn.classList.remove("hidden");
+    saveMixBtn.disabled = alreadySaved;
+    saveMixBtn.textContent = alreadySaved
+      ? `✓ ${tr("Bereits gemerkt", "Already saved")}`
+      : ((typeof getStaticI18nText === "function" ? getStaticI18nText("homework.saveExerciseBtn") : "") || tr("Übung merken", "Save exercise"));
   }
 
   setModalVisibility("homeworkStart");
@@ -1202,6 +1237,36 @@ function initHomeworkControls() {
   document.getElementById("closeHomeworkShareBtn")?.addEventListener("click", () => {
     closeActiveModal();
   });
+  document.getElementById("homeworkShareInfoBtn")?.addEventListener("click", () => {
+    const panel = document.getElementById("homeworkShareInfoPanel");
+    const isCurrentlyOpen = Boolean(panel && !panel.classList.contains("hidden"));
+    setHomeworkShareInfoExpanded(!isCurrentlyOpen);
+  });
+  document.getElementById("homeworkShareSaveBtn")?.addEventListener("click", () => {
+    if (!_activeHomeworkShareData || typeof saveExerciseToProfile !== "function") return;
+    const { entry, alreadyExists } = saveExerciseToProfile(_activeHomeworkShareData, {
+      title: _activeHomeworkShareData.title || ""
+    });
+    if (entry) {
+      const btn = document.getElementById("homeworkShareSaveBtn");
+      const labelEl = document.getElementById("homeworkShareSaveBtnLabel");
+      if (btn) {
+        btn.disabled = true;
+        btn.classList.add("is-saved");
+      }
+      if (labelEl) {
+        labelEl.textContent = alreadyExists
+          ? `✓ ${tr("Bereits gemerkt", "Already saved")}`
+          : `✓ ${tr("Übung gemerkt", "Exercise saved")}`;
+      }
+      showAppToast(
+        alreadyExists
+          ? tr("Diese Übung ist bereits gemerkt.", "This exercise is already saved.")
+          : `✓ ${tr("Übung gemerkt – unter Konto → Schnellstart & Mixe verfügbar", "Exercise saved — available in Account → Quick Start & Mixes")}`,
+        "success"
+      );
+    }
+  });
   document.getElementById("homeworkShareCopyBtn")?.addEventListener("click", () => {
     copyHomeworkShareLink();
   });
@@ -1236,11 +1301,11 @@ function initHomeworkControls() {
       const btn = e.currentTarget;
       if (btn) {
         btn.disabled = true;
-        btn.textContent = `✓ ${tr("Als Übe-Mix gespeichert", "Saved as practice mix")}`;
+        btn.textContent = `✓ ${tr("Übung gemerkt", "Exercise saved")}`;
       }
       const savedMsg = isHomeworkReceiveRole()
-        ? tr("Hausaufgabe als Übe-Mix gespeichert", "Homework saved as practice mix")
-        : tr("Übung als Übe-Mix gespeichert", "Exercise saved as practice mix");
+        ? tr("Hausaufgabe lokal gemerkt", "Homework saved locally")
+        : tr("Übung lokal gemerkt", "Exercise saved locally");
       showAppToast(`✓ ${savedMsg}`, "success");
     }
   });

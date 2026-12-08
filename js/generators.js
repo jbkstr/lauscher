@@ -387,8 +387,9 @@ function injectNotationSessionReview(ex) {
 }
 
 function generateExercise() {
-  // Tagesrunde: Teilwechsel bzw. Ende (dann keine neue Aufgabe)
+  // Tagesrunde & Übe-Mix: Teilwechsel bzw. Ende (dann keine neue Aufgabe)
   if (typeof beforeDailyRoundExercise === "function" && beforeDailyRoundExercise() === "ended") return;
+  if (typeof beforePracticeMixExercise === "function" && beforePracticeMixExercise() === "ended") return;
   if (state.settings.mode === "solfege") {
     const sCfg = getSolfegeLevelConfig(state.settings.solfegeDifficulty || 1);
     if (sCfg.keyMode === "fixed") {
@@ -510,6 +511,7 @@ function generateExercise() {
   if (typeof onExerciseGeneratedForScaffold === "function") onExerciseGeneratedForScaffold(state.currentExercise);
   if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
   if (typeof afterDailyRoundExerciseGenerated === "function") afterDailyRoundExerciseGenerated(state.currentExercise);
+  if (typeof afterPracticeMixExerciseGenerated === "function") afterPracticeMixExerciseGenerated(state.currentExercise);
 }
 
 // Moll-Kadenzen: gleiche Stufen-Logik wie Dur, Stufen bezogen auf die Moll-Tonika.

@@ -139,6 +139,9 @@ function getLevelDisplayForMix(mode, level) {
 }
 
 function formatMixSubtitle(mix) {
+  if (mix && Array.isArray(mix.steps) && mix.steps.length > 0 && typeof formatMixChainSummary === "function") {
+    return formatMixChainSummary(mix);
+  }
   const modeLabel = getLocalizedMixModeLabel(mix.mode);
   const lvlText = getLevelDisplayForMix(mix.mode, mix.level);
   const notKeyMode = isNotationStaffMode(mix.mode) ? normalizeNotationKeyMode(mix.notationKeyMode) : "none";
@@ -192,41 +195,34 @@ function applyModeAndLevelFromConfig(cfg) {
 }
 
 function launchProfileMix(mixId, returnView = state.currentView === "home" ? "home" : "space") {
+  if (typeof startPracticeMixById === "function") {
+    return startPracticeMixById(mixId, returnView);
+  }
   const mix = (state.profile?.mixes || []).find(m => m.id === mixId);
-  if (!mix) return;
+  if (!mix) return false;
+  const firstStep = Array.isArray(mix.steps) && mix.steps.length > 0 ? mix.steps[0] : mix;
   markSessionActivity();
-  const hasCustomBpm = Boolean(mix.bpm && Number(mix.bpm) >= 55);
-  applyModeAndLevelFromConfig(mix);
+  const hasCustomBpm = Boolean(firstStep.bpm && Number(firstStep.bpm) >= 55);
+  applyModeAndLevelFromConfig(firstStep);
   state.exerciseReturnView = returnView;
   switchView("exercise", { preserveBpm: hasCustomBpm });
+  return true;
 }
 
 function captureCurrentExerciseAsMix(customTitle = "") {
-  const mode = state.settings.mode;
-  const level = getExerciseModeCurrentLevel(mode, state.settings);
-
-  const mix = sanitizeMixEntry({
-    id: `mix_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-    title: customTitle || getLocalizedMixModeLabel(mode) || tr("Mein Mix", "My Mix"),
-    mode: mode,
-    level: level,
-    melodyRange: state.settings.melodyRange,
-    melodyKeyMode: state.settings.melodyKeyMode,
-    melodyOctaveMode: state.settings.melodyOctaveMode,
-    melodyStyle: state.settings.melodyStyle,
-    melodyPulse: state.settings.melodyPulse,
-    notationKeyMode: isNotationMode(mode) ? normalizeNotationKeyMode(state.settings.notationKeyMode) : "none",
-    bpm: doesExerciseModeSupportBpm(mode) && state.hasManualExerciseBpm ? state.activeBpm : 0
-  });
-  if (!mix) return null;
-
-  state.profile.mixes = [mix, ...(state.profile.mixes || [])].slice(0, 16);
-  saveUserProfile(state.profile);
-  renderProfileMixes();
-  if (typeof recordAchievementEvent === "function") {
-    recordAchievementEvent({ type: "personal-style" });
+  const payload = typeof buildHomeworkPayloadFromCurrentExercise === "function"
+    ? buildHomeworkPayloadFromCurrentExercise()
+    : {
+        mode: state.settings.mode,
+        level: getExerciseModeCurrentLevel(state.settings.mode, state.settings),
+        bpm: doesExerciseModeSupportBpm(state.settings.mode) && state.hasManualExerciseBpm ? state.activeBpm : 0
+      };
+  if (!payload) return null;
+  if (typeof saveExerciseToProfile === "function") {
+    const { entry } = saveExerciseToProfile(payload, { title: customTitle || "", allowDuplicate: true });
+    return entry || null;
   }
-  return mix;
+  return null;
 }
 
 function deleteProfileMix(mixId) {
@@ -352,10 +348,16 @@ function renderHomeQuickMixBar() {
     </div>
     <div class="home-quick-mix-card">
       ${mixes.map(mix => {
-        const category = typeof MODE_CATEGORY_MAP !== "undefined" ? MODE_CATEGORY_MAP[mix.mode] : "";
+        const steps = Array.isArray(mix.steps) ? mix.steps : [];
+        const category = typeof getMixTileCategory === "function"
+          ? getMixTileCategory(mix)
+          : (typeof MODE_CATEGORY_MAP !== "undefined" ? MODE_CATEGORY_MAP[steps[0]?.mode || mix.mode] : "");
+        const stepBadge = steps.length > 1
+          ? `<span class="mix-step-count-badge" aria-hidden="true">${steps.length}</span>`
+          : "";
         return `
           <button type="button" class="home-quick-mix-row" data-home-launch-mix="${escapeHtml(mix.id)}">
-            ${getAccountCategoryTileHtml(category)}
+            <span class="mix-tile-wrap">${getAccountCategoryTileHtml(category)}${stepBadge}</span>
             <span class="home-quick-mix-body">
               <span class="home-quick-mix-title">${escapeHtml(getLocalizedMixTitle(mix))}</span>
               <span class="home-quick-mix-sub">${escapeHtml(formatMixSubtitle(mix))}</span>
@@ -722,7 +724,7 @@ function tickBreakReminder(nowWallMs = Date.now()) {
   }
 }
 
-// „⋯“-Menü einer Mix-Zeile (Teilen per Link/QR-Code, Entfernen); immer nur eines offen
+// „⋯“-Menü einer Mix- oder Gemerkte-Übung-Zeile; immer nur eines offen
 let _openMixMenuId = null;
 let _mixMenuCloserBound = false;
 
@@ -738,190 +740,292 @@ function bindProfileMixMenuCloser() {
   _mixMenuCloserBound = true;
   document.addEventListener("click", (ev) => {
     if (!_openMixMenuId) return;
-    if (ev.target?.closest?.(".account-mix-menu, [data-mix-menu]")) return;
+    if (ev.target?.closest?.(".account-mix-menu, [data-mix-menu], [data-saved-ex-menu]")) return;
     closeProfileMixMenu();
   });
   document.addEventListener("keydown", (ev) => {
     if (ev.key !== "Escape" || !_openMixMenuId) return;
     const btnId = _openMixMenuId;
     closeProfileMixMenu();
-    document.querySelector(`[data-mix-menu="${CSS.escape(btnId)}"]`)?.focus();
+    const esc = CSS.escape(btnId);
+    document.querySelector(`[data-mix-menu="${esc}"], [data-saved-ex-menu="${esc}"]`)?.focus();
   });
 }
 
 function renderProfileMixes() {
   syncHomeQuickMixToggle();
-  const bodyEl = document.getElementById("spaceMixesBody");
+  const homeCardEl = document.getElementById("spaceMixesHomeCard");
   const hiddenNoteEl = document.getElementById("spaceMixesHiddenNote");
   const autoListEl = document.getElementById("spaceAutoMixList");
   const listEl = document.getElementById("spaceMixList");
-  const createBtn = document.getElementById("mixToggleCreateBtn");
+  const mixesCountEl = document.getElementById("spaceMixesCountChip");
+  const savedListEl = document.getElementById("spaceSavedExercisesList");
+  const savedCountEl = document.getElementById("spaceSavedExercisesCountChip");
   const modeHintEl = document.getElementById("spaceMixModeHint");
   if (!listEl) {
     renderHomeQuickMixBar();
     return;
   }
 
+  bindProfileMixMenuCloser();
+
   const enabled = Boolean(state.profile?.showHomeQuickMixes);
   const mode = getHomeQuickMixMode();
 
-  if (bodyEl && hiddenNoteEl) {
+  // 1. Schnellstart-Steuerung für die Startseite
+  if (homeCardEl && hiddenNoteEl) {
     if (!enabled) {
-      bodyEl.classList.add("hidden");
+      homeCardEl.classList.add("hidden");
       hiddenNoteEl.textContent = tr(
-        "Schnellstart ist auf der Startseite ausgeblendet. Einschalten, um automatische Vorschläge oder eigene Mixe anzuzeigen.",
-        "Quick start is hidden on the home screen. Turn it on to show automatic suggestions or your own mixes."
+        "Schnellstart ist auf der Startseite ausgeblendet – deine Übe-Mixe und gemerkten Übungen kannst du hier trotzdem jederzeit starten.",
+        "Quick start is hidden on the home screen — you can still launch your mixes and saved exercises here anytime."
       );
       hiddenNoteEl.classList.remove("hidden");
-      renderHomeQuickMixBar();
-      return;
-    }
-    hiddenNoteEl.classList.add("hidden");
-    bodyEl.classList.remove("hidden");
-  }
-
-  if (mode === "auto" && autoListEl && typeof getAutoQuickMixSuggestions === "function") {
-    _openMixMenuId = null;
-    listEl.classList.add("hidden");
-    createBtn?.classList.add("hidden");
-    autoListEl.classList.remove("hidden");
-
-    const maxItems = typeof AUTO_QUICK_MIX_MAX === "number" ? AUTO_QUICK_MIX_MAX : 3;
-    const autoData = getAutoQuickMixSuggestions(maxItems);
-    const items = (autoData?.items || []).slice(0, maxItems);
-    if (modeHintEl) {
-      modeHintEl.textContent = autoData?.kind === "start"
-        ? tr(
-            "Noch keine Stufe sitzt sicher – deshalb werden passende Start-Übungen vorgeschlagen.",
-            "No level mastered yet — suggesting suitable starter exercises to jump right in."
-          )
-        : tr(
-            "Bis zu 3 Übungen mit der Markierung „Als Nächstes“ – bevorzugt aus deinem Fokus und zuletzt geübten Bereichen.",
-            "Up to 3 exercises marked “Up next” — prioritizing your focus and recently practiced areas."
-          );
-    }
-
-    const nextBadgeLabel = tr("Als Nächstes", "Up next");
-    const startBadgeLabel = tr("Start", "Start");
-    if (items.length === 0) {
-      autoListEl.innerHTML = `<p class="account-row account-row-empty">${escapeHtml(tr("Aktuell sind keine automatischen Vorschläge verfügbar.", "No automatic suggestions available right now."))}</p>`;
     } else {
-      autoListEl.innerHTML = items.map((item, idx) => {
-        const disp = typeof formatAutoQuickMixDisplay === "function"
-          ? formatAutoQuickMixDisplay(item)
-          : { title: item.mode, subtitle: "", category: item.category };
-        const isStart = item.badgeKind === "start";
-        const badgeLabel = isStart ? startBadgeLabel : nextBadgeLabel;
-        return `
-          <button type="button" class="account-row account-auto-mix-row" data-launch-auto-mix="${idx}">
-            ${getAccountCategoryTileHtml(disp.category)}
-            <span class="account-row-text">
-              <span class="account-row-title">${escapeHtml(disp.title)}</span>
-              <span class="quick-mix-meta-row">
-                <span class="home-quick-mix-badge ${isStart ? "is-start" : "is-next"}">${escapeHtml(badgeLabel)}</span>
-                ${disp.subtitle ? `<span class="account-row-sub">${escapeHtml(disp.subtitle)}</span>` : ""}
-              </span>
-            </span>
-            <span class="home-quick-mix-play" aria-hidden="true">${HOME_QUICK_MIX_PLAY_SVG}</span>
-          </button>`;
-      }).join("");
+      hiddenNoteEl.classList.add("hidden");
+      homeCardEl.classList.remove("hidden");
 
-      autoListEl.querySelectorAll("[data-launch-auto-mix]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const idx = parseInt(btn.dataset.launchAutoMix || "-1", 10);
-          const target = items[idx];
-          if (target && typeof launchAutoQuickMixItem === "function") {
-            launchAutoQuickMixItem(target, "space");
-          }
-        });
-      });
+      if (mode === "auto" && autoListEl && typeof getAutoQuickMixSuggestions === "function") {
+        autoListEl.classList.remove("hidden");
+        const maxItems = typeof AUTO_QUICK_MIX_MAX === "number" ? AUTO_QUICK_MIX_MAX : 3;
+        const autoData = getAutoQuickMixSuggestions(maxItems);
+        const items = (autoData?.items || []).slice(0, maxItems);
+        if (modeHintEl) {
+          modeHintEl.textContent = autoData?.kind === "start"
+            ? tr(
+                "Noch keine Stufe sitzt sicher – deshalb werden passende Start-Übungen vorgeschlagen.",
+                "No level mastered yet — suggesting suitable starter exercises to jump right in."
+              )
+            : tr(
+                "Bis zu 3 Übungen mit der Markierung „Als Nächstes“ – bevorzugt aus deinem Fokus und zuletzt geübten Bereichen.",
+                "Up to 3 exercises marked “Up next” — prioritizing your focus and recently practiced areas."
+              );
+        }
+
+        const nextBadgeLabel = tr("Als Nächstes", "Up next");
+        const startBadgeLabel = tr("Start", "Start");
+        if (items.length === 0) {
+          autoListEl.innerHTML = `<p class="account-row account-row-empty">${escapeHtml(tr("Aktuell sind keine automatischen Vorschläge verfügbar.", "No automatic suggestions available right now."))}</p>`;
+        } else {
+          autoListEl.innerHTML = items.map((item, idx) => {
+            const disp = typeof formatAutoQuickMixDisplay === "function"
+              ? formatAutoQuickMixDisplay(item)
+              : { title: item.mode, subtitle: "", category: item.category };
+            const isStart = item.badgeKind === "start";
+            const badgeLabel = isStart ? startBadgeLabel : nextBadgeLabel;
+            return `
+              <button type="button" class="account-row account-auto-mix-row" data-launch-auto-mix="${idx}">
+                ${getAccountCategoryTileHtml(disp.category)}
+                <span class="account-row-text">
+                  <span class="account-row-title">${escapeHtml(disp.title)}</span>
+                  <span class="quick-mix-meta-row">
+                    <span class="home-quick-mix-badge ${isStart ? "is-start" : "is-next"}">${escapeHtml(badgeLabel)}</span>
+                    ${disp.subtitle ? `<span class="account-row-sub">${escapeHtml(disp.subtitle)}</span>` : ""}
+                  </span>
+                </span>
+                <span class="home-quick-mix-play" aria-hidden="true">${HOME_QUICK_MIX_PLAY_SVG}</span>
+              </button>`;
+          }).join("");
+
+          autoListEl.querySelectorAll("[data-launch-auto-mix]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const idx = parseInt(btn.dataset.launchAutoMix || "-1", 10);
+              const target = items[idx];
+              if (target && typeof launchAutoQuickMixItem === "function") {
+                launchAutoQuickMixItem(target, "space");
+              }
+            });
+          });
+        }
+      } else {
+        autoListEl?.classList.add("hidden");
+        if (modeHintEl) {
+          modeHintEl.textContent = tr(
+            "Zeigt bis zu 3 deiner eigenen Übe-Mixe direkt auf der Startseite.",
+            "Shows up to 3 of your custom practice mixes right on the home screen."
+          );
+        }
+      }
     }
-    renderHomeQuickMixBar();
-    return;
   }
 
-  autoListEl?.classList.add("hidden");
-  listEl.classList.remove("hidden");
-  createBtn?.classList.remove("hidden");
-  if (modeHintEl) {
-    modeHintEl.textContent = tr(
-      "Zeigt bis zu 3 deiner eigenen Mixe direkt auf der Startseite.",
-      "Shows up to 3 of your custom mixes right on the home screen."
-    );
-  }
-
-  bindProfileMixMenuCloser();
-
+  // 2. Übe-Mixe (mehrstufige Übungsreihen) – immer im Konto sichtbar
   const mixes = state.profile?.mixes || [];
-  if (!mixes.some(m => m.id === _openMixMenuId)) _openMixMenuId = null;
-  if (mixes.length === 0) {
-    listEl.innerHTML = `<p class="account-row account-row-empty">${escapeHtml(tr("Noch keine eigenen Mixe – stelle unten deinen ersten Favoriten zusammen.", "No custom mixes yet — put together your first favorite below."))}</p>`;
-    renderHomeQuickMixBar();
-    return;
+  const savedExercises = Array.isArray(state.profile?.savedExercises) ? state.profile.savedExercises : [];
+  const validMenuIds = new Set([
+    ...mixes.map(m => `mix:${m.id}`),
+    ...savedExercises.map(e => `saved:${e.id}`)
+  ]);
+  if (_openMixMenuId && !validMenuIds.has(_openMixMenuId)) _openMixMenuId = null;
+
+  if (mixesCountEl) {
+    mixesCountEl.textContent = String(mixes.length);
+    mixesCountEl.classList.toggle("hidden", mixes.length === 0);
   }
 
   const shareMixLabel = typeof getHomeworkShareActionLabel === "function"
     ? getHomeworkShareActionLabel()
     : tr("Übung teilen", "Share exercise");
-  const removeLabel = tr("Mix entfernen", "Remove mix");
+  const editMixLabel = tr("Mix bearbeiten", "Edit mix");
+  const removeMixLabel = tr("Mix entfernen", "Remove mix");
+  const removeSavedLabel = tr("Übung entfernen", "Remove exercise");
   const moreLabel = tr("Weitere Aktionen", "More actions");
 
-  listEl.innerHTML = mixes.map(mix => {
-    const id = escapeHtml(mix.id);
-    const title = getLocalizedMixTitle(mix);
-    const isMenuOpen = _openMixMenuId === mix.id;
-    const category = typeof MODE_CATEGORY_MAP !== "undefined" ? MODE_CATEGORY_MAP[mix.mode] : "";
-    return `
-    <div class="account-row account-mix-row${isMenuOpen ? " is-menu-open" : ""}" data-mix-id="${id}">
-      ${getAccountCategoryTileHtml(category)}
-      <span class="account-row-text">
-        <span class="account-row-title">${escapeHtml(title)}</span>
-        <span class="account-row-sub">${escapeHtml(formatMixSubtitle(mix))}</span>
-      </span>
-      <button type="button" class="account-icon-btn is-play" data-launch-mix="${id}" aria-label="${escapeHtml(tf("{name} starten", "Start {name}", { name: title }))}">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-      </button>
-      <button type="button" class="account-icon-btn is-ghost" data-mix-menu="${id}" aria-haspopup="menu" aria-expanded="${isMenuOpen}" aria-label="${escapeHtml(`${moreLabel}: ${title}`)}">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
-      </button>
-      ${isMenuOpen ? `
-      <div class="account-mix-menu" role="menu">
-        <button type="button" role="menuitem" data-share-mix="${id}">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/></svg>
-          <span>${escapeHtml(shareMixLabel)}</span>
+  if (mixes.length === 0) {
+    listEl.innerHTML = `<p class="account-row account-row-empty">${escapeHtml(tr("Noch keine eigenen Mixe – verbinde unten mehrere Übungen zu deiner ersten Übungsreihe.", "No custom mixes yet — combine multiple exercises below into your first practice chain."))}</p>`;
+  } else {
+    listEl.innerHTML = mixes.map(mix => {
+      const id = escapeHtml(mix.id);
+      const menuKey = `mix:${mix.id}`;
+      const title = getLocalizedMixTitle(mix);
+      const isMenuOpen = _openMixMenuId === menuKey;
+      const steps = Array.isArray(mix.steps) ? mix.steps : [];
+      const category = typeof getMixTileCategory === "function"
+        ? getMixTileCategory(mix)
+        : (typeof MODE_CATEGORY_MAP !== "undefined" ? MODE_CATEGORY_MAP[steps[0]?.mode || mix.mode] : "");
+      const stepBadge = steps.length > 1
+        ? `<span class="mix-step-count-badge" aria-hidden="true">${steps.length}</span>`
+        : "";
+      const chainLine = typeof formatMixChainStepsLine === "function" ? formatMixChainStepsLine(mix) : "";
+      const canShareSingle = steps.length <= 1;
+      return `
+      <div class="account-row account-mix-row${isMenuOpen ? " is-menu-open" : ""}" data-mix-id="${id}">
+        <span class="mix-tile-wrap">${getAccountCategoryTileHtml(category)}${stepBadge}</span>
+        <span class="account-row-text">
+          <span class="account-row-title">${escapeHtml(title)}</span>
+          <span class="account-row-sub">${escapeHtml(formatMixSubtitle(mix))}</span>
+          ${chainLine ? `<span class="account-row-sub mix-chain-flow-line">${escapeHtml(chainLine)}</span>` : ""}
+        </span>
+        <button type="button" class="account-icon-btn is-play" data-launch-mix="${id}" aria-label="${escapeHtml(tf("{name} starten", "Start {name}", { name: title }))}">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
         </button>
-        <button type="button" role="menuitem" class="is-danger" data-delete-mix="${id}">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
-          <span>${escapeHtml(removeLabel)}</span>
+        <button type="button" class="account-icon-btn is-ghost" data-mix-menu="${escapeHtml(menuKey)}" aria-haspopup="menu" aria-expanded="${isMenuOpen}" aria-label="${escapeHtml(`${moreLabel}: ${title}`)}">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
         </button>
-      </div>` : ""}
-    </div>`;
-  }).join("");
+        ${isMenuOpen ? `
+        <div class="account-mix-menu" role="menu">
+          <button type="button" role="menuitem" data-edit-mix="${id}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+            <span>${escapeHtml(editMixLabel)}</span>
+          </button>
+          ${canShareSingle ? `
+          <button type="button" role="menuitem" data-share-mix="${id}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/></svg>
+            <span>${escapeHtml(shareMixLabel)}</span>
+          </button>` : ""}
+          <button type="button" role="menuitem" class="is-danger" data-delete-mix="${id}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+            <span>${escapeHtml(removeMixLabel)}</span>
+          </button>
+        </div>` : ""}
+      </div>`;
+    }).join("");
 
-  listEl.querySelectorAll("[data-launch-mix]").forEach(btn => {
-    btn.addEventListener("click", () => launchProfileMix(btn.dataset.launchMix));
-  });
-  listEl.querySelectorAll("[data-mix-menu]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const mixId = btn.dataset.mixMenu;
-      _openMixMenuId = _openMixMenuId === mixId ? null : mixId;
-      renderProfileMixes();
-      if (_openMixMenuId) listEl.querySelector(".account-mix-menu [role=\"menuitem\"]")?.focus();
+    listEl.querySelectorAll("[data-launch-mix]").forEach(btn => {
+      btn.addEventListener("click", () => launchProfileMix(btn.dataset.launchMix, "space"));
     });
-  });
-  listEl.querySelectorAll("[data-share-mix]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      _openMixMenuId = null;
-      renderProfileMixes();
-      if (typeof openHomeworkShareForMix === "function") openHomeworkShareForMix(btn.dataset.shareMix);
+    listEl.querySelectorAll("[data-mix-menu]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.mixMenu;
+        _openMixMenuId = _openMixMenuId === key ? null : key;
+        renderProfileMixes();
+        if (_openMixMenuId) listEl.querySelector(".account-mix-menu [role=\"menuitem\"]")?.focus();
+      });
     });
-  });
-  listEl.querySelectorAll("[data-delete-mix]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      _openMixMenuId = null;
-      deleteProfileMix(btn.dataset.deleteMix);
+    listEl.querySelectorAll("[data-edit-mix]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        _openMixMenuId = null;
+        renderProfileMixes();
+        if (typeof openMixEditor === "function") openMixEditor(btn.dataset.editMix);
+      });
     });
-  });
+    listEl.querySelectorAll("[data-share-mix]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        _openMixMenuId = null;
+        renderProfileMixes();
+        if (typeof openHomeworkShareForMix === "function") openHomeworkShareForMix(btn.dataset.shareMix);
+      });
+    });
+    listEl.querySelectorAll("[data-delete-mix]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        _openMixMenuId = null;
+        deleteProfileMix(btn.dataset.deleteMix);
+      });
+    });
+  }
+
+  // 3. Gemerkte Übungen (lokal gespeichert über „Übung teilen → Übung merken“)
+  if (savedCountEl) {
+    savedCountEl.textContent = String(savedExercises.length);
+    savedCountEl.classList.toggle("hidden", savedExercises.length === 0);
+  }
+  if (savedListEl) {
+    if (savedExercises.length === 0) {
+      savedListEl.innerHTML = `<p class="account-row account-row-empty">${escapeHtml(tr("Noch keine Übungen gemerkt – tippe in einer Übung oben rechts auf das Teilen-Symbol und wähle „Übung merken“.", "No saved exercises yet — tap the Share icon at the top right of any exercise and choose “Save exercise”."))}</p>`;
+    } else {
+      savedListEl.innerHTML = savedExercises.map(ex => {
+        const id = escapeHtml(ex.id);
+        const menuKey = `saved:${ex.id}`;
+        const title = typeof getSavedExerciseDisplayTitle === "function" ? getSavedExerciseDisplayTitle(ex) : (ex.title || ex.mode);
+        const sub = typeof formatSavedExerciseSubtitle === "function" ? formatSavedExerciseSubtitle(ex) : "";
+        const isMenuOpen = _openMixMenuId === menuKey;
+        const category = typeof MODE_CATEGORY_MAP !== "undefined" ? (MODE_CATEGORY_MAP[ex.mode] || "") : "";
+        return `
+        <div class="account-row account-mix-row${isMenuOpen ? " is-menu-open" : ""}" data-saved-ex-id="${id}">
+          ${getAccountCategoryTileHtml(category)}
+          <span class="account-row-text">
+            <span class="account-row-title">${escapeHtml(title)}</span>
+            ${sub ? `<span class="account-row-sub">${escapeHtml(sub)}</span>` : ""}
+          </span>
+          <button type="button" class="account-icon-btn is-play" data-launch-saved-ex="${id}" aria-label="${escapeHtml(tf("{name} starten", "Start {name}", { name: title }))}">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+          </button>
+          <button type="button" class="account-icon-btn is-ghost" data-saved-ex-menu="${escapeHtml(menuKey)}" aria-haspopup="menu" aria-expanded="${isMenuOpen}" aria-label="${escapeHtml(`${moreLabel}: ${title}`)}">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>
+          </button>
+          ${isMenuOpen ? `
+          <div class="account-mix-menu" role="menu">
+            <button type="button" role="menuitem" data-share-saved-ex="${id}">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/></svg>
+              <span>${escapeHtml(shareMixLabel)}</span>
+            </button>
+            <button type="button" role="menuitem" class="is-danger" data-delete-saved-ex="${id}">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+              <span>${escapeHtml(removeSavedLabel)}</span>
+            </button>
+          </div>` : ""}
+        </div>`;
+      }).join("");
+
+      savedListEl.querySelectorAll("[data-launch-saved-ex]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (typeof launchSavedExercise === "function") launchSavedExercise(btn.dataset.launchSavedEx, "space");
+        });
+      });
+      savedListEl.querySelectorAll("[data-saved-ex-menu]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const key = btn.dataset.savedExMenu;
+          _openMixMenuId = _openMixMenuId === key ? null : key;
+          renderProfileMixes();
+          if (_openMixMenuId) savedListEl.querySelector(".account-mix-menu [role=\"menuitem\"]")?.focus();
+        });
+      });
+      savedListEl.querySelectorAll("[data-share-saved-ex]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          _openMixMenuId = null;
+          renderProfileMixes();
+          if (typeof openHomeworkShareForSavedExercise === "function") openHomeworkShareForSavedExercise(btn.dataset.shareSavedEx);
+        });
+      });
+      savedListEl.querySelectorAll("[data-delete-saved-ex]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          _openMixMenuId = null;
+          if (typeof deleteSavedExercise === "function") deleteSavedExercise(btn.dataset.deleteSavedEx);
+        });
+      });
+    }
+  }
+
   renderHomeQuickMixBar();
 }
 
@@ -1560,6 +1664,7 @@ function openAccountSheet(kind) {
     renderExamHistoryCard();
   } else if (kind === "mix") {
     populateMixCreatorControls();
+    if (typeof renderMixBuilderSheet === "function") renderMixBuilderSheet();
   }
 
   if (!alreadyOpen) {

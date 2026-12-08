@@ -722,11 +722,36 @@ function showDailyRoundPane(pane) {
   document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-start-pane", pane === "start");
   document.getElementById("dailyRoundStartPane")?.classList.toggle("hidden", pane !== "start");
   document.getElementById("dailyRoundSummaryPane")?.classList.toggle("hidden", pane !== "summary");
+  const isMixSummary = pane === "summary" && _dailyRoundLastSummary?.kind === "mix";
   const heading = document.getElementById("dailyRoundHeading");
   if (heading) {
-    heading.textContent = pane === "summary"
-      ? (_dailyRoundLastSummary?.completed ? tr("Tagesrunde geschafft!", "Daily round done!") : tr("Runde beendet", "Round ended"))
-      : (getStaticI18nText("dailyRound.startHeading") || tr("Deine Tagesrunde", "Your daily round"));
+    if (pane === "summary") {
+      if (isMixSummary) {
+        heading.textContent = _dailyRoundLastSummary.completed
+          ? (_dailyRoundLastSummary.mixTitle
+              ? tf("{name} geschafft!", "{name} done!", { name: _dailyRoundLastSummary.mixTitle })
+              : tr("Mix geschafft!", "Mix done!"))
+          : tr("Mix beendet", "Mix ended");
+      } else {
+        heading.textContent = _dailyRoundLastSummary?.completed
+          ? tr("Tagesrunde geschafft!", "Daily round done!")
+          : tr("Runde beendet", "Round ended");
+      }
+    } else {
+      heading.textContent = getStaticI18nText("dailyRound.startHeading") || tr("Deine Tagesrunde", "Your daily round");
+    }
+  }
+  const doneBtn = document.getElementById("dailyRoundDoneBtn");
+  if (doneBtn) {
+    doneBtn.textContent = isMixSummary
+      ? tr("Fertig", "Done")
+      : (getStaticI18nText("dailyRound.doneBtn") || tr("Fertig für heute", "Done for today"));
+  }
+  const againBtn = document.getElementById("dailyRoundAgainBtn");
+  if (againBtn) {
+    againBtn.textContent = isMixSummary
+      ? tr("Mix wiederholen", "Repeat mix")
+      : (getStaticI18nText("dailyRound.againBtn") || tr("Noch eine Runde", "Another round"));
   }
 }
 
@@ -848,10 +873,18 @@ function initDailyRound() {
   document.getElementById("dailyRoundStartBtn")?.addEventListener("click", () => startDailyRound());
   document.getElementById("dailyRoundLaterBtn")?.addEventListener("click", () => setModalVisibility(null));
   document.getElementById("closeDailyRoundBtn")?.addEventListener("click", () => setModalVisibility(null));
-  document.getElementById("dailyRoundAgainBtn")?.addEventListener("click", () => openDailyRoundStart());
+  document.getElementById("dailyRoundAgainBtn")?.addEventListener("click", () => {
+    if (_dailyRoundLastSummary?.kind === "mix" && _dailyRoundLastSummary.mixId && typeof startPracticeMixById === "function") {
+      setModalVisibility(null);
+      startPracticeMixById(_dailyRoundLastSummary.mixId, _dailyRoundLastSummary.returnView || "home");
+      return;
+    }
+    openDailyRoundStart();
+  });
   document.getElementById("dailyRoundDoneBtn")?.addEventListener("click", () => {
+    const isMix = _dailyRoundLastSummary?.kind === "mix";
     setModalVisibility(null);
-    if (state.currentView !== "home") switchView("home");
+    if (!isMix && state.currentView !== "home") switchView("home");
   });
   const backdrop = document.getElementById("dailyRoundBackdrop");
   backdrop?.addEventListener("click", (e) => {

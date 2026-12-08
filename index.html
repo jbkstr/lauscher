@@ -1582,14 +1582,14 @@
         <div id="spaceExamBestList" class="account-card account-card-group account-list"></div>
       </section>
 
-      <!-- 6. Schnellstart & Übe-Mixe: Ein/Aus wie bei Meilensteinen, 2er-Segment (Automatisch | Eigene Mixe) -->
+      <!-- 6. Schnellstart, Übe-Mixe (Übungsreihen) & Gemerkte Übungen -->
       <section class="account-section" id="spaceMixesCard">
         <div class="account-sec-head">
-          <h3 id="spaceMixesHeading" data-i18n="space.mixesTitle">Schnellstart</h3>
+          <h3 id="spaceMixesHeading" data-i18n="space.mixesTitle">Schnellstart &amp; Mixe</h3>
           <button type="button" id="homeQuickMixToggle" class="account-switch" role="switch" aria-checked="false" aria-label="Schnellstart auf der Startseite anzeigen" data-i18n-aria="space.mixesHomeToggleLabel"></button>
         </div>
         <p id="spaceMixesHiddenNote" class="account-footnote mixes-hidden-note hidden"></p>
-        <div id="spaceMixesBody" class="account-card account-card-group">
+        <div id="spaceMixesHomeCard" class="account-card account-card-group">
           <div class="space-mix-mode-bar">
             <div class="btn-group account-segmented space-mix-segmented" id="spaceMixModeGroup" role="group" aria-label="Schnellstart-Quelle" data-i18n-aria="space.mixModeGroupAria">
               <button type="button" class="opt-btn" data-quick-mix-mode="auto" aria-pressed="false" data-i18n="space.mixModeAuto">Automatisch</button>
@@ -1598,14 +1598,29 @@
             <p id="spaceMixModeHint" class="account-row-sub space-mix-mode-hint"></p>
           </div>
           <div id="spaceAutoMixList" class="account-list hidden"></div>
+        </div>
+
+        <div class="account-subsec-head">
+          <h4 class="account-subsec-title" data-i18n="space.mixesChainsHeading">Übe-Mixe</h4>
+          <span id="spaceMixesCountChip" class="account-count-chip hidden"></span>
+        </div>
+        <div id="spaceMixesBody" class="account-card account-card-group">
           <div id="spaceMixList" class="account-list"></div>
-          <button id="mixToggleCreateBtn" type="button" class="account-row account-row-add" data-account-sheet-open="mix">
+          <button id="mixToggleCreateBtn" type="button" class="account-row account-row-add">
             <span class="account-row-tile tile-sage" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
             <span class="account-row-text">
               <span id="mixNewRowTitle" class="account-row-title" data-i18n="space.mixNewRowTitle">Neuer Mix</span>
-              <span class="account-row-sub" data-i18n="space.mixNewRowSub">Selbst zusammenstellen oder aktuelle Übung merken</span>
+              <span class="account-row-sub" data-i18n="space.mixNewRowSub">Mehrere Übungen als Übungsreihe verbinden</span>
             </span>
           </button>
+        </div>
+
+        <div class="account-subsec-head">
+          <h4 class="account-subsec-title" data-i18n="space.savedExercisesHeading">Gemerkte Übungen</h4>
+          <span id="spaceSavedExercisesCountChip" class="account-count-chip hidden"></span>
+        </div>
+        <div id="spaceSavedExercisesCard" class="account-card account-card-group">
+          <div id="spaceSavedExercisesList" class="account-list"></div>
         </div>
       </section>
 
@@ -3733,19 +3748,35 @@
     </div>
   </div>
 
-  <!-- Eigenständiges Modal: Hausaufgabe teilen (Link & Offline-QR-Code) -->
+  <!-- Eigenständiges Modal: Übung / Hausaufgabe teilen & lokal merken (Link & Offline-QR-Code) -->
   <div id="homeworkShareBackdrop" class="modal-backdrop modal-hidden" role="dialog" aria-modal="true" aria-labelledby="homeworkShareTitle">
     <div class="modal-dialog homework-modal-dialog">
-      <div class="modal-header">
+      <div class="modal-header homework-modal-header">
         <h3 id="homeworkShareTitle" data-i18n="homework.shareTitle">Hausaufgabe teilen</h3>
-        <button id="closeHomeworkShareBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+        <div class="homework-header-actions">
+          <button id="homeworkShareInfoBtn" class="homework-info-btn" type="button" aria-expanded="false" aria-controls="homeworkShareInfoPanel" aria-label="Infos zum Teilen und Merken" title="Infos zum Teilen und Merken" data-i18n-aria="homework.infoBtnAria" data-i18n-title="homework.infoBtnAria">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5"/>
+              <path d="M12 11v5"/>
+              <circle cx="12" cy="7.75" r="0.85" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+          <button id="closeHomeworkShareBtn" class="modal-close-btn" type="button" aria-label="Schließen" data-i18n-aria="common.close">✕</button>
+        </div>
       </div>
       <div class="modal-body homework-modal-body">
-        <p id="homeworkShareIntro" class="homework-modal-intro" data-i18n="homework.shareIntro">Lass deine Schülerin den QR-Code scannen oder schicke den Link – er öffnet genau diese Übung mit den aktuellen Einstellungen, ganz ohne Konto oder Server.</p>
+        <div id="homeworkShareInfoPanel" class="homework-info-panel hidden" role="region" aria-labelledby="homeworkShareInfoBtn">
+          <p id="homeworkShareIntro" class="homework-modal-intro" data-i18n="homework.shareIntro">Teilen (Link &amp; QR-Code): Lass deine Schülerin oder deinen Schüler den QR-Code scannen oder schicke den Link – er öffnet genau diese Übung mit den aktuellen Einstellungen, ganz ohne Konto oder Server.</p>
+          <p id="homeworkShareSaveIntro" class="homework-modal-intro" data-i18n="homework.saveIntro">Übung merken (lokal speichern): Sichert genau diese Übung auf deinem Gerät. Unter Konto → Schnellstart &amp; Mixe kannst du sie jederzeit einzeln starten oder mit anderen Übungen zu einer eigenen Übungsreihe verbinden.</p>
+        </div>
         <div class="homework-summary-card">
           <strong id="homeworkShareSummaryTitle" class="homework-summary-title"></strong>
           <div id="homeworkShareSummaryChips" class="homework-chips"></div>
         </div>
+        <button id="homeworkShareSaveBtn" type="button" class="homework-save-exercise-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span id="homeworkShareSaveBtnLabel" data-i18n="homework.saveExerciseBtn">Übung merken</span>
+        </button>
         <div class="homework-qr-frame">
           <div id="homeworkShareQrWrap" class="homework-qr-wrap"></div>
         </div>
@@ -3754,7 +3785,7 @@
           <input id="homeworkShareUrlInput" type="text" class="homework-url-input" readonly spellcheck="false" autocomplete="off">
         </div>
         <div class="homework-modal-actions">
-          <button id="homeworkShareCopyBtn" type="button" class="btn-primary-action" data-i18n="homework.copyLinkBtn">Link kopieren</button>
+          <button id="homeworkShareCopyBtn" type="button" class="btn-secondary-action" data-i18n="homework.copyLinkBtn">Link kopieren</button>
           <button id="homeworkShareNativeBtn" type="button" class="btn-secondary-action hidden" data-i18n="homework.shareNativeBtn">Teilen …</button>
         </div>
       </div>
@@ -3777,7 +3808,7 @@
         </div>
         <div class="homework-start-actions">
           <button id="homeworkStartLaunchBtn" type="button" class="btn-primary-action homework-launch-btn" data-i18n="homework.startLaunchBtn">▶ Loslegen</button>
-          <button id="homeworkStartSaveMixBtn" type="button" class="btn-secondary-action" data-i18n="homework.saveMixBtn">Als Übe-Mix speichern</button>
+          <button id="homeworkStartSaveMixBtn" type="button" class="btn-secondary-action" data-i18n="homework.saveExerciseBtn">Übung merken</button>
           <button id="homeworkStartLaterBtn" type="button" class="theme-unlock-later" data-i18n="homework.laterBtn">Später</button>
         </div>
       </div>
@@ -3954,38 +3985,63 @@
           </div>
         </div>
         <div class="account-sheet-panel hidden" data-account-sheet-panel="mix">
-        <div id="mixCreatorForm" class="account-mix-form">
+        <div id="mixCreatorForm" class="account-mix-form mix-builder-form">
           <div class="account-field">
             <label class="account-label" for="mixNameInput" data-i18n="space.mixNameLabel">Name des Mixes</label>
-            <input id="mixNameInput" class="account-input" type="text" maxlength="32" placeholder="z. B. Abend-Diktat" data-i18n-placeholder="space.mixNamePlaceholder">
+            <input id="mixNameInput" class="account-input" type="text" maxlength="36" placeholder="z. B. Abend-Routine" data-i18n-placeholder="space.mixNamePlaceholder">
           </div>
+
           <div class="account-field">
-            <span class="account-label" id="mixModeLabel" data-i18n="space.mixModuleLabel">Übungsmodul</span>
-            <div id="mixModeDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-            <select id="mixModeSelect" class="account-select hidden" aria-hidden="true" tabindex="-1"></select>
-          </div>
-          <div class="account-form-grid">
-            <div class="account-field">
-              <span class="account-label" id="mixLevelLabel" data-i18n="space.mixLevelLabel">Stufe / Umfang</span>
-              <div id="mixLevelDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-              <select id="mixLevelSelect" class="account-select hidden" aria-hidden="true" tabindex="-1"></select>
+            <div class="mix-builder-section-head">
+              <span class="account-label" data-i18n="space.mixChainLabel">Übungsreihe</span>
+              <span id="mixBuilderTotalSummary" class="mix-builder-total-chip hidden"></span>
             </div>
-            <div class="account-field">
-              <span class="account-label" id="mixBpmLabel" data-i18n="space.mixBpmLabel">Tempo</span>
-              <div id="mixBpmDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
-              <select id="mixBpmSelect" class="account-select hidden" aria-hidden="true" tabindex="-1">
-                <option value="0" data-i18n="space.mixBpmDefault">Standardtempo</option>
-                <option value="70" data-i18n="space.mixBpm70">70 BPM (Ruhig)</option>
-                <option value="85" data-i18n="space.mixBpm85">85 BPM (Entspannt)</option>
-                <option value="95" data-i18n="space.mixBpm95">95 BPM (Mittel)</option>
-                <option value="110" data-i18n="space.mixBpm110">110 BPM (Flott)</option>
-                <option value="125" data-i18n="space.mixBpm125">125 BPM (Sportlich)</option>
-              </select>
+            <div id="mixBuilderStepsList" class="mix-builder-steps-list"></div>
+          </div>
+
+          <div class="account-field">
+            <span class="account-label" data-i18n="space.mixPickSavedLabel">Aus deinen gemerkten Übungen hinzufügen</span>
+            <p id="mixBuilderSavedEmpty" class="mix-builder-hint hidden" data-i18n="space.mixPickSavedEmpty">Noch keine Übungen gemerkt. Tippe in einer Übung oben rechts auf das Teilen-Symbol und wähle „Übung merken“.</p>
+            <div id="mixBuilderSavedList" class="mix-saved-pick-list hidden"></div>
+          </div>
+
+          <div class="account-field mix-catalog-disclosure">
+            <button id="mixBuilderCatalogToggle" type="button" class="mix-catalog-toggle-btn" aria-expanded="false" aria-controls="mixBuilderCatalogPanel">
+              <span data-i18n="space.mixCatalogToggle">Übung direkt aus dem Katalog wählen</span>
+              <svg class="mix-catalog-chevron" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="mixBuilderCatalogPanel" class="mix-catalog-panel hidden">
+              <div class="account-field">
+                <span class="account-label" id="mixModeLabel" data-i18n="space.mixModuleLabel">Übungsmodul</span>
+                <div id="mixModeDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+                <select id="mixModeSelect" class="account-select hidden" aria-hidden="true" tabindex="-1"></select>
+              </div>
+              <div class="account-form-grid">
+                <div class="account-field">
+                  <span class="account-label" id="mixLevelLabel" data-i18n="space.mixLevelLabel">Stufe / Umfang</span>
+                  <div id="mixLevelDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+                  <select id="mixLevelSelect" class="account-select hidden" aria-hidden="true" tabindex="-1"></select>
+                </div>
+                <div class="account-field">
+                  <span class="account-label" id="mixBpmLabel" data-i18n="space.mixBpmLabel">Tempo</span>
+                  <div id="mixBpmDropdown" class="profile-multi-dropdown-host mix-single-dropdown-host"></div>
+                  <select id="mixBpmSelect" class="account-select hidden" aria-hidden="true" tabindex="-1">
+                    <option value="0" data-i18n="space.mixBpmDefault">Standardtempo</option>
+                    <option value="70" data-i18n="space.mixBpm70">70 BPM (Ruhig)</option>
+                    <option value="85" data-i18n="space.mixBpm85">85 BPM (Entspannt)</option>
+                    <option value="95" data-i18n="space.mixBpm95">95 BPM (Mittel)</option>
+                    <option value="110" data-i18n="space.mixBpm110">110 BPM (Flott)</option>
+                    <option value="125" data-i18n="space.mixBpm125">125 BPM (Sportlich)</option>
+                  </select>
+                </div>
+              </div>
+              <button id="mixBuilderAddCatalogBtn" type="button" class="btn-tool mix-add-catalog-btn" data-i18n="space.mixAddStepBtn">+ Zur Reihe hinzufügen</button>
             </div>
           </div>
+
           <div class="account-sheet-actions">
             <button id="mixCreateSaveBtn" type="button" class="btn-primary-action account-action-main" data-i18n="space.mixSaveBtn">Mix speichern</button>
-            <button id="mixSaveCurrentBtn" type="button" class="btn-tool" data-i18n="space.mixSaveCurrentBtn">Aktuelle Übung merken</button>
+            <button id="mixCreateStartBtn" type="button" class="btn-secondary-action" data-i18n="space.mixSaveAndStartBtn">Speichern &amp; starten</button>
           </div>
         </div>
         </div>
@@ -4445,6 +4501,7 @@
   <script src="js/exam.js"></script>
   <script src="js/practice-insights.js"></script>
   <script src="js/daily-round.js"></script>
+  <script src="js/practice-mix.js"></script>
   <script src="js/reminders.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/explorer.js"></script>

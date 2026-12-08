@@ -2,6 +2,16 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.37.0-beta (Build 51) – 2026-12-08
+
+**Added**
+- **Saved exercises & multi-step Practice Mixes**: save any exercise with all of its current settings directly on your device using the new **Save exercise** button in the Share window (or from a shared exercise link). Under *My Account → Quick Start & Mixes*, you can launch saved exercises individually or connect multiple exercises into custom practice chains—setting either a number of **tasks** (1–30) or a **duration in minutes** (1–30 min) per step, complete with guided transitions, a gentle timer that never cuts off mid-sound, notation-queue support, automatic settings restoration and a completion summary.
+
+**Improved**
+- **Cleaner “Share exercise” window**: moved the intro explanation into a compact round info button (`ⓘ`) on the right of the header that expands a thorough guide to both sharing (QR code & direct link, no account or server) and local saving; added the prominent **Save exercise** button in the main accent color at the top, and removed the out-of-place “Save current exercise” button from the Mix editor.
+- **Clearer Quick Start & Mixes section**: separated **Practice Mixes** (with multi-step badges, total tasks/minutes and step-by-step overview) from **Saved Exercises**, kept both accessible even when home-screen Quick Start is switched off, and migrated existing custom single-exercise mixes losslessly to both lists while upgrading the three starter mixes to real multi-step chains.
+- **Updated developer contact address**: updated the contact email in *About Lauscher* and in the legal notices (Privacy Policy & Terms of Use) to `lauscher-app@proton.me` (Proton Mail).
+
 ## 0.36.2-beta (Build 50) – 2026-12-07
 
 **Improved**

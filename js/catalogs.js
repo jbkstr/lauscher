@@ -1913,11 +1913,43 @@ function isMidiPlayMode(mode) {
   return getExerciseModeSpec(mode)?.kind === "midi";
 }
 
+const SAVED_EXERCISES_MAX = 24;
+const MIX_MAX_STEPS = 8;
+const MIX_STEP_LIMIT_TYPES = ["tasks", "minutes"];
+const MIX_STEP_DEFAULT_TASKS = 5;
+const MIX_STEP_DEFAULT_MINUTES = 2;
+const MIX_STEP_MIN_LIMIT = 1;
+const MIX_STEP_MAX_LIMIT = 30;
+const LEGACY_DEFAULT_MIX_IDS = new Set(["mix_warmup", "mix_intervals", "mix_groove"]);
+
 function createDefaultMixes() {
   return [
-    { id: "mix_warmup",    title: "Morgen-Warmup",      mode: "solfege",          level: 3,       melodyRange: "do-fa", melodyKeyMode: "fixed", melodyOctaveMode: "single", bpm: 0 },
-    { id: "mix_intervals", title: "Intervall-Fokus",    mode: "interval-melodic", level: 2,       melodyRange: "do-fa", melodyKeyMode: "fixed", melodyOctaveMode: "single", bpm: 0 },
-    { id: "mix_groove",    title: "Timing & Blindflug", mode: "rhythm-tap",       level: 4,       melodyRange: "do-fa", melodyKeyMode: "fixed", melodyOctaveMode: "single", bpm: 85 }
+    {
+      id: "mix_warmup",
+      title: "Morgen-Warmup",
+      steps: [
+        { mode: "solfege", level: 3, bpm: 0, limitType: "tasks", limitValue: 4 },
+        { mode: "interval-melodic", level: 2, bpm: 0, limitType: "tasks", limitValue: 4 },
+        { mode: "chord-arp-up", level: 1, bpm: 0, limitType: "tasks", limitValue: 4 }
+      ]
+    },
+    {
+      id: "mix_intervals",
+      title: "Intervall-Fokus",
+      steps: [
+        { mode: "interval-melodic", level: 2, bpm: 0, limitType: "tasks", limitValue: 5 },
+        { mode: "interval-melodic-down", level: 2, bpm: 0, limitType: "tasks", limitValue: 5 },
+        { mode: "interval-harmonic", level: 2, bpm: 0, limitType: "minutes", limitValue: 2 }
+      ]
+    },
+    {
+      id: "mix_groove",
+      title: "Timing & Blindflug",
+      steps: [
+        { mode: "rhythm-meter", level: 1, bpm: 0, limitType: "tasks", limitValue: 4 },
+        { mode: "rhythm-tap", level: 4, bpm: 85, limitType: "minutes", limitValue: 2 }
+      ]
+    }
   ];
 }
 
@@ -3177,8 +3209,9 @@ function sanitizeDroneMix(raw) {
 // Struktur-Version des gespeicherten Profils (lauschebaer_profile_v1). Ändert sich die Struktur so, dass
 // alte Daten umgebaut werden müssen: hochzählen und in migrateUserProfileSchema() einen Schritt ergänzen.
 // 1 = alles vor Einführung des Felds, 2 = eigene Themes nur noch im Profil (Theme-Speicher ist reiner Cache),
-// 3 = Auffrisch-Plan für sichere Stufen in profile.levelStats & Wiederholungsprüfungen (profile.examRefresh).
-const PROFILE_SCHEMA_VERSION = 3;
+// 3 = Auffrisch-Plan für sichere Stufen in profile.levelStats & Wiederholungsprüfungen (profile.examRefresh),
+// 4 = Gemerkte Übungen (profile.savedExercises) & mehrstufige Übungsreihen in profile.mixes (steps[]).
+const PROFILE_SCHEMA_VERSION = 4;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = Math.floor(Date.now() / 86400000)) {
@@ -3227,6 +3260,36 @@ function migrateUserProfileSchema(raw, options = {}) {
     if (!out.examRefresh && Array.isArray(out.examHistory)) out.examRefresh = deriveExamRefreshFromHistory(out.examHistory);
     version = 3;
   }
+  if (version < 4) {
+    // 3 → 4: Bisherige Einzel-Mixe werden verlustfrei migriert:
+    // - Selbst angelegte Einzel-Übungen wandern zusätzlich in profile.savedExercises, damit sie sofort einzeln
+    //   und als Bausteine in neuen Übungsreihen bereitstehen.
+    // - Unveränderte Standard-Mixe (mix_warmup, mix_intervals, mix_groove ohne steps) werden auf die neuen
+    //   mehrstufigen Standard-Mixe aktualisiert.
+    if (Array.isArray(out.mixes)) {
+      const defaultsById = new Map(createDefaultMixes().map(m => [m.id, m]));
+      const migratedSaved = Array.isArray(out.savedExercises) ? [...out.savedExercises] : [];
+      const migratedMixes = out.mixes.map((m, idx) => {
+        if (!m || typeof m !== "object") return null;
+        if (Array.isArray(m.steps) && m.steps.length > 0) return m;
+        const id = String(m.id || "");
+        if (LEGACY_DEFAULT_MIX_IDS.has(id) && defaultsById.has(id)) {
+          return defaultsById.get(id);
+        }
+        // Selbst angelegte Einzel-Übung als gemerkte Übung sichern
+        migratedSaved.push({
+          ...m,
+          id: `ex_${id || `migrated_${idx}`}`
+        });
+        return m;
+      }).filter(Boolean);
+      out.mixes = migratedMixes;
+      if (!Array.isArray(out.savedExercises) && migratedSaved.length > 0) {
+        out.savedExercises = migratedSaved;
+      }
+    }
+    version = 4;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -3266,6 +3329,7 @@ function createDefaultProfile() {
     solfegeLabels: "syllables",
     breakReminderEnabled: DEFAULT_BREAK_REMINDER_ENABLED,
     breakReminderMinutes: DEFAULT_BREAK_REMINDER_MINUTES,
+    savedExercises: [],
     mixes: createDefaultMixes(),
     metronomeProfiles: createDefaultMetronomeProfiles(),
     metronomeMix: sanitizeMetronomeMix(DEFAULT_METRONOME_MIX),
@@ -3503,33 +3567,205 @@ function sanitizeLevelStats(raw) {
   return Object.fromEntries(clean);
 }
 
-function sanitizeMixEntry(raw, fallbackIdx = 0) {
-  if (!raw || typeof raw !== "object") return null;
-  const mode = Object.prototype.hasOwnProperty.call(MIX_MODE_CATALOG, raw.mode) ? raw.mode : "cadence";
-  const validLevels = MIX_MODE_CATALOG[mode].levels;
-  let level = raw.level;
+const EXERCISE_CONFIG_ALLOWED_KEY_MODES = ["fixed", "easy", "all"];
+const EXERCISE_CONFIG_ALLOWED_TIME_SIGS = ["4/4", "3/4", "6/8", "odd", "random"];
+
+/**
+ * Bereinigt eine vollständige Übungskonfiguration (Modus, Stufe, optionales Tempo & modusspezifische Optionen).
+ * Wird für gemerkte Übungen, Mix-Schritte und geteilte Übungen genutzt.
+ */
+function sanitizeExerciseConfig(raw, options = {}) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const fallbackMode = options.fallbackMode || null;
+  const spec = typeof raw.mode === "string" ? getExerciseModeSpec(raw.mode) : null;
+  const mode = spec ? raw.mode : (fallbackMode && getExerciseModeSpec(fallbackMode) ? fallbackMode : null);
+  if (!mode) return null;
+
+  const validLevels = getExerciseModeSpec(mode)?.levels || [];
+  let level = validLevels[0] ?? 1;
   if (mode === "melody") {
-    level = ["do-fa", "sol-do", "full"].includes(raw.melodyRange || raw.level) ? (raw.melodyRange || raw.level) : "do-fa";
+    const mr = raw.melodyRange || raw.level;
+    level = ["do-fa", "sol-do", "full"].includes(mr) ? mr : "do-fa";
+  } else if (mode === "interval-custom") {
+    level = 1;
   } else {
-    const parsed = parseInt(level, 10);
-    level = validLevels.includes(parsed) ? parsed : validLevels[0];
+    const parsed = parseInt(raw.level, 10);
+    level = validLevels.includes(parsed) ? parsed : (validLevels[0] ?? 1);
   }
-  const titleStr = String(raw.title || "").trim().slice(0, 32) || MIX_MODE_CATALOG[mode].label;
+
+  const out = { mode, level };
+
   const bpmNum = parseInt(raw.bpm, 10);
-  return {
-    id: String(raw.id || `mix_${Date.now()}_${fallbackIdx}`).replace(/[^a-zA-Z0-9_-]/g, ""),
-    title: titleStr,
-    mode: mode,
-    level: level,
-    melodyRange: mode === "melody" ? level : "do-fa",
-    melodyKeyMode: raw.melodyKeyMode === "random" ? "random" : "fixed",
-    melodyOctaveMode: raw.melodyOctaveMode === "multi" ? "multi" : "single",
-    melodyStyle: ["steady", "rhythmic", "dictation"].includes(raw.melodyStyle) ? raw.melodyStyle : "rhythmic",
-    melodyPulse: raw.melodyPulse === false ? false : true,
-    notationKeyMode: typeof normalizeNotationKeyMode === "function"
+  out.bpm = (doesExerciseModeSupportBpm(mode) && Number.isFinite(bpmNum) && bpmNum >= 55 && bpmNum <= 160) ? bpmNum : 0;
+
+  if (mode === "cadence" || mode === "cadence-minor") {
+    if (raw.cadencePos === "random") out.cadencePos = "random";
+    if (EXERCISE_CONFIG_ALLOWED_KEY_MODES.includes(raw.keyMode) && raw.keyMode !== "fixed") {
+      out.keyMode = raw.keyMode;
+    }
+    const ts = raw.timeSignature || raw.timeSig;
+    if (EXERCISE_CONFIG_ALLOWED_TIME_SIGS.includes(ts) && ts !== "4/4") {
+      out.timeSignature = ts;
+    }
+  }
+
+  if (mode === "interval-custom") {
+    if (PRACTICE_OPTION_RULES.intervalCustomRoot.includes(raw.intervalCustomRoot)) {
+      out.intervalCustomRoot = raw.intervalCustomRoot;
+    }
+    if (PRACTICE_OPTION_RULES.intervalCustomScale.includes(raw.intervalCustomScale)) {
+      out.intervalCustomScale = raw.intervalCustomScale;
+    }
+    if (PRACTICE_OPTION_RULES.intervalCustomScope.includes(raw.intervalCustomScope)) {
+      out.intervalCustomScope = raw.intervalCustomScope;
+    }
+    if (Array.isArray(raw.intervalCustomPool)) {
+      const pool = Array.from(new Set(raw.intervalCustomPool
+        .filter(k => typeof k === "string" && /^[A-Za-z0-9]{2,4}$/.test(k)))).slice(0, 16);
+      if (pool.length >= 2) out.intervalCustomPool = pool;
+    }
+  }
+
+  if (mode === "solfege" && level === 17) {
+    if (PRACTICE_OPTION_RULES.solfegeCustomKey.includes(raw.solfegeCustomKey)) {
+      out.solfegeCustomKey = raw.solfegeCustomKey;
+    }
+    if (PRACTICE_OPTION_RULES.solfegeCustomTonality.includes(raw.solfegeCustomTonality)) {
+      out.solfegeCustomTonality = raw.solfegeCustomTonality;
+    }
+    if (PRACTICE_OPTION_RULES.solfegeCustomRange.includes(raw.solfegeCustomRange)) {
+      out.solfegeCustomRange = raw.solfegeCustomRange;
+    }
+    if (PRACTICE_OPTION_RULES.solfegeCustomOctave.includes(raw.solfegeCustomOctave)) {
+      out.solfegeCustomOctave = raw.solfegeCustomOctave;
+    }
+  }
+
+  if (mode === "melody") {
+    out.melodyRange = level;
+    if (PRACTICE_OPTION_RULES.melodyKeyMode.includes(raw.melodyKeyMode) && raw.melodyKeyMode !== "fixed") {
+      out.melodyKeyMode = raw.melodyKeyMode;
+    }
+    if (PRACTICE_OPTION_RULES.melodyOctaveMode.includes(raw.melodyOctaveMode) && raw.melodyOctaveMode !== "single") {
+      out.melodyOctaveMode = raw.melodyOctaveMode;
+    }
+    if (PRACTICE_OPTION_RULES.melodyStyle.includes(raw.melodyStyle) && raw.melodyStyle !== "steady") {
+      out.melodyStyle = raw.melodyStyle;
+    }
+    if (raw.melodyPulse === false) {
+      out.melodyPulse = false;
+    }
+  }
+
+  if (mode === "rhythm-tap") {
+    if (raw.rhythmTapReadMode === true) out.rhythmTapReadMode = true;
+    if (raw.rhythmTapClick === false) out.rhythmTapClick = false;
+  }
+
+  if (mode.startsWith("modes-")) {
+    if (PRACTICE_OPTION_RULES.modesRoot.includes(raw.modesRoot) && raw.modesRoot !== "auto") {
+      out.modesRoot = raw.modesRoot;
+    }
+    if (raw.modesRootPad === true) out.modesRootPad = true;
+  }
+
+  if (mode.startsWith("notation-") && raw.notationKeyMode) {
+    const nkm = typeof normalizeNotationKeyMode === "function"
       ? normalizeNotationKeyMode(raw.notationKeyMode)
-      : (raw.notationKeyMode ? String(raw.notationKeyMode).slice(0, 12) : "none"),
-    bpm: (bpmNum >= 55 && bpmNum <= 160) ? bpmNum : 0
+      : String(raw.notationKeyMode).slice(0, 16);
+    if (nkm && nkm !== "none") out.notationKeyMode = nkm;
+  }
+
+  if (mode === "sing-interval" && PRACTICE_OPTION_RULES.singIntervalDirection.includes(raw.singIntervalDirection) && raw.singIntervalDirection !== "up") {
+    out.singIntervalDirection = raw.singIntervalDirection;
+  }
+  if (mode === "midi-interval" && PRACTICE_OPTION_RULES.midiIntervalDirection.includes(raw.midiIntervalDirection) && raw.midiIntervalDirection !== "up") {
+    out.midiIntervalDirection = raw.midiIntervalDirection;
+  }
+
+  return out;
+}
+
+/** Stabile Signatur einer Übungskonfiguration (ohne id/title), um Duplikate beim Merken zu erkennen. */
+function getExerciseConfigSignature(raw) {
+  const clean = sanitizeExerciseConfig(raw);
+  if (!clean) return "";
+  const sorted = {};
+  Object.keys(clean).sort().forEach(k => {
+    const v = clean[k];
+    sorted[k] = Array.isArray(v) ? [...v].sort() : v;
+  });
+  return JSON.stringify(sorted);
+}
+
+function getDefaultExerciseLabelForCatalog(mode) {
+  const spec = getExerciseModeSpec(mode);
+  if (spec && spec.label) return spec.label;
+  if (mode === "interval-custom") return "Intervalle • Eigene Auswahl";
+  return String(mode || "");
+}
+
+function sanitizeSavedExerciseEntry(raw, fallbackIdx = 0) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const cfg = sanitizeExerciseConfig(raw);
+  if (!cfg) return null;
+  const idStr = String(raw.id || `ex_${Date.now()}_${fallbackIdx}`).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
+  const titleStr = String(raw.title || "").trim().slice(0, 36) || getDefaultExerciseLabelForCatalog(cfg.mode);
+  return {
+    id: idStr || `ex_${Date.now()}_${fallbackIdx}`,
+    title: titleStr,
+    ...cfg
+  };
+}
+
+function sanitizeMixStep(raw, fallbackIdx = 0) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const cfg = sanitizeExerciseConfig(raw, { fallbackMode: raw.fallbackMode || null });
+  if (!cfg) return null;
+  const limitType = raw.limitType === "minutes" ? "minutes" : "tasks";
+  const defaultVal = limitType === "minutes" ? MIX_STEP_DEFAULT_MINUTES : MIX_STEP_DEFAULT_TASKS;
+  const parsedVal = parseInt(raw.limitValue, 10);
+  const limitValue = Number.isFinite(parsedVal)
+    ? Math.max(MIX_STEP_MIN_LIMIT, Math.min(MIX_STEP_MAX_LIMIT, parsedVal))
+    : defaultVal;
+  const titleStr = String(raw.title || "").trim().slice(0, 36) || getDefaultExerciseLabelForCatalog(cfg.mode);
+  const out = {
+    title: titleStr,
+    ...cfg,
+    limitType,
+    limitValue
+  };
+  if (typeof raw.savedExerciseId === "string" && raw.savedExerciseId) {
+    const cleanRef = raw.savedExerciseId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
+    if (cleanRef) out.savedExerciseId = cleanRef;
+  }
+  return out;
+}
+
+function sanitizeMixEntry(raw, fallbackIdx = 0) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  let steps = [];
+  if (Array.isArray(raw.steps) && raw.steps.length > 0) {
+    steps = raw.steps.map((s, idx) => sanitizeMixStep(s, idx)).filter(Boolean).slice(0, MIX_MAX_STEPS);
+  } else {
+    // Alt-Format (Schema ≤ 3): einzelne Übung direkt auf dem Mix-Objekt → in 1-Schritt-Reihe umwandeln
+    const legacyMode = typeof raw.mode === "string" && getExerciseModeSpec(raw.mode) ? raw.mode : "cadence";
+    const singleStep = sanitizeMixStep({
+      ...raw,
+      mode: legacyMode,
+      limitType: raw.limitType === "minutes" ? "minutes" : "tasks",
+      limitValue: raw.limitValue ?? MIX_STEP_DEFAULT_TASKS
+    }, 0);
+    if (singleStep) steps = [singleStep];
+  }
+  if (steps.length === 0) return null;
+  const idStr = String(raw.id || `mix_${Date.now()}_${fallbackIdx}`).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
+  const firstStep = steps[0];
+  const titleStr = String(raw.title || "").trim().slice(0, 36) || firstStep.title || getDefaultExerciseLabelForCatalog(firstStep.mode);
+  return {
+    id: idStr || `mix_${Date.now()}_${fallbackIdx}`,
+    title: titleStr,
+    steps
   };
 }
 
@@ -3563,6 +3799,11 @@ function sanitizeUserProfile(raw) {
   const companionAccessories = normalizeProfileAccessories(raw.companionAccessories, raw.companionAccessory);
   const breakEnabled = raw.breakReminderEnabled === undefined ? DEFAULT_BREAK_REMINDER_ENABLED : Boolean(raw.breakReminderEnabled);
   const breakMinutes = sanitizeBreakReminderMinutes(raw.breakReminderMinutes);
+
+  let savedExercises = def.savedExercises;
+  if (Array.isArray(raw.savedExercises)) {
+    savedExercises = raw.savedExercises.map((e, idx) => sanitizeSavedExerciseEntry(e, idx)).filter(Boolean).slice(0, SAVED_EXERCISES_MAX);
+  }
 
   let mixes = def.mixes;
   if (Array.isArray(raw.mixes)) {
@@ -3605,6 +3846,7 @@ function sanitizeUserProfile(raw) {
     solfegeLabels: raw.solfegeLabels === "numbers" ? "numbers" : "syllables",
     breakReminderEnabled: breakEnabled,
     breakReminderMinutes: breakMinutes,
+    savedExercises: savedExercises,
     mixes: mixes,
     metronomeProfiles: metronomeProfiles,
     metronomeMix: sanitizeMetronomeMix(raw.metronomeMix),

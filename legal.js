@@ -7,8 +7,7 @@
  *
  * ⚠️ ENTWURF (Datenschutz & Nutzungsbedingungen) – nicht rechtsgeprüft. Vor Veröffentlichung
  * juristisch prüfen lassen und:
- *  - Datenschutz: Platzhalter in [eckigen Klammern] füllen (Anbieter des Weiterleitungsdienstes
- *    passfwd.com, E-Mail-Anbieter, Speicherdauer). Bei Änderungen das Datum („Stand“) anpassen.
+ *  - Datenschutz: Platzhalter in [eckigen Klammern] füllen (Speicherdauer). Bei Änderungen das Datum („Stand“) anpassen.
  *  - Nutzungsbedingungen: Haftungsklausel für unentgeltliche Überlassung (§§ 521, 523, 524 BGB)
  *    sowie Nutzungsumfang (privat / Musikunterricht) prüfen lassen; bei künftigen Spenden oder
  *    Käufen entsprechend ergänzen.
@@ -98,7 +97,7 @@ const LAUSCHER_LEGAL_DOCS = {
   privacy: {
     de: {
       title: "Datenschutzerklärung",
-      updated: "Stand: 02.12.2026",
+      updated: "Stand: 08.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
 <p>Diese Datenschutzerklärung gilt für die App <strong>Lauscher</strong>. Das umfasst die Android-App und die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/lauscher</a>. Sie erklärt, welche Daten anfallen, wo sie bleiben und welche Rechte du hast.</p>
@@ -113,14 +112,14 @@ const LAUSCHER_LEGAL_DOCS = {
 
 <h3>1. Verantwortlicher</h3>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
-<p>E-Mail: <a href="mailto:lauscher.privacy772@passfwd.com">lauscher.privacy772@passfwd.com</a></p>
+<p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
 <p>Einen Datenschutzbeauftragten gibt es nicht. Er ist hier gesetzlich nicht vorgeschrieben.</p>
 
 <h3>2. Daten, die nur auf deinem Gerät gespeichert werden</h3>
 <p>Damit Lauscher deine Einstellungen behält, speichert die App Folgendes im lokalen Speicher deines Geräts (Web-Speicher „localStorage“ des Browsers bzw. der App):</p>
 <ul>
   <li><strong>Darstellung und Sprache:</strong> gewähltes Farbschema, hell/dunkel, App-Sprache.</li>
-  <li><strong>Profil:</strong> optional ein Name oder Spitzname, mit dem dich die App anspricht; gewählte Instrumente bzw. Rollen und Trainingsschwerpunkte; Notations- und Anzeigeoptionen; Übungsdauer und Pausen-Erinnerung; Klang- und Mixer-Einstellungen; Metronom-Profile, eigene Übe-Mixe und Tuner-Einstellungen; eigene Farbschemata; die letzten Prüfungsergebnisse (höchstens 25 Einträge) sowie je bestandener Prüfungsstufe, wann sie bestanden wurde und wann eine freiwillige Wiederholung ansteht.</li>
+  <li><strong>Profil:</strong> optional ein Name oder Spitzname, mit dem dich die App anspricht; gewählte Instrumente bzw. Rollen und Trainingsschwerpunkte; Notations- und Anzeigeoptionen; Übungsdauer und Pausen-Erinnerung; Klang- und Mixer-Einstellungen; Metronom-Profile, gemerkte Übungen, eigene Übe-Mixe und Tuner-Einstellungen; eigene Farbschemata; die letzten Prüfungsergebnisse (höchstens 25 Einträge) sowie je bestandener Prüfungsstufe, wann sie bestanden wurde und wann eine freiwillige Wiederholung ansteht.</li>
   <li><strong>Übungsstand:</strong> die zuletzt gewählte Übung sowie die gewählte Stufe und Optionen je Übung, damit du nach einem Neustart dort weitermachen kannst. Außerdem merkt sich Lauscher, welche Antworten dir zuletzt schwerfielen und womit du sie verwechselt hast (z. B. kleine mit großer Sexte), damit sie beim Üben etwas häufiger drankommen. Diese Angaben verblassen nach einigen Tagen von selbst. Je Übungsstufe zählt Lauscher außerdem, wie viele Aufgaben du gelöst hast, an wie vielen Tagen du sie geübt hast und wie viele der letzten 20 auf Anhieb richtig waren, und merkt sich, ob die Stufe als sicher gilt und wann sie wieder zum Auffrischen dran ist.</li>
   <li><strong>Meilensteine:</strong> freigeschaltete Meilensteine und die Zähler, die sie auslösen (z. B. Anzahl gelöster Aufgaben, Übungstage, bestandene Prüfungsbereiche) sowie für einen Übungskalender die Zahl der gelösten Aufgaben je Tag der letzten Monate, die Zahl abgeschlossener Tagesrunden, der Tag der letzten Tagesrunde, die gewählte Rundenlänge und ein optionales Wochenziel.</li>
   <li><strong>Entdecker-Modus:</strong> ob der vereinfachte Modus für Kinder und Einsteiger aktiv ist und – falls du eine einrichtest – die 4-stellige Eltern-/Lehrkraft-PIN. Die PIN wird nicht im Klartext gespeichert, sondern nur als Prüfwert (Hash), mit dem die App die Eingabe vergleicht.</li>
@@ -163,7 +162,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Verarbeitete Daten:</strong> deine E-Mail-Adresse, ggf. dein Name, der Inhalt deiner Nachricht und die genannte Infozeile.</li>
   <li><strong>Zweck:</strong> Bearbeitung deiner Anfrage, Fehlerbehebung und Verbesserung der App.</li>
   <li><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt darin, Anfragen zu beantworten.</li>
-  <li><strong>Weiterleitungsdienst:</strong> Die Kontaktadresse ist eine Weiterleitungsadresse des Dienstes [Name, Anschrift und Sitz des Anbieters von passfwd.com]. Eingehende E-Mails werden über diesen Anbieter an mein privates Postfach bei [E-Mail-Anbieter] weitergeleitet. [Ggf.: Auftragsverarbeitungsvertrag nach Art. 28 DSGVO / Grundlage einer Drittlandübermittlung.]</li>
+  <li><strong>E-Mail-Anbieter:</strong> Die Kontaktadresse wird über den Dienst <strong>Proton Mail</strong> der Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Genf, Schweiz betrieben. Für die Schweiz liegt ein Angemessenheitsbeschluss der Europäischen Kommission nach Art. 45 DSGVO vor. Weitere Informationen findest du in der <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Proton</a>.</li>
   <li><strong>Speicherdauer:</strong> Ich lösche deine E-Mail, sobald deine Anfrage erledigt ist und keine gesetzlichen Aufbewahrungspflichten bestehen, spätestens nach [12 Monaten].</li>
 </ul>
 
@@ -227,7 +226,7 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Privacy Policy",
-      updated: "Last updated: 2 December 2026",
+      updated: "Last updated: 8 December 2026",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
@@ -243,14 +242,14 @@ const LAUSCHER_LEGAL_DOCS = {
 
 <h3>1. Controller</h3>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
-<p>Email: <a href="mailto:lauscher.privacy772@passfwd.com">lauscher.privacy772@passfwd.com</a></p>
+<p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
 <p>There is no data protection officer; one is not legally required here.</p>
 
 <h3>2. Data stored only on your device</h3>
 <p>So that Lauscher remembers your settings, the app stores the following in your device's local storage (the browser's or app's “localStorage”):</p>
 <ul>
   <li><strong>Appearance and language:</strong> chosen color theme, light/dark mode, app language.</li>
-  <li><strong>Profile:</strong> optionally a name or nickname the app uses to address you; selected instruments or roles and training focuses; notation and display options; practice duration and break reminder; sound and mixer settings; metronome profiles, your own practice mixes and tuner settings; custom color themes; your most recent exam results (at most 25 entries), and for each exam level you passed, when you passed it and when an optional repeat is due.</li>
+  <li><strong>Profile:</strong> optionally a name or nickname the app uses to address you; selected instruments or roles and training focuses; notation and display options; practice duration and break reminder; sound and mixer settings; metronome profiles, saved exercises, your own practice mixes and tuner settings; custom color themes; your most recent exam results (at most 25 entries), and for each exam level you passed, when you passed it and when an optional repeat is due.</li>
   <li><strong>Practice progress:</strong> the exercise you last chose, plus the level and options you chose for each exercise, so you can pick up where you left off after a restart. Lauscher also remembers which answers you recently found difficult and what you mixed them up with (e.g. a minor sixth with a major sixth), so they come up a little more often when you practice. This information fades by itself after a few days. For each exercise level, Lauscher also counts how many tasks you solved, on how many days you practised it and how many of the last 20 you got right on the first try, and remembers whether the level counts as mastered and when it is due for a refresher.</li>
   <li><strong>Milestones:</strong> unlocked milestones and the counters that trigger them (e.g. number of solved tasks, practice days, passed exam areas), plus the number of tasks solved per day over the last few months for a practice calendar, the number of completed daily rounds, the day of the last daily round, the chosen round length and an optional weekly goal.</li>
   <li><strong>Explorer Mode:</strong> whether the simplified mode for kids and beginners is on and – if you set one up – the 4-digit parent/teacher PIN. The PIN is not stored in plain text, only as a check value (hash) the app compares your input against.</li>
@@ -293,7 +292,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Data processed:</strong> your email address, possibly your name, the content of your message and the info line mentioned above.</li>
   <li><strong>Purpose:</strong> handling your request, fixing bugs and improving the app.</li>
   <li><strong>Legal basis:</strong> Art. 6(1)(f) GDPR; my legitimate interest is answering requests.</li>
-  <li><strong>Forwarding service:</strong> The contact address is a forwarding address provided by [name, address and registered office of the provider of passfwd.com]. Incoming emails are forwarded via this provider to my private mailbox at [email provider]. [If applicable: data processing agreement under Art. 28 GDPR / basis for transfers to third countries.]</li>
+  <li><strong>Email provider:</strong> The contact address is hosted via <strong>Proton Mail</strong>, provided by Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva, Switzerland. Switzerland is covered by an adequacy decision of the European Commission under Art. 45 GDPR. More information is available in <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener">Proton's privacy policy</a>.</li>
   <li><strong>Retention:</strong> I delete your email once your request has been dealt with and no legal retention obligations apply, at the latest after [12 months].</li>
 </ul>
 
@@ -359,7 +358,7 @@ const LAUSCHER_LEGAL_DOCS = {
   terms: {
     de: {
       title: "Nutzungsbedingungen",
-      updated: "Stand: 19.11.2026",
+      updated: "Stand: 08.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
 <p>Diese Nutzungsbedingungen regeln die Nutzung der App <strong>Lauscher</strong>. Sie gelten für die Android-App sowie für die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/lauscher</a> (einschließlich der Einzeldatei-Fassung „lauscher-mobile.html“). Mit der Nutzung von Lauscher erklärst du dich mit diesen Bedingungen einverstanden.</p>
@@ -376,7 +375,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <h3>1. Anbieter und Geltungsbereich</h3>
 <p>Anbieter von Lauscher ist:</p>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Deutschland</p>
-<p>E-Mail: <a href="mailto:lauscher.privacy772@passfwd.com">lauscher.privacy772@passfwd.com</a></p>
+<p>E-Mail: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
 <p>Diese Bedingungen gelten für alle Funktionen der Web-Version und der Android-App (bezogen über GitHub-Releases oder künftig über App-Stores wie Google Play).</p>
 
 <h3>2. Leistungsbeschreibung und Beta-Status</h3>
@@ -434,7 +433,7 @@ const LAUSCHER_LEGAL_DOCS = {
     },
     en: {
       title: "Terms of Use",
-      updated: "Last updated: 19 November 2026",
+      updated: "Last updated: 8 December 2026",
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
@@ -452,7 +451,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <h3>1. Provider and scope</h3>
 <p>Lauscher is provided by:</p>
 <p>Jens Strauch<br>Merveldtstraße 255<br>45663 Recklinghausen<br>Germany</p>
-<p>Email: <a href="mailto:lauscher.privacy772@passfwd.com">lauscher.privacy772@passfwd.com</a></p>
+<p>Email: <a href="mailto:lauscher-app@proton.me">lauscher-app@proton.me</a></p>
 <p>These terms apply to all features of the web version and the Android app (whether obtained via GitHub Releases or in the future via app stores such as Google Play).</p>
 
 <h3>2. Description of the app and beta status</h3>
