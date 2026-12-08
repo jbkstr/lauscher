@@ -15265,6 +15265,25 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-size: 0.66rem;
   line-height: 1.15;
 }
+/* Hochformat, Notreserve (z. B. 375×548 mit langen Chip-Texten in ar/uk): Chips einzeilig und
+   waagerecht wischbar statt zweizeilig, damit die Bühne nicht unter EXERCISE_MIN_STAGE_PX_FIT4 fällt.
+   Die Grundton-Hinweisblase hängt am Modulkopf und wird davon nicht abgeschnitten. */
+@media (orientation: portrait) {
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .module-inline-controls {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .module-inline-controls::-webkit-scrollbar {
+    display: none;
+  }
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .module-inline-controls > .module-chip-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
 /* Flaches Querformat, Notreserve (z. B. 568×320): Modulkopf kompakt, damit die Bühne in der schmalen
    linken Spalte nicht unter EXERCISE_MIN_STAGE_PX_FIT4 fällt – Titel & Ziel-Badge teilen sich eine Zeile,
    die Chips bleiben einzeilig und lassen sich waagerecht wischen, statt in 2–3 Zeilen umzubrechen.

@@ -7,6 +7,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Improved**
 - **Intonation Trainer plays the in-tune version**: after a correct “too low” or “too high” answer, the target note is played once more perfectly in tune over the same reference, so you hear the difference right away.
 
+**Fixed**
+- **More room for the exercise stage on small phones**: on very short portrait screens (e.g. iPhone SE with Safari bars), the option chips above the exercise now stay on one swipeable line instead of wrapping, so long labels (e.g. Arabic, Ukrainian) no longer squeeze the stage – cadences after a wrong answer now keep 83–96 px instead of 35–49 px.
+
 ## 0.37.0-beta (Build 51) – 2026-12-08
 
 **Added**
