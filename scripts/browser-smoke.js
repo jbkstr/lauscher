@@ -1,0 +1,259 @@
+/*
+ * Browser-Smoke-Test für Lauscher (nur lokal, wird nie deployt).
+ *
+ * Prüft für alle Übungsmodi der EXERCISE_MODE_REGISTRY (niedrigste & höchste Stufe, je direkt nach
+ * dem Erzeugen und nach einer falschen Antwort) in mehreren Fenstergrößen und Sprachen:
+ *   - #viewExercise scrollt nicht (Layout-Regel „feste Höhe“)
+ *   - Bühne ≥ Mindesthöhe (gleiche Logik wie fits() in fitExerciseLayout, js/exercise-stage.js)
+ *   - Bühnenkarte & im flachen Querformat Kopfmodul/Antwortbereich laufen nicht über
+ *   - keine JS-Fehler (error, unhandledrejection, console.error)
+ * Die Fenstergrößen stellt das Skript selbst ein: Die App läuft in einem iframe der jeweiligen Größe.
+ * Alle localStorage-Schlüssel der App werden vorher gesichert und danach exakt zurückgeschrieben.
+ *
+ * Ablauf (lokaler Server, z. B. python3 -m http.server 8811 --bind 127.0.0.1):
+ *   1. http://localhost:8811/ öffnen, in der Konsole:
+ *        const s = document.createElement("script"); s.src = "scripts/browser-smoke.js"; document.head.append(s);
+ *   2. runLauscherSmoke();               // Standard: 375×667, 375×548, 667×300 · de · alle Modi
+ *      runLauscherSmoke({ viewports: [[568, 320]], langs: ["de", "ar"], modes: ["cadence-minor"] });
+ *   3. Fortschritt & Ergebnis: window.__lauscherSmoke ({ status, done, total, failures, results, summary })
+ *      Am Ende gibt das Skript eine Tabelle der Befunde in der Konsole aus.
+ * Im Claude-Browser-Pane den Lauf ohne await starten und window.__lauscherSmoke.summary abfragen
+ * (javascript_tool hat ein 45-s-Limit). Den Pane dabei sichtbar lassen: versteckte Seiten drosseln Timer.
+ */
+"use strict";
+
+(function () {
+  // Im App-iframe geladen: nur eine Brücke zu den globalen const/let-Bindungen der App bereitstellen
+  // (die stehen nicht auf window, und eval verbietet die CSP).
+  if (window.parent !== window && /[?&]smoke=1/.test(location.search)) {
+    /* global state, audioEngine, EXERCISE_MODE_REGISTRY, EXERCISE_MIN_STAGE_PX, EXERCISE_MIN_STAGE_PX_FIT4, EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT */
+    window.__lauscherSmokeBridge = {
+      get state() { return typeof state !== "undefined" ? state : null; },
+      get audioEngine() { return typeof audioEngine !== "undefined" ? audioEngine : null; },
+      registry: EXERCISE_MODE_REGISTRY,
+      minStage: EXERCISE_MIN_STAGE_PX,
+      minStageFit4: EXERCISE_MIN_STAGE_PX_FIT4,
+      minStageLandscapeShort: EXERCISE_MIN_STAGE_PX_LANDSCAPE_SHORT
+    };
+    return;
+  }
+
+  const DEFAULT_OPTS = {
+    viewports: [[375, 667], [375, 548], [667, 300]],
+    langs: ["de"],
+    modes: null,            // null = alle Modi der Registry, sonst Liste von Modus-Schlüsseln
+    kinds: null,            // z. B. ["mix"], null = alle Arten (mix / Sing- / MIDI-Übungen)
+    levels: "minmax",       // "minmax" | "max" | "all"
+    wrongAnswer: true,
+    settleMs: 450,          // Wartezeit nach Erzeugen bzw. Antwort (fitExerciseLayout, Popover, Feedback)
+    keepFrame: false        // iframe nach dem Lauf stehen lassen (zum Ansehen)
+  };
+
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  function snapshotStorage() {
+    const snap = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && /^lausche/.test(k)) snap[k] = localStorage.getItem(k);
+      }
+    } catch (e) { /* Speicher nicht verfügbar */ }
+    return snap;
+  }
+
+  function restoreStorage(snap) {
+    try {
+      const current = [];
+      for (let i = 0; i < localStorage.length; i++) current.push(localStorage.key(i));
+      current.filter((k) => k && /^lausche/.test(k) && !(k in snap)).forEach((k) => localStorage.removeItem(k));
+      Object.entries(snap).forEach(([k, v]) => localStorage.setItem(k, v));
+    } catch (e) { /* Speicher nicht verfügbar */ }
+  }
+
+  async function waitForApp(w, timeoutMs = 20000) {
+    const t0 = Date.now();
+    while (Date.now() - t0 < timeoutMs) {
+      try {
+        if (w.document.readyState === "complete" && typeof w.generateExercise === "function" &&
+            w.document.getElementById("viewExercise")) {
+          if (!w.__lauscherSmokeBridge) {
+            const s = w.document.createElement("script");
+            s.src = "scripts/browser-smoke.js";
+            w.document.head.append(s);
+            const t1 = Date.now();
+            while (!w.__lauscherSmokeBridge && Date.now() - t1 < 5000) await sleep(100);
+          }
+          if (!w.__lauscherSmokeBridge) return false;
+          await sleep(1200);
+          return true;
+        }
+      } catch (e) { /* noch nicht bereit */ }
+      await sleep(150);
+    }
+    return false;
+  }
+
+  function hookErrors(w, sink) {
+    w.addEventListener("error", (e) => sink.push(String(e.message || e.error || "error")));
+    w.addEventListener("unhandledrejection", (e) => sink.push("unhandledrejection: " + String(e.reason?.message || e.reason)));
+    const origError = w.console.error.bind(w.console);
+    w.console.error = (...args) => {
+      sink.push(args.map((a) => (a && a.message) || String(a)).join(" ").slice(0, 200));
+      origError(...args);
+    };
+  }
+
+  function dismissOverlays(w) {
+    const d = w.document;
+    ["welcomeOnboarding", "startupSplash"].forEach((id) => d.getElementById(id)?.remove());
+    const st = w.__lauscherSmokeBridge.state;
+    if (st?.profile) st.profile.exerciseTutorials = false;
+    const tut = d.getElementById("exerciseTutorialBackdrop");
+    if (tut) tut.classList.add("hidden");
+  }
+
+  function pickLevels(levels, mode) {
+    const list = Array.isArray(levels) && levels.length ? levels : [null];
+    if (mode === "all") return list;
+    if (mode === "max") return [list[list.length - 1]];
+    return list.length > 1 ? [list[0], list[list.length - 1]] : list;
+  }
+
+  function measure(w) {
+    const d = w.document;
+    const view = d.getElementById("viewExercise");
+    const stageWrap = view?.querySelector(".stage-wrapper");
+    const stageCard = d.getElementById("centralStageCard");
+    const card = d.getElementById("exerciseModuleCard");
+    const dock = view?.querySelector(".bottom-dock");
+    if (!view) return { problems: ["#viewExercise fehlt"] };
+    const isLandscape = typeof w.isExerciseLandscapeSplit === "function" ? w.isExerciseLandscapeSplit(view) : false;
+    const stageHidden = !stageWrap || w.getComputedStyle(stageWrap).display === "none";
+    const B = w.__lauscherSmokeBridge;
+    const minStage = view.classList.contains("fit-4")
+      ? B.minStageFit4
+      : (isLandscape && view.clientHeight <= 480 ? B.minStageLandscapeShort : B.minStage);
+    const stageH = stageHidden ? null : stageWrap.clientHeight;
+    const problems = [];
+    if (view.scrollHeight > view.clientHeight + 1) problems.push(`scrollt +${view.scrollHeight - view.clientHeight}px`);
+    if (!stageHidden && stageH < minStage) problems.push(`Bühne ${stageH}px < ${minStage}px`);
+    if (stageCard && !stageHidden && stageCard.scrollHeight > stageCard.clientHeight + 2) {
+      problems.push(`Bühnenkarte läuft über +${stageCard.scrollHeight - stageCard.clientHeight}px`);
+    }
+    if (isLandscape && dock && dock.scrollHeight > dock.clientHeight + 2) {
+      problems.push(`Antwortbereich läuft über +${dock.scrollHeight - dock.clientHeight}px`);
+    }
+    if (isLandscape && card && card.scrollHeight > card.clientHeight + 2) {
+      problems.push(`Kopfmodul läuft über +${card.scrollHeight - card.clientHeight}px`);
+    }
+    const fit = [...view.classList].filter((c) => /^fit-\d$/.test(c)).sort().pop() || "fit-0";
+    return { stage: stageH, minStage, fit, problems };
+  }
+
+  function answerWrong(w) {
+    const ex = w.__lauscherSmokeBridge.state?.currentExercise;
+    if (!ex || !ex.targetItem || !Array.isArray(ex.choices)) return false;
+    const wrong = ex.choices.find((k) => k !== ex.targetItem.key);
+    if (wrong == null) return false;
+    w.handleAnswer(wrong, null);
+    return true;
+  }
+
+  async function runLauscherSmoke(userOpts = {}) {
+    const opts = { ...DEFAULT_OPTS, ...userOpts };
+    const report = window.__lauscherSmoke = {
+      status: "running", done: 0, total: 0, current: "", results: [], failures: [], errors: [], summary: ""
+    };
+    const storageSnap = snapshotStorage();
+    const frame = document.createElement("iframe");
+    frame.title = "Lauscher-Smoke-Test";
+    // Kein border: die App setzt global box-sizing: border-box, ein Rahmen würde die Innenbreite verkleinern
+    frame.style.cssText = "position:fixed;top:0;left:0;z-index:2147483647;border:0;box-sizing:content-box;outline:2px solid #c33;background:#fff;";
+    try {
+      let w = null;
+      for (const [vw, vh] of opts.viewports) {
+        frame.style.width = `${vw}px`;
+        frame.style.height = `${vh}px`;
+        if (!w) {
+          frame.src = "index.html?smoke=1";
+          document.body.append(frame);
+          await sleep(50);
+          w = frame.contentWindow;
+          if (!(await waitForApp(w))) throw new Error("App im iframe nicht geladen");
+          hookErrors(w, report.errors);
+          const reg = w.__lauscherSmokeBridge.registry;
+          const modes = (opts.modes || Object.keys(reg)).filter((m) => reg[m] && (!opts.kinds || opts.kinds.includes(reg[m].kind)));
+          report.plan = modes.map((m) => ({ mode: m, levels: pickLevels(reg[m].levels, opts.levels) }));
+          report.total = opts.viewports.length * opts.langs.length *
+            report.plan.reduce((n, p) => n + p.levels.length, 0);
+        }
+        await sleep(300);
+        for (const lang of opts.langs) {
+          if (typeof w.setLanguagePreference === "function") {
+            await w.setLanguagePreference(lang);
+            await sleep(500);
+          }
+          for (const { mode, levels } of report.plan) {
+            for (const level of levels) {
+              const tag = `${vw}×${vh} ${lang} ${mode} L${level}`;
+              report.current = tag;
+              const errBefore = report.errors.length;
+              const row = { viewport: `${vw}×${vh}`, lang, mode, level, problems: [] };
+              try {
+                dismissOverlays(w);
+                const st = w.__lauscherSmokeBridge.state;
+                st.settings.mode = mode;
+                st.settings.autoNextAfterCorrect = false;
+                const key = typeof w.getExerciseModeLevelSettingKey === "function" ? w.getExerciseModeLevelSettingKey(mode) : null;
+                if (key && level != null) st.settings[key] = level;
+                if (st.currentView !== "exercise") w.switchView("exercise");
+                w.generateExercise();
+                await sleep(opts.settleMs);
+                w.fitExerciseLayout?.(false);
+                const first = measure(w);
+                row.fresh = first;
+                row.problems.push(...first.problems.map((p) => `neu: ${p}`));
+                if (opts.wrongAnswer && answerWrong(w)) {
+                  await sleep(opts.settleMs + 300);
+                  w.fitExerciseLayout?.(false);
+                  const after = measure(w);
+                  row.afterWrong = after;
+                  row.problems.push(...after.problems.map((p) => `falsch: ${p}`));
+                }
+                w.__lauscherSmokeBridge.audioEngine?.stopPlayback?.();
+              } catch (e) {
+                row.problems.push(`Ausnahme: ${e.message}`);
+              }
+              const newErrors = report.errors.slice(errBefore);
+              if (newErrors.length) row.problems.push(...newErrors.map((m) => `JS-Fehler: ${m}`));
+              report.results.push(row);
+              if (row.problems.length) report.failures.push({ ...row, problems: row.problems.join(" | ") });
+              report.done++;
+            }
+          }
+        }
+      }
+      report.status = "done";
+    } catch (e) {
+      report.status = "error";
+      report.fatal = e.message;
+    } finally {
+      try { frame.contentWindow?.__lauscherSmokeBridge?.audioEngine?.stopPlayback?.(); } catch (e) { /* egal */ }
+      if (!opts.keepFrame) frame.remove();
+      restoreStorage(storageSnap);
+      const minStage = report.results
+        .map((r) => [r.afterWrong?.stage ?? r.fresh?.stage, r])
+        .filter(([s]) => Number.isFinite(s))
+        .sort((a, b) => a[0] - b[0])[0];
+      report.summary = `${report.status}: ${report.done}/${report.total} Prüfungen, ${report.failures.length} mit Befund` +
+        (minStage ? `, kleinste Bühne ${minStage[0]}px (${minStage[1].viewport} ${minStage[1].lang} ${minStage[1].mode} L${minStage[1].level})` : "") +
+        (report.fatal ? `, Abbruch: ${report.fatal}` : "");
+      console.log("[Lauscher-Smoke] " + report.summary);
+      if (report.failures.length) console.table(report.failures.map(({ viewport, lang, mode, level, problems }) => ({ viewport, lang, mode, level, problems })));
+    }
+    return report;
+  }
+
+  window.runLauscherSmoke = runLauscherSmoke;
+})();
