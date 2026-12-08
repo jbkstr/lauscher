@@ -8422,6 +8422,16 @@ registerColocatedPhrases({
     tr: "Vuruma kulak ver: pes mi, temiz mi, tiz mi?",
     ar: "أنصت إلى الخفقان: منخفض أم مضبوط أم مرتفع؟"
   },
+  "Richtig: {c}. So klingt es sauber:": {
+    fr: "Exact : {c}. Voici le son juste :",
+    es: "Correcto: {c}. Así suena afinado:",
+    it: "Esatto: {c}. Ecco come suona intonato:",
+    pl: "Dobrze: {c}. Tak brzmi czysto:",
+    uk: "Правильно: {c}. Так звучить чисто:",
+    ur: "درست: {c}۔ صاف سُر ایسے سنائی دیتا ہے:",
+    tr: "Doğru: {c}. Temiz hâli böyle duyulur:",
+    ar: "صحيح: {c}. هكذا يبدو الصوت مضبوطًا:"
+  },
   "Erst „{a}“ ({ca}), dann die Aufgabe ({cb}).": {
     fr: "D’abord « {a} » ({ca}), puis l’exercice ({cb}).",
     es: "Primero «{a}» ({ca}), luego el ejercicio ({cb}).",

@@ -188,6 +188,18 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
         },
         () => scheduleSimpleRevealAdvance(confirmPlaybackId, 1050)
       );
+    } else if (ex.type === "intonation" && !isListenOnly && ex.cents && typeof playIntonationCleanReveal === "function") {
+      // Intonation: nach zu tief/zu hoch einmal die saubere Version zum Vergleich
+      const cleanPlaybackId = audioEngine.playbackId;
+      runAudioRevealOrAdvance(
+        cleanPlaybackId,
+        () => {
+          if (!audioEngine.isInitialized || audioEngine.playbackId !== cleanPlaybackId) return;
+          const revealMs = playIntonationCleanReveal(ex);
+          scheduleSimpleRevealAdvance(cleanPlaybackId, Math.max(1050, revealMs + 350));
+        },
+        () => scheduleSimpleRevealAdvance(cleanPlaybackId, 1050)
+      );
     } else if (isListenOnly) {
       scheduleListenOnlyStep(advanceToNextExercise, listenOnlyPostRevealMs, listenOnlyToken);
     } else {

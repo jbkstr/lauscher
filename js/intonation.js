@@ -316,6 +316,21 @@ function playIntonationReference(ex = state.currentExercise) {
   playIntonationCueForExercise(ex, 0, { refOnly: true, refDurSec: 2.2 });
 }
 
+/**
+ * Nach richtiger Antwort (Aufgabe war zu tief/zu hoch): einmal die saubere Version
+ * (0 Cent, rein gestimmt zum Bezug) vorspielen. Gibt die Dauer in ms zurück.
+ */
+function playIntonationCleanReveal(ex) {
+  if (!ex || ex.type !== "intonation" || !ex.cents) return 0;
+  const fnEl = document.getElementById("stageFunctionText");
+  if (fnEl) {
+    fnEl.textContent = tf("Richtig: {c}. So klingt es sauber:", "Correct: {c}. This is how it sounds in tune:", {
+      c: formatIntonationCents(ex.cents)
+    });
+  }
+  return playIntonationCueForExercise(ex, 0, { targetDelaySec: 0.6, targetDurSec: 1.6 }) || 0;
+}
+
 /** Nach einem Fehler: erst die gewählte Variante, dann die tatsächliche Aufgabe. */
 function playIntonationComparison(ex, chosenKey) {
   if (!ex || ex.type !== "intonation") return;
