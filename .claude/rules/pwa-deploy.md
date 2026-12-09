@@ -1,0 +1,33 @@
+---
+paths:
+  - "sw.js"
+  - "app.js"
+  - "manifest.webmanifest"
+  - "icons/**"
+  - "scripts/build-sw.py"
+  - "scripts/build-mobile-bundle.py"
+  - ".github/workflows/**"
+---
+
+# PWA, Mobile-Bundle & Deployment
+
+Die Pflicht-Build-Schritte stehen in [AGENTS.md](../../AGENTS.md); hier die Hintergründe.
+
+## PWA & Service Worker
+
+- [manifest.webmanifest](../../manifest.webmanifest), Icons in `icons/` (`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) und [sw.js](../../sw.js) machen die Web-Version installierbar und offline nutzbar. `initPwaServiceWorker` (app.js) registriert `sw.js` nur im Web (`https:` / `localhost`), nicht bei `file://` und nicht in der nativen Capacitor-App.
+- **`sw.js` nie von Hand bearbeiten**, sondern per `python3 scripts/build-sw.py` erzeugen (`--check` läuft im Projekt-Check; `sync-android.sh` und der Pages-Workflow bauen ohnehin neu).
+- **Updates:** Ein neuer Service Worker aktiviert sich beim Install nur sofort, wenn kein Fenster offen ist (kein Versions-Mix aus altem Code und neuen Lazy-Dateien). Sonst wartet er, bis app.js ihn in einer ruhigen Situation per `SKIP_WAITING` aktiviert und neu lädt (`tryActivatePendingPwaUpdate`, Bedingungen in `canApplyPwaUpdateNow`: Startseite, keine Prüfung/Tagesrunde, nichts spielt, kein Tuner/Bordun/Metronom, kein offenes Modal oder Onboarding). **Neue Klang- oder Mikrofon-Sitzungen in `canApplyPwaUpdateNow` ergänzen.** Danach erscheint kurz der Toast „Auf Version … aktualisiert.“ (abschaltbar über `PWA_UPDATE_TOAST_ENABLED`). Hinweis & Neulade-Schutz über `sessionStorage` (`lauscher_pwa_updated_v1` / `lauscher_pwa_reload_at_v1`).
+- **Zwei Caches:** App-Hülle (`CACHE_NAME` mit Version + Inhalts-Hash, beim Install vorab geladen: Core-Code, Styles, aktive Fonts, Standard-Maskottchen, Icons, DE/EN) und Runtime-Cache `lauscher-runtime` (Cache-First beim ersten Bedarf, Schlüssel mit Inhalts-Hash pro Datei: Audio-Samples, HD-/Metal-Maskottchen, weitere Sprachen & Wissens-Bundles). Code-Updates laden große unveränderte Dateien nicht neu; ein einzelner fehlgeschlagener Download bricht die Installation nicht ab.
+
+## Mobile-Bundle (`lauscher-mobile.html`)
+
+- ~30 MB, **nur lokal, nicht im Repo** (enthält alle Samples). Komplett eigenständige Einzeldatei mit allen CSS-, JS-, Font- und Sample-Inhalten inline. Nie direkt bearbeiten und nicht lesen (zu groß).
+- Erzeugt von [scripts/build-mobile-bundle.py](../../scripts/build-mobile-bundle.py) aus index.html: `styles.css` und alle `<script src>` werden inline eingesetzt, lokale Dateien aus CSS-`url(...)` (Fonts, Icons) als Base64 eingebettet, alle Sprach- und Sample-Platzhalter mit eingebettet. Neue Skript-/CSS-Dateien übernimmt es automatisch, sobald sie in index.html stehen.
+- `--check` prüft, ob es aktuell ist (Exit-Code 1 = veraltet); der Projekt-Check prüft den lokalen Stand (`--no-bundle` überspringt das).
+
+## Deployment (GitHub Pages)
+
+- GitHub Action [.github/workflows/pages.yml](../../.github/workflows/pages.yml) bei jedem Push auf `main`: holt die Samples per Deploy-Key (Secret `SAMPLES_DEPLOY_KEY`, nur Lesezugriff auf `jbkstr/lauscher-samples`), baut `i18n/dist/` und `sw.js`, führt den Projekt-Check aus (`--no-bundle`; schlägt er fehl, geht nichts live) und veröffentlicht **nur eine Allowlist**: genau die Dateien, die `collect_assets()` in [scripts/build-sw.py](../../scripts/build-sw.py) findet (alles aus index.html inkl. `data-lazy-src`, Rechtstext-Seiten, Manifest, Fonts, Icons) plus `sw.js`.
+- `scripts/`, `design/`, `docs/`, `.claude/`, `*.md` usw. gehen nie online (der Workflow bricht sonst ab). Neue Web-Dateien, die nicht über index.html geladen werden, in `collect_assets()` aufnehmen, sonst fehlen sie online.
+- Status: `gh run list --workflow pages.yml`. Repo `github.com/jbkstr/lauscher`, Web-App `https://jbkstr.github.io/lauscher/` (plus `privacy.html`, `terms.html`, `licenses.html`).

@@ -76,7 +76,7 @@ jobs:
             test -s "_site/$f" || { echo "Fehlt: $f"; exit 1; }
           done
           # Sicherstellen, dass interne Entwicklungs-/Design-Dateien nie in _site/ landen
-          for forbidden in CLAUDE.md AGENTS.md README.md scripts design .gemini; do
+          for forbidden in CLAUDE.md AGENTS.md README.md scripts design .gemini .claude; do
             test ! -e "_site/$forbidden" || { echo "Unerlaubt in _site/: $forbidden"; exit 1; }
           done
 

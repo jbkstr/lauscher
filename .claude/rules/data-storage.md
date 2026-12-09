@@ -1,0 +1,49 @@
+---
+paths:
+  - "js/profile.js"
+  - "js/state.js"
+  - "js/catalogs.js"
+  - "js/achievements.js"
+  - "js/categories.js"
+  - "js/practice-insights.js"
+  - "js/practice-mix.js"
+  - "js/onboarding.js"
+  - "js/exam.js"
+  - "app.js"
+---
+
+# Daten, Profil & Speicher
+
+Die Liste der Speicher-Schlüssel und die Grundregeln (try/catch, Migration, lokale Kalendertage) stehen in [AGENTS.md](../../AGENTS.md).
+
+## Profil-Import & Sicherung
+
+- **Import ist atomar:** `commitProfileImport` (js/profile.js) sichert vorher die Roh-Strings aller drei Schlüssel (Profil, Visual-Prefs, Custom-Themes) und schreibt sie bei einem Speicherfehler zurück. Neue Schlüssel, die beim Import mitgeschrieben werden, in dieses Rollback aufnehmen.
+- **Format:** `lauscher-profil-JJJJ-MM-TT.json` (`exportUserProfileJSON` / `importUserProfileJSON`, Format-Version 2): `profile` mit Profil, Prüfungsverlauf (`examHistory`), Meilensteinen (`achievements`), Übungsstand (`practice`) und Schwächen-Gewichten (`reviewWeights`) sowie `display` (Theme, Hell/Dunkel, Sprache, Automatisch weiter, Notenton). Beim Import wird alles ersetzt (danach gleicht `syncRetroactiveAchievements` nach); Version-1-Sicherungen ohne `practice` behalten den aktuellen Übungsstand, Sicherungen ohne `reviewWeights` die aktuellen Gewichte. Tap-Latenz, MIDI- und Erinnerungs-Einstellungen bleiben bewusst gerätespezifisch (nicht im Export).
+- **Sicherung auf Mobilgeräten:** In der App funktionieren Browser-Downloads nicht. Mit App oder Web Share öffnet „Profil sichern“ die Auswahl `#spaceBackupExportChooser`: **Lokal speichern** (`saveProfileBackupLocally`, Android: `@capacitor/filesystem` nach `Dokumente/Lauscher/`, Rückfall `EXTERNAL`; Browser: Download) oder **Teilen** (`shareProfileBackup`, `@capacitor/share` bzw. Web Share). Am Desktop direkt Download. Rückmeldung über `setSpaceBackupStatus` plus `showAppToast`.
+
+## Erststart & Willkommens-Assistent
+
+- Ob der Assistent kommt, entscheidet `isFirstRunOnboardingNeeded()` (js/catalogs.js) – schon ein gespeichertes Profil gilt als „eingerichtet“. Beim App-Start darf deshalb vor dem Assistenten nichts speichern: Die Start-Aufgabe in app.js läuft in `runWithoutProfilePersist(...)` (dann ist `saveUserProfile` ein No-op).
+- Im Profil-Schritt lädt „Sicherung laden“ (`#welcomeRestoreBtn`, `openProfileBackupFilePicker`) eine Sicherung über das normale Lade-Fenster (`#profileImportBackdrop.is-welcome`, z-index über dem Assistenten); nach Erfolg schließt `finishWelcomeOnboardingAfterRestore` den Assistenten.
+
+## Eigene Themes
+
+- Einzige Quelle ist `profile.customThemes` (Grundfarben). `lauschebaer_custom_themes_v1` ist nur ein abgeleiteter Darstellungs-Cache (`cssVars`, `isDark`, `metaBg`) für das Inline-Skript im `<head>` und wird beim Laden nicht gelesen (nur von der Migration aus Schema 1).
+- Das `<head>`-Skript und `applyCustomThemeCssVars` übernehmen nur Werte, die `isSafeCustomThemeCssVar` erlaubt – beide Regex-Sätze gleich halten (ein Logik-Test vergleicht sie).
+
+## Übungsstand (`profile.practice`)
+
+- Zuletzt gestartete Übung plus Stufe & Optionen je Übung. `generateExercise()` merkt ihn per `rememberPracticeProgress()` (nicht während Prüfungen), `applyPracticeProgressToSettings()` (js/state.js) übernimmt ihn beim Start, nach Profil-Import und – mit `resetMissing` – beim Konto-Zurücksetzen.
+- Erlaubte Schlüssel und Werte stehen in `PRACTICE_LEVEL_KEYS` / `PRACTICE_OPTION_RULES` (js/catalogs.js, Stufen-Obergrenzen aus `MIX_MODE_CATALOG`). Neue Übungs-Einstellungen, die einen Neustart überdauern sollen, dort eintragen.
+
+## Fortschritt & Statistik
+
+- Stufen-Stand `profile.levelStats` (`recordPracticeNodeResult`), Stufen-Marker geübt/sicher/„Als Nächstes“ (`markExerciseNodeProgress`, Schwelle `NODE_MASTERED_*`) in js/categories.js. Tageswerte über `getLevelStatsDay` (lokaler Tag als Integer).
+- Übe-Überblick (js/practice-insights.js, `#spaceOverviewCard`): Monatskalender aus `practiceDays`/`practiceDayCounts`, flexibles Wochenziel `profile.weeklyGoalDays` (0 oder 2–7, `getCurrentWeekPracticeStats`), Schalter „Fortschrittshinweise“ (`profile.showProgressHints`).
+- Meilensteine, Musiker-Titel & Bonus-Themes in `state.profile.achievements` (js/achievements.js, Texte in [i18n/achievements.js](../../i18n/achievements.js)).
+- Gemerkte Übungen (`profile.savedExercises`) und Übe-Mixe (`profile.mixes`, Schritte mit Aufgabenanzahl oder Minuten) in js/practice-mix.js.
+
+## Safari-Speicher
+
+- Safari löscht `localStorage` von Seiten, die 7 Tage nicht geöffnet wurden. `initStoragePersistence()` (js/profile.js) ruft `navigator.storage.persist()` auf (nicht in Firefox, dort käme ein Dialog) und zeigt in Safari auf iOS (nicht als Home-Bildschirm-App) den Hinweis `#spaceStorageHint`.

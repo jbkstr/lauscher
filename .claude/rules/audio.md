@@ -1,0 +1,58 @@
+---
+paths:
+  - "audio.js"
+  - "app.js"
+  - "js/playback.js"
+  - "js/navigation.js"
+  - "js/tuner.js"
+  - "js/tuner-dsp.js"
+  - "js/pitch-capture.js"
+  - "js/sing-match.js"
+  - "js/intonation.js"
+  - "js/soundstage.js"
+  - "js/drone.js"
+  - "js/metronome.js"
+  - "js/freeplay.js"
+  - "js/rhythm-wheel.js"
+  - "js/warmup.js"
+---
+
+# Audio-Engine, Wiedergabe & Mikrofon
+
+Detailregeln für Klang, Wiedergabe und Mikrofon. Gemeinsame Grundregeln stehen in [AGENTS.md](../../AGENTS.md).
+
+## audio.js
+
+- Reine native WebAudio-Engine (ohne Tone.js): `AudioEngine`, `EarLabSampledInstrument`, `EarLabNativeSynth`.
+- Automatisches Multi-Stem-Headroom-Scaling (`stemMixCompGain`), Master-Compressor + transparenter `WaveShaperNode`-Soft-Clipper (`±0,94` Decke gegen digitales Clipping).
+- Synchron generierter Faltungshall (1,15 s mobil / 1,65 s Desktop, ohne `OfflineAudioContext`/Freeverb).
+- Globales Voice-Budget (28 mobil / 44 Desktop), Sample-Ende-Schutz, Zero-Copy-Trim-Offsets, knacksfreies Ausblenden per `setTargetAtTime`, Playback-bewusstes, schonendes Sample-Decoding.
+- Samples kommen aus `window.EARLAB_SAMPLE_PACKS`; fehlt ein Sample, springt `EarLabNativeSynth` ein. `playStep()` triggert nur Stems mit Mixer-Pegel > 0.
+- In Kadenzen (`playStep(..., "cadence")`) greift die Gitarre eigene Griffe aus `getGuitarChordVoicing()` (Standardstimmung, 4–6 Saiten, Basston = tiefster Ton); `timingOpts.guitarVoicing: false` schaltet das ab (z. B. im Freien Spiel).
+- **Velocity-Layer:** Ein Pack kann `velocityLayers: { p: { maxDynamic, notes }, f: { minDynamic, notes } }` enthalten (derzeit Klavier und Gitarre). Die Engine decodiert sie erst beim ersten Bedarf (`createVelocityLayerStore`) und wählt sie nur bei ausdrücklich übergebener Dynamik (`playStep(..., { velocity })` → `envOverride.dynamic`), nicht anhand der akkordbedingt abgesenkten Velocity. Ohne Angabe klingt immer der Hauptlayer `notes` (mf). Beim Klavier gilt: liegt der nächste Layer-Ton mehr als 2 Halbtöne entfernt, spielt die Engine den Hauptlayer.
+- Rhythmus-Rad, Bordun, Tuner-Referenzton usw. nutzen ausschließlich die zentrale Engine – keine eigenen AudioContexts.
+
+## Wiedergabe (js/playback.js)
+
+- `playSequence` verteilt über die Dispatch-Map `PLAY_SEQUENCE_EXACT_HANDLERS` (Übungstyp → Handler); neue Übungstypen mit eigener Wiedergabe dort eintragen.
+- Wiedergaben nach `await ensureAudioReady()` sind über `_playRequestGen` gegen Ansichtswechsel/Doppeltipp abgesichert – neue async Abspielpfade genauso schützen.
+- **Rhythmus-Taps & Latenz:** Taps werden gegen die hörbare Audio-Zeit gemessen (`getAudibleAudioClockSec()`: `getOutputTimestamp()` interpoliert, Fallback `currentTime − outputLatency − baseLatency`), nicht gegen `currentTime` (springt bei `latencyHint: "playback"` in Puffer-Schritten). Zusätzlich zieht `handleRhythmTapInput` den in den Einstellungen eingemessenen Zusatz ab (Bluetooth, das iOS nicht meldet; gespeichert in `lauschebaer_tap_latency_v1`).
+
+## iPhone / iOS (Safari & WKWebView)
+
+- **Ton nur direkt im Tipp starten.** Klick-Handler, die sofort einen Klang auslösen, rufen `prepareAudioNonBlocking()` auf (synchroner Unlock + `buildAudioGraphSync`) statt vorher `await ensureAudioReady()` – ein `await` vor dem Abspielen verliert auf iOS die Nutzer-Geste.
+- Die Unlock-Listener im Init bleiben aktiv, bis `audioEngine.isAudioUnlocked()` wahr ist, und werden nach Rückkehr aus dem Hintergrund neu scharf gestellt (`markAudioSessionInterrupted`).
+- **Mikrofon & AudioSession:** Solange der Tuner oder eine „… treffen“-Übung (js/pitch-capture.js) das Mikrofon nutzt, ist `audioEngine.captureSessionActive` wahr (`setTunerCaptureSession` in js/tuner.js); `unlockAudioSessionSync` setzt die AudioSession dann auf `play-and-record` statt `playback`. Tuner-Mikrofon (Browser-Pfad), Tuner-Referenzton und js/pitch-capture.js nutzen alle den Haupt-Kontext der Engine (`audioEngine.getRawAudioContext()`, beim Stoppen nur Knoten trennen, nie `close()`).
+- **Speicher:** Auf iOS und Geräten mit ≤ 3 GB (`shouldDeferInactiveStemDecode`) entfällt die Hintergrund-Welle 2 beim Sample-Laden. Inaktive Stems werden erst decodiert, wenn ihr Mixer-Pegel > 0 wird, `playInstrumentSample` sie braucht oder eine Ansicht sie per `audioEngine.prefetchStem(key)` anfordert (z. B. Griffbrett → Gitarre).
+
+## Hintergrund & Unterbrechungen
+
+- `stopAllAudioSessionsForBackground()` (js/navigation.js) stoppt alle Klang-Sitzungen – in der Android-App über `appStateChange`, auf iOS (Safari/Home-Bildschirm-App) über `visibilitychange`. **Neue Klang-Sitzungen dort eintragen** (und in `canApplyPwaUpdateNow`, siehe [pwa-deploy.md](pwa-deploy.md)).
+- Bei `interrupted`/`suspended` ruft die Engine `audioEngine.onSessionInterrupted` auf (app.js stellt dann die Unlock-Listener neu scharf).
+
+## Tuner & Tonhöhenerfassung
+
+- [js/tuner-dsp.js](../../js/tuner-dsp.js): reine Signalverarbeitung ohne DOM (Instrumenten-Profile, Tiefton-Dezimierung, Onset-Erkennung, Pitch-Lock).
+- Browser/WebView: `getUserMedia` mit deaktivierter OS-Sprachverarbeitung (`echoCancellation`/`noiseSuppression`/`autoGainControl`/`voiceIsolation: false`) und kontinuierlichem 25 Hz–4,2 kHz-Bandpass. Android nutzt stattdessen das native Plugin (siehe [native-apps.md](native-apps.md)).
+- [js/pitch-capture.js](../../js/pitch-capture.js): Stimm-Profil `voice`, adaptives Grundrauschen, einfrierbar während eigener Wiedergabe; nutzt die Tuner-DSP-Funktionen.
+- Intonations-Trainer: Klang über `audioEngine.playIntonationCue()` (exakte Frequenzen, Sägezahn ohne Chorus/Vibrato, damit Schwebungen hörbar bleiben), Kammerton aus dem Tuner (`getDroneA4Hz`).

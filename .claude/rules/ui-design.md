@@ -1,0 +1,74 @@
+---
+paths:
+  - "styles.css"
+  - "index.html"
+  - "js/navigation.js"
+  - "js/profile.js"
+  - "js/categories.js"
+  - "js/knowledge-ui.js"
+  - "js/knowledge-bridge.js"
+  - "js/exam.js"
+  - "js/exercises.js"
+  - "js/exercise-stage.js"
+  - "js/exercise-notation.js"
+  - "js/warmup.js"
+  - "js/onboarding.js"
+  - "js/practice-insights.js"
+  - "js/metronome.js"
+  - "js/tuner.js"
+  - "js/freeplay.js"
+  - "js/fretboard.js"
+  - "js/piano-guide.js"
+  - "js/drone.js"
+  - "js/nashville.js"
+  - "js/capo.js"
+  - "js/transpose.js"
+---
+
+# UI-Design & Ansichten
+
+Wie die Oberfläche aufgebaut ist (Clean-Design, Stand Dez. 2026). Gemeinsame Grundregeln (feste Übungshöhe, `:hover`, Barrierefreiheit, Schrift) stehen in [AGENTS.md](../../AGENTS.md).
+
+## Grundlagen
+
+- **Themes** laufen über CSS-Variablen und `data-theme` / `data-appearance` / `data-lang` auf `<html>`; RTL (Urdu, Arabisch) über `dir="rtl"`. Ausgewählt wird nur in den App-Einstellungen („Optik & Farbschema“). Im Konto gibt es nur den Farbdesigner (`#spaceThemesCard`) für die 3 eigenen Plätze.
+- **Schrift Andika** (SIL OFL, [fonts/Andika/](../../fonts/Andika/)), per `@font-face` ganz oben in styles.css. Nur Regular und Bold: Stärke 100–549 → Regular, 550–1000 → Bold. Für Urdu/Arabisch bleibt die arabische Schrift-Kette. Keine eigenen `font-family`-Werte (auch kein Monospace); Ausnahmen: SVG-`<text>` mit `font-family`-Attribut und Canvas (`ctx.font`) – dort „Andika“ explizit nennen. index.html lädt die Fonts per `<link rel="preload">`; das Build-Skript entfernt diese Links im Bundle.
+- **Browser-Rückfälle:** Neue `color-mix()`-Deklarationen bekommen davor eine einfache Farbe als Rückfall; Layouts, die von `@container exstage` abhängen, brauchen eine Entsprechung unter `:root.no-container-queries` (Klasse setzt app.js per `CSS.supports`). Mindestversionen: Tabelle in [README.md](../../README.md#browser-support).
+- **Safe-Areas:** `viewport-fit=cover` in index.html, Abstände über `env(safe-area-inset-*)` bzw. `--safe-area-inset-*` (z. B. `.app-shell`). Neue randnahe Vollbild-Elemente ebenso absichern.
+- **Inline-Skript im `<head>`** von index.html setzt Theme, Sprache und `data-first-run` vor dem ersten Rendern. Kommen Themes oder Sprachen dazu, muss es angepasst werden.
+- **Bilder** für die Oberfläche (z. B. `icons/app-icon.jpg` im Über-Fenster) per CSS `url(...)` einbinden – so bettet das Mobile-Bundle sie automatisch als Base64 ein.
+- **Wiederkehrende Maße:** 8-px-Parameter-Chips, 12/8-px-Segment-Leisten, 16-px-Karten, 40-px-Listen-Kacheln (Radius 12), Pastell-Kacheln (Salbei, Pfirsich, Flieder), rahmenlose weiße Karten ohne 3D-Kanten oder Diagonal-Verläufe, Überschriften über den Karten statt Karte-in-Karte.
+
+## Navigation & Startseite
+
+- Untere Leiste `#bottomNav` mit 4 Reitern: Übungen (`home`) | Werkzeuge (`tools`) | Wissen (`knowledge`, erster Reiter heißt „Theorie“) | Konto (`space`).
+- **Werkzeuge** (`#viewTools`) mit 10 Unteransichten: Metronom `#viewMetronome`, Tuner `#viewTuner`, Freies Spiel/Klang-Labor `#viewFreeplay`, Griffbrett `#viewFretboard`, Klaviatur `#viewPianoGuide`, Bordun `#viewDrone`, Quintenzirkel `#viewCircle`, Nashville `#viewNashville`, Kapodaster `#viewCapo`, Transponierende Instrumente `#viewTranspose`.
+- **Startseite:** Lauschebär steht frei (ohne Rahmen) neben dem Zitat, das als Sprechblase mit Zipfel zu ihm zeigt (`.hero-mascot-btn`, `.hero-bubble::before`, RTL gespiegelt). „Weiterüben“ ist ein schwebender Knopf (`#quickStartBtn.home-continue-fab`). Ist im Profil ein Name gesetzt, sprechen Startseiten-Zitate und Übungs-Bühne den Nutzer persönlich an (`getProfileUserName`, `getPersonalized…StageSubtext`).
+- **Übungsbühne:** Lauschebär ist ein Sticker mit weißer Stanzkante (`#centralStageCard > .stage-mascot`); nur bei `@container exstage (min-height: 185px)` ragt er über die Kartenecke (Karte dann `overflow: visible`, Partikel-Ebene clippt selbst), sonst sitzt er innen. Die Einstellung „Lauschebär-Sticker in Übungen“ (`profile.showStageSticker`, js/exercise-stage.js) setzt `<html data-stage-sticker="off">` und blendet ihn samt Querformat-Eck-Begleiter aus; bei „… treffen“ & Stereobild bleibt er.
+
+## Hoch- & Querformat
+
+- Keine Hochformat-Sperre (`manifest.webmanifest`: `"orientation": "any"`, `sync-android.sh`: `"unspecified"`).
+- Im Querformat ab 600 px Breite öffnet sich `.app-shell` bis `1120px`; Übersichten nutzen 2–4 Spalten, Fließtext bleibt bei max. ~760 px.
+- Desktop & Tablet (`height > 540px`): `#viewExercise` und `#viewWarmup` bleiben im einspaltigen Fokus-Pult (zentriert auf `max-width: 720px`, `.dock-bar` auf `520px`).
+- Flache Querformat-Phones (`max-height: 540px`, ab 600 px Breite): Übungen & Singen schalten auf ein kompaktes 2-Spalten-Layout mit zentrierter Transportleiste (`.dock-bar`, via `syncExerciseLandscapeDock()`); `fitExerciseLayout()` prüft beide Spalten über `isExerciseLandscapeSplit`. Ausnahmen:
+  - Doppelsystem-Übungen blenden die Bühne aus (Notensystem nutzt die ganze linke Spalte, `fits()` überspringt die Bühnen-Mindesthöhe).
+  - „… treffen“ (`.is-sing-match`): Bühne mit Singspur über die volle Höhe links, oberes Modul rechts über dem Mikrofon-Feld.
+  - Einsing-Helfer: links Steuerpult (Kopfkarte → Klaviatur & Halbton-Knöpfe → Transportleiste), rechts Bühne in voller Höhe (verdichtet per `@container exstage`).
+- Flache Phones (≤ 500 px Höhe) verdichten zusätzlich die Abstände.
+
+## Bedienelemente
+
+- **Dropdowns:** eigene Dropdowns statt `<select>`: `renderProfileSingleDropdown({containerEl, key, options, selectedKey, onSelect})` für Einfachauswahl, Mehrfachauswahl im gleichen Stil (`multi-dropdown-*`). Das offene Dropdown steht in `_openProfileDropdownKey`; Außenklick und Android-„Zurück“ schließen es automatisch.
+- **Toasts:** `showAppToast(msg, "success"|"error")` (`#appToast`), Rückgängig über `showUndoToast(msg, onUndo)`.
+- **Ein/Aus:** `.account-switch` (`role="switch"`, `aria-checked`).
+
+## Ansichten
+
+- **Konto (`#viewSpace`):** Abschnitte als `.account-section` mit Titel über der Karte (`.account-sec-head`), Listen als `.account-card-group` mit `.account-row`-Zeilen (Kachel, Text, Chevron). Kopf (`.account-hero-head`) gespiegelt zur Startseite: Profil-Begrüßung als Sprechblase links (`.account-hero-copy::before`, oben „Kein Punktestand“, unten Titel `#spaceProfileTitleBadge` und Link „Profil bearbeiten“), Lauschebär frei rechts (`.account-hero-mascot`). Details öffnen im Konto-Blatt `#accountSheetBackdrop` (ein Modal mit Panels `profile`/`achievements`/`day`/`exams`/`mix`/`theme`, `openAccountSheet(kind)` bzw. `data-account-sheet-open`); im Übe-Kalender öffnet ein Tipp auf einen Tag das `day`-Panel (`openPracticeDaySheet`, Tages-Protokoll `achievements.stats.practiceDayLog`, `‹`/`›`-Blättern). „Konto zurücksetzen“ nutzt dieselbe doppeltipp-sichere, abgesetzte Bestätigung mit 2-s-Sperre wie „App zurücksetzen“ (`#profileResetConfirmPanel`). Vor einem Ansichtswechsel aus dem Blatt `dismissAccountSheetForNavigation()` aufrufen.
+- **App-Einstellungen (`#settingsBackdrop`):** gruppierte weiße Karten (`.settings-card`) mit Titel darüber (`.settings-sec-head`), `.account-switch`-Schalter, Segment-Leisten (`.settings-seg`), 2-Spalten-Theme-Kacheln (`.settings-theme-grid`) und In-Modal-Unter-Ansichten (`#settingsSubPane`, `openSettingsSubView(subKey)` / `closeSettingsSubView()`, `data-settings-sub-open`) für `explorer-pin`, `distance-help`, `local-reminder`, `tap-latency`, `midi` und `language`. Escape & Android-„Zurück“ schließen zuerst die Unter-Ansicht.
+- **Übungsauswahl (`#viewCategory`, js/categories.js):** Aufgabentyp-Menü und Stufen-Auswahl als gruppierte weiße Karten (`.category-types-list`, `.subpage-nodes-grid`) mit linksbündigen Überschriften (`.cat-sec-head`, `.subpage-section-title`), Kacheln `.node-circle` und Listen-Zeilen (`.category-type-card`, `.subpage-node-btn` via `enhanceCategoryLevelRows`). Fortschritts-Signale (`Start`, Ring, Häkchen, `Auffrischen`, `Als Nächstes`) stehen rechts in `.node-row-trail` vor dem Chevron; Prüfung, „So funktioniert’s“ und Theorie-Link teilen sich eine Abschluss-Karte (`appendCategoryPageFooter`). Je Kategorie eine Builder-Funktion in `CATEGORY_PAGE_BUILDERS`; `openCategoryPage` verteilt nur. 2er-/3er-Filterreihen (`.notation-key-quick-row`) erscheinen automatisch als Segment-Leisten.
+- **Wissen (`#viewKnowledge`, `#viewKnowledgeDetail`, `#viewCategoryHelp`, js/knowledge-ui.js):** 0,75-rem-Header-Abstand wie Startseite & Konto, Segment-Reiter (`#knowledgeTabsRow`), thematisch gruppierte Listen-Karten (`.k-hub-section`, `.k-card-group`) für Theorie (5 Abschnitte, „Klang & Produktion“ im Entdecker-Modus ausgeblendet), Artikel (3 Abschnitte in `KNOWLEDGE_ARTICLE_GROUPS`), Instrumente (2 Abschnitte) und Suchergebnisse. Detail-Module und Kategorie-Hilfen: Flächenkontrast-Innenboxen, Pastell-Tags, Segment-Leisten für 2er-/3er-Filter, Salbei-Hörknöpfe (`.btn-tool`) und eine weiße Abschluss-Karte („Jetzt im Gehör trainieren“) als einziger Primär-CTA.
+- **Werkzeuge (`#viewTools` + 10 Unteransichten):** Hub mit 0,75-rem-Header-Abstand (max. 720 px zentriert), 3 thematische Listen-Karten (`.tools-hub-section`, `.tools-card-group`, `.tool-hub-row`: Üben & Stimmen in Salbei, Instrumente in Pfirsich, Theorie & Umrechnen in Flieder – letzteres im Entdecker-Modus ausgeblendet). Unteransichten: Flächenkontrast-Innenboxen, Salbei-Hörknöpfe, flacher Primär-Startknopf (Pfirsich-Soft im laufenden Zustand), einheitliche „Direkt weiterüben“-Abschlusskarte (`.tool-train-bridge-wrap`). Das Griffbrett behält seine themen-spezifische Oberfläche (`--fb-board-bg`) mit feiner Tiefen-Schattierung.
+- **Übungen (`#viewExercise`, `#viewWarmup`, `#whySoundBackdrop`):** 16-px-Karten, 8-px-Parameter-Chips mit ausklappbarem CSS-Chevron (`::after`), automatische Segment-Leisten für 2er–4er-Popovers, Stereobild-A/B-Umschalter und Einsing-Phasen, volle Bühnenbreite mit Pastell-Zuständen & Eyebrow-Farben (Signature-Themes behalten per höherer Spezifität eigene Bühnen-Akzente). Modulgrößen: Doppelsystem 176–236 px, Standard-Bühne 116 px auf Tablet/Web, Stereobild-Halbkreis 172 px. Weiße Diagnose-Karte mit Start-Streifen und Salbei-/Flieder-Knöpfen. Bündige Abschluss-Leisten (`#bottomNav` in Menüs, `.dock-bar` in Übungen/Einsingen): einheitlich 57 px + Safe-Area, zentrierter 440-px-Transport-Cluster mit frei stehenden Loop-/Weiter-Symbolen und Vektor-SVG-Play/Stop-Icons.
+- **Prüfungen (`#viewExamSetup`, `#viewExamResult`, Verlauf im Konto-Blatt, js/exam.js):** Auswahl ohne doppelten Hero-Kasten, Segment-Leisten für Optionen (bzw. kompakte Entdecker-Karte), gruppierte Listen-Karten (`.exam-card-group`, Bestwert rechts + Chevron) für Direktstart je Stufe, eigene Karte für „Eigene Zusammenstellung“ (Intervalle & Solfège). Auswertung: rahmenlose Hero-Karte, 48-px-Pastellkachel, 3er-Kennzahlenleiste (`.exam-metrics-strip`), gruppierte Rückschau mit 32-px-Status-Kacheln & Salbei-Hörknöpfen. Das Verlaufs-Blatt nutzt dieselbe Kennzahlenleiste und ein randloses Lösch-Banner.

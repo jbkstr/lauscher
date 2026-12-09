@@ -1,0 +1,43 @@
+---
+paths:
+  - "scripts/sync-android.sh"
+  - "scripts/sync-ios.sh"
+  - "scripts/android/**"
+  - "Start-Android-Studio.command"
+  - "js/midi.js"
+  - "js/midi-play.js"
+  - "js/reminders.js"
+  - "js/navigation.js"
+  - "app.js"
+---
+
+# Android- & iOS-App (Capacitor), MIDI & Erinnerungen
+
+Gemeinsame Grundregeln (u. a. „nach Web-Änderungen beide Syncs“) stehen in [AGENTS.md](../../AGENTS.md).
+
+## Projekte & Sync
+
+- Die nativen Apps sind **separate Capacitor-Projekte außerhalb des Repos** (`~/Documents/lauscher-android`, `~/Documents/lauscher-ios`, App-ID `de.jbkstr.lauscher`). Befüllt werden sie per [scripts/sync-android.sh](../../scripts/sync-android.sh) (bzw. Doppelklick auf `Start-Android-Studio.command`) und [scripts/sync-ios.sh](../../scripts/sync-ios.sh): Syntax-Check, Bundle-Build, Kopie der Web-Dateien nach `www/`, `npx cap sync android` / `ios`, IDE öffnen (mit `--no-open` nicht).
+- iOS: Capacitor 8 mit Swift Package Manager, `ios.contentInset: "never"`, `ios.scrollEnabled: false`, `Info.plist` inkl. `UIViewControllerBasedStatusBarAppearance = YES` & Mikrofon-Hinweis.
+- **Dynamische Dateiliste:** Beide Skripte lesen alle lokalen `<script src>`- und `<link rel="stylesheet">`-Dateien (inkl. `js/*.js` und `samples/*-bundle.js`) aus index.html und kopieren zusätzlich `fonts/Andika/` und `icons/*`. Nur völlig neue Asset-Ordner (z. B. Bilder außerhalb von `icons/`) müssen in den Skripten ergänzt werden.
+- **Gepinnte Capacitor-Versionen:** Konstanten `CAP_*_VERSION` oben in beiden Skripten; sie warnen bei Abweichung im nativen Projekt. Beim Aktualisieren die Konstanten in beiden Skripten **und** die Versionsangaben in den Lizenztexten ([legal.js](../../legal.js)) gemeinsam ändern. `--no-open --audit` führt zusätzlich `npm audit` aus (vor Releases).
+- Versionsnummern: `sync-android.sh` schreibt `versionName`/`versionCode` in `android/app/build.gradle` (plus APK-Dateiname, Marker `LAUSCHER_APK_NAMING`), `sync-ios.sh` schreibt `MARKETING_VERSION`/`CURRENT_PROJECT_VERSION` in `ios/App/App.xcodeproj/project.pbxproj`.
+
+## Brücke & Plugins
+
+- `initCapacitorNativeBridge()` (js/navigation.js, aufgerufen aus app.js) fängt die Android-Zurück-Taste ab (`handleNativeBackButton`: Onboarding → Modal → Popover → Prüfungs-Abbruch → zurück navigieren → App beenden) und stoppt Audio, wenn die App in den Hintergrund geht. **Neue Popovers** in `hasOpenTransientPopover()` eintragen. Ohne Capacitor (Browser) ist die Brücke inaktiv.
+- Native Plugins immer über `getCapacitorNativePlugin(name)` holen. Das Sync-Skript installiert `app`, `filesystem`, `share` (und `local-notifications`) bei Bedarf und trägt `WRITE_EXTERNAL_STORAGE` (`maxSdkVersion=29`) ins Manifest ein (Profil-Sicherung, siehe [data-storage.md](data-storage.md)).
+- **Mikrofon (Tuner):** Das Sync-Skript trägt `RECORD_AUDIO` und `MODIFY_AUDIO_SETTINGS` ein und installiert [scripts/android/RawAudioTunerPlugin.java](../../scripts/android/RawAudioTunerPlugin.java) in `MainActivity.java` (Rohsignal über `AudioSource.UNPROCESSED` + kontinuierlicher 25 Hz–4,2 kHz-Bandpass).
+- **Java-Plugins & Threads:** Callbacks von Audio-/MIDI-/BLE-Threads laufen parallel zum Plugin- und UI-Thread. Gemeinsame Listen/Maps nur unter Lock bzw. als `Concurrent…`-Typ, nie `Thread.sleep` auf dem Main-Thread, Capture-Threads setzen ihren `running`-Status im `finally` zurück.
+
+## MIDI (USB & Bluetooth LE)
+
+- [js/midi.js](../../js/midi.js): Eingabe über das native Android-Plugin [scripts/android/MidiInputPlugin.java](../../scripts/android/MidiInputPlugin.java) (`android.media.midi.MidiManager` + BLE-MIDI-Suche/Verbindung) oder im Browser über die Web MIDI API. Local Control Off (`CC 122 = 0`, Wiederherstellung `127` im Hintergrund/Ende), App-Klang standardmäßig an, exakte Oktave beim Notenlesen (`lauschebaer_midi_prefs_v1`, gerätespezifisch). Routing für Freies Spiel, Notenlesen (Einzelnoten & Akkorde), Solfège, Melodie, Rhythmus-Tap und Spielübungen. Texte in [i18n/phrases-midi.js](../../i18n/phrases-midi.js).
+- Der MIDI-Parser (Java & js/midi.js) überspringt Echtzeit-Bytes `0xF8–0xFF` auch zwischen Datenbytes; beide Parser gleich halten (Logik-Test nur für die JS-Seite).
+- Berechtigungen (Sync-Skript): `BLUETOOTH_SCAN` mit `neverForLocation`, `BLUETOOTH_CONNECT`, Legacy `BLUETOOTH`/`BLUETOOTH_ADMIN`/`ACCESS_FINE_LOCATION` (maxSdkVersion=30) sowie `<uses-feature android:name="android.software.midi" android:required="false" />`.
+- [js/midi-play.js](../../js/midi-play.js): Spielübungen „Intervalle spielen“ (`midi-interval`), „Akkorde greifen“ (`midi-chord`, inkl. Umkehrungs-Basston-Check), „Tonleitern & Modi spielen“ (`midi-scale`) mit `#midiPlayPadWrap`; ohne Gerät Bildschirm-Klaviatur im Antwortbereich (`#solfegeKeyboardWrap.is-midi-fallback`, `renderMidiPlayFallbackKeyboard`).
+
+## Lokale Übe-Erinnerungen ([js/reminders.js](../../js/reminders.js))
+
+- 100 % lokal für die native Android- & iOS-App (`@capacitor/local-notifications`, bis zu 21 konkrete Termine mit IDs 7101–7121, im Browser ausgeblendet). Speicherung gerätespezifisch in `lauschebaer_reminder_prefs_v1`, Berechtigung erst beim Einschalten (`POST_NOTIFICATIONS`).
+- Gekoppelt an das Übungs-Tracking: überspringt den heutigen Termin bei heutiger Übung, passt Nachrichten tagesgenau an (gestriges Üben, Serie, Pause, Wochenziel, sichere Stufen, Auffrisch-Bedarf, knifflige Paare, Meilensteine, Profilname) in der Lauscher-Stimme; entprelltes Nachziehen aus `saveUserProfile` sowie bei `appStateChange`.

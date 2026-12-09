@@ -1,7 +1,7 @@
 # Release-Ablauf (für alle KI-Assistenten)
 
 Verbindliche Schritt-für-Schritt-Anleitung, nach der Claude, Gemini & Co. ein Lauscher-Release erstellen.
-Mit dem Nutzer wird **Deutsch** gesprochen. Grundregeln und Hintergründe stehen in [CLAUDE.md](CLAUDE.md) (Abschnitt „Version, Build-Nummer & Releases“).
+Mit dem Nutzer wird **Deutsch** gesprochen. Grundregeln und Hintergründe stehen in [AGENTS.md](AGENTS.md) (Abschnitt „Version & Releases“).
 
 ## Aufgabenteilung
 
