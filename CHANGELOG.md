@@ -5,12 +5,18 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Improved**
+- **Choose the root for chord exercises**: chord arpeggios, block chords and chord inversions are no longer fixed to C. Tap the “Root C ▾” badge to pick any of the 12 roots or “Random” (a new root after every task). C stays the default; the choice is remembered and travels with shared exercise links and Practice Mixes. Exams keep their own keys per level.
+- **Consistent tempo control in chord arpeggios**: like in the other exercises, the tempo is now set via the BPM chip above the exercise, which opens the slider on tap, instead of a slider that was always shown – leaving more room for the stage.
+- **Free Play: full scrollable keyboard**: the keyboard in *Tools → Free Play* now spans C2 to C7 and scrolls sideways (swipe, trackpad or scrollbar) instead of showing a fixed 10-key window. Swiping no longer plays stray notes – a tap still sounds right away. The −/+ buttons jump an octave, the label shows the visible range, and chord pads, the computer keyboard and MIDI input bring their notes into view automatically.
 - **Level progress you can read**: the “practised” ring next to a level now fills up to show how close you are to the checkmark (instead of always looking 60 % full), and screen readers say what is still missing (e.g. “at least 11 more” or “one more practice day”).
 - **Notation progress per key-signature group**: reading with a key signature now counts towards its own progress per group (none, easy, medium, hard, all keys; a single key such as D major counts towards its group). The level rows show the progress of the selected group, and the Key-Signature Sight-Reading cards now show checkmarks too.
+- **Fairer first-try rate for melodies**: in the day overview of the practice calendar, a melody with one wrong note out of four now counts as 75 % instead of 0 %. Each note (and each beat in rhythm dictation) is scored on its own.
 
 **Fixed**
+- **Melody demo practice run covers the whole melody**: the guided practice run (and the demo before it) for melodies and melody dictation stopped after 4 (or 5) notes, so notes in the second bar were never shown and the run ended with an unanswered note. It now walks through all 4–6 notes, and the “Note n / N” badge and prompt count along.
 - **Notation reading counts every note**: in note and chord reading, only the first note of a session used to count towards level progress and the streak, so a checkmark was practically out of reach. Now every note read is one task, and “first try” refers to that note.
 - **Symbols & Markings** progress is no longer lost when a key signature was chosen earlier for note reading.
+- **Cleaner text layout in all languages**: French texts now use proper narrow non-breaking spaces before : ; ! ? and inside « », numbers stay together with their units and edge arrows stay on their line, and many labels (tiles, segments, tabs, chips) no longer get cut off or wrap awkwardly – accents and Arabic marks included.
 
 ## 0.38.0-beta (Build 52) – 2026-12-09
 
@@ -21,10 +27,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - **Swipe through your practice days**: in the day overview (*My Account → tap a calendar day*) you can now swipe sideways to move between days. The day follows your finger and snaps to the previous or next day; the ‹/› buttons still work and now slide too.
 - **Custom Interval Trainer: 2 to 8 intervals**: a custom set now holds at most 8 intervals (counter shows e.g. `5/8`, further intervals are dimmed until you deselect one). For the chromatic scale the “Full Scale” range is no longer offered; saved sets with more than 8 intervals fall back to the chosen scale.
 - **Intonation Trainer plays the in-tune version**: after a correct “too low” or “too high” answer, the target note is played once more perfectly in tune over the same reference, so you hear the difference right away.
-- **Consistent tempo control in chord arpeggios**: like in the other exercises, the tempo is now set via the BPM chip above the exercise, which opens the slider on tap, instead of a slider that was always shown – leaving more room for the stage.
 
 **Fixed**
-- **Melody demo practice run covers the whole melody**: the guided practice run (and the demo before it) for melodies and melody dictation stopped after 4 (or 5) notes, so notes in the second bar were never shown and the run ended with an unanswered note. It now walks through all 4–6 notes, and the “Note n / N” badge and prompt count along.
 - **More room for the exercise stage on small phones**: on very short portrait screens (e.g. iPhone SE with Safari bars), the option chips above the exercise now stay on one swipeable line instead of wrapping, so long labels (e.g. Arabic, Ukrainian) no longer squeeze the stage – cadences after a wrong answer now keep 83–96 px instead of 35–49 px.
 - **Flat landscape phones**: the compact answer area now really shrinks the docked Lauscher sticker and reference row as intended, so the answer buttons no longer overflow by a few pixels in Arabic (chord arpeggios at 667×300).
 - **Steadier exercise layout**: the tilted Lauscher sticker on the stage no longer makes the automatic layout fitting think the stage overflows, so exercises are not compacted more than needed depending on the sticker’s pose.
