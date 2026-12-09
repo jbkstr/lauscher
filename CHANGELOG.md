@@ -5,6 +5,13 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Improved**
+- **Bonus themes, reimagined**: *Concert Hall*, *Analog Studio* and *Sound Cosmos* have been redesigned from the ground up. Instead of decorations stacked on top of the app, each now has its own carefully balanced palette, fine surface textures and signature details that stay out of the way:
+  - **Concert Hall**: a warm “matinee” in light mode (ivory paper, bordeaux and champagne gold) and a velvet “gala” evening in dark mode. A soft spotlight falls on the stage while music plays, and a golden glint sweeps across it after a correct answer.
+  - **Analog Studio**: brushed aluminium by day, graphite for night sessions, with signal-orange buttons that feel like console keys. The stage glows like a backlit VU meter while music plays.
+  - **Sound Cosmos**: a deep starfield with a slow-moving aurora, glass cards and an aurora-tinted stage edge that flows while music plays.
+  - Headings, cards, the bottom bar and the active tab pick up each theme’s signature colour, and all text colours meet WCAG AA contrast.
+- **Calmer top edge**: the curtain valance (Concert Hall) and walnut strip (Analog Studio) at the top of the screen are gone, so content gets the full height again and the status bar simply follows light/dark mode.
+- **New unlock scenes**: unlocking Concert Hall now shows a spotlight finding a golden lyre, Analog Studio a VU meter whose needle swings into the red, and Sound Cosmos a new star appearing in the aurora (still scenes when “reduce motion” is on).
 - **Light or dark, just like your device**: Lauscher now follows your system’s light/dark setting by default (not only on the very first launch) and switches along when it changes – in the web app and the native apps. As soon as you pick “Light” or “Dark” under Settings → Appearance, that choice sticks; existing installs keep their current setting.
 - **Choose the root for chord exercises**: chord arpeggios, block chords and chord inversions are no longer fixed to C. Tap the “Root C ▾” badge to pick any of the 12 roots or “Random” (a new root after every task). C stays the default; the choice is remembered and travels with shared exercise links and Practice Mixes. Exams keep their own keys per level.
 - **Consistent tempo control in chord arpeggios**: like in the other exercises, the tempo is now set via the BPM chip above the exercise, which opens the slider on tap, instead of a slider that was always shown – leaving more room for the stage.
@@ -14,6 +21,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - **Fairer first-try rate for melodies**: in the day overview of the practice calendar, a melody with one wrong note out of four now counts as 75 % instead of 0 %. Each note (and each beat in rhythm dictation) is scored on its own.
 
 **Fixed**
+- **Practice calendar**: days without practice no longer show the browser’s grey button colour but match the current theme.
 - **Melody demo practice run covers the whole melody**: the guided practice run (and the demo before it) for melodies and melody dictation stopped after 4 (or 5) notes, so notes in the second bar were never shown and the run ended with an unanswered note. It now walks through all 4–6 notes, and the “Note n / N” badge and prompt count along.
 - **Notation reading counts every note**: in note and chord reading, only the first note of a session used to count towards level progress and the streak, so a checkmark was practically out of reach. Now every note read is one task, and “first try” refers to that note.
 - **Symbols & Markings** progress is no longer lost when a key signature was chosen earlier for note reading.

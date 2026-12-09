@@ -4697,7 +4697,7 @@ runTest("iOS Rand-Zurück-Geste: Erkennung, RTL & Fehlauslöser-Schutz", () => {
   }), false, "Randwisch auf Klaviaturtaste darf nicht auslösen");
 });
 
-runAsyncTest("syncNativeSystemBars: Statusbar-Kontrast bei Konzertsaal & Analog-Studio", async () => {
+runAsyncTest("syncNativeSystemBars: Statusleiste folgt Hell/Dunkel – auch in Bonus-Themes", async () => {
   const calls = [];
   const origCap = sb.window.Capacitor;
   const origTheme = sb.document.documentElement.getAttribute("data-theme");
@@ -4719,27 +4719,18 @@ runAsyncTest("syncNativeSystemBars: Statusbar-Kontrast bei Konzertsaal & Analog-
     await Promise.resolve();
     assert.deepEqual(calls, [{ style: "LIGHT" }], "Waldlichtung hell setzt LIGHT");
 
-    calls.length = 0;
-    sb.document.documentElement.setAttribute("data-theme", "konzertsaal");
-    sb.document.documentElement.setAttribute("data-appearance", "light");
-    sb.syncNativeSystemBars("light");
-    await Promise.resolve();
-    await Promise.resolve();
-    assert.deepEqual(calls, [
-      { style: "LIGHT" },
-      { style: "DARK", bar: "StatusBar" }
-    ], "Konzertsaal hell setzt Basis LIGHT + StatusBar DARK");
-
-    calls.length = 0;
-    sb.document.documentElement.setAttribute("data-theme", "analogstudio");
-    sb.document.documentElement.setAttribute("data-appearance", "light");
-    sb.syncNativeSystemBars("light");
-    await Promise.resolve();
-    await Promise.resolve();
-    assert.deepEqual(calls, [
-      { style: "LIGHT" },
-      { style: "DARK", bar: "StatusBar" }
-    ], "Analog-Studio hell setzt Basis LIGHT + StatusBar DARK");
+    // Ohne Deko-Leiste unter der Statusleiste folgen auch die Bonus-Themes nur Hell/Dunkel
+    for (const theme of ["konzertsaal", "analogstudio"]) {
+      for (const look of ["light", "dark"]) {
+        calls.length = 0;
+        sb.document.documentElement.setAttribute("data-theme", theme);
+        sb.document.documentElement.setAttribute("data-appearance", look);
+        sb.syncNativeSystemBars(look);
+        await Promise.resolve();
+        await Promise.resolve();
+        assert.deepEqual(calls, [{ style: look === "dark" ? "DARK" : "LIGHT" }], `${theme} ${look} setzt nur die Basis`);
+      }
+    }
 
     calls.length = 0;
     sb.document.documentElement.setAttribute("data-theme", "klangkosmos");

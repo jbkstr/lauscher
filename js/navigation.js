@@ -1088,19 +1088,10 @@ function syncNativeSystemBars(effectiveAppearance = null) {
   const resolved = effectiveAppearance
     || (typeof document !== "undefined" ? document.documentElement?.getAttribute("data-appearance") : null)
     || "light";
-  const activeTheme = (typeof document !== "undefined" ? document.documentElement?.getAttribute("data-theme") : null)
-    || (typeof state !== "undefined" ? state?.settings?.theme : null)
-    || "";
-  // Konzertsaal (dunkelroter Samtvolant) & Analog-Studio (dunkelbraune Walnussleiste) füllen
-  // im Safe-Area-Top-Bereich die Statusleiste mit einem dunklen Balken – auch im hellen Theme
-  // müssen Uhrzeit, WLAN & Akku dort hell ("DARK") bleiben, während die untere Leiste hell bleibt.
-  const hasDarkStatusBarBackdrop = activeTheme === "konzertsaal" || activeTheme === "analogstudio";
+  // Kein Theme legt mehr eine eigene Leiste unter die Statusleiste – sie folgt immer Hell/Dunkel.
   // Capacitor SystemBars: "LIGHT" = helle App-Oberfläche (dunkle Indikatoren), "DARK" = dunkle App (helle Indikatoren)
   const baseStyle = resolved === "dark" ? "DARK" : "LIGHT";
-  const baseCall = Promise.resolve(sysBars.setStyle({ style: baseStyle })).catch(() => {});
-  if (hasDarkStatusBarBackdrop && baseStyle !== "DARK") {
-    baseCall.then(() => Promise.resolve(sysBars.setStyle({ style: "DARK", bar: "StatusBar" })).catch(() => {}));
-  }
+  Promise.resolve(sysBars.setStyle({ style: baseStyle })).catch(() => {});
 }
 
 function initCapacitorNativeBridge() {

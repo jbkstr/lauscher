@@ -259,136 +259,151 @@
   --tactile-edge: rgba(35, 39, 47, 0.13);
 }
 
-/* Bonus-Theme 5 (Hell – Matinee): Konzertsaal (veredelt: warmes Elfenbein, Champagner-Gold, Opern-Bordeaux & Philharmonie-Smaragd) */
+/* Bonus-Theme (Hell – Matinee): Konzertsaal „Großer Saal“
+   Elfenbeinpapier wie ein Konzertprogramm, Bordeaux-Samt als Signaturfarbe, Champagnergold
+   nur für feine Linien & Licht, Kupfer-Patina als ruhige Drittfarbe. */
 :root[data-theme="konzertsaal"] {
-  --bg-base: #FAF6F0;
-  --surface-white: #FFFDF9;
+  --bg-base: #F6F0E6;
+  --surface-white: #FFFCF6;
   --surface-card: var(--surface-white);
-  --surface-warm: #F2EAE0;
+  --surface-warm: #EFE6D8;
   --surface-soft: var(--surface-warm);
-  --surface-hover: #E8DDD0;
+  --surface-hover: #E6DACA;
 
-  /* Champagner-Gold, Opern-Bordeaux & Philharmonie-Smaragd */
-  --sage: #E5CD8A;
-  --sage-soft: #FBF4DF;
-  --sage-strong: #7D5A14;
+  /* Champagnergold, Bordeaux & Kupfer-Patina */
+  --sage: #E8D29C;
+  --sage-soft: #F8EFD9;
+  --sage-strong: #7A5712;
 
-  --peach: #DDA7AE;
-  --peach-soft: #FAEBEF;
-  --peach-strong: #8E2434;
+  --peach: #E6B9BE;
+  --peach-soft: #F9E9EA;
+  --peach-strong: #8A1F33;
 
-  --lilac: #B3D0C4;
-  --lilac-soft: #E9F4EF;
-  --lilac-strong: #1E5643;
+  --lilac: #BCD6CE;
+  --lilac-soft: #E7F1ED;
+  --lilac-strong: #275C52;
 
-  --icon-ink: #251B18;
-  --raccoon-dark: #251B18;
-  --raccoon-mid: #5A4740;
-  --raccoon-muted: #705D54; /* ≥ 4.5:1 auf allen Flächen */
-  --border-soft: rgba(125, 90, 20, 0.16);
-  --border-strong: rgba(125, 90, 20, 0.34);
-  --tint-subtle: rgba(125, 90, 20, 0.075);
-  --tint-subtle-soft: rgba(125, 90, 20, 0.045);
+  --icon-ink: #2B1B1F;
+  --raccoon-dark: #2B1B1F;
+  --raccoon-mid: #5E4A4E;
+  --raccoon-muted: #6C5857; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(122, 87, 18, 0.15);
+  --border-strong: rgba(122, 87, 18, 0.30);
+  --tint-subtle: rgba(138, 31, 51, 0.07);
+  --tint-subtle-soft: rgba(138, 31, 51, 0.045);
 
-  --btn-primary-bg: #2B1F1B;
-  --btn-primary-fg: #FFFBF2;
-  --piano-white-active-bg: #FFFDF7;
-  --piano-white-active-ink: #251B18;
-  --piano-black-bg-top: #342520;
-  --piano-black-bg-bottom: #1A1210;
-  --piano-black-border: #120C0A;
-  --piano-black-solfege-bg: #FBF4DF;
-  --piano-black-solfege-ink: #251B18;
+  --btn-primary-bg: #7A1D2E;
+  --btn-primary-fg: #FFF8EE;
+  --dot-idle-bg: #DCCFBD;
+  --piano-white-active-bg: #FFFDF8;
+  --piano-white-active-ink: #2B1B1F;
+  --piano-black-bg-top: #3A2228;
+  --piano-black-bg-bottom: #1E1014;
+  --piano-black-border: #14090C;
+  --piano-black-solfege-bg: #F8EFD9;
+  --piano-black-solfege-ink: #2B1B1F;
+  --key-wrong-bg: #F1CDD2;
+  --key-wrong-ink: #2B1B1F;
+  --backdrop-scrim: rgba(43, 27, 31, 0.48);
 
-  --status-ok: #267858;
-  --status-warn: #B86D1F;
+  --status-ok: #2F7D60;
+  --status-warn: #B86E1E;
   --status-err: #A82E3F;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
-  --status-ok-text: #1E6A4C;
-  --status-warn-text: #964F00;
-  --status-err-text: var(--status-err);
+  --status-ok-text: #1B634A;
+  --status-warn-text: #894C07;
+  --status-err-text: #A12C3C;
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-card: 0 4px 16px rgba(37, 27, 24, 0.075);
-  --shadow-float: 0 12px 30px rgba(37, 27, 24, 0.14);
-  --tactile-edge: rgba(125, 90, 20, 0.24);
-  --tactile-edge-solid: rgba(37, 27, 24, 0.32);
+  --radius-sm: 7px;
+  --radius-md: 11px;
+  --radius-lg: 15px;
+  --shadow-card: 0 1px 2px rgba(43, 27, 31, 0.05), 0 6px 18px rgba(92, 54, 28, 0.07);
+  --shadow-float: 0 14px 34px rgba(60, 30, 24, 0.16);
+  --tactile-edge: rgba(122, 87, 18, 0.22);
+  --tactile-edge-solid: rgba(43, 27, 31, 0.30);
 
-  /* Konzertsaal Signature-Akzente */
-  --concert-gold: #C89E40;
-  --concert-gold-soft: rgba(200, 158, 64, 0.22);
-  --concert-gold-line: rgba(154, 114, 28, 0.34);
-  --concert-velvet: #8E2434;
+  /* Konzertsaal-Signatur */
+  --concert-gold: #B8913F;
+  --concert-gold-line: rgba(160, 120, 40, 0.30);
+  --concert-gold-glow: rgba(232, 196, 120, 0.42);
+  --concert-velvet: #7A1D2E;
+  --concert-velvet-deep: #5A1221;
+  --concert-ink-on-velvet: #FFF8EE;
 }
 
-/* Bonus-Theme 7 (Hell): Analog-Studio – gebürstetes Aluminium, Walnuss & VU-Bernstein */
+/* Bonus-Theme (Hell – Tageslicht-Regie): Analog-Studio
+   Gebürstetes Aluminium & Graphit mit genau einer Signalfarbe (Orange) – Hardware-Ästhetik
+   im Geist klassischer Studiogeräte; Oszilloskop-Grün & Konsolen-Blau als ruhige Nebenfarben. */
 :root[data-theme="analogstudio"] {
-  --bg-base: #F3EFE8;
-  --surface-white: #FBF9F5;
+  --bg-base: #E9E7E2;
+  --surface-white: #F8F7F4;
   --surface-card: var(--surface-white);
-  --surface-warm: #E9E2D7;
+  --surface-warm: #E0DDD7;
   --surface-soft: var(--surface-warm);
-  --surface-hover: #DFD5C6;
+  --surface-hover: #DAD7D1;
 
-  /* VU-Bernstein, Studio-Kupfer & Oszilloskop-Smaragd */
-  --sage: #E3B678;
-  --sage-soft: #FAF0DF;
-  --sage-strong: #8B5114;
+  /* Oszilloskop-Grün, Signal-Orange & Konsolen-Blau */
+  --sage: #B5D6C9;
+  --sage-soft: #E3F0EB;
+  --sage-strong: #1F6250;
 
-  --peach: #DFA89B;
-  --peach-soft: #F9EAE6;
-  --peach-strong: #9E3D29;
+  --peach: #F4BE9B;
+  --peach-soft: #FBE9DD;
+  --peach-strong: #963A0A;
 
-  --lilac: #AED1C5;
-  --lilac-soft: #E8F4F0;
-  --lilac-strong: #235E4F;
+  --lilac: #BDCDDE;
+  --lilac-soft: #E5ECF3;
+  --lilac-strong: #2C4F72;
 
-  --icon-ink: #2A211B;
-  --raccoon-dark: #2A211B;
-  --raccoon-mid: #5C4E44;
-  --raccoon-muted: #716156; /* ≥ 4.5:1 auf allen Flächen */
-  --border-soft: rgba(92, 68, 46, 0.17);
-  --border-strong: rgba(139, 81, 20, 0.34);
-  --tint-subtle: rgba(139, 81, 20, 0.08);
-  --tint-subtle-soft: rgba(139, 81, 20, 0.048);
+  --icon-ink: #1C1E21;
+  --raccoon-dark: #212326;
+  --raccoon-mid: #4C5056;
+  --raccoon-muted: #565A60; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(33, 35, 38, 0.11);
+  --border-strong: rgba(33, 35, 38, 0.22);
+  --tint-subtle: rgba(33, 35, 38, 0.07);
+  --tint-subtle-soft: rgba(33, 35, 38, 0.045);
 
-  --btn-primary-bg: #2D231C;
-  --btn-primary-fg: #FDF8F0;
-  --piano-white-active-bg: #FFFDF8;
-  --piano-white-active-ink: #2A211B;
-  --piano-black-bg-top: #382C24;
-  --piano-black-bg-bottom: #1C1510;
-  --piano-black-border: #120D0A;
-  --piano-black-solfege-bg: #FAF0DF;
-  --piano-black-solfege-ink: #2A211B;
+  --btn-primary-bg: #EA6A2C;
+  --btn-primary-fg: #1A0F08;
+  --on-strong-accent: #FFFFFF;
+  --dot-idle-bg: #C9C6BF;
+  --piano-white-active-bg: #FCFBF9;
+  --piano-white-active-ink: #212326;
+  --piano-black-bg-top: #34373B;
+  --piano-black-bg-bottom: #1A1B1D;
+  --piano-black-border: #0F1011;
+  --piano-black-solfege-bg: #F8F7F4;
+  --piano-black-solfege-ink: #212326;
+  --key-wrong-bg: #F6CDBB;
+  --key-wrong-ink: #212326;
+  --backdrop-scrim: rgba(26, 27, 29, 0.46);
 
-  --status-ok: #2B7B62;
-  --status-warn: #BE701B;
-  --status-err: #B03C2A;
-  --status-ok-text: #226B55;
-  --status-warn-text: #965008;
-  --status-err-text: #A23322;
+  --status-ok: #2C8064;
+  --status-warn: #C27A1C;
+  --status-err: #C2442C;
+  --status-ok-text: #1A634D;
+  --status-warn-text: #844C06;
+  --status-err-text: #A3331E;
 
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --shadow-card: 0 4px 16px rgba(42, 33, 27, 0.08);
-  --shadow-float: 0 12px 28px rgba(42, 33, 27, 0.15);
-  --tactile-edge: rgba(92, 68, 46, 0.24);
-  --tactile-edge-solid: rgba(42, 33, 27, 0.34);
+  --shadow-card: 0 1px 2px rgba(26, 27, 29, 0.07), 0 6px 16px rgba(26, 27, 29, 0.06);
+  --shadow-float: 0 14px 32px rgba(26, 27, 29, 0.17);
+  --tactile-edge: rgba(33, 35, 38, 0.18);
+  --tactile-edge-solid: rgba(26, 27, 29, 0.30);
 
-  /* Analog-Studio Signature-Akzente */
-  --studio-amber: #C87D2F;
-  --studio-amber-glow: rgba(200, 125, 47, 0.24);
-  --studio-walnut: #6E472B;
-  --studio-walnut-deep: #4A2E1B;
-  --studio-mint: #2B6B5B;
-  --studio-rec: #C4462F;
+  /* Analog-Studio-Signatur */
+  --studio-signal: #EA6A2C;
+  --studio-signal-glow: rgba(234, 106, 44, 0.30);
+  --studio-vu: #F3D9A0;
+  --studio-vu-glow: rgba(243, 190, 100, 0.34);
+  --studio-led: #2FBF7F;
+  --studio-graphite: #212326;
 }
 
-/* Bonus-Theme 6 & 8 (Signature-Nacht): Mitternachts-Jazz & Klangkosmos – Tokens stehen im Dark-Block */
+/* Mitternachts-Jazz & Klangkosmos sind reine Nacht-Themes – ihre Tokens stehen im Dark-Block */
 
 /* Dark Mode Basis (Waldlichtung & Salbei Dunkelgrau) */
 :root[data-appearance="dark"] {
@@ -575,116 +590,142 @@
   --status-err-text: #EA8888;
 }
 
-/* Bonus-Theme 5 (Dunkel – Gala-Abend): Konzertsaal (veredelt: Ebenholz-Anthrazit, Champagner-Gold & Opern-Rubin) */
+/* Bonus-Theme (Dunkel – Gala-Abend): Konzertsaal „Großer Saal“
+   Samtiges Aubergine-Schwarz, Champagnergold als Signatur, Rosé-Bordeaux & Patina als Nebenfarben. */
 :root[data-theme="konzertsaal"][data-appearance="dark"] {
-  --bg-base: #141115;
-  --surface-white: #1E191E;
+  --bg-base: #140B10;
+  --surface-white: #1F1318;
   --surface-card: var(--surface-white);
-  --surface-warm: #272025;
+  --surface-warm: #2A1920;
   --surface-soft: var(--surface-warm);
-  --surface-hover: #33292F;
+  --surface-hover: #36222A;
 
-  /* Champagner-Gold, Opern-Rubin & Samt-Smaragd */
-  --sage: #5A451C;
-  --sage-soft: #2E2310;
-  --sage-strong: #EED284;
+  /* Champagnergold, Rosé-Bordeaux & Kupfer-Patina */
+  --sage: #5C4620;
+  --sage-soft: #2E2213;
+  --sage-strong: #EACB86;
 
-  --peach: #662430;
-  --peach-soft: #38131A;
-  --peach-strong: #F0A3AA;
+  --peach: #6A2433;
+  --peach-soft: #3A1520;
+  --peach-strong: #F4AAB5;
 
-  --lilac: #1E4439;
-  --lilac-soft: #132B24;
-  --lilac-strong: #7CC4AB;
+  --lilac: #1F4A42;
+  --lilac-soft: #14302B;
+  --lilac-strong: #88D0BE;
 
-  --icon-ink: #FBF4E8;
-  --raccoon-dark: #F6EEE2;
-  --raccoon-mid: #C8BBB2;
-  --raccoon-muted: #9A8D84; /* ≥ 4.5:1 auf allen Flächen */
-  --border-soft: rgba(238, 210, 132, 0.16);
-  --border-strong: rgba(238, 210, 132, 0.32);
-  --tint-subtle: rgba(238, 210, 132, 0.085);
-  --tint-subtle-soft: rgba(238, 210, 132, 0.055);
-  --btn-primary-bg: #E8C97A;
-  --btn-primary-fg: #1A1315;
-  --on-strong-accent: #1A1315;
+  --icon-ink: #FBF3EA;
+  --raccoon-dark: #F7EEE4;
+  --raccoon-mid: #D2C2BA;
+  --raccoon-muted: #AE9A93; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(234, 203, 134, 0.13);
+  --border-strong: rgba(234, 203, 134, 0.27);
+  --tint-subtle: rgba(234, 203, 134, 0.08);
+  --tint-subtle-soft: rgba(234, 203, 134, 0.05);
+  --btn-primary-bg: #E6C47C;
+  --btn-primary-fg: #1A0E12;
+  --on-strong-accent: #1A0E12;
+  --mute-bg: #3E1620;
+  --mute-border: rgba(240, 139, 152, 0.42);
+  --dot-idle-bg: #3C2830;
 
-  --piano-white-active-bg: #F7F0E2;
-  --piano-white-active-ink: #1A1315;
-  --piano-black-bg-top: #261E24;
-  --piano-black-bg-bottom: #100C0F;
-  --piano-black-border: #080608;
-  --piano-black-solfege-bg: #2C2228;
-  --piano-black-solfege-ink: #F6EEE2;
+  --piano-key-inactive-bg: #26171D;
+  --piano-key-inactive-border: #3C2730;
+  --piano-key-inactive-text: #A8938C;
+  --piano-white-active-bg: #F8F0E4;
+  --piano-white-active-ink: #1A0E12;
+  --piano-black-bg-top: #2C1B22;
+  --piano-black-bg-bottom: #10080B;
+  --piano-black-border: #080405;
+  --piano-black-out-bg: #4A333C;
+  --piano-black-out-border: #2A1B21;
+  --piano-black-solfege-bg: #2E1D24;
+  --piano-black-solfege-ink: #F7EEE4;
+  --key-wrong-bg: #4E1A26;
+  --key-wrong-ink: #FFDDE2;
+  --backdrop-scrim: rgba(10, 5, 7, 0.78);
 
-  --status-ok: #66C79A;
-  --status-warn: #EEA75A;
-  --status-err: #EB7B88;
+  --status-ok: #6FCBA2;
+  --status-warn: #F0B25E;
+  --status-err: #F08B98;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
   --status-ok-text: var(--status-ok);
   --status-warn-text: var(--status-warn);
   --status-err-text: var(--status-err);
 
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.45);
-  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.65);
-  --tactile-edge: rgba(0, 0, 0, 0.52);
-  --tactile-edge-solid: rgba(0, 0, 0, 0.68);
+  --radius-sm: 7px;
+  --radius-md: 11px;
+  --radius-lg: 15px;
+  --shadow-card: 0 1px 0 rgba(255, 236, 200, 0.04) inset, 0 8px 22px rgba(0, 0, 0, 0.42);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.62);
+  --tactile-edge: rgba(0, 0, 0, 0.5);
+  --tactile-edge-solid: rgba(0, 0, 0, 0.66);
 
-  --concert-gold: #E8C97A;
-  --concert-gold-soft: rgba(232, 201, 122, 0.22);
-  --concert-gold-line: rgba(232, 201, 122, 0.30);
-  --concert-velvet: #A83546;
+  --concert-gold: #E6C47C;
+  --concert-gold-line: rgba(234, 203, 134, 0.30);
+  --concert-gold-glow: rgba(234, 196, 120, 0.22);
+  --concert-velvet: #8E2434;
+  --concert-velvet-deep: #4A101C;
+  --concert-ink-on-velvet: #FFF4E4;
   color-scheme: dark;
 }
 
-/* Bonus-Theme 7 (Dunkel – Late-Night-Mastering): Analog-Studio */
+/* Bonus-Theme (Dunkel – Nachtsession): Analog-Studio
+   Graphit-Konsole, Signal-Orange als Signatur, warmes VU-Licht, LED-Grün & Konsolen-Blau. */
 :root[data-theme="analogstudio"][data-appearance="dark"] {
-  --bg-base: #161311;
-  --surface-white: #211C18;
+  --bg-base: #121314;
+  --surface-white: #1C1D1F;
   --surface-card: var(--surface-white);
-  --surface-warm: #2B241E;
+  --surface-warm: #252729;
   --surface-soft: var(--surface-warm);
-  --surface-hover: #362D25;
+  --surface-hover: #2F3134;
 
-  /* Röhren-Bernstein, Warm-Kupfer & Oszilloskop-Mint */
-  --sage: #5C3D19;
-  --sage-soft: #31210E;
-  --sage-strong: #F2B263;
+  /* LED-Grün, Signal-Orange & Konsolen-Blau */
+  --sage: #1F4A3E;
+  --sage-soft: #15302A;
+  --sage-strong: #71D5B0;
 
-  --peach: #632D22;
-  --peach-soft: #361913;
-  --peach-strong: #EF8D75;
+  --peach: #6B3418;
+  --peach-soft: #3A2113;
+  --peach-strong: #FF9E62;
 
-  --lilac: #1B463B;
-  --lilac-soft: #122D26;
-  --lilac-strong: #56C6A6;
+  --lilac: #243B55;
+  --lilac-soft: #18263A;
+  --lilac-strong: #93B8E2;
 
-  --icon-ink: #FAF3E8;
-  --raccoon-dark: #F4EDE3;
-  --raccoon-mid: #C6B7A5;
-  --raccoon-muted: #AB9C8A; /* ≥ 4.5:1 auf allen Flächen inkl. Bühnen-Verlauf */
-  --border-soft: rgba(236, 164, 75, 0.16);
-  --border-strong: rgba(236, 164, 75, 0.34);
-  --tint-subtle: rgba(236, 164, 75, 0.09);
-  --tint-subtle-soft: rgba(236, 164, 75, 0.055);
-  --btn-primary-bg: #ECA44B;
-  --btn-primary-fg: #1A130D;
-  --on-strong-accent: #1A130D;
+  --icon-ink: #F4F3F0;
+  --raccoon-dark: #EFEEEB;
+  --raccoon-mid: #BAB9B4;
+  --raccoon-muted: #9D9C96; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(239, 238, 235, 0.09);
+  --border-strong: rgba(239, 238, 235, 0.19);
+  --tint-subtle: rgba(239, 238, 235, 0.07);
+  --tint-subtle-soft: rgba(239, 238, 235, 0.045);
+  --btn-primary-bg: #F47A33;
+  --btn-primary-fg: #170D07;
+  --on-strong-accent: #121314;
+  --mute-bg: #3A1D17;
+  --mute-border: rgba(242, 130, 106, 0.42);
+  --dot-idle-bg: #34363A;
 
-  --piano-white-active-bg: #F6EFE3;
-  --piano-white-active-ink: #1A130D;
-  --piano-black-bg-top: #29211B;
-  --piano-black-bg-bottom: #120E0B;
-  --piano-black-border: #0A0705;
-  --piano-black-solfege-bg: #2F261E;
-  --piano-black-solfege-ink: #F4EDE3;
+  --piano-key-inactive-bg: #222426;
+  --piano-key-inactive-border: #36383C;
+  --piano-key-inactive-text: #96958F;
+  --piano-white-active-bg: #F2F1EE;
+  --piano-white-active-ink: #121314;
+  --piano-black-bg-top: #2A2C2F;
+  --piano-black-bg-bottom: #0D0E0F;
+  --piano-black-border: #060607;
+  --piano-black-out-bg: #46494E;
+  --piano-black-out-border: #2A2C30;
+  --piano-black-solfege-bg: #2A2C2F;
+  --piano-black-solfege-ink: #EFEEEB;
+  --key-wrong-bg: #4A2418;
+  --key-wrong-ink: #FFE1D4;
+  --backdrop-scrim: rgba(6, 6, 7, 0.78);
 
-  --status-ok: #56C6A6;
-  --status-warn: #F2B263;
-  --status-err: #EA7A68;
+  --status-ok: #71D5B0;
+  --status-warn: #F4B860;
+  --status-err: #F2826A;
   --status-ok-text: var(--status-ok);
   --status-warn-text: var(--status-warn);
   --status-err-text: var(--status-err);
@@ -692,95 +733,99 @@
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  --shadow-card: 0 6px 22px rgba(0, 0, 0, 0.48);
-  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.68);
-  --tactile-edge: rgba(0, 0, 0, 0.56);
-  --tactile-edge-solid: rgba(0, 0, 0, 0.72);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.035) inset, 0 8px 22px rgba(0, 0, 0, 0.46);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.66);
+  --tactile-edge: rgba(0, 0, 0, 0.55);
+  --tactile-edge-solid: rgba(0, 0, 0, 0.7);
 
-  --studio-amber: #ECA44B;
-  --studio-amber-glow: rgba(236, 164, 75, 0.26);
-  --studio-walnut: #7B5030;
-  --studio-walnut-deep: #4A2E1A;
-  --studio-mint: #56C6A6;
-  --studio-rec: #EE6C52;
+  --studio-signal: #F2803F;
+  --studio-signal-glow: rgba(242, 128, 63, 0.34);
+  --studio-vu: #F6DDA6;
+  --studio-vu-glow: rgba(246, 190, 100, 0.26);
+  --studio-led: #4FE39B;
+  --studio-graphite: #0D0E0F;
   color-scheme: dark;
 }
 
-/* Bonus-Theme 8 (Signature-Nacht): Klangkosmos – Sternwarte, Nordlicht & Sphärenharmonie */
+/* Bonus-Theme (Signature-Nacht): Klangkosmos – Tiefraum-Violett, Sternenfeld & Polarlicht
+   Bewusst kein Navy (das gehört Mitternachts-Jazz): violettes Tiefschwarz, Polarlicht-Verlauf
+   (Mint → Himmelblau → Violett) als einzige Signatur, Sternengold für Glanzpunkte. */
 :root[data-theme="klangkosmos"],
 :root[data-theme="klangkosmos"][data-appearance="dark"] {
-  --bg-base: #090B1A;
-  --surface-white: #12162E;
+  --bg-base: #0A0817;
+  --surface-white: #15122B;
   --surface-card: var(--surface-white);
-  --surface-warm: #1A2040;
+  --surface-warm: #1D1938;
   --surface-soft: var(--surface-warm);
-  --surface-hover: #232B52;
+  --surface-hover: #272247;
 
-  /* Aurora-Türkis, Amethyst-Nebel & Sternengold */
-  --sage: #144946;
-  --sage-soft: #0E2F31;
-  --sage-strong: #5CE6C8;
+  /* Polarlicht-Mint, Nebel-Violett & Sternengold */
+  --sage: #17504A;
+  --sage-soft: #0F302F;
+  --sage-strong: #74F0D2;
 
-  --peach: #3B2868;
-  --peach-soft: #241942;
-  --peach-strong: #C5A8FF;
+  --peach: #3D2C70;
+  --peach-soft: #231A45;
+  --peach-strong: #C6B3FF;
 
-  --lilac: #52401A;
-  --lilac-soft: #2E240E;
-  --lilac-strong: #F5D487;
+  --lilac: #53431C;
+  --lilac-soft: #2D2512;
+  --lilac-strong: #F7DA8F;
 
-  --icon-ink: #F2F5FF;
-  --raccoon-dark: #EEF2FF;
-  --raccoon-mid: #B4BEE0;
-  --raccoon-muted: #8491BC; /* ≥ 4.5:1 auf allen Flächen */
-  --border-soft: rgba(146, 174, 255, 0.16);
-  --border-strong: rgba(92, 230, 200, 0.34);
-  --tint-subtle: rgba(92, 230, 200, 0.09);
-  --tint-subtle-soft: rgba(185, 150, 255, 0.06);
+  --icon-ink: #F4F2FF;
+  --raccoon-dark: #F1EFFF;
+  --raccoon-mid: #C0BAE2;
+  --raccoon-muted: #9C96C6; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(198, 179, 255, 0.13);
+  --border-strong: rgba(198, 179, 255, 0.26);
+  --tint-subtle: rgba(198, 179, 255, 0.085);
+  --tint-subtle-soft: rgba(198, 179, 255, 0.055);
 
-  --btn-primary-bg: #5CE6C8;
-  --btn-primary-fg: #071A1A;
-  --on-strong-accent: #071A1A;
-  --mute-bg: #361C38;
-  --mute-border: rgba(235, 134, 180, 0.45);
-  --dot-idle-bg: #29325A;
+  --btn-primary-bg: #74F0D2;
+  --btn-primary-fg: #0A0817;
+  --on-strong-accent: #0A0817;
+  --mute-bg: #3A1733;
+  --mute-border: rgba(255, 147, 184, 0.42);
+  --dot-idle-bg: #2C2650;
 
-  --piano-key-inactive-bg: #171D3B;
-  --piano-key-inactive-border: #2B3560;
-  --piano-key-inactive-text: #7D8AB8;
-  --piano-white-active-bg: #EEF3FF;
-  --piano-white-active-ink: #0B1026;
-  --piano-black-bg-top: #181E3E;
-  --piano-black-bg-bottom: #080B1A;
-  --piano-black-border: #040610;
-  --piano-black-out-bg: #2E3760;
-  --piano-black-out-border: #191F3D;
-  --piano-black-solfege-bg: #1B2246;
-  --piano-black-solfege-ink: #EEF2FF;
-  --key-wrong-bg: #4A1C36;
-  --key-wrong-ink: #FFD6E8;
-  --backdrop-scrim: rgba(4, 6, 16, 0.82);
+  --piano-key-inactive-bg: #191533;
+  --piano-key-inactive-border: #2D2756;
+  --piano-key-inactive-text: #8E88BA;
+  --piano-white-active-bg: #F2F0FF;
+  --piano-white-active-ink: #0A0817;
+  --piano-black-bg-top: #1E1A3C;
+  --piano-black-bg-bottom: #07061A;
+  --piano-black-border: #030208;
+  --piano-black-out-bg: #352F62;
+  --piano-black-out-border: #1C183A;
+  --piano-black-solfege-bg: #221D44;
+  --piano-black-solfege-ink: #F1EFFF;
+  --key-wrong-bg: #4A1838;
+  --key-wrong-ink: #FFDAE8;
+  --backdrop-scrim: rgba(4, 3, 12, 0.82);
 
-  --status-ok: #5CE6C8;
-  --status-warn: #F5D487;
-  --status-err: #F284A8;
+  --status-ok: #74F0D2;
+  --status-warn: #F7DA8F;
+  --status-err: #FF93B8;
   --status-ok-text: var(--status-ok);
   --status-warn-text: var(--status-warn);
   --status-err-text: var(--status-err);
 
-  --radius-sm: 12px;
-  --radius-md: 17px;
-  --radius-lg: 22px;
-  --shadow-card: 0 8px 26px rgba(3, 5, 18, 0.56);
-  --shadow-float: 0 16px 42px rgba(3, 5, 18, 0.76);
-  --tactile-edge: rgba(3, 5, 18, 0.64);
-  --tactile-edge-solid: rgba(3, 5, 18, 0.80);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 1px 0 rgba(235, 230, 255, 0.05) inset, 0 10px 28px rgba(2, 1, 10, 0.55);
+  --shadow-float: 0 18px 44px rgba(2, 1, 10, 0.75);
+  --tactile-edge: rgba(2, 1, 10, 0.62);
+  --tactile-edge-solid: rgba(2, 1, 10, 0.80);
 
-  /* Klangkosmos Signature-Akzente */
-  --cosmos-aurora: #5CE6C8;
-  --cosmos-nebula: #B996FF;
-  --cosmos-star: #F5D487;
-  --cosmos-glass: rgba(18, 22, 46, 0.84);
+  /* Klangkosmos-Signatur */
+  --cosmos-aurora: #74F0D2;
+  --cosmos-sky: #8FC4FF;
+  --cosmos-nebula: #B79CFF;
+  --cosmos-star: #F7DA8F;
+  --cosmos-gradient: linear-gradient(115deg, #7CF3D6 0%, #8FC4FF 52%, #B9A0FF 100%);
+  --cosmos-glass: rgba(21, 18, 43, 0.9);
   color-scheme: dark;
 }
 
@@ -1897,6 +1942,11 @@ input, textarea, select, [contenteditable="true"] {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--raccoon-mid);
+}
+
+/* Tage ohne Übung: Themenfläche statt grauer Browser-Knopffarbe (Stufen .lvl-* überschreiben das) */
+button.practice-cal-day {
+  background-color: var(--surface-warm);
 }
 
 .practice-cal-day.is-future {
@@ -17685,36 +17735,38 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 :root[data-theme="konzertsaal"] {
-  --fb-board-bg: #F4EDE2;
-  --fb-board-box-bg: rgba(229, 205, 138, 0.32);
-  --fb-nut-bg: #E8DEC9;
-  --fb-nut-wire: #735424;
-  --fb-fret-wire: rgba(125, 90, 20, 0.30);
-  --fb-string-color: #907B63;
-  --fb-string-wound: #68533B;
-  --fb-root-bg: #8E2434;
-  --fb-tone-bg: #7D5A14;
-  --fb-char-bg: #1E5643;
-  --fb-barre-bg: rgba(125, 90, 20, 0.22);
-  --fb-barre-border: rgba(125, 90, 20, 0.50);
+  --fb-board-bg: #F3EADC;
+  --fb-board-box-bg: rgba(232, 210, 156, 0.30);
+  --fb-nut-bg: #E9DDC9;
+  --fb-nut-wire: #6E5020;
+  --fb-fret-wire: rgba(122, 87, 18, 0.30);
+  --fb-string-color: #8F7B66;
+  --fb-string-wound: #66533F;
+  --fb-inlay-color: rgba(138, 31, 51, 0.14);
+  --fb-root-bg: #7A1D2E;
+  --fb-tone-bg: #7A5712;
+  --fb-char-bg: #275C52;
+  --fb-barre-bg: rgba(122, 87, 18, 0.20);
+  --fb-barre-border: rgba(122, 87, 18, 0.48);
 }
 
 :root[data-theme="konzertsaal"][data-appearance="dark"] {
-  --fb-board-bg: #1E191E;
-  --fb-board-box-bg: rgba(232, 201, 122, 0.16);
-  --fb-nut-bg: #292127;
-  --fb-nut-wire: #D9B768;
-  --fb-fret-wire: rgba(238, 210, 132, 0.24);
-  --fb-string-color: #B2A296;
-  --fb-string-wound: #D3C3B5;
-  --fb-root-bg: #DE7580;
-  --fb-root-fg: #1A1315;
-  --fb-tone-bg: #E8C97A;
-  --fb-tone-fg: #1A1315;
-  --fb-char-bg: #7CC4AB;
-  --fb-char-fg: #11221C;
-  --fb-barre-bg: rgba(232, 201, 122, 0.22);
-  --fb-barre-border: rgba(232, 201, 122, 0.52);
+  --fb-board-bg: #1F1318;
+  --fb-board-box-bg: rgba(234, 203, 134, 0.14);
+  --fb-nut-bg: #2C1B22;
+  --fb-nut-wire: #D8B870;
+  --fb-fret-wire: rgba(234, 203, 134, 0.22);
+  --fb-string-color: #B09F96;
+  --fb-string-wound: #D6C6BA;
+  --fb-inlay-color: rgba(234, 203, 134, 0.18);
+  --fb-root-bg: #F4AAB5;
+  --fb-root-fg: #1A0E12;
+  --fb-tone-bg: #E6C47C;
+  --fb-tone-fg: #1A0E12;
+  --fb-char-bg: #88D0BE;
+  --fb-char-fg: #0E2420;
+  --fb-barre-bg: rgba(230, 196, 124, 0.20);
+  --fb-barre-border: rgba(230, 196, 124, 0.50);
 }
 
 :root[data-theme="mitternacht"],
@@ -17738,56 +17790,58 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 :root[data-theme="analogstudio"] {
-  --fb-board-bg: #EFE7DB;
-  --fb-board-box-bg: rgba(227, 182, 120, 0.30);
-  --fb-nut-bg: #E2D5C2;
-  --fb-nut-wire: #6E472B;
-  --fb-fret-wire: rgba(110, 71, 43, 0.30);
-  --fb-string-color: #8E7967;
-  --fb-string-wound: #665140;
-  --fb-root-bg: #9E3D29;
-  --fb-tone-bg: #8B5114;
-  --fb-char-bg: #235E4F;
-  --fb-barre-bg: rgba(139, 81, 20, 0.22);
-  --fb-barre-border: rgba(139, 81, 20, 0.50);
+  --fb-board-bg: #EFEDE9;
+  --fb-board-box-bg: rgba(181, 214, 201, 0.30);
+  --fb-nut-bg: #E2DFD9;
+  --fb-nut-wire: #4C5056;
+  --fb-fret-wire: rgba(33, 35, 38, 0.26);
+  --fb-string-color: #85888D;
+  --fb-string-wound: #5E6166;
+  --fb-inlay-color: rgba(33, 35, 38, 0.13);
+  --fb-root-bg: #C4511A;
+  --fb-tone-bg: #1F6250;
+  --fb-char-bg: #2C4F72;
+  --fb-barre-bg: rgba(234, 106, 44, 0.20);
+  --fb-barre-border: rgba(196, 81, 26, 0.48);
 }
 
 :root[data-theme="analogstudio"][data-appearance="dark"] {
-  --fb-board-bg: #201A16;
-  --fb-board-box-bg: rgba(236, 164, 75, 0.16);
-  --fb-nut-bg: #2C241D;
-  --fb-nut-wire: #D4964C;
-  --fb-fret-wire: rgba(236, 164, 75, 0.24);
-  --fb-string-color: #AE9C89;
-  --fb-string-wound: #CFC0AE;
-  --fb-root-bg: #EF8D75;
-  --fb-root-fg: #1A130D;
-  --fb-tone-bg: #ECA44B;
-  --fb-tone-fg: #1A130D;
-  --fb-char-bg: #56C6A6;
-  --fb-char-fg: #0E241E;
-  --fb-barre-bg: rgba(236, 164, 75, 0.22);
-  --fb-barre-border: rgba(236, 164, 75, 0.52);
+  --fb-board-bg: #1C1D1F;
+  --fb-board-box-bg: rgba(113, 213, 176, 0.12);
+  --fb-nut-bg: #2A2C2F;
+  --fb-nut-wire: #C9C8C3;
+  --fb-fret-wire: rgba(239, 238, 235, 0.20);
+  --fb-string-color: #A2A19C;
+  --fb-string-wound: #CDCCC7;
+  --fb-inlay-color: rgba(242, 128, 63, 0.20);
+  --fb-root-bg: #F2803F;
+  --fb-root-fg: #170D07;
+  --fb-tone-bg: #71D5B0;
+  --fb-tone-fg: #0B1F18;
+  --fb-char-bg: #93B8E2;
+  --fb-char-fg: #0E1A28;
+  --fb-barre-bg: rgba(242, 128, 63, 0.20);
+  --fb-barre-border: rgba(242, 128, 63, 0.50);
 }
 
 :root[data-theme="klangkosmos"],
 :root[data-theme="klangkosmos"][data-appearance="dark"] {
-  --fb-board-bg: #10152D;
-  --fb-board-box-bg: rgba(92, 230, 200, 0.14);
-  --fb-nut-bg: #192045;
-  --fb-nut-wire: #7EDFD0;
-  --fb-fret-wire: rgba(146, 174, 255, 0.24);
-  --fb-string-color: #8E9AC8;
-  --fb-string-wound: #B7C2EA;
-  --fb-inlay-color: rgba(245, 212, 135, 0.24);
-  --fb-root-bg: #F5D487;
-  --fb-root-fg: #090B1A;
-  --fb-tone-bg: #5CE6C8;
-  --fb-tone-fg: #071A1A;
-  --fb-char-bg: #C5A8FF;
-  --fb-char-fg: #140D2A;
-  --fb-barre-bg: rgba(92, 230, 200, 0.20);
-  --fb-barre-border: rgba(92, 230, 200, 0.52);
+  --fb-board-bg: #15122B;
+  --fb-board-box-bg: rgba(116, 240, 210, 0.12);
+  --fb-nut-bg: #221D44;
+  --fb-nut-wire: #A7F5E2;
+  --fb-fret-wire: rgba(198, 179, 255, 0.22);
+  --fb-string-color: #9690C0;
+  --fb-string-wound: #C0BAE2;
+  --fb-inlay-color: rgba(247, 218, 143, 0.24);
+  --fb-root-bg: #F7DA8F;
+  --fb-root-fg: #0A0817;
+  --fb-tone-bg: #74F0D2;
+  --fb-tone-fg: #06201A;
+  --fb-char-bg: #C6B3FF;
+  --fb-char-fg: #160E33;
+  --fb-barre-bg: rgba(116, 240, 210, 0.18);
+  --fb-barre-border: rgba(116, 240, 210, 0.50);
 }
 
 :root[data-appearance="dark"] {
@@ -22306,49 +22360,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   opacity: 0.85;
 }
 
-.theme-preview-item.is-bonus-theme[data-theme-choice="konzertsaal"] {
-  background: linear-gradient(135deg, rgba(229, 205, 138, 0.20) 0%, var(--surface-white) 52%, rgba(142, 36, 52, 0.08) 100%);
-  border-color: rgba(168, 126, 36, 0.46);
-  box-shadow: inset 0 0 0 1px rgba(229, 205, 138, 0.26), var(--shadow-card);
-}
-
-.theme-preview-item.is-bonus-theme[data-theme-choice="konzertsaal"] .theme-name {
-  letter-spacing: 0.01em;
-}
-
-.theme-preview-item.is-bonus-theme[data-theme-choice="konzertsaal"] .theme-name::before {
-  color: #B48420;
-}
-
 .theme-preview-item.is-bonus-theme[data-theme-choice="mitternacht"] {
   background: linear-gradient(135deg, rgba(16, 28, 62, 0.14) 0%, var(--surface-white) 50%, rgba(244, 190, 94, 0.16) 100%);
   border-color: rgba(77, 140, 232, 0.48);
   box-shadow: inset 0 0 0 1px rgba(244, 190, 94, 0.22), var(--shadow-card);
-}
-
-.theme-preview-item.is-bonus-theme[data-theme-choice="analogstudio"] {
-  background: linear-gradient(135deg, rgba(200, 125, 47, 0.18) 0%, var(--surface-white) 52%, rgba(43, 107, 91, 0.10) 100%);
-  border-color: rgba(168, 104, 42, 0.48);
-  box-shadow: inset 0 0 0 1px rgba(200, 125, 47, 0.22), var(--shadow-card);
-}
-
-.theme-preview-item.is-bonus-theme[data-theme-choice="analogstudio"] .theme-name::before {
-  color: #B86B1D;
-}
-
-.theme-preview-item.is-bonus-theme[data-theme-choice="klangkosmos"] {
-  background: linear-gradient(135deg, rgba(18, 22, 46, 0.18) 0%, var(--surface-white) 48%, rgba(92, 230, 200, 0.16) 100%);
-  border-color: rgba(124, 96, 214, 0.48);
-  box-shadow: inset 0 0 0 1px rgba(92, 230, 200, 0.24), var(--shadow-card);
-}
-
-.theme-preview-item.is-bonus-theme[data-theme-choice="klangkosmos"] .theme-name::before {
-  color: #7E5CE6;
-}
-
-:root[data-appearance="dark"] .theme-preview-item.is-bonus-theme[data-theme-choice="konzertsaal"] {
-  background: linear-gradient(135deg, rgba(232, 201, 122, 0.16) 0%, var(--surface-white) 55%, rgba(168, 53, 70, 0.14) 100%);
-  border-color: rgba(232, 201, 122, 0.44);
 }
 
 :root[data-appearance="dark"] .theme-preview-item.is-bonus-theme[data-theme-choice="mitternacht"] {
@@ -22356,42 +22371,13 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   border-color: rgba(116, 181, 255, 0.45);
 }
 
-:root[data-appearance="dark"] .theme-preview-item.is-bonus-theme[data-theme-choice="analogstudio"] {
-  background: linear-gradient(135deg, rgba(236, 164, 75, 0.16) 0%, var(--surface-white) 54%, rgba(86, 198, 166, 0.12) 100%);
-  border-color: rgba(236, 164, 75, 0.44);
-}
-
-:root[data-appearance="dark"] .theme-preview-item.is-bonus-theme[data-theme-choice="klangkosmos"] {
-  background: linear-gradient(135deg, rgba(59, 40, 104, 0.42) 0%, var(--surface-white) 52%, rgba(92, 230, 200, 0.16) 100%);
-  border-color: rgba(92, 230, 200, 0.45);
-}
-
-:root[data-appearance="dark"] .theme-preview-item.is-bonus-theme[data-theme-choice="klangkosmos"] .theme-name::before {
-  color: #5CE6C8;
-}
-
 .theme-preview-item.is-bonus-theme[data-theme-choice="mitternacht"] .theme-name::before {
   color: #D4972C;
-}
-
-.theme-preview-item.is-bonus-theme.active[data-theme-choice="konzertsaal"] {
-  border-color: #C89E40;
-  box-shadow: inset 0 0 0 1px rgba(232, 201, 122, 0.55), 0 4px 16px rgba(184, 138, 40, 0.22);
 }
 
 .theme-preview-item.is-bonus-theme.active[data-theme-choice="mitternacht"] {
   border-color: #F4BE5E;
   box-shadow: inset 0 0 0 1px rgba(244, 190, 94, 0.45), 0 4px 18px rgba(116, 181, 255, 0.22);
-}
-
-.theme-preview-item.is-bonus-theme.active[data-theme-choice="analogstudio"] {
-  border-color: #C87D2F;
-  box-shadow: inset 0 0 0 1px rgba(236, 164, 75, 0.48), 0 4px 16px rgba(200, 125, 47, 0.24);
-}
-
-.theme-preview-item.is-bonus-theme.active[data-theme-choice="klangkosmos"] {
-  border-color: #5CE6C8;
-  box-shadow: inset 0 0 0 1px rgba(92, 230, 200, 0.48), 0 4px 18px rgba(185, 150, 255, 0.26);
 }
 
 .theme-preview-item.is-bonus-locked {
@@ -22407,136 +22393,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .theme-preview-item.is-bonus-locked .theme-status {
   color: var(--raccoon-muted);
-}
-
-/* =====================================================
-   SIGNATURE-THEME 1 (5 MEILENSTEINE): KONZERTSAAL
-   Klassische Konzertprogramm-Ästhetik: warmes Bühnenlicht,
-   Serifen-Titel, architektonische Doppelrahmen & Blattgold
-   ===================================================== */
-:root[data-theme="konzertsaal"] body {
-  background-color: var(--bg-base);
-  background-image:
-    radial-gradient(ellipse 88% 48% at 50% -6%, rgba(229, 204, 138, 0.42) 0%, rgba(229, 204, 138, 0) 68%),
-    radial-gradient(ellipse 70% 42% at 50% 108%, rgba(135, 42, 49, 0.08) 0%, rgba(135, 42, 49, 0) 70%);
-}
-
-:root[data-theme="konzertsaal"][data-appearance="dark"] body {
-  background-color: var(--bg-base);
-  background-image:
-    radial-gradient(ellipse 82% 46% at 50% -8%, rgba(229, 194, 107, 0.20) 0%, rgba(229, 194, 107, 0) 66%),
-    radial-gradient(ellipse 74% 46% at 50% 108%, rgba(135, 42, 49, 0.16) 0%, rgba(135, 42, 49, 0) 72%);
-}
-
-/* Konzertprogramm-Typografie (bleibt bei Andika, nur feiner gesperrt) */
-:root[data-theme="konzertsaal"] .brand-name,
-:root[data-theme="konzertsaal"] .section-heading,
-:root[data-theme="konzertsaal"] .stage-main,
-:root[data-theme="konzertsaal"] .account-card-head h3,
-:root[data-theme="konzertsaal"] .modal-header h2,
-:root[data-theme="konzertsaal"] .knowledge-card h4,
-:root[data-theme="konzertsaal"] .ach-card-title {
-  letter-spacing: 0.012em;
-}
-
-:root[data-theme="konzertsaal"] .stage-sub {
-  letter-spacing: 0.14em;
-  color: var(--sage-strong);
-}
-
-/* Edle Karten mit feiner Gold-Innenkontur (Doppelrahmen) */
-:root[data-theme="konzertsaal"] .category-nav-card,
-:root[data-theme="konzertsaal"] .account-card,
-:root[data-theme="konzertsaal"] .knowledge-card,
-:root[data-theme="konzertsaal"] .ach-card,
-:root[data-theme="konzertsaal"] .modal-dialog {
-  border-color: var(--border-strong);
-  box-shadow: inset 0 0 0 1px var(--concert-gold-soft), var(--shadow-card);
-}
-
-:root[data-theme="konzertsaal"] .category-nav-card {
-  background-image: linear-gradient(180deg, rgba(229, 204, 138, 0.09) 0%, transparent 45%);
-  box-shadow: inset 0 0 0 1px var(--concert-gold-soft), var(--shadow-card);
-}
-
-:root[data-theme="konzertsaal"][data-appearance="dark"] .category-nav-card {
-  background-image: linear-gradient(180deg, rgba(229, 194, 107, 0.07) 0%, transparent 48%);
-}
-
-:root[data-theme="konzertsaal"] .cat-icon-box,
-:root[data-theme="konzertsaal"] .ref-hub-icon {
-  border: 1px solid var(--concert-gold-line);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
-}
-
-/* Zentrale Bühne wie ein klassisches Notenpult mit Gold-Doppelrahmen */
-:root[data-theme="konzertsaal"] .central-stage {
-  border: 1px solid var(--concert-gold);
-  box-shadow:
-    inset 0 0 0 3px var(--surface-white),
-    inset 0 0 0 4px var(--concert-gold-soft),
-    var(--shadow-card);
-  background-image: radial-gradient(ellipse 90% 75% at 50% 0%, rgba(229, 204, 138, 0.16) 0%, transparent 72%);
-}
-
-:root[data-theme="konzertsaal"][data-appearance="dark"] .central-stage {
-  box-shadow:
-    inset 0 0 0 3px var(--surface-white),
-    inset 0 0 0 4px var(--concert-gold-soft),
-    0 10px 28px rgba(0, 0, 0, 0.5);
-  background-image: radial-gradient(ellipse 90% 75% at 50% 0%, rgba(229, 194, 107, 0.14) 0%, transparent 72%);
-}
-
-:root[data-theme="konzertsaal"] .central-stage.stage-playing {
-  box-shadow:
-    inset 0 0 0 3px var(--sage-soft),
-    inset 0 0 0 4px var(--concert-gold-line),
-    0 8px 24px rgba(198, 155, 61, 0.22);
-}
-
-/* Bottom-Nav im edlen Konzertsaal-Rahmen */
-:root[data-theme="konzertsaal"] .bottom-nav {
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: inset 0 0 0 1px var(--concert-gold-soft), var(--shadow-float);
-}
-
-:root[data-theme="konzertsaal"] .nav-tab.active .nav-icon-pill {
-  background: linear-gradient(180deg, var(--sage) 0%, rgba(198, 155, 61, 0.85) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 3px 12px rgba(122, 89, 18, 0.24);
-}
-
-:root[data-theme="konzertsaal"][data-appearance="dark"] .nav-tab.active .nav-icon-pill {
-  background: linear-gradient(180deg, #745922 0%, #523E16 100%);
-  color: #FFF7E0;
-  box-shadow: inset 0 1px 0 rgba(234, 201, 116, 0.4), 0 3px 14px rgba(229, 194, 107, 0.22);
-}
-
-/* Weiterüben-Pille in Messing & Elfenbein */
-:root[data-theme="konzertsaal"] .home-continue-pill {
-  background: linear-gradient(180deg, #EED697 0%, #D9B45A 100%);
-  color: #241910;
-  border-color: #9A721C;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 8px rgba(125, 90, 20, 0.22);
-}
-
-:root[data-theme="konzertsaal"][data-appearance="dark"] .home-continue-pill {
-  background: linear-gradient(180deg, #E8C978 0%, #C79E42 100%);
-  color: #1A120B;
-  border-color: #F4DC9A;
-  box-shadow: inset 0 1px 0 rgba(255, 250, 232, 0.55), 0 2px 10px rgba(0, 0, 0, 0.42);
-}
-
-:root[data-theme="konzertsaal"] .degree-btn,
-:root[data-theme="konzertsaal"] .opt-btn,
-:root[data-theme="konzertsaal"] .dock-action-btn {
-  border-color: var(--border-strong);
-}
-
-:root[data-theme="konzertsaal"] .back-btn,
-:root[data-theme="konzertsaal"] .icon-btn {
-  border-color: var(--border-strong);
-  box-shadow: inset 0 0 0 1px var(--concert-gold-soft), var(--shadow-card);
 }
 
 /* =====================================================
@@ -22671,33 +22527,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 16px rgba(244, 190, 94, 0.24);
 }
 
-/* =====================================================
-   BONUS-THEMES: BÜHNENBILDER, EFFEKTE & FREISCHALT-MOMENT
-   Beide Meilenstein-Themes bekommen eigene Szenen statt nur
-   eigener Farben: Konzertsaal = Samtvorhang, Goldborte & Spotlight,
-   Mitternachts-Jazz = Ziegelwand, Rauch & Neonlicht.
-   Alle Deko-Ebenen liegen per z-index: -1 hinter dem Inhalt.
-   ===================================================== */
-
-:root[data-theme="konzertsaal"] {
-  --concert-velvet-deep: #5B1522;
-  --concert-velvet-light: #B83D50;
-  --juice-1: #C89E40;
-  --juice-2: #8E2434;
-  --juice-3: #7D5A14;
-  --juice-4: #1E5643;
-}
-
-:root[data-theme="konzertsaal"][data-appearance="dark"] {
-  --concert-velvet: #8E2434;
-  --concert-velvet-deep: #4A101C;
-  --concert-velvet-light: #C04458;
-  --juice-1: #E8C97A;
-  --juice-2: #F0A3AA;
-  --juice-3: #F5E0A4;
-  --juice-4: #7CC4AB;
-}
-
 :root[data-theme="mitternacht"] {
   --jazz-pink: #FF7AB6;
   --juice-1: #F4BE5E;
@@ -22708,130 +22537,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   --jazz-bricks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='36'%3E%3Cpath d='M0 .5H56M0 18.5H56M.5 0V18M28.5 18V36' stroke='%2384B2FF' stroke-opacity='.075' fill='none'/%3E%3C/svg%3E");
 }
 
-:root[data-theme="analogstudio"] {
-  --juice-1: #C87D2F;
-  --juice-2: #2B6B5B;
-  --juice-3: #A64532;
-  --juice-4: #7B5030;
-}
-
-:root[data-theme="analogstudio"][data-appearance="dark"] {
-  --juice-1: #F2B263;
-  --juice-2: #56C6A6;
-  --juice-3: #EF8D75;
-  --juice-4: #E8C58E;
-}
-
-:root[data-theme="klangkosmos"] {
-  --juice-1: #5CE6C8;
-  --juice-2: #C5A8FF;
-  --juice-3: #F5D487;
-  --juice-4: #7DB8FF;
-}
-
 /* Body wird Stapelkontext, damit die Deko-Ebenen über dem Hintergrund liegen */
-:root[data-theme="konzertsaal"] body,
-:root[data-theme="mitternacht"] body,
-:root[data-theme="analogstudio"] body,
-:root[data-theme="klangkosmos"] body {
+:root[data-theme="mitternacht"] body {
   position: relative;
   z-index: 0;
-}
-
-/* ---------- KONZERTSAAL ---------- */
-
-/* Samt-Volant mit Goldborte am oberen Bildschirmrand (liegt im Safe-Area-/Kopfabstand) */
-:root[data-theme="konzertsaal"] body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: calc(9px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, var(--concert-velvet-deep) 0, var(--concert-velvet) 100%) 0 0 / 100% calc(100% - 8px) no-repeat,
-    linear-gradient(var(--concert-gold), var(--concert-gold)) 0 calc(100% - 8px) / 100% 1.5px no-repeat,
-    radial-gradient(9px 8px at 50% 0, var(--concert-velvet-light) 0, var(--concert-velvet) 55%, var(--concert-velvet-deep) 92%, transparent 97%) 50% 100% / 18px 8px repeat-x;
-  filter: drop-shadow(0 2px 3px rgba(45, 32, 22, 0.22));
-}
-
-/* Bühne: Volant oben, seitliche Samtvorhänge, die sich beim Abspielen öffnen */
-:root[data-theme="konzertsaal"] .central-stage {
-  isolation: isolate;
-}
-
-:root[data-theme="konzertsaal"] .central-stage::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 12px;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: calc(var(--radius-lg) - 2px) calc(var(--radius-lg) - 2px) 0 0;
-  background:
-    linear-gradient(var(--concert-gold), var(--concert-gold)) 0 0 / 100% 2px no-repeat,
-    radial-gradient(11px 10px at 50% 0, var(--concert-velvet-light) 0, var(--concert-velvet) 55%, var(--concert-velvet-deep) 92%, transparent 97%) 50% 0 / 22px 12px repeat-x;
-  filter: drop-shadow(0 2px 2px rgba(45, 32, 22, 0.2));
-}
-
-:root[data-theme="konzertsaal"] .central-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  border-radius: calc(var(--radius-lg) - 2px);
-  background-image:
-    linear-gradient(90deg, var(--concert-velvet-deep) 0%, var(--concert-velvet) 32%, var(--concert-velvet-light) 50%, var(--concert-velvet) 68%, var(--concert-velvet-deep) 100%),
-    linear-gradient(90deg, var(--concert-velvet-deep) 0%, var(--concert-velvet) 32%, var(--concert-velvet-light) 50%, var(--concert-velvet) 68%, var(--concert-velvet-deep) 100%);
-  background-position: left top, right top;
-  background-size: 13px 100%, 13px 100%;
-  background-repeat: no-repeat;
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 86%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 34%, transparent 86%);
-  transition: background-size 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-:root[data-theme="konzertsaal"] .central-stage.stage-playing::after {
-  background-size: 6px 100%, 6px 100%;
-}
-
-/* Spotlight-Kegel von oben, solange Musik spielt */
-:root[data-theme="konzertsaal"] .central-stage.stage-playing {
-  background-image:
-    conic-gradient(from 156deg at 50% -22%, transparent 0deg, rgba(255, 228, 160, 0.34) 24deg, transparent 48deg),
-    radial-gradient(ellipse 90% 75% at 50% 0%, rgba(229, 204, 138, 0.22) 0%, transparent 72%);
-}
-
-:root[data-theme="konzertsaal"][data-appearance="dark"] .central-stage.stage-playing {
-  background-image:
-    conic-gradient(from 156deg at 50% -22%, transparent 0deg, rgba(255, 220, 140, 0.16) 24deg, transparent 48deg),
-    radial-gradient(ellipse 90% 75% at 50% 0%, rgba(229, 194, 107, 0.18) 0%, transparent 72%);
-}
-
-/* Richtige Antwort: goldener Glanz, der über die Bühne zieht */
-:root[data-theme="konzertsaal"] .central-stage.stage-celebrate .stage-burst-layer::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: calc(var(--radius-lg) - 2px);
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 38%, rgba(255, 236, 178, 0.62) 50%, transparent 62%) 90% 0 / 300% 100% no-repeat;
-  animation: concertGoldGlint 720ms cubic-bezier(0.3, 0.8, 0.4, 1) forwards;
-}
-
-@keyframes concertGoldGlint {
-  from { background-position: 90% 0; }
-  to { background-position: 10% 0; }
-}
-
-/* Überschriften ruhig und ohne losen Unterstrich (bleibt auch mobil sauber ausgerichtet) */
-:root[data-theme="konzertsaal"] .section-heading {
-  color: var(--sage-strong);
 }
 
 /* ---------- MITTERNACHTS-JAZZ ---------- */
@@ -22963,337 +22672,614 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor);
 }
 
+/* Kompakte Bühne (wenig Platz in Übungen): Deko zurücknehmen */
+@container exstage (max-height: 94px) {
+  :root[data-theme="mitternacht"] .central-stage::before {
+    display: none;
+  }
+}
+
 /* =====================================================
-   SIGNATURE-THEME 3 (20 MEILENSTEINE): ANALOG-STUDIO
-   Warmes Walnussholz, gebürstetes Metall, Röhrenlicht & VU-Meter
+   BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
+   Leitlinien: keine Deko-Leisten oder Vorhänge im Layout – die Themes leben von Material
+   (Papierkörnung, gebürstetes Metall, Sternenfeld), Licht (Saallicht, VU-Glühen, Polarlicht)
+   und genau einer Signaturfarbe auf Primärknopf, aktivem Reiter & Bühne.
+   Gemeinsame Flächen: Karten-Gruppen aller Hauptansichten, Abschnitts-Überschriften,
+   untere Leiste, Primär-Knöpfe und die Übungsbühne (inkl. Zustände).
    ===================================================== */
+
+:root[data-theme="konzertsaal"] {
+  --concert-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E %3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='7' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0 0.12 0.11 0 0 0 -0.02'/%3E %3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --theme-heading: var(--peach-strong);
+  --juice-1: #B8913F;
+  --juice-2: #8A1F33;
+  --juice-3: #E3C27A;
+  --juice-4: #275C52;
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] {
+  --concert-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E %3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='7' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 1.0 0 0 0 0 0.86 0 0 0 0 0.66 0.07 0 0 0 -0.012'/%3E %3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  --theme-heading: var(--sage-strong);
+  --juice-1: #E6C47C;
+  --juice-2: #F4AAB5;
+  --juice-3: #F7E2AE;
+  --juice-4: #88D0BE;
+}
+
+:root[data-theme="analogstudio"] {
+  --studio-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120'%3E %3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.62' numOctaves='3' seed='11' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.13 0 0 0 0 0.14 0.12 0 0 0 -0.035'/%3E %3C/filter%3E%3Crect width='360' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  --theme-heading: var(--raccoon-dark);
+  --juice-1: #EA6A2C;
+  --juice-2: #1F6250;
+  --juice-3: #E8B456;
+  --juice-4: #2C4F72;
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] {
+  --studio-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120'%3E %3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.62' numOctaves='3' seed='11' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 1.0 0 0 0 0 1.0 0 0 0 0 1.0 0.06 0 0 0 -0.016'/%3E %3C/filter%3E%3Crect width='360' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+  --theme-heading: var(--studio-vu);
+  --juice-1: #F2803F;
+  --juice-2: #71D5B0;
+  --juice-3: #F6DDA6;
+  --juice-4: #93B8E2;
+}
+
+:root[data-theme="klangkosmos"] {
+  --cosmos-stars-dust: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='263' height='263'%3E%3Ccircle cx='163.3' cy='194.1' r='0.72' fill='%23FFFFFF' fill-opacity='0.39'/%3E%3Ccircle cx='219.7' cy='203.0' r='0.5' fill='%23FFFFFF' fill-opacity='0.15'/%3E%3Ccircle cx='31.3' cy='123.5' r='0.5' fill='%23FFFFFF' fill-opacity='0.28'/%3E%3Ccircle cx='5.4' cy='58.1' r='0.51' fill='%23E6E1FF' fill-opacity='0.38'/%3E%3Ccircle cx='43.3' cy='208.5' r='0.46' fill='%23FFFFFF' fill-opacity='0.3'/%3E%3Ccircle cx='36.3' cy='253.8' r='0.4' fill='%23FFFFFF' fill-opacity='0.34'/%3E%3Ccircle cx='228.0' cy='76.9' r='0.78' fill='%23FFFFFF' fill-opacity='0.28'/%3E%3Ccircle cx='49.1' cy='252.9' r='0.48' fill='%23E6E1FF' fill-opacity='0.39'/%3E%3Ccircle cx='79.4' cy='95.5' r='0.47' fill='%23FFFFFF' fill-opacity='0.18'/%3E%3Ccircle cx='88.0' cy='213.7' r='0.63' fill='%23E6E1FF' fill-opacity='0.29'/%3E%3Ccircle cx='19.1' cy='94.0' r='0.52' fill='%23FFFFFF' fill-opacity='0.32'/%3E%3Ccircle cx='126.6' cy='184.5' r='0.42' fill='%23FFFFFF' fill-opacity='0.39'/%3E%3Ccircle cx='247.8' cy='94.6' r='0.56' fill='%23E6E1FF' fill-opacity='0.28'/%3E%3Ccircle cx='96.8' cy='151.8' r='0.4' fill='%23FFFFFF' fill-opacity='0.15'/%3E%3Ccircle cx='163.5' cy='249.2' r='0.45' fill='%23E6E1FF' fill-opacity='0.2'/%3E%3Ccircle cx='91.2' cy='93.9' r='0.61' fill='%23FFFFFF' fill-opacity='0.34'/%3E%3Ccircle cx='154.7' cy='204.3' r='0.55' fill='%23E6E1FF' fill-opacity='0.22'/%3E%3Ccircle cx='247.0' cy='25.6' r='0.54' fill='%23FFFFFF' fill-opacity='0.3'/%3E%3Ccircle cx='90.0' cy='241.4' r='0.62' fill='%23E6E1FF' fill-opacity='0.22'/%3E%3Ccircle cx='81.3' cy='208.9' r='0.65' fill='%23E6E1FF' fill-opacity='0.33'/%3E%3C/svg%3E");
+  --cosmos-stars-color: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='397' height='397'%3E%3Ccircle cx='66.8' cy='273.1' r='3.36' fill='%23C6B3FF' fill-opacity='0.102'/%3E%3Ccircle cx='66.8' cy='273.1' r='1.05' fill='%23C6B3FF' fill-opacity='0.64'/%3E%3Ccircle cx='391.0' cy='188.5' r='3.94' fill='%238FC4FF' fill-opacity='0.083'/%3E%3Ccircle cx='391.0' cy='188.5' r='1.23' fill='%238FC4FF' fill-opacity='0.52'/%3E%3Ccircle cx='94.8' cy='3.2' r='2.88' fill='%2374F0D2' fill-opacity='0.109'/%3E%3Ccircle cx='94.8' cy='3.2' r='0.9' fill='%2374F0D2' fill-opacity='0.68'/%3E%3Ccircle cx='59.0' cy='297.3' r='3.87' fill='%23FFFFFF' fill-opacity='0.117'/%3E%3Ccircle cx='59.0' cy='297.3' r='1.21' fill='%23FFFFFF' fill-opacity='0.73'/%3E%3Ccircle cx='394.0' cy='292.3' r='3.78' fill='%2374F0D2' fill-opacity='0.112'/%3E%3Ccircle cx='394.0' cy='292.3' r='1.18' fill='%2374F0D2' fill-opacity='0.7'/%3E%3Ccircle cx='378.0' cy='214.3' r='3.46' fill='%23F7DA8F' fill-opacity='0.114'/%3E%3Ccircle cx='378.0' cy='214.3' r='1.08' fill='%23F7DA8F' fill-opacity='0.71'/%3E%3Ccircle cx='11.1' cy='293.2' r='2.4' fill='%2374F0D2' fill-opacity='0.123'/%3E%3Ccircle cx='11.1' cy='293.2' r='0.75' fill='%2374F0D2' fill-opacity='0.77'/%3E%3Ccircle cx='180.1' cy='218.9' r='2.85' fill='%23C6B3FF' fill-opacity='0.102'/%3E%3Ccircle cx='180.1' cy='218.9' r='0.89' fill='%23C6B3FF' fill-opacity='0.64'/%3E%3Ccircle cx='263.4' cy='186.7' r='3.68' fill='%23C6B3FF' fill-opacity='0.077'/%3E%3Ccircle cx='263.4' cy='186.7' r='1.15' fill='%23C6B3FF' fill-opacity='0.48'/%3E%3Ccircle cx='84.0' cy='382.7' r='3.81' fill='%238FC4FF' fill-opacity='0.12'/%3E%3Ccircle cx='84.0' cy='382.7' r='1.19' fill='%238FC4FF' fill-opacity='0.75'/%3E%3Ccircle cx='390.6' cy='29.9' r='3.23' fill='%23FFFFFF' fill-opacity='0.107'/%3E%3Ccircle cx='390.6' cy='29.9' r='1.01' fill='%23FFFFFF' fill-opacity='0.67'/%3E%3Ccircle cx='81.0' cy='364.8' r='3.81' fill='%23F7DA8F' fill-opacity='0.098'/%3E%3Ccircle cx='81.0' cy='364.8' r='1.19' fill='%23F7DA8F' fill-opacity='0.61'/%3E%3Ccircle cx='377.1' cy='199.1' r='2.78' fill='%23F7DA8F' fill-opacity='0.102'/%3E%3Ccircle cx='377.1' cy='199.1' r='0.87' fill='%23F7DA8F' fill-opacity='0.64'/%3E%3C/svg%3E");
+  --cosmos-stars-twinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='331' height='331'%3E%3Ccircle cx='211.1' cy='10.2' r='3.74' fill='%23B9F7E6' fill-opacity='0.13'/%3E%3Ccircle cx='211.1' cy='10.2' r='1.17' fill='%23B9F7E6' fill-opacity='0.81'/%3E%3Ccircle cx='35.5' cy='244.2' r='4.26' fill='%23FFFFFF' fill-opacity='0.144'/%3E%3Ccircle cx='35.5' cy='244.2' r='1.33' fill='%23FFFFFF' fill-opacity='0.9'/%3E%3Ccircle cx='11.7' cy='73.5' r='4.16' fill='%23FFFFFF' fill-opacity='0.122'/%3E%3Ccircle cx='11.7' cy='73.5' r='1.3' fill='%23FFFFFF' fill-opacity='0.76'/%3E%3Ccircle cx='236.1' cy='231.3' r='4.0' fill='%23F7DA8F' fill-opacity='0.138'/%3E%3Ccircle cx='236.1' cy='231.3' r='1.25' fill='%23F7DA8F' fill-opacity='0.86'/%3E%3Ccircle cx='266.7' cy='4.1' r='4.74' fill='%23F7DA8F' fill-opacity='0.147'/%3E%3Ccircle cx='266.7' cy='4.1' r='1.48' fill='%23F7DA8F' fill-opacity='0.92'/%3E%3Ccircle cx='92.9' cy='72.4' r='4.67' fill='%23F7DA8F' fill-opacity='0.125'/%3E%3Ccircle cx='92.9' cy='72.4' r='1.46' fill='%23F7DA8F' fill-opacity='0.78'/%3E%3Ccircle cx='33.6' cy='279.1' r='4.35' fill='%23B9F7E6' fill-opacity='0.152'/%3E%3Ccircle cx='33.6' cy='279.1' r='1.36' fill='%23B9F7E6' fill-opacity='0.95'/%3E%3C/svg%3E");
+  --cosmos-safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --theme-heading: var(--cosmos-aurora);
+  --juice-1: #74F0D2;
+  --juice-2: #C6B3FF;
+  --juice-3: #F7DA8F;
+  --juice-4: #8FC4FF;
+}
+
+/* Body wird Stapelkontext, damit die Licht-Ebenen hinter dem Inhalt liegen */
+:root[data-theme="konzertsaal"] body,
+:root[data-theme="analogstudio"] body,
+:root[data-theme="klangkosmos"] body {
+  position: relative;
+  z-index: 0;
+}
+
+/* ---------- HINTERGRUND: MATERIAL & LICHT ---------- */
+
+/* Konzertsaal Matinee: Elfenbeinpapier, warmes Saallicht von oben, Hauch Bordeaux am Boden */
+:root[data-theme="konzertsaal"] body {
+  background-color: var(--bg-base);
+  background-image:
+    radial-gradient(ellipse 120% 58% at 50% -14%, rgba(240, 206, 132, 0.36) 0%, rgba(240, 206, 132, 0) 64%),
+    radial-gradient(ellipse 110% 46% at 50% 114%, rgba(122, 29, 46, 0.075) 0%, rgba(122, 29, 46, 0) 70%),
+    var(--concert-grain);
+}
+
+/* Konzertsaal Gala: Samt-Aubergine, Kronleuchter-Schimmer oben, Bordeaux-Glut unten, Vignette */
+:root[data-theme="konzertsaal"][data-appearance="dark"] body {
+  background-image:
+    radial-gradient(ellipse 115% 55% at 50% -12%, rgba(234, 196, 120, 0.15) 0%, rgba(234, 196, 120, 0) 64%),
+    radial-gradient(ellipse 120% 62% at 50% 116%, rgba(142, 36, 52, 0.30) 0%, rgba(142, 36, 52, 0) 70%),
+    radial-gradient(ellipse 150% 110% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.34) 100%),
+    var(--concert-grain);
+}
+
+/* Analog-Studio Tag: gebürstetes Aluminium mit weichem Deckenlicht */
 :root[data-theme="analogstudio"] body {
   background-color: var(--bg-base);
   background-image:
-    radial-gradient(ellipse 84% 44% at 50% -6%, rgba(200, 125, 47, 0.22) 0%, rgba(200, 125, 47, 0) 68%),
-    radial-gradient(ellipse 72% 40% at 88% 106%, rgba(43, 107, 91, 0.11) 0%, rgba(43, 107, 91, 0) 70%);
+    radial-gradient(ellipse 120% 52% at 50% -10%, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 66%),
+    linear-gradient(180deg, rgba(33, 35, 38, 0) 60%, rgba(33, 35, 38, 0.045) 100%),
+    var(--studio-brush);
 }
 
+/* Analog-Studio Nacht: Graphit-Konsole im warmen Schein der VU-Lampen */
 :root[data-theme="analogstudio"][data-appearance="dark"] body {
-  background-color: var(--bg-base);
   background-image:
-    radial-gradient(ellipse 82% 44% at 50% -8%, rgba(236, 164, 75, 0.17) 0%, rgba(236, 164, 75, 0) 64%),
-    radial-gradient(ellipse 70% 42% at 15% 106%, rgba(86, 198, 166, 0.11) 0%, rgba(86, 198, 166, 0) 68%);
+    radial-gradient(ellipse 100% 50% at 50% -12%, rgba(246, 190, 100, 0.10) 0%, rgba(246, 190, 100, 0) 64%),
+    radial-gradient(ellipse 90% 46% at 92% 108%, rgba(242, 128, 63, 0.10) 0%, rgba(242, 128, 63, 0) 70%),
+    var(--studio-brush);
 }
 
-/* Akustik-Walnuss-Leiste mit feiner Kupferkante am oberen Bildschirmrand */
-:root[data-theme="analogstudio"] body::before {
-  content: "";
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: calc(7px + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
-  z-index: -1;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--studio-amber), var(--studio-amber)) 0 100% / 100% 1.5px no-repeat,
-    repeating-linear-gradient(90deg, var(--studio-walnut-deep) 0 10px, var(--studio-walnut) 10px 18px, var(--studio-walnut-deep) 18px 20px);
-}
-
-:root[data-theme="analogstudio"] .section-heading {
-  color: var(--sage-strong);
-}
-
-:root[data-theme="analogstudio"] .category-nav-card,
-:root[data-theme="analogstudio"] .account-card,
-:root[data-theme="analogstudio"] .knowledge-card,
-:root[data-theme="analogstudio"] .ach-card,
-:root[data-theme="analogstudio"] .modal-dialog {
-  border-color: var(--border-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 248, 236, 0.16), var(--shadow-card);
-}
-
-:root[data-theme="analogstudio"] .bottom-nav {
-  border: 1px solid var(--border-strong);
-  box-shadow: inset 0 1px 0 rgba(255, 248, 236, 0.18), var(--shadow-float);
-}
-
-:root[data-theme="analogstudio"] .nav-tab.active .nav-icon-pill {
-  background: linear-gradient(180deg, var(--sage) 0%, rgba(200, 125, 47, 0.85) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 12px rgba(139, 81, 20, 0.24);
-}
-
-:root[data-theme="analogstudio"][data-appearance="dark"] .nav-tab.active .nav-icon-pill {
-  background: linear-gradient(180deg, #744D1F 0%, #523413 100%);
-  color: #FFF5E4;
-}
-
-:root[data-theme="analogstudio"] .home-continue-pill {
-  background: linear-gradient(180deg, #EDA855 0%, #CC802A 100%);
-  color: #21160E;
-  border-color: #8B5114;
-  box-shadow: inset 0 1px 0 rgba(255, 248, 232, 0.5), 0 2px 8px rgba(139, 81, 20, 0.24);
-}
-
-/* Bühne: Analoge Studio-Konsole mit VU-Skala & glühender ON-AIR-LED beim Abspielen */
-:root[data-theme="analogstudio"] .central-stage {
-  isolation: isolate;
-  border: 1px solid var(--border-strong);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 248, 236, 0.22),
-    inset 0 -3px 0 rgba(110, 71, 43, 0.14),
-    var(--shadow-card);
-  background-image: radial-gradient(ellipse 92% 72% at 50% 0%, rgba(200, 125, 47, 0.14) 0%, transparent 72%);
-}
-
-:root[data-theme="analogstudio"] .central-stage::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 14px;
-  right: 14px;
-  height: 7px;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.45;
-  background: repeating-linear-gradient(90deg, var(--studio-amber) 0 1.5px, transparent 1.5px 9px);
-  transition: opacity 0.3s ease;
-}
-
-:root[data-theme="analogstudio"] .central-stage::after {
-  content: "";
-  position: absolute;
-  top: 0.62rem;
-  inset-inline-end: 0.72rem;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--studio-rec);
-  opacity: 0.24;
-  transition: opacity 0.25s ease, box-shadow 0.25s ease;
-}
-
-:root[data-theme="analogstudio"] .central-stage.stage-playing {
-  border-color: var(--studio-amber);
-  background-image:
-    radial-gradient(ellipse 84% 72% at 50% 12%, rgba(236, 164, 75, 0.26) 0%, transparent 70%),
-    radial-gradient(ellipse 68% 50% at 50% 100%, rgba(86, 198, 166, 0.14) 0%, transparent 72%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 244, 222, 0.3),
-    0 6px 24px var(--studio-amber-glow);
-}
-
-:root[data-theme="analogstudio"] .central-stage.stage-playing::before {
-  opacity: 0.92;
-  background: repeating-linear-gradient(90deg, var(--studio-amber) 0 2px, transparent 2px 9px);
-}
-
-:root[data-theme="analogstudio"] .central-stage.stage-playing::after {
-  opacity: 1;
-  box-shadow: 0 0 6px var(--studio-rec), 0 0 14px rgba(238, 108, 82, 0.65);
-}
-
-:root[data-theme="analogstudio"] .central-stage.stage-celebrate {
-  animation: studioWarmPulse 620ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@keyframes studioWarmPulse {
-  0% { transform: scale(1); }
-  35% {
-    transform: scale(1.015);
-    border-color: var(--studio-mint);
-    box-shadow: 0 0 0 2px rgba(86, 198, 166, 0.3), 0 10px 30px var(--studio-amber-glow);
-  }
-  100% { transform: scale(1); }
-}
-
-/* =====================================================
-   SIGNATURE-THEME 4 (32 MEILENSTEINE): KLANGKOSMOS
-   Sternwarte, tiefes Nachtindigo, Nordlicht & Sphärenharmonie
-   ===================================================== */
+/* Klangkosmos: Nebel als ruhige Grundfläche; Sterne & Polarlicht liegen in eigenen Ebenen */
 :root[data-theme="klangkosmos"] body {
   background-color: var(--bg-base);
   background-image:
-    radial-gradient(circle 1.3px at 14% 18%, rgba(245, 212, 135, 0.72) 0, transparent 100%),
-    radial-gradient(circle 1px at 32% 11%, rgba(238, 242, 255, 0.65) 0, transparent 100%),
-    radial-gradient(circle 1.4px at 78% 14%, rgba(92, 230, 200, 0.72) 0, transparent 100%),
-    radial-gradient(circle 1px at 88% 36%, rgba(238, 242, 255, 0.55) 0, transparent 100%),
-    radial-gradient(circle 1.2px at 22% 72%, rgba(185, 150, 255, 0.68) 0, transparent 100%),
-    radial-gradient(circle 1.1px at 66% 84%, rgba(245, 212, 135, 0.60) 0, transparent 100%),
-    radial-gradient(ellipse 84% 46% at 24% -4%, rgba(92, 230, 200, 0.16) 0%, transparent 66%),
-    radial-gradient(ellipse 80% 50% at 80% 16%, rgba(185, 150, 255, 0.18) 0%, transparent 68%),
-    radial-gradient(ellipse 76% 42% at 50% 108%, rgba(92, 230, 200, 0.10) 0%, transparent 68%);
+    radial-gradient(ellipse 90% 48% at 12% -6%, rgba(116, 240, 210, 0.13) 0%, rgba(116, 240, 210, 0) 66%),
+    radial-gradient(ellipse 90% 56% at 92% 10%, rgba(183, 156, 255, 0.17) 0%, rgba(183, 156, 255, 0) 68%),
+    radial-gradient(ellipse 100% 52% at 30% 112%, rgba(143, 196, 255, 0.09) 0%, rgba(143, 196, 255, 0) 70%);
 }
 
-/* Sanft treibender Polarlicht-Schleier im Hintergrund */
-:root[data-theme="klangkosmos"] body::before {
+/* Sternenfeld mit Polarlicht-Schleier, treibt ganz langsam. Oben (Kopfzeile) blenden die Sterne aus,
+   damit kein Stern neben Titel oder Untertitel wie ein Satzzeichen wirkt. */
+:root[data-theme="klangkosmos"] body::before,
+:root[data-theme="klangkosmos"] body::after {
   content: "";
   position: fixed;
-  inset: -24%;
   z-index: -1;
   pointer-events: none;
+}
+
+:root[data-theme="klangkosmos"] body::before {
+  inset: -10vh -10vw;
   background:
-    radial-gradient(42% 24% at 26% 24%, rgba(92, 230, 200, 0.085), transparent 72%),
-    radial-gradient(38% 26% at 74% 34%, rgba(185, 150, 255, 0.095), transparent 72%),
-    radial-gradient(30% 22% at 50% 72%, rgba(245, 212, 135, 0.045), transparent 72%);
-  animation: cosmosAuroraDrift 42s ease-in-out infinite alternate;
+    var(--cosmos-stars-color) 37px 61px,
+    var(--cosmos-stars-dust) 0 0,
+    radial-gradient(40% 20% at 28% 24%, rgba(116, 240, 210, 0.075), transparent 72%),
+    radial-gradient(36% 24% at 72% 32%, rgba(183, 156, 255, 0.085), transparent 72%),
+    radial-gradient(30% 18% at 48% 74%, rgba(143, 196, 255, 0.045), transparent 72%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent calc(10vh + 62px + var(--cosmos-safe-top)), #000 calc(10vh + 150px + var(--cosmos-safe-top)));
+  mask-image: linear-gradient(180deg, transparent 0, transparent calc(10vh + 62px + var(--cosmos-safe-top)), #000 calc(10vh + 150px + var(--cosmos-safe-top)));
+  animation: cosmosAuroraVeil 60s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-@keyframes cosmosAuroraDrift {
-  from { transform: translate3d(-4%, 1%, 0) rotate(-2deg); }
-  to { transform: translate3d(4%, -2%, 0) rotate(4deg); }
+/* Funkelnde Sterne (nur Deckkraft, GPU-schonend) */
+:root[data-theme="klangkosmos"] body::after {
+  inset: 0;
+  background: var(--cosmos-stars-twinkle) 113px 29px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, transparent calc(62px + var(--cosmos-safe-top)), #000 calc(150px + var(--cosmos-safe-top)));
+  mask-image: linear-gradient(180deg, transparent 0, transparent calc(62px + var(--cosmos-safe-top)), #000 calc(150px + var(--cosmos-safe-top)));
+  opacity: 0.4;
+  animation: cosmosTwinkle 5.6s ease-in-out infinite alternate;
 }
 
-:root[data-theme="klangkosmos"] .brand-name {
-  color: #F4F7FF;
+@keyframes cosmosAuroraVeil {
+  from { transform: translate3d(-2.5%, 0.8%, 0); }
+  to { transform: translate3d(2.5%, -1.2%, 0); }
 }
 
-:root[data-theme="klangkosmos"] .section-heading {
-  color: var(--cosmos-aurora);
+@keyframes cosmosTwinkle {
+  0% { opacity: 0.25; }
+  55% { opacity: 0.9; }
+  100% { opacity: 0.45; }
 }
 
-:root[data-theme="klangkosmos"] .category-nav-card,
-:root[data-theme="klangkosmos"] .account-card,
-:root[data-theme="klangkosmos"] .knowledge-card,
-:root[data-theme="klangkosmos"] .ach-card,
-:root[data-theme="klangkosmos"] .modal-dialog {
+/* ---------- ÜBERSCHRIFTEN ---------- */
+:root[data-theme="konzertsaal"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4),
+:root[data-theme="analogstudio"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4),
+:root[data-theme="klangkosmos"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4) {
+  color: var(--theme-heading);
+}
+
+/* Analog-Studio: Abschnittstitel wie Gerätebeschriftung (Versalien, gesperrt, kleiner) */
+:root[data-theme="analogstudio"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4) {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Klangkosmos: Polarlicht-Verlauf in der Schrift (Rückfall: Mint) */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  :root[data-theme="klangkosmos"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4) {
+    width: fit-content;
+    max-width: 100%;
+    background-image: var(--cosmos-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+/* ---------- KARTEN & GRUPPEN ---------- */
+/* Feine Haarlinie statt 3D-Kanten: Gold (Konzertsaal), Frontplatten-Kante (Studio), Glaskante (Kosmos) */
+:root[data-theme="konzertsaal"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px rgba(160, 120, 40, 0.17), var(--shadow-card);
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+  box-shadow: inset 0 0 0 1px rgba(234, 203, 134, 0.11), inset 0 1px 0 rgba(255, 236, 200, 0.05), var(--shadow-card);
+}
+
+:root[data-theme="analogstudio"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+  border-color: transparent;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 56%);
+  box-shadow: inset 0 0 0 1px rgba(33, 35, 38, 0.085), inset 0 1px 0 #FFFFFF, var(--shadow-card);
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0) 56%);
+  box-shadow: inset 0 0 0 1px rgba(239, 238, 235, 0.065), inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-card);
+}
+
+:root[data-theme="klangkosmos"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+  border-color: transparent;
   background-color: var(--cosmos-glass);
-  border-color: rgba(146, 174, 255, 0.22);
-  box-shadow: inset 0 1px 0 rgba(238, 242, 255, 0.08), var(--shadow-card);
+  box-shadow: inset 0 0 0 1px rgba(198, 179, 255, 0.13), inset 0 1px 0 rgba(235, 230, 255, 0.06), var(--shadow-card);
 }
 
-:root[data-theme="klangkosmos"] .bottom-nav {
-  background-color: rgba(14, 18, 40, 0.92);
-  border: 1px solid rgba(92, 230, 200, 0.26);
-  box-shadow: inset 0 1px 0 rgba(238, 242, 255, 0.08), var(--shadow-float);
+/* Dialoge: gleiche Haarlinie wie die Karten */
+:root[data-theme="konzertsaal"] .modal-dialog {
+  box-shadow: inset 0 0 0 1px rgba(160, 120, 40, 0.16), var(--shadow-float);
 }
 
-:root[data-theme="klangkosmos"] .nav-tab.active .nav-icon-pill {
-  background: linear-gradient(135deg, rgba(92, 230, 200, 0.30) 0%, rgba(185, 150, 255, 0.32) 100%);
-  color: #F4F7FF;
-  box-shadow: inset 0 0 0 1px rgba(92, 230, 200, 0.42), 0 4px 16px rgba(92, 230, 200, 0.20);
+:root[data-theme="konzertsaal"][data-appearance="dark"] .modal-dialog {
+  box-shadow: inset 0 0 0 1px rgba(234, 203, 134, 0.12), var(--shadow-float);
+}
+
+:root[data-theme="analogstudio"] .modal-dialog {
+  box-shadow: inset 0 0 0 1px rgba(33, 35, 38, 0.08), var(--shadow-float);
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] .modal-dialog {
+  box-shadow: inset 0 0 0 1px rgba(239, 238, 235, 0.07), var(--shadow-float);
+}
+
+:root[data-theme="klangkosmos"] .modal-dialog {
+  box-shadow: inset 0 0 0 1px rgba(198, 179, 255, 0.15), inset 0 1px 0 rgba(235, 230, 255, 0.07), var(--shadow-float);
+}
+
+/* ---------- PRIMÄR-KNÖPFE (Signaturfarbe) ---------- */
+/* Helle Varianten: Primärknopf in der Signaturfarbe statt Graphit (dunkle nutzen schon --btn-primary-bg) */
+:root[data-theme="konzertsaal"] .btn-primary-action,
+:root[data-theme="analogstudio"] .btn-primary-action {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+:root[data-theme="konzertsaal"] .home-continue-pill,
+:root[data-theme="analogstudio"] .home-continue-pill {
+  background-color: var(--btn-primary-bg);
+  border-color: transparent;
+  color: var(--btn-primary-fg);
+}
+
+:root[data-theme="konzertsaal"] .home-continue-pill {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 210, 0.18), 0 3px 10px rgba(122, 29, 46, 0.22);
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] .home-continue-pill {
+  background-image: linear-gradient(180deg, #F0D396 0%, #DDB665 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.55), 0 3px 12px rgba(0, 0, 0, 0.42);
+}
+
+:root[data-theme="analogstudio"] .home-continue-pill {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 210, 0.55), 0 2px 0 #B84A16, 0 4px 12px rgba(234, 106, 44, 0.25);
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] .home-continue-pill {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.45), 0 2px 0 #9A3C10, 0 0 16px rgba(242, 128, 63, 0.28);
 }
 
 :root[data-theme="klangkosmos"] .home-continue-pill {
-  background: linear-gradient(135deg, #6CECD0 0%, #48C9B0 55%, #8D8AF2 100%);
-  color: #071220;
-  border-color: rgba(238, 242, 255, 0.45);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 12px rgba(92, 230, 200, 0.24);
+  background: var(--cosmos-gradient);
+  border-color: transparent;
+  color: var(--btn-primary-fg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 18px rgba(116, 240, 210, 0.22), 0 4px 14px rgba(2, 1, 10, 0.5);
 }
 
-/* Bühne: Sternwarte mit feinem Sphären-Orbit & erwachendem Polarlicht */
-:root[data-theme="klangkosmos"] .central-stage {
-  isolation: isolate;
-  border: 1px solid rgba(185, 150, 255, 0.34);
+/* Transport-Hauptknopf (Abspielen) */
+:root[data-theme="konzertsaal"] #appBottomBar .dock-action-btn:not(.btn-stop) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0) 60%);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 210, 0.16);
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] #appBottomBar .dock-action-btn:not(.btn-stop) {
+  background-image: linear-gradient(180deg, #F0D396 0%, #DDB665 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.5);
+}
+
+:root[data-theme="analogstudio"] #appBottomBar .dock-action-btn:not(.btn-stop) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 210, 0.5), 0 2px 0 #B84A16;
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] #appBottomBar .dock-action-btn:not(.btn-stop) {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.42), 0 2px 0 #9A3C10, 0 0 18px rgba(242, 128, 63, 0.22);
+}
+
+:root[data-theme="klangkosmos"] #appBottomBar .dock-action-btn:not(.btn-stop),
+:root[data-theme="klangkosmos"] .btn-primary-action {
+  background: var(--cosmos-gradient);
+  color: var(--btn-primary-fg);
+  border-color: transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 0 20px rgba(116, 240, 210, 0.18);
+}
+
+/* ---------- UNTERE LEISTE ---------- */
+:root[data-theme="konzertsaal"] #appBottomBar.app-bottom-bar {
+  background: var(--surface-white);
+  border-top-color: var(--concert-gold-line);
+}
+
+:root[data-theme="analogstudio"] #appBottomBar.app-bottom-bar {
+  background: linear-gradient(180deg, #F6F5F2 0%, #EDEBE7 100%);
+  border-top-color: rgba(33, 35, 38, 0.12);
+  box-shadow: inset 0 1px 0 #FFFFFF;
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] #appBottomBar.app-bottom-bar {
+  background: linear-gradient(180deg, #1E1F21 0%, #18191B 100%);
+  border-top-color: rgba(239, 238, 235, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+
+:root[data-theme="klangkosmos"] #appBottomBar.app-bottom-bar {
+  background: rgba(16, 13, 34, 0.86);
+  border-top-color: rgba(198, 179, 255, 0.14);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* Aktiver Reiter in der Signaturfarbe */
+:root[data-theme="konzertsaal"] .nav-tab.active,
+:root[data-theme="konzertsaal"] .nav-tab.active .nav-icon-pill {
+  color: var(--concert-ink-on-velvet);
+}
+
+:root[data-theme="konzertsaal"] .nav-tab.active .nav-icon-pill {
+  background-color: var(--concert-velvet);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0) 65%);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 210, 0.16), 0 3px 10px rgba(122, 29, 46, 0.24);
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] .nav-tab.active,
+:root[data-theme="konzertsaal"][data-appearance="dark"] .nav-tab.active .nav-icon-pill {
+  color: #1A0E12;
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] .nav-tab.active .nav-icon-pill {
+  background-color: #E6C47C;
+  background-image: linear-gradient(180deg, #F0D396 0%, #DDB665 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 228, 0.5), 0 0 16px rgba(230, 196, 124, 0.22);
+}
+
+:root[data-theme="analogstudio"] .nav-tab.active,
+:root[data-theme="analogstudio"] .nav-tab.active .nav-icon-pill {
+  color: #1A0F08;
+}
+
+:root[data-theme="analogstudio"] .nav-tab.active .nav-icon-pill {
+  background-color: var(--studio-signal);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 230, 210, 0.5), 0 2px 0 #B84A16;
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] .nav-tab.active .nav-icon-pill {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 70%);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 190, 0.42), 0 2px 0 #9A3C10, 0 0 16px rgba(242, 128, 63, 0.30);
+}
+
+:root[data-theme="klangkosmos"] .nav-tab.active,
+:root[data-theme="klangkosmos"] .nav-tab.active .nav-icon-pill {
+  color: #0A0817;
+}
+
+:root[data-theme="klangkosmos"] .nav-tab.active .nav-icon-pill {
+  background: var(--cosmos-gradient);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 0 18px rgba(116, 240, 210, 0.26);
+}
+
+/* ---------- ÜBUNGSBÜHNE ---------- */
+/* Konzertsaal: Notenpult im Saallicht; beim Abspielen fällt ein Spot auf die Bühne,
+   bei richtiger Antwort zieht ein Goldglanz darüber. */
+:root[data-theme="konzertsaal"] .central-stage {
+  background-color: var(--surface-white);
+  background-image: radial-gradient(ellipse 80% 70% at 50% -12%, rgba(240, 206, 132, 0.20) 0%, rgba(240, 206, 132, 0) 70%);
+  box-shadow: inset 0 0 0 1px var(--concert-gold-line), var(--shadow-card);
+}
+
+:root[data-theme="konzertsaal"] .central-stage .stage-sub {
+  letter-spacing: 0.14em;
+}
+
+:root[data-theme="konzertsaal"] .central-stage.stage-playing {
+  background-color: var(--sage-soft);
   background-image:
-    radial-gradient(circle 1.3px at 12% 24%, rgba(245, 212, 135, 0.72) 0, transparent 100%),
-    radial-gradient(circle 1.1px at 86% 22%, rgba(92, 230, 200, 0.76) 0, transparent 100%),
-    radial-gradient(circle 1px at 82% 76%, rgba(185, 150, 255, 0.65) 0, transparent 100%),
-    radial-gradient(ellipse 88% 70% at 50% 0%, rgba(185, 150, 255, 0.14) 0%, transparent 70%);
-  box-shadow: inset 0 1px 0 rgba(238, 242, 255, 0.10), var(--shadow-card);
+    conic-gradient(from 158deg at 50% -34%, rgba(255, 226, 150, 0) 0deg, rgba(255, 226, 150, 0.5) 22deg, rgba(255, 226, 150, 0) 44deg),
+    radial-gradient(ellipse 72% 82% at 50% 0%, rgba(240, 206, 132, 0.36) 0%, rgba(240, 206, 132, 0) 72%);
+  box-shadow: inset 0 0 0 1px var(--concert-gold), 0 6px 22px rgba(184, 145, 63, 0.22);
 }
 
-:root[data-theme="klangkosmos"] .central-stage::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border-radius: calc(var(--radius-lg) - 6px);
-  border: 1px dashed rgba(245, 212, 135, 0.18);
-  z-index: -1;
-  pointer-events: none;
-  transition: border-color 0.35s ease;
+:root[data-theme="konzertsaal"][data-appearance="dark"] .central-stage {
+  background-image: radial-gradient(ellipse 80% 70% at 50% -12%, rgba(234, 196, 120, 0.10) 0%, rgba(234, 196, 120, 0) 70%);
 }
 
-:root[data-theme="klangkosmos"] .central-stage::after {
+:root[data-theme="konzertsaal"][data-appearance="dark"] .central-stage.stage-playing {
+  background-image:
+    conic-gradient(from 158deg at 50% -34%, rgba(255, 220, 140, 0) 0deg, rgba(255, 220, 140, 0.17) 22deg, rgba(255, 220, 140, 0) 44deg),
+    radial-gradient(ellipse 72% 82% at 50% 0%, rgba(234, 196, 120, 0.16) 0%, rgba(234, 196, 120, 0) 72%);
+  box-shadow: inset 0 0 0 1px rgba(230, 196, 124, 0.55), 0 8px 26px rgba(0, 0, 0, 0.45), 0 0 26px rgba(230, 196, 124, 0.12);
+}
+
+:root[data-theme="konzertsaal"] .central-stage.stage-target,
+:root[data-theme="konzertsaal"] .central-stage.stage-awaiting {
+  background-image: none;
+  box-shadow: inset 0 0 0 1px rgba(138, 31, 51, 0.26), var(--shadow-card);
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] .central-stage.stage-target,
+:root[data-theme="konzertsaal"][data-appearance="dark"] .central-stage.stage-awaiting {
+  box-shadow: inset 0 0 0 1px rgba(244, 170, 181, 0.28), var(--shadow-card);
+}
+
+:root[data-theme="konzertsaal"] .central-stage.stage-wrong {
+  background-image: none;
+  box-shadow: inset 0 0 0 1px rgba(39, 92, 82, 0.24), var(--shadow-card);
+}
+
+:root[data-theme="konzertsaal"][data-appearance="dark"] .central-stage.stage-wrong {
+  box-shadow: inset 0 0 0 1px rgba(136, 208, 190, 0.24), var(--shadow-card);
+}
+
+:root[data-theme="konzertsaal"] .central-stage.stage-celebrate .stage-burst-layer::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: calc(var(--radius-lg) - 2px);
-  z-index: -1;
+  border-radius: inherit;
   pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(ellipse 80% 55% at 30% 10%, rgba(92, 230, 200, 0.24) 0%, transparent 70%),
-    radial-gradient(ellipse 75% 55% at 72% 18%, rgba(185, 150, 255, 0.24) 0%, transparent 70%);
-  transition: opacity 0.45s ease;
+  background: linear-gradient(105deg, rgba(255, 236, 178, 0) 38%, rgba(255, 236, 178, 0.66) 50%, rgba(255, 236, 178, 0) 62%) 120% 0 / 260% 100% no-repeat;
+  animation: concertGoldGlint 760ms cubic-bezier(0.3, 0.8, 0.4, 1) forwards;
 }
 
-:root[data-theme="klangkosmos"] .central-stage.stage-playing {
-  border-color: rgba(92, 230, 200, 0.56);
-  box-shadow: 0 0 28px rgba(92, 230, 200, 0.18), 0 0 42px rgba(185, 150, 255, 0.14), var(--shadow-card);
+:root[data-theme="konzertsaal"][data-appearance="dark"] .central-stage.stage-celebrate .stage-burst-layer::before {
+  background-image: linear-gradient(105deg, rgba(255, 228, 160, 0) 38%, rgba(255, 228, 160, 0.30) 50%, rgba(255, 228, 160, 0) 62%);
 }
 
-:root[data-theme="klangkosmos"] .central-stage.stage-playing::before {
-  border-color: rgba(92, 230, 200, 0.34);
+@keyframes concertGoldGlint {
+  from { background-position: 120% 0; }
+  to { background-position: -20% 0; }
 }
 
-:root[data-theme="klangkosmos"] .central-stage.stage-playing::after {
-  opacity: 1;
+/* Analog-Studio: Frontplatte; beim Abspielen glüht die Bühne wie ein hinterleuchtetes VU-Meter,
+   bei richtiger Antwort blinkt die grüne Signal-LED-Kante auf. */
+:root[data-theme="analogstudio"] .central-stage {
+  background-color: var(--surface-white);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 56%);
+  box-shadow: inset 0 0 0 1px rgba(33, 35, 38, 0.10), inset 0 1px 0 #FFFFFF, var(--shadow-card);
 }
 
-:root[data-theme="klangkosmos"] .central-stage.stage-celebrate {
-  animation: cosmosStarBurst 660ms cubic-bezier(0.22, 1, 0.36, 1);
+:root[data-theme="analogstudio"] .central-stage .stage-sub {
+  letter-spacing: 0.16em;
 }
 
-@keyframes cosmosStarBurst {
+:root[data-theme="analogstudio"] .central-stage.stage-playing {
+  background-color: #FBF0DA;
+  background-image: radial-gradient(ellipse 80% 105% at 50% 118%, rgba(243, 176, 84, 0.42) 0%, rgba(243, 176, 84, 0) 70%);
+  box-shadow: inset 0 0 0 1px rgba(196, 120, 40, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 22px var(--studio-vu-glow);
+}
+
+:root[data-theme="analogstudio"] .central-stage.stage-playing .stage-sub,
+:root[data-theme="analogstudio"] .central-stage.stage-celebrate .stage-sub {
+  color: var(--peach-strong);
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] .central-stage {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0) 56%);
+  box-shadow: inset 0 0 0 1px rgba(239, 238, 235, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-card);
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] .central-stage.stage-playing {
+  background-color: #2A2318;
+  background-image: radial-gradient(ellipse 80% 105% at 50% 118%, rgba(246, 176, 84, 0.30) 0%, rgba(246, 176, 84, 0) 70%);
+  box-shadow: inset 0 0 0 1px rgba(246, 190, 100, 0.34), 0 8px 26px rgba(0, 0, 0, 0.5), 0 0 30px var(--studio-vu-glow);
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] .central-stage.stage-playing .stage-sub,
+:root[data-theme="analogstudio"][data-appearance="dark"] .central-stage.stage-celebrate .stage-sub {
+  color: var(--studio-vu);
+}
+
+:root[data-theme="analogstudio"] .central-stage.stage-target,
+:root[data-theme="analogstudio"] .central-stage.stage-awaiting {
+  background-image: none;
+  box-shadow: inset 0 0 0 1px rgba(234, 106, 44, 0.34), var(--shadow-card);
+}
+
+:root[data-theme="analogstudio"] .central-stage.stage-wrong {
+  background-image: none;
+  box-shadow: inset 0 0 0 1px rgba(44, 79, 114, 0.26), var(--shadow-card);
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] .central-stage.stage-wrong {
+  box-shadow: inset 0 0 0 1px rgba(147, 184, 226, 0.26), var(--shadow-card);
+}
+
+:root[data-theme="analogstudio"] .central-stage.stage-celebrate {
+  animation: studioSignalFlash 640ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes studioSignalFlash {
   0% { transform: scale(1); }
-  36% {
-    transform: scale(1.02);
-    border-color: var(--cosmos-star);
-    box-shadow: 0 0 0 2px rgba(245, 212, 135, 0.35), 0 0 36px rgba(92, 230, 200, 0.48), var(--shadow-float);
+  34% {
+    transform: scale(1.015);
+    box-shadow: inset 0 0 0 2px var(--studio-led), 0 0 0 3px rgba(47, 191, 127, 0.18), 0 0 26px rgba(47, 191, 127, 0.32);
   }
   100% { transform: scale(1); }
 }
 
-:root[data-theme="klangkosmos"] .juice-particle {
-  filter: drop-shadow(0 0 4px currentColor) drop-shadow(0 0 10px currentColor);
+/* Klangkosmos: Glasbühne mit Polarlicht-Kante und eigenem Sternenhimmel;
+   beim Abspielen strömt das Polarlicht durch die Kante, bei richtiger Antwort leuchtet ein Stern auf. */
+:root[data-theme="klangkosmos"] .central-stage {
+  --cosmos-stage-fill: var(--surface-white);
+  --cosmos-stage-edge: linear-gradient(115deg, rgba(124, 243, 214, 0.46) 0%, rgba(143, 196, 255, 0.22) 48%, rgba(185, 160, 255, 0.46) 100%);
+  border: 1px solid transparent;
+  background:
+    var(--cosmos-stars-dust) 19px 7px padding-box,
+    linear-gradient(var(--cosmos-stage-fill), var(--cosmos-stage-fill)) padding-box,
+    var(--cosmos-stage-edge) border-box;
+  background-size: auto, auto, 220% 100%;
+  box-shadow: inset 0 1px 0 rgba(235, 230, 255, 0.06), var(--shadow-card);
 }
 
-/* Kompakte Bühne (wenig Platz in Übungen): Deko zurücknehmen */
-@container exstage (max-height: 94px) {
-  :root[data-theme="konzertsaal"] .central-stage::before,
-  :root[data-theme="mitternacht"] .central-stage::before,
-  :root[data-theme="analogstudio"] .central-stage::before,
-  :root[data-theme="klangkosmos"] .central-stage::before {
-    display: none;
+:root[data-theme="klangkosmos"] .central-stage.stage-playing {
+  --cosmos-stage-fill: #10202A;
+  --cosmos-stage-edge: linear-gradient(115deg, #7CF3D6 0%, #8FC4FF 35%, #B9A0FF 65%, #7CF3D6 100%);
+  box-shadow: 0 0 22px rgba(116, 240, 210, 0.18), 0 0 44px rgba(183, 156, 255, 0.14), var(--shadow-card);
+  animation: cosmosAuroraFlow 3.4s ease-in-out infinite alternate;
+}
+
+:root[data-theme="klangkosmos"] .central-stage.stage-target,
+:root[data-theme="klangkosmos"] .central-stage.stage-awaiting {
+  --cosmos-stage-fill: var(--peach-soft);
+  --cosmos-stage-edge: linear-gradient(115deg, rgba(198, 179, 255, 0.62) 0%, rgba(198, 179, 255, 0.32) 100%);
+}
+
+:root[data-theme="klangkosmos"] .central-stage.stage-wrong {
+  --cosmos-stage-fill: var(--lilac-soft);
+  --cosmos-stage-edge: linear-gradient(115deg, rgba(247, 218, 143, 0.5) 0%, rgba(247, 218, 143, 0.24) 100%);
+}
+
+:root[data-theme="klangkosmos"] .central-stage.stage-celebrate {
+  animation: cosmosStarGlow 680ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cosmosAuroraFlow {
+  from { background-position: 19px 7px, 0 0, 0% 0; }
+  to { background-position: 19px 7px, 0 0, 100% 0; }
+}
+
+@keyframes cosmosStarGlow {
+  0% { transform: scale(1); }
+  36% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 2px rgba(247, 218, 143, 0.36), 0 0 34px rgba(116, 240, 210, 0.42), 0 0 60px rgba(183, 156, 255, 0.24);
   }
-  :root[data-theme="konzertsaal"] .central-stage::after {
-    background-size: 5px 100%, 5px 100%;
+  100% { transform: scale(1); }
+}
+
+/* Leuchtende Partikel im Kosmos */
+:root[data-theme="klangkosmos"] .juice-particle {
+  filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 9px currentColor);
+}
+
+/* Einsing-Bühne: behält ihre Phasen-Pastells (Clean-Design), bekommt aber die Theme-Kante */
+:root[data-theme="konzertsaal"] #viewWarmup .warmup-stage-card {
+  box-shadow: inset 0 0 0 1px var(--concert-gold-line), var(--shadow-card);
+}
+
+:root[data-theme="analogstudio"] #viewWarmup .warmup-stage-card {
+  box-shadow: inset 0 0 0 1px rgba(33, 35, 38, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.7), var(--shadow-card);
+}
+
+:root[data-theme="analogstudio"][data-appearance="dark"] #viewWarmup .warmup-stage-card {
+  box-shadow: inset 0 0 0 1px rgba(239, 238, 235, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-card);
+}
+
+:root[data-theme="klangkosmos"] #viewWarmup .warmup-stage-card {
+  box-shadow: inset 0 0 0 1px rgba(143, 196, 255, 0.2), inset 0 1px 0 rgba(235, 230, 255, 0.06), var(--shadow-card);
+}
+
+/* Weniger Bewegung: Licht bleibt, Bewegung steht */
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="klangkosmos"] body::before,
+  :root[data-theme="klangkosmos"] body::after,
+  :root[data-theme="klangkosmos"] .central-stage.stage-playing,
+  :root[data-theme="klangkosmos"] .central-stage.stage-celebrate,
+  :root[data-theme="analogstudio"] .central-stage.stage-celebrate {
+    animation: none;
+  }
+  :root[data-theme="konzertsaal"] .central-stage.stage-celebrate .stage-burst-layer::before {
+    display: none;
   }
 }
 
 /* ---------- THEME-AUSWAHL: MINI-SZENEN ---------- */
-.theme-preview-item.is-bonus-theme[data-theme-choice="konzertsaal"]::after,
-.theme-preview-item.is-bonus-theme[data-theme-choice="analogstudio"]::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
-
-.theme-preview-item.is-bonus-theme[data-theme-choice="konzertsaal"],
-.theme-preview-item.is-bonus-theme[data-theme-choice="analogstudio"] {
-  padding-top: 0.86rem;
-}
-
-.theme-preview-item.is-bonus-theme[data-theme-choice="konzertsaal"]::after {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 9px;
-  background:
-    linear-gradient(#C89E40, #C89E40) 0 0 / 100% 1.5px no-repeat,
-    radial-gradient(8px 8px at 50% 0, #B83D50 0, #8E2434 55%, #5B1522 92%, transparent 97%) 50% 0 / 16px 9px repeat-x;
-}
-
-.theme-preview-item.is-bonus-theme[data-theme-choice="analogstudio"]::after {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 6px;
-  background:
-    linear-gradient(#C87D2F, #C87D2F) 0 100% / 100% 1.5px no-repeat,
-    repeating-linear-gradient(90deg, #4A2E1B 0 8px, #7B5030 8px 14px, #4A2E1B 14px 16px);
-}
-
 .theme-preview-item.is-bonus-theme[data-theme-choice="mitternacht"] .theme-name::before {
   content: "";
   display: inline-block;
@@ -23414,54 +23400,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   }
 }
 
-/* Szene „Konzertsaal“: Vorhang auf! */
-[data-unlock-theme="konzertsaal"] .theme-unlock-scene {
-  background:
-    radial-gradient(ellipse 36% 14% at 50% 86%, rgba(255, 228, 160, 0.5), transparent 70%),
-    conic-gradient(from 155deg at 50% -18%, transparent 0deg, rgba(255, 228, 160, 0.42) 25deg, transparent 50deg),
-    linear-gradient(180deg, transparent 76%, #6B4423 76%, #3E2513 100%),
-    #1E130D;
-}
-
-[data-unlock-theme="konzertsaal"] .theme-unlock-scene-art {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 22px;
-  z-index: 2;
-  background:
-    linear-gradient(#5E1A20, #872A31) 0 0 / 100% 8px no-repeat,
-    linear-gradient(#E5C26B, #E5C26B) 0 8px / 100% 2px no-repeat,
-    radial-gradient(15px 12px at 50% 0, #B4434B 0, #872A31 55%, #5E1A20 92%, transparent 97%) 50% 10px / 30px 12px repeat-x;
-  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.45));
-}
-
-[data-unlock-theme="konzertsaal"] .theme-unlock-scene::before,
-[data-unlock-theme="konzertsaal"] .theme-unlock-scene::after {
-  top: 0;
-  bottom: 0;
-  width: 51%;
-  z-index: 1;
-  background: repeating-linear-gradient(90deg, #4A1217 0, #872A31 9px, #B4434B 14px, #872A31 19px, #4A1217 27px);
-  box-shadow: 0 0 18px rgba(0, 0, 0, 0.55);
-  animation: concertCurtainOpen 1.5s cubic-bezier(0.65, 0, 0.35, 1) 0.35s both;
-}
-
-[data-unlock-theme="konzertsaal"] .theme-unlock-scene::before {
-  left: 0;
-  border-bottom-right-radius: 40% 14px;
-}
-
-[data-unlock-theme="konzertsaal"] .theme-unlock-scene::after {
-  right: 0;
-  border-bottom-left-radius: 40% 14px;
-}
-
-@keyframes concertCurtainOpen {
-  from { width: 51%; }
-  to { width: 17%; }
-}
-
 /* Szene „Mitternachts-Jazz“: Neonschild geht an */
 [data-unlock-theme="mitternacht"] .theme-unlock-scene {
   background:
@@ -23498,100 +23436,218 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   animation: jazzNeonIgnite 1.6s steps(1, end) 0.7s both;
 }
 
-/* Szene „Analog-Studio“: VU-Meter-Nadel erwacht im warmen Röhrenlicht */
-[data-unlock-theme="analogstudio"] .theme-unlock-scene {
+/* Szene „Konzertsaal“: Saallicht geht aus, ein Spot findet die goldene Lyra */
+[data-unlock-theme="konzertsaal"] .theme-unlock-scene {
   background:
-    radial-gradient(ellipse 68% 64% at 50% 78%, rgba(236, 164, 75, 0.38), transparent 72%),
-    repeating-linear-gradient(90deg, rgba(123, 80, 48, 0.14) 0 10px, transparent 10px 18px),
-    linear-gradient(180deg, #241A13 0%, #140F0C 100%);
+    radial-gradient(ellipse 90% 70% at 50% 118%, rgba(122, 29, 46, 0.6), transparent 72%),
+    linear-gradient(180deg, #1F0F16, #0E0609);
 }
 
-[data-unlock-theme="analogstudio"] .theme-unlock-scene::before {
+[data-unlock-theme="konzertsaal"] .theme-unlock-scene::before {
+  inset: 0;
+  background:
+    radial-gradient(ellipse 30% 11% at 50% 93%, rgba(246, 222, 168, 0.42), transparent 74%),
+    conic-gradient(from 162deg at 50% -24%, transparent 0deg, rgba(246, 222, 168, 0.16) 9deg, rgba(246, 222, 168, 0.3) 18deg, rgba(246, 222, 168, 0.16) 27deg, transparent 36deg);
+  animation: concertUnlockSpot 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+[data-unlock-theme="konzertsaal"] .theme-unlock-scene-art {
+  top: 50%;
   left: 50%;
-  bottom: 14px;
-  width: 144px;
-  height: 72px;
-  margin-left: -72px;
-  border-radius: 144px 144px 0 0;
-  border: 2.5px solid rgba(236, 164, 75, 0.65);
-  border-bottom: none;
-  background: radial-gradient(ellipse 90% 100% at 50% 100%, rgba(255, 224, 168, 0.16), transparent 72%);
-  box-shadow: inset 0 8px 18px rgba(236, 164, 75, 0.22);
+  width: 60px;
+  height: 66px;
+  margin: -37px 0 0 -30px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 44' fill='none' stroke='%23EACB86' stroke-linecap='round' stroke-linejoin='round'%3E %3Cpath stroke-width='2.4' d='M14.5 38C8.5 31 6 21 9.6 13.2C11.2 9.6 9.4 6.4 6 6.6'/%3E %3Cpath stroke-width='2.4' d='M25.5 38C31.5 31 34 21 30.4 13.2C28.8 9.6 30.6 6.4 34 6.6'/%3E %3Cpath stroke-width='2.4' d='M9.4 14.2H30.6'/%3E %3Cpath stroke-width='2.6' d='M12.5 38.4H27.5'/%3E %3Cpath stroke-width='1.1' stroke-opacity='.85' d='M16.3 15.4V37.2M20 15.4V37.2M23.7 15.4V37.2'/%3E %3Ccircle cx='20' cy='14.2' r='1.5' fill='%23EACB86' stroke='none'/%3E %3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 2px rgba(234, 203, 134, 0.7)) drop-shadow(0 0 14px rgba(234, 203, 134, 0.45));
+  animation: concertUnlockLyre 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+/* Goldstaub im Lichtkegel */
+[data-unlock-theme="konzertsaal"] .theme-unlock-scene::after {
+  top: 14px;
+  bottom: 18px;
+  left: 50%;
+  width: 120px;
+  margin-left: -60px;
+  background:
+    radial-gradient(circle 1.3px at 18% 72%, rgba(250, 230, 180, 0.95), transparent),
+    radial-gradient(circle 1px at 31% 34%, rgba(250, 230, 180, 0.8), transparent),
+    radial-gradient(circle 1.5px at 74% 58%, rgba(250, 230, 180, 0.9), transparent),
+    radial-gradient(circle 1px at 84% 26%, rgba(250, 230, 180, 0.7), transparent),
+    radial-gradient(circle 1.2px at 62% 16%, rgba(250, 230, 180, 0.75), transparent),
+    radial-gradient(circle 0.9px at 42% 86%, rgba(250, 230, 180, 0.8), transparent);
+  animation: concertUnlockDust 4.8s ease-in-out 0.9s infinite both;
+}
+
+/* Szene „Analog-Studio“: das VU-Meter leuchtet auf, die Nadel schlägt aus */
+[data-unlock-theme="analogstudio"] .theme-unlock-scene {
+  background:
+    radial-gradient(ellipse 46% 60% at 50% 48%, rgba(246, 221, 166, 0.16), transparent 72%),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.022) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #2B2D30, #161719);
 }
 
 [data-unlock-theme="analogstudio"] .theme-unlock-scene-art {
+  top: 22px;
   left: 50%;
-  bottom: 14px;
-  width: 3px;
-  height: 62px;
-  margin-left: -1.5px;
-  border-radius: 3px;
-  background: linear-gradient(180deg, #EE6C52 0%, #F2B263 45%, #FAF3E8 100%);
-  transform-origin: bottom center;
-  box-shadow: 0 0 10px rgba(236, 164, 75, 0.75);
-  animation: studioVuSweep 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+  width: 150px;
+  height: 88px;
+  margin-left: -75px;
+  overflow: hidden;
+  border-radius: 9px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 150 88' fill='none' stroke-linecap='round'%3E %3Cpath d='M23.0 53.2A70 70 0 0 1 101.2 35.1' stroke='%233A2C1A' stroke-width='1.3'/%3E %3Cpath d='M101.2 35.1A70 70 0 0 1 127.0 53.2' stroke='%23C2410C' stroke-width='3.2'/%3E %3Cpath d='M36.4 65.2A52 52 0 0 1 113.6 65.2' stroke='%233A2C1A' stroke-opacity='.28' stroke-width='.9'/%3E %3Cpath d='M23.0 53.2L30.4 59.9' stroke='%233A2C1A' stroke-width='1.6'/%3E%3Cpath d='M31.9 44.8L35.6 49.6' stroke='%233A2C1A' stroke-width='1.1'/%3E%3Cpath d='M41.1 38.8L44.0 44.0' stroke='%233A2C1A' stroke-width='1.1'/%3E%3Cpath d='M51.1 34.2L54.5 43.6' stroke='%233A2C1A' stroke-width='1.6'/%3E%3Cpath d='M61.6 31.3L62.8 37.2' stroke='%233A2C1A' stroke-width='1.1'/%3E%3Cpath d='M72.6 30.0L72.8 36.0' stroke='%233A2C1A' stroke-width='1.1'/%3E%3Cpath d='M83.5 30.5L82.3 40.4' stroke='%233A2C1A' stroke-width='1.6'/%3E%3Cpath d='M93.1 32.4L91.6 38.2' stroke='%233A2C1A' stroke-width='1.1'/%3E%3Cpath d='M101.2 35.1L97.5 44.4' stroke='%23C2410C' stroke-width='1.6'/%3E%3Cpath d='M108.9 38.8L106.0 44.0' stroke='%23C2410C' stroke-width='1.1'/%3E%3Cpath d='M116.1 43.4L112.6 48.2' stroke='%23C2410C' stroke-width='1.1'/%3E%3Cpath d='M122.7 48.8L118.6 53.2' stroke='%23C2410C' stroke-width='1.1'/%3E%3Cpath d='M127.0 53.2L119.6 59.9' stroke='%23C2410C' stroke-width='1.6'/%3E %3Cpath d='M41.9 68.4h5' stroke='%233A2C1A' stroke-width='1.3'/%3E %3Cpath d='M103.1 68.4h5M105.6 65.9v5' stroke='%23C2410C' stroke-width='1.3'/%3E %3C/svg%3E") center / 100% 100% no-repeat,
+    radial-gradient(ellipse 70% 90% at 50% 100%, #FFF4DA, #F2DCA6 62%, #E3C27E);
+  box-shadow:
+    0 0 0 3px #0D0E0F,
+    0 0 0 4px rgba(255, 255, 255, 0.1),
+    0 0 30px rgba(246, 221, 166, 0.32),
+    inset 0 -14px 20px rgba(150, 95, 20, 0.2),
+    inset 0 2px 6px rgba(60, 35, 5, 0.35);
+  animation: studioUnlockLamp 0.9s steps(1, end) 0.2s both;
 }
 
-[data-unlock-theme="analogstudio"] .theme-unlock-scene::after {
-  left: 50%;
-  bottom: 8px;
-  width: 14px;
-  height: 14px;
-  margin-left: -7px;
+/* Nadel (dreht um einen Punkt unterhalb der Skala, wie im echten VU-Meter) */
+[data-unlock-theme="analogstudio"] .theme-unlock-scene-art::after {
+  content: "";
+  position: absolute;
+  left: 74px;
+  top: 22px;
+  width: 2px;
+  height: 78px;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, #D9561A, #2A1A10 70%);
+  transform-origin: 50% 100%;
+  transform: rotate(10deg);
+  animation: studioUnlockNeedle 2.4s cubic-bezier(0.3, 0.7, 0.4, 1) 0.6s both;
+}
+
+/* Signal-LED neben dem Meter */
+[data-unlock-theme="analogstudio"] .theme-unlock-scene::before {
+  top: 30px;
+  left: calc(50% + 92px);
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: #ECA44B;
-  box-shadow: 0 0 12px rgba(236, 164, 75, 0.8);
+  background: #4FE39B;
+  box-shadow: 0 0 4px #4FE39B, 0 0 12px rgba(79, 227, 155, 0.7);
+  animation: studioUnlockLed 2.4s steps(1, end) 0.6s both;
 }
 
-@keyframes studioVuSweep {
-  0% { transform: rotate(-48deg); }
-  55% { transform: rotate(28deg); }
-  78% { transform: rotate(-6deg); }
-  100% { transform: rotate(16deg); }
+/* Pultkante unten */
+[data-unlock-theme="analogstudio"] .theme-unlock-scene::after {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, #34363A, #222326);
 }
 
-/* Szene „Klangkosmos“: Polarlicht & leuchtender Polarstern */
+/* Szene „Klangkosmos“: ein Stern entsteht im Polarlicht */
 [data-unlock-theme="klangkosmos"] .theme-unlock-scene {
   background:
-    radial-gradient(circle 1.5px at 18% 26%, #F5D487 0, transparent 100%),
-    radial-gradient(circle 1.2px at 82% 24%, #EEF2FF 0, transparent 100%),
-    radial-gradient(circle 1.4px at 74% 72%, #5CE6C8 0, transparent 100%),
-    radial-gradient(circle 1.1px at 26% 78%, #C5A8FF 0, transparent 100%),
-    linear-gradient(180deg, #0D1230 0%, #070916 100%);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='138'%3E%3Ccircle cx='81.4' cy='77.2' r='1.46' fill='%23D6FFF4' fill-opacity='0.76'/%3E%3Ccircle cx='153.9' cy='26.2' r='0.81' fill='%23D6FFF4' fill-opacity='0.55'/%3E%3Ccircle cx='142.7' cy='13.0' r='0.59' fill='%23FFFFFF' fill-opacity='0.52'/%3E%3Ccircle cx='160.3' cy='87.6' r='0.72' fill='%23D6FFF4' fill-opacity='0.69'/%3E%3Ccircle cx='117.7' cy='84.9' r='0.52' fill='%23FFFFFF' fill-opacity='0.63'/%3E%3Ccircle cx='11.4' cy='4.9' r='0.85' fill='%23FFFFFF' fill-opacity='0.61'/%3E%3Ccircle cx='58.7' cy='81.6' r='1.10' fill='%23CDE7FF' fill-opacity='0.82'/%3E%3Ccircle cx='90.0' cy='91.4' r='0.66' fill='%23E6DCFF' fill-opacity='0.46'/%3E%3Ccircle cx='99.2' cy='128.6' r='0.49' fill='%23E6DCFF' fill-opacity='0.43'/%3E%3Ccircle cx='41.3' cy='39.9' r='0.48' fill='%23FFFFFF' fill-opacity='0.46'/%3E%3Ccircle cx='152.4' cy='53.3' r='0.88' fill='%23FFFFFF' fill-opacity='0.39'/%3E%3Ccircle cx='166.9' cy='7.2' r='0.62' fill='%23D6FFF4' fill-opacity='0.47'/%3E%3Ccircle cx='101.9' cy='27.4' r='1.34' fill='%23E6DCFF' fill-opacity='0.63'/%3E%3Ccircle cx='59.9' cy='133.0' r='0.79' fill='%23FFFFFF' fill-opacity='0.35'/%3E%3Ccircle cx='127.3' cy='1.5' r='0.66' fill='%23D6FFF4' fill-opacity='0.37'/%3E%3Ccircle cx='100.7' cy='61.7' r='0.54' fill='%23CDE7FF' fill-opacity='0.47'/%3E%3Ccircle cx='69.1' cy='54.5' r='0.90' fill='%23FFFFFF' fill-opacity='0.41'/%3E%3Ccircle cx='174.8' cy='110.9' r='0.59' fill='%23FFFFFF' fill-opacity='0.38'/%3E%3Ccircle cx='71.0' cy='117.9' r='1.32' fill='%23FFFFFF' fill-opacity='0.61'/%3E%3Ccircle cx='26.3' cy='60.9' r='0.45' fill='%23E6DCFF' fill-opacity='0.63'/%3E%3Ccircle cx='69.5' cy='10.3' r='0.54' fill='%23CDE7FF' fill-opacity='0.31'/%3E%3Ccircle cx='66.4' cy='85.9' r='0.51' fill='%23D6FFF4' fill-opacity='0.63'/%3E%3Ccircle cx='24.4' cy='53.3' r='0.73' fill='%23E6DCFF' fill-opacity='0.66'/%3E%3Ccircle cx='147.2' cy='34.4' r='0.54' fill='%23CDE7FF' fill-opacity='0.57'/%3E%3Ccircle cx='69.9' cy='66.6' r='1.04' fill='%23FFFFFF' fill-opacity='0.64'/%3E%3Ccircle cx='7.0' cy='132.9' r='0.56' fill='%23D6FFF4' fill-opacity='0.40'/%3E%3Ccircle cx='148.3' cy='82.3' r='0.58' fill='%23CDE7FF' fill-opacity='0.67'/%3E%3Ccircle cx='175.9' cy='17.4' r='0.67' fill='%23FFFFFF' fill-opacity='0.41'/%3E%3Ccircle cx='165.1' cy='28.1' r='0.46' fill='%23E6DCFF' fill-opacity='0.46'/%3E%3Ccircle cx='44.8' cy='6.4' r='0.58' fill='%23CDE7FF' fill-opacity='0.34'/%3E%3C/svg%3E") 0 0 / 180px 138px,
+    radial-gradient(ellipse 50% 70% at 78% 20%, rgba(183, 156, 255, 0.24), transparent 70%),
+    radial-gradient(ellipse 60% 70% at 15% 100%, rgba(116, 240, 210, 0.14), transparent 70%),
+    linear-gradient(180deg, #0B0919, #15102E);
 }
 
 [data-unlock-theme="klangkosmos"] .theme-unlock-scene::before {
-  inset: -10%;
-  background:
-    radial-gradient(ellipse 68% 42% at 32% 38%, rgba(92, 230, 200, 0.34), transparent 70%),
-    radial-gradient(ellipse 62% 40% at 70% 56%, rgba(185, 150, 255, 0.36), transparent 70%);
-  animation: cosmosAuroraDrift 10s ease-in-out infinite alternate;
+  top: -30%;
+  bottom: -30%;
+  left: -30%;
+  right: -30%;
+  background: linear-gradient(100deg, transparent 28%, rgba(124, 243, 214, 0.34) 41%, rgba(143, 196, 255, 0.24) 50%, rgba(185, 160, 255, 0.32) 59%, transparent 72%);
+  filter: blur(12px);
+  animation:
+    cosmosUnlockFade 1.6s ease-out both,
+    cosmosUnlockAurora 9s ease-in-out 1.6s infinite alternate;
 }
 
 [data-unlock-theme="klangkosmos"] .theme-unlock-scene-art {
   top: 50%;
   left: 50%;
-  width: 68px;
-  height: 68px;
-  margin: -34px 0 0 -34px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Cpath d='M24 4l4.6 15.4L44 24l-15.4 4.6L24 44l-4.6-15.4L4 24l15.4-4.6L24 4Z' stroke='%23F5D487' stroke-width='2.2' fill='%235CE6C8' fill-opacity='.22' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='24' r='3.6' fill='%23F5D487'/%3E%3C/svg%3E") center / contain no-repeat;
-  filter: drop-shadow(0 0 6px rgba(245, 212, 135, 0.85)) drop-shadow(0 0 18px rgba(92, 230, 200, 0.72));
-  animation: cosmosStarReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+  width: 70px;
+  height: 70px;
+  margin: -35px 0 0 -35px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E %3Cdefs%3E%3ClinearGradient id='g' x1='.25' y1='0' x2='.75' y2='1'%3E%3Cstop offset='.12' stop-color='%236FF5D2'/%3E%3Cstop offset='.5' stop-color='%238FC4FF'/%3E%3Cstop offset='.88' stop-color='%23C2A2FF'/%3E%3C/linearGradient%3E%3C/defs%3E %3Cpath fill='url(%23g)' d='M20 1.5C21.4 13.6 26.4 18.6 38.5 20C26.4 21.4 21.4 26.4 20 38.5C18.6 26.4 13.6 21.4 1.5 20C13.6 18.6 18.6 13.6 20 1.5Z'/%3E %3Cpath fill='%23FFFFFF' fill-opacity='.6' d='M20 12.5C20.4 17.6 22.4 19.6 27.5 20C22.4 20.4 20.4 22.4 20 27.5C19.6 22.4 17.6 20.4 12.5 20C17.6 19.6 19.6 17.6 20 12.5Z'/%3E %3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 2px rgba(124, 243, 214, 0.55)) drop-shadow(0 0 14px rgba(185, 160, 255, 0.5));
+  animation: cosmosUnlockStar 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s both;
 }
 
+/* Lichthof um den neuen Stern */
 [data-unlock-theme="klangkosmos"] .theme-unlock-scene::after {
   top: 50%;
   left: 50%;
-  width: 96px;
-  height: 96px;
-  margin: -48px 0 0 -48px;
+  width: 150px;
+  height: 150px;
+  margin: -75px 0 0 -75px;
   border-radius: 50%;
-  border: 1px dashed rgba(92, 230, 200, 0.45);
+  background: radial-gradient(circle, rgba(143, 196, 255, 0.26), rgba(185, 160, 255, 0.1) 40%, transparent 66%);
+  animation: cosmosUnlockHalo 1.8s ease-out 0.45s both;
 }
 
-@keyframes cosmosStarReveal {
-  from { opacity: 0; transform: scale(0.55) rotate(-24deg); }
-  to { opacity: 1; transform: scale(1) rotate(0deg); }
+@keyframes concertUnlockSpot {
+  0% { opacity: 0; }
+  30% { opacity: 0.55; }
+  100% { opacity: 1; }
+}
+
+@keyframes concertUnlockLyre {
+  0% { opacity: 0; transform: translateY(10px) scale(0.92); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes concertUnlockDust {
+  0% { opacity: 0; transform: translateY(8px); }
+  35% { opacity: 1; }
+  100% { opacity: 0.35; transform: translateY(-10px); }
+}
+
+@keyframes studioUnlockLamp {
+  0% { filter: brightness(0.45); }
+  22% { filter: brightness(1.05); }
+  30% { filter: brightness(0.7); }
+  44%, 100% { filter: brightness(1); }
+}
+
+@keyframes studioUnlockNeedle {
+  0% { transform: rotate(-48deg); }
+  22% { transform: rotate(16deg); }
+  34% { transform: rotate(2deg); }
+  48% { transform: rotate(27deg); }
+  62% { transform: rotate(6deg); }
+  78% { transform: rotate(14deg); }
+  100% { transform: rotate(10deg); }
+}
+
+@keyframes studioUnlockLed {
+  0% { opacity: 0.2; }
+  46% { opacity: 1; background: #FF6A2B; box-shadow: 0 0 4px #FF6A2B, 0 0 12px rgba(255, 106, 43, 0.75); }
+  56%, 100% { opacity: 1; }
+}
+
+@keyframes cosmosUnlockFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cosmosUnlockAurora {
+  from { transform: translateX(-7%) skewY(-6deg); }
+  to { transform: translateX(7%) skewY(-3deg); }
+}
+
+@keyframes cosmosUnlockStar {
+  0% { opacity: 0; transform: scale(0.2) rotate(-60deg); }
+  62% { opacity: 1; transform: scale(1.12) rotate(6deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes cosmosUnlockHalo {
+  0% { opacity: 0; transform: scale(0.3); }
+  55% { opacity: 1; transform: scale(1.08); }
+  100% { opacity: 0.8; transform: none; }
 }
 
 /* Weniger Bewegung: Szenen stehen still im Endzustand */
@@ -23600,26 +23656,11 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   :root[data-theme="mitternacht"] .central-stage.stage-playing,
   :root[data-theme="mitternacht"] .central-stage.stage-playing::before,
   :root[data-theme="mitternacht"] .central-stage.stage-celebrate::before,
-  :root[data-theme="klangkosmos"] body::before,
-  :root[data-theme="klangkosmos"] .central-stage.stage-celebrate,
-  :root[data-theme="analogstudio"] .central-stage.stage-celebrate,
   [data-unlock-theme] .theme-unlock-scene-art,
+  [data-unlock-theme] .theme-unlock-scene-art::after,
   [data-unlock-theme] .theme-unlock-scene::before,
   [data-unlock-theme] .theme-unlock-scene::after {
     animation: none;
-  }
-  :root[data-theme="konzertsaal"] .central-stage::after {
-    transition: none;
-  }
-  :root[data-theme="konzertsaal"] .central-stage.stage-celebrate .stage-burst-layer::before {
-    display: none;
-  }
-  [data-unlock-theme="konzertsaal"] .theme-unlock-scene::before,
-  [data-unlock-theme="konzertsaal"] .theme-unlock-scene::after {
-    width: 17%;
-  }
-  [data-unlock-theme="analogstudio"] .theme-unlock-scene-art {
-    transform: rotate(16deg);
   }
 }
 
