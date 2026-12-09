@@ -29,6 +29,7 @@ class AppState {
       intervalCustomPool: null,      // Optionale manuelle Intervall-Liste (mind. 2 Schlüssel)
       chordDifficulty: 1,
       chordInversionDifficulty: 1,
+      chordRoot: "0",            // Akkordübungen: Grundton – Tonklasse 0–11 als String (Standard "0" = C) oder "random"
       solfegeDifficulty: 1,
       solfegeCustomKey: "C",         // "C", "G", ..., "F" oder "random"
       solfegeCustomTonality: "major",// "major" | "minor"

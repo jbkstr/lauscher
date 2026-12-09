@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Improved**
+- **Choose the root for chord exercises**: chord arpeggios, block chords and chord inversions are no longer fixed to C. Tap the “Root C ▾” badge to pick any of the 12 roots or “Random” (a new root after every task). C stays the default; the choice is remembered and travels with shared exercise links and Practice Mixes. Exams keep their own keys per level.
 - **Intonation Trainer plays the in-tune version**: after a correct “too low” or “too high” answer, the target note is played once more perfectly in tune over the same reference, so you hear the difference right away.
 
 **Fixed**

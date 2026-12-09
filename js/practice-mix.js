@@ -100,6 +100,9 @@ function applyFullExerciseConfigToState(cfg) {
     state.settings.modesRoot = clean.modesRoot || "auto";
     state.settings.modesRootPad = Boolean(clean.modesRootPad);
   }
+  if (CHORD_ROOT_MODES.includes(mode)) {
+    state.settings.chordRoot = clean.chordRoot || "0";
+  }
 
   const hasCustomBpm = Boolean(clean.bpm && clean.bpm >= 55 && doesExerciseModeSupportBpm(mode));
   if (hasCustomBpm) {

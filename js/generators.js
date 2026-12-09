@@ -414,6 +414,9 @@ function generateExercise() {
     state.currentKey = state.settings.melodyKeyMode === "random"
       ? pickRandomAnyKey(state.currentKey)
       : "C";
+  } else if (isChordRootSelectableMode(state.settings.mode) && !state.exam?.active) {
+    // Akkordübungen: wählbarer Grundton (Standard C); Prüfungen bleiben bei den Tonarten der Stufe (keyMode)
+    state.currentKey = resolveChordRootKey(state.currentKey);
   } else if (state.settings.keyMode === "fixed") {
     state.currentKey = "C";
   } else if (state.settings.keyMode === "easy") {
@@ -1583,6 +1586,45 @@ function getModesRootSettingLabel(setting = getModesRootSetting()) {
   return getModesRootDisplayName(MODES_ROOT_MIDI_BY_PC[Number(setting)]);
 }
 
+// ---------- Akkordübungen: wählbarer Grundton ----------
+// Tonklasse → Tonart-Schlüssel aus HARMONIC_DATA.roots (Lage & Schreibweise wie in den Prüfungen)
+const CHORD_ROOT_KEY_BY_PC = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"];
+
+function isChordRootSelectableMode(mode) {
+  return CHORD_ROOT_MODES.includes(mode);
+}
+
+function getChordRootSetting() {
+  const v = String(state.settings.chordRoot ?? "0");
+  return v === "random" || /^(?:[0-9]|1[01])$/.test(v) ? v : "0";
+}
+
+function resolveChordRootKey(prevKey = null) {
+  const setting = getChordRootSetting();
+  if (setting === "random") return pickRandomAnyKey(prevKey);
+  const key = CHORD_ROOT_KEY_BY_PC[Number(setting)];
+  return HARMONIC_DATA.roots[key] ? key : "C";
+}
+
+/** Anzeigename eines Tonart-Schlüssels gemäß Notations-Einstellung (z. B. „Es“/„Eb“, „H“/„B“). */
+function getChordRootKeyDisplayName(key) {
+  const root = HARMONIC_DATA.roots[key] || HARMONIC_DATA.roots.C;
+  return midiToGermanNote(root.midi, FLAT_KEYS.has(key)).replace(/-?\d+$/, "");
+}
+
+function getChordRootSettingLabel(setting = getChordRootSetting()) {
+  if (setting === "random") return tr("Zufall", "Random");
+  return getChordRootKeyDisplayName(CHORD_ROOT_KEY_BY_PC[Number(setting)]);
+}
+
+/** Badge der Akkordübungen: aktueller Grundton als Knopf („Grundton Es ▾“ bzw. „Zufall • Es ▾“). */
+function getChordRootBadgeText(ex) {
+  const rootName = getChordRootKeyDisplayName(ex?.rootKey || state.currentKey);
+  return getChordRootSetting() === "random"
+    ? `${tr("Zufall", "Random")} • ${rootName} ▾`
+    : `${tf("Grundton {root}", "Root {root}", { root: rootName })} ▾`;
+}
+
 function renderModesRootPopover() {
   const pop = document.getElementById("inlineModesRootPopover");
   if (!pop) return;
@@ -1711,6 +1753,44 @@ function renderModesRootPopover() {
         state.settings.intervalCustomScope = btn.dataset.intPopScope;
         state.settings.intervalCustomPool = null;
         refreshCustomIntervalEx();
+      });
+    });
+    return;
+  }
+  if (isChordRootSelectableMode(exType)) {
+    const currentChordRoot = getChordRootSetting();
+    const chordRootOptions = [...Array.from({ length: 12 }, (_, pc) => String(pc)), "random"];
+    const chordRootLabel = tr("Grundton:", "Root:", { fr: "Tonique :", es: "Tónica:", it: "Tonica:", pl: "Dźwięk podstawowy:", tr: "Kök ses:", uk: "Тоніка:", ur: "بنیادی سُر:", ar: "النغمة الأساسية:" });
+    const chordRootHint = tr(
+      "„Zufall“: nach jeder Aufgabe ein neuer Grundton.",
+      "“Random”: a new root after every task.",
+      {
+        fr: "« Aléatoire » : une nouvelle tonique après chaque exercice.",
+        es: "«Aleatorio»: una nueva tónica tras cada ejercicio.",
+        it: "«Casuale»: una nuova tonica dopo ogni esercizio.",
+        pl: "„Losowo”: nowy dźwięk podstawowy po każdym zadaniu.",
+        tr: "“Rastgele”: her sorudan sonra yeni bir kök ses.",
+        uk: "«Випадково»: нова тоніка після кожного завдання.",
+        ur: "„بے ترتیب“: ہر سوال کے بعد نیا بنیادی سُر۔",
+        ar: "«عشوائي»: نغمة أساسية جديدة بعد كل تمرين."
+      }
+    );
+    pop.innerHTML = `
+      <span class="popover-label">${escapeHtml(chordRootLabel)}</span>
+      <div class="popover-pills-row modes-root-pills">
+        ${chordRootOptions.map(opt => `<button type="button" class="popover-pill-btn${opt === currentChordRoot ? " active" : ""}" data-chord-root="${opt}" aria-pressed="${opt === currentChordRoot}">${escapeHtml(getChordRootSettingLabel(opt))}</button>`).join("")}
+      </div>
+      <span class="modes-root-hint">${escapeHtml(chordRootHint)}</span>`;
+    pop.querySelectorAll("[data-chord-root]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        state.settings.chordRoot = btn.dataset.chordRoot;
+        pop.classList.add("hidden");
+        document.getElementById("targetBarBadge")?.classList.remove("chip-open");
+        cancelListenOnlyTimers();
+        stopPlayback();
+        generateExercise();
+        if (state.listenOnly.active) startListenOnlyCycle();
       });
     });
     return;

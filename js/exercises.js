@@ -787,6 +787,7 @@ function syncModesPadButton(btn) {
 }
 
 let _modesRootHintTimer = null;
+let _modesRootHintFlag = "modesRootHintSeen"; // Profil-Flag des gerade gezeigten Hinweises (Modi bzw. Akkorde)
 
 function dismissModesRootHint(markSeen = true) {
   if (_modesRootHintTimer) {
@@ -797,17 +798,18 @@ function dismissModesRootHint(markSeen = true) {
   document.getElementById("modesRootHintBubble")?.remove();
   if (markSeen) {
     if (!state.profile) state.profile = createDefaultProfile();
-    if (!state.profile.modesRootHintSeen) {
-      state.profile.modesRootHintSeen = true;
+    if (!state.profile[_modesRootHintFlag]) {
+      state.profile[_modesRootHintFlag] = true;
       saveUserProfile(state.profile);
     }
   }
 }
 
-function maybeShowModesRootHint(badgeEl) {
+function maybeShowModesRootHint(badgeEl, flagKey = "modesRootHintSeen") {
   if (!badgeEl || typeof document === "undefined") return;
-  if (state.profile?.modesRootHintSeen) return;
+  if (state.profile?.[flagKey]) return;
   if (document.getElementById("modesRootHintBubble")) return;
+  _modesRootHintFlag = flagKey;
   const headerEl = badgeEl.closest?.(".module-header") || badgeEl.parentElement;
   if (!headerEl) return;
 
@@ -1384,8 +1386,9 @@ function renderUI() {
   const badgeEl = document.getElementById("targetBarBadge");
   const isCustomIntervalEx = String(ex.type || "").startsWith("interval-") && ex.type !== "interval-chords" && parseInt(state.settings.intervalDifficulty, 10) === 10 && !state.exam?.active;
   const isCustomSolfegeEx = ex.type === "solfege" && parseInt(state.settings.solfegeDifficulty, 10) === 17 && !state.exam?.active;
+  const isChordRootEx = isChordRootSelectableMode(ex.type) && !state.exam?.active;
   if (badgeEl) {
-    const rootSelectable = (String(ex.type || "").startsWith("modes-") && !state.exam?.active) || isCustomIntervalEx || isCustomSolfegeEx;
+    const rootSelectable = (String(ex.type || "").startsWith("modes-") && !state.exam?.active) || isCustomIntervalEx || isCustomSolfegeEx || isChordRootEx;
     badgeEl.classList.toggle("module-badge-btn", rootSelectable);
     if (rootSelectable) {
       badgeEl.setAttribute("role", "button");
@@ -1395,7 +1398,7 @@ function renderUI() {
         : (isCustomIntervalEx
             ? tr("Grundton & Modus wählen", "Choose root & mode")
             : tr("Grundton wählen", "Choose root", { fr: "Choisir la tonique", es: "Elegir tónica", it: "Scegli tonica", pl: "Wybierz dźwięk podstawowy", tr: "Kök ses seç", uk: "Обрати тоніку", ur: "بنیادی سُر چنیں", ar: "اختر النغمة الأساسية" }));
-      if (!isCustomIntervalEx && !isCustomSolfegeEx) maybeShowModesRootHint(badgeEl);
+      if (!isCustomIntervalEx && !isCustomSolfegeEx) maybeShowModesRootHint(badgeEl, isChordRootEx ? "chordRootHintSeen" : "modesRootHintSeen");
     } else {
       badgeEl.removeAttribute("role");
       badgeEl.removeAttribute("tabindex");
@@ -1814,28 +1817,28 @@ function renderUI() {
   } else if (ex.type === "chord-arp-up") {
     barsGrid.classList.add("cols-1");
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Akkord-Töne", "Chord Notes");
-    if (targetBadgeEl) targetBadgeEl.textContent = tr("Arpeggio ↗", "Arpeggio ↗");
+    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Arpeggio ↗", "Arpeggio ↗") : getChordRootBadgeText(ex);
     document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
       ? getPlainExercisePromptText(ex)
       : tr("Welcher Akkord erklingt?", "Which chord quality do you hear?");
   } else if (ex.type === "chord-arp-down") {
     barsGrid.classList.add("cols-1");
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Akkord-Töne", "Chord Notes");
-    if (targetBadgeEl) targetBadgeEl.textContent = tr("Arpeggio ↘", "Arpeggio ↘");
+    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Arpeggio ↘", "Arpeggio ↘") : getChordRootBadgeText(ex);
     document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
       ? getPlainExercisePromptText(ex)
       : tr("Welcher Akkord erklingt?", "Which chord quality do you hear?");
   } else if (ex.type === "interval-chords") {
     barsGrid.classList.add("cols-1");
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Akkord-Klang", "Chord Voicing");
-    if (targetBadgeEl) targetBadgeEl.textContent = tr("Mehrklang", "Chord");
+    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Mehrklang", "Chord") : getChordRootBadgeText(ex);
     document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
       ? getPlainExercisePromptText(ex)
       : tr("Welcher Akkord erklingt?", "Which chord quality do you hear?");
   } else if (ex.type === "chord-inversions") {
     barsGrid.classList.add("cols-1");
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Basston-Analyse", "Bass Note Check");
-    if (targetBadgeEl) targetBadgeEl.textContent = tr("Umkehrung", "Inversion");
+    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Umkehrung", "Inversion") : getChordRootBadgeText(ex);
     document.getElementById("inputPromptText").textContent = tr("Welcher Akkordton liegt ganz unten im Bass?", "Which chord tone sits lowest in the bass?");
   } else if (isModes) {
     barsGrid.classList.add("cols-2");

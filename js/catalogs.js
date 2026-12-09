@@ -3353,6 +3353,7 @@ function createDefaultProfile() {
     exerciseTutorials: true,
     seenTutorials: [],
     modesRootHintSeen: false,
+    chordRootHintSeen: false,
     cadenceKeyHintSeen: false,
     tuner: {},
     showAchievements: true,
@@ -3449,6 +3450,9 @@ const PRACTICE_LEVEL_KEYS = (() => {
 
 const PRACTICE_PITCH_CLASS_VALUES = Array.from({ length: 12 }, (_, pc) => String(pc));
 
+// Akkordübungen mit wählbarem Grundton (state.settings.chordRoot, Standard "0" = C)
+const CHORD_ROOT_MODES = Object.freeze(["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"]);
+
 // Optionen: Liste = erlaubte Werte, "bool" = Wahrheitswert, RegExp = Format (Feinprüfung später)
 const PRACTICE_OPTION_RULES = {
   cadencePos: ["last", "random"],
@@ -3466,6 +3470,7 @@ const PRACTICE_OPTION_RULES = {
   melodyPulse: "bool",
   modesRootPad: "bool",
   modesRoot: ["auto", "random", ...PRACTICE_PITCH_CLASS_VALUES],
+  chordRoot: ["random", ...PRACTICE_PITCH_CLASS_VALUES],
   rhythmTapReadMode: "bool",
   rhythmTapClick: "bool",
   notationKeyMode: /^[A-Za-z0-9#_-]{1,24}$/,
@@ -3667,6 +3672,10 @@ function sanitizeExerciseConfig(raw, options = {}) {
       out.modesRoot = raw.modesRoot;
     }
     if (raw.modesRootPad === true) out.modesRootPad = true;
+  }
+
+  if (CHORD_ROOT_MODES.includes(mode) && PRACTICE_OPTION_RULES.chordRoot.includes(raw.chordRoot) && raw.chordRoot !== "0") {
+    out.chordRoot = raw.chordRoot;
   }
 
   if (mode.startsWith("notation-") && raw.notationKeyMode) {
@@ -3878,6 +3887,7 @@ function sanitizeUserProfile(raw) {
       ? Array.from(new Set(raw.seenTutorials.filter(k => typeof k === "string" && /^[a-z0-9-]{2,32}$/.test(k)))).slice(0, 32)
       : [],
     modesRootHintSeen: Boolean(raw.modesRootHintSeen),
+    chordRootHintSeen: Boolean(raw.chordRootHintSeen),
     cadenceKeyHintSeen: Boolean(raw.cadenceKeyHintSeen),
     tuner: sanitizeTunerPrefs(raw.tuner),
     showAchievements: raw.showAchievements !== false,
