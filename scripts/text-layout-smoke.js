@@ -1158,7 +1158,9 @@
     ["ok-collapsed", '<div style="max-height:0;overflow:hidden"><p>Eingeklappter Inhalt</p></div>'],
     ["ok-hidden", '<span class="visually-hidden">Nur für Screenreader</span><span style="visibility:hidden">Unsichtbar</span><span style="opacity:0">Durchsichtig</span>'],
     ["ok-hyphen", '<div style="width:70px">Dur-Akkord Moll-Akkord</div>'],
-    ["ok-tall-glyphs", '<div style="overflow:hidden;line-height:1.05;font-size:18px">Ägypten gibt Qualität</div>'],
+    // Knappe, aber ausreichende Zeilenhöhe: Bei Andika passen Ä-Punkte & Unterlängen ab line-height 1.25
+    // (bei 1.05 ragen sie gut 2 px hinaus und werden tatsächlich angeschnitten – das wäre ein echter Befund)
+    ["ok-tall-glyphs", '<div style="overflow:hidden;line-height:1.25;font-size:18px">Ägypten gibt Qualität</div>'],
     ["ok-url", '<div style="width:90px;overflow-wrap:anywhere">https://jbkstr.github.io/lauscher/</div>'],
     ["ok-ellipsis-fits", '<button type="button" style="width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Passt</button>'],
     // Chrome bricht nach einem inline-block vor „)“ um – echte Fehlerquelle bei Akkord-Pillen in Klammern
