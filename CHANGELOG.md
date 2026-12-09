@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.38.1-beta (Build 53) – 2026-12-09
 
 **Improved**
 - **Bonus themes, reimagined**: *Concert Hall*, *Analog Studio* and *Sound Cosmos* have been redesigned from the ground up. Instead of decorations stacked on top of the app, each now has its own carefully balanced palette, fine surface textures and signature details that stay out of the way:
