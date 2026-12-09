@@ -1417,7 +1417,8 @@ function runExerciseTutorialAnswerPhase(ex, groupId, meta, token) {
     });
 
     if (groupId === "melody" || groupId === "melody-dictation") {
-      const slots = (ex.melodySlots || []).slice(0, 5);
+      // Alle Töne vormachen – Melodien haben je nach Vorlage 4–6 Töne über 1–2 Takte
+      const slots = ex.melodySlots || [];
       const stepMs = timing.stepMs;
       const startDelay = timing.answerLeadMs;
       slots.forEach((slot, idx) => {
@@ -2003,14 +2004,15 @@ function enterGuidedActPhase(ex, recipe) {
   view?.classList.add("is-tutorial-guided-act");
 
   if (recipe.guided.mode === "multi-keyboard") {
-    const slots = (ex.melodySlots || []).slice(0, 4);
+    // Proberunde über die ganze Melodie (4–6 Töne, auch im 2. Takt), sonst bliebe der Rest unbeantwortet stehen
+    const slots = ex.melodySlots || [];
     _exTutorial.multiStepState = { index: 0, total: slots.length, subStep: "pitch", slots };
     setupGuidedMultiKeyboardStep(ex, recipe);
     return;
   }
 
   if (recipe.guided.mode === "multi-tiles") {
-    const slots = (ex.rhythmSlots || []).slice(0, 4);
+    const slots = ex.rhythmSlots || [];
     _exTutorial.multiStepState = { index: 0, total: slots.length, slots };
     setupGuidedMultiTileStep(ex, recipe);
     return;
@@ -2197,6 +2199,8 @@ function setupGuidedMultiKeyboardStep(ex, recipe) {
   }
 
   ex.melodyStep = ms.index;
+  // Abzeichen „Ton n / N“ und Eingabezeile zählen in der Proberunde mit
+  if (typeof syncMelodyHeaderAndPromptUI === "function") syncMelodyHeaderAndPromptUI(ex);
   const slot = ms.slots[ms.index];
   const card = document.getElementById(`barCard_${ms.index}`);
   if (card) markTutorialTargetEl(card, ["bar-active"]);

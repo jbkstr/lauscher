@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - **Consistent tempo control in chord arpeggios**: like in the other exercises, the tempo is now set via the BPM chip above the exercise, which opens the slider on tap, instead of a slider that was always shown – leaving more room for the stage.
 
 **Fixed**
+- **Melody demo practice run covers the whole melody**: the guided practice run (and the demo before it) for melodies and melody dictation stopped after 4 (or 5) notes, so notes in the second bar were never shown and the run ended with an unanswered note. It now walks through all 4–6 notes, and the “Note n / N” badge and prompt count along.
 - **More room for the exercise stage on small phones**: on very short portrait screens (e.g. iPhone SE with Safari bars), the option chips above the exercise now stay on one swipeable line instead of wrapping, so long labels (e.g. Arabic, Ukrainian) no longer squeeze the stage – cadences after a wrong answer now keep 83–96 px instead of 35–49 px.
 - **Flat landscape phones**: the compact answer area now really shrinks the docked Lauscher sticker and reference row as intended, so the answer buttons no longer overflow by a few pixels in Arabic (chord arpeggios at 667×300).
 - **Steadier exercise layout**: the tilted Lauscher sticker on the stage no longer makes the automatic layout fitting think the stage overflows, so exercises are not compacted more than needed depending on the sticker’s pose.
