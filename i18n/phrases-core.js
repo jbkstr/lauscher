@@ -8427,6 +8427,16 @@ registerColocatedPhrases({
     tr: "Günlük turun",
     ar: "جولتك اليومية"
   },
+  "Auf Anhieb richtig: {first} von {done}": {
+    fr: "Juste du premier coup : {first} sur {done}",
+    es: "Correctas a la primera: {first} de {done}",
+    it: "Giuste al primo colpo: {first} su {done}",
+    pl: "Dobrze za pierwszym razem: {first} z {done}",
+    uk: "Правильно з першої спроби: {first} з {done}",
+    ur: "پہلی کوشش میں درست: {done} میں سے {first}",
+    tr: "İlk denemede doğru: {done} sorudan {first}",
+    ar: "صحيح من المحاولة الأولى: {first} من {done}"
+  },
   "Trainierte Klänge: {n}": {
     fr: "Sons entraînés : {n}",
     es: "Sonidos entrenados: {n}",

@@ -686,7 +686,7 @@ function buildDailyRoundSummary(r, { completed }) {
       .filter(Boolean))];
     if (titles.length) notes.push(tf("Geübt: {list}", "Practised: {list}", { list: titles.join(", ") }));
   }
-  return { completed, done: r.done, notes, length: r.plan.length };
+  return { completed, done: r.done, firstTry: r.firstTry, notes, length: r.plan.length };
 }
 
 // ---------- Fenster: Start & Abschluss ----------
@@ -818,6 +818,19 @@ function openDailyRoundSummary(summary) {
   if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("happy", false, { slot: "dailyRound" });
   const headline = document.getElementById("dailyRoundSummaryHeadline");
   if (headline) headline.textContent = tf("Trainierte Klänge: {n}", "Sounds trained: {n}", { n: summary.done });
+  // Gesamtstand über alle Teile: Die Hinweise unten loben nur einzelne Teile ohne Fehlversuch
+  // („Aufwärmen: alles auf Anhieb richtig“) – ohne diese Zeile wirkte das, als wäre alles fehlerfrei gewesen.
+  const firstTryEl = document.getElementById("dailyRoundSummaryFirstTry");
+  const hasFirstTry = Number.isFinite(summary.firstTry) && summary.done > 0;
+  if (firstTryEl) {
+    firstTryEl.textContent = hasFirstTry
+      ? tf("Auf Anhieb richtig: {first} von {done}", "Right on the first try: {first} of {done}", {
+          first: summary.firstTry,
+          done: summary.done
+        })
+      : "";
+    firstTryEl.classList.toggle("hidden", !hasFirstTry);
+  }
   const notes = document.getElementById("dailyRoundSummaryNotes");
   if (notes) {
     notes.innerHTML = summary.notes.map(note => `<li>${escapeHtml(note)}</li>`).join("");
@@ -829,7 +842,7 @@ function openDailyRoundSummary(summary) {
   showDailyRoundPane("summary");
   setModalVisibility("dailyRound");
   if (typeof announceForScreenReader === "function") {
-    announceForScreenReader(`${document.getElementById("dailyRoundHeading")?.textContent || ""} ${headline?.textContent || ""}`);
+    announceForScreenReader(`${document.getElementById("dailyRoundHeading")?.textContent || ""} ${headline?.textContent || ""} ${hasFirstTry ? firstTryEl?.textContent || "" : ""}`.trim());
   }
 }
 
