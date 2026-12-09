@@ -701,7 +701,9 @@ const INTERVAL_GERMAN_SYMBOLS = {
   "m7": "k7",
   "M7": "G7",
   "m9": "k9",
-  "M9": "G9"
+  "M9": "G9",
+  "m10": "k10",
+  "M10": "G10"
 };
 
 /**

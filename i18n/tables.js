@@ -1400,6 +1400,28 @@ registerColocatedTables({
       ur: { label: "میجر نائنتھ", short: "میجر 9th" },
       tr: { label: "Büyük Dokuzlu", short: "Büy. 9'lu" },
       ar: { label: "تاسعة كبيرة", short: "تاسعة ك" }
+    },
+    "m10": {
+      en: { label: "Minor 10th", short: "min 10th" },
+      fr: { label: "Dixième mineure", short: "10e min." },
+      es: { label: "Décima menor", short: "10.ª men." },
+      it: { label: "Decima minore", short: "10ª min." },
+      pl: { label: "Decyma mała", short: "10m" },
+      uk: { label: "Мала децима", short: "м. 10" },
+      ur: { label: "مائنر ٹینتھ", short: "مائنر 10th" },
+      tr: { label: "Küçük Onlu", short: "küç. 10'lu" },
+      ar: { label: "عاشرة صغيرة", short: "عاشرة ص" }
+    },
+    "M10": {
+      en: { label: "Major 10th", short: "Maj 10th" },
+      fr: { label: "Dixième majeure", short: "10e maj." },
+      es: { label: "Décima mayor", short: "10.ª may." },
+      it: { label: "Decima maggiore", short: "10ª magg." },
+      pl: { label: "Decyma wielka", short: "10w" },
+      uk: { label: "Велика децима", short: "в. 10" },
+      ur: { label: "میجر ٹینتھ", short: "میجر 10th" },
+      tr: { label: "Büyük Onlu", short: "Büy. 10'lu" },
+      ar: { label: "عاشرة كبيرة", short: "عاشرة ك" }
     }
   },
   chords: {

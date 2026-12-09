@@ -1246,7 +1246,7 @@ function applyPracticeProgressToSettings(practice = state?.profile?.practice, { 
   }
   if (Array.isArray(next.intervalCustomPool) && typeof HARMONIC_DATA === "object") {
     const pool = next.intervalCustomPool.filter(k => Object.prototype.hasOwnProperty.call(HARMONIC_DATA.intervals, k));
-    next.intervalCustomPool = pool.length >= 2 ? pool : null;
+    next.intervalCustomPool = pool.length >= 2 && pool.length <= 8 ? pool : null;
   }
   if (typeof MELODY_RANGE_CONFIG === "object" && next.melodyRange && !MELODY_RANGE_CONFIG[next.melodyRange]) {
     delete next.melodyRange;

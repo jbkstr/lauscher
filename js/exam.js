@@ -257,10 +257,16 @@ function getLauschebaerExamBadge(percent) {
   };
 }
 
+function buildExamCustomIntervalScopeOptionsHtml(scaleId, curScope) {
+  return getIntervalCustomScopeIds(scaleId).map(scope =>
+    `<option value="${escapeHtml(scope)}" ${curScope === scope ? "selected" : ""}>${escapeHtml(getLocalizedIntervalCustomScopeLabel(scope))}</option>`
+  ).join("");
+}
+
 function buildExamCustomIntervalControlsHtml() {
   const curRoot = String(state?.settings?.intervalCustomRoot ?? "random");
   const curScale = String(state?.settings?.intervalCustomScale || "ionian");
-  const curScope = String(state?.settings?.intervalCustomScope || "full");
+  const curScope = getEffectiveIntervalCustomScope(curScale, String(state?.settings?.intervalCustomScope || "full"));
 
   const rootOptions = [
     `<option value="random" ${curRoot === "random" ? "selected" : ""}>${escapeHtml(tr("Zufall (alle 12)", "Random (all 12)"))}</option>`,
@@ -274,9 +280,7 @@ function buildExamCustomIntervalControlsHtml() {
     `<option value="${escapeHtml(scaleId)}" ${curScale === scaleId ? "selected" : ""}>${escapeHtml(getLocalizedIntervalCustomScaleLabel(scaleId))}</option>`
   ).join("");
 
-  const scopeOptions = ["triad", "lower", "upper", "full"].map(scope =>
-    `<option value="${escapeHtml(scope)}" ${curScope === scope ? "selected" : ""}>${escapeHtml(getLocalizedIntervalCustomScopeLabel(scope))}</option>`
-  ).join("");
+  const scopeOptions = buildExamCustomIntervalScopeOptionsHtml(curScale, curScope);
 
   const activePool = getActiveIntervalCustomPool();
   const poolText = activePool.map(k => getLocalizedIntervalDef(k)?.symbol || k).join(" • ");
@@ -633,7 +637,10 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
         state.settings.intervalCustomRoot = sel.value;
       } else if (kind === "scale") {
         state.settings.intervalCustomScale = sel.value;
+        state.settings.intervalCustomScope = getEffectiveIntervalCustomScope(sel.value, state.settings.intervalCustomScope);
         state.settings.intervalCustomPool = null;
+        const scopeSel = container.querySelector('[data-exam-custom-select="scope"]');
+        if (scopeSel) scopeSel.innerHTML = buildExamCustomIntervalScopeOptionsHtml(sel.value, state.settings.intervalCustomScope);
       } else if (kind === "scope") {
         state.settings.intervalCustomScope = sel.value;
         state.settings.intervalCustomPool = null;

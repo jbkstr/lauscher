@@ -484,8 +484,8 @@ function sanitizeHomeworkPayload(raw) {
     }
     if (Array.isArray(raw.intervalCustomPool)) {
       const pool = Array.from(new Set(raw.intervalCustomPool
-        .filter(k => typeof k === "string" && /^[A-Za-z0-9]{2,4}$/.test(k)))).slice(0, 16);
-      if (pool.length >= 2) out.intervalCustomPool = pool;
+        .filter(k => typeof k === "string" && /^[A-Za-z0-9]{2,4}$/.test(k))));
+      if (pool.length >= 2 && pool.length <= 8) out.intervalCustomPool = pool;
     }
   }
 

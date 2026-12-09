@@ -514,6 +514,164 @@ function openPracticeDaySheet(dayKey) {
   }
 }
 
+// ---------- Tages-Überblick: seitlich wischen blättert zwischen den Tagen ----------
+// Der Tagesinhalt folgt dem Finger und rastet beim nächsten bzw. vorigen Tag ein (weit genug oder
+// schnell genug gewischt). Am Rand des Zeitraums federt er nur zurück. Maus bleibt bei den ‹/›-Knöpfen.
+const PRACTICE_DAY_SWIPE_MIN_FRACTION = 0.22;   // Anteil der Breite, ab dem ein langsamer Wisch umblättert
+const PRACTICE_DAY_SWIPE_MIN_VELOCITY = 0.45;   // px/ms, ab dem ein kurzer Wisch umblättert
+const PRACTICE_DAY_SWIPE_EDGE_PX = 24;          // Bildschirmrand bleibt der iOS-Zurück-Geste vorbehalten
+const PRACTICE_DAY_SLIDE_OUT_MS = 150;
+const PRACTICE_DAY_SLIDE_IN_MS = 230;
+let _practiceDaySlideToken = 0;
+let _practiceDaySwipeSuppressClickUntil = 0;
+
+function isPracticeDayMotionReduced() {
+  try {
+    return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  } catch (_) {
+    return false;
+  }
+}
+
+function isPracticeDayRtl() {
+  return document.documentElement?.dir === "rtl";
+}
+
+/** Wisch nach links blättert vor (in RTL zurück) – wie die Lage der ‹/›-Knöpfe. */
+function getPracticeDayStepForSwipe(dx) {
+  return (dx < 0) !== isPracticeDayRtl() ? 1 : -1;
+}
+
+function canStepPracticeDay(step) {
+  const { minKey, maxKey } = getPracticeDayRangeBounds();
+  const next = shiftPracticeDayKey(_practiceDaySheetKey || maxKey, step);
+  return Boolean(next && next >= minKey && next <= maxKey);
+}
+
+/** Wechselt mit Schiebe-Animation zum Nachbartag (step −1/+1). Gibt false zurück, wenn es dort keinen Tag gibt. */
+function stepPracticeDaySheetAnimated(step, opts = {}) {
+  const host = document.getElementById("spacePracticeDaySheet");
+  if (!host || !canStepPracticeDay(step)) return false;
+  const { maxKey } = getPracticeDayRangeBounds();
+  const next = shiftPracticeDayKey(_practiceDaySheetKey || maxKey, step);
+  _practiceDaySheetKey = next;
+  const token = ++_practiceDaySlideToken;
+  const finish = () => {
+    if (typeof opts.afterRender === "function") opts.afterRender();
+  };
+  const body = host.querySelector("[data-day-body]");
+  if (!body || isPracticeDayMotionReduced()) {
+    renderPracticeDaySheet(next);
+    finish();
+    return true;
+  }
+  const width = host.clientWidth || 320;
+  // Vorblättern schiebt den alten Tag zur Seite des „Zurück“-Knopfs hinaus
+  const outSign = (step > 0) !== isPracticeDayRtl() ? -1 : 1;
+  body.style.transition = `transform ${PRACTICE_DAY_SLIDE_OUT_MS}ms ease-in, opacity ${PRACTICE_DAY_SLIDE_OUT_MS}ms ease-in`;
+  body.style.transform = `translateX(${outSign * width}px)`;
+  body.style.opacity = "0";
+  window.setTimeout(() => {
+    if (token !== _practiceDaySlideToken) return;
+    renderPracticeDaySheet(next);
+    const fresh = host.querySelector("[data-day-body]");
+    if (fresh) {
+      fresh.style.transition = "none";
+      fresh.style.transform = `translateX(${-outSign * Math.round(width * 0.35)}px)`;
+      fresh.style.opacity = "0";
+      void fresh.offsetWidth;
+      fresh.style.transition = `transform ${PRACTICE_DAY_SLIDE_IN_MS}ms cubic-bezier(0.22, 1, 0.36, 1), opacity ${PRACTICE_DAY_SLIDE_IN_MS}ms ease-out`;
+      fresh.style.transform = "";
+      fresh.style.opacity = "";
+      window.setTimeout(() => {
+        if (token === _practiceDaySlideToken) fresh.style.transition = "";
+      }, PRACTICE_DAY_SLIDE_IN_MS + 20);
+    }
+    finish();
+  }, PRACTICE_DAY_SLIDE_OUT_MS);
+  return true;
+}
+
+function bindPracticeDaySheetSwipe(host) {
+  if (!host || host.dataset.daySwipeBound === "1") return;
+  host.dataset.daySwipeBound = "1";
+  let drag = null;
+
+  const springBack = (body) => {
+    if (!body) return;
+    body.style.transition = isPracticeDayMotionReduced() ? "none" : "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)";
+    body.style.transform = "";
+  };
+
+  host.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || !e.isPrimary) return;
+    if (e.target?.closest?.("[data-day-step]")) return;
+    const body = host.querySelector("[data-day-body]");
+    if (!body) return;
+    const vw = window.innerWidth || document.documentElement?.clientWidth || 390;
+    if (e.clientX < PRACTICE_DAY_SWIPE_EDGE_PX || e.clientX > vw - PRACTICE_DAY_SWIPE_EDGE_PX) return;
+    drag = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      lastX: e.clientX,
+      lastT: e.timeStamp,
+      vx: 0,
+      engaged: false,
+      body,
+      width: host.clientWidth || 320
+    };
+  });
+
+  host.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.startX;
+    const dy = e.clientY - drag.startY;
+    if (!drag.engaged) {
+      if (Math.abs(dy) > 10 && Math.abs(dy) >= Math.abs(dx)) {
+        drag = null; // senkrecht: normales Scrollen
+        return;
+      }
+      if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      drag.engaged = true;
+      _practiceDaySlideToken++; // laufende Blätter-Animation abbrechen
+      try { host.setPointerCapture(e.pointerId); } catch (_) {}
+      drag.body.style.transition = "none";
+      drag.body.style.opacity = "";
+    }
+    const dt = Math.max(1, e.timeStamp - drag.lastT);
+    drag.vx = 0.7 * ((e.clientX - drag.lastX) / dt) + 0.3 * drag.vx;
+    drag.lastX = e.clientX;
+    drag.lastT = e.timeStamp;
+    // Am Rand des Zeitraums nur gedämpft mitziehen
+    const shown = canStepPracticeDay(getPracticeDayStepForSwipe(dx)) ? dx : dx * 0.28;
+    drag.body.style.transform = `translateX(${shown}px)`;
+  });
+
+  const endDrag = (e, cancelled) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const cur = drag;
+    drag = null;
+    if (!cur.engaged) return;
+    _practiceDaySwipeSuppressClickUntil = Date.now() + 350;
+    const dx = e.clientX - cur.startX;
+    const far = Math.abs(dx) > cur.width * PRACTICE_DAY_SWIPE_MIN_FRACTION;
+    const fast = Math.abs(cur.vx) > PRACTICE_DAY_SWIPE_MIN_VELOCITY && Math.sign(cur.vx) === Math.sign(dx);
+    if (!cancelled && (far || fast) && stepPracticeDaySheetAnimated(getPracticeDayStepForSwipe(dx))) return;
+    springBack(cur.body);
+  };
+  host.addEventListener("pointerup", (e) => endDrag(e, false));
+  host.addEventListener("pointercancel", (e) => endDrag(e, true));
+
+  // Nach einem Wisch keinen versehentlichen Tipp auf eine Zeile auslösen
+  host.addEventListener("click", (e) => {
+    if (Date.now() < _practiceDaySwipeSuppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  }, true);
+}
+
 function renderPracticeDaySheet(dayKeyOverride = null) {
   const host = document.getElementById("spacePracticeDaySheet");
   if (!host) return;
@@ -754,15 +912,15 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
     `;
   }
 
-  host.innerHTML = `${stepperHtml}${bodyHtml}`;
+  host.innerHTML = `${stepperHtml}<div class="practice-day-body" data-day-body>${bodyHtml}</div>`;
+  bindPracticeDaySheetSwipe(host);
 
   host.querySelectorAll("[data-day-step]").forEach(btn => {
     btn.addEventListener("click", () => {
-      const next = shiftPracticeDayKey(key, Number(btn.dataset.dayStep) || 0);
-      if (next && next >= minKey && next <= maxKey) {
-        renderPracticeDaySheet(next);
-        host.querySelector(`[data-day-step="${btn.dataset.dayStep}"]:not([disabled])`)?.focus();
-      }
+      const dir = btn.dataset.dayStep;
+      stepPracticeDaySheetAnimated(Number(dir) || 0, {
+        afterRender: () => host.querySelector(`[data-day-step="${dir}"]:not([disabled])`)?.focus()
+      });
     });
   });
 

@@ -2514,7 +2514,7 @@ const CATEGORY_HELP_GUIDES = {
         <li><strong>Obere Hälfte 5–8 (Stufe 3 in Dur / Moll 3):</strong> Der obere Tetrachord mit 4 Intervallen: reine Quinte (<code>P5</code>), große bzw. kleine Sexte (<code>M6</code> / <code>m6</code>), große bzw. kleine Septime (<code>M7</code> / <code>m7</code>) und Oktave (<code>P8</code>).</li>
         <li><strong>Ganze Tonleiter (Stufe 4 Dur-Tonleiter / Moll 4 Moll-Tonleiter):</strong> Alle 8 diatonischen Intervalle vom Ausgangston bis zur Oktave in Dur bzw. natürlichem Moll.</li>
         <li><strong>Stufe 5 – Chromatisch:</strong> Alle 15 Intervalle von der Prime bis zur großen None (<code>M9</code>) inklusive sämtlicher kleiner/großer Intervalle und Tritonus (<code>TT</code>).</li>
-        <li><strong>Freie Tonart &amp; Modi (Eigenes Intervall-Training):</strong> Wähle einen festen <strong>Grundton</strong> (<code>C</code> bis <code>H</code>) oder <strong>Zufall</strong>, eine <strong>Tonleiter bzw. Kirchentonart</strong> (<em>Dur/Ionisch</em>, <em>Natürlich/Harmonisch/Melodisch Moll</em>, <em>Dorisch</em>, <em>Phrygisch</em>, <em>Lydisch</em>, <em>Mixolydisch</em>, <em>Lokrisch</em>, <em>Chromatisch</em>), den <strong>Umfang</strong> (<em>Einsteiger</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>) oder schalte einzelne Intervalle frei an und aus – auf der Auswahlseite sowie live in der Übung über das Badge oben rechts.</li>
+        <li><strong>Freie Tonart &amp; Modi (Eigenes Intervall-Training):</strong> Wähle einen festen <strong>Grundton</strong> (<code>C</code> bis <code>H</code>) oder <strong>Zufall</strong>, eine <strong>Tonleiter bzw. Kirchentonart</strong> (<em>Dur/Ionisch</em>, <em>Natürlich/Harmonisch/Melodisch Moll</em>, <em>Dorisch</em>, <em>Phrygisch</em>, <em>Lydisch</em>, <em>Mixolydisch</em>, <em>Lokrisch</em>, <em>Chromatisch</em>), den <strong>Umfang</strong> (<em>Einsteiger</em>, <em>1–4</em>, <em>5–8</em>, <em>1–8</em>) oder stelle dir 2 bis 8 Intervalle selbst zusammen – von der Prime bis zur großen Dezime (<code>M10</code>). Grundton, Tonleiter und Umfang lassen sich auch live in der Übung über das Badge oben rechts wechseln.</li>
       </ul>
 
       <h3>Wie die Intervall-Kürzel funktionieren</h3>
@@ -4683,6 +4683,7 @@ function getLocalizedCategoryHelpGuide(categoryKey) {
   }
   const m3 = formatIntervalSymbol("M3");
   const m9 = formatIntervalSymbol("M9");
+  const m10 = formatIntervalSymbol("M10");
   return {
     ...guide,
     sections: guide.sections
@@ -4694,6 +4695,8 @@ function getLocalizedCategoryHelpGuide(categoryKey) {
       .replace("Neuvième majeure (<code>M9</code>)", `Neuvième majeure (<code>${m9}</code>)`)
       .replace("Велика терція (<code>M3</code>)", `Велика терція (<code>${m3}</code>)`)
       .replace("Великої нони (<code>M9</code>)", `Великої нони (<code>${m9}</code>)`)
+      .replace("großen Dezime (<code>M10</code>)", `großen Dezime (<code>${m10}</code>)`)
+      .replace("major 10th (<code>M10</code>)", `major 10th (<code>${m10}</code>)`)
   };
 }
 

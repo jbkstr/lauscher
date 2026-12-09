@@ -1189,7 +1189,7 @@ function getValidOctaveShifts(keyboardMidi, minMidi = 45, maxMidi = 84) {
 
 // Tonnamen-Tabellen, midiToNote & midiToGermanNote liegen zentral in js/music-utils.js
 const FLAT_KEYS = new Set(["F", "Bb", "Eb", "Ab", "Db"]);
-const MINOR_INTERVAL_KEYS = new Set(["m2", "m3", "m6", "m7", "m9"]);
+const MINOR_INTERVAL_KEYS = new Set(["m2", "m3", "m6", "m7", "m9", "m10"]);
 
 const HARMONIC_DATA = {
   roots: {
@@ -1252,7 +1252,10 @@ const HARMONIC_DATA = {
     "M7": { symbol: "M7", label: "Große Septime",   short: "gr. Sept.", semitones: 11 },
     "P8": { symbol: "P8", label: "Reine Oktave",    short: "Oktave",    semitones: 12 },
     "m9": { symbol: "m9", label: "Kleine None",     short: "kl. None",  semitones: 13 },
-    "M9": { symbol: "M9", label: "Große None",      short: "gr. None",  semitones: 14 }
+    "M9": { symbol: "M9", label: "Große None",      short: "gr. None",  semitones: 14 },
+    // Dezimen nur im eigenen Intervall-Training (INTERVAL_CUSTOM_ONLY_KEYS in js/generators.js)
+    "m10": { symbol: "m10", label: "Kleine Dezime", short: "kl. Dezime", semitones: 15 },
+    "M10": { symbol: "M10", label: "Große Dezime",  short: "gr. Dezime", semitones: 16 }
   },
 
   chords: {

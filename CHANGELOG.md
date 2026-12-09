@@ -4,7 +4,13 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- **Tenths in the Custom Interval Trainer**: under *Intervals → Custom Key & Modes* you can now also pick the minor and major 10th (`m10`/`M10`) – a first for the app. The fixed levels stay at unison to major 9th.
+
 **Improved**
+- **Swipe through your practice days**: in the day overview (*My Account → tap a calendar day*) you can now swipe sideways to move between days. The day follows your finger and snaps to the previous or next day; the ‹/› buttons still work and now slide too.
+- **Custom Interval Trainer: 2 to 8 intervals**: a custom set now holds at most 8 intervals (counter shows e.g. `5/8`, further intervals are dimmed until you deselect one). For the chromatic scale the “Full Scale” range is no longer offered; saved sets with more than 8 intervals fall back to the chosen scale.
+- **Intonation Trainer plays the in-tune version**: after a correct “too low” or “too high” answer, the target note is played once more perfectly in tune over the same reference, so you hear the difference right away.
 - **Intonation Trainer plays the in-tune version**: after a correct “too low” or “too high” answer, the target note is played once more perfectly in tune over the same reference, so you hear the difference right away.
 
 **Fixed**

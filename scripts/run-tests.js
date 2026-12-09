@@ -1606,6 +1606,52 @@ runTest("Intonations-Trainer (intonation): Generator, reine Verhältnisse & Cent
   }
 });
 
+runTest("Eigenes Intervall-Training: Dezimen nur dort, höchstens 8 Intervalle", () => {
+  const prev = {
+    pool: appState.settings.intervalCustomPool,
+    scale: appState.settings.intervalCustomScale,
+    scope: appState.settings.intervalCustomScope
+  };
+  try {
+    // Feste Stufen bleiben bei Prime bis großer None
+    const lvl5 = Array.from(sb.getIntervalPoolForLevel(5));
+    assert.equal(lvl5.length, 15);
+    assert.ok(!lvl5.includes("m10") && !lvl5.includes("M10"), "Stufe 5 ohne Dezimen");
+    assert.equal(getLex("HARMONIC_DATA").intervals.m10.semitones, 15);
+    assert.equal(getLex("HARMONIC_DATA").intervals.M10.semitones, 16);
+
+    // Eigene Auswahl mit Dezimen
+    appState.settings.intervalCustomPool = ["P1", "P8", "m10", "M10"];
+    assert.deepEqual(Array.from(sb.getActiveIntervalCustomPool()), ["P1", "P8", "m10", "M10"]);
+
+    // Mehr als 8 → zurück zur Tonleiter
+    appState.settings.intervalCustomScale = "ionian";
+    appState.settings.intervalCustomScope = "full";
+    appState.settings.intervalCustomPool = ["P1", "m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6"];
+    assert.equal(sb.getActiveIntervalCustomPool().length, 8);
+
+    // Chromatisch: „ganze Tonleiter“ entfällt, kein Umfang liefert mehr als 8
+    appState.settings.intervalCustomPool = null;
+    appState.settings.intervalCustomScale = "chromatic";
+    assert.ok(!sb.getIntervalCustomScopeIds("chromatic").includes("full"));
+    assert.equal(sb.getEffectiveIntervalCustomScope("chromatic", "full"), "lower");
+    for (const scale of Object.keys(getLex("INTERVAL_SCALE_PRESETS"))) {
+      for (const scope of ["triad", "lower", "upper", "full"]) {
+        const n = sb.getIntervalCustomDefaultPool(scale, scope).length;
+        assert.ok(n >= 2 && n <= 8, `${scale}/${scope}: ${n} Intervalle`);
+      }
+    }
+
+    // Gespeicherte Auswahl: 2–8 gültig, mehr fliegt raus
+    assert.deepEqual(Array.from(sb.sanitizePracticeProgress({ intervalCustomPool: ["P1", "M10"] }).intervalCustomPool), ["P1", "M10"]);
+    assert.equal(sb.sanitizePracticeProgress({ intervalCustomPool: ["P1", "m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6"] }).intervalCustomPool, undefined);
+  } finally {
+    appState.settings.intervalCustomPool = prev.pool;
+    appState.settings.intervalCustomScale = prev.scale;
+    appState.settings.intervalCustomScope = prev.scope;
+  }
+});
+
 // =====================================================
 // 6. Profil-Sicherung: Übungsstand, Prüfungsverlauf & Meilensteine
 // =====================================================

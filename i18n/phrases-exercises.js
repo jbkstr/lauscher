@@ -5024,15 +5024,25 @@ registerColocatedPhrases({
     tr: "3. Aralık / Kesit:",
     ar: "3. النطاق / القسم:"
   },
-  "4. Aktive Intervalle (antippen zum An-/Abwählen, mind. 2):": {
-    fr: "4. Intervalles actifs (touchez pour activer/désactiver, min. 2) :",
-    es: "4. Intervalos activos (toca para activar/desactivar, mín. 2):",
-    it: "4. Intervalli attivi (tocca per attivare/disattivare, min. 2):",
-    pl: "4. Aktywne interwały (dotknij, aby włączyć/wyłączyć, min. 2):",
-    uk: "4. Активні інтервали (торкнися, щоб увімкнути/вимкнути, мін. 2):",
-    ur: "4. فعال انٹرولز (منتخب یا غیر منتخب کرنے کے لیے ٹیپ کریں، کم از کم 2):",
-    tr: "4. Aktif aralıklar (seçmek/kaldırmak için dokun, en az 2):",
-    ar: "4. المسافات المفعّلة (انقر للتفعيل أو الإلغاء، بحد أدنى 2):"
+  "4. Aktive Intervalle (antippen zum An-/Abwählen, 2 bis 8):": {
+    fr: "4. Intervalles actifs (touchez pour activer/désactiver, de 2 à 8) :",
+    es: "4. Intervalos activos (toca para activar/desactivar, de 2 a 8):",
+    it: "4. Intervalli attivi (tocca per attivare/disattivare, da 2 a 8):",
+    pl: "4. Aktywne interwały (dotknij, aby włączyć/wyłączyć, od 2 do 8):",
+    uk: "4. Активні інтервали (торкнися, щоб увімкнути/вимкнути, від 2 до 8):",
+    ur: "4. فعال انٹرولز (منتخب یا غیر منتخب کرنے کے لیے ٹیپ کریں، 2 سے 8 تک):",
+    tr: "4. Aktif aralıklar (seçmek/kaldırmak için dokun, 2 ile 8 arası):",
+    ar: "4. المسافات المفعّلة (انقر للتفعيل أو الإلغاء، من 2 إلى 8):"
+  },
+  "Höchstens {n} Intervalle gleichzeitig – wähle erst eines ab.": {
+    fr: "{n} intervalles au maximum à la fois – désactive d’abord un intervalle.",
+    es: "Como máximo {n} intervalos a la vez: desactiva uno primero.",
+    it: "Al massimo {n} intervalli alla volta – prima disattivane uno.",
+    pl: "Maksymalnie {n} interwałów naraz – najpierw odznacz jeden.",
+    uk: "Щонайбільше {n} інтервалів одночасно – спершу вимкни один.",
+    ur: "ایک وقت میں زیادہ سے زیادہ {n} انٹرولز – پہلے ایک غیر منتخب کریں۔",
+    tr: "Aynı anda en fazla {n} aralık – önce birini kaldır.",
+    ar: "{n} مسافات كحد أقصى في وقت واحد – ألغِ واحدة أولًا."
   },
   "Frei": {
     fr: "Libre",
