@@ -4425,6 +4425,42 @@ runTest("practiceDayLog: protokollieren, begrenzen und bereinigen", () => {
   assert.deepEqual(Array.from(clean["2026-12-06"].modes.cadence), [3, 3]);
   assert.equal(clean["2026-12-06"].warmups, 2);
   assert.equal(clean["2026-12-06"].dailyRound, true);
+
+  // Bruchteile „auf Anhieb“ (Melodie mit einzelnen falschen Tönen) bleiben auf 2 Stellen erhalten
+  const partial = sb.sanitizePracticeDayLog({ "2026-12-07": { modes: { melody: [3, 1.6667] } } });
+  assert.deepEqual(Array.from(partial["2026-12-07"].modes.melody), [3, 1.67]);
+});
+
+runTest("Melodie: Teilwertung pro Ton im Tages-Überblick", () => {
+  const slots = (n) => Array.from({ length: n }, () => ({}));
+  const melody = { type: "melody", melodySlots: slots(4), melodyStep: 0 };
+  assert.equal(sb.getExerciseFirstTryCredit(melody), 1);
+
+  // Zweiter Ton zweimal falsch, Rest auf Anhieb → 3 von 4 Tönen
+  melody.melodyStep = 1;
+  sb.resetExerciseStreakOnAttempt(melody);
+  sb.resetExerciseStreakOnAttempt(melody);
+  assert.equal(melody.hadWrongAttempt, true);
+  assert.equal(sb.getExerciseFirstTryCredit(melody), 0.75);
+  melody.melodyStep = 3;
+  sb.resetExerciseStreakOnAttempt(melody);
+  assert.equal(sb.getExerciseFirstTryCredit(melody), 0.5);
+
+  const dictation = { type: "rhythm-dictation", rhythmSlots: slots(4), rhythmStep: 2 };
+  sb.resetExerciseStreakOnAttempt(dictation);
+  assert.equal(sb.getExerciseFirstTryCredit(dictation), 0.75);
+
+  // Einteilige Aufgaben bleiben bei 0 nach einem Fehlversuch
+  const single = { type: "interval-melodic" };
+  sb.resetExerciseStreakOnAttempt(single);
+  assert.equal(sb.getExerciseFirstTryCredit(single), 0);
+
+  const stats = sb.createDefaultAchievementsData().stats;
+  const ts = new Date(2026, 11, 7, 9, 0).getTime();
+  sb.addPracticeDayLogEntry(stats, { mode: "melody", firstTry: false, firstTryCredit: 0.75 }, ts);
+  sb.addPracticeDayLogEntry(stats, { mode: "melody", firstTry: true }, ts);
+  sb.addPracticeDayLogEntry(stats, { mode: "melody", firstTry: false }, ts);
+  assert.deepEqual(Array.from(stats.practiceDayLog[sb.getLocalDateKey(ts)].modes.melody), [3, 1.75]);
 });
 
 runTest("Raumklang-Standardwerte (Natürlich & Konzertsaal) + einmalige Migration", () => {

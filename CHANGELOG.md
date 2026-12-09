@@ -8,6 +8,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - **Intonation Trainer plays the in-tune version**: after a correct “too low” or “too high” answer, the target note is played once more perfectly in tune over the same reference, so you hear the difference right away.
 
 **Fixed**
+- **Fairer first-try rate for melodies**: in the day overview of the practice calendar, a melody with one wrong note out of four now counts as 75 % instead of 0 %. Each note (and each beat in rhythm dictation) is scored on its own.
 - **More room for the exercise stage on small phones**: on very short portrait screens (e.g. iPhone SE with Safari bars), the option chips above the exercise now stay on one swipeable line instead of wrapping, so long labels (e.g. Arabic, Ukrainian) no longer squeeze the stage – cadences after a wrong answer now keep 83–96 px instead of 35–49 px.
 - **Flat landscape phones**: the compact answer area now really shrinks the docked Lauscher sticker and reference row as intended, so the answer buttons no longer overflow by a few pixels in Arabic (chord arpeggios at 667×300).
 - **Steadier exercise layout**: the tilted Lauscher sticker on the stage no longer makes the automatic layout fitting think the stage overflows, so exercises are not compacted more than needed depending on the sticker’s pose.
