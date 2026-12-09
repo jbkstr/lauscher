@@ -532,6 +532,10 @@ function sanitizeHomeworkPayload(raw) {
     if (raw.modesRootPad === true) out.modesRootPad = true;
   }
 
+  if (CHORD_ROOT_MODES.includes(mode) && PRACTICE_OPTION_RULES.chordRoot.includes(raw.chordRoot) && raw.chordRoot !== "0") {
+    out.chordRoot = raw.chordRoot;
+  }
+
   if (isNotationMode(mode) && raw.notationKeyMode) {
     const nkm = typeof normalizeNotationKeyMode === "function"
       ? normalizeNotationKeyMode(raw.notationKeyMode)
@@ -578,6 +582,7 @@ function buildHomeworkPayloadFromCurrentExercise() {
     rhythmTapClick: s.rhythmTapClick,
     modesRoot: s.modesRoot,
     modesRootPad: s.modesRootPad,
+    chordRoot: s.chordRoot,
     notationKeyMode: isNotationMode(mode) ? s.notationKeyMode : "none",
     singIntervalDirection: s.singIntervalDirection,
     midiIntervalDirection: s.midiIntervalDirection
@@ -638,6 +643,7 @@ function encodeHomeworkHash(payload) {
   if (clean.rhythmTapClick === false) params.set("rtc", "0");
   if (clean.modesRoot) params.set("mr", clean.modesRoot);
   if (clean.modesRootPad) params.set("mpd", "1");
+  if (clean.chordRoot) params.set("cr", clean.chordRoot);
   if (clean.notationKeyMode) params.set("nkm", clean.notationKeyMode);
   if (clean.singIntervalDirection) params.set("sdr", clean.singIntervalDirection);
   if (clean.midiIntervalDirection) params.set("mdr", clean.midiIntervalDirection);
@@ -707,6 +713,7 @@ function parseHomeworkHash(hashStr) {
     rhythmTapClick: params.has("rtc") ? params.get("rtc") !== "0" : undefined,
     modesRoot: params.get("mr") || undefined,
     modesRootPad: params.get("mpd") === "1" ? true : undefined,
+    chordRoot: params.get("cr") || undefined,
     notationKeyMode: params.get("nkm") || undefined,
     singIntervalDirection: params.get("sdr") || undefined,
     midiIntervalDirection: params.get("mdr") || undefined
@@ -813,6 +820,9 @@ function formatHomeworkSummaryChips(hw) {
     }
     if (hw.modesRootPad) chips.push(tr("Grundton-Fläche", "Root drone"));
   }
+  if (CHORD_ROOT_MODES.includes(hw.mode) && hw.chordRoot && hw.chordRoot !== "0") {
+    chips.push(hw.chordRoot === "random" ? tr("Grundton: Zufall", "Root: Random") : tf("Grundton: {n}", "Root: {n}", { n: getHomeworkPitchClassName(hw.chordRoot) }));
+  }
   if (hw.singIntervalDirection === "down" || hw.midiIntervalDirection === "down") {
     chips.push(tr("Abwärts", "Descending"));
   } else if (hw.singIntervalDirection === "mixed" || hw.midiIntervalDirection === "mixed") {
@@ -899,6 +909,9 @@ function applyHomeworkConfigAndLaunch(hw) {
   if (mode.startsWith("modes-")) {
     state.settings.modesRoot = clean.modesRoot || "auto";
     state.settings.modesRootPad = Boolean(clean.modesRootPad);
+  }
+  if (CHORD_ROOT_MODES.includes(mode)) {
+    state.settings.chordRoot = clean.chordRoot || "0";
   }
 
   const hasCustomBpm = Boolean(clean.bpm && clean.bpm >= 55);
