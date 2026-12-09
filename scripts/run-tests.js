@@ -677,7 +677,13 @@ runTest("Stand pro Stufe: Schlüssel passend zu den Stufen-Knöpfen, zählen & s
     [{ launchProd: "prod-soundstage", prodLvl: "4" }, s => s.setProdLevel("prod-soundstage", 4)],
     [{ launchModes: "modes-cadence", modesLvl: "2" }, s => s.setModesLevel("modes-cadence", 2)],
     [{ launchModes: "midi-scale", modesLvl: "3" }, s => { s.setMode("midi-scale"); s.setMidiPlayLevel("midi-scale", 3); }],
-    [{ launchNotation: "notation-grand", notationLvl: "5" }, s => { s.setNotationKeyMode("none"); s.setNotationLevel("notation-grand", 5); }]
+    [{ launchNotation: "notation-grand", notationLvl: "5" }, s => { s.setNotationKeyMode("none"); s.setNotationLevel("notation-grand", 5); }],
+    // Notenlesen mit Generalvorzeichen: je Tonart-Gruppe, Einzeltonart zählt zu ihrer Gruppe
+    [{ launchNotation: "notation-treble", notationLvl: "2", notationKeygroup: "easy" }, s => { s.setNotationKeyMode("D"); s.setNotationLevel("notation-treble", 2); }],
+    [{ launchNotation: "notation-chords", notationLvl: "3", notationKeygroup: "hard" }, s => { s.setNotationKeyMode("hard"); s.setNotationLevel("notation-chords", 3); }],
+    [{ launchNotationKey: "key_all", notationMode: "notation-bass", notationLvl: "3", notationKeymodeLaunch: "all" }, s => s.setNotationLevel("notation-bass", 3, "all")],
+    // Symbole kennen keine Tonart
+    [{ launchNotation: "notation-symbols", notationLvl: "4" }, s => { s.setNotationKeyMode("medium"); s.setNotationLevel("notation-symbols", 4); }]
   ];
   for (const [dataset, apply] of cases) {
     apply(appState);
@@ -758,6 +764,16 @@ runTest("Stufen-Marker: geübt, sicher ab 17/20 an 2 Tagen, Rückschritt erst un
     solve(key, 19);
     assert.equal(sb.getPracticeNodeStats(key).days, 1);
     assert.equal(sb.getPracticeNodeStatus(key), "started", "2-Tage-Regel");
+    // Ring: bis auf den zweiten Übungstag alles erfüllt → knapp vor voll, Text nennt den fehlenden Tag
+    const ring = sb.getNodeMasteryProgress(sb.getPracticeNodeStats(key));
+    assert.equal(ring.remaining, 0);
+    assert.equal(ring.pct, 90);
+    // Fünf gelöste, alle auf Anhieb: noch mind. 15 (20 gelöst nötig), Ring zu 25 %
+    const early = sb.getNodeMasteryProgress({ solved: 5, recentFirstTry: 5, days: 1 });
+    assert.equal(early.remaining, 15);
+    assert.equal(early.pct, 25);
+    // Volles Fenster mit nur 12 auf Anhieb: noch mind. 5 richtige
+    assert.equal(sb.getNodeMasteryProgress({ solved: 30, recentFirstTry: 12, days: 3 }).remaining, 5);
     // Am nächsten Tag reicht eine weitere gelöste Aufgabe
     day += 1;
     solve(key, 1);

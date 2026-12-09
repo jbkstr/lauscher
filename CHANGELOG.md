@@ -6,8 +6,12 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - **Intonation Trainer plays the in-tune version**: after a correct “too low” or “too high” answer, the target note is played once more perfectly in tune over the same reference, so you hear the difference right away.
+- **Level progress you can read**: the “practised” ring next to a level now fills up to show how close you are to the checkmark (instead of always looking 60 % full), and screen readers say what is still missing (e.g. “at least 11 more” or “one more practice day”).
+- **Notation progress per key-signature group**: reading with a key signature now counts towards its own progress per group (none, easy, medium, hard, all keys; a single key such as D major counts towards its group). The level rows show the progress of the selected group, and the Key-Signature Sight-Reading cards now show checkmarks too.
 
 **Fixed**
+- **Notation reading counts every note**: in note and chord reading, only the first note of a session used to count towards level progress and the streak, so a checkmark was practically out of reach. Now every note read is one task, and “first try” refers to that note.
+- **Symbols & Markings** progress is no longer lost when a key signature was chosen earlier for note reading.
 - **More room for the exercise stage on small phones**: on very short portrait screens (e.g. iPhone SE with Safari bars), the option chips above the exercise now stay on one swipeable line instead of wrapping, so long labels (e.g. Arabic, Ukrainian) no longer squeeze the stage – cadences after a wrong answer now keep 83–96 px instead of 35–49 px.
 - **Flat landscape phones**: the compact answer area now really shrinks the docked Lauscher sticker and reference row as intended, so the answer buttons no longer overflow by a few pixels in Arabic (chord arpeggios at 667×300).
 - **Steadier exercise layout**: the tilted Lauscher sticker on the stage no longer makes the automatic layout fitting think the stage overflows, so exercises are not compacted more than needed depending on the sticker’s pose.
