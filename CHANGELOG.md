@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Free Play: full scrollable keyboard**: the keyboard in *Tools → Free Play* now spans C2 to C7 and scrolls sideways (swipe, trackpad or scrollbar) instead of showing a fixed 10-key window. Swiping no longer plays stray notes – a tap still sounds right away. The −/+ buttons jump an octave, the label shows the visible range, and chord pads, the computer keyboard and MIDI input bring their notes into view automatically.
+
 ## 0.38.0-beta (Build 52) – 2026-12-09
 
 **Added**

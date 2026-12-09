@@ -3,16 +3,16 @@
 // =====================================================
 "use strict";
 
-const FREEPLAY_WHITE_OFFSETS = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16]; // C bis E (+1 Oktave + gr. Terz)
-const FREEPLAY_BLACK_SPECS = [
-  { offset: 1,  afterWhite: 0 },
-  { offset: 3,  afterWhite: 1 },
-  { offset: 6,  afterWhite: 3 },
-  { offset: 8,  afterWhite: 4 },
-  { offset: 10, afterWhite: 5 },
-  { offset: 13, afterWhite: 7 },
-  { offset: 15, afterWhite: 8 }
-];
+// Durchgehende, seitlich scrollbare Klaviatur C2–C7 (36 weiße Tasten).
+const FREEPLAY_KB_MIN_MIDI = 36; // C2
+const FREEPLAY_KB_MAX_MIDI = 96; // C7
+const FREEPLAY_BLACK_PCS = new Set([1, 3, 6, 8, 10]);
+// Oktav-Fenster für Computer-Tastatur & Akkord-Pads (C…E der nächsten Oktave)
+const FREEPLAY_MIN_BASE_OCTAVE = 2;
+const FREEPLAY_MAX_BASE_OCTAVE = 5;
+// Touch: kurz abwarten, ob aus dem Tipp ein Wischen (Scrollen) wird – dann klingt kein Fehlton
+const FREEPLAY_TOUCH_TAP_DELAY_MS = 60;
+const FREEPLAY_TOUCH_SLOP_PX = 9;
 const FREEPLAY_PC_KEY_MAP = {
   KeyA: 0, KeyW: 1, KeyS: 2, KeyE: 3, KeyD: 4, KeyF: 5, KeyT: 6,
   KeyG: 7, KeyY: 8, KeyH: 9, KeyU: 10, KeyJ: 11,
@@ -100,6 +100,11 @@ const _freeplay = {
   activePadId: null,
   lastNonZeroMix: { ...FREEPLAY_DEFAULT_MIX_LEVELS },
   arpTimers: [],
+  kbLeftWhite: null, // linke sichtbare Kante in weißen Tasten (Gleitkomma), übersteht Neuzeichnen & Größenänderung
+  kbTouchPending: new Map(), // pointerId → { midi, x, y, timer }
+  kbTouchActive: new Map(), // pointerId → midi
+  kbScrollRaf: 0,
+  kbResizeObserver: null,
   bound: false
 };
 
@@ -755,80 +760,270 @@ function updateFreeplayAnalyzerUI() {
   });
 }
 
+function getFreeplayWhiteKeyCount() {
+  let count = 0;
+  for (let m = FREEPLAY_KB_MIN_MIDI; m <= FREEPLAY_KB_MAX_MIDI; m++) {
+    if (!FREEPLAY_BLACK_PCS.has(((m % 12) + 12) % 12)) count++;
+  }
+  return count;
+}
+
+function getFreeplayKbScroller() {
+  return document.getElementById("freeplayKbScroll");
+}
+
+/** Breite einer weißen Taste in px (0, solange die Ansicht nicht sichtbar ist). */
+function getFreeplayWhiteKeyWidth(scroller = getFreeplayKbScroller()) {
+  const kb = scroller?.querySelector(".freeplay-kb");
+  if (!kb) return 0;
+  const w = kb.getBoundingClientRect().width;
+  return w > 0 ? w / getFreeplayWhiteKeyCount() : 0;
+}
+
+/** Index der weißen Taste (ab C2 = 0) für eine MIDI-Note; schwarze Tasten zählen zur weißen links davon. */
+function getFreeplayWhiteIndexForMidi(midi) {
+  let idx = -1;
+  for (let m = FREEPLAY_KB_MIN_MIDI; m <= Math.min(midi, FREEPLAY_KB_MAX_MIDI); m++) {
+    if (!FREEPLAY_BLACK_PCS.has(((m % 12) + 12) % 12)) idx++;
+  }
+  return Math.max(0, idx);
+}
+
+function getFreeplayMidiForWhiteIndex(whiteIdx) {
+  let idx = -1;
+  for (let m = FREEPLAY_KB_MIN_MIDI; m <= FREEPLAY_KB_MAX_MIDI; m++) {
+    if (FREEPLAY_BLACK_PCS.has(((m % 12) + 12) % 12)) continue;
+    idx++;
+    if (idx >= whiteIdx) return m;
+  }
+  return FREEPLAY_KB_MAX_MIDI;
+}
+
+function scrollFreeplayKeyboardToWhite(whiteIdx, smooth = false) {
+  const scroller = getFreeplayKbScroller();
+  const keyW = getFreeplayWhiteKeyWidth(scroller);
+  if (!scroller || !keyW) {
+    _freeplay.kbLeftWhite = whiteIdx;
+    return;
+  }
+  const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+  const left = Math.max(0, Math.min(maxLeft, Math.round(whiteIdx * keyW)));
+  const reduced = typeof prefersReducedMotion === "function" && prefersReducedMotion();
+  if (smooth && !reduced && typeof scroller.scrollTo === "function") {
+    scroller.scrollTo({ left, behavior: "smooth" });
+  } else {
+    scroller.scrollLeft = left;
+  }
+  _freeplay.kbLeftWhite = left / keyW;
+  syncFreeplayKeyboardRangeUI();
+}
+
+/**
+ * Liest die Scroll-Position: Beschriftung (sichtbarer Bereich), Oktav-Knöpfe und das Oktav-Fenster
+ * (`baseOctave`) für Computer-Tastatur & Akkord-Pads = die C-Taste, die der linken Kante am nächsten liegt.
+ */
+function syncFreeplayKeyboardRangeUI() {
+  const scroller = getFreeplayKbScroller();
+  const keyW = getFreeplayWhiteKeyWidth(scroller);
+  if (!scroller || !keyW) return;
+
+  const leftWhite = scroller.scrollLeft / keyW;
+  _freeplay.kbLeftWhite = leftWhite;
+  const whiteCount = getFreeplayWhiteKeyCount();
+  const firstIdx = Math.max(0, Math.min(whiteCount - 1, Math.round(leftWhite)));
+  const lastIdx = Math.max(firstIdx, Math.min(whiteCount - 1, Math.round((scroller.scrollLeft + scroller.clientWidth) / keyW) - 1));
+
+  const nearestOctave = FREEPLAY_MIN_BASE_OCTAVE + Math.round(leftWhite / 7);
+  _freeplay.baseOctave = Math.max(FREEPLAY_MIN_BASE_OCTAVE, Math.min(FREEPLAY_MAX_BASE_OCTAVE, nearestOctave));
+
+  const octLabel = document.getElementById("freeplayOctLabel");
+  if (octLabel) {
+    octLabel.textContent = `${formatFreeplayMidiLabel(getFreeplayMidiForWhiteIndex(firstIdx), false)}–${formatFreeplayMidiLabel(getFreeplayMidiForWhiteIndex(lastIdx), false)}`;
+  }
+  const maxLeft = Math.max(0, scroller.scrollWidth - scroller.clientWidth);
+  const octDownBtn = document.getElementById("freeplayOctDownBtn");
+  const octUpBtn = document.getElementById("freeplayOctUpBtn");
+  if (octDownBtn) octDownBtn.disabled = scroller.scrollLeft <= 1;
+  if (octUpBtn) octUpBtn.disabled = scroller.scrollLeft >= maxLeft - 1;
+}
+
+/** Oktav-Knöpfe: zur nächsten C-Taste links bzw. rechts der aktuellen Position scrollen. */
+function stepFreeplayKeyboardOctave(dir) {
+  const scroller = getFreeplayKbScroller();
+  const keyW = getFreeplayWhiteKeyWidth(scroller);
+  if (!scroller || !keyW) return;
+  const leftWhite = scroller.scrollLeft / keyW;
+  const target = dir < 0
+    ? Math.ceil(leftWhite / 7 - 0.05) * 7 - 7
+    : Math.floor(leftWhite / 7 + 0.05) * 7 + 7;
+  scrollFreeplayKeyboardToWhite(Math.max(0, target), true);
+}
+
+/** Holt Töne ins Bild, falls sie (z. B. per MIDI oder Akkord-Pad) außerhalb des sichtbaren Bereichs liegen. */
+function ensureFreeplayMidisVisible(midis) {
+  const scroller = getFreeplayKbScroller();
+  const keyW = getFreeplayWhiteKeyWidth(scroller);
+  if (!scroller || !keyW || !Array.isArray(midis) || !midis.length) return;
+  const inRange = midis.filter(m => m >= FREEPLAY_KB_MIN_MIDI && m <= FREEPLAY_KB_MAX_MIDI);
+  if (!inRange.length) return;
+  const lo = getFreeplayWhiteIndexForMidi(Math.min(...inRange)) * keyW;
+  const hi = (getFreeplayWhiteIndexForMidi(Math.max(...inRange)) + 1) * keyW;
+  const viewLo = scroller.scrollLeft;
+  const viewHi = viewLo + scroller.clientWidth;
+  if (lo >= viewLo - 1 && hi <= viewHi + 1) return;
+  const centerWhite = ((lo + hi) / 2 - scroller.clientWidth / 2) / keyW;
+  scrollFreeplayKeyboardToWhite(Math.max(0, centerWhite), true);
+}
+
 function renderFreeplayKeyboard() {
   const wrap = document.getElementById("freeplayKeyboardWrap");
   if (!wrap) return;
 
-  const baseC = (_freeplay.baseOctave + 1) * 12; // C4 = 60
-  const octLabel = document.getElementById("freeplayOctLabel");
-  if (octLabel) {
-    octLabel.textContent = `${formatFreeplayMidiLabel(baseC, false)}–${formatFreeplayMidiLabel(baseC + 16, false)}`;
-  }
+  const whiteCount = getFreeplayWhiteKeyCount();
+  const blackWidthPct = (100 / whiteCount) * 0.62;
 
-  const octDownBtn = document.getElementById("freeplayOctDownBtn");
-  const octUpBtn = document.getElementById("freeplayOctUpBtn");
-  if (octDownBtn) octDownBtn.disabled = _freeplay.baseOctave <= 2;
-  if (octUpBtn) octUpBtn.disabled = _freeplay.baseOctave >= 5;
+  const scroller = document.createElement("div");
+  scroller.id = "freeplayKbScroll";
+  scroller.className = "freeplay-kb-scroll";
 
   const kb = document.createElement("div");
-  kb.className = `freeplay-kb${_freeplay.showLabels ? "" : " labels-hidden"}`;
+  kb.className = `freeplay-kb is-scrollable${_freeplay.showLabels ? "" : " labels-hidden"}`;
+  kb.style.setProperty("--fp-white-count", String(whiteCount));
+  kb.setAttribute("role", "group");
+  kb.setAttribute("aria-label", tr("Klaviatur C2 bis C7", "Piano keyboard C2 to C7", {
+    fr: "Clavier de Do2 à Do7", es: "Teclado de Do2 a Do7", it: "Tastiera da Do2 a Do7",
+    pl: "Klawiatura od C2 do C7", tr: "C2 – C7 Piyano Klavyesi", uk: "Клавіатура від C2 до C7",
+    ur: "پیانو کی بورڈ C2 سے C7", ar: "لوحة مفاتيح البيانو من C2 إلى C7"
+  }));
 
-  FREEPLAY_WHITE_OFFSETS.forEach(off => {
-    const midi = baseC + off;
+  const blacks = [];
+  let whiteIdx = 0;
+  for (let midi = FREEPLAY_KB_MIN_MIDI; midi <= FREEPLAY_KB_MAX_MIDI; midi++) {
     const pc = ((midi % 12) + 12) % 12;
     const oct = Math.floor(midi / 12) - 1;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = `freeplay-kb-white${pc === 0 ? " is-c-key" : ""}`;
     btn.id = `freeplayKey_${midi}`;
     btn.dataset.fpMidi = String(midi);
-
+    btn.setAttribute("aria-label", formatFreeplayMidiLabel(midi, false));
     const lbl = document.createElement("span");
-    lbl.className = "freeplay-kb-white-label";
-    lbl.textContent = pc === 0 ? `${getWhiteNoteLabel(pc)}${oct}` : getWhiteNoteLabel(pc);
-    btn.appendChild(lbl);
 
-    bindFreeplayKeyEvents(btn, midi);
-    kb.appendChild(btn);
-  });
+    if (!FREEPLAY_BLACK_PCS.has(pc)) {
+      btn.className = `freeplay-kb-white${pc === 0 ? " is-c-key" : ""}`;
+      lbl.className = "freeplay-kb-white-label";
+      lbl.textContent = pc === 0 ? `${getWhiteNoteLabel(pc)}${oct}` : getWhiteNoteLabel(pc);
+      btn.appendChild(lbl);
+      bindFreeplayKeyEvents(btn, midi);
+      kb.appendChild(btn);
+      whiteIdx++;
+    } else {
+      btn.className = "freeplay-kb-black";
+      btn.style.left = `${((whiteIdx / whiteCount) * 100).toFixed(3)}%`;
+      btn.style.width = `${blackWidthPct.toFixed(3)}%`;
+      lbl.className = "freeplay-kb-black-label";
+      lbl.textContent = formatFreeplayBlackKeyLabel(pc);
+      btn.appendChild(lbl);
+      bindFreeplayKeyEvents(btn, midi);
+      blacks.push(btn);
+    }
+  }
+  blacks.forEach(btn => kb.appendChild(btn));
 
-  const whiteCount = FREEPLAY_WHITE_OFFSETS.length;
-  const blackWidthPct = (100 / whiteCount) * 0.62;
-  FREEPLAY_BLACK_SPECS.forEach(spec => {
-    const midi = baseC + spec.offset;
-    const pc = ((midi % 12) + 12) % 12;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "freeplay-kb-black";
-    btn.id = `freeplayKey_${midi}`;
-    btn.dataset.fpMidi = String(midi);
-    btn.style.left = `${((spec.afterWhite + 1) / whiteCount) * 100}%`;
-    btn.style.width = `${blackWidthPct}%`;
+  scroller.appendChild(kb);
+  scroller.addEventListener("scroll", () => {
+    if (_freeplay.kbScrollRaf) return;
+    _freeplay.kbScrollRaf = requestAnimationFrame(() => {
+      _freeplay.kbScrollRaf = 0;
+      syncFreeplayKeyboardRangeUI();
+    });
+  }, { passive: true });
 
-    const lbl = document.createElement("span");
-    lbl.className = "freeplay-kb-black-label";
-    lbl.textContent = formatFreeplayBlackKeyLabel(pc);
-    btn.appendChild(lbl);
-
-    bindFreeplayKeyEvents(btn, midi);
-    kb.appendChild(btn);
-  });
-
+  cancelFreeplayTouchPending();
   wrap.innerHTML = "";
-  wrap.appendChild(kb);
+  wrap.appendChild(scroller);
+
+  // Bei Größenwechsel (Drehen, Fensterbreite) dieselbe linke Taste sichtbar halten
+  if (typeof ResizeObserver === "function") {
+    _freeplay.kbResizeObserver?.disconnect();
+    let lastWidth = 0;
+    _freeplay.kbResizeObserver = new ResizeObserver(() => {
+      const w = scroller.clientWidth;
+      if (!w || Math.abs(w - lastWidth) < 1) return;
+      lastWidth = w;
+      const keep = _freeplay.kbLeftWhite;
+      scrollFreeplayKeyboardToWhite(Number.isFinite(keep) ? Math.round(keep) : (_freeplay.baseOctave - FREEPLAY_MIN_BASE_OCTAVE) * 7);
+    });
+    _freeplay.kbResizeObserver.observe(scroller);
+  }
+
+  // Auf ganze Tasten runden, damit links keine halb angeschnittene Taste steht
+  const startWhite = Number.isFinite(_freeplay.kbLeftWhite)
+    ? Math.round(_freeplay.kbLeftWhite)
+    : (_freeplay.baseOctave - FREEPLAY_MIN_BASE_OCTAVE) * 7;
+  scrollFreeplayKeyboardToWhite(startWhite);
+  requestAnimationFrame(() => scrollFreeplayKeyboardToWhite(startWhite));
   updateFreeplayAnalyzerUI();
+}
+
+function cancelFreeplayTouchPending() {
+  _freeplay.kbTouchPending.forEach(p => clearTimeout(p.timer));
+  _freeplay.kbTouchPending.clear();
+  _freeplay.kbTouchActive.clear();
+}
+
+function commitFreeplayTouchPending(pointerId) {
+  const pending = _freeplay.kbTouchPending.get(pointerId);
+  if (!pending) return;
+  clearTimeout(pending.timer);
+  _freeplay.kbTouchPending.delete(pointerId);
+  _freeplay.kbTouchActive.set(pointerId, pending.midi);
+  handleFreeplayKeyDown(pending.midi);
 }
 
 function bindFreeplayKeyEvents(btn, midi) {
   btn.addEventListener("pointerdown", (e) => {
     if (e?.button !== undefined && e.button !== 0) return;
+    if (e.pointerType === "touch") {
+      // Kein preventDefault: der Finger darf die Klaviatur seitlich (und die Seite senkrecht) wischen.
+      // Der Ton kommt nach kurzer Wartezeit bzw. beim Loslassen – wird daraus ein Wischen, bleibt es still.
+      const pending = { midi, x: e.clientX, y: e.clientY, timer: 0 };
+      pending.timer = setTimeout(() => commitFreeplayTouchPending(e.pointerId), FREEPLAY_TOUCH_TAP_DELAY_MS);
+      _freeplay.kbTouchPending.set(e.pointerId, pending);
+      // Audio-Freigabe (iOS) noch direkt in der Geste, der Ton selbst folgt verzögert
+      const unlocked = typeof audioEngine?.isAudioUnlocked === "function" && audioEngine.isAudioUnlocked();
+      if (!unlocked && typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+      return;
+    }
     e.preventDefault();
     handleFreeplayKeyDown(midi);
   });
-  const release = () => handleFreeplayKeyUp(midi);
-  btn.addEventListener("pointerup", release);
-  btn.addEventListener("pointercancel", release);
-  btn.addEventListener("pointerleave", release);
+  btn.addEventListener("pointermove", (e) => {
+    const pending = _freeplay.kbTouchPending.get(e.pointerId);
+    if (!pending) return;
+    if (Math.abs(e.clientX - pending.x) > FREEPLAY_TOUCH_SLOP_PX || Math.abs(e.clientY - pending.y) > FREEPLAY_TOUCH_SLOP_PX) {
+      clearTimeout(pending.timer);
+      _freeplay.kbTouchPending.delete(e.pointerId);
+    }
+  });
+  btn.addEventListener("pointerup", (e) => {
+    if (_freeplay.kbTouchPending.has(e.pointerId)) commitFreeplayTouchPending(e.pointerId);
+    _freeplay.kbTouchActive.delete(e.pointerId);
+    handleFreeplayKeyUp(midi);
+  });
+  btn.addEventListener("pointercancel", (e) => {
+    // Browser übernimmt das Scrollen: ausstehenden Ton verwerfen
+    const pending = _freeplay.kbTouchPending.get(e.pointerId);
+    if (pending) {
+      clearTimeout(pending.timer);
+      _freeplay.kbTouchPending.delete(e.pointerId);
+    }
+    _freeplay.kbTouchActive.delete(e.pointerId);
+    handleFreeplayKeyUp(midi);
+  });
+  btn.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "touch") return; // Touch: pointerup/-cancel räumen auf
+    handleFreeplayKeyUp(midi);
+  });
 }
 
 function handleFreeplayKeyDown(midi) {
@@ -894,6 +1089,7 @@ function handleFreeplayMidiNoteOn(midi, velocity = 90, options = {}) {
       if (playSound) playFreeplayNotes(_freeplay.latchedMidis, { durSec: 1.3 });
     }
     updateFreeplayAnalyzerUI();
+    ensureFreeplayMidisVisible([midi]);
     return;
   }
 
@@ -913,6 +1109,7 @@ function handleFreeplayMidiNoteOn(midi, velocity = 90, options = {}) {
     playFreeplayNotes([midi], { durSec: 1.15, velocity: velNorm });
   }
   updateFreeplayAnalyzerUI();
+  ensureFreeplayMidisVisible([midi]);
 }
 
 function handleFreeplayMidiNoteOff(midi) {
@@ -1051,6 +1248,7 @@ function renderFreeplayChordPads() {
       _freeplay.activePadId = pad.id;
       updateFreeplayPadHighlights();
       updateFreeplayAnalyzerUI();
+      ensureFreeplayMidisVisible(_freeplay.latchedMidis);
       playFreeplayNotes(_freeplay.latchedMidis, { durSec: 1.45 });
     });
   });
@@ -1078,21 +1276,8 @@ function initFreeplayEventListeners() {
     btn.addEventListener("click", () => setFreeplayMode(btn.dataset.freeplayMode));
   });
 
-  document.getElementById("freeplayOctDownBtn")?.addEventListener("click", () => {
-    if (_freeplay.baseOctave <= 2) return;
-    _freeplay.baseOctave -= 1;
-    _freeplay.latchedMidis = _freeplay.latchedMidis.map(m => m - 12).filter(m => m >= 36);
-    _freeplay.recentMidis = [];
-    renderFreeplayKeyboard();
-  });
-
-  document.getElementById("freeplayOctUpBtn")?.addEventListener("click", () => {
-    if (_freeplay.baseOctave >= 5) return;
-    _freeplay.baseOctave += 1;
-    _freeplay.latchedMidis = _freeplay.latchedMidis.map(m => m + 12).filter(m => m <= 96);
-    _freeplay.recentMidis = [];
-    renderFreeplayKeyboard();
-  });
+  document.getElementById("freeplayOctDownBtn")?.addEventListener("click", () => stepFreeplayKeyboardOctave(-1));
+  document.getElementById("freeplayOctUpBtn")?.addEventListener("click", () => stepFreeplayKeyboardOctave(1));
 
   document.getElementById("freeplayLabelsBtn")?.addEventListener("click", (e) => {
     _freeplay.showLabels = !_freeplay.showLabels;
@@ -1153,6 +1338,7 @@ function initFreeplayEventListeners() {
     if (off === undefined) return;
     const midi = (_freeplay.baseOctave + 1) * 12 + off;
     handleFreeplayKeyDown(midi);
+    ensureFreeplayMidisVisible([midi]);
   });
 
   document.addEventListener("keyup", (e) => {
@@ -1166,6 +1352,7 @@ function initFreeplayEventListeners() {
 
 function stopFreeplaySession() {
   clearFreeplayArpTimers();
+  cancelFreeplayTouchPending();
   _freeplay.pressedMidis.clear();
   stopPlayback();
 }
