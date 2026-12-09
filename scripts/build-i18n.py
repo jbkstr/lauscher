@@ -184,7 +184,7 @@ function splitOneLevel(obj, targetField) {
 splitTwoLevel(vm.runInContext("typeof ACHIEVEMENTS_I18N !== 'undefined' ? ACHIEVEMENTS_I18N : null", sandbox), "achievements", ["title", "desc"]);
 splitOneLevel(vm.runInContext("typeof ACHIEVEMENT_TITLES_I18N !== 'undefined' ? ACHIEVEMENT_TITLES_I18N : null", sandbox), "achievementTitles");
 splitOneLevel(vm.runInContext("typeof ACHIEVEMENTS_UI_I18N !== 'undefined' ? ACHIEVEMENTS_UI_I18N : null", sandbox), "achievementsUi");
-splitTwoLevel(vm.runInContext("typeof NOTATION_TERMS_I18N !== 'undefined' ? NOTATION_TERMS_I18N : null", sandbox), "notationTerms", ["short", "desc", "tip"]);
+splitTwoLevel(vm.runInContext("typeof NOTATION_TERMS_I18N !== 'undefined' ? NOTATION_TERMS_I18N : null", sandbox), "notationTerms", ["term", "short", "desc", "tip"]);
 splitTwoLevel(vm.runInContext("typeof NOTATION_FLOW_I18N !== 'undefined' ? NOTATION_FLOW_I18N : null", sandbox), "notationFlow", ["title", "prompt", "desc"]);
 splitOneLevel(vm.runInContext("typeof NOTATION_REF_UI_I18N !== 'undefined' ? NOTATION_REF_UI_I18N : null", sandbox), "notationRefUi");
 

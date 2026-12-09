@@ -471,7 +471,7 @@ function handleMidiPlayNoteOn(midi, velocity = 90, options = {}) {
       handleMidiPlaySolved(
         ex,
         `${task.intervalName} ✓`,
-        `${task.rootLabel || formatMidiNoteDisplay(task.rootMidi)} → ${targetLbl}`
+        `${task.rootLabel || formatMidiNoteDisplay(task.rootMidi)} → ${targetLbl}`
       );
       return res;
     }
@@ -972,7 +972,7 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
     statusPillHtml = `
       <button type="button" class="midi-pad-conn is-disconnected" data-midi-pad-action="setup">
         <span class="midi-dot" aria-hidden="true"></span>
-        <span>${escapeHtml(enabled ? tr("Warte auf dein Keyboard …", "Waiting for your keyboard …") : tr("Keyboard verbinden …", "Connect keyboard …"))}</span>
+        <span>${escapeHtml(enabled ? tr("Warte auf dein Keyboard …", "Waiting for your keyboard …") : tr("Keyboard verbinden …", "Connect keyboard …"))}</span>
       </button>
     `;
   }
@@ -984,11 +984,11 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
       const revealTarget = !isExam && (_midiPlay.showSolutionHint || ex.isSolved)
         || (isExam && !isBlindExam && state.exam.currentAnswered);
       const hintText = revealTarget
-        ? `${rootLbl} → ${task.targetLabel || formatMidiNoteDisplay(task.targetMidi)}`
+        ? `${rootLbl} → ${task.targetLabel || formatMidiNoteDisplay(task.targetMidi)}`
         : `${rootLbl} → ?`;
       const lastText = _midiPlay.lastPlayedMidi !== null
         ? tf("Zuletzt: {note}", "Last: {note}", { note: formatMidiNoteDisplay(_midiPlay.lastPlayedMidi) })
-        : tr("Warte auf Taste …", "Waiting for key …");
+        : tr("Warte auf Taste …", "Waiting for key …");
       bodyHtml = `
         <div class="midi-pad-pills-row">
           <span class="midi-pad-pill is-root">${escapeHtml(hintText)}</span>
@@ -1013,7 +1013,7 @@ function renderMidiPlayPad(ex = state?.currentExercise) {
     }).join("");
     const heldLabel = held.length > 0
       ? held.map(formatMidiNoteDisplay).join(" · ")
-      : tr("Greife den Akkord …", "Hold the chord …");
+      : tr("Greife den Akkord …", "Hold the chord …");
     bodyHtml = `
       <div class="midi-pad-steps-row">${dots}</div>
       ${connected ? `<div class="midi-pad-live-line">${escapeHtml(heldLabel)}</div>` : ""}

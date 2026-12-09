@@ -1732,19 +1732,19 @@ function evaluateRhythmTaps(expectedEvents, actualTapsMs, toleranceMs) {
 }
 
 const PROD_FREQUENCIES = {
-  "63":    { key: "63",    freqHz: 63,    symbol: "63 Hz",   roman: "63 Hz",   short: "Subbass",  label: "63 Hz – Subbass & Kick-Fundament" },
-  "125":   { key: "125",   freqHz: 125,   symbol: "125 Hz",  roman: "125 Hz",  short: "Bass",     label: "125 Hz – Bass-Druck & Wärme" },
-  "250":   { key: "250",   freqHz: 250,   symbol: "250 Hz",  roman: "250 Hz",  short: "Fülle",    label: "250 Hz – Tiefmitten („Matsch“-Zone)" },
-  "500":   { key: "500",   freqHz: 500,   symbol: "500 Hz",  roman: "500 Hz",  short: "Holz",     label: "500 Hz – Untere Mitten („Karton“)" },
-  "800":   { key: "800",   freqHz: 800,   symbol: "800 Hz",  roman: "800 Hz",  short: "Bauch",    label: "800 Hz – Nasale Mitten & Holz" },
-  "1000":  { key: "1000",  freqHz: 1000,  symbol: "1 kHz",   roman: "1 kHz",   short: "Kern",     label: "1 kHz – Zentrales Mittelband" },
-  "1600":  { key: "1600",  freqHz: 1600,  symbol: "1,6 kHz", roman: "1,6 kHz", short: "Attack",   label: "1,6 kHz – Obermitten & Ansprache" },
-  "2000":  { key: "2000",  freqHz: 2000,  symbol: "2 kHz",   roman: "2 kHz",   short: "Präsenz",  label: "2 kHz – Stimm-Fokus & Präsenz" },
-  "2500":  { key: "2500",  freqHz: 2500,  symbol: "2,5 kHz", roman: "2,5 kHz", short: "Kante",    label: "2,5 kHz – Biss & Durchsetzungskraft" },
-  "4000":  { key: "4000",  freqHz: 4000,  symbol: "4 kHz",   roman: "4 kHz",   short: "Direkt",   label: "4 kHz – Direktheit & Konsonanten" },
-  "6300":  { key: "6300",  freqHz: 6300,  symbol: "6,3 kHz", roman: "6,3 kHz", short: "S-Laute",  label: "6,3 kHz – Sibilanz & Definition" },
-  "8000":  { key: "8000",  freqHz: 8000,  symbol: "8 kHz",   roman: "8 kHz",   short: "Brillanz", label: "8 kHz – Höhen-Glanz & Frische" },
-  "12000": { key: "12000", freqHz: 12000, symbol: "12 kHz",  roman: "12 kHz",  short: "Luft",     label: "12 kHz – Super-Höhen & „Air“-Band" }
+  "63":    { key: "63",    freqHz: 63,    symbol: "63 Hz",   roman: "63 Hz",   short: "Subbass",  label: "63 Hz – Subbass & Kick-Fundament" },
+  "125":   { key: "125",   freqHz: 125,   symbol: "125 Hz",  roman: "125 Hz",  short: "Bass",     label: "125 Hz – Bass-Druck & Wärme" },
+  "250":   { key: "250",   freqHz: 250,   symbol: "250 Hz",  roman: "250 Hz",  short: "Fülle",    label: "250 Hz – Tiefmitten („Matsch“-Zone)" },
+  "500":   { key: "500",   freqHz: 500,   symbol: "500 Hz",  roman: "500 Hz",  short: "Holz",     label: "500 Hz – Untere Mitten („Karton“)" },
+  "800":   { key: "800",   freqHz: 800,   symbol: "800 Hz",  roman: "800 Hz",  short: "Bauch",    label: "800 Hz – Nasale Mitten & Holz" },
+  "1000":  { key: "1000",  freqHz: 1000,  symbol: "1 kHz",   roman: "1 kHz",   short: "Kern",     label: "1 kHz – Zentrales Mittelband" },
+  "1600":  { key: "1600",  freqHz: 1600,  symbol: "1,6 kHz", roman: "1,6 kHz", short: "Attack",   label: "1,6 kHz – Obermitten & Ansprache" },
+  "2000":  { key: "2000",  freqHz: 2000,  symbol: "2 kHz",   roman: "2 kHz",   short: "Präsenz",  label: "2 kHz – Stimm-Fokus & Präsenz" },
+  "2500":  { key: "2500",  freqHz: 2500,  symbol: "2,5 kHz", roman: "2,5 kHz", short: "Kante",    label: "2,5 kHz – Biss & Durchsetzungskraft" },
+  "4000":  { key: "4000",  freqHz: 4000,  symbol: "4 kHz",   roman: "4 kHz",   short: "Direkt",   label: "4 kHz – Direktheit & Konsonanten" },
+  "6300":  { key: "6300",  freqHz: 6300,  symbol: "6,3 kHz", roman: "6,3 kHz", short: "S-Laute",  label: "6,3 kHz – Sibilanz & Definition" },
+  "8000":  { key: "8000",  freqHz: 8000,  symbol: "8 kHz",   roman: "8 kHz",   short: "Brillanz", label: "8 kHz – Höhen-Glanz & Frische" },
+  "12000": { key: "12000", freqHz: 12000, symbol: "12 kHz",  roman: "12 kHz",  short: "Luft",     label: "12 kHz – Super-Höhen & „Air“-Band" }
 };
 
 const PROD_TONE_LEVELS = {

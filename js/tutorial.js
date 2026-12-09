@@ -872,7 +872,7 @@ function openExerciseTutorialIntro(ex = state?.currentExercise, explicitGroupId 
         }
       },
       {
-        label: tr("▶ Beispiel vormachen", "▶ Show me once"),
+        label: tr("▶ Beispiel vormachen", "▶ Show me once"),
         cls: "ex-tutorial-btn is-primary",
         onClick: () => runExerciseTutorialDemo()
       },
@@ -1066,7 +1066,7 @@ function buildTutorialDoneActions(groupId) {
       onClick: () => runExerciseTutorialDemo({ fresh: true })
     },
     {
-      label: tr("▶ Jetzt selbst probieren", "▶ Try it myself"),
+      label: tr("▶ Jetzt selbst probieren", "▶ Try it myself"),
       cls: "ex-tutorial-btn is-primary",
       onClick: () => stopExerciseTutorial({ refreshExercise: true, autoPlay: true })
     }
@@ -1631,7 +1631,7 @@ function renderTutorialLensStep() {
         }
       },
       {
-        label: tr("Unterschied hören →", "Hear the difference →"),
+        label: tr("Unterschied hören →", "Hear the difference →"),
         cls: "ex-tutorial-btn is-primary",
         onClick: () => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
@@ -1675,7 +1675,7 @@ function renderTutorialLensStep() {
       return `
         <button type="button" class="ex-lens-contrast-btn ${toneCls}${isActive ? " is-active" : ""}" data-lens-contrast="${escapeHtml(o.id)}">
           <span class="ex-lens-contrast-top">
-            <span class="ex-lens-play-pill">▶ ${escapeHtml(tr("Hören", "Listen"))}</span>
+            <span class="ex-lens-play-pill">▶ ${escapeHtml(tr("Hören", "Listen"))}</span>
             ${isHeard ? `<span class="ex-lens-heard-mark" aria-hidden="true">✓</span>` : ""}
           </span>
           <strong class="ex-lens-contrast-title">${escapeHtml(o.title)}</strong>
@@ -1703,7 +1703,7 @@ function renderTutorialLensStep() {
       richHtml,
       actions: [
         {
-          label: tr("← Zurück", "← Back"),
+          label: tr("← Zurück", "← Back"),
           cls: "ex-tutorial-btn is-secondary",
           onClick: () => {
             clearTutorialTimers();
@@ -1713,7 +1713,7 @@ function renderTutorialLensStep() {
           }
         },
         {
-          label: tr("Zum Hör-Trick →", "Listening trick →"),
+          label: tr("Zum Hör-Trick →", "Listening trick →"),
           cls: "ex-tutorial-btn is-primary",
           onClick: () => {
             clearTutorialTimers();
@@ -1768,7 +1768,7 @@ function renderTutorialLensStep() {
     richHtml: tricksHtml,
     actions: [
       {
-        label: tr("← Zurück", "← Back"),
+        label: tr("← Zurück", "← Back"),
         cls: "ex-tutorial-btn is-secondary",
         onClick: () => {
           ls.step = 1;
@@ -1892,14 +1892,14 @@ function renderGuidedStageCoach(ex, recipe) {
             <div class="coach-actions-start">
               ${!hideReplay ? `
                 <button type="button" class="coach-btn ${_exTutorial.guidedHeard ? "is-secondary" : "is-primary"}" data-coach-action="replay">
-                  ${coachIconBtnInnerHtml(_exTutorial.guidedHeard ? tr("↻ Nochmal hören", "↻ Listen again") : tr("▶ Anhören", "▶ Listen"))}
+                  ${coachIconBtnInnerHtml(_exTutorial.guidedHeard ? tr("↻ Nochmal hören", "↻ Listen again") : tr("▶ Anhören", "▶ Listen"))}
                 </button>
               ` : ""}
               ${extra ? `<button type="button" class="coach-btn is-sage" data-coach-action="extra">${escapeHtml(extra.label(ex))}</button>` : ""}
             </div>
           ` : ""}
           <button type="button" class="coach-btn ${_exTutorial.guidedHeard ? "is-primary" : "is-secondary"} is-end" data-coach-action="next">
-            ${escapeHtml(tr("Weiter →", "Next →"))}
+            ${escapeHtml(tr("Weiter →", "Next →"))}
           </button>
         </div>
       </div>
@@ -1940,7 +1940,7 @@ function renderGuidedStageCoach(ex, recipe) {
         <p class="coach-text">${escapeHtml(recipe.guided.doneText(ex))}</p>
         <div class="coach-actions">
           <button type="button" class="coach-btn is-secondary" data-coach-action="restart-guided">${coachIconBtnInnerHtml(tr("↺ Nochmal", "↺ Again"))}</button>
-          <button type="button" class="coach-btn is-primary is-end" data-coach-action="start-real">${escapeHtml(tr("▶ Aufgabe 1 starten", "▶ Start task 1"))}</button>
+          <button type="button" class="coach-btn is-primary is-end" data-coach-action="start-real">${escapeHtml(tr("▶ Aufgabe 1 starten", "▶ Start task 1"))}</button>
         </div>
       </div>
     `;
@@ -2676,10 +2676,10 @@ function renderRhythmLupeCoach(ex, recipe) {
 
       <div class="coach-actions">
         <button type="button" class="coach-btn ${ls.playedOnce ? "is-secondary" : "is-primary"}" data-coach-action="lupe-play">
-          ${coachIconBtnInnerHtml(ls.running ? tr("↻ Neu starten", "↻ Restart") : (ls.playedOnce ? tr("↻ Nochmal schauen", "↻ Watch again") : tr("▶ Zeitlupe starten", "▶ Start slow-mo")))}
+          ${coachIconBtnInnerHtml(ls.running ? tr("↻ Neu starten", "↻ Restart") : (ls.playedOnce ? tr("↻ Nochmal schauen", "↻ Watch again") : tr("▶ Zeitlupe starten", "▶ Start slow-mo")))}
         </button>
         <button type="button" class="coach-btn ${ls.playedOnce ? "is-primary" : "is-secondary"} is-end" data-coach-action="start-real">
-          ${escapeHtml(tr("▶ Aufgabe 1 starten", "▶ Start task 1"))}
+          ${escapeHtml(tr("▶ Aufgabe 1 starten", "▶ Start task 1"))}
         </button>
       </div>
     </div>

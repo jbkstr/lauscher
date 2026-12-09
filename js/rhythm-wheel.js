@@ -509,7 +509,7 @@ function updateRhythmWheelControlsUI() {
   if (playBtn) {
     playBtn.textContent = _rwState.running
       ? `■ ${tr("Stopp", "Stop")}`
-      : `▶ ${tr("Abspielen", "Play")}`;
+      : `▶ ${tr("Abspielen", "Play")}`;
     playBtn.classList.toggle("is-running", _rwState.running);
     playBtn.setAttribute("aria-pressed", _rwState.running ? "true" : "false");
   }
@@ -524,7 +524,7 @@ function updateRhythmWheelControlsUI() {
     pulseBtn.setAttribute("aria-pressed", _rwState.pulseEnabled ? "true" : "false");
   }
   const bpmValEl = root.querySelector("[data-rw-bpm-val]");
-  if (bpmValEl) bpmValEl.textContent = `${_rwState.bpm} BPM`;
+  if (bpmValEl) bpmValEl.textContent = `${_rwState.bpm} BPM`;
   root.querySelectorAll("[data-rw-mode]").forEach(btn => {
     const active = btn.dataset.rwMode === _rwState.labelMode;
     btn.classList.toggle("is-active", active);
@@ -743,7 +743,7 @@ function setRhythmWheelBpm(nextBpm) {
   const clamped = Math.max(RHYTHM_WHEEL_MIN_BPM, Math.min(RHYTHM_WHEEL_MAX_BPM, Math.round(Number(nextBpm) || RHYTHM_WHEEL_DEFAULT_BPM)));
   _rwState.bpm = clamped;
   const bpmValEl = _rwState.mountEl?.querySelector("[data-rw-bpm-val]");
-  if (bpmValEl) bpmValEl.textContent = `${clamped} BPM`;
+  if (bpmValEl) bpmValEl.textContent = `${clamped} BPM`;
   if (_rwState.running && typeof audioEngine?.getAudioTime === "function") {
     const now = audioEngine.getAudioTime();
     const maxNext = now + (60 / clamped) + 0.06;
@@ -797,7 +797,7 @@ function mountRhythmWheel(rootContainer) {
 
     <div class="rw-controls">
       <div class="rw-controls-left">
-        <button type="button" class="btn-tool rw-play-btn" data-rw-play aria-pressed="false">▶ ${escapeHtml(tr("Abspielen", "Play"))}</button>
+        <button type="button" class="btn-tool rw-play-btn" data-rw-play aria-pressed="false">▶ ${escapeHtml(tr("Abspielen", "Play"))}</button>
         <button type="button" class="rw-toggle-pill${_rwState.autoTour ? " is-on" : ""}" data-rw-tour aria-pressed="${_rwState.autoTour ? "true" : "false"}">
           <span class="rw-toggle-dot" aria-hidden="true"></span>
           <span>${escapeHtml(tr("Auto-Tour", "Auto-Tour"))}</span>
@@ -810,7 +810,7 @@ function mountRhythmWheel(rootContainer) {
       <label class="rw-tempo">
         <span>${escapeHtml(tr("Tempo", "Tempo"))}</span>
         <input type="range" class="rw-tempo-slider" data-rw-bpm min="${RHYTHM_WHEEL_MIN_BPM}" max="${RHYTHM_WHEEL_MAX_BPM}" step="1" value="${_rwState.bpm}" aria-label="${escapeHtml(tr("Tempo in BPM", "Tempo in BPM"))}" />
-        <span class="rw-tempo-val" data-rw-bpm-val>${_rwState.bpm} BPM</span>
+        <span class="rw-tempo-val" data-rw-bpm-val>${_rwState.bpm} BPM</span>
       </label>
     </div>
   `;

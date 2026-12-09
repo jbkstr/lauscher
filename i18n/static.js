@@ -41,28 +41,28 @@ registerColocatedStatic({
     ar: "الخطوة {n} من {total}"
   },
   "welcome.backBtn": {
-    de: "← Zurück",
-    en: "← Back",
-    fr: "← Retour",
-    es: "← Atrás",
-    it: "← Indietro",
-    pl: "← Wstecz",
-    uk: "← Назад",
-    ur: "→ واپس",
-    tr: "← Geri",
-    ar: "→ رجوع"
+    de: "← Zurück",
+    en: "← Back",
+    fr: "← Retour",
+    es: "← Atrás",
+    it: "← Indietro",
+    pl: "← Wstecz",
+    uk: "← Назад",
+    ur: "→ واپس",
+    tr: "← Geri",
+    ar: "→ رجوع"
   },
   "welcome.nextBtn": {
-    de: "Weiter →",
-    en: "Next →",
-    fr: "Suivant →",
-    es: "Siguiente →",
-    it: "Avanti →",
-    pl: "Dalej →",
-    uk: "Далі →",
-    ur: "اگلا ←",
-    tr: "İleri →",
-    ar: "التالي ←"
+    de: "Weiter →",
+    en: "Next →",
+    fr: "Suivant →",
+    es: "Siguiente →",
+    it: "Avanti →",
+    pl: "Dalej →",
+    uk: "Далі →",
+    ur: "اگلا ←",
+    tr: "İleri →",
+    ar: "التالي ←"
   },
   "welcome.autoNextTitle": {
     de: "Nach richtiger Lösung weiter?",
@@ -595,8 +595,8 @@ registerColocatedStatic({
   "welcome.begEncourage1Desc": {
     de: "Begriffe wie „Quinte“, „Kadenz“, „Solfège“ oder „Notenschlüssel“ wirken am Anfang oft wie eine riesige Flut an Informationen. Wenn du dich davon erst einmal erschlagen fühlst oder oft danebenliegst, ist das vollkommen normal – und bedeutet niemals, dass du „unmusikalisch“ bist!",
     en: "Terms like ‘fifth’, ‘cadence’, ‘solfège’, or ‘clef’ can feel like a huge wave of information on day one. If it feels like a lot at first or you miss many answers early on, that is completely normal — and never means you’re ‘unmusical’!",
-    fr: "Des mots comme « quinte », « cadence », « solfège » ou « clé » peuvent donner le vertige le premier jour. Si cela semble beaucoup ou si vous vous trompez souvent au début, c’est 100 % normal — cela ne veut jamais dire que vous n’avez pas l’oreille musicale !",
-    es: "Palabras como «quinta», «cadencia», «solfeo» o «clave» pueden marear el primer día. Si te parece mucho o te equivocas a menudo al principio, es 100 % normal: ¡nunca significa que no tengas oído musical!",
+    fr: "Des mots comme « quinte », « cadence », « solfège » ou « clé » peuvent donner le vertige le premier jour. Si cela semble beaucoup ou si vous vous trompez souvent au début, c’est 100 % normal — cela ne veut jamais dire que vous n’avez pas l’oreille musicale !",
+    es: "Palabras como «quinta», «cadencia», «solfeo» o «clave» pueden marear el primer día. Si te parece mucho o te equivocas a menudo al principio, es 100 % normal: ¡nunca significa que no tengas oído musical!",
     it: "Parole come «quinta», «cadenza», «solfeggio» o «chiave» il primo giorno possono sembrare una valanga di informazioni. Se all’inizio ti sembra troppo o sbagli spesso, è normalissimo — e non significa mai che tu sia «poco musicale»!",
     pl: "Słowa takie jak „kwinta”, „kadencja”, „solfeż” czy „klucz” mogą pierwszego dnia przytłaczać. Jeśli czujesz nadmiar informacji albo często się mylisz, to w 100% normalne — i nigdy nie oznacza braku słuchu muzycznego!",
     uk: "Слова на кшталт «квінта», «каденція», «сольфеджіо» чи «ключ» у перший день можуть здаватися лавиною інформації. Якщо спочатку важко або ви часто помиляєтеся — це абсолютно нормально і ніколи не означає, що у вас «немає слуху»!",
@@ -701,19 +701,19 @@ registerColocatedStatic({
     ar: "أنا Lauscher، ومتحمّس لاستكشاف تدريب الأذن وقراءة النوتة ونظريات الموسيقى معك. خذ وقتك واستمتع بالتعلّم!"
   },
   "welcome.continueBtn": {
-    de: "Los geht’s →",
-    en: "Let’s get started →",
-    fr: "C’est parti →",
-    es: "¡Vamos! →",
-    it: "Iniziamo →",
-    pl: "Zaczynajmy →",
-    uk: "Починаймо →",
-    ur: "چلو شروع کریں ←",
-    tr: "Hadi başlayalım →",
-    ar: "هيا نبدأ ←"
+    de: "Los geht’s →",
+    en: "Let’s get started →",
+    fr: "C’est parti →",
+    es: "¡Vamos! →",
+    it: "Iniziamo →",
+    pl: "Zaczynajmy →",
+    uk: "Починаймо →",
+    ur: "چلو شروع کریں ←",
+    tr: "Hadi başlayalım →",
+    ar: "هيا نبدأ ←"
   },
   "welcome.redirectHint": {
-    de: "Du wirst gleich zum Homescreen weitergeleitet …",
+    de: "Du wirst gleich zum Homescreen weitergeleitet …",
     en: "Taking you to the home screen…",
     fr: "Redirection vers l’accueil…",
     es: "Volviendo al inicio…",
@@ -857,16 +857,16 @@ registerColocatedStatic({
     ar: "فكرة جديدة"
   },
   "home.continue": {
-    de: "▶ Weiterüben",
-    en: "▶ Continue",
-    fr: "▶ Continuer",
-    es: "▶ Seguir practicando",
-    it: "▶ Continua",
-    pl: "▶ Kontynuuj",
-    uk: "▶ Продовжити",
-    ur: "▶ مشق جاری رکھیں",
-    tr: "▶ Devam et",
-    ar: "▶ متابعة التدرّب"
+    de: "▶ Weiterüben",
+    en: "▶ Continue",
+    fr: "▶ Continuer",
+    es: "▶ Seguir practicando",
+    it: "▶ Continua",
+    pl: "▶ Kontynuuj",
+    uk: "▶ Продовжити",
+    ur: "▶ مشق جاری رکھیں",
+    tr: "▶ Devam et",
+    ar: "▶ متابعة التدرّب"
   },
   "home.continueKicker": {
     de: "Weiter mit",
@@ -893,28 +893,28 @@ registerColocatedStatic({
     ar: "نقطة انطلاقك"
   },
   "home.firstStart": {
-    de: "▶ Loslegen",
-    en: "▶ Let’s go",
-    fr: "▶ C’est parti",
-    es: "▶ Empezar",
-    it: "▶ Inizia",
-    pl: "▶ Zaczynamy",
-    uk: "▶ Почати",
-    ur: "▶ شروع کریں",
-    tr: "▶ Başla",
-    ar: "▶ ابدأ"
+    de: "▶ Loslegen",
+    en: "▶ Let’s go",
+    fr: "▶ C’est parti",
+    es: "▶ Empezar",
+    it: "▶ Inizia",
+    pl: "▶ Zaczynamy",
+    uk: "▶ Почати",
+    ur: "▶ شروع کریں",
+    tr: "▶ Başla",
+    ar: "▶ ابدأ"
   },
   "home.startHere": {
-    de: "▶ Beginne hier",
-    en: "▶ Start Here",
-    fr: "▶ Commencez ici",
-    es: "▶ Empieza aquí",
-    it: "▶ Inizia qui",
-    pl: "▶ Zacznij tutaj",
-    uk: "▶ Почни тут",
-    ur: "▶ یہاں سے شروع کریں",
-    tr: "▶ Buradan Başla",
-    ar: "▶ ابدأ من هنا"
+    de: "▶ Beginne hier",
+    en: "▶ Start Here",
+    fr: "▶ Commencez ici",
+    es: "▶ Empieza aquí",
+    it: "▶ Inizia qui",
+    pl: "▶ Zacznij tutaj",
+    uk: "▶ Почни тут",
+    ur: "▶ یہاں سے شروع کریں",
+    tr: "▶ Buradan Başla",
+    ar: "▶ ابدأ من هنا"
   },
   "space.mixNewRowTitle": {
     de: "Neuer Mix",
@@ -1697,16 +1697,16 @@ registerColocatedStatic({
     ar: "قيد التشغيل"
   },
   "drone.startBtn": {
-    de: "▶ Bordun starten",
-    en: "▶ Start Drone",
-    fr: "▶ Lancer le bourdon",
-    es: "▶ Iniciar bordón",
-    it: "▶ Avvia bordone",
-    pl: "▶ Uruchom burdon",
-    uk: "▶ Увімкнути бурдон",
-    ur: "▶ ڈروون شروع کریں",
-    tr: "▶ Dem sesini başlat",
-    ar: "▶ تشغيل البوردون"
+    de: "▶ Bordun starten",
+    en: "▶ Start Drone",
+    fr: "▶ Lancer le bourdon",
+    es: "▶ Iniciar bordón",
+    it: "▶ Avvia bordone",
+    pl: "▶ Uruchom burdon",
+    uk: "▶ Увімкнути бурдон",
+    ur: "▶ ڈروون شروع کریں",
+    tr: "▶ Dem sesini başlat",
+    ar: "▶ تشغيل البوردون"
   },
   "drone.stopBtn": {
     de: "■ Bordun stoppen",
@@ -1889,27 +1889,27 @@ registerColocatedStatic({
     ar: "طبقة الضبط"
   },
   "drone.a4DownAria": {
-    de: "Kammerton −1 Hz",
-    en: "Concert pitch −1 Hz",
-    fr: "Diapason −1 Hz",
-    es: "Diapasón −1 Hz",
-    it: "Diapason −1 Hz",
-    pl: "Kamerton −1 Hz",
+    de: "Kammerton −1 Hz",
+    en: "Concert pitch −1 Hz",
+    fr: "Diapason −1 Hz",
+    es: "Diapasón −1 Hz",
+    it: "Diapason −1 Hz",
+    pl: "Kamerton −1 Hz",
     uk: "Камертон −1 Гц",
-    ur: "حوالہ پِچ −1 Hz",
-    tr: "Referans perde −1 Hz",
+    ur: "حوالہ پِچ −1 Hz",
+    tr: "Referans perde −1 Hz",
     ar: "طبقة الضبط −1 هرتز"
   },
   "drone.a4UpAria": {
-    de: "Kammerton +1 Hz",
-    en: "Concert pitch +1 Hz",
-    fr: "Diapason +1 Hz",
-    es: "Diapasón +1 Hz",
-    it: "Diapason +1 Hz",
-    pl: "Kamerton +1 Hz",
+    de: "Kammerton +1 Hz",
+    en: "Concert pitch +1 Hz",
+    fr: "Diapason +1 Hz",
+    es: "Diapasón +1 Hz",
+    it: "Diapason +1 Hz",
+    pl: "Kamerton +1 Hz",
     uk: "Камертон +1 Гц",
-    ur: "حوالہ پِچ +1 Hz",
-    tr: "Referans perde +1 Hz",
+    ur: "حوالہ پِچ +1 Hz",
+    tr: "Referans perde +1 Hz",
     ar: "طبقة الضبط +1 هرتز"
   },
   "drone.a4Hint": {
@@ -2297,28 +2297,28 @@ registerColocatedStatic({
     ar: "لوحة مفاتيح حرّة ولوحات تآلفات للارتجال واستكشاف الأصوات والعزف بآلات المازج."
   },
   "tools.backBtn": {
-    de: "← Zurück zu Werkzeuge",
-    en: "← Back to Tools",
-    fr: "← Retour aux outils",
-    es: "← Volver a herramientas",
-    it: "← Torna a Strumenti",
-    pl: "← Powrót do narzędzi",
-    uk: "← Назад до інструментів",
-    ur: "اوزار پر واپس جائیں ←",
-    tr: "← Araçlar'a Dön",
-    ar: "→ العودة إلى الأدوات"
+    de: "← Zurück zu Werkzeuge",
+    en: "← Back to Tools",
+    fr: "← Retour aux outils",
+    es: "← Volver a herramientas",
+    it: "← Torna a Strumenti",
+    pl: "← Powrót do narzędzi",
+    uk: "← Назад до інструментів",
+    ur: "اوزار پر واپس جائیں ←",
+    tr: "← Araçlar'a Dön",
+    ar: "→ العودة إلى الأدوات"
   },
   "freeplay.playChord": {
-    de: "▶ Akkord",
-    en: "▶ Chord",
-    fr: "▶ Accord",
-    es: "▶ Acorde",
-    it: "▶ Accordo",
-    pl: "▶ Akord",
-    uk: "▶ Акорд",
-    ur: "▶ کورڈ",
-    tr: "▶ Akor",
-    ar: "▶ تآلف"
+    de: "▶ Akkord",
+    en: "▶ Chord",
+    fr: "▶ Accord",
+    es: "▶ Acorde",
+    it: "▶ Accordo",
+    pl: "▶ Akord",
+    uk: "▶ Акорд",
+    ur: "▶ کورڈ",
+    tr: "▶ Akor",
+    ar: "▶ تآلف"
   },
   "freeplay.playArp": {
     de: "↗ Arpeggio",
@@ -2537,40 +2537,40 @@ registerColocatedStatic({
     ar: "انتقل مباشرة إلى التدرّب:"
   },
   "freeplay.jumpChords": {
-    de: "Akkorde →",
-    en: "Chords →",
-    fr: "Accords →",
-    es: "Acordes →",
-    it: "Accordi →",
-    pl: "Akordy →",
-    uk: "Акорди →",
-    ur: "کورڈز ←",
-    tr: "Akorlar →",
-    ar: "التآلفات ←"
+    de: "Akkorde →",
+    en: "Chords →",
+    fr: "Accords →",
+    es: "Acordes →",
+    it: "Accordi →",
+    pl: "Akordy →",
+    uk: "Акорди →",
+    ur: "کورڈز ←",
+    tr: "Akorlar →",
+    ar: "التآلفات ←"
   },
   "freeplay.jumpIntervals": {
-    de: "Intervalle →",
-    en: "Intervals →",
-    fr: "Intervalles →",
-    es: "Intervalos →",
-    it: "Intervalli →",
-    pl: "Interwały →",
-    uk: "Інтервали →",
-    ur: "انٹرولز ←",
-    tr: "Aralıklar →",
-    ar: "المسافات ←"
+    de: "Intervalle →",
+    en: "Intervals →",
+    fr: "Intervalles →",
+    es: "Intervalos →",
+    it: "Intervalli →",
+    pl: "Interwały →",
+    uk: "Інтервали →",
+    ur: "انٹرولز ←",
+    tr: "Aralıklar →",
+    ar: "المسافات ←"
   },
   "freeplay.jumpCadences": {
-    de: "Kadenzen →",
-    en: "Cadences →",
-    fr: "Cadences →",
-    es: "Cadencias →",
-    it: "Cadenze →",
-    pl: "Kadencje →",
-    uk: "Каданси →",
-    ur: "کیڈینسز ←",
-    tr: "Kadanslar →",
-    ar: "القفلات ←"
+    de: "Kadenzen →",
+    en: "Cadences →",
+    fr: "Cadences →",
+    es: "Cadencias →",
+    it: "Cadenze →",
+    pl: "Kadencje →",
+    uk: "Каданси →",
+    ur: "کیڈینسز ←",
+    tr: "Kadanslar →",
+    ar: "القفلات ←"
   },
   "fb.tabsAria": {
     de: "Griffbrett-Bereiche",
@@ -2633,16 +2633,16 @@ registerColocatedStatic({
     ar: "معدّل"
   },
   "fb.strumBtn": {
-    de: "▶ Anschlagen",
-    en: "▶ Strum",
-    fr: "▶ Gratter",
-    es: "▶ Rasguear",
-    it: "▶ Pennata",
-    pl: "▶ Uderz",
-    uk: "▶ Бій",
-    ur: "▶ اسٹرم",
-    tr: "▶ Taramalı Çal",
-    ar: "▶ ضرب الأوتار"
+    de: "▶ Anschlagen",
+    en: "▶ Strum",
+    fr: "▶ Gratter",
+    es: "▶ Rasguear",
+    it: "▶ Pennata",
+    pl: "▶ Uderz",
+    uk: "▶ Бій",
+    ur: "▶ اسٹرم",
+    tr: "▶ Taramalı Çal",
+    ar: "▶ ضرب الأوتار"
   },
   "fb.pluckBtn": {
     de: "↗ Zupfen",
@@ -2705,16 +2705,16 @@ registerColocatedStatic({
     ar: "✕ مسح"
   },
   "fb.showPositionsBtn": {
-    de: "→ Alle Lagen",
-    en: "→ All Positions",
-    fr: "→ Positions",
-    es: "→ Posiciones",
-    it: "→ Tutte le posizioni",
-    pl: "→ Wszystkie pozycje",
-    uk: "→ Усі позиції",
-    ur: "تمام پوزیشنز ←",
-    tr: "→ Tüm Pozisyonlar",
-    ar: "← جميع الوضعيات"
+    de: "→ Alle Lagen",
+    en: "→ All Positions",
+    fr: "→ Positions",
+    es: "→ Posiciones",
+    it: "→ Tutte le posizioni",
+    pl: "→ Wszystkie pozycje",
+    uk: "→ Усі позиції",
+    ur: "تمام پوزیشنز ←",
+    tr: "→ Tüm Pozisyonlar",
+    ar: "← جميع الوضعيات"
   },
   "fb.labelModeAria": {
     de: "Beschriftung",
@@ -2933,16 +2933,16 @@ registerColocatedStatic({
     ar: "وضعية الرقبة (مربعات CAGED)"
   },
   "fb.jumpModes": {
-    de: "Tonleitern & Modi →",
-    en: "Scales & Modes →",
-    fr: "Gammes & Modes →",
-    es: "Escalas y modos →",
-    it: "Scale e modi →",
-    pl: "Skale i modusy →",
-    uk: "Гами та лади →",
-    ur: "اسکیلز اور موڈز ←",
-    tr: "Gamlar ve Modlar →",
-    ar: "السلالم والأنماط ←"
+    de: "Tonleitern & Modi →",
+    en: "Scales & Modes →",
+    fr: "Gammes & Modes →",
+    es: "Escalas y modos →",
+    it: "Scale e modi →",
+    pl: "Skale i modusy →",
+    uk: "Гами та лади →",
+    ur: "اسکیلز اور موڈز ←",
+    tr: "Gamlar ve Modlar →",
+    ar: "السلالم والأنماط ←"
   },
   "knowledge.tabsAria": {
     de: "Wissensbereiche",
@@ -2988,7 +2988,7 @@ registerColocatedStatic({
     it: "Strumenti",
     pl: "Instrumenty",
     uk: "Інструменти",
-    ur: "ساز (Instruments)",
+    ur: "ساز",
     tr: "Enstrümanlar",
     ar: "الآلات"
   },
@@ -3137,16 +3137,16 @@ registerColocatedStatic({
     ar: "البنية، الأنواع، الانقلابات والرموز"
   },
   "knowledge.searchPlaceholder": {
-    de: "Wissen durchsuchen (z. B. Tritonus, m7♭5, EQ, Fermate) …",
-    en: "Search knowledge (e.g. tritone, m7♭5, EQ, fermata) …",
-    fr: "Rechercher (ex. triton, m7♭5, EQ, point d’orgue) …",
-    es: "Buscar en conocimientos (p. ej. tritono, m7♭5, EQ, calderón) …",
-    it: "Cerca nella teoria (es. tritono, m7♭5, EQ, corona) …",
-    pl: "Szukaj w wiedzy (np. tryton, m7♭5, EQ, fermata) …",
-    uk: "Пошук у знаннях (напр. тритон, m7♭5, EQ, фермата) …",
-    ur: "علم میں تلاش کریں (مثلاً tritone, m7♭5, EQ) …",
-    tr: "Bilgi alanında ara (örn. triton, m7♭5, EQ, puandorg) …",
-    ar: "ابحث في المعرفة (مثل ترايتون، m7♭5، EQ، فيرماتا) …"
+    de: "Wissen durchsuchen (z. B. Tritonus, m7♭5, EQ, Fermate) …",
+    en: "Search knowledge (e.g. tritone, m7♭5, EQ, fermata) …",
+    fr: "Rechercher (ex. triton, m7♭5, EQ, point d’orgue) …",
+    es: "Buscar en conocimientos (p. ej. tritono, m7♭5, EQ, calderón) …",
+    it: "Cerca nella teoria (es. tritono, m7♭5, EQ, corona) …",
+    pl: "Szukaj w wiedzy (np. tryton, m7♭5, EQ, fermata) …",
+    uk: "Пошук у знаннях (напр. тритон, m7♭5, EQ, фермата) …",
+    ur: "علم میں تلاش کریں (مثلاً tritone, m7♭5, EQ) …",
+    tr: "Bilgi alanında ara (örn. triton, m7♭5, EQ, puandorg) …",
+    ar: "ابحث في المعرفة (مثل ترايتون، m7♭5، EQ، فيرماتا) …"
   },
   "knowledge.searchAria": {
     de: "Wissensbereich durchsuchen",
@@ -3989,64 +3989,64 @@ registerColocatedStatic({
     ar: "السرعة الافتراضية"
   },
   "space.mixBpm70": {
-    de: "70 BPM (Ruhig)",
-    en: "70 BPM (Calm)",
-    fr: "70 BPM (Calme)",
-    es: "70 BPM (tranquilo)",
-    it: "70 BPM (Calmo)",
-    pl: "70 BPM (Spokojne)",
-    uk: "70 BPM (Спокійний)",
-    ur: "70 BPM (پُرسکون)",
-    tr: "70 BPM (Sakin)",
-    ar: "70 BPM (هادئ)"
+    de: "70 BPM (Ruhig)",
+    en: "70 BPM (Calm)",
+    fr: "70 BPM (Calme)",
+    es: "70 BPM (tranquilo)",
+    it: "70 BPM (Calmo)",
+    pl: "70 BPM (Spokojne)",
+    uk: "70 BPM (Спокійний)",
+    ur: "70 BPM (پُرسکون)",
+    tr: "70 BPM (Sakin)",
+    ar: "70 BPM (هادئ)"
   },
   "space.mixBpm85": {
-    de: "85 BPM (Entspannt)",
-    en: "85 BPM (Relaxed)",
-    fr: "85 BPM (Détendu)",
-    es: "85 BPM (relajado)",
-    it: "85 BPM (Rilassato)",
-    pl: "85 BPM (Swobodne)",
-    uk: "85 BPM (Розслаблений)",
-    ur: "85 BPM (آرام دہ)",
-    tr: "85 BPM (Rahat)",
-    ar: "85 BPM (مريح)"
+    de: "85 BPM (Entspannt)",
+    en: "85 BPM (Relaxed)",
+    fr: "85 BPM (Détendu)",
+    es: "85 BPM (relajado)",
+    it: "85 BPM (Rilassato)",
+    pl: "85 BPM (Swobodne)",
+    uk: "85 BPM (Розслаблений)",
+    ur: "85 BPM (آرام دہ)",
+    tr: "85 BPM (Rahat)",
+    ar: "85 BPM (مريح)"
   },
   "space.mixBpm95": {
-    de: "95 BPM (Mittel)",
-    en: "95 BPM (Moderate)",
-    fr: "95 BPM (Modéré)",
-    es: "95 BPM (moderado)",
-    it: "95 BPM (Moderato)",
-    pl: "95 BPM (Umiarkowane)",
-    uk: "95 BPM (Помірний)",
-    ur: "95 BPM (معتدل)",
-    tr: "95 BPM (Orta)",
-    ar: "95 BPM (معتدل)"
+    de: "95 BPM (Mittel)",
+    en: "95 BPM (Moderate)",
+    fr: "95 BPM (Modéré)",
+    es: "95 BPM (moderado)",
+    it: "95 BPM (Moderato)",
+    pl: "95 BPM (Umiarkowane)",
+    uk: "95 BPM (Помірний)",
+    ur: "95 BPM (معتدل)",
+    tr: "95 BPM (Orta)",
+    ar: "95 BPM (معتدل)"
   },
   "space.mixBpm110": {
-    de: "110 BPM (Flott)",
-    en: "110 BPM (Upbeat)",
-    fr: "110 BPM (Allant)",
-    es: "110 BPM (ágil)",
-    it: "110 BPM (Vivace)",
-    pl: "110 BPM (Żwawe)",
-    uk: "110 BPM (Рухливий)",
-    ur: "110 BPM (تازہ دم)",
-    tr: "110 BPM (Canlı)",
-    ar: "110 BPM (نشيط)"
+    de: "110 BPM (Flott)",
+    en: "110 BPM (Upbeat)",
+    fr: "110 BPM (Allant)",
+    es: "110 BPM (ágil)",
+    it: "110 BPM (Vivace)",
+    pl: "110 BPM (Żwawe)",
+    uk: "110 BPM (Рухливий)",
+    ur: "110 BPM (تازہ دم)",
+    tr: "110 BPM (Canlı)",
+    ar: "110 BPM (نشيط)"
   },
   "space.mixBpm125": {
-    de: "125 BPM (Sportlich)",
-    en: "125 BPM (Brisk)",
-    fr: "125 BPM (Dynamique)",
-    es: "125 BPM (dinámico)",
-    it: "125 BPM (Dinamico)",
-    pl: "125 BPM (Szybkie)",
-    uk: "125 BPM (Жвавий)",
-    ur: "125 BPM (تیز)",
-    tr: "125 BPM (Hızlı)",
-    ar: "125 BPM (سريع)"
+    de: "125 BPM (Sportlich)",
+    en: "125 BPM (Brisk)",
+    fr: "125 BPM (Dynamique)",
+    es: "125 BPM (dinámico)",
+    it: "125 BPM (Dinamico)",
+    pl: "125 BPM (Szybkie)",
+    uk: "125 BPM (Жвавий)",
+    ur: "125 BPM (تیز)",
+    tr: "125 BPM (Hızlı)",
+    ar: "125 BPM (سريع)"
   },
   "space.mixSaveBtn": {
     de: "Mix speichern",
@@ -4229,13 +4229,13 @@ registerColocatedStatic({
     ar: "معلومات حول محلي وخاص"
   },
   "space.privacyInfoLocalTitle": {
-    de: "100 % lokal auf deinem Gerät",
+    de: "100 % lokal auf deinem Gerät",
     en: "100% local on your device",
-    fr: "100 % local sur ton appareil",
-    es: "100 % local en tu dispositivo",
-    it: "100 % locale sul tuo dispositivo",
-    pl: "W 100 % lokalnie na Twoim urządzeniu",
-    uk: "100 % локально на твоєму пристрої",
+    fr: "100 % local sur ton appareil",
+    es: "100 % local en tu dispositivo",
+    it: "100 % locale sul tuo dispositivo",
+    pl: "W 100 % lokalnie na Twoim urządzeniu",
+    uk: "100 % локально на твоєму пристрої",
     ur: "آپ کی ڈیوائس پر 100% مقامی",
     tr: "Cihazında %100 yerel",
     ar: "محلي بنسبة 100% على جهازك"
@@ -4421,16 +4421,16 @@ registerColocatedStatic({
     ar: "حفظ على الجهاز"
   },
   "space.exportShareBtn": {
-    de: "Teilen …",
-    en: "Share …",
-    fr: "Partager …",
-    es: "Compartir …",
-    it: "Condividi …",
-    pl: "Udostępnij …",
-    uk: "Поділитися …",
-    ur: "شیئر کریں …",
-    tr: "Paylaş …",
-    ar: "مشاركة …"
+    de: "Teilen …",
+    en: "Share …",
+    fr: "Partager …",
+    es: "Compartir …",
+    it: "Condividi …",
+    pl: "Udostępnij …",
+    uk: "Поділитися …",
+    ur: "شیئر کریں …",
+    tr: "Paylaş …",
+    ar: "مشاركة …"
   },
   "space.importBtn": {
     de: "Profil laden",
@@ -4625,10 +4625,10 @@ registerColocatedStatic({
     ar: "الإنجازات"
   },
   "space.achievementsSub": {
-    de: "Kleine musikalische Erinnerungen – 100 % lokal, ohne Zwang und jederzeit abschaltbar.",
+    de: "Kleine musikalische Erinnerungen – 100 % lokal, ohne Zwang und jederzeit abschaltbar.",
     en: "Gentle musical keepsakes — 100% local, zero pressure, and toggleable anytime.",
-    fr: "Petits repères musicaux — 100 % locaux, sans pression et désactivables à tout moment.",
-    es: "Pequeños recuerdos musicales — 100 % locales, sin presión y desactivables cuando quieras.",
+    fr: "Petits repères musicaux — 100 % locaux, sans pression et désactivables à tout moment.",
+    es: "Pequeños recuerdos musicales — 100 % locales, sin presión y desactivables cuando quieras.",
     it: "Piccoli traguardi musicali — 100% locali, senza pressione e disattivabili in qualsiasi momento.",
     pl: "Drobne muzyczne wspomnienia — w 100% lokalne, bez presji i możliwe do wyłączenia w każdej chwili.",
     uk: "Невеликі музичні спогади — на 100% локально, без тиску й можна вимкнути будь-коли.",
@@ -5141,16 +5141,16 @@ registerColocatedStatic({
     ar: "تكرار مستمر"
   },
   "ex.playBtn": {
-    de: "▶ Abspielen",
-    en: "▶ Play",
-    fr: "▶ Écouter",
-    es: "▶ Escuchar",
-    it: "▶ Riproduci",
-    pl: "▶ Odtwórz",
-    uk: "▶ Слухати",
-    ur: "▶ چلائیں",
-    tr: "▶ Çal",
-    ar: "▶ تشغيل"
+    de: "▶ Abspielen",
+    en: "▶ Play",
+    fr: "▶ Écouter",
+    es: "▶ Escuchar",
+    it: "▶ Riproduci",
+    pl: "▶ Odtwórz",
+    uk: "▶ Слухати",
+    ur: "▶ چلائیں",
+    tr: "▶ Çal",
+    ar: "▶ تشغيل"
   },
   "ex.skipTitle": {
     de: "Nächste Abfrage",
@@ -5477,16 +5477,16 @@ registerColocatedStatic({
     ar: "التمرين السابق"
   },
   "warmup.startBtn": {
-    de: "▶ Singen starten",
-    en: "▶ Start Singing",
-    fr: "▶ Commencer à chanter",
-    es: "▶ Empezar a cantar",
-    it: "▶ Inizia a cantare",
-    pl: "▶ Rozpocznij śpiew",
-    uk: "▶ Почати спів",
-    ur: "▶ گانا شروع کریں",
-    tr: "▶ Şarkı Söylemeye Başla",
-    ar: "▶ ابدأ الغناء"
+    de: "▶ Singen starten",
+    en: "▶ Start Singing",
+    fr: "▶ Commencer à chanter",
+    es: "▶ Empezar a cantar",
+    it: "▶ Inizia a cantare",
+    pl: "▶ Rozpocznij śpiew",
+    uk: "▶ Почати спів",
+    ur: "▶ گانا شروع کریں",
+    tr: "▶ Şarkı Söylemeye Başla",
+    ar: "▶ ابدأ الغناء"
   },
   "warmup.nextTitle": {
     de: "Nächste Übung",
@@ -5969,16 +5969,16 @@ registerColocatedStatic({
     ar: "صدى الغرفة للآلة"
   },
   "settings.pianoTestBtn": {
-    de: "▶ Klang testen",
-    en: "▶ Preview Sound",
-    fr: "▶ Tester le son",
-    es: "▶ Probar el sonido",
-    it: "▶ Prova il suono",
-    pl: "▶ Przetestuj brzmienie",
-    uk: "▶ Прослухати звук",
-    ur: "▶ آواز ٹیسٹ کریں",
-    tr: "▶ Sesi Önizle",
-    ar: "▶ معاينة الصوت"
+    de: "▶ Klang testen",
+    en: "▶ Preview Sound",
+    fr: "▶ Tester le son",
+    es: "▶ Probar el sonido",
+    it: "▶ Prova il suono",
+    pl: "▶ Przetestuj brzmienie",
+    uk: "▶ Прослухати звук",
+    ur: "▶ آواز ٹیسٹ کریں",
+    tr: "▶ Sesi Önizle",
+    ar: "▶ معاينة الصوت"
   },
   "settings.autoNextHeading": {
     de: "Nächste Abfragung automatisch abspielen",
@@ -6293,16 +6293,16 @@ registerColocatedStatic({
     ar: "أدِر اختصارات التدريب المفضلة لديك على الشاشة الرئيسية."
   },
   "settings.manageMixesBtn": {
-    de: "Quick-Mixe anpassen →",
-    en: "Customize Quick Mixes →",
-    fr: "Gérer les Quick-Mix →",
-    es: "Gestionar mezclas rápidas →",
-    it: "Personalizza Quick-Mix →",
-    pl: "Skonfiguruj szybkie miksy →",
-    uk: "Налаштувати швидкі мікси →",
-    ur: "کوئیک مکسز ترتیب دیں ←",
-    tr: "Hızlı Karışımları Düzenle →",
-    ar: "تخصيص الخلطات السريعة ←"
+    de: "Quick-Mixe anpassen →",
+    en: "Customize Quick Mixes →",
+    fr: "Gérer les Quick-Mix →",
+    es: "Gestionar mezclas rápidas →",
+    it: "Personalizza Quick-Mix →",
+    pl: "Skonfiguruj szybkie miksy →",
+    uk: "Налаштувати швидкі мікси →",
+    ur: "کوئیک مکسز ترتیب دیں ←",
+    tr: "Hızlı Karışımları Düzenle →",
+    ar: "تخصيص الخلطات السريعة ←"
   },
   "settings.languageHeading": {
     de: "Anwendungssprache",
@@ -6653,16 +6653,16 @@ registerColocatedStatic({
     ar: "اختيار"
   },
   "settings.customizeThemesBtn": {
-    de: "Eigenes Theme im Konto gestalten →",
-    en: "Design Custom Theme in Account →",
-    fr: "Créer un thème perso dans Mon compte →",
-    es: "Crear un tema propio en Mi cuenta →",
-    it: "Crea un tema personale nell’account →",
-    pl: "Zaprojektuj własny motyw w Profilu →",
-    uk: "Створити власну тему в профілі →",
-    ur: "اکاؤنٹ میں اپنا تھیم بنائیں ←",
-    tr: "Hesap'ta Özel Tema Tasarla →",
-    ar: "تصميم سمة مخصّصة في حسابي ←"
+    de: "Eigenes Theme im Konto gestalten →",
+    en: "Design Custom Theme in Account →",
+    fr: "Créer un thème perso dans Mon compte →",
+    es: "Crear un tema propio en Mi cuenta →",
+    it: "Crea un tema personale nell’account →",
+    pl: "Zaprojektuj własny motyw w Profilu →",
+    uk: "Створити власну тему в профілі →",
+    ur: "اکاؤنٹ میں اپنا تھیم بنائیں ←",
+    tr: "Hesap'ta Özel Tema Tasarla →",
+    ar: "تصميم سمة مخصّصة في حسابي ←"
   },
   "space.themesTitle": {
     de: "Farbdesigner",
@@ -6677,16 +6677,16 @@ registerColocatedStatic({
     ar: "مصمّم الألوان"
   },
   "space.chooseThemeInSettingsBtn": {
-    de: "Theme auswählen →",
-    en: "Choose theme →",
-    fr: "Choisir un thème →",
-    es: "Elegir tema →",
-    it: "Scegli tema →",
-    pl: "Wybierz motyw →",
-    uk: "Обрати тему →",
-    ur: "تھیم منتخب کریں ←",
-    tr: "Tema seç →",
-    ar: "اختر سمة ←"
+    de: "Theme auswählen →",
+    en: "Choose theme →",
+    fr: "Choisir un thème →",
+    es: "Elegir tema →",
+    it: "Scegli tema →",
+    pl: "Wybierz motyw →",
+    uk: "Обрати тему →",
+    ur: "تھیم منتخب کریں ←",
+    tr: "Tema seç →",
+    ar: "اختر سمة ←"
   },
   "space.themesSub": {
     de: "Gestalte bis zu 3 eigene Farbschemas mit R/G/B/A-Farbwähler. Auswählen kannst du sie – wie alle Themes – in den App-Einstellungen unter „Optik & Farbschema“.",
@@ -7073,16 +7073,16 @@ registerColocatedStatic({
     ar: "السرعة بوحدة BPM"
   },
   "metro.startBtn": {
-    de: "▶ Metronom starten",
-    en: "▶ Start Metronome",
-    fr: "▶ Lancer le métronome",
-    es: "▶ Iniciar el metrónomo",
-    it: "▶ Avvia metronomo",
-    pl: "▶ Uruchom metronom",
-    uk: "▶ Запустити метроном",
-    ur: "▶ میٹرونوم شروع کریں",
-    tr: "▶ Metronomu Başlat",
-    ar: "▶ تشغيل المترونوم"
+    de: "▶ Metronom starten",
+    en: "▶ Start Metronome",
+    fr: "▶ Lancer le métronome",
+    es: "▶ Iniciar el metrónomo",
+    it: "▶ Avvia metronomo",
+    pl: "▶ Uruchom metronom",
+    uk: "▶ Запустити метроном",
+    ur: "▶ میٹرونوم شروع کریں",
+    tr: "▶ Metronomu Başlat",
+    ar: "▶ تشغيل المترونوم"
   },
   "metro.beatsHeading": {
     de: "Zählzeiten & Betonung",
@@ -7277,16 +7277,16 @@ registerColocatedStatic({
     ar: "ملفات المترونوم"
   },
   "metro.profileNamePlaceholder": {
-    de: "Profilname (z. B. 7/8 Funk · 116 BPM)",
-    en: "Profile name (e.g. 7/8 Funk · 116 BPM)",
-    fr: "Nom du profil (ex. 7/8 Funk · 116 BPM)",
-    es: "Nombre del perfil (p. ej. 7/8 funk · 116 BPM)",
-    it: "Nome del profilo (es. 7/8 Funk · 116 BPM)",
-    pl: "Nazwa profilu (np. 7/8 Funk · 116 BPM)",
-    uk: "Назва профілю (напр. 7/8 Фанк · 116 BPM)",
-    ur: "پروفائل کا نام (مثلاً 7/8 Funk · 116 BPM)",
-    tr: "Profil adı (ör. 7/8 Funk · 116 BPM)",
-    ar: "اسم الملف (مثلًا 7/8 Funk · 116 BPM)"
+    de: "Profilname (z. B. 7/8 Funk · 116 BPM)",
+    en: "Profile name (e.g. 7/8 Funk · 116 BPM)",
+    fr: "Nom du profil (ex. 7/8 Funk · 116 BPM)",
+    es: "Nombre del perfil (p. ej. 7/8 funk · 116 BPM)",
+    it: "Nome del profilo (es. 7/8 Funk · 116 BPM)",
+    pl: "Nazwa profilu (np. 7/8 Funk · 116 BPM)",
+    uk: "Назва профілю (напр. 7/8 Фанк · 116 BPM)",
+    ur: "پروفائل کا نام (مثلاً 7/8 Funk · 116 BPM)",
+    tr: "Profil adı (ör. 7/8 Funk · 116 BPM)",
+    ar: "اسم الملف (مثلًا 7/8 Funk · 116 BPM)"
   },
   "metro.profileNameAria": {
     de: "Metronom-Profilname",
@@ -7505,16 +7505,16 @@ registerColocatedStatic({
     ar: "حول التطبيق"
   },
   "settings.openAboutBtn": {
-    de: "Über Lauscher →",
-    en: "About Lauscher →",
-    fr: "À propos de Lauscher →",
-    es: "Acerca de Lauscher →",
-    it: "Informazioni su Lauscher →",
-    pl: "O aplikacji Lauscher →",
-    uk: "Про Lauscher →",
-    ur: "Lauscher کے بارے میں →",
-    tr: "Lauscher Hakkında →",
-    ar: "حول Lauscher ←"
+    de: "Über Lauscher →",
+    en: "About Lauscher →",
+    fr: "À propos de Lauscher →",
+    es: "Acerca de Lauscher →",
+    it: "Informazioni su Lauscher →",
+    pl: "O aplikacji Lauscher →",
+    uk: "Про Lauscher →",
+    ur: "Lauscher کے بارے میں →",
+    tr: "Lauscher Hakkında →",
+    ar: "حول Lauscher ←"
   },
   "about.title": {
     de: "Über Lauscher",
@@ -8645,16 +8645,16 @@ registerColocatedStatic({
     ar: "نسخ الرابط"
   },
   "homework.shareNativeBtn": {
-    de: "Teilen …",
-    en: "Share …",
-    fr: "Partager …",
-    es: "Compartir …",
-    it: "Condividi …",
-    pl: "Udostępnij …",
-    uk: "Поділитися …",
-    ur: "شیئر کریں …",
-    tr: "Paylaş …",
-    ar: "مشاركة …"
+    de: "Teilen …",
+    en: "Share …",
+    fr: "Partager …",
+    es: "Compartir …",
+    it: "Condividi …",
+    pl: "Udostępnij …",
+    uk: "Поділитися …",
+    ur: "شیئر کریں …",
+    tr: "Paylaş …",
+    ar: "مشاركة …"
   },
   "homework.startHeading": {
     de: "Deine Hausaufgabe",
@@ -8681,16 +8681,16 @@ registerColocatedStatic({
     ar: "تمرين مشترك"
   },
   "homework.startLaunchBtn": {
-    de: "▶ Loslegen",
-    en: "▶ Start practicing",
-    fr: "▶ Commencer",
-    es: "▶ Empezar",
-    it: "▶ Inizia",
-    pl: "▶ Zaczynaj",
-    uk: "▶ Почати",
-    ur: "▶ شروع کریں",
-    tr: "▶ Başla",
-    ar: "▶ ابدأ الآن"
+    de: "▶ Loslegen",
+    en: "▶ Start practicing",
+    fr: "▶ Commencer",
+    es: "▶ Empezar",
+    it: "▶ Inizia",
+    pl: "▶ Zaczynaj",
+    uk: "▶ Почати",
+    ur: "▶ شروع کریں",
+    tr: "▶ Başla",
+    ar: "▶ ابدأ الآن"
   },
   "homework.saveMixBtn": {
     de: "Als Übe-Mix speichern",
@@ -9246,16 +9246,16 @@ registerColocatedStatic({
     ar: "طويلة"
   },
   "dailyRound.startBtn": {
-    de: "▶ Runde starten",
-    en: "▶ Start round",
-    fr: "▶ Lancer la séance",
-    es: "▶ Empezar ronda",
-    it: "▶ Inizia il giro",
-    pl: "▶ Zacznij rundę",
-    uk: "▶ Почати коло",
-    ur: "▶ راؤنڈ شروع کریں",
-    tr: "▶ Turu başlat",
-    ar: "▶ ابدأ الجولة"
+    de: "▶ Runde starten",
+    en: "▶ Start round",
+    fr: "▶ Lancer la séance",
+    es: "▶ Empezar ronda",
+    it: "▶ Inizia il giro",
+    pl: "▶ Zacznij rundę",
+    uk: "▶ Почати коло",
+    ur: "▶ راؤنڈ شروع کریں",
+    tr: "▶ Turu başlat",
+    ar: "▶ ابدأ الجولة"
   },
   "dailyRound.weekLabel": {
     de: "Deine Woche",
@@ -9342,13 +9342,13 @@ registerColocatedStatic({
     ar: "تذكير بالتمرّن"
   },
   "settings.localReminderHint": {
-    de: "Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.",
+    de: "Freundliche Erinnerung direkt auf deinem Gerät – 100 % lokal, ohne Cloud und jederzeit abschaltbar.",
     en: "A gentle reminder directly on your device — 100% local, no cloud, and easy to turn off anytime.",
-    fr: "Un rappel discret directement sur votre appareil – 100 % local, sans cloud et désactivable à tout moment.",
-    es: "Un recordatorio amable directamente en tu dispositivo: 100 % local, sin nube y fácil de desactivar.",
-    it: "Un promemoria discreto direttamente sul tuo dispositivo: 100 % locale, senza cloud e disattivabile in qualsiasi momento.",
-    pl: "Delikatne przypomnienie prosto na Twoim urządzeniu — 100 % lokalnie, bez chmury i łatwe do wyłączenia.",
-    uk: "Лагідне нагадування прямо на твоєму пристрої — 100 % локально, без хмари й легко вимкнути будь-коли.",
+    fr: "Un rappel discret directement sur votre appareil – 100 % local, sans cloud et désactivable à tout moment.",
+    es: "Un recordatorio amable directamente en tu dispositivo: 100 % local, sin nube y fácil de desactivar.",
+    it: "Un promemoria discreto direttamente sul tuo dispositivo: 100 % locale, senza cloud e disattivabile in qualsiasi momento.",
+    pl: "Delikatne przypomnienie prosto na Twoim urządzeniu — 100 % lokalnie, bez chmury i łatwe do wyłączenia.",
+    uk: "Лагідне нагадування прямо на твоєму пристрої — 100 % локально, без хмари й легко вимкнути будь-коли.",
     ur: "آپ کے آلے پر براہ راست نرم یاددہانی — 100% مقامی، بغیر کلاؤڈ، اور کسی بھی وقت بند کی جا سکتی ہے۔",
     tr: "Doğrudan cihazında nazik bir hatırlatma — %100 yerel, bulutsuz ve istediğin zaman kapatılabilir.",
     ar: "تذكير لطيف مباشرة على جهازك — محلي 100%، دون سحابة، ويمكن إيقافه في أي وقت."
@@ -9450,13 +9450,13 @@ registerColocatedStatic({
     ar: "تذكير لجولتك اليومية؟"
   },
   "welcome.reminderSub": {
-    de: "Wenn du möchtest, erinnert dich Lauscher freundlich an deinen Wunschtagen – 100 % lokal auf deinem Gerät und jederzeit abschaltbar.",
+    de: "Wenn du möchtest, erinnert dich Lauscher freundlich an deinen Wunschtagen – 100 % lokal auf deinem Gerät und jederzeit abschaltbar.",
     en: "If you like, Lauscher can send a gentle reminder on your chosen days — 100% local on your device and easy to turn off anytime.",
-    fr: "Si tu le souhaites, Lauscher t’envoie un rappel discret les jours de ton choix — 100 % local sur ton appareil et désactivable à tout moment.",
-    es: "Si quieres, Lauscher te enviará un recordatorio amable los días que elijas: 100 % local en tu dispositivo y fácil de desactivar.",
-    it: "Se vuoi, Lauscher può inviarti un promemoria discreto nei giorni scelti — 100 % locale sul tuo dispositivo e disattivabile in qualsiasi momento.",
-    pl: "Jeśli chcesz, Lauscher delikatnie przypomni Ci w wybrane dni — w 100 % lokalnie na Twoim urządzeniu i w każdej chwili do wyłączenia.",
-    uk: "За бажанням Lauscher лагідно нагадає у вибрані дні — на 100 % локально на пристрої й легко вимкнути будь-коли.",
+    fr: "Si tu le souhaites, Lauscher t’envoie un rappel discret les jours de ton choix — 100 % local sur ton appareil et désactivable à tout moment.",
+    es: "Si quieres, Lauscher te enviará un recordatorio amable los días que elijas: 100 % local en tu dispositivo y fácil de desactivar.",
+    it: "Se vuoi, Lauscher può inviarti un promemoria discreto nei giorni scelti — 100 % locale sul tuo dispositivo e disattivabile in qualsiasi momento.",
+    pl: "Jeśli chcesz, Lauscher delikatnie przypomni Ci w wybrane dni — w 100 % lokalnie na Twoim urządzeniu i w każdej chwili do wyłączenia.",
+    uk: "За бажанням Lauscher лагідно нагадає у вибрані дні — на 100 % локально на пристрої й легко вимкнути будь-коли.",
     ur: "اگر آپ چاہیں تو Lauscher آپ کے منتخب دنوں میں نرم یاددہانی بھیج سکتا ہے — 100% مقامی اور کسی بھی وقت بند کیا جا سکتا ہے۔",
     tr: "İstersen Lauscher seçtiğin günlerde sana nazik bir hatırlatma gönderebilir — tamamen cihazında yerel ve her an kapatılabilir.",
     ar: "إن رغبت، يمكن لـ Lauscher إرسال تذكير لطيف في الأيام التي تختارها — محلي 100% على جهازك ويمكن إيقافه في أي وقت."

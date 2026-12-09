@@ -531,12 +531,12 @@ function renderTapLatencySettings() {
   const displayMs = extraMs === null ? getAutoOutputLatencyMs() : getRhythmTapLatencyMs();
   if (valEl) {
     valEl.textContent = extraMs === null
-      ? tf("Automatisch ({ms} ms)", "Automatic ({ms} ms)", { ms: displayMs })
-      : tf("Eingemessen: {ms} ms", "Calibrated: {ms} ms", { ms: displayMs });
+      ? tf("Automatisch ({ms} ms)", "Automatic ({ms} ms)", { ms: displayMs })
+      : tf("Eingemessen: {ms} ms", "Calibrated: {ms} ms", { ms: displayMs });
   }
   const rowValEl = document.getElementById("settingsTapLatencyVal");
   if (rowValEl) {
-    rowValEl.textContent = `${displayMs} ms`;
+    rowValEl.textContent = `${displayMs} ms`;
     rowValEl.classList.toggle("is-ok", extraMs !== null);
   }
   document.getElementById("tapLatencyResetBtn")?.classList.toggle("hidden", extraMs === null);
@@ -576,7 +576,7 @@ function finishTapLatencyCalibration() {
     if (spread <= TAP_LATENCY_CALIB_MAX_SPREAD_MS) {
       // Taps wurden bereits gegen die hörbare Zeit gemessen → Median = nicht gemeldeter Zusatz
       saveTapLatencyExtraMs(med);
-      statusText = tf("Gemessen: {ms} ms – gespeichert.", "Measured: {ms} ms – saved.", { ms: getRhythmTapLatencyMs() });
+      statusText = tf("Gemessen: {ms} ms – gespeichert.", "Measured: {ms} ms – saved.", { ms: getRhythmTapLatencyMs() });
     }
   }
   if (!statusText) {
@@ -615,7 +615,7 @@ async function startTapLatencyCalibration() {
   const calib = { running: false, startSec: 0, beatMs: TAP_LATENCY_CALIB_BEAT_MS, diffsByClick: {}, endTimer: 0 };
   _tapLatencyCalib = calib;
   document.getElementById("tapLatencyCalib")?.classList.remove("hidden");
-  setTapLatencyCalibStatus(tr("Wird vorbereitet …", "Getting ready …"));
+  setTapLatencyCalibStatus(tr("Wird vorbereitet …", "Getting ready …"));
   renderTapLatencySettings();
   try {
     await ensureAudioReady();
@@ -966,8 +966,8 @@ function finishRhythmTapRound() {
       document.getElementById("stageSubtext").textContent = tr("PERFEKT GETROFFEN!", "NAILED IT!");
       document.getElementById("stageMainText").textContent = `${res.exactCount}/${totalExpected}`;
       document.getElementById("stageFunctionText").textContent =
-        tf("Durchschnitt {avg} (Toleranz ±{tol} ms)", "Average {avg} (tolerance ±{tol} ms)", {
-          avg: res.avgDiffMs !== null ? `${res.avgDiffMs > 0 ? "+" : ""}${res.avgDiffMs} ms` : "0 ms",
+        tf("Durchschnitt {avg} (Toleranz ±{tol} ms)", "Average {avg} (tolerance ±{tol} ms)", {
+          avg: res.avgDiffMs !== null ? `${res.avgDiffMs > 0 ? "+" : ""}${res.avgDiffMs} ms` : "0 ms",
           tol: ex.toleranceMs
         });
     } else if (res.passed) {
@@ -981,7 +981,7 @@ function finishRhythmTapRound() {
       document.getElementById("stageSubtext").textContent = tr("SAUBER IM TAKT!", "SOLID TIMING!");
       document.getElementById("stageMainText").textContent = `${hitCount}/${totalExpected}`;
       document.getElementById("stageFunctionText").textContent =
-        tf("{exact} exakt, {close} knapp • Avg {avg} ms", "{exact} exact, {close} close • Avg {avg} ms", {
+        tf("{exact} exakt, {close} knapp • Avg {avg} ms", "{exact} exact, {close} close • Avg {avg} ms", {
           exact: res.exactCount,
           close: res.closeCount,
           avg: `${res.avgDiffMs > 0 ? "+" : ""}${res.avgDiffMs ?? 0}`
@@ -992,7 +992,7 @@ function finishRhythmTapRound() {
       document.getElementById("stageSubtext").textContent = tr("NOCHMAL VERSUCHEN", "TRY AGAIN");
       document.getElementById("stageMainText").textContent = tf("{hit}/{tot} Treffer", "{hit}/{tot} hits", { hit: hitCount, tot: totalExpected });
       document.getElementById("stageFunctionText").textContent =
-        tf("Verfehlt: {missed} • Extraschläge: {extra} (Toleranz ±{tol} ms)", "Missed: {missed} • Extra taps: {extra} (tolerance ±{tol} ms)", {
+        tf("Verfehlt: {missed} • Extraschläge: {extra} (Toleranz ±{tol} ms)", "Missed: {missed} • Extra taps: {extra} (tolerance ±{tol} ms)", {
           missed: res.missedCount,
           extra: res.extraCount,
           tol: ex.toleranceMs
@@ -2065,7 +2065,7 @@ function playRhythmDictationSequence(ctx) {
       updateStageMascot("listening");
       document.getElementById("stageSubtext").textContent = tf("VORZÄHLER ({n}/4)", "COUNT-IN ({n}/4)", { n: b + 1 });
       document.getElementById("stageMainText").textContent = `${b + 1}`;
-      document.getElementById("stageFunctionText").textContent = tf("Tempo {bpm} BPM – gleich folgt die Clave", "Tempo {bpm} BPM — clave entering next", { bpm: state.activeBpm });
+      document.getElementById("stageFunctionText").textContent = tf("Tempo {bpm} BPM – gleich folgt die Clave", "Tempo {bpm} BPM — clave entering next", { bpm: state.activeBpm });
     }, 40 + Math.round(b * beatMs));
   }
 
@@ -2121,7 +2121,7 @@ async function playRhythmTapSequence(ctx) {
   const isReadMode = Boolean(ex.readMode);
   const playerBarIdx = isReadMode ? 1 : 2; // Vom Blatt: kein Demo-Takt
   const badge = document.getElementById("targetBarBadge");
-  if (badge) badge.textContent = `${ex.meterKey} • ±${ex.toleranceMs} ms`;
+  if (badge) badge.textContent = `${ex.meterKey} • ±${ex.toleranceMs} ms`;
 
   ex.tapSlots.forEach((slot, i) => {
     const card = document.getElementById(`barCard_${i}`);
@@ -2413,7 +2413,7 @@ function playMelodySequence(ctx) {
         document.getElementById("stageMainText").textContent = slot.solved ? getSolfegeDisplayLabel(slot.syllable) : "?";
         document.getElementById("stageFunctionText").textContent = slot.solved
           ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
-          : tf("Halbe Note ({bpm} BPM) • Höre genau hin", "Half note ({bpm} BPM) • Listen closely", { bpm });
+          : tf("Halbe Note ({bpm} BPM) • Höre genau hin", "Half note ({bpm} BPM) • Listen closely", { bpm });
       }, noteDelayMs);
     });
 
@@ -2511,8 +2511,8 @@ function playMelodySequence(ctx) {
       document.getElementById("stageFunctionText").textContent = slot.solved
         ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
         : (isDictation
-            ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
-            : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }));
+            ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
+            : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }));
     }, noteDelayMs);
   });
 
@@ -2670,7 +2670,7 @@ function playIntervalMelodicSequence(ctx) {
           if (!ex.isSolved && typeof renderStageIntervalVisual === "function") {
             renderStageIntervalVisual(ex, { mode: "anchor" });
           }
-          document.getElementById("stageSubtext").textContent = tf("TON 1 • {bpm} BPM", "NOTE 1 • {bpm} BPM", { bpm: state.activeBpm });
+          document.getElementById("stageSubtext").textContent = tf("TON 1 • {bpm} BPM", "NOTE 1 • {bpm} BPM", { bpm: state.activeBpm });
           document.getElementById("stageMainText").textContent = bar.symbol;
           document.getElementById("stageFunctionText").textContent = bar.label;
         }
@@ -2703,7 +2703,7 @@ function playIntervalDroneSequence(ctx) {
     if (!ex.isSolved && typeof renderStageIntervalVisual === "function") {
       renderStageIntervalVisual(ex, { mode: "anchor" });
     }
-    document.getElementById("stageSubtext").textContent = tf("FLÄCHE • {bpm} BPM", "PAD • {bpm} BPM", { bpm: state.activeBpm });
+    document.getElementById("stageSubtext").textContent = tf("FLÄCHE • {bpm} BPM", "PAD • {bpm} BPM", { bpm: state.activeBpm });
     document.getElementById("stageMainText").textContent = ex.bars[0]?.symbol || "?";
     document.getElementById("stageFunctionText").textContent =
       tr("Streicher-Fläche hält den Grundton – gleich folgt das Klavier…", "Strings pad sustains the root — piano pitch coming up…");
@@ -2777,7 +2777,7 @@ function playChordArpeggioSequence(ctx) {
         }
         setCentralStageMode("stage-target");
         updateStageMascot("question");
-        document.getElementById("stageSubtext").textContent = tf("ARPEGGIO {dir} • {bpm} BPM", "ARPEGGIO {dir} • {bpm} BPM", {
+        document.getElementById("stageSubtext").textContent = tf("ARPEGGIO {dir} • {bpm} BPM", "ARPEGGIO {dir} • {bpm} BPM", {
           dir: dirArrow,
           bpm: state.activeBpm
         });
@@ -3081,7 +3081,7 @@ function updatePlayButtonUI(isPlaying) {
   btn.classList.remove("hidden");
   if (state.exam?.active && state.exam.currentAnswered && state.exam.feedbackMode === "instant") {
     const isLast = state.exam.currentIdx >= state.exam.totalQuestions - 1;
-    setDockActionButtonContent(btn, isLast ? tr("Auswertung →", "Results →") : tr("Nächste Frage →", "Next Question →"));
+    setDockActionButtonContent(btn, isLast ? tr("Auswertung →", "Results →") : tr("Nächste Frage →", "Next Question →"));
     btn.classList.remove("btn-stop");
     return;
   }
@@ -3106,7 +3106,7 @@ function updatePlayButtonUI(isPlaying) {
     } else {
       btn.classList.remove("hidden");
       if (symSolved) {
-        setDockActionButtonContent(btn, tr("Nächste Frage →", "Next Question →"));
+        setDockActionButtonContent(btn, tr("Nächste Frage →", "Next Question →"));
       } else {
         setDockActionButtonContent(btn, tr("Hinweis", "Hint"), { leadingIcon: NOTATION_HINT_ICON_SVG });
       }
@@ -3115,14 +3115,14 @@ function updatePlayButtonUI(isPlaying) {
   } else if (isNotationMode(state.currentExercise?.type)) {
     btn.classList.remove("hidden");
     setDockActionButtonContent(btn, state.exam?.active
-      ? tr("▶ Ankerton", "▶ Anchor Pitch")
+      ? tr("▶ Ankerton", "▶ Anchor Pitch")
       : (isNotationChordMode(state.currentExercise?.type)
-          ? tr("▶ Akkord anhören", "▶ Hear Chord")
-          : tr("▶ Ton anhören", "▶ Hear Note")));
+          ? tr("▶ Akkord anhören", "▶ Hear Chord")
+          : tr("▶ Ton anhören", "▶ Hear Note")));
     btn.classList.remove("btn-stop");
   } else {
     btn.classList.remove("hidden");
-    setDockActionButtonContent(btn, tr("▶ Abspielen", "▶ Play"));
+    setDockActionButtonContent(btn, tr("▶ Abspielen", "▶ Play"));
     btn.classList.remove("btn-stop");
   }
 }

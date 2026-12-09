@@ -8,8 +8,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "P1",
     name: "Чиста прима",
     semitones: 0,
-    ratio: "1 : 1",
-    ratioExplain: "1 : 1 означає, що обидва звуки коливаються з абсолютно однаковою частотою. Поки перший звук робить одне коливання, другий робить рівно одне — це та сама висота тону.",
+    ratio: "1 : 1",
+    ratioExplain: "1 : 1 означає, що обидва звуки коливаються з абсолютно однаковою частотою. Поки перший звук робить одне коливання, другий робить рівно одне — це та сама висота тону.",
     category: "pure",
     mood: "Повне злиття, точка спокою, тотожність",
     physics: "Обидва тони мають ідентичну частоту (наприклад, 261,6 Гц і 261,6 Гц). Їхні звукові хвилі накладаються ідеально в унісон.",
@@ -21,8 +21,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "m2",
     name: "Мала секунда",
     semitones: 1,
-    ratio: "16 : 15",
-    ratioExplain: "16 : 15 означає, що верхній звук коливається лише трохи швидше за нижній. Їхні гребені сходяться лише раз на 16 циклів (або 15 нижнього тону) — між ними виникає різке акустичне биття.",
+    ratio: "16 : 15",
+    ratioExplain: "16 : 15 означає, що верхній звук коливається лише трохи швидше за нижній. Їхні гребені сходяться лише раз на 16 циклів (або 15 нижнього тону) — між ними виникає різке акустичне биття.",
     category: "tension",
     mood: "Напружена, тривожна, таємнича, гостро-тяжіюча (ввідний тон!)",
     physics: "Хвилям потрібно 16 циклів для повторного збігу. Оскільки обидва тони лежать дуже близько на базилярній мембрані внутрішнього вуха, виникає відчутна шорсткість.",
@@ -34,8 +34,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "M2",
     name: "Велика секунда",
     semitones: 2,
-    ratio: "9 : 8",
-    ratioExplain: "9 : 8 означає, що 8 коливань нижнього звуку відповідають 9 коливанням верхнього. Достатньо близько для зв’язності, але вже достатньо широко для чіткого мелодичного кроку.",
+    ratio: "9 : 8",
+    ratioExplain: "9 : 8 означає, що 8 коливань нижнього звуку відповідають 9 коливанням верхнього. Достатньо близько для зв’язності, але вже достатньо широко для чіткого мелодичного кроку.",
     category: "major",
     mood: "Природна хода, оповідність, відкритість, початок мелодії",
     physics: "Співвідношення 9:8 природно виникає, якщо скласти дві чисті квінти й опуститися на октаву. Звучить як упевнений перший крок від дому.",
@@ -47,8 +47,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "m3",
     name: "Мала терція",
     semitones: 3,
-    ratio: "6 : 5",
-    ratioExplain: "6 : 5 означає, що поки нижній звук коливається 5 разів, верхній встигає 6 разів. Компактне, стійке співвідношення, що звучить тепло, м’яко й виразно.",
+    ratio: "6 : 5",
+    ratioExplain: "6 : 5 означає, що поки нижній звук коливається 5 разів, верхній встигає 6 разів. Компактне, стійке співвідношення, що звучить тепло, м’яко й виразно.",
     category: "minor",
     mood: "Задумлива, тепла, лірична, меланхолійна та близька",
     physics: "Пропорція 6:5 ще дуже злагоджена (консонантна), проте звучить темніше й нижче за велику терцію — саме вона утворює емоційне серце кожного мінорного акорду.",
@@ -60,8 +60,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "M3",
     name: "Велика терція",
     semitones: 4,
-    ratio: "5 : 4",
-    ratioExplain: "5 : 4 означає, що 5 коливань верхнього тону точно вміщуються у 4 коливання основного тону. Оскільки 5 і 4 — малі цілі числа, звуки зливаються у світле мажорне сяйво.",
+    ratio: "5 : 4",
+    ratioExplain: "5 : 4 означає, що 5 коливань верхнього тону точно вміщуються у 4 коливання основного тону. Оскільки 5 і 4 — малі цілі числа, звуки зливаються у світле мажорне сяйво.",
     category: "major",
     mood: "Ясна, дружня, сонячна, впевнена (серце кожного мажорного тризвука)",
     physics: "Пропорція 5:4 природно звучить прямо біля основи натурального звукоряду (5-й обертон) у кожному співаному чи струнному звуці.",
@@ -73,8 +73,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "P4",
     name: "Чиста кварта",
     semitones: 5,
-    ratio: "4 : 3",
-    ratioExplain: "4 : 3 означає, що поки нижній звук коливається 3 рази, верхній робить 4 коливання. На кожному 3-му циклі обидві хвилі знову сходяться точка в точку!",
+    ratio: "4 : 3",
+    ratioExplain: "4 : 3 означає, що поки нижній звук коливається 3 рази, верхній робить 4 коливання. На кожному 3-му циклі обидві хвилі знову сходяться точка в точку!",
     category: "pure",
     mood: "Заклична, урочиста, фанфарна, простора",
     physics: "Як обернення чистої квінти в межах октави, кварта тримає чітку пропорцію 4:3. Сама по собі звучить міцно, але над басом нерідко проситься на півтон униз до терції.",
@@ -86,8 +86,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "TT",
     name: "Тритон (збільшена 4 / зменшена 5)",
     semitones: 6,
-    ratio: "прибл. 45 : 32",
-    ratioExplain: "45 : 32 означає, що дві хвилі довго не знаходять спільної точки опори — вони збігаються лише через 32 і 45 циклів. Вухо сприймає це перехрестя як наелектризоване тяжіння!",
+    ratio: "прибл. 45 : 32",
+    ratioExplain: "45 : 32 означає, що дві хвилі довго не знаходять спільної точки опори — вони збігаються лише через 32 і 45 циклів. Вухо сприймає це перехрестя як наелектризоване тяжіння!",
     category: "tension",
     mood: "Невагомий, таємничий, гострий, незавершений",
     physics: "Ділить октаву рівно навпіл (6 півтонів). Через відсутність простого спільного кратного створює виразне тертя — головний двигун домінантсептакордів (V7).",
@@ -99,8 +99,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "P5",
     name: "Чиста квінта",
     semitones: 7,
-    ratio: "3 : 2",
-    ratioExplain: "3 : 2 означає, що верхній звук коливається рівно в півтора раза (1,5×) швидше за нижній. Дві довгі хвилі основи бездоганно вміщують три верхні хвилі — абсолютна стійкість!",
+    ratio: "3 : 2",
+    ratioExplain: "3 : 2 означає, що верхній звук коливається рівно в півтора раза (1,5×) швидше за нижній. Дві довгі хвилі основи бездоганно вміщують три верхні хвилі — абсолютна стійкість!",
     category: "pure",
     mood: "Героїчна, могутня, опорна, кришталево чиста (основа квінтакордів / power chords)",
     physics: "Одразу після октави 3:2 є найпростішим частотним відношенням у музиці. Саме тому навіть сильно перевантажені рок-гітари на квінтах звучать зібрано й чисто.",
@@ -112,8 +112,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "m6",
     name: "Мала секста",
     semitones: 8,
-    ratio: "8 : 5",
-    ratioExplain: "8 : 5 означає, що 5 коливань основного тону збігаються з 8 коливаннями верхнього. Звук широкий, польотний і сповнений тонкого щему.",
+    ratio: "8 : 5",
+    ratioExplain: "8 : 5 означає, що 5 коливань основного тону збігаються з 8 коливаннями верхнього. Звук широкий, польотний і сповнений тонкого щему.",
     category: "minor",
     mood: "Щемлива, драматична, гірко-солодка, кінематографічно-романтична",
     physics: "Обернення великої терції (8:5). Поєднує широкий мелодичний розмах із м’яким мінорним забарвленням.",
@@ -125,8 +125,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "M6",
     name: "Велика секста",
     semitones: 9,
-    ratio: "5 : 3",
-    ratioExplain: "5 : 3 означає, що поки нижній тон робить 3 коливання, верхній робить 5. Малі цілі числа дарують цьому широкому стрибку особливо тепле, співоче сяйво.",
+    ratio: "5 : 3",
+    ratioExplain: "5 : 3 означає, що поки нижній тон робить 3 коливання, верхній робить 5. Малі цілі числа дарують цьому широкому стрибку особливо тепле, співоче сяйво.",
     category: "major",
     mood: "Піднесена, сердечна, пасторальна, відкрита",
     physics: "Тісно споріднена з малою терцією (своїм оберненням), пропорція 5:3 звучить співуче, природно й легко для голосу.",
@@ -138,8 +138,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "m7",
     name: "Мала септима",
     semitones: 10,
-    ratio: "16 : 9",
-    ratioExplain: "16 : 9 (або 7 : 4 у натуральному обертоновому ряді) трохи не дотягує до октавної швидкості 2:1. Саме ця легка недостача дає блюзу, соулу й фанку невимушене тяжіння до розв’язання.",
+    ratio: "16 : 9",
+    ratioExplain: "16 : 9 (або 7 : 4 у натуральному обертоновому ряді) трохи не дотягує до октавної швидкості 2:1. Саме ця легка недостача дає блюзу, соулу й фанку невимушене тяжіння до розв’язання.",
     category: "tension",
     mood: "Блюзова, розслаблена, соулова, з м’яким тяжінням донизу",
     physics: "З’являється природно як 7-й обертон (7:4). Замість різкості пом’якшує сувору гармонію та живить ґрув домінантсептакордів.",
@@ -151,8 +151,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "M7",
     name: "Велика септима",
     semitones: 11,
-    ratio: "15 : 8",
-    ratioExplain: "15 : 8 — лише на один крихітний півтон нижче за 16 : 8 (октаву 2:1!). Оскільки звуки майже, але не до кінця сходяться в октаву, вони іскряться гострою напругою.",
+    ratio: "15 : 8",
+    ratioExplain: "15 : 8 — лише на один крихітний півтон нижче за 16 : 8 (октаву 2:1!). Оскільки звуки майже, але не до кінця сходяться в октаву, вони іскряться гострою напругою.",
     category: "tension",
     mood: "Мрійлива й розкішна (у складі Maj7) або колюча й загострена (ізольовано)",
     physics: "За крок — один півтон — до октави (15:8). Наодинці різко треться об основу, але всередині мажорного тризвука (Cmaj7) перетворюється на витончене джазове тепло.",
@@ -164,8 +164,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "P8",
     name: "Чиста октава",
     semitones: 12,
-    ratio: "2 : 1",
-    ratioExplain: "2 : 1 означає, що верхній звук коливається рівно вдвічі швидше за нижній (удвічі коротша хвиля). Кожна довга хвиля чітко обрамляє дві короткі — вони зливаються майже в один тон!",
+    ratio: "2 : 1",
+    ratioExplain: "2 : 1 означає, що верхній звук коливається рівно вдвічі швидше за нижній (удвічі коротша хвиля). Кожна довга хвиля чітко обрамляє дві короткі — вони зливаються майже в один тон!",
     category: "pure",
     mood: "Простір, ясність, завершеність — той самий звук на вищому рівні",
     physics: "Точне подвоєння частоти (2:1). Коли чоловіки, жінки й діти співають «ту саму» мелодію разом, вони інстинктивно співають в октаву.",
@@ -177,8 +177,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "m9",
     name: "Мала нона",
     semitones: 13,
-    ratio: "32 : 15",
-    ratioExplain: "32 : 15 означає, що верхній тон коливається трохи швидше за подвоєну частоту основи (октава + мала секунда). Складне співвідношення створює пекучу драматичну гостроту.",
+    ratio: "32 : 15",
+    ratioExplain: "32 : 15 означає, що верхній тон коливається трохи швидше за подвоєну частоту основи (октава + мала секунда). Складне співвідношення створює пекучу драматичну гостроту.",
     category: "tension",
     mood: "Екзотична, драматична, високої напруги (фламенко та альтерований джаз)",
     physics: "Октава плюс один півтон. Ширша відстань трохи пом’якшує зіткнення в критичній смузі порівняно з малою секундою, але зберігає темну колючість.",
@@ -190,8 +190,8 @@ const INTERVAL_ENCYCLOPEDIA_UK = [
     symbol: "M9",
     name: "Велика нона",
     semitones: 14,
-    ratio: "9 : 4",
-    ratioExplain: "9 : 4 означає, що поки глибока основа робить 4 коливання, верхній звук встигає 9 (більш ніж удвічі швидше). Широкий інтервал звучить легко, сяюче й сучасно.",
+    ratio: "9 : 4",
+    ratioExplain: "9 : 4 означає, що поки глибока основа робить 4 коливання, верхній звук встигає 9 (більш ніж удвічі швидше). Широкий інтервал звучить легко, сяюче й сучасно.",
     category: "major",
     mood: "Повітряна, сучасна, невагома та об’ємна (фарба поп-балад і нео-соулу)",
     physics: "Октава плюс велика секунда (або дві складені квінти: C → G → D). Надає кришталевої широти акордам add9 та maj9.",
@@ -240,7 +240,7 @@ const CADENCE_ENCYCLOPEDIA_UK = [
     tag: "Підвішена напруга",
     tagClass: "tag-peach",
     bars: ["I", "IV", "ii", "V"],
-    whyItWorks: "Зупинка посеред фрази просто на **Домінанті (V)** працює як двокрапка в тексті: «…зачекай, зараз почнеться найголовніше!» Перед приспівом таке зависання робить повернення **I** неймовірно вибуховим.",
+    whyItWorks: "Зупинка посеред фрази просто на **Домінанті (V)** працює як двокрапка в тексті: «…⁠зачекай, зараз почнеться найголовніше!» Перед приспівом таке зависання робить повернення **I** неймовірно вибуховим.",
     songs: [
       "Класичні сонатні теми (Моцарт, Гайдн)",
       "Майже кожен поп-брідж перед вступом приспіву",
@@ -698,7 +698,7 @@ const KNOWLEDGE_ARTICLES_UK = [
         <div class="article-highlight-box">
           <h4>Миттєвий доказ: твоє вухо вже чує контекст</h4>
           <p>Незалежно від того, до мажор це чи фа мажор, щойно задано тональність, слух природно відчуває напругу домінанти (<strong>V</strong>) і полегшення повернення в тоніку (<strong>I</strong>):</p>
-          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Послухати автентичний каданс (I – IV – V7 – I)</button>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Послухати автентичний каданс (I – IV – V7 – I)</button>
         </div>
 
         <h3>Як стабільно прогресувати (правило 10 хвилин)</h3>
@@ -779,16 +779,16 @@ const KNOWLEDGE_ARTICLES_UK = [
           <h4>Звукова перевірка: почуй контрастні слова наживо</h4>
           <p>Забудь про теорію на десять секунд — просто поміть, яке <strong>життєве відчуття</strong> одразу спадає на думку в кожній парі:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-dense">▶ Тісно й густо</button>
-            <button class="btn-tool" data-play-custom="talk-open">▶ Широко й повітряно</button>
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Тісно й густо</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Широко й повітряно</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-warm">▶ Тепло й м’яко</button>
-            <button class="btn-tool" data-play-custom="talk-sharp">▶ Яскраво й загострено</button>
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Тепло й м’яко</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Яскраво й загострено</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-drive">▶ Пружно вперед</button>
-            <button class="btn-tool" data-play-custom="talk-float">▶ Невагомо й спокійно</button>
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Пружно вперед</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Невагомо й спокійно</button>
           </div>
         </div>
 
@@ -906,7 +906,7 @@ const KNOWLEDGE_ARTICLES_UK = [
         <div class="article-highlight-box">
           <h4>Почуй формулу просто зараз (у до мажорі: C – G – Am – F):</h4>
           <p>Прислухайся, як від такту до такту змінюється емоційний відтінок:</p>
-          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Послухати поп-формулу (I – V – vi – IV)</button>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Послухати поп-формулу (I – V – vi – IV)</button>
         </div>
 
         <h3>Психологія всередині цих чотирьох тактів</h3>
@@ -930,7 +930,7 @@ const KNOWLEDGE_ARTICLES_UK = [
           <p>
             Багато продюсерів беруть ті самі чотири акорди, але запускають петлю з третього такту (з паралельного мінору: <strong>vi – IV – I – V</strong>). Миттєво атмосфера стає похмурішою й драматичнішою (як у <em>Numb</em> гурту Linkin Park або <em>Save Tonight</em> Eagle-Eye Cherry):
           </p>
-          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Порівняти мінорний старт (vi – IV – I – V)</button>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Порівняти мінорний старт (vi – IV – I – V)</button>
         </div>
       </div>
     `
@@ -955,8 +955,8 @@ const KNOWLEDGE_ARTICLES_UK = [
           У мажорній гамі між VII ступенем (<strong>Сі / B</strong> у до мажорі) та верхньою тонікою (<strong>До / C</strong>) лежить усього один півтон. Зіграй гаму від C до B і зупинись — слух буквально вимагатиме останнього кроку:
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Гама з зупинкою на B (незавершено!)</button>
-          <button class="btn-tool" data-play-custom="leading-tone">▶ Послухати розв’язання B → C</button>
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Гама з зупинкою на B (незавершено!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Послухати розв’язання B → C</button>
         </div>
 
         <h3>2. Розв’язання тритона (V7 → I)</h3>
@@ -970,7 +970,7 @@ const KNOWLEDGE_ARTICLES_UK = [
         <div class="article-highlight-box">
           <h4>Почуй, як обидва тяжіючі звуки сходяться всередину:</h4>
           <p>Спершу F і B дзвенять разом у гострій напрузі, а потім неминуче сходяться в E та C (чистий спокій):</p>
-          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Послухати стягування тритона (F+B → E+C)</button>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Послухати стягування тритона (F+B → E+C)</button>
         </div>
       </div>
     `
@@ -998,8 +998,8 @@ const KNOWLEDGE_ARTICLES_UK = [
         <div class="article-highlight-box">
           <h4>Порівняй обидва варіанти поруч:</h4>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="plagal-major">▶ Звичайний: C – F – C</button>
-            <button class="btn-tool" data-play-custom="plagal-minor">▶ Мінорний трюк: C – F – Fm – C</button>
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Звичайний: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Мінорний трюк: C – F – Fm – C</button>
           </div>
         </div>
 
@@ -1033,8 +1033,8 @@ const KNOWLEDGE_ARTICLES_UK = [
           <h4>Швидкий слуховий тест: напруга шукає розрядки</h4>
           <p>Спочатку почуй суцільний статичний консонанс — а потім відчуй, як гостре затримання чисто вливається в дім:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-progression="I,I,I">▶ Тільки консонанс (статика)</button>
-            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Тертя → Розв’язання</button>
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Тільки консонанс (статика)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Тертя → Розв’язання</button>
           </div>
         </div>
 
@@ -1052,9 +1052,9 @@ const KNOWLEDGE_ARTICLES_UK = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
             <div class="spectrum-sub">Октава (2:1), квінта (3:2) та кварта (4:3): настільки чисті й спаяні, що звучать майже як єдиний звук — ідеальні для квінтакордів, бурдонів і монументальних фіналів.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="P8">▶ Октава (2:1)</button>
-              <button class="btn-tool" data-play-interval-harm="P5">▶ Квінта (3:2)</button>
-              <button class="btn-tool" data-play-interval-harm="P4">▶ Кварта (4:3)</button>
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Октава (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ Квінта (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ Кварта (4:3)</button>
             </div>
           </div>
 
@@ -1066,9 +1066,9 @@ const KNOWLEDGE_ARTICLES_UK = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Великі й малі терції та сексти: достатньо самостійності, щоб випромінювати теплий мажор або мінор. Цікавий факт: у ранньому Середньовіччі терції навіть уважали дисонансами, аж поки Ренесанс не зробив їх основою гармонії!</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M3">▶ Вел. терція (5:4)</button>
-              <button class="btn-tool" data-play-interval-harm="m3">▶ Мал. терція (6:5)</button>
-              <button class="btn-tool" data-play-interval-harm="M6">▶ Вел. секста (5:3)</button>
+              <button class="btn-tool" data-play-interval-harm="M3">▶ Вел. терція (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ Мал. терція (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ Вел. секста (5:3)</button>
             </div>
           </div>
 
@@ -1080,8 +1080,8 @@ const KNOWLEDGE_ARTICLES_UK = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
             <div class="spectrum-sub">Велика секунда й мала септима вносять лагідне рухливе тертя — невіддільні від блюзу, соулу та теплих джазових септакордів.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M2">▶ Вел. секунда (9:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m7">▶ Мал. септима (16:9)</button>
+              <button class="btn-tool" data-play-interval-harm="M2">▶ Вел. секунда (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ Мал. септима (16:9)</button>
             </div>
           </div>
 
@@ -1093,9 +1093,9 @@ const KNOWLEDGE_ARTICLES_UK = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
             <div class="spectrum-sub">Мала секунда, велика септима й тритон стикаються зі швидким биттям хвиль — напруга, мов хижак у «Щелепах» або гострий ввідний тон перед тонікою.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="TT">▶ Тритон (45:32)</button>
-              <button class="btn-tool" data-play-interval-harm="M7">▶ Вел. септима (15:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m2">▶ Мал. секунда (16:15)</button>
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Тритон (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ Вел. септима (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ Мал. секунда (16:15)</button>
             </div>
           </div>
         </div>
@@ -1111,14 +1111,14 @@ const KNOWLEDGE_ARTICLES_UK = [
           <div class="k-compare-box is-peach">
             <h5>Тісно й каламутно (низький регістр)</h5>
             <p>Два звуки тиснуться в одну критичну смугу внутрішнього вуха:</p>
-            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Вел. терція в басу (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Мал. секунда в басу (C2+Db2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Вел. терція в басу (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Мал. секунда в басу (C2+Db2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Прозоро й широко (середина / широке розташування)</h5>
             <p>Той самий інтервал миттєво розкривається, варто його підняти чи розвести:</p>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Вел. терція в середині (C4+E4)</button>
-            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Широкий інтервал (C3+Db5)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Вел. терція в середині (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Широкий інтервал (C3+Db5)</button>
           </div>
         </div>
 
@@ -1128,11 +1128,11 @@ const KNOWLEDGE_ARTICLES_UK = [
         </p>
 
         <div class="article-highlight-box">
-          <h4>Експеримент: велика септима C + B (15 : 8)</h4>
+          <h4>Експеримент: велика септима C + B (15 : 8)</h4>
           <p>Сама по собі пара <strong>C4 + B4</strong> звучить колюче. Підклади всередину E4 і G4 (утворивши <strong>Cmaj7</strong>) — і слух почує гармонійну підтримку обертонів: гострота миттєво стане золотим джазовим оксамитом!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="isol-maj7">▶ Ізольовано: C4 + B4</button>
-            <button class="btn-tool" data-play-custom="chord-maj7">▶ У контексті: Cmaj7 (C–E–G–B)</button>
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Ізольовано: C4 + B4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ У контексті: Cmaj7 (C–E–G–B)</button>
           </div>
         </div>
       </div>
@@ -1159,63 +1159,63 @@ const KNOWLEDGE_ARTICLES_UK = [
               <strong>Мала секунда (m2)</strong>
               <span>Тема «Щелепи» (Jaws) / «Рожева пантера»</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m2">▶ Слухати</button>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Слухати</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Велика секунда (M2)</strong>
               <span>Happy Birthday / Frère Jacques</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M2">▶ Слухати</button>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Слухати</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Мала терція (m3)</strong>
               <span>Seven Nation Army / Greensleeves</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m3">▶ Слухати</button>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Слухати</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Велика терція (M3)</strong>
               <span>When the Saints / Morning Has Broken</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M3">▶ Слухати</button>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Слухати</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Чиста кварта (P4)</strong>
               <span>Гаррі Поттер / Весільний марш Вагнера</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P4">▶ Слухати</button>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Слухати</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Тритон (TT)</strong>
               <span>Сімпсони («The Simp-sons») / Maria</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="TT">▶ Слухати</button>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Слухати</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Чиста квінта (P5)</strong>
               <span>Зоряні війни / Twinkle, Twinkle, Little Star</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P5">▶ Слухати</button>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Слухати</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Велика секста (M6)</strong>
               <span>My Bonnie Lies Over the Ocean</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M6">▶ Слухати</button>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Слухати</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Чиста октава (P8)</strong>
               <span>Somewhere Over the Rainbow</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P8">▶ Слухати</button>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Слухати</button>
           </div>
         </div>
       </div>
@@ -1245,8 +1245,8 @@ const KNOWLEDGE_ARTICLES_UK = [
           <h4>Експеримент «Еврика»: та сама нота E4 у двох ролях</h4>
           <p>Почуй абсолютно однаковий цільовий звук <strong>E4</strong> двічі — спершу після тризвука до мажору (теплий спокій), а потім після фа мажору (неспокійне тяжіння):</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="context-c">▶ E4 у до мажорі (спокійна Mi)</button>
-            <button class="btn-tool" data-play-custom="context-f">▶ E4 у фа мажорі (напружена Ti)</button>
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 у до мажорі (спокійна Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 у фа мажорі (напружена Ti)</button>
           </div>
         </div>
 
@@ -1291,8 +1291,8 @@ const KNOWLEDGE_ARTICLES_UK = [
           <h4>Порівняння на слух: Чистий натуральний тризвук vs. фортепіано 12-TET</h4>
           <p>Спершу послухай акустично чистий мажорний тризвук (<code>4:5:6</code> — квінта <code>3:2</code>, терція <code>5:4</code>), а одразу після нього той самий до-мажор у рівномірній темперації 12-TET. Зверни увагу на легке тремтіння темперованої терції!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Чистий тризвук (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Темперація 12-TET (фортепіано)</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Чистий тризвук (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Темперація 12-TET (фортепіано)</button>
           </div>
         </div>
 
@@ -1325,16 +1325,16 @@ const KNOWLEDGE_ARTICLES_UK = [
           Від Атлантики через Каїр, Багдад і Тегеран до Стамбула серце класичного мистецтва б’ється не в акордових змінах, а в тонко вивірених мелодичних маршрутах: арабських <strong>Maqamat</strong>, турецьких <strong>Makamlar</strong> і перських <strong>Dastgāh</strong> (зі знаками <em>Корон</em> і <em>Сорі</em>). Замість готової семизвучної гами музиканти поєднують малі 3–5-тонові ланки <strong>Jins</strong> (мн. <em>Ajnas</em>). Кожен макам задає і мікротональні відтінки, і траєкторію фрази (<em>Sayr</em>), і емоційний стан.
         </p>
         <p>
-          Головна візитівка цієї звукової культури — <strong>нейтральні інтервали</strong>, передусім <em>нейтральна терція</em> близько <strong>350 центів</strong> (рівно посередині між західною малою терцією 300 ct та великою 400 ct!). На західному роялі такого звуку не існує, зате на безладовому <em>Уді</em> або тростинній флейті <em>Ней</em> він становить осяйне осердя багатовікового репертуару.
+          Головна візитівка цієї звукової культури — <strong>нейтральні інтервали</strong>, передусім <em>нейтральна терція</em> близько <strong>350 центів</strong> (рівно посередині між західною малою терцією 300 ct та великою 400 ct!). На західному роялі такого звуку не існує, зате на безладовому <em>Уді</em> або тростинній флейті <em>Ней</em> він становить осяйне осердя багатовікового репертуару.
         </p>
 
         <div class="article-highlight-box">
           <h4>Мікротональна лабораторія: Три терції поруч (Maqam Rast &amp; Bayati)</h4>
-          <p>Порівняй над одним опорним тоном західну велику терцію (<code>400 ct</code>), арабську нейтральну терцію (<code>350 ct</code>) та малу терцію (<code>300 ct</code>) — а потім почуй <strong>Maqam Rast</strong> і характерний чвертьтоновий зворот <strong>Maqam Bayati</strong>:</p>
+          <p>Порівняй над одним опорним тоном західну велику терцію (<code>400 ct</code>), арабську нейтральну терцію (<code>350 ct</code>) та малу терцію (<code>300 ct</code>) — а потім почуй <strong>Maqam Rast</strong> і характерний чвертьтоновий зворот <strong>Maqam Bayati</strong>:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Велика vs Нейтральна vs Мала терція</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 &amp; 1050 ct)</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam Bayati (ступінь 150 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Велика vs Нейтральна vs Мала терція</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 &amp; 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam Bayati (ступінь 150 ct)</button>
           </div>
         </div>
 
@@ -1353,7 +1353,7 @@ const KNOWLEDGE_ARTICLES_UK = [
           <h4>Приклад для слухання: Раґа Бхайрав над бурдоном Танпури (Sa–Pa)</h4>
           <p>Зверни увагу на наднизький другий ступінь (<code>Ati-Komal Re</code>) та спокійне шестиступеневе повернення до заспокійливого <code>Sa</code>:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Раґа Бхайрав (Танпура + 22-Шруті інтонація)</button>
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Раґа Бхайрав (Танпура + 22-Шруті інтонація)</button>
           </div>
         </div>
 
@@ -1374,8 +1374,8 @@ const KNOWLEDGE_ARTICLES_UK = [
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Звукоряд Слендро (~240 ct рівномірно)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Балійське мерехтіння Омбак (~7 Гц)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Звукоряд Слендро (~240 ct рівномірно)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Балійське мерехтіння Омбак (~7 Гц)</button>
         </div>
 
         <h3>6. Субсахарська Африка й Східна Азія: поліритмія, Blue Notes і мистецтво тиші</h3>
@@ -1386,7 +1386,7 @@ const KNOWLEDGE_ARTICLES_UK = [
         </ul>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ Дзвіночок 12/8 Timeline + поліритмія 4-на-3</button>
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ Дзвіночок 12/8 Timeline + поліритмія 4-на-3</button>
         </div>
 
         <h3>7. Чотири осі світового порівняння — і користь для твого слуху</h3>
@@ -1394,7 +1394,7 @@ const KNOWLEDGE_ARTICLES_UK = [
           <div class="song-cheat-row">
             <div>
               <strong>1. Звукоряд і стрій</strong>
-              <span>Захід: 12 фіксованих кроків по 100 центів (12-TET). Світ: 5-тоновий Слендро (~240 ct), 22 Шруті, 53-комова система Макам або текучі вокальні центри.</span>
+              <span>Захід: 12 фіксованих кроків по 100 центів (12-TET). Світ: 5-тоновий Слендро (~240 ct), 22 Шруті, 53-комова система Макам або текучі вокальні центри.</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -1468,7 +1468,7 @@ const KNOWLEDGE_ARTICLES_UK = [
             <li><strong>Для бемолів (♭):</strong> <em>Передостанній бемоль</em> прямо називає мажорну тональність! (Приклад: 3 бемолі = Сі♭, <strong>Мі♭</strong>, Ля♭ → <strong>Мі♭ мажор</strong>. Лише 1♭ = <strong>Фа мажор</strong> запам’ятовується окремо).</li>
             <li><strong>Паралельний мінор:</strong> Відрахуй <strong>3 півтони (малу терцію) вниз</strong> від мажорної тоніки (До мажор → ля мінор, Соль мажор → мі мінор).</li>
           </ul>
-          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Відкрити інтерактивне квінтове коло</button>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Відкрити інтерактивне квінтове коло</button>
         </div>
 
         <h3>2. Орієнтири на нотному стані: скрипковий, басовий та альтовий ключі</h3>
@@ -1512,28 +1512,28 @@ const KNOWLEDGE_ARTICLES_UK = [
               <strong>Мала секунда (1 півтон) &amp; Велика секунда (2 півтони)</strong>
               <span>• <strong>Мала секунда:</strong> <em>Щелепи (Jaws)</em> вгору / <em>До Елізи</em> вниз.<br>• <strong>Велика секунда:</strong> <em>Happy Birthday</em> (після повтору першого тону) або початок мажорної гами.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="1">▶ м2</button>
+            <button class="btn-tool" data-play-int-asc="1">▶ м2</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Мала терція (3 півтони) &amp; Велика терція (4 півтони)</strong>
               <span>• <strong>Мала терція:</strong> <em>Greensleeves</em> вгору / кування зозулі або <em>Hey Jude</em> вниз.<br>• <strong>Велика терція:</strong> <em>Oh When the Saints</em> вгору / <em>Summertime</em> вниз.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="4">▶ в3</button>
+            <button class="btn-tool" data-play-int-asc="4">▶ в3</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Чиста кварта (5 півтонів) &amp; Тритон (6 півтонів)</strong>
               <span>• <strong>Чиста кварта:</strong> <em>Весільний марш («Here Comes the Bride»)</em> або <em>Amazing Grace</em>.<br>• <strong>Тритон (зб. 4 / зм. 5):</strong> <em>Сімпсони («The Simp-sons»)</em> або <em>Maria (West Side Story)</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="6">▶ Тритон</button>
+            <button class="btn-tool" data-play-int-asc="6">▶ Тритон</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Чиста квінта (7 півтонів), Велика секста (9) &amp; Октава (12)</strong>
               <span>• <strong>Чиста квінта:</strong> <em>Зоряні війни (Star Wars)</em> або <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Велика секста:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Октава:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="7">▶ ч5</button>
+            <button class="btn-tool" data-play-int-asc="7">▶ ч5</button>
           </div>
         </div>
 
@@ -1609,14 +1609,14 @@ const KNOWLEDGE_ARTICLES_UK = [
               <strong>1 · 4 · 5 — Три мажорні акорди (Тоніка, Субдомінанта, Домінанта)</strong>
               <span>Без додаткових знаків: у До мажорі це <strong>C (1)</strong>, <strong>F (4)</strong> і <strong>G (5)</strong>.</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>2- · 3- · 6- — Три мінорні акорди</strong>
               <span>Мінус (<strong>-</strong>) або <strong>m</strong> означає мінор: у До мажорі це <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> і <strong>Am (6-)</strong>.</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
           </div>
           <div class="song-cheat-row">
             <div>
@@ -1683,8 +1683,8 @@ const KNOWLEDGE_ARTICLES_UK = [
           <p>
             Відкрийте <strong>інструмент Nashville Number System</strong>, щоб перемикати 12 тональностей і слухати ступені, або окремий <strong>Перекладач каподастра</strong> для перерахунку звучання, ладу й аплікатур:
           </p>
-          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Відкрити інструмент Nashville</button>
-          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Відкрити перекладач каподастра</button>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Відкрити інструмент Nashville</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Відкрити перекладач каподастра</button>
         </div>
       </div>
     `
@@ -1750,8 +1750,8 @@ const KNOWLEDGE_ARTICLES_UK = [
           <h4>Тест на слух: класична плутанина</h4>
           <p>Мала й велика секста відрізняються лише на півтон. Прослухай обидві поспіль і зверни увагу на забарвлення: м’яке й тужливе – чи відкрите й світле?</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-int-asc="8">▶ Мала секста</button>
-            <button class="btn-tool" data-play-int-asc="9">▶ Велика секста</button>
+            <button class="btn-tool" data-play-int-asc="8">▶ Мала секста</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Велика секста</button>
           </div>
         </div>
 
@@ -1789,32 +1789,32 @@ const KNOWLEDGE_ARTICLES_UK = [
             <h5>Лідійський = мажор із #4</h5>
             <p>Збільшена кварта відриває мажор від землі: ширяючий, зачарований, кінематографічний. Типовий для кіномузики Джона Вільямса, заставки <em>«Сімпсонів»</em> і Джо Сатріані.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="lydian">▶ Характерний зворот</button>
-              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Маятник I – II</button>
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Характерний зворот</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Маятник I – II</button>
             </div>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Міксолідійський = мажор із b7</h5>
             <p>Мала септима робить мажор земним, невимушеним і роковим – без нетерплячого вступного тону. Його чути в <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> і незліченних рок- і фолк-рифах.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Характерний зворот</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Маятник I – bVII</button>
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Характерний зворот</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Маятник I – bVII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Дорійський = мінор із ♮6</h5>
             <p>Велика секста освітлює мінор: невимушений, грувовий, трохи сповнений надії. <em>«Oye Como Va»</em>, <em>«So What»</em> Майлза Девіса й <em>«Scarborough Fair»</em> живуть ним.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="dorian">▶ Характерний зворот</button>
-              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Маятник i – IV</button>
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Характерний зворот</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Маятник i – IV</button>
             </div>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Фригійський = мінор із b2</h5>
             <p>Мала секунда одразу над тонікою звучить темно, по-іспанськи й загрозливо – її люблять фламенко й метал-рифи.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Характерний зворот</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Маятник i – bII</button>
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Характерний зворот</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Маятник i – bII</button>
             </div>
           </div>
         </div>
@@ -1823,23 +1823,23 @@ const KNOWLEDGE_ARTICLES_UK = [
         <p>Найбільше плутанини виникає між двома ладами, що відрізняються лише однією нотою. Прослухай пари поспіль, завжди від C:</p>
         <p><strong>Іонійський ↔ Лідійський:</strong> лише кварта (F або F#)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ C іонійський</button>
-          <button class="btn-tool" data-play-mode-scale="lydian">▶ C лідійський</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C іонійський</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C лідійський</button>
         </div>
         <p><strong>Іонійський ↔ Міксолідійський:</strong> лише септима (B або Bb)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ C іонійський</button>
-          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C міксолідійський</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C іонійський</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C міксолідійський</button>
         </div>
         <p><strong>Еолійський ↔ Дорійський:</strong> лише секста (Ab або A)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C еолійський</button>
-          <button class="btn-tool" data-play-mode-scale="dorian">▶ C дорійський</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C еолійський</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C дорійський</button>
         </div>
         <p><strong>Еолійський ↔ Фригійський:</strong> лише секунда (D або Db)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C еолійський</button>
-          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C фригійський</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C еолійський</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C фригійський</button>
         </div>
 
         <h3>Від світлого до темного</h3>
@@ -1847,7 +1847,7 @@ const KNOWLEDGE_ARTICLES_UK = [
           Якщо впорядкувати сім ладів за кількістю знижених нот порівняно з лідійським, вийде драбина від найсвітлішого до найтемнішого звучання: <strong>Лідійський → Іонійський → Міксолідійський → Дорійський → Еолійський → Фригійський → Локрійський</strong>. Кожен крок праворуч знижує рівно одну ноту. Локрійський стоїть у самому низу: через зменшену квінту він не має стійкого основного акорду й трапляється майже лише в металі та джазі.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="modes">До путівника ладами →</button>
+          <button class="btn-tool" data-jump-ref="modes">До путівника ладами →</button>
         </div>
 
         <div class="article-highlight-box">
@@ -1883,7 +1883,7 @@ const KNOWLEDGE_ARTICLES_UK = [
         <div class="article-highlight-box">
           <h4>Тест на слух: крізь увесь спектр</h4>
           <p>Синусоїдальний тон рухається октавами від 63 Гц до 12 кГц. Для найглибших басів і найвищих верхів потрібні хороші навушники – динаміки телефону ледве їх відтворюють. Починай тихо!</p>
-          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Мандрівка синуса 63 Гц → 12 кГц</button>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Мандрівка синуса 63 Гц → 12 кГц</button>
         </div>
 
         <h3>Смуги та їхні прізвиська</h3>
@@ -1930,7 +1930,7 @@ const KNOWLEDGE_ARTICLES_UK = [
           Частотний тренінг найкраще вдається на малій гучності. На великій гучності баси й верхи здаються гучнішими, ніж є, а вухо швидко втомлюється. Став гучність так, щоб поруч ще можна було нормально розмовляти, і роби перерву кожні 20–30 хвилин.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="production">До путівника з продюсування →</button>
+          <button class="btn-tool" data-jump-ref="production">До путівника з продюсування →</button>
         </div>
       </div>
     `
@@ -1952,10 +1952,10 @@ const KNOWLEDGE_ARTICLES_UK = [
 
         <h3>Чисті інтервали: прості співвідношення</h3>
         <p>
-          Коли два звуки разом звучать особливо спокійно, їхні частоти утворюють просте співвідношення: октава <strong>2 : 1</strong>, квінта <strong>3 : 2</strong>, велика терція <strong>5 : 4</strong>. Їхні обертони тоді точно збігаються, і нічого не б’ється.
+          Коли два звуки разом звучать особливо спокійно, їхні частоти утворюють просте співвідношення: октава <strong>2 : 1</strong>, квінта <strong>3 : 2</strong>, велика терція <strong>5 : 4</strong>. Їхні обертони тоді точно збігаються, і нічого не б’ється.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-article-link="art-physics-waves">До статті «Консонанс і дисонанс» →</button>
+          <button class="btn-tool" data-open-article-link="art-physics-waves">До статті «Консонанс і дисонанс» →</button>
         </div>
 
         <h3>Проблема: дванадцять квінт не замикаються</h3>
@@ -1966,8 +1966,8 @@ const KNOWLEDGE_ARTICLES_UK = [
           <h4>Тест на слух: кома</h4>
           <p>Спершу звичайне C, потім обидва разом: C наприкінці дванадцяти чистих квінт (перенесене у вихідну октаву) разом з оригіналом. Це биття – різниця, яка має десь зникнути в системі.</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Оригінальне C</button>
-            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C із квінт + оригінальне C</button>
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Оригінальне C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C із квінт + оригінальне C</button>
           </div>
         </div>
 
@@ -1982,12 +1982,12 @@ const KNOWLEDGE_ARTICLES_UK = [
           <h4>Тест на слух: чисто чи рівномірно</h4>
           <p>Зверни увагу на швидке тріпотіння в темперованій терції – у чистій терції звучання стоїть на місці. У квінт різниця значно менша.</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Чиста велика терція (5 : 4)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Темперована велика терція</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Чиста велика терція (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Темперована велика терція</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Чиста квінта (3 : 2)</button>
-            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Темперована квінта</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Чиста квінта (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Темперована квінта</button>
           </div>
         </div>
 
@@ -2015,7 +2015,7 @@ const KNOWLEDGE_ARTICLES_UK = [
           <li><strong>Камертон:</strong> 440 Гц для A – міжнародний стандарт. Багато оркестрів налаштовуються трохи вище, на 442 чи 443 Гц, барокові ансамблі часто нижче, на 415 Гц. У тюнері ти встановлюєш це повзунком A.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-tuner>Відкрити тюнер →</button>
+          <button class="btn-tool" data-open-tuner>Відкрити тюнер →</button>
         </div>
       </div>
     `
@@ -2023,14 +2023,14 @@ const KNOWLEDGE_ARTICLES_UK = [
 ];
 
 const PHYSICS_WAVE_EXPLANATIONS_UK = {
-  "2,1": "<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.",
-  "3,2": "<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.",
-  "4,3": "<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.",
-  "5,4": "<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.",
-  "6,5": "<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.",
-  "5,3": "<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.",
-  "45,32": "<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!",
-  "16,15": "<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."
+  "2,1": "<strong>Октава (2 : 1):</strong> На 2 довгі зелені хвилі основного тону лягають рівно <strong>4 вдвічі коротші оранжеві хвилі</strong>. На 3-й доріжці загальний малюнок повторюється один в один на кожному пунктирі — тому обидва тони майже зливаються в один.",
+  "3,2": "<strong>Чиста квінта (3 : 2):</strong> Поки основний тон робить 2 довгі зелені хвилі, верхній звук описує рівно <strong>3 оранжеві хвилі</strong>. Кожні два цикли вони чисто сходяться — стабільно, відкрито і потужно.",
+  "4,3": "<strong>Чиста кварта (4 : 3):</strong> 3 зелені хвилі точно сходяться з 4 оранжевими, і далі весь візерунок стартує синхронно з нуля.",
+  "5,4": "<strong>Велика терція (5 : 4):</strong> 4 зелені на 5 оранжевих циклів. На 3-й доріжці виходить м’яка, плавна хвиля — саме так звучать теплі мажорні акорди.",
+  "6,5": "<strong>Мала терція (6 : 5):</strong> 5 зелених хвиль проти 6 оранжевих: трохи щільніше перекриття, ніж у великій терції — саме цей рух надає мінору його чуттєвого відтінку.",
+  "5,3": "<strong>Велика секста (5 : 3):</strong> Співвідношення 1,67 : 1 — обернення малої терції. Широка, співуча й приємно врівноважена.",
+  "45,32": "<strong>Тритон (45 : 32):</strong> Оранжеві гребені майже ніде не потрапляють у зелену сітку — подивись на 3-тю доріжку: хвиля стає колючою і напруженою!",
+  "16,15": "<strong>Мала секунда (16 : 15):</strong> Обидві хвилі майже однаково швидкі, але крок за кроком розходяться — так на 3-й доріжці з’являються товсті й тонкі «животики» (биття)."
 };
 
 const PHYSICS_OVERTONES_UK = [
@@ -2108,10 +2108,10 @@ function renderPhysicsReferenceHTML_UK() {
       <div class="k-meta-box">
         <strong>Послухай сам — стрибок на октаву та форми хвиль на C4 (261,6 Гц):</strong>
         <div class="k-btn-row" style="margin-top:0.35rem;">
-          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Гц</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Чиста синусоїда</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Трикутник (м’якший)</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Пила (кусача)</button>
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Гц</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Чиста синусоїда</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Трикутник (м’якший)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Пила (кусача)</button>
         </div>
       </div>
     </article>
@@ -2131,10 +2131,10 @@ function renderPhysicsReferenceHTML_UK() {
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Чистий синус:</strong> Лише один стовпчик на 1× — нуль обертонів. Звучить гладко й стерильно, бо немає вищих частот для забарвлення.">▶ Синусоїда (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Фортепіано (Семпл):</strong> Сильний основний тон і теплі нижні обертони, що плавно згасають угору — саме тому рояль звучить об’ємно.">▶ Семпл фортепіано (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Гітара (Семпл):</strong> Щипок струни додає набагато більше енергії в середні й верхні стовпчики — звідси виразна атака та яскравість.">▶ Семпл гітари (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Струнні (Семпл):</strong> Смичок постійно підживлює навіть високі обертони (6×–10×). Тому струнні шовковисто мерехтять і прорізають мікс.">▶ Семпл струнних (C4)</button>
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Чистий синус:</strong> Лише один стовпчик на 1× — нуль обертонів. Звучить гладко й стерильно, бо немає вищих частот для забарвлення.">▶ Синусоїда (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Фортепіано (Семпл):</strong> Сильний основний тон і теплі нижні обертони, що плавно згасають угору — саме тому рояль звучить об’ємно.">▶ Семпл фортепіано (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Гітара (Семпл):</strong> Щипок струни додає набагато більше енергії в середні й верхні стовпчики — звідси виразна атака та яскравість.">▶ Семпл гітари (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Струнні (Семпл):</strong> Смичок постійно підживлює навіть високі обертони (6×–10×). Тому струнні шовковисто мерехтять і прорізають мікс.">▶ Семпл струнних (C4)</button>
         </div>
 
         <div class="freq-spec-bars">
@@ -2224,12 +2224,12 @@ function renderPhysicsReferenceHTML_UK() {
         `).join("")}
       </div>
       <div class="k-meta-box">
-        <strong>Чому мажор звучить так природно:</strong> Обертони <strong>4 : 5 : 6</strong> самі по собі дають яскравий мажорний акорд внизу, а чистий мінор ховається значно вище на <strong>10 : 12 : 15</strong>!
+        <p class="k-meta-text"><strong>Чому мажор звучить так природно:</strong> Обертони <strong>4 : 5 : 6</strong> самі по собі дають яскравий мажорний акорд внизу, а чистий мінор ховається значно вище на <strong>10 : 12 : 15</strong>!</p>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="65.41,130.82,196.23,261.64,327.05,392.46,457.87,523.28,588.69,654.1,719.51,784.92" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Весь звукоряд (1–12)</button>
-        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Мажорне ядро (4:5:6)</button>
-        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Мінорне ядро (10:12:15)</button>
+        <button class="btn-tool" data-play-freqs="65.41,130.82,196.23,261.64,327.05,392.46,457.87,523.28,588.69,654.1,719.51,784.92" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Весь звукоряд (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Мажорне ядро (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Мінорне ядро (10:12:15)</button>
       </div>
     </article>
 
@@ -2243,10 +2243,10 @@ function renderPhysicsReferenceHTML_UK() {
         Зіграй дві майже однакові струни — їхні гребені то збігаються (вдвічі голосніше), то гасять одне одного (короткий спад). Це «вау-вау-вау» називають <strong>биттям</strong>. Число пульсацій на секунду дорівнює <strong>різниці в Гц</strong> — коли стрій ідеальний, хвилювання повністю стихає!
       </p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Гц (440+440 · ідеально рівно)</button>
-        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Гц (440+442 · 2 пульс./с)</button>
-        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Гц (440+446 · швидке тремтіння)</button>
-        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Гц (440+466 · шорстке тертя)</button>
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Гц (440+440 · ідеально рівно)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Гц (440+442 · 2 пульс./с)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Гц (440+446 · швидке тремтіння)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Гц (440+466 · шорстке тертя)</button>
       </div>
     </article>
 
@@ -2266,14 +2266,14 @@ function renderPhysicsReferenceHTML_UK() {
         <div class="k-compare-box is-sage">
           <h5>Чистий стрій (5:4)</h5>
           <p>Нуль биття — гладке злиття, але працює не в усіх тональностях:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Чиста терція (5:4 · гладко)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Чистий тризвук C</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Чиста терція (5:4 · гладко)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Чистий тризвук C</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Фортепіано / Рівномірна (+14 ц.)</h5>
           <p>Справжні студійні семпли фортепіано: легке мерехтіння — грай у всіх 12 тональностях:</p>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Фортепіанна терція (Семпл C4 + E4)</button>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ C-мажор фортепіано (Семпл)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Фортепіанна терція (Семпл C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ C-мажор фортепіано (Семпл)</button>
         </div>
       </div>
     </article>
@@ -2432,7 +2432,7 @@ const CATEGORY_HELP_GUIDES_UK = {
         <li><strong>1. Каданс, відлік і справжній нотний стан:</strong> Послідовність <code>I – vi – IV – V</code> фіксує тональність, далі йде 1 такт відліку в розмірі <code>4/4</code> або <code>3/4</code>, а потім 4–6 нот (восьмі, чверті, чверті з крапкою, половинні та паузи), видимі на нотному стані.</li>
         <li><strong>2. Три стилі мелодій:</strong> На сторінці категорії обирай <strong>Ритмічна мелодія</strong> (тривалості вже показано на стані, фокус на висоті), <strong>Комбо-диктант</strong> (визначаєш висоту на клавіатурі <em>і</em> тривалість <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> унизу в будь-якому порядку) або <strong>Рівномірно (База)</strong> (4 рівні половинні ноти для старту).</li>
         <li><strong>3. Послідовне розкриття на нотоносці:</strong> Щойно нота розгадана, її назва (<code>Do–Ti</code> або цифра ступеня <code>1–7</code>) з’являється під нотним станом, а фокус іде до наступного знака питання.</li>
-        <li><strong>4. Повтор і натискання на ноти:</strong> Натискай <strong>▶ Слухати</strong>, щоб почути всю фразу без втрати прогресу. <strong>Ще раз ноту</strong> (або клік по вже розгаданій чи поточній ноті на стані) програє окремо цей звук із коротким пульсом.</li>
+        <li><strong>4. Повтор і натискання на ноти:</strong> Натискай <strong>▶ Слухати</strong>, щоб почути всю фразу без втрати прогресу. <strong>Ще раз ноту</strong> (або клік по вже розгаданій чи поточній ноті на стані) програє окремо цей звук із коротким пульсом.</li>
       </ul>
 
       <h3>Рівні, тональності та керування</h3>
@@ -2491,7 +2491,7 @@ const CATEGORY_HELP_GUIDES_UK = {
 
       <div class="article-highlight-box">
         <h4>Порада та Іспит категорії</h4>
-        <p>Починай <strong>Ритм-тап</strong> з увімкненим <strong>кліком</strong> близько 80–95 BPM і за бажанням увімкни <strong>Авто-перехід</strong> ліворуч знизу. Коли відчуєш впевнений пульс, переходь у <strong>Сліпий режим</strong>, <strong>читання з нот без метронома</strong>, режим <strong>Лише слухати</strong> або 4-рівневий <strong>Іспит категорії</strong>.</p>
+        <p>Починай <strong>Ритм-тап</strong> з увімкненим <strong>кліком</strong> близько 80–95 BPM і за бажанням увімкни <strong>Авто-перехід</strong> ліворуч знизу. Коли відчуєш впевнений пульс, переходь у <strong>Сліпий режим</strong>, <strong>читання з нот без метронома</strong>, режим <strong>Лише слухати</strong> або 4-рівневий <strong>Іспит категорії</strong>.</p>
       </div>
     `
   },
@@ -2505,7 +2505,7 @@ const CATEGORY_HELP_GUIDES_UK = {
       <ul class="article-steps-list">
         <li><strong>1. Розпізнавання частот (Синус, 3 рівні):</strong> Почуй вирівняний за гучністю синус від саб-басу (<code>63 Гц</code>) до повітряних верхів (<code>12 кГц</code>) у наборах <strong>5 смуг</strong>, <strong>8 октавних смуг</strong> або <strong>12 смуг</strong>. Натискай <strong>«Опора: 1 кГц»</strong> будь-коли для референсу.</li>
         <li><strong>2. EQ у рожевому шумі (3 рівні):</strong> У <strong>вільному тренуванні</strong> рожевий шум одразу звучить безперервно <strong>з увімкненим підсиленням EQ</strong> (Рівень 1: Широкий EQ <code>+10 дБ / Q 1,6</code>, Рівень 2: Октавний <code>+8,5 дБ / Q 2,6</code>, Рівень 3: Хірургічний <code>+7 дБ / Q 4,2</code>). Плавно перемикайся на чистий шум через верхню картку <strong>Flat</strong> або кнопку <strong>«Байпас Flat»</strong> (<code>Flat: УВІМК.</code>). У режимі <strong>Лише слухати</strong> спочатку коротко звучить нейтральний <em>Flat</em>, далі довший <em>EQ-буст</em> і за кілька секунд відкривається смуга.</li>
-        <li><strong>3. Стереополе й панорама (4 рівні):</strong> Слухай короткі багатодоріжкові аранжування (<em>Soul-Funk, Акустичний поп, Джаз-боса, Камерний поп</em>) і визначай місце шуканого інструмента між лівим і правим каналами: <strong>Рівень 1</strong> — <strong>5 зон</strong> (<code>L 100 %</code> – <code>R 100 %</code>), <strong>Рівень 2</strong> — <strong>7 нюансів</strong>, <strong>Рівень 3</strong> — <strong>плавний повзунок</strong> (допуск <code>±15 %</code>), <strong>Рівень 4</strong> — розміщення <strong>3 інструментів одночасно</strong> на сцені. <strong>Петля (Loop)</strong> вмикається автоматично, <strong>«Тест L / R»</strong> перевіряє навушники, а після відповіді <strong>півкругла сцена</strong> й кнопки <strong>«Повний мікс» / «Соло»</strong> відкривають увесь мікс.</li>
+        <li><strong>3. Стереополе й панорама (4 рівні):</strong> Слухай короткі багатодоріжкові аранжування (<em>Soul-Funk, Акустичний поп, Джаз-боса, Камерний поп</em>) і визначай місце шуканого інструмента між лівим і правим каналами: <strong>Рівень 1</strong> — <strong>5 зон</strong> (<code>L 100 %</code> – <code>R 100 %</code>), <strong>Рівень 2</strong> — <strong>7 нюансів</strong>, <strong>Рівень 3</strong> — <strong>плавний повзунок</strong> (допуск <code>±15 %</code>), <strong>Рівень 4</strong> — розміщення <strong>3 інструментів одночасно</strong> на сцені. <strong>Петля (Loop)</strong> вмикається автоматично, <strong>«Тест L / R»</strong> перевіряє навушники, а після відповіді <strong>півкругла сцена</strong> й кнопки <strong>«Повний мікс» / «Соло»</strong> відкривають увесь мікс.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -2574,7 +2574,7 @@ const CATEGORY_HELP_GUIDES_UK = {
 
       <div class="article-highlight-box">
         <h4>Керування звуком, Лише слухати та Іспит</h4>
-        <p>Над відповідями кнопка <strong>Звук ноти: Так/Ні</strong> вимикає звук для абсолютно тихого читання з листа. Унизу <strong>▶ Послухати ноту</strong> / <strong>▶ Послухати акорд</strong> дає опціональну аудіопідказку у вільному режимі — а в 7-рівневому <strong>Іспиті категорії</strong> перетворюється на <strong>▶ Опорний звук</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>), щоб не підказувати відповідь. Праворуч <strong>Лише слухати</strong> запускає автоматичний потік у вибраному <strong>Темпі</strong> (від <em>Дуже повільно</em> до <em>Дуже швидко</em>).</p>
+        <p>Над відповідями кнопка <strong>Звук ноти: Так/Ні</strong> вимикає звук для абсолютно тихого читання з листа. Унизу <strong>▶ Послухати ноту</strong> / <strong>▶ Послухати акорд</strong> дає опціональну аудіопідказку у вільному режимі — а в 7-рівневому <strong>Іспиті категорії</strong> перетворюється на <strong>▶ Опорний звук</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>), щоб не підказувати відповідь. Праворуч <strong>Лише слухати</strong> запускає автоматичний потік у вибраному <strong>Темпі</strong> (від <em>Дуже повільно</em> до <em>Дуже швидко</em>).</p>
       </div>
     `
   }
@@ -2612,10 +2612,10 @@ function renderRhythmReferenceHTML_UK() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 Класичний</button>
-        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 Вальс</button>
-        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 Розлогий</button>
-        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 Непарний (3+2)</button>
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 Класичний</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 Вальс</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 Розлогий</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 Непарний (3+2)</button>
       </div>
     </article>
 
@@ -2636,10 +2636,10 @@ function renderRhythmReferenceHTML_UK() {
         <li><strong>Шістнадцяті ноти:</strong> Чотири гострі удари на долю (<em>1-е-і-а</em>) — двигун фанкового ґруву й хай-хетів у трепі.</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Чверті (1×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Восьмі (2×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Тріолі (3×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Шістнадцяті (4×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Чверті (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Восьмі (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Тріолі (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Шістнадцяті (4×)</button>
       </div>
     </article>
 
@@ -2668,14 +2668,14 @@ function renderRhythmReferenceHTML_UK() {
         <div class="k-compare-box is-peach">
           <h5>Марш проти бекбіту (2 і 4)</h5>
           <p>Акцент на <strong>1 і 3</strong> звучить як духовий марш. Перекинь клацання малого барабана на <strong>2 і 4</strong> (<em>бекбіт</em>) — і народжуються поп, рок і соул!</p>
-          <button class="btn-tool" data-play-rhythm="beat-march">▶ Марш (1 і 3)</button>
-          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Бекбіт (2 і 4)</button>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Марш (1 і 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Бекбіт (2 і 4)</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Синкопа та свінг / шафл</h5>
           <p><strong>Синкопа</strong> переносить акцент на слабке «і» між долями. У <strong>свінгу</strong> восьмі колишуться нерівномірно (приблизно 2:1 із тріольним відскоком замість рівних 1:1).</p>
-          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Синкопований ґрув</button>
-          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Відчуття свінгу</button>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Синкопований ґрув</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Відчуття свінгу</button>
         </div>
       </div>
     </article>
@@ -2699,7 +2699,7 @@ function renderRhythmReferenceHTML_UK() {
         </ul>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Послухати поліритмію «3 проти 2»</button>
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Послухати поліритмію «3 проти 2»</button>
       </div>
     </article>
   `;
@@ -2824,7 +2824,7 @@ function renderRhythmInstrumentsHTML_UK(filterCat = "all") {
         Кожен інструмент займає власний поверх частот, щоб у міксі не було каші: <strong>Бочка</strong> тримає низ, <strong>Малий барабан</strong> б’є в пробивній середині, а <strong>Хай-хет і Шейкер</strong> іскряться вгорі.
       </p>
       <div class="k-btn-row" style="margin-top:0.35rem;">
-        <button class="btn-tool" data-play-rhythm="band-groove">▶ Ґрув гурту (Бочка + Малий + Хет + Шейкер)</button>
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Ґрув гурту (Бочка + Малий + Хет + Шейкер)</button>
       </div>
     </div>
   ` : "";
@@ -2840,7 +2840,7 @@ function renderRhythmInstrumentsHTML_UK(filterCat = "all") {
       <p>${item.desc}</p>
       ${item.rhythmKey ? `
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
         </div>
       ` : ""}
     </article>
@@ -2877,7 +2877,7 @@ function renderVocalsReferenceHTML_UK() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Послухати хоровий акорд</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Послухати хоровий акорд</button>
       </div>
     </article>
 
@@ -2953,10 +2953,10 @@ function renderVocalsReferenceHTML_UK() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Діапазон сопрано</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Діапазон альта</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Діапазон тенора</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Фундамент баса</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Діапазон сопрано</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Діапазон альта</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Діапазон тенора</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Фундамент баса</button>
       </div>
     </article>
 
@@ -2969,9 +2969,9 @@ function renderVocalsReferenceHTML_UK() {
       <p>Фортепіано настроєне у <strong>12-ступеневій рівномірній темперації</strong>: його велика терція звучить на 14 центів вище за ідеал, щоб можна було вільно грати в усіх 12 тональностях. Вокалісти не скуті фіксованими ладами чи молоточками.</p>
       <p>Співаючи без супроводу, добрий хор інстинктивно підлаштовується в абсолютно чисті <strong>натуральні пропорції частот</strong> (2:1 октава, 3:2 квінта, 5:4 велика терція). Щойно велика терція сходиться без жодного биття, спільні обертони підсилюються — і акорд раптом розквітає дзвінкіше й об’ємніше (ефект «барбершоп-обертону»).</p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Побудувати по голосах (Бас → Сопрано)</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Повний акорд хору SATB</button>
-        <button class="btn-tool" data-open-warmup="true">▶ Відкрити 5-хв розспівку</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Побудувати по голосах (Бас → Сопрано)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Повний акорд хору SATB</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Відкрити 5-хв розспівку</button>
       </div>
     </article>
   `;
@@ -3479,7 +3479,7 @@ function renderInstrumentModuleHTML_UK(refKey) {
       ${item.demos?.length ? `
         <div class="k-btn-row">
           ${item.demos.map(d => `
-            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
+            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
           `).join("")}
         </div>
       ` : ""}
@@ -3740,8 +3740,8 @@ function renderModesReferenceHTML_UK(familyFilter = "all") {
           <p>${m.desc}</p>
           <p>${m.usage}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Гама (${m.rootLabel})</button>
-            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Зворот: ${m.vamp}</button>
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Гама (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Зворот: ${m.vamp}</button>
           </div>
         </article>
       `).join("")}
@@ -3925,7 +3925,7 @@ function renderKeysReferenceHTML_UK(circleFilter = "all") {
 
     <div class="k-sibling-bar">
       <span><strong>Досліджуй візуально й на слух:</strong> Відкрий інтерактивне Кварто-квінтове коло з живими акордами та модуляціями.</span>
-      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Відкрити Кварто-квінтове коло →</button>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Відкрити Кварто-квінтове коло →</button>
     </div>
 
     <article class="knowledge-card">
@@ -3973,8 +3973,8 @@ function renderKeysReferenceHTML_UK(circleFilter = "all") {
           <p><strong>Діатонічні тризвуки:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Каданс ${k.majorName}</button>
-            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Каданс ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}
@@ -3995,9 +3995,9 @@ function renderKeysReferenceHTML_UK(circleFilter = "all") {
         <li><strong>Мелодичний мінор:</strong> Згладжує цей стрибок для плавного співу й басових ліній, підвищуючи в русі вгору також і VI ступінь (<code>F → F#, G → G#</code>); у класиці при спуску повертається до натурального, а в джазі звучить незмінно вгору й униз.</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Натуральний ля мінор</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Гармонічний ля мінор</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Мелодичний ля мінор</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Натуральний ля мінор</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Гармонічний ля мінор</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Мелодичний ля мінор</button>
       </div>
     </article>
 
@@ -4026,8 +4026,8 @@ function renderKeysReferenceHTML_UK(circleFilter = "all") {
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-custom="key-variant">▶ Однойменні C ↔ Cm</button>
-        <button class="btn-tool" data-play-custom="key-mediant">▶ Медіантний зсув C → Ab → C</button>
+        <button class="btn-tool" data-play-custom="key-variant">▶ Однойменні C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Медіантний зсув C → Ab → C</button>
       </div>
     </article>
 
@@ -4139,10 +4139,10 @@ function renderSingAndPlayReferenceHTML_UK() {
         </li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Вправа 1: Ґрув для розмови</button>
-        <button class="btn-tool" data-play-custom="sp-drone">▶ Вправа 3: Бурдон + мелодія</button>
-        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Вправа 4: Пульс проти затакту</button>
-        <button class="btn-tool" data-play-custom="sp-poly">▶ Вправа 5: Рухомий бас, нерухомий тон</button>
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Вправа 1: Ґрув для розмови</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Вправа 3: Бурдон + мелодія</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Вправа 4: Пульс проти затакту</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Вправа 5: Рухомий бас, нерухомий тон</button>
       </div>
     </article>
 
@@ -4274,8 +4274,8 @@ function renderCircleOfFifthsTheoryHTML_UK() {
           <li><strong>Контраст теплих і яскравих зсувів:</strong> Крок ліворуч (<code>I → IV → bVII</code>) дає теплий, соуловий, розслаблений ґрув; крок праворуч (<code>I → V → V/V</code>) заряджає драйвом і світлом.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Тяжіння колом (Am–Dm–G7–C)</button>
-          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Підйом за стрілкою (C–D (V/V)–G–C)</button>
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Тяжіння колом (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Підйом за стрілкою (C–D (V/V)–G–C)</button>
         </div>
       </div>
     </details>
@@ -4508,21 +4508,21 @@ function renderNotationReferenceHTML_UK() {
           <h5>Скрипковий ключ (ключ Соль)</h5>
           <p>Завиток центру охоплює <strong>2-гу лінійку знизу = Соль першої октави (G4)</strong>. Стандарт для вокалу (сопрано/альт), скрипки, флейти, труби, гітари й правої руки фортепіано.</p>
           <p><strong>Орієнтири (знизу → вгору):</strong> лінійки <em>Мі – Соль – Сі – Ре – Фа</em>; проміжки <em>Фа – Ля – До – Мі</em> (FACE).</p>
-          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Почути орієнтир G4</button>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Почути орієнтир G4</button>
         </div>
         <div class="notation-knowledge-card">
           ${bassAnchorSvg}
           <h5>Басовий ключ (ключ Фа)</h5>
           <p>Дві крапки обрамлюють <strong>4-ту лінійку знизу = Фа малої октави (F3)</strong>. Основа для лівої руки фортепіано, віолончелі, контрабаса, бас-гітари, тромбона, фагота й чоловічих басів.</p>
           <p><strong>Орієнтири (знизу → вгору):</strong> лінійки <em>Соль – Сі – Ре – Фа – Ля</em>; проміжки <em>Ля – До – Мі – Соль</em>.</p>
-          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Почути орієнтир F3</button>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Почути орієнтир F3</button>
         </div>
         <div class="notation-knowledge-card">
           ${altoAnchorSvg}
           <h5>Альтовий ключ (ключ До на 3-й лінійці)</h5>
           <p>Центр знака вказує точно на <strong>3-тю (середню) лінійку = До першої октави (C4)</strong>. Основний ключ альта в оркестрі та класичної хорової поліфонії.</p>
           <p><strong>Симетрія ключа До:</strong> Оскільки <code>C4</code> стоїть точно посередині, угору на 4-й і 5-й лінійках лежать <em>Мі</em> та <em>Соль</em>, а вниз на 2-й і 1-й — <em>Ля</em> та <em>Фа</em>.</p>
-          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Почути орієнтир C4</button>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Почути орієнтир C4</button>
         </div>
       </div>
 
@@ -4569,9 +4569,9 @@ function renderNotationReferenceHTML_UK() {
         <div class="notation-knowledge-card">
           ${accSvg}
           <div class="k-btn-row" style="margin-top:0.25rem;">
-            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
-            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
-            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
           </div>
         </div>
         <div class="notation-knowledge-card">
@@ -4672,8 +4672,8 @@ function renderArrangingReferenceHTML_UK() {
         <li><strong>4. Контрапункт і підголоски (Fills / Ear Candy):</strong> Короткі мелодійні відповіді саме там, де головна мелодія бере подих.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Простий ескіз (лише мелодія і бас)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Повне 4-шарове аранжування</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Простий ескіз (лише мелодія і бас)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Повне 4-шарове аранжування</button>
       </div>
     </article>
 
@@ -4689,8 +4689,8 @@ function renderArrangingReferenceHTML_UK() {
         <li><strong>Ритмічний розподіл:</strong> Інструменти в сусідніх регістрах мають доповнювати один одного ритмічно (довгі педи + короткі шістнадцяті).</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Каша: Тісні терції низько в басу</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Чисто: Відкритий студійний войсинг</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Каша: Тісні терції низько в басу</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Чисто: Відкритий студійний войсинг</button>
       </div>
     </article>
 
@@ -4706,8 +4706,8 @@ function renderArrangingReferenceHTML_UK() {
         <li><strong>Сила віднімання («The Drop»):</strong> Раптове розрідження фактури на один-два такти часто створює сильніший ефект, ніж додавання нових доріжок.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Call &amp; Response (діалог у паузі)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Контрапункт у протилежному русі</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Call &amp; Response (діалог у паузі)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Контрапункт у протилежному русі</button>
       </div>
     </article>
 
@@ -4721,8 +4721,8 @@ function renderArrangingReferenceHTML_UK() {
         <strong>Регармонізація</strong> залишає мелодію незмінною, але оновлює акорди під нею (наприклад, <code>Fmaj7 – Fm6 – Am9</code> замість простого <code>C – G – C</code>).
       </p>
       <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Мелодія на простих тризвуках (I–V–I)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Та сама мелодія з кінематографічною гармонією</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Мелодія на простих тризвуках (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Та сама мелодія з кінематографічною гармонією</button>
       </div>
       <div class="k-meta-box">
         <div><strong>5 контрольних запитань для власного аранжування:</strong></div>
@@ -4733,9 +4733,9 @@ function renderArrangingReferenceHTML_UK() {
         <div>5. <strong>Тест кнопки Mute:</strong> Якщо після вимкнення доріжки пісня нічого не втратила — дайте їй чітку роль або сміливо приберіть!</div>
       </div>
       <div class="k-btn-row" style="margin-top:0.55rem;">
-        <button type="button" class="btn-tool" data-jump-ref="ensembles">До Оркестрів і Гуртів →</button>
-        <button type="button" class="btn-tool" data-jump-ref="cadences">До Каденцій і Гармонії →</button>
-        <button type="button" class="btn-tool" data-jump-ref="physics">До Фізики й Обертонів →</button>
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">До Оркестрів і Гуртів →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">До Каденцій і Гармонії →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">До Фізики й Обертонів →</button>
       </div>
     </article>
   `;
@@ -5008,9 +5008,9 @@ const CHORDS_REFERENCE_COPY_UK = {
   sec1MajorText: "Знизу <strong>велика терція</strong> (4 ПТ, напр. <code>C → E</code>), зверху <strong>мала терція</strong> (3 ПТ, <code>E → G</code>). Разом вони утворюють чисту квінту (7 ПТ) — світло, чітко і стійко.",
   sec1MinorTitle: "Мінорний тризвук (3 + 4 півтони)",
   sec1MinorText: "Знизу <strong>мала терція</strong> (3 ПТ, <code>C → E♭</code>), зверху <strong>велика терція</strong> (4 ПТ, <code>E♭ → G</code>). Та сама чиста квінта по краях, але пониження середини на півтон робить звучання теплим і задумливим.",
-  sec1BtnBuildMaj: "▶ Скласти Мажор (C – E – G)",
-  sec1BtnBuildMin: "▶ Скласти Мінор (C – E♭ – G)",
-  sec1BtnCompare: "▶ Порівняння: Мажор ↔ Мінор",
+  sec1BtnBuildMaj: "▶ Скласти Мажор (C – E – G)",
+  sec1BtnBuildMin: "▶ Скласти Мінор (C – E♭ – G)",
+  sec1BtnCompare: "▶ Порівняння: Мажор ↔ Мінор",
 
   lexTag: "2. Довідник акордів",
   lexChip: "18 типів зі звуком",
@@ -5026,9 +5026,9 @@ const CHORDS_REFERENCE_COPY_UK = {
   lblStructure: "Будова:",
   lblCharacter: "Характер:",
   lblUsage: "Практика й слуховий орієнтир:",
-  btnBlock: "▶ Повний акорд",
-  btnArpUp: "▶ Арпеджіо ↗",
-  btnArpDown: "▶ Арпеджіо ↘",
+  btnBlock: "▶ Повний акорд",
+  btnArpUp: "▶ Арпеджіо ↗",
+  btnArpDown: "▶ Арпеджіо ↘",
 
   sec3Tag: "3. Обернення та Slash-акорди",
   sec3Chip: "Бас: 1 • 3 • 5 • 7",
@@ -5041,11 +5041,11 @@ const CHORDS_REFERENCE_COPY_UK = {
     "<strong>3-тє обернення в септакордах (<code>Bass: 7</code>, напр. <code>G7/F</code>, цифровка <code>2</code>):</strong> Септима в самому низу! Вона майже неминуче тягне на крок униз у терцію наступного акорду (<code>G7/F → C/E</code>).",
     "<strong>Читання Slash-акордів (<code>Акорд/Бас</code>):</strong> Ліворуч від скісної риски — акорд, праворуч — басова нота. <code>C/E</code> — це обернення; <code>F/G</code> ставить у бас навіть неакордовий звук (створюючи відомий поп-акорд <code>G9sus4</code>)."
   ],
-  sec3BtnRoot: "▶ Основний вид (C)",
-  sec3BtnInv1: "▶ 1-ше обернення (C/E)",
-  sec3BtnInv2: "▶ 2-ге обернення (C/G)",
-  sec3BtnInv3: "▶ 3-тє обернення (G7/F → C/E)",
-  sec3BtnWalkdown: "▶ Спадний бас (C – G/B – Am – C/G – F)",
+  sec3BtnRoot: "▶ Основний вид (C)",
+  sec3BtnInv1: "▶ 1-ше обернення (C/E)",
+  sec3BtnInv2: "▶ 2-ге обернення (C/G)",
+  sec3BtnInv3: "▶ 3-тє обернення (G7/F → C/E)",
+  sec3BtnWalkdown: "▶ Спадний бас (C – G/B – Am – C/G – F)",
 
   sec4Tag: "4. Діатонічні акорди ступенів",
   sec4Chip: "Гама → Акорди",
@@ -5071,8 +5071,8 @@ const CHORDS_REFERENCE_COPY_UK = {
     { roman: "VI", name: "F", sub: "Fmaj7 • Маж", cls: "is-major", seq: "53:65,69,72" },
     { roman: "VII", name: "G", sub: "G7 • Маж", cls: "is-major", seq: "55:67,71,74" }
   ],
-  sec4BtnMajScale: "▶ Прослухати всі 7 ступенів До мажору (I → vii° → I)",
-  sec4BtnMinScale: "▶ Прослухати всі 7 ступенів Ля мінору (i → VII → i)",
+  sec4BtnMajScale: "▶ Прослухати всі 7 ступенів До мажору (I → vii° → I)",
+  sec4BtnMinScale: "▶ Прослухати всі 7 ступенів Ля мінору (i → VII → i)",
 
   sec5Tag: "5. Надбудови, Войсінги та Голосоведення",
   sec5Chip: "9 • 11 • 13 і Voice Leading",
@@ -5083,9 +5083,9 @@ const CHORDS_REFERENCE_COPY_UK = {
     "<strong>Провідні тони (терція та септима):</strong> Терція (<code>3</code>) і септима (<code>7</code>) визначають майже весь характер септакорду. Чиста квінта (<code>5</code>) вже присутня в обертонах басу, тому в джазі її часто опускають.",
     "<strong>Голосоведення (Voice Leading):</strong> Замість стрибати всією рукою на кожному акорді, <strong>залишайте спільні ноти на місці</strong>, а інші рухайте на 1–2 півтони. Навіть проста поп-послідовність одразу зазвучить плавно й співуче."
   ],
-  sec5BtnCompare9: "▶ Порівняти: Csus2 → Cadd9 → Cmaj9",
-  sec5BtnJumpy: "▶ Стрибкоподібні основні види (C – Am – F – G – C)",
-  sec5BtnSmooth: "▶ Плавне голосоведення (ті самі акорди, мінімальні кроки)",
+  sec5BtnCompare9: "▶ Порівняти: Csus2 → Cadd9 → Cmaj9",
+  sec5BtnJumpy: "▶ Стрибкоподібні основні види (C – Am – F – G – C)",
+  sec5BtnSmooth: "▶ Плавне голосоведення (ті самі акорди, мінімальні кроки)",
 
   sec6Tag: "6. Шпаргалка з літерного запису",
   sec6Chip: "Читання символів",
@@ -5114,10 +5114,10 @@ const CHORDS_REFERENCE_COPY_UK = {
     "<strong>3. Прислухайтеся до септими:</strong> Чути шовковисте сяйво зверху (<code>maj7</code>), сильний поштовх уперед (<code>7</code>) чи м’яку подушку (<code>m7</code>)?",
     "<strong>4. Для обернень проспівайте бас:</strong> Наспівайте найнижчий звук і перевірте, чи відчувається він як міцна основа (<code>1</code>), легша терція (<code>3</code>) або летюча квінта (<code>5</code>)."
   ],
-  sec7JumpIntervals: "До Інтервалів →",
-  sec7JumpCadences: "До Кадансів і Гармонії →",
-  sec7JumpCircle: "До Квінтового кола →",
-  sec7JumpArranging: "До Аранжування →"
+  sec7JumpIntervals: "До Інтервалів →",
+  sec7JumpCadences: "До Кадансів і Гармонії →",
+  sec7JumpCircle: "До Квінтового кола →",
+  sec7JumpArranging: "До Аранжування →"
 };
 
 // =========================================================================
@@ -5125,21 +5125,21 @@ const CHORDS_REFERENCE_COPY_UK = {
 // =========================================================================
 const PRODUCTION_REFERENCE_COPY_UK = {
   sec1Tag: "1. Карта частот",
-  sec1Chip: "63 Hz → 12 kHz",
+  sec1Chip: "63 Hz → 12 kHz",
   sec1Title: "Частотний спектр: де живе кожен інструмент",
-  sec1Lead: "Людський слух охоплює приблизно <strong>20 Гц – 20 кГц</strong>, але ми сприймаємо частоти <strong>логарифмічно по октавах</strong>: кожне подвоєння (напр. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) звучить як рівний крок угору. Саме тому тренажери EQ використовують <strong>рожевий шум</strong> — він дає однакову енергію на кожну октаву. Натисніть на смугу, щоб почути EQ A/B або чистий тон:",
-  btnEqAb: "▶ EQ A/B",
-  btnTone: "▶ Тон",
+  sec1Lead: "Людський слух охоплює приблизно <strong>20 Гц – 20 кГц</strong>, але ми сприймаємо частоти <strong>логарифмічно по октавах</strong>: кожне подвоєння (напр. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) звучить як рівний крок угору. Саме тому тренажери EQ використовують <strong>рожевий шум</strong> — він дає однакову енергію на кожну октаву. Натисніть на смугу, щоб почути EQ A/B або чистий тон:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ Тон",
   bands: [
-    { hz: 63,    title: "63 Гц • Саб-бас",         range: "20 – 80 Hz",       desc: "Більше відчувається тілом, ніж чується: глибока основа бочки, 808-саб і кіношний тиск. Надлишок швидко з’їдає хедрум і гуде на малих колонках." },
-    { hz: 125,   title: "125 Гц • Бас і Щільність", range: "80 – 180 Hz",     desc: "Тепло й фізичний удар бас-гітари, корпусу бочки та низького голосу. Вирішує, чи звучить фундамент зібрано чи розмито." },
-    { hz: 250,   title: "250 Гц • Тіло / Каламуть", range: "180 – 350 Hz",    desc: "Повнота гітар, фортепіано та вокалу — але й класична <strong>зона бруду</strong>, коли тут скупчується забагато доріжок. Легке прибирання миттєво очищує мікс." },
-    { hz: 500,   title: "500 Гц • Дерево й Картон", range: "350 – 750 Hz",    desc: "Дерев’яна теплота акустичних інструментів; у надлишку мікс звучить порожньо або «як із картонної коробки»." },
-    { hz: 1000,  title: "1 кГц • Ядро й Гнусавість", range: "750 Hz – 1.5 kHz", desc: "Центральна опора майже кожної мелодії — читається навіть на динаміку смартфона. Надлишок звучить гнусаво." },
-    { hz: 2000,  title: "2 кГц • Присутність і Атака", range: "1.5 – 3 kHz",  desc: "Розбірливість тексту, удар медіатора й клацання малого барабана. Людське вухо особливо чутливе саме тут." },
-    { hz: 4000,  title: "4 кГц • Різкість і Близькість", range: "3 – 5.5 kHz", desc: "Приголосні, гострота гітар і відчуття близькості на передньому плані. Дозуйте обережно, щоб не втомлювати слух." },
-    { hz: 8000,  title: "8 кГц • Блиск і Свіжість", range: "6 – 10 kHz",      desc: "Сибілянти («С» біля 6–7 кГц), мерехтіння тарілок і студійний блиск акустичної гітари та вокалу." },
-    { hz: 12000, title: "12 кГц • Повітря (Air)",   range: "10 – 16 kHz",     desc: "Шовковистий відкритий «повітряний» простір над усім міксом — ніби прочинити вікно без зайвої різкості." }
+    { hz: 63,    title: "63 Гц • Саб-бас",         range: "20 – 80 Hz",       desc: "Більше відчувається тілом, ніж чується: глибока основа бочки, 808-саб і кіношний тиск. Надлишок швидко з’їдає хедрум і гуде на малих колонках." },
+    { hz: 125,   title: "125 Гц • Бас і Щільність", range: "80 – 180 Hz",     desc: "Тепло й фізичний удар бас-гітари, корпусу бочки та низького голосу. Вирішує, чи звучить фундамент зібрано чи розмито." },
+    { hz: 250,   title: "250 Гц • Тіло / Каламуть", range: "180 – 350 Hz",    desc: "Повнота гітар, фортепіано та вокалу — але й класична <strong>зона бруду</strong>, коли тут скупчується забагато доріжок. Легке прибирання миттєво очищує мікс." },
+    { hz: 500,   title: "500 Гц • Дерево й Картон", range: "350 – 750 Hz",    desc: "Дерев’яна теплота акустичних інструментів; у надлишку мікс звучить порожньо або «як із картонної коробки»." },
+    { hz: 1000,  title: "1 кГц • Ядро й Гнусавість", range: "750 Hz – 1.5 kHz", desc: "Центральна опора майже кожної мелодії — читається навіть на динаміку смартфона. Надлишок звучить гнусаво." },
+    { hz: 2000,  title: "2 кГц • Присутність і Атака", range: "1.5 – 3 kHz",  desc: "Розбірливість тексту, удар медіатора й клацання малого барабана. Людське вухо особливо чутливе саме тут." },
+    { hz: 4000,  title: "4 кГц • Різкість і Близькість", range: "3 – 5.5 kHz", desc: "Приголосні, гострота гітар і відчуття близькості на передньому плані. Дозуйте обережно, щоб не втомлювати слух." },
+    { hz: 8000,  title: "8 кГц • Блиск і Свіжість", range: "6 – 10 kHz",      desc: "Сибілянти («С» біля 6–7 кГц), мерехтіння тарілок і студійний блиск акустичної гітари та вокалу." },
+    { hz: 12000, title: "12 кГц • Повітря (Air)",   range: "10 – 16 kHz",     desc: "Шовковистий відкритий «повітряний» простір над усім міксом — ніби прочинити вікно без зайвої різкості." }
   ],
 
   sec2Tag: "2. Як працює еквалайзер (EQ)",
@@ -5150,14 +5150,14 @@ const PRODUCTION_REFERENCE_COPY_UK = {
     "<strong>Low-Cut (Фільтр високих частот):</strong> Відрізає все нижче заданої частоти. Головний інструмент очищення — прибирає гул і зайвий низ із вокалу, гітар, струнних і тарілок.",
     "<strong>High-Cut (Фільтр низьких частот):</strong> Приглушує все вище межі. Пом’якшує різкі партії або відсуває фонові педи на задній план.",
     "<strong>Дзвоноподібний фільтр (Bell) і Q-фактор:</strong> Піднімає або опускає область навколо обраної частоти. <em>Низьке Q</em> (напр. <code>0.7</code>) формує широко й музично; <em>високе Q</em> (напр. <code>4–6</code>) працює вузько й хірургічно проти окремих резонансів.",
-    "<strong>Шельф (Low / High Shelf):</strong> Плавно піднімає або опускає весь низ чи верх спектра (напр. +2 dB «повітря» від 10 кГц).",
+    "<strong>Шельф (Low / High Shelf):</strong> Плавно піднімає або опускає весь низ чи верх спектра (напр. +2 dB «повітря» від 10 кГц).",
     "<strong>Спершу вирізай і Маскування:</strong> Якщо два інструменти борються за одну зону (напр. бочка й бас на 80–120 Гц), м’яке <em>послаблення</em> другорядної партії майже завжди звучить чистіше за нескінченне підкручування головної."
   ],
-  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
-  sec2BtnHighcut: "▶ A/B: High-Cut (1.15 kHz)",
-  sec2BtnWideQ: "▶ A/B: Широке Q (0.75)",
-  sec2BtnNarrowQ: "▶ A/B: Вузьке Q (4.6)",
-  sec2BtnCutMid: "▶ A/B: Виріз середини (−11 dB на 500 Hz)",
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1.15 kHz)",
+  sec2BtnWideQ: "▶ A/B: Широке Q (0.75)",
+  sec2BtnNarrowQ: "▶ A/B: Вузьке Q (4.6)",
+  sec2BtnCutMid: "▶ A/B: Виріз середини (−11 dB на 500 Hz)",
 
   sec3Tag: "3. Стереообраз і Панорама",
   sec3Chip: "Ліво • Центр • Право",
@@ -5168,9 +5168,9 @@ const PRODUCTION_REFERENCE_COPY_UK = {
   sec3RightTitle: "Що можна розвести вліво й управо",
   sec3RightText: "<strong>Ритм-гітари, фортепіано/клавішні, бек-вокал, перкусія й підголоски</strong> відкривають простір для вокалу. Дзеркальні пари (напр. гітара ліворуч, піаніно праворуч) тримають рівновагу.",
   sec3Note: "<strong>Перевіряйте моносумісність:</strong> Клубні системи, Bluetooth-колонки й телефони часто зводять L+R у <em>моно</em>. Якщо надширокий ефект у моно раптом стає порожнім або тонким, виникає фазове гасіння.",
-  sec3BtnMono: "▶ 1. Вузький моно-мікс (усе в центрі)",
-  sec3BtnStereo: "▶ 2. Широкий стерео-мікс (Гітара Л · Піаніно П)",
-  sec3BtnPanSweep: "▶ 3. Рух панорами (Ліво → Центр → Право)",
+  sec3BtnMono: "▶ 1. Вузький моно-мікс (усе в центрі)",
+  sec3BtnStereo: "▶ 2. Широкий стерео-мікс (Гітара Л · Піаніно П)",
+  sec3BtnPanSweep: "▶ 3. Рух панорами (Ліво → Центр → Право)",
 
   sec4Tag: "4. Глибина сцени (Близько й Далеко)",
   sec4Chip: "Реверб • Ділей • Прямий звук",
@@ -5181,8 +5181,8 @@ const PRODUCTION_REFERENCE_COPY_UK = {
     "<strong>2. Яскравість (затухання верхів):</strong> Повітря поглинає високі частоти на відстані. Яскравий звук здається близьким, а трохи притемнений (high-cut) — дальшим.",
     "<strong>3. Pre-Delay і Ділей замість зайвого ревербу:</strong> Короткий <em>pre-delay</em> (20–50 мс перед хвостом) лишає вокал попереду. Ритмічний <em>ділей</em> часто дає чистішу глибину з меншим замулюванням."
   ],
-  sec4BtnDry: "▶ Близько й прямо (сухо, попереду)",
-  sec4BtnWet: "▶ Далеко й м’яко (тихіше, багато ревербу)",
+  sec4BtnDry: "▶ Близько й прямо (сухо, попереду)",
+  sec4BtnWet: "▶ Далеко й м’яко (тихіше, багато ревербу)",
 
   sec5Tag: "5. Динаміка, Компресор і Хедрум",
   sec5Chip: "Threshold • Ratio • Attack • Release",
@@ -5200,13 +5200,13 @@ const PRODUCTION_REFERENCE_COPY_UK = {
   sec6Chip: "Флетчер–Менсон і Перерви",
   sec6Title: "Чому помірна гучність береже вуха й покращує мікси",
   sec6Steps: [
-    "<strong>Пастка гучності (криві Флетчера–Менсона):</strong> На більшій гучності вухо автоматично чує більше басу й верхів. Тому «+1 dB голосніше» майже завжди здається кращим — завжди вирівнюйте рівень у A/B-тестах!",
+    "<strong>Пастка гучності (криві Флетчера–Менсона):</strong> На більшій гучності вухо автоматично чує більше басу й верхів. Тому «+1 dB голосніше» майже завжди здається кращим — завжди вирівнюйте рівень у A/B-тестах!",
     "<strong>Перевірка на малій гучності:</strong> Зробіть мікс тихим, як спокійна розмова. Якщо вокал, малий барабан і мелодія лишаються чіткими, баланс правильний.",
     "<strong>Перерви й здоров’я слуху:</strong> Через 30–45 хвилин зосередженої роботи вуха звикають до різких верхів чи надміру басу. 5 хвилин справжньої тиші оновлюють сприйняття й зберігають слух на роки."
   ],
-  sec6JumpArticle: "Стаття: Основа, Гострота й Повітря →",
-  sec6JumpPhysics: "До Фізики й Звуку →",
-  sec6JumpArranging: "До Аранжування →"
+  sec6JumpArticle: "Стаття: Основа, Гострота й Повітря →",
+  sec6JumpPhysics: "До Фізики й Звуку →",
+  sec6JumpArranging: "До Аранжування →"
 };
 
 const MELODY_REFERENCE_COPY_UK = {
@@ -5219,8 +5219,8 @@ const MELODY_REFERENCE_COPY_UK = {
   sec1RightTitle: "Стрибки ставлять вершини",
   sec1RightText: "Широкий стрибок угору (кварта, квінта, секста чи октава) раптово відкриває простір і викликає мурашки — особливо виразно, якщо після нього мелодія <strong>поступенно повертається у зворотному напрямку</strong>.",
   sec1Contours: "<strong>4 класичні контури мелодії:</strong> <em>Арка</em> (підіймається до кульмінації й спокійно спадає — вічна класика), <em>Хвиля</em> (м’яко гойдається вгору-вниз), <em>Підйом</em> (нагнітає напругу перед приспівом) і <em>Спад</em> (зітхаючий, заспокійливий).",
-  sec1BtnStepwise: "▶ Співуча аркова мелодія (кроки + влучний стрибок)",
-  sec1BtnJumpy: "▶ Контраст: лише широкі стрибки (неспокійно й важко запам’ятати)",
+  sec1BtnStepwise: "▶ Співуча аркова мелодія (кроки + влучний стрибок)",
+  sec1BtnJumpy: "▶ Контраст: лише широкі стрибки (неспокійно й важко запам’ятати)",
 
   sec2Tag: "2. Мотив, Варіація та Секвенція",
   sec2Chip: "Із 3 нот народжується пісня",
@@ -5232,8 +5232,8 @@ const MELODY_REFERENCE_COPY_UK = {
     "<strong>Ритмічна варіація:</strong> Ті самі ноти з новим ритмом (синкопа, пунктир чи пауза) одразу звучать свіжо, але лишаються спорідненими.",
     "<strong>Кульмінація (Climax):</strong> На третій спробі мелодія виходить за межі шаблону й досягає своєї найвищої або найвиразнішої ноти."
   ],
-  sec2BtnSeq: "▶ Секвенція мотиву (та сама фігура підіймається вгору)",
-  sec2BtnVar: "▶ Мотив + ритмічна варіація (ті самі ноти, новий грув)",
+  sec2BtnSeq: "▶ Секвенція мотиву (та сама фігура підіймається вгору)",
+  sec2BtnVar: "▶ Мотив + ритмічна варіація (ті самі ноти, новий грув)",
 
   sec3Tag: "3. Фразування й Питання–Відповідь",
   sec3Chip: "Антецедент • Консеквент • Дихання",
@@ -5244,9 +5244,9 @@ const MELODY_REFERENCE_COPY_UK = {
     "<strong>2. Ковток повітря (пауза):</strong> Коротка мить тиші дає питанню прозвучати, голосу — вдихнути, а акомпанементу — вставити коротке заповнення.",
     "<strong>3. Музична відповідь (повний каданс):</strong> Підхоплює початок питання, але наприкінці спокійно виходить на тоніку (<code>I</code> / <code>Do</code>) — відчуття «прибули додому»."
   ],
-  sec3BtnQuestion: "▶ Відкрите питання (зависає з напругою на V)",
-  sec3BtnAnswer: "▶ Завершена відповідь (спокійно приземляється на I)",
-  sec3BtnPeriod: "▶ Повний період «питання–відповідь»",
+  sec3BtnQuestion: "▶ Відкрите питання (зависає з напругою на V)",
+  sec3BtnAnswer: "▶ Завершена відповідь (спокійно приземляється на I)",
+  sec3BtnPeriod: "▶ Повний період «питання–відповідь»",
 
   sec4Tag: "4. Акордові та Напружені тони",
   sec4Chip: "Мелодія зустрічає гармонію",
@@ -5257,8 +5257,8 @@ const MELODY_REFERENCE_COPY_UK = {
     "<strong>Прохідні та допоміжні звуки:</strong> Зазвичай припадають на слабкі долі й плавно з’єднують два акордові тони (напр. <code>C – D – E</code> над C-мажором: <code>D</code> елегантно веде від <code>C</code> до <code>E</code>).",
     "<strong>Затримання (аподжатура) — прийом для мурашок:</strong> Неакордовий тон сміливо стоїть просто на <em>сильній</em> долі (напр. <code>A</code> над C-мажором) і лише потім кроком розв’язується в акордовий тон (<code>G</code>). Саме це коротке тертя народжує щемливу ніжність!"
   ],
-  sec4BtnChordTones: "▶ Лише акордові тони (стійко, але просто)",
-  sec4BtnPassing: "▶ Із прохідними звуками й затриманням (живо й чуттєво)",
+  sec4BtnChordTones: "▶ Лише акордові тони (стійко, але просто)",
+  sec4BtnPassing: "▶ Із прохідними звуками й затриманням (живо й чуттєво)",
 
   sec5Tag: "5. Пісенні форми й Драматургія",
   sec5Chip: "Intro • Куплет • Приспів • Бридж",
@@ -5279,14 +5279,14 @@ const MELODY_REFERENCE_COPY_UK = {
   sec6Title: "Як упевнено запам’ятовувати й розпізнавати мелодії на тренуваннях",
   sec6Steps: [
     "<strong>1. Спочатку контур, а не окремі ноти:</strong> Уявляйте лінію, де мелодія підіймається, спадає чи робить стрибок — немов невеликий гірський хребет.",
-    "<strong>2. Закріпіть початкову й кінцеву ноту в тональності:</strong> Після опорного кадансу спершу почуйте, з якого щабля сольфеджіо (<code>Do, Mi, Sol …</code>) починається фраза й де вона зупиняється.",
+    "<strong>2. Закріпіть початкову й кінцеву ноту в тональності:</strong> Після опорного кадансу спершу почуйте, з якого щабля сольфеджіо (<code>Do, Mi, Sol …</code>) починається фраза й де вона зупиняється.",
     "<strong>3. Відокремте ритм від висоти:</strong> Простукайте або промовте подумки спершу ритмічний малюнок (восьмі, чверті, пунктир), а вже потім заповніть його висотами.",
     "<strong>4. Одразу проспівайте подумки:</strong> Якщо ви можете беззвучно повторити фразу після першого прослуховування, вона вже закріплена в короткочасній пам’яті — і кожну ноту можна спокійно перевірити."
   ],
-  sec6JumpSolfege: "До Сольфеджіо й Щаблів →",
-  sec6JumpIntervals: "До Інтервалів →",
-  sec6JumpRhythm: "До Ритму й Розмірів →",
-  sec6JumpArranging: "До Аранжування →"
+  sec6JumpSolfege: "До Сольфеджіо й Щаблів →",
+  sec6JumpIntervals: "До Інтервалів →",
+  sec6JumpRhythm: "До Ритму й Розмірів →",
+  sec6JumpArranging: "До Аранжування →"
 };
 
 if (typeof registerKnowledgeBundle === "function") {

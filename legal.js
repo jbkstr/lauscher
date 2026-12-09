@@ -100,7 +100,7 @@ const LAUSCHER_LEGAL_DOCS = {
       updated: "Stand: 08.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
-<p>Diese Datenschutzerklärung gilt für die App <strong>Lauscher</strong>. Das umfasst die Android-App und die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/lauscher</a>. Sie erklärt, welche Daten anfallen, wo sie bleiben und welche Rechte du hast.</p>
+<p>Diese Datenschutzerklärung gilt für die App <strong>Lauscher</strong>. Das umfasst die Android-App und die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>. Sie erklärt, welche Daten anfallen, wo sie bleiben und welche Rechte du hast.</p>
 
 <h3>Kurz gesagt</h3>
 <ul>
@@ -185,7 +185,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <thead><tr><th>Berechtigung</th><th>Wofür</th><th>Wann</th></tr></thead>
   <tbody>
     <tr><td>Mikrofon</td><td>Tonhöhenerkennung im Tuner und in den Nachsing-Übungen</td><td>nur nach deiner Zustimmung beim ersten Start des Tuners bzw. einer Nachsing-Übung</td></tr>
-    <tr><td>MIDI &amp; Bluetooth (Geräte in der Nähe)</td><td>Verbindung mit einem USB- oder Bluetooth-MIDI-Instrument (Digitalpiano/Keyboard) für lokale Eingaben</td><td>nur wenn du MIDI in den Einstellungen einschaltest bzw. nach Bluetooth-MIDI-Instrumenten suchst; Spielsignale werden nicht aufgezeichnet oder übertragen</td></tr>
+    <tr><td>MIDI &amp;&nbsp;Bluetooth (Geräte in der Nähe)</td><td>Verbindung mit einem USB- oder Bluetooth-MIDI-Instrument (Digitalpiano/Keyboard) für lokale Eingaben</td><td>nur wenn du MIDI in den Einstellungen einschaltest bzw. nach Bluetooth-MIDI-Instrumenten suchst; Spielsignale werden nicht aufgezeichnet oder übertragen</td></tr>
     <tr><td>Benachrichtigungen (ab Android 13)</td><td>Freundliche Übe-Erinnerungen an deinen gewählten Tagen und Uhrzeiten – rein lokal auf dem Gerät geplant, ohne Server oder Push-Dienst</td><td>nur nach deiner Zustimmung, wenn du die Übe-Erinnerung in den Einstellungen einschaltest</td></tr>
     <tr><td>Speicher (nur bis Android 10)</td><td>Profil-Sicherung im Ordner „Dokumente/Lauscher“</td><td>nur beim lokalen Speichern einer Sicherung</td></tr>
     <tr><td>Internet</td><td>Standard-Berechtigung des verwendeten App-Rahmens (Capacitor); Lauscher nutzt sie nicht, um Daten zu senden oder Inhalte nachzuladen</td><td>wird nicht abgefragt</td></tr>
@@ -194,7 +194,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Die App sendet keine Daten an mich.</p>
 
 <h3>8. Freiwillige Unterstützung (Ko-fi)</h3>
-<p>Im Über-Fenster gibt es den freiwilligen Link „Lauscher unterstützen“. Erst wenn du ihn aktiv antippst, öffnet sich im Browser die externe Seite <a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/lauscher</a> (Anbieter: Ko-fi Labs Limited, Großbritannien). Solange du den Link nicht öffnest, wird keine Verbindung zu Ko-fi hergestellt und es werden keine Daten übertragen.</p>
+<p>Im Über-Fenster gibt es den freiwilligen Link „Lauscher unterstützen“. Erst wenn du ihn aktiv antippst, öffnet sich im Browser die externe Seite <a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/<wbr>lauscher</a> (Anbieter: Ko-fi Labs Limited, Großbritannien). Solange du den Link nicht öffnest, wird keine Verbindung zu Ko-fi hergestellt und es werden keine Daten übertragen.</p>
 <p>Auf der Website von Ko-fi sowie bei dort gewählten Zahlungsdienstleistern gelten ausschließlich deren jeweilige Datenschutzbestimmungen. Wenn du das Projekt dort unterstützt, erhalte ich je nach deiner Eingabe den angegebenen Namen, eine optionale Nachricht sowie den Betrag; ich nutze diese Angaben ausschließlich zur Kenntnisnahme und im Rahmen gesetzlicher Aufbewahrungspflichten (Art. 6 Abs. 1 lit. b, c bzw. f DSGVO).</p>
 
 <h3>9. Keine Weitergabe, kein Verkauf, keine Profilbildung</h3>
@@ -221,7 +221,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Du hast außerdem das Recht, dich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO), z. B. bei der für mich zuständigen Behörde: Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
 
 <h3>13. Änderungen dieser Datenschutzerklärung</h3>
-<p>Ich passe diese Erklärung an, wenn sich die App oder die Rechtslage ändert. Es gilt die jeweils aktuelle Fassung, die in der App und unter <a href="https://jbkstr.github.io/lauscher/privacy.html" target="_blank" rel="noopener">jbkstr.github.io/lauscher/privacy.html</a> abrufbar ist.</p>
+<p>Ich passe diese Erklärung an, wenn sich die App oder die Rechtslage ändert. Es gilt die jeweils aktuelle Fassung, die in der App und unter <a href="https://jbkstr.github.io/lauscher/privacy.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>privacy.html</a> abrufbar ist.</p>
 `
     },
     en: {
@@ -230,7 +230,7 @@ const LAUSCHER_LEGAL_DOCS = {
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
-<p>This privacy policy applies to the app <strong>Lauscher</strong>, both the Android app and the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/lauscher</a>. It explains what data is involved, where it stays and what rights you have.</p>
+<p>This privacy policy applies to the app <strong>Lauscher</strong>, both the Android app and the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a>. It explains what data is involved, where it stays and what rights you have.</p>
 
 <h3>In short</h3>
 <ul>
@@ -258,7 +258,7 @@ const LAUSCHER_LEGAL_DOCS = {
 </ul>
 <p>Beyond that, <strong>no</strong> learning history is stored: no individual answers from exercises and no session logs. The helper that brings back confused intervals and the like only exists while the app is open.</p>
 <p><strong>Homework links and QR codes:</strong> When you share an exercise or a practice mix, the app creates a link or QR code on your device. It only contains the exercise, level, options and an optional title – no profile data. This information sits in the part of the link after the “#”, which browsers do not send to the server. Where you send the link (e.g. via a messenger) is up to you; that service's privacy policy applies.</p>
-<p><strong>Purpose and legal basis:</strong> This storage is technically necessary so that the features you use work the way you set them up. The legal basis is Section 25(2) no. 2 TDDDG (German Telecommunications Digital Services Data Protection Act) and, where personal data is involved (such as a name you choose to enter), Art. 6(1)(b) GDPR.</p>
+<p><strong>Purpose and legal basis:</strong> This storage is technically necessary so that the features you use work the way you set them up. The legal basis is Section 25(2) no. 2 TDDDG (German Telecommunications Digital Services Data Protection Act) and, where personal data is involved (such as a name you choose to enter), Art. 6(1)&#8288;(b) GDPR.</p>
 <p><strong>Recipients:</strong> none. This data is not transmitted to me or to third parties. Android’s automatic backup to your Google account is also switched off for Lauscher; to move to a new device, use the profile backup (section 4).</p>
 <p><strong>Deletion:</strong> You can delete this data yourself at any time:</p>
 <ul>
@@ -275,7 +275,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li>Without permission, the rest of the app works as usual.</li>
   <li>You can revoke the permission at any time in your device or browser settings.</li>
 </ul>
-<p>The legal basis is your consent (Art. 6(1)(a) GDPR, Section 25(1) TDDDG), which you give through the permission prompt.</p>
+<p>The legal basis is your consent (Art. 6(1)&#8288;(a) GDPR, Section 25(1) TDDDG), which you give through the permission prompt.</p>
 
 <h3>4. Profile backup (export and import)</h3>
 <p>Under <strong>Account → Backup</strong> you can save your profile as a file (“lauscher-profil-YYYY-MM-DD.json”) and load it again later. The file contains the data listed in section 2 (appearance and language, profile, exam results, practice progress and milestones), so you can take it to a new device, for example. Device-specific values such as the tap latency are not included.</p>
@@ -291,7 +291,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <ul>
   <li><strong>Data processed:</strong> your email address, possibly your name, the content of your message and the info line mentioned above.</li>
   <li><strong>Purpose:</strong> handling your request, fixing bugs and improving the app.</li>
-  <li><strong>Legal basis:</strong> Art. 6(1)(f) GDPR; my legitimate interest is answering requests.</li>
+  <li><strong>Legal basis:</strong> Art. 6(1)&#8288;(f) GDPR; my legitimate interest is answering requests.</li>
   <li><strong>Email provider:</strong> The contact address is hosted via <strong>Proton Mail</strong>, provided by Proton AG, Route de la Galaise 32, 1228 Plan-les-Ouates, Geneva, Switzerland. Switzerland is covered by an adequacy decision of the European Commission under Art. 45 GDPR. More information is available in <a href="https://proton.me/legal/privacy" target="_blank" rel="noopener">Proton's privacy policy</a>.</li>
   <li><strong>Retention:</strong> I delete your email once your request has been dealt with and no legal retention obligations apply, at the latest after [12 months].</li>
 </ul>
@@ -299,7 +299,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <h3>6. Web version (hosting via GitHub Pages)</h3>
 <p>The web version of Lauscher is served via <strong>GitHub Pages</strong>, provided by GitHub B.V., Prins Bernhardplein 200, 1097 JB Amsterdam, Netherlands, a subsidiary of GitHub, Inc., USA. When you visit the website, GitHub processes technically necessary connection data, in particular your <strong>IP address</strong>, date and time, the requested file, and browser and system information, in order to deliver and secure the website.</p>
 <ul>
-  <li><strong>Legal basis:</strong> Art. 6(1)(f) GDPR; my legitimate interest is providing the web version reliably and securely.</li>
+  <li><strong>Legal basis:</strong> Art. 6(1)&#8288;(f) GDPR; my legitimate interest is providing the web version reliably and securely.</li>
   <li><strong>Transfers to third countries:</strong> Data may be transferred to the USA. GitHub is certified under the EU-US Data Privacy Framework.</li>
   <li><strong>More information:</strong> in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub's privacy statement</a>.</li>
 </ul>
@@ -307,7 +307,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p><strong>Offline use (PWA / Service Worker):</strong> So that the web version works without an internet connection and can be installed to your home screen, a local service worker stores the app files, fonts and audio samples in your browser's local cache (“Cache Storage”). No personal data is stored in this cache. When an internet connection is available, your browser checks GitHub Pages in the background on launch for a newer version; updates take effect silently on the next reload. You can remove this cache at any time by clearing the website data in your browser.</p>
 
 <h3>7. Android app (GitHub and Google Play)</h3>
-<p>The Android app can be downloaded as an installation file (APK) from the <strong>Releases page on GitHub</strong> (GitHub B.V., see section 6). As with visits to the website, GitHub processes technically necessary connection data during the download, in particular your IP address; the legal basis is Art. 6(1)(f) GDPR. An app installed this way does not update itself automatically and does not report back to me.</p>
+<p>The Android app can be downloaded as an installation file (APK) from the <strong>Releases page on GitHub</strong> (GitHub B.V., see section 6). As with visits to the website, GitHub processes technically necessary connection data during the download, in particular your IP address; the legal basis is Art. 6(1)&#8288;(f) GDPR. An app installed this way does not update itself automatically and does not report back to me.</p>
 <p>If the app is (also) distributed via <strong>Google Play</strong> (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland) in the future, Google's privacy terms apply to downloading, installing and updating the app; I have no influence on them.</p>
 <p>If you have allowed diagnostic data to be sent in your device settings, Google may provide me with <strong>anonymized or aggregated</strong> crash and stability reports in the Google Play Console. These do not allow me to identify individual people.</p>
 <p>The Android app requests the following permissions:</p>
@@ -315,7 +315,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <thead><tr><th>Permission</th><th>Purpose</th><th>When</th></tr></thead>
   <tbody>
     <tr><td>Microphone</td><td>Pitch detection in the tuner and the sing-back exercises</td><td>only after your consent when you first start the tuner or a sing-back exercise</td></tr>
-    <tr><td>MIDI &amp; Bluetooth (Nearby devices)</td><td>Connecting a USB or Bluetooth MIDI instrument (digital piano/keyboard) for local input</td><td>only when you enable MIDI in settings or scan for Bluetooth MIDI instruments; played notes are never recorded or transmitted</td></tr>
+    <tr><td>MIDI &amp;&nbsp;Bluetooth (Nearby devices)</td><td>Connecting a USB or Bluetooth MIDI instrument (digital piano/keyboard) for local input</td><td>only when you enable MIDI in settings or scan for Bluetooth MIDI instruments; played notes are never recorded or transmitted</td></tr>
     <tr><td>Notifications (Android 13+)</td><td>Gentle practice reminders on your chosen weekdays and time — scheduled locally on your device only, with no server or push service</td><td>only after your consent when you turn on practice reminders in settings</td></tr>
     <tr><td>Storage (up to Android 10 only)</td><td>Saving a profile backup to “Documents/Lauscher”</td><td>only when you save a backup locally</td></tr>
     <tr><td>Internet</td><td>Default permission of the app framework used (Capacitor); Lauscher does not use it to send data or load content</td><td>not requested</td></tr>
@@ -324,8 +324,8 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>The app does not send any data to me.</p>
 
 <h3>8. Voluntary support (Ko-fi)</h3>
-<p>The About window contains an optional “Support Lauscher” link. Only when you actively tap it does your browser open the external page <a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/lauscher</a> (provided by Ko-fi Labs Limited, United Kingdom). As long as you do not open the link, no connection to Ko-fi is made and no data is transmitted.</p>
-<p>On Ko-fi's website and with any payment provider you select there, only their respective privacy policies apply. If you choose to support the project there, depending on what you enter I receive your chosen name, an optional message and the amount; I use this information solely to acknowledge your support and to meet statutory retention obligations (Art. 6(1)(b), (c) or (f) GDPR).</p>
+<p>The About window contains an optional “Support Lauscher” link. Only when you actively tap it does your browser open the external page <a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/<wbr>lauscher</a> (provided by Ko-fi Labs Limited, United Kingdom). As long as you do not open the link, no connection to Ko-fi is made and no data is transmitted.</p>
+<p>On Ko-fi's website and with any payment provider you select there, only their respective privacy policies apply. If you choose to support the project there, depending on what you enter I receive your chosen name, an optional message and the amount; I use this information solely to acknowledge your support and to meet statutory retention obligations (Art. 6(1)&#8288;(b), (c) or (f) GDPR).</p>
 
 <h3>9. No sharing, no selling, no profiling</h3>
 <p>I do not pass data on to third parties, do not sell data and do not build user profiles. Lauscher contains no third-party advertising, analytics or tracking libraries. There is no automated decision-making within the meaning of Art. 22 GDPR.</p>
@@ -351,7 +351,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>You also have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR), for example the authority responsible for me: the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf, Germany.</p>
 
 <h3>13. Changes to this privacy policy</h3>
-<p>I update this policy when the app or the legal situation changes. The current version always applies; it is available in the app and at <a href="https://jbkstr.github.io/lauscher/privacy.html" target="_blank" rel="noopener">jbkstr.github.io/lauscher/privacy.html</a>.</p>
+<p>I update this policy when the app or the legal situation changes. The current version always applies; it is available in the app and at <a href="https://jbkstr.github.io/lauscher/privacy.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>privacy.html</a>.</p>
 `
     }
   },
@@ -361,7 +361,7 @@ const LAUSCHER_LEGAL_DOCS = {
       updated: "Stand: 08.12.2026",
       draftNotice: "Entwurf – noch nicht rechtlich geprüft.",
       html: `
-<p>Diese Nutzungsbedingungen regeln die Nutzung der App <strong>Lauscher</strong>. Sie gelten für die Android-App sowie für die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/lauscher</a> (einschließlich der Einzeldatei-Fassung „lauscher-mobile.html“). Mit der Nutzung von Lauscher erklärst du dich mit diesen Bedingungen einverstanden.</p>
+<p>Diese Nutzungsbedingungen regeln die Nutzung der App <strong>Lauscher</strong>. Sie gelten für die Android-App sowie für die Web-Version unter <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (einschließlich der Einzeldatei-Fassung „lauscher-mobile.html“). Mit der Nutzung von Lauscher erklärst du dich mit diesen Bedingungen einverstanden.</p>
 
 <h3>Kurz gesagt</h3>
 <ul>
@@ -379,7 +379,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Diese Bedingungen gelten für alle Funktionen der Web-Version und der Android-App (bezogen über GitHub-Releases oder künftig über App-Stores wie Google Play).</p>
 
 <h3>2. Leistungsbeschreibung und Beta-Status</h3>
-<p>Lauscher bietet Übungen zur Gehörbildung, Musiktheorie, zum Notenlesen, Einsingen und Studio-Hören (Frequenzen &amp; EQ) sowie musikalische Werkzeuge (Metronom, chromatisches Stimmgerät, Freies Spiel und Gitarren-Griffbrett). Die Bereitstellung erfolgt unentgeltlich und ohne Registrierung oder Cloud-Speicher. Über das Über-Fenster kannst du das Projekt auf Wunsch freiwillig über den externen Dienst Ko-fi (<a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/lauscher</a>) unterstützen; alle Funktionen von Lauscher bleiben unabhängig davon vollständig kostenlos nutzbar.</p>
+<p>Lauscher bietet Übungen zur Gehörbildung, Musiktheorie, zum Notenlesen, Einsingen und Studio-Hören (Frequenzen &amp; EQ) sowie musikalische Werkzeuge (Metronom, chromatisches Stimmgerät, Freies Spiel und Gitarren-Griffbrett). Die Bereitstellung erfolgt unentgeltlich und ohne Registrierung oder Cloud-Speicher. Über das Über-Fenster kannst du das Projekt auf Wunsch freiwillig über den externen Dienst Ko-fi (<a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/<wbr>lauscher</a>) unterstützen; alle Funktionen von Lauscher bleiben unabhängig davon vollständig kostenlos nutzbar.</p>
 <p>Die App befindet sich derzeit in der <strong>Beta-Phase</strong>. Sie wird im jeweils aktuellen Zustand („wie besehen“) bereitgestellt. Ich behalte mir vor, Funktionen, Übungsstufen, Klangbibliotheken oder das Design jederzeit zu ändern, zu ergänzen oder die App ganz oder teilweise einzustellen. Ein Anspruch auf bestimmte Funktionen, Fehlerfreiheit, Updates oder eine dauerhafte, unterbrechungsfreie Verfügbarkeit besteht nicht.</p>
 
 <h3>3. Nutzungsrechte und erlaubte Nutzung</h3>
@@ -408,7 +408,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Durch das Löschen von Browser-Daten, ein Zurücksetzen („App-Reset“ oder „Konto zurücksetzen“), eine Deinstallation oder einen Gerätedefekt gehen diese Daten unwiderruflich verloren. Für regelmäßige Sicherungen über <strong>Konto → Datensicherung → „Profil sichern“</strong> bist du selbst verantwortlich.</p>
 
 <h3>7. Bezug über GitHub-Releases und App-Stores</h3>
-<p>Wenn du die Android-App als APK über die Releases-Seite auf GitHub herunterlädst, bist du selbst dafür verantwortlich, ausschließlich offizielle, signierte Veröffentlichungen unter <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/jbkstr/lauscher/releases</a> zu installieren und Updates bei Bedarf selbst einzuspielen.</p>
+<p>Wenn du die Android-App als APK über die Releases-Seite auf GitHub herunterlädst, bist du selbst dafür verantwortlich, ausschließlich offizielle, signierte Veröffentlichungen unter <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a> zu installieren und Updates bei Bedarf selbst einzuspielen.</p>
 <p>Wird Lauscher künftig zusätzlich über einen App-Store (z. B. Google Play) bereitgestellt, gelten für Download, Installation und Aktualisierung ergänzend die jeweiligen Nutzungsbedingungen des Store-Betreibers.</p>
 
 <h3>8. Haftung</h3>
@@ -423,7 +423,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Informationen dazu, welche Daten anfallen und wie sie verarbeitet werden, findest du in der <a href="https://jbkstr.github.io/lauscher/privacy.html" data-legal-nav="privacy">Datenschutzerklärung</a>.</p>
 
 <h3>10. Änderungen dieser Nutzungsbedingungen</h3>
-<p>Ich kann diese Nutzungsbedingungen anpassen, wenn sich die App, der Funktionsumfang oder die Rechtslage ändert. Es gilt jeweils die aktuelle Fassung, abrufbar in der App sowie unter <a href="https://jbkstr.github.io/lauscher/terms.html" target="_blank" rel="noopener">jbkstr.github.io/lauscher/terms.html</a>.</p>
+<p>Ich kann diese Nutzungsbedingungen anpassen, wenn sich die App, der Funktionsumfang oder die Rechtslage ändert. Es gilt jeweils die aktuelle Fassung, abrufbar in der App sowie unter <a href="https://jbkstr.github.io/lauscher/terms.html" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a>.</p>
 
 <h3>11. Anwendbares Recht und Schlussbestimmungen</h3>
 <p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts (CISG). Wenn du Verbraucher mit gewöhnlichem Aufenthalt in einem anderen Staat der Europäischen Union bist, bleiben zwingende Verbraucherschutzvorschriften deines Wohnsitzstaates unberührt.</p>
@@ -437,7 +437,7 @@ const LAUSCHER_LEGAL_DOCS = {
       draftNotice: "Draft – not yet legally reviewed.",
       langNotice: "This is a translation. The German version is the legally binding one.",
       html: `
-<p>These Terms of Use govern your use of the app <strong>Lauscher</strong>, including the Android app and the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/lauscher</a> (including the single-file bundle “lauscher-mobile.html”). By using Lauscher, you agree to these terms.</p>
+<p>These Terms of Use govern your use of the app <strong>Lauscher</strong>, including the Android app and the web version at <a href="https://jbkstr.github.io/lauscher/" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher</a> (including the single-file bundle “lauscher-mobile.html”). By using Lauscher, you agree to these terms.</p>
 
 <h3>In short</h3>
 <ul>
@@ -455,7 +455,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>These terms apply to all features of the web version and the Android app (whether obtained via GitHub Releases or in the future via app stores such as Google Play).</p>
 
 <h3>2. Description of the app and beta status</h3>
-<p>Lauscher offers exercises for ear training, music theory, sight-reading, vocal warmup and studio listening (frequencies &amp; EQ), along with musical tools (metronome, chromatic tuner, free play and guitar fretboard). It is provided free of charge without registration or cloud storage. Via the About window, you may optionally support the project voluntarily through the external service Ko-fi (<a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/lauscher</a>); all features of Lauscher remain completely free to use regardless.</p>
+<p>Lauscher offers exercises for ear training, music theory, sight-reading, vocal warmup and studio listening (frequencies &amp; EQ), along with musical tools (metronome, chromatic tuner, free play and guitar fretboard). It is provided free of charge without registration or cloud storage. Via the About window, you may optionally support the project voluntarily through the external service Ko-fi (<a href="https://ko-fi.com/lauscher" target="_blank" rel="noopener">ko-fi.com/<wbr>lauscher</a>); all features of Lauscher remain completely free to use regardless.</p>
 <p>The app is currently in <strong>beta</strong> and is provided “as is”. I reserve the right to modify, expand or discontinue features, difficulty levels, sound libraries or the design at any time, in whole or in part. There is no entitlement to specific features, error-free operation, updates or uninterrupted availability.</p>
 
 <h3>3. License and permitted use</h3>
@@ -484,7 +484,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Clearing browser data, performing a reset (“App Reset” or “Reset Account”), uninstalling the app or device failure will permanently erase this data. You are responsible for creating regular backups via <strong>Account → Backup → “Back Up Profile”</strong>.</p>
 
 <h3>7. Distribution via GitHub Releases and app stores</h3>
-<p>If you download the Android APK manually from GitHub Releases, you are responsible for installing only official, signed releases from <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/jbkstr/lauscher/releases</a> and installing updates yourself when available.</p>
+<p>If you download the Android APK manually from GitHub Releases, you are responsible for installing only official, signed releases from <a href="https://github.com/jbkstr/lauscher/releases" target="_blank" rel="noopener">github.com/<wbr>jbkstr/<wbr>lauscher/<wbr>releases</a> and installing updates yourself when available.</p>
 <p>If Lauscher is also distributed via an app store (such as Google Play) in the future, the respective store operator's terms additionally apply to downloading, installing and updating the app.</p>
 
 <h3>8. Liability</h3>
@@ -499,7 +499,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <p>Information on what data is involved and how it is handled can be found in the <a href="https://jbkstr.github.io/lauscher/privacy.html?lang=en" data-legal-nav="privacy">Privacy Policy</a>.</p>
 
 <h3>10. Changes to these terms</h3>
-<p>I may update these Terms of Use when the app, its features or the legal situation changes. The current version always applies and is available in the app and at <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" target="_blank" rel="noopener">jbkstr.github.io/lauscher/terms.html</a>.</p>
+<p>I may update these Terms of Use when the app, its features or the legal situation changes. The current version always applies and is available in the app and at <a href="https://jbkstr.github.io/lauscher/terms.html?lang=en" target="_blank" rel="noopener">jbkstr.github.io/<wbr>lauscher/<wbr>terms.html</a>.</p>
 
 <h3>11. Governing law and final provisions</h3>
 <p>The laws of the Federal Republic of Germany apply, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). If you are a consumer habitually resident in another EU member state, mandatory consumer protection provisions of your country of residence remain unaffected.</p>
@@ -523,7 +523,7 @@ const LAUSCHER_LEGAL_DOCS = {
       <span class="legal-license-badge">SIL OFL 1.1</span>
     </div>
     <p class="legal-license-meta">App-Schriftart (Regular, Bold, Italic, Bold Italic) · Web &amp; Android-App</p>
-    <p class="legal-license-copy">Copyright © 2004–2022 SIL International (<a href="https://software.sil.org/andika/" target="_blank" rel="noopener">software.sil.org/andika</a>), mit geschützten Schriftartnamen „Andika“ und „SIL“.</p>
+    <p class="legal-license-copy">Copyright © 2004–2022 SIL International (<a href="https://software.sil.org/andika/" target="_blank" rel="noopener">software.sil.org/<wbr>andika</a>), mit geschützten Schriftartnamen „Andika“ und „SIL“.</p>
     <details class="legal-license-details">
       <summary>Vollständigen Lizenztext anzeigen (SIL OFL 1.1)</summary>
       <div class="legal-license-text">${LAUSCHER_OFL_1_1_TEXT}</div>
@@ -573,7 +573,7 @@ ${LAUSCHER_MIT_BODY}</div>
       <span class="legal-license-badge">Apache 2.0</span>
     </div>
     <p class="legal-license-meta">Android-Systembibliotheken (AppCompat, CoordinatorLayout, Core SplashScreen) · Android-App</p>
-    <p class="legal-license-copy">Copyright © The Android Open Source Project (<a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">developer.android.com/jetpack/androidx</a>).</p>
+    <p class="legal-license-copy">Copyright © The Android Open Source Project (<a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">developer.android.com/<wbr>jetpack/<wbr>androidx</a>).</p>
     <details class="legal-license-details">
       <summary>Lizenzhinweis anzeigen (Apache 2.0)</summary>
       <div class="legal-license-text">${LAUSCHER_APACHE_2_0_NOTICE}</div>
@@ -601,7 +601,7 @@ ${LAUSCHER_MIT_BODY}</div>
       <span class="legal-license-badge">SIL OFL 1.1</span>
     </div>
     <p class="legal-license-meta">App typeface (Regular, Bold, Italic, Bold Italic) · Web &amp; Android app</p>
-    <p class="legal-license-copy">Copyright © 2004–2022 SIL International (<a href="https://software.sil.org/andika/" target="_blank" rel="noopener">software.sil.org/andika</a>), with Reserved Font Names “Andika” and “SIL”.</p>
+    <p class="legal-license-copy">Copyright © 2004–2022 SIL International (<a href="https://software.sil.org/andika/" target="_blank" rel="noopener">software.sil.org/<wbr>andika</a>), with Reserved Font Names “Andika” and “SIL”.</p>
     <details class="legal-license-details">
       <summary>Show full license text (SIL OFL 1.1)</summary>
       <div class="legal-license-text">${LAUSCHER_OFL_1_1_TEXT}</div>
@@ -651,7 +651,7 @@ ${LAUSCHER_MIT_BODY}</div>
       <span class="legal-license-badge">Apache 2.0</span>
     </div>
     <p class="legal-license-meta">Android support libraries (AppCompat, CoordinatorLayout, Core SplashScreen) · Android app</p>
-    <p class="legal-license-copy">Copyright © The Android Open Source Project (<a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">developer.android.com/jetpack/androidx</a>).</p>
+    <p class="legal-license-copy">Copyright © The Android Open Source Project (<a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">developer.android.com/<wbr>jetpack/<wbr>androidx</a>).</p>
     <details class="legal-license-details">
       <summary>Show license notice (Apache 2.0)</summary>
       <div class="legal-license-text">${LAUSCHER_APACHE_2_0_NOTICE}</div>

@@ -766,10 +766,10 @@ function getSingAlongHintText(type) {
         "Hum the bass note of the chord in question, then sing from there back to the key’s root — the number of steps tells you the degree.");
     case "solfege":
       return state?.profile?.solfegeLabels === "numbers"
-        ? tr("Sing jeden Ton mit seiner Stufenzahl mit (1, 2, 3 …) – so verankert sich jede Stufe fest in deinem Ohr.",
-          "Sing each note with its degree number (1, 2, 3 …) — that anchors every degree firmly in your ear.")
-        : tr("Sing jeden Ton mit seinem Namen mit (Do, Re, Mi …) – so verankert sich jede Stufe fest in deinem Ohr.",
-          "Sing each note with its name (Do, Re, Mi …) — that anchors every degree firmly in your ear.");
+        ? tr("Sing jeden Ton mit seiner Stufenzahl mit (1, 2, 3 …) – so verankert sich jede Stufe fest in deinem Ohr.",
+          "Sing each note with its degree number (1, 2, 3 …) — that anchors every degree firmly in your ear.")
+        : tr("Sing jeden Ton mit seinem Namen mit (Do, Re, Mi …) – so verankert sich jede Stufe fest in deinem Ohr.",
+          "Sing each note with its name (Do, Re, Mi …) — that anchors every degree firmly in your ear.");
     default:
       return null;
   }
@@ -1008,7 +1008,7 @@ function renderRhythmTapTimeline(ex, res, beatMs) {
     <span style="color:var(--peach-strong)">● ${escapeHtml(tr("knapp", "close"))}</span>
     <span style="color:var(--status-err)">○ ${escapeHtml(tr("verpasst", "missed"))}</span>
     <span style="color:var(--status-err)">× ${escapeHtml(tr("zu viel", "extra"))}</span>
-    <span>• ${escapeHtml(tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }))}</span>`;
+    <span>• ${escapeHtml(tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }))}</span>`;
   const row = document.createElement("div");
   row.id = "rhythmTapTimeline";
   row.className = "rhythm-tap-timeline";
@@ -1061,11 +1061,11 @@ function getSingAlongShortPrompt(type) {
     ],
     "solfege": nums
       ? [
-          tr("Sing den Ton mit seiner Stufenzahl (1, 2, 3 …).", "Sing the note with its degree number (1, 2, 3 …)."),
+          tr("Sing den Ton mit seiner Stufenzahl (1, 2, 3 …).", "Sing the note with its degree number (1, 2, 3 …)."),
           tr("Sing vom Ton zurück zur 1 – welche Stufe war’s?", "Sing from the note back to 1 — which degree was it?")
         ]
       : [
-          tr("Sing den Ton mit seinem Namen (Do, Re, Mi …).", "Sing the note with its name (Do, Re, Mi …)."),
+          tr("Sing den Ton mit seinem Namen (Do, Re, Mi …).", "Sing the note with its name (Do, Re, Mi …)."),
           tr("Sing vom Ton zurück zum Do – welche Stufe war’s?", "Sing from the note back to Do — which degree was it?")
         ]
   };
@@ -1334,7 +1334,7 @@ function renderUI() {
   const isChordTempoPinned = isChordArpeggioMode(ex.type) && !state.exam?.active;
   if (moduleBpmBtn) {
     moduleBpmBtn.classList.toggle("hidden", isProd || isIntonation || isModes || isNotation || isBlockChord || isChordTempoPinned || isSingMatch || isMidiPlay);
-    moduleBpmBtn.textContent = `${state.activeBpm} BPM`;
+    moduleBpmBtn.textContent = `${state.activeBpm} BPM`;
     if (isChordTempoPinned || isBlockChord) moduleBpmBtn.classList.remove("chip-open");
   }
   const pinnedBpmPopover = document.getElementById("inlineBpmPopover");
@@ -1352,7 +1352,7 @@ function renderUI() {
 
   const inlineBpmVal = document.getElementById("inlineBpmVal");
   if (inlineBpmVal && !state.settings.randomBpm) {
-    inlineBpmVal.textContent = `${state.activeBpm} BPM`;
+    inlineBpmVal.textContent = `${state.activeBpm} BPM`;
   }
 
   // Bei Moduswechsel offene nicht-relevante Inline-Popovers schließen
@@ -1463,8 +1463,8 @@ function renderUI() {
       tonicRefBtn.classList.toggle("btn-active", Boolean(ex.noiseBypassed));
     }
   } else if (isProdTone) {
-    if (tonicRefLabel) tonicRefLabel.textContent = tr("Ref: 1 kHz", "Ref: 1 kHz");
-    if (tonicRefBtn) tonicRefBtn.title = tr("1 kHz-Referenzton zur Orientierung anspielen", "Play a 1 kHz reference sine tone");
+    if (tonicRefLabel) tonicRefLabel.textContent = tr("Ref: 1 kHz", "Ref: 1 kHz");
+    if (tonicRefBtn) tonicRefBtn.title = tr("1 kHz-Referenzton zur Orientierung anspielen", "Play a 1 kHz reference sine tone");
   } else if (isIntonation) {
     if (tonicRefLabel) tonicRefLabel.textContent = typeof getIntonationRefTag === "function" ? getIntonationRefTag(ex) : tr("Bordun", "Drone");
     if (tonicRefBtn) tonicRefBtn.title = tr("Nur den Bezugsklang ohne Zielton anhören", "Hear the reference sound without the target tone");
@@ -1668,7 +1668,7 @@ function renderUI() {
     if (targetBadgeEl) {
       targetBadgeEl.textContent = ex.tapEvaluated
         ? (ex.lastEvaluation?.passed ? tr("Treffer ✓", "Hit ✓") : tr("Nochmal!", "Try Again!"))
-        : `${ex.meterKey} • ±${ex.toleranceMs} ms`;
+        : `${ex.meterKey} • ±${ex.toleranceMs} ms`;
     }
     document.getElementById("inputPromptText").textContent = ex.readMode
       ? (ex.blind
@@ -2695,7 +2695,7 @@ function getDiagBassButtonLabel(ex) {
   const type = ex?.type || "";
   if (type.startsWith("rhythm-")) return tr("Puls / Eins hören", "Hear Pulse / One");
   if (type === "prod-eq-noise") return tr("Flat → Ziel-EQ", "Flat → Target EQ");
-  if (type === "prod-tone") return tr("Ref: 1 kHz", "Ref: 1 kHz");
+  if (type === "prod-tone") return tr("Ref: 1 kHz", "Ref: 1 kHz");
   if (type === "prod-soundstage") return tr("L / R Test", "L / R Check");
   if (type.startsWith("modes-")) return tr("Anker-Quinte", "Anchor Fifth");
   if (type === "chord-inversions") return tr("Basston hören", "Hear Bass Note");

@@ -8,11 +8,11 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "P1",
     name: "Pryma czysta",
     semitones: 0,
-    ratio: "1 : 1",
-    ratioExplain: "1 : 1 oznacza, że oba dźwięki drgają z dokładnie tą samą częstotliwością. Gdy pierwszy wykonuje jedno drganie, drugi robi dokładnie jedno — to ta sama wysokość tonu.",
+    ratio: "1 : 1",
+    ratioExplain: "1 : 1 oznacza, że oba dźwięki drgają z dokładnie tą samą częstotliwością. Gdy pierwszy wykonuje jedno drganie, drugi robi dokładnie jedno — to ta sama wysokość tonu.",
     category: "pure",
     mood: "Pełne stopienie, punkt spokoju, tożsamość",
-    physics: "Oba dźwięki mają identyczną częstotliwość (np. 261,6 Hz i 261,6 Hz). Fale dźwiękowe nakładają się idealnie w unisonie.",
+    physics: "Oba dźwięki mają identyczną częstotliwość (np. 261,6 Hz i 261,6 Hz). Fale dźwiękowe nakładają się idealnie w unisonie.",
     songsAsc: "„One Note Samba” (zwrotka na jednym dźwięku), początek „Thank You for the Music” (ABBA — pierwsze dwie sylaby)",
     songsDesc: "Każdy powtarzany dźwięk w rytmicznym riffie (np. wstęp „Poker Face” Lady Gagi)"
   },
@@ -21,8 +21,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "m2",
     name: "Sekunda mała",
     semitones: 1,
-    ratio: "16 : 15",
-    ratioExplain: "16 : 15 oznacza, że wyższy ton drga zaledwie odrobinę szybciej od niższego. Ich szczyty zbiegają się raz na 16 cykli — wywołując wyraźne, ostre tarcie akustyczne.",
+    ratio: "16 : 15",
+    ratioExplain: "16 : 15 oznacza, że wyższy ton drga zaledwie odrobinę szybciej od niższego. Ich szczyty zbiegają się raz na 16 cykli — wywołując wyraźne, ostre tarcie akustyczne.",
     category: "tension",
     mood: "Napięta, groźna, tajemnicza, ostro ciążąca (dźwięk prowadzący!)",
     physics: "Fale potrzebują aż 16 cykli, by znów się zrównać. Ponieważ oba tony leżą bardzo blisko siebie w uchu wewnętrznym, powstaje ostra szorstkość.",
@@ -34,8 +34,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "M2",
     name: "Sekunda wielka",
     semitones: 2,
-    ratio: "9 : 8",
-    ratioExplain: "9 : 8 oznacza, że na 8 drgań niższego dźwięku przypada 9 drgań wyższego. Wystarczająco blisko dla ciągłości, a już dość daleko na wyraźny krok melodyczny.",
+    ratio: "9 : 8",
+    ratioExplain: "9 : 8 oznacza, że na 8 drgań niższego dźwięku przypada 9 drgań wyższego. Wystarczająco blisko dla ciągłości, a już dość daleko na wyraźny krok melodyczny.",
     category: "major",
     mood: "Naturalny krok, narracja, otwartość, początek melodii",
     physics: "Proporcja 9:8 wynika z nałożenia dwóch kwint czystych sprowadzonych do oktawy. Brzmi jak pewny pierwszy krok z domu.",
@@ -47,8 +47,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "m3",
     name: "Tercja mała",
     semitones: 3,
-    ratio: "6 : 5",
-    ratioExplain: "6 : 5 oznacza, że gdy dolny ton drga 5 razy, górny wykonuje 6 drgań. Zwarta, stabilna proporcja o ciepłym, głębokim i emocjonalnym charakterze.",
+    ratio: "6 : 5",
+    ratioExplain: "6 : 5 oznacza, że gdy dolny ton drga 5 razy, górny wykonuje 6 drgań. Zwarta, stabilna proporcja o ciepłym, głębokim i emocjonalnym charakterze.",
     category: "minor",
     mood: "Zadumana, ciepła, liryczna, melancholijna i bliska",
     physics: "Proporcja 6:5 jest w pełni konsonansowa, lecz brzmi ciemniej niż tercja wielka — to emocjonalne serce każdego akordu molowego.",
@@ -60,8 +60,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "M3",
     name: "Tercja wielka",
     semitones: 4,
-    ratio: "5 : 4",
-    ratioExplain: "5 : 4 oznacza, że 5 drgań górnego tonu mieści się idealnie w 4 drganiach podstawy. Ponieważ 5 i 4 to małe liczby całkowite, dźwięki zlewają się w jasny durowy blask.",
+    ratio: "5 : 4",
+    ratioExplain: "5 : 4 oznacza, że 5 drgań górnego tonu mieści się idealnie w 4 drganiach podstawy. Ponieważ 5 i 4 to małe liczby całkowite, dźwięki zlewają się w jasny durowy blask.",
     category: "major",
     mood: "Jasna, pogodna, słoneczna, pewna (rdzeń trójdźwięku durowego)",
     physics: "Proporcja 5:4 pojawia się naturalnie u dołu szeregu alikwotowego (5. składowa) w każdym śpiewanym i strunowym dźwięku.",
@@ -73,8 +73,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "P4",
     name: "Kwarta czysta",
     semitones: 5,
-    ratio: "4 : 3",
-    ratioExplain: "4 : 3 oznacza, że gdy niższy dźwięk drga 3 razy, wyższy robi 4 drgania. Co trzeci cykl fale zrównują się co do punktu!",
+    ratio: "4 : 3",
+    ratioExplain: "4 : 3 oznacza, że gdy niższy dźwięk drga 3 razy, wyższy robi 4 drgania. Co trzeci cykl fale zrównują się co do punktu!",
     category: "pure",
     mood: "Wezwanie, fanfara, uroczysta otwartość, przestrzeń",
     physics: "Jako przewrót kwinty czystej w oktawie kwarta zachowuje zwartą proporcję 4:3. Sama brzmi mocno, choć nad basem często chce opaść o półton do tercji.",
@@ -86,8 +86,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "TT",
     name: "Tryton (kwarta zw. / kwinta zmn.)",
     semitones: 6,
-    ratio: "ok. 45 : 32",
-    ratioExplain: "45 : 32 oznacza, że fale bardzo długo nie znajdują wspólnego punktu — spotykają się dopiero co 32 i 45 drgań. Ucho odbiera to skrzyżowanie jako naelektryzowane napięcie!",
+    ratio: "ok. 45 : 32",
+    ratioExplain: "45 : 32 oznacza, że fale bardzo długo nie znajdują wspólnego punktu — spotykają się dopiero co 32 i 45 drgań. Ucho odbiera to skrzyżowanie jako naelektryzowane napięcie!",
     category: "tension",
     mood: "Zawieszony, tajemniczy, ostry, poszukujący rozwiązania",
     physics: "Dzieli oktawę dokładnie na pół (6 półtonów). Brak prostego wspólnego dzielnika daje silne napięcie — silnik dominanty septymowej (V7).",
@@ -99,8 +99,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "P5",
     name: "Kwinta czysta",
     semitones: 7,
-    ratio: "3 : 2",
-    ratioExplain: "3 : 2 oznacza, że górny ton drga dokładnie półtora raza (1,5×) szybciej niż dolny. Dwie długie fale podstawy mieszczą idealnie trzy fale górnego dźwięku — absolutna stabilność!",
+    ratio: "3 : 2",
+    ratioExplain: "3 : 2 oznacza, że górny ton drga dokładnie półtora raza (1,5×) szybciej niż dolny. Dwie długie fale podstawy mieszczą idealnie trzy fale górnego dźwięku — absolutna stabilność!",
     category: "pure",
     mood: "Heroiczna, potężna, stabilna, krystalicznie czysta (podstawa power chordów)",
     physics: "Tuż po oktawie 3:2 to najprostsza relacja harmoniczna w muzyce. Dlatego nawet mocno przesterowane gitary rockowe brzmią w kwintach czysto i potężnie.",
@@ -112,8 +112,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "m6",
     name: "Seksta mała",
     semitones: 8,
-    ratio: "8 : 5",
-    ratioExplain: "8 : 5 oznacza, że 5 drgań dźwięku bazowego zgrywa się z 8 drganiami górnego. Brzmienie jest szerokie, śpiewne i pełne subtelnej tęsknoty.",
+    ratio: "8 : 5",
+    ratioExplain: "8 : 5 oznacza, że 5 drgań dźwięku bazowego zgrywa się z 8 drganiami górnego. Brzmienie jest szerokie, śpiewne i pełne subtelnej tęsknoty.",
     category: "minor",
     mood: "Tęskna, dramatyczna, słodko-gorzka, filmowo-romantyczna",
     physics: "Przewrót tercji wielkiej (8:5). Łączy rozległy skok melodyczny z miękkim molowym zabarwieniem.",
@@ -125,8 +125,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "M6",
     name: "Seksta wielka",
     semitones: 9,
-    ratio: "5 : 3",
-    ratioExplain: "5 : 3 oznacza, że gdy dolny ton wykonuje 3 drgania, górny robi 5. Małe liczby całkowite nadają temu szerokiemu skokowi ciepły, kantylenowy blask.",
+    ratio: "5 : 3",
+    ratioExplain: "5 : 3 oznacza, że gdy dolny ton wykonuje 3 drgania, górny robi 5. Małe liczby całkowite nadają temu szerokiemu skokowi ciepły, kantylenowy blask.",
     category: "major",
     mood: "Szlachetna, serdeczna, pastoralna, szeroko otwarta",
     physics: "Blisko spokrewniona z tercją małą (swym przewrotem); proporcja 5:3 brzmi naturalnie, śpiewnie i lekko dla głosu.",
@@ -138,8 +138,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "m7",
     name: "Septyma mała",
     semitones: 10,
-    ratio: "16 : 9",
-    ratioExplain: "16 : 9 (lub 7 : 4 w szeregu naturalnym) zatrzymuje się tuż przed oktawową prędkością 2:1. Ten lekki niedosyt daje bluesowi, soulowi i funkowi swobodny pęd ku rozwiązaniu.",
+    ratio: "16 : 9",
+    ratioExplain: "16 : 9 (lub 7 : 4 w szeregu naturalnym) zatrzymuje się tuż przed oktawową prędkością 2:1. Ten lekki niedosyt daje bluesowi, soulowi i funkowi swobodny pęd ku rozwiązaniu.",
     category: "tension",
     mood: "Bluesowa, swobodna, soulowa, z łagodnym ciążeniem w dół",
     physics: "Występuje naturalnie jako 7. alikwot (7:4). Zamiast ostrości zmiękcza harmonię i napędza groove akordów dominantowych.",
@@ -151,8 +151,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "M7",
     name: "Septyma wielka",
     semitones: 11,
-    ratio: "15 : 8",
-    ratioExplain: "15 : 8 — zaledwie jeden mały półton przed 16 : 8 (oktawą 2:1!). Ponieważ fale niemal, ale nie do końca zbiegają się w oktawę, iskrzą ostrym napięciem.",
+    ratio: "15 : 8",
+    ratioExplain: "15 : 8 — zaledwie jeden mały półton przed 16 : 8 (oktawą 2:1!). Ponieważ fale niemal, ale nie do końca zbiegają się w oktawę, iskrzą ostrym napięciem.",
     category: "tension",
     mood: "Marzycielska i bogata (w akordzie Maj7) albo ostra i kłująca (solo)",
     physics: "O krok — jeden półton — od oktawy (15:8). W duecie trze ostro o podstawę, ale w pełnym akordzie durowym (Cmaj7) zamienia się w jazzowy aksamit.",
@@ -164,8 +164,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "P8",
     name: "Oktawa czysta",
     semitones: 12,
-    ratio: "2 : 1",
-    ratioExplain: "2 : 1 oznacza, że górny dźwięk drga dokładnie dwa razy szybciej od dolnego (połowa długości fali). Każda długa fala zamyka dokładnie dwie krótkie — brzmią niemal jak jeden dźwięk!",
+    ratio: "2 : 1",
+    ratioExplain: "2 : 1 oznacza, że górny dźwięk drga dokładnie dwa razy szybciej od dolnego (połowa długości fali). Każda długa fala zamyka dokładnie dwie krótkie — brzmią niemal jak jeden dźwięk!",
     category: "pure",
     mood: "Przestrzeń, klarowność, dopełnienie — ta sama nuta piętro wyżej",
     physics: "Dokładne podwojenie częstotliwości (2:1). Gdy kobiety, mężczyźni i dzieci śpiewają razem „tę samą” melodię, intuicyjnie śpiewają w oktawach.",
@@ -177,8 +177,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "m9",
     name: "Nona mała",
     semitones: 13,
-    ratio: "32 : 15",
-    ratioExplain: "32 : 15 oznacza, że wyższy ton drga minimalnie szybciej niż podwojona podstawa (oktawa + sekunda mała). Złożona relacja wnosi żarliwą dramaturgię.",
+    ratio: "32 : 15",
+    ratioExplain: "32 : 15 oznacza, że wyższy ton drga minimalnie szybciej niż podwojona podstawa (oktawa + sekunda mała). Złożona relacja wnosi żarliwą dramaturgię.",
     category: "tension",
     mood: "Egzotyczna, dramatyczna, o silnym napięciu (flamenco i alterowany jazz)",
     physics: "Oktawa plus półton. Szerszy rozstaw łagodzi bezpośrednie starcie z sekundy małej, zachowując jednak mroczny pazur.",
@@ -190,8 +190,8 @@ const INTERVAL_ENCYCLOPEDIA_PL = [
     symbol: "M9",
     name: "Nona wielka",
     semitones: 14,
-    ratio: "9 : 4",
-    ratioExplain: "9 : 4 oznacza, że na 4 drgania głębokiej podstawy przypadają 9 górnego dźwięku (ponad dwa razy szybciej). Szeroki skok brzmi lekko, świetliście i nowocześnie.",
+    ratio: "9 : 4",
+    ratioExplain: "9 : 4 oznacza, że na 4 drgania głębokiej podstawy przypadają 9 górnego dźwięku (ponad dwa razy szybciej). Szeroki skok brzmi lekko, świetliście i nowocześnie.",
     category: "major",
     mood: "Przestronna, nowoczesna, zwiewna i szeroka (barwa ballad pop i neo-soulu)",
     physics: "Oktawa plus sekunda wielka (lub dwie ułożone kwinty: C → G → D). Nadaje krystalicznej głębi akordom add9 i maj9.",
@@ -240,7 +240,7 @@ const CADENCE_ENCYCLOPEDIA_PL = [
     tag: "Zawieszone napięcie",
     tagClass: "tag-peach",
     bars: ["I", "IV", "ii", "V"],
-    whyItWorks: "Zatrzymanie frazy na **Dominancie (V)** działa jak dwukropek w zdaniu: „…uwaga, zaraz zacznie się najważniejsze!”. Tuż przed refrenem takie zawieszenie czyni powrót **I** niezwykle wybuchowym.",
+    whyItWorks: "Zatrzymanie frazy na **Dominancie (V)** działa jak dwukropek w zdaniu: „…⁠uwaga, zaraz zacznie się najważniejsze!”. Tuż przed refrenem takie zawieszenie czyni powrót **I** niezwykle wybuchowym.",
     songs: [
       "Klasyczne tematy sonatowe (Mozart, Haydn)",
       "Prawie każdy mostek (bridge) przed wejściem refrenu",
@@ -698,7 +698,7 @@ const KNOWLEDGE_ARTICLES_PL = [
         <div class="article-highlight-box">
           <h4>Natychmiastowy dowód: Twoje ucho już słyszy kontekst</h4>
           <p>Niezależnie od tego, czy utwór jest w C-dur czy w F-dur, gdy tylko pojawi się centrum tonalne, od razu wyczuwasz napięcie dominanty (<strong>V</strong>) i ukojenie powrotu na tonikę (<strong>I</strong>):</p>
-          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Posłuchaj kadencji doskonałej (I – IV – V7 – I)</button>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Posłuchaj kadencji doskonałej (I – IV – V7 – I)</button>
         </div>
 
         <h3>Jak robić stałe postępy (zasada 10 minut)</h3>
@@ -779,16 +779,16 @@ const KNOWLEDGE_ARTICLES_PL = [
           <h4>Test dźwiękowy: usłysz kontrasty na żywo</h4>
           <p>Zapomnij o teorii na dziesięć sekund — po prostu zauważ, jakie <strong>codzienne odczucie</strong> pojawia się w każdej parze:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-dense">▶ Ciasno i gęsto</button>
-            <button class="btn-tool" data-play-custom="talk-open">▶ Szeroko i zwiewnie</button>
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Ciasno i gęsto</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Szeroko i zwiewnie</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-warm">▶ Ciepło i miękko</button>
-            <button class="btn-tool" data-play-custom="talk-sharp">▶ Ostro i jasno</button>
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Ciepło i miękko</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Ostro i jasno</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-drive">▶ Sprężyście naprzód</button>
-            <button class="btn-tool" data-play-custom="talk-float">▶ Nieważko i spokojnie</button>
+            <button class="btn-tool" data-play-custom="talk-drive">▶ Sprężyście naprzód</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Nieważko i spokojnie</button>
           </div>
         </div>
 
@@ -906,7 +906,7 @@ const KNOWLEDGE_ARTICLES_PL = [
         <div class="article-highlight-box">
           <h4>Posłuchaj formuły od razu (w C-dur: C – G – Am – F):</h4>
           <p>Wsłuchaj się, jak zmienia się emocja w każdym kolejnym takcie:</p>
-          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Posłuchaj popowego obiegu (I – V – vi – IV)</button>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Posłuchaj popowego obiegu (I – V – vi – IV)</button>
         </div>
 
         <h3>Psychologia ukryta w czterech taktach</h3>
@@ -930,7 +930,7 @@ const KNOWLEDGE_ARTICLES_PL = [
           <p>
             Wielu producentów bierze te same cztery akordy, ale zaczyna pętlę od trzeciego taktu (od mola równoległego: <strong>vi – IV – I – V</strong>). Atmosfera od razu staje się mroczniejsza i bardziej dramatyczna (jak w <em>Numb</em> Linkin Park albo <em>Save Tonight</em> Eagle-Eye Cherry):
           </p>
-          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Porównaj start od mola (vi – IV – I – V)</button>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Porównaj start od mola (vi – IV – I – V)</button>
         </div>
       </div>
     `
@@ -955,8 +955,8 @@ const KNOWLEDGE_ARTICLES_PL = [
           W gamie durowej między VII stopniem (<strong>H</strong> w C-dur) a górną toniką (<strong>C</strong>) jest tylko jeden półton. Zagraj gamę od C do H i zatrzymaj się — ucho niemal fizycznie domaga się ostatniego kroku:
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala zatrzymana na H (niedokończona!)</button>
-          <button class="btn-tool" data-play-custom="leading-tone">▶ Posłuchaj rozwiązania H → C</button>
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Skala zatrzymana na H (niedokończona!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Posłuchaj rozwiązania H → C</button>
         </div>
 
         <h3>2. Rozwiązanie trytonu (V7 → I)</h3>
@@ -970,7 +970,7 @@ const KNOWLEDGE_ARTICLES_PL = [
         <div class="article-highlight-box">
           <h4>Usłysz, jak oba niestabilne dźwięki zamykają się do środka:</h4>
           <p>Najpierw F i H iskrzą razem w ostrym tarciu, po czym nieuchronnie schodzą się do E i C (czysty spokój):</p>
-          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Posłuchaj rozwiązania trytonu (F+H → E+C)</button>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Posłuchaj rozwiązania trytonu (F+H → E+C)</button>
         </div>
       </div>
     `
@@ -998,8 +998,8 @@ const KNOWLEDGE_ARTICLES_PL = [
         <div class="article-highlight-box">
           <h4>Porównaj oba warianty bezpośrednio po sobie:</h4>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="plagal-major">▶ Klasycznie: C – F – C</button>
-            <button class="btn-tool" data-play-custom="plagal-minor">▶ Molowy czar: C – F – Fm – C</button>
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Klasycznie: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Molowy czar: C – F – Fm – C</button>
           </div>
         </div>
 
@@ -1033,8 +1033,8 @@ const KNOWLEDGE_ARTICLES_PL = [
           <h4>Szybki test słuchowy: napięcie dąży do ukojenia</h4>
           <p>Najpierw posłuchaj samej statyki — a potem poczuj, jak ostre opóźnienie czysto rozwiązuje się w tonice:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-progression="I,I,I">▶ Sam konsonans (statyka)</button>
-            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Napięcie → Rozwiązanie</button>
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Sam konsonans (statyka)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Napięcie → Rozwiązanie</button>
           </div>
         </div>
 
@@ -1052,9 +1052,9 @@ const KNOWLEDGE_ARTICLES_PL = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
             <div class="spectrum-sub">Oktawa (2:1), kwinta (3:2) i kwarta (4:3): tak przejrzyste i zwarte, że brzmią niemal jak jeden dźwięk — idealne do burdonów, power chordów i monumentalnych finałów.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="P8">▶ Oktawa (2:1)</button>
-              <button class="btn-tool" data-play-interval-harm="P5">▶ Kwinta (3:2)</button>
-              <button class="btn-tool" data-play-interval-harm="P4">▶ Kwarta (4:3)</button>
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Oktawa (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ Kwinta (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ Kwarta (4:3)</button>
             </div>
           </div>
 
@@ -1066,9 +1066,9 @@ const KNOWLEDGE_ARTICLES_PL = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Tercje i seksty wielkie oraz małe: dość wyraziste, by nieść ciepły odcień dur lub moll. Ciekawostka: we wczesnym średniowieczu tercje uchodziły za dysonanse, aż renesans uczynił z nich fundament harmonii!</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M3">▶ Tercja w. (5:4)</button>
-              <button class="btn-tool" data-play-interval-harm="m3">▶ Tercja m. (6:5)</button>
-              <button class="btn-tool" data-play-interval-harm="M6">▶ Seksta w. (5:3)</button>
+              <button class="btn-tool" data-play-interval-harm="M3">▶ Tercja w. (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ Tercja m. (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ Seksta w. (5:3)</button>
             </div>
           </div>
 
@@ -1080,8 +1080,8 @@ const KNOWLEDGE_ARTICLES_PL = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
             <div class="spectrum-sub">Sekunda wielka i septyma mała wprowadzają miękki ruch i drżenie — nieodłączne w bluesie, soulu i ciepłych akordach jazzowych.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M2">▶ Sekunda w. (9:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m7">▶ Septyma m. (16:9)</button>
+              <button class="btn-tool" data-play-interval-harm="M2">▶ Sekunda w. (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ Septyma m. (16:9)</button>
             </div>
           </div>
 
@@ -1093,9 +1093,9 @@ const KNOWLEDGE_ARTICLES_PL = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
             <div class="spectrum-sub">Sekunda mała, septyma wielka i tryton zderzają się z szybkim dudnieniem fal — napięcie jak motyw ze „Szczęk” albo dźwięk prowadzący tuż przed toniką.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="TT">▶ Tryton (45:32)</button>
-              <button class="btn-tool" data-play-interval-harm="M7">▶ Septyma w. (15:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m2">▶ Sekunda m. (16:15)</button>
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Tryton (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ Septyma w. (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ Sekunda m. (16:15)</button>
             </div>
           </div>
         </div>
@@ -1103,7 +1103,7 @@ const KNOWLEDGE_ARTICLES_PL = [
         <h3>2. Co dzieje się wewnątrz Twojego ucha?</h3>
         <ul class="article-steps-list">
           <li><strong>Pasmo krytyczne ślimaka:</strong> Wzdłuż błony podstawnej w uchu wewnętrznym receptory różnych herców leżą blisko siebie. Gdy dwa dźwięki zbliżą się na mniej niż 15–20% częstotliwości, pobudzają te same komórki rzęsate — mózg odbiera to jako „chropowatość”.</li>
-          <li><strong>Pułapka niskiego basu (Lower Interval Limit):</strong> W głębokim basie herce leżą bardzo ciasno! Między <code>C2</code> (65 Hz) a <code>E2</code> (82 Hz) jest ledwie 17 Hz — więc nawet „słodka” tercja wielka brzmi w basie mętnie. Podnieś ją wyżej (<code>C4 + E4</code>, 67 Hz odstępu) — zabrzmi czysto i przejrzyście.</li>
+          <li><strong>Pułapka niskiego basu (Lower Interval Limit):</strong> W głębokim basie herce leżą bardzo ciasno! Między <code>C2</code> (65 Hz) a <code>E2</code> (82 Hz) jest ledwie 17 Hz — więc nawet „słodka” tercja wielka brzmi w basie mętnie. Podnieś ją wyżej (<code>C4 + E4</code>, 67 Hz odstępu) — zabrzmi czysto i przejrzyście.</li>
           <li><strong>Starcie alikwotów (efekt Helmholtza):</strong> Każdy naturalny dźwięk kryje cichsze składowe wyższe. W parze <code>C4 + H4</code> (septyma wielka) pierwszy alikwot C4 to <code>C5</code>, który ociera się o jeden półton nad <code>H4</code>!</li>
         </ul>
 
@@ -1111,14 +1111,14 @@ const KNOWLEDGE_ARTICLES_PL = [
           <div class="k-compare-box is-peach">
             <h5>Ciasno i mętnie (niski rejestr)</h5>
             <p>Dwa dźwięki tłoczą się w jednym paśmie krytycznym ucha:</p>
-            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Tercja w. w basie (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Sekunda m. w basie (C2+Des2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Tercja w. w basie (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Sekunda m. w basie (C2+Des2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Przejrzyście i szeroko (środek / duży rozstaw)</h5>
             <p>Ten sam interwał otwiera się natychmiast po podniesieniu lub rozłożeniu:</p>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Tercja w. w środku (C4+E4)</button>
-            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Szeroki rozstaw (C3+Des5)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Tercja w. w środku (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Szeroki rozstaw (C3+Des5)</button>
           </div>
         </div>
 
@@ -1128,11 +1128,11 @@ const KNOWLEDGE_ARTICLES_PL = [
         </p>
 
         <div class="article-highlight-box">
-          <h4>Eksperyment: septyma wielka C + H (15 : 8)</h4>
+          <h4>Eksperyment: septyma wielka C + H (15 : 8)</h4>
           <p>Sama para <strong>C4 + H4</strong> brzmi ostro i zaczepnie. Podłóż w środku E4 i G4 (tworząc <strong>Cmaj7</strong>) — ucho otrzymuje wsparcie wspólnych alikwotów i ostrość przemienia się w złoty jazzowy aksamit!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="isol-maj7">▶ Solo: C4 + H4</button>
-            <button class="btn-tool" data-play-custom="chord-maj7">▶ W akordzie: Cmaj7 (C–E–G–H)</button>
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Solo: C4 + H4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ W akordzie: Cmaj7 (C–E–G–H)</button>
           </div>
         </div>
       </div>
@@ -1159,63 +1159,63 @@ const KNOWLEDGE_ARTICLES_PL = [
               <strong>Sekunda mała (2m)</strong>
               <span>Motyw „Szczęk” (Jaws) / „Różowa Pantera”</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m2">▶ Odtwórz</button>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Odtwórz</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Sekunda wielka (2w)</strong>
               <span>Happy Birthday / Panie Janie</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M2">▶ Odtwórz</button>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Odtwórz</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Tercja mała (3m)</strong>
               <span>Seven Nation Army / Greensleeves</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m3">▶ Odtwórz</button>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Odtwórz</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Tercja wielka (3w)</strong>
               <span>When the Saints / Morning Has Broken</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M3">▶ Odtwórz</button>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Odtwórz</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Kwarta czysta (P4)</strong>
               <span>Harry Potter / Marsz weselny Wagnera</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P4">▶ Odtwórz</button>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Odtwórz</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Tryton (TT)</strong>
               <span>Simpsonowie („The Simp-sons”) / Maria</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="TT">▶ Odtwórz</button>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Odtwórz</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Kwinta czysta (P5)</strong>
               <span>Gwiezdne wojny / Twinkle, Twinkle, Little Star</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P5">▶ Odtwórz</button>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Odtwórz</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Seksta wielka (6w)</strong>
               <span>My Bonnie Lies Over the Ocean</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M6">▶ Odtwórz</button>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Odtwórz</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Oktawa czysta (P8)</strong>
               <span>Somewhere Over the Rainbow</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P8">▶ Odtwórz</button>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Odtwórz</button>
           </div>
         </div>
       </div>
@@ -1245,8 +1245,8 @@ const KNOWLEDGE_ARTICLES_PL = [
           <h4>Eksperyment „Eureka”: ta sama nuta E4 w dwóch rolach</h4>
           <p>Usłysz identyczny dźwięk docelowy <strong>E4</strong> dwukrotnie — najpierw po akordzie C-dur (spokój), a potem po akordzie F-dur (napięcie):</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="context-c">▶ E4 w C-dur (spokojne Mi)</button>
-            <button class="btn-tool" data-play-custom="context-f">▶ E4 w F-dur (napięte Ti)</button>
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 w C-dur (spokojne Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 w F-dur (napięte Ti)</button>
           </div>
         </div>
 
@@ -1279,7 +1279,7 @@ const KNOWLEDGE_ARTICLES_PL = [
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Zachodnie rozwiązanie (~1700 → dziś)</h5>
-            <p>Po epoce <em>strojów dobrze temperowanych</em> (jak u Bacha, gdzie każda tonacja zachowywała własny charakter) upowszechnił się <strong>strój równomiernie temperowany (12-TET)</strong>: każdy półton ma dokładnie <code>100 centów</code>. Ucho płaci za to cichą cenę — każda tercja wielka jest za wysoka o ok. <strong>+14 centów</strong>, a kwinta o <strong>−2 centy</strong> węższa — w zamian jednak zyskujemy swobodną modulację we wszystkich 12 tonacjach i potężną harmonię wielogłosową (architektura <em>wertykalna</em>).</p>
+            <p>Po epoce <em>strojów dobrze temperowanych</em> (jak u Bacha, gdzie każda tonacja zachowywała własny charakter) upowszechnił się <strong>strój równomiernie temperowany (12-TET)</strong>: każdy półton ma dokładnie <code>100 centów</code>. Ucho płaci za to cichą cenę — każda tercja wielka jest za wysoka o ok. <strong>+14 centów</strong>, a kwinta o <strong>−2 centy</strong> węższa — w zamian jednak zyskujemy swobodną modulację we wszystkich 12 tonacjach i potężną harmonię wielogłosową (architektura <em>wertykalna</em>).</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Droga wielu tradycji poza Europą</h5>
@@ -1291,27 +1291,27 @@ const KNOWLEDGE_ARTICLES_PL = [
           <h4>Porównanie na ucho: Czysty trójdźwięk naturalny vs. fortepian 12-TET</h4>
           <p>Posłuchaj najpierw fizycznie czystego trójdźwięku durowego (<code>4:5:6</code> — kwinta <code>3:2</code>, tercja <code>5:4</code>), a zaraz po nim tego samego akordu C-dur w stroju równomiernie temperowanym (12-TET). Zwróć uwagę na lekkie migotanie tercji 12-TET!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Czysty trójdźwięk (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Strój 12-TET (fortepian)</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Czysty trójdźwięk (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Strój 12-TET (fortepian)</button>
           </div>
         </div>
 
         <h3>2. Czym właściwie jest „mikrotonalność”? (Centy i komaty)</h3>
         <p>
-          Aby precyzyjnie mierzyć wysokości poza klawiaturą fortepianu, akustycy dzielą oktawę na równo <strong>1200 centów</strong>. Standardowy zachodni półton to <code>100 centów</code> — ale przestrzeń pomiędzy nimi kryje fascynujące niuanse:
+          Aby precyzyjnie mierzyć wysokości poza klawiaturą fortepianu, akustycy dzielą oktawę na równo <strong>1200 centów</strong>. Standardowy zachodni półton to <code>100 centów</code> — ale przestrzeń pomiędzy nimi kryje fascynujące niuanse:
         </p>
 
         <div class="physics-fact-grid">
           <div class="physics-fact-item">
             <strong>Próg ludzkiego słuchu</strong>
-            W średnim rejestrze wyćwiczone ucho odróżnia już różnice rzędu <strong>3–6 centów</strong> — zwłaszcza wobec stałego dronu przez delikatne dudnienie lub zmianę barwy.
+            W średnim rejestrze wyćwiczone ucho odróżnia już różnice rzędu <strong>3–6 centów</strong> — zwłaszcza wobec stałego dronu przez delikatne dudnienie lub zmianę barwy.
           </div>
           <div class="physics-fact-item">
             <strong>Ćwierćtony i stopnie neutralne</strong>
-            Prawdziwy <strong>ćwierćton</strong> to <code>50 centów</code>, a neutralny <strong>trzyczwarte-ton</strong> liczy <code>150 centów</code> — brzmiąc ani „wesoło-durowo”, ani „smutno-molowo”, lecz zupełnie swoiście.
+            Prawdziwy <strong>ćwierćton</strong> to <code>50 centów</code>, a neutralny <strong>trzyczwarte-ton</strong> liczy <code>150 centów</code> — brzmiąc ani „wesoło-durowo”, ani „smutno-molowo”, lecz zupełnie swoiście.
           </div>
           <div class="physics-fact-item">
-            <strong>Komat (ok. 22–24 centów)</strong>
+            <strong>Komat (ok. 22–24 centów)</strong>
             Turecka teoria Makam dzieli cały ton na <strong>9 komatów Holdera</strong> (po ~22,6 centa) — co daje aż <strong>53 stopnie podziału w oktawie</strong>!
           </div>
           <div class="physics-fact-item">
@@ -1325,16 +1325,16 @@ const KNOWLEDGE_ARTICLES_PL = [
           Od Maroka przez Kair, Bagdad i Teheran po Stambuł serce muzyki klasycznej bije nie w zmianach akordów, lecz w precyzyjnych drogach melodycznych: arabskich <strong>Maqamat</strong>, tureckich <strong>Makamlar</strong> czy perskich <strong>Dastgāh</strong> (z mikrotonowymi znakami <em>Koron</em> i <em>Sori</em>). Zamiast traktować 7-dźwiękową gamę jako statyczny zbiór, buduje się tu frazy z małych 3–5-dźwiękowych komórek zwanych <strong>Jins</strong> (l. mn. <em>Ajnas</em>). Każdy Maqam opisuje jednocześnie mikrotonowy strój, kierunek podróży melodycznej (<em>Sayr</em>) oraz nastrój emocjonalny.
         </p>
         <p>
-          Najsłynniejszym znakiem rozpoznawczym tej tradycji są <strong>interwały neutralne</strong> — zwłaszcza <em>tercja neutralna</em> około <strong>350 centów</strong> (dokładnie w połowie między zachodnią tercją małą 300 ct a wielką 400 ct!). Na zwykłym fortepianie ten dźwięk nie istnieje, natomiast na bezprogowej lutni <em>Oud</em> lub flecie trzcinowym <em>Ney</em> stanowi świetliste centrum całych epok muzyki.
+          Najsłynniejszym znakiem rozpoznawczym tej tradycji są <strong>interwały neutralne</strong> — zwłaszcza <em>tercja neutralna</em> około <strong>350 centów</strong> (dokładnie w połowie między zachodnią tercją małą 300 ct a wielką 400 ct!). Na zwykłym fortepianie ten dźwięk nie istnieje, natomiast na bezprogowej lutni <em>Oud</em> lub flecie trzcinowym <em>Ney</em> stanowi świetliste centrum całych epok muzyki.
         </p>
 
         <div class="article-highlight-box">
           <h4>Laboratorium mikrotonowe: Trzy tercje obok siebie (Maqam Rast &amp; Bayati)</h4>
-          <p>Porównaj nad tym samym dźwiękiem podstawowym zachodnią tercję wielką (<code>400 ct</code>), arabską tercję neutralną (<code>350 ct</code>) i tercję małą (<code>300 ct</code>), a następnie posłuchaj zwrotów w <strong>Maqam Rast</strong> i ćwierćtonowego wahadła w <strong>Maqam Bayati</strong>:</p>
+          <p>Porównaj nad tym samym dźwiękiem podstawowym zachodnią tercję wielką (<code>400 ct</code>), arabską tercję neutralną (<code>350 ct</code>) i tercję małą (<code>300 ct</code>), a następnie posłuchaj zwrotów w <strong>Maqam Rast</strong> i ćwierćtonowego wahadła w <strong>Maqam Bayati</strong>:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Wielka vs Neutralna vs Mała tercja</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 &amp; 1050 ct)</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam Bayati (stopień 150 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Wielka vs Neutralna vs Mała tercja</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Maqam Rast (350 &amp; 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Maqam Bayati (stopień 150 ct)</button>
           </div>
         </div>
 
@@ -1353,29 +1353,29 @@ const KNOWLEDGE_ARTICLES_PL = [
           <h4>Przykład odsłuchowy: Raga Bhairav nad burdonem Tanpury (Sa–Pa)</h4>
           <p>Wsłuchaj się w bardzo niski drugi stopień (<code>Ati-Komal Re</code>) oraz spokojne zejście sześciostopniowe wracające do kojącego <code>Sa</code>:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (Tanpura + intonacja 22-Shruti)</button>
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (Tanpura + intonacja 22-Shruti)</button>
           </div>
         </div>
 
         <h3>5. Indonezja (Jawa i Bali): Gamelan, Sléndro, Pélog i morska fala Ombak</h3>
         <p>
-          Niewiele tradycji muzycznych tak śmiało przełamuje zachodnie nawyki jak brązowe orkiestry <strong>Gamelan</strong> z Jawy i Bali. Nie obowiązuje tu żaden wspólny kamerton typu <code>A = 440 Hz</code>: <strong>każdy większy zespół Gamelan posiada własny, unikatowy strój!</strong> Z tego powodu dwa odrębne zespoły na ogół nie mogą grać razem — każdy strzeże bowiem własnej tożsamości brzmieniowej.
+          Niewiele tradycji muzycznych tak śmiało przełamuje zachodnie nawyki jak brązowe orkiestry <strong>Gamelan</strong> z Jawy i Bali. Nie obowiązuje tu żaden wspólny kamerton typu <code>A = 440 Hz</code>: <strong>każdy większy zespół Gamelan posiada własny, unikatowy strój!</strong> Z tego powodu dwa odrębne zespoły na ogół nie mogą grać razem — każdy strzeże bowiem własnej tożsamości brzmieniowej.
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>Sléndro: 5 niemal równych kroków</h5>
-            <p>Dzieli oktawę nie na 12 części, lecz w przybliżeniu na <strong>5 zbliżonych odstępów</strong> po ok. <code>240 centów</code>. W idealnym stroju Sléndro nie ma ani zachodniej tercji wielkiej, ani czystej kwinty czy kwarty — ucho uwalnia się od przyzwyczajeń do trójdźwięków!</p>
+            <p>Dzieli oktawę nie na 12 części, lecz w przybliżeniu na <strong>5 zbliżonych odstępów</strong> po ok. <code>240 centów</code>. W idealnym stroju Sléndro nie ma ani zachodniej tercji wielkiej, ani czystej kwinty czy kwarty — ucho uwalnia się od przyzwyczajeń do trójdźwięków!</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Pélog &amp; Ombak („Morska fala”)</h5>
-            <p><strong>Pélog</strong> obejmuje 7 asymetrycznych stopni, z których dobiera się skale pięciodźwiękowe. Na Bali metalofony stroi się dodatkowo parami: jeden instrument (<em>Pengumbang</em>) lekko niżej, a jego bliźniak (<em>Pengisep</em>) o ok. <strong>5–8 Hz wyżej</strong>. Uderzone razem wytwarzają <strong>Ombak</strong> („falę”) — celowe, świetliste falowanie dźwięku będące duszą orkiestry.</p>
+            <p><strong>Pélog</strong> obejmuje 7 asymetrycznych stopni, z których dobiera się skale pięciodźwiękowe. Na Bali metalofony stroi się dodatkowo parami: jeden instrument (<em>Pengumbang</em>) lekko niżej, a jego bliźniak (<em>Pengisep</em>) o ok. <strong>5–8 Hz wyżej</strong>. Uderzone razem wytwarzają <strong>Ombak</strong> („falę”) — celowe, świetliste falowanie dźwięku będące duszą orkiestry.</p>
           </div>
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Skala Sléndro (~240 ct równomiernie)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balijskie migotanie Ombak (~7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Skala Sléndro (~240 ct równomiernie)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Balijskie migotanie Ombak (~7 Hz)</button>
         </div>
 
         <h3>6. Afryka Subsaharyjska i Azja Wschodnia: polirytmia, Blue Notes i sztuka ciszy</h3>
@@ -1386,7 +1386,7 @@ const KNOWLEDGE_ARTICLES_PL = [
         </ul>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ Dzwonek 12/8 Timeline + polirytmia 4-na-3</button>
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ Dzwonek 12/8 Timeline + polirytmia 4-na-3</button>
         </div>
 
         <h3>7. Cztery osie porównania światowego — i zysk dla Twojego słuchu</h3>
@@ -1394,7 +1394,7 @@ const KNOWLEDGE_ARTICLES_PL = [
           <div class="song-cheat-row">
             <div>
               <strong>1. Zasób dźwięków i strój</strong>
-              <span>Zachód: 12 stałych kroków po 100 centów (12-TET). Świat: 5-dźwiękowe Sléndro (~240 ct), 22 Shruti, 53-komatowy Makam lub płynne centra wysokości.</span>
+              <span>Zachód: 12 stałych kroków po 100 centów (12-TET). Świat: 5-dźwiękowe Sléndro (~240 ct), 22 Shruti, 53-komatowy Makam lub płynne centra wysokości.</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -1470,7 +1470,7 @@ const KNOWLEDGE_ARTICLES_PL = [
             <li><strong>Przy bemolach (♭):</strong> <em>Przedostatni bemol</em> wprost podaje nazwę gamy durowej! (Przykład: 3 bemole = B, <strong>Es</strong>, As → <strong>Es-dur</strong>. Tylko 1♭ = <strong>F-dur</strong> zapamiętujesz osobno).</li>
             <li><strong>Gama molowa równoległa:</strong> Zejdź o <strong>3 półtony (tercję małą) w dół</strong> od prymy durowej (C-dur → a-moll, G-dur → e-moll).</li>
           </ul>
-          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Otwórz interaktywne koło kwintowe</button>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Otwórz interaktywne koło kwintowe</button>
         </div>
 
         <h3>2. Linie i pola pięciolinii (klucz wiolinowy, basowy i altowy)</h3>
@@ -1523,28 +1523,28 @@ const KNOWLEDGE_ARTICLES_PL = [
               <strong>Sekunda mała (1 półton) &amp; Sekunda wielka (2 półtony)</strong>
               <span>• <strong>Sekunda mała:</strong> <em>Szczęki (Jaws)</em> w górę / <em>Dla Elizy</em> w dół.<br>• <strong>Sekunda wielka:</strong> <em>Sto lat</em> (po pierwszym skoku) lub początek gamy durowej.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="1">▶ 2m</button>
+            <button class="btn-tool" data-play-int-asc="1">▶ 2m</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Tercja mała (3 półtony) &amp; Tercja wielka (4 półtony)</strong>
               <span>• <strong>Tercja mała:</strong> <em>Hej, sokoły!</em> lub <em>Greensleeves</em> w górę / głos kukułki lub <em>Hey Jude</em> w dół.<br>• <strong>Tercja wielka:</strong> <em>Panie Janie</em> (dwa pierwsze kroki: C–D–E) lub <em>Oh When the Saints</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="4">▶ 3w</button>
+            <button class="btn-tool" data-play-int-asc="4">▶ 3w</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Kwarta czysta (5 półtonów) &amp; Tryton (6 półtonów)</strong>
               <span>• <strong>Kwarta czysta:</strong> <em>Marsz weselny</em> lub <em>Amazing Grace</em>.<br>• <strong>Tryton (4zw / 5zm):</strong> <em>Simpsonowie („The Simp-sons”)</em> lub <em>Maria (West Side Story)</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="6">▶ Tryton</button>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tryton</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Kwinta czysta (7 półtonów), Seksta wielka (9) &amp; Oktawa (12)</strong>
               <span>• <strong>Kwinta czysta:</strong> <em>Gwiezdne wojny (Star Wars)</em> lub <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Seksta wielka:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktawa:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="7">▶ 5cz</button>
+            <button class="btn-tool" data-play-int-asc="7">▶ 5cz</button>
           </div>
         </div>
 
@@ -1620,14 +1620,14 @@ const KNOWLEDGE_ARTICLES_PL = [
               <strong>1 · 4 · 5 — Trzy akordy durowe (Tonika, Subdominanta, Dominanta)</strong>
               <span>Bez dodatkowego znaku: w C-dur są to <strong>C (1)</strong>, <strong>F (4)</strong> i <strong>G (5)</strong>.</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>2- · 3- · 6- — Trzy akordy molowe</strong>
               <span>Minus (<strong>-</strong>) lub <strong>m</strong> oznacza moll: w C-dur są to <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> i <strong>Am (6-)</strong>.</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
           </div>
           <div class="song-cheat-row">
             <div>
@@ -1694,8 +1694,8 @@ const KNOWLEDGE_ARTICLES_PL = [
           <p>
             Otwórz <strong>narzędzie Nashville Number System</strong>, aby przeglądać 12 tonacji i odsłuchiwać stopnie, lub osobny <strong>Tłumacz kapodastra</strong> do przeliczania tonacji brzmiącej, progu i chwytów:
           </p>
-          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Otwórz narzędzie Nashville</button>
-          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Otwórz tłumacz kapodastra</button>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Otwórz narzędzie Nashville</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Otwórz tłumacz kapodastra</button>
         </div>
       </div>
     `
@@ -1761,8 +1761,8 @@ const KNOWLEDGE_ARTICLES_PL = [
           <h4>Test słuchowy: typowa pomyłka</h4>
           <p>Seksta mała i wielka różnią się tylko o półton. Posłuchaj obu po kolei i zwróć uwagę na barwę: miękka i tęskna – czy otwarta i jasna?</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-int-asc="8">▶ Seksta mała</button>
-            <button class="btn-tool" data-play-int-asc="9">▶ Seksta wielka</button>
+            <button class="btn-tool" data-play-int-asc="8">▶ Seksta mała</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Seksta wielka</button>
           </div>
         </div>
 
@@ -1800,32 +1800,32 @@ const KNOWLEDGE_ARTICLES_PL = [
             <h5>Lidyjska = dur z #4</h5>
             <p>Zwiększona kwarta odrywa dur od ziemi: unoszący się, pełen zachwytu, filmowy. Typowa dla muzyki filmowej Johna Williamsa, czołówki <em>Simpsonów</em> i Joego Satrianiego.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="lydian">▶ Zwrot charakterystyczny</button>
-              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Wahadło I – II</button>
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Wahadło I – II</button>
             </div>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Miksolidyjska = dur z b7</h5>
             <p>Obniżona septyma czyni dur ziemistym, swobodnym i rockowym – bez naglącego dźwięku prowadzącego. Usłyszysz ją w <em>„Sweet Home Alabama”</em>, <em>„Norwegian Wood”</em> i niezliczonych riffach rockowych i folkowych.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Zwrot charakterystyczny</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Wahadło I – bVII</button>
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Wahadło I – bVII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Dorycka = mol z ♮6</h5>
             <p>Seksta wielka rozjaśnia mol: luzacki, groovy, trochę pełen nadziei. <em>„Oye Como Va”</em>, <em>„So What”</em> Milesa Davisa i <em>„Scarborough Fair”</em> żyją z niej.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="dorian">▶ Zwrot charakterystyczny</button>
-              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Wahadło i – IV</button>
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Wahadło i – IV</button>
             </div>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Frygijska = mol z b2</h5>
             <p>Obniżona sekunda tuż nad toniką brzmi mrocznie, hiszpańsko i groźnie – kochają ją flamenco i metalowe riffy.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Zwrot charakterystyczny</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Wahadło i – bII</button>
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Wahadło i – bII</button>
             </div>
           </div>
         </div>
@@ -1834,23 +1834,23 @@ const KNOWLEDGE_ARTICLES_PL = [
         <p>Najwięcej pomyłek zdarza się między dwiema skalami, które różnią się tylko jednym dźwiękiem. Posłuchaj par jedna po drugiej, zawsze od C:</p>
         <p><strong>Jońska ↔ lidyjska:</strong> tylko kwarta (F lub Fis)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jońska</button>
-          <button class="btn-tool" data-play-mode-scale="lydian">▶ C lidyjska</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jońska</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C lidyjska</button>
         </div>
         <p><strong>Jońska ↔ miksolidyjska:</strong> tylko septyma (H lub B)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jońska</button>
-          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C miksolidyjska</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jońska</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C miksolidyjska</button>
         </div>
         <p><strong>Eolska ↔ dorycka:</strong> tylko seksta (As lub A)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C eolska</button>
-          <button class="btn-tool" data-play-mode-scale="dorian">▶ C dorycka</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C eolska</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C dorycka</button>
         </div>
         <p><strong>Eolska ↔ frygijska:</strong> tylko sekunda (D lub Des)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C eolska</button>
-          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C frygijska</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C eolska</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C frygijska</button>
         </div>
 
         <h3>Od jasnej do ciemnej</h3>
@@ -1858,7 +1858,7 @@ const KNOWLEDGE_ARTICLES_PL = [
           Jeśli uporządkujesz siedem skal według liczby dźwięków obniżonych względem lidyjskiej, powstanie drabina od najjaśniejszego do najciemniejszego brzmienia: <strong>lidyjska → jońska → miksolidyjska → dorycka → eolska → frygijska → lokrycka</strong>. Każdy krok w prawo obniża dokładnie jeden dźwięk. Lokrycka jest na samym dole: z kwintą zmniejszoną nie ma stabilnego akordu podstawowego i pojawia się niemal wyłącznie w metalu i jazzie.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="modes">Do przewodnika po skalach modalnych →</button>
+          <button class="btn-tool" data-jump-ref="modes">Do przewodnika po skalach modalnych →</button>
         </div>
 
         <div class="article-highlight-box">
@@ -1882,19 +1882,19 @@ const KNOWLEDGE_ARTICLES_PL = [
     render: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Słuchanie częstotliwości</span>
-        <h2>Mapa od 20 Hz do 20 kHz</h2>
+        <h2>Mapa od 20 Hz do 20 kHz</h2>
         <p class="article-lead">
-          W studiu prawie nikt nie mówi: „Podbij proszę o 3 dB przy 2,5 kHz”. Mówi się raczej: „Gitarze brakuje ostrości”, „Miks jest zamulony” albo „Daj wokalowi trochę powietrza”. Za tymi obrazami kryją się dość dokładne zakresy częstotliwości. Gdy je znasz, od razu rozumiesz wskazówki dotyczące miksu – i szybciej przypisujesz pasma w ćwiczeniach z produkcji.
+          W studiu prawie nikt nie mówi: „Podbij proszę o 3 dB przy 2,5 kHz”. Mówi się raczej: „Gitarze brakuje ostrości”, „Miks jest zamulony” albo „Daj wokalowi trochę powietrza”. Za tymi obrazami kryją się dość dokładne zakresy częstotliwości. Gdy je znasz, od razu rozumiesz wskazówki dotyczące miksu – i szybciej przypisujesz pasma w ćwiczeniach z produkcji.
         </p>
 
         <p>
-          Nasze ucho słyszy mniej więcej od 20 Hz do 20 kHz, a górna granica z wiekiem się obniża. Ponieważ wysokość dźwięku postrzegamy w proporcjach, a nie liniowo, każde podwojenie częstotliwości to oktawa: 63 → 125 → 250 → 500 Hz to dla ucha równe kroki, choć liczby skaczą coraz dalej.
+          Nasze ucho słyszy mniej więcej od 20 Hz do 20 kHz, a górna granica z wiekiem się obniża. Ponieważ wysokość dźwięku postrzegamy w proporcjach, a nie liniowo, każde podwojenie częstotliwości to oktawa: 63 → 125 → 250 → 500 Hz to dla ucha równe kroki, choć liczby skaczą coraz dalej.
         </p>
 
         <div class="article-highlight-box">
           <h4>Test słuchowy: raz przez całe pasmo</h4>
-          <p>Ton sinusoidalny wędruje oktawami od 63 Hz do 12 kHz. Do skrajnych basów i góry potrzebujesz dobrych słuchawek – głośniki telefonu ledwo je odtwarzają. Zacznij cicho!</p>
-          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Wędrówka sinusa 63 Hz → 12 kHz</button>
+          <p>Ton sinusoidalny wędruje oktawami od 63 Hz do 12 kHz. Do skrajnych basów i góry potrzebujesz dobrych słuchawek – głośniki telefonu ledwo je odtwarzają. Zacznij cicho!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Wędrówka sinusa 63 Hz → 12 kHz</button>
         </div>
 
         <h3>Pasma i ich przydomki</h3>
@@ -1923,7 +1923,7 @@ const KNOWLEDGE_ARTICLES_PL = [
           </div>
           <div class="k-compare-box is-peach">
             <h5>Wysokie tony: blask i powietrze</h5>
-            <p>W okolicach 6–8 kHz siedzą sybilanty i talerze (za dużo: ostro i sycząco), wyżej blask i „powietrze”, dzięki któremu miks brzmi otwarcie i szlachetnie.</p>
+            <p>W okolicach 6–8 kHz siedzą sybilanty i talerze (za dużo: ostro i sycząco), wyżej blask i „powietrze”, dzięki któremu miks brzmi otwarcie i szlachetnie.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
           </div>
         </div>
@@ -1941,7 +1941,7 @@ const KNOWLEDGE_ARTICLES_PL = [
           Trening częstotliwości najlepiej wychodzi przy niskiej głośności. Przy dużej głośności basy i góra wydają się głośniejsze, niż są, a ucho szybko się męczy. Ustaw głośność tak, aby obok dało się jeszcze normalnie rozmawiać, i rób przerwę po 20–30 minutach.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="production">Do przewodnika po produkcji →</button>
+          <button class="btn-tool" data-jump-ref="production">Do przewodnika po produkcji →</button>
         </div>
       </div>
     `
@@ -1963,10 +1963,10 @@ const KNOWLEDGE_ARTICLES_PL = [
 
         <h3>Czyste interwały: proste proporcje</h3>
         <p>
-          Gdy dwa dźwięki brzmią razem szczególnie spokojnie, ich częstotliwości tworzą prostą proporcję: oktawa <strong>2 : 1</strong>, kwinta <strong>3 : 2</strong>, tercja wielka <strong>5 : 4</strong>. Ich alikwoty pokrywają się wtedy dokładnie i nic nie dudni.
+          Gdy dwa dźwięki brzmią razem szczególnie spokojnie, ich częstotliwości tworzą prostą proporcję: oktawa <strong>2 : 1</strong>, kwinta <strong>3 : 2</strong>, tercja wielka <strong>5 : 4</strong>. Ich alikwoty pokrywają się wtedy dokładnie i nic nie dudni.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-article-link="art-physics-waves">Do artykułu „Konsonans i dysonans” →</button>
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Do artykułu „Konsonans i dysonans” →</button>
         </div>
 
         <h3>Problem: dwanaście kwint się nie domyka</h3>
@@ -1977,28 +1977,28 @@ const KNOWLEDGE_ARTICLES_PL = [
           <h4>Test słuchowy: komat</h4>
           <p>Najpierw zwykłe C, potem oba naraz: C na końcu dwunastu czystych kwint (sprowadzone do wyjściowej oktawy) razem z oryginałem. To falowanie to różnica, która musi gdzieś zniknąć w systemie.</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Oryginalne C</button>
-            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C z kwint + oryginalne C</button>
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Oryginalne C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C z kwint + oryginalne C</button>
           </div>
         </div>
 
         <h3>Rozwiązanie: wszystkie półtony równe</h3>
-        <p><strong>Strój równomiernie temperowany</strong> sprawiedliwie rozkłada komat na wszystkie dwanaście kwint. Każdy półton ma dokładnie tę samą wielkość (100 centów). Skutki:</p>
+        <p><strong>Strój równomiernie temperowany</strong> sprawiedliwie rozkłada komat na wszystkie dwanaście kwint. Każdy półton ma dokładnie tę samą wielkość (100 centów). Skutki:</p>
         <ul class="article-steps-list">
           <li><strong>Kwinty:</strong> niespełna 2 centy za małe – praktycznie czyste. Słyszysz co najwyżej powolne dudnienie.</li>
-          <li><strong>Tercje wielkie:</strong> około 14 centów za duże. Przy uważnym słuchaniu zauważysz w brzmieniu szybkie drżenie.</li>
+          <li><strong>Tercje wielkie:</strong> około 14 centów za duże. Przy uważnym słuchaniu zauważysz w brzmieniu szybkie drżenie.</li>
           <li><strong>W zamian:</strong> każda tonacja brzmi równie dobrze, a modulacja i transpozycja są możliwe bez ograniczeń.</li>
         </ul>
         <div class="article-highlight-box">
           <h4>Test słuchowy: czysto kontra równomiernie</h4>
           <p>Zwróć uwagę na szybkie trzepotanie w tercji temperowanej – w czystej tercji brzmienie stoi w miejscu. Przy kwintach różnica jest znacznie mniejsza.</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Czysta tercja wielka (5 : 4)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Temperowana tercja wielka</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Czysta tercja wielka (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Temperowana tercja wielka</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Czysta kwinta (3 : 2)</button>
-            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Temperowana kwinta</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Czysta kwinta (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Temperowana kwinta</button>
           </div>
         </div>
 
@@ -2021,12 +2021,12 @@ const KNOWLEDGE_ARTICLES_PL = [
         <h3>Co ma z tym wspólnego tuner</h3>
         <ul class="article-steps-list">
           <li><strong>Równomierny:</strong> ustawienie domyślne. Każda struna jest strojona na swoją wysokość w stroju równomiernie temperowanym.</li>
-          <li><strong>Sweetened (gitara, w „Intonacja”):</strong> Progi są rozmieszczone dla stroju równomiernego, ale przy dociskaniu naprężenie struny i nacisk palca lekko podwyższają wiele dźwięków. Strój Sweetened obniża więc większość strun o 0,5 do nieco ponad 2 centów, a struna H pozostaje odniesieniem. Akordy otwarte w pierwszej pozycji brzmią dzięki temu pełniej.</li>
-          <li><strong>Railsback (fortepian, w „Rozciągnięcie”):</strong> Struny fortepianu są sztywne, więc ich alikwoty leżą nieco za wysoko. Stroiciele rozciągają więc oktawy: bas niżej, górę wyżej – na krańcach nawet o 30 centów. Krzywa nosi nazwisko fizyka O. L. Railsbacka.</li>
-          <li><strong>Kamerton:</strong> 440 Hz dla dźwięku A to międzynarodowy standard. Wiele orkiestr stroi nieco wyżej, na 442 lub 443 Hz, zespoły barokowe często niżej, na 415 Hz. W tunerze ustawiasz wartość regulatorem A.</li>
+          <li><strong>Sweetened (gitara, w „Intonacja”):</strong> Progi są rozmieszczone dla stroju równomiernego, ale przy dociskaniu naprężenie struny i nacisk palca lekko podwyższają wiele dźwięków. Strój Sweetened obniża więc większość strun o 0,5 do nieco ponad 2 centów, a struna H pozostaje odniesieniem. Akordy otwarte w pierwszej pozycji brzmią dzięki temu pełniej.</li>
+          <li><strong>Railsback (fortepian, w „Rozciągnięcie”):</strong> Struny fortepianu są sztywne, więc ich alikwoty leżą nieco za wysoko. Stroiciele rozciągają więc oktawy: bas niżej, górę wyżej – na krańcach nawet o 30 centów. Krzywa nosi nazwisko fizyka O. L. Railsbacka.</li>
+          <li><strong>Kamerton:</strong> 440 Hz dla dźwięku A to międzynarodowy standard. Wiele orkiestr stroi nieco wyżej, na 442 lub 443 Hz, zespoły barokowe często niżej, na 415 Hz. W tunerze ustawiasz wartość regulatorem A.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-tuner>Otwórz tuner →</button>
+          <button class="btn-tool" data-open-tuner>Otwórz tuner →</button>
         </div>
       </div>
     `
@@ -2034,14 +2034,14 @@ const KNOWLEDGE_ARTICLES_PL = [
 ];
 
 const PHYSICS_WAVE_EXPLANATIONS_PL = {
-  "2,1": "<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.",
-  "3,2": "<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.",
-  "4,3": "<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.",
-  "5,4": "<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.",
-  "6,5": "<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.",
-  "5,3": "<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.",
-  "45,32": "<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!",
-  "16,15": "<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."
+  "2,1": "<strong>Oktawa (2 : 1):</strong> Na 2 długie zielone fale dźwięku bazowego przypada dokładnie <strong>4 o połowę krótsze fale pomarańczowe</strong>. Na 3. ścieżce kształt fali powtarza się identycznie na każdej przerywanej linii — dlatego oba tony brzmią niemal jak jeden.",
+  "3,2": "<strong>Kwinta czysta (3 : 2):</strong> Gdy dźwięk bazowy robi 2 długie zielone fale, górny zatacza dokładnie <strong>3 fale pomarańczowe</strong>. Co dwa cykle spotykają się idealnie — brzmienie jest stabilne, otwarte i pełne mocy.",
+  "4,3": "<strong>Kwarta czysta (4 : 3):</strong> 3 zielone fale schodzą się dokładnie z 4 pomarańczowymi, po czym cały wzór startuje od nowa równo w rytmie.",
+  "5,4": "<strong>Tercja wielka (5 : 4):</strong> 4 zielone cykle na 5 pomarańczowych. Na 3. ścieżce fala tworzy miękką, gładką linię — to ciepło akordów durowych.",
+  "6,5": "<strong>Tercja mała (6 : 5):</strong> 5 zielonych fal wobec 6 pomarańczowych: nieco ciaśniejsze nakładanie niż w tercji wielkiej, co daje trybowi molowemu jego emocjonalny charakter.",
+  "5,3": "<strong>Seksta wielka (5 : 3):</strong> Stosunek 1,67 : 1 — przewrót tercji małej. Szeroka, śpiewna i przyjemnie zrównoważona.",
+  "45,32": "<strong>Tryton (45 : 32):</strong> Pomarańczowe szczyty prawie nigdzie nie pasują do zielonej siatki — spójrz na 3. ścieżkę: robi się poszarpana i pełna napięcia!",
+  "16,15": "<strong>Sekunda mała (16 : 15):</strong> Obie fale mają niemal identyczne tempo, ale powoli rozjeżdżają się względem siebie — tworząc grube i chude „brzuchy” na 3. ścieżce (dudnienie)."
 };
 
 const PHYSICS_OVERTONES_PL = [
@@ -2100,11 +2100,11 @@ function renderPhysicsReferenceHTML_PL() {
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
           <strong>Herce (Hz) = Tempo drgań</strong>
-          <span><code>65 Hz</code> (niskie <code>C</code>) drga 65 razy na sekundę — to fala o długości <strong>5,24 metra</strong> w pokoju! <code>440 Hz</code> (<code>a¹</code>) ma już tylko <strong>78 cm</strong>.</span>
+          <span><code>65 Hz</code> (niskie <code>C</code>) drga 65 razy na sekundę — to fala o długości <strong>5,24 metra</strong> w pokoju! <code>440 Hz</code> (<code>a¹</code>) ma już tylko <strong>78 cm</strong>.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Oktawa = Podwójne tempo</strong>
-          <span>Ucho ocenia proporcje: skok <code>220 → 440 Hz</code> (+220 Hz) i <code>440 → 880 Hz</code> (+440 Hz) brzmi tak samo — oba to 2:1!</span>
+          <span>Ucho ocenia proporcje: skok <code>220 → 440 Hz</code> (+220 Hz) i <code>440 → 880 Hz</code> (+440 Hz) brzmi tak samo — oba to 2:1!</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Amplituda = Głośność</strong>
@@ -2117,12 +2117,12 @@ function renderPhysicsReferenceHTML_PL() {
       </div>
 
       <div class="k-meta-box">
-        <strong>Posłuchaj na żywo — skoki oktaw i kształty fal na c¹ (261,6 Hz):</strong>
+        <strong>Posłuchaj na żywo — skoki oktaw i kształty fal na c¹ (261,6 Hz):</strong>
         <div class="k-btn-row" style="margin-top:0.35rem;">
-          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Czysta sinusoida</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Trójkąt (miększy)</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Piła (zadziorna)</button>
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Czysta sinusoida</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Trójkąt (miększy)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Piła (zadziorna)</button>
         </div>
       </div>
     </article>
@@ -2130,7 +2130,7 @@ function renderPhysicsReferenceHTML_PL() {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">2. Widmo częstotliwości</span>
-        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
       </div>
       <h4>Odcisk palca dźwięku: co kryje się w jednej nucie?</h4>
       <p>
@@ -2142,10 +2142,10 @@ function renderPhysicsReferenceHTML_PL() {
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Czysty ton sinusoidalny:</strong> Tylko jeden słupek na 1× — zero alikwotów. Brzmi gładko i sterylnie, bo nie barwią go wyższe częstotliwości.">▶ Sinusoida (c¹)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Fortepian (Sample):</strong> Mocny ton bazowy i pełne dolne alikwoty, które łagodnie cichną w górę — stąd ciepłe, okrągłe brzmienie.">▶ Fortepian Sample (c¹)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitara (Sample):</strong> Szarpnięta struna wrzuca znacznie więcej energii w środkowe i górne słupki — to daje wyraźny atak i blask.">▶ Gitara Sample (c¹)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Smyczki (Sample):</strong> Smyczek stale podtrzymuje nawet wysokie alikwoty (6×–10×). Dlatego smyczki lśnią jedwabiście i przebijają się w miksie.">▶ Smyczki Sample (c¹)</button>
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Czysty ton sinusoidalny:</strong> Tylko jeden słupek na 1× — zero alikwotów. Brzmi gładko i sterylnie, bo nie barwią go wyższe częstotliwości.">▶ Sinusoida (c¹)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Fortepian (Sample):</strong> Mocny ton bazowy i pełne dolne alikwoty, które łagodnie cichną w górę — stąd ciepłe, okrągłe brzmienie.">▶ Fortepian Sample (c¹)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitara (Sample):</strong> Szarpnięta struna wrzuca znacznie więcej energii w środkowe i górne słupki — to daje wyraźny atak i blask.">▶ Gitara Sample (c¹)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Smyczki (Sample):</strong> Smyczek stale podtrzymuje nawet wysokie alikwoty (6×–10×). Dlatego smyczki lśnią jedwabiście i przebijają się w miksie.">▶ Smyczki Sample (c¹)</button>
         </div>
 
         <div class="freq-spec-bars">
@@ -2168,19 +2168,19 @@ function renderPhysicsReferenceHTML_PL() {
 
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
-          <strong>Sub i Bas (20 – 250 Hz)</strong>
+          <strong>Sub i Bas (20 – 250 Hz)</strong>
           <span>Stopa perkusyjna, bas, fundament. Długie fale, które często czujesz w klatce piersiowej szybciej niż analizujesz słuchem.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Środek i Ciało (250 Hz – 2 kHz)</strong>
+          <strong>Środek i Ciało (250 Hz – 2 kHz)</strong>
           <span>Wokal, korpus fortepianu i akordy gitary. Za dużo w tym paśmie brzmi szybko „pudełkowato”.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Prezencja i Atak (2 – 6 kHz)</strong>
+          <strong>Prezencja i Atak (2 – 6 kHz)</strong>
           <span>Spółgłoski („S”, „T”), klik kostki i wyrazistość. W tym zakresie ludzkie ucho jest wyjątkowo wyczulone.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Powietrze i Blask (6 – 20 kHz)</strong>
+          <strong>Powietrze i Blask (6 – 20 kHz)</strong>
           <span>Szelest talerzy, oddech i drobny pył najwyższych alikwotów aż po granicę ludzkiego słuchu.</span>
         </div>
       </div>
@@ -2235,12 +2235,12 @@ function renderPhysicsReferenceHTML_PL() {
         `).join("")}
       </div>
       <div class="k-meta-box">
-        <strong>Dlaczego dur brzmi tak naturalnie:</strong> Alikwoty <strong>4 : 5 : 6</strong> same z siebie tworzą pogodny akord durowy u podstawy. Czyste moll chowa się znacznie wyżej na <strong>10 : 12 : 15</strong>!
+        <p class="k-meta-text"><strong>Dlaczego dur brzmi tak naturalnie:</strong> Alikwoty <strong>4 : 5 : 6</strong> same z siebie tworzą pogodny akord durowy u podstawy. Czyste moll chowa się znacznie wyżej na <strong>10 : 12 : 15</strong>!</p>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="65.41,130.82,196.23,261.64,327.05,392.46,457.87,523.28,588.69,654.1,719.51,784.92" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Cały szereg (1–12)</button>
-        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Rdzeń dur (4:5:6)</button>
-        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Rdzeń moll (10:12:15)</button>
+        <button class="btn-tool" data-play-freqs="65.41,130.82,196.23,261.64,327.05,392.46,457.87,523.28,588.69,654.1,719.51,784.92" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Cały szereg (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Rdzeń dur (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Rdzeń moll (10:12:15)</button>
       </div>
     </article>
 
@@ -2254,10 +2254,10 @@ function renderPhysicsReferenceHTML_PL() {
         Zagraj dwie struny niemal tak samo wysoko, a ich grzbiety na chwilę się dodadzą (dwa razy głośniej) i zaraz zniosą (krótki spadek). To słyszalne falowanie („łau-łau-łau”) to <strong>dudnienie</strong>. Liczba pulsów na sekundę równa się dokładnej <strong>różnicy w Hz</strong> — gdy struny są dobrze nastrojone, falowanie całkiem cichnie!
       </p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · idealnie równo)</button>
-        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 pulsy/s)</button>
-        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · szybkie drżenie)</button>
-        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · szorstkie tarcie)</button>
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · idealnie równo)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 pulsy/s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · szybkie drżenie)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · szorstkie tarcie)</button>
       </div>
     </article>
 
@@ -2271,20 +2271,20 @@ function renderPhysicsReferenceHTML_PL() {
         Dziwny kaprys matematyki: ułóż 12 idealnych kwint (3:2) jedna na drugiej, a wylądujesz ciut za wysoko — o około <strong>23,5 centa</strong> powyżej 7 dokładnych oktaw! Gdyby stroiciel ustawił fortepian zupełnie czysto dla C-dur, odległe tonacje jak Fis-dur brzmiałyby okropnie fałszywie.
       </p>
       <p>
-        Sprytny kompromis współczesnej muzyki to <strong>strój równomiernie temperowany</strong>: oktawę dzieli się na 12 idealnie równych kroczków. Teraz każdy utwór działa w dowolnej tonacji — ale w zamian tercja wielka (C–E) na fortepianie brzmi o <strong>14 centów wyżej</strong> niż czysta natura. Porównaj czyste proporcje i prawdziwe sample fortepianu:
+        Sprytny kompromis współczesnej muzyki to <strong>strój równomiernie temperowany</strong>: oktawę dzieli się na 12 idealnie równych kroczków. Teraz każdy utwór działa w dowolnej tonacji — ale w zamian tercja wielka (C–E) na fortepianie brzmi o <strong>14 centów wyżej</strong> niż czysta natura. Porównaj czyste proporcje i prawdziwe sample fortepianu:
       </p>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Strój czysty (5:4)</h5>
           <p>Zero dudnień — gładkie zlanie, ale nie działa we wszystkich tonacjach:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Czysta tercja (5:4 · gładko)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Czysty trójdźwięk C</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Czysta tercja (5:4 · gładko)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Czysty trójdźwięk C</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Fortepian / Temperowany (+14 c.)</h5>
           <p>Prawdziwe studyjne sample fortepianu: lekkie migotanie — grasz w każdych 12 tonacjach:</p>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Tercja fortepianu (Sample C4 + E4)</button>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ C-dur fortepianu (Sample)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Tercja fortepianu (Sample C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ C-dur fortepianu (Sample)</button>
         </div>
       </div>
     </article>
@@ -2443,7 +2443,7 @@ const CATEGORY_HELP_GUIDES_PL = {
         <li><strong>1. Kadencja, odliczanie i prawdziwa pięciolinia:</strong> Progresja <code>I – vi – IV – V</code> osadza tonację, po czym następuje 1 takt odliczania w <code>4/4</code> lub <code>3/4</code> i melodia 4–6 nut (ósemki, ćwierćnuty, ćwierćnuty z kropką, półnuty i pauzy) zapisana na pięciolinii.</li>
         <li><strong>2. Trzy style melodii:</strong> Na stronie kategorii wybierz <strong>Melodia rytmiczna</strong> (wartości nut są już widoczne na pięciolinii, skupiasz się na wysokości), <strong>Dyktando kombi</strong> (określasz wysokość na klawiaturze <em>i</em> długość <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> poniżej w dowolnej kolejności) albo <strong>Równomiernie (Baza)</strong> (4 równe półnuty na lekki start).</li>
         <li><strong>3. Odkrywanie krok po kroku:</strong> Po odgadnięciu nuty jej nazwa (<code>Do–Ti</code> lub cyfra stopnia <code>1–7</code>) pojawia się pod pięciolinią, a uwaga przechodzi dalej.</li>
-        <li><strong>4. Odsłuch i dotykanie nut na pięciolinii:</strong> Klikaj <strong>▶ Odtwórz</strong>, aby powtórzyć całą frazę bez utraty postępu. <strong>Powtórz dźwięk</strong> (lub dotknięcie odgadniętej albo aktywnej nuty bezpośrednio na pięciolinii) odtwarza ten jeden dźwięk z krótkim pulsem odniesienia.</li>
+        <li><strong>4. Odsłuch i dotykanie nut na pięciolinii:</strong> Klikaj <strong>▶ Odtwórz</strong>, aby powtórzyć całą frazę bez utraty postępu. <strong>Powtórz dźwięk</strong> (lub dotknięcie odgadniętej albo aktywnej nuty bezpośrednio na pięciolinii) odtwarza ten jeden dźwięk z krótkim pulsem odniesienia.</li>
       </ul>
 
       <h3>Poziomy, tonacje i sterowanie</h3>
@@ -2497,12 +2497,12 @@ const CATEGORY_HELP_GUIDES_PL = {
         <li><strong>1. Metrum i takt (3 poziomy):</strong> Posłuchaj dwóch taktów perkusji (akcent na <code>1</code>) i rozróżniaj <code>4/4</code> &amp; <code>3/4</code> (Poziom 1), <code>2/4</code> &amp; <code>6/8</code> (Poziom 2) oraz metra nieparzyste <code>5/4</code> &amp; <code>7/8</code> (Poziom 3). <strong>Puls ćwierćnutowy</strong> daje czysty punkt odniesienia.</li>
         <li><strong>2. Dyktando rytmiczne (4 miary, 4 poziomy):</strong> Na jednoliniowej pięciolinii po 1 takcie odliczania clave wybija wzór na 4 miary. Uzupełniaj kolejno pola (od ćwierćnut, ósemek i pauz przez offbeaty i triole po szesnastki i synkopy) używając <strong>Metronom (1–4)</strong>, <strong>Powtórz miarę</strong> (lub klikając karty) i <strong>Autonastępne</strong>.</li>
         <li><strong>3. Pad rytmiczny: Stukanie ze słuchu i z nut (po 4 poziomy):</strong> W trybie <strong>Stukanie rytmu</strong> słuchasz odliczania i wzoru, po czym grasz na dużym <strong>Padzie rytmicznym</strong> (lub <code>Spacją</code>) — z przełącznikiem <strong>Klik: Wł./Wył.</strong>, podglądem <strong>Tylko słuchaj</strong> i Poziomem 4 <em>Tryb ślepy</em>. W trybie <strong>Wystukaj rytmy z nut</strong> brak pokazu audio: czytasz zapis bezpośrednio z pięciolinii i stukasz z metronomem po takcie odliczania (Poziom 4: <em>bez metronomu</em>). Na koniec <strong>oś czasu</strong> pokazuje trafienia <code>dokładnie</code>, <code>blisko (±ms)</code>, <code>pominięto</code> i <code>za dużo</code>.</li>
-        <li><strong>4. Groove, offbeaty i mikrotiming (4 poziomy):</strong> Poziom 1 to <em>Style groovu</em> (marsz, backbeat, synkopa, swing, 3 na 2), Poziom 2 szuka akcentu cowbella na słabych częściach (<code>1</code>–<code>4+</code>), Poziom 3 ćwiczy <em>Mikrotiming (±55 ms)</em>, a Poziom 4 <em>Pro (±28 ms)</em> (przed klikiem, w punkt lub za klikiem).</li>
+        <li><strong>4. Groove, offbeaty i mikrotiming (4 poziomy):</strong> Poziom 1 to <em>Style groovu</em> (marsz, backbeat, synkopa, swing, 3 na 2), Poziom 2 szuka akcentu cowbella na słabych częściach (<code>1</code>–<code>4+</code>), Poziom 3 ćwiczy <em>Mikrotiming (±55 ms)</em>, a Poziom 4 <em>Pro (±28 ms)</em> (przed klikiem, w punkt lub za klikiem).</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Wskazówka treningowa i Egzamin</h4>
-        <p>Rozpocznij <strong>Stukanie rytmu</strong> z włączonym <strong>klikiem</strong> przy 80–95 BPM i w razie potrzeby włącz <strong>Autonastępne</strong> w lewym dolnym rogu. Gdy puls okrzepnie, zmierz się z <strong>Trybem ślepym</strong>, czytaniem <strong>z nut bez metronomu</strong>, trybem <strong>Tylko słuchaj</strong> lub 4-poziomowym <strong>Egzaminem kategorii</strong>.</p>
+        <p>Rozpocznij <strong>Stukanie rytmu</strong> z włączonym <strong>klikiem</strong> przy 80–95 BPM i w razie potrzeby włącz <strong>Autonastępne</strong> w lewym dolnym rogu. Gdy puls okrzepnie, zmierz się z <strong>Trybem ślepym</strong>, czytaniem <strong>z nut bez metronomu</strong>, trybem <strong>Tylko słuchaj</strong> lub 4-poziomowym <strong>Egzaminem kategorii</strong>.</p>
       </div>
     `
   },
@@ -2514,14 +2514,14 @@ const CATEGORY_HELP_GUIDES_PL = {
     sections: `
       <h3>3 moduły produkcyjne</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Rozpoznawanie częstotliwości (Sinus, 3 poziomy):</strong> Słyszysz wyrównany ton sinusowy od subbasu (<code>63 Hz</code>) po pasmo powietrza (<code>12 kHz</code>) w układzie <strong>5 pasm</strong>, <strong>8 pasm oktawowych</strong> lub <strong>12 pasm</strong>. Przycisk <strong>„Ref: 1 kHz”</strong> przypomina ton odniesienia w każdej chwili.</li>
-        <li><strong>2. Podbicie EQ w szumie różowym (3 poziomy):</strong> W <strong>swobodnym treningu</strong> szum różowy startuje od razu w trybie ciągłym <strong>z aktywnym podbiciem EQ</strong> (Poziom 1: Szeroki EQ <code>+10 dB / Q 1,6</code>, Poziom 2: Oktawowy <code>+8,5 dB / Q 2,6</code>, Poziom 3: Chirurgiczny <code>+7 dB / Q 4,2</code>). Płynnie przełączaj na czysty szum poprzez górną kartę <strong>Flat</strong> lub przycisk <strong>„Bypass Flat”</strong> (<code>Flat: WŁ.</code>). W trybie <strong>Tylko słuchaj</strong> najpierw gra krótko neutralny szum <em>Flat</em>, potem dłużej <em>podbicie EQ</em> i po pauzie pojawia się odpowiedź.</li>
-        <li><strong>3. Scena stereo i panorama (4 poziomy):</strong> Słuchaj krótkich, wielościeżkowych aranżacji (<em>Soul-Funk, Pop akustyczny, Jazz-Bossa, Chamber Pop</em>) i wskaż położenie szukanego instrumentu od lewej do prawej: <strong>Poziom 1</strong> to <strong>5 stref</strong> (<code>L 100 %</code> do <code>R 100 %</code>), <strong>Poziom 2</strong> daje <strong>7 niuansów</strong>, <strong>Poziom 3</strong> oferuje <strong>płynny suwak</strong> (tolerancja <code>±15 %</code>), a <strong>Poziom 4</strong> pozwala rozmieścić <strong>3 instrumenty naraz</strong> na scenie. <strong>Pętla (Loop)</strong> włącza się automatycznie, <strong>„Test L / P”</strong> sprawdza słuchawki, a po rozwiązaniu <strong>półkolista scena</strong> i <strong>„Pełny miks” / „Solo”</strong> ułatwiają porównanie.</li>
+        <li><strong>1. Rozpoznawanie częstotliwości (Sinus, 3 poziomy):</strong> Słyszysz wyrównany ton sinusowy od subbasu (<code>63 Hz</code>) po pasmo powietrza (<code>12 kHz</code>) w układzie <strong>5 pasm</strong>, <strong>8 pasm oktawowych</strong> lub <strong>12 pasm</strong>. Przycisk <strong>„Ref: 1 kHz”</strong> przypomina ton odniesienia w każdej chwili.</li>
+        <li><strong>2. Podbicie EQ w szumie różowym (3 poziomy):</strong> W <strong>swobodnym treningu</strong> szum różowy startuje od razu w trybie ciągłym <strong>z aktywnym podbiciem EQ</strong> (Poziom 1: Szeroki EQ <code>+10 dB / Q 1,6</code>, Poziom 2: Oktawowy <code>+8,5 dB / Q 2,6</code>, Poziom 3: Chirurgiczny <code>+7 dB / Q 4,2</code>). Płynnie przełączaj na czysty szum poprzez górną kartę <strong>Flat</strong> lub przycisk <strong>„Bypass Flat”</strong> (<code>Flat: WŁ.</code>). W trybie <strong>Tylko słuchaj</strong> najpierw gra krótko neutralny szum <em>Flat</em>, potem dłużej <em>podbicie EQ</em> i po pauzie pojawia się odpowiedź.</li>
+        <li><strong>3. Scena stereo i panorama (4 poziomy):</strong> Słuchaj krótkich, wielościeżkowych aranżacji (<em>Soul-Funk, Pop akustyczny, Jazz-Bossa, Chamber Pop</em>) i wskaż położenie szukanego instrumentu od lewej do prawej: <strong>Poziom 1</strong> to <strong>5 stref</strong> (<code>L 100 %</code> do <code>R 100 %</code>), <strong>Poziom 2</strong> daje <strong>7 niuansów</strong>, <strong>Poziom 3</strong> oferuje <strong>płynny suwak</strong> (tolerancja <code>±15 %</code>), a <strong>Poziom 4</strong> pozwala rozmieścić <strong>3 instrumenty naraz</strong> na scenie. <strong>Pętla (Loop)</strong> włącza się automatycznie, <strong>„Test L / P”</strong> sprawdza słuchawki, a po rozwiązaniu <strong>półkolista scena</strong> i <strong>„Pełny miks” / „Solo”</strong> ułatwiają porównanie.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Słuchawki, ochrona słuchu i Egzamin</h4>
-        <p>Do modułu <strong>Scena stereo i panorama</strong> najlepiej użyć <strong>słuchawek</strong> (lub dobrze ustawionych monitorów stereo). Limiter -14 dBFS, krzywa równej głośności w rejonie 2–4 kHz i miękkie wygładzanie chronią słuch. Po błędzie pomogą <strong>Porównanie A/B</strong>, <strong>Flat → Docelowe EQ</strong> oraz delikatne podbicie skupienia na szukanym instrumencie, a wszystkie 4 poziomy czekają też w <strong>Egzaminie kategorii</strong>.</p>
+        <p>Do modułu <strong>Scena stereo i panorama</strong> najlepiej użyć <strong>słuchawek</strong> (lub dobrze ustawionych monitorów stereo). Limiter -14 dBFS, krzywa równej głośności w rejonie 2–4 kHz i miękkie wygładzanie chronią słuch. Po błędzie pomogą <strong>Porównanie A/B</strong>, <strong>Flat → Docelowe EQ</strong> oraz delikatne podbicie skupienia na szukanym instrumencie, a wszystkie 4 poziomy czekają też w <strong>Egzaminie kategorii</strong>.</p>
       </div>
     `
   },
@@ -2585,7 +2585,7 @@ const CATEGORY_HELP_GUIDES_PL = {
 
       <div class="article-highlight-box">
         <h4>Audio, Tylko słuchaj i Egzamin</h4>
-        <p>Nad klawiaturą przełącznik <strong>Dźwięk nuty: Wł./Wył.</strong> pozwala czytać nuty zupełnie bezgłośnie. Na dole <strong>▶ Posłuchaj nuty</strong> / <strong>▶ Posłuchaj akordu</strong> służy za opcjonalną podpowiedź w treningu — natomiast w 6-poziomowym <strong>Egzaminie kategorii</strong> zmienia się w <strong>▶ Dźwięk oparcia</strong> (<code>g¹</code> / <code>f</code> / <code>c¹</code>), by nie zdradzać odpowiedzi. Po prawej <strong>Tylko słuchaj</strong> uruchamia automatyczne czytanie w wybranym <strong>Tempie</strong> (<em>Bardzo wolno</em> do <em>Bardzo szybko</em>).</p>
+        <p>Nad klawiaturą przełącznik <strong>Dźwięk nuty: Wł./Wył.</strong> pozwala czytać nuty zupełnie bezgłośnie. Na dole <strong>▶ Posłuchaj nuty</strong> / <strong>▶ Posłuchaj akordu</strong> służy za opcjonalną podpowiedź w treningu — natomiast w 6-poziomowym <strong>Egzaminie kategorii</strong> zmienia się w <strong>▶ Dźwięk oparcia</strong> (<code>g¹</code> / <code>f</code> / <code>c¹</code>), by nie zdradzać odpowiedzi. Po prawej <strong>Tylko słuchaj</strong> uruchamia automatyczne czytanie w wybranym <strong>Tempie</strong> (<em>Bardzo wolno</em> do <em>Bardzo szybko</em>).</p>
       </div>
     `
   }
@@ -2623,10 +2623,10 @@ function renderRhythmReferenceHTML_PL() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 Klasyczne</button>
-        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 Walc</button>
-        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 Kołyszące</button>
-        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 Asymetryczne (3+2)</button>
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 Klasyczne</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 Walc</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 Kołyszące</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 Asymetryczne (3+2)</button>
       </div>
     </article>
 
@@ -2647,10 +2647,10 @@ function renderRhythmReferenceHTML_PL() {
         <li><strong>Szesnastki:</strong> Cztery ostre uderzenia na miarę (<em>1-e-i-a</em>) — napęd funkowego groovu i hi-hatów trapowych.</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Ćwierćnuty (1×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Ósemki (2×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Triole (3×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Szesnastki (4×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Ćwierćnuty (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Ósemki (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Triole (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Szesnastki (4×)</button>
       </div>
     </article>
 
@@ -2679,14 +2679,14 @@ function renderRhythmReferenceHTML_PL() {
         <div class="k-compare-box is-peach">
           <h5>Marsz kontra Backbeat (2 i 4)</h5>
           <p>Akcent na <strong>1 i 3</strong> brzmi jak orkiestra marszowa. Przełóż trzask werbla na <strong>2 i 4</strong> (<em>backbeat</em>) — i rodzi się pop, rock oraz soul!</p>
-          <button class="btn-tool" data-play-rhythm="beat-march">▶ Marsz (1 i 3)</button>
-          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 i 4)</button>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Marsz (1 i 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 i 4)</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Synkopa i Swing / Shuffle</h5>
           <p><strong>Synkopa</strong> przenosi ciężar na słabe „i” między miarami. W <strong>swingu</strong> ósemki kołyszą się nierówno (ok. 2:1 o triolowym odbiciu zamiast sztywnego 1:1).</p>
-          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Groove synkopowany</button>
-          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Odczucie swingu</button>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Groove synkopowany</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Odczucie swingu</button>
         </div>
       </div>
     </article>
@@ -2710,7 +2710,7 @@ function renderRhythmReferenceHTML_PL() {
         </ul>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Posłuchaj polirytmii „3 na 2”</button>
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ Posłuchaj polirytmii „3 na 2”</button>
       </div>
     </article>
   `;
@@ -2722,7 +2722,7 @@ const RHYTHM_INSTRUMENTS_DATA_PL = [
     tag: "Zestaw perkusyjny • Fundament dołu",
     tagClass: "tag-peach",
     name: "Bęben basowy / Stopa (Kick / Bass Drum)",
-    role: "Ciężar i uderzenie w klatkę (dół ~50–120 Hz)",
+    role: "Ciężar i uderzenie w klatkę (dół ~50–120 Hz)",
     desc: "Największy bęben zestawu obsługiwany pedałem nożnym. Trzyma główne oparcie taktu (zazwyczaj 1 i 3 albo równy „four-on-the-floor”) i spina się z gitarą basową.",
     rhythmKey: "inst-kick",
     btnLabel: "Posłuchaj pulsu stopy"
@@ -2836,7 +2836,7 @@ function renderRhythmInstrumentsHTML_PL(filterCat = "all") {
         Każdy instrument zajmuje własne piętro częstotliwości, by uniknąć zgiełku: <strong>Stopa</strong> trzyma dół, <strong>Werbel</strong> strzela w środku, a <strong>Hi-hat i Shaker</strong> skrzą się w górze.
       </p>
       <div class="k-btn-row" style="margin-top:0.35rem;">
-        <button class="btn-tool" data-play-rhythm="band-groove">▶ Groove zespołu (Stopa + Werbel + Hat + Shaker)</button>
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Groove zespołu (Stopa + Werbel + Hat + Shaker)</button>
       </div>
     </div>
   ` : "";
@@ -2852,7 +2852,7 @@ function renderRhythmInstrumentsHTML_PL(filterCat = "all") {
       <p>${item.desc}</p>
       ${item.rhythmKey ? `
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
         </div>
       ` : ""}
     </article>
@@ -2883,13 +2883,13 @@ function renderVocalsReferenceHTML_PL() {
           Gardło, jama ustna i nosowa działają jak zmienny filtr. Ruchy języka, żuchwy, warg i podniebienia miękkiego przesuwają szczyty rezonansu — <em>formanty</em>, zmieniając ciemne „U” w świetliste „I”.
         </div>
         <div class="physics-fact-item">
-          <strong>4. Formant śpiewaczy (~3000 Hz)</strong>
-          Poszerzając dolne gardło, śpiewacy operowi skupiają dodatkową energię w okolicy 2,8–3,2 kHz — dokładnie tam, gdzie orkiestra jest cichsza, więc jeden nienagłośniony głos przebija 80 instrumentów!
+          <strong>4. Formant śpiewaczy (~3000 Hz)</strong>
+          Poszerzając dolne gardło, śpiewacy operowi skupiają dodatkową energię w okolicy 2,8–3,2 kHz — dokładnie tam, gdzie orkiestra jest cichsza, więc jeden nienagłośniony głos przebija 80 instrumentów!
         </div>
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Posłuchaj akordu chóralnego</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Posłuchaj akordu chóralnego</button>
       </div>
     </article>
 
@@ -2920,7 +2920,7 @@ function renderVocalsReferenceHTML_PL() {
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
-          Naturalna, rozluźniona okresowa pulsacja wysokości i głośności ok. 5–7 Hz. Ociepla długie nuty i pozwala głosowi solowemu wybić się z zespołu.
+          Naturalna, rozluźniona okresowa pulsacja wysokości i głośności ok. 5–7 Hz. Ociepla długie nuty i pozwala głosowi solowemu wybić się z zespołu.
         </div>
         <div class="physics-fact-item">
           <strong>Scat i śpiew alikwotowy</strong>
@@ -2965,10 +2965,10 @@ function renderVocalsReferenceHTML_PL() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Skala sopranu</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Skala altu</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Skala tenoru</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fundament basu</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Skala sopranu</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Skala altu</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Skala tenoru</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fundament basu</button>
       </div>
     </article>
 
@@ -2978,12 +2978,12 @@ function renderVocalsReferenceHTML_PL() {
         <span class="k-ratio-chip">Strój czysty</span>
       </div>
       <h4>Dlaczego chór a cappella potrafi zabrzmieć czyściej niż fortepian</h4>
-      <p>Fortepian strojony jest w <strong>12-stopniowym stroju równomiernie temperowanym</strong>: jego tercja wielka jest o 14 centów za wysoka wobec ideału, by móc swobodnie grać w każdej tonacji. Wokaliści nie są skrępowani progami ani młoteczkami.</p>
+      <p>Fortepian strojony jest w <strong>12-stopniowym stroju równomiernie temperowanym</strong>: jego tercja wielka jest o 14 centów za wysoka wobec ideału, by móc swobodnie grać w każdej tonacji. Wokaliści nie są skrępowani progami ani młoteczkami.</p>
       <p>Śpiewając bez akompaniamentu, dobry chór intuicyjnie stroi się w bezbłędne <strong>naturalne proporcje częstotliwości</strong> (2:1 oktawa, 3:2 kwinta, 5:4 tercja wielka). Gdy tercja wielka siada bez żadnych dudnień, wspólne alikwoty wzmacniają się — i akord nagle rozkwita dzwoniącym blaskiem („ring” w barbershopie).</p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Zbuduj kolejno głosami (Bas → Sopran)</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Pełny akord chóru SATB</button>
-        <button class="btn-tool" data-open-warmup="true">▶ Otwórz 5-min rozgrzewkę</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Zbuduj kolejno głosami (Bas → Sopran)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Pełny akord chóru SATB</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Otwórz 5-min rozgrzewkę</button>
       </div>
     </article>
   `;
@@ -3226,7 +3226,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Pianino i fortepian koncertowy",
         tag: "Uderzenie w struny (mechanizm młoteczkowy)",
         tagClass: "tag-peach",
-        range: "A₂ – c⁵ (88 klawiszy • 27,5 – 4186 Hz)",
+        range: "A₂ – c⁵ (88 klawiszy • 27,5 – 4186 Hz)",
         tuning: "12-TET z rozciągniętym strojem (~230 strun)",
         role: "Uniwersalny lider klasyki, jazzu, popu i kompozycji",
         desc: "Filcowe młoteczki <strong>uderzają</strong> w mocno napięte stalowe struny (nawet 3 na jedną nutę!) i natychmiast odskakują, pozwalając im swobodnie drgać. Prawy <em>pedał sustain</em> podnosi wszystkie tłumiki naraz, wzbudzając bogaty rezonans sąsiednich strun.",
@@ -3250,7 +3250,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Organy piszczałkowe i fisharmonia",
         tag: "Aerofon (wiatrownica i głosy)",
         tagClass: "tag-lilac",
-        range: "Subbasy 16′/32′ (< 16 Hz!) po mikstury 1′",
+        range: "Subbasy 16′/32′ (< 16 Hz!) po mikstury 1′",
         tuning: "Piszczałki wargowe i języczkowe w stopażach",
         role: "Monumentalna polifonia z nieskończonym wybrzmieniem",
         desc: "Klawisze manuałów i klawiatury nożnej otwierają wentyle, kierując sprężone powietrze do setek lub tysięcy piszczałek. <em>Piszczałki wargowe</em> brzmią jak flety, a <em>języczkowe</em> jak trąbki czy oboje. Dźwięk trwa z pełną mocą tak długo, jak długo trzymasz klawisz!",
@@ -3349,7 +3349,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Syntezatory subtraktywne (analogowe i wirtualne)",
         tag: "Oscylator + Filtr + Obwiednia",
         tagClass: "tag-sage",
-        range: "Całe słyszalne pasmo (od 20 Hz subbasu po ultragórę)",
+        range: "Całe słyszalne pasmo (od 20 Hz subbasu po ultragórę)",
         tuning: "Volt/Octave lub MIDI (aż po mikrotonalność)",
         role: "Potężne basy, melodyjne leady i ciepłe analogowe pady",
         desc: "Klasyczny schemat Minimooga: <strong>1. Oscylator (VCO)</strong> generuje surowe fale bogate w alikwoty — <em>piłę</em> (wszystkie składowe: tłusto i smyczkowo), <em>prostokąt/kwadrat</em> (nieparzyste: pusto i drewnianie) albo <em>trójkąt/sinus</em> (czysto). <strong>2. Filtr (VCF)</strong> rzeźbi jasność przez <em>Cutoff</em> i <em>Resonance</em>! <strong>3. Obwiednia (ADSR)</strong> steruje Attack, Decay, Sustain i Release.",
@@ -3365,7 +3365,7 @@ const INSTRUMENT_MODULES_PL = {
         range: "Od szklanych dzwonków po żywe tekstury filmowe",
         tuning: "Precyzja próbkowa / mikrostrojenie",
         role: "Dzwoneczkowe piana lat 80., nowoczesny bas i ambient",
-        desc: "<strong>Synteza FM</strong> (kultowa Yamaha DX7) moduluje częstotliwość jednej fali drugą w paśmie audio — tworząc krystaliczne dzwony, wyraziste e-piana lat 80. i sprężyste basy slap nawet bez filtra. <strong>Wavetable</strong> płynnie morfuje między klatkami fal, a <strong>Synteza granularna</strong> tnie nagranie na mikro-ziarna (10–50 ms), tkając gęste chmury dźwięku.",
+        desc: "<strong>Synteza FM</strong> (kultowa Yamaha DX7) moduluje częstotliwość jednej fali drugą w paśmie audio — tworząc krystaliczne dzwony, wyraziste e-piana lat 80. i sprężyste basy slap nawet bez filtra. <strong>Wavetable</strong> płynnie morfuje między klatkami fal, a <strong>Synteza granularna</strong> tnie nagranie na mikro-ziarna (10–50 ms), tkając gęste chmury dźwięku.",
         demos: [
           { label: "Przestronny pad ambientowy", style: "synth-pad", notes: "A2,E3,G3,B3,D4", dur: 2.3, step: 0 }
         ]
@@ -3411,8 +3411,8 @@ const INSTRUMENT_MODULES_PL = {
         name: "Orkiestra symfoniczna (~70–100 muzyków)",
         tag: "4 klasyczne sekcje",
         tagClass: "tag-peach",
-        range: "Od subbasu kontrabasów po blask piccolo (16 Hz – >4 kHz)",
-        tuning: "Strój koncertowy a¹ = 440–443 Hz",
+        range: "Od subbasu kontrabasów po blask piccolo (16 Hz – >4 kHz)",
+        tuning: "Strój koncertowy a¹ = 440–443 Hz",
         role: "Maksymalna rozpiętość dynamiki i bogactwo barw",
         desc: "Dlaczego naprzeciw 50+ smyczkowców siedzi zaledwie 2–4 trąbki? Bo jedna trąbka potrafi przekrzyczeć dziesięć skrzypiec! Liczne smyczki tkają ciepłą ciągłą <em>kanwę</em>, solowe dęte drewniane rysują giętkie melodie, blacha buduje monumentalne kulminacje, a kotły i perkusja napędzają dramaturgię.",
         demos: [
@@ -3451,7 +3451,7 @@ const INSTRUMENT_MODULES_PL = {
         range: "Od subbasowego fundamentu po powietrze wokalu",
         tuning: "Zazębiony „pocket” między stopą a basem",
         role: "Nośny groove, wyraziste riffy i miejsce na wokal",
-        desc: "<strong>Stopa + gitara basowa (lub 808)</strong> zazębiają się w niskim „pocket” (40–250 Hz). <strong>Werbel i hi-hat</strong> definiują ramę rytmiczną. <strong>Gitary, klawisze i syntezatory</strong> wypełniają środek (300 Hz – 3 kHz), zostawiając w zwrotkach otwarte okno dla <strong>głównego wokalu</strong> (1–4 kHz).",
+        desc: "<strong>Stopa + gitara basowa (lub 808)</strong> zazębiają się w niskim „pocket” (40–250 Hz). <strong>Werbel i hi-hat</strong> definiują ramę rytmiczną. <strong>Gitary, klawisze i syntezatory</strong> wypełniają środek (300 Hz – 3 kHz), zostawiając w zwrotkach otwarte okno dla <strong>głównego wokalu</strong> (1–4 kHz).",
         demos: [
           { label: "Voicing zespołu (bas + klawisze)", style: "piano", notes: "A2,E3,G3,B3,C#4", dur: 1.6, step: 110 }
         ]
@@ -3491,7 +3491,7 @@ function renderInstrumentModuleHTML_PL(refKey) {
       ${item.demos?.length ? `
         <div class="k-btn-row">
           ${item.demos.map(d => `
-            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
+            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
           `).join("")}
         </div>
       ` : ""}
@@ -3752,8 +3752,8 @@ function renderModesReferenceHTML_PL(familyFilter = "all") {
           <p>${m.desc}</p>
           <p>${m.usage}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Skala (${m.rootLabel})</button>
-            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Zwrot akordowy: ${m.vamp}</button>
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Skala (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Zwrot akordowy: ${m.vamp}</button>
           </div>
         </article>
       `).join("")}
@@ -3937,7 +3937,7 @@ function renderKeysReferenceHTML_PL(circleFilter = "all") {
 
     <div class="k-sibling-bar">
       <span><strong>Odkrywaj oczami i uszami:</strong> Otwórz interaktywne Koło kwintowe z akordami i modulacjami na żywo.</span>
-      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Otwórz Koło kwintowe →</button>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Otwórz Koło kwintowe →</button>
     </div>
 
     <article class="knowledge-card">
@@ -3985,8 +3985,8 @@ function renderKeysReferenceHTML_PL(circleFilter = "all") {
           <p><strong>Trójdźwięki diatoniczne:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Kadencja ${k.majorName}</button>
-            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Kadencja ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}
@@ -4007,9 +4007,9 @@ function renderKeysReferenceHTML_PL(circleFilter = "all") {
         <li><strong>Moll melodyczny:</strong> Wygładza ten skok dla śpiewnej kantyleny i linii basu, podnosząc w ruchu w górę również VI stopień (<code>F → Fis, G → Gis</code>); w klasyce przy zejściu w dół wraca do naturalnego, w jazzie brzmi tak samo w obie strony.</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ a-moll naturalny</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ a-moll harmoniczny</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ a-moll melodyczny</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ a-moll naturalny</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ a-moll harmoniczny</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ a-moll melodyczny</button>
       </div>
     </article>
 
@@ -4038,8 +4038,8 @@ function renderKeysReferenceHTML_PL(circleFilter = "all") {
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-custom="key-variant">▶ Jednoimienne C ↔ Cm</button>
-        <button class="btn-tool" data-play-custom="key-mediant">▶ Zwrot mediantowy C → As → C</button>
+        <button class="btn-tool" data-play-custom="key-variant">▶ Jednoimienne C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Zwrot mediantowy C → As → C</button>
       </div>
     </article>
 
@@ -4151,10 +4151,10 @@ function renderSingAndPlayReferenceHTML_PL() {
         </li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Ćwiczenie 1: Groove do mówienia</button>
-        <button class="btn-tool" data-play-custom="sp-drone">▶ Ćwiczenie 3: Burdon + melodia</button>
-        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Ćwiczenie 4: Puls kontra przedtakt</button>
-        <button class="btn-tool" data-play-custom="sp-poly">▶ Ćwiczenie 5: Ruchomy bas, stały ton</button>
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Ćwiczenie 1: Groove do mówienia</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Ćwiczenie 3: Burdon + melodia</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Ćwiczenie 4: Puls kontra przedtakt</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Ćwiczenie 5: Ruchomy bas, stały ton</button>
       </div>
     </article>
 
@@ -4286,8 +4286,8 @@ function renderCircleOfFifthsTheoryHTML_PL() {
           <li><strong>Kontrast ciepłych i jasnych kroków:</strong> Skok w lewo (<code>I → IV → bVII</code>) daje ciepły, soulowy, rozluźniony klimat; krok w prawo (<code>I → V → V/V</code>) wnosi blask i napęd.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Opadanie kwintowe (Am–Dm–G7–C)</button>
-          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Wzlot w prawo (C–D (V/V)–G–C)</button>
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Opadanie kwintowe (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Wzlot w prawo (C–D (V/V)–G–C)</button>
         </div>
       </div>
     </details>
@@ -4520,21 +4520,21 @@ function renderNotationReferenceHTML_PL() {
           <h5>Klucz wiolinowy (klucz G)</h5>
           <p>Środek ślimaka otacza <strong>2. linię od dołu = G razkreślne (g¹)</strong>. Standard dla śpiewu (sopran/alt), skrzypiec, fletu, trąbki, gitary i prawej ręki fortepianu.</p>
           <p><strong>Punkty odniesienia (dół → góra):</strong> linie <em>e¹ – g¹ – h¹ – d² – f²</em>; pola <em>f¹ – a¹ – c² – e²</em> (FACE).</p>
-          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Posłuchaj nuty g¹</button>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Posłuchaj nuty g¹</button>
         </div>
         <div class="notation-knowledge-card">
           ${bassAnchorSvg}
           <h5>Klucz basowy (klucz F)</h5>
           <p>Dwie kropki obejmują <strong>4. linię od dołu = F małe (f)</strong>. Podstawa dla lewej ręki fortepianu, wiolonczeli, kontrabasu, gitary basowej, puzonu, fagotu i głosów basowych.</p>
           <p><strong>Punkty odniesienia (dół → góra):</strong> linie <em>G – H – d – f – a</em>; pola <em>A – c – e – g</em>.</p>
-          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Posłuchaj nuty f</button>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Posłuchaj nuty f</button>
         </div>
         <div class="notation-knowledge-card">
           ${altoAnchorSvg}
           <h5>Klucz altowy (klucz C na 3. linii)</h5>
           <p>Środek znaku wskazuje dokładnie <strong>3. (środkową) linię = c razkreślne (c¹)</strong>. Główny klucz altówki w orkiestrze oraz dawnej polifonii.</p>
           <p><strong>Symetria klucza C:</strong> Ponieważ <code>c¹</code> leży idealnie pośrodku, w górę na 4. i 5. linii leżą <em>e¹</em> i <em>g¹</em>, a w dół na 2. i 1. linii <em>a</em> oraz <em>f</em>.</p>
-          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Posłuchaj nuty c¹</button>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Posłuchaj nuty c¹</button>
         </div>
       </div>
 
@@ -4581,9 +4581,9 @@ function renderNotationReferenceHTML_PL() {
         <div class="notation-knowledge-card">
           ${accSvg}
           <div class="k-btn-row" style="margin-top:0.25rem;">
-            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ f¹</button>
-            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ fis¹ / ges¹</button>
-            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ b¹ (Bb4)</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ f¹</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ fis¹ / ges¹</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ b¹ (Bb4)</button>
           </div>
         </div>
         <div class="notation-knowledge-card">
@@ -4684,8 +4684,8 @@ function renderArrangingReferenceHTML_PL() {
         <li><strong>4. Kontrapunkt i dopowiedzenia (Fills / Ear Candy):</strong> Krótkie motywy pojawiające się dokładnie tam, gdzie główna melodia bierze oddech.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Surowy szkic (melodia i bas)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Pełna aranżacja 4-warstwowa</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Surowy szkic (melodia i bas)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. Pełna aranżacja 4-warstwowa</button>
       </div>
     </article>
 
@@ -4701,8 +4701,8 @@ function renderArrangingReferenceHTML_PL() {
         <li><strong>Podział rytmiczny:</strong> Instrumenty w podobnym rejestrze powinny grać różnymi wartościami rytmicznymi (np. długie tło smyczków + krótkie szesnastki gitary).</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Muliście: Ciasne tercje nisko w basie</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Przejrzyście: Otwarty voicing studyjny</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Muliście: Ciasne tercje nisko w basie</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Przejrzyście: Otwarty voicing studyjny</button>
       </div>
     </article>
 
@@ -4718,8 +4718,8 @@ function renderArrangingReferenceHTML_PL() {
         <li><strong>Siła odejmowania („The Drop”):</strong> Nagłe wyciszenie większości ścieżek na jeden takt często daje większe wrażenie niż dodanie kolejnych instrumentów.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Call &amp; Response (dialog w pauzie)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Kontrapunkt w ruchu przeciwnym</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Call &amp; Response (dialog w pauzie)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Kontrapunkt w ruchu przeciwnym</button>
       </div>
     </article>
 
@@ -4733,8 +4733,8 @@ function renderArrangingReferenceHTML_PL() {
         <strong>Reharmonizacja</strong> pozostawia melodię bez zmian, ale wymienia akordy pod spodem (np. <code>Fmaj7 – Fm6 – Am9</code> zamiast prostego <code>C – G – C</code>).
       </p>
       <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Melodia na prostych trójdźwiękach (I–V–I)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Ta sama melodia z filmową reharmonizacją</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Melodia na prostych trójdźwiękach (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Ta sama melodia z filmową reharmonizacją</button>
       </div>
       <div class="k-meta-box">
         <div><strong>5 pytań kontrolnych do własnej aranżacji:</strong></div>
@@ -4745,9 +4745,9 @@ function renderArrangingReferenceHTML_PL() {
         <div>5. <strong>Test wyciszenia (Mute Test):</strong> Jeśli po wyciszeniu ścieżki niczego nie brakuje, nadaj jej wyraźną funkcję lub odważnie ją usuń!</div>
       </div>
       <div class="k-btn-row" style="margin-top:0.55rem;">
-        <button type="button" class="btn-tool" data-jump-ref="ensembles">Do Orkiestr i Zespołów →</button>
-        <button type="button" class="btn-tool" data-jump-ref="cadences">Do Kadencji i Harmonii →</button>
-        <button type="button" class="btn-tool" data-jump-ref="physics">Do Fizyki i Alikwotów →</button>
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">Do Orkiestr i Zespołów →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">Do Kadencji i Harmonii →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">Do Fizyki i Alikwotów →</button>
       </div>
     </article>
   `;
@@ -5020,9 +5020,9 @@ const CHORDS_REFERENCE_COPY_PL = {
   sec1MajorText: "Na dole <strong>tercja wielka</strong> (4 PT, np. <code>C → E</code>), na górze <strong>tercja mała</strong> (3 PT, <code>E → G</code>). Razem tworzą kwintę czystą (7 PT) — jasno, czysto i stabilnie.",
   sec1MinorTitle: "Trójdźwięk molowy (3 + 4 półtony)",
   sec1MinorText: "Na dole <strong>tercja mała</strong> (3 PT, <code>C → Es</code>), na górze <strong>tercja wielka</strong> (4 PT, <code>Es → G</code>). Ta sama kwinta czysta na zewnątrz, lecz obniżenie środka o półton daje ciepły, refleksyjny nastrój.",
-  sec1BtnBuildMaj: "▶ Zbuduj Dur (C – E – G)",
-  sec1BtnBuildMin: "▶ Zbuduj Moll (C – Es – G)",
-  sec1BtnCompare: "▶ Porównaj: Dur ↔ Moll",
+  sec1BtnBuildMaj: "▶ Zbuduj Dur (C – E – G)",
+  sec1BtnBuildMin: "▶ Zbuduj Moll (C – Es – G)",
+  sec1BtnCompare: "▶ Porównaj: Dur ↔ Moll",
 
   lexTag: "2. Leksykon akordów",
   lexChip: "18 typów z odsłuchem",
@@ -5038,9 +5038,9 @@ const CHORDS_REFERENCE_COPY_PL = {
   lblStructure: "Budowa:",
   lblCharacter: "Charakter:",
   lblUsage: "Zastosowanie i punkt odniesienia:",
-  btnBlock: "▶ Pełny akord",
-  btnArpUp: "▶ Arpeggio ↗",
-  btnArpDown: "▶ Arpeggio ↘",
+  btnBlock: "▶ Pełny akord",
+  btnArpUp: "▶ Arpeggio ↗",
+  btnArpDown: "▶ Arpeggio ↘",
 
   sec3Tag: "3. Przewroty i Slash Chords",
   sec3Chip: "Bas: 1 • 3 • 5 • 7",
@@ -5053,11 +5053,11 @@ const CHORDS_REFERENCE_COPY_PL = {
     "<strong>3. przewrót w czterodźwiękach (<code>Bass: 7</code>, np. <code>G7/F</code>, cyfra <code>2</code>):</strong> Septyma na samym dole! Niemal nieuchronnie ciągnie o krok w dół na tercję następnego akordu (<code>G7/F → C/E</code>).",
     "<strong>Jak czytać Slash Chords (<code>Akord/Bas</code>):</strong> Po lewej od ukośnika stoi akord, po prawej najniższy dźwięk basowy. <code>C/E</code> to przewrót; <code>F/G</code> stawia nawet obcy bas (dając słynne zawieszone brzmienie pop <code>G9sus4</code>)."
   ],
-  sec3BtnRoot: "▶ Postać zasadnicza (C)",
-  sec3BtnInv1: "▶ 1. przewrót (C/E)",
-  sec3BtnInv2: "▶ 2. przewrót (C/G)",
-  sec3BtnInv3: "▶ 3. przewrót (G7/F → C/E)",
-  sec3BtnWalkdown: "▶ Schodzący bas (C – G/H – Am – C/G – F)",
+  sec3BtnRoot: "▶ Postać zasadnicza (C)",
+  sec3BtnInv1: "▶ 1. przewrót (C/E)",
+  sec3BtnInv2: "▶ 2. przewrót (C/G)",
+  sec3BtnInv3: "▶ 3. przewrót (G7/F → C/E)",
+  sec3BtnWalkdown: "▶ Schodzący bas (C – G/H – Am – C/G – F)",
 
   sec4Tag: "4. Diatoniczne akordy stopni",
   sec4Chip: "Gama → Akordy",
@@ -5083,8 +5083,8 @@ const CHORDS_REFERENCE_COPY_PL = {
     { roman: "VI", name: "F", sub: "Fmaj7 • Dur", cls: "is-major", seq: "53:65,69,72" },
     { roman: "VII", name: "G", sub: "G7 • Dur", cls: "is-major", seq: "55:67,71,74" }
   ],
-  sec4BtnMajScale: "▶ Posłuchaj wszystkich 7 stopni w C-dur (I → vii° → I)",
-  sec4BtnMinScale: "▶ Posłuchaj wszystkich 7 stopni w a-moll (i → VII → i)",
+  sec4BtnMajScale: "▶ Posłuchaj wszystkich 7 stopni w C-dur (I → vii° → I)",
+  sec4BtnMinScale: "▶ Posłuchaj wszystkich 7 stopni w a-moll (i → VII → i)",
 
   sec5Tag: "5. Składniki dodatkowe, Voicingi i Prowadzenie głosów",
   sec5Chip: "9 • 11 • 13 i Voice Leading",
@@ -5095,9 +5095,9 @@ const CHORDS_REFERENCE_COPY_PL = {
     "<strong>Dźwięki przewodnie (tercja i septyma):</strong> Tercja (<code>3</code>) i septyma (<code>7</code>) definiują prawie cały charakter czterodźwięku. Kwinta czysta (<code>5</code>) i tak silnie brzmi w alikwotach basu, więc w jazzie można ją bezpiecznie pominąć.",
     "<strong>Prowadzenie głosów (Voice Leading):</strong> Zamiast skakać całą dłonią przy każdej zmianie akordu, <strong>zostaw wspólne dźwięki na miejscu</strong>, a pozostałe przesuń o 1–2 półtony. Nawet prosta progresja pop od razu zabrzmi gładko i profesjonalnie."
   ],
-  sec5BtnCompare9: "▶ Porównaj: Csus2 → Cadd9 → Cmaj9",
-  sec5BtnJumpy: "▶ Skaczące postacie zasadnicze (C – Am – F – G – C)",
-  sec5BtnSmooth: "▶ Płynne prowadzenie głosów (te same akordy, małe kroki)",
+  sec5BtnCompare9: "▶ Porównaj: Csus2 → Cadd9 → Cmaj9",
+  sec5BtnJumpy: "▶ Skaczące postacie zasadnicze (C – Am – F – G – C)",
+  sec5BtnSmooth: "▶ Płynne prowadzenie głosów (te same akordy, małe kroki)",
 
   sec6Tag: "6. Ściągawka Lead Sheet",
   sec6Chip: "Czytanie symboli",
@@ -5126,10 +5126,10 @@ const CHORDS_REFERENCE_COPY_PL = {
     "<strong>3. Wysłuchaj septymę:</strong> Czy słyszysz szlachetny połysk u góry (<code>maj7</code>), mocne parcie naprzód (<code>7</code>) czy miękką poduszkę (<code>m7</code>)?",
     "<strong>4. Przy przewrotach zanuć bas:</strong> Zaśpiewaj najniższy dźwięk i sprawdź, czy czujesz go jako pewne oparcie (<code>1</code>), lżejszą tercję (<code>3</code>) czy unoszącą się kwintę (<code>5</code>)."
   ],
-  sec7JumpIntervals: "Do Interwałów →",
-  sec7JumpCadences: "Do Kadencji i Harmonii →",
-  sec7JumpCircle: "Do Koła kwintowego →",
-  sec7JumpArranging: "Do Aranżacji →"
+  sec7JumpIntervals: "Do Interwałów →",
+  sec7JumpCadences: "Do Kadencji i Harmonii →",
+  sec7JumpCircle: "Do Koła kwintowego →",
+  sec7JumpArranging: "Do Aranżacji →"
 };
 
 // =========================================================================
@@ -5137,21 +5137,21 @@ const CHORDS_REFERENCE_COPY_PL = {
 // =========================================================================
 const PRODUCTION_REFERENCE_COPY_PL = {
   sec1Tag: "1. Mapa częstotliwości",
-  sec1Chip: "63 Hz → 12 kHz",
+  sec1Chip: "63 Hz → 12 kHz",
   sec1Title: "Widmo częstotliwości: gdzie mieszka każdy instrument",
-  sec1Lead: "Ludzki słuch obejmuje mniej więcej <strong>20 Hz do 20 kHz</strong>, ale wysokość i częstotliwości odbieramy <strong>logarytmicznie w oktawach</strong>: każde podwojenie (np. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) brzmi jak równy krok w górę. Dlatego trening EQ wykorzystuje <strong>szum różowy</strong>, który daje równą energię na każdą oktawę. Kliknij pasmo, aby usłyszeć porównanie EQ A/B lub czysty ton:",
-  btnEqAb: "▶ EQ A/B",
-  btnTone: "▶ Ton",
+  sec1Lead: "Ludzki słuch obejmuje mniej więcej <strong>20 Hz do 20 kHz</strong>, ale wysokość i częstotliwości odbieramy <strong>logarytmicznie w oktawach</strong>: każde podwojenie (np. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) brzmi jak równy krok w górę. Dlatego trening EQ wykorzystuje <strong>szum różowy</strong>, który daje równą energię na każdą oktawę. Kliknij pasmo, aby usłyszeć porównanie EQ A/B lub czysty ton:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ Ton",
   bands: [
-    { hz: 63,    title: "63 Hz • Subbas",           range: "20 – 80 Hz",       desc: "Bardziej odczuwalny niż słyszalny: głęboki dół stopy, sub 808 i kinowa potęga. Jego nadmiar błyskawicznie zjada headroom i buczy na małych głośnikach." },
-    { hz: 125,   title: "125 Hz • Bas i Uderzenie", range: "80 – 180 Hz",      desc: "Ciepło i fizyczny cios gitary basowej, korpusu stopy i niskiego wokalu. Decyduje, czy fundament jest zwarty, czy rozlazły." },
-    { hz: 250,   title: "250 Hz • Pełnia / Muł",    range: "180 – 350 Hz",     desc: "Ciało gitar, pianina i głosu — ale też klasyczna <strong>strefa mułu</strong>, gdy nakłada się tam zbyt wiele śladów. Delikatne podcięcie natychmiast oczyszcza miks." },
-    { hz: 500,   title: "500 Hz • Drewno i Karton", range: "350 – 750 Hz",     desc: "Drewniane ciepło instrumentów akustycznych; w nadmiarze miks brzmi pusto lub «jak z kartonowego pudła»." },
-    { hz: 1000,  title: "1 kHz • Rdzeń i Nosowość", range: "750 Hz – 1,5 kHz", desc: "Centralny punkt oparcia niemal każdej melodii — czytelny nawet na głośniku telefonu. Nadmiar brzmi nosowo." },
-    { hz: 2000,  title: "2 kHz • Prezencja i Atak", range: "1,5 – 3 kHz",      desc: "Zrozumiałość słów, klik kostki i trzask werbla. Ludzkie ucho jest w tym zakresie szczególnie wrażliwe." },
-    { hz: 4000,  title: "4 kHz • Krawędź i Bliskość", range: "3 – 5,5 kHz",    desc: "Spółgłoski, pazur gitar i wrażenie bezpośredniości na samym przodzie. Stosuj ostrożnie — nadmiar szybko męczy słuch." },
-    { hz: 8000,  title: "8 kHz • Blask i Świeżość", range: "6 – 10 kHz",       desc: "Sybilanty («S» ok. 6–7 kHz), migotanie talerzy i studyjna świeżość gitary akustycznej oraz wokalu." },
-    { hz: 12000, title: "12 kHz • Powietrze (Air)", range: "10 – 16 kHz",      desc: "Jedwabisty, otwarty oddech nad całym miksem — jak uchylenie okna bez dodawania ostrości." }
+    { hz: 63,    title: "63 Hz • Subbas",           range: "20 – 80 Hz",       desc: "Bardziej odczuwalny niż słyszalny: głęboki dół stopy, sub 808 i kinowa potęga. Jego nadmiar błyskawicznie zjada headroom i buczy na małych głośnikach." },
+    { hz: 125,   title: "125 Hz • Bas i Uderzenie", range: "80 – 180 Hz",      desc: "Ciepło i fizyczny cios gitary basowej, korpusu stopy i niskiego wokalu. Decyduje, czy fundament jest zwarty, czy rozlazły." },
+    { hz: 250,   title: "250 Hz • Pełnia / Muł",    range: "180 – 350 Hz",     desc: "Ciało gitar, pianina i głosu — ale też klasyczna <strong>strefa mułu</strong>, gdy nakłada się tam zbyt wiele śladów. Delikatne podcięcie natychmiast oczyszcza miks." },
+    { hz: 500,   title: "500 Hz • Drewno i Karton", range: "350 – 750 Hz",     desc: "Drewniane ciepło instrumentów akustycznych; w nadmiarze miks brzmi pusto lub «jak z kartonowego pudła»." },
+    { hz: 1000,  title: "1 kHz • Rdzeń i Nosowość", range: "750 Hz – 1,5 kHz", desc: "Centralny punkt oparcia niemal każdej melodii — czytelny nawet na głośniku telefonu. Nadmiar brzmi nosowo." },
+    { hz: 2000,  title: "2 kHz • Prezencja i Atak", range: "1,5 – 3 kHz",      desc: "Zrozumiałość słów, klik kostki i trzask werbla. Ludzkie ucho jest w tym zakresie szczególnie wrażliwe." },
+    { hz: 4000,  title: "4 kHz • Krawędź i Bliskość", range: "3 – 5,5 kHz",    desc: "Spółgłoski, pazur gitar i wrażenie bezpośredniości na samym przodzie. Stosuj ostrożnie — nadmiar szybko męczy słuch." },
+    { hz: 8000,  title: "8 kHz • Blask i Świeżość", range: "6 – 10 kHz",       desc: "Sybilanty («S» ok. 6–7 kHz), migotanie talerzy i studyjna świeżość gitary akustycznej oraz wokalu." },
+    { hz: 12000, title: "12 kHz • Powietrze (Air)", range: "10 – 16 kHz",      desc: "Jedwabisty, otwarty oddech nad całym miksem — jak uchylenie okna bez dodawania ostrości." }
   ],
 
   sec2Tag: "2. Jak działa korektor (EQ)",
@@ -5162,14 +5162,14 @@ const PRODUCTION_REFERENCE_COPY_PL = {
     "<strong>Low-Cut (Filtr górnoprzepustowy):</strong> Wycina wszystko poniżej zadanej częstotliwości. Narzędzie nr 1 do porządkowania — usuwa dudnienie i zbędny bas z wokali, gitar, smyczków i talerzy.",
     "<strong>High-Cut (Filtr dolnoprzepustowy):</strong> Łagodzi wszystko powyżej zadanej częstotliwości. Wygładza ostre ślady lub delikatnie cofa tło w głąb.",
     "<strong>Filtr dzwonowy (Bell) i Dobroć Q:</strong> Podbija lub podcina wokół wybranej częstotliwości. <em>Niskie Q</em> (np. <code>0,7</code>) działa szeroko i muzykalnie; <em>wysokie Q</em> (np. <code>4–6</code>) usuwa wąsko i chirurgicznie pojedyncze rezonanse.",
-    "<strong>Półka (Low / High Shelf):</strong> Równomiernie podnosi lub obniża cały dół albo górę pasma (np. +2 dB «powietrza» powyżej 10 kHz).",
-    "<strong>Najpierw podcinaj i Maskowanie:</strong> Gdy dwa instrumenty walczą o to samo pasmo (np. stopa i bas w 80–120 Hz), delikatne <em>podcięcie</em> roli pobocznej brzmi prawie zawsze czyściej niż ciągłe podbijanie głównej."
+    "<strong>Półka (Low / High Shelf):</strong> Równomiernie podnosi lub obniża cały dół albo górę pasma (np. +2 dB «powietrza» powyżej 10 kHz).",
+    "<strong>Najpierw podcinaj i Maskowanie:</strong> Gdy dwa instrumenty walczą o to samo pasmo (np. stopa i bas w 80–120 Hz), delikatne <em>podcięcie</em> roli pobocznej brzmi prawie zawsze czyściej niż ciągłe podbijanie głównej."
   ],
-  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
-  sec2BtnHighcut: "▶ A/B: High-Cut (1,15 kHz)",
-  sec2BtnWideQ: "▶ A/B: Szerokie Q (0,75)",
-  sec2BtnNarrowQ: "▶ A/B: Wąskie Q (4,6)",
-  sec2BtnCutMid: "▶ A/B: Podcięcie środka (−11 dB przy 500 Hz)",
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1,15 kHz)",
+  sec2BtnWideQ: "▶ A/B: Szerokie Q (0,75)",
+  sec2BtnNarrowQ: "▶ A/B: Wąskie Q (4,6)",
+  sec2BtnCutMid: "▶ A/B: Podcięcie środka (−11 dB przy 500 Hz)",
 
   sec3Tag: "3. Obraz stereo i Panorama",
   sec3Chip: "Lewo • Środek • Prawo",
@@ -5180,9 +5180,9 @@ const PRODUCTION_REFERENCE_COPY_PL = {
   sec3RightTitle: "Co może otworzyć boki",
   sec3RightText: "<strong>Gitary rytmiczne, pianino/klawisze, chórki, perkusjonalia i kontrmelodie</strong> robią miejsce dla wokalu. Partnerzy po przeciwnych stronach (np. gitara po lewej, pianino po prawej) trzymają balans.",
   sec3Note: "<strong>Sprawdzaj zgodność z mono:</strong> Nagłośnienie klubowe, głośniki Bluetooth i telefony często sumują L+R do <em>mono</em>. Jeśli szeroki efekt nagle robi się pusty lub cienki, fazy znoszą się nawzajem.",
-  sec3BtnMono: "▶ 1. Wąski miks mono (wszystko w środku)",
-  sec3BtnStereo: "▶ 2. Szeroki miks stereo (Gitara L · Pianino P)",
-  sec3BtnPanSweep: "▶ 3. Przejazd panoramy (Lewo → Środek → Prawo)",
+  sec3BtnMono: "▶ 1. Wąski miks mono (wszystko w środku)",
+  sec3BtnStereo: "▶ 2. Szeroki miks stereo (Gitara L · Pianino P)",
+  sec3BtnPanSweep: "▶ 3. Przejazd panoramy (Lewo → Środek → Prawo)",
 
   sec4Tag: "4. Głębia (Blisko i Daleko)",
   sec4Chip: "Pogłos • Delay • Dźwięk bezpośredni",
@@ -5191,10 +5191,10 @@ const PRODUCTION_REFERENCE_COPY_PL = {
   sec4Steps: [
     "<strong>1. Suchy vs Pogłos (Dry/Wet):</strong> Im więcej bezpośredniego, suchego dźwięku, tym bliżej wydaje się muzyk. Dużo <em>pogłosu (reverb)</em> od razu odsuwa źródło w głąb przestrzeni.",
     "<strong>2. Jasność (tłumienie góry):</strong> Powietrze pochłania wysokie tony na dystansie. Jasny dźwięk brzmi blisko, a lekko przyciemniony (high-cut) wydaje się dalszy.",
-    "<strong>3. Pre-Delay i Delay zamiast nadmiaru pogłosu:</strong> Krótki <em>pre-delay</em> (20–50 ms przed ogonem pogłosu) utrzymuje wokal wyraźnie z przodu. Rytmiczny <em>delay</em> często daje głębię bez zamulania miksu."
+    "<strong>3. Pre-Delay i Delay zamiast nadmiaru pogłosu:</strong> Krótki <em>pre-delay</em> (20–50 ms przed ogonem pogłosu) utrzymuje wokal wyraźnie z przodu. Rytmiczny <em>delay</em> często daje głębię bez zamulania miksu."
   ],
-  sec4BtnDry: "▶ Blisko i bezpośrednio (sucho, z przodu)",
-  sec4BtnWet: "▶ Daleko i miękko (ciszej, duży pogłos)",
+  sec4BtnDry: "▶ Blisko i bezpośrednio (sucho, z przodu)",
+  sec4BtnWet: "▶ Daleko i miękko (ciszej, duży pogłos)",
 
   sec5Tag: "5. Dynamika, Kompresor i Headroom",
   sec5Chip: "Threshold • Ratio • Attack • Release",
@@ -5203,7 +5203,7 @@ const PRODUCTION_REFERENCE_COPY_PL = {
   sec5Facts: [
     { title: "Threshold (Próg)", text: "Poziom (np. −18 dBFS), powyżej którego kompresor zaczyna działać. Wszystko poniżej pozostaje nietknięte." },
     { title: "Ratio (Proporcja)", text: "Jak mocno ściska sygnał ponad progiem: <code>2:1</code> łagodnie, <code>4:1</code> zdecydowanie, od <code>10:1</code> działa jak limiter." },
-    { title: "Attack (Atak)", text: "Szybkość reakcji: <em>szybki</em> (1–5 ms) wygładza ostre szczyty; <em>wolny</em> (20–40 ms) przepuszcza pierwszy cios (punch)." },
+    { title: "Attack (Atak)", text: "Szybkość reakcji: <em>szybki</em> (1–5 ms) wygładza ostre szczyty; <em>wolny</em> (20–40 ms) przepuszcza pierwszy cios (punch)." },
     { title: "Release (Powrót)", text: "Jak szybko poziom wraca do normy — najmuzykalniej, gdy oddycha w rytmie utworu." }
   ],
   sec5Headroom: "<strong>Headroom i przester cyfrowy (<code>0 dBFS</code>):</strong> W domenie cyfrowej <code>0 dBFS</code> to twardy sufit — wszystko powyżej ostro zniekształca (clipping). Zostaw ok. <code>−6 dBFS</code> zapasu podczas miksu, a końcową głośność podnieś czystym <strong>limiterem</strong>.",
@@ -5212,13 +5212,13 @@ const PRODUCTION_REFERENCE_COPY_PL = {
   sec6Chip: "Fletcher-Munson i Przerwy",
   sec6Title: "Dlaczego cichsze słuchanie chroni uszy i poprawia miksy",
   sec6Steps: [
-    "<strong>Pułapka głośności (krzywa Fletchera-Munsona):</strong> Głośniej oznacza dla ucha automatycznie więcej basu i góry. Dlatego «+1 dB głośniej» niemal zawsze wydaje się lepsze — przy porównaniach A/B zawsze wyrównuj głośność!",
+    "<strong>Pułapka głośności (krzywa Fletchera-Munsona):</strong> Głośniej oznacza dla ucha automatycznie więcej basu i góry. Dlatego «+1 dB głośniej» niemal zawsze wydaje się lepsze — przy porównaniach A/B zawsze wyrównuj głośność!",
     "<strong>Sprawdzaj po cichu:</strong> Ścisz miks do poziomu spokojnej rozmowy. Jeśli wokal, werbel i melodia nadal są wyraźne, proporcje są trafione.",
     "<strong>Przerwy i higiena słuchu:</strong> Po 30–45 minutach skupienia ucho przyzwyczaja się do zbyt ostrej góry lub ciężkiego basu. Już 5 minut prawdziwej ciszy kalibruje słuch na nowo i chroni go na lata."
   ],
-  sec6JumpArticle: "Artykuł: Rdzeń, Krawędź i Powietrze →",
-  sec6JumpPhysics: "Do Fizyki i Dźwięku →",
-  sec6JumpArranging: "Do Aranżacji →"
+  sec6JumpArticle: "Artykuł: Rdzeń, Krawędź i Powietrze →",
+  sec6JumpPhysics: "Do Fizyki i Dźwięku →",
+  sec6JumpArranging: "Do Aranżacji →"
 };
 
 // =========================================================================
@@ -5234,8 +5234,8 @@ const MELODY_REFERENCE_COPY_PL = {
   sec1RightTitle: "Skoki tworzą emocje",
   sec1RightText: "Duży skok w górę (kwarta, kwinta, seksta lub oktawa) nagle otwiera przestrzeń — szczególnie mocno działa, gdy po nim następuje <strong>spokojny powrót krokami w przeciwną stronę</strong>.",
   sec1Contours: "<strong>4 klasyczne kontury melodyczne:</strong> <em>Łuk</em> (wznosi się do punktu kulminacyjnego i łagodnie opada), <em>Fala</em> (kołysze się miękko), <em>Wznoszący</em> (buduje napięcie) i <em>Opadający</em> (westchnienie, odprężenie).",
-  sec1BtnStepwise: "▶ Śpiewna melodia łukowa (kroki + wyważony skok)",
-  sec1BtnJumpy: "▶ Kontrast: same duże skoki (niespokojna i trudna)",
+  sec1BtnStepwise: "▶ Śpiewna melodia łukowa (kroki + wyważony skok)",
+  sec1BtnJumpy: "▶ Kontrast: same duże skoki (niespokojna i trudna)",
 
   sec2Tag: "2. Motyw, Wariacja i Sekwencja",
   sec2Chip: "Z 3 dźwięków powstaje piosenka",
@@ -5247,8 +5247,8 @@ const MELODY_REFERENCE_COPY_PL = {
     "<strong>Wariacja rytmiczna:</strong> Te same dźwięki w nowym rytmie (synkopa, kropka lub pauza) brzmią świeżo, a wciąż są spokrewnione.",
     "<strong>Kulminacja (Climax):</strong> Przy trzecim powtórzeniu melodia przełamuje schemat i sięga najwyższego lub najbardziej wyrazistego dźwięku."
   ],
-  sec2BtnSeq: "▶ Sekwencja motywiczna (ta sama figura wspina się w górę)",
-  sec2BtnVar: "▶ Motyw + wariacja rytmiczna (te same dźwięki, nowy groove)",
+  sec2BtnSeq: "▶ Sekwencja motywiczna (ta sama figura wspina się w górę)",
+  sec2BtnVar: "▶ Motyw + wariacja rytmiczna (te same dźwięki, nowy groove)",
 
   sec3Tag: "3. Frazowanie i Pytanie–Odpowiedź",
   sec3Chip: "Poprzednik • Następnik • Oddech",
@@ -5259,9 +5259,9 @@ const MELODY_REFERENCE_COPY_PL = {
     "<strong>2. Oddech (pauza):</strong> Krótka chwila ciszy pozwala pytaniu wybrzmieć, daje oddech wokaliście i miejsce na drobny motyw akompaniamentu.",
     "<strong>3. Muzyczna odpowiedź (kadencja pełna):</strong> Nawiązuje do początku pytania, lecz na końcu spokojnie ląduje na tonice (<code>I</code> / <code>Do</code>) — pełne domknięcie."
   ],
-  sec3BtnQuestion: "▶ Otwarte pytanie (zawieszone na V)",
-  sec3BtnAnswer: "▶ Zamknięta odpowiedź (rozwiązana na I)",
-  sec3BtnPeriod: "▶ Pełny okres Pytanie–Odpowiedź",
+  sec3BtnQuestion: "▶ Otwarte pytanie (zawieszone na V)",
+  sec3BtnAnswer: "▶ Zamknięta odpowiedź (rozwiązana na I)",
+  sec3BtnPeriod: "▶ Pełny okres Pytanie–Odpowiedź",
 
   sec4Tag: "4. Składniki akordu vs Dźwięki napięciowe",
   sec4Chip: "Melodia spotyka harmonię",
@@ -5272,8 +5272,8 @@ const MELODY_REFERENCE_COPY_PL = {
     "<strong>Dźwięki przejściowe i sąsiednie:</strong> Zwykle na słabych częściach taktu, gładko łączą dwa składniki akordu (np. <code>C – D – E</code> nad C-dur).",
     "<strong>Opóźnienie / Przednutka (efekt gęsiej skórki):</strong> Dźwięk spoza akordu wchodzi śmiało na <em>mocną</em> miarę (np. <code>A</code> nad C-dur) i dopiero po chwili rozwiązuje się o krok na składnik akordu (<code>G</code>) — to krótkie tarcie budzi tęsknotę!"
   ],
-  sec4BtnChordTones: "▶ Same składniki akordu (stabilnie, prosto)",
-  sec4BtnPassing: "▶ Z dźwiękami przejściowymi i opóźnieniem (żywo i z uczuciem)",
+  sec4BtnChordTones: "▶ Same składniki akordu (stabilnie, prosto)",
+  sec4BtnPassing: "▶ Z dźwiękami przejściowymi i opóźnieniem (żywo i z uczuciem)",
 
   sec5Tag: "5. Formy piosenek i Łuk napięcia",
   sec5Chip: "Intro • Zwrotka • Refren • Mostek",
@@ -5294,14 +5294,14 @@ const MELODY_REFERENCE_COPY_PL = {
   sec6Title: "Jak pewnie zapamiętywać i rozpoznawać melodie",
   sec6Steps: [
     "<strong>1. Najpierw kontur, nie pojedyncze dźwięki:</strong> Narysuj w głowie zarys — gdzie linia się wspina, opada lub robi skok?",
-    "<strong>2. Zakotwicz pierwszy i ostatni dźwięk:</strong> Zaraz po kadencji wyłap, od jakiego stopnia solfeżowego (<code>Do, Mi, Sol …</code>) fraza startuje i gdzie ląduje.",
+    "<strong>2. Zakotwicz pierwszy i ostatni dźwięk:</strong> Zaraz po kadencji wyłap, od jakiego stopnia solfeżowego (<code>Do, Mi, Sol …</code>) fraza startuje i gdzie ląduje.",
     "<strong>3. Oddziel rytm od wysokości:</strong> Wystukaj najpierw schemat rytmiczny (ósemki, ćwierćnuty, kropki), a potem wstaw dźwięki.",
     "<strong>4. Od razu zanuć w myślach:</strong> Jeśli potrafisz powtórzyć frazę w pamięci po jednym odsłuchaniu, spokojnie sprawdzisz każdy jej dźwięk."
   ],
-  sec6JumpSolfege: "Do Solfeżu i Stopni →",
-  sec6JumpIntervals: "Do Interwałów →",
-  sec6JumpRhythm: "Do Rytmu i Metrum →",
-  sec6JumpArranging: "Do Aranżacji →"
+  sec6JumpSolfege: "Do Solfeżu i Stopni →",
+  sec6JumpIntervals: "Do Interwałów →",
+  sec6JumpRhythm: "Do Rytmu i Metrum →",
+  sec6JumpArranging: "Do Aranżacji →"
 };
 
 if (typeof registerKnowledgeBundle === "function") {

@@ -9,11 +9,11 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "P1",
     name: "پرفیکٹ یونی سن (ہم سُر)",
     semitones: 0,
-    ratio: "1 : 1",
-    ratioExplain: "1 : 1 کا مطلب ہے دونوں نوٹس عین ایک ہی رفتار سے تھرتھراتے ہیں۔ جب پہلا نوٹ ایک چکر پورا کرتا ہے، دوسرا بھی ایک ہی چکر پورا کرتا ہے — یہ بالکل ایک ہی سُر ہے۔",
+    ratio: "1 : 1",
+    ratioExplain: "1 : 1 کا مطلب ہے دونوں نوٹس عین ایک ہی رفتار سے تھرتھراتے ہیں۔ جب پہلا نوٹ ایک چکر پورا کرتا ہے، دوسرا بھی ایک ہی چکر پورا کرتا ہے — یہ بالکل ایک ہی سُر ہے۔",
     category: "pure",
     mood: "مکمل یکجہتی، ٹھہراؤ، ہم آہنگی",
-    physics: "دونوں آوازوں کی فریکوئنسی بالکل برابر ہوتی ہے (مثلاً 261.6 Hz اور 261.6 Hz)۔ ان کی موجیں مکمل طور پر ہم قدم ہو جاتی ہیں۔",
+    physics: "دونوں آوازوں کی فریکوئنسی بالکل برابر ہوتی ہے (مثلاً 261.6 Hz اور 261.6 Hz)۔ ان کی موجیں مکمل طور پر ہم قدم ہو جاتی ہیں۔",
     songsAsc: "«One Note Samba» (ایک ہی سُر پر چلتی دھن)، ABBA کے «Thank You for the Music» کے ابتدائی دو بول",
     songsDesc: "کسی بھی ردھمک ہُک میں دہرایا جانے والا سُر (مثلاً «Poker Face» کا تعارف)"
   },
@@ -22,8 +22,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "m2",
     name: "مائنر سیکنڈ (کومل رے)",
     semitones: 1,
-    ratio: "16 : 15",
-    ratioExplain: "16 : 15 کا مطلب ہے اوپر والا سُر نیچے والے سے بس ذرا سا تیز تھرتھراتا ہے۔ ان کے عروج صرف ہر 16 چکروں میں ایک بار ملتے ہیں — جس سے بیچ میں تیز رگڑ (Beating) پیدا ہوتی ہے۔",
+    ratio: "16 : 15",
+    ratioExplain: "16 : 15 کا مطلب ہے اوپر والا سُر نیچے والے سے بس ذرا سا تیز تھرتھراتا ہے۔ ان کے عروج صرف ہر 16 چکروں میں ایک بار ملتے ہیں — جس سے بیچ میں تیز رگڑ (Beating) پیدا ہوتی ہے۔",
     category: "tension",
     mood: "تناؤ بھرا، سسپنس، رازدار، بے تاب (لیڈنگ ٹون!)",
     physics: "دونوں موجوں کو دوبارہ ہم آہنگ ہونے میں 16 چکر لگتے ہیں۔ اندرونی کان میں اتنے قریب سُر ایک ساتھ بجنے پر واضح کھردرا پن محسوس ہوتا ہے۔",
@@ -35,8 +35,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "M2",
     name: "میجر سیکنڈ (شدھ رے)",
     semitones: 2,
-    ratio: "9 : 8",
-    ratioExplain: "9 : 8 کا مطلب ہے نیچے والے سُر کی 8 تھرتھراہٹیں اوپر والے کی 9 تھرتھراہٹوں کے برابر آتی ہیں۔ اتنا قریب کہ جڑاؤ رہے، اور اتنا کھلا کہ واضح قدم محسوس ہو۔",
+    ratio: "9 : 8",
+    ratioExplain: "9 : 8 کا مطلب ہے نیچے والے سُر کی 8 تھرتھراہٹیں اوپر والے کی 9 تھرتھراہٹوں کے برابر آتی ہیں۔ اتنا قریب کہ جڑاؤ رہے، اور اتنا کھلا کہ واضح قدم محسوس ہو۔",
     category: "major",
     mood: "فطری چلتا قدم، داستان گوئی، کھلا پن، دھن کا آغاز",
     physics: "9:8 کی نسبت دو خالص ففتھس کو جوڑ کر ایک آکٹیو نیچے لانے سے بنتی ہے۔ یہ گھر سے نکلنے والے پہلے نرمی بھرے قدم جیسا لگتا ہے۔",
@@ -48,8 +48,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "m3",
     name: "مائنر تھرڈ (کومل گا)",
     semitones: 3,
-    ratio: "6 : 5",
-    ratioExplain: "6 : 5 کا مطلب ہے جب نیچے والا نوٹ 5 بار تھرتھراتا ہے تو اوپر والا 6 بار تھرتھراتا ہے۔ ایک متوازن نسبت جو نرم، پُردرد اور گہرا احساس دیتی ہے۔",
+    ratio: "6 : 5",
+    ratioExplain: "6 : 5 کا مطلب ہے جب نیچے والا نوٹ 5 بار تھرتھراتا ہے تو اوپر والا 6 بار تھرتھراتا ہے۔ ایک متوازن نسبت جو نرم، پُردرد اور گہرا احساس دیتی ہے۔",
     category: "minor",
     mood: "گہرا، گرمجوش، اداس، مٹی سے جڑا اور ذاتی",
     physics: "6:5 کی نسبت اب بھی نہایت ہموار (Consonant) ہے، مگر میجر تھرڈ سے نیچے رہتی ہے — یہی ہر مائنر کارڈ کی جذباتی جان ہے۔",
@@ -61,8 +61,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "M3",
     name: "میجر تھرڈ (شدھ گا)",
     semitones: 4,
-    ratio: "5 : 4",
-    ratioExplain: "5 : 4 کا مطلب ہے جڑ کے 4 چکروں میں اوپر والے سُر کے ٹھیک 5 چکر آتے ہیں۔ چھوٹے صحیح اعداد ہونے کے باعث دونوں سُر مل کر روشن میجر خوشبو بناتے ہیں۔",
+    ratio: "5 : 4",
+    ratioExplain: "5 : 4 کا مطلب ہے جڑ کے 4 چکروں میں اوپر والے سُر کے ٹھیک 5 چکر آتے ہیں۔ چھوٹے صحیح اعداد ہونے کے باعث دونوں سُر مل کر روشن میجر خوشبو بناتے ہیں۔",
     category: "major",
     mood: "روشن، دوستانہ، پُراعتماد، خوشگوار (میجر ٹرائڈ کا دل)",
     physics: "5:4 کی نسبت قدرتی اوورٹون سلسلے میں بالکل نچلے حصے (5ویں جزو) پر خود بخود پیدا ہوتی ہے۔",
@@ -74,8 +74,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "P4",
     name: "پرفیکٹ فورتھ (شدھ ما)",
     semitones: 5,
-    ratio: "4 : 3",
-    ratioExplain: "4 : 3 کا مطلب ہے نیچے والے نوٹ کے 3 چکروں پر اوپر والا 4 چکر لگاتا ہے۔ ہر تیسری موج کی چوٹی پر دونوں دوبارہ ایک ساتھ جڑ جاتے ہیں!",
+    ratio: "4 : 3",
+    ratioExplain: "4 : 3 کا مطلب ہے نیچے والے نوٹ کے 3 چکروں پر اوپر والا 4 چکر لگاتا ہے۔ ہر تیسری موج کی چوٹی پر دونوں دوبارہ ایک ساتھ جڑ جاتے ہیں!",
     category: "pure",
     mood: "بلند آواز پکار، پروقار، کشادہ اور کھلا",
     physics: "آکٹیو کے اندر پرفیکٹ ففتھ کا عکس ہونے کے باعث فورتھ 4:3 کی صاف نسبت رکھتا ہے۔ اکیلا مضبوط لگتا ہے مگر باس کے اوپر اکثر ایک قدم نیچے تھرڈ پر اترنا چاہتا ہے۔",
@@ -87,8 +87,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "TT",
     name: "ٹرائی ٹون (تیور ما / فلیٹ 5th)",
     semitones: 6,
-    ratio: "تقریباً 45 : 32",
-    ratioExplain: "45 : 32 کا مطلب ہے دونوں موجیں مشترکہ نقطے کے لیے ترستی ہیں — وہ 32 اور 45 چکروں کے بعد جا کر ملتی ہیں۔ کان اس کراس کرنٹ کو بجلی جیسا تناؤ محسوس کرتا ہے!",
+    ratio: "تقریباً 45 : 32",
+    ratioExplain: "45 : 32 کا مطلب ہے دونوں موجیں مشترکہ نقطے کے لیے ترستی ہیں — وہ 32 اور 45 چکروں کے بعد جا کر ملتی ہیں۔ کان اس کراس کرنٹ کو بجلی جیسا تناؤ محسوس کرتا ہے!",
     category: "tension",
     mood: "معلق، پُراسرار، برقی، نامکمل",
     physics: "آکٹیو کو عین آدھا (6 سیمی ٹونز) تقسیم کرتا ہے۔ سادہ نسبت نہ ہونے کی وجہ سے ڈومیننٹ سیونتھ (V7) کارڈز کا اصل انجن یہی ہے۔",
@@ -100,8 +100,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "P5",
     name: "پرفیکٹ ففتھ (پا)",
     semitones: 7,
-    ratio: "3 : 2",
-    ratioExplain: "3 : 2 کا مطلب ہے اوپر والا سُر جڑ سے ٹھیک ڈیڑھ گنا (1.5×) تیز تھرتھراتا ہے۔ دو لمبی نچلی موجوں میں تین اوپر والی موجیں بغیر کسی لرزش کے سما جاتی ہیں!",
+    ratio: "3 : 2",
+    ratioExplain: "3 : 2 کا مطلب ہے اوپر والا سُر جڑ سے ٹھیک ڈیڑھ گنا (1.5×) تیز تھرتھراتا ہے۔ دو لمبی نچلی موجوں میں تین اوپر والی موجیں بغیر کسی لرزش کے سما جاتی ہیں!",
     category: "pure",
     mood: "بہادرانہ، طاقتور، مضبوط، شیشے کی طرح صاف (پاور کارڈز کی ریڑھ)",
     physics: "آکٹیو کے بعد موسیقی کی سادہ ترین نسبت 3:2 ہے۔ یہی وجہ ہے کہ ڈسٹارشن والے راک گٹار پر بھی ففتھ کارڈز بالکل صاف گونجتے ہیں۔",
@@ -113,8 +113,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "m6",
     name: "مائنر سکستھ (کومل دھا)",
     semitones: 8,
-    ratio: "8 : 5",
-    ratioExplain: "8 : 5 کا مطلب ہے جڑ کے 5 چکر اوپر والے سُر کے 8 چکروں کے برابر ہیں۔ یہ کشادہ، لہر دار اور ہلکی سی آرزو سے بھرا محسوس ہوتا ہے۔",
+    ratio: "8 : 5",
+    ratioExplain: "8 : 5 کا مطلب ہے جڑ کے 5 چکر اوپر والے سُر کے 8 چکروں کے برابر ہیں۔ یہ کشادہ، لہر دار اور ہلکی سی آرزو سے بھرا محسوس ہوتا ہے۔",
     category: "minor",
     mood: "تڑپ بھرا، ڈرامائی، میٹھا اور اداس، فلمی رومانوی",
     physics: "میجر تھرڈ کا الٹاؤ (8:5)۔ یہ وسیع دھنی پھیلاؤ کو نرم مائنر رنگت کے ساتھ جوڑتا ہے۔",
@@ -126,8 +126,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "M6",
     name: "میجر سکستھ (شدھ دھا)",
     semitones: 9,
-    ratio: "5 : 3",
-    ratioExplain: "5 : 3 کا مطلب ہے جب جڑ 3 بار تھرتھراتی ہے تو اوپر والا سُر 5 بار تھرتھراتا ہے۔ چھوٹے اعداد اس وسیع چھلانگ کو گرمجوش اور گائیکی کے قابل بناتے ہیں۔",
+    ratio: "5 : 3",
+    ratioExplain: "5 : 3 کا مطلب ہے جب جڑ 3 بار تھرتھراتی ہے تو اوپر والا سُر 5 بار تھرتھراتا ہے۔ چھوٹے اعداد اس وسیع چھلانگ کو گرمجوش اور گائیکی کے قابل بناتے ہیں۔",
     category: "major",
     mood: "ہشاش بشاش، دلکش، دیہاتی، خوش آمدید کہنے والا",
     physics: "مائنر تھرڈ سے گہرا رشتہ رکھنے والی 5:3 کی نسبت نہایت ہموار اور گانے میں آسان ہے۔",
@@ -139,8 +139,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "m7",
     name: "مائنر سیونتھ (کومل نی)",
     semitones: 10,
-    ratio: "16 : 9",
-    ratioExplain: "16 : 9 (یا قدرتی سلسلے میں 7 : 4) آکٹیو کی 2:1 رفتار سے ذرا پہلے رک جاتا ہے۔ یہی معمولی کمی بلوز، سول اور فنک کو ان کا پُرسکون جھول دیتی ہے۔",
+    ratio: "16 : 9",
+    ratioExplain: "16 : 9 (یا قدرتی سلسلے میں 7 : 4) آکٹیو کی 2:1 رفتار سے ذرا پہلے رک جاتا ہے۔ یہی معمولی کمی بلوز، سول اور فنک کو ان کا پُرسکون جھول دیتی ہے۔",
     category: "tension",
     mood: "بلوز جیسا، آرام دہ، روح پرور، نیچے کی طرف ہلکی کشش",
     physics: "7ویں قدرتی اوورٹون (7:4) کے طور پر فطری طور پر ملتا ہے۔ سخت لگنے کے بجائے ڈومیننٹ سیونتھ گرووز میں جان ڈالتا ہے۔",
@@ -152,8 +152,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "M7",
     name: "میجر سیونتھ (شدھ نی)",
     semitones: 11,
-    ratio: "15 : 8",
-    ratioExplain: "15 : 8 عین 16 : 8 (2:1 آکٹیو) سے بس ایک باریک سیمی ٹون کم ہے! چونکہ دونوں سُر آکٹیو میں ملتے ملتے رہ جاتے ہیں، ان میں خواب ناک چمک پیدا ہوتی ہے۔",
+    ratio: "15 : 8",
+    ratioExplain: "15 : 8 عین 16 : 8 (2:1 آکٹیو) سے بس ایک باریک سیمی ٹون کم ہے! چونکہ دونوں سُر آکٹیو میں ملتے ملتے رہ جاتے ہیں، ان میں خواب ناک چمک پیدا ہوتی ہے۔",
     category: "tension",
     mood: "خواب ناک اور مخملی (Maj7 کارڈ میں) یا تیز و برقی (اکیلے)",
     physics: "آکٹیو سے صرف ایک سیمی ٹون نیچے (15:8)۔ اکیلا بجے تو چبھتا ہے، مگر میجر ٹرائڈ (Cmaj7) میں گھل کر بہترین جاز گرمائش بن جاتا ہے۔",
@@ -165,8 +165,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "P8",
     name: "پرفیکٹ آکٹیو (تار سپتک)",
     semitones: 12,
-    ratio: "2 : 1",
-    ratioExplain: "2 : 1 کا مطلب ہے اوپر والا سُر نیچے والے سے ٹھیک دگنی تیزی سے تھرتھراتا ہے (نصف طولِ موج)۔ ہر لمبی موج دو چھوٹی موجوں کو سمیٹ لیتی ہے — گویا ایک ہی سُر اونچائی پر!",
+    ratio: "2 : 1",
+    ratioExplain: "2 : 1 کا مطلب ہے اوپر والا سُر نیچے والے سے ٹھیک دگنی تیزی سے تھرتھراتا ہے (نصف طولِ موج)۔ ہر لمبی موج دو چھوٹی موجوں کو سمیٹ لیتی ہے — گویا ایک ہی سُر اونچائی پر!",
     category: "pure",
     mood: "وسعت، صفائی، تکمیل — ایک ہی نوٹ اونچی سطح پر",
     physics: "عین دگنی فریکوئنسی (2:1)۔ جب مرد، خواتین اور بچے «ایک ہی» دھن گاتے ہیں تو وہ قدرتی طور پر آکٹیو کے فاصلے پر گاتے ہیں۔",
@@ -178,8 +178,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "m9",
     name: "مائنر نائنتھ",
     semitones: 13,
-    ratio: "32 : 15",
-    ratioExplain: "32 : 15 کا مطلب ہے اوپر والا نوٹ جڑ کی دگنی رفتار سے ذرا سا تیز چلتا ہے (آکٹیو + مائنر سیکنڈ)۔ یہ غیر ہموار نسبت شعلہ دار اور ڈرامائی کاٹ دیتی ہے۔",
+    ratio: "32 : 15",
+    ratioExplain: "32 : 15 کا مطلب ہے اوپر والا نوٹ جڑ کی دگنی رفتار سے ذرا سا تیز چلتا ہے (آکٹیو + مائنر سیکنڈ)۔ یہ غیر ہموار نسبت شعلہ دار اور ڈرامائی کاٹ دیتی ہے۔",
     category: "tension",
     mood: "اجنبی، ڈرامائی، شدید تناؤ (فلیمنکو اور جاز وائسنگز)",
     physics: "ایک آکٹیو جمع ایک سیمی ٹون۔ زیادہ فاصلہ مائنر سیکنڈ کی قریبی رگڑ کو ذرا نرم کرتا ہے مگر گہری شدت برقرار رکھتا ہے۔",
@@ -191,8 +191,8 @@ const INTERVAL_ENCYCLOPEDIA_UR = [
     symbol: "M9",
     name: "میجر نائنتھ",
     semitones: 14,
-    ratio: "9 : 4",
-    ratioExplain: "9 : 4 کا مطلب ہے جب گہری جڑ 4 چکر لگاتی ہے تو اوپر والا سُر 9 چکر پورا کرتا ہے (دگنی رفتار سے زیادہ)۔ یہ کھلا فاصلہ ہوا دار اور جدید رنگ پیدا کرتا ہے۔",
+    ratio: "9 : 4",
+    ratioExplain: "9 : 4 کا مطلب ہے جب گہری جڑ 4 چکر لگاتی ہے تو اوپر والا سُر 9 چکر پورا کرتا ہے (دگنی رفتار سے زیادہ)۔ یہ کھلا فاصلہ ہوا دار اور جدید رنگ پیدا کرتا ہے۔",
     category: "major",
     mood: "ہوا دار، جدید، تیرتا ہوا اور مخملی (پاپ اور نیو سول رنگ)",
     physics: "ایک آکٹیو جمع میجر سیکنڈ (یا دو جڑے ففتھس: C → G → D)۔ add9 اور maj9 کارڈز میں روشنی بکھیرتا ہے۔",
@@ -241,7 +241,7 @@ const CADENCE_ENCYCLOPEDIA_UR = [
     tag: "معلق تناؤ",
     tagClass: "tag-peach",
     bars: ["I", "IV", "ii", "V"],
-    whyItWorks: "درمیان ہی میں **ڈومیننٹ (V)** پر ٹھہر جانا موسیقی کے کوما یا سوالیہ نشان جیسا ہے: «…ٹھہرو، اصل حصہ اب آتا ہے!» پری کورس میں اس کا استعمال کورس کو دھماکے دار بنا دیتا ہے۔",
+    whyItWorks: "درمیان ہی میں **ڈومیننٹ (V)** پر ٹھہر جانا موسیقی کے کوما یا سوالیہ نشان جیسا ہے: «…⁠ٹھہرو، اصل حصہ اب آتا ہے!» پری کورس میں اس کا استعمال کورس کو دھماکے دار بنا دیتا ہے۔",
     songs: [
       "کلاسیکی سوناٹا تھیمز (موزارٹ، ہائیڈن)",
       "تقریباً ہر پاپ پری کورس جو کورس سے عین پہلے رکتا ہے",
@@ -699,7 +699,7 @@ const KNOWLEDGE_ARTICLES_UR = [
         <div class="article-highlight-box">
           <h4>فوری ثبوت: آپ کا کان پہلے سے سیاق سمجھتا ہے</h4>
           <p>چاہے کلید C میجر ہو یا F میجر، جیسے ہی کلید قائم ہوتی ہے، آپ کا کان خود بخود ڈومیننٹ (<strong>V</strong>) کی تڑپ اور ٹانک (<strong>I</strong>) پر گھر لوٹنے کا سکون محسوس کر لیتا ہے:</p>
-          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ مستند کیڈینس سنیں (I – IV – V7 – I)</button>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ مستند کیڈینس سنیں (I – IV – V7 – I)</button>
         </div>
 
         <h3>مستقل بہتری کا طریقہ (10 منٹ کی عادت)</h3>
@@ -780,16 +780,16 @@ const KNOWLEDGE_ARTICLES_UR = [
           <h4>آواز کی جانچ: متضاد الفاظ براہِ راست سنیں</h4>
           <p>دس سیکنڈ کے لیے تھیوری بھول جائیں — بس دیکھیں ہر جوڑے میں کون سا <strong>روزمرہ احساس</strong> ابھرتا ہے:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-dense">▶ گھنا اور بھرا ہوا</button>
-            <button class="btn-tool" data-play-custom="talk-open">▶ کشادہ اور ہوا دار</button>
+            <button class="btn-tool" data-play-custom="talk-dense">▶ گھنا اور بھرا ہوا</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ کشادہ اور ہوا دار</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-warm">▶ گرم اور نرم گداز</button>
-            <button class="btn-tool" data-play-custom="talk-sharp">▶ چمکدار اور نوکیلا</button>
+            <button class="btn-tool" data-play-custom="talk-warm">▶ گرم اور نرم گداز</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ چمکدار اور نوکیلا</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-drive">▶ آگے بڑھاتا ہوا</button>
-            <button class="btn-tool" data-play-custom="talk-float">▶ تیرتا اور ساکت</button>
+            <button class="btn-tool" data-play-custom="talk-drive">▶ آگے بڑھاتا ہوا</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ تیرتا اور ساکت</button>
           </div>
         </div>
 
@@ -907,7 +907,7 @@ const KNOWLEDGE_ARTICLES_UR = [
         <div class="article-highlight-box">
           <h4>فارمولا ابھی سنیں (C میجر میں: C – G – Am – F):</h4>
           <p>سنیں کہ ہر بار میں جذباتی رنگ کیسے بدلتا ہے:</p>
-          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ پاپ سلسلہ چلائیں (I – V – vi – IV)</button>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ پاپ سلسلہ چلائیں (I – V – vi – IV)</button>
         </div>
 
         <h3>ان چار بارز کے اندر چھپی نفسیات</h3>
@@ -921,7 +921,7 @@ const KNOWLEDGE_ARTICLES_UR = [
         <div class="article-highlight-box">
           <h4>آغاز کا نقطہ گھمانا</h4>
           <p>بہت سے پروڈیوسر یہی چار کارڈز رکھتے ہیں مگر لوپ تیسرے کارڈ (متوازی مائنر: <strong>vi – IV – I – V</strong>) سے شروع کرتے ہیں۔ فوراً پورا ماحول گہرا اور ڈرامائی بن جاتا ہے (جیسے لنکن پارک کا <em>Numb</em>):</p>
-          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ مائنر آغاز لوپ سے موازنہ کریں (vi – IV – I – V)</button>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ مائنر آغاز لوپ سے موازنہ کریں (vi – IV – I – V)</button>
         </div>
       </div>
     `
@@ -946,8 +946,8 @@ const KNOWLEDGE_ARTICLES_UR = [
           میجر اسکیل میں ساتویں درجے (C میجر میں <strong>B</strong>) اور بالائی ٹانک (<strong>C</strong>) کے درمیان صرف ایک سیمی ٹون کا فاصلہ ہوتا ہے۔ C سے B تک اسکیل بجا کر رک جائیں تو کان آخری نوٹ مانگے گا:
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="scale-unresolved">▶ B پر رکتا اسکیل (ادھورا!)</button>
-          <button class="btn-tool" data-play-custom="leading-tone">▶ حل سنیں B → C</button>
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ B پر رکتا اسکیل (ادھورا!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ حل سنیں B → C</button>
         </div>
 
         <h3>2. ٹرائی ٹون کا ملاپ (V7 → I)</h3>
@@ -961,7 +961,7 @@ const KNOWLEDGE_ARTICLES_UR = [
         <div class="article-highlight-box">
           <h4>دونوں رہنما سُروں کو اندر سمٹتے سنیں:</h4>
           <p>پہلے F اور B تیز تناؤ میں گونجتے ہیں، پھر اندر E اور C پر آ کر سکون پا لیتے ہیں:</p>
-          <button class="btn-tool" data-play-custom="tritone-collapse">▶ ٹرائی ٹون کا حل سنیں (F+B → E+C)</button>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ ٹرائی ٹون کا حل سنیں (F+B → E+C)</button>
         </div>
       </div>
     `
@@ -989,8 +989,8 @@ const KNOWLEDGE_ARTICLES_UR = [
         <div class="article-highlight-box">
           <h4>دونوں کا آمنے سامنے موازنہ سنیں:</h4>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="plagal-major">▶ معیاری: C – F – C</button>
-            <button class="btn-tool" data-play-custom="plagal-minor">▶ مائنر چال: C – F – Fm – C</button>
+            <button class="btn-tool" data-play-custom="plagal-major">▶ معیاری: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ مائنر چال: C – F – Fm – C</button>
           </div>
         </div>
 
@@ -1024,8 +1024,8 @@ const KNOWLEDGE_ARTICLES_UR = [
           <h4>مختصر تجربہ: تناؤ کو حل چاہیے</h4>
           <p>پہلے ساکت ہم آہنگی سنیں — پھر رگڑ کو گھر میں ڈھلتے سنیں:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-progression="I,I,I">▶ صرف ساکت ہم آہنگی</button>
-            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ رگڑ ← حل</button>
+            <button class="btn-tool" data-play-progression="I,I,I">▶ صرف ساکت ہم آہنگی</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ رگڑ ← حل</button>
           </div>
         </div>
 
@@ -1043,9 +1043,9 @@ const KNOWLEDGE_ARTICLES_UR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
             <div class="spectrum-sub">آکٹیو (2:1)، پرفیکٹ ففتھ (3:2) اور پرفیکٹ فورتھ (4:3): اتنے صاف کہ گویا ایک آواز بن جائیں — پاور کارڈز، ڈرون اور مضبوط اختتام کے لیے بہترین۔</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="P8">▶ آکٹیو (2:1)</button>
-              <button class="btn-tool" data-play-interval-harm="P5">▶ ففتھ (3:2)</button>
-              <button class="btn-tool" data-play-interval-harm="P4">▶ فورتھ (4:3)</button>
+              <button class="btn-tool" data-play-interval-harm="P8">▶ آکٹیو (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ ففتھ (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ فورتھ (4:3)</button>
             </div>
           </div>
 
@@ -1057,9 +1057,9 @@ const KNOWLEDGE_ARTICLES_UR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">میجر اور مائنر تھرڈز اور سکستھس: اتنا فرق کہ میجر یا مائنر جذبات چمک اٹھیں۔ دلچسپ حقیقت: ابتدائی قرونِ وسطیٰ میں تھرڈز کو تنافر سمجھا جاتا تھا!</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M3">▶ میجر 3rd (5:4)</button>
-              <button class="btn-tool" data-play-interval-harm="m3">▶ مائنر 3rd (6:5)</button>
-              <button class="btn-tool" data-play-interval-harm="M6">▶ میجر 6th (5:3)</button>
+              <button class="btn-tool" data-play-interval-harm="M3">▶ میجر 3rd (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ مائنر 3rd (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ میجر 6th (5:3)</button>
             </div>
           </div>
 
@@ -1071,8 +1071,8 @@ const KNOWLEDGE_ARTICLES_UR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
             <div class="spectrum-sub">میجر سیکنڈ اور مائنر سیونتھ ہلکی حرکت دیتے ہیں — بلوز، آر اینڈ بی اور جاز سیونتھ کارڈز کی جان۔</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M2">▶ میجر 2nd (9:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m7">▶ مائنر 7th (16:9)</button>
+              <button class="btn-tool" data-play-interval-harm="M2">▶ میجر 2nd (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ مائنر 7th (16:9)</button>
             </div>
           </div>
 
@@ -1084,9 +1084,9 @@ const KNOWLEDGE_ARTICLES_UR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
             <div class="spectrum-sub">مائنر سیکنڈ، میجر سیونتھ اور ٹرائی ٹون تیز صوتی دھڑکن پیدا کرتے ہیں — جیسے Jaws کا شارک تھیم یا گھر کھنچنے والا لیڈنگ ٹون۔</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="TT">▶ ٹرائی ٹون (45:32)</button>
-              <button class="btn-tool" data-play-interval-harm="M7">▶ میجر 7th (15:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m2">▶ مائنر 2nd (16:15)</button>
+              <button class="btn-tool" data-play-interval-harm="TT">▶ ٹرائی ٹون (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ میجر 7th (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ مائنر 2nd (16:15)</button>
             </div>
           </div>
         </div>
@@ -1094,7 +1094,7 @@ const KNOWLEDGE_ARTICLES_UR = [
         <h3>2. اندرونی کان میں حیاتیاتی طور پر کیا ہوتا ہے؟</h3>
         <ul class="article-steps-list">
           <li><strong>کریٹیکل بینڈوتھ (کوکلیا):</strong> اندرونی کان کی جھلّی پر فریکوئنسی خلیے ساتھ ساتھ ہوتے ہیں۔ جب دو سُر ہرٹز میں تقریباً 15–20% کے اندر آئیں تو وہ ایک ہی خلیوں کو ہلاتے ہیں — جس سے کھردرا پن محسوس ہوتا ہے۔</li>
-          <li><strong>لو اینڈ گدلا پن (Lower Interval Limit):</strong> گہرے باس میں ہرٹز کا فرق بہت کم ہوتا ہے! <code>C2</code> (65 Hz) اور <code>E2</code> (82 Hz) میں صرف 17 Hz کا فرق ہے — اس لیے میجر تھرڈ بھی وہاں گدلا لگتا ہے، جبکہ درمیانی رجسٹر (<code>C4 + E4</code>) میں بالکل صاف کھل اٹھتا ہے۔</li>
+          <li><strong>لو اینڈ گدلا پن (Lower Interval Limit):</strong> گہرے باس میں ہرٹز کا فرق بہت کم ہوتا ہے! <code>C2</code> (65 Hz) اور <code>E2</code> (82 Hz) میں صرف 17 Hz کا فرق ہے — اس لیے میجر تھرڈ بھی وہاں گدلا لگتا ہے، جبکہ درمیانی رجسٹر (<code>C4 + E4</code>) میں بالکل صاف کھل اٹھتا ہے۔</li>
           <li><strong>اوورٹونز کا ٹکراؤ:</strong> <code>C4 + B4</code> (میجر سیونتھ) میں C4 کا پہلا اوورٹون <code>C5</code> ہے — جو عین <code>B4</code> سے صرف ایک سیمی ٹون اوپر رگڑ پیدا کرتا ہے!</li>
         </ul>
 
@@ -1102,14 +1102,14 @@ const KNOWLEDGE_ARTICLES_UR = [
           <div class="k-compare-box is-peach">
             <h5>تنگ اور کھردرا (نچلا رجسٹر)</h5>
             <p>اندرونی کان کے ایک ہی بینڈ میں دو سُر آپس میں دب جاتے ہیں:</p>
-            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ باس میں میجر 3rd (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ باس میں مائنر 2nd (C2+Db2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ باس میں میجر 3rd (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ باس میں مائنر 2nd (C2+Db2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>کھلا اور صاف (درمیانی / کشادہ)</h5>
             <p>وہی انٹرول اوپر اٹھانے یا پھیلانے پر شیشے جیسا صاف ہو جاتا ہے:</p>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ درمیانی میجر 3rd (C4+E4)</button>
-            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ وسیع فاصلہ (C3+Db5)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ درمیانی میجر 3rd (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ وسیع فاصلہ (C3+Db5)</button>
           </div>
         </div>
 
@@ -1119,11 +1119,11 @@ const KNOWLEDGE_ARTICLES_UR = [
         </p>
 
         <div class="article-highlight-box">
-          <h4>تجربہ: میجر سیونتھ C + B (15 : 8)</h4>
+          <h4>تجربہ: میجر سیونتھ C + B (15 : 8)</h4>
           <p>اکیلے بجانے پر <strong>C4 + B4</strong> تیز چبھتا ہے۔ بیچ میں E4 اور G4 رکھیں (تاکہ <strong>Cmaj7</strong> بنے)، تو اوورٹون سہارا اسے سنہری جاز گرمائش میں بدل دیتا ہے!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="isol-maj7">▶ اکیلا: C4 + B4</button>
-            <button class="btn-tool" data-play-custom="chord-maj7">▶ سیاق میں: Cmaj7 (C–E–G–B)</button>
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ اکیلا: C4 + B4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ سیاق میں: Cmaj7 (C–E–G–B)</button>
           </div>
         </div>
       </div>
@@ -1150,63 +1150,63 @@ const KNOWLEDGE_ARTICLES_UR = [
               <strong>مائنر سیکنڈ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
               <span>Jaws تھیم / Pink Panther</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m2">▶ سنیں</button>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ سنیں</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>میجر سیکنڈ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
               <span>Happy Birthday / Frère Jacques</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M2">▶ سنیں</button>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ سنیں</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>مائنر تھرڈ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
               <span>Seven Nation Army / Greensleeves</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m3">▶ سنیں</button>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ سنیں</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>میجر تھرڈ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
               <span>When the Saints / Morning Has Broken</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M3">▶ سنیں</button>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ سنیں</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>پرفیکٹ فورتھ (P4)</strong>
               <span>Harry Potter / Here Comes the Bride</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P4">▶ سنیں</button>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ سنیں</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>ٹرائی ٹون (TT)</strong>
               <span>The Simpsons / Maria</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="TT">▶ سنیں</button>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ سنیں</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>پرفیکٹ ففتھ (P5)</strong>
               <span>Star Wars / Twinkle, Twinkle, Little Star</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P5">▶ سنیں</button>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ سنیں</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>میجر سکستھ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
               <span>My Bonnie Lies Over the Ocean</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M6">▶ سنیں</button>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ سنیں</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>پرفیکٹ آکٹیو (P8)</strong>
               <span>Somewhere Over the Rainbow</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P8">▶ سنیں</button>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ سنیں</button>
           </div>
         </div>
       </div>
@@ -1236,8 +1236,8 @@ const KNOWLEDGE_ARTICLES_UR = [
           <h4>حیرت انگیز تجربہ: ایک ہی E4 دو بالکل الگ کرداروں میں</h4>
           <p>ایک ہی مطلوبہ سُر <strong>E4</strong> دو بار سنیں — ایک بار C میجر کارڈ کے بعد (پرسکون ٹھہراؤ) اور ایک بار F میجر کارڈ کے بعد (بے چین کھنچاؤ):</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="context-c">▶ C میجر میں E4 (پرسکون Mi)</button>
-            <button class="btn-tool" data-play-custom="context-f">▶ F میجر میں E4 (بے تاب Ti)</button>
+            <button class="btn-tool" data-play-custom="context-c">▶ C میجر میں E4 (پرسکون Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ F میجر میں E4 (بے تاب Ti)</button>
           </div>
         </div>
 
@@ -1264,13 +1264,13 @@ const KNOWLEDGE_ARTICLES_UR = [
 
         <h3>1. مغربی سمجھوتہ: ہم نے پیانو کو ہلکا سا ’’بے سُرا‘‘ کیوں کیا؟</h3>
         <p>
-          خالص صوتیات میں فطری وقفے سادہ عددی تناسب پر گونجتے ہیں (<em>خالص سر بندھی / Just Intonation</em>): خالص پنچم <code>3:2</code> (تقریباً <code>701.96 cents</code>) اور خالص بڑا گندھار <code>5:4</code> (<code>386.31 cents</code>) پر ہوتا ہے۔ مگر اگر بارہ خالص پنچم اوپر تلے رکھیں تو سات آکٹیو اوپر عین اسی مقام پر واپسی نہیں ہوتی — تقریباً <strong>23.5 سینٹس</strong> کا فرق بچ جاتا ہے (<em>پیتھاگورین کوما</em>)۔ مقررہ کلیدوں والے پیانو پر ایک کلید کو بالکل خالص کرنے سے دور کی کلیدیں سخت بے سُری لگنے لگتی ہیں۔
+          خالص صوتیات میں فطری وقفے سادہ عددی تناسب پر گونجتے ہیں (<em>خالص سر بندھی / Just Intonation</em>): خالص پنچم <code>3:2</code> (تقریباً <code>701.96 cents</code>) اور خالص بڑا گندھار <code>5:4</code> (<code>386.31 cents</code>) پر ہوتا ہے۔ مگر اگر بارہ خالص پنچم اوپر تلے رکھیں تو سات آکٹیو اوپر عین اسی مقام پر واپسی نہیں ہوتی — تقریباً <strong>23.5 سینٹس</strong> کا فرق بچ جاتا ہے (<em>پیتھاگورین کوما</em>)۔ مقررہ کلیدوں والے پیانو پر ایک کلید کو بالکل خالص کرنے سے دور کی کلیدیں سخت بے سُری لگنے لگتی ہیں۔
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>مغربی انتخاب (~1700 → آج)</h5>
-            <p>صدیوں کے <em>Well-Tempered</em> تجربات (جیسے باخ کے دور میں، جب ہر کلید کا الگ مزاج تھا) کے بعد مغرب نے <strong>12-Tone Equal Temperament (<code>12-TET</code>)</strong> کو اپنا لیا: ہر نیم سُر حسابی طور پر عین <code>100 cents</code> کا ہوتا ہے۔ کان اس کی ہلکی قیمت ادا کرتا ہے — ہر بڑی تیسری تقریباً <strong>+14 سینٹس</strong> اونچی اور ہر پنچم <strong>−2 سینٹس</strong> تنگ ہوتی ہے — مگر بدلے میں تمام 12 کلیدوں میں آزادانہ انتقال اور کثیر السان کارڈز (<em>عمودی</em> ترتیب) ممکن ہو جاتے ہیں۔</p>
+            <p>صدیوں کے <em>Well-Tempered</em> تجربات (جیسے باخ کے دور میں، جب ہر کلید کا الگ مزاج تھا) کے بعد مغرب نے <strong>12-Tone Equal Temperament (<code>12-TET</code>)</strong> کو اپنا لیا: ہر نیم سُر حسابی طور پر عین <code>100 cents</code> کا ہوتا ہے۔ کان اس کی ہلکی قیمت ادا کرتا ہے — ہر بڑی تیسری تقریباً <strong>+14 سینٹس</strong> اونچی اور ہر پنچم <strong>−2 سینٹس</strong> تنگ ہوتی ہے — مگر بدلے میں تمام 12 کلیدوں میں آزادانہ انتقال اور کثیر السان کارڈز (<em>عمودی</em> ترتیب) ممکن ہو جاتے ہیں۔</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>بہت سی عالمی روایات کا راستہ</h5>
@@ -1282,14 +1282,14 @@ const KNOWLEDGE_ARTICLES_UR = [
           <h4>سمعی تجربہ: خالص فطری ٹرائیاڈ بمقابلہ مغربی 12-TET پیانو</h4>
           <p>پہلے صوتیاتی طور پر خالص میجر ٹرائیاڈ (<code>4:5:6</code> — پنچم <code>3:2</code>، بڑی تیسری <code>5:4</code>) سنیں، اور پھر فوراً بعد برابر تقسیم شدہ <code>12-TET</code> میں وہی کارڈ سنیں۔ دوسری آواز میں ہلکی سی لرزش محسوس کیجیے!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ خالص فطری کارڈ (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ پیانو 12-TET سر بندھی</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ خالص فطری کارڈ (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ پیانو 12-TET سر بندھی</button>
           </div>
         </div>
 
         <h3>2. ’’مائیکروٹونلٹی‘‘ کا اصل مطلب کیا ہے؟ (سینٹس اور کومے)</h3>
         <p>
-          پیانو کے خانوں سے باہر باریک سُروں کو ناپنے کے لیے ماہرینِ صوتیات ہر آکٹیو کو پورے <strong>1,200 سینٹس</strong> میں تقسیم کرتے ہیں۔ مغربی پیانو کا ہر نیم سُر <code>100 cents</code> کے برابر ہے — لیکن ان کے درمیان وسیع کائنات پوشیدہ ہے:
+          پیانو کے خانوں سے باہر باریک سُروں کو ناپنے کے لیے ماہرینِ صوتیات ہر آکٹیو کو پورے <strong>1,200 سینٹس</strong> میں تقسیم کرتے ہیں۔ مغربی پیانو کا ہر نیم سُر <code>100 cents</code> کے برابر ہے — لیکن ان کے درمیان وسیع کائنات پوشیدہ ہے:
         </p>
 
         <div class="physics-fact-grid">
@@ -1299,11 +1299,11 @@ const KNOWLEDGE_ARTICLES_UR = [
           </div>
           <div class="physics-fact-item">
             <strong>چوتھائی اور تین چوتھائی سُر</strong>
-            اصلی <strong>چوتھائی سُر (Quarter-tone)</strong> <code>50 cents</code> کا ہوتا ہے اور غیر جانبدار <strong>تین چوتھائی سُر</strong> <code>150 cents</code> پر ٹھہرتا ہے — جو نہ میجر کی شوخی رکھتا ہے نہ مائنر کی اداسی، بلکہ اپنی الگ کیفیت رکھتا ہے۔
+            اصلی <strong>چوتھائی سُر (Quarter-tone)</strong> <code>50 cents</code> کا ہوتا ہے اور غیر جانبدار <strong>تین چوتھائی سُر</strong> <code>150 cents</code> پر ٹھہرتا ہے — جو نہ میجر کی شوخی رکھتا ہے نہ مائنر کی اداسی، بلکہ اپنی الگ کیفیت رکھتا ہے۔
           </div>
           <div class="physics-fact-item">
             <strong>کوما (~22–24 سینٹس)</strong>
-            ترک مقام نظریے میں ایک پورے سُر کو <strong>9 ہولڈرین کوموں</strong> (ہر ایک ~<code>22.6 ct</code>) میں بانٹا جاتا ہے — یوں فی آکٹیو <strong>53 باریک درجات</strong> بنتے ہیں!
+            ترک مقام نظریے میں ایک پورے سُر کو <strong>9 ہولڈرین کوموں</strong> (ہر ایک ~<code>22.6 ct</code>) میں بانٹا جاتا ہے — یوں فی آکٹیو <strong>53 باریک درجات</strong> بنتے ہیں!
           </div>
           <div class="physics-fact-item">
             <strong>سُر بطور حرکت، نہ کہ محض نقطہ</strong>
@@ -1316,16 +1316,16 @@ const KNOWLEDGE_ARTICLES_UR = [
           مراکش سے قاہرہ، بغداد اور تہران سے استنبول تک کلاسیکی موسیقی کارڈز کی قطاروں میں نہیں بلکہ سُروں کے لطیف سفر میں بستی ہے: عربی <strong>مقامات (Maqamat)</strong>، ترک <strong>مقام لار (Makamlar)</strong> اور ایرانی <strong>دستگاہ (Dastgāh)</strong> (جن میں <em>کورون</em> اور <em>سوری</em> جیسے باریک نشانات استعمال ہوتے ہیں)۔ یہاں سات سُروں کو محض ایک خام اسکیل ماننے کے بجائے 3 سے 5 سُروں کے چھوٹے خلیوں <strong>جِنس (Jins)</strong> کو جوڑا جاتا ہے۔ ہر مقام اپنی سر بندھی، آگے بڑھنے کی چال (<em>سَیر</em>) اور جذباتی اثر خود طے کرتا ہے۔
         </p>
         <p>
-          اس دنیا کی سب سے مشہور علامت <strong>غیر جانبدار وقفے (Neutral Intervals)</strong> ہیں — خصوصاً تقریباً <strong>350 سینٹس</strong> والی <em>نیوٹرل تیسری</em> (جو مغربی مائنر تیسری <code>300 ct</code> اور میجر تیسری <code>400 ct</code> کے عین بیچ میں ہے!)۔ مغربی پیانو پر یہ سُر سرے سے موجود ہی نہیں، مگر بغیر پردوں والے <em>عود</em> اور بانسری نما <em>نے</em> پر صدیوں کی موسیقی کا دل اسی پر دھڑکتا ہے۔
+          اس دنیا کی سب سے مشہور علامت <strong>غیر جانبدار وقفے (Neutral Intervals)</strong> ہیں — خصوصاً تقریباً <strong>350 سینٹس</strong> والی <em>نیوٹرل تیسری</em> (جو مغربی مائنر تیسری <code>300 ct</code> اور میجر تیسری <code>400 ct</code> کے عین بیچ میں ہے!)۔ مغربی پیانو پر یہ سُر سرے سے موجود ہی نہیں، مگر بغیر پردوں والے <em>عود</em> اور بانسری نما <em>نے</em> پر صدیوں کی موسیقی کا دل اسی پر دھڑکتا ہے۔
         </p>
 
         <div class="article-highlight-box">
           <h4>مائیکروٹون تجربہ: تین تیسریوں کا موازنہ (Maqam Rast اور Bayati)</h4>
-          <p>ایک ہی بنیادی سُر پر مغربی میجر تیسری (<code>400 ct</code>)، عربی نیوٹرل تیسری (<code>350 ct</code>) اور مغربی مائنر تیسری (<code>300 ct</code>) سنیں — پھر <strong>مقام راست</strong> اور <strong>مقام بیاتی</strong> کا خاص چوتھائی سُری جھکاؤ ملاحظہ کریں:</p>
+          <p>ایک ہی بنیادی سُر پر مغربی میجر تیسری (<code>400 ct</code>)، عربی نیوٹرل تیسری (<code>350 ct</code>) اور مغربی مائنر تیسری (<code>300 ct</code>) سنیں — پھر <strong>مقام راست</strong> اور <strong>مقام بیاتی</strong> کا خاص چوتھائی سُری جھکاؤ ملاحظہ کریں:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ میجر بمقابلہ نیوٹرل بمقابلہ مائنر</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ مقام راست (350 &amp; 1050 ct)</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ مقام بیاتی (150 ct درجہ)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ میجر بمقابلہ نیوٹرل بمقابلہ مائنر</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ مقام راست (350 &amp; 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ مقام بیاتی (150 ct درجہ)</button>
           </div>
         </div>
 
@@ -1344,29 +1344,29 @@ const KNOWLEDGE_ARTICLES_UR = [
           <h4>سمعی مثال: تانپورے (Sa–Pa) پر راگ بھیرو کی خالص سر بندھی</h4>
           <p>نہایت نیچے <code>Ati-Komal Re</code> اور دھیرے دھیرے <code>Sa</code> پر آ کر ٹھہرنے والی شش سُری اترائی پر توجہ دیجیے:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ راگ بھیرو (تانپورہ + 22 شروتی سر بندھی)</button>
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ راگ بھیرو (تانپورہ + 22 شروتی سر بندھی)</button>
           </div>
         </div>
 
         <h3>5. انڈونیشیا (جاوا اور بالی): گیملان، سلیندرو، پیلوگ اور اومباک</h3>
         <p>
-          مغربی موسیقی کے تصورات کو جتنی جرات سے انڈونیشیا کے کانسی کے آرکسٹرا <strong>گیملان (Gamelan)</strong> چیلنج کرتے ہیں، شاید ہی کوئی اور روایت کرتی ہو۔ یہاں <code>A = 440 Hz</code> جیسا کوئی عالمی معیار نہیں: <strong>ہر بڑے گیملان آرکسٹرا کی اپنی منفرد، ذاتی سر بندھی ہوتی ہے!</strong> اسی لیے دو الگ گیملان مجموعے عموماً یکجا نہیں بجا سکتے — ہر آرکسٹرا اپنی الگ آواز کی شخصیت سنبھال کر رکھتا ہے۔
+          مغربی موسیقی کے تصورات کو جتنی جرات سے انڈونیشیا کے کانسی کے آرکسٹرا <strong>گیملان (Gamelan)</strong> چیلنج کرتے ہیں، شاید ہی کوئی اور روایت کرتی ہو۔ یہاں <code>A = 440 Hz</code> جیسا کوئی عالمی معیار نہیں: <strong>ہر بڑے گیملان آرکسٹرا کی اپنی منفرد، ذاتی سر بندھی ہوتی ہے!</strong> اسی لیے دو الگ گیملان مجموعے عموماً یکجا نہیں بجا سکتے — ہر آرکسٹرا اپنی الگ آواز کی شخصیت سنبھال کر رکھتا ہے۔
         </p>
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
             <h5>سلیندرو (Sléndro): 5 تقریباً برابر قدم</h5>
-            <p>آکٹیو کو 12 حصوں کے بجائے تقریباً <strong>5 بڑے برابر وقفوں</strong> (ہر ایک ~<code>240 cents</code>) میں تقسیم کیا جاتا ہے۔ خالص سلیندرو میں نہ مغربی میجر تیسری ملتی ہے اور نہ خالص چوتھی یا پنچم — کان مغربی کارڈز کی توقع خود بخود چھوڑ دیتا ہے۔</p>
+            <p>آکٹیو کو 12 حصوں کے بجائے تقریباً <strong>5 بڑے برابر وقفوں</strong> (ہر ایک ~<code>240 cents</code>) میں تقسیم کیا جاتا ہے۔ خالص سلیندرو میں نہ مغربی میجر تیسری ملتی ہے اور نہ خالص چوتھی یا پنچم — کان مغربی کارڈز کی توقع خود بخود چھوڑ دیتا ہے۔</p>
           </div>
           <div class="k-compare-box is-peach">
             <h5>پیلوگ (Pélog) اور اومباک (سمندری لہر)</h5>
-            <p><strong>پیلوگ</strong> 7 غیر متناسب سُروں پر مشتمل ہے جن سے 5 سُری راگ نما موڈ نکالے جاتے ہیں۔ بالی میں دھاتی ساز جوڑوں کی صورت سر ہوتے ہیں: ایک ہلکا نیچا (<em>Pengumbang</em>) اور اس کا ساتھی تقریباً <strong>5–8 Hz اونچا</strong> (<em>Pengisep</em>)۔ اکٹھے بجنے پر <strong>اومباک (Ombak)</strong> یعنی ’’سمندری لہر‘‘ کی جھلملاتی گونج پیدا ہوتی ہے — جسے غلطی نہیں بلکہ آرکسٹرا کی روح سمجھا جاتا ہے۔</p>
+            <p><strong>پیلوگ</strong> 7 غیر متناسب سُروں پر مشتمل ہے جن سے 5 سُری راگ نما موڈ نکالے جاتے ہیں۔ بالی میں دھاتی ساز جوڑوں کی صورت سر ہوتے ہیں: ایک ہلکا نیچا (<em>Pengumbang</em>) اور اس کا ساتھی تقریباً <strong>5–8 Hz اونچا</strong> (<em>Pengisep</em>)۔ اکٹھے بجنے پر <strong>اومباک (Ombak)</strong> یعنی ’’سمندری لہر‘‘ کی جھلملاتی گونج پیدا ہوتی ہے — جسے غلطی نہیں بلکہ آرکسٹرا کی روح سمجھا جاتا ہے۔</p>
           </div>
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ سلیندرو اسکیل (~240 ct متوازن قدم)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ بالی کا اومباک تھرتھراہٹ (~7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ سلیندرو اسکیل (~240 ct متوازن قدم)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ بالی کا اومباک تھرتھراہٹ (~7 Hz)</button>
         </div>
 
         <h3>6. ذیلی صحارا افریقہ اور مشرقی ایشیا: پولی ردم، بلیو نوٹس اور خاموشی کا فن</h3>
@@ -1377,7 +1377,7 @@ const KNOWLEDGE_ARTICLES_UR = [
         </ul>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8 بیل ٹائم لائن + 4 بمقابلہ 3 پولی ردم</button>
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8 بیل ٹائم لائن + 4 بمقابلہ 3 پولی ردم</button>
         </div>
 
         <h3>7. عالمی موازنے کے چار ستون — اور آپ کے کان کو فائدہ</h3>
@@ -1385,7 +1385,7 @@ const KNOWLEDGE_ARTICLES_UR = [
           <div class="song-cheat-row">
             <div>
               <strong>1. سُروں کا ذخیرہ اور سر بندھی</strong>
-              <span>مغرب: 100 سینٹ کے 12 مقررہ قدم (<code>12-TET</code>)۔ دنیا: 5 سُری سلیندرو (~240 ct)، 22 شروتیاں، 53 کومے والا مقام یا لچکدار گائیکی مراکز۔</span>
+              <span>مغرب: 100 سینٹ کے 12 مقررہ قدم (<code>12-TET</code>)۔ دنیا: 5 سُری سلیندرو (~240 ct)، 22 شروتیاں، 53 کومے والا مقام یا لچکدار گائیکی مراکز۔</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -1459,7 +1459,7 @@ const KNOWLEDGE_ARTICLES_UR = [
             <li><strong>فلیٹ (♭) کے لیے:</strong> <em>آخری سے پہلے والا فلیٹ</em> خود میجر کلید کا نام ہوتا ہے! (مثال: 3 فلیٹ = B♭، <strong>E♭</strong>، A♭ → <strong>E♭ میجر</strong>۔ صرف 1♭ = <strong>F میجر</strong> الگ یاد رکھیں)۔</li>
             <li><strong>متعلقہ مائنر کلید:</strong> میجر بنیادی سُر سے <strong>3 نیم سُر (مائنر تھرڈ) نیچے</strong> اتریں (C میجر → A مائنر، G میجر → E مائنر)۔</li>
           </ul>
-          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ انٹرایکٹو دائرہ خمس کھولیں</button>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ انٹرایکٹو دائرہ خمس کھولیں</button>
         </div>
 
         <h3>2. اسٹاف کی لکیریں اور خانے (Treble، Bass اور Alto کلیف)</h3>
@@ -1521,28 +1521,28 @@ const KNOWLEDGE_ARTICLES_UR = [
               <strong>مائنر سیکنڈ (1 نیم سُر) اور میجر سیکنڈ (2 نیم سُر)</strong>
               <span>• <strong>مائنر سیکنڈ:</strong> اوپر <em>Jaws (Theme)</em> / نیچے <em>Für Elise</em>۔<br>• <strong>میجر سیکنڈ:</strong> <em>Happy Birthday</em> (سُر 2→3) یا <em>Frère Jacques</em>۔</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="1">▶ m2</button>
+            <button class="btn-tool" data-play-int-asc="1">▶ m2</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>مائنر تھرڈ (3 نیم سُر) اور میجر تھرڈ (4 نیم سُر)</strong>
               <span>• <strong>مائنر تھرڈ:</strong> اوپر <em>Greensleeves</em> / نیچے <em>Hey Jude</em>۔<br>• <strong>میجر تھرڈ:</strong> اوپر <em>Oh When the Saints</em> / نیچے <em>Summertime</em>۔</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="4">▶ M3</button>
+            <button class="btn-tool" data-play-int-asc="4">▶ M3</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>پرفیکٹ فورتھ (5 نیم سُر) اور ٹرائیٹون (6 نیم سُر)</strong>
               <span>• <strong>پرفیکٹ فورتھ:</strong> <em>Here Comes the Bride</em> یا <em>Amazing Grace</em>۔<br>• <strong>ٹرائیٹون:</strong> <em>The Simpsons</em> یا <em>Maria (West Side Story)</em>۔</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="6">▶ ٹرائیٹون</button>
+            <button class="btn-tool" data-play-int-asc="6">▶ ٹرائیٹون</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>پرفیکٹ ففتھ (7 نیم سُر)، میجر سکستھ (9 نیم سُر) اور آکٹیو (12 نیم سُر)</strong>
               <span>• <strong>پرفیکٹ ففتھ:</strong> <em>Star Wars (Main Title)</em> یا <em>Twinkle, Twinkle, Little Star</em>۔<br>• <strong>میجر سکستھ:</strong> <em>My Bonnie Lies Over the Ocean</em>۔<br>• <strong>آکٹیو:</strong> <em>Somewhere Over the Rainbow</em>۔</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
+            <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
           </div>
         </div>
 
@@ -1618,14 +1618,14 @@ const KNOWLEDGE_ARTICLES_UR = [
               <strong>1 · 4 · 5 — تین میجر کورڈز (ٹانک، سب ڈومیننٹ، ڈومیننٹ)</strong>
               <span>بغیر علامت کے: C میجر میں یہ <strong>C (1)</strong>، <strong>F (4)</strong> اور <strong>G (5)</strong> ہیں۔</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>2- · 3- · 6- — تین مائنر کورڈز</strong>
               <span>مائنس (<strong>-</strong>) یا <strong>m</strong> مائنر کی علامت ہے: C میجر میں <strong>Dm (2-)</strong>، <strong>Em (3-)</strong> اور <strong>Am (6-)</strong>۔</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
           </div>
           <div class="song-cheat-row">
             <div>
@@ -1692,8 +1692,8 @@ const KNOWLEDGE_ARTICLES_UR = [
           <p>
             <strong>نیش وِل نمبر سسٹم ٹول</strong> کھول کر تمام 12 کیز اور کورڈز سنیں، اور علیحدہ <strong>کیپو ٹرانسلیٹر</strong> میں اصل کی، فریٹ اور گٹار شیپس کو فوراً تبدیل کریں:
           </p>
-          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ نیش وِل ٹول کھولیں</button>
-          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ کیپو ٹرانسلیٹر کھولیں</button>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ نیش وِل ٹول کھولیں</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ کیپو ٹرانسلیٹر کھولیں</button>
         </div>
       </div>
     `
@@ -1759,8 +1759,8 @@ const KNOWLEDGE_ARTICLES_UR = [
           <h4>سننے کا امتحان: ایک عام الجھن</h4>
           <p>چھوٹا اور بڑا سکستھ صرف آدھے سُر کا فرق رکھتے ہیں۔ دونوں کو یکے بعد دیگرے سنیں اور رنگ پر دھیان دیں: نرم اور اداس – یا کھلا اور روشن؟</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-int-asc="8">▶ چھوٹا سکستھ</button>
-            <button class="btn-tool" data-play-int-asc="9">▶ بڑا سکستھ</button>
+            <button class="btn-tool" data-play-int-asc="8">▶ چھوٹا سکستھ</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ بڑا سکستھ</button>
           </div>
         </div>
 
@@ -1798,32 +1798,32 @@ const KNOWLEDGE_ARTICLES_UR = [
             <h5>لِڈین = میجر مع #4</h5>
             <p>بڑھا ہوا فورتھ میجر کو زمین سے اٹھا دیتا ہے: تیرتا ہوا، مسحور، فلمی۔ جان ولیمز کی فلمی موسیقی، <em>دی سمپسنز</em> کے آغاز اور جو سیٹریانی میں عام ہے۔</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="lydian">▶ خاص موڑ</button>
-              <button class="btn-tool" data-play-mode-vamp="lydian">▶ جھولا I – II</button>
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ خاص موڑ</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ جھولا I – II</button>
             </div>
           </div>
           <div class="k-compare-box is-sage">
             <h5>مکسولیڈین = میجر مع b7</h5>
             <p>چھوٹا سیونتھ میجر کو زمینی، بے فکر اور راک جیسا بناتا ہے – بے چین لیڈنگ ٹون کے بغیر۔ آپ اسے <em>«Sweet Home Alabama»</em>، <em>«Norwegian Wood»</em> اور بے شمار راک و فوک رفز میں سنتے ہیں۔</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ خاص موڑ</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ جھولا I – bVII</button>
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ خاص موڑ</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ جھولا I – bVII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>ڈورین = مائنر مع ♮6</h5>
             <p>بڑا سکستھ مائنر کو روشن کرتا ہے: پُرسکون، گروووی، تھوڑا امید بھرا۔ <em>«Oye Como Va»</em>، مائلز ڈیوس کا <em>«So What»</em> اور <em>«Scarborough Fair»</em> اسی سے زندہ ہیں۔</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="dorian">▶ خاص موڑ</button>
-              <button class="btn-tool" data-play-mode-vamp="dorian">▶ جھولا i – IV</button>
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ خاص موڑ</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ جھولا i – IV</button>
             </div>
           </div>
           <div class="k-compare-box is-peach">
             <h5>فریجین = مائنر مع b2</h5>
             <p>ٹانک کے بالکل اوپر چھوٹا سیکنڈ تاریک، ہسپانوی اور خطرناک لگتا ہے – فلامینکو اور میٹل رفز اسے پسند کرتے ہیں۔</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="phrygian">▶ خاص موڑ</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ جھولا i – bII</button>
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ خاص موڑ</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ جھولا i – bII</button>
             </div>
           </div>
         </div>
@@ -1832,23 +1832,23 @@ const KNOWLEDGE_ARTICLES_UR = [
         <p>سب سے زیادہ الجھن ان دو موڈز میں ہوتی ہے جو صرف ایک سُر سے مختلف ہوں۔ جوڑوں کو یکے بعد دیگرے سنیں، ہمیشہ C سے:</p>
         <p><strong>آئیونین ↔ لِڈین:</strong> صرف فورتھ (F یا F#)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ C آئیونین</button>
-          <button class="btn-tool" data-play-mode-scale="lydian">▶ C لِڈین</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C آئیونین</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C لِڈین</button>
         </div>
         <p><strong>آئیونین ↔ مکسولیڈین:</strong> صرف سیونتھ (B یا Bb)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ C آئیونین</button>
-          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C مکسولیڈین</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C آئیونین</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C مکسولیڈین</button>
         </div>
         <p><strong>ایولین ↔ ڈورین:</strong> صرف سکستھ (Ab یا A)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C ایولین</button>
-          <button class="btn-tool" data-play-mode-scale="dorian">▶ C ڈورین</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C ایولین</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C ڈورین</button>
         </div>
         <p><strong>ایولین ↔ فریجین:</strong> صرف سیکنڈ (D یا Db)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C ایولین</button>
-          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C فریجین</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C ایولین</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C فریجین</button>
         </div>
 
         <h3>روشن سے تاریک تک</h3>
@@ -1856,7 +1856,7 @@ const KNOWLEDGE_ARTICLES_UR = [
           اگر آپ ساتوں موڈز کو اس ترتیب سے رکھیں کہ لِڈین کے مقابلے میں کتنے سُر نیچے کیے گئے ہیں، تو روشن ترین سے تاریک ترین آواز تک ایک سیڑھی بنتی ہے: <strong>لِڈین ← آئیونین ← مکسولیڈین ← ڈورین ← ایولین ← فریجین ← لوکرین</strong>۔ ہر قدم ٹھیک ایک سُر نیچے کرتا ہے۔ لوکرین سب سے نیچے ہے: گھٹے ہوئے ففتھ کی وجہ سے اس کا کوئی مستحکم بنیادی کورڈ نہیں، اور یہ تقریباً صرف میٹل اور جاز میں ملتا ہے۔
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="modes">موڈز کی رہنمائی کی طرف →</button>
+          <button class="btn-tool" data-jump-ref="modes">موڈز کی رہنمائی کی طرف →</button>
         </div>
 
         <div class="article-highlight-box">
@@ -1880,19 +1880,19 @@ const KNOWLEDGE_ARTICLES_UR = [
     render: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">فریکوئنسیاں سننا</span>
-        <h2>20 Hz سے 20 kHz تک کا نقشہ</h2>
+        <h2>20 Hz سے 20 kHz تک کا نقشہ</h2>
         <p class="article-lead">
-          اسٹوڈیو میں تقریباً کوئی نہیں کہتا: «براہ کرم 2.5 kHz پر 3 dB بڑھا دیں۔» بلکہ کہا جاتا ہے: «گٹار میں تیزی کی کمی ہے»، «مکس دھندلا ہے» یا «آواز کو تھوڑی ہوا دیں»۔ ان تصویروں کے پیچھے کافی واضح فریکوئنسی رینجز ہوتی ہیں۔ انہیں جان کر آپ مکس کے مشورے فوراً سمجھ جاتے ہیں – اور پروڈکشن مشقوں میں بینڈز جلدی پہچانتے ہیں۔
+          اسٹوڈیو میں تقریباً کوئی نہیں کہتا: «براہ کرم 2.5 kHz پر 3 dB بڑھا دیں۔» بلکہ کہا جاتا ہے: «گٹار میں تیزی کی کمی ہے»، «مکس دھندلا ہے» یا «آواز کو تھوڑی ہوا دیں»۔ ان تصویروں کے پیچھے کافی واضح فریکوئنسی رینجز ہوتی ہیں۔ انہیں جان کر آپ مکس کے مشورے فوراً سمجھ جاتے ہیں – اور پروڈکشن مشقوں میں بینڈز جلدی پہچانتے ہیں۔
         </p>
 
         <p>
-          ہمارا کان تقریباً 20 Hz سے 20 kHz تک سنتا ہے، اور اوپری حد عمر کے ساتھ کم ہوتی جاتی ہے۔ چونکہ ہم سُر کی بلندی کو تناسب میں محسوس کرتے ہیں نہ کہ سیدھی لکیر میں، فریکوئنسی کا ہر دُگنا ہونا ایک آکٹیو ہے: 63 ← 125 ← 250 ← 500 Hz کان کو برابر قدم لگتے ہیں، حالانکہ اعداد کی چھلانگ بڑھتی جاتی ہے۔
+          ہمارا کان تقریباً 20 Hz سے 20 kHz تک سنتا ہے، اور اوپری حد عمر کے ساتھ کم ہوتی جاتی ہے۔ چونکہ ہم سُر کی بلندی کو تناسب میں محسوس کرتے ہیں نہ کہ سیدھی لکیر میں، فریکوئنسی کا ہر دُگنا ہونا ایک آکٹیو ہے: 63 ← 125 ← 250 ← 500 Hz کان کو برابر قدم لگتے ہیں، حالانکہ اعداد کی چھلانگ بڑھتی جاتی ہے۔
         </p>
 
         <div class="article-highlight-box">
           <h4>سننے کا امتحان: پورے اسپیکٹرم میں ایک بار</h4>
-          <p>ایک سائن ٹون 63 Hz سے 12 kHz تک آکٹیو در آکٹیو چلتا ہے۔ سب سے گہرے باس اور سب سے اونچے سُروں کے لیے اچھے ہیڈفون چاہییں – فون کے اسپیکر انہیں مشکل سے بجاتے ہیں۔ آہستہ آواز سے شروع کریں!</p>
-          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ سائن سفر 63 Hz ← 12 kHz</button>
+          <p>ایک سائن ٹون 63 Hz سے 12 kHz تک آکٹیو در آکٹیو چلتا ہے۔ سب سے گہرے باس اور سب سے اونچے سُروں کے لیے اچھے ہیڈفون چاہییں – فون کے اسپیکر انہیں مشکل سے بجاتے ہیں۔ آہستہ آواز سے شروع کریں!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ سائن سفر 63 Hz ← 12 kHz</button>
         </div>
 
         <h3>بینڈز اور ان کے عرفی نام</h3>
@@ -1921,7 +1921,7 @@ const KNOWLEDGE_ARTICLES_UR = [
           </div>
           <div class="k-compare-box is-peach">
             <h5>اونچے سُر: چمک اور ہوا</h5>
-            <p>6–8 kHz کے آس پاس سیٹی جیسی آوازیں اور جھانجھ ہوتے ہیں (زیادہ: تیز اور سنسناتی)، اس سے اوپر چمک اور «ہوا» جو مکس کو کھلا اور نفیس بناتی ہے۔</p>
+            <p>6–8 kHz کے آس پاس سیٹی جیسی آوازیں اور جھانجھ ہوتے ہیں (زیادہ: تیز اور سنسناتی)، اس سے اوپر چمک اور «ہوا» جو مکس کو کھلا اور نفیس بناتی ہے۔</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
           </div>
         </div>
@@ -1939,7 +1939,7 @@ const KNOWLEDGE_ARTICLES_UR = [
           فریکوئنسی کی مشق کم آواز میں سب سے اچھی ہوتی ہے۔ زیادہ آواز میں باس اور اونچے سُر اصل سے زیادہ بلند لگتے ہیں اور کان جلدی تھک جاتا ہے۔ آواز اتنی رکھیں کہ ساتھ میں عام بات چیت ہو سکے، اور ہر 20–30 منٹ بعد وقفہ لیں۔
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="production">پروڈکشن رہنمائی کی طرف →</button>
+          <button class="btn-tool" data-jump-ref="production">پروڈکشن رہنمائی کی طرف →</button>
         </div>
       </div>
     `
@@ -1961,10 +1961,10 @@ const KNOWLEDGE_ARTICLES_UR = [
 
         <h3>خالص وقفے: سادہ تناسب</h3>
         <p>
-          جب دو سُر ساتھ مل کر خاص طور پر پُرسکون لگتے ہیں، تو ان کی فریکوئنسیاں ایک سادہ تناسب بناتی ہیں: آکٹیو <strong>2 : 1</strong>، ففتھ <strong>3 : 2</strong>، بڑا تھرڈ <strong>5 : 4</strong>۔ تب ان کے اوورٹونز بالکل ملتے ہیں اور کچھ نہیں لرزتا۔
+          جب دو سُر ساتھ مل کر خاص طور پر پُرسکون لگتے ہیں، تو ان کی فریکوئنسیاں ایک سادہ تناسب بناتی ہیں: آکٹیو <strong>2 : 1</strong>، ففتھ <strong>3 : 2</strong>، بڑا تھرڈ <strong>5 : 4</strong>۔ تب ان کے اوورٹونز بالکل ملتے ہیں اور کچھ نہیں لرزتا۔
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-article-link="art-physics-waves">مضمون «ہم آہنگی اور بے آہنگی» کی طرف →</button>
+          <button class="btn-tool" data-open-article-link="art-physics-waves">مضمون «ہم آہنگی اور بے آہنگی» کی طرف →</button>
         </div>
 
         <h3>مسئلہ: بارہ ففتھ پورے نہیں بیٹھتے</h3>
@@ -1975,8 +1975,8 @@ const KNOWLEDGE_ARTICLES_UR = [
           <h4>سننے کا امتحان: کوما</h4>
           <p>پہلے عام C، پھر دونوں ایک ساتھ: بارہ خالص ففتھ کے آخر والا C (ابتدائی آکٹیو میں واپس لایا گیا) اصل C کے ساتھ۔ یہ لرزش وہ فرق ہے جسے نظام میں کہیں غائب ہونا ہے۔</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ اصل C</button>
-            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ ففتھ والا C + اصل C</button>
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ اصل C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ ففتھ والا C + اصل C</button>
           </div>
         </div>
 
@@ -1991,12 +1991,12 @@ const KNOWLEDGE_ARTICLES_UR = [
           <h4>سننے کا امتحان: خالص بمقابلہ مساوی</h4>
           <p>ٹیمپرڈ تھرڈ میں تیز پھڑپھڑاہٹ پر دھیان دیں – خالص تھرڈ میں آواز ٹھہری رہتی ہے۔ ففتھ میں فرق بہت کم ہے۔</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ خالص بڑا تھرڈ (5 : 4)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ ٹیمپرڈ بڑا تھرڈ</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ خالص بڑا تھرڈ (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ ٹیمپرڈ بڑا تھرڈ</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ خالص ففتھ (3 : 2)</button>
-            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ ٹیمپرڈ ففتھ</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ خالص ففتھ (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ ٹیمپرڈ ففتھ</button>
           </div>
         </div>
 
@@ -2021,10 +2021,10 @@ const KNOWLEDGE_ARTICLES_UR = [
           <li><strong>مساوی:</strong> بنیادی ترتیب۔ ہر تار مساوی ٹیمپرامنٹ میں اپنے سُر پر ٹیون ہوتا ہے۔</li>
           <li><strong>سویٹنڈ (گٹار، «انٹونیشن» میں):</strong> فریٹس مساوی ٹیوننگ کے حساب سے لگے ہوتے ہیں، مگر دباتے وقت تار کا تناؤ اور انگلی کا دباؤ کئی سُروں کو ذرا اونچا کر دیتا ہے۔ اس لیے سویٹنڈ زیادہ تر تاروں کو 0.5 سے 2 سینٹ سے کچھ زیادہ نیچا ٹیون کرتا ہے، جبکہ B تار حوالہ رہتا ہے۔ پہلی پوزیشن کے کھلے کورڈز یوں زیادہ بھرپور لگتے ہیں۔</li>
           <li><strong>Railsback (پیانو، «اسٹریچ» میں):</strong> پیانو کے تار سخت ہوتے ہیں، اس لیے ان کے اوورٹونز ذرا اونچے ہوتے ہیں۔ ٹیونر اس لیے آکٹیو کو کھینچتے ہیں: باس نیچے، اونچے سُر اوپر – کناروں پر 30 سینٹ تک۔ یہ خم طبیعیات دان O. L. Railsback کے نام پر ہے۔</li>
-          <li><strong>کنسرٹ پِچ:</strong> A کے لیے 440 Hz بین الاقوامی معیار ہے۔ کئی آرکیسٹرا ذرا اونچا، 442 یا 443 Hz پر ٹیون کرتے ہیں، باروک گروپ اکثر نیچے، 415 Hz پر۔ ٹیونر میں آپ اسے A سلائیڈر سے سیٹ کرتے ہیں۔</li>
+          <li><strong>کنسرٹ پِچ:</strong> A کے لیے 440 Hz بین الاقوامی معیار ہے۔ کئی آرکیسٹرا ذرا اونچا، 442 یا 443 Hz پر ٹیون کرتے ہیں، باروک گروپ اکثر نیچے، 415 Hz پر۔ ٹیونر میں آپ اسے A سلائیڈر سے سیٹ کرتے ہیں۔</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-tuner>ٹیونر کھولیں →</button>
+          <button class="btn-tool" data-open-tuner>ٹیونر کھولیں →</button>
         </div>
       </div>
     `
@@ -2032,14 +2032,14 @@ const KNOWLEDGE_ARTICLES_UR = [
 ];
 
 const PHYSICS_WAVE_EXPLANATIONS_UR = {
-  "2,1": "<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔",
-  "3,2": "<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔",
-  "4,3": "<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔",
-  "5,4": "<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کارڈز کی گرم آواز ہے۔",
-  "6,5": "<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔",
-  "5,3": "<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔",
-  "45,32": "<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!",
-  "16,15": "<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"
+  "2,1": "<strong>آکٹیو (2 : 1):</strong> بنیادی سُر کی 2 لمبی سبز موجوں میں عین <strong>4 آدھی لمبائی کی نارنجی موجیں</strong> سما جاتی ہیں۔ ٹریک 3 میں مجموعی تصویر ہر ڈیش لائن پر بالکل ویسی ہی دہرائی جاتی ہے — اسی لیے دونوں سُر تقریباً ایک لگتے ہیں۔",
+  "3,2": "<strong>پرفیکٹ ففتھ (3 : 2):</strong> جب بنیادی سُر 2 لمبی سبز موجیں مکمل کرتا ہے تو اوپر والا سُر عین <strong>3 نارنجی موجیں</strong> بناتا ہے۔ ہر 2 چکروں پر دونوں صاف ملتے ہیں — مضبوط، کھلا اور بھرا ہوا۔",
+  "4,3": "<strong>پرفیکٹ فورتھ (4 : 3):</strong> 3 سبز چکروں کا میل ٹھیک 4 نارنجی چکروں سے ہوتا ہے، پھر پورا نمونہ ایک ساتھ دوبارہ شروع ہو جاتا ہے۔",
+  "5,4": "<strong>میجر تھرڈ (5 : 4):</strong> 4 سبز اور 5 نارنجی چکر۔ ٹریک 3 میں نرم اور گول موج بنتی ہے — یہی میجر کارڈز کی گرم آواز ہے۔",
+  "6,5": "<strong>مائنر تھرڈ (6 : 5):</strong> 5 سبز موجیں بمقابلہ 6 نارنجی: میجر تھرڈ سے ذرا قریب گُتھی ہوئی حرکت، جو مائنر کو جذباتی رنگ دیتی ہے۔",
+  "5,3": "<strong>میجر سکستھ (5 : 3):</strong> نسبت 1.67 : 1 — مائنر تھرڈ کا الٹ۔ کشادہ، غنائی اور متوازن۔",
+  "45,32": "<strong>ٹرائی ٹون (45 : 32):</strong> نارنجی چوٹیاں سبز گرِڈ پر کہیں فٹ نہیں بیٹھتیں — ٹریک 3 دیکھیں: تناؤ سے بھری نوکیلی اور بے چین لہر!",
+  "16,15": "<strong>مائنر سیکنڈ (16 : 15):</strong> دونوں موجوں کی رفتار تقریباً ایک جیسی ہے مگر وہ آہستہ آہستہ سرکتی ہیں — اسی سے ٹریک 3 میں موٹے اور پتلے ابھار (دھڑکن) بنتے ہیں۔"
 };
 
 const PHYSICS_OVERTONES_UR = [
@@ -2094,11 +2094,11 @@ function renderPhysicsReferenceHTML_UR() {
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
           <strong>ہرٹز (Hz) = لرزنے کی رفتار</strong>
-          <span><code>65 Hz</code> (نیچا <code>C2</code>) فی سیکنڈ 65 بار لرزتا ہے — کمرے میں <strong>5.24 میٹر</strong> لمبی لہر! <code>440 Hz</code> (<code>A4</code>) صرف <strong>78 سینٹی میٹر</strong> رہ جاتی ہے۔</span>
+          <span><code>65 Hz</code> (نیچا <code>C2</code>) فی سیکنڈ 65 بار لرزتا ہے — کمرے میں <strong>5.24 میٹر</strong> لمبی لہر! <code>440 Hz</code> (<code>A4</code>) صرف <strong>78 سینٹی میٹر</strong> رہ جاتی ہے۔</span>
         </div>
         <div class="physics-fact-chip">
           <strong>آکٹیو = دوگنی رفتار</strong>
-          <span>آپ کا کان نسبتیں محسوس کرتا ہے: <code>220 → 440 Hz</code> (+220 Hz) اور <code>440 → 880 Hz</code> (+440 Hz) بالکل یکساں فاصلہ محسوس ہوتے ہیں — 2:1!</span>
+          <span>آپ کا کان نسبتیں محسوس کرتا ہے: <code>220 → 440 Hz</code> (+220 Hz) اور <code>440 → 880 Hz</code> (+440 Hz) بالکل یکساں فاصلہ محسوس ہوتے ہیں — 2:1!</span>
         </div>
         <div class="physics-fact-chip">
           <strong>ایمپلی ٹیوڈ = آواز کا والیوم</strong>
@@ -2111,12 +2111,12 @@ function renderPhysicsReferenceHTML_UR() {
       </div>
 
       <div class="k-meta-box">
-        <strong>خود سنیں – آکٹیو کی چھلانگ اور C4 (261.6 Hz) پر موجوں کی شکلیں:</strong>
+        <strong>خود سنیں – آکٹیو کی چھلانگ اور C4 (261.6 Hz) پر موجوں کی شکلیں:</strong>
         <div class="k-btn-row" style="margin-top:0.35rem;">
-          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ خالص سائن ویو</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ مثلث (زیادہ نرم)</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ آرا دندانہ (تیز / بھرپور)</button>
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ خالص سائن ویو</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ مثلث (زیادہ نرم)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ آرا دندانہ (تیز / بھرپور)</button>
         </div>
       </div>
     </article>
@@ -2124,7 +2124,7 @@ function renderPhysicsReferenceHTML_UR() {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">2. فریکوئنسی اسپیکٹرم (Spectrum)</span>
-        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
       </div>
       <h4>آواز کا فنگر پرنٹ: ایک سُر کے اندر کیا کیا چھپا ہے؟</h4>
       <p>
@@ -2136,10 +2136,10 @@ function renderPhysicsReferenceHTML_UR() {
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>خالص سائن ٹون:</strong> صرف 1× پر ایک اکیلی بار — کوئی اوورٹون نہیں۔ بالکل صاف اور سادہ لگتا ہے کیونکہ اوپر کی فریکوئنسیاں شامل نہیں ہوتیں۔">▶ سائن ویو (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>پیانو (سیمپل):</strong> مضبوط بنیادی سُر اور گول نچلے اوورٹونز جو اوپر جا کر آہستہ آہستہ گھٹتے ہیں — اسی لیے پیانو بھرا ہوا اور گرم لگتا ہے۔">▶ پیانو سیمپل (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>گٹار (سیمپل):</strong> چھیڑا ہوا تار درمیانی اور بالائی بارز میں زیادہ توانائی بھرتا ہے — یہی چیز چمک اور تار چھیڑنے کی واضح جھنکار دیتی ہے۔">▶ گٹار سیمپل (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>اسٹرنگز (سیمپل):</strong> گز (Bow) اونچے اوورٹونز (6×–10×) کو بھی مسلسل زندہ رکھتا ہے — اس لیے اسٹرنگز ریشمی لگتے ہیں اور مِکس میں نمایاں رہتے ہیں۔">▶ اسٹرنگز سیمپل (C4)</button>
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>خالص سائن ٹون:</strong> صرف 1× پر ایک اکیلی بار — کوئی اوورٹون نہیں۔ بالکل صاف اور سادہ لگتا ہے کیونکہ اوپر کی فریکوئنسیاں شامل نہیں ہوتیں۔">▶ سائن ویو (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>پیانو (سیمپل):</strong> مضبوط بنیادی سُر اور گول نچلے اوورٹونز جو اوپر جا کر آہستہ آہستہ گھٹتے ہیں — اسی لیے پیانو بھرا ہوا اور گرم لگتا ہے۔">▶ پیانو سیمپل (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>گٹار (سیمپل):</strong> چھیڑا ہوا تار درمیانی اور بالائی بارز میں زیادہ توانائی بھرتا ہے — یہی چیز چمک اور تار چھیڑنے کی واضح جھنکار دیتی ہے۔">▶ گٹار سیمپل (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>اسٹرنگز (سیمپل):</strong> گز (Bow) اونچے اوورٹونز (6×–10×) کو بھی مسلسل زندہ رکھتا ہے — اس لیے اسٹرنگز ریشمی لگتے ہیں اور مِکس میں نمایاں رہتے ہیں۔">▶ اسٹرنگز سیمپل (C4)</button>
         </div>
 
         <div class="freq-spec-bars" dir="ltr">
@@ -2162,19 +2162,19 @@ function renderPhysicsReferenceHTML_UR() {
 
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
-          <strong>سب اور باس (20 – 250 Hz)</strong>
+          <strong>سب اور باس (20 – 250 Hz)</strong>
           <span>کِک ڈرم، باس اور بنیاد۔ یہ لمبی موجیں آپ اکثر سمجھنے سے پہلے سینے میں محسوس کرتے ہیں۔</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>مِڈز اور گرمائش (250 Hz – 2 kHz)</strong>
+          <strong>مِڈز اور گرمائش (250 Hz – 2 kHz)</strong>
           <span>آواز، پیانو کی گہرائی اور گٹار کارڈز۔ اس حصے میں بہت زیادہ بھیڑ آواز کو «ڈبے جیسا» بنا دیتی ہے۔</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>وضاحت اور کاٹ (2 – 6 kHz)</strong>
+          <strong>وضاحت اور کاٹ (2 – 6 kHz)</strong>
           <span>حروفِ صحیح («S»، «T»)، پِک کا کلک اور صفائی۔ انسانی کان اس حصے کے لیے خاصا حساس ہے۔</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>ہوا اور چمک (6 – 20 kHz)</strong>
+          <strong>ہوا اور چمک (6 – 20 kHz)</strong>
           <span>سمبلز کی جھنکار، سانس کی ہلکی ہوا اور سماعت کی آخری حد تک باریک ریشمی چمک۔</span>
         </div>
       </div>
@@ -2229,12 +2229,12 @@ function renderPhysicsReferenceHTML_UR() {
         `).join("")}
       </div>
       <div class="k-meta-box">
-        <strong>میجر اتنا فطری کیوں لگتا ہے:</strong> اجزاء <strong>4 : 5 : 6</strong> نیچے ہی خود بخود ایک روشن میجر کارڈ بنا دیتے ہیں، جبکہ خالص مائنر کارڈ بہت اوپر <strong>10 : 12 : 15</strong> پر ملتا ہے!
+        <p class="k-meta-text"><strong>میجر اتنا فطری کیوں لگتا ہے:</strong> اجزاء <strong>4 : 5 : 6</strong> نیچے ہی خود بخود ایک روشن میجر کارڈ بنا دیتے ہیں، جبکہ خالص مائنر کارڈ بہت اوپر <strong>10 : 12 : 15</strong> پر ملتا ہے!</p>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_UR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ مکمل سلسلہ (1–12)</button>
-        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ میجر قلب (4:5:6)</button>
-        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ مائنر قلب (10:12:15)</button>
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_UR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ مکمل سلسلہ (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ میجر قلب (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ مائنر قلب (10:12:15)</button>
       </div>
     </article>
 
@@ -2248,10 +2248,10 @@ function renderPhysicsReferenceHTML_UR() {
         تقریباً ایک جیسے سُر پر بجتے دو تار ساتھ چلائیں تو ان کی چوٹیاں کبھی جُڑ کر دوگنی اور کبھی ایک دوسرے کو کاٹ کر دھیمی ہو جاتی ہیں۔ یہ «واہ-واہ-واہ» لرزش <strong>بیٹنگ (Beating)</strong> کہلاتی ہے۔ فی سیکنڈ دھڑکنوں کی تعداد عین <strong>Hz کے فرق</strong> کے برابر ہوتی ہے — سُر ملتے ہی لرزش غائب ہو جاتی ہے!
       </p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · بالکل پُرسکون)</button>
-        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 دھڑکن/س)</button>
-        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · تیز جھلملاہٹ)</button>
-        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · کھردرا پن)</button>
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · بالکل پُرسکون)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 دھڑکن/س)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · تیز جھلملاہٹ)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · کھردرا پن)</button>
       </div>
     </article>
 
@@ -2271,14 +2271,14 @@ function renderPhysicsReferenceHTML_UR() {
         <div class="k-compare-box is-sage">
           <h5>خالص قدرتی نسبت (5:4)</h5>
           <p>صفر دھڑکن — ہموار ملاپ، مگر سب کلیدوں میں کام نہیں کرتی:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ خالص 3rd (5:4 · ہموار)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ خالص C میجر ٹرائڈ</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ خالص 3rd (5:4 · ہموار)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ خالص C میجر ٹرائڈ</button>
         </div>
         <div class="k-compare-box is-lilac">
-          <h5>پیانو / مساوی تقسیم (+14 ct)</h5>
+          <h5>پیانو / مساوی تقسیم (+14 ct)</h5>
           <p>اصلی اسٹوڈیو پیانو سیمپلز: ہلکی سی چمک — تمام 12 کلیدوں میں بجنے کے قابل:</p>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ پیانو 3rd (سیمپل C4 + E4)</button>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ پیانو C میجر (سیمپل)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ پیانو 3rd (سیمپل C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ پیانو C میجر (سیمپل)</button>
         </div>
       </div>
     </article>
@@ -2435,7 +2435,7 @@ const CATEGORY_HELP_GUIDES_UR = {
         <li><strong>1. کیڈینس، گنتی اور اصلی میوزک اسٹاف:</strong> سلسلہ (<code>I – vi – IV – V</code>) کان کو کلید میں جماتا ہے، پھر <code>4/4</code> یا <code>3/4</code> گنتی کے بعد 4–6 نوٹس اسٹاف پر نظر آتے اور بجتے ہیں۔</li>
         <li><strong>2. تین قابلِ انتخاب انداز:</strong> چنیں <strong>ردھمک دھن</strong> (لمبائی اسٹاف پر نظر آتی ہے، آپ سُر پہچانتے ہیں)، <strong>مکمل ڈکٹیشن</strong> (کی بورڈ پر سُر <em>اور</em> نیچے نوٹ کا دورانیہ <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> کسی بھی ترتیب میں حل کریں) یا <strong>یکساں (بنیادی)</strong> (4 سادہ ہاف نوٹس)۔</li>
         <li><strong>3. اسٹاف پر قدم بہ قدم دریافت:</strong> ہر نوٹ حل ہونے پر اس کا نام (<code>Do–Ti</code> یا درجہ نمبر <code>1–7</code>) نیچے ظاہر ہوتا اور اگلا سوالیہ نشان فعال ہو جاتا ہے۔</li>
-        <li><strong>4. دوبارہ سنیں اور نوٹس پر ٹیپ کریں:</strong> <strong>▶ چلائیں</strong> دبا کر پوری دھن سنیں، یا <strong>سُر دوبارہ سنیں</strong> (یا اسٹاف پر حل شدہ/موجودہ نوٹ پر ٹیپ) سے صرف اس ایک نوٹ کو سنیں۔</li>
+        <li><strong>4. دوبارہ سنیں اور نوٹس پر ٹیپ کریں:</strong> <strong>▶ چلائیں</strong> دبا کر پوری دھن سنیں، یا <strong>سُر دوبارہ سنیں</strong> (یا اسٹاف پر حل شدہ/موجودہ نوٹ پر ٹیپ) سے صرف اس ایک نوٹ کو سنیں۔</li>
       </ul>
 
       <h3>لیولز، کلیدیں اور کنٹرولز</h3>
@@ -2489,12 +2489,12 @@ const CATEGORY_HELP_GUIDES_UR = {
         <li><strong>1. ٹائم سگنیچر اور تال (3 سطحیں):</strong> دو بار پرکشن سنیں (پہلی بیٹ <code>1</code> پر توجہ) اور <code>4/4</code> و <code>3/4</code> (لیول 1)، <code>2/4</code> و <code>6/8</code> (لیول 2) نیز طاق تال <code>5/4</code> و <code>7/8</code> (لیول 3) پہچانیں۔ <strong>کوارٹر نبض</strong> صاف حوالہ دیتا ہے۔</li>
         <li><strong>2. ردھم ڈکٹیشن (4 بیٹس، 4 سطحیں):</strong> یک سطری اسٹاف پر گنتی کے بعد کلاوے پیٹرن بجاتا ہے۔ ہر سوالیہ خانہ مرحلہ وار (چوتھائی، آٹھواں، وقفہ، آف بیٹ، ٹرپلٹ، سولہواں اور سنکوپیشن) حل کریں — <strong>میٹرونوم (1–4)</strong>، <strong>بیٹ دوبارہ سنیں</strong> اور <strong>خودکار اگلا</strong> کے ساتھ۔</li>
         <li><strong>3. ٹیپ پیڈ: نقل اور نوٹیشن سے ٹیپ (ہر ایک 4 سطحیں):</strong> <strong>ردھم ٹیپ</strong> میں گنتی و ڈیمو سن کر <strong>ٹیپ پیڈ</strong> (یا <code>Spacebar</code>) پر بجائیں — مع <strong>کلک: آن/آف</strong>، <strong>صرف سنیں</strong> اور لیول 4 <em>بلائنڈ موڈ</em>۔ <strong>نوٹیشن سے ردھم ٹیپ کریں</strong> میں کوئی ڈیمو نہیں: اسٹاف سے پڑھ کر گنتی کے بعد میٹرونوم پر بجائیں (لیول 4: <em>بغیر میٹرونوم</em>)۔ آخر میں <strong>ٹائم لائن</strong> ہر ضرب دکھاتی ہے (<code>درست</code>، <code>قریب ±ms</code>، <code>چھوٹا</code>، <code>زائد</code>)۔</li>
-        <li><strong>4. گروو، آف بیٹس اور مائیکرو ٹائمنگ (4 سطحیں):</strong> لیول 1 <em>گروو انداز</em> (مارچ، بیک بیٹ، سنکوپیشن، سوئنگ، 3 بمقابلہ 2)، لیول 2 <em>کاؤ بیل آف بیٹ</em> (<code>1</code>–<code>4+</code>)، لیول 3 <em>مائیکرو ٹائمنگ (±55 ms)</em> اور لیول 4 <em>پرو (±28 ms)</em>۔</li>
+        <li><strong>4. گروو، آف بیٹس اور مائیکرو ٹائمنگ (4 سطحیں):</strong> لیول 1 <em>گروو انداز</em> (مارچ، بیک بیٹ، سنکوپیشن، سوئنگ، 3 بمقابلہ 2)، لیول 2 <em>کاؤ بیل آف بیٹ</em> (<code>1</code>–<code>4+</code>)، لیول 3 <em>مائیکرو ٹائمنگ (±55 ms)</em> اور لیول 4 <em>پرو (±28 ms)</em>۔</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>مشق کا مشورہ اور امتحان</h4>
-        <p><strong>ردھم ٹیپ</strong> کو 80–95 BPM پر <strong>کلک آن</strong> رکھ کر شروع کریں۔ ہاتھ جمنے پر <strong>بلائنڈ موڈ</strong>، <strong>بغیر میٹرونوم اسٹاف ٹیپ</strong>، <strong>صرف سنیں</strong> یا 4 سطحی <strong>زمرہ امتحان</strong> آزمائیں۔</p>
+        <p><strong>ردھم ٹیپ</strong> کو 80–95 BPM پر <strong>کلک آن</strong> رکھ کر شروع کریں۔ ہاتھ جمنے پر <strong>بلائنڈ موڈ</strong>، <strong>بغیر میٹرونوم اسٹاف ٹیپ</strong>، <strong>صرف سنیں</strong> یا 4 سطحی <strong>زمرہ امتحان</strong> آزمائیں۔</p>
       </div>
     `
   },
@@ -2506,14 +2506,14 @@ const CATEGORY_HELP_GUIDES_UR = {
     sections: `
       <h3>3 پروڈکشن ماڈیولز</h3>
       <ul class="article-steps-list">
-        <li><strong>1. خالص فریکوئنسی (سائن، 3 سطحیں):</strong> سب باس (<code>63 Hz</code>) سے Air ہائیز (<code>12 kHz</code>) تک <strong>5</strong>، <strong>8</strong> یا <strong>12 بینڈز</strong> میں متوازن سائن ٹون سنیں۔ حوالہ تازہ کرنے کے لیے <strong>«حوالہ: 1 kHz»</strong> دبائیں۔</li>
-        <li><strong>2. پنک نوائز EQ بوسٹ (3 سطحیں):</strong> <strong>عام مشق</strong> میں پنک نوائز فوراً مسلسل <strong>فعال EQ بوسٹ کے ساتھ</strong> شروع ہوتا ہے (لیول 1: چوڑا <code>+10 dB / Q 1.6</code>، لیول 2: آکٹیو <code>+8.5 dB / Q 2.6</code>، لیول 3: سرجیکل <code>+7 dB / Q 4.2</code>)۔ اوپری <strong>Flat</strong> کارڈ یا <strong>«فلیٹ بائی پاس»</strong> بٹن (<code>فلیٹ: آن</code>) سے خام آواز سے موازنہ کریں۔ <strong>صرف سنیں</strong> موڈ میں پہلے مختصر <em>Flat</em> اور پھر طویل <em>EQ بوسٹ</em> چل کر خودکار جواب سامنے آتا ہے۔</li>
+        <li><strong>1. خالص فریکوئنسی (سائن، 3 سطحیں):</strong> سب باس (<code>63 Hz</code>) سے Air ہائیز (<code>12 kHz</code>) تک <strong>5</strong>، <strong>8</strong> یا <strong>12 بینڈز</strong> میں متوازن سائن ٹون سنیں۔ حوالہ تازہ کرنے کے لیے <strong>«حوالہ: 1 kHz»</strong> دبائیں۔</li>
+        <li><strong>2. پنک نوائز EQ بوسٹ (3 سطحیں):</strong> <strong>عام مشق</strong> میں پنک نوائز فوراً مسلسل <strong>فعال EQ بوسٹ کے ساتھ</strong> شروع ہوتا ہے (لیول 1: چوڑا <code>+10 dB / Q 1.6</code>، لیول 2: آکٹیو <code>+8.5 dB / Q 2.6</code>، لیول 3: سرجیکل <code>+7 dB / Q 4.2</code>)۔ اوپری <strong>Flat</strong> کارڈ یا <strong>«فلیٹ بائی پاس»</strong> بٹن (<code>فلیٹ: آن</code>) سے خام آواز سے موازنہ کریں۔ <strong>صرف سنیں</strong> موڈ میں پہلے مختصر <em>Flat</em> اور پھر طویل <em>EQ بوسٹ</em> چل کر خودکار جواب سامنے آتا ہے۔</li>
         <li><strong>3. ساؤنڈ اسٹیج اور پینوراما (4 سطحیں):</strong> مختصر ملٹی ٹریک مکس (<em>سول فنک، اکوسٹک پاپ، جاز بوسا، چیمبر پاپ</em>) سنیں اور مطلوبہ ساز کا مقام بائیں سے دائیں پہچانیں: <strong>لیول 1</strong> میں <strong>5 زونز</strong> (<code>L 100%</code> تا <code>R 100%</code>)، <strong>لیول 2</strong> میں <strong>7 باریک مقامات</strong>، <strong>لیول 3</strong> میں <strong>مسلسل سلائیڈر</strong> (<code>±15%</code> گنجائش) اور <strong>لیول 4</strong> میں ایک ساتھ <strong>3 سازوں</strong> کو اسٹیج پر رکھنا شامل ہے۔ <strong>لوپ</strong> خودکار آن رہتا ہے، <strong>«L / R ٹیسٹ»</strong> ہیڈ فون کی سمت جانچتا ہے اور جواب کے بعد <strong>نیم دائرہ اسٹیج</strong> و <strong>«مکمل مکس» / «سولو»</strong> موازنے میں مدد دیتے ہیں۔</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>ہیڈ فون، سماعت کا تحفظ اور امتحان</h4>
-        <p><strong>ساؤنڈ اسٹیج اور پینوراما</strong> کے لیے <strong>ہیڈ فون</strong> (یا متوازن اسٹیریو مانیٹرز) استعمال کریں۔ بلٹ ان -14 dBFS حفاظتی لِمٹر اور 2–4 kHz توازن سازی کانوں کو بچاتے ہیں۔ غلطی کے بعد <strong>A/B موازنہ</strong>، <strong>Flat → ہدف EQ</strong> اور ہدف ساز کی ہلکی نمایاں مدد دستیاب ہے، اور چاروں سطحیں <strong>زمرہ امتحان</strong> میں شامل ہیں۔</p>
+        <p><strong>ساؤنڈ اسٹیج اور پینوراما</strong> کے لیے <strong>ہیڈ فون</strong> (یا متوازن اسٹیریو مانیٹرز) استعمال کریں۔ بلٹ ان -14 dBFS حفاظتی لِمٹر اور 2–4 kHz توازن سازی کانوں کو بچاتے ہیں۔ غلطی کے بعد <strong>A/B موازنہ</strong>، <strong>Flat → ہدف EQ</strong> اور ہدف ساز کی ہلکی نمایاں مدد دستیاب ہے، اور چاروں سطحیں <strong>زمرہ امتحان</strong> میں شامل ہیں۔</p>
       </div>
     `
   },
@@ -2577,7 +2577,7 @@ const CATEGORY_HELP_GUIDES_UR = {
 
       <div class="article-highlight-box">
         <h4>آڈیو کنٹرولز، صرف سنیں اور امتحان</h4>
-        <p><strong>نوٹ آواز: آن/آف</strong> سے بالکل خاموش سائٹ ریڈنگ کریں۔ نیچے <strong>▶ نوٹ سنیں</strong> / <strong>▶ کارڈ سنیں</strong> عام مشق میں آواز سنانے کی مدد دیتا ہے — مگر 6 سطحی <strong>زمرہ امتحان</strong> میں یہ <strong>▶ لنگر سُر</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) بن جاتا ہے تاکہ جواب ظاہر نہ ہو۔ دائیں جانب <strong>صرف سنیں</strong> منتخب <strong>ٹیمپو</strong> (<em>بہت آہستہ</em> تا <em>بہت تیز</em>) پر خودکار چلتا ہے۔</p>
+        <p><strong>نوٹ آواز: آن/آف</strong> سے بالکل خاموش سائٹ ریڈنگ کریں۔ نیچے <strong>▶ نوٹ سنیں</strong> / <strong>▶ کارڈ سنیں</strong> عام مشق میں آواز سنانے کی مدد دیتا ہے — مگر 6 سطحی <strong>زمرہ امتحان</strong> میں یہ <strong>▶ لنگر سُر</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) بن جاتا ہے تاکہ جواب ظاہر نہ ہو۔ دائیں جانب <strong>صرف سنیں</strong> منتخب <strong>ٹیمپو</strong> (<em>بہت آہستہ</em> تا <em>بہت تیز</em>) پر خودکار چلتا ہے۔</p>
       </div>
     `
   }
@@ -2615,10 +2615,10 @@ function renderRhythmReferenceHTML_UR() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 عام</button>
-        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 والٹز</button>
-        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 جھولتا</button>
-        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 طاق (3+2)</button>
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 عام</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 والٹز</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 جھولتا</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 طاق (3+2)</button>
       </div>
     </article>
 
@@ -2639,10 +2639,10 @@ function renderRhythmReferenceHTML_UR() {
         <li><strong>سولہویں نوٹس (Sixteenths):</strong> ہر بیٹ میں چار تیز ضربیں (<em>1-e-اور-a</em>) — فنک گرووز اور جدید ہائی ہیٹس کا انجن۔</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ کوارٹرز (1×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ آٹھویں (2×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ ٹرپلیٹس (3×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ سولہویں (4×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ کوارٹرز (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ آٹھویں (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ ٹرپلیٹس (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ سولہویں (4×)</button>
       </div>
     </article>
 
@@ -2671,14 +2671,14 @@ function renderRhythmReferenceHTML_UR() {
         <div class="k-compare-box is-peach">
           <h5>مارچ بمقابلہ بیک بیٹ (2 اور 4)</h5>
           <p><strong>1 اور 3</strong> پر زور بینڈ مارچ جیسا لگتا ہے۔ اسنیئر کی کڑک کو <strong>2 اور 4</strong> (<em>بیک بیٹ</em>) پر لائیں تو جدید پاپ، راک اور سول جنم لیتا ہے!</p>
-          <button class="btn-tool" data-play-rhythm="beat-march">▶ مارچ (1 اور 3)</button>
-          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ بیک بیٹ (2 اور 4)</button>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ مارچ (1 اور 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ بیک بیٹ (2 اور 4)</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>سنکوپیشن اور سوئنگ / شفل</h5>
           <p><strong>سنکوپیشن</strong> زور کو کمزور اپ بیٹس («اور») پر لے آتا ہے۔ <strong>سوئنگ</strong> میں آٹھویں نوٹس سیدھے 1:1 کے بجائے 2:1 کی جھولتی چال میں چلتے ہیں۔</p>
-          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ سنکوپیٹڈ گروو</button>
-          <button class="btn-tool" data-play-rhythm="beat-swing">▶ سوئنگ انداز</button>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ سنکوپیٹڈ گروو</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ سوئنگ انداز</button>
         </div>
       </div>
     </article>
@@ -2702,7 +2702,7 @@ function renderRhythmReferenceHTML_UR() {
         </ul>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ «3 بمقابلہ 2» پولی ردھم سنیں</button>
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ «3 بمقابلہ 2» پولی ردھم سنیں</button>
       </div>
     </article>
   `;
@@ -2714,7 +2714,7 @@ const RHYTHM_INSTRUMENTS_DATA_UR = [
     tag: "ڈرم کِٹ • زیریں لنگر",
     tagClass: "tag-peach",
     name: "باس ڈرم / کِک",
-    role: "وزن اور سینے کی دھمک (نچلا بینڈ ~50–120 Hz)",
+    role: "وزن اور سینے کی دھمک (نچلا بینڈ ~50–120 Hz)",
     desc: "کِٹ کا سب سے بڑا ڈرم جو پاؤں کے پیڈل سے بجایا جاتا ہے۔ بھاری بیٹس (عموماً 1 و 3، یا ڈانس موسیقی میں چاروں پر) تھامتا ہے اور باس گٹار سے جڑتا ہے۔",
     rhythmKey: "inst-kick",
     btnLabel: "کِک نبض سنیں"
@@ -2827,7 +2827,7 @@ function renderRhythmInstrumentsHTML_UR(filterCat = "all") {
         ہر ساز اپنی صوتی گلی سنبھالتا ہے تاکہ گروو صاف رہے: نیچے <strong>کِک</strong>، درمیان میں کڑکتا <strong>اسنیئر</strong>، اور اوپر چمکتے <strong>ہائی ہیٹ اور شیکر</strong>۔
       </p>
       <div class="k-btn-row" style="margin-top:0.35rem;">
-        <button class="btn-tool" data-play-rhythm="band-groove">▶ بینڈ گروو (کِک + اسنیئر + ہیٹ + شیکر)</button>
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ بینڈ گروو (کِک + اسنیئر + ہیٹ + شیکر)</button>
       </div>
     </div>
   ` : "";
@@ -2843,7 +2843,7 @@ function renderRhythmInstrumentsHTML_UR(filterCat = "all") {
       <p>${item.desc}</p>
       ${item.rhythmKey ? `
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
         </div>
       ` : ""}
     </article>
@@ -2874,13 +2874,13 @@ function renderVocalsReferenceHTML_UR() {
           حلق، منہ اور ناک کی جوف اس گونج کو فلٹر کرتے ہیں۔ زبان، جبڑے اور ہونٹوں کی معمولی حرکت صوتی چوٹیوں (<em>Formants</em>) کو بدل دیتی ہے — یوں گول «او» چمکتے «اِی» میں بدل جاتا ہے۔
         </div>
         <div class="physics-fact-item">
-          <strong>4. گلوکار کا فارمنٹ (~3,000 Hz)</strong>
-          تربیت یافتہ کلاسیکی گلوکار حلق کا نچلا حصہ کشادہ کر کے 2.8–3.2 kHz پر توانائی مرکوز کر لیتے ہیں — جہاں آرکسٹرا کمزور ہوتا ہے — یوں ایک آواز بغیر مائیک کے 80 سازوں پر چھا جاتی ہے!
+          <strong>4. گلوکار کا فارمنٹ (~3,000 Hz)</strong>
+          تربیت یافتہ کلاسیکی گلوکار حلق کا نچلا حصہ کشادہ کر کے 2.8–3.2 kHz پر توانائی مرکوز کر لیتے ہیں — جہاں آرکسٹرا کمزور ہوتا ہے — یوں ایک آواز بغیر مائیک کے 80 سازوں پر چھا جاتی ہے!
         </div>
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ کورس کارڈ سنیں</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ کورس کارڈ سنیں</button>
       </div>
     </article>
 
@@ -2911,7 +2911,7 @@ function renderVocalsReferenceHTML_UR() {
         </div>
         <div class="physics-fact-item">
           <strong>وائبراٹو (Vibrato)</strong>
-          تقریباً 5–7 Hz پر سُر اور والیوم میں قدرتی، پرسکون تھرتھراہٹ جو طویل سُروں میں گرمائش اور نرمی گھولتی ہے۔
+          تقریباً 5–7 Hz پر سُر اور والیوم میں قدرتی، پرسکون تھرتھراہٹ جو طویل سُروں میں گرمائش اور نرمی گھولتی ہے۔
         </div>
         <div class="physics-fact-item">
           <strong>اسکیٹ اور اوورٹون گلوکاری</strong>
@@ -2956,10 +2956,10 @@ function renderVocalsReferenceHTML_UR() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ سوپرانو رینج</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ آلٹو رینج</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ ٹینر رینج</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ باس بنیاد</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ سوپرانو رینج</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ آلٹو رینج</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ ٹینر رینج</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ باس بنیاد</button>
       </div>
     </article>
 
@@ -2972,9 +2972,9 @@ function renderVocalsReferenceHTML_UR() {
       <p>پیانو <strong>12-ٹون مساوی تقسیم</strong> پر ٹیون ہوتے ہیں: ان کے میجر تھرڈز تقریباً 14 سینٹ تیز ہوتے ہیں تاکہ بارہوں کلیدیں بج سکیں۔ گلوکار مقررہ فریٹس یا ہتھوڑیوں کے پابند نہیں ہوتے۔</p>
       <p>اکیلے گاتے وقت اچھا کورس فطری طور پر خالص <strong>فریکوئنسی نسبتوں</strong> (2:1 آکٹیو، 3:2 ففتھ، 5:4 میجر تھرڈ) پر آ کر ٹکتا ہے — صفر دھڑکن کے ساتھ تمام اوورٹونز جڑتے ہیں اور کارڈ یکدم روشن ہو اٹھتا ہے!</p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ ایک ایک آواز جوڑیں (باس ← سوپ)</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ مکمل SATB کورس کارڈ</button>
-        <button class="btn-tool" data-open-warmup="true">▶ 5 منٹ ووکل وارم اپ کھولیں</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ ایک ایک آواز جوڑیں (باس ← سوپ)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ مکمل SATB کورس کارڈ</button>
+        <button class="btn-tool" data-open-warmup="true">▶ 5 منٹ ووکل وارم اپ کھولیں</button>
       </div>
     </article>
   `;
@@ -3217,7 +3217,7 @@ const INSTRUMENT_MODULES_UR = {
         name: "ایکوسٹک اپ رائٹ اور کنسرٹ گرینڈ پیانو",
         tag: "ہتھوڑی کی ضرب والے تار",
         tagClass: "tag-peach",
-        range: "A0 – C8 (88 کنجیاں • 27.5 – 4,186 Hz)",
+        range: "A0 – C8 (88 کنجیاں • 27.5 – 4,186 Hz)",
         tuning: "12-TET مع اسٹریچ ٹیوننگ (~230 تار)",
         role: "کلاسیکل، جاز، پاپ اور کمپوزنگ کا ہمہ گیر مرکز",
         desc: "نمدے کی ہتھوڑیاں کشیدہ فولادی تاروں (ہر نوٹ پر 3 تک یکساں تار!) پر <strong>ضرب لگا کر</strong> فوراً پلٹتی ہیں۔ دایاں <em>سسٹین پیڈل</em> تمام ڈیمپرز اٹھا کر پورے پیانو میں گونج بھر دیتا ہے۔",
@@ -3241,7 +3241,7 @@ const INSTRUMENT_MODULES_UR = {
         name: "پائپ آرگن اور ہارمونیم",
         tag: "ہوائی ساز (بیلو اور اسٹاپس)",
         tagClass: "tag-lilac",
-        range: "سب باس 16'/32' (< 16 Hz!) تا 1' مکسچرز",
+        range: "سب باس 16'/32' (< 16 Hz!) تا 1' مکسچرز",
         tuning: "فلو اور ریڈ پائپس",
         role: "لامحدود ٹھہراؤ کے ساتھ عظیم الشان کثیر آوازیت",
         desc: "کنجیاں دبانے سے دباؤ والی ہوا سینکڑوں دھاتی و لکڑی کے پائپوں میں داخل ہوتی ہے (جنوبی ایشیائی <strong>ہارمونیم</strong> اسی اصول پر دستی دھونکنی اور ریڈز سے چلتا ہے!)۔ جب تک کنجی دبی رہے، سُر بغیر کمزور ہوئے بجتا رہتا ہے۔",
@@ -3340,7 +3340,7 @@ const INSTRUMENT_MODULES_UR = {
         name: "سب ٹریکٹو سنتھیسائزرز (Analog & Virtual Analog)",
         tag: "آسیلیٹر + فلٹر + اینویلوپ",
         tagClass: "tag-sage",
-        range: "پوری قابلِ سماعت حد (20 Hz سب تا بلند چمک)",
+        range: "پوری قابلِ سماعت حد (20 Hz سب تا بلند چمک)",
         tuning: "Volt/Octave یا MIDI",
         role: "وزنی باس، تیز لیڈز اور وسیع اینالاگ پیڈز",
         desc: "کلاسک Minimoog ڈھانچہ: <strong>1. آسیلیٹر (VCO)</strong> خام موجیں بناتا ہے جیسے <em>Sawtooth</em> یا <em>Square</em>؛ <strong>2. فلٹر (VCF)</strong> <em>Cutoff</em> اور <em>Resonance</em> سے چمک تراشتا ہے؛ اور <strong>3. ADSR اینویلوپ</strong> آغاز و اختتام کی رفتار طے کرتا ہے۔",
@@ -3402,8 +3402,8 @@ const INSTRUMENT_MODULES_UR = {
         name: "سمفنی آرکسٹرا (~70–100 موسیقار)",
         tag: "4 کلاسک خاندان",
         tagClass: "tag-peach",
-        range: "کانٹرا باس تا پِکولو (16 Hz – >4 kHz)",
-        tuning: "کنسرٹ A4 = 440–443 Hz",
+        range: "کانٹرا باس تا پِکولو (16 Hz – >4 kHz)",
+        tuning: "کنسرٹ A4 = 440–443 Hz",
         role: "وسعت اور آرکسٹرا رنگوں کا سمندر",
         desc: "صرف 2–4 ٹرمپٹ کے سامنے 50 اسٹرنگز کیوں؟ کیونکہ ایک ٹرمپٹ دس وائلنوں کی آواز چیر دیتا ہے! اسٹرنگز نرم بنیاد بُنتے ہیں، وڈونڈز دھنیں سجاتے ہیں، براس عروج اٹھاتا ہے اور پرکشن ڈرامہ بھرتا ہے۔",
         demos: [
@@ -3442,7 +3442,7 @@ const INSTRUMENT_MODULES_UR = {
         range: "سب باس سے آواز کی چمک تک",
         tuning: "کِک اور باس کا بندھا پاکٹ",
         role: "کسا ہوا گروو، یادگار ہُکس اور واضح لیڈ آواز",
-        desc: "<strong>کِک + باس</strong> (40–250 Hz) نچلا پاکٹ تھامتے ہیں۔ <strong>اسنیئر و ہائی ہیٹ</strong> تال کا فریم بناتے ہیں۔ <strong>گٹار و کی بورڈز</strong> درمیانی رینج بھرتے اور <strong>مرکزی گلوکار</strong> (1–4 kHz) کے لیے کھلی جگہ چھوڑتے ہیں۔",
+        desc: "<strong>کِک + باس</strong> (40–250 Hz) نچلا پاکٹ تھامتے ہیں۔ <strong>اسنیئر و ہائی ہیٹ</strong> تال کا فریم بناتے ہیں۔ <strong>گٹار و کی بورڈز</strong> درمیانی رینج بھرتے اور <strong>مرکزی گلوکار</strong> (1–4 kHz) کے لیے کھلی جگہ چھوڑتے ہیں۔",
         demos: [
           { label: "بینڈ وائسنگ (باس + کیز)", style: "piano", notes: "A2,E3,G3,B3,C#4", dur: 1.6, step: 110 }
         ]
@@ -3482,7 +3482,7 @@ function renderInstrumentModuleHTML_UR(refKey) {
       ${item.demos?.length ? `
         <div class="k-btn-row">
           ${item.demos.map(d => `
-            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
+            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
           `).join("")}
         </div>
       ` : ""}
@@ -3743,8 +3743,8 @@ function renderModesReferenceHTML_UR(familyFilter = "all") {
           <p>${m.desc}</p>
           <p>${m.usage}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ اسکیل (${m.rootLabel})</button>
-            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ کارڈ لوپ: ${m.vamp}</button>
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ اسکیل (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ کارڈ لوپ: ${m.vamp}</button>
           </div>
         </article>
       `).join("")}
@@ -3811,7 +3811,7 @@ function renderKeysReferenceHTML_UR(circleFilter = "all") {
 
     <div class="k-sibling-bar">
       <span><strong>بصری اور سماعتی طور پر دیکھیں:</strong> لائیو کارڈز اور ماڈیولیشن کے ساتھ انٹرایکٹو سرکل آف ففتھس کھولیں۔</span>
-      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">سرکل آف ففتھس کھولیں ←</button>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">سرکل آف ففتھس کھولیں ←</button>
     </div>
 
     <article class="knowledge-card">
@@ -3859,8 +3859,8 @@ function renderKeysReferenceHTML_UR(circleFilter = "all") {
           <p><strong>ڈایاٹونک ٹرائڈز:</strong> <code>${k.chords}</code></p>
           <p class="k-tip">${k.instrumentTip}</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName} کیڈینس</button>
-            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName} کیڈینس</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
           </div>
         </article>
       `).join("")}
@@ -3881,9 +3881,9 @@ function renderKeysReferenceHTML_UR(circleFilter = "all") {
         <li><strong>میلوڈک مائنر:</strong> چڑھتے وقت چھٹا سُر بھی اٹھا دیتا ہے (<code>F → F#, G → G#</code>) تاکہ دھن اور گائیکی بالکل رواں رہے۔</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ نیچرل A مائنر</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ ہارمونک A مائنر</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ میلوڈک A مائنر</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ نیچرل A مائنر</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ ہارمونک A مائنر</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ میلوڈک A مائنر</button>
       </div>
     </article>
 
@@ -3912,8 +3912,8 @@ function renderKeysReferenceHTML_UR(circleFilter = "all") {
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-custom="key-variant">▶ متوازی C ↔ Cm</button>
-        <button class="btn-tool" data-play-custom="key-mediant">▶ میڈینٹ تبدیلی C → Ab → C</button>
+        <button class="btn-tool" data-play-custom="key-variant">▶ متوازی C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ میڈینٹ تبدیلی C → Ab → C</button>
       </div>
     </article>
 
@@ -4000,10 +4000,10 @@ function renderSingAndPlayReferenceHTML_UR() {
         <li><strong>مشق 6 – 20 سیکنڈ فون ریکارڈنگ:</strong> چھوٹا لوپ ریکارڈ کر کے فورا سنیں — باہر سے سننے پر چھپی لغزش فوراً پکڑی جاتی ہے۔</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ مشق 1: بات چیت کے لیے گروو</button>
-        <button class="btn-tool" data-play-custom="sp-drone">▶ مشق 3: ڈرون + دھن</button>
-        <button class="btn-tool" data-play-custom="sp-syncopation">▶ مشق 4: نبض بمقابلہ پیش قدمی</button>
-        <button class="btn-tool" data-play-custom="sp-poly">▶ مشق 5: چلتا باس، ٹھہرا سُر</button>
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ مشق 1: بات چیت کے لیے گروو</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ مشق 3: ڈرون + دھن</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ مشق 4: نبض بمقابلہ پیش قدمی</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ مشق 5: چلتا باس، ٹھہرا سُر</button>
       </div>
     </article>
 
@@ -4135,8 +4135,8 @@ function renderCircleOfFifthsTheoryHTML_UR() {
           <li><strong>گرم بمقابلہ روشن رخ:</strong> بائیں جانب سفر (<code>I → IV → bVII</code>) سول فل اور پُرسکون، جبکہ دائیں چڑھاؤ (<code>I → V → V/V</code>) روشن اور جوش بھرا لگتا ہے۔</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ دائرے کی کشش سنیں (Am–Dm–G7–C)</button>
-          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ روشن چڑھاؤ سنیں (C–D (V/V)–G–C)</button>
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ دائرے کی کشش سنیں (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ روشن چڑھاؤ سنیں (C–D (V/V)–G–C)</button>
         </div>
       </div>
     </details>
@@ -4369,21 +4369,21 @@ function renderNotationReferenceHTML_UR() {
           <h5>ٹریبل کلیف (G کلیف)</h5>
           <p>درمیانی گھومتا گھیرا <strong>نیچے سے 2nd لائن = مڈل C سے اوپر G4</strong> کو گھیرتا ہے۔ گلوکاری، وائلن، بانسری، گٹار اور پیانو کے دائیں ہاتھ کا معیار۔</p>
           <p><strong>یاد رکھنے کے حوالے (نیچے ← اوپر):</strong> لائنیں <em>E4 – G4 – B4 – D5 – F5</em>؛ خانے <em>F4 – A4 – C5 – E5</em> (FACE)۔</p>
-          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ لنگر G4 سنیں</button>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ لنگر G4 سنیں</button>
         </div>
         <div class="notation-knowledge-card">
           ${bassAnchorSvg}
           <h5>باس کلیف (F کلیف)</h5>
           <p>دونوں نقطے <strong>نیچے سے 4th لائن = F3</strong> کو درمیان میں رکھتے ہیں۔ پیانو کے بائیں ہاتھ، چیلّو، باس گٹار، ٹرامبون اور نچلی آوازوں کی بنیاد۔</p>
           <p><strong>یاد رکھنے کے حوالے (نیچے ← اوپر):</strong> لائنیں <em>G2 – B2 – D3 – F3 – A3</em>؛ خانے <em>A2 – C3 – E3 – G3</em>۔</p>
-          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ لنگر F3 سنیں</button>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ لنگر F3 سنیں</button>
         </div>
         <div class="notation-knowledge-card">
           ${altoAnchorSvg}
           <h5>آلٹو کلیف (3rd لائن C کلیف)</h5>
           <p>نشان کا مرکز عین <strong>3rd (درمیانی) لائن = مڈل C (C4)</strong> کی طرف اشارہ کرتا ہے۔ وائولا اور کلاسک آرکسٹرا اسکور کا بنیادی کلیف۔</p>
           <p><strong>توازن کی سہولت:</strong> چونکہ <code>C4</code> عین درمیان میں ہے، اوپر 4th اور 5th لائنوں پر <em>E4</em> و <em>G4</em> اور نیچے 2nd و 1st پر <em>A3</em> و <em>F3</em> آتے ہیں۔</p>
-          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ لنگر C4 سنیں</button>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ لنگر C4 سنیں</button>
         </div>
       </div>
 
@@ -4430,9 +4430,9 @@ function renderNotationReferenceHTML_UR() {
         <div class="notation-knowledge-card">
           ${accSvg}
           <div class="k-btn-row" style="margin-top:0.25rem;">
-            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
-            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
-            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
           </div>
         </div>
         <div class="notation-knowledge-card">
@@ -4533,8 +4533,8 @@ function renderArrangingReferenceHTML_UR() {
         <li><strong>4. جوابی نغمے اور سجاوٹ (Countermelody &amp; Fills):</strong> چھوٹے خوبصورت جملے جو اس وقت آتے ہیں جب مرکزی دھن سانس لیتی ہے۔</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. سادہ خاکہ (صرف دھن اور باس)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. مکمل 4 تہوں والی ارینجنگ</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. سادہ خاکہ (صرف دھن اور باس)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. مکمل 4 تہوں والی ارینجنگ</button>
       </div>
     </article>
 
@@ -4550,8 +4550,8 @@ function renderArrangingReferenceHTML_UR() {
         <li><strong>ردھم کا توازن:</strong> ایک ہی رجسٹر کے دو سازوں کو مختلف ردھم دیں (مثلاً لمبے اسٹرنگ نوٹس + گٹار کی مختصر ضربیں)۔</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ گدلی آواز: باس میں تنگ سُر</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ شفاف آواز: کھلی اسٹوڈیو وائسنگ</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ گدلی آواز: باس میں تنگ سُر</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ شفاف آواز: کھلی اسٹوڈیو وائسنگ</button>
       </div>
     </article>
 
@@ -4567,8 +4567,8 @@ function renderArrangingReferenceHTML_UR() {
         <li><strong>خاموشی کی طاقت (“The Drop”):</strong> اچانک ایک بار کے لیے اکثر ساز ہٹا دینا پانچ نئے ساز جوڑنے سے زیادہ اثر چھوڑتا ہے۔</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Call &amp; Response (سوال و جواب)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ مخالف سمت کی کاؤنٹرپوائنٹ</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Call &amp; Response (سوال و جواب)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ مخالف سمت کی کاؤنٹرپوائنٹ</button>
       </div>
     </article>
 
@@ -4582,8 +4582,8 @@ function renderArrangingReferenceHTML_UR() {
         <strong>ری ہارمونائزیشن (Reharmonization)</strong> میں دھن وہی رہتی ہے مگر نیچے کے کارڈز بدل دیے جاتے ہیں (مثلاً سادہ <code>C – G – C</code> کی جگہ <code>Fmaj7 – Fm6 – Am9</code>)۔
       </p>
       <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ سادہ کارڈز پر دھن (I–V–I)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ وہی دھن سنیمائی ہارمونی کے ساتھ</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ سادہ کارڈز پر دھن (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ وہی دھن سنیمائی ہارمونی کے ساتھ</button>
       </div>
       <div class="k-meta-box">
         <div><strong>اپنی ارینجنگ کے لیے 5 سوالات کی چیک لسٹ:</strong></div>
@@ -4594,9 +4594,9 @@ function renderArrangingReferenceHTML_UR() {
         <div>5. <strong>میوٹ ٹیسٹ (Mute Test):</strong> کسی ٹریک کو بند کر کے دیکھیں؛ اگر کمی محسوس نہ ہو تو اسے واضح کردار دیں یا ہٹا دیں!</div>
       </div>
       <div class="k-btn-row" style="margin-top:0.55rem;">
-        <button type="button" class="btn-tool" data-jump-ref="ensembles">آرکسٹرا اور بینڈز کی طرف →</button>
-        <button type="button" class="btn-tool" data-jump-ref="cadences">کیڈنسز اور ہارمونی کی طرف →</button>
-        <button type="button" class="btn-tool" data-jump-ref="physics">فزکس اور اوورٹونز کی طرف →</button>
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">آرکسٹرا اور بینڈز کی طرف →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">کیڈنسز اور ہارمونی کی طرف →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">فزکس اور اوورٹونز کی طرف →</button>
       </div>
     </article>
   `;
@@ -4869,9 +4869,9 @@ const CHORDS_REFERENCE_COPY_UR = {
   sec1MajorText: "نیچے <strong>بڑا تھرڈ</strong> (4 ST، مثلاً <code>C → E</code>) اور اوپر <strong>چھوٹا تھرڈ</strong> (3 ST، <code>E → G</code>)۔ دونوں مل کر خالص ففتھ (7 ST) بناتے ہیں — روشن، واضح اور مستحکم۔",
   sec1MinorTitle: "مائنر ٹرائی ایڈ (3 + 4 سیمی ٹون)",
   sec1MinorText: "نیچے <strong>چھوٹا تھرڈ</strong> (3 ST، <code>C → E♭</code>) اور اوپر <strong>بڑا تھرڈ</strong> (4 ST، <code>E♭ → G</code>)۔ باہر وہی خالص ففتھ ہے، مگر درمیان کا ایک سیمی ٹون نیچے ہونا پورے مزاج کو نرم اور گہرا کر دیتا ہے۔",
-  sec1BtnBuildMaj: "▶ میجر بنائیں (C – E – G)",
-  sec1BtnBuildMin: "▶ مائنر بنائیں (C – E♭ – G)",
-  sec1BtnCompare: "▶ موازنہ: میجر ↔ مائنر",
+  sec1BtnBuildMaj: "▶ میجر بنائیں (C – E – G)",
+  sec1BtnBuildMin: "▶ مائنر بنائیں (C – E♭ – G)",
+  sec1BtnCompare: "▶ موازنہ: میجر ↔ مائنر",
 
   lexTag: "2. کارڈز لغت",
   lexChip: "سننے کے لیے 18 اقسام",
@@ -4887,9 +4887,9 @@ const CHORDS_REFERENCE_COPY_UR = {
   lblStructure: "ساخت:",
   lblCharacter: "مزاج:",
   lblUsage: "استعمال اور سماعی نشانی:",
-  btnBlock: "▶ مکمل کارڈ",
-  btnArpUp: "▶ آرپیجیو ↗",
-  btnArpDown: "▶ آرپیجیو ↘",
+  btnBlock: "▶ مکمل کارڈ",
+  btnArpUp: "▶ آرپیجیو ↗",
+  btnArpDown: "▶ آرپیجیو ↘",
 
   sec3Tag: "3. اُلٹ (انورژنز) اور سلیش کارڈز",
   sec3Chip: "باس: 1 • 3 • 5 • 7",
@@ -4902,11 +4902,11 @@ const CHORDS_REFERENCE_COPY_UR = {
     "<strong>سیونتھ کارڈز میں تیسرا اُلٹ (<code>Bass: 7</code>، مثلاً <code>G7/F</code>، عدد <code>2</code>):</strong> سیونتھ سب سے نیچے ہوتا ہے اور تقریباً لازمی طور پر ایک قدم نیچے اگلے کارڈ کے تھرڈ پر اترتا ہے (<code>G7/F → C/E</code>)۔",
     "<strong>سلیش کارڈز پڑھنا (<code>کارڈ/باس</code>):</strong> ترچھی لکیر کے بائیں طرف کارڈ اور دائیں طرف سب سے نچلا باس سُر ہوتا ہے۔ <code>C/E</code> ایک اُلٹ ہے؛ <code>F/G</code> میں غیر کارڈ باس لگا کر مشہور پاپ رنگ <code>G9sus4</code> بنتا ہے۔"
   ],
-  sec3BtnRoot: "▶ بنیادی حالت (C)",
-  sec3BtnInv1: "▶ پہلا اُلٹ (C/E)",
-  sec3BtnInv2: "▶ دوسرا اُلٹ (C/G)",
-  sec3BtnInv3: "▶ تیسرا اُلٹ (G7/F → C/E)",
-  sec3BtnWalkdown: "▶ اترتی باس لائن (C – G/B – Am – C/G – F)",
+  sec3BtnRoot: "▶ بنیادی حالت (C)",
+  sec3BtnInv1: "▶ پہلا اُلٹ (C/E)",
+  sec3BtnInv2: "▶ دوسرا اُلٹ (C/G)",
+  sec3BtnInv3: "▶ تیسرا اُلٹ (G7/F → C/E)",
+  sec3BtnWalkdown: "▶ اترتی باس لائن (C – G/B – Am – C/G – F)",
 
   sec4Tag: "4. اسکیل کے قدرتی کارڈز",
   sec4Chip: "اسکیل → کارڈز",
@@ -4932,8 +4932,8 @@ const CHORDS_REFERENCE_COPY_UR = {
     { roman: "VI", name: "F", sub: "Fmaj7 • میجر", cls: "is-major", seq: "53:65,69,72" },
     { roman: "VII", name: "G", sub: "G7 • میجر", cls: "is-major", seq: "55:67,71,74" }
   ],
-  sec4BtnMajScale: "▶ C میجر کے تمام 7 درجے سنیں (I → vii° → I)",
-  sec4BtnMinScale: "▶ A مائنر کے تمام 7 درجے سنیں (i → VII → i)",
+  sec4BtnMajScale: "▶ C میجر کے تمام 7 درجے سنیں (I → vii° → I)",
+  sec4BtnMinScale: "▶ A مائنر کے تمام 7 درجے سنیں (i → VII → i)",
 
   sec5Tag: "5. اضافی سُر، وائسنگز اور وائس لیڈنگ",
   sec5Chip: "9 • 11 • 13 اور Voice Leading",
@@ -4944,9 +4944,9 @@ const CHORDS_REFERENCE_COPY_UR = {
     "<strong>رہنما سُر (تھرڈ اور سیونتھ):</strong> تھرڈ (<code>3</code>) اور سیونتھ (<code>7</code>) کسی چار سُری کارڈ کی تقریباً پوری پہچان طے کرتے ہیں۔ خالص ففتھ (<code>5</code>) پہلے ہی باس کے اوورٹونز میں موجود ہوتا ہے، اس لیے جاز میں اسے چھوڑا جا سکتا ہے۔",
     "<strong>وائس لیڈنگ (Voice Leading):</strong> ہر کارڈ پر پورا ہاتھ چھلانگ لگانے کے بجائے <strong>مشترکہ سُروں کو وہیں رہنے دیں</strong> اور باقی کو صرف 1–2 سیمی ٹون ہلائیں۔ سادہ سی پاپ دھن بھی فوراً ہموار اور سُریلی لگنے لگتی ہے۔"
   ],
-  sec5BtnCompare9: "▶ موازنہ: Csus2 → Cadd9 → Cmaj9",
-  sec5BtnJumpy: "▶ چھلانگ لگاتی بنیادی حالتیں (C – Am – F – G – C)",
-  sec5BtnSmooth: "▶ ہموار وائس لیڈنگ (وہی کارڈز، کم ترین حرکت)",
+  sec5BtnCompare9: "▶ موازنہ: Csus2 → Cadd9 → Cmaj9",
+  sec5BtnJumpy: "▶ چھلانگ لگاتی بنیادی حالتیں (C – Am – F – G – C)",
+  sec5BtnSmooth: "▶ ہموار وائس لیڈنگ (وہی کارڈز، کم ترین حرکت)",
 
   sec6Tag: "6. علامات کی فوری رہنمائی",
   sec6Chip: "کارڈ علامات پڑھنا",
@@ -4975,10 +4975,10 @@ const CHORDS_REFERENCE_COPY_UR = {
     "<strong>3. سیونتھ پر کان دھریں:</strong> کیا اوپر ریشمی چمک (<code>maj7</code>)، آگے کی طرف زوردار کھنچاؤ (<code>7</code>) یا ملائم گدی (<code>m7</code>) سنائی دیتی ہے؟",
     "<strong>4. اُلٹ (انورژنز) کے لیے سب سے نچلا سُر گنگنائیں:</strong> پہلے باس کا سُر گائیں اور محسوس کریں کہ آیا وہ پکی بنیاد (<code>1</code>)، ہلکا تھرڈ (<code>3</code>) یا معّلق ففتھ (<code>5</code>) لگتا ہے۔"
   ],
-  sec7JumpIntervals: "انٹرولز کی طرف →",
-  sec7JumpCadences: "کیڈنسز اور ہارمونی کی طرف →",
-  sec7JumpCircle: "سرکل آف ففتھس کی طرف →",
-  sec7JumpArranging: "ارینجنگ کی طرف →"
+  sec7JumpIntervals: "انٹرولز کی طرف →",
+  sec7JumpCadences: "کیڈنسز اور ہارمونی کی طرف →",
+  sec7JumpCircle: "سرکل آف ففتھس کی طرف →",
+  sec7JumpArranging: "ارینجنگ کی طرف →"
 };
 
 // =========================================================================
@@ -4986,21 +4986,21 @@ const CHORDS_REFERENCE_COPY_UR = {
 // =========================================================================
 const PRODUCTION_REFERENCE_COPY_UR = {
   sec1Tag: "1. فریکوئنسی نقشہ",
-  sec1Chip: "63 Hz → 12 kHz",
+  sec1Chip: "63 Hz → 12 kHz",
   sec1Title: "فریکوئنسی اسپیکٹرم: ہر ساز کہاں رہتا ہے",
-  sec1Lead: "انسانی کان تقریباً <strong dir=\"ltr\">20 Hz – 20 kHz</strong> تک سنتا ہے، اور ہم فریکوئنسیز کو <strong>آکٹیوز میں لاگرتھمک</strong> محسوس کرتے ہیں: ہر دگنا ہونا (مثلاً <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) برابر قدم لگتا ہے۔ اسی لیے ای کیو مشقیں <strong>پنک نوائز</strong> استعمال کرتی ہیں جو ہر آکٹیو میں برابر توانائی دیتا ہے۔ ہر بینڈ پر ٹیپ کر کے EQ A/B یا خالص ٹون سنیں:",
-  btnEqAb: "▶ EQ A/B",
-  btnTone: "▶ ٹون",
+  sec1Lead: "انسانی کان تقریباً <strong dir=\"ltr\">20 Hz – 20 kHz</strong> تک سنتا ہے، اور ہم فریکوئنسیز کو <strong>آکٹیوز میں لاگرتھمک</strong> محسوس کرتے ہیں: ہر دگنا ہونا (مثلاً <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) برابر قدم لگتا ہے۔ اسی لیے ای کیو مشقیں <strong>پنک نوائز</strong> استعمال کرتی ہیں جو ہر آکٹیو میں برابر توانائی دیتا ہے۔ ہر بینڈ پر ٹیپ کر کے EQ A/B یا خالص ٹون سنیں:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ ٹون",
   bands: [
-    { hz: 63,    title: "63 Hz • سب باس",          range: "20 – 80 Hz",       desc: "سنائی دینے سے زیادہ محسوس ہوتا ہے: گہرا کِک وزن، 808 سب اور فلمی دھمک۔ زیادہ ہو تو ہیڈروم ختم کر دیتا ہے اور چھوٹے اسپیکر پر گونجتا ہے۔" },
-    { hz: 125,   title: "125 Hz • باس اور پنچ",    range: "80 – 180 Hz",      desc: "باس گٹار، کِک باڈی اور بھاری آواز کی گرمائش اور دھکا۔ یہی طے کرتا ہے کہ بنیاد مضبوط ہے یا بوجھل۔" },
-    { hz: 250,   title: "250 Hz • گہرائی / گدلاپن", range: "180 – 350 Hz",    desc: "گٹار، پیانو اور آواز کا وزن — مگر زیادہ ٹریکس جمع ہوں تو مشہور <strong>مَڈ (گدلاپن) زون</strong> بن جاتا ہے۔ ہلکی کٹائی مکس کو فوراً صاف کر دیتی ہے۔" },
-    { hz: 500,   title: "500 Hz • لکڑی اور ڈبہ پن", range: "350 – 750 Hz",    desc: "اکوسٹک سازوں کی گرمائش؛ زیادہ ہو جائے تو آواز کھوکھلی یا «گتے کے ڈبے جیسی» لگتی ہے۔" },
-    { hz: 1000,  title: "1 kHz • مرکز اور نکیلاپن", range: "750 Hz – 1.5 kHz", desc: "تقریباً ہر دھن کا مرکزی سہارا — فون کے چھوٹے اسپیکر پر بھی سنائی دیتا ہے۔ زیادہ ہو تو ناک سے بولی آواز لگتی ہے۔" },
-    { hz: 2000,  title: "2 kHz • وضاحت اور اٹیک",  range: "1.5 – 3 kHz",      desc: "الفاظ کی صفائی، پِک کی چوٹ اور سنیئر کا چٹخاؤ۔ انسانی کان اس حصے میں خاص طور پر حساس ہے۔" },
-    { hz: 4000,  title: "4 kHz • تیزی اور قربت",   range: "3 – 5.5 kHz",      desc: "حروفِ صحیح، گٹار کی دھار اور بالکل سامنے ہونے کا احساس۔ احتیاط سے استعمال کریں ورنہ کان جلد تھک جاتے ہیں۔" },
-    { hz: 8000,  title: "8 kHz • چمک اور تازگی",   range: "6 – 10 kHz",       desc: "تیز «س» کی آوازیں (6–7 kHz)، سمبلز کی جھنکار اور اکوسٹک گٹار و آواز میں اسٹوڈیو چمک۔" },
-    { hz: 12000, title: "12 kHz • ہوا (Air)",      range: "10 – 16 kHz",      desc: "پورے مکس کے اوپر ریشمی اور کھلی «ہوا» کی جھلک — جیسے چبھن کے بغیر تازہ ہوا کی کھڑکی کھول دی ہو۔" }
+    { hz: 63,    title: "63 Hz • سب باس",          range: "20 – 80 Hz",       desc: "سنائی دینے سے زیادہ محسوس ہوتا ہے: گہرا کِک وزن، 808 سب اور فلمی دھمک۔ زیادہ ہو تو ہیڈروم ختم کر دیتا ہے اور چھوٹے اسپیکر پر گونجتا ہے۔" },
+    { hz: 125,   title: "125 Hz • باس اور پنچ",    range: "80 – 180 Hz",      desc: "باس گٹار، کِک باڈی اور بھاری آواز کی گرمائش اور دھکا۔ یہی طے کرتا ہے کہ بنیاد مضبوط ہے یا بوجھل۔" },
+    { hz: 250,   title: "250 Hz • گہرائی / گدلاپن", range: "180 – 350 Hz",    desc: "گٹار، پیانو اور آواز کا وزن — مگر زیادہ ٹریکس جمع ہوں تو مشہور <strong>مَڈ (گدلاپن) زون</strong> بن جاتا ہے۔ ہلکی کٹائی مکس کو فوراً صاف کر دیتی ہے۔" },
+    { hz: 500,   title: "500 Hz • لکڑی اور ڈبہ پن", range: "350 – 750 Hz",    desc: "اکوسٹک سازوں کی گرمائش؛ زیادہ ہو جائے تو آواز کھوکھلی یا «گتے کے ڈبے جیسی» لگتی ہے۔" },
+    { hz: 1000,  title: "1 kHz • مرکز اور نکیلاپن", range: "750 Hz – 1.5 kHz", desc: "تقریباً ہر دھن کا مرکزی سہارا — فون کے چھوٹے اسپیکر پر بھی سنائی دیتا ہے۔ زیادہ ہو تو ناک سے بولی آواز لگتی ہے۔" },
+    { hz: 2000,  title: "2 kHz • وضاحت اور اٹیک",  range: "1.5 – 3 kHz",      desc: "الفاظ کی صفائی، پِک کی چوٹ اور سنیئر کا چٹخاؤ۔ انسانی کان اس حصے میں خاص طور پر حساس ہے۔" },
+    { hz: 4000,  title: "4 kHz • تیزی اور قربت",   range: "3 – 5.5 kHz",      desc: "حروفِ صحیح، گٹار کی دھار اور بالکل سامنے ہونے کا احساس۔ احتیاط سے استعمال کریں ورنہ کان جلد تھک جاتے ہیں۔" },
+    { hz: 8000,  title: "8 kHz • چمک اور تازگی",   range: "6 – 10 kHz",       desc: "تیز «س» کی آوازیں (6–7 kHz)، سمبلز کی جھنکار اور اکوسٹک گٹار و آواز میں اسٹوڈیو چمک۔" },
+    { hz: 12000, title: "12 kHz • ہوا (Air)",      range: "10 – 16 kHz",      desc: "پورے مکس کے اوپر ریشمی اور کھلی «ہوا» کی جھلک — جیسے چبھن کے بغیر تازہ ہوا کی کھڑکی کھول دی ہو۔" }
   ],
 
   sec2Tag: "2. ایکولائزر (EQ) کو سمجھنا",
@@ -5011,14 +5011,14 @@ const PRODUCTION_REFERENCE_COPY_UR = {
     "<strong>لو-کٹ (ہائی پاس فلٹر):</strong> مقررہ فریکوئنسی سے نیچے سب کچھ کاٹ دیتا ہے۔ مکس صاف کرنے کا نمبر 1 اوزار — آواز، گٹار، اسٹرنگز اور سمبلز سے غیر ضروری گڑگڑاہٹ ہٹاتا ہے۔",
     "<strong>ہائی-کٹ (لو پاس فلٹر):</strong> مقررہ حد سے اوپر کی تیزی کو نرم کرتا ہے۔ چبھتے ٹریکس کو ملائم کرتا یا پس منظر کے پیڈز کو پیچھے دھکیلتا ہے۔",
     "<strong>بیل فلٹر اور Q فیکٹر:</strong> کسی منتخب فریکوئنسی کے آس پاس بڑھاتا یا گھٹاتا ہے۔ <em>کم Q</em> (مثلاً <code>0.7</code>) چوڑا اور سُریلا اثر دیتا ہے؛ <em>زیادہ Q</em> (مثلاً <code>4–6</code>) باریک اور سرجیکل انداز میں کھٹکنے والی گونج ہٹاتا ہے۔",
-    "<strong>لو اور ہائی شیلف:</strong> پورے باس یا پورے ٹریبل سرے کو ہموار انداز میں اوپر یا نیچے کرتا ہے (مثلاً 10 kHz سے اوپر +2 dB «ایئر» شیلف)۔",
-    "<strong>بڑھانے سے پہلے کاٹیں اور ماسکنگ:</strong> جب دو ساز ایک ہی علاقے میں ٹکرائیں (مثلاً 80–120 Hz پر کِک اور باس)، تو ثانوی ساز کو ہلکا <em>کاٹنا</em> مرکزی ساز کو بڑھاتے جانے سے زیادہ صاف سنائی دیتا ہے۔"
+    "<strong>لو اور ہائی شیلف:</strong> پورے باس یا پورے ٹریبل سرے کو ہموار انداز میں اوپر یا نیچے کرتا ہے (مثلاً 10 kHz سے اوپر +2 dB «ایئر» شیلف)۔",
+    "<strong>بڑھانے سے پہلے کاٹیں اور ماسکنگ:</strong> جب دو ساز ایک ہی علاقے میں ٹکرائیں (مثلاً 80–120 Hz پر کِک اور باس)، تو ثانوی ساز کو ہلکا <em>کاٹنا</em> مرکزی ساز کو بڑھاتے جانے سے زیادہ صاف سنائی دیتا ہے۔"
   ],
-  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
-  sec2BtnHighcut: "▶ A/B: High-Cut (1.15 kHz)",
-  sec2BtnWideQ: "▶ A/B: چوڑا Q (0.75)",
-  sec2BtnNarrowQ: "▶ A/B: تنگ Q (4.6)",
-  sec2BtnCutMid: "▶ A/B: درمیانی کٹ (−11 dB @ 500 Hz)",
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1.15 kHz)",
+  sec2BtnWideQ: "▶ A/B: چوڑا Q (0.75)",
+  sec2BtnNarrowQ: "▶ A/B: تنگ Q (4.6)",
+  sec2BtnCutMid: "▶ A/B: درمیانی کٹ (−11 dB @ 500 Hz)",
 
   sec3Tag: "3. اسٹیریو امیج اور پیننگ",
   sec3Chip: "بائیں • درمیان • دائیں",
@@ -5029,9 +5029,9 @@ const PRODUCTION_REFERENCE_COPY_UR = {
   sec3RightTitle: "بائیں اور دائیں کیا جا سکتا ہے",
   sec3RightText: "<strong>ردھم گٹار، پیانو/کی بورڈ، کورس، پرکشن اور جوابی دھنیں</strong> آواز کے لیے بیچ میں جگہ کھولتی ہیں۔ متوازن جوڑے (مثلاً گٹار بائیں، پیانو دائیں) مکس کو ہموار رکھتے ہیں۔",
   sec3Note: "<strong>مونو مطابقت چیک کریں:</strong> کلب سسٹم، بلوٹوتھ اسپیکر اور فون اکثر بائیں اور دائیں کو <em>مونو</em> میں ملا دیتے ہیں۔ اگر کوئی بہت چوڑا ایفیکٹ مونو میں کھوکھلا یا پتلا لگے تو فیز کینسلیشن ہو رہی ہے۔",
-  sec3BtnMono: "▶ 1. تنگ مونو مکس (سب درمیان میں)",
-  sec3BtnStereo: "▶ 2. کھلا اسٹیریو مکس (گٹار بائیں · پیانو دائیں)",
-  sec3BtnPanSweep: "▶ 3. پیننگ سفر (بائیں → درمیان → دائیں)",
+  sec3BtnMono: "▶ 1. تنگ مونو مکس (سب درمیان میں)",
+  sec3BtnStereo: "▶ 2. کھلا اسٹیریو مکس (گٹار بائیں · پیانو دائیں)",
+  sec3BtnPanSweep: "▶ 3. پیننگ سفر (بائیں → درمیان → دائیں)",
 
   sec4Tag: "4. گہرائی (قریب اور دور)",
   sec4Chip: "ریورب • ڈیلے • براہِ راست آواز",
@@ -5040,10 +5040,10 @@ const PRODUCTION_REFERENCE_COPY_UR = {
   sec4Steps: [
     "<strong>1. خشک بمقابلہ ریورب (Dry/Wet):</strong> جتنی براہِ راست خشک آواز پہنچے، ساز اتنا قریب لگتا ہے۔ زیادہ <em>ریورب</em> آواز کو فوراً پیچھے کمرے میں دھکیل دیتا ہے۔",
     "<strong>2. چمک (اونچی آواز کی کمی):</strong> ہوا فاصلے کے ساتھ باریک تیز آوازیں جذب کر لیتی ہے۔ روشن آواز قریب اور ہلکی مدھم (high-cut) آواز دور لگتی ہے۔",
-    "<strong>3. پری-ڈیلے اور ڈیلے:</strong> ریورب سے پہلے مختصر <em>پری-ڈیلے</em> (20–50 ms) آواز کو آگے واضح رکھتا ہے۔ تال کے ساتھ <em>ڈیلے</em> (گونج) اکثر بڑے ریورب کے مقابلے میں صاف گہرائی دیتا ہے۔"
+    "<strong>3. پری-ڈیلے اور ڈیلے:</strong> ریورب سے پہلے مختصر <em>پری-ڈیلے</em> (20–50 ms) آواز کو آگے واضح رکھتا ہے۔ تال کے ساتھ <em>ڈیلے</em> (گونج) اکثر بڑے ریورب کے مقابلے میں صاف گہرائی دیتا ہے۔"
   ],
-  sec4BtnDry: "▶ قریب اور براہِ راست (خشک، آگے)",
-  sec4BtnWet: "▶ دور اور نرم (ہلکا، زیادہ ریورب)",
+  sec4BtnDry: "▶ قریب اور براہِ راست (خشک، آگے)",
+  sec4BtnWet: "▶ دور اور نرم (ہلکا، زیادہ ریورب)",
 
   sec5Tag: "5. ڈائنامکس، کمپریسر اور ہیڈروم",
   sec5Chip: "Threshold • Ratio • Attack • Release",
@@ -5052,7 +5052,7 @@ const PRODUCTION_REFERENCE_COPY_UR = {
   sec5Facts: [
     { title: "Threshold (حد)", text: "وہ سطح (مثلاً <span dir=\"ltr\">−18 dBFS</span>) جس کے اوپر کمپریسر کام شروع کرتا ہے۔ نیچے کی آواز بے اثر گزرتی ہے۔" },
     { title: "Ratio (تناسب)", text: "حد سے اوپر کتنا دباؤ ڈالنا ہے: <code>2:1</code> نرم، <code>4:1</code> مضبوط، اور <code>10:1</code> سے اوپر لمیٹر بن جاتا ہے۔" },
-    { title: "Attack (رفتارِ گرفت)", text: "کتنی جلدی پکڑے: <em>تیز</em> (1–5 ms) نوکدار چوٹیاں ہموار کرتا ہے؛ <em>آہستہ</em> (20–40 ms) پہلا پنچ گزرنے دیتا ہے۔" },
+    { title: "Attack (رفتارِ گرفت)", text: "کتنی جلدی پکڑے: <em>تیز</em> (1–5 ms) نوکدار چوٹیاں ہموار کرتا ہے؛ <em>آہستہ</em> (20–40 ms) پہلا پنچ گزرنے دیتا ہے۔" },
     { title: "Release (رہائی)", text: "کتنی جلدی واپس نارمل ہو — گانے کے گروو کے ساتھ سانس لے تو سب سے زیادہ فطری لگتا ہے۔" }
   ],
   sec5Headroom: "<strong>ہیڈروم اور ڈیجیٹل کلپنگ (<code>0 dBFS</code>):</strong> ڈیجیٹل آڈیو میں <code>0 dBFS</code> سخت چھت ہے — اس سے اوپر آواز پھٹ جاتی ہے (کلپنگ)۔ مکسنگ کے دوران تقریباً <code>−6 dBFS</code> گنجائش رکھیں اور آخر میں صاف <strong>لمیٹر</strong> استعمال کریں۔",
@@ -5061,13 +5061,13 @@ const PRODUCTION_REFERENCE_COPY_UR = {
   sec6Chip: "فلیچر-منسن اور وقفے",
   sec6Title: "دھیمے والیوم پر سننا کان اور مکس دونوں کو کیسے بچاتا ہے",
   sec6Steps: [
-    "<strong>اونچی آواز کا دھوکا (فلیچر-منسن اثر):</strong> زیادہ والیوم پر کان خود بخود باس اور ٹریبل زیادہ محسوس کرتا ہے۔ اس لیے «+1 dB تیز» ہمیشہ بہتر لگتا ہے — A/B موازنے میں والیوم ہمیشہ برابر رکھیں!",
+    "<strong>اونچی آواز کا دھوکا (فلیچر-منسن اثر):</strong> زیادہ والیوم پر کان خود بخود باس اور ٹریبل زیادہ محسوس کرتا ہے۔ اس لیے «+1 dB تیز» ہمیشہ بہتر لگتا ہے — A/B موازنے میں والیوم ہمیشہ برابر رکھیں!",
     "<strong>دھیمے والیوم پر چیک کریں:</strong> مکس کو عام گفتگو کی سطح تک کم کریں۔ اگر آواز، سنیئر اور دھن پھر بھی صاف ہوں تو توازن درست ہے۔",
     "<strong>وقفے اور سماعت کی صحت:</strong> 30–45 منٹ مسلسل سننے سے کان تیز آوازوں کے عادی ہو جاتے ہیں۔ صرف 5 منٹ کی خاموشی کان کو تازہ کر دیتی ہے اور سماعت کو عمر بھر محفوظ رکھتی ہے۔"
   ],
-  sec6JumpArticle: "مضمون: گہرائی، دھار اور ہوا →",
-  sec6JumpPhysics: "فزکس اور آواز کی طرف →",
-  sec6JumpArranging: "ارینجنگ کی طرف →"
+  sec6JumpArticle: "مضمون: گہرائی، دھار اور ہوا →",
+  sec6JumpPhysics: "فزکس اور آواز کی طرف →",
+  sec6JumpArranging: "ارینجنگ کی طرف →"
 };
 
 const MELODY_REFERENCE_COPY_UR = {
@@ -5080,8 +5080,8 @@ const MELODY_REFERENCE_COPY_UR = {
   sec1RightTitle: "چھلانگیں عروج بناتی ہیں",
   sec1RightText: "اوپر کی طرف ایک بڑی چھلانگ (فورتھ، ففتھ، سکستھ یا آکٹیو) اچانک فضا کھول دیتی ہے اور رونگٹے کھڑے کر دیتی ہے — خاص طور پر جب دھن اس کے بعد <strong>مخالف سمت میں قدم بہ قدم</strong> توازن بحال کرے۔",
   sec1Contours: "<strong>دھن کے 4 کلاسیکی خاکے (Contours):</strong> <em>قوس (Arch)</em> (عروج تک اٹھ کر نرمی سے اترتی ہے — سدا بہار انداز)، <em>لہر (Wave)</em> (نرمی سے اوپر نیچے جھولتی ہے)، <em>چڑھائی (Ascent)</em> (کورس سے پہلے جوش بڑھاتی ہے) اور <em>اترائی (Descent)</em> (پرسکون اور ٹھہراؤ بھری)۔",
-  sec1BtnStepwise: "▶ گانے کے قابل قوسی دھن (قدم + نپی تلی چھلانگ)",
-  sec1BtnJumpy: "▶ موازنہ: صرف بڑی چھلانگیں (بے چین اور یاد رکھنے میں مشکل)",
+  sec1BtnStepwise: "▶ گانے کے قابل قوسی دھن (قدم + نپی تلی چھلانگ)",
+  sec1BtnJumpy: "▶ موازنہ: صرف بڑی چھلانگیں (بے چین اور یاد رکھنے میں مشکل)",
 
   sec2Tag: "2. موٹِف، تبدیلی اور سیکوئنس",
   sec2Chip: "3 سروں سے پورا گانا",
@@ -5093,8 +5093,8 @@ const MELODY_REFERENCE_COPY_UR = {
     "<strong>تال کی تبدیلی (Rhythmic Variation):</strong> وہی سر نئے تال (سنکوپیشن، ڈاٹڈ نوٹ یا وقفے) کے ساتھ فوراً تازہ لگتے ہیں مگر رشتہ برقرار رہتا ہے۔",
     "<strong>عروج (Climax):</strong> تیسری کوشش پر دھن پیٹرن توڑ کر اپنے سب سے اونچے یا سب سے پُراثر سر تک پہنچ جاتی ہے۔"
   ],
-  sec2BtnSeq: "▶ موٹِف سیکوئنس (ایک ہی شکل اوپر چڑھتی ہوئی)",
-  sec2BtnVar: "▶ موٹِف + تال کی تبدیلی (وہی سر، نیا گروو)",
+  sec2BtnSeq: "▶ موٹِف سیکوئنس (ایک ہی شکل اوپر چڑھتی ہوئی)",
+  sec2BtnVar: "▶ موٹِف + تال کی تبدیلی (وہی سر، نیا گروو)",
 
   sec3Tag: "3. فریزنگ اور سوال–جواب",
   sec3Chip: "سوالیہ جملہ • جوابی جملہ • سانس",
@@ -5105,9 +5105,9 @@ const MELODY_REFERENCE_COPY_UR = {
     "<strong>2. سانس کا وقفہ (Rest):</strong> خاموشی کا ایک مختصر لمحہ سوال کو اثر دکھانے دیتا ہے، گلوکار کو سانس لینے کا موقع دیتا ہے اور سازوں کے چھوٹے فل کے لیے جگہ کھولتا ہے۔",
     "<strong>3. موسیقی کا جواب (فل کیڈنس):</strong> سوال کے آغاز کو دوبارہ اٹھاتا ہے مگر آخر میں اطمینان کے ساتھ بنیادی سر (<code>I</code> / <code>Do</code>) پر اترتا ہے — «منزل پر پہنچنے» کا احساس۔"
   ],
-  sec3BtnQuestion: "▶ کھلا سوال (V پر تناؤ کے ساتھ رکتا ہے)",
-  sec3BtnAnswer: "▶ مکمل جواب (I پر سکون سے اترتا ہے)",
-  sec3BtnPeriod: "▶ مکمل سوال–جواب پیریڈ",
+  sec3BtnQuestion: "▶ کھلا سوال (V پر تناؤ کے ساتھ رکتا ہے)",
+  sec3BtnAnswer: "▶ مکمل جواب (I پر سکون سے اترتا ہے)",
+  sec3BtnPeriod: "▶ مکمل سوال–جواب پیریڈ",
 
   sec4Tag: "4. کورڈ کے سر بمقابلہ تناؤ کے سر",
   sec4Chip: "دھن اور ہارمنی کا ملاپ",
@@ -5118,8 +5118,8 @@ const MELODY_REFERENCE_COPY_UR = {
     "<strong>گزرنے والے اور پڑوسی سر (Passing &amp; Neighbor Tones):</strong> عموماً ہلکی بیٹ پر آتے ہیں اور دو کورڈ سروں کو ملائمت سے جوڑتے ہیں (مثلاً C میجر پر <code dir=\"ltr\">C – D – E</code>: یہاں <code>D</code> بڑی نرمی سے <code>C</code> کو <code>E</code> سے ملاتا ہے)۔",
     "<strong>اپوجیاٹورا (Appoggiatura) — جذباتی جھرجھری کا راز:</strong> ایک غیر کورڈ سر دلیری سے عین <em>مضبوط</em> بیٹ پر آتا ہے (مثلاً C میجر پر <code>A</code>) اور پھر ایک قدم اتر کر کورڈ کے سر (<code>G</code>) میں حل ہوتا ہے۔ یہی مختصر کشمکش تڑپ اور کشش پیدا کرتی ہے!"
   ],
-  sec4BtnChordTones: "▶ صرف کورڈ کے سر (مستحکم مگر سادہ)",
-  sec4BtnPassing: "▶ گزرنے والے سر اور اپوجیاٹورا کے ساتھ (جاندار اور پُراحساس)",
+  sec4BtnChordTones: "▶ صرف کورڈ کے سر (مستحکم مگر سادہ)",
+  sec4BtnPassing: "▶ گزرنے والے سر اور اپوجیاٹورا کے ساتھ (جاندار اور پُراحساس)",
 
   sec5Tag: "5. گانے کے حصے اور ساخت",
   sec5Chip: "Intro • Verse • Chorus • Bridge",
@@ -5140,14 +5140,14 @@ const MELODY_REFERENCE_COPY_UR = {
   sec6Title: "مشق میں دھنوں کو اعتماد سے یاد رکھنے اور پہچاننے کا طریقہ",
   sec6Steps: [
     "<strong>1. پہلے خاکہ، انفرادی سر نہیں:</strong> ذہن میں لکیر کھینچیں کہ دھن کہاں اوپر جاتی ہے، کہاں نیچے آتی ہے اور کہاں چھلانگ لگاتی ہے — بالکل پہاڑوں کے سلسلے کی طرح۔",
-    "<strong>2. آغاز اور اختتام کے سر کو کی میں پکڑیں:</strong> حوالہ کیڈنس کے فوراً بعد سنیں کہ جملہ کس سولفیج درجے (<code dir=\"ltr\">Do, Mi, Sol …</code>) سے شروع ہوتا ہے اور کہاں رکتا ہے۔",
+    "<strong>2. آغاز اور اختتام کے سر کو کی میں پکڑیں:</strong> حوالہ کیڈنس کے فوراً بعد سنیں کہ جملہ کس سولفیج درجے (<code dir=\"ltr\">Do, Mi, Sol …</code>) سے شروع ہوتا ہے اور کہاں رکتا ہے۔",
     "<strong>3. تال کو سر سے الگ کریں:</strong> پہلے ذہن میں صرف تال کا پیٹرن (آٹھویں، چوتھائی، ڈاٹڈ نوٹ) تھپتھپائیں یا بولیں، اور پھر اس میں سروں کی اونچائی بھریں۔",
     "<strong>4. فوراً اندر ہی اندر گنگنائیں:</strong> اگر آپ ایک بار سن کر فریز کو خاموشی سے ذہن میں دہرا سکتے ہیں تو وہ مختصر یادداشت میں محفوظ ہو چکی ہے — اب ہر سر آرام سے پرکھا جا سکتا ہے۔"
   ],
-  sec6JumpSolfege: "سولفیج اور درجات کی طرف →",
-  sec6JumpIntervals: "انٹرولز کی طرف →",
-  sec6JumpRhythm: "تال اور میٹر کی طرف →",
-  sec6JumpArranging: "ارینجنگ کی طرف →"
+  sec6JumpSolfege: "سولفیج اور درجات کی طرف →",
+  sec6JumpIntervals: "انٹرولز کی طرف →",
+  sec6JumpRhythm: "تال اور میٹر کی طرف →",
+  sec6JumpArranging: "ارینجنگ کی طرف →"
 };
 
 if (typeof registerKnowledgeBundle === "function") {

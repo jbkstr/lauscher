@@ -688,7 +688,7 @@ const TUTORIAL_RECIPES = {
           tr("Lied-Anfang merken: Quinte aufwärts klingt z. B. wie Star Wars.", "Song anchor: an upward fifth sounds like the opening of Star Wars.")
         ];
       },
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedIntervalDemoExercise,
     guided: {
@@ -817,7 +817,7 @@ const TUTORIAL_RECIPES = {
         tr("Takt 1 einprägen: Das ist dein „Zuhause“-Anker.", "Lock in bar 1: that is your “home” anchor."),
         tr("Beim ?-Takt fragen: Klingt er entspannt (I), offen (IV) oder drängt er heim (V)?", "At the ? bar ask: settled (I), open (IV), or pulling home (V)?")
       ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedCadenceDemoExercise,
     guided: {
@@ -921,7 +921,7 @@ const TUTORIAL_RECIPES = {
         tr("Leise mitzählen: 1 – 2 – 3 – 4 gibt dir den festen Rahmen.", "Count softly: 1 – 2 – 3 – 4 gives you a steady frame."),
         tr("Erst in Zeitlupe schauen & direkt fehlerfrei auf dem Pad mitklopfen!", "Watch in slow motion first & tap along on the pad with no penalties!")
       ],
-      startCta: () => tr("▶ Klang-Lupe starten", "▶ Start Rhythm Loupe")
+      startCta: () => tr("▶ Klang-Lupe starten", "▶ Start Rhythm Loupe")
     },
     buildCuratedExample: buildCuratedRhythmTapDemoExercise,
     guided: {
@@ -976,7 +976,7 @@ const TUTORIAL_RECIPES = {
         {
           id: "clean",
           tone: "sage",
-          title: tr("Sauber (0 ct)", "In tune (0 ct)"),
+          title: tr("Sauber (0 ct)", "In tune (0 ct)"),
           sub: tr("ruhig · glatte Welle", "calm · smooth wave"),
           play: () => {
             if (!audioEngine?.isInitialized || typeof buildIntonationFrequencies !== "function") return;
@@ -987,7 +987,7 @@ const TUTORIAL_RECIPES = {
         {
           id: "detuned",
           tone: "peach",
-          title: tr("Verstimmt (−32 ct)", "Out of tune (−32 ct)"),
+          title: tr("Verstimmt (−32 ct)", "Out of tune (−32 ct)"),
           sub: tr("unruhig · Wabern", "restless · beating"),
           play: () => {
             if (!audioEngine?.isInitialized || typeof buildIntonationFrequencies !== "function") return;
@@ -1001,7 +1001,7 @@ const TUTORIAL_RECIPES = {
         tr("Erst prüfen: Ist der Klang ruhig (sauber) oder wabernd?", "Check first: is the sound smooth (in tune) or wobbling?"),
         tr("Wenn es wabert: Hängt der Ton nach unten (zu tief) oder zieht er hoch?", "If it wobbles: does the pitch sag low (flat) or pull high (sharp)?")
       ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedIntonationDemoExercise,
     guided: {
@@ -1576,7 +1576,7 @@ function buildCuratedRhythmChoiceDemoExercise(baseEx) {
       level: Math.max(3, lvl),
       grooveKind: "micro",
       microMagMs: 58,
-      keyName: tr("Pocket ±55 ms", "Pocket ±55 ms"),
+      keyName: tr("Pocket ±55 ms", "Pocket ±55 ms"),
       targetIndex: 0,
       targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.roman },
       bars: [{ symbol: targetDef.roman, short: targetDef.short, label: targetDef.label, key: chosenKey }],
@@ -1690,7 +1690,7 @@ Object.assign(TUTORIAL_RECIPES, {
             tr("Auf die Stimmung achten: Strahlt der Akkord (Dur) oder wirkt er weich/traurig (Moll)?", "Feel the mood: radiant (major) or soft/reflective (minor)?"),
             tr("Auf Spannung achten: Reibende oder scharfe Akkorde sind meist vermindert oder übermäßig.", "Spot tension: sharp or tense chords are usually diminished or augmented.")
           ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedChordDemoExercise,
     guided: {
@@ -1791,7 +1791,7 @@ Object.assign(TUTORIAL_RECIPES, {
         tr("Erst kurz zuhören: Die Kadenz stellt dein inneres „Zuhause“ ein.", "Listen to the cadence first: it tunes your inner sense of “home”."),
         tr("Nach Hause singen: Summe im Kopf vom Zielton Schritt für Schritt zurück zu Do.", "Walk home: mentally hum step by step from the target back to Do.")
       ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedSolfegeDemoExercise,
     guided: {
@@ -1923,7 +1923,7 @@ Object.assign(TUTORIAL_RECIPES, {
         tr("Immer links starten: Lies nur die vorderste markierte Note ab.", "Always start on the left: only read the highlighted leftmost note."),
         tr("Vorzeichen prüfen: Steht links ein ♯ oder ♭, drückst du die passende schwarze Taste.", "Check accidentals: a ♯ or ♭ means tapping the matching black key.")
       ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedNotationDemoExercise,
     guided: {
@@ -2003,7 +2003,7 @@ Object.assign(TUTORIAL_RECIPES, {
         tr("Immer von unten nach oben lesen: Tiefster Ton = Grundton.", "Always read bottom to top: lowest note = root."),
         tr("Schneemann-Form prüfen: 3 Linien oder 3 Zwischenräume übereinander = Grundstellung.", "Check the snowman shape: 3 lines or 3 spaces stacked = root position.")
       ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedNotationDemoExercise,
     guided: {
@@ -2087,7 +2087,7 @@ Object.assign(TUTORIAL_RECIPES, {
         tr("Zeichen bildlich sehen: Eine sich öffnende Gabel (<) wird lauter, eine schließende (>) leiser.", "See the shape: an opening hairpin (<) grows louder, a closing one (>) softer."),
         tr("Nach jedem Treffer kurz die Erklärung lesen – so bleiben die Begriffe sofort hängen.", "Glance at the short explanation after each hit — terms stick right away.")
       ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: (baseEx) => {
       if (baseEx?.isNotationSymbols) return { ...baseEx, isTutorialDemo: true };
@@ -2235,7 +2235,7 @@ Object.assign(TUTORIAL_RECIPES, {
             tr("Erst den Grundpuls spüren, dann auf die besondere Betonung achten.", "Feel the steady pulse first, then notice the special accent or bounce."),
             tr("Klang wiederholen: Ein kurzer zweiter Durchlauf macht das Gefühl glasklar.", "Replay once: a quick second listen makes the groove unmistakable.")
           ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedRhythmChoiceDemoExercise,
     guided: {
@@ -2407,8 +2407,8 @@ function buildTutorialProductionSvg(activeKind = "overview", isEq = false) {
           : "M20 72 L244 72");
     const color = warmHi ? "var(--peach-strong)" : (brightHi ? "var(--lilac-strong)" : "var(--sage-strong)");
     const cap = warmHi
-      ? tr("Wärme-Boost (250 Hz)", "Warmth boost (250 Hz)")
-      : (brightHi ? tr("Präsenz-Boost (4 kHz)", "Presence boost (4 kHz)") : (flatHi ? tr("Neutral (Flat)", "Neutral (Flat)") : tr("Bass · Mitten · Höhen", "Bass · Mids · Highs")));
+      ? tr("Wärme-Boost (250 Hz)", "Warmth boost (250 Hz)")
+      : (brightHi ? tr("Präsenz-Boost (4 kHz)", "Presence boost (4 kHz)") : (flatHi ? tr("Neutral (Flat)", "Neutral (Flat)") : tr("Bass · Mitten · Höhen", "Bass · Mids · Highs")));
     return `
       <svg class="ex-lens-svg" viewBox="0 0 264 114" role="img" aria-hidden="true" dir="ltr">
         <line x1="20" y1="72" x2="244" y2="72" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
@@ -2422,8 +2422,8 @@ function buildTutorialProductionSvg(activeKind = "overview", isEq = false) {
   const lowHi = activeKind === "low";
   const midHi = activeKind === "mid";
   const highHi = activeKind === "high";
-  const lblLow = escapeHtml(tr("Tief · Bass (125 Hz)", "Low · Bass (125 Hz)"));
-  const lblHigh = escapeHtml(tr("Hoch · Brillant (4 kHz)", "High · Bright (4 kHz)"));
+  const lblLow = escapeHtml(tr("Tief · Bass (125 Hz)", "Low · Bass (125 Hz)"));
+  const lblHigh = escapeHtml(tr("Hoch · Brillant (4 kHz)", "High · Bright (4 kHz)"));
   return `
     <svg class="ex-lens-svg" viewBox="0 0 264 114" role="img" aria-hidden="true" dir="ltr">
       <g opacity="${highHi ? 0.25 : 1}">
@@ -2648,7 +2648,7 @@ Object.assign(TUTORIAL_RECIPES, {
         tr("Erst den Startton finden: Ist Ton 1 das „Zuhause“ (Do) oder startet es höher?", "Find note 1 first: does it start on “home” (Do) or higher up?"),
         tr("Dann Schritt für Schritt: Geht der nächste Ton hoch, runter oder bleibt er gleich?", "Then step by step: does the next note go up, down, or stay the same?")
       ],
-      startCta: () => tr("▶ 1× gemeinsam nachspielen", "▶ Play 1× together")
+      startCta: () => tr("▶ 1× gemeinsam nachspielen", "▶ Play 1× together")
     },
     buildCuratedExample: buildCuratedMelodyDemoExercise,
     guided: {
@@ -2729,7 +2729,7 @@ Object.assign(TUTORIAL_RECIPES, {
         tr("Erst Tonhöhe, dann Dauer: Tippe für jeden Platz zuerst die Klaviatur-Taste.", "Pitch first, length second: tap the piano key for each slot first."),
         tr("Im Puls zählen: Bleibt der Ton nur 1 Schlag kurz oder hält er 2 Schläge?", "Count with the pulse: does the note last 1 beat or hold for 2?")
       ],
-      startCta: () => tr("▶ 1× gemeinsam diktieren", "▶ Try 1× together")
+      startCta: () => tr("▶ 1× gemeinsam diktieren", "▶ Try 1× together")
     },
     buildCuratedExample: buildCuratedMelodyDemoExercise,
     guided: {
@@ -2803,10 +2803,10 @@ Object.assign(TUTORIAL_RECIPES, {
       },
       trickTitle: () => tr("Dein Diktat-Trick", "Your dictation trick"),
       tricks: () => [
-        tr("Schlag für Schlag denken: Konzentriere dich erst auf Schlag 1, dann auf Schlag 2 …", "Think beat by beat: focus on beat 1 first, then beat 2…"),
+        tr("Schlag für Schlag denken: Konzentriere dich erst auf Schlag 1, dann auf Schlag 2 …", "Think beat by beat: focus on beat 1 first, then beat 2…"),
         tr("Pausen hören: Wenn es auf einem Schlag still bleibt, gehört dort die Pause hin.", "Hear rests: when a beat stays silent while the pulse ticks, that’s a rest.")
       ],
-      startCta: () => tr("▶ 1× gemeinsam puzzeln", "▶ Build 1 bar together")
+      startCta: () => tr("▶ 1× gemeinsam puzzeln", "▶ Build 1 bar together")
     },
     buildCuratedExample: buildCuratedRhythmDictDemoExercise,
     guided: {
@@ -2876,7 +2876,7 @@ Object.assign(TUTORIAL_RECIPES, {
         tr("Augen kurz schließen: Zeige gedanklich mit dem Finger dorthin, woher das Instrument kommt.", "Close your eyes briefly: mentally point to where the instrument comes from."),
         tr("Klangfarbe isolieren: Blende die übrige Band aus und folge nur dem gesuchten Instrument.", "Isolate the timbre: tune out the rest of the band and follow only the target instrument.")
       ],
-      startCta: () => tr("▶ 1× gemeinsam orten", "▶ Locate 1× together")
+      startCta: () => tr("▶ 1× gemeinsam orten", "▶ Locate 1× together")
     },
     buildCuratedExample: buildCuratedSoundstageDemoExercise,
     guided: {
@@ -2951,13 +2951,13 @@ Object.assign(TUTORIAL_RECIPES, {
           ),
       ideaMascotNote: (ex) => ex?.type === "prod-eq-noise"
         ? tr("Der direkte Wechsel zwischen Neutral (Flat) und EQ macht die Färbung sofort hörbar!", "Switching directly between Neutral (Flat) and EQ makes the color jump right out!")
-        : tr("Verbinde Zahlen mit Klangwörtern: 125 Hz = warmes Brummen, 1 kHz = klarer Piepton, 4 kHz = sehr hell.", "Pair numbers with words: 125 Hz = warm hum, 1 kHz = clear beep, 4 kHz = very bright."),
+        : tr("Verbinde Zahlen mit Klangwörtern: 125 Hz = warmes Brummen, 1 kHz = klarer Piepton, 4 kHz = sehr hell.", "Pair numbers with words: 125 Hz = warm hum, 1 kHz = clear beep, 4 kHz = very bright."),
       ideaSvg: (ex) => buildTutorialProductionSvg("overview", ex?.type === "prod-eq-noise"),
       contrastTitle: (ex) => ex?.type === "prod-eq-noise"
         ? tr("Flat vs. EQ-Boost hören!", "Hear Flat vs. EQ Boost!")
         : tr("Tief · Mitte · Hoch hören!", "Hear Low · Mid · High!"),
       contrastHint: (ex) => ex?.type === "prod-eq-noise"
-        ? tr("Schalte zwischen Neutral, Wärme (250 Hz) und Präsenz (4 kHz) hin und her!", "Toggle between Neutral, Warmth (250 Hz), and Presence (4 kHz)!")
+        ? tr("Schalte zwischen Neutral, Wärme (250 Hz) und Präsenz (4 kHz) hin und her!", "Toggle between Neutral, Warmth (250 Hz), and Presence (4 kHz)!")
         : tr("Tippe alle drei Frequenzen an und spüre die gewaltigen Sprünge!", "Tap all three frequencies and feel the huge pitch range!"),
       contrastDoneHint: () => tr(
         "Super! Genau diese groben Bereiche helfen dir, jede Frequenz schnell einzuordnen.",
@@ -2971,15 +2971,15 @@ Object.assign(TUTORIAL_RECIPES, {
             audioEngine.startProductionNoiseLoop({ freqHz, q: 1.8, gainDb: 10, startBypassed: bypassed, maxDurationSec: 2.2 });
           };
           return [
-            { id: "warm", tone: "peach", title: tr("Wärme (250 Hz)", "Warmth (250 Hz)"), sub: tr("voller, dumpfer", "fuller, warmer"), play: () => playNoise(false, 250) },
-            { id: "bright", tone: "lilac", title: tr("Präsenz (4 kHz)", "Presence (4 kHz)"), sub: tr("scharf, zischend", "crisp, sizzly"), play: () => playNoise(false, 4000) },
+            { id: "warm", tone: "peach", title: tr("Wärme (250 Hz)", "Warmth (250 Hz)"), sub: tr("voller, dumpfer", "fuller, warmer"), play: () => playNoise(false, 250) },
+            { id: "bright", tone: "lilac", title: tr("Präsenz (4 kHz)", "Presence (4 kHz)"), sub: tr("scharf, zischend", "crisp, sizzly"), play: () => playNoise(false, 4000) },
             { id: "flat", tone: "sage", title: tr("Neutral (Flat · ohne EQ)", "Neutral (Flat · no EQ)"), sub: tr("dein Vergleichs-Anker", "your comparison anchor"), play: () => playNoise(true, 1000) }
           ];
         }
         return [
-          { id: "low", tone: "peach", title: tr("Tief (125 Hz)", "Low (125 Hz)"), sub: tr("warmes Bass-Brummen", "warm bass hum"), play: () => { if (audioEngine?.isInitialized) audioEngine.playProductionTone(125, 0.9); } },
-          { id: "high", tone: "lilac", title: tr("Hoch (4 kHz)", "High (4 kHz)"), sub: tr("feiner, heller Ton", "fine, bright tone"), play: () => { if (audioEngine?.isInitialized) audioEngine.playProductionTone(4000, 0.9); } },
-          { id: "mid", tone: "sage", title: tr("Mitte (1 kHz)", "Mid (1 kHz)"), sub: tr("klarer Referenzton", "clear reference tone"), play: () => { if (audioEngine?.isInitialized) audioEngine.playProductionTone(1000, 0.9); } }
+          { id: "low", tone: "peach", title: tr("Tief (125 Hz)", "Low (125 Hz)"), sub: tr("warmes Bass-Brummen", "warm bass hum"), play: () => { if (audioEngine?.isInitialized) audioEngine.playProductionTone(125, 0.9); } },
+          { id: "high", tone: "lilac", title: tr("Hoch (4 kHz)", "High (4 kHz)"), sub: tr("feiner, heller Ton", "fine, bright tone"), play: () => { if (audioEngine?.isInitialized) audioEngine.playProductionTone(4000, 0.9); } },
+          { id: "mid", tone: "sage", title: tr("Mitte (1 kHz)", "Mid (1 kHz)"), sub: tr("klarer Referenzton", "clear reference tone"), play: () => { if (audioEngine?.isInitialized) audioEngine.playProductionTone(1000, 0.9); } }
         ];
       },
       trickTitle: () => tr("Dein Studio-Trick", "Your studio trick"),
@@ -2989,16 +2989,16 @@ Object.assign(TUTORIAL_RECIPES, {
             tr("Erst grob einordnen: Klingt der Boost dumpf/tief (Bass), nasal (Mitten) oder spitz/zischend (Höhen)?", "Sort broadly first: booming/warm (bass), nasal (mids), or crisp/hissy (highs)?")
           ]
         : [
-            tr("1 kHz als Mitte merken: Alles darunter klingt wärmer, alles darüber immer spitzer.", "Anchor 1 kHz as center: everything below sounds warmer, everything above sharper."),
-            tr("Oktaven verdoppeln die Zahl: 250 → 500 → 1000 → 2000 Hz sind jeweils eine Oktave!", "Octaves double the number: 250 → 500 → 1000 → 2000 Hz are each one octave!")
+            tr("1 kHz als Mitte merken: Alles darunter klingt wärmer, alles darüber immer spitzer.", "Anchor 1 kHz as center: everything below sounds warmer, everything above sharper."),
+            tr("Oktaven verdoppeln die Zahl: 250 → 500 → 1000 → 2000 Hz sind jeweils eine Oktave!", "Octaves double the number: 250 → 500 → 1000 → 2000 Hz are each one octave!")
           ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedProductionDemoExercise,
     guided: {
       mode: "tiles",
       extraListenAction: {
-        label: (ex) => ex?.type === "prod-eq-noise" ? tr("Flat (Neutral) hören", "Hear Flat (Neutral)") : tr("1 kHz Anker", "1 kHz anchor"),
+        label: (ex) => ex?.type === "prod-eq-noise" ? tr("Flat (Neutral) hören", "Hear Flat (Neutral)") : tr("1 kHz Anker", "1 kHz anchor"),
         onClick: (ex) => {
           if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
           if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
@@ -3027,12 +3027,12 @@ Object.assign(TUTORIAL_RECIPES, {
     scaffold: {
       anchorText: (ex) => ex?.type === "prod-eq-noise"
         ? tr("Grob einordnen: warm/tief (Bass), nasal (Mitten) oder spitz (Höhen)?", "Sort broadly: warm/low (bass), nasal (mids), or crisp (highs)?")
-        : tr("Vergleiche im Kopf mit 1 kHz (Mitte): tiefer oder höher?", "Compare mentally with 1 kHz (mid): lower or higher?"),
+        : tr("Vergleiche im Kopf mit 1 kHz (Mitte): tiefer oder höher?", "Compare mentally with 1 kHz (mid): lower or higher?"),
       tipText: (ex) => {
         const hz = Number(ex?.targetItem?.freqHz || 1000);
-        if (hz <= 250) return tr("Tipp: Tiefer Bass-Bereich (≤ 250 Hz) – warm und voll.", "Tip: Low bass zone (≤ 250 Hz) — warm and full.");
-        if (hz <= 1200) return tr("Tipp: Mittlerer Bereich (300 Hz – 1,2 kHz) – präsent oder leicht nasal.", "Tip: Midrange zone (300 Hz – 1.2 kHz) — present or slightly nasal.");
-        return tr("Tipp: Oberer Höhen-Bereich (> 1,5 kHz) – hell, scharf oder zischend.", "Tip: High treble zone (> 1.5 kHz) — bright, sharp, or sizzly.");
+        if (hz <= 250) return tr("Tipp: Tiefer Bass-Bereich (≤ 250 Hz) – warm und voll.", "Tip: Low bass zone (≤ 250 Hz) — warm and full.");
+        if (hz <= 1200) return tr("Tipp: Mittlerer Bereich (300 Hz – 1,2 kHz) – präsent oder leicht nasal.", "Tip: Midrange zone (300 Hz – 1.2 kHz) — present or slightly nasal.");
+        return tr("Tipp: Oberer Höhen-Bereich (> 1,5 kHz) – hell, scharf oder zischend.", "Tip: High treble zone (> 1.5 kHz) — bright, sharp, or sizzly.");
       },
       ahaText: (ex) => tf("Starkes Studio-Ohr! Merke dir die Färbung von {lbl}.", "Sharp studio ear! Remember the color of {lbl}.", { lbl: ex?.targetItem?.symbol || "" })
     }
@@ -3125,7 +3125,7 @@ Object.assign(TUTORIAL_RECIPES, {
         tr("Erst Dur oder Moll trennen: Klingt die Basis hell (Dur-Familie) oder weich/dunkel (Moll-Familie)?", "Split major vs. minor first: is the base bright or soft/dark?"),
         tr("Dann den Farbton hören: z. B. schwebende #4 (Lydisch), bluesige ♭7 (Mixolydisch) oder helle 6 (Dorisch).", "Then spot the color tone: dreamy #4 (Lydian), bluesy ♭7 (Mixolydian), or bright 6 (Dorian).")
       ],
-      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
     },
     buildCuratedExample: buildCuratedModesDemoExercise,
     guided: {
@@ -3236,7 +3236,7 @@ function buildTutorialMidiPlaySvg(activeKind = "overview", variant = "interval-u
   } else if (variant === "scale") {
     rootIdx = 0;
     targetIdxs = [0, 1, 2, 3, 4];
-    caption = tr("Ton für Ton aufwärts spielen →", "Play note by note ascending →");
+    caption = tr("Ton für Ton aufwärts spielen →", "Play note by note ascending →");
   }
 
   const blackAfter = [0, 1, 3, 4, 5];
@@ -3436,7 +3436,7 @@ Object.assign(TUTORIAL_RECIPES, {
         tr("Erst auf „Jetzt du“ warten: Solange das Klavier klingt, hört das Mikro kurz weg, damit es nur deine Stimme misst.", "Wait for “Your turn”: while the piano plays, the mic pauses so it only hears your voice."),
         tr("1 Sekunde ruhig halten: Sing oder summe einfach auf „la“ oder „mm“ – die Oktave spielt keine Rolle!", "Hold steadily for 1 second: sing or hum on “la” or “mm” — any octave works!")
       ],
-      startCta: () => tr("▶ 1× gemeinsam ausprobieren", "▶ Try 1× together")
+      startCta: () => tr("▶ 1× gemeinsam ausprobieren", "▶ Try 1× together")
     },
     buildCuratedExample: buildCuratedSingDemoExercise,
     guided: {
@@ -3461,7 +3461,7 @@ Object.assign(TUTORIAL_RECIPES, {
         }
       },
       actSkipAction: {
-        label: () => tr("Ohne Mikro weiter →", "Continue without mic →")
+        label: () => tr("Ohne Mikro weiter →", "Continue without mic →")
       },
       listenTitle: () => tr("Erst den Startton hören", "Hear the starting note first"),
       listenText: () => tr(
@@ -3678,7 +3678,7 @@ Object.assign(TUTORIAL_RECIPES, {
           tr("Richtung prüfen: Achte auf den Pfeil (↗ hoch nach rechts, ↘ tief nach links).", "Check direction: follow the arrow (↗ up to the right, ↘ down to the left).")
         ];
       },
-      startCta: () => tr("▶ 1× gemeinsam spielen", "▶ Play 1× together")
+      startCta: () => tr("▶ 1× gemeinsam spielen", "▶ Play 1× together")
     },
     buildCuratedExample: buildCuratedMidiPlayDemoExercise,
     guided: {

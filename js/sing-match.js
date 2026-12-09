@@ -896,13 +896,13 @@ function renderSingMatchPad() {
   let title = "";
   let sub = "";
   if (phase === "starting") {
-    title = tr("Mikrofon wird gestartet …", "Starting microphone …");
+    title = tr("Mikrofon wird gestartet …", "Starting microphone …");
     sub = tr("Nichts wird aufgenommen oder gespeichert.", "Nothing is recorded or stored.");
   } else if (phase === "prompt") {
-    title = tr("Hör zu …", "Listen …");
+    title = tr("Hör zu …", "Listen …");
     sub = tr("Gleich bist du dran.", "You’re up next.");
   } else if (phase === "settle") {
-    title = tr("Gleich …", "Get ready …");
+    title = tr("Gleich …", "Get ready …");
     sub = tr("Warte, bis der Klang verklungen ist.", "Wait for the sound to fade.");
   } else if (phase === "listen") {
     title = tr("Jetzt singen!", "Sing now!");
@@ -912,7 +912,7 @@ function renderSingMatchPad() {
     if (status === "hit") {
       title = tr("Getroffen!", "Spot on!");
       sub = state.settings.singMatchAutoNext && !ex.singReplay
-        ? tr("Die nächste Aufgabe kommt gleich …", "Next task coming up …")
+        ? tr("Die nächste Aufgabe kommt gleich …", "Next task coming up …")
         : tr("Tippe für die nächste Aufgabe.", "Tap for the next task.");
     } else {
       title = tr("Nochmal singen", "Sing again");

@@ -361,7 +361,7 @@ function getDailyRoundRefreshText(block) {
   const stats = getPracticeNodeStats(block.nodeKey);
   const ago = stats ? getDailyRoundToday() - stats.lastDay : 0;
   return ago >= 7
-    ? tf("Zuletzt geübt vor {n} Tagen · kurzer Check", "Last practised {n} days ago · quick check", { n: ago })
+    ? tf("Zuletzt geübt vor {n} Tagen · kurzer Check", "Last practised {n} days ago · quick check", { n: ago })
     : tr("Kurzer Auffrisch-Check", "Quick refresher check");
 }
 
@@ -714,7 +714,7 @@ function renderDailyRoundStartPane() {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
     const sub = btn.querySelector(".opt-btn-line-sub");
-    if (sub) sub.textContent = tf("≈ {n} Min.", "≈ {n} min", { n: DAILY_ROUND_MINUTES[len] });
+    if (sub) sub.textContent = tf("≈ {n} Min.", "≈ {n} min", { n: DAILY_ROUND_MINUTES[len] });
   });
 }
 
@@ -800,7 +800,7 @@ function renderDailyRoundWeekStrip() {
       const reached = practicedCount >= goal;
       goalEl.textContent = reached
         ? tr("Wochenziel erreicht ✓", "Weekly goal reached ✓")
-        : tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal} days", { done: practicedCount, goal });
+        : tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal} days", { done: practicedCount, goal });
       goalEl.classList.toggle("is-reached", reached);
       goalEl.classList.remove("hidden");
     } else {
@@ -847,8 +847,8 @@ function renderHomeDailyRoundRow() {
   let subText = doneToday
     ? tr("Heute geschafft ✓ · Lust auf noch eine?", "Done for today ✓ · Fancy another?")
     : (pickDailyRoundRefreshTarget()
-      ? tf("Auffrischen, Feinschliff & Neues · ≈ {n} Min.", "Refresher, fine-tuning & something new · ≈ {n} min", { n: minutes })
-      : tf("Aufwärmen, Feinschliff & Neues · ≈ {n} Min.", "Warm-up, fine-tuning & something new · ≈ {n} min", { n: minutes }));
+      ? tf("Auffrischen, Feinschliff & Neues · ≈ {n} Min.", "Refresher, fine-tuning & something new · ≈ {n} min", { n: minutes })
+      : tf("Aufwärmen, Feinschliff & Neues · ≈ {n} Min.", "Warm-up, fine-tuning & something new · ≈ {n} min", { n: minutes }));
   const hintsOn = typeof isProgressHintsEnabled === "function" ? isProgressHintsEnabled() : true;
   const goal = typeof getWeeklyGoalDays === "function" ? getWeeklyGoalDays() : 0;
   if (hintsOn && goal > 0 && typeof getCurrentWeekPracticeStats === "function") {

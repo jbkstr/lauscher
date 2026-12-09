@@ -127,7 +127,9 @@ function renderCapoView() {
                   data-nns-dropdown-trigger="capoFret"
                   aria-haspopup="listbox"
                   aria-expanded="${isFretMenuOpen}">
-            <span class="nns-capo-stat-lbl">${tr("Kapodaster", "Capo")} ${buildNnsChevronSvg()}</span>
+            <span class="nns-capo-stat-lbl">${tr("Kapo", "Capo", {
+              fr: "Capo", es: "Cejilla", it: "Capo", pl: "Kapo", uk: "Капо", ur: "کیپو", tr: "Kapo", ar: "الكابو"
+            })} ${buildNnsChevronSvg()}</span>
             <strong class="nns-capo-stat-val">${capoFret === 0 ? tr("Ohne Kapo", "No Capo") : tf("Bund {n}", "Fret {n}", { n: capoFret })}</strong>
           </button>
           <div class="nns-capo-dropdown-menu${isFretMenuOpen ? "" : " hidden"}" data-nns-dropdown-menu="capoFret" role="listbox" aria-label="${escapeHtml(tr("Kapodaster-Bund", "Capo Fret"))}">

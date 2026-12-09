@@ -507,12 +507,41 @@ function getCompactCategoryMeta(meta) {
   return meta.split(/\s*[•·]\s*/)[0].trim();
 }
 
+// Kachel-Beschriftungen (z. B. „Mineur“, „Podstawy“) schrumpfen, wenn sie in einer Sprache nicht in die
+// 40-px-Kachel passen: erst compact, dann dense. Nur reine Text-Kacheln; automatisch gesetzte Stufen werden
+// bei jedem Aufruf neu bestimmt (Details an/aus ändert die Kachelgröße).
+const NODE_CIRCLE_FIT_STEPS = ["node-circle-compact", "node-circle-dense"];
+
+function fitCategoryNodeCircleLabels(container) {
+  if (!container) return;
+  container.querySelectorAll(".node-circle").forEach(el => {
+    if (el.children.length || !el.textContent.trim()) return;
+    const added = (el.dataset.autoFit || "").split(" ").filter(Boolean);
+    if (added.length) el.classList.remove(...added);
+    if (!el.clientWidth) {
+      delete el.dataset.autoFit;
+      return;
+    }
+    const overflows = () => el.scrollWidth > el.clientWidth + 0.5 || el.scrollHeight > el.clientHeight + 0.5;
+    const now = [];
+    for (const step of NODE_CIRCLE_FIT_STEPS) {
+      if (!overflows()) break;
+      if (el.classList.contains(step)) continue;
+      el.classList.add(step);
+      now.push(step);
+    }
+    if (now.length) el.dataset.autoFit = now.join(" ");
+    else delete el.dataset.autoFit;
+  });
+}
+
 function syncCategoryDetailsUI() {
   const enabled = isCategoryDetailsEnabled();
   const viewEl = document.getElementById("viewCategory");
   if (viewEl) {
     viewEl.classList.toggle("show-category-details", enabled);
   }
+  fitCategoryNodeCircleLabels(document.getElementById("categoryPageContent"));
   const labelText = typeof getStaticI18nText === "function"
     ? (getStaticI18nText("category.detailsLabel") || "Details")
     : "Details";
@@ -830,7 +859,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         "A second tone sounds over a drone — is it flat, in tune or sharp? Trains your ear for beating, just as string, wind and choir musicians need it."
       ),
       badgeHtml: `<div class="node-circle circle-lilac">${INTONATION_NODE_METER_SVG}</div>`,
-      meta: tr("5 Stufen • 35 bis 5 Cent", "5 Levels • 35 down to 5 cents"),
+      meta: tr("5 Stufen • 35 bis 5 Cent", "5 Levels • 35 down to 5 cents"),
       isBeginner: false
     },
     {
@@ -1479,7 +1508,7 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
       id: "steady",
       title: tr("Gleichmäßig (Basis)", "Steady (Basics)"),
       desc: tr("4 gleichlange halbe Noten – voller Fokus auf Tonhöhen & Solfège-Stufen", "4 steady half notes — full focus on pitch & Solfège degrees"),
-      badgeHtml: `<div class="node-circle circle-sage node-circle-compact">${tr("Basis", "Basic")}</div>`,
+      badgeHtml: `<div class="node-circle circle-sage node-circle-compact">${tr("Basis", "Basic", { fr: "Bases", es: "Bases", it: "Base", pl: "Baza", uk: "База", ur: "بنیادی", tr: "Temel", ar: "أساسي" })}</div>`,
       meta: tr("3 Tonräume • Do–Fa, Sol–Do & Ganze Tonart", "3 Ranges • Do–Fa, Sol–Do & Full Key"),
       isBeginner: true
     },
@@ -2094,7 +2123,7 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
       id: "prod-tone",
       title: tr("Frequenzen erkennen (Reinton / Sinus)", "Frequency Recognition (Sine Wave)"),
       plainTitle: tr("Frequenzen erkennen (Sinus)", "Frequency Recognition (Sine)"),
-      desc: tr("Trainiere dein absolutes Frequenz-Gefühl vom Subbass (63 Hz) bis in die Air-Höhen (12 kHz)", "Train absolute frequency recall from sub-bass (63 Hz) up to the air band (12 kHz)"),
+      desc: tr("Trainiere dein absolutes Frequenz-Gefühl vom Subbass (63 Hz) bis in die Air-Höhen (12 kHz)", "Train absolute frequency recall from sub-bass (63 Hz) up to the air band (12 kHz)"),
       badgeHtml: `<div class="node-circle circle-sage">Hz</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: true,
@@ -2102,17 +2131,17 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
         <button class="subpage-node-btn" data-launch-prod="prod-tone" data-prod-lvl="1">
           <div class="node-circle circle-sage node-circle-compact">5× Hz</div>
           <span class="node-title">${tr("Stufe 1: Basis", "Level 1: Basics")}</span>
-          <span class="node-sub">125 Hz, 250 Hz, 1k, 2k, 4k</span>
+          <span class="node-sub">125 Hz, 250 Hz, 1k, 2k, 4k</span>
         </button>
         <button class="subpage-node-btn" data-launch-prod="prod-tone" data-prod-lvl="2">
           <div class="node-circle circle-sage node-circle-compact">${tr("8× Okt", "8× Oct")}</div>
           <span class="node-title">${tr("Stufe 2: Oktavbänder", "Level 2: Octave Bands")}</span>
-          <span class="node-sub">${tr("63 Hz bis 8 kHz (Standard-EQ)", "63 Hz to 8 kHz (standard EQ)")}</span>
+          <span class="node-sub">${tr("63 Hz bis 8 kHz (Standard-EQ)", "63 Hz to 8 kHz (standard EQ)")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-prod="prod-tone" data-prod-lvl="3">
           <div class="node-circle circle-sage node-circle-compact">12× Hz</div>
           <span class="node-title">${tr("Stufe 3: Profi-Raster", "Level 3: Pro Grid")}</span>
-          <span class="node-sub">${tr("12 Bänder inkl. 800 Hz, 1,6k &amp; 12k", "12 bands incl. 800 Hz, 1.6k &amp; 12k")}</span>
+          <span class="node-sub">${tr("12 Bänder inkl. 800 Hz, 1,6k &amp; 12k", "12 bands incl. 800 Hz, 1.6k &amp; 12k")}</span>
         </button>
       `
     },
@@ -2126,17 +2155,17 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
       isBeginner: false,
       cardsHtml: `
         <button class="subpage-node-btn" data-launch-prod="prod-eq-noise" data-prod-lvl="1">
-          <div class="node-circle circle-lilac node-circle-compact">+10 dB</div>
+          <div class="node-circle circle-lilac node-circle-compact">+10 dB</div>
           <span class="node-title">${tr("Stufe 1: Breiter EQ", "Level 1: Wide EQ")}</span>
           <span class="node-sub">${tr("Q 1,6 • 6 zentrale Mix-Bänder", "Q 1.6 • 6 core mix bands")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-prod="prod-eq-noise" data-prod-lvl="2">
-          <div class="node-circle circle-lilac node-circle-compact">${tr("+8,5 dB", "+8.5 dB")}</div>
+          <div class="node-circle circle-lilac node-circle-compact">${tr("+8,5 dB", "+8.5 dB")}</div>
           <span class="node-title">${tr("Stufe 2: Oktav-EQ", "Level 2: Octave EQ")}</span>
-          <span class="node-sub">${tr("Q 2,6 • 8 Bänder (63 Hz – 8 kHz)", "Q 2.6 • 8 bands (63 Hz – 8 kHz)")}</span>
+          <span class="node-sub">${tr("Q 2,6 • 8 Bänder (63 Hz – 8 kHz)", "Q 2.6 • 8 bands (63 Hz – 8 kHz)")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-prod="prod-eq-noise" data-prod-lvl="3">
-          <div class="node-circle circle-lilac node-circle-compact">+7 dB</div>
+          <div class="node-circle circle-lilac node-circle-compact">+7 dB</div>
           <span class="node-title">${tr("Stufe 3: Chirurgisch", "Level 3: Surgical")}</span>
           <span class="node-sub">${tr("Q 4,2 • 10 schmale Resonanzen", "Q 4.2 • 10 narrow resonances")}</span>
         </button>
@@ -2791,7 +2820,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
           ${isSymbolsSec ? `
             <div class="nts-category-ref-row">
               <button type="button" class="btn-tool nts-category-ref-btn" data-open-nts-ref="1">
-                ${escapeHtml(tr("Im Wissens-Hub nachschlagen: Vortragszeichen & Symbole →", "Look up in Knowledge Hub: Expression Marks & Symbols →"))}
+                ${escapeHtml(tr("Im Wissens-Hub nachschlagen: Vortragszeichen & Symbole →", "Look up in Knowledge Hub: Expression Marks & Symbols →"))}
               </button>
             </div>
           ` : ""}
@@ -2939,7 +2968,7 @@ function appendCategoryPageFooter(container, categoryKey) {
       const catBest = getCategoryBestExamPercent(categoryKey);
       const bestLabel = escapeHtml(tr("Bestwert", "Best"));
       const catBestHtml = catBest !== null
-        ? `<span class="category-exam-score"><b>${escapeHtml(`${catBest} %`)}</b><small>${bestLabel}</small></span>`
+        ? `<span class="category-exam-score"><b>${escapeHtml(`${catBest} %`)}</b><small>${bestLabel}</small></span>`
         : "";
       const hasDueRefresh = typeof getDueExamRefreshLevels === "function" && getDueExamRefreshLevels(categoryKey).length > 0;
       const refreshHtml = hasDueRefresh
@@ -3076,6 +3105,8 @@ function openCategoryPage(categoryKey, options = {}) {
   } else {
     state.updateHeaderSubtext();
   }
+  // Erst nach dem Einblenden der Ansicht messbar
+  fitCategoryNodeCircleLabels(container);
 }
 
 /**
@@ -3090,10 +3121,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Interwały", tr: "Teori: Aralıklar", uk: "Теорія: Інтервали",
         ur: "تھیوری: انٹرولز", ar: "النظرية: المسافات"
       }),
-      openLabel: tr("Wissensmodul: Intervalle öffnen →", "Open Intervals Reference →", {
-        fr: "Ouvrir la fiche Intervalles →", es: "Abrir guía de Intervalos →", it: "Apri guida Intervalli →",
-        pl: "Otwórz poradnik Interwały →", tr: "Aralıklar rehberini aç →", uk: "Відкрити довідник «Інтервали» →",
-        ur: "انٹرولز گائیڈ کھولیں →", ar: "فتح مرجع المسافات →"
+      openLabel: tr("Wissensmodul: Intervalle öffnen →", "Open Intervals Reference →", {
+        fr: "Ouvrir la fiche Intervalles →", es: "Abrir guía de Intervalos →", it: "Apri guida Intervalli →",
+        pl: "Otwórz poradnik Interwały →", tr: "Aralıklar rehberini aç →", uk: "Відкрити довідник «Інтервали» →",
+        ur: "انٹرولز گائیڈ کھولیں →", ar: "فتح مرجع المسافات →"
       })
     },
     chords: {
@@ -3103,10 +3134,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Akordy", tr: "Teori: Akorlar", uk: "Теорія: Акорди",
         ur: "تھیوری: کارڈز", ar: "النظرية: التآلفات"
       }),
-      openLabel: tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
-        fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →",
-        pl: "Otwórz poradnik Akordy →", tr: "Akorlar rehberini aç →", uk: "Відкрити довідник «Акорди» →",
-        ur: "کارڈز گائیڈ کھولیں →", ar: "فتح مرجع التآلفات →"
+      openLabel: tr("Wissensmodul: Akkorde öffnen →", "Open Chords Reference →", {
+        fr: "Ouvrir la fiche Accords →", es: "Abrir guía de Acordes →", it: "Apri guida Accordi →",
+        pl: "Otwórz poradnik Akordy →", tr: "Akorlar rehberini aç →", uk: "Відкрити довідник «Акорди» →",
+        ur: "کارڈز گائیڈ کھولیں →", ar: "فتح مرجع التآلفات →"
       })
     },
     cadence: {
@@ -3116,10 +3147,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Kadencje", tr: "Teori: Kadanslar", uk: "Теорія: Каданси",
         ur: "تھیوری: کیڈینسز", ar: "النظرية: القفلات"
       }),
-      openLabel: tr("Wissensmodul: Kadenzen öffnen →", "Open Cadences Reference →", {
-        fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →",
-        pl: "Otwórz poradnik Kadencje →", tr: "Kadanslar rehberini aç →", uk: "Відкрити довідник «Каданси» →",
-        ur: "کیڈینسز گائیڈ کھولیں →", ar: "فتح مرجع القفلات →"
+      openLabel: tr("Wissensmodul: Kadenzen öffnen →", "Open Cadences Reference →", {
+        fr: "Ouvrir la fiche Cadences →", es: "Abrir guía de Cadencias →", it: "Apri guida Cadenze →",
+        pl: "Otwórz poradnik Kadencje →", tr: "Kadanslar rehberini aç →", uk: "Відкрити довідник «Каданси» →",
+        ur: "کیڈینسز گائیڈ کھولیں →", ar: "فتح مرجع القفلات →"
       })
     },
     solfege: {
@@ -3129,10 +3160,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Solfeż", tr: "Teori: Solfej", uk: "Теорія: Сольфеджіо",
         ur: "تھیوری: سولفیج", ar: "النظرية: الصولفيج"
       }),
-      openLabel: tr("Wissensmodul: Solfège öffnen →", "Open Solfège Reference →", {
-        fr: "Ouvrir la fiche Solfège →", es: "Abrir guía de Solfeo →", it: "Apri guida Solfeggio →",
-        pl: "Otwórz poradnik Solfeż →", tr: "Solfej rehberini aç →", uk: "Відкрити довідник «Сольфеджіо» →",
-        ur: "سولفیج گائیڈ کھولیں →", ar: "فتح مرجع الصولفيج →"
+      openLabel: tr("Wissensmodul: Solfège öffnen →", "Open Solfège Reference →", {
+        fr: "Ouvrir la fiche Solfège →", es: "Abrir guía de Solfeo →", it: "Apri guida Solfeggio →",
+        pl: "Otwórz poradnik Solfeż →", tr: "Solfej rehberini aç →", uk: "Відкрити довідник «Сольфеджіо» →",
+        ur: "سولفیج گائیڈ کھولیں →", ar: "فتح مرجع الصولفيج →"
       })
     },
     modes: {
@@ -3142,10 +3173,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Skale i mody", tr: "Teori: Modlar", uk: "Теорія: Лади",
         ur: "تھیوری: موڈز", ar: "النظرية: الأنماط"
       }),
-      openLabel: tr("Wissensmodul: Modi öffnen →", "Open Modes Reference →", {
-        fr: "Ouvrir la fiche Modes →", es: "Abrir guía de Modos →", it: "Apri guida Modi →",
-        pl: "Otwórz poradnik Mody →", tr: "Modlar rehberini aç →", uk: "Відкрити довідник «Лади» →",
-        ur: "موڈز گائیڈ کھولیں →", ar: "فتح مرجع الأنماط →"
+      openLabel: tr("Wissensmodul: Modi öffnen →", "Open Modes Reference →", {
+        fr: "Ouvrir la fiche Modes →", es: "Abrir guía de Modos →", it: "Apri guida Modi →",
+        pl: "Otwórz poradnik Mody →", tr: "Modlar rehberini aç →", uk: "Відкрити довідник «Лади» →",
+        ur: "موڈز گائیڈ کھولیں →", ar: "فتح مرجع الأنماط →"
       })
     },
     melody: {
@@ -3155,10 +3186,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Melodia", tr: "Teori: Melodi", uk: "Теорія: Мелодія",
         ur: "تھیوری: میلوڈی", ar: "النظرية: اللحن"
       }),
-      openLabel: tr("Wissensmodul: Melodie & Songform öffnen →", "Open Melody & Song Form Reference →", {
-        fr: "Ouvrir la fiche Mélodie & Forme →", es: "Abrir guía de Melodía y Forma →", it: "Apri guida Melodia e Forma →",
-        pl: "Otwórz poradnik Melodia i Forma →", tr: "Melodi ve Form rehberini aç →", uk: "Відкрити довідник «Мелодія та Форма» →",
-        ur: "میلوڈی اور ساخت گائیڈ کھولیں →", ar: "فتح مرجع اللحن والصيغة →"
+      openLabel: tr("Wissensmodul: Melodie & Songform öffnen →", "Open Melody & Song Form Reference →", {
+        fr: "Ouvrir la fiche Mélodie & Forme →", es: "Abrir guía de Melodía y Forma →", it: "Apri guida Melodia e Forma →",
+        pl: "Otwórz poradnik Melodia i Forma →", tr: "Melodi ve Form rehberini aç →", uk: "Відкрити довідник «Мелодія та Форма» →",
+        ur: "میلوڈی اور ساخت گائیڈ کھولیں →", ar: "فتح مرجع اللحن والصيغة →"
       })
     },
     rhythm: {
@@ -3168,10 +3199,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Rytm", tr: "Teori: Ritim", uk: "Теорія: Ритм",
         ur: "تھیوری: رِدھم", ar: "النظرية: الإيقاع"
       }),
-      openLabel: tr("Wissensmodul: Rhythmus öffnen →", "Open Rhythm Reference →", {
-        fr: "Ouvrir la fiche Rythme →", es: "Abrir guía de Ritmo →", it: "Apri guida Ritmo →",
-        pl: "Otwórz poradnik Rytm →", tr: "Ritim rehberini aç →", uk: "Відкрити довідник «Ритм» →",
-        ur: "رِدھم گائیڈ کھولیں →", ar: "فتح مرجع الإيقاع →"
+      openLabel: tr("Wissensmodul: Rhythmus öffnen →", "Open Rhythm Reference →", {
+        fr: "Ouvrir la fiche Rythme →", es: "Abrir guía de Ritmo →", it: "Apri guida Ritmo →",
+        pl: "Otwórz poradnik Rytm →", tr: "Ritim rehberini aç →", uk: "Відкрити довідник «Ритм» →",
+        ur: "رِدھم گائیڈ کھولیں →", ar: "فتح مرجع الإيقاع →"
       })
     },
     notation: {
@@ -3181,10 +3212,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Notacja", tr: "Teori: Notasyon", uk: "Теорія: Нотація",
         ur: "تھیوری: نوٹیشن", ar: "النظرية: التدوين"
       }),
-      openLabel: tr("Wissensmodul: Notation öffnen →", "Open Notation Reference →", {
-        fr: "Ouvrir la fiche Notation →", es: "Abrir guía de Notación →", it: "Apri guida Notazione →",
-        pl: "Otwórz poradnik Notacja →", tr: "Notasyon rehberini aç →", uk: "Відкрити довідник «Нотація» →",
-        ur: "نوٹیشن گائیڈ کھولیں →", ar: "فتح مرجع التدوين →"
+      openLabel: tr("Wissensmodul: Notation öffnen →", "Open Notation Reference →", {
+        fr: "Ouvrir la fiche Notation →", es: "Abrir guía de Notación →", it: "Apri guida Notazione →",
+        pl: "Otwórz poradnik Notacja →", tr: "Notasyon rehberini aç →", uk: "Відкрити довідник «Нотація» →",
+        ur: "نوٹیشن گائیڈ کھولیں →", ar: "فتح مرجع التدوين →"
       })
     },
     warmup: {
@@ -3194,10 +3225,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Głos", tr: "Teori: Ses", uk: "Теорія: Голос",
         ur: "تھیوری: آواز", ar: "النظرية: الصوت البشري"
       }),
-      openLabel: tr("Wissensmodul: Gesang & Stimme öffnen →", "Open Voice & Singing Reference →", {
-        fr: "Ouvrir la fiche Voix & Chant →", es: "Abrir guía de Voz y Canto →", it: "Apri guida Voce e Canto →",
-        pl: "Otwórz poradnik Głos i Śpiew →", tr: "Ses ve Şan rehberini aç →", uk: "Відкрити довідник «Голос і спів» →",
-        ur: "آواز اور گلوکاری گائیڈ کھولیں →", ar: "فتح مرجع الغناء والصوت →"
+      openLabel: tr("Wissensmodul: Gesang & Stimme öffnen →", "Open Voice & Singing Reference →", {
+        fr: "Ouvrir la fiche Voix & Chant →", es: "Abrir guía de Voz y Canto →", it: "Apri guida Voce e Canto →",
+        pl: "Otwórz poradnik Głos i Śpiew →", tr: "Ses ve Şan rehberini aç →", uk: "Відкрити довідник «Голос і спів» →",
+        ur: "آواز اور گلوکاری گائیڈ کھولیں →", ar: "فتح مرجع الغناء والصوت →"
       })
     },
     production: {
@@ -3207,10 +3238,10 @@ function getCategoryKnowledgeRefInfo(categoryKey) {
         pl: "Teoria: Produkcja", tr: "Teori: Prodüksiyon", uk: "Теорія: Продакшн",
         ur: "تھیوری: پروڈکشن", ar: "النظرية: الإنتاج"
       }),
-      openLabel: tr("Wissensmodul: Produktion & Mixing öffnen →", "Open Production & Mixing Reference →", {
-        fr: "Ouvrir la fiche Production & Mixage →", es: "Abrir guía de Producción y Mezcla →", it: "Apri guida Produzione e Mixing →",
-        pl: "Otwórz poradnik Produkcja i Miks →", tr: "Prodüksiyon ve Miks rehberini aç →", uk: "Відкрити довідник «Продакшн і Міксування» →",
-        ur: "پروڈکشن اور مکسنگ گائیڈ کھولیں →", ar: "فتح مرجع الإنتاج والمكساج →"
+      openLabel: tr("Wissensmodul: Produktion & Mixing öffnen →", "Open Production & Mixing Reference →", {
+        fr: "Ouvrir la fiche Production & Mixage →", es: "Abrir guía de Producción y Mezcla →", it: "Apri guida Produzione e Mixing →",
+        pl: "Otwórz poradnik Produkcja i Miks →", tr: "Prodüksiyon ve Miks rehberini aç →", uk: "Відкрити довідник «Продакшн і Міксування» →",
+        ur: "پروڈکشن اور مکسنگ گائیڈ کھولیں →", ar: "فتح مرجع الإنتاج والمكساج →"
       })
     }
   };
@@ -3242,7 +3273,7 @@ function openCategoryHelpPage(categoryKey, options = {}) {
     </div>
     <div class="category-help-footer">
       <button id="closeCategoryHelpBtn" class="category-help-btn" type="button">
-        <span>${tr("← Zurück zur Übungsauswahl", "← Back to Exercises")}</span>
+        <span>${tr("← Zurück zur Übungsauswahl", "← Back to Exercises")}</span>
       </button>${knowledgeRefBtnHtml}
     </div>
   `;

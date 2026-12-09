@@ -460,7 +460,7 @@ registerColocatedPhrases({
     it: "Premi ▶: Lauscher suona prima, poi canti tu.",
     pl: "Naciśnij ▶ – Lauscher zagra, potem ty śpiewasz.",
     uk: "Натисни ▶ – Lauscher зіграє, потім співаєш ти.",
-    ur: "▶ دبائیں – Lauscher پہلے بجاتا ہے، پھر آپ گاتے ہیں۔",
+    ur: "▶ دبائیں – Lauscher پہلے بجاتا ہے، پھر آپ گاتے ہیں۔",
     tr: "▶'a bas – Lauscher önce çalar, sonra sen söylersin.",
     ar: "اضغط ▶ – يعزف Lauscher أولًا، ثم تغني أنت."
   },
@@ -474,15 +474,15 @@ registerColocatedPhrases({
     tr: "Hiçbir şey kaydedilmez veya saklanmaz.",
     ar: "لا يُسجَّل أو يُحفظ أي شيء."
   },
-  "Hör zu …": {
-    fr: "Écoute …",
+  "Hör zu …": {
+    fr: "Écoute …",
     es: "Escucha…",
     it: "Ascolta…",
     pl: "Słuchaj…",
     uk: "Слухай…",
-    ur: "سنیں …",
-    tr: "Dinle …",
-    ar: "استمع …"
+    ur: "سنیں …",
+    tr: "Dinle …",
+    ar: "استمع …"
   },
   "Gleich bist du dran.": {
     fr: "C'est bientôt ton tour.",
@@ -494,15 +494,15 @@ registerColocatedPhrases({
     tr: "Birazdan sıra sende.",
     ar: "سيأتي دورك حالًا."
   },
-  "Gleich …": {
-    fr: "Un instant …",
+  "Gleich …": {
+    fr: "Un instant …",
     es: "Un momento…",
     it: "Un attimo…",
     pl: "Za chwilę…",
     uk: "Зараз…",
-    ur: "بس ایک لمحہ …",
-    tr: "Birazdan …",
-    ar: "لحظة …"
+    ur: "بس ایک لمحہ …",
+    tr: "Birazdan …",
+    ar: "لحظة …"
   },
   "Warte, bis der Klang verklungen ist.": {
     fr: "Attends que le son se soit éteint.",
@@ -544,15 +544,15 @@ registerColocatedPhrases({
     tr: "Tuttu!",
     ar: "أصبت!"
   },
-  "Die nächste Aufgabe kommt gleich …": {
-    fr: "La tâche suivante arrive …",
+  "Die nächste Aufgabe kommt gleich …": {
+    fr: "La tâche suivante arrive …",
     es: "La siguiente tarea llega enseguida…",
     it: "Il prossimo compito arriva tra poco…",
     pl: "Następne zadanie zaraz…",
     uk: "Наступне завдання вже зараз…",
-    ur: "اگلا سوال آ رہا ہے …",
-    tr: "Sonraki görev geliyor …",
-    ar: "المهمة التالية قادمة …"
+    ur: "اگلا سوال آ رہا ہے …",
+    tr: "Sonraki görev geliyor …",
+    ar: "المهمة التالية قادمة …"
   },
   "Tippe für die nächste Aufgabe.": {
     fr: "Touche pour la tâche suivante.",

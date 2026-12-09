@@ -2591,8 +2591,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 3,
         title: { de: "Stufe 3 • Triolen, 16tel & Pocket", en: "Level 3 • Triplets, 16ths & Pocket" },
         desc: {
-          de: "Komplexe Diktate, Präzisions-Tap (±28 ms) & Mikro-Timing",
-          en: "Complex dictation, precision tap (±28 ms) & micro-timing"
+          de: "Komplexe Diktate, Präzisions-Tap (±28 ms) & Mikro-Timing",
+          en: "Complex dictation, precision tap (±28 ms) & micro-timing"
         },
         modes: ["rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove"],
         apply: { rhythmMeterDifficulty: 3, rhythmDictationDifficulty: 3, rhythmTapDifficulty: 3, rhythmGrooveDifficulty: 3 }
@@ -2618,8 +2618,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 1,
         title: { de: "Stufe 1 • 5 Hauptbänder", en: "Level 1 • 5 Main Bands" },
         desc: {
-          de: "Bass bis Brillanz (+6 dB EQ im Pink Noise & Sinustöne)",
-          en: "Bass to brilliance (+6 dB EQ in pink noise & sine tones)"
+          de: "Bass bis Brillanz (+6 dB EQ im Pink Noise & Sinustöne)",
+          en: "Bass to brilliance (+6 dB EQ in pink noise & sine tones)"
         },
         modes: ["prod-tone", "prod-eq-noise"],
         apply: { prodToneDifficulty: 1, prodEqNoiseDifficulty: 1 }
@@ -2629,8 +2629,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 2,
         title: { de: "Stufe 2 • 8 Oktavbänder", en: "Level 2 • 8 Octave Bands" },
         desc: {
-          de: "Klassische 8 Studio-Bänder mit mittlerem EQ-Boost (+4 dB • Q 2,8)",
-          en: "Classic 8 studio octave bands with moderate boost (+4 dB • Q 2.8)"
+          de: "Klassische 8 Studio-Bänder mit mittlerem EQ-Boost (+4 dB • Q 2,8)",
+          en: "Classic 8 studio octave bands with moderate boost (+4 dB • Q 2.8)"
         },
         modes: ["prod-tone", "prod-eq-noise"],
         apply: { prodToneDifficulty: 2, prodEqNoiseDifficulty: 2 }
@@ -2640,8 +2640,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 3,
         title: { de: "Stufe 3 • 13 ISO-Terzbänder", en: "Level 3 • 13 ISO Third-Octaves" },
         desc: {
-          de: "Chirurgisches Mixing: 13 Frequenzen mit schmalem Q 4,5 (+3 dB)",
-          en: "Surgical mixing: 13 ISO frequencies with narrow Q 4.5 (+3 dB)"
+          de: "Chirurgisches Mixing: 13 Frequenzen mit schmalem Q 4,5 (+3 dB)",
+          en: "Surgical mixing: 13 ISO frequencies with narrow Q 4.5 (+3 dB)"
         },
         modes: ["prod-tone", "prod-eq-noise"],
         apply: { prodToneDifficulty: 3, prodEqNoiseDifficulty: 3 }
@@ -3077,7 +3077,7 @@ function sanitizeMetronomeProfileEntry(raw, fallbackIdx = 0) {
   const bpm = clampMetronomeBpm(raw.bpm);
   const subdivision = normalizeMetronomeSubdivision(raw.subdivision);
   const sound = METRONOME_SOUND_PROFILES.includes(raw.sound) ? raw.sound : null;
-  const fallbackName = `${beats.length}/4 · ${bpm} BPM`;
+  const fallbackName = `${beats.length}/4 · ${bpm} BPM`;
   const name = String(raw.name || "").trim().slice(0, 32) || fallbackName;
   return {
     id: String(raw.id || `metro_${Date.now()}_${fallbackIdx}`).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || `metro_${fallbackIdx}`,

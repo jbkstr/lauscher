@@ -1573,7 +1573,7 @@ async function startTunerSession() {
   const isStartCancelled = () => gen !== _tuner.startGen || state.currentView !== "tuner" || (typeof document !== "undefined" && Boolean(document.hidden));
   syncTunerStartButton();
   setTunerBluetoothNotice(false);
-  setTunerStatus(tr("Mikrofon wird gestartet …", "Starting microphone …"));
+  setTunerStatus(tr("Mikrofon wird gestartet …", "Starting microphone …"));
   let pendingStream = null;
   try {
     stopPlayback();
@@ -1610,7 +1610,7 @@ async function startTunerSession() {
         setTunerBluetoothNotice(Boolean(info?.bluetoothMic));
         readTunerColors();
         requestTunerWakeLock();
-        setTunerStatus(tr("Spiel oder sing einen Ton …", "Play or sing a note …"));
+        setTunerStatus(tr("Spiel oder sing einen Ton …", "Play or sing a note …"));
         document.getElementById("tunerDisplay")?.classList.remove("is-idle");
         _tuner.rafId = requestAnimationFrame(tunerLoop);
         return;
@@ -1704,7 +1704,7 @@ async function startTunerSession() {
     setTunerBluetoothNotice(bluetoothMic);
     readTunerColors();
     requestTunerWakeLock();
-    setTunerStatus(tr("Spiel oder sing einen Ton …", "Play or sing a note …"));
+    setTunerStatus(tr("Spiel oder sing einen Ton …", "Play or sing a note …"));
     document.getElementById("tunerDisplay")?.classList.remove("is-idle");
     _tuner.rafId = requestAnimationFrame(tunerLoop);
   } catch (err) {
@@ -1957,7 +1957,7 @@ function handleTunerNoPitch(now) {
   }
   renderTunerReadout(null);
   setTunerNeedle(0);
-  setTunerStatus(tr("Spiel oder sing einen Ton …", "Play or sing a note …"));
+  setTunerStatus(tr("Spiel oder sing einen Ton …", "Play or sing a note …"));
 }
 
 function analyzeTunerBuffer(signal, sampleRate, smoothDbOut, ctx) {
@@ -2166,7 +2166,7 @@ function tunerLoop() {
   if (now - _tuner.lastHopAt >= TUNER_CONFIG.hopMs) {
     _tuner.lastHopAt = now;
     if (now < _tuner.refUntil) {
-      setTunerStatus(tr("Referenzton …", "Reference tone …"));
+      setTunerStatus(tr("Referenzton …", "Reference tone …"));
     } else {
       const inst = TUNER_INSTRUMENTS[prefs.instrument] || TUNER_INSTRUMENTS.chromatic;
       const profile = getTunerDspProfile(prefs.instrument);
@@ -2325,7 +2325,7 @@ function updateTunerReading(freq, clarity, clarityThreshold, rawSignal, sampleRa
   } else if (cents > tol) {
     setTunerStatus(tr("Zu hoch – etwas tiefer stimmen", "Too high — tune down a little"), "high");
   } else {
-    setTunerStatus(tr("Fast da – Ton ruhig halten …", "Almost there — hold the note steady …"), "near");
+    setTunerStatus(tr("Fast da – Ton ruhig halten …", "Almost there — hold the note steady …"), "near");
   }
 }
 

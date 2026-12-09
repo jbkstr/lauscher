@@ -146,7 +146,7 @@ function formatMixSubtitle(mix) {
   const lvlText = getLevelDisplayForMix(mix.mode, mix.level);
   const notKeyMode = isNotationStaffMode(mix.mode) ? normalizeNotationKeyMode(mix.notationKeyMode) : "none";
   const notKeyText = notKeyMode !== "none" ? ` • ${getLocalizedNotationKeyModeLabel(notKeyMode, true)}` : "";
-  const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !isNotationMode(mix.mode) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
+  const bpmText = !mix.mode.startsWith("prod-") && mix.mode !== "intonation" && !mix.mode.startsWith("modes-") && !isNotationMode(mix.mode) && !isBlockChordMode(mix.mode) && mix.bpm > 0 ? ` • ${mix.bpm} BPM` : "";
   return `${modeLabel} • ${lvlText}${notKeyText}${bpmText}`;
 }
 
@@ -561,7 +561,7 @@ function syncBreakReminderControls() {
   const sliderEl = document.getElementById("breakReminderSlider");
   if (sliderEl) sliderEl.value = String(mins);
   const valEl = document.getElementById("breakReminderVal");
-  if (valEl) valEl.textContent = tf("{mins} Min", "{mins} min", { mins });
+  if (valEl) valEl.textContent = tf("{mins} Min", "{mins} min", { mins });
   const rowEl = document.getElementById("breakReminderDurationRow");
   if (rowEl) rowEl.classList.toggle("hidden", !enabled);
 
@@ -583,7 +583,7 @@ function renderBreakReminderModalContent() {
   }
   const contEl = document.getElementById("breakContinueBtn");
   if (contEl) {
-    contEl.textContent = tf("Weiterüben (+{mins} Min)", "Keep Practicing (+{mins} min)", { mins });
+    contEl.textContent = tf("Weiterüben (+{mins} Min)", "Keep Practicing (+{mins} min)", { mins });
   }
 }
 
@@ -1192,11 +1192,11 @@ function renderSettingsLanguageDropdown(lang = state?.settings?.language || "de"
 
 const MIX_BPM_OPTION_SPECS = [
   { key: "0",   i18nKey: "space.mixBpmDefault", fallback: "Standardtempo" },
-  { key: "70",  i18nKey: "space.mixBpm70",      fallback: "70 BPM (Ruhig)" },
-  { key: "85",  i18nKey: "space.mixBpm85",      fallback: "85 BPM (Entspannt)" },
-  { key: "95",  i18nKey: "space.mixBpm95",      fallback: "95 BPM (Mittel)" },
-  { key: "110", i18nKey: "space.mixBpm110",     fallback: "110 BPM (Flott)" },
-  { key: "125", i18nKey: "space.mixBpm125",     fallback: "125 BPM (Sportlich)" }
+  { key: "70",  i18nKey: "space.mixBpm70",      fallback: "70 BPM (Ruhig)" },
+  { key: "85",  i18nKey: "space.mixBpm85",      fallback: "85 BPM (Entspannt)" },
+  { key: "95",  i18nKey: "space.mixBpm95",      fallback: "95 BPM (Mittel)" },
+  { key: "110", i18nKey: "space.mixBpm110",     fallback: "110 BPM (Flott)" },
+  { key: "125", i18nKey: "space.mixBpm125",     fallback: "125 BPM (Sportlich)" }
 ];
 
 function renderMixCreatorDropdowns() {
@@ -1857,7 +1857,7 @@ function renderProfileAccountView(options = {}) {
       key: "focus",
       options: focusOptions,
       selectedKeys: focusKeys,
-      placeholderText: tr("Auswählen …", "Choose …"),
+      placeholderText: tr("Auswählen …", "Choose …"),
       emptyTagsText: getLocalizedProfileFocus("allround").label,
       onToggle: (focusKey) => {
         const nextList = toggleProfileFocusValue(getResolvedProfileFocuses(state.profile), focusKey);

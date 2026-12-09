@@ -9,11 +9,11 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "P1",
     name: "التطابق التام (أونيسون)",
     semitones: 0,
-    ratio: "1 : 1",
-    ratioExplain: "النسبة 1 : 1 تعني أن النغمتين تهتزان بالسرعة نفسها تماماً. بينما تُكمل النغمة الأولى دورة واحدة، تُكمل النغمة الثانية دورة واحدة — فهما نفس الطبقة الصوتية تماماً.",
+    ratio: "1 : 1",
+    ratioExplain: "النسبة 1 : 1 تعني أن النغمتين تهتزان بالسرعة نفسها تماماً. بينما تُكمل النغمة الأولى دورة واحدة، تُكمل النغمة الثانية دورة واحدة — فهما نفس الطبقة الصوتية تماماً.",
     category: "pure",
     mood: "اندماج كامل، نقطة استقرار، تطابق تام",
-    physics: "تشترك النغمتان في التردد نفسه بالضبط (مثلاً 261.6 Hz و 261.6 Hz). تتطابق موجاتهما الصوتية في انسجام كامل.",
+    physics: "تشترك النغمتان في التردد نفسه بالضبط (مثلاً 261.6 Hz و 261.6 Hz). تتطابق موجاتهما الصوتية في انسجام كامل.",
     songsAsc: "«One Note Samba» (لحن المقطع على نغمة واحدة)، بداية «Thank You for the Music» (ABBA – أول مقطعين)",
     songsDesc: "أي نغمة متكررة في مقاطع إيقاعية (مثلاً مقدمة «Poker Face» لـ Lady Gaga)"
   },
@@ -22,8 +22,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "m2",
     name: "ثانية صغيرة",
     semitones: 1,
-    ratio: "16 : 15",
-    ratioExplain: "النسبة 16 : 15 تعني أن النغمة الأعلى تهتز أسرع بقليل جداً من النغمة الأدنى. لا تلتقي قممهما إلا مرة كل 16 دورة (أو 15 للنغمة الأدنى) — مما يُحدث تذبذباً صوتياً حاداً بينهما.",
+    ratio: "16 : 15",
+    ratioExplain: "النسبة 16 : 15 تعني أن النغمة الأعلى تهتز أسرع بقليل جداً من النغمة الأدنى. لا تلتقي قممهما إلا مرة كل 16 دورة (أو 15 للنغمة الأدنى) — مما يُحدث تذبذباً صوتياً حاداً بينهما.",
     category: "tension",
     mood: "مشدود، متسلل، غامض، مُلحّ (النغمة الحساسة!)",
     physics: "تستغرق الموجتان 16 دورة لإعادة التزامن. وبسبب تقارب الطبقتين الشديد على الغشاء القاعدي للأذن الداخلية، ينشأ احتكاك صوتي مسموع بوضوح.",
@@ -35,8 +35,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "M2",
     name: "ثانية كبيرة",
     semitones: 2,
-    ratio: "9 : 8",
-    ratioExplain: "النسبة 9 : 8 تعني أن 8 اهتزازات من النغمة الأدنى تتزامن مع 9 اهتزازات من النغمة الأعلى. قريبتان بما يكفي للشعور بالاتصال، ومنفتحتان بما يكفي لتبدو كخطوة لحنية واضحة.",
+    ratio: "9 : 8",
+    ratioExplain: "النسبة 9 : 8 تعني أن 8 اهتزازات من النغمة الأدنى تتزامن مع 9 اهتزازات من النغمة الأعلى. قريبتان بما يكفي للشعور بالاتصال، ومنفتحتان بما يكفي لتبدو كخطوة لحنية واضحة.",
     category: "major",
     mood: "خطوة طبيعية، سردية، منفتحة، بداية لحن",
     physics: "تنشأ النسبة 9:8 طبيعياً بتراكم خامستين تامتين ثم الهبوط بأوكتاف. تبدو كخطوة لطيفة للانطلاق من نقطة القرار.",
@@ -48,8 +48,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "m3",
     name: "ثالثة صغيرة",
     semitones: 3,
-    ratio: "6 : 5",
-    ratioExplain: "النسبة 6 : 5 تعني أنه بينما تهتز النغمة الأدنى 5 مرات، تهتز النغمة الأعلى 6 مرات. نسبة متماسكة ومستقرة تمنح صوتاً دافئاً وسلساً ومفعماً بالتعبير.",
+    ratio: "6 : 5",
+    ratioExplain: "النسبة 6 : 5 تعني أنه بينما تهتز النغمة الأدنى 5 مرات، تهتز النغمة الأعلى 6 مرات. نسبة متماسكة ومستقرة تمنح صوتاً دافئاً وسلساً ومفعماً بالتعبير.",
     category: "minor",
     mood: "تأملي، دافئ، حزين قليلاً، حميمي وعميق",
     physics: "عند النسبة 6:5 يظل التوافق سلساً جداً (مؤتلفاً)، لكنه أخفض من الثالثة الكبيرة — وهو القلب العاطفي لكل تآلف صغير.",
@@ -61,8 +61,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "M3",
     name: "ثالثة كبيرة",
     semitones: 4,
-    ratio: "5 : 4",
-    ratioExplain: "النسبة 5 : 4 تعني أن 5 دورات من النغمة الأعلى تتناسب بوضوح مع 4 دورات من النغمة الأساسية. ولأن 5 و 4 عددان صحيحان صغيران، تندمج النغمتان في صوت كبير مشرق ومضيء.",
+    ratio: "5 : 4",
+    ratioExplain: "النسبة 5 : 4 تعني أن 5 دورات من النغمة الأعلى تتناسب بوضوح مع 4 دورات من النغمة الأساسية. ولأن 5 و 4 عددان صحيحان صغيران، تندمج النغمتان في صوت كبير مشرق ومضيء.",
     category: "major",
     mood: "مشرق، ودود، دافئ، واثق (قلب كل تآلف ثلاثي كبير)",
     physics: "تظهر النسبة 5:4 طبيعياً في أسفل سلسلة النغمات التوافقية العلوية (التوافقية الخامسة) في كل نغمة مُغنّاة أو منقورة.",
@@ -74,8 +74,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "P4",
     name: "رابعة تامة",
     semitones: 5,
-    ratio: "4 : 3",
-    ratioExplain: "النسبة 4 : 3 تعني أنه بينما تهتز النغمة الأدنى 3 مرات، تهتز النغمة الأعلى 4 مرات. عند كل ثالث قمة موجية، تتطابق النغمتان مجدداً بدقة!",
+    ratio: "4 : 3",
+    ratioExplain: "النسبة 4 : 3 تعني أنه بينما تهتز النغمة الأدنى 3 مرات، تهتز النغمة الأعلى 4 مرات. عند كل ثالث قمة موجية، تتطابق النغمتان مجدداً بدقة!",
     category: "pure",
     mood: "ندائي، احتفالي، يشبه الأبواق، واسع ومنفتح",
     physics: "باعتبارها انقلاباً للخامسة التامة داخل الأوكتاف، تحتفظ الرابعة بنسبة 4:3 النقية. تبدو صلبة بمفردها، لكنها فوق نغمة باس غالباً ما تميل للاستقرار خطوةً إلى الثالثة.",
@@ -87,8 +87,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "TT",
     name: "ترايتون (رابعة زائدة / خامسة ناقصة)",
     semitones: 6,
-    ratio: "تقريباً 45 : 32",
-    ratioExplain: "النسبة 45 : 32 تعني أن الموجتين تجدان صعوبة في إيجاد أرضية مشتركة — لا تعودان للتزامن إلا بعد 32 و 45 دورة. وتسمع أذننا هذا التقاطع المستمر كتوتر متأجج!",
+    ratio: "تقريباً 45 : 32",
+    ratioExplain: "النسبة 45 : 32 تعني أن الموجتين تجدان صعوبة في إيجاد أرضية مشتركة — لا تعودان للتزامن إلا بعد 32 و 45 دورة. وتسمع أذننا هذا التقاطع المستمر كتوتر متأجج!",
     category: "tension",
     mood: "عائم، غامض، مكهرب، غير محلول",
     physics: "يقسم الأوكتاف إلى نصفين تماماً (6 أنصاف نغمات). ولأن الموجتين تفتقران إلى مضاعف مشترك بسيط، ينشأ احتكاك هارموني لا تخطئه الأذن — وهو المحرك داخل تآلفات الدومينانت السباعية (V7).",
@@ -100,8 +100,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "P5",
     name: "خامسة تامة",
     semitones: 7,
-    ratio: "3 : 2",
-    ratioExplain: "النسبة 3 : 2 تعني أن النغمة الأعلى تهتز أسرع مرة ونصف بالضبط (1.5×) من النغمة الأساسية. موجتان طويلتان في الأسفل تحتضنان ثلاث موجات في الأعلى بلا أي اهتزاز — استقرار نقي!",
+    ratio: "3 : 2",
+    ratioExplain: "النسبة 3 : 2 تعني أن النغمة الأعلى تهتز أسرع مرة ونصف بالضبط (1.5×) من النغمة الأساسية. موجتان طويلتان في الأسفل تحتضنان ثلاث موجات في الأعلى بلا أي اهتزاز — استقرار نقي!",
     category: "pure",
     mood: "بطولي، قوي، راسخ، شديد الصفاء (العمود الفقري لتآلفات الباور)",
     physics: "بعد الأوكتاف، تُعد 3:2 أبسط نسبة تردد في الموسيقى. وهذا الصفاء الفائق هو السبب في أن الجيتار الكهربائي المشوَّه بشدة يظل متماسكاً عند عزف الخامسات (Power Chords).",
@@ -113,8 +113,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "m6",
     name: "سادسة صغيرة",
     semitones: 8,
-    ratio: "8 : 5",
-    ratioExplain: "النسبة 8 : 5 تعني أن 5 دورات من النغمة الأساسية تقابل 8 دورات من النغمة الأعلى. يمنح هذا التشكيل إحساساً رحباً جارفاً مشوباً بحنين رقيق.",
+    ratio: "8 : 5",
+    ratioExplain: "النسبة 8 : 5 تعني أن 5 دورات من النغمة الأساسية تقابل 8 دورات من النغمة الأعلى. يمنح هذا التشكيل إحساساً رحباً جارفاً مشوباً بحنين رقيق.",
     category: "minor",
     mood: "مشتاق، درامي، حلو ومُر، سينمائي رومانسي",
     physics: "هي انقلاب الثالثة الكبيرة (8:5). تجمع بين اتساع المدى اللحني ولون التآلف الصغير الناعم.",
@@ -126,8 +126,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "M6",
     name: "سادسة كبيرة",
     semitones: 9,
-    ratio: "5 : 3",
-    ratioExplain: "النسبة 5 : 3 تعني أنه بينما تهتز النغمة الأساسية 3 مرات، تهتز النغمة الأعلى 5 مرات. الأعداد الصحيحة الصغيرة تمنح هذه القفزة الواسعة توهجاً غنائياً دافئاً بشكل خاص.",
+    ratio: "5 : 3",
+    ratioExplain: "النسبة 5 : 3 تعني أنه بينما تهتز النغمة الأساسية 3 مرات، تهتز النغمة الأعلى 5 مرات. الأعداد الصحيحة الصغيرة تمنح هذه القفزة الواسعة توهجاً غنائياً دافئاً بشكل خاص.",
     category: "major",
     mood: "مرح، دافئ القلب، ريفي، مُرحِّب",
     physics: "وثيقة الصلة بالثالثة الصغيرة (انقلابها)، وتبدو النسبة 5:3 سلسة وغنائية وسهلة الغناء طبيعياً.",
@@ -139,8 +139,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "m7",
     name: "سابعة صغيرة",
     semitones: 10,
-    ratio: "16 : 9",
-    ratioExplain: "النسبة 16 : 9 (أو 7 : 4 في السلسلة التوافقية الطبيعية) تتوقف قبل سرعة الأوكتاف 2:1 بقليل. هذا الفارق الطفيف يمنح البلوز والسول والفانك جاذبيتها المسترخية.",
+    ratio: "16 : 9",
+    ratioExplain: "النسبة 16 : 9 (أو 7 : 4 في السلسلة التوافقية الطبيعية) تتوقف قبل سرعة الأوكتاف 2:1 بقليل. هذا الفارق الطفيف يمنح البلوز والسول والفانك جاذبيتها المسترخية.",
     category: "tension",
     mood: "بلوزي، مسترخٍ، مفعم بالروح، مع ميل لطيف للهبوط",
     physics: "تظهر طبيعياً كالتوافقية السابعة (7:4). وبدلاً من أن تبدو قاسية، تُليّن الجمود الهارموني وتغذي إيقاعات تآلفات الدومينانت السباعية.",
@@ -152,8 +152,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "M7",
     name: "سابعة كبيرة",
     semitones: 11,
-    ratio: "15 : 8",
-    ratioExplain: "النسبة 15 : 8 تقل بنصف نغمة ضئيل فقط عن 16 : 8 (الأوكتاف 2:1!). ولأن النغمتين تكادان تندمجان في تطابق الأوكتاف — دون أن تفعلا تماماً — تتلألآن بتوتر حاد ورقيق.",
+    ratio: "15 : 8",
+    ratioExplain: "النسبة 15 : 8 تقل بنصف نغمة ضئيل فقط عن 16 : 8 (الأوكتاف 2:1!). ولأن النغمتين تكادان تندمجان في تطابق الأوكتاف — دون أن تفعلا تماماً — تتلألآن بتوتر حاد ورقيق.",
     category: "tension",
     mood: "حالم وثرِي (داخل تآلف Maj7) أو لاذع ومتوتر (بمفرده)",
     physics: "أقل من الأوكتاف بنصف خطوة واحدة فقط (15:8). تحتك بحدة بالنغمة الأساسية عندما تُعزف منفردة، لكنها حين تُحتضن داخل تآلف ثلاثي كبير (Cmaj7) تتحول إلى دفء جازي آسر.",
@@ -165,8 +165,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "P8",
     name: "أوكتاف تام",
     semitones: 12,
-    ratio: "2 : 1",
-    ratioExplain: "النسبة 2 : 1 تعني أن النغمة الأعلى تهتز بالضبط ضعف سرعة النغمة الأدنى (نصف الطول الموجي). كل موجة طويلة تحتضن موجتين قصيرتين بدقة — فتندمجان كأنهما نغمة واحدة!",
+    ratio: "2 : 1",
+    ratioExplain: "النسبة 2 : 1 تعني أن النغمة الأعلى تهتز بالضبط ضعف سرعة النغمة الأدنى (نصف الطول الموجي). كل موجة طويلة تحتضن موجتين قصيرتين بدقة — فتندمجان كأنهما نغمة واحدة!",
     category: "pure",
     mood: "رحابة، وضوح، اكتمال — نفس النغمة في مستوى أعلى",
     physics: "مضاعفة تردد دقيقة (2:1). كلما غنّت أصوات مختلطة أو كبار وأطفال اللحن «نفسه» معاً، يغنون تلقائياً بفارق أوكتاف.",
@@ -178,8 +178,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "m9",
     name: "تاسعة صغيرة",
     semitones: 13,
-    ratio: "32 : 15",
-    ratioExplain: "النسبة 32 : 15 تعني أن النغمة الأعلى تهتز أسرع بقليل من ضعف سرعة النغمة الأساسية (أوكتاف + ثانية صغيرة). هذه النسبة المتوترة تُنتج لدغة هارمونية نارية وحادة.",
+    ratio: "32 : 15",
+    ratioExplain: "النسبة 32 : 15 تعني أن النغمة الأعلى تهتز أسرع بقليل من ضعف سرعة النغمة الأساسية (أوكتاف + ثانية صغيرة). هذه النسبة المتوترة تُنتج لدغة هارمونية نارية وحادة.",
     category: "tension",
     mood: "شرقي وغرائبي، درامي، عالي التوتر (تآلفات الفلامنكو والجاز المعدّلة)",
     physics: "أوكتاف مضاف إليه نصف نغمة. المسافة الأوسع تُخفف قليلاً من الاحتكاك القريب مقارنةً بالثانية الصغيرة، لكنها تحافظ على حدّتها الداكنة.",
@@ -191,8 +191,8 @@ const INTERVAL_ENCYCLOPEDIA_AR = [
     symbol: "M9",
     name: "تاسعة كبيرة",
     semitones: 14,
-    ratio: "9 : 4",
-    ratioExplain: "النسبة 9 : 4 تعني أنه بينما تهتز النغمة الأساسية العميقة 4 مرات، تُكمل النغمة الأعلى 9 دورات (أكثر من ضعف السرعة). المسافة الواسعة تمنح لوناً هوائياً مضيئاً وعصرياً.",
+    ratio: "9 : 4",
+    ratioExplain: "النسبة 9 : 4 تعني أنه بينما تهتز النغمة الأساسية العميقة 4 مرات، تُكمل النغمة الأعلى 9 دورات (أكثر من ضعف السرعة). المسافة الواسعة تمنح لوناً هوائياً مضيئاً وعصرياً.",
     category: "major",
     mood: "هوائي، عصري، عائم وثرِي (لون البوب والنيو-سول)",
     physics: "أوكتاف مضاف إليه ثانية كبيرة (أو خامستان متراكمتان: C → G → D). تضيف اتساعاً متلألئاً لتآلفات add9 و maj9.",
@@ -241,7 +241,7 @@ const CADENCE_ENCYCLOPEDIA_AR = [
     tag: "توتر معلّق",
     tagClass: "tag-peach",
     bars: ["I", "IV", "ii", "V"],
-    whyItWorks: "التوقف في منتصف الجملة مباشرةً على **الدرجة المسيطرة (V)** يعمل مثل نقطتين رأسيتين في الموسيقى: «…ترقّب، ها هو قادم!» وفي المقطع أو ما قبل اللازمة، تجعل نصف القفلة دخول اللازمة على **I** يبدو مبهجاً للغاية.",
+    whyItWorks: "التوقف في منتصف الجملة مباشرةً على **الدرجة المسيطرة (V)** يعمل مثل نقطتين رأسيتين في الموسيقى: «…⁠ترقّب، ها هو قادم!» وفي المقطع أو ما قبل اللازمة، تجعل نصف القفلة دخول اللازمة على **I** يبدو مبهجاً للغاية.",
     songs: [
       "موضوعات السوناتا الكلاسيكية (موتسارت، هايدن)",
       "تقريباً كل مقطع تمهيدي (Pre-Chorus) في البوب قبل دخول اللازمة",
@@ -699,7 +699,7 @@ const KNOWLEDGE_ARTICLES_AR = [
         <div class="article-highlight-box">
           <h4>دليل فوري: أذنك تسمع السياق بالفعل</h4>
           <p>سواء في دو الكبير أو فا الكبير، ما إن يتحدد السلم حتى تشعر أذنك تلقائياً باندفاع الدرجة المسيطرة (<strong>V</strong>) وراحة العودة إلى درجة القرار (<strong>I</strong>):</p>
-          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ استمع للقفلة الأصيلة (I – IV – V7 – I)</button>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ استمع للقفلة الأصيلة (I – IV – V7 – I)</button>
         </div>
 
         <h3>كيف تتطور بثبات (عادة الدقائق العشر)</h3>
@@ -780,16 +780,16 @@ const KNOWLEDGE_ARTICLES_AR = [
           <h4>اختبار سمعي: استمع للكلمات المتقابلة مباشرةً</h4>
           <p>تجاهل النظرية لعشر ثوانٍ — ولاحظ فقط أي <strong>إحساس يومي</strong> يقفز إلى ذهنك في كل ثنائي:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-dense">▶ ضيق ومزدحم</button>
-            <button class="btn-tool" data-play-custom="talk-open">▶ واسع وهوائي</button>
+            <button class="btn-tool" data-play-custom="talk-dense">▶ ضيق ومزدحم</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ واسع وهوائي</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-warm">▶ دافئ ومخملي</button>
-            <button class="btn-tool" data-play-custom="talk-sharp">▶ ساطع وحاد</button>
+            <button class="btn-tool" data-play-custom="talk-warm">▶ دافئ ومخملي</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ ساطع وحاد</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-drive">▶ مندفع للأمام</button>
-            <button class="btn-tool" data-play-custom="talk-float">▶ عائم وساكن</button>
+            <button class="btn-tool" data-play-custom="talk-drive">▶ مندفع للأمام</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ عائم وساكن</button>
           </div>
         </div>
 
@@ -907,7 +907,7 @@ const KNOWLEDGE_ARTICLES_AR = [
         <div class="article-highlight-box">
           <h4>استمع للصيغة مباشرةً (في دو الكبير: C – G – Am – F):</h4>
           <p>أصغِ كيف يتبدّل اللون العاطفي من مازورة إلى أخرى:</p>
-          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ تشغيل تتابع البوب (I – V – vi – IV)</button>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ تشغيل تتابع البوب (I – V – vi – IV)</button>
         </div>
 
         <h3>علم النفس داخل تلك الموازير الأربع</h3>
@@ -931,7 +931,7 @@ const KNOWLEDGE_ARTICLES_AR = [
           <p>
             يحتفظ كثير من المنتجين بالتآلفات الأربعة نفسها لكنهم يبدأون الدورة من التآلف الثالث (الصغير النسبي: <strong>vi – IV – I – V</strong>). وفوراً تصبح الدورة أغمق وأكثر شجناً ودرامية (تماماً مثل <em>Numb</em> لـ Linkin Park أو <em>Save Tonight</em> لـ Eagle-Eye Cherry):
           </p>
-          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ قارن الدورة البادئة بالصغير (vi – IV – I – V)</button>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ قارن الدورة البادئة بالصغير (vi – IV – I – V)</button>
         </div>
       </div>
     `
@@ -956,8 +956,8 @@ const KNOWLEDGE_ARTICLES_AR = [
           في السلم الكبير، يفصل نصف نغمة واحد فقط الدرجة السابعة (<strong>B</strong> في دو الكبير) عن درجة القرار العلوية (<strong>C</strong>). اعزف سلماً من C صعوداً إلى B وتوقف هناك تماماً، وستجد أذنك تطالب بالنغمة الأخيرة بإلحاح:
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="scale-unresolved">▶ سلم يتوقف عند B (غير محلول!)</button>
-          <button class="btn-tool" data-play-custom="leading-tone">▶ استمع للحلّ B → C</button>
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ سلم يتوقف عند B (غير محلول!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ استمع للحلّ B → C</button>
         </div>
 
         <h3>2. انطباق الترايتون (V7 → I)</h3>
@@ -971,7 +971,7 @@ const KNOWLEDGE_ARTICLES_AR = [
         <div class="article-highlight-box">
           <h4>استمع للنغمتين الدليليتين وهما تنطبقان للداخل:</h4>
           <p>أولاً ترنّ F و B معاً في توتر حاد، ثم تنضغطان للداخل نحو E و C (انفراج نقي):</p>
-          <button class="btn-tool" data-play-custom="tritone-collapse">▶ استمع لانطباق الترايتون (F+B → E+C)</button>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ استمع لانطباق الترايتون (F+B → E+C)</button>
         </div>
       </div>
     `
@@ -999,8 +999,8 @@ const KNOWLEDGE_ARTICLES_AR = [
         <div class="article-highlight-box">
           <h4>استمع للمقارنة جنباً إلى جنب:</h4>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="plagal-major">▶ القياسي: C – F – C</button>
-            <button class="btn-tool" data-play-custom="plagal-minor">▶ حيلة الصغير: C – F – Fm – C</button>
+            <button class="btn-tool" data-play-custom="plagal-major">▶ القياسي: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ حيلة الصغير: C – F – Fm – C</button>
           </div>
         </div>
 
@@ -1034,8 +1034,8 @@ const KNOWLEDGE_ARTICLES_AR = [
           <h4>اختبار استماع سريع: التوتر يحتاج إلى انفراج</h4>
           <p>استمع أولاً إلى ائتلاف ثابت نقي — ثم استمع إلى احتكاك معلّق ينفرج بصفاء نحو القرار:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-progression="I,I,I">▶ ائتلاف نقي فقط (ثابت)</button>
-            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ احتكاك → انفراج</button>
+            <button class="btn-tool" data-play-progression="I,I,I">▶ ائتلاف نقي فقط (ثابت)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ احتكاك → انفراج</button>
           </div>
         </div>
 
@@ -1053,9 +1053,9 @@ const KNOWLEDGE_ARTICLES_AR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
             <div class="spectrum-sub">الأوكتاف (2:1)، الخامسة التامة (3:2) والرابعة التامة (4:3): نقية ومتماسكة لدرجة أنك تكاد تسمع صوتاً واحداً مركباً — مثالية لتآلفات الباور والنغمات الممتدة والخاتمات الرنانة.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="P8">▶ أوكتاف (2:1)</button>
-              <button class="btn-tool" data-play-interval-harm="P5">▶ خامسة (3:2)</button>
-              <button class="btn-tool" data-play-interval-harm="P4">▶ رابعة (4:3)</button>
+              <button class="btn-tool" data-play-interval-harm="P8">▶ أوكتاف (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ خامسة (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ رابعة (4:3)</button>
             </div>
           </div>
 
@@ -1067,9 +1067,9 @@ const KNOWLEDGE_ARTICLES_AR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">الثالثات والسادسات الكبيرة والصغيرة: استقلالية كافية لتتألق بعاطفة الكبير أو الصغير الدافئة. معلومة طريفة: اعتبر منظّرو العصور الوسطى المبكرة الثالثات متنافرة قبل أن يجعلها عصر النهضة قلب الهارمونية!</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M3">▶ ثالثة كبيرة (5:4)</button>
-              <button class="btn-tool" data-play-interval-harm="m3">▶ ثالثة صغيرة (6:5)</button>
-              <button class="btn-tool" data-play-interval-harm="M6">▶ سادسة كبيرة (5:3)</button>
+              <button class="btn-tool" data-play-interval-harm="M3">▶ ثالثة كبيرة (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ ثالثة صغيرة (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ سادسة كبيرة (5:3)</button>
             </div>
           </div>
 
@@ -1081,8 +1081,8 @@ const KNOWLEDGE_ARTICLES_AR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
             <div class="spectrum-sub">الثانية الكبيرة والسابعة الصغيرة تضيفان احتكاكاً لطيفاً متحركاً — لا غنى عنه في البلوز و R&amp;B وتآلفات الجاز السباعية الغنية.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M2">▶ ثانية كبيرة (9:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m7">▶ سابعة صغيرة (16:9)</button>
+              <button class="btn-tool" data-play-interval-harm="M2">▶ ثانية كبيرة (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ سابعة صغيرة (16:9)</button>
             </div>
           </div>
 
@@ -1094,9 +1094,9 @@ const KNOWLEDGE_ARTICLES_AR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
             <div class="spectrum-sub">الثانية الصغيرة والسابعة الكبيرة والترايتون تتصادم بتذبذب صوتي سريع — مثل قرش فيلم Jaws وهو يدور أو النغمة الحساسة وهي تميل بإلحاح نحو القرار.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="TT">▶ ترايتون (45:32)</button>
-              <button class="btn-tool" data-play-interval-harm="M7">▶ سابعة كبيرة (15:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m2">▶ ثانية صغيرة (16:15)</button>
+              <button class="btn-tool" data-play-interval-harm="TT">▶ ترايتون (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ سابعة كبيرة (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ ثانية صغيرة (16:15)</button>
             </div>
           </div>
         </div>
@@ -1104,7 +1104,7 @@ const KNOWLEDGE_ARTICLES_AR = [
         <h3>2. ماذا يحدث بيولوجياً داخل أذنك؟</h3>
         <ul class="article-steps-list">
           <li><strong>عرض النطاق الحرج (القوقعة):</strong> على طول الغشاء القاعدي في الأذن الداخلية، تصطف مستقبلات التردد جنباً إلى جنب. وعندما تتقارب نغمتان ضمن نحو 15–20% من بعضهما بالهرتز، تحفّزان الخلايا الشعرية نفسها في آنٍ واحد — مما يولّد إحساس «الخشونة».</li>
-          <li><strong>فخ التكدّس في الطبقات المنخفضة (الحد الأدنى للمسافات):</strong> في الباس العميق، تكون الترددات أقرب بكثير بالهرتز الخام! بين <code>C2</code> (65 Hz) و <code>E2</code> (82 Hz) يوجد 17 Hz فقط — فتذوب الثالثة الكبيرة «العذبة» عادةً داخل النطاق الحرج نفسه وتبدو موحلة. اصعد إلى الطبقة الوسطى (<code>C4 + E4</code>، بفارق 67 Hz) وستتفتح بوضوح تام.</li>
+          <li><strong>فخ التكدّس في الطبقات المنخفضة (الحد الأدنى للمسافات):</strong> في الباس العميق، تكون الترددات أقرب بكثير بالهرتز الخام! بين <code>C2</code> (65 Hz) و <code>E2</code> (82 Hz) يوجد 17 Hz فقط — فتذوب الثالثة الكبيرة «العذبة» عادةً داخل النطاق الحرج نفسه وتبدو موحلة. اصعد إلى الطبقة الوسطى (<code>C4 + E4</code>، بفارق 67 Hz) وستتفتح بوضوح تام.</li>
           <li><strong>تصادم النغمات التوافقية العلوية (تأثير هيلمهولتز):</strong> كل نغمة طبيعية تحمل توافقيات أخفت. في <code>C4 + B4</code> (سابعة كبيرة)، التوافقية الأولى لـ C4 هي <code>C5</code> — فتحتكّ بنصف نغمة واحد فقط فوق <code>B4</code>!</li>
         </ul>
 
@@ -1112,14 +1112,14 @@ const KNOWLEDGE_ARTICLES_AR = [
           <div class="k-compare-box is-peach">
             <h5>ضيق وخشن (طبقة منخفضة)</h5>
             <p>تنضغط النغمتان داخل النطاق الحرج نفسه في الأذن الداخلية:</p>
-            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ ثالثة كبيرة في الباس (C2+E2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ ثانية صغيرة في الباس (C2+Db2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ ثالثة كبيرة في الباس (C2+E2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ ثانية صغيرة في الباس (C2+Db2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>منفتح وواضح (طبقة وسطى / توزيع واسع)</h5>
             <p>المسافة نفسها تنفصل بصفاء حين تُرفع أو تُباعد بين أصواتها:</p>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ ثالثة كبيرة في الوسط (C4+E4)</button>
-            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ مسافة مركّبة واسعة (C3+Db5)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ ثالثة كبيرة في الوسط (C4+E4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ مسافة مركّبة واسعة (C3+Db5)</button>
           </div>
         </div>
 
@@ -1129,11 +1129,11 @@ const KNOWLEDGE_ARTICLES_AR = [
         </p>
 
         <div class="article-highlight-box">
-          <h4>تجربة: السابعة الكبيرة C + B (15 : 8)</h4>
+          <h4>تجربة: السابعة الكبيرة C + B (15 : 8)</h4>
           <p>بمفردها، تبدو <strong>C4 + B4</strong> لاذعة بحدة. أدخِل E4 و G4 بينهما (لتكوّن <strong>Cmaj7</strong>)، وستسمع أذنك دعماً توافقياً غنياً — يحوّل الحدة إلى دفء جازي ذهبي!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="isol-maj7">▶ منفردة: C4 + B4</button>
-            <button class="btn-tool" data-play-custom="chord-maj7">▶ في السياق: Cmaj7 (C–E–G–B)</button>
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ منفردة: C4 + B4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ في السياق: Cmaj7 (C–E–G–B)</button>
           </div>
         </div>
       </div>
@@ -1160,63 +1160,63 @@ const KNOWLEDGE_ARTICLES_AR = [
               <strong>ثانية صغيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
               <span>لحن Jaws / Pink Panther</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m2">▶ استمع</button>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ استمع</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>ثانية كبيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
               <span>Happy Birthday / Frère Jacques</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M2">▶ استمع</button>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ استمع</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>ثالثة صغيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
               <span>Seven Nation Army / Greensleeves</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m3">▶ استمع</button>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ استمع</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>ثالثة كبيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
               <span>When the Saints / Morning Has Broken</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M3">▶ استمع</button>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ استمع</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>رابعة تامة (P4)</strong>
               <span>Harry Potter / Here Comes the Bride</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P4">▶ استمع</button>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ استمع</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>ترايتون (TT)</strong>
               <span>The Simpsons («The Simp-sons») / Maria</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="TT">▶ استمع</button>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ استمع</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>خامسة تامة (P5)</strong>
               <span>Star Wars / Twinkle, Twinkle, Little Star</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P5">▶ استمع</button>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ استمع</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>سادسة كبيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
               <span>My Bonnie Lies Over the Ocean</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M6">▶ استمع</button>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ استمع</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>أوكتاف تام (P8)</strong>
               <span>Somewhere Over the Rainbow</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P8">▶ استمع</button>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ استمع</button>
           </div>
         </div>
       </div>
@@ -1246,8 +1246,8 @@ const KNOWLEDGE_ARTICLES_AR = [
           <h4>تجربة «آها!»: نغمة E4 نفسها في دورين مختلفين</h4>
           <p>استمع إلى النغمة المستهدفة نفسها <strong>E4</strong> مرتين — مرة بعد تآلف دو الكبير (وصول هادئ) ومرة بعد تآلف فا الكبير (ميل قلق صاعد):</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="context-c">▶ E4 في دو الكبير (Mi مسترخٍ)</button>
-            <button class="btn-tool" data-play-custom="context-f">▶ E4 في فا الكبير (Ti مُلحّ)</button>
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 في دو الكبير (Mi مسترخٍ)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 في فا الكبير (Ti مُلحّ)</button>
           </div>
         </div>
 
@@ -1292,8 +1292,8 @@ const KNOWLEDGE_ARTICLES_AR = [
           <h4>مختبر الاستماع: تآلف ثلاثي طبيعي نقي مقابل بيانو 12-TET الغربي</h4>
           <p>استمع أولاً إلى التآلف الثلاثي الكبير النقي صوتياً (<code>4:5:6</code> — خامسة <code>3:2</code> وثالثة كبيرة <code>5:4</code>)، ثم استمع فوراً إلى تآلف دو الكبير نفسه بالتعديل المتساوي (12-TET). لاحظ الارتعاش الخفيف داخل الثالثة الكبيرة في 12-TET!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ تآلف طبيعي نقي (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ التعديل المتساوي 12-TET</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ تآلف طبيعي نقي (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ التعديل المتساوي 12-TET</button>
           </div>
         </div>
 
@@ -1331,11 +1331,11 @@ const KNOWLEDGE_ARTICLES_AR = [
 
         <div class="article-highlight-box">
           <h4>مختبر الميكروتونالية: ثلاث ثالثات جنباً إلى جنب (مقام الراست والبياتي)</h4>
-          <p>قارن النغمة الأساسية نفسها مع ثالثة كبيرة غربية (<code>400 ct</code>)، وثالثة عربية محايدة (<code>350 ct</code>)، وثالثة صغيرة غربية (<code>300 ct</code>) — ثم استكشف <strong>مقام الراست</strong> (بدرجتيه الثالثة والسابعة المحايدتين) والانعطافة المميزة لربع النغمة في <strong>مقام البياتي</strong>:</p>
+          <p>قارن النغمة الأساسية نفسها مع ثالثة كبيرة غربية (<code>400 ct</code>)، وثالثة عربية محايدة (<code>350 ct</code>)، وثالثة صغيرة غربية (<code>300 ct</code>) — ثم استكشف <strong>مقام الراست</strong> (بدرجتيه الثالثة والسابعة المحايدتين) والانعطافة المميزة لربع النغمة في <strong>مقام البياتي</strong>:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ ثالثة كبيرة ضد محايدة ضد صغيرة</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ مقام الراست (350 و 1050 سنت)</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ مقام البياتي (انعطافة 150 سنت)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ ثالثة كبيرة ضد محايدة ضد صغيرة</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ مقام الراست (350 و 1050 سنت)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ مقام البياتي (انعطافة 150 سنت)</button>
           </div>
         </div>
 
@@ -1354,13 +1354,13 @@ const KNOWLEDGE_ARTICLES_AR = [
           <h4>مختبر الاستماع: راغا بهايراف فوق نغمة التانبورا الرنانة (Sa–Pa)</h4>
           <p>ركّز جيداً على الدرجة الثانية شديدة الانخفاض (<code>Ati-Komal Re</code>) والهبوط الهادئ من ست خطوات ليستقر مجدداً في <code>Sa</code>:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ راغا بهايراف (تانبورا + دوزنة 22 شروتي)</button>
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ راغا بهايراف (تانبورا + دوزنة 22 شروتي)</button>
           </div>
         </div>
 
         <h3>5. إندونيسيا (جاوة وبالي): الغاميلان، سليندرو، بيلوغ وأمواج المحيط</h3>
         <p>
-          قليلة هي التقاليد التي تتحدى الافتراضات الغربية بجرأة أكبر من فرق <strong>الغاميلان</strong> البرونزية في جاوة وبالي. لا توجد طبقة مرجعية عالمية مثل <code>A = 440 Hz</code>: <strong>فكل أوركسترا غاميلان بارزة تمتلك دوزنتها الخاصة الفريدة والمصونة بعناية!</strong> ولا تستطيع فرقتان مختلفتان العزف معاً في العادة — تماماً كما تحتفظ كل فرقة بهوية صوتية حيّة خاصة بها.
+          قليلة هي التقاليد التي تتحدى الافتراضات الغربية بجرأة أكبر من فرق <strong>الغاميلان</strong> البرونزية في جاوة وبالي. لا توجد طبقة مرجعية عالمية مثل <code>A = 440 Hz</code>: <strong>فكل أوركسترا غاميلان بارزة تمتلك دوزنتها الخاصة الفريدة والمصونة بعناية!</strong> ولا تستطيع فرقتان مختلفتان العزف معاً في العادة — تماماً كما تحتفظ كل فرقة بهوية صوتية حيّة خاصة بها.
         </p>
 
         <div class="k-compare-grid">
@@ -1370,13 +1370,13 @@ const KNOWLEDGE_ARTICLES_AR = [
           </div>
           <div class="k-compare-box is-peach">
             <h5>بيلوغ (Pélog) و أومباك («الموجة» المتلألئة)</h5>
-            <p>يمتد <strong>بيلوغ</strong> على 7 درجات غير متماثلة (تمزج خطوات ضيقة بقفزات واسعة)، تُستخلص منها أنماط خماسية. وفي غاميلان بالي، تُدوزن الآلات المعدنية البرونزية في أزواج: واحدة <em>Pengumbang</em> (أخفض قليلاً) وتوأمها <em>Pengisep</em> (أعلى بنحو <strong>5–8 Hz</strong>). وعند قرعهما معاً تولّدان <strong>Ombak</strong> («موجة المحيط») — نبضاً صوتياً مقصوداً يُعدّ فيه التفاوت الطفيف روح الرنين الجماعي.</p>
+            <p>يمتد <strong>بيلوغ</strong> على 7 درجات غير متماثلة (تمزج خطوات ضيقة بقفزات واسعة)، تُستخلص منها أنماط خماسية. وفي غاميلان بالي، تُدوزن الآلات المعدنية البرونزية في أزواج: واحدة <em>Pengumbang</em> (أخفض قليلاً) وتوأمها <em>Pengisep</em> (أعلى بنحو <strong>5–8 Hz</strong>). وعند قرعهما معاً تولّدان <strong>Ombak</strong> («موجة المحيط») — نبضاً صوتياً مقصوداً يُعدّ فيه التفاوت الطفيف روح الرنين الجماعي.</p>
           </div>
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ سلم سليندرو (~240 سنت متساوية)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ تذبذب أومباك البالي (~7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ سلم سليندرو (~240 سنت متساوية)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ تذبذب أومباك البالي (~7 Hz)</button>
         </div>
 
         <h3>6. أفريقيا جنوب الصحراء وشرق آسيا: تعدد الإيقاعات، نغمات البلوز وفن الصمت</h3>
@@ -1387,7 +1387,7 @@ const KNOWLEDGE_ARTICLES_AR = [
         </ul>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ خط جرس 12/8 + تعدد إيقاعي 4 ضد 3</button>
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ خط جرس 12/8 + تعدد إيقاعي 4 ضد 3</button>
         </div>
 
         <h3>7. أربعة محاور عبر الثقافات — وماذا تمنح أذنيك</h3>
@@ -1469,7 +1469,7 @@ const KNOWLEDGE_ARTICLES_AR = [
             <li><strong>لعلامات البيمول (♭):</strong> <em>البيمول قبل الأخير</em> يسمّي السلم الكبير مباشرةً! (مثال: 3 بيمولات = B♭، <strong>E♭</strong>، A♭ ← <strong>مي بيمول كبير / E♭ Major</strong>. فقط 1♭ = <strong>فا الكبير / F Major</strong> يُحفظ وحده).</li>
             <li><strong>السلم الصغير النسبي:</strong> اهبط <strong>3 أنصاف نغمات (ثالثة صغيرة)</strong> من أساس السلم الكبير (دو الكبير ← لا الصغير، صول الكبير ← مي الصغير).</li>
           </ul>
-          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ افتح دائرة الخامسات التفاعلية</button>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ افتح دائرة الخامسات التفاعلية</button>
         </div>
 
         <h3>2. خطوط وفراغات المدرج الموسيقي (مفتاح صول، فا، وألتو)</h3>
@@ -1531,28 +1531,28 @@ const KNOWLEDGE_ARTICLES_AR = [
               <strong>ثانية صغيرة (1 نصف نغمة) وثانية كبيرة (2)</strong>
               <span>• <strong>ثانية صغيرة:</strong> <em>Jaws (اللحن الرئيسي)</em> صعوداً / <em>Für Elise</em> هبوطاً.<br>• <strong>ثانية كبيرة:</strong> <em>Happy Birthday</em> (النغمتان 2←3) أو <em>Frère Jacques</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="1">▶ m2</button>
+            <button class="btn-tool" data-play-int-asc="1">▶ m2</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>ثالثة صغيرة (3) وثالثة كبيرة (4)</strong>
               <span>• <strong>ثالثة صغيرة:</strong> <em>Greensleeves</em> صعوداً / <em>Hey Jude</em> هبوطاً.<br>• <strong>ثالثة كبيرة:</strong> <em>Oh When the Saints</em> صعوداً / <em>Summertime</em> هبوطاً.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="4">▶ M3</button>
+            <button class="btn-tool" data-play-int-asc="4">▶ M3</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>رابعة تامة (5) وترايتون (6)</strong>
               <span>• <strong>رابعة تامة:</strong> <em>Here Comes the Bride</em> أو <em>Amazing Grace</em>.<br>• <strong>ترايتون (رابعة زائدة / خامسة ناقصة):</strong> <em>The Simpsons («The Simp-sons»)</em> أو <em>Maria (West Side Story)</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="6">▶ ترايتون</button>
+            <button class="btn-tool" data-play-int-asc="6">▶ ترايتون</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>خامسة تامة (7)، سادسة كبيرة (9) وأوكتاف (12)</strong>
               <span>• <strong>خامسة تامة:</strong> <em>Star Wars (اللحن الرئيسي)</em> أو <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>سادسة كبيرة:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>أوكتاف:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
+            <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
           </div>
         </div>
 
@@ -1628,14 +1628,14 @@ const KNOWLEDGE_ARTICLES_AR = [
               <strong>1 · 4 · 5 — التآلفات الكبيرة الثلاثة (القرار، تحت المسيطرة، المسيطرة)</strong>
               <span>تُكتب كأرقام عادية: في دو الكبير تعني <strong>C (1)</strong> و <strong>F (4)</strong> و <strong>G (5)</strong>.</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>2- · 3- · 6- — التآلفات الصغيرة الثلاثة</strong>
               <span>علامة الناقص (<strong>-</strong>) أو <strong>m</strong> تشير إلى الصغير: في دو الكبير <strong>Dm (2-)</strong> و <strong>Em (3-)</strong> و <strong>Am (6-)</strong>.</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
           </div>
           <div class="song-cheat-row">
             <div>
@@ -1739,8 +1739,8 @@ const KNOWLEDGE_ARTICLES_AR = [
           <p>
             في <strong>أداة نظام أرقام ناشفيل</strong>، انقر أيّاً من السلالم الـ 12 واعزف كل درجة — واستخدم <strong>مترجم الكابو</strong> المستقل لتحويل السلم المسموع وموضع الكابو وأشكال التآلفات مباشرةً:
           </p>
-          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ فتح أداة مخطط ناشفيل</button>
-          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ فتح مترجم الكابو</button>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ فتح أداة مخطط ناشفيل</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ فتح مترجم الكابو</button>
         </div>
       </div>
     `
@@ -1806,8 +1806,8 @@ const KNOWLEDGE_ARTICLES_AR = [
           <h4>اختبار سمعي: خلط شائع</h4>
           <p>الفرق بين السادسة الصغيرة والكبيرة نصف درجة فقط. استمع إليهما متتاليتين وانتبه إلى اللون: ناعم وحنين – أم منفتح ومشرق؟</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-int-asc="8">▶ السادسة الصغيرة</button>
-            <button class="btn-tool" data-play-int-asc="9">▶ السادسة الكبيرة</button>
+            <button class="btn-tool" data-play-int-asc="8">▶ السادسة الصغيرة</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ السادسة الكبيرة</button>
           </div>
         </div>
 
@@ -1845,32 +1845,32 @@ const KNOWLEDGE_ARTICLES_AR = [
             <h5>الليدي = كبير مع #4</h5>
             <p>الرابعة الزائدة ترفع السلّم الكبير عن الأرض: محلّق، مسحور، سينمائي. نموذجي في موسيقى أفلام جون ويليامز، وشارة <em>عائلة سيمبسون</em>، وجو ساترياني.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="lydian">▶ الانعطافة المميّزة</button>
-              <button class="btn-tool" data-play-mode-vamp="lydian">▶ تأرجح I – II</button>
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ الانعطافة المميّزة</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ تأرجح I – II</button>
             </div>
           </div>
           <div class="k-compare-box is-sage">
             <h5>الميكسوليدي = كبير مع b7</h5>
             <p>السابعة الصغيرة تجعل السلّم الكبير ترابياً ومسترخياً وروكياً – بلا نغمة حسّاسة ملحّة. تسمعه في <em>«Sweet Home Alabama»</em> و<em>«Norwegian Wood»</em> وعدد لا يُحصى من مقاطع الروك والفولك.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ الانعطافة المميّزة</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ تأرجح I – bVII</button>
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ الانعطافة المميّزة</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ تأرجح I – bVII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>الدوري = صغير مع ♮6</h5>
             <p>السادسة الكبيرة تضيء السلّم الصغير: مسترخٍ، ذو إيقاع راقص، ومفعم ببعض الأمل. <em>«Oye Como Va»</em> و<em>«So What»</em> لمايلز ديفيس و<em>«Scarborough Fair»</em> تعيش به.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="dorian">▶ الانعطافة المميّزة</button>
-              <button class="btn-tool" data-play-mode-vamp="dorian">▶ تأرجح i – IV</button>
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ الانعطافة المميّزة</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ تأرجح i – IV</button>
             </div>
           </div>
           <div class="k-compare-box is-peach">
             <h5>الفريجي = صغير مع b2</h5>
             <p>الثانية الصغيرة فوق القرار مباشرة تبدو مظلمة وإسبانية ومهدِّدة – يحبّها الفلامنكو ومقاطع الميتال.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="phrygian">▶ الانعطافة المميّزة</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ تأرجح i – bII</button>
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ الانعطافة المميّزة</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ تأرجح i – bII</button>
             </div>
           </div>
         </div>
@@ -1879,23 +1879,23 @@ const KNOWLEDGE_ARTICLES_AR = [
         <p>يحدث معظم الخلط بين نمطين يختلفان في نغمة واحدة فقط. استمع إلى الأزواج متتالية، دائماً من C:</p>
         <p><strong>الأيوني ↔ الليدي:</strong> الرابعة فقط (F أو F#)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ C أيوني</button>
-          <button class="btn-tool" data-play-mode-scale="lydian">▶ C ليدي</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C أيوني</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C ليدي</button>
         </div>
         <p><strong>الأيوني ↔ الميكسوليدي:</strong> السابعة فقط (B أو Bb)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ C أيوني</button>
-          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C ميكسوليدي</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C أيوني</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C ميكسوليدي</button>
         </div>
         <p><strong>الإيولي ↔ الدوري:</strong> السادسة فقط (Ab أو A)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C إيولي</button>
-          <button class="btn-tool" data-play-mode-scale="dorian">▶ C دوري</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C إيولي</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C دوري</button>
         </div>
         <p><strong>الإيولي ↔ الفريجي:</strong> الثانية فقط (D أو Db)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C إيولي</button>
-          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C فريجي</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C إيولي</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C فريجي</button>
         </div>
 
         <h3>من المشرق إلى المظلم</h3>
@@ -1903,7 +1903,7 @@ const KNOWLEDGE_ARTICLES_AR = [
           إذا رتّبت الأنماط السبعة حسب عدد النغمات المخفوضة مقارنة بالليدي، تنشأ سلّمة من أكثر الأصوات إشراقاً إلى أكثرها ظلمة: <strong>ليدي ← أيوني ← ميكسوليدي ← دوري ← إيولي ← فريجي ← لوكري</strong>. كل خطوة تخفض نغمة واحدة بالضبط. اللوكري في القاع: بسبب الخامسة الناقصة ليس له أكورد أساسي مستقر، ولا يظهر تقريباً إلا في الميتال والجاز.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="modes">إلى دليل الأنماط →</button>
+          <button class="btn-tool" data-jump-ref="modes">إلى دليل الأنماط →</button>
         </div>
 
         <div class="article-highlight-box">
@@ -1927,19 +1927,19 @@ const KNOWLEDGE_ARTICLES_AR = [
     render: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">الاستماع إلى الترددات</span>
-        <h2>خريطة من 20 Hz إلى 20 kHz</h2>
+        <h2>خريطة من 20 Hz إلى 20 kHz</h2>
         <p class="article-lead">
-          في الاستوديو لا يكاد أحد يقول: «ارفع من فضلك 3 dB عند 2.5 kHz». بل يُقال: «الغيتار تنقصه الحدّة»، أو «المزج معكّر»، أو «أعطِ الصوت الغنائي بعض الهواء». وراء هذه الصور نطاقات ترددية محدّدة إلى حد بعيد. حين تعرفها تفهم نصائح المزج فوراً – وتتعرّف على النطاقات في تمارين الإنتاج أسرع.
+          في الاستوديو لا يكاد أحد يقول: «ارفع من فضلك 3 dB عند 2.5 kHz». بل يُقال: «الغيتار تنقصه الحدّة»، أو «المزج معكّر»، أو «أعطِ الصوت الغنائي بعض الهواء». وراء هذه الصور نطاقات ترددية محدّدة إلى حد بعيد. حين تعرفها تفهم نصائح المزج فوراً – وتتعرّف على النطاقات في تمارين الإنتاج أسرع.
         </p>
 
         <p>
-          تسمع أذننا تقريباً من 20 Hz إلى 20 kHz، وينخفض الحد الأعلى مع التقدّم في العمر. ولأننا ندرك طبقة الصوت بالنسب لا خطياً، فكل مضاعفة للتردد أوكتاف: 63 ← 125 ← 250 ← 500 Hz تبدو للأذن خطوات متساوية، رغم أن الأرقام تقفز أبعد فأبعد.
+          تسمع أذننا تقريباً من 20 Hz إلى 20 kHz، وينخفض الحد الأعلى مع التقدّم في العمر. ولأننا ندرك طبقة الصوت بالنسب لا خطياً، فكل مضاعفة للتردد أوكتاف: 63 ← 125 ← 250 ← 500 Hz تبدو للأذن خطوات متساوية، رغم أن الأرقام تقفز أبعد فأبعد.
         </p>
 
         <div class="article-highlight-box">
           <h4>اختبار سمعي: عبر الطيف كله</h4>
-          <p>نغمة جيبية تسير أوكتافاً تلو أوكتاف من 63 Hz إلى 12 kHz. لأعمق الجهير وأعلى الحدّة تحتاج سماعات جيدة – فمكبّرات الهاتف بالكاد تُخرجها. ابدأ بصوت منخفض!</p>
-          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ رحلة جيبية 63 Hz ← 12 kHz</button>
+          <p>نغمة جيبية تسير أوكتافاً تلو أوكتاف من 63 Hz إلى 12 kHz. لأعمق الجهير وأعلى الحدّة تحتاج سماعات جيدة – فمكبّرات الهاتف بالكاد تُخرجها. ابدأ بصوت منخفض!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ رحلة جيبية 63 Hz ← 12 kHz</button>
         </div>
 
         <h3>النطاقات وألقابها</h3>
@@ -1968,7 +1968,7 @@ const KNOWLEDGE_ARTICLES_AR = [
           </div>
           <div class="k-compare-box is-peach">
             <h5>الحدّة العليا: اللمعان والهواء</h5>
-            <p>حول 6–8 kHz تقع الأصوات الصفيرية والصنوج (الكثير: حادّ وصافر)، وفوقها اللمعان و«الهواء» الذي يجعل المزج منفتحاً وراقياً.</p>
+            <p>حول 6–8 kHz تقع الأصوات الصفيرية والصنوج (الكثير: حادّ وصافر)، وفوقها اللمعان و«الهواء» الذي يجعل المزج منفتحاً وراقياً.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
           </div>
         </div>
@@ -1986,7 +1986,7 @@ const KNOWLEDGE_ARTICLES_AR = [
           ينجح تمرين الترددات أفضل بمستوى صوت منخفض. عند الصوت العالي يبدو الجهير والحدّة أعلى مما هما عليه، وتتعب الأذن بسرعة. اضبط الصوت بحيث يمكن الحديث بجانبك بشكل طبيعي، وخذ استراحة كل 20–30 دقيقة.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="production">إلى دليل الإنتاج →</button>
+          <button class="btn-tool" data-jump-ref="production">إلى دليل الإنتاج →</button>
         </div>
       </div>
     `
@@ -2008,10 +2008,10 @@ const KNOWLEDGE_ARTICLES_AR = [
 
         <h3>المسافات النقية: نسب بسيطة</h3>
         <p>
-          حين تبدو نغمتان معاً هادئتين بشكل خاص، تشكّل تردداتهما نسبة بسيطة: الأوكتاف <strong>2 : 1</strong>، والخامسة <strong>3 : 2</strong>، والثالثة الكبيرة <strong>5 : 4</strong>. عندها تتطابق توافقياتهما بالضبط ولا يرتجّ شيء.
+          حين تبدو نغمتان معاً هادئتين بشكل خاص، تشكّل تردداتهما نسبة بسيطة: الأوكتاف <strong>2 : 1</strong>، والخامسة <strong>3 : 2</strong>، والثالثة الكبيرة <strong>5 : 4</strong>. عندها تتطابق توافقياتهما بالضبط ولا يرتجّ شيء.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-article-link="art-physics-waves">إلى مقال «التوافق والتنافر» →</button>
+          <button class="btn-tool" data-open-article-link="art-physics-waves">إلى مقال «التوافق والتنافر» →</button>
         </div>
 
         <h3>المشكلة: اثنتا عشرة خامسة لا تنغلق</h3>
@@ -2022,8 +2022,8 @@ const KNOWLEDGE_ARTICLES_AR = [
           <h4>اختبار سمعي: الكوما</h4>
           <p>أولاً C عادية، ثم الاثنتان معاً: الـC في نهاية اثنتي عشرة خامسة نقية (مُعادة إلى أوكتاف البداية) مع الأصلية. هذا الارتجاج هو الفرق الذي يجب أن يختفي في مكان ما من النظام.</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ C الأصلية</button>
-            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C من الخامسات + C الأصلية</button>
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ C الأصلية</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C من الخامسات + C الأصلية</button>
           </div>
         </div>
 
@@ -2038,12 +2038,12 @@ const KNOWLEDGE_ARTICLES_AR = [
           <h4>اختبار سمعي: نقي مقابل متساوٍ</h4>
           <p>انتبه إلى الرفرفة السريعة في الثالثة المعدّلة – أما في الثالثة النقية فيقف الصوت ساكناً. في الخامسات الفرق أصغر بكثير.</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ ثالثة كبيرة نقية (5 : 4)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ ثالثة كبيرة معدّلة</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ ثالثة كبيرة نقية (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ ثالثة كبيرة معدّلة</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ خامسة نقية (3 : 2)</button>
-            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ خامسة معدّلة</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ خامسة نقية (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ خامسة معدّلة</button>
           </div>
         </div>
 
@@ -2068,10 +2068,10 @@ const KNOWLEDGE_ARTICLES_AR = [
           <li><strong>متساوي التعديل:</strong> الإعداد الافتراضي. يُضبط كل وتر على طبقته في التعديل المتساوي.</li>
           <li><strong>مُحسَّن (Sweetened) (الغيتار، ضمن «الضبط الصوتي»):</strong> الدساتين موضوعة للضبط المتساوي، لكن عند الضغط يرفع شدّ الوتر وضغط الإصبع كثيراً من النغمات قليلاً. لذا يخفض Sweetened معظم الأوتار بين 0.5 وما يزيد قليلاً على 2 سنت، ويبقى وتر B مرجعاً. فتبدو الأكوردات المفتوحة في الوضع الأول أكثر امتلاءً.</li>
           <li><strong>Railsback (البيانو، ضمن «التوسيع الطبقي»):</strong> أوتار البيانو صلبة، لذا تكون توافقياتها أعلى قليلاً. فيوسّع المُوالفون الأوكتافات: الجهير أخفض والحدّة أعلى – حتى 30 سنت عند الأطراف. ويحمل المنحنى اسم الفيزيائي O. L. Railsback.</li>
-          <li><strong>نغمة الضبط المرجعية:</strong> ‏440 Hz للنغمة A هي المعيار الدولي. كثير من الأوركسترات تضبط أعلى قليلاً على 442 أو 443 Hz، وفرق الباروك غالباً أخفض على 415 Hz. في الموالف تضبط ذلك بمنزلق A.</li>
+          <li><strong>نغمة الضبط المرجعية:</strong> ‏440 Hz للنغمة A هي المعيار الدولي. كثير من الأوركسترات تضبط أعلى قليلاً على 442 أو 443 Hz، وفرق الباروك غالباً أخفض على 415 Hz. في الموالف تضبط ذلك بمنزلق A.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-tuner>افتح الموالف →</button>
+          <button class="btn-tool" data-open-tuner>افتح الموالف →</button>
         </div>
       </div>
     `
@@ -2079,14 +2079,14 @@ const KNOWLEDGE_ARTICLES_AR = [
 ];
 
 const PHYSICS_WAVE_EXPLANATIONS_AR = {
-  "2,1": "<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.",
-  "3,2": "<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.",
-  "4,3": "<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.",
-  "5,4": "<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.",
-  "6,5": "<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.",
-  "5,3": "<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.",
-  "45,32": "<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!",
-  "16,15": "<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."
+  "2,1": "<strong>الأوكتاف (2 : 1):</strong> موجتان خضراوان طويلتان للنغمة الأساسية تستوعبان بالضبط <strong>4 موجات برتقالية بنصف الطول</strong>. في المسار 3 يتكرر الشكل المدمج بتطابق تام عند كل علامة عمودية متقطعة — ولهذا يندمج الأوكتاف تقريباً في نغمة واحدة.",
+  "3,2": "<strong>الخامسة التامة (3 : 2):</strong> بينما تُكمل النغمة الأساسية موجتين خضراوين طويلتين، ترسم النغمة الأعلى بالضبط <strong>3 موجات برتقالية</strong>. وتلتقيان مجدداً بدقة كل دورتين — ثبات وانفتاح وقوة.",
+  "4,3": "<strong>الرابعة التامة (4 : 3):</strong> 3 دورات خضراء تصطف بدقة مع 4 دورات برتقالية، ثم يعود النمط بأكمله للبدء في تزامن تام.",
+  "5,4": "<strong>الثالثة الكبيرة (5 : 4):</strong> 4 دورات خضراء تلتقي مع 5 دورات برتقالية. يرسم المسار 3 موجة ناعمة متدحرجة — وهو الصوت الدافئ وراء التآلفات الكبيرة.",
+  "6,5": "<strong>الثالثة الصغيرة (6 : 5):</strong> 5 دورات خضراء مقابل 6 دورات برتقالية — تداخل أضيق قليلاً من الثالثة الكبيرة، يمنح الهارمونية الصغيرة لونها الشجي العميق.",
+  "5,3": "<strong>السادسة الكبيرة (5 : 3):</strong> نسبة 1.67 : 1 — انقلاب الثالثة الصغيرة. واسعة وغنائية ومستقرة بلطف.",
+  "45,32": "<strong>الترايتون (45 : 32):</strong> ترفض قمم الموجة البرتقالية الاصطفاف بانتظام مع الشبكة الخضراء — شاهِد كيف يتحول المسار 3 إلى شكل شائك وقلق مشحون بالتوتر!",
+  "16,15": "<strong>الثانية الصغيرة (16 : 15):</strong> تتحرك الموجتان بالسرعة نفسها تقريباً، فتخرجان وتدخلان في التزامن ببطء — مما يُحدث تلك الانتفاخات والتقلصات النابضة في المسار 3 (التذبذب الصوتي)."
 };
 
 const PHYSICS_OVERTONES_AR = [
@@ -2141,11 +2141,11 @@ function renderPhysicsReferenceHTML_AR() {
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
           <strong>الهرتز (Hz) = السرعة</strong>
-          <span><code>65 Hz</code> (<code>C2</code> العميقة) تهتز 65 مرة في الثانية — موجة هوائية طولها الفعلي <strong>5.24 أمتار</strong>! أما <code>440 Hz</code> (<code>A4</code>) فتتقلص إلى <strong>78 سم</strong> فقط.</span>
+          <span><code>65 Hz</code> (<code>C2</code> العميقة) تهتز 65 مرة في الثانية — موجة هوائية طولها الفعلي <strong>5.24 أمتار</strong>! أما <code>440 Hz</code> (<code>A4</code>) فتتقلص إلى <strong>78 سم</strong> فقط.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>الأوكتاف = ضعف السرعة</strong>
-          <span>تتبع أذنك النسب لا الهرتز الخام: القفز <code>220 → 440 Hz</code> (+220 Hz) و <code>440 → 880 Hz</code> (+440 Hz) يمنحان الإحساس نفسه تماماً — نسبة 2:1!</span>
+          <span>تتبع أذنك النسب لا الهرتز الخام: القفز <code>220 → 440 Hz</code> (+220 Hz) و <code>440 → 880 Hz</code> (+440 Hz) يمنحان الإحساس نفسه تماماً — نسبة 2:1!</span>
         </div>
         <div class="physics-fact-chip">
           <strong>السعة = شدة الصوت</strong>
@@ -2158,12 +2158,12 @@ function renderPhysicsReferenceHTML_AR() {
       </div>
 
       <div class="k-meta-box">
-        <strong>استمع – قفزات الأوكتاف وأشكال الموجة على C4 (261.6 Hz):</strong>
+        <strong>استمع – قفزات الأوكتاف وأشكال الموجة على C4 (261.6 Hz):</strong>
         <div class="k-btn-row" style="margin-top:0.35rem;">
-          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ موجة جيبية نقية</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ مثلثية (أنعم)</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ سنّ منشار (حادة)</button>
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ موجة جيبية نقية</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ مثلثية (أنعم)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ سنّ منشار (حادة)</button>
         </div>
       </div>
     </article>
@@ -2171,7 +2171,7 @@ function renderPhysicsReferenceHTML_AR() {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">2. طيف الترددات</span>
-        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
       </div>
       <h4>البصمة الصوتية: ماذا يوجد فعلياً داخل النغمة؟</h4>
       <p>
@@ -2183,10 +2183,10 @@ function renderPhysicsReferenceHTML_AR() {
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>نغمة جيبية نقية:</strong> عمود واحد منفرد عند 1× — صفر توافقيات. تبدو فائقة الصفاء، شبه معقّمة، بلا أي ترددات أعلى تلوّن الصوت.">▶ موجة جيبية (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>بيانو (عينة):</strong> نغمة أساسية قوية مدعومة بتوافقيات سفلية مستديرة تتلاشى بلطف كلما صعدنا — مما يمنح البيانو جسمه الدافئ الممتلئ.">▶ عينة بيانو (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>جيتار (عينة):</strong> الأوتار المنقورة تحشد طاقة أكبر بوضوح في الأعمدة الوسطى والعليا — وهناك تعيش لمعة النقر والهجوم الواضح.">▶ عينة جيتار (C4)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>وتريات (عينة):</strong> يُبقي القوس حتى التوافقيات العالية (6×–10×) نشطة باستمرار — ليصنع بريقاً حريرياً يخترق المزيج بسهولة.">▶ عينة وتريات (C4)</button>
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>نغمة جيبية نقية:</strong> عمود واحد منفرد عند 1× — صفر توافقيات. تبدو فائقة الصفاء، شبه معقّمة، بلا أي ترددات أعلى تلوّن الصوت.">▶ موجة جيبية (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>بيانو (عينة):</strong> نغمة أساسية قوية مدعومة بتوافقيات سفلية مستديرة تتلاشى بلطف كلما صعدنا — مما يمنح البيانو جسمه الدافئ الممتلئ.">▶ عينة بيانو (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>جيتار (عينة):</strong> الأوتار المنقورة تحشد طاقة أكبر بوضوح في الأعمدة الوسطى والعليا — وهناك تعيش لمعة النقر والهجوم الواضح.">▶ عينة جيتار (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>وتريات (عينة):</strong> يُبقي القوس حتى التوافقيات العالية (6×–10×) نشطة باستمرار — ليصنع بريقاً حريرياً يخترق المزيج بسهولة.">▶ عينة وتريات (C4)</button>
         </div>
 
         <div class="freq-spec-bars" dir="ltr">
@@ -2209,19 +2209,19 @@ function renderPhysicsReferenceHTML_AR() {
 
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
-          <strong>الباس العميق والباس (20 – 250 Hz)</strong>
+          <strong>الباس العميق والباس (20 – 250 Hz)</strong>
           <span>طبول الكيك وخطوط الباس والأساس المنخفض. موجات طويلة تشعر بها في صدرك قبل أن تحللها أذنك.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>الترددات الوسطى والدفء (250 Hz – 2 kHz)</strong>
+          <strong>الترددات الوسطى والدفء (250 Hz – 2 kHz)</strong>
           <span>الغناء وجسم البيانو وتآلفات الجيتار. هذه المنطقة تبني الامتلاء — والإفراط فيها يجعل الصوت مكتوماً.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>الحضور والوضوح (2 – 6 kHz)</strong>
+          <strong>الحضور والوضوح (2 – 6 kHz)</strong>
           <span>الحروف الساكنة («س»، «ت»)، نقر الريشة، فرقعة السنير. الأذن البشرية شديدة الحساسية في هذا النطاق.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>الهواء والبريق (6 – 20 kHz)</strong>
+          <strong>الهواء والبريق (6 – 20 kHz)</strong>
           <span>رنين الصنوج ونفَس الغناء ولمعان الترددات العليا الممتدة حتى الحد الأقصى لسمع الإنسان.</span>
         </div>
       </div>
@@ -2276,12 +2276,12 @@ function renderPhysicsReferenceHTML_AR() {
         `).join("")}
       </div>
       <div class="k-meta-box">
-        <strong>لماذا يبدو التآلف الكبير راسخاً جداً؟</strong> التوافقيات <strong>4 : 5 : 6</strong> تكوّن تلقائياً تآلفاً كبيراً مشرقاً بالقرب من الأسفل. أما التآلف الصغير النقي فيختبئ أعلى بكثير عند <strong>10 : 12 : 15</strong>!
+        <p class="k-meta-text"><strong>لماذا يبدو التآلف الكبير راسخاً جداً؟</strong> التوافقيات <strong>4 : 5 : 6</strong> تكوّن تلقائياً تآلفاً كبيراً مشرقاً بالقرب من الأسفل. أما التآلف الصغير النقي فيختبئ أعلى بكثير عند <strong>10 : 12 : 15</strong>!</p>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_AR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ السلسلة الكاملة (1–12)</button>
-        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ نواة الكبير (4:5:6)</button>
-        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ نواة الصغير (10:12:15)</button>
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_AR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ السلسلة الكاملة (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ نواة الكبير (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ نواة الصغير (10:12:15)</button>
       </div>
     </article>
 
@@ -2295,10 +2295,10 @@ function renderPhysicsReferenceHTML_AR() {
         اعزف وترين مدوزنين بشكل متقارب جداً، وستتطابق قممهما الموجية للحظة (ضعف الشدة)، ثم تتصادم معكوسةً (فتخفت لحظياً). هذا النبض البطيء «وا-وا-وا» يُسمّى <strong>التذبذب الصوتي (Beating)</strong>. وعدد النبضات التي تسمعها في الثانية يساوي تماماً <strong>الفرق بالهرتز</strong> بين النغمتين — وما إن يتطابقا في الدوزنة حتى يختفي التموج تماماً!
       </p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · ثبات تام)</button>
-        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · نبضتان/ث)</button>
-        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · رفرفة سريعة)</button>
-        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · احتكاك خشن)</button>
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · ثبات تام)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · نبضتان/ث)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · رفرفة سريعة)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · احتكاك خشن)</button>
       </div>
     </article>
 
@@ -2318,14 +2318,14 @@ function renderPhysicsReferenceHTML_AR() {
         <div class="k-compare-box is-sage">
           <h5>الدوزنة الطبيعية النقية (5:4)</h5>
           <p>بلا أي تذبذب — تذوب معاً بنعومة، لكنها لا تعمل بصفاء عبر جميع السلالم:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ ثالثة نقية (5:4 · ثابتة)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ تآلف دو الكبير النقي</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ ثالثة نقية (5:4 · ثابتة)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ تآلف دو الكبير النقي</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>البيانو / التعديل المتساوي (+14 سنت)</h5>
           <p>عينات بيانو استوديو حقيقية: بريق لطيف — قابلة للعزف بصفاء في جميع السلالم الـ 12:</p>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ ثالثة البيانو (عينة C4 + E4)</button>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ دو الكبير بالبيانو (عينة)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ ثالثة البيانو (عينة C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ دو الكبير بالبيانو (عينة)</button>
         </div>
       </div>
     </article>
@@ -2484,7 +2484,7 @@ const CATEGORY_HELP_GUIDES_AR = {
         <li><strong>1. القفلة، العدّ التمهيدي والمدرج الموسيقي:</strong> يرسّخ تتابع ثابت من 4 تآلفات (<code>I – vi – IV – V</code>) أذنك في السلم، تليه مازورة عدّ في <code>4/4</code> أو <code>3/4</code> قبل عزف 4–6 نغمات موسيقية بأثمان وأرباع وأرباع منقوطة وأنصاف وسكتات تظهر مباشرةً على المدرج.</li>
         <li><strong>2. ثلاثة أنماط قابلة للاختيار:</strong> في صفحة الفئة، اختر <strong>لحن إيقاعي</strong> (تظهر أزمنة النغمات مباشرةً على المدرج بينما تحلّ الطبقة)، أو <strong>إملاء كامل</strong> (تحلّ الطبقة على لوحة المفاتيح <em>وكذلك</em> قيمة النغمة — <code>1/8</code>، <code>1/4</code>، <code>1/4.</code>، <code>1/2</code> — في الأسفل بأي ترتيب)، أو <strong>ثابت (الأساسيات)</strong> (4 أنصاف متساوية لبداية ميسّرة).</li>
         <li><strong>3. اكتشاف المدرج خطوةً بخطوة:</strong> ما إن تُحلّ نغمة بالكامل، يظهر <strong>اسم الصولفيج</strong> (أو رقم الدرجة <code>1–7</code>) تحت المدرج وينتقل التركيز تلقائياً إلى علامة الاستفهام التالية.</li>
-        <li><strong>4. الإعادة والنقر المباشر على النغمات:</strong> انقر <strong>▶ تشغيل</strong> في أي وقت لإعادة سماع الجملة كاملة مع بقاء النغمات المحلولة ظاهرة. ويعزل <strong>إعادة النغمة</strong> (أو النقر على نغمة محلولة/حالية مباشرةً على المدرج) تلك النغمة وحدها مع مرجع نبضي قصير.</li>
+        <li><strong>4. الإعادة والنقر المباشر على النغمات:</strong> انقر <strong>▶ تشغيل</strong> في أي وقت لإعادة سماع الجملة كاملة مع بقاء النغمات المحلولة ظاهرة. ويعزل <strong>إعادة النغمة</strong> (أو النقر على نغمة محلولة/حالية مباشرةً على المدرج) تلك النغمة وحدها مع مرجع نبضي قصير.</li>
       </ul>
 
       <h3>المستويات والسلالم وأدوات التحكم</h3>
@@ -2538,12 +2538,12 @@ const CATEGORY_HELP_GUIDES_AR = {
         <li><strong>1. الوزن الإيقاعي (3 مستويات):</strong> استمع لمازورتين من الإيقاع (مع نبضة <code>1</code> مُبرزة) وميّز بين <code>4/4</code> و <code>3/4</code> (المستوى 1)، و<code>2/4</code> و <code>6/8</code> (المستوى 2)، والأوزان الفردية <code>5/4</code> و <code>7/8</code> (المستوى 3). استخدم <strong>نبض الأرباع</strong> في أي وقت كمرجع محايد.</li>
         <li><strong>2. الإملاء الإيقاعي (4 نبضات، 4 مستويات):</strong> بعد مازورة عدّ واحدة، يُعزف نمط من أربع نبضات على الكلاف فوق المدرج أحادي الخط. املأ النبضات الأربع خطوةً بخطوة (من الأرباع والسكتات مروراً بالأنصاف المعاكسة والثلاثيات حتى أسداس العشر والسنكوب المنقوط) باستخدام <strong>المترونوم (1–4)</strong> و<strong>إعادة النبضة</strong> (أو النقر على نبضة) و<strong>التالي تلقائياً</strong>.</li>
         <li><strong>3. النقر الإيقاعي: إعادة النقر والنقر من النوتة (4 مستويات لكل منهما):</strong> في <strong>إعادة النقر</strong>، يعدّ Lauscher تمهيداً ثم يعرض مازورة واحدة ويسلّمك الدور مباشرةً على <strong>لوحة النقر</strong> (أو مفتاح <code>المسافة</code>) — مع <strong>النقرة: تشغيل/إيقاف</strong> ومعاينة <strong>الاستماع فقط</strong> والمستوى 4 <em>الوضع الأعمى</em>. وفي <strong>النقر من النوتة</strong> لا يوجد عرض صوتي: اقرأ النمط مباشرةً من المدرج وانقر مع المترونوم بعد مازورة عدّ (المستوى 4: <em>بلا مترونوم</em>). وبعدها يقيّم <strong>خط زمني بصري</strong> كل ضربة كـ <code>دقيقة</code> أو <code>قريبة (±ms)</code> أو <code>فائتة</code> أو <code>زائدة</code>.</li>
-        <li><strong>4. الغروف، النبضات المعاكسة والتوقيت الدقيق (4 مستويات):</strong> يميّز المستوى 1 <em>أنماط الغروف</em> (مارش، باكبيت، سنكوب، سوينغ، 3 ضد 2)، ويجد المستوى 2 <em>نبرة الجرس المعاكسة</em> (<code>1</code>–<code>4+</code>)، ويدرّب المستوى 3 <em>التوقيت الدقيق (±55 ms)</em> والمستوى 4 <em>التوقيت الاحترافي (±28 ms)</em> (متعجّل، في قلب النبضة، أم متأخر قليلاً).</li>
+        <li><strong>4. الغروف، النبضات المعاكسة والتوقيت الدقيق (4 مستويات):</strong> يميّز المستوى 1 <em>أنماط الغروف</em> (مارش، باكبيت، سنكوب، سوينغ، 3 ضد 2)، ويجد المستوى 2 <em>نبرة الجرس المعاكسة</em> (<code>1</code>–<code>4+</code>)، ويدرّب المستوى 3 <em>التوقيت الدقيق (±55 ms)</em> والمستوى 4 <em>التوقيت الاحترافي (±28 ms)</em> (متعجّل، في قلب النبضة، أم متأخر قليلاً).</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>نصائح التمرين واختبار الفئة</h4>
-        <p>ابدأ <strong>النقر الإيقاعي</strong> مع تشغيل <strong>مساعد النقرة</strong> حول 80–95 BPM وفعّل <strong>التالي تلقائياً</strong> إذا رغبت. وما إن يرسخ إحساسك بالزمن، انتقل إلى <strong>الوضع الأعمى</strong> أو <strong>النقر من النوتة بلا مترونوم</strong> أو <strong>الاستماع فقط</strong> أو <strong>اختبار الفئة</strong> ذي الـ 4 مستويات.</p>
+        <p>ابدأ <strong>النقر الإيقاعي</strong> مع تشغيل <strong>مساعد النقرة</strong> حول 80–95 BPM وفعّل <strong>التالي تلقائياً</strong> إذا رغبت. وما إن يرسخ إحساسك بالزمن، انتقل إلى <strong>الوضع الأعمى</strong> أو <strong>النقر من النوتة بلا مترونوم</strong> أو <strong>الاستماع فقط</strong> أو <strong>اختبار الفئة</strong> ذي الـ 4 مستويات.</p>
       </div>
     `
   },
@@ -2555,14 +2555,14 @@ const CATEGORY_HELP_GUIDES_AR = {
     sections: `
       <h3>وحدات الإنتاج الصوتي الثلاث</h3>
       <ul class="article-steps-list">
-        <li><strong>1. تمييز الترددات (موجة جيبية، 3 مستويات):</strong> استمع لنغمة جيبية متوازنة الشدة من الباس العميق (<code>63 Hz</code>) حتى بريق الهواء العالي (<code>12 kHz</code>) عبر <strong>5 نطاقات رئيسية</strong> أو <strong>8 نطاقات أوكتاف</strong> أو <strong>12 نطاقاً</strong>. انقر <strong>«مرجع: 1 kHz»</strong> في أي وقت لإعادة معايرة أذنك.</li>
-        <li><strong>2. تعزيز EQ بالضوضاء الوردية (3 مستويات):</strong> في <strong>التمرين الحر</strong>، تبدأ الضوضاء الوردية المتصلة فوراً <strong>مع تعزيز الـ EQ النشط</strong> (المستوى 1: EQ واسع <code>+10 dB / Q 1.6</code>، المستوى 2: EQ أوكتاف <code>+8.5 dB / Q 2.6</code>، المستوى 3: دقيق <code>+7 dB / Q 4.2</code>). بدّل بسلاسة بين الصوت المعزّز والخام في أي وقت عبر <strong>بطاقة Flat</strong> العلوية أو زر <strong>«تجاوز Flat»</strong> (<code>Flat: ON</code>). وفي وضع <strong>الاستماع فقط</strong>، يشغّل التطبيق الضوضاء المحايدة <em>Flat</em> أولاً، ثم ينتقل إلى تعزيز الـ EQ الأطول قبل كشف النطاق تلقائياً.</li>
+        <li><strong>1. تمييز الترددات (موجة جيبية، 3 مستويات):</strong> استمع لنغمة جيبية متوازنة الشدة من الباس العميق (<code>63 Hz</code>) حتى بريق الهواء العالي (<code>12 kHz</code>) عبر <strong>5 نطاقات رئيسية</strong> أو <strong>8 نطاقات أوكتاف</strong> أو <strong>12 نطاقاً</strong>. انقر <strong>«مرجع: 1 kHz»</strong> في أي وقت لإعادة معايرة أذنك.</li>
+        <li><strong>2. تعزيز EQ بالضوضاء الوردية (3 مستويات):</strong> في <strong>التمرين الحر</strong>، تبدأ الضوضاء الوردية المتصلة فوراً <strong>مع تعزيز الـ EQ النشط</strong> (المستوى 1: EQ واسع <code>+10 dB / Q 1.6</code>، المستوى 2: EQ أوكتاف <code>+8.5 dB / Q 2.6</code>، المستوى 3: دقيق <code>+7 dB / Q 4.2</code>). بدّل بسلاسة بين الصوت المعزّز والخام في أي وقت عبر <strong>بطاقة Flat</strong> العلوية أو زر <strong>«تجاوز Flat»</strong> (<code>Flat: ON</code>). وفي وضع <strong>الاستماع فقط</strong>، يشغّل التطبيق الضوضاء المحايدة <em>Flat</em> أولاً، ثم ينتقل إلى تعزيز الـ EQ الأطول قبل كشف النطاق تلقائياً.</li>
         <li><strong>3. المشهد الستيريو والبانوراما (4 مستويات):</strong> استمع لتوزيعات موسيقية قصيرة متعددة المسارات (<em>سول فانك، بوب أكوستيك، جاز بوسا، تشامبر بوب</em>) وحدّد موقع الآلة المطلوبة بين اليسار واليمين: <strong>المستوى 1</strong> عبر <strong>5 مناطق</strong> (<code>L 100%</code> إلى <code>R 100%</code>)، <strong>المستوى 2</strong> عبر <strong>7 درجات دقيقة</strong>، <strong>المستوى 3</strong> عبر <strong>منزلق متدرج</strong> (هامش <code>±15%</code>)، و<strong>المستوى 4</strong> لتحديد مواقع <strong>3 آلات معاً</strong> على المسرح. يعمل <strong>التكرار (Loop)</strong> تلقائياً، ويفحص <strong>«اختبار L / R»</strong> اتجاه السماعات، وبعد الحل يتيح <strong>المسرح نصف الدائري</strong> و<strong>«الميكس الكامل» / «منفرد»</strong> مقارنة التوزيع بدقة.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>السماعات، حماية السمع والاختبار</h4>
-        <p>يُنصح باستخدام <strong>سماعات الرأس</strong> (أو سماعات استوديو ستيريو متوازنة) لوحدة <strong>المشهد الستيريو والبانوراما</strong>. ويحمي أذنيك محدد أمان مدمج عند -14 dBFS وتعويض تساوي العلوّ حول 2–4 kHz وتلاشي ناعم. وبعد الخطأ، تساعد <strong>المقارنة A/B</strong> و<strong>Flat → EQ المستهدف</strong> وإبراز التركيز اللطيف للآلة المطلوبة — وجميع المستويات الـ 4 متاحة في <strong>اختبار الفئة</strong>.</p>
+        <p>يُنصح باستخدام <strong>سماعات الرأس</strong> (أو سماعات استوديو ستيريو متوازنة) لوحدة <strong>المشهد الستيريو والبانوراما</strong>. ويحمي أذنيك محدد أمان مدمج عند -14 dBFS وتعويض تساوي العلوّ حول 2–4 kHz وتلاشي ناعم. وبعد الخطأ، تساعد <strong>المقارنة A/B</strong> و<strong>Flat → EQ المستهدف</strong> وإبراز التركيز اللطيف للآلة المطلوبة — وجميع المستويات الـ 4 متاحة في <strong>اختبار الفئة</strong>.</p>
       </div>
     `
   },
@@ -2626,7 +2626,7 @@ const CATEGORY_HELP_GUIDES_AR = {
 
       <div class="article-highlight-box">
         <h4>التحكم بالصوت، الاستماع فقط والاختبار</h4>
-        <p>فوق منطقة الإدخال، يتيح لك <strong>صوت النغمات: تشغيل/إيقاف</strong> كتم التشغيل تماماً للتدرب الصامت على قراءة النوتة. وفي الأسفل، يمنح <strong>▶ سماع النغمة</strong> / <strong>▶ سماع التآلف</strong> تلميحاً صوتياً اختيارياً في التمرين الحر — بينما يتحول داخل <strong>اختبار الفئة</strong> ذي الـ 6 مستويات إلى <strong>▶ نغمة الارتكاز</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) حتى لا يكشف الإجابة. وعلى الجانب، يشغّل <strong>الاستماع فقط</strong> قراءة تلقائية بالسرعة التي تختارها (من <em>بطيء جداً</em> إلى <em>سريع جداً</em>).</p>
+        <p>فوق منطقة الإدخال، يتيح لك <strong>صوت النغمات: تشغيل/إيقاف</strong> كتم التشغيل تماماً للتدرب الصامت على قراءة النوتة. وفي الأسفل، يمنح <strong>▶ سماع النغمة</strong> / <strong>▶ سماع التآلف</strong> تلميحاً صوتياً اختيارياً في التمرين الحر — بينما يتحول داخل <strong>اختبار الفئة</strong> ذي الـ 6 مستويات إلى <strong>▶ نغمة الارتكاز</strong> (<code>G4</code> / <code>F3</code> / <code>C4</code>) حتى لا يكشف الإجابة. وعلى الجانب، يشغّل <strong>الاستماع فقط</strong> قراءة تلقائية بالسرعة التي تختارها (من <em>بطيء جداً</em> إلى <em>سريع جداً</em>).</p>
       </div>
     `
   }
@@ -2664,10 +2664,10 @@ function renderRhythmReferenceHTML_AR() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 شائع</button>
-        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 فالس</button>
-        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 متدحرج</button>
-        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 فردي (3+2)</button>
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 شائع</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 فالس</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 متدحرج</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 فردي (3+2)</button>
       </div>
     </article>
 
@@ -2688,10 +2688,10 @@ function renderRhythmReferenceHTML_AR() {
         <li><strong>أسداس العشر:</strong> أربع ضربات حادة في كل نبضة (<em>تا-كا-دي-مي</em>) — المحرك وراء إيقاعات الفانك والهاي-هات في التراب.</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ أرباع (1×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ أثمان (2×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ ثلاثيات (3×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ أسداس عشر (4×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ أرباع (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ أثمان (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ ثلاثيات (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ أسداس عشر (4×)</button>
       </div>
     </article>
 
@@ -2720,14 +2720,14 @@ function renderRhythmReferenceHTML_AR() {
         <div class="k-compare-box is-peach">
           <h5>المارش مقابل الباكبيت (2 و 4)</h5>
           <p>إبراز النبضتين <strong>1 و 3</strong> يبدو كمارش نحاسي. اقلب ضربة السنير إلى <strong>2 و 4</strong> (<em>الباكبيت</em>) فيولد البوب والروك والسول الحديث!</p>
-          <button class="btn-tool" data-play-rhythm="beat-march">▶ مارش (1 و 3)</button>
-          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ باكبيت (2 و 4)</button>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ مارش (1 و 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ باكبيت (2 و 4)</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>السنكوب والسوينغ / الشافل</h5>
           <p>ينقل <strong>السنكوب</strong> النبرة إلى الأجزاء الضعيفة بين النبضات («و»). وفي <strong>السوينغ</strong>، تتدحرج الأثمان بشكل غير متساوٍ (بنسبة تقارب 2:1 ثلاثية بدلاً من 1:1 المستقيمة).</p>
-          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ غروف بسنكوب</button>
-          <button class="btn-tool" data-play-rhythm="beat-swing">▶ إحساس السوينغ</button>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ غروف بسنكوب</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ إحساس السوينغ</button>
         </div>
       </div>
     </article>
@@ -2751,7 +2751,7 @@ function renderRhythmReferenceHTML_AR() {
         </ul>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ استمع لتعدد إيقاعات «3 ضد 2»</button>
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ استمع لتعدد إيقاعات «3 ضد 2»</button>
       </div>
     </article>
   `;
@@ -2762,7 +2762,7 @@ const RHYTHM_INSTRUMENTS_DATA_AR = [
     tag: "طقم الدرامز • الأساس الجهير",
     tagClass: "tag-peach",
     name: "الطبل الجهير / كيك (Bass Drum / Kick)",
-    role: "الثقل والضربة العميقة (~50–120 Hz)",
+    role: "الثقل والضربة العميقة (~50–120 Hz)",
     desc: "أكبر طبل في طقم الدرامز ويُعزف بدواسة القدم. يرسّخ النبضات الثقيلة (غالباً 1 و3، أو نبضاً متواصلاً على النبضات الأربع في موسيقى الرقص) ويتشابك بإحكام مع جيتار الباص.",
     rhythmKey: "inst-kick",
     btnLabel: "استمع لنبض الكيك"
@@ -2871,7 +2871,7 @@ function renderRhythmInstrumentsHTML_AR(filterCat = "all") {
         ليبقى الإيقاع واضحاً، تشغل كل آلة نطاقها الصوتي الخاص: <strong>الكيك</strong> في الأسفل، <strong>السنير</strong> ينفجر في الوسط، و<strong>الهاي-هات والشيكر</strong> يتألقان في الأعلى.
       </p>
       <div class="k-btn-row" style="margin-top:0.35rem;">
-        <button class="btn-tool" data-play-rhythm="band-groove">▶ إيقاع الفرقة الكامل (كيك + سنير + هاي-هات + شيكر)</button>
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ إيقاع الفرقة الكامل (كيك + سنير + هاي-هات + شيكر)</button>
       </div>
     </div>
   `;
@@ -2888,7 +2888,7 @@ function renderRhythmInstrumentsHTML_AR(filterCat = "all") {
       <p>${item.desc}</p>
       ${item.rhythmKey ? `
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
         </div>
       ` : ""}
     </article>
@@ -2919,13 +2919,13 @@ function renderVocalsReferenceHTML_AR() {
           ترشّح تجاويف الحلق والفم والأنف هذا الصوت الخام. وتؤدي حركة اللسان والفك والشفتين والحنك الرخو إلى إزاحة قمم الرنين المسماة <em>الفورمانت (Formants)</em>، محوّلةً حرف «أو» الدافئ إلى «إي» اللامع.
         </div>
         <div class="physics-fact-item">
-          <strong>4. فورمانت المغني (~3000 Hz)</strong>
-          بتوسيع البلعوم السفلي، يركّز مغنو الأوبرا الطاقة الصوتية حول 2.8–3.2 kHz — تحديداً في الفجوة التي يتركها طيف الأوركسترا — مما يتيح لصوت واحد دون ميكروفون أن يعلو بوضوح فوق 80 آلة موسيقية!
+          <strong>4. فورمانت المغني (~3000 Hz)</strong>
+          بتوسيع البلعوم السفلي، يركّز مغنو الأوبرا الطاقة الصوتية حول 2.8–3.2 kHz — تحديداً في الفجوة التي يتركها طيف الأوركسترا — مما يتيح لصوت واحد دون ميكروفون أن يعلو بوضوح فوق 80 آلة موسيقية!
         </div>
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ استمع لتآلف الكورال</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ استمع لتآلف الكورال</button>
       </div>
     </article>
 
@@ -2956,7 +2956,7 @@ function renderVocalsReferenceHTML_AR() {
         </div>
         <div class="physics-fact-item">
           <strong>الفيبراتو (Vibrato)</strong>
-          تموّج طبيعي مرن ومنتظم في الطبقة والشدة حول 5–7 Hz. يضفي دفئاً على النغمات الممتدة ويساعد الصوت المنفرد على البروز بوضوح فوق المجموعة.
+          تموّج طبيعي مرن ومنتظم في الطبقة والشدة حول 5–7 Hz. يضفي دفئاً على النغمات الممتدة ويساعد الصوت المنفرد على البروز بوضوح فوق المجموعة.
         </div>
         <div class="physics-fact-item">
           <strong>السكات والغناء التوافقي (Overtone Singing)</strong>
@@ -3001,10 +3001,10 @@ function renderVocalsReferenceHTML_AR() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ مدى السوبرانو</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ مدى الألتو</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ مدى التينور</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ أساس الباص</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ مدى السوبرانو</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ مدى الألتو</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ مدى التينور</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ أساس الباص</button>
       </div>
     </article>
 
@@ -3017,9 +3017,9 @@ function renderVocalsReferenceHTML_AR() {
       <p>تُضبط آلات البيانو وفق نظام <strong>التعديل المتساوي ذي 12 نصف بُعد</strong>: فتكون الثالثات الكبيرة فيه أحدّ بنحو 14 سنتاً حتى تظل السلالم الاثنا عشر كلها صالحة للعزف. أما المغنون فليسوا مقيّدين بمفاتيح أو مطارق ثابتة.</p>
       <p>عند الغناء دون مرافقة آلية، يضبط المنشدون الماهرون مسافاتهم غريزياً وفق <strong>النسب الصافية للضبط الطبيعي</strong> (2:1 للأوكتاف، 3:2 للخامسة، 5:4 للثالثة الكبيرة). ولحظة تستقر الثالثة الكبيرة بلا أي تذبذب، تتعزز التوافقيات المشتركة ويتفتح التآلف بأكمله بإشراقة مدهشة (تأثير «رنين الباربرشوب» الشهير).</p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ بناء صوتاً تلو الآخر (باص → سوبرانو)</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ تآلف كورال SATB كامل</button>
-        <button class="btn-tool" data-open-warmup="true">▶ افتح إحماء الصوت لـ 5 دقائق</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ بناء صوتاً تلو الآخر (باص → سوبرانو)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ تآلف كورال SATB كامل</button>
+        <button class="btn-tool" data-open-warmup="true">▶ افتح إحماء الصوت لـ 5 دقائق</button>
       </div>
     </article>
   `;
@@ -3262,7 +3262,7 @@ const INSTRUMENT_MODULES_DATA_AR = {
         name: "البيانو العمودي وبيانو الحفلات الكبير (Grand Piano)",
         tag: "أوتار مطروقة (آلية المطارق)",
         tagClass: "tag-peach",
-        range: "A0 – C8 (88 مفتاحاً • 27.5 – 4186 Hz)",
+        range: "A0 – C8 (88 مفتاحاً • 27.5 – 4186 Hz)",
         tuning: "تعديل متساوٍ ممتد (~230 وتراً)",
         role: "الركيزة العالمية للكلاسيك والجاز والبوب والتأليف",
         desc: "<strong>تطرق</strong> مطارق مكسوة باللباد أوتاراً فولاذية عالية الشد (حتى 3 أوتار متطابقة لكل نغمة!) ثم ترتد فوراً لتتركها تهتز بحرية. وترفع <em>دواسة الاستدامة (Sustain)</em> جميع الكواتم معاً فتتناغم الأوتار غير المضروبة بالرنين التعاطفي.",
@@ -3286,7 +3286,7 @@ const INSTRUMENT_MODULES_DATA_AR = {
         name: "أورغن الأنابيب والهارمونيوم (Pipe Organ & Harmonium)",
         tag: "آلة هوائية (صندوق هواء وسجلات)",
         tagClass: "tag-lilac",
-        range: "من الساب-باص 16'/32' (< 16 Hz!) حتى 1'",
+        range: "من الساب-باص 16'/32' (< 16 Hz!) حتى 1'",
         tuning: "أنابيب شفهية ولسانية حسب الطول بالقدم",
         role: "تعدد أصوات صرحي باستدامة لا متناهية",
         desc: "تفتح لوحات المفاتيح اليدوية ودواسات القدم صمامات تدفع الهواء المضغوط عبر مئات أو آلاف الأنابيب المعدنية والخشبية. تشبه <em>السجلات الشفهية</em> الفلوت العملاق، وتزأر <em>السجلات اللسانية</em> كالأبواق. وتستمر كل نغمة بكامل قوتها ما دام الإصبع ضاغطاً!",
@@ -3385,7 +3385,7 @@ const INSTRUMENT_MODULES_DATA_AR = {
         name: "السنثسايزر الطرحي (التناظري والافتراضي)",
         tag: "مذبذب + مرشح + غلاف (ADSR)",
         tagClass: "tag-sage",
-        range: "الطيف السمعي الكامل (من 20 Hz حتى أعلى الترددات)",
+        range: "الطيف السمعي الكامل (من 20 Hz حتى أعلى الترددات)",
         tuning: "فولت/أوكتاف أو MIDI (بما في ذلك الميكروتونال)",
         role: "خطوط باص ضخمة، ألحان ليد حادة، وبادات تناظرية مخملية",
         desc: "البنية الكلاسيكية التي اشتهر بها Minimoog: يولّد <strong>1. المذبذب (VCO)</strong> موجات خام غنية مثل <em>سن المنشار</em> (كل التوافقيات: عريض وشبيه بالوتريات)، أو <em>الموجة المربعة</em> (توافقيات فردية: مجوف وخشبي)، أو <em>المثلث/الجيب</em> (نقي/ساب). وينحت <strong>2. المرشح (VCF)</strong> البريق عبر <em>التردد القاطع (Cutoff)</em> و<em>الرنين (Resonance)</em>! ويشكّل <strong>3. الغلاف (ADSR)</strong> البداية، الهبوط، الاستدامة، والتلاشي.",
@@ -3401,7 +3401,7 @@ const INSTRUMENT_MODULES_DATA_AR = {
         range: "من النغمات البلورية إلى الملامس السينمائية المتحركة",
         tuning: "دقيق على مستوى العينة / قابل للضبط الميكروتوني",
         role: "أجراس زجاجية وبيانو كهربائي من الثمانينيات، باص حديث وبادات",
-        desc: "يعدّل <strong>توليف FM</strong> (الأسطوري في Yamaha DX7) تردد موجة بأخرى بسرعة سمعية، مولّداً أجراساً معدنية باردة وبيانو ثمانينيات وباصاً قوياً دون مرشح. وتنزلق أجهزة <strong>Wavetable</strong> بسلاسة بين أشكال موجية متحولة، بينما يقطّع <strong>التوليف الحبيبي</strong> التسجيلات إلى ذرات (10–50 ms) لينسج سحباً صوتية ساحرة.",
+        desc: "يعدّل <strong>توليف FM</strong> (الأسطوري في Yamaha DX7) تردد موجة بأخرى بسرعة سمعية، مولّداً أجراساً معدنية باردة وبيانو ثمانينيات وباصاً قوياً دون مرشح. وتنزلق أجهزة <strong>Wavetable</strong> بسلاسة بين أشكال موجية متحولة، بينما يقطّع <strong>التوليف الحبيبي</strong> التسجيلات إلى ذرات (10–50 ms) لينسج سحباً صوتية ساحرة.",
         demos: [
           { label: "باد عائم غني بالتوافقيات", style: "synth-pad", notes: "A2,E3,G3,B3,D4", dur: 2.3, step: 0 }
         ]
@@ -3447,8 +3447,8 @@ const INSTRUMENT_MODULES_DATA_AR = {
         name: "الأوركسترا السيمفونية (~70–100 موسيقي)",
         tag: "4 عائلات كبرى",
         tagClass: "tag-peach",
-        range: "من ساب-باص الكونتراباص إلى بريق البيكولو (16 Hz – >4 kHz)",
-        tuning: "نغمة الحفل A4 = 440–443 Hz",
+        range: "من ساب-باص الكونتراباص إلى بريق البيكولو (16 Hz – >4 kHz)",
+        tuning: "نغمة الحفل A4 = 440–443 Hz",
         role: "مدى ديناميكي هائل ولوحة ألوان أوركسترالية كاملة",
         desc: "لماذا يوجد أكثر من 50 عازف وتريات مقابل 2–4 آلات نفخ خشبية أو نحاسية؟ لأن ترومبيت واحداً يطغى على عشر آلات كمان! ينسج قسم الوتريات الكبير <em>البساط</em> الصوتي المتصل، وترسم الخشبيات المنفردة خطوطاً رشيقة، وتبني النحاسيات الذروات البطولية، بينما تضخ التيمباني والإيقاعات النفس الدرامي.",
         demos: [
@@ -3487,7 +3487,7 @@ const INSTRUMENT_MODULES_DATA_AR = {
         range: "من أرضية الساب-باص إلى هواء حضور الصوت الغنائي",
         tuning: "تلاحم محكم بين الكيك وجيتار الباص",
         role: "إيقاع متماسك، لوازِم لا تُنسى وصوت غنائي بارز",
-        desc: "يحكم <strong>الكيك + جيتار الباص (أو 808)</strong> القاعدة الجهيرة (40–250 Hz). وينحت <strong>السنير والهاي-هات</strong> الإطار الإيقاعي. وتملأ <strong>الجيتارات والمفاتيح أو السنث</strong> المنطقة الوسطى (300 Hz – 3 kHz) مع تراجع لطيف في المقاطع ليتنفس <strong>الصوت الغنائي الرئيسي</strong> (1–4 kHz) بوضوح.",
+        desc: "يحكم <strong>الكيك + جيتار الباص (أو 808)</strong> القاعدة الجهيرة (40–250 Hz). وينحت <strong>السنير والهاي-هات</strong> الإطار الإيقاعي. وتملأ <strong>الجيتارات والمفاتيح أو السنث</strong> المنطقة الوسطى (300 Hz – 3 kHz) مع تراجع لطيف في المقاطع ليتنفس <strong>الصوت الغنائي الرئيسي</strong> (1–4 kHz) بوضوح.",
         demos: [
           { label: "توزيع الفرقة (باص + مفاتيح)", style: "piano", notes: "A2,E3,G3,B3,C#4", dur: 1.6, step: 110 }
         ]
@@ -3526,7 +3526,7 @@ function renderInstrumentModuleHTML_AR(refKey) {
       <p>${item.desc}</p>
       ${item.demos && item.demos.length ? `
         <div class="k-btn-row">
-          ${item.demos.map(d => `<button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>`).join("")}
+          ${item.demos.map(d => `<button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>`).join("")}
         </div>
       ` : ""}
     </article>
@@ -3783,8 +3783,8 @@ function renderModesReferenceHTML_AR(familyFilter = "all") {
       <p>${m.desc}</p>
       <p>${m.usage}</p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-mode-scale="${m.id}">▶ السلم (${m.rootLabel})</button>
-        <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ حلقة تآلفات: ${m.vamp}</button>
+        <button class="btn-tool" data-play-mode-scale="${m.id}">▶ السلم (${m.rootLabel})</button>
+        <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ حلقة تآلفات: ${m.vamp}</button>
       </div>
     </article>
   `).join("");
@@ -3981,7 +3981,7 @@ function renderKeysReferenceHTML_AR(circleFilter = "all") {
 
     <div class="k-sibling-bar">
       <span><strong>استكشف بالعين والأذن:</strong> افتح عجلة دائرة الخامسات التفاعلية مع التآلفات الحية والانتقالات المقامية.</span>
-      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">افتح دائرة الخامسات →</button>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">افتح دائرة الخامسات →</button>
     </div>
 
     <article class="knowledge-card">
@@ -4029,8 +4029,8 @@ function renderKeysReferenceHTML_AR(circleFilter = "all") {
       <p><strong>التآلفات الدياتونية:</strong> <code>${k.chords}</code></p>
       <p class="k-tip">${k.instrumentTip}</p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ قفلة ${k.majorName}</button>
-        <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+        <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ قفلة ${k.majorName}</button>
+        <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
       </div>
     </article>
   `).join("");
@@ -4051,9 +4051,9 @@ function renderKeysReferenceHTML_AR(circleFilter = "all") {
         <li><strong>الصغير اللحني:</strong> لتليين تلك القفزة للمغنين، يرفع الدرجة السادسة أيضاً صعوداً (<code>F → F♯, G → G♯</code>)؛ وفي الكلاسيك غالباً ما يعود للصغير الطبيعي هبوطاً بينما يحتفظ الجاز بالصيغة المرفوعة في الاتجاهين.</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ A صغير طبيعي</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ A صغير هارموني</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ A صغير لحني</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ A صغير طبيعي</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ A صغير هارموني</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ A صغير لحني</button>
       </div>
     </article>
 
@@ -4082,8 +4082,8 @@ function renderKeysReferenceHTML_AR(circleFilter = "all") {
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-custom="key-variant">▶ الموازي C ↔ Cm</button>
-        <button class="btn-tool" data-play-custom="key-mediant">▶ وسيط كروماتي C → Ab → C</button>
+        <button class="btn-tool" data-play-custom="key-variant">▶ الموازي C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ وسيط كروماتي C → Ab → C</button>
       </div>
     </article>
 
@@ -4197,10 +4197,10 @@ function renderSingAndPlayReferenceHTML_AR() {
         </li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ تمرين 1: إيقاع للتحدث فوقه</button>
-        <button class="btn-tool" data-play-custom="sp-drone">▶ تمرين 3: قرار ثابت + لحن</button>
-        <button class="btn-tool" data-play-custom="sp-syncopation">▶ تمرين 4: النبض مقابل الدخول المبكر</button>
-        <button class="btn-tool" data-play-custom="sp-poly">▶ تمرين 5: باص متحرك، نغمة ثابتة</button>
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ تمرين 1: إيقاع للتحدث فوقه</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ تمرين 3: قرار ثابت + لحن</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ تمرين 4: النبض مقابل الدخول المبكر</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ تمرين 5: باص متحرك، نغمة ثابتة</button>
       </div>
     </article>
 
@@ -4332,8 +4332,8 @@ function renderCircleOfFifthsTheoryHTML_AR() {
           <li><strong>قارن بين الدفء والاندفاع المشرق:</strong> التحرك يساراً في الدائرة (<code>I → IV → bVII</code>) يمنح أساساً دافئاً وراسخاً؛ أما الصعود يميناً (<code>I → V → V/V</code>) فيضاعف الحماس والإشراق.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ استمع لجاذبية الدائرة (Am–Dm–G7–C)</button>
-          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ استمع للاندفاع مع عقارب الساعة (C–D (V/V)–G–C)</button>
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ استمع لجاذبية الدائرة (Am–Dm–G7–C)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ استمع للاندفاع مع عقارب الساعة (C–D (V/V)–G–C)</button>
         </div>
       </div>
     </details>
@@ -4435,21 +4435,21 @@ function renderNotationReferenceHTML_AR() {
           <h5>مفتاح صول (G Clef)</h5>
           <p>يلتف حلزونه الأوسط حول <strong>الخط الثاني من الأسفل = G4</strong>. وهو المعيار للغناء (سوبرانو/ألتو)، والكمان، والفلوت، والترومبيت، والجيتار، واليد اليمنى للبيانو.</p>
           <p><strong>مرجع سريع (من الأسفل للأعلى):</strong> الخطوط <em>E – G – B – D – F</em>؛ والمسافات <em>F – A – C – E</em>.</p>
-          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ استمع لمرجع G4</button>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ استمع لمرجع G4</button>
         </div>
         <div class="notation-knowledge-card">
           ${bassAnchorSvg}
           <h5>مفتاح فا (F Clef)</h5>
           <p>تحيط نقطتاه بـ<strong>الخط الرابع من الأسفل = F3</strong>. لا غنى عنه لليد اليسرى للبيانو، والتشيلو، والكونتراباص، وجيتار الباص، والترومبون، والأصوات الجهيرة.</p>
           <p><strong>مرجع سريع (من الأسفل للأعلى):</strong> الخطوط <em>G – B – D – F – A</em>؛ والمسافات <em>A – C – E – G</em>.</p>
-          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ استمع لمرجع F3</button>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ استمع لمرجع F3</button>
         </div>
         <div class="notation-knowledge-card">
           ${altoAnchorSvg}
           <h5>مفتاح الألتو / دو (الخط الثالث)</h5>
           <p>يشير منتصفه تماماً إلى <strong>الخط الثالث (الأوسط) = دو الوسطى (C4)</strong>. وهو المفتاح الطبيعي للفيولا في الأوركسترا والعديد من المدونات متعددة الأصوات.</p>
           <p><strong>حيلة التماثل:</strong> فوق <code>C4</code> الوسطى تقع <em>E</em> (الرابع) و<em>G</em> (الخامس)، وتحتها مباشرة تقع <em>A</em> (الثاني) و<em>F</em> (الأول).</p>
-          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ استمع لمرجع C4</button>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ استمع لمرجع C4</button>
         </div>
       </div>
 
@@ -4496,9 +4496,9 @@ function renderNotationReferenceHTML_AR() {
         <div class="notation-knowledge-card">
           ${accSvg}
           <div class="k-btn-row" style="margin-top:0.25rem;">
-            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
-            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
-            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
           </div>
         </div>
         <div class="notation-knowledge-card">
@@ -4599,8 +4599,8 @@ function renderArrangingReferenceHTML_AR() {
         <li><strong>4. اللحن المضاد والزخارف (Fills):</strong> ردود لحنية صغيرة تتدخل تحديداً حين يتنفس اللحن الرئيسي.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. مسودة بسيطة (لحن وباص)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. توزيع كامل بـ 4 طبقات</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. مسودة بسيطة (لحن وباص)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. توزيع كامل بـ 4 طبقات</button>
       </div>
     </article>
 
@@ -4616,8 +4616,8 @@ function renderArrangingReferenceHTML_AR() {
         <li><strong>التكامل الإيقاعي:</strong> لتفادي التغطية الصوتية، اقرن النغمات الممتدة (الباد) بزخارف قصيرة وواضحة.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ غائم: ثالثات ضيقة في الباص</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ صافٍ: توزيع مفتوح متوازن</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ غائم: ثالثات ضيقة في الباص</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ صافٍ: توزيع مفتوح متوازن</button>
       </div>
     </article>
 
@@ -4633,8 +4633,8 @@ function renderArrangingReferenceHTML_AR() {
         <li><strong>قوة الحذف («الدروب / Drop»):</strong> سحب معظم الآلات فجأة لمازورة واحدة يخلق غالباً أثراً أعظم من إضافة آلات جديدة.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ نداء واستجابة (سؤال / جواب)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ كونترابنط بحركة عكسية</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ نداء واستجابة (سؤال / جواب)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ كونترابنط بحركة عكسية</button>
       </div>
     </article>
 
@@ -4648,8 +4648,8 @@ function renderArrangingReferenceHTML_AR() {
         تُبقي <strong>إعادة التآلف (Reharmonization)</strong> اللحن كما هو تماماً مع تبديل التآلفات أسفله (مثل استبدال <code>C – G – C</code> البسيطة بـ <code>Fmaj7 – Fm6 – Am9</code>).
       </p>
       <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ اللحن فوق تآلفات بسيطة (I–V–I)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ اللحن نفسه بإعادة تآلف سينمائية</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ اللحن فوق تآلفات بسيطة (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ اللحن نفسه بإعادة تآلف سينمائية</button>
       </div>
       <div class="k-meta-box">
         <div><strong>5 أسئلة جوهرية لمراجعة توزيعاتك:</strong></div>
@@ -4660,9 +4660,9 @@ function renderArrangingReferenceHTML_AR() {
         <div>5. <strong>اختبار زر الكتم (Mute):</strong> إن كتمت مساراً ولم تفقد الأغنية شيئاً، فامنحه دوراً حقيقياً أو احذفه!</div>
       </div>
       <div class="k-btn-row" style="margin-top:0.55rem;">
-        <button type="button" class="btn-tool" data-jump-ref="ensembles">إلى الأوركسترا والمجموعات →</button>
-        <button type="button" class="btn-tool" data-jump-ref="cadences">إلى القفلات والهارموني →</button>
-        <button type="button" class="btn-tool" data-jump-ref="physics">إلى الفيزياء والتوافقيات →</button>
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">إلى الأوركسترا والمجموعات →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">إلى القفلات والهارموني →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">إلى الفيزياء والتوافقيات →</button>
       </div>
     </article>
   `;
@@ -5069,9 +5069,9 @@ const CHORDS_REFERENCE_COPY_AR = {
   sec1MajorText: "في الأسفل <strong>ثالثة كبيرة</strong> (4 أنصاف أبعاد، مثل <code>C → E</code>)، وفوقها <strong>ثالثة صغيرة</strong> (3 أنصاف أبعاد، <code>E → G</code>). معاً تحصران خامسة تامة (7 أنصاف أبعاد) — مشرق وواضح ومستقر.",
   sec1MinorTitle: "الثلاثي الصغير (3 + 4 أنصاف أبعاد)",
   sec1MinorText: "في الأسفل <strong>ثالثة صغيرة</strong> (3 أنصاف أبعاد، <code>C → E♭</code>)، وفوقها <strong>ثالثة كبيرة</strong> (4 أنصاف أبعاد، <code>E♭ → G</code>). نفس الخامسة التامة الخارجية، لكن خفض النغمة الوسطى بنصف بُعد يجعل اللون دافئاً ومتأملاً.",
-  sec1BtnBuildMaj: "▶ بناء الكبير (C – E – G)",
-  sec1BtnBuildMin: "▶ بناء الصغير (C – E♭ – G)",
-  sec1BtnCompare: "▶ مقارنة: كبير ↔ صغير",
+  sec1BtnBuildMaj: "▶ بناء الكبير (C – E – G)",
+  sec1BtnBuildMin: "▶ بناء الصغير (C – E♭ – G)",
+  sec1BtnCompare: "▶ مقارنة: كبير ↔ صغير",
 
   lexTag: "2. موسوعة التآلفات",
   lexChip: "18 نوعاً بالصوت",
@@ -5087,9 +5087,9 @@ const CHORDS_REFERENCE_COPY_AR = {
   lblStructure: "البنية:",
   lblCharacter: "الطابع الصوتي:",
   lblUsage: "الاستخدام والعلامة السمعية:",
-  btnBlock: "▶ تآلف كامل",
-  btnArpUp: "▶ أربيجيو ↗",
-  btnArpDown: "▶ أربيجيو ↘",
+  btnBlock: "▶ تآلف كامل",
+  btnArpUp: "▶ أربيجيو ↗",
+  btnArpDown: "▶ أربيجيو ↘",
 
   sec3Tag: "3. الانقلابات وتآلفات السلاش",
   sec3Chip: "الباص: 1 • 3 • 5 • 7",
@@ -5102,11 +5102,11 @@ const CHORDS_REFERENCE_COPY_AR = {
     "<strong>الانقلاب الثالث في الرباعيات (<code>Bass: 7</code>، مثل <code>G7/F</code>، الرقم <code>2</code>):</strong> السابعة في القاع! وتندفع غالباً خطوة إلى الأسفل نحو ثالثة التآلف التالي (<code>G7/F → C/E</code>).",
     "<strong>قراءة تآلفات السلاش (<code>التآلف/الباص</code>):</strong> يسار الشرطة هو التآلف ويمينها أخفض نغمة باص. <code>C/E</code> انقلاب؛ أما <code>F/G</code> فيضع نغمة خارجية في الباص لينتج الصوت المعلّق الشهير <code>G9sus4</code>."
   ],
-  sec3BtnRoot: "▶ الوضع الأساسي (C)",
-  sec3BtnInv1: "▶ الانقلاب الأول (C/E)",
-  sec3BtnInv2: "▶ الانقلاب الثاني (C/G)",
-  sec3BtnInv3: "▶ الانقلاب الثالث (G7/F → C/E)",
-  sec3BtnWalkdown: "▶ باص هابط (C – G/B – Am – C/G – F)",
+  sec3BtnRoot: "▶ الوضع الأساسي (C)",
+  sec3BtnInv1: "▶ الانقلاب الأول (C/E)",
+  sec3BtnInv2: "▶ الانقلاب الثاني (C/G)",
+  sec3BtnInv3: "▶ الانقلاب الثالث (G7/F → C/E)",
+  sec3BtnWalkdown: "▶ باص هابط (C – G/B – Am – C/G – F)",
 
   sec4Tag: "4. تآلفات الدرجات الدياتونية",
   sec4Chip: "السلم ← التآلفات",
@@ -5132,8 +5132,8 @@ const CHORDS_REFERENCE_COPY_AR = {
     { roman: "VI", name: "F", sub: "Fmaj7 • كبير", cls: "is-major", seq: "53:65,69,72" },
     { roman: "VII", name: "G", sub: "G7 • كبير", cls: "is-major", seq: "55:67,71,74" }
   ],
-  sec4BtnMajScale: "▶ استمع للدرجات السبع في دو كبير (I → vii° → I)",
-  sec4BtnMinScale: "▶ استمع للدرجات السبع في لا صغير (i → VII → i)",
+  sec4BtnMajScale: "▶ استمع للدرجات السبع في دو كبير (I → vii° → I)",
+  sec4BtnMinScale: "▶ استمع للدرجات السبع في لا صغير (i → VII → i)",
 
   sec5Tag: "5. الامتدادات وتوزيع الأصوات وقيادة الخطوط",
   sec5Chip: "9 • 11 • 13 و Voice Leading",
@@ -5144,9 +5144,9 @@ const CHORDS_REFERENCE_COPY_AR = {
     "<strong>النغمات الدالة (الثالثة والسابعة):</strong> تحدّد الثالثة (<code>3</code>) والسابعة (<code>7</code>) هوية التآلف الرباعي بالكامل تقريباً. أما الخامسة التامة (<code>5</code>) فموجودة أصلاً في توافقيات الباص ويمكن حذفها بأمان في الجاز والفرق.",
     "<strong>قيادة الأصوات (Voice Leading):</strong> بدلاً من القفز باليد كلها عند كل تآلف، <strong>أبقِ النغمات المشتركة ثابتة</strong> وحرّك البقية نصف بُعد أو بُعداً واحداً فقط. فتتحول حتى أبسط دورة بوب إلى نسيج سلس وغنائي."
   ],
-  sec5BtnCompare9: "▶ مقارنة: Csus2 → Cadd9 → Cmaj9",
-  sec5BtnJumpy: "▶ أوضاع أساسية متقافزة (C – Am – F – G – C)",
-  sec5BtnSmooth: "▶ قيادة أصوات سلسة (التآلفات نفسها بخطوات صغيرة)",
+  sec5BtnCompare9: "▶ مقارنة: Csus2 → Cadd9 → Cmaj9",
+  sec5BtnJumpy: "▶ أوضاع أساسية متقافزة (C – Am – F – G – C)",
+  sec5BtnSmooth: "▶ قيادة أصوات سلسة (التآلفات نفسها بخطوات صغيرة)",
 
   sec6Tag: "6. ملخص رموز التآلفات",
   sec6Chip: "قراءة الرموز",
@@ -5175,10 +5175,10 @@ const CHORDS_REFERENCE_COPY_AR = {
     "<strong>3. أنصت للسابعة:</strong> هل تسمع بريقاً حريرياً في الأعلى (<code>maj7</code>)، أم اندفاعاً قوياً للأمام (<code>7</code>)، أم وسادة ناعمة (<code>m7</code>)؟",
     "<strong>4. للانقلابات دندن الباص:</strong> غنِّ أخفض نغمة أولاً واختبر إن كانت تبدو كقاعدة راسخة (<code>1</code>) أو ثالثة أخف (<code>3</code>) أو خامسة طافية (<code>5</code>)."
   ],
-  sec7JumpIntervals: "إلى المسافات الموسيقية →",
-  sec7JumpCadences: "إلى القفلات والهارموني →",
-  sec7JumpCircle: "إلى دائرة الخامسات →",
-  sec7JumpArranging: "إلى التوزيع الموسيقي →"
+  sec7JumpIntervals: "إلى المسافات الموسيقية →",
+  sec7JumpCadences: "إلى القفلات والهارموني →",
+  sec7JumpCircle: "إلى دائرة الخامسات →",
+  sec7JumpArranging: "إلى التوزيع الموسيقي →"
 };
 
 // =========================================================================
@@ -5186,21 +5186,21 @@ const CHORDS_REFERENCE_COPY_AR = {
 // =========================================================================
 const PRODUCTION_REFERENCE_COPY_AR = {
   sec1Tag: "1. خريطة الترددات",
-  sec1Chip: "63 Hz → 12 kHz",
+  sec1Chip: "63 Hz → 12 kHz",
   sec1Title: "الطيف الترددي: أين يسكن كل آلة في المكس",
-  sec1Lead: "يلتقط سمع الإنسان نحو <strong dir=\"ltr\">20 Hz – 20 kHz</strong>، ويدرك الترددات <strong>لوغاريتمياً بالأوكتافات</strong>: كل مضاعفة (مثل <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) تُسمع كخطوة متساوية نحو الأعلى. لذلك تستخدم تدريبات المعادل <strong>الضوضاء الوردية (Pink Noise)</strong> لأنها توزّع طاقة متساوية لكل أوكتاف. المس أي نطاق لسماع مقارنة EQ A/B أو النغمة النقية:",
-  btnEqAb: "▶ EQ A/B",
-  btnTone: "▶ نغمة",
+  sec1Lead: "يلتقط سمع الإنسان نحو <strong dir=\"ltr\">20 Hz – 20 kHz</strong>، ويدرك الترددات <strong>لوغاريتمياً بالأوكتافات</strong>: كل مضاعفة (مثل <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) تُسمع كخطوة متساوية نحو الأعلى. لذلك تستخدم تدريبات المعادل <strong>الضوضاء الوردية (Pink Noise)</strong> لأنها توزّع طاقة متساوية لكل أوكتاف. المس أي نطاق لسماع مقارنة EQ A/B أو النغمة النقية:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ نغمة",
   bands: [
-    { hz: 63,    title: "63 Hz • سب-باص",          range: "20 – 80 Hz",       desc: "يُحسّ أكثر مما يُسمع: عمق الكيك والـ808 والزخم السينمائي. الإفراط فيه يلتهم الهامش (Headroom) ويُحدث دويّاً في السماعات الصغيرة." },
-    { hz: 125,   title: "125 Hz • الباص والقوة",    range: "80 – 180 Hz",      desc: "دفء وضربة الباص وجسم الكيك والأصوات الرجالية العميقة. يحدّد هل الأساس متماسك أم منتفخ." },
-    { hz: 250,   title: "250 Hz • الامتلاء / العكارة", range: "180 – 350 Hz",  desc: "جسم الجيتار والبيانو والغناء — لكنها أشهر <strong>منطقة عكارة (Mud)</strong> عند تكدّس عدة مسارات. خفض لطيف ينظّف المكس فوراً." },
-    { hz: 500,   title: "500 Hz • الخشب والصندوقية", range: "350 – 750 Hz",   desc: "دفء خشبي للآلات الأكوستيكية؛ زيادتها تجعل المكس مجوّفاً أو «كأنه داخل صندوق كرتون»." },
-    { hz: 1000,  title: "1 kHz • القلب والغُنّة",   range: "750 Hz – 1.5 kHz", desc: "المرساة الوسطى لمعظم الألحان — تبقى مسموعة حتى على سماعة الهاتف الصغيرة. الإفراط يبدو أنفياً." },
-    { hz: 2000,  title: "2 kHz • الحضور والهجوم",   range: "1.5 – 3 kHz",      desc: "وضوح الكلام ونقرة الريشة وفرقعات السنير. الأذن البشرية حساسة للغاية في هذه المنطقة." },
-    { hz: 4000,  title: "4 kHz • الحدّة والمباشرة", range: "3 – 5.5 kHz",      desc: "الحروف الساكنة وحدّة الجيتار وإحساس القرب الأمامي. تُستخدم بحذر لأن الإفراط يُتعب الأذن سريعاً." },
-    { hz: 8000,  title: "8 kHz • البريق واللمعان",  range: "6 – 10 kHz",       desc: "أصوات السين الحادة (الصفير حول 6–7 kHz) وبريق الصنوج ونضارة الاستوديو للجيتار والغناء." },
-    { hz: 12000, title: "12 kHz • الهواء (Air)",    range: "10 – 16 kHz",      desc: "لمعان حريري مفتوح يطفو فوق المكس كله — كفتح نافذة من دون قسوة أو حدّة." }
+    { hz: 63,    title: "63 Hz • سب-باص",          range: "20 – 80 Hz",       desc: "يُحسّ أكثر مما يُسمع: عمق الكيك والـ808 والزخم السينمائي. الإفراط فيه يلتهم الهامش (Headroom) ويُحدث دويّاً في السماعات الصغيرة." },
+    { hz: 125,   title: "125 Hz • الباص والقوة",    range: "80 – 180 Hz",      desc: "دفء وضربة الباص وجسم الكيك والأصوات الرجالية العميقة. يحدّد هل الأساس متماسك أم منتفخ." },
+    { hz: 250,   title: "250 Hz • الامتلاء / العكارة", range: "180 – 350 Hz",  desc: "جسم الجيتار والبيانو والغناء — لكنها أشهر <strong>منطقة عكارة (Mud)</strong> عند تكدّس عدة مسارات. خفض لطيف ينظّف المكس فوراً." },
+    { hz: 500,   title: "500 Hz • الخشب والصندوقية", range: "350 – 750 Hz",   desc: "دفء خشبي للآلات الأكوستيكية؛ زيادتها تجعل المكس مجوّفاً أو «كأنه داخل صندوق كرتون»." },
+    { hz: 1000,  title: "1 kHz • القلب والغُنّة",   range: "750 Hz – 1.5 kHz", desc: "المرساة الوسطى لمعظم الألحان — تبقى مسموعة حتى على سماعة الهاتف الصغيرة. الإفراط يبدو أنفياً." },
+    { hz: 2000,  title: "2 kHz • الحضور والهجوم",   range: "1.5 – 3 kHz",      desc: "وضوح الكلام ونقرة الريشة وفرقعات السنير. الأذن البشرية حساسة للغاية في هذه المنطقة." },
+    { hz: 4000,  title: "4 kHz • الحدّة والمباشرة", range: "3 – 5.5 kHz",      desc: "الحروف الساكنة وحدّة الجيتار وإحساس القرب الأمامي. تُستخدم بحذر لأن الإفراط يُتعب الأذن سريعاً." },
+    { hz: 8000,  title: "8 kHz • البريق واللمعان",  range: "6 – 10 kHz",       desc: "أصوات السين الحادة (الصفير حول 6–7 kHz) وبريق الصنوج ونضارة الاستوديو للجيتار والغناء." },
+    { hz: 12000, title: "12 kHz • الهواء (Air)",    range: "10 – 16 kHz",      desc: "لمعان حريري مفتوح يطفو فوق المكس كله — كفتح نافذة من دون قسوة أو حدّة." }
   ],
 
   sec2Tag: "2. فهم المعادل الصوتي (EQ)",
@@ -5211,14 +5211,14 @@ const PRODUCTION_REFERENCE_COPY_AR = {
     "<strong>قطع المنخفضات (High-Pass / Low-Cut):</strong> يزيل كل ما تحت تردد القطع. أداة التنظيف رقم 1 — يزيل الدويّ والضجيج السفلي من الغناء والجيتار والوتريات والصنوج.",
     "<strong>قطع المرتفعات (Low-Pass / High-Cut):</strong> يلطّف كل ما فوق التردد المحدد. يهدّئ المسارات الحادة أو يدفع الوسائد الخلفية بهدوء للوراء.",
     "<strong>فلتر الجرس (Bell) ومعامل Q:</strong> يرفع أو يخفض حول تردد مختار. <em>معامل Q صغير</em> (مثل <code>0.7</code>) يشكّل باتساع وموسيقية؛ <em>معامل Q كبير</em> (مثل <code>4–6</code>) يعمل بضيق ودقة جراحية لإزالة رنين مزعج.",
-    "<strong>الرف (Low / High Shelf):</strong> يرفع أو يخفض كامل الطرف المنخفض أو المرتفع بسلاسة كهضبة (مثل +2 dB «هواء» فوق 10 kHz).",
-    "<strong>الخفض قبل الرفع والتغطية (Masking):</strong> حين تتنافس آلتان على النطاق نفسه (مثل الكيك والباص عند 80–120 Hz)، يكون <em>خفض</em> المسار الثانوي أنظف دائماً من رفع الرئيسي بلا توقف."
+    "<strong>الرف (Low / High Shelf):</strong> يرفع أو يخفض كامل الطرف المنخفض أو المرتفع بسلاسة كهضبة (مثل +2 dB «هواء» فوق 10 kHz).",
+    "<strong>الخفض قبل الرفع والتغطية (Masking):</strong> حين تتنافس آلتان على النطاق نفسه (مثل الكيك والباص عند 80–120 Hz)، يكون <em>خفض</em> المسار الثانوي أنظف دائماً من رفع الرئيسي بلا توقف."
   ],
-  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
-  sec2BtnHighcut: "▶ A/B: High-Cut (1.15 kHz)",
-  sec2BtnWideQ: "▶ A/B: معامل Q واسع (0.75)",
-  sec2BtnNarrowQ: "▶ A/B: معامل Q ضيق (4.6)",
-  sec2BtnCutMid: "▶ A/B: خفض الوسط (−11 dB عند 500 Hz)",
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1.15 kHz)",
+  sec2BtnWideQ: "▶ A/B: معامل Q واسع (0.75)",
+  sec2BtnNarrowQ: "▶ A/B: معامل Q ضيق (4.6)",
+  sec2BtnCutMid: "▶ A/B: خفض الوسط (−11 dB عند 500 Hz)",
 
   sec3Tag: "3. الصورة الستيريو والبانوراما",
   sec3Chip: "يسار • وسط • يمين",
@@ -5229,9 +5229,9 @@ const PRODUCTION_REFERENCE_COPY_AR = {
   sec3RightTitle: "ما ينفتح يساراً ويميناً",
   sec3RightText: "<strong>جيتارات الإيقاع والبيانو والكورال والإيقاعات والألحان المرافقة</strong> تفتح مساحة للغناء في المنتصف. الموازنة المتقابلة (مثل الجيتار يساراً والبيانو يميناً) تحفظ الاتزان.",
   sec3Note: "<strong>تحقق من التوافق مع المونو:</strong> أنظمة النوادي وسماعات البلوتوث والهواتف تجمع اليسار واليمين إلى <em>مونو</em>. إذا بدا مؤثر واسع فجأة مجوّفاً أو نحيفاً في المونو فثمة إلغاء طوري (Phase Cancellation).",
-  sec3BtnMono: "▶ 1. مكس مونو ضيق (الكل في الوسط)",
-  sec3BtnStereo: "▶ 2. مكس ستيريو واسع (جيتار يسار · بيانو يمين)",
-  sec3BtnPanSweep: "▶ 3. حركة بانوراما (يسار → وسط → يمين)",
+  sec3BtnMono: "▶ 1. مكس مونو ضيق (الكل في الوسط)",
+  sec3BtnStereo: "▶ 2. مكس ستيريو واسع (جيتار يسار · بيانو يمين)",
+  sec3BtnPanSweep: "▶ 3. حركة بانوراما (يسار → وسط → يمين)",
 
   sec4Tag: "4. العمق (القرب والبعد)",
   sec4Chip: "صدى • تأخير • صوت مباشر",
@@ -5240,10 +5240,10 @@ const PRODUCTION_REFERENCE_COPY_AR = {
   sec4Steps: [
     "<strong>1. جاف مقابل الصدى (Dry/Wet):</strong> كلما زاد الصوت المباشر الجاف، بدا العازف أقرب إليك. وكثرة <em>الصدى (Reverb)</em> تدفع الصوت فوراً إلى عمق الغرفة.",
     "<strong>2. السطوع (تخميد المرتفعات):</strong> يمتصّ الهواء الترددات العالية مع المسافة. الصوت اللامع يبدو قريباً، بينما يبدو الصوت الداكن قليلاً (High-Cut) أبعد.",
-    "<strong>3. Pre-Delay وDelay بدل الصدى المفرط:</strong> تأخير مبدئي قصير <em>Pre-Delay</em> (20–50 ms قبل ذيل الصدى) يُبقي الغناء واضحاً في المقدمة. وغالباً ما يمنح <em>التأخير الإيقاعي (Delay)</em> عمقاً أنظف من الصدى الكثيف."
+    "<strong>3. Pre-Delay وDelay بدل الصدى المفرط:</strong> تأخير مبدئي قصير <em>Pre-Delay</em> (20–50 ms قبل ذيل الصدى) يُبقي الغناء واضحاً في المقدمة. وغالباً ما يمنح <em>التأخير الإيقاعي (Delay)</em> عمقاً أنظف من الصدى الكثيف."
   ],
-  sec4BtnDry: "▶ قريب ومباشر (جاف في المقدمة)",
-  sec4BtnWet: "▶ بعيد وناعم (أخفض مع صدى غني)",
+  sec4BtnDry: "▶ قريب ومباشر (جاف في المقدمة)",
+  sec4BtnWet: "▶ بعيد وناعم (أخفض مع صدى غني)",
 
   sec5Tag: "5. الديناميكية والضاغط والهامش",
   sec5Chip: "Threshold • Ratio • Attack • Release",
@@ -5252,7 +5252,7 @@ const PRODUCTION_REFERENCE_COPY_AR = {
   sec5Facts: [
     { title: "Threshold (العتبة)", text: "المستوى (مثل <span dir=\"ltr\">−18 dBFS</span>) الذي يبدأ عنده الضاغط بالعمل؛ كل ما دونه يمرّ بلا تغيير." },
     { title: "Ratio (النسبة)", text: "شدة الضغط فوق العتبة: <code>2:1</code> لطيف، <code>4:1</code> متماسك، ومن <code>10:1</code> فأكثر يعمل كمحدّد (Limiter)." },
-    { title: "Attack (زمن الاستجابة)", text: "سرعة الإمساك: <em>سريع</em> (1–5 ms) ينعّم القمم الحادة؛ <em>بطيء</em> (20–40 ms) يسمح بمرور الضربة الأولى (Punch)." },
+    { title: "Attack (زمن الاستجابة)", text: "سرعة الإمساك: <em>سريع</em> (1–5 ms) ينعّم القمم الحادة؛ <em>بطيء</em> (20–40 ms) يسمح بمرور الضربة الأولى (Punch)." },
     { title: "Release (زمن التحرير)", text: "سرعة عودة الصوت لوضعه الطبيعي — يكون أكثر موسيقية حين يتنفس مع إيقاع الأغنية." }
   ],
   sec5Headroom: "<strong>الهامش والقصّ الرقمي (<code>0 dBFS</code>):</strong> في الصوت الرقمي يمثّل <code>0 dBFS</code> سقفاً صلباً يتشوّه الصوت فوقه بقسوة (Clipping). اترك نحو <code>−6 dBFS</code> هامشاً أثناء المكس، ثم ارفع العلوّ النهائي بمحدّد <strong>Limiter</strong> نظيف.",
@@ -5261,13 +5261,13 @@ const PRODUCTION_REFERENCE_COPY_AR = {
   sec6Chip: "فليتشر-مانسون والاستراحات",
   sec6Title: "لماذا يحمي الاستماع الهادئ أذنيك ويحسّن المكس معاً",
   sec6Steps: [
-    "<strong>فخّ العلوّ (منحنى فليتشر-مانسون):</strong> عند ارتفاع الصوت تلتقط الأذن الباص والمرتفعات بقوة أكبر تلقائياً. لذلك يخدعنا «+1 dB أعلى» ويبدو أفضل — ساوى مستوى الصوت دائماً عند مقارنة A/B!",
+    "<strong>فخّ العلوّ (منحنى فليتشر-مانسون):</strong> عند ارتفاع الصوت تلتقط الأذن الباص والمرتفعات بقوة أكبر تلقائياً. لذلك يخدعنا «+1 dB أعلى» ويبدو أفضل — ساوى مستوى الصوت دائماً عند مقارنة A/B!",
     "<strong>المراجعة بصوت منخفض:</strong> اخفض المكس إلى مستوى محادثة هادئة. إذا ظل الغناء والسنير واللحن الرئيسي واضحين، فالتوازن سليم.",
     "<strong>الاستراحات وصحة السمع:</strong> بعد 30–45 دقيقة من التركيز تتكيّف الأذن مع الحدّة أو الباص الزائد. خمس دقائق من الصمت الحقيقي تعيد معايرة أذنيك وتحفظ سمعك مدى الحياة."
   ],
-  sec6JumpArticle: "مقال: العمق والحدّة والهواء →",
-  sec6JumpPhysics: "إلى الفيزياء والصوت →",
-  sec6JumpArranging: "إلى التوزيع الموسيقي →"
+  sec6JumpArticle: "مقال: العمق والحدّة والهواء →",
+  sec6JumpPhysics: "إلى الفيزياء والصوت →",
+  sec6JumpArranging: "إلى التوزيع الموسيقي →"
 };
 
 const MELODY_REFERENCE_COPY_AR = {
@@ -5280,8 +5280,8 @@ const MELODY_REFERENCE_COPY_AR = {
   sec1RightTitle: "القفزات ترفع الذروة",
   sec1RightText: "قفزة واسعة إلى الأعلى (رابعة أو خامسة أو سادسة أو أوكتاف) تفتح الفضاء فجأة وتثير القشعريرة — ويكون أثرها أقوى حين يعوّضها اللحن بعدها <strong>بخطوات هابطة في الاتجاه المعاكس</strong>.",
   sec1Contours: "<strong>الخطوط اللحنية الأربعة الكلاسيكية:</strong> <em>القوس (Arch)</em> (يصعد إلى الذروة ثم يهبط بهدوء — الشكل الخالد)، <em>الموجة (Wave)</em> (يتأرجح بلطف صعوداً وهبوطاً)، <em>الصعود (Ascent)</em> (يبني التوتر قبل اللازمة) و<em>الهبوط (Descent)</em> (مريح كالتنهيدة).",
-  sec1BtnStepwise: "▶ لحن قوسي سهل الغناء (خطوات + قفزة مدروسة)",
-  sec1BtnJumpy: "▶ مقارنة: قفزات واسعة فقط (مضطرب ويصعب تذكّره)",
+  sec1BtnStepwise: "▶ لحن قوسي سهل الغناء (خطوات + قفزة مدروسة)",
+  sec1BtnJumpy: "▶ مقارنة: قفزات واسعة فقط (مضطرب ويصعب تذكّره)",
 
   sec2Tag: "2. الفكرة اللحنية والتنويع والتتابع",
   sec2Chip: "من 3 نغمات تولد أغنية",
@@ -5293,8 +5293,8 @@ const MELODY_REFERENCE_COPY_AR = {
     "<strong>التنويع الإيقاعي:</strong> النغمات نفسها بإيقاع جديد (سنكوب أو نغمة منقوطة أو سكتة) تبدو منتعشة فوراً مع بقائها قريبة ومألوفة.",
     "<strong>الذروة (Climax):</strong> في المحاولة الثالثة يكسر اللحن النمط ليصل إلى أعلى أو أكثر نغماته تعبيراً."
   ],
-  sec2BtnSeq: "▶ تتابع لحني (الشكل نفسه يصعد تدريجياً)",
-  sec2BtnVar: "▶ فكرة لحنية + تنويع إيقاعي (النغمات نفسها بإيقاع جديد)",
+  sec2BtnSeq: "▶ تتابع لحني (الشكل نفسه يصعد تدريجياً)",
+  sec2BtnVar: "▶ فكرة لحنية + تنويع إيقاعي (النغمات نفسها بإيقاع جديد)",
 
   sec3Tag: "3. الصياغة والسؤال والجواب",
   sec3Chip: "جملة أولى • جملة ثانية • تنفّس",
@@ -5305,9 +5305,9 @@ const MELODY_REFERENCE_COPY_AR = {
     "<strong>2. وقفة التنفّس (السكتة):</strong> لحظة صمت قصيرة تترك السؤال يتردّد، وتمنح الصوت نفساً، وتفتح مجالاً لحلية مرافقة قصيرة.",
     "<strong>3. الجواب الموسيقي (قفلة تامة):</strong> يستعيد بداية السؤال، لكنه ينعطف في النهاية بهدوء نحو القرار (<code>I</code> / <code>Do</code>) — شعور «الوصول إلى البيت»."
   ],
-  sec3BtnQuestion: "▶ سؤال مفتوح (يتوقف بتوتر على V)",
-  sec3BtnAnswer: "▶ جواب مغلق (يهبط بهدوء على I)",
-  sec3BtnPeriod: "▶ جملة سؤال وجواب كاملة",
+  sec3BtnQuestion: "▶ سؤال مفتوح (يتوقف بتوتر على V)",
+  sec3BtnAnswer: "▶ جواب مغلق (يهبط بهدوء على I)",
+  sec3BtnPeriod: "▶ جملة سؤال وجواب كاملة",
 
   sec4Tag: "4. نغمات الكورد مقابل نغمات التوتر",
   sec4Chip: "حين يلتقي اللحن بالهارموني",
@@ -5318,8 +5318,8 @@ const MELODY_REFERENCE_COPY_AR = {
     "<strong>نغمات العبور والتجاور (Passing &amp; Neighbor Tones):</strong> تقع غالباً على النبضات الضعيفة وتصل بين نغمتين من الكورد بسلاسة (مثل <code dir=\"ltr\">C – D – E</code> فوق C ميجور: تقود <code>D</code> بأناقة من <code>C</code> إلى <code>E</code>).",
     "<strong>التعليق العاطفي (Appoggiatura) — سرّ القشعريرة:</strong> تقف نغمة خارج الكورد بجرأة على النبضة <em>القوية</em> (مثل <code>A</code> فوق C ميجور) ثم تحلّ بعدها بخطوة واحدة إلى نغمة الكورد (<code>G</code>). هذا الاحتكاك القصير هو ما يولّد الشوق!"
   ],
-  sec4BtnChordTones: "▶ نغمات الكورد فقط (مستقر لكنه بسيط)",
-  sec4BtnPassing: "▶ مع نغمات عبور وتعليق (حيوي ومفعم بالإحساس)",
+  sec4BtnChordTones: "▶ نغمات الكورد فقط (مستقر لكنه بسيط)",
+  sec4BtnPassing: "▶ مع نغمات عبور وتعليق (حيوي ومفعم بالإحساس)",
 
   sec5Tag: "5. قوالب الأغاني والقوس الدرامي",
   sec5Chip: "مقدمة • كوبليه • لازمة • بريدج",
@@ -5340,14 +5340,14 @@ const MELODY_REFERENCE_COPY_AR = {
   sec6Title: "كيف تحفظ الألحان وتتعرف عليها بثقة أثناء التدريب",
   sec6Steps: [
     "<strong>1. الخط اللحني أولاً لا النغمات المنفردة:</strong> ارسم في ذهنك أين يصعد اللحن وأين يهبط وأين يقفز — تماماً كسلسلة جبال صغيرة.",
-    "<strong>2. ثبّت نغمة البداية والنهاية في المقام:</strong> بعد القفلة المرجعية استمع أولاً لأي درجة صولفيج (<code dir=\"ltr\">Do, Mi, Sol …</code>) تبدأ بها العبارة وأين تستقر.",
+    "<strong>2. ثبّت نغمة البداية والنهاية في المقام:</strong> بعد القفلة المرجعية استمع أولاً لأي درجة صولفيج (<code dir=\"ltr\">Do, Mi, Sol …</code>) تبدأ بها العبارة وأين تستقر.",
     "<strong>3. افصل الإيقاع عن طبقة الصوت:</strong> انقر أو ردّد في ذهنك النمط الإيقاعي أولاً (ثمانيات، أرباع، منقوطة) ثم املأه بعد ذلك بارتفاعات النغمات.",
     "<strong>4. غنِّها داخلياً فوراً:</strong> من يستطيع ترديد العبارة بصمت بعد سماعها مرة واحدة يكون قد حفظها في ذاكرته القصيرة ويمكنه فحص كل نغمة بهدوء."
   ],
-  sec6JumpSolfege: "إلى الصولفيج والدرجات →",
-  sec6JumpIntervals: "إلى المسافات الموسيقية →",
-  sec6JumpRhythm: "إلى الإيقاع والموازين →",
-  sec6JumpArranging: "إلى التوزيع الموسيقي →"
+  sec6JumpSolfege: "إلى الصولفيج والدرجات →",
+  sec6JumpIntervals: "إلى المسافات الموسيقية →",
+  sec6JumpRhythm: "إلى الإيقاع والموازين →",
+  sec6JumpArranging: "إلى التوزيع الموسيقي →"
 };
 
 if (typeof registerKnowledgeBundle === "function") {

@@ -631,9 +631,9 @@ function openKnowledgeRef(refKey, options = {}) {
               <div><strong>${tr("Abwärts:", "Descending:")}</strong> ${item.songsDesc}</div>
             </div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-int-asc="${item.semitones}">▶ ${tr("Aufwärts", "Ascending")}</button>
-              <button class="btn-tool" data-play-int-desc="${item.semitones}">▶ ${tr("Abwärts", "Descending")}</button>
-              <button class="btn-tool" data-play-int-harm="${item.semitones}">▶ ${tr("Gleichzeitig", "Harmonic")}</button>
+              <button class="btn-tool" data-play-int-asc="${item.semitones}">▶ ${tr("Aufwärts", "Ascending")}</button>
+              <button class="btn-tool" data-play-int-desc="${item.semitones}">▶ ${tr("Abwärts", "Descending")}</button>
+              <button class="btn-tool" data-play-int-harm="${item.semitones}">▶ ${tr("Gleichzeitig", "Harmonic")}</button>
             </div>
           </article>
         `;
@@ -748,7 +748,7 @@ function openKnowledgeRef(refKey, options = {}) {
               </ul>
             </div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-progression="${cad.bars.join(",")}"${stepAttr}${durAttr}>▶ ${tf("{f} in C-Dur anhören", "Hear {f} in C Major", { f: cad.formula })}</button>
+              <button class="btn-tool" data-play-progression="${cad.bars.join(",")}"${stepAttr}${durAttr}>▶ ${tf("{f} in C-Dur anhören", "Hear {f} in C Major", { f: cad.formula })}</button>
             </div>
           </article>
         `;
@@ -785,7 +785,7 @@ function openKnowledgeRef(refKey, options = {}) {
     pauseBtn?.addEventListener("click", () => {
       state.wavePaused = !state.wavePaused;
       const label = state.wavePaused
-        ? tr("▶ Welle bewegen", "▶ Animate Wave")
+        ? tr("▶ Welle bewegen", "▶ Animate Wave")
         : tr("⏸ Welle anhalten", "⏸ Pause Wave");
       if (typeof setDockActionButtonContent === "function") {
         setDockActionButtonContent(pauseBtn, label);
@@ -1029,7 +1029,7 @@ function openKnowledgeRef(refKey, options = {}) {
         <h4>${escapeHtml(tr("Dynamik, Tempo, Artikulation & Ablauf nachschlagen", "Look up dynamics, tempo, articulation & score roadmaps"))}</h4>
         <p>${escapeHtml(tr("Alle wichtigen Spielanweisungen, Verzierungen und Sprungzeichen (Segno, Coda, Volten) mit Erklärungen und Hörbeispielen.", "All essential performance markings, ornaments and jump signs (Segno, Coda, voltas) with explanations and audio demos."))}</p>
         <div class="k-btn-row">
-          <button type="button" class="btn-primary-action" data-open-ref-inline="notation-symbols">${escapeHtml(tr("Vortragszeichen & Symbole öffnen →", "Open Expression Marks & Symbols →"))}</button>
+          <button type="button" class="btn-primary-action" data-open-ref-inline="notation-symbols">${escapeHtml(tr("Vortragszeichen & Symbole öffnen →", "Open Expression Marks & Symbols →"))}</button>
         </div>
       </article>
     `;
@@ -1432,7 +1432,7 @@ function initPhysicsSpectrumExplorer(rootEl) {
 function renderKnowledgeEqChip(key) {
   const def = typeof getLocalizedProdFreq === "function" ? getLocalizedProdFreq(key) : null;
   if (!def) return "";
-  return `<button type="button" class="btn-tool" data-play-eq-noise="${escapeHtml(String(def.freqHz))}">▶ ${escapeHtml(def.symbol)} · ${escapeHtml(def.short)}</button>`;
+  return `<button type="button" class="btn-tool" data-play-eq-noise="${escapeHtml(String(def.freqHz))}">▶ ${escapeHtml(def.symbol)} · ${escapeHtml(def.short)}</button>`;
 }
 
 /**
