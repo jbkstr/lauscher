@@ -92,6 +92,22 @@
       reason: "Sprachnamen stehen bewusst in der eigenen Sprache (Türkçe, Deutsch …)" },
     { types: ["row-wrap", "widow"], selector: ".solfege-key-box",
       reason: "Schwarze Tasten zeigen beide enharmonischen Namen bewusst übereinander (Cis / Des)" },
+    { types: ["row-wrap", "hyphen-control"], selector: ".degree-btn",
+      reason: "Antwort-Kacheln in Übungen: lange Antworten (fr „Contretemps“, pl „Długa–krótka“) dürfen zweizeilig mit Silbentrennung umbrechen, die Kachel wächst mit" },
+    { types: ["row-wrap"], selector: "#feedbackContainer .btn-tool",
+      reason: "Diagnose-Knöpfe nach falscher Antwort sind bewusst zweizeilig erlaubt (white-space: normal); in der Notreserve fit-4 entfällt dafür der Feedback-Text" },
+    { types: ["row-wrap"], selector: ".exam-seg-btn",
+      reason: "Zweier-Segment der Prüfungs-Optionen mit beschreibenden Texten („Auswertung am Ende (Blind)“): zweizeilig gewollt" },
+    { types: ["row-wrap", "hyphen-control"], selector: ".warmup-phase-pill",
+      reason: "Phasen-Leiste des Einsing-Helfers (5 Schritte auf Handybreite): lange Phasennamen umbrechen bewusst mit Silbentrennung (styles.css)" },
+    { types: ["hyphen-control"], selector: ".freeplay-inst-name",
+      reason: "Instrument-Chips im Klang-Labor: Umbruch mit Silbentrennung statt „…“ ist gewollt (Kommentar in styles.css)" },
+    { types: ["hyphen-control"], selector: "#settingsBackdrop .settings-seg-btn",
+      reason: "Einstellungs-Segmente: passt ein Einzelwort knapp nicht (pl „Międzynarodowa“, v. a. neben einer klassischen Scrollleiste), lieber Trennstrich als Umbruch mitten im Wort" },
+    { types: ["hyphen-control"], selector: ".ss-multi-inst-name",
+      reason: "Stereobild Stufe 4: drei Instrument-Knöpfe nebeneinander, lange Namen (pl „Perkusjonalia“) brechen zweizeilig mit Silbentrennung statt „…“" },
+    { types: ["hyphen-control"], selector: ".cof-chord-role, .nns-deg-role",
+      reason: "Funktionsnamen (Subdominante, Ввідний домінантовий …) in 60–70 px breiten Akkord-Kacheln: Silbentrennung statt Überstand" },
   ];
 
   const VIEWPORT_PRESETS = {
