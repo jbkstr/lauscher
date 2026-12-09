@@ -905,7 +905,7 @@ async function startNativeBleScan() {
   const plugin = getNativeMidiPlugin();
   if (!plugin || typeof plugin.scanBluetoothDevices !== "function") return;
   _midi.bleFoundDevices = [];
-  _midi.bleStatusText = tr("Suche nach Keyboards und Digitalpianos per Bluetooth …", "Searching for Bluetooth keyboards and digital pianos …");
+  _midi.bleStatusText = tr("Suche nach Keyboards und Digitalpianos per Bluetooth …", "Searching for Bluetooth keyboards and digital pianos …");
   _midi.bleScanning = true;
   renderMidiBleDevicesUI();
   try {
@@ -1661,7 +1661,7 @@ function syncMidiSettingsUI(options = {}) {
 
   const tester = document.getElementById("midiLiveTester");
   if (tester && !_midi.lastEventText) {
-    tester.textContent = tr("Drück zum Testen eine Taste auf deinem Keyboard …", "Press a key on your keyboard to test …");
+    tester.textContent = tr("Drück zum Testen eine Taste auf deinem Keyboard …", "Press a key on your keyboard to test …");
   }
 
   // Offenes Geräte-Dropdown nicht während eines stillen Polling-Ticks schließen
@@ -1764,7 +1764,7 @@ function renderInlineMidiPopover() {
         </button>
       ` : ""}
       <button type="button" class="popover-pill-btn" data-midi-pop="openSettings">
-        ${escapeHtml(tr("Einstellungen …", "Settings …"))}
+        ${escapeHtml(tr("Einstellungen …", "Settings …"))}
       </button>
     </div>
   `;

@@ -591,16 +591,16 @@ const NOTATION_TERMS_I18N = {
       ar: "بطيء جداً وواسع"
     },
     desc: {
-      de: "Largo (ca. 40–60 BPM): sehr langsames, würdevolles und breites Tempo – noch etwas getragener als Adagio.",
-      en: "Largo (approx. 40–60 BPM): very slow, stately and broad — even more expansive than Adagio.",
-      fr: "Largo (env. 40–60 BPM) : très lent, ample et solennel, plus large qu’Adagio.",
-      es: "Largo (aprox. 40–60 BPM): muy lento, amplio y solemne, más pausado que Adagio.",
-      it: "Largo (circa 40–60 BPM): molto lento, ampio e solenne, ancora più disteso dell’Adagio.",
-      pl: "Largo (ok. 40–60 BPM): bardzo wolne, szerokie i uroczyste tempo.",
-      uk: "Ларго (прибл. 40–60 BPM): дуже повільний, широкий і величний темп.",
-      ur: "لارگو (تقریباً 40–60 BPM): بہت سست، باوقار اور کشادہ رفتار۔",
-      tr: "Largo (yakl. 40–60 BPM): Çok yavaş, vakur ve geniş bir tempo — Adagio'dan bile daha ağırdır.",
-      ar: "لارغو (نحو 40–60 BPM): إيقاع بطيء جداً ووقور وواسع — أكثر تأنياً حتى من Adagio."
+      de: "Largo (ca. 40–60 BPM): sehr langsames, würdevolles und breites Tempo – noch etwas getragener als Adagio.",
+      en: "Largo (approx. 40–60 BPM): very slow, stately and broad — even more expansive than Adagio.",
+      fr: "Largo (env. 40–60 BPM) : très lent, ample et solennel, plus large qu’Adagio.",
+      es: "Largo (aprox. 40–60 BPM): muy lento, amplio y solemne, más pausado que Adagio.",
+      it: "Largo (circa 40–60 BPM): molto lento, ampio e solenne, ancora più disteso dell’Adagio.",
+      pl: "Largo (ok. 40–60 BPM): bardzo wolne, szerokie i uroczyste tempo.",
+      uk: "Ларго (прибл. 40–60 BPM): дуже повільний, широкий і величний темп.",
+      ur: "لارگو (تقریباً 40–60 BPM): بہت سست، باوقار اور کشادہ رفتار۔",
+      tr: "Largo (yakl. 40–60 BPM): Çok yavaş, vakur ve geniş bir tempo — Adagio'dan bile daha ağırdır.",
+      ar: "لارغو (نحو 40–60 BPM): إيقاع بطيء جداً ووقور وواسع — أكثر تأنياً حتى من Adagio."
     },
     tip: {
       de: "Verwandt: Grave = sehr schwer und feierlich langsam.",
@@ -629,16 +629,16 @@ const NOTATION_TERMS_I18N = {
       ar: "بطيء وهادئ"
     },
     desc: {
-      de: "Adagio (ca. 60–72 BPM): ruhevoll, gesanglich und ausdrucksstark – das klassische Tempo langsamer Sätze.",
-      en: "Adagio (approx. 60–72 BPM): calm, singing and expressive — the classic pace of slow movements.",
-      fr: "Adagio (env. 60–72 BPM) : calme, chantant et expressif — tempo typique des mouvements lents.",
-      es: "Adagio (aprox. 60–72 BPM): sosegado, cantabile y expresivo — típico de movimientos lentos.",
-      it: "Adagio (circa 60–72 BPM): calmo, disteso ed espressivo, tipico dei movimenti lenti.",
-      pl: "Adagio (ok. 60–72 BPM): powolne, śpiewne i spokojne tempo wolnych części.",
-      uk: "Адажіо (прибл. 60–72 BPM): повільно, спокійно й співучо — темп повільних частин.",
-      ur: "اڈاجیو (تقریباً 60–72 BPM): سست، پُرسکون اور پُراثر رفتار۔",
-      tr: "Adagio (yakl. 60–72 BPM): Huzurlu, şarkı gibi ve ifadeli — yavaş bölümlerin klasik temposudur.",
-      ar: "أداجيو (نحو 60–72 BPM): هادئ وغنائي ومعبّر — السرعة الكلاسيكية للحركات البطيئة."
+      de: "Adagio (ca. 60–72 BPM): ruhevoll, gesanglich und ausdrucksstark – das klassische Tempo langsamer Sätze.",
+      en: "Adagio (approx. 60–72 BPM): calm, singing and expressive — the classic pace of slow movements.",
+      fr: "Adagio (env. 60–72 BPM) : calme, chantant et expressif — tempo typique des mouvements lents.",
+      es: "Adagio (aprox. 60–72 BPM): sosegado, cantabile y expresivo — típico de movimientos lentos.",
+      it: "Adagio (circa 60–72 BPM): calmo, disteso ed espressivo, tipico dei movimenti lenti.",
+      pl: "Adagio (ok. 60–72 BPM): powolne, śpiewne i spokojne tempo wolnych części.",
+      uk: "Адажіо (прибл. 60–72 BPM): повільно, спокійно й співучо — темп повільних частин.",
+      ur: "اڈاجیو (تقریباً 60–72 BPM): سست، پُرسکون اور پُراثر رفتار۔",
+      tr: "Adagio (yakl. 60–72 BPM): Huzurlu, şarkı gibi ve ifadeli — yavaş bölümlerin klasik temposudur.",
+      ar: "أداجيو (نحو 60–72 BPM): هادئ وغنائي ومعبّر — السرعة الكلاسيكية للحركات البطيئة."
     },
     tip: {
       de: "Wörtlich „mit Behagen“ (ad agio) – nicht gehetzt, aber im Fluss.",
@@ -667,16 +667,16 @@ const NOTATION_TERMS_I18N = {
       ar: "بخطوة هادئة (معتدل البطء)"
     },
     desc: {
-      de: "Andante (ca. 76–96 BPM): entspanntes Schritttempo – flüssig voranschreitend, weder schwerfällig noch eilig.",
-      en: "Andante (approx. 76–96 BPM): relaxed walking pace — moving steadily forward without rushing.",
-      fr: "Andante (env. 76–96 BPM) : pas de marche détendu, fluide sans se presser.",
-      es: "Andante (aprox. 76–96 BPM): paso tranquilo y fluido, sin arrastrarse ni correr.",
-      it: "Andante (circa 76–96 BPM): passo naturale e scorrevole, né lento né affrettato.",
-      pl: "Andante (ok. 76–96 BPM): spokojny krok — płynnie naprzód bez pośpiechu.",
-      uk: "Анданте (прибл. 76–96 BPM): спокійна хода — рівномірний рух вперед.",
-      ur: "انڈانتے (تقریباً 76–96 BPM): ٹہلنے کی متوازن رفتار، نہ زیادہ سست نہ تیز۔",
-      tr: "Andante (yakl. 76–96 BPM): Rahat yürüyüş hızı — ne ağır ne aceleci, dengeli bir ilerleyiş.",
-      ar: "أندانتي (نحو 76–96 BPM): سرعة المشي المريح — يتقدم بسلاسة دون تثاقل أو استعجال."
+      de: "Andante (ca. 76–96 BPM): entspanntes Schritttempo – flüssig voranschreitend, weder schwerfällig noch eilig.",
+      en: "Andante (approx. 76–96 BPM): relaxed walking pace — moving steadily forward without rushing.",
+      fr: "Andante (env. 76–96 BPM) : pas de marche détendu, fluide sans se presser.",
+      es: "Andante (aprox. 76–96 BPM): paso tranquilo y fluido, sin arrastrarse ni correr.",
+      it: "Andante (circa 76–96 BPM): passo naturale e scorrevole, né lento né affrettato.",
+      pl: "Andante (ok. 76–96 BPM): spokojny krok — płynnie naprzód bez pośpiechu.",
+      uk: "Анданте (прибл. 76–96 BPM): спокійна хода — рівномірний рух вперед.",
+      ur: "انڈانتے (تقریباً 76–96 BPM): ٹہلنے کی متوازن رفتار، نہ زیادہ سست نہ تیز۔",
+      tr: "Andante (yakl. 76–96 BPM): Rahat yürüyüş hızı — ne ağır ne aceleci, dengeli bir ilerleyiş.",
+      ar: "أندانتي (نحو 76–96 BPM): سرعة المشي المريح — يتقدم بسلاسة دون تثاقل أو استعجال."
     },
     tip: {
       de: "Von italienisch „andare“ = gehen.",
@@ -705,16 +705,16 @@ const NOTATION_TERMS_I18N = {
       ar: "معتدل (سرعة متوسطة)"
     },
     desc: {
-      de: "Moderato (ca. 98–116 BPM): ausgewogene Mittelgeschwindigkeit zwischen Andante und Allegro.",
-      en: "Moderato (approx. 98–116 BPM): balanced middle tempo sitting between Andante and Allegro.",
-      fr: "Moderato (env. 98–116 BPM) : tempo intermédiaire équilibré entre Andante et Allegro.",
-      es: "Moderato (aprox. 98–116 BPM): velocidad media equilibrada entre Andante y Allegro.",
-      it: "Moderato (circa 98–116 BPM): velocità intermedia equilibrata fra Andante e Allegro.",
-      pl: "Moderato (ok. 98–116 BPM): zrównoważone tempo średnie między Andante a Allegro.",
-      uk: "Модерато (прибл. 98–116 BPM): збалансований середній темп між Andante та Allegro.",
-      ur: "موڈیریٹو (تقریباً 98–116 BPM): انڈانتے اور الیگرو کے درمیان متوازن رفتار۔",
-      tr: "Moderato (yakl. 98–116 BPM): Andante ile Allegro arasında dengeli bir orta tempo.",
-      ar: "موديراتو (نحو 98–116 BPM): سرعة متوسطة متوازنة تقع بين Andante وAllegro."
+      de: "Moderato (ca. 98–116 BPM): ausgewogene Mittelgeschwindigkeit zwischen Andante und Allegro.",
+      en: "Moderato (approx. 98–116 BPM): balanced middle tempo sitting between Andante and Allegro.",
+      fr: "Moderato (env. 98–116 BPM) : tempo intermédiaire équilibré entre Andante et Allegro.",
+      es: "Moderato (aprox. 98–116 BPM): velocidad media equilibrada entre Andante y Allegro.",
+      it: "Moderato (circa 98–116 BPM): velocità intermedia equilibrata fra Andante e Allegro.",
+      pl: "Moderato (ok. 98–116 BPM): zrównoważone tempo średnie między Andante a Allegro.",
+      uk: "Модерато (прибл. 98–116 BPM): збалансований середній темп між Andante та Allegro.",
+      ur: "موڈیریٹو (تقریباً 98–116 BPM): انڈانتے اور الیگرو کے درمیان متوازن رفتار۔",
+      tr: "Moderato (yakl. 98–116 BPM): Andante ile Allegro arasında dengeli bir orta tempo.",
+      ar: "موديراتو (نحو 98–116 BPM): سرعة متوسطة متوازنة تقع بين Andante وAllegro."
     },
     tip: {
       de: "Auch als Zusatz üblich: Allegro moderato = mäßig schnell.",
@@ -743,16 +743,16 @@ const NOTATION_TERMS_I18N = {
       ar: "سريع باعتدال وخفيف"
     },
     desc: {
-      de: "Allegretto (ca. 112–124 BPM): etwas ruhiger als Allegro, mit leichtfüßigem, tänzerischem Charakter.",
-      en: "Allegretto (approx. 112–124 BPM): slightly gentler than Allegro, light-footed and buoyant.",
-      fr: "Allegretto (env. 112–124 BPM) : un peu plus calme qu’Allegro, léger et gracieux.",
-      es: "Allegretto (aprox. 112–124 BPM): un poco menos rápido que Allegro, ágil y ligero.",
-      it: "Allegretto (circa 112–124 BPM): leggermente meno veloce dell’Allegro, leggero e agile.",
-      pl: "Allegretto (ok. 112–124 BPM): nieco spokojniej niż Allegro, z lekkim charakterem.",
-      uk: "Алегрето (прибл. 112–124 BPM): трохи спокійніше за Allegro, легке й рухливе.",
-      ur: "الیگریٹو (تقریباً 112–124 BPM): الیگرو سے ذرا کم تیز، ہلکا پھلکا اور رواں۔",
-      tr: "Allegretto (yakl. 112–124 BPM): Allegro'dan biraz daha sakin, hafif adımlı ve dans eder gibi bir karakter.",
-      ar: "أليغريتو (نحو 112–124 BPM): أهدأ قليلاً من Allegro، بطابع خفيف وراقص."
+      de: "Allegretto (ca. 112–124 BPM): etwas ruhiger als Allegro, mit leichtfüßigem, tänzerischem Charakter.",
+      en: "Allegretto (approx. 112–124 BPM): slightly gentler than Allegro, light-footed and buoyant.",
+      fr: "Allegretto (env. 112–124 BPM) : un peu plus calme qu’Allegro, léger et gracieux.",
+      es: "Allegretto (aprox. 112–124 BPM): un poco menos rápido que Allegro, ágil y ligero.",
+      it: "Allegretto (circa 112–124 BPM): leggermente meno veloce dell’Allegro, leggero e agile.",
+      pl: "Allegretto (ok. 112–124 BPM): nieco spokojniej niż Allegro, z lekkim charakterem.",
+      uk: "Алегрето (прибл. 112–124 BPM): трохи спокійніше за Allegro, легке й рухливе.",
+      ur: "الیگریٹو (تقریباً 112–124 BPM): الیگرو سے ذرا کم تیز، ہلکا پھلکا اور رواں۔",
+      tr: "Allegretto (yakl. 112–124 BPM): Allegro'dan biraz daha sakin, hafif adımlı ve dans eder gibi bir karakter.",
+      ar: "أليغريتو (نحو 112–124 BPM): أهدأ قليلاً من Allegro، بطابع خفيف وراقص."
     },
     tip: {
       de: "Die Endung -etto verniedlicht („kleines Allegro“).",
@@ -781,16 +781,16 @@ const NOTATION_TERMS_I18N = {
       ar: "سريع ومرح ونشيط"
     },
     desc: {
-      de: "Allegro (ca. 120–152 BPM): zügig, frisch und energiegeladen – eines der häufigsten Tempi überhaupt.",
-      en: "Allegro (approx. 120–152 BPM): brisk, bright and energetic — one of the most common tempi.",
-      fr: "Allegro (env. 120–152 BPM) : allant, brillant et énergique — un des tempos les plus courants.",
-      es: "Allegro (aprox. 120–152 BPM): ágil, brillante y enérgico — uno de los tempos más frecuentes.",
-      it: "Allegro (circa 120–152 BPM): scattante, luminoso ed energico — tra i tempi più diffusi.",
-      pl: "Allegro (ok. 120–152 BPM): żywe, radosne i energiczne tempo.",
-      uk: "Алегро (прибл. 120–152 BPM): швидкий, живий і бадьорий темп.",
-      ur: "الیگرو (تقریباً 120–152 BPM): تیز، چست اور پُرجوش رفتار۔",
-      tr: "Allegro (yakl. 120–152 BPM): Atak, taze ve enerjik — en yaygın tempolardan biridir.",
-      ar: "أليغرو (نحو 120–152 BPM): سريع ومنعش ومليء بالحيوية — من أكثر السرعات شيوعاً."
+      de: "Allegro (ca. 120–152 BPM): zügig, frisch und energiegeladen – eines der häufigsten Tempi überhaupt.",
+      en: "Allegro (approx. 120–152 BPM): brisk, bright and energetic — one of the most common tempi.",
+      fr: "Allegro (env. 120–152 BPM) : allant, brillant et énergique — un des tempos les plus courants.",
+      es: "Allegro (aprox. 120–152 BPM): ágil, brillante y enérgico — uno de los tempos más frecuentes.",
+      it: "Allegro (circa 120–152 BPM): scattante, luminoso ed energico — tra i tempi più diffusi.",
+      pl: "Allegro (ok. 120–152 BPM): żywe, radosne i energiczne tempo.",
+      uk: "Алегро (прибл. 120–152 BPM): швидкий, живий і бадьорий темп.",
+      ur: "الیگرو (تقریباً 120–152 BPM): تیز، چست اور پُرجوش رفتار۔",
+      tr: "Allegro (yakl. 120–152 BPM): Atak, taze ve enerjik — en yaygın tempolardan biridir.",
+      ar: "أليغرو (نحو 120–152 BPM): سريع ومنعش ومليء بالحيوية — من أكثر السرعات شيوعاً."
     },
     tip: {
       de: "Ursprünglich bedeutet allegro „fröhlich, heiter“ – heute steht es vor allem für rasches Tempo.",
@@ -819,16 +819,16 @@ const NOTATION_TERMS_I18N = {
       ar: "نابض بالحيوية وسريع جداً"
     },
     desc: {
-      de: "Vivace (ca. 148–172 BPM): spritzig, energiegeladen und schneller als normales Allegro.",
-      en: "Vivace (approx. 148–172 BPM): sparkling, spirited and faster than a standard Allegro.",
-      fr: "Vivace (env. 148–172 BPM) : pétillant, plein d’élan et plus rapide qu’Allegro.",
-      es: "Vivace (aprox. 148–172 BPM): chispeante, enérgico y más veloz que Allegro.",
-      it: "Vivace (circa 148–172 BPM): brillante, scattante e più mosso dell’Allegro.",
-      pl: "Vivace (ok. 148–172 BPM): tryskające energią i szybsze od zwykłego Allegro.",
-      uk: "Віваче (прибл. 148–172 BPM): іскристе, стрімке й швидше за звичайне Allegro.",
-      ur: "ویواچے (تقریباً 148–172 BPM): نہایت زندہ دل اور عام الیگرو سے زیادہ تیز۔",
-      tr: "Vivace (yakl. 148–172 BPM): Kıvrak, enerjik ve standart Allegro'dan daha hızlı.",
-      ar: "فيفاتشي (نحو 148–172 BPM): متألق ومفعم بالطاقة وأسرع من Allegro المعتاد."
+      de: "Vivace (ca. 148–172 BPM): spritzig, energiegeladen und schneller als normales Allegro.",
+      en: "Vivace (approx. 148–172 BPM): sparkling, spirited and faster than a standard Allegro.",
+      fr: "Vivace (env. 148–172 BPM) : pétillant, plein d’élan et plus rapide qu’Allegro.",
+      es: "Vivace (aprox. 148–172 BPM): chispeante, enérgico y más veloz que Allegro.",
+      it: "Vivace (circa 148–172 BPM): brillante, scattante e più mosso dell’Allegro.",
+      pl: "Vivace (ok. 148–172 BPM): tryskające energią i szybsze od zwykłego Allegro.",
+      uk: "Віваче (прибл. 148–172 BPM): іскристе, стрімке й швидше за звичайне Allegro.",
+      ur: "ویواچے (تقریباً 148–172 BPM): نہایت زندہ دل اور عام الیگرو سے زیادہ تیز۔",
+      tr: "Vivace (yakl. 148–172 BPM): Kıvrak, enerjik ve standart Allegro'dan daha hızlı.",
+      ar: "فيفاتشي (نحو 148–172 BPM): متألق ومفعم بالطاقة وأسرع من Allegro المعتاد."
     },
     tip: {
       de: "Verbindet hohes Tempo mit funkelnder Lebendigkeit.",
@@ -857,16 +857,16 @@ const NOTATION_TERMS_I18N = {
       ar: "سريع جداً"
     },
     desc: {
-      de: "Presto (ca. 168–200 BPM): rasant und virtuos – nur Prestissimo („so schnell wie möglich“) liegt noch darüber.",
-      en: "Presto (approx. 168–200 BPM): racing and virtuosic — topped only by Prestissimo (“as fast as possible”).",
-      fr: "Presto (env. 168–200 BPM) : très rapide et virtuose — seul Prestissimo va plus vite.",
-      es: "Presto (aprox. 168–200 BPM): vertiginoso y virtuoso — solo Prestissimo es más rápido.",
-      it: "Presto (circa 168–200 BPM): rapidissimo e brillante — superato solo dal Prestissimo.",
-      pl: "Presto (ok. 168–200 BPM): zawrotne, wirtuozowskie tempo — szybciej jest tylko Prestissimo.",
-      uk: "Престо (прибл. 168–200 BPM): стрімко й віртуозно — швидше лише Prestissimo.",
-      ur: "پریسٹو (تقریباً 168–200 BPM): نہایت تیز، صرف پریسٹی سیمو اس سے تیز ہے۔",
-      tr: "Presto (yakl. 168–200 BPM): Baş döndürücü ve virtüöz — bundan hızlısı yalnızca Prestissimo'dur («mümkün olduğunca hızlı»).",
-      ar: "بريستو (نحو 168–200 BPM): خاطف وباهر — ولا يفوقه سرعةً إلا Prestissimo («أسرع ما يمكن»)."
+      de: "Presto (ca. 168–200 BPM): rasant und virtuos – nur Prestissimo („so schnell wie möglich“) liegt noch darüber.",
+      en: "Presto (approx. 168–200 BPM): racing and virtuosic — topped only by Prestissimo (“as fast as possible”).",
+      fr: "Presto (env. 168–200 BPM) : très rapide et virtuose — seul Prestissimo va plus vite.",
+      es: "Presto (aprox. 168–200 BPM): vertiginoso y virtuoso — solo Prestissimo es más rápido.",
+      it: "Presto (circa 168–200 BPM): rapidissimo e brillante — superato solo dal Prestissimo.",
+      pl: "Presto (ok. 168–200 BPM): zawrotne, wirtuozowskie tempo — szybciej jest tylko Prestissimo.",
+      uk: "Престо (прибл. 168–200 BPM): стрімко й віртуозно — швидше лише Prestissimo.",
+      ur: "پریسٹو (تقریباً 168–200 BPM): نہایت تیز، صرف پریسٹی سیمو اس سے تیز ہے۔",
+      tr: "Presto (yakl. 168–200 BPM): Baş döndürücü ve virtüöz — bundan hızlısı yalnızca Prestissimo'dur («mümkün olduğunca hızlı»).",
+      ar: "بريستو (نحو 168–200 BPM): خاطف وباهر — ولا يفوقه سرعةً إلا Prestissimo («أسرع ما يمكن»)."
     },
     tip: {
       de: "Bei schnellen Presto-Stücken denkt man oft in ganzen Takten statt einzelnen Schlägen.",
@@ -1110,6 +1110,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "fermata": {
+    term: {
+      de: "Fermate",
+      en: "Fermata",
+      fr: "Point d’orgue",
+      es: "Calderón (fermata)",
+      it: "Corona (fermata)",
+      pl: "Fermata",
+      uk: "Фермата",
+      ur: "فرماٹا (ٹھہراؤ)",
+      tr: "Fermata (durak)",
+      ar: "علامة الإطالة (فرماتا)"
+    },
     short: {
       de: "Ton oder Pause frei dehnen",
       en: "Hold note or rest longer",
@@ -1148,6 +1160,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "breath-mark": {
+    term: {
+      de: "Atemzeichen / Zäsur",
+      en: "Breath mark / Caesura",
+      fr: "Respiration / Césure",
+      es: "Respiración / Cesura",
+      it: "Respiro / Cesura",
+      pl: "Oddech / Cezura",
+      uk: "Знак дихання / Цезура",
+      ur: "سانس کا نشان / وقفہ",
+      tr: "Nefes işareti / Sezura",
+      ar: "علامة التنفس / الوقفة"
+    },
     short: {
       de: "Kurze Atempause / Einschnitt",
       en: "Brief breath / short break",
@@ -1441,10 +1465,10 @@ const NOTATION_TERMS_I18N = {
       ar: "ستاكاتو (نقطة فوق رأس النغمة أو تحته): تُعزف النغمة قصيرة ومفصولة (غالباً نحو نصف مدتها المسموعة) مع فراغ واضح بين النغمات."
     },
     tip: {
-      de: "Achtung: Punkt ÜBER/UNTER dem Kopf = staccato; Punkt RECHTS daneben = punktierte Note (+50 % Länge)!",
+      de: "Achtung: Punkt ÜBER/UNTER dem Kopf = staccato; Punkt RECHTS daneben = punktierte Note (+50 % Länge)!",
       en: "Careful: dot ABOVE/BELOW = staccato; dot to the RIGHT = dotted rhythm (+50% length)!",
-      fr: "Attention : point AU-DESSUS/DESSOUS = staccato ; point À DROITE = note pointée (+50 %) !",
-      es: "Ojo: punto ARRIBA/ABAJO = staccato; punto A LA DERECHA = puntillo (+50 % de duración)!",
+      fr: "Attention : point AU-DESSUS/DESSOUS = staccato ; point À DROITE = note pointée (+50 %) !",
+      es: "Ojo: punto ARRIBA/ABAJO = staccato; punto A LA DERECHA = puntillo (+50 % de duración)!",
       it: "Attenzione: punto SOPRA/SOTTO = staccato; punto A DESTRA = punto di valore (+50%)!",
       pl: "Uwaga: kropka NAD/POD = staccato; kropka PO PRAWEJ = wydłużenie rytmu o połowę!",
       uk: "Увага: крапка НАД/ПІД = стакато; крапка ПРАВОРУЧ = подовження тривалості на половину!",
@@ -1568,6 +1592,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "accent": {
+    term: {
+      de: "Akzent",
+      en: "Accent",
+      fr: "Accent",
+      es: "Acento",
+      it: "Accento",
+      pl: "Akcent",
+      uk: "Акцент",
+      ur: "ایکسنٹ (زور)",
+      tr: "Aksan",
+      ar: "النبر (أكسنت)"
+    },
     short: {
       de: "Note kräftig betonen",
       en: "Emphasize / stress note",
@@ -1644,6 +1680,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "legato-slur": {
+    term: {
+      de: "Bindebogen (Legato)",
+      en: "Slur (Legato)",
+      fr: "Liaison d’expression (legato)",
+      es: "Ligadura de expresión (legato)",
+      it: "Legatura di portamento (legato)",
+      pl: "Łuk legato",
+      uk: "Ліга (легато)",
+      ur: "سلر (لیگاٹو)",
+      tr: "Bağ (legato)",
+      ar: "قوس الربط (ليغاتو)"
+    },
     short: {
       de: "Weich gebunden (Legato)",
       en: "Smoothly connected (slur)",
@@ -1682,6 +1730,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "tie": {
+    term: {
+      de: "Haltebogen",
+      en: "Tie",
+      fr: "Liaison de prolongation",
+      es: "Ligadura de prolongación",
+      it: "Legatura di valore",
+      pl: "Łuk wiążący",
+      uk: "Ліга подовження",
+      ur: "ٹائی (جوڑنے والی قوس)",
+      tr: "Uzatma bağı",
+      ar: "قوس الإطالة"
+    },
     short: {
       de: "Notenwerte addieren (Haltebogen)",
       en: "Tie: combine note lengths",
@@ -1720,6 +1780,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "trill": {
+    term: {
+      de: "Triller",
+      en: "Trill",
+      fr: "Trille",
+      es: "Trino",
+      it: "Trillo",
+      pl: "Tryl",
+      uk: "Трель",
+      ur: "ٹرِل",
+      tr: "Tril",
+      ar: "الزغردة (تريل)"
+    },
     short: {
       de: "Schneller Wechsel zum Oberton",
       en: "Rapid alternation with note above",
@@ -1758,6 +1830,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "mordent": {
+    term: {
+      de: "Mordent / Pralltriller",
+      en: "Mordent / Inverted mordent",
+      fr: "Mordant / Pincé",
+      es: "Mordente",
+      it: "Mordente",
+      pl: "Mordent / Praltriller",
+      uk: "Мордент / Прал-трель",
+      ur: "مورڈنٹ",
+      tr: "Mordan",
+      ar: "المُردنت"
+    },
     short: {
       de: "Kurzer Wechsel zur Nachbarnote",
       en: "Quick single-step ornament",
@@ -1796,6 +1880,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "turn": {
+    term: {
+      de: "Doppelschlag (Turn)",
+      en: "Turn",
+      fr: "Gruppetto",
+      es: "Grupeto",
+      it: "Gruppetto",
+      pl: "Obiegnik",
+      uk: "Групето",
+      ur: "ٹرن (گروپیٹو)",
+      tr: "Grupetto",
+      ar: "الدورة (غروبيتو)"
+    },
     short: {
       de: "Doppelschlag (um die Note)",
       en: "Turn (around main note)",
@@ -1834,6 +1930,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "grace-note": {
+    term: {
+      de: "Vorschlag",
+      en: "Grace note",
+      fr: "Note d’agrément",
+      es: "Nota de adorno",
+      it: "Acciaccatura / Appoggiatura",
+      pl: "Przednutka",
+      uk: "Форшлаг",
+      ur: "گریس نوٹ",
+      tr: "Süs notası",
+      ar: "النغمة الزخرفية"
+    },
     short: {
       de: "Kurzer Vorschlag vor Zielton",
       en: "Grace note before main note",
@@ -2062,6 +2170,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "pedal": {
+    term: {
+      de: "Pedalzeichen",
+      en: "Pedal marking",
+      fr: "Signe de pédale",
+      es: "Signo de pedal",
+      it: "Segno di pedale",
+      pl: "Znak pedału",
+      uk: "Позначення педалі",
+      ur: "پیڈل کا نشان",
+      tr: "Pedal işareti",
+      ar: "علامة الدواسة"
+    },
     short: {
       de: "Klavier-Haltepedal treten / lösen",
       en: "Press & release sustain pedal",
@@ -2292,6 +2412,18 @@ const NOTATION_TERMS_I18N = {
 
   // ===== 4. ABLAUF, FORM & SPRUNGZEICHEN =====
   "repeat-signs": {
+    term: {
+      de: "Wiederholungszeichen",
+      en: "Repeat signs",
+      fr: "Barres de reprise",
+      es: "Signos de repetición",
+      it: "Segni di ritornello",
+      pl: "Znaki repetycji",
+      uk: "Знаки репризи",
+      ur: "دہرانے کے نشان",
+      tr: "Tekrar işaretleri",
+      ar: "علامات الإعادة"
+    },
     short: {
       de: "Abschnitt wiederholen",
       en: "Repeat the section",
@@ -2330,6 +2462,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "volta-brackets": {
+    term: {
+      de: "Voltenklammern",
+      en: "Volta brackets",
+      fr: "Crochets de reprise (1re / 2e fois)",
+      es: "Casillas de repetición",
+      it: "Caselle di volta",
+      pl: "Volty (1. / 2. zakończenie)",
+      uk: "Вольти",
+      ur: "وولٹا بریکٹ",
+      tr: "Volta parantezleri",
+      ar: "أقواس النهايات (فولتا)"
+    },
     short: {
       de: "1. & 2. Durchgang (Klammern)",
       en: "1st & 2nd endings (voltas)",
@@ -2368,6 +2512,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "double-barline": {
+    term: {
+      de: "Doppelstrich",
+      en: "Double barline",
+      fr: "Double barre",
+      es: "Doble barra",
+      it: "Doppia stanghetta",
+      pl: "Podwójna kreska taktowa",
+      uk: "Подвійна тактова риска",
+      ur: "دوہری بار لائن",
+      tr: "Çift ölçü çizgisi",
+      ar: "الخط المزدوج"
+    },
     short: {
       de: "Neuer Formabschnitt beginnt",
       en: "Marks a new section",
@@ -2406,6 +2562,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "final-barline": {
+    term: {
+      de: "Schlussstrich",
+      en: "Final barline",
+      fr: "Double barre finale",
+      es: "Doble barra final",
+      it: "Doppia stanghetta finale",
+      pl: "Kreska końcowa",
+      uk: "Заключна тактова риска",
+      ur: "اختتامی بار لائن",
+      tr: "Bitiş çizgisi",
+      ar: "خط النهاية"
+    },
     short: {
       de: "Endgültiges Stückende",
       en: "Final end of the piece",
@@ -2444,6 +2612,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "sim-bar": {
+    term: {
+      de: "Taktwiederholung",
+      en: "Measure repeat",
+      fr: "Répétition de mesure",
+      es: "Repetición de compás",
+      it: "Ripetizione di battuta",
+      pl: "Powtórzenie taktu",
+      uk: "Повтор такту",
+      ur: "بار دہرائیں",
+      tr: "Ölçü tekrarı",
+      ar: "تكرار المازورة"
+    },
     short: {
       de: "Vorherigen Takt wiederholen",
       en: "Repeat the previous bar",
@@ -2482,6 +2662,18 @@ const NOTATION_TERMS_I18N = {
     }
   },
   "multi-rest": {
+    term: {
+      de: "Mehrtaktpause",
+      en: "Multi-measure rest",
+      fr: "Pause de plusieurs mesures",
+      es: "Silencio de varios compases",
+      it: "Pausa di più battute",
+      pl: "Pauza wielotaktowa",
+      uk: "Багатотактова пауза",
+      ur: "کئی باروں کا وقفہ",
+      tr: "Çok ölçülü sus",
+      ar: "سكتة متعددة المازورات"
+    },
     short: {
       de: "Mehrere Takte pausieren",
       en: "Rest for several bars",
@@ -2516,10 +2708,22 @@ const NOTATION_TERMS_I18N = {
       uk: "Порада: рахуй «1-2-3-4, 2-2-3-4, 3-2-3-4…», щоб точно вступити!",
       ur: "مشورہ: ’1-2-3-4، 2-2-3-4…‘ گنیں تاکہ اپنا وقت نہ چوکیں!",
       tr: "Usta ipucu: Girişini kaçırmamak için «1-2-3-4, 2-2-3-4, 3-2-3-4…» diye say!",
-      ar: "نصيحة احترافية: عُدّ «1-2-3-4، 2-2-3-4، 3-2-3-4 …» كي لا يفوتك موعد الدخول!"
+      ar: "نصيحة احترافية: عُدّ «1-2-3-4، 2-2-3-4، 3-2-3-4 …» كي لا يفوتك موعد الدخول!"
     }
   },
   "gp-tacet": {
+    term: {
+      de: "Generalpause / Tacet",
+      en: "General pause / Tacet",
+      fr: "Pause générale / Tacet",
+      es: "Pausa general / Tacet",
+      it: "Pausa generale / Tacet",
+      pl: "Pauza generalna / Tacet",
+      uk: "Генеральна пауза / Tacet",
+      ur: "جنرل پاز / Tacet",
+      tr: "Genel sus / Tacet",
+      ar: "الوقفة العامة / Tacet"
+    },
     short: {
       de: "Alle schweigen / Stimme pausiert",
       en: "Full ensemble silence / tacet",
@@ -3138,7 +3342,7 @@ const NOTATION_REF_UI_I18N = {
     ar: "لم يُعثر على مصطلح مطابق. جرّب كلمة أقصر مثل «coda» أو «p» أو «rit.» أو «legato»."
   },
   listenBtn: {
-    de: "▶ Anhören", en: "▶ Listen", fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", pl: "▶ Posłuchaj", uk: "▶ Послухати", ur: "▶ سنیں", tr: "▶ Dinle", ar: "▶ استماع"
+    de: "▶ Anhören", en: "▶ Listen", fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", pl: "▶ Posłuchaj", uk: "▶ Послухати", ur: "▶ سنیں", tr: "▶ Dinle", ar: "▶ استماع"
   },
   groupCount: {
     de: "Begriffe: {n}", en: "Terms: {n}", fr: "Termes : {n}", es: "Términos: {n}", it: "Termini: {n}", pl: "Pojęcia: {n}", uk: "Терміни: {n}", ur: "اصطلاحات: {n}", tr: "Terim: {n}", ar: "المصطلحات: {n}"
@@ -3198,16 +3402,16 @@ const NOTATION_REF_UI_I18N = {
     ar: "من الهمس الخافت (ppp) إلى أقصى قوة صوتية (fff)"
   },
   dynScaleBtn: {
-    de: "▶ Dynamik-Leiter (pp → ff) hören",
-    en: "▶ Hear Dynamics Ladder (pp → ff)",
-    fr: "▶ Écouter l’échelle (pp → ff)",
-    es: "▶ Escuchar escala (pp → ff)",
-    it: "▶ Ascolta la scala (pp → ff)",
-    pl: "▶ Posłuchaj skali (pp → ff)",
-    uk: "▶ Послухати шкалу (pp → ff)",
-    ur: "▶ آواز کی سیڑھی (pp → ff) سنیں",
-    tr: "▶ Gürlük merdivenini (pp → ff) dinle",
-    ar: "▶ سماع سلم الشدة (pp ← ff)"
+    de: "▶ Dynamik-Leiter (pp → ff) hören",
+    en: "▶ Hear Dynamics Ladder (pp → ff)",
+    fr: "▶ Écouter l’échelle (pp → ff)",
+    es: "▶ Escuchar escala (pp → ff)",
+    it: "▶ Ascolta la scala (pp → ff)",
+    pl: "▶ Posłuchaj skali (pp → ff)",
+    uk: "▶ Послухати шкалу (pp → ff)",
+    ur: "▶ آواز کی سیڑھی (pp → ff) سنیں",
+    tr: "▶ Gürlük merdivenini (pp → ff) dinle",
+    ar: "▶ سماع سلم الشدة (pp ← ff)"
   },
   tempoScaleTag: {
     de: "2. Tempo-Spektrum", en: "2. Tempo Spectrum", fr: "2. Spectre des tempos", es: "2. Espectro de tempo", it: "2. Spettro dei tempi", pl: "2. Spektrum temp", uk: "2. Спектр темпів", ur: "2. رفتار کا پیمانہ", tr: "2. Tempo Yelpazesi", ar: "2. طيف السرعات الإيقاعية"
@@ -3243,28 +3447,28 @@ const NOTATION_REF_UI_I18N = {
     de: "Spielreihenfolge:", en: "Play order:", fr: "Ordre de jeu :", es: "Orden de ejecución:", it: "Ordine di esecuzione:", pl: "Kolejność gry:", uk: "Порядок гри:", ur: "بجانے کی ترتیب:", tr: "Çalım sırası:", ar: "ترتيب العزف:"
   },
   practiceCta: {
-    de: "Direkt üben: Symbole & Spielanweisungen →",
-    en: "Practice now: Symbols & Markings →",
-    fr: "S’entraîner : Symboles & indications →",
-    es: "Practicar: Símbolos e indicaciones →",
-    it: "Allenati: Simboli e indicazioni →",
-    pl: "Ćwicz teraz: Symbole i oznaczenia →",
-    uk: "Тренувати: Символи й позначення →",
-    ur: "ابھی مشق کریں: علامات اور ہدایات ←",
-    tr: "Hemen çalış: Semboller ve Çalım İşaretleri →",
-    ar: "تدرّب الآن: الرموز وإرشادات العزف ←"
+    de: "Direkt üben: Symbole & Spielanweisungen →",
+    en: "Practice now: Symbols & Markings →",
+    fr: "S’entraîner : Symboles & indications →",
+    es: "Practicar: Símbolos e indicaciones →",
+    it: "Allenati: Simboli e indicazioni →",
+    pl: "Ćwicz teraz: Symbole i oznaczenia →",
+    uk: "Тренувати: Символи й позначення →",
+    ur: "ابھی مشق کریں: علامات اور ہدایات ←",
+    tr: "Hemen çalış: Semboller ve Çalım İşaretleri →",
+    ar: "تدرّب الآن: الرموز وإرشادات العزف ←"
   },
   backToClefsLink: {
-    de: "Auch im Wissens-Hub: Notenschrift, Schlüssel & Vorzeichen →",
-    en: "Also in Knowledge Hub: Staff, Clefs & Key Signatures →",
-    fr: "Aussi dans le guide : Portée, clés et armures →",
-    es: "También en la guía: Pentagrama, claves y armaduras →",
-    it: "Anche nella guida: Pentagramma, chiavi e alterazioni →",
-    pl: "Zobacz też: Pięciolinia, klucze i znaki przykluczowe →",
-    uk: "Див. також: Нотний стан, ключі та знаки альтерації →",
-    ur: "یہ بھی دیکھیں: نوٹیشن، کلیفس اور کلیدی علامات ←",
-    tr: "Bilgi Merkezi'nde de var: Nota Yazısı, Anahtarlar ve Donanım →",
-    ar: "أيضاً في مركز المعرفة: التدوين الموسيقي والمفاتيح وعلامات التحويل ←"
+    de: "Auch im Wissens-Hub: Notenschrift, Schlüssel & Vorzeichen →",
+    en: "Also in Knowledge Hub: Staff, Clefs & Key Signatures →",
+    fr: "Aussi dans le guide : Portée, clés et armures →",
+    es: "También en la guía: Pentagrama, claves y armaduras →",
+    it: "Anche nella guida: Pentagramma, chiavi e alterazioni →",
+    pl: "Zobacz też: Pięciolinia, klucze i znaki przykluczowe →",
+    uk: "Див. також: Нотний стан, ключі та знаки альтерації →",
+    ur: "یہ بھی دیکھیں: نوٹیشن، کلیفس اور کلیدی علامات ←",
+    tr: "Bilgi Merkezi'nde de var: Nota Yazısı, Anahtarlar ve Donanım →",
+    ar: "أيضاً في مركز المعرفة: التدوين الموسيقي والمفاتيح وعلامات التحويل ←"
   },
   secDynamics: {
     de: "Dynamik & Lautstärke", en: "Dynamics & Volume", fr: "Nuances et volume", es: "Dinámica y volumen", it: "Dinamica e volume", pl: "Dynamika i głośność", uk: "Динаміка та гучність", ur: "آواز کی سطح (ڈائنامکس)", tr: "Gürlük ve Ses Düzeyi", ar: "الشدة ومستوى الصوت"

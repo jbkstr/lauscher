@@ -781,7 +781,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
                   <span class="practice-day-row-sub">${escapeHtml(`${timeStr} · ${entry.totalQuestions} ${tr("Fragen", "Questions")}${durStr ? ` · ${durStr}` : ""}`)}</span>
                 </span>
                 <span class="practice-day-row-stat">
-                  <b class="${pctCls}">${escapeHtml(`${entry.percent} %`)}</b>
+                  <b class="${pctCls}">${escapeHtml(`${entry.percent} %`)}</b>
                 </span>
                 ${chevSvg(1)}
               </button>
@@ -844,7 +844,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
           <span class="exam-metric-lbl">${escapeHtml(tr("Aufgaben", "Tasks"))}</span>
         </div>
         <div class="exam-metric-cell">
-          <span class="exam-metric-val ${firstTryPct !== null ? pctClsOf(firstTryPct) : "is-muted"}">${escapeHtml(firstTryPct !== null ? `${firstTryPct} %` : "–")}</span>
+          <span class="exam-metric-val ${firstTryPct !== null ? pctClsOf(firstTryPct) : "is-muted"}">${escapeHtml(firstTryPct !== null ? `${firstTryPct} %` : "–")}</span>
           <span class="exam-metric-lbl">${escapeHtml(tr("Auf Anhieb", "First try"))}</span>
         </div>
         <div class="exam-metric-cell">
@@ -876,7 +876,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
                     <span class="practice-day-row-sub">${escapeHtml(modeNames)}</span>
                   </span>
                   <span class="practice-day-row-stat">
-                    <b class="${pctClsOf(pct)}">${escapeHtml(`${pct} %`)}</b>
+                    <b class="${pctClsOf(pct)}">${escapeHtml(`${pct} %`)}</b>
                     <small>${escapeHtml(tf("{n} Aufg.", "{n} tasks", { n: group.solved }))}</small>
                   </span>
                   ${chevSvg(1)}
@@ -1057,7 +1057,7 @@ function renderSpaceWeeklyGoal() {
     }
     if (statusEl) {
       statusEl.classList.remove("hidden");
-      statusEl.textContent = tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal} days", {
+      statusEl.textContent = tf("Diese Woche: {done} von {goal} Tagen", "This week: {done} of {goal} days", {
         done: week.practicedCount,
         goal
       });
@@ -1095,7 +1095,7 @@ function renderSpaceWeeklyGoal() {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
     if (val > 0) {
-      btn.setAttribute("aria-label", tf("{n} Tage pro Woche", "{n} days per week", { n: val }));
+      btn.setAttribute("aria-label", tf("{n} Tage pro Woche", "{n} days per week", { n: val }));
     }
   });
 }

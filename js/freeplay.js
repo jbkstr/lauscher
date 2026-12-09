@@ -286,7 +286,7 @@ function analyzeFreeplayMidis(rawMidis) {
       badge: tr("Einzelton", "Single Note"),
       badgeClass: "tag-sage",
       title: label,
-      sub: tf("{freq} Hz • Grundton", "{freq} Hz • Pitch", { freq: freqStr }),
+      sub: tf("{freq} Hz • Grundton", "{freq} Hz • Pitch", { freq: freqStr }),
       rootPc: pc,
       preferFlat,
       midis: sorted,
@@ -327,7 +327,7 @@ function analyzeFreeplayMidis(rawMidis) {
     const intervalKey = FREEPLAY_SEMITONE_TO_INTERVAL_KEY[diff] || FREEPLAY_SEMITONE_TO_INTERVAL_KEY[diff % 12] || "P5";
     const intDef = typeof getLocalizedIntervalDef === "function" ? getLocalizedIntervalDef(intervalKey) : null;
     const preferFlat = [3, 5, 8, 10].includes(bassPc);
-    const notesTxt = `${formatFreeplayMidiLabel(sorted[0], preferFlat)} → ${formatFreeplayMidiLabel(sorted[1], preferFlat)}`;
+    const notesTxt = `${formatFreeplayMidiLabel(sorted[0], preferFlat)} → ${formatFreeplayMidiLabel(sorted[1], preferFlat)}`;
     const sub = diff === 1
       ? tf("{notes} • 1 Halbton", "{notes} • 1 semitone", { notes: notesTxt })
       : tf("{notes} • {semi} Halbtöne", "{notes} • {semi} semitones", { notes: notesTxt, semi: diff });

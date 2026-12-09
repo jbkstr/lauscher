@@ -69,7 +69,7 @@ function isolateIntonationLtr(text) {
 
 function getIntonationCentsRangeLabel(level) {
   const cfg = getIntonationLevelConfig(level);
-  return isolateIntonationLtr(`±${cfg.cents[0]}–${cfg.cents[1]} ct`);
+  return isolateIntonationLtr(`±${cfg.cents[0]}–${cfg.cents[1]} ct`);
 }
 
 function getIntonationChoiceItem(choiceKey) {
@@ -87,8 +87,8 @@ function getIntonationChoiceItem(choiceKey) {
 
 function formatIntonationCents(cents) {
   const n = Math.round(Number(cents) || 0);
-  if (n === 0) return isolateIntonationLtr("±0 ct");
-  return isolateIntonationLtr(`${n > 0 ? "+" : "−"}${Math.abs(n)} ct`);
+  if (n === 0) return isolateIntonationLtr("±0 ct");
+  return isolateIntonationLtr(`${n > 0 ? "+" : "−"}${Math.abs(n)} ct`);
 }
 
 function getIntonationA4Hz() {
@@ -127,8 +127,8 @@ function getIntonationRefTag(ex) {
 
 function getIntonationVerdictText(cents) {
   const n = Math.round(Number(cents) || 0);
-  if (n > 0) return tf("{n} Cent zu hoch", "{n} cents sharp", { n });
-  if (n < 0) return tf("{n} Cent zu tief", "{n} cents flat", { n: Math.abs(n) });
+  if (n > 0) return tf("{n} Cent zu hoch", "{n} cents sharp", { n });
+  if (n < 0) return tf("{n} Cent zu tief", "{n} cents flat", { n: Math.abs(n) });
   return tr("Sauber (rein gestimmt)", "In tune (just intonation)");
 }
 

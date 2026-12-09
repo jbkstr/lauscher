@@ -31,14 +31,14 @@ const NOTATION_TERMS_CATALOG = [
   { id: "morendo",  group: "dynamics", level: 1, term: "Morendo / al niente", abbr: "morendo", svgKey: "morendo", canBeSymbolChoice: false, audioDemo: "dyn-morendo", confusables: ["decresc", "ppp", "subito-p", "pp"] },
 
   // ===== STUFE 2: TEMPO, AGOGIK & CHARAKTER =====
-  { id: "largo",       group: "tempo", level: 2, term: "Largo / Grave", abbr: "Largo",   svgKey: "largo",       canBeSymbolChoice: false, audioDemo: "tempo-largo",    bpmHint: "40–60 BPM",   confusables: ["adagio", "andante", "moderato", "presto"] },
-  { id: "adagio",      group: "tempo", level: 2, term: "Adagio",        abbr: "Adagio",  svgKey: "adagio",      canBeSymbolChoice: false, audioDemo: "tempo-adagio",   bpmHint: "60–72 BPM",   confusables: ["largo", "andante", "moderato", "ritardando"] },
-  { id: "andante",     group: "tempo", level: 2, term: "Andante",       abbr: "Andante", svgKey: "andante",     canBeSymbolChoice: false, audioDemo: "tempo-andante",  bpmHint: "76–96 BPM",   confusables: ["adagio", "moderato", "allegretto", "largo"] },
-  { id: "moderato",    group: "tempo", level: 2, term: "Moderato",      abbr: "Moderato",svgKey: "moderato",    canBeSymbolChoice: false, audioDemo: "tempo-moderato", bpmHint: "98–116 BPM",  confusables: ["andante", "allegretto", "allegro", "adagio"] },
-  { id: "allegretto",  group: "tempo", level: 2, term: "Allegretto",    abbr: "Allegretto", svgKey: "allegretto", canBeSymbolChoice: false, audioDemo: null,           bpmHint: "112–124 BPM", confusables: ["allegro", "moderato", "andante", "vivace"] },
-  { id: "allegro",     group: "tempo", level: 2, term: "Allegro",       abbr: "Allegro", svgKey: "allegro",     canBeSymbolChoice: false, audioDemo: "tempo-allegro",  bpmHint: "120–152 BPM", confusables: ["allegretto", "vivace", "presto", "moderato"] },
-  { id: "vivace",      group: "tempo", level: 2, term: "Vivace",        abbr: "Vivace",  svgKey: "vivace",      canBeSymbolChoice: false, audioDemo: null,             bpmHint: "148–172 BPM", confusables: ["allegro", "presto", "allegretto", "scherzando"] },
-  { id: "presto",      group: "tempo", level: 2, term: "Presto",        abbr: "Presto",  svgKey: "presto",      canBeSymbolChoice: false, audioDemo: "tempo-presto",   bpmHint: "168–200 BPM", confusables: ["vivace", "allegro", "largo", "accelerando"] },
+  { id: "largo",       group: "tempo", level: 2, term: "Largo / Grave", abbr: "Largo",   svgKey: "largo",       canBeSymbolChoice: false, audioDemo: "tempo-largo",    bpmHint: "40–60 BPM",   confusables: ["adagio", "andante", "moderato", "presto"] },
+  { id: "adagio",      group: "tempo", level: 2, term: "Adagio",        abbr: "Adagio",  svgKey: "adagio",      canBeSymbolChoice: false, audioDemo: "tempo-adagio",   bpmHint: "60–72 BPM",   confusables: ["largo", "andante", "moderato", "ritardando"] },
+  { id: "andante",     group: "tempo", level: 2, term: "Andante",       abbr: "Andante", svgKey: "andante",     canBeSymbolChoice: false, audioDemo: "tempo-andante",  bpmHint: "76–96 BPM",   confusables: ["adagio", "moderato", "allegretto", "largo"] },
+  { id: "moderato",    group: "tempo", level: 2, term: "Moderato",      abbr: "Moderato",svgKey: "moderato",    canBeSymbolChoice: false, audioDemo: "tempo-moderato", bpmHint: "98–116 BPM",  confusables: ["andante", "allegretto", "allegro", "adagio"] },
+  { id: "allegretto",  group: "tempo", level: 2, term: "Allegretto",    abbr: "Allegretto", svgKey: "allegretto", canBeSymbolChoice: false, audioDemo: null,           bpmHint: "112–124 BPM", confusables: ["allegro", "moderato", "andante", "vivace"] },
+  { id: "allegro",     group: "tempo", level: 2, term: "Allegro",       abbr: "Allegro", svgKey: "allegro",     canBeSymbolChoice: false, audioDemo: "tempo-allegro",  bpmHint: "120–152 BPM", confusables: ["allegretto", "vivace", "presto", "moderato"] },
+  { id: "vivace",      group: "tempo", level: 2, term: "Vivace",        abbr: "Vivace",  svgKey: "vivace",      canBeSymbolChoice: false, audioDemo: null,             bpmHint: "148–172 BPM", confusables: ["allegro", "presto", "allegretto", "scherzando"] },
+  { id: "presto",      group: "tempo", level: 2, term: "Presto",        abbr: "Presto",  svgKey: "presto",      canBeSymbolChoice: false, audioDemo: "tempo-presto",   bpmHint: "168–200 BPM", confusables: ["vivace", "allegro", "largo", "accelerando"] },
   { id: "ritardando",  group: "tempo", level: 2, term: "Ritardando / Rallentando", abbr: "rit. / rall.", svgKey: "ritardando", canBeSymbolChoice: true, audioDemo: "tempo-rit", confusables: ["accelerando", "a-tempo", "meno-mosso", "fermata"] },
   { id: "accelerando", group: "tempo", level: 2, term: "Accelerando",   abbr: "accel.",  svgKey: "accelerando", canBeSymbolChoice: true,  audioDemo: "tempo-accel",    confusables: ["ritardando", "piu-mosso", "a-tempo", "rubato"] },
   { id: "a-tempo",     group: "tempo", level: 2, term: "A tempo",       abbr: "a tempo", svgKey: "a-tempo",     canBeSymbolChoice: true,  audioDemo: null,             confusables: ["ritardando", "accelerando", "rubato", "piu-mosso"] },
@@ -169,6 +169,18 @@ function getNotationTermEntry(id) {
   return NOTATION_TERMS_CATALOG.find(item => item.id === id) || null;
 }
 
+/**
+ * Anzeigename eines Begriffs: italienische Fachbegriffe (Forte, Allegro …) bleiben in allen Sprachen gleich;
+ * Begriffe mit deutschem Namen im Katalog (Atemzeichen, Wiederholungszeichen …) tragen in
+ * i18n/notation-terms.js ein eigenes Feld `term` für alle Sprachen.
+ */
+function getNotationTermTitle(entryOrId) {
+  const entry = typeof entryOrId === "string" ? getNotationTermEntry(entryOrId) : entryOrId;
+  if (!entry) return typeof entryOrId === "string" ? entryOrId : "";
+  const rec = (typeof NOTATION_TERMS_I18N !== "undefined" && NOTATION_TERMS_I18N[entry.id]) ? NOTATION_TERMS_I18N[entry.id] : null;
+  return (rec?.term && pickNotationTermLang(rec.term)) || entry.term;
+}
+
 function getNotationTermText(id) {
   const rec = (typeof NOTATION_TERMS_I18N !== "undefined" && NOTATION_TERMS_I18N[id]) ? NOTATION_TERMS_I18N[id] : null;
   if (!rec) return { short: id, desc: "", tip: "" };
@@ -288,14 +300,14 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
       `);
 
     // --- 2. TEMPO & CHARAKTER ---
-    case "largo":       return wordCard("Largo", "40–60 BPM", sage, 21);
-    case "adagio":      return wordCard("Adagio", "60–72 BPM", sage, 20);
-    case "andante":     return wordCard("Andante", "76–96 BPM", sage, 19);
-    case "moderato":    return wordCard("Moderato", "98–116 BPM", sage, 18);
-    case "allegretto":  return wordCard("Allegretto", "112–124 BPM", sage, 17);
-    case "allegro":     return wordCard("Allegro", "120–152 BPM", sage, 20);
-    case "vivace":      return wordCard("Vivace", "148–172 BPM", sage, 20);
-    case "presto":      return wordCard("Presto", "168–200 BPM", sage, 21);
+    case "largo":       return wordCard("Largo", "40–60 BPM", sage, 21);
+    case "adagio":      return wordCard("Adagio", "60–72 BPM", sage, 20);
+    case "andante":     return wordCard("Andante", "76–96 BPM", sage, 19);
+    case "moderato":    return wordCard("Moderato", "98–116 BPM", sage, 18);
+    case "allegretto":  return wordCard("Allegretto", "112–124 BPM", sage, 17);
+    case "allegro":     return wordCard("Allegro", "120–152 BPM", sage, 20);
+    case "vivace":      return wordCard("Vivace", "148–172 BPM", sage, 20);
+    case "presto":      return wordCard("Presto", "168–200 BPM", sage, 21);
     case "ritardando":
       return wrap(`
         <text x="60" y="34" text-anchor="middle" font-family="Andika, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="${sage}">rit. / rall.</text>
@@ -1039,7 +1051,7 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
     if (activeFilter !== "all" && entry.group !== activeFilter) return false;
     if (!hasSearch) return true;
     const t = getNotationTermText(entry.id);
-    const haystack = `${entry.term} ${entry.abbr} ${entry.id} ${t.short} ${t.desc} ${t.tip}`.toLowerCase();
+    const haystack = `${entry.term} ${getNotationTermTitle(entry)} ${entry.abbr} ${entry.id} ${t.short} ${t.desc} ${t.tip}`.toLowerCase();
     return haystack.includes(query);
   };
 
@@ -1050,7 +1062,7 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
         <div class="nts-card-top">
           <div class="nts-svg-box" dir="ltr">${buildNotationSymbolSVG(entry.svgKey)}</div>
           <div class="nts-card-head">
-            <h5 class="nts-card-term">${esc(entry.term)}</h5>
+            <h5 class="nts-card-term">${esc(getNotationTermTitle(entry))}</h5>
             <div class="nts-card-meta-row">
               <span class="nts-abbr-chip" dir="ltr">${esc(entry.abbr)}</span>
               ${entry.bpmHint ? `<span class="nts-bpm-chip" dir="ltr">${esc(entry.bpmHint)}</span>` : ""}
@@ -1164,14 +1176,14 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
         <article class="knowledge-card">
           <div class="k-card-top-row">
             <span class="k-card-tag tag-sage">${esc(getNotationRefUIText("tempoScaleTag"))}</span>
-            <span class="k-ratio-chip" dir="ltr">40 – 200 BPM</span>
+            <span class="k-ratio-chip" dir="ltr">40 – 200 BPM</span>
           </div>
           <h4>${esc(getNotationRefUIText("tempoScaleTitle"))}</h4>
           <div class="nts-tempo-strip">
             ${tempoSpectrumSteps.map(st => `
               <button type="button" class="nts-tempo-chip-btn" data-nts-demo="${st.demo}">
                 <span class="nts-tempo-name">${st.label}</span>
-                <span class="nts-tempo-bpm" dir="ltr">${st.bpm} BPM</span>
+                <span class="nts-tempo-bpm" dir="ltr">${st.bpm} BPM</span>
                 <span class="nts-tempo-play">▶</span>
               </button>
             `).join("")}

@@ -441,13 +441,13 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     const refreshHtml = refreshItem
       ? `<span class="exam-level-refresh-note">${getExamIconSVG("refresh", 13)}<span>${escapeHtml(tf(
         "Vor {n} Tagen bestanden – Lust auf eine Wiederholung?",
-        "Passed {n} days ago – fancy a repeat?",
+        "Passed {n} days ago – fancy a repeat?",
         { n: refreshItem.daysSincePass }
       ))}</span></span>`
       : "";
     const pctCls = levelBest !== null ? (levelBest >= 80 ? "is-ok" : (levelBest >= 50 ? "is-mid" : "is-low")) : "";
     const bestHtml = levelBest !== null
-      ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
+      ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
       : "";
     const isStandardNumeric = !preset.examGroup && !isExamMinorPreset(preset) && !(preset.badge && preset.badge.en === "Master");
     const rowTitle = getCleanExamLevelRowTitle(preset, isStandardNumeric);
@@ -475,7 +475,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     const levelBest = getCategoryBestExamPercent(categoryKey, preset.id);
     const pctCls = levelBest !== null ? (levelBest >= 80 ? "is-ok" : (levelBest >= 50 ? "is-mid" : "is-low")) : "";
     const bestHtml = levelBest !== null
-      ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
+      ? `<span class="exam-level-score"><b class="${pctCls}">${escapeHtml(`${levelBest} %`)}</b><small>${escapeHtml(bestLabel)}</small></span>`
       : "";
     const customBoxHtml = preset.isCustomIntervalExam
       ? buildExamCustomIntervalControlsHtml()
@@ -497,7 +497,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
             </div>
             ${customBoxHtml}
             <button type="button" class="btn-primary-action exam-start-btn" data-start-exam-level="${escapeHtml(preset.id)}">
-              ${escapeHtml(tr("Prüfung starten →", "Start Exam →"))}
+              ${escapeHtml(tr("Prüfung starten →", "Start Exam →"))}
             </button>
           </div>
         </div>
@@ -1372,7 +1372,7 @@ function showExamPostAnswerNextBar() {
   const nextBtn = document.getElementById("examNextQuestionBtn");
   if (!exam || !exam.active || !bar || !nextBtn) return;
   const isLast = exam.currentIdx >= exam.totalQuestions - 1;
-  nextBtn.textContent = isLast ? tr("Auswertung ansehen →", "View Results →") : tr("Nächste Frage →", "Next Question →");
+  nextBtn.textContent = isLast ? tr("Auswertung ansehen →", "View Results →") : tr("Nächste Frage →", "Next Question →");
   bar.classList.remove("hidden");
   updatePlayButtonUI(false);
 }
@@ -1901,7 +1901,7 @@ function finalizeExamMelodySlot(ex, idx) {
       const rEl = card.querySelector(".bar-roman");
       const lEl = card.querySelector(".bar-label");
       const chipsEl = card.querySelector(".melody-card-chips");
-      if (rEl) rEl.textContent = pitchOk ? getSolfegeDisplayLabel(slot.syllable) : `${getSolfegeDisplayLabel(chosenSyl)} → ${getSolfegeDisplayLabel(slot.syllable)}`;
+      if (rEl) rEl.textContent = pitchOk ? getSolfegeDisplayLabel(slot.syllable) : `${getSolfegeDisplayLabel(chosenSyl)} → ${getSolfegeDisplayLabel(slot.syllable)}`;
       if (lEl) {
         lEl.textContent = slot.examCorrect
           ? `✓ ${slot.germanNote}`
@@ -2101,7 +2101,7 @@ function handleExamRhythmDictationAnswer(ex, cellKey, btnElement) {
       const rEl = card.querySelector(".bar-roman");
       const lEl = card.querySelector(".bar-label");
       if (rEl) rEl.innerHTML = getRhythmCellSVG(slot.cellKey, 40, 22);
-      if (lEl) lEl.textContent = slotCorrect ? `✓ ${slot.cell.short}` : `✗ ${chosenCell?.short || cellKey} → ${slot.cell.short}`;
+      if (lEl) lEl.textContent = slotCorrect ? `✓ ${slot.cell.short}` : `✗ ${chosenCell?.short || cellKey} → ${slot.cell.short}`;
     }
   }
 
@@ -2198,7 +2198,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
   padBtn?.classList.remove("is-counting", "is-ready", "is-hit");
 
   const patternShort = (ex.tapSlots || []).map(s => s.cell.short).join(" • ");
-  const avgStr = res.avgDiffMs !== null ? `${res.avgDiffMs > 0 ? "+" : ""}${res.avgDiffMs} ms` : "–";
+  const avgStr = res.avgDiffMs !== null ? `${res.avgDiffMs > 0 ? "+" : ""}${res.avgDiffMs} ms` : "–";
 
   recordExamQuestionEntry({
     mode: "rhythm-tap",
@@ -2213,7 +2213,7 @@ function handleExamRhythmTapFinished(ex, session, res) {
       extra: res.extraCount
     }),
     targetLabel: `${ex.meterKey} • ${patternShort}`,
-    detailNote: tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }),
+    detailNote: tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }),
     audioSnapshot: {
       type: "rhythm-tap",
       activeBpm: state.activeBpm || 90,
@@ -2311,8 +2311,8 @@ function handleExamMidiIntervalAnswer(ex, playedMidi, res, options = {}) {
     score: isCorrect ? 1 : 0,
     chosenKey: String(playedMidi),
     targetKey: String(task.targetMidi),
-    chosenLabel: `${rootLbl} → ${playedLbl}`,
-    targetLabel: `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`,
+    chosenLabel: `${rootLbl} → ${playedLbl}`,
+    targetLabel: `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`,
     detailNote,
     audioSnapshot: {
       type: "midi-interval",
@@ -2351,7 +2351,7 @@ function handleExamMidiIntervalAnswer(ex, playedMidi, res, options = {}) {
       updateStageMascot("happy");
       document.getElementById("stageSubtext").textContent = tr("SAUBER GESPIELT!", "NICELY PLAYED!");
       document.getElementById("stageMainText").textContent = `${task.intervalName} ✓`;
-      document.getElementById("stageFunctionText").textContent = `${rootLbl} → ${targetLbl}`;
+      document.getElementById("stageFunctionText").textContent = `${rootLbl} → ${targetLbl}`;
     }
   } else {
     playedKeyEl?.classList.add("key-wrong");
@@ -2363,7 +2363,7 @@ function handleExamMidiIntervalAnswer(ex, playedMidi, res, options = {}) {
         ? tr("RICHTIGER TON, ANDERE OKTAVE", "RIGHT NOTE, WRONG OCTAVE")
         : tr("NOCH NICHT GANZ", "NOT QUITE");
       document.getElementById("stageMainText").textContent = `${playedLbl} (${tr("Ziel", "Target")}: ${targetLbl})`;
-      document.getElementById("stageFunctionText").textContent = `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`;
+      document.getElementById("stageFunctionText").textContent = `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`;
     }
   }
   showExamPostAnswerNextBar();
@@ -2641,7 +2641,7 @@ function skipCurrentExamQuestion() {
     if (curMode === "midi-interval") {
       const rootLbl = task.rootLabel || formatMidiNoteDisplay(task.rootMidi);
       const targetLbl = task.targetLabel || formatMidiNoteDisplay(task.targetMidi);
-      targetLabel = `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`;
+      targetLabel = `${task.intervalName} ${task.directionArrow} (${rootLbl} → ${targetLbl})`;
       snapshot = {
         type: "midi-interval",
         refNote: midiToNote(task.rootMidi),
@@ -2842,7 +2842,7 @@ function renderExamResultView() {
       <div class="exam-breakdown-row">
         <div class="exam-breakdown-meta">
           <span class="exam-breakdown-name">${escapeHtml(getLocalizedExamModeName(b.mode))}</span>
-          <span class="exam-breakdown-val ${barCls}">${escapeHtml(`${formatExamScoreVal(b.earned)} / ${b.total} · ${pct} %`)}</span>
+          <span class="exam-breakdown-val ${barCls}">${escapeHtml(`${formatExamScoreVal(b.earned)} / ${b.total} · ${pct} %`)}</span>
         </div>
         <div class="exam-breakdown-bar">
           <div class="exam-breakdown-fill ${barCls}" style="width:${Math.max(pct > 0 ? 4 : 0, pct)}%;"></div>
@@ -2956,7 +2956,7 @@ function renderExamResultView() {
   container.innerHTML = `
     <section class="exam-result-hero ${badge.tierCls}">
       <div class="exam-result-emblem ${badge.emblemCls}" aria-hidden="true">${getExamIconSVG(badge.iconKey, 24)}</div>
-      <div class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
+      <div class="exam-result-score">${escapeHtml(`${entry.percent} %`)}</div>
       <h2 class="exam-result-title">${escapeHtml(`${getCategoryTitle(entry.categoryKey)} · ${levelTitle}`)}</h2>
       <div class="exam-result-badge-row">
         <span class="exam-badge-pill ${badge.emblemCls}">${escapeHtml(badge.title)}</span>
@@ -3466,11 +3466,11 @@ function renderExamHistoryCard() {
           <span class="exam-metric-lbl">${escapeHtml(tr("Prüfungen", "Exams"))}</span>
         </div>
         <div class="exam-metric-cell">
-          <span class="exam-metric-val">${escapeHtml(`${avgPct} %`)}</span>
+          <span class="exam-metric-val">${escapeHtml(`${avgPct} %`)}</span>
           <span class="exam-metric-lbl">${escapeHtml(tr("Durchschnitt", "Average"))}</span>
         </div>
         <div class="exam-metric-cell">
-          <span class="exam-metric-val is-best">${escapeHtml(`${bestPct} %`)}</span>
+          <span class="exam-metric-val is-best">${escapeHtml(`${bestPct} %`)}</span>
           <span class="exam-metric-lbl">${escapeHtml(tr("Bestwert", "Best"))}</span>
         </div>
       </div>
@@ -3493,7 +3493,7 @@ function renderExamHistoryCard() {
           <span class="exam-history-meta">${escapeHtml(`${formatExamDate(entry.completedAt)} · ${entry.totalQuestions} ${tr("Fragen", "Questions")} · ${formatExamDuration(entry.durationSec)}`)}</span>
         </span>
         <span class="exam-history-score">
-          <span class="exam-history-pct ${pctCls}">${escapeHtml(`${entry.percent} %`)}</span>
+          <span class="exam-history-pct ${pctCls}">${escapeHtml(`${entry.percent} %`)}</span>
         </span>
         ${getExamIconSVG("chevron", 18)}
       </button>

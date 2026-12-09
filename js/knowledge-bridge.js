@@ -73,9 +73,9 @@ function getWhySoundCategory(kind) {
 }
 
 function getWhySoundPlayLabel() {
-  return tr("▶ Anhören", "▶ Listen", {
-    fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", pl: "▶ Posłuchaj",
-    tr: "▶ Dinle", uk: "▶ Прослухати", ur: "▶ سنیں", ar: "▶ استمع"
+  return tr("▶ Anhören", "▶ Listen", {
+    fr: "▶ Écouter", es: "▶ Escuchar", it: "▶ Ascolta", pl: "▶ Posłuchaj",
+    tr: "▶ Dinle", uk: "▶ Прослухати", ur: "▶ سنیں", ar: "▶ استمع"
   });
 }
 
@@ -315,9 +315,9 @@ function getTrainEarCtaHtml(categoryKey) {
     pl: "Teraz trenuj słuch", tr: "Şimdi kulağını çalıştır", uk: "Тепер потренуй слух",
     ur: "اب اپنے کان کی تربیت کریں", ar: "درّب أذنك الآن"
   });
-  const btnLabel = tr("▶ Üben", "▶ Practice", {
-    fr: "▶ S’exercer", es: "▶ Practicar", it: "▶ Esercitati", pl: "▶ Ćwicz",
-    tr: "▶ Çalış", uk: "▶ Вправлятися", ur: "▶ مشق کریں", ar: "▶ تمرّن"
+  const btnLabel = tr("▶ Üben", "▶ Practice", {
+    fr: "▶ S’exercer", es: "▶ Practicar", it: "▶ Esercitati", pl: "▶ Ćwicz",
+    tr: "▶ Çalış", uk: "▶ Вправлятися", ur: "▶ مشق کریں", ar: "▶ تمرّن"
   });
   return `
     <aside class="knowledge-card train-ear-cta">

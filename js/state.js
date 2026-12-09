@@ -471,9 +471,9 @@ class AppState {
     }
     if (this.settings.mode === "prod-eq-noise") {
       const names = {
-        1: tr("Breiter EQ (+10 dB)", "Wide EQ (+10 dB)"),
-        2: tr("Oktav-EQ (+8,5 dB)", "Octave EQ (+8.5 dB)"),
-        3: tr("Chirurgisch (+7 dB)", "Surgical (+7 dB)")
+        1: tr("Breiter EQ (+10 dB)", "Wide EQ (+10 dB)"),
+        2: tr("Oktav-EQ (+8,5 dB)", "Octave EQ (+8.5 dB)"),
+        3: tr("Chirurgisch (+7 dB)", "Surgical (+7 dB)")
       };
       const lvl = this.settings.prodEqNoiseDifficulty || 1;
       const prefix = includeCategory ? tr("Produktion: EQ im Noise", "Production: Pink Noise EQ") : tr("EQ im Noise", "Pink Noise EQ");
@@ -670,7 +670,7 @@ class AppState {
       const metro = this.metronome || {};
       const beatLen = Array.isArray(metro.beats) ? metro.beats.length : 4;
       mainTitle.textContent = tr("Metronom", "Metronome");
-      el.textContent = tf("{bpm} BPM • {n} Zählzeiten", "{bpm} BPM • {n} Beats", {
+      el.textContent = tf("{bpm} BPM • {n} Zählzeiten", "{bpm} BPM • {n} Beats", {
         bpm: metro.bpm || METRONOME_DEFAULT_BPM,
         n: beatLen
       });

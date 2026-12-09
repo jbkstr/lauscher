@@ -874,15 +874,15 @@ registerColocatedPhrases({
     tr: "Çıkarken tiz 6. ve 7. derecelerle akıcı açıl, inerken ♭7 ve ♭6 üzerinden doğal minöre yumuşakça dön.",
     ar: "صعوداً افتح اللحن بسلاسة مع الدرجتين 6 و7 المرفوعتين، وهبوطاً عُد بنعومة عبر ♭7 و♭6 الطبيعيتين."
   },
-  "▶ Weiter": {
-    fr: "▶ Reprendre",
-    es: "▶ Reanudar",
-    it: "▶ Riprendi",
-    pl: "▶ Dalej",
-    uk: "▶ Продовжити",
-    ur: "▶ جاری رکھیں",
-    tr: "▶ İleri",
-    ar: "▶ التالي"
+  "▶ Weiter": {
+    fr: "▶ Reprendre",
+    es: "▶ Reanudar",
+    it: "▶ Riprendi",
+    pl: "▶ Dalej",
+    uk: "▶ Продовжити",
+    ur: "▶ جاری رکھیں",
+    tr: "▶ İleri",
+    ar: "▶ التالي"
   },
   "Melodien (4–6 Töne)": {
     fr: "Mélodies (4–6 notes)",
@@ -1034,19 +1034,19 @@ registerColocatedPhrases({
     tr: "Sonunda değerlendirme (Kör)",
     ar: "التقييم في النهاية (دون كشف فوري)"
   },
-  "Auswertung ansehen →": {
-    fr: "Voir les résultats →",
-    es: "Ver los resultados →",
-    it: "Vedi i risultati →",
-    pl: "Zobacz podsumowanie →",
-    uk: "Переглянути підсумок →",
-    ur: "نتائج دیکھیں ←",
-    tr: "Değerlendirmeyi gör →",
-    ar: "عرض التقييم ←"
+  "Auswertung ansehen →": {
+    fr: "Voir les résultats →",
+    es: "Ver los resultados →",
+    it: "Vedi i risultati →",
+    pl: "Zobacz podsumowanie →",
+    uk: "Переглянути підсумок →",
+    ur: "نتائج دیکھیں ←",
+    tr: "Değerlendirmeyi gör →",
+    ar: "عرض التقييم ←"
   },
   "Bestwert: {pct}%": {
     fr: "Record : {pct}%",
-    es: "Récord: {pct} %",
+    es: "Récord: {pct} %",
     it: "Record: {pct}%",
     pl: "Rekord: {pct}%",
     uk: "Рекорд: {pct}%",
@@ -1094,14 +1094,14 @@ registerColocatedPhrases({
     tr: "Senin seçimin:",
     ar: "اختيارك:"
   },
-  "Details & Audio ›": {
-    fr: "Détails & Audio ›",
-    es: "Detalles y audio ›",
-    it: "Dettagli e audio ›",
-    pl: "Szczegóły i audio ›",
-    uk: "Деталі й аудіо ›",
+  "Details & Audio ›": {
+    fr: "Détails & Audio ›",
+    es: "Detalles y audio ›",
+    it: "Dettagli e audio ›",
+    pl: "Szczegóły i audio ›",
+    uk: "Деталі й аудіо ›",
     ur: "تفصیل اور آڈیو ‹",
-    tr: "Detaylar ve Ses ›",
+    tr: "Detaylar ve Ses ›",
     ar: "التفاصيل والصوت ‹"
   },
   "Dranbleiben lohnt sich": {
@@ -1384,15 +1384,15 @@ registerColocatedPhrases({
     tr: "Sınav",
     ar: "اختبار"
   },
-  "Prüfung starten →": {
-    fr: "Démarrer l’examen →",
-    es: "Iniciar el examen →",
-    it: "Avvia esame →",
-    pl: "Rozpocznij egzamin →",
-    uk: "Почати іспит →",
-    ur: "امتحان شروع کریں ←",
-    tr: "Sınavı başlat →",
-    ar: "بدء الاختبار ←"
+  "Prüfung starten →": {
+    fr: "Démarrer l’examen →",
+    es: "Iniciar el examen →",
+    it: "Avvia esame →",
+    pl: "Rozpocznij egzamin →",
+    uk: "Почати іспит →",
+    ur: "امتحان شروع کریں ←",
+    tr: "Sınavı başlat →",
+    ar: "بدء الاختبار ←"
   },
   "Prüfung • {cat}": {
     fr: "Examen • {cat}",
@@ -2006,7 +2006,7 @@ registerColocatedPhrases({
   },
   "Ø {pct}%": {
     fr: "Ø {pct}%",
-    es: "Ø {pct} %",
+    es: "Ø {pct} %",
     it: "Ø {pct}%",
     pl: "Ø {pct}%",
     uk: "Ø {pct}%",
@@ -2704,13 +2704,13 @@ registerColocatedPhrases({
     tr: "■ Metronomu durdur",
     ar: "■ إيقاف المترونوم"
   },
-  "Weiter tippen …": {
+  "Weiter tippen …": {
     fr: "Continuez à taper…",
     es: "Sigue marcando…",
-    it: "Continua a battere …",
+    it: "Continua a battere …",
     pl: "Stukaj dalej…",
     uk: "Продовжуй натискати…",
-    ur: "ٹیپ کرتے رہیں …",
+    ur: "ٹیپ کرتے رہیں …",
     tr: "Dokunmaya devam et…",
     ar: "واصل النقر…"
   },
@@ -2864,23 +2864,23 @@ registerColocatedPhrases({
     tr: "Mikrofon yalnızca HTTPS veya localhost üzerinden kullanılabilir.",
     ar: "الميكروفون متاح فقط عبر HTTPS أو localhost."
   },
-  "Mikrofon wird gestartet …": {
-    fr: "Démarrage du micro …",
+  "Mikrofon wird gestartet …": {
+    fr: "Démarrage du micro …",
     es: "Iniciando el micrófono…",
-    it: "Avvio del microfono …",
-    pl: "Uruchamianie mikrofonu …",
-    uk: "Запуск мікрофона …",
-    ur: "مائیکروفون شروع ہو رہا ہے …",
+    it: "Avvio del microfono …",
+    pl: "Uruchamianie mikrofonu …",
+    uk: "Запуск мікрофона …",
+    ur: "مائیکروفون شروع ہو رہا ہے …",
     tr: "Mikrofon başlatılıyor…",
     ar: "جارٍ تشغيل الميكروفون…"
   },
-  "Spiel oder sing einen Ton …": {
-    fr: "Jouez ou chantez une note …",
+  "Spiel oder sing einen Ton …": {
+    fr: "Jouez ou chantez une note …",
     es: "Toca o canta una nota…",
-    it: "Suona o canta una nota …",
-    pl: "Zagraj lub zaśpiewaj dźwięk …",
-    uk: "Зіграй або заспівай ноту …",
-    ur: "کوئی سُر بجائیں یا گائیں …",
+    it: "Suona o canta una nota …",
+    pl: "Zagraj lub zaśpiewaj dźwięk …",
+    uk: "Зіграй або заспівай ноту …",
+    ur: "کوئی سُر بجائیں یا گائیں …",
     tr: "Bir nota çal veya söyle…",
     ar: "اعزف أو غنِّ نغمة…"
   },
@@ -2924,13 +2924,13 @@ registerColocatedPhrases({
     tr: "Akort aleti duraklatıldı.",
     ar: "الموالِف متوقف مؤقتاً."
   },
-  "Referenzton …": {
-    fr: "Note de référence …",
+  "Referenzton …": {
+    fr: "Note de référence …",
     es: "Nota de referencia…",
-    it: "Nota di riferimento …",
-    pl: "Dźwięk wzorcowy …",
-    uk: "Еталонний тон …",
-    ur: "حوالہ سُر …",
+    it: "Nota di riferimento …",
+    pl: "Dźwięk wzorcowy …",
+    uk: "Еталонний тон …",
+    ur: "حوالہ سُر …",
     tr: "Referans sesi…",
     ar: "نغمة مرجعية…"
   },
@@ -2964,13 +2964,13 @@ registerColocatedPhrases({
     tr: "Çok tiz — biraz pesleştir",
     ar: "أعلى من المطلوب — اخفض الضبط قليلاً"
   },
-  "Fast da – Ton ruhig halten …": {
-    fr: "Presque – tenez la note …",
+  "Fast da – Ton ruhig halten …": {
+    fr: "Presque – tenez la note …",
     es: "Casi: mantén la nota…",
-    it: "Quasi perfetto – tieni la nota stabile …",
-    pl: "Prawie – trzymaj dźwięk równo …",
-    uk: "Майже – тримай ноту рівно …",
-    ur: "تقریباً – سُر کو ٹھہرائے رکھیں …",
+    it: "Quasi perfetto – tieni la nota stabile …",
+    pl: "Prawie – trzymaj dźwięk równo …",
+    uk: "Майже – тримай ноту рівно …",
+    ur: "تقریباً – سُر کو ٹھہرائے رکھیں …",
     tr: "Neredeyse tamam — sesi sabit tut…",
     ar: "أوشكت على الضبط — حافظ على ثبات النغمة…"
   },
@@ -3404,15 +3404,15 @@ registerColocatedPhrases({
     tr: "Serbest Tını",
     ar: "صوت حر"
   },
-  "{freq} Hz • Grundton": {
-    fr: "{freq} Hz • Note",
-    es: "{freq} Hz • Nota",
-    it: "{freq} Hz • Fondamentale",
-    pl: "{freq} Hz • Dźwięk",
+  "{freq} Hz • Grundton": {
+    fr: "{freq} Hz • Note",
+    es: "{freq} Hz • Nota",
+    it: "{freq} Hz • Fondamentale",
+    pl: "{freq} Hz • Dźwięk",
     uk: "{freq} Гц • Нота",
-    ur: "{freq} Hz • سُر",
-    tr: "{freq} Hz • Kök ses",
-    ar: "{freq} Hz • النغمة الأساسية"
+    ur: "{freq} Hz • سُر",
+    tr: "{freq} Hz • Kök ses",
+    ar: "{freq} Hz • النغمة الأساسية"
   },
   "{notes} • 1 Halbton": {
     fr: "{notes} • 1 demi-ton",
@@ -3694,25 +3694,25 @@ registerColocatedPhrases({
     tr: "Tüm gitar klavyesi (Perde 0–15)",
     ar: "رقبة الجيتار الكاملة (الحواجز 0–15)"
   },
-  "▶ Tonleiter spielen": {
-    fr: "▶ Jouer la gamme",
-    es: "▶ Tocar la escala",
-    it: "▶ Suona la scala",
-    pl: "▶ Zagraj skalę",
-    uk: "▶ Зіграти гаму",
-    ur: "▶ اسکیل بجائیں",
-    tr: "▶ Gamı çal",
-    ar: "▶ عزف السلم"
+  "▶ Tonleiter spielen": {
+    fr: "▶ Jouer la gamme",
+    es: "▶ Tocar la escala",
+    it: "▶ Suona la scala",
+    pl: "▶ Zagraj skalę",
+    uk: "▶ Зіграти гаму",
+    ur: "▶ اسکیل بجائیں",
+    tr: "▶ Gamı çal",
+    ar: "▶ عزف السلم"
   },
-  "▶ Begleit-Akkord": {
-    fr: "▶ Accord d’appui",
-    es: "▶ Acorde de apoyo",
-    it: "▶ Accordo di supporto",
-    pl: "▶ Akord tła",
-    uk: "▶ Акорд фону",
-    ur: "▶ بیکنگ کورڈ",
-    tr: "▶ Eşlik akoru",
-    ar: "▶ تآلف المرافقة"
+  "▶ Begleit-Akkord": {
+    fr: "▶ Accord d’appui",
+    es: "▶ Acorde de apoyo",
+    it: "▶ Accordo di supporto",
+    pl: "▶ Akord tła",
+    uk: "▶ Акорд фону",
+    ur: "▶ بیکنگ کورڈ",
+    tr: "▶ Eşlik akoru",
+    ar: "▶ تآلف المرافقة"
   },
   "Kein bequemer Griff in dieser Stimmung gefunden – tippe Töne frei an.": {
     fr: "Aucun doigté confortable trouvé dans cet accordage — touche librement les cases.",
@@ -4489,7 +4489,7 @@ registerColocatedPhrases({
     es: "Posiciones de",
     it: "Posizioni di",
     pl: "Chwyty jak w",
-    uk: "Аплікатури в",
+    uk: "Грай як у",
     ur: "گرپ کی کی",
     tr: "Basış kalıbı",
     ar: "اعزف بمسكات مقام"
@@ -4575,15 +4575,15 @@ registerColocatedPhrases({
     tr: "Canlı eğri, piyano/koro eşliği ve yarım ses kontrolüyle rehberli nefes, siren ve ses çalışması",
     ar: "تدريب موجّه للتنفس والانزلاق الصوتي والصوت مع منحنى حيّ ومرافقة بيانو/جوقة وتحكم بنصف البُعد"
   },
-  "▶ Singen starten": {
-    fr: "▶ Commencer à chanter",
-    es: "▶ Empezar a cantar",
-    it: "▶ Inizia a cantare",
-    pl: "▶ Rozpocznij śpiew",
-    uk: "▶ Почати спів",
-    ur: "▶ گانا شروع کریں",
-    tr: "▶ Şan çalışmasını başlat",
-    ar: "▶ بدء الغناء"
+  "▶ Singen starten": {
+    fr: "▶ Commencer à chanter",
+    es: "▶ Empezar a cantar",
+    it: "▶ Inizia a cantare",
+    pl: "▶ Rozpocznij śpiew",
+    uk: "▶ Почати спів",
+    ur: "▶ گانا شروع کریں",
+    tr: "▶ Şan çalışmasını başlat",
+    ar: "▶ بدء الغناء"
   },
   "Nochmal singen": {
     fr: "Chanter encore",

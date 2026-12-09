@@ -1545,8 +1545,8 @@ function generateProdToneExercise() {
 }
 
 function formatEqParamsLabel(boostDb, q) {
-  const commaLabel = `+${String(boostDb).replace(".", ",")} dB • Q ${String(q).replace(".", ",")}`;
-  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, pl: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}` });
+  const commaLabel = `+${String(boostDb).replace(".", ",")} dB • Q ${String(q).replace(".", ",")}`;
+  return tr(commaLabel, `+${boostDb} dB • Q ${q}`, { fr: commaLabel, es: commaLabel, it: commaLabel, pl: commaLabel, tr: commaLabel, uk: commaLabel, ur: `+${boostDb} dB • Q ${q}`, ar: `+${boostDb} dB • Q ${q}` });
 }
 
 function generateProdEqNoiseExercise() {
@@ -2014,7 +2014,7 @@ function generateRhythmGrooveExercise() {
     level: lvl,
     grooveKind: "micro",
     microMagMs: microMagMs,
-    keyName: lvl >= 4 ? tr("Profi ±28 ms", "Pro ±28 ms") : tr("Pocket ±55 ms", "Pocket ±55 ms"),
+    keyName: lvl >= 4 ? tr("Profi ±28 ms", "Pro ±28 ms") : tr("Pocket ±55 ms", "Pocket ±55 ms"),
     targetIndex: 0,
     targetItem: { ...targetDef, key: chosenKey, displayMain: targetDef.roman },
     bars: [
@@ -3006,7 +3006,7 @@ function generateNotationSymbolsExercise(levelOverride = null) {
       const itemTxt = getNotationTermText(item.id);
       choiceMeta[item.id] = {
         key: item.id,
-        term: item.term,
+        term: getNotationTermTitle(item),
         abbr: item.abbr,
         svgKey: item.svgKey,
         short: itemTxt.short,
@@ -3024,15 +3024,15 @@ function generateNotationSymbolsExercise(levelOverride = null) {
       termId: entry.id,
       svgKey: entry.svgKey,
       group: entry.group,
-      promptTitle: entry.term,
+      promptTitle: getNotationTermTitle(entry),
       promptAbbr: entry.abbr,
       promptQuestion: useMeaningToSymbol ? targetTxt.short : "",
       choices: allEntries.map(e => e.id),
       symbolChoiceMeta: choiceMeta,
       targetItem: {
         key: entry.id,
-        displayName: useMeaningToSymbol ? `${entry.term} (${entry.abbr})` : targetTxt.short,
-        termLabel: entry.term,
+        displayName: useMeaningToSymbol ? `${getNotationTermTitle(entry)} (${entry.abbr})` : targetTxt.short,
+        termLabel: getNotationTermTitle(entry),
         abbr: entry.abbr,
         shortMeaning: targetTxt.short,
         explanation: targetTxt.desc,
@@ -3069,7 +3069,7 @@ function refreshNotationSymbolExerciseLocalization(ex) {
   const useMeaningToSymbol = ex.promptKind === "meaning-to-symbol";
   ex.promptQuestion = useMeaningToSymbol ? targetTxt.short : "";
   if (ex.targetItem) {
-    ex.targetItem.displayName = useMeaningToSymbol ? `${entry.term} (${entry.abbr})` : targetTxt.short;
+    ex.targetItem.displayName = useMeaningToSymbol ? `${getNotationTermTitle(entry)} (${entry.abbr})` : targetTxt.short;
     ex.targetItem.shortMeaning = targetTxt.short;
     ex.targetItem.explanation = targetTxt.desc;
     ex.targetItem.tip = targetTxt.tip;
@@ -3439,7 +3439,7 @@ function refreshExerciseLocalization(ex) {
     } else {
       const def = getLocalizedRhythmMicroTiming(key);
       if (!def) return;
-      ex.keyName = ex.level >= 4 ? tr("Profi ±28 ms", "Pro ±28 ms") : tr("Pocket ±55 ms", "Pocket ±55 ms");
+      ex.keyName = ex.level >= 4 ? tr("Profi ±28 ms", "Pro ±28 ms") : tr("Pocket ±55 ms", "Pocket ±55 ms");
       Object.assign(ex.targetItem, def, { displayMain: def.roman });
       if (ex.bars?.[0]) {
         ex.bars[0].symbol = def.roman;

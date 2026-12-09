@@ -9,11 +9,11 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "P1",
     name: "Tam birli (Ünison)",
     semitones: 0,
-    ratio: "1 : 1",
-    ratioExplain: "1 : 1 oranı, iki sesin tam olarak aynı hızda titreştiği anlamına gelir. 1. ses bir döngüyü tamamlarken 2. ses de tam bir döngüyü tamamlar: ikisi birebir aynı perdedir.",
+    ratio: "1 : 1",
+    ratioExplain: "1 : 1 oranı, iki sesin tam olarak aynı hızda titreştiği anlamına gelir. 1. ses bir döngüyü tamamlarken 2. ses de tam bir döngüyü tamamlar: ikisi birebir aynı perdedir.",
     category: "pure",
     mood: "Tam kaynaşma, dinginlik, özdeşlik",
-    physics: "İki ses tam olarak aynı frekansı paylaşır (ör. 261,6 Hz ve 261,6 Hz). Ses dalgaları kusursuz bir ünison içinde üst üste biner.",
+    physics: "İki ses tam olarak aynı frekansı paylaşır (ör. 261,6 Hz ve 261,6 Hz). Ses dalgaları kusursuz bir ünison içinde üst üste biner.",
     songsAsc: "«One Note Samba» (tek nota üzerinde giden kıta melodisi), «Thank You for the Music» (ABBA, ilk iki hece)",
     songsDesc: "Ritmik bir motifte tekrarlanan herhangi bir nota (ör. Lady Gaga – «Poker Face» girişi)"
   },
@@ -22,8 +22,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "m2",
     name: "Küçük ikili",
     semitones: 1,
-    ratio: "16 : 15",
-    ratioExplain: "16 : 15 oranı, tiz sesin pes sesten çok az daha hızlı titreştiğini gösterir. İki dalganın tepeleri ancak her 16 döngüde bir (pes seste 15) çakışır; bu da iki ses arasında belirgin bir vuru (dalgalanma) oluşturur.",
+    ratio: "16 : 15",
+    ratioExplain: "16 : 15 oranı, tiz sesin pes sesten çok az daha hızlı titreştiğini gösterir. İki dalganın tepeleri ancak her 16 döngüde bir (pes seste 15) çakışır; bu da iki ses arasında belirgin bir vuru (dalgalanma) oluşturur.",
     category: "tension",
     mood: "Sinsi, gergin, gizemli, itici güç (yeden ses!)",
     physics: "Dalgaların yeniden hizalanması 16 döngü sürer. İki perde iç kulakta birbirine çok yakın düştüğünden belirgin bir akustik sertlik hissedilir.",
@@ -35,8 +35,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "M2",
     name: "Büyük ikili",
     semitones: 2,
-    ratio: "9 : 8",
-    ratioExplain: "9 : 8 oranı, pes sesin 8 titreşiminin tiz sesin 9 titreşimine denk gelmesi demektir. Birbirine bağlı kalacak kadar yakın, ama net bir melodik adım oluşturacak kadar da ayrıktır.",
+    ratio: "9 : 8",
+    ratioExplain: "9 : 8 oranı, pes sesin 8 titreşiminin tiz sesin 9 titreşimine denk gelmesi demektir. Birbirine bağlı kalacak kadar yakın, ama net bir melodik adım oluşturacak kadar da ayrıktır.",
     category: "major",
     mood: "Doğal adım, anlatıcı, açık, melodi başlangıcı",
     physics: "9:8 oranı, iki tam beşliyi üst üste koyup bir oktav inerek doğal olarak elde edilir. Evden dışarı atılan ilk adım gibi tınlar.",
@@ -48,8 +48,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "m3",
     name: "Küçük üçlü",
     semitones: 3,
-    ratio: "6 : 5",
-    ratioExplain: "6 : 5 oranı, pes ses 5 kez titreşirken tiz sesin 6 kez titreştiğini gösterir. Sıcak, yumuşak ve derin bir ifade taşıyan dengeli, kararlı bir orandır.",
+    ratio: "6 : 5",
+    ratioExplain: "6 : 5 oranı, pes ses 5 kez titreşirken tiz sesin 6 kez titreştiğini gösterir. Sıcak, yumuşak ve derin bir ifade taşıyan dengeli, kararlı bir orandır.",
     category: "minor",
     mood: "Samimi, sıcak, melankolik, içe dönük ve duygusal",
     physics: "6:5 oranı oldukça yumuşak (uyumlu) kalır ama büyük üçlüye göre daha dardır: her minör akorun duygusal kalbidir.",
@@ -61,8 +61,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "M3",
     name: "Büyük üçlü",
     semitones: 4,
-    ratio: "5 : 4",
-    ratioExplain: "5 : 4 oranı, tiz sesin 5 döngüsünün kök sesin 4 döngüsüne tam olarak sığması demektir. 5 ve 4 küçük tam sayılar olduğu için iki ses parlak bir majör renkte kaynaşır.",
+    ratio: "5 : 4",
+    ratioExplain: "5 : 4 oranı, tiz sesin 5 döngüsünün kök sesin 4 döngüsüne tam olarak sığması demektir. 5 ve 4 küçük tam sayılar olduğu için iki ses parlak bir majör renkte kaynaşır.",
     category: "major",
     mood: "Parlak, içten, açık, özgüvenli (majör üçlü akorun kalbi)",
     physics: "5:4 oranı, herhangi bir insan sesinin veya çekilen telin doğuşkanlar (armonikler) serisinde çok erken (5. doğuşkan olarak) kendiliğinden ortaya çıkar.",
@@ -74,8 +74,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "P4",
     name: "Tam dörtlü",
     semitones: 5,
-    ratio: "4 : 3",
-    ratioExplain: "4 : 3 oranı, pes ses 3 kez titreşirken tiz sesin 4 kez titreştiğini gösterir. Her 3 dalgada bir iki tepe yeniden kusursuz biçimde hizalanır!",
+    ratio: "4 : 3",
+    ratioExplain: "4 : 3 oranı, pes ses 3 kez titreşirken tiz sesin 4 kez titreştiğini gösterir. Her 3 dalgada bir iki tepe yeniden kusursuz biçimde hizalanır!",
     category: "pure",
     mood: "Çağrı, görkemli, fanfar, geniş açık alan",
     physics: "Oktav içinde tam beşlinin çevrimi olan dörtlünün net bir 4:3 oranı vardır. Tek başına çok kararlıdır; bir bas sesinin üzerinde çoğu zaman üçlüye inmeyi ister.",
@@ -87,8 +87,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "TT",
     name: "Triton (Artık 4'lü / Eksik 5'li)",
     semitones: 6,
-    ratio: "yaklaşık 45 : 32",
-    ratioExplain: "45 : 32 oranı, iki dalganın ortak bir nokta bulmakta zorlandığını gösterir: ancak 32 ve 45 döngü sonra yeniden hizalanırlar. Kulak bu sürekli kesişmeyi elektrikli bir gerilim olarak algılar!",
+    ratio: "yaklaşık 45 : 32",
+    ratioExplain: "45 : 32 oranı, iki dalganın ortak bir nokta bulmakta zorlandığını gösterir: ancak 32 ve 45 döngü sonra yeniden hizalanırlar. Kulak bu sürekli kesişmeyi elektrikli bir gerilim olarak algılar!",
     category: "tension",
     mood: "Askıda, gizemli, elektrikli, çözülmemiş",
     physics: "Oktavı tam ortadan ikiye böler (6 yarım ton). Basit bir ortak katı olmadığı için kendine özgü bir armonik sürtünme yaratır: dominant (V7) akorunun iç motorudur.",
@@ -100,8 +100,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "P5",
     name: "Tam beşli",
     semitones: 7,
-    ratio: "3 : 2",
-    ratioExplain: "3 : 2 oranı, tiz sesin kök sesten tam bir buçuk kat (1,5×) daha hızlı titreştiğini gösterir. İki uzun dalga, üç kısa dalgayı hiç dalgalanma olmadan sarar: saf kararlılık!",
+    ratio: "3 : 2",
+    ratioExplain: "3 : 2 oranı, tiz sesin kök sesten tam bir buçuk kat (1,5×) daha hızlı titreştiğini gösterir. İki uzun dalga, üç kısa dalgayı hiç dalgalanma olmadan sarar: saf kararlılık!",
     category: "pure",
     mood: "Kahramanca, güçlü, sağlam, berrak (power chord'ların iskeleti)",
     physics: "Oktavdan hemen sonra 3:2, müzikteki en basit frekans oranıdır. Bu yüzden yoğun distorsiyonlu bir elektro gitarda bile beşliler tertemiz ve net duyulur.",
@@ -113,8 +113,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "m6",
     name: "Küçük altılı",
     semitones: 8,
-    ratio: "8 : 5",
-    ratioExplain: "8 : 5 oranı, kök sesin 5 döngüsünün tiz sesin 8 döngüsüne karşılık geldiğini gösterir. Hareket geniş, lirik ve tatlı bir nostaljiyle örtülü duyulur.",
+    ratio: "8 : 5",
+    ratioExplain: "8 : 5 oranı, kök sesin 5 döngüsünün tiz sesin 8 döngüsüne karşılık geldiğini gösterir. Hareket geniş, lirik ve tatlı bir nostaljiyle örtülü duyulur.",
     category: "minor",
     mood: "Nostaljik, dramatik, tatlı-acı, sinematik",
     physics: "Büyük üçlünün çevrimidir (8:5). Geniş bir melodik açılımı minörün yumuşaklığıyla birleştirir.",
@@ -126,8 +126,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "M6",
     name: "Büyük altılı",
     semitones: 9,
-    ratio: "5 : 3",
-    ratioExplain: "5 : 3 oranı, kök ses 3 kez titreşirken tiz sesin 5 kez titreştiğini gösterir. Bu küçük tam sayılar, bu geniş atlayışa sıcak ve çok şarkısal bir karakter kazandırır.",
+    ratio: "5 : 3",
+    ratioExplain: "5 : 3 oranı, kök ses 3 kez titreşirken tiz sesin 5 kez titreştiğini gösterir. Bu küçük tam sayılar, bu geniş atlayışa sıcak ve çok şarkısal bir karakter kazandırır.",
     category: "major",
     mood: "Işıltılı, cömert, pastoral, kucaklayıcı",
     physics: "Küçük üçlüyle (çevrimi) yakından akraba olan 5:3 oranı akıcı, lirik ve söylemesi son derece doğaldır.",
@@ -139,8 +139,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "m7",
     name: "Küçük yedili",
     semitones: 10,
-    ratio: "16 : 9",
-    ratioExplain: "16 : 9 (veya doğal doğuşkanlar serisinde 7 : 4) oktavın iki katına (2:1) bir adım kala durur. Bu küçük fark blues, soul ve funk'a o rahat, çekici havasını verir.",
+    ratio: "16 : 9",
+    ratioExplain: "16 : 9 (veya doğal doğuşkanlar serisinde 7 : 4) oktavın iki katına (2:1) bir adım kala durur. Bu küçük fark blues, soul ve funk'a o rahat, çekici havasını verir.",
     category: "tension",
     mood: "Blues'vari, rahat, soul, yumuşakça aşağı çekilen",
     physics: "7. doğuşkan (7:4) olarak doğal biçimde ortaya çıkar. Sert duyulmak yerine katılığı yumuşatır ve dominant yedili akorları ileriye doğru iter.",
@@ -152,8 +152,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "M7",
     name: "Büyük yedili",
     semitones: 11,
-    ratio: "15 : 8",
-    ratioExplain: "15 : 8, 16 : 8'e (yani 2:1 oktava!) yalnızca bir yarım ton uzaklıktadır. İki ses oktavda tam birleşmeden birbirine sürtündüğü için aralık ince ve zarif bir gerilimle parıldar.",
+    ratio: "15 : 8",
+    ratioExplain: "15 : 8, 16 : 8'e (yani 2:1 oktava!) yalnızca bir yarım ton uzaklıktadır. İki ses oktavda tam birleşmeden birbirine sürtündüğü için aralık ince ve zarif bir gerilimle parıldar.",
     category: "tension",
     mood: "Düşsel ve kadifemsi (Maj7 akorunda) ya da keskin ve gergin (tek başına)",
     physics: "Oktavın bir yarım ton altındadır (15:8). Basa karşı çıplak çalındığında canlı bir sürtünme yaratır; ama majör üçlü akorla sarıldığında (Cmaj7) saf bir caz zarafetine dönüşür.",
@@ -165,8 +165,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "P8",
     name: "Tam sekizli (Oktav)",
     semitones: 12,
-    ratio: "2 : 1",
-    ratioExplain: "2 : 1 oranı, tiz sesin pes sesten tam iki kat daha hızlı titreştiği (dalga boyunun yarıya indiği) anlamına gelir. Her uzun dalga iki kısa dalgayı tertemiz içine alır: neredeyse tek bir ses gibi kaynaşırlar!",
+    ratio: "2 : 1",
+    ratioExplain: "2 : 1 oranı, tiz sesin pes sesten tam iki kat daha hızlı titreştiği (dalga boyunun yarıya indiği) anlamına gelir. Her uzun dalga iki kısa dalgayı tertemiz içine alır: neredeyse tek bir ses gibi kaynaşırlar!",
     category: "pure",
     mood: "Genişlik, berraklık, dolgunluk: aynı notanın bir üst katı",
     physics: "Frekansın tam iki katına çıkmasıdır (2:1). Kadınlar ve erkekler ya da yetişkinler ve çocuklar «aynı» melodiyi söylediğinde bunu kendiliğinden bir oktav arayla söylerler.",
@@ -178,8 +178,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "m9",
     name: "Küçük dokuzlu",
     semitones: 13,
-    ratio: "32 : 15",
-    ratioExplain: "32 : 15 oranı, tiz sesin kök sesin iki katından biraz daha hızlı titreştiğini gösterir (oktav + küçük ikili). Bu gergin oran yoğun ve yakıcı bir armonik keskinlik yaratır.",
+    ratio: "32 : 15",
+    ratioExplain: "32 : 15 oranı, tiz sesin kök sesin iki katından biraz daha hızlı titreştiğini gösterir (oktav + küçük ikili). Bu gergin oran yoğun ve yakıcı bir armonik keskinlik yaratır.",
     category: "tension",
     mood: "Egzotik, dramatik, yüksek gerilimli (flamenko ve altere caz)",
     physics: "Bir oktav artı bir yarım ton. Oktav mesafesi küçük ikilinin yakın sertliğini bir miktar yumuşatır ama o keskin karakterini aynen korur.",
@@ -191,8 +191,8 @@ const INTERVAL_ENCYCLOPEDIA_TR = [
     symbol: "M9",
     name: "Büyük dokuzlu",
     semitones: 14,
-    ratio: "9 : 4",
-    ratioExplain: "9 : 4 oranı, kök ses 4 kez titreşirken tiz sesin 9 döngü tamamlaması (iki kattan fazla) demektir. Bu geniş açıklık ferah, parlak ve modern bir renk kazandırır.",
+    ratio: "9 : 4",
+    ratioExplain: "9 : 4 oranı, kök ses 4 kez titreşirken tiz sesin 9 döngü tamamlaması (iki kattan fazla) demektir. Bu geniş açıklık ferah, parlak ve modern bir renk kazandırır.",
     category: "major",
     mood: "Ferah, modern, havada süzülen ve ipeksi (pop ve neo-soul)",
     physics: "Bir oktav artı bir büyük ikili (veya üst üste iki beşli: Do → Sol → Re). add9 ve maj9 akorlarına ışıltılı bir genişlik verir.",
@@ -699,7 +699,7 @@ const KNOWLEDGE_ARTICLES_TR = [
         <div class="article-highlight-box">
           <h4>Hemen dene: Kulağın bağlamı zaten hissediyor</h4>
           <p>İster Do majör ister Fa majör olsun, bir tonalite kurulduğu anda dominantın (<strong>V</strong>) çekimini ve toniğe (<strong>I</strong>) dönmenin verdiği rahatlamayı doğal olarak hissedersin:</p>
-          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Tam kadansı dinle (I – IV – V7 – I)</button>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Tam kadansı dinle (I – IV – V7 – I)</button>
         </div>
 
         <h3>Düzenli ilerlemek (10 dakikalık rutin)</h3>
@@ -780,16 +780,16 @@ const KNOWLEDGE_ARTICLES_TR = [
           <h4>Ses deneyi: Teori olmadan zıtlıkları dinle</h4>
           <p>On saniyeliğine teoriyi unut ve her çiftte hangi <strong>somut hissin</strong> ortaya çıktığına dikkat et:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-dense">▶ Sıkı &amp; yoğun</button>
-            <button class="btn-tool" data-play-custom="talk-open">▶ Geniş &amp; ferah</button>
+            <button class="btn-tool" data-play-custom="talk-dense">▶ Sıkı &amp; yoğun</button>
+            <button class="btn-tool" data-play-custom="talk-open">▶ Geniş &amp; ferah</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-warm">▶ Sıcak &amp; kadifemsi</button>
-            <button class="btn-tool" data-play-custom="talk-sharp">▶ Parlak &amp; keskin</button>
+            <button class="btn-tool" data-play-custom="talk-warm">▶ Sıcak &amp; kadifemsi</button>
+            <button class="btn-tool" data-play-custom="talk-sharp">▶ Parlak &amp; keskin</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="talk-drive">▶ İleri iten</button>
-            <button class="btn-tool" data-play-custom="talk-float">▶ Süzülen &amp; askıda</button>
+            <button class="btn-tool" data-play-custom="talk-drive">▶ İleri iten</button>
+            <button class="btn-tool" data-play-custom="talk-float">▶ Süzülen &amp; askıda</button>
           </div>
         </div>
 
@@ -907,7 +907,7 @@ const KNOWLEDGE_ARTICLES_TR = [
         <div class="article-highlight-box">
           <h4>Formülü hemen dinle (Do majörde: C – G – Am – F):</h4>
           <p>Duygu renginin ölçü ölçü nasıl değiştiğine dikkat et:</p>
-          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Popun 4 akorunu dinle (I – V – vi – IV)</button>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Popun 4 akorunu dinle (I – V – vi – IV)</button>
         </div>
 
         <h3>Bu dört ölçüde gizlenen psikoloji</h3>
@@ -931,7 +931,7 @@ const KNOWLEDGE_ARTICLES_TR = [
           <p>
             Pek çok prodüktör birebir aynı dört akoru korur ama döngüyü 3. akordan (ilgili minörden: <strong>vi – IV – I – V</strong>) başlatır. Yürüyüş bir anda daha koyu, melankolik ve yoğun bir hale bürünür (Linkin Park – <em>Numb</em> veya <em>Save Tonight</em> gibi):
           </p>
-          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Minör başlangıçla karşılaştır (vi – IV – I – V)</button>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Minör başlangıçla karşılaştır (vi – IV – I – V)</button>
         </div>
       </div>
     `
@@ -956,8 +956,8 @@ const KNOWLEDGE_ARTICLES_TR = [
           Majör dizide 7. dereceyi (Do majörde <strong>Si</strong>) üst tonikten (<strong>Do</strong>) yalnızca tek bir yarım ton ayırır. Do dizisini Si'ye kadar çal ve orada dur: kulağın son notayı resmen talep eder:
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Si'de duran dizi (çözülmemiş!)</button>
-          <button class="btn-tool" data-play-custom="leading-tone">▶ Si → Do çözümünü dinle</button>
+          <button class="btn-tool" data-play-custom="scale-unresolved">▶ Si'de duran dizi (çözülmemiş!)</button>
+          <button class="btn-tool" data-play-custom="leading-tone">▶ Si → Do çözümünü dinle</button>
         </div>
 
         <h3>2. Triton kıskacı (V7 → I)</h3>
@@ -971,7 +971,7 @@ const KNOWLEDGE_ARTICLES_TR = [
         <div class="article-highlight-box">
           <h4>İki yönlendirici sesin içe doğru nasıl kapandığını dinle:</h4>
           <p>Önce Fa ve Si canlı bir gerilimle birlikte titreşir, ardından Mi ve Do üzerinde kapanır (saf rahatlama):</p>
-          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Triton çözümü (Fa+Si → Mi+Do)</button>
+          <button class="btn-tool" data-play-custom="tritone-collapse">▶ Triton çözümü (Fa+Si → Mi+Do)</button>
         </div>
       </div>
     `
@@ -999,8 +999,8 @@ const KNOWLEDGE_ARTICLES_TR = [
         <div class="article-highlight-box">
           <h4>Doğrudan karşılaştırmayı dinle:</h4>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="plagal-major">▶ Klasik: C – F – C</button>
-            <button class="btn-tool" data-play-custom="plagal-minor">▶ Minör dokunuş: C – F – Fm – C</button>
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Klasik: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Minör dokunuş: C – F – Fm – C</button>
           </div>
         </div>
 
@@ -1034,8 +1034,8 @@ const KNOWLEDGE_ARTICLES_TR = [
           <h4>Hızlı test: Gerilim çözüm ister</h4>
           <p>Önce durağan bir konsonansı, ardından eve çözülen askılı bir sürtünmeyi dinle:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-progression="I,I,I">▶ Yalnızca saf konsonans (durağan)</button>
-            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Sürtünme → çözülme</button>
+            <button class="btn-tool" data-play-progression="I,I,I">▶ Yalnızca saf konsonans (durağan)</button>
+            <button class="btn-tool" data-play-progression="I,IV,Vsus4,V7,I">▶ Sürtünme → çözülme</button>
           </div>
         </div>
 
@@ -1053,9 +1053,9 @@ const KNOWLEDGE_ARTICLES_TR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill sage" style="width:96%"></div></div>
             <div class="spectrum-sub">Oktav (2:1), tam beşli (3:2) ve tam dörtlü (4:3): tek bir ses gibi duyulacak kadar saf ve kenetli; power chord'lar, dem sesleri ve final kadansları için biçilmiş kaftan.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="P8">▶ Oktav (2:1)</button>
-              <button class="btn-tool" data-play-interval-harm="P5">▶ Beşli (3:2)</button>
-              <button class="btn-tool" data-play-interval-harm="P4">▶ Dörtlü (4:3)</button>
+              <button class="btn-tool" data-play-interval-harm="P8">▶ Oktav (2:1)</button>
+              <button class="btn-tool" data-play-interval-harm="P5">▶ Beşli (3:2)</button>
+              <button class="btn-tool" data-play-interval-harm="P4">▶ Dörtlü (4:3)</button>
             </div>
           </div>
 
@@ -1067,9 +1067,9 @@ const KNOWLEDGE_ARTICLES_TR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill lilac" style="width:74%"></div></div>
             <div class="spectrum-sub">Büyük ve küçük üçlüler ile altılılar: majör veya minör bir duygu yayacak kadar ayrık. İlginç bilgi: Orta Çağ'da üçlüler hâlâ disonans sayılıyordu; Rönesans onları armoninin kalbine yerleştirdi!</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M3">▶ Büyük 3'lü (5:4)</button>
-              <button class="btn-tool" data-play-interval-harm="m3">▶ Küçük 3'lü (6:5)</button>
-              <button class="btn-tool" data-play-interval-harm="M6">▶ Büyük 6'lı (5:3)</button>
+              <button class="btn-tool" data-play-interval-harm="M3">▶ Büyük 3'lü (5:4)</button>
+              <button class="btn-tool" data-play-interval-harm="m3">▶ Küçük 3'lü (6:5)</button>
+              <button class="btn-tool" data-play-interval-harm="M6">▶ Büyük 6'lı (5:3)</button>
             </div>
           </div>
 
@@ -1081,8 +1081,8 @@ const KNOWLEDGE_ARTICLES_TR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill peach" style="width:45%"></div></div>
             <div class="spectrum-sub">Büyük ikili ve küçük yedili esnek, hareketli bir sürtünme sunar: blues, soul R&amp;B ve cazın yedili akorlarında vazgeçilmezdir.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="M2">▶ Büyük 2'li (9:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m7">▶ Küçük 7'li (16:9)</button>
+              <button class="btn-tool" data-play-interval-harm="M2">▶ Büyük 2'li (9:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m7">▶ Küçük 7'li (16:9)</button>
             </div>
           </div>
 
@@ -1094,9 +1094,9 @@ const KNOWLEDGE_ARTICLES_TR = [
             <div class="spectrum-bar-track"><div class="spectrum-bar-fill red" style="width:20%"></div></div>
             <div class="spectrum-sub">Küçük ikili, büyük yedili ve triton hızlı vurularla çarpışır: «Jaws» filmindeki köpekbalığı ya da toniğe doğru gerilmiş bir yeden ses gibi.</div>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-interval-harm="TT">▶ Triton (45:32)</button>
-              <button class="btn-tool" data-play-interval-harm="M7">▶ Büyük 7'li (15:8)</button>
-              <button class="btn-tool" data-play-interval-harm="m2">▶ Küçük 2'li (16:15)</button>
+              <button class="btn-tool" data-play-interval-harm="TT">▶ Triton (45:32)</button>
+              <button class="btn-tool" data-play-interval-harm="M7">▶ Büyük 7'li (15:8)</button>
+              <button class="btn-tool" data-play-interval-harm="m2">▶ Küçük 2'li (16:15)</button>
             </div>
           </div>
         </div>
@@ -1104,7 +1104,7 @@ const KNOWLEDGE_ARTICLES_TR = [
         <h3>2. Kulağının içinde biyolojik olarak neler oluyor?</h3>
         <ul class="article-steps-list">
           <li><strong>Kritik bant (koklea):</strong> İç kulaktaki baziler zar üzerinde frekans algılayıcıları sırayla dizilidir. İki ses Hz cinsinden yaklaşık %15–20'den daha fazla yaklaştığında aynı tüy hücrelerini eşzamanlı uyarır ve bir «pürüzlülük / sertlik» hissi doğar.</li>
-          <li><strong>Pes bölge tuzağı (Lower Interval Limit):</strong> Düşük frekanslarda hertz değerleri birbirine çok yakındır! <code>Do2</code> (65 Hz) ile <code>Mi2</code> (82 Hz) arasında sadece 17 Hz vardır: normalde «yumuşak» olan büyük üçlü aynı kritik bandı doldurur ve çamurlu duyulur. Onu orta bölgeye taşı (<code>Do4 + Mi4</code>, 67 Hz fark) — anında açılır!</li>
+          <li><strong>Pes bölge tuzağı (Lower Interval Limit):</strong> Düşük frekanslarda hertz değerleri birbirine çok yakındır! <code>Do2</code> (65 Hz) ile <code>Mi2</code> (82 Hz) arasında sadece 17 Hz vardır: normalde «yumuşak» olan büyük üçlü aynı kritik bandı doldurur ve çamurlu duyulur. Onu orta bölgeye taşı (<code>Do4 + Mi4</code>, 67 Hz fark) — anında açılır!</li>
           <li><strong>Sürtünen doğuşkanlar (Helmholtz etkisi):</strong> Her doğal nota kendinden daha tiz doğuşkanlar taşır. <code>Do4 + Si4</code> (büyük 7'li) içinde Do4'ün 2. doğuşkanı <code>Do5</code>'tir: yani <code>Si4</code>'ün yalnızca bir yarım ton üstünde!</li>
         </ul>
 
@@ -1112,14 +1112,14 @@ const KNOWLEDGE_ARTICLES_TR = [
           <div class="k-compare-box is-peach">
             <h5>Dar &amp; bulanık (pes bölge)</h5>
             <p>İki perde kulağın aynı kritik bandına sıkışır:</p>
-            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Pes büyük 3'lü (Do2+Mi2)</button>
-            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Pes küçük 2'li (Do2+Re♭2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,82.41" data-osc="triangle" data-dur="1.8">▶ Pes büyük 3'lü (Do2+Mi2)</button>
+            <button class="btn-tool" data-play-freqs="65.41,69.30" data-osc="triangle" data-dur="1.8">▶ Pes küçük 2'li (Do2+Re♭2)</button>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Açık &amp; berrak (orta bölge / geniş)</h5>
             <p>Aynı aralık yukarı taşındığında ya da açıldığında kristal gibi netleşir:</p>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Orta büyük 3'lü (Do4+Mi4)</button>
-            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Geniş bileşik aralık (Do3+Re♭5)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="triangle" data-dur="1.8">▶ Orta büyük 3'lü (Do4+Mi4)</button>
+            <button class="btn-tool" data-play-freqs="130.81,554.37" data-osc="triangle" data-dur="1.8">▶ Geniş bileşik aralık (Do3+Re♭5)</button>
           </div>
         </div>
 
@@ -1129,11 +1129,11 @@ const KNOWLEDGE_ARTICLES_TR = [
         </p>
 
         <div class="article-highlight-box">
-          <h4>Deney: Büyük yedili Do + Si (15 : 8)</h4>
+          <h4>Deney: Büyük yedili Do + Si (15 : 8)</h4>
           <p>Çıplak halde <strong>Do4 + Si4</strong> sertçe sürtünür. Araya Mi4 ve Sol4 eklediğinde (<strong>Cmaj7</strong>) kulağın doğuşkan desteğini algılar ve sürtünme altın gibi bir caz yumuşaklığına dönüşür.</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="isol-maj7">▶ Tek başına: Do4 + Si4</button>
-            <button class="btn-tool" data-play-custom="chord-maj7">▶ Bağlamda: Cmaj7 (Do–Mi–Sol–Si)</button>
+            <button class="btn-tool" data-play-custom="isol-maj7">▶ Tek başına: Do4 + Si4</button>
+            <button class="btn-tool" data-play-custom="chord-maj7">▶ Bağlamda: Cmaj7 (Do–Mi–Sol–Si)</button>
           </div>
         </div>
       </div>
@@ -1160,63 +1160,63 @@ const KNOWLEDGE_ARTICLES_TR = [
               <strong>Küçük ikili (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
               <span>Jaws / Pembe Panter</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m2">▶ Dinle</button>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Dinle</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Büyük ikili (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
               <span>Frère Jacques / İyi ki Doğdun (Happy Birthday)</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M2">▶ Dinle</button>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Dinle</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Küçük üçlü (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
               <span>Seven Nation Army / Greensleeves</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="m3">▶ Dinle</button>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Dinle</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Büyük üçlü (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
               <span>When the Saints / Morning Has Broken</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M3">▶ Dinle</button>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Dinle</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Tam dörtlü (P4)</strong>
               <span>La Marseillaise / Harry Potter / Düğün Marşı</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P4">▶ Dinle</button>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Dinle</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Triton (TT)</strong>
               <span>The Simpsons («The Simp-sons») / Maria</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="TT">▶ Dinle</button>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Dinle</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Tam beşli (P5)</strong>
               <span>Star Wars / Daha Dün Annemizin (Twinkle, Twinkle)</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P5">▶ Dinle</button>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Dinle</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Büyük altılı (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
               <span>My Bonnie Lies Over the Ocean</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="M6">▶ Dinle</button>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Dinle</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Tam sekizli / Oktav (P8)</strong>
               <span>Somewhere Over the Rainbow</span>
             </div>
-            <button class="btn-tool" data-play-interval-mel="P8">▶ Dinle</button>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Dinle</button>
           </div>
         </div>
       </div>
@@ -1246,8 +1246,8 @@ const KNOWLEDGE_ARTICLES_TR = [
           <h4>Anahtar deney: İki farklı rolde aynı Mi4</h4>
           <p>Aynı hedef <strong>Mi4</strong> notasını iki kez dinle: önce Do majör akorunun ardından (sakin dinginlik), sonra Fa majör akorunun ardından (acil çekim):</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="context-c">▶ Do majörde Mi4 (rahat Mi)</button>
-            <button class="btn-tool" data-play-custom="context-f">▶ Fa majörde Mi4 (yeden ses Ti)</button>
+            <button class="btn-tool" data-play-custom="context-c">▶ Do majörde Mi4 (rahat Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ Fa majörde Mi4 (yeden ses Ti)</button>
           </div>
         </div>
 
@@ -1292,8 +1292,8 @@ const KNOWLEDGE_ARTICLES_TR = [
           <h4>Ses karşılaştırması: Saf akor vs. tampere piyano (12-TET)</h4>
           <p>Önce akustik olarak saf majör üçlü akoru (<code>4:5:6</code>: beşli <code>3:2</code>, üçlü <code>5:4</code>), hemen ardından eşit tampere sistemdeki (12-TET) aynı Do majör akorunu dinle. Tampere üçlüdeki hafif titreşimi fark et!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Saf akor (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Eşit tampere 12-TET</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Saf akor (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Eşit tampere 12-TET</button>
           </div>
         </div>
 
@@ -1331,11 +1331,11 @@ const KNOWLEDGE_ARTICLES_TR = [
 
         <div class="article-highlight-box">
           <h4>Mikrotonal laboratuvar: üç üçlü karşılaştırması (Rast &amp; Bayatî)</h4>
-          <p>Aynı karar sesi üzerinde Batı büyük üçlüsünü (<code>400 ct</code>), nötr üçlüyü (<code>350 ct</code>) ve küçük üçlüyü (<code>300 ct</code>) karşılaştır; ardından <strong>Rast</strong> seyri ve <strong>Bayatî</strong> çeşnisini dinle:</p>
+          <p>Aynı karar sesi üzerinde Batı büyük üçlüsünü (<code>400 ct</code>), nötr üçlüyü (<code>350 ct</code>) ve küçük üçlüyü (<code>300 ct</code>) karşılaştır; ardından <strong>Rast</strong> seyri ve <strong>Bayatî</strong> çeşnisini dinle:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Majör vs. nötr vs. minör</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Rast (350 &amp; 1050 ct)</button>
-            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Bayatî (150 ct perdesi)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-contrast">▶ Majör vs. nötr vs. minör</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-rast">▶ Rast (350 &amp; 1050 ct)</button>
+            <button class="btn-tool" data-play-custom="culture-maqam-bayati">▶ Bayatî (150 ct perdesi)</button>
           </div>
         </div>
 
@@ -1354,13 +1354,13 @@ const KNOWLEDGE_ARTICLES_TR = [
           <h4>Dinleme örneği: Tanpura demi (Sa–Pa) üzerinde Raga Bhairav</h4>
           <p>Çok pes ikinci dereceye (<code>Ati-Komal Re</code>) ve sonunda <code>Sa</code> üzerindeki dinginliğe doğru gevşemeye dikkat et:</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (tanpura + 22 şruti entonasyonu)</button>
+            <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (tanpura + 22 şruti entonasyonu)</button>
           </div>
         </div>
 
         <h3>5. Endonezya (Cava &amp; Bali): gamelan, sléndro, pélog &amp; ombak dalgası</h3>
         <p>
-          Çok az gelenek Batı alışkanlıklarımızı Cava ve Bali'nin büyük bronz <strong>gamelan</strong> orkestraları kadar sarsar. Burada evrensel bir <code>La = 440 Hz</code> standardı yoktur: <strong>her gamelan topluluğunun kendine özgü, özenle korunan bir akordu vardır</strong>; bu yüzden iki farklı topluluk genellikle birlikte çalamaz.
+          Çok az gelenek Batı alışkanlıklarımızı Cava ve Bali'nin büyük bronz <strong>gamelan</strong> orkestraları kadar sarsar. Burada evrensel bir <code>La = 440 Hz</code> standardı yoktur: <strong>her gamelan topluluğunun kendine özgü, özenle korunan bir akordu vardır</strong>; bu yüzden iki farklı topluluk genellikle birlikte çalamaz.
         </p>
 
         <div class="k-compare-grid">
@@ -1370,13 +1370,13 @@ const KNOWLEDGE_ARTICLES_TR = [
           </div>
           <div class="k-compare-box is-peach">
             <h5>Pélog &amp; ombak («deniz dalgası»)</h5>
-            <p><strong>Pélog</strong>, zengin zıtlıklı pentatonik modların türetildiği 7 asimetrik basamak sunar. Bali'de metalofonlar çiftler halinde çalışır: biri hafifçe pes (<em>pengumbang</em>), ikizi ise yaklaşık <strong>5–8 Hz</strong> daha tiz (<em>pengisep</em>). Birlikte vurulduğunda <strong>ombak</strong> («dalga») doğar: orkestranın akustik ruhu olarak özellikle aranan, nefes alan parıltılı bir vuru.</p>
+            <p><strong>Pélog</strong>, zengin zıtlıklı pentatonik modların türetildiği 7 asimetrik basamak sunar. Bali'de metalofonlar çiftler halinde çalışır: biri hafifçe pes (<em>pengumbang</em>), ikizi ise yaklaşık <strong>5–8 Hz</strong> daha tiz (<em>pengisep</em>). Birlikte vurulduğunda <strong>ombak</strong> («dalga») doğar: orkestranın akustik ruhu olarak özellikle aranan, nefes alan parıltılı bir vuru.</p>
           </div>
         </div>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro dizisi (~240 ct eşit aralıklı)</button>
-          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Bali ombak parıltısı (~7 Hz)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-slendro">▶ Sléndro dizisi (~240 ct eşit aralıklı)</button>
+          <button class="btn-tool" data-play-custom="culture-gamelan-ombak">▶ Bali ombak parıltısı (~7 Hz)</button>
         </div>
 
         <h3>6. Sahra Altı Afrika &amp; Doğu Asya: poliritim, blue notes ve sessizlik</h3>
@@ -1387,7 +1387,7 @@ const KNOWLEDGE_ARTICLES_TR = [
         </ul>
 
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8 çan kalıbı + 4'e karşı 3 poliritim</button>
+          <button class="btn-tool" data-play-custom="culture-westafrica-poly">▶ 12/8 çan kalıbı + 4'e karşı 3 poliritim</button>
         </div>
 
         <h3>7. Dört küresel karşılaştırma ekseni — ve kulağının kazancı</h3>
@@ -1395,7 +1395,7 @@ const KNOWLEDGE_ARTICLES_TR = [
           <div class="song-cheat-row">
             <div>
               <strong>1. Dizi &amp; akort</strong>
-              <span>Batı: 100 sentlik 12 sabit adım (12-TET). Dünya: 5 sesli sléndro (~240 ct), 22 şruti, 53 komalı makam veya akışkan vokal merkezleri.</span>
+              <span>Batı: 100 sentlik 12 sabit adım (12-TET). Dünya: 5 sesli sléndro (~240 ct), 22 şruti, 53 komalı makam veya akışkan vokal merkezleri.</span>
             </div>
           </div>
           <div class="song-cheat-row">
@@ -1470,7 +1470,7 @@ const KNOWLEDGE_ARTICLES_TR = [
             <li><strong>Bemollerde (♭):</strong> <em>Sondan bir önceki bemol</em> doğrudan majör tonun adını verir! (Örnek: 3 bemol = Si♭, <strong>Mi♭</strong>, La♭ → <strong>Mi♭ majör</strong>. Sadece 1♭ = <strong>Fa majör</strong> ayrıca akılda tutulur).</li>
             <li><strong>İlgili minörü bulmak:</strong> Majör tonikten <strong>bir küçük üçlü (3 yarım ton)</strong> aşağı in (Do majör → La minör, Sol majör → Mi minör).</li>
           </ul>
-          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Etkileşimli Beşliler Çemberini aç</button>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Etkileşimli Beşliler Çemberini aç</button>
         </div>
 
         <h3>2. Dizek üzerindeki dayanak noktaları: Sol, Fa ve Do anahtarları</h3>
@@ -1514,28 +1514,28 @@ const KNOWLEDGE_ARTICLES_TR = [
               <strong>Küçük ikili (1 yt) &amp; büyük ikili (2 yt)</strong>
               <span>• <strong>Küçük 2'li:</strong> Çıkıcı <em>Jaws</em> / inici <em>Für Elise</em>.<br>• <strong>Büyük 2'li:</strong> <em>Frère Jacques</em> (ilk iki nota: Do–Re) veya <em>İyi ki Doğdun</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="1">▶ Küçük 2'li</button>
+            <button class="btn-tool" data-play-int-asc="1">▶ Küçük 2'li</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Küçük üçlü (3 yt) &amp; büyük üçlü (4 yt)</strong>
               <span>• <strong>Küçük 3'lü:</strong> Çıkıcı <em>Greensleeves</em> veya <em>Brahms Ninnisi</em> / inici <em>Guguk kuşu</em> veya <em>Hey Jude</em>.<br>• <strong>Büyük 3'lü:</strong> Çıkıcı <em>Oh When the Saints</em> / inici <em>Summertime</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="4">▶ Büyük 3'lü</button>
+            <button class="btn-tool" data-play-int-asc="4">▶ Büyük 3'lü</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Tam dörtlü (5 yt) &amp; triton (6 yt)</strong>
               <span>• <strong>Tam 4'lü:</strong> <em>La Marseillaise</em> veya <em>Düğün Marşı</em>.<br>• <strong>Triton (Artık 4'lü / Eksik 5'li):</strong> <em>The Simpsons</em> veya <em>Maria (West Side Story)</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="6">▶ Triton</button>
+            <button class="btn-tool" data-play-int-asc="6">▶ Triton</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>Tam beşli (7 yt), büyük altılı (9 yt) &amp; oktav (12 yt)</strong>
               <span>• <strong>Tam 5'li:</strong> <em>Star Wars</em> veya <em>Daha Dün Annemizin (Do → Sol)</em>.<br>• <strong>Büyük 6'lı:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav:</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
-            <button class="btn-tool" data-play-int-asc="7">▶ Beşli</button>
+            <button class="btn-tool" data-play-int-asc="7">▶ Beşli</button>
           </div>
         </div>
 
@@ -1611,14 +1611,14 @@ const KNOWLEDGE_ARTICLES_TR = [
               <strong>1 · 4 · 5 — Üç majör akor (Tonik, Subdominant, Dominant)</strong>
               <span>Ek sembol gerekmez: Do majörde bunlar <strong>C (1)</strong>, <strong>F (4)</strong> ve <strong>G (5)</strong>'tir.</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
+            <button class="btn-tool" data-play-progression="I,IV,I,V">▶ 1 – 4 – 1 – 5</button>
           </div>
           <div class="song-cheat-row">
             <div>
               <strong>2- · 3- · 6- — Üç minör akor</strong>
               <span>Bir tire (<strong>-</strong>) veya <strong>m</strong> minör gösterir: Do majörde <strong>Dm (2-)</strong>, <strong>Em (3-)</strong> ve <strong>Am (6-)</strong>.</span>
             </div>
-            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
+            <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ 1 – 5 – 6- – 4</button>
           </div>
           <div class="song-cheat-row">
             <div>
@@ -1685,8 +1685,8 @@ const KNOWLEDGE_ARTICLES_TR = [
           <p>
             12 tonun hepsini keşfetmek ve her dereceyi dinlemek için <strong>Nashville Sayı Sistemi aracını</strong> aç; ya da gerçek ton, perde ve akor şekillerini dönüştürmek için özel <strong>Kapo Çeviriciyi</strong> kullan:
           </p>
-          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Nashville aracını aç</button>
-          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Kapo çeviriciyi aç</button>
+          <button class="btn-tool" type="button" data-open-nashville-tool="1">▶ Nashville aracını aç</button>
+          <button class="btn-tool" type="button" data-open-capo-tool="1">▶ Kapo çeviriciyi aç</button>
         </div>
       </div>
     `
@@ -1752,8 +1752,8 @@ const KNOWLEDGE_ARTICLES_TR = [
           <h4>Dinleme testi: klasik bir karıştırma</h4>
           <p>Küçük ve büyük altılı arasında yalnızca yarım ses fark vardır. İkisini art arda dinle ve renge dikkat et: yumuşak ve özlemli mi – yoksa açık ve parlak mı?</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-int-asc="8">▶ Küçük altılı</button>
-            <button class="btn-tool" data-play-int-asc="9">▶ Büyük altılı</button>
+            <button class="btn-tool" data-play-int-asc="8">▶ Küçük altılı</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Büyük altılı</button>
           </div>
         </div>
 
@@ -1791,32 +1791,32 @@ const KNOWLEDGE_ARTICLES_TR = [
             <h5>Lidyen = #4'lü majör</h5>
             <p>Artık dörtlü majörü yerden kaldırır: süzülen, büyülenmiş, sinematik. John Williams'ın film müziklerinde, <em>Simpsonlar</em>'ın jeneriğinde ve Joe Satriani'de tipiktir.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="lydian">▶ Karakteristik dönüş</button>
-              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Sarkaç I – II</button>
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Sarkaç I – II</button>
             </div>
           </div>
           <div class="k-compare-box is-sage">
             <h5>Miksolidyen = b7'li majör</h5>
             <p>Küçük yedili majörü topraksı, rahat ve rock'çı yapar – acele eden yeden ses olmadan. <em>„Sweet Home Alabama”</em>, <em>„Norwegian Wood”</em> ve sayısız rock ve folk riffinde duyarsın.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Karakteristik dönüş</button>
-              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Sarkaç I – bVII</button>
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Sarkaç I – bVII</button>
             </div>
           </div>
           <div class="k-compare-box is-lilac">
             <h5>Doryen = ♮6'lı minör</h5>
             <p>Büyük altılı minörü aydınlatır: rahat, groovy, biraz umutlu. <em>„Oye Como Va”</em>, Miles Davis'in <em>„So What”</em>ı ve <em>„Scarborough Fair”</em> onunla yaşar.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="dorian">▶ Karakteristik dönüş</button>
-              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Sarkaç i – IV</button>
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Sarkaç i – IV</button>
             </div>
           </div>
           <div class="k-compare-box is-peach">
             <h5>Frigyen = b2'li minör</h5>
             <p>Ana sesin hemen üstündeki küçük ikili karanlık, İspanyol ve tehditkâr tınlar – flamenko ve metal riffleri onu sever.</p>
             <div class="k-btn-row">
-              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karakteristik dönüş</button>
-              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Sarkaç i – bII</button>
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Sarkaç i – bII</button>
             </div>
           </div>
         </div>
@@ -1825,23 +1825,23 @@ const KNOWLEDGE_ARTICLES_TR = [
         <p>En çok karıştırma, yalnızca bir notası farklı olan iki mod arasında olur. Çiftleri art arda dinle, hep Do'dan:</p>
         <p><strong>İyonik ↔ Lidyen:</strong> yalnızca dörtlü (Fa ya da Fa diyez)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do İyonik</button>
-          <button class="btn-tool" data-play-mode-scale="lydian">▶ Do Lidyen</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do İyonik</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Do Lidyen</button>
         </div>
         <p><strong>İyonik ↔ Miksolidyen:</strong> yalnızca yedili (Si ya da Si bemol)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do İyonik</button>
-          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Do Miksolidyen</button>
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do İyonik</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Do Miksolidyen</button>
         </div>
         <p><strong>Eolyen ↔ Doryen:</strong> yalnızca altılı (La bemol ya da La)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do Eolyen</button>
-          <button class="btn-tool" data-play-mode-scale="dorian">▶ Do Doryen</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do Eolyen</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Do Doryen</button>
         </div>
         <p><strong>Eolyen ↔ Frigyen:</strong> yalnızca ikili (Re ya da Re bemol)</p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do Eolyen</button>
-          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Do Frigyen</button>
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do Eolyen</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Do Frigyen</button>
         </div>
 
         <h3>Aydınlıktan karanlığa</h3>
@@ -1849,7 +1849,7 @@ const KNOWLEDGE_ARTICLES_TR = [
           Yedi modu Lidyen'e göre kaç notanın pesleştiğine göre sıralarsan, en aydınlıktan en karanlığa bir merdiven çıkar: <strong>Lidyen → İyonik → Miksolidyen → Doryen → Eolyen → Frigyen → Lokriyen</strong>. Her adım tam olarak bir notayı pesleştirir. Lokriyen en alttadır: eksik beşlisi yüzünden kararlı bir temel akoru yoktur ve neredeyse yalnızca metal ve cazda görülür.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="modes">Modlar rehberine →</button>
+          <button class="btn-tool" data-jump-ref="modes">Modlar rehberine →</button>
         </div>
 
         <div class="article-highlight-box">
@@ -1873,19 +1873,19 @@ const KNOWLEDGE_ARTICLES_TR = [
     render: () => `
       <div class="article-body">
         <span class="k-card-tag tag-peach">Frekansları duymak</span>
-        <h2>20 Hz'den 20 kHz'e bir harita</h2>
+        <h2>20 Hz'den 20 kHz'e bir harita</h2>
         <p class="article-lead">
-          Stüdyoda neredeyse kimse „Lütfen 2,5 kHz'de 3 dB artır” demez. Daha çok „Gitarda keskinlik eksik”, „Miks bulanık” ya da „Vokale biraz hava ver” denir. Bu imgelerin arkasında oldukça belirli frekans aralıkları vardır. Onları bildiğinde miks ipuçlarını hemen anlarsın – ve prodüksiyon alıştırmalarında bantları daha hızlı eşleştirirsin.
+          Stüdyoda neredeyse kimse „Lütfen 2,5 kHz'de 3 dB artır” demez. Daha çok „Gitarda keskinlik eksik”, „Miks bulanık” ya da „Vokale biraz hava ver” denir. Bu imgelerin arkasında oldukça belirli frekans aralıkları vardır. Onları bildiğinde miks ipuçlarını hemen anlarsın – ve prodüksiyon alıştırmalarında bantları daha hızlı eşleştirirsin.
         </p>
 
         <p>
-          Kulağımız aşağı yukarı 20 Hz ile 20 kHz arasını duyar, üst sınır yaşla birlikte düşer. Perdeyi doğrusal değil oranlarla algıladığımız için her frekans ikiye katlanışı bir oktavdır: 63 → 125 → 250 → 500 Hz kulağa eşit adımlar gibi gelir, sayılar giderek daha büyük atlasa da.
+          Kulağımız aşağı yukarı 20 Hz ile 20 kHz arasını duyar, üst sınır yaşla birlikte düşer. Perdeyi doğrusal değil oranlarla algıladığımız için her frekans ikiye katlanışı bir oktavdır: 63 → 125 → 250 → 500 Hz kulağa eşit adımlar gibi gelir, sayılar giderek daha büyük atlasa da.
         </p>
 
         <div class="article-highlight-box">
           <h4>Dinleme testi: tüm spektrum boyunca</h4>
-          <p>Bir sinüs sesi 63 Hz'den 12 kHz'e oktav oktav ilerler. En derin bas ve en tiz için iyi kulaklık gerekir – telefon hoparlörleri bunları zar zor verir. Kısık sesle başla!</p>
-          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinüs yolculuğu 63 Hz → 12 kHz</button>
+          <p>Bir sinüs sesi 63 Hz'den 12 kHz'e oktav oktav ilerler. En derin bas ve en tiz için iyi kulaklık gerekir – telefon hoparlörleri bunları zar zor verir. Kısık sesle başla!</p>
+          <button class="btn-tool" data-play-freqs="63,125,250,500,1000,2000,4000,8000,12000" data-osc="sine" data-dur="0.75" data-seq-step="800">▶ Sinüs yolculuğu 63 Hz → 12 kHz</button>
         </div>
 
         <h3>Bantlar ve lakapları</h3>
@@ -1914,7 +1914,7 @@ const KNOWLEDGE_ARTICLES_TR = [
           </div>
           <div class="k-compare-box is-peach">
             <h5>Tizler: parlaklık ve hava</h5>
-            <p>6–8 kHz civarında ıslıklı sesler ve ziller oturur (fazlası: keskin ve tıslayan), daha yukarıda ise miksi açık ve kaliteli gösteren parlaklık ve „hava”.</p>
+            <p>6–8 kHz civarında ıslıklı sesler ve ziller oturur (fazlası: keskin ve tıslayan), daha yukarıda ise miksi açık ve kaliteli gösteren parlaklık ve „hava”.</p>
             <div class="k-btn-row">${renderKnowledgeEqChip("6300")}${renderKnowledgeEqChip("8000")}${renderKnowledgeEqChip("12000")}</div>
           </div>
         </div>
@@ -1932,7 +1932,7 @@ const KNOWLEDGE_ARTICLES_TR = [
           Frekans çalışması en iyi düşük seste yapılır. Yüksek seste baslar ve tizler olduğundan daha gürültülü gelir ve kulak çabuk yorulur. Sesi yanında hâlâ normal konuşulabilecek şekilde ayarla ve 20–30 dakikada bir mola ver.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-jump-ref="production">Prodüksiyon rehberine →</button>
+          <button class="btn-tool" data-jump-ref="production">Prodüksiyon rehberine →</button>
         </div>
       </div>
     `
@@ -1954,10 +1954,10 @@ const KNOWLEDGE_ARTICLES_TR = [
 
         <h3>Saf aralıklar: basit oranlar</h3>
         <p>
-          İki ses birlikte özellikle sakin tınladığında frekansları basit bir oran oluşturur: oktav <strong>2 : 1</strong>, beşli <strong>3 : 2</strong>, büyük üçlü <strong>5 : 4</strong>. Armonikleri o zaman tam olarak çakışır ve hiçbir şey dalgalanmaz.
+          İki ses birlikte özellikle sakin tınladığında frekansları basit bir oran oluşturur: oktav <strong>2 : 1</strong>, beşli <strong>3 : 2</strong>, büyük üçlü <strong>5 : 4</strong>. Armonikleri o zaman tam olarak çakışır ve hiçbir şey dalgalanmaz.
         </p>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-article-link="art-physics-waves">„Konsonans ve disonans” makalesine →</button>
+          <button class="btn-tool" data-open-article-link="art-physics-waves">„Konsonans ve disonans” makalesine →</button>
         </div>
 
         <h3>Sorun: on iki beşli kapanmıyor</h3>
@@ -1968,8 +1968,8 @@ const KNOWLEDGE_ARTICLES_TR = [
           <h4>Dinleme testi: koma</h4>
           <p>Önce normal Do, sonra ikisi birlikte: on iki saf beşlinin sonundaki Do (başlangıç oktavına indirilmiş) asıl Do ile birlikte. Bu dalgalanma, sistemde bir yerde kaybolması gereken farktır.</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Asıl Do</button>
-            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Beşlilerden Do + asıl Do</button>
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Asıl Do</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Beşlilerden Do + asıl Do</button>
           </div>
         </div>
 
@@ -1984,12 +1984,12 @@ const KNOWLEDGE_ARTICLES_TR = [
           <h4>Dinleme testi: saf ve eşit</h4>
           <p>Tamperanlı üçlüdeki hızlı çırpıntıya dikkat et – saf üçlüde tını yerinde durur. Beşlilerde fark çok daha küçüktür.</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Saf büyük üçlü (5 : 4)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Tamperanlı büyük üçlü</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Saf büyük üçlü (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Tamperanlı büyük üçlü</button>
           </div>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Saf beşli (3 : 2)</button>
-            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Tamperanlı beşli</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Saf beşli (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Tamperanlı beşli</button>
           </div>
         </div>
 
@@ -2014,10 +2014,10 @@ const KNOWLEDGE_ARTICLES_TR = [
           <li><strong>Eşit tampere:</strong> varsayılan ayar. Her tel eşit tamperamandaki perdesine akort edilir.</li>
           <li><strong>Sweetened (gitar, „Entonasyon” altında):</strong> Perdeler eşit akorda göre yerleştirilmiştir, ama basarken tel gerginliği ve parmak baskısı birçok notayı hafifçe tizleştirir. Sweetened bu yüzden tellerin çoğunu 0,5 ile 2 senti biraz aşan bir miktar pes akort eder, Si teli referans kalır. Birinci pozisyondaki açık akorlar böylece daha dolgun tınlar.</li>
           <li><strong>Railsback (piyano, „Genişletme” altında):</strong> Piyano telleri serttir, bu yüzden armonikleri biraz fazla tizdir. Akortçular bu yüzden oktavları genişletir: baslar daha pes, tizler daha tiz – uçlarda 30 sente kadar. Eğri, adını fizikçi O. L. Railsback'ten alır.</li>
-          <li><strong>Diyapazon:</strong> La için 440 Hz uluslararası standarttır. Birçok orkestra biraz daha yüksek, 442 ya da 443 Hz'e, Barok topluluklar çoğu zaman daha düşük, 415 Hz'e akort eder. Akort cihazında bunu La sürgüsüyle ayarlarsın.</li>
+          <li><strong>Diyapazon:</strong> La için 440 Hz uluslararası standarttır. Birçok orkestra biraz daha yüksek, 442 ya da 443 Hz'e, Barok topluluklar çoğu zaman daha düşük, 415 Hz'e akort eder. Akort cihazında bunu La sürgüsüyle ayarlarsın.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-open-tuner>Akort cihazını aç →</button>
+          <button class="btn-tool" data-open-tuner>Akort cihazını aç →</button>
         </div>
       </div>
     `
@@ -2025,14 +2025,14 @@ const KNOWLEDGE_ARTICLES_TR = [
 ];
 
 const PHYSICS_WAVE_EXPLANATIONS_TR = {
-  "2,1": "<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.",
-  "3,2": "<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.",
-  "4,3": "<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.",
-  "5,4": "<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.",
-  "6,5": "<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.",
-  "5,3": "<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.",
-  "45,32": "<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!",
-  "16,15": "<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."
+  "2,1": "<strong>Oktav (2 : 1):</strong> 2 uzun yeşil dalganın içine tam olarak <strong>yarı uzunlukta 4 turuncu dalga</strong> sığar. 3. izde bileşik desen her kesikli çizgide birebir tekrarlanır: oktavın neredeyse tek bir ses gibi kaynaşmasının sebebi budur.",
+  "3,2": "<strong>Tam beşli (3 : 2):</strong> Kök ses 2 uzun yeşil dalga çizerken tiz ses tam olarak <strong>3 turuncu dalga</strong> çizer. Her 2 dalgada bir tertemiz çakışırlar: kararlı, açık ve güçlü.",
+  "4,3": "<strong>Tam dörtlü (4 : 3):</strong> 3 yeşil dalga tam olarak 4 turuncu dalgayla buluşur, ardından tüm desen sıfırdan eşzamanlı olarak yeniden başlar.",
+  "5,4": "<strong>Büyük üçlü (5 : 4):</strong> 4 yeşil döngü 5 turuncu döngüyle kesişir. 3. izde yumuşak ve yuvarlak bir eğri oluşur: majör akorların sıcaklığı buradan gelir.",
+  "6,5": "<strong>Küçük üçlü (6 : 5):</strong> 5 yeşil dalgaya karşılık 6 turuncu dalga: büyük üçlüden biraz daha sıkıdır; bu hafif dalga hareketi minöre duygusal rengini verir.",
+  "5,3": "<strong>Büyük altılı (5 : 3):</strong> 1,67 : 1 oranı, küçük üçlünün çevrimi. Geniş, şarkısal ve hoşça dingin.",
+  "45,32": "<strong>Triton (45 : 32):</strong> Turuncu tepeler yeşil ızgarayla hizalanmayı reddeder. 3. ize bak: gerilim yüklü testere dişi gibi bir eğri!",
+  "16,15": "<strong>Küçük ikili (16 : 15):</strong> İki dalga neredeyse aynı hızdadır ama yavaşça fazdan çıkarak 3. izde bir şişip bir incelen o kabarmaları (vuruyu) oluşturur."
 };
 
 const PHYSICS_OVERTONES_TR = [
@@ -2087,11 +2087,11 @@ function renderPhysicsReferenceHTML_TR() {
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
           <strong>Hertz (Hz) = hız</strong>
-          <span><code>65 Hz</code> (pes <code>Do2</code>) saniyede 65 kez titreşir: odada <strong>5,24 metre</strong> uzunluğunda bir dalga! <code>440 Hz</code> (<code>La4</code>) ise yalnızca <strong>78 cm</strong>'dir.</span>
+          <span><code>65 Hz</code> (pes <code>Do2</code>) saniyede 65 kez titreşir: odada <strong>5,24 metre</strong> uzunluğunda bir dalga! <code>440 Hz</code> (<code>La4</code>) ise yalnızca <strong>78 cm</strong>'dir.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Oktav = iki kat hız</strong>
-          <span>Kulağın oranlarla düşünür: <code>220 → 440 Hz</code> (+220 Hz) ve <code>440 → 880 Hz</code> (+440 Hz) atlayışları birebir aynı hissi verir: 2:1!</span>
+          <span>Kulağın oranlarla düşünür: <code>220 → 440 Hz</code> (+220 Hz) ve <code>440 → 880 Hz</code> (+440 Hz) atlayışları birebir aynı hissi verir: 2:1!</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Genlik = ses şiddeti</strong>
@@ -2104,12 +2104,12 @@ function renderPhysicsReferenceHTML_TR() {
       </div>
 
       <div class="k-meta-box">
-        <strong>Dene: Do4 (261,6 Hz) üzerinde oktav atlayışları &amp; dalga biçimleri:</strong>
+        <strong>Dene: Do4 (261,6 Hz) üzerinde oktav atlayışları &amp; dalga biçimleri:</strong>
         <div class="k-btn-row" style="margin-top:0.35rem;">
-          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Saf sinüs</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Üçgen (daha yumuşak)</button>
-          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Testere dişi (keskin)</button>
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Saf sinüs</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Üçgen (daha yumuşak)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Testere dişi (keskin)</button>
         </div>
       </div>
     </article>
@@ -2117,7 +2117,7 @@ function renderPhysicsReferenceHTML_TR() {
     <article class="knowledge-card">
       <div class="k-card-top-row">
         <span class="k-card-tag tag-peach">2. Frekans spektrumu</span>
-        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
       </div>
       <h4>Sesin parmak izi: Bir notanın içinde neler saklı?</h4>
       <p>
@@ -2129,10 +2129,10 @@ function renderPhysicsReferenceHTML_TR() {
 
       <div class="freq-spec-box">
         <div class="k-btn-row">
-          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Saf sinüs:</strong> 1× üzerinde tek bir çubuk, sıfır doğuşkan. Rengini değiştiren tiz frekanslar olmadan çok pürüzsüz, neredeyse nötr bir ses.">▶ Sinüs (Do4)</button>
-          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piyano (örnek):</strong> Güçlü kök ses ve yukarı doğru yumuşakça sönen dolgun ilk doğuşkanlar: o sıcak yuvarlaklık buradan gelir.">▶ Piyano (Do4 örneği)</button>
-          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitar (örnek):</strong> Çekilen tel spektrumun orta ve üst-orta bölgesine çok daha fazla enerji yükler: atağa keskinlik ve parlaklık veren budur.">▶ Gitar (Do4 örneği)</button>
-          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Yaylılar (örnek):</strong> Yay tiz doğuşkanları da (6×–10×) kesintisiz besler ve mikste kolayca öne çıkan o ipeksi dokuyu kazandırır.">▶ Yaylılar (Do4 örneği)</button>
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Saf sinüs:</strong> 1× üzerinde tek bir çubuk, sıfır doğuşkan. Rengini değiştiren tiz frekanslar olmadan çok pürüzsüz, neredeyse nötr bir ses.">▶ Sinüs (Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piyano (örnek):</strong> Güçlü kök ses ve yukarı doğru yumuşakça sönen dolgun ilk doğuşkanlar: o sıcak yuvarlaklık buradan gelir.">▶ Piyano (Do4 örneği)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitar (örnek):</strong> Çekilen tel spektrumun orta ve üst-orta bölgesine çok daha fazla enerji yükler: atağa keskinlik ve parlaklık veren budur.">▶ Gitar (Do4 örneği)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Yaylılar (örnek):</strong> Yay tiz doğuşkanları da (6×–10×) kesintisiz besler ve mikste kolayca öne çıkan o ipeksi dokuyu kazandırır.">▶ Yaylılar (Do4 örneği)</button>
         </div>
 
         <div class="freq-spec-bars">
@@ -2155,19 +2155,19 @@ function renderPhysicsReferenceHTML_TR() {
 
       <div class="physics-fact-grid">
         <div class="physics-fact-chip">
-          <strong>Sub-bas &amp; bas (20 – 250 Hz)</strong>
+          <strong>Sub-bas &amp; bas (20 – 250 Hz)</strong>
           <span>Kick, bas gitar, temel yapı. Çoğu zaman ayırt etmeden önce göğsünde hissettiğin kadar uzun dalgalar.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Orta &amp; gövde (250 Hz – 2 kHz)</strong>
+          <strong>Orta &amp; gövde (250 Hz – 2 kHz)</strong>
           <span>Vokal, piyano gövdesi, gitar akorları. Burada fazla enerji birikirse ses hemen «boğuk» duyulur.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Varlık &amp; atak (2 – 6 kHz)</strong>
+          <strong>Varlık &amp; atak (2 – 6 kHz)</strong>
           <span>Ünsüzler («S», «T»), pena vuruşu ve netlik. Kulağın en hassas olduğu bölge.</span>
         </div>
         <div class="physics-fact-chip">
-          <strong>Hava &amp; parlaklık (6 – 20 kHz)</strong>
+          <strong>Hava &amp; parlaklık (6 – 20 kHz)</strong>
           <span>Zillerin ışıltısı, ince nefes dokusu ve insan işitme sınırına kadar uzanan ipeksi ayrıntılar.</span>
         </div>
       </div>
@@ -2222,12 +2222,12 @@ function renderPhysicsReferenceHTML_TR() {
         `).join("")}
       </div>
       <div class="k-meta-box">
-        <strong>Majörün neden bu kadar doğal duyulduğu:</strong> <strong>4 : 5 : 6</strong> doğuşkanları tabana çok yakın bir yerde hemen parlak bir majör üçlü akor oluşturur. Saf minör akor ise çok daha yukarıda, <strong>10 : 12 : 15</strong> civarında gizlenir!
+        <p class="k-meta-text"><strong>Majörün neden bu kadar doğal duyulduğu:</strong> <strong>4 : 5 : 6</strong> doğuşkanları tabana çok yakın bir yerde hemen parlak bir majör üçlü akor oluşturur. Saf minör akor ise çok daha yukarıda, <strong>10 : 12 : 15</strong> civarında gizlenir!</p>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_TR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Tüm seri (1–12)</button>
-        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Majör akor (4:5:6)</button>
-        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Minör akor (10:12:15)</button>
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_TR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Tüm seri (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Majör akor (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Minör akor (10:12:15)</button>
       </div>
     </article>
 
@@ -2241,10 +2241,10 @@ function renderPhysicsReferenceHTML_TR() {
         Neredeyse ünison iki teli birlikte çal: tepeleri bir anlığına toplanır (iki kat güçlü), sonra birbirini söndürür (kısa bir çöküş). Bu gidip gelmeye («va-va-va») <strong>vuru (beat)</strong> denir. Saniyedeki atım sayısı tam olarak <strong>hertz farkını</strong> verir: teller kusursuz akortlandığında o titreme tamamen kaybolur!
       </p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · sabit)</button>
-        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 vuru/sn)</button>
-        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · parıltı)</button>
-        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · sürtünme)</button>
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · sabit)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 vuru/sn)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · parıltı)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · sürtünme)</button>
       </div>
     </article>
 
@@ -2264,14 +2264,14 @@ function renderPhysicsReferenceHTML_TR() {
         <div class="k-compare-box is-sage">
           <h5>Saf entonasyon (5:4)</h5>
           <p>Sıfır vuru: pürüzsüz kaynaşma, ama tüm tonlarda kullanılamaz:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Saf üçlü (5:4 · pürüzsüz)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Saf Do majör üçlü akor</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Saf üçlü (5:4 · pürüzsüz)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Saf Do majör üçlü akor</button>
         </div>
         <div class="k-compare-box is-lilac">
-          <h5>Piyano / eşit tampere (+14 ct)</h5>
+          <h5>Piyano / eşit tampere (+14 ct)</h5>
           <p>Gerçek stüdyo piyano örnekleri: hafif dalgalı parıltı, 12 tonun hepsinde çalınabilir:</p>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Piyano üçlüsü (Do4 + Mi4 örneği)</button>
-          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Piyano Do majör (örnek)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Piyano üçlüsü (Do4 + Mi4 örneği)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Piyano Do majör (örnek)</button>
         </div>
       </div>
     </article>
@@ -2431,7 +2431,7 @@ const CATEGORY_HELP_GUIDES_TR = {
         <li><strong>1. Kadans, ön sayım &amp; gerçek dizek:</strong> Bir sabitleme yürüyüşü (<code>I – vi – IV – V</code>) tonu kurar; ardından <code>4/4</code> veya <code>3/4</code>'te bir ölçülük ön sayım ve doğrudan dizekte görünen 4–6 nota (sekizlik, dörtlük, noktalı dörtlük, ikilik ve suslar) gelir.</li>
         <li><strong>2. Üç stil seçeneği:</strong> Seçim sayfasında <strong>Ritmik melodi</strong> (perdelere odaklanman için süreler dizekte hazırdır), <strong>Birleşik dikte</strong> (klavyeden perdeyi <em>ve</em> alttan ritim değerini <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> istediğin sırayla bul) veya <strong>Düzenli (temel)</strong> (başlangıç için 4 eşit ikilik nota) arasında seçim yap.</li>
         <li><strong>3. Dizekte adım adım çözüm:</strong> Bir nota doğrulandığı anda adı (<code>Do–Ti</code> veya derece numarası <code>1–7</code>) dizeğin altında belirir ve imleç bir sonraki soru işaretine geçer.</li>
-        <li><strong>4. Tekrar dinleme &amp; notalara doğrudan dokunma:</strong> İlerlemeni kaybetmeden tüm cümleyi yeniden dinlemek için <strong>▶ Dinle</strong>'ye dokun. <strong>Tekrarla</strong> (veya dizekte çözülmüş ya da aktif bir notaya doğrudan dokunmak) o tek notayı kısa bir ritmik referansla yalıtır.</li>
+        <li><strong>4. Tekrar dinleme &amp; notalara doğrudan dokunma:</strong> İlerlemeni kaybetmeden tüm cümleyi yeniden dinlemek için <strong>▶ Dinle</strong>'ye dokun. <strong>Tekrarla</strong> (veya dizekte çözülmüş ya da aktif bir notaya doğrudan dokunmak) o tek notayı kısa bir ritmik referansla yalıtır.</li>
       </ul>
 
       <h3>Seviyeler, tonlar &amp; kontroller</h3>
@@ -2485,12 +2485,12 @@ const CATEGORY_HELP_GUIDES_TR = {
         <li><strong>1. Ölçü &amp; ölçü birimi (3 seviye):</strong> İki ölçülük vurmalı kalıp dinle (<code>1.</code> vuruş vurgulu) ve <code>4/4</code> &amp; <code>3/4</code> (seviye 1), <code>2/4</code> &amp; <code>6/8</code> (seviye 2) ile aksak <code>5/4</code> &amp; <code>7/8</code> (seviye 3) ölçülerini ayırt et. <strong>Dörtlük vuruş</strong> istediğin an nötr referans sunar.</li>
         <li><strong>2. Ritim diktesi (4 vuruş, 4 seviye):</strong> Tek çizgili dizekte 1 ölçülük ön sayımdan sonra klavesle 4 vuruşluk bir kalıp çalar. Her vuruşu adım adım doldur (dörtlük, sekizlik, sus, aksak vuruş, üçleme, onaltılık ve senkop) — <strong>Metronom (1–4)</strong>, <strong>Vuruşu tekrarla</strong> (veya karta dokunarak) ve <strong>Otomatik İleri</strong> ile.</li>
         <li><strong>3. Pad: kulaktan çalma &amp; deşifre (her biri 4 seviye):</strong> <strong>Pad'de çal</strong> modunda ön sayım + demoyu dinle, sonra büyük <strong>vuruş pad'ine</strong> (veya <code>Boşluk</code> tuşuna) vur — <strong>Tık: açık/kapalı</strong>, <strong>Yalnızca Dinle</strong> ve 4. seviyede <em>kör mod</em> ile. <strong>Ritimleri deşifre çal</strong> modunda önceden demo yoktur: kalıbı doğrudan dizekten oku ve ön sayım biter bitmez metronomla vur (seviye 4: <em>metronomsuz</em>). Hemen ardından <strong>zaman çizelgesi</strong> her vuruşunu değerlendirir (<code>tam isabet</code>, <code>sınırda ±ms</code>, <code>kaçırıldı</code>, <code>fazla</code>).</li>
-        <li><strong>4. Groove, aksak vuruş &amp; mikrozamanlama (4 seviye):</strong> Seviye 1: <em>groove stilleri</em> (marş, backbeat, senkop, swing, 3'e karşı 2); seviye 2: aksak vuruşta <em>çan vurgusu</em> (<code>1</code>–<code>4+</code>); seviye 3: <em>mikrozamanlama (±55 ms)</em> ve seviye 4: <em>pro mikrozamanlama (±28 ms)</em> (erken, tam vuruşta veya geriden / laid-back).</li>
+        <li><strong>4. Groove, aksak vuruş &amp; mikrozamanlama (4 seviye):</strong> Seviye 1: <em>groove stilleri</em> (marş, backbeat, senkop, swing, 3'e karşı 2); seviye 2: aksak vuruşta <em>çan vurgusu</em> (<code>1</code>–<code>4+</code>); seviye 3: <em>mikrozamanlama (±55 ms)</em> ve seviye 4: <em>pro mikrozamanlama (±28 ms)</em> (erken, tam vuruşta veya geriden / laid-back).</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>İpuçları &amp; kategori sınavı</h4>
-        <p><strong>Pad'de çal</strong> moduna 80–95 BPM civarında <strong>tık açık</strong> başla ve istersen sol alttan <strong>Otomatik İleri</strong>'yi aç. Nabzın oturduğunda <strong>kör mod</strong>, <strong>metronomsuz ritim deşifresi</strong>, <strong>Yalnızca Dinle</strong> veya 4 seviyeli <strong>Sınav</strong> meydan okumasını dene.</p>
+        <p><strong>Pad'de çal</strong> moduna 80–95 BPM civarında <strong>tık açık</strong> başla ve istersen sol alttan <strong>Otomatik İleri</strong>'yi aç. Nabzın oturduğunda <strong>kör mod</strong>, <strong>metronomsuz ritim deşifresi</strong>, <strong>Yalnızca Dinle</strong> veya 4 seviyeli <strong>Sınav</strong> meydan okumasını dene.</p>
       </div>
     `
   },
@@ -2502,14 +2502,14 @@ const CATEGORY_HELP_GUIDES_TR = {
     sections: `
       <h3>3 prodüksiyon modülü</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Saf frekansları tanıma (sinüs, 3 seviye):</strong> Sub-bastan (<code>63 Hz</code>) hava tizlerine (<code>12 kHz</code>) kadar kalibre edilmiş saf bir tonu <strong>5 bant</strong>, <strong>8 oktav bandı</strong> veya <strong>12 bant</strong> üzerinde dinle. Kulağını istediğin an yeniden ayarlamak için <strong>«Ref.: 1 kHz»</strong> düğmesine dokun.</li>
-        <li><strong>2. Pembe gürültüde EQ yükseltmesi (3 seviye):</strong> <strong>Serbest çalışmada</strong> pembe gürültü hemen <strong>EQ yükseltmesi açık</strong> olarak sürekli başlar (seviye 1: geniş EQ <code>+10 dB / Q 1,6</code>, seviye 2: oktav EQ <code>+8,5 dB / Q 2,6</code>, seviye 3: cerrahi <code>+7 dB / Q 4,2</code>). <strong>Flat</strong> kartıyla veya <strong>«Flat Bypass»</strong> (<code>Flat: AÇIK</code>) düğmesiyle işlenmemiş nötr gürültüye özgürce geç. <strong>Yalnızca Dinle</strong> modunda önce <em>Flat</em> gürültüyü, ardından daha uzun süre <em>EQ yükseltmesini</em> duyarsın ve doğru bant gösterilir.</li>
-        <li><strong>3. Stereo Alan &amp; Panorama (4 seviye):</strong> Kısa çok kanallı düzenlemeleri (<em>Soul-Funk, Akustik Pop, Caz-Bossa, Oda Popu</em>) dinle ve aranan enstrümanın sol-sağ konumunu bul: <strong>Seviye 1</strong>’de <strong>5 bölge</strong> (<code>L 100 %</code> – <code>R 100 %</code>), <strong>Seviye 2</strong>’de <strong>7 ince konum</strong>, <strong>Seviye 3</strong>’te <strong>kademesiz sürgü</strong> (<code>±15 %</code> tolerans) ve <strong>Seviye 4</strong>’te aynı anda <strong>3 enstrümanı</strong> sahneye yerleştir. <strong>Döngü (Loop)</strong> otomatik açılır, <strong>«L / R Testi»</strong> kulaklığını kontrol eder ve çözüm sonrası <strong>yarım daire sahne</strong> ile <strong>«Tam Miks» / «Solo»</strong> karşılaştırma sunar.</li>
+        <li><strong>1. Saf frekansları tanıma (sinüs, 3 seviye):</strong> Sub-bastan (<code>63 Hz</code>) hava tizlerine (<code>12 kHz</code>) kadar kalibre edilmiş saf bir tonu <strong>5 bant</strong>, <strong>8 oktav bandı</strong> veya <strong>12 bant</strong> üzerinde dinle. Kulağını istediğin an yeniden ayarlamak için <strong>«Ref.: 1 kHz»</strong> düğmesine dokun.</li>
+        <li><strong>2. Pembe gürültüde EQ yükseltmesi (3 seviye):</strong> <strong>Serbest çalışmada</strong> pembe gürültü hemen <strong>EQ yükseltmesi açık</strong> olarak sürekli başlar (seviye 1: geniş EQ <code>+10 dB / Q 1,6</code>, seviye 2: oktav EQ <code>+8,5 dB / Q 2,6</code>, seviye 3: cerrahi <code>+7 dB / Q 4,2</code>). <strong>Flat</strong> kartıyla veya <strong>«Flat Bypass»</strong> (<code>Flat: AÇIK</code>) düğmesiyle işlenmemiş nötr gürültüye özgürce geç. <strong>Yalnızca Dinle</strong> modunda önce <em>Flat</em> gürültüyü, ardından daha uzun süre <em>EQ yükseltmesini</em> duyarsın ve doğru bant gösterilir.</li>
+        <li><strong>3. Stereo Alan &amp; Panorama (4 seviye):</strong> Kısa çok kanallı düzenlemeleri (<em>Soul-Funk, Akustik Pop, Caz-Bossa, Oda Popu</em>) dinle ve aranan enstrümanın sol-sağ konumunu bul: <strong>Seviye 1</strong>’de <strong>5 bölge</strong> (<code>L 100 %</code> – <code>R 100 %</code>), <strong>Seviye 2</strong>’de <strong>7 ince konum</strong>, <strong>Seviye 3</strong>’te <strong>kademesiz sürgü</strong> (<code>±15 %</code> tolerans) ve <strong>Seviye 4</strong>’te aynı anda <strong>3 enstrümanı</strong> sahneye yerleştir. <strong>Döngü (Loop)</strong> otomatik açılır, <strong>«L / R Testi»</strong> kulaklığını kontrol eder ve çözüm sonrası <strong>yarım daire sahne</strong> ile <strong>«Tam Miks» / «Solo»</strong> karşılaştırma sunar.</li>
       </ul>
 
       <div class="article-highlight-box">
         <h4>Kulaklık, işitme koruması &amp; sınav</h4>
-        <p><strong>Stereo Alan &amp; Panorama</strong> için <strong>kulaklık</strong> (veya dengeli stereo monitörler) önerilir. -14 dBFS limiter, 2–4 kHz civarında ağırlıklandırma ve yumuşak geçişler kulağını korur. Hatadan sonra <strong>A/B karşılaştırma</strong>, <strong>Flat → Hedef EQ</strong> ve hedef kanala hafif odak desteği yardımcı olur; 4 seviyenin tamamı <strong>Kategori Sınavı</strong>'nda yer alır.</p>
+        <p><strong>Stereo Alan &amp; Panorama</strong> için <strong>kulaklık</strong> (veya dengeli stereo monitörler) önerilir. -14 dBFS limiter, 2–4 kHz civarında ağırlıklandırma ve yumuşak geçişler kulağını korur. Hatadan sonra <strong>A/B karşılaştırma</strong>, <strong>Flat → Hedef EQ</strong> ve hedef kanala hafif odak desteği yardımcı olur; 4 seviyenin tamamı <strong>Kategori Sınavı</strong>'nda yer alır.</p>
       </div>
     `
   },
@@ -2573,7 +2573,7 @@ const CATEGORY_HELP_GUIDES_TR = {
 
       <div class="article-highlight-box">
         <h4>Ses kontrolleri, yalnızca dinleme &amp; sınav</h4>
-        <p>Yanıtların üstündeki <strong>Nota sesi: açık/kapalı</strong> sessiz deşifre için sesi tamamen kapatır. Altta <strong>▶ Notayı dinle</strong> / <strong>▶ Akoru dinle</strong> serbest çalışmada isteğe bağlı referans sunar; <strong>Kategori Sınavı</strong>'nda (6 seviye) ise çözümü ele vermemek için düğme <strong>▶ Referans</strong>'a (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) dönüşür. Sağda <strong>Yalnızca Dinle</strong> seçilen <strong>Tempo</strong>'ya göre (<em>çok yavaş</em>tan <em>çok hızlı</em>ya) otomatik ilerler.</p>
+        <p>Yanıtların üstündeki <strong>Nota sesi: açık/kapalı</strong> sessiz deşifre için sesi tamamen kapatır. Altta <strong>▶ Notayı dinle</strong> / <strong>▶ Akoru dinle</strong> serbest çalışmada isteğe bağlı referans sunar; <strong>Kategori Sınavı</strong>'nda (6 seviye) ise çözümü ele vermemek için düğme <strong>▶ Referans</strong>'a (<code>Sol4</code> / <code>Fa3</code> / <code>Do4</code>) dönüşür. Sağda <strong>Yalnızca Dinle</strong> seçilen <strong>Tempo</strong>'ya göre (<em>çok yavaş</em>tan <em>çok hızlı</em>ya) otomatik ilerler.</p>
       </div>
     `
   }
@@ -2611,10 +2611,10 @@ function renderRhythmReferenceHTML_TR() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 standart</button>
-        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 vals</button>
-        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 bileşik</button>
-        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 aksak (3+2)</button>
+        <button class="btn-tool" data-play-rhythm="meter-4-4">▶ 4/4 standart</button>
+        <button class="btn-tool" data-play-rhythm="meter-3-4">▶ 3/4 vals</button>
+        <button class="btn-tool" data-play-rhythm="meter-6-8">▶ 6/8 bileşik</button>
+        <button class="btn-tool" data-play-rhythm="meter-5-4">▶ 5/4 aksak (3+2)</button>
       </div>
     </article>
 
@@ -2635,10 +2635,10 @@ function renderRhythmReferenceHTML_TR() {
         <li><strong>Onaltılık notalar:</strong> Vuruş başına dört sıkı darbe (<em>Ge-li-bo-lu</em>): funk groove'larının ve trap hi-hat'lerinin motoru.</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Dörtlük (1×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Sekizlik (2×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Üçleme (3×)</button>
-        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Onaltılık (4×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-quarter">▶ Dörtlük (1×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-eighth">▶ Sekizlik (2×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-triplet">▶ Üçleme (3×)</button>
+        <button class="btn-tool" data-play-rhythm="sub-sixteenth">▶ Onaltılık (4×)</button>
       </div>
     </article>
 
@@ -2667,14 +2667,14 @@ function renderRhythmReferenceHTML_TR() {
         <div class="k-compare-box is-peach">
           <h5>Marş vs. backbeat (2 &amp; 4)</h5>
           <p><strong>1 &amp; 3</strong>. vuruşları vurgulamak bando yürüyüşü gibi duyulur. Trampeti <strong>2 &amp; 4</strong>. vuruşlara (<em>backbeat</em>) kaydır — anında pop, rock ve soul doğar!</p>
-          <button class="btn-tool" data-play-rhythm="beat-march">▶ Marş (1 &amp; 3)</button>
-          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 &amp; 4)</button>
+          <button class="btn-tool" data-play-rhythm="beat-march">▶ Marş (1 &amp; 3)</button>
+          <button class="btn-tool" data-play-rhythm="beat-backbeat">▶ Backbeat (2 &amp; 4)</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Senkop &amp; swing / shuffle</h5>
           <p><strong>Senkop</strong>, vurguyu zayıf ara vuruşlara («ve») kaydırır. <strong>Swing</strong>'de ise sekizlikler düz 1:1 yerine üçleme hissiyle eşitsiz (yaklaşık 2:1) sıçrar.</p>
-          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Senkoplu groove</button>
-          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Swing hissi</button>
+          <button class="btn-tool" data-play-rhythm="beat-syncopation">▶ Senkoplu groove</button>
+          <button class="btn-tool" data-play-rhythm="beat-swing">▶ Swing hissi</button>
         </div>
       </div>
     </article>
@@ -2698,7 +2698,7 @@ function renderRhythmReferenceHTML_TR() {
         </ul>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ «3'e karşı 2» poliritmini dinle</button>
+        <button class="btn-tool" data-play-rhythm="poly-3-2">▶ «3'e karşı 2» poliritmini dinle</button>
       </div>
     </article>
   `;
@@ -2710,7 +2710,7 @@ const RHYTHM_INSTRUMENTS_DATA_TR = [
     tag: "Bateri • Pes temel",
     tagClass: "tag-peach",
     name: "Bas davul / kick",
-    role: "Peslerde ağırlık ve darbe (~50–120 Hz)",
+    role: "Peslerde ağırlık ve darbe (~50–120 Hz)",
     desc: "Baterinin pedalla ayakla çalınan en büyük davulu. Ağır vuruşları (çoğunlukla 1 ve 3, ya da elektronik müzikte dört vuruşun hepsini) sabitler ve bas gitarla kenetlenir.",
     rhythmKey: "inst-kick",
     btnLabel: "Bas davulu dinle"
@@ -2819,7 +2819,7 @@ function renderRhythmInstrumentsHTML_TR(filterCat = "all") {
         Groove'u berrak tutmak için her çalgı kendi ses bandında yer alır: en altta <strong>bas davul</strong>, ortada patlayan <strong>trampet</strong>, en üstte parlayan <strong>hi-hat &amp; shaker</strong>.
       </p>
       <div class="k-btn-row" style="margin-top:0.35rem;">
-        <button class="btn-tool" data-play-rhythm="band-groove">▶ Toplu groove (kick + snare + hi-hat + shaker)</button>
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Toplu groove (kick + snare + hi-hat + shaker)</button>
       </div>
     </div>
   `;
@@ -2836,7 +2836,7 @@ function renderRhythmInstrumentsHTML_TR(filterCat = "all") {
       <p>${item.desc}</p>
       ${item.rhythmKey ? `
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
         </div>
       ` : ""}
     </article>
@@ -2867,13 +2867,13 @@ function renderVocalsReferenceHTML_TR() {
           Boğaz, ağız ve burun boşlukları bu ham sesi süzer. Dil, çene, dudaklar ve yumuşak damağın hareketi <em>formant</em> denen rezonans tepelerini kaydırır ve yuvarlak bir «U»yu parlak bir «İ»ye dönüştürür.
         </div>
         <div class="physics-fact-item">
-          <strong>4. Şarkıcı formantı (~3000 Hz)</strong>
-          Alt yutağı genişleten opera sanatçıları enerjiyi 2,8–3,2 kHz civarında — tam da orkestra spektrumunun boşluk bıraktığı yerde — yoğunlaştırır. Böylece mikrofonsuz tek bir ses 80 çalgının üstüne çıkabilir!
+          <strong>4. Şarkıcı formantı (~3000 Hz)</strong>
+          Alt yutağı genişleten opera sanatçıları enerjiyi 2,8–3,2 kHz civarında — tam da orkestra spektrumunun boşluk bıraktığı yerde — yoğunlaştırır. Böylece mikrofonsuz tek bir ses 80 çalgının üstüne çıkabilir!
         </div>
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Koro akorunu dinle</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Koro akorunu dinle</button>
       </div>
     </article>
 
@@ -2904,7 +2904,7 @@ function renderVocalsReferenceHTML_TR() {
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
-          5–7 Hz civarında doğal, esnek ve düzenli bir perde-şiddet salınımı. Uzun notalara sıcaklık katar ve solo sesin koro üzerinde parlamasına yardımcı olur.
+          5–7 Hz civarında doğal, esnek ve düzenli bir perde-şiddet salınımı. Uzun notalara sıcaklık katar ve solo sesin koro üzerinde parlamasına yardımcı olur.
         </div>
         <div class="physics-fact-item">
           <strong>Scat &amp; doğuşkan (höömey) şarkıcılığı</strong>
@@ -2949,10 +2949,10 @@ function renderVocalsReferenceHTML_TR() {
       </div>
 
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Soprano aralığı</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Alto aralığı</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Tenor aralığı</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Bas temeli</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Soprano aralığı</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Alto aralığı</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Tenor aralığı</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Bas temeli</button>
       </div>
     </article>
 
@@ -2965,9 +2965,9 @@ function renderVocalsReferenceHTML_TR() {
       <p>Piyanolar <strong>12 eşit tampere</strong> sistemle akortlanır: 12 tonun hepsi çalınabilsin diye büyük üçlüleri yaklaşık 14 sent daha tizdir. Şarkıcılar ise sabit tuşlara ya da çekiçlere bağlı değildir.</p>
       <p>Eşliksiz söylediklerinde iyi koristler aralıklarını içgüdüsel olarak <strong>saf entonasyonun temiz oranlarına</strong> (2:1 oktav, 3:2 beşli, 5:4 büyük üçlü) göre ayarlar. Büyük üçlü hiç vuru olmadan yerine oturduğu anda ortak doğuşkanlar birbirini güçlendirir ve tüm akor şaşırtıcı bir ışıltıyla açılır (ünlü «barbershop ring» etkisi).</p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Ses ses üst üste ekle (bas → sop.)</button>
-        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Tam SATB koro akoru</button>
-        <button class="btn-tool" data-open-warmup="true">▶ 5 dakikalık ses ısıtmayı aç</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Ses ses üst üste ekle (bas → sop.)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Tam SATB koro akoru</button>
+        <button class="btn-tool" data-open-warmup="true">▶ 5 dakikalık ses ısıtmayı aç</button>
       </div>
     </article>
   `;
@@ -3210,7 +3210,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Duvar piyanosu & konser kuyruklu piyano",
         tag: "Vurmalı teller (çekiç mekanizması)",
         tagClass: "tag-peach",
-        range: "La0 – Do8 (88 tuş • 27,5 – 4186 Hz)",
+        range: "La0 – Do8 (88 tuş • 27,5 – 4186 Hz)",
         tuning: "Esnetilmiş eşit tampere (~230 tel)",
         role: "Klasik, caz, pop ve besteciliğin evrensel dayanağı",
         desc: "Keçe kaplı çekiçler yüksek gerilimli çelik tellere (nota başına 3 ünison tele kadar!) <strong>vurur</strong> ve serbestçe titreşmeleri için hemen geri seker. <em>Sustain (uzatma) pedalı</em> tüm susturucuları aynı anda kaldırarak vurulmayan tellerin de sempatik titreşimle tınlamasını sağlar.",
@@ -3234,7 +3234,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Borulu org & armonyum",
         tag: "Aerofon (rüzgâr sandığı & register'lar)",
         tagClass: "tag-lilac",
-        range: "16'/32' sub-bastan (< 16 Hz!) 1' mikstürlere",
+        range: "16'/32' sub-bastan (< 16 Hz!) 1' mikstürlere",
         tuning: "Ayak boyuna göre dudaklı ve dilli borular",
         role: "Sonsuz uzayan anıtsal çokseslilik",
         desc: "El klavyeleri ve ayak pedalları, basınçlı havayı yüzlerce veya binlerce kalay ve ahşap boruya gönderen valfleri açar. <em>Dudaklı register'lar</em> dev flütler gibi, <em>dilli register'lar</em> trompetler gibi tınlar. Parmak basılı kaldığı sürece her nota tam güçle sürer!",
@@ -3333,7 +3333,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Çıkarımsal synthesizer'lar (analog & sanal)",
         tag: "Osilatör + filtre + zarf (ADSR)",
         tagClass: "tag-sage",
-        range: "Tüm işitilebilir spektrum (20 Hz sub-bastan tizlere)",
+        range: "Tüm işitilebilir spektrum (20 Hz sub-bastan tizlere)",
         tuning: "Volt/oktav veya MIDI (mikroaralıklar dahil)",
         role: "Güçlü baslar, keskin lead'ler, kadifemsi analog pad'ler",
         desc: "Minimoog ile ünlenen klasik mimari: <strong>1. Osilatör (VCO)</strong> <em>testere dişi</em> (tüm doğuşkanlar: geniş ve yaylıya yakın), <em>kare/darbe dalgası</em> (tek doğuşkanlar: ahşap ve oyuk) veya <em>üçgen/sinüs</em> (saf/sub) gibi zengin dalgalar üretir. <strong>2. Filtre (VCF)</strong> <em>cutoff</em> ve <em>rezonans</em> ile parlaklığı yontar! <strong>3. Zarf (ADSR)</strong> atak, düşüş, sürdürme ve bırakmayı şekillendirir.",
@@ -3349,7 +3349,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         range: "Kristal seslerden hareketli sinematik dokulara",
         tuning: "Örnek düzeyinde hassas / mikrotonal",
         role: "Camsı çanlar ve 80'ler elektrik piyanoları, modern baslar ve pad'ler",
-        desc: "<strong>FM sentezi</strong> (Yamaha DX7'de efsaneleşen) bir dalganın frekansını ses hızında başka bir dalgayla modüle ederek filtresiz buz gibi metalik çanlar, 80'ler elektrik piyanoları ve sert baslar üretir. <strong>Wavetable</strong> synth'ler değişen dalga biçimleri arasında kayar; <strong>granüler sentez</strong> ise kayıtları 10–50 ms'lik taneciklere bölüp ses bulutları örer.",
+        desc: "<strong>FM sentezi</strong> (Yamaha DX7'de efsaneleşen) bir dalganın frekansını ses hızında başka bir dalgayla modüle ederek filtresiz buz gibi metalik çanlar, 80'ler elektrik piyanoları ve sert baslar üretir. <strong>Wavetable</strong> synth'ler değişen dalga biçimleri arasında kayar; <strong>granüler sentez</strong> ise kayıtları 10–50 ms'lik taneciklere bölüp ses bulutları örer.",
         demos: [
           { label: "Doğuşkanlarca zengin süzülen pad", style: "synth-pad", notes: "A2,E3,G3,B3,D4", dur: 2.3, step: 0 }
         ]
@@ -3395,8 +3395,8 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Senfoni orkestrası (~70–100 müzisyen)",
         tag: "4 büyük aile",
         tagClass: "tag-peach",
-        range: "Kontrbasın sub-pesinden pikolonun parıltısına (16 Hz – >4 kHz)",
-        tuning: "Konser La4 = 440–443 Hz",
+        range: "Kontrbasın sub-pesinden pikolonun parıltısına (16 Hz – >4 kHz)",
+        tuning: "Konser La4 = 440–443 Hz",
         role: "Devasa dinamik aralık ve eksiksiz orkestral palet",
         desc: "Neden 2–4 tahta veya bakır üflemeliye karşılık 50'den fazla yaylı vardır? Çünkü tek bir trompet on kemanı bastırır! Büyük yaylı grubu kesintisiz <em>halıyı</em> dokur, solo tahta üflemeliler çevik çizgiler çizer, bakırlar kahramanca zirveler kurar, timpani ve vurmalılar ise dramatik nefesi üfler.",
         demos: [
@@ -3435,7 +3435,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         range: "Sub-bas temelinden vokal varlığının havasına",
         tuning: "Bas davul ile bas gitar arasında sıkı pocket",
         role: "Sağlam groove, akılda kalıcı nakaratlar ve öne çıkan vokal",
-        desc: "<strong>Bas davul + bas gitar (veya 808)</strong> pes temeli (40–250 Hz) mühürler. <strong>Trampet &amp; hi-hat</strong> ritmik çerçeveyi yontar. <strong>Gitarlar, tuşlular veya synth'ler</strong> orta bölgeyi (300 Hz – 3 kHz) doldurur ve <strong>ana vokalin</strong> (1–4 kHz) nefes alması için kıtalarda hafifçe geri çekilir.",
+        desc: "<strong>Bas davul + bas gitar (veya 808)</strong> pes temeli (40–250 Hz) mühürler. <strong>Trampet &amp; hi-hat</strong> ritmik çerçeveyi yontar. <strong>Gitarlar, tuşlular veya synth'ler</strong> orta bölgeyi (300 Hz – 3 kHz) doldurur ve <strong>ana vokalin</strong> (1–4 kHz) nefes alması için kıtalarda hafifçe geri çekilir.",
         demos: [
           { label: "Grup dizilimi (bas + klavye)", style: "piano", notes: "A2,E3,G3,B3,C#4", dur: 1.6, step: 110 }
         ]
@@ -3474,7 +3474,7 @@ function renderInstrumentModuleHTML_TR(refKey) {
       <p>${item.desc}</p>
       ${item.demos && item.demos.length ? `
         <div class="k-btn-row">
-          ${item.demos.map(d => `<button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>`).join("")}
+          ${item.demos.map(d => `<button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>`).join("")}
         </div>
       ` : ""}
     </article>
@@ -3731,8 +3731,8 @@ function renderModesReferenceHTML_TR(familyFilter = "all") {
       <p>${m.desc}</p>
       <p>${m.usage}</p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Dizi (${m.rootLabel})</button>
-        <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Döngü: ${m.vamp}</button>
+        <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Dizi (${m.rootLabel})</button>
+        <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Döngü: ${m.vamp}</button>
       </div>
     </article>
   `).join("");
@@ -3929,7 +3929,7 @@ function renderKeysReferenceHTML_TR(circleFilter = "all") {
 
     <div class="k-sibling-bar">
       <span><strong>Gözünle &amp; kulağınla keşfet:</strong> Canlı akorlar ve modülasyonlarla etkileşimli Beşliler Çemberi çarkını aç.</span>
-      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Beşliler Çemberini aç →</button>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Beşliler Çemberini aç →</button>
     </div>
 
     <article class="knowledge-card">
@@ -3977,8 +3977,8 @@ function renderKeysReferenceHTML_TR(circleFilter = "all") {
       <p><strong>Diyatonik akorlar:</strong> <code>${k.chords}</code></p>
       <p class="k-tip">${k.instrumentTip}</p>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName.split(" ")[0]} majör kadansı</button>
-        <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+        <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName.split(" ")[0]} majör kadansı</button>
+        <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
       </div>
     </article>
   `).join("");
@@ -3999,9 +3999,9 @@ function renderKeysReferenceHTML_TR(circleFilter = "all") {
         <li><strong>Melodik minör:</strong> Şarkıcılar için o atlayışı yumuşatmak adına çıkışta 6. dereceyi de yükseltir (<code>Fa → Fa♯, Sol → Sol♯</code>); klasik müzik inişte genellikle doğal minöre dönerken caz her iki yönde de yükseltilmiş biçimi korur.</li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Doğal La minör</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Armonik La minör</button>
-        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Melodik La minör</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Doğal La minör</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Armonik La minör</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Melodik La minör</button>
       </div>
     </article>
 
@@ -4030,8 +4030,8 @@ function renderKeysReferenceHTML_TR(circleFilter = "all") {
         </div>
       </div>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-custom="key-variant">▶ Adaş Do ↔ Dom</button>
-        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediyant Do → La♭ → Do</button>
+        <button class="btn-tool" data-play-custom="key-variant">▶ Adaş Do ↔ Dom</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediyant Do → La♭ → Do</button>
       </div>
     </article>
 
@@ -4145,10 +4145,10 @@ function renderSingAndPlayReferenceHTML_TR() {
         </li>
       </ul>
       <div class="k-btn-row">
-        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Al. 1: Üzerinde konuşmalık groove</button>
-        <button class="btn-tool" data-play-custom="sp-drone">▶ Al. 3: Dem sesi + melodi</button>
-        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Al. 4: Güçlü zaman vs. erken giriş</button>
-        <button class="btn-tool" data-play-custom="sp-poly">▶ Al. 5: Hareketli bas, sabit nota</button>
+        <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Al. 1: Üzerinde konuşmalık groove</button>
+        <button class="btn-tool" data-play-custom="sp-drone">▶ Al. 3: Dem sesi + melodi</button>
+        <button class="btn-tool" data-play-custom="sp-syncopation">▶ Al. 4: Güçlü zaman vs. erken giriş</button>
+        <button class="btn-tool" data-play-custom="sp-poly">▶ Al. 5: Hareketli bas, sabit nota</button>
       </div>
     </article>
 
@@ -4280,8 +4280,8 @@ function renderCircleOfFifthsTheoryHTML_TR() {
           <li><strong>Sıcaklık ile parlak ivmeyi karşılaştır:</strong> Çarkta sola dönmek (<code>I → IV → bVII</code>) ayakları yere basan soul bir temel verir; sağa tırmanmak (<code>I → V → V/V</code>) ise enerji ve parlaklık katar.</li>
         </ul>
         <div class="k-btn-row">
-          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Çember çekimini dinle (Lam–Rem–Sol7–Do)</button>
-          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Saat yönü ivmesini dinle (Do–Re (V/V)–Sol–Do)</button>
+          <button class="btn-tool" data-play-progression="vi,ii,V7,I">▶ Çember çekimini dinle (Lam–Rem–Sol7–Do)</button>
+          <button class="btn-tool" data-play-progression="I,V/V,V,I">▶ Saat yönü ivmesini dinle (Do–Re (V/V)–Sol–Do)</button>
         </div>
       </div>
     </details>
@@ -4383,21 +4383,21 @@ function renderNotationReferenceHTML_TR() {
           <h5>Sol anahtarı (G)</h5>
           <p>Ortadaki kıvrımı <strong>2. çizgiyi = Sol4 (G4)</strong> sarar. Şan (soprano/alto), keman, flüt, trompet, gitar ve piyanonun sağ eli için standarttır.</p>
           <p><strong>Referanslar (alttan üste):</strong> çizgiler <em>Mi – Sol – Si – Re – Fa</em>; aralıklar <em>Fa – La – Do – Mi</em>.</p>
-          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Sol4 (G4) dayanağını dinle</button>
+          <button type="button" class="btn-tool" data-play-solo-note="G4">▶ Sol4 (G4) dayanağını dinle</button>
         </div>
         <div class="notation-knowledge-card">
           ${bassAnchorSvg}
           <h5>Fa anahtarı (F)</h5>
           <p>İki noktası <strong>4. çizgiyi = Fa3 (F3)</strong> çerçeveler. Piyanonun sol eli, çello, kontrbas, bas gitar, trombon ve pes sesler için vazgeçilmezdir.</p>
           <p><strong>Referanslar (alttan üste):</strong> çizgiler <em>Sol – Si – Re – Fa – La</em>; aralıklar <em>La – Do – Mi – Sol</em>.</p>
-          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Fa3 (F3) dayanağını dinle</button>
+          <button type="button" class="btn-tool" data-play-solo-note="F3">▶ Fa3 (F3) dayanağını dinle</button>
         </div>
         <div class="notation-knowledge-card">
           ${altoAnchorSvg}
           <h5>Alto / Do anahtarı (3. çizgi)</h5>
           <p>Tam merkezi <strong>3. (orta) çizgiyi = orta Do (C4)</strong> işaret eder. Orkestrada viyolanın ve pek çok çoksesli partisyonun doğal anahtarıdır.</p>
           <p><strong>Simetri ipucu:</strong> Ortadaki <code>C4</code>'ün üstüne <em>Mi</em> (4.) ve <em>Sol</em> (5.), hemen altına ise <em>La</em> (2.) ve <em>Fa</em> (1.) yerleşir.</p>
-          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Do4 (C4) dayanağını dinle</button>
+          <button type="button" class="btn-tool" data-play-solo-note="C4">▶ Do4 (C4) dayanağını dinle</button>
         </div>
       </div>
 
@@ -4444,9 +4444,9 @@ function renderNotationReferenceHTML_TR() {
         <div class="notation-knowledge-card">
           ${accSvg}
           <div class="k-btn-row" style="margin-top:0.25rem;">
-            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
-            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
-            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F4">▶ F4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="F#4">▶ F♯4 / G♭4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="Bb4">▶ B♭4</button>
           </div>
         </div>
         <div class="notation-knowledge-card">
@@ -4547,8 +4547,8 @@ function renderArrangingReferenceHTML_TR() {
         <li><strong>4. Karşı ezgi &amp; süslemeler (fill):</strong> Tam ana melodi nefes aldığında araya giren küçük melodik yanıtlar.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Yalın taslak (melodi &amp; bas)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. 4 katmanlı tam düzenleme</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-sketch">▶ 1. Yalın taslak (melodi &amp; bas)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-full-layers">▶ 2. 4 katmanlı tam düzenleme</button>
       </div>
     </article>
 
@@ -4564,8 +4564,8 @@ function renderArrangingReferenceHTML_TR() {
         <li><strong>Ritmik tamamlayıcılık:</strong> Maskelemeyi önlemek için uzun değerleri (pad) kısa, net motiflerle eşleştir.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Bulanık: peste dar üçlüler</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Berrak: dengeli açık voicing</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-muddy">▶ Bulanık: peste dar üçlüler</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-voicing-open">▶ Berrak: dengeli açık voicing</button>
       </div>
     </article>
 
@@ -4581,8 +4581,8 @@ function renderArrangingReferenceHTML_TR() {
         <li><strong>Eksiltmenin gücü («drop»):</strong> Bir ölçülüğüne neredeyse tüm çalgıları aniden çekmek çoğu zaman yeni bir şey eklemekten daha büyük etki yaratır.</li>
       </ul>
       <div class="k-btn-row" style="margin-top:0.5rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Çağrı &amp; yanıt (soru / cevap)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Ters hareketli kontrpuan</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-call-response">▶ Çağrı &amp; yanıt (soru / cevap)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-counterpoint">▶ Ters hareketli kontrpuan</button>
       </div>
     </article>
 
@@ -4596,8 +4596,8 @@ function renderArrangingReferenceHTML_TR() {
         <strong>Yeniden armonize etme (reharmonizasyon)</strong>, alttaki akorları değiştirirken melodiyi aynen korur (ör. basit bir <code>Do – Sol – Do</code> yerine <code>Fmaj7 – Fm6 – Am9</code>).
       </p>
       <div class="k-btn-row" style="margin-top:0.45rem;margin-bottom:0.65rem;">
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Basit akorlar üzerinde melodi (I–V–I)</button>
-        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Sinematik yeniden armonize edilmiş aynı melodi</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-plain">▶ Basit akorlar üzerinde melodi (I–V–I)</button>
+        <button type="button" class="btn-tool" data-play-custom="arr-reharm-cinema">▶ Sinematik yeniden armonize edilmiş aynı melodi</button>
       </div>
       <div class="k-meta-box">
         <div><strong>Düzenlemelerin için 5 kilit soru:</strong></div>
@@ -4608,9 +4608,9 @@ function renderArrangingReferenceHTML_TR() {
         <div>5. <strong>Mute (susturma) tuşu testi:</strong> Bir kanalı susturduğunda parça hiçbir şey kaybetmiyorsa ona gerçek bir rol ver ya da çıkar!</div>
       </div>
       <div class="k-btn-row" style="margin-top:0.55rem;">
-        <button type="button" class="btn-tool" data-jump-ref="ensembles">Orkestralar &amp; Topluluklara git →</button>
-        <button type="button" class="btn-tool" data-jump-ref="cadences">Kadanslar &amp; Armoniye git →</button>
-        <button type="button" class="btn-tool" data-jump-ref="physics">Fizik &amp; Doğuşkanlara git →</button>
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">Orkestralar &amp; Topluluklara git →</button>
+        <button type="button" class="btn-tool" data-jump-ref="cadences">Kadanslar &amp; Armoniye git →</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">Fizik &amp; Doğuşkanlara git →</button>
       </div>
     </article>
   `;
@@ -5017,9 +5017,9 @@ const CHORDS_REFERENCE_COPY_TR = {
   sec1MajorText: "Altta <strong>büyük 3’lü</strong> (4 YT, örn. <code>C → E</code>), üstte <strong>küçük 3’lü</strong> (3 YT, <code>E → G</code>). Birlikte tam 5’li (7 YT) oluştururlar — parlak, net ve kararlı.",
   sec1MinorTitle: "Minör Üçlü (3 + 4 yarım ton)",
   sec1MinorText: "Altta <strong>küçük 3’lü</strong> (3 YT, <code>C → E♭</code>), üstte <strong>büyük 3’lü</strong> (4 YT, <code>E♭ → G</code>). Dış çerçeve yine tam 5’li, ancak ortadaki sesin bir yarım ton inmesi tınıyı sıcak ve hüzünlü kılar.",
-  sec1BtnBuildMaj: "▶ Majör Kur (C – E – G)",
-  sec1BtnBuildMin: "▶ Minör Kur (C – E♭ – G)",
-  sec1BtnCompare: "▶ Karşılaştır: Majör ↔ Minör",
+  sec1BtnBuildMaj: "▶ Majör Kur (C – E – G)",
+  sec1BtnBuildMin: "▶ Minör Kur (C – E♭ – G)",
+  sec1BtnCompare: "▶ Karşılaştır: Majör ↔ Minör",
 
   lexTag: "2. Akor Sözlüğü",
   lexChip: "Dinlenebilir 18 Tür",
@@ -5035,9 +5035,9 @@ const CHORDS_REFERENCE_COPY_TR = {
   lblStructure: "Yapı:",
   lblCharacter: "Karakter:",
   lblUsage: "Kullanım & kulak ipucu:",
-  btnBlock: "▶ Tam Akor",
-  btnArpUp: "▶ Arpej ↗",
-  btnArpDown: "▶ Arpej ↘",
+  btnBlock: "▶ Tam Akor",
+  btnArpUp: "▶ Arpej ↗",
+  btnArpDown: "▶ Arpej ↘",
 
   sec3Tag: "3. Çevrimler & Slash Akorlar",
   sec3Chip: "Bas: 1 • 3 • 5 • 7",
@@ -5050,11 +5050,11 @@ const CHORDS_REFERENCE_COPY_TR = {
     "<strong>7’lilerde 3. Çevrim (<code>Bass: 7</code>, örn. <code>G7/F</code>, şifre <code>2</code>):</strong> Yedili en alttadır! Neredeyse zorunlu olarak bir adım aşağı, hedef akorun üçlüsüne çözülür (<code>G7/F → C/E</code>).",
     "<strong>Slash Akorları okumak (<code>Akor/Bas</code>):</strong> Eğik çizginin solu akoru, sağı en pest bas notasını gösterir. <code>C/E</code> bir çevrimdir; <code>F/G</code> ise akor dışı bir bas koyarak meşhur askıda pop tınısını (<code>G9sus4</code>) yaratır."
   ],
-  sec3BtnRoot: "▶ Kök Konumu (C)",
-  sec3BtnInv1: "▶ 1. Çevrim (C/E)",
-  sec3BtnInv2: "▶ 2. Çevrim (C/G)",
-  sec3BtnInv3: "▶ 3. Çevrim (G7/F → C/E)",
-  sec3BtnWalkdown: "▶ İnen Bas Hattı (C – G/B – Am – C/G – F)",
+  sec3BtnRoot: "▶ Kök Konumu (C)",
+  sec3BtnInv1: "▶ 1. Çevrim (C/E)",
+  sec3BtnInv2: "▶ 2. Çevrim (C/G)",
+  sec3BtnInv3: "▶ 3. Çevrim (G7/F → C/E)",
+  sec3BtnWalkdown: "▶ İnen Bas Hattı (C – G/B – Am – C/G – F)",
 
   sec4Tag: "4. Diyatonik Derece Akorları",
   sec4Chip: "Dizi → Akorlar",
@@ -5080,8 +5080,8 @@ const CHORDS_REFERENCE_COPY_TR = {
     { roman: "VI", name: "F", sub: "Fmaj7 • Maj", cls: "is-major", seq: "53:65,69,72" },
     { roman: "VII", name: "G", sub: "G7 • Maj", cls: "is-major", seq: "55:67,71,74" }
   ],
-  sec4BtnMajScale: "▶ Do Majör’de 7 Dereceyi Dinle (I → vii° → I)",
-  sec4BtnMinScale: "▶ La Minör’de 7 Dereceyi Dinle (i → VII → i)",
+  sec4BtnMajScale: "▶ Do Majör’de 7 Dereceyi Dinle (I → vii° → I)",
+  sec4BtnMinScale: "▶ La Minör’de 7 Dereceyi Dinle (i → VII → i)",
 
   sec5Tag: "5. Uzantılar, Voicing & Ses Yürüyüşü",
   sec5Chip: "9 • 11 • 13 & Voice Leading",
@@ -5092,9 +5092,9 @@ const CHORDS_REFERENCE_COPY_TR = {
     "<strong>Kılavuz Sesler (3’lü &amp; 7’li):</strong> 3’lü (<code>3</code>) ve 7’li (<code>7</code>) bir dörtlü akorun neredeyse tüm karakterini belirler. Tam 5’li (<code>5</code>) zaten kök sesin doğuşkanlarında güçlüdür; caz veya grup düzenlemelerinde rahatça atılabilir.",
     "<strong>Ses Yürüyüşü (Voice Leading):</strong> Her akor değişiminde eli uzaklara zıplatmak yerine <strong>ortak notaları sabit tut</strong> ve diğer sesleri sadece 1–2 yarım ton oynat. Basit bir pop döngüsü bile anında akıcı ve şarkı gibi duyulur."
   ],
-  sec5BtnCompare9: "▶ Karşılaştır: Csus2 → Cadd9 → Cmaj9",
-  sec5BtnJumpy: "▶ Zıplayan Kök Konumları (C – Am – F – G – C)",
-  sec5BtnSmooth: "▶ Akıcı Ses Yürüyüşü (aynı akorlar, en kısa adımlar)",
+  sec5BtnCompare9: "▶ Karşılaştır: Csus2 → Cadd9 → Cmaj9",
+  sec5BtnJumpy: "▶ Zıplayan Kök Konumları (C – Am – F – G – C)",
+  sec5BtnSmooth: "▶ Akıcı Ses Yürüyüşü (aynı akorlar, en kısa adımlar)",
 
   sec6Tag: "6. Akor Sembolü Kopya Kâğıdı",
   sec6Chip: "Sembolleri Okumak",
@@ -5123,10 +5123,10 @@ const CHORDS_REFERENCE_COPY_TR = {
     "<strong>3. Yediliyi dinle:</strong> Üstte ipeksi bir parlaklık (<code>maj7</code>), güçlü ileri itiş (<code>7</code>) yoksa yumuşak bir yastık (<code>m7</code>) mı duyuyorsun?",
     "<strong>4. Çevrimlerde en pest sesi mırıldan:</strong> Önce bas notasını söyle ve sağlam temel (<code>1</code>), hafif 3’lü (<code>3</code>) yoksa süzülen 5’li (<code>5</code>) gibi mi hissettirdiğine bak."
   ],
-  sec7JumpIntervals: "Aralıklara Git →",
-  sec7JumpCadences: "Kadanslar & Armoni →",
-  sec7JumpCircle: "Beşliler Çemberi →",
-  sec7JumpArranging: "Aranjmana Git →"
+  sec7JumpIntervals: "Aralıklara Git →",
+  sec7JumpCadences: "Kadanslar & Armoni →",
+  sec7JumpCircle: "Beşliler Çemberi →",
+  sec7JumpArranging: "Aranjmana Git →"
 };
 
 // =========================================================================
@@ -5134,21 +5134,21 @@ const CHORDS_REFERENCE_COPY_TR = {
 // =========================================================================
 const PRODUCTION_REFERENCE_COPY_TR = {
   sec1Tag: "1. Frekans Haritası",
-  sec1Chip: "63 Hz → 12 kHz",
+  sec1Chip: "63 Hz → 12 kHz",
   sec1Title: "Frekans Spektrumu: Her Enstrümanın Yaşadığı Yer",
-  sec1Lead: "İnsan kulağı yaklaşık <strong>20 Hz ile 20 kHz</strong> arasını duyar ve frekansları <strong>oktavlar halinde logaritmik</strong> algılar: her iki katına çıkış (örn. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) eşit bir adım gibi duyulur. EQ egzersizlerinin <strong>pembe gürültü (pink noise)</strong> kullanma nedeni budur; her oktava eşit enerji dağıtır. Her banda dokunup EQ A/B veya saf referans tonu dinle:",
-  btnEqAb: "▶ EQ A/B",
-  btnTone: "▶ Ton",
+  sec1Lead: "İnsan kulağı yaklaşık <strong>20 Hz ile 20 kHz</strong> arasını duyar ve frekansları <strong>oktavlar halinde logaritmik</strong> algılar: her iki katına çıkış (örn. <code>125 Hz → 250 Hz → 500 Hz → 1 kHz</code>) eşit bir adım gibi duyulur. EQ egzersizlerinin <strong>pembe gürültü (pink noise)</strong> kullanma nedeni budur; her oktava eşit enerji dağıtır. Her banda dokunup EQ A/B veya saf referans tonu dinle:",
+  btnEqAb: "▶ EQ A/B",
+  btnTone: "▶ Ton",
   bands: [
-    { hz: 63,    title: "63 Hz • Sub-Bas",           range: "20 – 80 Hz",       desc: "Duyulmaktan çok hissedilir: derin kick temeli, 808 sub ve sinematik ağırlık. Fazlası headroom’u hızla tüketir ve küçük hoparlörlerde uğultu yapar." },
-    { hz: 125,   title: "125 Hz • Bas & Güç",        range: "80 – 180 Hz",      desc: "Bas gitar, kick gövdesi ve pes vokallerin sıcaklığı ve fiziksel vuruşu. Temelin sıkı mı yoksa şişkin mi olacağını belirler." },
-    { hz: 250,   title: "250 Hz • Dolgunluk / Çamur", range: "180 – 350 Hz",    desc: "Gitar, piyano ve vokal gövdesi — ancak çok kanal burada birikirse klasik <strong>çamur bölgesi</strong> olur. Hafif bir kesim miksi hemen açar." },
-    { hz: 500,   title: "500 Hz • Ahşap & Karton",   range: "350 – 750 Hz",     desc: "Akustik enstrümanların ahşap sıcaklığı; abartıldığında miks boş veya «karton kutu gibi» tınlar." },
-    { hz: 1000,  title: "1 kHz • Çekirdek & Geniz",  range: "750 Hz – 1,5 kHz", desc: "Neredeyse her melodinin merkez çıpası — minik telefon hoparlörlerinde bile duyulur. Fazlası genizden gelir." },
-    { hz: 2000,  title: "2 kHz • Parlaklık & Atak",  range: "1,5 – 3 kHz",      desc: "Konuşma anlaşılırlığı, pena vuruşu ve trampet çıtırtısı. İnsan kulağı bu bölgede özellikle hassastır." },
-    { hz: 4000,  title: "4 kHz • Keskinlik & Yakınlık", range: "3 – 5,5 kHz",   desc: "Ünsüz harfler, gitar ısırığı ve ön planda netlik. Dikkatli kullanılmalıdır; fazlası kulak yorgunluğu yapar." },
-    { hz: 8000,  title: "8 kHz • Işıltı & Parıltı",  range: "6 – 10 kHz",       desc: "Sert S sesleri (6–7 kHz sibilans), zil parıltısı ve akustik gitar ile vokalde taze stüdyo parlaklığı." },
-    { hz: 12000, title: "12 kHz • Hava (Air)",       range: "10 – 16 kHz",      desc: "Tüm miksin üzerinde ipeksi, açık «hava» parıltısı — sertlik eklemeden pencere açmak gibi." }
+    { hz: 63,    title: "63 Hz • Sub-Bas",           range: "20 – 80 Hz",       desc: "Duyulmaktan çok hissedilir: derin kick temeli, 808 sub ve sinematik ağırlık. Fazlası headroom’u hızla tüketir ve küçük hoparlörlerde uğultu yapar." },
+    { hz: 125,   title: "125 Hz • Bas & Güç",        range: "80 – 180 Hz",      desc: "Bas gitar, kick gövdesi ve pes vokallerin sıcaklığı ve fiziksel vuruşu. Temelin sıkı mı yoksa şişkin mi olacağını belirler." },
+    { hz: 250,   title: "250 Hz • Dolgunluk / Çamur", range: "180 – 350 Hz",    desc: "Gitar, piyano ve vokal gövdesi — ancak çok kanal burada birikirse klasik <strong>çamur bölgesi</strong> olur. Hafif bir kesim miksi hemen açar." },
+    { hz: 500,   title: "500 Hz • Ahşap & Karton",   range: "350 – 750 Hz",     desc: "Akustik enstrümanların ahşap sıcaklığı; abartıldığında miks boş veya «karton kutu gibi» tınlar." },
+    { hz: 1000,  title: "1 kHz • Çekirdek & Geniz",  range: "750 Hz – 1,5 kHz", desc: "Neredeyse her melodinin merkez çıpası — minik telefon hoparlörlerinde bile duyulur. Fazlası genizden gelir." },
+    { hz: 2000,  title: "2 kHz • Parlaklık & Atak",  range: "1,5 – 3 kHz",      desc: "Konuşma anlaşılırlığı, pena vuruşu ve trampet çıtırtısı. İnsan kulağı bu bölgede özellikle hassastır." },
+    { hz: 4000,  title: "4 kHz • Keskinlik & Yakınlık", range: "3 – 5,5 kHz",   desc: "Ünsüz harfler, gitar ısırığı ve ön planda netlik. Dikkatli kullanılmalıdır; fazlası kulak yorgunluğu yapar." },
+    { hz: 8000,  title: "8 kHz • Işıltı & Parıltı",  range: "6 – 10 kHz",       desc: "Sert S sesleri (6–7 kHz sibilans), zil parıltısı ve akustik gitar ile vokalde taze stüdyo parlaklığı." },
+    { hz: 12000, title: "12 kHz • Hava (Air)",       range: "10 – 16 kHz",      desc: "Tüm miksin üzerinde ipeksi, açık «hava» parıltısı — sertlik eklemeden pencere açmak gibi." }
   ],
 
   sec2Tag: "2. Ekolayzeri (EQ) Anlamak",
@@ -5159,14 +5159,14 @@ const PRODUCTION_REFERENCE_COPY_TR = {
     "<strong>Low-Cut (Yüksek Geçiren / High-Pass):</strong> Belirli bir frekansın altındaki her şeyi keser. Miksin 1 numaralı temizlik aracıdır — vokal, gitar, yaylı ve zillerdeki gereksiz gürültüyü temizler.",
     "<strong>High-Cut (Alçak Geçiren / Low-Pass):</strong> Belirli bir frekansın üstünü yumuşatır. Sert kanalları ehlileştirir veya arka plan pad’lerini geriye iter.",
     "<strong>Çan Filtre (Bell) &amp; Q Faktörü:</strong> Seçilen bir frekans çevresini yükseltir veya indirir. <em>Düşük Q</em> (örn. <code>0,7</code>) geniş ve müzikal şekillendirir; <em>yüksek Q</em> (örn. <code>4–6</code>) dar ve cerrahi olarak tek bir rezonansı hedefler.",
-    "<strong>Raf Filtresi (Low / High Shelf):</strong> Tüm bas veya tiz ucunu bir plato gibi dengeli biçimde yükseltir ya da indirir (örn. 10 kHz üstüne +2 dB «hava»).",
-    "<strong>Önce Kes (Cut before Boost) &amp; Maskeleme:</strong> İki enstrüman aynı bölge için yarışıyorsa (örn. 80–120 Hz’de kick ve bas), yardımcı kanalı hafifçe <em>kesmek</em>, ana kanalı sürekli yükseltmekten neredeyse her zaman daha temiz duyulur."
+    "<strong>Raf Filtresi (Low / High Shelf):</strong> Tüm bas veya tiz ucunu bir plato gibi dengeli biçimde yükseltir ya da indirir (örn. 10 kHz üstüne +2 dB «hava»).",
+    "<strong>Önce Kes (Cut before Boost) &amp; Maskeleme:</strong> İki enstrüman aynı bölge için yarışıyorsa (örn. 80–120 Hz’de kick ve bas), yardımcı kanalı hafifçe <em>kesmek</em>, ana kanalı sürekli yükseltmekten neredeyse her zaman daha temiz duyulur."
   ],
-  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
-  sec2BtnHighcut: "▶ A/B: High-Cut (1,15 kHz)",
-  sec2BtnWideQ: "▶ A/B: Geniş Q (0,75)",
-  sec2BtnNarrowQ: "▶ A/B: Dar Q (4,6)",
-  sec2BtnCutMid: "▶ A/B: Orta Kesim (500 Hz’de −11 dB)",
+  sec2BtnLowcut: "▶ A/B: Low-Cut (380 Hz)",
+  sec2BtnHighcut: "▶ A/B: High-Cut (1,15 kHz)",
+  sec2BtnWideQ: "▶ A/B: Geniş Q (0,75)",
+  sec2BtnNarrowQ: "▶ A/B: Dar Q (4,6)",
+  sec2BtnCutMid: "▶ A/B: Orta Kesim (500 Hz’de −11 dB)",
 
   sec3Tag: "3. Stereo Alan & Panlama",
   sec3Chip: "Sol • Merkez • Sağ",
@@ -5177,9 +5177,9 @@ const PRODUCTION_REFERENCE_COPY_TR = {
   sec3RightTitle: "Sola &amp; Sağa Açılabilecekler",
   sec3RightText: "<strong>Ritim gitarlar, piyano/klavyeler, geri vokaller, perküsyon ve karşı melodiler</strong> vokale nefes alanı açar. Karşılıklı eşleştirme (örn. gitar sol, piyano sağ) dengeyi korur.",
   sec3Note: "<strong>Mono uyumluluğunu kontrol et:</strong> Kulüp sistemleri, Bluetooth hoparlörler ve telefonlar sol ile sağı sıkça <em>mono</em> olarak birleştirir. Aşırı geniş bir efekt monoda boş veya cılız çıkıyorsa faz iptali yaşanıyordur.",
-  sec3BtnMono: "▶ 1. Dar Mono Miks (her şey merkezde)",
-  sec3BtnStereo: "▶ 2. Geniş Stereo Miks (Gitar Sol · Piyano Sağ)",
-  sec3BtnPanSweep: "▶ 3. Panorama Gezintisi (Sol → Merkez → Sağ)",
+  sec3BtnMono: "▶ 1. Dar Mono Miks (her şey merkezde)",
+  sec3BtnStereo: "▶ 2. Geniş Stereo Miks (Gitar Sol · Piyano Sağ)",
+  sec3BtnPanSweep: "▶ 3. Panorama Gezintisi (Sol → Merkez → Sağ)",
 
   sec4Tag: "4. Derinlik (Yakın & Uzak)",
   sec4Chip: "Reverb • Delay • Doğrudan Ses",
@@ -5188,10 +5188,10 @@ const PRODUCTION_REFERENCE_COPY_TR = {
   sec4Steps: [
     "<strong>1. Kuru vs Yankılı (Dry/Wet):</strong> Doğrudan gelen kuru ses ne kadar fazlaysa müzisyen o kadar yakın hissedilir. Yoğun <em>reverb</em> sesi hemen odanın gerisine iter.",
     "<strong>2. Parlaklık (Tiz kaybı):</strong> Hava mesafe arttıkça tizleri emer. Parlak bir ses yakın, hafif koyulaştırılmış (high-cut) bir ses uzak algılanır.",
-    "<strong>3. Pre-Delay &amp; Delay:</strong> Yankı kuyruğundan önce kısa bir <em>pre-delay</em> (20–50 ms) vokali önde tutar. Ritmik <em>delay</em> (eko) çoğu zaman büyük yankılardan daha temiz bir derinlik sağlar."
+    "<strong>3. Pre-Delay &amp; Delay:</strong> Yankı kuyruğundan önce kısa bir <em>pre-delay</em> (20–50 ms) vokali önde tutar. Ritmik <em>delay</em> (eko) çoğu zaman büyük yankılardan daha temiz bir derinlik sağlar."
   ],
-  sec4BtnDry: "▶ Yakın & doğrudan (kuru, önde)",
-  sec4BtnWet: "▶ Uzak & yumuşak (daha kısık, bol yankı)",
+  sec4BtnDry: "▶ Yakın & doğrudan (kuru, önde)",
+  sec4BtnWet: "▶ Uzak & yumuşak (daha kısık, bol yankı)",
 
   sec5Tag: "5. Dinamik, Kompresör & Headroom",
   sec5Chip: "Threshold • Ratio • Attack • Release",
@@ -5200,7 +5200,7 @@ const PRODUCTION_REFERENCE_COPY_TR = {
   sec5Facts: [
     { title: "Threshold (Eşik)", text: "Kompresörün devreye girdiği seviye (örn. −18 dBFS). Bunun altındaki seslere dokunulmaz." },
     { title: "Ratio (Oran)", text: "Eşik üstünün ne kadar sıkıştırılacağı: <code>2:1</code> yumuşak, <code>4:1</code> sıkı, <code>10:1</code> ve üzeri limiter gibi davranır." },
-    { title: "Attack (Saldırı)", text: "Tepki hızı: <em>hızlı</em> (1–5 ms) sert zirveleri törpüler; <em>yavaş</em> (20–40 ms) ilk vuruşu (punch) geçirir." },
+    { title: "Attack (Saldırı)", text: "Tepki hızı: <em>hızlı</em> (1–5 ms) sert zirveleri törpüler; <em>yavaş</em> (20–40 ms) ilk vuruşu (punch) geçirir." },
     { title: "Release (Bırakma)", text: "Seviyenin normale dönüş hızı — şarkının ritmiyle nefes aldığında en müzikal sonucu verir." }
   ],
   sec5Headroom: "<strong>Headroom &amp; Dijital Clipping (<code>0 dBFS</code>):</strong> Dijital seste <code>0 dBFS</code> kesin tavandır; üstü sert bozulma (clipping) yaratır. Miks sırasında ana çıkışta yaklaşık <code>−6 dBFS</code> boşluk bırak, son ses yüksekliğini temiz bir <strong>limiter</strong> ile yükselt.",
@@ -5209,13 +5209,13 @@ const PRODUCTION_REFERENCE_COPY_TR = {
   sec6Chip: "Fletcher-Munson & Molalar",
   sec6Title: "Kısık Sesle Dinlemek Hem Kulaklarını Hem Miksini Nasıl Korur?",
   sec6Steps: [
-    "<strong>Ses Yüksekliği Tuzağı (Fletcher-Munson Eğrisi):</strong> Ses açıldıkça insan kulağı bas ve tizleri otomatik olarak daha güçlü algılar. Bu yüzden «+1 dB daha yüksek» her zaman daha iyi sanılır — A/B karşılaştırmalarında seviyeyi mutlaka eşitle!",
+    "<strong>Ses Yüksekliği Tuzağı (Fletcher-Munson Eğrisi):</strong> Ses açıldıkça insan kulağı bas ve tizleri otomatik olarak daha güçlü algılar. Bu yüzden «+1 dB daha yüksek» her zaman daha iyi sanılır — A/B karşılaştırmalarında seviyeyi mutlaka eşitle!",
     "<strong>Kısık Seste Kontrol Et:</strong> Miksi sohbet seviyesine indir. Vokal, trampet ve ana melodi hâlâ netse dengen oturmuş demektir.",
     "<strong>Kulak Sağlığı &amp; Molalar:</strong> 30–45 dakikalık yoğun dinlemeden sonra kulaklar sert tizlere veya fazla basa alışır. Sadece 5 dakikalık gerçek sessizlik algını sıfırlar ve işitmeni ömür boyu korur."
   ],
-  sec6JumpArticle: "Makale: Gövde, Keskinlik & Hava →",
-  sec6JumpPhysics: "Fizik & Ses’e Git →",
-  sec6JumpArranging: "Aranjmana Git →"
+  sec6JumpArticle: "Makale: Gövde, Keskinlik & Hava →",
+  sec6JumpPhysics: "Fizik & Ses’e Git →",
+  sec6JumpArranging: "Aranjmana Git →"
 };
 
 // =========================================================================
@@ -5231,8 +5231,8 @@ const MELODY_REFERENCE_COPY_TR = {
   sec1RightTitle: "Atlayışlar Doruk Yaratır",
   sec1RightText: "Yukarı doğru geniş bir atlayış (4’lü, 5’li, 6’lı veya oktav) bir anda alanı açar — özellikle sonrasında <strong>ters yönde yanaşık adımlarla dengelendiğinde</strong> çok etkileyicidir.",
   sec1Contours: "<strong>4 Klasik Melodi Konturu:</strong> <em>Kemer</em> (doruğa çıkıp sakin iner — zamansız klasik), <em>Dalga</em> (yumuşak salınır), <em>Yükseliş</em> (gerilim biriktirir) ve <em>İniş</em> (iç çekiş, rahatlama).",
-  sec1BtnStepwise: "▶ Söylenebilir Kemer Melodisi (adım + dengeli atlayış)",
-  sec1BtnJumpy: "▶ Karşıtlık: Sadece Geniş Atlayışlar (huzursuz & zor)",
+  sec1BtnStepwise: "▶ Söylenebilir Kemer Melodisi (adım + dengeli atlayış)",
+  sec1BtnJumpy: "▶ Karşıtlık: Sadece Geniş Atlayışlar (huzursuz & zor)",
 
   sec2Tag: "2. Motif, Varyasyon & Sekans",
   sec2Chip: "3 Notadan Bir Şarkı Doğar",
@@ -5244,8 +5244,8 @@ const MELODY_REFERENCE_COPY_TR = {
     "<strong>Ritmik Varyasyon:</strong> Aynı notalar yeni bir ritimle (senkop, noktalı nota veya es) taze duyulur ama bağı koparmaz.",
     "<strong>Doruk (Climax):</strong> Üçüncü tekrarda melodi kalıbı kırar ve en tiz veya en duygulu notasına ulaşır."
   ],
-  sec2BtnSeq: "▶ Melodik Sekans (aynı motif basamakla yükseliyor)",
-  sec2BtnVar: "▶ Motif + Ritmik Varyasyon (aynı notalar, yeni groove)",
+  sec2BtnSeq: "▶ Melodik Sekans (aynı motif basamakla yükseliyor)",
+  sec2BtnVar: "▶ Motif + Ritmik Varyasyon (aynı notalar, yeni groove)",
 
   sec3Tag: "3. Cümleleme & Soru–Cevap",
   sec3Chip: "Ön Cümle • Art Cümle • Nefes",
@@ -5256,9 +5256,9 @@ const MELODY_REFERENCE_COPY_TR = {
     "<strong>2. Nefes Alanı (Sus):</strong> Kısa bir sessizlik sorunun etkisini artırır, sese nefes verir ve eşlik için küçük bir geçiş alanı açar.",
     "<strong>3. Müzikal Cevap (Tam Kadans):</strong> Sorunun başlangıcını yankılar ama sonunda huzurla toniğe (<code>I</code> / <code>Do</code>) iner — eve varış hissi."
   ],
-  sec3BtnQuestion: "▶ Açık Soru (V üzerinde askıda biter)",
-  sec3BtnAnswer: "▶ Kapalı Cevap (I üzerinde huzurla çözülür)",
-  sec3BtnPeriod: "▶ Tam Soru–Cevap Dönemi",
+  sec3BtnQuestion: "▶ Açık Soru (V üzerinde askıda biter)",
+  sec3BtnAnswer: "▶ Kapalı Cevap (I üzerinde huzurla çözülür)",
+  sec3BtnPeriod: "▶ Tam Soru–Cevap Dönemi",
 
   sec4Tag: "4. Akor Sesleri vs Gerilim Sesleri",
   sec4Chip: "Melodi Armoniyle Buluşur",
@@ -5269,8 +5269,8 @@ const MELODY_REFERENCE_COPY_TR = {
     "<strong>Geçit &amp; İşleme Sesleri:</strong> Çoğunlukla zayıf vuruşlara gelir ve iki akor sesini akıcı biçimde bağlar (örn. Do majör üstünde <code>C – D – E</code>).",
     "<strong>Apojatur / Yaslanma Sesi (Tüyleri Diken Diken Eden Numara):</strong> Akor dışı bir ses cesurca <em>güçlü</em> vuruşa gelir (örn. Do majör üstünde <code>A</code>) ve bir adım inerek akor sesine (<code>G</code>) çözülür — bu kısa sürtünme özlem yaratır!"
   ],
-  sec4BtnChordTones: "▶ Sadece Akor Sesleri (sağlam, yalın)",
-  sec4BtnPassing: "▶ Geçit & Yaslanma Sesiyle (canlı ve duygulu)",
+  sec4BtnChordTones: "▶ Sadece Akor Sesleri (sağlam, yalın)",
+  sec4BtnPassing: "▶ Geçit & Yaslanma Sesiyle (canlı ve duygulu)",
 
   sec5Tag: "5. Şarkı Formları & Dramatik Yay",
   sec5Chip: "Intro • Kıta • Nakarat • Köprü",
@@ -5291,14 +5291,14 @@ const MELODY_REFERENCE_COPY_TR = {
   sec6Title: "Egzersizlerde Melodileri Güvenle Nasıl Hatırlarsın?",
   sec6Steps: [
     "<strong>1. Önce tek notaları değil konturu duy:</strong> Zihninde çizgiyi takip et — nerede yükseliyor, iniyor veya atlıyor?",
-    "<strong>2. İlk ve son notayı tona sabitle:</strong> Referans kadanstan hemen sonra cümlenin hangi solfej derecesinde (<code>Do, Mi, Sol …</code>) başlayıp bittiğini yakala.",
+    "<strong>2. İlk ve son notayı tona sabitle:</strong> Referans kadanstan hemen sonra cümlenin hangi solfej derecesinde (<code>Do, Mi, Sol …</code>) başlayıp bittiğini yakala.",
     "<strong>3. Ritmi perdeden ayır:</strong> Önce ritmik kalıbı (sekizlik, dörtlük, noktalı) zihninde vur, sonra notaları yerleştir.",
     "<strong>4. Hemen içinden mırıldan:</strong> Bir dinleyişte içinden söyleyebildiğin cümle belleğine yerleşmiştir; her notasını rahatça kontrol edebilirsin."
   ],
-  sec6JumpSolfege: "Solfej & Derecelere Git →",
-  sec6JumpIntervals: "Aralıklara Git →",
-  sec6JumpRhythm: "Ritim & Ölçülere Git →",
-  sec6JumpArranging: "Aranjmana Git →"
+  sec6JumpSolfege: "Solfej & Derecelere Git →",
+  sec6JumpIntervals: "Aralıklara Git →",
+  sec6JumpRhythm: "Ritim & Ölçülere Git →",
+  sec6JumpArranging: "Aranjmana Git →"
 };
 
 if (typeof registerKnowledgeBundle === "function") {

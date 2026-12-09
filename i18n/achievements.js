@@ -629,10 +629,10 @@ const ACHIEVEMENTS_I18N = {
       it: "Primo esame", pl: "Pierwszy egzamin", uk: "Перший іспит", ur: "پہلا امتحان", tr: "İlk Sınav", ar: "الاختبار الأول"
     },
     desc: {
-      de: "Deine erste Kategorie-Prüfung mit mindestens 80 % bestanden.",
+      de: "Deine erste Kategorie-Prüfung mit mindestens 80 % bestanden.",
       en: "Passed your first category exam with at least 80%.",
-      fr: "Tu as réussi ton premier examen de catégorie avec au moins 80 %.",
-      es: "Has aprobado tu primer examen de categoría con al menos 80 %.",
+      fr: "Tu as réussi ton premier examen de catégorie avec au moins 80 %.",
+      es: "Has aprobado tu primer examen de categoría con al menos 80 %.",
       it: "Hai superato il tuo primo esame di categoria con almeno l’80%.",
       pl: "Zdano pierwszy egzamin kategorii z wynikiem co najmniej 80%.",
       uk: "Складено перший іспит категорії щонайменше на 80%.",
@@ -647,10 +647,10 @@ const ACHIEVEMENTS_I18N = {
       it: "Polivalente", pl: "Wszechstronny", uk: "Універсал", ur: "آل راؤنڈر", tr: "Çok Yönlü", ar: "متعدد المواهب"
     },
     desc: {
-      de: "Prüfungen in 3 verschiedenen Kategorien bestanden (≥ 80 %).",
+      de: "Prüfungen in 3 verschiedenen Kategorien bestanden (≥ 80 %).",
       en: "Passed exams in 3 different categories (≥ 80%).",
-      fr: "Tu as réussi des examens dans 3 catégories différentes (≥ 80 %).",
-      es: "Has aprobado exámenes en 3 categorías distintas (≥ 80 %).",
+      fr: "Tu as réussi des examens dans 3 catégories différentes (≥ 80 %).",
+      es: "Has aprobado exámenes en 3 categorías distintas (≥ 80 %).",
       it: "Hai superato esami in 3 categorie diverse (≥ 80%).",
       pl: "Zdano egzaminy w 3 różnych kategoriach (≥ 80%).",
       uk: "Складено іспити в 3 різних категоріях (≥ 80%).",
@@ -665,10 +665,10 @@ const ACHIEVEMENTS_I18N = {
       it: "Orecchio d’oro", pl: "Złote ucho", uk: "Золотий слух", ur: "سنہری کان", tr: "Altın Kulak", ar: "الأذن الذهبية"
     },
     desc: {
-      de: "Eine Kategorie-Prüfung mit vollen 100 % abgeschlossen.",
+      de: "Eine Kategorie-Prüfung mit vollen 100 % abgeschlossen.",
       en: "Finished a category exam with a spotless 100%.",
-      fr: "Tu as terminé un examen de catégorie avec 100 %.",
-      es: "Has completado un examen de categoría con un 100 %.",
+      fr: "Tu as terminé un examen de catégorie avec 100 %.",
+      es: "Has completado un examen de categoría con un 100 %.",
       it: "Hai completato un esame di categoria con il 100%.",
       pl: "Ukończono egzamin kategorii z pełnym wynikiem 100%.",
       uk: "Завершено іспит категорії з результатом 100%.",
@@ -683,10 +683,10 @@ const ACHIEVEMENTS_I18N = {
       it: "Maestro di notazione", pl: "Znawca notacji", uk: "Майстер нотопису", ur: "نوٹیشن عالم", tr: "Nota Bilgini", ar: "عالم التدوين"
     },
     desc: {
-      de: "Die Prüfungsstufe „Symbole, Begriffe & Ablauf“ bestanden (≥ 80 %).",
+      de: "Die Prüfungsstufe „Symbole, Begriffe & Ablauf“ bestanden (≥ 80 %).",
       en: "Passed the “Symbols, Terms & Roadmaps” notation exam (≥ 80%).",
-      fr: "Tu as réussi l’examen « Symboles, termes & structure » (≥ 80 %).",
-      es: "Has aprobado el examen «Símbolos, términos y forma» (≥ 80 %).",
+      fr: "Tu as réussi l’examen « Symboles, termes & structure » (≥ 80 %).",
+      es: "Has aprobado el examen «Símbolos, términos y forma» (≥ 80 %).",
       it: "Hai superato l’esame «Simboli, termini e forma» (≥ 80%).",
       pl: "Zdano egzamin „Symbole, pojęcia i przebieg” (≥ 80%).",
       uk: "Складено іспит «Символи, терміни та форма» (≥ 80%).",
@@ -701,10 +701,10 @@ const ACHIEVEMENTS_I18N = {
       it: "Abitudine agli esami", pl: "Egzaminacyjna rutyna", uk: "Іспитова впевненість", ur: "امتحانی مہارت", tr: "Sınav Rutini", ar: "خبرة الاختبارات"
     },
     desc: {
-      de: "Insgesamt 5 Prüfungen bestanden (≥ 80 %).",
+      de: "Insgesamt 5 Prüfungen bestanden (≥ 80 %).",
       en: "Passed a total of 5 exams (≥ 80%).",
-      fr: "Tu as réussi 5 examens au total (≥ 80 %).",
-      es: "Has aprobado 5 exámenes en total (≥ 80 %).",
+      fr: "Tu as réussi 5 examens au total (≥ 80 %).",
+      es: "Has aprobado 5 exámenes en total (≥ 80 %).",
       it: "Hai superato 5 esami in totale (≥ 80%).",
       pl: "Zdano łącznie 5 egzaminów (≥ 80%).",
       uk: "Успішно складено 5 іспитів загалом (≥ 80%).",
@@ -737,10 +737,10 @@ const ACHIEVEMENTS_I18N = {
       it: "Ampia padronanza", pl: "Szerokie horyzonty", uk: "Широка майстерність", ur: "وسیع مہارت", tr: "Geniş Uzmanlık", ar: "إتقان واسع"
     },
     desc: {
-      de: "Prüfungen in 6 verschiedenen Kategorien bestanden (≥ 80 %).",
+      de: "Prüfungen in 6 verschiedenen Kategorien bestanden (≥ 80 %).",
       en: "Passed exams in 6 different categories (≥ 80%).",
-      fr: "Tu as réussi des examens dans 6 catégories différentes (≥ 80 %).",
-      es: "Has aprobado exámenes en 6 categorías distintas (≥ 80 %).",
+      fr: "Tu as réussi des examens dans 6 catégories différentes (≥ 80 %).",
+      es: "Has aprobado exámenes en 6 categorías distintas (≥ 80 %).",
       it: "Hai superato esami in 6 categorie diverse (≥ 80%).",
       pl: "Zdano egzaminy w 6 różnych kategoriach (≥ 80%).",
       uk: "Складено іспити в 6 різних категоріях (≥ 80%).",
@@ -755,10 +755,10 @@ const ACHIEVEMENTS_I18N = {
       it: "Orecchio completo", pl: "Pełny słuch", uk: "Досконалий слух", ur: "مکمل سماعت", tr: "Eksiksiz Kulak", ar: "الأذن المتكاملة"
     },
     desc: {
-      de: "In allen 9 Kategorien mindestens eine Prüfung bestanden (≥ 80 %).",
+      de: "In allen 9 Kategorien mindestens eine Prüfung bestanden (≥ 80 %).",
       en: "Passed at least one exam in all 9 categories (≥ 80%).",
-      fr: "Tu as réussi au moins un examen dans chacune des 9 catégories (≥ 80 %).",
-      es: "Has aprobado al menos un examen en las 9 categorías (≥ 80 %).",
+      fr: "Tu as réussi au moins un examen dans chacune des 9 catégories (≥ 80 %).",
+      es: "Has aprobado al menos un examen en las 9 categorías (≥ 80 %).",
       it: "Hai superato almeno un esame in tutte e 9 le categorie (≥ 80%).",
       pl: "Zdano co najmniej jeden egzamin we wszystkich 9 kategoriach (≥ 80%).",
       uk: "Складено щонайменше один іспит у всіх 9 категоріях (≥ 80%).",

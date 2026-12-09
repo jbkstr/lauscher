@@ -64,7 +64,7 @@ function getSoundstageStyleLabel(styleId) {
 function formatSoundstagePanLabel(pct) {
   const n = Math.round(Number(pct) || 0);
   if (Math.abs(n) < 4) return tr("Mitte (C)", "Center (C)");
-  return n < 0 ? `L ${Math.abs(n)} %` : `R ${n} %`;
+  return n < 0 ? `L ${Math.abs(n)} %` : `R ${n} %`;
 }
 
 function formatSoundstagePanShort(pct) {
@@ -862,9 +862,9 @@ function renderSoundstageAnswerUI(ex) {
       ${soloBarHtml}
       <div class="ss-slider-panel" dir="ltr">
         <div class="ss-slider-meta">
-          <span class="ss-slider-end">L 100 %</span>
+          <span class="ss-slider-end">L 100 %</span>
           <strong id="ssSliderReadout" class="ss-slider-readout">${escapeHtml(formatSoundstagePanLabel(val))}</strong>
-          <span class="ss-slider-end">R 100 %</span>
+          <span class="ss-slider-end">R 100 %</span>
         </div>
         <input id="ssPanSlider" class="ss-pan-slider" type="range" min="-100" max="100" step="5" value="${val}" ${isSolved ? "disabled" : ""} aria-label="${escapeHtml(tr("Stereo-Position wählen", "Choose stereo position"))}">
         <button id="ssSliderSubmitBtn" type="button" class="btn-primary-action ss-submit-btn" ${isSolved ? "disabled" : ""}>
@@ -1246,7 +1246,7 @@ function handleSoundstageSliderSubmit(inputEvent = null) {
     const msg = diff === 0
       ? tf("Punktlandung! {target}", "Bullseye! {target}", { target: formatSoundstagePanLabel(targetPct) })
       : tf(
-          "Stark! Dein Tipp: {guess} · Ziel: {target} (±{diff} %)",
+          "Stark! Dein Tipp: {guess} · Ziel: {target} (±{diff} %)",
           "Great ear! Your guess: {guess} · Target: {target} (±{diff}%)",
           { guess: formatSoundstagePanShort(guessPct), target: formatSoundstagePanShort(targetPct), diff }
         );

@@ -301,10 +301,10 @@ function renderWelcomeGreetStep() {
     greetBody.textContent = getWelcomeText("welcome.greetBody", "Ich bin Lauscher und freue mich darauf, mit dir zu hören, Noten zu entdecken und Musik zu verstehen. Viel Freude und Erfolg beim Lernen!");
   }
   if (continueBtn) {
-    continueBtn.textContent = getWelcomeText("welcome.continueBtn", "Los geht’s →");
+    continueBtn.textContent = getWelcomeText("welcome.continueBtn", "Los geht’s →");
   }
   if (redirectHint) {
-    redirectHint.textContent = getWelcomeText("welcome.redirectHint", "Du wirst gleich zum Homescreen weitergeleitet …");
+    redirectHint.textContent = getWelcomeText("welcome.redirectHint", "Du wirst gleich zum Homescreen weitergeleitet …");
   }
   syncWelcomeBeginnerOptInUI();
 }

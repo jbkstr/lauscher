@@ -2005,7 +2005,7 @@ input, textarea, select, [contenteditable="true"] {
 
 .btn-group.weekly-goal-group {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(5, minmax(0, 1fr));
+  grid-template-columns: minmax(max-content, 1.5fr) repeat(5, minmax(0, 1fr));
   gap: 0.35rem;
 }
 
@@ -3808,6 +3808,11 @@ input, textarea, select, [contenteditable="true"] {
   line-height: 1.38;
 }
 
+/* Fließtext in der Flex-Spalte als ein Absatz (sonst würde jedes <strong> eine eigene Zeile) */
+.k-meta-box > .k-meta-text {
+  margin: 0;
+}
+
 .k-song-ref {
   background-color: var(--bg-base);
   border-inline-start: 3px solid var(--lilac);
@@ -4596,6 +4601,15 @@ input, textarea, select, [contenteditable="true"] {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* Nur seitlich kürzen: Akzente über Großbuchstaben (pl „Ć“, fr „É“) und Unterlängen nicht kappen */
+@supports (overflow: clip) {
+  .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-sub,
+  .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-main {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
 }
 
 .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
@@ -5857,6 +5871,9 @@ input, textarea, select, [contenteditable="true"] {
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
+  /* Platz für Ober-/Unterlängen innerhalb des Clip-Bereichs, ohne die Zeilenhöhe zu ändern */
+  padding-block: 0.18em;
+  margin-block: -0.18em;
 }
 
 .opt-btn-stacked .opt-btn-line-main {
@@ -5917,6 +5934,23 @@ input, textarea, select, [contenteditable="true"] {
   font-weight: 800;
   color: var(--raccoon-dark);
   line-height: 1.28;
+}
+
+/* Fakten-Kacheln mit Fließtext: Block statt Flex, sonst wird jedes <code>/<strong>/<em> im Text
+   zu einer eigenen Zeile (Klammern und Satzzeichen landen dann allein am Zeilenanfang).
+   Nur die Überschrift (erstes <strong>) steht als eigene Zeile darüber. */
+.physics-fact-item {
+  display: block;
+}
+
+.physics-fact-item > strong:first-child {
+  display: block;
+  margin-bottom: 0.16rem;
+}
+
+.physics-fact-item > strong:not(:first-child) {
+  font-size: inherit;
+  line-height: inherit;
 }
 
 .physics-fact-chip span,
@@ -8269,7 +8303,7 @@ body,
   background-color: var(--surface-white);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-sm);
-  padding: 0.42rem 0.35rem;
+  padding: 0.42rem 0.2rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -8311,6 +8345,11 @@ body,
   font-size: 0.62rem;
   font-weight: 600;
   color: var(--raccoon-muted);
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .cof-mod-grid {
@@ -14873,7 +14912,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-size: 0.88rem;
   line-height: 1.55;
   color: var(--raccoon-dark);
-  overflow-wrap: anywhere;
+  /* break-word statt anywhere: lange URLs brechen nur im Notfall, der Satzpunkt bleibt am Link */
+  overflow-wrap: break-word;
 }
 
 .legal-doc h3 {
@@ -15171,11 +15211,16 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     font-size: clamp(0.9rem, 3.8vw, 1.02rem);
     line-height: 1.08;
   }
+  /* Einzeilig per „…“ statt Line-Clamp: sonst ragt die verdeckte 2. Zeile (enge Zeilenhöhe,
+     Akzente wie pl „Ż“) unten aus der Karte, die hier overflow: hidden hat */
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
     font-size: 0.61rem;
     line-height: 1.14;
     padding-inline: 2.15rem;
-    -webkit-line-clamp: 1;
+    display: block;
+    -webkit-line-clamp: none;
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
   :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-sub,
   :root:not([data-stage-sticker="off"]) #centralStageCard:not(.is-sing-match):not(.is-soundstage) .stage-main,
@@ -15745,6 +15790,22 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   padding: 0.16rem 0.4rem;
   font-size: 0.63rem;
   white-space: nowrap;
+}
+/* Mit drei Knöpfen („Warum?“) bliebe für „Gewählt: …“ nur ein Streifen (fr: 13 px, „V|otre“).
+   Wie im flachen Querformat entfällt der Text dann: Die gewählte Kachel trägt ihr ✗, die Bühne sagt
+   „Knapp daneben“ und #a11yAnnouncer liest die Antwort vor. */
+#viewExercise.fit-3.fit-4 .feedback-content:has(.btn-why-sound:not(.hidden)) .feedback-text {
+  display: none;
+}
+#viewExercise.fit-3.fit-4 .feedback-content:has(.btn-why-sound:not(.hidden)) .feedback-tools {
+  flex: 1 1 100%;
+  width: 100%;
+}
+#viewExercise.fit-3.fit-4 .feedback-content:has(.btn-why-sound:not(.hidden)) .btn-tool:not(.btn-why-sound) {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 0.3rem;
+  white-space: normal;
 }
 
 /* Allerletzte Reserve (sollte praktisch nie greifen): lieber scrollen als Antworten abschneiden */
@@ -19027,7 +19088,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--raccoon-mid);
   line-height: 1.15;
   max-width: 100%;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .nns-degree-tile.is-active-sound .nns-deg-meta,
@@ -19078,7 +19141,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   justify-content: center;
   text-align: center;
   gap: 2px;
-  padding: 7px 5px;
+  padding: 7px 3px;
   border-radius: var(--radius-sm);
   background: var(--surface-white);
   border: 1px solid var(--border-soft);
@@ -28325,10 +28388,16 @@ html.is-pinch-zoomed .view-container {
   height: 16px;
 }
 
+/* Lange Namen (fr „Cuivres & Vents“, pl „Dęte blaszane“) zweizeilig statt „Dęte bl…“ */
 .ss-multi-inst-name {
+  min-width: 0;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.1;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .ss-multi-inst-pos {
@@ -28626,7 +28695,10 @@ html.is-pinch-zoomed .view-container {
 .transpose-inst-btn .opt-btn-line-main {
   font-size: 0.78rem;
   line-height: 1.2;
-  overflow-wrap: anywhere;
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .transpose-inst-btn .opt-btn-line-sub {
@@ -29813,7 +29885,8 @@ button.account-row:focus-visible {
 
 /* Segment-Leiste: außen 12 px, innen 8 px Radius */
 #viewSpace .btn-group.account-segmented {
-  grid-template-columns: minmax(0, 1.3fr) repeat(5, minmax(0, 1fr));
+  /* Erste Spalte („Aus“, fr „Désactivée“) mindestens so breit wie ihr Text */
+  grid-template-columns: minmax(max-content, 1.3fr) repeat(5, minmax(0, 1fr));
   gap: 2px;
   padding: 4px;
   border-radius: var(--radius-md);
@@ -31021,9 +31094,8 @@ button.account-row:focus-visible {
   min-width: 0;
   text-align: center;
   font-size: 1rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 #settingsBackdrop .settings-sub-back {
@@ -31431,6 +31503,14 @@ button.account-row:focus-visible {
   font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.15;
+  /* Lange Bezeichnungen (fr „Chiffres des degrés“) zweizeilig statt mit „…“; ein Einzelwort, das
+     knapp nicht passt (pl „Międzynarodowa“ neben einer Scrollleiste), mit Trennstrich */
+  white-space: normal;
+  text-overflow: clip;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 #settingsBackdrop .settings-seg-btn .opt-btn-line-sub {
@@ -33601,7 +33681,13 @@ button.account-row:focus-visible {
 #viewCircle .k-filter-row {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+  /* Breite nach Inhalt statt gleich breit: lange Beschriftungen bekommen mehr Platz */
+  grid-auto-columns: auto;
+}
+
+/* Reiter nach Inhalt verteilen („Akkord finden“, uk „Знайти акорд“ sind länger als die beiden anderen) */
+:is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs {
+  grid-template-columns: repeat(3, auto);
 }
 
 :is(#viewFretboard, #viewPianoGuide, #viewTranspose) .fb-label-mode-group,
@@ -33642,6 +33728,7 @@ button.account-row:focus-visible {
 :is(#viewFretboard, #viewPianoGuide) .fb-mode-tabs .knowledge-tab-btn {
   min-height: 36px;
   font-size: 0.84rem;
+  padding-inline: 0.36rem;
 }
 
 #viewTuner .tuner-view-btn,
@@ -38198,5 +38285,33 @@ button.account-row:focus-visible {
     width: max(100%, 44px);
     height: max(100%, 44px);
     transform: translate(-50%, -50%);
+  }
+}
+
+/* Einzeilige Labels kürzen nur seitlich: Akzente & arabische Zeichen (Schadda, Kasra, ur „ِ“)
+   ragen über die enge Zeilenhöhe hinaus und würden sonst oben/unten angeschnitten.
+   Steht am Dateiende, damit es die Grundregeln mit overflow: hidden überschreibt. */
+@supports (overflow: clip) {
+  .degree-label,
+  .bar-label,
+  .multi-dropdown-summary,
+  .central-stage.is-sing-match .stage-sub,
+  :root:is([data-lang="ar"], [data-lang="ur"]) .app-brand {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+}
+
+/* Einzeilige Bühnen-Beschreibung (knappe Bühne ≤ 94 px bzw. mit Intervall-Grafik): ebenso nur seitlich kürzen */
+@supports (overflow: clip) {
+  .central-stage.has-interval-visual .stage-desc {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+  @container exstage (max-height: 94px) {
+    .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
+      overflow-x: clip;
+      overflow-y: visible;
+    }
   }
 }

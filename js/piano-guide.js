@@ -615,7 +615,7 @@ function renderPianoGuideChordsTab(pg) {
   }
 
   setPianoGuideActions({
-    primary: pgText("freeplay.playChord", "▶ Akkord"),
+    primary: pgText("freeplay.playChord", "▶ Akkord"),
     secondary: pgText("freeplay.playArp", "↗ Arpeggio")
   });
 
@@ -675,7 +675,7 @@ function renderPianoGuideReverseTab(pg) {
       altRow.innerHTML = `
         <span class="fb-alt-label">${escapeHtml(pgText("pg.openAsChord", "Im Akkord-Reiter öffnen:"))}</span>
         ${matches.map(m => `
-          <button type="button" class="fb-alt-chip" dir="ltr" data-pg-jump-root="${m.rootPc}" data-pg-jump-quality="${m.qualityId}" data-pg-jump-inv="${m.inversionIdx}">${escapeHtml(m.slashSymbol)} →</button>
+          <button type="button" class="fb-alt-chip" dir="ltr" data-pg-jump-root="${m.rootPc}" data-pg-jump-quality="${m.qualityId}" data-pg-jump-inv="${m.inversionIdx}">${escapeHtml(m.slashSymbol)} →</button>
         `).join("")}`;
     } else {
       altRow.classList.add("hidden");
@@ -684,7 +684,7 @@ function renderPianoGuideReverseTab(pg) {
   }
 
   setPianoGuideActions({
-    primary: pgText("freeplay.playChord", "▶ Akkord"),
+    primary: pgText("freeplay.playChord", "▶ Akkord"),
     secondary: pgText("freeplay.playArp", "↗ Arpeggio"),
     primaryDisabled: selected.length === 0,
     secondaryDisabled: selected.length < 2,
@@ -738,8 +738,8 @@ function renderPianoGuideScalesTab(pg) {
   }
 
   setPianoGuideActions({
-    primary: tr("▶ Tonleiter spielen", "▶ Play Scale"),
-    secondary: tr("▶ Begleit-Akkord", "▶ Backing Chord")
+    primary: tr("▶ Tonleiter spielen", "▶ Play Scale"),
+    secondary: tr("▶ Begleit-Akkord", "▶ Backing Chord")
   });
 
   document.getElementById("pgFingerReadout")?.classList.add("hidden");

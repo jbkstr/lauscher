@@ -1219,9 +1219,9 @@ function renderWarmupView() {
   const bpmBtn = document.getElementById("warmupBpmBtn");
   const bpmSlider = document.getElementById("warmupBpmSlider");
   const bpmVal = document.getElementById("warmupBpmVal");
-  if (bpmBtn) bpmBtn.textContent = `${w.bpm} BPM`;
+  if (bpmBtn) bpmBtn.textContent = `${w.bpm} BPM`;
   if (bpmSlider) bpmSlider.value = w.bpm;
-  if (bpmVal) bpmVal.textContent = `${w.bpm} BPM`;
+  if (bpmVal) bpmVal.textContent = `${w.bpm} BPM`;
 
   syncWarmupCountdownDisplay(0);
 
@@ -1372,13 +1372,13 @@ function renderWarmupView() {
       setDockActionButtonContent(playBtn, tr("⏸ Pause", "⏸ Pause"));
       playBtn.classList.add("btn-stop");
     } else if (w.status === "paused") {
-      setDockActionButtonContent(playBtn, tr("▶ Weiter", "▶ Resume"));
+      setDockActionButtonContent(playBtn, tr("▶ Weiter", "▶ Resume"));
       playBtn.classList.remove("btn-stop");
     } else if (w.status === "completed") {
       setDockActionButtonContent(playBtn, tr("Nochmal singen", "Sing Again"), { leadingIcon: DOCK_REFRESH_ICON_SVG });
       playBtn.classList.remove("btn-stop");
     } else {
-      setDockActionButtonContent(playBtn, tr("▶ Singen starten", "▶ Start Singing"));
+      setDockActionButtonContent(playBtn, tr("▶ Singen starten", "▶ Start Singing"));
       playBtn.classList.remove("btn-stop");
     }
   }

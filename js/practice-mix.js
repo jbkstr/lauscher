@@ -143,7 +143,7 @@ function formatSavedExerciseSubtitle(entry) {
   const lvlText = typeof getLevelDisplayForMix === "function"
     ? getLevelDisplayForMix(entry.mode, entry.level)
     : tf("Stufe {lvl}", "Level {lvl}", { lvl: entry.level });
-  const bpmText = doesExerciseModeSupportBpm(entry.mode) && entry.bpm > 0 ? ` • ${entry.bpm} BPM` : "";
+  const bpmText = doesExerciseModeSupportBpm(entry.mode) && entry.bpm > 0 ? ` • ${entry.bpm} BPM` : "";
   return `${lvlText}${bpmText}`;
 }
 
@@ -151,7 +151,7 @@ function formatMixStepLimit(step) {
   if (!step) return "";
   const val = Math.max(MIX_STEP_MIN_LIMIT, Math.min(MIX_STEP_MAX_LIMIT, Number(step.limitValue) || MIX_STEP_DEFAULT_TASKS));
   if (step.limitType === "minutes") {
-    return tf("{n} Min.", "{n} min", { n: val });
+    return tf("{n} Min.", "{n} min", { n: val });
   }
   return val === 1
     ? tr("1 Aufgabe", "1 task")
@@ -176,7 +176,7 @@ function formatMixStepsTotals(steps) {
     limitParts.push(totalTasks === 1 ? tr("1 Aufgabe", "1 task") : tf("{n} Aufgaben", "{n} tasks", { n: totalTasks }));
   }
   if (totalMins > 0) {
-    limitParts.push(tf("{n} Min.", "{n} min", { n: totalMins }));
+    limitParts.push(tf("{n} Min.", "{n} min", { n: totalMins }));
   }
   return limitParts.length > 0 ? `${countPart} · ${limitParts.join(" + ")}` : countPart;
 }

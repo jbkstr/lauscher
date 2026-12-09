@@ -1164,8 +1164,8 @@ function renderFretboardStage() {
       });
     }
 
-    if (primaryLbl) primaryLbl.textContent = tr("▶ Tonleiter spielen", "▶ Play Scale");
-    if (secondaryLbl) secondaryLbl.textContent = tr("▶ Begleit-Akkord", "▶ Backing Chord");
+    if (primaryLbl) primaryLbl.textContent = tr("▶ Tonleiter spielen", "▶ Play Scale");
+    if (secondaryLbl) secondaryLbl.textContent = tr("▶ Begleit-Akkord", "▶ Backing Chord");
     if (primaryBtn) primaryBtn.disabled = false;
     if (secondaryBtn) secondaryBtn.disabled = false;
     resetBtn?.classList.add("hidden");
@@ -1178,7 +1178,7 @@ function renderFretboardStage() {
   const midis = sounding.map(n => n.midi);
   const preferFlatChord = getFreeplayPreferFlatForRoot(_fb.chordRoot, _fb.chordQuality);
 
-  if (primaryLbl) primaryLbl.textContent = tr("▶ Anschlagen", "▶ Strum");
+  if (primaryLbl) primaryLbl.textContent = tr("▶ Anschlagen", "▶ Strum");
   if (secondaryLbl) secondaryLbl.textContent = tr("↗ Zupfen", "↗ Pluck");
   if (primaryBtn) primaryBtn.disabled = midis.length === 0;
   if (secondaryBtn) secondaryBtn.disabled = midis.length < 2;

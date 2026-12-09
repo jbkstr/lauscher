@@ -105,7 +105,7 @@ function syncMetronomeTransportUI() {
   if (playBtn) {
     const label = running
       ? tr("■ Metronom stoppen", "■ Stop Metronome")
-      : tr("▶ Metronom starten", "▶ Start Metronome");
+      : tr("▶ Metronom starten", "▶ Start Metronome");
     if (typeof setDockActionButtonContent === "function") {
       setDockActionButtonContent(playBtn, label);
     } else {
@@ -456,7 +456,7 @@ function handleMetronomeTap(customNowMs = null) {
   if (tapSub) {
     tapSub.textContent = res.bpm !== null
       ? tr("Tempo tippen", "Tap tempo")
-      : tr("Weiter tippen …", "Keep tapping …");
+      : tr("Weiter tippen …", "Keep tapping …");
   }
 
   if (_metroRuntime.tapResetTimer) clearTimeout(_metroRuntime.tapResetTimer);
@@ -645,7 +645,7 @@ function renderMetronomeProfiles() {
     loadBtn.innerHTML = `
       <span class="metro-profile-name">${escapeHtml(prof.name)}</span>
       <span class="metro-profile-meta">
-        <span>${prof.bpm} BPM</span>
+        <span>${prof.bpm} BPM</span>
         <span>·</span>
         <span>${tf("{n} Zählzeiten", "{n} beats", { n: (prof.beats || []).length })}${subTag}${soundTag}</span>
         <span class="metro-profile-dots" aria-hidden="true">${dotsHtml}</span>
@@ -698,7 +698,7 @@ function saveCurrentMetronomeProfile(nameOverride = null) {
   const beats = sanitizeMetronomeBeatsArray(state.metronome?.beats);
   const bpm = clampMetronomeBpm(state.metronome?.bpm);
   const sub = normalizeMetronomeSubdivision(state.metronome?.subdivision);
-  const cleanName = rawName.trim().slice(0, 32) || `${beats.length}/4 · ${bpm} BPM`;
+  const cleanName = rawName.trim().slice(0, 32) || `${beats.length}/4 · ${bpm} BPM`;
 
   const newEntry = sanitizeMetronomeProfileEntry({
     id: `metro_${Date.now()}_${Math.floor(Math.random() * 1000)}`,

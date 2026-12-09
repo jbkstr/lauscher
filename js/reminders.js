@@ -467,8 +467,8 @@ function buildReminderRecencyMessages(ctx = {}, daysSinceLastPractice = null) {
     }
     if (streak >= 2) {
       list.push(tf(
-        "Schon {n} Tage am Stück geübt – warum nicht auch heute kurz reinlauschen? 🎧",
-        "{n} days of practice in a row already — why not tune in for a bit today too? 🎧",
+        "Schon {n} Tage am Stück geübt – warum nicht auch heute kurz reinlauschen? 🎧",
+        "{n} days of practice in a row already — why not tune in for a bit today too? 🎧",
         { n: streak }
       ));
       list.push(tf(
@@ -601,8 +601,8 @@ function buildReminderProgressMessages(ctx = {}, options = {}) {
     if (weeklyGoal > 0 && sameWeek) {
       if (weekDone >= weeklyGoal) {
         list.push(tf(
-          "Dein Wochenziel ({goal} Tage) hast du schon geschafft – heute nur ganz nach Lust und Laune? 🎧",
-          "You’ve already reached your weekly goal ({goal} days) — today is purely for fun if you feel like it! 🎧",
+          "Dein Wochenziel ({goal} Tage) hast du schon geschafft – heute nur ganz nach Lust und Laune? 🎧",
+          "You’ve already reached your weekly goal ({goal} days) — today is purely for fun if you feel like it! 🎧",
           { goal: weeklyGoal }
         ));
       } else if (weeklyGoal - weekDone === 1) {
@@ -614,13 +614,13 @@ function buildReminderProgressMessages(ctx = {}, options = {}) {
       } else if (weekDone > 0) {
         list.push(tf(
           "Diese Woche schon {done} von {goal} Tagen geschafft – noch ein ruhiger Baustein für dein Wochenziel? 🎧",
-          "Already {done} of {goal} days done this week — ready for one more calm step toward your goal? 🎧",
+          "Already {done} of {goal} days done this week — ready for one more calm step toward your goal? 🎧",
           { done: weekDone, goal: weeklyGoal }
         ));
       } else {
         list.push(tf(
-          "Frischer Start fürs Wochenziel ({goal} Tage) – wie wär’s heute mit dem ersten kleinen Baustein? 🎧",
-          "Fresh start for your weekly goal ({goal} days) — how about the first small step today? 🎧",
+          "Frischer Start fürs Wochenziel ({goal} Tage) – wie wär’s heute mit dem ersten kleinen Baustein? 🎧",
+          "Fresh start for your weekly goal ({goal} days) — how about the first small step today? 🎧",
           { goal: weeklyGoal }
         ));
       }

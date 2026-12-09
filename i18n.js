@@ -261,6 +261,54 @@ function registerColocatedPhrases(entries) {
   }
 }
 
+// Französische Typografie: Vor : ; ! ? » und nach « steht ein Leerzeichen, das nicht umbrechen darf,
+// sonst landen die Zeichen allein am Zeilenanfang. Die Übersetzungen schreiben ein normales Leerzeichen;
+// hier wird es zentral durch ein schmales geschütztes Leerzeichen (U+202F) ersetzt – nur im Text,
+// nie innerhalb von HTML-Tags (Attribute bleiben unverändert).
+// Ganze Leerraum-Folgen ersetzen (auch Zeilenumbruch + Einrückung in Template-Strings): Bliebe davor ein
+// normales Leerzeichen stehen, dürfte der Browser dort trotzdem umbrechen.
+const FRENCH_TYPO_BEFORE_RE = /[ \u00A0\t\r\n]+(?=[:;!?»])/g;
+const FRENCH_TYPO_AFTER_RE = /«[ \u00A0\t\r\n]+/g;
+const _frenchTypographyCache = new WeakMap();
+
+function applyFrenchTypography(text) {
+  if (typeof text !== "string" || !/[:;!?«»]/.test(text)) return text;
+  const fixPart = (part) => part
+    .replace(FRENCH_TYPO_BEFORE_RE, "\u202F")
+    .replace(FRENCH_TYPO_AFTER_RE, "«\u202F");
+  if (text.indexOf("<") === -1) return fixPart(text);
+  return text.split(/(<[^>]*>)/).map((part) => (part.charAt(0) === "<" ? part : fixPart(part))).join("");
+}
+
+/**
+ * Wendet applyFrenchTypography auf alle Texte eines Objekts/Arrays an (Ergebnis wird je Objekt gemerkt).
+ * Funktionen in Objekten (z. B. `render: () => \`…\`` der Artikel) werden so umhüllt, dass ihr Ergebnis
+ * ebenfalls angepasst wird.
+ */
+function applyFrenchTypographyDeep(value) {
+  if (typeof value === "string") return applyFrenchTypography(value);
+  if (typeof value === "function") {
+    const fn = value;
+    return function frenchTypographyWrapped(...args) {
+      return applyFrenchTypographyDeep(fn.apply(this, args));
+    };
+  }
+  if (!value || typeof value !== "object") return value;
+  const cached = _frenchTypographyCache.get(value);
+  if (cached) return cached;
+  let out;
+  if (Array.isArray(value)) {
+    out = value.map(applyFrenchTypographyDeep);
+  } else if (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null) {
+    out = {};
+    for (const [k, v] of Object.entries(value)) out[k] = applyFrenchTypographyDeep(v);
+  } else {
+    return value;
+  }
+  _frenchTypographyCache.set(value, out);
+  return out;
+}
+
 /**
  * Registriert ein von scripts/build-i18n.py erzeugtes Pro-Sprache-Bundle (i18n/dist/lang-*.js).
  * Befüllt exakt dieselben Datenstrukturen wie die ko-lokalisierten Quellen in i18n/*.js.
@@ -268,6 +316,7 @@ function registerColocatedPhrases(entries) {
 function registerCompiledLanguagePack(langCode, pack = {}) {
   const code = normalizeAppLanguage(langCode);
   if (!pack || typeof pack !== "object") return;
+  if (code === "fr") pack = applyFrenchTypographyDeep(pack);
 
   if (pack.staticStrings && typeof pack.staticStrings === "object") {
     for (const [key, text] of Object.entries(pack.staticStrings)) {
@@ -339,6 +388,10 @@ function registerCompiledLanguagePack(langCode, pack = {}) {
       if (Object.prototype.hasOwnProperty.call(rec, "tip")) {
         if (!NOTATION_TERMS_I18N[id].tip) NOTATION_TERMS_I18N[id].tip = {};
         NOTATION_TERMS_I18N[id].tip[code] = rec.tip;
+      }
+      if (Object.prototype.hasOwnProperty.call(rec, "term")) {
+        if (!NOTATION_TERMS_I18N[id].term) NOTATION_TERMS_I18N[id].term = {};
+        NOTATION_TERMS_I18N[id].term[code] = rec.term;
       }
     }
   }
@@ -438,7 +491,7 @@ function tr(deText, enText, extraMap = null) {
   if (lang === "de") return deText;
   if (lang === "en") return enText;
   if (extraMap && typeof extraMap === "object" && Object.prototype.hasOwnProperty.call(extraMap, lang)) {
-    return extraMap[lang];
+    return lang === "fr" ? applyFrenchTypography(extraMap[lang]) : extraMap[lang];
   }
   const dict = TRANSLATIONS_BY_LANG[lang];
   if (dict) {

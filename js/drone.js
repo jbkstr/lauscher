@@ -103,7 +103,7 @@ function getDroneVoicingReadout(pc, octave, voicing, a4Hz = 440) {
 function formatDroneHz(hz) {
   const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
   const rounded = hz.toFixed(1);
-  return lang === "en" ? `${rounded} Hz` : `${rounded.replace(".", ",")} Hz`;
+  return lang === "en" ? `${rounded} Hz` : `${rounded.replace(".", ",")} Hz`;
 }
 
 function getDroneVoicingOptions() {
@@ -289,7 +289,7 @@ function syncDroneView() {
   if (toggleBtn) {
     const label = running
       ? droneText("drone.stopBtn", "■ Bordun stoppen")
-      : droneText("drone.startBtn", "▶ Bordun starten");
+      : droneText("drone.startBtn", "▶ Bordun starten");
     if (typeof setDockActionButtonContent === "function") {
       setDockActionButtonContent(toggleBtn, label);
     } else {
@@ -325,7 +325,7 @@ function syncDroneView() {
   renderDroneTargetGrid();
 
   const a4Val = document.getElementById("droneA4Val");
-  if (a4Val) a4Val.textContent = `A = ${a4Hz} Hz`;
+  if (a4Val) a4Val.textContent = `A = ${a4Hz} Hz`;
   const a4Down = document.getElementById("droneA4DownBtn");
   const a4Up = document.getElementById("droneA4UpBtn");
   if (a4Down) a4Down.disabled = a4Hz <= (typeof TUNER_A4_MIN === "number" ? TUNER_A4_MIN : 415);

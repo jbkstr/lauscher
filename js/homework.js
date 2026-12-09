@@ -777,7 +777,7 @@ function formatHomeworkSummaryChips(hw) {
   if (lvlText) chips.push(lvlText);
 
   if (hw.bpm) {
-    chips.push(`${hw.bpm} BPM`);
+    chips.push(`${hw.bpm} BPM`);
   }
   if (hw.cadencePos === "random") {
     chips.push(tr("Zufälliger Takt", "Random bar"));

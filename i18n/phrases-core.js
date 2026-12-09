@@ -154,15 +154,15 @@ registerColocatedPhrases({
     tr: "+ “ve” aksak vuruşu &amp; sekizlik üçleme",
     ar: "+ النبضة الصاعدة «و» &amp; ثلاثية ذات السن"
   },
-  "+8,5 dB": {
-    fr: "+8,5 dB",
-    es: "+8,5 dB",
-    it: "+8,5 dB",
-    pl: "+8,5 dB",
+  "+8,5 dB": {
+    fr: "+8,5 dB",
+    es: "+8,5 dB",
+    it: "+8,5 dB",
+    pl: "+8,5 dB",
     uk: "+8,5 дБ",
-    ur: "+8.5 dB",
-    tr: "+8,5 dB",
-    ar: "+8.5 dB"
+    ur: "+8.5 dB",
+    tr: "+8,5 dB",
+    ar: "+8.5 dB"
   },
   "1 Oktave": {
     fr: "1 octave",
@@ -214,15 +214,15 @@ registerColocatedPhrases({
     tr: "1. Ses aralığını seç",
     ar: "1. اختيار المدى الصوتي"
   },
-  "12 Bänder inkl. 800 Hz, 1,6k &amp; 12k": {
-    fr: "12 bandes incl. 800 Hz, 1,6k &amp; 12k",
-    es: "12 bandas incl. 800 Hz, 1,6k &amp; 12k",
-    it: "12 bande incl. 800 Hz, 1,6k &amp; 12k",
-    pl: "12 pasm wraz z 800 Hz, 1,6 kHz i 12 kHz",
+  "12 Bänder inkl. 800 Hz, 1,6k &amp; 12k": {
+    fr: "12 bandes incl. 800 Hz, 1,6k &amp; 12k",
+    es: "12 bandas incl. 800 Hz, 1,6k &amp; 12k",
+    it: "12 bande incl. 800 Hz, 1,6k &amp; 12k",
+    pl: "12 pasm wraz z 800 Hz, 1,6 kHz i 12 kHz",
     uk: "12 смуг включно з 800 Гц, 1,6 кГц і 12 кГц",
-    ur: "12 بینڈز مع 800 Hz، 1.6k اور 12k",
-    tr: "800 Hz, 1,6k &amp; 12k dahil 12 bant",
-    ar: "12 نطاقًا تشمل 800 Hz و1.6k &amp; 12k"
+    ur: "12 بینڈز مع 800 Hz، 1.6k اور 12k",
+    tr: "800 Hz, 1,6k &amp; 12k dahil 12 bant",
+    ar: "12 نطاقًا تشمل 800 Hz و1.6k &amp; 12k"
   },
   "12 Tonarten, Vorzeichen, Parallelen & Moll-Varianten": {
     fr: "12 tonalités, altérations, relatives & formes mineures",
@@ -344,15 +344,15 @@ registerColocatedPhrases({
     tr: "5 Dakikalık Ses Isıtma",
     ar: "إحماء صوتي لمدة 5 دقائق"
   },
-  "63 Hz bis 8 kHz (Standard-EQ)": {
-    fr: "63 Hz à 8 kHz (EQ standard)",
-    es: "63 Hz a 8 kHz (EQ estándar)",
-    it: "Da 63 Hz a 8 kHz (EQ standard)",
-    pl: "Od 63 Hz do 8 kHz (standardowe EQ)",
+  "63 Hz bis 8 kHz (Standard-EQ)": {
+    fr: "63 Hz à 8 kHz (EQ standard)",
+    es: "63 Hz a 8 kHz (EQ estándar)",
+    it: "Da 63 Hz a 8 kHz (EQ standard)",
+    pl: "Od 63 Hz do 8 kHz (standardowe EQ)",
     uk: "Від 63 Гц до 8 кГц (стандартний EQ)",
-    ur: "63 Hz تا 8 kHz (معیاری EQ)",
-    tr: "63 Hz – 8 kHz (Standart EQ)",
-    ar: "63 Hz إلى 8 kHz (معادل قياسي)"
+    ur: "63 Hz تا 8 kHz (معیاری EQ)",
+    tr: "63 Hz – 8 kHz (Standart EQ)",
+    ar: "63 Hz إلى 8 kHz (معادل قياسي)"
   },
   "8 diatonische Intervalle": {
     fr: "8 intervalles diatoniques",
@@ -844,15 +844,15 @@ registerColocatedPhrases({
     tr: "Geniş EQ",
     ar: "معادل عريض (EQ)"
   },
-  "Breiter EQ (+10 dB)": {
-    fr: "EQ large (+10 dB)",
-    es: "EQ amplio (+10 dB)",
-    it: "EQ ampio (+10 dB)",
-    pl: "Szerokie EQ (+10 dB)",
+  "Breiter EQ (+10 dB)": {
+    fr: "EQ large (+10 dB)",
+    es: "EQ amplio (+10 dB)",
+    it: "EQ ampio (+10 dB)",
+    pl: "Szerokie EQ (+10 dB)",
     uk: "Широкий EQ (+10 дБ)",
-    ur: "چوڑا EQ (+10 dB)",
-    tr: "Geniş EQ (+10 dB)",
-    ar: "معادل عريض (+10 dB)"
+    ur: "چوڑا EQ (+10 dB)",
+    tr: "Geniş EQ (+10 dB)",
+    ar: "معادل عريض (+10 dB)"
   },
   "C-Dur (1 Oktave)": {
     fr: "Do majeur (1 octave)",
@@ -914,15 +914,15 @@ registerColocatedPhrases({
     tr: "Karakter sesi • {lbl}",
     ar: "النغمة المميِّزة • {lbl}"
   },
-  "Chirurgisch (+7 dB)": {
-    fr: "Chirurgical (+7 dB)",
-    es: "Quirúrgico (+7 dB)",
-    it: "Chirurgico (+7 dB)",
-    pl: "Chirurgiczne (+7 dB)",
+  "Chirurgisch (+7 dB)": {
+    fr: "Chirurgical (+7 dB)",
+    es: "Quirúrgico (+7 dB)",
+    it: "Chirurgico (+7 dB)",
+    pl: "Chirurgiczne (+7 dB)",
     uk: "Хірургічний (+7 дБ)",
-    ur: "سرجیکل (+7 dB)",
-    tr: "Hassas (+7 dB)",
-    ar: "دقيق (+7 dB)"
+    ur: "سرجیکل (+7 dB)",
+    tr: "Hassas (+7 dB)",
+    ar: "دقيق (+7 dB)"
   },
   "Chor-Mitte": {
     fr: "Chœur médian",
@@ -1944,15 +1944,15 @@ registerColocatedPhrases({
     tr: "Enstrüman seçilmedi",
     ar: "لم يتم اختيار آلة"
   },
-  "Auswählen …": {
-    fr: "Choisir …",
+  "Auswählen …": {
+    fr: "Choisir …",
     es: "Elegir…",
     it: "Scegli…",
-    pl: "Wybierz …",
-    uk: "Обрати …",
-    ur: "منتخب کریں …",
-    tr: "Seç …",
-    ar: "اختر …"
+    pl: "Wybierz …",
+    uk: "Обрати …",
+    ur: "منتخب کریں …",
+    tr: "Seç …",
+    ar: "اختر …"
   },
   "{n} ausgewählt": {
     fr: "{n} sélectionné(s)",
@@ -1994,14 +1994,14 @@ registerColocatedPhrases({
     tr: "{item} kaldır",
     ar: "إزالة {item}"
   },
-  "{mins} Min": {
-    fr: "{mins} min",
-    es: "{mins} min",
-    it: "{mins} min",
-    pl: "{mins} min",
-    uk: "{mins} хв",
+  "{mins} Min": {
+    fr: "{mins} min",
+    es: "{mins} min",
+    it: "{mins} min",
+    pl: "{mins} min",
+    uk: "{mins} хв",
     ur: "{mins} منٹ",
-    tr: "{mins} dk",
+    tr: "{mins} dk",
     ar: "{mins} د"
   },
   "Du übst schon seit {mins} Minuten am Stück. Eine kurze Verschnaufpause von 2–3 Minuten hält deine Ohren frisch!": {
@@ -2014,14 +2014,14 @@ registerColocatedPhrases({
     tr: "Aralıksız {mins} dakikadır çalışıyorsun. 2–3 dakikalık kısa bir mola kulaklarını dinç tutar!",
     ar: "أنت تتدرّب منذ {mins} دقيقة متواصلة. استراحة قصيرة لمدة 2–3 دقائق تحافظ على انتعاش أذنيك!"
   },
-  "Weiterüben (+{mins} Min)": {
-    fr: "Continuer (+{mins} min)",
-    es: "Continuar (+{mins} min)",
-    it: "Continua (+{mins} min)",
-    pl: "Ćwicz dalej (+{mins} min)",
-    uk: "Продовжити (+{mins} хв)",
+  "Weiterüben (+{mins} Min)": {
+    fr: "Continuer (+{mins} min)",
+    es: "Continuar (+{mins} min)",
+    it: "Continua (+{mins} min)",
+    pl: "Ćwicz dalej (+{mins} min)",
+    uk: "Продовжити (+{mins} хв)",
     ur: "مشق جاری رکھیں (+{mins} منٹ)",
-    tr: "Çalışmaya devam et (+{mins} dk)",
+    tr: "Çalışmaya devam et (+{mins} dk)",
     ar: "مواصلة التدريب (+{mins} د)"
   },
   "Kirchentonarten, Charaktertöne & musikalische Funktion": {
@@ -2604,15 +2604,15 @@ registerColocatedPhrases({
     tr: "Aksak Vuruş Hissi",
     ar: "حسّ النبضة الصاعدة (Offbeat)"
   },
-  "Oktav-EQ (+8,5 dB)": {
-    fr: "EQ d’octave (+8,5 dB)",
-    es: "EQ de octava (+8,5 dB)",
-    it: "EQ d’ottava (+8,5 dB)",
-    pl: "EQ oktawowe (+8,5 dB)",
+  "Oktav-EQ (+8,5 dB)": {
+    fr: "EQ d’octave (+8,5 dB)",
+    es: "EQ de octava (+8,5 dB)",
+    it: "EQ d’ottava (+8,5 dB)",
+    pl: "EQ oktawowe (+8,5 dB)",
     uk: "Октавний EQ (+8,5 дБ)",
-    ur: "آکٹیو EQ (+8.5 dB)",
-    tr: "Oktav EQ (+8,5 dB)",
-    ar: "معادل الأوكتاف (+8.5 dB)"
+    ur: "آکٹیو EQ (+8.5 dB)",
+    tr: "Oktav EQ (+8,5 dB)",
+    ar: "معادل الأوكتاف (+8.5 dB)"
   },
   "Passt Grundton und Modulationsbereich der Übungen an dich oder deinen Chor an": {
     fr: "Adapte la tonalité de départ et l’ambitus des exercices à votre voix ou pupitre",
@@ -2924,15 +2924,15 @@ registerColocatedPhrases({
     tr: "Q 1,6 • 6 temel miks bandı",
     ar: "Q 1.6 • 6 نطاقات مزج رئيسية"
   },
-  "Q 2,6 • 8 Bänder (63 Hz – 8 kHz)": {
-    fr: "Q 2,6 • 8 bandes (63 Hz – 8 kHz)",
-    es: "Q 2,6 • 8 bandas (63 Hz – 8 kHz)",
-    it: "Q 2,6 • 8 bande (63 Hz – 8 kHz)",
-    pl: "Q 2,6 • 8 pasm (63 Hz – 8 kHz)",
+  "Q 2,6 • 8 Bänder (63 Hz – 8 kHz)": {
+    fr: "Q 2,6 • 8 bandes (63 Hz – 8 kHz)",
+    es: "Q 2,6 • 8 bandas (63 Hz – 8 kHz)",
+    it: "Q 2,6 • 8 bande (63 Hz – 8 kHz)",
+    pl: "Q 2,6 • 8 pasm (63 Hz – 8 kHz)",
     uk: "Q 2,6 • 8 смуг (63 Гц – 8 кГц)",
-    ur: "Q 2.6 • 8 بینڈز (63 Hz – 8 kHz)",
-    tr: "Q 2,6 • 8 bant (63 Hz – 8 kHz)",
-    ar: "Q 2.6 • 8 نطاقات (63 Hz – 8 kHz)"
+    ur: "Q 2.6 • 8 بینڈز (63 Hz – 8 kHz)",
+    tr: "Q 2,6 • 8 bant (63 Hz – 8 kHz)",
+    ar: "Q 2.6 • 8 نطاقات (63 Hz – 8 kHz)"
   },
   "Q 4,2 • 10 schmale Resonanzen": {
     fr: "Q 4,2 • 10 résonances étroites",
@@ -4160,15 +4160,15 @@ registerColocatedPhrases({
     tr: "Gamlar ve Modlar",
     ar: "السلالم والأنماط"
   },
-  "Trainiere dein absolutes Frequenz-Gefühl vom Subbass (63 Hz) bis in die Air-Höhen (12 kHz)": {
-    fr: "Entraînez votre mémoire des fréquences de l’infra-basse (63 Hz) jusqu’à l’air des aigus (12 kHz)",
-    es: "Entrena tu memoria de frecuencias desde los subgraves (63 Hz) hasta el aire de los agudos (12 kHz)",
-    it: "Allena la tua memoria delle frequenze dai sub-bassi (63 Hz) fino all’aria degli alti (12 kHz)",
-    pl: "Wyćwicz precyzyjne rozpoznawanie pasm od subbasu (63 Hz) aż po najwyższą górę (12 kHz)",
+  "Trainiere dein absolutes Frequenz-Gefühl vom Subbass (63 Hz) bis in die Air-Höhen (12 kHz)": {
+    fr: "Entraînez votre mémoire des fréquences de l’infra-basse (63 Hz) jusqu’à l’air des aigus (12 kHz)",
+    es: "Entrena tu memoria de frecuencias desde los subgraves (63 Hz) hasta el aire de los agudos (12 kHz)",
+    it: "Allena la tua memoria delle frequenze dai sub-bassi (63 Hz) fino all’aria degli alti (12 kHz)",
+    pl: "Wyćwicz precyzyjne rozpoznawanie pasm od subbasu (63 Hz) aż po najwyższą górę (12 kHz)",
     uk: "Тренуй точне відчуття частот від саб-басу (63 Гц) до повітряних верхів (12 кГц)",
-    ur: "سب باس (63 Hz) سے Air بینڈ (12 kHz) تک فریکوئنسی کی پختہ پہچان مشق کریں",
-    tr: "Sub-bastan (63 Hz) parlak tizlere (12 kHz) kadar mutlak frekans hissini geliştir",
-    ar: "درّب إحساسك المطلق بالترددات من تحت-الباص (63 Hz) حتى الترددات الهوائية العليا (12 kHz)"
+    ur: "سب باس (63 Hz) سے Air بینڈ (12 kHz) تک فریکوئنسی کی پختہ پہچان مشق کریں",
+    tr: "Sub-bastan (63 Hz) parlak tizlere (12 kHz) kadar mutlak frekans hissini geliştir",
+    ar: "درّب إحساسك المطلق بالترددات من تحت-الباص (63 Hz) حتى الترددات الهوائية العليا (12 kHz)"
   },
   "Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–bVII, I–II oder i–bII).": {
     fr: "Boucles d’accords : deux accords alternent encore et encore et font entendre la couleur d’un mode (p. ex. i–IV, I–bVII, I–II ou i–bII).",
@@ -4500,15 +4500,15 @@ registerColocatedPhrases({
     tr: "Kadans alıştırmaları • Rastgele Ölçü",
     ar: "تمارين القفلات • مازورة عشوائية"
   },
-  "← Zurück zur Übungsauswahl": {
-    fr: "← Retour aux exercices",
-    es: "← Volver a los ejercicios",
-    it: "← Torna agli esercizi",
-    pl: "← Wróć do wyboru ćwiczeń",
-    uk: "← Назад до вибору вправ",
-    ur: "→ مشقوں کے انتخاب پر واپس",
-    tr: "← Alıştırma seçimine dön",
-    ar: "← العودة إلى اختيار التمرين"
+  "← Zurück zur Übungsauswahl": {
+    fr: "← Retour aux exercices",
+    es: "← Volver a los ejercicios",
+    it: "← Torna agli esercizi",
+    pl: "← Wróć do wyboru ćwiczeń",
+    uk: "← Назад до вибору вправ",
+    ur: "→ مشقوں کے انتخاب پر واپس",
+    tr: "← Alıştırma seçimine dön",
+    ar: "← العودة إلى اختيار التمرين"
   },
   "⏸ Pause": {
     fr: "⏸ Pause",
@@ -4530,45 +4530,45 @@ registerColocatedPhrases({
     tr: "⏸ Dalgayı durdur",
     ar: "⏸ إيقاف الموجة"
   },
-  "▶ Abspielen": {
-    fr: "▶ Écouter",
-    es: "▶ Escuchar",
-    it: "▶ Ascolta",
-    pl: "▶ Odtwórz",
-    uk: "▶ Слухати",
-    ur: "▶ چلائیں",
-    tr: "▶ Çal",
-    ar: "▶ تشغيل"
+  "▶ Abspielen": {
+    fr: "▶ Écouter",
+    es: "▶ Escuchar",
+    it: "▶ Ascolta",
+    pl: "▶ Odtwórz",
+    uk: "▶ Слухати",
+    ur: "▶ چلائیں",
+    tr: "▶ Çal",
+    ar: "▶ تشغيل"
   },
-  "▶ Einsingen starten": {
-    fr: "▶ Démarrer l’échauffement",
-    es: "▶ Iniciar el calentamiento",
-    it: "▶ Avvia riscaldamento",
-    pl: "▶ Rozpocznij rozgrzewkę",
-    uk: "▶ Почати розспівку",
-    ur: "▶ وارم اپ شروع کریں",
-    tr: "▶ Ses ısıtmayı başlat",
-    ar: "▶ بدء الإحماء الصوتي"
+  "▶ Einsingen starten": {
+    fr: "▶ Démarrer l’échauffement",
+    es: "▶ Iniciar el calentamiento",
+    it: "▶ Avvia riscaldamento",
+    pl: "▶ Rozpocznij rozgrzewkę",
+    uk: "▶ Почати розспівку",
+    ur: "▶ وارم اپ شروع کریں",
+    tr: "▶ Ses ısıtmayı başlat",
+    ar: "▶ بدء الإحماء الصوتي"
   },
-  "▶ Starten": {
-    fr: "▶ Lancer",
-    es: "▶ Iniciar",
-    it: "▶ Avvia",
-    pl: "▶ Start",
-    uk: "▶ Почати",
-    ur: "▶ شروع کریں",
-    tr: "▶ Başlat",
-    ar: "▶ بدء"
+  "▶ Starten": {
+    fr: "▶ Lancer",
+    es: "▶ Iniciar",
+    it: "▶ Avvia",
+    pl: "▶ Start",
+    uk: "▶ Почати",
+    ur: "▶ شروع کریں",
+    tr: "▶ Başlat",
+    ar: "▶ بدء"
   },
-  "▶ Welle bewegen": {
-    fr: "▶ Animer l’onde",
-    es: "▶ Animar la onda",
-    it: "▶ Anima l’onda",
-    pl: "▶ Wznów falę",
-    uk: "▶ Рухати хвилю",
-    ur: "▶ موج چلائیں",
-    tr: "▶ Dalgayı hareket ettir",
-    ar: "▶ تحريك الموجة"
+  "▶ Welle bewegen": {
+    fr: "▶ Animer l’onde",
+    es: "▶ Animar la onda",
+    it: "▶ Anima l’onda",
+    pl: "▶ Wznów falę",
+    uk: "▶ Рухати хвилю",
+    ur: "▶ موج چلائیں",
+    tr: "▶ Dalgayı hareket ettir",
+    ar: "▶ تحريك الموجة"
   },
   "Interaktiver Quintenzirkel": {
     es: "Círculo de quintas interactivo",
@@ -4714,32 +4714,23 @@ registerColocatedPhrases({
     tr: "Çember görünümleri",
     ar: "عروض الدائرة"
   },
-  "Akkorde & Skala": {
-    es: "Acordes & escala",
-    it: "Accordi e scala",
-    pl: "Akordy i skala",
-    uk: "Акорди та гама",
-    ur: "کارڈز اور اسکیل",
-    tr: "Akorlar ve Gam",
-    ar: "التآلفات والسلم"
+  "Vorzeichen": {
+    es: "Armaduras",
+    it: "Armature",
+    pl: "Znaki",
+    uk: "Знаки",
+    ur: "کی سگنیچر",
+    tr: "İşaretler",
+    ar: "التحويلات"
   },
-  "Vorzeichen & Trick": {
-    es: "Armadura & truco",
-    it: "Armatura e trucco",
-    pl: "Znaki i wskazówka",
-    uk: "Знаки й підказка",
-    ur: "کی سگنیچر اور ترکیب",
-    tr: "İşaretler ve İpucu",
-    ar: "التحويلات والحيلة"
-  },
-  "Modulation & Züge": {
-    es: "Modulación & enlaces",
-    it: "Modulazione e passaggi",
-    pl: "Modulacja i przejścia",
-    uk: "Модуляція і ходи",
-    ur: "ماڈیولیشن اور چالیں",
-    tr: "Modülasyon ve Geçişler",
-    ar: "الانتقال النغمي والمسارات"
+  "Modulation": {
+    es: "Modulación",
+    it: "Modulazione",
+    pl: "Modulacja",
+    uk: "Модуляція",
+    ur: "ماڈیولیشن",
+    tr: "Modülasyon",
+    ar: "الانتقال النغمي"
   },
   "Tippen zum Anhören": {
     es: "Toca para escuchar el acorde",
@@ -4905,15 +4896,15 @@ registerColocatedPhrases({
     tr: "Çemberin neden kapandığını, onu saniyeler içinde nasıl okuyacağını ve çalışırken nasıl kullanacağını öğren.",
     ar: "تعرّف لماذا تُغلق الدائرة، وكيف تقرأها في ثوانٍ وتستخدمها في التدريب."
   },
-  "Quintenzirkel verstehen →": {
-    fr: "Comprendre le Cycle des quintes →",
-    es: "Entender el círculo de quintas →",
-    it: "Capire il circolo delle quinte →",
-    pl: "Zrozumieć koło kwintowe →",
-    uk: "Зрозуміти квінтове коло →",
-    ur: "حلقۂ خمسہ کو سمجھیں ←",
-    tr: "Beşliler çemberini anla →",
-    ar: "فهم دائرة الخامسات →"
+  "Quintenzirkel verstehen →": {
+    fr: "Comprendre le Cycle des quintes →",
+    es: "Entender el círculo de quintas →",
+    it: "Capire il circolo delle quinte →",
+    pl: "Zrozumieć koło kwintowe →",
+    uk: "Зрозуміти квінтове коло →",
+    ur: "حلقۂ خمسہ کو سمجھیں ←",
+    tr: "Beşliler çemberini anla →",
+    ar: "فهم دائرة الخامسات →"
   },
   "Interaktives Klangrad, Akkorde, Vorzeichen & Modulation": {
     fr: "Roue interactive, accords, armures & modulation",
@@ -4944,14 +4935,14 @@ registerColocatedPhrases({
     tr: "Tüm donanım işaretleri, üçlü akorlar ve minör çeşitleri bir bakışta.",
     ar: "جميع علامات الدليل والتآلفات الثلاثية وتنويعات الصغير بنظرة واحدة."
   },
-  "Tonarten &amp; Vorzeichen →": {
-    es: "Tonalidades &amp; armaduras →",
-    it: "Tonalità &amp; armature di chiave →",
-    pl: "Tonacje i znaki →",
-    uk: "Тональності й знаки →",
-    ur: "کلیدیں اور کی سگنیچرز ←",
-    tr: "Tonaliteler &amp; İşaretler →",
-    ar: "السلالم &amp; علامات التحويل →"
+  "Tonarten &amp; Vorzeichen →": {
+    es: "Tonalidades &amp; armaduras →",
+    it: "Tonalità &amp; armature di chiave →",
+    pl: "Tonacje i znaki →",
+    uk: "Тональності й знаки →",
+    ur: "کلیدیں اور کی سگنیچرز ←",
+    tr: "Tonaliteler &amp; İşaretler →",
+    ar: "السلالم &amp; علامات التحويل →"
   },
   "4 gleichlange Halbe": {
     fr: "4 blanches régulières",
@@ -5253,15 +5244,15 @@ registerColocatedPhrases({
     tr: "Değişen hedef ölçüyle (1–4) V7 ve V/V dahil 7 derece",
     ar: "7 درجات تشمل V7 وV/V مع مازورة هدف متغيّرة (1–4)"
   },
-  "Alle 12 Halbtöne (Di, Ra, Fi, Si, Te …) in C-Dur": {
-    fr: "Les 12 demi-tons (Di, Ra, Fi, Si, Te …) en Do majeur",
+  "Alle 12 Halbtöne (Di, Ra, Fi, Si, Te …) in C-Dur": {
+    fr: "Les 12 demi-tons (Di, Ra, Fi, Si, Te …) en Do majeur",
     es: "Los 12 semitonos (Di, Ra, Fi, Si, Te…) en Do mayor",
     it: "Tutti i 12 semitoni (Di, Ra, Fi, Si, Te…) in Do maggiore",
-    pl: "Wszystkie 12 półtonów (Di, Ra, Fi, Si, Te …) w C-dur",
-    uk: "Усі 12 півтонів (Di, Ra, Fi, Si, Te …) у До мажорі",
-    ur: "C میجر میں تمام 12 سیمی ٹونز (Di, Ra, Fi, Si, Te …)",
-    tr: "Do Majörde tüm 12 yarım ton (Di, Ra, Fi, Si, Te …)",
-    ar: "جميع أنصاف النغمات الـ 12 (Di وRa وFi وSi وTe …) في C كبير"
+    pl: "Wszystkie 12 półtonów (Di, Ra, Fi, Si, Te …) w C-dur",
+    uk: "Усі 12 півтонів (Di, Ra, Fi, Si, Te …) у До мажорі",
+    ur: "C میجر میں تمام 12 سیمی ٹونز (Di, Ra, Fi, Si, Te …)",
+    tr: "Do Majörde tüm 12 yarım ton (Di, Ra, Fi, Si, Te …)",
+    ar: "جميع أنصاف النغمات الـ 12 (Di وRa وFi وSi وTe …) في C كبير"
   },
   "Alle 12 Töne in einer transponierten Referenztonart": {
     fr: "Les 12 notes dans une tonalité de référence transposée",
@@ -5313,25 +5304,25 @@ registerColocatedPhrases({
     tr: "Kolay tonalitelerde karışık tüm diyatonik majör aralıklar",
     ar: "جميع المسافات السلمية الكبيرة ممزوجة عبر سلالم سهلة"
   },
-  "Chirurgisches Mixing: 13 Frequenzen mit schmalem Q 4,5 (+3 dB)": {
-    fr: "Mixage chirurgical : 13 fréquences avec Q étroit 4,5 (+3 dB)",
-    es: "Mezcla quirúrgica: 13 frecuencias con Q estrecho de 4,5 (+3 dB)",
-    it: "Mixaggio chirurgico: 13 frequenze con Q stretto 4,5 (+3 dB)",
-    pl: "Miks chirurgiczny: 13 pasm z wąskim Q 4,5 (+3 dB)",
+  "Chirurgisches Mixing: 13 Frequenzen mit schmalem Q 4,5 (+3 dB)": {
+    fr: "Mixage chirurgical : 13 fréquences avec Q étroit 4,5 (+3 dB)",
+    es: "Mezcla quirúrgica: 13 frecuencias con Q estrecho de 4,5 (+3 dB)",
+    it: "Mixaggio chirurgico: 13 frequenze con Q stretto 4,5 (+3 dB)",
+    pl: "Miks chirurgiczny: 13 pasm z wąskim Q 4,5 (+3 dB)",
     uk: "Хірургічний мікс: 13 частот із вузьким Q 4,5 (+3 дБ)",
-    ur: "باریک مکسنگ: تنگ Q 4.5 کے ساتھ 13 فریکوئنسیز (+3 dB)",
-    tr: "Hassas miks: dar Q 4,5 (+3 dB) ile 13 frekans",
-    ar: "مزج دقيق: 13 ترددًا بمعامل Q ضيّق 4.5 (+3 dB)"
+    ur: "باریک مکسنگ: تنگ Q 4.5 کے ساتھ 13 فریکوئنسیز (+3 dB)",
+    tr: "Hassas miks: dar Q 4,5 (+3 dB) ile 13 frekans",
+    ar: "مزج دقيق: 13 ترددًا بمعامل Q ضيّق 4.5 (+3 dB)"
   },
-  "Klassische 8 Studio-Bänder mit mittlerem EQ-Boost (+4 dB • Q 2,8)": {
-    fr: "8 bandes studio classiques avec boost EQ moyen (+4 dB • Q 2,8)",
-    es: "8 bandas clásicas de estudio con realce de EQ medio (+4 dB • Q 2,8)",
-    it: "8 bande da studio classiche con boost EQ medio (+4 dB • Q 2,8)",
-    pl: "Klasyczne 8 pasm studyjnych ze średnim podbiciem EQ (+4 dB • Q 2,8)",
+  "Klassische 8 Studio-Bänder mit mittlerem EQ-Boost (+4 dB • Q 2,8)": {
+    fr: "8 bandes studio classiques avec boost EQ moyen (+4 dB • Q 2,8)",
+    es: "8 bandas clásicas de estudio con realce de EQ medio (+4 dB • Q 2,8)",
+    it: "8 bande da studio classiche con boost EQ medio (+4 dB • Q 2,8)",
+    pl: "Klasyczne 8 pasm studyjnych ze średnim podbiciem EQ (+4 dB • Q 2,8)",
     uk: "Класичні 8 студійних смуг із середнім бустом EQ (+4 дБ • Q 2,8)",
-    ur: "درمیانے EQ بوسٹ (+4 dB • Q 2.8) کے ساتھ 8 کلاسک اسٹوڈیو بینڈز",
-    tr: "Orta EQ artışlı (+4 dB • Q 2,8) klasik 8 stüdyo bandı",
-    ar: "8 نطاقات استوديو كلاسيكية بتعزيز EQ متوسط (+4 dB • Q 2.8)"
+    ur: "درمیانے EQ بوسٹ (+4 dB • Q 2.8) کے ساتھ 8 کلاسک اسٹوڈیو بینڈز",
+    tr: "Orta EQ artışlı (+4 dB • Q 2,8) klasik 8 stüdyo bandı",
+    ar: "8 نطاقات استوديو كلاسيكية بتعزيز EQ متوسط (+4 dB • Q 2.8)"
   },
   "Basis-Taktarten, Viertel/Achtel-Diktat, Nachklopfen & Groove-Stile": {
     fr: "Mesures simples, dictée noire/croche, frappe & styles de groove",
@@ -5343,15 +5334,15 @@ registerColocatedPhrases({
     tr: "Temel ölçü birimleri, dörtlük/sekizlik dikte, ritim tekrarı ve groove stilleri",
     ar: "الأوزان الأساسية، إملاء السوداء/ذات السن، النقر المتتابع وأساليب الـ Groove"
   },
-  "Bass bis Brillanz (+6 dB EQ im Pink Noise & Sinustöne)": {
-    fr: "Graves à brillance (+6 dB EQ sur bruit rose & ondes pures)",
-    es: "De graves a brillo (+6 dB de EQ sobre ruido rosa y ondas puras)",
-    it: "Dai bassi alla brillantezza (+6 dB EQ su rumore rosa e onde sinusoidali)",
-    pl: "Od basu po blask (+6 dB EQ w szumie różowym i czyste sinusy)",
+  "Bass bis Brillanz (+6 dB EQ im Pink Noise & Sinustöne)": {
+    fr: "Graves à brillance (+6 dB EQ sur bruit rose & ondes pures)",
+    es: "De graves a brillo (+6 dB de EQ sobre ruido rosa y ondas puras)",
+    it: "Dai bassi alla brillantezza (+6 dB EQ su rumore rosa e onde sinusoidali)",
+    pl: "Od basu po blask (+6 dB EQ w szumie różowym i czyste sinusy)",
     uk: "Від баса до блиску (+6 дБ EQ у рожевому шумі та чисті тони)",
-    ur: "باس سے چمک تک (پنک نوائز میں +6 dB EQ اور سائن ٹونز)",
-    tr: "Bastan parlaklığa (Pembe Gürültüde +6 dB EQ ve sinüs tonları)",
-    ar: "من الباص حتى اللمعان (+6 dB EQ في الضوضاء الوردية والموجات الجيبية)"
+    ur: "باس سے چمک تک (پنک نوائز میں +6 dB EQ اور سائن ٹونز)",
+    tr: "Bastan parlaklığa (Pembe Gürültüde +6 dB EQ ve sinüs tonları)",
+    ar: "من الباص حتى اللمعان (+6 dB EQ في الضوضاء الوردية والموجات الجيبية)"
   },
   "Chromatisches Gesamt-Spektrum inkl. Tritonus & kl./gr. Intervalle in allen Tonarten": {
     fr: "Spectre chromatique complet (triton, min./maj.) dans toutes les tonalités",
@@ -5365,7 +5356,7 @@ registerColocatedPhrases({
   },
   "Dein Bestwert: {pct}%": {
     fr: "Votre record : {pct}%",
-    es: "Tu récord: {pct} %",
+    es: "Tu récord: {pct} %",
     it: "Il tuo record: {pct}%",
     pl: "Twój rekord: {pct}%",
     uk: "Твій рекорд: {pct}%",
@@ -5483,15 +5474,15 @@ registerColocatedPhrases({
     tr: "Kategori sınavına gir",
     ar: "أداء اختبار الفئة"
   },
-  "Komplexe Diktate, Präzisions-Tap (±28 ms) & Mikro-Timing": {
-    fr: "Dictées complexes, frappe précise (±28 ms) & micro-timing",
-    es: "Dictados complejos, toque preciso (±28 ms) y micro-timing",
-    it: "Dettati complessi, tap di precisione (±28 ms) e microtiming",
-    pl: "Złożone dyktanda, precyzyjne stukanie (±28 ms) i mikrotiming",
+  "Komplexe Diktate, Präzisions-Tap (±28 ms) & Mikro-Timing": {
+    fr: "Dictées complexes, frappe précise (±28 ms) & micro-timing",
+    es: "Dictados complejos, toque preciso (±28 ms) y micro-timing",
+    it: "Dettati complessi, tap di precisione (±28 ms) e microtiming",
+    pl: "Złożone dyktanda, precyzyjne stukanie (±28 ms) i mikrotiming",
     uk: "Складні диктанти, точне відстукування (±28 мс) і мікротаймінг",
-    ur: "پیچیدہ ڈکٹیشن، باریک ٹیپ (±28 ms) اور مائیکرو ٹائمنگ",
-    tr: "Karmaşık dikteler, hassas dokunuş (±28 ms) ve mikro zamanlama",
-    ar: "إملاءات معقّدة، نقر دقيق (±28 ms) وتوقيت دقيق"
+    ur: "پیچیدہ ڈکٹیشن، باریک ٹیپ (±28 ms) اور مائیکرو ٹائمنگ",
+    tr: "Karmaşık dikteler, hassas dokunuş (±28 ms) ve mikro zamanlama",
+    ar: "إملاءات معقّدة، نقر دقيق (±28 ms) وتوقيت دقيق"
   },
   "Königsklasse: Alle 12 Halbtöne + neue Tonart bei jeder Frage": {
     fr: "Niveau maître : les 12 demi-tons + nouvelle tonalité par question",
@@ -5533,15 +5524,15 @@ registerColocatedPhrases({
     tr: "Birli, büyük üçlü, beşli ve oktav (Çıkıcı, İnici ve Armonik)",
     ar: "تطابق، ثالثة كبيرة، خامسة وأوكتاف (صاعد، هابط وهارموني)"
   },
-  "Prüfung →": {
-    fr: "Examen →",
-    es: "Examen →",
-    it: "Esame →",
-    pl: "Egzamin →",
-    uk: "Іспит →",
-    ur: "امتحان ←",
-    tr: "Sınav →",
-    ar: "الاختبار →"
+  "Prüfung →": {
+    fr: "Examen →",
+    es: "Examen →",
+    it: "Esame →",
+    pl: "Egzamin →",
+    uk: "Іспит →",
+    ur: "امتحان ←",
+    tr: "Sınav →",
+    ar: "الاختبار →"
   },
   "Prüfung: {cat}": {
     fr: "Examen : {cat}",
@@ -6493,25 +6484,25 @@ registerColocatedPhrases({
     tr: "Metronom",
     ar: "المترونوم"
   },
-  "{bpm} BPM • {n} Zählzeiten": {
-    fr: "{bpm} BPM • {n} temps",
-    es: "{bpm} BPM • {n} tiempos",
-    it: "{bpm} BPM • {n} battiti",
-    pl: "{bpm} BPM • {n} miar",
-    uk: "{bpm} BPM • {n} доль",
-    ur: "{bpm} BPM • {n} بیٹس",
-    tr: "{bpm} BPM • {n} vuruş",
-    ar: "{bpm} BPM • {n} نبضات"
+  "{bpm} BPM • {n} Zählzeiten": {
+    fr: "{bpm} BPM • {n} temps",
+    es: "{bpm} BPM • {n} tiempos",
+    it: "{bpm} BPM • {n} battiti",
+    pl: "{bpm} BPM • {n} miar",
+    uk: "{bpm} BPM • {n} доль",
+    ur: "{bpm} BPM • {n} بیٹس",
+    tr: "{bpm} BPM • {n} vuruş",
+    ar: "{bpm} BPM • {n} نبضات"
   },
-  "▶ Metronom starten": {
-    fr: "▶ Lancer le métronome",
-    es: "▶ Iniciar el metrónomo",
-    it: "▶ Avvia metronomo",
-    pl: "▶ Uruchom metronom",
-    uk: "▶ Запустити метроном",
-    ur: "▶ میٹرونوم شروع کریں",
-    tr: "▶ Metronomu başlat",
-    ar: "▶ تشغيل المترونوم"
+  "▶ Metronom starten": {
+    fr: "▶ Lancer le métronome",
+    es: "▶ Iniciar el metrónomo",
+    it: "▶ Avvia metronomo",
+    pl: "▶ Uruchom metronom",
+    uk: "▶ Запустити метроном",
+    ur: "▶ میٹرونوم شروع کریں",
+    tr: "▶ Metronomu başlat",
+    ar: "▶ تشغيل المترونوم"
   },
   "Tempo tippen": {
     fr: "Taper le tempo",
@@ -7699,15 +7690,15 @@ registerColocatedPhrases({
     tr: "Gitar akorları, ters arama ve gamlar",
     ar: "تآلفات الجيتار، البحث العكسي والسلالم"
   },
-  "▶ Anschlagen": {
-    fr: "▶ Gratter",
-    es: "▶ Rasguear",
-    it: "▶ Pennata",
-    pl: "▶ Uderz",
-    uk: "▶ Бій",
-    ur: "▶ اسٹرم",
-    tr: "▶ Tıngırdat",
-    ar: "▶ ضرب الأوتار"
+  "▶ Anschlagen": {
+    fr: "▶ Gratter",
+    es: "▶ Rasguear",
+    it: "▶ Pennata",
+    pl: "▶ Uderz",
+    uk: "▶ Бій",
+    ur: "▶ اسٹرم",
+    tr: "▶ Tıngırdat",
+    ar: "▶ ضرب الأوتار"
   },
   "↗ Zupfen": {
     fr: "↗ Arpèger",
@@ -7819,34 +7810,34 @@ registerColocatedPhrases({
     tr: "Odağın",
     ar: "تركيزك"
   },
-  "Automatisch ({ms} ms)": {
-    fr: "Automatique ({ms} ms)",
-    es: "Automático ({ms} ms)",
-    it: "Automatico ({ms} ms)",
-    pl: "Automatycznie ({ms} ms)",
+  "Automatisch ({ms} ms)": {
+    fr: "Automatique ({ms} ms)",
+    es: "Automático ({ms} ms)",
+    it: "Automatico ({ms} ms)",
+    pl: "Automatycznie ({ms} ms)",
     uk: "Автоматично ({ms} мс)",
-    ur: "خودکار ({ms} ms)",
-    tr: "Otomatik ({ms} ms)",
+    ur: "خودکار ({ms} ms)",
+    tr: "Otomatik ({ms} ms)",
     ar: "تلقائي ({ms} مللي ثانية)"
   },
-  "Eingemessen: {ms} ms": {
-    fr: "Calibré : {ms} ms",
-    es: "Calibrado: {ms} ms",
-    it: "Calibrato: {ms} ms",
-    pl: "Skalibrowano: {ms} ms",
+  "Eingemessen: {ms} ms": {
+    fr: "Calibré : {ms} ms",
+    es: "Calibrado: {ms} ms",
+    it: "Calibrato: {ms} ms",
+    pl: "Skalibrowano: {ms} ms",
     uk: "Відкалібровано: {ms} мс",
-    ur: "کیلیبریٹ شدہ: {ms} ms",
-    tr: "Kalibre edildi: {ms} ms",
+    ur: "کیلیبریٹ شدہ: {ms} ms",
+    tr: "Kalibre edildi: {ms} ms",
     ar: "تمت المعايرة: {ms} مللي ثانية"
   },
-  "Gemessen: {ms} ms – gespeichert.": {
-    fr: "Mesuré : {ms} ms – enregistré.",
-    es: "Medido: {ms} ms – guardado.",
-    it: "Misurato: {ms} ms – salvato.",
-    pl: "Zmierzono: {ms} ms – zapisano.",
+  "Gemessen: {ms} ms – gespeichert.": {
+    fr: "Mesuré : {ms} ms – enregistré.",
+    es: "Medido: {ms} ms – guardado.",
+    it: "Misurato: {ms} ms – salvato.",
+    pl: "Zmierzono: {ms} ms – zapisano.",
     uk: "Виміряно: {ms} мс – збережено.",
-    ur: "ناپا گیا: {ms} ms – محفوظ ہو گیا۔",
-    tr: "Ölçüldü: {ms} ms – kaydedildi.",
+    ur: "ناپا گیا: {ms} ms – محفوظ ہو گیا۔",
+    tr: "Ölçüldü: {ms} ms – kaydedildi.",
     ar: "تم القياس: {ms} مللي ثانية – تم الحفظ."
   },
   "Zu wenige oder zu ungleichmäßige Taps – bitte noch einmal versuchen.": {
@@ -7869,15 +7860,15 @@ registerColocatedPhrases({
     tr: "{total} dokunuştan {n}",
     ar: "{n} من {total} نقرات"
   },
-  "Wird vorbereitet …": {
-    fr: "Préparation …",
-    es: "Preparando …",
-    it: "Preparazione …",
-    pl: "Przygotowywanie …",
-    uk: "Підготовка …",
-    ur: "تیاری ہو رہی ہے …",
-    tr: "Hazırlanıyor …",
-    ar: "جارٍ التحضير …"
+  "Wird vorbereitet …": {
+    fr: "Préparation …",
+    es: "Preparando …",
+    it: "Preparazione …",
+    pl: "Przygotowywanie …",
+    uk: "Підготовка …",
+    ur: "تیاری ہو رہی ہے …",
+    tr: "Hazırlanıyor …",
+    ar: "جارٍ التحضير …"
   },
   "Hör auf den Vorzähler und tippe dann im Takt der Klicks.": {
     fr: "Écoute le décompte, puis tape au rythme des clics.",
@@ -8387,14 +8378,14 @@ registerColocatedPhrases({
     tr: "Sorular: {n}",
     ar: "الأسئلة: {n}"
   },
-  "≈ {n} Min.": {
-    fr: "≈ {n} min",
-    es: "≈ {n} min",
-    it: "≈ {n} min",
-    pl: "≈ {n} min",
-    uk: "≈ {n} хв",
+  "≈ {n} Min.": {
+    fr: "≈ {n} min",
+    es: "≈ {n} min",
+    it: "≈ {n} min",
+    pl: "≈ {n} min",
+    uk: "≈ {n} хв",
     ur: "≈ {n} منٹ",
-    tr: "≈ {n} dk",
+    tr: "≈ {n} dk",
     ar: "≈ {n} د"
   },
   "Tagesrunde geschafft!": {
@@ -8457,14 +8448,14 @@ registerColocatedPhrases({
     tr: "Bugün tamam ✓ · Bir tane daha?",
     ar: "أُنجزت اليوم ✓ · جولة أخرى؟"
   },
-  "Aufwärmen, Feinschliff & Neues · ≈ {n} Min.": {
-    fr: "Échauffement, peaufinage & nouveauté · ≈ {n} min",
-    es: "Calentamiento, pulido y algo nuevo · ≈ {n} min",
-    it: "Riscaldamento, rifinitura e novità · ≈ {n} min",
-    pl: "Rozgrzewka, szlifowanie i coś nowego · ≈ {n} min",
-    uk: "Розминка, шліфування й нове · ≈ {n} хв",
+  "Aufwärmen, Feinschliff & Neues · ≈ {n} Min.": {
+    fr: "Échauffement, peaufinage & nouveauté · ≈ {n} min",
+    es: "Calentamiento, pulido y algo nuevo · ≈ {n} min",
+    it: "Riscaldamento, rifinitura e novità · ≈ {n} min",
+    pl: "Rozgrzewka, szlifowanie i coś nowego · ≈ {n} min",
+    uk: "Розминка, шліфування й нове · ≈ {n} хв",
     ur: "وارم اپ، نکھار اور کچھ نیا · ≈ {n} منٹ",
-    tr: "Isınma, ince ayar ve yenilik · ≈ {n} dk",
+    tr: "Isınma, ince ayar ve yenilik · ≈ {n} dk",
     ar: "إحماء وصقل وشيء جديد · ≈ {n} د"
   },
   "Tagesrunde": {
@@ -8478,10 +8469,10 @@ registerColocatedPhrases({
     ar: "جولة اليوم"
   },
   "Diese Woche: {done} von {goal} Tagen": {
-    fr: "Cette semaine : {done} sur {goal} jours",
-    es: "Esta semana: {done} de {goal} días",
-    it: "Questa settimana: {done} di {goal} giorni",
-    pl: "W tym tygodniu: {done} z {goal} dni",
+    fr: "Cette semaine : {done} sur {goal} jours",
+    es: "Esta semana: {done} de {goal} días",
+    it: "Questa settimana: {done} di {goal} giorni",
+    pl: "W tym tygodniu: {done} z {goal} dni",
     uk: "Цього тижня: {done} з {goal} дн.",
     ur: "اس ہفتے: {goal} میں سے {done} دن",
     tr: "Bu hafta: {goal} günden {done}",
@@ -8517,14 +8508,14 @@ registerColocatedPhrases({
     tr: "Hafta: {done}/{goal}",
     ar: "الأسبوع: {done}/{goal}"
   },
-  "{n} Tage pro Woche": {
-    fr: "{n} jours par semaine",
-    es: "{n} días por semana",
-    it: "{n} giorni a settimana",
-    pl: "{n} dni w tygodniu",
+  "{n} Tage pro Woche": {
+    fr: "{n} jours par semaine",
+    es: "{n} días por semana",
+    it: "{n} giorni a settimana",
+    pl: "{n} dni w tygodniu",
     uk: "{n} дн. на тиждень",
     ur: "ہفتے میں {n} دن",
-    tr: "Haftada {n} gün",
+    tr: "Haftada {n} gün",
     ar: "{n} أيام في الأسبوع"
   },
   "Zeit für deine Tagesrunde? 🎧 5 Minuten reichen.": {
@@ -8687,22 +8678,22 @@ registerColocatedPhrases({
     tr: "Dün harika çalıştın — bugün de kısa bir tura ne dersin? 🎧",
     ar: "لقد تدربت بجد أمس — لمَ لا تخوض جولة قصيرة اليوم أيضًا؟ 🎧"
   },
-  "Schon {n} Tage am Stück geübt – warum nicht auch heute kurz reinlauschen? 🎧": {
-    fr: "Déjà {n} jours de suite d’entraînement — pourquoi ne pas tendre l’oreille un moment aujourd’hui aussi ? 🎧",
-    es: "Ya llevas {n} días seguidos practicando: ¿por qué no escuchar un ratito hoy también? 🎧",
-    it: "Già {n} giorni di fila di allenamento: perché non ascoltare un po’ anche oggi? 🎧",
-    pl: "Już {n} dni z rzędu ćwiczeń — może dziś też na chwilę nadstawisz ucha? 🎧",
+  "Schon {n} Tage am Stück geübt – warum nicht auch heute kurz reinlauschen? 🎧": {
+    fr: "Déjà {n} jours de suite d’entraînement — pourquoi ne pas tendre l’oreille un moment aujourd’hui aussi ? 🎧",
+    es: "Ya llevas {n} días seguidos practicando: ¿por qué no escuchar un ratito hoy también? 🎧",
+    it: "Già {n} giorni di fila di allenamento: perché non ascoltare un po’ anche oggi? 🎧",
+    pl: "Już {n} dni z rzędu ćwiczeń — może dziś też na chwilę nadstawisz ucha? 🎧",
     uk: "Уже {n} дні поспіль із практикою — чому б не зазирнути на хвилинку і сьогодні? 🎧",
     ur: "مسلسل {n} دن کی مشق ہو چکی ہے — کیوں نہ آج بھی تھوڑی دیر سن لیا جائے؟ 🎧",
-    tr: "Şimdiden {n} gün üst üste çalıştın — bugün de kısaca kulak kabartmaya ne dersin? 🎧",
+    tr: "Şimdiden {n} gün üst üste çalıştın — bugün de kısaca kulak kabartmaya ne dersin? 🎧",
     ar: "لقد تدربت {n} أيام متتالية بالفعل — لمَ لا تستمع قليلًا اليوم أيضًا؟ 🎧"
   },
   "{n} Übungstage in Folge – deine Ohren sind im Schwung! Heute wieder 5 Minuten? 🎧": {
-    fr: "{n} jours d’entraînement d’affilée — tes oreilles sont lancées ! Encore 5 minutes aujourd’hui ? 🎧",
-    es: "{n} días seguidos practicando: ¡tus oídos están en racha! ¿5 minutos hoy también? 🎧",
-    it: "{n} giorni di pratica di fila: il tuo orecchio è in piena forma! Altri 5 minuti oggi? 🎧",
-    pl: "{n} dni ćwiczeń z rzędu — Twoje ucho jest w gazie! Dziś znów 5 minut? 🎧",
-    uk: "{n} днів практики поспіль — твій слух у чудовому ритмі! Сьогодні знову 5 хвилин? 🎧",
+    fr: "{n} jours d’entraînement d’affilée — tes oreilles sont lancées ! Encore 5 minutes aujourd’hui ? 🎧",
+    es: "{n} días seguidos practicando: ¡tus oídos están en racha! ¿5 minutos hoy también? 🎧",
+    it: "{n} giorni di pratica di fila: il tuo orecchio è in piena forma! Altri 5 minuti oggi? 🎧",
+    pl: "{n} dni ćwiczeń z rzędu — Twoje ucho jest w gazie! Dziś znów 5 minut? 🎧",
+    uk: "{n} днів практики поспіль — твій слух у чудовому ритмі! Сьогодні знову 5 хвилин? 🎧",
     ur: "مسلسل {n} دن مشق — آپ کے کان خوب روانی میں ہیں! آج پھر 5 منٹ؟ 🎧",
     tr: "Üst üste {n} çalışma günü — kulağın harika bir ivme yakaladı! Bugün yine 5 dakika? 🎧",
     ar: "{n} أيام تدريب متتالية — أذنك في أفضل حال! هل نخصص 5 دقائق اليوم أيضًا؟ 🎧"
@@ -8887,14 +8878,14 @@ registerColocatedPhrases({
     tr: "Tekrar uğradığında hep çok güzel oluyor — günlük turun seni sabırla bekliyor. 🎧",
     ar: "يسعدنا دائمًا عودتك — جولتك اليومية تنتظرك بكل صبر. 🎧"
   },
-  "Dein Wochenziel ({goal} Tage) hast du schon geschafft – heute nur ganz nach Lust und Laune? 🎧": {
-    fr: "Tu as déjà atteint ton objectif hebdo ({goal} jours) — aujourd’hui, c’est uniquement si le cœur t’en dit ! 🎧",
-    es: "Ya cumpliste tu meta semanal ({goal} días): hoy solo si te apetece disfrutar un rato. 🎧",
-    it: "Hai già raggiunto il tuo obiettivo settimanale ({goal} giorni): oggi solo se ne hai voglia! 🎧",
-    pl: "Cel tygodniowy ({goal} dni) już osiągnięty — dziś tylko wtedy, gdy masz ochotę! 🎧",
+  "Dein Wochenziel ({goal} Tage) hast du schon geschafft – heute nur ganz nach Lust und Laune? 🎧": {
+    fr: "Tu as déjà atteint ton objectif hebdo ({goal} jours) — aujourd’hui, c’est uniquement si le cœur t’en dit ! 🎧",
+    es: "Ya cumpliste tu meta semanal ({goal} días): hoy solo si te apetece disfrutar un rato. 🎧",
+    it: "Hai già raggiunto il tuo obiettivo settimanale ({goal} giorni): oggi solo se ne hai voglia! 🎧",
+    pl: "Cel tygodniowy ({goal} dni) już osiągnięty — dziś tylko wtedy, gdy masz ochotę! 🎧",
     uk: "Ти вже досяг тижневої цілі ({goal} дн.) — сьогодні лише за бажанням! 🎧",
     ur: "آپ اپنا ہفتہ وار ہدف ({goal} دن) پورا کر چکے ہیں — آج صرف اپنے شوق کے لیے؟ 🎧",
-    tr: "Haftalık hedefine ({goal} gün) şimdiden ulaştın — bugün tamamen keyfine göre! 🎧",
+    tr: "Haftalık hedefine ({goal} gün) şimdiden ulaştın — bugün tamamen keyfine göre! 🎧",
     ar: "لقد حققت هدفك الأسبوعي ({goal} أيام) بالفعل — اليوم للمتعة فقط متى شئت! 🎧"
   },
   "Nur noch 1 Tag bis zu deinem Wochenziel ({done}/{goal}) – deine Ohren schaffen das im Vorbeigehen! 🎧": {
@@ -8908,23 +8899,23 @@ registerColocatedPhrases({
     ar: "بقي يوم واحد فقط على هدفك الأسبوعي ({done}/{goal}) — أذنك ستنجزه بكل سهولة! 🎧"
   },
   "Diese Woche schon {done} von {goal} Tagen geschafft – noch ein ruhiger Baustein für dein Wochenziel? 🎧": {
-    fr: "Déjà {done} jours sur {goal} cette semaine — prêt pour une autre étape sereine vers ton objectif ? 🎧",
-    es: "Ya llevas {done} de {goal} días esta semana: ¿un paso tranquilo más hacia tu meta? 🎧",
-    it: "Questa settimana già {done} giorni su {goal}: pronto per un altro passo tranquillo verso l’obiettivo? 🎧",
-    pl: "W tym tygodniu już {done} z {goal} dni za Tobą — jeszcze jeden spokojny krok do celu? 🎧",
-    uk: "Цього тижня вже {done} із {goal} днів позаду — ще один спокійний крок до цілі? 🎧",
+    fr: "Déjà {done} jours sur {goal} cette semaine — prêt pour une autre étape sereine vers ton objectif ? 🎧",
+    es: "Ya llevas {done} de {goal} días esta semana: ¿un paso tranquilo más hacia tu meta? 🎧",
+    it: "Questa settimana già {done} giorni su {goal}: pronto per un altro passo tranquillo verso l’obiettivo? 🎧",
+    pl: "W tym tygodniu już {done} z {goal} dni za Tobą — jeszcze jeden spokojny krok do celu? 🎧",
+    uk: "Цього тижня вже {done} із {goal} днів позаду — ще один спокійний крок до цілі? 🎧",
     ur: "اس ہفتے {goal} میں سے {done} دن مکمل ہو چکے ہیں — ہدف کی طرف ایک اور پرسکون قدم؟ 🎧",
-    tr: "Bu hafta şimdiden {done}/{goal} gün tamam — hedefine bir sakin adım daha atalım mı? 🎧",
+    tr: "Bu hafta şimdiden {done}/{goal} gün tamam — hedefine bir sakin adım daha atalım mı? 🎧",
     ar: "أنجزت بالفعل {done} من أصل {goal} أيام هذا الأسبوع — هل نخطو خطوة هادئة أخرى نحو هدفك؟ 🎧"
   },
-  "Frischer Start fürs Wochenziel ({goal} Tage) – wie wär’s heute mit dem ersten kleinen Baustein? 🎧": {
-    fr: "Nouveau départ pour ton objectif hebdo ({goal} jours) — prêt pour la première petite étape aujourd’hui ? 🎧",
-    es: "Nuevo comienzo para tu meta semanal ({goal} días): ¿qué tal el primer pequeño paso hoy? 🎧",
-    it: "Nuovo inizio per il tuo obiettivo settimanale ({goal} giorni): che ne dici del primo piccolo passo oggi? 🎧",
-    pl: "Świeży start dla celu tygodniowego ({goal} dni) — może dziś pierwszy mały krok? 🎧",
+  "Frischer Start fürs Wochenziel ({goal} Tage) – wie wär’s heute mit dem ersten kleinen Baustein? 🎧": {
+    fr: "Nouveau départ pour ton objectif hebdo ({goal} jours) — prêt pour la première petite étape aujourd’hui ? 🎧",
+    es: "Nuevo comienzo para tu meta semanal ({goal} días): ¿qué tal el primer pequeño paso hoy? 🎧",
+    it: "Nuovo inizio per il tuo obiettivo settimanale ({goal} giorni): che ne dici del primo piccolo passo oggi? 🎧",
+    pl: "Świeży start dla celu tygodniowego ({goal} dni) — może dziś pierwszy mały krok? 🎧",
     uk: "Свіжий старт для тижневої цілі ({goal} дн.) — як щодо першого маленького кроку сьогодні? 🎧",
     ur: "ہفتہ وار ہدف ({goal} دن) کی نئی شروعات — آج پہلا چھوٹا قدم کیسا رہے گا؟ 🎧",
-    tr: "Haftalık hedefin ({goal} gün) için taze bir başlangıç — bugün ilk küçük adıma ne dersin? 🎧",
+    tr: "Haftalık hedefin ({goal} gün) için taze bir başlangıç — bugün ilk küçük adıma ne dersin? 🎧",
     ar: "بداية جديدة لهدفك الأسبوعي ({goal} أيام) — ما رأيك بأول خطوة صغيرة اليوم؟ 🎧"
   },
   "Deine erste Stufe sitzt schon sicher im Ohr – Lust, heute den nächsten Klang zu entdecken? 🎧": {
@@ -8948,11 +8939,11 @@ registerColocatedPhrases({
     ar: "أتقنت بالفعل {n} مستويات — تقدّمك يستحق الإعجاب حقًا! هل أنت مستعد للجولة التالية؟ 🎧"
   },
   "Schon {n} Übungstage gesammelt – genau diese kleinen Schritte machen dein Gehör so stark. 🎧": {
-    fr: "Déjà {n} jours d’entraînement cumulés — ce sont ces petits pas qui rendent ton oreille si solide. 🎧",
-    es: "Ya sumas {n} días de práctica: justo estos pequeños pasos fortalecen tanto tu oído. 🎧",
-    it: "Già {n} giorni di pratica raccolti: sono proprio questi piccoli passi a rendere forte il tuo orecchio. 🎧",
-    pl: "Już {n} dni ćwiczeń na koncie — właśnie te małe kroki tak wzmacniają Twój słuch. 🎧",
-    uk: "Уже {n} днів практики у скарбничці — саме ці маленькі кроки роблять твій слух таким сильним. 🎧",
+    fr: "Déjà {n} jours d’entraînement cumulés — ce sont ces petits pas qui rendent ton oreille si solide. 🎧",
+    es: "Ya sumas {n} días de práctica: justo estos pequeños pasos fortalecen tanto tu oído. 🎧",
+    it: "Già {n} giorni di pratica raccolti: sono proprio questi piccoli passi a rendere forte il tuo orecchio. 🎧",
+    pl: "Już {n} dni ćwiczeń na koncie — właśnie te małe kroki tak wzmacniają Twój słuch. 🎧",
+    uk: "Уже {n} днів практики у скарбничці — саме ці маленькі кроки роблять твій слух таким сильним. 🎧",
     ur: "آپ {n} مشقی دن جمع کر چکے ہیں — یہی چھوٹے قدم آپ کی سماعت کو مضبوط بناتے ہیں۔ 🎧",
     tr: "Şimdiden {n} çalışma günü biriktirdin — kulağını asıl güçlendiren işte bu küçük adımlar. 🎧",
     ar: "جمعت بالفعل {n} أيام تدريب — هذه الخطوات الصغيرة هي ما يجعل أذنك قوية فعلًا. 🎧"
@@ -9123,12 +9114,12 @@ registerColocatedPhrases({
   },
   "Zuletzt geübt vor {n} Tagen · kurzer Check": {
     fr: "Dernière pratique : il y a {n} j · petit test",
-    es: "Última práctica: hace {n} días · repaso breve",
-    it: "Ultima pratica: {n} giorni fa · breve verifica",
-    pl: "Ostatnio ćwiczone: {n} dni temu · krótki test",
+    es: "Última práctica: hace {n} días · repaso breve",
+    it: "Ultima pratica: {n} giorni fa · breve verifica",
+    pl: "Ostatnio ćwiczone: {n} dni temu · krótki test",
     uk: "Востаннє: {n} дн. тому · коротка перевірка",
     ur: "آخری مشق: {n} دن پہلے · مختصر جانچ",
-    tr: "Son çalışma: {n} gün önce · kısa kontrol",
+    tr: "Son çalışma: {n} gün önce · kısa kontrol",
     ar: "آخر تمرين: قبل {n} يوم · فحص قصير"
   },
   "Kurzer Auffrisch-Check": {
@@ -9151,14 +9142,14 @@ registerColocatedPhrases({
     tr: "Tazelendi – hâlâ oturmuş: {name}",
     ar: "تمت المراجعة – ما زال متقَنًا: {name}"
   },
-  "Auffrischen, Feinschliff & Neues · ≈ {n} Min.": {
-    fr: "Révision, peaufinage & nouveauté · ≈ {n} min",
-    es: "Repaso, pulido y algo nuevo · ≈ {n} min",
-    it: "Ripasso, rifinitura e novità · ≈ {n} min",
-    pl: "Powtórka, szlifowanie i coś nowego · ≈ {n} min",
-    uk: "Повторення, шліфування й нове · ≈ {n} хв",
+  "Auffrischen, Feinschliff & Neues · ≈ {n} Min.": {
+    fr: "Révision, peaufinage & nouveauté · ≈ {n} min",
+    es: "Repaso, pulido y algo nuevo · ≈ {n} min",
+    it: "Ripasso, rifinitura e novità · ≈ {n} min",
+    pl: "Powtórka, szlifowanie i coś nowego · ≈ {n} min",
+    uk: "Повторення, шліфування й нове · ≈ {n} хв",
     ur: "دہرائی، نکھار اور کچھ نیا · ≈ {n} منٹ",
-    tr: "Tazeleme, ince ayar ve yenilik · ≈ {n} dk",
+    tr: "Tazeleme, ince ayar ve yenilik · ≈ {n} dk",
     ar: "مراجعة وصقل وشيء جديد · ≈ {n} د"
   },
   // Wiederholungsprüfung (js/exam.js, js/categories.js)
@@ -9173,13 +9164,13 @@ registerColocatedPhrases({
     ar: "هل تودّ إعادة الاختبار؟"
   },
   "Vor {n} Tagen bestanden – Lust auf eine Wiederholung?": {
-    fr: "Réussi il y a {n} jours – envie de le repasser ?",
-    es: "Aprobado hace {n} días – ¿te apetece repetirlo?",
-    it: "Superato {n} giorni fa – ti va di ripeterlo?",
-    pl: "Zdane {n} dni temu – masz ochotę powtórzyć?",
+    fr: "Réussi il y a {n} jours – envie de le repasser ?",
+    es: "Aprobado hace {n} días – ¿te apetece repetirlo?",
+    it: "Superato {n} giorni fa – ti va di ripeterlo?",
+    pl: "Zdane {n} dni temu – masz ochotę powtórzyć?",
     uk: "Складено {n} дн. тому – хочеш повторити?",
     ur: "{n} دن پہلے پاس کیا – دوبارہ دینا چاہیں گے؟",
-    tr: "{n} gün önce geçtin – tekrar etmeye ne dersin?",
+    tr: "{n} gün önce geçtin – tekrar etmeye ne dersin?",
     ar: "نجحت قبل {n} يوم – هل تودّ الإعادة؟"
   },
   "Wiederholung bestanden": {
@@ -9293,14 +9284,14 @@ registerColocatedPhrases({
     tr: "Rastgele tonlar",
     ar: "مقامات عشوائية"
   },
-  "{n} Min.": {
-    fr: "{n} min",
-    es: "{n} min",
-    it: "{n} min",
-    pl: "{n} min",
-    uk: "{n} хв",
+  "{n} Min.": {
+    fr: "{n} min",
+    es: "{n} min",
+    it: "{n} min",
+    pl: "{n} min",
+    uk: "{n} хв",
     ur: "{n} منٹ",
-    tr: "{n} dk",
+    tr: "{n} dk",
     ar: "{n} د"
   },
   "1 Aufgabe": {

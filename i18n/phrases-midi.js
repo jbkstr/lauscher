@@ -4,15 +4,15 @@
  */
 
 registerColocatedPhrases({
-  "Suche nach Keyboards und Digitalpianos per Bluetooth …": {
-    fr: "Recherche de claviers et pianos numériques Bluetooth …",
-    es: "Buscando teclados y pianos digitales Bluetooth …",
-    it: "Ricerca di tastiere e pianoforti digitali Bluetooth …",
-    pl: "Szukam keyboardów i pianin cyfrowych przez Bluetooth …",
-    uk: "Пошук синтезаторів і цифрових піаніно через Bluetooth …",
-    ur: "بلوٹوتھ کی بورڈ اور ڈیجیٹل پیانو تلاش کیے جا رہے ہیں …",
-    tr: "Bluetooth org ve dijital piyanolar aranıyor …",
-    ar: "جارٍ البحث عن كيبورد أو بيانو رقمي عبر بلوتوث …"
+  "Suche nach Keyboards und Digitalpianos per Bluetooth …": {
+    fr: "Recherche de claviers et pianos numériques Bluetooth …",
+    es: "Buscando teclados y pianos digitales Bluetooth …",
+    it: "Ricerca di tastiere e pianoforti digitali Bluetooth …",
+    pl: "Szukam keyboardów i pianin cyfrowych przez Bluetooth …",
+    uk: "Пошук синтезаторів і цифрових піаніно через Bluetooth …",
+    ur: "بلوٹوتھ کی بورڈ اور ڈیجیٹل پیانو تلاش کیے جا رہے ہیں …",
+    tr: "Bluetooth org ve dijital piyanolar aranıyor …",
+    ar: "جارٍ البحث عن كيبورد أو بيانو رقمي عبر بلوتوث …"
   },
   "Bitte schalte Bluetooth auf deinem Gerät ein.": {
     fr: "Active le Bluetooth sur ton appareil.",
@@ -50,8 +50,8 @@ registerColocatedPhrases({
     it: "Connessione a {name} …",
     pl: "Łączenie z {name} …",
     uk: "Підключення до {name} …",
-    ur: "{name} سے منسلک ہو رہا ہے …",
-    tr: "{name} ile bağlanılıyor …",
+    ur: "{name} سے منسلک ہو رہا ہے …",
+    tr: "{name} ile bağlanılıyor …",
     ar: "جارٍ الاتصال بـ {name} …"
   },
   "Verbunden mit {name}!": {
@@ -354,15 +354,15 @@ registerColocatedPhrases({
     tr: "Bağlan",
     ar: "اتصال"
   },
-  "Drück zum Testen eine Taste auf deinem Keyboard …": {
-    fr: "Appuie sur une touche de ton clavier pour tester …",
-    es: "Pulsa una tecla de tu teclado para probar …",
-    it: "Premi un tasto della tastiera per provare …",
-    pl: "Naciśnij klawisz na keyboardzie, aby przetestować …",
-    uk: "Натисни клавішу на синтезаторі для перевірки …",
-    ur: "جانچ کے لیے اپنے کی بورڈ کی کوئی کلید دبائیں …",
-    tr: "Denemek için orgunda bir tuşa bas …",
-    ar: "اضغط مفتاحًا على الكيبورد للتجربة …"
+  "Drück zum Testen eine Taste auf deinem Keyboard …": {
+    fr: "Appuie sur une touche de ton clavier pour tester …",
+    es: "Pulsa una tecla de tu teclado para probar …",
+    it: "Premi un tasto della tastiera per provare …",
+    pl: "Naciśnij klawisz na keyboardzie, aby przetestować …",
+    uk: "Натисни клавішу на синтезаторі для перевірки …",
+    ur: "جانچ کے لیے اپنے کی بورڈ کی کوئی کلید دبائیں …",
+    tr: "Denemek için orgunda bir tuşa bas …",
+    ar: "اضغط مفتاحًا على الكيبورد للتجربة …"
   },
   "Kein Keyboard": {
     fr: "Pas de clavier",
@@ -444,15 +444,15 @@ registerColocatedPhrases({
     tr: "Oktav: Serbest",
     ar: "الأوكتاف: مرن"
   },
-  "Einstellungen …": {
-    fr: "Réglages …",
-    es: "Ajustes …",
-    it: "Impostazioni …",
-    pl: "Ustawienia …",
-    uk: "Налаштування …",
-    ur: "ترتیبات …",
-    tr: "Ayarlar …",
-    ar: "الإعدادات …"
+  "Einstellungen …": {
+    fr: "Réglages …",
+    es: "Ajustes …",
+    it: "Impostazioni …",
+    pl: "Ustawienia …",
+    uk: "Налаштування …",
+    ur: "ترتیبات …",
+    tr: "Ayarlar …",
+    ar: "الإعدادات …"
   },
   "Akkorde greifen": {
     fr: "Jouer des accords",
@@ -684,25 +684,25 @@ registerColocatedPhrases({
     tr: "{root} ile başla ve tüm {n} notayı yukarı doğru çal.",
     ar: "ابدأ من {root} واعزف جميع النغمات الـ {n} صعودًا."
   },
-  "Warte auf dein Keyboard …": {
-    fr: "En attente de ton clavier …",
-    es: "Esperando tu teclado …",
-    it: "In attesa della tastiera …",
-    pl: "Czekam na keyboard …",
-    uk: "Очікування синтезатора …",
-    ur: "آپ کے کی بورڈ کا انتظار …",
-    tr: "Orgun bekleniyor …",
-    ar: "في انتظار الكيبورد …"
+  "Warte auf dein Keyboard …": {
+    fr: "En attente de ton clavier …",
+    es: "Esperando tu teclado …",
+    it: "In attesa della tastiera …",
+    pl: "Czekam na keyboard …",
+    uk: "Очікування синтезатора …",
+    ur: "آپ کے کی بورڈ کا انتظار …",
+    tr: "Orgun bekleniyor …",
+    ar: "في انتظار الكيبورد …"
   },
-  "Keyboard verbinden …": {
-    fr: "Connecter le clavier …",
-    es: "Conectar teclado …",
-    it: "Collega la tastiera …",
-    pl: "Podłącz keyboard …",
-    uk: "Підключити синтезатор …",
-    ur: "کی بورڈ جوڑیں …",
-    tr: "Org bağla …",
-    ar: "وصّل الكيبورد …"
+  "Keyboard verbinden …": {
+    fr: "Connecter le clavier …",
+    es: "Conectar teclado …",
+    it: "Collega la tastiera …",
+    pl: "Podłącz keyboard …",
+    uk: "Підключити синтезатор …",
+    ur: "کی بورڈ جوڑیں …",
+    tr: "Org bağla …",
+    ar: "وصّل الكيبورد …"
   },
   "Zuletzt: {note}": {
     fr: "Dernière : {note}",
@@ -714,25 +714,25 @@ registerColocatedPhrases({
     tr: "Son: {note}",
     ar: "الأخيرة: {note}"
   },
-  "Warte auf Taste …": {
-    fr: "En attente d’une touche …",
-    es: "Esperando una tecla …",
-    it: "In attesa di un tasto …",
-    pl: "Czekam na klawisz …",
-    uk: "Очікування натискання …",
-    ur: "بٹن کا انتظار …",
-    tr: "Tuş bekleniyor …",
-    ar: "بانتظار الضغط على مفتاح …"
+  "Warte auf Taste …": {
+    fr: "En attente d’une touche …",
+    es: "Esperando una tecla …",
+    it: "In attesa di un tasto …",
+    pl: "Czekam na klawisz …",
+    uk: "Очікування натискання …",
+    ur: "بٹن کا انتظار …",
+    tr: "Tuş bekleniyor …",
+    ar: "بانتظار الضغط على مفتاح …"
   },
-  "Greife den Akkord …": {
-    fr: "Joue l’accord …",
-    es: "Toca el acorde …",
-    it: "Suona l’accordo …",
-    pl: "Chwyć akord …",
-    uk: "Зіграй акорд …",
-    ur: "کارڈ بجائیں …",
-    tr: "Akoru bas …",
-    ar: "اعزف الكورد …"
+  "Greife den Akkord …": {
+    fr: "Joue l’accord …",
+    es: "Toca el acorde …",
+    it: "Suona l’accordo …",
+    pl: "Chwyć akord …",
+    uk: "Зіграй акорд …",
+    ur: "کارڈ بجائیں …",
+    tr: "Akoru bas …",
+    ar: "اعزف الكورد …"
   },
   "Lösung": {
     fr: "Solution",
