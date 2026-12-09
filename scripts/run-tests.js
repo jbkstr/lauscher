@@ -2272,6 +2272,33 @@ runTest("Härtung: Prüfungs-Snapshots aus Sicherungen werden strukturell berein
   assert.ok(!svg.includes("<b>"), "unbekannter svgKey darf kein Markup erzeugen");
 });
 
+runTest("Hell/Dunkel folgt standardmäßig dem Gerät, bis der Nutzer selbst wählt", () => {
+  const key = "lauschebaer_visual_prefs_v1";
+  const profileKey = "lauschebaer_profile_v1";
+  const saved = sb.localStorage.getItem(key);
+  const savedProfile = sb.localStorage.getItem(profileKey);
+  try {
+    sb.localStorage.removeItem(key);
+    sb.localStorage.removeItem(profileKey);
+    assert.equal(sb.loadVisualPrefs().appearance, "system", "Erststart: wie das Gerät");
+    sb.localStorage.setItem(profileKey, "{}");
+    assert.equal(sb.loadVisualPrefs().appearance, "system", "Profil ohne gespeicherte Wahl: wie das Gerät");
+    for (const val of ["light", "dark", "system"]) {
+      sb.localStorage.setItem(key, JSON.stringify({ appearance: val }));
+      assert.equal(sb.loadVisualPrefs().appearance, val, `gespeichertes „${val}“ bleibt`);
+    }
+    sb.localStorage.setItem(key, JSON.stringify({ appearance: "bogus" }));
+    assert.equal(sb.loadVisualPrefs().appearance, "system");
+  } finally {
+    if (saved === null) sb.localStorage.removeItem(key); else sb.localStorage.setItem(key, saved);
+    if (savedProfile === null) sb.localStorage.removeItem(profileKey); else sb.localStorage.setItem(profileKey, savedProfile);
+  }
+
+  // Das <head>-Skript muss denselben Standard nutzen
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(html.includes('prefs.appearance === "system") ? prefs.appearance : "system";'), "<head>-Skript: Standard muss „system“ sein");
+});
+
 runTest("Härtung: Eigene Themes setzen nur harmlose CSS-Variablen (JS & <head>-Skript gleich)", () => {
   const templates = getLex("CUSTOM_THEME_TEMPLATES");
   for (const [tplKey, colors] of Object.entries(templates)) {

@@ -1327,20 +1327,21 @@ function isFirstRunOnboardingNeeded() {
 function loadVisualPrefs() {
   try {
     if (typeof localStorage === "undefined") {
-      return { appearance: "light", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
+      return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
     }
     const raw = localStorage.getItem(VISUAL_PREFS_STORAGE_KEY);
     if (!raw) {
       const hasProfile = Boolean(localStorage.getItem(PERSONAL_PROFILE_STORAGE_KEY));
-      // Erststart: Hell/Dunkel des Systems übernehmen (bestehende Profile bleiben bei „Hell“)
-      return { appearance: hasProfile ? "light" : "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, onboardingDone: hasProfile, explorerMode: false, explorerPinHash: "" };
+      // Ohne gespeicherte Wahl folgt Hell/Dunkel dem Gerät
+      return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, onboardingDone: hasProfile, explorerMode: false, explorerPinHash: "" };
     }
     const parsed = JSON.parse(raw);
     const pinHash = typeof parsed?.explorerPinHash === "string" && /^v1:[0-9a-f]{16}$/.test(parsed.explorerPinHash)
       ? parsed.explorerPinHash
       : "";
     return {
-      appearance: VALID_APPEARANCES.includes(parsed?.appearance) ? parsed.appearance : "light",
+      // Ohne gültige gespeicherte Wahl folgt Hell/Dunkel dem Gerät (bis Build 52 war „light“ der Standard; gespeichertes „light“ bleibt).
+      appearance: VALID_APPEARANCES.includes(parsed?.appearance) ? parsed.appearance : "system",
       theme: ALL_VALID_THEMES.includes(parsed?.theme) ? parsed.theme : "waldlichtung",
       language: typeof normalizeAppLanguage === "function" ? normalizeAppLanguage(parsed?.language) : (parsed?.language === "en" ? "en" : "de"),
       autoNextAfterCorrect: parsed?.autoNextAfterCorrect !== false,
@@ -1350,7 +1351,7 @@ function loadVisualPrefs() {
       explorerPinHash: pinHash
     };
   } catch (_err) {
-    return { appearance: "light", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
+    return { appearance: "system", theme: "waldlichtung", language: "de", autoNextAfterCorrect: true, playCorrectAnswerAudio: true, onboardingDone: true, explorerMode: false, explorerPinHash: "" };
   }
 }
 
@@ -1475,7 +1476,7 @@ function buildVisualPrefsPayload(
     ? explorerPinHash
     : "";
   return {
-    appearance,
+    appearance: VALID_APPEARANCES.includes(appearance) ? appearance : "system",
     theme,
     language: validLang,
     autoNextAfterCorrect: validAutoNext,

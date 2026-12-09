@@ -824,7 +824,7 @@ function getActivePaletteMeta() {
 }
 
 function applyThemeAndAppearance() {
-  const appearance = VALID_APPEARANCES.includes(state.settings.appearance) ? state.settings.appearance : "light";
+  const appearance = VALID_APPEARANCES.includes(state.settings.appearance) ? state.settings.appearance : "system";
   let theme = ALL_VALID_THEMES.includes(state.settings.theme) ? state.settings.theme : "waldlichtung";
   let customEntry = getCustomThemeEntry(theme);
   if (CUSTOM_THEME_SLOT_IDS.includes(theme) && !customEntry) {
@@ -936,7 +936,7 @@ function applyThemeAndAppearance() {
 }
 
 function setAppearancePreference(nextAppearance) {
-  state.settings.appearance = VALID_APPEARANCES.includes(nextAppearance) ? nextAppearance : "light";
+  state.settings.appearance = VALID_APPEARANCES.includes(nextAppearance) ? nextAppearance : "system";
   if (CUSTOM_THEME_SLOT_IDS.includes(state.settings.theme)) {
     state.settings.theme = "waldlichtung";
   }

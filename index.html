@@ -48,8 +48,8 @@
         else if (lang === "uk") document.title = "Lauscher • Прислухайся трохи уважніше.";
         else if (lang === "ur") document.title = "Lauscher • ذرا غور سے سنیں۔";
         else if (lang === "ar") document.title = "Lauscher • استمع بتركيز أكبر.";
-        // Erststart (noch nichts gespeichert): Hell/Dunkel des Systems übernehmen
-        var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : ((!raw && !hasProfileRaw) ? "system" : "light");
+        // Ohne gespeicherte Wahl: wie das Gerät (gleicher Standard wie loadVisualPrefs in js/catalogs.js).
+        var appearance = (prefs.appearance === "light" || prefs.appearance === "dark" || prefs.appearance === "system") ? prefs.appearance : "system";
         var isBuiltInTheme = (prefs.theme === "waldlichtung" || prefs.theme === "morgentau" || prefs.theme === "abenddaemmerung" || prefs.theme === "ambient" || prefs.theme === "metal" || prefs.theme === "konzertsaal" || prefs.theme === "mitternacht" || prefs.theme === "analogstudio" || prefs.theme === "klangkosmos");
         var isCustomTheme = (prefs.theme === "custom_1" || prefs.theme === "custom_2" || prefs.theme === "custom_3");
         var theme = (isBuiltInTheme || isCustomTheme) ? prefs.theme : "waldlichtung";
@@ -3275,9 +3275,9 @@
                   <b data-i18n="settings.appearanceHeading">Erscheinungsbild</b>
                 </div>
                 <div class="settings-seg settings-seg-3" id="appearanceGroup" role="group" aria-label="Erscheinungsbild" data-i18n-aria="settings.appearanceAria">
-                  <button class="settings-seg-btn active" type="button" data-appearance="light" data-i18n="settings.appearanceLight">Hell</button>
+                  <button class="settings-seg-btn" type="button" data-appearance="light" data-i18n="settings.appearanceLight">Hell</button>
                   <button class="settings-seg-btn" type="button" data-appearance="dark" data-i18n="settings.appearanceDark">Dunkel</button>
-                  <button class="settings-seg-btn" type="button" data-appearance="system" data-i18n="settings.appearanceSystem">System</button>
+                  <button class="settings-seg-btn active" type="button" data-appearance="system" data-i18n="settings.appearanceSystem">System</button>
                 </div>
               </div>
 

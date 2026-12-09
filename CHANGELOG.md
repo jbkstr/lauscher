@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Improved**
+- **Light or dark, just like your device**: Lauscher now follows your system’s light/dark setting by default (not only on the very first launch) and switches along when it changes – in the web app and the native apps. As soon as you pick “Light” or “Dark” under Settings → Appearance, that choice sticks; existing installs keep their current setting.
 - **Choose the root for chord exercises**: chord arpeggios, block chords and chord inversions are no longer fixed to C. Tap the “Root C ▾” badge to pick any of the 12 roots or “Random” (a new root after every task). C stays the default; the choice is remembered and travels with shared exercise links and Practice Mixes. Exams keep their own keys per level.
 - **Consistent tempo control in chord arpeggios**: like in the other exercises, the tempo is now set via the BPM chip above the exercise, which opens the slider on tap, instead of a slider that was always shown – leaving more room for the stage.
 - **Free Play: full scrollable keyboard**: the keyboard in *Tools → Free Play* now spans C2 to C7 and scrolls sideways (swipe, trackpad or scrollbar) instead of showing a fixed 10-key window. Swiping no longer plays stray notes – a tap still sounds right away. The −/+ buttons jump an octave, the label shows the visible range, and chord pads, the computer keyboard and MIDI input bring their notes into view automatically.
