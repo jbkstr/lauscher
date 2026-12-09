@@ -23,6 +23,9 @@ paths:
   - "js/nashville.js"
   - "js/capo.js"
   - "js/transpose.js"
+  - "scripts/text-layout-smoke.js"
+  - "scripts/text-smoke-scope.py"
+  - "scripts/browser-smoke.js"
 ---
 
 # UI-Design & Ansichten
@@ -72,3 +75,12 @@ Wie die Oberfläche aufgebaut ist (Clean-Design, Stand Dez. 2026). Gemeinsame Gr
 - **Werkzeuge (`#viewTools` + 10 Unteransichten):** Hub mit 0,75-rem-Header-Abstand (max. 720 px zentriert), 3 thematische Listen-Karten (`.tools-hub-section`, `.tools-card-group`, `.tool-hub-row`: Üben & Stimmen in Salbei, Instrumente in Pfirsich, Theorie & Umrechnen in Flieder – letzteres im Entdecker-Modus ausgeblendet). Unteransichten: Flächenkontrast-Innenboxen, Salbei-Hörknöpfe, flacher Primär-Startknopf (Pfirsich-Soft im laufenden Zustand), einheitliche „Direkt weiterüben“-Abschlusskarte (`.tool-train-bridge-wrap`). Das Griffbrett behält seine themen-spezifische Oberfläche (`--fb-board-bg`) mit feiner Tiefen-Schattierung.
 - **Übungen (`#viewExercise`, `#viewWarmup`, `#whySoundBackdrop`):** 16-px-Karten, 8-px-Parameter-Chips mit ausklappbarem CSS-Chevron (`::after`), automatische Segment-Leisten für 2er–4er-Popovers, Stereobild-A/B-Umschalter und Einsing-Phasen, volle Bühnenbreite mit Pastell-Zuständen & Eyebrow-Farben (Signature-Themes behalten per höherer Spezifität eigene Bühnen-Akzente). Modulgrößen: Doppelsystem 176–236 px, Standard-Bühne 116 px auf Tablet/Web, Stereobild-Halbkreis 172 px. Weiße Diagnose-Karte mit Start-Streifen und Salbei-/Flieder-Knöpfen. Bündige Abschluss-Leisten (`#bottomNav` in Menüs, `.dock-bar` in Übungen/Einsingen): einheitlich 57 px + Safe-Area, zentrierter 440-px-Transport-Cluster mit frei stehenden Loop-/Weiter-Symbolen und Vektor-SVG-Play/Stop-Icons.
 - **Prüfungen (`#viewExamSetup`, `#viewExamResult`, Verlauf im Konto-Blatt, js/exam.js):** Auswahl ohne doppelten Hero-Kasten, Segment-Leisten für Optionen (bzw. kompakte Entdecker-Karte), gruppierte Listen-Karten (`.exam-card-group`, Bestwert rechts + Chevron) für Direktstart je Stufe, eigene Karte für „Eigene Zusammenstellung“ (Intervalle & Solfège). Auswertung: rahmenlose Hero-Karte, 48-px-Pastellkachel, 3er-Kennzahlenleiste (`.exam-metrics-strip`), gruppierte Rückschau mit 32-px-Status-Kacheln & Salbei-Hörknöpfen. Das Verlaufs-Blatt nutzt dieselbe Kennzahlenleiste und ein randloses Lösch-Banner.
+
+## Text-Layout-Smoke-Test ([scripts/text-layout-smoke.js](../../scripts/text-layout-smoke.js))
+
+- Öffnet die App im iframe, ruft alle Ansichten, Fenster, Wissens-Seiten und Übungen (inkl. falscher Antwort & „Warum?“) auf und prüft jeden sichtbaren Text: abgeschnitten (`clip-x/-y`), aus dem Kasten ragend (`spill`), verdeckt (`covered`), seitlicher Überlauf, Wort ohne Trennstrich umbrochen (`word-break`), Zeichen allein in einer Zeile bzw. Satzzeichen am Zeilenanfang (`lone-symbol`, `punct-start` – z. B. französisches „ ?“ oder „)“ nach einer Akkord-Pille), sichtbare Platzhalter.
+- Warnungen für „…“-Kürzung in Knöpfen/Überschriften, umbrochene Segment-/Tab-Knöpfe, Silbentrennung in Knöpfen, getrennte Zahl+Einheit, deutsche Reste in anderen Sprachen, Linksbündigkeit in RTL.
+- Gegen Fehlalarme: Animationen aus, Doppelmessung, echte Glyphenhöhe per Canvas `measureText` (Andika & arabische Schriften haben hohe Metriken), nur sichtbare Ausschnitte, Swipe-Reihen/eingeklappte Bereiche/Popover ausgenommen.
+- Bewusste Ausnahmen in `TEXT_SMOKE_ALLOWLIST` (mit Begründung) oder per `data-text-smoke-allow="…"` / `data-text-smoke="ignore"` im Markup.
+- Aufruf: `runLauscherTextSmoke({ langs, groups, screens, viewports })` (Standard: alle Sprachen & Gruppen, 360×640, ca. 25 Min.; `viewports: "full"` ergänzt 667×375 & 1024×768); Ergebnis in `window.__lauscherTextSmoke` (`summary`, `findings` zusammengefasst über Sprachen/Ansichten). `python3 scripts/text-smoke-scope.py` liefert den passenden Aufruf (geänderte Übersetzungszeilen → genau diese Sprachen; Code/CSS → Stress-Auswahl de, fr, pl, uk, ar, ur).
+- Nach Änderungen an den Prüfregeln muss `runLauscherTextSmokeSelfTest()` (Prüfseite mit Soll-Befunden und Gegenproben) `ok: true` liefern.
