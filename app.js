@@ -1077,7 +1077,6 @@ document.addEventListener("DOMContentLoaded", () => {
       [inlineModesRootPopover, modesRootBadge],
       [inlineModesPadPopover, modesPadBtn]
     ].forEach(([pop, btn]) => {
-      if (pop?.classList.contains("is-pinned")) return;
       if (pop && pop !== exceptPopover) {
         pop.classList.add("hidden");
         btn?.classList.remove("chip-open");

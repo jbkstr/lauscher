@@ -1328,26 +1328,12 @@ function renderUI() {
     }
   }
 
-  // Akkord-Arpeggien: statt BPM-Knopf ein dauerhaft sichtbarer Tempo-Schieberegler (außer in Prüfungen);
+  // Akkord-Arpeggien nutzen wie die übrigen Übungen den BPM-Chip mit ausklappbarem Regler;
   // gleichzeitige Akkorde & Umkehrungen haben keine Tempo-Auswahl.
   const isBlockChord = isBlockChordMode(ex.type);
-  const isChordTempoPinned = isChordArpeggioMode(ex.type) && !state.exam?.active;
   if (moduleBpmBtn) {
-    moduleBpmBtn.classList.toggle("hidden", isProd || isIntonation || isModes || isNotation || isBlockChord || isChordTempoPinned || isSingMatch || isMidiPlay);
+    moduleBpmBtn.classList.toggle("hidden", isProd || isIntonation || isModes || isNotation || isBlockChord || isSingMatch || isMidiPlay);
     moduleBpmBtn.textContent = `${state.activeBpm} BPM`;
-    if (isChordTempoPinned || isBlockChord) moduleBpmBtn.classList.remove("chip-open");
-  }
-  const pinnedBpmPopover = document.getElementById("inlineBpmPopover");
-  if (pinnedBpmPopover) {
-    if (isChordTempoPinned) {
-      pinnedBpmPopover.classList.add("is-pinned");
-      pinnedBpmPopover.classList.remove("hidden");
-      pinnedBpmPopover.style.top = "";
-      pinnedBpmPopover.style.maxHeight = "";
-    } else if (pinnedBpmPopover.classList.contains("is-pinned")) {
-      pinnedBpmPopover.classList.remove("is-pinned");
-      pinnedBpmPopover.classList.add("hidden");
-    }
   }
 
   const inlineBpmVal = document.getElementById("inlineBpmVal");
@@ -1368,7 +1354,7 @@ function renderUI() {
     document.getElementById("inlineNotationPacePopover")?.classList.add("hidden");
     moduleNotationPaceBtn?.classList.remove("chip-open");
   }
-  if (isProd || isIntonation || isModes || isNotation || isBlockChord || isSingMatch) {
+  if (isProd || isIntonation || isModes || isNotation || isBlockChord || isSingMatch || isMidiPlay) {
     document.getElementById("inlineBpmPopover")?.classList.add("hidden");
     moduleBpmBtn?.classList.remove("chip-open");
   }

@@ -749,7 +749,6 @@ function closeTransientPopovers() {
     ["warmupSoundPopover", "warmupSoundBtn"],
     ["warmupBpmPopover", "warmupBpmBtn"]
   ].forEach(([popId, btnId]) => {
-    if (document.getElementById(popId)?.classList.contains("is-pinned")) return;
     document.getElementById(popId)?.classList.add("hidden");
     document.getElementById(btnId)?.classList.remove("chip-open");
   });
@@ -999,7 +998,7 @@ function hasOpenTransientPopover() {
     "warmupBpmPopover"
   ].some(id => {
     const el = document.getElementById(id);
-    return Boolean(el && !el.classList.contains("hidden") && !el.classList.contains("is-pinned"));
+    return Boolean(el && !el.classList.contains("hidden"));
   }) || Boolean(typeof _openMixMenuId !== "undefined" && _openMixMenuId) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
 }
 

@@ -139,11 +139,6 @@ function positionOpenModulePopovers() {
   const viewH = view && view.clientHeight > 0 ? view.clientHeight : window.innerHeight;
   const maxPopoverH = Math.max(110, Math.min(420, viewH - cardTopInView - headerBottom - 12));
   card.querySelectorAll(":scope > .module-inline-popover").forEach(pop => {
-    if (pop.classList.contains("is-pinned")) {
-      pop.style.top = "";
-      pop.style.maxHeight = "";
-      return;
-    }
     if (pop.classList.contains("hidden")) return;
     pop.style.top = `${headerBottom}px`;
     pop.style.maxHeight = `${maxPopoverH}px`;
@@ -209,7 +204,7 @@ function fitExerciseLayout(reset = true) {
   syncExerciseLandscapeDock(view);
   const card = document.getElementById("exerciseModuleCard");
   const openFloatingPopovers = card
-    ? Array.from(card.querySelectorAll(":scope > .module-inline-popover:not(.is-pinned):not(.hidden)"))
+    ? Array.from(card.querySelectorAll(":scope > .module-inline-popover:not(.hidden)"))
     : [];
   const tutorialCard = document.getElementById("exerciseTutorialCard");
   if (tutorialCard && !tutorialCard.classList.contains("hidden")) {
