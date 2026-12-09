@@ -9060,6 +9060,40 @@ registerColocatedPhrases({
   }
 });
 
+// Weg bis zum Häkchen & Tonart-Gruppen im Notenlesen (js/categories.js)
+registerColocatedPhrases({
+  "Geübt · bis zum Häkchen noch mind. {n}": {
+    fr: "Pratiqué · encore au moins {n} jusqu’à la coche",
+    es: "Practicado · al menos {n} más hasta la marca",
+    it: "Esercitato · ancora almeno {n} fino alla spunta",
+    pl: "Ćwiczone · jeszcze co najmniej {n} do odhaczenia",
+    uk: "Вправлялися · до позначки ще щонайменше {n}",
+    ur: "مشق ہوئی · نشان تک کم از کم {n} مزید",
+    tr: "Çalışıldı · onay işaretine en az {n} kaldı",
+    ar: "تمّ التمرين · بقي {n} على الأقل حتى علامة الإتقان"
+  },
+  "Geübt · bis zum Häkchen fehlt noch ein weiterer Übungstag": {
+    fr: "Pratiqué · encore un jour d’entraînement jusqu’à la coche",
+    es: "Practicado · falta un día más de práctica para la marca",
+    it: "Esercitato · manca ancora un giorno di pratica alla spunta",
+    pl: "Ćwiczone · do odhaczenia brakuje jeszcze jednego dnia ćwiczeń",
+    uk: "Вправлялися · до позначки бракує ще одного дня практики",
+    ur: "مشق ہوئی · نشان تک ایک اور مشق کا دن باقی ہے",
+    tr: "Çalışıldı · onay işaretine bir çalışma günü daha kaldı",
+    ar: "تمّ التمرين · بقي يوم تمرين آخر حتى علامة الإتقان"
+  },
+  "Fortschritt zählt für: {group}": {
+    fr: "La progression compte pour : {group}",
+    es: "El progreso cuenta para: {group}",
+    it: "I progressi contano per: {group}",
+    pl: "Postęp liczy się dla: {group}",
+    uk: "Прогрес зараховується до: {group}",
+    ur: "پیش رفت اس میں شمار ہوتی ہے: {group}",
+    tr: "İlerleme şunun için sayılır: {group}",
+    ar: "يُحتسب التقدّم لـ: {group}"
+  }
+});
+
 // Auffrischen sicherer Stufen (js/categories.js, js/daily-round.js)
 registerColocatedPhrases({
   "Sitzt sicher · mal wieder anhören?": {

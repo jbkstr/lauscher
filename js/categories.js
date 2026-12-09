@@ -42,8 +42,25 @@ function getExerciseNodeKey(btn) {
   if (d.launchRhythm) return `${d.launchRhythm}${d.rhythmRead === "1" ? "-read" : ""}:${d.rhythmLvl}`;
   if (d.launchProd) return `${d.launchProd}:${d.prodLvl}`;
   if (d.launchModes) return `${d.launchModes}:${d.modesLvl}`;
-  if (d.launchNotation) return `${d.launchNotation}:${d.notationLvl}`;
+  if (d.launchNotationKey) return getNotationProgressNodeKey(d.notationMode, d.notationLvl, d.notationKeymodeLaunch);
+  if (d.launchNotation) return getNotationProgressNodeKey(d.launchNotation, d.notationLvl, d.notationKeygroup);
   return null;
+}
+
+// Notenlesen: Fortschritt je Tonart-Gruppe. Einzeltonarten zählen zu ihrer Gruppe (z. B. D-Dur → „leicht“),
+// ohne Generalvorzeichen bleibt der bisherige Schlüssel (z. B. „notation-treble:2“). Symbole kennen keine Tonart.
+function getNotationKeyProgressGroup(keyMode) {
+  const safe = typeof normalizeNotationKeyMode === "function" ? normalizeNotationKeyMode(keyMode) : String(keyMode || "none");
+  if (safe === "none") return "none";
+  if (typeof isNotationKeyPoolMode === "function" && isNotationKeyPoolMode(safe)) return safe;
+  const pools = typeof NOTATION_KEY_POOLS === "object" ? NOTATION_KEY_POOLS : {};
+  return ["easy", "medium", "hard"].find(group => pools[group]?.includes(safe)) || "all";
+}
+
+function getNotationProgressNodeKey(mode, level, keyMode) {
+  if (!mode || level == null) return null;
+  const group = mode === "notation-symbols" ? "none" : getNotationKeyProgressGroup(keyMode);
+  return group === "none" ? `${mode}:${level}` : `${mode}:${level}:${group}`;
 }
 
 // ---------- STAND PRO STUFE (profile.levelStats, Format & Prüfung in js/catalogs.js) ----------
@@ -66,7 +83,7 @@ const PRACTICE_NODE_LEVEL_SETTING = Object.fromEntries(
 /**
  * Fortschritts-Schlüssel der gerade eingestellten Übung – muss zu getExerciseProgressNodeKey(btn) passen
  * (ein Logik-Test vergleicht beide). null für Übungen ohne eigenen Stufen-Knopf (eigene Intervall-Auswahl,
- * Tonarten-Trainer im Notenlesen, „… treffen“, Intervalle spielen).
+ * „… treffen“, Intervalle spielen). Notenlesen mit Generalvorzeichen zählt je Tonart-Gruppe (getNotationProgressNodeKey).
  */
 function getPracticeNodeKeyFromSettings(s = state?.settings) {
   if (!s) return null;
@@ -78,8 +95,7 @@ function getPracticeNodeKeyFromSettings(s = state?.settings) {
     return `melody:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}:${s.melodyStyle || "rhythmic"}`;
   }
   if (typeof isNotationMode === "function" && isNotationMode(mode)) {
-    if (s.notationKeyMode && s.notationKeyMode !== "none") return null;
-    return `${mode}:${s.notationDifficulty}`;
+    return getNotationProgressNodeKey(mode, s.notationDifficulty, s.notationKeyMode);
   }
   const levelKey = PRACTICE_NODE_LEVEL_SETTING[mode];
   if (!levelKey || s[levelKey] == null) return null;
@@ -230,6 +246,30 @@ function getNextNodeMasteredFlag(wasMastered, solved, bits, days) {
     && recentFirstTry >= NODE_MASTERED_MIN_FIRST_TRY;
 }
 
+/**
+ * Weg einer geübten (noch nicht sicheren) Stufe bis zum Häkchen: Füllung des Rings in Prozent und ein kurzer
+ * Text, was noch fehlt. „Noch mind. n“ ist eine Untergrenze: Im vollen 20er-Fenster ersetzt jede neue Aufgabe
+ * die älteste. Ohne zweiten Übungstag bleibt der Ring knapp vor voll.
+ */
+function getNodeMasteryProgress(stats) {
+  const solved = Math.max(0, stats?.solved || 0);
+  const firstTry = Math.max(0, stats?.recentFirstTry || 0);
+  const days = Math.max(1, stats?.days || 1);
+  const remaining = Math.max(0, NODE_MASTERED_MIN_SOLVED - solved, NODE_MASTERED_MIN_FIRST_TRY - firstTry);
+  let frac = Math.min(
+    Math.min(solved, NODE_MASTERED_MIN_SOLVED) / NODE_MASTERED_MIN_SOLVED,
+    Math.min(firstTry, NODE_MASTERED_MIN_FIRST_TRY) / NODE_MASTERED_MIN_FIRST_TRY
+  );
+  if (days < NODE_MASTERED_MIN_DAYS) frac = Math.min(frac, 0.9);
+  const pct = Math.round(Math.max(0.08, Math.min(0.95, frac)) * 100);
+  const label = remaining > 0
+    ? tf("Geübt · bis zum Häkchen noch mind. {n}", "Practised · at least {n} more to the checkmark", { n: remaining })
+    : (days < NODE_MASTERED_MIN_DAYS
+        ? tr("Geübt · bis zum Häkchen fehlt noch ein weiterer Übungstag", "Practised · one more practice day to the checkmark")
+        : tr("Geübt", "Practised"));
+  return { pct, remaining, label };
+}
+
 /** null (nie gelöst), "started" oder "mastered" */
 function getPracticeNodeStatus(nodeKey) {
   const st = getPracticeNodeStats(nodeKey);
@@ -272,7 +312,6 @@ function markExerciseNodeProgress(container) {
   if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return;
 
   const statusLabels = {
-    started: tr("Geübt", "Practised"),
     mastered: tr("Sitzt sicher", "Mastered"),
     refresh: tr("Sitzt sicher · mal wieder anhören?", "Mastered · time for a refresher?")
   };
@@ -299,10 +338,15 @@ function markExerciseNodeProgress(container) {
         trail.insertAdjacentHTML("beforeend",
           `<span class="node-refresh-chip" aria-hidden="true">${refreshChipLabel}</span>` +
           `<span class="node-progress-sr visually-hidden">, ${escapeHtml(statusLabels.refresh)}</span>`);
+      } else if (status === "started") {
+        const progress = getNodeMasteryProgress(stats);
+        trail.insertAdjacentHTML("beforeend",
+          `<span class="node-progress-mark is-started" aria-hidden="true" style="--node-progress: ${progress.pct}%" title="${escapeHtml(progress.label)}"></span>` +
+          `<span class="node-progress-sr visually-hidden">, ${escapeHtml(progress.label)}</span>`);
       } else {
         trail.insertAdjacentHTML("beforeend",
-          `<span class="node-progress-mark is-${status}" aria-hidden="true">${status === "mastered" ? NODE_MASTERED_CHECK_SVG : ""}</span>` +
-          `<span class="node-progress-sr visually-hidden">, ${escapeHtml(statusLabels[status])}</span>`);
+          `<span class="node-progress-mark is-mastered" aria-hidden="true">${NODE_MASTERED_CHECK_SVG}</span>` +
+          `<span class="node-progress-sr visually-hidden">, ${escapeHtml(statusLabels.mastered)}</span>`);
       }
     });
     if (lastMastered < 0) return;
@@ -2810,6 +2854,17 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     } else {
       const sec = NOTATION_SECTIONS.find(s => s.mode === selectedNotType.id);
       const isSymbolsSec = sec.mode === "notation-symbols";
+      // Marker der Stufen zeigen den Stand der gerade gewählten Tonart-Gruppe
+      const progressKeyGroup = isSymbolsSec ? "none" : getNotationKeyProgressGroup(selectedKeyMode);
+      const keyGroupAttr = progressKeyGroup === "none" ? "" : ` data-notation-keygroup="${progressKeyGroup}"`;
+      // Einzeltonart gewählt: kurz sagen, zu welcher Gruppe ihr Fortschritt zählt
+      const progressGroupNoteHtml = (progressKeyGroup !== "none" && !isNotationKeyPoolMode(selectedKeyMode))
+        ? `<p class="subpage-section-desc notation-progress-group-note">${escapeHtml(tf(
+            "Fortschritt zählt für: {group}",
+            "Progress counts toward: {group}",
+            { group: getLocalizedNotationKeyModeLabel(progressKeyGroup, false) }
+          ))}</p>`
+        : "";
       const sectionHeadHtml = isSymbolsSec
         ? `<h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>`
         : `<div class="subpage-section-head-row">
@@ -2820,9 +2875,10 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         <div class="subpage-section">
           ${sectionHeadHtml}
           <p class="subpage-section-desc">${sec.desc}</p>
+          ${progressGroupNoteHtml}
           <div class="subpage-nodes-grid">
             ${(sec.levels || NOTATION_DIFFICULTY_CARDS).map(lv => `
-              <button class="subpage-node-btn" data-launch-notation="${sec.mode}" data-notation-lvl="${lv.lvl}">
+              <button class="subpage-node-btn" data-launch-notation="${sec.mode}" data-notation-lvl="${lv.lvl}"${keyGroupAttr}>
                 <div class="node-circle ${sec.circleClass}${lv.nodeClass ? ` ${lv.nodeClass}` : ""}">${lv.badge}</div>
                 <span class="node-title">${lv.title}</span>
                 <span class="node-sub">${lv.sub}</span>
@@ -3398,8 +3454,9 @@ function buildAutoQuickMixSequences() {
   });
 
   // Notenlesen & Symbole
-  ["notation-treble", "notation-bass", "notation-grand", "notation-alto", "notation-tenor", "notation-symbols"].forEach(mode => {
-    pushLevels("notation", mode, mode, [1, 2, 3, 4]);
+  // (wie renderNotationCategoryPage; nur ohne Generalvorzeichen, der Schnellstart setzt die Tonart auf „ohne“)
+  ["notation-treble", "notation-bass", "notation-alto", "notation-mixed", "notation-grand", "notation-chords", "notation-symbols"].forEach(mode => {
+    pushLevels("notation", mode, mode, EXERCISE_MODE_REGISTRY[mode]?.levels || [1, 2, 3, 4]);
   });
 
   // Tonleitern & Modi

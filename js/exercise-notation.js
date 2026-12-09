@@ -377,6 +377,10 @@ function shiftAndAdvanceNotationQueue(ex, feedbackKind, stageSub, stageMain, sta
   cancelNotationChordAdvance(ex);
   ex.chordFoundPcs = [];
   ex.grandFoundMidis = [];
+  // Jede Note der Warteschlange ist eine eigene Aufgabe (Stand pro Stufe, Serie, „auf Anhieb“):
+  // Merker der gerade gelesenen Note zurücksetzen, sonst zählt nur die erste Note einer Sitzung.
+  ex.streakCounted = false;
+  ex.hadWrongAttempt = false;
   const rotatedKeySig = advanceNotationPhraseKeyIfNeeded(ex);
   if (!rotatedKeySig) {
     const queue = Array.isArray(ex.notationQueue) ? ex.notationQueue.slice(1) : [];

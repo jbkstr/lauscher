@@ -32208,7 +32208,8 @@ button.account-row:focus-visible {
   height: 16px;
   border-radius: 50%;
   border: 0;
-  background: conic-gradient(var(--sage-strong) 0 60%, var(--surface-warm) 60% 100%);
+  /* Füllung = Weg bis zum Häkchen (--node-progress aus markExerciseNodeProgress) */
+  background: conic-gradient(var(--sage-strong) 0 var(--node-progress, 60%), var(--surface-warm) var(--node-progress, 60%) 100%);
   -webkit-mask: radial-gradient(farthest-side, transparent 48%, #000 50%);
   mask: radial-gradient(farthest-side, transparent 48%, #000 50%);
 }

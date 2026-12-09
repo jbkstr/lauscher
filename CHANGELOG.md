@@ -2,6 +2,16 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Level progress you can read**: the “practised” ring next to a level now fills up to show how close you are to the checkmark (instead of always looking 60 % full), and screen readers say what is still missing (e.g. “at least 11 more” or “one more practice day”).
+- **Notation progress per key-signature group**: reading with a key signature now counts towards its own progress per group (none, easy, medium, hard, all keys; a single key such as D major counts towards its group). The level rows show the progress of the selected group, and the Key-Signature Sight-Reading cards now show checkmarks too.
+
+**Fixed**
+- **Notation reading counts every note**: in note and chord reading, only the first note of a session used to count towards level progress and the streak, so a checkmark was practically out of reach. Now every note read is one task, and “first try” refers to that note.
+- **Symbols & Markings** progress is no longer lost when a key signature was chosen earlier for note reading.
+
 ## 0.38.0-beta (Build 52) – 2026-12-09
 
 **Added**
