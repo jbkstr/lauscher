@@ -580,8 +580,35 @@ function syncExerciseStreakScope() {
   }
 }
 
+// Mehrteilige Aufgaben werden Teil für Teil beantwortet: Melodie pro Ton, Rhythmusdiktat pro Schlag
+function getExerciseStepSlots(ex) {
+  if (ex?.type === "melody") return { slots: ex.melodySlots, idx: ex.melodyStep || 0 };
+  if (ex?.type === "rhythm-dictation") return { slots: ex.rhythmSlots, idx: ex.rhythmStep || 0 };
+  return null;
+}
+
+/**
+ * Anteil „auf Anhieb richtig“ einer gelösten Aufgabe (0–1) für den Tages-Überblick im Übe-Kalender.
+ * Ohne Fehlversuch 1. Bei mehrteiligen Aufgaben zählt jeder Teil (Ton/Schlag) einzeln, damit ein
+ * einziger falscher Ton eine Melodie nicht auf 0 % setzt; sonst 0.
+ */
+function getExerciseFirstTryCredit(ex) {
+  if (!ex) return 0;
+  if (!ex.hadWrongAttempt) return 1;
+  const info = getExerciseStepSlots(ex);
+  const slots = Array.isArray(info?.slots) ? info.slots : null;
+  if (!slots || slots.length < 2) return 0;
+  const clean = slots.filter(slot => slot && !slot.hadWrongAttempt).length;
+  return clean / slots.length;
+}
+
 function resetExerciseStreakOnAttempt(ex) {
-  if (ex) ex.hadWrongAttempt = true;
+  if (ex) {
+    ex.hadWrongAttempt = true;
+    const info = getExerciseStepSlots(ex);
+    const slot = Array.isArray(info?.slots) ? info.slots[info.idx] : null;
+    if (slot && typeof slot === "object") slot.hadWrongAttempt = true;
+  }
   const scopeKey = getExerciseStreakScopeKey();
   if (!state.streakState) state.streakState = { count: 0, activeNoticeMilestone: 0, scopeKey };
   state.streakState.count = 0;
@@ -644,6 +671,7 @@ function recordExerciseStreakSuccess(ex) {
       type: "exercise-solved",
       mode,
       firstTry: !ex.hadWrongAttempt,
+      firstTryCredit: getExerciseFirstTryCredit(ex),
       streak: state.streakState.count,
       clefId: isNotationStaff ? (ex.targetItem?.clefId || ex.baseClefId || "") : "",
       isTritone: isIntervalMode && Number(ex.targetItem?.semitones) === 6,

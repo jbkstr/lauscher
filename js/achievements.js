@@ -578,6 +578,18 @@ function sanitizePracticeDayCounts(raw) {
   return Object.fromEntries(entries.slice(-PRACTICE_DAY_COUNTS_MAX_DAYS));
 }
 
+// Tages-Protokoll: modes[mode] = [gelöst, auf Anhieb]. „Auf Anhieb“ darf Bruchteile enthalten
+// (Melodie mit 1 von 4 Tönen falsch = 0,75), gespeichert auf 2 Nachkommastellen.
+function roundPracticeDayFirstTry(value) {
+  return Math.round(value * 100) / 100;
+}
+
+function getPracticeDayFirstTryCredit(entry) {
+  if (entry.firstTry !== false) return 1;
+  const credit = Number(entry.firstTryCredit);
+  return Number.isFinite(credit) ? Math.max(0, Math.min(1, credit)) : 0;
+}
+
 function sanitizePracticeDayLog(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
   const out = [];
@@ -591,7 +603,7 @@ function sanitizePracticeDayLog(raw) {
         if (!PRACTICE_DAY_MODE_KEY_RE.test(modeKey) || !Array.isArray(pair)) continue;
         const solved = Math.min(PRACTICE_DAY_COUNT_MAX, Math.max(0, Math.round(Number(pair[0]) || 0)));
         if (solved < 1) continue;
-        const firstTry = Math.min(solved, Math.max(0, Math.round(Number(pair[1]) || 0)));
+        const firstTry = Math.min(solved, Math.max(0, roundPracticeDayFirstTry(Number(pair[1]) || 0)));
         modes[modeKey] = [solved, firstTry];
         modeCount += 1;
       }
@@ -940,7 +952,7 @@ function addPracticeDayLogEntry(stats, entry, ts = Date.now()) {
     if (dayRec.modes[entry.mode] || modeKeys.length < PRACTICE_DAY_LOG_MAX_MODES) {
       const prev = Array.isArray(dayRec.modes[entry.mode]) ? dayRec.modes[entry.mode] : [0, 0];
       const solved = Math.min(PRACTICE_DAY_COUNT_MAX, (Number(prev[0]) || 0) + 1);
-      const firstTry = Math.min(solved, (Number(prev[1]) || 0) + (entry.firstTry !== false ? 1 : 0));
+      const firstTry = Math.min(solved, roundPracticeDayFirstTry((Number(prev[1]) || 0) + getPracticeDayFirstTryCredit(entry)));
       dayRec.modes[entry.mode] = [solved, firstTry];
       changed = true;
     }
@@ -1049,7 +1061,7 @@ function recordAchievementEvent(event) {
       addPracticeDayCount(stats, 1);
 
       const mode = typeof event.mode === "string" ? event.mode : "";
-      if (mode) addPracticeDayLogEntry(stats, { mode, firstTry: event.firstTry !== false });
+      if (mode) addPracticeDayLogEntry(stats, { mode, firstTry: event.firstTry !== false, firstTryCredit: event.firstTryCredit });
       const cat = event.categoryKey
         || (typeof MODE_CATEGORY_MAP !== "undefined" && MODE_CATEGORY_MAP[mode])
         || "";
