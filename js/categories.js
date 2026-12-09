@@ -1156,12 +1156,14 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     const renderCustomIntervalSubpage = () => {
       const curRoot = String(state.settings.intervalCustomRoot ?? "random");
       const curScale = String(state.settings.intervalCustomScale || "ionian");
-      const curScope = String(state.settings.intervalCustomScope || "full");
+      const curScope = getEffectiveIntervalCustomScope(curScale, String(state.settings.intervalCustomScope || "full"));
       const activePool = getActiveIntervalCustomPool();
-      const hasManualPool = Array.isArray(state.settings.intervalCustomPool) && state.settings.intervalCustomPool.length >= 2;
+      const hasManualPool = Array.isArray(state.settings.intervalCustomPool)
+        && isValidIntervalCustomPoolSize(state.settings.intervalCustomPool.length);
+      const poolIsFull = activePool.length >= INTERVAL_CUSTOM_MAX_POOL;
       const rootOptions = ["random", ...Array.from({ length: 12 }, (_, pc) => String(pc))];
       const scaleIds = Object.keys(INTERVAL_SCALE_PRESETS);
-      const scopeIds = ["triad", "lower", "upper", "full"];
+      const scopeIds = getIntervalCustomScopeIds(curScale);
       const allIntervals = Object.keys(HARMONIC_DATA.intervals);
       const summaryBadge = getIntervalCustomBadgeLabel();
 
@@ -1207,13 +1209,14 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
               </div>
             </div>
             <div class="notation-key-quick-group">
-              <span class="notation-key-quick-label">${tr("4. Aktive Intervalle (antippen zum An-/Abwählen, mind. 2):", "4. Active Intervals (tap to toggle, min. 2):")}</span>
+              <span class="notation-key-quick-label">${tr("4. Aktive Intervalle (antippen zum An-/Abwählen, 2 bis 8):", "4. Active Intervals (tap to toggle, 2 to 8):")} <span class="int-custom-pool-count">${activePool.length}/${INTERVAL_CUSTOM_MAX_POOL}</span></span>
               <div class="notation-key-quick-row">
                 ${allIntervals.map(intKey => {
                   const def = getLocalizedIntervalDef(intKey);
                   const isOn = activePool.includes(intKey);
+                  const isCapped = !isOn && poolIsFull;
                   return `
-                    <button type="button" class="k-filter-pill${isOn ? " active" : ""}" data-int-custom-toggle="${intKey}" aria-pressed="${isOn}">
+                    <button type="button" class="k-filter-pill${isOn ? " active" : ""}${isCapped ? " is-capped" : ""}" data-int-custom-toggle="${intKey}" aria-pressed="${isOn}"${isCapped ? ' aria-disabled="true"' : ""}>
                       ${escapeHtml(def.short)}
                     </button>
                   `;
@@ -1257,6 +1260,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       container.querySelectorAll("[data-int-custom-scale]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.settings.intervalCustomScale = btn.dataset.intCustomScale;
+          state.settings.intervalCustomScope = getEffectiveIntervalCustomScope(btn.dataset.intCustomScale, state.settings.intervalCustomScope);
           state.settings.intervalCustomPool = null;
           renderCustomIntervalSubpage();
         });
@@ -1276,9 +1280,17 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
           const cur = getActiveIntervalCustomPool();
           let next;
           if (cur.includes(key)) {
-            if (cur.length <= 2) return;
+            if (cur.length <= INTERVAL_CUSTOM_MIN_POOL) return;
             next = cur.filter(k => k !== key);
           } else {
+            if (cur.length >= INTERVAL_CUSTOM_MAX_POOL) {
+              showAppToast(tf(
+                "Höchstens {n} Intervalle gleichzeitig – wähle erst eines ab.",
+                "At most {n} intervals at once – deselect one first.",
+                { n: INTERVAL_CUSTOM_MAX_POOL }
+              ), "error");
+              return;
+            }
             next = Object.keys(HARMONIC_DATA.intervals).filter(k => cur.includes(k) || k === key);
           }
           state.settings.intervalCustomPool = next;

@@ -3501,11 +3501,11 @@ function sanitizePracticeProgress(raw) {
       if (typeof val === "string" && rule.test(val)) out[key] = val;
     }
   });
-  // Eigene Intervall-Auswahl: null (= aus der Tonleiter) oder 2–16 Intervall-Kürzel
+  // Eigene Intervall-Auswahl: null (= aus der Tonleiter) oder 2–8 Intervall-Kürzel (mehr = zurück zur Tonleiter)
   if (Array.isArray(raw.intervalCustomPool)) {
     const pool = Array.from(new Set(raw.intervalCustomPool
-      .filter(k => typeof k === "string" && /^[A-Za-z0-9]{2,4}$/.test(k)))).slice(0, 16);
-    if (pool.length >= 2) out.intervalCustomPool = pool;
+      .filter(k => typeof k === "string" && /^[A-Za-z0-9]{2,4}$/.test(k))));
+    if (pool.length >= 2 && pool.length <= 8) out.intervalCustomPool = pool;
   }
   return out;
 }
@@ -3621,8 +3621,8 @@ function sanitizeExerciseConfig(raw, options = {}) {
     }
     if (Array.isArray(raw.intervalCustomPool)) {
       const pool = Array.from(new Set(raw.intervalCustomPool
-        .filter(k => typeof k === "string" && /^[A-Za-z0-9]{2,4}$/.test(k)))).slice(0, 16);
-      if (pool.length >= 2) out.intervalCustomPool = pool;
+        .filter(k => typeof k === "string" && /^[A-Za-z0-9]{2,4}$/.test(k))));
+      if (pool.length >= 2 && pool.length <= 8) out.intervalCustomPool = pool;
     }
   }
 

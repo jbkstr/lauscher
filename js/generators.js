@@ -651,7 +651,7 @@ function generateCadenceExercise(rootMidi, tonality = "major") {
 
 let lastMelodicRootMidi = null;
 const MELODIC_FLAT_KEY_PCS = new Set([1, 3, 5, 8, 10]);
-const DOWNWARD_FLAT_INTERVAL_KEYS = new Set(["M2", "M3", "TT", "M6", "M7", "M9"]);
+const DOWNWARD_FLAT_INTERVAL_KEYS = new Set(["M2", "M3", "TT", "M6", "M7", "M9", "M10"]);
 
 function pickMelodicRootMidi(isDown) {
   // Sinnvoller mittlerer Tonraum (auf dem Handy & im Ensemble klar hörbar, max. None innerhalb E3–Fis5):
@@ -751,8 +751,34 @@ function getLocalizedIntervalCustomScopeLabel(scope = state?.settings?.intervalC
   return map[scope] || map.full;
 }
 
-function getIntervalCustomDefaultPool(scaleId = "ionian", scope = "full") {
+// Eigenes Intervall-Training: 2–8 aktive Intervalle; Dezimen gibt es nur hier, nicht in den festen Stufen
+const INTERVAL_CUSTOM_MIN_POOL = 2;
+const INTERVAL_CUSTOM_MAX_POOL = 8;
+const INTERVAL_CUSTOM_ONLY_KEYS = new Set(["m10", "M10"]);
+
+/** Intervalle der festen Stufen (Prime bis große None, ohne die Dezimen des eigenen Trainings). */
+function getStandardIntervalKeys() {
+  return Object.keys(HARMONIC_DATA.intervals).filter(k => !INTERVAL_CUSTOM_ONLY_KEYS.has(k));
+}
+
+function isValidIntervalCustomPoolSize(n) {
+  return n >= INTERVAL_CUSTOM_MIN_POOL && n <= INTERVAL_CUSTOM_MAX_POOL;
+}
+
+/** Wählbare Umfänge je Tonleiter: Chromatisch hätte als „ganze Tonleiter“ mehr als 8 Intervalle. */
+function getIntervalCustomScopeIds(scaleId = "ionian") {
+  return scaleId === "chromatic" ? ["triad", "lower", "upper"] : ["triad", "lower", "upper", "full"];
+}
+
+function getEffectiveIntervalCustomScope(scaleId = "ionian", scope = "full") {
+  const ids = getIntervalCustomScopeIds(scaleId);
+  if (ids.includes(scope)) return scope;
+  return ids.includes("full") ? "full" : "lower";
+}
+
+function getIntervalCustomDefaultPool(scaleId = "ionian", rawScope = "full") {
   const preset = INTERVAL_SCALE_PRESETS[scaleId] || INTERVAL_SCALE_PRESETS.ionian;
+  const scope = getEffectiveIntervalCustomScope(preset.id, rawScope);
   if (scope === "triad") return [...preset.triad];
   if (scope === "lower") {
     return preset.id === "chromatic"
@@ -772,7 +798,7 @@ function getActiveIntervalCustomPool() {
   const custom = state?.settings?.intervalCustomPool;
   if (Array.isArray(custom)) {
     const valid = allOrder.filter(k => custom.includes(k));
-    if (valid.length >= 2) return valid;
+    if (isValidIntervalCustomPoolSize(valid.length)) return valid;
   }
   return getIntervalCustomDefaultPool(
     state?.settings?.intervalCustomScale || "ionian",
@@ -805,7 +831,7 @@ function getIntervalPoolForLevel(lvl) {
   if (lvl === 2) return ["P1", "M2", "M3", "P4"];
   if (lvl === 3) return ["P5", "M6", "M7", "P8"];
   if (lvl === 4) return ["P1", "M2", "M3", "P4", "P5", "M6", "M7", "P8"];
-  if (lvl === 5) return Object.keys(HARMONIC_DATA.intervals);
+  if (lvl === 5) return getStandardIntervalKeys();
   if (lvl === 6) return ["P1", "m3", "P5", "P8"];
   if (lvl === 7) return ["P1", "M2", "m3", "P4"];
   if (lvl === 8) return ["P5", "m6", "m7", "P8"];
@@ -1664,10 +1690,10 @@ function renderModesRootPopover() {
   if (exType.startsWith("interval-") && exType !== "interval-chords" && parseInt(state.settings.intervalDifficulty, 10) === 10) {
     const curRoot = String(state.settings.intervalCustomRoot ?? "random");
     const curScale = String(state.settings.intervalCustomScale || "ionian");
-    const curScope = String(state.settings.intervalCustomScope || "full");
+    const curScope = getEffectiveIntervalCustomScope(curScale, String(state.settings.intervalCustomScope || "full"));
     const rootOptions = ["random", ...Array.from({ length: 12 }, (_, pc) => String(pc))];
     const scaleIds = Object.keys(INTERVAL_SCALE_PRESETS);
-    const scopeIds = ["triad", "lower", "upper", "full"];
+    const scopeIds = getIntervalCustomScopeIds(curScale);
     pop.innerHTML = `
       <span class="popover-label">${escapeHtml(tr("Grundton:", "Root:"))}</span>
       <div class="popover-pills-row modes-root-pills">
@@ -1701,6 +1727,7 @@ function renderModesRootPopover() {
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         state.settings.intervalCustomScale = btn.dataset.intPopScale;
+        state.settings.intervalCustomScope = getEffectiveIntervalCustomScope(btn.dataset.intPopScale, state.settings.intervalCustomScope);
         state.settings.intervalCustomPool = null;
         refreshCustomIntervalEx();
       });
