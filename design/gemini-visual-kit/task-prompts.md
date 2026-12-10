@@ -18,15 +18,12 @@ Anhängen: `references/ref_[stimmung].png` und eine zweite Variante derselben St
 
 > Erstelle eine neue Variante für die Stimmung **[awaiting]** im Standard-Look. Idee: [Lauscher sitzt im Schneidersitz und tippt erwartungsvoll mit einer Pfote auf sein Knie]. Halte dich genau an Figur und Stil der angehängten Bilder. Transparenter Hintergrund. Dateiname: `standard_[awaiting]_[9].png`.
 
-Bestand (Stand 10.12.2026, Standard / Metal): `idle` 11 / 9, `thinking` 9 / 8, `happy` 8 / 7, `awaiting` 8 / 7, `question` 8 / 8, `listening` 6 / 5, `break` 5 / 7. Am meisten bringen neue Varianten bei den Stimmungen, die man ständig sieht: `listening` (bei jedem Abspielen), `happy` und `question` (nach jeder Antwort). Ab etwa 10 Varianten fällt weitere Abwechslung kaum noch auf. Die Nummer im Dateinamen ist nur ein Zähler; den Platz in der App vergibt der Einbau.
+Bestand (Stand 10.12.2026 abends, Standard / Metal): `question` 13 / 8, `idle` 11 / 9, `listening` 11 / 5, `happy` 11 / 7, `thinking` 10 / 8, `awaiting` 10 / 7, `break` 8 / 7. Ab etwa 10 Varianten fällt weitere Abwechslung kaum noch auf; im Standard-Look sind die Grundstimmungen damit gut abgedeckt. Die Nummer im Dateinamen ist nur ein Zähler; den Platz in der App vergibt der Einbau.
 
-Ideen nach Vorrang:
-- `listening` (+4): liegt auf dem Bauch, Kinn auf den Pfoten, Ohren gespitzt; hält die Pfote wie eine Muschel hinter das Ohr; sitzt im Schneidersitz mit Kopfhörern und geschlossenen Augen; wiegt sich mit erhobenem „Dirigentenfinger“ im Takt
-- `happy` (+4): klatscht in die Pfoten; Faust-Jubel („Yes!“); kleiner Tanzschritt mit Notenwirbel; „High five“ mit der Pfote zum Betrachter
-- `question` (+3): Falsche Antworten sollen aufmuntern, nicht beschämen. Hält sich grinsend eine Pfote vor den Mund („Ups“); dreht verdutzt ein Notenblatt um; zuckt lächelnd mit den Schultern („Nochmal!“)
-- `break` (+3): dehnt sich mit gestreckten Armen; gähnt herzhaft; knabbert einen Apfel; gießt eine Pflanze
-- `awaiting` (+2): „Du bist dran“-Geste mit offener Pfote; sitzt auf einem Hocker und baumelt mit den Beinen
-- `thinking` (+2): zählt an den Fingern ab; tippt sich mit der Pfote an die Schläfe
+Die Ideenliste vom 10.12. ist umgesetzt (Bauchlage, Muschel-Ohr, Kopfhörer, Dirigentenfinger; Klatschen, Faust-Jubel, Tanzschritt, High five; „Ups“, Notenblatt, Schulterzucken; Dehnen, Apfel, Pflanze; „Du bist dran“, Hocker; an den Fingern abzählen). Offen sind noch:
+- `thinking` (+1): tippt sich mit der Pfote an die Schläfe
+- `break` (+1): gähnt herzhaft
+- Metal-Look: `listening` (5) und die übrigen Stimmungen auf je 8–10 Varianten
 
 ### 1b. Neue Stimmungen
 

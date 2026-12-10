@@ -68,7 +68,7 @@ BACKGROUND_HOLES = {
     "hd_standard_listening_03": [(43.5, 22.7), (44.7, 36.6)],
     "hd_standard_listening_05": [(37.9, 44.9)],
     "hd_standard_happy_06": [(10.6, 30.1)],
-    "hd_standard_happy_08": [(70.5, 24.7)],
+    "hd_standard_happy_07": [(70.5, 24.7)],
     "hd_standard_awaiting_05": [(71.1, 67.1), (86.3, 69.9), (92.6, 74.8), (86.9, 75.8), (87.7, 78.2)],
     "hd_standard_awaiting_06": [(75.2, 23.1)],
     "hd_standard_awaiting_08": [(24.6, 41.6)],
