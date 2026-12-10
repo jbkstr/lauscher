@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.39.1-beta-b55-0200df6b4f2a";
+const CACHE_NAME = "lauscher-0.40.0-beta-b56-e074d55b2880";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
