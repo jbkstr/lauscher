@@ -1476,6 +1476,22 @@ runTest("Meilensteine: Katalog, 10-Sprachen-Parität, Bonus-Themes & Titel", () 
   }
 });
 
+runTest("Meilensteine: Dev-Profil schaltet alle Meilensteine, Titel & Bonus-Themes frei", () => {
+  const devProfilePath = path.join(ROOT, "dev", "lauscher-dev-profile.json");
+  assert.ok(fs.existsSync(devProfilePath), "dev/lauscher-dev-profile.json fehlt – python3 scripts/build-dev-profile.py");
+  const prepared = sb.prepareProfileImport(fs.readFileSync(devProfilePath, "utf8"));
+  assert.equal(prepared.ok, true, "Dev-Profil lässt sich nicht laden");
+  const unlocked = prepared.profile.achievements.unlocked;
+  const missing = getLex("ACHIEVEMENTS_CATALOG").filter(item => !(unlocked[item.id] > 0)).map(item => item.id);
+  assert.deepEqual(Array.from(missing), [], "Dev-Profil veraltet – python3 scripts/build-dev-profile.py ausführen");
+  const count = Object.keys(unlocked).length;
+  for (const bt of getLex("ACHIEVEMENT_BONUS_THEMES")) {
+    assert.ok(count >= bt.requiredCount, `Bonus-Theme ${bt.id} im Dev-Profil nicht frei`);
+  }
+  assert.ok(prepared.profile.selectedTitleId, "Dev-Profil ohne gewählten Titel");
+  assert.equal(prepared.meta.isNewer, false, "Dev-Profil hat ein neueres Schema als die App");
+});
+
 runTest("Meilensteine: Events, Retroaktiv-Sync, Next-Up & Bonus-Theme-Schwellen", () => {
   const prevAchievements = appState.profile.achievements;
   const prevHistory = appState.profile.examHistory;

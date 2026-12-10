@@ -29,7 +29,6 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    - Fehlendes ergänzen, Übersicht: `git log --oneline $(git describe --tags --abbrev=0)..HEAD`.
    - Formulierung für Nutzer, nicht für Entwickler (siehe frühere Abschnitte als Vorbild).
 4. **Release-Schalter prüfen**
-   - `DEV_ACHIEVEMENTS_TAP_UNLOCK_ENABLED` in [js/achievements.js](js/achievements.js) muss `false` sein.
    - `LAUSCHER_LEGAL_DRAFT` in [legal.js](legal.js): den Nutzer fragen, ob es `true` bleiben soll.
 5. **Version hochzählen** (nur per Skript, nie von Hand in `version.js`):
    ```bash
