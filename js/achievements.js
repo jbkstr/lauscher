@@ -4,11 +4,9 @@
  * Texte liegen ko-lokalisiert für alle 10 Sprachen in i18n/achievements.js.
  */
 
-// DEV-ONLY: 7× Tippen auf das Versions-Badge in „Über Lauscher“ schaltet alle Meilensteine frei
-// (nochmal 7× setzt sie zum Testen wieder zurück). Vor Release auf false setzen oder entfernen.
+// Zum Testen aller Meilensteine & Bonus-Themes: dev/lauscher-dev-profile.json über „Profil laden“
+// einspielen (erzeugt von scripts/build-dev-profile.py).
 "use strict";
-
-const DEV_ACHIEVEMENTS_TAP_UNLOCK_ENABLED = false;
 
 const ACHIEVEMENT_GROUPS = ["explore", "music", "craft", "exams", "habit"];
 
@@ -1666,77 +1664,6 @@ function renderSpaceAchievementsCollection() {
   });
 }
 
-function devUnlockAllAchievements() {
-  if (!state?.profile) return;
-  const data = ensureProfileAchievements();
-  const now = Date.now();
-  for (const item of ACHIEVEMENTS_CATALOG) {
-    if (!data.unlocked[item.id]) {
-      data.unlocked[item.id] = now;
-    }
-  }
-  state.profile.showAchievements = true;
-  if (typeof saveUserProfile === "function") {
-    saveUserProfile(state.profile);
-  }
-  if (typeof applyThemeAndAppearance === "function") {
-    applyThemeAndAppearance();
-  }
-  renderProfileTitleSelector();
-  renderSpaceAchievementsCard();
-  if (typeof showAppToast === "function") {
-    showAppToast(`Dev: Alle ${ACHIEVEMENTS_CATALOG.length} Meilensteine freigeschaltet!`, "success", 3600);
-  }
-}
-
-function devResetAllAchievements() {
-  if (!state?.profile) return;
-  state.profile.achievements = createDefaultAchievementsData();
-  state.profile.selectedTitleId = "";
-  if (typeof saveUserProfile === "function") {
-    saveUserProfile(state.profile);
-  }
-  if (typeof applyThemeAndAppearance === "function") {
-    applyThemeAndAppearance();
-  }
-  renderProfileTitleSelector();
-  renderSpaceAchievementsCard();
-  if (typeof showAppToast === "function") {
-    showAppToast("Dev: Meilensteine zurückgesetzt.", "info", 3200);
-  }
-}
-
-function bindDevAchievementsVersionTap() {
-  if (!DEV_ACHIEVEMENTS_TAP_UNLOCK_ENABLED || typeof document === "undefined") return;
-  const badge = document.getElementById("aboutVersionBadge");
-  if (!badge || badge.dataset.devAchBound === "1") return;
-  badge.dataset.devAchBound = "1";
-  badge.style.userSelect = "none";
-  badge.style.webkitUserSelect = "none";
-  badge.style.cursor = "pointer";
-
-  let tapCount = 0;
-  let lastTapMs = 0;
-
-  badge.addEventListener("click", () => {
-    const now = Date.now();
-    if (now - lastTapMs > 2500) {
-      tapCount = 0;
-    }
-    lastTapMs = now;
-    tapCount += 1;
-
-    if (tapCount >= 7) {
-      tapCount = 0;
-      if (getUnlockedAchievementCount() < ACHIEVEMENTS_CATALOG.length) {
-        devUnlockAllAchievements();
-      } else {
-        devResetAllAchievements();
-      }
-    }
-  });
-}
-
 function initAchievementsSystem() {
   if (!state?.profile) return;
   syncRetroactiveAchievements({ save: true });
@@ -1749,7 +1676,6 @@ function initAchievementsSystem() {
     });
   }
 
-  bindDevAchievementsVersionTap();
   initBonusThemeUnlockModal();
   renderProfileTitleSelector();
   renderSpaceAchievementsCard();
