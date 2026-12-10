@@ -5439,6 +5439,115 @@ runTest("Übe-Mix-Runner: Aufgaben-Schritt, Minuten-Schritt, Notenlesen-Schritt 
   }
 });
 
+runTest("Lernpfade: Verweise gültig, Fortschritt abgeleitet, Schritt-Start passt zum Stufen-Schlüssel", () => {
+  const paths = getLex("LEARNING_PATHS");
+  const reg = getLex("EXERCISE_MODE_REGISTRY");
+  const keyRe = getLex("LEVEL_STATS_KEY_RE");
+  const articleIds = new Set(sb.getLocalizedKnowledgeArticles().map(a => a.id));
+  assert.ok(paths.length >= 3, "Mindestens drei Lernpfade erwartet");
+  const pathIds = new Set();
+  for (const path of paths) {
+    assert.ok(/^[a-z0-9-]{2,40}$/.test(path.id), `Ungültige Pfad-ID ${path.id}`);
+    assert.ok(!pathIds.has(path.id), `Doppelte Pfad-ID ${path.id}`);
+    pathIds.add(path.id);
+    assert.ok(["sage", "peach", "lilac"].includes(path.accent), `Akzent fehlt: ${path.id}`);
+    assert.ok(typeof path.title() === "string" && path.title().length > 0);
+    assert.ok(typeof path.desc() === "string" && path.desc().length > 0);
+    const stepKeys = new Set();
+    for (const { step } of sb.getLearningPathSteps(path)) {
+      const key = sb.getLearningPathStepKey(step);
+      assert.ok(key, `Schritt ohne Schlüssel in ${path.id}: ${JSON.stringify(step)}`);
+      assert.ok(!stepKeys.has(key), `Doppelter Schritt ${key} in ${path.id}`);
+      stepKeys.add(key);
+      if (step.kind === "practice") {
+        const spec = reg[step.mode];
+        assert.ok(spec, `Unbekannter Modus ${step.mode} in ${path.id}`);
+        assert.ok(spec.levels.includes(step.level), `Ungültige Stufe ${step.mode}:${step.level} in ${path.id}`);
+        assert.ok(keyRe.test(key), `Stufen-Schlüssel ${key} passt nicht zu levelStats`);
+      } else if (step.kind === "exam") {
+        assert.ok(sb.getExamPresetById(step.category, step.preset), `Unbekannte Prüfung ${step.category}/${step.preset}`);
+      } else if (step.kind === "article") {
+        assert.ok(articleIds.has(step.id), `Unbekannter Artikel ${step.id} in ${path.id}`);
+      } else {
+        assert.fail(`Unbekannte Schritt-Art ${step.kind}`);
+      }
+    }
+  }
+
+  // Profil-Feld: nur Format, Standard leer
+  const plain = (o) => JSON.parse(JSON.stringify(o));
+  assert.deepEqual(plain(sb.sanitizeLearningPathState(null)), { activeId: "", startedDay: 0 });
+  assert.deepEqual(plain(sb.sanitizeLearningPathState({ activeId: "choir-fit", startedDay: 20500 })), { activeId: "choir-fit", startedDay: 20500 });
+  assert.deepEqual(plain(sb.sanitizeLearningPathState({ activeId: "<x>", startedDay: 5 })), { activeId: "", startedDay: 0 });
+  assert.deepEqual(plain(sb.sanitizeUserProfile({ learningPath: { activeId: "songs-by-ear", startedDay: 3 } }).learningPath), { activeId: "songs-by-ear", startedDay: 3 });
+
+  const profileBackup = JSON.parse(JSON.stringify(appState.profile));
+  const settingsBackup = { ...appState.settings };
+  const origSwitchView = sb.switchView;
+  const origToast = sb.showAppToast;
+  const origSave = sb.saveUserProfile;
+  const toasts = [];
+  sb.switchView = (v) => { appState.currentView = v; };
+  sb.showAppToast = (msg, variant, ms, opts) => { toasts.push({ msg, opts }); };
+  sb.saveUserProfile = () => {};
+  try {
+    const path = sb.getLearningPathById("choir-fit");
+    appState.profile.levelStats = {};
+    appState.profile.examHistory = [];
+    appState.profile.examRefresh = {};
+    appState.profile.achievements.stats.knowledgeSeen = [];
+    let prog = sb.getLearningPathProgress(path);
+    assert.equal(prog.done, 0);
+    assert.equal(prog.stageIdx, 0);
+    assert.equal(sb.getLearningPathStepKey(prog.next.step), "solfege:1");
+
+    // Übung „sicher“, Artikel gelesen, Prüfung bestanden → erledigt
+    appState.profile.levelStats["solfege:1"] = [30, 0xFFFFF, 20500, 3, 1, 0, 20507, 0];
+    appState.profile.levelStats["solfege:2"] = [4, 0xF, 20500, 1, 0, 0, 0, 0];
+    appState.profile.achievements.stats.knowledgeSeen = ["article:art-functional"];
+    appState.profile.examHistory = [{ categoryKey: "interval", levelId: "interval_l2", percent: 85 }];
+    const steps = sb.getLearningPathSteps(path);
+    assert.equal(sb.getLearningPathStepStatus(steps[0].step), "done");
+    assert.equal(sb.getLearningPathStepStatus(steps[1].step), "started");
+    assert.equal(sb.getLearningPathStepStatus(steps[2].step), "done");
+    assert.equal(sb.getLearningPathStepStatus(steps.find(e => e.step.kind === "exam").step), "done");
+    prog = sb.getLearningPathProgress(path);
+    assert.equal(prog.done, 3);
+    assert.equal(sb.getLearningPathStepKey(prog.next.step), "solfege:2");
+
+    // Schritt starten: Einstellungen ergeben genau den Stufen-Schlüssel des Schritts
+    for (const p of paths) {
+      for (const { step } of sb.getLearningPathSteps(p)) {
+        if (step.kind !== "practice") continue;
+        const key = sb.getLearningPathStepKey(step);
+        assert.equal(sb.launchLearningPathStep(p.id, key), true, `Start fehlgeschlagen: ${key}`);
+        assert.equal(sb.getPracticeNodeKeyFromSettings(), key, `Start von ${key} stellt eine andere Stufe ein`);
+        assert.equal(appState.exerciseReturnView, "path-detail");
+      }
+    }
+
+    // Aktiver Pfad + Kopfzeile + Toast beim Sicher-Werden
+    sb.setActiveLearningPathId("choir-fit");
+    assert.equal(sb.getActiveLearningPath().id, "choir-fit");
+    sb.launchLearningPathStep("choir-fit", "solfege:2");
+    assert.ok(sb.getLearningPathHeaderText().includes("1"), "Kopfzeile nennt Etappe");
+    sb.noteLearningPathNodeResult("solfege:2", false, true);
+    assert.equal(toasts.length, 1);
+    assert.ok(toasts[0].opts && typeof toasts[0].opts.onAction === "function", "Toast bietet „Weiter“");
+    sb.noteLearningPathNodeResult("solfege:2", true, true);
+    assert.equal(toasts.length, 1, "Bereits sichere Stufe meldet nichts");
+    sb.clearLearningPathRun();
+    assert.equal(sb.getLearningPathHeaderText(), "");
+  } finally {
+    sb.switchView = origSwitchView;
+    sb.showAppToast = origToast;
+    sb.saveUserProfile = origSave;
+    sb.clearLearningPathRun();
+    appState.profile = profileBackup;
+    Object.assign(appState.settings, settingsBackup);
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

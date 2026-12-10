@@ -505,6 +505,17 @@
           </span>
         </button>
 
+        <!-- Lernpfad: aktiver Pfad mit Etappe & nächstem Schritt, öffnet die Pfad-Seite (js/learning-paths.js) -->
+        <button id="homePathRow" type="button" class="home-path-row hidden">
+          <span class="home-path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/></svg></span>
+          <span class="home-path-text">
+            <span id="homePathTitle" class="home-path-title"></span>
+            <span id="homePathSub" class="home-path-sub"></span>
+            <span class="home-path-bar" aria-hidden="true"><span id="homePathBar"></span></span>
+          </span>
+          <span class="home-row-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span>
+        </button>
+
         <!-- Tagesrunde: geführte Runde aus Aufwärmen, Feinschliff & Neuem (js/daily-round.js) -->
         <button id="homeDailyRoundBtn" type="button" class="home-daily-row hidden">
           <span class="home-daily-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></span>
@@ -672,6 +683,23 @@
         </button>
       </div>
 
+      <!-- Lernpfade: Einstieg, solange kein Pfad aktiv ist (js/learning-paths.js) -->
+      <div id="homePathsEntry" class="home-paths-entry hidden">
+        <div class="section-heading-row">
+          <h2 class="section-heading" data-i18n="home.pathsHeading">Lernpfade</h2>
+        </div>
+        <button id="homePathsEntryBtn" type="button" class="category-nav-card card-accent-lilac category-card-wide">
+          <div class="cat-icon-box badge-lilac">
+            <svg class="icon-svg-large" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/></svg>
+          </div>
+          <div class="cat-text-box">
+            <h3 data-i18n="home.pathsEntryTitle">Ein Ziel wählen</h3>
+            <p data-i18n="home.pathsEntryDesc">Geführte Wege in Etappen – z.&nbsp;B. Chorsänger-Fit oder Songs nach Gehör</p>
+          </div>
+          <span class="cat-chevron">›</span>
+        </button>
+      </div>
+
       <div class="home-extra-sections">
         <div class="home-extra-group">
           <div class="section-heading-row">
@@ -736,6 +764,16 @@
          ===================================================== -->
     <main id="viewCategory" class="view-container hidden">
       <div id="categoryPageContent" class="category-page-content"></div>
+    </main>
+
+    <!-- =====================================================
+         ANSICHT 1b-2: LERNPFADE – ÜBERSICHT & PFAD-SEITE (js/learning-paths.js)
+         ===================================================== -->
+    <main id="viewPaths" class="view-container hidden">
+      <div id="pathsContent" class="category-page-content"></div>
+    </main>
+    <main id="viewPathDetail" class="view-container hidden">
+      <div id="pathDetailContent" class="category-page-content"></div>
     </main>
 
     <!-- =====================================================
@@ -1553,6 +1591,14 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- 2b. Lernpfad: aktiver & geschaffte Pfade, Auswahl (js/learning-paths.js) -->
+      <section class="account-section hidden" id="spaceLearningPathWrap">
+        <div class="account-sec-head">
+          <h3 data-i18n="space.pathsTitle">Lernpfad</h3>
+        </div>
+        <div id="spaceLearningPathList" class="account-card account-card-group"></div>
       </section>
 
       <!-- 3. Gerade knifflig: jedes Paar startet den Vergleichs-Drill (nur sichtbar, wenn es Paare gibt) -->
@@ -4503,6 +4549,7 @@
   <script src="js/practice-insights.js"></script>
   <script src="js/daily-round.js"></script>
   <script src="js/practice-mix.js"></script>
+  <script src="js/learning-paths.js"></script>
   <script src="js/reminders.js"></script>
   <script src="js/homework.js"></script>
   <script src="js/explorer.js"></script>

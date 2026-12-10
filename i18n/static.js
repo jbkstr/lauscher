@@ -9077,6 +9077,18 @@ registerColocatedStatic({
     ar: "يعرض ما تخلط بينه أكثر هذه الأيام ويضع علامة على تقدّمك في بطاقات التمارين."
   },
 
+  "space.pathsTitle": {
+    de: "Lernpfad",
+    en: "Learning path",
+    fr: "Parcours",
+    es: "Ruta de aprendizaje",
+    it: "Percorso",
+    pl: "Ścieżka nauki",
+    uk: "Навчальний шлях",
+    ur: "سیکھنے کا راستہ",
+    tr: "Öğrenme yolu",
+    ar: "مسار التعلّم"
+  },
   "space.overviewTitle": {
     de: "Dein Übe-Überblick",
     en: "Your practice overview",
@@ -9148,6 +9160,42 @@ registerColocatedStatic({
     ur: "آن",
     tr: "Açık",
     ar: "تشغيل"
+  },
+  "home.pathsHeading": {
+    de: "Lernpfade",
+    en: "Learning paths",
+    fr: "Parcours",
+    es: "Rutas de aprendizaje",
+    it: "Percorsi",
+    pl: "Ścieżki nauki",
+    uk: "Навчальні шляхи",
+    ur: "سیکھنے کے راستے",
+    tr: "Öğrenme yolları",
+    ar: "مسارات التعلّم"
+  },
+  "home.pathsEntryTitle": {
+    de: "Ein Ziel wählen",
+    en: "Choose a goal",
+    fr: "Choisir un objectif",
+    es: "Elegir un objetivo",
+    it: "Scegli un obiettivo",
+    pl: "Wybierz cel",
+    uk: "Обрати мету",
+    ur: "ایک ہدف چنیں",
+    tr: "Bir hedef seç",
+    ar: "اختر هدفًا"
+  },
+  "home.pathsEntryDesc": {
+    de: "Geführte Wege in Etappen – z. B. Chorsänger-Fit oder Songs nach Gehör",
+    en: "Guided routes in stages – e.g. Choir Singer Ready or Songs by Ear",
+    fr: "Des chemins guidés par étapes – p. ex. Prêt pour la chorale ou Des chansons à l’oreille",
+    es: "Caminos guiados por etapas, p. ej. En forma para el coro o Canciones de oído",
+    it: "Percorsi guidati a tappe, ad es. Pronti per il coro o Canzoni a orecchio",
+    pl: "Prowadzone drogi etapami – np. Gotowi do chóru albo Piosenki ze słuchu",
+    uk: "Скеровані шляхи етапами – напр., Готові до хору чи Пісні на слух",
+    ur: "مرحلہ وار رہنمائی والے راستے – مثلاً کوئر کے لیے تیار یا کان سے گانے",
+    tr: "Aşama aşama rehberli yollar – örn. Koroya hazır veya Kulaktan şarkılar",
+    ar: "طرق موجَّهة على مراحل – مثل «جاهز للكورال» أو «أغانٍ بالسمع»"
   },
   "home.dailyRoundTitle": {
     de: "Tagesrunde",

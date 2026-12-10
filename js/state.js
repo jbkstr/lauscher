@@ -645,6 +645,13 @@ class AppState {
               ? tr("Wähle Programm & Tonumfang", "Choose routine & vocal range")
               : tr("Wähle einen Aufgabentyp", "Choose an exercise type"));
       }
+    } else if (this.currentView === "paths") {
+      mainTitle.textContent = tr("Lernpfade", "Learning paths");
+      el.textContent = tr("Geführte Wege zu einem Ziel", "Guided routes to a goal");
+    } else if (this.currentView === "path-detail" && typeof getLearningPathDetailHeader === "function") {
+      const head = getLearningPathDetailHeader();
+      mainTitle.textContent = head.title;
+      el.textContent = head.sub;
     } else if (this.currentView === "exam-setup") {
       mainTitle.textContent = tf("{cat} • Prüfung", "{cat} • Exam", {
         cat: getCategoryTitle(this.examSetupCategory || this.activeCategory)
@@ -759,6 +766,10 @@ class AppState {
       // Eigener Übe-Mix: Schritt & Aufgaben/Restzeit
       mainTitle.textContent = getCategoryTitle(getCategoryForMode(this.settings.mode));
       el.textContent = getPracticeMixHeaderText();
+    } else if (this.currentView === "exercise" && typeof getLearningPathHeaderText === "function" && getLearningPathHeaderText()) {
+      // Lernpfad-Schritt: Pfad, Etappe & Schritt statt der Stufen-Zusammenfassung
+      mainTitle.textContent = getCategoryTitle(getCategoryForMode(this.settings.mode));
+      el.textContent = getLearningPathHeaderText();
     } else {
       mainTitle.textContent = getCategoryTitle(getCategoryForMode(this.settings.mode));
       el.textContent = this.getModeSummaryText(false);
@@ -988,6 +999,9 @@ function refreshKnowledgeDependentViews(loadedLang) {
   renderKnowledgeHub();
   if (state.currentView === "category-help") {
     openCategoryHelpPage(state.activeCategory, { refreshOnly: true });
+  } else if (state.currentView === "path-detail" && typeof renderLearningPathDetailView === "function") {
+    // Artikel-Titel der Schritte kommen aus dem Wissens-Paket der Sprache
+    renderLearningPathDetailView();
   } else if (state.currentView === "circle" && typeof renderCircleOfFifthsView === "function") {
     renderCircleOfFifthsView();
   } else if (state.currentView === "knowledge-detail" && state.activeKnowledgeDetail) {
@@ -1050,6 +1064,8 @@ function refreshLanguageDependentUI(lang) {
     openCategoryPage(state.activeCategory, { sectionId: state.activeCategorySection, refreshOnly: true });
   } else if (state.currentView === "category-help") {
     openCategoryHelpPage(state.activeCategory, { refreshOnly: true });
+  } else if ((state.currentView === "paths" || state.currentView === "path-detail") && typeof refreshLearningPathSurfaces === "function") {
+    refreshLearningPathSurfaces();
   } else if (state.currentView === "exam-setup") {
     openExamSetupPage(state.examSetupCategory, { refreshOnly: true });
   } else if (state.currentView === "exam-result") {

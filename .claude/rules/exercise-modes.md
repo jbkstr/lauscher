@@ -9,6 +9,7 @@ paths:
   - "js/practice-insights.js"
   - "js/practice-mix.js"
   - "js/daily-round.js"
+  - "js/learning-paths.js"
   - "js/explorer.js"
   - "js/homework.js"
   - "js/knowledge-bridge.js"
@@ -46,6 +47,12 @@ Die Kurz-Checkliste für neue Modi steht in [AGENTS.md](../../AGENTS.md); hier d
 - Hooks: `generateExercise` (`beforeDailyRoundExercise`/`afterDailyRoundExerciseGenerated`), `recordExerciseStreakSuccess` (`noteDailyRoundSolved`), Überspringen (`noteDailyRoundSkipped`), `playSequence` (`shouldBlockDailyRoundPlayback`) und `switchView` (`endDailyRound`).
 - `DAILY_ROUND_MODE_LEVELS` kommt aus `dailyRoundLevels` der Registry; im Entdecker-Modus filtert die Tagesrunde Modi & Stufen über `isModeAllowedInExplorerMix` / `getExplorerAllowedLevelsForMix`.
 - Übe-Mixe (js/practice-mix.js, Runner `state.practiceMix`) funktionieren ähnlich: Aufgaben-Zähler bzw. Minuten-Timer je Schritt, Einstellungs-Wiederherstellung, Abschluss-Rückblick.
+
+## Lernpfade (js/learning-paths.js)
+
+- Katalog `LEARNING_PATHS`: Pfade → Etappen → Schritte (`practice` Modus+Stufe, `exam` Kategorie+Vorlage, `article` Wissensartikel). Neue Pfade nur dort eintragen; Texte als Funktionen mit `tr()` (alle 10 Sprachen). Ein Logik-Test prüft jeden Verweis und dass der Schritt-Start genau den Stufen-Schlüssel einstellt.
+- Fortschritt wird nie gespeichert, sondern abgeleitet: Übung = Stufe „sicher“ (`levelStats`), Prüfung = Bestwert ≥ `pass` (Standard 80) oder Eintrag in `examRefresh`, Artikel = `article:<id>` in `achievements.stats.knowledgeSeen`. Im Profil steht nur `learningPath { activeId, startedDay }`.
+- Laufender Schritt: `state.learningPathRun` (Kopfzeile `getLearningPathHeaderText`, nur solange die eingestellte Stufe passt); `recordPracticeNodeResult` meldet über `noteLearningPathNodeResult`, wenn die Stufe sicher wird (Toast mit „Weiter“). Im Entdecker-Modus erscheinen nur Pfade, deren Übungen dort alle erlaubt sind.
 
 ## Entdecker-Modus (js/explorer.js)
 

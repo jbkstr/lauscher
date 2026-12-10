@@ -775,6 +775,7 @@ function captureHistorySnapshot(modalName = getOpenModalName()) {
     view: state.currentView,
     activeCategory: state.activeCategory,
     activeCategorySection: state.activeCategorySection || null,
+    learningPathViewId: state.learningPathViewId || null,
     examSetupCategory: state.examSetupCategory,
     examResultReturnView: state.examResultReturnView,
     activeExamResultId: state.activeExamResultId,
@@ -865,6 +866,9 @@ function applyHistorySnapshot(snapshot) {
     if (snapshot.examSetupCategory) {
       state.examSetupCategory = snapshot.examSetupCategory;
     }
+    if (snapshot.learningPathViewId) {
+      state.learningPathViewId = snapshot.learningPathViewId;
+    }
     if (snapshot.examResultReturnView) {
       state.examResultReturnView = snapshot.examResultReturnView;
     }
@@ -881,8 +885,9 @@ function applyHistorySnapshot(snapshot) {
     const targetView = snapshot.view || "home";
     const viewChanged = targetView !== state.currentView;
     const targetSection = snapshot.activeCategorySection || null;
-    const categoryStateChanged = targetView === "category" &&
-      (snapshot.activeCategory !== state.activeCategory || targetSection !== (state.activeCategorySection || null));
+    const categoryStateChanged = (targetView === "category" &&
+      (snapshot.activeCategory !== state.activeCategory || targetSection !== (state.activeCategorySection || null))) ||
+      (targetView === "path-detail" && state.currentView === "path-detail");
     const swipeDir = pendingSwipeDir;
     pendingSwipeDir = null;
 
@@ -975,6 +980,8 @@ function navigateBackFromUI() {
     openCategoryPage(state.activeCategory, { sectionId: null, skipHistoryPush: true });
   } else if (state.currentView === "category" && state.activeCategorySection) {
     openCategoryPage(state.activeCategory, { sectionId: null, skipHistoryPush: true });
+  } else if (state.currentView === "path-detail") {
+    switchView("paths", { skipHistoryPush: true });
   } else {
     switchView("home", { skipHistoryPush: true });
   }
@@ -1166,7 +1173,7 @@ function prefersReducedMotion() {
 }
 
 function getTabForView(view) {
-  if (view === "home" || view === "category" || view === "category-help" || view === "exam-setup") return "home";
+  if (view === "home" || view === "category" || view === "category-help" || view === "exam-setup" || view === "paths" || view === "path-detail") return "home";
   if (view === "tools" || view === "metronome" || view === "tuner" || view === "drone" || view === "freeplay" || view === "fretboard" || view === "piano-guide" || view === "circle" || view === "capo" || view === "transpose" || view === "nashville") return "tools";
   if (view === "exam-result") return state.examResultReturnView === "space" ? "space" : "home";
   if (view === "knowledge" || view === "knowledge-detail") return "knowledge";
@@ -1178,8 +1185,8 @@ function getViewOrderInfo(view) {
   const tab = getTabForView(view) || "home";
   const tabIdx = MAIN_TAB_ORDER.indexOf(tab);
   let depth = 0;
-  if (view === "category" || view === "knowledge-detail" || view === "metronome" || view === "tuner" || view === "drone" || view === "freeplay" || view === "fretboard" || view === "piano-guide" || view === "circle" || view === "capo" || view === "transpose" || view === "nashville") depth = 1;
-  else if (view === "category-help" || view === "exam-setup") depth = 2;
+  if (view === "category" || view === "paths" || view === "knowledge-detail" || view === "metronome" || view === "tuner" || view === "drone" || view === "freeplay" || view === "fretboard" || view === "piano-guide" || view === "circle" || view === "capo" || view === "transpose" || view === "nashville") depth = 1;
+  else if (view === "category-help" || view === "exam-setup" || view === "path-detail") depth = 2;
   else if (view === "exercise" || view === "warmup") depth = 3;
   else if (view === "exam-result") depth = 4;
   return { tabIdx, depth };
@@ -1874,6 +1881,10 @@ function switchView(targetView, options = {}) {
   if (prevView === "exercise" && targetView !== "exercise" && state.practiceMix?.active && typeof endPracticeMix === "function") {
     endPracticeMix({ reason: "left" });
   }
+  // Lernpfad-Schritt endet mit der Übung („Warum?“ führt kurz ins Wissen und zurück – dort bleibt er)
+  if (prevView === "exercise" && targetView !== "exercise" && targetView !== "knowledge-detail" && typeof clearLearningPathRun === "function") {
+    clearLearningPathRun();
+  }
   if (prevView === "exercise" && targetView !== "exercise" && state.exam?.active) {
     cleanupActiveExamState({ restoreSettings: !options.examCompletedTransition });
   }
@@ -1941,6 +1952,8 @@ function switchView(targetView, options = {}) {
     home: document.getElementById("viewHome"),
     tools: document.getElementById("viewTools"),
     category: document.getElementById("viewCategory"),
+    paths: document.getElementById("viewPaths"),
+    "path-detail": document.getElementById("viewPathDetail"),
     "category-help": document.getElementById("viewCategoryHelp"),
     "exam-setup": document.getElementById("viewExamSetup"),
     "exam-result": document.getElementById("viewExamResult"),
@@ -2046,6 +2059,10 @@ function switchView(targetView, options = {}) {
     renderProfileAccountView();
   } else if (targetView === "category" && typeof refreshCategoryNodeProgress === "function") {
     refreshCategoryNodeProgress();
+  } else if (targetView === "paths" && typeof renderLearningPathsView === "function") {
+    renderLearningPathsView();
+  } else if (targetView === "path-detail" && typeof renderLearningPathDetailView === "function") {
+    renderLearningPathDetailView();
   } else if (targetView === "exam-result" && typeof renderExamResultView === "function") {
     renderExamResultView();
   } else if (targetView === "warmup" && typeof renderWarmupView === "function") {

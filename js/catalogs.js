@@ -3364,6 +3364,8 @@ function createDefaultProfile() {
     showStageSticker: true,
     dailyRoundLength: 12,
     weeklyGoalDays: 0,
+    // Aktiver Lernpfad (js/learning-paths.js); der Fortschritt selbst wird nur abgeleitet
+    learningPath: { activeId: "", startedDay: 0 },
     selectedTitleId: "",
     achievements: typeof createDefaultAchievementsData === "function"
       ? createDefaultAchievementsData()
@@ -3791,6 +3793,17 @@ function sanitizeWeeklyGoalDays(val) {
   return 0;
 }
 
+// Aktiver Lernpfad: nur Format prüfen – ob die ID (noch) im Katalog steht, entscheidet getActiveLearningPath()
+function sanitizeLearningPathState(raw) {
+  const src = raw && typeof raw === "object" && !Array.isArray(raw) ? raw : {};
+  const id = typeof src.activeId === "string" && /^[a-z0-9-]{2,40}$/.test(src.activeId) ? src.activeId : "";
+  const day = Number(src.startedDay);
+  return {
+    activeId: id,
+    startedDay: id && Number.isInteger(day) && day > 0 && day < 1e6 ? day : 0
+  };
+}
+
 function sanitizeUserProfile(raw) {
   const def = createDefaultProfile();
   if (!raw || typeof raw !== "object") return def;
@@ -3898,6 +3911,7 @@ function sanitizeUserProfile(raw) {
     // Tagesrunde: Kurz 6 / Normal 12 / Lang 21 Aufgaben (gleiche Werte wie DAILY_ROUND_LENGTHS in js/daily-round.js)
     dailyRoundLength: [6, 12, 21].includes(Number(raw.dailyRoundLength)) ? Number(raw.dailyRoundLength) : 12,
     weeklyGoalDays: sanitizeWeeklyGoalDays(raw.weeklyGoalDays),
+    learningPath: sanitizeLearningPathState(raw.learningPath),
     selectedTitleId: typeof raw.selectedTitleId === "string" && /^[a-z0-9-]{2,32}$/.test(raw.selectedTitleId)
       ? raw.selectedTitleId
       : "",

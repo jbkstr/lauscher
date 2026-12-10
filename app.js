@@ -1711,6 +1711,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initPracticeInsights === "function") initPracticeInsights();
   if (typeof initCategoryDetailsToggle === "function") initCategoryDetailsToggle();
   if (typeof initDailyRound === "function") initDailyRound();
+  if (typeof initLearningPaths === "function") initLearningPaths();
   if (typeof initLocalReminders === "function") initLocalReminders();
   applyThemeAndAppearance();
   syncAutoNextControls();

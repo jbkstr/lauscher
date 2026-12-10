@@ -1,0 +1,801 @@
+/**
+ * Lauscher • Lernpfade (js/learning-paths.js)
+ *
+ * Ein Lernpfad ist eine kuratierte Reihenfolge vorhandener Bausteine – keine eigene Übungstechnik:
+ * - `practice`: eine Übungsstufe (Modus + Stufe), erledigt, sobald sie „sicher“ sitzt (Häkchen in profile.levelStats)
+ * - `exam`: eine Prüfungs-Vorlage aus EXAM_CATEGORY_LEVELS, erledigt ab `pass` % (Bestwert bzw. Wiederholungs-Plan)
+ * - `article`: ein Wissensartikel, erledigt, sobald er einmal geöffnet wurde (achievements.stats.knowledgeSeen)
+ *
+ * Der Fortschritt wird nur abgeleitet, nie gespeichert. Im Profil steht allein der aktive Pfad
+ * (`profile.learningPath = { activeId, startedDay }`, Prüfung in sanitizeLearningPathState, js/catalogs.js).
+ *
+ * Oberfläche (alles unter dem Reiter „Übungen“): Zeile in der Aktionskarte der Startseite (#homePathRow),
+ * Einstieg unter den Kategorien (#homePathsEntry), Übersicht (#viewPaths), Pfad-Seite (#viewPathDetail),
+ * Kopfzeile in der Übung (getLearningPathHeaderText) und ein Abschnitt im Konto (#spaceLearningPathWrap).
+ */
+"use strict";
+
+const LEARNING_PATH_DEFAULT_PASS = 80;
+
+const LEARNING_PATH_ICONS = Object.freeze({
+  route: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M8.4 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.6"/></svg>`,
+  choir: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>`,
+  songs: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.5" height="6" rx="1.6"/><rect x="16.5" y="14" width="4.5" height="6" rx="1.6"/></svg>`,
+  instrument: `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 11h18M3 15h18"/><circle cx="9" cy="15" r="2.2" fill="currentColor"/><path d="M11.2 15V5.5"/></svg>`,
+  practice: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>`,
+  exam: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>`,
+  article: `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>`
+});
+
+/**
+ * Pfad-Katalog. Texte als Funktionen, damit sie in der aktuellen Sprache entstehen.
+ * Jeder Verweis (Modus/Stufe, Prüfungs-Vorlage, Artikel) wird von einem Logik-Test geprüft.
+ */
+const LEARNING_PATHS = Object.freeze([
+  Object.freeze({
+    id: "choir-fit",
+    icon: "choir",
+    accent: "sage",
+    weeks: 6,
+    title: () => tr("Chorsänger-Fit", "Choir Singer Ready"),
+    desc: () => tr(
+      "Tonleiter als Anker, saubere Intervalle und gute Intonation – für alle, die im Chor sicherer singen möchten.",
+      "The scale as your anchor, clean intervals and good intonation – for anyone who wants to sing more confidently in a choir."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Die Tonleiter als Anker", "The scale as your anchor"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "solfege", level: 1 },
+          { kind: "practice", mode: "solfege", level: 2 },
+          { kind: "article", id: "art-functional" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Schritte und Sprünge in Dur", "Steps and leaps in major"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "interval-melodic", level: 2 },
+          { kind: "practice", mode: "interval-melodic", level: 3 },
+          { kind: "practice", mode: "interval-melodic-down", level: 2 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Die ganze Dur-Tonleiter", "The full major scale"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "solfege", level: 3 },
+          { kind: "practice", mode: "interval-harmonic", level: 4 },
+          { kind: "exam", category: "interval", preset: "interval_l2" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Moll und sauberes Stimmen", "Minor and staying in tune"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "solfege", level: 9 },
+          { kind: "practice", mode: "interval-melodic", level: 6 },
+          { kind: "practice", mode: "intonation", level: 1 },
+          { kind: "practice", mode: "intonation", level: 2 }
+        ])
+      })
+    ])
+  }),
+  Object.freeze({
+    id: "songs-by-ear",
+    icon: "songs",
+    accent: "peach",
+    weeks: 8,
+    title: () => tr("Songs nach Gehör", "Songs by Ear"),
+    desc: () => tr(
+      "Akkorde, Kadenzen und Melodien erkennen – damit du Lieder schneller heraushörst.",
+      "Recognise chords, progressions and melodies – so you can work out songs faster."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Dur oder Moll?", "Major or minor?"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "chord-arp-up", level: 1 },
+          { kind: "practice", mode: "interval-chords", level: 1 },
+          { kind: "article", id: "art-song-tricks" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Die vier Akkorde", "The four chords"),
+        steps: Object.freeze([
+          { kind: "article", id: "art-4chords" },
+          { kind: "practice", mode: "cadence", level: 1 },
+          { kind: "practice", mode: "cadence-minor", level: 1 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Melodien nachspüren", "Tracing melodies"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "melody", level: "do-fa" },
+          { kind: "practice", mode: "melody", level: "sol-do" },
+          { kind: "practice", mode: "solfege", level: 3 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Rhythmus im Griff", "Getting the rhythm"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "rhythm-dictation", level: 1 },
+          { kind: "practice", mode: "rhythm-dictation", level: 2 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Alles zusammen", "Putting it all together"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "cadence", level: 2 },
+          { kind: "practice", mode: "chord-arp-up", level: 2 },
+          { kind: "exam", category: "cadence", preset: "cadence_l1" }
+        ])
+      })
+    ])
+  }),
+  Object.freeze({
+    id: "first-year",
+    icon: "instrument",
+    accent: "lilac",
+    weeks: 6,
+    title: () => tr("Erstes Instrumentenjahr", "First Year on an Instrument"),
+    desc: () => tr(
+      "Noten lesen, Rhythmus fühlen und die ersten Intervalle hören – ein ruhiger Start neben dem Unterricht.",
+      "Read notes, feel the rhythm and hear your first intervals – a calm start alongside your lessons."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Noten im System", "Notes on the staff"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "notation-treble", level: 1 },
+          { kind: "practice", mode: "notation-bass", level: 1 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Puls und Takt", "Pulse and metre"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "rhythm-meter", level: 1 },
+          { kind: "practice", mode: "rhythm-tap", level: 1 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Erste Intervalle", "First intervals"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "interval-melodic", level: 1 },
+          { kind: "practice", mode: "interval-harmonic", level: 1 },
+          { kind: "practice", mode: "chord-arp-up", level: 1 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Zeichen und Begriffe", "Signs and terms"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "notation-symbols", level: 1 },
+          { kind: "practice", mode: "notation-treble", level: 2 },
+          { kind: "exam", category: "notation", preset: "notation_l1" }
+        ])
+      })
+    ])
+  })
+]);
+
+// ---------- 1. KATALOG & SCHRITTE ----------
+
+function getLearningPathById(pathId) {
+  return LEARNING_PATHS.find(p => p.id === pathId) || null;
+}
+
+/** Alle Schritte eines Pfads in Reihenfolge, mit Etappen-Index */
+function getLearningPathSteps(path) {
+  if (!path) return [];
+  const out = [];
+  path.stages.forEach((stage, stageIdx) => {
+    stage.steps.forEach((step, stepIdx) => out.push({ step, stageIdx, stepIdx }));
+  });
+  return out;
+}
+
+/** Einstellungen, die eine Übungsstufe beim Start bekommt (Grundlage für Start & Fortschritts-Schlüssel) */
+function getLearningPathStepSettings(step) {
+  if (!step || step.kind !== "practice") return null;
+  const levelKey = getExerciseModeLevelSettingKey(step.mode);
+  const s = { mode: step.mode, rhythmTapReadMode: false };
+  if (levelKey) s[levelKey] = step.level;
+  if (step.mode === "cadence" || step.mode === "cadence-minor") s.cadencePos = "last";
+  if (step.mode === "melody") {
+    s.melodyRange = step.level;
+    s.melodyKeyMode = "fixed";
+    s.melodyOctaveMode = "single";
+    s.melodyStyle = "steady";
+  }
+  if (typeof isNotationMode === "function" && isNotationMode(step.mode)) s.notationKeyMode = "none";
+  return s;
+}
+
+/** Eindeutiger Schlüssel eines Schritts (Übung: Fortschritts-Schlüssel der Stufe) */
+function getLearningPathStepKey(step) {
+  if (!step) return null;
+  if (step.kind === "practice") {
+    const settings = getLearningPathStepSettings(step);
+    return settings && typeof getPracticeNodeKeyFromSettings === "function"
+      ? getPracticeNodeKeyFromSettings(settings)
+      : null;
+  }
+  if (step.kind === "exam") return `exam:${step.category}:${step.preset}`;
+  if (step.kind === "article") return `article:${step.id}`;
+  return null;
+}
+
+function getLearningPathExamPass(step) {
+  return Number.isFinite(step?.pass) ? step.pass : LEARNING_PATH_DEFAULT_PASS;
+}
+
+/** Stand eines Schritts: "done", "started" oder null */
+function getLearningPathStepStatus(step) {
+  if (!step) return null;
+  if (step.kind === "practice") {
+    const stats = getPracticeNodeStats(getLearningPathStepKey(step));
+    if (!stats || stats.solved < 1) return null;
+    return stats.mastered ? "done" : "started";
+  }
+  if (step.kind === "exam") {
+    const best = typeof getCategoryBestExamPercent === "function"
+      ? getCategoryBestExamPercent(step.category, step.preset)
+      : null;
+    const refresh = state?.profile?.examRefresh;
+    const passedBefore = Boolean(refresh && typeof getExamRefreshKey === "function" && refresh[getExamRefreshKey(step.category, step.preset)]);
+    if ((best !== null && best >= getLearningPathExamPass(step)) || passedBefore) return "done";
+    return best !== null ? "started" : null;
+  }
+  if (step.kind === "article") {
+    const seen = state?.profile?.achievements?.stats?.knowledgeSeen;
+    return Array.isArray(seen) && seen.includes(`article:${step.id}`) ? "done" : null;
+  }
+  return null;
+}
+
+/** Fortschritt eines Pfads: erledigte Schritte, aktuelle Etappe und nächster offener Schritt */
+function getLearningPathProgress(path) {
+  const entries = getLearningPathSteps(path);
+  let done = 0;
+  let next = null;
+  entries.forEach(entry => {
+    entry.status = getLearningPathStepStatus(entry.step);
+    if (entry.status === "done") done += 1;
+    else if (!next) next = entry;
+  });
+  const stageCount = path ? path.stages.length : 0;
+  return {
+    entries,
+    done,
+    total: entries.length,
+    complete: entries.length > 0 && done === entries.length,
+    next,
+    stageIdx: next ? next.stageIdx : Math.max(0, stageCount - 1),
+    stageCount,
+    pct: entries.length ? Math.round((done / entries.length) * 100) : 0
+  };
+}
+
+/** Im Entdecker-Modus nur Pfade, deren Übungen dort alle erlaubt sind */
+function isLearningPathAvailable(path) {
+  if (!path) return false;
+  if (typeof isExplorerModeEnabled !== "function" || !isExplorerModeEnabled()) return true;
+  return getLearningPathSteps(path).every(({ step }) => {
+    if (step.kind === "practice") {
+      return typeof isStepAllowedInExplorer === "function" ? isStepAllowedInExplorer(step) : true;
+    }
+    return true;
+  });
+}
+
+function getAvailableLearningPaths() {
+  return LEARNING_PATHS.filter(isLearningPathAvailable);
+}
+
+// ---------- 2. TEXTE ----------
+
+function getLearningPathStepTitle(step) {
+  if (!step) return "";
+  if (step.kind === "practice") {
+    return typeof getExerciseModeLocalizedName === "function"
+      ? getExerciseModeLocalizedName(step.mode)
+      : step.mode;
+  }
+  if (step.kind === "exam") {
+    return tf("Prüfung: {cat}", "Exam: {cat}", { cat: getCategoryTitle(step.category) });
+  }
+  if (step.kind === "article") {
+    const art = typeof getLocalizedKnowledgeArticles === "function"
+      ? getLocalizedKnowledgeArticles().find(a => a.id === step.id)
+      : null;
+    return art?.title || tr("Wissensartikel", "Knowledge article");
+  }
+  return "";
+}
+
+function getLearningPathStepSub(step) {
+  if (!step) return "";
+  if (step.kind === "practice") {
+    return typeof getLevelDisplayForMix === "function"
+      ? getLevelDisplayForMix(step.mode, step.level)
+      : tf("Stufe {lvl}", "Level {lvl}", { lvl: step.level });
+  }
+  if (step.kind === "exam") {
+    const preset = typeof getExamPresetById === "function" ? getExamPresetById(step.category, step.preset) : null;
+    const presetTitle = preset ? tr(preset.title.de, preset.title.en) : "";
+    const passText = tf("bestanden ab {n} %", "passed from {n} %", { n: getLearningPathExamPass(step) });
+    return presetTitle ? `${presetTitle} · ${passText}` : passText;
+  }
+  if (step.kind === "article") return tr("Wissen · einmal lesen", "Knowledge · read once");
+  return "";
+}
+
+function formatLearningPathStageLine(progress) {
+  if (progress.complete) return tr("Alle Etappen geschafft", "All stages complete");
+  return tf("Etappe {n} von {total}", "Stage {n} of {total}", { n: progress.stageIdx + 1, total: progress.stageCount });
+}
+
+function formatLearningPathStepsLine(progress) {
+  return tf("{done} von {total} Schritten", "{done} of {total} steps", { done: progress.done, total: progress.total });
+}
+
+// ---------- 3. AKTIVER PFAD (profile.learningPath) ----------
+
+function getActiveLearningPath() {
+  const id = state?.profile?.learningPath?.activeId;
+  const path = id ? getLearningPathById(id) : null;
+  return path && isLearningPathAvailable(path) ? path : null;
+}
+
+function setActiveLearningPathId(pathId, options = {}) {
+  if (!state?.profile) return;
+  const prev = state.profile.learningPath && typeof state.profile.learningPath === "object"
+    ? { ...state.profile.learningPath }
+    : { activeId: "", startedDay: 0 };
+  state.profile.learningPath = pathId
+    ? { activeId: pathId, startedDay: options.startedDay || getLevelStatsDay() }
+    : { activeId: "", startedDay: 0 };
+  if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
+  refreshLearningPathSurfaces();
+  return prev;
+}
+
+/** Pfad beenden (Rückgängig per Toast) */
+function stopActiveLearningPath() {
+  const path = getActiveLearningPath();
+  if (!path) return;
+  const prev = setActiveLearningPathId("");
+  if (typeof showUndoToast === "function") {
+    showUndoToast(
+      tf("Lernpfad „{title}“ beendet – dein Fortschritt bleibt erhalten.", "Learning path “{title}” ended – your progress is kept.", { title: path.title() }),
+      () => setActiveLearningPathId(prev.activeId, { startedDay: prev.startedDay })
+    );
+  }
+}
+
+/** Pfad wählen; ein anderer aktiver Pfad wird dabei abgelöst (Rückgängig per Toast) */
+function chooseLearningPath(pathId) {
+  const path = getLearningPathById(pathId);
+  if (!path) return;
+  const current = getActiveLearningPath();
+  if (current?.id === pathId) return;
+  const prev = setActiveLearningPathId(pathId);
+  if (current && typeof showUndoToast === "function") {
+    showUndoToast(
+      tf("Neuer Lernpfad: „{title}“.", "New learning path: “{title}”.", { title: path.title() }),
+      () => setActiveLearningPathId(prev.activeId, { startedDay: prev.startedDay })
+    );
+  }
+}
+
+// ---------- 4. SCHRITTE STARTEN ----------
+
+function launchLearningPathStep(pathId, stepKey) {
+  const path = getLearningPathById(pathId);
+  const entry = getLearningPathSteps(path).find(e => getLearningPathStepKey(e.step) === stepKey);
+  if (!entry) return false;
+  const { step } = entry;
+
+  if (step.kind === "article") {
+    if (typeof openKnowledgeArticle === "function") {
+      openKnowledgeArticle(step.id, { returnView: "path-detail" });
+    }
+    return true;
+  }
+
+  if (step.kind === "exam") {
+    if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+    if (typeof startCategoryExam === "function") startCategoryExam(step.category, step.preset);
+    return true;
+  }
+
+  if (typeof isStepAllowedInExplorer === "function" && !isStepAllowedInExplorer(step)) {
+    if (typeof showAppToast === "function") {
+      showAppToast(tr("Diese Übung ist im Entdecker-Modus ausgeblendet.", "This exercise is hidden in Explorer Mode."), "error");
+    }
+    return false;
+  }
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+  if (state.exam?.active && typeof cleanupActiveExamState === "function") {
+    cleanupActiveExamState({ restoreSettings: true });
+  }
+  if (state.dailyRound?.active && typeof endDailyRound === "function") endDailyRound({ reason: "replaced" });
+  if (state.practiceMix?.active && typeof endPracticeMix === "function") endPracticeMix({ reason: "replaced" });
+
+  const cfg = { mode: step.mode, level: step.level };
+  if (step.mode === "melody") cfg.melodyRange = step.level;
+  const { applied, hasCustomBpm } = applyFullExerciseConfigToState(cfg);
+  if (!applied) return false;
+  if (typeof markSessionActivity === "function") markSessionActivity();
+  state.learningPathRun = { pathId: path.id, stepKey };
+  state.exerciseReturnView = "path-detail";
+  state.learningPathViewId = path.id;
+  switchView("exercise", { preserveBpm: hasCustomBpm });
+  return true;
+}
+
+/** Nächsten offenen Schritt des Pfads starten (macht den Pfad zum aktiven) */
+function continueLearningPath(pathId) {
+  const path = getLearningPathById(pathId);
+  if (!path) return false;
+  if (getActiveLearningPath()?.id !== pathId) chooseLearningPath(pathId);
+  const progress = getLearningPathProgress(path);
+  if (!progress.next) {
+    openLearningPathDetail(pathId);
+    return false;
+  }
+  return launchLearningPathStep(pathId, getLearningPathStepKey(progress.next.step));
+}
+
+// ---------- 5. LAUFENDE ÜBUNG (state.learningPathRun) ----------
+
+/** Ist die gerade eingestellte Übung der gestartete Pfad-Schritt? */
+function getCurrentLearningPathRunEntry() {
+  const run = state?.learningPathRun;
+  if (!run || state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return null;
+  const currentKey = typeof getPracticeNodeKeyFromSettings === "function" ? getPracticeNodeKeyFromSettings() : null;
+  if (!currentKey || currentKey !== run.stepKey) return null;
+  const path = getLearningPathById(run.pathId);
+  const entry = getLearningPathSteps(path).find(e => getLearningPathStepKey(e.step) === run.stepKey);
+  return entry ? { path, entry } : null;
+}
+
+function getLearningPathHeaderText() {
+  const hit = getCurrentLearningPathRunEntry();
+  if (!hit) return "";
+  const { path, entry } = hit;
+  const stage = path.stages[entry.stageIdx];
+  return `${path.title()} • ${tf("Etappe {n}", "Stage {n}", { n: entry.stageIdx + 1 })} • ${entry.stepIdx + 1}/${stage.steps.length}`;
+}
+
+function clearLearningPathRun() {
+  state.learningPathRun = null;
+}
+
+/**
+ * Nach jeder gezählten Aufgabe (recordPracticeNodeResult): Wird die Stufe des laufenden Pfad-Schritts
+ * gerade sicher, gibt es einen Toast mit „Weiter“ zum nächsten offenen Schritt.
+ */
+function noteLearningPathNodeResult(nodeKey, wasMastered, mastered) {
+  if (!mastered || wasMastered) return;
+  const hit = getCurrentLearningPathRunEntry();
+  if (!hit || getLearningPathStepKey(hit.entry.step) !== nodeKey) return;
+  const progress = getLearningPathProgress(hit.path);
+  const pathId = hit.path.id;
+  if (typeof refreshLearningPathSurfaces === "function") refreshLearningPathSurfaces();
+  if (typeof showAppToast !== "function") return;
+  if (progress.complete) {
+    showAppToast(
+      tf("Lernpfad „{title}“ geschafft!", "Learning path “{title}” complete!", { title: hit.path.title() }),
+      "success",
+      5200
+    );
+    return;
+  }
+  if (!progress.next) return;
+  showAppToast(tr("Schritt geschafft – sitzt sicher.", "Step done – you’ve got it."), "success", 6500, {
+    actionLabel: tr("Weiter", "Next"),
+    onAction: () => continueLearningPath(pathId)
+  });
+}
+
+// ---------- 6. ANSICHTEN ----------
+
+function buildLearningPathTile(path, size = "node") {
+  const cls = size === "account" ? `account-row-tile tile-${path.accent}` : `node-circle circle-${path.accent} node-circle-icon`;
+  return `<span class="${cls}" aria-hidden="true">${LEARNING_PATH_ICONS[path.icon] || LEARNING_PATH_ICONS.route}</span>`;
+}
+
+function buildLearningPathProgressBar(pct, label) {
+  return `<span class="lp-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${escapeHtml(label)}"><span style="width:${pct}%"></span></span>`;
+}
+
+function openLearningPathsOverview() {
+  switchView("paths");
+}
+
+function openLearningPathDetail(pathId) {
+  if (!getLearningPathById(pathId)) return;
+  state.learningPathViewId = pathId;
+  if (state.currentView === "path-detail") {
+    renderLearningPathDetailView();
+    return;
+  }
+  switchView("path-detail");
+}
+
+function renderLearningPathsView() {
+  const container = document.getElementById("pathsContent");
+  if (!container) return;
+  const active = getActiveLearningPath();
+  const paths = getAvailableLearningPaths();
+  const activeLabel = escapeHtml(tr("Aktiv", "Active"));
+  const rows = paths.map(path => {
+    const progress = getLearningPathProgress(path);
+    let trail = "";
+    let srState = "";
+    if (progress.complete) {
+      trail = `<span class="node-progress-mark is-mastered" aria-hidden="true">${NODE_MASTERED_CHECK_SVG}</span>`;
+      srState = tr("Geschafft", "Complete");
+    } else if (active?.id === path.id) {
+      trail = `<span class="node-next-badge">${activeLabel}</span>`;
+      srState = `${tr("Aktiv", "Active")}, ${formatLearningPathStepsLine(progress)}`;
+    } else if (progress.done > 0) {
+      trail = `<span class="lp-count-chip">${progress.done}/${progress.total}</span>`;
+      srState = formatLearningPathStepsLine(progress);
+    }
+    const meta = tf("{n} Etappen · ca. {w} Wochen", "{n} stages · about {w} weeks", { n: path.stages.length, w: path.weeks });
+    return `
+      <button type="button" class="subpage-node-btn lp-path-row" data-lp-open="${escapeHtml(path.id)}">
+        ${buildLearningPathTile(path)}
+        <span class="node-title">${escapeHtml(path.title())}</span>
+        <span class="node-sub">${escapeHtml(path.desc())}<span class="lp-path-meta">${escapeHtml(meta)}</span></span>
+        <span class="lp-row-trail-src" data-trail="1">${trail}${srState ? `<span class="visually-hidden">, ${escapeHtml(srState)}</span>` : ""}</span>
+      </button>`;
+  }).join("");
+
+  container.innerHTML = `
+    <div class="subpage-section">
+      <p class="subpage-section-desc lp-intro">${escapeHtml(tr(
+        "Ein Lernpfad führt dich in Etappen zu einem Ziel. Er nutzt die Übungen, die es schon gibt – dein Fortschritt zählt automatisch mit, auch der von früher.",
+        "A learning path guides you towards a goal in stages. It uses the exercises you already know – your progress counts automatically, including what you’ve done before."
+      ))}</p>
+      <div class="subpage-nodes-grid">${rows}</div>
+    </div>`;
+  finishLearningPathRows(container);
+  container.querySelectorAll("[data-lp-open]").forEach(btn => {
+    btn.addEventListener("click", () => openLearningPathDetail(btn.dataset.lpOpen));
+  });
+}
+
+/** Zeilen ins Listen-Layout der Stufen bringen und die Fortschritts-Zeichen rechts vor den Chevron setzen */
+function finishLearningPathRows(container) {
+  if (typeof enhanceCategoryLevelRows === "function") enhanceCategoryLevelRows(container);
+  container.querySelectorAll(".subpage-node-btn").forEach(btn => {
+    const src = btn.querySelector(".lp-row-trail-src");
+    const trail = btn.querySelector(".node-row-trail");
+    if (!src) return;
+    if (trail) trail.append(...src.childNodes);
+    src.remove();
+  });
+}
+
+function renderLearningPathDetailView() {
+  const container = document.getElementById("pathDetailContent");
+  if (!container) return;
+  const path = getLearningPathById(state.learningPathViewId) || getActiveLearningPath() || LEARNING_PATHS[0];
+  state.learningPathViewId = path.id;
+  const progress = getLearningPathProgress(path);
+  const isActive = getActiveLearningPath()?.id === path.id;
+  const nextKey = progress.next ? getLearningPathStepKey(progress.next.step) : null;
+
+  let ctaHtml = "";
+  if (progress.complete) {
+    ctaHtml = `<p class="lp-done-note">${escapeHtml(tr(
+      "Geschafft! Alle Schritte sitzen. Sichere Stufen kommen zum Auffrischen in der Tagesrunde wieder.",
+      "Done! Every step is in place. Mastered levels come back for a refresher in your daily round."
+    ))}</p>`;
+  } else {
+    const nextTitle = getLearningPathStepTitle(progress.next.step);
+    const label = isActive
+      ? tf("Weiter: {step}", "Continue: {step}", { step: nextTitle })
+      : (progress.done > 0
+          ? tf("Pfad fortsetzen: {step}", "Resume path: {step}", { step: nextTitle })
+          : tr("Pfad starten", "Start this path"));
+    ctaHtml = `<button type="button" class="btn-primary-action lp-next-btn" data-lp-continue="${escapeHtml(path.id)}">▶ ${escapeHtml(label)}</button>`;
+  }
+
+  const nextLabel = escapeHtml(tr("Als Nächstes", "Up next"));
+  const stagesHtml = path.stages.map((stage, stageIdx) => {
+    const rows = progress.entries.filter(e => e.stageIdx === stageIdx).map(entry => {
+      const key = getLearningPathStepKey(entry.step);
+      const kind = entry.step.kind;
+      const tileClass = kind === "exam" ? "circle-peach" : (kind === "article" ? "circle-lilac" : "circle-sage");
+      let trail = "";
+      let sr = "";
+      if (entry.status === "done") {
+        trail = `<span class="node-progress-mark is-mastered" aria-hidden="true">${NODE_MASTERED_CHECK_SVG}</span>`;
+        sr = kind === "practice" ? tr("Sitzt sicher", "Mastered") : tr("Erledigt", "Done");
+      } else if (entry.status === "started" && kind === "practice") {
+        const mastery = getNodeMasteryProgress(getPracticeNodeStats(key));
+        trail = `<span class="node-progress-mark is-started" aria-hidden="true" style="--node-progress: ${mastery.pct}%" title="${escapeHtml(mastery.label)}"></span>`;
+        sr = mastery.label;
+      } else if (entry.status === "started" && kind === "exam") {
+        const best = getCategoryBestExamPercent(entry.step.category, entry.step.preset);
+        trail = `<span class="lp-count-chip">${escapeHtml(`${best} %`)}</span>`;
+        sr = tf("Bestwert {n} %", "Best {n} %", { n: best });
+      }
+      if (key === nextKey) {
+        trail += `<span class="node-next-badge">${nextLabel}</span>`;
+      }
+      return `
+        <button type="button" class="subpage-node-btn lp-step-row${entry.status === "done" ? " is-mastered" : ""}${key === nextKey ? " is-next" : ""}" data-lp-step="${escapeHtml(key)}">
+          <span class="node-circle ${tileClass} node-circle-icon" aria-hidden="true">${LEARNING_PATH_ICONS[kind]}</span>
+          <span class="node-title">${escapeHtml(getLearningPathStepTitle(entry.step))}</span>
+          <span class="node-sub">${escapeHtml(getLearningPathStepSub(entry.step))}</span>
+          <span class="lp-row-trail-src">${trail}${sr ? `<span class="visually-hidden">, ${escapeHtml(sr)}</span>` : ""}</span>
+        </button>`;
+    }).join("");
+    const isCurrent = !progress.complete && stageIdx === progress.stageIdx;
+    return `
+      <div class="subpage-section lp-stage${isCurrent ? " is-current" : ""}">
+        <h3 class="subpage-section-title">${escapeHtml(tf("Etappe {n} · {title}", "Stage {n} · {title}", { n: stageIdx + 1, title: stage.title() }))}</h3>
+        <div class="subpage-nodes-grid">${rows}</div>
+      </div>`;
+  }).join("");
+
+  const footerRows = [
+    isActive ? `
+      <button type="button" class="category-footer-row" data-lp-stop="1">
+        <span class="category-footer-tile t-peach" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></span>
+        <span class="category-type-body">
+          <span class="category-type-title">${escapeHtml(tr("Pfad beenden", "End this path"))}</span>
+          <span class="category-type-desc">${escapeHtml(tr("Dein Fortschritt bleibt erhalten.", "Your progress is kept."))}</span>
+        </span>
+        ${CATEGORY_CHEVRON_SVG}
+      </button>` : "",
+    `
+      <button type="button" class="category-footer-row" data-lp-overview="1">
+        <span class="category-footer-tile t-lilac" aria-hidden="true">${LEARNING_PATH_ICONS.route}</span>
+        <span class="category-type-body">
+          <span class="category-type-title">${escapeHtml(tr("Alle Lernpfade", "All learning paths"))}</span>
+        </span>
+        ${CATEGORY_CHEVRON_SVG}
+      </button>`
+  ].join("");
+
+  container.innerHTML = `
+    <div class="subpage-section lp-hero">
+      <p class="subpage-section-desc">${escapeHtml(path.desc())}</p>
+      <div class="lp-hero-card">
+        <div class="lp-hero-stats">
+          <span class="lp-hero-stage">${escapeHtml(formatLearningPathStageLine(progress))}</span>
+          <span class="lp-hero-steps">${escapeHtml(formatLearningPathStepsLine(progress))}</span>
+        </div>
+        ${buildLearningPathProgressBar(progress.pct, formatLearningPathStepsLine(progress))}
+        ${ctaHtml}
+      </div>
+    </div>
+    ${stagesHtml}
+    <div class="subpage-section">
+      <div class="subpage-nodes-grid lp-footer-grid">${footerRows}</div>
+      <p class="subpage-section-desc lp-rule-note">${escapeHtml(tr(
+        "So zählt der Fortschritt: Eine Übung ist erledigt, sobald ihre Stufe das Häkchen hat. Prüfungen zählen ab 80 %, Artikel nach dem ersten Lesen.",
+        "How progress counts: an exercise is done once its level has the checkmark. Exams count from 80 %, articles once you’ve read them."
+      ))}</p>
+    </div>`;
+
+  finishLearningPathRows(container);
+  container.querySelector("[data-lp-continue]")?.addEventListener("click", (e) => {
+    continueLearningPath(e.currentTarget.dataset.lpContinue);
+  });
+  container.querySelectorAll("[data-lp-step]").forEach(btn => {
+    btn.addEventListener("click", () => launchLearningPathStep(path.id, btn.dataset.lpStep));
+  });
+  container.querySelector("[data-lp-stop]")?.addEventListener("click", () => stopActiveLearningPath());
+  container.querySelector("[data-lp-overview]")?.addEventListener("click", () => openLearningPathsOverview());
+  state.updateHeaderSubtext();
+}
+
+/** Kopfzeile der Pfad-Seite */
+function getLearningPathDetailHeader() {
+  const path = getLearningPathById(state.learningPathViewId);
+  if (!path) return { title: tr("Lernpfade", "Learning paths"), sub: "" };
+  const progress = getLearningPathProgress(path);
+  return {
+    title: path.title(),
+    sub: `${formatLearningPathStageLine(progress)} • ${formatLearningPathStepsLine(progress)}`
+  };
+}
+
+// ---------- 7. STARTSEITE & KONTO ----------
+
+function renderHomeLearningPathRow() {
+  const row = document.getElementById("homePathRow");
+  const entry = document.getElementById("homePathsEntry");
+  const active = getActiveLearningPath();
+  const hasPaths = getAvailableLearningPaths().length > 0;
+  if (entry) entry.classList.toggle("hidden", Boolean(active) || !hasPaths || Boolean(state.exam?.active));
+  if (!row) return;
+  const visible = Boolean(active) && !state.exam?.active;
+  row.classList.toggle("hidden", !visible);
+  if (!visible) return;
+  const progress = getLearningPathProgress(active);
+  const sub = progress.complete
+    ? tr("Geschafft! Lust auf einen neuen Pfad?", "Done! Fancy a new path?")
+    : `${formatLearningPathStageLine(progress)} · ${tf("Weiter: {step}", "Next: {step}", { step: getLearningPathStepTitle(progress.next.step) })}`;
+  const titleEl = document.getElementById("homePathTitle");
+  const subEl = document.getElementById("homePathSub");
+  const barEl = document.getElementById("homePathBar");
+  if (titleEl) titleEl.textContent = active.title();
+  if (subEl) subEl.textContent = sub;
+  if (barEl) barEl.style.width = `${progress.pct}%`;
+  row.classList.toggle("is-complete", progress.complete);
+  row.setAttribute("aria-label", `${tr("Lernpfad", "Learning path")}: ${active.title()} – ${sub} (${formatLearningPathStepsLine(progress)})`);
+}
+
+const LEARNING_PATH_CHEVRON_SVG = `<svg class="account-row-chevron" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>`;
+
+function renderSpaceLearningPathSection() {
+  const wrap = document.getElementById("spaceLearningPathWrap");
+  const list = document.getElementById("spaceLearningPathList");
+  if (!wrap || !list) return;
+  const paths = getAvailableLearningPaths();
+  wrap.classList.toggle("hidden", paths.length === 0);
+  if (paths.length === 0) return;
+  const active = getActiveLearningPath();
+  const rows = [];
+  if (active) {
+    const progress = getLearningPathProgress(active);
+    rows.push(`
+      <button type="button" class="account-row account-row-link lp-account-row" data-lp-open="${escapeHtml(active.id)}">
+        ${buildLearningPathTile(active, "account")}
+        <span class="account-row-text">
+          <span class="account-row-title">${escapeHtml(active.title())}</span>
+          <span class="account-row-sub">${escapeHtml(`${formatLearningPathStageLine(progress)} · ${formatLearningPathStepsLine(progress)}`)}</span>
+          <span class="ach-next-bar" aria-hidden="true"><span style="width:${progress.pct}%"></span></span>
+        </span>
+        ${LEARNING_PATH_CHEVRON_SVG}
+      </button>`);
+  }
+  paths.filter(p => p.id !== active?.id && getLearningPathProgress(p).complete).forEach(path => {
+    rows.push(`
+      <button type="button" class="account-row account-row-link lp-account-row" data-lp-open="${escapeHtml(path.id)}">
+        ${buildLearningPathTile(path, "account")}
+        <span class="account-row-text">
+          <span class="account-row-title">${escapeHtml(path.title())}</span>
+          <span class="account-row-sub">${escapeHtml(tr("Geschafft", "Complete"))} ✓</span>
+        </span>
+        ${LEARNING_PATH_CHEVRON_SVG}
+      </button>`);
+  });
+  rows.push(`
+    <button type="button" class="account-row account-row-link" data-lp-overview="1">
+      <span class="account-row-tile tile-lilac" aria-hidden="true">${LEARNING_PATH_ICONS.route}</span>
+      <span class="account-row-text">
+        <span class="account-row-title">${escapeHtml(active ? tr("Alle Lernpfade", "All learning paths") : tr("Lernpfad wählen", "Choose a learning path"))}</span>
+        ${active ? "" : `<span class="account-row-sub">${escapeHtml(tr("Geführte Wege zu einem Ziel – in Etappen.", "Guided routes to a goal – in stages."))}</span>`}
+      </span>
+      ${LEARNING_PATH_CHEVRON_SVG}
+    </button>`);
+  list.innerHTML = rows.join("");
+  list.querySelectorAll("[data-lp-open]").forEach(btn => {
+    btn.addEventListener("click", () => openLearningPathDetail(btn.dataset.lpOpen));
+  });
+  list.querySelector("[data-lp-overview]")?.addEventListener("click", () => openLearningPathsOverview());
+}
+
+/** Alle Stellen neu zeichnen, die den Pfad-Stand zeigen */
+function refreshLearningPathSurfaces() {
+  renderHomeLearningPathRow();
+  renderSpaceLearningPathSection();
+  if (state.currentView === "paths") renderLearningPathsView();
+  else if (state.currentView === "path-detail") renderLearningPathDetailView();
+}
+
+function initLearningPaths() {
+  document.getElementById("homePathRow")?.addEventListener("click", () => {
+    const active = getActiveLearningPath();
+    if (active) openLearningPathDetail(active.id);
+    else openLearningPathsOverview();
+  });
+  document.getElementById("homePathsEntryBtn")?.addEventListener("click", () => openLearningPathsOverview());
+  renderHomeLearningPathRow();
+}

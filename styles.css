@@ -8715,6 +8715,106 @@ body,
   transform: scaleX(-1);
 }
 
+/* Lernpfad-Zeile in der Aktionskarte (js/learning-paths.js): Pfad, Etappe & nächster Schritt mit dünnem Balken */
+.home-path-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 64px;
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--raccoon-dark);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.home-path-row:active {
+  background: var(--tint-subtle-soft);
+}
+
+@media (hover: hover) {
+  .home-path-row:hover {
+    background: var(--tint-subtle-soft);
+  }
+}
+
+.home-path-row:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+}
+
+.home-path-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.home-path-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.home-path-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.04rem;
+}
+
+.home-path-title {
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.home-path-sub {
+  font-size: 0.74rem;
+  line-height: 1.28;
+  color: var(--raccoon-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-path-bar {
+  display: block;
+  height: 4px;
+  margin-top: 0.32rem;
+  border-radius: 2px;
+  background: var(--surface-warm);
+  overflow: hidden;
+}
+
+.home-path-bar > span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--sage-strong);
+  transition: width 0.35s ease;
+}
+
+.home-paths-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
 .home-action-group .home-tricky-action {
   padding: 0.3rem 0;
   border: 0;
@@ -22836,14 +22936,14 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 /* ---------- ÜBERSCHRIFTEN ---------- */
-:root[data-theme="konzertsaal"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4),
-:root[data-theme="analogstudio"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4),
-:root[data-theme="klangkosmos"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4) {
+:root[data-theme="konzertsaal"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, :is(#viewPaths, #viewPathDetail) :is(.cat-sec-head h3, .subpage-section-title), #settingsBackdrop .settings-sec-head h4),
+:root[data-theme="analogstudio"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, :is(#viewPaths, #viewPathDetail) :is(.cat-sec-head h3, .subpage-section-title), #settingsBackdrop .settings-sec-head h4),
+:root[data-theme="klangkosmos"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, :is(#viewPaths, #viewPathDetail) :is(.cat-sec-head h3, .subpage-section-title), #settingsBackdrop .settings-sec-head h4) {
   color: var(--theme-heading);
 }
 
 /* Analog-Studio: Abschnittstitel wie Gerätebeschriftung (Versalien, gesperrt, kleiner) */
-:root[data-theme="analogstudio"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4) {
+:root[data-theme="analogstudio"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, :is(#viewPaths, #viewPathDetail) :is(.cat-sec-head h3, .subpage-section-title), #settingsBackdrop .settings-sec-head h4) {
   font-size: 0.8rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -22851,7 +22951,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 /* Klangkosmos: Polarlicht-Verlauf in der Schrift (Rückfall: Mint) */
 @supports ((-webkit-background-clip: text) or (background-clip: text)) {
-  :root[data-theme="klangkosmos"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, #settingsBackdrop .settings-sec-head h4) {
+  :root[data-theme="klangkosmos"] :is(.section-heading, .account-sec-head h3, .tools-sec-title, #viewKnowledge .k-sec-title, #viewCategory .cat-sec-head h3, #viewCategory .subpage-section-title, :is(#viewPaths, #viewPathDetail) :is(.cat-sec-head h3, .subpage-section-title), #settingsBackdrop .settings-sec-head h4) {
     width: fit-content;
     max-width: 100%;
     background-image: var(--cosmos-gradient);
@@ -22863,27 +22963,27 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 /* ---------- KARTEN & GRUPPEN ---------- */
 /* Feine Haarlinie statt 3D-Kanten: Gold (Konzertsaal), Frontplatten-Kante (Studio), Glaskante (Kosmos) */
-:root[data-theme="konzertsaal"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+:root[data-theme="konzertsaal"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
   border-color: transparent;
   box-shadow: inset 0 0 0 1px rgba(160, 120, 40, 0.17), var(--shadow-card);
 }
 
-:root[data-theme="konzertsaal"][data-appearance="dark"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+:root[data-theme="konzertsaal"][data-appearance="dark"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
   box-shadow: inset 0 0 0 1px rgba(234, 203, 134, 0.11), inset 0 1px 0 rgba(255, 236, 200, 0.05), var(--shadow-card);
 }
 
-:root[data-theme="analogstudio"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+:root[data-theme="analogstudio"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
   border-color: transparent;
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 56%);
   box-shadow: inset 0 0 0 1px rgba(33, 35, 38, 0.085), inset 0 1px 0 #FFFFFF, var(--shadow-card);
 }
 
-:root[data-theme="analogstudio"][data-appearance="dark"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+:root[data-theme="analogstudio"][data-appearance="dark"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
   background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.028) 0%, rgba(255, 255, 255, 0) 56%);
   box-shadow: inset 0 0 0 1px rgba(239, 238, 235, 0.065), inset 0 1px 0 rgba(255, 255, 255, 0.05), var(--shadow-card);
 }
 
-:root[data-theme="klangkosmos"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+:root[data-theme="klangkosmos"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
   border-color: transparent;
   background-color: var(--cosmos-glass);
   box-shadow: inset 0 0 0 1px rgba(198, 179, 255, 0.13), inset 0 1px 0 rgba(235, 230, 255, 0.06), var(--shadow-card);
@@ -26363,6 +26463,20 @@ html.is-pinch-zoomed .view-container {
   }
 
   #viewHome .home-daily-sub {
+    -webkit-line-clamp: 1;
+  }
+
+  #viewHome .home-path-row {
+    min-height: 44px;
+    padding: 0.3rem 0.38rem 0.3rem 0.5rem;
+  }
+
+  #viewHome .home-path-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  #viewHome .home-path-sub {
     -webkit-line-clamp: 1;
   }
 
@@ -31806,7 +31920,7 @@ button.account-row:focus-visible {
    Gruppierte weiße Karten mit Titel darüber, 40-px-Kacheln (Radius 12) statt 56/64-px-Kreise,
    Stufen als Listen-Zeilen mit ruhigen Fortschritts-Signalen, Prüfung & Wissen als Abschluss-Karte.
    ========================================== */
-#viewCategory .category-page-content {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-page-content {
   display: flex;
   flex-direction: column;
   gap: 1.4rem;
@@ -31816,8 +31930,8 @@ button.account-row:focus-visible {
   padding-top: 0.35rem;
 }
 
-#viewCategory .cat-group,
-#viewCategory .subpage-section {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .cat-group,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section {
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -31828,7 +31942,7 @@ button.account-row:focus-visible {
   box-shadow: none;
 }
 
-#viewCategory .cat-sec-head {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .cat-sec-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -31837,8 +31951,8 @@ button.account-row:focus-visible {
   padding: 0 0.2rem;
 }
 
-#viewCategory .cat-sec-head h3,
-#viewCategory .subpage-section-title {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .cat-sec-head h3,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-title {
   margin: 0;
   font-size: 1.02rem;
   font-weight: 800;
@@ -31847,12 +31961,12 @@ button.account-row:focus-visible {
   color: var(--raccoon-dark);
 }
 
-#viewCategory .subpage-section-title {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-title {
   padding: 0 0.2rem;
   margin-bottom: 0.35rem;
 }
 
-#viewCategory .subpage-section-title.subpage-section-title-tones {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-title.subpage-section-title-tones {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -31860,7 +31974,7 @@ button.account-row:focus-visible {
   gap: 0.35rem 0.6rem;
 }
 
-#viewCategory .subpage-section-desc {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-desc {
   margin: 0 0 0.65rem;
   padding: 0 0.2rem;
   font-size: 0.8rem;
@@ -31870,13 +31984,13 @@ button.account-row:focus-visible {
   color: var(--raccoon-mid);
 }
 
-#viewCategory .subpage-section > .subpage-section-title + .subpage-nodes-grid {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section > .subpage-section-title + .subpage-nodes-grid {
   margin-top: 0.25rem;
 }
 
 /* Gruppierte weiße Karten (Ebene 1 Typen, Ebene 2 Stufen, Abschluss Prüfung & Wissen) */
-#viewCategory .category-types-list,
-#viewCategory .subpage-nodes-grid {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-types-list,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-nodes-grid {
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -31889,15 +32003,15 @@ button.account-row:focus-visible {
   margin: 0;
 }
 
-#viewCategory .category-types-list > :not(.hidden) ~ :not(.hidden),
-#viewCategory .subpage-nodes-grid > :not(.hidden) ~ :not(.hidden) {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-types-list > :not(.hidden) ~ :not(.hidden),
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-nodes-grid > :not(.hidden) ~ :not(.hidden) {
   border-top: 1px solid var(--border-soft);
 }
 
 /* Einheitliche Zeilen (Typen, Stufen, Prüfung/Hilfe/Wissen) */
-#viewCategory .category-type-card,
-#viewCategory .subpage-node-btn,
-#viewCategory .category-footer-row {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-card,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-row {
   position: relative;
   display: flex;
   flex-direction: row;
@@ -31922,37 +32036,37 @@ button.account-row:focus-visible {
   -webkit-tap-highlight-color: transparent;
 }
 
-#viewCategory .category-footer-row.category-help-btn {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-row.category-help-btn {
   min-height: 56px;
   padding-top: 0.65rem;
   padding-bottom: 0.65rem;
 }
 
 @media (hover: hover) {
-  #viewCategory .category-type-card:hover,
-  #viewCategory .subpage-node-btn:hover,
-  #viewCategory .category-footer-row:hover {
+  :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-card:hover,
+  :is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn:hover,
+  :is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-row:hover {
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
     transform: none;
     box-shadow: none;
   }
 }
 
-#viewCategory .category-type-card:active,
-#viewCategory .subpage-node-btn:active,
-#viewCategory .category-footer-row:active {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-card:active,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn:active,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-row:active {
   background: var(--surface-warm);
   transform: none;
 }
 
-#viewCategory .category-type-card:focus-visible,
-#viewCategory .subpage-node-btn:focus-visible,
-#viewCategory .category-footer-row:focus-visible {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-card:focus-visible,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn:focus-visible,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-row:focus-visible {
   outline: 2px solid var(--sage-strong);
   outline-offset: -2px;
 }
 
-#viewCategory .category-type-badge-wrap {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-badge-wrap {
   flex: none;
   display: flex;
   align-items: center;
@@ -31960,8 +32074,8 @@ button.account-row:focus-visible {
 }
 
 /* 40×40-px-Kacheln (Radius 12) statt 56/64-px-Kreise mit Rand */
-#viewCategory .node-circle,
-#viewCategory .category-footer-tile {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile {
   flex: none;
   width: 40px;
   height: 40px;
@@ -31981,76 +32095,76 @@ button.account-row:focus-visible {
   text-align: center;
 }
 
-#viewCategory .node-circle.circle-sage,
-#viewCategory .category-footer-tile.t-sage {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-sage,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-sage {
   background: var(--sage-soft);
   color: var(--sage-strong);
 }
 
-#viewCategory .node-circle.circle-peach,
-#viewCategory .category-footer-tile.t-peach {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-peach,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-peach {
   background: var(--peach-soft);
   color: var(--peach-strong);
 }
 
-#viewCategory .node-circle.circle-lilac,
-#viewCategory .category-footer-tile.t-lilac {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.circle-lilac,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-lilac {
   background: var(--lilac-soft);
   color: var(--lilac-strong);
 }
 
-#viewCategory .category-footer-tile.t-grey {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-grey {
   background: var(--surface-warm);
   color: var(--raccoon-mid);
 }
 
-#viewCategory .node-circle svg,
-#viewCategory .category-footer-tile svg {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle svg,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile svg {
   width: 20px;
   height: 20px;
   flex: none;
 }
 
-#viewCategory .node-circle.node-circle-icon svg {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-icon svg {
   width: 28px;
   height: 28px;
 }
 
-#viewCategory .node-circle.node-circle-compact {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-compact {
   font-size: 0.68rem;
 }
 
-#viewCategory .node-circle.node-circle-nowrap {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-nowrap {
   white-space: nowrap;
   letter-spacing: -0.02em;
 }
 
-#viewCategory .node-circle.node-circle-compact.node-circle-nowrap {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-compact.node-circle-nowrap {
   font-size: 0.62rem;
 }
 
-#viewCategory .node-circle.node-circle-dense {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dense {
   font-size: 0.58rem;
 }
 
-#viewCategory .node-circle.node-circle-dir {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir {
   gap: 1px;
   font-size: 0.68rem;
 }
 
-#viewCategory .node-circle.node-circle-dir .node-dir-arrow {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir .node-dir-arrow {
   display: grid;
   place-items: center;
   line-height: 1;
   opacity: 0.85;
 }
 
-#viewCategory .node-circle.node-circle-dir .node-dir-arrow svg {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir .node-dir-arrow svg {
   width: 12px;
   height: 12px;
 }
 
-#viewCategory .node-circle.node-circle-dir .node-dir-word {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir .node-dir-word {
   white-space: nowrap;
   font-size: 0.64rem;
   font-weight: 800;
@@ -32058,35 +32172,35 @@ button.account-row:focus-visible {
   letter-spacing: -0.02em;
 }
 
-#viewCategory .node-circle.node-circle-dir .node-dir-word.is-long {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir .node-dir-word.is-long {
   font-size: 0.54rem;
 }
 
-#viewCategory .node-circle.node-circle-stack {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-stack {
   gap: 1px;
   font-size: 0.7rem;
 }
 
-#viewCategory .node-circle.node-circle-arpeggio {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-arpeggio {
   gap: 1px;
   font-size: 0.66rem;
   line-height: 1.04;
   letter-spacing: 0.01em;
 }
 
-#viewCategory .node-circle.node-circle-arpeggio > span {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-arpeggio > span {
   display: block;
   white-space: nowrap;
 }
 
-#viewCategory .node-circle-stack .node-stack-sub {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle-stack .node-stack-sub {
   font-size: 0.56rem;
   line-height: 1;
   opacity: 0.85;
 }
 
-#viewCategory .node-circle.has-random-badge .node-random-badge,
-#viewCategory .node-circle:has(.node-random-badge) .node-random-badge {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.has-random-badge .node-random-badge,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle:has(.node-random-badge) .node-random-badge {
   width: 16px;
   height: 16px;
   font-size: 0.62rem;
@@ -32095,8 +32209,8 @@ button.account-row:focus-visible {
 }
 
 /* Textkörper (Titel + Beschreibung + ruhige Meta-Zeile ohne Pillen-Kasten) */
-#viewCategory .category-type-body,
-#viewCategory .node-row-body {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-body,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-row-body {
   flex: 1;
   min-width: 0;
   display: flex;
@@ -32106,8 +32220,8 @@ button.account-row:focus-visible {
   text-align: start;
 }
 
-#viewCategory .category-type-title,
-#viewCategory .node-title {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-title,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-title {
   margin: 0;
   font-size: 0.93rem;
   font-weight: 700;
@@ -32116,7 +32230,7 @@ button.account-row:focus-visible {
   text-align: start;
 }
 
-#viewCategory .category-type-title .title-paren-sub {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-title .title-paren-sub {
   display: inline;
   font-size: 0.84rem;
   font-weight: 600;
@@ -32124,8 +32238,8 @@ button.account-row:focus-visible {
   margin-inline-start: 0.25rem;
 }
 
-#viewCategory .category-type-desc,
-#viewCategory .node-sub {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-desc,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-sub {
   margin: 0;
   font-size: 0.77rem;
   font-weight: 600;
@@ -32134,7 +32248,7 @@ button.account-row:focus-visible {
   text-align: start;
 }
 
-#viewCategory .category-type-meta {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-meta {
   display: inline-block;
   margin: 0.16rem 0 0;
   padding: 0;
@@ -32148,7 +32262,7 @@ button.account-row:focus-visible {
 }
 
 /* Chevron rechts (RTL gespiegelt) */
-#viewCategory .category-type-chevron {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-chevron {
   flex: none;
   width: 18px;
   height: 18px;
@@ -32156,12 +32270,12 @@ button.account-row:focus-visible {
   color: var(--raccoon-muted);
 }
 
-[dir="rtl"] #viewCategory .category-type-chevron {
+[dir="rtl"] :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-chevron {
   transform: scaleX(-1);
 }
 
 /* Prüfungs-Bestwert in der Abschluss-Karte (analog Konto-Prüfungsliste) */
-#viewCategory .category-exam-score {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-exam-score {
   flex: none;
   display: flex;
   flex-direction: column;
@@ -32171,19 +32285,19 @@ button.account-row:focus-visible {
   text-align: end;
 }
 
-#viewCategory .category-exam-score b {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-exam-score b {
   font-size: 0.88rem;
   font-weight: 800;
   color: var(--status-ok-text);
 }
 
-#viewCategory .category-exam-score small {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-exam-score small {
   font-size: 0.66rem;
   font-weight: 600;
   color: var(--raccoon-muted);
 }
 
-#viewCategory .category-exam-refresh {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-exam-refresh {
   margin-top: 0.18rem;
   font-size: 0.72rem;
   font-weight: 700;
@@ -32191,33 +32305,33 @@ button.account-row:focus-visible {
 }
 
 /* Ebene 2: Ruhige Fortschritts-Signale rechts vor dem Chevron */
-#viewCategory .node-row-trail {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-row-trail {
   flex: none;
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
 }
 
-#viewCategory .node-row-trail:empty {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-row-trail:empty {
   display: none;
 }
 
-#viewCategory .subpage-node-btn.is-mastered,
-#viewCategory .subpage-node-btn.is-next,
-#viewCategory .subpage-node-btn.is-started {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn.is-mastered,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn.is-next,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn.is-started {
   border-color: transparent;
   background-color: transparent;
 }
 
 /* Wenn eine Einsteiger-Stufe schon angefangen oder gemeistert ist, reicht das Fortschritts-Zeichen */
-#viewCategory .subpage-node-btn.is-mastered .node-beginner-badge,
-#viewCategory .subpage-node-btn.is-started .node-beginner-badge {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn.is-mastered .node-beginner-badge,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn.is-started .node-beginner-badge {
   display: none;
 }
 
-#viewCategory .node-beginner-badge,
-#viewCategory .node-next-badge,
-#viewCategory .node-refresh-chip {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-beginner-badge,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-next-badge,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-refresh-chip {
   position: static;
   margin: 0;
   display: inline-flex;
@@ -32234,28 +32348,28 @@ button.account-row:focus-visible {
   white-space: nowrap;
 }
 
-#viewCategory .node-beginner-badge {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-beginner-badge {
   background: var(--sage-soft);
   color: var(--status-ok-text);
 }
 
-#viewCategory .node-next-badge {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-next-badge {
   background: var(--lilac-soft);
   color: var(--lilac-strong);
 }
 
-#viewCategory .node-refresh-chip {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-refresh-chip {
   background: rgba(235, 168, 52, 0.18);
   color: var(--status-warn-text);
 }
 
-#viewCategory .node-progress-mark {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark {
   position: static;
   margin: 0;
   flex: none;
 }
 
-#viewCategory .node-progress-mark.is-mastered {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-mastered {
   width: 22px;
   height: 22px;
   border-radius: 50%;
@@ -32267,12 +32381,12 @@ button.account-row:focus-visible {
   box-shadow: none;
 }
 
-#viewCategory .node-progress-mark.is-mastered svg {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-mastered svg {
   width: 13px;
   height: 13px;
 }
 
-#viewCategory .node-progress-mark.is-started {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-progress-mark.is-started {
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -32283,7 +32397,7 @@ button.account-row:focus-visible {
   mask: radial-gradient(farthest-side, transparent 48%, #000 50%);
 }
 
-#viewCategory .node-refresh-hint {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-refresh-hint {
   margin: 0 0 0.6rem;
   padding: 0.6rem 0.85rem;
   border-radius: var(--radius-md);
@@ -32298,35 +32412,35 @@ button.account-row:focus-visible {
 }
 
 /* Kompakt-/Detail-Umschalter inline in der ersten Abschnitts-Überschrift (#viewCategory) */
-#viewCategory .cat-sec-head {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .cat-sec-head {
   align-items: center;
 }
 
-#viewCategory .cat-sec-head h3 {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .cat-sec-head h3 {
   flex: 1 1 auto;
   min-width: 0;
 }
 
-#viewCategory .cat-sec-head.cat-sec-head-subpage {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .cat-sec-head.cat-sec-head-subpage {
   margin: 0 0 0.45rem;
   padding: 0 0.2rem;
 }
 
-#viewCategory .cat-sec-head.cat-sec-head-subpage .subpage-section-title,
-#viewCategory .subpage-section-head-row .subpage-section-title {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .cat-sec-head.cat-sec-head-subpage .subpage-section-title,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-head-row .subpage-section-title {
   margin: 0;
   padding: 0;
   flex: 1 1 auto;
   min-width: 0;
 }
 
-#viewCategory .subpage-section-head-row {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-head-row {
   margin: 0 0 0.45rem;
   padding: 0 0.2rem;
   gap: 0.35rem 0.6rem;
 }
 
-#viewCategory .category-details-inline-toggle {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -32347,22 +32461,22 @@ button.account-row:focus-visible {
 }
 
 @media (hover: hover) {
-  #viewCategory .category-details-inline-toggle:hover {
+  :is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle:hover {
     color: var(--raccoon-dark);
   }
 }
 
-#viewCategory .category-details-inline-toggle:focus-visible {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle:focus-visible {
   outline: 2px solid var(--sage-strong);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
-#viewCategory .category-details-inline-toggle.is-active {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle.is-active {
   color: var(--sage-strong);
 }
 
-#viewCategory .category-details-mini-switch {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-mini-switch {
   position: relative;
   flex: none;
   width: 34px;
@@ -32372,7 +32486,7 @@ button.account-row:focus-visible {
   transition: background-color 0.16s ease;
 }
 
-#viewCategory .category-details-mini-switch::after {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-mini-switch::after {
   content: "";
   position: absolute;
   top: 2px;
@@ -32385,19 +32499,19 @@ button.account-row:focus-visible {
   transition: transform 0.16s ease;
 }
 
-#viewCategory .category-details-inline-toggle.is-active .category-details-mini-switch {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle.is-active .category-details-mini-switch {
   background: var(--sage-strong);
 }
 
-#viewCategory .category-details-inline-toggle.is-active .category-details-mini-switch::after {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle.is-active .category-details-mini-switch::after {
   transform: translateX(14px);
 }
 
-[dir="rtl"] #viewCategory .category-details-inline-toggle.is-active .category-details-mini-switch::after {
+[dir="rtl"] :is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle.is-active .category-details-mini-switch::after {
   transform: translateX(-14px);
 }
 
-#viewCategory .category-type-meta-compact {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-meta-compact {
   flex: none;
   font-size: 0.72rem;
   font-weight: 700;
@@ -32499,14 +32613,14 @@ button.account-row:focus-visible {
 }
 
 @media (max-width: 360px) {
-  #viewCategory .category-type-meta-compact {
+  :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-meta-compact {
     font-size: 0.68rem;
   }
 }
 
 /* Sonder-Steuerungen auf Unterseiten (Notenlesen, Freie Auswahl, Solfège, Singen/MIDI Richtung) */
-#viewCategory .notation-key-toolbar,
-#viewCategory .notation-key-collapse {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-toolbar,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-collapse {
   background: var(--surface-white);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -32515,22 +32629,22 @@ button.account-row:focus-visible {
   margin-bottom: 0.85rem;
 }
 
-#viewCategory .notation-key-collapse {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-collapse {
   padding: 0;
   overflow: hidden;
 }
 
-#viewCategory .notation-key-collapse-summary {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-collapse-summary {
   padding: 0.8rem 1rem;
   font-size: 0.88rem;
   font-weight: 700;
 }
 
-#viewCategory .notation-key-collapse-body {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-collapse-body {
   padding: 0 1rem 1rem;
 }
 
-#viewCategory .notation-key-collapse-body .notation-key-toolbar {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-collapse-body .notation-key-toolbar {
   padding: 0;
   margin: 0;
   background: transparent;
@@ -32538,8 +32652,8 @@ button.account-row:focus-visible {
 }
 
 /* 2er- & 3er-Auswahlreihen automatisch als Segment-Leiste (Außen 12, Padding 4 → Innen 8) */
-#viewCategory .notation-key-quick-row:has(> .k-filter-pill:nth-child(2):last-child),
-#viewCategory .notation-key-quick-row:has(> .k-filter-pill:nth-child(3):last-child) {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:nth-child(2):last-child),
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:nth-child(3):last-child) {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
@@ -32550,8 +32664,8 @@ button.account-row:focus-visible {
   width: 100%;
 }
 
-#viewCategory .notation-key-quick-row:has(> .k-filter-pill:nth-child(2):last-child) > .k-filter-pill,
-#viewCategory .notation-key-quick-row:has(> .k-filter-pill:nth-child(3):last-child) > .k-filter-pill {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:nth-child(2):last-child) > .k-filter-pill,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:nth-child(3):last-child) > .k-filter-pill {
   min-height: 32px;
   padding: 0.3rem 0.45rem;
   border: 0;
@@ -32565,8 +32679,8 @@ button.account-row:focus-visible {
   justify-content: center;
 }
 
-#viewCategory .notation-key-quick-row:has(> .k-filter-pill:nth-child(2):last-child) > .k-filter-pill.active,
-#viewCategory .notation-key-quick-row:has(> .k-filter-pill:nth-child(3):last-child) > .k-filter-pill.active {
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:nth-child(2):last-child) > .k-filter-pill.active,
+:is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-quick-row:has(> .k-filter-pill:nth-child(3):last-child) > .k-filter-pill.active {
   background: var(--surface-white);
   color: var(--raccoon-dark);
   box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
@@ -32574,10 +32688,144 @@ button.account-row:focus-visible {
 
 /* Desktop/Tablet: bleibt eine ruhige, zentrierte Liste statt Rückfall ins Quadrat-Raster */
 @media (min-width: 600px) {
-  #viewCategory .subpage-nodes-grid {
+  :is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-nodes-grid {
     display: flex;
     flex-direction: column;
     grid-template-columns: none;
+  }
+}
+
+/* ==========================================
+   LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
+   Nutzen die Listen-Zeilen der Übungsauswahl (Selektoren oben um beide Ansichten erweitert);
+   hier nur Kopf-Karte mit Fortschritt, Zähler-Chip und Hinweise.
+   ========================================== */
+:is(#viewPaths, #viewPathDetail) .node-circle.node-circle-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+#viewPaths .lp-path-row {
+  align-items: flex-start;
+}
+
+#viewPaths .lp-path-row .node-circle {
+  margin-top: 0.1rem;
+}
+
+#viewPaths .lp-path-row .node-row-trail,
+#viewPaths .lp-path-row .category-type-chevron {
+  align-self: center;
+}
+
+.lp-path-meta {
+  display: block;
+  margin-top: 0.22rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.lp-count-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.lp-hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.95rem 1rem 1rem;
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.lp-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 0.75rem;
+}
+
+.lp-hero-stage {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+.lp-hero-steps {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.lp-progress {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--surface-warm);
+  overflow: hidden;
+}
+
+.lp-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--sage-strong);
+  transition: width 0.35s ease;
+}
+
+.lp-next-btn {
+  flex: none;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 0.2rem;
+  padding: 0.7rem 1rem;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  box-shadow: none;
+}
+
+.lp-done-note {
+  margin: 0.15rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--status-ok-text);
+}
+
+#viewPathDetail .lp-stage.is-current .subpage-section-title {
+  color: var(--sage-strong);
+}
+
+#viewPathDetail .lp-rule-note,
+#viewPaths .lp-intro {
+  margin: 0.15rem 0 0;
+}
+
+#viewPathDetail .lp-footer-grid + .lp-rule-note {
+  margin-top: 0.7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-path-bar > span,
+  .lp-progress > span {
+    transition: none;
   }
 }
 

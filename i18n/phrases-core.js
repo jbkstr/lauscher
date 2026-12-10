@@ -9837,5 +9837,506 @@ registerColocatedPhrases({
     ur: "ایک اور دور",
     tr: "Bir tur daha",
     ar: "جولة أخرى"
+  },
+  // Lernpfade (js/learning-paths.js)
+  "Chorsänger-Fit": {
+    fr: "Prêt pour la chorale",
+    es: "En forma para el coro",
+    it: "Pronti per il coro",
+    pl: "Gotowi do chóru",
+    tr: "Koroya hazır",
+    uk: "Готові до хору",
+    ur: "کوئر کے لیے تیار",
+    ar: "جاهز للكورال"
+  },
+  "Tonleiter als Anker, saubere Intervalle und gute Intonation – für alle, die im Chor sicherer singen möchten.": {
+    fr: "La gamme comme repère, des intervalles nets et une bonne justesse – pour chanter avec plus d’assurance dans une chorale.",
+    es: "La escala como ancla, intervalos limpios y buena afinación: para quien quiera cantar con más seguridad en un coro.",
+    it: "La scala come punto di riferimento, intervalli puliti e una buona intonazione: per chi vuole cantare in coro con più sicurezza.",
+    pl: "Skala jako punkt odniesienia, czyste interwały i dobra intonacja – dla wszystkich, którzy chcą pewniej śpiewać w chórze.",
+    tr: "Dayanak olarak gam, temiz aralıklar ve iyi entonasyon – koroda daha güvenle şarkı söylemek isteyen herkes için.",
+    uk: "Гама як опора, чисті інтервали й добра інтонація – для всіх, хто хоче впевненіше співати в хорі.",
+    ur: "سکیل بطور سہارا، صاف وقفے اور اچھی سُر درستی – ہر اس شخص کے لیے جو کوئر میں زیادہ اعتماد سے گانا چاہتا ہے۔",
+    ar: "السلّم كمرتكز، وفواصل نظيفة، وضبط جيد للنغمة – لكل من يريد الغناء في الكورال بثقة أكبر."
+  },
+  "Die Tonleiter als Anker": {
+    fr: "La gamme comme repère",
+    es: "La escala como ancla",
+    it: "La scala come riferimento",
+    pl: "Skala jako punkt odniesienia",
+    tr: "Dayanak olarak gam",
+    uk: "Гама як опора",
+    ur: "سکیل بطور سہارا",
+    ar: "السلّم كمرتكز"
+  },
+  "Schritte und Sprünge in Dur": {
+    fr: "Pas et sauts en majeur",
+    es: "Pasos y saltos en mayor",
+    it: "Passi e salti in maggiore",
+    pl: "Kroki i skoki w durze",
+    tr: "Majörde adımlar ve sıçramalar",
+    uk: "Кроки й стрибки в мажорі",
+    ur: "میجر میں قدم اور چھلانگیں",
+    ar: "خطوات وقفزات في الماجور"
+  },
+  "Die ganze Dur-Tonleiter": {
+    fr: "Toute la gamme majeure",
+    es: "La escala mayor completa",
+    it: "Tutta la scala maggiore",
+    pl: "Cała skala durowa",
+    tr: "Majör gamın tamamı",
+    uk: "Уся мажорна гама",
+    ur: "پورا میجر سکیل",
+    ar: "السلّم الكبير كاملاً"
+  },
+  "Moll und sauberes Stimmen": {
+    fr: "Mineur et justesse",
+    es: "Menor y buena afinación",
+    it: "Minore e intonazione pulita",
+    pl: "Moll i czysta intonacja",
+    tr: "Minör ve temiz entonasyon",
+    uk: "Мінор і чиста інтонація",
+    ur: "مائنر اور صاف سُر",
+    ar: "المينور والضبط النظيف"
+  },
+  "Songs nach Gehör": {
+    fr: "Des chansons à l’oreille",
+    es: "Canciones de oído",
+    it: "Canzoni a orecchio",
+    pl: "Piosenki ze słuchu",
+    tr: "Kulaktan şarkılar",
+    uk: "Пісні на слух",
+    ur: "کان سے گانے",
+    ar: "أغانٍ بالسمع"
+  },
+  "Akkorde, Kadenzen und Melodien erkennen – damit du Lieder schneller heraushörst.": {
+    fr: "Reconnaître accords, cadences et mélodies – pour relever les chansons plus vite.",
+    es: "Reconocer acordes, cadencias y melodías, para sacar canciones de oído más rápido.",
+    it: "Riconoscere accordi, cadenze e melodie, per tirare giù le canzoni più in fretta.",
+    pl: "Rozpoznawaj akordy, kadencje i melodie – by szybciej rozpisywać piosenki ze słuchu.",
+    tr: "Akorları, kadansları ve melodileri tanı – şarkıları daha hızlı çıkarabilmen için.",
+    uk: "Розпізнавай акорди, каденції й мелодії – щоб швидше підбирати пісні на слух.",
+    ur: "کورڈز، کیڈینس اور دھنیں پہچانیں – تاکہ آپ گانے جلدی سے کان سے نکال سکیں۔",
+    ar: "تعرّف على الأكوردات والقفلات والألحان – لتستخرج الأغاني بالسمع بسرعة أكبر."
+  },
+  "Dur oder Moll?": {
+    fr: "Majeur ou mineur ?",
+    es: "¿Mayor o menor?",
+    it: "Maggiore o minore?",
+    pl: "Dur czy moll?",
+    tr: "Majör mü minör mü?",
+    uk: "Мажор чи мінор?",
+    ur: "میجر یا مائنر؟",
+    ar: "ماجور أم مينور؟"
+  },
+  "Die vier Akkorde": {
+    fr: "Les quatre accords",
+    es: "Los cuatro acordes",
+    it: "I quattro accordi",
+    pl: "Cztery akordy",
+    tr: "Dört akor",
+    uk: "Чотири акорди",
+    ur: "چار کورڈز",
+    ar: "الأكوردات الأربعة"
+  },
+  "Melodien nachspüren": {
+    fr: "Suivre les mélodies",
+    es: "Seguir melodías",
+    it: "Seguire le melodie",
+    pl: "Tropem melodii",
+    tr: "Melodilerin izinde",
+    uk: "Слідами мелодій",
+    ur: "دھنوں کا پیچھا",
+    ar: "تتبّع الألحان"
+  },
+  "Rhythmus im Griff": {
+    fr: "Maîtriser le rythme",
+    es: "Dominar el ritmo",
+    it: "Il ritmo sotto controllo",
+    pl: "Rytm pod kontrolą",
+    tr: "Ritme hâkim ol",
+    uk: "Ритм під контролем",
+    ur: "ردھم پر گرفت",
+    ar: "التحكم في الإيقاع"
+  },
+  "Alles zusammen": {
+    fr: "Tout ensemble",
+    es: "Todo junto",
+    it: "Tutto insieme",
+    pl: "Wszystko razem",
+    tr: "Hepsi bir arada",
+    uk: "Усе разом",
+    ur: "سب ایک ساتھ",
+    ar: "كل شيء معًا"
+  },
+  "Erstes Instrumentenjahr": {
+    fr: "Première année d’instrument",
+    es: "Primer año con el instrumento",
+    it: "Primo anno di strumento",
+    pl: "Pierwszy rok na instrumencie",
+    tr: "Çalgıyla ilk yıl",
+    uk: "Перший рік з інструментом",
+    ur: "ساز کے ساتھ پہلا سال",
+    ar: "السنة الأولى مع الآلة"
+  },
+  "Noten lesen, Rhythmus fühlen und die ersten Intervalle hören – ein ruhiger Start neben dem Unterricht.": {
+    fr: "Lire les notes, sentir le rythme et entendre tes premiers intervalles – un démarrage serein en parallèle de tes cours.",
+    es: "Leer notas, sentir el ritmo y oír tus primeros intervalos: un comienzo tranquilo junto a tus clases.",
+    it: "Leggere le note, sentire il ritmo e ascoltare i primi intervalli: un inizio tranquillo accanto alle lezioni.",
+    pl: "Czytaj nuty, poczuj rytm i usłysz pierwsze interwały – spokojny start obok lekcji.",
+    tr: "Nota okumak, ritmi hissetmek ve ilk aralıkları duymak – derslerinin yanında sakin bir başlangıç.",
+    uk: "Читай ноти, відчувай ритм і чуй перші інтервали – спокійний старт поруч із заняттями.",
+    ur: "نوٹس پڑھیں، ردھم محسوس کریں اور پہلے وقفے سنیں – اسباق کے ساتھ ایک پُرسکون آغاز۔",
+    ar: "اقرأ النوتات، واشعر بالإيقاع، واسمع فواصلك الأولى – بداية هادئة إلى جانب دروسك."
+  },
+  "Noten im System": {
+    fr: "Les notes sur la portée",
+    es: "Notas en el pentagrama",
+    it: "Note sul pentagramma",
+    pl: "Nuty na pięciolinii",
+    tr: "Portedeki notalar",
+    uk: "Ноти на нотному стані",
+    ur: "سٹاف پر نوٹس",
+    ar: "النوتات على المدرج"
+  },
+  "Puls und Takt": {
+    fr: "Pulsation et mesure",
+    es: "Pulso y compás",
+    it: "Pulsazione e tempo",
+    pl: "Puls i metrum",
+    tr: "Vuruş ve ölçü",
+    uk: "Пульс і такт",
+    ur: "نبض اور تال",
+    ar: "النبض والميزان"
+  },
+  "Erste Intervalle": {
+    fr: "Premiers intervalles",
+    es: "Primeros intervalos",
+    it: "Primi intervalli",
+    pl: "Pierwsze interwały",
+    tr: "İlk aralıklar",
+    uk: "Перші інтервали",
+    ur: "پہلے وقفے",
+    ar: "الفواصل الأولى"
+  },
+  "Zeichen und Begriffe": {
+    fr: "Signes et termes",
+    es: "Signos y términos",
+    it: "Segni e termini",
+    pl: "Znaki i terminy",
+    tr: "İşaretler ve terimler",
+    uk: "Знаки й терміни",
+    ur: "علامات اور اصطلاحات",
+    ar: "الرموز والمصطلحات"
+  },
+  "Wissensartikel": {
+    fr: "Article de connaissances",
+    es: "Artículo de conocimiento",
+    it: "Articolo di teoria",
+    pl: "Artykuł z wiedzy",
+    tr: "Bilgi makalesi",
+    uk: "Стаття з теорії",
+    ur: "معلوماتی مضمون",
+    ar: "مقالة معرفية"
+  },
+  "bestanden ab {n} %": {
+    fr: "réussi à partir de {n} %",
+    es: "aprobado desde el {n} %",
+    it: "superato dal {n}%",
+    pl: "zaliczone od {n}%",
+    tr: "%{n} ile geçilir",
+    uk: "склав від {n}%",
+    ur: "{n}% سے کامیاب",
+    ar: "ناجح من {n}%"
+  },
+  "Wissen · einmal lesen": {
+    fr: "Connaissances · à lire une fois",
+    es: "Conocimiento · leer una vez",
+    it: "Teoria · da leggere una volta",
+    pl: "Wiedza · przeczytaj raz",
+    tr: "Bilgi · bir kez oku",
+    uk: "Теорія · прочитай раз",
+    ur: "معلومات · ایک بار پڑھیں",
+    ar: "معرفة · اقرأ مرة واحدة"
+  },
+  "Alle Etappen geschafft": {
+    fr: "Toutes les étapes réussies",
+    es: "Todas las etapas completadas",
+    it: "Tutte le tappe completate",
+    pl: "Wszystkie etapy ukończone",
+    tr: "Tüm aşamalar tamam",
+    uk: "Усі етапи пройдено",
+    ur: "تمام مراحل مکمل",
+    ar: "اكتملت كل المراحل"
+  },
+  "Etappe {n} von {total}": {
+    fr: "Étape {n} sur {total}",
+    es: "Etapa {n} de {total}",
+    it: "Tappa {n} di {total}",
+    pl: "Etap {n} z {total}",
+    tr: "Aşama {n}/{total}",
+    uk: "Етап {n} з {total}",
+    ur: "مرحلہ {n} از {total}",
+    ar: "المرحلة {n} من {total}"
+  },
+  "{done} von {total} Schritten": {
+    fr: "{done} étapes sur {total}",
+    es: "{done} de {total} pasos",
+    it: "{done} di {total} passi",
+    pl: "{done} z {total} kroków",
+    tr: "{total} adımdan {done}",
+    uk: "{done} з {total} кроків",
+    ur: "{total} میں سے {done} قدم",
+    ar: "{done} من {total} خطوات"
+  },
+  "Lernpfad „{title}“ beendet – dein Fortschritt bleibt erhalten.": {
+    fr: "Parcours « {title} » terminé – ta progression est conservée.",
+    es: "Ruta «{title}» finalizada: tu progreso se conserva.",
+    it: "Percorso «{title}» terminato: i tuoi progressi restano salvati.",
+    pl: "Ścieżka „{title}” zakończona – twoje postępy zostają.",
+    tr: "“{title}” öğrenme yolu bitirildi – ilerlemen korunur.",
+    uk: "Шлях «{title}» завершено – твій поступ збережено.",
+    ur: "سیکھنے کا راستہ “{title}” ختم – آپ کی پیش رفت محفوظ رہتی ہے۔",
+    ar: "انتهى مسار «{title}» – يبقى تقدّمك محفوظًا."
+  },
+  "Neuer Lernpfad: „{title}“.": {
+    fr: "Nouveau parcours : « {title} ».",
+    es: "Nueva ruta: «{title}».",
+    it: "Nuovo percorso: «{title}».",
+    pl: "Nowa ścieżka: „{title}”.",
+    tr: "Yeni öğrenme yolu: “{title}”.",
+    uk: "Новий шлях: «{title}».",
+    ur: "نیا سیکھنے کا راستہ: “{title}”۔",
+    ar: "مسار جديد: «{title}»."
+  },
+  "Etappe {n}": {
+    fr: "Étape {n}",
+    es: "Etapa {n}",
+    it: "Tappa {n}",
+    pl: "Etap {n}",
+    tr: "Aşama {n}",
+    uk: "Етап {n}",
+    ur: "مرحلہ {n}",
+    ar: "المرحلة {n}"
+  },
+  "Lernpfad „{title}“ geschafft!": {
+    fr: "Parcours « {title} » réussi !",
+    es: "¡Ruta «{title}» completada!",
+    it: "Percorso «{title}» completato!",
+    pl: "Ścieżka „{title}” ukończona!",
+    tr: "“{title}” öğrenme yolu tamamlandı!",
+    uk: "Шлях «{title}» пройдено!",
+    ur: "سیکھنے کا راستہ “{title}” مکمل!",
+    ar: "اكتمل مسار «{title}»!"
+  },
+  "Schritt geschafft – sitzt sicher.": {
+    fr: "Étape réussie – c’est acquis.",
+    es: "Paso superado: ya lo dominas.",
+    it: "Passo completato: ormai è sicuro.",
+    pl: "Krok zaliczony – opanowane.",
+    tr: "Adım tamam – artık oturdu.",
+    uk: "Крок пройдено – тепер упевнено.",
+    ur: "قدم مکمل – اب پکا ہو گیا۔",
+    ar: "اكتملت الخطوة – أصبحت متمكنًا منها."
+  },
+  "Geschafft": {
+    fr: "Réussi",
+    es: "Completado",
+    it: "Completato",
+    pl: "Ukończone",
+    tr: "Tamamlandı",
+    uk: "Пройдено",
+    ur: "مکمل",
+    ar: "مكتمل"
+  },
+  "{n} Etappen · ca. {w} Wochen": {
+    fr: "{n} étapes · env. {w} semaines",
+    es: "{n} etapas · unas {w} semanas",
+    it: "{n} tappe · circa {w} settimane",
+    pl: "{n} etapy · ok. {w} tygodni",
+    tr: "{n} aşama · yaklaşık {w} hafta",
+    uk: "{n} етапи · бл. {w} тижнів",
+    ur: "{n} مراحل · تقریباً {w} ہفتے",
+    ar: "{n} مراحل · نحو {w} أسابيع"
+  },
+  "Ein Lernpfad führt dich in Etappen zu einem Ziel. Er nutzt die Übungen, die es schon gibt – dein Fortschritt zählt automatisch mit, auch der von früher.": {
+    fr: "Un parcours te mène vers un objectif, étape par étape. Il utilise les exercices existants – ta progression compte automatiquement, même celle d’avant.",
+    es: "Una ruta te lleva por etapas hacia un objetivo. Usa los ejercicios que ya existen, y tu progreso cuenta automáticamente, también el anterior.",
+    it: "Un percorso ti guida verso un obiettivo, tappa dopo tappa. Usa gli esercizi già presenti: i tuoi progressi contano automaticamente, anche quelli passati.",
+    pl: "Ścieżka prowadzi cię etapami do celu. Korzysta z istniejących ćwiczeń – twoje postępy liczą się automatycznie, także te wcześniejsze.",
+    tr: "Bir öğrenme yolu seni aşama aşama bir hedefe götürür. Mevcut alıştırmaları kullanır – ilerlemen, önceki dahil, otomatik olarak sayılır.",
+    uk: "Шлях веде тебе етапами до мети. Він використовує наявні вправи – твій поступ рахується автоматично, зокрема й попередній.",
+    ur: "سیکھنے کا راستہ آپ کو مرحلہ وار ایک ہدف تک لے جاتا ہے۔ یہ پہلے سے موجود مشقیں استعمال کرتا ہے – آپ کی پیش رفت، پہلے والی بھی، خود بخود شمار ہوتی ہے۔",
+    ar: "يقودك المسار على مراحل نحو هدف. يستخدم التمارين الموجودة – ويُحتسب تقدّمك تلقائيًا، بما في ذلك ما أنجزته سابقًا."
+  },
+  "Geschafft! Alle Schritte sitzen. Sichere Stufen kommen zum Auffrischen in der Tagesrunde wieder.": {
+    fr: "Réussi ! Toutes les étapes sont acquises. Les niveaux maîtrisés reviennent pour une révision dans ta séance du jour.",
+    es: "¡Lo lograste! Todos los pasos están dominados. Los niveles dominados vuelven a repasarse en tu ronda diaria.",
+    it: "Fatto! Tutti i passi sono acquisiti. I livelli sicuri tornano per un ripasso nel tuo giro del giorno.",
+    pl: "Udało się! Wszystkie kroki opanowane. Opanowane poziomy wrócą do odświeżenia w rundzie dnia.",
+    tr: "Başardın! Tüm adımlar oturdu. Sağlam seviyeler tazelemek için günlük turda geri gelir.",
+    uk: "Готово! Усі кроки засвоєно. Упевнені рівні повертатимуться для повторення в щоденному колі.",
+    ur: "ہو گیا! تمام قدم پکے ہیں۔ پکے لیول دہرانے کے لیے روزانہ راؤنڈ میں واپس آتے ہیں۔",
+    ar: "أحسنت! كل الخطوات متقنة. تعود المستويات المتقنة للمراجعة في جولة اليوم."
+  },
+  "Weiter: {step}": {
+    fr: "Suite : {step}",
+    es: "Siguiente: {step}",
+    it: "Avanti: {step}",
+    pl: "Dalej: {step}",
+    tr: "Sıradaki: {step}",
+    uk: "Далі: {step}",
+    ur: "آگے: {step}",
+    ar: "التالي: {step}"
+  },
+  "Pfad fortsetzen: {step}": {
+    fr: "Reprendre le parcours : {step}",
+    es: "Continuar la ruta: {step}",
+    it: "Riprendi il percorso: {step}",
+    pl: "Kontynuuj ścieżkę: {step}",
+    tr: "Yola devam et: {step}",
+    uk: "Продовжити шлях: {step}",
+    ur: "راستہ جاری رکھیں: {step}",
+    ar: "تابع المسار: {step}"
+  },
+  "Pfad starten": {
+    fr: "Commencer ce parcours",
+    es: "Empezar esta ruta",
+    it: "Inizia il percorso",
+    pl: "Zacznij ścieżkę",
+    tr: "Bu yolu başlat",
+    uk: "Почати шлях",
+    ur: "یہ راستہ شروع کریں",
+    ar: "ابدأ هذا المسار"
+  },
+  "Erledigt": {
+    fr: "Fait",
+    es: "Hecho",
+    it: "Fatto",
+    pl: "Zrobione",
+    tr: "Tamam",
+    uk: "Виконано",
+    ur: "ہو گیا",
+    ar: "تمّ"
+  },
+  "Bestwert {n} %": {
+    fr: "Meilleur score {n} %",
+    es: "Mejor resultado {n} %",
+    it: "Miglior risultato {n}%",
+    pl: "Najlepszy wynik {n}%",
+    tr: "En iyi %{n}",
+    uk: "Найкраще {n}%",
+    ur: "بہترین {n}%",
+    ar: "الأفضل {n}%"
+  },
+  "Etappe {n} · {title}": {
+    fr: "Étape {n} · {title}",
+    es: "Etapa {n} · {title}",
+    it: "Tappa {n} · {title}",
+    pl: "Etap {n} · {title}",
+    tr: "Aşama {n} · {title}",
+    uk: "Етап {n} · {title}",
+    ur: "مرحلہ {n} · {title}",
+    ar: "المرحلة {n} · {title}"
+  },
+  "Pfad beenden": {
+    fr: "Terminer ce parcours",
+    es: "Terminar esta ruta",
+    it: "Termina il percorso",
+    pl: "Zakończ ścieżkę",
+    tr: "Bu yolu bitir",
+    uk: "Завершити шлях",
+    ur: "یہ راستہ ختم کریں",
+    ar: "أنهِ هذا المسار"
+  },
+  "Dein Fortschritt bleibt erhalten.": {
+    fr: "Ta progression est conservée.",
+    es: "Tu progreso se conserva.",
+    it: "I tuoi progressi restano salvati.",
+    pl: "Twoje postępy zostają.",
+    tr: "İlerlemen korunur.",
+    uk: "Твій поступ збережено.",
+    ur: "آپ کی پیش رفت محفوظ رہتی ہے۔",
+    ar: "يبقى تقدّمك محفوظًا."
+  },
+  "Alle Lernpfade": {
+    fr: "Tous les parcours",
+    es: "Todas las rutas",
+    it: "Tutti i percorsi",
+    pl: "Wszystkie ścieżki",
+    tr: "Tüm öğrenme yolları",
+    uk: "Усі шляхи",
+    ur: "تمام سیکھنے کے راستے",
+    ar: "كل المسارات"
+  },
+  "So zählt der Fortschritt: Eine Übung ist erledigt, sobald ihre Stufe das Häkchen hat. Prüfungen zählen ab 80 %, Artikel nach dem ersten Lesen.": {
+    fr: "Comment la progression compte : un exercice est fait dès que son niveau a la coche. Les examens comptent à partir de 80 %, les articles après la première lecture.",
+    es: "Así cuenta el progreso: un ejercicio está hecho en cuanto su nivel tiene la marca. Los exámenes cuentan desde el 80 %, los artículos tras leerlos una vez.",
+    it: "Come contano i progressi: un esercizio è fatto quando il suo livello ha la spunta. Gli esami contano dall’80%, gli articoli dopo la prima lettura.",
+    pl: "Jak liczą się postępy: ćwiczenie jest zrobione, gdy jego poziom ma znaczek. Egzaminy liczą się od 80%, artykuły po pierwszym przeczytaniu.",
+    tr: "İlerleme şöyle sayılır: Bir alıştırma, seviyesi onay işaretini alınca tamamlanır. Sınavlar %80’den itibaren, makaleler ilk okumadan sonra sayılır.",
+    uk: "Як рахується поступ: вправу виконано, щойно її рівень має позначку. Іспити зараховуються від 80%, статті – після першого прочитання.",
+    ur: "پیش رفت یوں شمار ہوتی ہے: مشق تب مکمل ہے جب اس کے لیول پر نشان لگ جائے۔ امتحان 80% سے، مضامین پہلی بار پڑھنے کے بعد۔",
+    ar: "هكذا يُحتسب التقدّم: يكتمل التمرين عندما يحصل مستواه على علامة الصح. تُحتسب الاختبارات من 80%، والمقالات بعد قراءتها أول مرة."
+  },
+  "Lernpfade": {
+    fr: "Parcours",
+    es: "Rutas de aprendizaje",
+    it: "Percorsi",
+    pl: "Ścieżki nauki",
+    tr: "Öğrenme yolları",
+    uk: "Навчальні шляхи",
+    ur: "سیکھنے کے راستے",
+    ar: "مسارات التعلّم"
+  },
+  "Geschafft! Lust auf einen neuen Pfad?": {
+    fr: "Réussi ! Envie d’un nouveau parcours ?",
+    es: "¡Lo lograste! ¿Te apetece una ruta nueva?",
+    it: "Fatto! Ti va un nuovo percorso?",
+    pl: "Udało się! Masz ochotę na nową ścieżkę?",
+    tr: "Başardın! Yeni bir yol ister misin?",
+    uk: "Готово! Хочеш новий шлях?",
+    ur: "ہو گیا! نیا راستہ چاہیں گے؟",
+    ar: "أحسنت! هل تريد مسارًا جديدًا؟"
+  },
+  "Lernpfad": {
+    fr: "Parcours",
+    es: "Ruta de aprendizaje",
+    it: "Percorso",
+    pl: "Ścieżka nauki",
+    tr: "Öğrenme yolu",
+    uk: "Навчальний шлях",
+    ur: "سیکھنے کا راستہ",
+    ar: "مسار التعلّم"
+  },
+  "Lernpfad wählen": {
+    fr: "Choisir un parcours",
+    es: "Elegir una ruta",
+    it: "Scegli un percorso",
+    pl: "Wybierz ścieżkę",
+    tr: "Öğrenme yolu seç",
+    uk: "Обрати шлях",
+    ur: "سیکھنے کا راستہ چنیں",
+    ar: "اختر مسارًا"
+  },
+  "Geführte Wege zu einem Ziel – in Etappen.": {
+    fr: "Des chemins guidés vers un objectif – par étapes.",
+    es: "Caminos guiados hacia un objetivo, por etapas.",
+    it: "Percorsi guidati verso un obiettivo, a tappe.",
+    pl: "Prowadzone drogi do celu – etapami.",
+    tr: "Bir hedefe rehberli yollar – aşama aşama.",
+    uk: "Скеровані шляхи до мети – етапами.",
+    ur: "ہدف تک رہنمائی والے راستے – مرحلہ وار۔",
+    ar: "طرق موجَّهة نحو هدف – على مراحل."
+  },
+  "Geführte Wege zu einem Ziel": {
+    fr: "Des chemins guidés vers un objectif",
+    es: "Caminos guiados hacia un objetivo",
+    it: "Percorsi guidati verso un obiettivo",
+    pl: "Prowadzone drogi do celu",
+    tr: "Bir hedefe rehberli yollar",
+    uk: "Скеровані шляхи до мети",
+    ur: "ہدف تک رہنمائی والے راستے",
+    ar: "طرق موجَّهة نحو هدف"
   }
 });

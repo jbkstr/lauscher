@@ -138,6 +138,7 @@ function recordPracticeNodeResult(firstTry, nodeKey = getPracticeNodeKeyFromSett
       .forEach(k => { delete all[k]; });
   }
   if (typeof scheduleReviewWeightsSave === "function") scheduleReviewWeightsSave();
+  if (typeof noteLearningPathNodeResult === "function") noteLearningPathNodeResult(nodeKey, wasMastered, mastered);
 }
 
 function countRecentFirstTry(solved, bits) {

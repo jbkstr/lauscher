@@ -520,6 +520,7 @@ function renderHomeProfileGreeting() {
   syncHomeFocusHighlights();
   if (typeof renderHomeTrickyHint === "function") renderHomeTrickyHint();
   if (typeof renderHomeDailyRoundRow === "function") renderHomeDailyRoundRow();
+  if (typeof renderHomeLearningPathRow === "function") renderHomeLearningPathRow();
 }
 
 function getBreakReminderMinutes() {
@@ -1956,6 +1957,7 @@ function renderProfileAccountView(options = {}) {
   if (typeof renderProfileTitleSelector === "function") renderProfileTitleSelector();
   if (typeof renderSpaceAchievementsCard === "function") renderSpaceAchievementsCard();
   if (typeof renderSpaceOverviewCard === "function") renderSpaceOverviewCard();
+  if (typeof renderSpaceLearningPathSection === "function") renderSpaceLearningPathSection();
   if (typeof syncProgressHintsSettingsUI === "function") syncProgressHintsSettingsUI();
   if (typeof syncCategoryDetailsUI === "function") syncCategoryDetailsUI();
   renderProfileMixes();
