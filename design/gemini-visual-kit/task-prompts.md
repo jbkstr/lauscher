@@ -16,14 +16,30 @@ So prüfst du, ob Gemini den Kontext verstanden hat, bevor Quota in Bilder flie�
 
 Anhängen: `references/ref_[stimmung].png` und eine zweite Variante derselben Stimmung aus `poses/standard/`.
 
-> Erstelle eine neue Variante für die Stimmung **[awaiting]** im Standard-Look. Idee: [Lauscher sitzt im Schneidersitz und tippt erwartungsvoll mit einer Pfote auf sein Knie]. Halte dich genau an Figur und Stil der angehängten Bilder. Dateiname: `standard_[awaiting]_[5].png`.
+> Erstelle eine neue Variante für die Stimmung **[awaiting]** im Standard-Look. Idee: [Lauscher sitzt im Schneidersitz und tippt erwartungsvoll mit einer Pfote auf sein Knie]. Halte dich genau an Figur und Stil der angehängten Bilder. Transparenter Hintergrund. Dateiname: `standard_[awaiting]_[9].png`.
 
-Ideen, wo noch Varianten fehlen:
-- `awaiting` (bisher 4): Pfoten hinter dem Rücken wippend; Ohr in Richtung Betrachter gedreht; mit erhobener Pfote „Du bist dran“-Geste
-- `question` (bisher 4): verdutzt mit schiefem Kopf und einem hochgezogenen Ohr; blättert ratlos in einem Notenheft; hält sich eine Pfote vor den Mund („Ups“)
-- `listening`: liegt auf dem Bauch, Kinn auf den Pfoten, Ohren aufgestellt; hält eine Hand-Muschel hinter das Ohr
-- `happy`: Luftsprung mit Notenwirbel; klatscht in die Pfoten; macht einen kleinen Tanzschritt
-- `break`: gießt eine Pflanze; dehnt sich mit gestreckten Armen; liest ein Buch
+Bestand (Stand 10.12.2026, Standard / Metal): `idle` 11 / 9, `thinking` 9 / 8, `happy` 8 / 7, `awaiting` 8 / 7, `question` 8 / 8, `listening` 6 / 5, `break` 5 / 7. Am meisten bringen neue Varianten bei den Stimmungen, die man ständig sieht: `listening` (bei jedem Abspielen), `happy` und `question` (nach jeder Antwort). Ab etwa 10 Varianten fällt weitere Abwechslung kaum noch auf. Die Nummer im Dateinamen ist nur ein Zähler; den Platz in der App vergibt der Einbau.
+
+Ideen nach Vorrang:
+- `listening` (+4): liegt auf dem Bauch, Kinn auf den Pfoten, Ohren gespitzt; hält die Pfote wie eine Muschel hinter das Ohr; sitzt im Schneidersitz mit Kopfhörern und geschlossenen Augen; wiegt sich mit erhobenem „Dirigentenfinger“ im Takt
+- `happy` (+4): klatscht in die Pfoten; Faust-Jubel („Yes!“); kleiner Tanzschritt mit Notenwirbel; „High five“ mit der Pfote zum Betrachter
+- `question` (+3): Falsche Antworten sollen aufmuntern, nicht beschämen. Hält sich grinsend eine Pfote vor den Mund („Ups“); dreht verdutzt ein Notenblatt um; zuckt lächelnd mit den Schultern („Nochmal!“)
+- `break` (+3): dehnt sich mit gestreckten Armen; gähnt herzhaft; knabbert einen Apfel; gießt eine Pflanze
+- `awaiting` (+2): „Du bist dran“-Geste mit offener Pfote; sitzt auf einem Hocker und baumelt mit den Beinen
+- `thinking` (+2): zählt an den Fingern ab; tippt sich mit der Pfote an die Schläfe
+
+### 1b. Neue Stimmungen
+
+Die Stimmungen `celebrate`, `encourage`, `singing`, `pointing` und `empty` (Tabelle im Leitfaden, Abschnitt 2.3) gibt es in der App noch nicht. Claude Code baut sie ein, sobald Bilder da sind. Für den Anfang reichen 3–4 Varianten je Stimmung. Anhängen: `references/ref_idle.png` und eine Pose mit ähnlicher Körperhaltung aus `poses/standard/`.
+
+> Erstelle ein Bild für die neue Stimmung **[celebrate]** im Standard-Look: [Lauscher hält stolz einen kleinen goldenen Pokal mit Notenschlüssel-Griff hoch, um ihn herum ein paar Noten wie Konfetti]. Halte dich genau an Figur und Stil der angehängten Bilder. Transparenter Hintergrund. Dateiname: `standard_[celebrate]_[1].png`.
+
+Ideen:
+- `celebrate`: Pokal hochhalten; Orden an der Brust und stolz die Brust rausstrecken; Arme hoch im Noten-Konfetti; verbeugt sich wie nach einem Konzert
+- `encourage`: sanfter Daumen hoch mit warmem Lächeln; legt die Pfote aufs Herz und nickt; hält ein kleines Herz oder einen Stern hin
+- `singing`: singt mit offenem Mund, Pfote auf der Brust; singt mit ausgebreiteten Armen; hält eine einzelne große Note in den Pfoten und „singt“ sie
+- `pointing`: zeigt mit ausgestrecktem Arm nach links; zeigt nach oben; zeigt mit beiden Pfoten zur Seite wie ein Ansager (Blick jeweils in die Zeigerichtung)
+- `empty`: sitzt geduldig neben einem leeren Notenpult; hält ein leeres Notenblatt hoch und schaut fragend-freundlich
 
 ---
 
@@ -57,7 +73,7 @@ Wiederholen für `idle`, `happy`, `awaiting`, `question`, `thinking`, `break`. D
 
 Anhängen: genau **ein** Bild, am besten ein weißes `references/ref_*.png` (für andere Posen eins aus `poses/standard/`)
 
-> Bearbeite das angehängte Bild: Ändere **nur** [setze Lauscher eine dunkelgrüne Strickmütze auf und binde ihm ein rostrotes Halstuch um]. Pose, Gesicht, Farben, Strich und Bildausschnitt bleiben exakt gleich. Hintergrund rein weiß. Dateiname: `[songwriter]_[idle]_1.png`.
+> Bearbeite das angehängte Bild: Ändere **nur** [setze Lauscher eine dunkelgrüne Strickmütze auf und binde ihm ein rostrotes Halstuch um]. Pose, Gesicht, Farben, Strich und Bildausschnitt bleiben exakt gleich. Hintergrund transparent (PNG mit Alphakanal). Dateiname: `[songwriter]_[idle]_1.png`.
 
 Tipp: Gemini kann Bilder gezielt bearbeiten. Für Looks ist das oft konsistenter als eine Neuzeichnung.
 
@@ -87,7 +103,7 @@ Häufige Abweichungen, auf die du achten solltest:
 - Ohren innen rosa statt Koralle
 - Konturen schwarz statt warm-dunkelbraun
 - Figur zu „3D“ oder glänzend
-- Schachbrett-Hintergrund statt Weiß
+- gemaltes Schachbrett statt echter Transparenz; durchsichtige Augen, Bauch oder Notenblätter
 - abgeschnittene Ohren, Füße oder Schwanzspitze
 - zu viele kleine Details, die bei 48 px verschwimmen
 

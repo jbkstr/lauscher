@@ -2,10 +2,11 @@
 """Baut samples/mascot-hd-bundle.js: scharfe Maskottchen-Posen für große Anzeigen (Startseite, Konto,
 Pausen-Erinnerung, Willkommen, Tagesrunde, Hausaufgaben).
 
-Quelle sind die Gemini-Originale (weißer Hintergrund, 1024–2048 px) in design/gemini-output/. Jedes Original
+Quelle sind die Gemini-Originale (1024–2048 px) in design/gemini-output/: ältere mit weißem Hintergrund (JPG/PNG),
+seit Nano Banana 3 auch PNGs mit echtem Alphakanal (dann wird der Alphakanal direkt übernommen). Jedes Original
 wird per Bildvergleich der passenden Pose in samples/mascot-bundle.js bzw. samples/mascot-metal-bundle.js
 zugeordnet. Daraus ergeben sich Stimmung, Standard/Metal und der Bildausschnitt (gleicher Rand wie die
-kleine Pose). Dann wird der weiße Hintergrund freigestellt, auf HD_SIZE px verkleinert und als WebP eingebettet.
+kleine Pose). Dann wird der weiße Hintergrund freigestellt (bzw. der Alphakanal übernommen), auf HD_SIZE px verkleinert und als WebP eingebettet.
 Die Farben werden pro Bild an die kleine Pose angeglichen (Gemini liefert hellere Ohren & Fell als der
 eingebaute Bestand), damit der Bär groß und klein gleich aussieht.
 Originale ohne passende Pose im Bundle werden übersprungen (erst per scripts/build-mascot-small.py add ins normale
@@ -47,6 +48,10 @@ HOLE_MIN_SHARE = 0.001     # automatisch (Abgleich mit der kleinen Pose) erst ab
 HOLE_MIN_WHITE = 248       # … und nur, wenn sie fast reinweiß ist (Buchseiten, Bauch sind dunkler). Kleinere Lücken: BACKGROUND_HOLES
 HOLE_AUTO_SHARE = 0.001    # ohne kleine Pose als Vorbild (neue Posen): ab 0,1 % freistellen (Lücken in Pokal-Henkeln, Gitarrenständer)
 HOLE_SEARCH = 0.01         # BACKGROUND_HOLES: Suchradius um den Punkt, in Bildbreiten
+ALPHA_MIN_CLEAR = 0.05     # PNG mit Alphakanal gilt als echt transparent, wenn ≥ 5 % des Bildes durchsichtig sind …
+ALPHA_MAX_EDGE = 64        # … und der Bildrand im Mittel fast durchsichtig ist (sonst: weißer Hintergrund wie bisher)
+ALPHA_FLOOR = 8            # Deckkraft darunter (Rauschen, Hauch-Schatten) wird ganz durchsichtig
+WHITE_EDGE_MIN = 0.9       # Warnung, wenn weniger als 90 % des Bildrands weiß sind (gemaltes Schachbrett, Schatten, Rahmen)
 # Einzeln geprüfte Lücken, durch die im Original der weiße Hintergrund scheint (zwischen Arm und Körper, Kabel-
 # und Ständer-Schlaufen, Stuhlbeine …). Sie werden immer durchsichtig – auch wenn die kleine Pose dort noch weiß ist
 # (dann per scripts/build-mascot-small.py fix-holes nachziehen) oder die Fläche klein bzw. nicht ganz reinweiß ist.
@@ -142,6 +147,39 @@ def pose_thumb(uri: str):
     return thumb(bg.convert("RGB").crop(bbox)), fill
 
 
+def has_real_alpha(im: Image.Image) -> bool:
+    """True, wenn das Bild einen echten durchsichtigen Hintergrund hat (Gemini Nano Banana 3). Ein Alphakanal, der
+    überall deckt (PNG mit weißem Hintergrund), oder ein gemaltes Transparenz-Schachbrett zählt nicht."""
+    if im.mode not in ("RGBA", "LA", "PA") and not (im.mode == "P" and "transparency" in im.info):
+        return False
+    a = im.convert("RGBA").getchannel("A")
+    small = a.resize((256, 256), Image.BOX)
+    clear = sum(small.histogram()[:16]) / (256 * 256)
+    edge = [small.getpixel((i, j)) for i in range(256) for j in (0, 255)] + [small.getpixel((j, i)) for i in range(256) for j in (0, 255)]
+    return clear >= ALPHA_MIN_CLEAR and sum(edge) / len(edge) <= ALPHA_MAX_EDGE
+
+
+def load_original(path: Path) -> Image.Image:
+    """Gemini-Original laden: RGBA bei echtem Alphakanal, sonst RGB (weißer Hintergrund). Unter voll durchsichtigen
+    Pixeln steht danach Weiß wie bei den weißen Originalen, damit beim Verkleinern keine fremde Farbe einblutet."""
+    im = ImageOps.exif_transpose(Image.open(path))
+    if not has_real_alpha(im):
+        return im.convert("RGB")
+    im = im.convert("RGBA")
+    out = Image.new("RGBA", im.size, (255, 255, 255, 0))
+    out.paste(im, mask=im.getchannel("A").point(lambda a: 255 if a else 0))
+    return out
+
+
+def on_white(im: Image.Image) -> Image.Image:
+    """Original als RGB auf weißem Grund (für Bildvergleich & Vorschau)."""
+    if im.mode != "RGBA":
+        return im.convert("RGB")
+    bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
+    bg.alpha_composite(im)
+    return bg.convert("RGB")
+
+
 def remove_corner_watermark(alpha: Image.Image, corner: float = 0.86) -> None:
     """Entfernt freistehende Inseln ganz in der Ecke unten rechts (sichtbares Gemini-Wasserzeichen).
     Kleine Inseln anderswo (Noten, Funken) bleiben erhalten."""
@@ -205,7 +243,15 @@ def cutout(im: Image.Image, hole_is_background=None, background_points=None, lab
     Eingeschlossene reinweiße Flächen werden ebenfalls durchsichtig, wenn hole_is_background(mitte, figur_bbox)
     zustimmt (HD: dort ist auch die kleine Pose durchsichtig); ohne Prüffunktion ab HOLE_AUTO_SHARE Bildanteil.
     background_points(figur_bbox) liefert Punkte in Original-Pixeln (aus BACKGROUND_HOLES): Die weiße Fläche dort
-    wird immer durchsichtig."""
+    wird immer durchsichtig.
+    Originale mit echtem Alphakanal (RGBA aus load_original) brauchen das alles nicht: Ihr Alphakanal wird übernommen,
+    nur Rauschen und das Wasserzeichen unten rechts fallen weg."""
+    if im.mode == "RGBA":
+        alpha = im.getchannel("A").point(lambda a: 0 if a < ALPHA_FLOOR else a)
+        remove_corner_watermark(alpha)
+        if background_points and background_points(alpha_bbox(alpha)):
+            print(f"  Hinweis: {label} hat echten Alphakanal – BACKGROUND_HOLES-Punkte werden nicht gebraucht.")
+        return alpha
     w, h = im.size
     mn = ImageChops.darker(ImageChops.darker(im.getchannel("R"), im.getchannel("G")), im.getchannel("B"))
     cand = mn.point(lambda v: 255 if v >= 232 else 0)
@@ -213,6 +259,9 @@ def cutout(im: Image.Image, hole_is_background=None, background_points=None, lab
     for p in seeds:
         if cand.getpixel(p) == 255:
             ImageDraw.floodfill(cand, p, 128)
+    edge = [cand.getpixel(p) for p in seeds]
+    if sum(1 for v in edge if v == 128) < WHITE_EDGE_MIN * len(edge):
+        print(f"  Warnung: {label or 'Bild'} – Bildrand nicht durchgehend weiß (Schachbrett, Schatten, Rahmen?). Ergebnis prüfen.")
     alpha = cand.point(lambda v: 0 if v == 128 else 255)
     remove_corner_watermark(alpha)
     bbox = alpha_bbox(alpha)
@@ -382,7 +431,7 @@ def match_originals(src: Path, poses):
     for f in files:
         if f in used_files or TEMPLATE_RE.match(f.stem):
             continue
-        im = ImageOps.exif_transpose(Image.open(f)).convert("RGB")
+        im = on_white(load_original(f))
         prev = im.copy()
         prev.thumbnail((512, 512))
         mask = ImageOps.invert(prev.convert("L")).point(lambda v: 255 if v > 28 else 0)
@@ -428,7 +477,7 @@ def main():
     total = 0
     for key in sorted(best, key=lambda k: (k[0], MOODS.index(k[1]), k[2])):
         e = best[key]
-        im = ImageOps.exif_transpose(Image.open(e["file"])).convert("RGB")
+        im = load_original(e["file"])
         name = template_name(e["pool"], e["mood"], e["idx"])
         webp = render_hd(im, e["fill"], pose_image(e["uri"]), name=name)
         total += len(webp)

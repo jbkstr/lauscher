@@ -58,11 +58,21 @@ Die App wählt das Bild nach Stimmung. Pro Stimmung gibt es mehrere Varianten, d
 | `break` | Pausen-Erinnerung | Tasse Tee, schlafen, Meditation, auf Kissen liegen |
 | `logo` | Brustbild (Kopf + Schultern), frontal | ruhiges Lächeln, symmetrisch |
 
+**Geplante zusätzliche Stimmungen** (erscheinen erst, wenn sie in der App eingebaut sind; gleiche technische Vorgaben wie oben):
+
+| Schlüssel | Wann sichtbar | Körpersprache |
+|---|---|---|
+| `celebrate` | Meilenstein, Lernpfad-Etappe, Wochenziel geschafft | größer als `happy`: hält Pokal oder Orden hoch, Noten-Konfetti, stolz |
+| `encourage` | nach mehreren falschen Antworten hintereinander | warmes Lächeln, sanfter Daumen hoch, „Kopf hoch, das wird“ |
+| `singing` | Nachsing-Übungen, Einsingen | Mund offen beim Singen, Pfote auf der Brust oder ausgebreitet, Augen halb zu |
+| `pointing` | Tutorials, Willkommen, Hinweise | zeigt mit ausgestrecktem Arm zur Seite bzw. nach oben, Blick in dieselbe Richtung |
+| `empty` | leere Listen (noch keine Prüfung, keine Hausaufgaben) | sitzt geduldig neben einem leeren Notenpult oder hält ein leeres Notenblatt |
+
 ### 2.4 Technische Vorgaben für jedes Maskottchen-Bild
 
 1. **Format quadratisch 1:1**, gern 1024 × 1024 px. In der App wird es später auf ca. 168 px verkleinert.
 2. **Ganzkörper, nichts abgeschnitten** (Ohrspitzen, Schwanz, Füße). Figur mittig, füllt etwa 85–90 % der Höhe.
-3. **Hintergrund: einfarbig reines Weiß `#FFFFFF`**, ohne Boden, Schlagschatten, Papiertextur, Rahmen oder Vignette. Kleine Bodenelemente wie ein Kissen oder eine Matte sind erlaubt, wenn sie zur Pose gehören. *Kein* imitiertes Transparenz-Schachbrett. Freigestellt wird später automatisch.
+3. **Hintergrund: echt transparent** (PNG mit Alphakanal), ohne Boden, Schlagschatten, Papiertextur, Rahmen oder Vignette. Auch eingeschlossene Lücken (zwischen Arm und Körper, in Kabel- oder Ständer-Schlaufen, in Pokal-Henkeln) sind durchsichtig. Augenweiß, Bauch, Notenblätter, Buchseiten und Glas bleiben voll deckend. Kleine Bodenelemente wie ein Kissen oder eine Matte sind erlaubt, wenn sie zur Pose gehören. *Nie* ein gemaltes Transparenz-Schachbrett. Ersatzweise geht ein einfarbig reinweißer Hintergrund `#FFFFFF`, den die App beim Einbau automatisch freistellt.
 4. **Lesbar bei 48 px:** klare Silhouette, deutlicher Gesichtsausdruck, höchstens 1–2 Props, Props groß und einfach.
 5. **Oben rechts Platz lassen:** Bei `listening`, `question` und `awaiting` blendet die App im oberen rechten Viertel eigene Symbole ein (Schallwellen, „?“, Sprechblase). Dort keine wichtigen Bildteile.
 6. **Unten rechts frei:** Gemini setzt je nach Abo ein kleines sichtbares Wasserzeichen unten rechts. Die Figur sollte dort nicht hinreichen, damit es beim Freistellen wegfällt.
@@ -121,7 +131,7 @@ Die App nutzt **Andika** (rund, sehr gut lesbar). Für Bilder ist das egal, weil
 
 Immer im Tusche-/Aquarell-Stil, mit Lauscher als Hauptfigur oder als kleiner Gast:
 
-- **Neue Varianten** der 8 Grundstimmungen (z. B. mehr `awaiting`- und `question`-Posen; dort gibt es bisher nur 4)
+- **Neue Varianten** der 8 Grundstimmungen (am meisten fehlen `listening` und `break`, siehe `task-prompts.md`)
 - **Meilenstein-Momente** (Lauscher feiert, bekommt einen Orden, steht auf einer kleinen Bühne)
 - **Bonus-Theme-Enthüllung** (Lauscher im Konzertsaal; Lauscher unter dem Mitternachts-Sternenhimmel)
 - **Onboarding/Willkommen** (Lauscher winkt, hält eine Notenrolle, zeigt auf etwas)
@@ -135,7 +145,7 @@ Für Szenen mit Hintergrund gilt: Hintergrund ebenfalls im Aquarell-Stil, sehr z
 - [ ] Ist es eindeutig **derselbe Waschbär** (Maske, Koralle-Ohren, geringelter Schwanz, creme Bauch)?
 - [ ] Tusche-Kontur warm-dunkelbraun und leicht unregelmäßig, Aquarell-Füllung, keine 3D-/Vektor-Optik?
 - [ ] Ganzkörper, nichts abgeschnitten, quadratisch, mittig?
-- [ ] Rein weißer, leerer Hintergrund ohne Schatten oder Schachbrett?
+- [ ] Echt transparenter Hintergrund (auch in Lücken), ohne Schatten und ohne gemaltes Schachbrett? Helle Teile der Figur (Augenweiß, Bauch, Notenblatt) deckend?
 - [ ] Bei 48 px noch erkennbar (Gesicht, Geste, Prop)?
 - [ ] Oben rechts und unten rechts genug frei?
 - [ ] Kein Text, keine Logos, keine Markeninstrumente?

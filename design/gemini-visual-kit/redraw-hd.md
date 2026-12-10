@@ -64,7 +64,7 @@ Ab der zweiten Pose im selben Chat reicht: Vorlage anhängen und „Gleiche Aufg
 >
 > Übernimm **exakt**: Körperhaltung, Kopfneigung, Blickrichtung, Gesichtsausdruck (Augen offen/zu, Mund), Haltung von Pfoten, Ohren und Schwanz sowie alle Gegenstände und ihre Farben. Nichts hinzufügen, nichts weglassen, nichts umgestalten – keine zusätzlichen Noten, Funken, Schatten oder Requisiten.
 >
-> Linien, Fellstruktur und Farben sollen so sauber und detailliert sein wie im **zweiten** Bild (Qualitätsreferenz). Ganzer Körper, nichts abgeschnitten, rein weißer Hintergrund (#FFFFFF) ohne Boden und ohne Schatten, Figur mittig mit etwas Rand. Quadratisch, mindestens 1024 × 1024 px.
+> Linien, Fellstruktur und Farben sollen so sauber und detailliert sein wie im **zweiten** Bild (Qualitätsreferenz). Ganzer Körper, nichts abgeschnitten, transparenter Hintergrund (PNG mit echtem Alphakanal, auch in Lücken zwischen Arm und Körper; kein gemaltes Schachbrett) ohne Boden und ohne Schatten, Figur mittig mit etwas Rand. Quadratisch, mindestens 1024 × 1024 px.
 >
 > Dateiname: `hd_standard_[break_01].png`
 
@@ -112,7 +112,7 @@ Das zweistufige Vorgehen hält den Rest am zuverlässigsten stabil, weil Gemini 
 - [ ] **Augen** (nur bei Knopfaugen-Posen): weißer Rand, braune Iris, zwei Glanzpunkte, **beide Augen gleich groß** und gleicher Blick wie in der Vorlage; nicht größer als in `eye_reference.jpg` (sonst wirkt er wie ein anderes Tier)
 - [ ] **Gleiche Gegenstände** (Stimmgabel, Kissen, Gitarre, Kopfhörer …) und keine neuen
 - [ ] Ganzer Körper, Ohren, Füße und Schwanzspitze vollständig
-- [ ] Hintergrund **rein weiß**, kein Schachbrettmuster, kein Bodenschatten
+- [ ] Hintergrund **echt transparent** (ersatzweise rein weiß), kein gemaltes Schachbrettmuster, kein Bodenschatten
 - [ ] Konturen warm-dunkelbraun, Ohren innen Koralle (nicht rosa), Augenmaske weich auslaufend
 - [ ] Mindestens 1024 px, scharf
 

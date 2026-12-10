@@ -6,11 +6,13 @@ Mit diesem Paket kann Gemini neue Bilder von Lauscher erstellen (neue Posen, Loo
 
 | Datei | Wofür |
 |---|---|
-| `lauscher-art-director/` | **Der Gemini-Skill**, als Ordner zum Hochladen. Enthält nur Formate, die Skills annehmen: `SKILL.md` (der Prompt mit Name und Beschreibung), `brand-style-guide.md` (Figur, Stil, Stimmungen, technische Vorgaben, Looks, Checkliste, Dateinamen) und `lauscher-references.pdf` (alle Referenzbilder, eine pro Seite, 19 Seiten). |
+| `lauscher-art-director/` | **Der Gemini-Skill**, als Ordner zum Hochladen. Enthält nur Formate, die Skills annehmen: `SKILL.md` (der Prompt mit Name und Beschreibung), `brand-style-guide.md` (Figur, Stil, Stimmungen, technische Vorgaben, Looks, Checkliste, Dateinamen) und `lauscher-references.pdf` (alle Referenzbilder, eine pro Seite, 22 Seiten). |
 | `task-prompts.md` | Fertige Prompts zum Kopieren: neue Varianten, neuer Look, Umziehen, Szenen, Nachbessern, Übergabe. Kann zusätzlich in den Skill, dann reicht im Chat z. B. „Mach Schritt 2a für den Look Studio“. |
-| `references/` | Die Referenzbilder aus der PDF als einzelne Bilddateien, **zum Anhängen im Chat**: Modellblatt, Übersichtsbögen, Farbpalette, App-Icon, Screenshots sowie die 8 Grundstimmungen (`ref_*.png`) und 5 Metal-Grundposen (`metal_ref_*.png`), 512 × 512 px auf Weiß. Weiß statt transparent, weil manche Bild-KIs Transparenz als Schwarz lesen. Aus 128–168 px hochgerechnet, daher etwas weich. |
-| `poses/standard/*.png`, `poses/metal/*.png` | Alle 67 Posen, so wie sie in der App stecken (transparent, 128–168 px) |
+| `references/` | Die Referenzbilder aus der PDF als einzelne Bilddateien, **zum Anhängen im Chat**: Modellblatt, Übersichtsbögen aller Posen, Abgabe-Probe (`delivery-check.png`), Farbpalette, App-Icon, Screenshots sowie die 8 Grundstimmungen (`ref_*.png`) und 7 Metal-Grundposen (`metal_ref_*.png`), 512 × 512 px auf Weiß. Weiß statt transparent, weil manche Bild-KIs angehängte Transparenz als Schwarz lesen. Aus den HD-Posen (384 px) gebaut, nur das Logo-Brustbild ist noch klein und daher weich. |
+| `poses/standard/*.jpg`, `poses/metal/*.jpg` | Alle Posen der App einzeln (512 px auf Weiß), benannt wie im Übersichtsbogen, z. B. `standard_listening_03.jpg` |
 | `redraw-hd.md` | **Anleitung: bestehende Posen in HD neu zeichnen lassen** (Vorlagen mit Namen in `design/gemini-redraw/templates/`, Prompt, Checkliste, Rückweg ins HD-Bundle). |
+
+**Aktualisieren:** `python3 scripts/build-gemini-references.py` baut PDF, `references/` und `poses/` aus den aktuellen HD-Posen neu (nach dem Einbau neuer Posen). Mit `--screens <ordner>` ersetzt es auch die Screenshots (`home-light.png`, `exercise-light.png`, `home-metal.png`, 390 × 844 @2x). Danach den Skill in Gemini per **Replace skill** neu hochladen.
 
 ## Einrichten (einmalig, ca. 2 Minuten)
 
@@ -43,17 +45,19 @@ Gemini hat Gems im November 2026 durch **Skills** ersetzt. Ein Skill ist ein Ord
 
 ## Gut zu wissen
 
-- **Echte Transparenz kann Gemini nicht.** Deshalb verlangt der Leitfaden einen rein weißen Hintergrund. Das Freistellen übernimmt Claude Code beim Einbauen. Erscheint ein Schachbrettmuster, das Bild neu anfordern.
+- **Transparenz:** Seit Nano Banana 3 erzeugt Gemini PNGs mit echtem Alphakanal. Der Leitfaden verlangt deshalb einen transparenten Hintergrund; das Build-Skript übernimmt den Alphakanal direkt (sauberere Kanten, Lücken zwischen Arm und Körper sind gleich richtig). Ältere bzw. weiße Bilder stellt es wie bisher frei. Ein **gemaltes** Schachbrettmuster (Grau-Weiß-Karos, die beim Öffnen in Vorschau deckend sind) ist keine Transparenz: Bild neu anfordern. Das Skript warnt in dem Fall auch.
+- **Herunterladen:** über den Download-Knopf als PNG, nicht per Kopieren oder Screenshot (dabei geht die Transparenz verloren).
 - **Wasserzeichen:** Je nach Abo setzt Gemini ein kleines sichtbares Symbol unten rechts. Deshalb soll die Figur dort nicht hinreichen; beim Freistellen fällt es weg. Zusätzlich steckt ein unsichtbares SynthID-Wasserzeichen im Bild, das stört nicht.
 - **Auflösung:** Gemini liefert meist ca. 1024 px. In der App werden die Bilder auf ca. 168 px verkleinert. Was bei 48 px nicht mehr erkennbar ist, bringt nichts.
 - Die Referenzbilder sind klein (128–168 px), weil es von den Posen keine größeren Originale im Repo gibt. Wie man sie in HD neu zeichnen lässt, steht in [redraw-hd.md](redraw-hd.md). Liegen die Originale noch irgendwo (z. B. in einem früheren Gemini- oder ChatGPT-Chat), sind sie als Anhang noch besser.
 
 ## Zurück ins Projekt
 
-1. Freigegebene Bilder herunterladen und nach dem Schema `<look>_<stimmung>_<nr>.png` benennen (siehe Leitfaden, Abschnitt 7).
-2. In einen Ordner legen, z. B. `design/gemini-output/2026-12-01/`.
+1. Freigegebene Bilder als PNG herunterladen und nach dem Schema `<look>_<stimmung>_<nr>.png` benennen (siehe Leitfaden, Abschnitt 7).
+2. In einen neuen Datumsordner im Haupt-Checkout legen, z. B. `design/gemini-output/2026-12-10/` (nicht ins Repo).
+   Neue Posen (keine Neuzeichnung bestehender) gern in einen Unterordner `Neu/`.
 3. Claude Code bitten, sie einzubauen. Dabei passiert:
-   - weißen Hintergrund freistellen, zuschneiden, auf 168 px verkleinern
+   - Alphakanal übernehmen (bzw. weißen Hintergrund freistellen), zuschneiden, Farben angleichen, auf 168 px verkleinern
    - neue Standard-Varianten in `samples/mascot-bundle.js` ergänzen
    - danach `python3 scripts/build-mascot-hd.py` laufen lassen: baut aus denselben Originalen die scharfen 384-px-Versionen (`samples/mascot-hd-bundle.js`) für große Anzeigen. Originale deshalb in `design/gemini-output/` aufheben.
    - für Looks ein eigenes Bundle anlegen (wie `samples/mascot-metal-bundle.js`) und das Look-System (`MASCOT_LOOKS_ENABLED`, siehe `docs/ideas.md`) darauf umstellen

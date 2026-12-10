@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageOps
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent.parent
 _spec = importlib.util.spec_from_file_location("build_mascot_hd", ROOT / "scripts" / "build-mascot-hd.py")
@@ -39,7 +39,7 @@ BUNDLES = {"standard": ROOT / "samples" / "mascot-bundle.js", "metal": ROOT / "s
 
 
 def render_small(im: Image.Image, ref: Image.Image = None, target=None, name: str = "", like_ref: bool = False) -> Image.Image:
-    """Original (weißer Hintergrund) → 168-px-Pose. ref: bisherige kleine Pose, target: Farbziel des Looks,
+    """Original (weißer Hintergrund oder echter Alphakanal) → 168-px-Pose. ref: bisherige kleine Pose, target: Farbziel des Looks,
     name: Posen-Name (hd_standard_idle_03) für die geprüften Lücken aus BACKGROUND_HOLES.
     like_ref: Figur so groß und so platziert wie in ref (wie das HD-Skript) statt Motiv mittig in MOTIF px."""
     def placement(bbox):
@@ -154,7 +154,7 @@ def look_target(look: str):
 
 
 def load_original(path: Path) -> Image.Image:
-    return ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    return hd.load_original(path)  # RGBA bei echtem Alphakanal, sonst RGB mit weißem Hintergrund
 
 
 # ---------- Bundle bearbeiten ----------
