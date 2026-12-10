@@ -2442,7 +2442,7 @@ function completeMelodyFreeSlot(ex, currentSlotIdx, triggerEl, options = {}) {
 
   const isLast = currentSlotIdx >= tot - 1;
   if (!isLast) {
-    spawnJuiceBurst(triggerEl || keyToMark, { intensity: "micro", originY: "20%", inputPoint: resolvedPoint });
+    triggerStepResonance(triggerEl || keyToMark);
     ex.melodyStep = currentSlotIdx + 1;
     const nextIdx = ex.melodyStep;
     syncMelodySlotCardUI(ex, nextIdx);
@@ -2454,7 +2454,7 @@ function completeMelodyFreeSlot(ex, currentSlotIdx, triggerEl, options = {}) {
     if (!state.isPlaying) {
       setCentralStageMode("stage-playing");
       updateStageMascot("happy");
-      triggerMascotHappyHop();
+      triggerMascotNod();
       document.getElementById("stageSubtext").textContent = tf("TON {n} RICHTIG", "NOTE {n} CORRECT", { n: currentSlotIdx + 1 });
       const solvedMain = ex.melodyStyle === "dictation"
         ? `${getSolfegeDisplayLabel(slot.syllable)} · ${getLocalizedMelodyRhythmValue(slot.rhythmKey).short}`

@@ -1,5 +1,5 @@
 /**
- * Lauscher • Feste Übungshöhe (fitExerciseLayout), Streak, Music-Juice & zentrale Bühne/Maskottchen
+ * Lauscher • Feste Übungshöhe (fitExerciseLayout), Streak, Erfolgs-Resonanz & zentrale Bühne/Maskottchen
  */
 
 // ---------- FESTE ÜBUNGSHÖHE ----------
@@ -689,57 +689,6 @@ function recordExerciseStreakSuccess(ex) {
   };
 }
 
-const MUSIC_JUICE_SVGS = {
-  // Violinschlüssel (G-Schlüssel)
-  treble: `<svg viewBox="0 0 28 36" fill="none" aria-hidden="true"><path d="M15.8 25.5 C19.5 25.2 21.5 22.4 21 19 C20.4 15.5 17.2 14.3 14.3 15.4 C11.5 16.5 10.6 19.5 12.2 21.6 C13.2 22.9 14.9 23.2 16.1 22.4" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8 25.5 C10.4 25.6 7.5 22.3 7.8 17.9 C8.2 13.2 13.5 10.5 16.6 7 C18.1 5.3 18.2 3.3 16.5 3.1 C14.8 2.9 14 4.8 14.2 7.5 L15.1 29.2 C15.2 31.6 13.6 33.2 11.4 33 C10.2 32.9 9.5 32.2 9.4 31.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10.2" cy="30.8" r="2.1" fill="currentColor"/></svg>`,
-  // Bassschlüssel (F-Schlüssel)
-  bass: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="6.6" cy="9.2" r="2.4" fill="currentColor"/><path d="M6.8 9.2 C6.5 5.4 10.2 4 13.4 4.8 C16.8 5.6 17.8 9.5 15.8 13.2 C13.9 16.6 9.8 18.6 5.8 19.8" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><circle cx="19.8" cy="7.6" r="1.5" fill="currentColor"/><circle cx="19.8" cy="12.6" r="1.5" fill="currentColor"/></svg>`,
-  // C-Schlüssel (Alt-/Tenorschlüssel)
-  alto: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><line x1="5.2" y1="3.8" x2="5.2" y2="20.2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><line x1="8.6" y1="3.8" x2="8.6" y2="20.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M9.6 4.8 C15 4.3 18.2 6.6 17.4 9.3 C16.7 11.1 13.2 11.8 10.4 12 C13.2 12.2 16.7 12.9 17.4 14.7 C18.2 17.4 15 19.7 9.6 19.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="14.6" cy="7.6" r="1.15" fill="currentColor"/><circle cx="14.6" cy="16.4" r="1.15" fill="currentColor"/></svg>`,
-  // Viertelnote
-  quarter: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="9.4" cy="18.2" rx="4.2" ry="2.9" transform="rotate(-22 9.4 18.2)" fill="currentColor"/><line x1="12.9" y1="17.2" x2="12.9" y2="4.2" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></svg>`,
-  // Halbe Note
-  half: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="9.4" cy="18.2" rx="4.1" ry="2.8" transform="rotate(-22 9.4 18.2)" stroke="currentColor" stroke-width="2.2"/><line x1="13" y1="17.2" x2="13" y2="4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-  // Achtelnote
-  eighth: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="8.5" cy="18.2" rx="4" ry="2.8" transform="rotate(-22 8.5 18.2)" fill="currentColor"/><line x1="11.9" y1="17.2" x2="11.9" y2="4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11.9 4.2 C16.5 6.6 18.6 9.8 16.6 13.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-  // Balken-Achtelpaar
-  beamed: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="6.2" cy="18.6" rx="3.4" ry="2.4" transform="rotate(-20 6.2 18.6)" fill="currentColor"/><line x1="9.1" y1="18" x2="9.1" y2="6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><ellipse cx="16.8" cy="16.6" rx="3.4" ry="2.4" transform="rotate(-20 16.8 16.6)" fill="currentColor"/><line x1="19.7" y1="16" x2="19.7" y2="4.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><line x1="9.1" y1="6.2" x2="19.7" y2="4.2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>`,
-  // Sechzehntelnote
-  sixteenth: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="8.5" cy="18.5" rx="3.9" ry="2.7" transform="rotate(-22 8.5 18.5)" fill="currentColor"/><line x1="11.8" y1="17.6" x2="11.8" y2="3.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11.8 3.8 C16.3 5.8 18.2 8.3 16.4 11.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M11.8 8.3 C16.3 10.3 18.2 12.8 16.4 15.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>`
-};
-
-const JUICE_SYMBOL_ROTATION = ["treble", "beamed", "bass", "quarter", "alto", "eighth", "sixteenth", "half"];
-// Themes können die Partikelfarben über --juice-1 … --juice-4 überschreiben (z. B. Bonus-Themes)
-const JUICE_THEME_COLORS = [
-  "var(--juice-1, var(--sage-strong))",
-  "var(--juice-2, var(--lilac-strong))",
-  "var(--juice-3, var(--status-ok))",
-  "var(--juice-4, var(--raccoon-dark))"
-];
-
-const JUICE_PARTICLE_PRESETS = {
-  micro: [
-    { x: -17, y: -26, rot: -12, delay: 0,  size: 14 },
-    { x: 0,   y: -32, rot: 0,   delay: 35, size: 17 },
-    { x: 18,  y: -25, rot: 12,  delay: 65, size: 14 }
-  ],
-  standard: [
-    { x: -24, y: -32, rot: -14, delay: 0,  size: 17 },
-    { x: -10, y: -40, rot: -8,  delay: 30, size: 19 },
-    { x: 12,  y: -39, rot: 10,  delay: 50, size: 18 },
-    { x: 26,  y: -29, rot: 14,  delay: 75, size: 17 },
-    { x: 2,   y: -28, rot: 4,   delay: 95, size: 15 }
-  ],
-  stage: [
-    { x: -45, y: -26, rot: -14, delay: 0,  size: 18 },
-    { x: -21, y: -42, rot: -10, delay: 35, size: 20 },
-    { x: 0,   y: -45, rot: 2,   delay: 55, size: 19 },
-    { x: 24,  y: -41, rot: 12,  delay: 75, size: 20 },
-    { x: 46,  y: -25, rot: 15,  delay: 95, size: 18 }
-  ]
-};
-
-let juiceBurstSeq = 0;
 let lastPointerInputPoint = null;
 let globalPointerTrackerBound = false;
 
@@ -800,35 +749,7 @@ function bindGlobalPointerInputTracker() {
   }, { capture: true, passive: true });
 }
 
-function resolveJuiceOrigin(hostEl, options = {}) {
-  const fallbackX = options.originX || "50%";
-  const fallbackY = options.originY || "26%";
-  const pt = resolveInputPointFromOptions(options);
-  if (!pt || !hostEl || typeof hostEl.getBoundingClientRect !== "function") {
-    return { originX: fallbackX, originY: fallbackY };
-  }
-  const rect = hostEl.getBoundingClientRect();
-  if (!rect || !(rect.width > 0) || !(rect.height > 0)) {
-    return { originX: fallbackX, originY: fallbackY };
-  }
-  const tol = options.containTolerancePx ?? 16;
-  const inBounds =
-    pt.x >= rect.left - tol &&
-    pt.x <= rect.right + tol &&
-    pt.y >= rect.top - tol &&
-    pt.y <= rect.bottom + tol;
-  if (!inBounds && !options.allowOutsideHost) {
-    return { originX: fallbackX, originY: fallbackY };
-  }
-  const relX = Math.max(0, Math.min(rect.width, pt.x - rect.left));
-  const relY = Math.max(0, Math.min(rect.height, pt.y - rect.top));
-  return {
-    originX: `${relX.toFixed(1)}px`,
-    originY: `${relY.toFixed(1)}px`
-  };
-}
-
-function shouldAnimateJuice() {
+function shouldAnimateCelebration() {
   if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
     try {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
@@ -837,88 +758,45 @@ function shouldAnimateJuice() {
   return true;
 }
 
-// Gesamtgröße der Erfolgs-Animation (Symbolgröße & Flugweite), 1 = ursprüngliche Presets (+15 % gegenüber 1.2)
-const JUICE_BURST_SCALE = 1.38;
-
-function spawnJuiceBurst(hostEl, options = {}) {
-  bindGlobalPointerInputTracker();
-  if (!hostEl || typeof hostEl.appendChild !== "function" || typeof document?.createElement !== "function") return;
-  if (!shouldAnimateJuice()) return;
-  if (typeof hostEl.querySelectorAll === "function") {
-    hostEl.querySelectorAll(".juice-particle").forEach(prev => {
-      if (typeof prev.remove === "function") prev.remove();
-      else if (prev.parentNode?.removeChild) prev.parentNode.removeChild(prev);
-    });
-  }
-  const specs = JUICE_PARTICLE_PRESETS[options.intensity || "standard"] || JUICE_PARTICLE_PRESETS.standard;
-  const { originX, originY } = resolveJuiceOrigin(hostEl, options);
-  const seqOffset = juiceBurstSeq;
-  juiceBurstSeq = (juiceBurstSeq + 1) % JUICE_SYMBOL_ROTATION.length;
-
-  specs.forEach((spec, idx) => {
-    const symbolKey = JUICE_SYMBOL_ROTATION[(seqOffset + idx) % JUICE_SYMBOL_ROTATION.length];
-    const color = JUICE_THEME_COLORS[(seqOffset + idx) % JUICE_THEME_COLORS.length];
-    const p = document.createElement("span");
-    p.className = "juice-particle is-symbol";
-    p.dataset.musicSymbol = symbolKey;
-    p.innerHTML = MUSIC_JUICE_SVGS[symbolKey];
-    p.setAttribute("aria-hidden", "true");
-    p.style.setProperty("--jx0", originX);
-    p.style.setProperty("--jy0", originY);
-    p.style.setProperty("--jx", `${Math.round(spec.x * JUICE_BURST_SCALE)}px`);
-    p.style.setProperty("--jy", `${Math.round(spec.y * JUICE_BURST_SCALE)}px`);
-    p.style.setProperty("--jr", `${spec.rot}deg`);
-    p.style.setProperty("--jdelay", `${spec.delay}ms`);
-    p.style.setProperty("--jsize", `${Math.round(spec.size * JUICE_BURST_SCALE)}px`);
-    p.style.color = color;
-    p.addEventListener?.("animationend", () => {
-      if (typeof p.remove === "function") p.remove();
-      else if (p.parentNode?.removeChild) p.parentNode.removeChild(p);
-    });
-    hostEl.appendChild(p);
-  });
+/** Lauschebär-Sticker nickt kurz (nach dem Wechsel auf die fröhliche Pose). */
+function triggerMascotNod() {
+  if (!shouldAnimateCelebration()) return;
+  playMascotFxNod(document.getElementById("stageMascotWrap"), 200);
 }
 
-function triggerMascotHappyHop() {
-  if (!shouldAnimateJuice()) return;
-  const wrap = document.getElementById("stageMascotWrap");
-  if (!wrap) return;
-  if (!wrap._hopAnimBound) {
-    wrap._hopAnimBound = true;
-    wrap.addEventListener?.("animationend", () => wrap.classList.remove("mascot-happy-hop"));
-  }
-  wrap.classList.remove("mascot-happy-hop");
-  void wrap.offsetWidth;
-  wrap.classList.add("mascot-happy-hop");
+/** Teilschritt richtig (Melodie-Ton, Rhythmus-Schlag): ein einzelner Resonanz-Ring um die Antwort. */
+function triggerStepResonance(anchorEl) {
+  if (!shouldAnimateCelebration()) return;
+  playMascotFxResonance(anchorEl, null, { rings: 1 });
 }
 
+/**
+ * Richtige Antwort – Erfolg „Resonanz“ (Mockup „Lauscher-Effekte im Takt“, Dez. 2026): Die getippte Antwort
+ * schwingt nach wie eine gezupfte Saite, die Bühne hellt sich von unten auf, Lauschebär nickt.
+ * Ab 3 in Folge zwei Ringe, bei Serien-Meilensteinen ab 5 schwingt zusätzlich die Bühnenkarte.
+ * .stage-celebrate bleibt für die Signaturen der Bonus-Themes (Konzertsaal, Mitternacht, Analog-Studio, Klangkosmos).
+ */
 function triggerCelebrationFeedback(anchorEl, options = {}) {
-  if (!shouldAnimateJuice()) return;
-  const resolvedPoint = resolveInputPointFromOptions(options);
+  if (!shouldAnimateCelebration()) return;
   const stage = document.getElementById("centralStageCard");
   if (stage) {
-    if (!stage._celebrateAnimBound) {
-      stage._celebrateAnimBound = true;
-      stage.addEventListener?.("animationend", () => stage.classList.remove("stage-celebrate"));
-    }
+    clearTimeout(stage._celebrateTimer);
     stage.classList.remove("stage-celebrate");
     void stage.offsetWidth;
     stage.classList.add("stage-celebrate");
+    stage._celebrateTimer = setTimeout(() => stage.classList.remove("stage-celebrate"), 800);
   }
-  triggerMascotHappyHop();
-  if (anchorEl && !options.skipAnchorBurst) {
-    spawnJuiceBurst(anchorEl, { intensity: "standard", originY: "24%", inputPoint: resolvedPoint });
-  }
-  if (options.isMilestone || options.stageBurst || !anchorEl) {
-    const burstLayer = document.getElementById("stageBurstLayer");
-    spawnJuiceBurst(burstLayer, { intensity: "stage", originX: "50%", originY: "28%", inputPoint: resolvedPoint });
-  }
+  const streak = state?.streakState?.count || 0;
+  playMascotFxResonance(options.skipAnchorBurst ? null : anchorEl, stage, {
+    rings: streak >= 3 ? 2 : 1,
+    stageRing: Boolean(options.isMilestone) && streak >= 5
+  });
+  triggerMascotNod();
 }
 
 function updateStageMascot(mood, options = null) {
   const wrap = document.getElementById("stageMascotWrap");
   if (!wrap) return;
-  if (mood !== "happy") wrap.classList.remove("mascot-happy-hop");
   rotateMascotSlot(wrap, mood, false, {
     slot: "stage",
     keepIfSameMood: true,

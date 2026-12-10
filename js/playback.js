@@ -296,7 +296,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
   }
 
   if (!isLast) {
-    spawnJuiceBurst(btnElement, { intensity: "micro", inputPoint: capturedInputPoint });
+    triggerStepResonance(btnElement);
     ex.rhythmStep = currentIdx + 1;
     ex.targetIndex = ex.rhythmStep;
     ex.targetItem = ex.rhythmSlots[ex.rhythmStep].cell;
@@ -327,7 +327,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
     if (!state.isPlaying) {
       setCentralStageMode("stage-playing");
       updateStageMascot("happy");
-      triggerMascotHappyHop();
+      triggerMascotNod();
       document.getElementById("stageSubtext").textContent = tf("SCHLAG {n} RICHTIG", "BEAT {n} CORRECT", { n: currentIdx + 1 });
       document.getElementById("stageMainText").textContent = slot.cell.short;
       document.getElementById("stageFunctionText").textContent = tf("Jetzt gesucht: Schlag {n} von 4", "Next target: Beat {n} of 4", { n: nextIdx + 1 });

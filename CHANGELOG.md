@@ -8,6 +8,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - **20 new Lauscher poses**: more variety while you listen (lying on his tummy, a paw cupped behind the ear, headphones, conducting along), after right answers (clapping, fist pump, a little dance, a high five), after wrong ones (an encouraging “oops”, a puzzled look at the sheet music, a cheerful shrug), on breaks (stretching, watering a plant, munching an apple), while waiting and while thinking.
 
 **Improved**
+- **Hand-drawn touches around Lauscher**: the little signs next to Lauscher now look like part of the drawing instead of stickers on top. On the start screen and home page, notes float into his ear. While a task plays, ink arcs draw on next to the listening ear. A question gets a drawn question mark. Waiting and happy poses speak for themselves, and the waiting pose now just breathes calmly instead of wobbling.
+- **Calmer success feedback**: instead of flying confetti notes, a right answer makes the tapped tile resonate like a plucked string. The stage brightens softly from below and Lauscher gives a short nod. Streaks add a second ring, and streak milestones make the whole stage resonate.
+- The start screen bear lands more gently.
 - One cheering pose whose proportions did not quite match the others has been removed.
 
 ## 0.39.1-beta (Build 55) – 2026-12-10

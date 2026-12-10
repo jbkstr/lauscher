@@ -4587,6 +4587,7 @@ button.practice-cal-day {
 }
 
 .stage-mascot {
+  position: relative;
   width: 40px;
   height: 40px;
   flex-shrink: 0;
@@ -4649,13 +4650,15 @@ button.practice-cal-day {
   transform: rotate(-8deg) scale(1.08);
 }
 
+/* Warten auf die Antwort: kein Zeichen, nur ruhiges Atmen (Takt H2 × 4, vom Fuß aus) */
 .stage-awaiting .stage-mascot {
-  animation: awaitingBob 2.6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  animation: awaitingBreath 3.84s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
-@keyframes awaitingBob {
-  0%, 100% { transform: translateY(0) rotate(0deg) scale(1.05); }
-  50% { transform: translateY(-2.5px) rotate(2deg) scale(1.08); }
+@keyframes awaitingBreath {
+  0%, 100% { transform: scale(1.05); }
+  50% { transform: scale(1.05, 1.071); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4693,6 +4696,12 @@ button.practice-cal-day {
   --stage-sticker-shadow-y: 2.4px;
   --stage-sticker-shadow-blur: 3.2px;
   rotate: -8deg;
+}
+
+/* Stanzkante nur ums Bild: die gezeichneten Zeichen (.mascot-fx, js/mascot-fx.js) liegen frei darüber */
+#centralStageCard:not(.is-soundstage) > .stage-mascot > :not(.mascot-fx),
+#warmupStageCard > .stage-mascot > :not(.mascot-fx),
+#stageMascotWrap.is-landscape-docked > :not(.mascot-fx) {
   filter:
     drop-shadow(var(--stage-sticker-edge-w) 0 0 var(--stage-sticker-edge))
     drop-shadow(calc(var(--stage-sticker-edge-w) * -1) 0 0 var(--stage-sticker-edge))
@@ -6304,8 +6313,8 @@ button.practice-cal-day {
   align-items: center;
 }
 
-/* Lauschebär frei und groß (HD-Pose aus samples/mascot-splash-bundle.js, 576 px) mit Bodenschatten
-   und Schallwellen neben dem lauschenden Ohr (Lage je Pose über --splash-wave-x/-y). */
+/* Lauschebär frei und groß (HD-Pose aus samples/mascot-splash-bundle.js, 576 px) mit Bodenschatten;
+   Noten fliegen ins lauschende Ohr (renderSplashMascotFx, js/mascot-fx.js, Lage je Pose über wave in SPLASH_POSES). */
 .splash-mascot-stage {
   --splash-mascot-size: 200px;
   --splash-mascot-size: min(260px, 64vw, 42vh);
@@ -6340,7 +6349,7 @@ button.practice-cal-day {
   width: 100%;
   height: 100%;
   transform-origin: 50% 100%;
-  animation: splashMascotIn 0.7s cubic-bezier(0.22, 1.28, 0.36, 1) both;
+  animation: splashMascotIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Rückfall ohne HD-Datei: kleine Pose nicht unscharf aufblasen */
@@ -6353,7 +6362,7 @@ button.practice-cal-day {
 }
 
 /* Posen aus getMascotSVG (z. B. Begrüßungsschritt) füllen die Bühne wie das Bild.
-   Nur diese SVGs (data-mascot-mood), nicht die Schallwellen (.splash-waves), die sonst bühnengroß würden. */
+   Nur diese SVGs (data-mascot-mood), nicht die Zeichen-Ebene (.mascot-fx). */
 .splash-mascot > svg[data-mascot-mood] {
   display: block;
   width: 100%;
@@ -6368,32 +6377,6 @@ button.practice-cal-day {
   user-select: none;
   -webkit-user-drag: none;
   transform-origin: 50% 100%;
-  /* „Lauschen“: kurzes Neigen zum Ohr, nachdem der Bär gelandet ist */
-  animation: splashMascotListen 0.9s ease-in-out 0.55s both;
-}
-
-.splash-waves {
-  position: absolute;
-  left: var(--splash-wave-x, 80%);
-  top: var(--splash-wave-y, 18%);
-  width: 14%;
-  height: auto;
-  transform: translate(-30%, -50%);
-  overflow: visible;
-  pointer-events: none;
-}
-
-.splash-wave {
-  stroke: var(--sage-strong, #2E6F4E);
-  opacity: 0;
-}
-
-.splash-wave-1 {
-  animation: splashWaveIn 0.48s ease-out 0.5s forwards;
-}
-
-.splash-wave-2 {
-  animation: splashWaveIn 0.48s ease-out 0.64s forwards;
 }
 
 .splash-title {
@@ -6433,25 +6416,14 @@ button.practice-cal-day {
 }
 
 @keyframes splashMascotIn {
-  0%   { opacity: 0; transform: translateY(18px) scale(0.9); }
-  65%  { opacity: 1; transform: translateY(-3px) scale(1.03); }
+  0%   { opacity: 0; transform: translateY(14px) scale(0.94); }
+  70%  { opacity: 1; transform: translateY(-2px) scale(1.01); }
   100% { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-@keyframes splashMascotListen {
-  0%, 100% { transform: rotate(0deg); }
-  45%      { transform: rotate(2.2deg); }
 }
 
 @keyframes splashShadowIn {
   0%   { opacity: 0; transform: translateX(-50%) scaleX(0.5); }
   100% { opacity: 1; transform: translateX(-50%) scaleX(1); }
-}
-
-@keyframes splashWaveIn {
-  0%   { opacity: 0; transform: translateX(-3px) scale(0.85); }
-  60%  { opacity: 0.95; transform: translateX(0) scale(1); }
-  100% { opacity: 0.8; transform: translateX(0) scale(1); }
 }
 
 @keyframes splashTextUp {
@@ -6461,19 +6433,11 @@ button.practice-cal-day {
 
 @media (prefers-reduced-motion: reduce) {
   .splash-mascot,
-  .splash-mascot-img,
   .splash-mascot-stage::after,
-  .splash-wave-1,
-  .splash-wave-2,
   .splash-title,
   .splash-sub {
     animation: none !important;
     opacity: 1 !important;
-  }
-
-  .splash-wave-1,
-  .splash-wave-2 {
-    opacity: 0.8 !important;
   }
 }
 
@@ -11455,14 +11419,6 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   position: relative;
 }
 
-.central-stage.stage-celebrate {
-  animation: stageCelebrateGlow 560ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.stage-mascot.mascot-happy-hop {
-  animation: mascotHappyHop 480ms cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
 @keyframes mascotPoseSwap {
   0% { opacity: 0.72; transform: scale(0.91); }
   65% { opacity: 1; transform: scale(1.04); }
@@ -11581,50 +11537,69 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   z-index: 8;
 }
 
-.juice-particle {
+/* =====================================================
+   GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
+   Pigmente aus den Gemini-Bildern statt Theme-Farben, damit die Zeichen in jedem Theme Teil der Zeichnung
+   bleiben; Hell/Dunkel passen nur die Helligkeit an (für 1,5-px-Striche auf hellem bzw. dunklem Grund).
+   ===================================================== */
+:root {
+  --fx-moss: #6E7D5E;
+  --fx-terra: #B8694B;
+  --fx-slate: #6A7F99;
+  --fx-ink: #4E4741;
+}
+
+:root[data-appearance="dark"] {
+  --fx-moss: #A9BC96;
+  --fx-terra: #E09C7E;
+  --fx-slate: #A3B6CF;
+  --fx-ink: #DCD4CA;
+}
+
+/* Zeichen-Ebene liegt deckungsgleich über dem Bild (Host: Sticker, Startseiten-Bär, Startbildschirm) */
+:is(.stage-mascot, .hero-mascot-avatar, .splash-mascot, .ex-tutorial-mascot) > svg.mascot-fx {
   position: absolute;
-  left: var(--jx0, 50%);
-  top: var(--jy0, 34%);
-  pointer-events: none;
-  font-weight: 900;
-  line-height: 1;
-  z-index: 12;
-  opacity: 0;
-  animation: juiceFloat var(--jd, 620ms) cubic-bezier(0.16, 1, 0.3, 1) var(--jdelay, 0ms) forwards;
-}
-
-.juice-particle.is-symbol {
-  width: var(--jsize, 16px);
-  height: var(--jsize, 16px);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.juice-particle.is-symbol svg {
+  inset: 0;
   width: 100%;
   height: 100%;
-  display: block;
   overflow: visible;
+  pointer-events: none;
+  z-index: 1;
 }
 
-@keyframes stageCelebrateGlow {
-  0% { transform: scale(1); }
-  38% {
-    transform: scale(1.02);
-    box-shadow: 0 0 0 6px var(--sage-soft), var(--shadow-float);
-  }
-  100% {
-    transform: scale(1);
-    box-shadow: var(--shadow-card);
-  }
+.mascot-pose-swap > svg.mascot-fx {
+  animation: none;
 }
 
-@keyframes mascotHappyHop {
-  0% { transform: translateY(0) scale(1.02) rotate(0deg); }
-  36% { transform: translateY(-6px) scale(1.15) rotate(-3.5deg); }
-  70% { transform: translateY(1.5px) scale(1.06) rotate(2deg); }
-  100% { transform: translateY(0) scale(1.06) rotate(0deg); }
+/* Resonanz-Ringe um die getippte Antwort bzw. die Bühnenkarte: feste Ebene, damit nichts sie abschneidet */
+.fx-overlay-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-resonance-ring {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid var(--sage-strong);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fx-resonance-ring.is-stage {
+  border-width: 1.5px;
+}
+
+/* Bühne hellt sich von unten auf (liegt in .stage-burst-layer, das die Kartenecken übernimmt) */
+.fx-resonance-wash {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(120% 90% at 50% 130%, var(--sage) 0%, transparent 62%);
 }
 
 @keyframes streakPillPop {
@@ -11649,34 +11624,13 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   }
 }
 
-@keyframes juiceFloat {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.55) rotate(0deg);
-  }
-  22% {
-    opacity: 0.94;
-    transform: translate(
-      calc(-50% + var(--jx, 0px) * 0.35),
-      calc(-50% + var(--jy, -29px) * 0.35)
-    ) scale(1.18) rotate(calc(var(--jr, 0deg) * 0.4));
-  }
-  100% {
-    opacity: 0;
-    transform: translate(
-      calc(-50% + var(--jx, 0px)),
-      calc(-50% + var(--jy, -34px))
-    ) scale(0.84) rotate(var(--jr, 0deg));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .central-stage.stage-celebrate,
-  .stage-mascot.mascot-happy-hop,
   .stage-streak-notice {
     animation: none !important;
   }
-  .juice-particle {
+  .fx-resonance-ring,
+  .fx-resonance-wash {
     display: none !important;
   }
 }
@@ -22643,10 +22597,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 :root[data-theme="mitternacht"] {
   --jazz-pink: #FF7AB6;
-  --juice-1: #F4BE5E;
-  --juice-2: #74B5FF;
-  --juice-3: #58DCD0;
-  --juice-4: #FF7AB6;
   --jazz-neon-note: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' fill='none' stroke='%2358DCD0' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 30V10l18-4v20'/%3E%3Cpath d='M14.5 15l18-4'/%3E%3Cellipse cx='10.5' cy='30' rx='4.4' ry='3.5'/%3E%3Cellipse cx='28.5' cy='26' rx='4.4' ry='3.5'/%3E%3C/svg%3E");
   --jazz-bricks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='36'%3E%3Cpath d='M0 .5H56M0 18.5H56M.5 0V18M28.5 18V36' stroke='%2384B2FF' stroke-opacity='.075' fill='none'/%3E%3C/svg%3E");
 }
@@ -22781,11 +22731,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   100% { transform: scale(1); }
 }
 
-/* Leuchtende Noten-Partikel */
-:root[data-theme="mitternacht"] .juice-particle {
-  filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 8px currentColor);
-}
-
 /* Kompakte Bühne (wenig Platz in Übungen): Deko zurücknehmen */
 @container exstage (max-height: 94px) {
   :root[data-theme="mitternacht"] .central-stage::before {
@@ -22805,37 +22750,21 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 :root[data-theme="konzertsaal"] {
   --concert-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E %3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='7' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.22 0 0 0 0 0.12 0.11 0 0 0 -0.02'/%3E %3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   --theme-heading: var(--peach-strong);
-  --juice-1: #B8913F;
-  --juice-2: #8A1F33;
-  --juice-3: #E3C27A;
-  --juice-4: #275C52;
 }
 
 :root[data-theme="konzertsaal"][data-appearance="dark"] {
   --concert-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E %3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' seed='7' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 1.0 0 0 0 0 0.86 0 0 0 0 0.66 0.07 0 0 0 -0.012'/%3E %3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
   --theme-heading: var(--sage-strong);
-  --juice-1: #E6C47C;
-  --juice-2: #F4AAB5;
-  --juice-3: #F7E2AE;
-  --juice-4: #88D0BE;
 }
 
 :root[data-theme="analogstudio"] {
   --studio-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120'%3E %3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.62' numOctaves='3' seed='11' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.12 0 0 0 0 0.13 0 0 0 0 0.14 0.12 0 0 0 -0.035'/%3E %3C/filter%3E%3Crect width='360' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
   --theme-heading: var(--raccoon-dark);
-  --juice-1: #EA6A2C;
-  --juice-2: #1F6250;
-  --juice-3: #E8B456;
-  --juice-4: #2C4F72;
 }
 
 :root[data-theme="analogstudio"][data-appearance="dark"] {
   --studio-brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='120'%3E %3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='0.0045 0.62' numOctaves='3' seed='11' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 1.0 0 0 0 0 1.0 0 0 0 0 1.0 0.06 0 0 0 -0.016'/%3E %3C/filter%3E%3Crect width='360' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
   --theme-heading: var(--studio-vu);
-  --juice-1: #F2803F;
-  --juice-2: #71D5B0;
-  --juice-3: #F6DDA6;
-  --juice-4: #93B8E2;
 }
 
 :root[data-theme="klangkosmos"] {
@@ -22844,10 +22773,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   --cosmos-stars-twinkle: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='331' height='331'%3E%3Ccircle cx='211.1' cy='10.2' r='3.74' fill='%23B9F7E6' fill-opacity='0.13'/%3E%3Ccircle cx='211.1' cy='10.2' r='1.17' fill='%23B9F7E6' fill-opacity='0.81'/%3E%3Ccircle cx='35.5' cy='244.2' r='4.26' fill='%23FFFFFF' fill-opacity='0.144'/%3E%3Ccircle cx='35.5' cy='244.2' r='1.33' fill='%23FFFFFF' fill-opacity='0.9'/%3E%3Ccircle cx='11.7' cy='73.5' r='4.16' fill='%23FFFFFF' fill-opacity='0.122'/%3E%3Ccircle cx='11.7' cy='73.5' r='1.3' fill='%23FFFFFF' fill-opacity='0.76'/%3E%3Ccircle cx='236.1' cy='231.3' r='4.0' fill='%23F7DA8F' fill-opacity='0.138'/%3E%3Ccircle cx='236.1' cy='231.3' r='1.25' fill='%23F7DA8F' fill-opacity='0.86'/%3E%3Ccircle cx='266.7' cy='4.1' r='4.74' fill='%23F7DA8F' fill-opacity='0.147'/%3E%3Ccircle cx='266.7' cy='4.1' r='1.48' fill='%23F7DA8F' fill-opacity='0.92'/%3E%3Ccircle cx='92.9' cy='72.4' r='4.67' fill='%23F7DA8F' fill-opacity='0.125'/%3E%3Ccircle cx='92.9' cy='72.4' r='1.46' fill='%23F7DA8F' fill-opacity='0.78'/%3E%3Ccircle cx='33.6' cy='279.1' r='4.35' fill='%23B9F7E6' fill-opacity='0.152'/%3E%3Ccircle cx='33.6' cy='279.1' r='1.36' fill='%23B9F7E6' fill-opacity='0.95'/%3E%3C/svg%3E");
   --cosmos-safe-top: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
   --theme-heading: var(--cosmos-aurora);
-  --juice-1: #74F0D2;
-  --juice-2: #C6B3FF;
-  --juice-3: #F7DA8F;
-  --juice-4: #8FC4FF;
 }
 
 /* Body wird Stapelkontext, damit die Licht-Ebenen hinter dem Inhalt liegen */
@@ -23355,11 +23280,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     box-shadow: 0 0 0 2px rgba(247, 218, 143, 0.36), 0 0 34px rgba(116, 240, 210, 0.42), 0 0 60px rgba(183, 156, 255, 0.24);
   }
   100% { transform: scale(1); }
-}
-
-/* Leuchtende Partikel im Kosmos */
-:root[data-theme="klangkosmos"] .juice-particle {
-  filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 9px currentColor);
 }
 
 /* Einsing-Bühne: behält ihre Phasen-Pastells (Clean-Design), bekommt aber die Theme-Kante */

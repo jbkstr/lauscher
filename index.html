@@ -135,6 +135,8 @@
   <!-- Startbildschirm-Posen (~190 KB, 576 px) zuerst laden und sofort einsetzen, noch vor den großen Maskottchen-Bundles.
        Fehlt die Datei, setzt hydrateMascotStaticSlots (js/catalogs.js) eine kleine Pose ein. -->
   <script src="samples/mascot-splash-bundle.js"></script>
+  <!-- Gezeichnete Effekte am Lauschebär (Notenfaden, Tuschebögen, Frage-Haken, Resonanz); früh, weil der Startbildschirm sie braucht -->
+  <script src="js/mascot-fx.js"></script>
   <script>
     (function () {
       var host = document.querySelector("#startupSplash .splash-mascot");
@@ -146,14 +148,9 @@
       if (!pool || pool.length === 0) return;
       var pose = pool[Math.floor(Math.random() * pool.length)];
       if (!pose || !pose.src) return;
-      var wave = Array.isArray(pose.wave) ? pose.wave : [80, 18];
-      host.style.setProperty("--splash-wave-x", wave[0] + "%");
-      host.style.setProperty("--splash-wave-y", wave[1] + "%");
-      host.innerHTML = '<img class="splash-mascot-img" src="' + pose.src + '" alt="" draggable="false">'
-        + '<svg class="splash-waves" viewBox="0 0 20 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">'
-        + '<path class="splash-wave splash-wave-1" d="M4 7 C7.6 10 7.6 14 4 17" stroke-width="2.2" stroke-linecap="round"/>'
-        + '<path class="splash-wave splash-wave-2" d="M9.5 3 C15.6 8 15.6 16 9.5 21" stroke-width="2" stroke-linecap="round"/>'
-        + '</svg>';
+      host.innerHTML = '<img class="splash-mascot-img" src="' + pose.src + '" alt="" draggable="false">';
+      // Notenfaden ins Ohr (js/mascot-fx.js); wave = Punkt neben dem lauschenden Ohr
+      if (typeof renderSplashMascotFx === "function") renderSplashMascotFx(host, pose.wave);
     })();
   </script>
 

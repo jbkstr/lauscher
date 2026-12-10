@@ -4041,6 +4041,45 @@ runTest("Audit-Regressionen (Paket 3.3): Lokale Kalendertage (A-23) & atomarer P
 });
 
 // =====================================================
+runTest("Maskottchen-Effekte: jede Lausch- & Frage-Pose hat einen Anker (js/mascot-fx.js)", () => {
+  const ctx = { console, Object, Array, Math, Number, String, JSON };
+  vm.createContext(ctx);
+  for (const rel of ["samples/mascot-bundle.js", "samples/mascot-hd-bundle.js", "samples/mascot-metal-bundle.js"]) {
+    // const → var, damit die Bundles als Eigenschaften des Kontexts lesbar sind
+    vm.runInContext(fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/^const /gm, "var "), ctx, { filename: rel });
+  }
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "js/mascot-fx.js"), "utf8").replace(/^const MASCOT_FX_ANCHORS/m, "var MASCOT_FX_ANCHORS"), ctx, { filename: "js/mascot-fx.js" });
+  const anchors = ctx.MASCOT_FX_ANCHORS;
+  const used = new Set();
+  const missing = [];
+  const pools = {
+    "Standard 168 px": ctx.LAUSCHER_MASCOT_VARIANTS,
+    "Standard HD": ctx.LAUSCHER_MASCOT_HD_VARIANTS,
+    "Metal 168 px": ctx.LAUSCHER_MASCOT_METAL_VARIANTS,
+    "Metal HD": ctx.LAUSCHER_MASCOT_METAL_HD_VARIANTS
+  };
+  for (const [label, map] of Object.entries(pools)) {
+    assert.ok(map, `${label}: Bundle fehlt`);
+    for (const mood of ["listening", "question"]) {
+      (map[mood] || []).forEach((uri, i) => {
+        const key = ctx.getMascotFxPoseKey(uri);
+        const a = anchors[key];
+        if (!a) {
+          missing.push(`${label} · ${mood} ${i + 1} (${key})`);
+          return;
+        }
+        used.add(key);
+        assert.ok(a.length === 3 && a[0] >= -5 && a[0] <= 105 && a[1] >= -5 && a[1] <= 105 && Math.abs(a[2]) === 1,
+          `${label} · ${mood} ${i + 1}: Anker ${JSON.stringify(a)} ungültig`);
+      });
+    }
+  }
+  assert.deepEqual(missing, [], "Posen ohne Effekt-Anker – mit python3 scripts/mascot-fx-anchors.py ergänzen");
+  const orphans = Object.keys(anchors).filter(k => !used.has(k));
+  assert.deepEqual(orphans, [], "Anker ohne passende Pose (Pose ersetzt oder entfernt) aus MASCOT_FX_ANCHORS löschen");
+});
+
+// =====================================================
 runTest("Audit-Regressionen (Paket 4.1): Metal-Maskottchen-Bundle wird lazy geladen (A-11)", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(

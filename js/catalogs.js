@@ -275,6 +275,9 @@ function refreshAllVisibleMascotsForTheme(force = false) {
   if (welcomeLang && welcomeLang.innerHTML.trim()) renderSplashMascotInto(welcomeLang);
 }
 
+// Größe der Maskottchen-Slots, falls sie beim Einsetzen noch nicht gelayoutet sind (Ansicht noch verborgen)
+const MASCOT_FX_FALLBACK_SIZES = Object.freeze({ hero: 92, stage: 64, warmup: 64 });
+
 function rotateMascotSlot(elOrId, mood = "idle", showAccessory = false, options = null) {
   const el = typeof elOrId === "string" ? document.getElementById(elOrId) : elOrId;
   if (!el) return false;
@@ -289,6 +292,13 @@ function rotateMascotSlot(elOrId, mood = "idle", showAccessory = false, options 
       el.classList?.remove("mascot-pose-swap");
       void el.offsetWidth;
       el.classList?.add("mascot-pose-swap");
+    }
+    // Gezeichnete Zeichen: Startseite = Notenfaden ins Ohr, Bühnen-Sticker = Tuschebögen; Frage = Haken
+    if (nextUri) {
+      renderMascotFx(el, normalizeMascotMoodKey(mood), nextUri, {
+        variant: slotName === "hero" ? "notes" : "arcs",
+        size: MASCOT_FX_FALLBACK_SIZES[slotName] || 0
+      });
     }
   }
   return changed;
@@ -412,7 +422,7 @@ function getMascotAccessorySVG(activeAccessories = []) {
 }
 
 // Großer, freigestellter Lauschebär wie im Startbildschirm: lauschende Posen in 576 px aus
-// samples/mascot-splash-bundle.js (lädt früh, ist also schon beim Erststart scharf), mit Schallwellen am Ohr.
+// samples/mascot-splash-bundle.js (lädt früh, ist also schon beim Erststart scharf), mit Notenfaden ins Ohr (js/mascot-fx.js).
 // Genutzt von der ersten Seite des Willkommens-Assistenten (#welcomeLangMascot); den Startbildschirm selbst
 // füllt das Inline-Skript in index.html, bevor dieses Skript lädt. Die Pose bleibt je Look fest, damit sie
 // beim Zurückblättern nicht wechselt. Ohne Datei springt eine kleine lauschende Pose ein (.is-lowres).
@@ -440,15 +450,9 @@ function renderSplashMascotInto(host) {
     host.innerHTML = `<img class="splash-mascot-img" src="${uri}" alt="" draggable="false">`;
     return true;
   }
-  const wave = Array.isArray(pose.wave) ? pose.wave : [80, 18];
   host.classList.remove("is-lowres");
-  host.style.setProperty("--splash-wave-x", `${Number(wave[0]) || 80}%`);
-  host.style.setProperty("--splash-wave-y", `${Number(wave[1]) || 18}%`);
-  host.innerHTML = `<img class="splash-mascot-img" src="${pose.src}" alt="" draggable="false">`
-    + `<svg class="splash-waves" viewBox="0 0 20 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">`
-    + `<path class="splash-wave splash-wave-1" d="M4 7 C7.6 10 7.6 14 4 17" stroke-width="2.2" stroke-linecap="round"/>`
-    + `<path class="splash-wave splash-wave-2" d="M9.5 3 C15.6 8 15.6 16 9.5 21" stroke-width="2" stroke-linecap="round"/>`
-    + `</svg>`;
+  host.innerHTML = `<img class="splash-mascot-img" src="${pose.src}" alt="" draggable="false">`;
+  renderSplashMascotFx(host, pose.wave);
   return true;
 }
 
@@ -467,43 +471,16 @@ function getMascotSVG(mood = "idle", showAccessory = false, options = null) {
   const activeAccessories = MASCOT_LOOKS_ENABLED && showAccessory && typeof state !== "undefined" && state?.profile
     ? getResolvedProfileAccessories(state.profile)
     : [];
-  const hasAcc = (key) => activeAccessories.includes(key);
-  const highStreak = !showAccessory && typeof state !== "undefined" && (state?.streakState?.count || 0) >= 5;
   const accessoryMarkup = getMascotAccessorySVG(activeAccessories);
   const artUri = getMascotAssetUri(mood, options);
 
-  let extraBadge = "";
-  if (mood === "listening") {
-    extraBadge = `
-      <path d="M56.5 14 C60.2 17.5 60.2 24 56.5 27.5" stroke="var(--sage-strong)" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-      <path d="M60.2 11.2 C64.8 16.2 64.8 25.2 60.2 30.2" stroke="var(--sage-strong)" stroke-width="1.9" stroke-linecap="round" fill="none" opacity="0.6"/>
-    `;
-  } else if (mood === "question") {
-    extraBadge = `
-      <text x="53.5" y="18" fill="var(--peach-strong)" font-size="16" font-weight="900" font-family="Andika, sans-serif">?</text>
-    `;
-  } else if (mood === "awaiting") {
-    extraBadge = `
-      <rect x="44.5" y="2.5" width="18" height="11.5" rx="5.75" fill="var(--peach)" stroke="var(--peach-strong)" stroke-width="1.6"/>
-      <circle cx="45.8" cy="16.2" r="1.6" fill="var(--peach)" stroke="var(--peach-strong)" stroke-width="1.15"/>
-      <circle cx="43.3" cy="19.3" r="1.05" fill="var(--peach)" stroke="var(--peach-strong)" stroke-width="1"/>
-      <circle cx="49.5" cy="8.25" r="1.3" fill="var(--peach-strong)"/>
-      <circle cx="53.5" cy="8.25" r="1.3" fill="var(--peach-strong)"/>
-      <circle cx="57.5" cy="8.25" r="1.3" fill="var(--peach-strong)"/>
-    `;
-  } else if (mood === "happy" && !hasAcc("notes") && !hasAcc("sparkles") && highStreak) {
-    extraBadge = `
-      <text x="8.5" y="16" fill="var(--lilac-strong)" font-size="11" font-weight="900">✦</text>
-      <text x="51.5" y="15.5" fill="var(--sage-strong)" font-size="13.5" font-weight="900">♪</text>
-    `;
-  }
-
+  // Stimmungszeichen (Bögen, Frage-Haken) liegen nicht im Bild, sondern in einer eigenen Ebene
+  // darüber (renderMascotFx in js/mascot-fx.js, aufgerufen von rotateMascotSlot) – ohne Sticker-Stanzkante.
   if (artUri) {
     return `
       <svg width="58" height="58" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" data-mascot-mood="${escapeHtml(mood)}">
         <image href="${artUri}" x="2" y="2" width="60" height="60" preserveAspectRatio="xMidYMid meet"/>
         ${accessoryMarkup}
-        ${extraBadge}
       </svg>
     `;
   }
@@ -532,7 +509,6 @@ function getMascotSVG(mood = "idle", showAccessory = false, options = null) {
       <ellipse cx="32" cy="37.4" rx="6.4" ry="5.0" fill="#F6F4EE"/>
       <ellipse cx="32" cy="34.6" rx="2.7" ry="1.95" fill="#1E2536"/>
       ${accessoryMarkup}
-      ${extraBadge}
     </svg>
   `;
 }
