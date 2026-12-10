@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.39.1-beta (Build 55) – 2026-12-10
 
 **Improved**
 - **One clear icon language**: every icon in the app now follows the same three rules, so you can tell at a glance what you are looking at:
