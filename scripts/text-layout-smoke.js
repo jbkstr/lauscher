@@ -50,7 +50,7 @@
  *   3. Fortschritt & Ergebnis: window.__lauscherTextSmoke ({ status, done, total, findings, raw, summary })
  *      findings = zusammengefasste Befunde (gleicher Typ & gleiches Element über Sprachen/Größen/Ansichten),
  *      sortiert nach Schwere; am Ende steht eine Tabelle in der Konsole.
- * Gruppen: main, tools, knowledge, knowledge-detail, legal, categories, exams, account, settings, modals, exercise.
+ * Gruppen: main, tools, knowledge, knowledge-detail, legal, categories, exams, paths, account, settings, modals, exercise.
  * Im Claude-Browser-Pane den Lauf ohne await starten und window.__lauscherTextSmoke.summary abfragen
  * (javascript_tool hat ein 45-s-Limit). Den Pane dabei sichtbar lassen: versteckte Seiten drosseln Timer.
  * localStorage wird vorher gesichert und danach exakt zurückgeschrieben.
@@ -71,6 +71,7 @@
       examCategories: typeof EXAM_CATEGORY_LEVELS !== "undefined" ? Object.keys(EXAM_CATEGORY_LEVELS) : [],
       accountSheets: typeof ACCOUNT_SHEET_KINDS !== "undefined" ? ACCOUNT_SHEET_KINDS.slice() : [],
       knowledgeTabs: typeof KNOWLEDGE_TAB_ORDER !== "undefined" ? KNOWLEDGE_TAB_ORDER.slice() : [],
+      learningPaths: typeof LEARNING_PATHS !== "undefined" ? LEARNING_PATHS.map((p) => p.id) : [],
       languages: typeof APP_LANGUAGES !== "undefined"
         ? Object.keys(APP_LANGUAGES).filter((k) => APP_LANGUAGES[k].available !== false && !APP_LANGUAGES[k].placeholder)
         : ["de", "en"],
@@ -165,7 +166,8 @@
   const HEADING_CLASS_RE = /(^|-)(title|heading|headline)(-|$)/;
   const URLISH_RE = /:\/\/|@|www\.|\.[a-z]{2,4}\/|^[\w.-]+\.(js|css|html|json|md)$/i;
   const OK_BREAK_AFTER = new Set(["-", "‐", "‑", "–", "—", "/", "­", "​", "·", "|", "_", "+", "="]);
-  const PUNCT_START_RE = /^[?!:;%»…›)\]}]/u;
+  // „%“ nur ohne folgende Ziffer: im Türkischen steht das Prozentzeichen vorn („%80“) und darf eine Zeile beginnen
+  const PUNCT_START_RE = /^(?:[?!:;»…›)\]}]|%(?!\d))/u;
   const UNIT_RE = /^(BPM|bpm|Hz|kHz|ct|Cent|cent|cents|dB|ms|s|sek|min|%|px|×|x|Takte?|bars?|beats?|Schläge|Tage?|days?)\b[.,:;)]*$/u;
   const NUMBER_RE = /^[-+]?\d+([.,]\d+)?$/;
   const GERMAN_WORD_RE = /(?<![\p{L}])(und|oder|nicht|für|mit|werden|wird|ist|sind|eine|einen|einem|Übung|Übungen|Stufe|Stufen|Aufgabe|Aufgaben|Einstellungen)(?![\p{L}])/gu;
@@ -357,6 +359,27 @@
       w.switchView("home");
       w.openDailyRoundStart();
     });
+
+    // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).
+    // Der aktive Pfad wird nur für die Messung gesetzt und danach zurückgestellt (cleanup).
+    if (B.learningPaths.length) {
+      view("paths", "paths", () => w.openLearningPathsOverview());
+      B.learningPaths.forEach((id) => view(`path-detail:${id}`, "paths", () => w.openLearningPathDetail(id)));
+      const withActive = (id, group, fn) => screens.push({ id, group,
+        async open() {
+          this._prev = w.setActiveLearningPathId(B.learningPaths[0]);
+          fn();
+          return shellRoots(d);
+        },
+        cleanup() {
+          if (this._prev) w.setActiveLearningPathId(this._prev.activeId || "", { startedDay: this._prev.startedDay });
+        } });
+      withActive("paths:home-active", "paths", () => w.switchView("home"));
+      withActive("paths:account-active", "paths", () => {
+        w.switchView("space");
+        d.getElementById("spaceLearningPathWrap")?.scrollIntoView({ block: "center" });
+      });
+    }
 
     screens.push({ id: "selftest", group: "selftest", async open() {
       w.switchView("home");
@@ -1182,7 +1205,9 @@
     // Chrome bricht nach einem inline-block vor „)“ um – echte Fehlerquelle bei Akkord-Pillen in Klammern
     ["punct-start~pill", '<div style="width:150px">Ketten wie (<span style="display:inline-block;padding:0 4px;background:#eee">ii – V – I</span>) wandern weiter</div>'],
     ["ok-inline-object", '<div style="width:220px">Ketten wie (<span style="display:inline-block;padding:0 4px;background:#eee">ii – V – I</span>) wandern weiter</div>'],
-    ["ok-wrap-text", '<p style="width:120px">Ein normaler Absatz mit mehreren Wörtern umbricht ganz normal.</p>']
+    ["ok-wrap-text", '<p style="width:120px">Ein normaler Absatz mit mehreren Wörtern umbricht ganz normal.</p>'],
+    // Türkisch stellt das Prozentzeichen vor die Zahl – „%80“ am Zeilenanfang ist korrekt
+    ["ok-prefix-percent", '<div style="width:200px">Sınav<br>%80 ile geçilir</div>']
   ];
 
   function injectSelfTestFixture(d) {
@@ -1281,6 +1306,7 @@
             report.errors.slice(errBefore).filter((m) => !BENIGN_ERROR_RE.test(m)).forEach((m) => {
               report.raw.push({ type: "js-error", severity: "error", path: m.slice(0, 120), text: "", detail: m, lang, viewport, screen: screen.id });
             });
+            try { screen.cleanup?.(); } catch (e) { /* egal */ }
             closeEverything(w);
             w.document.getElementById("textSmokeFixture")?.remove();
             report.done++;

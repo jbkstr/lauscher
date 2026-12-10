@@ -12,6 +12,9 @@ const APP_LANGUAGES = {
     nativeName: "Deutsch",
     defaultNotation: "de",
     defaultIntervalNotation: "de",
+    // Motto in der eigenen Sprache für die Sprachwahl im Willkommens-Assistenten – dort sind die
+    // übrigen Sprachpakete noch nicht geladen. Muss "app.tagline" in i18n/static.js entsprechen (Logik-Test).
+    tagline: "Genauer hinhören.",
     htmlLang: "de",
     available: true,
     placeholder: false
@@ -21,6 +24,7 @@ const APP_LANGUAGES = {
     nativeName: "English",
     defaultNotation: "intl",
     defaultIntervalNotation: "intl",
+    tagline: "Listen a little closer.",
     htmlLang: "en",
     available: true,
     placeholder: false
@@ -30,6 +34,7 @@ const APP_LANGUAGES = {
     nativeName: "Français",
     defaultNotation: "intl",
     defaultIntervalNotation: "intl",
+    tagline: "Écouter d’un peu plus près.",
     htmlLang: "fr",
     available: true,
     placeholder: false
@@ -39,6 +44,7 @@ const APP_LANGUAGES = {
     nativeName: "Español",
     defaultNotation: "intl",
     defaultIntervalNotation: "intl",
+    tagline: "Escucha un poco más de cerca.",
     htmlLang: "es",
     available: true,
     placeholder: false
@@ -48,6 +54,7 @@ const APP_LANGUAGES = {
     nativeName: "Italiano",
     defaultNotation: "intl",
     defaultIntervalNotation: "intl",
+    tagline: "Ascolta un po’ più da vicino.",
     htmlLang: "it",
     available: true,
     placeholder: false
@@ -59,6 +66,7 @@ const APP_LANGUAGES = {
     nativeName: "Polski",
     defaultNotation: "de",
     defaultIntervalNotation: "de",
+    tagline: "Wsłuchaj się uważniej.",
     htmlLang: "pl",
     available: true,
     placeholder: false
@@ -69,6 +77,7 @@ const APP_LANGUAGES = {
     nativeName: "Türkçe",
     defaultNotation: "intl",
     defaultIntervalNotation: "intl",
+    tagline: "Biraz daha dikkatli dinle.",
     htmlLang: "tr",
     available: true,
     placeholder: false
@@ -79,6 +88,7 @@ const APP_LANGUAGES = {
     nativeName: "Українська",
     defaultNotation: "intl",
     defaultIntervalNotation: "intl",
+    tagline: "Прислухайся трохи уважніше.",
     htmlLang: "uk",
     available: true,
     placeholder: false
@@ -88,6 +98,7 @@ const APP_LANGUAGES = {
     nativeName: "اردو",
     defaultNotation: "intl",
     defaultIntervalNotation: "intl",
+    tagline: "ذرا غور سے سنیں۔",
     htmlLang: "ur",
     dir: "rtl",
     available: true,
@@ -98,6 +109,7 @@ const APP_LANGUAGES = {
     nativeName: "العربية",
     defaultNotation: "intl",
     defaultIntervalNotation: "intl",
+    tagline: "استمع بتركيز أكبر.",
     htmlLang: "ar",
     dir: "rtl",
     available: true,

@@ -6742,6 +6742,81 @@ button.practice-cal-day {
   padding: 0.66rem 0.84rem;
 }
 
+/* Lernpfad-Auswahl im Schwerpunkt-Schritt (optional, js/learning-paths.js: renderWelcomePathChoices) */
+.welcome-path-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.9rem;
+}
+
+.welcome-path-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.welcome-path-head strong {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+}
+
+.welcome-path-head span {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+  line-height: 1.4;
+}
+
+.welcome-path-card {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.7rem 0.84rem;
+}
+
+.welcome-path-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.welcome-path-icon.tile-peach {
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+}
+
+.welcome-path-icon.tile-lilac {
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+
+.welcome-path-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.welcome-path-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  min-width: 0;
+}
+
+.welcome-choice-card .welcome-path-meta {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
 .welcome-beginner-optin-card {
   display: flex;
   flex-direction: column;
@@ -26543,6 +26618,11 @@ html.is-pinch-zoomed .view-container {
     padding: 0.68rem;
   }
 
+  #welcomeStepFocus .welcome-path-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0.3rem;
+  }
+
   #welcomeStepFocus .welcome-focus-grid {
     grid-column: 1 / -1;
     display: grid;
@@ -32228,6 +32308,27 @@ button.account-row:focus-visible {
   line-height: 1.24;
   color: var(--raccoon-dark);
   text-align: start;
+}
+
+/* Lernpfad-Zeilen: Titel neben Fortschritts-Badge – ganze Wörter umbrechen statt „Cifrad-o“;
+   nur überlange Einzelwörter dürfen notfalls brechen */
+#viewPaths .lp-path-row .node-title,
+#viewPathDetail .lp-step-row .node-title {
+  hyphens: manual;
+  overflow-wrap: anywhere;
+}
+
+/* „Als Nächstes“ in Pfad-Zeilen: lange Übersetzungen („Prossimo passo“) zweizeilig statt die Titelspalte
+   auf Handybreite auf ~90 px zu drücken */
+#viewPathDetail .lp-step-row .node-next-badge {
+  height: auto;
+  min-height: 22px;
+  max-width: 5.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 11px;
+  line-height: 1.1;
+  text-align: center;
+  white-space: normal;
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-title .title-paren-sub {

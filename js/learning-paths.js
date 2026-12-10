@@ -294,9 +294,11 @@ function getAvailableLearningPaths() {
 function getLearningPathStepTitle(step) {
   if (!step) return "";
   if (step.kind === "practice") {
-    return typeof getExerciseModeLocalizedName === "function"
+    const name = typeof getExerciseModeLocalizedName === "function"
       ? getExerciseModeLocalizedName(step.mode)
       : step.mode;
+    // Richtungspfeile („Arpeggio ↗“) nie allein in die nächste Zeile rutschen lassen
+    return String(name).replace(/ (?=[↗↘↑↓])/gu, "\u00a0");
   }
   if (step.kind === "exam") {
     return tf("Prüfung: {cat}", "Exam: {cat}", { cat: getCategoryTitle(step.category) });
@@ -501,6 +503,40 @@ function noteLearningPathNodeResult(nodeKey, wasMastered, mastered) {
 function buildLearningPathTile(path, size = "node") {
   const cls = size === "account" ? `account-row-tile tile-${path.accent}` : `node-circle circle-${path.accent} node-circle-icon`;
   return `<span class="${cls}" aria-hidden="true">${LEARNING_PATH_ICONS[path.icon] || LEARNING_PATH_ICONS.route}</span>`;
+}
+
+/**
+ * Willkommens-Assistent, Schritt „Lernschwerpunkt“: optional gleich einen Lernpfad wählen.
+ * Einfachauswahl zum An-/Abwählen; nutzt dieselbe Speicherung wie die Pfad-Seite (kein Toast).
+ */
+function renderWelcomePathChoices() {
+  const wrap = document.getElementById("welcomePathWrap");
+  const listEl = document.getElementById("welcomePathList");
+  if (!wrap || !listEl) return;
+  const paths = getAvailableLearningPaths();
+  wrap.classList.toggle("hidden", paths.length === 0);
+  const activeId = getActiveLearningPath()?.id || "";
+  listEl.innerHTML = paths.map((path) => {
+    const isActive = path.id === activeId;
+    const meta = tf("{n} Etappen · ca. {w} Wochen", "{n} stages · about {w} weeks", { n: path.stages.length, w: path.weeks });
+    return `
+      <button type="button" class="welcome-choice-card welcome-path-card${isActive ? " active" : ""}" data-welcome-path="${escapeHtml(path.id)}" aria-pressed="${isActive}">
+        <span class="welcome-path-icon tile-${escapeHtml(path.accent)}" aria-hidden="true">${LEARNING_PATH_ICONS[path.icon] || LEARNING_PATH_ICONS.route}</span>
+        <span class="welcome-path-text">
+          <strong>${escapeHtml(path.title())}</strong>
+          <span>${escapeHtml(path.desc())}</span>
+          <span class="welcome-path-meta">${escapeHtml(meta)}</span>
+        </span>
+      </button>`;
+  }).join("");
+  listEl.querySelectorAll("[data-welcome-path]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.welcomePath;
+      const current = getActiveLearningPath()?.id || "";
+      setActiveLearningPathId(current === id ? "" : id);
+      renderWelcomePathChoices();
+    });
+  });
 }
 
 function buildLearningPathProgressBar(pct, label) {

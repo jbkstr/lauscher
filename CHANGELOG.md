@@ -5,7 +5,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **New**
-- **Learning paths**: guided routes towards a goal, in stages, built from the exercises you already know – *Choir Singer Ready*, *Songs by Ear* and *First Year on an Instrument* to start with. Progress counts automatically (a level is done once it has its checkmark, exams from 80 %, articles once read), including everything you practised before. Choose a path under *Exercises → Learning paths*; the active path then shows up on the home screen with its current stage and next step, in the exercise header and in your account. When a step becomes mastered, a “Next” button takes you straight to the following one. Ending a path keeps your progress, and you can undo it.
+- **Learning paths**: guided routes towards a goal, in stages, built from the exercises you already know – *Choir Singer Ready*, *Songs by Ear* and *First Year on an Instrument* to start with. Progress counts automatically (a level is done once it has its checkmark, exams from 80 %, articles once read), including everything you practised before. Choose a path under *Exercises → Learning paths*; the active path then shows up on the home screen with its current stage and next step, in the exercise header and in your account. When a step becomes mastered, a “Next” button takes you straight to the following one. Ending a path keeps your progress, and you can undo it. You can also pick a path right away in the welcome assistant, as an optional extra in the “learning focus” step.
+
+**Fixed**
+- **Welcome assistant**: the motto under each language in the language list (“Genauer hinhören.”) now appears in that language instead of English.
 
 ## 0.38.1-beta (Build 53) – 2026-12-09
 

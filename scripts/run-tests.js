@@ -5548,6 +5548,53 @@ runTest("Lernpfade: Verweise gültig, Fortschritt abgeleitet, Schritt-Start pass
   }
 });
 
+runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Auswahl", () => {
+  // Die Sprachwahl zeigt Mottos, bevor die Sprachpakete geladen sind – sie stehen deshalb in
+  // APP_LANGUAGES und müssen exakt "app.tagline" aus i18n/static.js entsprechen.
+  let staticSource = null;
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "i18n/static.js"), "utf8"), {
+    registerColocatedStatic: (obj) => { staticSource = obj; }
+  });
+  assert.ok(staticSource && staticSource["app.tagline"], "app.tagline fehlt in i18n/static.js");
+  Object.values(vm.runInContext("APP_LANGUAGES", sb)).filter((cfg) => cfg.available !== false && !cfg.placeholder).forEach((cfg) => {
+    assert.equal(cfg.tagline, staticSource["app.tagline"][cfg.code], `Motto für ${cfg.code} weicht von app.tagline ab`);
+  });
+
+  // Lernpfad-Auswahl: Klick wählt, zweiter Klick wählt ab
+  const appState = getLex("state");
+  const prevProfile = JSON.parse(JSON.stringify(appState.profile));
+  const origSave = sb.saveUserProfile;
+  sb.saveUserProfile = () => {};
+  const listeners = {};
+  const fakeBtns = [];
+  const listEl = {
+    set innerHTML(html) {
+      fakeBtns.length = 0;
+      for (const m of html.matchAll(/data-welcome-path="([^"]+)"/g)) {
+        const id = m[1];
+        fakeBtns.push({ dataset: { welcomePath: id }, addEventListener: (_t, fn) => { listeners[id] = fn; } });
+      }
+    },
+    querySelectorAll: () => fakeBtns
+  };
+  const wrap = { classList: { toggle() {} } };
+  const origGet = sb.document.getElementById;
+  sb.document.getElementById = (id) => (id === "welcomePathList" ? listEl : id === "welcomePathWrap" ? wrap : origGet.call(sb.document, id));
+  try {
+    sb.setActiveLearningPathId("");
+    sb.renderWelcomePathChoices();
+    assert.equal(fakeBtns.length, sb.getAvailableLearningPaths().length);
+    listeners["songs-by-ear"]();
+    assert.equal(sb.getActiveLearningPath()?.id, "songs-by-ear");
+    listeners["songs-by-ear"]();
+    assert.equal(sb.getActiveLearningPath(), null);
+  } finally {
+    sb.document.getElementById = origGet;
+    sb.saveUserProfile = origSave;
+    appState.profile = prevProfile;
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

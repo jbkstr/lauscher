@@ -186,15 +186,18 @@ function renderWelcomeLanguageList() {
   codes.forEach(code => {
     const cfg = typeof APP_LANGUAGES !== "undefined" ? (APP_LANGUAGES[code] || {}) : {};
     const nativeName = cfg.nativeName || code.toUpperCase();
-    const tagline = typeof getStaticI18nText === "function"
-      ? (getStaticI18nText("app.tagline", code) || "")
-      : "";
+    // Motto aus der Sprach-Konfiguration: die Pakete der übrigen Sprachen laden erst nach der Wahl
+    const tagline = cfg.tagline
+      || (typeof getStaticI18nText === "function" ? (getStaticI18nText("app.tagline", code) || "") : "");
+    // lang für Silbentrennung & Schriftwahl; <bdi> setzt die Leserichtung je Text (Punkt in Urdu/Arabisch
+    // links), ohne die Ausrichtung der Zeile zu ändern
+    const langAttr = ` lang="${escapeHtml(cfg.htmlLang || code)}"`;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "welcome-lang-btn";
     btn.dataset.welcomeLang = code;
     btn.setAttribute?.("role", "listitem");
-    btn.innerHTML = `<span class="welcome-lang-text"><span class="welcome-lang-name">${escapeHtml(nativeName)}</span>${tagline ? `<span class="welcome-lang-tagline">${escapeHtml(tagline)}</span>` : ""}</span><span class="welcome-lang-arrow" aria-hidden="true">→</span>`;
+    btn.innerHTML = `<span class="welcome-lang-text"${langAttr}><span class="welcome-lang-name"><bdi>${escapeHtml(nativeName)}</bdi></span>${tagline ? `<span class="welcome-lang-tagline"><bdi>${escapeHtml(tagline)}</bdi></span>` : ""}</span><span class="welcome-lang-arrow" aria-hidden="true">→</span>`;
     btn.addEventListener("click", () => selectWelcomeLanguage(code, btn));
     listEl.appendChild(btn);
   });
@@ -279,6 +282,7 @@ function renderWelcomeFocusStep() {
     });
     listEl.appendChild(btn);
   });
+  if (typeof renderWelcomePathChoices === "function") renderWelcomePathChoices();
 }
 
 function renderWelcomeGreetStep() {

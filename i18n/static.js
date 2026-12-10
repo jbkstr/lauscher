@@ -220,6 +220,30 @@ registerColocatedStatic({
     tr: "İlk olarak neye öncelik vermek istersin?",
     ar: "ما الذي تودّ التركيز عليه أولًا؟"
   },
+  "welcome.pathsTitle": {
+    de: "Ein konkretes Ziel? (optional)",
+    en: "A specific goal? (optional)",
+    fr: "Un objectif précis ? (facultatif)",
+    es: "¿Un objetivo concreto? (opcional)",
+    it: "Un obiettivo preciso? (facoltativo)",
+    pl: "Konkretny cel? (opcjonalnie)",
+    uk: "Конкретна мета? (необов’язково)",
+    ur: "کوئی خاص ہدف؟ (اختیاری)",
+    tr: "Belirli bir hedef mi? (isteğe bağlı)",
+    ar: "هدف محدّد؟ (اختياري)"
+  },
+  "welcome.pathsSub": {
+    de: "Ein Lernpfad führt dich in Etappen dorthin. Du findest ihn später auf der Startseite und kannst jederzeit wechseln.",
+    en: "A learning path takes you there in stages. You’ll find it on the home screen later and can switch at any time.",
+    fr: "Un parcours t’y mène étape par étape. Tu le retrouveras ensuite sur l’accueil et tu peux en changer à tout moment.",
+    es: "Una ruta te lleva hasta allí por etapas. Luego la encontrarás en la pantalla de inicio y puedes cambiarla cuando quieras.",
+    it: "Un percorso ti ci porta tappa dopo tappa. Poi lo trovi nella schermata iniziale e puoi cambiarlo quando vuoi.",
+    pl: "Ścieżka prowadzi cię tam etapami. Później znajdziesz ją na ekranie startowym i w każdej chwili możesz ją zmienić.",
+    uk: "Навчальний шлях веде тебе туди етапами. Потім ти знайдеш його на головній і зможеш змінити будь-коли.",
+    ur: "سیکھنے کا راستہ آپ کو مرحلہ وار وہاں تک لے جاتا ہے۔ بعد میں یہ ہوم اسکرین پر ملے گا اور آپ اسے کبھی بھی بدل سکتے ہیں۔",
+    tr: "Bir öğrenme yolu seni oraya aşama aşama götürür. Daha sonra onu ana sayfada bulursun ve istediğin zaman değiştirebilirsin.",
+    ar: "يقودك مسار التعلّم إلى هناك على مراحل. ستجده لاحقًا في الصفحة الرئيسية ويمكنك تغييره في أي وقت."
+  },
   "welcome.beginnerOptInBadge": {
     de: "Einsteiger-Tour",
     en: "Beginner Tour",

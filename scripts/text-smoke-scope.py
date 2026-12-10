@@ -24,10 +24,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALL_LANGS = ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]
 STRESS_LANGS = ["de", "fr", "pl", "uk", "ar", "ur"]
 ALL_GROUPS = ["main", "tools", "knowledge", "knowledge-detail", "legal", "categories", "exams",
-              "account", "settings", "modals", "exercise"]
+              "paths", "account", "settings", "modals", "exercise"]
 # Grobe Laufzeit je Sprache bei 360×640 in Sekunden (gemessen Dez. 2026)
 GROUP_SECONDS = {"main": 3, "tools": 8, "knowledge": 3, "knowledge-detail": 60, "legal": 6,
-                 "categories": 12, "exams": 5, "account": 5, "settings": 5, "modals": 2, "exercise": 60}
+                 "categories": 12, "exams": 5, "paths": 4, "account": 5, "settings": 5, "modals": 2, "exercise": 60}
 
 TOOLS = {"metronome", "tuner", "tuner-dsp", "freeplay", "fretboard", "nashville", "capo", "drone",
          "transpose", "piano-guide", "warmup"}
@@ -42,6 +42,7 @@ JS_GROUPS = {
     "navigation": ["settings", "modals", "main"],
     "onboarding": ["main"],
     "daily-round": ["modals", "main"],
+    "learning-paths": ["paths", "main", "account"],
     "homework": ["modals"],
     "knowledge-ui": ["knowledge", "knowledge-detail", "tools"],
     "knowledge-bridge": ["knowledge-detail", "exercise", "tools"],

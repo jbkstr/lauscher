@@ -53,6 +53,7 @@ Die Kurz-Checkliste für neue Modi steht in [AGENTS.md](../../AGENTS.md); hier d
 - Katalog `LEARNING_PATHS`: Pfade → Etappen → Schritte (`practice` Modus+Stufe, `exam` Kategorie+Vorlage, `article` Wissensartikel). Neue Pfade nur dort eintragen; Texte als Funktionen mit `tr()` (alle 10 Sprachen). Ein Logik-Test prüft jeden Verweis und dass der Schritt-Start genau den Stufen-Schlüssel einstellt.
 - Fortschritt wird nie gespeichert, sondern abgeleitet: Übung = Stufe „sicher“ (`levelStats`), Prüfung = Bestwert ≥ `pass` (Standard 80) oder Eintrag in `examRefresh`, Artikel = `article:<id>` in `achievements.stats.knowledgeSeen`. Im Profil steht nur `learningPath { activeId, startedDay }`.
 - Laufender Schritt: `state.learningPathRun` (Kopfzeile `getLearningPathHeaderText`, nur solange die eingestellte Stufe passt); `recordPracticeNodeResult` meldet über `noteLearningPathNodeResult`, wenn die Stufe sicher wird (Toast mit „Weiter“). Im Entdecker-Modus erscheinen nur Pfade, deren Übungen dort alle erlaubt sind.
+- Willkommens-Assistent: im Schwerpunkt-Schritt optional einen Pfad wählen (`#welcomePathWrap`, `renderWelcomePathChoices`, Einfachauswahl zum An-/Abwählen, folgt dem Entdecker-Schalter).
 
 ## Entdecker-Modus (js/explorer.js)
 

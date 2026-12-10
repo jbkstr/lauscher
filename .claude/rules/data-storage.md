@@ -25,6 +25,7 @@ Die Liste der Speicher-Schlüssel und die Grundregeln (try/catch, Migration, lok
 ## Erststart & Willkommens-Assistent
 
 - Ob der Assistent kommt, entscheidet `isFirstRunOnboardingNeeded()` (js/catalogs.js) – schon ein gespeichertes Profil gilt als „eingerichtet“. Beim App-Start darf deshalb vor dem Assistenten nichts speichern: Die Start-Aufgabe in app.js läuft in `runWithoutProfilePersist(...)` (dann ist `saveUserProfile` ein No-op).
+- Die Sprachwahl im Assistenten zeigt das Motto jeder Sprache aus `APP_LANGUAGES[code].tagline` (i18n.js), weil die übrigen Sprachpakete erst nach der Wahl laden; muss `app.tagline` in i18n/static.js entsprechen (Logik-Test). Per JS erzeugte Assistenten-Karten zeichnet `refreshLanguageDependentUI` nach dem Nachladen neu.
 - Im Profil-Schritt lädt „Sicherung laden“ (`#welcomeRestoreBtn`, `openProfileBackupFilePicker`) eine Sicherung über das normale Lade-Fenster (`#profileImportBackdrop.is-welcome`, z-index über dem Assistenten); nach Erfolg schließt `finishWelcomeOnboardingAfterRestore` den Assistenten.
 
 ## Eigene Themes

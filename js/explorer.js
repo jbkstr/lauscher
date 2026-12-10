@@ -684,9 +684,11 @@ function initExplorerModeControls() {
   // Onboarding-Schalter
   document.getElementById("welcomeExplorerOffBtn")?.addEventListener("click", () => {
     setExplorerMode(false, { toast: false });
+    if (typeof renderWelcomePathChoices === "function") renderWelcomePathChoices();
   });
   document.getElementById("welcomeExplorerOnBtn")?.addEventListener("click", () => {
     setExplorerMode(true, { toast: false });
+    if (typeof renderWelcomePathChoices === "function") renderWelcomePathChoices();
   });
 
   // PIN-Modal Formular & Schließen
