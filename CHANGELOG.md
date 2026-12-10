@@ -2,6 +2,17 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **One clear icon language**: every icon in the app now follows the same three rules, so you can tell at a glance what you are looking at:
+  - **Categories** (home screen, Knowledge) each have their own drawn motif – Cadences and Solfège no longer show text like “I–V” or “Do”, Scales & Modes no longer borrows the explorer compass.
+  - **Exercise types** show what you *do* – listen upwards, downwards or together, sing, play, tap, read, choose freely – with the same picture for the same activity in every category.
+  - **Levels** are always a number, and the colour shows the difficulty (sage → peach → lilac), on the level pages and in exams. Rhythm levels no longer use metronome-style pictures.
+- **Major or minor as a switch**: Cadences and Solfège no longer list major and minor as separate exercise types. You pick the exercise, then switch between Major and Minor at the top of the level page.
+- **Calmer, more even tiles**: all symbol tiles (exercise types, tools, Knowledge) use the full pastel colour with dark icon ink, at one consistent size.
+- **New Tools tab icon**: a music stand instead of the old tool shape, and the tuner and drone tools have their own distinct icons (gauge and tuning fork).
+
 ## 0.39.0-beta (Build 54) – 2026-12-10
 
 **Added**

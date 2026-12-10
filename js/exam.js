@@ -192,12 +192,6 @@ function getExamIconSVG(kind, size = 16) {
   if (kind === "compare") {
     return `${open}<path d="M15.8 4.8 19.5 8.5l-3.7 3.7"/><path d="M19.2 8.5H5.5"/><path d="M8.2 19.2 4.5 15.5l3.7-3.7"/><path d="M4.8 15.5h13.7"/></svg>`;
   }
-  if (kind === "sliders") {
-    return `${open}<line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="9" cy="7" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="17" r="2" fill="currentColor"/></svg>`;
-  }
-  if (kind === "keys") {
-    return `${open}<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9 5v14M15 5v14"/><rect x="7" y="5" width="3.2" height="8" rx="0.8" fill="currentColor" stroke="none"/><rect x="13.8" y="5" width="3.2" height="8" rx="0.8" fill="currentColor" stroke="none"/></svg>`;
-  }
   if (kind === "compass") {
     return `${open}<circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8" fill="currentColor" fill-opacity="0.2"/></svg>`;
   }
@@ -381,20 +375,28 @@ function getCleanExamLevelRowTitle(preset, stripLevelPrefix) {
   return raw;
 }
 
-function buildExamLevelTileHtml(preset, catAccent) {
+// Icon-Regelwerk: Stufe = Ziffer, Farbe = Schwierigkeit (Salbei → Pfirsich → Flieder, wie auf den Stufen-Seiten);
+// Sonderprüfungen (Spielen, Eigene Auswahl, Meister) = Symbol-Kachel mit voller Pastellfläche.
+function getExamLevelTierTone(levelNumber, maxLevel) {
+  const num = Number(levelNumber) || 1;
+  const max = Math.max(Number(maxLevel) || num, num, 1);
+  return ["sage", "peach", "lilac"][Math.min(2, Math.floor(((num - 1) * 3) / max))];
+}
+
+function buildExamLevelTileHtml(preset, maxLevel) {
   if (preset.examGroup === "play") {
-    return `<span class="exam-row-tile t-peach" aria-hidden="true">${getExamIconSVG("keys", 20)}</span>`;
+    return `<span class="exam-row-tile t-peach is-icon" aria-hidden="true">${getLauscherIconSVG("type-play", { size: 22 })}</span>`;
   }
   if (preset.isCustomIntervalExam || preset.isCustomSolfegeExam) {
-    return `<span class="exam-row-tile t-sage" aria-hidden="true">${getExamIconSVG("sliders", 20)}</span>`;
-  }
-  if (isExamMinorPreset(preset)) {
-    return `<span class="exam-row-tile t-lilac is-stacked" aria-hidden="true"><span class="exam-tile-sub">${escapeHtml(tr("Moll", "Minor"))}</span><span>${escapeHtml(String(preset.levelNumber || ""))}</span></span>`;
+    return `<span class="exam-row-tile t-sage is-icon" aria-hidden="true">${getLauscherIconSVG("type-custom", { size: 22 })}</span>`;
   }
   if (preset.badge && preset.badge.en === "Master") {
-    return `<span class="exam-row-tile t-peach" aria-hidden="true">${getExamIconSVG("trophy", 19)}</span>`;
+    return `<span class="exam-row-tile t-peach is-icon" aria-hidden="true">${getExamIconSVG("trophy", 20)}</span>`;
   }
-  const tone = ["sage", "peach", "lilac"].includes(catAccent) ? catAccent : "sage";
+  const tone = getExamLevelTierTone(preset.levelNumber, maxLevel);
+  if (isExamMinorPreset(preset)) {
+    return `<span class="exam-row-tile t-${tone} is-stacked" aria-hidden="true"><span class="exam-tile-sub">${escapeHtml(tr("Moll", "Minor"))}</span><span>${escapeHtml(String(preset.levelNumber || ""))}</span></span>`;
+  }
   return `<span class="exam-row-tile t-${tone}" aria-hidden="true">${escapeHtml(String(preset.levelNumber || ""))}</span>`;
 }
 
@@ -427,6 +429,9 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   const visiblePresets = typeof filterExplorerExamPresets === "function"
     ? filterExplorerExamPresets(categoryKey, catCfg.presets)
     : catCfg.presets;
+  const examMaxLevelNumber = Math.max(1, ...catCfg.presets
+    .filter(p => !p.examGroup && !p.isCustomIntervalExam && !p.isCustomSolfegeExam)
+    .map(p => Number(p.levelNumber) || 0));
   const catBest = getCategoryBestExamPercent(categoryKey);
   const catBestHtml = catBest !== null
     ? `<span class="exam-sec-meta">${escapeHtml(tf("Bestwert: {pct}%", "Best: {pct}%", { pct: catBest }))}</span>`
@@ -458,7 +463,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
 
     return `
       <button type="button" class="exam-level-row${preset.examGroup === "play" ? " is-play-exam" : ""}" data-exam-level-card="${escapeHtml(preset.id)}" data-start-exam-level="${escapeHtml(preset.id)}">
-        ${buildExamLevelTileHtml(preset, catCfg.accent)}
+        ${buildExamLevelTileHtml(preset, examMaxLevelNumber)}
         <span class="exam-level-row-body">
           <span class="exam-level-title">${escapeHtml(rowTitle)}</span>
           <span class="exam-level-desc">${escapeHtml(tr(preset.desc.de, preset.desc.en))}</span>
@@ -488,7 +493,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
         <div class="exam-card-group">
           <div class="exam-custom-card-body">
             <div class="exam-custom-head">
-              ${buildExamLevelTileHtml(preset, catCfg.accent)}
+              ${buildExamLevelTileHtml(preset, examMaxLevelNumber)}
               <div class="exam-level-row-body">
                 <h3 class="exam-level-title">${escapeHtml(tr(preset.title.de, preset.title.en))}</h3>
                 <p class="exam-level-desc">${escapeHtml(tr(preset.desc.de, preset.desc.en))}</p>

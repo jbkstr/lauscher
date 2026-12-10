@@ -2372,14 +2372,6 @@ button.practice-cal-day {
   overflow: hidden;
 }
 
-.icon-text-glyph {
-  font-size: 1.08rem;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-  color: var(--icon-ink);
-  line-height: 1;
-}
-
 .icon-svg-large {
   color: var(--icon-ink);
   display: block;
@@ -8925,17 +8917,8 @@ body,
 }
 
 .category-grid-home .cat-icon-box .icon-svg-large {
-  width: 22px;
-  height: 22px;
-}
-
-.category-grid-home .cat-icon-box .icon-svg-large.melody-clef-icon {
-  width: 28px;
-  height: 28px;
-}
-
-.category-grid-home .cat-icon-box .icon-text-glyph {
-  font-size: 0.96rem;
+  width: 24px;
+  height: 24px;
 }
 
 .category-grid-home .cat-text-box h3 {
@@ -9092,11 +9075,6 @@ body,
 .category-grid-home .category-nav-card.category-grid-wide .cat-icon-box .icon-svg-large {
   width: 28px;
   height: 28px;
-}
-
-.category-grid-home .category-nav-card.category-grid-wide .cat-icon-box .icon-svg-large.melody-clef-icon {
-  width: 34px;
-  height: 34px;
 }
 
 .category-grid-home .category-nav-card.category-grid-wide .cat-text-box p {
@@ -11782,15 +11760,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .category-type-badge-wrap .node-circle-stack .node-stack-sub {
   font-size: 0.66rem;
-}
-
-.category-type-badge-wrap .node-dir-word {
-  font-size: 0.92rem;
-  max-width: 52px;
-}
-
-.category-type-badge-wrap .node-dir-word.is-long {
-  font-size: 0.68rem;
 }
 
 .category-type-badge-wrap .node-rhythm-icon {
@@ -15996,36 +15965,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 /* Stufen-Symbole mit Richtungspfeil (melodische Intervalle): Pfeil mittig über bzw. unter dem Wort */
-.node-circle.node-circle-dir {
-  flex-direction: column;
-  gap: 0;
-  line-height: 1;
-}
-.node-dir-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.02rem;
-  line-height: 1;
-}
-.node-dir-arrow svg {
-  display: block;
-}
-.node-circle-dir.is-up .node-dir-arrow {
-  margin-bottom: 0.08rem;
-}
-.node-circle-dir.is-down .node-dir-arrow {
-  margin-top: 0.1rem;
-}
-.node-dir-word {
-  font-size: 1.04rem;
-  line-height: 1.05;
-  max-width: 60px;
-}
-.node-dir-word.is-long {
-  font-size: 0.74rem;
-}
-
 /* ==========================================
    MELODIE IM NOTENSYSTEM
    ========================================== */
@@ -29839,10 +29778,6 @@ button.account-row:focus-visible {
   height: 22px;
 }
 
-.account-row-tile.cat-icon-box .icon-text-glyph {
-  font-size: 0.9rem;
-}
-
 .account-row-text {
   flex: 1;
   min-width: 0;
@@ -32227,35 +32162,6 @@ button.account-row:focus-visible {
   font-size: 0.58rem;
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir {
-  gap: 1px;
-  font-size: 0.68rem;
-}
-
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir .node-dir-arrow {
-  display: grid;
-  place-items: center;
-  line-height: 1;
-  opacity: 0.85;
-}
-
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir .node-dir-arrow svg {
-  width: 12px;
-  height: 12px;
-}
-
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir .node-dir-word {
-  white-space: nowrap;
-  font-size: 0.64rem;
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-}
-
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-dir .node-dir-word.is-long {
-  font-size: 0.54rem;
-}
-
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-circle-stack {
   gap: 1px;
   font-size: 0.7rem;
@@ -32704,13 +32610,49 @@ button.account-row:focus-visible {
   line-height: 1.04;
 }
 
-#viewCategory:not(.show-category-details) .node-circle.node-circle-dir .node-dir-arrow svg {
-  width: 11px;
-  height: 11px;
+/* Icon-Regelwerk (js/icons.js): Typ-Kachel = Tätigkeit (volle Pastellfläche, Icon in Tinte),
+   Stufen-Kachel = Ziffer (zarte Fläche, Farbe = Schwierigkeit 1 Salbei · 2 Pfirsich · 3 Flieder) */
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-type-icon {
+  padding: 0;
+  color: var(--icon-ink);
 }
 
-#viewCategory:not(.show-category-details) .node-circle.node-circle-dir .node-dir-word {
-  font-size: 0.6rem;
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-type-icon.tone-sage { background: var(--sage); }
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-type-icon.tone-peach { background: var(--peach); }
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-type-icon.tone-lilac { background: var(--lilac); }
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-type-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-level-num {
+  padding: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-level-num.tier-1 { background: var(--sage-soft); color: var(--sage-strong); }
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-level-num.tier-2 { background: var(--peach-soft); color: var(--peach-strong); }
+:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.node-level-num.tier-3 { background: var(--lilac-soft); color: var(--lilac-strong); }
+
+/* Abschluss-Karte (Prüfung, Wissen) und Lernpfad-Symbole sind ebenfalls Symbol-Kacheln: volle Pastellfläche */
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-sage { background: var(--sage); color: var(--icon-ink); }
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-peach { background: var(--peach); color: var(--icon-ink); }
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-tile.t-lilac { background: var(--lilac); color: var(--icon-ink); }
+:is(#viewPaths, #viewPathDetail) .node-circle.node-circle-icon.circle-sage { background: var(--sage); color: var(--icon-ink); }
+:is(#viewPaths, #viewPathDetail) .node-circle.node-circle-icon.circle-peach { background: var(--peach); color: var(--icon-ink); }
+:is(#viewPaths, #viewPathDetail) .node-circle.node-circle-icon.circle-lilac { background: var(--lilac); color: var(--icon-ink); }
+
+#viewCategory:not(.show-category-details) .node-circle.node-type-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+#viewCategory:not(.show-category-details) .node-circle.node-level-num {
+  font-size: 1rem;
 }
 
 @media (max-width: 360px) {
@@ -33144,30 +33086,24 @@ button.account-row:focus-visible {
 }
 
 #viewKnowledge .ref-hub-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex: none;
 }
 
-#viewKnowledge .ref-hub-icon .icon-text-glyph {
-  font-size: 0.88rem;
-  font-weight: 800;
-  line-height: 1;
-}
-
 #viewKnowledge .ref-hub-icon.badge-sage {
-  background: var(--sage-soft);
-  color: var(--sage-strong);
+  background: var(--sage);
+  color: var(--icon-ink);
 }
 
 #viewKnowledge .ref-hub-icon.badge-peach {
-  background: var(--peach-soft);
-  color: var(--peach-strong);
+  background: var(--peach);
+  color: var(--icon-ink);
 }
 
 #viewKnowledge .ref-hub-icon.badge-lilac {
-  background: var(--lilac-soft);
-  color: var(--lilac-strong);
+  background: var(--lilac);
+  color: var(--icon-ink);
 }
 
 #viewKnowledge .ref-hub-body {
@@ -33904,24 +33840,24 @@ button.account-row:focus-visible {
 }
 
 .tool-hub-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   flex: none;
 }
 
 .tool-hub-icon.badge-sage {
-  background: var(--sage-soft);
-  color: var(--sage-strong);
+  background: var(--sage);
+  color: var(--icon-ink);
 }
 
 .tool-hub-icon.badge-peach {
-  background: var(--peach-soft);
-  color: var(--peach-strong);
+  background: var(--peach);
+  color: var(--icon-ink);
 }
 
 .tool-hub-icon.badge-lilac {
-  background: var(--lilac-soft);
-  color: var(--lilac-strong);
+  background: var(--lilac);
+  color: var(--icon-ink);
 }
 
 .tool-hub-body {
@@ -36670,6 +36606,16 @@ button.account-row:focus-visible {
 .exam-row-tile.t-grey {
   background: var(--surface-warm);
   color: var(--raccoon-mid);
+}
+
+.exam-row-tile.is-icon.t-sage { background: var(--sage); color: var(--icon-ink); }
+.exam-row-tile.is-icon.t-peach { background: var(--peach); color: var(--icon-ink); }
+.exam-row-tile.is-icon.t-lilac { background: var(--lilac); color: var(--icon-ink); }
+
+.exam-row-tile:not(.is-stacked):not(.is-icon) {
+  font-size: 1.06rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .exam-row-chevron {

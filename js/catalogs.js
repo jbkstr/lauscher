@@ -4040,59 +4040,6 @@ const MODE_CATEGORY_MAP = Object.fromEntries(
 /**
  * Liefert den Kategorie-Schlüssel (z. B. "interval", "chords") für einen Übungsmodus.
  */
-// Stufen-Symbole im Rhythmus-Modul: einheitlich gezeichnete Noten & Taktangaben statt Schriftzeichen
-// (♩ ♫ ♬ 𝄽 sehen je nach Gerät/Schrift unterschiedlich aus und füllen den Kreis kaum)
-function getRhythmNodeIconSVG(kind) {
-  const head = (x, y = 36) => `<ellipse cx="${x}" cy="${y}" rx="4.7" ry="3.5" transform="rotate(-20 ${x} ${y})" fill="currentColor"/>`;
-  const stem = (x, top = 13, y = 36) => `<line x1="${x + 4.2}" y1="${y - 1}" x2="${x + 4.2}" y2="${top}" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
-  const beam = (x1, x2, y = 13) => `<line x1="${x1 + 4.2}" y1="${y}" x2="${x2 + 4.2}" y2="${y}" stroke="currentColor" stroke-width="3.8" stroke-linecap="butt"/>`;
-  const flag = (x, top = 13) => `<path d="M${x + 4.2} ${top} C${x + 5} ${top + 6}, ${x + 12} ${top + 7}, ${x + 9.5} ${top + 15}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`;
-  const note = (x, top = 13) => head(x) + stem(x, top);
-  const rest = (x) => `<path d="M${x - 2.5} 13 L${x + 3.5} 20.5 L${x - 2} 27 L${x + 3.5} 34 C${x - 2.5} 32.5, ${x - 4} 37.5, ${x + 0.5} 41.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const sig = (x, top, bottom, size = 17, y1 = 22, y2 = 40) =>
-    `<text x="${x}" y="${y1}" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${size}" fill="currentColor">${top}</text>` +
-    `<text x="${x}" y="${y2}" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="${size}" fill="currentColor">${bottom}</text>`;
-  const divider = `<line x1="24" y1="9" x2="24" y2="40" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.4"/>`;
-  const triplet = () => note(10) + note(20) + note(30) + beam(10, 30) +
-    `<text x="24.2" y="8.5" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="10" fill="currentColor">3</text>`;
-
-  let body = "";
-  switch (kind) {
-    case "meter-34-44": body = sig(12.5, "3", "4", 20, 22, 42) + divider + sig(35.5, "4", "4", 20, 22, 42); break;
-    case "meter-68": body = sig(24, "6", "8", 22, 23, 44); break;
-    case "meter-54-78": body = sig(12.5, "5", "4", 20, 22, 42) + divider + sig(35.5, "7", "8", 20, 22, 42); break;
-    case "quarter-eighths": body = note(6) + note(22) + note(34) + beam(22, 34); break;
-    case "triplet": body = triplet(); break;
-    case "sixteenths": body = note(5) + note(15) + note(25) + note(35) + beam(5, 35, 13) + beam(5, 35, 18.5); break;
-    case "syncopation": body = note(8) + `<circle cx="18" cy="35" r="2" fill="currentColor"/>` + note(30) + flag(30); break;
-    case "quarter-rest": body = note(10) + rest(32); break;
-    case "meter-eighths": body = sig(10, "3", "4", 15, 23, 40) + note(22) + note(34) + beam(22, 34); break;
-    case "tap":
-      body = `<circle cx="24" cy="28" r="6.5" fill="currentColor"/>
-        <path d="M14.5 21.5 A12 12 0 0 1 33.5 21.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
-        <path d="M9 15.5 A19 19 0 0 1 39 15.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity="0.45"/>`;
-      break;
-    case "blind":
-      body = `<path d="M5 25 C11 15, 18 11.5, 24 11.5 C30 11.5, 37 15, 43 25 C37 35, 30 38.5, 24 38.5 C18 38.5, 11 35, 5 25 Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
-        <circle cx="24" cy="25" r="5.5" fill="currentColor"/>
-        <line x1="9" y1="40" x2="39" y2="10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>`;
-      break;
-    default: return "";
-  }
-  return `<svg class="node-rhythm-icon" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
-}
-
-// Stufen-Symbol mit Richtungspfeil: aufwärts steht der Pfeil über dem Wort, abwärts darunter (reines SVG gegen Android-Emoji-Fallback)
-function renderDirectionNodeCircle(word, direction = "up", colorClass = "circle-peach") {
-  const isUp = direction !== "down";
-  const arrowSvg = isUp
-    ? `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12L12 4"/><polyline points="6 4 12 4 12 10"/></svg>`
-    : `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4L12 12"/><polyline points="12 6 12 12 6 12"/></svg>`;
-  const arrow = `<span class="node-dir-arrow" aria-hidden="true">${arrowSvg}</span>`;
-  const label = `<span class="node-dir-word${String(word).length > 5 ? " is-long" : ""}">${escapeHtml(word)}</span>`;
-  return `<div class="node-circle ${colorClass} node-circle-dir ${isUp ? "is-up" : "is-down"}">${isUp ? arrow + label : label + arrow}</div>`;
-}
-
 function getCategoryForMode(mode) {
   return MODE_CATEGORY_MAP[mode] || "cadence";
 }

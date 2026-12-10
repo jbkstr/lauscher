@@ -386,6 +386,7 @@ function refreshCategoryNodeProgress() {
 
 function markBeginnerExerciseNodes(container) {
   if (!container) return;
+  renderCategoryLevelTiles(container);
   enhanceCategoryLevelRows(container);
   const label = escapeHtml(tr("Start", "Start"));
   container.querySelectorAll(".subpage-node-btn").forEach(btn => {
@@ -532,11 +533,6 @@ function formatStackedParenTitle(title) {
   if (!m) return s;
   return `<span class="stacked-title-main">${m[1]}</span><span class="stacked-title-paren">${m[2]}</span>`;
 }
-
-// Mikrofon-Symbol für die „… treffen“-Karten (Nachsingen mit Rückmeldung)
-const SING_MATCH_NODE_MIC_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/><line x1="12" y1="17.5" x2="12" y2="21.5"/><line x1="8.5" y1="21.5" x2="15.5" y2="21.5"/></svg>`;
-// Intonations-Trainer: kleines Stimmgerät-Zeigerinstrument als Abzeichen
-const INTONATION_NODE_METER_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 16.5a8.5 8.5 0 0 1 17 0"/><path d="M12 16.5l3.6-5.6"/><path d="M12 6.4v1.8M5.4 9.6l1.3 1.1M18.6 9.6l-1.3 1.1"/><circle cx="12" cy="16.5" r="1.4" fill="currentColor"/></svg>`;
 
 /**
  * Kompakt-/Detail-Ansicht für die Übungs-Auswahlseiten (#viewCategory).
@@ -688,6 +684,144 @@ function initCategoryDetailsToggle() {
   syncCategoryDetailsUI();
 }
 
+/* ---------- Icon-Regelwerk (js/icons.js) ----------
+ * Typ-Kachel = Tätigkeit (volle Pastellfläche der Kategorie, Icon in Tinte),
+ * Stufen-Kachel = Ziffer (zarte Fläche, Farbe = Schwierigkeit: Salbei → Pfirsich → Flieder).
+ */
+const CATEGORY_TILE_TONES = Object.freeze({
+  interval: "peach", chords: "sage", cadence: "sage", solfege: "peach", modes: "sage",
+  melody: "peach", rhythm: "lilac", notation: "lilac", warmup: "peach", production: "lilac"
+});
+
+// Abschnitts-ID → Icon-ID aus LAUSCHER_ICON_PATHS; „badge:…“ = vorhandene Notenschlüssel-Grafik (getCategoryBadgeSVG)
+const CATEGORY_TYPE_ICONS = Object.freeze({
+  cadence: { "major-last": "type-bars-last", "minor-last": "type-bars-last", "major-random": "type-shuffle", "minor-random": "type-shuffle" },
+  interval: {
+    "interval-melodic": "type-up", "interval-melodic-down": "type-down", "interval-harmonic": "type-stack2",
+    "interval-drone": "type-drone", "intonation": "type-intonation", "interval-custom": "type-custom",
+    "sing-interval": "type-mic", "midi-interval": "type-play"
+  },
+  chords: {
+    "chord-arp-up": "type-arp-up", "chord-arp-down": "type-arp-down", "interval-chords": "type-stack3",
+    "chord-inversions": "type-inversion", "midi-chord": "type-play"
+  },
+  melody: { steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation" },
+  solfege: { major: "cat-degrees", minor: "cat-degrees", custom: "type-custom", "sing-degree": "type-mic" },
+  rhythm: {
+    "rhythm-meter": "type-meter", "rhythm-dictation": "type-dictation", "rhythm-groove": "type-groove",
+    "rhythm-tap": "type-tap", "rhythm-tap-read": "type-tap-read"
+  },
+  production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo" },
+  modes: { "modes-scale": "cat-ladder", "modes-char": "type-ladder-accent", "modes-cadence": "type-pendulum", "midi-scale": "type-play" },
+  notation: {
+    "notation-treble": "badge:treble", "notation-bass": "badge:bass", "notation-alto": "badge:alto",
+    "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read",
+    "notation-keys": "badge:keysig", "notation-symbols": "type-symbols"
+  },
+  warmup: {
+    "arpeggio-focus": "type-arp-up", "scales-focus": "cat-ladder", "breath-intensive": "type-breath",
+    "siren-flow": "type-siren", "quick-3min": "type-bolt", "full-5min": "type-timer", "breath-choir": "type-choir"
+  }
+});
+
+function getCategoryTypeIconSVG(categoryKey, sectionId) {
+  const iconId = CATEGORY_TYPE_ICONS[categoryKey]?.[sectionId];
+  if (!iconId) return "";
+  if (iconId.startsWith("badge:")) return getCategoryBadgeSVG(iconId.slice(6));
+  return typeof getLauscherIconSVG === "function" ? getLauscherIconSVG(iconId) : "";
+}
+
+/** Typ-Kachel eines Abschnitts; ohne Eintrag im Register bleibt fallbackHtml stehen */
+function renderCategoryTypeTile(categoryKey, sectionId, fallbackHtml = "") {
+  const svg = getCategoryTypeIconSVG(categoryKey, sectionId);
+  if (!svg) return fallbackHtml;
+  const tone = CATEGORY_TILE_TONES[categoryKey] || "sage";
+  return `<div class="node-circle node-type-icon tone-${tone}" aria-hidden="true">${svg}</div>`;
+}
+
+const LEVEL_TILE_TIERS = ["tier-1", "tier-2", "tier-3"];
+
+/**
+ * Stufen-Kacheln einer Kategorie-Seite: Ziffer statt Kürzel. Die Ziffer kommt aus dem Titel
+ * („Stufe 3: …“, „Moll 2: …“, in allen Sprachen mit ASCII-Ziffer), sonst aus der Position.
+ * Farbe nach Schwierigkeit relativ zur höchsten Ziffer der Seite. Idempotent; Typ-Kacheln
+ * (.node-type-icon, z. B. Einsing-Programme) bleiben unberührt.
+ */
+function renderCategoryLevelTiles(container) {
+  if (!container) return;
+  const entries = [];
+  container.querySelectorAll(".subpage-nodes-grid").forEach(grid => {
+    [...grid.querySelectorAll(".subpage-node-btn")].forEach((btn, idx) => {
+      const tile = btn.querySelector(".node-circle");
+      if (!tile || tile.classList.contains("node-type-icon")) return;
+      const title = btn.querySelector(".node-title")?.textContent || "";
+      const match = title.match(/(\d+)\s*[:：]/);
+      const num = Number(btn.dataset.levelNum) || (match ? Number(match[1]) : idx + 1);
+      entries.push({ tile, num });
+    });
+  });
+  if (!entries.length) return;
+  const maxNum = Math.max(...entries.map(e => e.num));
+  entries.forEach(({ tile, num }) => {
+    const tier = maxNum <= 1 ? 0 : Math.min(2, Math.floor((num - 1) * 3 / maxNum));
+    const cls = `node-circle node-level-num ${LEVEL_TILE_TIERS[tier]}`;
+    if (tile.className === cls && tile.textContent === String(num)) return;
+    tile.className = cls;
+    tile.textContent = String(num);
+    tile.setAttribute("aria-hidden", "true");
+    delete tile.dataset.autoFit;
+  });
+}
+
+/* ---------- Dur/Moll als Segment-Leiste (Kadenzen & Solfège) ---------- */
+const _categoryTonalityPref = { cadence: null, solfege: null };
+
+function getCategoryTonalityPref(categoryKey) {
+  if (_categoryTonalityPref[categoryKey]) return _categoryTonalityPref[categoryKey];
+  if (categoryKey === "cadence") return state.settings?.mode === "cadence-minor" ? "minor" : "major";
+  if (categoryKey === "solfege") return Number(state.settings?.solfegeDifficulty) > 8 ? "minor" : "major";
+  return "major";
+}
+
+function isCategorySectionAllowed(categoryKey, sectionId) {
+  if (typeof isExplorerModeEnabled !== "function" || !isExplorerModeEnabled()) return true;
+  const allowed = EXPLORER_MODE_POLICY?.allowedSections?.[categoryKey];
+  return !Array.isArray(allowed) || allowed.includes(sectionId);
+}
+
+/** Abschnitts-ID im bevorzugten Tongeschlecht – im Entdecker-Modus nur, wenn erlaubt */
+function pickCategoryTonalitySectionId(categoryKey, idFor) {
+  const pref = getCategoryTonalityPref(categoryKey);
+  const order = pref === "minor" ? ["minor", "major"] : ["major", "minor"];
+  return order.map(idFor).find(id => isCategorySectionAllowed(categoryKey, id)) || idFor(order[0]);
+}
+
+function renderCategoryTonalitySegment(categoryKey, current, idFor) {
+  const options = ["major", "minor"].filter(t => isCategorySectionAllowed(categoryKey, idFor(t)));
+  if (options.length < 2) return "";
+  return `
+    <div class="notation-key-toolbar category-tonality-toolbar">
+      <div class="notation-key-quick-group">
+        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Tongeschlecht", "Tonality"))}">
+          ${options.map(t => `
+            <button type="button" class="k-filter-pill${t === current ? " active" : ""}" data-category-tonality="${escapeHtml(idFor(t))}" data-tonality="${t}" aria-pressed="${t === current}">${escapeHtml(t === "minor" ? tr("Moll", "Minor") : tr("Dur", "Major"))}</button>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function bindCategoryTonalitySegment(container, categoryKey) {
+  container.querySelectorAll("[data-category-tonality]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.classList.contains("active")) return;
+      _categoryTonalityPref[categoryKey] = btn.dataset.tonality === "minor" ? "minor" : "major";
+      openCategoryPage(categoryKey, { sectionId: btn.dataset.categoryTonality, skipHistoryPush: true });
+    });
+  });
+}
+
 function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
   const visibleItems = typeof filterExplorerCategoryItems === "function"
     ? filterExplorerCategoryItems(categoryKey, items)
@@ -715,7 +849,7 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
             const compactMeta = getCompactCategoryMeta(item.meta);
             return `
             <button type="button" class="category-type-card" data-open-cat-section="${escapeHtml(item.id)}">
-              <span class="category-type-badge-wrap" aria-hidden="true">${item.badgeHtml}</span>
+              <span class="category-type-badge-wrap" aria-hidden="true">${renderCategoryTypeTile(categoryKey, item.id, item.badgeHtml || "")}</span>
               <span class="category-type-body">
                 <span class="category-type-title">${item.titleHtml || item.title}</span>
                 <span class="category-type-desc">${item.desc}</span>
@@ -740,88 +874,95 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
 
 function renderCadenceCategoryPage(container, activeSection, categoryKey) {
   const CADENCE_LEVELS = [
-    { level: 1, circle: "circle-sage",  badge: "I–V",   title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("I, IV, V und vi", "I, IV, V & vi") },
-    { level: 2, circle: "circle-sage",  badge: "ii–vi", title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle leitereigenen Stufen", "All diatonic scale degrees") },
-    { level: 3, circle: "circle-peach", badge: "V/V",   title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit Sekundärdominante & V7", "With secondary dominant & V7") },
-    { level: 4, circle: "circle-lilac", badge: "bII7",  title: tr("Stufe 4: Jazz & Tritone", "Level 4: Jazz & Tritone"), sub: tr("Inklusive Tritonussubstitution", "Including tritone substitution") }
+    { level: 1, title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("I, IV, V und vi", "I, IV, V & vi") },
+    { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle leitereigenen Stufen", "All diatonic scale degrees") },
+    { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit Sekundärdominante & V7", "With secondary dominant & V7") },
+    { level: 4, title: tr("Stufe 4: Jazz & Tritone", "Level 4: Jazz & Tritone"), sub: tr("Inklusive Tritonussubstitution", "Including tritone substitution") }
   ];
 
   const MINOR_CADENCE_LEVELS = [
-    { level: 1, circle: "circle-sage",  badge: "i–V",     title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("i, iv, V und VI", "i, iv, V & VI") },
-    { level: 2, circle: "circle-sage",  badge: "ii°–VII", nodeClass: "node-circle-nowrap", title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),     sub: tr("Alle leitereigenen Stufen inkl. v und V", "All diatonic degrees incl. v & V") },
-    { level: 3, circle: "circle-peach", badge: "N6",      title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit V7, V/V & Neapolitaner", "With V7, V/V & Neapolitan") },
-    { level: 4, circle: "circle-lilac", badge: "iiø7",    title: tr("Stufe 4: Jazz & Tritone", "Level 4: Jazz & Tritone"), sub: tr("Moll-ii–V & Tritonussubstitution", "Minor ii–V & tritone substitution") }
+    { level: 1, title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("i, iv, V und VI", "i, iv, V & VI") },
+    { level: 2, title: tr("Stufe 2: Diatonisch", "Level 2: Diatonic"),       sub: tr("Alle leitereigenen Stufen inkl. v und V", "All diatonic degrees incl. v & V") },
+    { level: 3, title: tr("Stufe 3: Erweitert", "Level 3: Extended"),        sub: tr("Mit V7, V/V & Neapolitaner", "With V7, V/V & Neapolitan") },
+    { level: 4, title: tr("Stufe 4: Jazz & Tritone", "Level 4: Jazz & Tritone"), sub: tr("Moll-ii–V & Tritonussubstitution", "Minor ii–V & tritone substitution") }
   ];
 
+  // Dur und Moll sind keine eigenen Typen: Die Auswahl zeigt „Ziel: Takt 4“ und „Zufälliger Takt“,
+  // Dur/Moll wählt die Segment-Leiste auf der Stufen-Seite. Die vier Abschnitts-IDs bleiben (Verlauf, Mixe, Entdecker).
+  const levelsMeta = `${tf("{n} Stufen", "{n} Levels", { n: 4 })} • ${tr("Dur & Moll", "Major & Minor")}`;
   const CADENCE_TYPES = [
     {
       id: "major-last",
       posMode: "last",
       tonality: "major",
-      isBeginner: true,
-      badgeHtml: `<div class="node-circle circle-sage">I–V</div>`,
-      title: tr("Dur • Ziel: Takt 4", "Major • Target: Bar 4"),
+      title: tr("Ziel: Takt 4", "Target: Bar 4"),
+      headerTitle: tr("Dur • Ziel: Takt 4", "Major • Target: Bar 4"),
       sectionTitle: tr("Übungen zu Kadenzen • Ziel: Takt 4", "Cadence Exercises • Target: Bar 4"),
       desc: tr("Höre drei Takte Kontext und bestimme die gesuchte 4. Stufe", "Listen to three bars of context and identify the missing 4th chord"),
-      meta: tf("{n} Stufen", "{n} Levels", { n: 4 })
+      meta: levelsMeta
     },
     {
       id: "major-random",
       posMode: "random",
       tonality: "major",
-      isBeginner: false,
-      badgeHtml: `<div class="node-circle circle-peach has-random-badge">I–V<span class="node-random-badge">?</span></div>`,
-      title: tr("Dur • Zufälliger Takt", "Major • Random Bar"),
+      title: tr("Zufälliger Takt", "Random Measure"),
+      headerTitle: tr("Dur • Zufälliger Takt", "Major • Random Bar"),
       sectionTitle: tr("Übungen zu Kadenzen • Zufälliger Takt", "Cadence Exercises • Random Bar"),
       desc: tr("Die fehlende Stufe steht an einer zufälligen Stelle (Takt 1–4)", "The missing chord appears in a random position (Bars 1–4)"),
-      meta: tf("{n} Stufen", "{n} Levels", { n: 4 })
+      meta: levelsMeta
     },
     {
       id: "minor-last",
       posMode: "last",
       tonality: "minor",
-      isBeginner: true,
-      badgeHtml: `<div class="node-circle circle-lilac">i–V</div>`,
-      title: tr("Moll • Ziel: Takt 4", "Minor • Target: Bar 4"),
+      title: tr("Ziel: Takt 4", "Target: Bar 4"),
+      headerTitle: tr("Moll • Ziel: Takt 4", "Minor • Target: Bar 4"),
       sectionTitle: tr("Moll-Kadenzen • Ziel: Takt 4", "Minor Cadences • Target: Bar 4"),
       desc: tr("Dieselben Übungen in Moll-Tonarten: Höre drei Takte Kontext und bestimme die gesuchte 4. Stufe", "The same exercises in minor keys: listen to three bars of context and identify the missing 4th chord"),
-      meta: tf("{n} Stufen", "{n} Levels", { n: 4 })
+      meta: levelsMeta
     },
     {
       id: "minor-random",
       posMode: "random",
       tonality: "minor",
-      isBeginner: false,
-      badgeHtml: `<div class="node-circle circle-lilac has-random-badge">i–V<span class="node-random-badge">?</span></div>`,
-      title: tr("Moll • Zufälliger Takt", "Minor • Random Bar"),
+      title: tr("Zufälliger Takt", "Random Measure"),
+      headerTitle: tr("Moll • Zufälliger Takt", "Minor • Random Bar"),
       sectionTitle: tr("Moll-Kadenzen • Zufälliger Takt", "Minor Cadences • Random Bar"),
       desc: tr("Die fehlende Moll-Stufe steht an einer zufälligen Stelle (Takt 1–4)", "The missing minor-key chord appears in a random position (Bars 1–4)"),
-      meta: tf("{n} Stufen", "{n} Levels", { n: 4 })
+      meta: levelsMeta
     }
   ];
 
   const selectedCad = activeSection ? CADENCE_TYPES.find(t => t.id === activeSection) : null;
   if (!selectedCad) {
     state.activeCategorySection = null;
-    renderCategoryTypeMenu(container, categoryKey, CADENCE_TYPES);
+    const menuItems = ["last", "random"].map(pos => {
+      const id = pickCategoryTonalitySectionId(categoryKey, t => `${t}-${pos}`);
+      return CADENCE_TYPES.find(t => t.id === id);
+    });
+    renderCategoryTypeMenu(container, categoryKey, menuItems);
   } else {
-    state.activeCategorySectionTitle = selectedCad.title;
+    _categoryTonalityPref.cadence = selectedCad.tonality;
+    state.activeCategorySectionTitle = selectedCad.headerTitle;
     const levels = selectedCad.tonality === "minor" ? MINOR_CADENCE_LEVELS : CADENCE_LEVELS;
+    const isRandom = selectedCad.posMode === "random";
     container.innerHTML = `
+      ${renderCategoryTonalitySegment(categoryKey, selectedCad.tonality, t => `${t}-${selectedCad.posMode}`)}
       <div class="subpage-section">
         <h3 class="subpage-section-title">${selectedCad.sectionTitle}</h3>
         <p class="subpage-section-desc">${selectedCad.desc}</p>
         <div class="subpage-nodes-grid">
           ${levels.map(lv => `
             <button class="subpage-node-btn" data-launch-cadence="${lv.level}" data-cadence-pos="${selectedCad.posMode}" data-cadence-tonality="${selectedCad.tonality}">
-              <div class="node-circle ${lv.circle}${lv.nodeClass ? ` ${lv.nodeClass}` : ""}${selectedCad.posMode === "random" ? " has-random-badge" : ""}">${lv.badge}${selectedCad.posMode === "random" ? `<span class="node-random-badge" title="${tr("Zufälliger Takt", "Random Measure")}">?</span>` : ""}</div>
+              <div class="node-circle"></div>
               <span class="node-title">${lv.title}</span>
-              <span class="node-sub">${selectedCad.posMode === "random" ? `${lv.sub} ${tr("(Zufallstakt)", "(Random Bar)")}` : lv.sub}</span>
+              <span class="node-sub">${isRandom ? `${lv.sub} ${tr("(Zufallstakt)", "(Random Bar)")}` : lv.sub}</span>
             </button>
           `).join("")}
         </div>
       </div>
     `;
+    bindCategoryTonalitySegment(container, categoryKey);
 
     container.querySelectorAll("[data-launch-cadence]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -844,7 +985,6 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach oben", "Two notes played sequentially upward from the reference pitch"),
       circle: "circle-peach",
       dir: "up",
-      badgeHtml: renderDirectionNodeCircle("1–5", "up", "circle-peach"),
       isBeginner: true
     },
     {
@@ -853,7 +993,6 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       desc: tr("Zwei Töne erklingen nacheinander vom Ausgangston nach unten", "Two notes played sequentially downward from the reference pitch"),
       circle: "circle-peach",
       dir: "down",
-      badgeHtml: renderDirectionNodeCircle("1–5", "down", "circle-peach"),
       isBeginner: true
     },
     {
@@ -862,7 +1001,6 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       desc: tr("Beide Töne erklingen gleichzeitig als Zusammenklang", "Both notes sounded simultaneously in harmony"),
       circle: "circle-lilac",
       dir: null,
-      badgeHtml: `<div class="node-circle circle-lilac">1+5</div>`,
       isBeginner: true
     },
     {
@@ -871,7 +1009,6 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       desc: tr("Eine warme Streicher-Fläche hält den Grundton – nach kurzer Verzögerung erklingt der gesuchte Intervallton auf dem Klavier darüber", "A warm strings pad sustains the root pitch — after a short delay, piano plays the target interval tone above it"),
       circle: "circle-sage",
       dir: null,
-      badgeHtml: `<div class="node-circle circle-sage node-circle-compact">Pad</div>`,
       isBeginner: true
     }
   ];
@@ -891,7 +1028,6 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       group: groupListen,
       title: sec.title,
       desc: sec.desc,
-      badgeHtml: sec.badgeHtml,
       meta: tr("9 Stufen • Dur, Moll & Chromatisch", "9 Levels • Major, Minor & Chromatic"),
       isBeginner: sec.isBeginner
     })),
@@ -903,7 +1039,6 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         "Über einem Bordun erklingt ein zweiter Ton – ist er zu tief, sauber oder zu hoch? Schärft das Gehör für Schwebungen, wie es Streicher, Bläser und Chöre brauchen.",
         "A second tone sounds over a drone — is it flat, in tune or sharp? Trains your ear for beating, just as string, wind and choir musicians need it."
       ),
-      badgeHtml: `<div class="node-circle circle-lilac">${INTONATION_NODE_METER_SVG}</div>`,
       meta: tr("5 Stufen • 35 bis 5 Cent", "5 Levels • 35 down to 5 cents"),
       isBeginner: false
     },
@@ -915,7 +1050,6 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         "Wähle deinen festen Grundton (oder Zufall), eine Tonleiter bzw. Kirchentonart und passe die abgefragten Intervalle beliebig an.",
         "Choose a fixed root key (or random), pick any scale or church mode, and customize which intervals are tested."
       ),
-      badgeHtml: `<div class="node-circle circle-peach node-circle-compact">${tr("Frei", "Free")}</div>`,
       meta: tr("Frei wählbar • alle 4 Spielarten", "Custom • all 4 playback modes"),
       isBeginner: false
     },
@@ -927,7 +1061,6 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         "Der Ausgangston erklingt, du singst das angezeigte Intervall – Lauscher hört über das Mikrofon zu und sagt dir, ob du getroffen hast.",
         "The root note plays, you sing the interval shown — Lauscher listens through the microphone and tells you whether you hit it."
       ),
-      badgeHtml: `<div class="node-circle circle-sage">${SING_MATCH_NODE_MIC_SVG}</div>`,
       meta: tr("9 Stufen • mit Mikrofon", "9 Levels • with microphone"),
       isBeginner: false
     },
@@ -939,50 +1072,31 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         "Der Ausgangston erklingt, du spielst das angezeigte Intervall auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.",
         "The root note plays and you play the shown interval on your keyboard or digital piano — or on the on-screen keyboard without one."
       ),
-      badgeHtml: `<div class="node-circle circle-lilac"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M7.5 5v8.5M12 5v8.5M16.5 5v8.5"/><rect x="6" y="5" width="3" height="7" rx="0.6" fill="currentColor"/><rect x="10.5" y="5" width="3" height="7" rx="0.6" fill="currentColor"/><rect x="15" y="5" width="3" height="7" rx="0.6" fill="currentColor"/></svg></div>`,
       meta: tr("9 Stufen • Keyboard oder Bildschirm", "9 Levels • Keyboard or screen"),
       isBeginner: false
     }
   ];
 
-  const renderIntBadge = (sec, text) => {
-    if (sec.dir) {
-      return renderDirectionNodeCircle(text, sec.dir, sec.circle);
-    }
-    const cls = String(text).length > 3 ? " node-circle-compact node-circle-nowrap" : "";
-    return `<div class="node-circle ${sec.circle}${cls}">${text}</div>`;
-  };
-
   const getSectionCardGroups = (sec) => {
-    const begCircleHtml = sec.dir
-      ? renderDirectionNodeCircle("1–5", sec.dir, sec.circle)
-      : `<div class="node-circle ${sec.circle}">1+5</div>`;
-    const begMinCircleHtml = sec.dir
-      ? renderDirectionNodeCircle("1–♭3", sec.dir, sec.circle)
-      : `<div class="node-circle ${sec.circle} node-circle-compact node-circle-nowrap">1+♭3</div>`;
     return {
       major: [
         {
           lvl: 1,
-          circleHtml: begCircleHtml,
           title: tr("Stufe 1: Einsteiger", "Level 1: Beginner"),
           sub: tr("Prime, gr. Terz, Quinte, Oktave", "Unison, Maj 3rd, 5th & Octave")
         },
         {
           lvl: 2,
-          circleHtml: renderIntBadge(sec, "1–4"),
           title: tr("Stufe 2: Dur 1–4", "Level 2: Major 1–4"),
           sub: tr("Untere Hälfte: Prime, gr. Sek., gr. Terz, Quarte", "Lower half: Unison, Maj 2nd, Maj 3rd, 4th")
         },
         {
           lvl: 3,
-          circleHtml: renderIntBadge(sec, "5–8"),
           title: tr("Stufe 3: Dur 5–8", "Level 3: Major 5–8"),
           sub: tr("Obere Hälfte: Quinte, gr. Sexte, gr. Sept., Oktave", "Upper half: 5th, Maj 6th, Maj 7th, Octave")
         },
         {
           lvl: 4,
-          circleHtml: renderIntBadge(sec, tr("Dur", "Maj")),
           title: tr("Stufe 4: Dur-Tonleiter", "Level 4: Major Scale"),
           sub: tr("Alle 8 diatonischen Dur-Intervalle", "All 8 diatonic major intervals")
         }
@@ -990,25 +1104,21 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       minor: [
         {
           lvl: 6,
-          circleHtml: begMinCircleHtml,
           title: tr("Moll 1: Einsteiger", "Minor 1: Beginner"),
           sub: tr("Prime, kl. Terz, Quinte, Oktave", "Unison, Min 3rd, 5th & Octave")
         },
         {
           lvl: 7,
-          circleHtml: renderIntBadge(sec, "1–4m"),
           title: tr("Moll 2: Moll 1–4", "Minor 2: Minor 1–4"),
           sub: tr("Untere Hälfte: Prime, gr. Sek., kl. Terz, Quarte", "Lower half: Unison, Maj 2nd, Min 3rd, 4th")
         },
         {
           lvl: 8,
-          circleHtml: renderIntBadge(sec, "5–8m"),
           title: tr("Moll 3: Moll 5–8", "Minor 3: Minor 5–8"),
           sub: tr("Obere Hälfte: Quinte, kl. Sexte, kl. Sept., Oktave", "Upper half: 5th, Min 6th, Min 7th, Octave")
         },
         {
           lvl: 9,
-          circleHtml: renderIntBadge(sec, tr("Moll", "Min")),
           title: tr("Moll 4: Moll-Tonleiter", "Minor 4: Minor Scale"),
           sub: tr("Alle 8 Intervalle in natürlichem Moll", "All 8 natural minor intervals")
         }
@@ -1016,7 +1126,6 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       chromatic: [
         {
           lvl: 5,
-          circleHtml: renderIntBadge(sec, tr("Alle", "All")),
           title: tr("Stufe 5: Chromatisch", "Level 5: Chromatic"),
           sub: tr("Alle 15 Intervalle bis zur None", "All 15 intervals up to a 9th")
         }
@@ -1036,7 +1145,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       const groups = getSectionCardGroups(sec);
       const renderSingCards = (cards) => cards.map(card => `
         <button class="subpage-node-btn" data-launch-sing-int="${card.lvl}">
-          ${card.circleHtml}
+          <div class="node-circle"></div>
           <span class="node-title">${card.title}</span>
           <span class="node-sub">${card.sub}</span>
         </button>
@@ -1096,7 +1205,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       const groups = getSectionCardGroups(sec);
       const renderMidiCards = (cards) => cards.map(card => `
         <button class="subpage-node-btn" data-launch-midi-int="${card.lvl}">
-          ${card.circleHtml}
+          <div class="node-circle"></div>
           <span class="node-title">${card.title}</span>
           <span class="node-sub">${card.sub}</span>
         </button>
@@ -1257,22 +1366,22 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
 
           <div class="subpage-nodes-grid" style="margin-top: 0.7rem;">
             <button class="subpage-node-btn" data-launch-int="interval-melodic" data-int-lvl="10">
-              ${renderDirectionNodeCircle(tr("Frei", "Free"), "up")}
+              ${renderCategoryTypeTile("interval", "interval-melodic")}
               <span class="node-title">${tr("Aufwärts (Eigene Auswahl)", "Ascending (Custom)")}</span>
               <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
             </button>
             <button class="subpage-node-btn" data-launch-int="interval-melodic-down" data-int-lvl="10">
-              ${renderDirectionNodeCircle(tr("Frei", "Free"), "down")}
+              ${renderCategoryTypeTile("interval", "interval-melodic-down")}
               <span class="node-title">${tr("Abwärts (Eigene Auswahl)", "Descending (Custom)")}</span>
               <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
             </button>
             <button class="subpage-node-btn" data-launch-int="interval-harmonic" data-int-lvl="10">
-              <div class="node-circle circle-lilac node-circle-compact">${tr("Frei", "Free")}</div>
+              ${renderCategoryTypeTile("interval", "interval-harmonic")}
               <span class="node-title">${tr("Harmonisch (Eigene Auswahl)", "Harmonic (Custom)")}</span>
               <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
             </button>
             <button class="subpage-node-btn" data-launch-int="interval-drone" data-int-lvl="10">
-              <div class="node-circle circle-sage node-circle-compact">${tr("Frei", "Free")}</div>
+              ${renderCategoryTypeTile("interval", "interval-drone")}
               <span class="node-title">${tr("Grundton-Fläche (Eigene Auswahl)", "Root Pad (Custom)")}</span>
               <span class="node-sub">${escapeHtml(summaryBadge)} • ${activePool.length} ${tr("Intervalle", "Intervals")}</span>
             </button>
@@ -1345,7 +1454,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     const groups = getSectionCardGroups(sec);
     const renderIntCards = (cards) => cards.map(card => `
       <button class="subpage-node-btn" data-launch-int="${sec.mode}" data-int-lvl="${card.lvl}">
-        ${card.circleHtml}
+        <div class="node-circle"></div>
         <span class="node-title">${card.title}</span>
         <span class="node-sub">${card.sub}</span>
       </button>
@@ -1386,7 +1495,6 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     {
       mode: "chord-arp-up",
       circleClass: "circle-sage",
-      badgeHtml: renderDirectionNodeCircle("Δ", "up", "circle-sage"),
       isBeginner: true,
       title: tr("Akkord-Arpeggio (Aufwärts ↗)", "Chord Arpeggio (Ascending ↗)"),
       desc: tr("Akkordtöne erklingen nacheinander von unten nach oben – ideal zum Heraushören einzelner Terzen &amp; Septimen", "Chord tones roll upward note by note — ideal for hearing every 3rd, 5th &amp; 7th clearly")
@@ -1394,7 +1502,6 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     {
       mode: "chord-arp-down",
       circleClass: "circle-lilac",
-      badgeHtml: renderDirectionNodeCircle("Δ", "down", "circle-lilac"),
       isBeginner: true,
       title: tr("Akkord-Arpeggio (Abwärts ↘)", "Chord Arpeggio (Descending ↘)"),
       desc: tr("Akkordtöne erklingen nacheinander von oben nach unten", "Chord tones cascade downward from top to bottom")
@@ -1402,7 +1509,6 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     {
       mode: "interval-chords",
       circleClass: "circle-peach",
-      badgeHtml: `<div class="node-circle circle-peach node-circle-compact node-circle-nowrap">Δ/7</div>`,
       isBeginner: true,
       title: tr("Akkorde (Gleichzeitig)", "Chords (Simultaneous)"),
       desc: tr("Drei bis fünf Töne gleichzeitig als Vollklang – von einfachen Dreiklängen bis zu Jazz-Akkorden", "Three to five notes sounded together as one chord — from simple triads to jazz voicings")
@@ -1433,7 +1539,6 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
         ? formatStackedParenTitle(sec.title.replace(/\s+([↗↘]\))/, "\u00A0$1"))
         : undefined,
       desc: sec.desc,
-      badgeHtml: sec.badgeHtml,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: sec.isBeginner
     })),
@@ -1442,7 +1547,6 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
       group: chordListenGroup,
       title: tr("Akkordumkehrungen", "Chord Inversions"),
       desc: tr("Erkenne, welcher Akkordton ganz unten im Bass liegt (Grundstellung, 1., 2. oder 3. Umkehrung)", "Identify which chord tone sits lowest in the bass (Root Position, 1st, 2nd or 3rd Inversion)"),
-      badgeHtml: `<div class="node-circle circle-sage node-circle-compact node-circle-nowrap">1/3/5</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false
     },
@@ -1454,7 +1558,6 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
         "Greife den angezeigten Akkord (inkl. Umkehrungen & Vierklängen) auf deinem Keyboard oder Digitalpiano – ohne Instrument auf der Bildschirm-Klaviatur.",
         "Play the shown chord (including inversions & 7th chords) on your keyboard or digital piano — or on the on-screen keyboard without one."
       ),
-      badgeHtml: `<div class="node-circle circle-lilac"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M7.5 5v8.5M12 5v8.5M16.5 5v8.5"/><rect x="6" y="5" width="3" height="7" rx="0.6" fill="currentColor"/><rect x="10.5" y="5" width="3" height="7" rx="0.6" fill="currentColor"/><rect x="15" y="5" width="3" height="7" rx="0.6" fill="currentColor"/></svg></div>`,
       meta: tr("4 Stufen • Keyboard oder Bildschirm", "4 Levels • Keyboard or screen"),
       isBeginner: false
     }
@@ -1565,7 +1668,6 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
       id: "steady",
       title: tr("Gleichmäßig (Basis)", "Steady (Basics)"),
       desc: tr("4 gleichlange halbe Noten – voller Fokus auf Tonhöhen & Solfège-Stufen", "4 steady half notes — full focus on pitch & Solfège degrees"),
-      badgeHtml: `<div class="node-circle circle-sage node-circle-compact">${tr("Basis", "Basic", { fr: "Bases", es: "Bases", it: "Base", pl: "Baza", uk: "База", ur: "بنیادی", tr: "Temel", ar: "أساسي" })}</div>`,
       meta: tr("3 Tonräume • Do–Fa, Sol–Do & Ganze Tonart", "3 Ranges • Do–Fa, Sol–Do & Full Key"),
       isBeginner: true
     },
@@ -1573,7 +1675,6 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
       id: "rhythmic",
       title: tr("Rhythmische Melodie", "Rhythmic Melody"),
       desc: tr("4–6 Töne in echten Phrasen (4/4 & 3/4) – der Rhythmus ist sichtbar vorgegeben", "4–6 notes in musical phrases (4/4 & 3/4) — rhythm is shown as a guide"),
-      badgeHtml: `<div class="node-circle circle-peach">4–6</div>`,
       meta: tr("3 Tonräume • Do–Fa, Sol–Do & Ganze Tonart", "3 Ranges • Do–Fa, Sol–Do & Full Key"),
       isBeginner: true
     },
@@ -1582,7 +1683,6 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
       title: tr("Kombi-Diktat", "Full Dictation"),
       desc: tr("Tonhöhe UND Notenlänge (♪, ♩, ♩., 𝅗𝅥) gemeinsam nach Gehör heraushören", "Identify both pitch AND note duration (♪, ♩, ♩., 𝅗𝅥) together by ear")
         .replace("(♪, ♩, ♩., 𝅗𝅥)", '<span class="nowrap-group">(♪, ♩, ♩., 𝅗𝅥)</span>'),
-      badgeHtml: `<div class="node-circle circle-lilac node-circle-icon">${getCategoryBadgeSVG("melody-dict")}</div>`,
       meta: tr("3 Tonräume • Do–Fa, Sol–Do & Ganze Tonart", "3 Ranges • Do–Fa, Sol–Do & Full Key"),
       isBeginner: false
     }
@@ -1666,18 +1766,20 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
   const SOLFEGE_TYPE_ITEMS = [
     {
       id: "major",
-      title: tr("Solfège • Dur", "Solfège • Major"),
+      title: tr("Tonstufen hören", "Hear Scale Degrees"),
+      headerTitle: tr("Solfège • Dur", "Solfège • Major"),
       desc: tr("Höre die Dur-Kadenz (I–vi–IV–V) und erkenne die gespielte Tonstufe auf der Klaviatur", "Hear the major cadence (I–vi–IV–V) and identify the target scale degree on the keyboard"),
-      badgeHtml: `<div class="node-circle circle-sage">${tr("Dur", "Maj")}</div>`,
-      meta: tr("8 Stufen • Do–Fa, Sol–Do bis Tonartwechsel", "8 Levels • Do–Fa, Sol–Do to Key Changes"),
+      menuDesc: tr("Eine Kadenz stellt die Tonart ein – erkenne die Stufe, die danach erklingt. In Dur oder Moll.", "A cadence sets the key – identify the degree that follows. In major or minor."),
+      meta: `${tf("{n} Stufen", "{n} Levels", { n: 8 })} • ${tr("Dur & Moll", "Major & Minor")}`,
       isBeginner: true
     },
     {
       id: "minor",
-      title: tr("Solfège • Moll", "Solfège • Minor"),
+      title: tr("Tonstufen hören", "Hear Scale Degrees"),
+      headerTitle: tr("Solfège • Moll", "Solfège • Minor"),
       desc: tr("Höre die Moll-Kadenz (i–VI–iv–V) und erkenne die gespielte Tonstufe in Natürlich Moll", "Hear the minor cadence (i–VI–iv–V) and identify the target degree in Natural Minor"),
-      badgeHtml: `<div class="node-circle circle-lilac">${tr("Moll", "Min")}</div>`,
-      meta: tr("8 Stufen • Do–Fa, Sol–Do bis Tonartwechsel", "8 Levels • Do–Fa, Sol–Do to Key Changes"),
+      menuDesc: tr("Eine Kadenz stellt die Tonart ein – erkenne die Stufe, die danach erklingt. In Dur oder Moll.", "A cadence sets the key – identify the degree that follows. In major or minor."),
+      meta: `${tf("{n} Stufen", "{n} Levels", { n: 8 })} • ${tr("Dur & Moll", "Major & Minor")}`,
       isBeginner: true
     },
     {
@@ -1685,7 +1787,6 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
       title: tr("Eigene Tonart (Dur & Moll)", "Custom Key (Major & Minor)"),
       titleHtml: formatStackedParenTitle(tr("Eigene Tonart (Dur & Moll)", "Custom Key (Major & Minor)")),
       desc: tr("Wähle beliebige Dur- oder Moll-Tonart, Tonraum & Oktavlage frei – auch direkt in der Übung jederzeit anpassbar", "Choose any major or minor key, scale half & octave register freely — also adjustable anytime inside the exercise"),
-      badgeHtml: `<div class="node-circle circle-peach node-circle-compact">${tr("Frei", "Free")}</div>`,
       meta: tr("Frei wählbar • Dur & Moll", "Custom • Major & Minor"),
       isBeginner: false
     },
@@ -1696,7 +1797,6 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
         "Eine Kadenz stellt die Tonart ein, dann singst du die angezeigte Stufe – Lauscher hört über das Mikrofon zu.",
         "A cadence sets the key, then you sing the degree shown — Lauscher listens through the microphone."
       ),
-      badgeHtml: `<div class="node-circle circle-sage">${SING_MATCH_NODE_MIC_SVG}</div>`,
       meta: tr("5 Stufen • mit Mikrofon", "5 Levels • with microphone"),
       isBeginner: false
     }
@@ -1716,15 +1816,20 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
   const selectedSolfType = activeSection ? SOLFEGE_TYPE_ITEMS.find(t => t.id === activeSection) : null;
   if (!selectedSolfType) {
     state.activeCategorySection = null;
-    renderCategoryTypeMenu(container, categoryKey, SOLFEGE_TYPE_ITEMS);
+    // Dur und Moll teilen sich einen Eintrag; die Segment-Leiste auf der Stufen-Seite wechselt
+    const hearId = pickCategoryTonalitySectionId(categoryKey, t => t);
+    const menuItems = SOLFEGE_TYPE_ITEMS
+      .filter(item => item.id !== (hearId === "major" ? "minor" : "major"))
+      .map(item => (item.menuDesc ? { ...item, desc: item.menuDesc } : item));
+    renderCategoryTypeMenu(container, categoryKey, menuItems);
   } else if (selectedSolfType.id === "sing-degree") {
     state.activeCategorySectionTitle = selectedSolfType.title;
     const singDegreeCards = [
-      { lvl: 1, circle: "circle-sage", badge: "Do Mi Sol", title: tr("Stufe 1: Dreiklang", "Level 1: Triad") },
-      { lvl: 2, circle: "circle-sage", badge: "Do–Fa", title: tr("Stufe 2: Untere Hälfte", "Level 2: Lower Half") },
-      { lvl: 3, circle: "circle-sage", badge: "Sol–Do", title: tr("Stufe 3: Obere Hälfte", "Level 3: Upper Half") },
-      { lvl: 4, circle: "circle-peach", badge: tr("Dur", "Maj"), title: tr("Stufe 4: Dur-Tonleiter", "Level 4: Major Scale") },
-      { lvl: 5, circle: "circle-lilac", badge: tr("Moll", "Min"), title: tr("Stufe 5: Moll-Tonleiter", "Level 5: Minor Scale") }
+      { lvl: 1, title: tr("Stufe 1: Dreiklang", "Level 1: Triad") },
+      { lvl: 2, title: tr("Stufe 2: Untere Hälfte", "Level 2: Lower Half") },
+      { lvl: 3, title: tr("Stufe 3: Obere Hälfte", "Level 3: Upper Half") },
+      { lvl: 4, title: tr("Stufe 4: Dur-Tonleiter", "Level 4: Major Scale") },
+      { lvl: 5, title: tr("Stufe 5: Moll-Tonleiter", "Level 5: Minor Scale") }
     ];
     container.innerHTML = `
       <div class="subpage-section">
@@ -1733,7 +1838,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
         <div class="subpage-nodes-grid">
           ${singDegreeCards.map(card => `
             <button class="subpage-node-btn" data-launch-sing-degree="${card.lvl}">
-              <div class="node-circle ${card.circle} node-circle-compact">${escapeHtml(card.badge)}</div>
+              <div class="node-circle"></div>
               <span class="node-title">${card.title}</span>
               <span class="node-sub">${escapeHtml(getSingDegreeLevelLabel(card.lvl))}</span>
             </button>
@@ -1750,8 +1855,10 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
       });
     });
   } else if (selectedSolfType.id === "major") {
-    state.activeCategorySectionTitle = selectedSolfType.title;
+    _categoryTonalityPref.solfege = "major";
+    state.activeCategorySectionTitle = selectedSolfType.headerTitle;
     container.innerHTML = `
+      ${renderCategoryTonalitySegment(categoryKey, "major", t => t)}
       <div class="subpage-section">
         <h3 class="subpage-section-title subpage-section-title-tones">
           <span class="subpage-section-title-main">${tr("Solfège • Dur", "Solfège • Major")}</span>
@@ -1810,9 +1917,12 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
       </div>
     `;
     bindSolfegeLaunchButtons(container);
+    bindCategoryTonalitySegment(container, categoryKey);
   } else if (selectedSolfType.id === "minor") {
-    state.activeCategorySectionTitle = selectedSolfType.title;
+    _categoryTonalityPref.solfege = "minor";
+    state.activeCategorySectionTitle = selectedSolfType.headerTitle;
     container.innerHTML = `
+      ${renderCategoryTonalitySegment(categoryKey, "minor", t => t)}
       <div class="subpage-section">
         <h3 class="subpage-section-title subpage-section-title-tones">
           <span class="subpage-section-title-main">${tr("Solfège • Moll", "Solfège • Minor")}</span>
@@ -1871,6 +1981,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
       </div>
     `;
     bindSolfegeLaunchButtons(container);
+    bindCategoryTonalitySegment(container, categoryKey);
   } else {
     state.activeCategorySectionTitle = selectedSolfType.title;
     const renderSolfegeCustomSection = () => {
@@ -1984,22 +2095,21 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
       title: tr("Taktart &amp; Metrum erkennen", "Time Signature &amp; Meter"),
       plainTitle: tr("Taktart & Metrum erkennen", "Time Signature & Meter"),
       desc: tr("Höre zwei Takte Percussion und erkenne den Grundschlag sowie die Takt-Betonung", "Hear two bars of percussion and identify the pulse and barline accent"),
-      badgeHtml: `<div class="node-circle circle-peach node-circle-icon">${getRhythmNodeIconSVG("meter-34-44")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: true,
       cardsHtml: `
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-meter" data-rhythm-lvl="1">
-          <div class="node-circle circle-peach node-circle-icon">${getRhythmNodeIconSVG("meter-34-44")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 1: Basis", "Level 1: Basics")}</span>
           <span class="node-sub">${tr("4/4-Takt vs. 3/4-Walzer", "4/4 Common Time vs. 3/4 Waltz")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-meter" data-rhythm-lvl="2">
-          <div class="node-circle circle-peach node-circle-icon">${getRhythmNodeIconSVG("meter-68")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 2: Unterteilung", "Level 2: Subdivisions")}</span>
           <span class="node-sub">${tr("2/4, 3/4, 4/4 &amp; 6/8-Wiegetakt", "2/4, 3/4, 4/4 &amp; compound 6/8")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-meter" data-rhythm-lvl="3">
-          <div class="node-circle circle-peach node-circle-icon">${getRhythmNodeIconSVG("meter-54-78")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 3: Ungerade Takte", "Level 3: Odd Meters")}</span>
           <span class="node-sub">${tr("Inklusive 5/4 (3+2) &amp; 7/8", "Including 5/4 (3+2) &amp; 7/8")}</span>
         </button>
@@ -2010,27 +2120,26 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
       title: tr("Rhythmus-Diktat (4 Zählzeiten)", "Rhythm Dictation (4 Beats)"),
       plainTitle: tr("Rhythmus-Diktat (4 Zählzeiten)", "Rhythm Dictation (4 Beats)"),
       desc: tr("Wie bei den Melodien: Alle 4 Fragezeichen nach Gehör Baustein für Baustein lösen", "Just like melodies: solve all 4 question marks beat by beat by ear"),
-      badgeHtml: `<div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("quarter-eighths")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: true,
       cardsHtml: `
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-dictation" data-rhythm-lvl="1">
-          <div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("quarter-eighths")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 1: Puls &amp; Pausen", "Level 1: Pulse &amp; Rests")}</span>
           <span class="node-sub">${tr("Viertel, Achtelpaar &amp; Pause", "Quarters, eighth-note pairs &amp; rests")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-dictation" data-rhythm-lvl="2">
-          <div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("triplet")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 2: Offbeat &amp; Triolen", "Level 2: Offbeats &amp; Triplets")}</span>
           <span class="node-sub">${tr("+ „und“-Offbeat &amp; Achteltriole", "+ “and” offbeats &amp; eighth triplets")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-dictation" data-rhythm-lvl="3">
-          <div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("sixteenths")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 3: Sechzehntel", "Level 3: Sixteenth Notes")}</span>
           <span class="node-sub">${tr("Vierer-, Achtel- &amp; 16tel-Kombis", "Four-16ths, 8th &amp; 16th combinations")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-dictation" data-rhythm-lvl="4">
-          <div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("syncopation")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 4: Punkt. &amp; Synkopen", "Level 4: Dotted &amp; Syncopation")}</span>
           <span class="node-sub">${tr("Punktierte Achtel &amp; 16tel-Synkopen", "Dotted eighths &amp; 16th syncopations")}</span>
         </button>
@@ -2041,27 +2150,26 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
       title: tr("Rhythmus nachklopfen (Tap-Pad)", "Rhythm Tap-Back (Tap Pad)"),
       plainTitle: tr("Rhythmus nachklopfen (Tap-Pad)", "Rhythm Tap-Back (Tap Pad)"),
       desc: tr("1 Takt Vorzähler, 1 Takt Vorgabe – dann klopfst du den Rhythmus direkt auf dem Pad nach", "1 bar count-in, 1 bar prompt — then tap the rhythm back directly on the pad"),
-      badgeHtml: `<div class="node-circle circle-lilac node-circle-icon">${getRhythmNodeIconSVG("tap")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: true,
       cardsHtml: `
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-tap" data-rhythm-lvl="1">
-          <div class="node-circle circle-lilac node-circle-icon">${getRhythmNodeIconSVG("tap")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 1: Puls-Anker", "Level 1: Pulse Anchor")}</span>
           <span class="node-sub">${tr("Viertel &amp; Pausen im 4/4-Takt", "Quarter notes &amp; rests in 4/4 time")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-tap" data-rhythm-lvl="2">
-          <div class="node-circle circle-lilac node-circle-icon">${getRhythmNodeIconSVG("meter-eighths")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 2: Achtel &amp; 3/4", "Level 2: Eighths &amp; 3/4")}</span>
           <span class="node-sub">${tr("Achtelpaare im 4/4 &amp; 3/4-Walzer", "Eighth pairs in 4/4 &amp; 3/4 waltz")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-tap" data-rhythm-lvl="3">
-          <div class="node-circle circle-lilac node-circle-icon">${getRhythmNodeIconSVG("triplet")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 3: Synkopen &amp; Triolen", "Level 3: Syncopation &amp; Triplets")}</span>
           <span class="node-sub">${tr("Präzises Timing mit Offbeats &amp; Triolen", "Tight timing with offbeats &amp; triplets")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-tap" data-rhythm-lvl="4">
-          <div class="node-circle circle-lilac node-circle-icon">${getRhythmNodeIconSVG("blind")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 4: Blindflug", "Level 4: Blind Mode")}</span>
           <span class="node-sub">${tr("Klick verstummt während deiner Runde", "Metronome drops out during your turn")}</span>
         </button>
@@ -2072,27 +2180,26 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
       title: tr("Rhythmus vom Blatt tappen", "Tap Rhythms from Notation"),
       plainTitle: tr("Rhythmus vom Blatt tappen", "Tap Rhythms from Notation"),
       desc: tr("Der Rhythmus steht im Notensystem – ohne Vorspielen. Nach 1 Takt Vorzähler tippst du ihn zum Metronom auf das Pad.", "The rhythm is written on the staff — no demo. After a 1-bar count-in, tap it on the pad along with the metronome."),
-      badgeHtml: `<div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("quarter-rest")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: false,
       cardsHtml: `
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-tap" data-rhythm-read="1" data-rhythm-lvl="1">
-          <div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("quarter-rest")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 1: Viertel &amp; Pausen", "Level 1: Quarters &amp; Rests")}</span>
           <span class="node-sub">${tr("Vom Blatt im 4/4-Takt", "Sight-read in 4/4 time")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-tap" data-rhythm-read="1" data-rhythm-lvl="2">
-          <div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("meter-eighths")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 2: Achtel &amp; 3/4", "Level 2: Eighths &amp; 3/4")}</span>
           <span class="node-sub">${tr("Achtelpaare im 4/4 &amp; 3/4", "Eighth pairs in 4/4 &amp; 3/4")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-tap" data-rhythm-read="1" data-rhythm-lvl="3">
-          <div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("triplet")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 3: Synkopen &amp; Triolen", "Level 3: Syncopation &amp; Triplets")}</span>
           <span class="node-sub">${tr("Offbeats &amp; Triolen lesen und tappen", "Read and tap offbeats &amp; triplets")}</span>
         </button>
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-tap" data-rhythm-read="1" data-rhythm-lvl="4">
-          <div class="node-circle circle-sage node-circle-icon">${getRhythmNodeIconSVG("blind")}</div>
+          <div class="node-circle"></div>
           <span class="node-title">${tr("Stufe 4: Ohne Metronom", "Level 4: No Metronome")}</span>
           <span class="node-sub">${tr("Nach dem Vorzähler hältst du das Tempo allein", "After the count-in you keep the tempo yourself")}</span>
         </button>
@@ -2103,7 +2210,6 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
       title: tr("Groove, Akzente &amp; Mikro-Timing", "Groove, Accents &amp; Micro-Timing"),
       plainTitle: tr("Groove, Akzente & Mikro-Timing", "Groove, Accents & Micro-Timing"),
       desc: tr("Spüre Groove-Stile, Offbeat-Akzente und feinste Verschiebungen im Band-Kontext", "Feel groove styles, offbeat accents, and subtle timing shifts in a band context"),
-      badgeHtml: `<div class="node-circle circle-peach node-circle-compact node-circle-nowrap">Groove</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: false,
       cardsHtml: `
@@ -2181,7 +2287,6 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
       title: tr("Frequenzen erkennen (Reinton / Sinus)", "Frequency Recognition (Sine Wave)"),
       plainTitle: tr("Frequenzen erkennen (Sinus)", "Frequency Recognition (Sine)"),
       desc: tr("Trainiere dein absolutes Frequenz-Gefühl vom Subbass (63 Hz) bis in die Air-Höhen (12 kHz)", "Train absolute frequency recall from sub-bass (63 Hz) up to the air band (12 kHz)"),
-      badgeHtml: `<div class="node-circle circle-sage">Hz</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: true,
       cardsHtml: `
@@ -2207,7 +2312,6 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
       title: tr("EQ-Boost im Pink Noise (Fortgeschritten)", "EQ Boost in Pink Noise (Advanced)"),
       plainTitle: tr("EQ-Boost im Pink Noise", "EQ Boost in Pink Noise"),
       desc: tr("Erst erklingt neutrales Pink Noise („Flat“), dann hebt ein Peaking-EQ genau eine Frequenz gezielt an", "First you hear neutral pink noise (“Flat”), then a peaking EQ boosts one targeted frequency"),
-      badgeHtml: `<div class="node-circle circle-lilac">EQ</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false,
       cardsHtml: `
@@ -2233,7 +2337,6 @@ function renderProductionCategoryPage(container, activeSection, categoryKey) {
       title: tr("Stereobild & Panorama", "Soundstage & Panorama"),
       plainTitle: tr("Stereobild & Panorama", "Soundstage & Panorama"),
       desc: tr("Orte einzelne Instrumente im nuancierten Panorama voller Studio-Mixes (am besten mit Kopfhörern)", "Pinpoint instruments across the nuanced stereo field of full studio mixes (best with headphones)"),
-      badgeHtml: `<div class="node-circle circle-peach">L·R</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: true,
       cardsHtml: `
@@ -2294,7 +2397,6 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       title: tr("1. Modus / Tonleiter erkennen", "1. Mode / Scale Recognition"),
       plainTitle: tr("Modus / Tonleiter erkennen", "Mode / Scale Recognition"),
       desc: tr("Erst hörst du die neutrale Anker-Quinte (ohne Terz), dann die 8-tönige Tonleiter aufwärts", "First you hear a neutral open-fifth anchor (no 3rd), then the 8-note ascending scale"),
-      badgeHtml: `<div class="node-circle circle-peach node-circle-compact node-circle-nowrap">7× C</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: true,
       cardsHtml: `
@@ -2320,7 +2422,6 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       title: tr("2. Charakterton &amp; Klangfarbe", "2. Characteristic Note &amp; Color"),
       plainTitle: tr("Charakterton & Klangfarbe", "Characteristic Note & Color"),
       desc: tr("Erkenne den Modus direkt an seiner charakteristischen Reibung (#4, b7, ♮6, b2, b5 oder #7)", "Recognize each mode immediately by its color tone (#4, b7, ♮6, b2, b5, or #7)"),
-      badgeHtml: `<div class="node-circle circle-sage node-circle-compact node-circle-nowrap">#4/b7</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
       isBeginner: false,
       cardsHtml: `
@@ -2346,7 +2447,6 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
       title: tr("3. Modale Kadenzen &amp; Akkordpendel", "3. Modal Cadences &amp; Chord Loops"),
       plainTitle: tr("Modale Kadenzen & Akkordpendel", "Modal Cadences & Chord Loops"),
       desc: tr("Akkordpendel: Zwei Akkorde wechseln sich immer wieder ab und machen so die Farbe eines Modus hörbar (z. B. i–IV, I–bVII, I–II oder i–bII).", "Chord loops: two chords alternate again and again, revealing the color of a mode (e.g. i–IV, I–bVII, I–II or i–bII)."),
-      badgeHtml: `<div class="node-circle circle-lilac node-circle-stack"><span>6×</span><span class="node-stack-sub">${tr("Pendel", "Loop")}</span></div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 2 }),
       isBeginner: false,
       cardsHtml: `
@@ -2370,7 +2470,6 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
         "Spiele die angezeigte Tonleiter oder Kirchentonart Schritt für Schritt aufwärts – auf deinem Keyboard, Digitalpiano oder der Bildschirm-Klaviatur.",
         "Play the shown scale or church mode step by step upward — on your keyboard, digital piano or the on-screen keyboard."
       ),
-      badgeHtml: `<div class="node-circle circle-lilac"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M7.5 5v8.5M12 5v8.5M16.5 5v8.5"/><rect x="6" y="5" width="3" height="7" rx="0.6" fill="currentColor"/><rect x="10.5" y="5" width="3" height="7" rx="0.6" fill="currentColor"/><rect x="15" y="5" width="3" height="7" rx="0.6" fill="currentColor"/></svg></div>`,
       meta: tr("3 Stufen • Keyboard oder Bildschirm", "3 Levels • Keyboard or screen"),
       isBeginner: false,
       cardsHtml: `
@@ -2541,7 +2640,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         "Der G-Schlüssel markiert g' (G4) auf der 2. Linie von unten – die Basis für Klavier (rechte Hand), Gesang, Violine, Flöte &amp; Gitarre.",
         "Marks G4 on the 2nd line from the bottom — essential for piano right hand, vocals, violin, flute &amp; guitar."
       ),
-      badgeHtml: `<div class="node-circle circle-peach node-circle-icon">${getCategoryBadgeSVG("treble")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: true
     },
@@ -2552,7 +2650,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         "Der F-Schlüssel markiert f (F3) auf der 4. Linie zwischen den beiden Punkten – Standard für Bass, Cello, Posaune &amp; Klavier (linke Hand).",
         "Marks F3 on the 4th line between its two dots — standard for bass, cello, trombone &amp; piano left hand."
       ),
-      badgeHtml: `<div class="node-circle circle-sage node-circle-icon">${getCategoryBadgeSVG("bass")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: false
     },
@@ -2563,7 +2660,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         "Der C-Schlüssel legt das mittlere c' (C4) exakt auf die 3. (mittlere) Notenlinie – Pflichtschlüssel für Bratsche &amp; Partiturlesen.",
         "Places middle C4 right on the 3rd (center) line — standard clef for viola and full-score reading."
       ),
-      badgeHtml: `<div class="node-circle circle-lilac node-circle-icon">${getCategoryBadgeSVG("alto")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: false
     },
@@ -2574,7 +2670,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         "Wechselt in der Notenzeile flexibel zwischen Violin-, Bass- und Altschlüssel – ideal für flüssiges Blattlesen und Partituren.",
         "Alternates across Treble, Bass &amp; Alto clefs — great practice for agile sight-reading across systems."
       ),
-      badgeHtml: `<div class="node-circle circle-peach node-circle-icon">${getCategoryBadgeSVG("mixed")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: false
     },
@@ -2585,7 +2680,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         "Klaviersystem mit beiden Schlüsseln gleichzeitig: von Einzelnoten über zweihändige Zweiklänge bis zu Akkorden auf beide Hände verteilt.",
         "Piano grand staff with both clefs at once: from single notes to two-hand dyads and chords split across both hands."
       ),
-      badgeHtml: `<div class="node-circle circle-sage node-circle-icon">${getCategoryBadgeSVG("grand")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 5 }),
       isBeginner: false
     },
@@ -2596,7 +2690,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         "Mehrere Noten übereinander: Lies Grundton und Akkordaufbau im Notensystem und wähle das passende Akkordsymbol (z. B. E, Em, E7, Esus4).",
         "Stacked notes: read root and chord structure on the staff and pick the matching chord symbol (e.g. E, Em, E7, Esus4)."
       ),
-      badgeHtml: `<div class="node-circle circle-lilac node-circle-compact node-circle-nowrap">E/Em</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: false
     },
@@ -2607,7 +2700,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         "Lies ganze 8-Noten-Phrasen mit vorgegebener Tonart im Notensystem und beachte die Vorzeichen vom Blatt!",
         "Read 8-note phrases with an active key signature on the staff and remember the sharps &amp; flats while playing!"
       ),
-      badgeHtml: `<div class="node-circle circle-peach node-circle-icon">${getCategoryBadgeSVG("keysig")}</div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: false
     },
@@ -2618,7 +2710,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         "Dynamik (pp–ff, sfz), Tempo & Ausdruck, Artikulation & Verzierungen sowie Ablauf- und Sprungzeichen (Wiederholung, Volten, Segno, Coda).",
         "Dynamics (pp–ff, sfz), tempo &amp; character, articulation &amp; ornaments, plus repeats, voltas, Segno &amp; Coda."
       ),
-      badgeHtml: `<div class="node-circle circle-lilac node-circle-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10.5C6.5 4.8 17.5 4.8 19 10.5"/><circle cx="12" cy="9.2" r="1.35" fill="currentColor" stroke="none"/><text x="12" y="20.5" text-anchor="middle" font-family="Andika, Georgia, serif" font-size="11.5" font-weight="700" font-style="italic" fill="currentColor" stroke="none">mf</text></svg></div>`,
       meta: tf("{n} Stufen", "{n} Levels", { n: 5 }),
       isBeginner: true
     }
@@ -2983,7 +3074,7 @@ function renderWarmupCategoryPage(container, activeSection, categoryKey) {
       <div class="subpage-nodes-grid">
         ${WARMUP_PRESETS.map(p => `
           <button class="subpage-node-btn" type="button" data-launch-warmup="${p.id}">
-            <div class="node-circle ${p.circle}">${p.badge}</div>
+            ${renderCategoryTypeTile("warmup", p.id, `<div class="node-circle ${p.circle}">${p.badge}</div>`)}
             <span class="node-title">${tr(p.titleDe, p.titleEn)}</span>
             <span class="node-sub">${tr(p.descDe, p.descEn)}</span>
           </button>
@@ -3154,6 +3245,7 @@ function openCategoryPage(categoryKey, options = {}) {
   if (builder) {
     builder(container, activeSection, categoryKey);
   }
+  renderCategoryLevelTiles(container);
 
   appendCategoryPageFooter(container, categoryKey);
   syncCategoryDetailsUI();

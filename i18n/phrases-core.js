@@ -1035,11 +1035,11 @@ registerColocatedPhrases({
     ar: "التآلفات الثلاثية"
   },
   "Dur": {
-    fr: "Maj",
-    es: "May",
-    it: "Mag",
+    fr: "Majeur",
+    es: "Mayor",
+    it: "Maggiore",
     pl: "Dur",
-    uk: "Маж.",
+    uk: "Мажор",
     ur: "میجر",
     tr: "Majör",
     ar: "كبير"
@@ -1063,6 +1063,26 @@ registerColocatedPhrases({
     ur: "میجر اور مائنر",
     tr: "Majör ve Minör",
     ar: "كبير وصغير"
+  },
+  "Tonstufen hören": {
+    fr: "Écouter les degrés",
+    es: "Escuchar los grados",
+    it: "Ascoltare i gradi",
+    pl: "Słuchanie stopni",
+    uk: "Слухати ступені",
+    ur: "سُر کے درجے سنیں",
+    tr: "Dereceleri dinle",
+    ar: "استمع إلى الدرجات"
+  },
+  "Eine Kadenz stellt die Tonart ein – erkenne die Stufe, die danach erklingt. In Dur oder Moll.": {
+    fr: "Une cadence installe la tonalité – reconnais le degré qui suit. En majeur ou en mineur.",
+    es: "Una cadencia fija la tonalidad: reconoce el grado que suena después. En mayor o menor.",
+    it: "Una cadenza fissa la tonalità – riconosci il grado che segue. In maggiore o minore.",
+    pl: "Kadencja ustala tonację – rozpoznaj stopień, który zabrzmi potem. W dur lub moll.",
+    uk: "Каденція задає тональність – розпізнай ступінь, що звучить далі. У мажорі чи мінорі.",
+    ur: "ایک کیڈنس سُر کا اسکیل قائم کرتا ہے – پھر بجنے والا درجہ پہچانیں۔ میجر یا مائنر میں۔",
+    tr: "Bir kadans tonaliteyi kurar – ardından çalan dereceyi tanı. Majör veya minörde.",
+    ar: "تُثبّت القفلة المقام – تعرّف على الدرجة التي تليها. في الكبير أو الصغير."
   },
   "Dur, Moll, Vermindert &amp; Übermäßig": {
     fr: "Majeur, Mineur, Diminué &amp; Augmenté",

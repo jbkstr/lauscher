@@ -1072,7 +1072,8 @@ const KNOWLEDGE_ARTICLES = [
   },
   {
     id: "art-minor-plagal",
-    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>`,
+    // Aus dem Icon-Register (js/icons.js, lädt vor dieser Datei); Prüfskripte laden knowledge.js allein
+    icon: typeof getLauscherIconSVG === "function" ? getLauscherIconSVG("minor-chord", { size: 24 }) : "",
     badgeClass: "badge-lilac",
     title: "Der Gänsehaut-Trick: Moll-Subdominante (iv → I)",
     subtitle: "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
@@ -1317,7 +1318,8 @@ const KNOWLEDGE_ARTICLES = [
   },
   {
     id: "art-functional",
-    icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5"/></svg>`,
+    // Aus dem Icon-Register (js/icons.js, lädt vor dieser Datei); Prüfskripte laden knowledge.js allein
+    icon: typeof getLauscherIconSVG === "function" ? getLauscherIconSVG("cat-degrees", { size: 24 }) : "",
     badgeClass: "badge-lilac",
     title: "Relatives vs. Absolutes Gehör",
     subtitle: "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
