@@ -61,7 +61,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 - `music-utils.js`: einzige Quelle für Tonnamen (`NOTE_NAMES`, `GERMAN_*`, `INTL_*`), `normalizePitchClass`, `midiToFreq`/`freqToMidi`, `midiToNote`/`noteToMidi`, `midiToGermanNote`, `formatPitchClassDisplay` – neue Tonnamen-Logik hier statt eigener Arrays. HTML immer über das zentrale `escapeHtml()` escapen.
 - `catalogs.js`: Themes, Visual-Prefs, Profil-Defaults, Musik-Kataloge, **`EXERCISE_MODE_REGISTRY`**, Profil-Migration (`PROFILE_SCHEMA_VERSION`).
 - `state.js`: `AppState`, `state`, `audioEngine`, Theme-/Sprach-/Settings-Sync, `applyPracticeProgressToSettings`.
-- `achievements.js`: Meilensteine, Titel & Bonus-Themes. Enthält `DEV_ACHIEVEMENTS_TAP_UNLOCK_ENABLED` (vor Releases `false`).
+- `achievements.js`: Meilensteine, Titel & Bonus-Themes. Zum Testen: [dev/lauscher-dev-profile.json](dev/lauscher-dev-profile.json) über „Profil laden“ schaltet alles frei (nach neuen Meilensteinen `python3 scripts/build-dev-profile.py`).
 - `navigation.js`: Routing (`switchView`), History, Modals (`setModalVisibility`), Capacitor-Brücke, Tab-Swipe, Über-/Rechts-Fenster, Startseiten-Zitate.
 - `profile.js`: Mixer-Sync, Home-Schnellmix, Konto, eigene Dropdowns, Farb-Editor, Toasts, Profil-Sicherung & Reset.
 - `categories.js`: Kategorie-Seiten (`#viewCategory`, `CATEGORY_PAGE_BUILDERS`), Stufen-Fortschritt (`profile.levelStats`), Kategorie-Hilfen.

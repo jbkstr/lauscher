@@ -43,6 +43,7 @@ Die Liste der Speicher-Schlüssel und die Grundregeln (try/catch, Migration, lok
 - Stufen-Stand `profile.levelStats` (`recordPracticeNodeResult`), Stufen-Marker geübt/sicher/„Als Nächstes“ (`markExerciseNodeProgress`, Schwelle `NODE_MASTERED_*`) in js/categories.js. Tageswerte über `getLevelStatsDay` (lokaler Tag als Integer).
 - Übe-Überblick (js/practice-insights.js, `#spaceOverviewCard`): Monatskalender aus `practiceDays`/`practiceDayCounts`, flexibles Wochenziel `profile.weeklyGoalDays` (0 oder 2–7, `getCurrentWeekPracticeStats`), Schalter „Fortschrittshinweise“ (`profile.showProgressHints`).
 - Meilensteine, Musiker-Titel & Bonus-Themes in `state.profile.achievements` (js/achievements.js, Texte in [i18n/achievements.js](../../i18n/achievements.js)).
+- **Dev-Profil zum Testen:** [dev/lauscher-dev-profile.json](../../dev/lauscher-dev-profile.json) ist eine normale Sicherung mit allen Meilensteinen (also allen Bonus-Themes & Titeln); in der App über „Profil laden“ einspielen. Erzeugt von `python3 scripts/build-dev-profile.py` (IDs aus js/achievements.js) – nach neuen Meilensteinen neu erzeugen, ein Logik-Test meldet veraltete Dateien. Es gibt bewusst keinen versteckten Freischalt-Weg in der App.
 - Gemerkte Übungen (`profile.savedExercises`) und Übe-Mixe (`profile.mixes`, Schritte mit Aufgabenanzahl oder Minuten) in js/practice-mix.js.
 
 ## Safari-Speicher
