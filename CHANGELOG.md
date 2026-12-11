@@ -8,6 +8,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - **Tempo with or without BPM**: a new switch in Settings (“Tempo in BPM”) decides whether the tempo pill in exercises and in the warm-up shows beats per minute or simply “Tempo: Medium”. Without BPM, the tempo slider just goes from slow to fast. Explorer Mode shows the simple version by default.
 
 **Improved**
+- The success rings around a right answer now always have soft, rounded corners, including around piano keys, so they no longer look boxy.
 
 ## 0.40.0-beta (Build 56) – 2026-12-10
 

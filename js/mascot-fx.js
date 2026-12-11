@@ -363,7 +363,8 @@ const MascotFx = (() => {
       const r = anchorEl.getBoundingClientRect();
       if (r.width > 0 && r.height > 0) {
         const layer = getOverlay();
-        const radius = radiusOf(anchorEl, "12px");
+        /* Ring immer weich gerundet, auch um eckige Anker (Klaviertasten haben Radius 0) */
+        const radius = roundedRadiusOf(anchorEl, r.width + 4, r.height + 4, RING_MIN_RADIUS);
         for (let i = 0; i < rings; i++) {
           const ring = document.createElement("span");
           ring.className = "fx-resonance-ring";
@@ -408,6 +409,27 @@ const MascotFx = (() => {
   }
 
   const drop = n => (typeof n?.remove === "function" ? n.remove() : n?.parentNode?.removeChild?.(n));
+  /* Mindestrundung der Resonanz-Ringe (px), passend zu den 12-px-Kacheln des Clean-Designs */
+  const RING_MIN_RADIUS = 12;
+  const CORNER_PROPS = ["borderTopLeftRadius", "borderTopRightRadius", "borderBottomRightRadius", "borderBottomLeftRadius"];
+  /* Eckenradien des Ankers übernehmen, jede Ecke aber mindestens minPx (höchstens die halbe kurze Seite) */
+  const roundedRadiusOf = (node, w, h, minPx) => {
+    const cap = Math.max(0, Math.min(w, h) / 2);
+    const floor = Math.min(minPx, cap);
+    let cs = null;
+    try {
+      cs = typeof getComputedStyle === "function" ? getComputedStyle(node) : null;
+    } catch (_e) {
+      cs = null;
+    }
+    return CORNER_PROPS.map(prop => {
+      const raw = String(cs?.[prop] || "").trim().split(/\s+/)[0] || "";
+      let px = parseFloat(raw);
+      if (!Number.isFinite(px)) px = 0;
+      else if (raw.endsWith("%")) px = (px / 100) * Math.min(w, h);
+      return `${r2(Math.min(cap, Math.max(floor, px)))}px`;
+    }).join(" ");
+  };
   const radiusOf = (node, fallback) => {
     try {
       return (typeof getComputedStyle === "function" && getComputedStyle(node).borderRadius) || fallback;
