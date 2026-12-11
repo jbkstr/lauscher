@@ -5650,6 +5650,29 @@ runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Ausw
   }
 });
 
+runTest("UI: Auswahlfenster tragen die Akzentfarbe ihrer Pille (pop-accent-* = chip-*)", () => {
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const nav = fs.readFileSync(path.join(ROOT, "js/navigation.js"), "utf8");
+  const listMatch = nav.match(/function closeTransientPopovers\(\) \{\s*\[([\s\S]*?)\]\.forEach/);
+  assert.ok(listMatch, "closeTransientPopovers-Liste nicht gefunden");
+  const pairs = [...listMatch[1].matchAll(/\["([A-Za-z]+)", "([A-Za-z]+)"\]/g)].map(m => [m[1], m[2]]);
+  assert.ok(pairs.length >= 10, "zu wenige Pillen-Fenster gefunden");
+  const classOf = (id) => {
+    const m = html.match(new RegExp(`id="${id}"[^>]*class="([^"]+)"`)) || html.match(new RegExp(`class="([^"]+)"[^>]*id="${id}"`));
+    assert.ok(m, `#${id} fehlt in index.html`);
+    return m[1].split(/\s+/);
+  };
+  for (const [popId, btnId] of pairs) {
+    const popAccent = (classOf(popId).find(c => c.startsWith("pop-accent-")) || "").replace("pop-accent-", "");
+    assert.ok(popAccent, `#${popId} braucht eine pop-accent-*-Klasse`);
+    // Das Ziel-Badge (Grundton-Auswahl) ist als Knopf immer Salbei
+    const chipAccent = btnId === "targetBarBadge"
+      ? "sage"
+      : (classOf(btnId).find(c => /^chip-(sage|peach|lilac)$/.test(c)) || "").replace("chip-", "");
+    assert.equal(popAccent, chipAccent, `#${popId} (${popAccent}) passt nicht zur Pille #${btnId} (${chipAccent})`);
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

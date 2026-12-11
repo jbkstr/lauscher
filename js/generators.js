@@ -1669,23 +1669,23 @@ function renderModesRootPopover() {
       { id: "full",   label: tr("Ganze Tonart", "Full Scale") }
     ];
     pop.innerHTML = `
-      <span class="popover-label">${escapeHtml(tr("Tongeschlecht:", "Tonality:"))}</span>
+      <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(tr("Tongeschlecht:", "Tonality:")))}</span>
       <div class="popover-pills-row modes-root-pills">
         <button type="button" class="popover-pill-btn${curTonality === "major" ? " active" : ""}" data-solf-pop-tonality="major" aria-pressed="${curTonality === "major"}">${escapeHtml(tr("Dur", "Major"))}</button>
         <button type="button" class="popover-pill-btn${curTonality === "minor" ? " active" : ""}" data-solf-pop-tonality="minor" aria-pressed="${curTonality === "minor"}">${escapeHtml(tr("Moll", "Minor"))}</button>
       </div>
-      <span class="popover-label" style="margin-top:0.35rem;">${escapeHtml(tr("Tonart:", "Key:"))}</span>
+      <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(tr("Tonart:", "Key:")))}</span>
       <div class="popover-pills-row modes-root-pills">
         ${keyOrder.map(k => {
           const lbl = k === "random" ? tr("Zufall", "Random") : getKeyDisplayName(k, curTonality);
           return `<button type="button" class="popover-pill-btn${k === curKey ? " active" : ""}" data-solf-pop-key="${k}" aria-pressed="${k === curKey}">${escapeHtml(lbl)}</button>`;
         }).join("")}
       </div>
-      <span class="popover-label" style="margin-top:0.35rem;">${escapeHtml(tr("Tonraum:", "Range:"))}</span>
+      <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(tr("Tonraum:", "Range:")))}</span>
       <div class="popover-pills-row modes-root-pills">
         ${rangeDefs.map(r => `<button type="button" class="popover-pill-btn${r.id === curRange ? " active" : ""}" data-solf-pop-range="${r.id}" aria-pressed="${r.id === curRange}">${escapeHtml(r.label)}</button>`).join("")}
       </div>
-      <span class="popover-label" style="margin-top:0.35rem;">${escapeHtml(tr("Oktave:", "Octave:"))}</span>
+      <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(tr("Oktave:", "Octave:")))}</span>
       <div class="popover-pills-row modes-root-pills">
         <button type="button" class="popover-pill-btn${curOct === "single" ? " active" : ""}" data-solf-pop-oct="single" aria-pressed="${curOct === "single"}">${escapeHtml(tr("1 Oktave", "1 Octave"))}</button>
         <button type="button" class="popover-pill-btn${curOct === "multi" ? " active" : ""}" data-solf-pop-oct="multi" aria-pressed="${curOct === "multi"}">${escapeHtml(tr("Mehrere Okt.", "Multi-Oct."))}</button>
@@ -1737,15 +1737,15 @@ function renderModesRootPopover() {
     const scaleIds = Object.keys(INTERVAL_SCALE_PRESETS);
     const scopeIds = getIntervalCustomScopeIds(curScale);
     pop.innerHTML = `
-      <span class="popover-label">${escapeHtml(tr("Grundton:", "Root:"))}</span>
+      <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(tr("Grundton:", "Root:")))}</span>
       <div class="popover-pills-row modes-root-pills">
         ${rootOptions.map(opt => `<button type="button" class="popover-pill-btn${opt === curRoot ? " active" : ""}" data-int-pop-root="${opt}" aria-pressed="${opt === curRoot}">${escapeHtml(getIntervalCustomRootLabel(opt))}</button>`).join("")}
       </div>
-      <span class="popover-label" style="margin-top:0.35rem;">${escapeHtml(tr("Tonleiter / Modus:", "Scale / Mode:"))}</span>
+      <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(tr("Tonleiter / Modus:", "Scale / Mode:")))}</span>
       <div class="popover-pills-row modes-root-pills">
         ${scaleIds.map(sid => `<button type="button" class="popover-pill-btn${sid === curScale ? " active" : ""}" data-int-pop-scale="${sid}" aria-pressed="${sid === curScale}">${escapeHtml(getLocalizedIntervalCustomScaleLabel(sid))}</button>`).join("")}
       </div>
-      <span class="popover-label" style="margin-top:0.35rem;">${escapeHtml(tr("Umfang:", "Range:"))}</span>
+      <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(tr("Umfang:", "Range:")))}</span>
       <div class="popover-pills-row modes-root-pills">
         ${scopeIds.map(sc => `<button type="button" class="popover-pill-btn${sc === curScope && !state.settings.intervalCustomPool ? " active" : ""}" data-int-pop-scope="${sc}" aria-pressed="${sc === curScope && !state.settings.intervalCustomPool}">${escapeHtml(getLocalizedIntervalCustomScopeLabel(sc))}</button>`).join("")}
       </div>
@@ -1803,7 +1803,7 @@ function renderModesRootPopover() {
       }
     );
     pop.innerHTML = `
-      <span class="popover-label">${escapeHtml(chordRootLabel)}</span>
+      <span class="popover-label visually-hidden">${escapeHtml(chordRootLabel)}</span>
       <div class="popover-pills-row modes-root-pills">
         ${chordRootOptions.map(opt => `<button type="button" class="popover-pill-btn${opt === currentChordRoot ? " active" : ""}" data-chord-root="${opt}" aria-pressed="${opt === currentChordRoot}">${escapeHtml(getChordRootSettingLabel(opt))}</button>`).join("")}
       </div>
@@ -1840,7 +1840,7 @@ function renderModesRootPopover() {
     }
   );
   pop.innerHTML = `
-    <span class="popover-label">${escapeHtml(label)}</span>
+    <span class="popover-label visually-hidden">${escapeHtml(label)}</span>
     <div class="popover-pills-row modes-root-pills">
       ${options.map(opt => `<button type="button" class="popover-pill-btn${opt === current ? " active" : ""}" data-modes-root="${opt}" aria-pressed="${opt === current}">${escapeHtml(getModesRootSettingLabel(opt))}</button>`).join("")}
     </div>

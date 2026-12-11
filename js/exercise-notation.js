@@ -59,7 +59,7 @@ function renderInlineNotationKeyPopover() {
 
   pop.innerHTML = `
     <div class="notation-key-pop-head">
-      <span class="popover-label">${escapeHtml(tr("Tonart (Vorzeichen):", "Key Signature:"))}</span>
+      <span class="popover-label visually-hidden">${escapeHtml(tr("Tonart (Vorzeichen):", "Key Signature:"))}</span>
       ${showNextKeyBtn ? `
         <button type="button" class="popover-pill-btn" data-inline-notation-rotate="1">
           ${REFRESH_ICON_SVG}${escapeHtml(tr("Nächste Tonart", "Next Key"))}
@@ -161,6 +161,7 @@ function syncNotationPaceUI() {
   if (paceVal) {
     paceVal.textContent = paceLabel;
   }
+  paceSlider?.setAttribute("aria-valuetext", paceLabel);
 }
 
 /**

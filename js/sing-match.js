@@ -1024,7 +1024,7 @@ function renderSingMatchVoicePopover() {
   if (!pop) return;
   const cur = hasChosenSingMatchVoice() ? getSingMatchVoiceId() : "";
   pop.innerHTML = `
-    <span class="popover-label">${escapeHtml(tr("Deine Stimmlage:", "Your voice range:"))}</span>
+    <span class="popover-label visually-hidden">${escapeHtml(tr("Deine Stimmlage:", "Your voice range:"))}</span>
     <div class="popover-pills-row">
       ${SING_MATCH_VOICE_ORDER.map(id => {
         const v = getSingMatchVoiceLabel(id);

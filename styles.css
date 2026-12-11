@@ -4392,6 +4392,23 @@ button.practice-cal-day {
 }
 
 /* Direkt im oberen Modul aufklappbarer Schieberegler / Auswahlleiste */
+/* Auswahlfenster übernehmen die Farbe der Pille, die sie öffnet (pop-accent-*, in index.html fest
+   zugeordnet; ein Logik-Test prüft die Zuordnung). Regler & gewählte Option nutzen --pop-accent. */
+.module-inline-popover {
+  --pop-accent: var(--sage-strong);
+  --pop-accent-soft: var(--sage-soft);
+}
+
+.module-inline-popover.pop-accent-peach {
+  --pop-accent: var(--peach-strong);
+  --pop-accent-soft: var(--peach-soft);
+}
+
+.module-inline-popover.pop-accent-lilac {
+  --pop-accent: var(--lilac-strong);
+  --pop-accent-soft: var(--lilac-soft);
+}
+
 .module-inline-popover {
   background-color: var(--bg-base);
   border: 1px solid var(--border-strong);
@@ -4438,7 +4455,7 @@ button.practice-cal-day {
 .module-inline-popover input[type="range"] {
   flex: 1;
   min-width: 110px;
-  accent-color: var(--lilac-strong);
+  accent-color: var(--pop-accent);
   cursor: pointer;
 }
 
@@ -35023,7 +35040,12 @@ button.account-row:focus-visible {
 }
 
 :is(#viewExercise, #viewWarmup) .module-inline-popover input[type="range"] {
-  accent-color: var(--sage-strong);
+  accent-color: var(--pop-accent);
+}
+
+/* Zwischenüberschriften in mehrreihigen Auswahlfenstern (ohne Doppelpunkt) */
+.module-inline-popover .popover-section-label:not(:first-child) {
+  margin-top: 0.35rem;
 }
 
 :is(#viewExercise, #viewWarmup) .popover-val {
@@ -35047,8 +35069,10 @@ button.account-row:focus-visible {
 
 :is(#viewExercise, #viewWarmup) .popover-pill-btn.active {
   background: var(--sage-soft);
+  background: var(--pop-accent-soft, var(--sage-soft));
   color: var(--sage-strong);
-  box-shadow: inset 0 0 0 1.5px var(--sage-strong);
+  color: var(--pop-accent, var(--sage-strong));
+  box-shadow: inset 0 0 0 1.5px var(--pop-accent, var(--sage-strong));
 }
 
 /* 2er–4er Popover-Auswahlen automatisch als Segment-Leiste (12 / 8 px) */
@@ -35072,13 +35096,14 @@ button.account-row:focus-visible {
 
 :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) .popover-pill-btn.active {
   background: var(--surface-white);
-  color: var(--raccoon-dark);
+  /* neutrale Segment-Fläche, gewählte Option in der Pillenfarbe */
+  color: var(--pop-accent, var(--raccoon-dark));
   box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
 }
 
 :root[data-appearance="dark"] :is(#viewExercise, #viewWarmup) .popover-pills-row:not(.modes-root-pills):not(:has(> :nth-child(5))) .popover-pill-btn.active {
   background: var(--surface-hover);
-  color: var(--raccoon-dark);
+  color: var(--pop-accent, var(--raccoon-dark));
 }
 
 /* ---------- 3. TAKTKARTEN, NOTENSYSTEME, MIX-LEISTE & MITSING-HINWEIS ---------- */

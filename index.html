@@ -1617,8 +1617,8 @@
         </div>
 
         <!-- Direkt ausklappbarer Tempo-Schieberegler (für alle Übungsmodule) -->
-        <div id="inlineBpmPopover" class="module-inline-popover hidden">
-          <span id="inlineBpmLabel" class="popover-label" data-i18n="ex.tempoLabel">Tempo:</span>
+        <div id="inlineBpmPopover" class="module-inline-popover pop-accent-lilac hidden">
+          <span id="inlineBpmLabel" class="popover-label visually-hidden" data-i18n="ex.tempoLabel">Tempo:</span>
           <span class="notation-pace-edge-lbl tempo-word-edge" data-i18n="ex.paceSlowEdge" aria-hidden="true">Langsam</span>
           <input type="range" id="inlineBpmSlider" min="55" max="160" step="5" value="90" aria-labelledby="inlineBpmLabel">
           <span class="notation-pace-edge-lbl tempo-word-edge" data-i18n="ex.paceFastEdge" aria-hidden="true">Schnell</span>
@@ -1626,8 +1626,8 @@
         </div>
 
         <!-- Direkt ausklappbare Tonart-Auswahl (im Kadenzmodus) -->
-        <div id="inlineKeyPopover" class="module-inline-popover hidden">
-          <span class="popover-label" data-i18n="ex.keyLabel">Tonart:</span>
+        <div id="inlineKeyPopover" class="module-inline-popover pop-accent-sage hidden">
+          <span class="popover-label visually-hidden" data-i18n="ex.keyLabel">Tonart:</span>
           <div class="popover-pills-row">
             <button class="popover-pill-btn active" data-keymode="fixed" data-i18n="ex.keyFixed">Fest auf C</button>
             <button class="popover-pill-btn" data-keymode="easy" data-i18n="ex.keyEasy">Leichte (G, F, D, B)</button>
@@ -1636,18 +1636,18 @@
         </div>
 
         <!-- Grundton-Auswahl (Tonleitern & Modi) – Inhalt wird in app.js aufgebaut -->
-        <div id="inlineModesRootPopover" class="module-inline-popover modes-root-popover hidden"></div>
-        <div id="inlineModesPadPopover" class="module-inline-popover modes-pad-popover hidden"></div>
+        <div id="inlineModesRootPopover" class="module-inline-popover pop-accent-sage modes-root-popover hidden"></div>
+        <div id="inlineModesPadPopover" class="module-inline-popover pop-accent-sage modes-pad-popover hidden"></div>
 
         <!-- Stimmlage für „… treffen“ (Inhalt aus js/sing-match.js) -->
-        <div id="inlineSingVoicePopover" class="module-inline-popover sing-voice-popover hidden"></div>
+        <div id="inlineSingVoicePopover" class="module-inline-popover pop-accent-sage sing-voice-popover hidden"></div>
 
         <!-- MIDI-Schnellmenü in der Übung (Inhalt aus js/midi.js) -->
-        <div id="inlineMidiPopover" class="module-inline-popover midi-inline-popover hidden"></div>
+        <div id="inlineMidiPopover" class="module-inline-popover pop-accent-lilac midi-inline-popover hidden"></div>
 
         <!-- Direkt ausklappbare Intervall-Abstandshilfe (Aus / Halbtöne / Klaviertasten / Gitarrenbünde) -->
-        <div id="inlineIntervalHelpPopover" class="module-inline-popover hidden">
-          <span class="popover-label" data-i18n="ex.intervalHelpLabel">Abstandshilfe:</span>
+        <div id="inlineIntervalHelpPopover" class="module-inline-popover pop-accent-peach hidden">
+          <span class="popover-label visually-hidden" data-i18n="ex.intervalHelpLabel">Abstandshilfe:</span>
           <div class="popover-pills-row">
             <button type="button" class="popover-pill-btn active" data-inline-interval-help="off" data-i18n="space.intervalHelpOff">Aus</button>
             <button type="button" class="popover-pill-btn" data-inline-interval-help="semitones" data-i18n="space.intervalHelpSemitones">Halbtöne</button>
@@ -1657,8 +1657,8 @@
         </div>
 
         <!-- Direkt ausklappbare Taktart-Auswahl (im Kadenzmodus) -->
-        <div id="inlineTimeSigPopover" class="module-inline-popover hidden">
-          <span class="popover-label" data-i18n="ex.timeSigLabel">Taktart:</span>
+        <div id="inlineTimeSigPopover" class="module-inline-popover pop-accent-peach hidden">
+          <span class="popover-label visually-hidden" data-i18n="ex.timeSigLabel">Taktart:</span>
           <div class="popover-pills-row">
             <button class="popover-pill-btn active" data-timesig="4/4">4/4</button>
             <button class="popover-pill-btn" data-timesig="3/4" data-i18n="ex.waltz34">3/4 Walzer</button>
@@ -1669,11 +1669,11 @@
         </div>
 
         <!-- Direkt ausklappbare Tonart-Auswahl (Generalvorzeichen beim Notenlesen) -->
-        <div id="inlineNotationKeyPopover" class="module-inline-popover notation-key-popover hidden"></div>
+        <div id="inlineNotationKeyPopover" class="module-inline-popover pop-accent-sage notation-key-popover hidden"></div>
 
         <!-- Direkt ausklappbarer Tempo-Schieberegler (Langsam bis Schnell für Notenlesen im Nur-Hören-Modus) -->
-        <div id="inlineNotationPacePopover" class="module-inline-popover notation-pace-popover hidden">
-          <span class="popover-label" data-i18n="ex.tempoLabel">Tempo:</span>
+        <div id="inlineNotationPacePopover" class="module-inline-popover pop-accent-lilac notation-pace-popover is-tempo-words hidden">
+          <span class="popover-label visually-hidden" data-i18n="ex.tempoLabel">Tempo:</span>
           <span class="notation-pace-edge-lbl" data-i18n="ex.paceSlowEdge">Langsam</span>
           <input type="range" id="inlineNotationPaceSlider" min="0" max="100" step="5" value="50" aria-label="Tempo von langsam bis schnell" data-i18n-aria="ex.notationPaceSliderAria">
           <span class="notation-pace-edge-lbl" data-i18n="ex.paceFastEdge">Schnell</span>
@@ -1853,8 +1853,8 @@
           <span id="warmupRemainingBadge" class="module-badge">05:00</span>
         </div>
 
-        <div id="warmupVoicePopover" class="module-inline-popover hidden">
-          <span class="popover-label" data-i18n="warmup.voiceLabel">Tonumfang:</span>
+        <div id="warmupVoicePopover" class="module-inline-popover pop-accent-sage hidden">
+          <span class="popover-label visually-hidden" data-i18n="warmup.voiceLabel">Tonumfang:</span>
           <div class="popover-pills-row">
             <button class="popover-pill-btn active" type="button" data-warmup-voice="mixed" data-i18n="warmup.voiceMixed">Chor-Mitte</button>
             <button class="popover-pill-btn" type="button" data-warmup-voice="soprano" data-i18n="warmup.voiceSoprano">Sopran</button>
@@ -1864,8 +1864,8 @@
           </div>
         </div>
 
-        <div id="warmupSoundPopover" class="module-inline-popover hidden">
-          <span class="popover-label" data-i18n="warmup.soundLabel">Klang:</span>
+        <div id="warmupSoundPopover" class="module-inline-popover pop-accent-peach hidden">
+          <span class="popover-label visually-hidden" data-i18n="warmup.soundLabel">Klang:</span>
           <div class="popover-pills-row">
             <button class="popover-pill-btn" type="button" data-warmup-sound="piano" data-i18n="warmup.soundPiano">Klavier</button>
             <button class="popover-pill-btn active" type="button" data-warmup-sound="piano-voice" data-i18n="warmup.soundBoth">Klavier + Stimme</button>
@@ -1873,8 +1873,8 @@
           </div>
         </div>
 
-        <div id="warmupBpmPopover" class="module-inline-popover hidden">
-          <span id="warmupBpmLabel" class="popover-label" data-i18n="ex.tempoLabel">Tempo:</span>
+        <div id="warmupBpmPopover" class="module-inline-popover pop-accent-lilac hidden">
+          <span id="warmupBpmLabel" class="popover-label visually-hidden" data-i18n="ex.tempoLabel">Tempo:</span>
           <span class="notation-pace-edge-lbl tempo-word-edge" data-i18n="ex.paceSlowEdge" aria-hidden="true">Langsam</span>
           <input type="range" id="warmupBpmSlider" min="65" max="135" step="5" value="80" aria-labelledby="warmupBpmLabel">
           <span class="notation-pace-edge-lbl tempo-word-edge" data-i18n="ex.paceFastEdge" aria-hidden="true">Schnell</span>

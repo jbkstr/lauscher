@@ -905,6 +905,12 @@ function previewModesRootPad(durSec = 1.4) {
  * Popover der Grundton-Fläche (Tonleitern & Modi): An/Aus und – nur bei aktiver Fläche – die Lautstärke.
  * Der Regler steht damit nicht dauerhaft in der Übung, sondern nur, wenn man ihn aufruft.
  */
+// Zwischenüberschrift in Auswahlfenstern mit mehreren Reihen: ohne Doppelpunkt
+// (auch „Tonart :“ mit schmalem Leerzeichen im Französischen)
+function formatPopoverSectionLabel(label) {
+  return String(label || "").replace(/\s*[:：]\s*$/u, "");
+}
+
 function renderModesPadPopover() {
   const pop = document.getElementById("inlineModesPadPopover");
   if (!pop) return;
@@ -920,7 +926,7 @@ function renderModesPadPopover() {
     </div>
     ${padOn ? `
     <div class="modes-pad-vol-row">
-      <span class="popover-label">${escapeHtml(volLabel)}</span>
+      <span class="popover-label popover-section-label">${escapeHtml(formatPopoverSectionLabel(volLabel))}</span>
       <input type="range" id="modesPadVolSlider" min="0" max="100" step="2" value="${padPct}" aria-label="${escapeHtml(tr("Lautstärke der Grundton-Fläche", "Root pad volume", { fr: "Volume de la nappe de fondamentale", es: "Volumen del colchón de tónica", it: "Volume del tappeto di tonica", pl: "Głośność plamy dźwięku podstawowego", tr: "Kök ses pedi seviyesi", uk: "Гучність фону тоніки", ur: "بنیادی سُر کی تہہ کی آواز", ar: "مستوى صوت خلفية النغمة الأساسية" }))}">
       <span id="modesPadVolVal" class="popover-val">${padPct}%</span>
     </div>` : ""}`;
