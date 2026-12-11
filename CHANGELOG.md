@@ -10,6 +10,8 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Improved**
 - The success rings around a right answer now always have soft, rounded corners, including around piano keys, so they no longer look boxy.
 - **New app icon**: a raccoon ear in a layered paper-cut look – dark navy with a furry base, a cream rim and a coral inner ear – on a soft sage background. It replaces the old icon everywhere: on the home screen (Android, iOS, installed web app), as the browser tab icon, in the About window and on the privacy, terms and licenses pages. On Android it is a full adaptive icon, including a monochrome version for themed icons.
+- **Compare after a wrong answer, by ear**: the card under the stage now shows two listen buttons side by side – “Your pick” (in the same peach as the marked tile) and “Target” (still hidden as “?”). Each plays only its own sound, so you can switch back and forth as often as you like; the stage keeps showing “Not quite” while you do. “Bass / Root” and “Why?” sit below as quiet text buttons, and the coloured side stripe on the card is gone.
+- With the distance help switched on, the hint under the buttons now only says whether the target leap was larger or smaller, since your pick and its distance are already shown.
 
 ## 0.40.0-beta (Build 56) – 2026-12-10
 

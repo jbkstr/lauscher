@@ -331,28 +331,15 @@ function playIntonationCleanReveal(ex) {
   return playIntonationCueForExercise(ex, 0, { targetDelaySec: 0.6, targetDurSec: 1.6 }) || 0;
 }
 
-/** Nach einem Fehler: erst die gewählte Variante, dann die tatsächliche Aufgabe. */
-function playIntonationComparison(ex, chosenKey) {
+/**
+ * Hörpaar nach einem Fehler: „chosen“ spielt die gewählte Variante (zu tief / sauber / zu hoch),
+ * „target“ noch einmal die Aufgabe. Die Lösung bleibt dabei verdeckt.
+ */
+function playIntonationComparisonSide(ex, chosenKey, side) {
   if (!ex || ex.type !== "intonation") return;
   if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
-  const cmpId = audioEngine.playbackId;
   const mag = ex.compareMagnitude || Math.abs(ex.cents) || 15;
   const chosenCents = chosenKey === "sharp" ? mag : (chosenKey === "flat" ? -mag : 0);
-  const chosenItem = getIntonationChoiceItem(chosenKey);
-  const targetItem = getIntonationChoiceItem(ex.targetItem?.key);
-  const fnEl = document.getElementById("stageFunctionText");
-  if (fnEl) {
-    fnEl.textContent = tf("Erst „{a}“ ({ca}), dann die Aufgabe ({cb}).", "First “{a}” ({ca}), then the task ({cb}).", {
-      a: chosenItem.short,
-      ca: formatIntonationCents(chosenCents),
-      cb: formatIntonationCents(ex.cents)
-    });
-  }
-  const firstMs = playIntonationCueForExercise(ex, chosenCents, { targetDelaySec: 0.6, targetDurSec: 1.6 });
-  audioEngine.registerTimer(() => {
-    if (audioEngine.playbackId !== cmpId) return;
-    const mainEl = document.getElementById("stageMainText");
-    if (mainEl) mainEl.textContent = `${targetItem.symbol} ${formatIntonationCents(ex.cents)}`;
-    playIntonationCueForExercise(ex, ex.cents, { targetDelaySec: 0.6, targetDurSec: 1.8 });
-  }, firstMs + 350);
+  const cents = side === "chosen" ? chosenCents : ex.cents;
+  playIntonationCueForExercise(ex, cents, { targetDelaySec: 0.6, targetDurSec: 1.7 });
 }

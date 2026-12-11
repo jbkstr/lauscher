@@ -4857,19 +4857,87 @@ button.practice-cal-day {
 
 .feedback-content {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.38rem;
+}
+
+/* Hörpaar nach falscher Antwort: links die eigene Wahl (Pfirsich wie die ✗-Kachel), rechts das
+   verdeckte Ziel (Salbei). Jeder Knopf spielt nur seine Seite (playWrongAnswerCompareSide). */
+.feedback-pair {
+  display: flex;
+  gap: 0.38rem;
+  min-width: 0;
+}
+
+.feedback-pair-btn {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
   align-items: center;
-  gap: 0.44rem 0.65rem;
+  gap: 0.5rem;
+  padding: 0.28rem 0.62rem;
+  border: 1.5px solid var(--peach);
+  border-radius: var(--radius-md);
+  background: var(--peach-soft);
+  color: var(--peach-strong);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.14s ease, transform 0.1s ease;
+}
+
+.feedback-pair-btn.is-target {
+  border-color: var(--sage);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.feedback-pair-icon {
+  flex: 0 0 auto;
+}
+
+.feedback-pair-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.feedback-pair-kicker {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.feedback-pair-label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .feedback-pair-btn:hover {
+    background: var(--peach);
+  }
+  .feedback-pair-btn.is-target:hover {
+    background: var(--sage);
+  }
+}
+
+.feedback-pair-btn:active {
+  transform: scale(0.97);
 }
 
 .feedback-text {
-  flex: 1 1 200px;
+  flex: 0 0 auto;
   min-width: 0;
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  color: var(--raccoon-dark);
+  color: var(--text-muted);
   line-height: 1.28;
+  text-align: center;
   overflow-wrap: break-word;
 }
 
@@ -15881,6 +15949,20 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   padding: 0.26rem 0.5rem;
   font-size: 0.72rem;
 }
+#viewExercise.fit-2 .feedback-pair-btn,
+#viewExercise.fit-3 .feedback-pair-btn {
+  min-height: 38px;
+  padding-block: 0.2rem;
+}
+#viewExercise.fit-2 .feedback-pair-label,
+#viewExercise.fit-3 .feedback-pair-label {
+  font-size: 0.8rem;
+}
+#viewExercise.fit-2 #feedbackContainer .feedback-tools .btn-tool,
+#viewExercise.fit-3 #feedbackContainer .feedback-tools .btn-tool {
+  min-height: 26px;
+  padding-block: 0.14rem;
+}
 /* „Warum?“ (js/knowledge-bridge.js) teilt sich die Zeile mit A/B & Bass, statt eine eigene Zeile zu öffnen */
 .feedback-tools:has(.btn-why-sound:not(.hidden)) {
   flex-wrap: nowrap;
@@ -15894,55 +15976,50 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   white-space: nowrap;
   font-weight: 700;
 }
-/* Notreserve fit-4: Vergleichs-Karte einzeilig (Text + A/B-Knöpfe nebeneinander) */
-#viewExercise.fit-3.fit-4 .feedback-card {
-  padding: 0.2rem 0.44rem;
+/* Notreserve fit-4: Fehler-Karte einzeilig – Hörpaar ohne Beschriftung („▶ P5 · Quinte“ / „▶ ?“),
+   daneben Bass & „Warum?“. Die Hinweiszeile entfällt; die gewählte Kachel trägt ihr ✗, die Bühne
+   sagt „Knapp daneben“ und #a11yAnnouncer liest die Antwort vor. */
+#viewExercise.fit-3.fit-4 #feedbackContainer {
+  padding: 0.2rem 0.3rem;
 }
 #viewExercise.fit-3.fit-4 .feedback-content {
   flex-direction: row;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 0.28rem;
+  gap: 0.24rem;
 }
-#viewExercise.fit-3.fit-4 .feedback-text {
-  flex: 1 1 auto;
-  width: auto;
-  font-size: 0.65rem;
-  line-height: 1.14;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-#viewExercise.fit-3.fit-4 .feedback-tools {
-  width: auto;
-  flex: 0 0 auto;
-  flex-wrap: nowrap;
-  gap: 0.22rem;
-}
-#viewExercise.fit-3.fit-4 .feedback-tools .btn-tool {
-  flex: 0 0 auto;
-  min-width: 0;
-  min-height: 25px;
-  padding: 0.16rem 0.4rem;
-  font-size: 0.63rem;
-  white-space: nowrap;
-}
-/* Mit drei Knöpfen („Warum?“) bliebe für „Gewählt: …“ nur ein Streifen (fr: 13 px, „V|otre“).
-   Wie im flachen Querformat entfällt der Text dann: Die gewählte Kachel trägt ihr ✗, die Bühne sagt
-   „Knapp daneben“ und #a11yAnnouncer liest die Antwort vor. */
-#viewExercise.fit-3.fit-4 .feedback-content:has(.btn-why-sound:not(.hidden)) .feedback-text {
+#viewExercise.fit-3.fit-4 .feedback-text,
+#viewExercise.fit-3.fit-4 .feedback-pair-kicker,
+#viewExercise.fit-3.fit-4 .feedback-pair-name {
   display: none;
 }
-#viewExercise.fit-3.fit-4 .feedback-content:has(.btn-why-sound:not(.hidden)) .feedback-tools {
-  flex: 1 1 100%;
-  width: 100%;
+#viewExercise.fit-3.fit-4 .feedback-pair {
+  flex: 1 1 auto;
+  gap: 0.22rem;
 }
-#viewExercise.fit-3.fit-4 .feedback-content:has(.btn-why-sound:not(.hidden)) .btn-tool:not(.btn-why-sound) {
-  flex: 1 1 0;
-  min-width: 0;
-  padding-inline: 0.3rem;
-  white-space: normal;
+#viewExercise.fit-3.fit-4 .feedback-pair-btn {
+  min-height: 28px;
+  gap: 0.3rem;
+  padding: 0.1rem 0.4rem;
+}
+#viewExercise.fit-3.fit-4 .feedback-pair-label {
+  font-size: 0.68rem;
+  line-height: 1.1;
+}
+#viewExercise.fit-3.fit-4 .feedback-pair-icon {
+  width: 10px;
+  height: 10px;
+}
+#viewExercise.fit-3.fit-4 #feedbackContainer .feedback-tools {
+  width: auto;
+  flex: 0 1 auto;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+#viewExercise.fit-3.fit-4 #feedbackContainer .feedback-tools .btn-tool {
+  min-height: 28px;
+  padding: 0.1rem 0.36rem;
+  font-size: 0.63rem;
 }
 
 /* Allerletzte Reserve (sollte praktisch nie greifen): lieber scrollen als Antworten abschneiden */
@@ -25671,52 +25748,58 @@ html.is-pinch-zoomed .view-container {
     padding: 0.3rem 0.48rem;
   }
 
+  /* Linke Spalte ist nur ~200–420 px breit: Hörpaar, Hinweis und Werkzeuge bleiben gestapelt, aber flacher */
+  #viewExercise > #feedbackContainer:not(.hidden) {
+    padding: 0.3rem;
+  }
+
   :where(#viewExercise) > #feedbackContainer .feedback-content {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.24rem 0.42rem;
+    gap: 0.22rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-pair {
+    gap: 0.24rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-pair-btn {
+    min-height: 34px;
+    gap: 0.36rem;
+    padding: 0.14rem 0.44rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-pair-kicker {
+    font-size: 0.58rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-pair-label {
+    font-size: 0.72rem;
   }
 
   :where(#viewExercise) > #feedbackContainer .feedback-text {
-    flex: 1 1 120px;
-    width: auto;
-    font-size: 0.69rem;
+    font-size: 0.66rem;
     line-height: 1.18;
   }
 
-  :where(#viewExercise) > #feedbackContainer .feedback-tools {
-    width: auto;
-    flex: 0 1 auto;
-    gap: 0.26rem;
+  /* > .feedback-content > hebt die Spezifität über die Clean-Regel weiter unten */
+  #viewExercise > #feedbackContainer > .feedback-content > .feedback-tools .btn-tool {
+    min-height: 24px;
+    padding: 0.1rem 0.44rem;
+    font-size: 0.66rem;
   }
 
-  :where(#viewExercise) > #feedbackContainer .feedback-tools .btn-tool {
-    flex: 0 0 auto;
-    min-width: 0;
-    min-height: 26px;
-    padding: 0.2rem 0.48rem;
-    font-size: 0.67rem;
-  }
-
-  /* Notreserve fit-4 mit drei Knöpfen („Warum?“): Die linke Spalte ist hier nur ~200–280 px breit.
-     Die Knöpfe bekommen die volle Breite, sonst ragte „A/B Vergleich“ bei 568×320 links aus dem Bild
-     bzw. wurde bei 667×375 auf 40 px gequetscht. „Gewählt: …“ entfällt dafür: Die gewählte Kachel
-     trägt ihr ✗, die Bühne sagt „Knapp daneben“ und #a11yAnnouncer liest die Antwort vor. */
-  #viewExercise.fit-3.fit-4 > #feedbackContainer .feedback-content:has(.btn-why-sound:not(.hidden)) .feedback-text {
-    display: none;
-  }
-
-  #viewExercise.fit-3.fit-4 > #feedbackContainer .feedback-content:has(.btn-why-sound:not(.hidden)) .feedback-tools {
-    flex: 1 1 100%;
-    width: 100%;
-  }
-
-  #viewExercise.fit-3.fit-4 > #feedbackContainer .feedback-content:has(.btn-why-sound:not(.hidden)) .btn-tool:not(.btn-why-sound) {
-    flex: 1 1 0;
-    min-width: 0;
+  /* Notreserve fit-4: wie im Hochformat eine Zeile („▶ P5“ · „▶ ?“ · Bass · „Warum?“), nur flacher –
+     zwei Zeilen ließen der Bühne bei 667×300 keine 44 px. */
+  #viewExercise.fit-3.fit-4 > #feedbackContainer .feedback-pair-btn {
+    min-height: 24px;
     padding-inline: 0.3rem;
+  }
+
+  #viewExercise.fit-3.fit-4 > #feedbackContainer > .feedback-content > .feedback-tools .btn-tool {
+    min-height: 24px;
+    padding-inline: 0.26rem;
+    font-size: 0.6rem;
     white-space: normal;
+    line-height: 1.05;
   }
 
   /* Doppelsystem: Die mittlere Bühne entfällt im flachen Querformat ganz (sie bliebe neben dem hohen
@@ -25886,7 +25969,14 @@ html.is-pinch-zoomed .view-container {
 
   :where(#viewExercise) > .bottom-dock > #feedbackContainer:not(.hidden) {
     margin-bottom: 0;
-    padding: 0.34rem 0.5rem;
+  }
+
+  #viewExercise > .bottom-dock > #feedbackContainer {
+    padding: 0.34rem;
+  }
+
+  :where(#viewExercise) > .bottom-dock > #feedbackContainer .feedback-pair-btn {
+    min-height: 36px;
   }
 
   :where(#viewExercise) > .bottom-dock > #feedbackContainer .feedback-content {
@@ -35624,28 +35714,28 @@ button.account-row:focus-visible {
 
 /* ---------- 5. DIAGNOSE- / FEEDBACK-KARTE (RUHIGE SALBEI-/FLIEDER-HÖRKNÖPFE) ---------- */
 #viewExercise #feedbackContainer {
-  position: relative;
   background: var(--surface-white);
   border: 0;
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
-  padding-inline-start: 0.95rem;
+  padding: 0.5rem;
 }
 
-#viewExercise #feedbackContainer::before {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  top: 0;
-  bottom: 0;
-  width: 4px;
-  background: var(--lilac-strong);
+#viewExercise #feedbackContainer .feedback-tools {
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem;
 }
 
 #viewExercise #feedbackContainer .feedback-tools .btn-tool {
+  flex: 0 1 auto;
+  min-width: 0;
+  min-height: 30px;
+  padding: 0.22rem 0.72rem;
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--sage-soft);
+  background: transparent;
   color: var(--sage-strong);
   box-shadow: none;
   font-weight: 700;
@@ -35653,18 +35743,15 @@ button.account-row:focus-visible {
 }
 
 #viewExercise #feedbackContainer .feedback-tools .btn-why-sound {
-  background: var(--lilac-soft);
   color: var(--lilac-strong);
 }
 
 @media (hover: hover) {
   #viewExercise #feedbackContainer .feedback-tools .btn-tool:hover {
-    background: var(--sage);
-    color: var(--raccoon-dark);
+    background: var(--sage-soft);
   }
   #viewExercise #feedbackContainer .feedback-tools .btn-why-sound:hover {
-    background: var(--lilac);
-    color: var(--raccoon-dark);
+    background: var(--lilac-soft);
   }
 }
 
@@ -38555,7 +38642,7 @@ button.account-row:focus-visible {
   :where(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .coach-close-btn, .coach-btn, .scaffold-chip-btn, .lupe-speed-btn, .module-chip-btn,
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
-    .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
+    .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
     .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle) {
     position: relative;
@@ -38564,7 +38651,7 @@ button.account-row:focus-visible {
   :is(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .coach-close-btn, .coach-btn, .scaffold-chip-btn, .lupe-speed-btn, .module-chip-btn,
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
-    .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
+    .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
     .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle)::before {
     content: "";

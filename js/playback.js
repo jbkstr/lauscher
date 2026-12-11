@@ -236,6 +236,141 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
   }
 }
 
+// Hörpaar: „Knapp daneben“ samt Bär bleibt auf der Bühne stehen, während man hin und her tippt
+const WRONG_COMPARE_STOP_OPTIONS = Object.freeze({ preserveStage: true });
+
+/**
+ * Hörpaar der Fehler-Karte (#btnDiagChosen / #btnDiagTarget): spielt nur die eigene Wahl („chosen“)
+ * oder nur die gesuchte Lösung („target“). Nacheinander angetippt ergibt das den A/B-Vergleich.
+ * Die Bühne zeigt dazu „Dein Tipp“ bzw. „Gesucht (?)“; die Lösung bleibt verdeckt.
+ */
+function playWrongAnswerCompareSide(side) {
+  // Fester Bezug: „Weiter“ setzt state.wrongAnswerData auf null, während Timer noch laufen
+  const diag = state.wrongAnswerData;
+  const ex = state.currentExercise;
+  if (!diag || !ex) return;
+  const isChosen = side === "chosen";
+  const def = isChosen ? diag.chosen : diag.target;
+  if (!def) return;
+  prepareAudioNonBlocking();
+  const rootMidi = HARMONIC_DATA.roots[state.currentKey].midi;
+  const visualOptions = isChosen ? { mode: "compare-a", chosenDef: diag.chosen } : { mode: "compare-b" };
+  const showIntervalVisual = () => {
+    if (typeof renderStageIntervalVisual === "function") renderStageIntervalVisual(ex, visualOptions);
+  };
+  const showChordVisual = () => {
+    if (typeof renderStageChordVisual === "function") renderStageChordVisual(ex, visualOptions);
+  };
+
+  if (ex.type === "intonation") {
+    playIntonationComparisonSide(ex, diag.chosen?.key, side);
+    return;
+  }
+  if (ex.type === "prod-tone") {
+    stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
+    audioEngine.playProductionTone(def.freqHz, 1.0);
+    return;
+  }
+  if (ex.type === "prod-eq-noise") {
+    stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
+    audioEngine.playProductionNoiseEQ({ mode: "boost-only", freqHz: def.freqHz, q: ex.q, gainDb: ex.boostDb, durationSec: 1.2 });
+    return;
+  }
+  if (ex.type.startsWith("modes-")) {
+    stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
+    playModeExercisePattern(ex, def, 0);
+    return;
+  }
+  if (ex.type === "rhythm-meter") {
+    const bar = buildRhythmMeterEvents(def.key, state.activeBpm || 90, 1, false);
+    audioEngine.stopPlayback();
+    audioEngine.playRhythmSequence(bar.events, getAudioClockSec() + 0.04);
+    return;
+  }
+  if (ex.type === "rhythm-groove") {
+    const res = buildRhythmGrooveEvents(ex, def.key, state.activeBpm || 90);
+    // Nur ein Takt: beim Offbeat-Groove der zweite (dort liegt der Unterschied), sonst der erste
+    const events = ex.grooveKind === "offbeat"
+      ? res.events.filter(([t]) => t >= res.barMs - 10).map(([t, k, v]) => [Math.max(0, Math.round(t - res.barMs)), k, v])
+      : res.events.filter(([t]) => t < res.barMs - 10);
+    audioEngine.stopPlayback();
+    audioEngine.playRhythmSequence(events);
+    return;
+  }
+
+  stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
+  const cmpId = audioEngine.playbackId;
+  if (ex.type === "cadence") {
+    if (isChosen) {
+      const chosen = buildChordNotes(rootMidi, def);
+      audioEngine.playStep(chosen.chordNotes, 1.1, chosen.bassNote, "cadence");
+    } else if (def.notes) {
+      audioEngine.playStep(def.notes, 1.2, def.bass, "cadence");
+    }
+    return;
+  }
+  if (ex.type === "interval-melodic" || ex.type === "interval-melodic-down") {
+    const baseRootMidi = ex.targetItem.rootMidi ?? rootMidi;
+    const dirSign = ex.type === "interval-melodic-down" ? -1 : 1;
+    const refNote = ex.targetItem.refNote || midiToNote(baseRootMidi);
+    const secondNote = isChosen ? midiToNote(baseRootMidi + dirSign * def.semitones) : diag.target.targetNote;
+    const { stepMs, note1DurSec, note2DurSec } = getMelodicIntervalTiming(state.activeBpm);
+    showIntervalVisual();
+    audioEngine.playStep([refNote], note1DurSec, null, "cadence");
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== cmpId) return;
+      audioEngine.playStep([secondNote], note2DurSec, null, "cadence");
+    }, stepMs);
+    return;
+  }
+  if (isChordQualityMode(ex.type)) {
+    const baseRoot = ex.targetItem.rootMidi || rootMidi;
+    const notes = isChosen ? (def.offsets || [0, 4, 7]).map(s => midiToNote(baseRoot + s)) : (def.notes || []);
+    showChordVisual();
+    if (isChordArpeggioMode(ex.type)) {
+      const seq = ex.type === "chord-arp-down" ? [...notes].reverse() : notes;
+      const timing = getChordArpeggioPromptTiming(seq.length, state.activeBpm);
+      seq.forEach((note, idx) => {
+        const dur = idx === seq.length - 1 ? timing.lastNoteDurSec : timing.noteDurSec;
+        if (idx === 0) {
+          audioEngine.playStep([note], dur, null, "cadence");
+          return;
+        }
+        audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== cmpId) return;
+          audioEngine.playStep([note], dur, null, "cadence");
+        }, idx * timing.stepMs);
+      });
+    } else {
+      audioEngine.playStep(notes, 1.2, null, "cadence");
+    }
+    return;
+  }
+  if (ex.type === "chord-inversions") {
+    const baseRoot = ex.targetItem.rootMidi ?? rootMidi;
+    const notes = isChosen
+      ? buildChordInversionNotes(baseRoot, ex.chordKey, def.stepIndex ?? 0, ex.rootKey || state.currentKey).notes
+      : def.notes;
+    audioEngine.playStep(notes, 1.2, null, "cadence");
+    return;
+  }
+  if (ex.type === "interval-drone") {
+    const baseRootMidi = ex.targetItem.rootMidi ?? rootMidi;
+    const padNotes = ex.padNotes || [midiToNote(baseRootMidi - 12), ex.targetItem.refNote || midiToNote(baseRootMidi)];
+    const note = isChosen ? midiToNote(baseRootMidi + def.semitones) : diag.target.targetNote;
+    showIntervalVisual();
+    audioEngine.playDroneIntervalCue(padNotes, [note], { delayMs: 650, padDurSec: 1.8, pianoDurSec: 1.0 });
+    return;
+  }
+  // Harmonische Intervalle & übrige Intervall-Modi
+  const baseRootMidi = ex.targetItem.rootMidi ?? rootMidi;
+  const refNote = ex.targetItem.refNote || midiToNote(baseRootMidi);
+  const stepMode = ex.type === "interval-harmonic" ? "interval-harmonic" : "cadence";
+  const notes = isChosen ? [refNote, midiToNote(baseRootMidi + def.semitones)] : diag.target.notes;
+  showIntervalVisual();
+  audioEngine.playStep(notes, 1.25, null, stepMode);
+}
+
 /**
  * Verarbeitet die Auswahl eines Rhythmus-Bausteins im 4-Zählzeiten-Diktat.
  * Bereits gelöste Fragezeichen bleiben erhalten.

@@ -2695,24 +2695,53 @@ function getDiagBassButtonLabel(ex) {
   return tr("Bass / Grundton", "Bass / Root");
 }
 
-/** Aktualisiert Text, Werkzeug-Button, Sichtbarkeit und Fit-Layout der „Gewählt“-Feedbackkarte. */
+/**
+ * Kürzel und Name der gewählten Antwort für das Hörpaar, z. B. { sym: "P5", name: "Quinte" }
+ * (wie die Antwort-Kachel). Die Notreserve .fit-4 blendet den Namen aus.
+ */
+function getWrongChoicePairLabelParts(def, fallbackKey = "?") {
+  const sym = String(def?.roman || def?.symbol || "").trim();
+  const name = String(def?.short || def?.label || "").trim();
+  if (sym && name && sym !== name) return { sym, name };
+  return { sym: sym || name || fallbackKey, name: "" };
+}
+
+function renderWrongChoicePairLabel(el, def, fallbackKey = "?") {
+  const { sym, name } = getWrongChoicePairLabelParts(def, fallbackKey);
+  const symEl = document.createElement("span");
+  symEl.className = "feedback-pair-sym";
+  symEl.textContent = sym;
+  el.replaceChildren(symEl);
+  if (name) {
+    const nameEl = document.createElement("span");
+    nameEl.className = "feedback-pair-name";
+    nameEl.textContent = ` · ${name}`;
+    el.appendChild(nameEl);
+  }
+}
+
+/** Aktualisiert Hörpaar, Hinweiszeile, Werkzeug-Button, Sichtbarkeit und Fit-Layout der Fehler-Karte. */
 function renderWrongChoiceFeedbackCard(ex, chosenDef, fallbackKey = "?", showCard = true) {
   const diagBassBtn = document.getElementById("btnDiagBass");
   if (diagBassBtn) {
     diagBassBtn.textContent = getDiagBassButtonLabel(ex);
   }
+  const chosenLabel = document.getElementById("diagChosenLabel");
+  if (chosenLabel) {
+    renderWrongChoicePairLabel(chosenLabel, chosenDef, fallbackKey);
+  }
+  // Die gewählte Antwort steht schon im Hörpaar; die Zeile erscheint nur mit Lern-/Abstandshilfe
   const fbText = document.getElementById("feedbackText");
-  if (fbText && chosenDef) {
-    const intervalHint = typeof formatIntervalWrongChoiceFeedback === "function"
+  if (fbText) {
+    const intervalHint = chosenDef && typeof formatIntervalWrongChoiceFeedback === "function"
       ? formatIntervalWrongChoiceFeedback(ex, chosenDef)
       : "";
-    const exerciseHint = !intervalHint && typeof formatExerciseHintWrongFeedback === "function"
+    const exerciseHint = chosenDef && !intervalHint && typeof formatExerciseHintWrongFeedback === "function"
       ? formatExerciseHintWrongFeedback(ex, chosenDef, fallbackKey)
       : "";
-    fbText.textContent = intervalHint || exerciseHint || tf("Gewählt: {sym} ({lbl}).", "Selected: {sym} ({lbl}).", {
-      sym: chosenDef.roman || chosenDef.symbol || fallbackKey,
-      lbl: chosenDef.label || fallbackKey
-    });
+    const hint = intervalHint || exerciseHint || "";
+    fbText.textContent = hint;
+    fbText.classList.toggle("hidden", !hint);
   }
   if (typeof syncWhySoundButton === "function") syncWhySoundButton(ex);
   const fb = document.getElementById("feedbackContainer");

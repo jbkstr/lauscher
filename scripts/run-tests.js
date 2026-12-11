@@ -2743,7 +2743,7 @@ runTest("Intervall-Abstandshilfe: Modus, Entdecker-Auto, Texte & Mini-SVG", () =
     assert.ok(revealTxt.includes("4 Tasten") && revealTxt.includes("C4") && revealTxt.includes("E4"), `Unerwarteter Auflösungstext: ${revealTxt}`);
 
     const wrongLarge = sb.formatIntervalWrongChoiceFeedback(sampleEx, { key: "P5", short: "Quinte", semitones: 7 }, "keys");
-    assert.ok(wrongLarge.includes("7 Tasten") && wrongLarge.includes("kleiner"), `Unerwartetes Fehler-Feedback: ${wrongLarge}`);
+    assert.ok(wrongLarge.includes("kleiner"), `Unerwartetes Fehler-Feedback: ${wrongLarge}`);
 
     const wrongSmall = sb.formatIntervalWrongChoiceFeedback(sampleEx, { key: "P1", short: "Prime", semitones: 0 }, "keys");
     assert.ok(wrongSmall.includes("größer"), `Unerwartetes Fehler-Feedback (zu klein): ${wrongSmall}`);

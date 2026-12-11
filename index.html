@@ -1738,9 +1738,24 @@
 
         <div id="feedbackContainer" class="feedback-card hidden">
           <div class="feedback-content">
+            <div class="feedback-pair">
+              <button id="btnDiagChosen" class="feedback-pair-btn is-chosen" type="button">
+                <svg class="feedback-pair-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="currentColor"/></svg>
+                <span class="feedback-pair-text">
+                  <span class="feedback-pair-kicker" data-i18n="ex.diagChosen">Deine Wahl</span>
+                  <span id="diagChosenLabel" class="feedback-pair-label">?</span>
+                </span>
+              </button>
+              <button id="btnDiagTarget" class="feedback-pair-btn is-target" type="button">
+                <svg class="feedback-pair-icon" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="currentColor"/></svg>
+                <span class="feedback-pair-text">
+                  <span class="feedback-pair-kicker" data-i18n="ex.diagTarget">Gesucht</span>
+                  <span class="feedback-pair-label">?</span>
+                </span>
+              </button>
+            </div>
             <span id="feedbackText" class="feedback-text"></span>
             <div class="feedback-tools">
-              <button id="btnDiagCompare" class="btn-tool" data-i18n="ex.diagCompare">A/B Vergleich</button>
               <button id="btnDiagBass" class="btn-tool" data-i18n="ex.diagBass">Bass / Grundton</button>
               <button id="btnWhySound" class="btn-tool btn-why-sound hidden" type="button" title="Warum klingt das so?" data-i18n-title="whySound.heading" data-i18n="whySound.btn">Warum?</button>
             </div>

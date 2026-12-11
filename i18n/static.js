@@ -4936,17 +4936,29 @@ registerColocatedStatic({
     tr: "3/4 Vals",
     ar: "3/4 فالس"
   },
-  "ex.diagCompare": {
-    de: "A/B Vergleich",
-    en: "A/B Compare",
-    fr: "Comparaison A/B",
-    es: "Comparación A/B",
-    it: "Confronto A/B",
-    pl: "Porównaj A/B",
-    uk: "Порівняння A/B",
-    ur: "A/B موازنہ",
-    tr: "A/B Karşılaştır",
-    ar: "مقارنة A/B"
+  "ex.diagChosen": {
+    de: "Deine Wahl",
+    en: "Your pick",
+    fr: "Ton choix",
+    es: "Tu elección",
+    it: "La tua scelta",
+    pl: "Twój wybór",
+    uk: "Твій вибір",
+    ur: "آپ کا انتخاب",
+    tr: "Senin seçimin",
+    ar: "اختيارك"
+  },
+  "ex.diagTarget": {
+    de: "Gesucht",
+    en: "Target",
+    fr: "Recherché",
+    es: "Buscado",
+    it: "Cercato",
+    pl: "Szukane",
+    uk: "Шукане",
+    ur: "مطلوب",
+    tr: "Aranan",
+    ar: "المطلوب"
   },
   "ex.diagBass": {
     de: "Bass / Grundton",

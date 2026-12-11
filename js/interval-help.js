@@ -239,22 +239,15 @@ function formatIntervalWrongChoiceFeedback(ex, chosenDef, helpMode = getEffectiv
   if (!ex || !chosenDef || !isIntervalRecognitionType(ex.type) || helpMode === "off" || state?.exam?.active) {
     return "";
   }
+  // Wahl und Abstand stehen schon im Hörpaar, auf der Kachel und auf der Bühne – hier nur die Richtung
   const chosenSemi = Number(chosenDef.semitones);
   const targetSemi = Number(ex.targetItem?.semitones);
   if (!Number.isFinite(chosenSemi) || !Number.isFinite(targetSemi)) return "";
-  const lbl = chosenDef.short || chosenDef.label || chosenDef.symbol || "?";
-  const dist = formatIntervalUnitCount(chosenSemi, helpMode, { compact: false });
   if (chosenSemi > targetSemi) {
-    return tf("Gewählt: {lbl} ({dist}) – der gesuchte Sprung war kleiner.", "Selected: {lbl} ({dist}) — the target leap was smaller.", {
-      lbl,
-      dist
-    });
+    return tr("Der gesuchte Sprung war kleiner.", "The target leap was smaller.");
   }
   if (chosenSemi < targetSemi) {
-    return tf("Gewählt: {lbl} ({dist}) – der gesuchte Sprung war größer.", "Selected: {lbl} ({dist}) — the target leap was larger.", {
-      lbl,
-      dist
-    });
+    return tr("Der gesuchte Sprung war größer.", "The target leap was larger.");
   }
   return "";
 }

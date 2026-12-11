@@ -764,16 +764,7 @@ registerColocatedPhrases({
     tr: "Aranan mod",
     ar: "النمط المطلوب"
   },
-  "Gewählt: {sym} ({lbl}).": {
-    fr: "Votre choix : {sym} ({lbl}).",
-    es: "Tu elección: {sym} ({lbl}).",
-    it: "Scelto: {sym} ({lbl}).",
-    pl: "Wybrano: {sym} ({lbl}).",
-    uk: "Обрано: {sym} ({lbl}).",
-    ur: "منتخب: {sym} ({lbl})۔",
-    tr: "Seçilen: {sym} ({lbl}).",
-    ar: "المختار: {sym} ({lbl})."
-  },
+
   "Gleich erklingt das Muster…": {
     fr: "Le motif arrive…",
     es: "Llega el patrón…",
@@ -7415,25 +7406,25 @@ registerColocatedPhrases({
     tr: "{label} • {dist} ({from} → {to})",
     ar: "{label} • {dist} ({from} → {to})"
   },
-  "Gewählt: {lbl} ({dist}) – der gesuchte Sprung war kleiner.": {
-    fr: "Choisi : {lbl} ({dist}) – le saut recherché était plus petit.",
-    es: "Elegido: {lbl} ({dist}) – el salto buscado era más pequeño.",
-    it: "Scelto: {lbl} ({dist}) – il salto cercato era più piccolo.",
-    pl: "Wybrano: {lbl} ({dist}) – szukany skok był mniejszy.",
-    uk: "Обрано: {lbl} ({dist}) – шуканий стрибок був меншим.",
-    ur: "منتخب: {lbl} ({dist}) – مطلوبہ فاصلہ اس سے کم تھا۔",
-    tr: "Seçilen: {lbl} ({dist}) – aranan sıçrama daha küçüktü.",
-    ar: "المختار: {lbl} ({dist}) – القفزة المطلوبة كانت أصغر."
+  "Der gesuchte Sprung war kleiner.": {
+    fr: "Le saut recherché était plus petit.",
+    es: "El salto buscado era más pequeño.",
+    it: "Il salto cercato era più piccolo.",
+    pl: "Szukany skok był mniejszy.",
+    uk: "Шуканий стрибок був меншим.",
+    ur: "مطلوبہ فاصلہ اس سے کم تھا۔",
+    tr: "Aranan sıçrama daha küçüktü.",
+    ar: "القفزة المطلوبة كانت أصغر."
   },
-  "Gewählt: {lbl} ({dist}) – der gesuchte Sprung war größer.": {
-    fr: "Choisi : {lbl} ({dist}) – le saut recherché était plus grand.",
-    es: "Elegido: {lbl} ({dist}) – el salto buscado era más grande.",
-    it: "Scelto: {lbl} ({dist}) – il salto cercato era più grande.",
-    pl: "Wybrano: {lbl} ({dist}) – szukany skok był większy.",
-    uk: "Обрано: {lbl} ({dist}) – шуканий стрибок був більшим.",
-    ur: "منتخب: {lbl} ({dist}) – مطلوبہ فاصلہ اس سے زیادہ تھا۔",
-    tr: "Seçilen: {lbl} ({dist}) – aranan sıçrama daha büyüktü.",
-    ar: "المختار: {lbl} ({dist}) – القفزة المطلوبة كانت أكبر."
+  "Der gesuchte Sprung war größer.": {
+    fr: "Le saut recherché était plus grand.",
+    es: "El salto buscado era más grande.",
+    it: "Il salto cercato era più grande.",
+    pl: "Szukany skok był większy.",
+    uk: "Шуканий стрибок був більшим.",
+    ur: "مطلوبہ فاصلہ اس سے زیادہ تھا۔",
+    tr: "Aranan sıçrama daha büyüktü.",
+    ar: "القفزة المطلوبة كانت أكبر."
   },
   "Dein Tipp: {dist}": {
     fr: "Ton choix : {dist}", es: "Tu elección: {dist}", it: "La tua scelta: {dist}", pl: "Twój wybór: {dist}",
@@ -8482,16 +8473,7 @@ registerColocatedPhrases({
     tr: "Doğru: {c}. Temiz hâli böyle duyulur:",
     ar: "صحيح: {c}. هكذا يبدو الصوت مضبوطًا:"
   },
-  "Erst „{a}“ ({ca}), dann die Aufgabe ({cb}).": {
-    fr: "D’abord « {a} » ({ca}), puis l’exercice ({cb}).",
-    es: "Primero «{a}» ({ca}), luego el ejercicio ({cb}).",
-    it: "Prima «{a}» ({ca}), poi l’esercizio ({cb}).",
-    pl: "Najpierw „{a}” ({ca}), potem zadanie ({cb}).",
-    uk: "Спершу «{a}» ({ca}), потім завдання ({cb}).",
-    ur: "پہلے «{a}» ({ca})، پھر مشق ({cb})۔",
-    tr: "Önce “{a}” ({ca}), sonra görev ({cb}).",
-    ar: "أولًا «{a}» ({ca})، ثم التمرين ({cb})."
-  },
+
   // 4-Stufen-Übungs-Demos (Welle 1: Hör-Brille, Hand-in-Hand, Klang-Lupe, Stützräder)
   "nah": {
     fr: "proche", es: "cerca", it: "vicino", pl: "blisko",
