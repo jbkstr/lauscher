@@ -6114,15 +6114,15 @@ registerColocatedPhrases({
     tr: "Nota Okuma ve Anahtarlar",
     ar: "التدوين والمفاتيح"
   },
-  "Notensystem, Schlüssel, Hilfslinien & Vorzeichen sicher beherrschen": {
-    fr: "Maîtriser la portée à 5 lignes, les clés, les lignes suppl. & altérations",
-    es: "Dominar el pentagrama de 5 líneas, las claves, las líneas adicionales y las alteraciones",
-    it: "Padroneggia pentagramma, chiavi, tagli addizionali e alterazioni",
-    pl: "Opanuj pięciolinię, klucze, linie dodane i znaki chromatyczne",
-    uk: "Опануй 5-лінійний стан, ключі, додаткові лінійки й альтерацію",
-    ur: "5 لائن اسٹاف، کلیفس، لیجر لائنز اور علامتوں پر مہارت حاصل کریں",
-    tr: "Porte, anahtarlar, ek çizgiler ve değiştirici işaretlere güvenle hâkim ol",
-    ar: "إتقان المدرج الموسيقي والمفاتيح والخطوط الإضافية وعلامات التحويل بثقة"
+  "Notensystem, Notennamen & Oktaven, Schlüssel, Hilfslinien & Vorzeichen sicher beherrschen": {
+    fr: "Maîtriser la portée, les noms de notes & octaves, les clés, les lignes suppl. & altérations",
+    es: "Dominar el pentagrama, los nombres de notas y octavas, las claves, las líneas adicionales y las alteraciones",
+    it: "Padroneggia pentagramma, nomi delle note e ottave, chiavi, tagli addizionali e alterazioni",
+    pl: "Opanuj pięciolinię, nazwy dźwięków i oktawy, klucze, linie dodane i znaki chromatyczne",
+    uk: "Опануй нотний стан, назви нот і октави, ключі, додаткові лінійки й альтерацію",
+    ur: "اسٹاف، نوٹ کے نام اور اوکٹیو، کلیفس، لیجر لائنز اور علامتوں پر مہارت حاصل کریں",
+    tr: "Porte, nota adları ve oktavlar, anahtarlar, ek çizgiler ve değiştirici işaretlere güvenle hâkim ol",
+    ar: "إتقان المدرج الموسيقي وأسماء النغمات والأوكتافات والمفاتيح والخطوط الإضافية وعلامات التحويل بثقة"
   },
   "Violinschlüssel (G-Schlüssel)": {
     fr: "Clé de Sol (G)",

@@ -1035,7 +1035,7 @@ function openKnowledgeRef(refKey, options = {}) {
 
   } else if (refKey === "notation") {
     state.knowledgeTitle = tr("Notation & Schlüssel", "Notation & Clefs");
-    state.knowledgeSub = tr("Notensystem, Schlüssel, Hilfslinien & Vorzeichen sicher beherrschen", "Master the 5-line staff, clefs, ledger lines & accidentals");
+    state.knowledgeSub = tr("Notensystem, Notennamen & Oktaven, Schlüssel, Hilfslinien & Vorzeichen sicher beherrschen", "Master the staff, note names & octaves, clefs, ledger lines & accidentals");
 
     const html = typeof renderNotationReferenceHTML === "function" ? renderNotationReferenceHTML() : "";
     const crosslinkHtml = `

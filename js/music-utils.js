@@ -83,3 +83,23 @@ function formatPitchClassDisplay(pc, options = null) {
     : (preferFlat ? INTL_FLAT_NAMES : INTL_SHARP_NAMES);
   return table[idx];
 }
+
+/**
+ * Oktavgenauer Notenname in Helmholtz-Schreibweise (deutsche Tradition):
+ * Subkontra C₂, Kontra C₁, große Oktave C, kleine Oktave c, eingestrichen c', zweigestrichen c'' …
+ * `baseName` ist der Tonname ohne Oktave („C“, „Fis“, „B♭“), `octave` die wissenschaftliche
+ * Oktavzahl (C4 = mittleres C = c').
+ */
+const HELMHOLTZ_SUBSCRIPT_DIGITS = Object.freeze(["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉"]);
+
+function formatHelmholtzNoteName(baseName, octave) {
+  const base = String(baseName || "C");
+  const oct = Math.round(Number(octave));
+  if (!Number.isFinite(oct)) return base;
+  if (oct >= 3) {
+    return base.charAt(0).toLowerCase() + base.slice(1) + "'".repeat(oct - 3);
+  }
+  if (oct === 2) return base.charAt(0).toUpperCase() + base.slice(1);
+  const sub = String(2 - oct).split("").map(d => HELMHOLTZ_SUBSCRIPT_DIGITS[Number(d)] || d).join("");
+  return base.charAt(0).toUpperCase() + base.slice(1) + sub;
+}

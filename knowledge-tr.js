@@ -4328,28 +4328,30 @@ function getIntervalNamingGuideHTML_TR() {
 
 function renderNotationReferenceHTML_TR() {
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
-  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
-  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
   const accSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
     { step: 6, accidental: 0 },
     { step: 6, accidental: -1 }
-  ], { width: 320, showLabels: true, labelShort: true }) : "";
+  ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
     { step: 5, accidental: 1 },
     { step: 1, accidental: 0 }
-  ], { width: 300, keySignatureId: "D", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
     { step: 2, accidental: 0 }
-  ], { width: 300, keySignatureId: "Eb", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
 
   return `
     <article class="knowledge-card">
@@ -4370,7 +4372,61 @@ function renderNotationReferenceHTML_TR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">2. 3 ana anahtar (ve özel anahtarlar)</span>
+        <span class="k-card-tag tag-lilac">2. Nota adları &amp; oktavlar</span>
+        <span class="k-ratio-chip" dir="ltr">C3 • C4 • C5</span>
+      </div>
+      <h4>Hangi do? Oktav numaraları &amp; orta do</h4>
+      <p>
+        Yedi nota <code>do re mi fa sol la si</code> (<code>C D E F G A B</code>) klavyenin tamamında tekrar eder. Bu yüzden ad tek başına desendeki <em>hangi</em> tuşun kastedildiğini söyler, ama <em>nerede</em> olduğunu söylemez. Oktav numarasıyla tek bir tuş belirlenir: <code>C4</code> herhangi bir do değil, piyanonun orta do’sudur.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Her oktav do’dan başlar:</strong> her oktav numarası <code>do</code>’dan <code>si</code>’ye kadar gider ve ancak bir sonraki do’da değişir. Bu yüzden <code>C4</code>’ün hemen <em>altındaki</em> si <code>B3</code>’tür.</li>
+        <li><strong>Bilimsel (uluslararası) gösterim:</strong> orta do <code>C4</code>, akort la’sı <code>A4</code> = 440 Hz. Bir oktav yukarısı <code>C5</code>, bir oktav aşağısı <code>C3</code>. Piyano <code>A0</code>’dan <code>C8</code>’e kadar uzanır.</li>
+        <li><strong>Alman gösterimi (Helmholtz):</strong> büyük ve küçük harfler ile kesme işaretleri. <code>C</code> (büyük oktav) = C2, <code>c</code> (küçük oktav) = C3, <code>c'</code> = C4, <code>c''</code> = C5, <code>c'''</code> = C6. Daha aşağıda <code>C₁</code> (kontra oktav, = C1) ve <code>C₂</code> (= C0) gelir.</li>
+        <li><strong>Neden büyük ve küçük harf?</strong> Bu adlar eski Alman org tablatüründen gelir: pes sesler büyük, daha tiz sesler küçük harfle yazılır, her yeni oktav için harfin üstüne bir çizgi çekilirdi. Küçük harfler için pratik kural: işaret sayısı + 3 = oktav numarası.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Fa anahtarı: C2, C3, C4</h5>
+          <p>Oktav aralıklı üç do: alttaki 2. ek çizgide <code>C2</code>, 2. aralıkta <code>C3</code> ve üstteki 1. ek çizgide <code>C4</code>.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Sol anahtarı: C4, C5, C6</h5>
+          <p>Sol anahtarında devam eder: alttaki 1. ek çizgide <code>C4</code>, 3. aralıkta <code>C5</code> ve üstteki 2. ek çizgide <code>C6</code>.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Piyanonun tüm oktavları bir bakışta:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Oktav 0</strong> (<code>C₂ – B₂</code>): yalnızca piyanonun en pes üç tuşu, <code>A0</code>’dan (27,5 Hz) itibaren.</li>
+        <li><strong>Oktav 1</strong> (kontra oktav, <code>C₁ – B₁</code>): en derin bas sesler, ör. kontrbas ve bas gitarın pes <code>E1</code>’i (41 Hz).</li>
+        <li><strong>Oktav 2</strong> (büyük oktav, <code>C – B</code>): ör. çellonun do teli ve gitarın pes mi’si (<code>E2</code>).</li>
+        <li><strong>Oktav 3</strong> (küçük oktav, <code>c – b</code>): erkek seslerinin ana bölgesi; kemanın en pes notası <code>G3</code>’tür.</li>
+        <li><strong>Oktav 4</strong> (<code>c' – b'</code>): orta do ve akort la’sı <code>A4</code> = 440 Hz.</li>
+        <li><strong>Oktav 5</strong> (<code>c'' – b''</code>): tiz kadın sesleri, flüt ve keman.</li>
+        <li><strong>Oktav 6</strong> (<code>c''' – b'''</code>): pikolo ve sopranın en tiz notaları – Gece Kraliçesi <code>F6</code>’ya kadar çıkar.</li>
+        <li><strong>Oktav 7</strong> (<code>c'''' – b''''</code>); üstünde yalnızca piyanonun en tiz tuşu olan <code>C8</code> kalır.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Bu uygulamada:</strong> notaların altındaki adlar, uygulama ayarlarındaki “Nota Adlandırma” ayarına göre değişir: “Uluslararası” <code>C4</code>, <code>F♯5</code>, <code>B2</code>; “Alman Sistemi” <code>c'</code>, <code>fis''</code>, <code>H</code> gösterir.</div>
+        <div><strong>Klavye &amp; DAW’larda dikkat:</strong> bazı programlar ve çalgılar (ör. Ableton Live veya Yamaha klavyeler) orta do’yu <code>C4</code> yerine <code>C3</code> olarak adlandırır. MIDI numarası her zaman nettir: orta do daima 60 numaralı notadır.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. 3 ana anahtar (ve özel anahtarlar)</span>
         <span class="k-ratio-chip">Sol • Fa • Do (3. çizgi)</span>
       </div>
       <h4>Aynı klavyeye üç farklı bakış</h4>
@@ -4409,7 +4465,7 @@ function renderNotationReferenceHTML_TR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. 3 ek çizgiye kadar</span>
+        <span class="k-card-tag tag-lilac">4. 3 ek çizgiye kadar</span>
         <span class="k-ratio-chip">±3 ek çizgi</span>
       </div>
       <h4>Çizgi çizgi saymadan üstte ve altta okumak</h4>
@@ -4436,7 +4492,7 @@ function renderNotationReferenceHTML_TR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Değiştiriciler &amp; adlandırma sistemleri</span>
+        <span class="k-card-tag tag-sage">5. Değiştiriciler &amp; adlandırma sistemleri</span>
         <span class="k-ratio-chip">♯ • ♭ • B vs H</span>
       </div>
       <h4>Siyah tuşlar, anarmoni &amp; Almanca farkı</h4>
@@ -4462,7 +4518,7 @@ function renderNotationReferenceHTML_TR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">5. Donanımlar &amp; deşifre okuma</span>
+        <span class="k-card-tag tag-peach">6. Donanımlar &amp; deşifre okuma</span>
         <span class="k-ratio-chip">Donanım ♯/♭ + ♮</span>
       </div>
       <h4>Değiştiriciler tüm dizek boyunca geçerli olduğunda</h4>

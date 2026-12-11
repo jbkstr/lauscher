@@ -4465,28 +4465,30 @@ const CIRCLE_ROLES_PL = {
 
 function renderNotationReferenceHTML_PL() {
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
-  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
-  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
   const accSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
     { step: 6, accidental: 0 },
     { step: 6, accidental: -1 }
-  ], { width: 320, showLabels: true, labelShort: true }) : "";
+  ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
     { step: 5, accidental: 1 },
     { step: 1, accidental: 0 }
-  ], { width: 300, keySignatureId: "D", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
     { step: 2, accidental: 0 }
-  ], { width: 300, keySignatureId: "Eb", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
 
   return `
     <article class="knowledge-card">
@@ -4507,7 +4509,62 @@ function renderNotationReferenceHTML_PL() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">2. Trzy główne klucze (i klucze specjalne)</span>
+        <span class="k-card-tag tag-lilac">2. Nazwy dźwięków &amp; oktawy</span>
+        <span class="k-ratio-chip" dir="ltr">C • c • c' • c''</span>
+      </div>
+      <h4>Które C? Wielka, mała &amp; oktawa „kreślna”</h4>
+      <p>
+        Siedem dźwięków podstawowych <code>C D E F G A H</code> powtarza się na całej klawiaturze. Sama nazwa „C” mówi więc tylko, <em>który</em> klawisz we wzorze chodzi – ale nie <em>gdzie</em> on leży. Dopiero nazwa z oktawą wskazuje jeden konkretny klawisz: <code>c'</code> (<code>c¹</code>) to nie jakiekolwiek C, lecz środkowe C fortepianu.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Oktawa zawsze zaczyna się od C:</strong> każda oktawa obejmuje dźwięki od <code>C</code> do <code>H</code>, a zapis zmienia się dopiero przy następnym C. Dlatego <code>h</code> leży bezpośrednio <em>pod</em> <code>c'</code>, a nie nad nim.</li>
+        <li><strong>Wielkie litery = nisko, małe = wyżej:</strong> <strong>oktawa wielka</strong> nazywa się tak, bo jej dźwięki zapisuje się wielkimi literami (<code>C D E … H</code>). Oktawę powyżej zapisuje się małymi literami (<code>c d e … h</code>) – to <strong>oktawa mała</strong>.</li>
+        <li><strong>„Kreślna” = licz kreski:</strong> od środkowego C każda wyższa oktawa dostaje jedną kreskę więcej: <code>c'</code> = <em>c razkreślne</em>, <code>c''</code> = <em>c dwukreślne</em>, <code>c'''</code> = <em>c trzykreślne</em>. Zamiast kresek używa się też cyfr w indeksie górnym (<code>c¹</code>, <code>c²</code>, <code>c³</code>). Nazwy pochodzą z dawnej niemieckiej tabulatury organowej, w której nad literami rzeczywiście stawiano kreski.</li>
+        <li><strong>Poniżej oktawy wielkiej:</strong> dalej w dół są <strong>oktawa kontra</strong> (<code>C₁</code>) i <strong>oktawa subkontra</strong> (<code>C₂</code>) – tam leżą najniższe dźwięki fortepianu, kontrabasu i organów.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Klucz basowy: C, c, c'</h5>
+          <p>Trzy dźwięki C w odstępie oktawy: <code>C</code> na 2. linii dodanej dolnej, <code>c</code> w 2. polu i <code>c'</code> na 1. linii dodanej górnej.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ c</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Klucz wiolinowy: c', c'', c'''</h5>
+          <p>W kluczu wiolinowym dalej: <code>c'</code> na 1. linii dodanej dolnej, <code>c''</code> w 3. polu i <code>c'''</code> na 2. linii dodanej górnej.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ c''</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ c'''</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Wszystkie oktawy klawiatury w skrócie:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Oktawa subkontra</strong> <code>C₂ – H₂</code> (międzynarodowo <code>C0 – B0</code>): tylko trzy najniższe klawisze fortepianu od <code>A₂</code> (27,5 Hz).</li>
+        <li><strong>Oktawa kontra</strong> <code>C₁ – H₁</code> (<code>C1 – B1</code>): najniższe dźwięki basowe, np. <code>E₁</code> kontrabasu i gitary basowej (41 Hz).</li>
+        <li><strong>Oktawa wielka</strong> <code>C – H</code> (<code>C2 – B2</code>): np. struna C wiolonczeli i niskie <code>E</code> gitary.</li>
+        <li><strong>Oktawa mała</strong> <code>c – h</code> (<code>C3 – B3</code>): główny zakres głosów męskich; najniższy dźwięk skrzypiec to <code>g</code>.</li>
+        <li><strong>Oktawa razkreślna</strong> <code>c' – h'</code> (<code>C4 – B4</code>): środkowe C i dźwięk strojenia <code>a'</code> = 440 Hz.</li>
+        <li><strong>Oktawa dwukreślna</strong> <code>c'' – h''</code> (<code>C5 – B5</code>): wysokie głosy żeńskie, flet i skrzypce.</li>
+        <li><strong>Oktawa trzykreślna</strong> <code>c''' – h'''</code> (<code>C6 – B6</code>): pikolo i najwyższe dźwięki sopranu – Królowa Nocy śpiewa aż do <code>f'''</code>.</li>
+        <li><strong>Oktawa czterokreślna</strong> <code>c'''' – h''''</code> (<code>C7 – B7</code>), a nad nią już tylko <code>c'''''</code> (<code>C8</code>) – najwyższy klawisz fortepianu.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Dwa zapisy, ten sam dźwięk:</strong> w Polsce i Niemczech używa się wielkich/małych liter z kreskami (zapis Helmholtza). Międzynarodowo oktawy liczy się cyframi, które też zmieniają się przy C: <code>C = C2</code>, <code>c = C3</code>, <code>c' = C4</code>, <code>c'' = C5</code>. Reguła dla małych liter: liczba kresek + 3 = numer oktawy.</div>
+        <div><strong>W tej aplikacji:</strong> podpisy pod nutami zależą od ustawienia „Nazewnictwo dźwięków” w ustawieniach aplikacji: „Polska / DE” pokazuje <code>c'</code>, <code>fis''</code>, <code>H</code>, „Międzynarodowy” – <code>C4</code>, <code>F♯5</code>, <code>B2</code>.</div>
+        <div><strong>Uwaga przy keyboardach &amp; DAW:</strong> niektóre programy i instrumenty (np. Ableton Live lub keyboardy Yamaha) nazywają środkowe C nie <code>C4</code>, lecz <code>C3</code>. Jednoznaczny jest numer MIDI: środkowe C to zawsze nuta 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Trzy główne klucze (i klucze specjalne)</span>
         <span class="k-ratio-chip">Wiolinowy • Basowy • Altowy</span>
       </div>
       <h4>Trzy spojrzenia na tę samą klawiaturę</h4>
@@ -4546,7 +4603,7 @@ function renderNotationReferenceHTML_PL() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Do 3 linii dodanych</span>
+        <span class="k-card-tag tag-lilac">4. Do 3 linii dodanych</span>
         <span class="k-ratio-chip">±3 linie dodane</span>
       </div>
       <h4>Czytaj wysoko i nisko bez powolnego liczenia po jednej linii</h4>
@@ -4573,7 +4630,7 @@ function renderNotationReferenceHTML_PL() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Znaki chromatyczne i systemy nazw</span>
+        <span class="k-card-tag tag-sage">5. Znaki chromatyczne i systemy nazw</span>
         <span class="k-ratio-chip">♯ • ♭ • H vs B</span>
       </div>
       <h4>Czarne klawisze, enharmonia i tradycyjna notacja H / B</h4>
@@ -4599,7 +4656,7 @@ function renderNotationReferenceHTML_PL() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">5. Tonacje i znaki przykluczowe</span>
+        <span class="k-card-tag tag-peach">6. Tonacje i znaki przykluczowe</span>
         <span class="k-ratio-chip">Czytanie a vista z ♮</span>
       </div>
       <h4>Gdy znaki przy kluczu obowiązują w całej pięciolinii</h4>

@@ -4329,28 +4329,30 @@ function getIntervalNamingGuideHTML_IT() {
 
 function renderNotationReferenceHTML_IT() {
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
-  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
-  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
   const accSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
     { step: 6, accidental: 0 },
     { step: 6, accidental: -1 }
-  ], { width: 320, showLabels: true, labelShort: true }) : "";
+  ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
     { step: 5, accidental: 1 },
     { step: 1, accidental: 0 }
-  ], { width: 300, keySignatureId: "D", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
     { step: 2, accidental: 0 }
-  ], { width: 300, keySignatureId: "Eb", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
 
   return `
     <article class="knowledge-card">
@@ -4371,7 +4373,61 @@ function renderNotationReferenceHTML_IT() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">2. Le 3 chiavi principali (e chiavi speciali)</span>
+        <span class="k-card-tag tag-lilac">2. Nomi delle note &amp; ottave</span>
+        <span class="k-ratio-chip" dir="ltr">C3 • C4 • C5</span>
+      </div>
+      <h4>Quale do? Numeri d’ottava &amp; do centrale</h4>
+      <p>
+        Le sette note <code>do re mi fa sol la si</code> (<code>C D E F G A B</code>) si ripetono su tutta la tastiera. Il nome da solo indica quindi <em>quale</em> tasto del modello si intende, ma non <em>dove</em> si trova. Con il numero d’ottava si individua un solo tasto: <code>C4</code> non è un do qualsiasi, ma il do centrale del pianoforte.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Ogni ottava inizia dal do:</strong> ogni numero va da <code>do</code> a <code>si</code> e cambia solo al do successivo. Il si subito <em>sotto</em> <code>C4</code> è quindi <code>B3</code>.</li>
+        <li><strong>Notazione scientifica (internazionale):</strong> il do centrale è <code>C4</code>, il la del diapason <code>A4</code> = 440 Hz. Un’ottava sopra: <code>C5</code>, un’ottava sotto: <code>C3</code>. Il pianoforte va da <code>A0</code> a <code>C8</code>.</li>
+        <li><strong>Attenzione alla numerazione italiana:</strong> nella tradizione italiana si conta spesso un’ottava più in basso. Il do centrale si chiama <em>do3</em> e il la del diapason <em>la3</em>. <code>C4</code> e <em>do3</em> sono quindi lo stesso tasto.</li>
+        <li><strong>Notazione tedesca (Helmholtz):</strong> maiuscole, minuscole e apici. <code>C</code> (ottava grande) = C2, <code>c</code> (ottava piccola) = C3, <code>c'</code> = C4, <code>c''</code> = C5, <code>c'''</code> = C6. Più in basso: <code>C₁</code> (controttava, = C1) e <code>C₂</code> (= C0). I nomi derivano dall’antica intavolatura d’organo tedesca, dove si tracciava una lineetta sopra la lettera per ogni ottava più acuta.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Chiave di basso: C2, C3, C4</h5>
+          <p>Tre do a distanza d’ottava: <code>C2</code> sul 2° taglio addizionale sotto, <code>C3</code> nel 2° spazio e <code>C4</code> sul 1° taglio addizionale sopra.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Chiave di violino: C4, C5, C6</h5>
+          <p>La chiave di violino prosegue: <code>C4</code> sul 1° taglio addizionale sotto, <code>C5</code> nel 3° spazio e <code>C6</code> sul 2° taglio addizionale sopra.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Tutte le ottave del pianoforte a colpo d’occhio:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Ottava 0</strong> (<code>C₂ – B₂</code>): solo i tre tasti più gravi del pianoforte, a partire da <code>A0</code> (27,5 Hz).</li>
+        <li><strong>Ottava 1</strong> (controttava, <code>C₁ – B₁</code>): i bassi più profondi, ad es. il <code>E1</code> grave di contrabbasso e basso elettrico (41 Hz).</li>
+        <li><strong>Ottava 2</strong> (ottava grande, <code>C – B</code>): ad es. la corda do del violoncello e il mi grave (<code>E2</code>) della chitarra.</li>
+        <li><strong>Ottava 3</strong> (ottava piccola, <code>c – b</code>): il cuore delle voci maschili; la nota più grave del violino è <code>G3</code>.</li>
+        <li><strong>Ottava 4</strong> (<code>c' – b'</code>): il do centrale e il la del diapason <code>A4</code> = 440 Hz.</li>
+        <li><strong>Ottava 5</strong> (<code>c'' – b''</code>): voci femminili acute, flauto e violino.</li>
+        <li><strong>Ottava 6</strong> (<code>c''' – b'''</code>): ottavino e sopracuti del soprano – la Regina della Notte sale fino al <code>F6</code>.</li>
+        <li><strong>Ottava 7</strong> (<code>c'''' – b''''</code>), sopra la quale resta solo il <code>C8</code>, il tasto più acuto del pianoforte.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>In questa app:</strong> i nomi sotto le note seguono l’impostazione «Sistema di notazione» nelle impostazioni dell’app: «Internazionale» mostra <code>C4</code>, <code>F♯5</code>, <code>B2</code>; «Tedesca» mostra <code>c'</code>, <code>fis''</code>, <code>H</code>.</div>
+        <div><strong>Attenzione con tastiere &amp; DAW:</strong> alcuni programmi e strumenti (ad es. Ableton Live o le tastiere Yamaha) chiamano il do centrale <code>C3</code> invece di <code>C4</code>. Il numero MIDI è univoco: il do centrale è sempre la nota 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Le 3 chiavi principali (e chiavi speciali)</span>
         <span class="k-ratio-chip">Sol • Fa • Do (3° rigo)</span>
       </div>
       <h4>Tre sguardi sulla stessa tastiera</h4>
@@ -4410,7 +4466,7 @@ function renderNotationReferenceHTML_IT() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Fino a 3 tagli addizionali</span>
+        <span class="k-card-tag tag-lilac">4. Fino a 3 tagli addizionali</span>
         <span class="k-ratio-chip">±3 tagli addiz.</span>
       </div>
       <h4>Leggere sopra e sotto senza contare riga per riga</h4>
@@ -4437,7 +4493,7 @@ function renderNotationReferenceHTML_IT() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Alterazioni &amp; sistemi di denominazione</span>
+        <span class="k-card-tag tag-sage">5. Alterazioni &amp; sistemi di denominazione</span>
         <span class="k-ratio-chip">♯ • ♭ • B vs H</span>
       </div>
       <h4>Tasti neri, enarmonia &amp; la particolarità tedesca</h4>
@@ -4463,7 +4519,7 @@ function renderNotationReferenceHTML_IT() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">5. Armature di chiave &amp; lettura a prima vista</span>
+        <span class="k-card-tag tag-peach">6. Armature di chiave &amp; lettura a prima vista</span>
         <span class="k-ratio-chip">Armatura ♯/♭ + ♮</span>
       </div>
       <h4>Quando le alterazioni valgono per l’intero pentagramma</h4>

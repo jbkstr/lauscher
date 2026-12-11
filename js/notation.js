@@ -253,6 +253,21 @@ function formatSpelledNotationNote(letter, accidental = 0, octave = 4, includeOc
   return includeOctave ? `${base}${octave}` : base;
 }
 
+// Oktavgenaue Beschriftung: deutsche Notation in Helmholtz-Schreibweise (c', fis'', H, A₁),
+// internationale Notation in wissenschaftlicher Schreibweise (C4, F♯5, B2).
+function formatNotationOctaveName(letter, accidental = 0, octave = 4) {
+  const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
+  const base = formatSpelledNotationNote(letter, accidental, octave, false);
+  return useIntl ? `${base}${octave}` : formatHelmholtzNoteName(base, octave);
+}
+
+// Wissenschaftliche Schreibweise immer mit internationalen Buchstaben (C4, F♯5, B♭3)
+function formatNotationScientificName(letter, accidental = 0, octave = 4) {
+  const safeLetter = NOTATION_LETTER_PC[letter] !== undefined ? letter : "C";
+  const accSym = accidental > 0 ? "♯" : (accidental < 0 ? "♭" : "");
+  return `${safeLetter}${accSym}${octave}`;
+}
+
 function getLedgerLinesForStep(staffStep) {
   if (!Number.isFinite(staffStep)) return [];
   if (staffStep <= -2) {
@@ -322,6 +337,9 @@ function getNotationNoteFromStaffStep(clefId = "treble", staffStep = 4, accident
     noteName: midiToNote(midi),
     displayName: formatSpelledNotationNote(letter, safeAcc, octave, true),
     shortName: formatSpelledNotationNote(letter, safeAcc, octave, false),
+    octaveName: formatNotationOctaveName(letter, safeAcc, octave),
+    helmholtzName: formatHelmholtzNoteName(formatSpelledNotationNote(letter, safeAcc, octave, false), octave),
+    scientificName: formatNotationScientificName(letter, safeAcc, octave),
     ledgerSteps: ledgerSteps,
     ledgerCount: ledgerSteps.length,
     ledgerDesc: getNotationLedgerDescription(clampedStep)
@@ -651,6 +669,18 @@ function buildNotationGrandStaffSVG(notes, options = {}) {
   </svg>`;
 }
 
+// Beschriftung unter einer Note: labelDual zeigt Helmholtz (c') über wissenschaftlich (C4),
+// labelOctave den oktavgenauen Namen nach Notations-Einstellung, sonst Tonname (mit/ohne Oktavzahl).
+function buildNotationNoteLabelSVG(item, nx, options = {}) {
+  const x = nx.toFixed(1);
+  if (options.labelDual) {
+    return `<text x="${x}" y="168" text-anchor="middle" font-size="12.5" font-weight="800" fill="currentColor">${escapeHtml(item.helmholtzName)}</text>
+        <text x="${x}" y="183" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" opacity="0.62">${escapeHtml(item.scientificName)}</text>`;
+  }
+  const text = options.labelOctave ? item.octaveName : (options.labelShort ? item.shortName : item.displayName);
+  return `<text x="${x}" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">${escapeHtml(text)}</text>`;
+}
+
 function buildNotationStaffSVG(notes, options = {}) {
   const list = Array.isArray(notes) ? notes : [notes].filter(Boolean);
   const firstClef = options.clefId || list[0]?.clefId || "treble";
@@ -759,7 +789,7 @@ function buildNotationStaffSVG(notes, options = {}) {
     return `${changeClefHtml}
       <g class="${grpClass}" opacity="${fadeOp.toFixed(2)}">
         ${glyph.html}
-        ${options.showLabels ? `<text x="${nx.toFixed(1)}" y="170" text-anchor="middle" font-size="10.5" font-weight="800" fill="currentColor">${escapeHtml(options.labelShort ? item.shortName : item.displayName)}</text>` : ""}
+        ${options.showLabels ? buildNotationNoteLabelSVG(item, nx, options) : ""}
       </g>`;
   }).join("");
 
@@ -840,7 +870,7 @@ function buildNotationKnowledgeStaffSVG(clefId, stepsOrSpecs, options = {}) {
     clefId: clefId,
     keySignatureId: keySigId,
     width: options.width || 300,
-    height: options.height || 176,
+    height: options.height || (options.labelDual ? 190 : 176),
     startX: 10,
     firstNoteX: list.length === 1 ? 160 : (keySigId !== "none" ? 114 : 88),
     noteSpacing: options.noteSpacing || 48,
@@ -849,6 +879,9 @@ function buildNotationKnowledgeStaffSVG(clefId, stepsOrSpecs, options = {}) {
     highlightAnchorLine: Boolean(options.highlightAnchorLine),
     showLabels: options.showLabels !== false,
     labelShort: Boolean(options.labelShort),
+    // Wissensmodul: standardmäßig oktavgenaue Notennamen (c', fis'' bzw. C4, F♯5) statt bloßer Tonnamen
+    labelOctave: options.labelOctave !== false,
+    labelDual: Boolean(options.labelDual),
     className: options.className || "notation-knowledge-svg"
   });
 }

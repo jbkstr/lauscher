@@ -4392,28 +4392,30 @@ function getIntervalNamingGuideHTML_EN() {
 
 function renderNotationReferenceHTML_EN() {
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
-  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
-  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
   const accSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
     { step: 6, accidental: 0 },
     { step: 6, accidental: -1 }
-  ], { width: 320, showLabels: true, labelShort: true }) : "";
+  ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
     { step: 5, accidental: 1 },
     { step: 1, accidental: 0 }
-  ], { width: 300, keySignatureId: "D", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
     { step: 2, accidental: 0 }
-  ], { width: 300, keySignatureId: "Eb", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
 
   return `
     <article class="knowledge-card">
@@ -4434,7 +4436,61 @@ function renderNotationReferenceHTML_EN() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">2. The 3 Main Clefs (Plus Special Clefs)</span>
+        <span class="k-card-tag tag-lilac">2. Note Names &amp; Octaves</span>
+        <span class="k-ratio-chip" dir="ltr">C2 • C3 • C4 • C5</span>
+      </div>
+      <h4>Which C? Octave Numbers, Middle C &amp; c'</h4>
+      <p>
+        The seven letter names <code>C D E F G A B</code> repeat all the way across the keyboard. A letter on its own therefore only tells you <em>which</em> key in the pattern is meant – not <em>where</em> it is. Adding the octave pins down exactly one key: <code>C4</code> is not just any C, it is middle C.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Every octave starts on C:</strong> Each octave number runs from <code>C</code> up to <code>B</code> and only changes at the next C. That is why <code>B3</code> sits directly <em>below</em> <code>C4</code>, not above it.</li>
+        <li><strong>Scientific pitch notation:</strong> Middle C is <code>C4</code> and concert A is <code>A4</code> = 440 Hz. One octave up is <code>C5</code>, one octave down <code>C3</code>. The piano runs from <code>A0</code> to <code>C8</code>.</li>
+        <li><strong>Helmholtz notation (German and older English texts):</strong> Capital vs. lowercase letters plus marks. <code>C</code> (great octave) = C2, <code>c</code> (small octave) = C3, <code>c'</code> (one-line octave) = C4, <code>c''</code> (two-line) = C5, <code>c'''</code> (three-line) = C6. Below the great octave come <code>C₁</code> (contra, = C1) and <code>C₂</code> (subcontra, = C0).</li>
+        <li><strong>Why capitals and lowercase?</strong> The names come from old German organ tablature: low notes were written as capitals, higher ones in lowercase, and each further octave got a stroke above the letter – hence “one-line”, “two-line” and so on. Rule of thumb for lowercase: number of marks + 3 = octave number.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Bass clef: C2, C3, C4</h5>
+          <p>Three Cs an octave apart: <code>C2</code> on the 2nd ledger line below, <code>C3</code> in the 2nd space and <code>C4</code> on the 1st ledger line above.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Treble clef: C4, C5, C6</h5>
+          <p>The treble clef carries on: <code>C4</code> on the 1st ledger line below, <code>C5</code> in the 3rd space and <code>C6</code> on the 2nd ledger line above.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Every octave of the piano at a glance:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Octave 0</strong> (subcontra, <code>C₂ – B₂</code>): only the three lowest piano keys, from <code>A0</code> (27.5 Hz).</li>
+        <li><strong>Octave 1</strong> (contra, <code>C₁ – B₁</code>): the deepest bass notes, e.g. the low <code>E1</code> of double bass and bass guitar (41 Hz).</li>
+        <li><strong>Octave 2</strong> (great, <code>C – B</code>): e.g. the cello’s C string and the guitar’s low <code>E2</code>.</li>
+        <li><strong>Octave 3</strong> (small, <code>c – b</code>): the core of men’s voices; the violin’s lowest note is <code>G3</code>.</li>
+        <li><strong>Octave 4</strong> (one-line, <code>c' – b'</code>): middle C and concert pitch <code>A4</code> = 440 Hz.</li>
+        <li><strong>Octave 5</strong> (two-line, <code>c'' – b''</code>): high women’s voices, flute and violin.</li>
+        <li><strong>Octave 6</strong> (three-line, <code>c''' – b'''</code>): piccolo and top soprano notes – the Queen of the Night sings up to <code>F6</code>.</li>
+        <li><strong>Octave 7</strong> (four-line, <code>c'''' – b''''</code>), followed only by <code>C8</code>, the highest piano key.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>In this app:</strong> The labels under the notes follow your “Pitch Naming” setting in the app settings: “International” shows <code>C4</code>, <code>F♯5</code>, <code>B2</code>; “German” shows <code>c'</code>, <code>fis''</code>, <code>H</code>.</div>
+        <div><strong>Watch out with keyboards &amp; DAWs:</strong> Some programs and instruments (e.g. Ableton Live or Yamaha keyboards) call middle C <code>C3</code> instead of <code>C4</code>. The MIDI number is unambiguous: middle C is always note 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. The 3 Main Clefs (Plus Special Clefs)</span>
         <span class="k-ratio-chip">Treble • Bass • Alto</span>
       </div>
       <h4>Three Windows onto the Same Keyboard</h4>
@@ -4473,7 +4529,7 @@ function renderNotationReferenceHTML_EN() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Reading Up to 3 Ledger Lines</span>
+        <span class="k-card-tag tag-lilac">4. Reading Up to 3 Ledger Lines</span>
         <span class="k-ratio-chip">±3 Ledger Lines</span>
       </div>
       <h4>Going Above &amp; Below Without Slowly Counting</h4>
@@ -4500,7 +4556,7 @@ function renderNotationReferenceHTML_EN() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Accidentals &amp; Notation Systems</span>
+        <span class="k-card-tag tag-sage">5. Accidentals &amp; Notation Systems</span>
         <span class="k-ratio-chip">♯ • ♭ • B vs. H</span>
       </div>
       <h4>Black Keys, Enharmonics &amp; International vs. German Spelling</h4>
@@ -4526,7 +4582,7 @@ function renderNotationReferenceHTML_EN() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">5. Key Signatures &amp; Sight-Reading</span>
+        <span class="k-card-tag tag-peach">6. Key Signatures &amp; Sight-Reading</span>
         <span class="k-ratio-chip">Global ♯/♭ + ♮</span>
       </div>
       <h4>When Accidentals Rule the Whole Staff</h4>

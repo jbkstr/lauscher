@@ -4453,28 +4453,30 @@ const CIRCLE_ROLES_UK = {
 
 function renderNotationReferenceHTML_UK() {
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
-  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
-  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
   const accSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
     { step: 6, accidental: 0 },
     { step: 6, accidental: -1 }
-  ], { width: 320, showLabels: true, labelShort: true }) : "";
+  ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
     { step: 5, accidental: 1 },
     { step: 1, accidental: 0 }
-  ], { width: 300, keySignatureId: "D", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
     { step: 2, accidental: 0 }
-  ], { width: 300, keySignatureId: "Eb", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
 
   return `
     <article class="knowledge-card">
@@ -4495,7 +4497,61 @@ function renderNotationReferenceHTML_UK() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">2. 3 головні ключі (і спецключі)</span>
+        <span class="k-card-tag tag-lilac">2. Назви нот &amp; октави</span>
+        <span class="k-ratio-chip" dir="ltr">C3 • C4 • C5</span>
+      </div>
+      <h4>Яке саме до? Октави, до першої октави &amp; c'</h4>
+      <p>
+        Сім основних звуків <code>до ре мі фа соль ля сі</code> (<code>C D E F G A B</code>) повторюються по всій клавіатурі. Тому сама назва вказує лише, <em>яка</em> клавіша у візерунку мається на увазі, але не <em>де</em> вона. Лише назва з октавою визначає одну конкретну клавішу: <code>C4</code> – це не будь-яке до, а до першої октави, середнє до фортепіано.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Октава завжди починається з до:</strong> кожна октава охоплює звуки від <code>до</code> до <code>сі</code>, а назва змінюється лише на наступному до. Тому сі одразу <em>під</em> <code>C4</code> – це <code>B3</code> (сі малої октави).</li>
+        <li><strong>Назви октав:</strong> знизу вгору – субконтроктава, контроктава, велика, мала, перша, друга, третя, четверта і п’ята октава. До першої октави = <code>C4</code>, до другої = <code>C5</code>, до малої = <code>C3</code>, до великої = <code>C2</code>.</li>
+        <li><strong>Наукова (міжнародна) нотація:</strong> рахує октави цифрами, які теж змінюються на до. Ля першої октави = <code>A4</code> = 440 Hz. Фортепіано звучить від <code>A0</code> до <code>C8</code>.</li>
+        <li><strong>Німецька нотація (Гельмгольц):</strong> великі й малі літери з рисками. <code>C</code> (велика октава) = C2, <code>c</code> (мала) = C3, <code>c'</code> (перша) = C4, <code>c''</code> (друга) = C5, <code>c'''</code> (третя) = C6, нижче – <code>C₁</code> (контроктава) і <code>C₂</code> (субконтроктава). Назви походять від давньої німецької органної табулатури, де над літерами справді ставили риски.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Басовий ключ: C2, C3, C4</h5>
+          <p>Три до на відстані октави: <code>C2</code> на 2-й додатковій лінійці знизу, <code>C3</code> у 2-му проміжку і <code>C4</code> на 1-й додатковій лінійці зверху.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Скрипковий ключ: C4, C5, C6</h5>
+          <p>Скрипковий ключ продовжує: <code>C4</code> на 1-й додатковій лінійці знизу, <code>C5</code> у 3-му проміжку і <code>C6</code> на 2-й додатковій лінійці зверху.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Усі октави фортепіано одним поглядом:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Субконтроктава</strong> (<code>C0 – B0</code>, <code>C₂ – H₂</code>): лише три найнижчі клавіші фортепіано, від <code>A0</code> (27,5 Hz).</li>
+        <li><strong>Контроктава</strong> (<code>C1 – B1</code>, <code>C₁ – H₁</code>): найглибші басові звуки, напр. низьке <code>E1</code> контрабаса й бас-гітари (41 Hz).</li>
+        <li><strong>Велика октава</strong> (<code>C2 – B2</code>, <code>C – H</code>): напр. струна до віолончелі та низьке мі (<code>E2</code>) гітари.</li>
+        <li><strong>Мала октава</strong> (<code>C3 – B3</code>, <code>c – h</code>): основний діапазон чоловічих голосів; найнижчий звук скрипки – <code>G3</code>.</li>
+        <li><strong>Перша октава</strong> (<code>C4 – B4</code>, <code>c' – h'</code>): середнє до і камертонне ля <code>A4</code> = 440 Hz.</li>
+        <li><strong>Друга октава</strong> (<code>C5 – B5</code>, <code>c'' – h''</code>): високі жіночі голоси, флейта і скрипка.</li>
+        <li><strong>Третя октава</strong> (<code>C6 – B6</code>, <code>c''' – h'''</code>): флейта-піколо і найвищі ноти сопрано – Цариця ночі співає аж до <code>F6</code>.</li>
+        <li><strong>Четверта октава</strong> (<code>C7 – B7</code>), а над нею лише <code>C8</code> – до п’ятої октави, найвища клавіша фортепіано.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>У цьому застосунку:</strong> підписи під нотами залежать від налаштування «Позначення висот» у налаштуваннях застосунку: «Міжнародна» показує <code>C4</code>, <code>F♯5</code>, <code>B2</code>; «Німецька» – <code>c'</code>, <code>fis''</code>, <code>H</code>.</div>
+        <div><strong>Увага з клавішними &amp; DAW:</strong> деякі програми та інструменти (напр. Ableton Live або клавішні Yamaha) називають середнє до не <code>C4</code>, а <code>C3</code>. Однозначним є номер MIDI: середнє до – завжди нота 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. 3 головні ключі (і спецключі)</span>
         <span class="k-ratio-chip">Скрипковий • Басовий • Альтовий</span>
       </div>
       <h4>Три погляди на ту саму клавіатуру</h4>
@@ -4534,7 +4590,7 @@ function renderNotationReferenceHTML_UK() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. До 3 додаткових лінійок</span>
+        <span class="k-card-tag tag-lilac">4. До 3 додаткових лінійок</span>
         <span class="k-ratio-chip">±3 додаткові лінійки</span>
       </div>
       <h4>Читаємо високо й низько без повільного перерахунку</h4>
@@ -4561,7 +4617,7 @@ function renderNotationReferenceHTML_UK() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Знаки альтерації та нотації</span>
+        <span class="k-card-tag tag-sage">5. Знаки альтерації та нотації</span>
         <span class="k-ratio-chip">♯ • ♭ • B vs H</span>
       </div>
       <h4>Чорні клавіші, енгармонізм і німецька система H / B</h4>
@@ -4587,7 +4643,7 @@ function renderNotationReferenceHTML_UK() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">5. Тональності та ключові знаки</span>
+        <span class="k-card-tag tag-peach">6. Тональності та ключові знаки</span>
         <span class="k-ratio-chip">Читання з ♮</span>
       </div>
       <h4>Коли знаки альтерації діють на весь нотний стан</h4>

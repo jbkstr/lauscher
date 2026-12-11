@@ -4380,28 +4380,30 @@ function getIntervalNamingGuideHTML_AR() {
 
 function renderNotationReferenceHTML_AR() {
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
-  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
-  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
   const accSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
     { step: 6, accidental: 0 },
     { step: 6, accidental: -1 }
-  ], { width: 320, showLabels: true, labelShort: true }) : "";
+  ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
     { step: 5, accidental: 1 },
     { step: 1, accidental: 0 }
-  ], { width: 300, keySignatureId: "D", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
     { step: 2, accidental: 0 }
-  ], { width: 300, keySignatureId: "Eb", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
 
   return `
     <article class="knowledge-card">
@@ -4422,7 +4424,61 @@ function renderNotationReferenceHTML_AR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">2. المفاتيح الثلاثة الرئيسية (والمفاتيح الخاصة)</span>
+        <span class="k-card-tag tag-lilac">2. أسماء النغمات والأوكتافات</span>
+        <span class="k-ratio-chip" dir="ltr">C3 • C4 • C5</span>
+      </div>
+      <h4>أيّ دو؟ أرقام الأوكتاف ودو الوسطى</h4>
+      <p>
+        تتكرّر النغمات السبع <code>دو ري مي فا صول لا سي</code> (<code>C D E F G A B</code>) على امتداد لوحة المفاتيح كلّها. لذلك يدلّ الاسم وحده على <em>أيّ</em> مفتاح في النمط هو المقصود، لا على <em>مكانه</em>. وبإضافة رقم الأوكتاف يتحدّد مفتاح واحد بعينه: <code>C4</code> ليس أيّ دو، بل هو دو الوسطى في البيانو.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>كل أوكتاف يبدأ من دو:</strong> يمتدّ كل رقم أوكتاف من <code>دو</code> إلى <code>سي</code> ولا يتغيّر إلا عند الدو التالية. لذلك فإن السي الواقعة مباشرةً <em>تحت</em> <code>C4</code> هي <code>B3</code>.</li>
+        <li><strong>الترميز العلمي (الدولي):</strong> دو الوسطى هي <code>C4</code>، ولا الدوزان <code>A4</code> = 440 Hz. بعد أوكتاف إلى الأعلى <code>C5</code>، وإلى الأسفل <code>C3</code>. يمتدّ البيانو من <code>A0</code> إلى <code>C8</code>.</li>
+        <li><strong>الترميز الألماني (هلمهولتز):</strong> حروف كبيرة وصغيرة مع علامات. <code>C</code> (الأوكتاف الكبير) = C2، <code>c</code> (الأوكتاف الصغير) = C3، <code>c'</code> = C4، <code>c''</code> = C5، <code>c'''</code> = C6. وتحتها <code>C₁</code> (الكونترا، = C1) و<code>C₂</code> (= C0).</li>
+        <li><strong>لماذا حروف كبيرة وصغيرة؟</strong> تعود هذه الأسماء إلى التدوين الألماني القديم للأرغن: كانت النغمات المنخفضة تُكتب بحروف كبيرة والأعلى بحروف صغيرة، ويُرسم خط فوق الحرف لكل أوكتاف أعلى. قاعدة سهلة للحروف الصغيرة: عدد العلامات + 3 = رقم الأوكتاف.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>مفتاح فا: C2 وC3 وC4</h5>
+          <p>ثلاث نغمات دو بفارق أوكتاف: <code>C2</code> على الخط الإضافي الثاني في الأسفل، و<code>C3</code> في الفراغ الثاني، و<code>C4</code> على الخط الإضافي الأول في الأعلى.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>مفتاح صول: C4 وC5 وC6</h5>
+          <p>ويتابع مفتاح صول: <code>C4</code> على الخط الإضافي الأول في الأسفل، و<code>C5</code> في الفراغ الثالث، و<code>C6</code> على الخط الإضافي الثاني في الأعلى.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>كل أوكتافات البيانو في لمحة:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>الأوكتاف 0</strong> (<code>C₂ – B₂</code>): فقط أخفض ثلاثة مفاتيح في البيانو، بدءًا من <code>A0</code> (27.5 Hz).</li>
+        <li><strong>الأوكتاف 1</strong> (الكونترا، <code>C₁ – B₁</code>): أعمق نغمات الباص، مثل <code>E1</code> المنخفضة في الكونترباص والغيتار الباص (41 Hz).</li>
+        <li><strong>الأوكتاف 2</strong> (الكبير، <code>C – B</code>): مثل وتر دو في التشيلو ونغمة مي المنخفضة (<code>E2</code>) في الغيتار.</li>
+        <li><strong>الأوكتاف 3</strong> (الصغير، <code>c – b</code>): المنطقة الأساسية لأصوات الرجال؛ أخفض نغمة في الكمان هي <code>G3</code>.</li>
+        <li><strong>الأوكتاف 4</strong> (<code>c' – b'</code>): دو الوسطى ولا الدوزان <code>A4</code> = 440 Hz.</li>
+        <li><strong>الأوكتاف 5</strong> (<code>c'' – b''</code>): أصوات النساء الحادّة والفلوت والكمان.</li>
+        <li><strong>الأوكتاف 6</strong> (<code>c''' – b'''</code>): البيكولو وأعلى نغمات السوبرانو – ملكة الليل تصل حتى <code>F6</code>.</li>
+        <li><strong>الأوكتاف 7</strong> (<code>c'''' – b''''</code>)، ولا يعلوه إلا <code>C8</code>، أعلى مفتاح في البيانو.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>في هذا التطبيق:</strong> تتبع الأسماء تحت النوتات إعداد «تسمية النغمات» في إعدادات التطبيق: «الدولية» يعرض <code>C4</code> و<code>F♯5</code> و<code>B2</code>، و«الألمانية» يعرض <code>c'</code> و<code>fis''</code> و<code>H</code>.</div>
+        <div><strong>انتبه مع لوحات المفاتيح وبرامج DAW:</strong> بعض البرامج والآلات (مثل Ableton Live أو لوحات Yamaha) تسمّي دو الوسطى <code>C3</code> بدلًا من <code>C4</code>. رقم MIDI لا يحتمل اللبس: دو الوسطى هي دائمًا النغمة 60.</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. المفاتيح الثلاثة الرئيسية (والمفاتيح الخاصة)</span>
         <span class="k-ratio-chip">صول • فا • دو (الألتو)</span>
       </div>
       <h4>ثلاث نوافذ على لوحة المفاتيح نفسها</h4>
@@ -4461,7 +4517,7 @@ function renderNotationReferenceHTML_AR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. حتى 3 خطوط إضافية</span>
+        <span class="k-card-tag tag-lilac">4. حتى 3 خطوط إضافية</span>
         <span class="k-ratio-chip">±3 خطوط إضافية</span>
       </div>
       <h4>القراءة أعلى وأسفل المدرج دون عدٍّ بطيء</h4>
@@ -4488,7 +4544,7 @@ function renderNotationReferenceHTML_AR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. علامات التحويل وأنظمة التسمية</span>
+        <span class="k-card-tag tag-sage">5. علامات التحويل وأنظمة التسمية</span>
         <span class="k-ratio-chip">♯ • ♭ • B مقابل H</span>
       </div>
       <h4>المفاتيح السوداء، الترادف الإنهارموني، والفارق الألماني</h4>
@@ -4514,7 +4570,7 @@ function renderNotationReferenceHTML_AR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">5. دليل المقام والقراءة الفورية</span>
+        <span class="k-card-tag tag-peach">6. دليل المقام والقراءة الفورية</span>
         <span class="k-ratio-chip">دليل ♯/♭ + ♮</span>
       </div>
       <h4>عندما تسري علامات التحويل على المدرج بأكمله</h4>

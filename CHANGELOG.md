@@ -2,6 +2,14 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- **Note names & octaves in Knowledge**: the “Notation & Clefs” page has a new section 2 explaining which C is which – why some note names are capitals and some lowercase, what a “one-line” or “two-line” C (c', c'') is, how this relates to octave numbers like C4, and all piano octaves from subcontra to C8. Two staves show three Cs an octave apart each, with play buttons.
+
+**Improved**
+- The note labels in all Notation & Clefs diagrams now name the exact key instead of just the letter: c', fis'', H with German note names, C4, F♯5, B2 with international ones.
+
 ## 0.41.0-beta (Build 57) – 2026-12-11
 
 **Added**

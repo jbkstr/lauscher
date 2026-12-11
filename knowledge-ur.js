@@ -4314,28 +4314,30 @@ const CIRCLE_ROLES_UR = {
 
 function renderNotationReferenceHTML_UR() {
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
-  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
-  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
   const accSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
     { step: 6, accidental: 0 },
     { step: 6, accidental: -1 }
-  ], { width: 320, showLabels: true, labelShort: true }) : "";
+  ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
     { step: 5, accidental: 1 },
     { step: 1, accidental: 0 }
-  ], { width: 300, keySignatureId: "D", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
     { step: 2, accidental: 0 }
-  ], { width: 300, keySignatureId: "Eb", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
 
   return `
     <article class="knowledge-card">
@@ -4356,7 +4358,61 @@ function renderNotationReferenceHTML_UR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">2. تین مرکزی کلیفس (اور خاص کلیفس)</span>
+        <span class="k-card-tag tag-lilac">2. نوٹ کے نام اور اوکٹیو</span>
+        <span class="k-ratio-chip" dir="ltr">C3 • C4 • C5</span>
+      </div>
+      <h4>کون سا C؟ اوکٹیو نمبر اور مڈل C</h4>
+      <p>
+        سات بنیادی سُر <code>C D E F G A B</code> پورے کی بورڈ پر بار بار دہرائے جاتے ہیں۔ اس لیے اکیلا حرف صرف یہ بتاتا ہے کہ پیٹرن میں <em>کون سی</em> کی مراد ہے، یہ نہیں کہ وہ <em>کہاں</em> ہے۔ اوکٹیو نمبر ساتھ لگانے سے ایک ہی کی طے ہو جاتی ہے: <code>C4</code> کوئی بھی C نہیں بلکہ پیانو کا مڈل C ہے۔
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>ہر اوکٹیو C سے شروع ہوتا ہے:</strong> ہر اوکٹیو نمبر <code>C</code> سے <code>B</code> تک چلتا ہے اور صرف اگلے C پر بدلتا ہے۔ اسی لیے <code>C4</code> سے بالکل <em>نیچے</em> والا B دراصل <code>B3</code> ہے۔</li>
+        <li><strong>سائنسی (بین الاقوامی) طریقہ:</strong> مڈل C <code>C4</code> ہے اور ٹیوننگ والا A <code>A4</code> = 440 Hz۔ ایک اوکٹیو اوپر <code>C5</code>، ایک نیچے <code>C3</code>۔ پیانو <code>A0</code> سے <code>C8</code> تک جاتا ہے۔</li>
+        <li><strong>جرمن (ہیلم ہولٹز) طریقہ:</strong> بڑے اور چھوٹے حروف کے ساتھ نشان۔ <code>C</code> (بڑا اوکٹیو) = C2، <code>c</code> (چھوٹا اوکٹیو) = C3، <code>c'</code> = C4، <code>c''</code> = C5، <code>c'''</code> = C6۔ اس سے نیچے <code>C₁</code> (کونٹرا، = C1) اور <code>C₂</code> (= C0)۔</li>
+        <li><strong>بڑے اور چھوٹے حروف کیوں؟</strong> یہ نام پرانی جرمن آرگن ٹیبلیچر سے آئے ہیں: نیچے کے سُر بڑے حروف میں، اوپر کے چھوٹے حروف میں لکھے جاتے تھے، اور ہر اگلے اوکٹیو کے لیے حرف کے اوپر ایک لکیر کھینچی جاتی تھی۔ چھوٹے حروف کے لیے آسان اصول: نشانوں کی تعداد + 3 = اوکٹیو نمبر۔</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>باس کلیف: C2، C3، C4</h5>
+          <p>ایک ایک اوکٹیو کے فاصلے پر تین C: نیچے کی دوسری لیجر لائن پر <code>C2</code>، دوسری جگہ میں <code>C3</code> اور اوپر کی پہلی لیجر لائن پر <code>C4</code>۔</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C2</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ C3</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>ٹریبل کلیف: C4، C5، C6</h5>
+          <p>ٹریبل کلیف میں سلسلہ آگے بڑھتا ہے: نیچے کی پہلی لیجر لائن پر <code>C4</code>، تیسری جگہ میں <code>C5</code> اور اوپر کی دوسری لیجر لائن پر <code>C6</code>۔</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ C4</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ C5</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ C6</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>پیانو کے تمام اوکٹیو ایک نظر میں:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>اوکٹیو 0</strong> (<code>C₂ – B₂</code>): پیانو کی صرف تین سب سے نیچی کیز، <code>A0</code> (27.5 Hz) سے۔</li>
+        <li><strong>اوکٹیو 1</strong> (کونٹرا، <code>C₁ – B₁</code>): سب سے گہرے باس سُر، مثلاً ڈبل باس اور باس گٹار کا نیچا <code>E1</code> (41 Hz)۔</li>
+        <li><strong>اوکٹیو 2</strong> (بڑا، <code>C – B</code>): مثلاً چیلو کی C تار اور گٹار کا نیچا <code>E2</code>۔</li>
+        <li><strong>اوکٹیو 3</strong> (چھوٹا، <code>c – b</code>): مردانہ آوازوں کا مرکزی حصہ؛ وائلن کا سب سے نیچا سُر <code>G3</code> ہے۔</li>
+        <li><strong>اوکٹیو 4</strong> (<code>c' – b'</code>): مڈل C اور ٹیوننگ والا <code>A4</code> = 440 Hz۔</li>
+        <li><strong>اوکٹیو 5</strong> (<code>c'' – b''</code>): اونچی زنانہ آوازیں، فلوٹ اور وائلن۔</li>
+        <li><strong>اوکٹیو 6</strong> (<code>c''' – b'''</code>): پکولو اور سوپرانو کے سب سے اونچے سُر۔</li>
+        <li><strong>اوکٹیو 7</strong> (<code>c'''' – b''''</code>)، اس کے اوپر صرف <code>C8</code> – پیانو کی سب سے اونچی کی۔</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>اس ایپ میں:</strong> نوٹس کے نیچے لکھے نام ایپ کی سیٹنگز میں „سُروں کے ناموں کا نظام“ کے مطابق ہوتے ہیں: „عالمی نظام“ میں <code>C4</code>، <code>F♯5</code>، <code>B2</code> اور „جرمن نظام“ میں <code>c'</code>، <code>fis''</code>، <code>H</code>۔</div>
+        <div><strong>کی بورڈ اور DAW میں دھیان رکھیں:</strong> کچھ پروگرام اور ساز (مثلاً Ableton Live یا Yamaha کی بورڈ) مڈل C کو <code>C4</code> کے بجائے <code>C3</code> کہتے ہیں۔ MIDI نمبر ہمیشہ واضح ہوتا ہے: مڈل C ہمیشہ نوٹ 60 ہے۔</div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. تین مرکزی کلیفس (اور خاص کلیفس)</span>
         <span class="k-ratio-chip">ٹریبل • باس • آلٹو</span>
       </div>
       <h4>ایک ہی کی بورڈ کو دیکھنے کی تین کھڑکیاں</h4>
@@ -4395,7 +4451,7 @@ function renderNotationReferenceHTML_UR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. 3 لیجر لائنز تک پڑھنا</span>
+        <span class="k-card-tag tag-lilac">4. 3 لیجر لائنز تک پڑھنا</span>
         <span class="k-ratio-chip">±3 لیجر لائنز</span>
       </div>
       <h4>اوپر اور نیچے آہستہ گننے کے بغیر تیزی سے پڑھنا</h4>
@@ -4422,7 +4478,7 @@ function renderNotationReferenceHTML_UR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. عارضی علامتیں اور تحریری نظام</span>
+        <span class="k-card-tag tag-sage">5. عارضی علامتیں اور تحریری نظام</span>
         <span class="k-ratio-chip">♯ • ♭ • B vs H</span>
       </div>
       <h4>کالی کنجیاں، این ہارمونکس اور عالمی بمقابلہ جرمن نظام</h4>
@@ -4448,7 +4504,7 @@ function renderNotationReferenceHTML_UR() {
 
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">5. کلیدیں اور کی سگنیچرز (Key Signatures)</span>
+        <span class="k-card-tag tag-peach">6. کلیدیں اور کی سگنیچرز (Key Signatures)</span>
         <span class="k-ratio-chip">عالمی ♯/♭ + ♮</span>
       </div>
       <h4>جب علامتیں پورے اسٹاف پر لاگو ہوں</h4>

@@ -5528,28 +5528,30 @@ function renderNotationReferenceHTML() {
   if (localized !== null) return localized;
 
   const staffFn = typeof buildNotationKnowledgeStaffSVG === "function" ? buildNotationKnowledgeStaffSVG : null;
-  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true, labelShort: true }) : "";
-  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
-  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true, labelShort: true }) : "";
+  const trebleAnchorSvg = staffFn ? staffFn("treble", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const bassAnchorSvg = staffFn ? staffFn("bass", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const altoAnchorSvg = staffFn ? staffFn("alto", [0, 2, 4, 6, 8], { width: 290, highlightAnchorLine: true, showLabels: true }) : "";
+  const ledgerSvg = staffFn ? staffFn("treble", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
+  const ledgerBassSvg = staffFn ? staffFn("bass", [-6, -4, -2, 4, 10, 12, 14], { width: 340, showLabels: true }) : "";
   const accSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
     { step: 6, accidental: 0 },
     { step: 6, accidental: -1 }
-  ], { width: 320, showLabels: true, labelShort: true }) : "";
+  ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
     { step: 5, accidental: 1 },
     { step: 1, accidental: 0 }
-  ], { width: 300, keySignatureId: "D", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "D", showLabels: true }) : "";
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
     { step: 2, accidental: 0 }
-  ], { width: 300, keySignatureId: "Eb", showLabels: true, labelShort: true }) : "";
+  ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
+  const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
+  const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
 
   return `
     <!-- 1. Aufbau des 5-Linien-Systems -->
@@ -5569,10 +5571,67 @@ function renderNotationReferenceHTML() {
       </ul>
     </article>
 
-    <!-- 2. Die 3 wichtigsten Notenschlüssel (+ Spezialfälle) -->
+    <!-- 2. Notennamen & Oktaven -->
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">2. Notenschlüssel im Überblick</span>
+        <span class="k-card-tag tag-lilac">2. Notennamen &amp; Oktaven</span>
+        <span class="k-ratio-chip" dir="ltr">C • c • c' • c''</span>
+      </div>
+      <h4>Welches C ist gemeint? Groß, klein &amp; „gestrichen“</h4>
+      <p>
+        Die sieben Stammtöne <code>C D E F G A H</code> wiederholen sich über die ganze Klaviatur. Der <strong>Tonname</strong> „C“ sagt deshalb nur, <em>welche</em> Taste im Muster gemeint ist – nicht, <em>wo</em> sie liegt. Erst der <strong>oktavgenaue Notenname</strong> legt genau eine Taste fest: <code>c'</code> ist nicht irgendein C, sondern das mittlere C der Klaviatur.
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Eine Oktave beginnt immer bei C:</strong> Jeder Oktavbereich reicht von <code>C</code> bis <code>H</code>. Die Schreibweise wechselt erst beim nächsten C – das <code>h</code> liegt deshalb direkt <em>unter</em> dem <code>c'</code>, nicht darüber.</li>
+        <li><strong>Groß = tief, klein = höher:</strong> Die <strong>große Oktave</strong> heißt so, weil man ihre Töne mit Großbuchstaben schreibt (<code>C D E … H</code>). Die Oktave darüber schreibt man klein (<code>c d e … h</code>) – das ist die <strong>kleine Oktave</strong>.</li>
+        <li><strong>„Gestrichen“ heißt: Striche zählen.</strong> Ab dem mittleren C bekommt jede höhere Oktave einen Strich mehr: <code>c'</code> = <em>eingestrichenes c</em>, <code>c''</code> = <em>zweigestrichenes c</em>, <code>c'''</code> = <em>dreigestrichenes c</em>. Statt Strichen sieht man auch hochgestellte Zahlen (<code>c¹</code>, <code>c²</code>, <code>c³</code>). Die Namen stammen aus der alten deutschen Orgeltabulatur, in der man tatsächlich Striche über die Buchstaben zog.</li>
+        <li><strong>Unter der großen Oktave:</strong> Nach unten folgen die <strong>Kontraoktave</strong> (<code>C₁</code>, auch <code>,C</code> geschrieben) und die <strong>Subkontraoktave</strong> (<code>C₂</code>). Dort liegen die tiefsten Töne von Klavier, Kontrabass und Orgel.</li>
+        <li><strong>So spricht man es aus:</strong> <code>g'</code> = „eingestrichenes g“, <code>fis''</code> = „zweigestrichenes fis“, <code>a</code> = „kleines a“, <code>H</code> = „großes H“, <code>E₁</code> = „Kontra-E“.</li>
+      </ul>
+      <div class="notation-knowledge-grid">
+        <div class="notation-knowledge-card">
+          ${octaveBassSvg}
+          <h5>Bassschlüssel: großes C, kleines c, c'</h5>
+          <p>Drei C im Oktavabstand: <code>C</code> auf der 2. Hilfslinie unten, <code>c</code> im 2. Zwischenraum und <code>c'</code> auf der 1. Hilfslinie oben.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C2">▶ C</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C3">▶ c</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+          </div>
+        </div>
+        <div class="notation-knowledge-card">
+          ${octaveTrebleSvg}
+          <h5>Violinschlüssel: c', c'', c'''</h5>
+          <p>Im Violinschlüssel geht es weiter: <code>c'</code> auf der 1. Hilfslinie unten, <code>c''</code> im 3. Zwischenraum und <code>c'''</code> auf der 2. Hilfslinie oben.</p>
+          <div class="k-btn-row">
+            <button type="button" class="btn-tool" data-play-solo-note="C4">▶ c'</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C5">▶ c''</button>
+            <button type="button" class="btn-tool" data-play-solo-note="C6">▶ c'''</button>
+          </div>
+        </div>
+      </div>
+      <p><strong>Alle Oktaven der Klaviatur im Überblick:</strong></p>
+      <ul class="k-physics-list">
+        <li><strong>Subkontraoktave</strong> <code>C₂ – H₂</code> (international <code>C0 – B0</code>): nur die drei tiefsten Klaviertasten ab <code>A₂</code> (27,5 Hz).</li>
+        <li><strong>Kontraoktave</strong> <code>C₁ – H₁</code> (<code>C1 – B1</code>): tiefste Basstöne, z. B. das <code>E₁</code> von Kontrabass und E-Bass (41 Hz).</li>
+        <li><strong>Große Oktave</strong> <code>C – H</code> (<code>C2 – B2</code>): z. B. die tiefe C-Saite des Cellos und das tiefe <code>E</code> der Gitarre.</li>
+        <li><strong>Kleine Oktave</strong> <code>c – h</code> (<code>C3 – B3</code>): Kernbereich der Männerstimmen; der tiefste Ton der Geige ist das <code>g</code>.</li>
+        <li><strong>Eingestrichene Oktave</strong> <code>c' – h'</code> (<code>C4 – B4</code>): das mittlere C und der Kammerton <code>a'</code> = 440 Hz.</li>
+        <li><strong>Zweigestrichene Oktave</strong> <code>c'' – h''</code> (<code>C5 – B5</code>): hohe Frauenstimmen, Flöte und Geige.</li>
+        <li><strong>Dreigestrichene Oktave</strong> <code>c''' – h'''</code> (<code>C6 – B6</code>): Piccoloflöte und Spitzentöne im Sopran – die Königin der Nacht singt bis <code>f'''</code>.</li>
+        <li><strong>Viergestrichene Oktave</strong> <code>c'''' – h''''</code> (<code>C7 – B7</code>), darüber nur noch das <code>c'''''</code> (<code>C8</code>) als höchste Klaviertaste.</li>
+      </ul>
+      <div class="k-meta-box">
+        <div><strong>Zwei Schreibweisen, derselbe Ton:</strong> Im deutschsprachigen Raum sind Groß-/Kleinbuchstaben mit Strichen üblich (Helmholtz-Schreibweise). International zählt man die Oktaven stattdessen mit Zahlen, die ebenfalls bei C wechseln: <code>C = C2</code>, <code>c = C3</code>, <code>c' = C4</code>, <code>c'' = C5</code>. Faustregel für kleine Buchstaben: Anzahl der Striche + 3 = Oktavzahl.</div>
+        <div><strong>In dieser App:</strong> Die Beschriftungen unter den Noten folgen deiner Einstellung „Notensystem“ in den App-Einstellungen: bei „Deutsch“ <code>c'</code>, <code>fis''</code>, <code>H</code>, bei „International“ <code>C4</code>, <code>F♯5</code>, <code>B2</code>.</div>
+        <div><strong>Achtung bei Keyboards &amp; DAWs:</strong> Manche Programme und Instrumente (z. B. Ableton Live oder Yamaha-Keyboards) nennen das mittlere C nicht <code>C4</code>, sondern <code>C3</code>. Eindeutig ist die MIDI-Nummer: Das mittlere C ist immer Note 60.</div>
+      </div>
+    </article>
+
+    <!-- 3. Die 3 wichtigsten Notenschlüssel (+ Spezialfälle) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Notenschlüssel im Überblick</span>
         <span class="k-ratio-chip">Violin • Bass • Alt</span>
       </div>
       <h4>Drei Perspektiven auf dieselbe Klaviatur</h4>
@@ -5609,10 +5668,10 @@ function renderNotationReferenceHTML() {
       </div>
     </article>
 
-    <!-- 3. Bis zu 3 Hilfslinien oben & unten -->
+    <!-- 4. Bis zu 3 Hilfslinien oben & unten -->
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">3. Hilfslinien sicher lesen</span>
+        <span class="k-card-tag tag-lilac">4. Hilfslinien sicher lesen</span>
         <span class="k-ratio-chip">Bis ±3 Hilfslinien</span>
       </div>
       <h4>Raus aus dem 5-Linien-Käfig – ohne Zählen</h4>
@@ -5628,7 +5687,7 @@ function renderNotationReferenceHTML() {
         <div class="notation-knowledge-card">
           ${ledgerBassSvg}
           <h5>Bassschlüssel: Tiefe Register &amp; hohe Lagen</h5>
-          <p>Nach unten reichen 3 Hilfslinien über <code>E – C</code> bis zum Kontra-A (<code>A1</code>), nach oben über das Schloss-<code>c'</code> bis <code>e'</code> und <code>g'</code> für melodisches Cello- oder linke-Hand-Spiel.</p>
+          <p>Nach unten reichen 3 Hilfslinien über <code>E – C</code> bis zum Kontra-A (<code>A₁</code> = <code>A1</code>), nach oben über das Schloss-<code>c'</code> bis <code>e'</code> und <code>g'</code> für melodisches Cello- oder linke-Hand-Spiel.</p>
         </div>
       </div>
       <ul class="k-physics-list">
@@ -5637,10 +5696,10 @@ function renderNotationReferenceHTML() {
       </ul>
     </article>
 
-    <!-- 4. Vorzeichen & Schreibweisen -->
+    <!-- 5. Vorzeichen & Schreibweisen -->
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-sage">4. Vorzeichen &amp; Schreibweise</span>
+        <span class="k-card-tag tag-sage">5. Vorzeichen &amp; Schreibweise</span>
         <span class="k-ratio-chip">♯ • ♭ • H vs. B</span>
       </div>
       <h4>Schwarze Tasten, Enharmonik &amp; die deutsche H/B-Falle</h4>
@@ -5664,10 +5723,10 @@ function renderNotationReferenceHTML() {
       </div>
     </article>
 
-    <!-- 5. Generalvorzeichen & Tonarten vom Blatt -->
+    <!-- 6. Generalvorzeichen & Tonarten vom Blatt -->
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-peach">5. Tonarten &amp; Generalvorzeichen</span>
+        <span class="k-card-tag tag-peach">6. Tonarten &amp; Generalvorzeichen</span>
         <span class="k-ratio-chip">Blattspiel mit ♮</span>
       </div>
       <h4>Wenn Vorzeichen für das ganze Stück gelten</h4>
