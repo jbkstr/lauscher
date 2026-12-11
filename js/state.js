@@ -1047,6 +1047,7 @@ function refreshLanguageDependentUI(lang) {
     muteBtn.title = state.master.muted ? tr("Ton einschalten", "Unmute Audio") : tr("Stummschalten", "Mute Audio");
   }
 
+  if (typeof refreshTempoDisplays === "function") refreshTempoDisplays();
   if (state.settings.randomBpm) {
     const inlineBpmVal = document.getElementById("inlineBpmVal");
     if (inlineBpmVal) inlineBpmVal.textContent = tr("Zufall", "Random");

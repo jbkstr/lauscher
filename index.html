@@ -1618,8 +1618,10 @@
 
         <!-- Direkt ausklappbarer Tempo-Schieberegler (für alle Übungsmodule) -->
         <div id="inlineBpmPopover" class="module-inline-popover hidden">
-          <span class="popover-label" data-i18n="ex.tempoLabel">Tempo:</span>
-          <input type="range" id="inlineBpmSlider" min="55" max="160" step="5" value="90">
+          <span id="inlineBpmLabel" class="popover-label" data-i18n="ex.tempoLabel">Tempo:</span>
+          <span class="notation-pace-edge-lbl tempo-word-edge" data-i18n="ex.paceSlowEdge" aria-hidden="true">Langsam</span>
+          <input type="range" id="inlineBpmSlider" min="55" max="160" step="5" value="90" aria-labelledby="inlineBpmLabel">
+          <span class="notation-pace-edge-lbl tempo-word-edge" data-i18n="ex.paceFastEdge" aria-hidden="true">Schnell</span>
           <span id="inlineBpmVal" class="popover-val">90 BPM</span>
         </div>
 
@@ -1872,8 +1874,10 @@
         </div>
 
         <div id="warmupBpmPopover" class="module-inline-popover hidden">
-          <span class="popover-label" data-i18n="ex.tempoLabel">Tempo:</span>
-          <input type="range" id="warmupBpmSlider" min="65" max="135" step="5" value="80">
+          <span id="warmupBpmLabel" class="popover-label" data-i18n="ex.tempoLabel">Tempo:</span>
+          <span class="notation-pace-edge-lbl tempo-word-edge" data-i18n="ex.paceSlowEdge" aria-hidden="true">Langsam</span>
+          <input type="range" id="warmupBpmSlider" min="65" max="135" step="5" value="80" aria-labelledby="warmupBpmLabel">
+          <span class="notation-pace-edge-lbl tempo-word-edge" data-i18n="ex.paceFastEdge" aria-hidden="true">Schnell</span>
           <span id="warmupBpmVal" class="popover-val">80 BPM</span>
         </div>
 
@@ -2987,6 +2991,13 @@
                   <span data-i18n="settings.autoNextHint">Spielt nach einer richtigen Lösung automatisch die nächste Aufgabe ab.</span>
                 </div>
                 <button type="button" id="autoNextSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="autoNextSwitchLabel" data-auto-next-switch="1"></button>
+              </div>
+              <div class="settings-row settings-switch-row">
+                <div class="settings-row-txt">
+                  <b id="tempoBpmSwitchLabel" data-i18n="settings.tempoBpmShort">Tempo in BPM</b>
+                  <span data-i18n="settings.tempoBpmShortSub">Aus: einfach von langsam bis schnell</span>
+                </div>
+                <button type="button" id="tempoBpmSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="tempoBpmSwitchLabel" data-tempo-bpm-switch="1"></button>
               </div>
               <div class="settings-row settings-switch-row">
                 <div class="settings-row-txt">
@@ -4342,6 +4353,7 @@
   <script src="js/state.js"></script>
   <script src="js/notation.js"></script>
   <script src="js/interval-help.js"></script>
+  <script src="js/tempo-display.js"></script>
   <script src="js/notation-terms.js"></script>
   <script src="js/navigation.js"></script>
   <script src="js/knowledge-ui.js"></script>

@@ -1216,12 +1216,9 @@ function renderWarmupView() {
     btn.classList.toggle("active", btn.dataset.warmupSound === w.soundMode);
   });
 
-  const bpmBtn = document.getElementById("warmupBpmBtn");
   const bpmSlider = document.getElementById("warmupBpmSlider");
-  const bpmVal = document.getElementById("warmupBpmVal");
-  if (bpmBtn) bpmBtn.textContent = `${w.bpm} BPM`;
   if (bpmSlider) bpmSlider.value = w.bpm;
-  if (bpmVal) bpmVal.textContent = `${w.bpm} BPM`;
+  syncWarmupTempoUI(w.bpm);
 
   syncWarmupCountdownDisplay(0);
 

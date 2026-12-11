@@ -70,7 +70,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 - `playback.js`: Auswertung (`handleAnswer`), `playSequence` (`PLAY_SEQUENCE_EXACT_HANDLERS`), Rhythmus-Tap-Pad, Nur-Hören-Modus.
 - `notation.js`: Notensystem- & Rhythmus-SVG-Renderer. `notation-terms.js`: Notationssymbole (Übung `notation-symbols` & Nachschlagewerk).
 - `knowledge-ui.js`: Wissens-Hub, Artikel, Quintenzirkel (`#viewCircle`). `knowledge-bridge.js`: „Warum?“-Fenster & „Jetzt im Gehör trainieren“.
-- `tutorial.js` + `tutorial-recipes.js`: Vormach-Tutorials pro Übungsmechanik. `interval-help.js`: Intervall-Abstandshilfen.
+- `tutorial.js` + `tutorial-recipes.js`: Vormach-Tutorials pro Übungsmechanik. `interval-help.js`: Intervall-Abstandshilfen. `tempo-display.js`: Tempo-Anzeige in BPM oder „langsam … schnell“ (Pille, Regler, Bühnentexte; im Entdecker-Modus standardmäßig ohne BPM).
 
 **Übungsarten & Übe-Funktionen (js/)**
 - `sing-match.js` + `pitch-capture.js`: Nachsing-Übungen „… treffen“ mit Mikrofon. `soundstage.js`: Stereobild & Panorama. `intonation.js`: Intonations-Trainer. `midi.js` + `midi-play.js`: MIDI-Eingabe & Spielübungen.

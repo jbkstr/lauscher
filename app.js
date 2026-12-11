@@ -238,6 +238,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initStageStickerControls === "function") {
     initStageStickerControls();
   }
+  if (typeof initTempoDisplayControls === "function") {
+    initTempoDisplayControls();
+  }
   if (typeof initExerciseTutorialUI === "function") {
     initExerciseTutorialUI();
   }
@@ -1324,7 +1327,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   const inlineBpmSlider = document.getElementById("inlineBpmSlider");
-  const inlineBpmVal = document.getElementById("inlineBpmVal");
 
   function syncExerciseBpmUI(newBpm, isManualInExercise = false) {
     if (isManualInExercise) {
@@ -1335,8 +1337,7 @@ document.addEventListener("DOMContentLoaded", () => {
     state.activeBpm = newBpm;
 
     if (inlineBpmSlider) inlineBpmSlider.value = newBpm;
-    if (inlineBpmVal) inlineBpmVal.textContent = `${newBpm} BPM`;
-    if (moduleBpmBtn) moduleBpmBtn.textContent = `${newBpm} BPM`;
+    syncExerciseTempoUI(newBpm);
   }
 
   // Manueller Tempo-Schieberegler im Übungsmodul:

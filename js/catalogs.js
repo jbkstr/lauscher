@@ -3303,6 +3303,10 @@ function createDefaultProfile() {
     intervalDistanceHelpManual: false,
     exerciseHints: false,
     exerciseHintsManual: false,
+    // Tempo in BPM oder nur „langsam … schnell“ (Einstellungen → Übungen & Lernhilfen, js/tempo-display.js);
+    // ohne eigene Wahl entscheidet der Entdecker-Modus (dort ohne BPM)
+    tempoShowBpm: true,
+    tempoShowBpmManual: false,
     solfegeLabels: "syllables",
     breakReminderEnabled: DEFAULT_BREAK_REMINDER_ENABLED,
     breakReminderMinutes: DEFAULT_BREAK_REMINDER_MINUTES,
@@ -3842,6 +3846,8 @@ function sanitizeUserProfile(raw) {
     intervalDistanceHelpManual: Boolean(raw.intervalDistanceHelpManual),
     exerciseHints: Boolean(raw.exerciseHints),
     exerciseHintsManual: Boolean(raw.exerciseHintsManual),
+    tempoShowBpm: raw.tempoShowBpm !== false,
+    tempoShowBpmManual: Boolean(raw.tempoShowBpmManual),
     solfegeLabels: raw.solfegeLabels === "numbers" ? "numbers" : "syllables",
     breakReminderEnabled: breakEnabled,
     breakReminderMinutes: breakMinutes,

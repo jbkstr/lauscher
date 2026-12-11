@@ -536,6 +536,10 @@ function syncBreakReminderControls() {
   if (typeof syncStageStickerControls === "function") {
     syncStageStickerControls();
   }
+  if (typeof syncTempoDisplaySettingsUI === "function") {
+    syncTempoDisplaySettingsUI();
+    refreshTempoDisplays();
+  }
   const enabled = state?.profile?.breakReminderEnabled !== false;
   const mins = getBreakReminderMinutes();
 

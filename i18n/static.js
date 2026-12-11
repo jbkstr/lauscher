@@ -8128,6 +8128,30 @@ registerColocatedStatic({
     tr: "Otomatik ilerle",
     ar: "الانتقال التلقائي"
   },
+  "settings.tempoBpmShort": {
+    de: "Tempo in BPM",
+    en: "Tempo in BPM",
+    fr: "Tempo en BPM",
+    es: "Tempo en BPM",
+    it: "Tempo in BPM",
+    pl: "Tempo w BPM",
+    uk: "Темп у BPM",
+    ur: "ٹیمپو BPM میں",
+    tr: "Tempo BPM olarak",
+    ar: "سرعة الإيقاع بوحدة BPM"
+  },
+  "settings.tempoBpmShortSub": {
+    de: "Aus: einfach von langsam bis schnell",
+    en: "Off: simply from slow to fast",
+    fr: "Désactivé : simplement de lent à rapide",
+    es: "Desactivado: simplemente de lento a rápido",
+    it: "Disattivato: semplicemente da lento a veloce",
+    pl: "Wył.: po prostu od wolno do szybko",
+    uk: "Вимкнено: просто від повільно до швидко",
+    ur: "بند: بس آہستہ سے تیز تک",
+    tr: "Kapalı: sadece yavaştan hızlıya",
+    ar: "عند الإيقاف: ببساطة من بطيء إلى سريع"
+  },
   "settings.exerciseHintsShortSub": {
     de: "Klangfarben, Wegweiser & Takt-Punkte",
     en: "Tone colours, signposts & beat dots",

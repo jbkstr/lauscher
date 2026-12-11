@@ -117,11 +117,12 @@ function clampNotationListenPace(val) {
 
 function getLocalizedNotationPaceLabel(paceVal = state?.settings?.notationListenOnlyPace) {
   const p = clampNotationListenPace(paceVal);
-  if (p <= 19) return tr("Sehr langsam", "Very slow", { fr: "Très lent", es: "Muy lento", it: "Molto lento", pl: "Bardzo wolno", tr: "Çok yavaş", uk: "Дуже повільно", ur: "بہت آہستہ", ar: "بطيء جداً" });
-  if (p <= 39) return tr("Langsam", "Slow", { fr: "Lent", es: "Lento", it: "Lento", pl: "Wolno", tr: "Yavaş", uk: "Повільно", ur: "آہستہ", ar: "بطيء" });
-  if (p <= 60) return tr("Mittel", "Medium", { fr: "Moyen", es: "Medio", it: "Medio", pl: "Średnio", tr: "Orta", uk: "Середньо", ur: "درمیانہ", ar: "متوسط" });
-  if (p <= 80) return tr("Schnell", "Fast", { fr: "Rapide", es: "Rápido", it: "Veloce", pl: "Szybko", tr: "Hızlı", uk: "Швидко", ur: "تیز", ar: "سريع" });
-  return tr("Sehr schnell", "Very fast", { fr: "Très rapide", es: "Muy rápido", it: "Molto veloce", pl: "Bardzo szybko", tr: "Çok hızlı", uk: "Дуже швидко", ur: "بہت تیز", ar: "سريع جداً" });
+  // Gleiche Worte wie die Tempo-Pille ohne BPM (js/tempo-display.js)
+  if (p <= 19) return getTempoStepWord(0);
+  if (p <= 39) return getTempoStepWord(1);
+  if (p <= 60) return getTempoStepWord(2);
+  if (p <= 80) return getTempoStepWord(3);
+  return getTempoStepWord(4);
 }
 
 function getNotationListenOnlyKeyRevealDelayMs(paceVal = state?.settings?.notationListenOnlyPace) {

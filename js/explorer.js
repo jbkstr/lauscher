@@ -370,6 +370,7 @@ function setExplorerMode(enabled, options = {}) {
       state.settings.intervalDifficulty = 1;
       if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
     }
+    if (typeof resetTempoBpmDisplayToModeDefault === "function") resetTempoBpmDisplayToModeDefault();
     if (typeof syncAutoNextControls === "function") syncAutoNextControls();
     if (typeof syncAnswerSoundToggleUI === "function") syncAnswerSoundToggleUI();
   }
@@ -396,6 +397,11 @@ function setExplorerMode(enabled, options = {}) {
   if (typeof renderKnowledgeHub === "function") renderKnowledgeHub();
   if (typeof syncIntervalHelpSettingsUI === "function") syncIntervalHelpSettingsUI();
   if (typeof syncExerciseHintsSettingsUI === "function") syncExerciseHintsSettingsUI();
+  // Tempo-Anzeige folgt ohne eigene Wahl dem Entdecker-Modus (nur „langsam … schnell“)
+  if (typeof syncTempoDisplaySettingsUI === "function") {
+    syncTempoDisplaySettingsUI();
+    refreshTempoDisplays();
+  }
   if (state.currentView === "exercise" && typeof applyProfileDisplayChanges === "function") {
     applyProfileDisplayChanges();
   }

@@ -1335,13 +1335,9 @@ function renderUI() {
   const isBlockChord = isBlockChordMode(ex.type);
   if (moduleBpmBtn) {
     moduleBpmBtn.classList.toggle("hidden", isProd || isIntonation || isModes || isNotation || isBlockChord || isSingMatch || isMidiPlay);
-    moduleBpmBtn.textContent = `${state.activeBpm} BPM`;
   }
-
-  const inlineBpmVal = document.getElementById("inlineBpmVal");
-  if (inlineBpmVal && !state.settings.randomBpm) {
-    inlineBpmVal.textContent = `${state.activeBpm} BPM`;
-  }
+  // Pille & Regler: „90 BPM“ oder „Tempo: Mittel“ (js/tempo-display.js)
+  syncExerciseTempoUI(state.activeBpm);
 
   // Bei Moduswechsel offene nicht-relevante Inline-Popovers schließen
   if (!isCadence) {

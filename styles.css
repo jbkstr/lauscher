@@ -4465,6 +4465,22 @@ button.practice-cal-day {
   min-width: 78px;
 }
 
+/* Tempo-Regler in Übung & Einsingen: „Langsam … Schnell“ nur, wenn Tempo ohne BPM angezeigt wird
+   (Einstellung „Tempo in BPM“, js/tempo-display.js) */
+.module-inline-popover:not(.is-tempo-words) > .tempo-word-edge {
+  display: none;
+}
+
+.module-inline-popover.is-tempo-words {
+  gap: 0.45rem;
+}
+
+/* Das aktuelle Wort („Mittel“) steht schon live in der Pille darüber (Screenreader: aria-valuetext) –
+   so bleibt „Tempo: Langsam ━━ Schnell“ auch auf schmalen Phones in einer Zeile */
+.module-inline-popover.is-tempo-words > .popover-val {
+  display: none;
+}
+
 .popover-pills-row {
   display: flex;
   align-items: center;

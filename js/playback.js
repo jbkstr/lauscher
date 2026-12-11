@@ -2413,7 +2413,9 @@ function playMelodySequence(ctx) {
         document.getElementById("stageMainText").textContent = slot.solved ? getSolfegeDisplayLabel(slot.syllable) : "?";
         document.getElementById("stageFunctionText").textContent = slot.solved
           ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
-          : tf("Halbe Note ({bpm} BPM) • Höre genau hin", "Half note ({bpm} BPM) • Listen closely", { bpm });
+          : (isTempoBpmDisplayEnabled()
+              ? tf("Halbe Note ({bpm} BPM) • Höre genau hin", "Half note ({bpm} BPM) • Listen closely", { bpm })
+              : tr("Halbe Note • Höre genau hin", "Half note • Listen closely"));
       }, noteDelayMs);
     });
 
@@ -2510,9 +2512,13 @@ function playMelodySequence(ctx) {
         : "?";
       document.getElementById("stageFunctionText").textContent = slot.solved
         ? tf("Bereits gelöst ({note})", "Already solved ({note})", { note: slot.germanNote })
-        : (isDictation
-            ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
-            : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }));
+        : (isTempoBpmDisplayEnabled()
+            ? (isDictation
+                ? tf("Melodiediktat ({bpm} BPM) • Höre Tonhöhe & Länge", "Melody Dictation ({bpm} BPM) • Hear pitch & length", { bpm })
+                : tf("{rhythm} ({bpm} BPM) • Höre genau hin", "{rhythm} ({bpm} BPM) • Listen closely", { rhythm: rDef.label, bpm }))
+            : (isDictation
+                ? tr("Melodiediktat • Höre Tonhöhe & Länge", "Melody Dictation • Hear pitch & length")
+                : tf("{rhythm} • Höre genau hin", "{rhythm} • Listen closely", { rhythm: rDef.label })));
     }, noteDelayMs);
   });
 
@@ -2777,10 +2783,9 @@ function playChordArpeggioSequence(ctx) {
         }
         setCentralStageMode("stage-target");
         updateStageMascot("question");
-        document.getElementById("stageSubtext").textContent = tf("ARPEGGIO {dir} • {bpm} BPM", "ARPEGGIO {dir} • {bpm} BPM", {
-          dir: dirArrow,
-          bpm: state.activeBpm
-        });
+        document.getElementById("stageSubtext").textContent = isTempoBpmDisplayEnabled()
+          ? tf("ARPEGGIO {dir} • {bpm} BPM", "ARPEGGIO {dir} • {bpm} BPM", { dir: dirArrow, bpm: state.activeBpm })
+          : tf("ARPEGGIO {dir}", "ARPEGGIO {dir}", { dir: dirArrow });
         document.getElementById("stageMainText").textContent = "?";
         document.getElementById("stageFunctionText").textContent = tr("Welcher Akkord erklingt jetzt?", "Which chord quality plays now?");
       }, delay);

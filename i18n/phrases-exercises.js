@@ -214,6 +214,46 @@ registerColocatedPhrases({
     tr: "A/B referansı (Gürültü)",
     ar: "مرجع A/B (ضوضاء)"
   },
+  "ARPEGGIO {dir}": {
+    fr: "ARPÈGE {dir}",
+    es: "ARPEGIO {dir}",
+    it: "ARPEGGIO {dir}",
+    pl: "ARPEGGIO {dir}",
+    uk: "АРПЕДЖІО {dir}",
+    ur: "آرپیجیو {dir}",
+    tr: "ARPEJ {dir}",
+    ar: "أربيجيو {dir}"
+  },
+  "Halbe Note • Höre genau hin": {
+    fr: "Blanche • Écoutez bien",
+    es: "Blanca • Escucha bien",
+    it: "Minima • Ascolta bene",
+    pl: "Półnuta • Słuchaj uważnie",
+    uk: "Половинна нота • Слухай уважно",
+    ur: "ہاف نوٹ • غور سے سنیں",
+    tr: "İkilik nota • Dikkatle dinle",
+    ar: "نغمة بيضاء • استمع جيدًا"
+  },
+  "Melodiediktat • Höre Tonhöhe & Länge": {
+    fr: "Dictée mélodique • Hauteur & durée",
+    es: "Dictado melódico • altura y duración",
+    it: "Dettato melodico • Altezza e durata",
+    pl: "Dyktando melodyczne • Wysokość i rytm",
+    uk: "Мелодичний диктант • Висота й тривалість",
+    ur: "دھن ڈکٹیشن • سُر اور دورانیہ سنیں",
+    tr: "Melodi diktesi • Ses perdesi ve uzunluğu dinle",
+    ar: "إملاء لحني • استمع إلى طبقة النغمة ومدتها"
+  },
+  "{rhythm} • Höre genau hin": {
+    fr: "{rhythm} • Écoutez attentivement",
+    es: "{rhythm} • Escucha con atención",
+    it: "{rhythm} • Ascolta con attenzione",
+    pl: "{rhythm} • Słuchaj uważnie",
+    uk: "{rhythm} • Слухай уважно",
+    ur: "{rhythm} • غور سے سنیں",
+    tr: "{rhythm} • Dikkatle dinle",
+    ar: "{rhythm} • استمع جيدًا"
+  },
   "ARPEGGIO {dir} • {bpm} BPM": {
     fr: "ARPÈGE {dir} • {bpm} BPM",
     es: "ARPEGIO {dir} • {bpm} BPM",
