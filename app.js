@@ -1069,7 +1069,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const inlineIntervalHelpPopover = document.getElementById("inlineIntervalHelpPopover");
   const intervalHelpChipBtn = document.getElementById("intervalHelpChipBtn");
 
+  const singAlongHint = document.getElementById("singAlongHint");
+
   function closeAllInlinePopovers(exceptPopover = null) {
+    // Mitsing-Fenster: gleiche Stelle wie die übrigen Pillen-Fenster, also beim Öffnen einer anderen Pille schließen
+    if (singAlongHint && singAlongHint !== exceptPopover && typeof closeSingAlongHint === "function") {
+      closeSingAlongHint({ intro: true });
+    }
     [
       [inlineBpmPopover, moduleBpmBtn],
       [inlineKeyPopover, moduleKeyBtn],
@@ -1096,15 +1102,18 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!isHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
   });
 
+  // Mitsingen-Pille: öffnet ihr Fenster wie die übrigen Pillen schwebend unter der Pillen-Reihe
+  // (verändert das Übungs-Layout nicht, daher kein erneutes fitExerciseLayout nötig)
   document.getElementById("singAlongChipBtn")?.addEventListener("click", (e) => {
     e?.stopPropagation?.();
-    closeAllInlinePopovers();
-    const ex = state.currentExercise;
-    const isOpen = !document.getElementById("singAlongHint")?.classList.contains("hidden");
-    state.singAlongExpanded = !isOpen;
-    if (isOpen && ex) ex.singIntroShown = false;
-    syncSingAlongUI(ex);
-    if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(isOpen);
+    const isOpen = isSingAlongHintOpen();
+    closeAllInlinePopovers(singAlongHint);
+    if (isOpen) {
+      closeSingAlongHint({ intro: true });
+      return;
+    }
+    state.singAlongExpanded = true;
+    syncSingAlongUI(state.currentExercise);
   });
   document.getElementById("singAlongDismissBtn")?.addEventListener("click", () => {
     const ex = state.currentExercise;
@@ -1112,10 +1121,7 @@ document.addEventListener("DOMContentLoaded", () => {
       state.profile.singAlongIntroDone = true;
       saveUserProfile(state.profile);
     }
-    if (ex) ex.singIntroShown = false;
-    state.singAlongExpanded = false;
-    syncSingAlongUI(ex);
-    if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(true);
+    closeSingAlongHint({ intro: true });
   });
   document.getElementById("singAlongPauseToggle")?.addEventListener("click", () => {
     setSingAlongPreference("singAlongPause", !state.profile?.singAlongPause);
@@ -1230,7 +1236,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  [inlineBpmPopover, inlineKeyPopover, inlineNotationKeyPopover, inlineNotationPacePopover, inlineTimeSigPopover, inlineIntervalHelpPopover, inlineModesRootPopover, inlineModesPadPopover, document.getElementById("inlineSingVoicePopover")].forEach(pop => {
+  [inlineBpmPopover, inlineKeyPopover, inlineNotationKeyPopover, inlineNotationPacePopover, inlineTimeSigPopover, inlineIntervalHelpPopover, inlineModesRootPopover, inlineModesPadPopover, document.getElementById("inlineSingVoicePopover"), singAlongHint].forEach(pop => {
     pop?.addEventListener("click", (e) => e.stopPropagation());
   });
 
@@ -1253,8 +1259,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  document.addEventListener("click", () => {
-    closeAllInlinePopovers();
+  document.addEventListener("click", (e) => {
+    closeAllInlinePopovers(singAlongHint);
+    if (typeof closeSingAlongHint === "function") closeSingAlongHint({ intro: true, afterEvent: e });
     if (typeof closeSingMatchVoicePopover === "function") closeSingMatchVoicePopover();
   });
 

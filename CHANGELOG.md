@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Sing-along tip opens like the other pills**: tapping “Sing along” in an exercise now opens its tip right below the pill row with the same short fade as the tempo, help and key pills, instead of jumping from inside the card to above the stage. The exercise no longer shifts while it opens or closes, the pill shows the same open/close arrow, and a tap elsewhere or another pill closes it. The automatic introduction appears in the same place.
+
 ## 0.42.0-beta (Build 58) – 2026-12-11
 
 **Added**

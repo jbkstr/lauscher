@@ -160,7 +160,7 @@
 
   const SKIP_SELECTOR = "svg, script, style, noscript, template, textarea, select, canvas, .visually-hidden, .sr-only, [data-text-smoke='ignore']";
   // Bewusst schwebende Ebenen (Popover, Hinweis-Blasen, Toasts) dürfen Inhalt überdecken
-  const OVERLAY_SELECTOR = "[role='tooltip'], [role='dialog'], [class*='popover'], [class*='bubble'], [class*='tooltip'], [class*='toast'], .sing-hint-float, #appToast";
+  const OVERLAY_SELECTOR = "[role='tooltip'], [role='dialog'], [class*='popover'], [class*='bubble'], [class*='tooltip'], [class*='toast'], #appToast";
   const CONTROL_SELECTOR = "button, a[href], [role='button'], [role='tab'], [role='switch'], [role='radio'], [role='option'], [role='menuitem'], summary";
   const CONTROL_CLASS_RE = /(^|-)(chip|btn|pill|badge|tag|seg)(-|$)/;
   const HEADING_CLASS_RE = /(^|-)(title|heading|headline)(-|$)/;

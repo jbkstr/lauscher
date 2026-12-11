@@ -1034,6 +1034,7 @@ const SING_ALONG_INTRO_LIMIT = 2;   // ausführliche Karte pro Übungsart höchs
 const HUM_PAUSE_MS = 3000;          // Dauer der optionalen Summ-Pause
 let singAlongPromptCounter = 0;
 let humPauseTimer = null;
+let singAlongHintShownAt = 0;       // performance.now() beim Öffnen des Mitsing-Fensters
 
 function isSingAlongTipsEnabled() {
   return state?.profile?.singAlongTips !== false;
@@ -1134,8 +1135,14 @@ function syncSingAlongUI(ex = state.currentExercise) {
     chip.title = tr("Mitsing-Tipp ein- oder ausklappen", "Show or hide the sing-along tip");
   }
   if (!card) return;
+  const wasHidden = card.classList.contains("hidden");
   card.classList.toggle("hidden", !showCard);
   if (!showCard) return;
+  if (wasHidden) {
+    // Zeitpunkt merken: Der Klick, der das Fenster gerade erst geöffnet hat (z. B. „Weiter“ mit neuer
+    // Einführung), darf es beim Weiterreichen an document nicht gleich wieder schließen.
+    singAlongHintShownAt = typeof performance !== "undefined" ? performance.now() : 0;
+  }
   const titleEl = document.getElementById("singAlongTitle");
   const textEl = document.getElementById("singAlongText");
   if (titleEl) titleEl.textContent = tr("Sing mit!", "Sing along!");
@@ -1151,6 +1158,32 @@ function syncSingAlongUI(ex = state.currentExercise) {
   if (dismissBtn) {
     dismissBtn.textContent = (ex?.singIntroShown && !expanded) ? tr("Verstanden", "Got it") : tr("Schließen", "Close");
   }
+  // Wie die übrigen Pillen-Fenster direkt unter der Pillen-Reihe ausrichten
+  if (wasHidden && typeof positionOpenModulePopovers === "function") positionOpenModulePopovers();
+}
+
+function isSingAlongHintOpen() {
+  const card = document.getElementById("singAlongHint");
+  return Boolean(card && !card.classList.contains("hidden"));
+}
+
+/**
+ * Mitsing-Fenster schließen – wie die übrigen Pillen-Fenster (andere Pille, Außenklick, Android-„Zurück“).
+ * Die automatische Einführung schließt nur mit `intro: true` (sonst bliebe sie z. B. beim Start eines
+ * Tutorials nicht zurückstellbar). `afterEvent` überspringt den Klick, der das Fenster erst geöffnet hat.
+ */
+function closeSingAlongHint({ intro = false, afterEvent = null } = {}) {
+  const ex = state.currentExercise;
+  if (!isSingAlongHintOpen()) {
+    state.singAlongExpanded = false;
+    return false;
+  }
+  if (afterEvent && Number(afterEvent.timeStamp) <= singAlongHintShownAt) return false;
+  if (!state.singAlongExpanded && ex?.singIntroShown && !intro) return false;
+  state.singAlongExpanded = false;
+  if (ex) ex.singIntroShown = false;
+  syncSingAlongUI(ex);
+  return true;
 }
 
 function syncSingAlongSettingsControls() {

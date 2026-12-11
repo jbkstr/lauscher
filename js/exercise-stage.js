@@ -143,16 +143,6 @@ function positionOpenModulePopovers() {
     pop.style.top = `${headerBottom}px`;
     pop.style.maxHeight = `${maxPopoverH}px`;
   });
-  const singHint = document.getElementById("singAlongHint");
-  if (singHint) {
-    if (view?.classList.contains("sing-hint-float") && !singHint.classList.contains("hidden") && viewH > 0) {
-      const floatTop = cardTopInView + card.offsetHeight + 6;
-      const maxHintH = Math.max(96, Math.min(260, viewH - floatTop - 12));
-      singHint.style.maxHeight = `${maxHintH}px`;
-    } else {
-      singHint.style.maxHeight = "";
-    }
-  }
 }
 
 // reset = neue Aufgabe, neue Fenstergröße oder größerer Layoutwechsel (z. B. Popover/MIDI-Klaviatur zu).
@@ -194,7 +184,7 @@ function fitExerciseLayout(reset = true) {
   if (view.classList.contains("hidden") || view.clientHeight <= 0) {
     if (reset) {
       view.dataset.fitLevel = "0"; // beim Einblenden misst der ResizeObserver neu
-      view.classList.remove("sing-hint-float", "fit-overflow");
+      view.classList.remove("fit-overflow");
       for (let i = 1; i <= EXERCISE_FIT_LEVELS; i++) view.classList.remove(`fit-${i}`);
       lastExerciseFitSnapshot = "";
       lastExerciseFitViewSize = "";
@@ -247,10 +237,7 @@ function fitExerciseLayout(reset = true) {
     };
     const keepFloor = !reset;
     const floor = keepFloor ? (parseInt(view.dataset.fitLevel, 10) || 0) : 0;
-    const singHint = document.getElementById("singAlongHint");
-    const singHintVisible = Boolean(singHint && !singHint.classList.contains("hidden"));
-
-    view.classList.remove("sing-hint-float", "fit-overflow");
+    view.classList.remove("fit-overflow");
     const applyLevel = (l) => {
       for (let i = 1; i <= EXERCISE_FIT_LEVELS; i++) view.classList.remove(`fit-${i}`);
       if (l > 0) view.classList.add(`fit-${l}`);
@@ -287,25 +274,8 @@ function fitExerciseLayout(reset = true) {
       return preferIntervalVisualRoom(lvl);
     };
 
-    let level;
-    if (singHintVisible) {
-      // Erst messen, welches Level die eigentliche Übung (ohne Mitsing-Karte im Fluss) braucht:
-      // manuell aufgeklappte Mitsing-Karte schwebt immer; automatisches Intro bleibt nur im Fluss,
-      // wenn es ohne zusätzliche Verdichtung hineinpasst.
-      view.classList.add("sing-hint-float");
-      singHint.style.display = "none";
-      level = runLevels(floor);
-      if (!state?.singAlongExpanded) {
-        singHint.style.display = "";
-        view.classList.remove("sing-hint-float");
-        if (!fits()) {
-          view.classList.add("sing-hint-float");
-          singHint.style.display = "none";
-        }
-      }
-    } else {
-      level = runLevels(floor);
-    }
+    // Das Mitsing-Fenster ist ein Pillen-Fenster (.module-inline-popover) und wird oben mit ausgeblendet
+    const level = runLevels(floor);
 
     if (view.scrollHeight > view.clientHeight + 1) view.classList.add("fit-overflow");
     view.dataset.fitLevel = String(level);
@@ -314,18 +284,6 @@ function fitExerciseLayout(reset = true) {
     lastExerciseFitSnapshot = getExerciseFitSnapshot();
     lastExerciseFitViewSize = getExerciseFitViewSize();
   } finally {
-    const singHintEl = document.getElementById("singAlongHint");
-    if (singHintEl) {
-      singHintEl.style.display = "";
-      // Querformat: Die schwebende Mitsing-Karte darf die Abspiel-Leiste unter der Bühne nicht verdecken
-      const bar = document.getElementById("exerciseDockBar");
-      if (bar && card && view.classList.contains("sing-hint-float")) {
-        const room = bar.getBoundingClientRect().top - card.getBoundingClientRect().bottom - 10;
-        singHintEl.style.maxHeight = `${Math.max(72, Math.floor(room))}px`;
-      } else {
-        singHintEl.style.maxHeight = "";
-      }
-    }
     openFloatingPopovers.forEach(pop => { pop.style.display = ""; });
     positionOpenModulePopovers();
   }

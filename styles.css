@@ -9955,15 +9955,14 @@ body,
   cursor: pointer;
 }
 
-/* Einladung zum Mitsingen/-summen (Intervall- & Solfège-Übungen) */
+/* Einladung zum Mitsingen/-summen (Intervall- & Solfège-Übungen). Fläche, Schatten, Position und
+   Einblendung kommen von .module-inline-popover (Pillen-Fenster der Mitsingen-Pille). */
 .sing-along-hint {
-  display: flex;
-  align-items: center;
+  align-items: flex-start;
+  flex-wrap: nowrap;
   gap: 0.6rem;
-  margin-top: 0.62rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: var(--radius-lg);
-  background-color: var(--sage);
+  /* unten etwas mehr Luft: die 44-px-Tippfläche der Knöpfe (Touch) erzeugt sonst einen Rollbalken */
+  padding: 0.6rem 0.7rem 0.75rem;
   color: var(--raccoon-dark);
 }
 
@@ -9985,6 +9984,7 @@ body,
 }
 
 .sing-along-copy {
+  flex: 1 1 auto;
   display: flex;
   flex-direction: column;
   gap: 0.12rem;
@@ -15927,19 +15927,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 #viewExercise.fit-3 #exerciseModuleCard.is-notation .module-header-left {
   flex-direction: row;
   align-items: center;
-}
-
-/* Mitsing-Einführung schwebt bei Platzmangel über der mittleren Bühne, statt alles zu verschieben */
-#viewExercise.sing-hint-float .sing-along-hint {
-  position: absolute;
-  top: calc(100% + 0.35rem);
-  inset-inline: 0.3rem;
-  margin-top: 0;
-  z-index: 25;
-  max-height: min(48dvh, 260px);
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  box-shadow: 0 10px 28px rgba(31, 51, 66, 0.22), var(--shadow-card);
 }
 
 /* Vergleichs-Karte nach falscher Antwort bei Platzmangel kompakter */
@@ -35124,7 +35111,7 @@ button.account-row:focus-visible {
 }
 
 /* Dezenter Ausklapp-Pfeil (::after, kollidiert nicht mit ::before-44px-Touchfläche) */
-:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #intervalHelpChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn):not(.exam-locked)::after {
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn):not(.exam-locked)::after {
   content: "";
   width: 5px;
   height: 5px;
@@ -35136,7 +35123,7 @@ button.account-row:focus-visible {
   transition: transform 0.16s ease;
 }
 
-:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #intervalHelpChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn).chip-open:not(.exam-locked)::after {
+:is(#moduleKeyBtn, #moduleNotationKeyBtn, #moduleNotationPaceBtn, #moduleTimeSigBtn, #modesPadBtn, #intervalHelpChipBtn, #singAlongChipBtn, #singVoiceChipBtn, #exerciseMidiChipBtn, #moduleBpmBtn, #warmupVoiceBtn, #warmupSoundBtn, #warmupBpmBtn).chip-open:not(.exam-locked)::after {
   transform: translateY(1.5px) rotate(-135deg);
 }
 
@@ -35305,25 +35292,17 @@ button.account-row:focus-visible {
   accent-color: var(--sage-strong);
 }
 
-#viewExercise .sing-along-hint {
-  border: 0;
-  border-radius: var(--radius-md);
-  background: var(--sage-soft);
-  color: var(--raccoon-dark);
-  box-shadow: none;
-}
-
 #viewExercise .sing-along-icon {
   border-radius: var(--radius-sm);
-  background: var(--surface-white);
+  background: var(--sage-soft);
   color: var(--sage-strong);
-  box-shadow: var(--shadow-card);
+  box-shadow: none;
 }
 
 #viewExercise .sing-along-action {
   border: 0;
   border-radius: var(--radius-sm);
-  background: var(--surface-white);
+  background: var(--surface-warm);
   color: var(--raccoon-dark);
   box-shadow: none;
   font-weight: 700;
@@ -35335,7 +35314,7 @@ button.account-row:focus-visible {
 }
 
 #viewExercise .sing-along-action.is-on {
-  background: var(--surface-white);
+  background: var(--sage-soft);
   color: var(--sage-strong);
   box-shadow: inset 0 0 0 1.5px var(--sage-strong);
 }

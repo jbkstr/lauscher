@@ -752,6 +752,8 @@ function closeTransientPopovers() {
     document.getElementById(popId)?.classList.add("hidden");
     document.getElementById(btnId)?.classList.remove("chip-open");
   });
+  // Mitsing-Fenster (nur das per Pille geöffnete; die automatische Einführung stellt z. B. ein Tutorial selbst zurück)
+  if (typeof closeSingAlongHint === "function") closeSingAlongHint();
   if (typeof closeTunerDropdowns === "function") closeTunerDropdowns();
   if (typeof closeCapoDropdowns === "function") closeCapoDropdowns();
   if (typeof closeProfileMixMenu === "function") closeProfileMixMenu();
@@ -1000,6 +1002,7 @@ function hasOpenTransientPopover() {
     "inlineModesPadPopover",
     "inlineSingVoicePopover",
     "inlineMidiPopover",
+    "singAlongHint",
     "warmupVoicePopover",
     "warmupSoundPopover",
     "warmupBpmPopover"
@@ -1067,6 +1070,8 @@ function handleNativeBackButton() {
 
   if (hasOpenTransientPopover()) {
     closeTransientPopovers();
+    // „Zurück“ schließt auch die automatische Mitsing-Einführung
+    if (typeof closeSingAlongHint === "function") closeSingAlongHint({ intro: true });
     return true;
   }
 
@@ -1690,6 +1695,8 @@ function handleIosEdgeBack() {
 
   if (hasOpenTransientPopover()) {
     closeTransientPopovers();
+    // „Zurück“ schließt auch die automatische Mitsing-Einführung
+    if (typeof closeSingAlongHint === "function") closeSingAlongHint({ intro: true });
     return true;
   }
 
