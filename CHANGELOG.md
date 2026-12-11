@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Details switch in Knowledge**: the Theory, Articles and Instruments lists now have the same “Details” switch as the exercise selection pages. Switched off, they show compact rows with just icon and title; switched on, the short descriptions return. Both places share one setting.
+
 ## 0.40.0-beta (Build 56) – 2026-12-10
 
 **Added**

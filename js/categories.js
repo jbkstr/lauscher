@@ -578,10 +578,10 @@ function fitCategoryNodeCircleLabels(container) {
 
 function syncCategoryDetailsUI() {
   const enabled = isCategoryDetailsEnabled();
-  const viewEl = document.getElementById("viewCategory");
-  if (viewEl) {
-    viewEl.classList.toggle("show-category-details", enabled);
-  }
+  // Gleiche Einstellung für Übungsauswahl und Wissens-Listen (Theorie, Artikel, Instrumente)
+  ["viewCategory", "viewKnowledge"].forEach(id => {
+    document.getElementById(id)?.classList.toggle("show-category-details", enabled);
+  });
   fitCategoryNodeCircleLabels(document.getElementById("categoryPageContent"));
   const labelText = typeof getStaticI18nText === "function"
     ? (getStaticI18nText("category.detailsLabel") || "Details")
@@ -602,13 +602,8 @@ function syncCategoryDetailsUI() {
   });
 }
 
-function mountCategoryDetailsToggle(container) {
-  if (!container) return;
-  if (container.querySelector("[data-category-details-toggle]")) {
-    syncCategoryDetailsUI();
-    return;
-  }
-
+/** Kleiner „Details“-Schalter für Abschnitts-Köpfe (Übungsauswahl & Wissens-Listen) */
+function createCategoryDetailsToggleButton() {
   const labelText = typeof getStaticI18nText === "function"
     ? (getStaticI18nText("category.detailsLabel") || "Details")
     : "Details";
@@ -627,6 +622,17 @@ function mountCategoryDetailsToggle(container) {
     `<span class="category-details-inline-label">${escapeHtml(labelText)}</span>` +
     `<span class="category-details-mini-switch" aria-hidden="true"></span>`;
   btn.addEventListener("click", () => setCategoryDetailsEnabled(!isCategoryDetailsEnabled()));
+  return btn;
+}
+
+function mountCategoryDetailsToggle(container) {
+  if (!container) return;
+  if (container.querySelector("[data-category-details-toggle]")) {
+    syncCategoryDetailsUI();
+    return;
+  }
+
+  const btn = createCategoryDetailsToggleButton();
 
   const firstGroup = container.querySelector(".cat-group:not(.cat-footer-group)");
   if (firstGroup) {

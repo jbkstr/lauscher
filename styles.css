@@ -32367,7 +32367,7 @@ button.account-row:focus-visible {
   gap: 0.35rem 0.6rem;
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #viewKnowledge) .category-details-inline-toggle {
   flex: none;
   display: inline-flex;
   align-items: center;
@@ -32388,22 +32388,22 @@ button.account-row:focus-visible {
 }
 
 @media (hover: hover) {
-  :is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle:hover {
+  :is(#viewCategory, #viewPaths, #viewPathDetail, #viewKnowledge) .category-details-inline-toggle:hover {
     color: var(--raccoon-dark);
   }
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle:focus-visible {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #viewKnowledge) .category-details-inline-toggle:focus-visible {
   outline: 2px solid var(--sage-strong);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle.is-active {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #viewKnowledge) .category-details-inline-toggle.is-active {
   color: var(--sage-strong);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-mini-switch {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #viewKnowledge) .category-details-mini-switch {
   position: relative;
   flex: none;
   width: 34px;
@@ -32413,7 +32413,7 @@ button.account-row:focus-visible {
   transition: background-color 0.16s ease;
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-mini-switch::after {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #viewKnowledge) .category-details-mini-switch::after {
   content: "";
   position: absolute;
   top: 2px;
@@ -32426,15 +32426,15 @@ button.account-row:focus-visible {
   transition: transform 0.16s ease;
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle.is-active .category-details-mini-switch {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #viewKnowledge) .category-details-inline-toggle.is-active .category-details-mini-switch {
   background: var(--sage-strong);
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle.is-active .category-details-mini-switch::after {
+:is(#viewCategory, #viewPaths, #viewPathDetail, #viewKnowledge) .category-details-inline-toggle.is-active .category-details-mini-switch::after {
   transform: translateX(14px);
 }
 
-[dir="rtl"] :is(#viewCategory, #viewPaths, #viewPathDetail) .category-details-inline-toggle.is-active .category-details-mini-switch::after {
+[dir="rtl"] :is(#viewCategory, #viewPaths, #viewPathDetail, #viewKnowledge) .category-details-inline-toggle.is-active .category-details-mini-switch::after {
   transform: translateX(-14px);
 }
 
@@ -33056,6 +33056,31 @@ button.account-row:focus-visible {
   color: var(--raccoon-mid);
   width: auto;
   max-width: 100%;
+}
+
+/* Kompaktansicht wie in der Übungsauswahl (Details-Schalter aus, profile.showCategoryDetails):
+   nur Kachel & Titel, ohne Untertitel und Reiter-Einleitung. Suchergebnisse behalten ihre Ausschnitte. */
+#viewKnowledge:not(.show-category-details) .k-tab-intro,
+#viewKnowledge:not(.show-category-details) .ref-hub-sub {
+  display: none;
+}
+
+#viewKnowledge:not(.show-category-details) .ref-hub-card {
+  min-height: 52px;
+  padding: 0.56rem 0.9rem;
+  gap: 0.68rem;
+}
+
+#viewKnowledge:not(.show-category-details) .ref-hub-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 10px;
+}
+
+#viewKnowledge:not(.show-category-details) .ref-hub-icon svg {
+  width: 22px;
+  height: 22px;
 }
 
 #viewKnowledge .k-row-chevron {
@@ -38491,7 +38516,7 @@ button.account-row:focus-visible {
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill) {
+    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle) {
     position: relative;
   }
 
@@ -38500,7 +38525,7 @@ button.account-row:focus-visible {
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill)::before {
+    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle)::before {
     content: "";
     position: absolute;
     top: 50%;

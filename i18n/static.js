@@ -8165,16 +8165,16 @@ registerColocatedStatic({
     ar: "الأوصاف في صفحات الاختيار"
   },
   "settings.categoryDetailsShortSub": {
-    de: "Erklärtexte bei Übungen & Stufen direkt anzeigen",
-    en: "Show explanations on exercise & level lists",
-    fr: "Afficher les explications sur les listes d’exercices",
-    es: "Mostrar explicaciones en ejercicios y niveles",
-    it: "Mostra le spiegazioni su esercizi e livelli",
-    pl: "Pokazuj objaśnienia przy ćwiczeniach i poziomach",
-    uk: "Показувати пояснення біля вправ і рівнів",
-    ur: "مشقوں اور سطحوں کے ساتھ وضاحت دکھائیں",
-    tr: "Alıştırma ve seviye açıklamalarını doğrudan göster",
-    ar: "إظهار الشروحات مباشرة في قوائم التمارين والمستويات"
+    de: "Erklärtexte bei Übungen, Stufen & Wissen direkt anzeigen",
+    en: "Show explanations on exercise, level & knowledge lists",
+    fr: "Afficher les explications sur les listes d’exercices et du savoir",
+    es: "Mostrar explicaciones en ejercicios, niveles y saber",
+    it: "Mostra le spiegazioni su esercizi, livelli e sapere",
+    pl: "Pokazuj objaśnienia przy ćwiczeniach, poziomach i wiedzy",
+    uk: "Показувати пояснення біля вправ, рівнів і знань",
+    ur: "مشقوں، سطحوں اور علم کے ساتھ وضاحت دکھائیں",
+    tr: "Alıştırma, seviye ve bilgi açıklamalarını doğrudan göster",
+    ar: "إظهار الشروحات مباشرة في قوائم التمارين والمستويات والمعرفة"
   },
   "category.detailsLabel": {
     de: "Details",

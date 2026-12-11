@@ -514,10 +514,28 @@ function renderKnowledgeHub() {
     });
   });
 
+  mountKnowledgeDetailsToggles();
+
   const searchInput = document.getElementById("knowledgeSearchInput");
   if (searchInput && searchInput.value.trim()) {
     runKnowledgeSearch(searchInput.value);
   }
+}
+
+/**
+ * „Details“-Schalter wie in der Übungsauswahl: sitzt im Kopf des ersten Abschnitts jedes Wissens-Reiters
+ * und blendet Untertitel & Reiter-Einleitung aus (gleiche Einstellung profile.showCategoryDetails).
+ */
+function mountKnowledgeDetailsToggles() {
+  if (typeof createCategoryDetailsToggleButton !== "function") return;
+  ["knowledgeTabTheory", "knowledgeTabArticles", "knowledgeTabInstruments"].forEach(tabId => {
+    const tabEl = document.getElementById(tabId);
+    if (!tabEl || tabEl.querySelector("[data-category-details-toggle]")) return;
+    // Erster Abschnitt, der auch im Entdecker-Modus sichtbar bleibt
+    const head = tabEl.querySelector(".k-hub-section:not([data-explorer-hide]) > .k-sec-head");
+    if (head) head.appendChild(createCategoryDetailsToggleButton());
+  });
+  if (typeof syncCategoryDetailsUI === "function") syncCategoryDetailsUI();
 }
 
 /**
