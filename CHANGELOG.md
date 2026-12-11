@@ -11,6 +11,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - The note labels in all Notation & Clefs diagrams now name the exact key instead of just the letter: c', fis'', H with German note names, C4, F♯5, B2 with international ones.
 - **Android app icon**: the raccoon ear is now slightly smaller on the home screen and sits in the icon with the same proportions as on iOS. The sage background shows the same soft light-to-dark gradient as well.
 
+**Fixed**
+- **Android app looks like the iOS app**: the Android app no longer enlarges the interface text with the system font size, which made text grow while tiles, switches and bars kept their size and pushed layouts out of shape. Both apps now show the same layout.
+- **Exercise selection header**: the key-signature pill and the *Details* switch now stay together next to the title on narrower phones (e.g. many Android devices with 360 px), instead of the switch dropping alone onto its own line.
+
 ## 0.41.0-beta (Build 57) – 2026-12-11
 
 **Added**

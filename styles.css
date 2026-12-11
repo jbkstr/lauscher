@@ -13807,7 +13807,20 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   text-align: start;
 }
 
+/* Pille + Details-Schalter als feste Gruppe: bleibt neben dem Titel (Titel bricht selbst um)
+   und rutscht nur gemeinsam, rechtsbündig, in eine eigene Zeile, wenn der Titel zu schmal würde
+   (schmale Android-Geräte ~360 px, große Systemschrift) */
+.subpage-section-head-trail {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-inline-start: auto;
+}
+
 .subpage-section-key-pill {
+  flex: none;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   padding: 0.16rem 0.52rem;
@@ -32482,6 +32495,12 @@ button.account-row:focus-visible {
   padding: 0;
   flex: 1 1 auto;
   min-width: 0;
+}
+
+/* Titel nicht mit seiner ungebrochenen Breite messen (sonst bricht die Zeile auf schmalen Geräten um),
+   sondern ab einer festen Mindestbreite neben Pille & Schalter umbrechen lassen */
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-head-row .subpage-section-title {
+  flex: 1 1 8.5rem;
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section-head-row {

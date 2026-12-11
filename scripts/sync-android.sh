@@ -394,11 +394,14 @@ if [ -d "$ANDROID_JAVA_DIR" ]; then
     cp "$MIDI_PLUGIN_SRC" "$ANDROID_JAVA_DIR/MidiInputPlugin.java"
   fi
   MAIN_ACTIVITY="$ANDROID_JAVA_DIR/MainActivity.java"
-  if [ -f "$MAIN_ACTIVITY" ] && { ! grep -q "RawAudioTunerPlugin" "$MAIN_ACTIVITY" || ! grep -q "MidiInputPlugin" "$MAIN_ACTIVITY"; }; then
+  # Marker LAUSCHER_TEXT_ZOOM_LOCK: bei Änderungen an der Vorlage hochzählen, damit bestehende Projekte neu geschrieben werden
+  if [ -f "$MAIN_ACTIVITY" ] && { ! grep -q "RawAudioTunerPlugin" "$MAIN_ACTIVITY" || ! grep -q "MidiInputPlugin" "$MAIN_ACTIVITY" || ! grep -q "LAUSCHER_TEXT_ZOOM_LOCK v1" "$MAIN_ACTIVITY"; }; then
     cat > "$MAIN_ACTIVITY" <<'EOF'
 package de.jbkstr.lauscher;
 
 import android.os.Bundle;
+import android.webkit.WebView;
+import com.getcapacitor.Bridge;
 import com.getcapacitor.BridgeActivity;
 
 public class MainActivity extends BridgeActivity {
@@ -407,10 +410,27 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RawAudioTunerPlugin.class);
         registerPlugin(MidiInputPlugin.class);
         super.onCreate(savedInstanceState);
+        lockWebViewTextZoom();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        lockWebViewTextZoom();
+    }
+
+    // LAUSCHER_TEXT_ZOOM_LOCK v1: Die Android-WebView skaliert Texte sonst mit der Systemschriftgröße,
+    // feste Pixelmaße (Kacheln, Schalter, Leisten) aber nicht – das Layout weicht dann von iOS ab
+    // (WKWebView übernimmt die Systemschrift ebenfalls nicht). So zeigen beide Apps dasselbe Layout.
+    private void lockWebViewTextZoom() {
+        Bridge activeBridge = getBridge();
+        if (activeBridge == null) return;
+        WebView webView = activeBridge.getWebView();
+        if (webView != null) webView.getSettings().setTextZoom(100);
     }
 }
 EOF
-    echo "  → RawAudioTunerPlugin & MidiInputPlugin in MainActivity registriert"
+    echo "  → MainActivity geschrieben (Plugins registriert, Text-Zoom wie unter iOS fixiert)"
   fi
 fi
 

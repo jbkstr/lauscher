@@ -655,7 +655,9 @@ function mountCategoryDetailsToggle(container) {
   if (firstSection) {
     const headRow = firstSection.querySelector(":scope > .subpage-section-head-row");
     if (headRow) {
-      headRow.appendChild(btn);
+      // Pille & Schalter teilen sich eine Gruppe, damit sie bei schmalen Geräten nie getrennt umbrechen
+      const trail = headRow.querySelector(":scope > .subpage-section-head-trail") || headRow;
+      trail.appendChild(btn);
       syncCategoryDetailsUI();
       return;
     }
@@ -1316,7 +1318,9 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         <div class="subpage-section">
           <div class="subpage-section-head-row">
             <h3 class="subpage-section-title">${tr("Freie Tonart & Modi (Eigenes Intervall-Training)", "Custom Key & Modes (Custom Interval Trainer)")}</h3>
-            <span class="subpage-section-key-pill">${escapeHtml(summaryBadge)}</span>
+            <div class="subpage-section-head-trail">
+              <span class="subpage-section-key-pill">${escapeHtml(summaryBadge)}</span>
+            </div>
           </div>
           <p class="subpage-section-desc">${tr(
             "Wähle deinen festen Grundton (oder Zufall), eine Tonleiter bzw. Kirchentonart und passe die abgefragten Intervalle beliebig an.",
@@ -2967,7 +2971,9 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         ? `<h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>`
         : `<div class="subpage-section-head-row">
             <h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>
-            <span class="subpage-section-key-pill">${escapeHtml(getLocalizedNotationKeyModeLabel(selectedKeyMode, true))}</span>
+            <div class="subpage-section-head-trail">
+              <span class="subpage-section-key-pill">${escapeHtml(getLocalizedNotationKeyModeLabel(selectedKeyMode, true))}</span>
+            </div>
           </div>`;
       container.innerHTML = `
         <div class="subpage-section">
