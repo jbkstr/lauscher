@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.43.0-beta (Build 59) – 2026-12-11
 
 **Added**
 - **Four new milestones for practice time**: practising actively for 15 minutes, 30 minutes, one hour or two hours in a single day.
