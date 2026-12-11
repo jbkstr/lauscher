@@ -53,17 +53,18 @@ EAR_CIRCLE_R = 0.3657
 WORK = 1024  # Arbeitsauflösung für zusammengesetzte Bilder
 
 
-def background(size):
-    """Salbei-Verlauf in beliebiger Größe (klein berechnet, glatt hochskaliert)."""
+def background(size, span=1.0):
+    """Salbei-Verlauf in beliebiger Größe (klein berechnet, glatt hochskaliert).
+    span > 1 setzt den Verlauf über den Rand hinaus fort, z. B. für Androids 108-dp-Ebene, von der nur 72 dp sichtbar sind."""
     n = 128
     img = Image.new("RGB", (n, n))
     px = img.load()
     for y in range(n):
-        v = (y + 0.5) / n - 0.5
+        v = ((y + 0.5) / n - 0.5) * span
         for x in range(n):
-            u = (x + 0.5) / n - 0.5
+            u = ((x + 0.5) / n - 0.5) * span
             f = (1, u, v, u * u, v * v, u * v)
-            px[x, y] = tuple(int(round(sum(a * b for a, b in zip(f, c)))) for c in BG_COEF)
+            px[x, y] = tuple(max(0, min(255, int(round(sum(a * b for a, b in zip(f, c)))))) for c in BG_COEF)
     return img.resize((size, size), Image.BICUBIC).convert("RGBA")
 
 
@@ -173,14 +174,15 @@ def main():
     save_png(down(full, 1024).convert("RGB"), DESIGN / "app-icon-ios-1024.png")
 
     print("Android:")
-    # Adaptives Icon: 108-dp-Ebenen; sicher sichtbar ist der Kreis mit 66 dp (Radius 0,306), rund maskiert 72 dp (0,333).
-    # Das Ohr reicht bis 0,315 – nur Fell-Spitzen könnten bei sehr knappen Masken minimal angeschnitten werden.
-    fg_scale = 0.315 / EAR_MAX_R_FROM_CENTER
+    # Adaptives Icon: 108-dp-Ebenen, der Launcher zeigt davon die mittleren 72 dp (Maske Kreis, Squircle o. ä.).
+    # Das Ohr bekommt in diesen 72 dp denselben Anteil wie im iOS-Icon (Master auf 72/108 verkleinert, Rand bis 0,256) –
+    # es liegt damit gut in der 66-dp-Sicherheitszone (Radius 0,306), auch bei knappen Masken bleibt Luft.
+    fg_scale = 72 / 108
     ear_layer, ear_px = place_ear(ear, WORK, fg_scale)
     fg = Image.new("RGBA", (WORK, WORK), (0, 0, 0, 0))
     fg.alpha_composite(shadow_layer(ear_layer, ear_px))
     fg.alpha_composite(ear_layer)
-    bg = background(WORK)
+    bg = background(WORK, span=108 / 72)  # Verlauf wie im iOS-Icon über die sichtbaren 72 dp
     mono = monochrome(ear_layer)
     legacy = mask_shape(compose(ear, WORK, 1.0), "rounded", 0.18)
     legacy_round = round_icon(ear, WORK, fill=0.86)
