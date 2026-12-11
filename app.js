@@ -275,6 +275,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (now - lastActivitySampleMs < 1000) return;
     lastActivitySampleMs = now;
     markSessionActivity();
+    // zugleich Lebenszeichen für die aktive Übezeit im Übe-Kalender
+    if (typeof notePracticeTimeActivity === "function") notePracticeTimeActivity(now);
   };
   document.addEventListener("pointerdown", onAnyUserActivity);
   document.addEventListener("keydown", onAnyUserActivity);

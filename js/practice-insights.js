@@ -1,6 +1,7 @@
 /**
  * Lauscher • Übe-Überblick (Phase 1, Schritt 3)
- * - Übe-Kalender im Konto (#spaceOverviewCard) aus achievements.stats.practiceDays / practiceDayCounts
+ * - Übe-Kalender im Konto (#spaceOverviewCard) aus achievements.stats.practiceDays / practiceDaySeconds
+ *   (aktive Übezeit, unten gemessen; ältere Tage ohne Zeitangabe über practiceDayCounts)
  * - „Gerade knifflig“: die am häufigsten verwechselten Paare aus profile.reviewConfusions
  *   (Startseite #homeTrickyHint, Konto #spaceTrickyList)
  * - Vergleichs-Drill (state.focusDrill): FOCUS_DRILL_TASKS Aufgaben, in denen die beiden Elemente
@@ -14,7 +15,82 @@ const FOCUS_DRILL_PICK_CHANCE = 0.6;        // Anteil der Aufgaben, die eines de
 const TRICKY_MIN_SCORE = 1.5;                // Summe beider Richtungen (1 = eine frische Verwechslung)
 const TRICKY_HOME_MIN_SCORE = 2;             // Startseite nur bei klarem Kandidaten
 const PRACTICE_CALENDAR_MAX_MONTHS_BACK = 12;
-const PRACTICE_CALENDAR_LEVELS = [5, 15];   // ab 5 bzw. 15 gelösten Aufgaben kräftigerer Punkt
+// Farbstufen im Übe-Kalender (bewusst nirgends angezeigt): mittel ab 10, voll ab 20 Minuten aktiver Übezeit.
+// Tage von vor der Zeitmessung haben nur die Aufgabenzahl – dort entsprechend streng (≈ 10 s pro Aufgabe).
+const PRACTICE_CALENDAR_TIME_LEVELS_SEC = [10 * 60, 20 * 60];
+const PRACTICE_CALENDAR_LEGACY_COUNT_LEVELS = [60, 120];
+
+// Aktive Übezeit: Jede Eingabe in einer Übe-Ansicht ist ein Lebenszeichen. Gutgeschrieben wird die Zeit
+// seit dem vorigen Lebenszeichen, höchstens PRACTICE_TIME_MAX_GAP_MS am Stück – liegengelassene Übungen
+// oder ein Handy in der Tasche zählen so nicht weiter. Gespeichert wird gesammelt (practice-time-Event).
+const PRACTICE_TIME_VIEWS = new Set(["exercise", "warmup"]);
+const PRACTICE_TIME_MAX_GAP_MS = 45000;
+const PRACTICE_TIME_FLUSH_MS = 30000;
+let _practiceTimeLastSignalMs = 0;           // 0 = keine laufende Übe-Phase
+let _practiceTimePendingMs = 0;
+let _practiceTimeLastFlushMs = 0;
+
+function isPracticeTimeTrackingView() {
+  if (typeof document !== "undefined" && document.hidden) return false;
+  return PRACTICE_TIME_VIEWS.has(state?.currentView);
+}
+
+/** Gesammelte Übezeit ins Profil schreiben (löst ggf. Zeit-Meilensteine aus) */
+function flushPracticeTime(now = Date.now()) {
+  _practiceTimeLastFlushMs = now;
+  const seconds = Math.floor(_practiceTimePendingMs / 1000);
+  if (seconds < 1) return false;
+  _practiceTimePendingMs -= seconds * 1000;
+  if (typeof recordAchievementEvent === "function") {
+    recordAchievementEvent({ type: "practice-time", seconds, ts: now });
+  }
+  return true;
+}
+
+/** Lebenszeichen: Tipp, Taste, MIDI-Ton oder gelöste Aufgabe.
+ *  deferFlush: nur sammeln (Aufruf aus recordAchievementEvent heraus, dort nicht verschachtelt speichern) */
+function notePracticeTimeActivity(now = Date.now(), options = {}) {
+  if (!isPracticeTimeTrackingView()) {
+    // Übe-Ansicht verlassen oder im Hintergrund: Phase beenden, Rest sichern
+    _practiceTimeLastSignalMs = 0;
+    if (_practiceTimePendingMs >= 1000 && !options.deferFlush) flushPracticeTime(now);
+    return;
+  }
+  if (_practiceTimeLastSignalMs > 0) {
+    const gap = now - _practiceTimeLastSignalMs;
+    if (gap > 0) _practiceTimePendingMs += Math.min(gap, PRACTICE_TIME_MAX_GAP_MS);
+  }
+  _practiceTimeLastSignalMs = now;
+  if (!options.deferFlush && _practiceTimePendingMs >= 1000 && now - _practiceTimeLastFlushMs >= PRACTICE_TIME_FLUSH_MS) {
+    flushPracticeTime(now);
+  }
+}
+
+/** Übe-Phase beenden (Ansichtswechsel, App im Hintergrund) und den Rest speichern */
+function endPracticeTimePhase(now = Date.now()) {
+  if (_practiceTimeLastSignalMs > 0 && !(typeof document !== "undefined" && document.hidden)) {
+    // Die Zeit bis zum Verlassen zählt mit (gedeckelt wie ein normales Lebenszeichen)
+    const gap = now - _practiceTimeLastSignalMs;
+    if (gap > 0) _practiceTimePendingMs += Math.min(gap, PRACTICE_TIME_MAX_GAP_MS);
+  }
+  _practiceTimeLastSignalMs = 0;
+  if (_practiceTimePendingMs >= 1000) flushPracticeTime(now);
+}
+
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") {
+      _practiceTimeLastSignalMs = 0;
+      if (_practiceTimePendingMs >= 1000) flushPracticeTime();
+    }
+  });
+}
+if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+  window.addEventListener("pagehide", () => {
+    _practiceTimeLastSignalMs = 0;
+    if (_practiceTimePendingMs >= 1000) flushPracticeTime();
+  });
+}
 
 let _practiceCalendarMonthOffset = 0;        // 0 = aktueller Monat, -1 = Vormonat …
 let _practiceDaySheetKey = null;             // "JJJJ-MM-TT" im geöffneten Tages-Überblick-Fenster
@@ -344,9 +420,13 @@ function formatPracticeCalendarDate(date, options) {
   }
 }
 
-function getPracticeDayLevel(count) {
-  if (count >= PRACTICE_CALENDAR_LEVELS[1]) return 3;
-  if (count >= PRACTICE_CALENDAR_LEVELS[0]) return 2;
+/** Farbstufe 1–3 eines geübten Tages: aktive Übezeit, für ältere Tage ohne Zeitangabe die Aufgabenzahl */
+function getPracticeDayLevel(seconds, count = 0) {
+  const secs = Number(seconds) || 0;
+  const [mid, full] = secs > 0 ? PRACTICE_CALENDAR_TIME_LEVELS_SEC : PRACTICE_CALENDAR_LEGACY_COUNT_LEVELS;
+  const value = secs > 0 ? secs : (Number(count) || 0);
+  if (value >= full) return 3;
+  if (value >= mid) return 2;
   return 1;
 }
 
@@ -398,6 +478,7 @@ function renderPracticeCalendar() {
   const stats = state?.profile?.achievements?.stats || {};
   const days = new Set(Array.isArray(stats.practiceDays) ? stats.practiceDays : []);
   const counts = stats.practiceDayCounts && typeof stats.practiceDayCounts === "object" ? stats.practiceDayCounts : {};
+  const daySeconds = stats.practiceDaySeconds && typeof stats.practiceDaySeconds === "object" ? stats.practiceDaySeconds : {};
   const examDays = getPracticeCalendarExamDays();
 
   const now = new Date();
@@ -425,7 +506,7 @@ function renderPracticeCalendar() {
     const count = Number(counts[key]) || 0;
     if (practiced) practicedInMonth += 1;
     tasksInMonth += count;
-    const level = practiced ? getPracticeDayLevel(count) : 0;
+    const level = practiced ? getPracticeDayLevel(daySeconds[key], count) : 0;
     const dateLabel = formatPracticeCalendarDate(date, { weekday: "long", day: "numeric", month: "long" });
     const detail = practiced
       ? (count > 0 ? tf("Gelöste Aufgaben: {n}", "Solved tasks: {n}", { n: count }) : tr("Geübt", "Practised"))

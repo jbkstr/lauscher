@@ -437,7 +437,7 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => Math.min(9, (stats.examCategoriesPassed || []).length)
   },
 
-  // ===== 5. GEWOHNHEIT & STIL (8) =====
+  // ===== 5. GEWOHNHEIT & STIL (12) =====
   {
     id: "days-3",
     group: "habit",
@@ -466,6 +466,40 @@ const ACHIEVEMENTS_CATALOG = [
     icon: "constellation",
     target: 50,
     getValue: (stats) => Math.min(50, (stats.practiceDays || []).length)
+  },
+  // Aktive Übezeit an einem einzigen Tag (bestPracticeDaySeconds, gemessen in js/practice-insights.js).
+  // hideProgressValue: Fortschritt nur als Balken – die gemessenen Minuten bleiben bewusst im Hintergrund.
+  {
+    id: "day-time-15",
+    group: "habit",
+    icon: "hourglass",
+    hideProgressValue: true,
+    target: 15,
+    getValue: (stats) => Math.min(15, Math.floor((Number(stats.bestPracticeDaySeconds) || 0) / 60))
+  },
+  {
+    id: "day-time-30",
+    group: "habit",
+    icon: "stopwatch",
+    hideProgressValue: true,
+    target: 30,
+    getValue: (stats) => Math.min(30, Math.floor((Number(stats.bestPracticeDaySeconds) || 0) / 60))
+  },
+  {
+    id: "day-time-60",
+    group: "habit",
+    icon: "clock",
+    hideProgressValue: true,
+    target: 60,
+    getValue: (stats) => Math.min(60, Math.floor((Number(stats.bestPracticeDaySeconds) || 0) / 60))
+  },
+  {
+    id: "day-time-120",
+    group: "habit",
+    icon: "clockstar",
+    hideProgressValue: true,
+    target: 120,
+    getValue: (stats) => Math.min(120, Math.floor((Number(stats.bestPracticeDaySeconds) || 0) / 60))
   },
   {
     id: "solved-50",
@@ -556,6 +590,10 @@ function getLocalDateKey(ts = Date.now()) {
 const PRACTICE_DAYS_MAX = 400;
 const PRACTICE_DAY_COUNTS_MAX_DAYS = 120;
 const PRACTICE_DAY_COUNT_MAX = 9999;
+// practiceDaySeconds: aktive Übezeit pro Tag in Sekunden (js/practice-insights.js misst sie), nur die
+// jüngsten Tage; bestPracticeDaySeconds merkt den längsten Tag dauerhaft für die Zeit-Meilensteine.
+const PRACTICE_DAY_SECONDS_MAX_DAYS = 120;
+const PRACTICE_DAY_SECONDS_MAX = 86400;
 const PRACTICE_DAY_LOG_MAX_DAYS = 120;
 const PRACTICE_DAY_LOG_MAX_MODES = 36;
 const PRACTICE_DAY_KEY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -574,6 +612,15 @@ function sanitizePracticeDayCounts(raw) {
     .map(([day, n]) => [day, Math.min(PRACTICE_DAY_COUNT_MAX, Math.round(Number(n)))])
     .sort((a, b) => (a[0] < b[0] ? -1 : 1));
   return Object.fromEntries(entries.slice(-PRACTICE_DAY_COUNTS_MAX_DAYS));
+}
+
+function sanitizePracticeDaySeconds(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+  const entries = Object.entries(raw)
+    .filter(([day, n]) => PRACTICE_DAY_KEY_RE.test(day) && Number.isFinite(Number(n)) && Number(n) >= 1)
+    .map(([day, n]) => [day, Math.min(PRACTICE_DAY_SECONDS_MAX, Math.round(Number(n)))])
+    .sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  return Object.fromEntries(entries.slice(-PRACTICE_DAY_SECONDS_MAX_DAYS));
 }
 
 // Tages-Protokoll: modes[mode] = [gelöst, auf Anhieb]. „Auf Anhieb“ darf Bruchteile enthalten
@@ -656,6 +703,8 @@ function createDefaultAchievementsData() {
       practiceDays: [],
       practiceDayCounts: {},
       practiceDayLog: {},
+      practiceDaySeconds: {},
+      bestPracticeDaySeconds: 0,
       dailyRoundsCompleted: 0,
       lastDailyRoundDay: "",
       personalStyleCreated: false,
@@ -705,6 +754,11 @@ function sanitizeAchievementsData(raw) {
     return Number.isFinite(n) && n > 0 ? Math.min(max, n) : 0;
   };
   const validClefs = new Set(["treble", "bass", "alto"]);
+  const practiceDaySeconds = sanitizePracticeDaySeconds(s.practiceDaySeconds);
+  const bestPracticeDaySeconds = Math.max(
+    clampInt(s.bestPracticeDaySeconds, PRACTICE_DAY_SECONDS_MAX),
+    ...Object.values(practiceDaySeconds)
+  );
 
   return {
     unlocked,
@@ -726,6 +780,8 @@ function sanitizeAchievementsData(raw) {
       practiceDays: sanitizePracticeDayList(s.practiceDays),
       practiceDayCounts: sanitizePracticeDayCounts(s.practiceDayCounts),
       practiceDayLog: sanitizePracticeDayLog(s.practiceDayLog),
+      practiceDaySeconds,
+      bestPracticeDaySeconds,
       dailyRoundsCompleted: clampInt(s.dailyRoundsCompleted, 100000),
       lastDailyRoundDay: typeof s.lastDailyRoundDay === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s.lastDailyRoundDay) ? s.lastDailyRoundDay : "",
       personalStyleCreated: Boolean(s.personalStyleCreated),
@@ -928,6 +984,26 @@ function addPracticeDayCount(stats, amount = 1, ts = Date.now()) {
   return true;
 }
 
+// Aktive Übezeit eines Tages aufaddieren (Sekunden); hält auch den längsten Übetag fest
+function addPracticeDaySeconds(stats, seconds, ts = Date.now()) {
+  const key = getLocalDateKey(ts);
+  const n = Math.round(Number(seconds));
+  if (!key || !stats || !Number.isFinite(n) || n < 1) return false;
+  if (!stats.practiceDaySeconds || typeof stats.practiceDaySeconds !== "object" || Array.isArray(stats.practiceDaySeconds)) {
+    stats.practiceDaySeconds = {};
+  }
+  const secs = stats.practiceDaySeconds;
+  secs[key] = Math.min(PRACTICE_DAY_SECONDS_MAX, (Number(secs[key]) || 0) + n);
+  const keys = Object.keys(secs);
+  if (keys.length > PRACTICE_DAY_SECONDS_MAX_DAYS) {
+    keys.sort().slice(0, keys.length - PRACTICE_DAY_SECONDS_MAX_DAYS).forEach(k => { delete secs[k]; });
+  }
+  if (secs[key] && secs[key] > (Number(stats.bestPracticeDaySeconds) || 0)) {
+    stats.bestPracticeDaySeconds = secs[key];
+  }
+  return true;
+}
+
 // Kompaktes Tages-Protokoll für das Tages-Überblick-Fenster im Übe-Kalender (letzte 120 Tage)
 function addPracticeDayLogEntry(stats, entry, ts = Date.now()) {
   const key = getLocalDateKey(ts);
@@ -1053,6 +1129,8 @@ function recordAchievementEvent(event) {
 
   switch (event.type) {
     case "exercise-solved": {
+      // Gelöste Aufgaben sind auch ohne Tipp ein Lebenszeichen (Mikrofon-Übungen, MIDI)
+      if (typeof notePracticeTimeActivity === "function") notePracticeTimeActivity(Date.now(), { deferFlush: true });
       stats.solvedCount = Math.min(1000000, (Number(stats.solvedCount) || 0) + 1);
       dirty = true;
       if (addPracticeDay(stats)) dirty = true;
@@ -1174,6 +1252,11 @@ function recordAchievementEvent(event) {
         stats.notationSymbolsExamPassed = true;
         dirty = true;
       }
+      break;
+    }
+
+    case "practice-time": {
+      if (addPracticeDaySeconds(stats, event.seconds, Number(event.ts) || Date.now())) dirty = true;
       break;
     }
 
@@ -1313,6 +1396,10 @@ function buildAchievementIconSVG(iconKey) {
     flame: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12.4 3.8c1.5 3.1 5.1 5.2 5.1 9.5a5.5 5.5 0 1 1-11 0c0-2.5 1.3-4.6 3-6.1.1 1.7 1.1 2.7 2.2 2.9-.5-2.1-.2-4.4.7-6.3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>`,
     gem: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><polygon points="6.5,5 17.5,5 20.5,10 12,19.5 3.5,10" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><line x1="3.5" y1="10" x2="20.5" y2="10" stroke="currentColor" stroke-width="1.6"/></svg>`,
     infinity: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 8.5a3.5 3.5 0 1 0 0 7c3 0 6-7 9-7a3.5 3.5 0 1 1 0 7c-3 0-6-7-9-7Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    hourglass: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 4h10M7 20h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8 4v2.6c0 1.7 1.2 3 2.6 4.1L12 12l1.4-1.3C14.8 9.6 16 8.3 16 6.6V4M8 20v-2.6c0-1.7 1.2-3 2.6-4.1L12 12l1.4 1.3c1.4 1.1 2.6 2.4 2.6 4.1V20" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 18.2h4l-2-1.8-2 1.8Z" fill="currentColor"/></svg>`,
+    stopwatch: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13.5" r="7" stroke="currentColor" stroke-width="2"/><path d="M10 3.5h4M12 3.5v3M18 6.8l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13.5V9.6A3.9 3.9 0 0 1 15.9 13.5H12Z" fill="currentColor"/></svg>`,
+    clock: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.2" stroke="currentColor" stroke-width="2"/><path d="M12 7.2V12l3.2 2.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    clockstar: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.6 13.2A8 8 0 1 1 11 4.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M11.6 8.2V12.4l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.8 2.8l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9.9-2.1Z" fill="currentColor"/></svg>`,
     palette: `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16h1.3a2.2 2.2 0 0 0 1.6-3.7c-.7-.8-.2-2 .8-2H17a3 3 0 0 0 3-3A7.3 7.3 0 0 0 12 4Z" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="11" r="1.2" fill="currentColor"/><circle cx="11.5" cy="8.2" r="1.2" fill="currentColor"/><circle cx="15.2" cy="9.4" r="1.2" fill="currentColor"/></svg>`
   };
   return icons[iconKey] || icons.note;
@@ -1544,7 +1631,7 @@ function renderSpaceAchievementsCollection() {
               <div class="ach-nextup-body">
                 <div class="ach-nextup-head">
                   <span class="ach-nextup-title">${escapeHtml(copy.title)}</span>
-                  <span class="ach-item-ratio">${val}/${item.target}</span>
+                  ${item.hideProgressValue ? "" : `<span class="ach-item-ratio">${val}/${item.target}</span>`}
                 </div>
                 <div class="ach-item-bar"><span style="width:${itemPct}%"></span></div>
               </div>
@@ -1625,7 +1712,7 @@ function renderSpaceAchievementsCollection() {
           ${showProgress ? `
             <div class="ach-item-progress">
               <div class="ach-item-bar"><span style="width:${progressPct}%"></span></div>
-              <span class="ach-item-ratio">${currentVal}/${item.target}</span>
+              ${item.hideProgressValue ? "" : `<span class="ach-item-ratio">${currentVal}/${item.target}</span>`}
             </div>
           ` : ""}
           ${rewardTitle ? `

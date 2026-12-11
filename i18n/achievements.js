@@ -859,6 +859,78 @@ const ACHIEVEMENTS_I18N = {
       ar: "تدرّبت مع Lauscher في 50 يوماً مختلفاً إجمالاً."
     }
   },
+  "day-time-15": {
+    title: {
+      de: "Fokus-Viertelstunde", en: "Focused Quarter Hour", fr: "Quart d’heure concentré", es: "Cuarto de hora enfocado",
+      it: "Quarto d’ora concentrato", pl: "Skupiony kwadrans", uk: "Зосереджена чверть години", ur: "یکسو پندرہ منٹ", tr: "Odaklı Çeyrek Saat", ar: "ربع ساعة بتركيز"
+    },
+    desc: {
+      de: "An einem Tag 15 Minuten aktiv geübt.",
+      en: "Practiced actively for 15 minutes in a single day.",
+      fr: "Tu t’es entraîné activement 15 minutes en une journée.",
+      es: "Has practicado activamente 15 minutos en un solo día.",
+      it: "Ti sei allenato attivamente per 15 minuti in un solo giorno.",
+      pl: "Aktywne ćwiczenie przez 15 minut jednego dnia.",
+      uk: "Активні заняття протягом 15 хвилин за один день.",
+      ur: "ایک ہی دن میں 15 منٹ فعال مشق کی۔",
+      tr: "Tek bir günde 15 dakika aktif çalıştın.",
+      ar: "تدرّبت بنشاط لمدة 15 دقيقة في يوم واحد."
+    }
+  },
+  "day-time-30": {
+    title: {
+      de: "Halbe Stunde im Flow", en: "Half an Hour in Flow", fr: "Demi-heure dans le flow", es: "Media hora en racha",
+      it: "Mezz’ora nel flusso", pl: "Pół godziny w rytmie", uk: "Пів години в потоці", ur: "آدھا گھنٹہ روانی میں", tr: "Akışta Yarım Saat", ar: "نصف ساعة من الانسجام"
+    },
+    desc: {
+      de: "An einem Tag 30 Minuten aktiv geübt.",
+      en: "Practiced actively for 30 minutes in a single day.",
+      fr: "Tu t’es entraîné activement 30 minutes en une journée.",
+      es: "Has practicado activamente 30 minutos en un solo día.",
+      it: "Ti sei allenato attivamente per 30 minuti in un solo giorno.",
+      pl: "Aktywne ćwiczenie przez 30 minut jednego dnia.",
+      uk: "Активні заняття протягом 30 хвилин за один день.",
+      ur: "ایک ہی دن میں 30 منٹ فعال مشق کی۔",
+      tr: "Tek bir günde 30 dakika aktif çalıştın.",
+      ar: "تدرّبت بنشاط لمدة 30 دقيقة في يوم واحد."
+    }
+  },
+  "day-time-60": {
+    title: {
+      de: "Volle Übestunde", en: "Full Practice Hour", fr: "Heure complète", es: "Hora completa",
+      it: "Ora piena di pratica", pl: "Pełna godzina ćwiczeń", uk: "Повна година практики", ur: "مکمل مشقی گھنٹہ", tr: "Tam Bir Çalışma Saati", ar: "ساعة تدريب كاملة"
+    },
+    desc: {
+      de: "An einem Tag eine ganze Stunde aktiv geübt.",
+      en: "Practiced actively for a full hour in a single day.",
+      fr: "Tu t’es entraîné activement une heure entière en une journée.",
+      es: "Has practicado activamente una hora entera en un solo día.",
+      it: "Ti sei allenato attivamente per un’ora intera in un solo giorno.",
+      pl: "Aktywne ćwiczenie przez pełną godzinę jednego dnia.",
+      uk: "Активні заняття протягом цілої години за один день.",
+      ur: "ایک ہی دن میں پورا ایک گھنٹہ فعال مشق کی۔",
+      tr: "Tek bir günde tam bir saat aktif çalıştın.",
+      ar: "تدرّبت بنشاط لمدة ساعة كاملة في يوم واحد."
+    }
+  },
+  "day-time-120": {
+    title: {
+      de: "Klang-Marathon", en: "Sound Marathon", fr: "Marathon sonore", es: "Maratón sonoro",
+      it: "Maratona sonora", pl: "Dźwiękowy maraton", uk: "Звуковий марафон", ur: "صوتی میراتھن", tr: "Ses Maratonu", ar: "ماراثون الأصوات"
+    },
+    desc: {
+      de: "An einem Tag zwei Stunden aktiv geübt.",
+      en: "Practiced actively for two hours in a single day.",
+      fr: "Tu t’es entraîné activement deux heures en une journée.",
+      es: "Has practicado activamente dos horas en un solo día.",
+      it: "Ti sei allenato attivamente per due ore in un solo giorno.",
+      pl: "Aktywne ćwiczenie przez dwie godziny jednego dnia.",
+      uk: "Активні заняття протягом двох годин за один день.",
+      ur: "ایک ہی دن میں دو گھنٹے فعال مشق کی۔",
+      tr: "Tek bir günde iki saat aktif çalıştın.",
+      ar: "تدرّبت بنشاط لمدة ساعتين في يوم واحد."
+    }
+  },
   "solved-50": {
     title: {
       de: "Warmgespielt", en: "Warmed Up", fr: "Bien lancé", es: "En marcha",

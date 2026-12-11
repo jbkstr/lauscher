@@ -4,7 +4,11 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- **Four new milestones for practice time**: practising actively for 15 minutes, 30 minutes, one hour or two hours in a single day.
+
 **Improved**
+- **Practice overview calendar is more honest**: how strongly a day is coloured now depends on how long you actively practised, not on how many tasks you solved. Quick tasks no longer fill a day in a few minutes – a fully green day now takes a solid practice session. Time only counts while you are actually working in an exercise, an exam or the warm-up; breaks and an app left open in the background don't count. Older days without time data are coloured by a much stricter task count.
 - **Sing-along tip opens like the other pills**: tapping “Sing along” in an exercise now opens its tip right below the pill row with the same short fade as the tempo, help and key pills, instead of jumping from inside the card to above the stage. The exercise no longer shifts while it opens or closes, the pill shows the same open/close arrow, and a tap elsewhere or another pill closes it. The automatic introduction appears in the same place.
 
 ## 0.42.0-beta (Build 58) – 2026-12-11

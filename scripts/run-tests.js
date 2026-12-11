@@ -655,6 +655,66 @@ runTest("Übungstage: Ringpuffer, Sortierung & Aufgaben pro Tag", () => {
   appState.profile = profileBackup;
 });
 
+runTest("Übe-Überblick: aktive Übezeit mit Pausen-Deckel, strenge Kalender-Stufen & Zeit-Meilensteine", () => {
+  const profileBackup = appState.profile;
+  const viewBackup = appState.currentView;
+  try {
+    appState.profile = sb.createDefaultProfile();
+    const noon = new Date();
+    noon.setHours(12, 0, 0, 0);
+    const base = noon.getTime();
+    const key = sb.getLocalDateKey(base);
+    // Ausgangslage: keine laufende Übe-Phase
+    appState.currentView = "home";
+    sb.endPracticeTimePhase(base - 1000);
+
+    appState.currentView = "exercise";
+    sb.notePracticeTimeActivity(base);                     // Phase beginnt
+    sb.notePracticeTimeActivity(base + 20000);             // +20 s
+    sb.notePracticeTimeActivity(base + 20000 + 10 * 60000); // 10 Min. Pause → nur 45 s
+    sb.endPracticeTimePhase(base + 20000 + 10 * 60000 + 5000); // +5 s bis zum Verlassen
+    const stats = appState.profile.achievements.stats;
+    assert.equal(stats.practiceDaySeconds[key], 70, "Pausen zählen höchstens 45 s");
+
+    // Außerhalb der Übe-Ansichten zählt nichts
+    appState.currentView = "metronome";
+    sb.notePracticeTimeActivity(base + 15 * 60000);
+    sb.notePracticeTimeActivity(base + 15 * 60000 + 30000);
+    assert.equal(stats.practiceDaySeconds[key], 70);
+
+    // Kalender-Stufen: Zeit (mittel ab 10, voll ab 20 Min.), ältere Tage nur mit Aufgabenzahl streng
+    assert.equal(sb.getPracticeDayLevel(9 * 60, 500), 1, "viele schnelle Aufgaben machen den Tag nicht voll");
+    assert.equal(sb.getPracticeDayLevel(10 * 60, 0), 2);
+    assert.equal(sb.getPracticeDayLevel(20 * 60, 0), 3);
+    assert.equal(sb.getPracticeDayLevel(0, 59), 1);
+    assert.equal(sb.getPracticeDayLevel(0, 60), 2);
+    assert.equal(sb.getPracticeDayLevel(0, 120), 3);
+
+    // Zeit-Meilensteine hängen am längsten Tag
+    sb.recordAchievementEvent({ type: "practice-time", seconds: 15 * 60, ts: base });
+    const unlocked = appState.profile.achievements.unlocked;
+    assert.ok(unlocked["day-time-15"], "15 Minuten an einem Tag");
+    assert.ok(!unlocked["day-time-30"]);
+    assert.equal(stats.bestPracticeDaySeconds, 15 * 60 + 70);
+    // Die gemessenen Minuten erscheinen nirgends als Zahl (nur Balken)
+    const timeItems = getLex("ACHIEVEMENTS_CATALOG").filter(item => item.id.startsWith("day-time-"));
+    assert.equal(timeItems.length, 4);
+    assert.ok(timeItems.every(item => item.hideProgressValue === true), "Zeit-Meilensteine ohne Zahl im Fortschritt");
+
+    // Sanitizer: Tageswerte gerundet & begrenzt, Bestwert bleibt auch ohne Tageseintrag erhalten
+    const clean = sb.sanitizeAchievementsData({ stats: {
+      practiceDaySeconds: { "2025-01-01": 90.6, "x": 5, "2025-01-02": 0, "2025-01-03": 999999 },
+      bestPracticeDaySeconds: 4000
+    } }).stats;
+    assert.deepEqual({ ...clean.practiceDaySeconds }, { "2025-01-01": 91, "2025-01-03": 86400 });
+    assert.equal(clean.bestPracticeDaySeconds, 86400);
+    assert.equal(sb.sanitizeAchievementsData({ stats: { bestPracticeDaySeconds: 4000 } }).stats.bestPracticeDaySeconds, 4000);
+  } finally {
+    appState.profile = profileBackup;
+    appState.currentView = viewBackup;
+  }
+});
+
 runTest("Stand pro Stufe: Schlüssel passend zu den Stufen-Knöpfen, zählen & sichern", () => {
   appState.exam = null;
   const profileBackup = appState.profile;
@@ -1442,7 +1502,7 @@ runTest("Meilensteine: Katalog, 10-Sprachen-Parität, Bonus-Themes & Titel", () 
   const uiI18n = getLex("ACHIEVEMENTS_UI_I18N");
   const langs = ["de", "en", "fr", "es", "it", "pl", "uk", "ur", "tr", "ar"];
 
-  assert.equal(catalog.length, 50, "Erwartet 50 Meilensteine im Katalog");
+  assert.equal(catalog.length, 54, "Erwartet 54 Meilensteine im Katalog");
   assert.equal(bonusThemes.length, 4, "Erwartet 4 Bonus-Themes");
 
   const seenIds = new Set();

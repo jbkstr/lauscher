@@ -1873,6 +1873,10 @@ function getDefaultExerciseBpm(mode = state?.settings?.mode) {
 
 function switchView(targetView, options = {}) {
   const prevView = state.currentView;
+  // Aktive Übezeit (js/practice-insights.js): Übe-Phase beim Verlassen einer Übe-Ansicht abschließen
+  if (prevView !== targetView && typeof endPracticeTimePhase === "function") {
+    endPracticeTimePhase();
+  }
   if (typeof state.listenOnly === "object" && state.listenOnly.active && (targetView !== "exercise" || prevView !== "exercise")) {
     setListenOnlyMode(false, { keepPlayback: true });
   }
@@ -1936,6 +1940,9 @@ function switchView(targetView, options = {}) {
     cancelNotationChordAdvance(state.currentExercise);
   }
   state.currentView = targetView;
+  if (prevView !== targetView && typeof notePracticeTimeActivity === "function") {
+    notePracticeTimeActivity();
+  }
   if (targetView === "exercise" || targetView === "warmup") {
     markPracticeStarted();
   }

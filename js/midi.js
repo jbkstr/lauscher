@@ -1026,6 +1026,7 @@ function dispatchMidiNoteOn(midi, velocity, deviceName) {
   }
 
   const view = state?.currentView;
+  if (typeof notePracticeTimeActivity === "function") notePracticeTimeActivity();
 
   // 1) Freies Spiel / Klang-Labor
   if (view === "freeplay") {
