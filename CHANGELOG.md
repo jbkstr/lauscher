@@ -9,6 +9,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 **Improved**
 - The success rings around a right answer now always have soft, rounded corners, including around piano keys, so they no longer look boxy.
+- **New app icon**: a raccoon ear in a layered paper-cut look – dark navy with a furry base, a cream rim and a coral inner ear – on a soft sage background. It replaces the old icon everywhere: on the home screen (Android, iOS, installed web app), as the browser tab icon, in the About window and on the privacy, terms and licenses pages. On Android it is a full adaptive icon, including a monochrome version for themed icons.
 
 ## 0.40.0-beta (Build 56) – 2026-12-10
 

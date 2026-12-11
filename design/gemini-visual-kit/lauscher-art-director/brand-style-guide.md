@@ -115,7 +115,7 @@ Frühere, einfache Accessoires aus der App (können als Mini-Looks wiederkommen)
 
 ### 4.1 App-Icon (bleibt unverändert)
 
-Abstrakte, schräg gestellte **Ohr-Form** im Flat-Design: dunkler Navy-Blob (`#243545`) mit geschwungenem Koralle-Strich (`#FF6A52`) als Ohrmuschel auf Salbeigrün (`#B1C4B5`). Keine Konturen, kein Text. Das Icon ist bewusst **anders** als das Maskottchen (flach statt Aquarell). Die Koralle der Waschbär-Ohren verbindet beides.
+Schräg gestelltes **Waschbär-Ohr im Papierschnitt-Stil** (seit Dezember 2026): dunkle Navy-Ohrform (`#243545`) mit fransigem Fell am Ansatz, darin ein cremefarbener Rand (`#F2E2C9`) und eine gestufte Koralle-Ohrmuschel (`#FF6A52`), mit weichem Schatten auf einem hellen Salbei-Verlauf (`#C8D6C9` → `#A0B7A5`, Mitte etwa `#B1C4B5`). Keine Konturen, kein Text. Das Icon ist bewusst **anders** als das Maskottchen (geschichtetes Papier statt Aquarell). Die Koralle der Waschbär-Ohren verbindet beides.
 
 ### 4.2 App-Farben
 

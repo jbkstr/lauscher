@@ -414,6 +414,21 @@ EOF
   fi
 fi
 
+# App-Icon (adaptiv + Legacy, erzeugt von scripts/build-app-icons.py) ins Android-Projekt übernehmen.
+# Gleichnamige Icons in anderem Format (z. B. .png aus Android Studio) vorher entfernen, sonst meldet Gradle doppelte Ressourcen.
+LAUNCHER_SRC="$REPO_ROOT/design/android-launcher"
+ANDROID_MAIN_DIR="$TARGET_DIR/android/app/src/main"
+if [ -d "$LAUNCHER_SRC/res" ] && [ -d "$ANDROID_MAIN_DIR/res" ]; then
+  for SRC_DIR in "$LAUNCHER_SRC"/res/mipmap-*; do
+    DEST_DIR="$ANDROID_MAIN_DIR/res/$(basename "$SRC_DIR")"
+    mkdir -p "$DEST_DIR"
+    rm -f "$DEST_DIR"/ic_launcher*.png "$DEST_DIR"/ic_launcher*.webp "$DEST_DIR"/ic_launcher*.xml
+    cp "$SRC_DIR"/* "$DEST_DIR/"
+  done
+  cp "$LAUNCHER_SRC/ic_launcher-playstore.png" "$ANDROID_MAIN_DIR/ic_launcher-playstore.png"
+  echo "  → App-Icon (adaptiv, Legacy, Play Store) übernommen"
+fi
+
 echo "4/4 • Synchronisiere Capacitor → Android …"
 npx cap sync android
 

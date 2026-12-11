@@ -17183,7 +17183,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .about-app-icon {
   width: 100%;
   height: 100%;
-  background: #B1C4B5 url("icons/app-icon.jpg") center / cover no-repeat;
+  background: #B5C8B9 url("icons/app-icon.jpg") center / cover no-repeat;
   border-radius: 23%;
   clip-path: url(#lauscherSquircle);
 }
