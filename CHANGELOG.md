@@ -2,6 +2,21 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.44.0-beta (Build 61) – 2026-12-13
+
+**Added**
+- **Icons for every instrument in Knowledge**: each instrument card across all eight Instruments chapters now carries its own clear app-style icon tile – from violin, cello and bassoon to harpsichord, harp, oud, marimba, analog/FM synths and ensembles.
+- **Pitch-range bars & family comparison charts**: bowed strings, woodwinds, brass, keyboards and plucked instruments now show each instrument’s range on a shared 88-key piano scale, plus a family overview chart right at the top and a short “How to spot it by ear” tip on every card.
+- **Expanded instrument chapters & listening comparisons**: added new entries across the Instruments tab – Recorder & Pan Flute, Viola da Gamba & Electric Violin, dedicated Fender Rhodes and Hammond B3 & Clavinet cards, Accordion & Bandoneon, standalone Concert Harp, Ukulele/Mandolin/Banjo, World Plucked Strings (Oud, Sitar & Koto), Mallet Percussion (Marimba, Xylophone, Vibraphone & Glockenspiel), Audio Effects (Reverb, Delay, Chorus, Drive) and Choir & Vocal Ensembles (SATB) – plus playable A/B comparisons in the deep-dive boxes (e.g. A4 across flute/oboe/clarinet/sax, C major across piano/harpsichord/organ/Rhodes, brass mutes, string techniques, nylon vs. steel, clean vs. overdrive, dry vs. reverb/delay) and direct links to matching Lauscher tools and ear-training categories, in all 10 languages.
+- **Multi-instrument ensemble & percussion demos**: orchestral, string-quartet, big-band, pop/rock-band, SATB choir and rhythm-section demos now layer multiple instruments together; Cajón, Djembe/Timpani and Rhythm Section cards now have their own playable grooves.
+
+**Improved**
+- **Redesigned Instruments hub icons**: completely redrew the Bowed Strings (violin + bow) and Plucked Strings & Guitars (acoustic guitar) icons and moved all Instruments hub icons into the unified Lauscher icon set.
+- **More authentic instrument sounds**: unsampled instruments now use dedicated timbres (airy flute, wooden recorder, nasal double-reed oboe, hollow odd-harmonic clarinet, bassoon, saxophone, plucked pizzicato, trombone slide glissando, harpsichord, pipe organ, Rhodes, Hammond, musette accordion, concert harp, ukulele, banjo, oud, marimba, vibraphone, 808 sub-bass, FM bell and resonant synth filter sweep).
+
+**Fixed**
+- **Clean legato playback without mud or distortion**: melodic instrument demos now play cleanly in legato instead of stacking overlapping notes on top of each other, and demo bus levels and chord/arpeggio headroom were balanced to eliminate distortion in low-register and multi-note examples.
+
 ## 0.43.1-beta (Build 60) – 2026-12-13
 
 **Added**

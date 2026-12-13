@@ -6378,6 +6378,184 @@ button.practice-cal-day {
   overflow-wrap: break-word;
 }
 
+/* Instrumentenkunde: Kopfzeile mit App-Stil-Icon-Kachel, Tonumfang-Grafik & Hör-Tipp */
+.inst-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.78rem;
+}
+
+.inst-card-head-text {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.inst-card-head-text .k-card-top-row {
+  margin: 0;
+}
+
+.inst-icon-tile {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icon-ink);
+}
+
+.inst-icon-tile.tone-sage { background: var(--sage); }
+.inst-icon-tile.tone-peach { background: var(--peach); }
+.inst-icon-tile.tone-lilac { background: var(--lilac); }
+
+.inst-icon-tile svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.inst-range-viz {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  margin: 0.05rem 0 0.2rem;
+}
+
+.inst-range-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--tint-subtle-soft);
+  overflow: hidden;
+}
+
+.inst-range-mid-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: var(--raccoon-mid);
+  opacity: 0.42;
+  z-index: 1;
+}
+
+.inst-range-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  z-index: 2;
+}
+
+.inst-range-fill.tone-sage { background: var(--sage-strong); }
+.inst-range-fill.tone-peach { background: var(--peach-strong); }
+.inst-range-fill.tone-lilac { background: var(--lilac-strong); }
+
+.inst-range-scale {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  opacity: 0.85;
+  padding: 0 0.1rem;
+}
+
+.inst-ear-tip {
+  background: var(--tint-subtle-soft);
+  border-inline-start: 3px solid var(--sage-strong);
+  border-radius: 10px;
+  padding: 0.48rem 0.68rem;
+  font-size: 0.8rem;
+  line-height: 1.44;
+  color: var(--raccoon-dark);
+}
+
+.inst-ear-tip strong {
+  color: var(--sage-strong);
+}
+
+.inst-family-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.46rem;
+  background: var(--tint-subtle-soft);
+  border-radius: 12px;
+  padding: 0.72rem 0.8rem;
+  margin-top: 0.25rem;
+}
+
+.inst-family-chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem;
+  font-size: 0.76rem;
+  color: var(--raccoon-dark);
+}
+
+.inst-family-axis {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+}
+
+.inst-family-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.inst-family-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.inst-family-mini-icon {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inst-family-mini-icon.tone-sage { background: var(--sage-soft); color: var(--sage-strong); }
+.inst-family-mini-icon.tone-peach { background: var(--peach-soft); color: var(--peach-strong); }
+.inst-family-mini-icon.tone-lilac { background: var(--lilac-soft); color: var(--lilac-strong); }
+
+.inst-family-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  overflow-wrap: break-word;
+  line-height: 1.2;
+}
+
+.inst-family-row .inst-range-track {
+  background: var(--surface-white);
+}
+
+.inst-links-card .k-btn-row {
+  margin-top: 0.1rem;
+}
+
+@media (max-width: 390px) {
+  .inst-family-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 0.42rem;
+  }
+}
+
 /* ==========================================
    STARTUP SPLASH ANIMATION (LAUSCHEBÄR LOGO)
    ========================================== */

@@ -24,7 +24,14 @@ const KNOWLEDGE_REF_TRAIN_CATEGORY = {
   vocals: "warmup",
   "sing-and-play": "warmup",
   intonation: { category: "interval", sectionId: "intonation" },
-  production: "production"
+  production: "production",
+  strings: { category: "interval", sectionId: "intonation" },
+  woodwinds: "melody",
+  brass: "interval",
+  keyboards: "chords",
+  plucked: "chords",
+  electronic: "production",
+  ensembles: "production"
 };
 
 // Artikel → Übungskategorie

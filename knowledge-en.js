@@ -2760,10 +2760,11 @@ function renderRhythmReferenceHTML_EN() {
 const RHYTHM_INSTRUMENTS_DATA_EN = [
   {
     category: "drumset",
-    tag: "Drum Kit • Low End Anchor",
+    tag: "Drum Kit • Low-End Anchor",
     tagClass: "tag-peach",
     name: "Bass Drum / Kick",
     role: "Weight & chest punch (Low band ~50–120 Hz)",
+    earTip: "Deep, dry chest thump on the heavy beats — locking together with the bass to form the bottom end.",
     desc: "The largest drum in the kit, played with a foot pedal. Anchors heavy beats (usually 1 & 3, or a steady four-on-the-floor pulse in dance music) and locks tightly with the bass guitar.",
     rhythmKey: "inst-kick",
     btnLabel: "Hear Kick Pulse"
@@ -2774,6 +2775,7 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-peach",
     name: "Snare Drum",
     role: "Crisp accent on Beats 2 & 4",
+    earTip: "Short, whipping wire crack right in the middle of the mix — giving nearly every pop and rock beat its backbone.",
     desc: "Stranded metal snare wires stretched across the bottom head buzz against the shell on impact, creating that sharp pop/rock crack, subtle ghost notes, and tight rolls.",
     rhythmKey: "inst-snare",
     btnLabel: "Hear Snare & Roll"
@@ -2784,6 +2786,7 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-peach",
     name: "Hi-Hat & Cymbals (Ride / Crash)",
     role: "Fine timekeeping & section cues",
+    earTip: "Silvery, bright shimmer right at the top of the spectrum — tight and crisp when closed, broad and splashy when open.",
     desc: "Two foot-controlled cymbals (hi-hat) tick flowing eighth or sixteenth subdivisions. A large ride cymbal carries shimmering jazz swing, while crash cymbals ignite chorus downbeats.",
     rhythmKey: "inst-hat",
     btnLabel: "Hear Hi-Hat Subdivision"
@@ -2794,6 +2797,7 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-peach",
     name: "Toms (Rack & Floor Toms)",
     role: "Transitions, fills & tumbling rolls",
+    earTip: "Round, hollow drum hits with no snare buzz, cascading down in pitched steps from high to low.",
     desc: "Graded drums without snare wires beneath them. Tuned from high to low, they cascade down in pitch to link verses into choruses.",
     rhythmKey: "inst-toms",
     btnLabel: "Hear Tom Fill"
@@ -2804,7 +2808,10 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-lilac",
     name: "Cajón (Box Drum)",
     role: "Portable acoustic mini-kit",
-    desc: "A wooden box drum from Peru you sit on: striking near the center produces deep kick-like thump, while tapping the top edge snaps internal snare wires."
+    earTip: "Alternating between a warm, woody bass thump in the center and a dry wooden snare slap near the top edge.",
+    desc: "A wooden box drum from Peru you sit on: striking near the center produces deep kick-like thump, while tapping the top edge snaps internal snare wires.",
+    rhythmKey: "inst-cajon",
+    btnLabel: "Hear Cajón Groove"
   },
   {
     category: "world",
@@ -2812,6 +2819,7 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-lilac",
     name: "Congas & Bongos",
     role: "Rolling grooves & crisp embellishments",
+    earTip: "Warm, clearly pitched hand-played pairs — rolling and organic rather than metallic.",
     desc: "Tall paired Afro-Cuban hand drums. Congas carry singing, rolling tumbao grooves while smaller bongos sparkle above with sharp high accents.",
     rhythmKey: "inst-conga",
     btnLabel: "Hear Conga Tumbao"
@@ -2822,7 +2830,23 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-lilac",
     name: "Djembe, Darbuka & Timpani",
     role: "Whisper to thunder dynamics",
-    desc: "Goblet drums like the West African djembe combine subby bass tones with cracking slaps. In symphony orchestras, pedal-tuned timpani add unmistakable definite pitch to thunderous rhythms."
+    earTip: "Whipping high slaps alongside a rich low boom; on timpani you can even hear a clear, definite musical pitch.",
+    desc: "Goblet drums like the West African djembe combine subby bass tones with cracking slaps. In symphony orchestras, pedal-tuned timpani add unmistakable definite pitch to thunderous rhythms.",
+    rhythmKey: "inst-djembe-timpani",
+    btnLabel: "Hear Djembe & Timpani"
+  },
+  {
+    category: "world",
+    tag: "Mallet Percussion • Melodic",
+    tagClass: "tag-lilac",
+    name: "Marimba, Xylophone, Vibraphone & Glockenspiel",
+    role: "Rhythm with full melody & chords",
+    earTip: "Marimba sounds warm, woody, and short; vibraphone shimmers softly and metallically with a floating motor tremolo.",
+    desc: "Wooden or metal bars arranged like a piano keyboard above resonator tubes. <strong>Marimba</strong> (deep, warm) and <strong>xylophone</strong> (bright, dry) are made of hardwood; <strong>vibraphone</strong> (with sustain pedal &amp; motor vibrato, beloved in jazz) and <strong>glockenspiel</strong> are made of metal.",
+    demos: [
+      { label: "Marimba (Wood Arpeggio)", style: "marimba", notes: "C4,E4,G4,B4,C5,G4,E4,C4", dur: 0.55, step: 155, articulation: "arpeggio" },
+      { label: "Vibraphone (Jazz Shimmer)", style: "vibraphone", notes: "F4,A4,C5,E5,G5", dur: 1.55, step: 170, articulation: "arpeggio" }
+    ]
   },
   {
     category: "small",
@@ -2830,6 +2854,7 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-sage",
     name: "Claves & Woodblock",
     role: "Laser-sharp timing compass",
+    earTip: "Ultra-dry, high wooden click with zero tail that slices straight through even the loudest horn sections.",
     desc: "Two resonant hardwood sticks clicked together. Despite fitting in one hand, their bright crack cuts through an entire big band — forming the 3–2 Son Clave backbone of salsa and Latin groove.",
     rhythmKey: "inst-clave",
     btnLabel: "Hear 3–2 Son Clave"
@@ -2840,6 +2865,7 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-sage",
     name: "Shaker, Maracas & Tambourine",
     role: "Forward momentum & airy texture",
+    earTip: "Steady, fine-grained rustle in the upper frequencies that keeps the pulse gliding effortlessly forward.",
     desc: "Bead-filled shakers weave continuous sixteenth-note ripples that bridge kick and snare hits, injecting instant drive even into slow tracks.",
     rhythmKey: "inst-shaker",
     btnLabel: "Hear Shaker Layer"
@@ -2850,6 +2876,7 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-sage",
     name: "Cowbell, Agogô & Triangle",
     role: "Piercing offbeats & bright accents",
+    earTip: "Bright, slightly damped metallic strike with an unmistakable resonant ring that pops right out of the mix.",
     desc: "High-cut metallic voices loved across funk, disco, and Latin hooks — including the two-toned call-and-response of agogô bells.",
     rhythmKey: "inst-cowbell",
     btnLabel: "Hear Cowbell Riff"
@@ -2860,7 +2887,10 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     tagClass: "tag-sage",
     name: "Bass Guitar, Upright Bass & Rhythm Guitar",
     role: "The bridge between rhythm & harmony",
-    desc: "Groove isn’t only for drummers! Kick drum and bass lock together as the Rhythm Section’s engine, while crisp muted strums on guitar or clavinet act just like pitched percussion."
+    earTip: "Low bass notes lock straight onto the kick drum, while crisp guitar chords on Beats 2 & 4 act like a second snare.",
+    desc: "Groove isn’t only for drummers! Kick drum and bass lock together as the Rhythm Section’s engine, while crisp muted strums on guitar or clavinet act just like pitched percussion.",
+    ensembleKey: "ens-rhythm-section",
+    btnLabel: "Hear Rhythm Section Together"
   }
 ];
 
@@ -3032,7 +3062,7 @@ function renderVocalsReferenceHTML_EN() {
 const INSTRUMENT_MODULES_DATA_EN = {
   strings: {
     title: "Bowed Strings",
-    subtitle: "Physics of the bow, the orchestral string family & articulations",
+    subtitle: "Physics of the bow, orchestral string family, ranges & articulations",
     intro: {
       tag: "Physics & Craft",
       tagClass: "tag-peach",
@@ -3048,10 +3078,11 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "G3 – A7",
         tuning: "Tuned in 5ths: G3 – D4 – A4 – E5",
         role: "Lead melody, sparkle & agile virtuosity",
+        earTip: "Radiant, singing, and agile in the highest string register; rapid runs speak with feather-light ease.",
         desc: "The highest, fastest member of the family. Orchestras divide violins into Violin I (often soaring on high melodies) and Violin II (inner voices and harmony). Short, light strings respond cleanly to lightning-fast passages.",
         demos: [
-          { label: "Violin Bowed (Arco)", style: "strings", notes: "G4,D5,A5,E6", dur: 1.0, step: 340 },
-          { label: "Violin Plucked (Pizzicato)", style: "pizzicato", notes: "G4,B4,D5,G5", dur: 0.75, step: 220 }
+          { label: "Violin Bowed (Legato)", style: "violin", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 310, articulation: "legato" },
+          { label: "Violin Plucked (Pizzicato)", style: "pizzicato", notes: "G4,B4,D5,G5,D5,B4", dur: 0.45, step: 210 }
         ]
       },
       {
@@ -3061,9 +3092,10 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "C3 – E6",
         tuning: "Tuned in 5ths: C3 – G3 – D4 – A4",
         role: "Inner harmonic warmth & smoky counterlines",
+        earTip: "Softer, more velvety, and slightly more veiled and melancholic than the violin — the warm middle link.",
         desc: "Pitched a 5th lower than the violin and traditionally written in <em>alto clef</em>. Its body is slightly smaller than ideal physics would call for its low range — giving the viola its signature dusky, velvety, expressive tone.",
         demos: [
-          { label: "Hear Viola Register", style: "strings", notes: "C3,G3,D4,A4", dur: 1.05, step: 360 }
+          { label: "Viola (Velvety Legato)", style: "viola", notes: "C3,E3,G3,A3,G3,D4", dur: 1.0, step: 350, articulation: "legato" }
         ]
       },
       {
@@ -3073,9 +3105,10 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "C2 – A5",
         tuning: "Tuned in 5ths: C2 – G2 – D3 – A3",
         role: "Rich foundation & lyrical solo melodies",
+        earTip: "Uncannily close to the human singing voice — deep, resonant, and earthy down low; warm and passionate up high.",
         desc: "One full octave below the viola and remarkably close to the human vocal range. Its low strings supply deep warmth while its top A string sings aching, baritone-to-tenor solos.",
         demos: [
-          { label: "Hear Cello Range (C2–A3)", style: "strings", notes: "C2,G2,D3,A3", dur: 1.15, step: 380 }
+          { label: "Cello Cantilena (Legato)", style: "cello", notes: "C2,G2,E3,D3,C3,G3", dur: 1.05, step: 370, articulation: "legato" }
         ]
       },
       {
@@ -3085,27 +3118,47 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "E1 (or C1 w/ extension) – G4",
         tuning: "Tuned in 4ths: E1 – A1 – D2 – G2",
         role: "Orchestral bass & jazz walking bass",
+        earTip: "Deep, earthy growl under the bow, or a round, woody pulse when plucked in a jazz walking bassline.",
         desc: "Tuned <em>in 4ths</em> rather than 5ths to keep finger stretches playable, sounding <strong>one octave lower</strong> than written. Bowed slowly it gives orchestras vast depth; plucked pizzicato it drives jazz and acoustic swing.",
         demos: [
-          { label: "Double Bass Arco (Orchestral)", style: "strings", notes: "E1,A1,D2,G2", dur: 1.25, step: 420 },
-          { label: "Jazz Walking Bass (Pizzicato)", style: "pizzicato", notes: "C2,E2,G2,A2,Bb2,A2,G2,E2", dur: 0.7, step: 280 }
+          { label: "Double Bass Arco (Orchestral)", style: "contrabass", notes: "E1,A1,D2,G2", dur: 1.05, step: 420, articulation: "legato" },
+          { label: "Jazz Walking Bass (Pizzicato)", style: "pizzicato", notes: "C2,E2,G2,A2,Bb2,A2,G2,E2", dur: 0.42, step: 270 }
+        ]
+      },
+      {
+        name: "Viola da Gamba, Hardanger Fiddle & Electric Violin",
+        tag: "Historical, Folk & Electric",
+        tagClass: "tag-sage",
+        range: "D2 – E7 (depending on build)",
+        tuning: "Gamba: 6–7 fretted strings • Electric Violin: same as violin",
+        role: "Early music, Nordic folk tradition & live rock/pop",
+        earTip: "Gambas sound silvery, intimate, and delicate; Hardanger sympathetic strings add a shimmering halo; electric violins take effects like an electric guitar.",
+        desc: "Before the modern violin family, <em>viols (violas da gamba)</em> with 6–7 gut strings and tied frets ruled Renaissance and Baroque music. In Norway, the <em>Hardanger fiddle</em> enriches its voice with resonating sympathetic strings. Modern <em>electric violins</em> and <em>electric cellos</em> drop the hollow body for pickups plus reverb, delay, or overdrive.",
+        demos: [
+          { label: "Hear Ethereal Harmonics", style: "strings-harmonics", notes: "E5,B5,E6", dur: 1.25, step: 440, articulation: "legato" }
         ]
       }
     ],
     extraBox: {
-      heading: "Key String Articulations to Recognize by Ear",
+      heading: "Key String Articulations in Direct Listening Comparison",
       facts: [
         { title: "Arco vs. Pizzicato", text: "<em>Arco</em> means bowed smoothly for sustained lines; <em>pizzicato</em> means plucked with a finger for short, warm percussive notes." },
         { title: "Spiccato & Martelé", text: "<em>Spiccato</em> bounces the bow lightly off the string for sparkling agility; <em>martelé</em> attacks sharply with crisp bite." },
         { title: "Tremolo & Sul Ponticello", text: "Rapid back-and-forth bow strokes create shivering suspense (classic film tension). Bowing right by the bridge (<em>sul ponticello</em>) turns glassy and ghostly." },
         { title: "Harmonics & Con Sordino", text: "Touching the string lightly at node points isolates eerie, bell-like overtones. Clipping a mute (<em>con sordino</em>) onto the bridge veils the tone into silk." }
+      ],
+      demos: [
+        { label: "Arco (Bowed)", style: "violin", notes: "D4,F#4,A4,D5", dur: 0.9, step: 300, articulation: "legato" },
+        { label: "Spiccato (Bouncing)", style: "violin", notes: "D4,F#4,A4,D5,A4,F#4", dur: 0.4, step: 190, articulation: "staccato" },
+        { label: "Tremolo (Suspense)", style: "strings", notes: "D4,F4,A4", dur: 1.6, step: 0, articulation: "tremolo" },
+        { label: "Con Sordino (Muted)", style: "strings-sordino", notes: "D4,F#4,A4,D5", dur: 0.95, step: 320, articulation: "legato" }
       ]
     }
   },
 
   woodwinds: {
     title: "Woodwinds",
-    subtitle: "Air reeds, single & double reeds, and why the brassy sax belongs here",
+    subtitle: "Air reeds, single & double reeds, tone colors & saxophone",
     intro: {
       tag: "Air-Column Acoustics",
       tagClass: "tag-sage",
@@ -3121,9 +3174,23 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "C4 – D7 (Piccolo D5 – C8)",
         tuning: "Concert Pitch in C (Piccolo +1 octave)",
         role: "Silvery top lines, trills & birdsong color",
+        earTip: "Airy, pure, silvery tone with a soft breath halo and almost no harsh edge — cleaner than any reed instrument.",
         desc: "Your breath splits against the embouchure hole edge, oscillating rapidly in and out. Low notes sound breathy and sine-pure, while the third octave cuts cleanly with silvery brilliance. Tiny piccolos regularly top the entire orchestra.",
         demos: [
-          { label: "Flute (Lyrical Phrase)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.9, step: 260 }
+          { label: "Flute (Lyrical Legato)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 290, articulation: "legato" }
+        ]
+      },
+      {
+        name: "Recorder & Pan Flute",
+        tag: "Fipple & Vessel Flutes",
+        tagClass: "tag-sage",
+        range: "C4 – D7 (Soprano to Bass Recorder)",
+        tuning: "Usually C (Soprano/Tenor) or F (Alto/Bass)",
+        role: "Baroque chamber music, folk & early learning",
+        earTip: "Direct, purely woody, and straight without vibrato — crisper than a concert flute with a gentle breath puff on attack.",
+        desc: "In a <em>recorder</em>, a fixed wooden block (fipple) channels the airstream directly across a sharp labium edge. A complete recorder consort spans from tiny sopranino to human-sized sub-bass. On a <em>pan flute</em>, each pitch has its own tube of distinct length.",
+        demos: [
+          { label: "Recorder (Clear Wood Tone)", style: "recorder", notes: "C5,D5,E5,G5,E5,C5", dur: 0.85, step: 260, articulation: "legato" }
         ]
       },
       {
@@ -3133,9 +3200,10 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "Bb3 – A6 (English Horn in F)",
         tuning: "Oboe in C • Gives Tuning A4",
         role: "Orchestral pitch anchor & poignant solos",
+        earTip: "Instantly recognizable by its focused, slightly nasal, soulful core that slices cleanly through the whole orchestra.",
         desc: "Two wafer-thin bound cane blades vibrate against each other inside a slim conical bore, producing an intense, overtone-rich, plaintive singing tone. Because its pitch barely drifts with breath changes, the whole symphony tunes to the <strong>oboe’s A4</strong>. Its larger alto cousin, the English horn, has a pear-shaped bell built for melancholic solos.",
         demos: [
-          { label: "Oboe Timbre (Double Reed)", style: "reed", notes: "A4,C5,E5,D5,C5,A4", dur: 0.95, step: 310 }
+          { label: "Oboe (Double-Reed Legato)", style: "oboe", notes: "A4,C5,E5,D5,C5,A4", dur: 0.95, step: 330, articulation: "legato" }
         ]
       },
       {
@@ -3145,9 +3213,10 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "D3 – Bb6 (Bass Clarinet down to Bb1)",
         tuning: "Usually in Bb or A (transposing)",
         role: "Velvety low warmth to fiery jazz & klezmer",
+        earTip: "Velvety, hollow, and woody down low (mostly odd harmonics), turning clear, round, and nimble up high.",
         desc: "One cane reed beats against a rigid mouthpiece on a cylindrical bore. Acoustic quirk: it behaves like a closed-end pipe! So its dark <em>chalumeau</em> register favors odd harmonics only — and when overblowing, it leaps a <strong>12th (octave + 5th)</strong> instead of a standard octave.",
         demos: [
-          { label: "Clarinet Register (Low → High)", style: "reed", notes: "D3,F3,A3,C4,E4,A4", dur: 0.9, step: 280 }
+          { label: "Clarinet (Chalumeau → Bright)", style: "clarinet", notes: "D3,F3,A3,C4,E4,A4", dur: 0.95, step: 300, articulation: "legato" }
         ]
       },
       {
@@ -3157,9 +3226,11 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "Bb1 – E5 (Contra down to Bb0)",
         tuning: "Concert Pitch in C (folded U-tube)",
         role: "Dry staccato bass & singing baritone tenor",
-        desc: "Over 8 feet (2.6 m) of conical wooden tubing folded into a U-bend. Tongued short in the basement it sounds crisp and witty; played legato in mid-register it sings warmly like a human baritone.",
+        earTip: "Dry, crisp, and mischievous when tongued short; warm and woody like a melancholic baritone when played legato.",
+        desc: "Nearly 2.6 m (8.5 feet) of conical wooden tubing folded into a U-bend. Tongued short in the basement it sounds crisp and witty; played legato in mid-register it sings warmly like a human baritone. The contrabassoon reaches down to sub-contra Bb0.",
         demos: [
-          { label: "Bassoon Low Register", style: "reed", notes: "Bb1,F2,Bb2,D3,F3", dur: 1.0, step: 330 }
+          { label: "Bassoon Staccato (Dry)", style: "bassoon", notes: "Bb1,F2,Bb2,D3,F3,D3", dur: 0.5, step: 240, articulation: "staccato" },
+          { label: "Bassoon Legato (Tenor)", style: "bassoon", notes: "F2,A2,C3,D3,C3", dur: 0.95, step: 340, articulation: "legato" }
         ]
       },
       {
@@ -3169,24 +3240,32 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "Db2 to F6 sounding (across sizes)",
         tuning: "Alternating Eb (Alto/Bari) & Bb (Sop/Tenor)",
         role: "Jazz, big band, funk, soul & pop leads",
+        earTip: "Warmer and punchier than clarinet, rounder than oboe — with an unmistakable vocal bite.",
         desc: "Invented around 1840 by Adolphe Sax as an acoustic hybrid: pairing the clarinet’s easy single reed with an oboe-like wide conical flare cast in brass. It overblows normally at the octave, cuts like brass with woodwind agility, and bends fluidly from whisper subtone to gritty growl.",
         demos: [
-          { label: "Tenor/Alto Sax Character", style: "reed", notes: "C4,Eb4,F4,F#4,G4,Bb4", dur: 0.9, step: 250 }
+          { label: "Alto/Tenor Sax (Blues Phrase)", style: "sax", notes: "C4,Eb4,F4,F#4,G4,Bb4", dur: 0.95, step: 270, articulation: "legato" }
         ]
       }
     ],
     extraBox: {
-      heading: "Quick Guide to Transposing Winds",
+      heading: "Timbre Comparison & Transposing Winds",
       facts: [
+        { title: "Same Pitch A4, Four Different Worlds", text: "Hear the exact same pitch <strong>A4 (440 Hz)</strong> back to back below: the <em>flute</em> stays airy and pure, the <em>oboe</em> is focused and nasal, the <em>clarinet</em> round and hollow, and the <em>saxophone</em> warm and punchy." },
         { title: "Why Are Winds Written in Bb, Eb, or F?", text: "So a saxophonist switching between Alto and Baritone — or clarinetist switching horns — keeps identical fingerings! Play a written <em>C</em> on a Bb trumpet or tenor sax, and concert pitch <em>Bb</em> sounds (one whole step lower)." },
         { title: "Orchestral Color Blending", text: "Unlike the unified string family, every woodwind has a bold harmonic fingerprint — orchestrators love blending them: Flute + Oboe merges shimmer with core; Clarinet + Horn creates molten velvet." }
+      ],
+      demos: [
+        { label: "Flute on A4", style: "flute", notes: "A4", dur: 1.35, step: 0 },
+        { label: "Oboe on A4 (Tuning Pitch)", style: "oboe", notes: "A4", dur: 1.35, step: 0 },
+        { label: "Clarinet on A4", style: "clarinet", notes: "A4", dur: 1.35, step: 0 },
+        { label: "Saxophone on A4", style: "sax", notes: "A4", dur: 1.35, step: 0 }
       ]
     }
   },
 
   brass: {
     title: "Brass",
-    subtitle: "Harmonic series, valves, slides & classic brass mutes",
+    subtitle: "Harmonic series, valves, slides & mutes in listening comparison",
     intro: {
       tag: "Lip Vibration",
       tagClass: "tag-lilac",
@@ -3202,9 +3281,11 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "E3 – C6 (sounding)",
         tuning: "Most commonly in Bb or C",
         role: "Fanfare shine, big-band lead & radiant melodies",
+        earTip: "The trumpet shines bright, sharp, and heraldic; on the very same notes the flugelhorn sounds noticeably softer, darker, and more velvety.",
         desc: "About two-thirds of a trumpet’s tubing stays tightly cylindrical before flaring out — making loud notes bright, biting, and electric. The twin-sister <em>flugelhorn</em> tapers wider from end to end, wrapping the exact same notes in dark, warm jazz ballad velvet.",
         demos: [
-          { label: "Trumpet Fanfare (Harmonic Triad)", style: "brass", notes: "C4,G4,C5,E5", dur: 0.95, step: 290 }
+          { label: "Trumpet Fanfare (Bright)", style: "trumpet", notes: "C4,G4,C5,E5", dur: 0.95, step: 290, articulation: "legato" },
+          { label: "Flugelhorn (Soft & Dark)", style: "flugelhorn", notes: "C4,G4,C5,E5", dur: 1.0, step: 340, articulation: "legato" }
         ]
       },
       {
@@ -3214,9 +3295,10 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "B1 – F5 (sounding)",
         tuning: "F / Bb Double Horn",
         role: "Epic film themes & seamless orchestral glue",
-        desc: "Evolved from coiled ~12-foot hunting horns. Playing high up inside its harmonic series gives the French horn a noble, glowing roundness that glues woodwinds and heavy brass together. Placing the right hand inside the bell shades the tone dark or unleashes brassy <em>stopped/cuivré</em> snarl.",
+        earTip: "Expansive, noble, and round with a soft bloom on attack — glowing like gold between the woodwinds and brass.",
+        desc: "Evolved from coiled ~3.7 m (12-foot) hunting horns. Playing high up inside its harmonic series gives the French horn a noble, glowing roundness that glues woodwinds and heavy brass together. Placing the right hand inside the bell shades the tone dark or unleashes brassy <em>stopped/cuivré</em> snarl.",
         demos: [
-          { label: "Horn Call (5ths & Warmth)", style: "brass", notes: "F3,C4,F4,A4", dur: 1.15, step: 380 }
+          { label: "Horn Call (5th & 3rd)", style: "horn", notes: "F3,C4,F4,A4", dur: 1.05, step: 380, articulation: "legato" }
         ]
       },
       {
@@ -3226,9 +3308,11 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "E2 – F5 (to B1 with F-trigger)",
         tuning: "Non-transposing concert pitch (Bb fundamental)",
         role: "Rich chord pads, smooth glissando & jazz punch",
+        earTip: "Bold, clear low-mid brass — and unmistakable the moment a seamless slide glissando glides from pitch to pitch.",
         desc: "Instead of valves, a smooth U-slide lengthens the cylindrical tube across 7 half-step positions. Players can micro-adjust intonation purely by ear and execute unmistakable stepless <strong>glissandi</strong>.",
         demos: [
-          { label: "Trombone Voicing (Low-Mid Brass)", style: "brass", notes: "Bb2,F3,Bb3,D4", dur: 1.05, step: 320 }
+          { label: "Trombone (Low-Mid Brass)", style: "trombone", notes: "Bb2,F3,Bb3,D4", dur: 1.0, step: 330, articulation: "legato" },
+          { label: "Trombone Glissando (Slide)", style: "trombone-gliss", notes: "F3,Bb3", dur: 1.2, step: 520 }
         ]
       },
       {
@@ -3238,31 +3322,37 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "D1 – F4 (Contrabass Tuba down to Bb0)",
         tuning: "Built in F, Eb, C, or Bb",
         role: "Majestic sub weight & buttery low harmonies",
-        desc: "Nearly 18 feet of gently flaring wide conical brass yields an astonishingly warm, round, plush foundation without harsh metallic rasp. In concert bands, tuba and singing <em>euphonium</em> form the velvety bottom end.",
+        earTip: "Full, round, and velvety-deep without sharp buzz — cradling the entire brass section like a plush cushion.",
+        desc: "Over 5 to nearly 6 m of gently flaring wide conical brass yields an astonishingly warm, round, plush foundation without harsh metallic rasp. In concert bands, tuba and singing <em>euphonium</em> form the velvety bottom end.",
         demos: [
-          { label: "Tuba Foundation (Octave + 5th)", style: "brass", notes: "F1,C2,F2", dur: 1.25, step: 420 }
+          { label: "Tuba Foundation (Octave + 5th)", style: "tuba", notes: "F1,C2,F2", dur: 1.05, step: 420, articulation: "legato" }
         ]
       }
     ],
     extraBox: {
-      heading: "Transforming Brass With Classic Mutes",
+      heading: "Transforming Brass With Mutes in Listening Comparison",
       facts: [
         { title: "Straight Mute", text: "Cone-shaped aluminum or fiber mute: trims lows and turns trumpet/trombone bright, metallic, and razor-edged (jazz & film scores)." },
         { title: "Harmon (Wah-Wah) Mute", text: "Made iconic by Miles Davis: seals the bell tightly with only a small center stem open — intimate, buzzy, and waving a hand over the stem creates the classic “wah-wah” vocal cry." },
         { title: "Cup Mute & Plunger", text: "A cup mute rounds off glare into smoky softness; big-band players literally make horns “talk” by opening and closing a rubber <em>plunger</em> over the bell." }
+      ],
+      demos: [
+        { label: "Open Trumpet", style: "trumpet", notes: "G4,C5,E5,G5", dur: 0.95, step: 280, articulation: "legato" },
+        { label: "Straight Mute (Pointed)", style: "brass-mute", notes: "G4,C5,E5,G5", dur: 0.95, step: 280, articulation: "legato" },
+        { label: "Harmon / Wah-Wah Mute", style: "brass-wah", notes: "G4,Bb4,C5,G4", dur: 1.05, step: 340, articulation: "legato" }
       ]
     }
   },
 
   keyboards: {
     title: "Keyboard Instruments",
-    subtitle: "Hammers, plucked quills, organ pipes & electromechanical legends",
+    subtitle: "Hammers, plucked quills, organ pipes, electromechanics & bellows",
     intro: {
       tag: "Polyphonic Powerhouses",
       tagClass: "tag-peach",
       chip: "Shared Key Interface",
-      heading: "One Layout — Four Completely Different Sound Engines",
-      body: "Piano, harpsichord, pipe organ, and Fender Rhodes all share the same intuitive 12-key octave layout (7 white, 5 black), letting two hands cover bass, rich harmony, and melody at once. Yet what happens behind the key couldn’t be more distinct physically."
+      heading: "One Keyboard — Completely Different Sound Worlds",
+      body: "Piano, harpsichord, pipe organ, Fender Rhodes, and accordion all share the same intuitive 12-key octave layout (7 white, 5 black), letting one player cover bass, full chords, and melody at once. Yet what happens under the hood when you press a key differs like night and day physically."
     },
     items: [
       {
@@ -3272,9 +3362,10 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "A0 – C8 (88 Keys • 27.5 – 4,186 Hz)",
         tuning: "12-TET with stretch tuning (~230 strings)",
         role: "Universal workhorse of classical, jazz, pop & songwriting",
+        earTip: "Clear, dynamic hammer attack followed by a long, natural decay — wildly expressive from whisper-soft to thunderous.",
         desc: "Felt-tipped hammers <strong>strike</strong> high-tension steel strings (up to 3 unison strings per note!) and rebound instantly so strings ring freely. Pressing the right <em>sustain pedal</em> lifts every damper simultaneously, letting unplayed strings shimmer in sympathetic resonance.",
         demos: [
-          { label: "Grand Piano (Pedal Arpeggio)", style: "piano", notes: "C3,G3,E4,G4,B4,D5", dur: 1.2, step: 220 }
+          { label: "Grand Piano (Pedal Arpeggio)", style: "piano", notes: "C3,G3,E4,G4,B4,D5", dur: 1.25, step: 210, articulation: "arpeggio" }
         ]
       },
       {
@@ -3284,9 +3375,10 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "F1 – F6",
         tuning: "Often historical temperaments (Werckmeister / Vallotti)",
         role: "Baroque basso continuo & crisp silvery attack",
+        earTip: "Metallic, silvery, rapid pluck with a short decay and barely any volume change — unmistakably Baroque.",
         desc: "Rather than hammers, a tiny plectrum (traditionally crow quill, now Delrin) <strong>plucks</strong> the string at key press. Finger force barely changes loudness — contrast comes from pulling register stops (4', 8', couplers) and thinning or thickening chords. Rich in bright upper harmonics.",
         demos: [
-          { label: "Harpsichord Pluck", style: "cembalo", notes: "D4,F4,A4,D5,C#5,D5", dur: 0.9, step: 210 }
+          { label: "Harpsichord Silver Pluck", style: "cembalo", notes: "D4,F4,A4,D5,C#5,D5", dur: 0.72, step: 195, articulation: "arpeggio" }
         ]
       },
       {
@@ -3296,30 +3388,70 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "Sub-bass 16'/32' (< 16 Hz!) up to 1' mixtures",
         tuning: "Flue & Reed Pipes by Footage",
         role: "Monumental polyphony with endless sustain",
-        desc: "Pressing keys and pedals opens valves feeding pressurized air into hundreds or thousands of metal and wood pipes. <em>Flue pipes</em> whistle like giant recorders; <em>reed pipes</em> snarl like brass horns. A note holds at steady full volume until the instant your finger lifts!",
+        earTip: "The note never fades after attack — it fills the room at steady full strength until you lift the key.",
+        desc: "Pressing keys and pedals opens valves feeding pressurized air into hundreds or thousands of metal and wood pipes. <em>Flue pipes</em> whistle like giant recorders; <em>reed pipes</em> snarl like clarinets or trumpets. A note holds at steady full volume until the instant your finger lifts!",
         demos: [
           { label: "Pipe Organ (Full Registration)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2.0, step: 0 }
         ]
       },
       {
-        name: "Stage Icons: Fender Rhodes, Hammond B3 & Stage Piano",
-        tag: "Electromechanical Legends",
-        tagClass: "tag-sage",
-        range: "73–88 Keys / Drawbar Control",
-        tuning: "Pickups, Tonewheels & Modeling",
-        role: "Jazz, funk, soul, gospel, rock & modern pop",
-        desc: "The <strong>Fender Rhodes</strong> strikes resonant metal tines with hammers right over magnetic guitar-style pickups — bell-like, warm, and neo-soul magic. The <strong>Clavinet</strong> taps strings mechanically for razor-sharp funk bite. The <strong>Hammond B3</strong> sums 9 <em>drawbars</em> of spinning electromagnetic tonewheels through a swirling <em>Leslie speaker</em>.",
+        name: "Fender Rhodes & Stage Piano",
+        tag: "Electromechanical Metal Tines",
+        tagClass: "tag-peach",
+        range: "73 to 88 Keys (E1 – E7)",
+        tuning: "Metal tines above magnetic pickups",
+        role: "Jazz, neo-soul, pop ballads & lo-fi",
+        earTip: "Bell-like, warm attack (like a delicate metal chime) over a soft fundamental, often swimming in gentle tremolo.",
+        desc: "The legendary <strong>Fender Rhodes</strong> strikes real metal tuning tines with felt/rubber hammers right over magnetic guitar-style pickups. Played softly it glows crystal-velvety; hit harder it unlocks that classic warm “bark”. Modern stage pianos recreate Rhodes, Wurlitzer, and grand pianos in portable form.",
         demos: [
-          { label: "Drawbar Organ Voicing", style: "organ", notes: "G3,B3,D4,F4", dur: 1.5, step: 0 },
-          { label: "Warm Electric Piano Voicing", style: "piano", notes: "F3,A3,C4,E4,G4", dur: 1.6, step: 140 }
+          { label: "Fender Rhodes (Neo-Soul Voicing)", style: "rhodes", notes: "F3,A3,C4,E4,G4", dur: 1.75, step: 110, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "Hammond B3 & Clavinet",
+        tag: "Tonewheels, Drawbars & Funk Icons",
+        tagClass: "tag-sage",
+        range: "2 Manuals + Bass Pedals (C2 – C7)",
+        tuning: "9 Drawbars + Rotary Leslie Cabinet",
+        role: "Gospel, soul, jazz trio, funk & classic rock",
+        earTip: "Crisp percussive key click on onset, creamy organ harmonics, and swirling Leslie cabinet shimmer.",
+        desc: "The <strong>Hammond B3</strong> blends sine waves generated electromagnetically by spinning tonewheels via 9 <em>drawbars</em> (in organ footages!) and sends them through a rotating <em>Leslie speaker</em>. The electromechanical <strong>Clavinet</strong> strikes real strings with rubber pads — Stevie Wonder’s unmistakable funk weapon.",
+        demos: [
+          { label: "Hammond Drawbars (Jazz Voicing)", style: "hammond", notes: "G3,B3,D4,F4,A4", dur: 1.65, step: 0 }
+        ]
+      },
+      {
+        name: "Accordion & Bandoneon",
+        tag: "Free Reeds + Bellows",
+        tagClass: "tag-lilac",
+        range: "F3 – A6 (Treble + Bass Button Manual)",
+        tuning: "Free-reed ranks (often detuned for musette shimmer)",
+        role: "Tango, chanson, world music, folk & contemporary classical",
+        earTip: "Warm, breathing bellows tone with a delicate beating shimmer (tremolo) between slightly detuned reed ranks.",
+        desc: "Pulling and pushing the <em>bellows</em> drives air past dozens of tiny metal free reeds. Just like bowed strings, the player can swell a note while holding it (crescendo on a sustained pitch!). The Argentine <em>bandoneon</em> carries the poignant voice of tango.",
+        demos: [
+          { label: "Accordion (Musette Melody)", style: "accordion", notes: "A3,C4,E4,A4,G4,E4", dur: 0.9, step: 270, articulation: "legato" }
         ]
       }
-    ]
+    ],
+    extraBox: {
+      heading: "One Key, Four Physical Worlds in Direct Comparison",
+      facts: [
+        { title: "The Envelope Makes All the Difference", text: "Hear the exact same C major chord on all four instruments below: <em>piano</em> strikes and decays slowly, <em>harpsichord</em> plucks bright and short, <em>organ</em> sustains endlessly, and <em>Rhodes</em> rings bell-soft." },
+        { title: "Dynamics via Fingers vs. Air", text: "On piano and Rhodes, key velocity controls volume directly. On harpsichord and pipe organ, stops alter fullness, while on accordion bellows pressure shapes every phrase." }
+      ],
+      demos: [
+        { label: "Piano (C Major)", style: "piano", notes: "C4,E4,G4", dur: 1.5, step: 0 },
+        { label: "Harpsichord (C Major)", style: "cembalo", notes: "C4,E4,G4", dur: 1.2, step: 0 },
+        { label: "Organ (C Major)", style: "organ", notes: "C4,E4,G4", dur: 1.6, step: 0 },
+        { label: "Rhodes (C Major)", style: "rhodes", notes: "C4,E4,G4", dur: 1.6, step: 0 }
+      ]
+    }
   },
 
   plucked: {
     title: "Plucked Strings & Guitars",
-    subtitle: "Nylon, steel, magnetic pickups, electric bass & concert harp",
+    subtitle: "Nylon, steel, pickups, electric bass, harp & world plucked strings",
     intro: {
       tag: "Plucked Impulse",
       tagClass: "tag-sage",
@@ -3335,9 +3467,11 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "E2 – B5 (sounding • written +1 octave)",
         tuning: "Standard: E2 – A2 – D3 – G3 – B3 – E4",
         role: "Strumming, fingerpicking, flamenco & songwriting",
+        earTip: "Nylon sounds soft, round, and woody; steel strings sparkle noticeably brighter, longer, and more metallic.",
         desc: "Nylon-strung <em>classical guitars</em> charm with mellow warmth, clear polyphonic separation, and soft touch. <em>Steel-string acoustics</em> carry higher tension, slicing cleanly through dense mixes with sparkling, shimmering chord strums.",
         demos: [
-          { label: "Acoustic Guitar Arpeggio", style: "guitar", notes: "E2,B2,E3,G#3,B3,E4", dur: 1.3, step: 170 }
+          { label: "Classical Guitar (Nylon, Warm)", style: "nylon", notes: "E2,B2,E3,G#3,B3,E4", dur: 1.3, step: 165, articulation: "arpeggio" },
+          { label: "Steel-String Acoustic (Bright)", style: "guitar", notes: "E2,B2,E3,G#3,B3,E4", dur: 1.3, step: 165, articulation: "arpeggio" }
         ]
       },
       {
@@ -3347,9 +3481,11 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "E2 – E6 (plus bends & harmonics)",
         tuning: "E – A – D – G – B – E (plus drop tunings)",
         role: "Funk riffs, chimey cleans, crunch & singing leads",
-        desc: "A solid-body electric guitar makes almost no acoustic room sound on its own: wire coils (<em>pickups</em>) translate vibrating steel strings into electric current. <strong>Single coils</strong> (Strat/Tele) sound snappy and glassy; twin-coil <strong>humbuckers</strong> (Les Paul) kill hum and pump thick creamy mids — brought to life by tube amps, overdrive saturation, delay, and reverb.",
+        earTip: "Clean, it chimes crystal-clear and direct; with overdrive or distortion, dense harmonics turn notes into singing rock riffs.",
+        desc: "A solid-body electric guitar makes almost no acoustic room sound on its own: wire coils (<em>pickups</em>) translate vibrating steel strings into electric current. <strong>Single coils</strong> (Strat/Tele) sound snappy and glassy; twin-coil <strong>humbuckers</strong> (Les Paul) kill hum and pump thick creamy mids — brought to life by amps, overdrive, and effects.",
         demos: [
-          { label: "Clean Electric Chord Voicing", style: "guitar", notes: "A2,D3,G3,C4,E4", dur: 1.4, step: 140 }
+          { label: "Electric Guitar Clean (Quartal Voicing)", style: "eguitar-clean", notes: "A2,D3,G3,C4,E4", dur: 1.35, step: 120, articulation: "arpeggio" },
+          { label: "Electric Guitar Overdrive (Rock Riff)", style: "eguitar-overdrive", notes: "E2,G2,A2,E2,G2,B2,A2", dur: 0.55, step: 220, articulation: "legato" }
         ]
       },
       {
@@ -3359,29 +3495,69 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "E1 (or B0 on 5-string) – G4",
         tuning: "E1 – A1 – D2 – G2",
         role: "Groove anchor with drums, harmonic bottom across styles",
+        earTip: "Firm, defined low attack one octave beneath the guitar — fusing rhythm and chord roots into one anchor.",
         desc: "Pitched an octave beneath guitar and tuned like an upright bass — yet fitted with frets for dead-on intonation. Finger-plucked it glows round and fat; picked it bites cleanly through rock mixes; <strong>slap &amp; pop</strong> (thumb thump + plucked snap) ignites funk; and <em>fretless bass</em> glides with liquid vocal vibrato.",
         demos: [
-          { label: "Electric Bass Groove (Octave & 5th)", style: "ebass", notes: "E1,E1,G1,A1,B1,E2", dur: 0.75, step: 260 }
+          { label: "Electric Bass Groove (Octave & 5th)", style: "ebass", notes: "E1,E1,G1,A1,B1,E2", dur: 0.65, step: 260, articulation: "legato" }
         ]
       },
       {
-        name: "Concert Harp, Mandolin, Banjo & Ukulele",
-        tag: "Distinctive Plucked Voices",
+        name: "Concert Harp (Double-Action Pedal Harp)",
+        tag: "47 Strings & 7 Double Pedals",
         tagClass: "tag-peach",
-        range: "Harp: Cb1 – Gb7 (47 Strings)",
-        tuning: "Harp: Diatonic w/ 7 double-action pedals",
-        role: "Luminous glissandos, folk textures & acoustic sparkle",
-        desc: "Each of a concert harp’s 47 strings corresponds to one scale note (red for C, blue/black for F); seven foot pedals shift all octaves flat, natural, or sharp in an instant. Elsewhere, double-strung <em>mandolin</em>, drum-head <em>banjo</em>, and breezy <em>ukulele</em> color roots, bluegrass, and indie pop.",
+        range: "Cb1 – Gb7 (over 6.5 octaves)",
+        tuning: "Diatonic (red = C, blue/black = F)",
+        role: "Shimmering glissandos, arpeggios & orchestral glow",
+        earTip: "Weightless, bell-like flowing ripple with a long ring — unmistakable in sweeping harp glissandos.",
+        desc: "Each of a concert harp’s 47 strings corresponds to one diatonic scale degree. Seven foot pedals with three notches each (♭, ♮, ♯) instantly retune every octave of a letter name mechanically — allowing a shimmering glissando across every string in one single chord.",
         demos: [
-          { label: "Harp-Like Cascading Arpeggio", style: "guitar", notes: "C3,D3,E3,G3,A3,C4,D4,E4,G4", dur: 0.9, step: 110 }
+          { label: "Harp Glissando (Pentatonic)", style: "harp", notes: "C3,D3,E3,G3,A3,C4,D4,E4,G4", dur: 1.15, step: 115, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "Ukulele, Mandolin & Banjo",
+        tag: "Compact Folk & Acoustic Colors",
+        tagClass: "tag-sage",
+        range: "C4 – A6 (depending on instrument)",
+        tuning: "Ukulele: G4–C4–E4–A4 • Mandolin: same as violin",
+        role: "Sunny accompaniment, bluegrass, folk & indie pop",
+        earTip: "Ukulele is light, high, and breezy; mandolin shimmers with double-course tremolo; banjo snaps brightly off its drumhead.",
+        desc: "The Hawaiian <strong>ukulele</strong> uses 4 soft nylon strings in re-entrant tuning (the top string is tuned high!). The <strong>mandolin</strong> pairs four double steel courses tuned like a violin. On a <strong>banjo</strong>, the bridge drives a taut drumhead — giving it that ultra-direct, snappy twang.",
+        demos: [
+          { label: "Ukulele (Sunny Pluck)", style: "ukulele", notes: "G4,C4,E4,A4,G4,C5", dur: 0.85, step: 150, articulation: "arpeggio" },
+          { label: "Banjo (Crisp Twang)", style: "banjo", notes: "G4,D4,G4,B4,D5,B4", dur: 0.55, step: 155, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "World Plucked Strings: Oud, Sitar & Koto",
+        tag: "Global String Traditions",
+        tagClass: "tag-lilac",
+        range: "Approx. D2 – G5 (depending on tradition)",
+        tuning: "Oud: fretless (Maqam) • Sitar: sympathetic strings",
+        role: "Arabic Maqam music, Indian Ragas & classical Japanese music",
+        earTip: "Oud sounds warm, round, and woody without frets; sitar buzzes with shimmering overtones over sympathetic strings.",
+        desc: "The fretless Arabic <strong>oud</strong> is the historical ancestor of the European lute — its smooth fingerboard unlocks quarter-tones and neutral thirds. The Indian <strong>sitar</strong> adds up to 13 sympathetic strings that weave a shimmering harmonic halo, while Japan’s <strong>koto</strong> plucks 13 long silk or nylon strings across movable bridges.",
+        demos: [
+          { label: "Oud (Warm Maqam Phrase)", style: "oud", notes: "D3,Eb3,F#3,G3,A3,G3,F#3,D3", dur: 0.85, step: 270, articulation: "legato" }
         ]
       }
-    ]
+    ],
+    extraBox: {
+      heading: "Hear Plucking Position Directly: Sul Tasto vs. Sul Ponticello",
+      facts: [
+        { title: "Sul Tasto (Over the Fingerboard)", text: "Plucking near the middle of the string emphasizes the fundamental and warm lower overtones — round, bell-like, and mellow." },
+        { title: "Sul Ponticello (Close to the Bridge)", text: "Plucking right beside the bridge excites upper harmonics — the exact same pitch turns bright, metallic, lean, and cutting." }
+      ],
+      demos: [
+        { label: "Sul Tasto (Soft Over Fingerboard)", style: "sul-tasto", notes: "E3,G3,B3,E4", dur: 1.2, step: 170, articulation: "arpeggio" },
+        { label: "Sul Ponticello (Bright at Bridge)", style: "sul-ponticello", notes: "E3,G3,B3,E4", dur: 1.2, step: 170, articulation: "arpeggio" }
+      ]
+    }
   },
 
   electronic: {
     title: "Electronic & Studio Instruments",
-    subtitle: "Synthesizer building blocks, samplers, drum machines & DAW mixing",
+    subtitle: "Synthesizer building blocks, FM, samplers, effects & DAW",
     intro: {
       tag: "Sound Design & Production",
       tagClass: "tag-sage",
@@ -3396,11 +3572,13 @@ const INSTRUMENT_MODULES_DATA_EN = {
         tagClass: "tag-sage",
         range: "Full audible range (20 Hz sub-bass to ultra highs)",
         tuning: "Volt/Octave or MIDI (including microtonal)",
-        role: "Massive basses, saw leads, lush lush analog pads",
-        desc: "The classic Minimoog architecture: <strong>1. Oscillator (VCO)</strong> generates harmonically rich raw waveforms like <em>Sawtooth</em> (all harmonics — fat & string-like), <em>Square/Pulse</em> (odd harmonics — hollow/woody), or <em>Triangle/Sine</em> (pure/sub). <strong>2. Filter (VCF)</strong> sculpts brightness via <em>Cutoff</em> and <em>Resonance</em> sweeps! <strong>3. Envelope (ADSR)</strong> shapes Attack, Decay, Sustain, and Release.",
+        role: "Massive basses, saw leads, lush analog pads",
+        earTip: "Rich, overtone-packed core that sweeps smoothly from dark and muted to radiant as the resonant filter opens and closes.",
+        desc: "The classic Minimoog architecture: <strong>1. Oscillator (VCO)</strong> generates harmonically rich raw waveforms like <em>Sawtooth</em> (all harmonics — fat &amp; string-like), <em>Square/Pulse</em> (odd harmonics — hollow/woody), or <em>Triangle/Sine</em> (pure/sub). <strong>2. Filter (VCF)</strong> sculpts brightness via <em>Cutoff</em> and <em>Resonance</em> sweeps! <strong>3. Envelope (ADSR)</strong> shapes Attack, Decay, Sustain, and Release.",
         demos: [
-          { label: "Sawtooth Synth (Harmonic Lead)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 230 },
-          { label: "Warm Analog Pad", style: "synth-pad", notes: "C3,G3,B3,D4,E4", dur: 2.3, step: 0 }
+          { label: "Sawtooth Lead (Legato)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 240, articulation: "legato" },
+          { label: "Filter Sweep (Cutoff + Resonance)", style: "synth-filter", notes: "C2,G2,C3,E3", dur: 2.2, step: 0 },
+          { label: "Warm Analog Pad", style: "synth-pad", notes: "C3,G3,B3,D4,E4", dur: 2.2, step: 0 }
         ]
       },
       {
@@ -3410,9 +3588,11 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "Clean tones to evolving cinematic textures",
         tuning: "Sample-accurate / microtunable",
         role: "’80s glass bells & electric pianos, modern bass & soundscapes",
+        earTip: "Glassy, bell-like, or metallic shimmering overtones that morph rapidly during the initial attack.",
         desc: "<strong>FM Synthesis</strong> (legendary in the Yamaha DX7) modulates one waveform’s speed at audio rate with another — creating icy metallic bells, crisp ’80s electric pianos, and rubbery slap basses with no filter. <strong>Wavetable synths</strong> glide smoothly across morphed wave frames, while <strong>Granular synths</strong> slice recordings into tiny 10–50 ms grains and re-weave shimmering clouds.",
         demos: [
-          { label: "Lush Floating Pad Voicing", style: "synth-pad", notes: "A2,E3,G3,B3,D4", dur: 2.3, step: 0 }
+          { label: "FM Bells / DX7 Character", style: "fm-bell", notes: "C5,G4,E5,B4,C5", dur: 1.25, step: 260, articulation: "arpeggio" },
+          { label: "Floating Pad Voicing", style: "synth-pad", notes: "A2,E3,G3,B3,D4", dur: 2.2, step: 0 }
         ]
       },
       {
@@ -3422,24 +3602,50 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "Full pitched range via resampling",
         tuning: "Playable chromatically via keys & pads",
         role: "Hip-hop, house, techno, pop beats & orchestral mockups",
+        earTip: "You recognize an 808 sub-bass line by its round, deep sine weight with a short kick punch right at the start.",
         desc: "A <strong>sampler</strong> captures any real-world sound — choirs, vinyl breaks, footsteps — and maps it across a keyboard (prefigured by the tape-based <em>Mellotron</em>!). Classic drum machines like the Roland <em>TR-808</em> gave us iconic synthetic snares, claps, and cowbells — and sustaining its decaying sine kick turns right into modern hip-hop and trap sub-bass melodies!",
         demos: [
-          { label: "Hear 808 Sub-Bass Line", style: "ebass", notes: "C1,C1,Eb1,G1,C2,G1", dur: 0.95, step: 310 }
+          { label: "Hear 808 Sub-Bass Line", style: "sub-808", notes: "C2,C2,Eb2,G2,C2", dur: 0.72, step: 310, articulation: "legato" }
         ]
       },
       {
-        name: "DAW, Virtual Instruments & Mixing Effects",
+        name: "Effects & Sound Shaping (Reverb, Delay, Chorus, Drive)",
+        tag: "Space, Motion & Saturation",
+        tagClass: "tag-lilac",
+        range: "After any signal — acoustic or electronic",
+        tuning: "Dry / Wet blend ratio",
+        role: "Spatial depth, rhythmic echoes & tonal color",
+        earTip: "Reverb wraps the note in a smooth room tail; delay repeats it distinctly as a rhythmic echo.",
+        desc: "Effects have become instruments in their own right: <strong>Reverb</strong> simulates real acoustic spaces from cozy rooms to vast cathedrals. <strong>Delay</strong> creates rhythmic echoes. <strong>Chorus &amp; phaser</strong> shimmer through tiny time and phase shifts, while <strong>saturation / overdrive</strong> adds warm harmonic grit.",
+        demos: [
+          { label: "Dry Signal", style: "fx-dry", notes: "A3,C4,E4,A4", dur: 1.0, step: 140, articulation: "arpeggio" },
+          { label: "+ Reverb (Space)", style: "fx-reverb", notes: "A3,C4,E4,A4", dur: 1.1, step: 140, articulation: "arpeggio" },
+          { label: "+ Delay (Echo)", style: "fx-delay", notes: "A3,C4,E4,A4", dur: 0.9, step: 160, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "DAW, Virtual Instruments & Studio Mix",
         tag: "The Modern Studio Workbench",
         tagClass: "tag-sage",
         range: "Computer-based music environment",
         tuning: "Real-time pitch & automation",
         role: "Composing, arranging, mixing & mastering",
-        desc: "A modern <em>Digital Audio Workstation (DAW)</em> packs tape decks, racks of outboard gear, and full virtual orchestras into one screen. Over <strong>MIDI</strong> you drive software synths or multi-gigabyte sample libraries, then sculpt clarity in the mix with <strong>Equalizers (EQ)</strong>, tame punch with <strong>Compressors</strong>, and build concert halls using <strong>Reverb &amp; Delay</strong>.",
+        earTip: "Great mixes feel clean and open because EQ, compression, and panning give every sound its own clear spot.",
+        desc: "A modern <em>Digital Audio Workstation (DAW)</em> packs tape decks, racks of outboard gear, and full virtual orchestras into one screen. Over <strong>MIDI</strong> you drive software synths or multi-gigabyte sample libraries, then sculpt frequency space with <strong>Equalizers (EQ)</strong>, tame peaks with <strong>Compressors</strong>, and keep songs alive with <strong>Automation</strong>.",
         demos: [
-          { label: "Synth + Sub Layer", style: "synth-saw", notes: "F2,C3,A3,E4", dur: 1.6, step: 140 }
+          { label: "Hear Warm Synth Layer", style: "synth-pad", notes: "F2,C3,A3,E4", dur: 1.9, step: 0 }
         ]
       }
-    ]
+    ],
+    extraBox: {
+      heading: "The 4 Core Building Blocks of Every Synthesizer",
+      facts: [
+        { title: "1. Oscillator (OSC)", text: "Generates the raw waveform (sine, triangle, sawtooth, square) and sets pitch and starting harmonic content." },
+        { title: "2. Filter (VCF)", text: "Sculpts brightness like a chisel: a low-pass trims highs, while <em>resonance</em> boosts the cutoff frequency." },
+        { title: "3. Envelope (ADSR)", text: "Shapes volume or filter over time: <em>Attack</em> (rise), <em>Decay</em> (drop), <em>Sustain</em> (hold level), and <em>Release</em> (fade-out)." },
+        { title: "4. LFO (Modulation)", text: "A sub-audible slow oscillator (0.1–10 Hz) that rhythmically moves pitch (vibrato), volume (tremolo), or filter cutoff." }
+      ]
+    }
   },
 
   ensembles: {
@@ -3457,13 +3663,13 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "The Symphony Orchestra (~70–100 Musicians)",
         tag: "4 Classic Families",
         tagClass: "tag-peach",
-        range: "Contrabass sub-lows to piccolo shine (16 Hz – >4 kHz)",
+        range: "Contrabass sub-lows to piccolo shine (16 Hz – > 4 kHz)",
         tuning: "Concert A4 = 440–443 Hz",
         role: "Vast dynamic sweep & orchestral color palette",
+        earTip: "A broad, sustaining string bed as the foundation, topped by distinct woodwind colors and radiant brass climaxes.",
         desc: "Why sit over 50 string players across from just 2–4 winds or brass? Because a single trumpet cuts straight through ten violins! Large string sections weave the warm sustaining <em>fabric</em>, individually voiced woodwinds sketch agile melodies, brass raises towering climaxes, and timpani &amp; percussion drive drama.",
         demos: [
-          { label: "Lush String Bed Chord", style: "strings", notes: "C2,G2,E3,C4,G4", dur: 2.0, step: 0 },
-          { label: "Brass Fanfare Layer", style: "brass", notes: "C4,G4,C5,E5", dur: 1.1, step: 240 }
+          { label: "String Bed + Brass Fanfare", ensembleKey: "ens-orchestra" }
         ]
       },
       {
@@ -3473,9 +3679,10 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "4–5 equal conversational voices",
         tuning: "Pure adaptive ensemble intonation",
         role: "Intimate interplay just like four-part SATB singing",
+        earTip: "Every single voice remains crystal-clear to follow — like an intimate conversation among four equals.",
         desc: "A classic <strong>string quartet</strong> (2 violins, viola, cello) mirrors a four-part choir cleanly: unified timbre, razor clarity, and agile counterpoint. The <strong>woodwind quintet</strong> (flute, oboe, clarinet, bassoon + French horn!) embraces the exact opposite — five contrasting voices blended smoothly together by the warm horn.",
         demos: [
-          { label: "String Quartet Arpeggio (Cello → Violin)", style: "strings", notes: "C2,G3,D4,E4", dur: 1.5, step: 260 }
+          { label: "String Quartet (4 Voices Building)", ensembleKey: "ens-quartet" }
         ]
       },
       {
@@ -3485,9 +3692,10 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "Tight jazz section writing (block voicings)",
         tuning: "Swing phrasing & call-and-response",
         role: "Driving walking bass & drums beneath stacked horns",
+        earTip: "A continuous swing pulse from ride cymbal and walking bass beneath tight, syncopated horn punches.",
         desc: "Big bands split cleanly in two: the <strong>rhythm section</strong> (drums, upright/electric bass, piano, guitar) supplies nonstop groove, swing, and changes, while the <strong>horn section</strong> (5 saxophones, 4 trombones, 4 trumpets) tosses punchy jazz voicings (like <em>Drop-2 chords</em>) back and forth in thrilling call-and-response.",
         demos: [
-          { label: "Horn Section Jazz Voicing", style: "brass", notes: "Bb2,Ab3,C4,D4,G4", dur: 1.7, step: 0 }
+          { label: "Big Band (Walking Bass + Horn Section)", ensembleKey: "ens-bigband" }
         ]
       },
       {
@@ -3497,12 +3705,34 @@ const INSTRUMENT_MODULES_DATA_EN = {
         range: "Sub-bass floor to vocal presence air",
         tuning: "Locked pocket between kick & bass",
         role: "Tight groove, memorable hooks & clear vocal spotlight",
+        earTip: "Kick and electric bass weld the floor together, snare marks 2 & 4, and keys/guitars fill the mids with space for the vocal.",
         desc: "<strong>Kick + bass guitar (or 808)</strong> lock into the sub/low pocket (40–250 Hz). <strong>Snare &amp; hi-hat</strong> snap the rhythmic frame. <strong>Guitars, keys, or synths</strong> fill warm mids (300 Hz – 3 kHz) while ducking politely back in verses to leave open breathing room for the <strong>lead vocal</strong> (1–4 kHz).",
         demos: [
-          { label: "Band Voicing (Bass + Keys)", style: "piano", notes: "A2,E3,G3,B3,C#4", dur: 1.6, step: 110 }
+          { label: "Band Groove (Drums + Bass + Piano)", ensembleKey: "ens-rockband" }
+        ]
+      },
+      {
+        name: "Choir & Vocal Ensemble (SATB)",
+        tag: "Voices as an Instrument",
+        tagClass: "tag-lilac",
+        range: "Bass E2 to Soprano C6 (SATB)",
+        tuning: "Flexible pure intonation without fixed keys",
+        role: "Seamless chord blend, text & human warmth",
+        earTip: "Seamless blend of soprano, alto, tenor, and bass — often purer and more radiant a cappella than any keyboard.",
+        desc: "A mixed choir divides like a string quartet into four ranges (<strong>soprano, alto, tenor, bass</strong>). Because human voices can adjust pitch continuously, pure thirds and fifths lock in beat-free — a ring you hear most vividly in barbershop and a cappella singing.",
+        demos: [
+          { label: "SATB Choir (Bass → Soprano)", ensembleKey: "ens-choir" }
         ]
       }
-    ]
+    ],
+    extraBox: {
+      heading: "Golden Rules for Transparent Ensemble Playing",
+      facts: [
+        { title: "Give Everyone Their Own Frequency Floor", text: "If bass, piano left hand, and trombone all play thick chords below 150 Hz at once, mud appears instantly. Great arrangements space lows, mids, and highs cleanly." },
+        { title: "Question and Answer (Call & Response)", text: "Instead of everyone playing nonstop, sections take turns: while the vocal carries the melody, horns rest — and jump in during the gaps." },
+        { title: "Stage & Stereo Depth", text: "In a concert hall, softer strings sit up front while loud brass and percussion sit in the back; in the studio, stereo panning spreads instruments left, center, and right." }
+      ]
+    }
   }
 };
 

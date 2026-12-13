@@ -115,7 +115,170 @@ const LAUSCHER_ICON_PATHS = (() => {
       `<path d="M15 3.5V19.5"/><path d="M15 19.5C18.6 18 20.5 16.3 20.5 14.4C20.5 12.6 18.6 11.8 16.8 12.8L15 13.9"/>`,
     "ref-counterpoint": `<path d="M5 8.8Q12 3.2 19 8" stroke-width="1.8"/><path d="M5 15.2Q12 20.8 19 16" stroke-width="1.8"/>` +
       nh(5, 8.8, 0.85) + nh(12, 5.85, 0.85) + nh(19, 8, 0.85) +
-      nh(5, 15.2, 0.85) + nh(12, 18.15, 0.85) + nh(19, 16, 0.85)
+      nh(5, 15.2, 0.85) + nh(12, 18.15, 0.85) + nh(19, 16, 0.85),
+
+    /* ---------- Instrumente: Familien & Einzelinstrumente ---------- */
+    // Streichinstrumente (Violine mit symmetrischer 8er-Taille, Wirbeln, Steg & Bogen)
+    "inst-strings": `<path d="M10 8.4C7.5 8.4 6 9.7 6 11.5C6 12.7 7.3 13.2 7.3 14.1C7.3 15 5.1 15.8 5.1 18C5.1 20.1 7.1 21.3 10 21.3C12.9 21.3 14.9 20.1 14.9 18C14.9 15.8 12.7 15 12.7 14.1C12.7 13.2 14 12.7 14 11.5C14 9.7 12.5 8.4 10 8.4Z"/>` +
+      `<path d="M10 2.7V13.8"/><path d="M8.3 4.4H11.7" stroke-width="1.5"/><path d="M8.3 16.4H11.7M10 18.6V21" stroke-width="1.3" opacity=".65"/>` +
+      `<path d="M19.8 3.2L17.4 20.8" stroke-width="1.8"/><path d="M18.3 5.2L16.4 19" stroke-width="1.1" opacity=".55"/>`,
+    "inst-violin": `<path d="M10 8.4C7.5 8.4 6 9.7 6 11.5C6 12.7 7.3 13.2 7.3 14.1C7.3 15 5.1 15.8 5.1 18C5.1 20.1 7.1 21.3 10 21.3C12.9 21.3 14.9 20.1 14.9 18C14.9 15.8 12.7 15 12.7 14.1C12.7 13.2 14 12.7 14 11.5C14 9.7 12.5 8.4 10 8.4Z"/>` +
+      `<path d="M10 2.7V13.8"/><path d="M8.3 4.4H11.7" stroke-width="1.5"/><path d="M8.3 16.4H11.7M10 18.6V21" stroke-width="1.3" opacity=".65"/>` +
+      `<path d="M19.8 3.2L17.4 20.8" stroke-width="1.8"/><path d="M18.3 5.2L16.4 19" stroke-width="1.1" opacity=".55"/>`,
+    "inst-viola": `<path d="M10.5 7.8C7.6 7.8 5.8 9.2 5.8 11.2C5.8 12.5 7.4 13.1 7.4 14.1C7.4 15.1 5 15.9 5 18.2C5 20.3 7.3 21.5 10.5 21.5C13.7 21.5 16 20.3 16 18.2C16 15.9 13.6 15.1 13.6 14.1C13.6 13.1 15.2 12.5 15.2 11.2C15.2 9.2 13.4 7.8 10.5 7.8Z"/>` +
+      `<path d="M10.5 2.5V13.4"/><path d="M8.7 4.1H12.3" stroke-width="1.5"/><path d="M3.5 17.5L20.5 12.5" stroke-width="1.7"/><path d="M8.8 16.2H12.2" stroke-width="1.3" opacity=".6"/>`,
+    "inst-cello": `<path d="M10.5 7.4C7.7 7.4 6 8.8 6 10.7C6 11.9 7.5 12.5 7.5 13.4C7.5 14.3 5.2 15.1 5.2 17.1C5.2 19 7.4 20 10.5 20C13.6 20 15.8 19 15.8 17.1C15.8 15.1 13.5 14.3 13.5 13.4C13.5 12.5 15 11.9 15 10.7C15 8.8 13.3 7.4 10.5 7.4Z"/>` +
+      `<path d="M10.5 2.4V12.8M10.5 20V22.2"/><path d="M8.8 3.9H12.2" stroke-width="1.5"/><path d="M8.6 15.4H12.4" stroke-width="1.3" opacity=".65"/><path d="M19.8 4.2L18 20.8" stroke-width="1.7"/>`,
+    "inst-double-bass": `<path d="M10.5 7C8.2 8.2 6.5 9.8 6.5 11.4C6.5 12.5 7.8 13 7.8 13.8C7.8 14.7 5.2 15.6 5.2 17.6C5.2 19.3 7.4 20.2 10.5 20.2C13.6 20.2 15.8 19.3 15.8 17.6C15.8 15.6 13.2 14.7 13.2 13.8C13.2 13 14.5 12.5 14.5 11.4C14.5 9.8 12.8 8.2 10.5 7Z"/>` +
+      `<path d="M10.5 2.2V13.4M10.5 20.2V22.2"/><path d="M8.5 3.4H12.5M8.8 5.1H12.2" stroke-width="1.4"/><path d="M8.4 15.8H12.6" stroke-width="1.3" opacity=".6"/><path d="M18.8 11a4.5 4.5 0 0 1 0 5.5" stroke-width="1.5" opacity=".65"/>`,
+    "inst-string-modern": `<path d="M11 2.6V21.2"/><path d="M9.2 4.2H12.8" stroke-width="1.5"/>` +
+      `<path d="M11 8.4C7 8.4 5.5 10.5 6.8 12.8C8 14.8 5 16.4 6.2 18.8C7.1 20.4 9.1 21 11 21"/>` +
+      `<path d="M11 9.5C15.5 9.8 16.5 13 13.5 15C16.2 16.8 15.2 20.2 11 20.6" stroke-width="1.6" opacity=".8"/>` +
+      `<path d="M9.2 15.8H12.8" stroke-width="1.3" opacity=".65"/><path d="M19.8 3.6L17.8 20.4" stroke-width="1.6"/>`,
+
+    // Holzblasinstrumente
+    "inst-woodwinds": `<path d="M17.2 3.2L19.6 5.6L8.2 17L9 19.6L4.4 15L7 15.8Z" stroke-width="1.8"/>` +
+      dot(14.5, 8.3, 1.1) + dot(12, 10.8, 1.1) + dot(9.5, 13.3, 1.1) +
+      `<path d="M18.4 4.4L20.4 2.4" stroke-width="1.8"/>`,
+    "inst-flute": `<path d="M2.5 14.6L21.5 9.4" stroke-width="2.4"/>` +
+      `<ellipse cx="6.2" cy="13.6" rx="1.2" ry=".75" transform="rotate(-15 6.2 13.6)" fill="currentColor" stroke="none"/>` +
+      dot(10.6, 12.4, 1.05) + dot(13.6, 11.55, 1.05) + dot(16.6, 10.75, 1.05) + dot(19.2, 10.05, 1.05) +
+      `<path d="M4.2 11.4C5 10.2 6.5 9.6 7.8 9.8" stroke-width="1.2" opacity=".55"/>`,
+    "inst-recorder": `<path d="M10.4 3.4L13.4 2.4L14.2 6L13.5 21.2H10.5L9.8 6Z" stroke-width="1.8"/>` +
+      `<path d="M10.4 7.6H13.6" stroke-width="1.3" opacity=".65"/>` +
+      dot(12, 10.6, 1.0) + dot(12, 13.4, 1.0) + dot(12, 16.2, 1.0) + dot(12, 18.8, 1.0),
+    "inst-oboe": `<path d="M12 2.2V4.6"/><path d="M10.8 4.8H13.2L14 18.2L15.4 21.2H8.6L10 18.2Z" stroke-width="1.8"/>` +
+      dot(12, 8.6, 1.0) + dot(12, 11.8, 1.0) + dot(12, 15, 1.0) +
+      `<path d="M9.6 18.2H14.4" stroke-width="1.2" opacity=".6"/>`,
+    "inst-clarinet": `<path d="M10.6 2.8L13.4 4.2V6.2H10.6Z"/><path d="M10.6 6.2H13.4V17.4L15.8 21.2H8.2L10.6 17.4Z" stroke-width="1.8"/>` +
+      dot(12, 9.2, 1.05) + dot(12, 12.2, 1.05) + dot(12, 15.2, 1.05),
+    "inst-bassoon": `<path d="M8.5 3.4V18.8A2.8 2.8 0 0 0 14.1 18.8V7.2H8.5"/><path d="M11.3 7.2V19.2" stroke-width="1.2" opacity=".55"/>` +
+      `<path d="M14.1 7.2C15.8 4.4 18.6 4.4 20 6.2"/>` + dot(9.9, 11.4, 0.95) + dot(9.9, 14.4, 0.95) + dot(12.7, 13, 0.95),
+    "inst-saxophone": `<path d="M5.2 3.8H8.6L10.4 6.2V16.8A3.2 3.2 0 0 0 16.8 16.8V13.2L19.6 11.4L14 11.4L16.8 13.2"/>` +
+      `<path d="M10.4 10H12.4M10.4 13.2H12.4M10.4 16H12.4" stroke-width="1.4" opacity=".7"/>`,
+
+    // Blechblasinstrumente
+    "inst-brass": `<path d="M2.5 11.5H15.2L20.8 7.4V16.6L15.2 12.5"/>` +
+      `<path d="M6.4 12.5V15.4A1.8 1.8 0 0 0 8.2 17.2H12.8A1.8 1.8 0 0 0 14.6 15.4V12.5"/>` +
+      `<path d="M8.6 8.3V11.5M10.8 8.3V11.5M13 8.3V11.5" stroke-width="1.6"/><path d="M2.5 9.8V13.2" stroke-width="1.8"/>`,
+    "inst-trumpet": `<path d="M2.5 11.5H15.2L20.8 7.4V16.6L15.2 12.5"/>` +
+      `<path d="M6.4 12.5V15.4A1.8 1.8 0 0 0 8.2 17.2H12.8A1.8 1.8 0 0 0 14.6 15.4V12.5"/>` +
+      `<path d="M8.6 8.3V11.5M10.8 8.3V11.5M13 8.3V11.5" stroke-width="1.6"/><path d="M2.5 9.8V13.2" stroke-width="1.8"/>`,
+    "inst-french-horn": `<circle cx="10.2" cy="11.2" r="5.5"/><path d="M3.2 7.2L6.2 8.2"/><path d="M14.6 14.5C16.2 15.8 18 16.5 21.2 16.2L18.2 21.2C16.6 19 15.2 17.4 13.4 15.8"/>` +
+      dot(8.4, 11.2, 0.95) + dot(10.3, 11.2, 0.95) + dot(12.2, 11.2, 0.95),
+    "inst-trombone": `<path d="M3 9.5H13.5L17.8 6.4V12.6L13.5 9.5"/>` +
+      `<path d="M7.5 9.5V15.4H20A1.6 1.6 0 0 0 20 12.2H9.8"/>` +
+      `<path d="M3 8V11" stroke-width="1.8"/>`,
+    "inst-tuba": `<path d="M8.5 3.6H17.5L15.2 8.2H10.8Z"/><path d="M10.8 8.2V16.8A3.8 3.8 0 0 1 5.6 17.6A3.6 3.6 0 0 1 5.6 11.4H10.8"/>` +
+      `<path d="M15.2 8.2V16.2A4.4 4.4 0 0 1 10.8 20.6H9.2"/><path d="M13 11.4H15.2M13 13.8H15.2" stroke-width="1.5" opacity=".7"/><path d="M5.6 14.5H3.2" stroke-width="1.6"/>`,
+
+    // Tasteninstrumente
+    "inst-grand-piano": `<path d="M4 18.8V5.2A2 2 0 0 1 6 3.2H11.5C15.2 3.2 16 6.2 16.8 8.6C17.5 10.8 20 11.2 20 14.2V18.8Z"/>` +
+      `<path d="M4 15H20"/><path d="M7.2 15V18.6M10.4 15V18.6M13.6 15V18.6M16.8 15V18.6" stroke-width="1.3" opacity=".65"/>`,
+    "inst-harpsichord": `<path d="M4 19V4.5A1.5 1.5 0 0 1 5.5 3H10.5L19.5 11.2V19Z"/>` +
+      `<path d="M4 14.6H19.5M4 16.8H19.5" stroke-width="1.4"/><path d="M7.5 14.6V19M11.5 14.6V19M15.5 14.6V19" stroke-width="1.2" opacity=".6"/>`,
+    "inst-pipe-organ": `<path d="M4.5 15V5.5M8.2 15V3.5M12 15V7M15.8 15V3.5M19.5 15V5.5"/>` +
+      `<path d="M3 15H21V20H3Z"/><path d="M6.6 15V20M10.2 15V20M13.8 15V20M17.4 15V20" stroke-width="1.3" opacity=".6"/>`,
+    "inst-epiano": `<rect x="3" y="6" width="18" height="9" rx="2"/><path d="M3 11.2H21"/><path d="M6.5 11.2V15M10 11.2V15M13.5 11.2V15M17 11.2V15" stroke-width="1.3" opacity=".6"/>` +
+      `<path d="M5.5 15L4.5 21M18.5 15L19.5 21"/>` + dot(6.2, 8.6, 0.95) + dot(9.2, 8.6, 0.95),
+    "inst-hammond": `<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10.5H21M3 15.2H21"/>` +
+      `<path d="M6.5 6.2V8.6M9.5 6.2V9M12.5 6.2V8.2M15.5 6.2V9.1M18 6.2V8.4" stroke-width="1.5"/>` +
+      `<path d="M7.5 10.5V15.2M12 10.5V15.2M16.5 10.5V15.2M7.5 15.2V20M12 15.2V20M16.5 15.2V20" stroke-width="1.2" opacity=".6"/>`,
+    "inst-accordion": `<rect x="2.5" y="5" width="5.2" height="14" rx="1.4"/><rect x="16.3" y="5" width="5.2" height="14" rx="1.4"/>` +
+      `<path d="M7.7 6.5H16.3M7.7 17.5H16.3M10.2 6.5V17.5M13.8 6.5V17.5" stroke-width="1.6"/>` +
+      `<path d="M5.2 8.2H7.7M5.2 11H7.7M5.2 13.8H7.7" stroke-width="1.3" opacity=".7"/>` +
+      dot(18.9, 9.2, 0.9) + dot(18.9, 12, 0.9) + dot(18.9, 14.8, 0.9),
+
+    // Zupf- & Gitarreninstrumente (saubere klassische Akustikgitarre mit 8er-Korpus, Schallloch & Steg)
+    "inst-plucked": `<path d="M12 10C9.1 10 7.4 11.1 7.4 12.6C7.4 13.6 8.8 14 8.8 14.8C8.8 15.6 6.2 16.4 6.2 18.4C6.2 20.5 8.5 21.6 12 21.6C15.5 21.6 17.8 20.5 17.8 18.4C17.8 16.4 15.2 15.6 15.2 14.8C15.2 14 16.6 13.6 16.6 12.6C16.6 11.1 14.9 10 12 10Z"/>` +
+      `<rect x="10.4" y="2.3" width="3.2" height="3.1" rx=".8" stroke-width="1.7"/><path d="M12 5.4V10.1" stroke-width="2.1"/>` +
+      `<circle cx="12" cy="14.5" r="1.75" stroke-width="1.5"/><path d="M9.6 18.6H14.4" stroke-width="1.7"/>`,
+    "inst-acoustic-guitar": `<path d="M12 10C9.1 10 7.4 11.1 7.4 12.6C7.4 13.6 8.8 14 8.8 14.8C8.8 15.6 6.2 16.4 6.2 18.4C6.2 20.5 8.5 21.6 12 21.6C15.5 21.6 17.8 20.5 17.8 18.4C17.8 16.4 15.2 15.6 15.2 14.8C15.2 14 16.6 13.6 16.6 12.6C16.6 11.1 14.9 10 12 10Z"/>` +
+      `<rect x="10.4" y="2.3" width="3.2" height="3.1" rx=".8" stroke-width="1.7"/><path d="M12 5.4V10.1" stroke-width="2.1"/>` +
+      `<circle cx="12" cy="14.5" r="1.75" stroke-width="1.5"/><path d="M9.6 18.6H14.4" stroke-width="1.7"/>`,
+    "inst-electric-guitar": `<path d="M12 10.6C10.8 10.6 9.8 9.2 8.7 9.6C7.5 10.1 7.6 12.4 8.5 13.8C7 15.1 6.2 16.6 6.4 18.5C6.7 20.6 9 21.6 12 21.6C15.1 21.6 17.6 20.3 17.6 18.2C17.6 16.4 16.5 15.3 15.5 14.2C16.4 12.8 16.6 10.8 15.4 10.3C14.3 9.9 13.2 10.6 12 10.6Z"/>` +
+      `<path d="M12 5.2V11"/><path d="M10.6 2.5L13.8 3.2L13.2 5.4H10.8Z" stroke-width="1.6"/>` +
+      `<path d="M9.8 14.5H14.2M9.8 17.3H14.2" stroke-width="1.6" opacity=".75"/>`,
+    "inst-electric-bass": `<path d="M12 11.4C10.5 11.4 9.6 9.6 8.4 10.2C7.4 10.7 7.8 13.2 8.6 14.5C7 15.8 6.4 17.2 6.6 18.8C6.9 20.7 9.1 21.6 12 21.6C15 21.6 17.4 20.4 17.4 18.5C17.4 16.9 16.4 15.8 15.4 14.8C16.2 13.5 16.4 11.8 15.3 11.3C14.2 10.9 13.2 11.4 12 11.4Z"/>` +
+      `<path d="M12 4.6V11.6"/><path d="M10.8 2.2H13.4V4.8H10.8Z" stroke-width="1.5"/><path d="M13.5 2.7H15.2M13.5 4.1H15.2" stroke-width="1.3"/>` +
+      `<path d="M9.8 15.8H12M12 17H14.2" stroke-width="1.8" opacity=".8"/>`,
+    "inst-harp": `<path d="M6.2 21V4.2C6.2 3.2 7.5 2.8 8.4 3.4C10.8 5 14.2 5.4 18.8 3.8L12.6 21H5.2Z"/>` +
+      `<path d="M9.2 5.2V20.5M12 6.1V20.5M14.8 5.8V14.8" stroke-width="1.2" opacity=".6"/>`,
+    "inst-banjo": `<circle cx="12" cy="16.2" r="5.3"/><circle cx="12" cy="16.2" r="3.4" stroke-width="1.2" opacity=".55"/>` +
+      `<path d="M12 5V10.9" stroke-width="2"/><rect x="10.6" y="2.3" width="2.8" height="2.8" rx=".7" stroke-width="1.6"/>` +
+      `<path d="M10.2 17.6H13.8" stroke-width="1.5"/>`,
+    "inst-oud": `<path d="M12 9.4C8.4 11.6 6.4 14.2 6.4 16.8C6.4 19.7 8.8 21.6 12 21.6C15.2 21.6 17.6 19.7 17.6 16.8C17.6 14.2 15.6 11.6 12 9.4Z"/>` +
+      `<path d="M12 9.4V4.6L15.8 2.6"/><circle cx="12" cy="15.2" r="1.8" stroke-width="1.4"/><path d="M9.8 18.8H14.2" stroke-width="1.5"/>`,
+
+    // Rhythmus-Instrumente & Percussion
+    "inst-percussion": `<ellipse cx="12" cy="10.2" rx="7.6" ry="3"/><path d="M4.4 10.2V16.8C4.4 18.5 7.8 19.8 12 19.8C16.2 19.8 19.6 18.5 19.6 16.8V10.2"/>` +
+      `<path d="M8.4 13V19.2M15.6 13V19.2" stroke-width="1.4" opacity=".65"/><path d="M5.8 3.6L11 8.2M18.2 3.6L13 8.2" stroke-width="1.9"/>`,
+    "inst-snare": `<ellipse cx="12" cy="10.2" rx="7.6" ry="3"/><path d="M4.4 10.2V16.8C4.4 18.5 7.8 19.8 12 19.8C16.2 19.8 19.6 18.5 19.6 16.8V10.2"/>` +
+      `<path d="M8.4 13V19.2M15.6 13V19.2" stroke-width="1.4" opacity=".65"/><path d="M5.8 3.6L11 8.2M18.2 3.6L13 8.2" stroke-width="1.9"/>`,
+    "inst-kick": `<circle cx="12" cy="11.5" r="7.6"/><circle cx="12" cy="11.5" r="5" stroke-width="1.2" opacity=".55"/>` +
+      dot(14.5, 13.4, 1.5) + `<path d="M6.2 17.2L4.2 21M17.8 17.2L19.8 21"/>`,
+    "inst-cymbals": `<path d="M4 8.2Q12 5.4 20 8.2M4.5 10.6Q12 12.6 19.5 10.6"/><path d="M12 3.2V19.2M12 17.5L7 21.2M12 17.5L17 21.2"/>`,
+    "inst-toms": `<ellipse cx="7.4" cy="8.5" rx="4.2" ry="1.8"/><path d="M3.2 8.5V14.2C3.2 15.2 5.1 16 7.4 16C9.7 16 11.6 15.2 11.6 14.2V8.5"/>` +
+      `<ellipse cx="16.2" cy="10.4" rx="4.6" ry="2"/><path d="M11.6 10.4V18.2C11.6 19.3 13.7 20.2 16.2 20.2C18.7 20.2 20.8 19.3 20.8 18.2V10.4"/>`,
+    "inst-cajon": `<path d="M5.5 6L12 3.2L18.5 6V18L12 20.8L5.5 18Z"/><path d="M12 3.2V20.8M5.5 6L12 8.8L18.5 6" stroke-width="1.3" opacity=".6"/>` +
+      `<circle cx="15.2" cy="13.2" r="1.7" stroke-width="1.5"/>`,
+    "inst-congas": `<ellipse cx="8" cy="5.2" rx="3.4" ry="1.4"/><path d="M4.6 5.2L5.6 19.2C5.6 20 6.7 20.5 8 20.5C9.3 20.5 10.4 20 10.4 19.2L11.4 5.2"/>` +
+      `<ellipse cx="16" cy="7.2" rx="3.2" ry="1.3"/><path d="M12.8 7.2L13.7 19.4C13.7 20.1 14.7 20.6 16 20.6C17.3 20.6 18.3 20.1 18.3 19.4L19.2 7.2"/>` +
+      `<path d="M5 10.6H11M13.2 12.2H18.8" stroke-width="1.2" opacity=".55"/>`,
+    "inst-timpani": `<ellipse cx="12" cy="9.5" rx="7.8" ry="2.8"/><path d="M4.2 9.5C4.2 15.6 7.5 18.4 12 18.4C16.5 18.4 19.8 15.6 19.8 9.5"/>` +
+      `<path d="M9.5 18.2L7.5 21.4M14.5 18.2L16.5 21.4M7 3.8L10.6 7.4M17 3.8L13.4 7.4"/>` + dot(10.8, 7.6, 1.1) + dot(13.2, 7.6, 1.1),
+    "inst-claves": `<path d="M4.5 18.5L19.5 5.5" stroke-width="2.5"/><path d="M5 6.5L19 17.5" stroke-width="2.5"/>` +
+      `<path d="M10.2 3.2A4 4 0 0 1 13.8 3.2M10.2 20.8A4 4 0 0 0 13.8 20.8" stroke-width="1.3" opacity=".6"/>`,
+    "inst-shaker": `<ellipse cx="14.2" cy="9.5" rx="4.4" ry="5.6" transform="rotate(35 14.2 9.5)"/><path d="M10.5 13.8L5.2 19.6" stroke-width="2.4"/>` +
+      `<path d="M11.6 7.8L16.8 11.2" stroke-width="1.3" opacity=".6"/><path d="M5.2 6.5A5 5 0 0 1 8.5 3.6M19.8 14.5A5 5 0 0 1 17 17.8" stroke-width="1.5" opacity=".65"/>`,
+    "inst-cowbell": `<path d="M9.5 5.5H14.5L17.4 19.2H6.6Z"/><path d="M10.2 5.5V3.5H13.8V5.5"/>` +
+      `<path d="M4 11.5L9.5 13.8" stroke-width="1.8"/><path d="M7.6 16.6H16.4" stroke-width="1.2" opacity=".55"/>`,
+    "inst-mallet": `<path d="M3.8 6.5V19M7.9 7.5V18.2M12 8.5V17.4M16.1 9.5V16.6M20.2 10.5V15.8" stroke-width="2.3"/>` +
+      `<path d="M3 12.6H21" stroke-width="1.2" opacity=".55"/>` +
+      `<path d="M12.5 3.6L16.5 6.6" stroke-width="1.5"/>` + dot(16.8, 6.8, 1.3),
+    "inst-rhythm-section": `<circle cx="7.6" cy="14" r="4.6"/><path d="M4.6 18.2L3.4 20.5M10.6 18.2L11.8 20.5" stroke-width="1.6"/>` +
+      nh(16.6, 17.6, 0.95) + `<path d="M19 17.2V5.2L21.5 6.8"/>`,
+
+    // Moderne & Elektronische Instrumente
+    "inst-electronic": `<rect x="2.8" y="4" width="18.4" height="16" rx="2.4"/><path d="M2.8 13.2H21.2"/>` +
+      `<path d="M6.6 13.2V20M10.2 13.2V20M13.8 13.2V20M17.4 13.2V20" stroke-width="1.3" opacity=".6"/>` +
+      `<path d="M5.5 9.8L8.2 6.8L10.6 10.4L13 7.2L15 9.6" stroke-width="1.7"/>` + dot(18, 8.6, 1.3),
+    "inst-synth-analog": `<rect x="2.8" y="4" width="18.4" height="16" rx="2.4"/><path d="M2.8 13.2H21.2"/>` +
+      `<path d="M6.6 13.2V20M10.2 13.2V20M13.8 13.2V20M17.4 13.2V20" stroke-width="1.3" opacity=".6"/>` +
+      `<path d="M5.5 9.8L8.2 6.8L10.6 10.4L13 7.2L15 9.6" stroke-width="1.7"/>` + dot(18, 8.6, 1.3),
+    "inst-synth-fm": `<rect x="2.8" y="4.5" width="18.4" height="15" rx="2.4"/>` +
+      `<path d="M5.2 12C6.4 7.5 7.4 7.5 8.2 12C9 16.5 9.8 16.5 10.4 12C11 6.5 11.7 6.5 12.2 12C12.7 17.5 13.4 17.5 14 12C14.8 8 15.8 8 16.8 12C17.6 15.2 18.2 14.5 18.8 12" stroke-width="1.7"/>`,
+    "inst-drum-machine": `<rect x="3" y="3.5" width="18" height="17" rx="2.4"/>` +
+      `<rect x="6" y="6.8" width="3.2" height="3.2" rx=".7" fill="currentColor" stroke="none"/>` +
+      `<rect x="10.4" y="6.8" width="3.2" height="3.2" rx=".7" stroke-width="1.4"/>` +
+      `<rect x="14.8" y="6.8" width="3.2" height="3.2" rx=".7" fill="currentColor" stroke="none"/>` +
+      `<rect x="6" y="11.4" width="3.2" height="3.2" rx=".7" stroke-width="1.4"/>` +
+      `<rect x="10.4" y="11.4" width="3.2" height="3.2" rx=".7" fill="currentColor" stroke="none"/>` +
+      `<rect x="14.8" y="11.4" width="3.2" height="3.2" rx=".7" stroke-width="1.4"/>` +
+      `<path d="M6 17.4H18" stroke-width="1.5" opacity=".65"/>`,
+    "inst-daw": `<rect x="2.8" y="4" width="18.4" height="16" rx="2.2"/>` +
+      `<path d="M6 8.5H13M6 12H18M6 15.5H11" stroke-width="2.2"/>` +
+      `<path d="M14.5 4V20" stroke-width="1.3" opacity=".6"/>`,
+    "inst-effects-pedal": `<rect x="5.5" y="3" width="13" height="18" rx="2.2"/>` +
+      dot(9, 7, 1.1) + dot(12, 7, 1.1) + dot(15, 7, 1.1) +
+      `<rect x="8.2" y="11.4" width="7.6" height="6.8" rx="1.3" stroke-width="1.5"/>` +
+      `<path d="M3 10H5.5M18.5 10H21" stroke-width="1.8"/>`,
+
+    // Orchester, Band & Ensembles
+    "inst-ensembles": `<path d="M3.5 17.5A8.5 8.5 0 0 1 20.5 17.5"/><path d="M7.2 17.5A4.8 4.8 0 0 1 16.8 17.5" stroke-width="1.6" opacity=".75"/>` +
+      dot(12, 18.4, 1.6) + `<path d="M12 16.6L16.8 10.6" stroke-width="1.7"/>`,
+    "inst-orchestra": `<path d="M3.5 17.5A8.5 8.5 0 0 1 20.5 17.5"/><path d="M7.2 17.5A4.8 4.8 0 0 1 16.8 17.5" stroke-width="1.6" opacity=".75"/>` +
+      dot(12, 18.4, 1.6) + `<path d="M12 16.6L16.8 10.6" stroke-width="1.7"/>`,
+    "inst-quartet": `<path d="M4.8 17.2A7.5 7.5 0 0 1 19.2 17.2" stroke-width="1.4" opacity=".55"/>` +
+      dot(5.4, 15.6, 1.7) + dot(9.2, 9.6, 1.7) + dot(14.8, 9.6, 1.7) + dot(18.6, 15.6, 1.7) +
+      `<path d="M8 18.5H16" stroke-width="1.5" opacity=".7"/>`,
+    "inst-bigband": `<path d="M3 10.2H12.2L18.2 5.4V13.4L12.2 10.2"/><path d="M7 17.4H14.4L19.6 14.2V20.6L14.4 17.4" stroke-width="1.7"/>` +
+      `<path d="M6.2 7.8V10.2M8.8 7.8V10.2" stroke-width="1.4"/><path d="M20.5 7.4L21.8 6.4M20.6 11.4L21.9 12" stroke-width="1.3" opacity=".6"/>`,
+    "inst-rockband": `<rect x="3.5" y="6.5" width="12.5" height="13.5" rx="2"/><circle cx="9.75" cy="14.2" r="3.4" stroke-width="1.6"/>` +
+      `<path d="M6.2 9.4H13.3" stroke-width="1.4" opacity=".65"/>` +
+      `<path d="M19.2 7.5V20M17.2 20H21.2" stroke-width="1.7"/><circle cx="19.2" cy="5.4" r="1.8"/>`,
+    "inst-choir-ensemble": `<circle cx="6.2" cy="8.5" r="2.1"/><circle cx="12" cy="6.2" r="2.4"/><circle cx="17.8" cy="8.5" r="2.1"/>` +
+      `<path d="M3.2 19.5A8.8 6.2 0 0 1 20.8 19.5"/><path d="M8.5 15.2Q12 13.2 15.5 15.2" stroke-width="1.3" opacity=".6"/>`
   };
   p["type-down"] = flip(p["type-up"]);
   p["type-arp-down"] = flip(p["type-arp-up"]);

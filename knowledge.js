@@ -2837,6 +2837,14 @@ const RHYTHM_KNOWLEDGE_PATTERNS = {
     [0, "conga_low"], [270, "conga_high"], [540, "conga_high"], [810, "conga_low"], [1080, "conga_high"],
     [1350, "conga_low"], [1620, "conga_high"], [1890, "conga_high"], [2160, "conga_low"], [2430, "conga_high"]
   ],
+  "inst-cajon": [
+    [0, "cajon_bass", 0.92], [250, "cajon_slap", 0.42], [500, "cajon_slap", 0.90], [750, "cajon_bass", 0.72],
+    [1000, "cajon_bass", 0.92], [1250, "cajon_bass", 0.78], [1500, "cajon_slap", 0.92], [1750, "cajon_slap", 0.45]
+  ],
+  "inst-djembe-timpani": [
+    [0, "djembe_bass", 0.90], [220, "djembe_slap", 0.78], [440, "djembe_slap", 0.88], [660, "djembe_bass", 0.85],
+    [1020, "timpani_low", 0.90], [1460, "timpani_high", 0.86], [1900, "timpani_low", 0.95]
+  ],
   "inst-clave": [
     [0, "clave"], [480, "clave"], [960, "clave"], [1600, "clave"], [1920, "clave"],
     [2560, "clave"], [3040, "clave"], [3520, "clave"], [4160, "clave"], [4480, "clave"]
@@ -2998,150 +3006,275 @@ function renderRhythmReferenceHTML() {
 const RHYTHM_INSTRUMENTS_DATA = [
   {
     category: "drumset",
+    icon: "inst-kick",
     tag: "Schlagzeug • Tiefenfundament",
     tagClass: "tag-peach",
     name: "Bassdrum / Kick",
     role: "Schwerpunkt & Druck (Tieffrequenz ~50–120 Hz)",
+    earTip: "Tiefer, trockener Brustkorb-Stoß auf den schweren Zählzeiten – bildet zusammen mit dem Bass das Fundament.",
     desc: "Die größte Trommel des Schlagzeugs wird mit dem Fußpedal gespielt. Sie verankert schwere Zählzeiten (oft 1 & 3 oder als durchgehender 4-on-the-Floor-Puls in Dance/House) und bildet gemeinsam mit dem Bass das Fundament.",
     rhythmKey: "inst-kick",
     btnLabel: "Kick-Fundament hören"
   },
   {
     category: "drumset",
+    icon: "inst-snare",
     tag: "Schlagzeug • Backbeat",
     tagClass: "tag-peach",
     name: "Snare Drum",
     role: "Klarer Akzent auf Zählzeit 2 & 4",
+    earTip: "Kurzer, peitschender Teppich-Knall mitten im Frequenzbild – gibt fast jedem Pop- und Rock-Beat seinen Halt.",
     desc: "Unter dem Resonanzfell liegt ein gespannter Metall-Snareteppich. Er erzeugt beim Anschlag das scharfe, knackige Rauschen – ideal für den Pop/Rock-Backbeat, leise Ghost Notes und schnelle Wirbel.",
     rhythmKey: "inst-snare",
     btnLabel: "Snare-Schlag & Wirbel hören"
   },
   {
     category: "drumset",
+    icon: "inst-cymbals",
     tag: "Schlagzeug • Zeitlupe",
     tagClass: "tag-peach",
     name: "Hi-Hat & Becken (Ride / Crash)",
     role: "Feinste Unterteilung & Formteile",
+    earTip: "Silbriges, helles Zischen ganz oben im Klangbild – geschlossen kurz und präzise, geöffnet rauschend-breit.",
     desc: "Zwei mit dem Pedal aufeinanderliegende Becken (Hi-Hat) zählen durchlaufende Achtel oder Sechzehntel. Ein großes Ride-Becken trägt oft den federnden Jazz-Puls, während das Crash-Becken dramatisch den neuen Refrain einläutet.",
     rhythmKey: "inst-hat",
     btnLabel: "Hi-Hat-Puls hören"
   },
   {
     category: "drumset",
+    icon: "inst-toms",
     tag: "Schlagzeug • Melodische Fills",
     tagClass: "tag-peach",
     name: "Toms (Hänge- & Standtom)",
     role: "Übergänge, Fills & Rollen",
+    earTip: "Runde, hohle Trommelschläge ohne Rascheln, die in Stufen von hoch nach tief abfallen.",
     desc: "Mehrere unterschiedlich groß gestimmte Trommeln ohne Snareteppich. Sie erzeugen einen warmen, tonhaften Fall von hoch nach tief für Übergänge vor dem Refrain.",
     rhythmKey: "inst-toms",
     btnLabel: "Tom-Fill anhören"
   },
   {
     category: "world",
+    icon: "inst-cajon",
     tag: "Handpercussion • Allrounder",
     tagClass: "tag-lilac",
     name: "Cajón (Kistentrommel)",
     role: "Mobiles Mini-Schlagzeug für Akustik-Sets",
-    desc: "Eine aus Peru stammende Holzkiste, auf der man sitzt: Schlägt man in die Mitte, entsteht ein tiefer Bassdruck wie bei der Kick; am oberen Rand rascheln eingebaute Saiten oder Teppiche wie eine Snare."
+    earTip: "Wechsel aus warmem, holzigem Bass-Pochen (Mitte) und trockenem Holz-Snare-Klaps (oberer Rand).",
+    desc: "Eine aus Peru stammende Holzkiste, auf der man sitzt: Schlägt man in die Mitte, entsteht ein tiefer Bassdruck wie bei der Kick; am oberen Rand rascheln eingebaute Saiten oder Teppiche wie eine Snare.",
+    rhythmKey: "inst-cajon",
+    btnLabel: "Cajón-Groove hören"
   },
   {
     category: "world",
+    icon: "inst-congas",
     tag: "Handpercussion • Latin & Pop",
     tagClass: "tag-lilac",
     name: "Congas & Bongos",
     role: "Rollende Grooves & Verzierungen",
+    earTip: "Warme, klar erkennbare Tonhöhen-Paare aus der Handfläche – rollend und organisch statt metallisch.",
     desc: "Hohe, paarweise gespielte Handtrommeln aus der afro-kubanischen Musik. Congas liefern warme, singende Tumbao-Patterns; die kleineren Bongos setzen scharfe, hohe Akzente darüber.",
     rhythmKey: "inst-conga",
     btnLabel: "Conga-Tumbao hören"
   },
   {
     category: "world",
+    icon: "inst-timpani",
     tag: "Handpercussion & Orchester",
     tagClass: "tag-lilac",
     name: "Djembe, Darbuka & Pauken (Timpani)",
     role: "Dynamik von flüsterleise bis Orchesterdonner",
-    desc: "Kelchtrommeln wie die westafrikanische Djembe verbinden extrem tiefe Bassschläge mit peitschenden Slaps. Im Sinfonieorchester geben stimmbare Kesselpauken rhythmischen Schlägen zusätzlich einen klaren musikalischen Ton."
+    earTip: "Peitschende Höhen neben sattem Tiefen-Boom; bei Pauken hörst du sogar eine eindeutige musikalische Tonhöhe.",
+    desc: "Kelchtrommeln wie die westafrikanische Djembe verbinden extrem tiefe Bassschläge mit peitschenden Slaps. Im Sinfonieorchester geben stimmbare Kesselpauken rhythmischen Schlägen zusätzlich einen klaren musikalischen Ton.",
+    rhythmKey: "inst-djembe-timpani",
+    btnLabel: "Djembe & Pauken hören"
+  },
+  {
+    category: "world",
+    icon: "inst-mallet",
+    tag: "Stabspiele • Melodie-Percussion",
+    tagClass: "tag-lilac",
+    name: "Marimba, Xylophon, Vibraphon & Glockenspiel",
+    role: "Rhythmus mit vollständiger Melodie & Akkorden",
+    earTip: "Marimba klingt warm-holzig und kurz; Vibraphon schimmert metallisch-weich mit schwebendem Motor-Tremolo.",
+    desc: "Wie eine Klaviatur angeordnete Holz- oder Metallplatten mit Resonanzröhren darunter. <strong>Marimba</strong> (tief, warm) und <strong>Xylophon</strong> (hell, trocken) bestehen aus Hartholz; <strong>Vibraphon</strong> (mit Haltepedal & Motor-Vibrato, beliebt im Jazz) und <strong>Glockenspiel</strong> aus Metall.",
+    demos: [
+      { label: "Marimba (Holz-Arpeggio)", style: "marimba", notes: "C4,E4,G4,B4,C5,G4,E4,C4", dur: 0.55, step: 155, articulation: "arpeggio" },
+      { label: "Vibraphon (Jazz-Schimmer)", style: "vibraphone", notes: "F4,A4,C5,E5,G5", dur: 1.55, step: 170, articulation: "arpeggio" }
+    ]
   },
   {
     category: "small",
+    icon: "inst-claves",
     tag: "Taktgeber • Holz",
     tagClass: "tag-sage",
     name: "Claves & Woodblock",
     role: "Durchdringender Kompass-Klick",
+    earTip: "Extrem trockener, hoher Holz-Klick ohne Nachhall, der selbst durch laute Bläsersätze schneidet.",
     desc: "Zwei trockene Hartholz-Stäbe, die aufeinandergeschlagen werden. Trotz winziger Größe schneidet ihr heller Klick durch jede volle Bigband – in Salsa und Latin bildet die berühmte 3–2 Son-Clave das Rückgrat des ganzen Songs.",
     rhythmKey: "inst-clave",
     btnLabel: "3–2 Son-Clave hören"
   },
   {
     category: "small",
+    icon: "inst-shaker",
     tag: "Kleinpercussion • Fluss",
     tagClass: "tag-sage",
     name: "Shaker, Maracas & Tamburin",
     role: "Bewegung, Tempo & Teppich-Gefühl",
+    earTip: "Gleichmäßiges, feinkörniges Rascheln in den hohen Frequenzen – hält den Puls mühelos in Bewegung.",
     desc: "Mit Sand, Körnern oder Metallschellen gefüllte Shaker erzeugen fortlaufende Sechzehntel-Wellen. Sie füllen Lücken zwischen Bassdrum und Snare und verleihen selbst langsamen Stücken sofort Zug nach vorn.",
     rhythmKey: "inst-shaker",
     btnLabel: "Shaker-Teppich hören"
   },
   {
     category: "small",
+    icon: "inst-cowbell",
     tag: "Kleinpercussion • Metall",
     tagClass: "tag-sage",
     name: "Cowbell, Agogô & Triangel",
     role: "Prägnante Offbeats & Glanzpunkte",
+    earTip: "Heller, leicht gedämpfter Metall-Anschlag mit markantem Eigenklang – sofort heraushörbar.",
     desc: "Helle Metallinstrumente mit starker Durchsetzungskraft – berühmt für Funk-, Disco- und Latin-Riffs oder als zweitöniges Frage-Antwort-Spiel der Agogô-Glocken.",
     rhythmKey: "inst-cowbell",
     btnLabel: "Cowbell-Riff hören"
   },
   {
     category: "small",
+    icon: "inst-rhythm-section",
     tag: "Achtung Verwechslungsgefahr!",
     tagClass: "tag-sage",
     name: "E-Bass, Kontrabass & Rhythmusgitarre",
     role: "Die Brücke zwischen Rhythmus & Harmonie",
-    desc: "Rhythmus entsteht nicht nur auf Trommeln! Bass und Kickdrum bilden in fast jeder Band eine verschweißte Einheit (die ‚Rhythm Section‘), und knackig abgedämpfte Akkorde auf Gitarre oder Clavinet wirken oft wie ein tonales Schlaginstrument."
+    earTip: "Tiefe Bassnoten rasten exakt auf die Kickdrum ein, während kurze Gitarren-Chords auf 2 & 4 wie eine zweite Snare wirken.",
+    desc: "Rhythmus entsteht nicht nur auf Trommeln! Bass und Kickdrum bilden in fast jeder Band eine verschweißte Einheit (die „Rhythm Section“), und knackig abgedämpfte Akkorde auf Gitarre oder Clavinet wirken oft wie ein tonales Schlaginstrument.",
+    ensembleKey: "ens-rhythm-section",
+    btnLabel: "Rhythm Section im Verbund hören"
   }
 ];
 
+function getInstrumentTagTone(tagClass) {
+  if (tagClass === "tag-sage") return "tone-sage";
+  if (tagClass === "tag-lilac") return "tone-lilac";
+  return "tone-peach";
+}
+
+function renderInstrumentDemoButtonsHTML(demos, rhythmKey, btnLabel, ensembleKey) {
+  const btns = [];
+  if (Array.isArray(demos) && demos.length) {
+    demos.forEach(d => {
+      if (d.ensembleKey) {
+        btns.push(`<button type="button" class="btn-tool" data-play-ensemble="${d.ensembleKey}">▶ ${d.label}</button>`);
+      } else if (d.rhythmKey) {
+        btns.push(`<button type="button" class="btn-tool" data-play-rhythm="${d.rhythmKey}">▶ ${d.label}</button>`);
+      } else {
+        const artAttr = d.articulation ? ` data-articulation="${d.articulation}"` : "";
+        btns.push(`<button type="button" class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}"${artAttr}>▶ ${d.label}</button>`);
+      }
+    });
+  } else if (ensembleKey && btnLabel) {
+    btns.push(`<button type="button" class="btn-tool" data-play-ensemble="${ensembleKey}">▶ ${btnLabel}</button>`);
+  } else if (rhythmKey && btnLabel) {
+    btns.push(`<button type="button" class="btn-tool" data-play-rhythm="${rhythmKey}">▶ ${btnLabel}</button>`);
+  }
+  return btns.length ? `<div class="k-btn-row">${btns.join("")}</div>` : "";
+}
+
 function renderRhythmInstrumentsHTML(filterCat = "all") {
-  const localized = resolveRegisteredKnowledgeRender(
-    "rhythmInstruments",
-    typeof renderRhythmInstrumentsHTML_EN === "function" ? renderRhythmInstrumentsHTML_EN : null,
-    typeof renderRhythmInstrumentsHTML_FR === "function" ? renderRhythmInstrumentsHTML_FR : null,
-    filterCat
-  );
-  if (localized !== null) return localized;
+  const localizedList = typeof getLocalizedRhythmInstrumentsData === "function"
+    ? getLocalizedRhythmInstrumentsData()
+    : RHYTHM_INSTRUMENTS_DATA;
+  const baseList = RHYTHM_INSTRUMENTS_DATA;
+  const merged = localizedList.map((item, idx) => {
+    const base = baseList[idx] || {};
+    return {
+      ...base,
+      ...item,
+      icon: item.icon || base.icon || "inst-percussion",
+      tagClass: item.tagClass || base.tagClass || "tag-sage",
+      rhythmKey: item.rhythmKey || base.rhythmKey,
+      ensembleKey: item.ensembleKey || base.ensembleKey,
+      demos: Array.isArray(item.demos) && item.demos.length
+        ? item.demos.map((d, dIdx) => ({ ...(base.demos?.[dIdx] || {}), ...d }))
+        : base.demos
+    };
+  });
+
   const list = filterCat === "all"
-    ? RHYTHM_INSTRUMENTS_DATA
-    : RHYTHM_INSTRUMENTS_DATA.filter(i => i.category === filterCat);
+    ? merged
+    : merged.filter(i => i.category === filterCat);
+
+  const roleLabel = tr("Rolle:", "Role:", {
+    fr: "Rôle :", es: "Rol:", it: "Ruolo:", pl: "Rola:",
+    tr: "Rolü:", uk: "Роль:", ur: "کردار:", ar: "الدور:"
+  });
+  const earLabel = tr("Woran du es hörst:", "How to spot it by ear:", {
+    fr: "À l’oreille :", es: "Cómo reconocerlo:", it: "Come riconoscerlo:", pl: "Po czym je rozpoznać:",
+    tr: "Kulakla nasıl tanırsın:", uk: "Як упізнати на слух:", ur: "کان سے کیسے پہچانیں:", ar: "كيف تميّزه بالسماع:"
+  });
 
   const ensembleCard = filterCat === "all" ? `
     <div class="article-highlight-box" style="margin-bottom:0.2rem;">
-      <h4>So teilen sich Instrumente einen Groove (Frequenz-Arbeitsteilung):</h4>
+      <h4>${tr("So teilen sich Instrumente einen Groove (Frequenz-Arbeitsteilung):", "How instruments share a groove (frequency teamwork):", {
+        fr: "Comment les instruments se partagent un groove (répartition des fréquences) :",
+        es: "Cómo se reparten un groove los instrumentos (división de frecuencias):",
+        it: "Come gli strumenti si dividono un groove (spazio di frequenza):",
+        pl: "Jak instrumenty dzielą między sobą groove (podział pasm):",
+        tr: "Enstrümanlar bir groove’u nasıl paylaşır (frekans paylaşımı):",
+        uk: "Як інструменти ділять ґрув (розподіл частот):",
+        ur: "ساز ایک گروو کو آپس میں کیسے بانٹتے ہیں (فریکوئنسی کی تقسیم):",
+        ar: "كيف تتقاسم الآلات الإيقاع (توزيع الترددات):"
+      })}</h4>
       <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
-        Jedes Rhythmus-Instrument belegt seinen eigenen Klangraum, damit kein Matsch entsteht: <strong>Kick</strong> ganz unten, <strong>Snare</strong> in der knackigen Mitte, <strong>Hi-Hat &amp; Shaker</strong> ganz oben in den Höhen.
+        ${tr("Jedes Rhythmus-Instrument belegt seinen eigenen Klangraum, damit kein Matsch entsteht: <strong>Kick</strong> ganz unten, <strong>Snare</strong> in der knackigen Mitte, <strong>Hi-Hat &amp; Shaker</strong> ganz oben in den Höhen.",
+          "Every rhythm instrument occupies its own frequency lane so the groove stays crisp: <strong>kick</strong> at the bottom, <strong>snare</strong> in the punchy midrange, <strong>hi-hat &amp; shaker</strong> sparkling on top.", {
+          fr: "Chaque instrument occupe son propre espace sonore pour éviter la bouillie : <strong>grosse caisse</strong> tout en bas, <strong>caisse claire</strong> dans le médium percutant, <strong>charleston &amp; shaker</strong> tout en haut.",
+          es: "Cada instrumento ocupa su propio espacio sonoro para evitar barro: <strong>bombo</strong> abajo, <strong>caja</strong> en los medios con pegada, <strong>hi-hat y shaker</strong> arriba.",
+          it: "Ogni strumento occupa la propria fascia di frequenza: <strong>cassa</strong> in basso, <strong>rullante</strong> nei medi incisivi, <strong>hi-hat e shaker</strong> in alto.",
+          pl: "Każdy instrument zajmuje własne pasmo: <strong>stopa</strong> na samym dole, <strong>werbel</strong> w wyrazistym środku, a <strong>hi-hat i shaker</strong> na samej górze.",
+          tr: "Her ritim enstrümanı kendi frekans alanında kalır: <strong>kick</strong> en altta, <strong>trampet</strong> orta bölgede, <strong>hi-hat ve shaker</strong> en tizde.",
+          uk: "Кожен ударний інструмент займає свій простір: <strong>бочка</strong> внизу, <strong>малий барабан</strong> у середині, а <strong>хай-хет і шейкер</strong> у верхах.",
+          ur: "ہر تال کا ساز اپنی فریکوئنسی کی جگہ سنبھالتا ہے: <strong>کِک</strong> سب سے نیچے، <strong>اسنیئر</strong> درمیان میں، اور <strong>ہائی ہیٹ و شیکر</strong> اوپر۔",
+          ar: "تشغل كل آلة إيقاعية حيّزها الصوتي الخاص: <strong>البيس درام</strong> في القاع، <strong>السنير</strong> في الوسط الواضح، و<strong>الهاي هات والشيكر</strong> في الطبقة العليا."
+        })}
       </p>
       <div class="k-btn-row" style="margin-top:0.35rem;">
-        <button class="btn-tool" data-play-rhythm="band-groove">▶ Band-Groove (Kick + Snare + Hi-Hat + Shaker)</button>
+        <button type="button" class="btn-tool" data-play-rhythm="band-groove">▶ ${tr("Band-Groove (Kick + Snare + Hi-Hat + Shaker)", "Band Groove (Kick + Snare + Hi-Hat + Shaker)", {
+          fr: "Groove d’ensemble (Kick + Snare + Charly + Shaker)",
+          es: "Groove de banda (Bombo + Caja + Hi-Hat + Shaker)",
+          it: "Groove di band (Cassa + Rullante + Hi-Hat + Shaker)",
+          pl: "Groove zespołu (Stopa + Werbel + Hi-Hat + Shaker)",
+          tr: "Grup Groove’u (Kick + Trampet + Hi-Hat + Shaker)",
+          uk: "Ґрув гурту (Бочка + Малий + Хай-хет + Шейкер)",
+          ur: "بینڈ گروو (کِک + اسنیئر + ہائی ہیٹ + شیکر)",
+          ar: "إيقاع الفرقة (كيك + سنير + هاي هات + شيكر)"
+        })}</button>
       </div>
     </div>
   ` : "";
 
-  return ensembleCard + list.map(item => `
-    <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
-        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
-      </div>
-      <h4>${item.name}</h4>
-      <p><strong>Rolle:</strong> ${item.role}</p>
-      <p>${item.desc}</p>
-      ${item.rhythmKey ? `
-        <div class="k-btn-row">
-          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+  return ensembleCard + list.map(item => {
+    const iconSvg = typeof getLauscherIconSVG === "function"
+      ? getLauscherIconSVG(item.icon, { size: 26 })
+      : "";
+    const toneClass = getInstrumentTagTone(item.tagClass);
+    return `
+    <article class="knowledge-card inst-card">
+      <div class="inst-card-head">
+        ${iconSvg ? `<div class="inst-icon-tile ${toneClass}" aria-hidden="true">${iconSvg}</div>` : ""}
+        <div class="inst-card-head-text">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+          </div>
+          <h4>${item.name}</h4>
         </div>
-      ` : ""}
+      </div>
+      <p><strong>${roleLabel}</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.earTip ? `<div class="inst-ear-tip"><strong>${earLabel}</strong> ${item.earTip}</div>` : ""}
+      ${renderInstrumentDemoButtonsHTML(item.demos, item.rhythmKey, item.btnLabel, item.ensembleKey)}
     </article>
-  `).join("");
+  `;
+  }).join("");
 }
 
 /**
@@ -3284,13 +3417,15 @@ function renderVocalsReferenceHTML() {
 }
 
 /**
- * Datenmodell für die 7 neuen Instrumentenkunde-Module
+ * Datenmodell für die 7 Instrumentenkunde-Module
  * (Rhythmus-Instrumente nutzt weiterhin das spezialisierte RHYTHM_INSTRUMENTS_DATA Modul)
  */
 const INSTRUMENT_MODULES_DATA = {
   strings: {
     title: "Streichinstrumente",
-    subtitle: "Akustik des Bogens, Orchesterfamilie & Spieltechniken",
+    subtitle: "Akustik des Bogens, Orchesterfamilie, Tonumfänge & Spieltechniken",
+    icon: "inst-strings",
+    familyChart: true,
     intro: {
       tag: "Physik & Bauart",
       tagClass: "tag-peach",
@@ -3301,52 +3436,79 @@ const INSTRUMENT_MODULES_DATA = {
     items: [
       {
         name: "Violine (Geige)",
+        icon: "inst-violin",
         tag: "Sopran der Streicher",
         tagClass: "tag-peach",
         range: "g – a⁴",
+        rangeMidi: [55, 105],
         tuning: "Quinten: g – d¹ – a¹ – e²",
         role: "Hauptmelodie, Brillanz & Virtuosität",
+        earTip: "Strahlend, singend und wendig in der höchsten Streicherlage; schnelle Läufe sprechen federleicht an.",
         desc: "Das höchste und beweglichste Mitglied der Familie. Im Sinfonieorchester wird sie in Violine I (oft melodietragend in hoher Lage) und Violine II (zweite Stimme, harmonische Mitte) geteilt. Durch geringes Eigengewicht sprechen schnelle Läufe blitzschnell an.",
         demos: [
-          { label: "Violine gestrichen (Arco)", style: "strings", notes: "G4,D5,A5,E6", dur: 1.0, step: 340 },
-          { label: "Violine gezupft (Pizzicato)", style: "pizzicato", notes: "G4,B4,D5,G5", dur: 0.75, step: 220 }
+          { label: "Violine gestrichen (Legato)", style: "violin", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 310, articulation: "legato" },
+          { label: "Violine gezupft (Pizzicato)", style: "pizzicato", notes: "G4,B4,D5,G5,D5,B4", dur: 0.45, step: 210 }
         ]
       },
       {
         name: "Viola (Bratsche)",
+        icon: "inst-viola",
         tag: "Alt der Streicher",
         tagClass: "tag-sage",
         range: "c – e³",
+        rangeMidi: [48, 88],
         tuning: "Quinten: c – g – d¹ – a¹",
         role: "Harmonisches Herz & dunkle Gegenmelodie",
+        earTip: "Weicher, samtiger und leicht gedeckt-melancholischer als die Geige – das warme Bindeglied in der Mitte.",
         desc: "Eine Quinte tiefer gestimmt als die Violine und im traditionellen <em>Altschlüssel</em> notiert. Ihr Korpus ist eigentlich etwas kleiner als für ihre tiefen Töne akustisch ideal wäre – genau das erzeugt den leicht gedeckten, samtigen, melancholisch-warmen Bratschenklang.",
         demos: [
-          { label: "Bratschen-Lage hören", style: "strings", notes: "C3,G3,D4,A4", dur: 1.05, step: 360 }
+          { label: "Bratsche (samtiges Legato)", style: "viola", notes: "C3,E3,G3,A3,G3,D4", dur: 1.0, step: 350, articulation: "legato" }
         ]
       },
       {
         name: "Violoncello (Cello)",
+        icon: "inst-cello",
         tag: "Tenor & Bariton",
         tagClass: "tag-lilac",
         range: "C – a²",
+        rangeMidi: [36, 81],
         tuning: "Quinten: C – G – d – a",
         role: "Warmes Fundament & gesangliche Solokantilenen",
+        earTip: "Kommt der menschlichen Gesangsstimme verblüffend nahe – tief sonor und knorrig, hoch warm und leidenschaftlich.",
         desc: "Klingt exakt eine Oktave tiefer als die Bratsche und kommt dem menschlichen Stimmumfang enorm nahe. Im Bass liefert es sonore Fülle, auf der obersten A-Saite singt es leidenschaftliche, fast tenoral-baritonale Solomelodien.",
         demos: [
-          { label: "Cello-Register (C–a)", style: "strings", notes: "C2,G2,D3,A3", dur: 1.15, step: 380 }
+          { label: "Cello-Kantilene (Legato)", style: "cello", notes: "C2,G2,E3,D3,C3,G3", dur: 1.05, step: 370, articulation: "legato" }
         ]
       },
       {
         name: "Kontrabass",
+        icon: "inst-double-bass",
         tag: "Tiefen-Fundament",
         tagClass: "tag-peach",
         range: "E₁ (bzw. C₁) – g¹",
+        rangeMidi: [28, 67],
         tuning: "Quarten: E₁ – A₁ – D – G",
         role: "Orchester-Basis & Jazz Walking-Bass",
+        earTip: "Tiefes, erdiges Grollen mit dem Bogen oder runder, holziger Puls im gezupften Jazz-Walking-Bass.",
         desc: "Wird wegen der großen Abstände für die linke Hand meist <em>in Quarten</em> statt Quinten gestimmt und klingend <strong>eine Oktave tiefer</strong> notiert. Während er im Orchester meist mit dem Bogen tiefe Grundtöne trägt, dominiert im Jazz und Acoustic-Pop das gezupfte Pizzicato (Walking Bass).",
         demos: [
-          { label: "Kontrabass Arco (Orchester)", style: "strings", notes: "E1,A1,D2,G2", dur: 1.25, step: 420 },
-          { label: "Jazz Walking-Bass (Pizzicato)", style: "pizzicato", notes: "C2,E2,G2,A2,Bb2,A2,G2,E2", dur: 0.7, step: 280 }
+          { label: "Kontrabass Arco (Orchester)", style: "contrabass", notes: "E1,A1,D2,G2", dur: 1.05, step: 420, articulation: "legato" },
+          { label: "Jazz Walking-Bass (Pizzicato)", style: "pizzicato", notes: "C2,E2,G2,A2,Bb2,A2,G2,E2", dur: 0.42, step: 270 }
+        ]
+      },
+      {
+        name: "Viola da Gamba, Hardangerfiedel & E-Geige",
+        icon: "inst-string-modern",
+        tag: "Historisch, Folk & Elektrisch",
+        tagClass: "tag-sage",
+        range: "D – e⁴ (je nach Bauform)",
+        rangeMidi: [38, 100],
+        tuning: "Gamba: 6–7 Saiten mit Bünden • E-Geige: wie Violine",
+        role: "Alte Musik, nordische Folktradition & Bühnen-Rock/Pop",
+        earTip: "Gamben klingen silbrig-intim und zart; Resonanzsaiten der Hardangerfiedel erzeugen schimmernde Nachklang-Wolken; E-Geigen tragen Effekte wie eine E-Gitarre.",
+        desc: "Vor der modernen Geigenfamilie dominierten <em>Gamben</em> mit 6–7 Darmsaiten und Bünden die Renaissance- und Barockmusik. In Norwegen bereichert die <em>Hardangerfiedel</em> den Klang über mitschwingende Resonanzsaiten. Moderne <em>E-Geigen</em> und <em>E-Celli</em> verzichten auf den Resonanzkasten und nutzen Tonabnehmer plus Hall, Delay oder Verzerrung.",
+        demos: [
+          { label: "Ätherisches Flageolett hören", style: "strings-harmonics", notes: "E5,B5,E6", dur: 1.25, step: 440, articulation: "legato" }
         ]
       }
     ],
@@ -3357,13 +3519,25 @@ const INSTRUMENT_MODULES_DATA = {
         { title: "Spiccato & Martelé", text: "Springender Bogen auf der Saite für leichte, perlend-schnelle Figuren vs. scharf akzentuierter Bogen-„Hammerschlag“." },
         { title: "Tremolo & Sul ponticello", text: "Rasendes Hin- und Herstreichen erzeugt flirrende Spannung (Filmmusik). Streichen direkt am Steg (<em>sul ponticello</em>) klingt glasig und gespenstisch obertonreich." },
         { title: "Flageolett & Con sordino", text: "Leichtes Aufsetzen des Fingers an Schwingungsknoten (Halbierung/Drittelung) isoliert reine, ätherische Obertöne. Ein Dämpfer (<em>Sordino</em>) auf dem Steg macht den Klang seidig-verhalten." }
+      ],
+      demos: [
+        { label: "Arco (gestrichen)", style: "violin", notes: "D4,F#4,A4,D5", dur: 0.9, step: 300, articulation: "legato" },
+        { label: "Spiccato (springend)", style: "violin", notes: "D4,F#4,A4,D5,A4,F#4", dur: 0.4, step: 190, articulation: "staccato" },
+        { label: "Tremolo (Spannung)", style: "strings", notes: "D4,F4,A4", dur: 1.6, step: 0, articulation: "tremolo" },
+        { label: "Con sordino (gedämpft)", style: "strings-sordino", notes: "D4,F#4,A4,D5", dur: 0.95, step: 320, articulation: "legato" }
       ]
-    }
+    },
+    toolLinks: [
+      { type: "ref", target: "intonation" },
+      { type: "tool", target: "tuner" }
+    ]
   },
 
   woodwinds: {
     title: "Holzblasinstrumente",
-    subtitle: "Luftblatt, Einfach- & Doppelrohrblatt und das Saxophon",
+    subtitle: "Luftblatt, Einfach- & Doppelrohrblatt, Klangfarben & Saxophon",
+    icon: "inst-woodwinds",
+    familyChart: true,
     intro: {
       tag: "Akustik der Luftsäule",
       tagClass: "tag-sage",
@@ -3374,77 +3548,120 @@ const INSTRUMENT_MODULES_DATA = {
     items: [
       {
         name: "Querflöte & Piccolo",
+        icon: "inst-flute",
         tag: "Luftblatt (ohne Rohrblatt)",
         tagClass: "tag-peach",
         range: "c¹ – d⁴ (Piccolo d² – c⁵)",
+        rangeMidi: [60, 108],
         tuning: "Klingend in C (Piccolo +1 Oktave)",
         role: "Silbrige Oberstimmen, Triller & Vogelstimmen",
+        earTip: "Luftig-reiner, silbriger Ton mit sanftem Atemhauch und fast ohne scharfe Nebengeräusche – klarer als jedes Rohrblatt.",
         desc: "Der Luftstrom trifft auf die Kante des Mundlochs und schwingt hin und her. In der tiefen Lage klingt die Querflöte hauchig-weich mit fast reinem Sinuston, in der dritten Oktave strahlend und scharf. Die winzige Piccoloflöte ist oft das höchste Instrument im ganzen Orchester.",
         demos: [
-          { label: "Querflöte (lyrische Figur)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.9, step: 260 }
+          { label: "Querflöte (lyrisches Legato)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 290, articulation: "legato" }
+        ]
+      },
+      {
+        name: "Blockflöte & Panflöte",
+        icon: "inst-recorder",
+        tag: "Kernspalt- & Gefäßflöten",
+        tagClass: "tag-sage",
+        range: "c¹ – d⁴ (Sopran bis Bassblockflöte)",
+        rangeMidi: [60, 98],
+        tuning: "Meist C (Sopran/Tenor) oder F (Alt/Bass)",
+        role: "Barocke Kammermusik, Folk & früher Einstieg",
+        earTip: "Direkt, rein-holzig und geradlinig ohne Vibrato – klarer als die Querflöte mit leichtem Anblas-Puff.",
+        desc: "Bei der <em>Blockflöte</em> lenkt ein fester Holzblock im Mundstück die Luft direkt auf die Schneidekante (Labium). Eine komplette Blockflötenfamilie reicht vom winzigen Sopranino bis zur mannshohen Subbass-Flöte. Bei der <em>Panflöte</em> hat jede Tonhöhe ihr eigenes unterschiedlich langes Rohr.",
+        demos: [
+          { label: "Blockflöte (klarer Holzklang)", style: "recorder", notes: "C5,D5,E5,G5,E5,C5", dur: 0.85, step: 260, articulation: "legato" }
         ]
       },
       {
         name: "Oboe & Englischhorn",
+        icon: "inst-oboe",
         tag: "Doppelrohrblatt (konisch)",
         tagClass: "tag-lilac",
         range: "b – a³ (Englischhorn in F)",
+        rangeMidi: [58, 93],
         tuning: "Oboe in C • Kammerton a¹",
         role: "Stimmton-Geberin & ausdrucksvolle Solokantilenen",
+        earTip: "Sofort erkennbar am fokussierten, leicht näselnden, seelenvoll-eindringlichen Kern, der dünn durchs ganze Orchester schneidet.",
         desc: "Zwei winzige, aufeinander gebundene Schilfblättchen vibrieren gegeneinander in einem eng-konischen Holzrohr. Das liefert ein extrem obertonreiches, leicht näselnd-eindringliches Timbre. Weil ihr Ton so durchdringend ist und sich ihre Stimmung spontan kaum anpassen lässt, stimmt sich das gesamte Sinfonieorchester auf das <strong>a¹ der Oboe</strong> ein. Das Englischhorn ist ihre große Alt-Schwester mit birnenförmigem Becher für wehmütige Soli.",
         demos: [
-          { label: "Oboen-Klang (Schilfblatt)", style: "reed", notes: "A4,C5,E5,D5,C5,A4", dur: 0.95, step: 310 }
+          { label: "Oboe (Doppelrohrblatt-Legato)", style: "oboe", notes: "A4,C5,E5,D5,C5,A4", dur: 0.95, step: 330, articulation: "legato" }
         ]
       },
       {
         name: "Klarinette & Bassklarinette",
+        icon: "inst-clarinet",
         tag: "Einfachrohrblatt (zylindrisch)",
         tagClass: "tag-sage",
         range: "d – b³ (Bassklarinette bis B₁)",
+        rangeMidi: [50, 94],
         tuning: "Meist in B oder A (transponierend)",
         role: "Von samtiger Tiefe bis zu brillantem Jazz & Klezmer",
+        earTip: "In der Tiefe samtig-hohl und holzig (fast nur ungerade Obertöne), in der Höhe klar, rund und beweglich.",
         desc: "Ein einzelnes Rohrblatt schwingt gegen ein festes Mundstück auf einem zylindrischen Rohr. Akustische Besonderheit: Sie verhält sich wie ein einseitig geschlossenes Rohr! Daher klingen in ihrem dunklen, warmen <em>Chalumeau-Register</em> fast nur ungeradzahlige Obertöne, und beim Überblasen springt sie nicht in die Oktave, sondern gleich um eine <strong>Duodezime</strong> (Oktave + Quinte) nach oben.",
         demos: [
-          { label: "Klarinetten-Register (tief → hoch)", style: "reed", notes: "D3,F3,A3,C4,E4,A4", dur: 0.9, step: 280 }
+          { label: "Klarinette (Chalumeau → hell)", style: "clarinet", notes: "D3,F3,A3,C4,E4,A4", dur: 0.95, step: 300, articulation: "legato" }
         ]
       },
       {
         name: "Fagott & Kontrafagott",
+        icon: "inst-bassoon",
         tag: "Doppelrohrblatt (Bass)",
         tagClass: "tag-peach",
         range: "B₁ – e² (Kontrafagott ab B₂)",
+        rangeMidi: [34, 76],
         tuning: "Klingend in C (gefaltetes Rohr)",
         role: "Trockener Staccato-Bass & singender Tenor",
-        desc: "Fast 2,60 m konische Röhre werden durch eine U-Krümmung handlich gefaltet. Tief angestoßen liefert das Fagott trockene, humorvoll-knackige Staccati; gebunden in der Mittellage singt es warm wie ein menschlicher Bariton. Das Kontrafagott reicht bis zum Subkontra-B (B₂) hinab.",
+        earTip: "Kurz angestoßen trocken-knackig und verschmitzt; gebunden warm-holzig wie ein melancholischer Bariton.",
+        desc: "Fast 2,60 m konische Röhre werden durch eine U-Krümmung handlich gefaltet. Tief angestoßen liefert das Fagott trockene, humorvoll-knackige Staccati; gebunden in der Mittellage singt es warm wie ein menschlicher Bariton. Das Kontrafagott reicht bis zum Subkontra-B (B₂) hinab.",
         demos: [
-          { label: "Fagott-Tiefe hören", style: "reed", notes: "Bb1,F2,Bb2,D3,F3", dur: 1.0, step: 330 }
+          { label: "Fagott Staccato (trocken)", style: "bassoon", notes: "Bb1,F2,Bb2,D3,F3,D3", dur: 0.5, step: 240, articulation: "staccato" },
+          { label: "Fagott Legato (Tenor)", style: "bassoon", notes: "F2,A2,C3,D3,C3", dur: 0.95, step: 340, articulation: "legato" }
         ]
       },
       {
         name: "Saxophon-Familie (Sopran, Alt, Tenor, Bariton)",
+        icon: "inst-saxophone",
         tag: "Moderne Holzbläser-Brücke",
         tagClass: "tag-lilac",
         range: "Je nach Typ ca. Des bis es³ (klingend)",
+        rangeMidi: [37, 89],
         tuning: "Meist Es (Alt/Bariton) oder B (Sopran/Tenor)",
         role: "Jazz, Bigband, Funk, Soul & Pop-Solo",
+        earTip: "Wärmer und kerniger als die Klarinette, runder als die Oboe – mit unverwechselbarem, gesanglichem Biss.",
         desc: "Um 1840 von Adolphe Sax erfunden als akustischer Hybrid: Es verbindet das Einfachrohrblatt der Klarinette mit einem weiten konischen Messingkorpus. Dadurch überbläst es normal in die Oktave, vereint bläserische Durchschlagskraft mit Holzbläser-Beweglichkeit und lässt sich vom hauchenden Subtone bis zum schreienden Growl extrem verbiegen.",
         demos: [
-          { label: "Tenor-/Alt-Saxophon-Farbe", style: "reed", notes: "C4,Eb4,F4,F#4,G4,Bb4", dur: 0.9, step: 250 }
+          { label: "Alt-/Tenor-Saxophon (Blues-Phrase)", style: "sax", notes: "C4,Eb4,F4,F#4,G4,Bb4", dur: 0.95, step: 270, articulation: "legato" }
         ]
       }
     ],
     extraBox: {
-      heading: "Merksatz zu transponierenden Blasinstrumenten",
+      heading: "Klangfarben-Vergleich & transponierende Blasinstrumente",
       facts: [
-        { title: "Warum stehen B-, Es- oder F-Instrumente in den Noten?", text: "Damit Musiker zwischen verschiedenen Baugrößen (z. B. Alt- und Baritonsaxophon) exakt dieselben Fingersätze behalten! Steht ein geschriebenes <em>C</em> auf einem B-Instrument, klingt ein reales <em>B</em> (einen Ganzton tiefer)." },
+        { title: "Derselbe Ton a¹, vier verschiedene Welten", text: "Hör unten direkt nacheinander denselben Ton <strong>a¹ (440 Hz)</strong>: Die <em>Flöte</em> bleibt luftig-rein, die <em>Oboe</em> fokussiert näselnd, die <em>Klarinette</em> rund-hohl und das <em>Saxophon</em> warm-kernig." },
+        { title: "Warum stehen B-, Es- oder F-Instrumente in den Noten?", text: "Damit Musiker zwischen verschiedenen Baugrößen (z. B. Alt- und Baritonsaxophon) exakt dieselben Fingersätze behalten! Steht ein geschriebenes <em>C</em> auf einem B-Instrument, klingt ein reales <em>B</em> (einen Ganzton tiefer)." },
         { title: "Klangmischung im Orchester", text: "Da jedes Holzblasinstrument eine eigenwillige Obertonfarbe besitzt (anders als die einheitliche Streicherfamilie), mischt man sie gern: Flöte + Oboe ergibt Silberschimmer mit Kern; Klarinette + Horn verschmilzt zu warmem Samt." }
+      ],
+      demos: [
+        { label: "Flöte auf a¹", style: "flute", notes: "A4", dur: 1.35, step: 0 },
+        { label: "Oboe auf a¹ (Stimmton)", style: "oboe", notes: "A4", dur: 1.35, step: 0 },
+        { label: "Klarinette auf a¹", style: "clarinet", notes: "A4", dur: 1.35, step: 0 },
+        { label: "Saxophon auf a¹", style: "sax", notes: "A4", dur: 1.35, step: 0 }
       ]
-    }
+    },
+    toolLinks: [
+      { type: "tool", target: "transpose" }
+    ]
   },
 
   brass: {
     title: "Blechblasinstrumente",
-    subtitle: "Naturtonreihe, Ventile, Züge & Dämpfer im Vergleich",
+    subtitle: "Naturtonreihe, Ventile, Züge & Dämpfer im Hörvergleich",
+    icon: "inst-brass",
+    familyChart: true,
     intro: {
       tag: "Lippenschwingung",
       tagClass: "tag-lilac",
@@ -3455,129 +3672,214 @@ const INSTRUMENT_MODULES_DATA = {
     items: [
       {
         name: "Trompete & Flügelhorn",
+        icon: "inst-trumpet",
         tag: "Hoch-Blech (zylindrisch vs. konisch)",
         tagClass: "tag-peach",
         range: "e – c³ (klingend)",
+        rangeMidi: [52, 84],
         tuning: "Meist in B oder C",
         role: "Fanfaren, Bigband-Lead & glanzvolle Melodien",
+        earTip: "Die Trompete strahlt hell, scharf und signalhaft; das Flügelhorn klingt bei denselben Tönen spürbar weicher, dunkler und samtiger.",
         desc: "Die Trompete hat auf fast 2/3 ihrer Länge ein eng-zylindrisches Rohr: Das macht den Klang bei Lautstärke scharf, strahlend und trompetend durchsetzungsfähig. Das verwandte <em>Flügelhorn</em> (weit-konisch) hat bei gleichem Tonumfang einen deutlich weicheren, dunkleren Jazz-Balladen-Klang.",
         demos: [
-          { label: "Trompeten-Fanfare (Naturtöne/Dreiklang)", style: "brass", notes: "C4,G4,C5,E5", dur: 0.95, step: 290 }
+          { label: "Trompeten-Fanfare (strahlend)", style: "trumpet", notes: "C4,G4,C5,E5", dur: 0.95, step: 290, articulation: "legato" },
+          { label: "Flügelhorn (weich & dunkel)", style: "flugelhorn", notes: "C4,G4,C5,E5", dur: 1.0, step: 340, articulation: "legato" }
         ]
       },
       {
         name: "Waldhorn (Horn in F / Doppelhorn)",
+        icon: "inst-french-horn",
         tag: "Eng-konisch + Hand im Trichter",
         tagClass: "tag-sage",
         range: "H₁ – f² (klingend)",
+        rangeMidi: [35, 77],
         tuning: "F / B Doppelhorn",
         role: "Epische Filmmusik-Melodien & warme Klangbrücke",
-        desc: "Entwickelt aus dem rund 3,7 Meter langen Jagdhorn und gewunden aufgewickelt. Weil es überwiegend eng-konisch in den hohen Naturtönen spielt, klingt es edel, weit und rund – es bildet die perfekte klangliche Brücke zwischen Holzbläsern und tiefem Blech. Mit der rechten Hand tief im Schalltrichter lassen sich die Höhen abrunden oder schmetternd <em>stopfen</em> (Cuivré).",
+        earTip: "Weit, edel und rund mit weichem Einschwingen – wirkt wie ein goldener Glanz zwischen Holz- und Blechbläsern.",
+        desc: "Entwickelt aus dem rund 3,7 Meter langen Jagdhorn und gewunden aufgewickelt. Weil es überwiegend eng-konisch in den hohen Naturtönen spielt, klingt es edel, weit und rund – es bildet die perfekte klangliche Brücke zwischen Holzbläsern und tiefem Blech. Mit der rechten Hand tief im Schalltrichter lassen sich die Höhen abrunden oder schmetternd <em>stopfen</em> (Cuivré).",
         demos: [
-          { label: "Horn-Quinte hören", style: "brass", notes: "F3,C4,F4,A4", dur: 1.15, step: 380 }
+          { label: "Horn-Ruf (Quinte & Terz)", style: "horn", notes: "F3,C4,F4,A4", dur: 1.05, step: 380, articulation: "legato" }
         ]
       },
       {
         name: "Posaune (Tenor- & Bassposaune)",
+        icon: "inst-trombone",
         tag: "Stufenloser Zug (7 Positionen)",
         tagClass: "tag-lilac",
         range: "E – f² (mit Quartventil bis H₁)",
+        rangeMidi: [40, 77],
         tuning: "Grundstimmung B, notiert klingend (nicht transponierend)",
         role: "Satter Akkordsatz, Glissando & Jazz-Soli",
+        earTip: "Kraftvolle, klare tiefe Mitten – und unverwechselbar, sobald ein stufenloses Zug-Glissando von Ton zu Ton gleitet.",
         desc: "Statt Ventilen verlängert ein leichtgängiger U-Zug das zylindrische Rohr in 7 Halbton-Positionen. Vorteil: Posaunisten können Mikrointervalle völlig rein nach Gehör korrigieren und echte stufenlose <strong>Glissandi</strong> (Stürze von Ton zu Ton) spielen.",
         demos: [
-          { label: "Posaunensatz (Tiefe Mitten)", style: "brass", notes: "Bb2,F3,Bb3,D4", dur: 1.05, step: 320 }
+          { label: "Posaune (tiefe Mitten)", style: "trombone", notes: "Bb2,F3,Bb3,D4", dur: 1.0, step: 330, articulation: "legato" },
+          { label: "Posaunen-Glissando (Zug)", style: "trombone-gliss", notes: "F3,Bb3", dur: 1.2, step: 520 }
         ]
       },
       {
         name: "Tuba & Euphonium",
+        icon: "inst-tuba",
         tag: "Weit-konischer Bass",
         tagClass: "tag-peach",
         range: "D₁ – f¹ (Kontrabasstuba ab B₂)",
+        rangeMidi: [26, 65],
         tuning: "In F, Es, C oder B",
         role: "Majestätisches Bassfundament & weicher Tiefenklang",
-        desc: "Über 5 bis knapp 6 Meter weit-konisches Messingrohr sorgen für einen erstaunlich warmen, runden und fülligen Bass – völlig ohne das schneidende Scheppern engerer Blechinstrumente. Im Blasorchester liefert die Tuba (oft zusammen mit dem sanft-singenden <em>Euphonium</em>) das tragende Fundament.",
+        earTip: "Satt, rund und samtig-tief ohne scharfes Schnarren – trägt das gesamte Blech wie ein weiches Fundament.",
+        desc: "Über 5 bis knapp 6 Meter weit-konisches Messingrohr sorgen für einen erstaunlich warmen, runden und fülligen Bass – völlig ohne das schneidende Scheppern engerer Blechinstrumente. Im Blasorchester liefert die Tuba (oft zusammen mit dem sanft-singenden <em>Euphonium</em>) das tragende Fundament.",
         demos: [
-          { label: "Tuba-Fundament (Oktave + Quinte)", style: "brass", notes: "F1,C2,F2", dur: 1.25, step: 420 }
+          { label: "Tuba-Fundament (Oktave + Quinte)", style: "tuba", notes: "F1,C2,F2", dur: 1.05, step: 420, articulation: "legato" }
         ]
       }
     ],
     extraBox: {
-      heading: "Klangverwandlung durch Dämpfer (Mutes) & Spielweisen",
+      heading: "Klangverwandlung durch Dämpfer (Mutes) im Hörvergleich",
       facts: [
         { title: "Straight Mute (Spitzdämpfer)", text: "Aus Metall oder Fiberglas: filtert die tiefen Anteile heraus und macht Trompete/Posaune metallisch-spitz und scharf (oft im Jazz & bei Schostakowitsch)." },
         { title: "Harmon / Wah-Wah Mute", text: "Berühmt durch Miles Davis: verschließt den Schallbecher komplett und lässt den Klang nur durch eine kleine Röhre austreten – intim, näselnd und durch Öffnen/Schließen mit der Hand entsteht der „Wah-Wah“-Effekt." },
         { title: "Cup Mute & Plunger", text: "Ein Becherdämpfer rundet schrille Höhen samtig ab; mit dem <em>Plunger</em> (einfache Gummisaugglocke!) „spricht“ ein Bigband-Bläser förmlich über das Instrument." }
+      ],
+      demos: [
+        { label: "Offene Trompete", style: "trumpet", notes: "G4,C5,E5,G5", dur: 0.95, step: 280, articulation: "legato" },
+        { label: "Straight Mute (spitz)", style: "brass-mute", notes: "G4,C5,E5,G5", dur: 0.95, step: 280, articulation: "legato" },
+        { label: "Harmon / Wah-Wah Mute", style: "brass-wah", notes: "G4,Bb4,C5,G4", dur: 1.05, step: 340, articulation: "legato" }
       ]
-    }
+    },
+    toolLinks: [
+      { type: "tool", target: "transpose" },
+      { type: "ref", target: "intonation" }
+    ]
   },
 
   keyboards: {
     title: "Tasteninstrumente",
-    subtitle: "Hammer, Federkiel, Pfeifenluft & elektromechanische Klassiker",
+    subtitle: "Hammer, Federkiel, Pfeifenluft, Elektromechanik & Balg",
+    icon: "tool-keyboard",
+    familyChart: true,
     intro: {
       tag: "Polyphone Alleskönner",
       tagClass: "tag-peach",
       chip: "Tasten-Steuerung",
-      heading: "Eine Tastatur – vier völlig verschiedene Klangwelten",
-      body: "Was Klavier, Cembalo, Kirchenorgel und Fender Rhodes eint, ist allein das Interface: 12 Tasten pro Oktave (7 weiße, 5 schwarze) erlauben einem einzelnen Menschen, gleichzeitig Bass, vollständige Akkorde und Melodie zu spielen. Was unter der Haube beim Tastendruck passiert, unterscheidet sich physikalisch wie Tag und Nacht."
+      heading: "Eine Tastatur – völlig verschiedene Klangwelten",
+      body: "Was Klavier, Cembalo, Kirchenorgel, Fender Rhodes und Akkordeon eint, ist allein das Interface: 12 Tasten pro Oktave (7 weiße, 5 schwarze) erlauben einem einzelnen Menschen, gleichzeitig Bass, vollständige Akkorde und Melodie zu spielen. Was unter der Haube beim Tastendruck passiert, unterscheidet sich physikalisch wie Tag und Nacht."
     },
     items: [
       {
         name: "Klavier & Konzertflügel",
+        icon: "inst-grand-piano",
         tag: "Saiten angeschlagen (Hammermechanik)",
         tagClass: "tag-peach",
         range: "A₂ – c⁵ (88 Tasten • 27,5 – 4.186 Hz)",
+        rangeMidi: [21, 108],
         tuning: "Gleichstufig temperiert (ca. 230 Saiten)",
         role: "Universal-Instrument in Klassik, Jazz, Pop & Komposition",
+        earTip: "Klarer, dynamischer Hammer-Anschlag gefolgt von einem natürlichen, langen Ausklang – extrem variabel von flüsterleise bis kraftvoll.",
         desc: "Filzbezogene Hämmer <strong>schlagen</strong> gegen gespannte Stahlsaiten (im Diskant je 3 Chor-Saiten pro Ton!) und fallen sofort zurück, damit die Saite frei schwingt. Das rechte <em>Haltepedal</em> hebt alle Dämpfer gleichzeitig: ungespielte Saiten schwingen durch Obertöne sympathisch mit und schaffen ein leuchtendes Klangbad.",
         demos: [
-          { label: "Flügel-Klang (Pedal-Arpeggio)", style: "piano", notes: "C3,G3,E4,G4,B4,D5", dur: 1.2, step: 220 }
+          { label: "Flügel-Klang (Pedal-Arpeggio)", style: "piano", notes: "C3,G3,E4,G4,B4,D5", dur: 1.25, step: 210, articulation: "arpeggio" }
         ]
       },
       {
         name: "Cembalo (Harpsichord)",
+        icon: "inst-harpsichord",
         tag: "Saiten gezupft (Kiele / Plektren)",
         tagClass: "tag-sage",
         range: "F₁ – f³",
+        rangeMidi: [29, 89],
         tuning: "Oft historische Temperierungen (Werckmeister/Vallotti)",
         role: "Barocke Basso-Continuo-Basis & silbriger Anschlag",
+        earTip: "Metallisch-silbriges, rasches Zupfen mit kurzem Nachklang und kaum Lautstärkeunterschied – sofort barock.",
         desc: "Statt Hämmer zu werfen, zupft ein kleiner Federkiel (heute Delrin) beim Tastendruck die Saite an. Darum hat der Fingerdruck kaum Einfluss auf die Lautstärke: Dynamik entsteht beim Cembalo durch Registerzüge (4', 8', Koppeln) und durch dichte vs. lichte Akkorde und Verzierungen. Extrem obertonreich und rhythmisch prägnant.",
         demos: [
-          { label: "Cembalo-Silberklang", style: "cembalo", notes: "D4,F4,A4,D5,C#5,D5", dur: 0.9, step: 210 }
+          { label: "Cembalo-Silberklang", style: "cembalo", notes: "D4,F4,A4,D5,C#5,D5", dur: 0.72, step: 195, articulation: "arpeggio" }
         ]
       },
       {
         name: "Pfeifenorgel & Harmonium",
+        icon: "inst-pipe-organ",
         tag: "Aerophon (Windladen & Register)",
         tagClass: "tag-lilac",
-        range: "Sub-Bass bis 16'/32' (> 16 Hz!) bis 1'-Mixturen",
+        range: "Sub-Bass bis 16'/32' (< 16 Hz!) bis 1'-Mixturen",
+        rangeMidi: [21, 108],
         tuning: "Labial- & Lingualpfeifen in Fußlagen",
         role: "Monumentale Mehrstimmigkeit mit endlosem Sustain",
+        earTip: "Der Ton verklingt nicht nach dem Anschlag, sondern steht gleichmäßig voll im Raum, bis die Taste losgelassen wird.",
         desc: "Der Organist steuert mit Händen (Manuale) und Füßen (Pedal) Ventile unter hunderten bis tausenden Metall- und Holzpfeifen. <em>Labialpfeifen</em> funktionieren wie Blockflöten, <em>Zungenpfeifen</em> schnarren wie Klarinetten/Trompeten. Ein Ton hält exakt so lange voll laut an, bis man den Finger hebt!",
         demos: [
-          { label: "Orgel-Register (Vollklang)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2.0, step: 0 }
+          { label: "Pfeifenorgel (Vollklang)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2.0, step: 0 }
         ]
       },
       {
-        name: "Moderne Tasten: Fender Rhodes, Hammond & Stage Piano",
-        tag: "Elektromechanik & Bühnen-Kult",
-        tagClass: "tag-sage",
-        range: "73 bis 88 Tasten / Zugriegel-Kontrolle",
-        tuning: "Tonabnehmer, Tonräder & Physical Modeling",
-        role: "Jazz, Funk, Soul, Gospel, Rock & aktuelle Pop-Hits",
-        desc: "Das <strong>Fender Rhodes</strong> schlägt echte Metall-Stimmzinken (Tines) mit Hämmern an, die über Tonabnehmer wie bei einer E-Gitarre abgenommen werden – glockig-weich und perfekt für Neo-Soul. Das <strong>Clavinet</strong> zupft Saiten mechanisch für knalligen Funk. Die <strong>Hammond B3</strong> mischt per 9 <em>Zugriegeln (Drawbars)</em> elektromagnetisch erzeugte Obertöne (Fußlagen!) und schickt sie durch einen rotierenden <em>Leslie-Lautsprecher</em>.",
+        name: "Fender Rhodes & Stage Piano",
+        icon: "inst-epiano",
+        tag: "Elektromechanische Stimmzinken",
+        tagClass: "tag-peach",
+        range: "73 bis 88 Tasten (E – e⁴)",
+        rangeMidi: [28, 100],
+        tuning: "Metall-Tines über Tonabnehmern",
+        role: "Jazz, Neo-Soul, Pop-Balladen & Lo-Fi",
+        earTip: "Glockig-warmer Anschlag (wie feines Metall-Pling) über weichem Grundton, oft mit sanft schwebendem Tremolo.",
+        desc: "Das legendäre <strong>Fender Rhodes</strong> schlägt echte Metall-Stimmzinken (<em>Tines</em>) mit Filz-/Gummihämmern an, die wie bei einer E-Gitarre elektromagnetisch abgenommen werden. Leise gespielt klingt es kristallklar-samtig, fest angeschlagen entsteht der typische warme „Bark“-Biss. Moderne Stage Pianos bilden Rhodes, Wurlitzer und Konzertflügel portabel für die Bühne nach.",
         demos: [
-          { label: "Orgel-Groove (Drawbar-Charakter)", style: "organ", notes: "G3,B3,D4,F4", dur: 1.5, step: 0 },
-          { label: "E-Piano/Warmes Voicing", style: "piano", notes: "F3,A3,C4,E4,G4", dur: 1.6, step: 140 }
+          { label: "Fender Rhodes (Neo-Soul-Voicing)", style: "rhodes", notes: "F3,A3,C4,E4,G4", dur: 1.75, step: 110, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "Hammond B3 & Clavinet",
+        icon: "inst-hammond",
+        tag: "Tonräder, Zugriegel & Funk-Kult",
+        tagClass: "tag-sage",
+        range: "2 Manuale + Basspedal (C – c⁴)",
+        rangeMidi: [36, 96],
+        tuning: "9 Zugriegel (Drawbars) + Leslie-Kabinett",
+        role: "Gospel, Soul, Jazz-Trio, Funk & Classic Rock",
+        earTip: "Kurzer percussiver Tasten-Klick beim Einschalten, cremige Orgel-Obertöne und wirbelnder Leslie-Schimmer.",
+        desc: "Die <strong>Hammond B3</strong> mischt per 9 <em>Zugriegeln (Drawbars)</em> elektromagnetisch von rotierenden Tonrädern erzeugte Sinustöne (in Orgel-Fußlagen!) und schickt sie durch einen rotierenden <em>Leslie-Lautsprecher</em>. Das ebenfalls elektromechanische <strong>Clavinet</strong> zupft echte Saiten mit Gummistempeln – der knallige Funk-Klassiker von Stevie Wonder.",
+        demos: [
+          { label: "Hammond-Zugriegel (Jazz-Voicing)", style: "hammond", notes: "G3,B3,D4,F4,A4", dur: 1.65, step: 0 }
+        ]
+      },
+      {
+        name: "Akkordeon & Bandoneon",
+        icon: "inst-accordion",
+        tag: "Durchschlagende Zungen + Balg",
+        tagClass: "tag-lilac",
+        range: "f – a³ (Diskant + Bass-Knopfmanual)",
+        rangeMidi: [41, 93],
+        tuning: "Stimmzungen-Chöre (oft mit Schwebung/Musette)",
+        role: "Tango, Chanson, Weltmusik, Folk & Neue Musik",
+        earTip: "Warmer, atmender Balg-Klang mit feiner Schwebung (Tremolo) zwischen leicht verstimmten Zungenchören.",
+        desc: "Durch Ziehen und Drücken des <em>Balgs</em> strömt Luft an dutzenden feinen Metall-Stimmzungen vorbei. Wie bei Streichern kann der Spieler den Ton während des Klingens anschwellen lassen (Crescendo auf einer gehaltenen Note!). Das argentinische <em>Bandoneon</em> trägt den sehnsüchtigen Klang des Tangos.",
+        demos: [
+          { label: "Akkordeon (Musette-Melodie)", style: "accordion", notes: "A3,C4,E4,A4,G4,E4", dur: 0.9, step: 270, articulation: "legato" }
         ]
       }
+    ],
+    extraBox: {
+      heading: "Eine Taste, vier Physik-Welten im Direktvergleich",
+      facts: [
+        { title: "Hüllkurve macht den Unterschied", text: "Spiele denselben C-Dur-Akkord auf allen vier Instrumenten unten: <em>Klavier</em> schlägt an und klingt langsam ab, <em>Cembalo</em> zupft hell und kurz, <em>Orgel</em> hält endlos voll durch, <em>Rhodes</em> singt glockig-weich." },
+        { title: "Dynamik über Finger vs. Luft", text: "Auf Klavier und Rhodes bestimmt die Anschlagsgeschwindigkeit die Lautstärke. Auf Cembalo und Pfeifenorgel ändern Registerzüge die Klangfülle, beim Akkordeon der Balgdruck." }
+      ],
+      demos: [
+        { label: "Klavier (C-Dur)", style: "piano", notes: "C4,E4,G4", dur: 1.5, step: 0 },
+        { label: "Cembalo (C-Dur)", style: "cembalo", notes: "C4,E4,G4", dur: 1.2, step: 0 },
+        { label: "Orgel (C-Dur)", style: "organ", notes: "C4,E4,G4", dur: 1.6, step: 0 },
+        { label: "Rhodes (C-Dur)", style: "rhodes", notes: "C4,E4,G4", dur: 1.6, step: 0 }
+      ]
+    },
+    toolLinks: [
+      { type: "tool", target: "piano-guide" },
+      { type: "tool", target: "freeplay" }
     ]
   },
 
   plucked: {
     title: "Zupf- & Gitarreninstrumente",
-    subtitle: "Nylon, Stahl, elektromagnetische Pickups, E-Bass & Konzertharfe",
+    subtitle: "Nylon, Stahl, Pickups, E-Bass, Harfe & Welt-Zupfinstrumente",
+    icon: "inst-plucked",
+    familyChart: true,
     intro: {
       tag: "Anzupfen der Saite",
       tagClass: "tag-sage",
@@ -3588,58 +3890,120 @@ const INSTRUMENT_MODULES_DATA = {
     items: [
       {
         name: "Konzertgitarre (Nylon) & Westerngitarre (Stahl)",
+        icon: "inst-acoustic-guitar",
         tag: "Akustische Resonanzkörper",
         tagClass: "tag-peach",
         range: "E – h² (klingend • notiert +1 Oktave)",
+        rangeMidi: [40, 83],
         tuning: "Standard: E – A – d – g – h – e¹",
         role: "Begleitung, Fingerpicking, Flamenco & Songwriting",
+        earTip: "Nylon klingt weich, rund und holzig; Stahlsaiten glitzern deutlich heller, länger und metallisch-präsent.",
         desc: "Die klassische <em>Konzertgitarre</em> mit Nylonsaiten (und umwickelten Basssaiten) überzeugt durch runde Wärme, klare Stimmtrennung und weiches Vibrato. Die <em>Westerngitarre</em> mit Stahlsaiten steht unter deutlich höherem Zug und schneidet mit hellen, glitzernden Obertönen viel lauter durch ein Arrangement (Strumming/Akustik-Pop).",
         demos: [
-          { label: "Gitarren-Akkord (Arpeggio)", style: "guitar", notes: "E2,B2,E3,G#3,B3,E4", dur: 1.3, step: 170 }
+          { label: "Konzertgitarre (Nylon, warm)", style: "nylon", notes: "E2,B2,E3,G#3,B3,E4", dur: 1.3, step: 165, articulation: "arpeggio" },
+          { label: "Westerngitarre (Stahl, brillant)", style: "guitar", notes: "E2,B2,E3,G#3,B3,E4", dur: 1.3, step: 165, articulation: "arpeggio" }
         ]
       },
       {
         name: "E-Gitarre & Effektkette",
+        icon: "inst-electric-guitar",
         tag: "Magnetische Tonabnehmer + Amp",
         tagClass: "tag-lilac",
         range: "E – e³ (mit Bending & Harmonics)",
+        rangeMidi: [40, 88],
         tuning: "E – A – d – g – h – e¹ (oft auch Drop-Tunings)",
         role: "Funk-Riffs, Clean-Chords, Rock-Riffs & singende Leads",
-        desc: "Eine Massivholz-E-Gitarre besitzt fast keinen akustischen Resonanzkörper: Magnetische Spulen (<em>Pickups</em>) wandeln die Saitenschwingung in Wechselstrom um. <strong>Single Coils</strong> (Strat/Tele) klingen klar, perlend und knackig; doppelspulige <strong>Humbucker</strong> (Les Paul) unterdrücken Brummen und liefern fette, cremige Mitten. Erst Verstärker, Overdrive/Verzerrung (fügt dichte Obertöne hinzu!) und Effekte wie Reverb oder Delay machen den Ton komplett.",
+        earTip: "Clean perlt sie glasklar und direkt; mit Overdrive/Verzerrung verdichten Obertöne den Ton zu tragenden Rock-Riffs.",
+        desc: "Eine Massivholz-E-Gitarre besitzt fast keinen akustischen Resonanzkörper: Magnetische Spulen (<em>Pickups</em>) wandeln die Saitenschwingung in Wechselstrom um. <strong>Single Coils</strong> (Strat/Tele) klingen klar, perlend und knackig; doppelspulige <strong>Humbucker</strong> (Les Paul) unterdrücken Brummen und liefern fette, cremige Mitten. Erst Verstärker, Overdrive/Verzerrung und Effekte machen den Ton komplett.",
         demos: [
-          { label: "Clean-Voicing (Quart-Akkord)", style: "guitar", notes: "A2,D3,G3,C4,E4", dur: 1.4, step: 140 }
+          { label: "E-Gitarre Clean (Quart-Voicing)", style: "eguitar-clean", notes: "A2,D3,G3,C4,E4", dur: 1.35, step: 120, articulation: "arpeggio" },
+          { label: "E-Gitarre Overdrive (Rock-Riff)", style: "eguitar-overdrive", notes: "E2,G2,A2,E2,G2,B2,A2", dur: 0.55, step: 220, articulation: "legato" }
         ]
       },
       {
         name: "E-Bass (4-, 5-Saiter & Fretless)",
+        icon: "inst-electric-bass",
         tag: "Verbindung von Kick & Harmonie",
         tagClass: "tag-sage",
         range: "E₁ (oder H₂ beim 5-Saiter) – g¹",
+        rangeMidi: [28, 67],
         tuning: "E₁ – A₁ – D – G",
         role: "Groove-Anker mit Schlagzeug, Fundament aller Bandstile",
+        earTip: "Fester, definierter Tiefen-Anschlag eine Oktave unter der Gitarre – verknüpft Rhythmus und Akkord-Grundtöne.",
         desc: "Akustisch eine Oktave tiefer als die Gitarre und identisch mit dem Kontrabass gestimmt – jedoch mit Bünden für exakte Intonation. Gespielt wird mit den Fingern (warm, rund), dem Plektrum (knackig mit starkem Attack im Rock/Punk) oder per <strong>Slap & Pop</strong> (Daumenschlag + Angerissenes für Funk). Der <em>Fretless-Bass</em> verzichtet auf Bünde und ermöglicht singendes Vibrato.",
         demos: [
-          { label: "E-Bass-Groove (Oktave & Quinte)", style: "ebass", notes: "E1,E1,G1,A1,B1,E2", dur: 0.75, step: 260 }
+          { label: "E-Bass-Groove (Oktave & Quinte)", style: "ebass", notes: "E1,E1,G1,A1,B1,E2", dur: 0.65, step: 260, articulation: "legato" }
         ]
       },
       {
-        name: "Konzertharfe, Mandoline, Banjo & Ukulele",
-        tag: "Weitere gezupfte Farben",
+        name: "Konzertharfe (Doppelpedalharfe)",
+        icon: "inst-harp",
+        tag: "47 Saiten & 7 Doppelpedale",
         tagClass: "tag-peach",
-        range: "Harfe: Ces₁ – ges⁴ (47 Saiten)",
-        tuning: "Harfe: Diatonisch mit 7 Doppelpedalen",
-        role: "Schimmernde Glissandi, Folk & Akustik-Texturen",
-        desc: "Jede der 47 Saiten einer Konzertharfe hat ihre eigene Tonstufe (rot für C, blau/schwarz für F); sieben Pedale mit je drei Einraststufen stimmen alle Oktaven einer Note blitzschnell auf ♭, ♮ oder ♯ um. Daneben prägen <em>Mandoline</em> (doppelchörige Geigenstimmung), <em>Banjo</em> (Fellresonator mit metallischem Attack) und <em>Ukulele</em> zahllose Stile.",
+        range: "Ces₁ – ges⁴ (über 6,5 Oktaven)",
+        rangeMidi: [23, 103],
+        tuning: "Diatonisch (rot = C, blau/schwarz = F)",
+        role: "Schimmernde Glissandi, Arpeggien & Orchester-Glanz",
+        earTip: "Schwereloses, glockig-fließendes Perlen mit langem Nachklang – unvergleichlich bei schnellen Harfen-Glissandi.",
+        desc: "Jede der 47 Saiten einer Konzertharfe hat ihre eigene diatonische Tonstufe. Sieben Fußpedale mit je drei Einraststufen (♭, ♮, ♯) stimmen alle Oktaven eines Stammtons blitzschnell mechanisch um. So kann die Harfe sogar über alle Saiten hinweg ein schillerndes Glissando in exakt einem einzigen Akkord spielen.",
         demos: [
-          { label: "Harfen-ähnliches Glissando/Arpeggio", style: "guitar", notes: "C3,D3,E3,G3,A3,C4,D4,E4,G4", dur: 0.9, step: 110 }
+          { label: "Harfen-Glissando (Pentatonik)", style: "harp", notes: "C3,D3,E3,G3,A3,C4,D4,E4,G4", dur: 1.15, step: 115, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "Ukulele, Mandoline & Banjo",
+        icon: "inst-banjo",
+        tag: "Kompakte Folk- & Acoustic-Farben",
+        tagClass: "tag-sage",
+        range: "c¹ – a³ (je nach Instrument)",
+        rangeMidi: [55, 93],
+        tuning: "Ukulele: g¹–c¹–e¹–a¹ • Mandoline: wie Violine",
+        role: "Sonnige Begleitung, Bluegrass, Folk & Indie-Pop",
+        earTip: "Ukulele leicht, hoch und sonnig; Mandoline silbrig mit doppelchörigem Tremolo; Banjo scharf-perkussiv dank Trommelfell.",
+        desc: "Die hawaiianische <strong>Ukulele</strong> nutzt 4 weiche Nylonsaiten in rückläufiger Stimmung (die oberste Saite ist hoch gestimmt!). Die <strong>Mandoline</strong> hat vier doppelchörige Stahlsaitenpaare wie eine Geige. Beim <strong>Banjo</strong> überträgt der Steg die Schwingung auf ein gespanntes Trommelfell – daher sein extrem direkter, heller Twang.",
+        demos: [
+          { label: "Ukulele (sonniges Zupfen)", style: "ukulele", notes: "G4,C4,E4,A4,G4,C5", dur: 0.85, step: 150, articulation: "arpeggio" },
+          { label: "Banjo (knackiger Twang)", style: "banjo", notes: "G4,D4,G4,B4,D5,B4", dur: 0.55, step: 155, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "Welt-Zupfinstrumente: Oud, Sitar & Koto",
+        icon: "inst-oud",
+        tag: "Globale Saitentraditionen",
+        tagClass: "tag-lilac",
+        range: "Ca. D – g² (je nach Kulturkreis)",
+        rangeMidi: [38, 79],
+        tuning: "Oud: bundlos (Maqam) • Sitar: Resonanzsaiten",
+        role: "Arabische Maqam-Musik, indische Ragas & japanische Klassik",
+        earTip: "Oud klingt warm, rund und holzig-intuitiv ohne Bünde; Sitar schwirrt obertonreich über mitschwingenden Saiten.",
+        desc: "Die bundlose arabische <strong>Oud</strong> ist die historische Vorfahrin unserer europäischen Laute – ihr rundes Griffbrett erlaubt feinste Vierteltöne und neutrale Terzen. Die indische <strong>Sitar</strong> besitzt bis zu 13 zusätzliche Resonanzsaiten, die einen schimmernden Oberton-Teppich tragen, während die japanische <strong>Koto</strong> 13 lange Seiden- oder Nylonsaiten über beweglichen Stegen zupft.",
+        demos: [
+          { label: "Oud (warme Maqam-Figur)", style: "oud", notes: "D3,Eb3,F#3,G3,A3,G3,F#3,D3", dur: 0.85, step: 270, articulation: "legato" }
         ]
       }
+    ],
+    extraBox: {
+      heading: "Anschlagsort direkt hören: Sul tasto vs. Sul ponticello",
+      facts: [
+        { title: "Sul tasto (über dem Griffbrett)", text: "Zupfst du nah an der Saitenmitte, dominieren Grundton und warme tiefe Obertöne – der Klang wird rund, glockig und weich." },
+        { title: "Sul ponticello (dicht am Steg)", text: "Direkt am Steg lassen sich vor allem hohe Obertöne anregen – derselbe Ton klingt plötzlich hell, metallisch, schlank und durchsetzungsfähig." }
+      ],
+      demos: [
+        { label: "Sul tasto (weich am Griffbrett)", style: "sul-tasto", notes: "E3,G3,B3,E4", dur: 1.2, step: 170, articulation: "arpeggio" },
+        { label: "Sul ponticello (brillant am Steg)", style: "sul-ponticello", notes: "E3,G3,B3,E4", dur: 1.2, step: 170, articulation: "arpeggio" }
+      ]
+    },
+    toolLinks: [
+      { type: "tool", target: "fretboard" },
+      { type: "tool", target: "capo" },
+      { type: "tool", target: "tuner" }
     ]
   },
 
   electronic: {
     title: "Moderne & Elektronische Instrumente",
-    subtitle: "Synthesizer-Bausteine, Sampler, Drumcomputer & Studio-Effekte",
+    subtitle: "Synthesizer-Bausteine, FM, Sampler, Effekte & DAW",
+    icon: "inst-electronic",
     intro: {
       tag: "Klangdesign & Produktion",
       tagClass: "tag-sage",
@@ -3650,59 +4014,99 @@ const INSTRUMENT_MODULES_DATA = {
     items: [
       {
         name: "Subtraktive Synthesizer (Analog & Virtual-Analog)",
+        icon: "inst-synth-analog",
         tag: "Oszillator + Filter + Hüllkurve",
         tagClass: "tag-sage",
         range: "Beliebig (Sub-Bass 20 Hz bis Ultra-Höhen)",
         tuning: "Volt/Oktave oder MIDI (inkl. Mikrotonalität)",
         role: "Fette Bässe, Sägezahn-Leads, warme Flächenpads",
+        earTip: "Satter, obertonreicher Grundklang, der sich durch Öffnen und Schließen des Resonanz-Filters fließend von dumpf nach strahlend verwandelt.",
         desc: "Das berühmteste Prinzip seit dem Minimoog: <strong>1. Oszillator (VCO)</strong> erzeugt obertonreiche Grundwellen wie <em>Sägezahn</em> (alle Obertöne – fett & streicherartig), <em>Rechteck/Puls</em> (nur ungeradzahlige – hohl/kraftvoll) oder <em>Dreieck/Sinus</em> (weich/sub). <strong>2. Filter (VCF)</strong> schneidet per <em>Cutoff</em> und <em>Resonanz</em> Obertöne ab („Wow“-Filterfahrten!). <strong>3. Hüllkurve (ADSR)</strong> regelt Attack, Decay, Sustain und Release.",
         demos: [
-          { label: "Sägezahn-Synth (Oberton-Lead)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 230 },
-          { label: "Warmes Analog-Pad (Fläche)", style: "synth-pad", notes: "C3,G3,B3,D4,E4", dur: 2.3, step: 0 }
+          { label: "Sägezahn-Lead (Legato)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 240, articulation: "legato" },
+          { label: "Filter-Sweep (Cutoff + Resonanz)", style: "synth-filter", notes: "C2,G2,C3,E3", dur: 2.2, step: 0 },
+          { label: "Warmes Analog-Pad", style: "synth-pad", notes: "C3,G3,B3,D4,E4", dur: 2.2, step: 0 }
         ]
       },
       {
         name: "FM-, Wavetable- & Granular-Synthese",
+        icon: "inst-synth-fm",
         tag: "Digitale Klangwelten",
         tagClass: "tag-lilac",
         range: "Ultra-flexibel bis zu geräuschhaften Texturen",
         tuning: "Digital exakt / frei stimmbar",
         role: "80er-Glocken-E-Pianos, EDM-Bässe & Film-Sounddesign",
+        earTip: "Glasklare, glockige oder metallisch schimmernde Obertöne, die sich im Einschwingmoment blitzschnell verändern.",
         desc: "<strong>FM-Synthese</strong> (berühmt durch den Yamaha DX7) moduliert die Frequenz einer Welle mit einer zweiten hörbaren Welle – so entstehen komplexe metallische Glocken, crispe E-Pianos und zupfige Slap-Bässe ohne Filter. <strong>Wavetable-Synths</strong> morphen nahtlos zwischen gespeicherten Einzelwellenformen, während <strong>Granular-Synthese</strong> Aufnahmen in winzige Klangkörnchen („Grains“, 10–50 ms) zerlegt und neu schichtet.",
         demos: [
-          { label: "Schwebendes Pad-Voicing", style: "synth-pad", notes: "A2,E3,G3,B3,D4", dur: 2.3, step: 0 }
+          { label: "FM-Glocken / DX7-Charakter", style: "fm-bell", notes: "C5,G4,E5,B4,C5", dur: 1.25, step: 260, articulation: "arpeggio" },
+          { label: "Schwebendes Pad-Voicing", style: "synth-pad", notes: "A2,E3,G3,B3,D4", dur: 2.2, step: 0 }
         ]
       },
       {
         name: "Sampler, Mellotron & Drumcomputer (808 / 909 / MPC)",
+        icon: "inst-drum-machine",
         tag: "Sampling & Step-Sequencing",
         tagClass: "tag-peach",
         range: "Volles Spektrum über Pitch-Shifting",
         tuning: "Chromatisch spielbar über Tastatur & Pads",
         role: "Hip-Hop, House, Techno, Pop-Beats & Orchester-Mockups",
+        earTip: "Die 808-Sub-Bass-Linie hörst du als runden, tiefen Sinus-Druck mit kurzem Kick-Stoß ganz am Anfang.",
         desc: "Ein <strong>Sampler</strong> nimmt beliebige reale Klänge (Chöre, Schallplatten, Alltagsgeräusche) auf und macht sie chromatisch spielbar (Vorläufer war das analoge Tonband-<em>Mellotron</em> der Beatles!). Legendäre <strong>Drumcomputer</strong> wie die Roland <em>TR-808</em> schufen ikonische elektronische Kicks, Claps und Cowbells – die abklingende 808-Kick-Sinuswelle dient im Hip-Hop und Trap heute direkt als spielbare Sub-Bass-Melodie!",
         demos: [
-          { label: "808-Sub-Bass-Linie hören", style: "ebass", notes: "C1,C1,Eb1,G1,C2,G1", dur: 0.95, step: 310 }
+          { label: "808-Sub-Bass-Linie hören", style: "sub-808", notes: "C2,C2,Eb2,G2,C2", dur: 0.72, step: 310, articulation: "legato" }
         ]
       },
       {
-        name: "DAW, Virtuelle Instrumente & Effekte im Mix",
+        name: "Effektgeräte & Klangformung (Hall, Delay, Chorus, Drive)",
+        icon: "inst-effects-pedal",
+        tag: "Raum, Bewegung & Sättigung",
+        tagClass: "tag-lilac",
+        range: "Hinter jedem Signal – akustisch oder elektronisch",
+        tuning: "Dry / Wet-Mischverhältnis",
+        role: "Räumliche Tiefe, rhythmische Echos & Klangcharakter",
+        earTip: "Hall legt eine weiche Raumfahne um den Ton; Delay wiederholt ihn klar als rhythmisches Echo.",
+        desc: "Effekte sind längst eigenständige Instrumente: <strong>Reverb (Hall)</strong> simuliert echte Räume von der Wohnzimmer-Kammer bis zur Kathedrale. <strong>Delay (Echo)</strong> erzeugt rhythmische Wiederholungen. <strong>Chorus & Phaser</strong> schweben durch winzige Zeit- und Phasenverschiebungen, während <strong>Saturation / Overdrive</strong> warme Obertöne hinzufügt.",
+        demos: [
+          { label: "Trocken (Dry)", style: "fx-dry", notes: "A3,C4,E4,A4", dur: 1.0, step: 140, articulation: "arpeggio" },
+          { label: "+ Hall (Reverb)", style: "fx-reverb", notes: "A3,C4,E4,A4", dur: 1.1, step: 140, articulation: "arpeggio" },
+          { label: "+ Echo (Delay)", style: "fx-delay", notes: "A3,C4,E4,A4", dur: 0.9, step: 160, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "DAW, Virtuelle Instrumente & Studio-Mix",
+        icon: "inst-daw",
         tag: "Die moderne Studio-Werkbank",
         tagClass: "tag-sage",
         range: "Software-Umgebung (Studio am Rechner)",
         tuning: "Echtzeit-Pitch & Automation",
         role: "Komposition, Arrangement, Mixing & Mastering",
-        desc: "Heute ersetzt eine <em>Digital Audio Workstation (DAW)</em> ganze Bandmaschinen und Tonstudios: Über <strong>MIDI</strong> steuert man präzise Notenwerte und Dynamik an Software-Synthesizer oder gigantische Orchester-Sample-Libraries. Im Mix formen <strong>Equalizer (EQ)</strong> die Frequenzräume, <strong>Kompressoren</strong> bändigen Lautstärkesprünge, und <strong>Reverb / Delay</strong> schaffen künstliche Konzertsäle.",
+        earTip: "Gute Mixes wirken aufgeräumt, weil EQ, Kompression und Panorama jedem Klang seinen klaren Platz geben.",
+        desc: "Heute ersetzt eine <em>Digital Audio Workstation (DAW)</em> ganze Bandmaschinen und Tonstudios: Über <strong>MIDI</strong> steuert man präzise Notenwerte und Dynamik an Software-Synthesizer oder gigantische Orchester-Sample-Libraries. Im Mix formen <strong>Equalizer (EQ)</strong> die Frequenzräume, <strong>Kompressoren</strong> bändigen Lautstärkesprünge, und <strong>Automation</strong> hält den Song lebendig.",
         demos: [
-          { label: "Synth + Sub-Layer hören", style: "synth-saw", notes: "F2,C3,A3,E4", dur: 1.6, step: 140 }
+          { label: "Warmes Synth-Layer hören", style: "synth-pad", notes: "F2,C3,A3,E4", dur: 1.9, step: 0 }
         ]
       }
+    ],
+    extraBox: {
+      heading: "Die 4 Grundbausteine jedes Synthesizers",
+      facts: [
+        { title: "1. Oszillator (OSC)", text: "Liefert die rohe Grundwelle (Sinus, Dreieck, Sägezahn, Rechteck) und bestimmt Tonhöhe und Ausgangs-Obertongehalt." },
+        { title: "2. Filter (VCF)", text: "Formt die Helligkeit wie ein Bildhauer: Ein Tiefpass nimmt Höhen weg, <em>Resonanz</em> betont die Grenzfrequenz." },
+        { title: "3. Hüllkurve (ADSR)", text: "Legt den zeitlichen Verlauf fest: <em>Attack</em> (Einschwingen), <em>Decay</em> (Abfall), <em>Sustain</em> (Haltepegel), <em>Release</em> (Ausklang)." },
+        { title: "4. LFO (Modulation)", text: "Ein unhörbar langsamer Oszillator (0,1–10 Hz), der Tonhöhe (Vibrato), Lautstärke (Tremolo) oder Filter rhythmisch bewegt." }
+      ]
+    },
+    toolLinks: [
+      { type: "ref", target: "production" },
+      { type: "tool", target: "freeplay" }
     ]
   },
 
   ensembles: {
     title: "Orchester, Band & Ensembles",
     subtitle: "Warum verschiedene Instrumente zusammen nicht im Klangbrei versinken",
+    icon: "inst-ensembles",
     intro: {
       tag: "Arrangement & Frequenzraum",
       tagClass: "tag-peach",
@@ -3713,124 +4117,377 @@ const INSTRUMENT_MODULES_DATA = {
     items: [
       {
         name: "Das Sinfonieorchester (ca. 70–100 Musiker)",
+        icon: "inst-orchestra",
         tag: "4 klassische Gruppen",
         tagClass: "tag-peach",
         range: "Kontra-Bass bis Piccolo-Höhe (16 Hz – > 4 kHz)",
         tuning: "Einheits-Kammerton a¹ = 440 bis 443 Hz",
         role: "Maximale Dynamik- & Klangfarbenpalette",
+        earTip: "Breiter, tragender Streicher-Teppich als Basis, darüber gezielte Holzbläser-Farben und glanzvolle Blech-Höhepunkte.",
         desc: "Warum sitzen im Orchester über 50 Streicher neben nur je 2–4 Holz- und Blechbläsern? Weil eine einzige Trompete oder Posaune lauter schmettert als viele Violinen zusammen! Die großen Streichergruppen bilden das weiche, flächendeckende <em>Fundament</em>, während die individuell gefärbten Holzbläser Akzente setzen, das Blech glanzvolle Höhepunkte türmt und Pauke/Schlagwerk rhythmische Dramatik liefern.",
         demos: [
-          { label: "Streicher-Teppich + Blech-Akzent", style: "strings", notes: "C2,G2,E3,C4,G4", dur: 2.0, step: 0 },
-          { label: "Bläser-Fanfare darüber", style: "brass", notes: "C4,G4,C5,E5", dur: 1.1, step: 240 }
+          { label: "Streicher-Teppich + Blech-Fanfare", ensembleKey: "ens-orchestra" }
         ]
       },
       {
         name: "Kammermusik (Streichquartett & Bläserquintett)",
+        icon: "inst-quartet",
         tag: "Solistische Transparenz",
         tagClass: "tag-sage",
         range: "4 bis 5 gleichberechtigte Stimmen",
         tuning: "Reine Intonation im Zusammenspiel",
         role: "Feines Wechselgespräch wie im Chorsatz",
+        earTip: "Jede einzelne Stimme bleibt glasklar verfolgbar – wie ein Gespräch unter vier gleichberechtigten Personen.",
         desc: "Im klassischen <strong>Streichquartett</strong> (2 Violinen, Viola, Cello) bilden die vier Instrumente exakt das Gegenstück zum vierstimmigen SATB-Chor: homogen im Klang, maximal durchsichtig und beweglich. Im <strong>Bläserquintett</strong> (Flöte, Oboe, Klarinette, Fagott + Waldhorn!) reizt genau das Gegenteil: fünf völlig unterschiedliche Klangfarben verschmelzen durch das vermittelnde Horn.",
         demos: [
-          { label: "Streichquartett-Akkord (Cello → Violine)", style: "strings", notes: "C2,G3,D4,E4", dur: 1.5, step: 260 }
+          { label: "Streichquartett (4 Stimmen bauen auf)", ensembleKey: "ens-quartet" }
         ]
       },
       {
         name: "Bigband & Jazz-Combo",
+        icon: "inst-bigband",
         tag: "Rhythmusgruppe vs. Horn-Section",
         tagClass: "tag-lilac",
         range: "Komplette Jazz-Satztechnik (Block-Voicings)",
         tuning: "Swing-Phrasierung & Call-and-Response",
         role: "Antrieb durch Walking Bass/Drums + Bläser-Riffs",
+        earTip: "Durchlaufender Swing-Puls von Becken & Walking Bass unter präzisen, synkopierten Bläser-Einwürfen.",
         desc: "Eine klassische Bigband teilt sich klar auf: Die <strong>Rhythmusgruppe</strong> (Schlagzeug, Kontra-/E-Bass, Piano, Gitarre) liefert durchgehend Puls, Harmoniegerüst und Swing. Gegenüber steht die <strong>Horn-Section</strong> aus bis zu 5 Saxophonen, 4 Posaunen und 4 Trompeten, die sich in kompakten, reibungsreichen Jazz-Akkorden (<em>Drop-2-Voicings</em>) musikalische Bälle zuwerfen.",
         demos: [
-          { label: "Horn-Section-Voicing", style: "brass", notes: "Bb2,Ab3,C4,D4,G4", dur: 1.7, step: 0 }
+          { label: "Bigband (Walking Bass + Horn-Section)", ensembleKey: "ens-bigband" }
         ]
       },
       {
         name: "Moderne Pop-, Rock- & Funkband",
+        icon: "inst-rockband",
         tag: "Kompakte Rollenverteilung",
         tagClass: "tag-peach",
         range: "Sub-Fundament bis Präsenz-Vokalbereich",
         tuning: "Tightes Timing zwischen Kick & Bass",
         role: "Groove, eingängige Hooks & Gesangsfokus",
+        earTip: "Kick & E-Bass schweißen den Boden zusammen, Snare markiert 2 & 4, Tasten/Gitarren füllen die Mitten mit Raum für Gesang.",
         desc: "<strong>Bassdrum + E-Bass (oder 808)</strong> teilen sich den Sub-Bereich (40–250 Hz) als gemeinsamer Motor. <strong>Snare & Hi-Hat</strong> spannen das rhythmische Netz. <strong>Gitarren, Klavier oder Synths</strong> besetzen den warmen Mittelbereich (300 Hz – 3 kHz) – und halten sich bei der Strophe oft zurück, um dem <strong>Gesang</strong> in der Präsenz-Mitte (1–4 kHz) Luft zu lassen.",
         demos: [
-          { label: "Band-Voicing (Bass + Piano)", style: "piano", notes: "A2,E3,G3,B3,C#4", dur: 1.6, step: 110 }
+          { label: "Band-Groove (Drums + Bass + Piano)", ensembleKey: "ens-rockband" }
+        ]
+      },
+      {
+        name: "Chor & Vokalensemble (SATB)",
+        icon: "inst-choir-ensemble",
+        tag: "Stimmen als Instrument",
+        tagClass: "tag-lilac",
+        range: "Bass E bis Sopran c³ (SATB)",
+        tuning: "Flexible reine Intonation ohne feste Tasten",
+        role: "Reine Akkordverschmelzung, Text & menschliche Wärme",
+        earTip: "Nahtlose Verschmelzung von Sopran, Alt, Tenor und Bass – im A-cappella-Klang oft reiner und strahlender als Tasteninstrumente.",
+        desc: "Ein gemischter Chor teilt sich wie ein Streichquartett in vier Lagen (<strong>Sopran, Alt, Tenor, Bass</strong>). Weil menschliche Stimmen Tonhöhen stufenlos angleichen können, rasten reine Terzen und Quinten schwebungsfrei ein – ein Effekt, den man besonders im Barbershop- und A-cappella-Gesang hört.",
+        demos: [
+          { label: "SATB-Chor (Bass → Sopran)", ensembleKey: "ens-choir" }
         ]
       }
+    ],
+    extraBox: {
+      heading: "Goldene Regeln für transparentes Zusammenspiel",
+      facts: [
+        { title: "Jeder bekommt sein Frequenz-Stockwerk", text: "Spielen Bass, linke Klavierhand und Posaune gleichzeitig tiefe Akkorde unter 150 Hz, entsteht sofort Klangbrei. Gute Arrangements verteilen tief, mittel und hoch sauber." },
+        { title: "Frage und Antwort (Call & Response)", text: "Statt dass alle gleichzeitig spielen, wechseln sich Gruppen ab: Singt die Melodie, ruhen die Bläser – in der Gesangspause antwortet das Riff." },
+        { title: "Bühnen- & Stereo-Staffelung", text: "Im Konzertsaal sitzen leise Streicher vorn und lautes Blech/Schlagwerk hinten; im Studio verteilt das Stereo-Panorama Instrumente nach links, Mitte und rechts." }
+      ]
+    },
+    toolLinks: [
+      { type: "ref", target: "vocals" },
+      { type: "ref", target: "arranging" }
     ]
   }
 };
 
+function renderInstrumentRangeBarHTML(rangeMidi, toneClass, rangeLabel) {
+  if (!Array.isArray(rangeMidi) || rangeMidi.length < 2) return "";
+  const minPiano = 21; // A0
+  const maxPiano = 108; // C8
+  const span = maxPiano - minPiano;
+  const lo = Math.max(minPiano, Math.min(maxPiano - 2, Number(rangeMidi[0]) || minPiano));
+  const hi = Math.max(lo + 2, Math.min(maxPiano, Number(rangeMidi[1]) || maxPiano));
+  const leftPct = (((lo - minPiano) / span) * 100).toFixed(1);
+  const widthPct = Math.max(4.5, (((hi - lo) / span) * 100)).toFixed(1);
+  const c4Pct = (((60 - minPiano) / span) * 100).toFixed(1);
+  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+  const isGermanNames = lang === "de" || lang === "pl";
+  const lowMark = isGermanNames ? "A₂" : "A0";
+  const midMark = isGermanNames ? "c¹" : "C4";
+  const highMark = isGermanNames ? "c⁵" : "C8";
+  const aria = rangeLabel ? ` aria-label="${escapeHtml(rangeLabel)}"` : ' aria-hidden="true"';
+
+  return `
+    <div class="inst-range-viz" dir="ltr"${aria}>
+      <div class="inst-range-track">
+        <span class="inst-range-mid-tick" style="left:${c4Pct}%" title="${midMark}"></span>
+        <span class="inst-range-fill ${toneClass}" style="left:${leftPct}%;width:${widthPct}%"></span>
+      </div>
+      <div class="inst-range-scale" aria-hidden="true">
+        <span>${lowMark}</span>
+        <span>${midMark}</span>
+        <span>${highMark}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderInstrumentFamilyChartHTML(items) {
+  const pitched = (items || []).filter(it => Array.isArray(it.rangeMidi) && it.rangeMidi.length >= 2);
+  if (pitched.length < 2) return "";
+  const minPiano = 21;
+  const maxPiano = 108;
+  const span = maxPiano - minPiano;
+  const c4Pct = (((60 - minPiano) / span) * 100).toFixed(1);
+  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+  const isGermanNames = lang === "de" || lang === "pl";
+  const lowMark = isGermanNames ? "A₂" : "A0";
+  const midMark = isGermanNames ? "c¹" : "C4";
+  const highMark = isGermanNames ? "c⁵" : "C8";
+  const heading = tr("Tonumfänge im Vergleich (Klaviatur-Maßstab)", "Pitch ranges at a glance (88-key piano scale)", {
+    fr: "Étendues comparées (échelle d’un piano 88 touches)",
+    es: "Comparativa de registros (escala de piano de 88 teclas)",
+    it: "Estensioni a confronto (scala del pianoforte 88 tasti)",
+    pl: "Porównanie skali (na tle 88 klawiszy fortepianu)",
+    tr: "Ses aralıkları karşılaştırması (88 tuşlu piyano ölçeği)",
+    uk: "Порівняння діапазонів (шкала 88-клавішного фортепіано)",
+    ur: "سُری حدود کا موازنہ (88 کنجیوں والے پیانو کے پیمانے پر)",
+    ar: "مقارنة المدى الصوتي (على مقياس بيانو 88 مفتاحًا)"
+  });
+
+  const rows = pitched.map(item => {
+    const lo = Math.max(minPiano, Math.min(maxPiano - 2, item.rangeMidi[0]));
+    const hi = Math.max(lo + 2, Math.min(maxPiano, item.rangeMidi[1]));
+    const leftPct = (((lo - minPiano) / span) * 100).toFixed(1);
+    const widthPct = Math.max(4.5, (((hi - lo) / span) * 100)).toFixed(1);
+    const toneClass = getInstrumentTagTone(item.tagClass);
+    const shortName = String(item.name || "").split(" (")[0].split(":")[0].trim();
+    const miniIcon = typeof getLauscherIconSVG === "function" && item.icon
+      ? getLauscherIconSVG(item.icon, { size: 16 })
+      : "";
+    return `
+      <div class="inst-family-row">
+        <span class="inst-family-label">
+          ${miniIcon ? `<span class="inst-family-mini-icon ${toneClass}" aria-hidden="true">${miniIcon}</span>` : ""}
+          <span class="inst-family-name">${shortName}</span>
+        </span>
+        <div class="inst-range-track" dir="ltr" aria-hidden="true">
+          <span class="inst-range-mid-tick" style="left:${c4Pct}%"></span>
+          <span class="inst-range-fill ${toneClass}" style="left:${leftPct}%;width:${widthPct}%"></span>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="inst-family-chart">
+      <div class="inst-family-chart-head">
+        <strong>${heading}</strong>
+        <span class="inst-family-axis" dir="ltr">${lowMark} · ${midMark} · ${highMark}</span>
+      </div>
+      ${rows}
+    </div>
+  `;
+}
+
+function getInstrumentToolLinkLabel(link) {
+  const labels = {
+    "tool:piano-guide": tr("Klaviatur öffnen →", "Open Piano Guide →", {
+      fr: "Ouvrir le Clavier →", es: "Abrir Teclado →", it: "Apri Tastiera →", pl: "Otwórz Klawiaturę →",
+      tr: "Klavyeyi aç →", uk: "Відкрити клавіатуру →", ur: "کی بورڈ کھولیں ←", ar: "افتح لوحة المفاتيح ←"
+    }),
+    "tool:fretboard": tr("Griffbrett öffnen →", "Open Fretboard →", {
+      fr: "Ouvrir le Manche →", es: "Abrir Diapasón →", it: "Apri Tastiera chitarra →", pl: "Otwórz Gryf →",
+      tr: "Klavye/Sapı aç →", uk: "Відкрити гриф →", ur: "فریٹ بورڈ کھولیں ←", ar: "افتح لوحة الأصابع ←"
+    }),
+    "tool:capo": tr("Kapodaster-Rechner →", "Capo Calculator →", {
+      fr: "Calculateur de capodastre →", es: "Calculadora de cejilla →", it: "Calcolatore capotasto →", pl: "Kalkulator kapodastra →",
+      tr: "Kapo hesaplayıcı →", uk: "Калькулятор каподастра →", ur: "کیپو کیلکولیٹر ←", ar: "حاسبة الكابو ←"
+    }),
+    "tool:transpose": tr("Transponier-Helfer →", "Transposing Helper →", {
+      fr: "Outil de transposition →", es: "Ayuda de transposición →", it: "Strumento trasposizione →", pl: "Narzędzie transpozycji →",
+      tr: "Transpoze aracı →", uk: "Транспонування →", ur: "ٹرانسپوزیشن ٹول ←", ar: "أداة النقل النغمي ←"
+    }),
+    "tool:tuner": tr("Stimmgerät öffnen →", "Open Tuner →", {
+      fr: "Ouvrir l’accordeur →", es: "Abrir afinador →", it: "Apri accordatore →", pl: "Otwórz stroik →",
+      tr: "Akort cihazını aç →", uk: "Відкрити тюнер →", ur: "ٹیونر کھولیں ←", ar: "افتح الموالِف ←"
+    }),
+    "tool:freeplay": tr("Klang-Labor öffnen →", "Open Sound Lab →", {
+      fr: "Ouvrir le Labo sonore →", es: "Abrir Laboratorio sonoro →", it: "Apri Laboratorio suoni →", pl: "Otwórz Laboratorium dźwięku →",
+      tr: "Ses Laboratuvarını aç →", uk: "Відкрити лабораторію звуку →", ur: "ساؤنڈ لیب کھولیں ←", ar: "افتح مختبر الصوت ←"
+    }),
+    "ref:intonation": tr("Wissen: Intonation →", "Theory: Intonation →", {
+      fr: "Théorie : Intonation →", es: "Teoría: Entonación →", it: "Teoria: Intonazione →", pl: "Teoria: Intonacja →",
+      tr: "Teori: Entonasyon →", uk: "Теорія: Інтонація →", ur: "نظریہ: سُر کی درستگی ←", ar: "النظرية: ضبط النغمة ←"
+    }),
+    "ref:production": tr("Wissen: Klang & Produktion →", "Theory: Sound & Production →", {
+      fr: "Théorie : Son & Production →", es: "Teoría: Sonido y Producción →", it: "Teoria: Suono e Produzione →", pl: "Teoria: Dźwięk i Produkcja →",
+      tr: "Teori: Ses ve Prodüksiyon →", uk: "Теорія: Звук і продакшн →", ur: "نظریہ: آواز اور پروڈکشن ←", ar: "النظرية: الصوت والإنتاج ←"
+    }),
+    "ref:vocals": tr("Wissen: Gesang & Stimme →", "Theory: Voice & Singing →", {
+      fr: "Théorie : Voix & Chant →", es: "Teoría: Voz y Canto →", it: "Teoria: Voce e Canto →", pl: "Teoria: Śpiew i głos →",
+      tr: "Teori: Şan ve Ses →", uk: "Теорія: Вокал і голос →", ur: "نظریہ: گلوکاری اور آواز ←", ar: "النظرية: الغناء والصوت ←"
+    }),
+    "ref:arranging": tr("Wissen: Arrangieren →", "Theory: Arranging →", {
+      fr: "Théorie : Arrangement →", es: "Teoría: Arreglos →", it: "Teoria: Arrangiamento →", pl: "Teoria: Aranżacja →",
+      tr: "Teori: Aranjman →", uk: "Теорія: Аранжування →", ur: "نظریہ: ارینجمنٹ ←", ar: "النظرية: التوزيع الموسيقي ←"
+    })
+  };
+  return labels[`${link.type}:${link.target}`] || "";
+}
+
 /**
- * Rendert ein Instrumentenkunde-Modul als Karten-Liste
+ * Einheitlicher, sprachübergreifender Renderer für alle 7 Instrumentenkunde-Module
  */
 function renderInstrumentModuleHTML(refKey) {
-  const localized = resolveRegisteredKnowledgeRender(
-    "instrumentModule",
-    typeof renderInstrumentModuleHTML_EN === "function" ? renderInstrumentModuleHTML_EN : null,
-    typeof renderInstrumentModuleHTML_FR === "function" ? renderInstrumentModuleHTML_FR : null,
-    refKey
-  );
-  if (localized !== null) return localized;
-  const mod = INSTRUMENT_MODULES_DATA[refKey];
-  if (!mod) return "";
+  const baseMod = INSTRUMENT_MODULES_DATA[refKey];
+  if (!baseMod) return "";
+  const locMod = typeof getLocalizedInstrumentModule === "function"
+    ? (getLocalizedInstrumentModule(refKey) || baseMod)
+    : baseMod;
 
-  const introCard = mod.intro ? `
-    <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
-        <span class="k-ratio-chip">${mod.intro.chip}</span>
+  const rangePrefix = tr("Umfang:", "Range:", {
+    fr: "Étendue :", es: "Registro:", it: "Estensione:", pl: "Skala:",
+    tr: "Aralık:", uk: "Діапазон:", ur: "حد:", ar: "المدى:"
+  });
+  const roleLabel = tr("Rolle:", "Role:", {
+    fr: "Rôle :", es: "Rol:", it: "Ruolo:", pl: "Rola:",
+    tr: "Rolü:", uk: "Роль:", ur: "کردار:", ar: "الدور:"
+  });
+  const earLabel = tr("Woran du es hörst:", "How to spot it by ear:", {
+    fr: "À l’oreille :", es: "Cómo reconocerlo:", it: "Come riconoscerlo:", pl: "Po czym je rozpoznać:",
+    tr: "Kulakla nasıl tanırsın:", uk: "Як упізнати на слух:", ur: "کان سے کیسے پہچانیں:", ar: "كيف تميّزه بالسماع:"
+  });
+  const extraTag = tr("Praxis & Klangtipps", "Technique & Listening Tips", {
+    fr: "Pratique & Conseils d’écoute", es: "Práctica y consejos de escucha", it: "Pratica e consigli d’ascolto", pl: "Praktyka i wskazówki słuchowe",
+    tr: "Pratik ve Dinleme İpuçları", uk: "Практика та поради для слуху", ur: "عملی اور سماعتی نکات", ar: "نصائح عملية وللاستماع"
+  });
+  const extraChip = tr("Vertiefung", "Deep Dive", {
+    fr: "Approfondissement", es: "Profundización", it: "Approfondimento", pl: "Pogłębienie",
+    tr: "Derinlemesine", uk: "Поглиблення", ur: "مزید گہرائی", ar: "تعمّق أكثر"
+  });
+  const toolsHeading = tr("Passend dazu in Lauscher", "Explore further in Lauscher", {
+    fr: "Pour aller plus loin dans Lauscher", es: "Explora más en Lauscher", it: "Approfondisci in Lauscher", pl: "Powiązane w Lauscher",
+    tr: "Lauscher’da devam et", uk: "Пов’язане в Lauscher", ur: "لاؤشر میں مزید دیکھیں", ar: "استكشف المزيد في لاوشر"
+  });
+
+  // Items mit strukturellen Metadaten (Icons, MIDI-Umfang, Audio-Parameter) aus dem deutschen Basismodell zusammenführen
+  const locItems = Array.isArray(locMod.items) ? locMod.items : [];
+  const mergedItems = (baseMod.items || []).map((baseItem, idx) => {
+    const locItem = locItems[idx] || baseItem;
+    const baseDemos = Array.isArray(baseItem.demos) ? baseItem.demos : [];
+    const locDemos = Array.isArray(locItem.demos) ? locItem.demos : [];
+    const mergedDemos = baseDemos.map((bd, dIdx) => ({
+      ...bd,
+      label: locDemos[dIdx]?.label || bd.label
+    }));
+    return {
+      ...baseItem,
+      ...locItem,
+      icon: locItem.icon || baseItem.icon,
+      tagClass: locItem.tagClass || baseItem.tagClass,
+      rangeMidi: locItem.rangeMidi || baseItem.rangeMidi,
+      demos: mergedDemos
+    };
+  });
+
+  const modIconSvg = typeof getLauscherIconSVG === "function" && baseMod.icon
+    ? getLauscherIconSVG(baseMod.icon, { size: 26 })
+    : "";
+  const introData = locMod.intro || baseMod.intro;
+  const introTone = getInstrumentTagTone(introData?.tagClass || baseMod.intro?.tagClass);
+  const familyChartHtml = baseMod.familyChart ? renderInstrumentFamilyChartHTML(mergedItems) : "";
+
+  const introCard = introData ? `
+    <article class="knowledge-card inst-intro-card">
+      <div class="inst-card-head">
+        ${modIconSvg ? `<div class="inst-icon-tile ${introTone}" aria-hidden="true">${modIconSvg}</div>` : ""}
+        <div class="inst-card-head-text">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${introData.tagClass || baseMod.intro.tagClass}">${introData.tag}</span>
+            <span class="k-ratio-chip">${introData.chip}</span>
+          </div>
+          <h4>${introData.heading}</h4>
+        </div>
       </div>
-      <h4>${mod.intro.heading}</h4>
-      <p>${mod.intro.body}</p>
+      <p>${introData.body}</p>
+      ${familyChartHtml}
     </article>
   ` : "";
 
-  const itemCards = (mod.items || []).map(item => `
-    <article class="knowledge-card">
-      <div class="k-card-top-row">
-        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
-        <span class="k-ratio-chip">${item.role.split(" &")[0]}</span>
+  const itemCards = mergedItems.map(item => {
+    const iconSvg = typeof getLauscherIconSVG === "function" && item.icon
+      ? getLauscherIconSVG(item.icon, { size: 28 })
+      : "";
+    const toneClass = getInstrumentTagTone(item.tagClass);
+    const rangeViz = renderInstrumentRangeBarHTML(item.rangeMidi, toneClass, `${rangePrefix} ${item.range}`);
+    return `
+    <article class="knowledge-card inst-card">
+      <div class="inst-card-head">
+        ${iconSvg ? `<div class="inst-icon-tile ${toneClass}" aria-hidden="true">${iconSvg}</div>` : ""}
+        <div class="inst-card-head-text">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+          </div>
+          <h4>${item.name}</h4>
+        </div>
       </div>
-      <h4>${item.name}</h4>
       <div class="inst-meta-row">
-        <span class="inst-meta-pill">Umfang: ${item.range}</span>
+        <span class="inst-meta-pill">${rangePrefix} ${item.range}</span>
         <span class="inst-meta-pill">${item.tuning}</span>
       </div>
-      <p><strong>Rolle:</strong> ${item.role}</p>
+      ${rangeViz}
+      <p><strong>${roleLabel}</strong> ${item.role}</p>
       <p>${item.desc}</p>
-      ${item.demos?.length ? `
-        <div class="k-btn-row">
-          ${item.demos.map(d => `
-            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
-          `).join("")}
-        </div>
-      ` : ""}
+      ${item.earTip ? `<div class="inst-ear-tip"><strong>${earLabel}</strong> ${item.earTip}</div>` : ""}
+      ${renderInstrumentDemoButtonsHTML(item.demos)}
     </article>
-  `).join("");
+  `;
+  }).join("");
 
-  const extraCard = mod.extraBox ? `
+  const baseExtra = baseMod.extraBox;
+  const locExtra = locMod.extraBox || baseExtra;
+  const extraDemos = Array.isArray(baseExtra?.demos)
+    ? baseExtra.demos.map((bd, idx) => ({ ...bd, label: locExtra?.demos?.[idx]?.label || bd.label }))
+    : [];
+  const extraCard = locExtra ? `
     <article class="knowledge-card">
       <div class="k-card-top-row">
-        <span class="k-card-tag tag-lilac">Praxis &amp; Klangtipps</span>
-        <span class="k-ratio-chip">Vertiefung</span>
+        <span class="k-card-tag tag-lilac">${extraTag}</span>
+        <span class="k-ratio-chip">${extraChip}</span>
       </div>
-      <h4>${mod.extraBox.heading}</h4>
+      <h4>${locExtra.heading}</h4>
       <div class="physics-fact-grid">
-        ${mod.extraBox.facts.map(f => `
+        ${(locExtra.facts || []).map(f => `
           <div class="physics-fact-item">
             <strong>${f.title}</strong>
             ${f.text}
           </div>
         `).join("")}
       </div>
+      ${renderInstrumentDemoButtonsHTML(extraDemos)}
     </article>
   ` : "";
 
-  return introCard + itemCards + extraCard;
+  const links = Array.isArray(baseMod.toolLinks) ? baseMod.toolLinks : [];
+  const linksCard = links.length ? `
+    <article class="knowledge-card inst-links-card">
+      <h4>${toolsHeading}</h4>
+      <div class="k-btn-row">
+        ${links.map(l => {
+          const label = getInstrumentToolLinkLabel(l);
+          if (!label) return "";
+          if (l.type === "tool") {
+            return `<button type="button" class="btn-tool" data-open-tool="${l.target}">${label}</button>`;
+          }
+          return `<button type="button" class="btn-tool" data-jump-ref="${l.target}">${label}</button>`;
+        }).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard + linksCard;
 }
 
 /**

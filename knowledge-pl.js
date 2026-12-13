@@ -2719,108 +2719,149 @@ function renderRhythmReferenceHTML_PL() {
 const RHYTHM_INSTRUMENTS_DATA_PL = [
   {
     category: "drumset",
+    icon: "inst-kick",
     tag: "Zestaw perkusyjny • Fundament dołu",
     tagClass: "tag-peach",
     name: "Bęben basowy / Stopa (Kick / Bass Drum)",
-    role: "Ciężar i uderzenie w klatkę (dół ~50–120 Hz)",
+    role: "Ciężar i uderzenie w klatkę (dół ~50–120\u00a0Hz)",
+    earTip: "Głębokie, suche uderzenie odczuwalne w klatce piersiowej na mocnych miarach — razem z basem tworzy fundament utworu.",
     desc: "Największy bęben zestawu obsługiwany pedałem nożnym. Trzyma główne oparcie taktu (zazwyczaj 1 i 3 albo równy „four-on-the-floor”) i spina się z gitarą basową.",
     rhythmKey: "inst-kick",
     btnLabel: "Posłuchaj pulsu stopy"
   },
   {
     category: "drumset",
+    icon: "inst-snare",
     tag: "Zestaw perkusyjny • Trzask backbeatu",
     tagClass: "tag-peach",
     name: "Werbel (Snare Drum)",
     role: "Wyrazisty akcent na 2 i 4",
+    earTip: "Krótki, strzelisty trzask sprężyn w samym środku pasma — trzyma w ryzach niemal każdy bit popowy i rockowy.",
     desc: "Metalowe sprężyny pod dolnym naciągiem drżą przy uderzeniu, dając przenikliwy strzał popu i rocka, delikatne ghost notes oraz gęste werblowe przejścia.",
     rhythmKey: "inst-snare",
     btnLabel: "Posłuchaj werbla i przejścia"
   },
   {
     category: "drumset",
+    icon: "inst-cymbals",
     tag: "Zestaw perkusyjny • Drobne podziały",
     tagClass: "tag-peach",
     name: "Hi-Hat i talerze (Ride / Crash)",
     role: "Precyzyjny puls i akcenty części",
+    earTip: "Srebrzysty, jasny syk na samej górze pasma — zamknięty krótki i precyzyjny, otwarty szeroko szumiący.",
     desc: "Para nożnych talerzy (hi-hat) równo odmierza ósemki lub szesnastki. Duży talerz ride niesie jazzowy swing, a wybuchowy crash zaznacza wejście refrenu.",
     rhythmKey: "inst-hat",
     btnLabel: "Posłuchaj hi-hata"
   },
   {
     category: "drumset",
+    icon: "inst-toms",
     tag: "Zestaw perkusyjny • Melodyjne przejścia",
     tagClass: "tag-peach",
     name: "Tomy (wiszące i kocioł)",
     role: "Przejścia, brejki i zejścia",
+    earTip: "Okrągłe, pełne uderzenia bez brzęku sprężyn, schodzące stopniami od najwyższego do najniższego.",
     desc: "Stopniowane bębny bez sprężyn. Nastrojone od wysokiego do niskiego, efektownie prowadzą przejścia ze zwrotki do refrenu.",
     rhythmKey: "inst-toms",
     btnLabel: "Posłuchaj przejścia na tomach"
   },
   {
     category: "world",
+    icon: "inst-cajon",
     tag: "Perkusjonalia ręczne • Wszechstronny",
     tagClass: "tag-lilac",
     name: "Cajón",
     role: "Przenośny akustyczny mini-zestaw",
-    desc: "Peruwiańska drewniana skrzynka, na której siada grający: uderzenie bliżej środka daje głęboki bas stopy, a klepnięcie w górną krawędź pobudza sprężyny werbla."
+    earTip: "Przeplatanie ciepłego, drewnianego basu (środek płyty) z suchym trzaskiem sprężyn jak z werbla (górna krawędź).",
+    desc: "Peruwiańska drewniana skrzynka, na której siada grający: uderzenie bliżej środka daje głęboki bas stopy, a klepnięcie w górną krawędź pobudza sprężyny werbla.",
+    rhythmKey: "inst-cajon",
+    btnLabel: "Posłuchaj groovu na cajónie"
   },
   {
     category: "world",
+    icon: "inst-congas",
     tag: "Perkusjonalia ręczne • Latin i pop",
     tagClass: "tag-lilac",
     name: "Kongi i bongosy",
     role: "Płynne groovy i jasne akcenty",
-    desc: "Pary afrokubańskich bębnów ręcznych. Kongi toczą śpiewny wzór tumbao w niskim rejestrze, a małe bongosy wnoszą ostre akcenty nad zestawem."
-  ,
+    earTip: "Ciepłe, wyraźnie rozróżnialne pary wysokości spod dłoni — toczące się i organiczne zamiast metalicznych.",
+    desc: "Pary afrokubańskich bębnów ręcznych. Kongi toczą śpiewny wzór tumbao w niskim rejestrze, a małe bongosy wnoszą ostre akcenty nad zestawem.",
     rhythmKey: "inst-conga",
     btnLabel: "Posłuchaj tumbao na kongach"
   },
   {
     category: "world",
+    icon: "inst-timpani",
     tag: "Etniczne i orkiestrowe",
     tagClass: "tag-lilac",
     name: "Djembe, darbuka i kotły",
     role: "Dynamika od szeptu do grzmotu",
-    desc: "Bębny kielichowe jak zachodnioafrykańskie djembe łączą głęboki bas ze strzelistym slapem. W orkiestrze symfonicznej pedałowe kotły wnoszą grzmiące rytmy o określonej wysokości."
+    earTip: "Ostre, strzeliste slapy obok głębokiego basowego uderzenia; w kotłach usłyszysz ponadto konkretną wysokość muzyczną.",
+    desc: "Bębny kielichowe jak zachodnioafrykańskie djembe łączą głęboki bas ze strzelistym slapem. W orkiestrze symfonicznej pedałowe kotły wnoszą grzmiące rytmy o określonej wysokości.",
+    rhythmKey: "inst-djembe-timpani",
+    btnLabel: "Posłuchaj djembe i kotłów"
+  },
+  {
+    category: "world",
+    icon: "inst-mallet",
+    tag: "Sztabkowe • Perkusja melodyczna",
+    tagClass: "tag-lilac",
+    name: "Marimba, ksylofon, wibrafon i dzwonki",
+    role: "Rytm połączony z pełną melodią i akordami",
+    earTip: "Marimba brzmi ciepło, drewniano i krótko; wibrafon lśni miękko i metalicznie z falującym motorycznym tremolem.",
+    desc: "Drewniane lub metalowe sztabki ułożone jak klawiatura nad rurami rezonansowymi. <strong>Marimba</strong> (niska, ciepła) i <strong>ksylofon</strong> (jasny, suchy) powstają z twardego drewna; <strong>wibrafon</strong> (z pedałem i wibratem silnikowym, uwielbiany w jazzie) oraz <strong>dzwonki</strong> — z metalu.",
+    demos: [
+      { label: "Marimba (drewniane arpeggio)", style: "marimba", notes: "C4,E4,G4,B4,C5,G4,E4,C4", dur: 0.55, step: 155, articulation: "arpeggio" },
+      { label: "Wibrafon (jazzowy blask)", style: "vibraphone", notes: "F4,A4,C5,E5,G5", dur: 1.55, step: 170, articulation: "arpeggio" }
+    ]
   },
   {
     category: "small",
+    icon: "inst-claves",
     tag: "Kompas czasu • Drewno",
     tagClass: "tag-sage",
     name: "Claves i woodblock",
     role: "Laserowo dokładne odliczanie czasu",
+    earTip: "Niezwykle suchy, wysoki drewniany klik bez pogłosu, który przebija się nawet przez głośną sekcję dętą.",
     desc: "Dwie twarde drewniane pałeczki. Mieści się w dłoni, lecz ich ostry klik przebija cały big-band — tworząc rytm 3–2 son clave, serce salsy i muzyki latynoskiej.",
     rhythmKey: "inst-clave",
     btnLabel: "Posłuchaj 3–2 clave"
   },
   {
     category: "small",
+    icon: "inst-shaker",
     tag: "Przeszkadzajki • Pęd powietrza",
     tagClass: "tag-sage",
     name: "Shaker, marakasy i tamburyn",
     role: "Ruch naprzód i świetlisty szelest",
+    earTip: "Równy, drobnoziarnisty szelest w wysokich częstotliwościach — bez wysiłku utrzymuje puls w ruchu.",
     desc: "Shakery wypełnione ziarnem lub śrutem tkają nieprzerwane fale szesnastkowe, sklejając stopę z werblem i napędzając nawet powolną balladę.",
     rhythmKey: "inst-shaker",
     btnLabel: "Posłuchaj ścieżki shakera"
   },
   {
     category: "small",
+    icon: "inst-cowbell",
     tag: "Przeszkadzajki • Metal",
     tagClass: "tag-sage",
     name: "Cowbell, agogô i trójkąt",
     role: "Wyraziste offbeaty i dźwięczne iskry",
+    earTip: "Jasny, lekko stłumiony metaliczny atak o charakterystycznej barwie — od razu wyłania się z miksu.",
     desc: "Dzwoniące metalowe akcenty uwielbiane w funku, disco i sambie — w tym dwutonowy dialog dzwonków agogô.",
     rhythmKey: "inst-cowbell",
     btnLabel: "Posłuchaj riffu cowbella"
   },
   {
     category: "small",
+    icon: "inst-rhythm-section",
     tag: "Nie zapominaj o nich!",
     tagClass: "tag-sage",
     name: "Gitara basowa, kontrabas i gitara rytmiczna",
     role: "Pomost między rytmem a harmonią",
-    desc: "Groove nie powstaje na samych bębnach! Stopa i bas spinają się w jeden napęd sekcji rytmicznej, a krótkie tłumione uderzenia gitary czy clavinetu działają jak melodyjna perkusja."
+    earTip: "Niskie dźwięki basu idealnie zazębiają się ze stopą, a krótkie akordy gitary na 2 i 4 działają jak drugi werbel.",
+    desc: "Groove nie powstaje na samych bębnach! Stopa i bas spinają się w jeden napęd sekcji rytmicznej, a krótkie tłumione uderzenia gitary czy clavinetu działają jak melodyjna perkusja.",
+    ensembleKey: "ens-rhythm-section",
+    btnLabel: "Posłuchaj sekcji rytmicznej razem"
   }
 ];
 
@@ -2992,7 +3033,7 @@ function renderVocalsReferenceHTML_PL() {
 const INSTRUMENT_MODULES_PL = {
   strings: {
     title: "Smyczkowe",
-    subtitle: "Fizyka smyczka, rodzina smyczkowa w orkiestrze i techniki gry",
+    subtitle: "Fizyka smyczka, rodzina smyczkowa w orkiestrze, skale i techniki gry",
     intro: {
       tag: "Fizyka i lutnictwo",
       tagClass: "tag-peach",
@@ -3008,10 +3049,11 @@ const INSTRUMENT_MODULES_PL = {
         range: "g – a⁴ (G3 – A7)",
         tuning: "Kwinty czyste: g – d¹ – a¹ – e²",
         role: "Główna melodia, blask i wirtuozeria",
+        earTip: "Promienne, śpiewne i zwinne w najwyższym rejestrze smyczków; szybkie pasaże odzywają się lekko jak piórko.",
         desc: "Najwyższy i najbardziej zwinny głos rodziny. W orkiestrze dzieli się na I skrzypce (często w wysokim rejestrze) oraz II skrzypce (wypełnienie harmoniczne i dialog). Krótkie, lekkie struny reagują błyskawicznie na szybkie pasaże.",
         demos: [
-          { label: "Skrzypce smyczkiem (Arco)", style: "strings", notes: "G4,D5,A5,E6", dur: 1, step: 340 },
-          { label: "Skrzypce szarpane (Pizzicato)", style: "pizzicato", notes: "G4,B4,D5,G5", dur: 0.75, step: 220 }
+          { label: "Skrzypce smyczkiem (legato)", style: "violin", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 310, articulation: "legato" },
+          { label: "Skrzypce szarpane (pizzicato)", style: "pizzicato", notes: "G4,B4,D5,G5,D5,B4", dur: 0.45, step: 210 }
         ]
       },
       {
@@ -3021,9 +3063,10 @@ const INSTRUMENT_MODULES_PL = {
         range: "c – e³ (C3 – E6)",
         tuning: "Kwinty czyste: c – g – d¹ – a¹",
         role: "Ciepło środka harmonii i aksamitne kontrapunkty",
+        earTip: "Miększa, bardziej aksamitna i lekko przytłumiono-melancholijna niż skrzypce — ciepłe ogniwo w środku zespołu.",
         desc: "O kwintę niższa od skrzypiec i tradycyjnie zapisywana w <em>kluczu altowym</em>. Pudło jest odrobinę mniejsze niż wymagałaby idealna akustyka jej niskiej skali — właśnie stąd bierze się jej charakterystyczny ciemny, gęsty i śpiewny tembr.",
         demos: [
-          { label: "Posłuchaj rejestru altówki", style: "strings", notes: "C3,G3,D4,A4", dur: 1.05, step: 360 }
+          { label: "Altówka (aksamitne legato)", style: "viola", notes: "C3,E3,G3,A3,G3,D4", dur: 1.0, step: 350, articulation: "legato" }
         ]
       },
       {
@@ -3033,9 +3076,10 @@ const INSTRUMENT_MODULES_PL = {
         range: "C – a² (C2 – A5)",
         tuning: "Kwinty czyste: C – G – d – a",
         role: "Aksamitny fundament i liryczne partie solowe",
+        earTip: "Zdumiewająco bliska ludzkiemu głosowi — w dole soczysta i głęboka, w górze ciepła i żarliwa.",
         desc: "O całą oktawę niższa od altówki i zadziwiająco bliska skali ludzkiego głosu. Dolne struny niosą głębokie ciepło, a struna A śpiewa przejmujące solówki w rejestrze tenorowym i barytonowym.",
         demos: [
-          { label: "Posłuchaj skali wiolonczeli (C–a)", style: "strings", notes: "C2,G2,D3,A3", dur: 1.15, step: 380 }
+          { label: "Kantylena wiolonczeli (legato)", style: "cello", notes: "C2,G2,E3,D3,C3,G3", dur: 1.05, step: 370, articulation: "legato" }
         ]
       },
       {
@@ -3045,26 +3089,46 @@ const INSTRUMENT_MODULES_PL = {
         range: "E₁ (lub C₁ z przedłużką) – g¹",
         tuning: "Kwarty czyste: E₁ – A₁ – D – G",
         role: "Bas orkiestrowy i jazzowy walking bass",
+        earTip: "Głębokie, ziemiste mruczenie pod smyczkiem albo okrągły, drewniany puls w szarpanym jazzowym walking basie.",
         desc: "Strojony <em>kwartami</em> zamiast kwint dla wygodniejszych zasięgów lewej ręki; brzmi o <strong>oktawę niżej</strong> niż w zapisie nutowym. Prowadzony smyczkiem daje orkiestrze potężną głębię, a szarpany pizzicato napędza jazz i swing.",
         demos: [
-          { label: "Kontrabas smyczkiem (Orkiestra)", style: "strings", notes: "E1,A1,D2,G2", dur: 1.25, step: 420 },
-          { label: "Jazzowy Walking Bass (Pizzicato)", style: "pizzicato", notes: "C2,E2,G2,A2,Bb2,A2,G2,E2", dur: 0.7, step: 280 }
+          { label: "Kontrabas arco (orkiestra)", style: "contrabass", notes: "E1,A1,D2,G2", dur: 1.05, step: 420, articulation: "legato" },
+          { label: "Jazzowy walking bass (pizzicato)", style: "pizzicato", notes: "C2,E2,G2,A2,Bb2,A2,G2,E2", dur: 0.42, step: 270 }
+        ]
+      },
+      {
+        name: "Viola da gamba, skrzypce Hardanger i skrzypce elektryczne",
+        tag: "Historyczne, folkowe i elektryczne",
+        tagClass: "tag-sage",
+        range: "D – e⁴ (zależnie od odmiany)",
+        tuning: "Gamba: 6–7 strun z progami • Elektryczne: jak skrzypce",
+        role: "Muzyka dawna, nordycki folk oraz rock i pop sceniczny",
+        earTip: "Gamba brzmi srebrzyście, kameralnie i delikatnie; struny rezonansowe Hardangera tworzą lśniącą poświatę; skrzypce elektryczne niosą efekty jak gitara elektryczna.",
+        desc: "Przed współczesną rodziną skrzypcową w renesansie i baroku królowały <em>viole da gamba</em> z 6–7 strunami jelitowymi i progami. W Norwegii <em>skrzypce Hardanger</em> wzbogacają brzmienie dzięki współdrgającym strunom rezonansowym. Nowoczesne <em>skrzypce</em> i <em>wiolonczele elektryczne</em> rezygnują z pudła i korzystają z przetworników oraz pogłosu, delaya lub przesteru.",
+        demos: [
+          { label: "Posłuchaj eterycznych flageoletów", style: "strings-harmonics", notes: "E5,B5,E6", dur: 1.25, step: 440, articulation: "legato" }
         ]
       }
     ],
     extraBox: {
-      heading: "Techniki artykulacyjne smyczkowców, które łatwo usłyszeć",
+      heading: "Techniki artykulacyjne smyczkowców w porównaniu słuchowym",
       facts: [
-        { title: "Arco vs. Pizzicato", text: "<em>Arco</em> to gra smyczkiem dająca śpiewne, ciągnięte linie; <em>pizzicato</em> to szarpnięcie palcem o krótkim, ciepłym i perkusyjnym ataku." },
-        { title: "Spiccato i Martelé", text: "<em>Spiccato</em> polega na sprężystym podskakiwaniu smyczka dla lekkiej, iskrzącej ruchliwości; <em>martelé</em> to ostre, „kute” uderzenia smyczkiem z wyraźnym akcentem." },
-        { title: "Tremolo i Sul Ponticello", text: "Szybkie drżenie smyczka w miejscu buduje napięcie filmowe (<em>tremolo</em>). Gra tuż przy podstawku (<em>sul ponticello</em>) wydobywa szklane, niesamowite brzmienie." },
-        { title: "Flageolety i Con Sordino", text: "Lekki dotyk w węzłach fali wyzwala kryształowe alikwoty. Tłumik na podstawku (<em>con sordino</em>) otula brzmienie jedwabistą mgiełką." }
+        { title: "Arco vs. pizzicato", text: "<em>Arco</em> to gra smyczkiem dająca śpiewne, ciągnięte linie; <em>pizzicato</em> to szarpnięcie palcem o krótkim, ciepłym i perkusyjnym ataku." },
+        { title: "Spiccato i martelé", text: "<em>Spiccato</em> polega na sprężystym podskakiwaniu smyczka dla lekkiej, iskrzącej ruchliwości; <em>martelé</em> to ostre, „kute” uderzenia smyczkiem z wyraźnym akcentem." },
+        { title: "Tremolo i sul ponticello", text: "Szybkie drżenie smyczka w miejscu buduje napięcie filmowe (<em>tremolo</em>). Gra tuż przy podstawku (<em>sul ponticello</em>) wydobywa szklane, niesamowite brzmienie." },
+        { title: "Flageolety i con sordino", text: "Lekki dotyk w węzłach fali wyzwala kryształowe alikwoty. Tłumik na podstawku (<em>con sordino</em>) otula brzmienie jedwabistą mgiełką." }
+      ],
+      demos: [
+        { label: "Arco (smyczkiem)", style: "violin", notes: "D4,F#4,A4,D5", dur: 0.9, step: 300, articulation: "legato" },
+        { label: "Spiccato (skaczące)", style: "violin", notes: "D4,F#4,A4,D5,A4,F#4", dur: 0.4, step: 190, articulation: "staccato" },
+        { label: "Tremolo (napięcie)", style: "strings", notes: "D4,F4,A4", dur: 1.6, step: 0, articulation: "tremolo" },
+        { label: "Con sordino (z tłumikiem)", style: "strings-sordino", notes: "D4,F#4,A4,D5", dur: 0.95, step: 320, articulation: "legato" }
       ]
     }
   },
   woodwinds: {
     title: "Dęte drewniane",
-    subtitle: "Krawędź zadęcia, pojedynczy i podwójny stroik oraz dlaczego metalowy saksofon też tu należy",
+    subtitle: "Krawędź zadęcia, pojedynczy i podwójny stroik, barwy i saksofon",
     intro: {
       tag: "Akustyka słupa powietrza",
       tagClass: "tag-sage",
@@ -3080,9 +3144,23 @@ const INSTRUMENT_MODULES_PL = {
         range: "c¹ – d⁴ (Piccolo d² – c⁵)",
         tuning: "Strój w C (Piccolo +1 oktawa)",
         role: "Srebrzysta góra, tryle i ptasia lekkość",
+        earTip: "Powietrzny, czysty, srebrzysty dźwięk z miękkim szmerem oddechu i bez ostrych przydźwięków — klarowniejszy niż jakikolwiek stroik.",
         desc: "Strumień powietrza rozbija się o krawędź otworu główki fletu, oscylując szybko do środka i na zewnątrz. Niskie dźwięki brzmią aksamitnie i niemal sinusoidalnie, a trzecia oktawa świeci srebrem. Malutkie piccolo przebija nawet potężne tutti orkiestry.",
         demos: [
-          { label: "Flet (śpiewna fraza)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.9, step: 260 }
+          { label: "Flet poprzeczny (liryczne legato)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 290, articulation: "legato" }
+        ]
+      },
+      {
+        name: "Flet prosty i fletnia Pana",
+        tag: "Flety szczelinowe i wielopiszczałkowe",
+        tagClass: "tag-sage",
+        range: "c¹ – d⁴ (od sopranowego po basowy)",
+        tuning: "Najczęściej C (sopran/tenor) lub F (alt/bas)",
+        role: "Barokowa kameralistyka, folk i pierwszy krok w nauce",
+        earTip: "Bezpośredni, czysto drewniany i prostolinijny bez wibrata — wyraźniejszy niż flet poprzeczny, z delikatnym „pufnięciem” przy zadęciu.",
+        desc: "W <em>flecie prostym</em> drewniany klocek w ustniku kieruje powietrze prosto na krawędź wargową (labium). Cała rodzina sięga od maleńkiego sopranino po dwumetrowy flet subbasowy. W <em>fletni Pana</em> każda wysokość ma własną piszczałkę odpowiedniej długości.",
+        demos: [
+          { label: "Flet prosty (czyste drewno)", style: "recorder", notes: "C5,D5,E5,G5,E5,C5", dur: 0.85, step: 260, articulation: "legato" }
         ]
       },
       {
@@ -3092,9 +3170,10 @@ const INSTRUMENT_MODULES_PL = {
         range: "b – a³ (Rożek angielski w F)",
         tuning: "Obój w C • Wyznacza strój orkiestry a¹",
         role: "Kamerton orkiestry i przejmujące melodie",
+        earTip: "Natychmiast rozpoznawalny po skupionym, lekko nosowym i przejmującym rdzeniu, który cienką nicią przebija całą orkiestrę.",
         desc: "Dwie cienkie sklejone płytki trzciny drgają przeciwko sobie na szczycie wąskiego stożkowego korpusu, dając skupiony, bogaty w alikwoty ton. Ponieważ strój oboju jest stabilny, cała orkiestra stroi się do <strong>jego dźwięku a¹</strong>. Altowy rożek angielski z gruszkowatą czarą brzmi wyjątkowo nostalgicznie.",
         demos: [
-          { label: "Barwa oboju (podwójny stroik)", style: "reed", notes: "A4,C5,E5,D5,C5,A4", dur: 0.95, step: 310 }
+          { label: "Obój (legato podwójnego stroika)", style: "oboe", notes: "A4,C5,E5,D5,C5,A4", dur: 0.95, step: 330, articulation: "legato" }
         ]
       },
       {
@@ -3104,9 +3183,10 @@ const INSTRUMENT_MODULES_PL = {
         range: "d – b³ (Klarnet basowy do B₁)",
         tuning: "Najczęściej w B lub A (transponujący)",
         role: "Od ciepłego rejestru dolnego po jazz i klezmer",
+        earTip: "W dole aksamitnie pusty i drewniany (prawie same nieparzyste alikwoty), w górze jasny, okrągły i bardzo zwinny.",
         desc: "Pojedynczy stroik drga przy płaskim ustniku na cylindrycznej rurze. Ciekawostka fizyczna: cylinder zachowuje się jak piszczałka zamknięta z jednej strony! Dlatego ciemny rejestr <em>chalumeau</em> wzmacnia nieparzyste alikwoty, a przy przedęciu klarnet przeskakuje nie o oktawę, lecz o <strong>duodecymę (oktawa + kwinta)</strong>.",
         demos: [
-          { label: "Klarnet (dolny → górny rejestr)", style: "reed", notes: "D3,F3,A3,C4,E4,A4", dur: 0.9, step: 280 }
+          { label: "Klarnet (chalumeau → góra)", style: "clarinet", notes: "D3,F3,A3,C4,E4,A4", dur: 0.95, step: 300, articulation: "legato" }
         ]
       },
       {
@@ -3116,9 +3196,11 @@ const INSTRUMENT_MODULES_PL = {
         range: "B₁ – e² (Kontrafagot do B₂)",
         tuning: "Strój w C (rura złożona w literę U)",
         role: "Suche staccato w basie i śpiewny tenor",
-        desc: "Ponad 2,6 metra stożkowej drewnianej rury złożonej w kształt litery U. W krótkim staccato brzmi dowcipnie i wyraziście, natomiast w górnym rejestrze kantylenowym śpiewa ciepło niczym baryton lub wiolonczela.",
+        earTip: "Krótko grany — suchy, sprężysty i figlarny; w legato ciepły i drewniany niczym melancholijny baryton.",
+        desc: "Ponad 2,60\u00a0m stożkowej drewnianej rury złożonej w kształt litery U. W krótkim staccato brzmi dowcipnie i wyraziście, natomiast w górnym rejestrze kantylenowym śpiewa ciepło niczym baryton. Kontrafagot sięga aż do subkontra B₂.",
         demos: [
-          { label: "Niski rejestr fagotu", style: "reed", notes: "Bb1,F2,Bb2,D3,F3", dur: 1, step: 330 }
+          { label: "Fagot staccato (suchy)", style: "bassoon", notes: "Bb1,F2,Bb2,D3,F3,D3", dur: 0.5, step: 240, articulation: "staccato" },
+          { label: "Fagot legato (tenor)", style: "bassoon", notes: "F2,A2,C3,D3,C3", dur: 0.95, step: 340, articulation: "legato" }
         ]
       },
       {
@@ -3128,23 +3210,31 @@ const INSTRUMENT_MODULES_PL = {
         range: "Des – f³ (realne brzmienie)",
         tuning: "Naprzemiennie Es (Alt/Baryton) i B (Sopran/Tenor)",
         role: "Jazz, big-band, funk, soul i popowe solówki",
+        earTip: "Cieplejszy i bardziej zadziorny niż klarnet, pełniejszy niż obój — z niepowtarzalną śpiewną ostrością.",
         desc: "Skonstruowany około 1840 r. przez Adolpha Saxa jako pomost akustyczny: zwinny pojedynczy stroik klarnetu + szeroki stożkowy korpus z mosiądzu. Przedęwa klasycznie o oktawę, łącząc ruchliwość drewnianych z mocą blachy — od szeptanego subtone po rockowy pazur.",
         demos: [
-          { label: "Brzmienie saksofonu (alt/tenor)", style: "reed", notes: "C4,Eb4,F4,F#4,G4,Bb4", dur: 0.9, step: 250 }
+          { label: "Saksofon altowy/tenorowy (fraza bluesowa)", style: "sax", notes: "C4,Eb4,F4,F#4,G4,Bb4", dur: 0.95, step: 270, articulation: "legato" }
         ]
       }
     ],
     extraBox: {
-      heading: "Krótki przewodnik po instrumentach transponujących",
+      heading: "Porównanie barw i instrumenty dęte transponujące",
       facts: [
-        { title: "Dlaczego dęte piszą w B, Es lub F?", text: "Aby saksofonista przechodzący z altu na baryton — lub klarnecista na inny klarnet — zachował identyczne chwyty palców! Zagranie zapisanego <em>C</em> na trąbce B lub tenorze daje w rzeczywistości dźwięk <em>B</em> (o sekundę wielką niżej)." },
-        { title: "Orkiestrowe mieszanie barw", text: "W przeciwieństwie do jednolitej sekcji smyczkowej, każdy instrument drewniany ma odrębną osobowość — kompozytorzy kochają mieszanki: Flet + Obój łączą srebro ze skupieniem; Klarnet + Waltornia dają płynny aksamit." }
+        { title: "Ten sam dźwięk a¹, cztery różne światy", text: "Posłuchaj poniżej po kolei tego samego dźwięku <strong>a¹ (440\u00a0Hz)</strong>: <em>flet</em> brzmi powietrznie i czysto, <em>obój</em> skupionie i nosowo, <em>klarnet</em> okrągło i pusto, a <em>saksofon</em> ciepło i soczyście." },
+        { title: "Dlaczego dęte piszą w B, Es lub F?", text: "Aby saksofonista przechodzący z altu na baryton — lub klarnecista na inny klarnet — zachował identyczne chwyty palców! Zagranie zapisanego <em>C</em> na instrumencie w B daje w rzeczywistości dźwięk <em>B</em> (o sekundę wielką niżej)." },
+        { title: "Orkiestrowe mieszanie barw", text: "W przeciwieństwie do jednolitej sekcji smyczkowej, każdy instrument drewniany ma odrębną osobowość — kompozytorzy kochają mieszanki: flet + obój łączą srebro ze skupieniem; klarnet + waltornia dają płynny aksamit." }
+      ],
+      demos: [
+        { label: "Flet na a¹", style: "flute", notes: "A4", dur: 1.35, step: 0 },
+        { label: "Obój na a¹ (kamerton)", style: "oboe", notes: "A4", dur: 1.35, step: 0 },
+        { label: "Klarnet na a¹", style: "clarinet", notes: "A4", dur: 1.35, step: 0 },
+        { label: "Saksofon na a¹", style: "sax", notes: "A4", dur: 1.35, step: 0 }
       ]
     }
   },
   brass: {
     title: "Dęte blaszane",
-    subtitle: "Alikwoty naturalne, wentyle, suwak oraz klasyczne tłumiki",
+    subtitle: "Alikwoty naturalne, wentyle, suwak i tłumiki w porównaniu słuchowym",
     intro: {
       tag: "Wibracja warg",
       tagClass: "tag-lilac",
@@ -3160,9 +3250,11 @@ const INSTRUMENT_MODULES_PL = {
         range: "e – c³ (realnie)",
         tuning: "Najczęściej w B lub C",
         role: "Fanfary, lead w big-bandzie i lśniące melodie",
+        earTip: "Trąbka świeci jasno, ostro i sygnałowo; skrzydłówka w tej samej skali brzmi wyraźnie miękcej, ciemniej i bardziej aksamitnie.",
         desc: "Blisko dwie trzecie rury trąbki pozostają wąsko cylindryczne przed rozszerzeniem czary — dlatego w głośnej dynamice dźwięk błyszczy ostro i przeszywająco. Krewny <em>flugelhorn</em> rozszerza się stożkowo od samego ustnika, otulając tę samą skalę ciepłym jazzowym matem.",
         demos: [
-          { label: "Fanfara trąbki (alikwoty naturalne)", style: "brass", notes: "C4,G4,C5,E5", dur: 0.95, step: 290 }
+          { label: "Fanfara trąbki (promienna)", style: "trumpet", notes: "C4,G4,C5,E5", dur: 0.95, step: 290, articulation: "legato" },
+          { label: "Skrzydłówka (miękka i ciemna)", style: "flugelhorn", notes: "C4,G4,C5,E5", dur: 1.0, step: 340, articulation: "legato" }
         ]
       },
       {
@@ -3172,9 +3264,10 @@ const INSTRUMENT_MODULES_PL = {
         range: "H₁ – f² (realnie)",
         tuning: "Podwójna waltornia F / B",
         role: "Epickie tematy filmowe i spoiwo orkiestry",
-        desc: "Wywodzi się ze zwiniętego 3,7-metrowego rogu myśliwskiego. Granie wysoko w szeregu alikwotów nadaje waltorni szlachetną głębię łączącą drewno z ciężką blachą. Prawa dłoń w czarze ociepla barwę, a pełne zatkanie (<em>cuivré</em>) wyzwala metaliczny warczący efekt.",
+        earTip: "Szeroka, szlachetna i okrągła z miękkim początkiem dźwięku — lśni jak złoty pomost między drewnem a blachą.",
+        desc: "Wywodzi się ze zwiniętego rogu myśliwskiego o długości ok. 3,7\u00a0m. Granie wysoko w szeregu alikwotów nadaje waltorni szlachetną głębię łączącą drewno z ciężką blachą. Prawa dłoń w czarze ociepla barwę, a pełne zatkanie (<em>cuivré</em>) wyzwala metaliczny warczący efekt.",
         demos: [
-          { label: "Zawołanie waltorni (kwinty i ciepło)", style: "brass", notes: "F3,C4,F4,A4", dur: 1.15, step: 380 }
+          { label: "Zawołanie waltorni (kwinta i tercja)", style: "horn", notes: "F3,C4,F4,A4", dur: 1.05, step: 380, articulation: "legato" }
         ]
       },
       {
@@ -3184,9 +3277,11 @@ const INSTRUMENT_MODULES_PL = {
         range: "E – f² (do H₁ z wentylem kwartowym)",
         tuning: "Zapis nietransponujący w C (podstawa B)",
         role: "Pełne pedały, płynne glissando i siła w jazzie",
+        earTip: "Potężny, wyrazisty niski środek — i nie do pomylenia, gdy suwak płynnie prześlizguje się w glissando z dźwięku na dźwięk.",
         desc: "Zamiast wentyli suwak w kształcie litery U wydłuża rurę w 7 pozycjach co półton. Puzonista koryguje strój uchem z dokładnością co do ułamka centa i wykonuje niepowtarzalne płynne <strong>glissando</strong>.",
         demos: [
-          { label: "Brzmienie puzonów (środek-dół blachy)", style: "brass", notes: "Bb2,F3,Bb3,D4", dur: 1.05, step: 320 }
+          { label: "Puzon (niski środek)", style: "trombone", notes: "Bb2,F3,Bb3,D4", dur: 1.0, step: 330, articulation: "legato" },
+          { label: "Glissando puzonu (suwak)", style: "trombone-gliss", notes: "F3,Bb3", dur: 1.2, step: 520 }
         ]
       },
       {
@@ -3196,42 +3291,49 @@ const INSTRUMENT_MODULES_PL = {
         range: "D₁ – f¹ (tuba kontrabasowa do B₂)",
         tuning: "Stroje w F, Es, C lub B",
         role: "Dostojny subbas i miękkie wsparcie orkiestry",
-        desc: "Ponad 5 metrów szeroko rozwartej rury mosiężnej daje zdumiewająco okrągły, miękki i pluszowy bas bez ostrego metalicznego brzęku. W orkiestrach dętych tuba wraz ze śpiewnym <em>eufonium</em> buduje głęboki dół.",
+        earTip: "Pełny, okrągły i aksamitnie głęboki dół bez ostrego brzęczenia — podtrzymuje całą blachę jak miękki fundament.",
+        desc: "Ponad 5–6\u00a0m szeroko rozwartej rury mosiężnej daje zdumiewająco okrągły, miękki i pluszowy bas bez ostrego metalicznego brzęku. W orkiestrach dętych tuba wraz ze śpiewnym <em>eufonium</em> buduje głęboki dół.",
         demos: [
-          { label: "Fundament tuby (oktawa + kwinta)", style: "brass", notes: "F1,C2,F2", dur: 1.25, step: 420 }
+          { label: "Fundament tuby (oktawa + kwinta)", style: "tuba", notes: "F1,C2,F2", dur: 1.05, step: 420, articulation: "legato" }
         ]
       }
     ],
     extraBox: {
-      heading: "Jak klasyczne tłumiki zmieniają barwę blachy",
+      heading: "Jak klasyczne tłumiki zmieniają barwę blachy w odsłuchu",
       facts: [
         { title: "Straight Mute (tłumik prosty)", text: "Stożek z aluminium lub fibry: wycina najniższy dół i nadaje trąbce lub puzonowi ostry, metaliczny pazur (jazz i muzyka filmowa)." },
         { title: "Harmon (Wah-Wah) Mute", text: "Słynny z nagrań Milesa Davisa: szczelnie zamyka czarę z małym otworem na wylocie — brzmienie jest kameralne, bzyczące, a przysłanianie dłonią daje efekt „łau-łau”." },
         { title: "Cup Mute i Plunger", text: "<em>Cup mute</em> łagodzi górę w aksamitne, zadymione ciepło; w big-bandach grajki potrafią „mówić” instrumentem, poruszając gumowym <em>plungerem</em> przed czarą." }
+      ],
+      demos: [
+        { label: "Otwarta trąbka", style: "trumpet", notes: "G4,C5,E5,G5", dur: 0.95, step: 280, articulation: "legato" },
+        { label: "Straight Mute (ostry)", style: "brass-mute", notes: "G4,C5,E5,G5", dur: 0.95, step: 280, articulation: "legato" },
+        { label: "Harmon / Wah-Wah Mute", style: "brass-wah", notes: "G4,Bb4,C5,G4", dur: 1.05, step: 340, articulation: "legato" }
       ]
     }
   },
   keyboards: {
     title: "Klawiszowe",
-    subtitle: "Młoteczki, skoczki szarpiące, piszczałki organowe i legendy elektromechaniczne",
+    subtitle: "Młoteczki, skoczki szarpiące, piszczałki, elektromechanika i miech",
     intro: {
       tag: "Polifoniczni giganci",
       tagClass: "tag-peach",
       chip: "Wspólna klawiatura",
-      heading: "Ten sam układ klawiszy — cztery zupełnie inne światy mechaniki",
-      body: "Fortepian, klawesyn, organy i Fender Rhodes dzielą tę samą intuicyjną klawiaturę 12 klawiszy na oktawę (7 białych, 5 czarnych), aby dwie ręce naraz mogły grać bas, harmonię i melodię. Jednak to, co kryje się za klawiszem, wytwarza dźwięk zupełnie inaczej."
+      heading: "Ten sam układ klawiszy — zupełnie różne światy brzmienia",
+      body: "Fortepian, klawesyn, organy, Fender Rhodes i akordeon dzielą tę samą intuicyjną klawiaturę 12 klawiszy na oktawę (7 białych, 5 czarnych), aby dwie ręce naraz mogły grać bas, harmonię i melodię. Jednak to, co kryje się za klawiszem, wytwarza dźwięk zupełnie inaczej."
     },
     items: [
       {
         name: "Pianino i fortepian koncertowy",
         tag: "Uderzenie w struny (mechanizm młoteczkowy)",
         tagClass: "tag-peach",
-        range: "A₂ – c⁵ (88 klawiszy • 27,5 – 4186 Hz)",
+        range: "A₂ – c⁵ (88 klawiszy • 27,5 – 4186\u00a0Hz)",
         tuning: "12-TET z rozciągniętym strojem (~230 strun)",
         role: "Uniwersalny lider klasyki, jazzu, popu i kompozycji",
+        earTip: "Wyraźny, dynamiczny atak młoteczka, po którym następuje naturalne, długie wybrzmiewanie — od szeptu aż po potężne forte.",
         desc: "Filcowe młoteczki <strong>uderzają</strong> w mocno napięte stalowe struny (nawet 3 na jedną nutę!) i natychmiast odskakują, pozwalając im swobodnie drgać. Prawy <em>pedał sustain</em> podnosi wszystkie tłumiki naraz, wzbudzając bogaty rezonans sąsiednich strun.",
         demos: [
-          { label: "Fortepian (arpeggio z pedałem)", style: "piano", notes: "C3,G3,E4,G4,B4,D5", dur: 1.2, step: 220 }
+          { label: "Fortepian (arpeggio z pedałem)", style: "piano", notes: "C3,G3,E4,G4,B4,D5", dur: 1.25, step: 210, articulation: "arpeggio" }
         ]
       },
       {
@@ -3241,41 +3343,82 @@ const INSTRUMENT_MODULES_PL = {
         range: "F₁ – f³",
         tuning: "Często historyczne stroje (Werckmeister / Vallotti)",
         role: "Barokowe basso continuo i srebrzysty atak",
+        earTip: "Metalicznie srebrzyste, szybkie szarpnięcie z krótkim wybrzmieniem i niemal stałą głośnością — natychmiast barokowe.",
         desc: "Zamiast młoteczków malutkie piórko (dawniej krucze, dziś z delrynu) <strong>szarpie</strong> strunę podczas nacisku. Siła uderzenia niemal nie zmienia głośności — dynamikę buduje się rejestrami (4′, 8′, sprzęganiem manuałów) i gęstością faktury. Niezwykle bogaty w jasne alikwoty.",
         demos: [
-          { label: "Szarpnięcie klawesynu", style: "cembalo", notes: "D4,F4,A4,D5,C#5,D5", dur: 0.9, step: 210 }
+          { label: "Srebrzyste brzmienie klawesynu", style: "cembalo", notes: "D4,F4,A4,D5,C#5,D5", dur: 0.72, step: 195, articulation: "arpeggio" }
         ]
       },
       {
         name: "Organy piszczałkowe i fisharmonia",
         tag: "Aerofon (wiatrownica i głosy)",
         tagClass: "tag-lilac",
-        range: "Subbasy 16′/32′ (< 16 Hz!) po mikstury 1′",
+        range: "Subbasy 16′/32′ (< 16\u00a0Hz!) po mikstury 1′",
         tuning: "Piszczałki wargowe i języczkowe w stopażach",
         role: "Monumentalna polifonia z nieskończonym wybrzmieniem",
+        earTip: "Dźwięk nie gaśnie po naciśnięciu klawisza, lecz stoi pełną mocą w przestrzeni, dopóki nie puścisz klawisza.",
         desc: "Klawisze manuałów i klawiatury nożnej otwierają wentyle, kierując sprężone powietrze do setek lub tysięcy piszczałek. <em>Piszczałki wargowe</em> brzmią jak flety, a <em>języczkowe</em> jak trąbki czy oboje. Dźwięk trwa z pełną mocą tak długo, jak długo trzymasz klawisz!",
         demos: [
-          { label: "Organy (pełna registracja)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2, step: 0 }
+          { label: "Organy piszczałkowe (pełna registracja)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2.0, step: 0 }
         ]
       },
       {
-        name: "Legendy estrady: Fender Rhodes, Hammond B3 i piano sceniczne",
-        tag: "Klasyka elektromechaniczna",
-        tagClass: "tag-sage",
-        range: "73–88 klawiszy / Chóry drawbarowe",
-        tuning: "Przetworniki, koła tonowe i modelowanie",
-        role: "Jazz, funk, soul, gospel, rock i współczesny pop",
-        desc: "<strong>Fender Rhodes</strong> uderza młoteczkami w metalowe kamertony umieszczone nad przetwornikami gitarowymi — dając dzwoniące, aksamitne brzmienie neo-soulu. <strong>Clavinet</strong> mechanicznie uderza w struny z zadziornym funkowym atakiem. A <strong>Hammond B3</strong> sumuje 9 suwaków (<em>drawbars</em>) z wirujących kół tonowych przez głośnik <em>Leslie</em>.",
+        name: "Fender Rhodes i stage piano",
+        tag: "Elektromechaniczne kamertony",
+        tagClass: "tag-peach",
+        range: "73 do 88 klawiszy (E – e⁴)",
+        tuning: "Metalowe pręciki (tines) nad przetwornikami",
+        role: "Jazz, neo-soul, ballady popowe i lo-fi",
+        earTip: "Dzwoneczkowy, ciepły atak (niczym subtelne metalowe „pling”) nad miękkim tonem podstawowym, często z kołyszącym tremolem.",
+        desc: "Legendarny <strong>Fender Rhodes</strong> uderza filcowo-gumowymi młoteczkami w metalowe kamertony (<em>tines</em>), zbierane elektromagnetycznie jak w gitarze elektrycznej. Grany cicho jest krystaliczny i aksamitny; mocniejszy atak wywołuje słynny ciepły „bark”. Nowoczesne stage piana odwzorowują Rhodesa, Wurlitzera i fortepian na scenie.",
         demos: [
-          { label: "Organy Hammonda (voicing)", style: "organ", notes: "G3,B3,D4,F4", dur: 1.5, step: 0 },
-          { label: "Ciepłe elektryczne piano Rhodes", style: "piano", notes: "F3,A3,C4,E4,G4", dur: 1.6, step: 140 }
+          { label: "Fender Rhodes (akord neo-soul)", style: "rhodes", notes: "F3,A3,C4,E4,G4", dur: 1.75, step: 110, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "Hammond B3 i Clavinet",
+        tag: "Koła tonowe, drawbary i kult funku",
+        tagClass: "tag-sage",
+        range: "2 manuały + pedał basowy (C – c⁴)",
+        tuning: "9 suwaków (drawbars) + głośnik Leslie",
+        role: "Gospel, soul, trio jazzowe, funk i klasyczny rock",
+        earTip: "Krótki perkusyjny klik klawisza przy starcie, kremowe alikwoty organowe i wirujący blask głośnika Leslie.",
+        desc: "<strong>Hammond B3</strong> miesza za pomocą 9 suwaków (<em>drawbars</em>) sinusoidy generowane przez wirujące koła tonowe i przepuszcza je przez obrotową kolumnę <em>Leslie</em>. Elektromechaniczny <strong>Clavinet</strong> uderza gumowymi młoteczkami w prawdziwe struny — to zadziorny klasyk funku znany z nagrań Steviego Wondera.",
+        demos: [
+          { label: "Drawbary Hammonda (akord jazzowy)", style: "hammond", notes: "G3,B3,D4,F4,A4", dur: 1.65, step: 0 }
+        ]
+      },
+      {
+        name: "Akordeon i bandoneon",
+        tag: "Stroiki przelotowe + miech",
+        tagClass: "tag-lilac",
+        range: "f – a³ (dyskant + guzikowy manuał basowy)",
+        tuning: "Chóry stroikowe (często z lekkim odstrojeniem musette)",
+        role: "Tango, chanson, muzyka świata, folk i muzyka nowa",
+        earTip: "Ciepły, oddychający dźwięk miecha z drobnym falowaniem (tremolem) lekko rozstrojonych chórów stroików.",
+        desc: "Rozciąganie i ściskanie <em>miecha</em> kieruje powietrze przez dziesiątki metalowych stroików. Podobnie jak na smyczkach, grający może wzmacniać dźwięk w trakcie jego trwania (crescendo na jednej nucie!). Argentyński <em>bandoneon</em> niesie tęskną duszę tanga.",
+        demos: [
+          { label: "Akordeon (melodia musette)", style: "accordion", notes: "A3,C4,E4,A4,G4,E4", dur: 0.9, step: 270, articulation: "legato" }
         ]
       }
-    ]
+    ],
+    extraBox: {
+      heading: "Jeden klawisz, cztery światy fizyki w bezpośrednim porównaniu",
+      facts: [
+        { title: "Obwiednia robi całą różnicę", text: "Posłuchaj tego samego akordu C-dur na czterech instrumentach poniżej: <em>fortepian</em> uderza i powoli gaśnie, <em>klawesyn</em> szarpie jasno i krótko, <em>organy</em> trzymają bez końca, a <em>Rhodes</em> śpiewa miękko i dzwoneczkowo." },
+        { title: "Dynamika z palców vs. z powietrza", text: "W fortepianie i Rhodesie głośność zależy od szybkości uderzenia w klawisz. W klawesynie i organach pełnię zmieniają rejestry, a w akordeonie — nacisk miecha." }
+      ],
+      demos: [
+        { label: "Fortepian (C-dur)", style: "piano", notes: "C4,E4,G4", dur: 1.5, step: 0 },
+        { label: "Klawesyn (C-dur)", style: "cembalo", notes: "C4,E4,G4", dur: 1.2, step: 0 },
+        { label: "Organy (C-dur)", style: "organ", notes: "C4,E4,G4", dur: 1.6, step: 0 },
+        { label: "Rhodes (C-dur)", style: "rhodes", notes: "C4,E4,G4", dur: 1.6, step: 0 }
+      ]
+    }
   },
   plucked: {
     title: "Szarpane i gitary",
-    subtitle: "Nylon, stal, przetworniki magnetyczne, gitara basowa i harfa koncertowa",
+    subtitle: "Nylon, stal, przetworniki, bas, harfa i szarpane instrumenty świata",
     intro: {
       tag: "Impuls szarpnięcia",
       tagClass: "tag-sage",
@@ -3291,9 +3434,11 @@ const INSTRUMENT_MODULES_PL = {
         range: "E – h² (realnie • w nutach o oktawę wyżej)",
         tuning: "Standard: E – A – d – g – h – e¹",
         role: "Akompaniament akordowy, fingerstyle, flamenco i poezja śpiewana",
+        earTip: "Nylon brzmi miękko, okrągło i drewniano; struny stalowe lśnią znacznie jaśniej, dłużej i bardziej metalicznie.",
         desc: "<em>Gitary klasyczne</em> ze strunami nylonowymi oczarowują miękkim ciepłem, przejrzystością głosów i wrażliwością na artykulację. <em>Akustyki stalowe</em> mają wyższy naciąg, błyszczącą górę i łatwo przebijają się w zespole.",
         demos: [
-          { label: "Arpeggio gitary akustycznej", style: "guitar", notes: "E2,B2,E3,G#3,B3,E4", dur: 1.3, step: 170 }
+          { label: "Gitara klasyczna (nylon, ciepła)", style: "nylon", notes: "E2,B2,E3,G#3,B3,E4", dur: 1.3, step: 165, articulation: "arpeggio" },
+          { label: "Gitara akustyczna (stal, jasna)", style: "guitar", notes: "E2,B2,E3,G#3,B3,E4", dur: 1.3, step: 165, articulation: "arpeggio" }
         ]
       },
       {
@@ -3303,9 +3448,11 @@ const INSTRUMENT_MODULES_PL = {
         range: "E – e³ (plus podciągnięcia i flageolety)",
         tuning: "E – A – d – g – h – e¹ (oraz obniżone stroje)",
         role: "Funkowe riffy, krystaliczny clean, crunch i śpiewne solówki",
+        earTip: "Na kanale clean perli się krystalicznie i bezpośrednio; z przesterem alikwoty zagęszczają dźwięk w nośne riffy rockowe.",
         desc: "Elektryczna deska bez podłączenia ledwo szepcze w pokoju: cewki z magnesami (<em>przetworniki</em>) zamieniają ruch stalowej struny w sygnał elektryczny. <strong>Single-coile</strong> (Strat/Tele) dźwięczą szklisto i klarownie; podwójne <strong>humbuckery</strong> (Les Paul) tłumią brum i dają kremowy środek — rozkwitając przez lampowy wzmacniacz, overdrive, delay i reverb.",
         demos: [
-          { label: "Czysty akord gitary elektrycznej", style: "guitar", notes: "A2,D3,G3,C4,E4", dur: 1.4, step: 140 }
+          { label: "Gitara elektryczna clean (akord kwartowy)", style: "eguitar-clean", notes: "A2,D3,G3,C4,E4", dur: 1.35, step: 120, articulation: "arpeggio" },
+          { label: "Gitara elektryczna overdrive (riff rockowy)", style: "eguitar-overdrive", notes: "E2,G2,A2,E2,G2,B2,A2", dur: 0.55, step: 220, articulation: "legato" }
         ]
       },
       {
@@ -3315,28 +3462,68 @@ const INSTRUMENT_MODULES_PL = {
         range: "E₁ (lub H₂ w 5-strunowej) – g¹",
         tuning: "E₁ – A₁ – D – G",
         role: "Fundament groovu z perkusją, wsparcie basu w każdym gatunku",
-        desc: "Strojona identycznie jak kontrabas i o oktawę niżej od gitary, lecz progi gwarantują precyzyjną intonację. Palcami brzmi tłusto i okrągło; kostką przebija rockowy miks; <strong>slap & pop</strong> (kciuk + szarpnięcie) rozpala funk, a bas <em>bezprogowy (fretless)</em> śpiewa płynnym wokalnym vibrato.",
+        earTip: "Zwarty, klarowny atak oktawę pod gitarą — łączy rytm z prymami akordów.",
+        desc: "Strojona identycznie jak kontrabas i o oktawę niżej od gitary, lecz progi gwarantują precyzyjną intonację. Palcami brzmi tłusto i okrągło; kostką przebija rockowy miks; <strong>slap &amp; pop</strong> (kciuk + szarpnięcie) rozpala funk, a bas <em>bezprogowy (fretless)</em> śpiewa płynnym wokalnym vibrato.",
         demos: [
-          { label: "Groove basu elektrycznego (oktawa i kwinta)", style: "ebass", notes: "E1,E1,G1,A1,B1,E2", dur: 0.75, step: 260 }
+          { label: "Groove basu elektrycznego (oktawa i kwinta)", style: "ebass", notes: "E1,E1,G1,A1,B1,E2", dur: 0.65, step: 260, articulation: "legato" }
         ]
       },
       {
-        name: "Harfa koncertowa, mandolina, banjo i ukulele",
-        tag: "Charakterystyczne barwy szarpane",
+        name: "Harfa koncertowa (dwupedałowa)",
+        tag: "47 strun i 7 podwójnych pedałów",
         tagClass: "tag-peach",
-        range: "Harfa: Ces₁ – ges⁴ (47 strun)",
-        tuning: "Harfa: diatoniczna z 7 pedałami dwufunkcyjnymi",
-        role: "Lśniące glissanda, faktury folkowe i akustyczny blask",
-        desc: "Każda z 47 strun harfy odpowiada stopniowi skali (czerwone oznaczają C, niebieskie lub czarne F); siedem pedałów przestawia jednocześnie wszystkie oktawy na bemol, kasownik lub krzyżyk. Z kolei podwójne struny <em>mandoliny</em>, bębnowa membrana <em>banjo</em> i słoneczne <em>ukulele</em> zdobią folk, country i indie pop.",
+        range: "Ces₁ – ges⁴ (ponad 6,5 oktawy)",
+        tuning: "Diatoniczna (czerwone = C, niebieskie/czarne = F)",
+        role: "Lśniące glissanda, arpeggia i orkiestrowy blask",
+        earTip: "Nieważkie, dzwoneczkowe perlenie z długim wybrzmieniem — niepowtarzalne w szybkich glissandach harfowych.",
+        desc: "Każda z 47 strun harfy koncertowej odpowiada własnemu stopniowi diatonicznemu. Siedem pedałów nożnych o trzech położeniach (♭, ♮, ♯) błyskawicznie przestraja wszystkie oktawy danego dźwięku, dzięki czemu harfa może zagrać olśniewające glissando w obrębie jednego akordu.",
         demos: [
-          { label: "Lśniące arpeggio w stylu harfy", style: "guitar", notes: "C3,D3,E3,G3,A3,C4,D4,E4,G4", dur: 0.9, step: 110 }
+          { label: "Glissando harfy (pentatonika)", style: "harp", notes: "C3,D3,E3,G3,A3,C4,D4,E4,G4", dur: 1.15, step: 115, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "Ukulele, mandolina i banjo",
+        tag: "Kompaktowe barwy folkowe i akustyczne",
+        tagClass: "tag-sage",
+        range: "c¹ – a³ (zależnie od instrumentu)",
+        tuning: "Ukulele: g¹–c¹–e¹–a¹ • Mandolina: jak skrzypce",
+        role: "Słoneczny akompaniament, bluegrass, folk i indie pop",
+        earTip: "Ukulele lekkie, wysokie i słoneczne; mandolina srebrzysta z podwójnym tremolem; banjo ostre i perkusyjne dzięki membranie bębnowej.",
+        desc: "Hawajskie <strong>ukulele</strong> ma 4 miękkie nylonowe struny w stroju re-entrant (górna struna brzmi wysoko!). <strong>Mandolina</strong> używa czterech par stalowych strun strojonych jak skrzypce. W <strong>banjo</strong> mostek przekazuje drgania na naciągniętą membranę, dając ostry, bezpośredni twang.",
+        demos: [
+          { label: "Ukulele (słoneczne szarpanie)", style: "ukulele", notes: "G4,C4,E4,A4,G4,C5", dur: 0.85, step: 150, articulation: "arpeggio" },
+          { label: "Banjo (sprężysty twang)", style: "banjo", notes: "G4,D4,G4,B4,D5,B4", dur: 0.55, step: 155, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "Szarpane instrumenty świata: oud, sitar i koto",
+        tag: "Globalne tradycje strunowe",
+        tagClass: "tag-lilac",
+        range: "Ok. D – g² (zależnie od tradycji)",
+        tuning: "Oud: bezprogowy (maqam) • Sitar: struny rezonansowe",
+        role: "Arabska muzyka maqam, indyjskie ragi i klasyka japońska",
+        earTip: "Oud brzmi ciepło, okrągło i drewniano bez progów; sitar wibruje bogactwem alikwotów nad dywanem strun rezonansowych.",
+        desc: "Bezprogowy arabski <strong>oud</strong> jest historycznym przodkiem europejskiej lutni — gładka podstrunnica umożliwia ćwierćtony i neutralne tercje. Indyjski <strong>sitar</strong> posiada do 13 strun rezonansowych tworzących lśniącą poświatę, a japońskie <strong>koto</strong> szarpie 13 długich strun nad ruchomymi podstawkami.",
+        demos: [
+          { label: "Oud (ciepła figura maqam)", style: "oud", notes: "D3,Eb3,F#3,G3,A3,G3,F#3,D3", dur: 0.85, step: 270, articulation: "legato" }
         ]
       }
-    ]
+    ],
+    extraBox: {
+      heading: "Posłuchaj miejsca szarpnięcia: sul tasto vs. sul ponticello",
+      facts: [
+        { title: "Sul tasto (nad gryfem)", text: "Szarpnięcie bliżej środka struny wzmacnia ton podstawowy i ciepłe dolne alikwoty — brzmienie staje się okrągłe, dzwoneczkowe i miękkie." },
+        { title: "Sul ponticello (tuż przy mostku)", text: "Tuż przy mostku pobudzasz głównie wysokie alikwoty — ten sam dźwięk staje się jasny, metaliczny, smukły i bardzo wyrazisty." }
+      ],
+      demos: [
+        { label: "Sul tasto (miękko nad gryfem)", style: "sul-tasto", notes: "E3,G3,B3,E4", dur: 1.2, step: 170, articulation: "arpeggio" },
+        { label: "Sul ponticello (jasno przy mostku)", style: "sul-ponticello", notes: "E3,G3,B3,E4", dur: 1.2, step: 170, articulation: "arpeggio" }
+      ]
+    }
   },
   electronic: {
     title: "Elektronika i studio",
-    subtitle: "Architektura syntezatorów, samplery, automaty perkusyjne i miks w DAW",
+    subtitle: "Syntezatory, FM, samplery, efekty i miks w DAW",
     intro: {
       tag: "Sound design i produkcja",
       tagClass: "tag-sage",
@@ -3349,13 +3536,15 @@ const INSTRUMENT_MODULES_PL = {
         name: "Syntezatory subtraktywne (analogowe i wirtualne)",
         tag: "Oscylator + Filtr + Obwiednia",
         tagClass: "tag-sage",
-        range: "Całe słyszalne pasmo (od 20 Hz subbasu po ultragórę)",
+        range: "Całe słyszalne pasmo (od 20\u00a0Hz subbasu po ultragórę)",
         tuning: "Volt/Octave lub MIDI (aż po mikrotonalność)",
         role: "Potężne basy, melodyjne leady i ciepłe analogowe pady",
+        earTip: "Gęsta, bogata w alikwoty barwa, która przez otwieranie i przymykanie filtra z rezonansem płynnie przechodzi z matowej w lśniącą.",
         desc: "Klasyczny schemat Minimooga: <strong>1. Oscylator (VCO)</strong> generuje surowe fale bogate w alikwoty — <em>piłę</em> (wszystkie składowe: tłusto i smyczkowo), <em>prostokąt/kwadrat</em> (nieparzyste: pusto i drewnianie) albo <em>trójkąt/sinus</em> (czysto). <strong>2. Filtr (VCF)</strong> rzeźbi jasność przez <em>Cutoff</em> i <em>Resonance</em>! <strong>3. Obwiednia (ADSR)</strong> steruje Attack, Decay, Sustain i Release.",
         demos: [
-          { label: "Synth z fali piłokształtnej (lead)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 230 },
-          { label: "Ciepły pad analogowy", style: "synth-pad", notes: "C3,G3,B3,D4,E4", dur: 2.3, step: 0 }
+          { label: "Lead z fali piłokształtnej (legato)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 240, articulation: "legato" },
+          { label: "Filter sweep (cutoff + rezonans)", style: "synth-filter", notes: "C2,G2,C3,E3", dur: 2.2, step: 0 },
+          { label: "Ciepły pad analogowy", style: "synth-pad", notes: "C3,G3,B3,D4,E4", dur: 2.2, step: 0 }
         ]
       },
       {
@@ -3365,9 +3554,11 @@ const INSTRUMENT_MODULES_PL = {
         range: "Od szklanych dzwonków po żywe tekstury filmowe",
         tuning: "Precyzja próbkowa / mikrostrojenie",
         role: "Dzwoneczkowe piana lat 80., nowoczesny bas i ambient",
-        desc: "<strong>Synteza FM</strong> (kultowa Yamaha DX7) moduluje częstotliwość jednej fali drugą w paśmie audio — tworząc krystaliczne dzwony, wyraziste e-piana lat 80. i sprężyste basy slap nawet bez filtra. <strong>Wavetable</strong> płynnie morfuje między klatkami fal, a <strong>Synteza granularna</strong> tnie nagranie na mikro-ziarna (10–50 ms), tkając gęste chmury dźwięku.",
+        earTip: "Krystaliczne, dzwoneczkowe lub metalicznie lśniące alikwoty, które błyskawicznie ewoluują w momencie ataku.",
+        desc: "<strong>Synteza FM</strong> (kultowa Yamaha DX7) moduluje częstotliwość jednej fali drugą w paśmie audio — tworząc krystaliczne dzwony, wyraziste e-piana lat 80. i sprężyste basy slap nawet bez filtra. <strong>Wavetable</strong> płynnie morfuje między klatkami fal, a <strong>Synteza granularna</strong> tnie nagranie na mikro-ziarna (10–50\u00a0ms), tkając gęste chmury dźwięku.",
         demos: [
-          { label: "Przestronny pad ambientowy", style: "synth-pad", notes: "A2,E3,G3,B3,D4", dur: 2.3, step: 0 }
+          { label: "Dzwony FM / charakter DX7", style: "fm-bell", notes: "C5,G4,E5,B4,C5", dur: 1.25, step: 260, articulation: "arpeggio" },
+          { label: "Przestronny pad ambientowy", style: "synth-pad", notes: "A2,E3,G3,B3,D4", dur: 2.2, step: 0 }
         ]
       },
       {
@@ -3377,24 +3568,50 @@ const INSTRUMENT_MODULES_PL = {
         range: "Pełna skala poprzez zmianę prędkości/resampling",
         tuning: "Chromatyczna gra z klawiatury i padów",
         role: "Hip-hop, house, techno, bity popowe i makiety orkiestrowe",
+        earTip: "Linię subbasu 808 rozpoznasz po okrągłym, głębokim sinusoidalnym ciśnieniu z krótkim uderzeniem stopy na samym początku.",
         desc: "<strong>Sampler</strong> nagrywa dowolny dźwięk świata — chór, winylowy break, kroki — i mapuje na klawiaturę (pradziadkiem był taśmowy <em>Mellotron</em>!). Klasyczne maszyny jak Roland <em>TR-808</em> podarowały kultowe werble, klaski i cowbelle — a wydłużona sinusoidalna stopa 808 stała się basową melodią hip-hopu i trapu!",
         demos: [
-          { label: "Posłuchaj linii subbasu 808", style: "ebass", notes: "C1,C1,Eb1,G1,C2,G1", dur: 0.95, step: 310 }
+          { label: "Posłuchaj linii subbasu 808", style: "sub-808", notes: "C2,C2,Eb2,G2,C2", dur: 0.72, step: 310, articulation: "legato" }
         ]
       },
       {
-        name: "DAW, instrumenty wirtualne i efekty miksu",
+        name: "Efekty i kształtowanie brzmienia (reverb, delay, chorus, drive)",
+        tag: "Przestrzeń, ruch i nasycenie",
+        tagClass: "tag-lilac",
+        range: "Za każdym sygnałem — akustycznym i elektronicznym",
+        tuning: "Proporcja dry / wet",
+        role: "Głębia przestrzeni, rytmiczne echa i charakter barwy",
+        earTip: "Pogłos otula dźwięk miękkim ogonem sali; delay powtarza go wyraźnie jako rytmiczne echo.",
+        desc: "Efekty dawno stały się osobnymi instrumentami: <strong>reverb (pogłos)</strong> symuluje pomieszczenia od pokoju po katedrę, <strong>delay (echo)</strong> tworzy rytmiczne powtórzenia, <strong>chorus i phaser</strong> wprowadzają falowanie mikroopóźnieniami, a <strong>saturacja / overdrive</strong> dokłada ciepłe alikwoty.",
+        demos: [
+          { label: "Surowy (dry)", style: "fx-dry", notes: "A3,C4,E4,A4", dur: 1.0, step: 140, articulation: "arpeggio" },
+          { label: "+ Pogłos (reverb)", style: "fx-reverb", notes: "A3,C4,E4,A4", dur: 1.1, step: 140, articulation: "arpeggio" },
+          { label: "+ Echo (delay)", style: "fx-delay", notes: "A3,C4,E4,A4", dur: 0.9, step: 160, articulation: "arpeggio" }
+        ]
+      },
+      {
+        name: "DAW, instrumenty wirtualne i miks studyjny",
         tag: "Nowoczesne studio w komputerze",
         tagClass: "tag-sage",
         range: "Kompletne cyfrowe środowisko produkcji",
         tuning: "Korekcja wysokości i automatyka w czasie rzeczywistym",
         role: "Kompozycja, aranżacja, miks i mastering",
-        desc: "Współczesne <em>Digital Audio Workstation (DAW)</em> mieści magnetofony wielośladowe, racki procesorów i całe wirtualne orkiestry na jednym ekranie. Przez <strong>MIDI</strong> sterujesz syntezatorami i bibliotekami orkiestrowymi, a w miksie oczyszczasz przestrzeń <strong>Korektorem (EQ)</strong>, wyrównujesz dynamikę <strong>Kompresorem</strong> i budujesz głębię za pomocą <strong>Reverbu i Delaya</strong>.",
+        earTip: "Dobre miksy brzmią przejrzyście, bo korekcja EQ, kompresja i panorama dają każdemu brzmieniu własne miejsce.",
+        desc: "Współczesne <em>Digital Audio Workstation (DAW)</em> mieści magnetofony wielośladowe, racki procesorów i całe wirtualne orkiestry na jednym ekranie. Przez <strong>MIDI</strong> sterujesz syntezatorami i bibliotekami orkiestrowymi; w miksie <strong>korektor (EQ)</strong> porządkuje pasma, <strong>kompresory</strong> panują nad dynamiką, a <strong>automatyka</strong> utrzymuje utwór żywym.",
         demos: [
-          { label: "Warstwa synth + sub", style: "synth-saw", notes: "F2,C3,A3,E4", dur: 1.6, step: 140 }
+          { label: "Posłuchaj ciepłej warstwy synth", style: "synth-pad", notes: "F2,C3,A3,E4", dur: 1.9, step: 0 }
         ]
       }
-    ]
+    ],
+    extraBox: {
+      heading: "4 podstawowe elementy każdego syntezatora",
+      facts: [
+        { title: "1. Oscylator (OSC)", text: "Dostarcza surową falę (sinus, trójkąt, piła, prostokąt) i określa wysokość oraz wyjściową liczbę alikwotów." },
+        { title: "2. Filtr (VCF)", text: "Rzeźbi jasność niczym dłuto: dolnoprzepustowy zdejmuje górę, a <em>rezonans</em> podbija punkt odcięcia." },
+        { title: "3. Obwiednia (ADSR)", text: "Wyznacza przebieg w czasie: <em>Attack</em> (narastanie), <em>Decay</em> (opadanie), <em>Sustain</em> (poziom podtrzymania), <em>Release</em> (wybrzmienie)." },
+        { title: "4. LFO (modulacja)", text: "Niesłyszalnie wolny oscylator (0,1–10\u00a0Hz), który rytmicznie porusza wysokością (vibrato), głośnością (tremolo) lub filtrem." }
+      ]
+    }
   },
   ensembles: {
     title: "Orkiestry i zespoły",
@@ -3411,13 +3628,13 @@ const INSTRUMENT_MODULES_PL = {
         name: "Orkiestra symfoniczna (~70–100 muzyków)",
         tag: "4 klasyczne sekcje",
         tagClass: "tag-peach",
-        range: "Od subbasu kontrabasów po blask piccolo (16 Hz – >4 kHz)",
-        tuning: "Strój koncertowy a¹ = 440–443 Hz",
+        range: "Od subbasu kontrabasów po blask piccolo (16\u00a0Hz – > 4\u00a0kHz)",
+        tuning: "Strój koncertowy a¹ = 440–443\u00a0Hz",
         role: "Maksymalna rozpiętość dynamiki i bogactwo barw",
+        earTip: "Szeroki, nośny dywan smyczków jako podstawa, nad nim punktowe barwy drewna i promienne kulminacje blachy.",
         desc: "Dlaczego naprzeciw 50+ smyczkowców siedzi zaledwie 2–4 trąbki? Bo jedna trąbka potrafi przekrzyczeć dziesięć skrzypiec! Liczne smyczki tkają ciepłą ciągłą <em>kanwę</em>, solowe dęte drewniane rysują giętkie melodie, blacha buduje monumentalne kulminacje, a kotły i perkusja napędzają dramaturgię.",
         demos: [
-          { label: "Szeroki akord smyczkowy", style: "strings", notes: "C2,G2,E3,C4,G4", dur: 2, step: 0 },
-          { label: "Warstwa fanfar blachy", style: "brass", notes: "C4,G4,C5,E5", dur: 1.1, step: 240 }
+          { label: "Dywan smyczków + fanfara blachy", ensembleKey: "ens-orchestra" }
         ]
       },
       {
@@ -3427,9 +3644,10 @@ const INSTRUMENT_MODULES_PL = {
         range: "4–5 równoprawnych rozmówców",
         tuning: "Żywa adaptacyjna intonacja zespołowa",
         role: "Subtelny dialog głosów jak w chórze SATB",
+        earTip: "Każdy pojedynczy głos da się śledzić jak na dłoni — niczym rozmowę czworga równorzędnych partnerów.",
         desc: "Klasyczny <strong>kwartet smyczkowy</strong> (2 skrzypiec, altówka, wiolonczela) idealnie odwzorowuje chór czterogłosowy: spójny jednorodny timbr, laserowa klarowność i żywy kontrapunkt. <strong>Kwintet dęty</strong> (flet, obój, klarnet, fagot + waltornia!) wybiera odwrotną drogę — pięć kontrastowych głosów, które miękko skleja ciepła waltornia.",
         demos: [
-          { label: "Arpeggio kwartetu smyczkowego (wiolonczela → skrzypce)", style: "strings", notes: "C2,G3,D4,E4", dur: 1.5, step: 260 }
+          { label: "Kwartet smyczkowy (4 głosy wchodzą po kolei)", ensembleKey: "ens-quartet" }
         ]
       },
       {
@@ -3439,9 +3657,10 @@ const INSTRUMENT_MODULES_PL = {
         range: "Gęste układy jazzowe (block voicings)",
         tuning: "Frazowanie swingowe i zawołanie–odpowiedź",
         role: "Sprężysty walking bass i bębny pod sekcją dętą",
+        earTip: "Nieprzerwany swingowy puls talerza i walking basu pod precyzyjnymi, synkopowanymi wejściami sekcji dętej.",
         desc: "Big-band dzieli się na dwie drużyny: <strong>sekcja rytmiczna</strong> (perkusja, kontrabas/bas, fortepian, gitara) stale utrzymuje swing i harmonię, a <strong>sekcje dęte</strong> (5 saksofonów, 4 puzony, 4 trąbki) przerzucają się gęstymi akordowymi blokami (np. <em>Drop-2 voicings</em>) w energetycznym dialogu.",
         demos: [
-          { label: "Jazzowy akord sekcji dętej", style: "brass", notes: "Bb2,Ab3,C4,D4,G4", dur: 1.7, step: 0 }
+          { label: "Big-band (walking bass + sekcja dęta)", ensembleKey: "ens-bigband" }
         ]
       },
       {
@@ -3451,12 +3670,34 @@ const INSTRUMENT_MODULES_PL = {
         range: "Od subbasowego fundamentu po powietrze wokalu",
         tuning: "Zazębiony „pocket” między stopą a basem",
         role: "Nośny groove, wyraziste riffy i miejsce na wokal",
-        desc: "<strong>Stopa + gitara basowa (lub 808)</strong> zazębiają się w niskim „pocket” (40–250 Hz). <strong>Werbel i hi-hat</strong> definiują ramę rytmiczną. <strong>Gitary, klawisze i syntezatory</strong> wypełniają środek (300 Hz – 3 kHz), zostawiając w zwrotkach otwarte okno dla <strong>głównego wokalu</strong> (1–4 kHz).",
+        earTip: "Stopa i bas spajają dół, werbel wyznacza 2 i 4, a klawisze i gitary wypełniają środek, zostawiając przestrzeń dla wokalu.",
+        desc: "<strong>Stopa + gitara basowa (lub 808)</strong> zazębiają się w niskim „pocket” (40–250\u00a0Hz). <strong>Werbel i hi-hat</strong> definiują ramę rytmiczną. <strong>Gitary, klawisze i syntezatory</strong> wypełniają środek (300\u00a0Hz – 3\u00a0kHz), zostawiając w zwrotkach otwarte okno dla <strong>głównego wokalu</strong> (1–4\u00a0kHz).",
         demos: [
-          { label: "Voicing zespołu (bas + klawisze)", style: "piano", notes: "A2,E3,G3,B3,C#4", dur: 1.6, step: 110 }
+          { label: "Groove zespołu (perkusja + bas + piano)", ensembleKey: "ens-rockband" }
+        ]
+      },
+      {
+        name: "Chór i zespół wokalny (SATB)",
+        tag: "Głosy jako instrument",
+        tagClass: "tag-lilac",
+        range: "Bas E do sopranu c³ (SATB)",
+        tuning: "Elastyczna czysta intonacja bez stałych klawiszy",
+        role: "Czyste stapianie akordów, tekst i ludzkie ciepło",
+        earTip: "Płynne stopienie sopranu, altu, tenoru i basu — w śpiewie a cappella akordy brzmią często czyściej i jaśniej niż na klawiaturze.",
+        desc: "Chór mieszany dzieli się jak kwartet smyczkowy na cztery głosy (<strong>sopran, alt, tenor, bas</strong>). Ponieważ ludzki głos dostraja wysokość płynnie, czyste tercje i kwinty stapiają się bez dudnień — szczególnie słyszalne w muzyce a cappella i barbershop.",
+        demos: [
+          { label: "Chór SATB (bas → sopran)", ensembleKey: "ens-choir" }
         ]
       }
-    ]
+    ],
+    extraBox: {
+      heading: "Złote zasady przejrzystego brzmienia zespołowego",
+      facts: [
+        { title: "Każdy ma własne piętro częstotliwości", text: "Gdy bas, lewa ręka pianisty i puzon grają jednocześnie gęste akordy poniżej 150\u00a0Hz, od razu robi się błoto. Dobra aranżacja czysto dzieli dół, środek i górę." },
+        { title: "Pytanie i odpowiedź (call & response)", text: "Zamiast grać wszyscy naraz, sekcje wymieniają się rolami: gdy wokal prowadzi melodię, dęte milczą — w przerwie wchodzi ich riff." },
+        { title: "Ustawienie sceniczne i panorama stereo", text: "W sali koncertowej cichsze smyczki siedzą z przodu, a głośna blacha i perkusja z tyłu; w studiu panorama stereo rozkłada instrumenty na lewo, środek i prawo." }
+      ]
+    }
   }
 };
 

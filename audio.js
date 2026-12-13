@@ -21,12 +21,12 @@ function triRand01() {
 }
 
 const SAMPLED_STEM_CONFIG = {
-  piano:   { demoStyle: "piano",   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.62, legatoOverlapSec: 0.025, chordCrossfadeSec: 0.16, melodyCrossfadeSec: 0.15, chordSpreadMs: 9,  noteJitterMs: 3.5, chordRollMode: "roll",     ensembleRangeMs: [0, 4],  fallbackMult: 0.72, sampledMult: 0.92, demoGain: 0.85, useReverb: true,  maxPolyphony: 16 },
-  guitar:  { demoStyle: "guitar",  attackSec: 0.004, legatoAttackSec: 0.008, legatoStartSkipSec: 0.000, releaseSec: 0.58, legatoOverlapSec: 0.022, chordCrossfadeSec: 0.15, melodyCrossfadeSec: 0.14, chordSpreadMs: 14, noteJitterMs: 3.0, chordRollMode: "roll",     ensembleRangeMs: [2, 8],  fallbackMult: 0.65, sampledMult: 0.78, demoGain: 0.85, useReverb: true,  maxPolyphony: 12 },
-  strings: { demoStyle: "strings", attackSec: 0.024, legatoAttackSec: 0.048, legatoStartSkipSec: 0.042, releaseSec: 0.72, legatoOverlapSec: 0.055, chordCrossfadeSec: 0.16, melodyCrossfadeSec: 0.14, chordSpreadMs: 11, noteJitterMs: 5.0, chordRollMode: "ensemble", ensembleRangeMs: [4, 13], fallbackMult: 0.55, sampledMult: 0.58, demoGain: 0.85, useReverb: true,  maxPolyphony: 12 },
-  brass:   { demoStyle: "brass",   attackSec: 0.012, legatoAttackSec: 0.026, legatoStartSkipSec: 0.018, releaseSec: 0.50, legatoOverlapSec: 0.036, chordCrossfadeSec: 0.13, melodyCrossfadeSec: 0.12, chordSpreadMs: 8,  noteJitterMs: 4.5, chordRollMode: "ensemble", ensembleRangeMs: [3, 10], fallbackMult: 0.42, sampledMult: 0.62, demoGain: 0.85, useReverb: true,  maxPolyphony: 12 },
-  voice:   { demoStyle: "choir",   attackSec: 0.020, legatoAttackSec: 0.055, legatoStartSkipSec: 0.075, releaseSec: 0.68, legatoOverlapSec: 0.070, chordCrossfadeSec: 0.17, melodyCrossfadeSec: 0.15, chordSpreadMs: 13, noteJitterMs: 6.0, chordRollMode: "ensemble", ensembleRangeMs: [5, 15], fallbackMult: 0.45, sampledMult: 0.58, demoGain: 0.85, useReverb: true,  maxPolyphony: 12 },
-  bass:    { demoStyle: "ebass",   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.34, legatoOverlapSec: 0.016, chordCrossfadeSec: 0.075, melodyCrossfadeSec: 0.075, chordSpreadMs: 0, noteJitterMs: 2.5, chordRollMode: "ensemble", ensembleRangeMs: [0, 6],  fallbackMult: 0.92, sampledMult: 0.92, demoGain: 0.85, useReverb: false, maxPolyphony: 4 }
+  piano:   { demoStyle: "piano",   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.62, legatoOverlapSec: 0.025, chordCrossfadeSec: 0.16, melodyCrossfadeSec: 0.15, chordSpreadMs: 9,  noteJitterMs: 3.5, chordRollMode: "roll",     ensembleRangeMs: [0, 4],  fallbackMult: 0.72, sampledMult: 0.92, demoGain: 0.84, useReverb: true,  maxPolyphony: 16 },
+  guitar:  { demoStyle: "guitar",  attackSec: 0.004, legatoAttackSec: 0.008, legatoStartSkipSec: 0.000, releaseSec: 0.58, legatoOverlapSec: 0.022, chordCrossfadeSec: 0.15, melodyCrossfadeSec: 0.14, chordSpreadMs: 14, noteJitterMs: 3.0, chordRollMode: "roll",     ensembleRangeMs: [2, 8],  fallbackMult: 0.65, sampledMult: 0.78, demoGain: 0.82, useReverb: true,  maxPolyphony: 12 },
+  strings: { demoStyle: "strings", attackSec: 0.024, legatoAttackSec: 0.048, legatoStartSkipSec: 0.042, releaseSec: 0.72, legatoOverlapSec: 0.055, chordCrossfadeSec: 0.16, melodyCrossfadeSec: 0.14, chordSpreadMs: 11, noteJitterMs: 5.0, chordRollMode: "ensemble", ensembleRangeMs: [4, 13], fallbackMult: 0.55, sampledMult: 0.58, demoGain: 0.62, useReverb: true,  maxPolyphony: 12 },
+  brass:   { demoStyle: "brass",   attackSec: 0.012, legatoAttackSec: 0.026, legatoStartSkipSec: 0.018, releaseSec: 0.50, legatoOverlapSec: 0.036, chordCrossfadeSec: 0.13, melodyCrossfadeSec: 0.12, chordSpreadMs: 8,  noteJitterMs: 4.5, chordRollMode: "ensemble", ensembleRangeMs: [3, 10], fallbackMult: 0.42, sampledMult: 0.62, demoGain: 0.64, useReverb: true,  maxPolyphony: 12 },
+  voice:   { demoStyle: "choir",   attackSec: 0.020, legatoAttackSec: 0.055, legatoStartSkipSec: 0.075, releaseSec: 0.68, legatoOverlapSec: 0.070, chordCrossfadeSec: 0.17, melodyCrossfadeSec: 0.15, chordSpreadMs: 13, noteJitterMs: 6.0, chordRollMode: "ensemble", ensembleRangeMs: [5, 15], fallbackMult: 0.45, sampledMult: 0.58, demoGain: 0.62, useReverb: true,  maxPolyphony: 12 },
+  bass:    { demoStyle: "ebass",   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.34, legatoOverlapSec: 0.016, chordCrossfadeSec: 0.075, melodyCrossfadeSec: 0.075, chordSpreadMs: 0, noteJitterMs: 2.5, chordRollMode: "ensemble", ensembleRangeMs: [0, 6],  fallbackMult: 0.92, sampledMult: 0.92, demoGain: 0.78, useReverb: false, maxPolyphony: 4 }
 };
 
 const PIANO_CHARACTER_PROFILES = {
@@ -2152,8 +2152,13 @@ class AudioEngine {
           this.stopBreathEntryNow(entry);
           return;
         }
+        if (entry.customDemo) {
+          entry.stop?.();
+          return;
+        }
         if (entry.demoSampler) {
           entry.demoSampler.releaseAll?.();
+          if (entry.stopChain) entry.stopChain();
           return;
         }
         if (entry.nativeSynth) {
@@ -2490,6 +2495,747 @@ class AudioEngine {
   }
 
   /**
+   * Liefert eine gecachte PeriodicWave für ausdrucksstarke, realistische Instrumenten-Demos
+   * ohne externe Samples (z. B. Flöte, Oboe, Klarinette, Fagott, Saxophon, Orgel, Harfe, Cembalo).
+   */
+  getDemoPeriodicWave(waveKey) {
+    if (!this.rawCtx || typeof this.rawCtx.createPeriodicWave !== "function") return null;
+    if (!this._demoWaves) this._demoWaves = new Map();
+    if (this._demoWaves.has(waveKey)) return this._demoWaves.get(waveKey);
+
+    // Sinus-Obertonspektren (imag[k] = Amplitude des k-ten Teiltons, k = 1 = Grundton)
+    const HARMONICS = {
+      flute:          [0, 1.00, 0.28, 0.08, 0.02],
+      recorder:       [0, 1.00, 0.06, 0.24, 0.03, 0.06],
+      oboe:           [0, 0.62, 0.92, 1.00, 0.78, 0.45, 0.26, 0.14, 0.07],
+      clarinet:       [0, 1.00, 0.05, 0.74, 0.04, 0.44, 0.03, 0.22, 0.02, 0.10],
+      bassoon:        [0, 0.72, 1.00, 0.88, 0.62, 0.40, 0.22, 0.12, 0.06],
+      sax:            [0, 1.00, 0.82, 0.56, 0.42, 0.28, 0.18, 0.11, 0.06],
+      pizzicato:      [0, 1.00, 0.58, 0.30, 0.16, 0.08, 0.04],
+      cembalo:        [0, 0.55, 0.88, 0.95, 0.72, 0.64, 0.48, 0.36, 0.25, 0.18, 0.12],
+      organ:          [0, 1.00, 0.68, 0.42, 0.52, 0.16, 0.28, 0.06, 0.22],
+      hammond:        [0, 1.00, 0.78, 0.55, 0.62, 0.00, 0.30, 0.00, 0.18],
+      accordion:      [0, 0.95, 0.74, 0.58, 0.42, 0.30, 0.20, 0.12, 0.07],
+      harp:           [0, 1.00, 0.42, 0.18, 0.08, 0.04],
+      banjo:          [0, 0.72, 0.96, 0.78, 0.58, 0.42, 0.30, 0.20, 0.12],
+      ukulele:        [0, 1.00, 0.46, 0.22, 0.10, 0.05],
+      oud:            [0, 1.00, 0.66, 0.46, 0.26, 0.15, 0.08],
+      "trombone-gliss": [0, 1.00, 0.84, 0.66, 0.48, 0.34, 0.22, 0.13, 0.07]
+    };
+    const imagArr = HARMONICS[waveKey];
+    if (!imagArr) return null;
+    try {
+      const real = new Float32Array(imagArr.length);
+      const imag = new Float32Array(imagArr);
+      const wave = this.rawCtx.createPeriodicWave(real, imag, { disableNormalization: false });
+      this._demoWaves.set(waveKey, wave);
+      return wave;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /**
+   * Baut eine temporäre Klangformungs-/Effektkette für gesampelte Instrumenten-Varianten
+   * (z. B. Nylon vs. Stahl, Overdrive, Sordino, Straight-/Wah-Wah-Dämpfer, Trocken/Hall/Delay).
+   */
+  createSampledDemoChain(profile, baseAt, totalWindowSec, safeGainScale) {
+    const rawCtx = this.rawCtx;
+    const nodes = [];
+    const input = rawCtx.createGain();
+    input.gain.value = 1.0;
+    nodes.push(input);
+    let head = input;
+
+    if (Number.isFinite(profile.highpassHz) && profile.highpassHz > 20) {
+      const hp = rawCtx.createBiquadFilter();
+      hp.type = "highpass";
+      hp.frequency.value = profile.highpassHz;
+      hp.Q.value = 0.7;
+      head.connect(hp);
+      head = hp;
+      nodes.push(hp);
+    }
+
+    if (profile.peakHz) {
+      const pk = rawCtx.createBiquadFilter();
+      pk.type = "peaking";
+      pk.frequency.value = profile.peakHz;
+      pk.Q.value = profile.peakQ || 1.4;
+      pk.gain.value = profile.peakDb || 0;
+      head.connect(pk);
+      head = pk;
+      nodes.push(pk);
+    }
+
+    if (profile.wah) {
+      const wah = rawCtx.createBiquadFilter();
+      wah.type = "bandpass";
+      wah.Q.value = 3.6;
+      wah.frequency.setValueAtTime(680, baseAt);
+      const span = Math.max(0.8, totalWindowSec);
+      const cycles = Math.max(2, Math.round(span / 0.52));
+      for (let i = 0; i < cycles; i++) {
+        const t0 = baseAt + (i * span) / cycles;
+        const tMid = t0 + (span / cycles) * 0.45;
+        const tEnd = t0 + (span / cycles) * 0.95;
+        wah.frequency.exponentialRampToValueAtTime(2150, tMid);
+        wah.frequency.exponentialRampToValueAtTime(680, tEnd);
+      }
+      head.connect(wah);
+      head = wah;
+      nodes.push(wah);
+    }
+
+    if (profile.overdrive) {
+      const pre = rawCtx.createGain();
+      pre.gain.value = 2.6;
+      const shaper = rawCtx.createWaveShaper();
+      const curve = new Float32Array(2048);
+      for (let i = 0; i < curve.length; i++) {
+        const x = (i * 2) / (curve.length - 1) - 1;
+        curve[i] = Math.tanh(x * 3.1) * 0.85;
+      }
+      shaper.curve = curve;
+      shaper.oversample = "2x";
+      head.connect(pre);
+      pre.connect(shaper);
+      head = shaper;
+      nodes.push(pre, shaper);
+    }
+
+    if (Number.isFinite(profile.lowpassHz) && profile.lowpassHz > 120) {
+      const lp = rawCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = profile.lowpassHz;
+      lp.Q.value = profile.lowpassQ || 0.72;
+      head.connect(lp);
+      head = lp;
+      nodes.push(lp);
+    }
+
+    if (profile.highshelfHz && Number.isFinite(profile.highshelfDb)) {
+      const hs = rawCtx.createBiquadFilter();
+      hs.type = "highshelf";
+      hs.frequency.value = profile.highshelfHz;
+      hs.gain.value = profile.highshelfDb;
+      head.connect(hs);
+      head = hs;
+      nodes.push(hs);
+    }
+
+    const outGain = rawCtx.createGain();
+    outGain.gain.value = Math.max(0.05, Math.min(1.25, (profile.gain || 0.82) * safeGainScale));
+    head.connect(outGain);
+    outGain.connect(this.masterGain);
+    nodes.push(outGain);
+
+    if (profile.delay) {
+      const dly = rawCtx.createDelay(1.0);
+      dly.delayTime.value = 0.28;
+      const fb = rawCtx.createGain();
+      fb.gain.value = 0.36;
+      const dlyLp = rawCtx.createBiquadFilter();
+      dlyLp.type = "lowpass";
+      dlyLp.frequency.value = 2600;
+      const wet = rawCtx.createGain();
+      wet.gain.value = 0.44;
+      outGain.connect(dly);
+      dly.connect(dlyLp);
+      dlyLp.connect(fb);
+      fb.connect(dly);
+      dlyLp.connect(wet);
+      wet.connect(this.masterGain);
+      nodes.push(dly, fb, dlyLp, wet);
+    }
+
+    const revSendVal = Number.isFinite(profile.reverbSend) ? profile.reverbSend : 0.22;
+    if (this.pianoReverbDamp && revSendVal > 0.005) {
+      const revSend = rawCtx.createGain();
+      revSend.gain.value = Math.min(0.85, revSendVal);
+      outGain.connect(revSend);
+      revSend.connect(this.pianoReverbDamp);
+      nodes.push(revSend);
+      this.syncReverbReturnState();
+    }
+
+    let cleaned = false;
+    const stopChain = () => {
+      if (cleaned) return;
+      cleaned = true;
+      const now = rawCtx?.currentTime || 0;
+      try {
+        outGain.gain.cancelScheduledValues(now);
+        outGain.gain.setTargetAtTime(0, now, 0.015);
+      } catch (_) {}
+      setTimeout(() => {
+        nodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+      }, 95);
+    };
+
+    return { input, stopChain };
+  }
+
+  /**
+   * Spielt eine ausdrucksstarke, knacks- und verzerrungsfreie WebAudio-Klangprobe für Instrumente
+   * ohne eigenes Sample-Pack (Holzbläser, Harfe, Cembalo, Orgel, Rhodes, Hammond, Akkordeon,
+   * Banjo, Ukulele, Oud, Marimba, Vibraphon, 808, FM-Bell, Filter-Sweep, Posaunen-Glissando).
+   */
+  playExpressiveSynthDemo(style, notes, durationSec, arpeggioStepMs, safeGainScale, envOverride = null) {
+    const rawCtx = this.rawCtx;
+    if (!rawCtx || !this.masterGain || !notes || !notes.length) return false;
+
+    const SYNTH_SPECS = {
+      flute:             { wave: "flute",          mono: true,  attack: 0.065, decay: 0.14, sustain: 0.84, release: 0.26, lpHz: 4200, gain: 0.25, reverb: 0.26, breath: 0.045, breathHz: 2600, vibHz: 5.2, vibCents: 10, vibDelay: 0.14 },
+      recorder:          { wave: "recorder",       mono: true,  attack: 0.032, decay: 0.12, sustain: 0.82, release: 0.18, lpHz: 3400, gain: 0.25, reverb: 0.18, breath: 0.035, breathHz: 2100 },
+      oboe:              { wave: "oboe",           mono: true,  attack: 0.042, decay: 0.14, sustain: 0.80, release: 0.22, lpHz: 3800, peakHz: 1150, peakQ: 3.0, peakDb: 6.5, peak2Hz: 2750, peak2Q: 2.6, peak2Db: 4.5, gain: 0.18, reverb: 0.24, vibHz: 5.4, vibCents: 11, vibDelay: 0.14 },
+      clarinet:          { wave: "clarinet",       mono: true,  attack: 0.045, decay: 0.14, sustain: 0.85, release: 0.22, lpHz: 1450, peakHz: 620,  peakQ: 1.8, peakDb: 3.0, gain: 0.22, reverb: 0.22 },
+      bassoon:           { wave: "bassoon",        mono: true,  attack: 0.038, decay: 0.16, sustain: 0.78, release: 0.20, lpHz: 1250, peakHz: 480,  peakQ: 2.1, peakDb: 4.5, gain: 0.24, reverb: 0.20 },
+      sax:               { wave: "sax",            mono: true,  attack: 0.040, decay: 0.18, sustain: 0.80, release: 0.24, lpHz: 1850, lpAttackHz: 2900, gain: 0.21, reverb: 0.26, breath: 0.028, breathHz: 1900, vibHz: 5.0, vibCents: 13, vibDelay: 0.16 },
+      reed:              { wave: "clarinet",       mono: true,  attack: 0.042, decay: 0.15, sustain: 0.82, release: 0.22, lpHz: 1550, gain: 0.21, reverb: 0.22 },
+      pizzicato:         { wave: "pizzicato",      mono: false, attack: 0.005, decay: 0.24, sustain: 0.02, release: 0.14, lpHz: 480,  lpAttackHz: 2500, lpDecaySec: 0.13, gain: 0.34, reverb: 0.22, pluckThump: true },
+      "strings-harmonics": { special: "harmonics", mono: true,  attack: 0.14,  decay: 0.25, sustain: 0.78, release: 0.55, gain: 0.20, reverb: 0.52 },
+      "trombone-gliss":  { special: "glissando",   wave: "trombone-gliss", attack: 0.045, release: 0.28, lpHz: 1650, gain: 0.24, reverb: 0.28 },
+      cembalo:           { wave: "cembalo",        mono: false, attack: 0.004, decay: 0.42, sustain: 0.04, release: 0.18, lpHz: 1900, lpAttackHz: 5400, lpDecaySec: 0.16, gain: 0.22, reverb: 0.22, click: 0.06 },
+      organ:             { wave: "organ",          mono: false, attack: 0.028, decay: 0.12, sustain: 0.90, release: 0.28, lpHz: 3200, gain: 0.22, reverb: 0.50 },
+      rhodes:            { special: "rhodes",      mono: false, attack: 0.006, decay: 0.95, sustain: 0.24, release: 0.55, gain: 0.26, reverb: 0.28 },
+      hammond:           { wave: "hammond",        mono: false, attack: 0.010, decay: 0.08, sustain: 0.92, release: 0.18, lpHz: 3600, gain: 0.22, reverb: 0.24, click: 0.08, detune: 5 },
+      accordion:         { wave: "accordion",      mono: false, attack: 0.045, decay: 0.12, sustain: 0.88, release: 0.24, lpHz: 2400, gain: 0.21, reverb: 0.22, detune: 8 },
+      harp:              { wave: "harp",           mono: false, attack: 0.007, decay: 1.05, sustain: 0.08, release: 0.65, lpHz: 1050, lpAttackHz: 3600, lpDecaySec: 0.28, gain: 0.27, reverb: 0.44 },
+      banjo:             { wave: "banjo",          mono: false, attack: 0.004, decay: 0.30, sustain: 0.03, release: 0.14, lpHz: 2600, lpAttackHz: 5200, lpDecaySec: 0.10, peakHz: 1050, peakQ: 2.2, peakDb: 4.5, gain: 0.24, reverb: 0.16 },
+      ukulele:           { wave: "ukulele",        mono: false, attack: 0.005, decay: 0.48, sustain: 0.05, release: 0.24, lpHz: 1650, lpAttackHz: 3400, lpDecaySec: 0.18, gain: 0.28, reverb: 0.22 },
+      oud:               { wave: "oud",            mono: true,  attack: 0.006, decay: 0.65, sustain: 0.08, release: 0.28, lpHz: 1100, lpAttackHz: 2600, lpDecaySec: 0.20, peakHz: 540, peakQ: 1.8, peakDb: 4.0, gain: 0.28, reverb: 0.28 },
+      marimba:           { special: "marimba",     mono: false, attack: 0.004, decay: 0.36, sustain: 0.01, release: 0.18, gain: 0.34, reverb: 0.22 },
+      vibraphone:        { special: "vibraphone",  mono: false, attack: 0.006, decay: 1.45, sustain: 0.16, release: 0.72, gain: 0.26, reverb: 0.36 },
+      "sub-808":         { special: "sub808",      mono: true,  attack: 0.004, decay: 0.65, sustain: 0.28, release: 0.22, gain: 0.38, reverb: 0.02 },
+      "fm-bell":         { special: "fmbell",      mono: false, attack: 0.004, decay: 1.25, sustain: 0.06, release: 0.65, gain: 0.24, reverb: 0.36 },
+      "synth-saw":       { osc: "sawtooth",        mono: true,  attack: 0.016, decay: 0.20, sustain: 0.72, release: 0.26, lpHz: 1050, lpAttackHz: 3100, lpDecaySec: 0.22, lpQ: 2.2, detune: 6, gain: 0.18, reverb: 0.24 },
+      "synth-filter":    { special: "filterSweep", mono: false, attack: 0.04,  release: 0.45, gain: 0.21, reverb: 0.26 },
+      "synth-pad":       { osc: "triangle",        mono: false, attack: 0.34,  decay: 0.32, sustain: 0.84, release: 0.75, lpHz: 1550, detune: 8, gain: 0.22, reverb: 0.44 }
+    };
+
+    const spec = SYNTH_SPECS[style];
+    if (!spec) return false;
+
+    const parsedNotes = notes.map(tok => {
+      const midi = typeof tok === "number" ? tok : EarLabSampledInstrument.noteToMidi(tok);
+      const freq = midi !== null ? EarLabSampledInstrument.midiToFreq(midi) : null;
+      return Number.isFinite(freq) && freq > 18 ? { midi, freq } : null;
+    }).filter(Boolean);
+    if (!parsedNotes.length) return true;
+
+    const articulation = envOverride?.articulation || "auto";
+    const isSeq = arpeggioStepMs > 0 && parsedNotes.length > 1;
+    const stepSec = Math.max(0.05, arpeggioStepMs / 1000);
+    const stepDur = Math.max(0.16, Number(durationSec) || 1.0);
+    const nowAt = this.getAudioTime();
+    const leadAt = this.getScheduleLookaheadSec();
+    const reqAt = Number.isFinite(envOverride?.atTime) ? envOverride.atTime : (nowAt + leadAt);
+    const baseAt = Math.max(nowAt + 0.018, reqAt > nowAt + 30 ? (nowAt + leadAt) : reqAt);
+
+    // Master-Bus für diese Demo (sauberer Headroom + dezenter Hall + knacksfreier Stopp)
+    const busGain = rawCtx.createGain();
+    busGain.gain.value = Math.max(0.05, Math.min(1.15, safeGainScale));
+    const allNodes = [busGain];
+    const allOscs = [];
+
+    let busHead = busGain;
+    if (spec.peakHz) {
+      const pk = rawCtx.createBiquadFilter();
+      pk.type = "peaking";
+      pk.frequency.value = spec.peakHz;
+      pk.Q.value = spec.peakQ || 2.0;
+      pk.gain.value = spec.peakDb || 0;
+      busHead.connect(pk);
+      busHead = pk;
+      allNodes.push(pk);
+    }
+    if (spec.peak2Hz) {
+      const pk2 = rawCtx.createBiquadFilter();
+      pk2.type = "peaking";
+      pk2.frequency.value = spec.peak2Hz;
+      pk2.Q.value = spec.peak2Q || 2.0;
+      pk2.gain.value = spec.peak2Db || 0;
+      busHead.connect(pk2);
+      busHead = pk2;
+      allNodes.push(pk2);
+    }
+
+    busHead.connect(this.masterGain);
+    if (this.pianoReverbDamp && (spec.reverb || 0) > 0.01) {
+      const revSend = rawCtx.createGain();
+      revSend.gain.value = Math.min(0.75, spec.reverb);
+      busHead.connect(revSend);
+      revSend.connect(this.pianoReverbDamp);
+      allNodes.push(revSend);
+      this.syncReverbReturnState();
+    }
+
+    let totalEndAt = baseAt + stepDur + (spec.release || 0.35);
+
+    // 1) Spezial-Fall: echtes stufenloses Posaunen-Glissando
+    if (spec.special === "glissando") {
+      const osc = rawCtx.createOscillator();
+      const wave = this.getDemoPeriodicWave(spec.wave);
+      if (wave) osc.setPeriodicWave(wave);
+      else osc.type = "sawtooth";
+      const lp = rawCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.frequency.value = spec.lpHz || 1650;
+      const g = rawCtx.createGain();
+      const firstFreq = parsedNotes[0].freq;
+      const holdFirst = 0.28;
+      const glideDur = Math.max(0.45, stepSec * Math.max(1, parsedNotes.length - 1));
+      const holdLast = Math.max(0.45, stepDur * 0.65);
+      const endAt = baseAt + holdFirst + glideDur + holdLast;
+      const fadeEnd = endAt + spec.release;
+      osc.frequency.setValueAtTime(firstFreq, baseAt);
+      osc.frequency.setValueAtTime(firstFreq, baseAt + holdFirst);
+      if (parsedNotes.length >= 2) {
+        const segDur = glideDur / (parsedNotes.length - 1);
+        for (let i = 1; i < parsedNotes.length; i++) {
+          osc.frequency.exponentialRampToValueAtTime(parsedNotes[i].freq, baseAt + holdFirst + segDur * i);
+        }
+      }
+      g.gain.setValueAtTime(0.0001, baseAt);
+      g.gain.linearRampToValueAtTime(spec.gain, baseAt + spec.attack);
+      g.gain.setValueAtTime(spec.gain * 0.92, endAt);
+      g.gain.exponentialRampToValueAtTime(0.0006, fadeEnd - 0.01);
+      g.gain.linearRampToValueAtTime(0, fadeEnd);
+      osc.connect(lp);
+      lp.connect(g);
+      g.connect(busGain);
+      osc.start(baseAt);
+      osc.stop(fadeEnd + 0.03);
+      allOscs.push(osc);
+      allNodes.push(lp, g);
+      totalEndAt = fadeEnd;
+
+    // 2) Spezial-Fall: Subtraktiver Filter-Sweep (hörbare Cutoff- + Resonanz-Fahrt)
+    } else if (spec.special === "filterSweep") {
+      const dur = Math.max(1.8, stepDur);
+      const endAt = baseAt + dur;
+      const fadeEnd = endAt + spec.release;
+      const polyScale = 1 / Math.sqrt(Math.max(1, parsedNotes.length));
+      const lp = rawCtx.createBiquadFilter();
+      lp.type = "lowpass";
+      lp.Q.value = 5.2;
+      lp.frequency.setValueAtTime(260, baseAt);
+      lp.frequency.exponentialRampToValueAtTime(3400, baseAt + dur * 0.52);
+      lp.frequency.exponentialRampToValueAtTime(320, endAt);
+      const g = rawCtx.createGain();
+      g.gain.setValueAtTime(0.0001, baseAt);
+      g.gain.linearRampToValueAtTime(spec.gain * polyScale, baseAt + 0.06);
+      g.gain.setValueAtTime(spec.gain * polyScale * 0.88, endAt);
+      g.gain.exponentialRampToValueAtTime(0.0006, fadeEnd - 0.01);
+      g.gain.linearRampToValueAtTime(0, fadeEnd);
+      lp.connect(g);
+      g.connect(busGain);
+      allNodes.push(lp, g);
+      parsedNotes.forEach(({ freq }) => {
+        [-5, 5].forEach(det => {
+          const osc = rawCtx.createOscillator();
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(freq, baseAt);
+          osc.detune.setValueAtTime(det, baseAt);
+          osc.connect(lp);
+          osc.start(baseAt);
+          osc.stop(fadeEnd + 0.03);
+          allOscs.push(osc);
+        });
+      });
+      totalEndAt = fadeEnd;
+
+    // 3) Standard- & Spezial-Einzelstimmen (pro Note oder Akkord)
+    } else {
+      const isMonoLine = isSeq && (articulation === "legato" || (articulation === "auto" && spec.mono && arpeggioStepMs >= 90));
+      const isStaccato = articulation === "staccato" || articulation === "spiccato";
+      const concurrentEst = isMonoLine
+        ? 1.15
+        : (isSeq ? Math.min(parsedNotes.length, 4.5) : parsedNotes.length);
+      const polyScale = 1 / Math.sqrt(Math.max(1, concurrentEst));
+
+      const wave = spec.wave ? this.getDemoPeriodicWave(spec.wave) : null;
+
+      parsedNotes.forEach(({ freq }, idx) => {
+        const isLast = idx === parsedNotes.length - 1;
+        const tStart = isSeq ? (baseAt + idx * stepSec) : baseAt;
+        let noteDur = stepDur;
+        let noteRel = Number.isFinite(envOverride?.releaseSec) ? envOverride.releaseSec : (spec.release || 0.24);
+        if (isSeq) {
+          if (isStaccato) {
+            noteDur = Math.min(0.14, stepSec * 0.44);
+            noteRel = Math.min(noteRel, 0.075);
+          } else if (isMonoLine) {
+            // Sauberes Legato: Vorgänger trägt exakt bis kurz nach dem Einsatz der nächsten Note
+            noteDur = isLast ? Math.max(stepDur * 0.85, stepSec * 1.55) : Math.max(0.11, stepSec * 0.96);
+            noteRel = isLast ? Math.max(noteRel, 0.24) : Math.min(0.11, stepSec * 0.34);
+          }
+        }
+        const effAttack = Number.isFinite(envOverride?.attackSec) ? envOverride.attackSec : (spec.attack || 0.015);
+        const peakAt = tStart + effAttack;
+        const endAt = Math.max(peakAt + 0.02, tStart + noteDur);
+        const fadeEnd = endAt + noteRel;
+        if (fadeEnd > totalEndAt) totalEndAt = fadeEnd;
+
+        const peakGain = Math.min(0.45, (spec.gain || 0.24) * polyScale);
+
+        if (spec.special === "sub808") {
+          const osc = rawCtx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq * 2.15, tStart);
+          osc.frequency.exponentialRampToValueAtTime(freq, tStart + 0.032);
+          const g = rawCtx.createGain();
+          g.gain.setValueAtTime(0.0001, tStart);
+          g.gain.linearRampToValueAtTime(peakGain, tStart + 0.005);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.002, peakGain * 0.38), endAt);
+          g.gain.exponentialRampToValueAtTime(0.0005, fadeEnd - 0.01);
+          g.gain.linearRampToValueAtTime(0, fadeEnd);
+          osc.connect(g);
+          g.connect(busGain);
+          osc.start(tStart);
+          osc.stop(fadeEnd + 0.025);
+          allOscs.push(osc);
+          allNodes.push(g);
+          return;
+        }
+
+        if (spec.special === "fmbell") {
+          const carrier = rawCtx.createOscillator();
+          const mod = rawCtx.createOscillator();
+          const modGain = rawCtx.createGain();
+          const g = rawCtx.createGain();
+          carrier.type = "sine";
+          mod.type = "sine";
+          carrier.frequency.setValueAtTime(freq, tStart);
+          mod.frequency.setValueAtTime(freq * 3.5, tStart);
+          const idxPeak = freq * 2.8;
+          modGain.gain.setValueAtTime(idxPeak, tStart);
+          modGain.gain.exponentialRampToValueAtTime(Math.max(4, freq * 0.12), tStart + Math.min(0.85, noteDur));
+          mod.connect(modGain);
+          modGain.connect(carrier.frequency);
+
+          g.gain.setValueAtTime(0.0001, tStart);
+          g.gain.linearRampToValueAtTime(peakGain, tStart + 0.005);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.001, peakGain * 0.14), endAt);
+          g.gain.exponentialRampToValueAtTime(0.0005, fadeEnd - 0.01);
+          g.gain.linearRampToValueAtTime(0, fadeEnd);
+          carrier.connect(g);
+          g.connect(busGain);
+          carrier.start(tStart);
+          mod.start(tStart);
+          carrier.stop(fadeEnd + 0.025);
+          mod.stop(fadeEnd + 0.025);
+          allOscs.push(carrier, mod);
+          allNodes.push(modGain, g);
+          return;
+        }
+
+        if (spec.special === "rhodes") {
+          const body = rawCtx.createOscillator();
+          const tine = rawCtx.createOscillator();
+          const tineG = rawCtx.createGain();
+          const g = rawCtx.createGain();
+          const trem = rawCtx.createGain();
+          const lfo = rawCtx.createOscillator();
+          const lfoG = rawCtx.createGain();
+          body.type = "sine";
+          tine.type = "triangle";
+          body.frequency.setValueAtTime(freq, tStart);
+          tine.frequency.setValueAtTime(freq * 4, tStart);
+          tineG.gain.setValueAtTime(0.0001, tStart);
+          tineG.gain.linearRampToValueAtTime(peakGain * 0.26, tStart + 0.004);
+          tineG.gain.exponentialRampToValueAtTime(0.0005, tStart + 0.18);
+
+          trem.gain.value = 0.88;
+          lfo.type = "sine";
+          lfo.frequency.value = 3.8;
+          lfoG.gain.value = 0.12;
+          lfo.connect(lfoG);
+          lfoG.connect(trem.gain);
+
+          g.gain.setValueAtTime(0.0001, tStart);
+          g.gain.linearRampToValueAtTime(peakGain, tStart + 0.007);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.002, peakGain * 0.28), endAt);
+          g.gain.exponentialRampToValueAtTime(0.0005, fadeEnd - 0.01);
+          g.gain.linearRampToValueAtTime(0, fadeEnd);
+
+          body.connect(g);
+          tine.connect(tineG);
+          tineG.connect(trem);
+          g.connect(trem);
+          trem.connect(busGain);
+          body.start(tStart);
+          tine.start(tStart);
+          lfo.start(tStart);
+          body.stop(fadeEnd + 0.025);
+          tine.stop(tStart + 0.22);
+          lfo.stop(fadeEnd + 0.025);
+          allOscs.push(body, tine, lfo);
+          allNodes.push(tineG, g, trem, lfoG);
+          return;
+        }
+
+        if (spec.special === "marimba" || spec.special === "vibraphone") {
+          const isVibe = spec.special === "vibraphone";
+          const body = rawCtx.createOscillator();
+          const over = rawCtx.createOscillator();
+          const overG = rawCtx.createGain();
+          const g = rawCtx.createGain();
+          body.type = "sine";
+          over.type = "sine";
+          body.frequency.setValueAtTime(freq, tStart);
+          over.frequency.setValueAtTime(freq * 4, tStart);
+          overG.gain.setValueAtTime(0.0001, tStart);
+          overG.gain.linearRampToValueAtTime(peakGain * (isVibe ? 0.24 : 0.28), tStart + 0.003);
+          overG.gain.exponentialRampToValueAtTime(0.0005, tStart + (isVibe ? 0.34 : 0.085));
+
+          g.gain.setValueAtTime(0.0001, tStart);
+          g.gain.linearRampToValueAtTime(peakGain, tStart + 0.004);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.001, peakGain * (isVibe ? 0.24 : 0.03)), endAt);
+          g.gain.exponentialRampToValueAtTime(0.0005, fadeEnd - 0.01);
+          g.gain.linearRampToValueAtTime(0, fadeEnd);
+
+          body.connect(g);
+          over.connect(overG);
+          if (isVibe) {
+            const trem = rawCtx.createGain();
+            trem.gain.value = 0.84;
+            const lfo = rawCtx.createOscillator();
+            const lfoG = rawCtx.createGain();
+            lfo.frequency.value = 5.4;
+            lfoG.gain.value = 0.16;
+            lfo.connect(lfoG);
+            lfoG.connect(trem.gain);
+            g.connect(trem);
+            overG.connect(trem);
+            trem.connect(busGain);
+            lfo.start(tStart);
+            lfo.stop(fadeEnd + 0.025);
+            allOscs.push(lfo);
+            allNodes.push(trem, lfoG);
+          } else {
+            g.connect(busGain);
+            overG.connect(busGain);
+          }
+          body.start(tStart);
+          over.start(tStart);
+          body.stop(fadeEnd + 0.025);
+          over.stop(tStart + (isVibe ? 0.4 : 0.11));
+          allOscs.push(body, over);
+          allNodes.push(overG, g);
+          return;
+        }
+
+        if (spec.special === "harmonics") {
+          const osc = rawCtx.createOscillator();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, tStart);
+          const g = rawCtx.createGain();
+          g.gain.setValueAtTime(0.0001, tStart);
+          g.gain.linearRampToValueAtTime(peakGain, peakAt);
+          g.gain.setValueAtTime(peakGain * 0.88, endAt);
+          g.gain.exponentialRampToValueAtTime(0.0005, fadeEnd - 0.01);
+          g.gain.linearRampToValueAtTime(0, fadeEnd);
+          osc.connect(g);
+          g.connect(busGain);
+          osc.start(tStart);
+          osc.stop(fadeEnd + 0.025);
+          allOscs.push(osc);
+          allNodes.push(g);
+          return;
+        }
+
+        // Standard-Stimme mit PeriodicWave, dynamischem Filter, optionalem Vibrato & Anblas-Chiff
+        const envG = rawCtx.createGain();
+        let dest = envG;
+        if (spec.lpHz) {
+          const lp = rawCtx.createBiquadFilter();
+          lp.type = "lowpass";
+          lp.Q.value = spec.lpQ || 0.78;
+          if (spec.lpAttackHz) {
+            lp.frequency.setValueAtTime(spec.lpAttackHz, tStart);
+            lp.frequency.exponentialRampToValueAtTime(spec.lpHz, tStart + (spec.lpDecaySec || 0.18));
+          } else {
+            lp.frequency.setValueAtTime(spec.lpHz, tStart);
+          }
+          lp.connect(envG);
+          dest = lp;
+          allNodes.push(lp);
+        }
+
+        const detunes = spec.detune ? [-spec.detune, spec.detune] : [0];
+        const perOscPeak = peakGain / detunes.length;
+        const noteOscs = detunes.map(det => {
+          const osc = rawCtx.createOscillator();
+          if (wave) osc.setPeriodicWave(wave);
+          else osc.type = spec.osc || "triangle";
+          osc.frequency.setValueAtTime(freq, tStart);
+          if (det !== 0) osc.detune.setValueAtTime(det, tStart);
+          osc.connect(dest);
+          osc.start(tStart);
+          osc.stop(fadeEnd + 0.03);
+          allOscs.push(osc);
+          return osc;
+        });
+
+        if (spec.vibHz && spec.vibCents && noteDur > (spec.vibDelay || 0.12) + 0.08) {
+          const vib = rawCtx.createOscillator();
+          const vibG = rawCtx.createGain();
+          vib.frequency.value = spec.vibHz;
+          const vStart = tStart + (spec.vibDelay || 0.12);
+          vibG.gain.setValueAtTime(0.001, tStart);
+          vibG.gain.setValueAtTime(0.001, vStart);
+          vibG.gain.linearRampToValueAtTime(spec.vibCents, vStart + 0.18);
+          vib.connect(vibG);
+          noteOscs.forEach(o => vibG.connect(o.detune));
+          vib.start(tStart);
+          vib.stop(fadeEnd + 0.02);
+          allOscs.push(vib);
+          allNodes.push(vibG);
+        }
+
+        if ((spec.breath || spec.click) && (this.whiteNoiseBuffer || (this.whiteNoiseBuffer = buildWhiteNoiseBuffer(rawCtx, 1.0)))) {
+          const nSrc = rawCtx.createBufferSource();
+          nSrc.buffer = this.whiteNoiseBuffer;
+          const nFilt = rawCtx.createBiquadFilter();
+          nFilt.type = "bandpass";
+          nFilt.frequency.value = spec.breathHz || 3600;
+          nFilt.Q.value = spec.click ? 1.2 : 1.8;
+          const nG = rawCtx.createGain();
+          const nLevel = (spec.breath || spec.click) * polyScale;
+          const nDur = spec.click ? 0.016 : Math.min(0.11, noteDur * 0.55);
+          nG.gain.setValueAtTime(0.0001, tStart);
+          nG.gain.linearRampToValueAtTime(nLevel, tStart + 0.006);
+          nG.gain.exponentialRampToValueAtTime(0.0004, tStart + nDur);
+          nSrc.connect(nFilt);
+          nFilt.connect(nG);
+          nG.connect(busGain);
+          nSrc.start(tStart);
+          nSrc.stop(tStart + nDur + 0.02);
+          allOscs.push(nSrc);
+          allNodes.push(nFilt, nG);
+        }
+
+        const sustainVal = Math.max(0.0008, perOscPeak * (spec.sustain ?? 0.65));
+        const decayEnd = Math.min(endAt, peakAt + (spec.decay || 0.2));
+        envG.gain.setValueAtTime(0.0001, tStart);
+        envG.gain.linearRampToValueAtTime(perOscPeak * detunes.length, peakAt);
+        let relStart = perOscPeak * detunes.length;
+        if (decayEnd > peakAt + 0.008) {
+          envG.gain.exponentialRampToValueAtTime(Math.max(0.0008, sustainVal * detunes.length), decayEnd);
+          relStart = sustainVal * detunes.length;
+        }
+        if (endAt > decayEnd) {
+          envG.gain.setValueAtTime(relStart, endAt);
+        }
+        envG.gain.exponentialRampToValueAtTime(0.0005, Math.max(endAt + 0.012, fadeEnd - 0.01));
+        envG.gain.linearRampToValueAtTime(0, fadeEnd);
+        envG.connect(busGain);
+        allNodes.push(envG);
+      });
+    }
+
+    let stopped = false;
+    const stopNow = () => {
+      if (stopped) return;
+      stopped = true;
+      const now = rawCtx?.currentTime || 0;
+      try {
+        busGain.gain.cancelScheduledValues(now);
+        busGain.gain.setTargetAtTime(0, now, 0.014);
+      } catch (_) {}
+      setTimeout(() => {
+        allOscs.forEach(o => { try { o.stop(); } catch (_) {} try { o.disconnect(); } catch (_) {} });
+        allNodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+      }, 90);
+    };
+
+    const entry = { customDemo: true, stop: stopNow };
+    this.activeDemoNodes.push(entry);
+    const cleanupMs = Math.max(400, (totalEndAt - nowAt + 0.45) * 1000);
+    setTimeout(() => {
+      this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
+      if (!stopped) {
+        allOscs.forEach(o => { try { o.disconnect(); } catch (_) {} });
+        allNodes.forEach(n => { try { n.disconnect(); } catch (_) {} });
+      }
+    }, cleanupMs);
+
+    return true;
+  }
+
+  /**
+   * Spielt mehrinstrumentige Ensemble- & Band-Hörbeispiele direkt über die zentrale Engine ab.
+   */
+  playInstrumentEnsembleDemo(presetKey) {
+    if (!this.isInitialized || !this.rawCtx || !this.masterGain) return false;
+    const baseAt = this.getAudioTime() + Math.max(0.045, this.getScheduleLookaheadSec());
+
+    if (presetKey === "ens-orchestra") {
+      // Warmer Streicher-Teppich + strahlende Blech-Fanfare darüber
+      this.playInstrumentSample("strings", ["C2", "G2", "E3", "C4"], 2.35, 0, 0.72, { atTime: baseAt, attackSec: 0.14 });
+      this.playInstrumentSample("trumpet", ["C4", "G4", "C5", "E5"], 0.85, 290, 0.78, { atTime: baseAt + 0.48, articulation: "legato" });
+      return true;
+    }
+    if (presetKey === "ens-quartet") {
+      // Streichquartett: 4 Stimmen treten gestaffelt von Cello → Bratsche → Violine II → Violine I ein
+      this.playInstrumentSample("cello",  ["C3"], 2.20, 0, 0.76, { atTime: baseAt,        attackSec: 0.10 });
+      this.playInstrumentSample("viola",  ["G3"], 1.85, 0, 0.72, { atTime: baseAt + 0.36, attackSec: 0.10 });
+      this.playInstrumentSample("violin", ["E4"], 1.50, 0, 0.68, { atTime: baseAt + 0.72, attackSec: 0.09 });
+      this.playInstrumentSample("violin", ["C5"], 1.15, 0, 0.68, { atTime: baseAt + 1.08, attackSec: 0.09 });
+      return true;
+    }
+    if (presetKey === "ens-bigband") {
+      // Swing-Puls (Hi-Hat + Walking Bass) + akzentuierte Horn-Section-Voicings
+      this.playRhythmSequence([
+        [0, "hat", 0.62], [380, "hat", 0.55], [640, "hat", 0.45],
+        [760, "hat", 0.65], [1140, "hat", 0.55], [1400, "hat", 0.48],
+        [1520, "hat", 0.68], [1900, "hat", 0.55]
+      ], baseAt);
+      this.playInstrumentSample("ebass", ["Bb1", "D2", "F2", "G2", "Bb2", "F2"], 0.42, 380, 0.78, { atTime: baseAt, articulation: "legato" });
+      this.playInstrumentSample("brass", ["Bb2", "Ab3", "C4", "D4", "G4"], 0.46, 0, 0.72, { atTime: baseAt + 0.38 });
+      this.playInstrumentSample("brass", ["Bb2", "Ab3", "C4", "D4", "G4"], 1.10, 0, 0.76, { atTime: baseAt + 1.14 });
+      return true;
+    }
+    if (presetKey === "ens-rockband") {
+      // Moderne Band: Kick + Snare + Hi-Hat + E-Bass + Piano/Gitarren-Voicing
+      this.playRhythmSequence([
+        [0, "kick", 0.85], [0, "hat", 0.55], [260, "hat", 0.42],
+        [520, "snare", 0.80], [520, "hat", 0.55], [780, "hat", 0.42],
+        [1040, "kick", 0.85], [1040, "hat", 0.55], [1300, "kick", 0.74], [1300, "hat", 0.44],
+        [1560, "snare", 0.82], [1560, "hat", 0.55], [1820, "hat", 0.44]
+      ], baseAt);
+      this.playInstrumentSample("ebass", ["A1", "A1", "E2", "G2", "A2"], 0.45, 520, 0.78, { atTime: baseAt, articulation: "legato" });
+      this.playInstrumentSample("piano", ["A3", "C#4", "E4", "G4"], 0.85, 22, 0.68, { atTime: baseAt });
+      this.playInstrumentSample("piano", ["D3", "F#3", "A3", "C#4"], 1.05, 22, 0.68, { atTime: baseAt + 1.04 });
+      return true;
+    }
+    if (presetKey === "ens-choir") {
+      // SATB-Chor: Stimmen bauen sich nacheinander zum vollen Akkord auf
+      this.playInstrumentSample("choir", ["C3"], 2.25, 0, 0.74, { atTime: baseAt,        attackSec: 0.14 });
+      this.playInstrumentSample("choir", ["G3"], 1.85, 0, 0.70, { atTime: baseAt + 0.40, attackSec: 0.14 });
+      this.playInstrumentSample("choir", ["E4"], 1.45, 0, 0.68, { atTime: baseAt + 0.80, attackSec: 0.14 });
+      this.playInstrumentSample("choir", ["C5"], 1.05, 0, 0.68, { atTime: baseAt + 1.20, attackSec: 0.14 });
+      return true;
+    }
+    if (presetKey === "ens-rhythm-section") {
+      // Rhythm Section: Kick + Snare + Hi-Hat + E-Bass + knackige Rhythmusgitarre
+      this.playRhythmSequence([
+        [0, "kick", 0.85], [0, "hat", 0.55], [250, "hat", 0.40],
+        [500, "snare", 0.78], [500, "hat", 0.55], [750, "hat", 0.40],
+        [1000, "kick", 0.85], [1000, "hat", 0.55], [1250, "kick", 0.72], [1250, "hat", 0.42],
+        [1500, "snare", 0.80], [1500, "hat", 0.55], [1750, "hat", 0.42]
+      ], baseAt);
+      this.playInstrumentSample("ebass", ["E1", "E1", "G1", "A1", "B1"], 0.44, 500, 0.80, { atTime: baseAt, articulation: "legato" });
+      this.playInstrumentSample("eguitar-clean", ["E3", "G#3", "B3", "D4"], 0.24, 18, 0.64, { atTime: baseAt + 0.50 });
+      this.playInstrumentSample("eguitar-clean", ["E3", "G#3", "B3", "D4"], 0.24, 18, 0.64, { atTime: baseAt + 1.50 });
+      return true;
+    }
+    return false;
+  }
+
+  /**
    * Spielt eine isolierte Instrumenten- oder Gesangsklangprobe direkt über den Master-Bus ab
    * (unabhängig davon, wie die 6 Mixer-Fader der Übung gerade stehen).
    */
@@ -2498,67 +3244,171 @@ class AudioEngine {
     if (Number.isFinite(gainScale) && gainScale <= 0) return;
 
     const safeGainScale = Math.max(0.01, Math.min(1.25, Number.isFinite(gainScale) ? gainScale : 1.0));
-    const demoSampler = this.demoSamplers[style] || (style === "piano" ? this.demoPiano : null);
+    const articulation = envOverride?.articulation || "auto";
+
+    // Gesampelte Instrumenten-Varianten mit maßgeschneiderter Klangformung (nutzen echte Samples!)
+    const SAMPLED_STYLE_PROFILES = {
+      violin:            { base: "strings", mono: true,  highpassHz: 190, peakHz: 3200, peakQ: 1.2, peakDb: 2.2, gain: 0.62, reverbSend: 0.28 },
+      viola:             { base: "strings", mono: true,  lowpassHz: 2350, peakHz: 420,  peakQ: 1.2, peakDb: 2.2, gain: 0.62, reverbSend: 0.30 },
+      cello:             { base: "strings", mono: true,  highpassHz: 55,  lowpassHz: 2550, peakHz: 240, peakQ: 1.1, peakDb: 1.8, gain: 0.60, reverbSend: 0.30 },
+      contrabass:        { base: "strings", mono: true,  highpassHz: 42,  lowpassHz: 1350, gain: 0.56, reverbSend: 0.16 },
+      "strings-sordino": { base: "strings", mono: true,  lowpassHz: 1300, peakHz: 2400, peakQ: 1.0, peakDb: -4.0, gain: 0.56, reverbSend: 0.34 },
+      trumpet:           { base: "brass",   mono: true,  highpassHz: 190, peakHz: 2800, peakQ: 1.3, peakDb: 2.2, gain: 0.64, reverbSend: 0.26 },
+      flugelhorn:        { base: "brass",   mono: true,  lowpassHz: 1320, peakHz: 560,  peakQ: 1.2, peakDb: 2.2, gain: 0.64, reverbSend: 0.32, attackSec: 0.032 },
+      horn:              { base: "brass",   mono: true,  lowpassHz: 1550, peakHz: 520,  peakQ: 1.2, peakDb: 2.0, gain: 0.62, reverbSend: 0.36, attackSec: 0.036 },
+      trombone:          { base: "brass",   mono: true,  highpassHz: 68,  lowpassHz: 2150, gain: 0.62, reverbSend: 0.28 },
+      tuba:              { base: "brass",   mono: true,  highpassHz: 38,  lowpassHz: 760,  gain: 0.54, reverbSend: 0.18 },
+      "brass-mute":      { base: "brass",   mono: true,  highpassHz: 760, peakHz: 2350, peakQ: 2.4, peakDb: 5.5, lowpassHz: 4400, gain: 0.58, reverbSend: 0.24 },
+      "brass-wah":       { base: "brass",   mono: true,  wah: true, gain: 0.78, reverbSend: 0.24 },
+      nylon:             { base: "guitar",  mono: false, lowpassHz: 2150, peakHz: 240,  peakQ: 1.1, peakDb: 2.4, gain: 0.76, reverbSend: 0.28, attackSec: 0.011 },
+      "eguitar-clean":   { base: "guitar",  mono: false, highpassHz: 120, peakHz: 2700, peakQ: 1.3, peakDb: 2.6, gain: 0.74, reverbSend: 0.34 },
+      "eguitar-overdrive": { base: "guitar", mono: false, overdrive: true, highpassHz: 110, lowpassHz: 3100, gain: 0.48, reverbSend: 0.20 },
+      "sul-tasto":       { base: "guitar",  mono: false, lowpassHz: 1550, peakHz: 280,  peakQ: 1.1, peakDb: 2.6, gain: 0.78, reverbSend: 0.24, attackSec: 0.012 },
+      "sul-ponticello":  { base: "guitar",  mono: false, highpassHz: 240, highshelfHz: 2400, highshelfDb: 5.0, gain: 0.70, reverbSend: 0.20 },
+      "fx-dry":          { base: "guitar",  mono: false, gain: 0.76, reverbSend: 0.0 },
+      "fx-reverb":       { base: "guitar",  mono: false, gain: 0.68, reverbSend: 0.74 },
+      "fx-delay":        { base: "guitar",  mono: false, delay: true, gain: 0.68, reverbSend: 0.16 }
+    };
+
+    const shapedProfile = SAMPLED_STYLE_PROFILES[style] || null;
+    const baseStyle = shapedProfile ? shapedProfile.base : style;
+    const demoSampler = this.demoSamplers[baseStyle] || (baseStyle === "piano" ? this.demoPiano : null);
     if (!demoSampler) {
-      // Noch nicht geladenes Instrument: jetzt decodieren (diese Probe nutzt noch den Synth-Fallback)
-      const stemKey = Object.keys(SAMPLED_STEM_CONFIG).find(k => SAMPLED_STEM_CONFIG[k].demoStyle === style);
+      const stemKey = Object.keys(SAMPLED_STEM_CONFIG).find(k => SAMPLED_STEM_CONFIG[k].demoStyle === baseStyle);
       if (stemKey) this.prioritizeStemDecode(stemKey);
     }
+
     if (demoSampler) {
       const isSeq = arpeggioStepMs > 0 && notes.length > 1;
-      const stepDur = Math.max(0.2, durationSec);
-      const totalWindowSec = isSeq ? ((notes.length - 1) * arpeggioStepMs) / 1000 + stepDur : stepDur;
-      const samplerNotes = isSeq ? notes : [...new Set(notes)];
-      const baseVel = isSeq ? 0.92 : Math.min(1, 1.05 / Math.sqrt(samplerNotes.length));
-      const vel = Math.min(1, baseVel * Math.min(1, safeGainScale));
-      const samplerEnv = safeGainScale > 1
-        ? { ...(envOverride || {}), gainMult: (Number.isFinite(envOverride?.gainMult) ? envOverride.gainMult : 1) * safeGainScale }
-        : envOverride;
-      const entry = { demoSampler };
-      this.activeDemoNodes.push(entry);
-
+      const stepSec = Math.max(0.012, arpeggioStepMs / 1000);
+      const stepDur = Math.max(0.18, durationSec);
       const nowAt = this.getAudioTime();
       const leadAt = this.getScheduleLookaheadSec();
       const reqAt = Number.isFinite(envOverride?.atTime) ? envOverride.atTime : (nowAt + leadAt);
       const baseAt = Math.max(nowAt + 0.018, reqAt > nowAt + 30 ? (nowAt + leadAt) : reqAt);
+
+      // Spezial-Artikulation: Streicher-Tremolo (schnelle, spannungsgeladene Bogenwechsel)
+      if (articulation === "tremolo") {
+        const tremStepSec = 0.088;
+        const hits = Math.max(10, Math.min(20, Math.round(stepDur / tremStepSec)));
+        const chain = shapedProfile ? this.createSampledDemoChain(shapedProfile, baseAt, hits * tremStepSec + 0.4, safeGainScale) : null;
+        const entry = { demoSampler, stopChain: chain?.stopChain || null };
+        this.activeDemoNodes.push(entry);
+        const tremNotes = [...new Set(notes)];
+        const velBase = Math.min(0.72, 0.78 / Math.sqrt(Math.max(1, tremNotes.length))) * Math.min(1, safeGainScale);
+        for (let i = 0; i < hits; i++) {
+          const tHit = baseAt + i * tremStepSec;
+          const dyn = velBase * (i % 2 === 0 ? 1.0 : 0.84);
+          demoSampler.triggerAttackRelease(tremNotes, tremStepSec * 0.95, tHit, dyn, {
+            ...(envOverride || {}),
+            attackSec: 0.014,
+            releaseSec: 0.075,
+            legatoGroup: "chord",
+            outputNode: chain?.input || envOverride?.outputNode
+          });
+        }
+        setTimeout(() => {
+          chain?.stopChain?.();
+          this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
+        }, (hits * tremStepSec + 0.85) * 1000);
+        return;
+      }
+
+      const defaultMono = shapedProfile
+        ? Boolean(shapedProfile.mono)
+        : ["strings", "brass", "choir", "ebass"].includes(baseStyle);
+      const isStaccato = articulation === "staccato" || articulation === "spiccato";
+      const isMonoLegato = isSeq && !isStaccato && (
+        articulation === "legato" ||
+        (articulation === "auto" && defaultMono && arpeggioStepMs >= 90)
+      );
+
+      const samplerNotes = isSeq ? notes : [...new Set(notes)];
+      const totalWindowSec = isSeq
+        ? ((samplerNotes.length - 1) * arpeggioStepMs) / 1000 + stepDur
+        : stepDur;
+
+      // Sauberes Headroom-Scaling: überlappende Arpeggios / Strums / Akkorde verzerren nie
+      let baseVel;
+      if (isMonoLegato || isStaccato) {
+        baseVel = 0.84;
+      } else if (isSeq) {
+        baseVel = Math.min(0.86, 1.02 / Math.sqrt(Math.min(samplerNotes.length, 4.5)));
+      } else {
+        baseVel = Math.min(0.88, 0.96 / Math.sqrt(Math.max(1, samplerNotes.length)));
+      }
+      const vel = Math.min(0.95, baseVel * Math.min(1, safeGainScale));
+
+      const chain = shapedProfile
+        ? this.createSampledDemoChain(shapedProfile, baseAt, totalWindowSec + 0.8, safeGainScale)
+        : null;
+      const baseEnv = {
+        ...(envOverride || {}),
+        ...(shapedProfile?.attackSec && !Number.isFinite(envOverride?.attackSec) ? { attackSec: shapedProfile.attackSec } : {}),
+        ...(chain ? { outputNode: chain.input } : {})
+      };
+      if (!chain && safeGainScale > 1) {
+        baseEnv.gainMult = (Number.isFinite(envOverride?.gainMult) ? envOverride.gainMult : 1) * safeGainScale;
+      }
+
+      const entry = { demoSampler, stopChain: chain?.stopChain || null };
+      this.activeDemoNodes.push(entry);
+
       if (isSeq) {
         samplerNotes.forEach((n, idx) => {
-          const tNote = baseAt + (idx * arpeggioStepMs) / 1000;
-          demoSampler.triggerAttackRelease(n, stepDur, tNote, vel, samplerEnv);
+          const isLast = idx === samplerNotes.length - 1;
+          const tNote = baseAt + idx * stepSec;
+          let noteDur = stepDur;
+          const noteEnv = { ...baseEnv };
+          if (isStaccato) {
+            noteDur = Math.min(0.16, stepSec * 0.45);
+            noteEnv.releaseSec = Math.min(0.085, Number.isFinite(baseEnv.releaseSec) ? baseEnv.releaseSec : 0.085);
+            noteEnv.attackSec = Math.min(0.012, Number.isFinite(baseEnv.attackSec) ? baseEnv.attackSec : 0.012);
+          } else if (isMonoLegato) {
+            // Echtes Legato ohne matschige Überlappung: jeder Ton endet weich am Übergang zum nächsten
+            noteDur = isLast ? Math.max(stepDur * 0.9, stepSec * 1.65) : Math.max(0.14, stepSec * 1.04);
+            noteEnv.legatoGroup = "melody";
+            if (!isLast) {
+              noteEnv.releaseSec = Math.min(0.16, stepSec * 0.42);
+            }
+          }
+          demoSampler.triggerAttackRelease(n, noteDur, tNote, vel, noteEnv);
         });
       } else {
-        demoSampler.triggerAttackRelease(samplerNotes, stepDur, baseAt, vel, samplerEnv);
+        demoSampler.triggerAttackRelease(samplerNotes, stepDur, baseAt, vel, baseEnv);
       }
 
       setTimeout(() => {
+        chain?.stopChain?.();
         this.activeDemoNodes = this.activeDemoNodes.filter(item => item !== entry);
-      }, (totalWindowSec + 0.9) * 1000);
+      }, (totalWindowSec + 1.15) * 1000);
       return;
     }
 
+    // Spezialisierte WebAudio-Klangfarben (Holzbläser, Harfe, Cembalo, Orgel, Rhodes, Hammond, Akkordeon, 808, FM, ...)
+    if (this.playExpressiveSynthDemo(style, notes, durationSec, arpeggioStepMs, safeGainScale, envOverride)) {
+      return;
+    }
+
+    // Fallback-Synth (wenn ein Sample-Pack noch decodiert)
     const PRESETS = {
-      strings:     { osc: "sawtooth", filter: 1900, detune: 5, attack: 0.22, decay: 0.30, sustain: 0.82, release: 0.65, gain: 0.28 },
-      pizzicato:   { osc: "triangle", filter: 2800, detune: 0, attack: 0.005, decay: 0.22, sustain: 0.02, release: 0.16, gain: 0.38 },
-      brass:       { osc: "sawtooth", filter: 2100, detune: 3, attack: 0.055, decay: 0.20, sustain: 0.72, release: 0.35, gain: 0.24 },
-      flute:       { osc: "sine",     filter: 0,    detune: 0, attack: 0.09, decay: 0.10, sustain: 0.85, release: 0.32, gain: 0.32 },
-      reed:        { osc: "square",   filter: 1450, detune: 0, attack: 0.04, decay: 0.15, sustain: 0.78, release: 0.28, gain: 0.20 },
-      piano:       { osc: "triangle", filter: 3200, detune: 0, attack: 0.006, decay: 1.15, sustain: 0.26, release: 0.75, gain: 0.34 },
-      cembalo:     { osc: "sawtooth", filter: 3800, detune: 0, attack: 0.005, decay: 0.48, sustain: 0.04, release: 0.22, gain: 0.22 },
-      organ:       { osc: "sawtooth", filter: 2000, detune: 4, attack: 0.015, decay: 0.10, sustain: 0.92, release: 0.18, gain: 0.20 },
-      guitar:      { osc: "triangle", filter: 2600, detune: 0, attack: 0.008, decay: 0.82, sustain: 0.16, release: 0.55, gain: 0.34 },
-      ebass:       { osc: "sawtooth", filter: 520,  detune: 0, attack: 0.01, decay: 0.48, sustain: 0.45, release: 0.32, gain: 0.42 },
-      "synth-saw": { osc: "sawtooth", filter: 2900, detune: 5, attack: 0.02, decay: 0.22, sustain: 0.74, release: 0.38, gain: 0.22 },
-      "synth-pad": { osc: "triangle", filter: 1600, detune: 6, attack: 0.34, decay: 0.30, sustain: 0.86, release: 0.85, gain: 0.28 },
-      choir:       { osc: "triangle", filter: 1900, detune: 4, attack: 0.16, decay: 0.22, sustain: 0.82, release: 0.58, gain: 0.30 }
+      strings:     { osc: "sawtooth", filter: 1850, detune: 5, attack: 0.18, decay: 0.28, sustain: 0.78, release: 0.52, gain: 0.22, mono: true },
+      brass:       { osc: "sawtooth", filter: 1950, detune: 3, attack: 0.048, decay: 0.20, sustain: 0.72, release: 0.30, gain: 0.20, mono: true },
+      piano:       { osc: "triangle", filter: 3200, detune: 0, attack: 0.006, decay: 1.15, sustain: 0.24, release: 0.65, gain: 0.30, mono: false },
+      guitar:      { osc: "triangle", filter: 2500, detune: 0, attack: 0.008, decay: 0.80, sustain: 0.15, release: 0.48, gain: 0.30, mono: false },
+      ebass:       { osc: "sawtooth", filter: 480,  detune: 0, attack: 0.01,  decay: 0.45, sustain: 0.42, release: 0.24, gain: 0.32, mono: true },
+      choir:       { osc: "triangle", filter: 1850, detune: 4, attack: 0.14,  decay: 0.22, sustain: 0.80, release: 0.48, gain: 0.24, mono: true }
     };
 
-    const cfg = PRESETS[style] || PRESETS.piano;
+    const cfg = PRESETS[baseStyle] || PRESETS.piano;
     const isSeq = arpeggioStepMs > 0 && notes.length > 1;
-    const stepDur = Math.max(0.2, durationSec);
+    const stepSec = Math.max(0.015, arpeggioStepMs / 1000);
+    const stepDur = Math.max(0.18, durationSec);
     const totalWindowSec = isSeq ? ((notes.length - 1) * arpeggioStepMs) / 1000 + stepDur : stepDur;
+    const isMonoLegato = isSeq && (articulation === "legato" || (articulation === "auto" && cfg.mono && arpeggioStepMs >= 90));
 
     const tempGain = this.rawCtx.createGain();
-    tempGain.gain.value = safeGainScale;
+    tempGain.gain.value = safeGainScale * (isSeq && !isMonoLegato ? (1 / Math.sqrt(Math.min(notes.length, 4))) : 1);
     tempGain.connect(this.masterGain);
 
     const tempSynth = new EarLabNativeSynth(this.rawCtx, tempGain, {
@@ -2570,6 +3420,7 @@ class AudioEngine {
       sustain: cfg.sustain,
       release: Number.isFinite(envOverride?.releaseSec) ? envOverride.releaseSec : cfg.release,
       baseGain: cfg.gain,
+      monophonic: isMonoLegato,
       onVoiceStart: (v) => this.registerVoice(v),
       onVoiceEnd: (v) => this.unregisterVoice(v)
     });
@@ -2583,10 +3434,15 @@ class AudioEngine {
     const baseAt = Math.max(nowAt + 0.018, reqAt > nowAt + 30 ? (nowAt + leadAt) : reqAt);
     if (isSeq) {
       notes.forEach((n, idx) => {
-        tempSynth.triggerAttackRelease([n], stepDur, baseAt + (idx * arpeggioStepMs) / 1000, 1.0, envOverride);
+        const isLast = idx === notes.length - 1;
+        const d = isMonoLegato ? (isLast ? Math.max(stepDur * 0.85, stepSec * 1.5) : Math.max(0.14, stepSec * 1.02)) : stepDur;
+        tempSynth.triggerAttackRelease([n], d, baseAt + idx * stepSec, 0.92, {
+          ...(envOverride || {}),
+          ...(isMonoLegato ? { legatoGroup: "melody" } : {})
+        });
       });
     } else {
-      tempSynth.triggerAttackRelease(notes, stepDur, baseAt, 1.0, envOverride);
+      tempSynth.triggerAttackRelease(notes, stepDur, baseAt, 0.92, envOverride);
     }
 
     setTimeout(() => {
@@ -3566,7 +4422,8 @@ class AudioEngine {
 
     const membraneMap = {
       kick: "C1", tom_low: "G2", tom_mid: "C3", tom_high: "F3",
-      conga_low: "A2", conga_high: "E3", timpani: "C2"
+      conga_low: "A2", conga_high: "E3", timpani: "C2",
+      timpani_low: "C2", timpani_high: "G2", djembe_bass: "F2"
     };
     const toneMap = {
       accent: { note: "C6", dur: 0.055 },
@@ -3581,8 +4438,18 @@ class AudioEngine {
       cowbell_sub: { note: "E6", dur: 0.045 }
     };
 
-    if (membraneMap[kind]) {
-      playMembrane(membraneMap[kind], kind === "timpani" ? 0.42 : 0.22);
+    if (kind === "cajon_bass") {
+      playMembrane("F2", 0.19, 1.5, 0.68);
+      playNoiseBurst("bandpass", 320, 1.2, 0.055, 0.18);
+    } else if (kind === "cajon_slap") {
+      playClickTone("G4", 0.04, 0.24);
+      playNoiseBurst("bandpass", 2400, 0.9, 0.085, 0.34);
+    } else if (kind === "djembe_slap") {
+      playClickTone("D5", 0.035, 0.26);
+      playNoiseBurst("bandpass", 1850, 1.4, 0.065, 0.30);
+    } else if (membraneMap[kind]) {
+      const isTimp = kind === "timpani" || kind === "timpani_low" || kind === "timpani_high";
+      playMembrane(membraneMap[kind], isTimp ? 0.56 : 0.22, isTimp ? 0.45 : 3.2, isTimp ? 0.62 : 0.72);
     } else if (kind === "rimshot_accent") {
       playClickTone("F5", 0.035, 0.36);
       playNoiseBurst("highpass", 1500, 0.8, 0.11, 0.32);

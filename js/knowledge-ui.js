@@ -957,6 +957,9 @@ function openKnowledgeRef(refKey, options = {}) {
     const rInstList = getLocalizedRhythmInstrumentsData();
     state.knowledgeTitle = tr("Rhythmus-Instrumente", "Percussion & Drums");
     state.knowledgeSub = tr("Schlagzeug, Percussion & ihr Zusammenspiel", "Drum kit, world percussion & groove roles");
+    if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+      ["bass", "guitar"].forEach(stem => { try { audioEngine.prefetchStem(stem); } catch (_) {} });
+    }
 
     container.innerHTML = `
       <div class="k-filter-row">
@@ -1230,6 +1233,21 @@ function openKnowledgeRef(refKey, options = {}) {
     const mod = getLocalizedInstrumentModule(refKey);
     state.knowledgeTitle = mod.title;
     state.knowledgeSub = mod.subtitle;
+
+    // Passende Sample-Packs im Hintergrund vorladen, damit Hörbeispiele auch auf iOS direkt echt klingen
+    if (typeof audioEngine !== "undefined" && typeof audioEngine.prefetchStem === "function") {
+      const prefetchMap = {
+        strings: ["strings"],
+        brass: ["brass"],
+        keyboards: ["piano"],
+        plucked: ["guitar", "bass"],
+        electronic: ["guitar", "bass"],
+        ensembles: ["strings", "brass", "bass", "piano", "voice"]
+      };
+      (prefetchMap[refKey] || []).forEach(stem => {
+        try { audioEngine.prefetchStem(stem); } catch (_) {}
+      });
+    }
 
     container.innerHTML = `<div class="knowledge-list">${renderInstrumentModuleHTML(refKey)}</div>`;
     bindKnowledgeAudioButtons(container);
@@ -2724,7 +2742,28 @@ function bindKnowledgeAudioButtons(rootEl) {
       const notes = (btn.dataset.notes || "").split(",").map(s => s.trim()).filter(Boolean);
       const dur = parseFloat(btn.dataset.dur || "1.35");
       const stepMs = parseInt(btn.dataset.step || "0", 10);
-      audioEngine.playInstrumentSample(style, notes, dur, stepMs);
+      const articulation = btn.dataset.articulation || "auto";
+      audioEngine.playInstrumentSample(style, notes, dur, stepMs, 1.0, { articulation });
+    });
+  });
+
+  rootEl.querySelectorAll("[data-play-ensemble]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+      audioEngine.stopPlayback();
+      if (typeof audioEngine.playInstrumentEnsembleDemo === "function") {
+        audioEngine.playInstrumentEnsembleDemo(btn.dataset.playEnsemble);
+      }
+    });
+  });
+
+  rootEl.querySelectorAll("[data-open-tool]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.openTool;
+      if (!target) return;
+      if (typeof audioEngine !== "undefined") audioEngine.stopPlayback();
+      if (typeof switchView === "function") switchView(target);
     });
   });
 

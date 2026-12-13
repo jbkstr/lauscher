@@ -5777,6 +5777,85 @@ runTest("UI: Auswahlfenster tragen die Akzentfarbe ihrer Pille (pop-accent-* = c
   }
 });
 
+runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprachen-Parität", () => {
+  const iconPaths = getLex("LAUSCHER_ICON_PATHS");
+  const modsDE = getLex("INSTRUMENT_MODULES_DATA");
+  const rhythmDE = getLex("RHYTHM_INSTRUMENTS_DATA");
+  assert.equal(rhythmDE.length, 12, "RHYTHM_INSTRUMENTS_DATA muss 12 Einträge enthalten");
+  rhythmDE.forEach((item, idx) => {
+    assert.ok(item.icon && iconPaths[item.icon], `Rhythmus-Instrument #${idx} braucht ein registriertes Icon (${item.icon})`);
+    assert.ok(item.earTip && item.earTip.length > 10, `Rhythmus-Instrument #${idx} braucht einen Hör-Hinweis`);
+    assert.ok(item.rhythmKey || item.ensembleKey || (Array.isArray(item.demos) && item.demos.length > 0), `Rhythmus-Instrument #${idx} braucht ein Hörbeispiel`);
+  });
+
+  const expectedMods = ["strings", "woodwinds", "brass", "keyboards", "plucked", "electronic", "ensembles"];
+  expectedMods.forEach(modKey => {
+    const mod = modsDE[modKey];
+    assert.ok(mod, `Modul ${modKey} fehlt`);
+    assert.ok(mod.icon && iconPaths[mod.icon], `Modul ${modKey} braucht ein registriertes Familien-Icon`);
+    assert.ok(mod.extraBox && Array.isArray(mod.extraBox.facts) && mod.extraBox.facts.length >= 2, `Modul ${modKey} braucht extraBox.facts`);
+    mod.items.forEach((item, idx) => {
+      assert.ok(item.icon && iconPaths[item.icon], `${modKey}[${idx}] braucht ein registriertes Icon (${item.icon})`);
+      assert.ok(item.earTip && item.earTip.length > 10, `${modKey}[${idx}] braucht einen Hör-Hinweis`);
+      assert.ok(Array.isArray(item.demos) && item.demos.length >= 1, `${modKey}[${idx}] braucht mind. ein Hörbeispiel`);
+    });
+    const html = sb.renderInstrumentModuleHTML(modKey);
+    assert.ok(html.includes("inst-icon-tile"), `${modKey} muss Icon-Kacheln rendern`);
+    assert.ok(html.includes("inst-ear-tip"), `${modKey} muss Hör-Hinweise rendern`);
+    if (mod.familyChart) {
+      assert.ok(html.includes("inst-family-chart"), `${modKey} muss den Tonumfang-Familienvergleich rendern`);
+      assert.ok(html.includes("inst-range-viz"), `${modKey} muss Tonumfang-Balken rendern`);
+    }
+  });
+
+  const rhythmHtml = sb.renderRhythmInstrumentsHTML("all");
+  assert.ok(rhythmHtml.includes("inst-icon-tile"), "Rhythmus-Instrumente müssen Icon-Kacheln rendern");
+  assert.ok(rhythmHtml.includes("data-play-ensemble=\"ens-rhythm-section\""), "Rhythm Section muss ein Ensemble-Hörbeispiel enthalten");
+
+  // Parität in allen 9 übersetzten knowledge-xx.js Dateien prüfen
+  const langs = ["en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
+  const kbCtx = vm.createContext({
+    console,
+    window: {},
+    LOCALIZED_KNOWLEDGE_BY_LANG: {}
+  });
+  kbCtx.registerKnowledgeBundle = (lang, bundle) => {
+    kbCtx.LOCALIZED_KNOWLEDGE_BY_LANG[lang] = bundle;
+  };
+  for (const lang of langs) {
+    const src = fs.readFileSync(path.join(ROOT, `knowledge-${lang}.js`), "utf8");
+    vm.runInContext(src, kbCtx, { filename: `knowledge-${lang}.js` });
+    const rList = lang === "en"
+      ? vm.runInContext("RHYTHM_INSTRUMENTS_DATA_EN", kbCtx)
+      : lang === "fr"
+        ? vm.runInContext("RHYTHM_INSTRUMENTS_DATA_FR", kbCtx)
+        : kbCtx.LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.data?.rhythmInstruments;
+    assert.ok(Array.isArray(rList) && rList.length === rhythmDE.length, `rhythmInstruments Länge in ${lang} weicht ab`);
+    rList.forEach((it, idx) => {
+      assert.ok(it.earTip && it.earTip.length > 5, `rhythmInstruments[${idx}].earTip fehlt in ${lang}`);
+    });
+    const mMap = lang === "en"
+      ? vm.runInContext("INSTRUMENT_MODULES_DATA_EN", kbCtx)
+      : lang === "fr"
+        ? vm.runInContext("INSTRUMENT_MODULES_DATA_FR", kbCtx)
+        : kbCtx.LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.data?.instrumentModules;
+    assert.ok(mMap && typeof mMap === "object", `instrumentModules fehlen in ${lang}`);
+    for (const modKey of expectedMods) {
+      const lm = mMap[modKey];
+      const dm = modsDE[modKey];
+      assert.ok(lm, `${modKey} fehlt in ${lang}`);
+      assert.equal(lm.items.length, dm.items.length, `${modKey}.items Länge in ${lang} weicht ab`);
+      dm.items.forEach((di, idx) => {
+        const li = lm.items[idx];
+        assert.ok(li.earTip && li.earTip.length > 5, `${modKey}[${idx}].earTip fehlt in ${lang}`);
+        assert.equal((li.demos || []).length, (di.demos || []).length, `${modKey}[${idx}].demos Länge in ${lang} weicht ab`);
+      });
+      assert.ok(lm.extraBox && Array.isArray(lm.extraBox.facts) && lm.extraBox.facts.length === dm.extraBox.facts.length, `${modKey}.extraBox.facts in ${lang} weicht ab`);
+      assert.equal((lm.extraBox.demos || []).length, (dm.extraBox.demos || []).length, `${modKey}.extraBox.demos Länge in ${lang} weicht ab`);
+    }
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {
