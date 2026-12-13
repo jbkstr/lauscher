@@ -85,9 +85,51 @@ function isAboutLegalOpen() {
   return Boolean(pane && !pane.classList.contains("hidden") && getOpenModalName() === "about");
 }
 
+function isAboutHelpOpen() {
+  const pane = document.getElementById("aboutHelpPane");
+  return Boolean(pane && !pane.classList.contains("hidden") && getOpenModalName() === "about");
+}
+
+function isAboutSubPaneOpen() {
+  return isAboutLegalOpen() || isAboutHelpOpen();
+}
+
 function showAboutMainPane() {
   document.getElementById("aboutLegalPane")?.classList.add("hidden");
-  document.querySelector("#aboutBackdrop .about-modal-body")?.classList.remove("is-legal-open");
+  document.getElementById("aboutHelpPane")?.classList.add("hidden");
+  document.querySelector("#aboutBackdrop .about-modal-body")?.classList.remove("is-legal-open", "is-help-open");
+}
+
+function openAboutHelp() {
+  document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
+  document.getElementById("aboutContactFallback")?.classList.add("hidden");
+  document.getElementById("aboutLegalPane")?.classList.add("hidden");
+  const body = document.querySelector("#aboutBackdrop .about-modal-body");
+  body?.classList.remove("is-legal-open");
+  body?.classList.add("is-help-open");
+  document.getElementById("aboutHelpPane")?.classList.remove("hidden");
+  if (body) body.scrollTop = 0;
+  try { document.getElementById("aboutHelpBackBtn")?.focus({ preventScroll: true }); } catch (_) {}
+}
+
+function closeAboutHelp() {
+  if (!isAboutHelpOpen()) return;
+  showAboutMainPane();
+  const body = document.querySelector("#aboutBackdrop .about-modal-body");
+  if (body) body.scrollTop = 0;
+  try { document.querySelector('#aboutBackdrop [data-about-action="help"]')?.focus({ preventScroll: true }); } catch (_) {}
+}
+
+function closeAboutSubPane() {
+  if (isAboutHelpOpen()) {
+    closeAboutHelp();
+    return true;
+  }
+  if (isAboutLegalOpen()) {
+    closeAboutLegal();
+    return true;
+  }
+  return false;
 }
 
 function openAboutLegal(kind = "privacy") {
@@ -139,7 +181,9 @@ function openAboutLegal(kind = "privacy") {
 
   document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
   document.getElementById("aboutContactFallback")?.classList.add("hidden");
+  document.getElementById("aboutHelpPane")?.classList.add("hidden");
   const body = document.querySelector("#aboutBackdrop .about-modal-body");
+  body?.classList.remove("is-help-open");
   body?.classList.add("is-legal-open");
   document.getElementById("aboutLegalPane")?.classList.remove("hidden");
   if (body) body.scrollTop = 0;
@@ -165,6 +209,10 @@ const ABOUT_SUPPORT_ENABLED = false;
 function handleAboutAction(action) {
   document.getElementById("aboutPlaceholderNotice")?.classList.add("hidden");
   document.getElementById("aboutContactFallback")?.classList.add("hidden");
+  if (action === "help") {
+    openAboutHelp();
+    return;
+  }
   if (action === "contact") {
     openContactMail();
     return;
@@ -1060,8 +1108,8 @@ function handleNativeBackButton() {
       closeSettingsSubView();
       return true;
     }
-    if (getOpenModalName() === "about" && isAboutLegalOpen()) {
-      closeAboutLegal();
+    if (getOpenModalName() === "about" && isAboutSubPaneOpen()) {
+      closeAboutSubPane();
       return true;
     }
     closeActiveModal();
@@ -1685,8 +1733,8 @@ function handleIosEdgeBack() {
       closeSettingsSubView();
       return true;
     }
-    if (getOpenModalName() === "about" && isAboutLegalOpen()) {
-      closeAboutLegal();
+    if (getOpenModalName() === "about" && isAboutSubPaneOpen()) {
+      closeAboutSubPane();
       return true;
     }
     closeActiveModal();

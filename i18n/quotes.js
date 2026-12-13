@@ -1589,6 +1589,66 @@ registerColocatedQuotes([
     ar: { cat: "نصيحة", text: "«تفضّل مظهراً هادئاً وبسيطاً أثناء التمرين؟ في الإعدادات تنتظرك سمات هادئة مثل «Ambient» — ويمكنك حتى إخفاء ملصقي على المنصة متى شئت.»" }
   },
   {
+    de: { cat: "Willkommen", text: "„Neu bei Lauscher oder kurz den Überblick verloren? Unter Einstellungen\u00a0→ ‚Über Lauscher‘\u00a0→ ‚Hilfe‘ findest du eine einfache Einführung in alle Bereiche.“" },
+    en: { cat: "Welcome", text: "“New to Lauscher or want a quick tour? Under Settings\u00a0→ ‘About Lauscher’\u00a0→ ‘Help’ you’ll find a simple guide to every part of the app.”" },
+    fr: { cat: "Bienvenue", text: "« Nouveau sur Lauscher ou envie d’un rapide tour d’horizon ? Dans Paramètres\u00a0→ « À propos de Lauscher »\u00a0→ « Aide », un guide simple présente chaque espace de l’appli. »" },
+    es: { cat: "Bienvenida", text: "«¿Nuevo en Lauscher o quieres un repaso rápido? En Ajustes\u00a0→ «Acerca de Lauscher»\u00a0→ «Ayuda» tienes una guía sencilla de toda la app.»" },
+    it: { cat: "Benvenuto", text: "«Nuovo su Lauscher o vuoi una panoramica veloce? In Impostazioni\u00a0→ «Info su Lauscher»\u00a0→ «Aiuto» trovi una guida semplice a tutte le sezioni dell’app.»" },
+    pl: { cat: "Powitanie", text: "„Pierwszy raz w Lauscher albo chcesz szybko ogarnąć układ? W Ustawienia\u00a0→ «O aplikacji Lauscher»\u00a0→ «Pomoc» czeka prosty przewodnik po całej aplikacji.”" },
+    uk: { cat: "Ласкаво просимо", text: "«Вперше в Lauscher або хочеш швидко зорієнтуватися? У Налаштування\u00a0→ «Про Lauscher»\u00a0→ «Довідка» є простий путівник по всіх розділах.»" },
+    ur: { cat: "خوش آمدید", text: "«Lauscher میں نئے ہیں یا فوری تعارف چاہتے ہیں؟ ترتیبات\u00a0← ‹Lauscher کے بارے میں›\u00a0← ‹مدد› میں ایپ کے تمام حصوں کی سادہ رہنمائی موجود ہے۔»" },
+    tr: { cat: "Hoş Geldin", text: "“Lauscher’da yeni misin ya da kısa bir özet mi arıyorsun? Ayarlar\u00a0→ ‘Lauscher Hakkında’\u00a0→ ‘Yardım’ altında uygulamanın her bölümüne dair basit bir rehber var.”" },
+    ar: { cat: "أهلاً بك", text: "«جديد في Lauscher أو تريد لمحة سريعة؟ من الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» تجد دليلاً بسيطاً يشرح كل أقسام التطبيق.»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Fragst du dich, wofür Demo, Schleife, ‚Nur Hören‘ oder die vier Symbole unten da sind? Unter Einstellungen\u00a0→ ‚Über Lauscher‘\u00a0→ ‚Hilfe‘ ist alles kurz erklärt.“" },
+    en: { cat: "Tip", text: "“Wondering what Demo, Loop, ‘Listen Only’, or the four icons at the bottom do? Open Settings\u00a0→ ‘About Lauscher’\u00a0→ ‘Help’ for a quick plain-language overview.”" },
+    fr: { cat: "Astuce", text: "« Tu te demandes à quoi servent Démo, Boucle, « Écoute seule » ou les quatre icônes en bas ? Ouvre Paramètres\u00a0→ « À propos de Lauscher »\u00a0→ « Aide » pour tout voir en un clin d’œil. »" },
+    es: { cat: "Consejo", text: "«¿Te preguntas para qué sirven Demo, Bucle, «Solo escuchar» o los cuatro iconos de abajo? Abre Ajustes\u00a0→ «Acerca de Lauscher»\u00a0→ «Ayuda» para verlo explicado en un momento.»" },
+    it: { cat: "Consiglio", text: "«Ti chiedi a cosa servano Demo, Ripetizione, «Solo ascolto» o le quattro icone in basso? Apri Impostazioni\u00a0→ «Info su Lauscher»\u00a0→ «Aiuto» per una spiegazione chiara e breve.»" },
+    pl: { cat: "Wskazówka", text: "„Zastanawiasz się, do czego służą Demo, Pętla, «Tylko słuchaj» lub cztery ikony na dole? W Ustawienia\u00a0→ «O aplikacji Lauscher»\u00a0→ «Pomoc» wszystko jest krótko wyjaśnione.”" },
+    uk: { cat: "Порада", text: "«Цікаво, для чого потрібні Демо, Повтор, «Лише слухати» чи чотири значки внизу? У Налаштування\u00a0→ «Про Lauscher»\u00a0→ «Довідка» усе коротко пояснено.»" },
+    ur: { cat: "مشورہ", text: "«سوچ رہے ہیں کہ ڈیمو، لوپ، ‹صرف سنیں› یا نیچے والے چار آئیکنز کس کام کے ہیں؟ ترتیبات\u00a0← ‹Lauscher کے بارے میں›\u00a0← ‹مدد› میں سب کچھ مختصر اور سادہ انداز میں بتایا گیا ہے۔»" },
+    tr: { cat: "İpucu", text: "“Demo, Döngü, ‘Sadece Dinle’ ya da alttaki dört simge ne işe yarıyor diye merak mı ediyorsun? Ayarlar\u00a0→ ‘Lauscher Hakkında’\u00a0→ ‘Yardım’ bölümünde hepsi kısaca anlatılıyor.”" },
+    ar: { cat: "نصيحة", text: "«تتساءل عن دور العرض التوضيحي أو التكرار أو «استماع فقط» أو الرموز الأربعة في الأسفل؟ افتح الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» لشرح موجز وواضح.»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Wohin zuerst – Tagesrunde, Lernpfade oder einfach Stufe\u00a01? Im ‚Über Lauscher‘-Fenster wartet der ‚Hilfe‘-Knopf mit einem kleinen Wegweiser durch die App.“" },
+    en: { cat: "Tip", text: "“Not sure where to start — Daily round, Learning paths, or straight into Level\u00a01? Tap ‘Help’ inside ‘About Lauscher’ for a friendly roadmap through the app.”" },
+    fr: { cat: "Astuce", text: "« Par où commencer : Séance du jour, Parcours ou directement Niveau\u00a01 ? Le bouton « Aide » dans « À propos de Lauscher » te sert de petite boussole dans l’appli. »" },
+    es: { cat: "Consejo", text: "«¿Por dónde empezar: Ronda diaria, Rutas de aprendizaje o directamente el Nivel\u00a01? El botón «Ayuda» en «Acerca de Lauscher» te da una pequeña brújula para toda la app.»" },
+    it: { cat: "Consiglio", text: "«Da dove iniziare: Giro del giorno, Percorsi o subito dal Livello\u00a01? Nel riquadro «Info su Lauscher» il pulsante «Aiuto» ti offre una piccola bussola per l’intera app.»" },
+    pl: { cat: "Wskazówka", text: "„Od czego zacząć — Runda dnia, Ścieżki nauki czy po prostu Poziom\u00a01? W oknie «O aplikacji Lauscher» przycisk «Pomoc» daje krótki drogowskaz po aplikacji.”" },
+    uk: { cat: "Порада", text: "«З чого почати — Щоденне коло, Навчальні шляхи чи просто Рівень\u00a01? У вікні «Про Lauscher» кнопка «Довідка» дає короткий дороговказ по застосунку.»" },
+    ur: { cat: "مشورہ", text: "«کہاں سے شروع کریں — روزانہ راؤنڈ، سیکھنے کے راستے یا سیدھا درجہ\u00a01؟ ‹Lauscher کے بارے میں› میں ‹مدد› کا بٹن پوری ایپ کے لیے آسان رہنمائی دیتا ہے۔»" },
+    tr: { cat: "İpucu", text: "“Nereden başlasam — Günlük tur, Öğrenme yolları yoksa doğrudan Seviye\u00a01 mi? ‘Lauscher Hakkında’ penceresindeki ‘Yardım’ düğmesi uygulama için kısa bir yol haritası sunar.”" },
+    ar: { cat: "نصيحة", text: "«لا تعرف من أين تبدأ — جولة اليوم أم مسارات التعلّم أم المستوى\u00a01 مباشرة؟ في نافذة «حول Lauscher» ينتظرك زر «مساعدة» بخريطة بسيطة للتطبيق.»" }
+  },
+  {
+    de: { cat: "Tipp", text: "„Notenpult, Buch, Lautsprecher und Zahnrad – was steckt hinter den Symbolen? In ‚Über Lauscher‘ zeigt dir ‚Hilfe‘ alle wichtigen Funktionen auf einen Blick.“" },
+    en: { cat: "Tip", text: "“Music stand, book, speaker, and gear — what sits behind each icon? Open ‘Help’ in ‘About Lauscher’ to see the key features at a glance.”" },
+    fr: { cat: "Astuce", text: "« Pupitre, livre, haut-parleur et roue crantée : que cache chaque icône ? Dans « À propos de Lauscher », « Aide » rassemble l’essentiel en un coup d’œil. »" },
+    es: { cat: "Consejo", text: "«Atril, libro, altavoz y engranaje: ¿qué hay detrás de cada icono? En «Acerca de Lauscher», «Ayuda» te muestra las funciones clave de un vistazo.»" },
+    it: { cat: "Consiglio", text: "«Leggio, libro, altoparlante e ingranaggio: cosa si nasconde dietro ogni icona? In «Info su Lauscher», «Aiuto» mostra le funzioni principali a colpo d’occhio.»" },
+    pl: { cat: "Wskazówka", text: "„Pulpit, książka, głośnik i koło zębate — co kryje się za ikonami? W «O aplikacji Lauscher» zakładka «Pomoc» pokazuje najważniejsze funkcje w jednym miejscu.”" },
+    uk: { cat: "Порада", text: "«Пюпітр, книжка, динамік і шестерня — що ховається за значками? У «Про Lauscher» розділ «Довідка» показує головні можливості з першого погляду.»" },
+    ur: { cat: "مشورہ", text: "«میوزک اسٹینڈ، کتاب، اسپیکر اور گیئر — ہر آئیکن کے پیچھے کیا ہے؟ ‹Lauscher کے بارے میں› میں ‹مدد› آپ کو تمام اہم سہولتیں ایک نظر میں دکھاتی ہے۔»" },
+    tr: { cat: "İpucu", text: "“Nota sehpası, kitap, hoparlör ve dişli — bu simgelerin ardında neler var? ‘Lauscher Hakkında’ içindeki ‘Yardım’ bölümü temel özellikleri tek bakışta gösterir.”" },
+    ar: { cat: "نصيحة", text: "«حامل النوتة والكتاب ومكبر الصوت والترس — ماذا يوجد خلف كل رمز؟ في «حول Lauscher» تعرض لك «مساعدة» أهم المزايا بنظرة واحدة.»" }
+  },
+  {
+    de: { cat: "Mutmacher", text: "„Du musst nicht alles sofort kennen: Unter Einstellungen\u00a0→ ‚Über Lauscher‘\u00a0→ ‚Hilfe‘ kannst du jederzeit entspannt nachschauen, wie die App funktioniert.“" },
+    en: { cat: "Encouragement", text: "“You don’t have to know everything on day one: head to Settings\u00a0→ ‘About Lauscher’\u00a0→ ‘Help’ anytime for a calm refresher on how the app works.”" },
+    fr: { cat: "Encouragement", text: "« Pas besoin de tout connaître dès le premier jour : ouvre Paramètres\u00a0→ « À propos de Lauscher »\u00a0→ « Aide » quand tu veux pour revoir calmement le fonctionnement de l’appli. »" },
+    es: { cat: "Ánimo", text: "«No hace falta saberlo todo el primer día: entra en Ajustes\u00a0→ «Acerca de Lauscher»\u00a0→ «Ayuda» cuando quieras para repasar con calma cómo funciona la app.»" },
+    it: { cat: "Incoraggiamento", text: "«Non serve sapere tutto dal primo giorno: apri Impostazioni\u00a0→ «Info su Lauscher»\u00a0→ «Aiuto» quando vuoi per rivedere con calma come funziona l’app.»" },
+    pl: { cat: "Motywacja", text: "„Nie musisz znać wszystkiego od razu: zajrzyj kiedy chcesz do Ustawienia\u00a0→ «O aplikacji Lauscher»\u00a0→ «Pomoc», by spokojnie sprawdzić, jak działa aplikacja.”" },
+    uk: { cat: "Підбадьорення", text: "«Не обов’язково знати все з першого дня: зазирни будь-коли в Налаштування\u00a0→ «Про Lauscher»\u00a0→ «Довідка», щоб спокійно освіжити, як працює застосунок.»" },
+    ur: { cat: "حوصلہ افزائی", text: "«پہلے ہی دن سب کچھ جاننا ضروری نہیں: جب چاہیں ترتیبات\u00a0← ‹Lauscher کے بارے میں›\u00a0← ‹مدد› کھول کر سکون سے دیکھ لیں کہ ایپ کیسے کام کرتی ہے۔»" },
+    tr: { cat: "Motivasyon", text: "“İlk günden her şeyi bilmek zorunda değilsin: uygulamanın nasıl çalıştığına sakin bir göz atmak için istediğin zaman Ayarlar\u00a0→ ‘Lauscher Hakkında’\u00a0→ ‘Yardım’ bölümüne uğrayabilirsin.”" },
+    ar: { cat: "تشجيع", text: "«ليس عليك معرفة كل شيء من اليوم الأول: يمكنك في أي وقت فتح الإعدادات\u00a0← «حول Lauscher»\u00a0← «مساعدة» لتتذكر بهدوء كيف يعمل التطبيق.»" }
+  },
+  {
     weight: 4,
     de: { cat: "Hinweis", text: "„Lauscher begleitet dich beim Lernen, ersetzt aber weder das Üben am eigenen Instrument noch echten Unterricht – und kann das auch gar nicht.“" },
     en: { cat: "Note", text: "“Lauscher is your companion for learning, not a replacement for practicing your instrument or real lessons — and it can’t replace them either.”" },

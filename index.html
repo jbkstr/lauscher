@@ -4157,6 +4157,19 @@
           <p class="about-app-desc" data-i18n="about.description">Lauscher ist dein ruhiger Begleiter für Gehörbildung und Musiktheorie: Intervalle, Akkorde, Tonleitern, Rhythmus, Notenlesen, Singen und Studio-Hören – mit Prüfungen, Wissensbereich und Werkzeugen wie Tuner, Metronom und Quintenzirkel. Ohne Werbung, Konto und Tracking, komplett lokal auf deinem Gerät.</p>
         </div>
 
+        <div class="about-help-entry">
+          <button type="button" class="about-link-btn about-help-btn" data-about-action="help">
+            <span class="about-link-icon badge-sage" aria-hidden="true">
+              <svg width="17" height="17" data-icon="ui-help"></svg>
+            </span>
+            <span class="about-link-copy">
+              <span class="about-link-label" data-i18n="about.linkHelp">Hilfe</span>
+              <span class="about-link-sub" data-i18n="about.linkHelpSub">Benutzung der App einfach erklärt</span>
+            </span>
+            <span class="about-link-chevron" aria-hidden="true">›</span>
+          </button>
+        </div>
+
         <div class="settings-section about-links-section">
           <h4 data-i18n="about.linksHeading">Kontakt &amp; Rechtliches</h4>
           <div class="about-links-list">
@@ -4290,6 +4303,112 @@
           <p class="about-legal-link-row">
             <a id="aboutLegalOnlineLink" class="about-legal-online-link" href="#" target="_blank" rel="noopener"></a>
           </p>
+        </section>
+
+        <!-- Einfache Bedienungs-Hilfe – ersetzt beim Öffnen die Übersicht im Über-Fenster -->
+        <section id="aboutHelpPane" class="about-help-pane hidden" aria-labelledby="aboutHelpTitle">
+          <button type="button" id="aboutHelpBackBtn" class="btn-tool about-legal-back-btn" data-i18n="welcome.backBtn">←&nbsp;Zurück</button>
+          <h2 id="aboutHelpTitle" class="about-legal-title" data-i18n="about.helpTitle">Hilfe</h2>
+          <p class="about-help-intro" data-i18n="about.helpIntro">Lauscher ist so aufgebaut, dass du ohne Vorkenntnisse sofort loslegen kannst. Hier findest du die Grundlagen auf einen Blick.</p>
+
+          <div class="about-help-list">
+            <article class="about-help-card">
+              <div class="about-help-card-head">
+                <span class="about-help-step badge-sage" aria-hidden="true">1</span>
+                <h3 class="about-help-card-title" data-i18n="about.helpNavTitle">Die vier Bereiche unten</h3>
+              </div>
+              <ul class="about-help-icon-list">
+                <li>
+                  <span class="about-help-mini-icon badge-peach" aria-hidden="true"><svg width="15" height="15" data-icon="nav-home"></svg></span>
+                  <div class="about-help-item-copy">
+                    <strong data-i18n="nav.home">Startseite</strong>
+                    <span data-i18n="about.helpNavHome">Alle Übungskategorien sowie Weiterüben, Tagesrunde und Lernpfade.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="about-help-mini-icon badge-sage" aria-hidden="true"><svg width="15" height="15" data-icon="nav-tools"></svg></span>
+                  <div class="about-help-item-copy">
+                    <strong data-i18n="nav.tools">Werkzeuge</strong>
+                    <span data-i18n="about.helpNavTools">Metronom, Stimmgerät (Tuner), Bordun, Klaviatur, Griffbrett, Quintenzirkel und mehr.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="about-help-mini-icon badge-lilac" aria-hidden="true"><svg width="15" height="15" data-icon="nav-knowledge"></svg></span>
+                  <div class="about-help-item-copy">
+                    <strong data-i18n="nav.knowledge">Wissen</strong>
+                    <span data-i18n="about.helpNavKnowledge">Musiktheorie, Artikel und Instrumente mit Klangbeispielen zum Antippen – plus Suche oben.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="about-help-mini-icon badge-peach" aria-hidden="true"><svg width="15" height="15" data-icon="nav-space"></svg></span>
+                  <div class="about-help-item-copy">
+                    <strong data-i18n="nav.space">Mein Konto</strong>
+                    <span data-i18n="about.helpNavSpace">Übe-Kalender, Wochenziel, Prüfungs-Bestwerte, Meilensteine, eigene Mixe und Profil-Sicherung.</span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="about-help-card">
+              <div class="about-help-card-head">
+                <span class="about-help-step badge-peach" aria-hidden="true">2</span>
+                <h3 class="about-help-card-title" data-i18n="about.helpExTitle">So funktioniert eine Übung</h3>
+              </div>
+              <ul class="about-help-bullets">
+                <li data-i18n="about.helpExChoose">Wähle auf der Startseite eine Kategorie, dann einen Aufgabentyp und eine Stufe – Stufe&nbsp;1 startet immer leicht.</li>
+                <li data-i18n="about.helpExDock">Unten steuerst du den Klang: „Abspielen“ wiederholt die Aufgabe, das Schleifen-Symbol spielt sie fortlaufend und der Pfeil rechts springt weiter.</li>
+                <li data-i18n="about.helpExPills">Über die kleinen Pillen oben passt du Tempo, Instrument, Lernhilfen oder den Modus „Nur Hören“ an.</li>
+                <li data-i18n="about.helpExDemo">Neu in einer Übung? Tipp oben auf „Demo“ für eine kurze Vormach-Runde mit Klangbeispielen.</li>
+              </ul>
+            </article>
+
+            <article class="about-help-card">
+              <div class="about-help-card-head">
+                <span class="about-help-step badge-lilac" aria-hidden="true">3</span>
+                <h3 class="about-help-card-title" data-i18n="about.helpLearnTitle">Ohne Punktedruck üben</h3>
+              </div>
+              <ul class="about-help-bullets">
+                <li data-i18n="about.helpLearnCompare">Daneben getippt? Kein Problem – du kannst deinen Tipp und die richtige Lösung sofort im Klang vergleichen und über „Warum?“ kurz nachlesen.</li>
+                <li data-i18n="about.helpLearnModes">Die Tagesrunde auf der Startseite mischt automatisch passende Aufgaben; für einen kurzen Check hat jede Kategorie eine eigene Prüfung ohne Timer.</li>
+              </ul>
+            </article>
+
+            <article class="about-help-card">
+              <div class="about-help-card-head">
+                <span class="about-help-step badge-sage" aria-hidden="true">4</span>
+                <h3 class="about-help-card-title" data-i18n="about.helpTopTitle">Oben in der Leiste</h3>
+              </div>
+              <ul class="about-help-icon-list">
+                <li>
+                  <span class="about-help-mini-icon badge-sage" aria-hidden="true"><svg width="15" height="15" data-icon="ui-volume"></svg></span>
+                  <div class="about-help-item-copy">
+                    <strong data-i18n="header.mixerTitle">Lautstärke</strong>
+                    <span data-i18n="about.helpTopVolume">Gesamtlautstärke, Stummschaltung, Instrumenten-Mix und Raumhall.</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="about-help-mini-icon badge-lilac" aria-hidden="true"><svg width="15" height="15" data-icon="ui-settings"></svg></span>
+                  <div class="about-help-item-copy">
+                    <strong data-i18n="header.settingsAria">Einstellungen</strong>
+                    <span data-i18n="about.helpTopSettings">Sprache (10&nbsp;Sprachen), Farbschema &amp; Hell/Dunkel, Entdecker-Modus für Kinder und Einsteiger, Tempo-Anzeige und MIDI-Keyboard.</span>
+                  </div>
+                </li>
+              </ul>
+            </article>
+
+            <article class="about-help-card">
+              <div class="about-help-card-head">
+                <span class="about-help-step badge-peach" aria-hidden="true">5</span>
+                <h3 class="about-help-card-title" data-i18n="about.helpLocalTitle">Privat, offline &amp; Profil sichern</h3>
+              </div>
+              <p class="about-help-text" data-i18n="about.helpLocalDesc">Lauscher braucht weder Anmeldung noch Internet – alle Daten bleiben auf deinem Gerät. Im Konto kannst du dein Profil jederzeit als Datei sichern und auf einem anderen Gerät wieder laden.</p>
+            </article>
+
+            <div class="about-help-note">
+              <strong data-i18n="about.helpTipTitle">Tipp für den Alltag</strong>
+              <p data-i18n="about.helpTipDesc">Schon 5–10&nbsp;Minuten ganz in Ruhe ein paar Mal pro Woche schärfen dein Ohr spürbar. Nutze Lauscher als Begleiter neben deinem Instrument oder Unterricht.</p>
+            </div>
+          </div>
         </section>
       </div>
     </div>

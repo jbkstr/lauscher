@@ -5856,6 +5856,44 @@ runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprache
   }
 });
 
+runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes", () => {
+  const iconPaths = getLex("LAUSCHER_ICON_PATHS");
+  const requiredIcons = ["ui-help", "nav-home", "nav-tools", "nav-knowledge", "nav-space", "ui-volume", "ui-settings"];
+  requiredIcons.forEach(id => {
+    assert.ok(iconPaths[id], `Icon "${id}" muss in LAUSCHER_ICON_PATHS registriert sein`);
+  });
+
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(html.includes('data-about-action="help"'), "Über-Fenster braucht einen Hilfe-Knopf (data-about-action=\"help\")");
+  assert.ok(html.includes('id="aboutHelpPane"'), "Über-Fenster braucht eine Hilfe-Ansicht (#aboutHelpPane)");
+  assert.ok(html.includes('id="aboutHelpBackBtn"'), "Hilfe-Ansicht braucht einen Zurück-Knopf (#aboutHelpBackBtn)");
+
+  assert.equal(typeof sb.openAboutHelp, "function", "openAboutHelp muss definiert sein");
+  assert.equal(typeof sb.closeAboutHelp, "function", "closeAboutHelp muss definiert sein");
+  assert.equal(typeof sb.isAboutHelpOpen, "function", "isAboutHelpOpen muss definiert sein");
+  assert.equal(typeof sb.isAboutSubPaneOpen, "function", "isAboutSubPaneOpen muss definiert sein");
+  assert.equal(typeof sb.closeAboutSubPane, "function", "closeAboutSubPane muss definiert sein");
+
+  const quotesDE = getLex("LAUSCHEBAER_QUOTES");
+  const helpQuotesDE = quotesDE.filter(q => q && typeof q.text === "string" && q.text.includes("Über Lauscher") && q.text.includes("Hilfe"));
+  assert.ok(helpQuotesDE.length >= 4, `Mindestens 4 Hilfe-Heroquotes erwartet, gefunden: ${helpQuotesDE.length}`);
+
+  const langs = ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
+  for (const lang of langs) {
+    const packSrc = fs.readFileSync(path.join(ROOT, "i18n", "dist", `lang-${lang}.js`), "utf8");
+    let captured = null;
+    const ctx = vm.createContext({
+      registerCompiledLanguagePack: (_code, pack) => { captured = pack; }
+    });
+    vm.runInContext(packSrc, ctx, { filename: `lang-${lang}.js` });
+    assert.ok(captured && Array.isArray(captured.quotes), `lang-${lang}.js muss quotes enthalten`);
+    assert.equal(captured.quotes.length, quotesDE.length, `Quotes-Anzahl in ${lang} weicht ab`);
+    assert.ok(captured.staticStrings["about.linkHelp"], `about.linkHelp fehlt in ${lang}`);
+    assert.ok(captured.staticStrings["about.helpTitle"], `about.helpTitle fehlt in ${lang}`);
+    assert.ok(captured.staticStrings["about.helpTipDesc"], `about.helpTipDesc fehlt in ${lang}`);
+  }
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {

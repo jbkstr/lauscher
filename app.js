@@ -926,6 +926,9 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("aboutLegalBackBtn")?.addEventListener("click", () => {
     closeAboutLegal();
   });
+  document.getElementById("aboutHelpBackBtn")?.addEventListener("click", () => {
+    closeAboutHelp();
+  });
   document.getElementById("aboutCopyContactBtn")?.addEventListener("click", () => {
     copyContactAddressToClipboard();
   });
@@ -1679,11 +1682,15 @@ document.addEventListener("DOMContentLoaded", () => {
       dismissExerciseTutorialByUser();
       return;
     }
-    // Escape schließt das offene Modal (oder zuerst die Unter-Ansicht in den Einstellungen)
+    // Escape schließt das offene Modal (oder zuerst die Unter-Ansicht in Einstellungen / Über)
     if (e.key === "Escape" && !e.defaultPrevented && getOpenModalName()) {
       e.preventDefault();
       if (getOpenModalName() === "settings" && typeof isSettingsSubViewOpen === "function" && isSettingsSubViewOpen()) {
         closeSettingsSubView();
+        return;
+      }
+      if (getOpenModalName() === "about" && typeof isAboutSubPaneOpen === "function" && isAboutSubPaneOpen()) {
+        closeAboutSubPane();
         return;
       }
       closeActiveModal();
