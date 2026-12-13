@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.45.0-beta (Build 62) – 2026-12-13
 
 **Added**
 - **Help guide in “About Lauscher”**: new “Help” button inside the About window opens a beginner-friendly overview explaining the four navigation tabs, exercise controls, practice without score pressure, volume & settings, and local profile backup in all 10 languages – accompanied by five new Home-screen hero quotes pointing to it.
