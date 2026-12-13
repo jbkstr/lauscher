@@ -2,6 +2,17 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.43.1-beta (Build 60) – 2026-12-13
+
+**Added**
+- **Counterpoint in Knowledge**: new Theory chapter explaining homophony vs. polyphony, the four types of voice motion, consonance and parallel fifths, Fux's five species, imitation, canon, fugue and melodic inversion – complete with playable audio examples in all 10 languages.
+- **Intonation in Knowledge**: new Theory chapter under *Voice & Practice* covering cents, acoustic beating, just vs. equal temperament (5:4 thirds, 3:2 fifths), tuning in harmony and melody, common instrument traps and a 4-step practice compass – with 12 playable audio examples in all 10 languages.
+- **Direct links between Intonation theory and practice**: “Now train your ear” at the end of the Intonation chapter jumps straight to the Intonation Trainer levels, the Intonation level page links back to the chapter, and the Drone tool also links directly to Intonation.
+
+**Improved**
+- **Clearer colour grouping on the Home screen**: the eight core exercise tiles are now arranged so matching colours sit neatly together – on phones in two columns (Intervals, Solfège, Melodies in peach on the left; Chords, Cadences, Scales & Modes in sage on the right; Notation and Rhythm in lilac underneath) and on tablets, landscape phones and desktop in two rows of four (Intervals, Melodies, Solfège, Notation on top; Chords, Cadences, Scales & Modes, Rhythm underneath).
+- **Cleaned up retired mascot accessory data**: removed leftover code and stored profile fields for the discontinued mascot accessories; existing profiles migrate cleanly on load.
+
 ## 0.43.0-beta (Build 59) – 2026-12-11
 
 **Added**
