@@ -31,7 +31,7 @@ Diese Datei ist die gemeinsame Anleitung für alle KI-Assistenten (Claude lädt 
 - **Rechtstexte** ([legal.js](legal.js), `LAUSCHER_LEGAL_DOCS`, DE maßgeblich + EN) bei neuen Funktionen, Datenverarbeitungen, Bibliotheken, Fonts oder Samples nachpflegen. Die App zeigt sie im Über-Fenster (`openAboutLegal`, `#aboutLegalPane`), privacy.html, terms.html und licenses.html laden dieselbe Datei. Solange `LAUSCHER_LEGAL_DRAFT = true`, erscheint ein Entwurfs-Hinweis.
 - **Erzeugte Dateien nie von Hand bearbeiten:** `sw.js`, `i18n/dist/*`, `lauscher-mobile.html`, `samples/*-bundle.js`.
 - **Dateinamen im Repo immer auf Englisch.** Kommentare meist Deutsch, Bezeichner Englisch.
-- Abgeschaltete, aber aufbewahrte Features über Schalter-Konstanten (z. B. `MASCOT_LOOKS_ENABLED` in app.js) statt gelöschtem Code.
+- Abgeschaltete, aber aufbewahrte Features über Schalter-Konstanten (z. B. `ONBOARDING_WELCOME_MELODY_ENABLED` in js/onboarding.js) statt gelöschtem Code.
 
 ## Nach Änderungen
 

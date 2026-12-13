@@ -1984,26 +1984,6 @@ registerColocatedPhrases({
     tr: "{n} seçildi",
     ar: "تم اختيار {n}"
   },
-  "Klassisch (ohne Extras)": {
-    fr: "Classique (sans accessoire)",
-    es: "Clásico (sin accesorio)",
-    it: "Classico (senza accessori)",
-    pl: "Klasyczny (bez dodatków)",
-    uk: "Класичний (без аксесуарів)",
-    ur: "کلاسک (بغیر اضافی چیز کے)",
-    tr: "Klasik (ekstrasız)",
-    ar: "كلاسيكي (دون إضافات)"
-  },
-  "Ohne Extras (Klassisch)": {
-    fr: "Sans accessoire (Classique)",
-    es: "Sin accesorio (clásico)",
-    it: "Senza accessori (classico)",
-    pl: "Bez dodatków (Klasyczny)",
-    uk: "Без аксесуарів (Класичний)",
-    ur: "بغیر اضافی چیز (کلاسک)",
-    tr: "Ekstrasız (Klasik)",
-    ar: "دون إضافات (كلاسيكي)"
-  },
   "{item} entfernen": {
     fr: "Retirer {item}",
     es: "Quitar {item}",

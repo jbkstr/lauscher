@@ -397,6 +397,52 @@ if (deMelodyCopy && typeof deMelodyCopy === "object") {
   }
 }
 
+const deCounterpointCopy = vm.runInContext("typeof COUNTERPOINT_REFERENCE_COPY_DE !== 'undefined' ? COUNTERPOINT_REFERENCE_COPY_DE : null", sandbox);
+const enCounterpointCopy = vm.runInContext("typeof COUNTERPOINT_REFERENCE_COPY_EN !== 'undefined' ? COUNTERPOINT_REFERENCE_COPY_EN : null", sandbox);
+const frCounterpointCopy = vm.runInContext("typeof COUNTERPOINT_REFERENCE_COPY_FR !== 'undefined' ? COUNTERPOINT_REFERENCE_COPY_FR : null", sandbox);
+function getCounterpointCopyFor(lang) {
+  if (lang === "en") return enCounterpointCopy;
+  if (lang === "fr") return frCounterpointCopy;
+  return knowledgeByLang[lang]?.data?.counterpointReferenceCopy || null;
+}
+if (deCounterpointCopy && typeof deCounterpointCopy === "object") {
+  const cpKeys = Object.keys(deCounterpointCopy);
+  for (const lang of ["en", ...langs]) {
+    const cpc = getCounterpointCopyFor(lang);
+    if (!cpc || typeof cpc !== "object") {
+      report.errors.push(`Fehlende counterpointReferenceCopy in ${lang}`);
+      continue;
+    }
+    const missing = cpKeys.filter(k => !Object.prototype.hasOwnProperty.call(cpc, k));
+    if (missing.length > 0) {
+      report.errors.push(`counterpointReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+    }
+  }
+}
+
+const deIntonationCopy = vm.runInContext("typeof INTONATION_REFERENCE_COPY_DE !== 'undefined' ? INTONATION_REFERENCE_COPY_DE : null", sandbox);
+const enIntonationCopy = vm.runInContext("typeof INTONATION_REFERENCE_COPY_EN !== 'undefined' ? INTONATION_REFERENCE_COPY_EN : null", sandbox);
+const frIntonationCopy = vm.runInContext("typeof INTONATION_REFERENCE_COPY_FR !== 'undefined' ? INTONATION_REFERENCE_COPY_FR : null", sandbox);
+function getIntonationCopyFor(lang) {
+  if (lang === "en") return enIntonationCopy;
+  if (lang === "fr") return frIntonationCopy;
+  return knowledgeByLang[lang]?.data?.intonationReferenceCopy || null;
+}
+if (deIntonationCopy && typeof deIntonationCopy === "object") {
+  const intKeys = Object.keys(deIntonationCopy);
+  for (const lang of ["en", ...langs]) {
+    const ic = getIntonationCopyFor(lang);
+    if (!ic || typeof ic !== "object") {
+      report.errors.push(`Fehlende intonationReferenceCopy in ${lang}`);
+      continue;
+    }
+    const missing = intKeys.filter(k => !Object.prototype.hasOwnProperty.call(ic, k));
+    if (missing.length > 0) {
+      report.errors.push(`intonationReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+    }
+  }
+}
+
 // 5. Scan tr("de", "en") / tf("de", "en", ...) calls in app scripts without inline 8-lang map
 function extractCallSkeleton(src, openParenIdx) {
   let out = "";

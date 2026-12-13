@@ -1948,6 +1948,18 @@ registerColocatedStatic({
     tr: "Referans perde akort cihazı için de geçerlidir.",
     ar: "تنطبق طبقة الضبط على المُدوزِن أيضاً."
   },
+  "drone.jumpIntonation": {
+    de: "Intonation →",
+    en: "Intonation →",
+    fr: "Intonation →",
+    es: "Entonación →",
+    it: "Intonazione →",
+    pl: "Intonacja →",
+    uk: "Інтонація →",
+    ur: "انٹونیشن →",
+    tr: "Entonasyon →",
+    ar: "التنغيم →"
+  },
   "pg.tabsAria": {
     de: "Klaviatur-Bereiche",
     en: "Piano sections",
@@ -3220,6 +3232,30 @@ registerColocatedStatic({
     tr: "Motifler, cümleleme, soru-cevap ve şarkı yapısı",
     ar: "الزخرفة اللحنية، الجمل، السؤال والجواب وبنية الأغنية"
   },
+  "knowledge.refCounterpoint": {
+    de: "Kontrapunkt",
+    en: "Counterpoint",
+    fr: "Contrepoint",
+    es: "Contrapunto",
+    it: "Contrappunto",
+    pl: "Kontrapunkt",
+    uk: "Контрапункт",
+    ur: "کاؤنٹرپوائنٹ",
+    tr: "Kontrpuan",
+    ar: "الكونترابنط"
+  },
+  "knowledge.refCounterpointSub": {
+    de: "Stimmführung, Gegenbewegung, Gattungen & Kanon",
+    en: "Voice leading, contrary motion, species & canon",
+    fr: "Conduite des voix, mouvement contraire, espèces & canon",
+    es: "Conducción de voces, movimiento contrario, especies y canon",
+    it: "Condotta delle voci, moto contrario, specie e canone",
+    pl: "Prowadzenie głosów, ruch przeciwny, gatunki i kanon",
+    uk: "Голосоведення, протилежний рух, види та канон",
+    ur: "آوازوں کی ہم آہنگی، مخالف حرکت، اقسام اور کینن",
+    tr: "Ses yürüyüşü, ters hareket, türler ve kanon",
+    ar: "قيادة الأصوات، الحركة العكسية، الأنواع والكانون"
+  },
   "knowledge.refCadences": {
     de: "Kadenzen",
     en: "Cadences",
@@ -3339,6 +3375,30 @@ registerColocatedStatic({
     ur: "اناٹومی، رجسٹرز اور SATB کورس",
     tr: "Anatomi, ses bölgeleri ve SATB koro",
     ar: "التشريح الصوتي، الطبقات وتوزيع الكورال SATB"
+  },
+  "knowledge.refIntonation": {
+    de: "Intonation",
+    en: "Intonation",
+    fr: "Intonation",
+    es: "Entonación",
+    it: "Intonazione",
+    pl: "Intonacja",
+    uk: "Інтонація",
+    ur: "انٹونیشن",
+    tr: "Entonasyon",
+    ar: "التنغيم"
+  },
+  "knowledge.refIntonationSub": {
+    de: "Cent, Schwebungen, reine Stimmung & Zusammenspiel",
+    en: "Cents, beating, just intonation & ensembles",
+    fr: "Cents, battements, intonation juste & ensemble",
+    es: "Cents, batimientos, afinación justa y conjunto",
+    it: "Cent, battimenti, intonazione giusta e insieme",
+    pl: "Centy, dudnienia, strój czysty i zespół",
+    uk: "Центи, биття, чистий стрій і гра в ансамблі",
+    ur: "سینٹس، دھڑکنیں، خالص سُر اور گروپ پرفارمنس",
+    tr: "Cent, vurumlar, doğal akort ve topluluk uyumu",
+    ar: "السنت، النبضات، الضبط الخالص والعزف الجماعي"
   },
   "knowledge.refModes": {
     de: "Modi & Tonleitern",
@@ -3879,18 +3939,6 @@ registerColocatedStatic({
     ur: "مشق کے مراکز",
     tr: "Çalışma odak alanları",
     ar: "مجالات التركيز في التدرّب"
-  },
-  "space.accessoryLabel": {
-    de: "Lauscher-Look",
-    en: "Lauscher style",
-    fr: "Style de Lauscher",
-    es: "Estilo de Lauscher",
-    it: "Look di Lauscher",
-    pl: "Styl Lauscher",
-    uk: "Стиль Lauscher",
-    ur: "Lauscher انداز",
-    tr: "Lauscher stili",
-    ar: "مظهر Lauscher"
   },
   "space.mixesTitle": {
     de: "Schnellstart & Mixe",

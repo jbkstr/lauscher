@@ -5357,6 +5357,226 @@ const MELODY_REFERENCE_COPY_TR = {
   sec6JumpArranging: "Aranjmana Git →"
 };
 
+const COUNTERPOINT_REFERENCE_COPY_TR = {
+  sec1Tag: "1. Kontrpuan nedir?",
+  sec1Chip: "Punctus contra punctum",
+  sec1Title: "İki melodi eşit bir sohbete girdiğinde",
+  sec1Lead: "<strong>Kontrpuan</strong> sözcüğü Latince <em>punctus contra punctum</em> — yani „notaya karşı nota“ ifadesinden gelir. Sabit akorlarla eşlik edilen tek bir ezgi yerine, kontrpuan <strong>iki veya daha fazla bağımsız melodik çizgiyi</strong> her biri tek başına söylenebilir, birlikteyse uyumlu bir armoni kuracak biçimde örer:",
+  sec1LeftTitle: "Homofoni (Dikey)",
+  sec1LeftText: "Bir ana melodi önde gider, diğer sesler altta kapalı bir akor zemini oluşturur. Sözlerin ve tek bir vokal hattının öne çıktığı şarkılar için idealdir.",
+  sec1RightTitle: "Polifoni / Kontrpuan (Yatay)",
+  sec1RightText: "Birden çok eşit çizgi kendi konturu ve ritmiyle ilerler. Kulak her sesi tek başına izleyebilir ya da birlikte örülüşlerinin tadını çıkarabilir.",
+  sec1BtnHomo: "▶ Homofoni (melodi + blok akorlar)",
+  sec1BtnPoly: "▶ Kontrpuan (iki bağımsız ses)",
+
+  sec2Tag: "2. 4 ses hareketi türü",
+  sec2Chip: "Ses yürüyüşünün ABC’si",
+  sec2Title: "İki ses birbirine göre nasıl hareket edebilir?",
+  sec2Lead: "İki ses bir notadan diğerine geçtiğinde tam olarak <strong>dört olası hareket türü</strong> vardır — seslerin kaynaşmasını mı yoksa bağımsız parlamasını mı onlar belirler:",
+  sec2Motions: [
+    {
+      name: "Ters hareket (Motus contrarius)",
+      desc: "Bir ses yükselirken diğeri iner. Kontrpuanın kalbidir: en yüksek bağımsızlığı ve açık ses genişliğini verir."
+    },
+    {
+      name: "Eğik hareket (Motus obliquus)",
+      desc: "Bir ses sabit kalırken diğeri hareket eder. Sakinlik, net bir referans ve etkileyici geciktirmeler (süspansiyon) için zemin hazırlar."
+    },
+    {
+      name: "Paralel hareket (Motus parallelus)",
+      desc: "İki ses aynı aralıkla aynı yöne gider. Üçlü ve altılılarda sıcak tınlar — ancak beşli ve oktavlarda sesler fazla kaynaşır."
+    },
+    {
+      name: "Benzer hareket (Motus rectus)",
+      desc: "İki ses aynı yöne gider ama aralık değişir (örn. üçlü → altılı). Ölçülü kullanıldığında dengeyi korur."
+    }
+  ],
+  sec2BtnContrary: "▶ Ters hareket (açılma ve kapanma)",
+  sec2BtnOblique: "▶ Eğik hareket (bir ses sabit)",
+  sec2BtnParallel: "▶ Paralel hareket (sıcak üçlüler)",
+  sec2BtnSimilar: "▶ Benzer hareket (aynı yön, yeni aralık)",
+
+  sec3Tag: "3. Uyum ve paralel beşli yasağı",
+  sec3Chip: "Bürokrasi değil, akustik",
+  sec3Title: "Kontrpuanda paralel beşli ve oktavlardan neden kaçınılır?",
+  sec3Lead: "Kontrpuanın ünlü kuralları kuru bir zorunluluk değil, tek bir amacı olan uygulamalı akustiktir: <strong>her sesi net ve bağımsız tutmak</strong>:",
+  sec3Items: [
+    "<strong>Tam konsonanslar (<code>1, 5, 8</code>):</strong> Ünison, beşli ve oktavın titreşim oranları o kadar basittir ki doğuşkanları neredeyse örtüşür. İki ses paralel beşli veya oktavla ilerlediğinde kulak onları kısa süreliğine tek sese birleştirir — çokseslilik bozulur!",
+    "<strong>Eksik konsonanslar (<code>3, 6</code>):</strong> Üçlüler ve altılılar kontrpuanın omurgasıdır: sıcak ve renkli tınlarken her iki sesin kimliğini korur.",
+    "<strong>Disonanslar (<code>2, 4, 7, triton</code>):</strong> Sürtünme canlılık ve ileri itki katar. Katı üslupta disonans hazırlıksız girmez; geçit sesi veya bağlı geciktirme olarak yumuşakça belirir ve yanaşık adımla çözülür.",
+    "<strong>Ritmik paylaşım ve ayrı doruklar:</strong> Üst ses uzun bir notada dinlenirken alt ses çiçek açabilir — her çizginin kendi en yüksek noktası farklı bir andadır."
+  ],
+  sec3BtnParFifths: "▶ Paralel beşliler (sesler içi boş biçimde birleşir)",
+  sec3BtnContraryThirds: "▶ Üçlü ve altılılarla ters hareket (net ve canlı)",
+
+  sec4Tag: "4. Fux’un 5 türü",
+  sec4Chip: "Gradus ad Parnassum (1725)",
+  sec4Title: "Adım adım özgür kontrpuana",
+  sec4Lead: "Besteci Johann Joseph Fux’un geliştirdiği bu eğitim sisteminden Mozart, Haydn ve Beethoven da geçti. Sakin bir temel melodi — <strong>cantus firmus</strong> — üzerine beş aşamalı düzey (<em>tür</em>) çalışılır:",
+  sec4Species: [
+    { name: "1. Tür", role: "1 : 1 • Notaya karşı nota", desc: "Cantus firmustaki her notaya tek bir konsonant nota. Ters hareket ve temiz aralık seçimini keskinleştirir." },
+    { name: "2. Tür", role: "2 : 1 • Bire karşı iki", desc: "Her temel notaya iki ikilik nota. Akıcı ritim ve zayıf vuruşta geçit disonansları ilk kez devreye girer." },
+    { name: "3. Tür", role: "4 : 1 • Bire karşı dört", desc: "Her temel notaya dört dörtlük nota. Geçit ve işleme notalarıyla canlı melodik yaylar doğar." },
+    { name: "4. Tür", role: "Senkop ve geciktirmeler", desc: "Ölçü çizgisini aşan bağlı bir konsonans kısa bir disonans sürtünmesi yaratır (örn. 7–6 veya 4–3) ve yumuşakça aşağı çözülür." },
+    { name: "5. Tür", role: "Floridus • Çiçekli üslup", desc: "Önceki dört türü özgürce birleştirerek akıcı, etkileyici bir karşı melodi kurar — gerçek müzik!" }
+  ],
+  sec4Note: "<strong>4. Tür için dinleme ipucu:</strong> Üçüncü örnekte her yeni bas notasında oluşan kısa sürtünmeye kulak ver — Palestrina ve Bach’tan modern film müziklerine kadar tüyleri diken diken eden ünlü <strong>geciktirme</strong> (<em>süspansiyon</em>) etkisi budur.",
+  sec4BtnSp1: "▶ 1. Tür (notaya karşı nota)",
+  sec4BtnSp2: "▶ 2. Tür (geçit sesleriyle 2 : 1)",
+  sec4BtnSp4: "▶ 4. Tür (senkoplu 7–6 geciktirme zinciri)",
+
+  sec5Tag: "5. Taklit, Kanon ve Füg",
+  sec5Chip: "Tek fikir, çok ses",
+  sec5Title: "Sesler birbirini taklit edip aynaladığında",
+  sec5Lead: "Kontrpuan, sesler yalnızca birbirine uymakla kalmayıp <strong>aynı müzik temasını</strong> elden ele devrettiğinde büyüleyici bir hâl alır:",
+  sec5Items: [
+    "<strong>Taklit (İmitasyon):</strong> 2. ses, 1. sesten hemen sonra aynı motifi devralır — genellikle aynı perdede, bir oktav aşağıda veya bir beşli yukarıda.",
+    "<strong>Kanon:</strong> Taklidin en katı biçimidir. Tüm sesler baştan sona aynı melodiyi zaman kaymalı olarak söyler ya da çalar („Frère Jacques“ veya Pachelbel’in Kanonu gibi).",
+    "<strong>Füg:</strong> Sanatın zirvesi (Johann Sebastian Bach’ın ustalık alanı). Bir ses temayı (<em>Dux</em>) tek başına sunar, sonraki ses beşlide yanıtlar (<em>Comes</em>), ilk ses ise karşı bir <em>kontrsuje</em> örer.",
+    "<strong>Ayna ve dönüşümler:</strong> Besteciler temayı baş aşağı çevirir (<em>çevirme / inversiyon</em> — her çıkış inişe döner), ağır çekimde uzatır (<em>büyütme</em>) veya tersten okur (<em>yengeç / retrograd</em>)."
+  ],
+  sec5BtnCanon: "▶ İki sesli kanon (zaman kaymalı taklit)",
+  sec5BtnInversion: "▶ Tema ve ters çevirme (ayna kontrpuan)",
+
+  sec6Tag: "6. Bugün kontrpuan ve dinleme pusulası",
+  sec6Chip: "Bach’tan pop ve sinemaya",
+  sec6Title: "Kontrpuanla her gün nerede karşılaşırsın — ve onu nasıl dinlersin?",
+  sec6Lead: "Kontrpuan yalnızca Barok org müziği değildir: cazdaki <strong>walking bass</strong>, Beatles’ta Paul McCartney’nin ezgisel bas yürüyüşleri, rockta atışan iki elektro gitar, pop nakaratlarındaki karşı melodiler ve film müzikleri hep aynı ilkeleri kullanır.",
+  sec6Steps: [
+    "<strong>1. Sesleri tek tek izle:</strong> Bir pasajı iki kez dinle — ilkinde içinden en üst melodiyi söyle, ikincisinde yalnızca en alttaki basa odaklan.",
+    "<strong>2. Açılma ve kapanmayı hisset:</strong> Üst çizgi yükselirken bas aşağı indiğinde ters hareketin yarattığı ferahlığı anında duyarsın.",
+    "<strong>3. Geciktirmeleri sürtünme olarak yakala:</strong> Güçlü vuruşlardaki kısa gerilim anlarının bir adım aşağıda nasıl rahatladığına dikkat et.",
+    "<strong>4. Kendi aranjmanında kullan:</strong> Ana melodi yoğunken diğer sesi sakin tut; karşı melodiyi nefes boşluklarında yanıt olarak devreye sok."
+  ],
+  sec6JumpMelody: "Melodi ve Forma Git →",
+  sec6JumpIntervals: "Aralıklara Git →",
+  sec6JumpChords: "Akorlara Git →",
+  sec6JumpArranging: "Aranjmana Git →"
+};
+
+const INTONATION_REFERENCE_COPY_TR = {
+  sec1Tag: "1. Entonasyon Nedir?",
+  sec1Chip: "Cent ve ince ayar",
+  sec1Title: "“Doğru ya da yanlış”tan fazlası — notayı tam yerinden yakalama sanatı",
+  sec1Lead: "<strong>Entonasyon</strong>, bir notayı tek başına değil müzikal bağlam içinde — temel sese, akora veya topluluğa göre — tertemiz tutturmak demektir. İnce perde sapmaları <strong>cent</strong> ile ölçülür: 100 cent bir yarım sese, 1.200 cent bir oktava eşittir.",
+  sec1LeftTitle: "Pes (alçak, − cent)",
+  sec1LeftText: "Mat, ağır ya da “sarkık” duyulur. Koro, yaylılar ve nefeslilerde genellikle nefes desteği düştüğünde veya inen cümlelerde ortaya çıkar.",
+  sec1RightTitle: "Tiz (yüksek, + cent)",
+  sec1RightText: "Sıkışık, gergin ya da keskin duyulur. Çoğunlukla fazla baskı, hava veya kas gerginliğinden kaynaklanır — özellikle tiz bölgede ve yüksek seslerde.",
+  sec1BtnFlat: "▶ Pes (−25 ct)",
+  sec1BtnClean: "▶ Temiz (0 ct)",
+  sec1BtnSharp: "▶ Tiz (+25 ct)",
+
+  sec2Tag: "2. Vurumları (Dalgalanmayı) Duymak",
+  sec2Chip: "Akustik pusula",
+  sec2Title: "Kulak akortsuzluğu neden “dalgalanma” olarak hisseder?",
+  sec2Lead: "İki ses birbirine göre azıcık akortsuz olduğunda ses dalgaları sırayla birbirini güçlendirir ve zayıflatır; buna <strong>vurum (beating)</strong> denir. Sapma büyüdükçe titreşim hızlanır. Nota temiz noktaya yaklaştıkça dalgalanma yavaşlar ve dingin bir parıltıda kaybolur.",
+  sec2Facts: [
+    {
+      name: "±30–35 ct (belirgin)",
+      desc: "Hızlı ve huzursuz titreme — duyması kolaydır, başlangıç için idealdir."
+    },
+    {
+      name: "±15–20 ct (orta)",
+      desc: "Sesin üzerinde yumuşak bir tremolo gibi net biçimde duyulan nabız."
+    },
+    {
+      name: "±5–10 ct (ince)",
+      desc: "Yavaş, sakin dalgalanma — koro, orkestra ve stüdyo için hassas bölge."
+    },
+    {
+      name: "0 ct (oturmuş)",
+      desc: "Sakin parlaklık ve açık rezonans — ses adeta “yerine oturur”."
+    }
+  ],
+  sec2BtnFast: "▶ Hızlı vurum (+30 ct)",
+  sec2BtnSlow: "▶ Yavaş dalgalanma (+10 ct)",
+  sec2BtnLocked: "▶ Yerine oturmuş (0 ct)",
+
+  sec3Tag: "3. Doğal Akort vs. Eşit Tampereman",
+  sec3Chip: "5 : 4 neden oturur?",
+  sec3Title: "Akorda “temiz” tınlamak piyanodan farklıdır",
+  sec3Lead: "Piyano, 24 tonun tamamının eşit çalışması için <strong>eşit tampereman</strong> kullanır (her yarım ses tam 100 cent). İnsan sesi, yaylılar ve nefesliler her notayı anlık ayarlayabilir; akorları doğuşkanların vurumsuz örtüştüğü <strong>doğal (saf) entonasyonla</strong> tınlatır:",
+  sec3Ratios: [
+    {
+      name: "Oktav (2 : 1)",
+      offset: "0 ct",
+      desc: "İki sistemde de birebir aynı — tamamen sakin, açık ve sürtünmesiz."
+    },
+    {
+      name: "Tam Beşli (3 : 2)",
+      offset: "+2 ct",
+      desc: "Piyanodan yalnızca 2 cent daha geniş — her topluluğun sağlam omurgası."
+    },
+    {
+      name: "Büyük Üçlü (5 : 4)",
+      offset: "−14 ct",
+      desc: "Piyanodan hissedilir derecede daha pes! Majör akorda o sıcak, ışıklı oturma hissini bu yaratır."
+    },
+    {
+      name: "Küçük Üçlü (6 : 5)",
+      offset: "+16 ct",
+      desc: "Piyanodan hissedilir derecede daha tiz — minör akorlara boğukluk yerine berrak dinginlik verir."
+    }
+  ],
+  sec3Note: "<strong>Alıştırma için önemli:</strong> Entonasyon Çalıştırıcısı’nda dem sesine veya akora göre <em>doğal akort</em> “temiz” sayılır — tıpkı koroların, yaylıların ve nefeslilerin gerçekte yaptığı gibi.",
+  sec3BtnThirdEt: "▶ Eşit tampereman büyük 3’lü (+14 ct)",
+  sec3BtnThirdJust: "▶ Doğal büyük 3’lü (5 : 4)",
+  sec3BtnChordCompare: "▶ Majör akor: eşit → doğal",
+
+  sec4Tag: "4. Bağlama Göre Entonasyon",
+  sec4Chip: "Armoni ve melodi",
+  sec4Title: "Aynı nota görevine göre farklı ince ayar ister",
+  sec4Lead: "İyi entonasyon katı değildir; müzisyenler sürekli <strong>dikey</strong> (akor) ve <strong>yatay</strong> (melodi) dinleme arasında denge kurar:",
+  sec4Items: [
+    "<strong>Akor üçlüleri (dikey):</strong> Uzun majör akorlarda büyük üçlüyü hafifçe gevşet (−14 ct), minör akorlarda küçük üçlüyü nazikçe yükselt (+16 ct); dalgalanma kaybolana kadar dinle.",
+    "<strong>Yeden sesler (yatay):</strong> Melodi içinde yeden ses (ör. Do’ya giden Si) çoğu zaman hedef sese doğru hafifçe yukarı çekilir — bu melodik çekimi güçlendirir.",
+    "<strong>Temel ses ve beşli çapa gibidir:</strong> Bas ve beşli zemini taşır. Onlar sabit durduğunda üçlüler ve altılılar neredeyse kendiliğinden yerleşir.",
+    "<strong>Gürlük ve bölge:</strong> Ses yükseldikçe veya tizlere çıkıldıkça tizleşme eğilimi artar — rahat kal ve aşağıya, basa doğru dinle."
+  ],
+  sec4BtnChordSharp: "▶ Majör akor: 3’lü tiz (+18 ct)",
+  sec4BtnChordJust: "▶ Majör akor: doğal akort",
+  sec4BtnMinorJust: "▶ Minör akor: doğal akort",
+
+  sec5Tag: "5. Pratikteki Tipik Tuzaklar",
+  sec5Chip: "Ses, yaylılar, nefesliler",
+  sec5Title: "Farklı çalgıların özellikle dikkat ettiği noktalar",
+  sec5Lead: "Her çalgının kendine özgü entonasyon eğilimleri vardır; bunları bilmek kulakla anında düzeltme yapmayı kolaylaştırır:",
+  sec5Tips: [
+    {
+      name: "Şan ve Koro",
+      desc: "İnen ezgiler ve uzun tutulan notalar pesleşmeye yatkındır; bitiş akorundaki büyük üçlüyü ise yukarı itmek yerine rahat bırakmak gerekir."
+    },
+    {
+      name: "Yaylılar (Keman, Çello …)",
+      desc: "Boş telleri saf beşli referansı olarak kullan ve pozisyon değiştirirken hedef sesi basmadan önce içinden duy."
+    },
+    {
+      name: "Nefesliler (Tahta ve Bakır)",
+      desc: "Ağızlık, hava akışı ve oda sıcaklığı belirli notaları kaydırır — dem sesiyle çalışmak otomatik dengeleme refleksi kazandırır."
+    },
+    {
+      name: "Gitar ve Perdeler",
+      desc: "Fazla bastırmak veya teli yana çekmek sesi tizleştirir; parmağı perde demirinin hemen arkasına hafif baskıyla koy."
+    }
+  ],
+
+  sec6Tag: "6. İnce Kulaklar İçin Çalışma Pusulası",
+  sec6Chip: "Pratik strateji",
+  sec6Title: "4 Adımda Güvenli Entonasyon",
+  sec6Lead: "İnce entonasyon doğuştan gelen bir mucize değil, düzenli alışkanlıktır — sabit bir referans ses üzerinde günde birkaç dakika kulağı belirgin biçimde keskinleştirir:",
+  sec6Steps: [
+    "<strong>1. Önce zeminin oturmasını bekle:</strong> Karar vermeden önce dem sesini veya akoru bir an içine al — tekil bir perde değil, sakin “yerine oturma”yı ara.",
+    "<strong>2. Hafifçe mırıldan:</strong> Emin olamadığında önce referansı, sonra hedef sesi mırıldan — beden çoğu zaman sesin yukarı mı aşağı mı gitmek istediğini hemen hisseder.",
+    "<strong>3. Kulaklık ve orta ses seviyesi:</strong> Özellikle ±5–15 cent aralığında ince vurumlar kulaklıkla telefon hoparlöründen çok daha net duyulur.",
+    "<strong>4. Dem Sesi + Çalıştırıcıyı birleştir:</strong> <em>Dem Sesi ve Referans Ton</em> aracıyla yavaş gamlar çal veya söyle, ardından <em>Entonasyon Çalıştırıcısı</em>’nda Seviye 1’den 5’e kulağını incelt."
+  ],
+  sec6JumpIntervals: "Aralıklara Git →",
+  sec6JumpVocals: "Ses ve Şan’a Git →",
+  sec6JumpPhysics: "Fizik ve Ses’e Git →",
+  sec6JumpTemperament: "Makale: Tampereman ve Koma →"
+};
+
 if (typeof registerKnowledgeBundle === "function") {
   registerKnowledgeBundle("tr", {
     data: {
@@ -5366,6 +5586,8 @@ if (typeof registerKnowledgeBundle === "function") {
       chordsReferenceCopy: CHORDS_REFERENCE_COPY_TR,
       productionReferenceCopy: PRODUCTION_REFERENCE_COPY_TR,
       melodyReferenceCopy: MELODY_REFERENCE_COPY_TR,
+      counterpointReferenceCopy: COUNTERPOINT_REFERENCE_COPY_TR,
+      intonationReferenceCopy: INTONATION_REFERENCE_COPY_TR,
       solfegeSteps: SOLFEGE_STEPS_TR,
       solfegeStepsMinor: SOLFEGE_STEPS_MINOR_TR,
       knowledgeArticles: KNOWLEDGE_ARTICLES_TR,

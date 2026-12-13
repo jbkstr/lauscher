@@ -60,6 +60,9 @@ function extractRefBodyTextForSearch(refKey) {
     if (refKey === "melody" && typeof renderMelodyReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderMelodyReferenceHTML());
     }
+    if (refKey === "counterpoint" && typeof renderCounterpointReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderCounterpointReferenceHTML());
+    }
     if (refKey === "rhythm" && typeof renderRhythmReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderRhythmReferenceHTML());
     }
@@ -74,6 +77,9 @@ function extractRefBodyTextForSearch(refKey) {
     }
     if (refKey === "sing-and-play" && typeof renderSingAndPlayReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderSingAndPlayReferenceHTML());
+    }
+    if (refKey === "intonation" && typeof renderIntonationReferenceHTML === "function") {
+      return stripKnowledgeHtmlToText(renderIntonationReferenceHTML());
     }
     if (refKey === "physics" && typeof renderPhysicsReferenceHTML === "function") {
       return stripKnowledgeHtmlToText(renderPhysicsReferenceHTML());
@@ -1097,6 +1103,66 @@ function openKnowledgeRef(refKey, options = {}) {
     container.innerHTML = `<div class="knowledge-list">${html}</div>`;
     bindKnowledgeAudioButtons(container);
 
+  } else if (refKey === "counterpoint") {
+    state.knowledgeTitle = tr("Kontrapunkt", "Counterpoint", {
+      fr: "Contrepoint",
+      es: "Contrapunto",
+      it: "Contrappunto",
+      pl: "Kontrapunkt",
+      tr: "Kontrpuan",
+      uk: "Контрапункт",
+      ur: "کاؤنٹرپوائنٹ",
+      ar: "الكونترابنط"
+    });
+    state.knowledgeSub = tr(
+      "Stimmführung, Gegenbewegung, Gattungen, Kanon & Fuge",
+      "Voice leading, contrary motion, species, canon & fugue",
+      {
+        fr: "Conduite des voix, mouvement contraire, espèces, canon & fugue",
+        es: "Conducción de voces, movimiento contrario, especies, canon y fuga",
+        it: "Condotta delle voci, moto contrario, specie, canone e fuga",
+        pl: "Prowadzenie głosów, ruch przeciwny, gatunki, kanon i fuga",
+        tr: "Ses yürüyüşü, ters hareket, türler, kanon ve füg",
+        uk: "Голосоведення, протилежний рух, види, канон і фуга",
+        ur: "آوازوں کی ہم آہنگی، مخالف حرکت، اقسام، کینن اور فیوگ",
+        ar: "قيادة الأصوات، الحركة العكسية، الأنواع، الكانون والفوجا"
+      }
+    );
+
+    const html = typeof renderCounterpointReferenceHTML === "function" ? renderCounterpointReferenceHTML() : "";
+    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+    bindKnowledgeAudioButtons(container);
+
+  } else if (refKey === "intonation") {
+    state.knowledgeTitle = tr("Intonation", "Intonation", {
+      fr: "Intonation",
+      es: "Entonación",
+      it: "Intonazione",
+      pl: "Intonacja",
+      tr: "Entonasyon",
+      uk: "Інтонація",
+      ur: "انٹونیشن (سُر کی صفائی)",
+      ar: "التنغيم وضبط الطبقة"
+    });
+    state.knowledgeSub = tr(
+      "Cent, Schwebungen, reine Stimmung & sauberes Zusammenspiel",
+      "Cents, beating, just intonation & tuning in ensembles",
+      {
+        fr: "Cents, battements, intonation juste & jeu d’ensemble",
+        es: "Cents, batimientos, afinación justa y precisión en conjunto",
+        it: "Cent, battimenti, intonazione giusta e precisione d’insieme",
+        pl: "Centy, dudnienia, strój czysty i precyzja w zespole",
+        tr: "Cent, vurumlar, doğal akort ve toplulukta temiz entonasyon",
+        uk: "Центи, биття, чистий стрій і точність в ансамблі",
+        ur: "سینٹس، دھڑکنیں، خالص سُر اور گروپ میں درست ادائیگی",
+        ar: "السنت، النبضات، الضبط الخالص والدقة في العزف الجماعي"
+      }
+    );
+
+    const html = typeof renderIntonationReferenceHTML === "function" ? renderIntonationReferenceHTML() : "";
+    container.innerHTML = `<div class="knowledge-list">${html}</div>`;
+    bindKnowledgeAudioButtons(container);
+
   } else if (refKey === "production") {
     state.knowledgeTitle = tr("Produktion & Mixing", "Production & Mixing", {
       fr: "Production & Mixage",
@@ -1692,6 +1758,258 @@ function bindKnowledgeAudioButtons(rootEl) {
           { ms: 3340, notes: ["C4", "E4", "G4"], dur: 1.2, bass: "C3", mode: "cadence" },
           { ms: 3340, notes: ["C5"], dur: 1.15 }
         ]);
+      }
+    });
+  });
+
+  // Kontrapunkt- & Stimmführungs-Hörbeispiele im Wissensmodul Kontrapunkt
+  rootEl.querySelectorAll("[data-play-counterpoint-demo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+      audioEngine.stopPlayback();
+      const kind = btn.dataset.playCounterpointDemo;
+      const currentId = audioEngine.playbackId;
+      const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+
+      const playSteps = (steps) => {
+        steps.forEach(s => {
+          audioEngine.registerTimer(() => {
+            if (audioEngine.playbackId !== currentId) return;
+            audioEngine.playStep(s.notes, s.dur, s.bass || null, s.mode || "interval", {
+              atTime: baseAt + s.ms / 1000,
+              legato: s.mode === "cadence" ? "chord" : "melody"
+            });
+          }, Math.max(0, s.ms - 85));
+        });
+      };
+
+      if (kind === "homophony") {
+        // Homophonie: Eine Melodie oben über ruhigen Akkordblöcken
+        playSteps([
+          { ms: 0,    notes: ["C4", "E4", "G4"], dur: 0.92, bass: "C3", mode: "cadence" },
+          { ms: 0,    notes: ["E5"], dur: 0.45 },
+          { ms: 480,  notes: ["F5"], dur: 0.45 },
+          { ms: 960,  notes: ["G3", "B3", "D4"], dur: 0.92, bass: "G2", mode: "cadence" },
+          { ms: 960,  notes: ["G5"], dur: 0.45 },
+          { ms: 1440, notes: ["D5"], dur: 0.45 },
+          { ms: 1920, notes: ["C4", "E4", "G4"], dur: 0.92, bass: "C3", mode: "cadence" },
+          { ms: 1920, notes: ["E5"], dur: 0.45 },
+          { ms: 2400, notes: ["D5"], dur: 0.45 },
+          { ms: 2880, notes: ["C4", "E4", "G4"], dur: 1.25, bass: "C3", mode: "cadence" },
+          { ms: 2880, notes: ["C5"], dur: 1.2 }
+        ]);
+      } else if (kind === "polyphony") {
+        // Kontrapunkt: Zwei rhythmisch & melodisch eigenständige Stimmen im Dialog (mit Clausula vera)
+        playSteps([
+          { ms: 0,    notes: ["C4"], dur: 0.74 },
+          { ms: 0,    notes: ["E5"], dur: 0.36 },
+          { ms: 380,  notes: ["G5"], dur: 0.36 },
+          { ms: 760,  notes: ["D4"], dur: 0.36 },
+          { ms: 760,  notes: ["F5"], dur: 0.74 },
+          { ms: 1140, notes: ["A3"], dur: 0.36 },
+          { ms: 1520, notes: ["B3"], dur: 0.74 },
+          { ms: 1520, notes: ["D5"], dur: 0.36 },
+          { ms: 1900, notes: ["G5"], dur: 0.36 },
+          { ms: 2280, notes: ["C4"], dur: 0.36 },
+          { ms: 2280, notes: ["E5"], dur: 0.36 },
+          { ms: 2660, notes: ["D4"], dur: 0.36 },
+          { ms: 2660, notes: ["B4"], dur: 0.36 },
+          { ms: 3040, notes: ["C4", "C5"], dur: 1.2 }
+        ]);
+      } else if (kind === "motion-contrary") {
+        // Gegenbewegung: Stimmen fächern auseinander und schließen sich wieder
+        playSteps([
+          { ms: 0,    notes: ["E4", "C5"], dur: 0.6 },
+          { ms: 620,  notes: ["D4", "D5"], dur: 0.6 },
+          { ms: 1240, notes: ["C4", "E5"], dur: 0.6 },
+          { ms: 1860, notes: ["D4", "D5"], dur: 0.6 },
+          { ms: 2480, notes: ["E4", "C5"], dur: 1.05 }
+        ]);
+      } else if (kind === "motion-oblique") {
+        // Seitenbewegung: Untere Stimme ruht auf C4, obere bewegt sich frei darüber
+        playSteps([
+          { ms: 0,    notes: ["C4"], dur: 3.15 },
+          { ms: 0,    notes: ["E4"], dur: 0.56 },
+          { ms: 580,  notes: ["G4"], dur: 0.56 },
+          { ms: 1160, notes: ["A4"], dur: 0.56 },
+          { ms: 1740, notes: ["G4"], dur: 0.56 },
+          { ms: 2320, notes: ["E4"], dur: 0.95 }
+        ]);
+      } else if (kind === "motion-parallel") {
+        // Parallelbewegung: Warme Terzen laufen im gleichen Abstand
+        playSteps([
+          { ms: 0,    notes: ["C4", "E4"], dur: 0.5 },
+          { ms: 520,  notes: ["D4", "F4"], dur: 0.5 },
+          { ms: 1040, notes: ["E4", "G4"], dur: 0.5 },
+          { ms: 1560, notes: ["F4", "A4"], dur: 0.5 },
+          { ms: 2080, notes: ["E4", "G4"], dur: 0.5 },
+          { ms: 2600, notes: ["D4", "F4"], dur: 0.5 },
+          { ms: 3120, notes: ["C4", "E4"], dur: 1.0 }
+        ]);
+      } else if (kind === "motion-similar") {
+        // Gerade Bewegung: Beide Stimmen in gleicher Richtung, aber wechselndes Intervall (Terz <-> Sexte)
+        playSteps([
+          { ms: 0,    notes: ["C4", "E4"], dur: 0.64 },
+          { ms: 660,  notes: ["D4", "B4"], dur: 0.64 },
+          { ms: 1320, notes: ["C4", "E4"], dur: 0.64 },
+          { ms: 1980, notes: ["E4", "C5"], dur: 0.64 },
+          { ms: 2640, notes: ["C4", "E4"], dur: 1.05 }
+        ]);
+      } else if (kind === "parallel-fifths") {
+        // Parallele Quinten: Stimmen verschmelzen akustisch zu einem Block
+        playSteps([
+          { ms: 0,    notes: ["C4", "G4"], dur: 0.5 },
+          { ms: 520,  notes: ["D4", "A4"], dur: 0.5 },
+          { ms: 1040, notes: ["E4", "B4"], dur: 0.5 },
+          { ms: 1560, notes: ["F4", "C5"], dur: 0.5 },
+          { ms: 2080, notes: ["E4", "B4"], dur: 0.5 },
+          { ms: 2600, notes: ["D4", "A4"], dur: 0.5 },
+          { ms: 3120, notes: ["C4", "G4"], dur: 1.0 }
+        ]);
+      } else if (kind === "contrary-thirds") {
+        // Kontrast über derselben Unterstimme: Gegenbewegung, Terzen & Sexten halten beide Linien klar
+        playSteps([
+          { ms: 0,    notes: ["C4", "G4"], dur: 0.5 },
+          { ms: 520,  notes: ["D4", "F4"], dur: 0.5 },
+          { ms: 1040, notes: ["E4", "G4"], dur: 0.5 },
+          { ms: 1560, notes: ["F4", "A4"], dur: 0.5 },
+          { ms: 2080, notes: ["E4", "C5"], dur: 0.5 },
+          { ms: 2600, notes: ["D4", "B4"], dur: 0.5 },
+          { ms: 3120, notes: ["C4", "C5"], dur: 1.05 }
+        ]);
+      } else if (kind === "species-1") {
+        // 1. Gattung (1:1) über Cantus firmus C-D-E-F-D-C
+        playSteps([
+          { ms: 0,    notes: ["C4", "G4"], dur: 0.78 },
+          { ms: 820,  notes: ["D4", "F4"], dur: 0.78 },
+          { ms: 1640, notes: ["E4", "G4"], dur: 0.78 },
+          { ms: 2460, notes: ["F4", "A4"], dur: 0.78 },
+          { ms: 3280, notes: ["D4", "B4"], dur: 0.78 },
+          { ms: 4100, notes: ["C4", "C5"], dur: 1.15 }
+        ]);
+      } else if (kind === "species-2") {
+        // 2. Gattung (2:1 mit Durchgangstönen) über demselben Cantus firmus C-D-E-F-D-C
+        playSteps([
+          { ms: 0,    notes: ["C4"], dur: 0.8 },
+          { ms: 0,    notes: ["C5"], dur: 0.39 },
+          { ms: 410,  notes: ["B4"], dur: 0.39 },
+          { ms: 820,  notes: ["D4"], dur: 0.8 },
+          { ms: 820,  notes: ["A4"], dur: 0.39 },
+          { ms: 1230, notes: ["B4"], dur: 0.39 },
+          { ms: 1640, notes: ["E4"], dur: 0.8 },
+          { ms: 1640, notes: ["C5"], dur: 0.39 },
+          { ms: 2050, notes: ["B4"], dur: 0.39 },
+          { ms: 2460, notes: ["F4"], dur: 0.8 },
+          { ms: 2460, notes: ["A4"], dur: 0.39 },
+          { ms: 2870, notes: ["G4"], dur: 0.39 },
+          { ms: 3280, notes: ["D4"], dur: 0.8 },
+          { ms: 3280, notes: ["F4"], dur: 0.39 },
+          { ms: 3690, notes: ["B4"], dur: 0.39 },
+          { ms: 4100, notes: ["C4", "C5"], dur: 1.15 }
+        ]);
+      } else if (kind === "species-4") {
+        // 4. Gattung: Klassische 7-6-Vorhaltskette (Synkopen) über absteigendem Bass G3-F3-E3-D3-C3
+        playSteps([
+          { ms: 0,    notes: ["G3"], dur: 0.88 },
+          { ms: 0,    notes: ["G4"], dur: 0.42 },
+          { ms: 450,  notes: ["E4"], dur: 0.88 }, // vorbereitet (M6), hängt in Takt 2 als M7-Vorhalt!
+          { ms: 900,  notes: ["F3"], dur: 0.88 },
+          { ms: 1350, notes: ["D4"], dur: 0.88 }, // löst auf (M6), hängt in Takt 3 als m7-Vorhalt!
+          { ms: 1800, notes: ["E3"], dur: 0.88 },
+          { ms: 2250, notes: ["C4"], dur: 0.88 }, // löst auf (m6), hängt in Takt 4 als m7-Vorhalt!
+          { ms: 2700, notes: ["D3"], dur: 0.88 },
+          { ms: 3150, notes: ["B3"], dur: 0.44 }, // löst in Leitton (M6) auf
+          { ms: 3600, notes: ["C3", "C4"], dur: 1.25 }
+        ]);
+      } else if (kind === "canon") {
+        // Zweistimmiger Kanon in der Oktave (Stimme 2 folgt nach 4 Schlägen exakt)
+        playSteps([
+          { ms: 0,    notes: ["C5"], dur: 0.34 },
+          { ms: 360,  notes: ["D5"], dur: 0.34 },
+          { ms: 720,  notes: ["E5"], dur: 0.34 },
+          { ms: 1080, notes: ["C5"], dur: 0.34 },
+          // Einsatz Stimme 2 auf C4
+          { ms: 1440, notes: ["C4", "E5"], dur: 0.34 },
+          { ms: 1800, notes: ["D4", "F5"], dur: 0.34 },
+          { ms: 2160, notes: ["E4"], dur: 0.34 },
+          { ms: 2160, notes: ["G5"], dur: 0.7 },
+          { ms: 2520, notes: ["C4"], dur: 0.34 },
+          { ms: 2880, notes: ["E4", "C5"], dur: 0.34 },
+          { ms: 3240, notes: ["F4", "D5"], dur: 0.34 },
+          { ms: 3600, notes: ["G4"], dur: 0.7 },
+          { ms: 3600, notes: ["D5"], dur: 0.34 },
+          { ms: 3960, notes: ["B4"], dur: 0.34 },
+          { ms: 4320, notes: ["C4", "C5"], dur: 1.15 }
+        ]);
+      } else if (kind === "inversion") {
+        // Thema allein (C4-E4-D4-F4-E4-C4), dann zusammen mit seiner exakten Spiegelung (G5-E5-F5-D5-E5-G5)
+        playSteps([
+          { ms: 0,    notes: ["C4"], dur: 0.28 },
+          { ms: 300,  notes: ["E4"], dur: 0.28 },
+          { ms: 600,  notes: ["D4"], dur: 0.28 },
+          { ms: 900,  notes: ["F4"], dur: 0.28 },
+          { ms: 1200, notes: ["E4"], dur: 0.28 },
+          { ms: 1500, notes: ["C4"], dur: 0.45 },
+          // Jetzt Original + exaktes Spiegelbild gleichzeitig im Kontrapunkt:
+          { ms: 2250, notes: ["C4", "G5"], dur: 0.38 },
+          { ms: 2650, notes: ["E4", "E5"], dur: 0.38 },
+          { ms: 3050, notes: ["D4", "F5"], dur: 0.38 },
+          { ms: 3450, notes: ["F4", "D5"], dur: 0.38 },
+          { ms: 3850, notes: ["E4", "E5"], dur: 0.38 },
+          { ms: 4250, notes: ["C4", "G5"], dur: 1.05 }
+        ]);
+      }
+    });
+  });
+
+  // Intonations-Hörbeispiele im Wissensmodul Intonation (exakte Frequenzen ohne Chorus)
+  rootEl.querySelectorAll("[data-play-intonation-demo]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      if (typeof stopRhythmWheel === "function") stopRhythmWheel();
+      audioEngine.stopPlayback();
+      const kind = btn.dataset.playIntonationDemo;
+      const currentId = audioEngine.playbackId;
+      // Bezugs-Grundton C3 nach aktuellem Kammerton (Standard A4 = 440 Hz → C3 ≈ 130,81 Hz)
+      const a4 = typeof getIntonationA4Hz === "function" ? getIntonationA4Hz() : 440;
+      const root = a4 * Math.pow(2, (48 - 69) / 12);
+      const oct = root * 2;
+      const fifth = root * 1.5;
+      const drone = [root, fifth, oct];
+      const shift = (hz, cents) => hz * Math.pow(2, cents / 1200);
+
+      if (kind === "flat-25") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct, -25), refDurSec: 2.7, targetDelaySec: 0.45, targetDurSec: 2.0 });
+      } else if (kind === "clean-unison") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct, refDurSec: 2.7, targetDelaySec: 0.45, targetDurSec: 2.0 });
+      } else if (kind === "sharp-25") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct, 25), refDurSec: 2.7, targetDelaySec: 0.45, targetDurSec: 2.0 });
+      } else if (kind === "beat-30") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct * 1.5, 30), refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
+      } else if (kind === "beat-10") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct * 1.5, 10), refDurSec: 3.1, targetDelaySec: 0.35, targetDurSec: 2.5 });
+      } else if (kind === "beat-0") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct * 1.5, refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
+      } else if (kind === "m3-et") {
+        audioEngine.playIntonationCue({ refFreqs: [root, oct], targetHz: oct * Math.pow(2, 4 / 12), refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
+      } else if (kind === "m3-just") {
+        audioEngine.playIntonationCue({ refFreqs: [root, oct], targetHz: oct * (5 / 4), refDurSec: 2.8, targetDelaySec: 0.35, targetDurSec: 2.2 });
+      } else if (kind === "chord-compare") {
+        // Erst gleichstufiger Dur-Akkord (Terz +13,7 ct), dann rein gestimmter Dur-Akkord (5:4)
+        const etChord = [root, root * Math.pow(2, 7 / 12), oct, oct * Math.pow(2, 4 / 12)];
+        const justChord = [root, fifth, oct, oct * (5 / 4)];
+        audioEngine.playIntonationCue({ refFreqs: etChord, refDurSec: 1.9 });
+        audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== currentId) return;
+          audioEngine.playIntonationCue({ refFreqs: justChord, refDurSec: 2.3 });
+        }, 2150);
+      } else if (kind === "chord-sharp") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: shift(oct * (5 / 4), 18), refDurSec: 2.8, targetDelaySec: 0.4, targetDurSec: 2.1 });
+      } else if (kind === "chord-just") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct * (5 / 4), refDurSec: 2.8, targetDelaySec: 0.4, targetDurSec: 2.1 });
+      } else if (kind === "minor-chord-just") {
+        audioEngine.playIntonationCue({ refFreqs: drone, targetHz: oct * (6 / 5), refDurSec: 2.8, targetDelaySec: 0.4, targetDurSec: 2.1 });
       }
     });
   });

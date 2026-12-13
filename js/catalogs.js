@@ -154,20 +154,20 @@ function loadMascotHdBundle() {
 function refreshVisibleHdMascots() {
   if (typeof document === "undefined") return;
   const specs = [
-    { id: "heroMascotSvg", slot: "hero", mood: "idle", showAccessory: true },
-    { id: "spaceMascotSvg", slot: "space", mood: "idle", showAccessory: true },
-    { id: "stageMascotWrap", slot: "stage", mood: "idle", showAccessory: false },
-    { id: "warmupMascotWrap", slot: "warmup", mood: "idle", showAccessory: false },
-    { id: "breakReminderMascot", slot: "break", mood: "break", showAccessory: true },
-    { id: "welcomeGreetMascot", slot: "welcomeGreet", mood: "happy", showAccessory: false },
-    { id: "dailyRoundMascot", slot: "dailyRound", mood: "idle", showAccessory: false },
-    { id: "homeworkStartMascot", slot: "homework", mood: "happy", showAccessory: false }
+    { id: "heroMascotSvg", slot: "hero", mood: "idle" },
+    { id: "spaceMascotSvg", slot: "space", mood: "idle" },
+    { id: "stageMascotWrap", slot: "stage", mood: "idle" },
+    { id: "warmupMascotWrap", slot: "warmup", mood: "idle" },
+    { id: "breakReminderMascot", slot: "break", mood: "break" },
+    { id: "welcomeGreetMascot", slot: "welcomeGreet", mood: "happy" },
+    { id: "dailyRoundMascot", slot: "dailyRound", mood: "idle" },
+    { id: "homeworkStartMascot", slot: "homework", mood: "happy" }
   ];
-  specs.forEach(({ id, slot, mood, showAccessory }) => {
+  specs.forEach(({ id, slot, mood }) => {
     const el = document.getElementById(id);
     if (!el || !el.innerHTML.trim()) return;
     const curMood = el.querySelector?.("svg[data-mascot-mood]")?.getAttribute("data-mascot-mood") || mood;
-    rotateMascotSlot(el, curMood, showAccessory, { slot, forceRotate: true, animate: true });
+    rotateMascotSlot(el, curMood, { slot, forceRotate: true, animate: true });
   });
 }
 
@@ -252,22 +252,22 @@ function refreshAllVisibleMascotsForTheme(force = false) {
   if (typeof document === "undefined") return;
 
   const slotSpecs = [
-    { id: "heroMascotSvg", slot: "hero", defaultMood: "idle", showAccessory: true },
-    { id: "spaceMascotSvg", slot: "space", defaultMood: "idle", showAccessory: true },
-    { id: "stageMascotWrap", slot: "stage", defaultMood: "idle", showAccessory: false },
-    { id: "warmupMascotWrap", slot: "warmup", defaultMood: "idle", showAccessory: false },
-    { id: "breakReminderMascot", slot: "break", defaultMood: "break", showAccessory: true },
-    { id: "welcomeGreetMascot", slot: "welcomeGreet", defaultMood: "happy", showAccessory: false },
-    { id: "dailyRoundMascot", slot: "dailyRound", defaultMood: "idle", showAccessory: false },
-    { id: "homeworkStartMascot", slot: "homework", defaultMood: "happy", showAccessory: false }
+    { id: "heroMascotSvg", slot: "hero", defaultMood: "idle" },
+    { id: "spaceMascotSvg", slot: "space", defaultMood: "idle" },
+    { id: "stageMascotWrap", slot: "stage", defaultMood: "idle" },
+    { id: "warmupMascotWrap", slot: "warmup", defaultMood: "idle" },
+    { id: "breakReminderMascot", slot: "break", defaultMood: "break" },
+    { id: "welcomeGreetMascot", slot: "welcomeGreet", defaultMood: "happy" },
+    { id: "dailyRoundMascot", slot: "dailyRound", defaultMood: "idle" },
+    { id: "homeworkStartMascot", slot: "homework", defaultMood: "happy" }
   ];
 
-  slotSpecs.forEach(({ id, slot, defaultMood, showAccessory }) => {
+  slotSpecs.forEach(({ id, slot, defaultMood }) => {
     const el = document.getElementById(id);
     if (!el || !el.innerHTML.trim()) return;
     const curSvg = typeof el.querySelector === "function" ? el.querySelector("svg[data-mascot-mood]") : null;
     const mood = curSvg?.getAttribute("data-mascot-mood") || defaultMood;
-    rotateMascotSlot(el, mood, showAccessory, { slot, forceRotate: true, animate: true });
+    rotateMascotSlot(el, mood, { slot, forceRotate: true, animate: true });
   });
 
   // Großer Lauschebär auf der ersten Seite des Willkommens-Assistenten (Startbildschirm-Posen)
@@ -278,12 +278,12 @@ function refreshAllVisibleMascotsForTheme(force = false) {
 // Größe der Maskottchen-Slots, falls sie beim Einsetzen noch nicht gelayoutet sind (Ansicht noch verborgen)
 const MASCOT_FX_FALLBACK_SIZES = Object.freeze({ hero: 92, stage: 64, warmup: 64 });
 
-function rotateMascotSlot(elOrId, mood = "idle", showAccessory = false, options = null) {
+function rotateMascotSlot(elOrId, mood = "idle", options = null) {
   const el = typeof elOrId === "string" ? document.getElementById(elOrId) : elOrId;
   if (!el) return false;
   const slotName = options?.slot || (typeof elOrId === "string" ? elOrId : null);
   const prevUri = slotName ? _mascotRotationState.slots[slotName]?.uri : null;
-  const html = getMascotSVG(mood, showAccessory, { ...(options || {}), slot: slotName });
+  const html = getMascotSVG(mood, { ...(options || {}), slot: slotName });
   const nextUri = slotName ? _mascotRotationState.slots[slotName]?.uri : null;
   const changed = !prevUri || prevUri !== nextUri || !el.innerHTML;
   if (changed) {
@@ -312,7 +312,7 @@ function startMascotAmbientRotation() {
 
     const breakModal = document.getElementById("breakReminderBackdrop");
     if (breakModal && !breakModal.classList.contains("modal-hidden")) {
-      rotateMascotSlot("breakReminderMascot", "break", true, { slot: "break", forceRotate: true });
+      rotateMascotSlot("breakReminderMascot", "break", { slot: "break", forceRotate: true });
       return;
     }
 
@@ -321,104 +321,11 @@ function startMascotAmbientRotation() {
 
     if (state.currentView === "home") {
       const homeMood = Math.random() < 0.22 ? (Math.random() < 0.5 ? "listening" : "happy") : "idle";
-      rotateMascotSlot("heroMascotSvg", homeMood, true, { slot: "hero", forceRotate: true });
+      rotateMascotSlot("heroMascotSvg", homeMood, { slot: "hero", forceRotate: true });
     } else if (state.currentView === "space") {
-      rotateMascotSlot("spaceMascotSvg", "idle", true, { slot: "space", forceRotate: true });
+      rotateMascotSlot("spaceMascotSvg", "idle", { slot: "space", forceRotate: true });
     }
   }, 15000);
-}
-
-// Lauscher-Looks (Accessoires) sind vorerst ausgeblendet. Code, Optionen und die im Profil
-// gespeicherte Auswahl (companionAccessories) bleiben erhalten – Pläne siehe docs/ideas.md.
-const MASCOT_LOOKS_ENABLED = false;
-
-function getMascotAccessorySVG(activeAccessories = []) {
-  const hasAcc = (key) => activeAccessories.includes(key);
-  let accessoryMarkup = "";
-  if (hasAcc("headphones")) {
-    accessoryMarkup += `
-      <g data-acc="headphones">
-        <path d="M15.2 13.8 C20.2 1.4, 45.8 5.2, 48.2 20.6" stroke="var(--sage-strong)" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M21.8 7.6 C26.8 4.8, 38.2 6.8, 43.2 11.0" stroke="var(--sage-soft)" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-        <g transform="translate(15.4 14.0) rotate(-26)">
-          <rect x="-4.2" y="-5.8" width="7.4" height="11.6" rx="3.7" fill="var(--sage-strong)"/>
-          <rect x="-3.2" y="-4.5" width="5.0" height="9.0" rx="2.5" fill="#41495E"/>
-        </g>
-        <g transform="translate(48.2 20.6) rotate(24)">
-          <rect x="-3.2" y="-5.8" width="7.4" height="11.6" rx="3.7" fill="var(--sage-strong)"/>
-          <rect x="-1.8" y="-4.5" width="5.0" height="9.0" rx="2.5" fill="#41495E"/>
-        </g>
-      </g>
-    `;
-  }
-  if (hasAcc("beret")) {
-    accessoryMarkup += `
-      <g transform="translate(31.8 12.8) rotate(9.5)">
-        <path d="M-0.4 -5.0 Q0.3 -7.2 1.6 -7.2" stroke="#41495E" stroke-width="1.45" stroke-linecap="round" fill="none"/>
-        <path d="M-11.4 2.2 C-11.6 -3.6, -5.5 -5.4, 0.6 -5.0 C7.0 -4.6, 12.0 -2.0, 11.4 1.9 Q0 0.6 -11.4 2.2 Z" fill="var(--lilac-strong)" stroke="#41495E" stroke-width="1.05" stroke-linejoin="round"/>
-        <path d="M-10.0 2.0 Q0 0.5 10.0 1.8" stroke="var(--lilac)" stroke-width="1.45" stroke-linecap="round" fill="none"/>
-      </g>
-    `;
-  }
-  if (hasAcc("sunglasses")) {
-    accessoryMarkup += `
-      <g transform="translate(26.45 28.5) rotate(7.8)">
-        <path d="M-16.8 -0.4 L-13.0 -0.8 M13.0 -0.8 L16.8 -0.2" stroke="#1E2536" stroke-width="1.35" stroke-linecap="round"/>
-        <rect x="-13.1" y="-4.2" width="11.5" height="8.2" rx="4.1" fill="#23263A" stroke="#EC985C" stroke-width="1.3"/>
-        <rect x="1.6" y="-4.2" width="11.5" height="8.2" rx="4.1" fill="#23263A" stroke="#EC985C" stroke-width="1.3"/>
-        <path d="M-1.6 -1.2 Q0 -2.6 1.6 -1.2" stroke="#EC985C" stroke-width="1.45" stroke-linecap="round" fill="none"/>
-        <path d="M-10.8 -2.0 L-8.0 1.6 M3.9 -2.0 L6.7 1.6" stroke="#FFFFFF" stroke-width="1.05" stroke-linecap="round" opacity="0.55"/>
-      </g>
-    `;
-  }
-  if (hasAcc("bowtie")) {
-    accessoryMarkup += `
-      <g transform="translate(29.2 47.6) rotate(5)">
-        <path d="M-7.2 -3.2 L-0.6 0 L-7.2 3.2 Q-8.8 0 -7.2 -3.2 Z" fill="var(--peach-strong)" stroke="#1E2536" stroke-width="1.1" stroke-linejoin="round"/>
-        <path d="M7.2 -3.2 L0.6 0 L7.2 3.2 Q8.8 0 7.2 -3.2 Z" fill="var(--peach-strong)" stroke="#1E2536" stroke-width="1.1" stroke-linejoin="round"/>
-        <rect x="-1.8" y="-2.1" width="3.6" height="4.2" rx="1.4" fill="var(--peach)" stroke="#1E2536" stroke-width="1.1"/>
-      </g>
-    `;
-  }
-  if (hasAcc("mic")) {
-    accessoryMarkup += `
-      <g>
-        <rect x="4.3" y="40.5" width="6.6" height="9.6" rx="3.3" fill="#D8DCE6" stroke="#1E2536" stroke-width="1.25"/>
-        <path d="M5.2 44.0 H10.0 M5.2 46.8 H10.0" stroke="#41495E" stroke-width="1.05" stroke-linecap="round"/>
-        <path d="M2.8 47.0 C2.8 52.0, 12.4 52.0, 12.4 47.0" stroke="#1E2536" stroke-width="1.3" stroke-linecap="round" fill="none"/>
-        <path d="M7.6 51.0 V58.0 M4.6 58.0 H10.6" stroke="#1E2536" stroke-width="1.45" stroke-linecap="round"/>
-      </g>
-    `;
-  }
-  if (hasAcc("coffee")) {
-    accessoryMarkup += `
-      <g>
-        <path d="M47.5 47.0 H56.5 V53.5 C56.5 56.2 54.6 57.5 52.0 57.5 C49.4 57.5 47.5 56.2 47.5 53.5 Z" fill="var(--peach)" stroke="var(--peach-strong)" stroke-width="1.4" stroke-linejoin="round"/>
-        <path d="M56.5 49.0 C59.5 49.0 59.5 53.8 56.5 53.8" stroke="var(--peach-strong)" stroke-width="1.4" stroke-linecap="round" fill="none"/>
-        <path d="M50.0 44.2 Q49.0 41.8 51.0 39.8 M53.8 44.2 Q52.8 41.8 54.8 39.8" stroke="#41495E" stroke-width="1.2" stroke-linecap="round" fill="none"/>
-      </g>
-    `;
-  }
-  if (hasAcc("notes")) {
-    accessoryMarkup += `
-      <g>
-        <ellipse cx="53.7" cy="11.7" rx="2.1" ry="1.7" fill="var(--lilac-strong)"/>
-        <ellipse cx="59.7" cy="9.9" rx="2.1" ry="1.7" fill="var(--lilac-strong)"/>
-        <path d="M55.4 11.4 V3.8 L61.4 2.2 V9.6" stroke="var(--lilac-strong)" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-      </g>
-    `;
-  }
-  if (hasAcc("sparkles")) {
-    accessoryMarkup += `
-      <g>
-        <path d="M7.2 6.4 Q8.1 9.3 11.0 10.2 Q8.1 11.1 7.2 14.0 Q6.3 11.1 3.4 10.2 Q6.3 9.3 7.2 6.4 Z" fill="#F2B705"/>
-        <path d="M13.8 2.5 Q14.4 4.2 16.1 4.8 Q14.4 5.4 13.8 7.1 Q13.2 5.4 11.5 4.8 Q13.2 4.2 13.8 2.5 Z" fill="var(--peach-strong)"/>
-        <path d="M56.5 18.1 Q57.3 20.7 59.9 21.5 Q57.3 22.3 56.5 24.9 Q55.7 22.3 53.1 21.5 Q55.7 20.7 56.5 18.1 Z" fill="#F2B705"/>
-        <path d="M53.5 8.8 Q54.0 10.5 55.7 11.0 Q54.0 11.5 53.5 13.2 Q53.0 11.5 51.3 11.0 Q53.0 10.5 53.5 8.8 Z" fill="var(--peach-strong)"/>
-      </g>
-    `;
-  }
-  return accessoryMarkup;
 }
 
 // Großer, freigestellter Lauschebär wie im Startbildschirm: lauschende Posen in 576 px aus
@@ -467,11 +374,7 @@ function hydrateMascotStaticSlots() {
   }
 }
 
-function getMascotSVG(mood = "idle", showAccessory = false, options = null) {
-  const activeAccessories = MASCOT_LOOKS_ENABLED && showAccessory && typeof state !== "undefined" && state?.profile
-    ? getResolvedProfileAccessories(state.profile)
-    : [];
-  const accessoryMarkup = getMascotAccessorySVG(activeAccessories);
+function getMascotSVG(mood = "idle", options = null) {
   const artUri = getMascotAssetUri(mood, options);
 
   // Stimmungszeichen (Bögen, Frage-Haken) liegen nicht im Bild, sondern in einer eigenen Ebene
@@ -480,7 +383,6 @@ function getMascotSVG(mood = "idle", showAccessory = false, options = null) {
     return `
       <svg width="58" height="58" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" data-mascot-mood="${escapeHtml(mood)}">
         <image href="${artUri}" x="2" y="2" width="60" height="60" preserveAspectRatio="xMidYMid meet"/>
-        ${accessoryMarkup}
       </svg>
     `;
   }
@@ -508,7 +410,6 @@ function getMascotSVG(mood = "idle", showAccessory = false, options = null) {
       <ellipse cx="41.6" cy="30.6" rx="7.2" ry="5.5" transform="rotate(10 41.6 30.6)" fill="#41495E"/>
       <ellipse cx="32" cy="37.4" rx="6.4" ry="5.0" fill="#F6F4EE"/>
       <ellipse cx="32" cy="34.6" rx="2.7" ry="1.95" fill="#1E2536"/>
-      ${accessoryMarkup}
     </svg>
   `;
 }
@@ -1530,17 +1431,6 @@ function getFocusedHomeCategories(profile = state?.profile) {
   });
   return cats;
 }
-const PROFILE_ACCESSORY_OPTIONS = [
-  { key: "headphones", label: "Kopfhörer" },
-  { key: "sunglasses", label: "Sonnenbrille" },
-  { key: "beret",      label: "Jazz-Barett" },
-  { key: "bowtie",     label: "Konzert-Fliege" },
-  { key: "mic",        label: "Studio-Mikro" },
-  { key: "coffee",     label: "Kaffeepause" },
-  { key: "notes",      label: "Noten-Flair" },
-  { key: "sparkles",   label: "Sternen-Glanz" }
-];
-const PROFILE_ACCESSORY_NONE_KEY = "none";
 
 function normalizeProfileFocuses(rawFocuses, fallbackFocus) {
   const validKeys = Object.keys(PROFILE_FOCUS_OPTIONS);
@@ -1578,48 +1468,6 @@ function toggleProfileFocusValue(currentList, nextKey) {
   return next.length > 0 ? next : ["allround"];
 }
 
-function normalizeProfileAccessories(rawAccessories, fallbackAccessory) {
-  const validOrder = PROFILE_ACCESSORY_OPTIONS.map(a => a.key);
-  if (Array.isArray(rawAccessories)) {
-    const set = new Set(rawAccessories.filter(k => validOrder.includes(k)));
-    return validOrder.filter(k => set.has(k));
-  }
-  if (fallbackAccessory === PROFILE_ACCESSORY_NONE_KEY) {
-    return [];
-  }
-  if (typeof fallbackAccessory === "string" && validOrder.includes(fallbackAccessory)) {
-    return [fallbackAccessory];
-  }
-  return [];
-}
-
-function getResolvedProfileAccessories(profile = state?.profile) {
-  if (!profile) return [];
-  const validOrder = PROFILE_ACCESSORY_OPTIONS.map(a => a.key);
-  const arr = Array.isArray(profile.companionAccessories)
-    ? validOrder.filter(k => profile.companionAccessories.includes(k))
-    : null;
-  if (!arr) {
-    return normalizeProfileAccessories(null, profile.companionAccessory);
-  }
-  const singlePrimary = arr[0] || PROFILE_ACCESSORY_NONE_KEY;
-  if (arr.length <= 1 && typeof profile.companionAccessory === "string" && profile.companionAccessory !== singlePrimary) {
-    if (profile.companionAccessory === PROFILE_ACCESSORY_NONE_KEY) return [];
-    if (validOrder.includes(profile.companionAccessory)) return [profile.companionAccessory];
-  }
-  return arr;
-}
-
-function toggleProfileAccessoryValue(currentList, nextKey) {
-  const validOrder = PROFILE_ACCESSORY_OPTIONS.map(a => a.key);
-  if (nextKey === PROFILE_ACCESSORY_NONE_KEY || !validOrder.includes(nextKey)) {
-    return nextKey === PROFILE_ACCESSORY_NONE_KEY ? [] : validOrder.filter(k => (currentList || []).includes(k));
-  }
-  const set = new Set((currentList || []).filter(k => validOrder.includes(k)));
-  if (set.has(nextKey)) set.delete(nextKey);
-  else set.add(nextKey);
-  return validOrder.filter(k => set.has(k));
-}
 // Zentrale deklarative Registry für alle Übungsmodi (Single Source of Truth).
 // Daraus werden MIX_MODE_CATALOG, SING_MATCH_MODE_CATALOG, MIDI_PLAY_MODE_CATALOG, MODE_CATEGORY_MAP,
 // PRACTICE_LEVEL_KEYS, PRACTICE_NODE_LEVEL_SETTING, EXPLORER_MODE_POLICY.maxLevelsByMode und
@@ -3187,8 +3035,9 @@ function sanitizeDroneMix(raw) {
 // alte Daten umgebaut werden müssen: hochzählen und in migrateUserProfileSchema() einen Schritt ergänzen.
 // 1 = alles vor Einführung des Felds, 2 = eigene Themes nur noch im Profil (Theme-Speicher ist reiner Cache),
 // 3 = Auffrisch-Plan für sichere Stufen in profile.levelStats & Wiederholungsprüfungen (profile.examRefresh),
-// 4 = Gemerkte Übungen (profile.savedExercises) & mehrstufige Übungsreihen in profile.mixes (steps[]).
-const PROFILE_SCHEMA_VERSION = 4;
+// 4 = Gemerkte Übungen (profile.savedExercises) & mehrstufige Übungsreihen in profile.mixes (steps[]),
+// 5 = Frühere Maskottchen-Accessoire-Felder (companionAccessory / companionAccessories) entfernt.
+const PROFILE_SCHEMA_VERSION = 5;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = Math.floor(Date.now() / 86400000)) {
@@ -3267,6 +3116,12 @@ function migrateUserProfileSchema(raw, options = {}) {
     }
     version = 4;
   }
+  if (version < 5) {
+    // 4 → 5: Lauscher-Looks / Accessoires sind entfallen – Alt-Felder aus bestehenden Profilen bereinigen
+    delete out.companionAccessory;
+    delete out.companionAccessories;
+    version = 5;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -3293,8 +3148,6 @@ function createDefaultProfile() {
     instruments: ["Klavier"],
     focus: "allround",
     focuses: ["allround"],
-    companionAccessory: PROFILE_ACCESSORY_NONE_KEY,
-    companionAccessories: [],
     notation: "de",
     notationManual: false,
     intervalNotation: "de",
@@ -3799,7 +3652,6 @@ function sanitizeUserProfile(raw) {
       )).slice(0, PROFILE_INSTRUMENT_OPTIONS.length)
     : def.instruments;
   const focuses = normalizeProfileFocuses(raw.focuses, raw.focus);
-  const companionAccessories = normalizeProfileAccessories(raw.companionAccessories, raw.companionAccessory);
   const breakEnabled = raw.breakReminderEnabled === undefined ? DEFAULT_BREAK_REMINDER_ENABLED : Boolean(raw.breakReminderEnabled);
   const breakMinutes = sanitizeBreakReminderMinutes(raw.breakReminderMinutes);
 
@@ -3836,8 +3688,6 @@ function sanitizeUserProfile(raw) {
     instruments: validInstruments,
     focus: focuses[0] || "allround",
     focuses: focuses,
-    companionAccessory: companionAccessories[0] || PROFILE_ACCESSORY_NONE_KEY,
-    companionAccessories: companionAccessories,
     notation: raw.notation === "intl" ? "intl" : "de",
     notationManual: Boolean(raw.notationManual),
     intervalNotation: raw.intervalNotation === "intl" ? "intl" : "de",

@@ -718,7 +718,7 @@ function updateTutorialCardUI({ badge, title, text, mood = "idle", compact = fal
   }
 
   if (mascotEl && typeof rotateMascotSlot === "function") {
-    rotateMascotSlot(mascotEl, mood, false, { slot: "tutorial", keepIfSameMood: true });
+    rotateMascotSlot(mascotEl, mood, { slot: "tutorial", keepIfSameMood: true });
   }
 
   renderTutorialCardActions(actionsEl, actions);

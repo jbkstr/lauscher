@@ -755,7 +755,7 @@ function triggerCelebrationFeedback(anchorEl, options = {}) {
 function updateStageMascot(mood, options = null) {
   const wrap = document.getElementById("stageMascotWrap");
   if (!wrap) return;
-  rotateMascotSlot(wrap, mood, false, {
+  rotateMascotSlot(wrap, mood, {
     slot: "stage",
     keepIfSameMood: true,
     ...(options || {})

@@ -1,13 +1,13 @@
-# Gemini-Paket: Lauscher-Bilder & Looks
+# Gemini-Paket: Lauscher-Bilder
 
-Mit diesem Paket kann Gemini neue Bilder von Lauscher erstellen (neue Posen, Looks, kleine Illustrationen), die zu Figur, Stil und Marke passen. Fertige Bilder kommen danach zurück ins Projekt, wo Claude Code sie einbaut.
+Mit diesem Paket kann Gemini neue Bilder von Lauscher erstellen (neue Posen im Standard- oder Metal-Stil, kleine Illustrationen), die zu Figur, Stil und Marke passen. Fertige Bilder kommen danach zurück ins Projekt, wo sie eingebaut werden.
 
 ## Inhalt
 
 | Datei | Wofür |
 |---|---|
-| `lauscher-art-director/` | **Der Gemini-Skill**, als Ordner zum Hochladen. Enthält nur Formate, die Skills annehmen: `SKILL.md` (der Prompt mit Name und Beschreibung), `brand-style-guide.md` (Figur, Stil, Stimmungen, technische Vorgaben, Looks, Checkliste, Dateinamen) und `lauscher-references.pdf` (alle Referenzbilder, eine pro Seite, 22 Seiten). |
-| `task-prompts.md` | Fertige Prompts zum Kopieren: neue Varianten, neuer Look, Umziehen, Szenen, Nachbessern, Übergabe. Kann zusätzlich in den Skill, dann reicht im Chat z. B. „Mach Schritt 2a für den Look Studio“. |
+| `lauscher-art-director/` | **Der Gemini-Skill**, als Ordner zum Hochladen. Enthält nur Formate, die Skills annehmen: `SKILL.md` (der Prompt mit Name und Beschreibung), `brand-style-guide.md` (Figur, Stil, Stimmungen, technische Vorgaben, Standard & Metal, Checkliste, Dateinamen) und `lauscher-references.pdf` (alle Referenzbilder, eine pro Seite, 22 Seiten). |
+| `task-prompts.md` | Fertige Prompts zum Kopieren: neue Varianten, neue Stimmungen, Szenen, Nachbessern, Übergabe. Kann zusätzlich in den Skill. |
 | `references/` | Die Referenzbilder aus der PDF als einzelne Bilddateien, **zum Anhängen im Chat**: Modellblatt, Übersichtsbögen aller Posen, Abgabe-Probe (`delivery-check.png`), Farbpalette, App-Icon, Screenshots sowie die 8 Grundstimmungen (`ref_*.png`) und 7 Metal-Grundposen (`metal_ref_*.png`), 512 × 512 px auf Weiß. Weiß statt transparent, weil manche Bild-KIs angehängte Transparenz als Schwarz lesen. Aus den HD-Posen (384 px) gebaut, nur das Logo-Brustbild ist noch klein und daher weich. |
 | `poses/standard/*.jpg`, `poses/metal/*.jpg` | Alle Posen der App einzeln (512 px auf Weiß), benannt wie im Übersichtsbogen, z. B. `standard_listening_03.jpg` |
 | `redraw-hd.md` | **Anleitung: bestehende Posen in HD neu zeichnen lassen** (Vorlagen mit Namen in `design/gemini-redraw/templates/`, Prompt, Checkliste, Rückweg ins HD-Bundle). |
@@ -30,7 +30,7 @@ Gemini hat Gems im November 2026 durch **Skills** ersetzt. Ein Skill ist ein Ord
 
 **Nach Änderungen** am Leitfaden oder an `SKILL.md`: ebenfalls **More** → **Replace skill**. Danach prüfen, ob `task-prompts.md` noch da ist, denn „Replace“ ersetzt den ganzen Skill.
 
-**Bilddateien** (PNG/JPG) nimmt der Skill-Upload nicht an, nur PDF, CSV, PY, TXT und MD. Deshalb stecken alle Bild-Referenzen in `lauscher-references.pdf`. Neue Leitbilder (z. B. das freigegebene Brustbild eines Looks) also nicht einzeln hochladen, sondern Claude Code bitten, sie in die PDF aufzunehmen.
+**Bilddateien** (PNG/JPG) nimmt der Skill-Upload nicht an, nur PDF, CSV, PY, TXT und MD. Deshalb stecken alle Bild-Referenzen in `lauscher-references.pdf`. Neue Referenzbilder also nicht einzeln hochladen, sondern per `build-gemini-references.py` in die PDF aufnehmen.
 
 **Ohne Skill:** In einem neuen Chat den Text von `SKILL.md` (ohne den Kopf zwischen den `---`-Zeilen) als erste Nachricht schicken und `brand-style-guide.md` sowie `lauscher-references.pdf` anhängen. Das musst du dann in jedem neuen Chat wiederholen.
 
@@ -39,9 +39,8 @@ Gemini hat Gems im November 2026 durch **Skills** ersetzt. Ein Skill ist ein Ord
 1. Neuen Chat öffnen, mit `/` den Skill wählen und mit dem **Einstiegs-Prompt** aus `task-prompts.md` (Abschnitt 0) prüfen, ob Gemini den Kontext verstanden hat.
 2. Für jede Bildaufgabe **1–3 passende Einzelbilder anhängen**, am besten die weißen `ref_*.png` aus `references/` oder weitere Posen aus `poses/`. Im Chat werden Bilder angenommen. Die PDF im Skill nutzt Gemini als Kontext, direkt angehängte Bilder hält es aber deutlich genauer ein.
    - **Erst testen:** Google dokumentiert nicht, ob die Bildgenerierung mit aktivem Skill voll funktioniert (Canvas, Deep Research, Video und Musik gehen mit Skills ausdrücklich nicht). Klappt die Bildgenerierung nicht, den Weg „Ohne Skill“ nehmen.
-3. Ein Bild pro Runde erzeugen lassen, bewerten, gezielt nachbessern (Abschnitt 5).
-4. Für **Looks** zuerst das Brustbild (`<look>_logo.png`) als Leitbild festzurren und danach die anderen Stimmungen davon ableiten. Am schnellsten und konsistentesten ist „Umziehen“ (Abschnitt 3): ein bestehendes Bild bearbeiten lassen statt neu zeichnen.
-5. Einen langen Chat pro Look verwenden, damit Gemini die bisherigen Bilder als Referenz im Verlauf behält.
+3. Ein Bild pro Runde erzeugen lassen, bewerten, gezielt nachbessern (Abschnitt 3).
+4. Einen langen Chat pro Serie verwenden, damit Gemini die bisherigen Bilder als Referenz im Verlauf behält.
 
 ## Gut zu wissen
 
@@ -58,7 +57,6 @@ Gemini hat Gems im November 2026 durch **Skills** ersetzt. Ein Skill ist ein Ord
    Neue Posen (keine Neuzeichnung bestehender) gern in einen Unterordner `Neu/`.
 3. Claude Code bitten, sie einzubauen. Dabei passiert:
    - Alphakanal übernehmen (bzw. weißen Hintergrund freistellen), zuschneiden, Farben angleichen, auf 168 px verkleinern
-   - neue Standard-Varianten in `samples/mascot-bundle.js` ergänzen
+   - neue Standard- oder Metal-Varianten in `samples/mascot-bundle.js` bzw. `samples/mascot-metal-bundle.js` ergänzen
    - danach `python3 scripts/build-mascot-hd.py` laufen lassen: baut aus denselben Originalen die scharfen 384-px-Versionen (`samples/mascot-hd-bundle.js`) für große Anzeigen. Originale deshalb in `design/gemini-output/` aufheben.
-   - für Looks ein eigenes Bundle anlegen (wie `samples/mascot-metal-bundle.js`) und das Look-System (`MASCOT_LOOKS_ENABLED`, siehe `docs/ideas.md`) darauf umstellen
-   - Projekt-Check, Mobile-Bundle und Android-Sync
+   - Projekt-Check, Mobile-Bundle und Android-/iOS-Sync

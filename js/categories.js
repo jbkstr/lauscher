@@ -1281,6 +1281,20 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         </button>
       `;
     }).join("");
+    const intonationTheoryHeading = escapeHtml(tr("Theorie", "Theory", {
+      fr: "Théorie", es: "Teoría", it: "Teoria", pl: "Teoria",
+      tr: "Teori", uk: "Теорія", ur: "تھیوری", ar: "النظرية"
+    }));
+    const intonationTheoryTitle = escapeHtml(tr("Wissen: Intonation", "Theory: Intonation", {
+      fr: "Théorie : Intonation", es: "Teoría: Entonación", it: "Teoria: Intonazione",
+      pl: "Teoria: Intonacja", tr: "Teori: Entonasyon", uk: "Теорія: Інтонація",
+      ur: "تھیوری: انٹونیشن", ar: "النظرية: التنغيم"
+    }));
+    const intonationTheorySub = escapeHtml(tr("Theorie & Hörbeispiele", "Theory & audio examples", {
+      fr: "Théorie & exemples audio", es: "Teoría y ejemplos de audio", it: "Teoria ed esempi audio",
+      pl: "Teoria i przykłady audio", tr: "Teori ve ses örnekleri", uk: "Теорія та аудіоприклади",
+      ur: "تھیوری اور آڈیو مثالیں", ar: "النظرية وأمثلة صوتية"
+    }));
     container.innerHTML = `
       <div class="subpage-section">
         <h3 class="subpage-section-title">${escapeHtml(selectedIntItem.title)}</h3>
@@ -1290,6 +1304,24 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         )}</p>
         <div class="subpage-nodes-grid">${intonCards}</div>
       </div>
+      <section class="cat-group cat-footer-group">
+        <div class="cat-sec-head"><h3>${intonationTheoryHeading}</h3></div>
+        <div class="category-types-list category-footer-card">
+          <button id="openIntonationKnowledgeRefBtn" class="category-footer-row category-help-btn" type="button">
+            <span class="category-footer-tile t-lilac" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </span>
+            <span class="category-type-body">
+              <span class="category-type-title">${intonationTheoryTitle}</span>
+              <span class="category-type-desc">${intonationTheorySub}</span>
+            </span>
+            ${CATEGORY_CHEVRON_SVG}
+          </button>
+        </div>
+      </section>
     `;
     container.querySelectorAll("[data-launch-inton]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -1297,6 +1329,11 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         state.exerciseReturnView = "category";
         switchView("exercise");
       });
+    });
+    document.getElementById("openIntonationKnowledgeRefBtn")?.addEventListener("click", () => {
+      if (typeof openKnowledgeRef === "function") {
+        openKnowledgeRef("intonation", { returnView: "category" });
+      }
     });
   } else if (selectedIntItem.id === "interval-custom") {
     state.activeCategorySectionTitle = selectedIntItem.title;

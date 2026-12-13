@@ -1192,7 +1192,7 @@ function openHomeworkStartModal(hw) {
   const saveMixBtn = document.getElementById("homeworkStartSaveMixBtn");
 
   if (mascotEl && typeof getMascotSVG === "function") {
-    mascotEl.innerHTML = getMascotSVG("happy", false, { slot: "homework" });
+    mascotEl.innerHTML = getMascotSVG("happy", { slot: "homework" });
   }
   if (titleEl) {
     titleEl.textContent = getHomeworkModeDisplayName(clean.mode);

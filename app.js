@@ -536,7 +536,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const triggerHeroQuoteRefresh = () => {
     pickRandomQuote();
     const tapMood = Math.random() < 0.25 ? "happy" : "idle";
-    rotateMascotSlot("heroMascotSvg", tapMood, true, { slot: "hero", forceRotate: true });
+    rotateMascotSlot("heroMascotSvg", tapMood, { slot: "hero", forceRotate: true });
   };
   document.getElementById("heroMascotBtn")?.addEventListener("click", triggerHeroQuoteRefresh);
   document.getElementById("refreshQuoteBtn")?.addEventListener("click", triggerHeroQuoteRefresh);

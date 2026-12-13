@@ -5225,3 +5225,226 @@ const MELODY_REFERENCE_COPY_FR = {
   sec6JumpRhythm: "Vers Rythme & Mesures →",
   sec6JumpArranging: "Vers l’Arrangement →"
 };
+
+// =========================================================================
+// MODULE DE CONNAISSANCES : CONTREPOINT & CONDUITE DES VOIX (FR)
+// =========================================================================
+const COUNTERPOINT_REFERENCE_COPY_FR = {
+  sec1Tag: "1. Qu’est-ce que le contrepoint ?",
+  sec1Chip: "Punctus contra punctum",
+  sec1Title: "Quand deux mélodies dialoguent d’égal à égal",
+  sec1Lead: "Le terme <strong>contrepoint</strong> vient du latin <em>punctus contra punctum</em> — littéralement « note contre note ». Plutôt qu’une mélodie portée par des accords figés, le contrepoint tisse <strong>deux ou plusieurs lignes mélodiques indépendantes</strong> : chacune reste chantante seule tout en formant avec les autres une harmonie cohérente :",
+  sec1LeftTitle: "Homophonie (Vertical)",
+  sec1LeftText: "Une mélodie principale mène pendant que les autres voix se déplacent ensemble en tapis d’accords. Idéal quand le texte et la voix solo priment.",
+  sec1RightTitle: "Polyphonie / Contrepoint (Horizontal)",
+  sec1RightText: "Plusieurs lignes égales avancent avec leur propre contour et leur propre rythme. L’oreille peut suivre chaque voix séparément ou savourer leur entrelacement.",
+  sec1BtnHomo: "▶ Homophonie (mélodie + blocs d’accords)",
+  sec1BtnPoly: "▶ Contrepoint (deux voix indépendantes)",
+
+  sec2Tag: "2. Les 4 mouvements mélodiques",
+  sec2Chip: "L’ABC de la conduite des voix",
+  sec2Title: "Comment deux voix peuvent évoluer l’une par rapport à l’autre",
+  sec2Lead: "Dès que deux voix passent d’une note à la suivante, il existe exactement <strong>quatre types de mouvements</strong> — ils décident si les voix fusionnent ou rayonnent séparément :",
+  sec2Motions: [
+    {
+      name: "Mouvement contraire (Motus contrarius)",
+      desc: "Une voix monte pendant que l’autre descend. Le cœur du contrepoint : il offre la plus grande indépendance et une belle ouverture sonore."
+    },
+    {
+      name: "Mouvement oblique (Motus obliquus)",
+      desc: "Une voix reste tenue pendant que l’autre bouge. Apporte stabilité, repère clair et sert de base aux retards expressifs."
+    },
+    {
+      name: "Mouvement parallèle (Motus parallelus)",
+      desc: "Les deux voix avancent dans le même sens au même intervalle. Chaleureux en tierces et sixtes — mais les quintes et octaves fusionnent trop."
+    },
+    {
+      name: "Mouvement direct (Motus rectus)",
+      desc: "Les deux voix vont dans la même direction avec un intervalle qui change (ex. tierce → sixte). À doser avec mesure pour garder l’équilibre."
+    }
+  ],
+  sec2BtnContrary: "▶ Mouvement contraire (ouvrir & refermer)",
+  sec2BtnOblique: "▶ Mouvement oblique (une voix reste posée)",
+  sec2BtnParallel: "▶ Mouvement parallèle (tierces chaleureuses)",
+  sec2BtnSimilar: "▶ Mouvement direct (même sens, autre intervalle)",
+
+  sec3Tag: "3. Consonance & quintes parallèles",
+  sec3Chip: "Acoustique, pas bureaucratie",
+  sec3Title: "Pourquoi les quintes et octaves parallèles sont évitées",
+  sec3Lead: "Les célèbres règles du contrepoint ne sont pas un caprice scolaire, mais de l’acoustique appliquée avec un seul but : <strong>garder chaque voix clairement distincte et autonome</strong> :",
+  sec3Items: [
+    "<strong>Consonances parfaites (<code>1, 5, 8</code>) :</strong> Unisson, quinte et octave ont des rapports si simples que leurs harmoniques coïncident presque. Enchaînées en parallèle, deux voix fusionnent un instant en une seule — la polyphonie s’efface !",
+    "<strong>Consonances imparfaites (<code>3, 6</code>) :</strong> Tierces et sixtes sont la colonne vertébrale du contrepoint : riches et chaleureuses tout en préservant l’autonomie de chaque voix.",
+    "<strong>Dissonances (<code>2, 4, 7, triton</code>) :</strong> Le frottement donne vie et élan. En style rigoureux, la dissonance n’arrive pas par surprise : elle passe en douceur (note de passage) ou reste liée (retard) puis se résout par degré conjoint.",
+    "<strong>Partage rythmique &amp; sommets distincts :</strong> Quand une voix se pose sur une note longue, l’autre s’anime — et chaque ligne atteint son point culminant à un moment différent."
+  ],
+  sec3BtnParFifths: "▶ Quintes parallèles (les voix fusionnent, son creux)",
+  sec3BtnContraryThirds: "▶ Mouvement contraire en tierces & sixtes (clair & vivant)",
+
+  sec4Tag: "4. Les 5 espèces de Fux",
+  sec4Chip: "Gradus ad Parnassum (1725)",
+  sec4Title: "Étape par étape vers le contrepoint libre",
+  sec4Lead: "Le compositeur Johann Joseph Fux a conçu une méthode étudiée par Mozart, Haydn et Beethoven. Sur une mélodie calme donnée — le <strong>cantus firmus</strong> — on franchit cinq étapes progressives (<em>espèces</em>) :",
+  sec4Species: [
+    { name: "1re espèce", role: "1 : 1 • Note contre note", desc: "Une seule note consonante face à chaque note du cantus firmus. Affûte le sens du mouvement contraire et des intervalles justes." },
+    { name: "2e espèce", role: "2 : 1 • Deux contre une", desc: "Deux blanches par note donnée. Introduit la fluidité rythmique et les notes de passage dissonantes sur temps faible." },
+    { name: "3e espèce", role: "4 : 1 • Quatre contre une", desc: "Quatre noires par note donnée. Fait naître des arches mélodiques vivantes avec notes de passage et broderies." },
+    { name: "4e espèce", role: "Syncopes & Retards", desc: "Une consonance tenue par-dessus la barre frotte brièvement en dissonance (ex. 7–6 ou 4–3) avant de se résoudre doucement vers le bas." },
+    { name: "5e espèce", role: "Contrepoint fleuri", desc: "Mêle librement les quatre espèces en un contre-chant souple et expressif — de la vraie musique !" }
+  ],
+  sec4Note: "<strong>Astuce d’écoute pour la 4e espèce :</strong> Dans le troisième extrait, guette le léger frottement sur chaque nouvelle basse — c’est l’effet de <strong>retard</strong> (<em>suspension</em>), source de frissons de Palestrina et Bach jusqu’aux musiques de film.",
+  sec4BtnSp1: "▶ 1re espèce (note contre note)",
+  sec4BtnSp2: "▶ 2e espèce (2 : 1 avec notes de passage)",
+  sec4BtnSp4: "▶ 4e espèce (chaîne de retards 7–6)",
+
+  sec5Tag: "5. Imitation, Canon & Fugue",
+  sec5Chip: "Une idée, plusieurs voix",
+  sec5Title: "Quand les voix se répondent et se reflètent",
+  sec5Lead: "Le contrepoint devient fascinant lorsque les voix ne font pas que s’accorder, mais <strong>se transmettent exactement le même thème musical</strong> :",
+  sec5Items: [
+    "<strong>Imitation :</strong> La voix 2 reprend le motif juste après la voix 1 — souvent à l’unisson, à l’octave inférieure ou à la quinte supérieure.",
+    "<strong>Canon :</strong> La forme la plus stricte. Toutes les voix chantent ou jouent la même mélodie du début à la fin en décalé (comme « Frère Jacques » ou le Canon de Pachelbel).",
+    "<strong>Fugue :</strong> Le sommet de l’art (sublimé par Jean-Sébastien Bach). Une voix expose seule le sujet (<em>Dux</em>), la suivante répond à la quinte (<em>Comes</em>) pendant que la première tisse un <em>contre-sujet</em>.",
+    "<strong>Miroirs &amp; métamorphoses :</strong> Les compositeurs retournent un thème (<em>renversement</em> — chaque pas montant descend), l’étirent (<em>augmentation</em>) ou le lisent à l’envers (<em>mouvement rétrograde</em>)."
+  ],
+  sec5BtnCanon: "▶ Canon à deux voix (imitation décalée)",
+  sec5BtnInversion: "▶ Thème & renversement (miroir contrapuntique)",
+
+  sec6Tag: "6. Le contrepoint aujourd’hui & Boussole",
+  sec6Chip: "De Bach à la pop & au cinéma",
+  sec6Title: "Où l’on entend du contrepoint chaque jour — et comment le suivre",
+  sec6Lead: "Le contrepoint ne se limite pas à l’orgue baroque : une <strong>walking bass</strong> en jazz, les lignes de basse chantantes de Paul McCartney chez les Beatles, deux guitares qui se répondent en rock, les contre-chants pop ou les thèmes de film reposent sur les mêmes principes.",
+  sec6Steps: [
+    "<strong>1. Suivre une voix à la fois :</strong> Écoute un passage deux fois — d’abord en fredonnant la ligne aiguë, puis uniquement la basse.",
+    "<strong>2. Sentir l’ouverture et la fermeture :</strong> Quand l’aigu monte pendant que la basse descend, tu entends aussitôt l’ampleur du mouvement contraire.",
+    "<strong>3. Repérer les retards :</strong> Guette les courts frottements sur temps fort qui se détendent juste un pas plus bas.",
+    "<strong>4. L’utiliser dans tes arrangements :</strong> Pose une voix pendant que la mélodie principale s’agite, et fais répondre le contre-chant dans les respirations."
+  ],
+  sec6JumpMelody: "Vers Mélodie & Forme →",
+  sec6JumpIntervals: "Vers les Intervalles →",
+  sec6JumpChords: "Vers les Accords →",
+  sec6JumpArranging: "Vers l’Arrangement →"
+};
+
+const INTONATION_REFERENCE_COPY_FR = {
+  sec1Tag: "1. Qu’est-ce que l’intonation ?",
+  sec1Chip: "Cents & réglage fin",
+  sec1Title: "Plus que « juste ou faux » — l’art de poser la note avec précision",
+  sec1Lead: "L’<strong>intonation</strong> consiste à atteindre une hauteur exactement juste dans son contexte musical — par rapport à une tonique, un accord ou un ensemble, et non de façon isolée. Les musiciens mesurent ces micro-écarts en <strong>cents</strong> : 100 cents valent un demi-ton, 1 200 cents une octave.",
+  sec1LeftTitle: "Trop bas (bémol, − cents)",
+  sec1LeftText: "Sonne terne, lourd ou « affaissé ». En chœur, aux cordes ou aux vents, cela arrive souvent quand le soutien baisse ou dans les lignes descendantes.",
+  sec1RightTitle: "Trop haut (dièse, + cents)",
+  sec1RightText: "Sonne pincé, tendu ou criard. Souvent causé par un excès de pression, d’air ou de crispation — surtout dans l’aigu et les nuances fortes.",
+  sec1BtnFlat: "▶ Trop bas (−25 ct)",
+  sec1BtnClean: "▶ Juste (0 ct)",
+  sec1BtnSharp: "▶ Trop haut (+25 ct)",
+
+  sec2Tag: "2. Entendre les battements",
+  sec2Chip: "Boussole acoustique",
+  sec2Title: "Pourquoi l’oreille perçoit une fausseté comme une « oscillation »",
+  sec2Lead: "Lorsque deux notes sont légèrement désaccordées, leurs ondes se renforcent et s’annulent tour à tour, créant une pulsation rythmique appelée <strong>battement</strong>. Plus l’écart est grand, plus le tremblement est rapide. Quand la note rejoint le point juste, le battement ralentit puis disparaît dans une lumière stable.",
+  sec2Facts: [
+    {
+      name: "±30–35 ct (net)",
+      desc: "Tremblement rapide et agité — facile à repérer et idéal pour débuter."
+    },
+    {
+      name: "±15–20 ct (moyen)",
+      desc: "Pulsation clairement audible, comme un léger trémolo dans le son."
+    },
+    {
+      name: "±5–10 ct (fin)",
+      desc: "Ondulation lente et souple — le domaine de précision du chœur, de l’orchestre et du studio."
+    },
+    {
+      name: "0 ct (verrouillé)",
+      desc: "Calme lumineux et résonance ouverte — la note « s’enclenche »."
+    }
+  ],
+  sec2BtnFast: "▶ Battement rapide (+30 ct)",
+  sec2BtnSlow: "▶ Ondulation lente (+10 ct)",
+  sec2BtnLocked: "▶ Verrouillé (0 ct)",
+
+  sec3Tag: "3. Intonation juste vs. tempérament égal",
+  sec3Chip: "Pourquoi 5 : 4 s’enclenche",
+  sec3Title: "Dans un accord, « juste » ne sonne pas comme au piano",
+  sec3Lead: "Un piano utilise le <strong>tempérament égal</strong> (chaque demi-ton fait exactement 100 cents) afin que les 24 tonalités fonctionnent pareillement. Voix, cordes et vents peuvent ajuster chaque note en direct et accorder les accords en <strong>intonation juste</strong> pour aligner les harmoniques sans battements :",
+  sec3Ratios: [
+    {
+      name: "Octave (2 : 1)",
+      offset: "0 ct",
+      desc: "Identique dans les deux systèmes — parfaitement stable, ouverte et sans frottement."
+    },
+    {
+      name: "Quinte pure (3 : 2)",
+      offset: "+2 ct",
+      desc: "À peine 2 cents plus large qu’au piano — la colonne vertébrale stable de tout ensemble."
+    },
+    {
+      name: "Tierce majeure (5 : 4)",
+      offset: "−14 ct",
+      desc: "Nettement plus basse qu’au piano ! Dans l’accord majeur, c’est ce léger relâchement qui crée la chaleur lumineuse."
+    },
+    {
+      name: "Tierce mineure (6 : 5)",
+      offset: "+16 ct",
+      desc: "Nettement plus haute qu’au piano — apporte aux accords mineurs un calme clair plutôt qu’une lourdeur sourde."
+    }
+  ],
+  sec3Note: "<strong>Bon à savoir pour l’exercice :</strong> Dans l’entraîneur d’intonation, c’est l’<em>intonation juste</em> par rapport au bourdon ou à l’accord qui compte comme « juste » — exactement comme en chœur, quatuor ou orchestre.",
+  sec3BtnThirdEt: "▶ Tierce majeure tempérée (+14 ct)",
+  sec3BtnThirdJust: "▶ Tierce majeure juste (5 : 4)",
+  sec3BtnChordCompare: "▶ Accord majeur : tempéré → juste",
+
+  sec4Tag: "4. L’intonation selon le contexte",
+  sec4Chip: "Harmonie & mélodie",
+  sec4Title: "Une même note demande un micro-réglage différent selon son rôle",
+  sec4Lead: "Une belle intonation n’est jamais figée — les musiciens équilibrent sans cesse écoute <strong>verticale</strong> (harmonique) et écoute <strong>horizontale</strong> (mélodique) :",
+  sec4Items: [
+    "<strong>Tierces d’accord (vertical) :</strong> Détendre légèrement la tierce majeure (−14 ct) dans un accord majeur tenu, et relever doucement la tierce mineure (+16 ct) en mineur jusqu’à ce que le battement cesse.",
+    "<strong>Sensibles (horizontal) :</strong> Dans une mélodie, la sensible (par ex. Si vers Do) tire souvent un peu vers le haut pour renforcer l’attraction mélodique.",
+    "<strong>Tonique &amp; quinte comme ancres :</strong> Basse et quinte forment le socle. Quand elles sont stables, tierces et sixtes trouvent leur place presque seules.",
+    "<strong>Volume &amp; registre :</strong> Dans les crescendos ou l’aigu, beaucoup de voix et d’instruments montent trop haut — rester détendu et écouter vers la basse."
+  ],
+  sec4BtnChordSharp: "▶ Accord majeur : tierce trop haute (+18 ct)",
+  sec4BtnChordJust: "▶ Accord majeur : accordage juste",
+  sec4BtnMinorJust: "▶ Accord mineur : accordage juste",
+
+  sec5Tag: "5. Pièges courants en pratique",
+  sec5Chip: "Voix, cordes, vents",
+  sec5Title: "Ce à quoi chaque famille d’instruments fait particulièrement attention",
+  sec5Lead: "Chaque instrument a ses propres tendances d’intonation — les connaître permet de corriger instantanément à l’oreille :",
+  sec5Tips: [
+    {
+      name: "Voix &amp; chœur",
+      desc: "Les lignes descendantes et les notes longues ont tendance à baisser ; à l’inverse, garder la tierce majeure finale détendue sans la pousser vers le haut."
+    },
+    {
+      name: "Cordes (violon, violoncelle …)",
+      desc: "Utiliser les cordes à vide comme repères de quintes pures et entendre intérieurement la note cible avant de démancher."
+    },
+    {
+      name: "Vents (bois &amp; cuivres)",
+      desc: "L’embouchure, le débit d’air et la température déplacent certaines notes — travailler sur bourdon automatise la correction."
+    },
+    {
+      name: "Guitare &amp; frettes",
+      desc: "Appuyer trop fort ou tirer latéralement fait monter la note ; poser le doigt juste derrière la frette avec une pression légère."
+    }
+  ],
+
+  sec6Tag: "6. Boussole d’entraînement",
+  sec6Chip: "Stratégie pratique",
+  sec6Title: "4 étapes vers une intonation sûre",
+  sec6Lead: "La justesse n’est pas un don inné, mais une habitude fine : quelques minutes par jour sur une référence stable affinent nettement l’écoute :",
+  sec6Steps: [
+    "<strong>1. Laisser le socle s’installer :</strong> Imprègne-toi du bourdon ou de l’accord avant de juger — cherche le « verrouillage » calme plutôt qu’une hauteur isolée.",
+    "<strong>2. Fredonner doucement :</strong> En cas de doute, fredonne d’abord la référence puis la note cible — le corps sent souvent aussitôt si la note veut monter ou descendre.",
+    "<strong>3. Casque &amp; volume modéré :</strong> Surtout entre ±5 et 15 cents, les battements subtils ressortent bien mieux au casque que sur un haut-parleur de téléphone.",
+    "<strong>4. Associer Bourdon et Entraîneur :</strong> Joue ou chante des gammes lentes sur l’outil <em>Bourdon &amp; Diapason</em>, puis affine ton oreille du niveau 1 au niveau 5 dans l’<em>Entraîneur d’intonation</em>."
+  ],
+  sec6JumpIntervals: "Vers les Intervalles →",
+  sec6JumpVocals: "Vers Voix &amp; Chant →",
+  sec6JumpPhysics: "Vers Physique &amp; Son →",
+  sec6JumpTemperament: "Article : Tempérament &amp; Comma →"
+};

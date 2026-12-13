@@ -5317,3 +5317,226 @@ const MELODY_REFERENCE_COPY_EN = {
   sec6JumpRhythm: "To Rhythm & Meter →",
   sec6JumpArranging: "To Arranging →"
 };
+
+// =========================================================================
+// KNOWLEDGE MODULE: COUNTERPOINT & VOICE LEADING (EN)
+// =========================================================================
+const COUNTERPOINT_REFERENCE_COPY_EN = {
+  sec1Tag: "1. What Is Counterpoint?",
+  sec1Chip: "Punctus contra punctum",
+  sec1Title: "When Two Melodies Hold an Equal Conversation",
+  sec1Lead: "The word <strong>counterpoint</strong> comes from the Latin <em>punctus contra punctum</em> — literally “note against note”. Instead of one tune supported by static block chords, counterpoint weaves <strong>two or more independent melodic lines</strong> so each voice is singable on its own while creating coherent harmony together:",
+  sec1LeftTitle: "Homophony (Vertical)",
+  sec1LeftText: "One main melody leads while the other parts move together as a supportive chord bed underneath. Ideal when lyrics and a single vocal line take center stage.",
+  sec1RightTitle: "Polyphony / Counterpoint (Horizontal)",
+  sec1RightText: "Multiple equal lines move with their own contour and rhythm. The ear can follow any single voice or enjoy how they interlock.",
+  sec1BtnHomo: "▶ Homophony (melody + block chords)",
+  sec1BtnPoly: "▶ Counterpoint (two independent voices)",
+
+  sec2Tag: "2. The 4 Types of Motion",
+  sec2Chip: "The Voice-Leading ABC",
+  sec2Title: "How Two Voices Can Move Relative to Each Other",
+  sec2Lead: "Whenever two voices move from one note to the next, there are exactly <strong>four possible types of motion</strong> — and they determine whether voices fuse together or shine independently:",
+  sec2Motions: [
+    {
+      name: "Contrary Motion (Motus contrarius)",
+      desc: "One voice rises while the other falls. The gold standard of counterpoint: it creates maximum independence and open spaciousness."
+    },
+    {
+      name: "Oblique Motion (Motus obliquus)",
+      desc: "One voice holds steady while the other moves. Creates calm grounding, clear focus and the foundation for expressive suspensions."
+    },
+    {
+      name: "Parallel Motion (Motus parallelus)",
+      desc: "Both voices move in the same direction by the same interval. Warm and lush in thirds and sixths — but fifths and octaves fuse too strongly."
+    },
+    {
+      name: "Similar Motion (Motus rectus)",
+      desc: "Both voices move in the same direction by different intervals (e.g. third → sixth). Used sparingly, it keeps momentum balanced."
+    }
+  ],
+  sec2BtnContrary: "▶ Contrary motion (opening & closing)",
+  sec2BtnOblique: "▶ Oblique motion (one voice holds)",
+  sec2BtnParallel: "▶ Parallel motion (warm thirds)",
+  sec2BtnSimilar: "▶ Similar motion (same direction, new interval)",
+
+  sec3Tag: "3. Consonance & Parallel Fifths",
+  sec3Chip: "Acoustics, Not Bureaucracy",
+  sec3Title: "Why Parallel Fifths and Octaves Are Avoided in Counterpoint",
+  sec3Lead: "The famous rules of counterpoint are not arbitrary red tape — they are applied acoustics with one simple goal: <strong>keeping every voice clearly audible and independent</strong>:",
+  sec3Items: [
+    "<strong>Perfect Consonances (<code>1, 5, 8</code>):</strong> Unisons, fifths and octaves have such simple frequency ratios that their overtones overlap almost completely. When two voices move in parallel fifths or octaves, the ear briefly fuses them into a single voice — polyphony collapses!",
+    "<strong>Imperfect Consonances (<code>3, 6</code>):</strong> Thirds and sixths are the backbone of counterpoint: they sound warm and rich while keeping both voices distinct.",
+    "<strong>Dissonances (<code>2, 4, 7, tritone</code>):</strong> Friction brings life and forward pull. In strict style, dissonances do not jump in unprepared — they enter smoothly as passing tones or tied suspensions and resolve by step.",
+    "<strong>Rhythmic Give-and-Take &amp; Separate Peaks:</strong> When the upper voice rests on a long note, the lower voice blooms — and each line reaches its own climax at a different moment."
+  ],
+  sec3BtnParFifths: "▶ Parallel fifths (voices fuse into a hollow block)",
+  sec3BtnContraryThirds: "▶ Contrary motion with thirds & sixths (clear & alive)",
+
+  sec4Tag: "4. The 5 Species of Fux",
+  sec4Chip: "Gradus ad Parnassum (1725)",
+  sec4Title: "Step by Step Toward Free Counterpoint",
+  sec4Lead: "Composer Johann Joseph Fux created a training system that Mozart, Haydn and Beethoven all studied. Over a calm given melody — the <strong>cantus firmus</strong> — you practice five progressive levels (<em>species</em>):",
+  sec4Species: [
+    { name: "1st Species", role: "1 : 1 • Note against note", desc: "One consonant note against every cantus firmus note. Sharpens your feel for contrary motion and clean interval choices." },
+    { name: "2nd Species", role: "2 : 1 • Two against one", desc: "Two half notes per cantus note. Introduces flowing rhythm and smooth weak-beat passing dissonances." },
+    { name: "3rd Species", role: "4 : 1 • Four against one", desc: "Four quarter notes per cantus note. Builds lively melodic arcs with passing and neighbor tones." },
+    { name: "4th Species", role: "Syncopations & Suspensions", desc: "A consonant note ties across the barline, briefly rubs as a dissonance (e.g. 7–6 or 4–3) and melts gently down by step." },
+    { name: "5th Species", role: "Florid Counterpoint", desc: "Blends all four species freely into an expressive, supple countermelody — real living music!" }
+  ],
+  sec4Note: "<strong>Listening Tip for 4th Species:</strong> In the third demo, listen for the brief rub right on each new bass note — that is the classic <strong>suspension</strong> effect that gives chills from Palestrina and Bach to modern film scores.",
+  sec4BtnSp1: "▶ 1st Species (note against note)",
+  sec4BtnSp2: "▶ 2nd Species (2 : 1 with passing tones)",
+  sec4BtnSp4: "▶ 4th Species (7–6 suspension chain)",
+
+  sec5Tag: "5. Imitation, Canon & Fugue",
+  sec5Chip: "One Idea, Many Voices",
+  sec5Title: "When Voices Echo and Mirror Each Other",
+  sec5Lead: "Counterpoint becomes truly magical when voices do not merely fit together, but <strong>pass the very same musical theme</strong> from one line to the next:",
+  sec5Items: [
+    "<strong>Imitation:</strong> Voice 2 picks up the exact motif right after Voice 1 — often at the same pitch, an octave lower or a fifth higher.",
+    "<strong>Canon:</strong> The strictest form of imitation. Every voice plays or sings the exact same melody from start to finish, staggered in time (like “Frère Jacques” or Pachelbel’s Canon).",
+    "<strong>Fugue:</strong> The crown jewel (perfected by Johann Sebastian Bach). One voice introduces the subject (<em>Dux</em>) solo, the next answers a fifth away (<em>Comes</em>) while Voice 1 spins a contrasting <em>countersubject</em>.",
+    "<strong>Mirrors &amp; Transformations:</strong> Composers flip a theme upside down (<em>inversion</em> — every upward step becomes a downward step), stretch it in slow motion (<em>augmentation</em>) or run it backwards (<em>retrograde</em>)."
+  ],
+  sec5BtnCanon: "▶ Two-voice canon (staggered imitation)",
+  sec5BtnInversion: "▶ Theme & inversion (mirror counterpoint)",
+
+  sec6Tag: "6. Counterpoint Today & Listening Compass",
+  sec6Chip: "From Bach to Pop & Film",
+  sec6Title: "Where You Hear Counterpoint Every Day — and How to Track It",
+  sec6Lead: "Counterpoint is not just for Baroque organs or Renaissance choirs: a jazz <strong>walking bass</strong>, Paul McCartney’s melodic basslines with the Beatles, dual answering guitars in rock, countermelodies in pop choruses and epic film themes all rely on these exact principles.",
+  sec6Steps: [
+    "<strong>1. Track voices one at a time:</strong> Listen to a passage twice — first silently sing the top line, then focus exclusively on the lowest bass line.",
+    "<strong>2. Feel the opening and closing:</strong> When the top voice climbs while the bass drops, you immediately hear the blooming space of contrary motion.",
+    "<strong>3. Spot suspensions as sweet friction:</strong> Listen for brief clashes on strong beats that relax smoothly one step lower.",
+    "<strong>4. Use it in your own arrangements:</strong> Keep one voice calm when the lead melody is busy — and let the countermelody answer in the breathing gaps."
+  ],
+  sec6JumpMelody: "To Melody & Song Form →",
+  sec6JumpIntervals: "To Intervals →",
+  sec6JumpChords: "To Chords →",
+  sec6JumpArranging: "To Arranging →"
+};
+
+const INTONATION_REFERENCE_COPY_EN = {
+  sec1Tag: "1. What Is Intonation?",
+  sec1Chip: "Cents & Fine Tuning",
+  sec1Title: "More Than “Right or Wrong” — the Art of Hitting Pitch Cleanly",
+  sec1Lead: "<strong>Intonation</strong> means landing squarely on a pitch in musical context — relative to a root, a chord or an ensemble, not just in isolation. Musicians measure fine pitch offsets in <strong>cents</strong>: 100 cents equal one semitone, and 1,200 cents equal one octave.",
+  sec1LeftTitle: "Too low (flat, − cents)",
+  sec1LeftText: "Sounds dull, heavy or “sagging”. In choirs, strings and winds this most often happens when breath support drops or during descending lines.",
+  sec1RightTitle: "Too high (sharp, + cents)",
+  sec1RightText: "Sounds pinched, strained or bright. Often caused by too much tension, air pressure or grip force — especially in high registers and loud passages.",
+  sec1BtnFlat: "▶ Too low (−25 ct)",
+  sec1BtnClean: "▶ In tune (0 ct)",
+  sec1BtnSharp: "▶ Too high (+25 ct)",
+
+  sec2Tag: "2. Hearing Acoustic Beating",
+  sec2Chip: "Built-In Compass",
+  sec2Title: "Why Your Ear Feels Out-of-Tune Notes as a “Wobble”",
+  sec2Lead: "When two pitches are slightly out of tune, their sound waves alternately reinforce and cancel each other, creating a rhythmic pulsing called <strong>beating</strong>. The further apart they are, the faster the flutter. As the note slides into tune, the waves slow down and vanish into a steady glow.",
+  sec2Facts: [
+    {
+      name: "±30–35 ct (clear)",
+      desc: "Fast, restless flutter — easy to spot and ideal for starting out."
+    },
+    {
+      name: "±15–20 ct (moderate)",
+      desc: "Distinct pulsing, like a gentle tremolo riding over the sound."
+    },
+    {
+      name: "±5–10 ct (fine)",
+      desc: "Slow, lazy swelling — the precision zone for choirs, orchestras and studio work."
+    },
+    {
+      name: "0 ct (locked in)",
+      desc: "Calm radiance and open resonance — the pitch “clicks into place”."
+    }
+  ],
+  sec2BtnFast: "▶ Fast flutter (+30 ct)",
+  sec2BtnSlow: "▶ Slow wobble (+10 ct)",
+  sec2BtnLocked: "▶ Locked in (0 ct)",
+
+  sec3Tag: "3. Just vs. Equal Temperament",
+  sec3Chip: "Why 5 : 4 Locks In",
+  sec3Title: "In a Chord, “In Tune” Sounds Different From a Piano",
+  sec3Lead: "A piano uses <strong>equal temperament</strong> (every semitone is exactly 100 cents) so all 24 keys work equally well. Voices, strings and wind instruments can adjust every note live and tune chords in <strong>just intonation</strong> so the overtones align without beating:",
+  sec3Ratios: [
+    {
+      name: "Octave (2 : 1)",
+      offset: "0 ct",
+      desc: "Identical in both systems — completely still, open and friction-free."
+    },
+    {
+      name: "Pure Fifth (3 : 2)",
+      offset: "+2 ct",
+      desc: "Just a tiny 2 cents wider than on a piano — the steady backbone of any ensemble."
+    },
+    {
+      name: "Major Third (5 : 4)",
+      offset: "−14 ct",
+      desc: "Noticeably lower than on a piano! In a major chord, that slight relaxation creates the warm, glowing lock-in."
+    },
+    {
+      name: "Minor Third (6 : 5)",
+      offset: "+16 ct",
+      desc: "Noticeably higher than on a piano — gives minor chords clear calm instead of muddy tension."
+    }
+  ],
+  sec3Note: "<strong>Good to know for training:</strong> In the Intonation Trainer, <em>just intonation</em> against the drone or chord counts as “in tune” — just the way choirs, string quartets and wind sections tune in real life.",
+  sec3BtnThirdEt: "▶ Equal-tempered major 3rd (+14 ct)",
+  sec3BtnThirdJust: "▶ Just major 3rd (5 : 4)",
+  sec3BtnChordCompare: "▶ Major chord: equal → just",
+
+  sec4Tag: "4. Context-Sensitive Intonation",
+  sec4Chip: "Harmony & Melody",
+  sec4Title: "The Same Note Needs Different Micro-Tuning Depending on Its Role",
+  sec4Lead: "Great intonation is never rigid — musicians constantly balance <strong>vertical</strong> (chordal) and <strong>horizontal</strong> (melodic) listening:",
+  sec4Items: [
+    "<strong>Chord thirds (vertical):</strong> Relax major thirds slightly (−14 ct) in sustained major chords and lift minor thirds gently (+16 ct) in minor chords until the flutter disappears.",
+    "<strong>Leading tones (horizontal):</strong> In melodic lines, the leading tone (e.g. B moving to C) often leans slightly upward into its target note for expressive pull.",
+    "<strong>Root &amp; fifth as anchors:</strong> Bass and fifth build the harmonic floor. When they sit rock-solid, thirds and sixths slot in almost automatically.",
+    "<strong>Volume &amp; register:</strong> Crescendos and high notes easily push voices and instruments sharp — stay physically relaxed and listen downward toward the bass."
+  ],
+  sec4BtnChordSharp: "▶ Major chord: 3rd too sharp (+18 ct)",
+  sec4BtnChordJust: "▶ Major chord: justly tuned",
+  sec4BtnMinorJust: "▶ Minor chord: justly tuned",
+
+  sec5Tag: "5. Common Real-World Traps",
+  sec5Chip: "Voice, Strings, Winds",
+  sec5Title: "What Different Instruments Watch Out For",
+  sec5Lead: "Every instrument has its own intonation quirks — knowing them lets you adjust by ear in a split second:",
+  sec5Tips: [
+    {
+      name: "Voice &amp; Choir",
+      desc: "Descending phrases and long held notes tend to sag flat; conversely, keep final major thirds relaxed instead of pushing them sharp."
+    },
+    {
+      name: "Strings (Violin, Cello …)",
+      desc: "Use open strings as pure fifth references and hear the target pitch inwardly before shifting positions."
+    },
+    {
+      name: "Winds (Woodwinds &amp; Brass)",
+      desc: "Embouchure, airflow and room temperature shift specific notes — practicing scales over a drone builds automatic reflex correction."
+    },
+    {
+      name: "Guitar &amp; Frets",
+      desc: "Pressing too hard or pulling strings sideways bends notes sharp; fret just behind the wire with minimal finger pressure."
+    }
+  ],
+
+  sec6Tag: "6. Practice Compass for Fine Ears",
+  sec6Chip: "Training Strategy",
+  sec6Title: "4 Steps to Confident Intonation",
+  sec6Lead: "Fine intonation isn’t an innate gift — it’s trained familiarity. Just a few minutes a day against a steady reference noticeably sharpens your hearing:",
+  sec6Steps: [
+    "<strong>1. Let the foundation settle first:</strong> Absorb the drone or chord for a moment before judging — listen for calm “lock-in” rather than an isolated pitch.",
+    "<strong>2. Hum softly along:</strong> When unsure, hum the reference and then the target note — your voice often feels immediately whether it wants to move up or down.",
+    "<strong>3. Use headphones at moderate volume:</strong> Especially at ±5–15 cents, subtle beating is far clearer on headphones than through tiny phone speakers.",
+    "<strong>4. Pair the Drone with the Trainer:</strong> Play or sing slow scales over the <em>Drone &amp; Reference Pitch</em> tool, then sharpen your judgment from Level 1 to 5 in the <em>Intonation Trainer</em>."
+  ],
+  sec6JumpIntervals: "To Intervals →",
+  sec6JumpVocals: "To Voice &amp; Singing →",
+  sec6JumpPhysics: "To Physics &amp; Sound →",
+  sec6JumpTemperament: "Article: Temperament &amp; Comma →"
+};

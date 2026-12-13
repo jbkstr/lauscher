@@ -112,7 +112,10 @@ const LAUSCHER_ICON_PATHS = (() => {
     "nav-tools": `<path d="M3.5 3.5H20.5L19 11H5Z"/><path d="M7.2 6.1H16.8M7.7 8.5H16.3" stroke-width="1.3" opacity=".6"/><path d="M12 11V18M12 18L6.5 21.5M12 18L17.5 21.5"/>`,
     "daily-round": `<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10H21M8 3V7M16 3V7"/><path d="M8.5 15.5L11 18L15.5 13.2"/>`,
     "minor-chord": dot(7.5, 7, 2.2) + dot(7.5, 12.5, 2.2) + dot(7.5, 18, 2.2) +
-      `<path d="M15 3.5V19.5"/><path d="M15 19.5C18.6 18 20.5 16.3 20.5 14.4C20.5 12.6 18.6 11.8 16.8 12.8L15 13.9"/>`
+      `<path d="M15 3.5V19.5"/><path d="M15 19.5C18.6 18 20.5 16.3 20.5 14.4C20.5 12.6 18.6 11.8 16.8 12.8L15 13.9"/>`,
+    "ref-counterpoint": `<path d="M5 8.8Q12 3.2 19 8" stroke-width="1.8"/><path d="M5 15.2Q12 20.8 19 16" stroke-width="1.8"/>` +
+      nh(5, 8.8, 0.85) + nh(12, 5.85, 0.85) + nh(19, 8, 0.85) +
+      nh(5, 15.2, 0.85) + nh(12, 18.15, 0.85) + nh(19, 16, 0.85)
   };
   p["type-down"] = flip(p["type-up"]);
   p["type-arp-down"] = flip(p["type-arp-up"]);

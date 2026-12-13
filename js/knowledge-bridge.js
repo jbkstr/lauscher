@@ -16,12 +16,14 @@ const KNOWLEDGE_REF_TRAIN_CATEGORY = {
   solfege: "solfege",
   modes: "modes",
   melody: "melody",
+  counterpoint: "interval",
   rhythm: "rhythm",
   "rhythm-instruments": "rhythm",
   notation: "notation",
   "notation-symbols": "notation",
   vocals: "warmup",
   "sing-and-play": "warmup",
+  intonation: { category: "interval", sectionId: "intonation" },
   production: "production"
 };
 
@@ -46,14 +48,24 @@ const WHY_SOUND_DEGREE_CHORD_TYPE = {
 
 let _whySoundContext = null;
 
-function isTrainEarCategoryAvailable(categoryKey) {
+function isTrainEarTargetAvailable(categoryKey, sectionId = null) {
   if (!categoryKey) return false;
-  if (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled()
-    && typeof EXPLORER_MODE_POLICY !== "undefined"
-    && EXPLORER_MODE_POLICY.hiddenCategories.includes(categoryKey)) {
-    return false;
+  if (typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled()) {
+    if (typeof EXPLORER_MODE_POLICY !== "undefined"
+      && EXPLORER_MODE_POLICY.hiddenCategories.includes(categoryKey)) {
+      return false;
+    }
+    if (sectionId && typeof EXERCISE_MODE_REGISTRY !== "undefined"
+      && Object.prototype.hasOwnProperty.call(EXERCISE_MODE_REGISTRY, sectionId)
+      && EXERCISE_MODE_REGISTRY[sectionId]?.explorerMaxLevel === null) {
+      return false;
+    }
   }
   return true;
+}
+
+function isTrainEarCategoryAvailable(categoryKey) {
+  return isTrainEarTargetAvailable(categoryKey, null);
 }
 
 // ---------- 1. „WARUM KLINGT DAS SO?“ ----------
@@ -308,8 +320,36 @@ function openWhySoundChapter() {
 
 // ---------- 2. „JETZT IM GEHÖR TRAINIEREN“ ----------
 
-function getTrainEarCtaHtml(categoryKey) {
-  if (!isTrainEarCategoryAvailable(categoryKey) || typeof getCategoryTitle !== "function") return "";
+function resolveTrainEarTarget(target) {
+  if (!target) return null;
+  if (typeof target === "string") return { category: target, sectionId: null };
+  if (typeof target === "object" && target.category) {
+    return { category: target.category, sectionId: target.sectionId || null };
+  }
+  return null;
+}
+
+function getTrainEarTargetLabel(categoryKey, sectionId = null) {
+  if (sectionId === "intonation") {
+    return tr("Intonations-Trainer (zu hoch / zu tief)", "Intonation Trainer (too high / too low)", {
+      fr: "Entraîneur d’intonation (trop haut / trop bas)",
+      es: "Entrenador de entonación (alto / bajo)",
+      it: "Allenamento intonazione (calante / crescente)",
+      pl: "Trener intonacji (za wysoko / za nisko)",
+      tr: "Entonasyon Çalıştırıcısı (tiz / pes)",
+      uk: "Тренажер інтонації (вище / нижче)",
+      ur: "انٹونیشن ٹرینر (اونچا / نیچا)",
+      ar: "مدرّب التنغيم (مرتفع / منخفض)"
+    });
+  }
+  return typeof getCategoryTitle === "function" ? getCategoryTitle(categoryKey) : categoryKey;
+}
+
+function getTrainEarCtaHtml(target) {
+  const resolved = resolveTrainEarTarget(target);
+  if (!resolved) return "";
+  const { category: categoryKey, sectionId } = resolved;
+  if (!isTrainEarTargetAvailable(categoryKey, sectionId) || typeof getCategoryTitle !== "function") return "";
   const heading = tr("Jetzt im Gehör trainieren", "Now train your ear", {
     fr: "Entraîne maintenant ton oreille", es: "Ahora entrena tu oído", it: "Ora allena l’orecchio",
     pl: "Teraz trenuj słuch", tr: "Şimdi kulağını çalıştır", uk: "Тепер потренуй слух",
@@ -319,6 +359,7 @@ function getTrainEarCtaHtml(categoryKey) {
     fr: "▶ S’exercer", es: "▶ Practicar", it: "▶ Esercitati", pl: "▶ Ćwicz",
     tr: "▶ Çalış", uk: "▶ Вправлятися", ur: "▶ مشق کریں", ar: "▶ تمرّن"
   });
+  const sectionAttr = sectionId ? ` data-train-ear-section="${escapeHtml(sectionId)}"` : "";
   return `
     <aside class="knowledge-card train-ear-cta">
       <div class="train-ear-cta-icon" aria-hidden="true">
@@ -330,9 +371,9 @@ function getTrainEarCtaHtml(categoryKey) {
       </div>
       <div class="train-ear-cta-text">
         <strong>${heading}</strong>
-        <span>${escapeHtml(getCategoryTitle(categoryKey))}</span>
+        <span>${escapeHtml(getTrainEarTargetLabel(categoryKey, sectionId))}</span>
       </div>
-      <button type="button" class="btn-primary-action train-ear-cta-btn" data-train-ear-category="${categoryKey}">${btnLabel}</button>
+      <button type="button" class="btn-primary-action train-ear-cta-btn" data-train-ear-category="${escapeHtml(categoryKey)}"${sectionAttr}>${btnLabel}</button>
     </aside>`;
 }
 
@@ -341,17 +382,17 @@ function appendKnowledgeTrainEarCta(container, detail) {
   if (!container || !detail) return;
   // Aus einer laufenden Übung („Warum klingt das so?“) geöffnet: zurück geht es über den Pfeil
   if (state?.knowledgeReturnView === "exercise") return;
-  const categoryKey = detail.kind === "article"
+  const target = detail.kind === "article"
     ? KNOWLEDGE_ARTICLE_TRAIN_CATEGORY[detail.id]
     : KNOWLEDGE_REF_TRAIN_CATEGORY[detail.key];
-  const html = getTrainEarCtaHtml(categoryKey);
+  const html = getTrainEarCtaHtml(target);
   if (html) container.insertAdjacentHTML("beforeend", html);
 }
 
-function openTrainEarCategory(categoryKey) {
-  if (!isTrainEarCategoryAvailable(categoryKey) || typeof openCategoryPage !== "function") return;
+function openTrainEarCategory(categoryKey, sectionId = null) {
+  if (!isTrainEarTargetAvailable(categoryKey, sectionId) || typeof openCategoryPage !== "function") return;
   if (typeof stopPlayback === "function") stopPlayback();
-  openCategoryPage(categoryKey);
+  openCategoryPage(categoryKey, sectionId ? { sectionId } : {});
 }
 
 function initKnowledgeBridge() {
@@ -368,6 +409,6 @@ function initKnowledgeBridge() {
   document.addEventListener("click", (e) => {
     const btn = e.target?.closest?.("[data-train-ear-category]");
     if (!btn) return;
-    openTrainEarCategory(btn.dataset.trainEarCategory);
+    openTrainEarCategory(btn.dataset.trainEarCategory, btn.dataset.trainEarSection || null);
   });
 }

@@ -5361,6 +5361,226 @@ const MELODY_REFERENCE_COPY_PL = {
   sec6JumpArranging: "Do Aranżacji →"
 };
 
+const COUNTERPOINT_REFERENCE_COPY_PL = {
+  sec1Tag: "1. Czym jest kontrapunkt?",
+  sec1Chip: "Punctus contra punctum",
+  sec1Title: "Gdy dwie melodie prowadzą równorzędną rozmowę",
+  sec1Lead: "Słowo <strong>kontrapunkt</strong> pochodzi od łacińskiego <em>punctus contra punctum</em> — dosłownie „nuta przeciw nucie”. Zamiast jednej melodii z akordowym tłem kontrapunkt splata <strong>dwie lub więcej niezależnych linii melodycznych</strong> tak, by każda była śpiewna sama w sobie, a razem tworzyły spójną harmonię:",
+  sec1LeftTitle: "Homofonia (Pionowo)",
+  sec1LeftText: "Jedna główna melodia prowadzi, a pozostałe głosy tworzą pod nią zwarty akordowy dywan. Idealna, gdy na pierwszym planie jest tekst i wokal.",
+  sec1RightTitle: "Polifonia / Kontrapunkt (Poziomo)",
+  sec1RightText: "Kilka równorzędnych linii porusza się z własnym konturem i rytmem. Ucho może śledzić każdy głos osobno lub cieszyć się ich splotem.",
+  sec1BtnHomo: "▶ Homofonia (melodia + bloki akordowe)",
+  sec1BtnPoly: "▶ Kontrapunkt (dwa niezależne głosy)",
+
+  sec2Tag: "2. 4 rodzaje ruchu głosów",
+  sec2Chip: "Abecadło prowadzenia głosów",
+  sec2Title: "Jak dwa głosy mogą poruszać się względem siebie",
+  sec2Lead: "Gdy dwa głosy przechodzą z jednego dźwięku na kolejny, możliwe są dokładnie <strong>cztery rodzaje ruchu</strong> — to one decydują, czy głosy zlewają się w całość, czy brzmią niezależnie:",
+  sec2Motions: [
+    {
+      name: "Ruch przeciwny (Motus contrarius)",
+      desc: "Jeden głos wznosi się, drugi opada. Serce kontrapunktu: daje największą samodzielność i przestrzenną swobodę."
+    },
+    {
+      name: "Ruch uboczny (Motus obliquus)",
+      desc: "Jeden głos stoi w miejscu, podczas gdy drugi się porusza. Daje spokój, punkt oparcia i stanowi bazę dla wyrazistych opóźnień."
+    },
+    {
+      name: "Ruch równoległy (Motus parallelus)",
+      desc: "Oba głosy idą w tym samym kierunku w tej samej odległości. W tercjach i sekstach brzmi ciepło — ale kwinty i oktawy zlewają się zbyt mocno."
+    },
+    {
+      name: "Ruch prosty (Motus rectus)",
+      desc: "Oba głosy idą w tę samą stronę, lecz ze zmiennym interwałem (np. tercja → seksta). Stosowany z umiarem utrzymuje równowagę."
+    }
+  ],
+  sec2BtnContrary: "▶ Ruch przeciwny (rozszerzanie i zbliżanie)",
+  sec2BtnOblique: "▶ Ruch uboczny (jeden głos spoczywa)",
+  sec2BtnParallel: "▶ Ruch równoległy (ciepłe tercje)",
+  sec2BtnSimilar: "▶ Ruch prosty (ten sam kierunek, inny interwał)",
+
+  sec3Tag: "3. Konsonans i zakaz paraleli",
+  sec3Chip: "Akustyka, nie biurokracja",
+  sec3Title: "Dlaczego unika się równoległych kwint i oktaw",
+  sec3Lead: "Słynne reguły kontrapunktu to nie szkolny rygor, lecz praktyczna akustyka z jednym celem: <strong>utrzymać każdy głos wyraźnym i niezależnym</strong>:",
+  sec3Items: [
+    "<strong>Konsonanse doskonałe (<code>1, 5, 8</code>):</strong> Pryma, kwinta i oktawa mają tak proste proporcje drgań, że ich alikwoty niemal się pokrywają. Gdy dwa głosy idą równolegle w kwintach lub oktawach, ucho na chwilę zlewa je w jeden głos — wielogłos znika!",
+    "<strong>Konsonanse niedoskonałe (<code>3, 6</code>):</strong> Tercje i seksty to kręgosłup kontrapunktu: brzmią pełnie i ciepło, zachowując odrębność linii.",
+    "<strong>Dysonanse (<code>2, 4, 7, tryton</code>):</strong> Tarcie dodaje życia i pędu. W stylu ścisłym dysonans nie wpada nagle, lecz pojawia się płynnie jako dźwięk przejściowy lub przygotowane opóźnienie i rozwiązuje się sekundowo.",
+    "<strong>Podział rytmiczny i osobne szczyty:</strong> Gdy jeden głos odpoczywa na długiej nucie, drugi rozkwita — a każda linia ma swój najwyższy punkt w innym miejscu."
+  ],
+  sec3BtnParFifths: "▶ Równoległe kwinty (głosy zlewają się pusto)",
+  sec3BtnContraryThirds: "▶ Ruch przeciwny z tercjami i sekstami (jasno i żywo)",
+
+  sec4Tag: "4. 5 gatunków według Fuxa",
+  sec4Chip: "Gradus ad Parnassum (1725)",
+  sec4Title: "Krok po kroku do swobodnego kontrapunktu",
+  sec4Lead: "Kompozytor Johann Joseph Fux stworzył metodę, z której uczyli się Mozart, Haydn i Beethoven. Nad spokojną melodią bazową — <strong>cantus firmus</strong> — ćwiczy się pięć kolejnych etapów (<em>gatunków</em>):",
+  sec4Species: [
+    { name: "1. gatunek", role: "1 : 1 • Nuta przeciw nucie", desc: "Jedna konsonansowa nuta na każdy dźwięk cantus firmus. Ostrzy wyczucie ruchu przeciwnego i czystych interwałów." },
+    { name: "2. gatunek", role: "2 : 1 • Dwie przeciw jednej", desc: "Dwie półnuty na jeden dźwięk bazy. Wprowadza płynny ruch i nieakcentowane dysonanse przejściowe." },
+    { name: "3. gatunek", role: "4 : 1 • Cztery przeciw jednej", desc: "Cztery ćwierćnuty na dźwięk bazy. Tworzy żywe łuki melodyczne z dźwiękami przejściowymi i zamiennymi." },
+    { name: "4. gatunek", role: "Synkopy i opóźnienia", desc: "Konsonans przetrzymany przez kreskę taktową tworzy krótkie tarcie (np. 7–6 lub 4–3) i łagodnie opada o krok." },
+    { name: "5. gatunek", role: "Floridus • Kwiatowy", desc: "Swobodnie łączy wszystkie gatunki w śpiewną, giętką kontrmelodię — prawdziwą muzykę!" }
+  ],
+  sec4Note: "<strong>Wskazówka do 4. gatunku:</strong> W trzecim nagraniu wsłuchaj się w krótkie tarcie dokładnie na każdym nowym dźwięku basu — to słynny efekt <strong>opóźnienia</strong> (<em>suspensji</em>), który porusza od Palestriny i Bacha po muzykę filmową.",
+  sec4BtnSp1: "▶ 1. gatunek (nuta przeciw nucie)",
+  sec4BtnSp2: "▶ 2. gatunek (2 : 1 z dźwiękami przejściowymi)",
+  sec4BtnSp4: "▶ 4. gatunek (łańcuch opóźnień 7–6)",
+
+  sec5Tag: "5. Imitacja, Kanon i Fuga",
+  sec5Chip: "Jedna myśl, wiele głosów",
+  sec5Title: "Gdy głosy naśladują się i odbijają jak w lustrze",
+  sec5Lead: "Kontrapunkt staje się szczególnie porywający, gdy głosy nie tylko do siebie pasują, ale <strong>przekazują sobie ten sam temat muzyczny</strong>:",
+  sec5Items: [
+    "<strong>Imitacja:</strong> Głos 2 podejmuje ten sam motyw zaraz po głosie 1 — często w tej samej wysokości, oktawę niżej lub kwintę wyżej.",
+    "<strong>Kanon:</strong> Najbardziej rygorystyczna forma imitacji. Wszystkie głosy śpiewają lub grają identyczną melodię z przesunięciem w czasie (jak „Panie Janie” czy Kanon Pachelbela).",
+    "<strong>Fuga:</strong> Korona polifonii (mistrzostwo Jana Sebastiana Bacha). Jeden głos przedstawia temat (<em>Dux</em>), drugi odpowiada w kwincie (<em>Comes</em>), a pierwszy snuje własny <em>kontrapunkt towarzyszący</em>.",
+    "<strong>Lustra i przemiany:</strong> Kompozytorzy odwracają temat do góry nogami (<em>inwersja</em> — każdy krok w górę idzie w dół), rozciągają go (<em>augmentacja</em>) lub grają wspak (<em>rak</em>)."
+  ],
+  sec5BtnCanon: "▶ Dwugłosowy kanon (imitacja z opóźnieniem)",
+  sec5BtnInversion: "▶ Temat i inwersja (lustrzany kontrapunkt)",
+
+  sec6Tag: "6. Kontrapunkt dziś i kompas słuchowy",
+  sec6Chip: "Od Bacha do popu i filmu",
+  sec6Title: "Gdzie spotykasz kontrapunkt na co dzień — i jak go słuchać",
+  sec6Lead: "Kontrapunkt to nie tylko barokowe organy: jazzowy <strong>walking bass</strong>, melodyjne linie basu Paula McCartneya u Beatlesów, dialog dwóch gitar w rocku, kontrmelodie w refrenach pop czy tematy filmowe korzystają z dokładnie tych samych zasad.",
+  sec6Steps: [
+    "<strong>1. Śledź głosy osobno:</strong> Posłuchaj fragmentu dwa razy — najpierw nuć w myślach górną melodię, a potem skup się wyłącznie na basie.",
+    "<strong>2. Wyczuj otwieranie i zamykanie:</strong> Gdy góra rośnie, a bas schodzi w dół, od razu słyszysz charakterystyczny oddech ruchu przeciwnego.",
+    "<strong>3. Wyłapuj opóźnienia:</strong> Zwracaj uwagę na krótkie spięcia na mocnej części taktu, które zaraz opadają o jeden krok niżej.",
+    "<strong>4. Użyj go we własnych aranżacjach:</strong> Uspokój jeden głos, gdy główna melodia dużo się dzieje — a kontrmelodię wpuść w przerwach oddechowych."
+  ],
+  sec6JumpMelody: "Do Melodii i Formy →",
+  sec6JumpIntervals: "Do Interwałów →",
+  sec6JumpChords: "Do Akordów →",
+  sec6JumpArranging: "Do Aranżacji →"
+};
+
+const INTONATION_REFERENCE_COPY_PL = {
+  sec1Tag: "1. Czym jest intonacja?",
+  sec1Chip: "Centy i precyzja stroju",
+  sec1Title: "Więcej niż „dobrze czy źle” – sztuka czystego trafiania w dźwięk",
+  sec1Lead: "<strong>Intonacja</strong> to precyzyjne trafienie w wysokość dźwięku w kontekście muzycznym – względem prymy, akordu lub zespołu, a nie w próżni. Drobne odchylenia mierzy się w <strong>centach</strong>: 100 centów to dokładnie jeden półton, a 1200 centów to oktawa.",
+  sec1LeftTitle: "Za nisko (flat, − centy)",
+  sec1LeftText: "Brzmi matowo, ciężko lub „opada”. W chórze, smyczkach i dętych pojawia się często przy słabszym podparciu lub w liniach opadających.",
+  sec1RightTitle: "Za wysoko (sharp, + centy)",
+  sec1RightText: "Brzmi ciasno, napięto lub ostro. Często wynika ze zbyt dużego nacisku, napięcia albo parcia powietrza – szczególnie w wysokim rejestrze i głośnych miejscach.",
+  sec1BtnFlat: "▶ Za nisko (−25 ct)",
+  sec1BtnClean: "▶ Czysto (0 ct)",
+  sec1BtnSharp: "▶ Za wysoko (+25 ct)",
+
+  sec2Tag: "2. Słyszenie dudnień",
+  sec2Chip: "Akustyczny kompas",
+  sec2Title: "Dlaczego ucho odbiera nieczystość jako „falowanie”",
+  sec2Lead: "Gdy dwa dźwięki są minimalnie rozstrojone, ich fale na przemian się wzmacniają i znoszą, tworząc rytmiczne pulsowanie zwane <strong>dudnieniem</strong>. Im większy błąd, tym szybsze migotanie. Gdy dźwięk zbliża się do czystego miejsca, falowanie zwalnia i znika w spokojnym rezonansie.",
+  sec2Facts: [
+    {
+      name: "±30–35 ct (wyraźne)",
+      desc: "Szybkie, niespokojne drżenie – łatwe do usłyszenia i idealne na start."
+    },
+    {
+      name: "±15–20 ct (średnie)",
+      desc: "Wyraźne pulsowanie przypominające łagodne tremolo w brzmieniu."
+    },
+    {
+      name: "±5–10 ct (subtelne)",
+      desc: "Powolne, miękkie falowanie – strefa precyzji chóru, orkiestry i studia."
+    },
+    {
+      name: "0 ct (zaskoczenie)",
+      desc: "Spokojny blask i otwarty rezonans – dźwięk „wskakuje na miejsce”."
+    }
+  ],
+  sec2BtnFast: "▶ Szybkie dudnienie (+30 ct)",
+  sec2BtnSlow: "▶ Wolne falowanie (+10 ct)",
+  sec2BtnLocked: "▶ Czysto w punkt (0 ct)",
+
+  sec3Tag: "3. Strój czysty a równomiernie temperowany",
+  sec3Chip: "Dlaczego 5 : 4 „zaskakuje”",
+  sec3Title: "W akordzie „czysto” brzmi inaczej niż na fortepianie",
+  sec3Lead: "Fortepian korzysta ze <strong>stroju równomiernie temperowanego</strong> (każdy półton ma równo 100 centów), dzięki czemu wszystkie 24 tonacje działają jednakowo. Głosy, smyczki i dęte mogą korygować każdy dźwięk na żywo i stroić akordy <strong>czysto</strong>, aby alikwoty spotkały się bez dudnień:",
+  sec3Ratios: [
+    {
+      name: "Oktawa (2 : 1)",
+      offset: "0 ct",
+      desc: "Identyczna w obu systemach – całkowicie spokojna, otwarta i bez tarcia."
+    },
+    {
+      name: "Czysta kwinta (3 : 2)",
+      offset: "+2 ct",
+      desc: "Zaledwie 2 centy szersza niż na fortepianie – stabilny kręgosłup każdego zespołu."
+    },
+    {
+      name: "Tercja wielka (5 : 4)",
+      offset: "−14 ct",
+      desc: "Wyraźnie niższa niż na fortepianie! W akordzie durowym właśnie to daje ciepły, świetlisty efekt „zaskoczenia”."
+    },
+    {
+      name: "Tercja mała (6 : 5)",
+      offset: "+16 ct",
+      desc: "Wyraźnie wyższa niż na fortepianie – daje akordom molowym klarowny spokój zamiast ciężkości."
+    }
+  ],
+  sec3Note: "<strong>Ważne w ćwiczeniu:</strong> W Trenerze intonacji za „czysto” uznaje się właśnie <em>strój czysty</em> względem burdonu lub akordu – tak samo, jak intonują chóry, smyczki i dęte.",
+  sec3BtnThirdEt: "▶ Tercja wielka temperowana (+14 ct)",
+  sec3BtnThirdJust: "▶ Tercja wielka czysta (5 : 4)",
+  sec3BtnChordCompare: "▶ Akord durowy: temperowany → czysty",
+
+  sec4Tag: "4. Intonacja w kontekście",
+  sec4Chip: "Harmonia i melodia",
+  sec4Title: "Ten sam dźwięk wymaga innego dostrojenia zależnie od roli",
+  sec4Lead: "Dobra intonacja nie jest sztywna – muzycy nieustannie równoważą słyszenie <strong>pionowe</strong> (akordowe) i <strong>poziome</strong> (melodyczne):",
+  sec4Items: [
+    "<strong>Tercje akordowe (pionowo):</strong> W trzymanych akordach durowych delikatnie obniż tercję wielką (−14 ct), a w molowych lekko podnieś tercję małą (+16 ct), aż znikną dudnienia.",
+    "<strong>Dźwięki prowadzące (poziomo):</strong> W melodii dźwięk prowadzący (np. H przed C) często lekko ciąży w górę ku tonice, wzmacniając napięcie melodyczne.",
+    "<strong>Pryma i kwinta jako kotwice:</strong> Bas i kwinta tworzą fundament. Gdy stoją stabilnie, tercje i seksty niemal same odnajdują swoje miejsce.",
+    "<strong>Głośność i rejestr:</strong> W crescendo i wysokich dźwiękach łatwo pójść za wysoko – zachowaj swobodę i słuchaj w dół ku basowi."
+  ],
+  sec4BtnChordSharp: "▶ Akord durowy: tercja za wysoko (+18 ct)",
+  sec4BtnChordJust: "▶ Akord durowy: strój czysty",
+  sec4BtnMinorJust: "▶ Akord molowy: strój czysty",
+
+  sec5Tag: "5. Typowe pułapki w praktyce",
+  sec5Chip: "Głos, smyczki, dęte",
+  sec5Title: "Na co szczególnie zwracają uwagę różne instrumenty",
+  sec5Lead: "Każdy instrument ma własne nawyki intonacyjne – ich znajomość pozwala błyskawicznie korygować strój ze słuchu:",
+  sec5Tips: [
+    {
+      name: "Śpiew i chór",
+      desc: "Opadające frazy i długie nuty często zjeżdżają w dół; z kolei wielką tercję w akordzie końcowym lepiej rozluźnić, zamiast wypychać ją w górę."
+    },
+    {
+      name: "Smyczki (skrzypce, wiolonczela …)",
+      desc: "Wykorzystuj puste struny jako czyste kwinty odniesienia i przy zmianie pozycji najpierw usłysz dźwięk w głowie, a potem połóż palec."
+    },
+    {
+      name: "Dęte (drewniane i blaszane)",
+      desc: "Zadęcie, powietrze i temperatura zmieniają wysokość wybranych dźwięków – ćwiczenie z burdonem uczy odruchowej korekty."
+    },
+    {
+      name: "Gitara i progi",
+      desc: "Zbyt mocny docisk albo podciąganie struny w bok zawyża dźwięk; dociskaj strunę tuż za progiem lekką ręką."
+    }
+  ],
+
+  sec6Tag: "6. Kompas ćwiczeń dla wrażliwych uszu",
+  sec6Chip: "Strategia praktyki",
+  sec6Title: "4 kroki do pewnej intonacji",
+  sec6Lead: "Czysta intonacja to nie wrodzony dar, lecz codzienne osłuchanie – już kilka minut dziennie nad spokojnym dźwiękiem odniesienia wyraźnie wyostrza słuch:",
+  sec6Steps: [
+    "<strong>1. Najpierw usłysz fundament:</strong> Pozwól burdonowi lub akordowi chwilę wybrzmieć, zanim ocenisz – szukaj spokojnego „zaskoczenia”, nie oderwanej wysokości.",
+    "<strong>2. Cicho zanuć:</strong> Gdy masz wątpliwość, zanuć najpierw odniesienie, a potem dźwięk docelowy – ciało często od razu czuje, czy trzeba pójść wyżej czy niżej.",
+    "<strong>3. Słuchawki i umiarkowana głośność:</strong> Szczególnie przy ±5–15 centach subtelne dudnienia słychać w słuchawkach znacznie wyraźniej niż z głośnika telefonu.",
+    "<strong>4. Łącz Burdon z Trenerem:</strong> Graj lub śpiewaj wolne skale z narzędziem <em>Burdon i dźwięk odniesienia</em>, a potem szlifuj ucho od poziomu 1 do 5 w <em>Trenerze intonacji</em>."
+  ],
+  sec6JumpIntervals: "Do Interwałów →",
+  sec6JumpVocals: "Do Śpiewu i głosu →",
+  sec6JumpPhysics: "Do Fizyki i dźwięku →",
+  sec6JumpTemperament: "Artykuł: Strój i komat →"
+};
+
 if (typeof registerKnowledgeBundle === "function") {
   registerKnowledgeBundle("pl", {
     data: {
@@ -5370,6 +5590,8 @@ if (typeof registerKnowledgeBundle === "function") {
       chordsReferenceCopy: CHORDS_REFERENCE_COPY_PL,
       productionReferenceCopy: PRODUCTION_REFERENCE_COPY_PL,
       melodyReferenceCopy: MELODY_REFERENCE_COPY_PL,
+      counterpointReferenceCopy: COUNTERPOINT_REFERENCE_COPY_PL,
+      intonationReferenceCopy: INTONATION_REFERENCE_COPY_PL,
       solfegeSteps: SOLFEGE_STEPS_PL,
       solfegeStepsMinor: SOLFEGE_STEPS_MINOR_PL,
       knowledgeArticles: KNOWLEDGE_ARTICLES_PL,

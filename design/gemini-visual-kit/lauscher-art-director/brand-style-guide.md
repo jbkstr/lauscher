@@ -1,6 +1,6 @@
 # Lauscher – Marken- & Stilleitfaden für Bildmaterial
 
-Stand: 2026-11-26 · gilt für Maskottchen-Bilder, Lauscher-Looks und weitere Illustrationen
+Stand: 2026-12-13 · gilt für Maskottchen-Bilder (Standard & Metal-Theme) und weitere Illustrationen
 
 ---
 
@@ -31,7 +31,7 @@ Ein Waschbär (auf Deutsch „Waschbär“ + „lauschen“ = „Lauschebär“)
 | Ohren | groß, rund-spitz, innen **Koralle/Lachs** (≈ `#D9805F`), außen creme gerandet |
 | Schwanz | buschig, **4–5 dunkle Ringe** (≈ `#654B3B`) im Wechsel mit hellem Grau-Beige, endet dunkel |
 | Pfoten / Hände | dunkel Graubraun, vier rundliche Finger, ausdrucksstark (winken, zeigen, Daumen hoch) |
-| Kleidung | im Standard-Look **keine**. Kleidung und Accessoires kommen nur über Looks |
+| Kleidung | im Standard-Look **keine** (Ausnahme: Bonus-Theme „Metal“ mit eigener Lederweste) |
 
 ### 2.2 Zeichenstil („Tusche & Aquarell“)
 
@@ -79,37 +79,9 @@ Die App wählt das Bild nach Stimmung. Pro Stimmung gibt es mehrere Varianten, d
 7. **Kein Text, keine Buchstaben, keine Zahlen, keine Markenlogos** (die App ist in 10 Sprachen; Instrumente immer markenlos).
 8. **Gleiche Figur, gleiche Proportionen, gleiche Farben** wie in den Referenzen. Bei Zweifel lieber näher am Original bleiben.
 
-## 3. Lauscher-Looks
+## 3. Sonderfall: Bonus-Theme „Metal“
 
-Ein **Look** ist ein durchgängiges Outfit bzw. Thema für Lauscher, das überall in der App wirkt, wo Lauscher erscheint (Startseite, Übungen, Konto, Onboarding, Startanimation, Einsing-Helfer, Pausen-Erinnerung). **Nur das App-Icon bleibt immer unverändert.**
-
-### 3.1 Vorbild: der Metal-Look
-
-Den gibt es schon (Bonus-Theme „Metal“, siehe `lauscher-references.pdf`, Seiten 11–16): dieselbe Figur im selben Stil, dazu schwarze Leder-Kutte mit Nieten, Nieten-Armbänder, manchmal Beanie oder runde Sonnenbrille, dazu E-Gitarre, Drumsticks, Snare, Verstärker, Mikro-Ständer. Er bleibt trotz Metal-Attitüde **freundlich** (Pommesgabel, Grinsen, nie bedrohlich).
-
-### 3.2 Was ein Look mindestens braucht
-
-- **1 Bild pro Stimmung** (`idle`, `listening`, `happy`, `awaiting`, `question`, `thinking`, `break`) plus `logo` (Brustbild) = **8 Bilder**.
-- Besser **3–5 Varianten je Stimmung** (der Metal-Look hat 4–5), damit es nicht eintönig wird.
-- Das **Erkennungsmerkmal** des Looks (z. B. Fliege, Kopfhörer, Schal) ist in **jedem** Bild sichtbar, auch im Brustbild.
-- Tragbare Accessoires (Kleidung, Kopfbedeckung, Brille) sind besser als Instrumente in der Hand, weil die Hände für die Gesten der Stimmungen frei bleiben müssen. Instrumente passen gut zu `idle`, `happy`, `awaiting` und `break`.
-
-### 3.3 Geplante Look-Ideen
-
-Looks sollen zu den Instrumenten passen, die Nutzer im Profil wählen. Das ist die Wunschliste (Reihenfolge offen):
-
-| Look | Instrument im Profil | Erkennungsmerkmal (Vorschlag) | Props für einzelne Posen |
-|---|---|---|---|
-| Konzertpianist | Klavier | Konzert-Fliege, angedeuteter Frack-Kragen | Notenblatt, Metronom, kleiner Klavierhocker |
-| Liedermacher | Gitarre | Halstuch oder Strickmütze | Akustikgitarre, Plektrum, Kapodaster |
-| Sänger | Gesang | weicher Schal | Gesangsmikrofon, Teetasse mit Honig |
-| Groove | Bass | Cap rückwärts | E-Bass (4 Saiten) |
-| Percussion | Percussion | Stirnband | Cajón, Shaker, Sticks |
-| Streicher | Streicher | Barett oder Weste | Geige mit Bogen, Kolophonium |
-| Bläser | Bläser | Marching-Band-Mütze (dezent) | Trompete oder Saxophon |
-| Studio | Produktion | Studio-Kopfhörer (Salbeigrün) | Mischpult-Fader, Laptop, Kopfhörer um den Hals |
-
-Frühere, einfache Accessoires aus der App (können als Mini-Looks wiederkommen): Kopfhörer, Sonnenbrille, Jazz-Barett, Konzert-Fliege, Studio-Mikro, Kaffeepause, Noten-Flair, Sternen-Glanz.
+Neben den Standard-Posen gibt es ein eigenes Posen-Set für das Bonus-Theme „Metal“ (siehe `lauscher-references.pdf`, Seiten 11–18): dieselbe Figur im selben Stil, dazu schwarze Leder-Kutte mit Nieten, Nieten-Armbänder, manchmal Beanie oder runde Sonnenbrille, dazu E-Gitarre, Drumsticks, Snare, Verstärker, Mikro-Ständer. Er bleibt trotz Metal-Attitüde **freundlich** (Pommesgabel, Grinsen, nie bedrohlich). Weitere wählbare Outfits/Looks sind nicht geplant.
 
 ## 4. Marke rund um Lauscher
 
@@ -150,14 +122,12 @@ Für Szenen mit Hintergrund gilt: Hintergrund ebenfalls im Aquarell-Stil, sehr z
 - [ ] Oben rechts und unten rechts genug frei?
 - [ ] Kein Text, keine Logos, keine Markeninstrumente?
 - [ ] Stimmung eindeutig ablesbar?
-- [ ] Bei Looks: Erkennungsmerkmal sichtbar, Figur darunter unverändert?
+- [ ] Bei Metal-Posen: Lederweste sichtbar, Figur darunter unverändert?
 
 ## 7. Dateinamen für die Abgabe
 
-`<look>_<stimmung>_<nr>.png`, alles klein und englisch, zum Beispiel:
+`<standard|metal>_<stimmung>_<nr>.png`, alles klein und englisch, zum Beispiel:
 
 - `standard_awaiting_5.png` (neue Variante im Standard-Look)
-- `studio_listening_1.png`, `studio_logo.png` (neuer Look „Studio“)
+- `metal_listening_6.png` (neue Variante für das Metal-Theme)
 - `scene_milestone_trophy.png` (freie Illustration)
-
-Looks bekommen einen kurzen englischen Kennnamen: `pianist`, `songwriter`, `singer`, `groove`, `percussion`, `strings`, `brass`, `studio`.

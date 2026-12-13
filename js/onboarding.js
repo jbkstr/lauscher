@@ -293,7 +293,7 @@ function renderWelcomeGreetStep() {
   const redirectHint = document.getElementById("welcomeRedirectHint");
 
   if (greetMascot) {
-    greetMascot.innerHTML = getMascotSVG("happy", false, { slot: "welcomeGreet" });
+    greetMascot.innerHTML = getMascotSVG("happy", { slot: "welcomeGreet" });
   }
   const userName = String(state.profile?.name || "").trim();
   if (greetTitle) {

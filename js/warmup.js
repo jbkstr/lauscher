@@ -1261,7 +1261,7 @@ function renderWarmupView() {
   const mascotEl = document.getElementById("warmupMascotWrap");
   if (mascotEl) {
     const mood = w.status === "completed" ? "happy" : (isBreath ? "break" : (w.status === "running" ? "listening" : "idle"));
-    rotateMascotSlot(mascotEl, mood, false, { slot: "warmup", keepIfSameMood: true });
+    rotateMascotSlot(mascotEl, mood, { slot: "warmup", keepIfSameMood: true });
   }
 
   const phaseBadgeEl = document.getElementById("warmupPhaseBadge");

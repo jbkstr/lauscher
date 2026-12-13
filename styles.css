@@ -25425,12 +25425,7 @@ html.is-pinch-zoomed .view-container {
     margin-inline: auto;
   }
 
-  /* Startseite: 3 bzw. 4 Spalten für Kernkategorien; Stimme & Chor + Produktion nebeneinander */
-  .category-grid-home {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.68rem;
-  }
-
+  /* Startseite: Stimme & Chor + Produktion nebeneinander */
   .home-extra-sections {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -25602,12 +25597,33 @@ html.is-pinch-zoomed .view-container {
   }
 }
 
-@media (orientation: landscape) and (min-width: 920px) {
-  /* 8 Kernkategorien = 2 symmetrische 4er-Reihen */
+/* Startseite im Querformat (ab 600 px), auf Tablets & im Web (ab 720 px):
+   8 Kernkategorien als 2 farblich geschlossene 4er-Reihen –
+   oben: Intervalle, Melodien, Solfège (Pfirsich) + Notation (Flieder),
+   unten: Akkorde, Kadenzen, Tonleitern & Modi (Salbei) + Rhythmus (Flieder). */
+@media (orientation: landscape) and (min-width: 600px), (min-width: 720px) {
   .category-grid-home {
     grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.68rem;
   }
 
+  .category-grid-home .category-nav-card[data-open-category="interval"] { order: 1; }
+  .category-grid-home .category-nav-card[data-open-category="melody"]   { order: 2; }
+  .category-grid-home .category-nav-card[data-open-category="solfege"]  { order: 3; }
+  .category-grid-home .category-nav-card[data-open-category="notation"] { order: 4; }
+  .category-grid-home .category-nav-card[data-open-category="chords"]   { order: 5; }
+  .category-grid-home .category-nav-card[data-open-category="cadence"]  { order: 6; }
+  .category-grid-home .category-nav-card[data-open-category="modes"]    { order: 7; }
+  .category-grid-home .category-nav-card[data-open-category="rhythm"]   { order: 8; }
+}
+
+@media (orientation: landscape) and (min-width: 600px) and (max-width: 759px) {
+  .category-grid-home .category-nav-card {
+    padding: 0.85rem;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 920px) {
   .subpage-nodes-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }

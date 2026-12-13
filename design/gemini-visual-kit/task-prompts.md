@@ -40,43 +40,7 @@ Ideen:
 
 ---
 
-## 2. Neuen Look entwickeln (Schritt für Schritt)
-
-### 2a. Konzept
-
-> Wir entwickeln den Look **[Studio]** (passend zum Profil-Instrument [Produktion]). Schlag mir 3 Varianten für das Erkennungsmerkmal vor, das in allen 8 Bildern sichtbar ist, und je 1 passendes Prop pro Stimmung (`idle`, `listening`, `happy`, `awaiting`, `question`, `thinking`, `break`, `logo`). Beachte, dass die Hände für die Gesten frei bleiben sollen. Noch kein Bild.
-
-### 2b. Leitbild (Brustbild zuerst)
-
-Anhängen: `references/ref_logo.png`, `references/ref_idle.png`
-
-> Wir nehmen Variante [2]. Erstelle zuerst das Brustbild `[studio]_logo.png`: derselbe Kopf und dieselben Schultern wie im angehängten Logo, frontal, ruhiges Lächeln, dazu [die salbeigrünen Studio-Kopfhörer]. Das wird das Leitbild des Looks.
-
-### 2c. Restliche Stimmungen
-
-Anhängen: das freigegebene Leitbild + die passende Standard-Pose
-
-> Jetzt `[studio]_[listening]_1.png`: Nimm die Pose aus dem angehängten Standard-Bild als Vorlage und kleide Lauscher wie im Leitbild ein. Prop: [ein kleiner Mischpult-Fader, an dem er mit einer Pfote dreht]. Figur und Strich bleiben identisch.
-
-Wiederholen für `idle`, `happy`, `awaiting`, `question`, `thinking`, `break`. Danach optional 2–4 weitere Varianten je Stimmung.
-
-### 2d. Look-Kontrolle
-
-> Übersicht. Prüfe dann, ob das Erkennungsmerkmal in allen Bildern gleich aussieht (Farbe, Form, Größe), und nenne Abweichungen.
-
----
-
-## 3. Bestehende Pose „umziehen“ (schnellster Weg zu einem Look)
-
-Anhängen: genau **ein** Bild, am besten ein weißes `references/ref_*.png` (für andere Posen eins aus `poses/standard/`)
-
-> Bearbeite das angehängte Bild: Ändere **nur** [setze Lauscher eine dunkelgrüne Strickmütze auf und binde ihm ein rostrotes Halstuch um]. Pose, Gesicht, Farben, Strich und Bildausschnitt bleiben exakt gleich. Hintergrund transparent (PNG mit Alphakanal). Dateiname: `[songwriter]_[idle]_1.png`.
-
-Tipp: Gemini kann Bilder gezielt bearbeiten. Für Looks ist das oft konsistenter als eine Neuzeichnung.
-
----
-
-## 4. Illustration / Szene
+## 2. Illustration / Szene
 
 Anhängen: 1 passende Pose aus `poses/` (das Modellblatt steckt schon im Skill)
 
@@ -91,7 +55,7 @@ Weitere Szenen-Ideen:
 
 ---
 
-## 5. Nachbessern
+## 3. Nachbessern
 
 > Fast gut. Bitte ändere nur: [die Augenmaske ist zu schwarz und zu scharf, sie soll weicher auslaufen wie im Modellblatt] / [der Schwanz ist abgeschnitten] / [die Kontur wirkt zu gleichmäßig, mehr Tusche-Charakter] / [der Hintergrund hat einen Schatten, bitte rein weiß]. Sonst alles exakt gleich lassen.
 
@@ -106,7 +70,7 @@ Häufige Abweichungen, auf die du achten solltest:
 
 ---
 
-## 6. Übergabe
+## 4. Übergabe
 
 > Übersicht. Liste nur die freigegebenen Bilder mit Dateiname und einer Zeile Beschreibung auf.
 
@@ -114,6 +78,6 @@ Bilder dann herunterladen, nach der Liste benennen und in einen Ordner legen, z.
 
 ---
 
-## 7. Bestehende Pose in HD neu zeichnen
+## 5. Bestehende Pose in HD neu zeichnen
 
 Eigene Anleitung mit Vorlagen, Prompt und Checkliste: [redraw-hd.md](redraw-hd.md). Kurzfassung: Vorlage `hd_<look>_<stimmung>_<nr>.png` plus `quality_reference_<look>.jpg` anhängen, Pose exakt übernehmen lassen, Ergebnis unter genau dem Vorlagen-Namen in `design/gemini-output/<datum>/` ablegen.

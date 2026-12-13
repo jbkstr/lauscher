@@ -5420,6 +5420,50 @@ runTest("Schema 3 → 4: Alt-Mixe werden verlustfrei migriert (gemerkte Übungen
   assert.equal(migrated.savedExercises[0].bpm, 90);
 });
 
+runTest("Schema 4 → 5: Frühere Maskottchen-Accessoires werden bereinigt", () => {
+  const legacyProfile = {
+    schemaVersion: 4,
+    name: "Mila",
+    companionAccessory: "headphones",
+    companionAccessories: ["headphones", "beret"]
+  };
+  const migratedRaw = sb.migrateUserProfileSchema(legacyProfile);
+  assert.equal(migratedRaw.schemaVersion, getLex("PROFILE_SCHEMA_VERSION"));
+  assert.equal(Object.prototype.hasOwnProperty.call(migratedRaw, "companionAccessory"), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(migratedRaw, "companionAccessories"), false);
+
+  const sanitized = sb.sanitizeUserProfile(migratedRaw);
+  assert.equal(sanitized.name, "Mila");
+  assert.equal(Object.prototype.hasOwnProperty.call(sanitized, "companionAccessory"), false);
+  assert.equal(Object.prototype.hasOwnProperty.call(sanitized, "companionAccessories"), false);
+  assert.equal(typeof sb.getMascotSVG("idle", { slot: "hero" }), "string");
+});
+
+runTest("Wissensmodul Intonation: Renderer, direkter Übungs-Link & Entdecker-Modus", () => {
+  const html = sb.renderIntonationReferenceHTML();
+  assert.ok(html.includes('data-play-intonation-demo="flat-25"'), "Intonations-Kapitel braucht Hörbeispiele");
+  assert.ok(html.includes('data-play-intonation-demo="chord-compare"'), "Intonations-Kapitel braucht Akkord-Vergleich");
+  assert.ok(html.includes('data-open-article-link="art-temperament"'), "Intonations-Kapitel verlinkt auf den Stimmungs-Artikel");
+
+  const refTarget = getLex("KNOWLEDGE_REF_TRAIN_CATEGORY").intonation;
+  assert.equal(refTarget.category, "interval");
+  assert.equal(refTarget.sectionId, "intonation");
+
+  const prevExplorer = appState.settings.explorerMode;
+  try {
+    appState.settings.explorerMode = false;
+    const cta = sb.getTrainEarCtaHtml(refTarget);
+    assert.ok(cta.includes('data-train-ear-category="interval"'), "CTA verweist auf Kategorie Intervalle");
+    assert.ok(cta.includes('data-train-ear-section="intonation"'), "CTA springt direkt in die Intonations-Unterseite");
+
+    appState.settings.explorerMode = true;
+    assert.equal(sb.isTrainEarTargetAvailable("interval", "intonation"), false, "Intonation-CTA bleibt im Entdecker-Modus aus");
+    assert.equal(sb.getTrainEarCtaHtml(refTarget), "");
+  } finally {
+    appState.settings.explorerMode = prevExplorer;
+  }
+});
+
 runTest("Gemerkte Übungen: vollständige Konfiguration, Duplikaterkennung & Undo-Löschen", () => {
   const profileBackup = JSON.parse(JSON.stringify(appState.profile));
   const origUndoToast = sb.showUndoToast;

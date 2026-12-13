@@ -509,7 +509,7 @@ function applyHomeFreshStartSuggestion() {
 function renderHomeProfileGreeting() {
   applyHomeFreshStartSuggestion();
   state.updateQuickStartLabel();
-  rotateMascotSlot("heroMascotSvg", "idle", true, {
+  rotateMascotSlot("heroMascotSvg", "idle", {
     slot: "hero",
     keepIfSameMood: state.currentView !== "home",
     forceRotate: state.currentView === "home"
@@ -577,7 +577,7 @@ function syncBreakReminderControls() {
 
 function renderBreakReminderModalContent() {
   const mins = getBreakReminderMinutes();
-  rotateMascotSlot("breakReminderMascot", "break", true, { slot: "break", forceRotate: true });
+  rotateMascotSlot("breakReminderMascot", "break", { slot: "break", forceRotate: true });
   const bodyEl = document.getElementById("breakReminderBody");
   if (bodyEl) {
     bodyEl.textContent = tf(
@@ -1612,8 +1612,7 @@ const PROFILE_EDIT_DROPDOWN_KEYS = new Set([
   "profile-role",
   "instruments",
   "focus",
-  "profile-title",
-  "accessory"
+  "profile-title"
 ]);
 // Leeres Profil ohne Übung: „Profil bearbeiten“ im Konto hervorheben (früher klappte das Formular automatisch auf)
 function shouldAutoOpenProfileEdit(profile) {
@@ -1744,7 +1743,7 @@ const ACCOUNT_ROW_CHEVRON_SVG = `<svg class="account-row-chevron" viewBox="0 0 2
 function renderProfileAccountView(options = {}) {
   const p = state.profile || createDefaultProfile();
   if (!options.keepMascot) {
-    rotateMascotSlot("spaceMascotSvg", "idle", true, { slot: "space", forceRotate: true });
+    rotateMascotSlot("spaceMascotSvg", "idle", { slot: "space", forceRotate: true });
   }
   document.getElementById("spaceProfileEditBtn")?.classList.toggle("is-suggested", shouldAutoOpenProfileEdit(p));
 
@@ -1903,45 +1902,6 @@ function renderProfileAccountView(options = {}) {
       focusSuggRow.classList.add("hidden");
       focusSuggRow.innerHTML = "";
     }
-  }
-
-  const accField = document.getElementById("profileAccessoryField");
-  if (accField) accField.classList.toggle("hidden", !MASCOT_LOOKS_ENABLED);
-  const accWrap = MASCOT_LOOKS_ENABLED ? document.getElementById("profileAccessoryGroup") : null;
-  if (accWrap) {
-    const activeAccs = getResolvedProfileAccessories(p);
-    const accOptions = PROFILE_ACCESSORY_OPTIONS.map(opt => ({
-      key: opt.key,
-      label: getLocalizedProfileAccessoryLabel(opt)
-    }));
-    renderProfileMultiDropdown({
-      containerEl: accWrap,
-      key: "accessory",
-      options: accOptions,
-      selectedKeys: activeAccs,
-      placeholderText: tr("Klassisch (ohne Extras)", "Classic (no extras)"),
-      emptyTagsText: tr("Klassisch (ohne Extras)", "Classic (no extras)"),
-      resetOption: {
-        key: PROFILE_ACCESSORY_NONE_KEY,
-        label: tr("Ohne Extras (Klassisch)", "No extras (Classic)"),
-        isActive: activeAccs.length === 0
-      },
-      onReset: () => {
-        state.profile.companionAccessories = [];
-        state.profile.companionAccessory = PROFILE_ACCESSORY_NONE_KEY;
-        saveUserProfile(state.profile);
-        renderProfileAccountView();
-        renderHomeProfileGreeting();
-      },
-      onToggle: (accKey) => {
-        const nextAccs = toggleProfileAccessoryValue(getResolvedProfileAccessories(state.profile), accKey);
-        state.profile.companionAccessories = nextAccs;
-        state.profile.companionAccessory = nextAccs[0] || PROFILE_ACCESSORY_NONE_KEY;
-        saveUserProfile(state.profile);
-        renderProfileAccountView();
-        renderHomeProfileGreeting();
-      }
-    });
   }
 
   document.querySelectorAll("[data-notation]").forEach(btn => {

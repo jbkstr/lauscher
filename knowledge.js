@@ -6958,3 +6958,519 @@ function renderMelodyReferenceHTML() {
     </article>
   `;
 }
+
+// =========================================================================
+// WISSENSMODUL: KONTRAPUNKT & STIMMFÜHRUNG (DE + gemeinsamer Renderer)
+// =========================================================================
+const COUNTERPOINT_REFERENCE_COPY_DE = {
+  sec1Tag: "1. Was ist Kontrapunkt?",
+  sec1Chip: "Punctus contra punctum",
+  sec1Title: "Wenn zwei Melodien ein gleichberechtigtes Gespräch führen",
+  sec1Lead: "Der Begriff <strong>Kontrapunkt</strong> stammt vom lateinischen <em>punctus contra punctum</em> – wörtlich „Note gegen Note“. Statt einer Melodie mit stummer Akkordbegleitung webt der Kontrapunkt <strong>zwei oder mehr eigenständige Melodielinien</strong> so ineinander, dass jede Stimme für sich singbar bleibt und alle gemeinsam schlüssige Harmonien ergeben:",
+  sec1LeftTitle: "Homophonie (Vertikal)",
+  sec1LeftText: "Eine klare Hauptmelodie führt, während die übrigen Stimmen als geschlossener Akkord-Teppich darunter folgen. Ideal für Songs mit Text im Fokus.",
+  sec1RightTitle: "Polyphonie / Kontrapunkt (Horizontal)",
+  sec1RightText: "Mehrere gleichberechtigte Linien bewegen sich mit eigener Kontur und eigenem Rhythmus. Das Ohr kann jeder Stimme einzeln folgen oder ihr Zusammenspiel genießen.",
+  sec1BtnHomo: "▶ Homophonie (Melodie + Akkordblöcke)",
+  sec1BtnPoly: "▶ Kontrapunkt (zwei selbstständige Stimmen)",
+
+  sec2Tag: "2. Die 4 Stimmbewegungen",
+  sec2Chip: "Das Bewegungs-ABC",
+  sec2Title: "Wie sich zwei Stimmen zueinander bewegen können",
+  sec2Lead: "Sobald zwei Stimmen von einem Ton zum nächsten schreiten, entstehen genau <strong>vier mögliche Bewegungsarten</strong> – sie entscheiden darüber, ob Stimmen verschmelzen oder eigenständig leuchten:",
+  sec2Motions: [
+    {
+      name: "Gegenbewegung (Motus contrarius)",
+      desc: "Eine Stimme steigt, die andere fällt. Das Herzstück des Kontrapunkts: Sie erzeugt die größte Unabhängigkeit und räumliche Weite."
+    },
+    {
+      name: "Seitenbewegung (Motus obliquus)",
+      desc: "Eine Stimme bleibt liegen, während die andere sich bewegt. Schafft Ruhe, klare Orientierung und bildet die Basis für ausdrucksstarke Vorhalte."
+    },
+    {
+      name: "Parallelbewegung (Motus parallelus)",
+      desc: "Beide Stimmen bewegen sich im selben Abstand in dieselbe Richtung. In Terzen und Sexten klingt das warm und voll – bei Quinten und Oktaven verschmelzen die Stimmen zu stark."
+    },
+    {
+      name: "Gerade Bewegung (Motus rectus)",
+      desc: "Beide Stimmen gehen in dieselbe Richtung, aber mit wechselndem Intervall (z. B. Terz → Sexte). Sparsam eingesetzt hält sie die Balance."
+    }
+  ],
+  sec2BtnContrary: "▶ Gegenbewegung (öffnen & schließen)",
+  sec2BtnOblique: "▶ Seitenbewegung (eine Stimme ruht)",
+  sec2BtnParallel: "▶ Parallelbewegung (warme Terzen)",
+  sec2BtnSimilar: "▶ Gerade Bewegung (gleiche Richtung, neuer Abstand)",
+
+  sec3Tag: "3. Konsonanz & Parallelen-Verbot",
+  sec3Chip: "Hörpsychologie statt Bürokratie",
+  sec3Title: "Warum parallele Quinten und Oktaven im Kontrapunkt verboten sind",
+  sec3Lead: "Die berühmten Regeln des Kontrapunkts sind keine trockene Pflicht, sondern angewandte Akustik – ihr einziges Ziel ist es, <strong>jede Stimme klar hörbar und selbstständig zu halten</strong>:",
+  sec3Items: [
+    "<strong>Vollkommene Konsonanzen (<code>1, 5, 8</code>):</strong> Prime, Quinte und Oktave haben so einfache Schwingungsverhältnisse, dass ihre Obertöne fast deckungsgleich sind. Laufen zwei Stimmen parallel in Quinten oder Oktaven, verschmelzen sie im Ohr kurzzeitig zu einer einzigen Stimme – die Mehrstimmigkeit bricht zusammen!",
+    "<strong>Unvollkommene Konsonanzen (<code>3, 6</code>):</strong> Terzen und Sexten sind das Rückgrat des Kontrapunkts: Sie klingen warm und farbig, ohne die Eigenständigkeit der Stimmen aufzulösen.",
+    "<strong>Dissonanzen (<code>2, 4, 7, Tritonus</code>):</strong> Reibung sorgt für Leben und Vorwärtsdrang. Im strengen Satz platzt eine Dissonanz nicht unvorbereitet hinein, sondern erscheint fließend als Durchgang oder gebundener Vorhalt und löst sich stufenweise auf.",
+    "<strong>Rhythmische Arbeitsteilung &amp; eigene Höhepunkte:</strong> Ruht die obere Stimme auf einem langen Ton, darf die untere aufblühen – und jede Linie hat ihren eigenen höchsten Punkt zu einer anderen Zeit."
+  ],
+  sec3BtnParFifths: "▶ Parallele Quinten (Stimmen verschmelzen hohl)",
+  sec3BtnContraryThirds: "▶ Gegenbewegung mit Terzen & Sexten (klar & lebendig)",
+
+  sec4Tag: "4. Die 5 Gattungen nach Fux",
+  sec4Chip: "Gradus ad Parnassum (1725)",
+  sec4Title: "Schritt für Schritt zum freien Kontrapunkt",
+  sec4Lead: "Der Komponist Johann Joseph Fux entwickelte ein Trainingsprogramm, nach dem schon Mozart, Haydn und Beethoven lernten. Über einer ruhigen Grundmelodie – dem <strong>Cantus firmus</strong> – übt man fünf aufeinander aufbauende Stufen (<em>Gattungen</em>):",
+  sec4Species: [
+    { name: "1. Gattung", role: "1 : 1 • Note gegen Note", desc: "Auf jeden Ton des Cantus firmus genau ein konsonanter Ton. Schärft den Blick für Gegenbewegung und saubere Zielintervalle." },
+    { name: "2. Gattung", role: "2 : 1 • Zwei gegen eine", desc: "Zwei halbe Noten pro Grundton. Erstmals kommen fließende, unbetonte Durchgangsdissonanzen ins Spiel." },
+    { name: "3. Gattung", role: "4 : 1 • Vier gegen eine", desc: "Vier Viertel pro Grundton. Lebendige Melodiebögen mit Durchgangs- und Wechselnoten entstehen." },
+    { name: "4. Gattung", role: "Synkopen & Vorhalte", desc: "Ein konsonanter Ton wird über den Taktstrich gehalten, reibt sich kurz als Dissonanz (z. B. 7–6 oder 4–3) und löst sich sanft abwärts auf." },
+    { name: "5. Gattung", role: "Floridus • Blühend", desc: "Verbindet alle vier Gattungen frei zu einer ausdrucksstarken, geschmeidigen Gegenmelodie – echte Musik!" }
+  ],
+  sec4Note: "<strong>Hör-Tipp für die 4. Gattung:</strong> Achte beim dritten Hörbeispiel auf die kurze Reibung genau auf jedem neuen Basston – das ist der berühmte <strong>Vorhalts-Effekt</strong> (<em>Suspension</em>), der von Palestrina über Bach bis zu modernen Filmscores für Gänsehaut sorgt.",
+  sec4BtnSp1: "▶ 1. Gattung (Note gegen Note)",
+  sec4BtnSp2: "▶ 2. Gattung (2 : 1 mit Durchgangstönen)",
+  sec4BtnSp4: "▶ 4. Gattung (7–6-Vorhaltskette mit Synkopen)",
+
+  sec5Tag: "5. Imitation, Kanon & Fuge",
+  sec5Chip: "Eine Idee, viele Stimmen",
+  sec5Title: "Wenn Stimmen sich gegenseitig nachahmen und spiegeln",
+  sec5Lead: "Kontrapunkt wird besonders faszinierend, wenn die Stimmen nicht nur irgendwie zusammenpassen, sondern <strong>dasselbe musikalische Thema</strong> untereinander weiterreichen:",
+  sec5Items: [
+    "<strong>Imitation:</strong> Stimme 2 greift kurz nach Stimme 1 exakt dasselbe Motiv auf – oft auf derselben Tonhöhe, eine Oktave tiefer oder eine Quinte höher.",
+    "<strong>Kanon:</strong> Die strengste Form der Imitation. Alle Stimmen spielen oder singen über das ganze Stück genau dieselbe Melodie, nur zeitversetzt (wie bei „Bruder Jakob“ oder Pachelbels Kanon).",
+    "<strong>Fuge:</strong> Die Königsdisziplin (meisterhaft bei Johann Sebastian Bach). Eine Stimme stellt das Thema (<em>Dux</em>) allein vor, die nächste antwortet auf der Quinte (<em>Comes</em>), während Stimme 1 eine eigene Gegenmelodie (<em>Kontrasubjekt</em>) weiterspinnt.",
+    "<strong>Spiegel &amp; Verwandlung:</strong> Komponisten drehen ein Thema auf den Kopf (<em>Umkehrung</em> – jeder Schritt aufwärts wird zum Schritt abwärts), dehnen es in Zeitlupe (<em>Augmentation</em>) oder spielen es rückwärts (<em>Krebs</em>)."
+  ],
+  sec5BtnCanon: "▶ Zweistimmiger Kanon (zeitversetzte Imitation)",
+  sec5BtnInversion: "▶ Thema & Umkehrung (Spiegelbild im Kontrapunkt)",
+
+  sec6Tag: "6. Kontrapunkt heute & Hör-Kompass",
+  sec6Chip: "Von Bach bis Pop & Film",
+  sec6Title: "Wo dir Kontrapunkt jeden Tag begegnet – und wie du ihn hörst",
+  sec6Lead: "Kontrapunkt klingt nicht nur nach Barock-Orgel oder Renaissance-Chor: Ein <strong>Walking Bass</strong> im Jazz, Paul McCartneys melodiöse Basslinien bei den Beatles, zwei sich antwortende E-Gitarren im Rock, Gegenmelodien im Pop-Refrain oder epische Filmmusik-Themen nutzen exakt dieselben Prinzipien.",
+  sec6Steps: [
+    "<strong>1. Stimmen einzeln verfolgen:</strong> Höre eine Passage zweimal – beim ersten Mal singst du innerlich die höchste Linie mit, beim zweiten Mal nur den tiefsten Bass.",
+    "<strong>2. Auf Öffnen und Schließen achten:</strong> Wenn die obere Linie steigt und der Bass fällt, hörst du sofort das typische Aufblühen der Gegenbewegung.",
+    "<strong>3. Vorhalte als Reibung spüren:</strong> Achte auf kurze Spannungsmomente auf betonten Schlägen, die sich sofort einen Schritt tiefer entspannen.",
+    "<strong>4. Selbst im Arrangement nutzen:</strong> Halte eine Stimme ruhig, wenn die Hauptmelodie viel los hat – und lass die Gegenstimme in den Atemlöchern antworten."
+  ],
+  sec6JumpMelody: "Zu Melodie & Songform →",
+  sec6JumpIntervals: "Zu Intervallen →",
+  sec6JumpChords: "Zu Akkorden →",
+  sec6JumpArranging: "Zu Arrangieren →"
+};
+
+function getLocalizedCounterpointReferenceCopy() {
+  return pickLocalizedKnowledgeData(
+    COUNTERPOINT_REFERENCE_COPY_DE,
+    typeof COUNTERPOINT_REFERENCE_COPY_EN !== "undefined" ? COUNTERPOINT_REFERENCE_COPY_EN : undefined,
+    typeof COUNTERPOINT_REFERENCE_COPY_FR !== "undefined" ? COUNTERPOINT_REFERENCE_COPY_FR : undefined,
+    "counterpointReferenceCopy"
+  );
+}
+
+function renderCounterpointReferenceHTML() {
+  const copy = getLocalizedCounterpointReferenceCopy();
+  return `
+    <!-- 1. Was ist Kontrapunkt? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">${copy.sec1Tag}</span>
+        <span class="k-ratio-chip">${copy.sec1Chip}</span>
+      </div>
+      <h4>${copy.sec1Title}</h4>
+      <p>${copy.sec1Lead}</p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>${copy.sec1LeftTitle}</h5>
+          <p>${copy.sec1LeftText}</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>${copy.sec1RightTitle}</h5>
+          <p>${copy.sec1RightText}</p>
+        </div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="homophony">${copy.sec1BtnHomo}</button>
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="polyphony">${copy.sec1BtnPoly}</button>
+      </div>
+    </article>
+
+    <!-- 2. Die 4 Stimmbewegungen -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">${copy.sec2Tag}</span>
+        <span class="k-ratio-chip">${copy.sec2Chip}</span>
+      </div>
+      <h4>${copy.sec2Title}</h4>
+      <p>${copy.sec2Lead}</p>
+      <div class="physics-fact-grid">
+        ${copy.sec2Motions.map(m => `
+          <div class="physics-fact-item">
+            <strong>${m.name}</strong>
+            ${m.desc}
+          </div>
+        `).join("")}
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="motion-contrary">${copy.sec2BtnContrary}</button>
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="motion-oblique">${copy.sec2BtnOblique}</button>
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="motion-parallel">${copy.sec2BtnParallel}</button>
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="motion-similar">${copy.sec2BtnSimilar}</button>
+      </div>
+    </article>
+
+    <!-- 3. Konsonanz & Parallelen-Verbot -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">${copy.sec3Tag}</span>
+        <span class="k-ratio-chip">${copy.sec3Chip}</span>
+      </div>
+      <h4>${copy.sec3Title}</h4>
+      <p>${copy.sec3Lead}</p>
+      <ul class="k-physics-list">
+        ${copy.sec3Items.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="parallel-fifths">${copy.sec3BtnParFifths}</button>
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="contrary-thirds">${copy.sec3BtnContraryThirds}</button>
+      </div>
+    </article>
+
+    <!-- 4. Die 5 Gattungen nach Fux -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">${copy.sec4Tag}</span>
+        <span class="k-ratio-chip">${copy.sec4Chip}</span>
+      </div>
+      <h4>${copy.sec4Title}</h4>
+      <p>${copy.sec4Lead}</p>
+      <div class="prod-band-grid">
+        ${copy.sec4Species.map(s => `
+          <div class="prod-band-card">
+            <div class="prod-band-head">
+              <span class="prod-band-hz">${s.name}</span>
+              <span class="prod-band-range">${s.role}</span>
+            </div>
+            <p class="prod-band-desc">${s.desc}</p>
+          </div>
+        `).join("")}
+      </div>
+      <div class="k-meta-box" style="margin-top:0.55rem;">
+        <div>${copy.sec4Note}</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="species-1">${copy.sec4BtnSp1}</button>
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="species-2">${copy.sec4BtnSp2}</button>
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="species-4">${copy.sec4BtnSp4}</button>
+      </div>
+    </article>
+
+    <!-- 5. Imitation, Kanon & Fuge -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
+        <span class="k-ratio-chip">${copy.sec5Chip}</span>
+      </div>
+      <h4>${copy.sec5Title}</h4>
+      <p>${copy.sec5Lead}</p>
+      <ul class="k-physics-list">
+        ${copy.sec5Items.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="canon">${copy.sec5BtnCanon}</button>
+        <button type="button" class="btn-tool" data-play-counterpoint-demo="inversion">${copy.sec5BtnInversion}</button>
+      </div>
+    </article>
+
+    <!-- 6. Kontrapunkt heute & Hör-Kompass -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">${copy.sec6Tag}</span>
+        <span class="k-ratio-chip">${copy.sec6Chip}</span>
+      </div>
+      <h4>${copy.sec6Title}</h4>
+      <p>${copy.sec6Lead}</p>
+      <ul class="article-steps-list">
+        ${copy.sec6Steps.map(step => `<li>${step}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="melody">${copy.sec6JumpMelody}</button>
+        <button type="button" class="btn-tool" data-jump-ref="intervals">${copy.sec6JumpIntervals}</button>
+        <button type="button" class="btn-tool" data-jump-ref="chords">${copy.sec6JumpChords}</button>
+        <button type="button" class="btn-tool" data-jump-ref="arranging">${copy.sec6JumpArranging}</button>
+      </div>
+    </article>
+  `;
+}
+
+// =========================================================================
+// WISSENSMODUL: INTONATION (DE + gemeinsamer Renderer)
+// =========================================================================
+const INTONATION_REFERENCE_COPY_DE = {
+  sec1Tag: "1. Was ist Intonation?",
+  sec1Chip: "Cent & Feinabstimmung",
+  sec1Title: "Mehr als „richtig oder falsch“ – die Kunst des exakten Treffens",
+  sec1Lead: "<strong>Intonation</strong> bedeutet, einen Ton nicht nur ungefähr, sondern im Klangzusammenhang exakt sauber zu treffen – bezogen auf einen Grundton, einen Akkord oder das Ensemble. Feine Abweichungen messen Musiker:innen in <strong>Cent</strong>: 100 Cent sind genau ein Halbton, 1.200 Cent eine Oktave.",
+  sec1LeftTitle: "Zu tief (flat, − Cent)",
+  sec1LeftText: "Klingt matt, schwer oder „hängend“. Im Chor, bei Streichern und Bläsern passiert das oft bei sinkender Körperspannung oder in absteigenden Linien.",
+  sec1RightTitle: "Zu hoch (sharp, + Cent)",
+  sec1RightText: "Klingt eng, gedrückt oder schrill. Entsteht häufig bei zu viel Druck, Luft oder Anspannung – besonders in hohen Lagen und bei lauten Stellen.",
+  sec1BtnFlat: "▶ Zu tief (−25 ct)",
+  sec1BtnClean: "▶ Sauber (0 ct)",
+  sec1BtnSharp: "▶ Zu hoch (+25 ct)",
+
+  sec2Tag: "2. Schwebungen hören",
+  sec2Chip: "Akustischer Kompass",
+  sec2Title: "Warum das Ohr Verstimmungen als „Wabern“ spürt",
+  sec2Lead: "Sind zwei Töne minimal gegeneinander verstimmt, verstärken und schwächen sich ihre Schallwellen abwechselnd – ein rhythmisches Pulsieren entsteht: die <strong>Schwebung</strong>. Je größer der Abstand, desto schneller das Flirren. Rückt der Ton an die saubere Stelle, wird das Wogen langsamer und verschwindet schließlich ganz.",
+  sec2Facts: [
+    {
+      name: "±30–35 ct (deutlich)",
+      desc: "Schnelles, unruhiges Flirren – leicht zu hören und ideal für den Einstieg."
+    },
+    {
+      name: "±15–20 ct (mittel)",
+      desc: "Klar hörbares Pulsieren wie ein sanftes Tremolo über dem Klang."
+    },
+    {
+      name: "±5–10 ct (fein)",
+      desc: "Langsames, träges Wogen – der Feinbereich für Chor, Orchester und Studio."
+    },
+    {
+      name: "0 ct (eingerastet)",
+      desc: "Ruhiges Leuchten und spürbare Resonanz – der Ton „rastet ein“."
+    }
+  ],
+  sec2BtnFast: "▶ Starkes Flirren (+30 ct)",
+  sec2BtnSlow: "▶ Langsames Wogen (+10 ct)",
+  sec2BtnLocked: "▶ Eingerastet (0 ct)",
+
+  sec3Tag: "3. Reine vs. gleichstufige Stimmung",
+  sec3Chip: "Warum 5 : 4 einrastet",
+  sec3Title: "Im Akkord klingt „rein“ anders als am Klavier",
+  sec3Lead: "Ein Klavier nutzt die <strong>gleichstufige Stimmung</strong> (jeder Halbton genau 100 Cent), damit alle 24 Tonarten gleichermaßen funktionieren. Stimmen, Streicher und Bläser können jeden Ton flexibel anpassen und stimmen Akkorde <strong>rein</strong>, sodass sich die Obertöne ohne Schwebung treffen:",
+  sec3Ratios: [
+    {
+      name: "Oktave (2 : 1)",
+      offset: "0 ct",
+      desc: "In beiden Stimmungen identisch – absolut ruhig, offen und ohne Reibung."
+    },
+    {
+      name: "Reine Quinte (3 : 2)",
+      offset: "+2 ct",
+      desc: "Nur winzige 2 Cent weiter als am Klavier – das stabile Rückgrat im Ensemble."
+    },
+    {
+      name: "Große Terz (5 : 4)",
+      offset: "−14 ct",
+      desc: "Spürbar tiefer als am Klavier! Im Dur-Akkord erzeugt genau das den warmen, strahlenden „Einrast-Effekt“."
+    },
+    {
+      name: "Kleine Terz (6 : 5)",
+      offset: "+16 ct",
+      desc: "Spürbar höher als am Klavier – schenkt Moll-Akkorden klare Ruhe statt stumpfem Druck."
+    }
+  ],
+  sec3Note: "<strong>Wichtig für die Übung:</strong> Im Intonations-Trainer gilt deshalb <em>rein gestimmt</em> zum Bordun oder Akkord als „sauber“ – genau so, wie Streicher, Bläser und Chöre in der Praxis intonieren.",
+  sec3BtnThirdEt: "▶ Dur-Terz gleichstufig (+14 ct)",
+  sec3BtnThirdJust: "▶ Dur-Terz rein (5 : 4)",
+  sec3BtnChordCompare: "▶ Dur-Akkord: gleichstufig → rein",
+
+  sec4Tag: "4. Intonation im Zusammenklang",
+  sec4Chip: "Harmonie & Melodie",
+  sec4Title: "Dieselbe Note braucht je nach Rolle eine andere Feinabstimmung",
+  sec4Lead: "Gute Intonation ist nicht starr – Musizierende balancieren ständig zwischen <strong>vertikalem</strong> (Akkord-) und <strong>horizontalem</strong> (Melodie-)Hören:",
+  sec4Items: [
+    "<strong>Akkord-Terzen (vertikal):</strong> In liegenden Dur-Akkorden die große Terz leicht entspannen (−14 ct), in Moll-Akkorden die kleine Terz sanft anheben (+16 ct), bis das Flirren verschwindet.",
+    "<strong>Leittöne (horizontal):</strong> In einer Melodie zieht der Leitton (z. B. H vor C) oft ein Stück nach oben zum Zielton – das erhöht die melodische Spannung.",
+    "<strong>Grundton &amp; Quinte als Anker:</strong> Bass und Quinte tragen das Fundament. Stehen sie ruhig, finden Terzen und Sexten fast von selbst ihren Platz.",
+    "<strong>Lautstärke &amp; Lage:</strong> Beim lauter Werden oder in hohen Lagen rutschen viele Stimmen und Instrumente nach oben – bewusst locker bleiben und nach unten hören."
+  ],
+  sec4BtnChordSharp: "▶ Dur-Akkord: Terz zu hoch (+18 ct)",
+  sec4BtnChordJust: "▶ Dur-Akkord: rein gestimmt",
+  sec4BtnMinorJust: "▶ Moll-Akkord: rein gestimmt",
+
+  sec5Tag: "5. Typische Fallen in der Praxis",
+  sec5Chip: "Stimme, Streicher, Bläser",
+  sec5Title: "Worauf unterschiedliche Instrumente besonders achten",
+  sec5Lead: "Jedes Instrument hat eigene Intonations-Tücken – wer sie kennt, korrigiert blitzschnell nach Gehör:",
+  sec5Tips: [
+    {
+      name: "Gesang &amp; Chor",
+      desc: "Absteigende Linien und lange Haltetöne sinken oft ab; große Terzen im Schlussakkord dafür lieber entspannt und nicht hochdrücken."
+    },
+    {
+      name: "Streicher (Geige, Cello …)",
+      desc: "Leere Saiten als reine Quinten-Referenz nutzen und beim Lagenwechsel den Zielton erst innerlich hören, dann greifen."
+    },
+    {
+      name: "Bläser (Holz &amp; Blech)",
+      desc: "Ansatz, Luftführung und Raumtemperatur verschieben einzelne Töne – regelmäßiges Üben mit Bordun schult den automatischen Ausgleich."
+    },
+    {
+      name: "Gitarre &amp; Bünde",
+      desc: "Zu fester Griffdruck oder seitliches Ziehen macht Töne zu hoch; Saiten direkt hinter dem Bundstäbchen mit leichtem Druck greifen."
+    }
+  ],
+
+  sec6Tag: "6. Übe-Kompass für feine Ohren",
+  sec6Chip: "Praxis-Strategie",
+  sec6Title: "In 4 Schritten zu sicherer Intonation",
+  sec6Lead: "Intonation ist kein angeborenes Talent, sondern gezielte Gewöhnung – schon wenige Minuten täglich über einem ruhigen Bezugston verändern das Hören spürbar:",
+  sec6Steps: [
+    "<strong>1. Erst das Fundament wirken lassen:</strong> Höre bewusst in den Bordun oder Akkord hinein, bevor du urteilst – suche das ruhige „Einrasten“, nicht eine isolierte Tonhöhe.",
+    "<strong>2. Leise mitsummen:</strong> Bei Unsicherheit zuerst den Bezugston und dann den Zielton kurz mitsummen – oft spürt der Körper sofort, ob der Ton nach oben oder unten will.",
+    "<strong>3. Kopfhörer &amp; mittlere Lautstärke:</strong> Gerade bei ±5–15 Cent sind feine Schwebungen über Kopfhörer deutlich klarer als über kleine Handylautsprecher.",
+    "<strong>4. Bordun + Trainer kombinieren:</strong> Spiele oder singe langsame Tonleitern zum Werkzeug <em>Bordun &amp; Stimmton</em> und verfeinere dein Urteil im <em>Intonations-Trainer</em> von Stufe 1 bis 5."
+  ],
+  sec6JumpIntervals: "Zu Intervalle →",
+  sec6JumpVocals: "Zu Gesang &amp; Stimme →",
+  sec6JumpPhysics: "Zu Physik &amp; Klang →",
+  sec6JumpTemperament: "Artikel: Stimmung &amp; Komma →"
+};
+
+function getLocalizedIntonationReferenceCopy() {
+  return pickLocalizedKnowledgeData(
+    INTONATION_REFERENCE_COPY_DE,
+    typeof INTONATION_REFERENCE_COPY_EN !== "undefined" ? INTONATION_REFERENCE_COPY_EN : undefined,
+    typeof INTONATION_REFERENCE_COPY_FR !== "undefined" ? INTONATION_REFERENCE_COPY_FR : undefined,
+    "intonationReferenceCopy"
+  );
+}
+
+function renderIntonationReferenceHTML() {
+  const copy = getLocalizedIntonationReferenceCopy();
+  return `
+    <!-- 1. Was ist Intonation? -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">${copy.sec1Tag}</span>
+        <span class="k-ratio-chip">${copy.sec1Chip}</span>
+      </div>
+      <h4>${copy.sec1Title}</h4>
+      <p>${copy.sec1Lead}</p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>${copy.sec1LeftTitle}</h5>
+          <p>${copy.sec1LeftText}</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>${copy.sec1RightTitle}</h5>
+          <p>${copy.sec1RightText}</p>
+        </div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-intonation-demo="flat-25">${copy.sec1BtnFlat}</button>
+        <button type="button" class="btn-tool" data-play-intonation-demo="clean-unison">${copy.sec1BtnClean}</button>
+        <button type="button" class="btn-tool" data-play-intonation-demo="sharp-25">${copy.sec1BtnSharp}</button>
+      </div>
+    </article>
+
+    <!-- 2. Schwebungen hören -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">${copy.sec2Tag}</span>
+        <span class="k-ratio-chip">${copy.sec2Chip}</span>
+      </div>
+      <h4>${copy.sec2Title}</h4>
+      <p>${copy.sec2Lead}</p>
+      <div class="physics-fact-grid">
+        ${copy.sec2Facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.name}</strong>
+            ${f.desc}
+          </div>
+        `).join("")}
+      </div>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-play-intonation-demo="beat-30">${copy.sec2BtnFast}</button>
+        <button type="button" class="btn-tool" data-play-intonation-demo="beat-10">${copy.sec2BtnSlow}</button>
+        <button type="button" class="btn-tool" data-play-intonation-demo="beat-0">${copy.sec2BtnLocked}</button>
+      </div>
+    </article>
+
+    <!-- 3. Reine vs. gleichstufige Stimmung -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">${copy.sec3Tag}</span>
+        <span class="k-ratio-chip">${copy.sec3Chip}</span>
+      </div>
+      <h4>${copy.sec3Title}</h4>
+      <p>${copy.sec3Lead}</p>
+      <div class="prod-band-grid">
+        ${copy.sec3Ratios.map(r => `
+          <div class="prod-band-card">
+            <div class="prod-band-head">
+              <span class="prod-band-hz">${r.name}</span>
+              <span class="prod-band-range" dir="ltr">${r.offset}</span>
+            </div>
+            <p class="prod-band-desc">${r.desc}</p>
+          </div>
+        `).join("")}
+      </div>
+      <div class="k-meta-box" style="margin-top:0.55rem;">
+        <div>${copy.sec3Note}</div>
+      </div>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-intonation-demo="m3-et">${copy.sec3BtnThirdEt}</button>
+        <button type="button" class="btn-tool" data-play-intonation-demo="m3-just">${copy.sec3BtnThirdJust}</button>
+        <button type="button" class="btn-tool" data-play-intonation-demo="chord-compare">${copy.sec3BtnChordCompare}</button>
+      </div>
+    </article>
+
+    <!-- 4. Intonation im Zusammenklang -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">${copy.sec4Tag}</span>
+        <span class="k-ratio-chip">${copy.sec4Chip}</span>
+      </div>
+      <h4>${copy.sec4Title}</h4>
+      <p>${copy.sec4Lead}</p>
+      <ul class="k-physics-list">
+        ${copy.sec4Items.map(item => `<li>${item}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.5rem;">
+        <button type="button" class="btn-tool" data-play-intonation-demo="chord-sharp">${copy.sec4BtnChordSharp}</button>
+        <button type="button" class="btn-tool" data-play-intonation-demo="chord-just">${copy.sec4BtnChordJust}</button>
+        <button type="button" class="btn-tool" data-play-intonation-demo="minor-chord-just">${copy.sec4BtnMinorJust}</button>
+      </div>
+    </article>
+
+    <!-- 5. Typische Fallen in der Praxis -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">${copy.sec5Tag}</span>
+        <span class="k-ratio-chip">${copy.sec5Chip}</span>
+      </div>
+      <h4>${copy.sec5Title}</h4>
+      <p>${copy.sec5Lead}</p>
+      <div class="physics-fact-grid">
+        ${copy.sec5Tips.map(t => `
+          <div class="physics-fact-item">
+            <strong>${t.name}</strong>
+            ${t.desc}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+
+    <!-- 6. Übe-Kompass für feine Ohren -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">${copy.sec6Tag}</span>
+        <span class="k-ratio-chip">${copy.sec6Chip}</span>
+      </div>
+      <h4>${copy.sec6Title}</h4>
+      <p>${copy.sec6Lead}</p>
+      <ul class="article-steps-list">
+        ${copy.sec6Steps.map(step => `<li>${step}</li>`).join("")}
+      </ul>
+      <div class="k-btn-row" style="margin-top:0.55rem;">
+        <button type="button" class="btn-tool" data-jump-ref="intervals">${copy.sec6JumpIntervals}</button>
+        <button type="button" class="btn-tool" data-jump-ref="vocals">${copy.sec6JumpVocals}</button>
+        <button type="button" class="btn-tool" data-jump-ref="physics">${copy.sec6JumpPhysics}</button>
+        <button type="button" class="btn-tool" data-open-article-link="art-temperament">${copy.sec6JumpTemperament}</button>
+      </div>
+    </article>
+  `;
+}

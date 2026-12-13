@@ -499,7 +499,6 @@ def build_init_script(lang: str, native_mock: bool) -> str:
         "focus": "harmony",
         "focuses": ["harmony"],
         "goalMinutes": 10,
-        "accessory": "headphones",
         "hasPracticed": True,
         "showHomeQuickMixes": False,
         "exerciseTutorials": False,

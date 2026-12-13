@@ -5358,6 +5358,226 @@ const MELODY_REFERENCE_COPY_IT = {
   sec6JumpArranging: "Vai ad Arrangiamento →"
 };
 
+const COUNTERPOINT_REFERENCE_COPY_IT = {
+  sec1Tag: "1. Che cos’è il contrappunto?",
+  sec1Chip: "Punctus contra punctum",
+  sec1Title: "Quando due melodie dialogano alla pari",
+  sec1Lead: "Il termine <strong>contrappunto</strong> deriva dal latino <em>punctus contra punctum</em> — letteralmente «nota contro nota». Invece di una sola melodia sostenuta da accordi fissi, il contrappunto intreccia <strong>due o più linee melodiche autonome</strong> che restano cantabili singolarmente e creano insieme un’armonia coerente:",
+  sec1LeftTitle: "Omofonia (Verticale)",
+  sec1LeftText: "Una melodia principale guida mentre le altre voci si muovono insieme come un tappeto di accordi. Ideale quando il testo e una voce solista sono al centro.",
+  sec1RightTitle: "Polifonia / Contrappunto (Orizzontale)",
+  sec1RightText: "Più linee paritarie si muovono con un proprio profilo e un proprio ritmo. L’orecchio può seguire ogni voce da sola o godere del loro intreccio.",
+  sec1BtnHomo: "▶ Omofonia (melodia + accordi a blocco)",
+  sec1BtnPoly: "▶ Contrappunto (due voci indipendenti)",
+
+  sec2Tag: "2. I 4 moti delle parti",
+  sec2Chip: "L’ABC della condotta vocale",
+  sec2Title: "Come due voci possono muoversi l’una rispetto all’altra",
+  sec2Lead: "Quando due voci passano da una nota alla successiva esistono esattamente <strong>quattro tipi di moto</strong> — e decidono se le voci si fondono o risaltano in autonomia:",
+  sec2Motions: [
+    {
+      name: "Moto contrario (Motus contrarius)",
+      desc: "Una voce sale mentre l’altra scende. Il cuore del contrappunto: crea la massima indipendenza e ampiezza sonora."
+    },
+    {
+      name: "Moto obliquo (Motus obliquus)",
+      desc: "Una voce resta ferma mentre l’altra si muove. Offre calma, orientamento chiaro ed è la base dei ritardi espressivi."
+    },
+    {
+      name: "Moto parallelo (Motus parallelus)",
+      desc: "Entrambe le voci procedono nella stessa direzione con lo stesso intervallo. Caldo per terze e seste — ma quinte e ottave si fondono troppo."
+    },
+    {
+      name: "Moto retto (Motus rectus)",
+      desc: "Entrambe le voci vanno nella stessa direzione cambiando intervallo (es. terza → sesta). Usato con misura mantiene l’equilibrio."
+    }
+  ],
+  sec2BtnContrary: "▶ Moto contrario (aprire e chiudere)",
+  sec2BtnOblique: "▶ Moto obliquo (una voce resta ferma)",
+  sec2BtnParallel: "▶ Moto parallelo (terze calde)",
+  sec2BtnSimilar: "▶ Moto retto (stessa direzione, altro intervallo)",
+
+  sec3Tag: "3. Consonanza e quinte parallele",
+  sec3Chip: "Acustica, non burocrazia",
+  sec3Title: "Perché si evitano quinte e ottave parallele nel contrappunto",
+  sec3Lead: "Le celebri regole del contrappunto non sono rigidità scolastiche, ma acustica applicata con un solo obiettivo: <strong>mantenere ogni voce chiara e indipendente</strong>:",
+  sec3Items: [
+    "<strong>Consonanze perfette (<code>1, 5, 8</code>):</strong> Unisono, quinta e ottava hanno rapporti così semplici che i loro armonici quasi coincidono. Se due voci procedono parallele per quinte o ottave, l’orecchio le fonde in una sola — la polifonia scompare!",
+    "<strong>Consonanze imperfette (<code>3, 6</code>):</strong> Terze e seste sono la spina dorsale del contrappunto: suonano ricche e calde mantenendo distinte le due linee.",
+    "<strong>Dissonanze (<code>2, 4, 7, tritono</code>):</strong> L’attrito porta vita e slancio. Nello stile severo non irrompono all’improvviso: entrano fluide come note di passaggio o ritardi legati e risolvono per grado congiunto.",
+    "<strong>Equilibrio ritmico e culmini separati:</strong> Quando una voce riposa su una nota lunga, l’altra fiorisce — e ogni linea raggiunge il proprio apice in un momento diverso."
+  ],
+  sec3BtnParFifths: "▶ Quinte parallele (le voci si fondono vuote)",
+  sec3BtnContraryThirds: "▶ Moto contrario con terze e seste (chiaro e vivo)",
+
+  sec4Tag: "4. Le 5 specie di Fux",
+  sec4Chip: "Gradus ad Parnassum (1725)",
+  sec4Title: "Passo dopo passo verso il contrappunto libero",
+  sec4Lead: "Il compositore Johann Joseph Fux ideò un percorso su cui studiarono Mozart, Haydn e Beethoven. Su una melodia calma data — il <strong>cantus firmus</strong> — si affrontano cinque livelli progressivi (<em>specie</em>):",
+  sec4Species: [
+    { name: "1ª specie", role: "1 : 1 • Nota contro nota", desc: "Una nota consonante contro ogni nota del cantus firmus. Affina il senso del moto contrario e degli intervalli puliti." },
+    { name: "2ª specie", role: "2 : 1 • Due contro una", desc: "Due minime per ogni nota data. Introduce ritmo scorrevole e note di passaggio dissonanti sul tempo debole." },
+    { name: "3ª specie", role: "4 : 1 • Quattro contro una", desc: "Quattro semiminime per nota data. Nascono archi melodici vivaci con note di passaggio e di volta." },
+    { name: "4ª specie", role: "Sincopi e ritardi", desc: "Una consonanza legata oltre la stanghetta crea un breve attrito dissonante (es. 7–6 o 4–3) e risolve scendendo di grado." },
+    { name: "5ª specie", role: "Contrappunto fiorito", desc: "Combina liberamente tutte le specie in un controcanto morbido ed espressivo — vera musica!" }
+  ],
+  sec4Note: "<strong>Consiglio d’ascolto per la 4ª specie:</strong> Nel terzo esempio fai attenzione al breve attrito su ogni nuova nota del basso — è il celebre effetto di <strong>ritardo</strong> (<em>sospensione</em>), da Palestrina e Bach fino alle colonne sonore moderne.",
+  sec4BtnSp1: "▶ 1ª specie (nota contro nota)",
+  sec4BtnSp2: "▶ 2ª specie (2 : 1 con note di passaggio)",
+  sec4BtnSp4: "▶ 4ª specie (catena di ritardi 7–6)",
+
+  sec5Tag: "5. Imitazione, Canone e Fuga",
+  sec5Chip: "Un’idea, molte voci",
+  sec5Title: "Quando le voci si imitano e si rispecchiano",
+  sec5Lead: "Il contrappunto diventa ancora più avvincente quando le voci non si limitano ad accordarsi, ma <strong>si passano lo stesso tema musicale</strong> l’una con l’altra:",
+  sec5Items: [
+    "<strong>Imitazione:</strong> La voce 2 riprende il motivo subito dopo la voce 1 — spesso alla stessa altezza, un’ottava sotto o una quinta sopra.",
+    "<strong>Canone:</strong> La forma più rigorosa di imitazione. Tutte le voci cantano o suonano la stessa melodia sfasata nel tempo (come «Fra Martino» o il Canone di Pachelbel).",
+    "<strong>Fuga:</strong> Il vertice dell’arte (con Johann Sebastian Bach). Una voce espone da sola il soggetto (<em>Dux</em>), la successiva risponde alla quinta (<em>Comes</em>) mentre la prima intreccia un <em>controsoggetto</em>.",
+    "<strong>Specchi e trasformazioni:</strong> I compositori capovolgono il tema (<em>inversione</em> — ogni passo in su diventa in giù), lo dilatano (<em>aumentazione</em>) o lo leggono al contrario (<em>retrogrado</em>)."
+  ],
+  sec5BtnCanon: "▶ Canone a due voci (imitazione sfasata)",
+  sec5BtnInversion: "▶ Tema e inversione (specchio contrappuntistico)",
+
+  sec6Tag: "6. Il contrappunto oggi e bussola d’ascolto",
+  sec6Chip: "Da Bach al pop e al cinema",
+  sec6Title: "Dove incontri il contrappunto ogni giorno — e come ascoltarlo",
+  sec6Lead: "Il contrappunto non vive solo sull’organo barocco: un <strong>walking bass</strong> nel jazz, le linee di basso melodiche di Paul McCartney nei Beatles, due chitarre in dialogo nel rock, i controcanti pop e i temi cinematografici seguono esattamente gli stessi principi.",
+  sec6Steps: [
+    "<strong>1. Segui una voce alla volta:</strong> Ascolta un passaggio due volte — prima canta mentalmente la linea superiore, poi concentrati solo sul basso.",
+    "<strong>2. Senti aprire e chiudere:</strong> Quando la linea alta sale e il basso scende, percepisci subito l’ampiezza del moto contrario.",
+    "<strong>3. Cogli i ritardi:</strong> Nota i brevi attriti sui tempi forti che si sciolgono subito un grado più in basso.",
+    "<strong>4. Usalo negli arrangiamenti:</strong> Lascia quieta una voce quando la melodia principale è densa e fai rispondere il controcanto nelle pause."
+  ],
+  sec6JumpMelody: "Vai a Melodia e Forma →",
+  sec6JumpIntervals: "Vai agli Intervalli →",
+  sec6JumpChords: "Vai agli Accordi →",
+  sec6JumpArranging: "Vai ad Arrangiamento →"
+};
+
+const INTONATION_REFERENCE_COPY_IT = {
+  sec1Tag: "1. Che cos’è l’intonazione?",
+  sec1Chip: "Cent e regolazione fine",
+  sec1Title: "Più di «giusto o sbagliato»: l’arte di centrare l’altezza esatta",
+  sec1Lead: "L’<strong>intonazione</strong> consiste nel centrare con precisione una nota nel contesto musicale — rispetto a una tonica, a un accordo o all’ensemble, non in isolamento. Le micro-variazioni si misurano in <strong>cent</strong>: 100 cent equivalgono a un semitono, 1.200 cent a un’ottava.",
+  sec1LeftTitle: "Calante (flat, − cent)",
+  sec1LeftText: "Suona opaca, pesante o «cedevole». Nel coro, negli archi e nei fiati accade spesso quando cala il sostegno o nelle frasi discendenti.",
+  sec1RightTitle: "Crescente (sharp, + cent)",
+  sec1RightText: "Suona stretta, forzata o stridula. Nasce spesso da troppa tensione, pressione d’aria o spinta — specie nel registro acuto e nei passi forti.",
+  sec1BtnFlat: "▶ Calante (−25 ct)",
+  sec1BtnClean: "▶ Intonata (0 ct)",
+  sec1BtnSharp: "▶ Crescente (+25 ct)",
+
+  sec2Tag: "2. Ascoltare i battimenti",
+  sec2Chip: "Bussola acustica",
+  sec2Title: "Perché l’orecchio sente una stonatura come un «ondeggiamento»",
+  sec2Lead: "Quando due note sono leggermente scordate, le loro onde sonore si rafforzano e si annullano a vicenda, creando una pulsazione ritmica chiamata <strong>battimento</strong>. Più ampio è lo scarto, più rapido è lo sfarfallio. Quando la nota raggiunge il punto esatto, il battimento rallenta e svanisce in una calma luminosa.",
+  sec2Facts: [
+    {
+      name: "±30–35 ct (netto)",
+      desc: "Sfarfallio veloce e agitato — facile da riconoscere e ideale per iniziare."
+    },
+    {
+      name: "±15–20 ct (medio)",
+      desc: "Pulsazione ben udibile, simile a un leggero tremolo sopra il suono."
+    },
+    {
+      name: "±5–10 ct (fine)",
+      desc: "Ondeggiamento lento e sottile — la fascia di precisione per coro, orchestra e studio."
+    },
+    {
+      name: "0 ct (agganciato)",
+      desc: "Luce calma e risonanza piena — la nota «scatta al suo posto»."
+    }
+  ],
+  sec2BtnFast: "▶ Battimento rapido (+30 ct)",
+  sec2BtnSlow: "▶ Ondeggiamento lento (+10 ct)",
+  sec2BtnLocked: "▶ Agganciato (0 ct)",
+
+  sec3Tag: "3. Intonazione giusta vs. temperamento equabile",
+  sec3Chip: "Perché 5 : 4 si aggancia",
+  sec3Title: "In un accordo, «intonato» suona diverso dal pianoforte",
+  sec3Lead: "Il pianoforte usa il <strong>temperamento equabile</strong> (ogni semitono misura esattamente 100 cent) così tutte le 24 tonalità funzionano allo stesso modo. Voci, archi e fiati possono modellare ogni nota in tempo reale e accordare gli accordi in <strong>intonazione giusta</strong>, allineando gli armonici senza battimenti:",
+  sec3Ratios: [
+    {
+      name: "Ottava (2 : 1)",
+      offset: "0 ct",
+      desc: "Identica in entrambi i sistemi — del tutto ferma, aperta e priva di attrito."
+    },
+    {
+      name: "Quinta pura (3 : 2)",
+      offset: "+2 ct",
+      desc: "Appena 2 cent più ampia del pianoforte — la spina dorsale stabile di ogni ensemble."
+    },
+    {
+      name: "Terza maggiore (5 : 4)",
+      offset: "−14 ct",
+      desc: "Sensibilmente più bassa del pianoforte! Nell’accordo maggiore crea quel caldo effetto di fusione luminosa."
+    },
+    {
+      name: "Terza minore (6 : 5)",
+      offset: "+16 ct",
+      desc: "Sensibilmente più alta del pianoforte — dona agli accordi minori limpidezza calma anziché pesantezza."
+    }
+  ],
+  sec3Note: "<strong>Utile per l’allenamento:</strong> Nell’Allenamento intonazione vale quindi l’<em>intonazione giusta</em> rispetto al bordone o all’accordo come «intonata», proprio come in coro, quartetto e orchestra.",
+  sec3BtnThirdEt: "▶ 3.ª maggiore equabile (+14 ct)",
+  sec3BtnThirdJust: "▶ 3.ª maggiore giusta (5 : 4)",
+  sec3BtnChordCompare: "▶ Accordo maggiore: equabile → giusto",
+
+  sec4Tag: "4. Intonazione nel contesto musicale",
+  sec4Chip: "Armonia e melodia",
+  sec4Title: "La stessa nota cambia micro-intonazione a seconda del ruolo",
+  sec4Lead: "Una buona intonazione non è mai rigida: i musicisti bilanciano di continuo l’ascolto <strong>verticale</strong> (armonico) e quello <strong>orizzontale</strong> (melodico):",
+  sec4Items: [
+    "<strong>Terze dell’accordo (verticale):</strong> Rilassa leggermente la terza maggiore (−14 ct) negli accordi maggiori tenuti e sostieni leggermente la terza minore (+16 ct) nei minori finché i battimenti spariscono.",
+    "<strong>Sensibili (orizzontale):</strong> In una melodia la sensibile (es. Si verso Do) tende spesso un po’ verso l’alto, aumentando l’attrazione verso la nota d’arrivo.",
+    "<strong>Tonica e quinta come ancore:</strong> Basso e quinta reggono le fondamenta. Quando sono fermi, terze e seste trovano posto quasi da sole.",
+    "<strong>Volume e registro:</strong> Nei crescendo o nell’acuto voci e strumenti tendono a crescere — resta morbido e ascolta verso il basso."
+  ],
+  sec4BtnChordSharp: "▶ Accordo maggiore: 3.ª crescente (+18 ct)",
+  sec4BtnChordJust: "▶ Accordo maggiore: intonazione giusta",
+  sec4BtnMinorJust: "▶ Accordo minore: intonazione giusta",
+
+  sec5Tag: "5. Insidie tipiche nella pratica",
+  sec5Chip: "Voce, archi, fiati",
+  sec5Title: "A che cosa presta particolare attenzione ogni strumento",
+  sec5Lead: "Ogni strumento ha le sue abitudini d’intonazione: conoscerle permette di correggere all’istante a orecchio:",
+  sec5Tips: [
+    {
+      name: "Canto e coro",
+      desc: "Linee discendenti e note lunghe tendono a calare; al contrario, tieni rilassata la terza maggiore nell’accordo finale senza spingerla in alto."
+    },
+    {
+      name: "Archi (violino, violoncello …)",
+      desc: "Usa le corde a vuoto come riferimento di quinte pure e ascolta interiormente la nota d’arrivo prima del cambio di posizione."
+    },
+    {
+      name: "Fiati (legni e ottoni)",
+      desc: "Imboccatura, colonna d’aria e temperatura spostano singole note — esercitarsi col bordone rende automatico il compenso."
+    },
+    {
+      name: "Chitarra e tasti",
+      desc: "Premere troppo forte o tirare lateralmente fa crescere la nota; premi appena dietro la barretta con pressione leggera."
+    }
+  ],
+
+  sec6Tag: "6. Bussola di studio",
+  sec6Chip: "Strategia pratica",
+  sec6Title: "4 passi verso un’intonazione sicura",
+  sec6Lead: "L’intonazione fine non è un dono innato, ma un’abitudine d’ascolto: pochi minuti al giorno su un suono di riferimento affinano subito l’orecchio:",
+  sec6Steps: [
+    "<strong>1. Lascia prima assestare la base:</strong> Assorbi per un attimo il bordone o l’accordo prima di giudicare — cerca l’«aggancio» calmo, non una nota isolata.",
+    "<strong>2. Canticchia sottovoce:</strong> Nel dubbio, canticchia prima il riferimento e poi la nota bersaglio: il corpo sente spesso subito se vuole salire o scendere.",
+    "<strong>3. Cuffie e volume moderato:</strong> Specie tra ±5 e 15 cent, i battimenti sottili sono molto più nitidi in cuffia che dall’altoparlante del telefono.",
+    "<strong>4. Unisci Bordone e Allenamento:</strong> Suona o canta scale lente con lo strumento <em>Bordone e nota di riferimento</em> e affina il giudizio dal livello 1 al 5 nell’<em>Allenamento intonazione</em>."
+  ],
+  sec6JumpIntervals: "Vai agli Intervalli →",
+  sec6JumpVocals: "Vai a Canto e voce →",
+  sec6JumpPhysics: "Vai a Fisica e suono →",
+  sec6JumpTemperament: "Articolo: Temperamento e comma →"
+};
+
 if (typeof registerKnowledgeBundle === "function") {
   registerKnowledgeBundle("it", {
     data: {
@@ -5367,6 +5587,8 @@ if (typeof registerKnowledgeBundle === "function") {
       chordsReferenceCopy: CHORDS_REFERENCE_COPY_IT,
       productionReferenceCopy: PRODUCTION_REFERENCE_COPY_IT,
       melodyReferenceCopy: MELODY_REFERENCE_COPY_IT,
+      counterpointReferenceCopy: COUNTERPOINT_REFERENCE_COPY_IT,
+      intonationReferenceCopy: INTONATION_REFERENCE_COPY_IT,
       solfegeSteps: SOLFEGE_STEPS_IT,
       solfegeStepsMinor: SOLFEGE_STEPS_MINOR_IT,
       knowledgeArticles: KNOWLEDGE_ARTICLES_IT,

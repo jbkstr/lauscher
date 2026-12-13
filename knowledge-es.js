@@ -5360,6 +5360,226 @@ const MELODY_REFERENCE_COPY_ES = {
   sec6JumpArranging: "Ir a Arreglos →"
 };
 
+const COUNTERPOINT_REFERENCE_COPY_ES = {
+  sec1Tag: "1. ¿Qué es el contrapunto?",
+  sec1Chip: "Punctus contra punctum",
+  sec1Title: "Cuando dos melodías conversan de igual a igual",
+  sec1Lead: "El término <strong>contrapunto</strong> viene del latín <em>punctus contra punctum</em> — literalmente «nota contra nota». En lugar de una melodía sobre acordes en bloque, el contrapunto entrelaza <strong>dos o más líneas melódicas independientes</strong> que suenan cantables por separado y forman una armonía coherente juntas:",
+  sec1LeftTitle: "Homofonía (Vertical)",
+  sec1LeftText: "Una melodía principal dirige mientras las demás voces se mueven juntas como un colchón de acordes. Ideal cuando la letra y una voz principal son el centro.",
+  sec1RightTitle: "Polifonía / Contrapunto (Horizontal)",
+  sec1RightText: "Varias líneas equivalentes avanzan con su propio contorno y ritmo. El oído puede seguir cada voz por separado o disfrutar de su diálogo.",
+  sec1BtnHomo: "▶ Homofonía (melodía + bloques de acordes)",
+  sec1BtnPoly: "▶ Contrapunto (dos voces independientes)",
+
+  sec2Tag: "2. Los 4 movimientos de voces",
+  sec2Chip: "El ABC de la conducción",
+  sec2Title: "Cómo pueden moverse dos voces entre sí",
+  sec2Lead: "Cada vez que dos voces pasan de una nota a la siguiente existen exactamente <strong>cuatro tipos de movimiento</strong> — y deciden si las voces se funden o brillan con autonomía:",
+  sec2Motions: [
+    {
+      name: "Movimiento contrario (Motus contrarius)",
+      desc: "Una voz sube mientras la otra baja. El corazón del contrapunto: ofrece la mayor independencia y amplitud sonora."
+    },
+    {
+      name: "Movimiento oblicuo (Motus obliquus)",
+      desc: "Una voz se mantiene quieta mientras la otra se mueve. Aporta calma, referencia clara y es la base de los retardos expresivos."
+    },
+    {
+      name: "Movimiento paralelo (Motus parallelus)",
+      desc: "Ambas voces se mueven en la misma dirección con el mismo intervalo. Cálido en terceras y sextas — pero quintas y octavas se funden demasiado."
+    },
+    {
+      name: "Movimiento directo (Motus rectus)",
+      desc: "Ambas voces van en la misma dirección pero cambiando de intervalo (p. ej., tercera → sexta). Con moderación mantiene el equilibrio."
+    }
+  ],
+  sec2BtnContrary: "▶ Movimiento contrario (abrir y cerrar)",
+  sec2BtnOblique: "▶ Movimiento oblicuo (una voz quieta)",
+  sec2BtnParallel: "▶ Movimiento paralelo (terceras cálidas)",
+  sec2BtnSimilar: "▶ Movimiento directo (misma dirección, otro intervalo)",
+
+  sec3Tag: "3. Consonancia y quintas paralelas",
+  sec3Chip: "Acústica, no burocracia",
+  sec3Title: "Por qué se evitan las quintas y octavas paralelas",
+  sec3Lead: "Las famosas reglas del contrapunto no son un capricho académico, sino acústica aplicada con un único fin: <strong>mantener cada voz clara e independiente</strong>:",
+  sec3Items: [
+    "<strong>Consonancias perfectas (<code>1, 5, 8</code>):</strong> Unísono, quinta y octava tienen proporciones tan simples que sus armónicos casi coinciden. Al moverse en paralelo, el oído funde ambas voces en una sola — ¡la polifonía desaparece!",
+    "<strong>Consonancias imperfectas (<code>3, 6</code>):</strong> Terceras y sextas son la columna vertebral del contrapunto: suenan cálidas y llenas sin borrar la identidad de cada línea.",
+    "<strong>Disonancias (<code>2, 4, 7, tritono</code>):</strong> El roce da vida y empuje. En estilo estricto no entran sin aviso: aparecen suaves como notas de paso o retardos ligados y resuelven por grado conjunto.",
+    "<strong>Reparto rítmico y clímax propios:</strong> Cuando una voz descansa en una nota larga, la otra florece — y cada línea alcanza su punto más alto en momentos distintos."
+  ],
+  sec3BtnParFifths: "▶ Quintas paralelas (las voces se funden huecas)",
+  sec3BtnContraryThirds: "▶ Movimiento contrario con terceras y sextas (claro y vivo)",
+
+  sec4Tag: "4. Las 5 especies de Fux",
+  sec4Chip: "Gradus ad Parnassum (1725)",
+  sec4Title: "Paso a paso hacia el contrapunto libre",
+  sec4Lead: "El compositor Johann Joseph Fux diseñó un método con el que estudiaron Mozart, Haydn y Beethoven. Sobre una melodía serena dada — el <strong>cantus firmus</strong> — se practican cinco niveles progresivos (<em>especies</em>):",
+  sec4Species: [
+    { name: "1.ª especie", role: "1 : 1 • Nota contra nota", desc: "Una nota consonante frente a cada nota del cantus firmus. Afina el oído para el movimiento contrario y los intervalos limpios." },
+    { name: "2.ª especie", role: "2 : 1 • Dos contra una", desc: "Dos blancas por nota dada. Introduce movimiento fluido y notas de paso disonantes en tiempo débil." },
+    { name: "3.ª especie", role: "4 : 1 • Cuatro contra una", desc: "Cuatro negras por nota dada. Crea arcos melódicos vivos con notas de paso y bordaduras." },
+    { name: "4.ª especie", role: "Síncopas y retardos", desc: "Una consonancia ligada cruza el compás, roza brevemente como disonancia (p. ej., 7–6 o 4–3) y resuelve bajando un paso." },
+    { name: "5.ª especie", role: "Contrapunto florido", desc: "Combina libremente las cuatro especies anteriores en una contramelodía expresiva y fluida — ¡música viva!" }
+  ],
+  sec4Note: "<strong>Consejo de escucha para la 4.ª especie:</strong> En el tercer ejemplo, fija tu oído en el breve roce sobre cada nuevo bajo — es el célebre efecto de <strong>retardo</strong> (<em>suspensión</em>), presente de Palestrina y Bach hasta el cine actual.",
+  sec4BtnSp1: "▶ 1.ª especie (nota contra nota)",
+  sec4BtnSp2: "▶ 2.ª especie (2 : 1 con notas de paso)",
+  sec4BtnSp4: "▶ 4.ª especie (cadena de retardos 7–6)",
+
+  sec5Tag: "5. Imitación, Canon y Fuga",
+  sec5Chip: "Una idea, muchas voces",
+  sec5Title: "Cuando las voces se imitan y se reflejan",
+  sec5Lead: "El contrapunto resulta fascinante cuando las voces no solo encajan entre sí, sino que <strong>se pasan el mismo tema musical</strong> de una a otra:",
+  sec5Items: [
+    "<strong>Imitación:</strong> La voz 2 retoma el motivo justo después de la voz 1 — a menudo en la misma altura, una octava abajo o una quinta arriba.",
+    "<strong>Canon:</strong> La imitación más estricta. Todas las voces cantan o tocan exactamente la misma melodía desfasada en el tiempo (como «Fray Santiago» o el Canon de Pachelbel).",
+    "<strong>Fuga:</strong> La cumbre del género (con Johann Sebastian Bach). Una voz presenta el sujeto (<em>Dux</em>) sola, otra responde a la quinta (<em>Comes</em>) mientras la primera teje un <em>contrasujeto</em>.",
+    "<strong>Espejos y transformaciones:</strong> Los compositores invierten el tema (<em>inversión</em> — cada paso ascendente baja), lo alargan (<em>aumentación</em>) o lo leen al revés (<em>retrógrado</em>)."
+  ],
+  sec5BtnCanon: "▶ Canon a dos voces (imitación desfasada)",
+  sec5BtnInversion: "▶ Tema e inversión (espejo contrapuntístico)",
+
+  sec6Tag: "6. Contrapunto hoy y brújula auditiva",
+  sec6Chip: "De Bach al pop y al cine",
+  sec6Title: "Dónde escuchas contrapunto cada día — y cómo seguirlo",
+  sec6Lead: "El contrapunto no es solo órgano barroco: un <strong>walking bass</strong> de jazz, los bajos melódicos de Paul McCartney con los Beatles, dos guitarras dialogando en el rock, contramelodías en estribillos pop y bandas sonoras usan exactamente los mismos principios.",
+  sec6Steps: [
+    "<strong>1. Sigue una voz cada vez:</strong> Escucha un pasaje dos veces — primero canta mentalmente la línea aguda y luego sigue solo el bajo.",
+    "<strong>2. Siente cómo se abre y se cierra:</strong> Cuando la voz superior sube y el bajo baja, percibes al instante la amplitud del movimiento contrario.",
+    "<strong>3. Percibe los retardos:</strong> Atiende a esos breves roces en tiempo fuerte que se relajan enseguida un paso más abajo.",
+    "<strong>4. Úsalo en tus arreglos:</strong> Deja quieta una voz cuando la melodía principal tiene mucho movimiento, y haz que la contramelodía responda en sus pausas."
+  ],
+  sec6JumpMelody: "Ir a Melodía y Forma →",
+  sec6JumpIntervals: "Ir a Intervalos →",
+  sec6JumpChords: "Ir a Acordes →",
+  sec6JumpArranging: "Ir a Arreglos →"
+};
+
+const INTONATION_REFERENCE_COPY_ES = {
+  sec1Tag: "1. ¿Qué es la entonación?",
+  sec1Chip: "Cents y ajuste fino",
+  sec1Title: "Más que «bien o mal»: el arte de clavar la altura exacta",
+  sec1Lead: "La <strong>entonación</strong> consiste en afinar una nota con precisión dentro de su contexto musical — respecto a una tónica, un acorde o un conjunto, no de forma aislada. Estas microdesviaciones se miden en <strong>cents</strong>: 100 cents equivalen a un semitono y 1.200 cents a una octava.",
+  sec1LeftTitle: "Baja (bemol, − cents)",
+  sec1LeftText: "Suena apagada, pesada o «caída». En coros, cuerdas y vientos suele aparecer al perder apoyo o en frases descendentes.",
+  sec1RightTitle: "Alta (sostenida, + cents)",
+  sec1RightText: "Suena tensa, apretada o chillona. Suele deberse a exceso de presión, aire o tensión — sobre todo en el registro agudo y pasajes fuertes.",
+  sec1BtnFlat: "▶ Baja (−25 ct)",
+  sec1BtnClean: "▶ Afinada (0 ct)",
+  sec1BtnSharp: "▶ Alta (+25 ct)",
+
+  sec2Tag: "2. Escuchar los batimientos",
+  sec2Chip: "Brújula acústica",
+  sec2Title: "Por qué el oído percibe la desafinación como un «vaivén»",
+  sec2Lead: "Cuando dos notas están ligeramente desafinadas, sus ondas se refuerzan y se cancelan de forma alterna, produciendo un pulso rítmico llamado <strong>batimiento</strong>. Cuanto mayor es el desvío, más rápido es el temblor. Al acercarse al punto exacto, el pulso se frena hasta desaparecer en una calma luminosa.",
+  sec2Facts: [
+    {
+      name: "±30–35 ct (claro)",
+      desc: "Temblor rápido e inquieto — fácil de detectar e ideal para empezar."
+    },
+    {
+      name: "±15–20 ct (medio)",
+      desc: "Pulsación claramente audible, como un trémolo suave sobre el sonido."
+    },
+    {
+      name: "±5–10 ct (fino)",
+      desc: "Vaivén lento y sutil — la zona de precisión para coro, orquesta y estudio."
+    },
+    {
+      name: "0 ct (encajado)",
+      desc: "Brillo tranquilo y resonancia abierta — la nota «encaja» en su sitio."
+    }
+  ],
+  sec2BtnFast: "▶ Batimiento rápido (+30 ct)",
+  sec2BtnSlow: "▶ Vaivén lento (+10 ct)",
+  sec2BtnLocked: "▶ Encajado (0 ct)",
+
+  sec3Tag: "3. Afinación justa vs. temperamento igual",
+  sec3Chip: "Por qué 5 : 4 encaja",
+  sec3Title: "En un acorde, «afinado» suena distinto que en un piano",
+  sec3Lead: "El piano usa el <strong>temperamento igual</strong> (cada semitono mide exactamente 100 cents) para que las 24 tonalidades funcionen igual. Voces, cuerdas y vientos ajustan cada nota en directo y afinan acordes en <strong>entonación justa</strong> para que los armónicos coincidan sin batimientos:",
+  sec3Ratios: [
+    {
+      name: "Octava (2 : 1)",
+      offset: "0 ct",
+      desc: "Idéntica en ambos sistemas — completamente quieta, abierta y sin roce."
+    },
+    {
+      name: "Quinta pura (3 : 2)",
+      offset: "+2 ct",
+      desc: "Solo 2 cents más amplia que en el piano — la columna vertebral del conjunto."
+    },
+    {
+      name: "Tercera mayor (5 : 4)",
+      offset: "−14 ct",
+      desc: "¡Notablemente más baja que en el piano! En el acorde mayor crea esa calidez luminosa al encajar."
+    },
+    {
+      name: "Tercera menor (6 : 5)",
+      offset: "+16 ct",
+      desc: "Notablemente más alta que en el piano — da a los acordes menores claridad serena en lugar de pesadez."
+    }
+  ],
+  sec3Note: "<strong>Clave para el entrenamiento:</strong> En el Entrenador de entonación se considera «afinado» el ajuste en <em>entonación justa</em> respecto al bordón o acorde, tal como afinan coros, cuerdas y vientos.",
+  sec3BtnThirdEt: "▶ 3.ª mayor temperada (+14 ct)",
+  sec3BtnThirdJust: "▶ 3.ª mayor justa (5 : 4)",
+  sec3BtnChordCompare: "▶ Acorde mayor: temperado → justo",
+
+  sec4Tag: "4. Entonación en contexto",
+  sec4Chip: "Armonía y melodía",
+  sec4Title: "La misma nota cambia de microajuste según su función",
+  sec4Lead: "La buena entonación nunca es rígida: quien toca o canta equilibra constantemente la escucha <strong>vertical</strong> (acorde) y la <strong>horizontal</strong> (melodía):",
+  sec4Items: [
+    "<strong>Terceras de acorde (vertical):</strong> Relaja un poco la tercera mayor (−14 ct) en acordes mayores sostenidos y eleva suavemente la tercera menor (+16 ct) en menores hasta que el batimiento desaparezca.",
+    "<strong>Sensibles (horizontal):</strong> En una melodía, la sensible (p. ej. Si hacia Do) suele inclinarse ligeramente hacia arriba para aumentar la atracción hacia la tónica.",
+    "<strong>Tónica y quinta como anclas:</strong> El bajo y la quinta sostienen la base. Si están firmes, terceras y sextas encajan casi solas.",
+    "<strong>Volumen y registro:</strong> Al crecer en intensidad o subir al agudo es fácil quedarse alto — mantén el cuerpo suelto y escucha hacia el bajo."
+  ],
+  sec4BtnChordSharp: "▶ Acorde mayor: 3.ª alta (+18 ct)",
+  sec4BtnChordJust: "▶ Acorde mayor: afinación justa",
+  sec4BtnMinorJust: "▶ Acorde menor: afinación justa",
+
+  sec5Tag: "5. Trampas habituales en la práctica",
+  sec5Chip: "Voz, cuerdas, vientos",
+  sec5Title: "En qué se fija especialmente cada familia de instrumentos",
+  sec5Lead: "Cada instrumento tiene sus tendencias propias: conocerlas permite corregir al instante de oído:",
+  sec5Tips: [
+    {
+      name: "Voz y coro",
+      desc: "Las líneas descendentes y notas largas tienden a bajarse; en cambio, conviene relajar la tercera mayor en el acorde final sin empujarla hacia arriba."
+    },
+    {
+      name: "Cuerdas (violín, chelo …)",
+      desc: "Usa las cuerdas al aire como referencia de quintas puras y escucha internamente la nota destino antes de cambiar de posición."
+    },
+    {
+      name: "Vientos (madera y metal)",
+      desc: "Embocadura, columna de aire y temperatura desplazan notas concretas — practicar con bordón entrena la corrección automática."
+    },
+    {
+      name: "Guitarra y trastes",
+      desc: "Apretar demasiado o tirar lateralmente sube la nota; pisa justo detrás de la varilla del traste con presión ligera."
+    }
+  ],
+
+  sec6Tag: "6. Brújula de práctica",
+  sec6Chip: "Estrategia diaria",
+  sec6Title: "4 pasos hacia una entonación segura",
+  sec6Lead: "La entonación fina no es un don innato, sino hábito auditivo: unos pocos minutos al día sobre una referencia estable transforman tu oído:",
+  sec6Steps: [
+    "<strong>1. Deja asentarse la base primero:</strong> Escucha el bordón o acorde un instante antes de juzgar — busca el «encaje» sereno y no una nota aislada.",
+    "<strong>2. Tararea en voz baja:</strong> Si dudas, tararea primero la referencia y luego la nota objetivo: el cuerpo suele notar al instante si pide subir o bajar.",
+    "<strong>3. Auriculares y volumen medio:</strong> Sobre todo entre ±5 y 15 cents, los batimientos finos se distinguen mucho mejor con auriculares que con el altavoz del móvil.",
+    "<strong>4. Combina Bordón y Entrenador:</strong> Toca o canta escalas lentas con la herramienta <em>Bordón y nota de referencia</em> y afina tu criterio del nivel 1 al 5 en el <em>Entrenador de entonación</em>."
+  ],
+  sec6JumpIntervals: "Ir a Intervalos →",
+  sec6JumpVocals: "Ir a Voz y canto →",
+  sec6JumpPhysics: "Ir a Física y sonido →",
+  sec6JumpTemperament: "Artículo: Afinación y coma →"
+};
+
 if (typeof registerKnowledgeBundle === "function") {
   registerKnowledgeBundle("es", {
     data: {
@@ -5369,6 +5589,8 @@ if (typeof registerKnowledgeBundle === "function") {
       chordsReferenceCopy: CHORDS_REFERENCE_COPY_ES,
       productionReferenceCopy: PRODUCTION_REFERENCE_COPY_ES,
       melodyReferenceCopy: MELODY_REFERENCE_COPY_ES,
+      counterpointReferenceCopy: COUNTERPOINT_REFERENCE_COPY_ES,
+      intonationReferenceCopy: INTONATION_REFERENCE_COPY_ES,
       solfegeSteps: SOLFEGE_STEPS_ES,
       solfegeStepsMinor: SOLFEGE_STEPS_MINOR_ES,
       knowledgeArticles: KNOWLEDGE_ARTICLES_ES,

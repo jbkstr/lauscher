@@ -715,12 +715,6 @@ function getLocalizedProfileFocus(key) {
   return patch ? { ...base, ...patch } : base;
 }
 
-function getLocalizedProfileAccessoryLabel(opt) {
-  if (!opt) return "";
-  if (getAppLanguage() === "de") return opt.label;
-  return getLocalizedTableEntry("profileAccessories", opt.key) || opt.label;
-}
-
 function getLocalizedMixModeLabel(mode) {
   const de = MIX_MODE_CATALOG[mode]?.label || mode;
   if (getAppLanguage() === "de") return de;
