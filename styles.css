@@ -1061,6 +1061,32 @@ body {
   flex-direction: column;
 }
 
+/* iOS-PWA (Standalone): vollbreiter, deckender Streifen an top: 0 unterdrückt den
+   WebKit-System-Blur (Scroll-Edge-Effekt) über dem App-Header. Nur im PWA-Modus aktiv
+   und in nativen Capacitor-Builds zusätzlich über data-native-app ausgeschlossen. */
+.pwa-top-edge-guard {
+  display: none;
+}
+
+@media (display-mode: standalone) {
+  :root:not([data-native-app="1"]) .pwa-top-edge-guard {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    height: max(env(safe-area-inset-top, 0px), 12px);
+    background-color: var(--bg-base);
+    pointer-events: none;
+    z-index: 75;
+  }
+
+  :root[data-theme="konzertsaal"]:not([data-native-app="1"]) .pwa-top-edge-guard {
+    background-color: var(--concert-bg-top);
+  }
+}
+
 input, textarea, select, [contenteditable="true"] {
   user-select: text;
   -webkit-user-select: text;
@@ -7443,7 +7469,9 @@ button.practice-cal-day {
 /* ==========================================
    THEME & DARK-MODE KONTRAST-ANPASSUNGEN
    ========================================== */
+html,
 body,
+.pwa-top-edge-guard,
 .top-bar,
 .bottom-nav,
 .modal-card {

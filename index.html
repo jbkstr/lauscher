@@ -95,6 +95,9 @@
         }
         document.documentElement.setAttribute("data-theme", theme);
         document.documentElement.setAttribute("data-appearance", effective);
+        if (window.Capacitor && ((typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) || window.Capacitor.isNative)) {
+          document.documentElement.setAttribute("data-native-app", "1");
+        }
         var meta = document.getElementById("metaThemeColor");
         if (meta) {
           var metaColors = {
@@ -120,6 +123,8 @@
   </script>
 </head>
 <body>
+  <!-- iOS-PWA (Standalone): deckender Streifen an top: 0 gegen WebKit-Scroll-Edge-Blur -->
+  <div class="pwa-top-edge-guard" aria-hidden="true"></div>
 
   <!-- Kurze Startup-Animation: Lauschebär frei und groß (HD-Pose aus samples/mascot-splash-bundle.js) -->
   <div id="startupSplash" class="startup-splash" aria-hidden="true">

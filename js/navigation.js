@@ -1155,6 +1155,9 @@ function syncNativeSystemBars(effectiveAppearance = null) {
 }
 
 function initCapacitorNativeBridge() {
+  if (typeof document !== "undefined" && document.documentElement && isRunningInNativeApp()) {
+    document.documentElement.setAttribute("data-native-app", "1");
+  }
   syncNativeSystemBars();
   const capApp = typeof window !== "undefined" ? window.Capacitor?.Plugins?.App : null;
   if (!capApp || typeof capApp.addListener !== "function") return;
