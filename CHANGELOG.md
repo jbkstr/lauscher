@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- **Redesigned Concert Hall & Analog Studio bonus themes (light & dark)**: Concert Hall now pairs warm alabaster and piano-lacquer ebony with champagne-gold inlays, a calm mineral-celadon / Stradivari-amber / champagne palette, the signature crimson felt strip above piano keyboards, and subtle acoustic rings in its unlock scene. Analog Studio now features a Braun-style perforated chassis, milled module cards, a recessed VU/oscilloscope stage display with tick marks and corner status LED, tactile mechanical answer keycaps with 2 px press travel, unified round LED indicators across tabs, answer tiles, sequencer bars and segments, plus hardware slide switches and signal-orange faders.
+
 ## 0.45.0-beta (Build 62) – 2026-12-13
 
 **Added**

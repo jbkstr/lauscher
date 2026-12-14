@@ -1081,28 +1081,28 @@ const THEME_PALETTE_META = {
   },
   konzertsaal: {
     light: {
-      bg: "#F6F0E6",
-      swatches: ["#F6F0E6", "#7A1D2E", "#C9A35A", "#275C52"],
-      grid: "rgba(43, 27, 31, 0.24)",
-      zeroLine: "rgba(43, 27, 31, 0.12)",
-      track1Label: "#7A5712",
-      track2Label: "#8A1F33",
-      track3Label: "#2B1B1F",
-      wave1: "#B8913F",
-      wave2: "#9A2A3E",
-      wave3: "#275C52"
+      bg: "#F5F1EA",
+      swatches: ["#F5F1EA", "#1E1A18", "#BA9144", "#1D5645"],
+      grid: "rgba(27, 24, 22, 0.22)",
+      zeroLine: "rgba(27, 24, 22, 0.12)",
+      track1Label: "#1D5645",
+      track2Label: "#8A3822",
+      track3Label: "#1B1816",
+      wave1: "#1D5645",
+      wave2: "#BA9144",
+      wave3: "#8A3822"
     },
     dark: {
-      bg: "#140B10",
-      swatches: ["#140B10", "#E6C47C", "#8E2434", "#88D0BE"],
-      grid: "rgba(247, 238, 228, 0.22)",
-      zeroLine: "rgba(247, 238, 228, 0.12)",
-      track1Label: "#EACB86",
-      track2Label: "#F4AAB5",
-      track3Label: "#F7EEE4",
-      wave1: "#E6C47C",
-      wave2: "#E58A98",
-      wave3: "#88D0BE"
+      bg: "#11100F",
+      swatches: ["#11100F", "#E2C17A", "#84D4B8", "#F2B29C"],
+      grid: "rgba(245, 240, 231, 0.22)",
+      zeroLine: "rgba(245, 240, 231, 0.12)",
+      track1Label: "#84D4B8",
+      track2Label: "#E6C682",
+      track3Label: "#F5F0E7",
+      wave1: "#84D4B8",
+      wave2: "#E2C17A",
+      wave3: "#F2B29C"
     }
   },
   mitternacht: {
@@ -1133,28 +1133,28 @@ const THEME_PALETTE_META = {
   },
   analogstudio: {
     light: {
-      bg: "#E9E7E2",
-      swatches: ["#E9E7E2", "#EA6A2C", "#212326", "#1F6250"],
-      grid: "rgba(33, 35, 38, 0.24)",
-      zeroLine: "rgba(33, 35, 38, 0.12)",
-      track1Label: "#963A0A",
-      track2Label: "#1F6250",
-      track3Label: "#212326",
-      wave1: "#EA6A2C",
-      wave2: "#2C8064",
-      wave3: "#2C4F72"
+      bg: "#E3E1DB",
+      swatches: ["#E3E1DB", "#C64814", "#22252A", "#165C47"],
+      grid: "rgba(27, 29, 32, 0.24)",
+      zeroLine: "rgba(27, 29, 32, 0.12)",
+      track1Label: "#94360C",
+      track2Label: "#165C47",
+      track3Label: "#1E2024",
+      wave1: "#C64814",
+      wave2: "#22B873",
+      wave3: "#254C73"
     },
     dark: {
-      bg: "#121314",
-      swatches: ["#121314", "#F47A33", "#F6DDA6", "#71D5B0"],
-      grid: "rgba(239, 238, 235, 0.22)",
-      zeroLine: "rgba(239, 238, 235, 0.12)",
-      track1Label: "#FF9E62",
-      track2Label: "#71D5B0",
-      track3Label: "#EFEEEB",
-      wave1: "#F47A33",
-      wave2: "#71D5B0",
-      wave3: "#93B8E2"
+      bg: "#111214",
+      swatches: ["#111214", "#F07630", "#62D8A8", "#90B9E6"],
+      grid: "rgba(238, 237, 233, 0.22)",
+      zeroLine: "rgba(238, 237, 233, 0.12)",
+      track1Label: "#FF9E64",
+      track2Label: "#62D8A8",
+      track3Label: "#EEEDE9",
+      wave1: "#F07630",
+      wave2: "#62D8A8",
+      wave3: "#90B9E6"
     }
   },
   klangkosmos: {
