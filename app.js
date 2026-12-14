@@ -1449,6 +1449,9 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   initStartupSplash();
+  if (typeof setWebAudioSessionType === "function") {
+    setWebAudioSessionType("playback");
+  }
   const initPianoPrefs = getActivePianoSoundSettings();
   const initDroneMix = getActiveDroneMixSettings();
   audioEngine?.setPianoSoundProfile?.(initPianoPrefs.character, initPianoPrefs.instruments);
@@ -1486,6 +1489,9 @@ document.addEventListener("DOMContentLoaded", () => {
   armAudioUnlockListeners();
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
+      if (typeof setWebAudioSessionType === "function" && !audioEngine?.captureSessionActive) {
+        setWebAudioSessionType("playback");
+      }
       if (typeof audioEngine?.isAudioUnlocked !== "function" || !audioEngine.isAudioUnlocked()) {
         audioEngine?.markAudioSessionInterrupted?.();
         armAudioUnlockListeners();

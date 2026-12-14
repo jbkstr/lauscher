@@ -52,6 +52,25 @@ function isIOSLikeDevice() {
 }
 
 /**
+ * Setzt den Typ der Web Audio Session API (iOS 17+ Safari / WKWebView),
+ * z. B. "playback" (ignoriert Hardware-Stummschalter) oder "play-and-record" (Mikrofon).
+ * Auf Plattformen ohne navigator.audioSession (Android / Desktop) ein sicherer No-Op.
+ */
+function setWebAudioSessionType(type = "playback") {
+  try {
+    if (typeof navigator === "undefined" || !("audioSession" in navigator) || !navigator.audioSession) {
+      return false;
+    }
+    if (navigator.audioSession.type !== type) {
+      navigator.audioSession.type = type;
+    }
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+/**
  * iOS/iPadOS und Geräte mit wenig Arbeitsspeicher: Inaktive Instrumente nicht im Hintergrund
  * decodieren. Entpackte PCM-Daten aller Packs belegen sonst mehrere hundert MB, und Safari/WebKit
  * lädt die Seite bei Speicherdruck neu. Diese Stems werden erst bei Bedarf geladen
@@ -1082,6 +1101,7 @@ class AudioEngine {
     }
     const Ctx = typeof window !== "undefined" ? (window.AudioContext || window.webkitAudioContext) : null;
     if (!Ctx) return null;
+    setWebAudioSessionType(this.captureSessionActive ? "play-and-record" : "playback");
     try {
       // "playback" nutzt größere Hardware-Puffer → drastisch stabiler auf Mobilgeräten & Bluetooth
       this.rawCtx = new Ctx({ latencyHint: "playback" });
@@ -1146,14 +1166,7 @@ class AudioEngine {
    * 3. Weckt den nativen WebAudio-Kontext aus "suspended" / "interrupted" + 1-Sample-Silent-Buffer.
    */
   unlockAudioSessionSync() {
-    try {
-      if (typeof navigator !== "undefined" && navigator.audioSession) {
-        const wantedType = this.captureSessionActive ? "play-and-record" : "playback";
-        if (navigator.audioSession.type !== wantedType) {
-          navigator.audioSession.type = wantedType;
-        }
-      }
-    } catch (_) {}
+    setWebAudioSessionType(this.captureSessionActive ? "play-and-record" : "playback");
 
     const rawCtx = this.ensurePlaybackContext();
 

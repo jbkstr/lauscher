@@ -1742,13 +1742,13 @@ async function startTunerSession() {
 
 /** Hält die iOS-AudioSession während der Mikrofon-Nutzung auf "play-and-record". */
 function setTunerCaptureSession(active) {
-  if (typeof audioEngine !== "undefined" && audioEngine) audioEngine.captureSessionActive = Boolean(active);
-  try {
-    if (navigator.audioSession) {
-      const wanted = active ? "play-and-record" : "playback";
-      if (navigator.audioSession.type !== wanted) navigator.audioSession.type = wanted;
-    }
-  } catch (_) {}
+  const isActive = Boolean(active);
+  if (typeof audioEngine !== "undefined" && audioEngine) {
+    audioEngine.captureSessionActive = isActive;
+  }
+  if (typeof setWebAudioSessionType === "function") {
+    setWebAudioSessionType(isActive ? "play-and-record" : "playback");
+  }
 }
 
 function releaseTunerMicStream() {
