@@ -1014,8 +1014,8 @@ function renderRhythmTapTimeline(ex, res, beatMs) {
   const legend = `
     <span style="color:var(--sage-strong)">● ${escapeHtml(tr("exakt", "exact"))}</span>
     <span style="color:var(--peach-strong)">● ${escapeHtml(tr("knapp", "close"))}</span>
-    <span style="color:var(--status-err)">○ ${escapeHtml(tr("verpasst", "missed"))}</span>
-    <span style="color:var(--status-err)">× ${escapeHtml(tr("zu viel", "extra"))}</span>
+    <span style="color:var(--status-err-text)">○ ${escapeHtml(tr("verpasst", "missed"))}</span>
+    <span style="color:var(--status-err-text)">× ${escapeHtml(tr("zu viel", "extra"))}</span>
     <span>• ${escapeHtml(tf("Toleranz ±{tol} ms", "Tolerance ±{tol} ms", { tol: ex.toleranceMs }))}</span>`;
   const row = document.createElement("div");
   row.id = "rhythmTapTimeline";

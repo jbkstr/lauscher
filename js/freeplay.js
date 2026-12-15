@@ -535,7 +535,7 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, preferFlat = false,
 
   const linesSvg = [0, 1, 2, 3, 4].map(i => {
     const y = bottomY - i * lineGap;
-    return `<line x1="8" y1="${y}" x2="96" y2="${y}" stroke="var(--border-strong)" stroke-width="1"/>`;
+    return `<line x1="8" y1="${y}" x2="96" y2="${y}" stroke="var(--raccoon-mid)" stroke-opacity="0.65" stroke-width="1"/>`;
   }).join("");
 
   const clefSvg = useBass

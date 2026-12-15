@@ -367,7 +367,7 @@ const MascotFx = (() => {
         const radius = roundedRadiusOf(anchorEl, r.width + 4, r.height + 4, RING_MIN_RADIUS);
         for (let i = 0; i < rings; i++) {
           const ring = document.createElement("span");
-          ring.className = "fx-resonance-ring";
+          ring.className = i === 0 ? "fx-resonance-ring is-ink" : "fx-resonance-ring";
           ring.style.left = `${r2(r.left - 2)}px`;
           ring.style.top = `${r2(r.top - 2)}px`;
           ring.style.width = `${r2(r.width + 4)}px`;

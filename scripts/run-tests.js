@@ -1610,6 +1610,22 @@ runTest("Meilensteine: Events, Retroaktiv-Sync, Next-Up & Bonus-Theme-Schwellen"
   }
 });
 
+runTest("Kontrast der Instrumentenkürzel und der Fehlerflächen eigener Themes", () => {
+  const lum = hex => sb.relativeLuminance(sb.parseCssColorToRgba(hex, "#000000")) + 0.05;
+  function check(ink, background, label) {
+    const a = lum(ink);
+    const b = lum(background);
+    assert.ok(Math.max(a, b) / Math.min(a, b) >= 4.5, `${label}: ${ink} auf ${background}`);
+  }
+  for (const meta of Object.values(getLex("SOUNDSTAGE_INSTRUMENT_META"))) {
+    check(meta.ink || "#FFFFFF", meta.colorHex, meta.abbr);
+  }
+  for (const statusErr of ["#FFF0EF", "#760E11", "#D96B6B", "#777777"]) {
+    const { cssVars } = sb.buildDerivedCustomThemeVars({ statusErr });
+    check(cssVars["--on-error-accent"], cssVars["--status-err-text"], "Fehlerfläche");
+  }
+});
+
 runTest("Stereobild & Panorama (prod-soundstage): Generator über alle 4 Stufen & Arrangements", () => {
   const prevMode = appState.settings.mode;
   const prevLvl = appState.settings.prodSoundstageDifficulty;

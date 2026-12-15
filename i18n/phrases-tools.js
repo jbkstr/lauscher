@@ -1044,7 +1044,7 @@ registerColocatedPhrases({
     tr: "Değerlendirmeyi gör →",
     ar: "عرض التقييم ←"
   },
-  "Bestwert: {pct}%": {
+  "Bestwert: {pct} %": {
     fr: "Record : {pct}%",
     es: "Récord: {pct} %",
     it: "Record: {pct}%",

@@ -40,6 +40,7 @@ const LAUSCHER_ICON_PATHS = (() => {
     `<text x="12" y="${y}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="11" fill="currentColor" stroke="none">${t}</text>`;
 
   const p = {
+    "play": '<path d="M6 4 20 12 6 20Z" fill="currentColor" stroke="none"/>',
     /* ---------- Kategorien (Was?) ---------- */
     "cat-intervals": nh(6.5, 18.5) + `<path d="M9 18V7.5"/>` + nh(16, 13.5) + `<path d="M18.5 13V3"/><path d="M9.6 16.4L13.4 14.6" stroke-dasharray=".01 2.9"/>`,
     "cat-chords": nh(10, 19.6, 0.95) + nh(10, 14.6, 0.95) + nh(10, 9.6, 0.95) + `<path d="M12.4 19.2V2.8"/>`,

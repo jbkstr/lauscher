@@ -467,7 +467,7 @@ function renderTransposeView() {
           <span class="transpose-key-lbl">${escapeHtml(lblWritten)}</span>
           <strong class="transpose-note-val" dir="ltr">${escapeHtml(formatTransposePcLabel(noteWrittenPc))}</strong>
         </div>
-        <button type="button" class="transpose-hear-btn" data-tr-hear="1" aria-label="${escapeHtml(hearLabel)}" title="${escapeHtml(hearLabel)}">▶</button>
+        <button type="button" class="transpose-hear-btn" data-tr-hear="1" aria-label="${escapeHtml(hearLabel)}" title="${escapeHtml(hearLabel)}">${getLauscherIconSVG("play", { size: 18 })}</button>
       </div>
 
       <div class="fb-root-grid" role="radiogroup" dir="ltr">

@@ -1372,19 +1372,42 @@ function initWaveVisualizer(num, den) {
   const ratio = num / den;
   const topWavesVisible = baseWavesVisible * ratio;
 
+  const padLeft = 10;
+  const padRight = 10;
+  const labelX = padLeft + 4;
+  let labelWidth;
+
+  // Lange Übersetzungen nur bei Platzmangel proportional verkleinern.
+  function drawLabel(text, color, y) {
+    ctx.font = "bold 11px 'Lauscher Sans', sans-serif";
+    const width = ctx.measureText(text).width;
+    if (width > labelWidth) ctx.font = `bold ${11 * labelWidth / width}px 'Lauscher Sans', sans-serif`;
+    ctx.fillStyle = color;
+    ctx.fillText(text, labelX, y - 20);
+  }
+
   function draw() {
     // Nur zeichnen, solange die Physik-Seite mit diesem Canvas wirklich sichtbar ist
     if (state.currentView !== "knowledge-detail" || !canvas.isConnected) {
-      state.waveAnimFrame = null;
-      state.waveResume = null;
+      stopWaveAnimation();
       return;
     }
-    const w = canvas.width;
-    const h = canvas.height;
+    // CSS bestimmt die Fläche. Nur der Zeichenpuffer folgt der Pixeldichte.
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    labelWidth = w - labelX - padRight;
+    if (labelWidth <= 0 || !h) {
+      state.waveAnimFrame = null;
+      return;
+    }
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = Math.round(w * dpr);
+    const height = Math.round(h * dpr);
+    if (canvas.width !== width) canvas.width = width;
+    if (canvas.height !== height) canvas.height = height;
+    ctx.setTransform(width / w, 0, 0, height / h, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    const padLeft = 10;
-    const padRight = 10;
     const plotW = w - padLeft - padRight;
 
     const yTrack1 = 38;  // Grundton
@@ -1417,25 +1440,19 @@ function initWaveVisualizer(num, den) {
       ctx.stroke();
     });
 
-    // Spur-Beschriftungen oben links in jeder Spur
-    ctx.font = "bold 11px 'Lauscher Sans', -apple-system, sans-serif";
-    ctx.fillStyle = palette.track1Label;
-    ctx.fillText(tr("1. Grundton (2 lange Wellen)", "1. Root note (2 wave cycles)"), padLeft + 4, yTrack1 - 20);
-
-    ctx.fillStyle = palette.track2Label;
-    ctx.fillText(
-      tf("2. Intervallton ({r}x so viele Wellen)", "2. Interval note ({r}x cycles)", {
-        r: ratio.toFixed(2).replace(".00", "")
-      }),
-      padLeft + 4,
-      yTrack2 - 20
-    );
-
-    ctx.fillStyle = palette.track3Label;
-    ctx.fillText(tr("3. Zusammenklang im Ohr (Summenwelle)", "3. Combined waveform in your ear (sum)"), padLeft + 4, yTrack3 - 20);
+    // Der Artikel benennt die beiden Spuren ausdrücklich als Grün und Orange.
+    const dark = document.documentElement.dataset.appearance === "dark";
+    const rootColor = dark ? "#8FD7B0" : "#2E6F4E";
+    const intervalColor = dark ? "#FFC099" : "#9C4A1A";
+    ctx.textAlign = "left";
+    drawLabel(tr("1. Grundton (2 lange Wellen)", "1. Root note (2 wave cycles)"), rootColor, yTrack1);
+    drawLabel(tf("2. Intervallton ({r}x so viele Wellen)", "2. Interval note ({r}x cycles)", {
+      r: ratio.toFixed(2).replace(".00", "")
+    }), intervalColor, yTrack2);
+    drawLabel(tr("3. Zusammenklang im Ohr (Summenwelle)", "3. Combined waveform in your ear (sum)"), palette.track3Label, yTrack3);
 
     // Spur 1 zeichnen: Grundton (Grün)
-    ctx.strokeStyle = palette.wave1;
+    ctx.strokeStyle = rootColor;
     ctx.lineWidth = 2.6;
     ctx.beginPath();
     for (let i = 0; i <= plotW; i++) {
@@ -1448,7 +1465,7 @@ function initWaveVisualizer(num, den) {
     ctx.stroke();
 
     // Spur 2 zeichnen: Intervallton (Orange)
-    ctx.strokeStyle = palette.wave2;
+    ctx.strokeStyle = intervalColor;
     ctx.lineWidth = 2.6;
     ctx.beginPath();
     for (let i = 0; i <= plotW; i++) {
@@ -1461,7 +1478,7 @@ function initWaveVisualizer(num, den) {
     ctx.stroke();
 
     // Spur 3 zeichnen: Überlagerung
-    ctx.strokeStyle = palette.wave3;
+    ctx.strokeStyle = palette.track3Label;
     ctx.lineWidth = 2.6;
     ctx.beginPath();
     for (let i = 0; i <= plotW; i++) {
@@ -1484,11 +1501,15 @@ function initWaveVisualizer(num, den) {
     state.waveAnimFrame = requestAnimationFrame(draw);
   }
 
-  // Fortsetzen nach „Welle bewegen“
+  // Auch das Standbild bei Größen- und Themewechsel einmal neu zeichnen.
   state.waveResume = () => {
     if (!state.waveAnimFrame) state.waveAnimFrame = requestAnimationFrame(draw);
   };
 
+  if (typeof ResizeObserver === "function") {
+    state.waveResizeObserver = new ResizeObserver(state.waveResume);
+    state.waveResizeObserver.observe(canvas);
+  }
   draw();
 }
 
@@ -1541,6 +1562,21 @@ function renderKnowledgeEqChip(key) {
  * Verbindet alle interaktiven Audio-Buttons im Wissens-Bereich
  */
 function bindKnowledgeAudioButtons(rootEl) {
+  // Der ursprüngliche Zeichenraum hält Breite und Grundlinie in allen Übersetzungen.
+  rootEl.querySelectorAll("button.btn-tool").forEach(btn => {
+    if (!btn.getAttributeNames().some(name => name.startsWith("data-play-"))) return;
+    const text = btn.firstChild;
+    if (text?.nodeType !== Node.TEXT_NODE || !/^\s*▶/.test(text.data)) return;
+    const glyph = text.splitText(text.data.indexOf("▶"));
+    glyph.splitText(1);
+    const icon = document.createElement("span");
+    icon.className = "hear-icon";
+    icon.setAttribute("aria-hidden", "true");
+    glyph.replaceWith(icon);
+    icon.innerHTML = getLauscherIconSVG("play", { size: "1.25em" });
+    icon.prepend(glyph);
+  });
+
   rootEl.querySelectorAll("[data-open-warmup]").forEach(btn => {
     btn.addEventListener("click", () => {
       if (typeof openWarmupView === "function") {

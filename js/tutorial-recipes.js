@@ -44,7 +44,7 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
         ${(isOverview || jumpHighlight) ? `
           <path d="M50 30 Q124 88 202 86" fill="none" stroke="var(--sage-strong)" stroke-width="${jumpHighlight ? 3.5 : 2.8}" stroke-linecap="round"/>
           <circle cx="212" cy="86" r="10.5" fill="var(--sage-strong)"/>
-          <text x="212" y="89.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
+          <text x="212" y="89.5" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
           <text x="${jumpHighlight ? 132 : 212}" y="${jumpHighlight ? 112 : 112}" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${jumpHighlight ? 11.5 : 10}" font-weight="700">${jumpHighlight ? lblDownFar : lblFar}</text>
         ` : ""}
       </svg>
@@ -97,7 +97,7 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
         ${(isOverview || jumpHighlight) ? `
           <line x1="184" y1="26" x2="184" y2="84" stroke="var(--sage-strong)" stroke-width="2.6" stroke-dasharray="4 3"/>
           <circle cx="184" cy="24" r="11" fill="var(--sage-strong)"/>
-          <text x="184" y="27.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
+          <text x="184" y="27.5" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
           <text x="184" y="54" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${jumpHighlight ? lblJumpCap : lblFar}</text>
         ` : ""}
       </svg>
@@ -119,7 +119,7 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
       ${(isOverview || jumpHighlight) ? `
         <path d="M50 80 Q124 12 202 26" fill="none" stroke="var(--sage-strong)" stroke-width="${jumpHighlight ? 3.5 : 2.8}" stroke-linecap="round"/>
         <circle cx="212" cy="26" r="10.5" fill="var(--sage-strong)"/>
-        <text x="212" y="29.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
+        <text x="212" y="29.5" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
         <text x="${jumpHighlight ? 136 : 212}" y="${jumpHighlight ? 70 : 51}" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${jumpHighlight ? 11.5 : 10}" font-weight="700">${jumpHighlight ? lblJumpCap : lblFar}</text>
       ` : ""}
     </svg>
@@ -149,29 +149,29 @@ function buildTutorialJourneySvg(activeKind = "overview", isMinor = false) {
       <rect x="10" y="54" width="48" height="38" rx="10"
             fill="${(tripHi || tensionHi || fullHi) ? "var(--sage-strong)" : "var(--sage-soft)"}"
             stroke="var(--sage-strong)" stroke-width="2"/>
-      <text x="34" y="72" text-anchor="middle" fill="${(tripHi || tensionHi || fullHi) ? "#FFFFFF" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700">${s1}</text>
-      <text x="34" y="85" text-anchor="middle" fill="${(tripHi || tensionHi || fullHi) ? "#FFFFFF" : "var(--raccoon-mid)"}" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700">${lblHome}</text>
+      <text x="34" y="72" text-anchor="middle" fill="${(tripHi || tensionHi || fullHi) ? "var(--on-strong-accent)" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700">${s1}</text>
+      <text x="34" y="85" text-anchor="middle" fill="${(tripHi || tensionHi || fullHi) ? "var(--on-strong-accent)" : "var(--raccoon-mid)"}" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700">${lblHome}</text>
 
       <!-- Takt 2: Ausflug (IV / iv) -->
       <rect x="82" y="24" width="50" height="38" rx="10"
             fill="${(tripHi || fullHi) ? "var(--lilac-strong)" : "var(--lilac-soft)"}"
             stroke="var(--lilac-strong)" stroke-width="${(tripHi || fullHi) ? 2.2 : 1.4}" opacity="${tensionHi ? 0.35 : 1}"/>
-      <text x="107" y="42" text-anchor="middle" fill="${(tripHi || fullHi) ? "#FFFFFF" : "var(--lilac-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="12.5" font-weight="700">${s4}</text>
-      <text x="107" y="55" text-anchor="middle" fill="${(tripHi || fullHi) ? "#FFFFFF" : "var(--lilac-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700">${lblTrip}</text>
+      <text x="107" y="42" text-anchor="middle" fill="${(tripHi || fullHi) ? "var(--on-strong-accent)" : "var(--lilac-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="12.5" font-weight="700">${s4}</text>
+      <text x="107" y="55" text-anchor="middle" fill="${(tripHi || fullHi) ? "var(--on-strong-accent)" : "var(--lilac-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700">${lblTrip}</text>
 
       <!-- Takt 3: Spannung (V) -->
       <rect x="148" y="22" width="52" height="38" rx="10"
             fill="${(tensionHi || fullHi) ? "var(--peach-strong)" : "var(--peach-soft)"}"
             stroke="var(--peach-strong)" stroke-width="${(tensionHi || fullHi) ? 2.2 : 1.4}" opacity="${tripHi ? 0.35 : 1}"/>
-      <text x="174" y="40" text-anchor="middle" fill="${(tensionHi || fullHi) ? "#FFFFFF" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700">V</text>
-      <text x="174" y="53" text-anchor="middle" fill="${(tensionHi || fullHi) ? "#FFFFFF" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700">${lblTension}</text>
+      <text x="174" y="40" text-anchor="middle" fill="${(tensionHi || fullHi) ? "var(--on-strong-accent)" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700">V</text>
+      <text x="174" y="53" text-anchor="middle" fill="${(tensionHi || fullHi) ? "var(--on-strong-accent)" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700">${lblTension}</text>
 
       <!-- Takt 4: Rückkehr nach Zuhause -->
       <rect x="212" y="54" width="48" height="38" rx="10"
             fill="${fullHi ? "var(--sage-strong)" : "var(--sage-soft)"}"
             stroke="var(--sage-strong)" stroke-width="${fullHi ? 2.2 : 1.4}" opacity="${(tripHi || tensionHi) ? 0.35 : 1}"/>
-      <text x="236" y="72" text-anchor="middle" fill="${fullHi ? "#FFFFFF" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700">${isOverview ? "?" : s1}</text>
-      <text x="236" y="85" text-anchor="middle" fill="${fullHi ? "#FFFFFF" : "var(--raccoon-mid)"}" font-family="'Lauscher Sans', sans-serif" font-size="7.8" font-weight="700">${lblBack}</text>
+      <text x="236" y="72" text-anchor="middle" fill="${fullHi ? "var(--on-strong-accent)" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700">${isOverview ? "?" : s1}</text>
+      <text x="236" y="85" text-anchor="middle" fill="${fullHi ? "var(--on-strong-accent)" : "var(--raccoon-mid)"}" font-family="'Lauscher Sans', sans-serif" font-size="7.8" font-weight="700">${lblBack}</text>
     </svg>
   `;
 }
@@ -209,7 +209,7 @@ function buildTutorialPulseSvg(activeKind = "overview") {
     <svg class="ex-lens-svg" viewBox="0 0 264 100" role="img" aria-hidden="true" dir="ltr">
       <line x1="28" y1="44" x2="236" y2="44" stroke="var(--border-strong)" stroke-width="2.2"/>
       <circle cx="46" cy="44" r="14" fill="var(--peach-strong)"/>
-      <text x="46" y="48.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700">1</text>
+      <text x="46" y="48.5" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700">1</text>
       <circle cx="104" cy="44" r="10.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="2"/>
       <text x="104" y="48" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">2</text>
       <circle cx="162" cy="44" r="10.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="2"/>
@@ -1087,11 +1087,11 @@ function buildTutorialChordSvg(activeKind = "overview", variant = "harmonic") {
                   fill="${c.hi ? "var(--sage-soft)" : "var(--surface-warm)"}"
                   stroke="${c.hi ? "var(--sage-strong)" : "var(--border-soft)"}" stroke-width="${c.hi ? 2 : 1.2}"/>
             <circle cx="${c.x}" cy="36" r="8.5" fill="var(--raccoon-muted)"/>
-            <text x="${c.x}" y="39.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${c.notes[0]}</text>
+            <text x="${c.x}" y="39.5" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${c.notes[0]}</text>
             <circle cx="${c.x}" cy="60" r="8.5" fill="var(--raccoon-mid)"/>
-            <text x="${c.x}" y="63.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${c.notes[1]}</text>
+            <text x="${c.x}" y="63.5" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${c.notes[1]}</text>
             <circle cx="${c.x}" cy="84" r="10.5" fill="${c.hi ? "var(--peach-strong)" : "var(--sage-strong)"}"/>
-            <text x="${c.x}" y="87.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${c.notes[2]}</text>
+            <text x="${c.x}" y="87.5" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${c.notes[2]}</text>
             <text x="${c.x}" y="116" text-anchor="middle" fill="${c.hi ? "var(--sage-strong)" : "var(--raccoon-mid)"}" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${escapeHtml(c.cap)}</text>
           </g>
         `).join("")}
@@ -1108,11 +1108,11 @@ function buildTutorialChordSvg(activeKind = "overview", variant = "harmonic") {
       <svg class="ex-lens-svg" viewBox="0 0 264 122" role="img" aria-hidden="true" dir="ltr">
         <path d="M52 ${ys[0]} L132 ${midY} L212 ${ys[2]}" fill="none" stroke="${minHi ? "var(--lilac-strong)" : "var(--sage-strong)"}" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/>
         <circle cx="52" cy="${ys[0]}" r="11" fill="var(--raccoon-dark)"/>
-        <text x="52" y="${ys[0] + 3.5}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${isDown ? "5" : "1"}</text>
+        <text x="52" y="${ys[0] + 3.5}" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${isDown ? "5" : "1"}</text>
         <circle cx="132" cy="${midY}" r="12.5" fill="${minHi ? "var(--lilac-strong)" : "var(--peach-strong)"}"/>
-        <text x="132" y="${midY + 3.8}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700">3</text>
+        <text x="132" y="${midY + 3.8}" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700">3</text>
         <circle cx="212" cy="${ys[2]}" r="11" fill="var(--sage-strong)"/>
-        <text x="212" y="${ys[2] + 3.5}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${isDown ? "1" : "5"}</text>
+        <text x="212" y="${ys[2] + 3.5}" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${isDown ? "1" : "5"}</text>
         <text x="132" y="112" text-anchor="middle" fill="${minHi ? "var(--lilac-strong)" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${majHi ? lblMaj : (minHi ? lblMin : lblMid)}</text>
       </svg>
     `;
@@ -1162,7 +1162,7 @@ function buildTutorialSolfegeSvg(activeKind = "overview", isMinor = false) {
           ? (isLead ? "var(--peach-strong)" : (isFifth ? "var(--lilac-strong)" : "var(--sage-strong)"))
           : (isHome ? "var(--sage-soft)" : "var(--surface-warm)");
         const stroke = isLead ? "var(--peach-strong)" : (isFifth ? "var(--lilac-strong)" : (isHome ? "var(--sage-strong)" : "var(--border-strong)"));
-        const ink = active ? "#FFFFFF" : "var(--raccoon-dark)";
+        const ink = active ? "var(--on-strong-accent)" : "var(--raccoon-dark)";
         return `
           <circle cx="${cx}" cy="${cy}" r="${active || isHome ? 12.5 : 10}" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 2.2 : 1.4}"/>
           <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="${ink}" font-family="'Lauscher Sans', sans-serif" font-size="${active || isHome ? 9.5 : 8.2}" font-weight="700">${nm}</text>
@@ -1214,13 +1214,13 @@ function buildTutorialStaffAnchorSvg(activeKind = "overview", variant = "treble"
       <!-- Note auf Anker-Linie -->
       <g opacity="${spaceHi ? 0.3 : 1}">
         <ellipse cx="96" cy="${anchorY}" rx="10" ry="7.2" fill="var(--sage-strong)"/>
-        <text x="96" y="${anchorY + 3.2}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${anchorNoteName}</text>
+        <text x="96" y="${anchorY + 3.2}" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${anchorNoteName}</text>
         <text x="96" y="106" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblLine}</text>
       </g>
       <!-- Note 1 Schritt höher im Zwischenraum -->
       <g opacity="${lineHi ? 0.3 : 1}">
         <ellipse cx="176" cy="${spaceY}" rx="10" ry="7.2" fill="var(--peach-strong)"/>
-        <text x="176" y="${spaceY + 3.2}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${nextNoteName}</text>
+        <text x="176" y="${spaceY + 3.2}" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${nextNoteName}</text>
         <text x="176" y="106" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblSpace}</text>
       </g>
     </svg>
@@ -1283,12 +1283,12 @@ function buildTutorialSymbolSvg(activeKind = "overview", isFlow = false) {
       <path d="M36 58 L224 26 M36 58 L224 90" fill="none" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round"/>
       <g opacity="${loudHi ? 0.3 : 1}">
         <circle cx="56" cy="58" r="18" fill="${softHi ? "var(--sage-strong)" : "var(--sage-soft)"}" stroke="var(--sage-strong)" stroke-width="2"/>
-        <text x="56" y="63" text-anchor="middle" fill="${softHi ? "#FFFFFF" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="16" font-style="italic" font-weight="700">p</text>
+        <text x="56" y="63" text-anchor="middle" fill="${softHi ? "var(--on-strong-accent)" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="16" font-style="italic" font-weight="700">p</text>
         <text x="56" y="98" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblSoft}</text>
       </g>
       <g opacity="${softHi ? 0.3 : 1}">
         <circle cx="204" cy="58" r="22" fill="${loudHi ? "var(--peach-strong)" : "var(--peach-soft)"}" stroke="var(--peach-strong)" stroke-width="2"/>
-        <text x="204" y="64" text-anchor="middle" fill="${loudHi ? "#FFFFFF" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="18" font-style="italic" font-weight="700">f</text>
+        <text x="204" y="64" text-anchor="middle" fill="${loudHi ? "var(--on-strong-accent)" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="18" font-style="italic" font-weight="700">f</text>
         <text x="204" y="102" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblLoud}</text>
       </g>
     </svg>
@@ -1311,13 +1311,13 @@ function buildTutorialRhythmChoiceSvg(activeKind = "overview", variant = "meter"
     return `
       <svg class="ex-lens-svg" viewBox="0 0 264 118" role="img" aria-hidden="true" dir="ltr">
         <g opacity="${m4Hi ? 0.3 : 1}">
-          <circle cx="52" cy="34" r="12" fill="var(--peach-strong)"/><text x="52" y="38" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">1</text>
+          <circle cx="52" cy="34" r="12" fill="var(--peach-strong)"/><text x="52" y="38" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">1</text>
           <circle cx="96" cy="34" r="8.5" fill="var(--peach-soft)" stroke="var(--peach-strong)" stroke-width="1.8"/><text x="96" y="37.5" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
           <circle cx="136" cy="34" r="8.5" fill="var(--peach-soft)" stroke="var(--peach-strong)" stroke-width="1.8"/><text x="136" y="37.5" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">3</text>
           <text x="206" y="38" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lbl3}</text>
         </g>
         <g opacity="${m3Hi ? 0.3 : 1}">
-          <circle cx="52" cy="84" r="12" fill="var(--sage-strong)"/><text x="52" y="88" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">1</text>
+          <circle cx="52" cy="84" r="12" fill="var(--sage-strong)"/><text x="52" y="88" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">1</text>
           <circle cx="92" cy="84" r="8.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/><text x="92" y="87.5" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
           <circle cx="128" cy="84" r="9.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/><text x="128" y="87.5" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">3</text>
           <circle cx="164" cy="84" r="8.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/><text x="164" y="87.5" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">4</text>

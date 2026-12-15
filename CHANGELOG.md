@@ -4,6 +4,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Changed**
+- Improved contrast for practice feedback, diagrams, controls and scores across themes. Sharpened the wave display and miniature staves, refined keyboard shadows and added a tapered ink finish to the first success ring. Reduced motion now also covers notation shifts and rhythm wheel pulses.
+
 **Added**
 - Choose Focus, Natural or Warm piano tone independently of room reverb and compare them with the same short phrase. New profiles start with Focus and 6% piano reverb. Existing profiles keep their piano tone and individual reverb settings.
 

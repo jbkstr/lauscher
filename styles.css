@@ -1508,7 +1508,7 @@ input, textarea, select, [contenteditable="true"] {
 @keyframes navPillSelect {
   0% { transform: scale(0.9); }
   60% { transform: scale(1.07); }
-  100% { transform: scale(1.03); }
+  100% { transform: scale(1); }
 }
 
 .tile-selected-pulse {
@@ -1592,7 +1592,7 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 .hero-mascot-btn:focus-visible {
-  outline: 3px solid var(--sage);
+  outline: 3px solid var(--sage-strong);
   outline-offset: 2px;
 }
 
@@ -5097,6 +5097,19 @@ button.practice-cal-day {
   transition: transform 0.1s, opacity 0.15s;
 }
 
+.hear-icon {
+  position: relative;
+  visibility: hidden;
+}
+
+.hear-icon > svg {
+  position: absolute;
+  visibility: visible;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
 .btn-tool:active {
   transform: scale(0.96);
   opacity: 0.9;
@@ -5309,7 +5322,7 @@ button.practice-cal-day {
 .piano-white-key.key-correct .solfege-key-box,
 .piano-black-key.key-correct .solfege-key-box {
   background-color: var(--sage-strong);
-  color: #FFFFFF;
+  color: var(--on-strong-accent);
   border-color: var(--sage-strong);
   transform: translate(-50%, -50%) scale(1.06);
 }
@@ -5323,9 +5336,9 @@ button.practice-cal-day {
 
 .piano-white-key.key-wrong .solfege-key-box,
 .piano-black-key.key-wrong .solfege-key-box {
-  background-color: var(--status-err);
-  color: #FFFFFF;
-  border-color: var(--status-err);
+  background-color: var(--status-err-text);
+  color: var(--on-error-accent, var(--on-strong-accent));
+  border-color: var(--status-err-text);
 }
 
 /* Solfège-Lernhilfe: sofort sichtbarer Grundton-Anker (Do), Stufenzahlen (1–8), Suchbereich & Richtungspfeil */
@@ -5383,7 +5396,7 @@ button.practice-cal-day {
 .piano-black-key.key-correct .solfege-step-num,
 .piano-white-key.key-wrong .solfege-step-num,
 .piano-black-key.key-wrong .solfege-step-num {
-  color: rgba(255, 255, 255, 0.92);
+  color: inherit;
 }
 
 .piano-white-key.key-wrong[data-wrong-dir]::after,
@@ -5397,8 +5410,8 @@ button.practice-cal-day {
   height: 1.15rem;
   padding: 0 0.2rem;
   border-radius: var(--radius-pill);
-  background-color: var(--status-err);
-  color: #FFFFFF;
+  background-color: var(--status-err-text);
+  color: var(--on-error-accent, var(--on-strong-accent));
   font-size: 0.72rem;
   font-weight: 900;
   line-height: 1.15rem;
@@ -5439,7 +5452,7 @@ button.practice-cal-day {
   border-radius: 0 0 6px 6px;
   z-index: 4;
   pointer-events: none;
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 2px 4px rgba(0, 0, 0, 0.22);
   padding: 0 0 0.32rem 0;
   display: flex;
   flex-direction: column;
@@ -7645,13 +7658,6 @@ body,
   color: var(--on-strong-accent) !important;
 }
 
-[data-appearance="dark"] .piano-white-key.key-correct .solfege-key-box,
-[data-appearance="dark"] .piano-black-key.key-correct .solfege-key-box {
-  background-color: var(--sage-strong);
-  color: var(--on-strong-accent);
-  border-color: var(--sage-strong);
-}
-
 [data-appearance="dark"] .piano-white-key.key-wrong,
 [data-appearance="dark"] .piano-black-key.key-wrong {
   background: var(--key-wrong-bg) !important;
@@ -7659,11 +7665,9 @@ body,
   color: var(--key-wrong-ink) !important;
 }
 
-[data-appearance="dark"] .piano-white-key.key-wrong .solfege-key-box,
-[data-appearance="dark"] .piano-black-key.key-wrong .solfege-key-box {
-  background-color: var(--status-err);
-  color: var(--on-strong-accent);
-  border-color: var(--status-err);
+[data-appearance="dark"] .piano-white-key:is(.key-correct, .key-wrong) .piano-note-hint {
+  color: inherit;
+  opacity: 1;
 }
 
 /* Melodie-Modul Slots (?, gelöst, wartend) */
@@ -10862,6 +10866,12 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   cursor: pointer;
 }
 
+#viewMetronome .metro-tap-circle:focus-visible,
+.cp-range:focus-visible {
+  outline: 2px solid var(--raccoon-dark);
+  outline-offset: 2px;
+}
+
 .cp-range-hue {
   background: linear-gradient(
     to right,
@@ -11494,7 +11504,7 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   cursor: pointer;
   touch-action: manipulation;
   padding: 0;
-  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.26);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 2px 4px rgba(0, 0, 0, 0.22);
   transition: background 0.08s ease, transform 0.06s ease, box-shadow 0.08s ease;
 }
 
@@ -11724,6 +11734,10 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   box-shadow: 0 2px 0 var(--tactile-edge);
 }
 
+:root:not([data-theme="analogstudio"]) :is(#welcomeInstrumentsGroup .k-filter-pill, .daily-round-length-group .opt-btn):not(:active) {
+  box-shadow: none;
+}
+
 .opt-btn:active,
 .popover-pill-btn:active,
 .k-filter-pill:active,
@@ -11778,10 +11792,6 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
 .piano-white-key:not(.piano-key-inactive):active {
   transform: translateY(1.5px);
   box-shadow: inset 0 3px 6px rgba(46, 111, 78, 0.22);
-}
-
-.piano-black-key {
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.28);
 }
 
 .piano-black-key.key-in-scale:active {
@@ -11960,6 +11970,13 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   border: 2px solid var(--sage-strong);
   opacity: 0;
   pointer-events: none;
+}
+
+/* Auslaufende Tusche am ersten Antwort-Ring. Ohne Masken bleibt der Strich geschlossen. */
+.fx-resonance-ring.is-ink {
+  --ink-mask: conic-gradient(from 57deg, rgba(0, 0, 0, 0.35), #000 1.2%, #000 87.5%, rgba(0, 0, 0, 0.66) 92.5%, rgba(0, 0, 0, 0.4) 97.1%, rgba(0, 0, 0, 0.35));
+  -webkit-mask-image: var(--ink-mask);
+  mask-image: var(--ink-mask);
 }
 
 .fx-resonance-ring.is-stage {
@@ -13768,6 +13785,12 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .notation-notes-layer.did-shift {
   animation: notationQueueShift 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notation-notes-layer.did-shift {
+    animation: none;
+  }
 }
 
 .dock-icon-btn.is-labeled {
@@ -16939,7 +16962,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   height: 17px;
   border-radius: 50%;
   background: var(--sage-strong);
-  color: #FFFFFF;
+  color: var(--on-strong-accent);
   font-size: 0.62rem;
   font-weight: 900;
   line-height: 17px;
@@ -18079,7 +18102,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   justify-content: flex-end;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.28);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.08), 0 2px 4px rgba(0, 0, 0, 0.22);
   transition: background 0.08s ease, transform 0.06s ease, box-shadow 0.08s ease;
 }
 
@@ -18327,7 +18350,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   --fb-string-color: #8E8478;
   --fb-string-wound: #706558;
   --fb-inlay-color: rgba(61, 64, 91, 0.16);
-  --fb-root-bg: #C45D27;
+  --fb-root-bg: #B45020;
   --fb-root-fg: #FFFFFF;
   --fb-tone-bg: #2E6F4E;
   --fb-tone-fg: #FFFFFF;
@@ -25216,13 +25239,13 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .midi-step-dot.is-current {
   border-color: var(--lilac-strong);
   background: var(--lilac-soft);
-  color: var(--raccoon-dark);
+  color: var(--lilac-strong);
   transform: scale(1.08);
 }
 .midi-step-dot.is-done {
   border-color: var(--sage-strong);
-  background: var(--sage);
-  color: var(--surface-white);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
 }
 .midi-step-dot.is-recorded {
   border-color: var(--lilac-strong);
@@ -25231,8 +25254,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 .midi-step-dot.is-wrong {
   border-color: var(--status-err);
-  background: var(--status-err);
-  color: #FFFFFF;
+  background: var(--surface-white);
+  color: var(--status-err-text);
 }
 .midi-pad-btn:disabled {
   opacity: 0.48;
@@ -30446,6 +30469,7 @@ html.is-pinch-zoomed .view-container {
   bottom: 22px;
   width: 14px;
   height: 14px;
+  border-start-end-radius: 3px;
   clip-path: none;
   transform: rotate(45deg);
 }
@@ -30730,6 +30754,7 @@ button.account-row:focus-visible {
 }
 
 .account-switch[aria-checked="true"]::after {
+  background: var(--on-strong-accent);
   transform: translateX(18px);
 }
 
@@ -30738,7 +30763,7 @@ button.account-row:focus-visible {
 }
 
 .account-switch:focus-visible {
-  outline: 3px solid var(--sage);
+  outline: 3px solid var(--sage-strong);
   outline-offset: 2px;
 }
 
@@ -30801,6 +30826,10 @@ button.account-row:focus-visible {
 
 #viewSpace .practice-cal-day.is-today {
   box-shadow: inset 0 0 0 2px var(--sage-strong);
+}
+
+#viewSpace .practice-cal-day.lvl-3.is-today {
+  box-shadow: inset 0 0 0 1px var(--sage-strong), inset 0 0 0 2px var(--on-strong-accent);
 }
 
 #viewSpace .space-weekly-goal {
@@ -31507,6 +31536,7 @@ button.account-row:focus-visible {
 }
 
 .account-exam-score .exam-history-pct {
+  color: var(--raccoon-dark);
   font-size: 1rem;
   font-weight: 800;
   line-height: 1;
@@ -32633,7 +32663,7 @@ button.account-row:focus-visible {
   height: 18px;
   border-radius: 50%;
   background: var(--sage-strong);
-  color: #fff;
+  color: var(--on-strong-accent);
   display: none;
   place-items: center;
 }
@@ -33135,7 +33165,7 @@ button.account-row:focus-visible {
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-exam-score b {
   font-size: 0.88rem;
   font-weight: 800;
-  color: var(--status-ok-text);
+  color: var(--raccoon-dark);
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-exam-score small {
@@ -36061,6 +36091,10 @@ button.account-row:focus-visible {
   box-shadow: inset 0 0 0 1.5px var(--status-err);
 }
 
+#viewExercise .bar-card.rhythm-tap-missed :is(.bar-tag, .bar-label, .bar-roman) {
+  color: var(--key-wrong-ink);
+}
+
 #viewExercise .notation-staff-panel,
 #viewExercise .notation-symbol-panel {
   background: var(--bg-base);
@@ -36799,7 +36833,7 @@ button.account-row:focus-visible {
 }
 
 #viewExercise .midi-pad-pill,
-#viewExercise .midi-step-dot {
+:where(#viewExercise) .midi-step-dot {
   border: 0;
   background: var(--surface-warm);
 }
@@ -37281,6 +37315,10 @@ button.account-row:focus-visible {
   box-shadow: none;
 }
 
+#whySoundBackdrop #whySoundChapterBtn:not(:active) {
+  box-shadow: none;
+}
+
 #whySoundBackdrop .why-sound-actions .btn-tool {
   border: 0;
   border-radius: var(--radius-md);
@@ -37340,7 +37378,7 @@ button.account-row:focus-visible {
   font-size: 0.78rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  color: var(--status-ok-text);
+  color: var(--raccoon-dark);
   white-space: nowrap;
 }
 
@@ -37530,7 +37568,7 @@ button.account-row:focus-visible {
 }
 
 .exam-metric-cell .exam-metric-val.is-best {
-  color: var(--status-ok-text);
+  color: var(--raccoon-dark);
 }
 
 .exam-metric-cell .exam-metric-lbl {
@@ -38220,8 +38258,8 @@ button.account-row:focus-visible {
   min-height: 38px;
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--status-err);
-  color: #FFFFFF;
+  background: var(--status-err-text);
+  color: var(--on-error-accent, var(--on-strong-accent));
   box-shadow: none;
   font-weight: 800;
   transform: none;
@@ -39167,8 +39205,10 @@ button.account-row:focus-visible {
   box-shadow: 0 1px 3px rgba(61, 64, 91, 0.12);
 }
 
+:root[data-appearance="dark"]:not([data-theme="analogstudio"]) #settingsBackdrop .settings-seg-btn.active,
 :root[data-appearance="dark"] .rw-seg-btn.is-active {
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  background-color: var(--surface-hover);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
 }
 
 .rw-stage-wrap {
@@ -39287,6 +39327,10 @@ button.account-row:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .rw-note-pop.is-lit,
+  .rw-hub-inner.is-pulsing {
+    transform: none;
+  }
   .rw-hub-wave.animate {
     animation: none;
   }

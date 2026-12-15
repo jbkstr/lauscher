@@ -27,13 +27,13 @@ const SOUNDSTAGE_ZONES_7 = [
 const SOUNDSTAGE_SLIDER_TOLERANCE_PCT = 15;
 
 const SOUNDSTAGE_INSTRUMENT_META = {
-  piano:   { id: "piano",   stem: "piano",      abbr: "Pn", colorVar: "var(--sage-strong)",  colorHex: "#3C8C68" },
-  guitar:  { id: "guitar",  stem: "guitar",     abbr: "Gt", colorVar: "var(--peach-strong)", colorHex: "#C96A42" },
-  brass:   { id: "brass",   stem: "brass",      abbr: "Br", colorVar: "#C2841A",             colorHex: "#C2841A" },
+  piano:   { id: "piano",   stem: "piano",      abbr: "Pn", colorVar: "var(--sage-strong)",  colorHex: "#3C8C68", ink: "#0A0817" },
+  guitar:  { id: "guitar",  stem: "guitar",     abbr: "Gt", colorVar: "var(--peach-strong)", colorHex: "#C96A42", ink: "#0A0817" },
+  brass:   { id: "brass",   stem: "brass",      abbr: "Br", colorVar: "#C2841A",             colorHex: "#C2841A", ink: "#0A0817" },
   strings: { id: "strings", stem: "strings",    abbr: "St", colorVar: "var(--lilac-strong)", colorHex: "#7A5CC7" },
   voice:   { id: "voice",   stem: "voice",      abbr: "Ch", colorVar: "#B84B78",             colorHex: "#B84B78" },
   bass:    { id: "bass",    stem: "bass",       abbr: "Bs", colorVar: "#4A6FA5",             colorHex: "#4A6FA5" },
-  perc:    { id: "perc",    stem: "percussion", abbr: "Pc", colorVar: "#2A8A8A",             colorHex: "#2A8A8A" },
+  perc:    { id: "perc",    stem: "percussion", abbr: "Pc", colorVar: "#2A8A8A",             colorHex: "#2A8A8A", ink: "#0A0817" },
   drums:   { id: "drums",   stem: "percussion", abbr: "Dr", colorVar: "var(--raccoon-mid)",  colorHex: "#6A6E78" }
 };
 
@@ -676,7 +676,7 @@ function buildSoundstageVisualSVG(ex) {
           <line x1="${cx}" y1="${cy}" x2="${pos.x}" y2="${pos.y}" class="ss-target-ray" stroke="${meta.colorHex}" />
           <g class="ss-marker is-target">
             <circle cx="${pos.x}" cy="${pos.y}" r="13" fill="${meta.colorHex}" />
-            <text x="${pos.x}" y="${pos.y + 3.8}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">${escapeHtml(meta.abbr)}</text>
+            <text x="${pos.x}" y="${pos.y + 3.8}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700" fill="${meta.ink || "#FFFFFF"}">${escapeHtml(meta.abbr)}</text>
           </g>
         `;
       } else {
@@ -707,7 +707,7 @@ function buildSoundstageVisualSVG(ex) {
       <line x1="${cx}" y1="${cy}" x2="${pos.x}" y2="${pos.y}" class="ss-live-ray" />
       <g class="ss-marker is-live">
         <circle cx="${pos.x}" cy="${pos.y}" r="12.5" fill="${meta.colorHex}" />
-        <text x="${pos.x}" y="${pos.y + 3.6}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">${escapeHtml(meta.abbr)}</text>
+        <text x="${pos.x}" y="${pos.y + 3.6}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700" fill="${meta.ink || "#FFFFFF"}">${escapeHtml(meta.abbr)}</text>
       </g>
     `;
   } else if (ex.level === 4) {
@@ -722,7 +722,7 @@ function buildSoundstageVisualSVG(ex) {
       markersSvg += `
         <g class="ss-marker is-live">
           <circle cx="${pos.x}" cy="${pos.y}" r="11" fill="${meta.colorHex}" />
-          <text x="${pos.x}" y="${pos.y + 3.4}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF">${escapeHtml(meta.abbr)}</text>
+          <text x="${pos.x}" y="${pos.y + 3.4}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="8.6" font-weight="700" fill="${meta.ink || "#FFFFFF"}">${escapeHtml(meta.abbr)}</text>
         </g>
       `;
     });
@@ -914,7 +914,7 @@ function renderSoundstageAnswerUI(ex) {
       const occupiedBy = targets.filter(t => assignedMap[t.id] === z.key);
       const dotsHtml = occupiedBy.map(t => {
         const meta = SOUNDSTAGE_INSTRUMENT_META[t.id] || { abbr: "?", colorHex: "#3C8C68" };
-        return `<span class="ss-zone-tag" style="background:${meta.colorHex}">${escapeHtml(meta.abbr)}</span>`;
+        return `<span class="ss-zone-tag" style="background:${meta.colorHex};color:${meta.ink || "#FFFFFF"}">${escapeHtml(meta.abbr)}</span>`;
       }).join("");
       return `
         <button type="button"

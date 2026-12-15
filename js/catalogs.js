@@ -447,7 +447,7 @@ const CUSTOM_THEME_MANAGED_CSS_VARS = [
   "--lilac", "--lilac-soft", "--lilac-strong",
   "--icon-ink", "--raccoon-dark", "--raccoon-mid", "--raccoon-muted", "--text-muted",
   "--border-soft", "--border-strong", "--tint-subtle", "--tint-subtle-soft",
-  "--btn-primary-bg", "--btn-primary-fg", "--on-strong-accent",
+  "--btn-primary-bg", "--btn-primary-fg", "--on-strong-accent", "--on-error-accent",
   "--mute-bg", "--mute-border", "--dot-idle-bg",
   "--piano-key-inactive-bg", "--piano-key-inactive-border", "--piano-key-inactive-text",
   "--piano-white-active-bg", "--piano-white-active-ink",
@@ -752,6 +752,8 @@ function buildDerivedCustomThemeVars(rawColors) {
     "--btn-primary-bg": colors.raccoonDark,
     "--btn-primary-fg": primaryLum > 0.52 ? "#1C1E26" : "#FFFFFF",
     "--on-strong-accent": relativeLuminance(c.sageStrong) > 0.45 ? "#1B1E24" : "#FFFFFF",
+    // Eigene Fehlerfarben sind unabhängig vom Salbeiton. Die kontrastreichere Tinte wählen.
+    "--on-error-accent": relativeLuminance(mixRgba(c.statusErr, c.surfaceWhite, c.statusErr.a)) > 0.179 ? "#000000" : "#FFFFFF",
     "--mute-bg": `rgba(${c.statusErr.r}, ${c.statusErr.g}, ${c.statusErr.b}, 0.16)`,
     "--mute-border": `rgba(${c.statusErr.r}, ${c.statusErr.g}, ${c.statusErr.b}, 0.36)`,
     "--dot-idle-bg": rgbaToCssString(dotIdleRgba),

@@ -9,6 +9,8 @@ function stopWaveAnimation() {
     cancelAnimationFrame(state.waveAnimFrame);
     state.waveAnimFrame = null;
   }
+  state.waveResizeObserver?.disconnect();
+  state.waveResizeObserver = null;
   state.waveResume = null;
 }
 

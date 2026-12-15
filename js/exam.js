@@ -184,7 +184,7 @@ function getExamIconSVG(kind, size = 16) {
     return `${open}<path d="M5.5 6.8 13.8 12l-8.3 5.2V6.8Z" fill="currentColor" fill-opacity="0.18"/><path d="M17.5 6.8v10.4" stroke-width="2.2"/></svg>`;
   }
   if (kind === "play") {
-    return `${open}<path d="M7.5 5.8 18.2 12 7.5 18.2V5.8Z" fill="currentColor" fill-opacity="0.22"/></svg>`;
+    return getLauscherIconSVG("play", { size: s, className: "exam-svg-icon" });
   }
   if (kind === "refresh") {
     return `${open}<path d="M19.2 11.5a7.2 7.2 0 0 1-12.6 4.3"/><path d="M4.8 12.5a7.2 7.2 0 0 1 12.6-4.3"/><path d="M17.8 4.4v4h-4"/><path d="M6.2 19.6v-4h4"/></svg>`;
@@ -434,7 +434,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     .map(p => Number(p.levelNumber) || 0));
   const catBest = getCategoryBestExamPercent(categoryKey);
   const catBestHtml = catBest !== null
-    ? `<span class="exam-sec-meta">${escapeHtml(tf("Bestwert: {pct}%", "Best: {pct}%", { pct: catBest }))}</span>`
+    ? `<span class="exam-sec-meta">${escapeHtml(tf("Bestwert: {pct} %", "Best: {pct}%", { pct: catBest }))}</span>`
     : "";
 
   const dueRefresh = new Map(getDueExamRefreshLevels(categoryKey).map(item => [item.preset.id, item]));
@@ -3398,7 +3398,6 @@ function renderExamBestList(history) {
   listEl.innerHTML = rows.map(([categoryKey, { best }]) => {
     const preset = getExamPresetById(best.categoryKey, best.levelId);
     const levelShort = preset ? tr(preset.title.de, preset.title.en) : tf("Stufe {n}", "Level {n}", { n: best.levelNumber });
-    const pctCls = best.percent >= 80 ? "is-ok" : (best.percent >= 50 ? "is-mid" : "is-low");
     const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(categoryKey) : "";
     return `
       <button type="button" class="account-row account-exam-row" data-open-exam-result="${escapeHtml(best.id)}">
@@ -3408,7 +3407,7 @@ function renderExamBestList(history) {
           <span class="account-row-sub">${escapeHtml(`${levelShort} · ${formatExamDate(best.completedAt)}`)}</span>
         </span>
         <span class="account-exam-score">
-          <span class="exam-history-pct ${pctCls}">${best.percent}%</span>
+          <span class="exam-history-pct">${escapeHtml(`${best.percent} %`)}</span>
           <span class="account-exam-score-label">${escapeHtml(bestLabel)}</span>
         </span>
       </button>

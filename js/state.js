@@ -166,6 +166,7 @@ class AppState {
     this.lastPriorityQuoteIndex = -1;
     this.waveAnimFrame = null;
     this.waveResume = null;
+    this.waveResizeObserver = null;
     this.circleOfFifthsState = { idx: 0, ringMode: "major", tab: "chords" };
     this.capoState = { keyIdx: 0, mode: "major", fret: 0 };
     this.capoReturnView = "tools";
@@ -883,6 +884,7 @@ function applyThemeAndAppearance() {
     }
   }
 
+  if (state.wavePaused) state.waveResume?.();
   const activeMeta = customEntry?.paletteMeta || (THEME_PALETTE_META[theme] || THEME_PALETTE_META.waldlichtung)[effective];
   const metaEl = typeof document !== "undefined" ? document.getElementById("metaThemeColor") : null;
   if (metaEl && activeMeta) {
