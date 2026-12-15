@@ -64,7 +64,21 @@
   font-display: swap;
 }
 
+/* =====================================================
+   ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
+   Angepasster Fork von Ysabeau (wght=700, Versalziffern lnum, 1,08× optisch an
+   Lauscher Sans angeglichen, ergänzte Musikvorzeichen ♯/♭/♮, zentrierte Metriken).
+   ===================================================== */
+@font-face {
+  font-family: "Lauscher Display";
+  src: url("fonts/LauscherDisplay/LauscherDisplay-Bold.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
+  --font-display: "Lauscher Display", "Lauscher Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   /* Waldlichtung & Salbei Farbpalette (Hell) */
   --bg-base: #FAF7F2;
   --surface-white: #FFFFFF;
@@ -15055,7 +15069,43 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 :root[data-lang="ur"] body,
 :root[data-lang="ar"],
 :root[data-lang="ar"] body {
+  --font-display: "Noto Naskh Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
   font-family: "Noto Naskh Arabic", "Geeza Pro", "Noto Sans Arabic", "Segoe UI", "Tahoma", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Überschriften-Charakter-Schrift („Lauscher Display“ – dosiert auf Marke, Seiten-, Abschnitts-,
+   Artikel-, Dialog- und Bühnen-Titel; Listen, Chips, Knöpfe und Fließtext bleiben Lauscher Sans) */
+.splash-title,
+.brand-name,
+.welcome-brand-title,
+.welcome-step-title,
+.welcome-greet-title,
+.about-app-name,
+.about-legal-title,
+.theme-unlock-name,
+.break-reminder-title,
+.section-heading,
+.tools-sec-title,
+.k-sec-title,
+.exam-sec-title,
+.subpage-section-title,
+.account-sec-head > h3,
+#settingsBackdrop .settings-sec-head > h3,
+#spaceGreetingTitle,
+.stage-main,
+.warmup-step-title,
+.exam-result-title,
+.freeplay-main-title,
+.fb-main-title,
+.drone-note-title,
+.modal-header h3,
+#knowledgeDetailContent :is(h2, h3),
+#categoryHelpContent :is(h2, h3) {
+  font-family: var(--font-display);
+}
+
+.account-sec-head > h3 .account-count-chip {
+  font-family: "Lauscher Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 
 [dir="rtl"] body {
@@ -15829,7 +15879,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 /* Knapp (z. B. mit eingeblendetem Tap-Zeitstrahl oder Feedback-Karte): Sticker wandert sanft in die Karte */
 @container exstage (max-height: 94px) {
   .central-stage:not(.is-sing-match):not(.is-soundstage) {
-    min-height: 50px;
+    min-height: 44px;
     padding: 0.2rem 0.64rem;
   }
   #centralStageCard:not(.is-sing-match):not(.is-soundstage),
@@ -15847,9 +15897,11 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     --stage-sticker-edge-w: 1.5px;
     --stage-sticker-shadow-y: 1.8px;
     --stage-sticker-shadow-blur: 2.2px;
-    width: 44px;
-    height: 44px;
-    top: 0.14rem;
+    width: 38px;
+    height: 38px;
+    top: 0;
+    bottom: 0;
+    margin-block: auto;
     inset-inline-start: 0.28rem;
   }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-sub,
@@ -36172,7 +36224,7 @@ button.account-row:focus-visible {
   @container exstage (max-height: 94px) {
     #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual),
     #viewWarmup #warmupStageCard {
-      min-height: 50px;
+      min-height: 44px;
       overflow: hidden;
     }
     #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot,
@@ -36180,9 +36232,11 @@ button.account-row:focus-visible {
       --stage-sticker-edge-w: 1.6px;
       --stage-sticker-shadow-y: 1.8px;
       --stage-sticker-shadow-blur: 2.4px;
-      width: 48px;
-      height: 48px;
-      top: 0.06rem;
+      width: 38px;
+      height: 38px;
+      top: 0;
+      bottom: 0;
+      margin-block: auto;
       inset-inline-start: 0.28rem;
     }
     :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-sub,

@@ -39,6 +39,15 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`;
 
+const LAUSCHER_OFL_DISPLAY_HEADER = `Lauscher Display — Customized heading derivative for Lauscher (2026)
+Based on Ysabeau by Christian Thalmann / Catharsis Fonts (https://github.com/CatharsisFonts/Ysabeau),
+licensed under the SIL Open Font License, Version 1.1.
+Musical accidentals (sharp, flat, natural) derived from Lauscher Sans (Andika 7.000, SIL OFL 1.1).
+
+Original copyright notice & full license text:
+
+Copyright 2023 The Ysabeau Project Authors (https://github.com/CatharsisFonts/Ysabeau)`;
+
 const LAUSCHER_OFL_1_1_TEXT = `Lauscher Sans — Customized derivative for Lauscher (2026)
 Based on Andika 7.000 by SIL International (https://software.sil.org/andika/),
 licensed under the SIL Open Font License, Version 1.1.
@@ -539,6 +548,19 @@ const LAUSCHER_LEGAL_DOCS = {
 
   <article class="legal-license-card">
     <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Display (Überschriften-Schriftart, abgeleitet von Ysabeau)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Überschriften-Schriftart (Bold, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Abgeleitet von Ysabeau, Copyright © 2023 The Ysabeau Project Authors / Christian Thalmann (<a href="https://github.com/CatharsisFonts/Ysabeau" target="_blank" rel="noopener">github.com/<wbr>CatharsisFonts/<wbr>Ysabeau</a>), lizenziert unter der SIL Open Font License 1.1. <strong>Bearbeitet:</strong> Für Lauscher wurden der Schnitt bei Stärke 700 erzeugt, Versalziffern (<code>lnum</code>) fest aktiviert, Skalierung und Laufweite auf Lauscher Sans abgestimmt, die Musikvorzeichen ♯/♭/♮ ergänzt, die Zeilenmetriken zentriert und die Schrift als WOFF2 komprimiert.</p>
+    <details class="legal-license-details">
+      <summary>Lizenzhinweis anzeigen (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_DISPLAY_HEADER}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
       <strong class="legal-license-name">Accurate-Salamander Grand Piano (Klavier-Samples)</strong>
       <span class="legal-license-badge">CC BY 3.0</span>
     </div>
@@ -612,6 +634,19 @@ ${LAUSCHER_MIT_BODY}</div>
     <details class="legal-license-details">
       <summary>Show full license text (SIL OFL 1.1)</summary>
       <div class="legal-license-text">${LAUSCHER_OFL_1_1_TEXT}</div>
+    </details>
+  </article>
+
+  <article class="legal-license-card">
+    <div class="legal-license-head">
+      <strong class="legal-license-name">Lauscher Display (Heading Font, derived from Ysabeau)</strong>
+      <span class="legal-license-badge">SIL OFL 1.1</span>
+    </div>
+    <p class="legal-license-meta">Heading typeface (Bold, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Derived from Ysabeau, Copyright © 2023 The Ysabeau Project Authors / Christian Thalmann (<a href="https://github.com/CatharsisFonts/Ysabeau" target="_blank" rel="noopener">github.com/<wbr>CatharsisFonts/<wbr>Ysabeau</a>), licensed under the SIL Open Font License 1.1. <strong>Modified:</strong> for Lauscher, a static weight-700 cut was instantiated with lining numerals (<code>lnum</code>) baked in, optical scale and tracking matched to Lauscher Sans, musical accidentals ♯/♭/♮ added, vertical metrics centered and the subset compressed as WOFF2.</p>
+    <details class="legal-license-details">
+      <summary>Show license notice (SIL OFL 1.1)</summary>
+      <div class="legal-license-text">${LAUSCHER_OFL_DISPLAY_HEADER}</div>
     </details>
   </article>
 

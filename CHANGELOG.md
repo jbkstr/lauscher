@@ -2,7 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.47.0-beta (Build 65) – 2026-12-15
+
+**Added**
+- **Custom “Lauscher Display” heading typeface**: tailored SIL-OFL derivative of Ysabeau (`wght=700`, 42 KB WOFF2) paired with Lauscher Sans for the app brand, view and section headings, knowledge article titles, dialogs and exercise/warmup stage headlines – with lining numerals (`lnum`), optical scaling & tracking matched to Lauscher Sans, matching musical accidentals (`♯`, `♭`, `♮`), natively centered vertical metrics, and full Latin/Cyrillic coverage (Arabic/Urdu stay on the Arabic font chain).
+- Local Web Audio regression tests for offline renders, real-time scheduling and pitch detection, with WAV analysis and level-matched comparisons.
 
 **Fixed**
 - Restored the sounding octave of the sampled electric bass in exercises and instrument demos.
@@ -10,9 +14,6 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Reduced octave and subharmonic errors in pitch detection. The tuner reference now follows the master volume and mute controls throughout playback.
 - Improved metronome timing under load and aligned the beat indicator with the output clock. Rescheduling now preserves pending beats.
 - Corrected the pink noise loop transition and default settings for EQ gain and drone interval timing.
-
-**Added**
-- Local Web Audio regression tests for offline renders, real-time scheduling and pitch detection, with WAV analysis and level-matched comparisons.
 
 ## 0.46.0-beta (Build 64) – 2026-12-15
 

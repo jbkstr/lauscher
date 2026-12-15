@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.46.0-beta-b64-64a6928b043e";
+const CACHE_NAME = "lauscher-0.47.0-beta-b65-b81d06643539";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -76,6 +76,7 @@ const PRECACHE_URLS = [
   "./js/homework.js",
   "./js/explorer.js",
   "./js/knowledge-bridge.js",
+  "./fonts/LauscherDisplay/LauscherDisplay-Bold.woff2",
   "./fonts/LauscherSans/LauscherSans-Bold.woff2",
   "./fonts/LauscherSans/LauscherSans-Medium.woff2",
   "./fonts/LauscherSans/LauscherSans-Regular.woff2",
@@ -109,7 +110,7 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge-fr.js": "./knowledge-fr.js?h=bc5f402b0edf",
   "./knowledge-es.js": "./knowledge-es.js?h=da782b6e9a2b",
   "./knowledge-it.js": "./knowledge-it.js?h=a8f927756e49",
-  "./knowledge-pl.js": "./knowledge-pl.js?h=bcb7bc680b2d",
+  "./knowledge-pl.js": "./knowledge-pl.js?h=8b3af3c18c0d",
   "./knowledge-tr.js": "./knowledge-tr.js?h=ea2ab3fc7d91",
   "./knowledge-uk.js": "./knowledge-uk.js?h=d4acb86c27b0",
   "./knowledge-ur.js": "./knowledge-ur.js?h=aead511d6776",

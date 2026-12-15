@@ -64,9 +64,9 @@ def collect_assets(root: Path) -> list[str]:
             if match not in rels:
                 rels.append(match)
 
-    fonts_dir = root / "fonts" / "LauscherSans"
-    if fonts_dir.is_dir():
-        for font_file in sorted(fonts_dir.glob("*.woff2")):
+    fonts_root = root / "fonts"
+    if fonts_root.is_dir():
+        for font_file in sorted(fonts_root.rglob("*.woff2")):
             rel = font_file.relative_to(root).as_posix()
             if rel not in rels:
                 rels.append(rel)

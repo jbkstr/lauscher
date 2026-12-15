@@ -4310,6 +4310,7 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   assert.ok(precacheUrls.includes("./index.html"), "index.html muss im Core-Precache sein");
   assert.ok(precacheUrls.includes("./samples/mascot-bundle.js"), "Standard-Maskottchen muss im Core-Precache sein");
   assert.ok(precacheUrls.includes("./fonts/LauscherSans/LauscherSans-Regular.woff2"), "Aktive Schrift Regular muss im Core-Precache sein");
+  assert.ok(precacheUrls.includes("./fonts/LauscherDisplay/LauscherDisplay-Bold.woff2"), "Überschriften-Schrift Display muss im Core-Precache sein");
   for (const lazyRel of [
     "./samples/piano-bundle.js",
     "./samples/mascot-hd-bundle.js",

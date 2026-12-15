@@ -53,6 +53,13 @@
       font-style: italic;
       font-display: swap;
     }
+    @font-face {
+      font-family: "Lauscher Display";
+      src: url("fonts/LauscherDisplay/LauscherDisplay-Bold.woff2") format("woff2");
+      font-weight: 100 1000;
+      font-style: normal;
+      font-display: swap;
+    }
     :root {
       --bg: #F6F4EE;
       --card: #FFFFFF;
@@ -85,6 +92,9 @@
       font-family: "Lauscher Sans", system-ui, sans-serif;
       font-size: 16px;
       line-height: 1.6;
+    }
+    h1, h2 {
+      font-family: "Lauscher Display", "Lauscher Sans", system-ui, sans-serif;
     }
     main {
       max-width: 760px;

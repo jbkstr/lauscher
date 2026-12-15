@@ -4759,7 +4759,7 @@ function renderNotationReferenceHTML_PL() {
       </p>
       <ul class="k-physics-list">
         <li><strong>Oktawa zawsze zaczyna się od C:</strong> każda oktawa obejmuje dźwięki od <code>C</code> do <code>H</code>, a zapis zmienia się dopiero przy następnym C. Dlatego <code>h</code> leży bezpośrednio <em>pod</em> <code>c'</code>, a nie nad nim.</li>
-        <li><strong>Wielkie litery = nisko, małe = wyżej:</strong> <strong>oktawa wielka</strong> nazywa się tak, bo jej dźwięki zapisuje się wielkimi literami (<code>C D E … H</code>). Oktawę powyżej zapisuje się małymi literami (<code>c d e … h</code>) – to <strong>oktawa mała</strong>.</li>
+        <li><strong>Wielkie litery = nisko, małe = wyżej:</strong> <strong>oktawa wielka</strong> nazywa się tak, bo jej dźwięki zapisuje się wielkimi literami (<code>C D E … H</code>). Oktawę powyżej zapisuje się małymi literami (<code>c d e … h</code>) – to <strong>oktawa mała</strong>.</li>
         <li><strong>„Kreślna” = licz kreski:</strong> od środkowego C każda wyższa oktawa dostaje jedną kreskę więcej: <code>c'</code> = <em>c razkreślne</em>, <code>c''</code> = <em>c dwukreślne</em>, <code>c'''</code> = <em>c trzykreślne</em>. Zamiast kresek używa się też cyfr w indeksie górnym (<code>c¹</code>, <code>c²</code>, <code>c³</code>). Nazwy pochodzą z dawnej niemieckiej tabulatury organowej, w której nad literami rzeczywiście stawiano kreski.</li>
         <li><strong>Poniżej oktawy wielkiej:</strong> dalej w dół są <strong>oktawa kontra</strong> (<code>C₁</code>) i <strong>oktawa subkontra</strong> (<code>C₂</code>) – tam leżą najniższe dźwięki fortepianu, kontrabasu i organów.</li>
       </ul>
