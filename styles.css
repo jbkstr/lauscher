@@ -15962,7 +15962,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 @container exstage (max-height: 82px) {
   .central-stage:not(.is-sing-match):not(.is-soundstage) {
     padding: 0.14rem 0.6rem;
-    min-height: 0;
+    /* Genug Innenhöhe für den 34-px-Sticker mit -8deg-Drehung (~38,4 px) auch mit Rahmen in Bonus-Themes;
+       max-height: 100% begrenzt die Karte weiterhin auf die verfügbare .stage-wrapper-Höhe. */
+    min-height: 42px;
   }
   #centralStageCard:not(.is-sing-match):not(.is-soundstage),
   #warmupStageCard {
@@ -29551,8 +29553,15 @@ html.is-pinch-zoomed .view-container {
   inset-inline-start: 0.28rem;
 }
 :root.no-container-queries #viewExercise.fit-3.fit-4 .central-stage:not(.is-sing-match):not(.is-soundstage) {
-  min-height: 0;
+  min-height: 42px;
   padding: 0.14rem 0.52rem;
+}
+:root.no-container-queries #viewExercise.fit-3.fit-4 #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  width: 34px;
+  height: 34px;
+  top: 0;
+  bottom: 0;
+  margin-block: auto;
 }
 :root.no-container-queries #viewExercise.fit-3.fit-4 .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
   display: none;
@@ -31451,7 +31460,30 @@ button.account-row:focus-visible {
   line-height: 1.2;
   color: var(--raccoon-dark);
   overflow-wrap: break-word;
-  hyphens: auto;
+  hyphens: none;
+}
+
+/* Schmale Bildschirme (< 480 px): 3 schmale Spalten würden lange Meilensteinnamen in mehreren Sprachen
+   (z. B. „Weltenbummler“, „Werkzeugkasten“, „Egzaminacyjna“) unschön trennen – kompakte Zeilen lassen
+   jeden Titel vollständig und ohne Silbentrennung stehen. */
+@media (max-width: 479px) {
+  .ach-recent-grid {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+  }
+
+  .ach-recent-tile {
+    flex-direction: row;
+    gap: 0.65rem;
+    padding: 0.5rem 0.65rem;
+    text-align: start;
+  }
+
+  .ach-recent-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
 }
 
 /* Sammlung im Konto-Blatt */
@@ -36287,7 +36319,7 @@ button.account-row:focus-visible {
   @container exstage (max-height: 82px) {
     #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual),
     #viewWarmup #warmupStageCard {
-      min-height: 0;
+      min-height: 44px;
     }
     #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot,
     #viewWarmup #warmupStageCard > .stage-mascot {
