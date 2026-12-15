@@ -28,6 +28,7 @@ import sys
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables import otTables
 from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
 
 
@@ -338,6 +339,101 @@ def subset_font(font, keep_unicodes):
     subsetter.subset(font)
 
 
+def add_tabular_numerals_feature(font, is_italic):
+    """Ergänzt ein GPOS-tnum-Feature für echte Tabellenziffern bei `font-variant-numeric: tabular-nums`.
+
+    Andika 7.000 lässt die alternativen Ziffern cv01/cv04/cv06/cv09 (1, 4, 6, 9) in Medium/SemiBold/Bold
+    bei 1200 statt 1213/1227/1240 UPEM, und die aufrechte „1“ sitzt stark links im Kasten (z. B. Bold
+    lsb=177 vs. rsb=413). Über GPOS-tnum bleiben Fließtext und normale Umbrüche unverändert, während
+    Tabellen-, Prozent- und Metronom-Ziffern exakt gleich breit und optisch ausbalanciert stehen.
+    """
+    if is_italic or "GPOS" not in font:
+        return
+    cmap = font.getBestCmap()
+    hmtx = font["hmtx"]
+    glyf = font["glyf"]
+    digit_glyphs = [cmap[ord(c)] for c in "0123456789" if ord(c) in cmap]
+    if len(digit_glyphs) < 10:
+        return
+
+    target_aw = max(hmtx[gn][0] for gn in digit_glyphs)
+    adjustments = {}
+    for ch in "0123456789":
+        gn = cmap[ord(ch)]
+        aw, lsb = hmtx[gn]
+        daw = target_aw - aw
+        if ch == "1":
+            g = glyf[gn]
+            ink_w = g.xMax - g.xMin
+            dx = round((target_aw - ink_w) / 2) - lsb
+        elif daw != 0:
+            dx = round(daw / 2)
+        else:
+            dx = 0
+        if dx != 0 or daw != 0:
+            adjustments[gn] = (dx, daw)
+
+    if not adjustments:
+        return
+
+    ordered_glyphs = sorted(adjustments.keys(), key=font.getGlyphID)
+    cov = otTables.Coverage()
+    cov.glyphs = ordered_glyphs
+
+    st = otTables.SinglePos()
+    st.Format = 2
+    st.Coverage = cov
+    st.ValueFormat = 0x0001 | 0x0004  # XPlacement | XAdvance
+    st.Value = []
+    for gn in ordered_glyphs:
+        dx, daw = adjustments[gn]
+        vr = otTables.ValueRecord()
+        vr.XPlacement = dx
+        vr.XAdvance = daw
+        st.Value.append(vr)
+    st.ValueCount = len(st.Value)
+
+    lk = otTables.Lookup()
+    lk.LookupType = 1  # SinglePos
+    lk.LookupFlag = 0
+    lk.SubTable = [st]
+    lk.SubTableCount = 1
+
+    gpos = font["GPOS"].table
+    lookup_idx = len(gpos.LookupList.Lookup)
+    gpos.LookupList.Lookup.append(lk)
+    gpos.LookupList.LookupCount = len(gpos.LookupList.Lookup)
+
+    feat = otTables.Feature()
+    feat.FeatureParams = None
+    feat.LookupListIndex = [lookup_idx]
+    feat.LookupCount = 1
+
+    frec = otTables.FeatureRecord()
+    frec.FeatureTag = "tnum"
+    frec.Feature = feat
+
+    flist = gpos.FeatureList.FeatureRecord
+    insert_idx = 0
+    while insert_idx < len(flist) and flist[insert_idx].FeatureTag < "tnum":
+        insert_idx += 1
+    flist.insert(insert_idx, frec)
+    gpos.FeatureList.FeatureCount = len(flist)
+
+    def patch_langsys(ls):
+        if ls is None:
+            return
+        ls.FeatureIndex = [i + 1 if i >= insert_idx else i for i in ls.FeatureIndex]
+        ls.FeatureIndex.append(insert_idx)
+        ls.FeatureIndex.sort()
+        ls.FeatureCount = len(ls.FeatureIndex)
+
+    for sr in gpos.ScriptList.ScriptRecord:
+        patch_langsys(sr.Script.DefaultLangSys)
+        for lr in sr.Script.LangSysRecord:
+            patch_langsys(lr.LangSys)
+
+
 def write_ofl_license(src_dir, out_dir):
     src_ofl = os.path.join(src_dir, "OFL.txt")
     dst_ofl = os.path.join(out_dir, "OFL.txt")
@@ -388,6 +484,7 @@ def main():
         remapped = apply_baked_features(font, BAKED_FEATURES)
         add_natural_sign(font)
         subset_font(font, keep_unicodes)
+        add_tabular_numerals_feature(font, is_italic)
         fix_vertical_metrics(font)
         rename_font_ofl(font, ps_name, sub_name, weight_class, is_italic)
 

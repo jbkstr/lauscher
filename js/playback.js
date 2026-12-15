@@ -1065,7 +1065,7 @@ function finishRhythmTapRound() {
     } else if (beatEvents.some(r => r.status === "close")) {
       card.classList.add("rhythm-tap-close");
       const firstDiff = (beatEvents.find(r => r.status === "close") || beatEvents.find(r => r.diffMs !== null))?.diffMs ?? 0;
-      if (lblEl) lblEl.textContent = `~ ${firstDiff > 0 ? "+" : ""}${firstDiff}ms`;
+      if (lblEl) lblEl.textContent = `~ ${firstDiff > 0 ? "+" : ""}${firstDiff}\u00A0ms`;
     } else {
       card.classList.add("rhythm-tap-exact");
       if (lblEl) lblEl.textContent = tr("✓ Exakt", "✓ Exact");

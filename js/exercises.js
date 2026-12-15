@@ -1952,7 +1952,7 @@ function renderUI() {
           } else if (hasClose) {
             const firstDiff = (beatEvents.find(r => r.status === "close") || beatEvents.find(r => r.diffMs !== null))?.diffMs ?? 0;
             statusClass = "rhythm-tap-close";
-            statusLabel = `~ ${firstDiff > 0 ? "+" : ""}${firstDiff}ms`;
+            statusLabel = `~ ${firstDiff > 0 ? "+" : ""}${firstDiff}\u00A0ms`;
           } else {
             statusClass = "rhythm-tap-exact";
             statusLabel = tr("✓ Exakt", "✓ Exact");

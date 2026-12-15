@@ -538,9 +538,21 @@ function renderFreeplayMiniStaff(sortedMidis, rootPc = null, preferFlat = false,
     return `<line x1="8" y1="${y}" x2="96" y2="${y}" stroke="var(--raccoon-mid)" stroke-opacity="0.65" stroke-width="1"/>`;
   }).join("");
 
-  const clefSvg = useBass
-    ? `<text x="12" y="45" font-size="25" font-family="serif" fill="var(--raccoon-mid)">𝄢</text>`
-    : `<text x="11" y="51" font-size="31" font-family="serif" fill="var(--raccoon-mid)">𝄞</text>`;
+  // Notenschlüssel-Pfade aus js/notation.js (Standard-Linienabstand 12, 1. Linie bei y = 112) exakt auf G-/F-Linie skalieren
+  const clefScale = lineGap / 12;
+  const clefTy = (bottomY - 112 * clefScale).toFixed(2);
+  let clefSvg;
+  if (typeof getNotationClefGlyphSVG === "function") {
+    const clefTx = useBass ? "-0.3" : "9.6";
+    const innerClef = useBass
+      ? getNotationClefGlyphSVG("bass", 22, 1)
+      : getNotationClefGlyphSVG("treble", 0, 1);
+    clefSvg = `<g class="freeplay-mini-clef" transform="translate(${clefTx}, ${clefTy}) scale(${clefScale.toFixed(4)})">${innerClef}</g>`;
+  } else {
+    clefSvg = useBass
+      ? `<text x="12" y="45" font-size="25" font-family="serif" fill="var(--raccoon-mid)">𝄢</text>`
+      : `<text x="11" y="51" font-size="31" font-family="serif" fill="var(--raccoon-mid)">𝄞</text>`;
+  }
 
   const spreadHorizontal = Boolean(options?.spreadHorizontal && midis.length > 1);
   const perNoteFlats = Array.isArray(options?.perNotePreferFlat) ? options.perNotePreferFlat : null;

@@ -67,6 +67,7 @@
       --muted: #6B7280;
       --accent: #3F6B52;
       --border: rgba(36, 53, 69, 0.12);
+      --border-col: rgba(36, 53, 69, 0.075);
       --draft-bg: #FCE3DA;
       --draft-ink: #A6412A;
       --head-bg: #EEF2EE;
@@ -79,6 +80,7 @@
         --muted: #A3ABB8;
         --accent: #9CC9AC;
         --border: rgba(230, 233, 238, 0.14);
+        --border-col: rgba(230, 233, 238, 0.08);
         --draft-bg: #4A2A22;
         --draft-ink: #FFB8A3;
         --head-bg: #263040;
@@ -119,8 +121,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      font-family: "Lauscher Display", "Lauscher Sans", system-ui, sans-serif;
       font-weight: 700;
-      font-style: italic;
+      font-style: normal;
       font-size: 1.15rem;
     }
     .brand img {
@@ -162,6 +165,7 @@
     .legal-doc th, .legal-doc td {
       padding: 7px 9px;
       border: 1px solid var(--border);
+      border-inline-color: var(--border-col);
       text-align: start;
       vertical-align: top;
     }

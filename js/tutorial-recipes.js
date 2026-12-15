@@ -8,6 +8,50 @@
 
 // ---------- INLINE-SVG-SCHAUBILDER (100 % OFFLINE, THEME-AWARE) ----------
 
+/** Gefüllter quadratischer Bézier-Bogen, der auf den letzten ~12 % der Bogenlänge weich verjüngt (wie der Tusche-Notenfaden). */
+function buildTaperedQuadArcPath(x0, y0, cx, cy, x1, y1, startWidth, endWidth, taperStart = 0.88) {
+  const steps = 28;
+  const pts = [];
+  let totalLen = 0;
+  for (let i = 0; i <= steps; i++) {
+    const t = i / steps;
+    const mt = 1 - t;
+    const x = mt * mt * x0 + 2 * mt * t * cx + t * t * x1;
+    const y = mt * mt * y0 + 2 * mt * t * cy + t * t * y1;
+    let tx = 2 * mt * (cx - x0) + 2 * t * (x1 - cx);
+    let ty = 2 * mt * (cy - y0) + 2 * t * (y1 - cy);
+    const tl = Math.hypot(tx, ty) || 1;
+    tx /= tl;
+    ty /= tl;
+    if (i > 0) totalLen += Math.hypot(x - pts[i - 1].x, y - pts[i - 1].y);
+    pts.push({ x, y, nx: ty, ny: -tx, len: totalLen });
+  }
+  const left = [];
+  const right = [];
+  const r0 = startWidth / 2;
+  const r1 = endWidth / 2;
+  const span = Math.max(0.001, 1 - taperStart);
+  for (let i = 0; i <= steps; i++) {
+    const p = pts[i];
+    const u = totalLen > 0 ? p.len / totalLen : i / steps;
+    let r = r0;
+    if (u > taperStart) {
+      const s = Math.min(1, (u - taperStart) / span);
+      const ease = s * s * (3 - 2 * s);
+      r = r0 + (r1 - r0) * ease;
+    }
+    left.push([p.x + p.nx * r, p.y + p.ny * r]);
+    right.push([p.x - p.nx * r, p.y - p.ny * r]);
+  }
+  const f = v => v.toFixed(2);
+  let d = `M${f(left[0][0])} ${f(left[0][1])}`;
+  for (let i = 1; i <= steps; i++) d += ` L${f(left[i][0])} ${f(left[i][1])}`;
+  d += ` A${f(r1)} ${f(r1)} 0 0 1 ${f(right[steps][0])} ${f(right[steps][1])}`;
+  for (let i = steps - 1; i >= 0; i--) d += ` L${f(right[i][0])} ${f(right[i][1])}`;
+  d += ` A${f(r0)} ${f(r0)} 0 0 1 ${f(left[0][0])} ${f(left[0][1])} Z`;
+  return d;
+}
+
 function getIntervalDemoVariant(ex) {
   const t = String(ex?.type || "");
   if (t === "interval-melodic-down") return "down";
@@ -42,7 +86,7 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
           <text x="${stepHighlight ? 162 : 112}" y="${stepHighlight ? 44 : 28}" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${stepHighlight ? 11.5 : 9.8}" font-weight="700">${stepHighlight ? lblDownNear : lblNear}</text>
         ` : ""}
         ${(isOverview || jumpHighlight) ? `
-          <path d="M50 30 Q124 88 202 86" fill="none" stroke="var(--sage-strong)" stroke-width="${jumpHighlight ? 3.5 : 2.8}" stroke-linecap="round"/>
+          <path d="${buildTaperedQuadArcPath(50, 30, 124, 88, 202, 86, jumpHighlight ? 3.5 : 2.8, jumpHighlight ? 1.85 : 1.5)}" fill="var(--sage-strong)"/>
           <circle cx="212" cy="86" r="10.5" fill="var(--sage-strong)"/>
           <text x="212" y="89.5" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
           <text x="${jumpHighlight ? 132 : 212}" y="${jumpHighlight ? 112 : 112}" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${jumpHighlight ? 11.5 : 10}" font-weight="700">${jumpHighlight ? lblDownFar : lblFar}</text>
@@ -117,7 +161,7 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
         <text x="${stepHighlight ? 156 : 88}" y="${stepHighlight ? 78 : 112}" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${stepHighlight ? 11.5 : 10}" font-weight="700">${stepHighlight ? lblStepCap : lblNear}</text>
       ` : ""}
       ${(isOverview || jumpHighlight) ? `
-        <path d="M50 80 Q124 12 202 26" fill="none" stroke="var(--sage-strong)" stroke-width="${jumpHighlight ? 3.5 : 2.8}" stroke-linecap="round"/>
+        <path d="${buildTaperedQuadArcPath(50, 80, 124, 12, 202, 26, jumpHighlight ? 3.5 : 2.8, jumpHighlight ? 1.85 : 1.5)}" fill="var(--sage-strong)"/>
         <circle cx="212" cy="26" r="10.5" fill="var(--sage-strong)"/>
         <text x="212" y="29.5" text-anchor="middle" fill="var(--on-strong-accent)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
         <text x="${jumpHighlight ? 136 : 212}" y="${jumpHighlight ? 70 : 51}" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${jumpHighlight ? 11.5 : 10}" font-weight="700">${jumpHighlight ? lblJumpCap : lblFar}</text>

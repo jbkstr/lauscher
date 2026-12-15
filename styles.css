@@ -15684,6 +15684,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .legal-doc td {
   padding: 0.4rem 0.45rem;
   border: 1px solid var(--border-soft);
+  border-block-color: color-mix(in srgb, var(--raccoon-dark) 13%, transparent);
+  border-inline-color: color-mix(in srgb, var(--raccoon-dark) 7.5%, transparent);
   text-align: start;
   vertical-align: top;
 }
@@ -17831,6 +17833,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   width: 100%;
   height: 100%;
   display: block;
+}
+
+.freeplay-mini-clef {
+  color: var(--raccoon-mid);
 }
 
 .freeplay-notes-row {
@@ -33734,6 +33740,24 @@ button.account-row:focus-visible {
   border-radius: 4px;
   background: var(--sage-strong);
   transition: width 0.35s ease;
+}
+
+/* Musikalischer Schlussstrich (1 px + 1 px Füllung + 2 px) ausschließlich bei vollständigem Lernpfad (100 %). */
+.lp-progress[aria-valuenow="100"] > span {
+  position: relative;
+}
+
+.lp-progress[aria-valuenow="100"] > span::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 3px;
+  width: 4px;
+  box-sizing: border-box;
+  border-inline-start: 1px solid var(--on-strong-accent);
+  border-inline-end: 2px solid var(--on-strong-accent);
+  opacity: 0.36;
+  pointer-events: none;
 }
 
 .lp-next-btn {

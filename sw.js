@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.47.0-beta-b65-bc9dd54cd20d";
+const CACHE_NAME = "lauscher-0.47.0-beta-b65-81c2b5b5edca";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -115,10 +115,10 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge-uk.js": "./knowledge-uk.js?h=d4acb86c27b0",
   "./knowledge-ur.js": "./knowledge-ur.js?h=aead511d6776",
   "./knowledge-ar.js": "./knowledge-ar.js?h=f7874e91d2be",
-  "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=e5b8a1a27b63",
-  "./fonts/LauscherSans/LauscherSans-Italic.woff2": "./fonts/LauscherSans/LauscherSans-Italic.woff2?h=6356e3326010",
-  "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=6a87c70beb95",
-  "./fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2": "./fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2?h=e2ffe45f7f7b"
+  "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
+  "./fonts/LauscherSans/LauscherSans-Italic.woff2": "./fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
+  "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",
+  "./fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2": "./fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2?h=a14d16642419"
 };
 
 const RUNTIME_KEY_BY_HREF = new Map(
