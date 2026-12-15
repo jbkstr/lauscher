@@ -1353,9 +1353,16 @@ function switchMixerTab(tabKey = "levels") {
   reverbPanel?.classList.toggle("hidden", nextTab !== "reverb");
 }
 
-async function previewInstrumentReverbSound(instKey = "piano") {
-  await ensureAudioReady();
+function previewInstrumentReverbSound(instKey = "piano") {
+  prepareAudioNonBlocking();
   audioEngine.stopPlayback();
+  if (instKey === "piano") {
+    // Dieselbe kurze Phrase über den Solo-Bus, auch bei heruntergeregelter Klavierspur.
+    const atTime = audioEngine.getAudioTime() + audioEngine.getScheduleLookaheadSec();
+    audioEngine.playInstrumentSample("piano", ["C4", "G4"], 0.42, 500, 0.9, { atTime });
+    audioEngine.playInstrumentSample("piano", ["C4", "E4", "G4"], 0.85, 0, 0.9, { atTime: atTime + 1.15 });
+    return;
+  }
   const probe = REVERB_PREVIEW_PROBES[instKey] || REVERB_PREVIEW_PROBES.piano;
   audioEngine.playInstrumentSample(probe.style, probe.notes, probe.dur, 0, probe.gain);
 }
@@ -1365,7 +1372,19 @@ function getActivePianoSoundSettings() {
 }
 
 function syncPianoSoundControls() {
-  const { character, reverb, instruments } = getActivePianoSoundSettings();
+  const { character, tone, legacyTone, reverb, instruments } = getActivePianoSoundSettings();
+  document.querySelectorAll("[data-piano-tone]").forEach(btn => {
+    const key = btn.dataset.pianoTone;
+    if (key === "dry" || key === "concert") btn.hidden = key !== legacyTone;
+    btn.classList.toggle("active", key === tone);
+    btn.setAttribute("aria-pressed", String(key === tone));
+  });
+  document.getElementById("pianoToneGroup")?.classList.toggle("has-legacy", Boolean(legacyTone));
+  const hint = document.getElementById("pianoToneHint");
+  if (hint) {
+    hint.dataset.i18n = tone === legacyTone ? "mixer.toneLegacy" : "mixer.toneHint." + tone;
+    hint.textContent = getStaticI18nText(hint.dataset.i18n);
+  }
 
   document.querySelectorAll("[data-piano-char]").forEach(btn => {
     const isMatch = btn.dataset.pianoChar === character;
@@ -1385,7 +1404,14 @@ function syncPianoSoundControls() {
     }
   });
 
-  audioEngine?.setPianoSoundProfile?.(character, instruments);
+  audioEngine?.setPianoSoundProfile?.(character, instruments, tone);
+}
+
+function setPianoTonePreference(tone) {
+  if (!state.profile) state.profile = createDefaultProfile();
+  state.profile.pianoSound = sanitizePianoSound({ ...getActivePianoSoundSettings(), tone });
+  saveUserProfile(state.profile);
+  syncPianoSoundControls();
 }
 
 function setPianoCharacterPreference(character) {
@@ -1395,6 +1421,7 @@ function setPianoCharacterPreference(character) {
   const presetMap = STEM_REVERB_PRESETS[validChar] || STEM_REVERB_PRESETS.natural;
   if (!state.profile) state.profile = createDefaultProfile();
   state.profile.pianoSound = {
+    ...getActivePianoSoundSettings(),
     character: validChar,
     reverb: presetMap.piano,
     instruments: { ...presetMap }
@@ -1412,7 +1439,7 @@ function setInstrumentReverbPreference(instrumentKey, mixNormalized) {
   };
   if (!state.profile) state.profile = createDefaultProfile();
   state.profile.pianoSound = {
-    character: cur.character,
+    ...cur,
     reverb: nextInstruments.piano,
     instruments: nextInstruments
   };

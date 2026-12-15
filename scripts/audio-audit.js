@@ -93,7 +93,12 @@ window.audit = (() => {
         }
       }
     }
-    e.setPianoSoundProfile(test.profile || "natural");
+    const tone = test.profile || "natural";
+    const room = ["dry", "concert"].includes(tone) ? tone : "natural";
+    const mix = { ...STEM_REVERB_BY_CHAR[room] };
+    if (tone === "focus") mix.piano = DEFAULT_PIANO_SOUND.reverb;
+    if (tone === "warm") mix.piano = 0.34;
+    e.setPianoSoundProfile(room, mix, tone);
     return e;
   }
 
@@ -125,21 +130,11 @@ window.audit = (() => {
     }
     for (const profile of ["natural","dry","concert","focus","warm"]) {
       add("lesson-" + profile, 8, e => {
-        // Zwei reine Hörentwürfe, ohne Änderung an gespeicherten App-Profilen.
-        const variant = {
-          focus: { send:0.06, filter:7200, releaseSec:0.42, spreadMs:2, jitterMs:1 },
-          warm: { send:0.34, filter:3800, releaseSec:0.94, spreadMs:7, jitterMs:2 }
-        }[profile];
-        if (variant) {
-          e.setInstrumentReverb("piano",variant.send);
-          e.pianoToneFilter.frequency.setValueAtTime(variant.filter,0);
-          e.piano.getSoundProfile = () => ({ ...PIANO_CHARACTER_PROFILES.natural, ...variant });
-        }
         e.playStep(["C4"], 0.48, null, "interval", { atTime: 0.1 });
         e.playStep(["G4"], 0.6, null, "interval", { atTime: 0.7 });
         e.playStep(["C4","G4"], 1, null, "interval-harmonic", { atTime: 1.6 });
         chords.forEach((c,i) => e.playStep(c.notes, 0.78, c.bass, "cadence", {atTime: 3+i*0.78}));
-      }, { profile: PIANO_CHARACTER_PROFILES[profile] ? profile : "natural" });
+      }, { profile });
     }
     add("bass-groove", 4, e => e.playInstrumentSample("ebass", ["E1","E1","G1","A1","B1","E2"], 0.65, 260, 1, { articulation:"legato" }));
     add("interval-drone", 4.5, e => e.playDroneIntervalCue(["C3","C4"],["E4"],{delayMs:1100}));

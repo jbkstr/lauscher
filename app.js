@@ -1454,7 +1454,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   const initPianoPrefs = getActivePianoSoundSettings();
   const initDroneMix = getActiveDroneMixSettings();
-  audioEngine?.setPianoSoundProfile?.(initPianoPrefs.character, initPianoPrefs.instruments);
+  audioEngine?.setPianoSoundProfile?.(initPianoPrefs.character, initPianoPrefs.instruments, initPianoPrefs.tone);
   audioEngine?.setDroneIntervalMix?.(initDroneMix.pad, initDroneMix.tone);
   if (typeof audioEngine?.preload === "function") {
     Promise.resolve(audioEngine.preload(state.master.volume, state.master.muted, state.mixer)).catch(() => {});
@@ -1554,6 +1554,10 @@ document.addEventListener("DOMContentLoaded", () => {
     btn.addEventListener("click", () => {
       switchMixerTab(btn.dataset.mixerTab);
     });
+  });
+
+  document.querySelectorAll("[data-piano-tone]").forEach(btn => {
+    btn.addEventListener("click", () => setPianoTonePreference(btn.dataset.pianoTone));
   });
 
   document.querySelectorAll("[data-piano-char]").forEach(btn => {

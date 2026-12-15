@@ -29,10 +29,15 @@ const SAMPLED_STEM_CONFIG = {
   bass:    { demoStyle: "ebass", sampleRootOffset: -12,   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.34, legatoOverlapSec: 0.016, chordCrossfadeSec: 0.075, melodyCrossfadeSec: 0.075, chordSpreadMs: 0, noteJitterMs: 2.5, chordRollMode: "ensemble", ensembleRangeMs: [0, 6],  fallbackMult: 0.92, sampledMult: 0.92, demoGain: 0.78, useReverb: false, maxPolyphony: 4 }
 };
 
-const PIANO_CHARACTER_PROFILES = {
-  dry:     { filterHz: 18000, reverbDampHz: 5200, roomSize: 0.58, defaultReverb: 0.00, releaseSec: 0.60, holdDecayFloor: 1.00, attackSec: 0.004,  spreadMs: 3.5, jitterMs: 1.5, humanize: true },
-  natural: { filterHz: 5800,  reverbDampHz: 4800, roomSize: 0.72, defaultReverb: 0.24, releaseSec: 0.84, holdDecayFloor: 0.86, attackSec: 0.0045, spreadMs: 9.0, jitterMs: 3.5, humanize: true },
-  concert: { filterHz: 5000,  reverbDampHz: 5600, roomSize: 0.86, defaultReverb: 0.48, releaseSec: 1.12, holdDecayFloor: 0.82, attackSec: 0.005,  spreadMs: 13.0, jitterMs: 4.5, humanize: true }
+// Klangfarbe und Artikulation sind unabhängig vom Raum. dry und concert
+// bleiben als Klavierfarben für bestehende Profile abrufbar.
+const ROOM_DAMP_HZ = Object.freeze({ dry: 5200, natural: 4800, concert: 5600 });
+const PIANO_TONE_PROFILES = {
+  focus:   { filterHz: 7200, releaseSec: 0.42, holdDecayFloor: 0.86, attackSec: 0.0045, spreadMs: 2, jitterMs: 1, humanize: true },
+  warm:    { filterHz: 3800, releaseSec: 0.94, holdDecayFloor: 0.86, attackSec: 0.0045, spreadMs: 7, jitterMs: 2, humanize: true },
+  dry:     { filterHz: 18000, releaseSec: 0.60, holdDecayFloor: 1.00, attackSec: 0.004,  spreadMs: 3.5, jitterMs: 1.5, humanize: true },
+  natural: { filterHz: 5800,  releaseSec: 0.84, holdDecayFloor: 0.86, attackSec: 0.0045, spreadMs: 9.0, jitterMs: 3.5, humanize: true },
+  concert: { filterHz: 5000,  releaseSec: 1.12, holdDecayFloor: 0.82, attackSec: 0.005,  spreadMs: 13.0, jitterMs: 4.5, humanize: true }
 };
 
 const STEM_REVERB_BY_CHAR = {
@@ -1018,9 +1023,10 @@ class AudioEngine {
     this.demoReverbSends = {};
     this.pianoToneFilter = null;
     this.demoPianoToneFilter = null;
-    this.pianoCharacter = "natural";
-    this.pianoReverbMix = PIANO_CHARACTER_PROFILES.natural.defaultReverb;
-    this.instrumentReverbMix = { ...STEM_REVERB_BY_CHAR.natural };
+    this.roomCharacter = "natural";
+    this.pianoTone = "focus";
+    this.pianoReverbMix = 0.06;
+    this.instrumentReverbMix = { ...STEM_REVERB_BY_CHAR.natural, piano: this.pianoReverbMix };
     this.dronePadGainScale = 0.50;
     this.droneToneGainScale = 1.00;
     this.masterLevel = 0.67;
@@ -1321,10 +1327,10 @@ class AudioEngine {
     this.stemMixCompGain.connect(this.masterGain);
 
     // 2. Schlanker, synchron generierter Faltungshall (0 OfflineAudioContext, 0 Freeverb, kein 7,5×-Boost)
-    const initPianoProf = PIANO_CHARACTER_PROFILES[this.pianoCharacter] || PIANO_CHARACTER_PROFILES.natural;
+    const initPianoProf = this.getActivePianoProfile();
     const initPianoMix = Number.isFinite(this.instrumentReverbMix?.piano)
       ? Math.max(0, Math.min(1, this.instrumentReverbMix.piano))
-      : (Number.isFinite(this.pianoReverbMix) ? Math.max(0, Math.min(1, this.pianoReverbMix)) : initPianoProf.defaultReverb);
+      : (Number.isFinite(this.pianoReverbMix) ? Math.max(0, Math.min(1, this.pianoReverbMix)) : STEM_REVERB_BY_CHAR[this.roomCharacter].piano);
 
     this.pianoReverbReturn = rawCtx.createGain();
     this.pianoReverbReturn.gain.value = this.hasAnyActiveReverb() ? 0.55 : 0;
@@ -1332,7 +1338,7 @@ class AudioEngine {
 
     this.pianoReverbDamp = rawCtx.createBiquadFilter();
     this.pianoReverbDamp.type = "lowpass";
-    this.pianoReverbDamp.frequency.value = initPianoProf.reverbDampHz;
+    this.pianoReverbDamp.frequency.value = ROOM_DAMP_HZ[this.roomCharacter];
     this.pianoReverbDamp.Q.value = 0.7;
 
     this.stemReverbBusGain = rawCtx.createGain();
@@ -1379,7 +1385,7 @@ class AudioEngine {
         this.pianoReverb.buffer = buildNativeReverbIR(
           rawCtx,
           this.liteReverb ? 1.15 : 1.65,
-          initPianoProf.reverbDampHz
+          ROOM_DAMP_HZ[this.roomCharacter]
         );
         this.pianoReverbDamp.connect(this.pianoReverb);
         this.pianoReverb.connect(this.pianoReverbReturn);
@@ -1432,7 +1438,7 @@ class AudioEngine {
     this.pianoToneFilter.Q.value = 0.7;
     this.pianoToneFilter.connect(pianoGain);
     this.pianoFallbackSynth = new EarLabNativeSynth(rawCtx, this.pianoToneFilter, {
-      oscType: "triangle", filterHz: 3200, attack: 0.006, decay: 1.2, sustain: 0.25, release: 0.85, baseGain: 0.36, maxPolyphony: 12, ...voiceHooks
+      oscType: "triangle", filterHz: 3200, attack: 0.006, decay: 1.2, sustain: 0.25, release: initPianoProf.releaseSec + 0.35, baseGain: 0.36, maxPolyphony: 12, ...voiceHooks
     });
     this.piano = this.pianoFallbackSynth;
 
@@ -1500,7 +1506,7 @@ class AudioEngine {
     this.preparePromise = (async () => {
       try {
         await this.loadSampledPacks(levels);
-        this.setPianoSoundProfile(this.pianoCharacter, this.instrumentReverbMix);
+        this.setPianoSoundProfile(this.roomCharacter, this.instrumentReverbMix, this.pianoTone);
         this.samplesLoaded = true;
         return true;
       } catch (err) {
@@ -1754,7 +1760,7 @@ class AudioEngine {
   }
 
   getActivePianoProfile() {
-    return PIANO_CHARACTER_PROFILES[this.pianoCharacter] || PIANO_CHARACTER_PROFILES.natural;
+    return PIANO_TONE_PROFILES[this.pianoTone];
   }
 
   loadSingleSampledStem(stemKey, cfg, packs, levelMap, isBackgroundWave = false) {
@@ -2034,7 +2040,7 @@ class AudioEngine {
   setInstrumentReverb(instrumentKey = "piano", reverbMix = null) {
     const validKeys = Object.keys(SAMPLED_STEM_CONFIG);
     const key = validKeys.includes(instrumentKey) ? instrumentKey : "piano";
-    const charProf = STEM_REVERB_BY_CHAR[this.pianoCharacter] || STEM_REVERB_BY_CHAR.natural;
+    const charProf = STEM_REVERB_BY_CHAR[this.roomCharacter] || STEM_REVERB_BY_CHAR.natural;
     const rawNum = Number(reverbMix);
     const mix = Number.isFinite(rawNum)
       ? Math.max(0, Math.min(1, rawNum))
@@ -2051,7 +2057,7 @@ class AudioEngine {
   setAllInstrumentReverbs(reverbMap = null) {
     const src = (reverbMap && typeof reverbMap === "object")
       ? reverbMap
-      : (STEM_REVERB_BY_CHAR[this.pianoCharacter] || STEM_REVERB_BY_CHAR.natural);
+      : (STEM_REVERB_BY_CHAR[this.roomCharacter] || STEM_REVERB_BY_CHAR.natural);
     Object.keys(SAMPLED_STEM_CONFIG).forEach(stemKey => {
       if (Object.prototype.hasOwnProperty.call(src, stemKey)) {
         this.setInstrumentReverb(stemKey, src[stemKey]);
@@ -2059,20 +2065,21 @@ class AudioEngine {
     });
   }
 
-  setPianoSoundProfile(character = "natural", reverbMixOrMap = null) {
-    const charKey = Object.prototype.hasOwnProperty.call(PIANO_CHARACTER_PROFILES, character)
+  setPianoSoundProfile(character = "natural", reverbMixOrMap = null, tone = this.pianoTone) {
+    const charKey = Object.prototype.hasOwnProperty.call(ROOM_DAMP_HZ, character)
       ? character
       : "natural";
-    const prof = PIANO_CHARACTER_PROFILES[charKey];
+    this.pianoTone = Object.prototype.hasOwnProperty.call(PIANO_TONE_PROFILES, tone) ? tone : "focus";
+    const prof = this.getActivePianoProfile();
     const presetMap = STEM_REVERB_BY_CHAR[charKey] || STEM_REVERB_BY_CHAR.natural;
-    this.pianoCharacter = charKey;
+    this.roomCharacter = charKey;
 
     if (reverbMixOrMap && typeof reverbMixOrMap === "object") {
       Object.keys(SAMPLED_STEM_CONFIG).forEach(stemKey => {
         const val = Number(reverbMixOrMap[stemKey]);
         this.instrumentReverbMix[stemKey] = Number.isFinite(val)
           ? Math.max(0, Math.min(1, val))
-          : (presetMap[stemKey] ?? prof.defaultReverb);
+          : presetMap[stemKey];
       });
       this.pianoReverbMix = this.instrumentReverbMix.piano;
     } else if (reverbMixOrMap !== null && reverbMixOrMap !== undefined && Number.isFinite(Number(reverbMixOrMap))) {
@@ -2081,7 +2088,7 @@ class AudioEngine {
       this.pianoReverbMix = pianoMix;
     } else {
       Object.keys(SAMPLED_STEM_CONFIG).forEach(stemKey => {
-        this.instrumentReverbMix[stemKey] = presetMap[stemKey] ?? prof.defaultReverb;
+        this.instrumentReverbMix[stemKey] = presetMap[stemKey];
       });
       this.pianoReverbMix = this.instrumentReverbMix.piano;
     }
@@ -2090,7 +2097,7 @@ class AudioEngine {
     this.setAllInstrumentReverbs(this.instrumentReverbMix);
     smoothSetAudioParam(this.pianoToneFilter?.frequency, prof.filterHz, this.rawCtx, 0.04);
     smoothSetAudioParam(this.demoPianoToneFilter?.frequency, prof.filterHz, this.rawCtx, 0.04);
-    smoothSetAudioParam(this.pianoReverbDamp?.frequency, prof.reverbDampHz, this.rawCtx, 0.04);
+    smoothSetAudioParam(this.pianoReverbDamp?.frequency, ROOM_DAMP_HZ[charKey], this.rawCtx, 0.04);
     if (this.pianoFallbackSynth) {
       this.pianoFallbackSynth.release = prof.releaseSec + 0.35;
     }

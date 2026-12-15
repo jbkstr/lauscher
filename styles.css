@@ -9911,7 +9911,7 @@ body,
   margin-bottom: 0.15rem;
 }
 
-#pianoCharacterGroup .opt-btn {
+:is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn {
   min-width: 0;
   padding: 0.5rem 0.28rem;
   font-size: clamp(0.68rem, 3.1vw, 0.76rem);
@@ -38821,7 +38821,7 @@ button.account-row:focus-visible {
   font-weight: 600;
 }
 
-/* Segment-Leiste: Lautstärken / Raumhall (12 / 8 px wie App-Einstellungen) */
+/* Segment-Leiste: Lautstärken / Klang & Hall */
 #mixerBackdrop .mixer-tabs {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -38966,7 +38966,29 @@ button.account-row:focus-visible {
   color: var(--raccoon-mid);
 }
 
-/* Raumcharakter: 3-Spalten-Segment-Leiste in Karte */
+/* Getrennte Segment-Leisten für Klavier und Raum */
+#mixerBackdrop #pianoToneGroup.has-legacy {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+#mixerBackdrop #pianoToneGroup [hidden] {
+  display: none;
+}
+
+#mixerBackdrop .mixer-character-card #pianoToneHint {
+  margin: 0.7rem 0;
+}
+
+#mixerBackdrop .piano-tone-preview {
+  width: 100%;
+  min-height: 44px;
+  color: var(--raccoon-dark);
+  background: var(--surface-warm);
+  border: 0;
+  box-shadow: none;
+  border-radius: var(--radius-md);
+}
+
 #mixerBackdrop .mixer-character-card .settings-hint {
   margin: 0 0 0.7rem;
   font-size: 0.8rem;
@@ -38974,7 +38996,7 @@ button.account-row:focus-visible {
   color: var(--raccoon-mid);
 }
 
-#mixerBackdrop #pianoCharacterGroup {
+#mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   background: var(--surface-warm);
@@ -38983,8 +39005,10 @@ button.account-row:focus-visible {
   gap: 2px;
 }
 
-#mixerBackdrop #pianoCharacterGroup .opt-btn {
-  min-height: 34px;
+#mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
   padding: 0.34rem 0.35rem;
   border: 0;
   border-radius: var(--radius-sm);
@@ -38999,19 +39023,19 @@ button.account-row:focus-visible {
   transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
-#mixerBackdrop #pianoCharacterGroup .opt-btn.active {
+#mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn.active {
   background: var(--surface-white);
   color: var(--raccoon-dark);
   box-shadow: 0 1px 2px rgba(61, 64, 91, 0.14);
 }
 
-:root[data-appearance="dark"] #mixerBackdrop #pianoCharacterGroup .opt-btn.active {
+:root[data-appearance="dark"] #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn.active {
   background: var(--surface-hover);
   color: var(--raccoon-dark);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.32);
 }
 
-#mixerBackdrop #pianoCharacterGroup .opt-btn:focus-visible {
+#mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn:focus-visible {
   outline: 2px solid var(--sage-strong);
   outline-offset: -2px;
 }
@@ -39069,6 +39093,20 @@ button.account-row:focus-visible {
     grid-template-columns: 4.65rem minmax(0, 1fr) 2.35rem 30px;
     gap: 0.42rem;
     font-size: 0.82rem;
+  }
+}
+
+/* Auf sehr schmalen Geräten Platz nach Beschriftung verteilen. */
+@media (max-width: 359px) {
+  #mixerBackdrop .mixer-tabs,
+  #mixerBackdrop #pianoCharacterGroup,
+  #mixerBackdrop #pianoToneGroup:not(.has-legacy) {
+    display: flex;
+  }
+  #mixerBackdrop .mixer-tab-btn,
+  #mixerBackdrop :is(#pianoCharacterGroup, #pianoToneGroup) .opt-btn {
+    flex: 1 1 auto;
+    padding-inline: 0.18rem;
   }
 }
 

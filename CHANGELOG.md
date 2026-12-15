@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Choose Focus, Natural or Warm piano tone independently of room reverb and compare them with the same short phrase. New profiles start with Focus and 6% piano reverb. Existing profiles keep their piano tone and individual reverb settings.
+
 ## 0.47.0-beta (Build 65) – 2026-12-15
 
 **Added**

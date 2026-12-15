@@ -2947,8 +2947,9 @@ const LEGACY_STEM_REVERB_PRESETS_V1 = Object.freeze({
 });
 const DEFAULT_PIANO_SOUND = Object.freeze({
   character: "natural",
-  reverb: 0.24,
-  instruments: { ...STEM_REVERB_PRESETS.natural }
+  tone: "focus",
+  reverb: 0.06,
+  instruments: { ...STEM_REVERB_PRESETS.natural, piano: 0.06 }
 });
 const PIANO_REVERB_BY_CHAR = Object.freeze({
   dry: 0.0,
@@ -2971,7 +2972,10 @@ function sanitizeBreakReminderMinutes(val) {
 }
 
 function sanitizePianoSound(raw) {
-  const src = (raw && typeof raw === "object") ? raw : {};
+  const src = (raw && typeof raw === "object") ? raw : DEFAULT_PIANO_SOUND;
+  const legacyTone = ["dry", "concert"].includes(src.legacyTone) ? src.legacyTone : null;
+  const tone = ["focus", "natural", "warm"].includes(src.tone) || (legacyTone && src.tone === legacyTone)
+    ? src.tone : DEFAULT_PIANO_SOUND.tone;
   const charKey = Object.prototype.hasOwnProperty.call(PIANO_REVERB_BY_CHAR, src.character)
     ? src.character
     : DEFAULT_PIANO_SOUND.character;
@@ -2986,6 +2990,8 @@ function sanitizePianoSound(raw) {
   });
   return {
     character: charKey,
+    tone,
+    ...(legacyTone ? { legacyTone } : {}),
     reverb: instruments.piano,
     instruments: instruments
   };
@@ -3000,6 +3006,7 @@ function migratePianoSoundDefaults(raw) {
   const legacyMap = charKey ? LEGACY_STEM_REVERB_PRESETS_V1[charKey] : null;
   const nextMap = charKey ? STEM_REVERB_PRESETS[charKey] : null;
   if (!legacyMap || !nextMap) return ps;
+  if (ps.reverb != null && Number(ps.reverb) !== legacyMap.piano) return ps;
   const inst = (ps.instruments && typeof ps.instruments === "object") ? ps.instruments : null;
   if (!inst) return { ...ps, instruments: { ...nextMap } };
   const matchesLegacy = REVERB_INSTRUMENT_KEYS.every(stemKey => {
@@ -3037,7 +3044,8 @@ function sanitizeDroneMix(raw) {
 // 3 = Auffrisch-Plan für sichere Stufen in profile.levelStats & Wiederholungsprüfungen (profile.examRefresh),
 // 4 = Gemerkte Übungen (profile.savedExercises) & mehrstufige Übungsreihen in profile.mixes (steps[]),
 // 5 = Frühere Maskottchen-Accessoire-Felder (companionAccessory / companionAccessories) entfernt.
-const PROFILE_SCHEMA_VERSION = 5;
+// 6 = Klavierklang unabhängig vom Raumcharakter.
+const PROFILE_SCHEMA_VERSION = 6;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = Math.floor(Date.now() / 86400000)) {
@@ -3121,6 +3129,14 @@ function migrateUserProfileSchema(raw, options = {}) {
     delete out.companionAccessory;
     delete out.companionAccessories;
     version = 5;
+  }
+  if (version < 6) {
+    // Bis Schema 5 bestimmte der Raum auch den Anschlag. Alte Farben erhalten,
+    // selbst wenn später auf einen der neuen Klänge gewechselt wird.
+    const ps = out.pianoSound || {};
+    const tone = ["dry", "concert"].includes(ps.character) ? ps.character : "natural";
+    out.pianoSound = { ...ps, tone, ...(tone === "natural" ? {} : { legacyTone: tone }) };
+    version = 6;
   }
   out.schemaVersion = version;
   return out;

@@ -352,6 +352,21 @@
         w.openSettingsSubView(sub);
       }));
 
+    for (const tone of ["focus", "natural", "warm", "concert"]) {
+      // Wechselnde Hinweise und das zusätzliche Segment alter Profile ohne Speicherung prüfen.
+      modal(`mixer-sound:${tone}`, "modals", "mixerBackdrop", () => {
+        const original = B.state.profile.pianoSound;
+        try {
+          B.state.profile.pianoSound = { ...original, tone, legacyTone: tone === "concert" ? tone : null };
+          w.syncPianoSoundControls();
+          w.setModalVisibility("mixer");
+          w.switchMixerTab("reverb");
+        } finally {
+          B.state.profile.pianoSound = original;
+        }
+      });
+      screens[screens.length - 1].cleanup = () => w.syncPianoSoundControls();
+    }
     modal("about", "modals", "aboutBackdrop", () => w.openAboutModal());
     modal("about-help", "modals", "aboutBackdrop", () => {
       w.openAboutModal();

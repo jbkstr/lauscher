@@ -1717,7 +1717,7 @@ const KNOWLEDGE_ARTICLES_TR = [
         <div class="k-meta-box">
           <div><strong>Bir oturumda şöyle görünebilir:</strong></div>
           <div>Soru 4: Küçük altılıyı büyük altılı sanıyorsun. ✗</div>
-          <div>Soru 7: Küçük altılı geri geliyor – bu kez doğru. ✓</div>
+          <div>Soru 7: Küçük altılı geri geliyor – bu kez doğru. ✓</div>
           <div>Soru 8: Karşılaştırma için bir kez büyük altılı çalıyor.</div>
           <div>Soru 14: Küçük altılı bir kez daha – yine doğru. ✓ Oturdu!</div>
         </div>

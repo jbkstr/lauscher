@@ -5,7 +5,7 @@
   "appVersion": "Dev-Profil",
   "progressStored": true,
   "profile": {
-    "schemaVersion": 5,
+    "schemaVersion": 6,
     "name": "Dev",
     "hasPracticed": true,
     "showAchievements": true,

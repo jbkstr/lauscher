@@ -3405,6 +3405,12 @@ runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher
   try {
     appState.profile = sb.createDefaultProfile();
     appState.profile.name = "Mira";
+    sb.setPianoTonePreference("warm");
+    sb.setPianoCharacterPreference("concert");
+    sb.setInstrumentReverbPreference("piano", 0.34);
+    sb.setPianoTonePreference("focus");
+    sb.setPianoTonePreference("warm");
+    assert.equal(appState.profile.pianoSound.reverb, 0.34);
     appState.profile.examHistory = sb.sanitizeExamHistoryArray([
       { categoryKey: "interval", percent: 90, earnedScore: 9, totalQuestions: 10, completedAt: Date.now() - 86400000 }
     ]);
@@ -3421,10 +3427,15 @@ runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher
     sb.resetUserProfile();
     sb.resetLocalRemindersForAppReset();
     assert.equal(appState.profile.name, "");
+    assert.equal(appState.profile.pianoSound.tone, "focus");
+    assert.equal(appState.profile.pianoSound.reverb, 0.06);
     assert.equal(sb.getReminderPrefs().enabled, false);
     const res = sb.importUserProfileJSON(first);
     assert.equal(res.ok, true);
     assert.equal(appState.profile.name, "Mira");
+    assert.equal(appState.profile.pianoSound.tone, "warm");
+    assert.equal(appState.profile.pianoSound.character, "concert");
+    assert.equal(appState.profile.pianoSound.instruments.piano, 0.34);
     assert.equal(JSON.parse(ls.getItem(PROFILE_KEY)).name, "Mira", "geladenes Profil steht im Speicher");
     assert.deepEqual(JSON.parse(JSON.stringify(sb.getReminderPrefs())), { enabled: true, days: [2, 4, 6], time: "20:15" }, "Import stellt Erinnerungs-Einstellungen wieder her");
     assert.deepEqual(JSON.parse(ls.getItem(getLex("REMINDER_PREFS_STORAGE_KEY"))), { enabled: true, days: [2, 4, 6], time: "20:15" }, "Erinnerungen stehen im Speicher");
@@ -4733,6 +4744,46 @@ runTest("Melodie: Teilwertung pro Ton im Tages-Überblick", () => {
   sb.addPracticeDayLogEntry(stats, { mode: "melody", firstTry: true }, ts);
   sb.addPracticeDayLogEntry(stats, { mode: "melody", firstTry: false }, ts);
   assert.deepEqual(Array.from(stats.practiceDayLog[sb.getLocalDateKey(ts)].modes.melody), [3, 1.75]);
+});
+
+runTest("Klavierklang: Fokus ab Erststart, Raum und Klang bleiben unabhängig, alte Profile behalten ihre Farbe", () => {
+  const fresh = sb.createDefaultProfile().pianoSound;
+  const engine = getLex("new AudioEngine()");
+  assert.equal(fresh.tone, "focus");
+  assert.equal(fresh.character, "natural");
+  assert.equal(fresh.instruments.piano, 0.06);
+  assert.equal(engine.pianoReverbMix, fresh.instruments.piano);
+  assert.equal(engine.getActivePianoProfile().filterHz, 7200);
+  assert.equal(engine.getActivePianoProfile().releaseSec, 0.42);
+  assert.equal(sb.sanitizePianoSound({ tone: "toString" }).tone, "focus");
+
+  for (const character of ["natural", "dry", "concert"]) {
+    const saved = { schemaVersion: 5, pianoSoundDefaultV2: true,
+      pianoSound: { character, instruments: { piano: 0.12, guitar: 0.5 } } };
+    const migrated = sb.sanitizeUserProfile(sb.migrateUserProfileSchema(saved));
+    assert.equal(saved.pianoSound.tone, undefined);
+    const sound = migrated.pianoSound;
+    assert.equal(sound.tone, character);
+    assert.equal(sound.character, character);
+    assert.equal(sound.instruments.piano, 0.12);
+    assert.equal(sound.instruments.guitar, 0.5);
+    assert.equal(sound.legacyTone, character === "natural" ? undefined : character);
+    const changed = sb.sanitizePianoSound({ ...sound, tone: "warm" });
+    engine.setPianoSoundProfile(character, changed.instruments, changed.tone);
+    assert.equal(engine.getActivePianoProfile().filterHz, 3800);
+    assert.equal(engine.getActivePianoProfile().releaseSec, 0.94);
+    assert.deepEqual({ ...engine.instrumentReverbMix }, { ...sound.instruments });
+    const copy = JSON.parse(JSON.stringify({ ...migrated, pianoSound: changed }));
+    const restored = sb.sanitizeUserProfile(sb.migrateUserProfileSchema(copy));
+    assert.deepEqual(restored.pianoSound, changed);
+    assert.equal(sb.sanitizePianoSound({ ...restored.pianoSound, tone: character }).tone, character);
+    engine.setPianoSoundProfile("dry");
+    assert.equal(engine.pianoTone, "warm");
+    assert.equal(engine.pianoReverbMix, 0);
+  }
+  const old = sb.sanitizeUserProfile(sb.migrateUserProfileSchema({ schemaVersion: 5 }));
+  assert.equal(old.pianoSound.tone, "natural");
+  assert.equal(old.pianoSound.reverb, 0.24);
 });
 
 runTest("Raumklang-Standardwerte (Natürlich & Konzertsaal) + einmalige Migration", () => {

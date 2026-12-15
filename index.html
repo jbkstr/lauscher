@@ -2802,7 +2802,7 @@
 
         <div id="mixerModeTabs" class="mixer-tabs" role="tablist" aria-label="Mixer-Ansicht" data-i18n-aria="mixer.tabsAria">
           <button id="mixerTabLevelsBtn" type="button" class="mixer-tab-btn active" data-mixer-tab="levels" role="tab" aria-selected="true" data-i18n="mixer.tabLevels">Lautstärken</button>
-          <button id="mixerTabReverbBtn" type="button" class="mixer-tab-btn" data-mixer-tab="reverb" role="tab" aria-selected="false" data-i18n="mixer.tabReverb">Raumhall</button>
+          <button id="mixerTabReverbBtn" type="button" class="mixer-tab-btn" data-mixer-tab="reverb" role="tab" aria-selected="false" data-i18n="mixer.tabReverb">Klang &amp; Hall</button>
         </div>
 
         <div id="mixerTabLevels" class="mixer-tab-panel" role="tabpanel">
@@ -2859,6 +2859,21 @@
 
         <div id="mixerTabReverb" class="mixer-tab-panel hidden" role="tabpanel">
           <div class="settings-section">
+            <h4 id="pianoToneHeading" data-i18n="mixer.pianoTone">Klavierklang</h4>
+            <div class="mixer-card-pad mixer-character-card">
+              <div id="pianoToneGroup" class="btn-group btn-group-3" role="group" aria-labelledby="pianoToneHeading" aria-describedby="pianoToneHint">
+                <button type="button" class="opt-btn active" data-piano-tone="focus" aria-pressed="true" data-i18n="mixer.toneFocus">Fokus</button>
+                <button type="button" class="opt-btn" data-piano-tone="natural" aria-pressed="false" data-i18n="settings.pianoCharNatural">Natürlich</button>
+                <button type="button" class="opt-btn" data-piano-tone="warm" aria-pressed="false" data-i18n="mixer.toneWarm">Warm</button>
+                <button type="button" class="opt-btn" data-piano-tone="dry" aria-pressed="false" data-i18n="settings.pianoCharDry" hidden>Trocken</button>
+                <button type="button" class="opt-btn" data-piano-tone="concert" aria-pressed="false" data-i18n="settings.pianoCharConcert" hidden>Konzertsaal</button>
+              </div>
+              <p class="settings-hint" id="pianoToneHint" aria-live="polite" data-i18n="mixer.toneHint.focus">Klarer Anschlag, kurzer Ausklang. So hörst du einzelne Töne leichter heraus.</p>
+              <button type="button" class="opt-btn piano-tone-preview" data-reverb-preview="piano" data-i18n="settings.pianoTestBtn">▶ Klang testen</button>
+            </div>
+          </div>
+
+          <div class="settings-section">
             <h4 data-i18n="settings.pianoSoundHeading">Raumklang &amp; Hall</h4>
             <div class="mixer-card-pad mixer-character-card">
               <p class="settings-hint" data-i18n="settings.pianoSoundHint">Wähle den Raumklang und passe den Hall je Instrument an.</p>
@@ -2875,8 +2890,8 @@
             <div class="mixer-list">
               <div class="mixer-row mixer-reverb-row">
                 <span class="mixer-name" data-i18n="mixer.piano">Klavier</span>
-                <input type="range" id="pianoReverbSlider" data-reverb-slider="piano" min="0" max="100" step="2" value="24" aria-label="Instrumenten-Raumhall" data-i18n-aria="settings.pianoReverbAria">
-                <span id="pianoReverbDisplay" class="mixer-val">24%</span>
+                <input type="range" id="pianoReverbSlider" data-reverb-slider="piano" min="0" max="100" step="2" value="6" aria-label="Instrumenten-Raumhall" data-i18n-aria="settings.pianoReverbAria">
+                <span id="pianoReverbDisplay" class="mixer-val">6%</span>
                 <button id="testPianoSoundBtn" class="reverb-preview-mini-btn" data-reverb-preview="piano" type="button" title="▶ Klang testen" data-i18n-title="settings.pianoTestBtn" aria-label="Klavier"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg></button>
               </div>
               <div class="mixer-row mixer-reverb-row">
