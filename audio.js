@@ -26,7 +26,7 @@ const SAMPLED_STEM_CONFIG = {
   strings: { demoStyle: "strings", attackSec: 0.024, legatoAttackSec: 0.048, legatoStartSkipSec: 0.042, releaseSec: 0.72, legatoOverlapSec: 0.055, chordCrossfadeSec: 0.16, melodyCrossfadeSec: 0.14, chordSpreadMs: 11, noteJitterMs: 5.0, chordRollMode: "ensemble", ensembleRangeMs: [4, 13], fallbackMult: 0.55, sampledMult: 0.58, demoGain: 0.62, useReverb: true,  maxPolyphony: 12 },
   brass:   { demoStyle: "brass",   attackSec: 0.012, legatoAttackSec: 0.026, legatoStartSkipSec: 0.018, releaseSec: 0.50, legatoOverlapSec: 0.036, chordCrossfadeSec: 0.13, melodyCrossfadeSec: 0.12, chordSpreadMs: 8,  noteJitterMs: 4.5, chordRollMode: "ensemble", ensembleRangeMs: [3, 10], fallbackMult: 0.42, sampledMult: 0.62, demoGain: 0.64, useReverb: true,  maxPolyphony: 12 },
   voice:   { demoStyle: "choir",   attackSec: 0.020, legatoAttackSec: 0.055, legatoStartSkipSec: 0.075, releaseSec: 0.68, legatoOverlapSec: 0.070, chordCrossfadeSec: 0.17, melodyCrossfadeSec: 0.15, chordSpreadMs: 13, noteJitterMs: 6.0, chordRollMode: "ensemble", ensembleRangeMs: [5, 15], fallbackMult: 0.45, sampledMult: 0.58, demoGain: 0.62, useReverb: true,  maxPolyphony: 12 },
-  bass:    { demoStyle: "ebass",   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.34, legatoOverlapSec: 0.016, chordCrossfadeSec: 0.075, melodyCrossfadeSec: 0.075, chordSpreadMs: 0, noteJitterMs: 2.5, chordRollMode: "ensemble", ensembleRangeMs: [0, 6],  fallbackMult: 0.92, sampledMult: 0.92, demoGain: 0.78, useReverb: false, maxPolyphony: 4 }
+  bass:    { demoStyle: "ebass", sampleRootOffset: -12,   attackSec: 0.004, legatoAttackSec: 0.007, legatoStartSkipSec: 0.000, releaseSec: 0.34, legatoOverlapSec: 0.016, chordCrossfadeSec: 0.075, melodyCrossfadeSec: 0.075, chordSpreadMs: 0, noteJitterMs: 2.5, chordRollMode: "ensemble", ensembleRangeMs: [0, 6],  fallbackMult: 0.92, sampledMult: 0.92, demoGain: 0.78, useReverb: false, maxPolyphony: 4 }
 };
 
 const PIANO_CHARACTER_PROFILES = {
@@ -232,7 +232,8 @@ function buildLoopedPinkNoiseBuffer(rawCtx, seconds = 4.0) {
     b6 = white * 0.115926;
   }
   let maxAbs = 0.001;
-  for (let i = 0; i < len; i++) {
+  const xfade = Math.floor(sr * 0.02);
+  for (let i = 0; i < len + xfade; i++) {
     const white = Math.random() * 2 - 1;
     b0 = 0.99886 * b0 + white * 0.0555179;
     b1 = 0.99332 * b1 + white * 0.0750759;
@@ -242,18 +243,19 @@ function buildLoopedPinkNoiseBuffer(rawCtx, seconds = 4.0) {
     b5 = -0.7616 * b5 - white * 0.0168980;
     const pink = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.11;
     b6 = white * 0.115926;
-    data[i] = pink;
-    const a = Math.abs(pink);
-    if (a > maxAbs) maxAbs = a;
+    if (i < len) {
+      data[i] = pink;
+    } else {
+      // Den Filter nach dem Loop-Ende weiterlaufen lassen. Am Anfang steht so
+      // der echte Folgewert. In 20 ms leistungsgleich zum Anfang überblenden.
+      const j = i - len;
+      const theta = (j / xfade) * Math.PI / 2;
+      data[j] = pink * Math.cos(theta) + data[j] * Math.sin(theta);
+    }
+    maxAbs = Math.max(maxAbs, Math.abs(data[i % len]));
   }
   const scale = 0.82 / maxAbs;
   for (let i = 0; i < len; i++) data[i] *= scale;
-  // Kurzer Crossfade (20 ms) an der Loop-Naht für 100 % knackfreie Endlosschleife
-  const xfade = Math.min(Math.floor(sr * 0.02), Math.floor(len * 0.05));
-  for (let i = 0; i < xfade; i++) {
-    const t = i / xfade;
-    data[i] = data[i] * t + data[len - xfade + i] * (1 - t);
-  }
   return buffer;
 }
 
@@ -397,6 +399,12 @@ class EarLabSampledInstrument {
     this.velocityLayerStore = options.velocityLayerStore || null;
 
     this.samples = EarLabSampledInstrument.buildSampleList(this.urls);
+    // Im vorhandenen E-Bass-Pack sind die Tasten wie für eine transponierende
+    // Bassstimme beschriftet (z. B. E2 enthält 41,2 Hz). Klingende Lage für die
+    // Sample-Auswahl und die Abspielrate verwenden, auch im Demo-Sampler.
+    if (options.sampleRootOffset) {
+      this.samples.forEach(sample => { sample.midi += options.sampleRootOffset; });
+    }
   }
 
   static buildSampleList(bufferMap) {
@@ -1140,17 +1148,25 @@ class AudioEngine {
   registerVoice(voice) {
     if (!voice) return;
     this.globalVoices.push(voice);
-    if (this.globalVoices.length > this.maxGlobalVoices) {
-      const now = this.rawCtx?.currentTime || 0;
-      // Bevorzugt eine bereits im Release/Crossfade befindliche Stimme ablösen, sonst die älteste aktive Stimme
-      let victimIdx = this.globalVoices.findIndex(v => v !== voice && !v.released && ((v.retiredAt ?? v.releaseAt) <= now));
-      if (victimIdx === -1) {
-        victimIdx = this.globalVoices.findIndex(v => v !== voice && !v.released);
+    if (this.globalVoices.length <= this.maxGlobalVoices) return;
+
+    // Vorplanung (z. B. Tremolo) belegt erst beim Einsatz eine Stimme. Auch später
+    // beginnende Stimmen prüfen, da mehrere Spuren unabhängig voneinander planen.
+    const end = v => v.retiredAt ?? v.fadeOutEnd;
+    const overlaps = this.globalVoices.filter(v => v !== voice && !v.released
+      && end(v) > voice.startAt && v.startAt < end(voice));
+    if (overlaps.length < this.maxGlobalVoices) return;
+    const starts = new Set([voice.startAt]);
+    for (const v of overlaps) if (v.startAt > voice.startAt) starts.add(v.startAt);
+    for (const t of Array.from(starts).sort((a, b) => a - b)) {
+      let count = 0, oldest = null, releasing = null;
+      for (const v of overlaps) {
+        if (v.startAt > t || end(v) <= t) continue;
+        count++;
+        if (!oldest || v.startAt < oldest.startAt) oldest = v;
+        if (v.releaseAt <= t && (!releasing || v.releaseAt < releasing.releaseAt)) releasing = v;
       }
-      if (victimIdx !== -1) {
-        const victim = this.globalVoices[victimIdx];
-        victim.retire?.(0.024);
-      }
+      if (count >= this.maxGlobalVoices) (releasing || oldest).retire(0.024, t);
     }
   }
 
@@ -1729,6 +1745,7 @@ class AudioEngine {
       maxPolyphony: samplerOpts.maxPolyphony ?? 16,
       getSoundProfile: samplerOpts.getSoundProfile,
       velocityLayerStore: samplerOpts.velocityLayerStore || null,
+      sampleRootOffset: samplerOpts.sampleRootOffset,
       onVoiceStart: (v) => this.registerVoice(v),
       onVoiceEnd: (v) => this.unregisterVoice(v)
     });
@@ -1767,6 +1784,7 @@ class AudioEngine {
           chordSpreadMs: cfg.chordSpreadMs,
           noteJitterMs: cfg.noteJitterMs,
           chordRollMode: cfg.chordRollMode,
+          sampleRootOffset: cfg.sampleRootOffset,
           maxPolyphony: cfg.maxPolyphony,
           getSoundProfile: pianoProfGetter,
           velocityLayerStore
@@ -1824,6 +1842,7 @@ class AudioEngine {
           chordSpreadMs: cfg.chordSpreadMs,
           noteJitterMs: cfg.noteJitterMs,
           chordRollMode: cfg.chordRollMode,
+          sampleRootOffset: cfg.sampleRootOffset,
           maxPolyphony: cfg.maxPolyphony,
           getSoundProfile: pianoProfGetter,
           velocityLayerStore,
@@ -2145,6 +2164,7 @@ class AudioEngine {
     this.playbackId++;
     this.activeTimers.forEach(timer => clearTimeout(timer));
     this.activeTimers = [];
+    this.cancelPendingPercussion("playback", this.rawCtx?.currentTime);
 
     if (this.activeNoiseSession?.autoStopTimer) {
       clearTimeout(this.activeNoiseSession.autoStopTimer);
@@ -2195,6 +2215,9 @@ class AudioEngine {
       else inst.triggerRelease?.();
     });
     Object.values(this.demoSamplers).forEach(sampler => sampler?.releaseAll?.());
+    // Das lokale Polyphonie-Limit kann vorgeplante Stimmen bereits aus activeVoices
+    // entfernt haben. Global bleiben sie bis onended erreichbar.
+    this.globalVoices.forEach(voice => voice.retire?.(0.038));
   }
 
   /**
@@ -2282,6 +2305,11 @@ class AudioEngine {
     }, (dur + 0.65) * 1000);
   }
 
+  getProductionGainDb(value) {
+    const db = Number(value ?? 9);
+    return Number.isFinite(db) ? Math.max(-12, Math.min(11, db)) : 9;
+  }
+
   /**
    * Baut die bandbegrenzte Rosa-Rauschen-Signalkette mit parametrischer Peaking-EQ-Stufe auf.
    */
@@ -2335,7 +2363,7 @@ class AudioEngine {
 
     const freqHz = Math.max(40, Math.min(14000, Number(options.freqHz) || 1000));
     const qVal = Math.max(0.7, Math.min(6.0, Number(options.q) || 2.0));
-    const gainDb = Math.max(-12, Math.min(11, Number(options.gainDb) ?? 9));
+    const gainDb = this.getProductionGainDb(options.gainDb);
     const startBypassed = Boolean(options.startBypassed);
     const maxDurationSec = Math.max(5, Math.min(180, Number(options.maxDurationSec) || 120));
 
@@ -2398,7 +2426,7 @@ class AudioEngine {
     const filterType = options.filterType || "peaking";
     const freqHz = Math.max(40, Math.min(14000, Number(options.freqHz) || 1000));
     const qVal = Math.max(0.5, Math.min(6.0, Number(options.q) || 2.0));
-    const gainDb = Math.max(-12, Math.min(11, Number(options.gainDb) ?? 9));
+    const gainDb = this.getProductionGainDb(options.gainDb);
     const flatDur = Math.max(0.35, Math.min(2.5, Number(options.flatDurationSec) || 0.85));
     const boostDur = Math.max(0.45, Math.min(3.5, Number(options.boostDurationSec) || 1.65));
     const singleDur = Math.max(0.35, Math.min(3.5, Number(options.durationSec) || 1.35));
@@ -4079,7 +4107,7 @@ class AudioEngine {
     if (!this.isInitialized || !Array.isArray(padNotes) || padNotes.length === 0) return;
     const currentId = this.playbackId;
     const padDurSec = Math.max(1.0, Number(options.padDurSec) || 2.8);
-    const delayMs = Math.max(0, Math.round(Number(options.delayMs) ?? 1100));
+    const delayMs = Math.max(0, Math.round(Number(options.delayMs ?? 1100)));
     const pianoDurSec = Math.max(0.35, Number(options.pianoDurSec) || 1.35);
     const padGainScale = Number.isFinite(options.padGainScale) ? options.padGainScale : this.dronePadGainScale;
     const pianoGainScale = Number.isFinite(options.pianoGainScale) ? options.pianoGainScale : this.droneToneGainScale;
@@ -4544,7 +4572,7 @@ class AudioEngine {
       const timerDelay = Math.max(0, safeDelay - lookaheadMs);
       this.registerTimer(() => {
         if (!this.isInitialized || this.playbackId !== currentId) return;
-        this.triggerPercussion(kind, targetAudioTime, vel !== undefined ? vel : 1);
+        this.triggerPercussion(kind, targetAudioTime, vel !== undefined ? vel : 1, null, "playback");
       }, timerDelay);
     });
   }
@@ -4688,7 +4716,7 @@ class AudioEngine {
         this.registerTimer(() => {
           if (!this.isInitialized || this.playbackId !== currentId) return;
           if (isPerc) {
-            this.triggerPercussion(ev.percKind || "hat", targetAudioTime, vel, bus.monoInput);
+            this.triggerPercussion(ev.percKind || "hat", targetAudioTime, vel, bus.monoInput, "playback");
           } else {
             let playNotes = Array.isArray(ev.notes) ? ev.notes : [ev.notes];
             if (track.stem === "guitar" && ev.guitarVoicing && playNotes.length >= 3) {

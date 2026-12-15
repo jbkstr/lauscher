@@ -11,6 +11,7 @@ const _metroRuntime = {
   runToken: 0,
   intervalId: null,
   nextNoteTime: 0,
+  pendingSteps: [],
   currentBeatIndex: 0,
   currentSubIndex: 0,
   activeBeatIndex: -1,
@@ -204,14 +205,24 @@ function clearPendingMetronomeVisualTimers() {
   _metroRuntime.visualTimers = [];
 }
 
-function resetMetronomePendingSchedule({ resetToNow = false } = {}) {
+function resetMetronomePendingSchedule({ resetToNow = false, resetSubdivision = false } = {}) {
   if (!state.metronome?.running) return;
   _metroRuntime.runToken += 1;
   clearPendingMetronomeVisualTimers();
-  audioEngine?.cancelPendingPercussion?.("metronome");
   const nowAudio = (typeof audioEngine !== "undefined" && typeof audioEngine.getAudioTime === "function")
     ? audioEngine.getAudioTime()
     : 0;
+  const cutoff = nowAudio + 0.004;
+  audioEngine?.cancelPendingPercussion?.("metronome", cutoff);
+  // Auf den ersten verworfenen Schritt zurückgehen. Sonst überspringt ein
+  // Tempowechsel die bereits im Voraus gezählten Schläge (auch Pausen).
+  const next = _metroRuntime.pendingSteps.find(step => step.time > cutoff);
+  _metroRuntime.pendingSteps = [];
+  if (!resetToNow && next) {
+    _metroRuntime.currentBeatIndex = next.beat % state.metronome.beats.length;
+    _metroRuntime.currentSubIndex = resetSubdivision ? 0 : next.sub;
+    _metroRuntime.nextNoteTime = next.time;
+  }
   const secPerStep = getMetronomeShortestStepSec(
     normalizeMetronomeSubdivision(state.metronome.subdivision),
     clampMetronomeBpm(state.metronome.bpm)
@@ -255,7 +266,9 @@ function scheduleSingleMetronomeStep(beatIdx, subIdx, whenSec, nowAudioSec, runT
     }
   }
 
-  const delayMs = Math.max(0, Math.round((whenSec - nowAudioSec) * 1000));
+  // Das Bild am Ausgabepuffer ausrichten, wie bei der Rhythmus-Tap-Auswertung.
+  const audibleNow = typeof getAudibleAudioClockSec === "function" ? getAudibleAudioClockSec() : nowAudioSec;
+  const delayMs = Math.max(0, Math.round((whenSec - audibleNow) * 1000));
   if (delayMs <= 6) {
     if (state.metronome.running && _metroRuntime.runToken === runToken) {
       triggerMetronomeBeatVisual(safeIdx, beatState, subIdx);
@@ -275,7 +288,11 @@ function scheduleMetronomeLoop() {
   if (!state.metronome?.running) return;
   const runToken = _metroRuntime.runToken;
   const nowAudio = (typeof audioEngine !== "undefined" && typeof audioEngine.getAudioTime === "function") ? audioEngine.getAudioTime() : 0;
-  const lookaheadSec = 0.11;
+  // Auch eine längere Layout-Pause überbrücken (25 ms Takt, bis zu ~150 ms Blockade).
+  const lookaheadSec = 0.20;
+  while (_metroRuntime.pendingSteps.length && _metroRuntime.pendingSteps[0].time <= nowAudio) {
+    _metroRuntime.pendingSteps.shift();
+  }
 
   if (_metroRuntime.nextNoteTime < nowAudio - 0.5) {
     _metroRuntime.nextNoteTime = nowAudio + 0.02;
@@ -284,6 +301,9 @@ function scheduleMetronomeLoop() {
   let guard = 0;
   while (state.metronome.running && _metroRuntime.nextNoteTime < nowAudio + lookaheadSec && guard < 16) {
     guard += 1;
+    _metroRuntime.pendingSteps.push({
+      time: _metroRuntime.nextNoteTime, beat: _metroRuntime.currentBeatIndex, sub: _metroRuntime.currentSubIndex
+    });
     scheduleSingleMetronomeStep(_metroRuntime.currentBeatIndex, _metroRuntime.currentSubIndex, _metroRuntime.nextNoteTime, nowAudio, runToken);
     advanceMetronomePointer();
   }
@@ -308,6 +328,7 @@ async function startMetronome() {
 
   const nowAudio = (typeof audioEngine !== "undefined" && typeof audioEngine.getAudioTime === "function") ? audioEngine.getAudioTime() : 0;
   _metroRuntime.nextNoteTime = nowAudio + 0.04;
+  _metroRuntime.pendingSteps = [];
   _metroRuntime.currentBeatIndex = 0;
   _metroRuntime.currentSubIndex = 0;
   _metroRuntime.activeBeatIndex = -1;
@@ -327,6 +348,7 @@ function stopMetronome() {
   }
   clearPendingMetronomeVisualTimers();
   audioEngine?.cancelPendingPercussion?.("metronome");
+  _metroRuntime.pendingSteps = [];
   _metroRuntime.activeBeatIndex = -1;
   if (state?.metronome) {
     state.metronome.running = false;
@@ -600,7 +622,7 @@ function setMetronomeSubdivision(sub) {
   state.metronome.subdivision = valid;
   _metroRuntime.currentSubIndex = 0;
   if (state.metronome?.running) {
-    resetMetronomePendingSchedule({ resetToNow: false });
+    resetMetronomePendingSchedule({ resetSubdivision: true });
     scheduleMetronomeLoop();
   }
   renderMetronomeBeatGrid();
@@ -734,6 +756,10 @@ function loadMetronomeProfile(profileId) {
   }
   _metroRuntime.currentBeatIndex = 0;
   _metroRuntime.currentSubIndex = 0;
+  if (state.metronome.running) {
+    resetMetronomePendingSchedule({ resetToNow: true });
+    scheduleMetronomeLoop();
+  }
   renderMetronomeView();
   return true;
 }

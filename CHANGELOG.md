@@ -2,6 +2,18 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Fixed**
+- Restored the sounding octave of the sampled electric bass in exercises and instrument demos.
+- Preserved the opening notes of dense pre-scheduled passages and cancelled pending notes and drum hits when playback stops.
+- Reduced octave and subharmonic errors in pitch detection. The tuner reference now follows the master volume and mute controls throughout playback.
+- Improved metronome timing under load and aligned the beat indicator with the output clock. Rescheduling now preserves pending beats.
+- Corrected the pink noise loop transition and default settings for EQ gain and drone interval timing.
+
+**Added**
+- Local Web Audio regression tests for offline renders, real-time scheduling and pitch detection, with WAV analysis and level-matched comparisons.
+
 ## 0.46.0-beta (Build 64) – 2026-12-15
 
 **Added**

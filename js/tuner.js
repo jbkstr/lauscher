@@ -569,7 +569,9 @@ function runTunerNsdf(x, n, sr, minFreq, maxFreq, mag, binHz, lockFreq, outObj) 
           const fundSig = m1 > fl1 * 3.5 ? m1 : 0;
           hasAnyOddOrFund = evenSig > 1e-6 && (fundSig + oddSig) > evenSig * 0.08;
           if (h2 >= hCur * 0.88) {
-            const hasRealFund = fundSig > m2 * 0.25;
+            // Bei fehlendem Grundton kann m2 fast null sein. Gegen beide geraden
+            // Teiltöne prüfen, sonst reicht schon Leckenergie für eine falsche Oktave.
+            const hasRealFund = fundSig > evenSig * 0.25;
             const hasOddHarmonics = evenSig > 1e-6 && oddSig > evenSig * 0.22;
             spectralProof = hasRealFund || hasOddHarmonics;
           }
@@ -728,7 +730,15 @@ function detectTunerPitchWithProfile(rawSignal, sampleRate, prep, minFreq, maxFr
             const fundSig = m1 > fl1 * 3.2 ? m1 : 0;
             const oddSig = (m3 > fl3 * 3.0 ? m3 : 0) + (m5 > fl5 * 3.0 ? m5 : 0);
             const evenSig = m2 + m4;
-            const spectralSubProof = fundSig > m2 * 0.22 || (evenSig > 1e-6 && oddSig > evenSig * 0.20);
+            // Bei einem 3:1-Kandidaten ist m3 die Hauptfrequenz selbst und
+            // deshalb kein Beleg für einen dreimal tieferen Grundton.
+            const m6 = tunerSpectralPeakAround(prep.mag, fSub * 6, prep.binHz);
+            const fl2 = tunerSpectralNoiseFloor(prep.mag, fSub * 2, prep.binHz);
+            const fl4 = tunerSpectralNoiseFloor(prep.mag, fSub * 4, prep.binHz);
+            const nonTriple = (m2 > fl2 * 3.2 ? m2 : 0) + (m4 > fl4 * 3.2 ? m4 : 0);
+            const spectralSubProof = ratio < 2.5
+              ? fundSig + oddSig > (evenSig + m6) * 0.20
+              : fundSig + nonTriple > (m3 + m6) * 0.20;
             if (spectralSubProof && lowRes.clarity >= out.clarity * 0.88) {
               out.freq = lowRes.freq;
               out.clarity = Math.max(lowRes.clarity, out.clarity);
@@ -2335,9 +2345,12 @@ function stopTunerReference() {
   _tuner.refNodes = null;
   _tuner.refUntil = 0;
   if (!nodes) return;
+  document.getElementById("tunerRefBtn")?.classList.remove("is-playing");
   try {
     const t = nodes.ctx.currentTime;
-    nodes.gain.gain.cancelScheduledValues(t);
+    const param = nodes.gain.gain;
+    if (typeof param.cancelAndHoldAtTime === "function") param.cancelAndHoldAtTime(t);
+    else param.cancelScheduledValues(t);
     nodes.gain.gain.setTargetAtTime(0, t, 0.03);
     nodes.oscs.forEach(o => { try { o.stop(t + 0.2); } catch (_) {} });
   } catch (_) {}
@@ -2352,19 +2365,21 @@ async function playTunerReference(midi) {
   // So entsteht pro Tipp kein neuer AudioContext (iOS erlaubt nur wenige gleichzeitig).
   if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
   const ctx = audioEngine?.getRawAudioContext?.() || null;
-  if (!ctx || ctx.state === "closed") return;
+  if (!ctx || ctx.state === "closed" || !audioEngine.masterGain) return;
   if (ctx.state === "suspended" || ctx.state === "interrupted") {
     try { Promise.resolve(ctx.resume()).catch(() => {}); } catch (_) {}
   }
   const dur = 2.2;
   const t0 = ctx.currentTime + 0.02;
   const gain = ctx.createGain();
-  const vol = state.master?.muted ? 0 : Math.max(0.05, Math.min(1, state.master?.volume ?? 0.67)) * 0.34;
+  // Fester Hüllkurvenpegel. Lautstärke und Stummschaltung folgen auch während
+  // des Tons dem Master. Ein Nullziel ist bei Exponentialrampen unzulässig.
+  const vol = 0.67; // A4 bei Standard-Master auf den bisherigen Referenzpegel abgeglichen
   gain.gain.setValueAtTime(0.0001, t0);
   gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.04);
   gain.gain.setTargetAtTime(vol * 0.72, t0 + 0.25, 0.4);
   gain.gain.setTargetAtTime(0.0001, t0 + dur - 0.35, 0.12);
-  gain.connect(ctx.destination);
+  gain.connect(audioEngine.masterGain);
   const oscs = [[1, 1], [2, 0.28], [3, 0.1]].map(([mult, amp]) => {
     const o = ctx.createOscillator();
     const og = ctx.createGain();
@@ -2382,8 +2397,8 @@ async function playTunerReference(midi) {
   const btn = document.getElementById("tunerRefBtn");
   btn?.classList.add("is-playing");
   setTimeout(() => {
-    btn?.classList.remove("is-playing");
     if (_tuner.refNodes?.oscs === oscs) {
+      btn?.classList.remove("is-playing");
       _tuner.refNodes = null;
     }
   }, (dur + 0.2) * 1000);

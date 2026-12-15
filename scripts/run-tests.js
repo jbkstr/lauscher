@@ -1934,6 +1934,26 @@ runTest("Nachsingen: Stimm-Profil erkennt gesungene Töne", () => {
   }
 });
 
+runTest("Tuner und Nachsingen: kein Sprung zum halben oder gedrittelten Grundton", () => {
+  const profiles = getLex("TUNER_DSP_PROFILES");
+  for (const sr of [44100, 48000]) {
+    // Nachsingen nutzt direkt das voice-Profil, die Instrumentauswahl
+    // „Gesang“ im Stimmgerät dagegen das sustained-Profil.
+    for (const [profileKey, n] of [["voice", 4096], ["sustained", 4096], ["chromatic", 8192]]) {
+      const profile = profiles[profileKey];
+      for (const freq of [140, 220, 392, 441.273]) {
+        for (const fund of [0, 0.1, 1]) {
+          const signal = makeHarmonicSignal(freq, sr, n, [fund, 0.8, 0.4]);
+          const prep = sb.prepareTunerMainWorkBuffer(signal, sr);
+          const result = sb.detectTunerPitchWithProfile(signal, sr, prep, ...profile.searchRange, profile, 0);
+          assert.ok(Math.abs(centsDiff(result.freq, freq)) < 5,
+            `${profileKey} @ ${sr}, Grundtonanteil ${fund}: ${result.freq} statt ${freq} Hz`);
+        }
+      }
+    }
+  }
+});
+
 runTest("MIDI: Protokoll-Parser (NoteOn, Vel0-Off, Running Status, Sustain, Realtime-Filter)", () => {
   const ev1 = sb.parseMidiMessageBytes([0x90, 60, 96]);
   assert.equal(ev1.length, 1);
@@ -3747,6 +3767,13 @@ runTest("Audit-Regressionen (Paket 1.1): Soundstage-Bus-Cleanup, Hall-Return, Me
     rt.nextNoteTime = realAudio.getAudioTime() + 5;
     sb.setMetronomeBpm(140, { reschedule: true });
     assert.ok(cancelCalls >= 1, "setMetronomeBpm(reschedule) muss cancelPendingPercussion('metronome') aufrufen");
+    // Beim Zurücknehmen des Lookaheads darf der erste noch ausstehende
+    // Schlag nicht verloren gehen (auch wenn er stumm geschaltet ist).
+    rt.pendingSteps = [{ time: realAudio.getAudioTime() + 0.09, beat: 1, sub: 0 }];
+    rt.currentBeatIndex = 2;
+    sb.resetMetronomePendingSchedule();
+    assert.equal(rt.currentBeatIndex, 1);
+    assert.equal(rt.pendingSteps.length, 0);
     sb.applyMetronomeMeterPreset(3);
     assert.ok(cancelCalls >= 2, "Taktwechsel muss ausstehende Metronom-Klicks abbrechen");
   } finally {
@@ -4445,6 +4472,44 @@ runTest("Architektur (Paket 5.2): js/music-utils.js & zentraler HTML-Escaper (A-
 });
 
 // =====================================================
+runTest("Audio: Stimmenbudget gilt bei Überlappung, Stopp erfasst auch verdrängte Stimmen und geplante Schläge", () => {
+  const eng = getLex("new AudioEngine()");
+  eng.rawCtx = { currentTime: 0 };
+  eng.isInitialized = true;
+  eng.maxGlobalVoices = 2;
+  const voice = (startAt, fadeOutEnd) => ({
+    startAt, fadeOutEnd, releaseAt: fadeOutEnd - 0.1,
+    retire(fade, at = 0) { this.retiredAt = at; }
+  });
+  const early = voice(0.1, 0.5);
+  const a = voice(1, 2);
+  const b = voice(1.2, 1.8);
+  [early, a, b].forEach(v => eng.registerVoice(v));
+  assert.equal(early.retiredAt, undefined, "Keine Opfer vor dem Einsatz");
+  eng.registerVoice(voice(0.8, 1.5));
+  assert.equal(a.retiredAt, 1.2, "Erst beim dritten gleichzeitigen Einsatz ablösen");
+  assert.equal(b.retiredAt, undefined);
+  const click = tag => eng.registerScheduledPercNode({ stop() { this.stopped = true; } }, null, 0.12, tag);
+  const exercise = click("playback");
+  const metronome = click("metronome");
+  eng.stopPlayback();
+  assert.equal(a.retiredAt, 0);
+  assert.ok(exercise.src.stopped);
+  assert.ok(!metronome.src.stopped);
+  assert.equal(eng.getProductionGainDb(undefined), 9);
+  assert.equal(eng.getProductionGainDb(0), 0);
+  const delays = [];
+  eng.playInstrumentSample = () => {};
+  eng.registerTimer = (_, ms) => delays.push(ms);
+  eng.playDroneIntervalCue(["C3"], ["E4"]);
+  eng.playDroneIntervalCue(["C3"], ["E4"], { delayMs: 0 });
+  assert.deepEqual(delays, [1100, 0]);
+  const Sample = getLex("EarLabSampledInstrument");
+  const cfg = getLex("SAMPLED_STEM_CONFIG.bass");
+  const bass = new Sample({ E2: { duration: 2 } }, null, cfg);
+  assert.equal(bass.samples[0].midi, 28, "E2 des Bass-Packs klingt als E1");
+});
+
 runTest("Architektur & Audio-Mocks (Paket 5.3 / 5.4): Strict-Mode-Wache, Builder-Vollständigkeit & AudioEngine Voice-Budget (A-27)", () => {
   // 1. Dauerhafte Strict-Mode-Wache für alle App-JS-Dateien
   const jsFiles = [
