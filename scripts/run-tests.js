@@ -3529,6 +3529,7 @@ runTest("Audit-Regressionen (Paket 0.2): Auto-Weiter, Mix-Undo-Titel, Erinnerung
     assert.ok(wrongChoice, "Braucht mindestens eine falsche Auswahlmöglichkeit");
     const stubEls = new Map();
     sb.document.getElementById = (id) => {
+      if (typeof id === "string" && id.startsWith("barCard_")) return null;
       if (!stubEls.has(id)) {
         const el = createStubElement();
         el.id = id;
@@ -3962,6 +3963,7 @@ runTest("Audit-Regressionen (Paket 1.3): Soundstage-Prüfung & Sing-Match-Farbca
     // 1. A-09: Soundstage im Prüfungsmodus (Sofort-Feedback) setzt ex.solved, markiert Zonen & rendert Bühne
     const stubEls = new Map();
     sb.document.getElementById = (id) => {
+      if (typeof id === "string" && id.startsWith("barCard_")) return null;
       if (!stubEls.has(id)) {
         const el = createStubElement();
         el.id = id;
@@ -5891,6 +5893,601 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes",
     assert.ok(captured.staticStrings["about.linkHelp"], `about.linkHelp fehlt in ${lang}`);
     assert.ok(captured.staticStrings["about.helpTitle"], `about.helpTitle fehlt in ${lang}`);
     assert.ok(captured.staticStrings["about.helpTipDesc"], `about.helpTipDesc fehlt in ${lang}`);
+  }
+});
+
+// =====================================================
+// 11. KLANG-LABOR (FREEPLAY) & GRIFFBRETT (FRETBOARD)
+// =====================================================
+runTest("Klang-Labor (freeplay.js): Einzelton, Intervalle, Akkorde, Umkehrungen, Slash & Alternativen", () => {
+  const st = getLex("state");
+  const prevNot = st.profile.notation;
+  const prevLang = st.profile.language;
+  st.profile.notation = "de";
+  st.profile.language = "de";
+  try {
+    const empty = sb.analyzeFreeplayMidis([]);
+    assert.equal(empty.kind, "empty");
+    assert.equal(empty.midis.length, 0);
+
+    const a4 = sb.analyzeFreeplayMidis([69]);
+    assert.equal(a4.kind, "note");
+    assert.equal(a4.title, "A4");
+    assert.ok(a4.sub.includes("440,0"), `A4-Frequenz erwartet, bekam: ${a4.sub}`);
+
+    const oct = sb.analyzeFreeplayMidis([60, 72]);
+    assert.equal(oct.kind, "interval");
+    assert.ok(oct.title.includes("Oktave"), `Oktave erwartet, bekam: ${oct.title}`);
+
+    const fifth = sb.analyzeFreeplayMidis([60, 67]);
+    assert.equal(fifth.kind, "interval");
+    assert.equal(fifth.noteRoles.length, 2);
+
+    const power = sb.analyzeFreeplayMidis([48, 55, 60]);
+    assert.equal(power.kind, "chord");
+    assert.equal(power.title, "C5");
+    assert.equal(power.tplId, "5");
+
+    const cmaj = sb.analyzeFreeplayMidis([60, 64, 67]);
+    assert.equal(cmaj.kind, "chord");
+    assert.equal(cmaj.title, "C");
+    assert.equal(cmaj.rootPc, 0);
+    assert.equal(cmaj.bassPc, 0);
+
+    const cmajFirstInv = sb.analyzeFreeplayMidis([52, 55, 60]);
+    assert.equal(cmajFirstInv.kind, "chord");
+    assert.equal(cmajFirstInv.title, "C/E");
+    assert.equal(cmajFirstInv.rootPc, 0);
+    assert.equal(cmajFirstInv.bassPc, 4);
+
+    // G3 + F4-A4-C5 muss als Slash-Akkord F/G erkannt werden (nicht Fadd9/G)
+    const fOverG = sb.analyzeFreeplayMidis([55, 65, 69, 72]);
+    assert.equal(fOverG.kind, "chord");
+    assert.equal(fOverG.title, "F/G");
+    assert.equal(fOverG.rootPc, 5);
+    assert.equal(fOverG.bassPc, 7);
+
+    // Mehrdeutiger 4-Ton-Akkord (C6 / Am7/C) liefert echte Alternativen ohne Duplikate
+    const matches = sb.findAllFreeplayChordMatches([60, 64, 67, 69]);
+    assert.equal(matches.primary.title, "C6");
+    assert.ok(matches.alternatives.some(a => a.symbol === "Am7/C"), "C6 muss Am7/C als Alternative anbieten");
+    const altSyms = matches.alternatives.map(a => a.symbol);
+    assert.equal(new Set(altSyms).size, altSyms.length, "Alternativen dürfen keine Duplikate enthalten");
+
+    // Freier Cluster
+    const cluster = sb.analyzeFreeplayMidis([60, 61, 62]);
+    assert.equal(cluster.kind, "custom");
+
+    // Enharmonik, Stufenrollen & Mini-Notensystem
+    assert.equal(sb.getFreeplayPreferFlatForRoot(5, "maj"), true);
+    assert.equal(sb.getFreeplayPreferFlatForRoot(0, "min"), true);
+    assert.equal(sb.getFreeplayPreferFlatForRoot(7, "maj"), false);
+    assert.equal(sb.getFreeplayDegreeRole(9, "dim7"), "♭♭7");
+    assert.equal(sb.getFreeplayDegreeRole(1, "7b9"), "♭9");
+    assert.equal(sb.getFreeplayDegreeRole(3, "7s9"), "♯9");
+    assert.equal(sb.getFreeplayDegreeRole(2, "sus2"), "2");
+    assert.equal(sb.getFreeplayDegreeRole(8, "aug"), "♯5");
+
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(60, false) }, { diatonic: 28, acc: 0 });
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, false) }, { diatonic: 31, acc: 1 });
+    assert.deepEqual({ ...sb.getFreeplayMiniStaffStep(66, true) }, { diatonic: 32, acc: -1 });
+  } finally {
+    st.profile.notation = prevNot;
+    st.profile.language = prevLang;
+  }
+});
+
+runTest("Griffbrett (fretboard.js): Fingersatz, Barré, Voicing-Generator & CAGED-Skalenlagen", () => {
+  const tunings = getLex("FB_TUNINGS");
+  const qualities = getLex("FB_CHORD_QUALITIES");
+  const scales = getLex("FB_SCALES");
+  const maxFret = getLex("FB_MAX_FRET");
+  const stdTuning = tunings.find(t => t.id === "standard");
+  const dropDTuning = tunings.find(t => t.id === "drop_d") || tunings[1];
+  assert.ok(stdTuning && dropDTuning, "Standard- und Zweitstimmung müssen existieren");
+
+  // 1. Fingersatz & Barré-Erkennung
+  const openC = sb.computeGuitarFingering([-1, 3, 2, 0, 1, 0]);
+  assert.equal(openC.playable, true);
+  assert.equal(openC.barre, null);
+  assert.equal(openC.fingerCount, 3);
+
+  const fBarre = sb.computeGuitarFingering([1, 3, 3, 2, 1, 1]);
+  assert.equal(fBarre.playable, true);
+  assert.ok(fBarre.barre && fBarre.barre.fret === 1 && fBarre.barre.fromString === 0 && fBarre.barre.toString === 5, "F-Dur braucht Voll-Barré auf Bund 1");
+  assert.equal(fBarre.fingerCount, 4);
+
+  const aShapeDoubleBarre = sb.computeGuitarFingering([-1, 3, 5, 5, 5, 3]);
+  assert.equal(aShapeDoubleBarre.playable, true);
+  assert.ok(aShapeDoubleBarre.barre && aShapeDoubleBarre.barre.fret === 3, "A-Form Doppel-Barré auf Bund 3 erwartet");
+  assert.equal(aShapeDoubleBarre.fingerCount, 2);
+
+  const impossible = sb.computeGuitarFingering([1, 7, -1, -1, -1, -1]);
+  assert.equal(impossible.playable, false, "6-Bund-Spreizung in Lage 1 muss unspielbar sein");
+
+  assert.equal(sb.formatFretReadout([-1, 3, 2, 0, 1, 0]), "x · 3 · 2 · 0 · 1 · 0");
+  const soundingC = sb.fretsToSoundingNotes([-1, 3, 2, 0, 1, 0], stdTuning.midis);
+  assert.deepEqual(Array.from(soundingC, n => n.midi), [48, 52, 55, 60, 64]);
+
+  // 2. Voicing-Generator: Standard-, Moll-, Sept-, Powerchord- & Slash-Akkorde über Stimmungen
+  const cases = [
+    { root: 0, q: "maj", bass: 0, tuning: stdTuning },
+    { root: 9, q: "min", bass: 9, tuning: stdTuning },
+    { root: 7, q: "7",   bass: 7, tuning: stdTuning },
+    { root: 5, q: "maj", bass: 5, tuning: stdTuning },
+    { root: 4, q: "5",   bass: 4, tuning: stdTuning },
+    { root: 0, q: "maj", bass: 4, tuning: stdTuning }, // C/E
+    { root: 0, q: "maj", bass: 7, tuning: stdTuning }, // C/G
+    { root: 2, q: "maj", bass: 2, tuning: dropDTuning }
+  ];
+
+  for (const tc of cases) {
+    const qDef = qualities.find(x => x.id === tc.q);
+    assert.ok(qDef, `Qualität ${tc.q} fehlt`);
+    const chordPcs = new Set(qDef.intervals.map(i => (tc.root + i) % 12));
+    const reqPcs = new Set(qDef.required.map(i => (tc.root + i) % 12));
+    const voicings = sb.generateGuitarChordVoicings(tc.root, tc.q, tc.bass, tc.tuning);
+    assert.ok(voicings.length >= 1, `Mindestens 1 Voicing für ${tc.root}/${tc.q}/${tc.bass} (${tc.tuning.id}) erwartet`);
+
+    for (const v of voicings) {
+      assert.equal(v.fingering.playable, true, "Jedes generierte Voicing muss spielbar sein");
+      const notes = sb.fretsToSoundingNotes(v.frets, tc.tuning.midis);
+      assert.ok(notes.length >= 2, "Voicing braucht mindestens 2 klingende Saiten");
+      assert.equal(((notes[0].midi % 12) + 12) % 12, tc.bass, "Tiefster Ton muss exakter Basston sein");
+      const pcs = new Set(notes.map(n => ((n.midi % 12) + 12) % 12));
+      for (const pc of pcs) {
+        assert.ok(chordPcs.has(pc) || pc === tc.bass, `Unerwartete Tonklasse ${pc} in ${tc.q}`);
+      }
+      for (const r of reqPcs) {
+        assert.ok(pcs.has(r), `Pflicht-Tonklasse ${r} fehlt in ${tc.q}`);
+      }
+    }
+  }
+
+  // Kanonischer C-Dur-Griff erscheint ganz vorne
+  const cVoicings = sb.generateGuitarChordVoicings(0, "maj", 0, stdTuning);
+  assert.ok(cVoicings.slice(0, 2).some(v => v.frets.join(",") === "-1,3,2,0,1,0"), "Kanonischer offener C-Dur-Griff muss unter den Top-2 stehen");
+
+  // 3. CAGED-Skalenlagen
+  for (const scaleDef of scales.slice(0, 4)) {
+    const boxes = sb.computeScalePositions(0, scaleDef, stdTuning);
+    assert.equal(boxes.length, 5, `${scaleDef.id} muss genau 5 CAGED-Boxen liefern`);
+    for (const b of boxes) {
+      assert.ok(b.minFret >= 0 && b.maxFret <= maxFret && b.minFret <= b.maxFret, `Ungültiger Bundbereich in ${scaleDef.id}`);
+    }
+  }
+});
+
+// =====================================================
+// 12. PRÜFUNGS-ENGINE (EXAM.JS) & ANTWORT-AUSWERTUNG (PLAYBACK.JS)
+// =====================================================
+runTest("Prüfung (exam.js): Fragenplan, Replay-Limit, Snapshots & komplette Prüfungs-Auswertung", () => {
+  // 1. Fragen- und Schwierigkeitsplan
+  const qPlan = sb.buildExamQuestionPlan(["interval-melodic", "interval-harmonic"], 10);
+  assert.equal(qPlan.length, 10);
+  assert.equal(qPlan.filter(m => m === "interval-melodic").length, 5);
+  assert.equal(qPlan.filter(m => m === "interval-harmonic").length, 5);
+  assert.equal(sb.buildExamQuestionPlan(["cadence"], 999).length, 50, "Maximale Fragenzahl auf 50 begrenzt");
+
+  const dPlan = sb.buildExamDifficultyPlan([1, 2, 3], 9);
+  assert.equal(dPlan.length, 9);
+  assert.equal(dPlan.filter(d => d === 1).length, 3);
+  assert.equal(dPlan.filter(d => d === 2).length, 3);
+  assert.equal(dPlan.filter(d => d === 3).length, 3);
+  assert.equal(sb.buildExamDifficultyPlan([], 10), null);
+
+  // 2. Badges & Formatierung
+  const b100 = sb.getLauschebaerExamBadge(100);
+  const b50 = sb.getLauschebaerExamBadge(50);
+  assert.ok(b100 && b100.title && b50 && b50.title && b100.title !== b50.title, "Prüfungs-Badges müssen sich nach Prozent unterscheiden");
+
+  // 3. Replay-Limit, 1-Versuch-Regel & completeCategoryExam mit vollständigem Zustands-Restore
+  const st = getLex("state");
+  const origGetById = sb.document.getElementById;
+  const stubEls = new Map();
+  const backupProfile = JSON.stringify(st.profile);
+  const backupSettings = JSON.stringify(st.settings);
+  const backupExam = st.exam;
+  const backupEx = st.currentExercise;
+  const backupView = st.currentView;
+  try {
+    sb.document.getElementById = (id) => {
+      if (typeof id === "string" && id.startsWith("barCard_")) return null;
+      if (!stubEls.has(id)) {
+        const el = createStubElement();
+        el.id = id;
+        el.remove = () => {};
+        stubEls.set(id, el);
+      }
+      return stubEls.get(id);
+    };
+    st.profile.examHistory = [];
+    st.exam = {
+      active: true,
+      categoryKey: "interval",
+      levelId: "interval_l1",
+      levelNumber: 1,
+      feedbackMode: "immediate",
+      maxReplays: 2,
+      currentPromptPlayedOnce: false,
+      currentReplaysUsed: 0,
+      currentAnswered: false,
+      currentIdx: 0,
+      totalQuestions: 3,
+      plan: ["interval-melodic", "interval-harmonic", "interval-chords"],
+      difficultyPlan: null,
+      questions: [],
+      startedWallMs: Date.now() - 12000,
+      savedSettingsSnapshot: JSON.parse(backupSettings)
+    };
+
+    // Erstes Abspielen zählt nicht als Wiederholung; danach max. 2 Replays
+    assert.equal(sb.tryConsumeExamReplay(), true);
+    assert.equal(st.exam.currentPromptPlayedOnce, true);
+    assert.equal(st.exam.currentReplaysUsed, 0);
+    assert.equal(sb.tryConsumeExamReplay(), true);
+    assert.equal(st.exam.currentReplaysUsed, 1);
+    assert.equal(sb.tryConsumeExamReplay(), true);
+    assert.equal(st.exam.currentReplaysUsed, 2);
+    assert.equal(sb.tryConsumeExamReplay(), false, "3. Replay bei maxReplays=2 muss blockiert werden");
+
+    // Unbegrenzte Wiederholungen (maxReplays = 0)
+    st.exam.maxReplays = 0;
+    assert.equal(sb.tryConsumeExamReplay(), true);
+
+    // Frage 1: Richtig beantworten + 1-Versuch-Sperre prüfen
+    st.exam.maxReplays = 2;
+    st.settings.mode = "interval-melodic";
+    st.settings.intervalDifficulty = 1;
+    sb.generateExercise();
+    const ex1 = st.currentExercise;
+    assert.ok(ex1 && ex1.targetItem?.key, "Prüfungsfrage 1 muss generiert werden");
+    const snap1 = sb.buildExamChoiceSnapshot(ex1, ex1.targetItem.key);
+    assert.ok(snap1 && snap1.type === "interval-melodic" && snap1.targetKey === ex1.targetItem.key, "Snapshot für Intervall-Frage erwartet");
+
+    sb.handleExamChoiceAnswer(ex1, ex1.targetItem.key, null);
+    assert.equal(st.exam.currentAnswered, true);
+    assert.equal(st.exam.questions.length, 1);
+    assert.equal(st.exam.questions[0].status, "correct");
+    assert.equal(sb.tryConsumeExamReplay(), false, "Nach Antwort darf kein Replay mehr laufen");
+
+    // Zweiter Klick auf dieselbe Prüfungsfrage darf nichts doppelt werten
+    const wrong1 = ex1.choices.find(c => c !== ex1.targetItem.key);
+    sb.handleExamChoiceAnswer(ex1, wrong1, null);
+    assert.equal(st.exam.questions.length, 1, "1-Versuch-Regel: zweiter Klick ignoriert");
+
+    // Frage 2: Falsch beantworten
+    st.exam.currentIdx = 1;
+    st.exam.currentAnswered = false;
+    st.settings.mode = "interval-chords";
+    sb.generateExercise();
+    const ex2 = st.currentExercise;
+    const wrong2 = ex2.choices.find(c => c !== ex2.targetItem.key);
+    sb.handleExamChoiceAnswer(ex2, wrong2, null);
+    assert.equal(st.exam.questions.length, 2);
+    assert.equal(st.exam.questions[1].status, "wrong");
+    assert.equal(st.exam.questions[1].score, 0);
+
+    // Frage 3: Richtig beantworten (Cadence-Snapshot ebenfalls mitprüfen)
+    st.exam.currentIdx = 2;
+    st.exam.currentAnswered = false;
+    st.settings.mode = "cadence";
+    sb.generateExercise();
+    const ex3 = st.currentExercise;
+    const snap3 = sb.buildExamChoiceSnapshot(ex3, ex3.targetItem.key);
+    assert.ok(snap3 && snap3.type === "cadence" && Array.isArray(snap3.bars), "Cadence-Snapshot erwartet");
+    sb.handleExamChoiceAnswer(ex3, ex3.targetItem.key, null);
+    assert.equal(st.exam.questions.length, 3);
+
+    // Abschließen: 2 von 3 richtig = 67 %
+    sb.completeCategoryExam();
+    assert.equal(st.exam, null, "completeCategoryExam muss state.exam aufräumen");
+    assert.equal(st.profile.examHistory.length, 1, "Prüfung muss im Verlauf landen");
+    const entry = st.profile.examHistory[0];
+    assert.equal(entry.totalQuestions, 3);
+    assert.equal(entry.correctCount, 2);
+    assert.equal(entry.wrongCount, 1);
+    assert.equal(entry.percent, 67);
+    assert.equal(entry.moduleBreakdown.length, 3, "Alle 3 Modi müssen im Breakdown erscheinen");
+  } finally {
+    sb.document.getElementById = origGetById;
+    st.profile = JSON.parse(backupProfile);
+    Object.assign(st.settings, JSON.parse(backupSettings));
+    st.exam = backupExam;
+    st.currentExercise = backupEx;
+    st.currentView = backupView;
+    sb.clearActiveExamSession();
+  }
+});
+
+runTest("Antwort-Auswertung (playback.js): handleAnswer für Fehler, 2. Versuch, Erstversuch-Streak & Nur-Hören", () => {
+  const st = getLex("state");
+  const origGetById = sb.document.getElementById;
+  const stubEls = new Map();
+  const backupProfile = JSON.stringify(st.profile);
+  const backupSettings = JSON.stringify(st.settings);
+  const backupStreak = JSON.stringify(st.streakState || {});
+  const backupListenOnly = JSON.stringify(st.listenOnly || {});
+  const backupExam = st.exam;
+  try {
+    sb.document.getElementById = (id) => {
+      if (typeof id === "string" && id.startsWith("barCard_")) return null;
+      if (!stubEls.has(id)) {
+        const el = createStubElement();
+        el.id = id;
+        el.remove = () => {};
+        stubEls.set(id, el);
+      }
+      return stubEls.get(id);
+    };
+    st.exam = null;
+    st.listenOnly = { active: false, phase: "idle", token: 0 };
+    st.streakState = { count: 2, best: 2, milestone: 0 };
+    st.settings.mode = "interval-melodic";
+    st.settings.intervalDifficulty = 2;
+    st.settings.autoNextAfterCorrect = false;
+    st.settings.loop = false;
+    sb.clearSessionReviewMemory();
+
+    // 1. Erst falsch, dann richtig → Streak zurückgesetzt, kein Erstversuch-Kredit
+    sb.generateExercise();
+    const ex1 = st.currentExercise;
+    const wrongKey = ex1.choices.find(c => c !== ex1.targetItem.key);
+    assert.ok(wrongKey, "Falsche Auswahlmöglichkeit muss existieren");
+
+    sb.handleAnswer(wrongKey, null);
+    assert.equal(Boolean(ex1.isSolved), false, "Falsche Antwort darf Aufgabe nicht als gelöst markieren");
+    assert.equal(st.lastAnswerWasWrong, true);
+    assert.equal(st.wrongAnswerData?.target?.key, ex1.targetItem.key);
+    assert.equal(st.wrongAnswerData?.chosen?.key, wrongKey);
+    assert.equal(st.streakState.count, 0, "Falsche Antwort muss Streak auf 0 setzen");
+    assert.equal(sb.getExerciseFirstTryCredit(ex1), 0, "Nach Fehlversuch kein Erstversuch-Kredit");
+
+    sb.handleAnswer(ex1.targetItem.key, null);
+    assert.equal(ex1.isSolved, true, "Richtige Antwort im 2. Versuch löst die Aufgabe");
+    assert.equal(st.exerciseSolved, true);
+    assert.equal(st.streakState.count, 0, "2. Versuch darf Streak nicht erhöhen");
+
+    // 2. Neue Aufgabe direkt im 1. Versuch richtig → Streak steigt exakt 1× (Doppelklick-geschützt)
+    sb.generateExercise();
+    const ex2 = st.currentExercise;
+    sb.handleAnswer(ex2.targetItem.key, null);
+    assert.equal(ex2.isSolved, true);
+    assert.equal(st.streakState.count, 1, "Erstversuch richtig muss Streak auf 1 erhöhen");
+    sb.handleAnswer(ex2.targetItem.key, null);
+    assert.equal(st.streakState.count, 1, "Zweiter Klick auf gelöste Aufgabe darf Streak nicht doppelt zählen");
+
+    // 3. Nur-Hören-Modus löst Aufgabe ohne Streak oder Review-Speicher zu verändern
+    sb.generateExercise();
+    const ex3 = st.currentExercise;
+    st.listenOnly = { active: true, phase: "prompt", token: 42 };
+    sb.handleAnswer(ex3.targetItem.key, null, { fromListenOnly: true });
+    assert.equal(ex3.isSolved, true);
+    assert.equal(st.listenOnly.phase, "reveal");
+    assert.equal(st.streakState.count, 1, "Nur-Hören darf Streak nicht verändern");
+  } finally {
+    sb.document.getElementById = origGetById;
+    st.profile = JSON.parse(backupProfile);
+    Object.assign(st.settings, JSON.parse(backupSettings));
+    st.streakState = JSON.parse(backupStreak);
+    st.listenOnly = JSON.parse(backupListenOnly);
+    st.exam = backupExam;
+    sb.clearSessionReviewMemory();
+  }
+});
+
+// =====================================================
+// 13. WERKZEUGE & PITCH-CAPTURE (WARMUP, PITCH, METRONOM, CAPO, TEMPO)
+// =====================================================
+runTest("Einsingen (warmup.js): Presets, Tonart-Fortschreitung, Bass-Register & Restzeit", () => {
+  const presets = getLex("WARMUP_PRESETS");
+  const catalog = getLex("WARMUP_STEP_CATALOG");
+  assert.ok(Array.isArray(presets) && presets.length >= 4, "WARMUP_PRESETS müssen gefüllt sein");
+
+  for (const p of presets) {
+    const steps = sb.getWarmupStepsForPreset(p.id);
+    assert.ok(steps.length > 0, `Preset ${p.id} braucht Schritte`);
+    for (const s of steps) {
+      assert.ok(catalog[s.id], `Unbekannte Warmup-Schritt-ID "${s.id}" in Preset "${p.id}"`);
+      const dur = sb.getWarmupRoundDurationSec(s, 96);
+      assert.ok(Number.isFinite(dur) && dur > 0, `Runden-Dauer für ${s.id} muss > 0 sein`);
+      assert.ok(sb.getWarmupStepRoundCount(s) >= 1, `Rundenzahl für ${s.id} muss >= 1 sein`);
+    }
+  }
+
+  // Grundton-Berechnung inkl. Stimmlage, Offset, Transposition & Clamping (36..82)
+  const step = { keyOffsets: [0, 2, 4] };
+  const t0 = sb.getWarmupTonicMidi(step, 0, { voiceRange: "mixed", transposeShift: 0 });
+  const t2 = sb.getWarmupTonicMidi(step, 2, { voiceRange: "mixed", transposeShift: 0 });
+  assert.equal(t2 - t0, 4, "keyOffset[2] muss 4 Halbtöne über keyOffset[0] liegen");
+  assert.equal(sb.getWarmupTonicMidi(step, 0, { voiceRange: "low", transposeShift: -50 }), 36, "Untergrenze 36 (C2)");
+  assert.equal(sb.getWarmupTonicMidi(step, 0, { voiceRange: "high", transposeShift: 50 }), 82, "Obergrenze 82 (Bb5)");
+
+  // Tiefes Bass-Register für Atemführung immer in 36..47
+  for (const m of [24, 36, 48, 60, 71, 84]) {
+    const b = sb.getWarmupBreathBaseMidi(m);
+    assert.ok(b >= 36 && b <= 47, `Atem-Bass ${b} für MIDI ${m} außerhalb 36..47`);
+    assert.equal(b % 12, ((m % 12) + 12) % 12, "Tonklasse muss beim Oktavieren erhalten bleiben");
+  }
+
+  // Restzeit sinkt monoton & ist bei completed 0
+  const presetId = presets[0].id;
+  const remStart = sb.getWarmupRemainingSec({ presetId, bpm: 96, stepIndex: 0, keyOffsetIndex: 0, status: "running" });
+  const remMid = sb.getWarmupRemainingSec({ presetId, bpm: 96, stepIndex: 1, keyOffsetIndex: 0, status: "running" });
+  const remDone = sb.getWarmupRemainingSec({ presetId, bpm: 96, stepIndex: 0, keyOffsetIndex: 0, status: "completed" });
+  assert.ok(remStart > remMid && remMid > 0, `Restzeit muss sinken (Start=${remStart}, Mitte=${remMid})`);
+  assert.equal(remDone, 0);
+
+  // Enharmonik Dur vs. Moll
+  assert.equal(sb.getWarmupKeyNameFromMidi(60, "major").preferFlat, false);
+  assert.equal(sb.getWarmupKeyNameFromMidi(60, "minor").preferFlat, true);
+});
+
+runTest("Mikrofon-Pitch-Analyse (pitch-capture.js): Fehler-Mapping, Median-Sprung & Gate/Sinus-Erkennung", () => {
+  // 1. Fehler-Mapping
+  assert.equal(sb.mapPitchCaptureError({ name: "NotAllowedError" }), "denied");
+  assert.equal(sb.mapPitchCaptureError({ name: "SecurityError" }), "denied");
+  assert.equal(sb.mapPitchCaptureError({ code: "PERMISSION_DENIED" }), "denied");
+  assert.equal(sb.mapPitchCaptureError({ name: "NotFoundError" }), "notfound");
+  assert.equal(sb.mapPitchCaptureError({ name: "OverconstrainedError" }), "notfound");
+  assert.equal(sb.mapPitchCaptureError({ name: "AbortError" }), "failed");
+
+  // 2. Median-Filter glättet kleine Schwankungen, springt aber bei > 1,5 Halbtönen sofort
+  sb.resetPitchCaptureTracking();
+  assert.equal(sb.pushPitchCaptureMedian(60.0), 60.0);
+  assert.equal(sb.pushPitchCaptureMedian(60.8), 60.8);
+  assert.equal(sb.pushPitchCaptureMedian(60.1), 60.1, "Median aus [60.0, 60.8, 60.1] muss 60.1 sein");
+  assert.equal(sb.pushPitchCaptureMedian(67.0), 67.0, "Sprung > 1,5 Halbtöne muss Ring sofort zurücksetzen");
+
+  // 3. Gate, Floor-Freeze & synthetischer Sinuston (A4 = 440 Hz = MIDI 69)
+  sb.resetPitchCaptureTracking();
+  const frames = [];
+  sb.setPitchCaptureListener(f => frames.push(f));
+  try {
+    const sr = 48000;
+    const len = 4096;
+    const silence = new Float32Array(len);
+
+    // Eingefrorenes Grundrauschen bewegt sich bei Stille nicht
+    sb.setPitchCaptureFloorFrozen(true);
+    const floorBefore = sb.getPitchCaptureFloorDb();
+    sb.analyzePitchCaptureBuffer(silence, sr);
+    assert.equal(sb.getPitchCaptureFloorDb(), floorBefore, "Eingefrorenes Grundrauschen darf sich nicht ändern");
+    assert.equal(frames[frames.length - 1].voiced, false, "Stille darf nicht als voiced erkannt werden");
+
+    // Sauberer 440-Hz-Sinus öffnet Gate und erkennt MIDI 69
+    sb.setPitchCaptureFloorFrozen(false);
+    const sineA4 = new Float32Array(len);
+    for (let i = 0; i < len; i++) {
+      sineA4[i] = 0.25 * Math.sin(2 * Math.PI * 440 * i / sr);
+    }
+    sb.analyzePitchCaptureBuffer(sineA4, sr);
+    const voicedFrame = frames[frames.length - 1];
+    assert.equal(voicedFrame.voiced, true, "440-Hz-Sinus muss das Gate öffnen und erkannt werden");
+    assert.ok(Math.abs(voicedFrame.midi - 69) < 0.25, `MIDI ~69 erwartet, bekam ${voicedFrame.midi}`);
+    assert.ok(voicedFrame.clarity >= 0.8, `Hohe Clarity erwartet, bekam ${voicedFrame.clarity}`);
+
+    // Danach Stille schließt das Gate wieder
+    sb.analyzePitchCaptureBuffer(silence, sr);
+    assert.equal(frames[frames.length - 1].voiced, false, "Stille nach Ton muss Gate wieder schließen");
+  } finally {
+    sb.setPitchCaptureListener(null);
+    sb.setPitchCaptureFloorFrozen(false);
+    sb.resetPitchCaptureTracking();
+  }
+});
+
+runTest("Metronom (metronome.js): Beat-Zyklus, Tempo-Bezeichnungen & Tap-Tempo-Glättung", () => {
+  // 1. Beat-Zustandszyklus
+  assert.equal(sb.cycleMetronomeBeatState("normal"), "accent");
+  assert.equal(sb.cycleMetronomeBeatState("accent"), "muted");
+  assert.equal(sb.cycleMetronomeBeatState("muted"), "normal");
+
+  // 2. Tempo-Bezeichnungen über alle Bereiche
+  const st = getLex("state");
+  const prevLang = st.profile.language;
+  st.profile.language = "de";
+  try {
+    assert.ok(sb.getMetronomeTempoMarking(44).startsWith("Largo"));
+    assert.ok(sb.getMetronomeTempoMarking(60).startsWith("Adagio"));
+    assert.ok(sb.getMetronomeTempoMarking(80).startsWith("Andante"));
+    assert.ok(sb.getMetronomeTempoMarking(100).startsWith("Moderato"));
+    assert.ok(sb.getMetronomeTempoMarking(120).startsWith("Allegretto"));
+    assert.ok(sb.getMetronomeTempoMarking(150).startsWith("Allegro"));
+    assert.ok(sb.getMetronomeTempoMarking(180).startsWith("Vivace"));
+    assert.ok(sb.getMetronomeTempoMarking(210).startsWith("Presto"));
+  } finally {
+    st.profile.language = prevLang;
+  }
+
+  // 3. Tap-Tempo: erster Tap, Prellschutz, 120 BPM, Ausreißer-Trimming, Timeout & Ring-Limit
+  let r = sb.computeTapTempoFromHistory([], 1000);
+  assert.equal(r.bpm, null);
+  assert.equal(r.tapCount, 1);
+
+  const bounce = sb.computeTapTempoFromHistory(r.timestamps, 1050);
+  assert.equal(bounce.ignoredBounce, true, "Taps < 110 ms müssen als Preller ignoriert werden");
+  assert.equal(bounce.tapCount, 1);
+
+  r = sb.computeTapTempoFromHistory(r.timestamps, 1500);
+  assert.equal(r.bpm, 120, "500 ms Abstand muss exakt 120 BPM ergeben");
+
+  // Ausreißer-Bereinigung ab 4 Intervallen: [500, 300, 900, 500] → Min(300) & Max(900) raus → 500 ms = 120 BPM
+  const outlier = sb.computeTapTempoFromHistory([1000, 1500, 1800, 2700], 3200);
+  assert.equal(outlier.bpm, 120, `Ausreißer-Bereinigung muss 120 BPM liefern, bekam ${outlier.bpm}`);
+
+  // Lange Pause (> 2200 ms) setzt Historie zurück
+  const resetAfterPause = sb.computeTapTempoFromHistory([1000, 1500, 2000], 5000);
+  assert.equal(resetAfterPause.bpm, null);
+  assert.equal(resetAfterPause.tapCount, 1);
+
+  // Ring-Limit auf METRONOME_TAP_MAX_TIMESTAMPS (9)
+  let hist = [];
+  for (let i = 0; i < 12; i++) {
+    hist = sb.computeTapTempoFromHistory(hist, 1000 + i * 500).timestamps;
+  }
+  assert.equal(hist.length, getLex("METRONOME_TAP_MAX_TIMESTAMPS"));
+});
+
+runTest("Kapodaster (capo.js) & Tempo-Anzeige (tempo-display.js): Sanitization, Transposition & Entdecker-Standard", () => {
+  const st = getLex("state");
+  const origGetById = sb.document.getElementById;
+  const capoStub = createStubElement();
+  capoStub.id = "capoToolContent";
+  const backupCapo = st.capoState ? { ...st.capoState } : null;
+  const backupProfile = JSON.stringify(st.profile);
+  const backupExplorer = st.settings.explorerMode;
+  try {
+    sb.document.getElementById = (id) => (id === "capoToolContent" ? capoStub : origGetById(id));
+    // 1. Kapodaster-Zustand sanieren
+    st.capoState = { keyIdx: NaN, mode: "invalid", fret: NaN };
+    const clean = sb.getCapoState();
+    assert.equal(clean.keyIdx, 0);
+    assert.equal(clean.mode, "major");
+    assert.equal(clean.fret, 0);
+
+    // Kapo-Übersetzung beim Rendern: D-Dur (pc=2) mit Kapo Bund 2 → Greif-Tonart C-Dur (pc=0)
+    const nnsKeys = getLex("NNS_KEYS");
+    const dIdx = nnsKeys.findIndex(k => k.pc === 2);
+    assert.ok(dIdx >= 0, "D-Dur muss in NNS_KEYS existieren");
+    st.capoState = { keyIdx: dIdx, mode: "major", fret: 2 };
+    sb.renderCapoView();
+    assert.ok(capoStub.innerHTML.includes("C"), "Klingt in D + Kapo 2 muss Greif-Tonart C rendern");
+    assert.ok(capoStub.innerHTML.includes("= D"), "Kacheln müssen klingenden Akkord (= D) zeigen");
+
+    // 2. Tempo-Anzeige: BPM-Wortstufen, NBSP-Formatierung & Entdecker-Umschaltung
+    assert.equal(sb.getTempoWordStepForBpm(55), 0);
+    assert.equal(sb.getTempoWordStepForBpm(80), 1);
+    assert.equal(sb.getTempoWordStepForBpm(90), 2);
+    assert.equal(sb.getTempoWordStepForBpm(120), 2);
+    assert.equal(sb.getTempoWordStepForBpm(130), 3);
+    assert.equal(sb.getTempoWordStepForBpm(160), 4);
+    assert.equal(sb.formatTempoBpm(90), "90\u00A0BPM", "Zahl und BPM müssen geschütztes Leerzeichen nutzen");
+
+    st.profile.language = "de";
+    st.settings.explorerMode = false;
+    st.profile.tempoShowBpmManual = false;
+    assert.equal(sb.isTempoBpmDisplayEnabled(), true);
+    assert.equal(sb.formatTempoChipLabel(90), "90\u00A0BPM");
+
+    // Im Entdecker-Modus standardmäßig Worte statt BPM
+    st.settings.explorerMode = true;
+    assert.equal(sb.isTempoBpmDisplayEnabled(), false);
+    assert.equal(sb.formatTempoChipLabel(90), "Tempo: Mittel");
+
+    // Manuelle Überschreibung & Zurücksetzen auf Modus-Standard
+    sb.setTempoBpmDisplayPreference(true);
+    assert.equal(sb.isTempoBpmDisplayEnabled(), true);
+    assert.equal(sb.formatTempoChipLabel(90), "90\u00A0BPM");
+
+    sb.resetTempoBpmDisplayToModeDefault();
+    assert.equal(st.profile.tempoShowBpmManual, false);
+    assert.equal(sb.isTempoBpmDisplayEnabled(), false);
+  } finally {
+    sb.document.getElementById = origGetById;
+    st.capoState = backupCapo;
+    st.profile = JSON.parse(backupProfile);
+    st.settings.explorerMode = backupExplorer;
   }
 });
 

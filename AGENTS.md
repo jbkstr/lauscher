@@ -38,6 +38,7 @@ Diese Datei ist die gemeinsame Anleitung für alle KI-Assistenten (Claude lädt 
 1. `i18n/*.js` geändert → `python3 scripts/build-i18n.py`
 2. Web-Dateien geändert → `python3 scripts/build-sw.py` und `python3 scripts/build-mobile-bundle.py`
 3. `python3 scripts/check-project.py` (bei Textänderungen `--strict`) – prüft Dateien, JS-Syntax, globale Namens-Kollisionen, nicht deklarierte Namen & IDs, i18n-/Wissens-Parität, PWA, Logik-Tests ([scripts/run-tests.js](scripts/run-tests.js)), `i18n/dist/` und Bundle-Stand. Optionen: `--no-bundle`, `--no-tests`.
+   - **Wann die Logik-Tests laufen:** nicht nach jedem Zwischenschritt, sondern gezielt am Ende einer Aufgabe. Bei reinen CSS-/Theme-/Layout- oder reinen Text-/Übersetzungs-/Wissens-/Rechtsänderungen reicht `--no-tests` (bei Textänderungen trotzdem `--strict`). Bei Änderungen an JS-Logik (`js/*.js`, `audio.js`, `app.js`, `i18n.js`, `scripts/run-tests.js`) einmal vollständig (ohne `--no-tests`) vor Abschluss/Commit laufen lassen; vor jedem Release immer vollständig mit `--strict`.
 4. Im Browser prüfen (Konsole fehlerfrei; je nach Änderung Mobilbreite, dunkles Theme, weitere Sprache, RTL). Übungs-Layouts mit dem Smoke-Test (siehe „Testen“).
 5. **Immer, ohne Nachfrage:** `./scripts/sync-android.sh --no-open` **und** `./scripts/sync-ios.sh --no-open` (ändert nichts im Repo; die IDEs öffnet der Nutzer selbst).
 
