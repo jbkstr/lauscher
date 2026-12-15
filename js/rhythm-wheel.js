@@ -274,7 +274,7 @@ function buildRhythmWheelNotationSvg(figId) {
     const s1 = xs[0] + stemDx;
     const s3 = xs[2] + stemDx;
     return (
-      `<text x="${((s1 + s3) / 2).toFixed(1)}" y="8.8" text-anchor="middle" font-family="Andika, sans-serif" font-size="10.2" font-weight="700" font-style="italic" fill="var(--raccoon-dark)">3</text>` +
+      `<text x="${((s1 + s3) / 2).toFixed(1)}" y="8.8" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="10.2" font-weight="700" font-style="italic" fill="var(--raccoon-dark)">3</text>` +
       stem(xs[0], yT) + stem(xs[1], yT) + stem(xs[2], yT) +
       beam(s1 - 0.8, s3 + 0.8, yT) +
       noteHead(xs[0], 0) + noteHead(xs[1], 1) + noteHead(xs[2], 2)
@@ -429,7 +429,7 @@ function renderRhythmWheelSvg() {
           `<line x1="36.2" y1="27" x2="36.2" y2="5" stroke="var(--raccoon-dark)" stroke-width="2.1" stroke-linecap="round" />` +
           `<ellipse cx="31.5" cy="27.5" rx="5.5" ry="4" transform="rotate(-20 31.5 27.5)" fill="${_rwState.running ? "var(--sage-strong)" : "var(--raccoon-dark)"}" />` +
         `</g>` +
-        `<text x="${cx}" y="${cy + 22}" text-anchor="middle" font-family="Andika, system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="${_rwState.running ? "var(--sage-strong)" : "var(--raccoon-muted)"}">${escapeHtml(hubWord.toUpperCase())}</text>` +
+        `<text x="${cx}" y="${cy + 22}" text-anchor="middle" font-family="'Lauscher Sans', system-ui, sans-serif" font-size="9.5" font-weight="700" letter-spacing="0.05em" fill="${_rwState.running ? "var(--sage-strong)" : "var(--raccoon-muted)"}">${escapeHtml(hubWord.toUpperCase())}</text>` +
         beatDotsHtml +
       `</g>` +
     `</g>`
@@ -453,11 +453,11 @@ function renderRhythmWheelSvg() {
       `<g class="rw-node-hit" data-rw-node="${idx}" transform="translate(${(x - cardW / 2).toFixed(1)}, ${(y - cardH / 2).toFixed(1)})" role="button" tabindex="0" aria-pressed="${isActive ? "true" : "false"}" aria-label="${escapeHtml(figName)}: ${escapeHtml(label)}">` +
         `<g class="rw-node-inner">` +
           `<rect class="rw-node-bg" x="0" y="0" width="${cardW}" height="${cardH}" rx="15" fill="${fill}" stroke="${stroke}" stroke-width="${isActive ? "2.4" : isQueued ? "2" : "1.4"}" ${isQueued ? 'stroke-dasharray="5 3"' : ""} />` +
-          `<text x="${cardW / 2}" y="20" text-anchor="middle" font-family="Andika, system-ui, sans-serif" font-size="${fontSize}" font-weight="700" fill="${textFill}">${escapeHtml(label)}</text>` +
+          `<text x="${cardW / 2}" y="20" text-anchor="middle" font-family="'Lauscher Sans', system-ui, sans-serif" font-size="${fontSize}" font-weight="700" fill="${textFill}">${escapeHtml(label)}</text>` +
           `<g transform="translate(${(cardW - 68) / 2}, 27)">${buildRhythmWheelNotationSvg(fig.id)}</g>` +
           (_rwState.autoTour
             ? `<circle cx="11" cy="11" r="7" fill="${isActive ? "var(--sage-strong)" : "var(--surface-warm)"}" stroke="${isActive ? "var(--sage-strong)" : "var(--border-soft)"}" stroke-width="1" />` +
-              `<text x="11" y="14.2" text-anchor="middle" font-family="Andika, sans-serif" font-size="8.8" font-weight="700" fill="${isActive ? "var(--surface-white)" : "var(--raccoon-muted)"}">${idx + 1}</text>`
+              `<text x="11" y="14.2" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="8.8" font-weight="700" fill="${isActive ? "var(--surface-white)" : "var(--raccoon-muted)"}">${idx + 1}</text>`
             : "") +
         `</g>` +
       `</g>`

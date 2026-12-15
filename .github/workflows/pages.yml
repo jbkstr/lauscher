@@ -59,7 +59,7 @@ jobs:
           spec.loader.exec_module(mod)
 
           rels = list(mod.collect_assets(root))
-          for extra in ("sw.js", "fonts/Andika/OFL.txt"):
+          for extra in ("sw.js", "fonts/LauscherSans/OFL.txt"):
               if (root / extra).is_file() and extra not in rels:
                   rels.append(extra)
 

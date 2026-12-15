@@ -4282,13 +4282,13 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   // Core-Shell enthält Startdateien, aber KEINE großen Lazy-/Sample-/Sprach-Bundles
   assert.ok(precacheUrls.includes("./index.html"), "index.html muss im Core-Precache sein");
   assert.ok(precacheUrls.includes("./samples/mascot-bundle.js"), "Standard-Maskottchen muss im Core-Precache sein");
-  assert.ok(precacheUrls.includes("./fonts/Andika/Andika-Regular.ttf"), "Aktive Schrift Regular muss im Core-Precache sein");
+  assert.ok(precacheUrls.includes("./fonts/LauscherSans/LauscherSans-Regular.woff2"), "Aktive Schrift Regular muss im Core-Precache sein");
   for (const lazyRel of [
     "./samples/piano-bundle.js",
     "./samples/mascot-hd-bundle.js",
     "./samples/mascot-metal-bundle.js",
     "./knowledge-fr.js",
-    "./fonts/Andika/Andika-Italic.ttf"
+    "./fonts/LauscherSans/LauscherSans-Italic.woff2"
   ]) {
     assert.ok(!precacheUrls.includes(lazyRel), `${lazyRel} darf nicht im blockierenden Core-Precache liegen`);
     assert.ok(typeof runtimeKeys[lazyRel] === "string" && runtimeKeys[lazyRel].includes("?h="), `${lazyRel} muss im hash-versionierten Runtime-Cache stehen`);

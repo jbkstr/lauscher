@@ -1418,7 +1418,7 @@ function initWaveVisualizer(num, den) {
     });
 
     // Spur-Beschriftungen oben links in jeder Spur
-    ctx.font = "bold 11px Andika, -apple-system, sans-serif";
+    ctx.font = "bold 11px 'Lauscher Sans', -apple-system, sans-serif";
     ctx.fillStyle = palette.track1Label;
     ctx.fillText(tr("1. Grundton (2 lange Wellen)", "1. Root note (2 wave cycles)"), padLeft + 4, yTrack1 - 20);
 

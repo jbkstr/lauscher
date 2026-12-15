@@ -39,7 +39,14 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.`;
 
-const LAUSCHER_OFL_1_1_TEXT = `Copyright (c) 2004-2022 SIL International (http://www.sil.org/)
+const LAUSCHER_OFL_1_1_TEXT = `Lauscher Sans — Customized derivative for Lauscher (2026)
+Based on Andika 7.000 by SIL International (https://software.sil.org/andika/),
+licensed under the SIL Open Font License, Version 1.1.
+Reserved Font Names of the original typeface are not used in this modified version.
+
+Original copyright notice & full license text:
+
+Copyright (c) 2004-2025 SIL International (https://software.sil.org/andika/)
 with Reserved Font Names "Andika" and "SIL".
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -390,7 +397,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li>Urheber-, Marken- oder Lizenzhinweise zu entfernen oder zu verändern;</li>
   <li>veränderte Installationsdateien (APKs) oder abgeänderte Fassungen unter dem Namen „Lauscher“ zu verbreiten.</li>
 </ul>
-<p>Soweit einzelne Bestandteile von Lauscher unter freien Open-Source-Lizenzen stehen (z. B. verwendete Bibliotheken oder die Schriftart Andika), gelten für diese Bestandteile vorrangig deren jeweilige Lizenzbedingungen (einsehbar unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>).</p>
+<p>Soweit einzelne Bestandteile von Lauscher unter freien Open-Source-Lizenzen stehen (z. B. verwendete Bibliotheken oder die Schriftart Lauscher Sans auf Basis von Andika), gelten für diese Bestandteile vorrangig deren jeweilige Lizenzbedingungen (einsehbar unter <a href="https://jbkstr.github.io/lauscher/licenses.html" data-legal-nav="licenses">Lizenzen</a>).</p>
 
 <h3>4. Urheberrecht und Inhalte</h3>
 <p>Die Gestaltung, Texte, Übungslogik, Klang-Samples, Grafiken und das Maskottchen („Lauschebär“) sind urheberrechtlich geschützt, sofern sie nicht gesonderten Open-Source-Lizenzen unterliegen. Alle Rechte daran liegen bei mir bzw. den jeweiligen Rechteinhabern.</p>
@@ -466,7 +473,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li>remove or alter copyright, brand or license notices;</li>
   <li>distribute modified installation files (APKs) or altered builds under the name “Lauscher”.</li>
 </ul>
-<p>Where individual components of Lauscher are provided under open-source licenses (such as third-party libraries or the Andika font), their respective license terms take precedence for those components (see <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>).</p>
+<p>Where individual components of Lauscher are provided under open-source licenses (such as third-party libraries or the Lauscher Sans font derived from Andika), their respective license terms take precedence for those components (see <a href="https://jbkstr.github.io/lauscher/licenses.html?lang=en" data-legal-nav="licenses">Licenses</a>).</p>
 
 <h3>4. Copyright and content</h3>
 <p>The design, texts, exercise logic, audio samples, graphics and mascot (“Lauschebär”) are protected by copyright unless covered by separate open-source licenses. All rights remain with me or the respective rights holders.</p>
@@ -519,11 +526,11 @@ const LAUSCHER_LEGAL_DOCS = {
 <div class="legal-license-list">
   <article class="legal-license-card">
     <div class="legal-license-head">
-      <strong class="legal-license-name">Andika (Schriftart)</strong>
+      <strong class="legal-license-name">Lauscher Sans (Schriftart, abgeleitet von Andika 7.000)</strong>
       <span class="legal-license-badge">SIL OFL 1.1</span>
     </div>
-    <p class="legal-license-meta">App-Schriftart (Regular, Bold, Italic, Bold Italic) · Web &amp; Android-App</p>
-    <p class="legal-license-copy">Copyright © 2004–2022 SIL International (<a href="https://software.sil.org/andika/" target="_blank" rel="noopener">software.sil.org/<wbr>andika</a>), mit geschützten Schriftartnamen „Andika“ und „SIL“.</p>
+    <p class="legal-license-meta">App-Schriftart (Regular, Medium, SemiBold, Bold + Kursiv, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Abgeleitet von Andika 7.000, Copyright © 2004–2025 SIL International (<a href="https://software.sil.org/andika/" target="_blank" rel="noopener">software.sil.org/<wbr>andika</a>), mit geschützten Schriftartnamen „Andika“ und „SIL“ (in dieser angepassten Fassung nicht verwendet). <strong>Bearbeitet:</strong> Für Lauscher wurden ausgewählte Zeichenvarianten fest aktiviert, das Auflösungszeichen ♮ ergänzt, die Zeilenmetriken optisch zentriert und die Schnitte als WOFF2 komprimiert.</p>
     <details class="legal-license-details">
       <summary>Vollständigen Lizenztext anzeigen (SIL OFL 1.1)</summary>
       <div class="legal-license-text">${LAUSCHER_OFL_1_1_TEXT}</div>
@@ -597,11 +604,11 @@ ${LAUSCHER_MIT_BODY}</div>
 <div class="legal-license-list">
   <article class="legal-license-card">
     <div class="legal-license-head">
-      <strong class="legal-license-name">Andika (Font)</strong>
+      <strong class="legal-license-name">Lauscher Sans (Font, derived from Andika 7.000)</strong>
       <span class="legal-license-badge">SIL OFL 1.1</span>
     </div>
-    <p class="legal-license-meta">App typeface (Regular, Bold, Italic, Bold Italic) · Web &amp; Android app</p>
-    <p class="legal-license-copy">Copyright © 2004–2022 SIL International (<a href="https://software.sil.org/andika/" target="_blank" rel="noopener">software.sil.org/<wbr>andika</a>), with Reserved Font Names “Andika” and “SIL”.</p>
+    <p class="legal-license-meta">App typeface (Regular, Medium, SemiBold, Bold + Italic, WOFF2) · Web, Android &amp; iOS</p>
+    <p class="legal-license-copy">Derived from Andika 7.000, Copyright © 2004–2025 SIL International (<a href="https://software.sil.org/andika/" target="_blank" rel="noopener">software.sil.org/<wbr>andika</a>), with Reserved Font Names “Andika” and “SIL” (not used in this modified version). <strong>Modified:</strong> for Lauscher, selected stylistic alternates were baked in as defaults, the musical natural sign ♮ was added, vertical metrics were optically centered and weights were subsetted and compressed as WOFF2.</p>
     <details class="legal-license-details">
       <summary>Show full license text (SIL OFL 1.1)</summary>
       <div class="legal-license-text">${LAUSCHER_OFL_1_1_TEXT}</div>

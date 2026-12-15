@@ -676,14 +676,14 @@ function buildSoundstageVisualSVG(ex) {
           <line x1="${cx}" y1="${cy}" x2="${pos.x}" y2="${pos.y}" class="ss-target-ray" stroke="${meta.colorHex}" />
           <g class="ss-marker is-target">
             <circle cx="${pos.x}" cy="${pos.y}" r="13" fill="${meta.colorHex}" />
-            <text x="${pos.x}" y="${pos.y + 3.8}" text-anchor="middle" font-family="Andika, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">${escapeHtml(meta.abbr)}</text>
+            <text x="${pos.x}" y="${pos.y + 3.8}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">${escapeHtml(meta.abbr)}</text>
           </g>
         `;
       } else {
         markersSvg += `
           <g class="ss-marker is-context">
             <circle cx="${pos.x}" cy="${pos.y}" r="9.5" fill="var(--surface-white)" stroke="${meta.colorHex}" stroke-width="1.8" />
-            <text x="${pos.x}" y="${pos.y + 3.1}" text-anchor="middle" font-family="Andika, sans-serif" font-size="7.8" font-weight="700" fill="var(--raccoon-dark)">${escapeHtml(meta.abbr)}</text>
+            <text x="${pos.x}" y="${pos.y + 3.1}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="7.8" font-weight="700" fill="var(--raccoon-dark)">${escapeHtml(meta.abbr)}</text>
           </g>
         `;
       }
@@ -707,7 +707,7 @@ function buildSoundstageVisualSVG(ex) {
       <line x1="${cx}" y1="${cy}" x2="${pos.x}" y2="${pos.y}" class="ss-live-ray" />
       <g class="ss-marker is-live">
         <circle cx="${pos.x}" cy="${pos.y}" r="12.5" fill="${meta.colorHex}" />
-        <text x="${pos.x}" y="${pos.y + 3.6}" text-anchor="middle" font-family="Andika, sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">${escapeHtml(meta.abbr)}</text>
+        <text x="${pos.x}" y="${pos.y + 3.6}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">${escapeHtml(meta.abbr)}</text>
       </g>
     `;
   } else if (ex.level === 4) {
@@ -722,7 +722,7 @@ function buildSoundstageVisualSVG(ex) {
       markersSvg += `
         <g class="ss-marker is-live">
           <circle cx="${pos.x}" cy="${pos.y}" r="11" fill="${meta.colorHex}" />
-          <text x="${pos.x}" y="${pos.y + 3.4}" text-anchor="middle" font-family="Andika, sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF">${escapeHtml(meta.abbr)}</text>
+          <text x="${pos.x}" y="${pos.y + 3.4}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="8.6" font-weight="700" fill="#FFFFFF">${escapeHtml(meta.abbr)}</text>
         </g>
       `;
     });
@@ -732,7 +732,7 @@ function buildSoundstageVisualSVG(ex) {
     markersSvg += `
       <g class="ss-marker is-mystery">
         <circle cx="${cx}" cy="${cy - 54}" r="14" fill="var(--surface-white)" stroke="${meta.colorHex}" stroke-width="2" stroke-dasharray="3 2.5" />
-        <text x="${cx}" y="${cy - 49.5}" text-anchor="middle" font-family="Andika, sans-serif" font-size="11.5" font-weight="700" fill="${meta.colorHex}">?</text>
+        <text x="${cx}" y="${cy - 49.5}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" fill="${meta.colorHex}">?</text>
       </g>
     `;
   }
@@ -744,9 +744,9 @@ function buildSoundstageVisualSVG(ex) {
       <path d="M ${cx - innerR} ${cy} A ${innerR} ${innerR} 0 0 1 ${cx + innerR} ${cy}" class="ss-arc" />
       <line x1="${cx - outerR - 8}" y1="${cy}" x2="${cx + outerR + 8}" y2="${cy}" class="ss-baseline" />
       ${spokes}
-      <text x="${cx - outerR - 14}" y="${cy + 3.5}" text-anchor="end" font-family="Andika, sans-serif" font-size="10" font-weight="700" class="ss-axis-label">L</text>
-      <text x="${cx}" y="${cy - outerR - 6}" text-anchor="middle" font-family="Andika, sans-serif" font-size="9.5" font-weight="700" class="ss-axis-label">C</text>
-      <text x="${cx + outerR + 14}" y="${cy + 3.5}" text-anchor="start" font-family="Andika, sans-serif" font-size="10" font-weight="700" class="ss-axis-label">R</text>
+      <text x="${cx - outerR - 14}" y="${cy + 3.5}" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700" class="ss-axis-label">L</text>
+      <text x="${cx}" y="${cy - outerR - 6}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700" class="ss-axis-label">C</text>
+      <text x="${cx + outerR + 14}" y="${cy + 3.5}" text-anchor="start" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700" class="ss-axis-label">R</text>
       <circle cx="${cx}" cy="${cy}" r="5.5" class="ss-listener-dot" />
       ${markersSvg}
     </svg>

@@ -2,6 +2,15 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.46.0-beta (Build 64) – 2026-12-15
+
+**Added**
+- **Custom “Lauscher Sans” typeface**: tailored SIL-OFL derivative of Andika 7.000 built specifically for Lauscher – keeping its warm, friendly charm while feeling calmer and more grown-up thanks to double-story *a* and *g*, barless *I* paired with a curved-tail *l*, cleaner numerals (*1, 4, 6, 9*), four true weights (Regular, Medium, SemiBold, Bold + Italics) for a clearer typographic hierarchy, a matching musical natural sign (`♮`), natively centered vertical metrics across browsers including Safari/iOS, and compact WOFF2 files (70% smaller despite twice as many font styles).
+
+**Improved**
+- **More reliable iOS audio & microphone sessions**: switches the Web Audio Session API cleanly between `playback` and `play-and-record` so listening exercises and microphone tools work smoothly on iOS.
+- **Cleaner iOS home-screen top edge**: suppresses WebKit’s scroll-edge blur at the top of the screen when installed as a PWA.
+
 ## 0.45.1-beta (Build 63) – 2026-12-14
 
 **Improved**

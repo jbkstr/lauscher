@@ -2113,7 +2113,7 @@ function generateRhythmGrooveExercise() {
  * - Stufe 5: Nicht C-Dur (neu nach jeder Antwort), 1 Oktave
  * - Stufe 6: Nicht C-Dur (neu nach jeder Antwort), mehrere Oktaven
  */
-// Kreispfeil („nochmal/neu/wechseln“) als Linien-Icon. Das Zeichen „↻“ fehlt in der App-Schrift Andika
+// Kreispfeil („nochmal/neu/wechseln“) als Linien-Icon. Das Zeichen „↻“ fehlt in der App-Schrift Lauscher Sans
 // und erschien auf Mobilgeräten/in der App als fremdes Emoji-/Systemsymbol.
 const REFRESH_ICON_SVG = '<svg class="inline-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.35-5.66"/><path d="M20 4.5v4.6h-4.6"/></svg>';
 

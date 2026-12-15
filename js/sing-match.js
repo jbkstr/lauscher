@@ -798,7 +798,7 @@ function drawSingMatchTrace() {
   g.globalAlpha = 1;
 
   // Zielband (erst nach dem Versuch bzw. als Hilfe nach einem Fehlversuch)
-  g.font = "700 10px Andika, sans-serif";
+  g.font = "700 10px 'Lauscher Sans', sans-serif";
   g.textBaseline = "middle";
   if (revealTarget) {
     const tol = SING_MATCH_CONFIG.hitToleranceSemis;

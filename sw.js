@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.45.1-beta-b63-b7b4140ba585";
+const CACHE_NAME = "lauscher-0.46.0-beta-b64-f4194e43e2f4";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -76,9 +76,10 @@ const PRECACHE_URLS = [
   "./js/homework.js",
   "./js/explorer.js",
   "./js/knowledge-bridge.js",
-  "./fonts/Andika/Andika-Bold.ttf",
-  "./fonts/Andika/Andika-BoldItalic.ttf",
-  "./fonts/Andika/Andika-Regular.ttf",
+  "./fonts/LauscherSans/LauscherSans-Bold.woff2",
+  "./fonts/LauscherSans/LauscherSans-Medium.woff2",
+  "./fonts/LauscherSans/LauscherSans-Regular.woff2",
+  "./fonts/LauscherSans/LauscherSans-SemiBold.woff2",
   "./icons/app-icon.jpg",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",
@@ -105,15 +106,18 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=2a89b11e2fb6",
   "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=74ae593979ef",
   "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=91e4469666b6",
-  "./knowledge-fr.js": "./knowledge-fr.js?h=c23d3ef6c7a0",
-  "./knowledge-es.js": "./knowledge-es.js?h=fe6217f40eb9",
-  "./knowledge-it.js": "./knowledge-it.js?h=4645ca216ce2",
-  "./knowledge-pl.js": "./knowledge-pl.js?h=2253b70cd7bb",
-  "./knowledge-tr.js": "./knowledge-tr.js?h=efaf0d33cf34",
-  "./knowledge-uk.js": "./knowledge-uk.js?h=713522ef4a0d",
-  "./knowledge-ur.js": "./knowledge-ur.js?h=2cb6cccf2cc7",
-  "./knowledge-ar.js": "./knowledge-ar.js?h=0fac3bf5d599",
-  "./fonts/Andika/Andika-Italic.ttf": "./fonts/Andika/Andika-Italic.ttf?h=185e027baa8d"
+  "./knowledge-fr.js": "./knowledge-fr.js?h=bc5f402b0edf",
+  "./knowledge-es.js": "./knowledge-es.js?h=da782b6e9a2b",
+  "./knowledge-it.js": "./knowledge-it.js?h=a8f927756e49",
+  "./knowledge-pl.js": "./knowledge-pl.js?h=bcb7bc680b2d",
+  "./knowledge-tr.js": "./knowledge-tr.js?h=ea2ab3fc7d91",
+  "./knowledge-uk.js": "./knowledge-uk.js?h=d4acb86c27b0",
+  "./knowledge-ur.js": "./knowledge-ur.js?h=aead511d6776",
+  "./knowledge-ar.js": "./knowledge-ar.js?h=f7874e91d2be",
+  "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=e5b8a1a27b63",
+  "./fonts/LauscherSans/LauscherSans-Italic.woff2": "./fonts/LauscherSans/LauscherSans-Italic.woff2?h=6356e3326010",
+  "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=6a87c70beb95",
+  "./fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2": "./fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2?h=e2ffe45f7f7b"
 };
 
 const RUNTIME_KEY_BY_HREF = new Map(

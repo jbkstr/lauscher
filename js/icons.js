@@ -12,7 +12,7 @@
  *
  * Stilregeln: 24er-Raster, Motiv in 20 × 20, Strich 2 (Hilfslinien 1,2 bei 55 %), runde Enden,
  * Notenköpfe gefüllte Ellipse 5,4 × 4 bei −20°. Keine Unicode-Zeichen als Icon; Schrift nur,
- * wo das Zeichen selbst der Inhalt ist (Taktart) – dann Andika Bold.
+ * wo das Zeichen selbst der Inhalt ist (Taktart) – dann Lauscher Sans.
  *
  * Statisches Markup in index.html nutzt <svg data-icon="id"></svg>; hydrateLauscherIcons() füllt es
  * beim Laden. JS-Markup ruft getLauscherIconSVG(id) auf.
@@ -37,7 +37,7 @@ const LAUSCHER_ICON_PATHS = (() => {
     return s;
   };
   const glyph = (t, y) =>
-    `<text x="12" y="${y}" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="11" fill="currentColor" stroke="none">${t}</text>`;
+    `<text x="12" y="${y}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="11" fill="currentColor" stroke="none">${t}</text>`;
 
   const p = {
     /* ---------- Kategorien (Was?) ---------- */
@@ -76,7 +76,7 @@ const LAUSCHER_ICON_PATHS = (() => {
     "type-sine": `<path d="M2.5 12c1.6-5.8 4.7-5.8 6.3 0s4.7 5.8 6.3 0 4.7-5.8 6.4 0"/>`,
     "type-eq": `<path d="M2.5 18H6.3C8.6 18 9.4 6 12 6s3.4 12 5.7 12H21.5"/><path d="M2.5 21.2H21.5" stroke-width="1.2" opacity=".55"/>`,
     "type-symbols": `<path d="M5 10.5C6.5 4.8 17.5 4.8 19 10.5" stroke-width="1.9"/>` + dot(12, 9.2, 1.35) +
-      `<text x="12" y="20.5" text-anchor="middle" font-family="Andika, sans-serif" font-size="11.5" font-weight="700" font-style="italic" fill="currentColor" stroke="none">mf</text>`,
+      `<text x="12" y="20.5" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" font-style="italic" fill="currentColor" stroke="none">mf</text>`,
     "type-stereo": `<path d="M2.5 9.8H5L8 7.3V16.7L5 14.2H2.5Z M21.5 9.8H19L16 7.3V16.7L19 14.2H21.5Z" stroke-width="1.7"/>` + dot(10.6, 12, 2.2),
 
     /* ---------- Aufgabentypen: Tätigkeiten ---------- */

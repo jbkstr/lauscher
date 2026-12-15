@@ -781,7 +781,7 @@ function buildTunerGauge() {
   }
   [[-50, "−50"], [0, "0"], [50, "+50"]].forEach(([c, lbl]) => {
     const [tx, ty] = polar((c / TUNER_CENTS_RANGE) * TUNER_GAUGE_DEG, 116);
-    html += `<text class="tuner-tick-label" x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle" font-family="Andika, sans-serif">${lbl}</text>`;
+    html += `<text class="tuner-tick-label" x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif">${lbl}</text>`;
   });
   ticks.innerHTML = html;
   _tuner.gaugeBuilt = true;
@@ -954,7 +954,7 @@ function drawTunerStrobe(dtSec) {
   // Dezente ♭ / ♯ Orientierung links & rechts
   g.globalAlpha = 0.65;
   g.fillStyle = col.muted;
-  g.font = `700 ${Math.round(12 * dpr)}px Andika, sans-serif`;
+  g.font = `700 ${Math.round(12 * dpr)}px 'Lauscher Sans', sans-serif`;
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText("♭", 11 * dpr, h * 0.5);
@@ -988,7 +988,7 @@ function drawTunerSpectrum(detectFreq, targetFreq, inTune) {
   const plotH = h - labelH;
 
   // Raster: Saiten bzw. alle C
-  g.font = `700 ${Math.round(9.5 * dpr)}px Andika, sans-serif`;
+  g.font = `700 ${Math.round(9.5 * dpr)}px 'Lauscher Sans', sans-serif`;
   g.textAlign = "center";
   g.textBaseline = "bottom";
   const strings = getTunerStrings(prefs);

@@ -503,7 +503,7 @@ function buildMelodyStaffSVG(ex) {
   ).join("");
   const sigRight = sigItems.length ? sigStartX + (sigItems.length - 1) * sigPitch + 8 : startX + 40;
   const timeX = sigRight + 11;
-  const timeHtml = `<g class="melody-time-sig" font-family="Andika, sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="currentColor">
+  const timeHtml = `<g class="melody-time-sig" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="currentColor">
       <text x="${timeX}" y="83.5">${escapeHtml(meterTop || "4")}</text>
       <text x="${timeX}" y="107.5">${escapeHtml(meterBottom || "4")}</text>
     </g>`;
@@ -598,7 +598,7 @@ function buildMelodyStaffSVG(ex) {
     inkMaxY = Math.max(inkMaxY, glyph.maxY);
     let extra = beamHtml;
     if (it.view.tone === "current") {
-      extra += `<text class="melody-staff-question" x="${it.x.toFixed(1)}" y="${Math.min(52, glyph.minY - 6).toFixed(1)}" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="16" fill="currentColor">?</text>`;
+      extra += `<text class="melody-staff-question" x="${it.x.toFixed(1)}" y="${Math.min(52, glyph.minY - 6).toFixed(1)}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="16" fill="currentColor">?</text>`;
       inkMinY = Math.min(inkMinY, Math.min(52, glyph.minY - 6) - 14);
     }
     if (it.view.label) {
@@ -613,7 +613,7 @@ function buildMelodyStaffSVG(ex) {
 
   // Silben unter den Noten auf einer gemeinsamen Grundlinie
   const labelsHtml = labelEntries.map(l =>
-    `<text class="melody-staff-label is-${l.tone}" x="${l.x.toFixed(1)}" y="${labelBaseline.toFixed(1)}" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="11">${escapeHtml(l.text)}</text>`
+    `<text class="melody-staff-label is-${l.tone}" x="${l.x.toFixed(1)}" y="${labelBaseline.toFixed(1)}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="11">${escapeHtml(l.text)}</text>`
   ).join("");
   if (labelEntries.length) inkMaxY = Math.max(inkMaxY, labelBaseline + 3);
 

@@ -35,17 +35,17 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
         <path d="M20 30 H62 V46 H104 V62 H146 V78 H188 V94 H242"
               fill="none" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round"/>
         <circle cx="42" cy="22" r="10.5" fill="var(--raccoon-dark)"/>
-        <text x="42" y="25.5" text-anchor="middle" fill="var(--btn-primary-fg)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">1</text>
+        <text x="42" y="25.5" text-anchor="middle" fill="var(--btn-primary-fg)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">1</text>
         ${(isOverview || stepHighlight) ? `
           <path d="M52 26 Q72 28 84 36" fill="none" stroke="var(--peach-strong)" stroke-width="${stepHighlight ? 3.4 : 2.5}" stroke-dasharray="${stepHighlight ? "none" : "4 3"}" stroke-linecap="round"/>
           <circle cx="88" cy="40" r="${stepHighlight ? 10.5 : 8}" fill="${stepHighlight ? "var(--peach-strong)" : "var(--peach)"}" stroke="var(--peach-strong)" stroke-width="2"/>
-          <text x="${stepHighlight ? 162 : 112}" y="${stepHighlight ? 44 : 28}" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="${stepHighlight ? 11.5 : 9.8}" font-weight="700">${stepHighlight ? lblDownNear : lblNear}</text>
+          <text x="${stepHighlight ? 162 : 112}" y="${stepHighlight ? 44 : 28}" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${stepHighlight ? 11.5 : 9.8}" font-weight="700">${stepHighlight ? lblDownNear : lblNear}</text>
         ` : ""}
         ${(isOverview || jumpHighlight) ? `
           <path d="M50 30 Q124 88 202 86" fill="none" stroke="var(--sage-strong)" stroke-width="${jumpHighlight ? 3.5 : 2.8}" stroke-linecap="round"/>
           <circle cx="212" cy="86" r="10.5" fill="var(--sage-strong)"/>
-          <text x="212" y="89.5" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">2</text>
-          <text x="${jumpHighlight ? 132 : 212}" y="${jumpHighlight ? 112 : 112}" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="${jumpHighlight ? 11.5 : 10}" font-weight="700">${jumpHighlight ? lblDownFar : lblFar}</text>
+          <text x="212" y="89.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
+          <text x="${jumpHighlight ? 132 : 212}" y="${jumpHighlight ? 112 : 112}" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${jumpHighlight ? 11.5 : 10}" font-weight="700">${jumpHighlight ? lblDownFar : lblFar}</text>
         ` : ""}
       </svg>
     `;
@@ -65,7 +65,7 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
           <circle cx="72" cy="76" r="10" fill="var(--raccoon-dark)"/>
           <circle cx="72" cy="52" r="10" fill="var(--peach-strong)"/>
           <path d="M52 64 Q44 64 52 64 M92 56 Q100 64 92 72 M52 56 Q44 64 52 72" fill="none" stroke="var(--peach-strong)" stroke-width="2" stroke-linecap="round"/>
-          <text x="72" y="114" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="10" font-weight="700">${lblTight}</text>
+          <text x="72" y="114" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${lblTight}</text>
         </g>
         <!-- Rechts: Weiter Zusammenklang (Quinte) -->
         <g opacity="${stepHighlight ? 0.28 : 1}">
@@ -74,9 +74,9 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
           <circle cx="192" cy="84" r="10" fill="var(--raccoon-dark)"/>
           <circle cx="192" cy="34" r="10" fill="var(--sage-strong)"/>
           <path d="M170 48 Q162 59 170 70 M214 48 Q222 59 214 70" fill="none" stroke="var(--sage-strong)" stroke-width="2" stroke-linecap="round"/>
-          <text x="192" y="114" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="10" font-weight="700">${lblOpen}</text>
+          <text x="192" y="114" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${lblOpen}</text>
         </g>
-        <text x="132" y="12" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="9" font-weight="700">${lblTogether}</text>
+        <text x="132" y="12" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${lblTogether}</text>
       </svg>
     `;
   }
@@ -88,17 +88,17 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
       <svg class="ex-lens-svg" viewBox="0 0 264 124" role="img" aria-hidden="true" dir="ltr">
         <!-- Liegendes Grundton-Band -->
         <rect x="18" y="84" width="228" height="24" rx="12" fill="var(--lilac-soft)" stroke="var(--lilac-strong)" stroke-width="1.6"/>
-        <text x="132" y="99.5" text-anchor="middle" fill="var(--lilac-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblPad}</text>
+        <text x="132" y="99.5" text-anchor="middle" fill="var(--lilac-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblPad}</text>
         ${(isOverview || stepHighlight) ? `
           <line x1="82" y1="62" x2="82" y2="84" stroke="var(--peach-strong)" stroke-width="2.4" stroke-dasharray="3 3"/>
           <circle cx="82" cy="58" r="${stepHighlight ? 11 : 9}" fill="${stepHighlight ? "var(--peach-strong)" : "var(--peach)"}" stroke="var(--peach-strong)" stroke-width="2"/>
-          <text x="82" y="40" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="10" font-weight="700">${stepHighlight ? lblStepCap : lblNear}</text>
+          <text x="82" y="40" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${stepHighlight ? lblStepCap : lblNear}</text>
         ` : ""}
         ${(isOverview || jumpHighlight) ? `
           <line x1="184" y1="26" x2="184" y2="84" stroke="var(--sage-strong)" stroke-width="2.6" stroke-dasharray="4 3"/>
           <circle cx="184" cy="24" r="11" fill="var(--sage-strong)"/>
-          <text x="184" y="27.5" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">2</text>
-          <text x="184" y="54" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="10" font-weight="700">${jumpHighlight ? lblJumpCap : lblFar}</text>
+          <text x="184" y="27.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
+          <text x="184" y="54" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${jumpHighlight ? lblJumpCap : lblFar}</text>
         ` : ""}
       </svg>
     `;
@@ -110,17 +110,17 @@ function buildTutorialStairSvg(activeKind = "overview", variant = "up") {
       <path d="M20 98 H62 V82 H104 V66 H146 V50 H188 V34 H242"
             fill="none" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round"/>
       <circle cx="42" cy="90" r="10.5" fill="var(--raccoon-dark)"/>
-      <text x="42" y="93.5" text-anchor="middle" fill="var(--btn-primary-fg)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">1</text>
+      <text x="42" y="93.5" text-anchor="middle" fill="var(--btn-primary-fg)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">1</text>
       ${(isOverview || stepHighlight) ? `
         <path d="M51 82 Q68 62 82 73" fill="none" stroke="var(--peach-strong)" stroke-width="${stepHighlight ? 3.4 : 2.5}" stroke-dasharray="${stepHighlight ? "none" : "4 3"}" stroke-linecap="round"/>
         <circle cx="88" cy="74" r="${stepHighlight ? 10.5 : 8}" fill="${stepHighlight ? "var(--peach-strong)" : "var(--peach)"}" stroke="var(--peach-strong)" stroke-width="2"/>
-        <text x="${stepHighlight ? 156 : 88}" y="${stepHighlight ? 78 : 112}" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="${stepHighlight ? 11.5 : 10}" font-weight="700">${stepHighlight ? lblStepCap : lblNear}</text>
+        <text x="${stepHighlight ? 156 : 88}" y="${stepHighlight ? 78 : 112}" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${stepHighlight ? 11.5 : 10}" font-weight="700">${stepHighlight ? lblStepCap : lblNear}</text>
       ` : ""}
       ${(isOverview || jumpHighlight) ? `
         <path d="M50 80 Q124 12 202 26" fill="none" stroke="var(--sage-strong)" stroke-width="${jumpHighlight ? 3.5 : 2.8}" stroke-linecap="round"/>
         <circle cx="212" cy="26" r="10.5" fill="var(--sage-strong)"/>
-        <text x="212" y="29.5" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">2</text>
-        <text x="${jumpHighlight ? 136 : 212}" y="${jumpHighlight ? 70 : 51}" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="${jumpHighlight ? 11.5 : 10}" font-weight="700">${jumpHighlight ? lblJumpCap : lblFar}</text>
+        <text x="212" y="29.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
+        <text x="${jumpHighlight ? 136 : 212}" y="${jumpHighlight ? 70 : 51}" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="${jumpHighlight ? 11.5 : 10}" font-weight="700">${jumpHighlight ? lblJumpCap : lblFar}</text>
       ` : ""}
     </svg>
   `;
@@ -149,29 +149,29 @@ function buildTutorialJourneySvg(activeKind = "overview", isMinor = false) {
       <rect x="10" y="54" width="48" height="38" rx="10"
             fill="${(tripHi || tensionHi || fullHi) ? "var(--sage-strong)" : "var(--sage-soft)"}"
             stroke="var(--sage-strong)" stroke-width="2"/>
-      <text x="34" y="72" text-anchor="middle" fill="${(tripHi || tensionHi || fullHi) ? "#FFFFFF" : "var(--sage-strong)"}" font-family="Andika, sans-serif" font-size="13" font-weight="700">${s1}</text>
-      <text x="34" y="85" text-anchor="middle" fill="${(tripHi || tensionHi || fullHi) ? "#FFFFFF" : "var(--raccoon-mid)"}" font-family="Andika, sans-serif" font-size="8.2" font-weight="700">${lblHome}</text>
+      <text x="34" y="72" text-anchor="middle" fill="${(tripHi || tensionHi || fullHi) ? "#FFFFFF" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700">${s1}</text>
+      <text x="34" y="85" text-anchor="middle" fill="${(tripHi || tensionHi || fullHi) ? "#FFFFFF" : "var(--raccoon-mid)"}" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700">${lblHome}</text>
 
       <!-- Takt 2: Ausflug (IV / iv) -->
       <rect x="82" y="24" width="50" height="38" rx="10"
             fill="${(tripHi || fullHi) ? "var(--lilac-strong)" : "var(--lilac-soft)"}"
             stroke="var(--lilac-strong)" stroke-width="${(tripHi || fullHi) ? 2.2 : 1.4}" opacity="${tensionHi ? 0.35 : 1}"/>
-      <text x="107" y="42" text-anchor="middle" fill="${(tripHi || fullHi) ? "#FFFFFF" : "var(--lilac-strong)"}" font-family="Andika, sans-serif" font-size="12.5" font-weight="700">${s4}</text>
-      <text x="107" y="55" text-anchor="middle" fill="${(tripHi || fullHi) ? "#FFFFFF" : "var(--lilac-strong)"}" font-family="Andika, sans-serif" font-size="8.2" font-weight="700">${lblTrip}</text>
+      <text x="107" y="42" text-anchor="middle" fill="${(tripHi || fullHi) ? "#FFFFFF" : "var(--lilac-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="12.5" font-weight="700">${s4}</text>
+      <text x="107" y="55" text-anchor="middle" fill="${(tripHi || fullHi) ? "#FFFFFF" : "var(--lilac-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700">${lblTrip}</text>
 
       <!-- Takt 3: Spannung (V) -->
       <rect x="148" y="22" width="52" height="38" rx="10"
             fill="${(tensionHi || fullHi) ? "var(--peach-strong)" : "var(--peach-soft)"}"
             stroke="var(--peach-strong)" stroke-width="${(tensionHi || fullHi) ? 2.2 : 1.4}" opacity="${tripHi ? 0.35 : 1}"/>
-      <text x="174" y="40" text-anchor="middle" fill="${(tensionHi || fullHi) ? "#FFFFFF" : "var(--peach-strong)"}" font-family="Andika, sans-serif" font-size="13" font-weight="700">V</text>
-      <text x="174" y="53" text-anchor="middle" fill="${(tensionHi || fullHi) ? "#FFFFFF" : "var(--peach-strong)"}" font-family="Andika, sans-serif" font-size="8.2" font-weight="700">${lblTension}</text>
+      <text x="174" y="40" text-anchor="middle" fill="${(tensionHi || fullHi) ? "#FFFFFF" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700">V</text>
+      <text x="174" y="53" text-anchor="middle" fill="${(tensionHi || fullHi) ? "#FFFFFF" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="8.2" font-weight="700">${lblTension}</text>
 
       <!-- Takt 4: Rückkehr nach Zuhause -->
       <rect x="212" y="54" width="48" height="38" rx="10"
             fill="${fullHi ? "var(--sage-strong)" : "var(--sage-soft)"}"
             stroke="var(--sage-strong)" stroke-width="${fullHi ? 2.2 : 1.4}" opacity="${(tripHi || tensionHi) ? 0.35 : 1}"/>
-      <text x="236" y="72" text-anchor="middle" fill="${fullHi ? "#FFFFFF" : "var(--sage-strong)"}" font-family="Andika, sans-serif" font-size="13" font-weight="700">${isOverview ? "?" : s1}</text>
-      <text x="236" y="85" text-anchor="middle" fill="${fullHi ? "#FFFFFF" : "var(--raccoon-mid)"}" font-family="Andika, sans-serif" font-size="7.8" font-weight="700">${lblBack}</text>
+      <text x="236" y="72" text-anchor="middle" fill="${fullHi ? "#FFFFFF" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="13" font-weight="700">${isOverview ? "?" : s1}</text>
+      <text x="236" y="85" text-anchor="middle" fill="${fullHi ? "#FFFFFF" : "var(--raccoon-mid)"}" font-family="'Lauscher Sans', sans-serif" font-size="7.8" font-weight="700">${lblBack}</text>
     </svg>
   `;
 }
@@ -187,20 +187,20 @@ function buildTutorialPulseSvg(activeKind = "overview") {
     const dots = steadyHi
       ? [44, 102, 160, 218].map((cx, i) => `
           <circle cx="${cx}" cy="46" r="${i === 0 ? 12 : 9.5}" fill="var(--sage-strong)"/>
-          <text x="${cx}" y="76" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="10.5" font-weight="700">${i + 1}</text>
+          <text x="${cx}" y="76" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700">${i + 1}</text>
         `).join("")
       : [44, 102, 131, 160, 218].map((cx, i) => {
           const isSub = i === 2;
           return `
             <circle cx="${cx}" cy="${isSub ? 46 : 46}" r="${isSub ? 7.5 : (i === 0 ? 12 : 9.5)}" fill="${isSub ? "var(--peach-strong)" : "var(--sage-strong)"}"/>
-            ${!isSub ? `<text x="${cx}" y="76" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="10.5" font-weight="700">${i < 2 ? i + 1 : i}</text>` : `<text x="${cx}" y="27" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">+</text>`}
+            ${!isSub ? `<text x="${cx}" y="76" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700">${i < 2 ? i + 1 : i}</text>` : `<text x="${cx}" y="27" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">+</text>`}
           `;
         }).join("");
     return `
       <svg class="ex-lens-svg" viewBox="0 0 264 100" role="img" aria-hidden="true" dir="ltr">
         <line x1="26" y1="46" x2="238" y2="46" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="4 4"/>
         ${dots}
-        <text x="132" y="94" text-anchor="middle" fill="${doubleHi ? "var(--peach-strong)" : "var(--sage-strong)"}" font-family="Andika, sans-serif" font-size="10.5" font-weight="700">${doubleHi ? lblDouble : lblSteady}</text>
+        <text x="132" y="94" text-anchor="middle" fill="${doubleHi ? "var(--peach-strong)" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700">${doubleHi ? lblDouble : lblSteady}</text>
       </svg>
     `;
   }
@@ -209,14 +209,14 @@ function buildTutorialPulseSvg(activeKind = "overview") {
     <svg class="ex-lens-svg" viewBox="0 0 264 100" role="img" aria-hidden="true" dir="ltr">
       <line x1="28" y1="44" x2="236" y2="44" stroke="var(--border-strong)" stroke-width="2.2"/>
       <circle cx="46" cy="44" r="14" fill="var(--peach-strong)"/>
-      <text x="46" y="48.5" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="12" font-weight="700">1</text>
+      <text x="46" y="48.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700">1</text>
       <circle cx="104" cy="44" r="10.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="2"/>
-      <text x="104" y="48" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="11" font-weight="700">2</text>
+      <text x="104" y="48" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">2</text>
       <circle cx="162" cy="44" r="10.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="2"/>
-      <text x="162" y="48" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="11" font-weight="700">3</text>
+      <text x="162" y="48" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">3</text>
       <circle cx="220" cy="44" r="10.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="2"/>
-      <text x="220" y="48" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="11" font-weight="700">4</text>
-      <text x="46" y="78" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblAccent}</text>
+      <text x="220" y="48" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">4</text>
+      <text x="46" y="78" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblAccent}</text>
     </svg>
   `;
 }
@@ -236,7 +236,7 @@ function buildTutorialWaveSvg(activeKind = "overview") {
       <svg class="ex-lens-svg" viewBox="0 0 264 96" role="img" aria-hidden="true" dir="ltr">
         <line x1="16" y1="46" x2="248" y2="46" stroke="var(--border-soft)" stroke-width="1.5"/>
         <path d="M18 46 Q42 22 66 46 T114 46 T162 46 T210 46 T246 46" fill="none" stroke="var(--sage-strong)" stroke-width="3.2" stroke-linecap="round"/>
-        <text x="132" y="84" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="11" font-weight="700">${lblClean}</text>
+        <text x="132" y="84" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">${lblClean}</text>
       </svg>
     `;
   }
@@ -245,7 +245,7 @@ function buildTutorialWaveSvg(activeKind = "overview") {
       <svg class="ex-lens-svg" viewBox="0 0 264 96" role="img" aria-hidden="true" dir="ltr">
         <line x1="16" y1="46" x2="248" y2="46" stroke="var(--border-soft)" stroke-width="1.5"/>
         <path d="M18 46 Q30 28 42 46 T66 46 Q78 41 90 46 T114 46 Q126 20 138 46 T162 46 Q174 40 186 46 T210 46 Q222 25 234 46 T246 46" fill="none" stroke="var(--peach-strong)" stroke-width="3.2" stroke-linecap="round"/>
-        <text x="132" y="84" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="11" font-weight="700">${lblWobble}</text>
+        <text x="132" y="84" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">${lblWobble}</text>
       </svg>
     `;
   }
@@ -253,9 +253,9 @@ function buildTutorialWaveSvg(activeKind = "overview") {
   return `
     <svg class="ex-lens-svg" viewBox="0 0 264 106" role="img" aria-hidden="true" dir="ltr">
       <path d="${smoothPath}" fill="none" stroke="var(--sage-strong)" stroke-width="2.8" stroke-linecap="round"/>
-      <text x="132" y="51" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblClean}</text>
+      <text x="132" y="51" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblClean}</text>
       <path d="${wobblePath}" fill="none" stroke="var(--peach-strong)" stroke-width="2.8" stroke-linecap="round"/>
-      <text x="132" y="99" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblWobble}</text>
+      <text x="132" y="99" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblWobble}</text>
     </svg>
   `;
 }
@@ -1080,19 +1080,19 @@ function buildTutorialChordSvg(activeKind = "overview", variant = "harmonic") {
     const anyHi = rHi || fHi || sHi;
     return `
       <svg class="ex-lens-svg" viewBox="0 0 264 124" role="img" aria-hidden="true" dir="ltr">
-        <text x="132" y="13" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="9" font-weight="700">${lblBass}</text>
+        <text x="132" y="13" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${lblBass}</text>
         ${cols.map(c => `
           <g opacity="${anyHi && !c.hi ? 0.34 : 1}">
             <rect x="${c.x - 30}" y="20" width="60" height="82" rx="12"
                   fill="${c.hi ? "var(--sage-soft)" : "var(--surface-warm)"}"
                   stroke="${c.hi ? "var(--sage-strong)" : "var(--border-soft)"}" stroke-width="${c.hi ? 2 : 1.2}"/>
             <circle cx="${c.x}" cy="36" r="8.5" fill="var(--raccoon-muted)"/>
-            <text x="${c.x}" y="39.5" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="9" font-weight="700">${c.notes[0]}</text>
+            <text x="${c.x}" y="39.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${c.notes[0]}</text>
             <circle cx="${c.x}" cy="60" r="8.5" fill="var(--raccoon-mid)"/>
-            <text x="${c.x}" y="63.5" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="9" font-weight="700">${c.notes[1]}</text>
+            <text x="${c.x}" y="63.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${c.notes[1]}</text>
             <circle cx="${c.x}" cy="84" r="10.5" fill="${c.hi ? "var(--peach-strong)" : "var(--sage-strong)"}"/>
-            <text x="${c.x}" y="87.5" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="10" font-weight="700">${c.notes[2]}</text>
-            <text x="${c.x}" y="116" text-anchor="middle" fill="${c.hi ? "var(--sage-strong)" : "var(--raccoon-mid)"}" font-family="Andika, sans-serif" font-size="9.2" font-weight="700">${escapeHtml(c.cap)}</text>
+            <text x="${c.x}" y="87.5" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${c.notes[2]}</text>
+            <text x="${c.x}" y="116" text-anchor="middle" fill="${c.hi ? "var(--sage-strong)" : "var(--raccoon-mid)"}" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${escapeHtml(c.cap)}</text>
           </g>
         `).join("")}
       </svg>
@@ -1108,12 +1108,12 @@ function buildTutorialChordSvg(activeKind = "overview", variant = "harmonic") {
       <svg class="ex-lens-svg" viewBox="0 0 264 122" role="img" aria-hidden="true" dir="ltr">
         <path d="M52 ${ys[0]} L132 ${midY} L212 ${ys[2]}" fill="none" stroke="${minHi ? "var(--lilac-strong)" : "var(--sage-strong)"}" stroke-width="2.6" stroke-dasharray="4 3" stroke-linecap="round"/>
         <circle cx="52" cy="${ys[0]}" r="11" fill="var(--raccoon-dark)"/>
-        <text x="52" y="${ys[0] + 3.5}" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="10" font-weight="700">${isDown ? "5" : "1"}</text>
+        <text x="52" y="${ys[0] + 3.5}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${isDown ? "5" : "1"}</text>
         <circle cx="132" cy="${midY}" r="12.5" fill="${minHi ? "var(--lilac-strong)" : "var(--peach-strong)"}"/>
-        <text x="132" y="${midY + 3.8}" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="10.5" font-weight="700">3</text>
+        <text x="132" y="${midY + 3.8}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700">3</text>
         <circle cx="212" cy="${ys[2]}" r="11" fill="var(--sage-strong)"/>
-        <text x="212" y="${ys[2] + 3.5}" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="10" font-weight="700">${isDown ? "1" : "5"}</text>
-        <text x="132" y="112" text-anchor="middle" fill="${minHi ? "var(--lilac-strong)" : "var(--peach-strong)"}" font-family="Andika, sans-serif" font-size="10" font-weight="700">${majHi ? lblMaj : (minHi ? lblMin : lblMid)}</text>
+        <text x="212" y="${ys[2] + 3.5}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${isDown ? "1" : "5"}</text>
+        <text x="132" y="112" text-anchor="middle" fill="${minHi ? "var(--lilac-strong)" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${majHi ? lblMaj : (minHi ? lblMin : lblMid)}</text>
       </svg>
     `;
   }
@@ -1126,14 +1126,14 @@ function buildTutorialChordSvg(activeKind = "overview", variant = "harmonic") {
         <circle cx="72" cy="80" r="8.5" fill="var(--raccoon-dark)"/>
         <circle cx="72" cy="54" r="9.5" fill="var(--peach-strong)"/>
         <circle cx="72" cy="30" r="8.5" fill="var(--sage-strong)"/>
-        <text x="72" y="113" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="10" font-weight="700">${lblMaj}</text>
+        <text x="72" y="113" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${lblMaj}</text>
       </g>
       <g opacity="${majHi ? 0.32 : 1}">
         <rect x="144" y="14" width="96" height="84" rx="14" fill="${minHi ? "var(--lilac-soft)" : "var(--surface-warm)"}" stroke="${minHi ? "var(--lilac-strong)" : "var(--border-soft)"}" stroke-width="${minHi ? 2 : 1.2}"/>
         <circle cx="192" cy="80" r="8.5" fill="var(--raccoon-dark)"/>
         <circle cx="192" cy="60" r="9.5" fill="var(--lilac-strong)"/>
         <circle cx="192" cy="30" r="8.5" fill="var(--sage-strong)"/>
-        <text x="192" y="113" text-anchor="middle" fill="var(--lilac-strong)" font-family="Andika, sans-serif" font-size="10" font-weight="700">${lblMin}</text>
+        <text x="192" y="113" text-anchor="middle" fill="var(--lilac-strong)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${lblMin}</text>
       </g>
     </svg>
   `;
@@ -1165,11 +1165,11 @@ function buildTutorialSolfegeSvg(activeKind = "overview", isMinor = false) {
         const ink = active ? "#FFFFFF" : "var(--raccoon-dark)";
         return `
           <circle cx="${cx}" cy="${cy}" r="${active || isHome ? 12.5 : 10}" fill="${fill}" stroke="${stroke}" stroke-width="${active ? 2.2 : 1.4}"/>
-          <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="${ink}" font-family="Andika, sans-serif" font-size="${active || isHome ? 9.5 : 8.2}" font-weight="700">${nm}</text>
+          <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" fill="${ink}" font-family="'Lauscher Sans', sans-serif" font-size="${active || isHome ? 9.5 : 8.2}" font-weight="700">${nm}</text>
         `;
       }).join("")}
       ${pullHi ? `<path d="M214 30 Q228 18 237 22" fill="none" stroke="var(--peach-strong)" stroke-width="2.6" stroke-linecap="round"/>
-        <text x="196" y="16" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblPull}</text>` : ""}
+        <text x="196" y="16" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblPull}</text>` : ""}
     </svg>
   `;
 }
@@ -1205,7 +1205,7 @@ function buildTutorialStaffAnchorSvg(activeKind = "overview", variant = "treble"
 
   return `
     <svg class="ex-lens-svg" viewBox="0 0 264 118" role="img" aria-hidden="true" dir="ltr">
-      <text x="132" y="15" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${escapeHtml(clefLbl)}</text>
+      <text x="132" y="15" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${escapeHtml(clefLbl)}</text>
       ${ys.map((y, idx) => `
         <line x1="24" y1="${y}" x2="240" y2="${y}"
               stroke="${idx === anchorLineIdx ? "var(--sage-strong)" : "var(--border-strong)"}"
@@ -1214,14 +1214,14 @@ function buildTutorialStaffAnchorSvg(activeKind = "overview", variant = "treble"
       <!-- Note auf Anker-Linie -->
       <g opacity="${spaceHi ? 0.3 : 1}">
         <ellipse cx="96" cy="${anchorY}" rx="10" ry="7.2" fill="var(--sage-strong)"/>
-        <text x="96" y="${anchorY + 3.2}" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="9" font-weight="700">${anchorNoteName}</text>
-        <text x="96" y="106" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblLine}</text>
+        <text x="96" y="${anchorY + 3.2}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${anchorNoteName}</text>
+        <text x="96" y="106" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblLine}</text>
       </g>
       <!-- Note 1 Schritt höher im Zwischenraum -->
       <g opacity="${lineHi ? 0.3 : 1}">
         <ellipse cx="176" cy="${spaceY}" rx="10" ry="7.2" fill="var(--peach-strong)"/>
-        <text x="176" y="${spaceY + 3.2}" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="9" font-weight="700">${nextNoteName}</text>
-        <text x="176" y="106" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblSpace}</text>
+        <text x="176" y="${spaceY + 3.2}" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${nextNoteName}</text>
+        <text x="176" y="106" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblSpace}</text>
       </g>
     </svg>
   `;
@@ -1234,7 +1234,7 @@ function buildTutorialNotationChordSvg(activeKind = "overview") {
   const lblStack = escapeHtml(tr("Von unten nach oben lesen", "Read from bottom to top"));
   return `
     <svg class="ex-lens-svg" viewBox="0 0 264 118" role="img" aria-hidden="true" dir="ltr">
-      <text x="132" y="14" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="9.2" font-weight="700">${lblStack}</text>
+      <text x="132" y="14" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${lblStack}</text>
       ${ys.map(y => `<line x1="24" y1="${y}" x2="240" y2="${y}" stroke="var(--border-strong)" stroke-width="1.4"/>`).join("")}
       <!-- C-Dur Stapel -->
       <g opacity="${minHi ? 0.3 : 1}">
@@ -1242,16 +1242,16 @@ function buildTutorialNotationChordSvg(activeKind = "overview") {
         <ellipse cx="90" cy="96" rx="9" ry="6.4" fill="var(--raccoon-dark)"/>
         <ellipse cx="90" cy="82" rx="9" ry="6.4" fill="var(--peach-strong)"/>
         <ellipse cx="90" cy="68" rx="9" ry="6.4" fill="var(--sage-strong)"/>
-        <text x="90" y="112" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">C (Dur)</text>
+        <text x="90" y="112" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">C (Dur)</text>
       </g>
       <!-- c-Moll Stapel (mit b) -->
       <g opacity="${majHi ? 0.3 : 1}">
         <line x1="158" y1="96" x2="190" y2="96" stroke="var(--border-strong)" stroke-width="1.4"/>
-        <text x="155" y="86" text-anchor="middle" fill="var(--lilac-strong)" font-family="Andika, sans-serif" font-size="14" font-weight="700">♭</text>
+        <text x="155" y="86" text-anchor="middle" fill="var(--lilac-strong)" font-family="'Lauscher Sans', sans-serif" font-size="14" font-weight="700">♭</text>
         <ellipse cx="174" cy="96" rx="9" ry="6.4" fill="var(--raccoon-dark)"/>
         <ellipse cx="174" cy="82" rx="9" ry="6.4" fill="var(--lilac-strong)"/>
         <ellipse cx="174" cy="68" rx="9" ry="6.4" fill="var(--sage-strong)"/>
-        <text x="174" y="112" text-anchor="middle" fill="var(--lilac-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">Cm (Moll)</text>
+        <text x="174" y="112" text-anchor="middle" fill="var(--lilac-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">Cm (Moll)</text>
       </g>
     </svg>
   `;
@@ -1262,13 +1262,13 @@ function buildTutorialSymbolSvg(activeKind = "overview", isFlow = false) {
     const lblFlow = escapeHtml(tr("Sprungzeichen bestimmen den Weg", "Jump signs guide the order"));
     return `
       <svg class="ex-lens-svg" viewBox="0 0 264 114" role="img" aria-hidden="true" dir="ltr">
-        <text x="132" y="16" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="9.2" font-weight="700">${lblFlow}</text>
+        <text x="132" y="16" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${lblFlow}</text>
         <rect x="20" y="42" width="52" height="36" rx="10" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/>
-        <text x="46" y="64" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="14" font-weight="700">A</text>
+        <text x="46" y="64" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="14" font-weight="700">A</text>
         <rect x="106" y="42" width="52" height="36" rx="10" fill="var(--peach-soft)" stroke="var(--peach-strong)" stroke-width="1.8"/>
-        <text x="132" y="64" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="14" font-weight="700">B</text>
+        <text x="132" y="64" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="14" font-weight="700">B</text>
         <rect x="192" y="42" width="52" height="36" rx="10" fill="var(--lilac-soft)" stroke="var(--lilac-strong)" stroke-width="1.8"/>
-        <text x="218" y="64" text-anchor="middle" fill="var(--lilac-strong)" font-family="Andika, sans-serif" font-size="14" font-weight="700">C</text>
+        <text x="218" y="64" text-anchor="middle" fill="var(--lilac-strong)" font-family="'Lauscher Sans', sans-serif" font-size="14" font-weight="700">C</text>
         <path d="M74 60 H102 M160 60 H188" stroke="var(--raccoon-dark)" stroke-width="2.2" stroke-linecap="round"/>
         <path d="M132 82 Q90 104 46 82" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-dasharray="4 3" stroke-linecap="round"/>
       </svg>
@@ -1283,13 +1283,13 @@ function buildTutorialSymbolSvg(activeKind = "overview", isFlow = false) {
       <path d="M36 58 L224 26 M36 58 L224 90" fill="none" stroke="var(--border-strong)" stroke-width="2.6" stroke-linecap="round"/>
       <g opacity="${loudHi ? 0.3 : 1}">
         <circle cx="56" cy="58" r="18" fill="${softHi ? "var(--sage-strong)" : "var(--sage-soft)"}" stroke="var(--sage-strong)" stroke-width="2"/>
-        <text x="56" y="63" text-anchor="middle" fill="${softHi ? "#FFFFFF" : "var(--sage-strong)"}" font-family="Andika, sans-serif" font-size="16" font-style="italic" font-weight="700">p</text>
-        <text x="56" y="98" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblSoft}</text>
+        <text x="56" y="63" text-anchor="middle" fill="${softHi ? "#FFFFFF" : "var(--sage-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="16" font-style="italic" font-weight="700">p</text>
+        <text x="56" y="98" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblSoft}</text>
       </g>
       <g opacity="${softHi ? 0.3 : 1}">
         <circle cx="204" cy="58" r="22" fill="${loudHi ? "var(--peach-strong)" : "var(--peach-soft)"}" stroke="var(--peach-strong)" stroke-width="2"/>
-        <text x="204" y="64" text-anchor="middle" fill="${loudHi ? "#FFFFFF" : "var(--peach-strong)"}" font-family="Andika, sans-serif" font-size="18" font-style="italic" font-weight="700">f</text>
-        <text x="204" y="102" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblLoud}</text>
+        <text x="204" y="64" text-anchor="middle" fill="${loudHi ? "#FFFFFF" : "var(--peach-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="18" font-style="italic" font-weight="700">f</text>
+        <text x="204" y="102" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblLoud}</text>
       </g>
     </svg>
   `;
@@ -1311,17 +1311,17 @@ function buildTutorialRhythmChoiceSvg(activeKind = "overview", variant = "meter"
     return `
       <svg class="ex-lens-svg" viewBox="0 0 264 118" role="img" aria-hidden="true" dir="ltr">
         <g opacity="${m4Hi ? 0.3 : 1}">
-          <circle cx="52" cy="34" r="12" fill="var(--peach-strong)"/><text x="52" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="11" font-weight="700">1</text>
-          <circle cx="96" cy="34" r="8.5" fill="var(--peach-soft)" stroke="var(--peach-strong)" stroke-width="1.8"/><text x="96" y="37.5" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">2</text>
-          <circle cx="136" cy="34" r="8.5" fill="var(--peach-soft)" stroke="var(--peach-strong)" stroke-width="1.8"/><text x="136" y="37.5" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">3</text>
-          <text x="206" y="38" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lbl3}</text>
+          <circle cx="52" cy="34" r="12" fill="var(--peach-strong)"/><text x="52" y="38" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">1</text>
+          <circle cx="96" cy="34" r="8.5" fill="var(--peach-soft)" stroke="var(--peach-strong)" stroke-width="1.8"/><text x="96" y="37.5" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
+          <circle cx="136" cy="34" r="8.5" fill="var(--peach-soft)" stroke="var(--peach-strong)" stroke-width="1.8"/><text x="136" y="37.5" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">3</text>
+          <text x="206" y="38" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lbl3}</text>
         </g>
         <g opacity="${m3Hi ? 0.3 : 1}">
-          <circle cx="52" cy="84" r="12" fill="var(--sage-strong)"/><text x="52" y="88" text-anchor="middle" fill="#FFFFFF" font-family="Andika, sans-serif" font-size="11" font-weight="700">1</text>
-          <circle cx="92" cy="84" r="8.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/><text x="92" y="87.5" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">2</text>
-          <circle cx="128" cy="84" r="9.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/><text x="128" y="87.5" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">3</text>
-          <circle cx="164" cy="84" r="8.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/><text x="164" y="87.5" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">4</text>
-          <text x="220" y="88" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.2" font-weight="700">${lbl4}</text>
+          <circle cx="52" cy="84" r="12" fill="var(--sage-strong)"/><text x="52" y="88" text-anchor="middle" fill="#FFFFFF" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">1</text>
+          <circle cx="92" cy="84" r="8.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/><text x="92" y="87.5" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">2</text>
+          <circle cx="128" cy="84" r="9.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/><text x="128" y="87.5" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">3</text>
+          <circle cx="164" cy="84" r="8.5" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="1.8"/><text x="164" y="87.5" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">4</text>
+          <text x="220" y="88" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${lbl4}</text>
         </g>
       </svg>
     `;
@@ -1336,15 +1336,15 @@ function buildTutorialRhythmChoiceSvg(activeKind = "overview", variant = "meter"
     return `
       <svg class="ex-lens-svg" viewBox="0 0 264 114" role="img" aria-hidden="true" dir="ltr">
         <line x1="132" y1="22" x2="132" y2="96" stroke="var(--raccoon-dark)" stroke-width="2.4" stroke-dasharray="4 3"/>
-        <text x="132" y="14" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="9" font-weight="700">${lblClick}</text>
+        <text x="132" y="14" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${lblClick}</text>
         <g opacity="${lateHi ? 0.3 : 1}">
           <circle cx="132" cy="44" r="11" fill="var(--sage-strong)"/>
-          <text x="72" y="48" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblPocket}</text>
+          <text x="72" y="48" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblPocket}</text>
         </g>
         <g opacity="${pocketHi ? 0.3 : 1}">
           <circle cx="158" cy="78" r="11" fill="var(--peach-strong)"/>
           <path d="M134 78 H145" stroke="var(--peach-strong)" stroke-width="2.2" stroke-linecap="round"/>
-          <text x="212" y="82" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblLate}</text>
+          <text x="212" y="82" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblLate}</text>
         </g>
       </svg>
     `;
@@ -1360,10 +1360,10 @@ function buildTutorialRhythmChoiceSvg(activeKind = "overview", variant = "meter"
         <line x1="28" y1="54" x2="236" y2="54" stroke="var(--border-strong)" stroke-width="2"/>
         ${[42, 102, 162, 222].map((cx, i) => `
           <circle cx="${cx}" cy="54" r="${i === 1 && !offHi ? 12 : 8.5}" fill="${i === 1 && !offHi ? "var(--sage-strong)" : "var(--surface-warm)"}" stroke="var(--border-strong)" stroke-width="1.6"/>
-          <text x="${cx}" y="82" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="10" font-weight="700">${i + 1}</text>
+          <text x="${cx}" y="82" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${i + 1}</text>
         `).join("")}
         <circle cx="132" cy="36" r="${offHi ? 11.5 : 8.5}" fill="var(--peach-strong)" opacity="${onHi ? 0.25 : 1}"/>
-        <text x="132" y="18" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${onHi ? lblOn : lblOff}</text>
+        <text x="132" y="18" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${onHi ? lblOn : lblOff}</text>
       </svg>
     `;
   }
@@ -1377,11 +1377,11 @@ function buildTutorialRhythmChoiceSvg(activeKind = "overview", variant = "meter"
     <svg class="ex-lens-svg" viewBox="0 0 264 116" role="img" aria-hidden="true" dir="ltr">
       <g opacity="${swingHi ? 0.3 : 1}">
         ${[36, 76, 116, 156].map((cx, i) => `<circle cx="${cx}" cy="34" r="${i % 2 === 0 ? 10 : 7.5}" fill="var(--sage-strong)"/>`).join("")}
-        <text x="216" y="38" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.2" font-weight="700">${lblStraight}</text>
+        <text x="216" y="38" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${lblStraight}</text>
       </g>
       <g opacity="${straightHi ? 0.3 : 1}">
         ${[36, 90, 116, 170].map((cx, i) => `<circle cx="${cx}" cy="82" r="${i % 2 === 0 ? 10.5 : 7.5}" fill="var(--peach-strong)"/>`).join("")}
-        <text x="218" y="86" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.2" font-weight="700">${lblSwing}</text>
+        <text x="218" y="86" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${lblSwing}</text>
       </g>
     </svg>
   `;
@@ -2305,11 +2305,11 @@ function buildTutorialMelodySvg(activeKind = "overview", isDictation = false) {
         <g opacity="${longHi ? 0.3 : 1}">
           <rect x="26" y="22" width="44" height="28" rx="9" fill="var(--peach-soft)" stroke="var(--peach-strong)" stroke-width="2"/>
           <rect x="78" y="22" width="44" height="28" rx="9" fill="var(--peach-soft)" stroke="var(--peach-strong)" stroke-width="2"/>
-          <text x="74" y="66" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblShort}</text>
+          <text x="74" y="66" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblShort}</text>
         </g>
         <g opacity="${shortHi ? 0.3 : 1}">
           <rect x="142" y="22" width="96" height="28" rx="9" fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="2"/>
-          <text x="190" y="66" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblLong}</text>
+          <text x="190" y="66" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblLong}</text>
         </g>
         <path d="M36 96 L96 86 L160 76 L224 90" fill="none" stroke="var(--lilac-strong)" stroke-width="2.5" stroke-linecap="round"/>
         <circle cx="36" cy="96" r="6" fill="var(--lilac-strong)"/>
@@ -2329,14 +2329,14 @@ function buildTutorialMelodySvg(activeKind = "overview", isDictation = false) {
         <circle cx="30" cy="82" r="9.5" fill="var(--raccoon-dark)"/>
         <circle cx="70" cy="60" r="9.5" fill="var(--sage-strong)"/>
         <circle cx="110" cy="38" r="9.5" fill="var(--sage-strong)"/>
-        <text x="70" y="106" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.8" font-weight="700">${lblUp}</text>
+        <text x="70" y="106" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.8" font-weight="700">${lblUp}</text>
       </g>
       <g opacity="${upHi ? 0.28 : 1}">
         <path d="M154 38 L194 60 L234 82" fill="none" stroke="var(--peach-strong)" stroke-width="3" stroke-linecap="round"/>
         <circle cx="154" cy="38" r="9.5" fill="var(--raccoon-dark)"/>
         <circle cx="194" cy="60" r="9.5" fill="var(--peach-strong)"/>
         <circle cx="234" cy="82" r="9.5" fill="var(--peach-strong)"/>
-        <text x="194" y="106" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.8" font-weight="700">${lblDown}</text>
+        <text x="194" y="106" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.8" font-weight="700">${lblDown}</text>
       </g>
     </svg>
   `;
@@ -2359,8 +2359,8 @@ function buildTutorialRhythmDictSvg(activeKind = "overview") {
           <rect x="${c.x - 36}" y="18" width="72" height="62" rx="13"
                 fill="${c.hi ? `var(--${c.tone}-soft)` : "var(--surface-warm)"}"
                 stroke="var(--${c.tone}-strong)" stroke-width="${c.hi ? 2.2 : 1.3}"/>
-          <text x="${c.x}" y="55" text-anchor="middle" fill="var(--${c.tone}-strong)" font-family="Andika, sans-serif" font-size="16" font-weight="700">${c.sym}</text>
-          <text x="${c.x}" y="99" text-anchor="middle" fill="var(--${c.tone}-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${escapeHtml(c.cap)}</text>
+          <text x="${c.x}" y="55" text-anchor="middle" fill="var(--${c.tone}-strong)" font-family="'Lauscher Sans', sans-serif" font-size="16" font-weight="700">${c.sym}</text>
+          <text x="${c.x}" y="99" text-anchor="middle" fill="var(--${c.tone}-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${escapeHtml(c.cap)}</text>
         </g>
       `).join("")}
     </svg>
@@ -2381,15 +2381,15 @@ function buildTutorialSoundstageSvg(activeKind = "overview") {
       <line x1="132" y1="14" x2="132" y2="96" stroke="var(--border-soft)" stroke-width="1.5"/>
       <g opacity="${anyHi && !lHi ? 0.28 : 1}">
         <circle cx="52" cy="70" r="${lHi ? 14 : 11}" fill="var(--peach-strong)"/>
-        <text x="52" y="104" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblL}</text>
+        <text x="52" y="104" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblL}</text>
       </g>
       <g opacity="${anyHi && !cHi ? 0.28 : 1}">
         <circle cx="132" cy="28" r="${cHi ? 14 : 11}" fill="var(--sage-strong)"/>
-        <text x="132" y="104" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblC}</text>
+        <text x="132" y="104" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblC}</text>
       </g>
       <g opacity="${anyHi && !rHi ? 0.28 : 1}">
         <circle cx="212" cy="70" r="${rHi ? 14 : 11}" fill="var(--lilac-strong)"/>
-        <text x="212" y="104" text-anchor="middle" fill="var(--lilac-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${lblR}</text>
+        <text x="212" y="104" text-anchor="middle" fill="var(--lilac-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblR}</text>
       </g>
     </svg>
   `;
@@ -2413,7 +2413,7 @@ function buildTutorialProductionSvg(activeKind = "overview", isEq = false) {
       <svg class="ex-lens-svg" viewBox="0 0 264 114" role="img" aria-hidden="true" dir="ltr">
         <line x1="20" y1="72" x2="244" y2="72" stroke="var(--border-strong)" stroke-width="1.5" stroke-dasharray="4 4"/>
         <path d="${curve}" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round"/>
-        <text x="132" y="102" text-anchor="middle" fill="${color}" font-family="Andika, sans-serif" font-size="10" font-weight="700">${escapeHtml(cap)}</text>
+        <text x="132" y="102" text-anchor="middle" fill="${color}" font-family="'Lauscher Sans', sans-serif" font-size="10" font-weight="700">${escapeHtml(cap)}</text>
       </svg>
     `;
   }
@@ -2428,11 +2428,11 @@ function buildTutorialProductionSvg(activeKind = "overview", isEq = false) {
     <svg class="ex-lens-svg" viewBox="0 0 264 114" role="img" aria-hidden="true" dir="ltr">
       <g opacity="${highHi ? 0.25 : 1}">
         <path d="M22 36 Q62 12 102 36 T182 36 T242 36" fill="none" stroke="var(--peach-strong)" stroke-width="3" stroke-linecap="round"/>
-        <text x="132" y="54" text-anchor="middle" fill="var(--peach-strong)" font-family="Andika, sans-serif" font-size="9.2" font-weight="700">${lblLow}</text>
+        <text x="132" y="54" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${lblLow}</text>
       </g>
       <g opacity="${lowHi ? 0.25 : 1}">
         <path d="M22 80 Q32 64 42 80 T62 80 T82 80 T102 80 T122 80 T142 80 T162 80 T182 80 T202 80 T222 80 T242 80" fill="none" stroke="${midHi ? "var(--sage-strong)" : "var(--lilac-strong)"}" stroke-width="2.6" stroke-linecap="round"/>
-        <text x="132" y="104" text-anchor="middle" fill="${midHi ? "var(--sage-strong)" : "var(--lilac-strong)"}" font-family="Andika, sans-serif" font-size="9.2" font-weight="700">${lblHigh}</text>
+        <text x="132" y="104" text-anchor="middle" fill="${midHi ? "var(--sage-strong)" : "var(--lilac-strong)"}" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${lblHigh}</text>
       </g>
     </svg>
   `;
@@ -2462,14 +2462,14 @@ function buildTutorialModesSvg(activeKind = "overview", variant = "scale") {
   ];
   return `
     <svg class="ex-lens-svg" viewBox="0 0 264 116" role="img" aria-hidden="true" dir="ltr">
-      <text x="132" y="15" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="9" font-weight="700">${escapeHtml(subLbl)}</text>
+      <text x="132" y="15" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9" font-weight="700">${escapeHtml(subLbl)}</text>
       ${cols.map(c => `
         <g opacity="${anyHi && !c.hi ? 0.3 : 1}">
           <rect x="${c.x - 36}" y="24" width="72" height="66" rx="13"
                 fill="${c.hi ? `var(--${c.tone}-soft)` : "var(--surface-warm)"}"
                 stroke="var(--${c.tone}-strong)" stroke-width="${c.hi ? 2.2 : 1.3}"/>
-          <text x="${c.x}" y="52" text-anchor="middle" fill="var(--${c.tone}-strong)" font-family="Andika, sans-serif" font-size="11.5" font-weight="700">${escapeHtml(c.title)}</text>
-          <text x="${c.x}" y="72" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="9.2" font-weight="700">${escapeHtml(c.sub)}</text>
+          <text x="${c.x}" y="52" text-anchor="middle" fill="var(--${c.tone}-strong)" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700">${escapeHtml(c.title)}</text>
+          <text x="${c.x}" y="72" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9.2" font-weight="700">${escapeHtml(c.sub)}</text>
         </g>
       `).join("")}
     </svg>
@@ -3188,11 +3188,11 @@ function buildTutorialSingSvg(activeKind = "overview", variant = "interval-up") 
       <path d="${curve}" fill="none" stroke="var(--sage-strong)" stroke-width="3" stroke-linecap="round" opacity="${anyHi && !answerHi ? 0.35 : 1}"/>
       <g opacity="${anyHi && !promptHi ? 0.38 : 1}">
         <circle cx="72" cy="${yRef}" r="${promptHi ? 12 : 10}" fill="var(--lilac-strong)"/>
-        <text x="72" y="${isDown ? 17 : 103}" text-anchor="middle" fill="var(--lilac-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${escapeHtml(refLbl)}</text>
+        <text x="72" y="${isDown ? 17 : 103}" text-anchor="middle" fill="var(--lilac-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${escapeHtml(refLbl)}</text>
       </g>
       <g opacity="${anyHi && !answerHi ? 0.38 : 1}">
         <circle cx="192" cy="${yTarget}" r="${answerHi ? 12 : 10}" fill="var(--sage-strong)"/>
-        <text x="192" y="${isDown ? 103 : 17}" text-anchor="middle" fill="var(--sage-strong)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${escapeHtml(targetLbl)}</text>
+        <text x="192" y="${isDown ? 103 : 17}" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${escapeHtml(targetLbl)}</text>
       </g>
     </svg>
   `;
@@ -3260,7 +3260,7 @@ function buildTutorialMidiPlaySvg(activeKind = "overview", variant = "interval-u
         const hiEs = minorBlack && afterIdx === 1;
         return `<rect x="${bx}" y="14" width="16" height="44" rx="3.5" fill="${hiEs ? "var(--peach-strong)" : "var(--raccoon-dark)"}" opacity="${hiEs ? 1 : 0.85}"/>`;
       }).join("")}
-      <text x="132" y="106" text-anchor="middle" fill="var(--raccoon-muted)" font-family="Andika, sans-serif" font-size="9.5" font-weight="700">${escapeHtml(caption)}</text>
+      <text x="132" y="106" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${escapeHtml(caption)}</text>
     </svg>
   `;
 }

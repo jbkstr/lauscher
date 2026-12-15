@@ -327,9 +327,9 @@ function renderNashvilleDiagramSVG(keyEntry, mode) {
       <rect x="156" y="10" width="144" height="348" rx="20" class="nns-svg-zone nns-svg-zone-tonic"/>
       <rect x="306" y="32" width="144" height="326" rx="18" class="nns-svg-zone nns-svg-zone-dom"/>
 
-      <text x="78" y="347" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" class="nns-svg-zone-lbl-subdom">${subdomLbl}</text>
-      <text x="228" y="347" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" class="nns-svg-zone-lbl-tonic">${tonicLbl}</text>
-      <text x="378" y="347" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" class="nns-svg-zone-lbl-dom">${domLbl}</text>
+      <text x="78" y="347" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" class="nns-svg-zone-lbl-subdom">${subdomLbl}</text>
+      <text x="228" y="347" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" class="nns-svg-zone-lbl-tonic">${tonicLbl}</text>
+      <text x="378" y="347" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" class="nns-svg-zone-lbl-dom">${domLbl}</text>
 
       <path d="M 190 66 Q 148 68 112 80" fill="none" stroke="var(--lilac-strong)" stroke-width="2.1" stroke-dasharray="4 4" opacity="0.72" marker-end="url(#nnsArrowSub)"/>
       <path d="M 110 102 Q 228 168 346 102" fill="none" stroke="var(--peach-strong)" stroke-width="2.1" stroke-dasharray="5 4" opacity="0.65" marker-end="url(#nnsArrowDom)"/>
@@ -342,11 +342,11 @@ function renderNashvilleDiagramSVG(keyEntry, mode) {
         const badgeParts = String(badge || "").split(" · ");
         const badgeY = n.y + n.r + 14;
         const badgeMarkup = badgeParts.length >= 2
-          ? `<text x="${n.x}" y="${badgeY}" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" class="nns-svg-role">
+          ? `<text x="${n.x}" y="${badgeY}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" class="nns-svg-role">
               <tspan x="${n.x}" dy="0">${escapeHtml(badgeParts[0])}</tspan>
               <tspan x="${n.x}" dy="13" font-size="10.8" class="nns-svg-role-sub">${escapeHtml(badgeParts.slice(1).join(" · "))}</tspan>
             </text>`
-          : `<text x="${n.x}" y="${badgeY}" text-anchor="middle" font-family="Andika, sans-serif" font-size="11.5" font-weight="700" class="nns-svg-role">${escapeHtml(badge)}</text>`;
+          : `<text x="${n.x}" y="${badgeY}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" class="nns-svg-role">${escapeHtml(badge)}</text>`;
         const numSize = n.r >= 35 ? 21 : (n.r >= 31 ? 18.5 : (n.r >= 28 ? 17 : 16));
         const chordSize = n.r >= 35 ? 14 : (n.r >= 31 ? 13 : (n.r >= 28 ? 12.5 : 12));
         const chordDy = n.r >= 35 ? 16 : (n.r >= 31 ? 15 : 14);
@@ -356,8 +356,8 @@ function renderNashvilleDiagramSVG(keyEntry, mode) {
            data-nns-flash="${escapeHtml(n.item.token)}"
            aria-label="${escapeHtml(`${n.item.token}: ${n.item.chordName} (${n.item.roman}, ${roleLabel})`)}">
           <circle cx="${n.x}" cy="${n.y}" r="${n.r}"/>
-          <text x="${n.x}" y="${n.y - 3.5}" text-anchor="middle" font-family="Andika, sans-serif" font-size="${numSize}" font-weight="700" class="nns-svg-num">${escapeHtml(n.item.token)}</text>
-          <text x="${n.x}" y="${n.y + chordDy}" text-anchor="middle" font-family="Andika, sans-serif" font-size="${chordSize}" font-weight="700" class="nns-svg-chord">${escapeHtml(n.item.chordName)}</text>
+          <text x="${n.x}" y="${n.y - 3.5}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="${numSize}" font-weight="700" class="nns-svg-num">${escapeHtml(n.item.token)}</text>
+          <text x="${n.x}" y="${n.y + chordDy}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="${chordSize}" font-weight="700" class="nns-svg-chord">${escapeHtml(n.item.chordName)}</text>
           ${badgeMarkup}
         </g>
       `;

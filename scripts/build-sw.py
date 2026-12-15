@@ -24,7 +24,7 @@ from pathlib import Path
 STYLESHEET_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>')
 SCRIPT_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
 LAZY_SCRIPT_RE = re.compile(r'<script\b[^>]*\sdata-lazy-src="([^"]+)"[^>]*></script>')
-PRELOAD_FONT_RE = re.compile(r'<link\b[^>]*\brel="preload"[^>]*\bhref="([^"]+\.ttf)"[^>]*>')
+PRELOAD_FONT_RE = re.compile(r'<link\b[^>]*\brel="preload"[^>]*\bhref="([^"]+\.(?:woff2|ttf))(?:\?[^"]*)?"[^>]*>')
 VERSION_NAME_RE = re.compile(r'\bname\s*:\s*"([^"]+)"')
 VERSION_BUILD_RE = re.compile(r'\bbuild\s*:\s*(\d+)')
 
@@ -64,9 +64,9 @@ def collect_assets(root: Path) -> list[str]:
             if match not in rels:
                 rels.append(match)
 
-    fonts_dir = root / "fonts" / "Andika"
+    fonts_dir = root / "fonts" / "LauscherSans"
     if fonts_dir.is_dir():
-        for font_file in sorted(fonts_dir.glob("*.ttf")):
+        for font_file in sorted(fonts_dir.glob("*.woff2")):
             rel = font_file.relative_to(root).as_posix()
             if rel not in rels:
                 rels.append(rel)
@@ -90,7 +90,7 @@ def split_sw_assets(root: Path, rels: list[str]) -> tuple[list[str], list[str]]:
     """Trennt Assets in Core-Precache (Install) und inhalts-versionierten Runtime-Cache (On-Demand).
 
     Alle per data-lazy-src markierten Dateien (Audio-Samples, HD-/Metal-Maskottchen, Lazy-Sprachen)
-    sowie nicht vorgeladene Fonts (z. B. Andika-Italic) landen im Runtime-Cache, damit die
+    sowie nicht vorgeladene Fonts (z. B. Kursiv-Schnitte) landen im Runtime-Cache, damit die
     Service-Worker-Installation auch bei schwachem Mobilfunk klein, schnell und stabil bleibt.
     """
     html = (root / "index.html").read_text(encoding="utf-8")
@@ -106,7 +106,7 @@ def split_sw_assets(root: Path, rels: list[str]) -> tuple[list[str], list[str]]:
     core_rels: list[str] = []
     runtime_rels: list[str] = []
     for rel in rels:
-        is_lazy_font = rel.startswith("fonts/") and rel.endswith(".ttf") and rel not in preloaded_fonts
+        is_lazy_font = rel.startswith("fonts/") and rel.endswith((".woff2", ".ttf")) and rel not in preloaded_fonts
         if rel in lazy_scripts or is_lazy_font:
             runtime_rels.append(rel)
         else:

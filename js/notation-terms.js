@@ -263,14 +263,14 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
     `<svg class="nts-symbol-svg${cls}" viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${inner}</svg>`;
 
   const dynText = (txt, size = 34, sub = "") => wrap(`
-    <text x="60" y="${sub ? 39 : 47}" text-anchor="middle" font-family="Andika, Georgia, serif" font-size="${size}" font-weight="700" font-style="italic" fill="${accent}" letter-spacing="-0.8">${txt}</text>
-    ${sub ? `<text x="60" y="60" text-anchor="middle" font-family="Andika, sans-serif" font-size="11" font-weight="700" fill="currentColor" opacity="0.68">${sub}</text>` : ""}
+    <text x="60" y="${sub ? 39 : 47}" text-anchor="middle" font-family="'Lauscher Sans', Georgia, serif" font-size="${size}" font-weight="700" font-style="italic" fill="${accent}" letter-spacing="-0.8">${txt}</text>
+    ${sub ? `<text x="60" y="60" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700" fill="currentColor" opacity="0.68">${sub}</text>` : ""}
   `);
 
   const wordCard = (main, sub = "", color = "currentColor", size = 21) => wrap(`
     <rect x="10" y="13" width="100" height="46" rx="11" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
-    <text x="60" y="${sub ? 39 : 43}" text-anchor="middle" font-family="Andika, sans-serif" font-size="${size}" font-weight="700" font-style="italic" fill="${color}">${main}</text>
-    ${sub ? `<text x="60" y="53" text-anchor="middle" font-family="Andika, sans-serif" font-size="10.2" font-weight="700" fill="currentColor" opacity="0.62">${sub}</text>` : ""}
+    <text x="60" y="${sub ? 39 : 43}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="${size}" font-weight="700" font-style="italic" fill="${color}">${main}</text>
+    ${sub ? `<text x="60" y="53" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="10.2" font-weight="700" fill="currentColor" opacity="0.62">${sub}</text>` : ""}
   `);
 
   switch (svgKey) {
@@ -291,12 +291,12 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
     case "cresc":
       return wrap(`
         <path d="M 18 33 L 102 20 M 18 33 L 102 46" fill="none" stroke="${accent}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        ${compact ? "" : `<text x="60" y="63" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" font-style="italic" fill="currentColor" opacity="0.72">cresc.</text>`}
+        ${compact ? "" : `<text x="60" y="63" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" font-style="italic" fill="currentColor" opacity="0.72">cresc.</text>`}
       `);
     case "decresc":
       return wrap(`
         <path d="M 18 20 L 102 33 M 18 46 L 102 33" fill="none" stroke="${accent}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-        ${compact ? "" : `<text x="60" y="63" text-anchor="middle" font-family="Andika, sans-serif" font-size="12" font-weight="700" font-style="italic" fill="currentColor" opacity="0.72">dim. / decresc.</text>`}
+        ${compact ? "" : `<text x="60" y="63" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" font-style="italic" fill="currentColor" opacity="0.72">dim. / decresc.</text>`}
       `);
 
     // --- 2. TEMPO & CHARAKTER ---
@@ -310,7 +310,7 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
     case "presto":      return wordCard("Presto", "168–200 BPM", sage, 21);
     case "ritardando":
       return wrap(`
-        <text x="60" y="34" text-anchor="middle" font-family="Andika, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="${sage}">rit. / rall.</text>
+        <text x="60" y="34" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="21" font-weight="700" font-style="italic" fill="${sage}">rit. / rall.</text>
         <line x1="16" y1="50" x2="104" y2="50" stroke="${sage}" stroke-width="2" stroke-dasharray="2 3 4 4 6 5" stroke-linecap="round" opacity="0.8"/>
         <circle cx="22" cy="50" r="2.2" fill="${sage}"/>
         <circle cx="38" cy="50" r="2.2" fill="${sage}"/>
@@ -319,7 +319,7 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
       `);
     case "accelerando":
       return wrap(`
-        <text x="60" y="34" text-anchor="middle" font-family="Andika, sans-serif" font-size="21" font-weight="700" font-style="italic" fill="${sage}">accel.</text>
+        <text x="60" y="34" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="21" font-weight="700" font-style="italic" fill="${sage}">accel.</text>
         <line x1="16" y1="50" x2="104" y2="50" stroke="${sage}" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
         <circle cx="20" cy="50" r="2.2" fill="${sage}"/>
         <circle cx="52" cy="50" r="2.2" fill="${sage}"/>
@@ -428,7 +428,7 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
     case "trill":
       return wrap(`
         ${buildNotationMiniStaffLinesSVG(28, 8, 12, 108, 0.28)}
-        <text x="33" y="21" text-anchor="middle" font-family="Andika, Georgia, serif" font-size="19" font-weight="700" font-style="italic" fill="${lilac}">tr</text>
+        <text x="33" y="21" text-anchor="middle" font-family="'Lauscher Sans', Georgia, serif" font-size="19" font-weight="700" font-style="italic" fill="${lilac}">tr</text>
         <path d="M 48 16 Q 53 10, 58 16 T 68 16 T 78 16 T 88 16 T 98 16" fill="none" stroke="${lilac}" stroke-width="2.4" stroke-linecap="round"/>
         <ellipse cx="42" cy="44" rx="6.2" ry="4.4" transform="rotate(-18 42 44)" fill="none" stroke="currentColor" stroke-width="2.0"/>
         <line x1="47.8" y1="43" x2="47.8" y2="23" stroke="currentColor" stroke-width="1.8"/>
@@ -476,7 +476,7 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
         <ellipse cx="28" cy="52" rx="5.5" ry="3.9" transform="rotate(-18 28 52)" fill="currentColor"/>
         <ellipse cx="92" cy="24" rx="5.5" ry="3.9" transform="rotate(-18 92 24)" fill="currentColor"/>
         <path d="M 38 48 Q 43 42, 49 43 T 60 38 T 71 33 T 82 28" fill="none" stroke="${lilac}" stroke-width="2.5" stroke-linecap="round"/>
-        <text x="59" y="25" text-anchor="middle" font-family="Andika, sans-serif" font-size="10.5" font-weight="700" font-style="italic" fill="${lilac}" transform="rotate(-23 59 25)">gliss.</text>
+        <text x="59" y="25" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="10.5" font-weight="700" font-style="italic" fill="${lilac}" transform="rotate(-23 59 25)">gliss.</text>
       `);
     case "tremolo":
       return wrap(`
@@ -490,7 +490,7 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
     case "octave-8va":
       return wrap(`
         ${buildNotationMiniStaffLinesSVG(28, 8, 12, 108, 0.28)}
-        <text x="27" y="19" text-anchor="middle" font-family="Andika, sans-serif" font-size="14" font-weight="700" font-style="italic" fill="${lilac}">8va</text>
+        <text x="27" y="19" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="14" font-weight="700" font-style="italic" fill="${lilac}">8va</text>
         <path d="M 43 14 H 102 V 22" fill="none" stroke="${lilac}" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
         <ellipse cx="56" cy="40" rx="5.5" ry="3.9" transform="rotate(-18 56 40)" fill="currentColor"/>
         <ellipse cx="84" cy="36" rx="5.5" ry="3.9" transform="rotate(-18 84 36)" fill="currentColor"/>
@@ -500,12 +500,12 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
         ${buildNotationMiniStaffLinesSVG(14, 8, 12, 108, 0.28)}
         <ellipse cx="56" cy="34" rx="5.5" ry="3.9" transform="rotate(-18 56 34)" fill="currentColor"/>
         <ellipse cx="84" cy="38" rx="5.5" ry="3.9" transform="rotate(-18 84 38)" fill="currentColor"/>
-        <text x="27" y="62" text-anchor="middle" font-family="Andika, sans-serif" font-size="14" font-weight="700" font-style="italic" fill="${lilac}">8vb</text>
+        <text x="27" y="62" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="14" font-weight="700" font-style="italic" fill="${lilac}">8vb</text>
         <path d="M 43 58 H 102 V 50" fill="none" stroke="${lilac}" stroke-width="2.2" stroke-dasharray="4 3" stroke-linecap="round"/>
       `);
     case "pedal":
       return wrap(`
-        <text x="34" y="45" text-anchor="middle" font-family="Andika, Georgia, serif" font-size="22" font-weight="700" font-style="italic" fill="${lilac}">Ped.</text>
+        <text x="34" y="45" text-anchor="middle" font-family="'Lauscher Sans', Georgia, serif" font-size="22" font-weight="700" font-style="italic" fill="${lilac}">Ped.</text>
         <line x1="58" y1="40" x2="77" y2="40" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3" opacity="0.5"/>
         <g transform="translate(92 38)" stroke="${accent}" stroke-width="2.4" stroke-linecap="round">
           <line x1="0" y1="-8" x2="0" y2="8"/>
@@ -537,9 +537,9 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
       return wrap(`
         ${buildNotationMiniStaffLinesSVG(30, 8, 8, 112, 0.30)}
         <path d="M 14 24 V 11 H 58 V 24" fill="none" stroke="${accent}" stroke-width="2.2"/>
-        <text x="23" y="22" font-family="Andika, sans-serif" font-size="11.5" font-weight="700" fill="${accent}">1.</text>
+        <text x="23" y="22" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" fill="${accent}">1.</text>
         <path d="M 63 24 V 11 H 108" fill="none" stroke="${sage}" stroke-width="2.2"/>
-        <text x="72" y="22" font-family="Andika, sans-serif" font-size="11.5" font-weight="700" fill="${sage}">2.</text>
+        <text x="72" y="22" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" fill="${sage}">2.</text>
         <line x1="56" y1="30" x2="56" y2="62" stroke="${accent}" stroke-width="1.6"/>
         <rect x="58.8" y="30" width="3.4" height="32" fill="${accent}"/>
         <circle cx="51" cy="42" r="2.0" fill="${accent}"/>
@@ -569,7 +569,7 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
     case "multi-rest":
       return wrap(`
         ${buildNotationMiniStaffLinesSVG(22, 8, 12, 108, 0.32)}
-        <text x="60" y="16" text-anchor="middle" font-family="Andika, sans-serif" font-size="14" font-weight="700" fill="${accent}">8</text>
+        <text x="60" y="16" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="14" font-weight="700" fill="${accent}">8</text>
         <line x1="28" y1="28" x2="28" y2="48" stroke="${accent}" stroke-width="2.4"/>
         <rect x="28" y="34" width="64" height="8" fill="${accent}"/>
         <line x1="92" y1="28" x2="92" y2="48" stroke="${accent}" stroke-width="2.4"/>
@@ -585,13 +585,13 @@ function buildNotationSymbolSVG(svgKey, opts = {}) {
       return wrap(`
         <rect x="8" y="13" width="104" height="46" rx="11" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
         ${buildSegnoGlyphInner(24, 36, 0.68, accent)}
-        <text x="62" y="41" text-anchor="middle" font-family="Andika, sans-serif" font-size="13.5" font-weight="700" font-style="italic" fill="currentColor">D.S. al</text>
+        <text x="62" y="41" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="13.5" font-weight="700" font-style="italic" fill="currentColor">D.S. al</text>
         ${buildCodaGlyphInner(97, 36, 0.65, accent)}
       `);
     case "dc-al-coda":
       return wrap(`
         <rect x="8" y="13" width="104" height="46" rx="11" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.2"/>
-        <text x="48" y="41" text-anchor="middle" font-family="Andika, sans-serif" font-size="14.5" font-weight="700" font-style="italic" fill="${accent}">D.C. al</text>
+        <text x="48" y="41" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="14.5" font-weight="700" font-style="italic" fill="${accent}">D.C. al</text>
         ${buildCodaGlyphInner(92, 36, 0.68, accent)}
       `);
     default:
@@ -620,7 +620,7 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
 
   const drawBox = (x, w, label, tint = "currentColor", tintOpacity = 0.08) => `
     <rect x="${x + 6}" y="42" width="${w - 12}" height="26" rx="7" fill="${tint}" fill-opacity="${tintOpacity}" stroke="${tint}" stroke-opacity="0.34" stroke-width="1.2"/>
-    <text x="${x + w / 2}" y="60" text-anchor="middle" font-family="Andika, sans-serif" font-size="15.5" font-weight="700" fill="currentColor">${label}</text>
+    <text x="${x + w / 2}" y="60" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="15.5" font-weight="700" fill="currentColor">${label}</text>
   `;
 
   const barline = (x) => `<line x1="${x}" y1="40" x2="${x}" y2="70" stroke="currentColor" stroke-width="1.35" opacity="0.55"/>`;
@@ -663,11 +663,11 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
       ${drawBox(24, 102, "A", sage, 0.12)}
       ${barline(128)}
       <path d="M 131 32 V 16 H 232 V 32" fill="none" stroke="${accent}" stroke-width="2.1"/>
-      <text x="140" y="29" font-family="Andika, sans-serif" font-size="11.5" font-weight="700" fill="${accent}">1.</text>
+      <text x="140" y="29" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" fill="${accent}">1.</text>
       ${drawBox(130, 94, "B", accent, 0.12)}
       ${repeatClose(234)}
       <path d="M 239 32 V 16 H 344" fill="none" stroke="${lilac}" stroke-width="2.1"/>
-      <text x="248" y="29" font-family="Andika, sans-serif" font-size="11.5" font-weight="700" fill="${lilac}">2.</text>
+      <text x="248" y="29" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" fill="${lilac}">2.</text>
       ${drawBox(238, 102, "C", lilac, 0.12)}
       ${finalBar(344)}
     `;
@@ -678,10 +678,10 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
       ${drawBox(14, 108, "A", sage, 0.10)}
       ${barline(124)}
       ${drawBox(124, 108, "B", sage, 0.10)}
-      <text x="226" y="29" text-anchor="end" font-family="Andika, sans-serif" font-size="12.5" font-weight="700" font-style="italic" fill="${sage}">Fine</text>
+      <text x="226" y="29" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="12.5" font-weight="700" font-style="italic" fill="${sage}">Fine</text>
       ${barline(232)}
       ${drawBox(234, 108, "C", accent, 0.10)}
-      <text x="342" y="29" text-anchor="end" font-family="Andika, sans-serif" font-size="12" font-weight="700" font-style="italic" fill="${accent}">D.C. al Fine</text>
+      <text x="342" y="29" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" font-style="italic" fill="${accent}">D.C. al Fine</text>
       ${finalBar(344)}
     `;
   } else if (scenarioId === "flow-ds-fine") {
@@ -694,10 +694,10 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
       ${drawBox(94, 80, "B", sage, 0.11)}
       ${barline(176)}
       ${drawBox(176, 80, "C", sage, 0.11)}
-      <text x="252" y="28" text-anchor="end" font-family="Andika, sans-serif" font-size="12" font-weight="700" font-style="italic" fill="${sage}">Fine</text>
+      <text x="252" y="28" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="12" font-weight="700" font-style="italic" fill="${sage}">Fine</text>
       ${barline(258)}
       ${drawBox(260, 84, "D", accent, 0.10)}
-      <text x="346" y="28" text-anchor="end" font-family="Andika, sans-serif" font-size="11.5" font-weight="700" font-style="italic" fill="${accent}">D.S. al Fine</text>
+      <text x="346" y="28" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" font-style="italic" fill="${accent}">D.S. al Fine</text>
       ${finalBar(346)}
     `;
   } else if (scenarioId === "flow-ds-coda") {
@@ -709,14 +709,14 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
       ${barline(80)}
       ${buildSegnoGlyphInner(90, 22, 0.62, accent)}
       ${drawBox(82, 82, "B", sage, 0.11)}
-      <text x="148" y="27" text-anchor="end" font-family="Andika, sans-serif" font-size="10.2" font-weight="700" font-style="italic" fill="${lilac}">al</text>
+      <text x="148" y="27" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="10.2" font-weight="700" font-style="italic" fill="${lilac}">al</text>
       ${buildCodaGlyphInner(158, 22, 0.56, lilac)}
       ${barline(166)}
       ${drawBox(166, 82, "C", accent, 0.10)}
-      <text x="248" y="27" text-anchor="end" font-family="Andika, sans-serif" font-size="10.8" font-weight="700" font-style="italic" fill="${accent}">D.S. al Coda</text>
+      <text x="248" y="27" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="10.8" font-weight="700" font-style="italic" fill="${accent}">D.S. al Coda</text>
       ${barline(250)}
       ${buildCodaGlyphInner(282, 22, 0.64, lilac)}
-      <text x="296" y="26" font-family="Andika, sans-serif" font-size="11" font-weight="700" fill="${lilac}">Coda</text>
+      <text x="296" y="26" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700" fill="${lilac}">Coda</text>
       ${barline(268)}
       ${drawBox(270, 76, "D", lilac, 0.14)}
       ${finalBar(348)}
@@ -728,16 +728,16 @@ function buildNotationFlowDiagramSVG(scenarioId, opts = {}) {
       ${drawStaff(268, 350)}
       ${barline(10)}
       ${drawBox(10, 82, "A", sage, 0.11)}
-      <text x="74" y="27" text-anchor="end" font-family="Andika, sans-serif" font-size="10.2" font-weight="700" font-style="italic" fill="${lilac}">al</text>
+      <text x="74" y="27" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="10.2" font-weight="700" font-style="italic" fill="${lilac}">al</text>
       ${buildCodaGlyphInner(84, 22, 0.56, lilac)}
       ${barline(94)}
       ${drawBox(94, 76, "B")}
       ${barline(172)}
       ${drawBox(172, 76, "C", accent, 0.10)}
-      <text x="248" y="27" text-anchor="end" font-family="Andika, sans-serif" font-size="10.8" font-weight="700" font-style="italic" fill="${accent}">D.C. al Coda</text>
+      <text x="248" y="27" text-anchor="end" font-family="'Lauscher Sans', sans-serif" font-size="10.8" font-weight="700" font-style="italic" fill="${accent}">D.C. al Coda</text>
       ${barline(250)}
       ${buildCodaGlyphInner(282, 22, 0.64, lilac)}
-      <text x="296" y="26" font-family="Andika, sans-serif" font-size="11" font-weight="700" fill="${lilac}">Coda</text>
+      <text x="296" y="26" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700" fill="${lilac}">Coda</text>
       ${barline(268)}
       ${drawBox(270, 76, "D", lilac, 0.14)}
       ${finalBar(348)}

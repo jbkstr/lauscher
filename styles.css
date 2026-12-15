@@ -1,55 +1,67 @@
 /* =====================================================
-   SCHRIFT: Andika (SIL Open Font License, siehe fonts/Andika/OFL.txt)
-   Andika hat nur Regular & Bold: 100–549 → Regular, 550–1000 → Bold,
-   damit die App-Stärken 600/700/800/900 echtes Bold nutzen statt Kunst-Fett.
+   SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
+   Angepasster Fork von Andika 7.000 mit 4 echten Gewichten (Regular, Medium, SemiBold, Bold)
+   samt Kursiv-Schnitten, eingebackenen Buchstaben-/Ziffern-Varianten, ergänztem ♮ und
+   optisch zentrierten Metriken (kein ascent-override-Workaround mehr nötig).
+   4-Stufen-Zuordnung passend zur CSS-Gewichtsskala der App:
+     100–499 → Regular (400)  |  500–649 → Medium (500)
+     650–749 → SemiBold (600) |  750–1000 → Bold (700)
    ===================================================== */
 @font-face {
-  font-family: "Andika";
-  src: url("fonts/Andika/Andika-Regular.ttf") format("truetype");
-  font-weight: 100 549;
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Regular.woff2") format("woff2");
+  font-weight: 100 499;
   font-style: normal;
   font-display: swap;
-  /* Andika: Oberlänge 122 % / Unterlänge 39 % lässt Text ~0,06 em zu tief stehen.
-     Gleiche Zeilenhöhe (161 %), aber Versalien optisch mittig. Safari ignoriert das (unverändert). */
-  ascent-override: 116%;
-  descent-override: 45%;
-  line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Andika";
-  src: url("fonts/Andika/Andika-Bold.ttf") format("truetype");
-  font-weight: 550 1000;
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Medium.woff2") format("woff2");
+  font-weight: 500 649;
   font-style: normal;
   font-display: swap;
-  /* Andika: Oberlänge 122 % / Unterlänge 39 % lässt Text ~0,06 em zu tief stehen.
-     Gleiche Zeilenhöhe (161 %), aber Versalien optisch mittig. Safari ignoriert das (unverändert). */
-  ascent-override: 116%;
-  descent-override: 45%;
-  line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Andika";
-  src: url("fonts/Andika/Andika-Italic.ttf") format("truetype");
-  font-weight: 100 549;
-  font-style: italic;
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-SemiBold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: normal;
   font-display: swap;
-  /* Andika: Oberlänge 122 % / Unterlänge 39 % lässt Text ~0,06 em zu tief stehen.
-     Gleiche Zeilenhöhe (161 %), aber Versalien optisch mittig. Safari ignoriert das (unverändert). */
-  ascent-override: 116%;
-  descent-override: 45%;
-  line-gap-override: 0%;
 }
 @font-face {
-  font-family: "Andika";
-  src: url("fonts/Andika/Andika-BoldItalic.ttf") format("truetype");
-  font-weight: 550 1000;
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Italic.woff2") format("woff2");
+  font-weight: 100 499;
   font-style: italic;
   font-display: swap;
-  /* Andika: Oberlänge 122 % / Unterlänge 39 % lässt Text ~0,06 em zu tief stehen.
-     Gleiche Zeilenhöhe (161 %), aber Versalien optisch mittig. Safari ignoriert das (unverändert). */
-  ascent-override: 116%;
-  descent-override: 45%;
-  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-MediumItalic.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-BoldItalic.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: italic;
+  font-display: swap;
 }
 
 :root {
@@ -1043,7 +1055,7 @@ button, input, select, textarea {
 html, body {
   background-color: var(--bg-base);
   color: var(--raccoon-dark);
-  font-family: "Andika", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "Lauscher Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   height: 100vh;
   height: 100dvh;
   max-height: 100vh;
@@ -14278,14 +14290,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--sage-strong);
 }
 
-/* iOS/WebKit ohne ascent-override & ohne text-box-trim: Andika-Ziffern/-Versalien liegen ~0,0525 em zu tief → exakt anheben */
-@supports (-webkit-touch-callout: none) and (not (text-box-trim: trim-both)) {
-  .metro-bpm-trigger .metro-bpm-digits,
-  .metro-bpm-unit {
-    transform: translateY(-0.0525em);
-  }
-}
-
 /* Moderne Browser (Safari 18.2+ / iOS 18.2+ / Chrome 133+): exakte optische Versal-/Ziffern-Mitte zur Kachel */
 @supports (text-box-trim: trim-both) and (text-box-edge: cap alphabetic) {
   .metro-bpm-trigger .metro-bpm-digits,
@@ -15880,7 +15884,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 /* Sehr wenig Platz (Notreserve fit-4): nur Status & Hauptzeile mit kleinem zentrierten Eck-Begleiter */
-@container exstage (max-height: 66px) {
+@container exstage (max-height: 82px) {
   .central-stage:not(.is-sing-match):not(.is-soundstage) {
     padding: 0.14rem 0.6rem;
     min-height: 0;
@@ -15908,6 +15912,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     bottom: 0;
     margin-block: auto;
     inset-inline-start: 0.3rem;
+  }
+  #centralStageCard.is-midi-play:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+    width: 26px;
+    height: 26px;
   }
   .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
     display: none;
@@ -22395,8 +22403,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-size: 0.95rem;
   color: var(--raccoon-dark);
   line-height: 1.22;
-  overflow-wrap: anywhere;
-  hyphens: auto;
+  overflow-wrap: break-word;
+  hyphens: none;
 }
 
 .nts-card-meta-row {
@@ -36188,7 +36196,7 @@ button.account-row:focus-visible {
       padding-inline: 2.95rem;
     }
   }
-  @container exstage (max-height: 66px) {
+  @container exstage (max-height: 82px) {
     #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual),
     #viewWarmup #warmupStageCard {
       min-height: 0;
@@ -36202,6 +36210,10 @@ button.account-row:focus-visible {
       bottom: 0;
       margin-block: auto;
       inset-inline-start: 0.3rem;
+    }
+    #viewExercise #centralStageCard.is-midi-play:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) > .stage-mascot {
+      width: 26px;
+      height: 26px;
     }
     :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-sub,
     :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard:not(.is-sing-match):not(.is-soundstage):not(.has-interval-visual) .stage-main,
@@ -37108,14 +37120,6 @@ button.account-row:focus-visible {
 [data-lang="ur"] #appBottomBar .dock-action-btn .dock-btn-label,
 [data-lang="ar"] #appBottomBar .dock-action-btn .dock-btn-label {
   line-height: 1.35;
-}
-
-/* iOS/WebKit ohne ascent-override & ohne text-box-trim: Andika-Versalien liegen ~0,052 em zu tief → sanft anheben */
-@supports (-webkit-touch-callout: none) and (not (text-box-trim: trim-both)) {
-  :root:not([data-lang="ur"]):not([data-lang="ar"]) .dock-action-btn .dock-btn-label,
-  :root:not([data-lang="ur"]):not([data-lang="ar"]) #appBottomBar .dock-icon-btn .skip-btn-label {
-    transform: translateY(-0.055em);
-  }
 }
 
 /* Moderne Browser (Safari 18.2+ / iOS 18.2+ / Chrome 133+): exakte optische Versal-Mitte ohne Schätzwert */

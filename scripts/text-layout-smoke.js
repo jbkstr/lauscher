@@ -95,8 +95,8 @@
       reason: "Schwarze Tasten zeigen beide enharmonischen Namen bewusst übereinander (Cis / Des)" },
     { types: ["row-wrap", "hyphen-control"], selector: ".degree-btn",
       reason: "Antwort-Kacheln in Übungen: lange Antworten (fr „Contretemps“, pl „Długa–krótka“) dürfen zweizeilig mit Silbentrennung umbrechen, die Kachel wächst mit" },
-    { types: ["row-wrap"], selector: "#feedbackContainer .btn-tool",
-      reason: "Diagnose-Knöpfe nach falscher Antwort sind bewusst zweizeilig erlaubt (white-space: normal); in der Notreserve fit-4 entfällt dafür der Feedback-Text" },
+    { types: ["row-wrap"], selector: "#feedbackContainer .btn-tool, #feedbackContainer .feedback-pair-btn",
+      reason: "Diagnose- und Vergleichs-Knöpfe nach falscher Antwort sind bewusst zweizeilig erlaubt (white-space: normal); in der Notreserve fit-4 entfällt dafür der Feedback-Text" },
     { types: ["row-wrap"], selector: ".exam-seg-btn",
       reason: "Zweier-Segment der Prüfungs-Optionen mit beschreibenden Texten („Auswertung am Ende (Blind)“): zweizeilig gewollt" },
     { types: ["row-wrap", "hyphen-control"], selector: ".warmup-phase-pill",
@@ -109,6 +109,8 @@
       reason: "Stereobild Stufe 4: drei Instrument-Knöpfe nebeneinander, lange Namen (pl „Perkusjonalia“) brechen zweizeilig mit Silbentrennung statt „…“" },
     { types: ["hyphen-control"], selector: ".cof-chord-role, .nns-deg-role",
       reason: "Funktionsnamen (Subdominante, Ввідний домінантовий …) in 60–70 px breiten Akkord-Kacheln: Silbentrennung statt Überstand" },
+    { types: ["lone-symbol"], selector: ".legal-license-text",
+      reason: "Wortgetreuer Original-Lizenztext (SIL OFL 1.1) enthält offizielle ASCII-Trennlinien aus Bindestrichen" },
   ];
 
   const VIEWPORT_PRESETS = {
