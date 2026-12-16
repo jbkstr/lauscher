@@ -3,7 +3,8 @@
 //  • :hover nur innerhalb von @media (hover: hover)
 //  • font-family nur Lauscher Sans / Lauscher Display (+ RTL-Rückfall Noto Naskh Arabic, inherit, var(--font-display))
 //  • color-mix() hat davor eine einfache Rückfallfarbe für dieselbe Eigenschaft
-//  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen aller Themes (hell & dunkel)
+//  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen sowie --*-strong auf --sage/--peach/--lilac
+//    in allen Themes (hell & dunkel)
 // Bestandsverstöße stehen bewusst sichtbar in den Allowlists unten (mit Begründung) – neue Verstöße lassen den Test scheitern.
 "use strict";
 
@@ -167,7 +168,7 @@ module.exports = (t) => {
     assert.deepStrictEqual(stale, [], "Veraltete Einträge in COLOR_MIX_FALLBACK_ALLOWLIST – Rückfall ist inzwischen da, Eintrag entfernen");
   });
 
-  t.test("WCAG-Kontrast ≥ 4,5:1 für Status- & Grundtext-Tokens in allen Themes (hell & dunkel)", { tier: "fast", isolate: false }, () => {
+  t.test("WCAG-Kontrast ≥ 4,5:1 für Status- & Grundtext-Tokens sowie Akzent auf Pastell in allen Themes (hell & dunkel)", { tier: "fast", isolate: false }, () => {
     const themes = getLex("VALID_THEMES").slice();
     assert.ok(themes.length >= 9, "VALID_THEMES nicht lesbar");
     const tokenSets = buildRootTokenResolver(tree());
@@ -190,6 +191,20 @@ module.exports = (t) => {
             const key = `${theme}|${appearance}|${fgName}|${bgName}`;
             if (ratio < 4.5 && !CONTRAST_ALLOWLIST.has(key)) failures.push(`${theme}/${appearance}: ${fgName} auf ${bgName} = ${ratio.toFixed(2)}:1`);
           }
+        }
+      }
+    }
+    // Akzent-Schrift auf voller Pastell-Fläche (Zieltags, gedrückte Chips, Tastenbeschriftungen)
+    for (const theme of themes) {
+      for (const appearance of darkOnly.has(theme) ? ["dark"] : ["light", "dark"]) {
+        const tokens = tokenSets(theme, appearance);
+        for (const accent of ["sage", "peach", "lilac"]) {
+          const fg = tokens.resolve(`var(--${accent}-strong)`);
+          const bg = tokens.resolve(`var(--${accent})`);
+          if (!fg || !bg) { unresolved.push(`${theme}/${appearance} --${accent}-strong auf --${accent}`); continue; }
+          const ratio = cssLib.contrastRatio(cssLib.compositeOver(fg, bg), bg);
+          checked++;
+          if (ratio < 4.5) failures.push(`${theme}/${appearance}: --${accent}-strong auf --${accent} = ${ratio.toFixed(2)}:1`);
         }
       }
     }

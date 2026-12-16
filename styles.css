@@ -90,7 +90,7 @@
   /* Pastell-Akzente */
   --sage: #B8E0C8;
   --sage-soft: #E5F4EB;
-  --sage-strong: #2E6F4E;
+  --sage-strong: #2A6648; /* ≥ 4,5:1 auf --sage & --sage-soft */
 
   --peach: #FFD6BA;
   --peach-soft: #FFF0E5;
@@ -459,7 +459,7 @@
   --surface-warm: #343842;
   --surface-hover: #3F4451;
 
-  --sage: #385E4C;
+  --sage: #355847; /* --sage-strong darauf ≥ 4,5:1 */
   --sage-soft: #283C33;
   --sage-strong: #8FD7B0;
 
@@ -563,7 +563,7 @@
   --surface-warm: #353141;
   --surface-hover: #403C4E;
 
-  --sage: #355B4E;
+  --sage: #325649; /* --sage-strong darauf ≥ 4,5:1 */
   --sage-soft: #263E36;
   --sage-strong: #8ED4BA;
 
@@ -3596,7 +3596,7 @@ button.practice-cal-day {
 
 .ios-edge-back-indicator.is-armed {
   background-color: var(--sage);
-  color: #FFFFFF;
+  color: var(--icon-ink);
   border-color: var(--sage-strong);
 }
 
@@ -5235,7 +5235,6 @@ button.practice-cal-day {
 
 .piano-white-key.is-c-key .piano-note-hint {
   color: var(--sage-strong);
-  opacity: 0.92;
 }
 
 .piano-white-key.is-root-key {
@@ -5317,7 +5316,7 @@ button.practice-cal-day {
 }
 
 .piano-black-key.key-correct {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%) !important;
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%) !important;
   border-color: var(--sage-strong) !important;
 }
 
@@ -5470,13 +5469,13 @@ button.practice-cal-day {
 }
 
 .piano-black-key.is-root-key {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   border-color: var(--peach-strong);
   color: var(--on-strong-accent);
 }
 
 .piano-black-key.key-in-scale:active {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
   transform: translateX(-50%) translateY(1.5px);
 }
@@ -7610,7 +7609,7 @@ body,
 
 [data-appearance="dark"] .piano-black-key.key-in-scale:active,
 [data-appearance="dark"] .piano-black-key.notation-black-active:active {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
 }
 
 [data-appearance="dark"] .freeplay-kb-white.is-active .freeplay-kb-white-label,
@@ -7634,7 +7633,7 @@ body,
 }
 
 [data-appearance="dark"] .piano-black-key.is-root-key {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   border-color: var(--peach-strong);
   color: var(--on-strong-accent);
 }
@@ -7655,7 +7654,7 @@ body,
 }
 
 [data-appearance="dark"] .piano-black-key.key-correct {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%) !important;
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%) !important;
   border-color: var(--sage-strong) !important;
   color: var(--on-strong-accent) !important;
 }
@@ -11511,12 +11510,12 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
 }
 
 .warmup-kb-black.is-tonic {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   border-color: var(--peach-strong);
 }
 
 .warmup-kb-black.is-active {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%) !important;
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%) !important;
   border-color: var(--sage-strong) !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
   transform: translateX(-50%) translateY(1.5px);
@@ -13873,7 +13872,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 .piano-black-key.notation-black-active:active {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
   transform: translateX(-50%) translateY(1.5px);
 }
@@ -18119,14 +18118,14 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .freeplay-kb-black.is-active,
 .freeplay-kb-black.is-pressed {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
   color: var(--on-strong-accent);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
   transform: translateX(-50%) translateY(1.5px);
 }
 
 .freeplay-kb-black.is-root-key {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   color: var(--on-strong-accent);
 }
 
@@ -19599,7 +19598,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .nns-key-pill.active .nns-key-pill-sig {
   color: var(--peach-strong);
-  opacity: 0.85;
 }
 
 .nns-mode-note,
@@ -19817,7 +19815,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .nns-degree-tile.is-active-sound .nns-deg-meta,
 .nns-degree-tile.is-active-sound .nns-deg-role {
   color: var(--btn-primary-fg);
-  opacity: 0.88;
 }
 
 .nns-diagram-note {
@@ -19908,12 +19905,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .nns-capo-stat.is-capo .nns-capo-stat-lbl {
   color: var(--peach-strong);
-  opacity: 0.88;
 }
 
 .nns-capo-stat.is-shape .nns-capo-stat-lbl {
   color: var(--sage-strong);
-  opacity: 0.88;
 }
 
 .nns-capo-chevron {
@@ -20009,7 +20004,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .nns-capo-dropdown-opt.is-selected small {
   color: var(--peach-strong);
-  opacity: 0.85;
 }
 
 .nns-capo-grid {
@@ -20084,7 +20078,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .nns-capo-tile.is-active-sound .nns-capo-num,
 .nns-capo-tile.is-active-sound .nns-capo-sound-chord {
   color: var(--btn-primary-fg);
-  opacity: 0.86;
 }
 
 /* 12-Tonarten-Matrix */
@@ -21227,7 +21220,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .lupe-dot.is-target {
   background: var(--sage-strong);
-  color: #FFFFFF;
+  color: var(--on-strong-accent);
   transition: transform 0.14s ease, background-color 0.14s ease;
 }
 
@@ -25323,7 +25316,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   opacity: 1;
 }
 .midi-fallback-kb .piano-black-key.is-selected {
-  background: linear-gradient(180deg, var(--lilac-strong) 0%, var(--lilac) 100%);
+  background: linear-gradient(180deg, var(--lilac) 0%, var(--lilac-strong) 58%);
   border-color: var(--lilac-strong);
   color: var(--on-strong-accent);
 }
@@ -25336,7 +25329,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   opacity: 1;
 }
 .midi-fallback-kb .piano-black-key.is-done {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
   border-color: var(--sage-strong);
   color: var(--on-strong-accent);
 }
@@ -30299,12 +30292,12 @@ html.is-pinch-zoomed .view-container {
 }
 
 .pg-kb .freeplay-kb-black.is-root-key {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   color: var(--on-strong-accent);
 }
 
 .pg-kb .freeplay-kb-black.is-char-key {
-  background: linear-gradient(180deg, var(--lilac-strong) 0%, var(--lilac) 100%);
+  background: linear-gradient(180deg, var(--lilac) 0%, var(--lilac-strong) 58%);
   color: var(--on-strong-accent);
 }
 
@@ -33301,7 +33294,7 @@ button.account-row:focus-visible {
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-refresh-chip {
-  background: rgba(235, 168, 52, 0.18);
+  background: rgba(235, 168, 52, 0.12);
   color: var(--status-warn-text);
 }
 
