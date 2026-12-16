@@ -340,7 +340,7 @@ function bindWelcomeOnboardingControls() {
   if (nameInput) {
     nameInput.addEventListener("input", () => {
       if (!state.profile) state.profile = createDefaultProfile();
-      state.profile.name = String(nameInput.value || "").trim().slice(0, 24);
+      state.profile.name = truncateUserText(nameInput.value || "", 24);
       saveUserProfile(state.profile);
       renderProfileAccountView();
       renderHomeProfileGreeting();

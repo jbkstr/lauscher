@@ -1076,7 +1076,7 @@ function saveMixFromEditor({ andStart = false } = {}) {
 
 function initPracticeMixControls() {
   document.getElementById("mixNameInput")?.addEventListener("input", (e) => {
-    _mixEditorState.title = String(e.target.value || "").slice(0, 36);
+    _mixEditorState.title = truncateUserText(e.target.value || "", 36, { trim: false });
   });
 
   document.getElementById("mixBuilderCatalogToggle")?.addEventListener("click", () => {

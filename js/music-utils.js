@@ -103,3 +103,19 @@ function formatHelmholtzNoteName(baseName, octave) {
   const sub = String(2 - oct).split("").map(d => HELMHOLTZ_SUBSCRIPT_DIGITS[Number(d)] || d).join("");
   return base.charAt(0).toUpperCase() + base.slice(1) + sub;
 }
+
+/**
+ * Kürzt nutzergetippten Text (Namen, Titel) auf höchstens `maxLength` UTF-16-Einheiten,
+ * ohne ein Surrogatpaar (z. B. Emoji) zu zerschneiden – sonst bliebe ein halbes Zeichen
+ * stehen, das als „�“ erscheint und so ins Profil wandert. Trimmt standardmäßig vorher
+ * und nachher (idempotent); `{ trim: false }` für Live-Eingaben, bei denen ein Leerzeichen
+ * am Ende beim Tippen erhalten bleiben muss. Nicht für IDs oder reine ASCII-Felder nötig.
+ */
+function truncateUserText(value, maxLength, options = null) {
+  const trim = !(options && options.trim === false);
+  const max = Math.max(0, Math.floor(Number(maxLength)) || 0);
+  let text = String(value ?? "");
+  if (trim) text = text.trim();
+  text = text.slice(0, max).replace(/[\uD800-\uDBFF]$/, "");
+  return trim ? text.trim() : text;
+}

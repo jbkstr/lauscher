@@ -811,7 +811,7 @@ function sanitizeCustomThemeEntry(raw, slotIndex) {
   const idx = Math.max(0, Math.min(2, Number(slotIndex) || 0));
   const id = CUSTOM_THEME_SLOT_IDS[idx];
   const fallbackName = `Eigenes Theme ${idx + 1}`;
-  const name = String(raw.name || "").trim().slice(0, 28) || fallbackName;
+  const name = truncateUserText(raw.name || "", 28) || fallbackName;
   const built = buildDerivedCustomThemeVars(raw.colors || raw);
   return {
     id,
@@ -2905,7 +2905,7 @@ function sanitizeMetronomeProfileEntry(raw, fallbackIdx = 0) {
   const subdivision = normalizeMetronomeSubdivision(raw.subdivision);
   const sound = METRONOME_SOUND_PROFILES.includes(raw.sound) ? raw.sound : null;
   const fallbackName = `${beats.length}/4 · ${bpm} BPM`;
-  const name = String(raw.name || "").trim().slice(0, 32) || fallbackName;
+  const name = truncateUserText(raw.name || "", 32) || fallbackName;
   return {
     id: String(raw.id || `metro_${Date.now()}_${fallbackIdx}`).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48) || `metro_${fallbackIdx}`,
     name,
@@ -3573,7 +3573,7 @@ function sanitizeSavedExerciseEntry(raw, fallbackIdx = 0) {
   const cfg = sanitizeExerciseConfig(raw);
   if (!cfg) return null;
   const idStr = String(raw.id || `ex_${Date.now()}_${fallbackIdx}`).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
-  const titleStr = String(raw.title || "").trim().slice(0, 36) || getDefaultExerciseLabelForCatalog(cfg.mode);
+  const titleStr = truncateUserText(raw.title || "", 36) || getDefaultExerciseLabelForCatalog(cfg.mode);
   return {
     id: idStr || `ex_${Date.now()}_${fallbackIdx}`,
     title: titleStr,
@@ -3591,7 +3591,7 @@ function sanitizeMixStep(raw, fallbackIdx = 0) {
   const limitValue = Number.isFinite(parsedVal)
     ? Math.max(MIX_STEP_MIN_LIMIT, Math.min(MIX_STEP_MAX_LIMIT, parsedVal))
     : defaultVal;
-  const titleStr = String(raw.title || "").trim().slice(0, 36) || getDefaultExerciseLabelForCatalog(cfg.mode);
+  const titleStr = truncateUserText(raw.title || "", 36) || getDefaultExerciseLabelForCatalog(cfg.mode);
   const out = {
     title: titleStr,
     ...cfg,
@@ -3624,7 +3624,7 @@ function sanitizeMixEntry(raw, fallbackIdx = 0) {
   if (steps.length === 0) return null;
   const idStr = String(raw.id || `mix_${Date.now()}_${fallbackIdx}`).replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 48);
   const firstStep = steps[0];
-  const titleStr = String(raw.title || "").trim().slice(0, 36) || firstStep.title || getDefaultExerciseLabelForCatalog(firstStep.mode);
+  const titleStr = truncateUserText(raw.title || "", 36) || firstStep.title || getDefaultExerciseLabelForCatalog(firstStep.mode);
   return {
     id: idStr || `mix_${Date.now()}_${fallbackIdx}`,
     title: titleStr,
@@ -3701,7 +3701,7 @@ function sanitizeUserProfile(raw) {
 
   return {
     schemaVersion: PROFILE_SCHEMA_VERSION,
-    name: String(raw.name || "").trim().slice(0, 24),
+    name: truncateUserText(raw.name || "", 24),
     role: validRole,
     instruments: validInstruments,
     focus: focuses[0] || "allround",

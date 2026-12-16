@@ -720,7 +720,7 @@ function saveCurrentMetronomeProfile(nameOverride = null) {
   const beats = sanitizeMetronomeBeatsArray(state.metronome?.beats);
   const bpm = clampMetronomeBpm(state.metronome?.bpm);
   const sub = normalizeMetronomeSubdivision(state.metronome?.subdivision);
-  const cleanName = rawName.trim().slice(0, 32) || `${beats.length}/4 · ${bpm} BPM`;
+  const cleanName = truncateUserText(rawName, 32) || `${beats.length}/4 · ${bpm} BPM`;
 
   const newEntry = sanitizeMetronomeProfileEntry({
     id: `metro_${Date.now()}_${Math.floor(Math.random() * 1000)}`,

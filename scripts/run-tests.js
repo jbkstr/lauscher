@@ -6624,6 +6624,97 @@ runTest("Kapodaster (capo.js) & Tempo-Anzeige (tempo-display.js): Sanitization, 
   }
 });
 
+runTest("Nutzertext kürzen (truncateUserText): Emojis an der Längengrenze werden nie halbiert", () => {
+  const EMOJI = "\u{1F3B5}"; // 🎵, ein Surrogatpaar (2 UTF-16-Einheiten)
+  const hasLoneSurrogate = (s) => /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/.test(s);
+  // Emoji genau auf der Grenze: die erste Hälfte wäre Einheit N, die zweite N+1
+  const atBoundary = (n) => "a".repeat(n - 1) + EMOJI + "zz";
+  const expectClean = (label, value, n) => {
+    assert.equal(typeof value, "string", `${label}: kein Text`);
+    assert.ok(value.length <= n, `${label}: Länge ${value.length} > ${n}`);
+    assert.ok(!hasLoneSurrogate(value), `${label}: einzelnes Surrogat in ${JSON.stringify(value)}`);
+    assert.equal(value, "a".repeat(n - 1), `${label}: unerwartetes Ergebnis`);
+  };
+
+  // 1. Helfer selbst
+  for (const n of [1, 2, 24, 28, 32, 36]) {
+    const once = sb.truncateUserText(atBoundary(n), n);
+    expectClean(`truncateUserText(${n})`, once, n);
+    assert.equal(sb.truncateUserText(once, n), once, "Helfer nicht idempotent");
+  }
+  assert.equal(sb.truncateUserText(`  ${EMOJI}${EMOJI}  `, 4), EMOJI + EMOJI, "ganze Emojis bleiben erhalten");
+  assert.equal(sb.truncateUserText(`ab ${EMOJI}`, 4), "ab", "Leerzeichen vor abgeschnittenem Emoji wird getrimmt");
+  assert.equal(sb.truncateUserText("Mix ", 36, { trim: false }), "Mix ", "Live-Eingabe behält Leerzeichen am Ende");
+  assert.equal(sb.truncateUserText("ab" + EMOJI, 3, { trim: false }), "ab");
+  assert.equal(sb.truncateUserText("kaputt\uD83C", 36), "kaputt", "schon gespeichertes halbes Emoji am Ende wird geheilt");
+  assert.equal(sb.truncateUserText(null, 10), "");
+  assert.equal(sb.truncateUserText(undefined, 10), "");
+
+  // 2. Sanitizer im Profil (Länge, sauberes Ergebnis, erneutes Sanitizing ändert nichts)
+  const checkSanitizer = (label, n, run) => {
+    const first = run(atBoundary(n));
+    expectClean(label, first, n);
+    assert.equal(run(first), first, `${label}: Sanitizing nicht idempotent`);
+  };
+  checkSanitizer("Eigenes Theme", 28, (name) => sb.sanitizeCustomThemeEntry({ name, colors: {} }, 0).name);
+  checkSanitizer("Metronom-Profil", 32, (name) => sb.sanitizeMetronomeProfileEntry({ id: "metro_1", name, bpm: 100, beats: [] }, 0).name);
+  checkSanitizer("Gemerkte Übung", 36, (title) => sb.sanitizeSavedExerciseEntry({ id: "ex_1", mode: "cadence", title }, 0).title);
+  checkSanitizer("Mix-Schritt", 36, (title) => sb.sanitizeMixStep({ mode: "cadence", title }, 0).title);
+  checkSanitizer("Mix", 36, (title) => sb.sanitizeMixEntry({ id: "mix_1", title, steps: [{ mode: "cadence", title: "Schritt" }] }, 0).title);
+  checkSanitizer("Profilname", 24, (name) => sb.sanitizeUserProfile({ name }).name);
+  // Über den ganzen Profil-Weg: Mix mit Emoji-Titel bleibt nach doppeltem Sanitizing gleich
+  const profileOnce = sb.sanitizeUserProfile({ name: atBoundary(24), mixes: [{ id: "mix_1", title: atBoundary(36), steps: [{ mode: "cadence", title: atBoundary(36) }] }] });
+  const profileTwice = sb.sanitizeUserProfile(JSON.parse(JSON.stringify(profileOnce)));
+  assert.equal(JSON.stringify(profileTwice.mixes), JSON.stringify(profileOnce.mixes));
+  assert.equal(profileTwice.name, profileOnce.name);
+
+  // 3. Eingabe-Wege mit eigenem Kürzen: Metronom speichern, Willkommens-Name, Mix-Editor
+  const st = getLex("state");
+  const origGetById = sb.document.getElementById;
+  const backupProfile = JSON.stringify(st.profile);
+  const backupMetronome = st.metronome ? JSON.parse(JSON.stringify(st.metronome)) : st.metronome;
+  const backupMixEditor = JSON.stringify(getLex("_mixEditorState"));
+  try {
+    const metroEntry = sb.saveCurrentMetronomeProfile(atBoundary(32));
+    expectClean("Metronom speichern", metroEntry.name, 32);
+
+    const stubs = {};
+    sb.document.getElementById = (id) => {
+      if (!stubs[id]) {
+        const el = createStubElement();
+        el.id = id;
+        el._handlers = {};
+        el.addEventListener = (type, fn) => { el._handlers[type] = fn; };
+        stubs[id] = el;
+      }
+      return stubs[id];
+    };
+    sb.bindWelcomeOnboardingControls();
+    const nameInput = stubs.welcomeProfileNameInput;
+    assert.ok(nameInput && typeof nameInput._handlers.input === "function", "Willkommens-Namensfeld nicht gebunden");
+    nameInput.value = atBoundary(24);
+    nameInput._handlers.input({ target: nameInput });
+    expectClean("Willkommens-Name", st.profile.name, 24);
+
+    sb.initPracticeMixControls();
+    const mixInput = stubs.mixNameInput;
+    assert.ok(mixInput && typeof mixInput._handlers.input === "function", "Mix-Namensfeld nicht gebunden");
+    mixInput.value = atBoundary(36);
+    mixInput._handlers.input({ target: mixInput });
+    expectClean("Mix-Editor", getLex("_mixEditorState").title, 36);
+  } finally {
+    sb.document.getElementById = origGetById;
+    st.profile = JSON.parse(backupProfile);
+    st.metronome = backupMetronome;
+    vm.runInContext(`_mixEditorState = ${backupMixEditor};`, sb);
+  }
+
+  // 4. Konto-Namensfeld & Theme-Editor (app.js, im DOMContentLoaded-Block, hier nicht ausführbar): Quelle prüfen
+  const appSrc = fs.readFileSync(path.join(ROOT, "app.js"), "utf8");
+  assert.ok(/state\.profile\.name = truncateUserText\(e\.target\.value \|\| "", 24\)/.test(appSrc), "Konto-Namensfeld kürzt nicht über truncateUserText");
+  assert.ok(/state\.customThemeEditor\.name = truncateUserText\(e\.target\.value \|\| "", 28, \{ trim: false \}\)/.test(appSrc), "Theme-Editor kürzt nicht über truncateUserText");
+});
+
 // Ergebnis-Ausgabe (inkl. Async-Tests)
 (async () => {
   for (const t of asyncTests) {
