@@ -25488,6 +25488,11 @@ html.is-pinch-zoomed .view-container {
   outline: none;
 }
 
+/* Willkommens-Assistent: Schritt-Überschriften bekommen den Fokus nur programmatisch (tabindex="-1") */
+.welcome-onboarding [tabindex="-1"]:focus {
+  outline: none;
+}
+
 /* Toast mit Aktion („Rückgängig“): antippbar, Text und Knopf nebeneinander */
 .app-toast.has-action {
   pointer-events: auto;

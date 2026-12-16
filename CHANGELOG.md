@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Fixed**
+- The welcome wizard now works properly with keyboard and screen readers: focus starts on the first step, moves to each new step's heading, stays inside the wizard instead of reaching the hidden app behind it, and the dialog is announced with the current step's title.
 - Shared homework links now respect Explorer Mode: exercises and levels hidden there (including behind the parent PIN) can no longer be started from a link. The start card explains why and still lets you save the exercise for later.
 - Improved readability of error and delete states in all themes: armed delete confirmations now use a deep error colour with matching ink, wrong answers in the melody rhythm picker and missed rhythm-tap beats use readable text on their red background, and error messages and danger tiles sit on a lighter tint. Rest chips and bar dividers in the melody rhythm picker show their borders again.
 - Corrected music-theory errors in the knowledge section: the accidentals staff now shows B and B♭ instead of D and D♭, the second-species counterpoint example no longer contains a melodic tritone, tenor and baritone saxophone transpositions now include the extra octave, and instrument ranges and range bars match (recorder, saxophone, Rhodes, accordion, harp, ukulele/mandolin/banjo, pipe organ).
