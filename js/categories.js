@@ -105,12 +105,7 @@ function getPracticeNodeKeyFromSettings(s = state?.settings) {
 }
 
 function getLevelStatsDay(nowMs = Date.now()) {
-  const d = new Date(nowMs);
-  if (Number.isNaN(d.getTime())) {
-    const now = new Date();
-    return Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
-  }
-  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  return getLocalCalendarDayIndex(nowMs); // js/catalogs.js (gleiche Zählung auch in der Profil-Migration)
 }
 
 // Eine gelöste Übungsaufgabe für ihre Stufe zählen (firstTry: ohne Fehlversuch gelöst)

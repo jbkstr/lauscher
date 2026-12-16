@@ -1,0 +1,277 @@
+// Profil & Speicher (Paket 2): komplette Migrationskette von jeder Startversion, Fuzzing von Migration +
+// Bereinigung (nie werfen, Typen wie im Standardprofil, idempotent, kein Prototype-Pollution), Start mit kaputtem
+// Speicher, Rückgängig für alle Lösch-Aktionen mit Undo-Toast und lokale Kalendertage in echten Zeitzonen.
+// Einzelschritte 1→2, 3→4, 4→5, 5→6, Export/Import-Rundlauf, Quota-Rollback und Undo gemerkter Übungen prüfen die
+// Bestandstests – hier geht es um die Kette und die Querschnitts-Invarianten.
+"use strict";
+
+const childProcess = require("node:child_process");
+
+module.exports = (t) => {
+  const { assert, sb, getLex, path, ROOT } = t;
+
+  const PROFILE_KEY = "lauschebaer_profile_v1";
+  const plain = (v) => JSON.parse(JSON.stringify(v));
+  const kindOf = (v) => (v === null ? "null" : Array.isArray(v) ? "array" : typeof v);
+
+  // Ein „altes“ Profil mit Daten für jeden Migrationsschritt
+  function legacyProfile(schemaVersion, today) {
+    const p = {
+      name: "Mira",
+      role: "student",
+      customThemes: [null, null, null],
+      levelStats: {
+        "interval-melodic:2": [30, 0xff, today - 40, 6, 1],      // sicher, ohne Auffrisch-Plan (vor Schema 3)
+        "cadence:1:last": [12, 0x0f, today - 3, 2, 0]
+      },
+      examHistory: [{ id: "e1", categoryKey: "interval", levelId: "interval_l1", totalQuestions: 10, earnedScore: 9, correctCount: 9, percent: 90, completedAt: (today - 20) * 86400000 + 12 * 3600000 }],
+      mixes: [{ id: "my_mix_1", title: "Alt-Mix", mode: "cadence", level: 2 }],
+      companionAccessory: "hat",
+      pianoSound: { character: "concert" }
+    };
+    if (schemaVersion !== undefined) p.schemaVersion = schemaVersion;
+    return p;
+  }
+
+  t.suite("profile");
+
+  t.test("Migrationskette: jede Startversion endet bei Schema 6, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const target = getLex("PROFILE_SCHEMA_VERSION");
+    assert.strictEqual(target, 6, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
+    const today = sb.getLevelStatsDay();
+    const problems = [];
+    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6]) {
+      const label = `Start ${JSON.stringify(start)}`;
+      const raw = legacyProfile(start, today);
+      const before = plain(raw);
+      let out;
+      try { out = sb.migrateUserProfileSchema(raw, { legacyCustomThemes: [null, null, null] }); } catch (err) { problems.push(`${label}: ${err.message}`); continue; }
+      if (JSON.stringify(raw) !== JSON.stringify(before)) problems.push(`${label}: Eingabe wurde verändert`);
+      if (out.schemaVersion !== target) problems.push(`${label}: endet bei ${out.schemaVersion}`);
+      const again = sb.migrateUserProfileSchema(out);
+      if (JSON.stringify(again) !== JSON.stringify(out)) problems.push(`${label}: zweite Migration ändert etwas`);
+      const v = Number.isInteger(Number(start)) && Number(start) >= 1 ? Number(start) : 1;
+      // Schritt 2→3: Auffrisch-Plan & Prüfungs-Wiederholung nur für alte Profile
+      const rec = out.levelStats["interval-melodic:2"];
+      if (v < 3 && rec.length !== 8) problems.push(`${label}: sichere Stufe ohne Auffrisch-Plan (${JSON.stringify(rec)})`);
+      if (v >= 3 && rec.length !== 5) problems.push(`${label}: Auffrisch-Plan trotz Schema ${v}`);
+      if (v < 3 && !(out.examRefresh && out.examRefresh["interval:interval_l1"])) problems.push(`${label}: Prüfungs-Wiederholung fehlt`);
+      if (v < 3 && rec.length === 8 && !(rec[6] > today)) problems.push(`${label}: Auffrischen sofort fällig (${rec[6]} ≤ ${today})`);
+      // Schritt 3→4: Einzel-Mix wird zusätzlich gemerkte Übung
+      const savedIds = (out.savedExercises || []).map(e => e.id);
+      if (v < 4 && !savedIds.includes("ex_my_mix_1")) problems.push(`${label}: Alt-Mix nicht als gemerkte Übung gesichert`);
+      if (v >= 4 && savedIds.length) problems.push(`${label}: Mix-Migration trotz Schema ${v}`);
+      // Schritt 4→5 / 5→6
+      if (v < 5 && "companionAccessory" in out) problems.push(`${label}: Accessoire-Feld nicht entfernt`);
+      if (v < 6 && out.pianoSound.tone !== "concert") problems.push(`${label}: Klavierklang ${JSON.stringify(out.pianoSound)}`);
+      if (v >= 6 && out.pianoSound.tone !== undefined) problems.push(`${label}: Schritt 6 lief trotz Schema 6`);
+      // Danach bereinigt: Daten bleiben, Bereinigung idempotent, JSON-stabil
+      const clean = sb.sanitizeUserProfile(out);
+      if (clean.name !== "Mira" || clean.examHistory.length !== 1 || !clean.levelStats["interval-melodic:2"]) problems.push(`${label}: Daten verloren`);
+      // Fehlende Listen (Metronom-Profile, Mixe, Stimmgerät) übernimmt die erste Bereinigung als rohe Standardwerte und
+      // normalisiert sie erst beim nächsten Speichern (unsichtbar) – ab dann muss das Profil stabil bleiben
+      const saved = sb.sanitizeUserProfile(plain(clean));
+      if (JSON.stringify(sb.sanitizeUserProfile(plain(saved))) !== JSON.stringify(saved)) problems.push(`${label}: Profil ändert sich bei jedem Speichern`);
+    }
+    // Neuere Version (z. B. Sicherung aus einer späteren App-Version): kein Schritt läuft, nichts wirft
+    const future = sb.sanitizeUserProfile(sb.migrateUserProfileSchema({ ...legacyProfile(9, today) }));
+    assert.strictEqual(future.name, "Mira");
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("Profil-Fuzz: Migration + Bereinigung werfen nie, liefern alle Schlüssel mit Standard-Typen, sind ab dem ersten Speichern stabil & ohne Prototype-Pollution", { tier: "standard" }, (ctx) => {
+    ctx.resetAppState();
+    const def = plain(sb.createDefaultProfile());
+    const defKeys = Object.keys(def);
+    const rng = ctx.rng;
+    const atoms = [null, true, false, 0, -1, 1e9, NaN, Infinity, "", "x", "__proto__", "constructor", "<img onerror=1>", "🦝".repeat(40), [], {}];
+    const randomValue = (depth = 0) => {
+      const r = rng();
+      if (depth > 2 || r < 0.5) return rng.pick(atoms);
+      if (r < 0.75) return Array.from({ length: rng.int(0, 4) }, () => randomValue(depth + 1));
+      const o = {};
+      for (let i = rng.int(0, 4); i > 0; i--) o[rng.pick([...defKeys, "a", "__proto__", "constructor", "prototype"])] = randomValue(depth + 1);
+      return o;
+    };
+    const problems = [];
+    const runs = ctx.iterations({ fast: 20, standard: 300, deep: 3000 });
+    for (let i = 0; i < runs; i++) {
+      // Mischung aus gültigem Profil mit kaputten Feldern und reinem Müll; per JSON wie aus localStorage/Datei
+      const base = rng() < 0.7 ? plain(def) : {};
+      for (const key of defKeys) if (rng() < 0.35) base[key] = randomValue();
+      if (rng() < 0.2) base.schemaVersion = rng.pick([undefined, 0, 1, 2, 3, "x", 99]);
+      let json = JSON.stringify(base);
+      if (rng() < 0.2) json = json.replace("{", '{"__proto__":{"polluted":1},');
+      const parsed = JSON.parse(json);
+      let clean;
+      try {
+        clean = sb.sanitizeUserProfile(sb.migrateUserProfileSchema(parsed, { legacyCustomThemes: rng() < 0.5 ? randomValue() : null }));
+      } catch (err) {
+        problems.push(`#${i}: wirft ${err.message} für ${json.slice(0, 160)}`);
+        continue;
+      }
+      for (const key of defKeys) {
+        if (def[key] === null) continue;
+        if (!(key in clean)) problems.push(`#${i}: Schlüssel ${key} fehlt`);
+        else if (kindOf(clean[key]) !== kindOf(def[key])) problems.push(`#${i}: ${key} ist ${kindOf(clean[key])} statt ${kindOf(def[key])}`);
+        else if (typeof clean[key] === "number" && !Number.isFinite(clean[key])) problems.push(`#${i}: ${key} = ${clean[key]}`);
+      }
+      // Stabil ab dem ersten Speichern (siehe Migrationskette): f(f(x)) = f(f(f(x)))
+      const saved = sb.sanitizeUserProfile(JSON.parse(JSON.stringify(clean)));
+      const again = sb.sanitizeUserProfile(JSON.parse(JSON.stringify(saved)));
+      if (JSON.stringify(again) !== JSON.stringify(saved)) {
+        const diff = defKeys.filter(k => JSON.stringify(again[k]) !== JSON.stringify(saved[k]));
+        problems.push(`#${i}: ändert sich bei jedem Speichern (${diff.join(", ")})`);
+      }
+      if ({}.polluted !== undefined || Object.prototype.polluted !== undefined) problems.push(`#${i}: Object.prototype verschmutzt`);
+      if (problems.length > 20) break;
+    }
+    assert.deepStrictEqual(problems.slice(0, 20), [], problems.slice(0, 20).join("\n"));
+  });
+
+  t.test("Start mit kaputtem Speicher: jedes Rohformat lädt ein gültiges Profil, ohne zu werfen und ohne den Speicher zu überschreiben", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const ls = sb.localStorage;
+    const def = plain(sb.createDefaultProfile());
+    const cases = ["{", "null", "[]", "\"Mira\"", "123", "true", "{\"name\":", "{\"name\":\"Mira\",\"examHistory\":\"kaputt\"}", "\u0000\u0001", "x".repeat(5000),
+      JSON.stringify({ name: "Mira", schemaVersion: 1, levelStats: { "interval-melodic:2": "x" } })];
+    for (const raw of cases) {
+      ls.setItem(PROFILE_KEY, raw);
+      let p;
+      assert.doesNotThrow(() => { p = sb.loadUserProfile(); }, `loadUserProfile wirft bei ${raw.slice(0, 30)}`);
+      for (const key of Object.keys(def)) {
+        if (def[key] !== null) assert.strictEqual(kindOf(p[key]), kindOf(def[key]), `${raw.slice(0, 30)}: ${key}`);
+      }
+      assert.strictEqual(ls.getItem(PROFILE_KEY), raw, `Laden darf den Rohwert nicht ersetzen (${raw.slice(0, 30)})`);
+      if (raw.includes("\"name\":\"Mira\"")) assert.strictEqual(p.name, "Mira", "lesbare Felder bleiben erhalten");
+      // Bestehende (wenn auch kaputte) Daten gelten als eingerichtet – kein erneuter Willkommens-Assistent
+      assert.strictEqual(sb.isFirstRunOnboardingNeeded(), false, `Assistent bei ${raw.slice(0, 30)}`);
+    }
+    // Ohne Speicherzugriff (Safari privat, blockiert): Standardprofil statt Absturz
+    const origGet = ls.getItem;
+    ls.getItem = () => { throw new Error("SecurityError"); };
+    try {
+      assert.doesNotThrow(() => sb.loadUserProfile());
+      assert.strictEqual(sb.isFirstRunOnboardingNeeded(), false);
+    } finally {
+      ls.getItem = origGet;
+    }
+  });
+
+  t.test("Rückgängig: Mix, eigenes Theme (aktiv & inaktiv), Lernpfad beenden & wechseln – stellt exakt wieder her, auch gespeichert; doppelt tippen dupliziert nichts",
+    { tier: "fast" }, (ctx) => {
+      const state = ctx.resetAppState();
+      ctx.useFakeTimers();
+      ctx.dom();
+      sb.document.querySelector = () => null;
+      sb.document.querySelectorAll = () => [];
+      const toasts = [];
+      sb.showUndoToast = (msg, onUndo) => toasts.push({ msg: String(msg), onUndo });
+      const stored = () => JSON.parse(sb.localStorage.getItem(PROFILE_KEY) || "null");
+      const problems = [];
+      const lastUndo = (label) => {
+        const toast = toasts[toasts.length - 1];
+        if (!toast || typeof toast.onUndo !== "function") { problems.push(`${label}: kein Rückgängig-Toast`); return () => {}; }
+        return toast.onUndo;
+      };
+
+      // 1) Mix an mittlerer Position löschen → Rückgängig setzt ihn an dieselbe Stelle
+      state.profile.mixes = [
+        sb.sanitizeMixEntry({ id: "m_a", title: "A", mode: "cadence", level: 1 }),
+        sb.sanitizeMixEntry({ id: "m_b", title: "B", mode: "cadence", level: 2 }),
+        sb.sanitizeMixEntry({ id: "m_c", title: "C", mode: "cadence", level: 3 })
+      ].filter(Boolean);
+      const mixesBefore = plain(state.profile.mixes);
+      sb.deleteProfileMix("m_b");
+      if (state.profile.mixes.some(m => m.id === "m_b")) problems.push("Mix: nicht gelöscht");
+      if ((stored().mixes || []).some(m => m.id === "m_b")) problems.push("Mix: Löschen nicht gespeichert");
+      const undoMix = lastUndo("Mix");
+      if (!toasts[toasts.length - 1]?.msg.includes("B")) problems.push("Mix: Toast nennt den Titel nicht");
+      undoMix();
+      undoMix();
+      if (JSON.stringify(plain(state.profile.mixes)) !== JSON.stringify(mixesBefore)) problems.push(`Mix: nach Rückgängig ${state.profile.mixes.map(m => m.id)}`);
+      if (JSON.stringify(stored().mixes.map(m => m.id)) !== JSON.stringify(["m_a", "m_b", "m_c"])) problems.push("Mix: Wiederherstellung nicht gespeichert");
+
+      // 2) Eigenes Theme: inaktiv löschen; aktiv löschen fällt auf Waldlichtung zurück und Rückgängig aktiviert es wieder
+      const slotIds = getLex("CUSTOM_THEME_SLOT_IDS");
+      const colors = { bg: "#f4efe6", surface: "#ffffff", text: "#1d2b24", accent: "#5a8f7b" };
+      state.profile.customThemes = [sb.sanitizeCustomThemeEntry({ name: "Mein Wald", colors }, 0), sb.sanitizeCustomThemeEntry({ name: "Nacht", colors }, 1), null];
+      const themesBefore = plain(state.profile.customThemes);
+      state.settings.theme = "waldlichtung";
+      sb.deleteCustomThemeSlot(1);
+      if (state.profile.customThemes[1] !== null) problems.push("Theme (inaktiv): nicht gelöscht");
+      lastUndo("Theme (inaktiv)")();
+      if (JSON.stringify(plain(state.profile.customThemes)) !== JSON.stringify(themesBefore)) problems.push("Theme (inaktiv): nicht exakt wiederhergestellt");
+      sb.setThemePreference(slotIds[0]);
+      assert.strictEqual(state.settings.theme, slotIds[0], "Vorbedingung: eigenes Theme aktiv");
+      sb.deleteCustomThemeSlot(0);
+      if (state.settings.theme !== "waldlichtung") problems.push(`Theme (aktiv): nach Löschen ${state.settings.theme}`);
+      const undoTheme = lastUndo("Theme (aktiv)");
+      undoTheme();
+      undoTheme();
+      if (state.settings.theme !== slotIds[0]) problems.push(`Theme (aktiv): Rückgängig aktiviert ${state.settings.theme}`);
+      if (JSON.stringify(plain(state.profile.customThemes)) !== JSON.stringify(themesBefore)) problems.push("Theme (aktiv): nicht exakt wiederhergestellt");
+      if (!stored().customThemes[0]) problems.push("Theme (aktiv): Wiederherstellung nicht gespeichert");
+
+      // 3) Lernpfad: wechseln und beenden lassen sich zurücknehmen (inkl. Starttag)
+      const paths = getLex("LEARNING_PATHS");
+      assert.ok(paths.length >= 2, "mindestens zwei Lernpfade");
+      ctx.clock.advance(-3 * 86400000);
+      sb.chooseLearningPath(paths[0].id);
+      const firstStart = plain(state.profile.learningPath);
+      ctx.clock.advance(3 * 86400000);
+      const toastsBeforeSwitch = toasts.length;
+      sb.chooseLearningPath(paths[1].id);
+      if (toasts.length !== toastsBeforeSwitch + 1) problems.push("Lernpfad wechseln: kein Rückgängig-Toast");
+      lastUndo("Lernpfad wechseln")();
+      if (JSON.stringify(plain(state.profile.learningPath)) !== JSON.stringify(firstStart)) problems.push(`Lernpfad wechseln: ${JSON.stringify(state.profile.learningPath)} statt ${JSON.stringify(firstStart)}`);
+      sb.stopActiveLearningPath();
+      if (state.profile.learningPath.activeId) problems.push("Lernpfad beenden: noch aktiv");
+      lastUndo("Lernpfad beenden")();
+      if (JSON.stringify(plain(state.profile.learningPath)) !== JSON.stringify(firstStart)) problems.push("Lernpfad beenden: Starttag/Pfad nicht wiederhergestellt");
+      if (stored().learningPath.activeId !== paths[0].id) problems.push("Lernpfad: Wiederherstellung nicht gespeichert");
+      assert.deepStrictEqual(problems, [], problems.join("\n"));
+    });
+
+  // Lokale Kalendertage in echten Zeitzonen: die Sandbox läuft in Kindprozessen mit TZ=… (Node liest TZ beim Start)
+  function runInTimezone(tz, body) {
+    const script = `
+      const { loadAppSandbox } = require(${JSON.stringify(path.join(ROOT, "scripts/tests/lib/sandbox.js"))});
+      const sb = loadAppSandbox();
+      const out = (${body.toString()})(sb);
+      process.stdout.write(JSON.stringify(out));
+    `;
+    const res = childProcess.spawnSync(process.execPath, ["-e", script], { env: { ...process.env, TZ: tz }, encoding: "utf8", timeout: 20000 });
+    if (res.status !== 0) throw new Error(`TZ=${tz}: ${res.stderr || res.error}`);
+    return JSON.parse(res.stdout);
+  }
+
+  t.test("Regression: Profil-Migration rechnet in lokalen Kalendertagen (Prüfungs-Wiederholung & Auffrisch-Plan), auch kurz nach/vor Mitternacht", { tier: "standard", isolate: false, timeoutMs: 30000 }, (ctx) => {
+    const probe = (sb) => {
+      const out = [];
+      for (const [y, mo, d, h, mi] of [[2026, 6, 15, 0, 30], [2026, 6, 15, 23, 30], [2026, 2, 29, 0, 15], [2026, 9, 25, 23, 50], [2026, 0, 1, 0, 5]]) {
+        const at = new Date(y, mo, d, h, mi).getTime();
+        const localDay = Math.floor(Date.UTC(y, mo, d) / 86400000);
+        const derived = sb.deriveExamRefreshFromHistory([{ categoryKey: "interval", levelId: "interval_l1", percent: 90, completedAt: at }], localDay);
+        const rec = derived["interval:interval_l1"];
+        out.push({ at: `${y}-${mo + 1}-${d} ${h}:${mi}`, localDay, statsDay: sb.getLevelStatsDay(at), passedDay: rec && rec[2], dateKey: sb.getLocalDateKey(at) });
+      }
+      return out;
+    };
+    const problems = [];
+    // östlich (+1/+2), westlich (−8/−7), Extremfälle (+14, −11, +5:30) nur im Deep-Tier
+    const zones = ctx.tier === "deep"
+      ? ["Europe/Berlin", "America/Los_Angeles", "Asia/Kolkata", "Pacific/Kiritimati", "Pacific/Pago_Pago"]
+      : ["Europe/Berlin", "America/Los_Angeles", "Pacific/Kiritimati"];
+    for (const tz of zones) {
+      for (const r of runInTimezone(tz, probe)) {
+        if (r.statsDay !== r.localDay) problems.push(`${tz} ${r.at}: getLevelStatsDay ${r.statsDay} statt ${r.localDay}`);
+        if (r.passedDay !== r.localDay) problems.push(`${tz} ${r.at}: Prüfung bestanden an Tag ${r.passedDay} statt ${r.localDay}`);
+        const [yy, mm, dd] = r.dateKey.split("-").map(Number);
+        if (Math.floor(Date.UTC(yy, mm - 1, dd) / 86400000) !== r.localDay) problems.push(`${tz} ${r.at}: getLocalDateKey ${r.dateKey}`);
+      }
+    }
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+};

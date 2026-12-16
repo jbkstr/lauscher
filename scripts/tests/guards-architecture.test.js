@@ -1,0 +1,214 @@
+// Architektur-Paritäten (statisch, Tier „fast“): Listen, die an mehreren Stellen gepflegt werden müssen
+// (AGENTS.md „Barrierefreiheit“ und „Neue Klang-/Mikrofon-Sitzungen“), plus Testabdeckung des Suite-Katalogs.
+//  • Modals: index.html ↔ MODAL_BACKDROP_IDS ↔ setModalVisibility ↔ getOpenModalName
+//  • Pillen-Fenster: index.html (.module-inline-popover) ↔ closeTransientPopovers ↔ hasOpenTransientPopover (Android-„Zurück“)
+//  • Klang-Sitzungen: jede stop…Session/…Capture/…Playback-Funktion ist von stopAllAudioSessionsForBackground erreichbar
+//  • typeof-Wachen in diesen Knotenfunktionen zeigen auf existierende Funktionen (Umbenennung fiele sonst still durch)
+//  • Jede App-Datei aus index.html gehört zu mindestens einer Test-Suite (Grundlage für scripts/test-scope.py)
+"use strict";
+
+// Stopp-Funktionen, die bewusst NICHT im Hintergrund-Stopp hängen (mit Begründung)
+const BACKGROUND_STOP_ALLOWLIST = new Map([
+  ["stopWaveAnimation", "reine Canvas-Animation im Wissen; der Wellen-Ton läuft über audioEngine und endet mit stopPlayback()"],
+  ["stopFretboardStringVibrations", "reine Saiten-Animation; Klang endet über stopFretboardSession/stopPlayback"],
+  ["stopWarmupSirenAnimation", "reine Animation; Einsingen pausiert über pauseWarmupSession"],
+  ["stopWarmupBreathPhaseTimer", "Atem-Anzeige; Einsingen pausiert über pauseWarmupSession"],
+  ["stopBreakReminderTicker", "Pausen-Erinnerung ohne Klang"],
+  ["stopPracticeMixTicker", "Minuten-Zähler eines Übe-Mixes ohne Klang"],
+  ["stopActiveLearningPath", "setzt nur den gewählten Lernpfad zurück (kein Klang)"],
+]);
+
+// Einträge in Popover-Listen ohne Element in index.html (mit Begründung)
+const DEAD_POPOVER_ID_ALLOWLIST = new Map([
+  ["masterVolPopover", "Altlast seit der Zusammenlegung von Lautstärke- & Mixer-Dialog (6d904b7): getElementById liefert null, Abfrage ist harmlos; Aufräumen in js/navigation.js (hasOpenTransientPopover, hasHorizontalScrollableAncestor) optional"],
+]);
+
+// Tagesrechnung per „/ 86400000“ (AGENTS.md: Tageswerte nach lokaler Zeit) – erlaubt nur hier (mit Begründung)
+const UTC_DAY_ALLOWLIST = new Map([
+  ["js/catalogs.js getLocalCalendarDayIndex", "rechnet Date.UTC(lokales Jahr, Monat, Tag) – das ist der lokale Kalendertag"],
+  ["js/reminders.js *", "rechnet Date.UTC aus einem lokalen Datumsschlüssel (JJJJ-MM-TT) – Tagesabstand ohne Sommerzeit-Sprung"],
+  ["js/generators.js getReviewWeightDay", "Schwächen-Gewichte zählen bewusst UTC-Tage; geschrieben & gelesen nur mit dieser Zählung (Halbwertszeit, kein Kalenderbezug)"],
+  ["js/catalogs.js sanitizeDecayingScopeMap", "Gegenstück zu getReviewWeightDay (dieselbe UTC-Zählung beim Aufräumen abgeklungener Gewichte)"],
+]);
+
+// Generierte/externe Dateien, die keine eigene Suite brauchen (ihre Quellen sind abgedeckt)
+const COVERAGE_EXEMPT = [/^samples\//];
+
+module.exports = (t) => {
+  const { assert, fs, path, ROOT, getLex } = t;
+  const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+  const html = read("index.html");
+
+  // Rumpf einer Top-Level-Funktion (von „function name(“ bis zur schließenden Klammer in Spalte 0)
+  function functionBody(src, name) {
+    const start = src.search(new RegExp(`^(?:async\\s+)?function\\s+${name}\\s*\\(`, "m"));
+    if (start < 0) return null;
+    const end = src.indexOf("\n}", start);
+    return src.slice(start, end > start ? end + 2 : undefined);
+  }
+  const ids = (text) => [...text.matchAll(/"([A-Za-z][\w-]*)"/g)].map(m => m[1]);
+  const sorted = (arr) => [...new Set(arr)].sort();
+
+  t.suite("guards-architecture");
+
+  t.test("Modals: index.html, MODAL_BACKDROP_IDS, setModalVisibility & getOpenModalName decken sich", { tier: "fast", isolate: false }, () => {
+    const nav = read("js/navigation.js");
+    const htmlBackdrops = sorted([...html.matchAll(/<div id="([\w-]+)" class="modal-backdrop\b/g)].map(m => m[1]));
+    const map = getLex("MODAL_BACKDROP_IDS");
+    const mapIds = sorted(Object.values(map));
+    assert.deepStrictEqual(mapIds, htmlBackdrops, "MODAL_BACKDROP_IDS ≠ .modal-backdrop-Elemente in index.html (Fokus/inert/Escape fehlen sonst)");
+
+    const setBody = functionBody(nav, "setModalVisibility");
+    const toggled = sorted([...setBody.matchAll(/getElementById\("([\w-]+)"\)/g)].map(m => m[1]));
+    assert.deepStrictEqual(toggled, htmlBackdrops, "setModalVisibility schaltet nicht genau alle Modals um");
+    for (const [name, id] of Object.entries(map)) {
+      if (id === "breakReminderBackdrop") continue; // eigene Logik weiter unten in setModalVisibility
+      assert.ok(setBody.includes(`getElementById("${id}")?.classList.toggle("modal-hidden", modalName !== "${name}")`),
+        `setModalVisibility: ${id} muss mit Name „${name}“ umgeschaltet werden`);
+    }
+
+    const openBody = functionBody(nav, "getOpenModalName");
+    const reported = [...openBody.matchAll(/getElementById\("([\w-]+)"\)[\s\S]*?return "([\w-]+)"/g)].map(m => [m[1], m[2]]);
+    const reportedIds = sorted(reported.map(r => r[0]));
+    assert.deepStrictEqual(reportedIds, htmlBackdrops, "getOpenModalName erkennt nicht alle Modals (Android-„Zurück“/Verlauf)");
+    for (const [id, name] of reported) assert.strictEqual(map[name], id, `getOpenModalName meldet „${name}“ für ${id}, MODAL_BACKDROP_IDS sagt ${map[name]}`);
+  });
+
+  t.test("Pillen-Fenster: index.html, closeTransientPopovers & hasOpenTransientPopover decken sich", { tier: "fast", isolate: false }, () => {
+    const nav = read("js/navigation.js");
+    const htmlPopovers = sorted([...html.matchAll(/<div[^>]*\bid="([\w-]+)"[^>]*class="[^"]*\bmodule-inline-popover\b|<div[^>]*class="[^"]*\bmodule-inline-popover\b[^"]*"[^>]*\bid="([\w-]+)"/g)].map(m => m[1] || m[2]));
+    assert.ok(htmlPopovers.length >= 10, `Pillen-Fenster in index.html nicht gefunden (${htmlPopovers.length})`);
+    const closeBody = functionBody(nav, "closeTransientPopovers");
+    const closeList = closeBody.slice(closeBody.indexOf("["), closeBody.indexOf("].forEach"));
+    const closeIds = sorted([...closeList.matchAll(/\["([\w-]+)",\s*"([\w-]+)"\]/g)].map(m => m[1]));
+    const closeBtnIds = [...closeList.matchAll(/\["([\w-]+)",\s*"([\w-]+)"\]/g)].map(m => m[2]);
+    const hasBody = functionBody(nav, "hasOpenTransientPopover");
+    const hasIds = sorted(ids(hasBody.slice(hasBody.indexOf("["), hasBody.indexOf("].some"))));
+
+    // singAlongHint schließt closeSingAlongHint() (eigene Logik), masterVolPopover gehört zum Mixer-Knopf
+    const missingInClose = htmlPopovers.filter(id => !closeIds.includes(id) && id !== "singAlongHint");
+    assert.deepStrictEqual(missingInClose, [], "closeTransientPopovers schließt diese Pillen-Fenster nicht");
+    assert.ok(/closeSingAlongHint\(\)/.test(closeBody), "closeTransientPopovers ruft closeSingAlongHint() nicht auf");
+    const missingInHas = htmlPopovers.filter(id => !hasIds.includes(id));
+    assert.deepStrictEqual(missingInHas, [], "hasOpenTransientPopover kennt diese Pillen-Fenster nicht (Android-„Zurück“ verlässt sonst die Übung)");
+    const deadIds = sorted([...hasIds, ...closeIds, ...closeBtnIds].filter(id => !html.includes(`id="${id}"`)));
+    assert.deepStrictEqual(deadIds, sorted([...DEAD_POPOVER_ID_ALLOWLIST.keys()]), "Popover-Listen nennen IDs, die es in index.html nicht (mehr) gibt – bzw. DEAD_POPOVER_ID_ALLOWLIST ist veraltet");
+    // Offene Dropdown-Zustände: jeder in hasOpenTransientPopover abgefragte Zustand wird auch geschlossen
+    const stateChecks = { _openMixMenuId: "closeProfileMixMenu", "_tuner.openDropdown": "closeTunerDropdowns", _capoOpenDropdown: "closeCapoDropdowns", _openProfileDropdownKey: "_openProfileDropdownKey = null" };
+    for (const [stateName, closer] of Object.entries(stateChecks)) {
+      if (!hasBody.includes(stateName)) continue;
+      assert.ok(closeBody.includes(closer), `hasOpenTransientPopover prüft ${stateName}, closeTransientPopovers nutzt aber nicht ${closer}`);
+    }
+  });
+
+  t.test("Klang-Sitzungen: jede Stopp-Funktion ist vom Hintergrund-Stopp erreichbar", { tier: "fast", isolate: false }, () => {
+    const files = ["app.js", "audio.js"].concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`));
+    const bodies = new Map();
+    for (const rel of files) {
+      const src = read(rel);
+      for (const m of src.matchAll(/^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)\s*\(/gm)) {
+        const end = src.indexOf("\n}", m.index);
+        bodies.set(m[1], src.slice(m.index, end > m.index ? end : undefined));
+      }
+    }
+    assert.ok(bodies.has("stopAllAudioSessionsForBackground"), "stopAllAudioSessionsForBackground fehlt");
+    // Erreichbar = direkt im Hintergrund-Stopp aufgerufen oder von einer dort aufgerufenen Stopp-Funktion
+    // (z. B. stopTunerSession → stopPitchCapture). Nur Stopp-artige Funktionen werden weiterverfolgt, sonst
+    // würde über allgemeine Helfer (renderUI …) am Ende fast alles „erreichbar“.
+    const STOPPER = /^(?:stop|pause)[A-Z]\w*$|^cancel\w*Timers$/;
+    const directCalls = new Set([...bodies.get("stopAllAudioSessionsForBackground").matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)].map(m => m[1]));
+    const reachable = new Set();
+    const queue = [...directCalls].filter(n => bodies.has(n));
+    while (queue.length) {
+      const name = queue.shift();
+      if (reachable.has(name)) continue;
+      reachable.add(name);
+      const body = bodies.get(name) || "";
+      for (const m of body.matchAll(/\b([A-Za-z_$][\w$]*)\s*\(/g)) {
+        if (bodies.has(m[1]) && STOPPER.test(m[1]) && !reachable.has(m[1])) queue.push(m[1]);
+      }
+    }
+    const missing = [];
+    const usedAllow = new Set();
+    for (const name of bodies.keys()) {
+      if (!STOPPER.test(name) || name === "stopAllAudioSessionsForBackground") continue;
+      if (reachable.has(name)) continue;
+      if (BACKGROUND_STOP_ALLOWLIST.has(name)) { usedAllow.add(name); continue; }
+      missing.push(name);
+    }
+    assert.deepStrictEqual(missing, [], "Nicht in stopAllAudioSessionsForBackground (js/navigation.js) eingetragen – oder mit Begründung in BACKGROUND_STOP_ALLOWLIST");
+    const stale = [...BACKGROUND_STOP_ALLOWLIST.keys()].filter(n => !usedAllow.has(n));
+    assert.deepStrictEqual(stale, [], "Veraltete Einträge in BACKGROUND_STOP_ALLOWLIST (Funktion umbenannt, entfernt oder inzwischen erreichbar)");
+  });
+
+  t.test("typeof-Wachen in Knotenfunktionen zeigen auf existierende Funktionen", { tier: "fast", isolate: false }, () => {
+    // Diese Funktionen rufen Module „falls vorhanden“ auf – nach einer Umbenennung liefe der Aufruf sonst still ins Leere
+    const hubs = [
+      ["js/navigation.js", "stopAllAudioSessionsForBackground"],
+      ["js/navigation.js", "closeTransientPopovers"],
+      ["js/navigation.js", "setModalVisibility"],
+      ["js/navigation.js", "switchView"],
+      ["app.js", "canApplyPwaUpdateNow"],
+    ];
+    const problems = [];
+    let checked = 0;
+    for (const [rel, name] of hubs) {
+      const body = functionBody(read(rel), name);
+      assert.ok(body, `${rel}: ${name} nicht gefunden`);
+      for (const m of body.matchAll(/typeof\s+([A-Za-z_$][\w$]*)\s*===\s*"function"/g)) {
+        checked++;
+        let kind;
+        try { kind = getLex(`typeof ${m[1]}`); } catch (_) { kind = "error"; }
+        if (kind !== "function") problems.push(`${rel} ${name}: typeof ${m[1]} ist „${kind}“`);
+      }
+    }
+    assert.ok(checked > 30, `zu wenige typeof-Wachen gefunden (${checked})`);
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("Testabdeckung: jede App-Datei aus index.html gehört zu einer Suite, Suite-Dateien existieren", { tier: "fast", isolate: false }, () => {
+    const { SUITES } = require("./lib/suites.js");
+    const toRe = (g) => new RegExp("^" + g.split("*").map(x => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join("[^/]*") + "$");
+    const globs = Object.values(SUITES).flatMap(s => s.files || []);
+    const appFiles = [...new Set([...html.matchAll(/(?:src|data-lazy-src)="([^"]+\.js)"/g)].map(m => m[1]))]
+      .concat(["index.html", "styles.css", "sw.js", "manifest.webmanifest"]);
+    const uncovered = appFiles.filter(f => !COVERAGE_EXEMPT.some(re => re.test(f)) && !globs.some(g => toRe(g).test(f)));
+    assert.deepStrictEqual(uncovered, [], "App-Dateien ohne Suite – in scripts/tests/lib/suites.js bei der passenden Suite unter files eintragen");
+    const deadGlobs = [];
+    for (const [name, s] of Object.entries(SUITES)) {
+      for (const g of s.files || []) {
+        if (g.includes("*")) {
+          const dir = path.join(ROOT, path.dirname(g));
+          const re = toRe(path.basename(g));
+          if (!fs.existsSync(dir) || !fs.readdirSync(dir).some(f => re.test(f))) deadGlobs.push(`${name}: ${g}`);
+        } else if (!fs.existsSync(path.join(ROOT, g))) {
+          deadGlobs.push(`${name}: ${g}`);
+        }
+      }
+    }
+    assert.deepStrictEqual(deadGlobs, [], "Suite-Katalog nennt Dateien, die es nicht gibt");
+  });
+
+  t.test("Tageswerte: keine neue UTC-Tagesrechnung (Math.floor(ms / 86400000)) außerhalb der Allowlist", { tier: "fast", isolate: false }, () => {
+    const files = ["app.js", "audio.js", ...fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`)];
+    const found = [];
+    for (const rel of files) {
+      const lines = read(rel).split("\n");
+      let fn = "*";
+      lines.forEach((line, i) => {
+        const def = /^(?:async\s+)?function\s+([A-Za-z_$][\w$]*)/.exec(line);
+        if (def) fn = def[1];
+        else if (/^\S/.test(line) && !/^[}\])]/.test(line)) fn = "*";
+        if (/^\s*(?:\/\/|\*)/.test(line) || !/\/\s*86400000\b/.test(line)) return;
+        const key = UTC_DAY_ALLOWLIST.has(`${rel} ${fn}`) ? `${rel} ${fn}` : (UTC_DAY_ALLOWLIST.has(`${rel} *`) ? `${rel} *` : null);
+        found.push({ where: `${rel}:${i + 1} (${fn})`, allowed: key });
+      });
+    }
+    const bad = found.filter(f => !f.allowed).map(f => f.where);
+    assert.deepStrictEqual(bad, [], `UTC-Tage statt lokaler Tage (getLevelStatsDay / getLocalCalendarDayIndex nutzen):\n${bad.join("\n")}`);
+    const used = new Set(found.map(f => f.allowed));
+    const stale = [...UTC_DAY_ALLOWLIST.keys()].filter(k => !used.has(k));
+    assert.deepStrictEqual(stale, [], `veraltete Allowlist-Einträge: ${stale.join(", ")}`);
+  });
+};
+

@@ -2743,10 +2743,21 @@ function sanitizeExamRefresh(raw) {
 }
 
 /**
+ * Lokaler Kalendertag als Tages-Integer (Tage seit 1970 für das lokale Datum). Einzige Quelle für
+ * getLevelStatsDay (js/categories.js) – steht hier, weil die Profil-Migration schon beim Laden läuft.
+ * Nie Math.floor(ms / 86400000): Das wäre der UTC-Tag und läge östlich von UTC nach Mitternacht einen Tag zurück.
+ */
+function getLocalCalendarDayIndex(nowMs = Date.now()) {
+  let d = new Date(nowMs);
+  if (Number.isNaN(d.getTime())) d = new Date();
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+}
+
+/**
  * Schema 3: Wiederholungs-Plan aus dem bisherigen Prüfungsverlauf ableiten (letzte bestandene Prüfung je Stufe).
  * Fällig frühestens EXAM_REFRESH_INTERVAL_DAYS[0] Tage nach dem Bestehen, sonst verteilt über die nächsten 3 Wochen.
  */
-function deriveExamRefreshFromHistory(history, today = Math.floor(Date.now() / 86400000)) {
+function deriveExamRefreshFromHistory(history, today = getLocalCalendarDayIndex()) {
   if (!Array.isArray(history)) return {};
   const lastPass = {};
   history.forEach(entry => {
@@ -2755,7 +2766,7 @@ function deriveExamRefreshFromHistory(history, today = Math.floor(Date.now() / 8
     const pct = Number(entry.percent);
     const at = Number(entry.completedAt);
     if (!getExamRefreshPreset(key) || !(pct >= EXAM_REFRESH_PASS_PERCENT) || !(at > 0)) return;
-    const day = Math.floor(at / 86400000);
+    const day = getLocalCalendarDayIndex(at);
     if (!lastPass[key] || day > lastPass[key]) lastPass[key] = day;
   });
   const keys = Object.keys(lastPass).sort((a, b) => lastPass[a] - lastPass[b]);
@@ -3050,7 +3061,7 @@ function sanitizeDroneMix(raw) {
 const PROFILE_SCHEMA_VERSION = 6;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
-function migrateLevelStatsRefreshPlan(rawStats, today = Math.floor(Date.now() / 86400000)) {
+function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
   if (!rawStats || typeof rawStats !== "object" || Array.isArray(rawStats)) return rawStats;
   const out = { ...rawStats };
   const mastered = Object.keys(out)

@@ -1396,9 +1396,13 @@ function recordExamQuestionEntry(entry) {
   const exam = state?.exam;
   if (!exam || !exam.active) return;
   const idx = exam.questions.length;
+  // Moll-Kadenzen laufen als ex.type "cadence" (gemeinsame Wiedergabe & Auswertung). Im Verlauf zählt der
+  // Prüfungsmodus – sonst zeigt die Aufschlüsselung „Kadenzen“ und „Schwächstes Modul üben“ startet Dur.
+  const planMode = Array.isArray(exam.plan) ? exam.plan[exam.currentIdx] : null;
+  const mode = planMode === "cadence-minor" && entry.mode === "cadence" ? planMode : entry.mode;
   exam.questions.push({
     qIndex: idx + 1,
-    mode: entry.mode,
+    mode,
     status: entry.status,
     score: Math.max(0, Math.min(1, Number(entry.score) || 0)),
     chosenKey: entry.chosenKey ?? null,

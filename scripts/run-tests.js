@@ -2,16 +2,22 @@
 /**
  * Lauscher • Automatisierte Logik-Tests (ohne npm / externe Abhängigkeiten).
  *
- * Lädt die App-Skripte in exakter index.html-Reihenfolge (ohne Audio-Samples)
- * in eine isolierte Node-VM und prüft:
- *   1. Tuner-DSP & Pitch-Erkennung (synthetische Signale inkl. Tiefton-Dezimierung)
- *   2. Alle Übungs-Generatoren über sämtliche Modi und Stufen + Sitzungs-Gedächtnis
- *   3. Rhythmus-Tap-Auswertung & Notations-/Akkord-Helfer
- *   4. Nashville Number System & Tonarten-/Transpositions-Helfer
- *   5. Lokales Meilenstein-System (Achievements)
+ * Einstieg des Test-Runners. Lädt die App-Skripte in exakter index.html-Reihenfolge (ohne Audio-Samples)
+ * in eine isolierte Node-VM (scripts/tests/lib/sandbox.js), registriert die Bestands-Tests dieser Datei
+ * und die modularen Suiten aus scripts/tests/*.test.js und führt sie nach Stufe & Auswahl aus
+ * (scripts/tests/lib/harness.js, Suite-Katalog in scripts/tests/lib/suites.js).
  *
  * Aufruf:
- *   node scripts/run-tests.js
+ *   node scripts/run-tests.js                        # Standardlauf (Tier standard)
+ *   node scripts/run-tests.js --tier=fast            # nur Wächter & Kern-Invarianten (~1 s)
+ *   node scripts/run-tests.js --tier=deep            # + intensives Fuzzing & Matrizen (vor Releases)
+ *   node scripts/run-tests.js --suite=homework,exam  # nur bestimmte Suiten
+ *   node scripts/run-tests.js --filter="QR"          # einzelne Tests nach Name
+ *   node scripts/run-tests.js --list                 # Suiten & Testzahlen je Tier
+ * Welche Suiten nach einer Änderung sinnvoll sind, sagt: python3 scripts/test-scope.py
+ *
+ * Neue Tests gehören in scripts/tests/<thema>.test.js (automatische Zustands-Isolation, Seeds, Uhr).
+ * Die Bestands-Tests unten bleiben unverändert; suite(...)-Marker ordnen sie nur Suiten zu.
  */
 
 "use strict";
@@ -20,156 +26,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
-
-const ROOT = path.resolve(__dirname, "..");
-
-function createStubElement() {
-  const attrs = new Map();
-  const classes = new Set();
-  const styleMap = new Map();
-  const el = {
-    tagName: "DIV",
-    id: "",
-    innerHTML: "",
-    textContent: "",
-    value: "",
-    checked: false,
-    disabled: false,
-    hidden: false,
-    dataset: {},
-    clientWidth: 390,
-    clientHeight: 700,
-    scrollWidth: 390,
-    scrollHeight: 700,
-    offsetWidth: 390,
-    offsetHeight: 700,
-    children: [],
-    childNodes: [],
-    parentElement: null,
-    classList: {
-      add(...names) { names.forEach(n => classes.add(n)); },
-      remove(...names) { names.forEach(n => classes.delete(n)); },
-      toggle(n, force) {
-        if (force === undefined) {
-          if (classes.has(n)) { classes.delete(n); return false; }
-          classes.add(n); return true;
-        }
-        if (force) classes.add(n); else classes.delete(n);
-        return Boolean(force);
-      },
-      contains(n) { return classes.has(n); }
-    },
-    style: {
-      setProperty(k, v) { styleMap.set(k, String(v)); },
-      removeProperty(k) { styleMap.delete(k); },
-      getPropertyValue(k) { return styleMap.get(k) || ""; }
-    },
-    setAttribute(k, v) { attrs.set(k, String(v)); },
-    getAttribute(k) { return attrs.has(k) ? attrs.get(k) : null; },
-    removeAttribute(k) { attrs.delete(k); },
-    hasAttribute(k) { return attrs.has(k); },
-    addEventListener() {},
-    removeEventListener() {},
-    querySelector() { return null; },
-    querySelectorAll() { return []; },
-    closest() { return null; },
-    appendChild(child) { this.children.push(child); return child; },
-    removeChild(child) { return child; },
-    insertBefore(child) { this.children.push(child); return child; },
-    replaceChildren(...nodes) { this.children = nodes; },
-    getBoundingClientRect() { return { top: 0, left: 0, width: 390, height: 80, right: 390, bottom: 80 }; },
-    focus() {},
-    blur() {},
-    click() {},
-    scrollIntoView() {}
-  };
-  return el;
-}
-
-function loadAppSandbox() {
-  const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const scriptRe = /<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*><\/script>/g;
-  const scripts = [];
-  let match;
-  while ((match = scriptRe.exec(indexHtml)) !== null) {
-    const src = match[1];
-    if (/^(https?:|\/\/|data:)/i.test(src)) continue;
-    if (src.startsWith("samples/")) continue;
-    scripts.push(src);
-  }
-
-  const storage = new Map();
-  const sessionStore = new Map();
-  const docEl = createStubElement();
-  const bodyEl = createStubElement();
-  const headEl = createStubElement();
-
-  const sandbox = {
-    console,
-    Math, Date, JSON, Object, Array, Map, Set, Number, String, Boolean, RegExp, Error, TypeError, RangeError, Promise,
-    parseInt, parseFloat, isNaN, isFinite, encodeURIComponent, decodeURIComponent, URLSearchParams, TextEncoder,
-    Float32Array, Float64Array, Int16Array, Int32Array, Uint8Array, Uint16Array, Uint32Array,
-    setTimeout: () => 0,
-    clearTimeout() {},
-    setInterval: () => 0,
-    clearInterval() {},
-    requestAnimationFrame: () => 0,
-    cancelAnimationFrame() {},
-    performance: { now: () => 1000 },
-    navigator: { language: "de-DE", languages: ["de-DE"], userAgent: "lauscher-test" },
-    localStorage: {
-      getItem: (k) => (storage.has(k) ? storage.get(k) : null),
-      setItem: (k, v) => { storage.set(k, String(v)); },
-      removeItem: (k) => { storage.delete(k); },
-      clear: () => { storage.clear(); }
-    },
-    sessionStorage: {
-      getItem: (k) => (sessionStore.has(k) ? sessionStore.get(k) : null),
-      setItem: (k, v) => { sessionStore.set(k, String(v)); },
-      removeItem: (k) => { sessionStore.delete(k); },
-      clear: () => { sessionStore.clear(); }
-    },
-    document: {
-      readyState: "complete",
-      documentElement: docEl,
-      body: bodyEl,
-      head: headEl,
-      addEventListener() {},
-      removeEventListener() {},
-      getElementById: () => null,
-      querySelector: () => null,
-      querySelectorAll: () => [],
-      createElement: () => createStubElement(),
-      createTextNode: (t) => ({ nodeType: 3, textContent: String(t) })
-    },
-    window: {
-      addEventListener() {},
-      removeEventListener() {},
-      matchMedia: () => ({ matches: false, addEventListener() {}, removeEventListener() {} }),
-      history: { pushState() {}, replaceState() {}, back() {} },
-      location: { protocol: "https:", hostname: "jbkstr.github.io", origin: "https://jbkstr.github.io", pathname: "/lauscher/", hash: "", search: "", href: "https://jbkstr.github.io/lauscher/" },
-      innerWidth: 390,
-      innerHeight: 844,
-      devicePixelRatio: 2
-    },
-    ResizeObserver: class { observe() {} unobserve() {} disconnect() {} },
-    MutationObserver: class { observe() {} disconnect() {} }
-  };
-
-  sandbox.globalThis = sandbox;
-  sandbox.self = sandbox;
-  sandbox.window.document = sandbox.document;
-  sandbox.window.localStorage = sandbox.localStorage;
-  sandbox.window.sessionStorage = sandbox.sessionStorage;
-  sandbox.window.navigator = sandbox.navigator;
-
-  vm.createContext(sandbox);
-  for (const rel of scripts) {
-    const code = fs.readFileSync(path.join(ROOT, rel), "utf8");
-    vm.runInContext(code, sandbox, { filename: rel });
-  }
-  return sandbox;
-}
+const { createHarness } = require("./tests/lib/harness.js");
+const {
+  ROOT,
+  createStubElement,
+  loadAppSandbox,
+  STUB_INTERNALS,
+  SANDBOX_INTERNALS
+} = require("./tests/lib/sandbox.js");
 
 function makeHarmonicSignal(freqHz, sampleRate, length, harmonics = [1.0, 0.55, 0.3, 0.15]) {
   const buf = new Float32Array(length);
@@ -188,22 +52,29 @@ function centsDiff(measuredHz, expectedHz) {
   return 1200 * Math.log2(measuredHz / expectedHz);
 }
 
-const results = [];
-const asyncTests = [];
+// Bestands-Tests registrieren sich nur; ausgeführt wird nach Tier/Suite/Filter am Dateiende
+let harness = null;
+function suite(name, suiteOpts) {
+  harness.setLegacySuite(name, suiteOpts);
+}
 function runTest(name, fn) {
-  try {
-    fn();
-    results.push({ name, ok: true });
-  } catch (err) {
-    results.push({ name, ok: false, err });
-  }
+  harness.addLegacy(name, fn, false);
 }
 function runAsyncTest(name, fn) {
-  asyncTests.push({ name, fn });
+  harness.addLegacy(name, fn, true);
 }
 
 const sb = loadAppSandbox();
 const getLex = (expr) => vm.runInContext(expr, sb);
+harness = createHarness({
+  sb,
+  getLex,
+  createStubElement,
+  internals: { STUB_INTERNALS, SANDBOX_INTERNALS }
+});
+// Grundzustand jeder Auswahl: UI-Rendern ist headless ein No-Op. Früher setzte das erst der Generator-Test
+// für alle folgenden Tests – so bleiben einzeln gewählte Suiten (--suite/--filter) unabhängig davon.
+sb.renderUI = () => {};
 const appState = getLex("state");
 const TUNER_A4_MAX = getLex("TUNER_A4_MAX");
 const TunerLowFreqDownsampler = getLex("TunerLowFreqDownsampler");
@@ -211,6 +82,7 @@ const TunerLowFreqDownsampler = getLex("TunerLowFreqDownsampler");
 // =====================================================
 // 1. Tuner-DSP & Pitch-Erkennung
 // =====================================================
+suite("tuner");
 runTest("Tuner-DSP: Noten/MIDI/Frequenz-Umrechnung & Kalibrierung", () => {
   assert.equal(sb.tunerNoteToMidi("A4"), 69);
   assert.equal(sb.tunerNoteToMidi("C4"), 60);
@@ -282,6 +154,7 @@ runTest("Tuner-Pitch: A4 (440 Hz), Gitarre E2 (82,41 Hz), Bass E1 (41,20 Hz) & S
 // =====================================================
 // 2. Übungs-Generatoren & Sitzungs-Gedächtnis
 // =====================================================
+suite("generators");
 runTest("Übungs-Generatoren: alle Modi über mehrere Stufen ohne Fehler & valide Daten", () => {
   // UI-Rendern im headless Test als No-Op stubben (getestet wird hier die reine Generator-Logik)
   sb.renderUI = () => {};
@@ -332,6 +205,7 @@ runTest("Übungs-Generatoren: alle Modi über mehrere Stufen ohne Fehler & valid
   assert.ok(generatedCount >= 250, `Erwartet >= 250 generierte Aufgaben, erhalten: ${generatedCount}`);
 });
 
+suite("review");
 runTest("Sitzungs-Gedächtnis: Fehler merken, herunterzählen & erfolgreich abhaken", () => {
   const scope = "__unit_test_scope__";
   sb.rememberSessionMistake(scope, "M3");
@@ -617,6 +491,7 @@ runTest("Verwechslungen: Paare merken, abbauen, prüfen & sichern", () => {
   sb.clearSessionReviewMemory();
 });
 
+suite("progress");
 runTest("Übungstage: Ringpuffer, Sortierung & Aufgaben pro Tag", () => {
   const DAY = 86400000;
   const base = Date.UTC(2024, 0, 1, 12);
@@ -1084,6 +959,7 @@ runTest("Wiederholungsprüfung: bestanden ab 80 %, fällig nach 30 → 90 → 18
   }
 });
 
+suite("daily-round");
 runTest("Tagesrunde: fällige sichere Stufe wird zum Teil „Auffrischen“", () => {
   appState.exam = null;
   const profileBackup = appState.profile;
@@ -1331,6 +1207,7 @@ runTest("Tagesrunde: Ablauf, Zählen & Wiederherstellen", () => {
   }
 });
 
+suite("review");
 runTest("Gerade knifflig & Vergleichs-Drill", () => {
   appState.exam = null;
   const profileBackup = appState.profile;
@@ -1419,6 +1296,7 @@ runTest("Gerade knifflig & Vergleichs-Drill", () => {
 
 // 3. Rhythmus-Auswertung & Notations-/Akkord-Helfer
 // =====================================================
+suite("rhythm");
 runTest("Rhythmus-Tap-Auswertung: exakt, knapp, verpasst und Extra-Taps", () => {
   const expected = [{ relMs: 0 }, { relMs: 500 }, { relMs: 1000 }, { relMs: 1500 }];
 
@@ -1441,6 +1319,7 @@ runTest("Rhythmus-Tap-Auswertung: exakt, knapp, verpasst und Extra-Taps", () => 
   assert.equal(extra.extraCount, 1);
 });
 
+suite("notation");
 runTest("Notation & Akkorde: MIDI-Namen, deutsches H/B, Hilfslinien & Umkehrungen", () => {
   assert.equal(sb.midiToNote(60), "C4");
   assert.equal(sb.midiToNote(69), "A4");
@@ -1466,6 +1345,7 @@ runTest("Notation & Akkorde: MIDI-Namen, deutsches H/B, Hilfslinien & Umkehrunge
 // =====================================================
 // 4. Nashville Number System
 // =====================================================
+suite("tools");
 runTest("Nashville Number System: Stufenauflösung, Akkordtöne & deutsche Schreibweise", () => {
   const keyC = sb.getNnsKeyByPc(0);
   const keyG = sb.getNnsKeyByPc(7);
@@ -1491,6 +1371,7 @@ runTest("Nashville Number System: Stufenauflösung, Akkordtöne & deutsche Schre
 // =====================================================
 // 5. Lokale Meilensteine (Achievements)
 // =====================================================
+suite("achievements");
 runTest("Meilensteine: Katalog, 10-Sprachen-Parität, Bonus-Themes & Titel", () => {
   const catalog = getLex("ACHIEVEMENTS_CATALOG");
   const groups = new Set(getLex("ACHIEVEMENT_GROUPS"));
@@ -1610,6 +1491,7 @@ runTest("Meilensteine: Events, Retroaktiv-Sync, Next-Up & Bonus-Theme-Schwellen"
   }
 });
 
+suite("themes");
 runTest("Kontrast der Instrumentenkürzel und der Fehlerflächen eigener Themes", () => {
   const lum = hex => sb.relativeLuminance(sb.parseCssColorToRgba(hex, "#000000")) + 0.05;
   function check(ink, background, label) {
@@ -1626,6 +1508,7 @@ runTest("Kontrast der Instrumentenkürzel und der Fehlerflächen eigener Themes"
   }
 });
 
+suite("soundstage");
 runTest("Stereobild & Panorama (prod-soundstage): Generator über alle 4 Stufen & Arrangements", () => {
   const prevMode = appState.settings.mode;
   const prevLvl = appState.settings.prodSoundstageDifficulty;
@@ -1660,6 +1543,7 @@ runTest("Stereobild & Panorama (prod-soundstage): Generator über alle 4 Stufen 
   }
 });
 
+suite("intonation");
 runTest("Intonations-Trainer (intonation): Generator, reine Verhältnisse & Cent-Abweichung über alle 5 Stufen", () => {
   const prevMode = appState.settings.mode;
   const prevLvl = appState.settings.intonationDifficulty;
@@ -1714,6 +1598,7 @@ runTest("Intonations-Trainer (intonation): Generator, reine Verhältnisse & Cent
   }
 });
 
+suite("generators");
 runTest("Eigenes Intervall-Training: Dezimen nur dort, höchstens 8 Intervalle", () => {
   const prev = {
     pool: appState.settings.intervalCustomPool,
@@ -1763,6 +1648,7 @@ runTest("Eigenes Intervall-Training: Dezimen nur dort, höchstens 8 Intervalle",
 // =====================================================
 // 6. Profil-Sicherung: Übungsstand, Prüfungsverlauf & Meilensteine
 // =====================================================
+suite("profile");
 runTest("Profil-Sicherung: Übungsstand, Prüfungsverlauf & Meilensteine (Export, Import, alte Sicherungen)", () => {
   // Ungültige Werte fliegen raus, gültige bleiben
   const clean = sb.sanitizePracticeProgress({
@@ -1856,6 +1742,7 @@ function makeSungFrames(segments, hopMs = 25) {
   return frames;
 }
 
+suite("sing");
 runTest("Nachsingen: großzügige, oktavunabhängige Auswertung ohne Cent-Werte", () => {
   const target = 67; // G4
   const clean = sb.evaluateSungPitch(makeSungFrames([{ ms: 900, midi: 67.05 }]), target);
@@ -1970,6 +1857,7 @@ runTest("Tuner und Nachsingen: kein Sprung zum halben oder gedrittelten Grundton
   }
 });
 
+suite("midi");
 runTest("MIDI: Protokoll-Parser (NoteOn, Vel0-Off, Running Status, Sustain, Realtime-Filter)", () => {
   const ev1 = sb.parseMidiMessageBytes([0x90, 60, 96]);
   assert.equal(ev1.length, 1);
@@ -2278,6 +2166,7 @@ runTest("MIDI-Prüfungen: Tonleiter-Durchspiel-Wertung (anteilig) & Prüfungs-Pr
   }
 });
 
+suite("notation");
 runTest("Doppelsystem (Grand Staff): Stufen 1–5 erzeugen gültige ein- und zweihändige Aufgaben & SVGs", () => {
   appState.settings.mode = "notation-grand";
   appState.settings.notationKeyMode = "none";
@@ -2320,6 +2209,7 @@ runTest("Doppelsystem (Grand Staff): Stufen 1–5 erzeugen gültige ein- und zwe
 // =====================================================
 // Profil-Schema, Theme-Speicher & Härtung gegen manipulierte Sicherungen
 // =====================================================
+suite("profile");
 runTest("Profil-Schema: Migration 1 → 2 & Theme-Speicher ist nur noch Darstellungs-Cache", () => {
   const ls = sb.localStorage;
   const PROFILE_KEY = getLex("PERSONAL_PROFILE_STORAGE_KEY");
@@ -2357,6 +2247,7 @@ runTest("Profil-Schema: Migration 1 → 2 & Theme-Speicher ist nur noch Darstell
   ls.removeItem(THEMES_KEY);
 });
 
+suite("exam");
 runTest("Härtung: Prüfungs-Snapshots aus Sicherungen werden strukturell bereinigt", () => {
   const melody = {
     type: "melody", activeBpm: 92, melodyStyle: "dictation", melodyPulse: true, beatsPerBar: 4,
@@ -2384,6 +2275,7 @@ runTest("Härtung: Prüfungs-Snapshots aus Sicherungen werden strukturell berein
   assert.ok(!svg.includes("<b>"), "unbekannter svgKey darf kein Markup erzeugen");
 });
 
+suite("themes");
 runTest("Hell/Dunkel folgt standardmäßig dem Gerät, bis der Nutzer selbst wählt", () => {
   const key = "lauschebaer_visual_prefs_v1";
   const profileKey = "lauschebaer_profile_v1";
@@ -2437,6 +2329,7 @@ runTest("Härtung: Eigene Themes setzen nur harmlose CSS-Variablen (JS & <head>-
   assert.equal(pick("CUSTOM_VAR_BLOCKED_RE"), String(getLex("CUSTOM_THEME_VAR_BLOCKED_RE")));
 });
 
+suite("exam");
 runTest("Prüfungs-Zwischenstand: sessionStorage speichert, validiert und räumt sauber auf", () => {
   const st = getLex("state");
   sb.clearActiveExamSession();
@@ -2493,6 +2386,7 @@ runTest("Prüfungs-Zwischenstand: sessionStorage speichert, validiert und räumt
   sb.clearActiveExamSession();
 });
 
+suite("homework");
 runTest("Hausaufgaben-Links & Offline-QR-Code: Roundtrip, Sanitization & ISO-Struktur", () => {
   const cases = [
     { mode: "interval-melodic", level: 3, bpm: 85 },
@@ -2605,6 +2499,7 @@ runTest("Hausaufgaben-Links & Offline-QR-Code: Roundtrip, Sanitization & ISO-Str
   assert.ok(svg.startsWith("<svg ") && svg.includes('fill="#ffffff"') && svg.includes('fill="#1a1a1a"'));
 });
 
+suite("layout");
 runTest("Querformat-Unterstützung: keine Hochformat-Sperre & 2-Spalten-Layout vorhanden", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
   assert.equal(manifest.orientation, "any", "manifest.webmanifest muss Querformat erlauben");
@@ -2618,6 +2513,7 @@ runTest("Querformat-Unterstützung: keine Hochformat-Sperre & 2-Spalten-Layout v
   assert.equal(sb.isExerciseLandscapeSplit(null), false);
 });
 
+suite("explorer");
 runTest("Entdecker-Modus & Eltern-PIN: Hash, Sperre, Filter & Hausaufgaben-Freigabe", () => {
   const st = getLex("state");
   assert.equal(sb.isValidExplorerPin("1234"), true);
@@ -2681,6 +2577,7 @@ runTest("Entdecker-Modus & Eltern-PIN: Hash, Sperre, Filter & Hausaufgaben-Freig
   assert.equal(sb.document.documentElement.getAttribute("data-explorer-mode"), null);
 });
 
+suite("profile");
 runTest("Profil-Rolle: Entkopplung, Sanitization, i18n & rollenabhängige Teilen-Texte", () => {
   const st = getLex("state");
   const roles = getLex("PROFILE_ROLE_OPTIONS");
@@ -2729,6 +2626,7 @@ runTest("Profil-Rolle: Entkopplung, Sanitization, i18n & rollenabhängige Teilen
   st.profile.role = prevRole;
 });
 
+suite("onboarding");
 runTest("Onboarding-Willkommensmelodie: Klavier-Komposition & Schutz vor stopPlayback()", () => {
   const melody = getLex("ONBOARDING_WELCOME_MELODY");
   const SampledInst = getLex("EarLabSampledInstrument");
@@ -2763,6 +2661,7 @@ runTest("Onboarding-Willkommensmelodie: Klavier-Komposition & Schutz vor stopPla
   assert.equal(engine.activeWelcomeSession, null);
 });
 
+suite("interval-help");
 runTest("Intervall-Abstandshilfe: Modus, Entdecker-Auto, Texte & Mini-SVG", () => {
   const st = getLex("state");
   const prevHelp = st.profile.intervalDistanceHelp;
@@ -2981,6 +2880,7 @@ runTest("Lernhilfen (Akkorde, Kadenzen, Taktarten & Solfège): Modus-Auflösung,
   }
 });
 
+suite("soundstage");
 runTest("Soundstage-Feinschliff: Bühne, Tutorial-Gruppe, Auto-Weiter & Kachelbreite im Fit-Layout", () => {
   const st = appState;
   const prevEx = st.currentExercise;
@@ -3082,6 +2982,7 @@ runTest("Soundstage-Feinschliff: Bühne, Tutorial-Gruppe, Auto-Weiter & Kachelbr
   }
 });
 
+suite("tools");
 runTest("Bordun-Generator: Frequenzen (A4=440/442) & reine Quinte (3:2)", () => {
   assert.equal(typeof sb.computeDroneFrequencyHz, "function");
   assert.equal(typeof sb.getDroneVoicingReadout, "function");
@@ -3178,6 +3079,7 @@ runTest("Klaviatur-Nachschlagewerk: Akkord-Umkehrungen, 9er-Voicings, Skalen & R
   assert.ok(revAm7.length > 0 && revAm7[0].symbol === "Am7" && revAm7[0].isRootInBass);
 });
 
+suite("profile");
 runTest("Konto: Profil-Bearbeiten startet nur für neue Nutzer ohne Namen offen", () => {
   assert.equal(typeof sb.shouldAutoOpenProfileEdit, "function");
   assert.equal(sb.shouldAutoOpenProfileEdit({ name: "", hasPracticed: false }), true);
@@ -3188,6 +3090,7 @@ runTest("Konto: Profil-Bearbeiten startet nur für neue Nutzer ohne Namen offen"
   assert.equal(sb.shouldAutoOpenProfileEdit(null), false);
 });
 
+suite("progress");
 runTest("Wochenziel: Sanitizing und Wochenzählung nach Wochenstart (Mo / So / Sa)", () => {
   assert.equal(typeof sb.sanitizeWeeklyGoalDays, "function");
   assert.equal(typeof sb.getCurrentWeekPracticeStats, "function");
@@ -3235,6 +3138,7 @@ runTest("Wochenziel: Sanitizing und Wochenzählung nach Wochenstart (Mo / So / S
   assert.equal(satWeek.practicedCount, 2);
 });
 
+suite("reminders");
 runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtigungs-Plan", () => {
   assert.equal(typeof sb.sanitizeReminderPrefs, "function");
   assert.equal(typeof sb.jsWeekdayToCapacitorWeekday, "function");
@@ -3411,6 +3315,7 @@ runTest("Lokale Erinnerungen: Sanitizing, Capacitor-Wochentage und Benachrichtig
 });
 
 // =====================================================
+suite("profile");
 runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher ändern nichts", () => {
   appState.exam = null;
   const profileBackup = appState.profile;
@@ -3421,6 +3326,9 @@ runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher
   try {
     appState.profile = sb.createDefaultProfile();
     appState.profile.name = "Mira";
+    // Vorbedingung explizit (vorher nur durch frühere Tests gegeben): Mit dem App-Standard „cadence“ setzt ein nie
+    // geübtes Profil nach dem Import absichtlich den Einsteiger-Startpunkt (applyHomeFreshStartSuggestion)
+    appState.settings.mode = "interval-melodic";
     sb.setPianoTonePreference("warm");
     sb.setPianoCharacterPreference("concert");
     sb.setInstrumentReverbPreference("piano", 0.34);
@@ -3535,6 +3443,7 @@ runTest("Profil-Sicherung: Rundlauf identisch, kaputte Dateien & voller Speicher
 });
 
 // =====================================================
+suite("audit");
 runTest("Audit-Regressionen (Paket 0.2): Auto-Weiter, Mix-Undo-Titel, Erinnerungs-Thema & Null-Button", () => {
   const prevSettings = { ...appState.settings };
   const prevProfile = appState.profile;
@@ -4173,6 +4082,7 @@ runTest("Audit-Regressionen (Paket 3.3): Lokale Kalendertage (A-23) & atomarer P
 });
 
 // =====================================================
+suite("mascot");
 runTest("Maskottchen-Effekte: jede Lausch- & Frage-Pose hat einen Anker (js/mascot-fx.js)", () => {
   const ctx = { console, Object, Array, Math, Number, String, JSON };
   vm.createContext(ctx);
@@ -4212,6 +4122,7 @@ runTest("Maskottchen-Effekte: jede Lausch- & Frage-Pose hat einen Anker (js/masc
 });
 
 // =====================================================
+suite("audit");
 runTest("Audit-Regressionen (Paket 4.1): Metal-Maskottchen-Bundle wird lazy geladen (A-11)", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(
@@ -4277,6 +4188,7 @@ runTest("Audit-Regressionen (Paket 4.1): Metal-Maskottchen-Bundle wird lazy gela
 });
 
 // =====================================================
+suite("pwa");
 runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime-Cache & skipWaiting-Schutz (A-11)", async () => {
   const swCode = fs.readFileSync(path.join(ROOT, "sw.js"), "utf8");
   const listeners = {};
@@ -4377,6 +4289,7 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
 });
 
 // =====================================================
+suite("i18n");
 runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader (A-11)", () => {
   const indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(indexHtml.includes('<script src="i18n/dist/lang-de.js"></script>'), "lang-de.js muss synchron geladen werden");
@@ -4433,6 +4346,7 @@ runTest("Audit-Regressionen (Paket 4.3): Pro-Sprache i18n-Bundles & Lazy-Loader 
 });
 
 // =====================================================
+suite("registry", { tier: "fast" });
 runTest("Architektur (Paket 5.1): Zentrale EXERCISE_MODE_REGISTRY konsistent über alle Kataloge (A-29)", () => {
   const reg = getLex("EXERCISE_MODE_REGISTRY");
   const mixCat = getLex("MIX_MODE_CATALOG");
@@ -4500,6 +4414,7 @@ runTest("Architektur (Paket 5.2): js/music-utils.js & zentraler HTML-Escaper (A-
 });
 
 // =====================================================
+suite("audio");
 runTest("Audio: Stimmenbudget gilt bei Überlappung, Stopp erfasst auch verdrängte Stimmen und geplante Schläge", () => {
   const eng = getLex("new AudioEngine()");
   eng.rawCtx = { currentTime: 0 };
@@ -4655,6 +4570,7 @@ runTest("Architektur & Audio-Mocks (Paket 5.3 / 5.4): Strict-Mode-Wache, Builder
 });
 
 // =====================================================
+suite("pwa");
 runTest("PWA-Auto-Update: aktiviert wartenden SW nur in Ruhe & schützt vor Reload-Schleifen", () => {
   const pwaState = getLex("_pwaUpdateState");
   const prevView = appState.currentView;
@@ -4700,6 +4616,7 @@ runTest("PWA-Auto-Update: aktiviert wartenden SW nur in Ruhe & schützt vor Relo
   }
 });
 
+suite("progress");
 runTest("practiceDayLog: protokollieren, begrenzen und bereinigen", () => {
   const stats = sb.createDefaultAchievementsData().stats;
   const ts1 = new Date(2026, 11, 6, 10, 30).getTime();
@@ -4762,6 +4679,7 @@ runTest("Melodie: Teilwertung pro Ton im Tages-Überblick", () => {
   assert.deepEqual(Array.from(stats.practiceDayLog[sb.getLocalDateKey(ts)].modes.melody), [3, 1.75]);
 });
 
+suite("audio");
 runTest("Klavierklang: Fokus ab Erststart, Raum und Klang bleiben unabhängig, alte Profile behalten ihre Farbe", () => {
   const fresh = sb.createDefaultProfile().pianoSound;
   const engine = getLex("new AudioEngine()");
@@ -4844,6 +4762,7 @@ runTest("Raumklang-Standardwerte (Natürlich & Konzertsaal) + einmalige Migratio
   assert.equal(custom.pianoSound.instruments.brass, 0.26);
 });
 
+suite("tools");
 runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhängige Standard-Beschriftung", () => {
   const defaultBpm = getLex("RHYTHM_WHEEL_DEFAULT_BPM");
   const figures = getLex("RHYTHM_WHEEL_FIGURES");
@@ -4878,6 +4797,7 @@ runTest("Rhythmus-Rad: 9 Figuren (inkl. Synkope), 60 BPM Default & sprachabhäng
   assert.ok(refHtml.includes("data-rhythm-wheel-mount"), "Mount-Container fehlt in renderRhythmReferenceHTML");
 });
 
+suite("navigation");
 runTest("iOS Rand-Zurück-Geste: Erkennung, RTL & Fehlauslöser-Schutz", () => {
   // LTR: gültiger voller Wisch vom linken Rand nach rechts
   assert.equal(sb.evaluateIosEdgeBackGesture({
@@ -4947,6 +4867,7 @@ runTest("iOS Rand-Zurück-Geste: Erkennung, RTL & Fehlauslöser-Schutz", () => {
   }), false, "Randwisch auf Klaviaturtaste darf nicht auslösen");
 });
 
+suite("themes");
 runAsyncTest("syncNativeSystemBars: Statusleiste folgt Hell/Dunkel – auch in Bonus-Themes", async () => {
   const calls = [];
   const origCap = sb.window.Capacitor;
@@ -4995,6 +4916,7 @@ runAsyncTest("syncNativeSystemBars: Statusleiste folgt Hell/Dunkel – auch in B
   }
 });
 
+suite("exercise-ui");
 runTest("Transportleiste: Vektor-Icons statt Emojis in Solfège, Prüfung & Symbol-Übungen", () => {
   const btn = { innerHTML: "" };
   sb.setDockActionButtonContent(btn, "▶ Abspielen");
@@ -5036,6 +4958,7 @@ runTest("Transportleiste: Vektor-Icons statt Emojis in Solfège, Prüfung & Symb
   }
 });
 
+suite("progress");
 runTest("Schnellstart-Automatik: Einsteiger-Fallback, Als-Nächstes, Fokus/Zeit-Sortierung & Migration", () => {
   // 1. Profil-Migration für homeQuickMixMode
   const def = sb.createDefaultProfile();
@@ -5128,6 +5051,7 @@ runTest("Schnellstart-Automatik: Einsteiger-Fallback, Als-Nächstes, Fokus/Zeit-
   }
 });
 
+suite("tutorial");
 runTest("4-Stufen-Demo-System (Welle 1): Rezepte, Paradebeispiele & Stützräder-Ablauf", () => {
   assert.equal(sb.getTutorialGroupId({ type: "intonation" }), "intonation");
   assert.equal(sb.getTutorialGroupId({ type: "interval-melodic" }), "interval");
@@ -5533,6 +5457,7 @@ runTest("4-Stufen-Demo-Buttons: einheitliche Position (Sekundär links, Primär 
 // =====================================================
 // Gemerkte Übungen, Schema-4-Migration & mehrstufige Übe-Mixe
 // =====================================================
+suite("profile");
 runTest("Schema 3 → 4: Alt-Mixe werden verlustfrei migriert (gemerkte Übungen & Übungsreihen)", () => {
   const legacyProfile = {
     schemaVersion: 3,
@@ -5574,6 +5499,7 @@ runTest("Schema 4 → 5: Frühere Maskottchen-Accessoires werden bereinigt", () 
   assert.equal(typeof sb.getMascotSVG("idle", { slot: "hero" }), "string");
 });
 
+suite("knowledge");
 runTest("Wissensmodul Intonation: Renderer, direkter Übungs-Link & Entdecker-Modus", () => {
   const html = sb.renderIntonationReferenceHTML();
   assert.ok(html.includes('data-play-intonation-demo="flat-25"'), "Intonations-Kapitel braucht Hörbeispiele");
@@ -5599,6 +5525,7 @@ runTest("Wissensmodul Intonation: Renderer, direkter Übungs-Link & Entdecker-Mo
   }
 });
 
+suite("practice-mix");
 runTest("Gemerkte Übungen: vollständige Konfiguration, Duplikaterkennung & Undo-Löschen", () => {
   const profileBackup = JSON.parse(JSON.stringify(appState.profile));
   const origUndoToast = sb.showUndoToast;
@@ -5733,6 +5660,7 @@ runTest("Übe-Mix-Runner: Aufgaben-Schritt, Minuten-Schritt, Notenlesen-Schritt 
   }
 });
 
+suite("learning-paths");
 runTest("Lernpfade: Verweise gültig, Fortschritt abgeleitet, Schritt-Start passt zum Stufen-Schlüssel", () => {
   const paths = getLex("LEARNING_PATHS");
   const reg = getLex("EXERCISE_MODE_REGISTRY");
@@ -5842,6 +5770,7 @@ runTest("Lernpfade: Verweise gültig, Fortschritt abgeleitet, Schritt-Start pass
   }
 });
 
+suite("onboarding");
 runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Auswahl", () => {
   // Die Sprachwahl zeigt Mottos, bevor die Sprachpakete geladen sind – sie stehen deshalb in
   // APP_LANGUAGES und müssen exakt "app.tagline" aus i18n/static.js entsprechen.
@@ -5889,6 +5818,7 @@ runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Ausw
   }
 });
 
+suite("exercise-ui");
 runTest("UI: Auswahlfenster tragen die Akzentfarbe ihrer Pille (pop-accent-* = chip-*)", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   const nav = fs.readFileSync(path.join(ROOT, "js/navigation.js"), "utf8");
@@ -5912,6 +5842,7 @@ runTest("UI: Auswahlfenster tragen die Akzentfarbe ihrer Pille (pop-accent-* = c
   }
 });
 
+suite("knowledge");
 runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprachen-Parität", () => {
   const iconPaths = getLex("LAUSCHER_ICON_PATHS");
   const modsDE = getLex("INSTRUMENT_MODULES_DATA");
@@ -5991,6 +5922,7 @@ runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprache
   }
 });
 
+suite("navigation");
 runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes", () => {
   const iconPaths = getLex("LAUSCHER_ICON_PATHS");
   const requiredIcons = ["ui-help", "nav-home", "nav-tools", "nav-knowledge", "nav-space", "ui-volume", "ui-settings"];
@@ -6032,6 +5964,7 @@ runTest("Über-Fenster: Hilfe-Knopf, Hilfe-Ansicht, Icons und Hilfe-Heroquotes",
 // =====================================================
 // 11. KLANG-LABOR (FREEPLAY) & GRIFFBRETT (FRETBOARD)
 // =====================================================
+suite("tools");
 runTest("Klang-Labor (freeplay.js): Einzelton, Intervalle, Akkorde, Umkehrungen, Slash & Alternativen", () => {
   const st = getLex("state");
   const prevNot = st.profile.notation;
@@ -6194,6 +6127,7 @@ runTest("Griffbrett (fretboard.js): Fingersatz, Barré, Voicing-Generator & CAGE
 // =====================================================
 // 12. PRÜFUNGS-ENGINE (EXAM.JS) & ANTWORT-AUSWERTUNG (PLAYBACK.JS)
 // =====================================================
+suite("exam");
 runTest("Prüfung (exam.js): Fragenplan, Replay-Limit, Snapshots & komplette Prüfungs-Auswertung", () => {
   // 1. Fragen- und Schwierigkeitsplan
   const qPlan = sb.buildExamQuestionPlan(["interval-melodic", "interval-harmonic"], 10);
@@ -6333,6 +6267,7 @@ runTest("Prüfung (exam.js): Fragenplan, Replay-Limit, Snapshots & komplette Pr�
   }
 });
 
+suite("answers");
 runTest("Antwort-Auswertung (playback.js): handleAnswer für Fehler, 2. Versuch, Erstversuch-Streak & Nur-Hören", () => {
   const st = getLex("state");
   const origGetById = sb.document.getElementById;
@@ -6412,6 +6347,7 @@ runTest("Antwort-Auswertung (playback.js): handleAnswer für Fehler, 2. Versuch,
 // =====================================================
 // 13. WERKZEUGE & PITCH-CAPTURE (WARMUP, PITCH, METRONOM, CAPO, TEMPO)
 // =====================================================
+suite("warmup");
 runTest("Einsingen (warmup.js): Presets, Tonart-Fortschreitung, Bass-Register & Restzeit", () => {
   const presets = getLex("WARMUP_PRESETS");
   const catalog = getLex("WARMUP_STEP_CATALOG");
@@ -6456,6 +6392,7 @@ runTest("Einsingen (warmup.js): Presets, Tonart-Fortschreitung, Bass-Register & 
   assert.equal(sb.getWarmupKeyNameFromMidi(60, "minor").preferFlat, true);
 });
 
+suite("sing");
 runTest("Mikrofon-Pitch-Analyse (pitch-capture.js): Fehler-Mapping, Median-Sprung & Gate/Sinus-Erkennung", () => {
   // 1. Fehler-Mapping
   assert.equal(sb.mapPitchCaptureError({ name: "NotAllowedError" }), "denied");
@@ -6510,6 +6447,7 @@ runTest("Mikrofon-Pitch-Analyse (pitch-capture.js): Fehler-Mapping, Median-Sprun
   }
 });
 
+suite("tools");
 runTest("Metronom (metronome.js): Beat-Zyklus, Tempo-Bezeichnungen & Tap-Tempo-Glättung", () => {
   // 1. Beat-Zustandszyklus
   assert.equal(sb.cycleMetronomeBeatState("normal"), "accent");
@@ -6624,30 +6562,23 @@ runTest("Kapodaster (capo.js) & Tempo-Anzeige (tempo-display.js): Sanitization, 
   }
 });
 
-// Ergebnis-Ausgabe (inkl. Async-Tests)
-(async () => {
-  for (const t of asyncTests) {
-    try {
-      await t.fn();
-      results.push({ name: t.name, ok: true });
-    } catch (err) {
-      results.push({ name: t.name, ok: false, err });
-    }
-  }
-  const failed = results.filter(r => !r.ok);
-  for (const r of results) {
-    if (r.ok) {
-      console.log(`  ✓ ${r.name}`);
-    } else {
-      console.error(`  ✗ ${r.name}`);
-      console.error(`    ${r.err && r.err.stack ? r.err.stack : r.err}`);
-    }
-  }
+// =====================================================
+// Modulare Suiten (scripts/tests/*.test.js) laden & ausführen
+// =====================================================
+harness.loadSuiteFiles(path.join(__dirname, "tests"), {
+  sb,
+  getLex,
+  assert,
+  fs,
+  path,
+  vm,
+  ROOT,
+  createStubElement,
+  loadAppSandbox,
+  harnessOpts: harness.opts
+});
 
-  if (failed.length > 0) {
-    console.error(`\n✗ ${failed.length} von ${results.length} Logik-Tests fehlgeschlagen.`);
-    process.exit(1);
-  }
-  console.log(`✓ ${results.length} Logik-Tests bestanden.`);
-  process.exit(0);
-})();
+harness.run().catch((err) => {
+  console.error(err && err.stack ? err.stack : err);
+  process.exitCode = 1;
+});

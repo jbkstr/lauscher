@@ -1,0 +1,285 @@
+// CSS- & A11y-Regelwächter (statisch, Tier „fast“): prüft die Grundregeln aus AGENTS.md direkt an styles.css
+// und an den Schrift-Angaben in JS/HTML – ohne Browser.
+//  • :hover nur innerhalb von @media (hover: hover)
+//  • font-family nur Lauscher Sans / Lauscher Display (+ RTL-Rückfall Noto Naskh Arabic, inherit, var(--font-display))
+//  • color-mix() hat davor eine einfache Rückfallfarbe für dieselbe Eigenschaft
+//  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen aller Themes (hell & dunkel)
+// Bestandsverstöße stehen bewusst sichtbar in den Allowlists unten (mit Begründung) – neue Verstöße lassen den Test scheitern.
+"use strict";
+
+const cssLib = require("./lib/css.js");
+
+// ── Allowlists ────────────────────────────────────────────────────────────────────────────────────────────────
+// color-mix() ohne vorherige Rückfallfarbe. Schlüssel: Selektor (erste Zeile) + Eigenschaft. Ohne color-mix-Unterstützung
+// (Safari < 16.2, Chrome < 111) fällt hier nur ein zarter Rahmen/Hintergrund weg; Text bleibt lesbar.
+const COLOR_MIX_FALLBACK_ALLOWLIST = new Map([
+  // Ohne color-mix verwirft der Browser die ganze Deklaration und nimmt den Wert der allgemeineren Regel – hier jeweils
+  // ein neutraler Rahmen, eine fehlende Hover-Tönung oder eine fehlende Haarlinie. Funktion & Lesbarkeit bleiben erhalten.
+  [".category-nav-card.is-focus-match.card-accent-sage|border-color", "Bestand: Fokus-Rahmen; ohne color-mix bleibt der normale Kartenrahmen"],
+  [".category-nav-card.is-focus-match.card-accent-peach|border-color", "Bestand: Fokus-Rahmen; ohne color-mix bleibt der normale Kartenrahmen"],
+  [".category-nav-card.is-focus-match.card-accent-lilac|border-color", "Bestand: Fokus-Rahmen; ohne color-mix bleibt der normale Kartenrahmen"],
+  [".legal-doc th|border-block-color", "Bestand: Haarlinie in Rechtstext-Tabellen, rein dekorativ"],
+  [".legal-doc th|border-inline-color", "Bestand: Haarlinie in Rechtstext-Tabellen, rein dekorativ"],
+  ["#accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover|background", "Bestand: Hover-Tönung (nur Maus), Grundfläche der Marke bleibt"],
+  ["#accountSheetBackdrop .multi-selected-remove|background", "Bestand: zarte Fläche hinter dem ×, Symbol bleibt sichtbar"],
+  ["#accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover .multi-selected-remove|background", "Bestand: Hover-Tönung (nur Maus)"],
+  ["#settingsBackdrop .settings-row-btn:not(:disabled):hover|background", "Bestand: Hover-Tönung (nur Maus)"],
+  ["#settingsBackdrop .theme-preview-item.settings-theme-card.active|border-color", "Bestand: Aktiv-Rahmen; aktive Kachel trägt zusätzlich „Aktiv“-Text"],
+  [":is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-card:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
+  ["#viewExamSetup .exam-level-row:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
+  ["#accountSheetBackdrop .exam-history-row:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
+  ["#accountSheetBackdrop .practice-day-row:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
+]);
+
+// Schriftangaben in JS/HTML ohne Lauscher-Schrift. Schlüssel: Datei|Zeileninhalt-Ausschnitt.
+const FONT_FAMILY_JS_ALLOWLIST = [
+  { file: "js/freeplay.js", match: 'font-family="serif"', reason: "Rückfall-Notenschlüssel (𝄞/𝄢) nur ohne getNotationClefGlyphSVG – notation.js lädt immer vorher, Pfad praktisch tot; Lauscher Sans hat keine Notenschlüssel-Glyphen" },
+];
+
+// Kontrast-Paare, die (noch) unter 4,5:1 liegen dürfen. Schlüssel: theme|appearance|text|fläche.
+const CONTRAST_ALLOWLIST = new Map([]);
+
+// ── Hilfen ────────────────────────────────────────────────────────────────────────────────────────────────────
+const ALLOWED_FONT_NAMES = ["Lauscher Sans", "Lauscher Display"];
+// Arabische Schrift-Kette (ui-design.md: „Für Urdu/Arabisch bleibt … die arabische Schrift-Kette“) – nur in ur/ar-Regeln
+const RTL_LEAD_FONTS = ["Noto Naskh Arabic", "Noto Nastaliq Urdu", "Geeza Pro", "Noto Sans Arabic"];
+
+// Regel: Die erste Schrift der Liste ist Lauscher Sans/Display (oder var(--font-…)); danach dürfen System-Rückfälle folgen,
+// die nur greifen, solange die eingebettete Schrift noch lädt. In RTL-Regeln ([data-lang="ur"|"ar"]) führt die arabische Kette.
+function familyListAllowed(value, opts = {}) {
+  const v = String(value || "").trim().replace(/\s*!important$/, "");
+  if (!v) return true;
+  if (/^(inherit|initial|unset|revert)$/i.test(v)) return true;
+  const families = cssLib.splitTopLevel(v).map(f => f.trim().replace(/^['"]|['"]$/g, ""));
+  const first = families[0];
+  if (/^var\(--font-[\w-]+\)$/.test(first)) return true;
+  if (ALLOWED_FONT_NAMES.includes(first)) return true;
+  if (opts.rtl && RTL_LEAD_FONTS.includes(first)) return true;
+  return false;
+}
+
+const isRtlScopedRule = (node) => (node.selectors || []).length > 0 && node.selectors.every(s => /data-lang="(?:ur|ar)"|\[dir="rtl"\]/.test(s));
+
+module.exports = (t) => {
+  const { assert, fs, path, ROOT, getLex } = t;
+  const cssText = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+  let treeCache = null;
+  const tree = () => (treeCache || (treeCache = cssLib.parseCss(cssText)));
+
+  t.suite("guards-css");
+
+  t.test("CSS-Parser liest styles.css vollständig (Grundlage aller Wächter)", { tier: "fast", isolate: false }, () => {
+    let rules = 0, decls = 0;
+    cssLib.walk(tree(), (node) => {
+      if (node.type === "rule") rules++;
+      decls += (node.decls || []).length;
+    });
+    assert.ok(rules > 1000, `zu wenige Regeln erkannt (${rules}) – Parser kaputt?`);
+    assert.ok(decls > rules, "Deklarationen fehlen");
+    // Klammer-Bilanz grob gegenprüfen: ein unbalanciertes { } würde den Rest der Datei verschlucken
+    const lastLine = cssText.split("\n").length;
+    let maxLine = 0;
+    cssLib.walk(tree(), (node) => { if (node.line > maxLine) maxLine = node.line; });
+    assert.ok(maxLine > lastLine * 0.95, `Parser endet bei Zeile ${maxLine} von ${lastLine} – unbalancierte Klammer?`);
+  });
+
+  t.test(":hover-Regeln stehen nur in @media (hover: hover)", { tier: "fast", isolate: false }, () => {
+    const bad = [];
+    cssLib.walk(tree(), (node, ancestors) => {
+      if (node.type !== "rule") return;
+      if (!node.selectors.some(s => /:hover\b/.test(s))) return;
+      const guarded = ancestors.some(a => a.type === "at" && a.name === "media" && /\(\s*hover\s*:\s*hover\s*\)/.test(a.prelude));
+      if (!guarded) bad.push(`styles.css:${node.line} ${node.selectors.join(", ").slice(0, 100)}`);
+    });
+    assert.deepStrictEqual(bad, [], `:hover außerhalb von @media (hover: hover):\n  ${bad.join("\n  ")}`);
+  });
+
+  t.test("font-family in styles.css nur Lauscher Sans / Display (RTL-Rückfall erlaubt)", { tier: "fast", isolate: false }, () => {
+    const bad = [];
+    cssLib.walk(tree(), (node) => {
+      for (const d of node.decls || []) {
+        const rtl = isRtlScopedRule(node);
+        if (d.prop === "font-family" && !familyListAllowed(d.value, { rtl })) bad.push(`styles.css:${d.line} font-family: ${d.value}`);
+        if (d.prop === "font" && /,|['"]/.test(d.value)) {
+          // Kurzschreibweise: Familienliste steht am Ende (nach der Größe)
+          const m = /\d(?:px|rem|em|%)?(?:\/[\d.]+\w*)?\s+(.+)$/.exec(d.value);
+          if (m && !familyListAllowed(m[1], { rtl })) bad.push(`styles.css:${d.line} font: ${d.value}`);
+        }
+        if (/^--font-/.test(d.prop) && !familyListAllowed(d.value, { rtl })) bad.push(`styles.css:${d.line} ${d.prop}: ${d.value}`);
+      }
+    });
+    assert.deepStrictEqual(bad, [], `Unerlaubte Schriften:\n  ${bad.join("\n  ")}`);
+  });
+
+  t.test("font-family/ctx.font in JS & HTML nennen eine Lauscher-Schrift (SVG/Canvas)", { tier: "fast", isolate: false }, () => {
+    const files = ["index.html", "app.js", "audio.js", "knowledge.js", "i18n.js"]
+      .concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => "js/" + f));
+    const patterns = [
+      /font-family\s*=\s*(["'])(.*?)\1/g,           // SVG-Attribut font-family="…"
+      /font-family\s*:\s*([^;"`}<]+)/g,             // Inline-Style in Template-Strings
+      /\.font\s*=\s*(["'`])(.*?)\1/g,               // Canvas ctx.font = "…"
+      /fontFamily\s*=\s*(["'`])(.*?)\1/g,
+    ];
+    const bad = [];
+    const usedAllow = new Set();
+    for (const rel of files) {
+      const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      const lines = text.split("\n");
+      lines.forEach((line, i) => {
+        for (const re of patterns) {
+          re.lastIndex = 0;
+          let m;
+          while ((m = re.exec(line))) {
+            let value = (m.length > 2 ? m[2] : m[1]).trim();
+            if (re === patterns[2] || re === patterns[3]) value = value.replace(/^.*?(?:\d|\})(?:px|rem|em)\s+/, "");   // „700 ${n}px 'Lauscher Sans'“
+            if (/^\$\{[^}]*\}$/.test(value)) continue;                                        // komplett dynamisch (z. B. aus CSS-Variable gelesen)
+            value = value.replace(/&quot;|&#39;/g, "'");
+            if (familyListAllowed(value)) continue;
+            const allow = FONT_FAMILY_JS_ALLOWLIST.find(a => a.file === rel && line.includes(a.match));
+            if (allow) { usedAllow.add(allow); continue; }
+            bad.push(`${rel}:${i + 1} ${m[0].slice(0, 90)}`);
+          }
+        }
+      });
+    }
+    assert.deepStrictEqual(bad, [], `Schriftangaben ohne Lauscher-Schrift:\n  ${bad.join("\n  ")}`);
+    const stale = FONT_FAMILY_JS_ALLOWLIST.filter(a => !usedAllow.has(a));
+    assert.deepStrictEqual(stale.map(a => a.file + " " + a.match), [], "Veraltete Einträge in FONT_FAMILY_JS_ALLOWLIST – bitte entfernen");
+  });
+
+  t.test("color-mix() hat eine einfache Rückfallfarbe (Bestand in Allowlist)", { tier: "fast", isolate: false }, () => {
+    const bad = [];
+    const usedAllow = new Set();
+    cssLib.walk(tree(), (node) => {
+      const decls = node.decls || [];
+      decls.forEach((d, i) => {
+        if (!/color-mix\(/.test(d.value)) return;
+        if (d.prop.startsWith("--")) return; // Custom Properties: Rückfall muss beim Verbraucher liegen (dort geprüft, wenn direkt)
+        const hasFallback = decls.slice(0, i).some(p => p.prop === d.prop && !/color-mix\(/.test(p.value));
+        if (hasFallback) return;
+        const key = `${(node.selectors && node.selectors[0] || "").trim()}|${d.prop}`;
+        if (COLOR_MIX_FALLBACK_ALLOWLIST.has(key)) { usedAllow.add(key); return; }
+        bad.push(`styles.css:${d.line} ${key}  (${d.value.slice(0, 70)})`);
+      });
+    });
+    assert.deepStrictEqual(bad, [], "color-mix() ohne vorherige Rückfallfarbe (vorher z. B. `background: var(--surface-warm);` setzen):\n  " + bad.join("\n  "));
+    const stale = [...COLOR_MIX_FALLBACK_ALLOWLIST.keys()].filter(k => !usedAllow.has(k));
+    assert.deepStrictEqual(stale, [], "Veraltete Einträge in COLOR_MIX_FALLBACK_ALLOWLIST – Rückfall ist inzwischen da, Eintrag entfernen");
+  });
+
+  t.test("WCAG-Kontrast ≥ 4,5:1 für Status- & Grundtext-Tokens in allen Themes (hell & dunkel)", { tier: "fast", isolate: false }, () => {
+    const themes = getLex("VALID_THEMES").slice();
+    assert.ok(themes.length >= 9, "VALID_THEMES nicht lesbar");
+    const tokenSets = buildRootTokenResolver(tree());
+    const darkOnly = new Set(["metal", "mitternacht", "klangkosmos"]);
+    const TEXT_TOKENS = ["--status-ok-text", "--status-warn-text", "--status-err-text", "--raccoon-dark", "--raccoon-muted", "--text-muted"];
+    const SURFACES = ["--bg-base", "--surface-white", "--surface-card", "--surface-warm"];
+    const failures = [];
+    const unresolved = [];
+    let checked = 0;
+    for (const theme of themes) {
+      for (const appearance of darkOnly.has(theme) ? ["dark"] : ["light", "dark"]) {
+        const tokens = tokenSets(theme, appearance);
+        for (const fgName of TEXT_TOKENS) {
+          for (const bgName of SURFACES) {
+            const fg = tokens.resolve(`var(${fgName})`);
+            const bg = tokens.resolve(`var(${bgName})`);
+            if (!fg || !bg) { unresolved.push(`${theme}/${appearance} ${fgName} auf ${bgName}`); continue; }
+            const ratio = cssLib.contrastRatio(cssLib.compositeOver(fg, bg), bg);
+            checked++;
+            const key = `${theme}|${appearance}|${fgName}|${bgName}`;
+            if (ratio < 4.5 && !CONTRAST_ALLOWLIST.has(key)) failures.push(`${theme}/${appearance}: ${fgName} auf ${bgName} = ${ratio.toFixed(2)}:1`);
+          }
+        }
+      }
+    }
+    assert.deepStrictEqual(unresolved, [], "Tokens nicht auflösbar:\n  " + unresolved.join("\n  "));
+    assert.ok(checked >= 300, `zu wenige Kontrastpaare geprüft (${checked})`);
+    assert.deepStrictEqual(failures, [], "Kontrast unter 4,5:1:\n  " + failures.join("\n  "));
+  });
+
+  t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js)", { tier: "fast", isolate: false }, () => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const state = fs.readFileSync(path.join(ROOT, "js/state.js"), "utf8");
+    const darkSets = [];
+    const re = /\(\s*((?:\w+\s*===\s*"[\w-]+"\s*(?:\|\|\s*)?)+)\)\s*\?\s*"dark"|if\s*\(\s*((?:\w+\s*===\s*"[\w-]+"\s*(?:\|\|\s*)?)+)\)\s*effective\s*=\s*"dark"/g;
+    for (const [name, text] of [["index.html", html], ["js/state.js", state]]) {
+      let m;
+      re.lastIndex = 0;
+      while ((m = re.exec(text))) {
+        const ids = [...(m[1] || m[2]).matchAll(/"([\w-]+)"/g)].map(x => x[1]).sort();
+        darkSets.push({ where: `${name}:${text.slice(0, m.index).split("\n").length}`, ids: ids.join(",") });
+      }
+    }
+    assert.ok(darkSets.length >= 3, `Dark-only-Abfragen nicht gefunden (${darkSets.length})`);
+    const distinct = [...new Set(darkSets.map(d => d.ids))];
+    assert.strictEqual(distinct.length, 1, "Unterschiedliche Dark-only-Listen:\n  " + darkSets.map(d => `${d.where}: ${d.ids}`).join("\n  "));
+    // Jedes eingebaute Theme steht im Kopfskript von index.html (sonst springt es beim Start auf das Standard-Theme)
+    const palette = getLex("THEME_PALETTE_META");
+    for (const theme of getLex("VALID_THEMES")) {
+      assert.ok(html.includes(`prefs.theme === "${theme}"`), `index.html-Kopfskript kennt Theme „${theme}“ nicht`);
+      assert.ok(palette && palette[theme], `THEME_PALETTE_META fehlt für „${theme}“`);
+      if (!distinct[0].split(",").includes(theme)) {
+        assert.ok(palette[theme].light && palette[theme].dark, `THEME_PALETTE_META.${theme} braucht light & dark`);
+      }
+    }
+  });
+};
+
+// Liest alle Top-Level-Regeln der Form :root, :root[data-theme="x"], :root[data-appearance="dark"] (und Kombinationen) und
+// löst Custom Properties für ein Theme/Erscheinungsbild nach Spezifität und Quellreihenfolge auf (wie der Browser).
+// Regeln in @media/@supports bleiben außen vor (z. B. prefers-contrast) – geprüft wird der Normalzustand.
+function buildRootTokenResolver(tree) {
+  const ROOT_SEL = /^:root((?:\[data-(?:theme|appearance)="[\w-]+"\])*)$/;
+  const decls = [];
+  let order = 0;
+  for (const node of tree.children || []) {
+    if (node.type !== "rule") continue;
+    const parsed = node.selectors.map(s => {
+      const m = ROOT_SEL.exec(s.trim());
+      if (!m) return null;
+      const theme = /data-theme="([\w-]+)"/.exec(m[1]);
+      const app = /data-appearance="([\w-]+)"/.exec(m[1]);
+      return { theme: theme ? theme[1] : null, appearance: app ? app[1] : null };
+    });
+    if (parsed.some(p => !p)) continue;
+    for (const d of node.decls) if (d.prop.startsWith("--")) decls.push({ prop: d.prop, value: d.value, sels: parsed, order: order++ });
+  }
+  return (theme, appearance) => {
+    const best = new Map();
+    for (const d of decls) {
+      for (const s of d.sels) {
+        if (s.theme && s.theme !== theme) continue;
+        if (s.appearance && s.appearance !== appearance) continue;
+        const spec = 1 + (s.theme ? 1 : 0) + (s.appearance ? 1 : 0);
+        const cur = best.get(d.prop);
+        if (!cur || spec > cur.spec || (spec === cur.spec && d.order >= cur.order)) best.set(d.prop, { spec, order: d.order, value: d.value });
+      }
+    }
+    const resolve = (value, depth = 0) => {
+      if (depth > 24) return null;
+      value = String(value).trim().replace(/\s*!important$/, "");
+      const v = /^var\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)$/.exec(value);
+      if (v) {
+        const tok = best.get(v[1]);
+        if (tok) return resolve(tok.value, depth + 1);
+        return v[2] ? resolve(v[2], depth + 1) : null;
+      }
+      const cm = /^color-mix\(\s*in\s+srgb\s*,\s*(.+)\)$/.exec(value);
+      if (cm) {
+        const parts = cssLib.splitTopLevel(cm[1]);
+        if (parts.length !== 2) return null;
+        const split = (s) => { const m = /^(.*?)\s+([\d.]+)%$/.exec(s.trim()); return m ? { c: m[1], p: parseFloat(m[2]) / 100 } : { c: s.trim(), p: null }; };
+        const a = split(parts[0]);
+        const b = split(parts[1]);
+        const ca = resolve(a.c, depth + 1);
+        const cb = resolve(b.c, depth + 1);
+        if (!ca || !cb) return null;
+        const pa = a.p != null ? a.p : (b.p != null ? 1 - b.p : 0.5);
+        return cssLib.mixColors(ca, pa, cb);
+      }
+      return cssLib.parseColor(value);
+    };
+    return { resolve, tokens: best };
+  };
+}

@@ -2038,7 +2038,7 @@ function playProdToneSequence(ctx) {
 }
 
 function playProdEqNoiseSequence(ctx) {
-  const { ex, currentId, keepPromptLooping } = ctx;
+  const { ex, currentId, listenOnlyCycleToken } = ctx;
   const isListenOnlyProd = Boolean(state.listenOnly?.active);
   applyProdEqNoiseComparisonUI(ex, isListenOnlyProd);
   audioEngine.startProductionNoiseContinuous({

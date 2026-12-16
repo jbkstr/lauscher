@@ -40,11 +40,13 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    scripts/samples.sh pull
    python3 scripts/build-sw.py
    python3 scripts/build-mobile-bundle.py
-   python3 scripts/check-project.py
+   python3 scripts/check-project.py --strict --tier=deep
    ./scripts/sync-android.sh --no-open
    ```
    `samples.sh pull` **ohne** `--if-missing`, sonst landen veraltete Klänge in der APK.
+   `--tier=deep` (~20 s Tests) ergänzt Tiefen-Fuzzing, Suite-Unabhängigkeit, Zeitzonen-Matrix und Tuner-Sweeps.
    Schlägt der Projekt-Check fehl: anhalten, Fehler beheben oder dem Nutzer melden. Kein Release mit roten Checks.
+   **Audio geändert?** `python3 scripts/test-scope.py` nennt im Abschnitt „Nur vor Release“ die seit dem letzten Tag geänderten Audio-Dateien (`audio.js`, Tuner, Mikrofon, Samples …). Dann zusätzlich `python3 scripts/audio-audit.py --check` (braucht Chrome) und Auffälligkeiten dem Nutzer melden.
 7. **Release-Commit** (nur geänderte Repo-Dateien, nie Samples, APKs, `lauscher-mobile.html` oder `docs/`):
    ```bash
    git add -A

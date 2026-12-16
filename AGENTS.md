@@ -13,6 +13,7 @@ Diese Datei ist die gemeinsame Anleitung für alle KI-Assistenten (Claude lädt 
 | [.claude/rules/native-apps.md](.claude/rules/native-apps.md) | Capacitor-Sync Android/iOS, Java-Plugins, MIDI, Erinnerungen |
 | [.claude/rules/pwa-deploy.md](.claude/rules/pwa-deploy.md) | Service Worker, Mobile-Bundle, GitHub-Pages-Deployment |
 | [.claude/rules/samples-mascot.md](.claude/rules/samples-mascot.md) | Audio-Samples (privates Repo, Lizenzen, Aufnahme-Pipeline), Maskottchen-Bundles |
+| [.claude/rules/testing.md](.claude/rules/testing.md) | Logik-Tests (`scripts/run-tests.js`, `scripts/tests/`), Tiers, Isolation, Allowlists, check-project & test-scope |
 | [RELEASING.md](RELEASING.md) | Releases – verbindlicher Schritt-für-Schritt-Ablauf |
 
 ## Immer beachten
@@ -37,8 +38,16 @@ Diese Datei ist die gemeinsame Anleitung für alle KI-Assistenten (Claude lädt 
 
 1. `i18n/*.js` geändert → `python3 scripts/build-i18n.py`
 2. Web-Dateien geändert → `python3 scripts/build-sw.py` und `python3 scripts/build-mobile-bundle.py`
-3. `python3 scripts/check-project.py` (bei Textänderungen `--strict`) – prüft Dateien, JS-Syntax, globale Namens-Kollisionen, nicht deklarierte Namen & IDs, i18n-/Wissens-Parität, PWA, Logik-Tests ([scripts/run-tests.js](scripts/run-tests.js)), `i18n/dist/` und Bundle-Stand. Optionen: `--no-bundle`, `--no-tests`.
-   - **Wann die Logik-Tests laufen:** nicht nach jedem Zwischenschritt, sondern gezielt am Ende einer Aufgabe. Bei reinen CSS-/Theme-/Layout- oder reinen Text-/Übersetzungs-/Wissens-/Rechtsänderungen reicht `--no-tests` (bei Textänderungen trotzdem `--strict`). Bei Änderungen an JS-Logik (`js/*.js`, `audio.js`, `app.js`, `i18n.js`, `scripts/run-tests.js`) einmal vollständig (ohne `--no-tests`) vor Abschluss/Commit laufen lassen; vor jedem Release immer vollständig mit `--strict`.
+3. `python3 scripts/check-project.py` (bei Textänderungen `--strict`) – prüft Dateien, JS-Syntax, globale Namens-Kollisionen, nicht deklarierte Namen & IDs, i18n-/Wissens-Parität, PWA, Logik-Tests ([scripts/run-tests.js](scripts/run-tests.js), Tier `standard`), `i18n/dist/` und Bundle-Stand. Optionen: `--no-bundle`, `--no-tests` (statische Wächter laufen trotzdem), `--tier=fast|standard|deep`.
+   - **Welche Prüfung wann** – `python3 scripts/test-scope.py` zeigt es für den aktuellen Stand (Diff gegen `main`). Logik-Tests nicht nach jedem Zwischenschritt, sondern gezielt:
+
+     | Was geändert? | während der Arbeit | vor Abschluss/Commit | nur vor Release |
+     |---|---|---|---|
+     | CSS, Theme, Layout | `node scripts/run-tests.js --tier=fast` | `check-project.py --no-tests` + Smoke-Test | alle: `check-project.py --strict --tier=deep` (RELEASING.md) |
+     | Texte, i18n, Wissen, Recht | `--tier=fast` | `check-project.py --strict --no-tests` + Text-Smoke-Test | ↑ |
+     | JS-Logik (`js/*.js`, `app.js`, `i18n.js`) | `run-tests.js --suite=…` (laut test-scope) | `check-project.py` (vollständig) | ↑ |
+     | Audio (`audio.js`, Tuner, Mikrofon, Samples) | `--suite=audio,tuner,…` | `check-project.py` | ↑ + `audio-audit.py --check`, wenn seit dem letzten Tag geändert |
+     | Tests & Prüfskripte (`scripts/tests/`, `run-tests.js`) | `run-tests.js` (alle Suiten) | `check-project.py` | ↑ |
 4. Im Browser prüfen (Konsole fehlerfrei; je nach Änderung Mobilbreite, dunkles Theme, weitere Sprache, RTL). Übungs-Layouts mit dem Smoke-Test (siehe „Testen“).
 5. **Immer, ohne Nachfrage:** `./scripts/sync-android.sh --no-open` **und** `./scripts/sync-ios.sh --no-open` (ändert nichts im Repo; die IDEs öffnet der Nutzer selbst).
 
@@ -126,6 +135,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 ## Testen
 
 - Lokal: `python3 -m http.server 8000` (oder Doppelklick auf `Start-Lauscher.command`), dann `http://localhost:8000`. **Nicht per `file://` öffnen** (Chrome blockiert die Schriften).
+- **Logik-Tests:** `node scripts/run-tests.js` (Tier `standard`, ~4 s); `--tier=fast` (Wächter, ~1 s) bzw. `--tier=deep` (Fuzzing ×100, Suite-Unabhängigkeit, Zeitzonen-Matrix, Tuner-Sweeps, ~20 s), Auswahl per `--suite=exam,homework` / `--filter="QR"`, anderer Zufall per `--seed=N`, Übersicht `--list`. Neue Tests als `scripts/tests/<bereich>.test.js` (Aufbau, Isolation, Allowlists: [.claude/rules/testing.md](.claude/rules/testing.md)).
 - **Smoke-Test für Übungs-Layouts:** [scripts/browser-smoke.js](scripts/browser-smoke.js) (nur lokal) lädt die App in einem iframe fester Größe und prüft alle Modi der Registry (niedrigste & höchste Stufe, neu und nach falscher Antwort): kein Scrollen, Bühne ≥ Mindesthöhe, keine Überläufe, keine JS-Fehler; localStorage wird gesichert und zurückgeschrieben. Auf der lokalen Seite per `<script src="scripts/browser-smoke.js">` nachladen, dann `runLauscherSmoke({ viewports, langs, modes, kinds, levels })` (Standard: 375×667, 375×548, 667×300 · `de` · alle Modi, ca. 5 Min.); Ergebnis in `window.__lauscherSmoke` (`summary`, `failures`). Der iframe meldet sich als Maus-Gerät (`pointer: fine`) – Touch-Regeln nur per echter Viewport-Emulation prüfbar. Nach Layout-Änderungen an Übungen statt Handmessungen nutzen.
 - **Text-Layout-Smoke-Test:** [scripts/text-layout-smoke.js](scripts/text-layout-smoke.js) (nur lokal) prüft alle sichtbaren Texte aller Ansichten, Fenster, Wissens-Seiten und Übungen auf Abschneiden, Überlauf, schlechte Umbrüche, Platzhalter und deutsche Reste. **Den passenden Aufruf liefert `python3 scripts/text-smoke-scope.py`**; dann wie das Übungs-Skript laden und `runLauscherTextSmoke({ langs, groups, screens, viewports })` starten (Ergebnis in `window.__lauscherTextSmoke`). Nach Text- oder Layout-Änderungen laufen lassen und Befunde beheben oder begründet in die Allowlist aufnehmen. Details (Prüfregeln, Allowlist, Selbsttest) in ui-design.md.
 - Deployment: GitHub Pages bei jedem Push auf `main` (nur eine Allowlist an Dateien geht online, Details in pwa-deploy.md). Der lokale Ordner heißt noch `projekt-lauschebear`, das Repo `github.com/jbkstr/lauscher`.

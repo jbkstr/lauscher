@@ -6,6 +6,8 @@ Verwendung:
     python3 scripts/check-project.py             # Komplettprüfung inkl. Bundle-Check
     python3 scripts/check-project.py --no-bundle # Ohne Bundle-Check (z. B. vor Rebuild)
     python3 scripts/check-project.py --strict    # Auch i18n/Knowledge-Hinweise als Fehler werten
+    python3 scripts/check-project.py --no-tests  # Ohne Logik-Tests (statische Wächter laufen trotzdem, < 1 s)
+    python3 scripts/check-project.py --tier=deep # Logik-Tests inkl. Tiefen-Fuzzing (vor Releases)
 
 Nur Python-Standardbibliothek + lokales Node.js, keine Abhängigkeiten.
 """
@@ -18,6 +20,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from typing import Optional
 
 SCRIPT_SRC_RE = re.compile(r'<script\b[^>]*\s(?:data-lazy-)?src="([^"]+)"[^>]*></script>')
 STYLESHEET_HREF_RE = re.compile(r'<link\b[^>]*\brel="stylesheet"[^>]*\bhref="([^"]+)"[^>]*>')
@@ -52,31 +55,56 @@ def check_files_exist(root: Path, paths: list[str], errors: list[str]) -> None:
             errors.append(f"Datei aus index.html fehlt: {rel}{hint}")
 
 
+SYNTAX_CHECK_SCRIPT = r"""
+// Kompiliert jede Datei einzeln als klassisches Skript (wie der Browser sie lädt) – ein Node-Prozess statt einem pro Datei
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const root = process.argv[1];
+const files = JSON.parse(process.argv[2]);
+const failures = [];
+for (const rel of files) {
+  try {
+    new vm.Script(fs.readFileSync(path.join(root, rel), "utf8"), { filename: rel });
+  } catch (err) {
+    const where = (String(err.stack || "").split("\n").find(l => l.includes(rel)) || rel).trim();
+    failures.push({ rel, message: `${where}\n${err.name}: ${err.message}` });
+  }
+}
+process.stdout.write(JSON.stringify(failures));
+"""
+
+
 def check_js_syntax(root: Path, node_bin: str, scripts: list[str], errors: list[str]) -> int:
     checked_files: list[str] = []
     for rel in scripts:
         if rel in SKIP_SYNTAX_EXACT or rel.startswith(SKIP_SYNTAX_PREFIXES):
             continue
-        full = root / rel
-        if not full.is_file():
-            continue
-        res = subprocess.run([node_bin, "--check", str(full)], capture_output=True, text=True)
-        checked_files.append(rel)
-        if res.returncode != 0:
-            msg = (res.stderr or res.stdout or "").strip()
-            errors.append(f"JS-Syntaxfehler in {rel}:\n{msg}")
+        if (root / rel).is_file():
+            checked_files.append(rel)
 
     # Ko-lokalisierte i18n-Quelldateien ebenfalls syntaktisch prüfen (Source of Truth für build-i18n.py)
+    extra_files: list[str] = []
     i18n_src_dir = root / "i18n"
     if i18n_src_dir.is_dir():
         for src_file in sorted(i18n_src_dir.glob("*.js")):
             rel = src_file.relative_to(root).as_posix()
-            if rel in checked_files:
-                continue
-            res = subprocess.run([node_bin, "--check", str(src_file)], capture_output=True, text=True)
-            if res.returncode != 0:
-                msg = (res.stderr or res.stdout or "").strip()
-                errors.append(f"JS-Syntaxfehler in {rel}:\n{msg}")
+            if rel not in checked_files:
+                extra_files.append(rel)
+
+    res = subprocess.run(
+        [node_bin, "-e", SYNTAX_CHECK_SCRIPT, str(root), json.dumps(checked_files + extra_files)],
+        capture_output=True,
+        text=True,
+    )
+    try:
+        failures = json.loads(res.stdout or "[]")
+    except json.JSONDecodeError:
+        failures = [{"rel": "(Syntax-Prüfung)", "message": (res.stderr or res.stdout or "").strip()}]
+    if res.returncode != 0 and not failures:
+        failures = [{"rel": "(Syntax-Prüfung)", "message": (res.stderr or "").strip()}]
+    for f in failures:
+        errors.append(f"JS-Syntaxfehler in {f['rel']}:\n{f['message']}")
 
     # Prüfe zusätzlich auf globale const/let/class-Kollisionen und sequenzielle Lade-Reihenfolge (TDZ/Hoisting)
     if checked_files and not errors:
@@ -638,24 +666,40 @@ def check_legal_pages(root: Path, errors: list[str]) -> None:
                 errors.append(f"In {page} referenzierte Datei fehlt: {clean}")
 
 
-def check_logic_tests(root: Path, node_bin: str, errors: list[str]) -> int:
+TEST_SUMMARY_RE = re.compile(r"✓\s+(\d+)\s+Logik-Tests bestanden")
+
+
+def check_logic_tests(root: Path, node_bin: str, errors: list[str], tier: str = "standard", suites: "Optional[str]" = None,
+                      label: str = "Logik-Tests") -> int:
+    """Startet scripts/run-tests.js (Tier/Suiten wie angegeben) und liefert die Zahl bestandener Tests."""
     test_script = root / "scripts" / "run-tests.js"
     if not test_script.is_file():
+        errors.append("scripts/run-tests.js fehlt")
         return 0
-    res = subprocess.run([node_bin, str(test_script)], capture_output=True, text=True)
+    cmd = [node_bin, str(test_script), f"--tier={tier}", "--quiet"]
+    if suites:
+        cmd.append(f"--suite={suites}")
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    out = (res.stdout or "") + (res.stderr or "")
     if res.returncode != 0:
-        msg = (res.stderr or res.stdout or "").strip()
-        errors.append(f"Logik-Tests fehlgeschlagen (scripts/run-tests.js):\n{msg}")
+        errors.append(f"{label} fehlgeschlagen ({' '.join(cmd[1:]).replace(str(root) + os.sep, '')}):\n{out.strip()}")
         return 0
-    m = re.search(r"✓\s+(\d+)\s+Logik-Tests bestanden", res.stdout)
-    return int(m.group(1)) if m else 1
+    m = TEST_SUMMARY_RE.search(res.stdout or "")
+    if not m:
+        # Ohne Abschlusszeile ist unklar, ob überhaupt Tests liefen (z. B. Runner vorzeitig beendet)
+        errors.append(f"{label}: keine Abschlusszeile „✓ N Logik-Tests bestanden“ gefunden:\n{out.strip()[-2000:]}")
+        return 0
+    return int(m.group(1))
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Prüft Syntax, i18n/Knowledge-Parität, PWA, Tests und Bundle-Stand.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
     parser.add_argument("--no-bundle", action="store_true", help="Bundle-Check überspringen")
-    parser.add_argument("--no-tests", action="store_true", help="Logik-Tests überspringen")
+    parser.add_argument("--no-tests", action="store_true",
+                        help="Logik-Tests überspringen (die statischen Wächter --suite=guards laufen trotzdem, < 1 s)")
+    parser.add_argument("--tier", choices=("fast", "standard", "deep"), default="standard",
+                        help="Test-Tier für run-tests.js (Standard: standard; vor Releases: deep)")
     parser.add_argument("--strict", action="store_true", help="Alle Hinweise (tr/tf & Knowledge-Lücken) als Fehler werten")
     args = parser.parse_args()
 
@@ -689,9 +733,15 @@ def main() -> int:
     check_pwa(root, node_bin, errors)
     check_legal_pages(root, errors)
     tests_passed = 0
+    guards_passed = 0
     # Logik-Tests nur bei echten JS-Syntax-/Datei-Fehlern überspringen – nicht z. B. wegen veraltetem Bundle
-    if not args.no_tests and core_js_ok:
-        tests_passed = check_logic_tests(root, node_bin, errors)
+    if core_js_ok:
+        if args.no_tests:
+            # Statische Wächter (CSS-/A11y-Regeln, i18n-Platzhalter, Wissens-Verweise, Architektur-Listen) sind billig
+            # und fangen genau die Fehler reiner CSS-/Text-Änderungen – deshalb auch mit --no-tests
+            guards_passed = check_logic_tests(root, node_bin, errors, tier="fast", suites="guards", label="Statische Wächter")
+        else:
+            tests_passed = check_logic_tests(root, node_bin, errors, tier=args.tier)
 
     if args.strict and warnings:
         errors.extend(warnings)
@@ -708,7 +758,12 @@ def main() -> int:
             print(f"  - {e}", file=sys.stderr)
         return 1
 
-    test_summary = f", {tests_passed} Logik-Tests" if tests_passed else ""
+    if tests_passed:
+        test_summary = f", {tests_passed} Logik-Tests (Tier {args.tier})"
+    elif guards_passed:
+        test_summary = f", {guards_passed} statische Wächter, Logik-Tests übersprungen"
+    else:
+        test_summary = ""
     print(
         f"✓ Projekt-Check bestanden: {js_checked} JS-Dateien, "
         f"{stats.get('staticKeys', '?')} data-i18n-Keys (10 Sprachen), "

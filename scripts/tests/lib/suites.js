@@ -1,0 +1,198 @@
+/**
+ * Lauscher • Suite-Katalog für scripts/run-tests.js
+ *
+ * Einzige Liste aller Test-Suiten. Jede Suite nennt die Quelldateien, die sie absichert (`files`,
+ * einfache Globs mit `*`). Daraus leitet scripts/test-scope.py ab, welche Suiten nach einer Änderung
+ * laufen sollten, und der Wächter „Testabdeckung“ meldet App-Dateien ohne Suite.
+ *
+ * Neue Suite: hier eintragen (Name kebab-case), dann in run-tests.js per suite("name") bzw. in
+ * scripts/tests/<datei>.test.js per t.suite("name") verwenden. Unbekannte Namen lassen den Runner abbrechen.
+ */
+"use strict";
+
+const SUITES = {
+  // ---------- Statische Wächter (ohne App-Logik, < 1 s) ----------
+  "guards-css": {
+    title: "CSS- & A11y-Regeln (styles.css)",
+    files: ["styles.css"]
+  },
+  "guards-i18n": {
+    title: "i18n-Platzhalter, Template-Reste & Typografie (10 Sprachen)",
+    files: ["i18n.js", "i18n/*.js", "legal.js"]
+  },
+  "guards-knowledge": {
+    title: "Wissens-, Katalog- & Verweis-Integrität",
+    files: ["knowledge.js", "knowledge-*.js", "js/learning-paths.js", "js/knowledge-bridge.js", "js/knowledge-ui.js", "js/catalogs.js"]
+  },
+  "guards-architecture": {
+    title: "Architektur-Paritäten (Modals, Popovers, Hintergrund-Stopp, Testabdeckung)",
+    files: ["index.html", "app.js", "js/navigation.js", "scripts/tests/lib/suites.js"]
+  },
+
+  // ---------- Kern & Übungen ----------
+  "registry": {
+    title: "EXERCISE_MODE_REGISTRY, Kataloge & Musik-Helfer",
+    files: ["js/catalogs.js", "js/music-utils.js"]
+  },
+  "generators": {
+    title: "Übungs-Generatoren (Fuzzing über alle Modi & Stufen)",
+    files: ["js/generators.js", "js/catalogs.js", "js/intonation.js", "js/soundstage.js", "js/notation-terms.js"]
+  },
+  "review": {
+    title: "Sitzungs-Gedächtnis, Schwächen-Gewichte & Verwechslungen",
+    files: ["js/generators.js", "js/practice-insights.js"]
+  },
+  "progress": {
+    title: "Übungstage, Stufen-Stand, Auffrischen, Wochenziel & Schnellstart",
+    files: ["js/categories.js", "js/practice-insights.js", "js/state.js"]
+  },
+  "daily-round": {
+    title: "Tagesrunde",
+    files: ["js/daily-round.js"]
+  },
+  "playback": {
+    title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
+    files: ["js/playback.js", "js/exam.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js"]
+  },
+  "answers": {
+    title: "Antwort-Auswertung aller Mechaniken",
+    files: ["js/playback.js", "js/exercises.js", "js/exercise-notation.js", "js/interval-help.js", "js/soundstage.js", "js/intonation.js"]
+  },
+  "rhythm": {
+    title: "Rhythmus-Auswertung",
+    files: ["js/playback.js", "js/rhythm-wheel.js"]
+  },
+  "notation": {
+    title: "Notensystem-SVG, Doppelsystem & Notationssymbole",
+    files: ["js/notation.js", "js/notation-terms.js", "js/exercise-notation.js"]
+  },
+  "exam": {
+    title: "Prüfungsmodus",
+    files: ["js/exam.js"]
+  },
+  "homework": {
+    title: "Hausaufgaben- & Mix-Links, QR-Code",
+    files: ["js/homework.js"]
+  },
+  "explorer": {
+    title: "Entdecker-Modus & Eltern-PIN",
+    files: ["js/explorer.js"]
+  },
+  "practice-mix": {
+    title: "Gemerkte Übungen & Übe-Mixe",
+    files: ["js/practice-mix.js"]
+  },
+  "learning-paths": {
+    title: "Lernpfade",
+    files: ["js/learning-paths.js"]
+  },
+  "soundstage": {
+    title: "Stereobild & Panorama",
+    files: ["js/soundstage.js"]
+  },
+  "intonation": {
+    title: "Intonations-Trainer",
+    files: ["js/intonation.js"]
+  },
+  "sing": {
+    title: "Nachsingen & Mikrofon-Pitch-Analyse",
+    files: ["js/sing-match.js", "js/pitch-capture.js"]
+  },
+  "midi": {
+    title: "MIDI-Eingabe & Spielübungen",
+    files: ["js/midi.js", "js/midi-play.js"]
+  },
+  "interval-help": {
+    title: "Abstandshilfen & Lernhilfen",
+    files: ["js/interval-help.js"]
+  },
+  "tutorial": {
+    title: "Vormach-Tutorials & Demo-System",
+    files: ["js/tutorial.js", "js/tutorial-recipes.js"]
+  },
+  "exercise-ui": {
+    title: "Übungs-UI, Transportleiste & Pillen-Fenster",
+    files: ["js/exercises.js", "js/exercise-stage.js", "js/exercise-notation.js", "js/icons.js"]
+  },
+  "layout": {
+    title: "Feste Übungshöhe (fitExerciseLayout) & Querformat",
+    files: ["js/exercise-stage.js", "manifest.webmanifest"]
+  },
+  "navigation": {
+    title: "Routing, Modals, Popovers, Zurück & Hintergrund-Stopp",
+    files: ["js/navigation.js", "app.js"]
+  },
+
+  // ---------- Daten & Profil ----------
+  "profile": {
+    title: "Profil, Sicherung, Migrationen & Speicherfehler",
+    files: ["js/profile.js", "js/catalogs.js", "js/state.js"]
+  },
+  "achievements": {
+    title: "Meilensteine, Titel & Bonus-Themes",
+    files: ["js/achievements.js", "i18n/achievements.js", "dev/lauscher-dev-profile.json"]
+  },
+  "themes": {
+    title: "Themes, Hell/Dunkel & eigene Farben",
+    files: ["js/state.js", "js/profile.js", "js/catalogs.js", "index.html"]
+  },
+  "reminders": {
+    title: "Lokale Übe-Erinnerungen",
+    files: ["js/reminders.js"]
+  },
+  "onboarding": {
+    title: "Willkommens-Assistent & Startbildschirm",
+    files: ["js/onboarding.js"]
+  },
+  "knowledge": {
+    title: "Wissen, Artikel & Instrumente",
+    files: ["knowledge.js", "knowledge-*.js", "js/knowledge-ui.js", "js/knowledge-bridge.js"]
+  },
+  "i18n": {
+    title: "Sprachpakete & Lazy-Loader",
+    files: ["i18n.js", "i18n/*.js", "i18n/dist/*.js", "scripts/build-i18n.py"]
+  },
+
+  // ---------- Audio & Werkzeuge ----------
+  "audio": {
+    title: "Audio-Engine (Voice-Budget, Klavierklang, Raumklang)",
+    files: ["audio.js", "js/state.js"]
+  },
+  "tuner": {
+    title: "Tuner-DSP & Pitch-Erkennung",
+    files: ["js/tuner.js", "js/tuner-dsp.js", "scripts/check-audio-pitch.js"]
+  },
+  "tools": {
+    title: "Werkzeuge (Bordun, Transponieren, Klaviatur, Griffbrett, Klang-Labor, Metronom, Kapodaster, Nashville)",
+    files: [
+      "js/drone.js", "js/transpose.js", "js/piano-guide.js", "js/fretboard.js", "js/freeplay.js",
+      "js/metronome.js", "js/capo.js", "js/nashville.js", "js/tempo-display.js", "js/rhythm-wheel.js"
+    ]
+  },
+  "warmup": {
+    title: "Einsingen",
+    files: ["js/warmup.js"]
+  },
+  "mascot": {
+    title: "Maskottchen-Effekte",
+    files: ["js/mascot-fx.js"]
+  },
+  "pwa": {
+    title: "Service Worker & PWA-Update",
+    files: ["sw.js", "scripts/build-sw.py", "app.js", "version.js", "manifest.webmanifest"]
+  },
+  "audit": {
+    title: "Audit-Regressionen (Pakete 0.x–4.x)",
+    files: []
+  },
+
+  // ---------- Nur Tier „deep“: Läufe in Kindprozessen (läuft über --tier=deep, nicht über test-scope) ----------
+  "deep": {
+    title: "Kindprozess-Läufe: Suite-Unabhängigkeit, Zeitzonen-Matrix & Tuner-Tonhöhe (scripts/check-audio-pitch.js)",
+    files: []
+  }
+};
+
+const TIERS = ["fast", "standard", "deep"];
+
+module.exports = { SUITES, TIERS };

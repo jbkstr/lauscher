@@ -1,0 +1,326 @@
+// Antwort-Auswertung über alle Mechaniken (Paket 1): Auswahl-Kacheln (handleAnswer), Melodie (Takt & Diktat mit
+// Notenwert-Slots), Rhythmus-Diktat, Solfège-Klaviatur, Notenlesen (Einzelton & Akkord), Notationssymbole und
+// Stereobild (Zonen, Regler, Zuordnung). Für jede Mechanik gelten dieselben Regeln:
+//   • richtig auf Anhieb → gelöst, Serie +1, Stufen-Statistik „ohne Fehler“
+//   • erst falsch, dann richtig → gelöst, Serie 0, hadWrongAttempt
+//   • nach dem Lösen ändern weitere Tipps nichts (kein Doppelzählen)
+// Teilwertung in Prüfungen (Melodiediktat, Rhythmus-Diktat) steht am Ende.
+"use strict";
+
+module.exports = (t) => {
+  const { assert, sb, getLex } = t;
+
+  function setup(ctx) {
+    const state = ctx.resetAppState();
+    ctx.useFakeTimers();
+    ctx.dom();
+    sb.ensureAudioReady = () => Promise.resolve();
+    sb.prepareAudioNonBlocking = () => {};
+    state.currentView = "exercise";
+    state.settings.autoNextAfterCorrect = false;
+    state.settings.loop = false;
+    return state;
+  }
+
+  function setModeLevel(state, mode, level) {
+    state.settings.mode = mode;
+    const key = getLex("getExerciseModeLevelSettingKey")(mode);
+    if (key) state.settings[key] = level;
+  }
+
+  // Notenlesen (Einzelton & Akkord) arbeitet mit einer Warteschlange: nach einem Treffer steht sofort die nächste
+  // Note da. „Gelöst“ heißt dort: notationSolvedCount ist gestiegen.
+  const isDone = (state, ex, solvedBefore = 0) => Boolean(ex.isSolved || ex.solved || state.melodyCompleted
+    || state.rhythmDictationCompleted || state.solfegeAnswered || (ex.notationSolvedCount || 0) > solvedBefore);
+
+  // Je Mechanik: richtig lösen bzw. einmal falsch antworten
+  function mechanicFor(ex) {
+    const type = ex.type;
+    if (type === "melody") {
+      const keyDef = (slot) => ({ syllable: slot.syllable, midi: slot.midi });
+      return {
+        name: `melody/${ex.melodyStyle}`,
+        async correct() {
+          for (let guard = 0; guard < 16 && !sb.state?.melodyCompleted; guard++) {
+            const slot = ex.melodySlots[ex.melodyStep || 0];
+            if (!slot) break;
+            if (ex.melodyStyle === "dictation") {
+              // Reihenfolge abwechselnd: Notenwert zuerst, dann Tonhöhe – und umgekehrt
+              if ((ex.melodyStep || 0) % 2 === 0) {
+                await sb.handleMelodyRhythmClick(slot.rhythmKey, null);
+                await sb.handleMelodyKeyClick(keyDef(slot), t.createStubElement());
+              } else {
+                await sb.handleMelodyKeyClick(keyDef(slot), t.createStubElement());
+                await sb.handleMelodyRhythmClick(slot.rhythmKey, null);
+              }
+            } else {
+              await sb.handleMelodyKeyClick(keyDef(slot), t.createStubElement());
+            }
+          }
+        },
+        async wrong() {
+          const slot = ex.melodySlots[ex.melodyStep || 0];
+          await sb.handleMelodyKeyClick({ syllable: slot.syllable === "Re" ? "Mi" : "Re", midi: slot.midi + 2 }, t.createStubElement());
+        },
+      };
+    }
+    if (type === "rhythm-dictation") {
+      return {
+        name: type,
+        async correct() {
+          for (let guard = 0; guard < 8 && !getLex("state").rhythmDictationCompleted; guard++) {
+            const slot = ex.rhythmSlots[ex.rhythmStep];
+            await sb.handleRhythmDictationChoice(slot.cellKey, null);
+          }
+        },
+        async wrong() {
+          const slot = ex.rhythmSlots[ex.rhythmStep];
+          await sb.handleRhythmDictationChoice(ex.choices.find(k => k !== slot.cellKey), null);
+        },
+      };
+    }
+    if (type === "solfege") {
+      return {
+        name: type,
+        async correct() { await sb.handleSolfegeKeyClick({ midi: ex.targetItem.midi, syllable: ex.targetItem.syllable }, null); },
+        async wrong() {
+          const midi = ex.targetItem.midi + (ex.targetItem.syllable === "Ti" ? -1 : 1);
+          await sb.handleSolfegeKeyClick({ midi, syllable: "?" }, null);
+        },
+      };
+    }
+    if (ex.isNotationSymbols) {
+      return {
+        name: type,
+        async correct() { sb.handleNotationSymbolChoice(ex.targetItem.key, null); },
+        async wrong() { sb.handleNotationSymbolChoice(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
+    if (ex.isChordReading) {
+      return {
+        name: type,
+        queue: true,
+        async correct() { await sb.handleNotationChordChoice(ex.targetItem.key, null); },
+        async wrong() { await sb.handleNotationChordChoice(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
+    if (getLex("isNotationMode")(type)) {
+      const target = ex.targetItem;
+      const pcs = target.isChord && Array.isArray(target.pcs) ? target.pcs : [target.pc];
+      return {
+        name: type,
+        queue: true,
+        async correct() { for (const pc of pcs) await sb.handleNotationKeyClick({ pc: Number(pc) }, t.createStubElement()); },
+        async wrong() {
+          let pc = (Number(pcs[0]) + 1) % 12;
+          while (pcs.map(Number).includes(pc)) pc = (pc + 1) % 12;
+          await sb.handleNotationKeyClick({ pc }, t.createStubElement());
+        },
+      };
+    }
+    if (type === "prod-soundstage") {
+      if (ex.level === 3) {
+        return {
+          name: `${type}/regler`,
+          async correct() { ex.sliderPct = ex.targetItem.pct; sb.handleSoundstageSliderSubmit(); },
+          async wrong() { ex.sliderPct = ex.targetItem.pct > 0 ? -100 : 100; sb.handleSoundstageSliderSubmit(); },
+        };
+      }
+      if (ex.level === 4) {
+        return {
+          name: `${type}/zuordnung`,
+          async correct() {
+            ex.multiAssignments = {};
+            for (const tr of ex.targetTracks) ex.multiAssignments[tr.id] = tr.zoneKey;
+            sb.handleSoundstageMultiSubmit();
+          },
+          async wrong() {
+            ex.multiAssignments = {};
+            const zones = ex.targetTracks.map(tr => tr.zoneKey);
+            ex.targetTracks.forEach((tr, i) => { ex.multiAssignments[tr.id] = zones[(i + 1) % zones.length]; });
+            if (ex.targetTracks.every(tr => ex.multiAssignments[tr.id] === tr.zoneKey)) return false;
+            sb.handleSoundstageMultiSubmit();
+          },
+        };
+      }
+      return {
+        name: `${type}/zonen`,
+        async correct() { sb.handleSoundstageZoneAnswer(ex.targetItem.key, null); },
+        async wrong() { sb.handleSoundstageZoneAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
+    if (Array.isArray(ex.choices) && ex.choices.length > 1 && ex.targetItem) {
+      return {
+        name: `auswahl/${type}`,
+        async correct() { sb.handleAnswer(ex.targetItem.key, null); },
+        async wrong() { sb.handleAnswer(ex.choices.find(k => k !== ex.targetItem.key), null); },
+      };
+    }
+    return null;
+  }
+
+  // Modi mit eigener Mechanik ohne Auswahl (Rhythmus-Tippen: Suite rhythm; Nachsingen/MIDI: Suiten sing/midi)
+  const NO_CHOICE_MODES = new Set(["rhythm-tap"]);
+
+  function levelsOf(spec) {
+    return [...new Set([spec.levels[0], spec.levels[Math.floor(spec.levels.length / 2)], spec.levels[spec.levels.length - 1]])];
+  }
+
+  t.suite("answers");
+
+  t.test("Alle Mechaniken: richtig auf Anhieb → gelöst & Serie +1; danach weitere Tipps wirkungslos", { tier: "standard" }, async (ctx) => {
+    const state = setup(ctx);
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const problems = [];
+    const mechanics = new Set();
+    for (const [mode, spec] of Object.entries(registry)) {
+      if (spec.kind !== "mix" || NO_CHOICE_MODES.has(mode)) continue;
+      for (const level of levelsOf(spec)) {
+        for (const style of mode === "melody" ? ["rhythmic", "dictation"] : [null]) {
+          if (style) state.settings.melodyStyle = style;
+          setModeLevel(state, mode, level);
+          sb.generateExercise();
+          const ex = state.currentExercise;
+          const mech = mechanicFor(ex);
+          const label = `${mode} L${level}${style ? "/" + style : ""}`;
+          if (!mech) { problems.push(`${label}: keine Antwort-Mechanik bekannt`); continue; }
+          mechanics.add(mech.name);
+          state.streakState = { count: 4, activeNoticeMilestone: 0, scopeKey: getLex("getExerciseStreakScopeKey")() };
+          const solvedBefore = ex.notationSolvedCount || 0;
+          try {
+            await mech.correct();
+          } catch (err) {
+            problems.push(`${label}: ${err && err.stack ? err.stack.split("\n").slice(0, 2).join(" ") : err}`);
+            continue;
+          }
+          if (!isDone(state, ex, solvedBefore)) { problems.push(`${label}: richtige Antwort löst die Aufgabe nicht`); continue; }
+          if (ex.hadWrongAttempt) problems.push(`${label}: richtige Antwort gilt als Fehlversuch`);
+          if (state.streakState.count !== 5) problems.push(`${label}: Serie ${state.streakState.count} statt 5`);
+          // Warteschlange: der nächste Tipp beantwortet bereits die nächste Note – dort gibt es kein „nach dem Lösen“
+          if (mech.queue) continue;
+          if (!ex.streakCounted) problems.push(`${label}: Erfolg nicht gezählt (streakCounted fehlt)`);
+          // Doppeltipp nach dem Lösen
+          try {
+            await mech.correct();
+            await mech.wrong();
+          } catch (_) { /* Eingaben nach dem Lösen dürfen ignoriert werden */ }
+          if (state.streakState.count !== 5) problems.push(`${label}: Tipps nach dem Lösen verändern die Serie (${state.streakState.count})`);
+        }
+      }
+    }
+    assert.ok(mechanics.size >= 10, `zu wenige Mechaniken geprüft: ${[...mechanics].join(", ")}`);
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("Alle Mechaniken: erst falsch, dann richtig → gelöst, aber Serie 0 und Stufen-Statistik „mit Fehler“", { tier: "standard" }, async (ctx) => {
+    const state = setup(ctx);
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const problems = [];
+    for (const [mode, spec] of Object.entries(registry)) {
+      if (spec.kind !== "mix" || NO_CHOICE_MODES.has(mode)) continue;
+      for (const level of levelsOf(spec)) {
+        for (const style of mode === "melody" ? ["rhythmic", "dictation"] : [null]) {
+          if (style) state.settings.melodyStyle = style;
+          setModeLevel(state, mode, level);
+          sb.generateExercise();
+          const ex = state.currentExercise;
+          const mech = mechanicFor(ex);
+          if (!mech) continue;
+          const label = `${mode} L${level}${style ? "/" + style : ""}`;
+          state.streakState = { count: 4, activeNoticeMilestone: 0, scopeKey: getLex("getExerciseStreakScopeKey")() };
+          let recorded = null;
+          const origRecord = sb.recordPracticeNodeResult;
+          sb.recordPracticeNodeResult = (clean) => { recorded = clean; };
+          const solvedBefore = ex.notationSolvedCount || 0;
+          try {
+            const skipped = await mech.wrong();
+            if (skipped === false) continue;
+            if (isDone(state, ex, solvedBefore)) { problems.push(`${label}: falsche Antwort löst die Aufgabe`); continue; }
+            if (!ex.hadWrongAttempt) problems.push(`${label}: Fehlversuch nicht vermerkt`);
+            if (state.streakState.count !== 0) problems.push(`${label}: Serie nach Fehler ${state.streakState.count}`);
+            await mech.correct();
+            if (!isDone(state, ex, solvedBefore)) { problems.push(`${label}: nach Fehler lässt sich die Aufgabe nicht mehr lösen`); continue; }
+            if (state.streakState.count !== 0) problems.push(`${label}: Serie nach 2. Versuch ${state.streakState.count} statt 0`);
+            if (recorded !== false) problems.push(`${label}: Stufen-Statistik meldet ${recorded} statt „mit Fehler“`);
+          } catch (err) {
+            problems.push(`${label}: ${err && err.message}`);
+          } finally {
+            sb.recordPracticeNodeResult = origRecord;
+          }
+        }
+      }
+    }
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("Melodiediktat: Notenwert & Tonhöhe getrennt, falscher Notenwert wird gemerkt, Slot erst mit beidem gelöst", { tier: "fast" }, async (ctx) => {
+    const state = setup(ctx);
+    state.settings.melodyStyle = "dictation";
+    setModeLevel(state, "melody", 1);
+    sb.generateExercise();
+    const ex = state.currentExercise;
+    assert.strictEqual(ex.melodyStyle, "dictation");
+    const slot = ex.melodySlots[0];
+    const wrongRhythm = ["quarter", "half", "eighth", "whole", "dotted-half", "dotted-quarter"].find(k => k !== slot.rhythmKey);
+    await sb.handleMelodyRhythmClick(wrongRhythm, null);
+    assert.ok(slot.wrongRhythms instanceof getLex("Set") || (slot.wrongRhythms && typeof slot.wrongRhythms.has === "function"), "falscher Notenwert wird gemerkt");
+    assert.ok(slot.wrongRhythms.has(wrongRhythm));
+    assert.strictEqual(slot.rhythmSolved, false);
+    await sb.handleMelodyKeyClick({ syllable: slot.syllable, midi: slot.midi }, t.createStubElement());
+    assert.strictEqual(slot.pitchSolved, true, "Tonhöhe gelöst");
+    assert.strictEqual(ex.melodyStep || 0, 0, "ohne Notenwert bleibt der Slot offen");
+    await sb.handleMelodyRhythmClick(slot.rhythmKey, null);
+    assert.strictEqual(slot.rhythmSolved, true);
+    assert.strictEqual(ex.melodyStep, 1, "mit beidem geht es zum nächsten Ton");
+  });
+
+  t.test("Prüfung: Melodiediktat und Rhythmus-Diktat werten Teilpunkte je Slot", { tier: "standard" }, async (ctx) => {
+    const state = setup(ctx);
+    const entries = [];
+    sb.recordExamQuestionEntry = (entry) => { entries.push(entry); };
+
+    const startExam = (mode) => {
+      state.exam = { active: true, plan: [mode], currentAnswered: false, currentPromptPlayedOnce: true, currentReplaysUsed: 0,
+        maxReplays: 2, feedbackMode: "instant", totalQuestions: 1, currentIdx: 0, questions: [] };
+    };
+
+    // Melodiediktat: 1. Slot falsche Tonhöhe, Rest richtig
+    state.settings.melodyStyle = "dictation";
+    setModeLevel(state, "melody", 1);
+    state.exam = null;
+    sb.generateExercise();
+    const mel = state.currentExercise;
+    startExam("melody");
+    const n = mel.melodySlots.length;
+    for (let i = 0; i < n; i++) {
+      const slot = mel.melodySlots[mel.melodyStep || 0];
+      const pitch = i === 0 ? { syllable: slot.syllable === "Re" ? "Mi" : "Re", midi: slot.midi + 2 } : { syllable: slot.syllable, midi: slot.midi };
+      await sb.handleMelodyKeyClick(pitch, t.createStubElement());
+      await sb.handleMelodyRhythmClick(slot.rhythmKey, null);
+    }
+    assert.strictEqual(state.melodyCompleted, true, "Melodie in der Prüfung abgeschlossen");
+    const melEntry = entries.find(e => e.mode === "melody");
+    assert.ok(melEntry, "Prüfungseintrag für die Melodie");
+    assert.strictEqual(melEntry.status, "partial", "ein falscher Ton → Teilpunkte");
+    assert.ok(melEntry.score > 0 && melEntry.score < 1, `Teilpunkte zwischen 0 und 1 (${melEntry.score})`);
+
+    // Rhythmus-Diktat: 1 von 4 falsch → 0,75
+    state.exam = null;
+    state.rhythmDictationCompleted = false;
+    setModeLevel(state, "rhythm-dictation", 1);
+    sb.generateExercise();
+    const rd = state.currentExercise;
+    startExam("rhythm-dictation");
+    const total = rd.rhythmSlots.length;
+    for (let i = 0; i < total; i++) {
+      const slot = rd.rhythmSlots[rd.rhythmStep];
+      const key = i === 1 ? rd.choices.find(k => k !== slot.cellKey) : slot.cellKey;
+      await sb.handleRhythmDictationChoice(key, null);
+    }
+    const rdEntry = entries.find(e => e.mode === "rhythm-dictation");
+    assert.ok(rdEntry, "Prüfungseintrag für das Rhythmus-Diktat");
+    assert.strictEqual(rdEntry.status, "partial");
+    assert.strictEqual(rdEntry.score, Math.round(((total - 1) / total) * 100) / 100);
+    assert.strictEqual(state.exam.currentAnswered, true);
+  });
+};

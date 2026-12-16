@@ -1,0 +1,247 @@
+#!/usr/bin/env python3
+"""Lauscher • Welche Prüfungen braucht diese Änderung?
+
+Liest die geänderten Dateien (seit main inkl. nicht committeter und neuer Dateien – oder explizit übergebene Pfade)
+und gibt aus:
+  1. passende Test-Suiten für schnelle Läufe während der Arbeit,
+  2. was vor Abschluss/Commit Pflicht ist (Builds, check-project.py, Syncs, Browser-Checks),
+  3. was nur vor einem Release bzw. nach großen Umbauten nötig ist.
+
+  python3 scripts/test-scope.py                     # gegen main
+  python3 scripts/test-scope.py --base v0.48.0-beta # gegen einen Tag/Branch
+  python3 scripts/test-scope.py js/homework.js styles.css   # nur diese Pfade bewerten
+
+Die Zuordnung Datei → Suite steht im Suite-Katalog scripts/tests/lib/suites.js (Feld files) und wird über
+`node scripts/run-tests.js --list --json` gelesen – keine zweite Liste hier. Nur Python-Standardbibliothek.
+"""
+import argparse
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+# Dateien, die Skripte erzeugen (nie von Hand bearbeiten) → Quelle → Build-Befehl
+GENERATED = [
+    (re.compile(r"^sw\.js$"), "python3 scripts/build-sw.py"),
+    (re.compile(r"^i18n/dist/"), "python3 scripts/build-i18n.py"),
+    (re.compile(r"^lauscher-mobile\.html$"), "python3 scripts/build-mobile-bundle.py"),
+    (re.compile(r"^samples/.*-bundle\.js$"), "scripts/samples.sh / build-samples.py (privates Repo)"),
+]
+# Dateien, die online gehen bzw. im Mobile-Bundle landen (→ build-sw, build-mobile-bundle, Syncs)
+WEB_RE = re.compile(
+    r"^(index\.html|styles\.css|app\.js|audio\.js|i18n\.js|knowledge(-[a-z]{2})?\.js|legal\.js|version\.js"
+    r"|manifest\.webmanifest|privacy\.html|terms\.html|licenses\.html|js/.+\.js|i18n/[^/]+\.js|fonts/.+|icons/.+)$"
+)
+JS_LOGIC_RE = re.compile(r"^(app\.js|audio\.js|i18n\.js|js/.+\.js)$")
+TEXT_RE = re.compile(r"^(i18n/[^/]+\.js|knowledge(-[a-z]{2})?\.js|legal\.js)$")
+CSS_RE = re.compile(r"^styles\.css$")
+AUDIO_RE = re.compile(r"^(audio\.js|js/(tuner|tuner-dsp|pitch-capture|sing-match|intonation|soundstage|drone|metronome|midi-play)\.js|samples/.+)$")
+EXERCISE_LAYOUT_RE = re.compile(r"^(styles\.css|index\.html|js/(exercises|exercise-stage|exercise-notation|playback|notation|sing-match|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-help|mascot-fx)\.js)$")
+TEST_INFRA_RE = re.compile(r"^scripts/(run-tests\.js|tests/lib/.+)$")
+TEST_FILE_RE = re.compile(r"^scripts/tests/[^/]+\.test\.js$")
+IGNORED_RE = re.compile(r"^(docs/|\.claude/|.*\.md$|LICENSE|\.gitignore$|\.github/)")
+NATIVE_RE = re.compile(r"^(android/|ios/|scripts/android/|scripts/sync-(android|ios)\.sh$|capacitor\.config)")
+BUILD_SCRIPT_CHECKS = {
+    "scripts/build-sw.py": "python3 scripts/build-sw.py --check",
+    "scripts/build-i18n.py": "python3 scripts/build-i18n.py --check",
+    "scripts/build-mobile-bundle.py": "python3 scripts/build-mobile-bundle.py --check",
+    "scripts/check-project.py": "python3 scripts/check-project.py (Prüfskript selbst geändert → einmal komplett)",
+    "scripts/check_identifiers.py": "python3 scripts/check-project.py --no-tests",
+    "scripts/text-layout-smoke.js": "runLauscherTextSmokeSelfTest() im Browser (muss ok: true liefern)",
+    "scripts/browser-smoke.js": "runLauscherSmoke({ modes: […] }) mit 1–2 Modi im Browser",
+}
+
+
+def git(*args):
+    res = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=False)
+    return res.stdout
+
+
+def changed_files(base):
+    merge_base = git("merge-base", base, "HEAD").strip() or base
+    files = set(git("diff", "--name-only", merge_base).split())
+    files |= set(git("ls-files", "--others", "--exclude-standard").split())
+    return merge_base, sorted(f for f in files if f)
+
+
+def last_tag():
+    return git("describe", "--tags", "--abbrev=0").strip() or None
+
+
+def files_since(ref):
+    files = set(git("diff", "--name-only", ref).split())
+    files |= set(git("ls-files", "--others", "--exclude-standard").split())
+    return files
+
+
+def load_suite_catalog():
+    node = shutil.which("node") or "/opt/homebrew/bin/node"
+    res = subprocess.run([node, os.path.join(ROOT, "scripts", "run-tests.js"), "--list", "--json"],
+                         cwd=ROOT, capture_output=True, text=True, check=False)
+    if res.returncode != 0:
+        sys.exit(f"Fehler: Suite-Katalog nicht lesbar (node scripts/run-tests.js --list --json):\n{res.stderr or res.stdout}")
+    return json.loads(res.stdout)["suites"]
+
+
+def glob_match(path, pattern):
+    # Gleiche Regel wie der Runner: * passt auf alles außer „/“
+    regex = "^" + "[^/]*".join(re.escape(part) for part in pattern.split("*")) + "$"
+    return re.match(regex, path) is not None
+
+
+def suites_for(path, catalog):
+    if TEST_FILE_RE.match(path):
+        return {s["name"] for s in catalog if any(t.get("file") == path for t in s.get("tests", []))}
+    return {s["name"] for s in catalog if any(glob_match(path, g) for g in s.get("files", []))}
+
+
+def classify(path):
+    kinds = []
+    if any(regex.match(path) for regex, _cmd in GENERATED):
+        return ["erzeugt"]
+    if IGNORED_RE.match(path):
+        return ["Doku/lokal"]
+    if CSS_RE.match(path):
+        kinds.append("CSS")
+    if TEXT_RE.match(path):
+        kinds.append("Text/i18n")
+    if JS_LOGIC_RE.match(path):
+        kinds.append("JS-Logik")
+    if path == "index.html":
+        kinds.append("Markup")
+    if AUDIO_RE.match(path):
+        kinds.append("Audio")
+    if TEST_INFRA_RE.match(path) or TEST_FILE_RE.match(path):
+        kinds.append("Tests")
+    if NATIVE_RE.match(path):
+        kinds.append("Native")
+    if path.startswith("scripts/") and not kinds:
+        kinds.append("Skript")
+    if path.startswith(("fonts/", "icons/")):
+        kinds.append("Asset")
+    return kinds or ["sonstiges"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Zeigt, welche Tests & Prüfungen eine Änderung braucht.")
+    parser.add_argument("paths", nargs="*", help="Nur diese Pfade bewerten (relativ zum Projektordner)")
+    parser.add_argument("--base", default="main", help="Vergleichsbasis (Standard: main)")
+    args = parser.parse_args()
+
+    if args.paths:
+        files = sorted({os.path.relpath(os.path.abspath(p), ROOT) if os.path.exists(p) else p for p in args.paths})
+        basis = "übergebene Pfade"
+    else:
+        merge_base, files = changed_files(args.base)
+        basis = f"gegen {args.base} @ {merge_base[:7]}" if merge_base else f"gegen {args.base}"
+
+    catalog = load_suite_catalog()
+    print(f"Lauscher • Test-Umfang für {len(files)} Datei(en) ({basis})\n")
+    if not files:
+        print("Keine Änderungen gefunden.")
+
+    suites, generated_hits, unknown_js = set(), [], []
+    kinds_all = set()
+    width = min(48, max((len(f) for f in files), default=10))
+    for f in files:
+        kinds = classify(f)
+        kinds_all.update(kinds)
+        hit = suites_for(f, catalog)
+        suites |= hit
+        if "erzeugt" in kinds:
+            generated_hits.append(f)
+        elif f.endswith(".js") and WEB_RE.match(f) and not hit:
+            unknown_js.append(f)
+        label = ", ".join(kinds)
+        suite_txt = f"  → {', '.join(sorted(hit))}" if hit else ""
+        print(f"  {f:<{width}}  {label}{suite_txt}")
+
+    web_changed = any(WEB_RE.match(f) for f in files)
+    js_logic = any(JS_LOGIC_RE.match(f) or f == "index.html" for f in files)
+    text_changed = any(TEXT_RE.match(f) for f in files)
+    i18n_src = any(re.match(r"^i18n/[^/]+\.js$", f) for f in files)
+    css_changed = any(CSS_RE.match(f) for f in files)
+    test_infra = any(TEST_INFRA_RE.match(f) for f in files)
+    test_files = any(TEST_FILE_RE.match(f) for f in files)
+    layout_changed = any(EXERCISE_LAYOUT_RE.match(f) for f in files)
+    native_changed = any(NATIVE_RE.match(f) for f in files)
+    only_docs = files and all(classify(f) == ["Doku/lokal"] for f in files)
+
+    if generated_hits:
+        sources_changed = any(WEB_RE.match(f) for f in files)
+        if sources_changed:
+            print("\nℹ Erzeugte Dateien geändert – in Ordnung, solange sie nur per Skript neu gebaut wurden:")
+        else:
+            print("\n⚠ Erzeugte Dateien geändert, aber keine Quelldatei – von Hand bearbeitet? Stattdessen neu bauen:")
+        for f in generated_hits:
+            cmd = next(c for r, c in GENERATED if r.match(f))
+            print(f"    {f}  ←  {cmd}")
+    if unknown_js:
+        print("\n⚠ Ohne zugeordnete Suite (in scripts/tests/lib/suites.js eintragen): " + ", ".join(unknown_js))
+
+    # ---------- 1. Während der Arbeit ----------
+    print("\n▶ Während der Arbeit (schnell, gezielt):")
+    if only_docs or not files:
+        print("    – nichts nötig")
+    else:
+        if test_infra:
+            print("    node scripts/run-tests.js                       # Runner/Bibliothek geändert → alle Suiten")
+        elif suites:
+            print(f"    node scripts/run-tests.js --suite={','.join(sorted(suites))}")
+        print("    node scripts/run-tests.js --tier=fast           # statische Wächter & Kern-Invarianten (< 1 s)")
+        if i18n_src:
+            print("    python3 scripts/build-i18n.py                   # i18n-Quellen → i18n/dist/")
+
+    # ---------- 2. Pflicht vor Abschluss/Commit ----------
+    print("\n✔ Pflicht vor Abschluss/Commit:")
+    steps = []
+    if only_docs or not files:
+        steps.append("– nichts (nur Doku/lokale Dateien)")
+    else:
+        if i18n_src:
+            steps.append("python3 scripts/build-i18n.py")
+        if web_changed:
+            steps.append("python3 scripts/build-sw.py && python3 scripts/build-mobile-bundle.py")
+        strict = " --strict" if text_changed else ""
+        if js_logic or test_infra or test_files or "scripts/check-project.py" in files:
+            steps.append(f"python3 scripts/check-project.py{strict}              # inkl. Logik-Tests (Tier standard)")
+        else:
+            steps.append(f"python3 scripts/check-project.py --no-tests{strict}   # statische Wächter laufen trotzdem")
+        full_check_listed = any(st.startswith("python3 scripts/check-project.py") for st in steps)
+        for f in files:
+            extra = BUILD_SCRIPT_CHECKS.get(f)
+            if extra and not (full_check_listed and extra.startswith("python3 scripts/check-project.py")):
+                steps.append(extra)
+        if layout_changed:
+            steps.append("Browser: runLauscherSmoke({ … }) für betroffene Modi (scripts/browser-smoke.js, Konsole fehlerfrei)")
+        if css_changed or text_changed or "Markup" in kinds_all:
+            steps.append("Browser: python3 scripts/text-smoke-scope.py → runLauscherTextSmoke({ … })")
+        elif js_logic:
+            steps.append("Browser: betroffene Ansicht öffnen, Konsole fehlerfrei (Mobilbreite, dunkles Theme, RTL je nach Änderung)")
+        if web_changed or native_changed:
+            steps.append("./scripts/sync-android.sh --no-open && ./scripts/sync-ios.sh --no-open   # immer, ohne Nachfrage")
+    for s in dict.fromkeys(steps):
+        print(f"    {s}")
+
+    # ---------- 3. Vor Release / große Umbauten ----------
+    print("\n⏭ Nur vor Release bzw. nach großen Umbauten:")
+    print("    python3 scripts/check-project.py --strict --tier=deep   # Tiefen-Fuzzing, Zeitzonen-Matrix, Tuner-Sweeps")
+    tag = last_tag()
+    if tag:
+        audio_files = sorted(f for f in files_since(tag) if AUDIO_RE.match(f))
+        if audio_files:
+            shown = ", ".join(audio_files[:4]) + (" …" if len(audio_files) > 4 else "")
+            print(f"    python3 scripts/audio-audit.py --check                  # Audio seit {tag} geändert ({shown}); braucht Chrome")
+        else:
+            print(f"    (Audio-Audit nicht nötig: keine Audio-Dateien seit {tag} geändert)")
+    print("    Browser: runLauscherSmoke() komplett (alle Modi, 3 Viewports) & runLauscherTextSmoke() laut text-smoke-scope.py")
+    print("    Ablauf: RELEASING.md (Teil A → Nutzer baut APK → Teil C)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

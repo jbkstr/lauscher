@@ -1,0 +1,469 @@
+// Navigation, Modals & Layout-Verdichtung (Paket 2): Barrierefreiheit der Modals (inert, aria-hidden, Fokus),
+// die Rangfolge der Android-„Zurück“-Taste, die Rückwege aller Unteransichten, das Aufräumen beim Verlassen von
+// Ansichten mit Klang-/Mikrofon-Sitzung und fitExerciseLayout (innerhalb einer Aufgabe nur verdichten, nie zurück).
+// Die statische Deckung (index.html ↔ MODAL_BACKDROP_IDS ↔ getOpenModalName, Popover-Listen) prüft guards-architecture.
+"use strict";
+
+module.exports = (t) => {
+  const { assert, sb, getLex, fs, path, ROOT, createStubElement } = t;
+
+  const NAV_SRC = () => fs.readFileSync(path.join(ROOT, "js/navigation.js"), "utf8");
+
+  function functionBody(src, name) {
+    const start = src.indexOf(`function ${name}(`);
+    assert.ok(start >= 0, `function ${name} nicht gefunden`);
+    const open = src.indexOf("{", src.indexOf(")", start));
+    let depth = 0;
+    for (let i = open; i < src.length; i++) {
+      if (src[i] === "{") depth++;
+      else if (src[i] === "}" && --depth === 0) return src.slice(open, i + 1);
+    }
+    throw new Error(`Ende von ${name} nicht gefunden`);
+  }
+
+  function focusable(extra = {}) {
+    const el = createStubElement();
+    el.isConnected = true;
+    el.focusCalls = 0;
+    el.focus = () => { el.focusCalls++; };
+    el.closest = () => null;
+    return Object.assign(el, extra);
+  }
+
+  // Stub mit den DOM-Methoden, die Layout-Code beim Umhängen nutzt
+  function looseEl(depth = 0) {
+    const el = createStubElement();
+    el.prepend = el.append = el.before = el.after = el.remove = () => {};
+    el.insertAdjacentHTML = el.insertAdjacentElement = () => {};
+    el.cloneNode = () => looseEl(depth);
+    if (depth < 3) {
+      const kids = new Map();
+      el.querySelector = (sel) => {
+        if (!kids.has(sel)) kids.set(sel, looseEl(depth + 1));
+        return kids.get(sel);
+      };
+    }
+    return el;
+  }
+
+  function spy(name, impl = () => undefined) {
+    const calls = [];
+    sb[name] = (...args) => { calls.push(args); return impl(...args); };
+    return calls;
+  }
+
+  function setupDom(ctx) {
+    const state = ctx.resetAppState();
+    const timers = ctx.useFakeTimers();
+    const dom = ctx.dom();
+    const shell = createStubElement();
+    const bySelector = new Map([[".app-shell", shell]]);
+    sb.document.querySelector = (sel) => {
+      if (!bySelector.has(sel)) bySelector.set(sel, looseEl());
+      return bySelector.get(sel);
+    };
+    sb.document.querySelectorAll = () => [];
+    sb.document.createElement = () => looseEl(); // per JS gebaute Knöpfe (z. B. Atem-Legende im Einsingen)
+    sb.document.activeElement = sb.document.body;
+    // Ausgangslage: kein Modal offen, Onboarding verborgen, keine Pillen-Fenster
+    sb.setModalVisibility(null);
+    dom.el("welcomeOnboarding").classList.add("hidden");
+    dom.el("examAbortConfirmBanner").classList.add("hidden");
+    for (const id of ["masterVolPopover", "inlineBpmPopover", "inlineKeyPopover", "inlineNotationKeyPopover", "inlineNotationPacePopover",
+      "inlineTimeSigPopover", "inlineIntervalHelpPopover", "inlineModesRootPopover", "inlineModesPadPopover", "inlineSingVoicePopover",
+      "inlineMidiPopover", "singAlongHint", "warmupVoicePopover", "warmupSoundPopover", "warmupBpmPopover"]) {
+      dom.el(id).classList.add("hidden");
+    }
+    return { state, timers, dom, shell };
+  }
+
+  t.suite("navigation");
+
+  t.test("Modals: jedes Fenster öffnet exklusiv, sperrt den Hintergrund (inert, aria-hidden), fokussiert den Dialog und gibt den Fokus zurück",
+    { tier: "fast", lex: ["_modalA11yOpenName", "_modalReturnFocusEl"] }, (ctx) => {
+      const { dom, shell } = setupDom(ctx);
+      const ids = getLex("MODAL_BACKDROP_IDS");
+      const names = Object.keys(ids);
+      assert.ok(names.length >= 12, `nur ${names.length} Modals`);
+      const problems = [];
+      names.forEach((name, i) => {
+        const trigger = focusable();
+        sb.document.activeElement = trigger;
+        sb.setModalVisibility(name);
+        if (sb.getOpenModalName() !== name) problems.push(`${name}: getOpenModalName() = ${sb.getOpenModalName()}`);
+        for (const [key, id] of Object.entries(ids)) {
+          const backdrop = dom.el(id);
+          const open = !backdrop.classList.contains("modal-hidden");
+          if (open !== (key === name)) problems.push(`${name}: ${id} ${open ? "offen" : "verborgen"}`);
+          if (backdrop.getAttribute("aria-hidden") !== (key === name ? "false" : "true")) problems.push(`${name}: ${id} aria-hidden=${backdrop.getAttribute("aria-hidden")}`);
+        }
+        if (shell.inert !== true) problems.push(`${name}: .app-shell nicht inert`);
+        if (dom.el("appBottomBar").inert !== true) problems.push(`${name}: untere Leiste nicht inert`);
+        const dialog = dom.el(ids[name]).querySelector(".modal-dialog");
+        if (dialog.getAttribute("tabindex") !== "-1") problems.push(`${name}: Dialog ohne tabindex=-1`);
+
+        // Modal → Modal: der Fokus kehrt am Ende trotzdem zum ursprünglichen Auslöser zurück
+        const other = names[(i + 1) % names.length];
+        sb.document.activeElement = dialog;
+        sb.setModalVisibility(other);
+        if (sb.getOpenModalName() !== other) problems.push(`${name} → ${other}: Wechsel fehlgeschlagen`);
+        sb.setModalVisibility(null);
+        if (sb.getOpenModalName() !== null) problems.push(`${name}: nach Schließen noch ${sb.getOpenModalName()} offen`);
+        if (shell.inert !== false || dom.el("appBottomBar").inert !== false) problems.push(`${name}: Hintergrund bleibt inert`);
+        if (trigger.focusCalls !== 1) problems.push(`${name}: Fokus ${trigger.focusCalls}× an den Auslöser zurückgegeben`);
+        if (Object.values(ids).some(id => dom.el(id).getAttribute("aria-hidden") !== "true")) problems.push(`${name}: aria-hidden nach Schließen nicht überall true`);
+      });
+
+      // Verborgener oder entfernter Auslöser bekommt den Fokus nicht zurück
+      const hiddenTrigger = focusable({ closest: (sel) => (/\.hidden|\.modal-hidden|\[inert\]/.test(sel) ? createStubElement() : null) });
+      sb.document.activeElement = hiddenTrigger;
+      sb.setModalVisibility("about");
+      sb.setModalVisibility(null);
+      const detached = focusable({ isConnected: false });
+      sb.document.activeElement = detached;
+      sb.setModalVisibility("settings");
+      sb.setModalVisibility(null);
+      if (hiddenTrigger.focusCalls || detached.focusCalls) problems.push("verborgener/entfernter Auslöser bekam den Fokus zurück");
+      assert.deepStrictEqual(problems, [], problems.join("\n"));
+    });
+
+  t.test("Android-„Zurück“: Onboarding → Modal (Unter-Ansicht zuerst) → Pillen-Fenster → Tutorial → Prüfungs-Abbruch → Rückweg → App minimieren",
+    { tier: "fast", lex: ["_modalA11yOpenName", "_modalReturnFocusEl"] }, (ctx) => {
+      const scenarios = [];
+      const run = (label, arrange, expectFn) => scenarios.push({ label, arrange, expectFn });
+
+      run("Onboarding mit offenem Lade-Fenster → nur Fenster zu", ({ dom }) => {
+        dom.el("welcomeOnboarding").classList.remove("hidden");
+        getLex("_welcomeOnboardingState").currentStep = 2;
+        sb.setModalVisibility("profileImport");
+      }, ({ dom, calls }) => {
+        assert.strictEqual(sb.getOpenModalName(), null);
+        assert.ok(!dom.el("welcomeOnboarding").classList.contains("hidden"), "Assistent bleibt offen");
+        assert.strictEqual(calls.goToWelcomeStep.length, 0);
+      });
+      run("Onboarding Schritt 2 → Schritt 1", ({ dom }) => {
+        dom.el("welcomeOnboarding").classList.remove("hidden");
+        getLex("_welcomeOnboardingState").currentStep = 2;
+      }, ({ calls }) => assert.deepStrictEqual(calls.goToWelcomeStep.map(a => a[0]), [1]));
+      run("Onboarding Schritt 0 → App minimieren", ({ dom }) => {
+        dom.el("welcomeOnboarding").classList.remove("hidden");
+        getLex("_welcomeOnboardingState").currentStep = 0;
+      }, ({ calls }) => assert.strictEqual(calls.minimize.length, 1));
+      run("Einstellungen mit Unter-Ansicht → nur Unter-Ansicht zu", () => {
+        sb.setModalVisibility("settings");
+        sb.isSettingsSubViewOpen = () => true;
+      }, ({ calls }) => {
+        assert.strictEqual(calls.closeSettingsSubView.length, 1);
+        assert.strictEqual(sb.getOpenModalName(), "settings", "Einstellungen bleiben offen");
+      });
+      run("Über-Fenster mit Rechtstext → nur Unterseite zu", () => {
+        sb.setModalVisibility("about");
+        sb.isAboutSubPaneOpen = () => true;
+      }, ({ calls }) => {
+        assert.strictEqual(calls.closeAboutSubPane.length, 1);
+        assert.strictEqual(sb.getOpenModalName(), "about");
+      });
+      run("Modal offen → Modal zu, Ansicht bleibt", ({ state }) => {
+        state.currentView = "space";
+        sb.setModalVisibility("accountSheet");
+      }, ({ state, calls }) => {
+        assert.strictEqual(sb.getOpenModalName(), null);
+        assert.strictEqual(state.currentView, "space");
+        assert.strictEqual(calls.switchView.length, 0);
+      });
+      run("Pillen-Fenster offen → zu, Übung bleibt", ({ state, dom }) => {
+        state.currentView = "exercise";
+        dom.el("inlineBpmPopover").classList.remove("hidden");
+      }, ({ dom, calls }) => {
+        assert.ok(dom.el("inlineBpmPopover").classList.contains("hidden"));
+        assert.strictEqual(calls.switchView.length, 0);
+        assert.strictEqual(calls.requestExamAbort.length, 0);
+      });
+      run("Übungs-Tutorial offen → Tutorial zu", ({ state }) => {
+        state.currentView = "exercise";
+        sb.dismissExerciseTutorialByUser = () => { calls_.tutorial++; return true; };
+      }, ({ calls }) => {
+        assert.strictEqual(calls_.tutorial, 1);
+        assert.strictEqual(calls.switchView.length, 0);
+      });
+      run("Abbruch-Banner der Prüfung offen → Abbruch zurücknehmen", ({ state, dom }) => {
+        state.currentView = "exercise";
+        state.exam = { active: true };
+        dom.el("examAbortConfirmBanner").classList.remove("hidden");
+      }, ({ calls }) => {
+        assert.strictEqual(calls.cancelExamAbort.length, 1);
+        assert.strictEqual(calls.requestExamAbort.length, 0);
+      });
+      run("laufende Prüfung → Abbruch anfragen statt verlassen", ({ state }) => {
+        state.currentView = "exercise";
+        state.exam = { active: true };
+      }, ({ calls }) => {
+        assert.strictEqual(calls.requestExamAbort.length, 1);
+        assert.strictEqual(calls.switchView.length, 0);
+      });
+      run("Metronom (aus Übung geöffnet) → zurück in die Übung", ({ state }) => {
+        state.currentView = "metronome";
+        state.metronomeReturnView = "exercise";
+      }, ({ calls }) => assert.deepStrictEqual(calls.switchView.map(a => a[0]), ["exercise"]));
+      run("Startseite → App minimieren", ({ state }) => {
+        state.currentView = "home";
+      }, ({ calls }) => {
+        assert.strictEqual(calls.minimize.length, 1);
+        assert.strictEqual(calls.switchView.length, 0);
+      });
+
+      const calls_ = { tutorial: 0 };
+      const welcomeState = getLex("_welcomeOnboardingState"); // const-Objekt: Schritt von Hand zurücksetzen
+      const savedStep = welcomeState.currentStep;
+      for (const sc of scenarios) {
+        welcomeState.currentStep = savedStep;
+        ctx.isolate(() => {
+          const env = setupDom(ctx);
+          calls_.tutorial = 0;
+          const calls = {
+            goToWelcomeStep: spy("goToWelcomeStep"),
+            closeSettingsSubView: spy("closeSettingsSubView"),
+            closeAboutSubPane: spy("closeAboutSubPane"),
+            switchView: spy("switchView"),
+            cancelExamAbort: spy("cancelExamAbort"),
+            requestExamAbort: spy("requestExamAbort"),
+            minimize: []
+          };
+          sb.isSettingsSubViewOpen = () => false;
+          sb.isAboutSubPaneOpen = () => false;
+          sb.dismissExerciseTutorialByUser = () => false;
+          sb.window.Capacitor = { Plugins: { App: { minimizeApp: () => { calls.minimize.push(1); return Promise.resolve(); } } } };
+          sc.arrange(env);
+          let handled;
+          try { handled = sb.handleNativeBackButton(); } catch (err) { throw new Error(`${sc.label}: ${err.message}`); }
+          assert.strictEqual(handled, true, `${sc.label}: Rückgabe ${handled}`);
+          try { sc.expectFn({ ...env, calls }); } catch (err) { err.message = `${sc.label}: ${err.message}`; throw err; }
+        });
+      }
+      welcomeState.currentStep = savedStep;
+    });
+
+  t.test("Rückwege: jede Unteransicht mit eigener Rücksprung-Ansicht wird von navigateBackFromUI beachtet (mit Standard-Rückfall)", { tier: "fast" }, (ctx) => {
+    const src = NAV_SRC();
+    const body = functionBody(src, "navigateBackFromUI");
+    const pairs = [];
+    const re = /state\.currentView === "([\w-]+)"\) \{\s*(?:\/\/[^\n]*\s*)*switchView\(state\.(\w+ReturnView) \|\| "([\w-]+)"/g;
+    let m;
+    while ((m = re.exec(body)) !== null) pairs.push({ view: m[1], prop: m[2], fallback: m[3] });
+    // Jede im Code genutzte Rücksprung-Eigenschaft muss im Rückweg vorkommen
+    const used = new Set();
+    for (const f of fs.readdirSync(path.join(ROOT, "js"))) {
+      if (!f.endsWith(".js")) continue;
+      for (const mm of fs.readFileSync(path.join(ROOT, "js", f), "utf8").matchAll(/state\.(\w+ReturnView)\b/g)) used.add(mm[1]);
+    }
+    const covered = new Set(pairs.map(p => p.prop));
+    const missing = [...used].filter(p => !covered.has(p) && p !== "exerciseReturnView").concat(covered.has("exerciseReturnView") ? [] : ["exerciseReturnView"]);
+    assert.deepStrictEqual(missing, [], `Rücksprung-Eigenschaften ohne Rückweg: ${missing.join(", ")}`);
+    assert.ok(pairs.length >= 13, `nur ${pairs.length} Rückwege erkannt`);
+
+    const problems = [];
+    for (const { view, prop, fallback } of pairs) {
+      ctx.isolate(() => {
+        const { state } = setupDom(ctx);
+        const calls = spy("switchView");
+        state.currentView = view;
+        const sentinel = fallback === "knowledge" ? "space" : "knowledge";
+        state[prop] = sentinel;
+        sb.navigateBackFromUI();
+        const call = calls[0];
+        if (!call || call[0] !== sentinel || !call[1] || call[1].skipHistoryPush !== true) problems.push(`${view}: ${JSON.stringify(call)} statt ${sentinel}`);
+        if (view === "knowledge-detail" && call && call[1].preserveBpm !== false) problems.push("knowledge-detail: preserveBpm bei Rückkehr ins Wissen");
+        calls.length = 0;
+        state[prop] = null;
+        sb.navigateBackFromUI();
+        if (!calls[0] || calls[0][0] !== fallback) problems.push(`${view}: ohne ${prop} → ${calls[0] && calls[0][0]} statt ${fallback}`);
+        if (view === "knowledge-detail") {
+          calls.length = 0;
+          state[prop] = "exercise";
+          sb.navigateBackFromUI();
+          if (!calls[0] || calls[0][1].preserveBpm !== true) problems.push("knowledge-detail → Übung: Tempo wird zurückgesetzt");
+        }
+      });
+    }
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("switchView: jede Ansicht exklusiv sichtbar; Verlassen stoppt die Sitzung der Ansicht genau einmal, Neuzeichnen nicht",
+    { tier: "standard" }, (ctx) => {
+      const body = functionBody(NAV_SRC(), "switchView");
+      // Ansichten-Tabelle und Stopp-Zuordnung direkt aus switchView lesen
+      const viewMap = {};
+      for (const mm of body.matchAll(/"?([\w-]+)"?: document\.getElementById\("(view\w+)"\)/g)) viewMap[mm[1]] = mm[2];
+      const stoppers = [];
+      for (const mm of body.matchAll(/prevView === "([\w-]+)" && targetView !== "\1"((?: && [^)]*?)?) && typeof (\w+) === "function"\) \{\s*\3\(/g)) {
+        // Bedingte Aufräumer (laufende Tagesrunde, scharf geschaltete Bestätigung …) prüft Teil c gezielt
+        if (/state\./.test(mm[2])) continue;
+        stoppers.push({ view: mm[1], fn: mm[3] });
+      }
+      assert.ok(Object.keys(viewMap).length >= 23, `nur ${Object.keys(viewMap).length} Ansichten erkannt`);
+      for (const v of ["metronome", "tuner", "drone", "freeplay", "fretboard", "piano-guide", "warmup"]) {
+        assert.ok(stoppers.some(s => s.view === v), `kein Stopp beim Verlassen von ${v} erkannt`);
+      }
+
+      const problems = [];
+      // a) Sichtbarkeit: genau die Ziel-Ansicht ohne .hidden
+      ctx.isolate(() => {
+        const { state, dom } = setupDom(ctx);
+        state.currentView = "home";
+        for (const view of Object.keys(viewMap)) {
+          try { sb.switchView(view, { animate: false }); } catch (err) { problems.push(`switchView(${view}): ${err.message}`); continue; }
+          if (state.currentView !== view) problems.push(`${view}: currentView = ${state.currentView}`);
+          const visible = Object.entries(viewMap).filter(([, id]) => !dom.el(id).classList.contains("hidden")).map(([k]) => k);
+          if (visible.length !== 1 || visible[0] !== view) problems.push(`${view}: sichtbar ${visible.join(", ")}`);
+          const dockVisible = !dom.el("exerciseDockBar").classList.contains("hidden");
+          if (dockVisible !== (view === "exercise")) problems.push(`${view}: Übungs-Leiste ${dockVisible ? "sichtbar" : "verborgen"}`);
+        }
+      });
+      // b) Verlassen stoppt genau die Sitzung der Ansicht
+      for (const { view, fn } of stoppers) {
+        ctx.isolate(() => {
+          const { state } = setupDom(ctx);
+          const stopCalls = spy(fn);
+          const playbackStops = spy("stopPlayback");
+          state.currentView = view;
+          sb.switchView(view, { animate: false, refreshOnly: true });
+          // Die Übung selbst räumt beim Aufbau einer neuen Aufgabe ebenfalls auf – dort zählt nur das Verlassen
+          if (stopCalls.length && view !== "exercise") problems.push(`${view}: Neuzeichnen ruft ${fn}`);
+          const before = stopCalls.length;
+          sb.switchView("home", { animate: false });
+          if (stopCalls.length - before !== 1) problems.push(`${view} → home: ${fn} ${stopCalls.length - before}×`);
+          if (!playbackStops.length) problems.push(`${view} → home: stopPlayback fehlt`);
+        });
+      }
+      // c) Übung verlassen beendet Tagesrunde, Übe-Mix und Prüfung (Einstellungen zurück)
+      ctx.isolate(() => {
+        const { state } = setupDom(ctx);
+        const ends = { daily: spy("endDailyRound"), mix: spy("endPracticeMix"), exam: spy("cleanupActiveExamState") };
+        state.currentView = "exercise";
+        state.dailyRound = { active: true };
+        state.practiceMix = { active: true };
+        state.exam = { active: true };
+        sb.switchView("category", { animate: false });
+        if (ends.daily.length !== 1 || ends.daily[0][0].reason !== "left") problems.push(`Tagesrunde: ${JSON.stringify(ends.daily)}`);
+        if (ends.mix.length !== 1 || ends.mix[0][0].reason !== "left") problems.push(`Übe-Mix: ${JSON.stringify(ends.mix)}`);
+        if (ends.exam.length !== 1 || ends.exam[0][0].restoreSettings !== true) problems.push(`Prüfung: ${JSON.stringify(ends.exam)}`);
+      });
+      assert.deepStrictEqual(problems, [], problems.join("\n"));
+    });
+
+  // ---------- fitExerciseLayout ----------
+  // Modell: Inhalt ist `content` px höher als das Fenster; jede Stufe spart LEVEL_SAVINGS[l] px. Die Bühne ist 120 px hoch,
+  // in fit-4 darf sie bis EXERCISE_MIN_STAGE_PX_FIT4 schrumpfen. Offene Pillen-Fenster würden +200 px kosten,
+  // wenn sie bei der Messung nicht ausgeblendet wären.
+  const LEVEL_SAVINGS = [0, 30, 60, 90, 130];
+  function installFitModel(ctx) {
+    const { state, dom } = setupDom(ctx);
+    state.currentView = "exercise";
+    const view = dom.el("viewExercise");
+    const card = dom.el("exerciseModuleCard");
+    const model = { content: 0, popovers: [] };
+    const level = () => {
+      if (view.classList.contains("fit-4")) return view.classList.contains("fit-3") ? 4 : -1;
+      for (let l = 3; l >= 1; l--) if (view.classList.contains(`fit-${l}`)) return l;
+      return 0;
+    };
+    const popoverCost = () => model.popovers.filter(p => !p.classList.contains("hidden") && p.style.display !== "none").length * 200;
+    view.classList.remove("hidden");
+    Object.defineProperty(view, "clientHeight", { get: () => 600, configurable: true });
+    Object.defineProperty(view, "scrollHeight", { get: () => 600 + Math.max(0, model.content - LEVEL_SAVINGS[Math.max(0, level())]) + popoverCost(), configurable: true });
+    const stageWrap = looseEl();
+    stageWrap.querySelector = () => null;
+    const dock = looseEl();
+    view.querySelector = (sel) => (/stage-wrapper/.test(sel) ? stageWrap : /bottom-dock/.test(sel) ? dock : null);
+    card.querySelectorAll = (sel) => (/module-inline-popover/.test(sel) ? model.popovers.filter(p => !/:not\(\.hidden\)/.test(sel) || !p.classList.contains("hidden")) : []);
+    card.querySelector = () => null;
+    dom.el("exerciseTutorialCard").classList.add("hidden");
+    dom.el("exerciseTutorialBackdrop").classList.add("hidden");
+    dom.el("degreeButtonsGrid").querySelector = () => null;
+    return { view, model, level, stageWrap };
+  }
+  // Kleinste Stufe ≥ floor, bei der alles passt (sonst höchste Stufe); fits() toleriert 1 px Rundung
+  const expectedLevel = (content, floor) => {
+    for (let l = floor; l < LEVEL_SAVINGS.length; l++) if (content <= LEVEL_SAVINGS[l] + 1) return l;
+    return LEVEL_SAVINGS.length - 1;
+  };
+
+  t.test("fitExerciseLayout: neue Aufgabe misst neu, innerhalb der Aufgabe wird nur weiter verdichtet; fit-4 nur mit fit-3; Pillen-Fenster zählen nicht", { tier: "fast" }, (ctx) => {
+    const { view, model, level } = installFitModel(ctx);
+    sb.fitExerciseLayout(true);
+    assert.strictEqual(level(), 0, "ohne Überlauf keine Verdichtung");
+    model.content = 50; // Fehler-Karte erscheint
+    sb.fitExerciseLayout(false);
+    assert.strictEqual(level(), 2);
+    assert.strictEqual(view.dataset.fitLevel, "2");
+    model.content = 0; // Karte verschwindet wieder – innerhalb der Aufgabe nicht zurück
+    sb.fitExerciseLayout(false);
+    assert.strictEqual(level(), 2, "innerhalb einer Aufgabe nie zurück");
+    sb.fitExerciseLayout(true); // nächste Aufgabe
+    assert.strictEqual(level(), 0, "neue Aufgabe misst von vorn");
+    model.content = 110;
+    sb.fitExerciseLayout(true);
+    assert.strictEqual(level(), 4);
+    assert.ok(view.classList.contains("fit-3") && view.classList.contains("fit-4"), "fit-4 nur zusammen mit fit-3");
+    assert.ok(!view.classList.contains("fit-overflow"));
+    model.content = 500;
+    sb.fitExerciseLayout(true);
+    assert.strictEqual(level(), 4);
+    assert.ok(view.classList.contains("fit-overflow"), "Notreserve erschöpft → fit-overflow");
+    // Offenes Pillen-Fenster (z. B. Mitsing-Hinweis) verfälscht die Messung nicht und bleibt danach sichtbar
+    model.content = 0;
+    const pop = createStubElement();
+    model.popovers.push(pop);
+    sb.fitExerciseLayout(true);
+    assert.strictEqual(level(), 0, "Pillen-Fenster darf keine Verdichtung auslösen");
+    assert.strictEqual(pop.style.display, "", "Pillen-Fenster nach der Messung wieder sichtbar");
+    // Verborgene Übung: Reset setzt alles zurück
+    model.content = 110;
+    sb.fitExerciseLayout(true);
+    view.classList.add("hidden");
+    sb.fitExerciseLayout(true);
+    assert.strictEqual(view.dataset.fitLevel, "0");
+    assert.ok(![1, 2, 3, 4].some(l => view.classList.contains(`fit-${l}`)) && !view.classList.contains("fit-overflow"));
+  });
+
+  t.test("fitExerciseLayout (Fuzz): zufällige Abfolgen aus Aufgabenwechseln & Inhaltsänderungen – Stufe = kleinste passende ≥ Untergrenze", { tier: "standard" }, (ctx) => {
+    const { model, level } = installFitModel(ctx);
+    const steps = ctx.iterations({ fast: 40, standard: 400, deep: 4000 });
+    let floor = 0;
+    for (let i = 0; i < steps; i++) {
+      const newTask = ctx.rng() < 0.3;
+      const r = ctx.rng();
+      model.content = r < 0.15 ? ctx.rng.int(140, 400)
+        : r < 0.35 ? ctx.rng.pick(LEVEL_SAVINGS) + ctx.rng.int(-1, 2) // Grenzen ±1 px (Rundungstoleranz)
+          : ctx.rng.int(0, 135);
+      sb.fitExerciseLayout(newTask);
+      const want = expectedLevel(model.content, newTask ? 0 : floor);
+      assert.strictEqual(level(), want, `Schritt ${i} (${newTask ? "neue Aufgabe" : "gleiche Aufgabe"}, Inhalt +${model.content}, Untergrenze ${floor}): Stufe ${level()} statt ${want}`);
+      floor = want;
+    }
+  });
+
+  t.test("queueFitExerciseLayout: mehrere Anfragen → eine Messung; ein Reset in der Warteschlange gewinnt", { tier: "fast", lex: ["exerciseFitQueued", "exerciseFitTimerId"] }, (ctx) => {
+    const { model, level } = installFitModel(ctx);
+    const timers = ctx.useFakeTimers();
+    model.content = 50;
+    sb.fitExerciseLayout(true);
+    assert.strictEqual(level(), 2);
+    model.content = 0;
+    sb.queueFitExerciseLayout(false);
+    sb.queueFitExerciseLayout(false);
+    assert.strictEqual(timers.pending(), 1, "nur ein Timer für mehrere Anfragen");
+    timers.runAll();
+    assert.strictEqual(level(), 2, "ohne Reset bleibt die Verdichtung");
+    sb.queueFitExerciseLayout(false);
+    sb.queueFitExerciseLayout(true);
+    sb.queueFitExerciseLayout(false);
+    assert.strictEqual(timers.pending(), 1);
+    timers.runAll();
+    assert.strictEqual(level(), 0, "Reset in der Warteschlange gewinnt");
+    // Direkter Aufruf verwirft eine wartende Messung
+    sb.queueFitExerciseLayout(true);
+    sb.fitExerciseLayout(false);
+    assert.strictEqual(timers.pending(), 0, "fitExerciseLayout räumt den wartenden Timer ab");
+  });
+};

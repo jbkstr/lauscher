@@ -1,0 +1,343 @@
+// Prüfungsmodus (Paket 2): jede Vorlage aller Kategorien komplett durchspielen (Antwort-Wege inkl. Stereobild &
+// MIDI, Statistik, Einstellungs-Wiederherstellung), Zwischenstand in sessionStorage unter Mutationen,
+// Wiederholungs-Limits samt Doppeltipp-Sperre, vorzeitiger Abbruch und Fortsetzen nach einem Neuladen.
+// Gültig/kaputt/abgelaufen im Einzelfall, Snapshots und Fragenplan prüfen die Bestandstests in run-tests.js.
+"use strict";
+
+module.exports = (t) => {
+  const { assert, sb, getLex } = t;
+  const KEY = "lauschebaer_active_exam_v1";
+
+  function setup(ctx) {
+    const state = ctx.resetAppState();
+    const timers = ctx.useFakeTimers();
+    ctx.dom();
+    sb.ensureAudioReady = () => Promise.resolve();
+    sb.prepareAudioNonBlocking = () => {};
+    sb.switchView = (view) => { state.currentView = view; };
+    sb.openExamSetupPage = () => {};
+    sb.pushAppHistory = () => {};
+    sb.replaceAppHistory = () => {};
+    const results = [];
+    sb.openExamResultView = (id, opts) => { results.push({ id, opts }); };
+    state.currentView = "home";
+    return { state, timers, results };
+  }
+
+  // Richtige Antwort über den Weg, den die Oberfläche in der Prüfung nimmt. false = Mechanik ohne Antwort-Kurzweg.
+  async function answerCorrect(ex) {
+    const tItem = ex.targetItem;
+    switch (ex.type) {
+      case "midi-interval": {
+        const res = sb.evaluateMidiIntervalAttempt(ex.midiTask, ex.midiTask.targetMidi);
+        assert.ok(res.ok, `midi-interval: Zielton ${ex.midiTask.targetMidi} wird nicht als richtig erkannt`);
+        sb.handleExamMidiIntervalAnswer(ex, ex.midiTask.targetMidi, res);
+        return true;
+      }
+      case "midi-chord": {
+        const res = sb.evaluateMidiChordAttempt(ex.midiTask, [...ex.midiTask.targetMidis]);
+        assert.ok(res.ok, `midi-chord: Zielakkord ${JSON.stringify(ex.midiTask.targetMidis)} wird nicht als richtig erkannt`);
+        sb.handleExamMidiChordAnswer(ex, [...ex.midiTask.targetMidis], res);
+        return true;
+      }
+      case "midi-scale": {
+        const run = sb.evaluateMidiScaleExamRun(ex.midiTask, [...ex.midiTask.scaleMidis], {});
+        assert.strictEqual(run.status, "correct", `midi-scale: Tonleiter ${JSON.stringify(ex.midiTask.scaleMidis)} nicht richtig (${run.status})`);
+        sb.handleExamMidiScaleFinished(ex, run);
+        return true;
+      }
+      case "solfege":
+        sb.handleExamSolfegeAnswer(ex, { midi: tItem.midi, syllable: tItem.syllable }, null);
+        return true;
+      case "melody":
+        for (let i = 0; i < ex.melodySlots.length; i++) {
+          const slot = ex.melodySlots[ex.melodyStep || 0];
+          sb.handleExamMelodyAnswer(ex, { syllable: slot.syllable, midi: slot.midi }, null);
+          if (ex.melodyStyle === "dictation") sb.handleExamMelodyRhythmChoice(ex, slot.rhythmKey, null);
+        }
+        return true;
+      case "rhythm-dictation":
+        for (let i = 0; i < ex.rhythmSlots.length; i++) sb.handleExamRhythmDictationAnswer(ex, ex.rhythmSlots[ex.rhythmStep].cellKey, null);
+        return true;
+      case "rhythm-tap":
+        return false; // eigene Tap-Auswertung (Suite rhythm)
+      case "prod-soundstage":
+        sb.handleSoundstageZoneAnswer(tItem.key, null);
+        return true;
+      default:
+        break;
+    }
+    if (ex.isNotationSymbols) { sb.handleExamNotationSymbolAnswer(ex, tItem.key, null); return true; }
+    if (ex.isChordReading) { sb.handleExamNotationChordAnswer(ex, tItem.key, null); return true; }
+    if (getLex("isNotationMode")(ex.type)) { sb.handleExamNotationAnswer(ex, { pc: Number(tItem.pc) }, t.createStubElement()); return true; }
+    sb.handleExamChoiceAnswer(ex, tItem.key, null);
+    return true;
+  }
+
+  // Wie die Oberfläche weitergeht: Blind-Modus per Timer, Sofort-Modus über „Nächste Frage →“
+  function continueAfterAnswer(state, timers) {
+    const exam = state.exam;
+    if (!exam) return;
+    if (exam.feedbackMode === "blind") timers.advance(500);
+    else sb.advanceExamQuestion();
+  }
+
+  t.suite("exam");
+
+  t.test("Jede Prüfungsvorlage: kompletter Durchlauf, richtige Antworten zählen, Statistik stimmt, Einstellungen zurück", { tier: "standard" }, async (ctx) => {
+    const { state, timers, results } = setup(ctx);
+    const levels = getLex("EXAM_CATEGORY_LEVELS");
+    const problems = [];
+    let presetsRun = 0;
+    const modesSeen = new Set();
+    for (const [cat, catDef] of Object.entries(levels)) {
+      for (const [pIdx, preset] of catDef.presets.entries()) {
+        const label = `${cat}/${preset.id}`;
+        state.exam = null;
+        state.currentView = "home";
+        state.settings.mode = "cadence";
+        state.settings.bpm = 77;
+        state.examConfig = { count: 10, feedbackMode: pIdx % 2 ? "instant" : "blind", maxReplays: 2 };
+        const before = JSON.parse(JSON.stringify(state.settings));
+        const historyBefore = (state.profile.examHistory || []).length;
+        results.length = 0;
+        let expectedCorrect = 0;
+        try {
+          sb.startCategoryExam(cat, preset.id);
+          const exam = state.exam;
+          if (!exam || !exam.active) { problems.push(`${label}: Prüfung startet nicht`); continue; }
+          if (sb.sessionStorage.getItem(KEY) === null) problems.push(`${label}: Zwischenstand nicht gespeichert`);
+          sb.loadCurrentExamQuestion({ suppressAutoPlay: true }); // übernimmt sonst switchView("exercise")
+          for (let i = 0; i < exam.totalQuestions; i++) {
+            if (state.exam !== exam) { problems.push(`${label}: vorzeitig beendet bei Frage ${i + 1}`); break; }
+            const ex = state.currentExercise;
+            modesSeen.add(ex.type);
+            if (exam.currentIdx !== i) problems.push(`${label} #${i}: currentIdx ${exam.currentIdx}`);
+            // Moll-Kadenzen laufen bewusst als ex.type "cadence" mit tonality "minor"
+            const typeMatches = ex.type === exam.plan[i] || (exam.plan[i] === "cadence-minor" && ex.type === "cadence" && ex.tonality === "minor");
+            if (!typeMatches) problems.push(`${label} #${i}: Aufgabe ${ex.type} statt Plan ${exam.plan[i]}`);
+            const answered = i % 2 === 0 ? await answerCorrect(ex) : false;
+            if (answered) {
+              expectedCorrect++;
+              if (!exam.currentAnswered) problems.push(`${label} #${i} (${ex.type}): Antwort nicht als beantwortet markiert`);
+            } else {
+              sb.skipCurrentExamQuestion();
+            }
+            if (exam.questions.length !== i + 1) { problems.push(`${label} #${i} (${ex.type}): ${exam.questions.length} Einträge statt ${i + 1}`); break; }
+            const q = exam.questions[i];
+            if (answered && q.status !== "correct") problems.push(`${label} #${i} (${ex.type}): richtige Antwort gewertet als ${q.status} (${q.score})`);
+            if (!answered && q.status !== "skipped") problems.push(`${label} #${i} (${ex.type}): Überspringen gewertet als ${q.status}`);
+            if (q.mode !== exam.plan[i]) problems.push(`${label} #${i}: Verlauf speichert Modus ${q.mode} statt ${exam.plan[i]}`);
+            if (answered) continueAfterAnswer(state, timers);
+          }
+          if (state.exam) { problems.push(`${label}: Prüfung nach der letzten Frage nicht abgeschlossen`); continue; }
+          const entry = state.profile.examHistory[0];
+          if ((state.profile.examHistory || []).length !== Math.min(25, historyBefore + 1)) problems.push(`${label}: kein Verlaufseintrag`);
+          if (!entry || entry.categoryKey !== cat || entry.levelId !== preset.id) { problems.push(`${label}: falscher Verlaufseintrag`); continue; }
+          if (entry.totalQuestions !== 10) problems.push(`${label}: ${entry.totalQuestions} Fragen statt 10`);
+          if (entry.correctCount !== expectedCorrect) problems.push(`${label}: ${entry.correctCount} richtig statt ${expectedCorrect}`);
+          if (entry.correctCount + entry.partialCount + entry.wrongCount !== entry.totalQuestions) problems.push(`${label}: Zählung ${entry.correctCount}+${entry.partialCount}+${entry.wrongCount} ≠ ${entry.totalQuestions}`);
+          if (entry.percent !== Math.round((expectedCorrect / 10) * 100)) problems.push(`${label}: ${entry.percent} % statt ${expectedCorrect * 10} %`);
+          const breakdownTotal = (entry.moduleBreakdown || []).reduce((s, r) => s + r.total, 0);
+          if (breakdownTotal !== 10) problems.push(`${label}: Modul-Aufschlüsselung summiert ${breakdownTotal}`);
+          const foreign = (entry.moduleBreakdown || []).map(r => r.mode).filter(m => !preset.modes.includes(m));
+          if (foreign.length) problems.push(`${label}: Aufschlüsselung enthält fremde Module ${foreign.join(", ")} (Vorlage: ${preset.modes.join(", ")})`);
+          if (results.length !== 1) problems.push(`${label}: Ergebnisansicht ${results.length}× geöffnet`);
+          if (sb.sessionStorage.getItem(KEY) !== null) problems.push(`${label}: Zwischenstand nach Abschluss nicht gelöscht`);
+          const after = JSON.parse(JSON.stringify(state.settings));
+          try { assert.deepStrictEqual(after, before); } catch (_) {
+            const diff = Object.keys(before).filter(k => JSON.stringify(before[k]) !== JSON.stringify(after[k]));
+            problems.push(`${label}: Einstellungen nicht zurückgesetzt (${diff.join(", ")})`);
+          }
+          presetsRun++;
+        } catch (err) {
+          problems.push(`${label}: ${err && err.stack ? err.stack.split("\n").slice(0, 3).join(" ") : err}`);
+          state.exam = null;
+        }
+      }
+    }
+    assert.ok(presetsRun >= 60, `nur ${presetsRun} Vorlagen durchgespielt`);
+    for (const m of ["prod-soundstage", "midi-interval", "midi-chord", "midi-scale", "notation-symbols", "melody", "rhythm-dictation"]) {
+      assert.ok(modesSeen.has(m), `Prüfungen erreichen ${m} nicht`);
+    }
+    assert.deepStrictEqual(problems.slice(0, 30), [], problems.slice(0, 30).join("\n"));
+  });
+
+  t.test("Zwischenstand: Mutationen des gespeicherten Eintrags → abgelehnt & gelöscht oder sauber bereinigt", { tier: "standard" }, (ctx) => {
+    const { state } = setup(ctx);
+    const preset = sb.getExamPresetById("interval", null);
+    const now = ctx.clock.now();
+    const base = () => ({
+      v: 1, categoryKey: "interval", levelId: preset.id, levelNumber: preset.levelNumber, feedbackMode: "instant", maxReplays: 2,
+      totalQuestions: 3, currentIdx: 1, plan: [preset.modes[0], preset.modes[0], preset.modes[0]], difficultyPlan: null,
+      fixedIntervalPool: null, useCustomIntervalRoot: false, solfegeSessionKey: null,
+      questions: [{ qIndex: 1, mode: preset.modes[0], status: "correct", score: 1, chosenKey: "P5", targetKey: "P5", chosenLabel: "", targetLabel: "" }],
+      startedWallMs: now - 60000, savedAt: now - 1000, prevSettings: { ...state.settings }, prevHasManualBpm: false,
+    });
+    const H = 12 * 60 * 60 * 1000;
+    const rejected = {
+      "kaputtes JSON": "{\"v\":1,",
+      "kein Objekt": "42",
+      "null": "null",
+      "Version 2": (o) => { o.v = 2; },
+      "savedAt fehlt": (o) => { delete o.savedAt; },
+      "savedAt NaN": (o) => { o.savedAt = "abc"; },
+      "abgelaufen (12 h + 1 ms)": (o) => { o.savedAt = now - H - 1; },
+      "aus der Zukunft (> 60 s)": (o) => { o.savedAt = now + 60001; },
+      "unbekannte Kategorie": (o) => { o.categoryKey = "nope"; },
+      "unbekannte Vorlage": (o) => { o.levelId = "nope_l9"; },
+      "leerer Plan": (o) => { o.plan = []; o.totalQuestions = 0; },
+      "Plan > 50": (o) => { o.plan = Array(51).fill(preset.modes[0]); o.totalQuestions = 51; },
+      "unbekannter Modus im Plan": (o) => { o.plan[1] = "evil-mode"; },
+      "Plan kein Array": (o) => { o.plan = "interval-melodic"; },
+      "Fragenzahl ≠ Plan": (o) => { o.totalQuestions = 5; },
+    };
+    for (const [name, mut] of Object.entries(rejected)) {
+      const o = base();
+      const raw = typeof mut === "string" ? mut : (mut(o), JSON.stringify(o));
+      sb.sessionStorage.setItem(KEY, raw);
+      assert.strictEqual(sb.loadSavedExamSession(), null, `${name}: muss abgelehnt werden`);
+      assert.strictEqual(sb.sessionStorage.getItem(KEY), null, `${name}: Eintrag muss gelöscht werden`);
+    }
+    const accepted = {
+      "gerade noch frisch (12 h − 1 ms)": [(o) => { o.savedAt = now - H + 1; }, (r) => r.currentIdx === 1],
+      "leicht vorgehende Uhr (+59 s)": [(o) => { o.savedAt = now + 59000; }, () => true],
+      "Rückmeldung unbekannt → blind": [(o) => { o.feedbackMode = "loud"; }, (r) => r.feedbackMode === "blind"],
+      "Wiederholungen 7 → 2": [(o) => { o.maxReplays = 7; }, (r) => r.maxReplays === 2],
+      "Wiederholungen 0 bleibt 0": [(o) => { o.maxReplays = 0; }, (r) => r.maxReplays === 0],
+      "Schwierigkeitsplan falsche Länge → verworfen": [(o) => { o.difficultyPlan = [1, 2]; }, (r) => r.difficultyPlan === null],
+      "Schwierigkeitsplan mit Müll → null-Einträge": [(o) => { o.difficultyPlan = [1, "x", 3.5]; }, (r) => JSON.stringify(r.difficultyPlan) === "[1,null,null]"],
+      "mehr Antworten als Fragen → gekürzt": [(o) => { o.questions = Array(6).fill(o.questions[0]); }, (r) => r.questions.length <= 3 && r.currentIdx === r.questions.length],
+      "Intervall-Pool mit Müll gefiltert": [(o) => { o.fixedIntervalPool = ["P5", "<x>", 3, "M3"]; }, (r) => JSON.stringify(r.fixedIntervalPool) === "[\"P5\",\"M3\"]"],
+      "prevSettings mit falschen Typen ignoriert": [(o) => { o.prevSettings = { bpm: "schnell", mode: 5, loop: true }; },
+        (r) => typeof r.prevSettings.bpm === "number" && typeof r.prevSettings.mode === "string" && r.prevSettings.loop === true],
+      "prevSettings unbekannte Schlüssel ignoriert": [(o) => { o.prevSettings = { evil: 1, __proto__x: 2 }; }, (r) => !("evil" in r.prevSettings)],
+    };
+    for (const [name, [mut, check]] of Object.entries(accepted)) {
+      const o = base();
+      mut(o);
+      sb.sessionStorage.setItem(KEY, JSON.stringify(o));
+      const r = sb.loadSavedExamSession();
+      assert.ok(r, `${name}: muss geladen werden`);
+      assert.ok(check(r), `${name}: Ergebnis ${JSON.stringify({ fb: r.feedbackMode, mr: r.maxReplays, dp: r.difficultyPlan, q: r.questions.length, idx: r.currentIdx, pool: r.fixedIntervalPool })}`);
+      assert.ok(r.totalQuestions === r.plan.length && r.currentIdx <= r.totalQuestions, `${name}: Invarianten`);
+    }
+  });
+
+  t.test("Wiederholungs-Limit: Erstwiedergabe frei, dann genau maxReplays; 0 = unbegrenzt; Doppeltipp-Sperre 600 ms", { tier: "fast" }, (ctx) => {
+    const { state } = setup(ctx);
+    const consume = (opts) => sb.tryConsumeExamReplay(opts || {});
+    state.exam = { active: true, currentAnswered: false, currentPromptPlayedOnce: false, currentReplaysUsed: 0, maxReplays: 2, feedbackMode: "blind", totalQuestions: 1, currentIdx: 0, plan: ["cadence"], questions: [] };
+    assert.strictEqual(consume({ isInitialAuto: true }), true, "Erstwiedergabe");
+    assert.strictEqual(state.exam.currentReplaysUsed, 0, "Erstwiedergabe kostet nichts");
+    assert.strictEqual(consume(), true);
+    assert.strictEqual(consume(), true);
+    assert.strictEqual(state.exam.currentReplaysUsed, 2);
+    assert.strictEqual(consume(), false, "3. Wiederholung gesperrt");
+    assert.strictEqual(state.exam.currentReplaysUsed, 2, "gesperrte Wiederholung zählt nicht");
+    state.exam.currentAnswered = true;
+    assert.strictEqual(consume(), false, "nach der Antwort keine Wiederholung");
+    // Unbegrenzt (Entdecker-Prüfungen): zählt nur mit
+    state.exam = { ...state.exam, currentAnswered: false, currentPromptPlayedOnce: true, currentReplaysUsed: 0, maxReplays: 0 };
+    for (let i = 0; i < 10; i++) assert.strictEqual(consume(), true);
+    assert.strictEqual(state.exam.currentReplaysUsed, 10);
+    // Ohne Prüfung immer erlaubt
+    state.exam = null;
+    assert.strictEqual(consume(), true);
+
+    // Doppeltipp-Sperre in triggerExamPlayAction
+    let plays = 0;
+    sb.playSequence = () => { plays++; };
+    state.exam = { active: true, currentAnswered: false, currentPromptPlayedOnce: true, currentReplaysUsed: 0, maxReplays: 2, lastPlayTriggerAt: 0 };
+    sb.triggerExamPlayAction();
+    sb.triggerExamPlayAction();
+    ctx.clock.advance(599);
+    sb.triggerExamPlayAction();
+    assert.strictEqual(plays, 1, "Tipps innerhalb von 600 ms lösen nur eine Wiedergabe aus");
+    ctx.clock.advance(2);
+    sb.triggerExamPlayAction();
+    assert.strictEqual(plays, 2, "nach 600 ms wieder frei");
+    state.exam.currentAnswered = true;
+    ctx.clock.advance(1000);
+    sb.triggerExamPlayAction();
+    assert.strictEqual(plays, 2, "nach der Antwort kein Abspielen über den Prüfungsknopf");
+  });
+
+  t.test("Abbruch & Fortsetzen: Abbruch ohne Verlaufseintrag; Neuladen setzt an derselben Frage fort und zählt richtig", { tier: "standard" }, async (ctx) => {
+    const { state, timers, results } = setup(ctx);
+    state.settings.bpm = 81;
+    state.settings.mode = "solfege";
+    const before = JSON.parse(JSON.stringify(state.settings));
+    state.examConfig = { count: 10, feedbackMode: "instant", maxReplays: 2 };
+    const preset = sb.getExamPresetById("interval", null);
+
+    // 1. Vorzeitiger Abbruch nach 3 Antworten
+    sb.startCategoryExam("interval", preset.id);
+    sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+    for (let i = 0; i < 3; i++) {
+      await answerCorrect(state.currentExercise);
+      continueAfterAnswer(state, timers);
+    }
+    assert.strictEqual(state.exam.currentIdx, 3);
+    let achievementEvents = 0;
+    const origAch = sb.recordAchievementEvent;
+    sb.recordAchievementEvent = (ev) => { if (ev && ev.type === "exam-completed") achievementEvents++; };
+    sb.abortCategoryExam();
+    sb.recordAchievementEvent = origAch;
+    assert.strictEqual(state.exam, null);
+    assert.strictEqual((state.profile.examHistory || []).length, 0, "Abbruch erzeugt keinen Verlaufseintrag");
+    assert.strictEqual(achievementEvents, 0, "Abbruch zählt nicht als abgeschlossene Prüfung");
+    assert.strictEqual(sb.sessionStorage.getItem(KEY), null, "Zwischenstand gelöscht");
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(state.settings)), before, "Einstellungen exakt zurück");
+
+    // 2. Neuladen mitten in der Prüfung (4 von 10 beantwortet)
+    sb.startCategoryExam("interval", preset.id);
+    sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+    for (let i = 0; i < 4; i++) {
+      if (i === 1) sb.skipCurrentExamQuestion();
+      else { await answerCorrect(state.currentExercise); continueAfterAnswer(state, timers); }
+    }
+    const savedPlan = [...state.exam.plan];
+    state.exam = null; // „Seite neu geladen“: nur sessionStorage bleibt
+    state.settings = { ...state.settings, mode: "cadence" };
+    assert.strictEqual(sb.restoreActiveExamSessionIfPresent(), true, "Prüfung wird wiederhergestellt");
+    assert.strictEqual(state.exam.currentIdx, 4);
+    assert.strictEqual(state.exam.questions.length, 4);
+    assert.deepStrictEqual([...state.exam.plan], savedPlan, "gleicher Fragenplan");
+    assert.strictEqual(state.currentExercise.type, savedPlan[4], "aktuelle Aufgabe passt zum Plan");
+    for (let i = 4; i < 10; i++) {
+      await answerCorrect(state.currentExercise);
+      continueAfterAnswer(state, timers);
+    }
+    assert.strictEqual(state.exam, null, "abgeschlossen");
+    const entry = state.profile.examHistory[0];
+    assert.strictEqual(entry.totalQuestions, 10);
+    assert.strictEqual(entry.correctCount, 9, "9 richtig, 1 übersprungen");
+    assert.strictEqual(entry.wrongCount, 1);
+    assert.strictEqual(entry.percent, 90);
+    assert.strictEqual(results.length, 1);
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(state.settings)), before, "Einstellungen nach Fortsetzen & Abschluss exakt zurück");
+  });
+
+  t.test("Regression: Moll-Kadenz-Prüfung – Verlauf zählt „cadence-minor“, „Schwächstes Modul üben“ startet Moll", { tier: "fast" }, async (ctx) => {
+    const { state, timers } = setup(ctx);
+    state.examConfig = { count: 10, feedbackMode: "instant", maxReplays: 2 };
+    const preset = sb.getExamPresetById("cadence", "cadence_minor_l1");
+    assert.ok(preset && preset.modes.includes("cadence-minor"), "Vorlage cadence_minor_l1");
+    sb.startCategoryExam("cadence", preset.id);
+    sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+    for (let i = 0; i < 10; i++) {
+      const ex = state.currentExercise;
+      assert.strictEqual(ex.tonality, "minor");
+      // nur die erste Hälfte richtig → Kadenzen sind das schwächste (einzige) Modul
+      if (i < 5) { await answerCorrect(ex); continueAfterAnswer(state, timers); } else sb.skipCurrentExamQuestion();
+    }
+    const entry = state.profile.examHistory[0];
+    assert.deepStrictEqual(entry.moduleBreakdown.map(r => r.mode), ["cadence-minor"], "Aufschlüsselung nennt Moll-Kadenzen");
+    assert.ok(entry.reviewItems.every(r => r.mode === "cadence-minor"), "Rückschau-Einträge tragen den Prüfungsmodus");
+    state.settings.mode = "interval-melodic";
+    sb.launchWeakestExamModule(entry, entry.moduleBreakdown[0].mode);
+    assert.strictEqual(state.settings.mode, "cadence-minor", "„Schwächstes Modul üben“ startet Moll-Kadenzen");
+  });
+};
+

@@ -1,0 +1,292 @@
+// Hausaufgaben-Links (Paket 2): Rundlauf-Matrix für jeden Registry-Modus × jede Stufe × zufällige gültige Optionen,
+// Fuzzing mit Müll-Payloads und kaputten Hashes, Grenzfälle der Bereinigung und die QR-Kapazität (Version 10-M,
+// 213 Byte). Die Einzelbeispiele, Kurzform, Doppel-Encoding und ISO-Struktur prüft der Bestandstest in run-tests.js.
+"use strict";
+
+module.exports = (t) => {
+  const { assert, sb, getLex } = t;
+  const plain = (v) => (v == null ? v : JSON.parse(JSON.stringify(v)));
+
+  // Zufällige, aber gültige Optionen aus PRACTICE_OPTION_RULES (dieselbe Quelle wie die Bereinigung)
+  function randomOptions(rng, mode) {
+    const R = getLex("PRACTICE_OPTION_RULES");
+    const pick = (arr) => arr[rng.int(0, arr.length - 1)];
+    const opts = {};
+    if (rng() < 0.5) opts.bpm = rng.int(55, 160);
+    if (rng() < 0.5) opts.title = rng() < 0.5 ? "Hausaufgabe 7b" : "Übung für Dienstag – Mi & Do";
+    opts.cadencePos = pick(R.cadencePos);
+    opts.keyMode = pick(["fixed", "easy", "all"]);
+    opts.timeSignature = pick(["4/4", "3/4", "6/8", "odd", "random"]);
+    opts.intervalCustomRoot = pick(R.intervalCustomRoot);
+    opts.intervalCustomScale = pick(R.intervalCustomScale);
+    opts.intervalCustomScope = pick(R.intervalCustomScope);
+    const keys = ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"];
+    opts.intervalCustomPool = keys.filter(() => rng() < 0.5).slice(0, 8);
+    opts.solfegeCustomKey = pick(R.solfegeCustomKey);
+    opts.solfegeCustomTonality = pick(R.solfegeCustomTonality);
+    opts.solfegeCustomRange = pick(R.solfegeCustomRange);
+    opts.solfegeCustomOctave = pick(R.solfegeCustomOctave);
+    opts.melodyKeyMode = pick(R.melodyKeyMode);
+    opts.melodyOctaveMode = pick(R.melodyOctaveMode);
+    opts.melodyStyle = pick(R.melodyStyle);
+    opts.melodyPulse = rng() < 0.5;
+    opts.rhythmTapReadMode = rng() < 0.5;
+    opts.rhythmTapClick = rng() < 0.5;
+    opts.modesRoot = pick(R.modesRoot);
+    opts.modesRootPad = rng() < 0.5;
+    opts.chordRoot = pick(R.chordRoot);
+    opts.notationKeyMode = pick(["none", "G", "F", "D", "Bb", "sharps", "flats"]);
+    opts.singIntervalDirection = pick(R.singIntervalDirection);
+    opts.midiIntervalDirection = pick(R.midiIntervalDirection);
+    if (mode === "melody") opts.melodyRange = pick(R.melodyRange);
+    return opts;
+  }
+
+  function randomJunk(rng, depth = 0) {
+    const r = rng();
+    if (depth > 2 || r < 0.15) return null;
+    if (r < 0.3) return rng.int(-1e6, 1e6) / (rng() < 0.3 ? 0 : 7);
+    if (r < 0.45) return rng() < 0.5;
+    if (r < 0.7) {
+      const pool = "abcxyz019 -_=&#%:,/?<>\"'\\äß🎵‮\u0000";
+      let s = "";
+      for (let i = rng.int(0, 40); i > 0; i--) s += pool[rng.int(0, pool.length - 1)];
+      return s;
+    }
+    if (r < 0.85) return Array.from({ length: rng.int(0, 10) }, () => randomJunk(rng, depth + 1));
+    // Eigene Eigenschaften wie bei JSON.parse („__proto__“ wird Schlüssel, nicht Prototyp)
+    const o = {};
+    for (let i = rng.int(0, 6); i > 0; i--) {
+      const key = ["mode", "level", "bpm", "title", "__proto__", "constructor", "intervalCustomPool", "melodyStyle"][rng.int(0, 7)];
+      Object.defineProperty(o, key, { value: randomJunk(rng, depth + 1), enumerable: true, writable: true, configurable: true });
+    }
+    return o;
+  }
+
+  function checkClean(clean, label) {
+    const problems = [];
+    if (clean === null) return problems;
+    const modes = getLex("getPracticeValidModes")();
+    if (!modes.includes(clean.mode)) problems.push(`${label}: ungültiger Modus ${clean.mode}`);
+    const levels = getLex("getHomeworkValidLevelsForMode")(clean.mode);
+    if (clean.mode === "melody") {
+      if (!["do-fa", "sol-do", "full"].includes(clean.level)) problems.push(`${label}: Melodie-Umfang ${clean.level}`);
+    } else if (clean.mode !== "interval-custom" && !levels.includes(clean.level)) {
+      problems.push(`${label}: Stufe ${clean.level} nicht in ${JSON.stringify([...levels])}`);
+    }
+    if (clean.bpm !== undefined && !(Number.isInteger(clean.bpm) && clean.bpm >= 55 && clean.bpm <= 160)) problems.push(`${label}: BPM ${clean.bpm}`);
+    if (clean.title !== undefined) {
+      if (typeof clean.title !== "string" || clean.title.length > 32 || clean.title !== clean.title.trim()) problems.push(`${label}: Titel ${JSON.stringify(clean.title)}`);
+      // Das Kürzen darf kein Emoji halbieren (Ersatzzeichen aus kaputter Eingabe mitten im Text bleiben, wie sie sind)
+      if (/[\uD800-\uDBFF]$/.test(clean.title)) problems.push(`${label}: Titel endet mit halbem Emoji ${JSON.stringify(clean.title)}`);
+    }
+    if (Object.prototype.hasOwnProperty.call(clean, "__proto__") || Object.prototype.hasOwnProperty.call(clean, "constructor")) problems.push(`${label}: fremder Schlüssel übernommen`);
+    // Bereinigung ist idempotent
+    const again = sb.sanitizeHomeworkPayload(clean);
+    try { assert.deepStrictEqual(plain(again), plain(clean)); } catch (_) { problems.push(`${label}: sanitize nicht idempotent`); }
+    return problems;
+  }
+
+  // Werte, die encodeHomeworkHash als Standard weglässt und applyHomeworkConfigAndLaunch wieder einsetzt
+  const OMITTED_DEFAULTS = {
+    intervalCustomRoot: "random", intervalCustomScale: "ionian", intervalCustomScope: "full",
+    solfegeCustomKey: "C", solfegeCustomTonality: "major", solfegeCustomRange: "full", solfegeCustomOctave: "single",
+  };
+  const withoutDefaults = (obj) => {
+    const out = plain(obj);
+    if (!out) return out;
+    for (const [k, v] of Object.entries(OMITTED_DEFAULTS)) if (out[k] === v) delete out[k];
+    return out;
+  };
+
+  // Startet eine Hausaufgabe und liefert die daraus entstandenen Einstellungen
+  function launchSettings(state, hw) {
+    state.settings = JSON.parse(JSON.stringify(state.__baseSettings));
+    state.activeBpm = 90;
+    state.hasManualExerciseBpm = false;
+    sb.applyHomeworkConfigAndLaunch(hw);
+    return JSON.parse(JSON.stringify({ settings: state.settings, bpm: state.activeBpm, manual: state.hasManualExerciseBpm }));
+  }
+
+  t.suite("homework");
+
+  t.test("Rundlauf-Matrix: jeder Modus × jede Stufe × zufällige Optionen → encode/parse verlustfrei, Start identisch", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    ctx.dom();
+    sb.switchView = () => {};
+    sb.setModalVisibility = () => {};
+    sb.clearHomeworkUrlHash = () => {};
+    state.__baseSettings = JSON.parse(JSON.stringify(state.settings));
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const rounds = ctx.iterations({ fast: 1, standard: 3, deep: 20 });
+    const problems = [];
+    let cases = 0;
+    for (const [mode, spec] of Object.entries(registry)) {
+      const levels = mode === "melody" ? ["do-fa", "sol-do", "full"] : [...spec.levels];
+      for (const level of levels) {
+        for (let i = 0; i < rounds; i++) {
+          const raw = { mode, level, ...randomOptions(ctx.rng, mode) };
+          if (mode === "melody") raw.melodyRange = level;
+          const clean = sb.sanitizeHomeworkPayload(raw);
+          const label = `${mode} L${level} #${i}`;
+          if (!clean) { problems.push(`${label}: gültige Eingabe abgelehnt`); continue; }
+          if (mode !== "interval-custom" && clean.level !== level) problems.push(`${label}: Stufe ${clean.level} statt ${level}`);
+          problems.push(...checkClean(clean, label));
+          const hash = sb.encodeHomeworkHash(raw);
+          const parsed = sb.parseHomeworkHash(hash);
+          try {
+            assert.deepStrictEqual(withoutDefaults(parsed), withoutDefaults(clean));
+          } catch (_) {
+            problems.push(`${label}: Rundlauf verändert Daten\n    ${JSON.stringify(plain(clean))}\n  → ${JSON.stringify(plain(parsed))}`);
+          }
+          // Entscheidend für Schüler: Start aus dem Link = Start aus der Vorlage
+          if (i === 0 && parsed) {
+            try {
+              assert.deepStrictEqual(launchSettings(state, parsed), launchSettings(state, clean));
+            } catch (_) {
+              problems.push(`${label}: Start aus dem Link weicht von der Vorlage ab`);
+            }
+          }
+          // Kurzform #mix=mode:level[:bpm]
+          if (mode !== "interval-custom") {
+            const short = sb.parseHomeworkHash(`#mix=${mode}:${level}${clean.bpm ? ":" + clean.bpm : ""}`);
+            if (!short || short.mode !== mode || short.level !== level || (clean.bpm && short.bpm !== clean.bpm)) problems.push(`${label}: Kurzform #mix= ${JSON.stringify(plain(short))}`);
+          }
+          cases++;
+        }
+      }
+    }
+    delete state.__baseSettings;
+    assert.ok(cases >= 150, `zu wenige Fälle (${cases})`);
+    assert.deepStrictEqual(problems.slice(0, 20), [], problems.slice(0, 20).join("\n"));
+  });
+
+  t.test("Fuzzing: Müll-Payloads & kaputte Hashes → nie eine Exception, nur null oder gültige bereinigte Daten", { tier: "standard" }, (ctx) => {
+    ctx.resetAppState();
+    const n = ctx.iterations({ fast: 100, standard: 600, deep: 6000 });
+    const problems = [];
+    const modes = getLex("getPracticeValidModes")();
+    const alphabet = "abcmlt=&%#:,0123456789ABCDEF-_+.~!*'()[]ä🎵";
+    for (let i = 0; i < n && problems.length < 20; i++) {
+      // 1. Payload-Objekte
+      const junk = randomJunk(ctx.rng);
+      if (junk && typeof junk === "object" && !Array.isArray(junk) && ctx.rng() < 0.6) junk.mode = modes[ctx.rng.int(0, modes.length - 1)];
+      try {
+        problems.push(...checkClean(sb.sanitizeHomeworkPayload(junk), `sanitize#${i}`));
+      } catch (err) {
+        problems.push(`sanitize#${i}: ${err.message} für ${JSON.stringify(junk)}`);
+      }
+      // 2. Hash-Strings: echte Hashes verstümmelt oder Zufall
+      let hash;
+      if (ctx.rng() < 0.5) {
+        hash = sb.encodeHomeworkHash({ mode: modes[ctx.rng.int(0, modes.length - 1)], level: ctx.rng.int(0, 20), ...randomOptions(ctx.rng, "") });
+        const cut = ctx.rng.int(0, hash.length);
+        hash = hash.slice(0, cut) + (ctx.rng() < 0.5 ? alphabet[ctx.rng.int(0, alphabet.length - 1)] : "") + hash.slice(cut + ctx.rng.int(0, 3));
+      } else {
+        hash = (ctx.rng() < 0.5 ? "#hw=" : "#mix=");
+        for (let k = ctx.rng.int(0, 80); k > 0; k--) hash += alphabet[ctx.rng.int(0, alphabet.length - 1)];
+      }
+      try {
+        problems.push(...checkClean(sb.parseHomeworkHash(hash), `parse#${i} ${JSON.stringify(hash)}`));
+      } catch (err) {
+        problems.push(`parse#${i}: ${err.message} für ${JSON.stringify(hash)}`);
+      }
+    }
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("Bereinigung: Grenzen von BPM, Pool, Titel & Optionen; fremde Schlüssel werden verworfen", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const S = (raw) => plain(sb.sanitizeHomeworkPayload(raw));
+    for (const bad of [null, undefined, 0, "", "cadence", [], [{ mode: "cadence" }], { mode: "nope" }, { level: 1 }, { mode: ["cadence"] }]) {
+      assert.strictEqual(sb.sanitizeHomeworkPayload(bad), null, `abgelehnt: ${JSON.stringify(bad)}`);
+    }
+    // BPM 55–160 nur bei Modi mit Tempo
+    assert.strictEqual(S({ mode: "interval-melodic", level: 1, bpm: 55 }).bpm, 55);
+    assert.strictEqual(S({ mode: "interval-melodic", level: 1, bpm: 160 }).bpm, 160);
+    assert.strictEqual(S({ mode: "interval-melodic", level: 1, bpm: 54 }).bpm, undefined);
+    assert.strictEqual(S({ mode: "interval-melodic", level: 1, bpm: 161 }).bpm, undefined);
+    assert.strictEqual(S({ mode: "interval-melodic", level: 1, bpm: "1e2" }).bpm, undefined, "„1e2“ ist kein Tempo");
+    const noBpmMode = Object.keys(getLex("EXERCISE_MODE_REGISTRY")).find(m => !getLex("doesExerciseModeSupportBpm")(m));
+    assert.ok(noBpmMode, "es gibt Modi ohne Tempo");
+    assert.strictEqual(S({ mode: noBpmMode, level: 1, bpm: 100 }).bpm, undefined, `${noBpmMode} hat kein Tempo`);
+    // Stufe außerhalb → erste Stufe
+    const spec = getLex("EXERCISE_MODE_REGISTRY")["interval-melodic"];
+    assert.strictEqual(S({ mode: "interval-melodic", level: 999 }).level, spec.levels[0]);
+    assert.strictEqual(S({ mode: "interval-melodic", level: "2abc" }).level, 2, "parseInt-Verhalten: führende Ziffern zählen");
+    // Eigenes Intervall-Training: Pool 2–8 eindeutige, wohlgeformte Schlüssel
+    const P = (pool) => S({ mode: "interval-custom", level: 1, intervalCustomPool: pool }).intervalCustomPool;
+    assert.strictEqual(P(["m3"]), undefined, "1 Intervall reicht nicht");
+    assert.deepStrictEqual(P(["m3", "m3", "M3"]), ["m3", "M3"], "Dubletten entfernt");
+    assert.strictEqual(P(["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6"]), undefined, "9 sind zu viele");
+    assert.deepStrictEqual(P(["m3", "<b>", "M3", 5, "x"]), ["m3", "M3"], "nur wohlgeformte Schlüssel");
+    // Titel: getrimmt, höchstens 32 UTF-16-Einheiten
+    assert.strictEqual(S({ mode: "cadence", level: 1, title: "   " }).title, undefined);
+    assert.strictEqual(S({ mode: "cadence", level: 1, title: "  Hallo  " }).title, "Hallo");
+    assert.strictEqual(S({ mode: "cadence", level: 1, title: "x".repeat(40) }).title.length, 32);
+    // Standardwerte werden nicht mitgeschickt (kurze Links)
+    const defaults = S({ mode: "cadence", level: 1, keyMode: "fixed", timeSignature: "4/4", cadencePos: "last" });
+    assert.deepStrictEqual(Object.keys(defaults).sort(), ["level", "mode"]);
+    // Prototyp-Schlüssel aus JSON-Payloads
+    const evil = JSON.parse('{"mode":"cadence","level":1,"__proto__":{"polluted":true},"constructor":{"x":1}}');
+    const clean = sb.sanitizeHomeworkPayload(evil);
+    assert.strictEqual(clean.polluted, undefined);
+    assert.strictEqual({}.polluted, undefined, "kein Prototype-Pollution");
+    // Optionen nur beim passenden Modus
+    assert.strictEqual(S({ mode: "interval-melodic", level: 1, melodyStyle: "dictation", cadencePos: "random", chordRoot: "5" }).melodyStyle, undefined);
+  });
+
+  t.test("Regression: Emoji an der 32-Zeichen-Grenze des Titels wird nicht halbiert (kein „�“ im geteilten Link)", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    // Mix-Titel dürfen 36 Zeichen lang sein; der Hausaufgaben-Titel kürzt auf 32 UTF-16-Einheiten
+    const title = "x".repeat(31) + "🎵 Rhythmus";
+    const clean = sb.sanitizeHomeworkPayload({ mode: "cadence", level: 1, title });
+    assert.strictEqual(clean.title, "x".repeat(31), "halbes Emoji am Ende wird entfernt");
+    const parsed = sb.parseHomeworkHash(sb.encodeHomeworkHash({ mode: "cadence", level: 1, title }));
+    assert.strictEqual(parsed.title, "x".repeat(31));
+    assert.ok(!parsed.title.includes("�"), "kein Ersatzzeichen im Link");
+    // Ganzes Emoji vor der Grenze bleibt erhalten
+    const whole = sb.sanitizeHomeworkPayload({ mode: "cadence", level: 1, title: "x".repeat(30) + "🎵yyy" });
+    assert.strictEqual(whole.title, "x".repeat(30) + "🎵");
+    // Über einen gespeicherten Übe-Mix (Titel bis 36 Zeichen)
+    const viaMix = sb.buildHomeworkPayloadFromMix({ title: "Hausaufgabe Rhythmus Woche 12 🥁🥁!", mode: "rhythm-meter", level: 1 });
+    assert.ok(viaMix && !/[\uD800-\uDBFF]$/.test(viaMix.title), `Mix-Titel ${JSON.stringify(viaMix && viaMix.title)}`);
+  });
+
+  t.test("QR-Kapazität: Versionsgrenzen (V1 14 Byte … V10 213 Byte), jeder Modus passt mit allen Optionen & 32-Zeichen-Titel", { tier: "fast" }, (ctx) => {
+    ctx.resetAppState();
+    const sel = getLex("qrSelectVersionM");
+    assert.strictEqual(sel(14), 1);
+    assert.strictEqual(sel(15), 2);
+    assert.strictEqual(sel(213), 10, "213 Byte sind das Maximum von Version 10-M");
+    assert.strictEqual(sel(214), -1, "214 Byte passen in keine unterstützte Version");
+    assert.strictEqual(sb.generateQrMatrix("x".repeat(214)), null);
+    assert.strictEqual(sb.renderQrCodeSvg("x".repeat(214)), "", "zu lang → leer (Fenster zeigt den Kopier-Hinweis)");
+    // Umlaute zählen als 2 Byte (UTF-8)
+    assert.strictEqual(sel(getLex("qrUtf8Bytes")("ä".repeat(7)).length), 1);
+    assert.strictEqual(sel(getLex("qrUtf8Bytes")("ä".repeat(8)).length), 2);
+
+    const R = getLex("PRACTICE_OPTION_RULES");
+    const last = (a) => a[a.length - 1];
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    let maxBytes = 0;
+    let maxMode = "";
+    for (const [mode, spec] of Object.entries(registry)) {
+      const raw = {
+        mode, level: mode === "melody" ? "full" : last(spec.levels), bpm: 159, cadencePos: "random", keyMode: "all", timeSignature: "random",
+        intervalCustomRoot: last(R.intervalCustomRoot), intervalCustomScale: last(R.intervalCustomScale), intervalCustomScope: "upper",
+        intervalCustomPool: ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6"], solfegeCustomKey: "F#", solfegeCustomTonality: "minor",
+        solfegeCustomRange: "sol-do", solfegeCustomOctave: "multi", melodyRange: "full", melodyKeyMode: "random", melodyOctaveMode: "multi",
+        melodyStyle: "dictation", melodyPulse: false, rhythmTapReadMode: true, rhythmTapClick: false, modesRoot: "11", modesRootPad: true,
+        chordRoot: "11", notationKeyMode: "sharps-flats", singIntervalDirection: "mixed", midiIntervalDirection: "mixed",
+        title: "Hausaufgabe für Mittwoch, Kl. 7b",
+      };
+      const url = sb.buildHomeworkShareUrl(raw);
+      const bytes = Buffer.byteLength(url, "utf8");
+      if (bytes > maxBytes) { maxBytes = bytes; maxMode = mode; }
+      const svg = sb.renderQrCodeSvg(url);
+      assert.ok(svg.startsWith("<svg") && !/NaN|undefined/.test(svg), `${mode}: QR-SVG (${bytes} Byte)`);
+    }
+    assert.ok(maxBytes <= 213, `längster Link ${maxMode} mit ${maxBytes} Byte passt nicht in den QR-Code`);
+  });
+};

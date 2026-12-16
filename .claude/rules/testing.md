@@ -1,0 +1,69 @@
+---
+paths:
+  - "scripts/run-tests.js"
+  - "scripts/tests/**"
+  - "scripts/check-project.py"
+  - "scripts/test-scope.py"
+  - "scripts/check-audio-pitch.js"
+---
+
+# Logik-Tests & Prüf-Architektur
+
+Wann welche Prüfung läuft, steht als Tabelle in [AGENTS.md](../../AGENTS.md) („Nach Änderungen“). Hier geht es darum, wie das System gebaut ist.
+
+## Aufbau
+
+- **Einstieg [scripts/run-tests.js](../../scripts/run-tests.js):** lädt die App einmal in eine Node-`vm`-Sandbox (`scripts/tests/lib/sandbox.js`, DOM-/Storage-Stubs) und enthält die Bestandstests (`runTest`/`runAsyncTest` unter `suite("…")`). Danach lädt er jede `scripts/tests/*.test.js`. Nur Node-Bordmittel, kein npm.
+- **Suite-Katalog [scripts/tests/lib/suites.js](../../scripts/tests/lib/suites.js):** die einzige Liste der Suiten mit den Quelldateien, die sie absichern (`files`). Daraus leitet `scripts/test-scope.py` die passenden Suiten ab. Der Wächter „Testabdeckung“ meldet App-Dateien aus index.html ohne Suite. Unbekannte Suite-Namen brechen den Runner ab.
+- **Neue Suite-Datei:**
+  ```js
+  "use strict";
+  module.exports = (t) => {
+    const { assert, sb, getLex } = t;
+    t.suite("name");
+    t.test("Beschreibung", { tier: "standard" }, (ctx) => { /* … */ });
+  };
+  ```
+  Optionen: `tier` (`fast` | `standard` | `deep`), `isolate` (Standard `true`), `realTime` (echte statt eingefrorene Uhr), `lex: ["letVariable"]` (zusätzlich zu sichernde `let`-Globals) und `timeoutMs` (für asynchrone Tests).
+- **`ctx`:**
+  - `rng` ist pro Test aus `--seed` und Testname geseedet (`int`, `pick`, `shuffle`); `Math.random` ist ebenfalls geseedet.
+  - `clock` ist eingefroren (`now`, `set`, `advance`).
+  - `iterations({ fast, standard, deep })` liefert die Wiederholungszahl je Tier.
+  - `useFakeTimers()` bietet `advance`, `runAll`, `pending` und `pendingDelays`.
+  - `dom()` liefert `el(id)` und `els` für DOM-Stubs.
+  - `resetAppState()` setzt Profil, Settings und Generator-Gedächtnis zurück.
+  - `isolate(fn)` entspricht `withIsolatedState`.
+- **Isolation:** Nach jedem modernen Test werden zurückgesetzt: Sandbox-Globals (auch überschriebene Funktionen wie `sb.showUndoToast = …`), eigene Eigenschaften von `window`/`document`, Storage, Audio-Engine und die `lex`-Variablen. Ausnahme: `const`-Bindungen (z. B. `_welcomeOnboardingState`) lassen sich nicht neu zuweisen, ihre Felder also im Test selbst sichern.
+- **Sandbox-Fallen:**
+  - `const`/`let`-Globals sind nur über `getLex("name")` erreichbar.
+  - Arrays aus der vm vor `deepStrictEqual` kopieren (`[...x]`, Realm).
+  - Ohne AudioContext kehren die Klangmethoden früh zurück. Timer, `playbackId` und `stopPlayback` laufen aber echt; Wiedergabe deshalb mit `scripts/tests/lib/audio-spy.js` prüfen.
+- **Hilfen in `scripts/tests/lib/`:**
+  - `invariants.js`: Werte-Scan auf NaN/undefined und Tonnamen.
+  - `svg.js`: `checkMarkup`, wohlgeformtes SVG ohne NaN.
+  - `css.js`: CSS-Parser und Kontrast.
+  - `audio-spy.js`.
+
+## Tiers & Laufzeiten (Stand Dez. 2026)
+
+| Tier | Inhalt | Laufzeit |
+|---|---|---|
+| `fast` | statische Wächter (CSS, i18n, Wissen, Architektur) + Kern-Invarianten | ~1 s |
+| `standard` | + alle Logik-Tests, Fuzzing mit 15–20 Läufen je Modus | ~4 s |
+| `deep` | + Fuzzing ×100 und Kindprozess-Läufe: jede Suite allein (Unabhängigkeit), Zeitzonen-Matrix, Tuner-Sweeps (`scripts/check-audio-pitch.js`) | ~20 s |
+
+- Die Zeitzone ist fest `Europe/Berlin`. Der Runner setzt `TZ` beim Start auf `LAUSCHER_TEST_TZ`, eine andere Zone also über diese Variable wählen, nicht über `TZ`.
+- Fehler geben den Befehl zum gezielten Wiederholen aus (`--seed`, `--suite`, `--filter`). Ein Fehler, der nur unter einem anderen Seed auftritt, ist echt: beheben, nicht den Seed festnageln.
+
+## Allowlists (bewusste Ausnahmen, immer mit Begründung)
+
+Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nicht stumm ignoriert. Jeder Wächter meldet auch **veraltete** Einträge, die nicht mehr nötig sind. Die Listen stehen am Dateianfang:
+
+- `guards-css.test.js`: `COLOR_MIX_FALLBACK_ALLOWLIST`, `FONT_FAMILY_JS_ALLOWLIST`, `CONTRAST_ALLOWLIST`
+- `guards-architecture.test.js`: `BACKGROUND_STOP_ALLOWLIST`, `DEAD_POPOVER_ID_ALLOWLIST`, `UTC_DAY_ALLOWLIST` (`/ 86400000` nur für bewusste UTC-Tageszählung)
+- `deep.test.js`: `TZ_KNOWN_FAILURES` (zeitzonenabhängige Bestandstests)
+
+## check-project.py & test-scope.py
+
+- `check-project.py` startet die Logik-Tests als `run-tests.js --tier=<tier> --quiet`. Mit `--no-tests` laufen trotzdem die statischen Wächter (`--tier=fast --suite=guards`, < 1 s), denn sie fangen genau die Fehler reiner CSS- und Textänderungen.
+- `test-scope.py [--base main] [Pfade…]` ordnet den Diff (Commits seit der Basis, geänderte und neue Dateien) über den Suite-Katalog zu. Es gibt aus, was während der Arbeit, vor dem Commit und nur vor einem Release laufen sollte, einschließlich Audio-Audit, wenn sich Audio-Dateien seit dem letzten Tag geändert haben.

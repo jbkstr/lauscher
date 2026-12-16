@@ -454,7 +454,9 @@ function sanitizeHomeworkPayload(raw) {
 
   const out = { mode, level };
 
-  const title = String(raw.title || "").trim().slice(0, 32);
+  // Auf 32 UTF-16-Einheiten kürzen, ohne ein Emoji zu halbieren (Mix-Titel dürfen 36 lang sein; ein halbes
+  // Ersatzzeichen-Paar würde im geteilten Link zu „�“)
+  const title = String(raw.title || "").trim().slice(0, 32).replace(/[\uD800-\uDBFF]$/, "").trim();
   if (title) out.title = title;
 
   const bpm = parseInt(raw.bpm, 10);

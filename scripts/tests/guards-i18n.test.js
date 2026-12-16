@@ -1,0 +1,292 @@
+// i18n-Wächter (statisch, Tier „fast“): Platzhalter-Parität über alle 10 Sprachen und kaputte Template-Strings.
+//  • Quellen i18n/*.js: Jede Übersetzung hat genau die Platzhalter ({n}, {name} …) ihrer Referenz
+//    (deutscher Schlüssel bei registerColocatedPhrases, sonst de bzw. en desselben Eintrags).
+//  • Keine Reste wie „undefined“, „NaN“, „${…}“ oder „{{…}}“ in Übersetzungen.
+//  • tf(de, en, vars) im Code: de und en tragen dieselben Platzhalter, und vars liefert jeden davon
+//    (tf ersetzt fehlende Variablen stillschweigend durch "" – der Text wäre dann lückenhaft).
+//  • tr(de, en) enthält keine Platzhalter (sie würden wörtlich angezeigt) – dafür gibt es tf().
+// Die Prüfung der Schlüssel-Vollständigkeit macht check-project.py; hier geht es um den Inhalt.
+"use strict";
+
+const LANGS = ["de", "en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
+// Exakt die Platzhalter-Syntax von tf() (i18n.js)
+const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)\}/g;
+const SUSPICIOUS_RE = /\bundefined\b|\bNaN\b|\$\{|\{\{|\}\}/;
+
+const placeholderKey = (s) => [...new Set([...String(s).matchAll(PLACEHOLDER_RE)].map(m => m[1]))].sort().join(",");
+const isLangMap = (o) => o && typeof o === "object" && !Array.isArray(o) && Object.keys(o).filter(k => LANGS.includes(k)).length >= 3;
+
+function collectLeaves(value, prefix, out) {
+  if (typeof value === "string") out[prefix] = value;
+  else if (value && typeof value === "object") for (const k of Object.keys(value)) collectLeaves(value[k], prefix ? `${prefix}.${k}` : k, out);
+  return out;
+}
+
+// Läuft über eine beliebige Datenstruktur, findet Sprach-Maps und vergleicht deren Texte mit der Referenz.
+function scanTranslations(entries) {
+  const issues = [];
+  let maps = 0, strings = 0, withPlaceholders = 0;
+  const visit = (node, where, phraseKey) => {
+    if (isLangMap(node)) {
+      maps++;
+      const perLang = {};
+      for (const l of LANGS) if (node[l] != null) perLang[l] = collectLeaves(node[l], "", {});
+      const reference = phraseKey != null ? { "": phraseKey } : (perLang.de || perLang.en || null);
+      for (const l of Object.keys(perLang)) {
+        for (const [p, s] of Object.entries(perLang[l])) {
+          strings++;
+          const at = `${where} [${l}${p ? "." + p : ""}]`;
+          if (SUSPICIOUS_RE.test(s)) issues.push(`${at} verdächtiger Inhalt: ${s.slice(0, 80)}`);
+          const ref = reference && reference[p];
+          if (ref == null) continue;
+          const want = placeholderKey(ref);
+          const got = placeholderKey(s);
+          if (want) withPlaceholders++;
+          if (want !== got) issues.push(`${at} Platzhalter {${got}} statt {${want}}: ${s.slice(0, 80)}`);
+        }
+      }
+      return;
+    }
+    if (Array.isArray(node)) node.forEach((x, i) => visit(x, `${where}[${i}]`));
+    else if (node && typeof node === "object") for (const k of Object.keys(node)) visit(node[k], `${where}.${k}`);
+  };
+  for (const e of entries) {
+    if (e.kind === "phrases") for (const k of Object.keys(e.data)) visit(e.data[k], `${e.rel} ${JSON.stringify(k).slice(0, 60)}`, k);
+    else visit(e.data, `${e.rel} ${e.kind}`);
+  }
+  return { issues, maps, strings, withPlaceholders };
+}
+
+// ── Mini-Lexer für tr()/tf()-Aufrufe mit String-Literalen ────────────────────────────────────────────────────
+function readStringLiteral(src, i) {
+  const q = src[i];
+  if (q !== '"' && q !== "'" && q !== "`") return null;
+  let out = "";
+  let j = i + 1;
+  while (j < src.length) {
+    const c = src[j];
+    if (c === "\\") {
+      const n = src[j + 1];
+      if (n === "u") { out += String.fromCharCode(parseInt(src.substr(j + 2, 4), 16)); j += 6; continue; }
+      out += n === "n" ? "\n" : n;
+      j += 2;
+      continue;
+    }
+    if (q === "`" && c === "$" && src[j + 1] === "{") return { dynamic: true, end: j };
+    if (c === q) return { value: out, end: j + 1 };
+    out += c;
+    j++;
+  }
+  return null;
+}
+const skipWs = (src, i) => { while (i < src.length && /\s/.test(src[i])) i++; return i; };
+
+function readBalanced(src, i) {
+  let depth = 0;
+  let j = i;
+  while (j < src.length) {
+    const c = src[j];
+    if (c === '"' || c === "'" || c === "`") {
+      const s = readStringLiteral(src, j);
+      if (s && !s.dynamic) { j = s.end; continue; }
+      let k = j + 1;
+      while (k < src.length && src[k] !== c) { if (src[k] === "\\") k++; k++; }
+      j = k + 1;
+      continue;
+    }
+    if (c === "{" || c === "(" || c === "[") depth++;
+    if (c === "}" || c === ")" || c === "]") { depth--; if (depth === 0) return { text: src.slice(i, j + 1), end: j + 1 }; }
+    j++;
+  }
+  return null;
+}
+
+function objectLiteralKeys(text) {
+  const inner = text.slice(1, -1);
+  const parts = [];
+  let depth = 0, cur = "";
+  for (let i = 0; i < inner.length; i++) {
+    const c = inner[i];
+    if (c === '"' || c === "'" || c === "`") {
+      const s = readStringLiteral(inner, i);
+      if (s && !s.dynamic) { cur += inner.slice(i, s.end); i = s.end - 1; continue; }
+    }
+    if ("{([".includes(c)) depth++;
+    if ("})]".includes(c)) depth--;
+    if (c === "," && depth === 0) { parts.push(cur); cur = ""; continue; }
+    cur += c;
+  }
+  if (cur.trim()) parts.push(cur);
+  const keys = [];
+  let spread = false;
+  for (const p of parts) {
+    const t = p.trim();
+    if (t.startsWith("...")) { spread = true; continue; }
+    const m = /^["']?([A-Za-z0-9_$]+)["']?\s*(?::|$|\()/.exec(t);
+    if (m) keys.push(m[1]);
+  }
+  return { keys, spread };
+}
+
+function scanTrTfCalls(rel, src) {
+  const issues = [];
+  let tfCalls = 0, trCalls = 0;
+  const lineStarts = [0];
+  for (let i = src.indexOf("\n"); i !== -1; i = src.indexOf("\n", i + 1)) lineStarts.push(i + 1);
+  const lineOf = (idx) => {
+    let lo = 0, hi = lineStarts.length - 1;
+    while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (lineStarts[mid] <= idx) lo = mid; else hi = mid - 1; }
+    return lo + 1;
+  };
+  for (const fn of ["tf", "tr"]) {
+    const re = new RegExp(`(?<![\\w$.])${fn}\\s*\\(`, "g");
+    let m;
+    while ((m = re.exec(src))) {
+      let i = skipWs(src, m.index + m[0].length);
+      const a = readStringLiteral(src, i);
+      if (!a || a.dynamic) continue;
+      i = skipWs(src, a.end);
+      if (src[i] !== ",") continue;
+      i = skipWs(src, i + 1);
+      const b = readStringLiteral(src, i);
+      if (!b || b.dynamic) continue;
+      const pa = placeholderKey(a.value);
+      const pb = placeholderKey(b.value);
+      const at = `${rel}:${lineOf(m.index)}`;
+      if (fn === "tr") {
+        trCalls++;
+        if (pa || pb) issues.push(`${at} tr() mit Platzhaltern {${pa || pb}} – würde wörtlich erscheinen, tf() nutzen`);
+        continue;
+      }
+      tfCalls++;
+      if (pa !== pb) issues.push(`${at} tf(): de {${pa}} ≠ en {${pb}}`);
+      i = skipWs(src, b.end);
+      const needed = [...new Set((pa + "," + pb).split(",").filter(Boolean))];
+      if (src[i] === ",") {
+        i = skipWs(src, i + 1);
+        if (src[i] === "{") {
+          const o = readBalanced(src, i);
+          if (o) {
+            const { keys, spread } = objectLiteralKeys(o.text);
+            const missing = needed.filter(k => !keys.includes(k));
+            if (missing.length && !spread) issues.push(`${at} tf(): vars ohne {${missing.join(",")}}`);
+          }
+        }
+      } else if (src[i] === ")" && needed.length) {
+        issues.push(`${at} tf() ohne vars, obwohl der Text {${needed.join(",")}} enthält`);
+      }
+    }
+  }
+  return { issues, tfCalls, trCalls };
+}
+
+module.exports = (t) => {
+  const { assert, fs, path, vm, ROOT } = t;
+
+  function loadI18nSources() {
+    const dir = path.join(ROOT, "i18n");
+    const entries = [];
+    for (const file of fs.readdirSync(dir).filter(f => f.endsWith(".js")).sort()) {
+      const rel = `i18n/${file}`;
+      const src = fs.readFileSync(path.join(dir, file), "utf8");
+      const ctx = { console };
+      const capture = (kind) => (data) => entries.push({ rel, kind, data });
+      ctx.registerColocatedStatic = capture("static");
+      ctx.registerColocatedPhrases = capture("phrases");
+      ctx.registerColocatedQuotes = capture("quotes");
+      ctx.registerColocatedTables = capture("tables");
+      vm.createContext(ctx);
+      vm.runInContext(src, ctx, { filename: rel });
+      for (const m of src.matchAll(/^const ([A-Z][A-Z0-9_]*)\s*=/gm)) {
+        entries.push({ rel, kind: `const ${m[1]}`, data: vm.runInContext(m[1], ctx) });
+      }
+    }
+    return entries;
+  }
+
+  const codeFiles = () => ["app.js", "audio.js", "knowledge.js", "i18n.js"]
+    .concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).sort().map(f => `js/${f}`));
+
+  t.suite("guards-i18n");
+
+  t.test("Wächter-Selbsttest: Platzhalter-Fehler und verdächtige Reste werden erkannt", { tier: "fast", isolate: false }, () => {
+    const sample = [
+      { rel: "probe", kind: "static", data: { k: { de: "Schritt {n} von {total}", en: "Step {n} of {total}", fr: "Étape {n} sur {totl}", es: "Paso {n}", it: "Passo {n} di {total}" } } },
+      { rel: "probe", kind: "phrases", data: { "Noch {n} Min.": { fr: "Encore {n} min", es: "Quedan undefined min", it: "Ancora {m} min" } } },
+    ];
+    const res = scanTranslations(sample);
+    assert.strictEqual(res.issues.length, 5, res.issues.join("\n"));
+    assert.ok(res.issues.some(x => /\[fr\].*\{n,totl\}/.test(x)), "Tippfehler im Platzhalter nicht erkannt");
+    assert.ok(res.issues.some(x => /\[es\].*verdächtig/.test(x)), "„undefined“ nicht erkannt");
+    const code = [
+      'tf("Noch {n} Min.", "{n} min left", { n: 3 });',
+      'tf("Stufe {level}", "Level {lvl}", { level: 1, lvl: 1 });',
+      'tf("Hallo {name}", "Hi {name}", { user: "x" });',
+      'tf("Hallo {name}", "Hi {name}", { ...vars });',
+      'tr("Noch {n}", "{n} left");',
+      'tf(`Dyn ${x}`, "y");',
+    ].join("\n");
+    const calls = scanTrTfCalls("probe.js", code);
+    assert.strictEqual(calls.tfCalls, 4);
+    assert.deepStrictEqual(calls.issues.map(x => x.replace(/^probe\.js:(\d+).*$/, "$1")).sort(), ["2", "3", "5"], calls.issues.join("\n"));
+  });
+
+  t.test("Übersetzungen: Platzhalter-Parität über alle 10 Sprachen, keine kaputten Reste", { tier: "fast", isolate: false }, () => {
+    const entries = loadI18nSources();
+    assert.ok(entries.some(e => e.kind === "phrases") && entries.some(e => e.kind === "static"), "i18n-Quellen nicht geladen");
+    const res = scanTranslations(entries);
+    assert.ok(res.maps > 3000, `zu wenige Sprach-Einträge erkannt (${res.maps})`);
+    assert.ok(res.withPlaceholders > 500, `zu wenige Texte mit Platzhaltern (${res.withPlaceholders}) – Scanner kaputt?`);
+    assert.deepStrictEqual(res.issues, [], "Übersetzungsfehler:\n  " + res.issues.slice(0, 40).join("\n  "));
+  });
+
+  t.test("Code: tf()-Platzhalter de = en und vollständig versorgt, tr() ohne Platzhalter", { tier: "fast", isolate: false }, () => {
+    const issues = [];
+    let tfCalls = 0, trCalls = 0;
+    for (const rel of codeFiles()) {
+      const res = scanTrTfCalls(rel, fs.readFileSync(path.join(ROOT, rel), "utf8"));
+      issues.push(...res.issues);
+      tfCalls += res.tfCalls;
+      trCalls += res.trCalls;
+    }
+    assert.ok(tfCalls > 300 && trCalls > 1000, `zu wenige Aufrufe erkannt (tf ${tfCalls}, tr ${trCalls})`);
+    assert.deepStrictEqual(issues, [], "tr()/tf()-Probleme:\n  " + issues.join("\n  "));
+  });
+
+  t.test("Kompilierte Sprachpakete (i18n/dist) tragen dieselben Platzhalter wie die Quellen", { tier: "standard", isolate: false }, () => {
+    // Fängt einen vergessenen build-i18n.py-Lauf nach einer Platzhalter-Korrektur ab (check-project prüft nur den Stand als Ganzes)
+    const distDir = path.join(ROOT, "i18n", "dist");
+    const files = fs.readdirSync(distDir).filter(f => /^lang-[a-z]{2}\.js$/.test(f));
+    assert.strictEqual(files.length, LANGS.length, `erwartet ${LANGS.length} Sprachpakete, gefunden ${files.length}`);
+    const packs = {};
+    for (const file of files) {
+      const lang = file.slice(5, 7);
+      const ctx = { console, window: {} };
+      ctx.registerCompiledLanguagePack = (l, p) => { if (l === lang) packs[lang] = p; };
+      vm.createContext(ctx);
+      vm.runInContext(fs.readFileSync(path.join(distDir, file), "utf8"), ctx, { filename: file });
+      assert.ok(packs[lang] && typeof packs[lang] === "object", `${file}: registerCompiledLanguagePack nicht aufgerufen`);
+    }
+    const issues = [];
+    let compared = 0;
+    const deStatic = (packs.de && packs.de.staticStrings) || {};
+    for (const [lang, pack] of Object.entries(packs)) {
+      for (const [de, text] of Object.entries(pack.phrases || {})) {
+        if (typeof text !== "string") continue;
+        compared++;
+        if (placeholderKey(de) !== placeholderKey(text)) issues.push(`lang-${lang}.js phrases ${JSON.stringify(de).slice(0, 50)} → {${placeholderKey(text)}}`);
+      }
+      if (lang === "de") continue;
+      for (const [key, text] of Object.entries(pack.staticStrings || {})) {
+        if (typeof text !== "string" || typeof deStatic[key] !== "string") continue;
+        compared++;
+        if (placeholderKey(deStatic[key]) !== placeholderKey(text)) issues.push(`lang-${lang}.js static ${key} → {${placeholderKey(text)}} statt {${placeholderKey(deStatic[key])}}`);
+      }
+    }
+    assert.ok(compared > 20000, `zu wenige Einträge verglichen (${compared})`);
+    assert.deepStrictEqual(issues, [], "Sprachpakete weichen ab (python3 scripts/build-i18n.py vergessen?):\n  " + issues.slice(0, 20).join("\n  "));
+  });
+};
+
+module.exports.scanTranslations = scanTranslations;
+module.exports.scanTrTfCalls = scanTrTfCalls;

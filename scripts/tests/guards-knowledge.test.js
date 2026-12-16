@@ -1,0 +1,230 @@
+// Wissens- & Katalog-Integrität (statisch, Tier „fast“): Datenfehler, die beim Lesen nicht auffallen, aber zu toten
+// Knöpfen, falschen Hörbeispielen oder unsichtbaren Artikeln führen.
+//  • INSTRUMENT_MODULES_DATA: Tonumfang rangeMidi plausibel (21 ≤ min < max ≤ 108), Demo-Noten lesbar, Übersetzungen
+//    ändern keine Zahlen
+//  • Artikel: KNOWLEDGE_ARTICLE_ORDER, KNOWLEDGE_ARTICLE_GROUPS und KNOWLEDGE_ARTICLES decken sich exakt
+//  • Querverweise (data-jump-ref, toolLinks, data-open-tool, „Jetzt im Gehör trainieren“) zeigen auf echte Ziele
+//  • Hörknöpfe in Wissenstexten (data-notes, data-play-freqs …) enthalten gültige Töne/Frequenzen
+"use strict";
+
+const KNOWLEDGE_LANG_FILES = ["en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
+
+module.exports = (t) => {
+  const { assert, fs, path, ROOT, getLex } = t;
+  const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+  const has = (expr) => { try { return getLex(`typeof ${expr} !== "undefined"`); } catch (_) { return false; } };
+
+  // Gültige Ziele, direkt aus dem Code gelesen (keine handgepflegte Kopie)
+  function validRefKeys() {
+    const ui = read("js/knowledge-ui.js");
+    const start = ui.indexOf("function openKnowledgeRef(");
+    const end = ui.indexOf("\nfunction ", start + 10);
+    const body = ui.slice(start, end > start ? end : undefined);
+    const keys = new Set([...body.matchAll(/refKey === "([a-z0-9-]+)"/g)].map(m => m[1]));
+    for (const k of Object.keys(getLex("INSTRUMENT_MODULES_DATA"))) keys.add(k);
+    return keys;
+  }
+  function validViewKeys() {
+    const nav = read("js/navigation.js");
+    const start = nav.indexOf("const views = {", nav.indexOf("function switchView("));
+    const block = nav.slice(start, nav.indexOf("};", start));
+    return new Set([...block.matchAll(/^\s*"?([a-z-]+)"?\s*:\s*document\.getElementById/gm)].map(m => m[1]));
+  }
+  const categoryKeys = () => new Set(Object.keys(getLex("CATEGORY_PAGE_BUILDERS")));
+
+  t.suite("guards-knowledge");
+
+  t.test("Instrumente: Tonumfang 21 ≤ min < max ≤ 108, Demos lesbar & im Klavierbereich", { tier: "fast", isolate: false }, () => {
+    const data = getLex("INSTRUMENT_MODULES_DATA");
+    const noteToMidi = getLex("noteToMidi");
+    const problems = [];
+    let items = 0, demos = 0;
+    for (const [modKey, mod] of Object.entries(data)) {
+      assert.ok(mod && typeof mod.title === "string" && mod.title.trim(), `${modKey}: Titel fehlt`);
+      for (const [i, item] of (mod.items || []).entries()) {
+        const at = `${modKey}.items[${i}] ${item.name || "?"}`;
+        if (item.rangeMidi !== undefined) {
+          items++;
+          const r = item.rangeMidi;
+          if (!Array.isArray(r) || r.length !== 2 || !r.every(Number.isInteger)) problems.push(`${at}: rangeMidi kein [min, max]-Paar (${JSON.stringify(r)})`);
+          else if (!(r[0] >= 21 && r[0] < r[1] && r[1] <= 108)) problems.push(`${at}: rangeMidi ${r[0]}–${r[1]} außerhalb 21–108 oder vertauscht`);
+        }
+        for (const [j, demo] of (item.demos || []).entries()) {
+          demos++;
+          const notes = String(demo.notes || "").split(",").map(s => s.trim()).filter(Boolean);
+          if (demo.notes !== undefined && notes.length === 0) problems.push(`${at} Demo ${j}: leere Notenliste`);
+          for (const n of notes) {
+            const midi = noteToMidi(n);
+            if (!Number.isFinite(midi)) problems.push(`${at} Demo ${j}: Ton „${n}“ nicht lesbar`);
+            else if (midi < 21 || midi > 108) problems.push(`${at} Demo ${j}: Ton ${n} (${midi}) außerhalb der Klaviatur`);
+          }
+          // dur > 0; step = Abstand in ms (0 = alle Töne zugleich, js/knowledge-ui.js data-step)
+          if (demo.dur !== undefined && !(Number.isFinite(demo.dur) && demo.dur > 0)) problems.push(`${at} Demo ${j}: dur=${demo.dur}`);
+          if (demo.step !== undefined && !(Number.isFinite(demo.step) && demo.step >= 0)) problems.push(`${at} Demo ${j}: step=${demo.step}`);
+        }
+      }
+    }
+    assert.ok(items >= 20 && demos >= 30, `zu wenige Instrumente/Demos gefunden (${items}/${demos})`);
+    assert.deepStrictEqual(problems, [], "Instrumentendaten:\n  " + problems.join("\n  "));
+  });
+
+  t.test("Instrumente: Übersetzungen behalten Tonumfang, Demos & Anzahl der Einträge", { tier: "fast", isolate: false }, () => {
+    const base = getLex("INSTRUMENT_MODULES_DATA");
+    const problems = [];
+    let compared = 0;
+    for (const lang of KNOWLEDGE_LANG_FILES) {
+      const name = `INSTRUMENT_MODULES_DATA_${lang.toUpperCase()}`;
+      if (!has(name)) continue; // nicht geladene Sprachen (lazy) prüft der Dateitest unten
+      const loc = getLex(name);
+      for (const [modKey, mod] of Object.entries(loc)) {
+        const b = base[modKey];
+        if (!b) { problems.push(`${name}.${modKey}: Modul gibt es auf Deutsch nicht`); continue; }
+        if (!Array.isArray(mod.items)) continue;
+        if (mod.items.length !== (b.items || []).length) problems.push(`${name}.${modKey}: ${mod.items.length} statt ${b.items.length} Instrumente`);
+        mod.items.forEach((it, i) => {
+          const bi = (b.items || [])[i];
+          if (!bi) return;
+          compared++;
+          if (it.rangeMidi !== undefined && JSON.stringify(it.rangeMidi) !== JSON.stringify(bi.rangeMidi)) problems.push(`${name}.${modKey}[${i}]: rangeMidi ${JSON.stringify(it.rangeMidi)} ≠ ${JSON.stringify(bi.rangeMidi)}`);
+          (it.demos || []).forEach((d, j) => {
+            const bd = (bi.demos || [])[j];
+            if (bd && d.notes !== undefined && d.notes !== bd.notes) problems.push(`${name}.${modKey}[${i}] Demo ${j}: andere Noten als Deutsch`);
+          });
+        });
+      }
+    }
+    assert.ok(compared > 0, "keine übersetzten Instrumentendaten geladen (mind. EN erwartet)");
+    assert.deepStrictEqual(problems, [], "Übersetzte Instrumentendaten weichen ab:\n  " + problems.join("\n  "));
+  });
+
+  t.test("Artikel: Reihenfolge, Gruppen und Artikelliste decken sich exakt", { tier: "fast", isolate: false }, () => {
+    const ids = getLex("KNOWLEDGE_ARTICLES").map(a => a.id);
+    assert.strictEqual(new Set(ids).size, ids.length, "doppelte Artikel-IDs");
+    const order = getLex("KNOWLEDGE_ARTICLE_ORDER");
+    assert.strictEqual(new Set(order).size, order.length, "KNOWLEDGE_ARTICLE_ORDER enthält Doppelte");
+    assert.deepStrictEqual([...order].sort(), [...ids].sort(), "KNOWLEDGE_ARTICLE_ORDER ≠ KNOWLEDGE_ARTICLES (Artikel unsichtbar oder Geister-Eintrag)");
+    const grouped = [...getLex("KNOWLEDGE_ARTICLE_GROUPS").flatMap(g => [...g.ids])]; // Kopie ins Test-Realm (deepStrictEqual vergleicht Prototypen)
+    const dupes = grouped.filter((id, i) => grouped.indexOf(id) !== i);
+    assert.deepStrictEqual(dupes, [], "Artikel in mehreren Gruppen");
+    assert.deepStrictEqual([...grouped].sort(), [...ids].sort(), "KNOWLEDGE_ARTICLE_GROUPS deckt nicht alle Artikel genau einmal ab");
+    for (const g of getLex("KNOWLEDGE_ARTICLE_GROUPS")) {
+      assert.ok(typeof g.getTitle === "function" && g.getTitle().trim(), `Gruppe ${g.key}: Titel fehlt`);
+    }
+  });
+
+  t.test("„Jetzt im Gehör trainieren“: Wissensmodule & Artikel zeigen auf echte Kategorien/Übungen", { tier: "fast", isolate: false }, () => {
+    const cats = categoryKeys();
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const refKeys = validRefKeys();
+    const articleIds = new Set(getLex("KNOWLEDGE_ARTICLES").map(a => a.id));
+    const problems = [];
+    const checkTarget = (where, target) => {
+      const cat = typeof target === "string" ? target : target && target.category;
+      if (!cats.has(cat)) problems.push(`${where}: Kategorie „${cat}“ gibt es nicht`);
+      if (target && typeof target === "object" && target.sectionId && !Object.prototype.hasOwnProperty.call(registry, target.sectionId)) {
+        problems.push(`${where}: sectionId „${target.sectionId}“ fehlt in EXERCISE_MODE_REGISTRY`);
+      }
+    };
+    for (const [key, target] of Object.entries(getLex("KNOWLEDGE_REF_TRAIN_CATEGORY"))) {
+      if (!refKeys.has(key)) problems.push(`KNOWLEDGE_REF_TRAIN_CATEGORY.${key}: kein Wissensmodul dieses Namens`);
+      checkTarget(`KNOWLEDGE_REF_TRAIN_CATEGORY.${key}`, target);
+    }
+    for (const [id, target] of Object.entries(getLex("KNOWLEDGE_ARTICLE_TRAIN_CATEGORY"))) {
+      if (!articleIds.has(id)) problems.push(`KNOWLEDGE_ARTICLE_TRAIN_CATEGORY.${id}: Artikel gibt es nicht`);
+      checkTarget(`KNOWLEDGE_ARTICLE_TRAIN_CATEGORY.${id}`, target);
+    }
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("Querverweise: data-jump-ref, data-open-tool & toolLinks zeigen auf echte Ziele (alle Sprachen)", { tier: "fast", isolate: false }, () => {
+    const refKeys = validRefKeys();
+    const views = validViewKeys();
+    assert.ok(refKeys.size >= 20 && views.size >= 20, `Ziel-Listen nicht lesbar (${refKeys.size} Module, ${views.size} Ansichten)`);
+    const files = ["knowledge.js", ...KNOWLEDGE_LANG_FILES.map(l => `knowledge-${l}.js`)]
+      .concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`))
+      .filter(rel => fs.existsSync(path.join(ROOT, rel)));
+    const problems = [];
+    let refs = 0;
+    for (const rel of files) {
+      const text = read(rel);
+      for (const m of text.matchAll(/data-jump-ref="([^"$]+)"/g)) {
+        refs++;
+        if (!refKeys.has(m[1])) problems.push(`${rel}: data-jump-ref="${m[1]}" – kein Wissensmodul`);
+      }
+      for (const m of text.matchAll(/data-open-tool="([^"$]+)"/g)) {
+        refs++;
+        if (!views.has(m[1])) problems.push(`${rel}: data-open-tool="${m[1]}" – keine Ansicht`);
+      }
+      for (const m of text.matchAll(/\{\s*type:\s*"(ref|tool)",\s*target:\s*"([^"]+)"/g)) {
+        refs++;
+        if (m[1] === "ref" && !refKeys.has(m[2])) problems.push(`${rel}: toolLinks ref „${m[2]}“ – kein Wissensmodul`);
+        if (m[1] === "tool" && !views.has(m[2])) problems.push(`${rel}: toolLinks tool „${m[2]}“ – keine Ansicht`);
+      }
+    }
+    assert.ok(refs >= 20, `zu wenige Querverweise gefunden (${refs})`);
+    assert.deepStrictEqual(problems, [], "Tote Querverweise:\n  " + problems.join("\n  "));
+  });
+
+  t.test("Hörknöpfe in Wissenstexten: Töne lesbar, Frequenzen & Halbtöne endlich (alle Sprachdateien)", { tier: "fast", isolate: false }, () => {
+    const noteToMidi = getLex("noteToMidi");
+    const files = ["knowledge.js", ...KNOWLEDGE_LANG_FILES.map(l => `knowledge-${l}.js`), "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/rhythm-wheel.js"]
+      .filter(rel => fs.existsSync(path.join(ROOT, rel)));
+    const problems = [];
+    let checked = 0;
+    const noteListAttrs = ["data-notes", "data-play-solo-note"];
+    const numberListAttrs = ["data-play-freqs", "data-wave-ratio", "data-wave-semi", "data-play-int-asc", "data-play-int-desc", "data-play-chord-offsets"];
+    const intervalKeys = new Set(Object.keys(getLex("HARMONIC_DATA").intervals));
+    // data-play-custom="name": jeder Name braucht einen Zweig im Klick-Handler (sonst bleibt der Knopf stumm)
+    const ui = read("js/knowledge-ui.js");
+    const hStart = ui.indexOf("const type = btn.dataset.playCustom;");
+    assert.ok(hStart > 0, "Handler für data-play-custom nicht gefunden");
+    const hEnd = ui.indexOf("rootEl.querySelectorAll(", hStart);
+    const customTypes = new Set([...ui.slice(hStart, hEnd).matchAll(/type === "([\w-]+)"/g)].map(m => m[1]));
+    for (const rel of files) {
+      const text = read(rel);
+      for (const attr of noteListAttrs) {
+        for (const m of text.matchAll(new RegExp(`${attr}="([^"]*)"`, "g"))) {
+          if (/\$\{/.test(m[1])) continue; // dynamisch erzeugt
+          for (const n of m[1].split(/[,\s|]+/).filter(Boolean)) {
+            checked++;
+            if (!Number.isFinite(noteToMidi(n))) problems.push(`${rel}: ${attr}="${m[1]}" – Ton „${n}“ unlesbar`);
+          }
+        }
+      }
+      for (const attr of numberListAttrs) {
+        for (const m of text.matchAll(new RegExp(`${attr}="([^"]*)"`, "g"))) {
+          if (/\$\{/.test(m[1])) continue;
+          for (const x of m[1].split(/[,\s:/|]+/).filter(Boolean)) {
+            checked++;
+            if (!Number.isFinite(Number(x))) problems.push(`${rel}: ${attr}="${m[1]}" – „${x}“ ist keine Zahl`);
+          }
+        }
+      }
+      for (const m of text.matchAll(/data-play-interval-(?:harm|mel)="([^"$]*)"/g)) {
+        checked++;
+        if (!intervalKeys.has(m[1])) problems.push(`${rel}: Intervall „${m[1]}“ fehlt in HARMONIC_DATA.intervals`);
+      }
+      for (const m of text.matchAll(/data-play-custom="([^"$]*)"/g)) {
+        checked++;
+        if (!customTypes.has(m[1])) problems.push(`${rel}: data-play-custom="${m[1]}" – kein Zweig im Klick-Handler (knowledge-ui.js)`);
+      }
+    }
+    assert.ok(checked > 100, `zu wenige Hörknopf-Werte gefunden (${checked})`);
+    assert.deepStrictEqual(problems, [], "Kaputte Hörknöpfe:\n  " + problems.join("\n  "));
+  });
+
+  t.test("Entdecker-Modus: ausgeblendete Artikel, Werkzeuge & Kategorien existieren", { tier: "fast", isolate: false }, () => {
+    const policy = getLex("EXPLORER_MODE_POLICY");
+    const articleIds = new Set(getLex("KNOWLEDGE_ARTICLES").map(a => a.id));
+    const views = validViewKeys();
+    const cats = categoryKeys();
+    const refKeys = validRefKeys();
+    const problems = [];
+    for (const id of policy.hiddenKnowledgeArticles || []) if (!articleIds.has(id)) problems.push(`hiddenKnowledgeArticles: „${id}“ gibt es nicht`);
+    for (const tool of policy.hiddenTools || []) if (!views.has(tool)) problems.push(`hiddenTools: „${tool}“ ist keine Ansicht`);
+    for (const c of policy.hiddenCategories || []) if (!cats.has(c)) problems.push(`hiddenCategories: „${c}“ gibt es nicht`);
+    for (const r of policy.hiddenKnowledgeRefs || []) if (!refKeys.has(r)) problems.push(`hiddenKnowledgeRefs: „${r}“ gibt es nicht`);
+    for (const c of Object.keys(policy.allowedSections || {})) if (!cats.has(c)) problems.push(`allowedSections: Kategorie „${c}“ gibt es nicht`);
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+};
