@@ -8,6 +8,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Custom themes keep text readable automatically. Secondary, status and accent text that would be too faint on your colors is darkened or lightened just enough, while fills keep the colors you picked. Button text now picks black or white by real contrast, and the color designer shows how readable your main, secondary and status text is.
 - The "cancel exam" prompt is announced by screen readers, moves keyboard focus to "Continue exam" and returns it when closed. Escape closes it. Tutorial steps now read only the new text instead of the whole card.
 - Keyboard and screen reader support for exercise option pills, tabs and filters: pills announce whether their panel is open and Escape closes it, tabs in Knowledge, Fretboard, Keyboard and Mixer switch with the arrow keys, and filters and toggles announce the current choice. Individual beats and notes in rhythm and melody dictation can be replayed with Enter or Space.
+- A leaner stylesheet: about 1,500 lines of unused styles were removed, so the app has less to load on phones. Nothing changes visually.
 
 **Fixed**
 - With distance help switched on, the mini keyboard or fretboard on the exercise stage no longer overflows in flat landscape windows after the stage changes state. On browsers without container queries (Safari 15.4–15.x), the warm-up stage now compacts in landscape instead of overflowing.

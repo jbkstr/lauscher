@@ -96,7 +96,6 @@ CURATED_TEXT_PAIRS = [
     ("--raccoon-dark", "--peach", AA_NORMAL, "Grundtext auf Pfirsich-Kachel"),
     ("--raccoon-dark", "--lilac", AA_NORMAL, "Grundtext auf Flieder-Kachel"),
     ("--raccoon-dark", "--mute-bg", AA_NORMAL, "Grundtext auf Stumm-Fläche"),
-    ("--piano-key-inactive-text", "--piano-key-inactive-bg", AA_NORMAL, "Klaviatur: inaktive Taste"),
     ("--piano-white-active-ink", "--piano-white-active-bg", AA_NORMAL, "Klaviatur: aktive weiße Taste"),
     ("--piano-black-solfege-ink", "--piano-black-solfege-bg", AA_NORMAL, "Klaviatur: Solfège auf schwarzer Taste"),
     ("--key-wrong-ink", "--key-wrong-bg", AA_NORMAL, "Klaviatur: falsche Taste"),
