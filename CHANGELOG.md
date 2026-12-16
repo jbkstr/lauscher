@@ -2,16 +2,16 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.48.0-beta (Build 66) – 2026-12-16
+
+**Added**
+- Choose Focus, Natural or Warm piano tone independently of room reverb and compare them with the same short phrase. New profiles start with Focus and 6% piano reverb. Existing profiles keep their piano tone and individual reverb settings.
 
 **Changed**
 - Improved contrast for practice feedback, diagrams, controls and scores across themes. Sharpened the wave display and miniature staves (including vector treble and bass clefs), refined keyboard shadows and added a tapered ink finish to the first success ring. Reduced motion now also covers notation shifts and rhythm wheel pulses.
 - Aligned the wordmark on the standalone legal pages with Lauscher Display, softened vertical table gridlines in legal documents and normalized unit spacing in rhythm tap feedback.
 - Tapered the long interval arcs in tutorial diagrams to match the hand-drawn ink style and added a subtle musical final barline to 100% completed learning paths.
 - Added an OpenType tabular-numerals (`tnum`) feature to Lauscher Sans so `tabular-nums` readouts like the metronome BPM keep constant digit widths and balanced spacing around `1`.
-
-**Added**
-- Choose Focus, Natural or Warm piano tone independently of room reverb and compare them with the same short phrase. New profiles start with Focus and 6% piano reverb. Existing profiles keep their piano tone and individual reverb settings.
 
 **Fixed**
 - Prevented the compact exercise stage card from clipping the mascot sticker on cadences and switched recent milestones to single-column rows on narrow screens so long titles no longer wrap awkwardly.

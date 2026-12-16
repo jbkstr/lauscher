@@ -11,7 +11,7 @@
  */
 "use strict";
 const LAUSCHER_VERSION = {
-  name: "0.47.0-beta",
-  build: 65,
-  date: "2026-12-15"
+  name: "0.48.0-beta",
+  build: 66,
+  date: "2026-12-16"
 };
