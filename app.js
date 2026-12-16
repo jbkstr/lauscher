@@ -294,7 +294,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Konto-Steuerung: Profil, Übe-Mixe, Notation & Backup
   document.getElementById("profileNameInput")?.addEventListener("input", (e) => {
-    state.profile.name = String(e.target.value || "").trim().slice(0, 24);
+    state.profile.name = truncateUserText(e.target.value || "", 24);
     saveUserProfile(state.profile);
     const titleEl = document.getElementById("spaceGreetingTitle");
     if (titleEl) {
@@ -326,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("customThemeNameInput")?.addEventListener("input", (e) => {
-    state.customThemeEditor.name = String(e.target.value || "").slice(0, 28);
+    state.customThemeEditor.name = truncateUserText(e.target.value || "", 28, { trim: false });
     renderCustomThemeMiniPreview();
   });
 
