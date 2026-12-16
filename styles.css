@@ -10991,6 +10991,95 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   border-radius: 999px;
 }
 
+/* Lesbarkeit im Farb-Editor (eigene Themes): Kontrast je Schriftart */
+.theme-contrast-report:empty {
+  display: none;
+}
+
+.theme-contrast-report {
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  padding: 0.6rem 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.theme-contrast-head {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+}
+
+.theme-contrast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.theme-contrast-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--raccoon-dark);
+}
+
+.theme-contrast-item::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  align-self: center;
+  background: var(--status-ok);
+}
+
+.theme-contrast-item.is-adjusted::before {
+  background: var(--raccoon-mid);
+}
+
+.theme-contrast-item.is-low::before {
+  background: var(--status-err);
+}
+
+.theme-contrast-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.theme-contrast-ratio {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.theme-contrast-state {
+  flex: 0 0 auto;
+  min-width: 6.5em;
+  text-align: end;
+  font-weight: 600;
+  color: var(--status-ok-text);
+}
+
+.theme-contrast-item.is-adjusted .theme-contrast-state {
+  color: var(--raccoon-mid);
+}
+
+.theme-contrast-item.is-low .theme-contrast-state {
+  color: var(--status-err-text);
+}
+
+.theme-contrast-note {
+  margin: 0.1rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--raccoon-mid);
+}
+
 .cp-live-check {
   display: inline-flex;
   align-items: center;

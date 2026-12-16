@@ -32,6 +32,7 @@ Die Liste der Speicher-Schlüssel und die Grundregeln (try/catch, Migration, lok
 
 - Einzige Quelle ist `profile.customThemes` (Grundfarben). `lauschebaer_custom_themes_v1` ist nur ein abgeleiteter Darstellungs-Cache (`cssVars`, `isDark`, `metaBg`) für das Inline-Skript im `<head>` und wird beim Laden nicht gelesen (nur von der Migration aus Schema 1).
 - Das `<head>`-Skript und `applyCustomThemeCssVars` übernehmen nur Werte, die `isSafeCustomThemeCssVar` erlaubt – beide Regex-Sätze gleich halten (ein Logik-Test vergleicht sie).
+- **Kontrastschutz:** `buildDerivedCustomThemeVars` lässt gewählte Farben als Fläche/Icon unverändert, schiebt aber abgeleitete Schrift-Tokens (`--status-*-text`, Neben-/Akzentschrift, `--icon-ink`, `--key-wrong-ink`) per `ensureReadableOn(fg, bgs, 4.5)` Richtung Schwarz/Weiß; Knopf-Tinten über `pickReadableInk`. Neue abgeleitete Schrift-Tokens genauso schützen und in den Logik-Test „Eigene Themes mit Kontrastschutz“ (scripts/tests/profile.test.js) aufnehmen. Der Farb-Editor zeigt das Ergebnis aus `contrastReport` in `#customThemeContrastReport`.
 
 ## Übungsstand (`profile.practice`)
 
