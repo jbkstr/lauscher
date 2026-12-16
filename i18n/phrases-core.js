@@ -6484,16 +6484,6 @@ registerColocatedPhrases({
     tr: "Metronom",
     ar: "المترونوم"
   },
-  "{bpm} BPM • {n} Zählzeiten": {
-    fr: "{bpm} BPM • {n} temps",
-    es: "{bpm} BPM • {n} tiempos",
-    it: "{bpm} BPM • {n} battiti",
-    pl: "{bpm} BPM • {n} miar",
-    uk: "{bpm} BPM • {n} доль",
-    ur: "{bpm} BPM • {n} بیٹس",
-    tr: "{bpm} BPM • {n} vuruş",
-    ar: "{bpm} BPM • {n} نبضات"
-  },
   "▶ Metronom starten": {
     fr: "▶ Lancer le métronome",
     es: "▶ Iniciar el metrónomo",

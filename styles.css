@@ -14249,7 +14249,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 100px;
+  /* Platz für drei Ziffern, damit „BPM“ daneben beim Ziehen nicht springt */
+  min-width: max(100px, calc(1.9em + 1.44rem + 3px));
   height: 58px;
   text-align: center;
   background-color: var(--surface-warm);
@@ -14267,6 +14268,8 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .metro-bpm-trigger .metro-bpm-digits {
   display: block;
   line-height: 1;
+  /* Proportionale Ziffern: die optische Mitte gleicht js/metronome.js (alignMetronomeBpmDigitsInk) per Tintenmessung aus */
+  font-variant-numeric: proportional-nums;
 }
 
 .metro-bpm-trigger:focus-visible {
@@ -15055,9 +15058,14 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   .metro-bpm-input {
     font-size: 2.3rem;
   }
-  .metro-bpm-trigger,
   .metro-bpm-input {
     min-width: 86px;
+  }
+  .metro-bpm-trigger {
+    min-width: max(86px, calc(1.9em + 1.16rem + 3px));
+  }
+  .metro-bpm-trigger,
+  .metro-bpm-input {
     height: 50px;
     padding: 0 0.58rem;
   }

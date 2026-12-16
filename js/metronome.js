@@ -393,13 +393,69 @@ function closeMetronomeBpmEditor(commit = true) {
   }
 }
 
+// Lauscher Sans hat feste Ziffernbreiten: Die „1“ steht links mit viel mehr Leerraum als rechts,
+// darum wirkt die BPM-Zahl in ihrer Kachel nach rechts verrutscht. Wir messen die echte Tinte
+// per Canvas und schieben die Ziffern um die halbe Differenz zurück (in em, damit es bei
+// kleineren Schriftgrößen mitskaliert). Ergebnis je Zahl & Schnitt zwischengespeichert.
+const _metroBpmInkShiftCache = new Map();
+let _metroBpmInkCanvasCtx = null;
+let _metroBpmInkFontWaitArmed = false;
+
+function getMetronomeBpmInkShiftEm(text, computedStyle) {
+  const weight = computedStyle?.fontWeight || "900";
+  const cacheKey = `${weight}|${text}`;
+  if (_metroBpmInkShiftCache.has(cacheKey)) return _metroBpmInkShiftCache.get(cacheKey);
+  const refSizePx = 100;
+  const fontSpec = `${weight} ${refSizePx}px "Lauscher Sans"`;
+  if (document.fonts?.check && !document.fonts.check(fontSpec, text)) return null;
+  try {
+    if (!_metroBpmInkCanvasCtx) _metroBpmInkCanvasCtx = document.createElement("canvas").getContext("2d");
+    const ctx = _metroBpmInkCanvasCtx;
+    if (!ctx) return null;
+    ctx.font = fontSpec;
+    ctx.textAlign = "left";
+    const m = ctx.measureText(text);
+    if (!Number.isFinite(m.actualBoundingBoxLeft) || !Number.isFinite(m.actualBoundingBoxRight)) return null;
+    const leftGap = -m.actualBoundingBoxLeft;
+    const rightGap = m.width - m.actualBoundingBoxRight;
+    const shiftEm = (rightGap - leftGap) / 2 / refSizePx;
+    const safeShift = Math.abs(shiftEm) < 0.2 ? shiftEm : 0;
+    _metroBpmInkShiftCache.set(cacheKey, safeShift);
+    return safeShift;
+  } catch (_) {
+    return null;
+  }
+}
+
+function alignMetronomeBpmDigitsInk(digitsEl) {
+  if (!digitsEl) return;
+  const text = String(digitsEl.textContent || "").trim();
+  const style = typeof getComputedStyle === "function" ? getComputedStyle(digitsEl) : null;
+  const shiftEm = text ? getMetronomeBpmInkShiftEm(text, style) : 0;
+  if (shiftEm === null) {
+    // Schrift noch nicht geladen: nach dem Laden einmal neu ausrichten
+    if (!_metroBpmInkFontWaitArmed && document.fonts?.ready) {
+      _metroBpmInkFontWaitArmed = true;
+      document.fonts.ready.then(() => {
+        _metroBpmInkFontWaitArmed = false;
+        alignMetronomeBpmDigitsInk(document.querySelector("#metroBpmValue .metro-bpm-digits"));
+      }).catch(() => { _metroBpmInkFontWaitArmed = false; });
+    }
+    digitsEl.style.transform = "";
+    return;
+  }
+  digitsEl.style.transform = Math.abs(shiftEm) > 0.001 ? `translateX(${shiftEm.toFixed(4)}em)` : "";
+}
+
 function renderMetronomeBpmUI() {
   const bpm = clampMetronomeBpm(state.metronome?.bpm);
   const valEl = document.getElementById("metroBpmValue");
   if (valEl) {
     const digitsEl = valEl.querySelector?.(".metro-bpm-digits");
-    if (digitsEl) digitsEl.textContent = String(bpm);
-    else valEl.textContent = String(bpm);
+    if (digitsEl) {
+      digitsEl.textContent = String(bpm);
+      alignMetronomeBpmDigitsInk(digitsEl);
+    } else valEl.textContent = String(bpm);
   }
   const inputEl = document.getElementById("metroBpmInput");
   if (inputEl && document?.activeElement !== inputEl) {

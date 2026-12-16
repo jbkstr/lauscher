@@ -679,10 +679,8 @@ class AppState {
       const metro = this.metronome || {};
       const beatLen = Array.isArray(metro.beats) ? metro.beats.length : 4;
       mainTitle.textContent = tr("Metronom", "Metronome");
-      el.textContent = tf("{bpm} BPM • {n} Zählzeiten", "{bpm} BPM • {n} Beats", {
-        bpm: metro.bpm || METRONOME_DEFAULT_BPM,
-        n: beatLen
-      });
+      // Das Tempo steht groß direkt darunter in der Kopfkarte – im Header nur die Zählzeiten
+      el.textContent = tf("{n} Zählzeiten", "{n} beats", { n: beatLen });
     } else if (this.currentView === "tuner") {
       mainTitle.textContent = tr("Tuner", "Tuner");
       const tp = typeof getTunerPrefs === "function" ? getTunerPrefs() : null;
