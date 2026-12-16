@@ -3460,16 +3460,18 @@ button.practice-cal-day {
   border-color: var(--status-err);
 }
 
+/* Scharfe Lösch-Bestätigung: kräftige Fehlerfarbe (--status-err-text) + passende Tinte, ≥ 4,5:1 in allen Themes
+   (gleiches Muster wie .exam-history-confirm-danger-btn; Weiß auf --status-err reicht nicht) */
 .account-btn-danger.is-confirm-armed {
-  background-color: var(--status-err);
-  border-color: var(--status-err);
-  color: #FFFFFF;
+  background-color: var(--status-err-text);
+  border-color: var(--status-err-text);
+  color: var(--on-error-accent, var(--on-strong-accent));
 }
 @media (hover: hover) {
   .account-btn-danger.is-confirm-armed:hover {
-    background-color: var(--status-err);
-    border-color: var(--status-err);
-    color: #FFFFFF;
+    background-color: var(--status-err-text);
+    border-color: var(--status-err-text);
+    color: var(--on-error-accent, var(--on-strong-accent));
   }
 }
 
@@ -3525,12 +3527,12 @@ button.practice-cal-day {
 
 .account-status-msg.is-error {
   color: var(--status-err-text);
-  background-color: var(--mute-bg);
+  background-color: rgba(217, 107, 107, 0.08);
   border-color: rgba(217, 107, 107, 0.45);
 }
 
 [data-appearance="dark"] .account-status-msg.is-error {
-  background-color: rgba(217, 107, 107, 0.14);
+  background-color: rgba(217, 107, 107, 0.08);
 }
 
 /* Kompakter In-App-Hinweis (Toast) */
@@ -7868,7 +7870,7 @@ body,
 
 .bar-card.rhythm-tap-missed .bar-roman,
 .bar-card.rhythm-tap-missed .bar-label {
-  color: var(--status-err-text);
+  color: var(--key-wrong-ink);
 }
 
 .tonic-btn.click-muted {
@@ -12168,7 +12170,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .category-type-chevron {
   flex-shrink: 0;
-  color: var(--raccoon-light);
+  color: var(--raccoon-muted);
   transition: transform 0.14s ease, color 0.14s ease;
 }
 
@@ -13170,7 +13172,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 [data-appearance="dark"] .exam-history-clear-confirm {
-  background-color: rgba(217, 107, 107, 0.14);
+  background-color: rgba(217, 107, 107, 0.08);
   border-color: var(--status-err);
 }
 
@@ -13204,17 +13206,18 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn,
 [data-appearance="dark"] #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn {
-  background-color: var(--status-err);
-  border-color: var(--status-err);
-  color: #FFFFFF;
+  background-color: var(--status-err-text);
+  border-color: var(--status-err-text);
+  color: var(--on-error-accent, var(--on-strong-accent));
   font-weight: 800;
   box-shadow: 0 2px 0 rgba(138, 38, 38, 0.35);
 }
 
 #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn:active,
 [data-appearance="dark"] #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn:active {
-  background-color: #C25858;
-  border-color: #C25858;
+  background-color: var(--status-err-text);
+  border-color: var(--status-err-text);
+  box-shadow: none;
 }
 
 #accountSheetBackdrop .exam-history-clear-btn.is-armed {
@@ -13403,7 +13406,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .melody-rhythm-chip.is-mystery {
   color: var(--lilac-strong);
   background: var(--lilac-soft);
-  border-color: var(--lilac-mid);
+  border-color: var(--lilac);
 }
 
 .melody-rhythm-chip.is-partial-ok {
@@ -13420,7 +13423,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-weight: 800;
   color: var(--peach-strong);
   background: var(--peach-soft);
-  border: 1px solid var(--peach-mid);
+  border: 1px solid var(--peach);
   border-radius: 999px;
   padding: 0 4px;
 }
@@ -13432,7 +13435,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 .melody-bar-divider {
-  border-left: 2px dashed var(--lilac-mid) !important;
+  border-left: 2px dashed var(--lilac) !important;
 }
 
 .melody-rhythm-picker {
@@ -13511,7 +13514,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .melody-rhythm-btn.is-wrong {
   border-color: var(--status-err);
   background: var(--key-wrong-bg);
-  color: var(--status-err-text);
+  color: var(--key-wrong-ink);
 }
 
 .melody-rhythm-btn.is-recorded {
@@ -13957,7 +13960,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .notation-key-quick-label {
   font-size: 0.71rem;
   font-weight: 800;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
 }
 
 .notation-key-groups {
@@ -13988,7 +13991,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-soft);
   background: var(--surface-card);
-  color: var(--ink);
+  color: var(--raccoon-dark);
   cursor: pointer;
   font-family: inherit;
   transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
@@ -14015,7 +14018,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .notation-key-sig-badge {
   font-size: 0.65rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
   line-height: 1.1;
 }
 
@@ -14075,19 +14078,19 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .notation-key-preview-title {
   font-size: 0.79rem;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--raccoon-dark);
 }
 
 .notation-key-preview-example {
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
 }
 
 .notation-key-preview-desc {
   font-size: 0.71rem;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
   line-height: 1.32;
 }
 
@@ -14567,7 +14570,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   flex: 0 0 132px;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
   line-height: 1.25;
 }
 
@@ -14592,7 +14595,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   text-align: end;
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--raccoon-dark);
   font-variant-numeric: tabular-nums;
 }
 
@@ -27993,7 +27996,7 @@ html.is-pinch-zoomed .view-container {
   margin: 0;
   padding: 0.58rem 0.8rem;
   border-radius: var(--radius-md);
-  background: rgba(217, 107, 107, 0.14);
+  background: rgba(217, 107, 107, 0.08);
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.35;
@@ -30642,7 +30645,7 @@ button.account-row:focus-visible {
 }
 
 .account-row-tile.tile-danger {
-  background: rgba(217, 107, 107, 0.14);
+  background: rgba(217, 107, 107, 0.08);
   color: var(--status-err-text);
 }
 
@@ -30723,8 +30726,8 @@ button.account-row:focus-visible {
 }
 
 .account-row-action.is-danger.is-confirm-armed .account-row-tile {
-  background: var(--status-err, #d96b6b);
-  color: #fff;
+  background: var(--status-err-text);
+  color: var(--on-error-accent, var(--on-strong-accent));
 }
 
 .account-row-empty {
@@ -32382,7 +32385,7 @@ button.account-row:focus-visible {
 }
 
 #settingsBackdrop .settings-tile.t-danger {
-  background: rgba(217, 107, 107, 0.14);
+  background: rgba(217, 107, 107, 0.08);
   color: var(--status-err-text);
 }
 
@@ -36953,7 +36956,7 @@ button.account-row:focus-visible {
 
 #viewExercise .melody-rhythm-btn.is-wrong {
   background: var(--key-wrong-bg);
-  color: var(--status-err-text);
+  color: var(--key-wrong-ink);
   box-shadow: inset 0 0 0 1.5px var(--status-err);
 }
 
@@ -38295,14 +38298,14 @@ button.account-row:focus-visible {
   margin-bottom: 0;
   border: 0;
   border-radius: var(--radius-lg);
-  background: rgba(217, 107, 107, 0.12);
+  background: rgba(217, 107, 107, 0.08);
   box-shadow: none;
   padding: 0.88rem 1rem;
   gap: 0.7rem;
 }
 
 :root[data-appearance="dark"] #accountSheetBackdrop .exam-history-clear-confirm {
-  background: rgba(230, 126, 126, 0.14);
+  background: rgba(230, 126, 126, 0.08);
 }
 
 #accountSheetBackdrop .exam-history-clear-copy strong {
@@ -38337,7 +38340,7 @@ button.account-row:focus-visible {
   min-height: 42px;
   border: 0;
   border-radius: var(--radius-md);
-  background: rgba(217, 107, 107, 0.12);
+  background: rgba(217, 107, 107, 0.08);
   color: var(--status-err-text);
   box-shadow: none;
   font-weight: 700;
@@ -38345,7 +38348,7 @@ button.account-row:focus-visible {
 }
 
 :root[data-appearance="dark"] #accountSheetBackdrop .exam-history-clear-btn {
-  background: rgba(230, 126, 126, 0.14);
+  background: rgba(230, 126, 126, 0.08);
 }
 
 /* ==========================================

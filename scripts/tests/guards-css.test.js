@@ -198,6 +198,29 @@ module.exports = (t) => {
     assert.deepStrictEqual(failures, [], "Kontrast unter 4,5:1:\n  " + failures.join("\n  "));
   });
 
+  t.test("var(--x) ohne Rückfall verweist nur auf definierte Custom Properties (CSS oder per JS gesetzt)", { tier: "fast", isolate: false }, () => {
+    // Undefinierte Variable ohne Rückfall macht die Deklaration ungültig: Rahmen-Kurzschreibweisen verschwinden ganz,
+    // Farben erben nur zufällig etwas Passendes.
+    const declared = new Set();
+    cssLib.walk(tree(), (node) => {
+      for (const d of node.decls || []) if (d.prop.startsWith("--")) declared.add(d.prop);
+    });
+    const jsFiles = ["index.html", "app.js"].concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => "js/" + f));
+    for (const rel of jsFiles) {
+      const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      for (const m of text.matchAll(/["'`](--[\w-]+)["'`]/g)) declared.add(m[1]);
+    }
+    const bad = [];
+    cssLib.walk(tree(), (node) => {
+      for (const d of node.decls || []) {
+        for (const m of String(d.value).matchAll(/var\(\s*(--[\w-]+)\s*(,)?/g)) {
+          if (!m[2] && !declared.has(m[1])) bad.push(`styles.css:${d.line} ${d.prop}: ${d.value.slice(0, 60)}`);
+        }
+      }
+    });
+    assert.deepStrictEqual(bad, [], "Undefinierte Custom Properties ohne Rückfall:\n  " + bad.join("\n  "));
+  });
+
   t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js)", { tier: "fast", isolate: false }, () => {
     const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
     const state = fs.readFileSync(path.join(ROOT, "js/state.js"), "utf8");
