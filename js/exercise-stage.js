@@ -846,6 +846,7 @@ function resetCentralStage() {
     return;
   }
   if (ex?.isIntervalReading) {
+    document.getElementById("centralStageCard").classList.add("has-interval-question");
     document.getElementById("stageSubtext").textContent = getNotationIntervalVariant(mode);
     document.getElementById("stageMainText").textContent = getNotationIntervalPrompt();
     document.getElementById("stageFunctionText").textContent = getNotationIntervalHint();

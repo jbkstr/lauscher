@@ -4762,6 +4762,15 @@ button.practice-cal-day {
   box-sizing: border-box;
 }
 
+/* Frage und Hinweis vollständig umbrechen, damit die Höhenmessung alle Zeilen berücksichtigt. */
+#centralStageCard.has-interval-question :is(.stage-main, .stage-desc) {
+  white-space: normal;
+  text-wrap-style: balance;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  flex-shrink: 0;
+}
+
 .stage-mascot > svg,
 .stage-mascot > img {
   width: 100%;

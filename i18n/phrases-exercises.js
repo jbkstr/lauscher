@@ -94,15 +94,15 @@ registerColocatedPhrases({
     ur: "سریلا",
     ar: "لحني"
   },
-  "Welches Intervall siehst du?": {
-    fr: "Quel intervalle vois-tu ?",
-    es: "¿Qué intervalo ves?",
-    it: "Che intervallo vedi?",
-    pl: "Jaki interwał widzisz?",
-    tr: "Hangi aralığı görüyorsun?",
-    uk: "Який інтервал ти бачиш?",
-    ur: "آپ کو کون سا وقفہ نظر آتا ہے؟",
-    ar: "ما المسافة التي تراها؟"
+  "Welches Intervall?": {
+    fr: "Quel intervalle ?",
+    es: "¿Qué intervalo?",
+    it: "Quale intervallo?",
+    pl: "Jaki interwał?",
+    tr: "Hangi aralık?",
+    uk: "Який інтервал?",
+    ur: "کون سا وقفہ؟",
+    ar: "أيّ مسافة؟"
   },
   "Zähle beide Noten mit. Achte auf die Vorzeichen.": {
     fr: "Compte les deux notes. Vérifie l’armure et les altérations.",

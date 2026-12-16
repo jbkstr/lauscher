@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Fixed**
+- The interval reading question now fits on narrow phone screens without being cut off.
+
 ## 0.49.0-beta (Build 67) – 2026-12-16
 
 **Added**

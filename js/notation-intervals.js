@@ -15,7 +15,7 @@ function getNotationIntervalTitle() {
 }
 
 function getNotationIntervalPrompt() {
-  return tr("Welches Intervall siehst du?", "Which interval do you see?");
+  return tr("Welches Intervall?", "Which interval?");
 }
 
 function getNotationIntervalHint() {
