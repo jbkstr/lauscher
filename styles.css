@@ -90,7 +90,7 @@
   /* Pastell-Akzente */
   --sage: #B8E0C8;
   --sage-soft: #E5F4EB;
-  --sage-strong: #2E6F4E;
+  --sage-strong: #2A6648; /* ≥ 4,5:1 auf --sage & --sage-soft */
 
   --peach: #FFD6BA;
   --peach-soft: #FFF0E5;
@@ -134,9 +134,9 @@
   --key-wrong-ink: #3D405B;
   --backdrop-scrim: rgba(61, 64, 91, 0.45);
 
-  /* Statusfarben */
-  --status-ok: #48A878;
-  --status-warn: #E58C3A;
+  /* Statusfarben (Flächen, Rahmen & Symbole): ≥ 3:1 auf Seitengrund und Karte (WCAG 1.4.11) */
+  --status-ok: #449E71;
+  --status-warn: #D5751C;
   --status-err: #D96B6B;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
   --status-ok-text: #087B4E;
@@ -185,7 +185,7 @@
   --tint-subtle-soft: rgba(46, 59, 78, 0.06);
 
   --status-ok: #3B98AE;
-  --status-warn: #DC8541;
+  --status-warn: #D67427;
   --status-err: #D6666D;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
   --status-ok-text: #02758A;
@@ -224,7 +224,7 @@
   --tint-subtle-soft: rgba(62, 53, 79, 0.06);
 
   --status-ok: #3F9E78;
-  --status-warn: #DF7B57;
+  --status-warn: #DC6D45;
   --status-err: #D5636E;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
   --status-ok-text: #047854;
@@ -274,7 +274,7 @@
   --backdrop-scrim: rgba(28, 31, 38, 0.45);
 
   --status-ok: #3F9A72;
-  --status-warn: #D98A3D;
+  --status-warn: #CA7828;
   --status-err: #D06868;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
   --status-ok-text: #086A47;
@@ -415,7 +415,7 @@
   --backdrop-scrim: rgba(22, 24, 26, 0.46);
 
   --status-ok: #248263;
-  --status-warn: #BE7518;
+  --status-warn: #B46F17;
   --status-err: #BF3E26;
   --status-ok-text: #155A45;
   --status-warn-text: #7E4505;
@@ -459,7 +459,7 @@
   --surface-warm: #343842;
   --surface-hover: #3F4451;
 
-  --sage: #385E4C;
+  --sage: #355847; /* --sage-strong darauf ≥ 4,5:1 */
   --sage-soft: #283C33;
   --sage-strong: #8FD7B0;
 
@@ -563,7 +563,7 @@
   --surface-warm: #353141;
   --surface-hover: #403C4E;
 
-  --sage: #355B4E;
+  --sage: #325649; /* --sage-strong darauf ≥ 4,5:1 */
   --sage-soft: #263E36;
   --sage-strong: #8ED4BA;
 
@@ -3460,16 +3460,18 @@ button.practice-cal-day {
   border-color: var(--status-err);
 }
 
+/* Scharfe Lösch-Bestätigung: kräftige Fehlerfarbe (--status-err-text) + passende Tinte, ≥ 4,5:1 in allen Themes
+   (gleiches Muster wie .exam-history-confirm-danger-btn; Weiß auf --status-err reicht nicht) */
 .account-btn-danger.is-confirm-armed {
-  background-color: var(--status-err);
-  border-color: var(--status-err);
-  color: #FFFFFF;
+  background-color: var(--status-err-text);
+  border-color: var(--status-err-text);
+  color: var(--on-error-accent, var(--on-strong-accent));
 }
 @media (hover: hover) {
   .account-btn-danger.is-confirm-armed:hover {
-    background-color: var(--status-err);
-    border-color: var(--status-err);
-    color: #FFFFFF;
+    background-color: var(--status-err-text);
+    border-color: var(--status-err-text);
+    color: var(--on-error-accent, var(--on-strong-accent));
   }
 }
 
@@ -3525,12 +3527,12 @@ button.practice-cal-day {
 
 .account-status-msg.is-error {
   color: var(--status-err-text);
-  background-color: var(--mute-bg);
+  background-color: rgba(217, 107, 107, 0.08);
   border-color: rgba(217, 107, 107, 0.45);
 }
 
 [data-appearance="dark"] .account-status-msg.is-error {
-  background-color: rgba(217, 107, 107, 0.14);
+  background-color: rgba(217, 107, 107, 0.08);
 }
 
 /* Kompakter In-App-Hinweis (Toast) */
@@ -3594,7 +3596,7 @@ button.practice-cal-day {
 
 .ios-edge-back-indicator.is-armed {
   background-color: var(--sage);
-  color: #FFFFFF;
+  color: var(--icon-ink);
   border-color: var(--sage-strong);
 }
 
@@ -5233,7 +5235,6 @@ button.practice-cal-day {
 
 .piano-white-key.is-c-key .piano-note-hint {
   color: var(--sage-strong);
-  opacity: 0.92;
 }
 
 .piano-white-key.is-root-key {
@@ -5315,7 +5316,7 @@ button.practice-cal-day {
 }
 
 .piano-black-key.key-correct {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%) !important;
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%) !important;
   border-color: var(--sage-strong) !important;
 }
 
@@ -5468,13 +5469,13 @@ button.practice-cal-day {
 }
 
 .piano-black-key.is-root-key {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   border-color: var(--peach-strong);
   color: var(--on-strong-accent);
 }
 
 .piano-black-key.key-in-scale:active {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
   transform: translateX(-50%) translateY(1.5px);
 }
@@ -7608,7 +7609,7 @@ body,
 
 [data-appearance="dark"] .piano-black-key.key-in-scale:active,
 [data-appearance="dark"] .piano-black-key.notation-black-active:active {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
 }
 
 [data-appearance="dark"] .freeplay-kb-white.is-active .freeplay-kb-white-label,
@@ -7632,7 +7633,7 @@ body,
 }
 
 [data-appearance="dark"] .piano-black-key.is-root-key {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   border-color: var(--peach-strong);
   color: var(--on-strong-accent);
 }
@@ -7653,7 +7654,7 @@ body,
 }
 
 [data-appearance="dark"] .piano-black-key.key-correct {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%) !important;
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%) !important;
   border-color: var(--sage-strong) !important;
   color: var(--on-strong-accent) !important;
 }
@@ -7868,7 +7869,7 @@ body,
 
 .bar-card.rhythm-tap-missed .bar-roman,
 .bar-card.rhythm-tap-missed .bar-label {
-  color: var(--status-err-text);
+  color: var(--key-wrong-ink);
 }
 
 .tonic-btn.click-muted {
@@ -11509,12 +11510,12 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
 }
 
 .warmup-kb-black.is-tonic {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   border-color: var(--peach-strong);
 }
 
 .warmup-kb-black.is-active {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%) !important;
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%) !important;
   border-color: var(--sage-strong) !important;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
   transform: translateX(-50%) translateY(1.5px);
@@ -12168,7 +12169,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .category-type-chevron {
   flex-shrink: 0;
-  color: var(--raccoon-light);
+  color: var(--raccoon-muted);
   transition: transform 0.14s ease, color 0.14s ease;
 }
 
@@ -13170,7 +13171,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 [data-appearance="dark"] .exam-history-clear-confirm {
-  background-color: rgba(217, 107, 107, 0.14);
+  background-color: rgba(217, 107, 107, 0.08);
   border-color: var(--status-err);
 }
 
@@ -13204,17 +13205,18 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn,
 [data-appearance="dark"] #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn {
-  background-color: var(--status-err);
-  border-color: var(--status-err);
-  color: #FFFFFF;
+  background-color: var(--status-err-text);
+  border-color: var(--status-err-text);
+  color: var(--on-error-accent, var(--on-strong-accent));
   font-weight: 800;
   box-shadow: 0 2px 0 rgba(138, 38, 38, 0.35);
 }
 
 #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn:active,
 [data-appearance="dark"] #accountSheetBackdrop .btn-tool.exam-history-confirm-danger-btn:active {
-  background-color: #C25858;
-  border-color: #C25858;
+  background-color: var(--status-err-text);
+  border-color: var(--status-err-text);
+  box-shadow: none;
 }
 
 #accountSheetBackdrop .exam-history-clear-btn.is-armed {
@@ -13403,7 +13405,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .melody-rhythm-chip.is-mystery {
   color: var(--lilac-strong);
   background: var(--lilac-soft);
-  border-color: var(--lilac-mid);
+  border-color: var(--lilac);
 }
 
 .melody-rhythm-chip.is-partial-ok {
@@ -13420,7 +13422,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-weight: 800;
   color: var(--peach-strong);
   background: var(--peach-soft);
-  border: 1px solid var(--peach-mid);
+  border: 1px solid var(--peach);
   border-radius: 999px;
   padding: 0 4px;
 }
@@ -13432,7 +13434,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 .melody-bar-divider {
-  border-left: 2px dashed var(--lilac-mid) !important;
+  border-left: 2px dashed var(--lilac) !important;
 }
 
 .melody-rhythm-picker {
@@ -13511,7 +13513,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .melody-rhythm-btn.is-wrong {
   border-color: var(--status-err);
   background: var(--key-wrong-bg);
-  color: var(--status-err-text);
+  color: var(--key-wrong-ink);
 }
 
 .melody-rhythm-btn.is-recorded {
@@ -13870,7 +13872,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 .piano-black-key.notation-black-active:active {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
   transform: translateX(-50%) translateY(1.5px);
 }
@@ -13957,7 +13959,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .notation-key-quick-label {
   font-size: 0.71rem;
   font-weight: 800;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
 }
 
 .notation-key-groups {
@@ -13988,7 +13990,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-soft);
   background: var(--surface-card);
-  color: var(--ink);
+  color: var(--raccoon-dark);
   cursor: pointer;
   font-family: inherit;
   transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.12s ease;
@@ -14015,7 +14017,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .notation-key-sig-badge {
   font-size: 0.65rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
   line-height: 1.1;
 }
 
@@ -14075,19 +14077,19 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .notation-key-preview-title {
   font-size: 0.79rem;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--raccoon-dark);
 }
 
 .notation-key-preview-example {
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
 }
 
 .notation-key-preview-desc {
   font-size: 0.71rem;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
   line-height: 1.32;
 }
 
@@ -14567,7 +14569,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   flex: 0 0 132px;
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--ink-soft);
+  color: var(--raccoon-muted);
   line-height: 1.25;
 }
 
@@ -14592,7 +14594,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   text-align: end;
   font-size: 0.78rem;
   font-weight: 800;
-  color: var(--ink);
+  color: var(--raccoon-dark);
   font-variant-numeric: tabular-nums;
 }
 
@@ -14740,12 +14742,11 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-weight: 800;
 }
 
-/* Zählzeit: Stumm geschaltet (deutlich gestrichelt, gedimmt & Stumm-Symbol) */
+/* Zählzeit: Stumm geschaltet (deutlich gestrichelt & Stumm-Symbol; keine Deckkraft, damit die Ziffer lesbar bleibt) */
 .metro-beat-tile.state-muted {
   border: 2px dashed var(--border-strong);
   background: var(--surface-warm);
   color: var(--raccoon-muted);
-  opacity: 0.74;
 }
 
 .metro-beat-tile.state-muted .metro-beat-indicator {
@@ -14812,8 +14813,14 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   transition: transform 90ms ease-out;
 }
 
+/* Aktuelle stumme Zählzeit auf Streifen (--surface-warm/--surface-hover): --raccoon-mid statt --raccoon-muted (≥ 4,5:1) */
+.metro-beat-tile.is-current.state-muted,
+.metro-beat-tile.is-current.state-muted .metro-beat-state-lbl,
+#viewMetronome .metro-beat-tile.is-current.state-muted {
+  color: var(--raccoon-mid);
+}
+
 .metro-beat-tile.is-current.state-muted {
-  opacity: 0.96;
   border-color: var(--raccoon-mid);
   background: repeating-linear-gradient(
     -45deg,
@@ -16549,7 +16556,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--raccoon-dark);
 }
 .melody-staff-note.is-wrong {
-  color: var(--status-err, #D9534F);
+  color: var(--status-err-text);
 }
 .melody-staff-note.is-recorded {
   color: var(--lilac-strong);
@@ -18116,14 +18123,14 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .freeplay-kb-black.is-active,
 .freeplay-kb-black.is-pressed {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
   color: var(--on-strong-accent);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
   transform: translateX(-50%) translateY(1.5px);
 }
 
 .freeplay-kb-black.is-root-key {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   color: var(--on-strong-accent);
 }
 
@@ -19596,7 +19603,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .nns-key-pill.active .nns-key-pill-sig {
   color: var(--peach-strong);
-  opacity: 0.85;
 }
 
 .nns-mode-note,
@@ -19814,7 +19820,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .nns-degree-tile.is-active-sound .nns-deg-meta,
 .nns-degree-tile.is-active-sound .nns-deg-role {
   color: var(--btn-primary-fg);
-  opacity: 0.88;
 }
 
 .nns-diagram-note {
@@ -19905,12 +19910,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .nns-capo-stat.is-capo .nns-capo-stat-lbl {
   color: var(--peach-strong);
-  opacity: 0.88;
 }
 
 .nns-capo-stat.is-shape .nns-capo-stat-lbl {
   color: var(--sage-strong);
-  opacity: 0.88;
 }
 
 .nns-capo-chevron {
@@ -20006,7 +20009,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .nns-capo-dropdown-opt.is-selected small {
   color: var(--peach-strong);
-  opacity: 0.85;
 }
 
 .nns-capo-grid {
@@ -20081,7 +20083,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .nns-capo-tile.is-active-sound .nns-capo-num,
 .nns-capo-tile.is-active-sound .nns-capo-sound-chord {
   color: var(--btn-primary-fg);
-  opacity: 0.86;
 }
 
 /* 12-Tonarten-Matrix */
@@ -21224,7 +21225,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .lupe-dot.is-target {
   background: var(--sage-strong);
-  color: #FFFFFF;
+  color: var(--on-strong-accent);
   transition: transform 0.14s ease, background-color 0.14s ease;
 }
 
@@ -22220,7 +22221,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .nts-search-input::placeholder {
   color: var(--raccoon-muted);
-  opacity: 0.78;
+  opacity: 1;
 }
 
 .nts-search-clear {
@@ -25320,7 +25321,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   opacity: 1;
 }
 .midi-fallback-kb .piano-black-key.is-selected {
-  background: linear-gradient(180deg, var(--lilac-strong) 0%, var(--lilac) 100%);
+  background: linear-gradient(180deg, var(--lilac) 0%, var(--lilac-strong) 58%);
   border-color: var(--lilac-strong);
   color: var(--on-strong-accent);
 }
@@ -25333,7 +25334,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   opacity: 1;
 }
 .midi-fallback-kb .piano-black-key.is-done {
-  background: linear-gradient(180deg, var(--sage-strong) 0%, var(--sage) 100%);
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
   border-color: var(--sage-strong);
   color: var(--on-strong-accent);
 }
@@ -25482,6 +25483,11 @@ html.is-pinch-zoomed .view-container {
 
 /* Modal-Dialog bekommt beim Öffnen den Fokus (für Bildschirmleser), ohne Fokusrahmen */
 .modal-dialog:focus {
+  outline: none;
+}
+
+/* Willkommens-Assistent: Schritt-Überschriften bekommen den Fokus nur programmatisch (tabindex="-1") */
+.welcome-onboarding [tabindex="-1"]:focus {
   outline: none;
 }
 
@@ -26220,6 +26226,25 @@ html.is-pinch-zoomed .view-container {
 
 .homework-launch-btn {
   width: 100%;
+}
+
+/* Hausaufgabe im Entdecker-Modus gesperrt (js/homework.js) */
+.homework-launch-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.homework-start-explorer-hint {
+  margin: 0;
+  padding: 0.58rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
 }
 
 /* ==========================================
@@ -27937,7 +27962,7 @@ html.is-pinch-zoomed .view-container {
 
 .explorer-pin-input::placeholder {
   color: var(--raccoon-muted);
-  opacity: 0.55;
+  opacity: 1;
 }
 
 .explorer-pin-input:focus {
@@ -27993,7 +28018,7 @@ html.is-pinch-zoomed .view-container {
   margin: 0;
   padding: 0.58rem 0.8rem;
   border-radius: var(--radius-md);
-  background: rgba(217, 107, 107, 0.14);
+  background: rgba(217, 107, 107, 0.08);
   font-size: 0.8rem;
   font-weight: 700;
   line-height: 1.35;
@@ -30272,12 +30297,12 @@ html.is-pinch-zoomed .view-container {
 }
 
 .pg-kb .freeplay-kb-black.is-root-key {
-  background: linear-gradient(180deg, var(--peach-strong) 0%, var(--peach) 100%);
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
   color: var(--on-strong-accent);
 }
 
 .pg-kb .freeplay-kb-black.is-char-key {
-  background: linear-gradient(180deg, var(--lilac-strong) 0%, var(--lilac) 100%);
+  background: linear-gradient(180deg, var(--lilac) 0%, var(--lilac-strong) 58%);
   color: var(--on-strong-accent);
 }
 
@@ -30642,7 +30667,7 @@ button.account-row:focus-visible {
 }
 
 .account-row-tile.tile-danger {
-  background: rgba(217, 107, 107, 0.14);
+  background: rgba(217, 107, 107, 0.08);
   color: var(--status-err-text);
 }
 
@@ -30723,8 +30748,8 @@ button.account-row:focus-visible {
 }
 
 .account-row-action.is-danger.is-confirm-armed .account-row-tile {
-  background: var(--status-err, #d96b6b);
-  color: #fff;
+  background: var(--status-err-text);
+  color: var(--on-error-accent, var(--on-strong-accent));
 }
 
 .account-row-empty {
@@ -32382,7 +32407,7 @@ button.account-row:focus-visible {
 }
 
 #settingsBackdrop .settings-tile.t-danger {
-  background: rgba(217, 107, 107, 0.14);
+  background: rgba(217, 107, 107, 0.08);
   color: var(--status-err-text);
 }
 
@@ -33274,7 +33299,7 @@ button.account-row:focus-visible {
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-refresh-chip {
-  background: rgba(235, 168, 52, 0.18);
+  background: rgba(235, 168, 52, 0.12);
   color: var(--status-warn-text);
 }
 
@@ -36953,7 +36978,7 @@ button.account-row:focus-visible {
 
 #viewExercise .melody-rhythm-btn.is-wrong {
   background: var(--key-wrong-bg);
-  color: var(--status-err-text);
+  color: var(--key-wrong-ink);
   box-shadow: inset 0 0 0 1.5px var(--status-err);
 }
 
@@ -38295,14 +38320,14 @@ button.account-row:focus-visible {
   margin-bottom: 0;
   border: 0;
   border-radius: var(--radius-lg);
-  background: rgba(217, 107, 107, 0.12);
+  background: rgba(217, 107, 107, 0.08);
   box-shadow: none;
   padding: 0.88rem 1rem;
   gap: 0.7rem;
 }
 
 :root[data-appearance="dark"] #accountSheetBackdrop .exam-history-clear-confirm {
-  background: rgba(230, 126, 126, 0.14);
+  background: rgba(230, 126, 126, 0.08);
 }
 
 #accountSheetBackdrop .exam-history-clear-copy strong {
@@ -38337,7 +38362,7 @@ button.account-row:focus-visible {
   min-height: 42px;
   border: 0;
   border-radius: var(--radius-md);
-  background: rgba(217, 107, 107, 0.12);
+  background: rgba(217, 107, 107, 0.08);
   color: var(--status-err-text);
   box-shadow: none;
   font-weight: 700;
@@ -38345,7 +38370,7 @@ button.account-row:focus-visible {
 }
 
 :root[data-appearance="dark"] #accountSheetBackdrop .exam-history-clear-btn {
-  background: rgba(230, 126, 126, 0.14);
+  background: rgba(230, 126, 126, 0.08);
 }
 
 /* ==========================================

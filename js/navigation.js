@@ -579,10 +579,14 @@ function syncModalAccessibility(modalName) {
   const prev = _modalA11yOpenName;
   if (name === prev) return;
   _modalA11yOpenName = name;
+  // Offener Willkommens-Assistent hält die App ebenfalls inert; ein Modal darüber („Sicherung laden“) macht ihn selbst inert
+  const welcomeOpen = typeof isWelcomeOnboardingOpen === "function" && isWelcomeOnboardingOpen();
   const shell = document.querySelector(".app-shell");
-  if (shell) shell.inert = Boolean(name);
+  if (shell) shell.inert = Boolean(name) || welcomeOpen;
   const bottomBar = document.getElementById("appBottomBar");
-  if (bottomBar) bottomBar.inert = Boolean(name);
+  if (bottomBar) bottomBar.inert = Boolean(name) || welcomeOpen;
+  const welcome = document.getElementById("welcomeOnboarding");
+  if (welcome) welcome.inert = Boolean(name) && welcomeOpen;
   Object.entries(MODAL_BACKDROP_IDS).forEach(([key, id]) => {
     const el = document.getElementById(id);
     if (el) el.setAttribute("aria-hidden", key === name ? "false" : "true");

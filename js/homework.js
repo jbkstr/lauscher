@@ -852,9 +852,24 @@ function getHomeworkPitchClassName(pcStr) {
   return names[pc];
 }
 
+// Entdecker-Modus (inkl. Eltern-PIN): Hausaufgaben-Links dürfen nur Modi & Stufen starten, die dort freigegeben sind –
+// gleiche Prüfung wie bei gemerkten Übungen, Mixen und Lernpfaden (isStepAllowedInExplorer, js/practice-mix.js).
+function isHomeworkAllowedInExplorer(clean) {
+  if (!clean) return false;
+  return typeof isStepAllowedInExplorer === "function" ? isStepAllowedInExplorer(clean) : true;
+}
+
+function getHomeworkExplorerBlockedText() {
+  return tr("Diese Übung ist im Entdecker-Modus ausgeblendet.", "This exercise is hidden in Explorer Mode.");
+}
+
 function applyHomeworkConfigAndLaunch(hw) {
   const clean = sanitizeHomeworkPayload(hw);
   if (!clean) return false;
+  if (!isHomeworkAllowedInExplorer(clean)) {
+    if (typeof showAppToast === "function") showAppToast(getHomeworkExplorerBlockedText(), "error");
+    return false;
+  }
 
   if (typeof state.exam !== "undefined" && state.exam?.active && typeof cleanupActiveExamState === "function") {
     cleanupActiveExamState({ restoreSettings: true });
@@ -1192,6 +1207,9 @@ function openHomeworkStartModal(hw) {
   const customTitleEl = document.getElementById("homeworkStartCustomTitle");
   const chipsEl = document.getElementById("homeworkStartChips");
   const saveMixBtn = document.getElementById("homeworkStartSaveMixBtn");
+  const launchBtn = document.getElementById("homeworkStartLaunchBtn");
+  const explorerHintEl = document.getElementById("homeworkStartExplorerHint");
+  const allowed = isHomeworkAllowedInExplorer(clean);
 
   if (mascotEl && typeof getMascotSVG === "function") {
     mascotEl.innerHTML = getMascotSVG("happy", { slot: "homework" });
@@ -1206,6 +1224,13 @@ function openHomeworkStartModal(hw) {
   if (chipsEl) {
     const chips = formatHomeworkSummaryChips(clean);
     chipsEl.innerHTML = chips.map(c => `<span class="homework-chip">${escapeHtml(c)}</span>`).join("");
+  }
+  // Im Entdecker-Modus gesperrte Hausaufgabe: Start aus, Hinweis an (Merken bleibt möglich – die gemerkte Übung
+  // erscheint erst wieder, wenn sie freigegeben ist)
+  if (launchBtn) launchBtn.disabled = !allowed;
+  if (explorerHintEl) {
+    explorerHintEl.textContent = allowed ? "" : getHomeworkExplorerBlockedText();
+    explorerHintEl.classList.toggle("hidden", allowed);
   }
   if (saveMixBtn) {
     const alreadySaved = typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(clean);
@@ -1303,8 +1328,8 @@ function initHomeworkControls() {
   document.getElementById("homeworkStartLaunchBtn")?.addEventListener("click", () => {
     if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
     if (_activeHomeworkStartData) {
-      applyHomeworkConfigAndLaunch(_activeHomeworkStartData);
-      _activeHomeworkStartData = null;
+      // Gesperrt (Entdecker-Modus): Karte bleibt offen, damit der Hinweis sichtbar bleibt
+      if (applyHomeworkConfigAndLaunch(_activeHomeworkStartData)) _activeHomeworkStartData = null;
     } else {
       closeActiveModal();
     }

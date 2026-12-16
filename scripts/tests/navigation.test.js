@@ -466,4 +466,46 @@ module.exports = (t) => {
     sb.fitExerciseLayout(false);
     assert.strictEqual(timers.pending(), 0, "fitExerciseLayout räumt den wartenden Timer ab");
   });
+
+  t.test("Willkommens-Assistent: App inert, Name & Fokus je Schritt, „Sicherung laden“ darüber, nach Abschluss frei", { tier: "standard" }, (ctx) => {
+    const { dom, shell, timers } = setupDom(ctx);
+    const overlay = dom.el("welcomeOnboarding");
+    const bottomBar = dom.el("appBottomBar");
+    const heading = (id) => {
+      const el = dom.el(id);
+      el.focusCalls = 0;
+      el.focus = () => { el.focusCalls++; };
+      return el;
+    };
+    const langTitle = heading("welcomeLangTitle");
+    const profileTitle = heading("welcomeProfileTitle");
+    sb.switchView = () => {};
+    sb.saveVisualPrefs = () => {};
+    sb.consumePendingHomeworkIfAny = () => false;
+
+    assert.ok(sb.openFirstRunOnboarding(), "Assistent öffnet");
+    assert.strictEqual(shell.inert, true, ".app-shell inert, solange der Assistent offen ist");
+    assert.strictEqual(bottomBar.inert, true, "untere Leiste inert");
+    assert.strictEqual(overlay.getAttribute("aria-labelledby"), "welcomeLangTitle", "Name = Überschrift von Schritt 1");
+    assert.ok(langTitle.focusCalls > 0, "Fokus auf die Schritt-Überschrift");
+    assert.strictEqual(langTitle.getAttribute("tabindex"), "-1", "Überschrift programmatisch fokussierbar");
+
+    sb.goToWelcomeStep(1, { immediate: true });
+    assert.strictEqual(overlay.getAttribute("aria-labelledby"), "welcomeProfileTitle", "Name folgt dem Schritt");
+    assert.ok(profileTitle.focusCalls > 0, "Fokus wandert mit");
+
+    sb.setModalVisibility("profileImport");
+    assert.strictEqual(overlay.inert, true, "Lade-Fenster darüber: Assistent inert");
+    assert.strictEqual(shell.inert, true);
+    sb.setModalVisibility(null);
+    assert.strictEqual(overlay.inert, false, "Lade-Fenster zu: Assistent wieder bedienbar");
+    assert.strictEqual(shell.inert, true, "App bleibt inert, solange der Assistent offen ist");
+    assert.strictEqual(bottomBar.inert, true);
+
+    sb.completeWelcomeOnboarding();
+    timers.runAll();
+    assert.ok(overlay.classList.contains("hidden"), "Assistent verborgen");
+    assert.strictEqual(shell.inert, false, "nach Abschluss ist die App frei");
+    assert.strictEqual(bottomBar.inert, false);
+  });
 };

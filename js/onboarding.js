@@ -370,6 +370,36 @@ function bindWelcomeOnboardingControls() {
   });
 }
 
+// Barrierefreiheit: Der Assistent ist ein Vollbild-Dialog außerhalb von .app-shell. Solange er offen ist, sind App und
+// untere Leiste inert (gleiche Regel wie bei Modals, syncModalAccessibility in js/navigation.js), der Dialog trägt den
+// Namen des aktiven Schritts und der Fokus wandert beim Schrittwechsel auf dessen Überschrift.
+function setWelcomeOnboardingBackgroundInert(open) {
+  if (typeof document === "undefined") return;
+  const modalOpen = typeof getOpenModalName === "function" && Boolean(getOpenModalName());
+  const inert = Boolean(open) || modalOpen;
+  const shell = document.querySelector(".app-shell");
+  if (shell) shell.inert = inert;
+  const bottomBar = document.getElementById("appBottomBar");
+  if (bottomBar) bottomBar.inert = inert;
+}
+
+/** Überschrift eines Schritts: welcomeStepProfile → welcomeProfileTitle (Konvention in index.html). */
+function getWelcomeStepHeadingId(stepId) {
+  return String(stepId || "").replace(/^welcomeStep/, "welcome") + "Title";
+}
+
+function focusWelcomeStep(stepId) {
+  if (typeof document === "undefined") return;
+  const overlay = document.getElementById("welcomeOnboarding");
+  if (!overlay) return;
+  const heading = document.getElementById(getWelcomeStepHeadingId(stepId));
+  if (heading) overlay.setAttribute("aria-labelledby", heading.id);
+  // Liegt ein Modal darüber („Sicherung laden“), bleibt der Fokus dort
+  if (overlay.inert || !heading) return;
+  if (!heading.hasAttribute("tabindex")) heading.setAttribute("tabindex", "-1");
+  try { heading.focus({ preventScroll: true }); } catch (_) { heading.focus?.(); }
+}
+
 function goToWelcomeStep(targetIdx, options = {}) {
   if (_welcomeOnboardingState.exiting) return;
   const activeSteps = getActiveWelcomeWizardSteps();
@@ -409,6 +439,7 @@ function goToWelcomeStep(targetIdx, options = {}) {
       el.classList.remove("is-step-exiting");
       el.classList.toggle("hidden", stepId !== nextStepId);
     });
+    if (isWelcomeOnboardingOpen()) focusWelcomeStep(nextStepId);
     if (nextStepId === "welcomeStepGreet") {
       triggerWelcomeOnboardingMelody();
       if (autoFill) autoFill.classList.add("is-counting");
@@ -496,7 +527,9 @@ function completeWelcomeOnboarding() {
     if (overlay) {
       overlay.classList.add("hidden");
       overlay.classList.remove("welcome-out");
+      overlay.inert = false;
     }
+    setWelcomeOnboardingBackgroundInert(false);
     if (homeView) {
       homeView.classList.remove("home-welcome-enter");
     }
@@ -546,6 +579,8 @@ function openFirstRunOnboarding() {
   goToWelcomeStep(0, { immediate: true });
 
   overlay.classList.remove("hidden", "welcome-out");
+  setWelcomeOnboardingBackgroundInert(true);
+  focusWelcomeStep(getActiveWelcomeWizardSteps()[0]);
   return true;
 }
 

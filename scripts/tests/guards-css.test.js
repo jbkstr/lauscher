@@ -3,7 +3,8 @@
 //  • :hover nur innerhalb von @media (hover: hover)
 //  • font-family nur Lauscher Sans / Lauscher Display (+ RTL-Rückfall Noto Naskh Arabic, inherit, var(--font-display))
 //  • color-mix() hat davor eine einfache Rückfallfarbe für dieselbe Eigenschaft
-//  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen aller Themes (hell & dunkel)
+//  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen sowie --*-strong auf --sage/--peach/--lilac
+//    in allen Themes (hell & dunkel); --status-ok/-warn/-err als Fläche/Symbol ≥ 3:1 auf Seitengrund & Karte
 // Bestandsverstöße stehen bewusst sichtbar in den Allowlists unten (mit Begründung) – neue Verstöße lassen den Test scheitern.
 "use strict";
 
@@ -167,7 +168,7 @@ module.exports = (t) => {
     assert.deepStrictEqual(stale, [], "Veraltete Einträge in COLOR_MIX_FALLBACK_ALLOWLIST – Rückfall ist inzwischen da, Eintrag entfernen");
   });
 
-  t.test("WCAG-Kontrast ≥ 4,5:1 für Status- & Grundtext-Tokens in allen Themes (hell & dunkel)", { tier: "fast", isolate: false }, () => {
+  t.test("WCAG-Kontrast ≥ 4,5:1 für Status- & Grundtext-Tokens sowie Akzent auf Pastell, Statusflächen ≥ 3:1 in allen Themes (hell & dunkel)", { tier: "fast", isolate: false }, () => {
     const themes = getLex("VALID_THEMES").slice();
     assert.ok(themes.length >= 9, "VALID_THEMES nicht lesbar");
     const tokenSets = buildRootTokenResolver(tree());
@@ -193,9 +194,57 @@ module.exports = (t) => {
         }
       }
     }
+    // Akzent-Schrift auf voller Pastell-Fläche (Zieltags, gedrückte Chips, Tastenbeschriftungen)
+    for (const theme of themes) {
+      for (const appearance of darkOnly.has(theme) ? ["dark"] : ["light", "dark"]) {
+        const tokens = tokenSets(theme, appearance);
+        for (const accent of ["sage", "peach", "lilac"]) {
+          const fg = tokens.resolve(`var(--${accent}-strong)`);
+          const bg = tokens.resolve(`var(--${accent})`);
+          if (!fg || !bg) { unresolved.push(`${theme}/${appearance} --${accent}-strong auf --${accent}`); continue; }
+          const ratio = cssLib.contrastRatio(cssLib.compositeOver(fg, bg), bg);
+          checked++;
+          if (ratio < 4.5) failures.push(`${theme}/${appearance}: --${accent}-strong auf --${accent} = ${ratio.toFixed(2)}:1`);
+        }
+        // Statusfarben als Fläche/Rahmen/Symbol: Nicht-Text-Kontrast ≥ 3:1 (WCAG 1.4.11)
+        for (const status of ["--status-ok", "--status-warn", "--status-err"]) {
+          for (const surface of ["--bg-base", "--surface-card"]) {
+            const fg = tokens.resolve(`var(${status})`);
+            const bg = tokens.resolve(`var(${surface})`);
+            if (!fg || !bg) { unresolved.push(`${theme}/${appearance} ${status} auf ${surface}`); continue; }
+            const ratio = cssLib.contrastRatio(cssLib.compositeOver(fg, bg), bg);
+            checked++;
+            if (ratio < 3) failures.push(`${theme}/${appearance}: ${status} auf ${surface} = ${ratio.toFixed(2)}:1 (Ziel 3:1)`);
+          }
+        }
+      }
+    }
     assert.deepStrictEqual(unresolved, [], "Tokens nicht auflösbar:\n  " + unresolved.join("\n  "));
     assert.ok(checked >= 300, `zu wenige Kontrastpaare geprüft (${checked})`);
     assert.deepStrictEqual(failures, [], "Kontrast unter 4,5:1:\n  " + failures.join("\n  "));
+  });
+
+  t.test("var(--x) ohne Rückfall verweist nur auf definierte Custom Properties (CSS oder per JS gesetzt)", { tier: "fast", isolate: false }, () => {
+    // Undefinierte Variable ohne Rückfall macht die Deklaration ungültig: Rahmen-Kurzschreibweisen verschwinden ganz,
+    // Farben erben nur zufällig etwas Passendes.
+    const declared = new Set();
+    cssLib.walk(tree(), (node) => {
+      for (const d of node.decls || []) if (d.prop.startsWith("--")) declared.add(d.prop);
+    });
+    const jsFiles = ["index.html", "app.js"].concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => "js/" + f));
+    for (const rel of jsFiles) {
+      const text = fs.readFileSync(path.join(ROOT, rel), "utf8");
+      for (const m of text.matchAll(/["'`](--[\w-]+)["'`]/g)) declared.add(m[1]);
+    }
+    const bad = [];
+    cssLib.walk(tree(), (node) => {
+      for (const d of node.decls || []) {
+        for (const m of String(d.value).matchAll(/var\(\s*(--[\w-]+)\s*(,)?/g)) {
+          if (!m[2] && !declared.has(m[1])) bad.push(`styles.css:${d.line} ${d.prop}: ${d.value.slice(0, 60)}`);
+        }
+      }
+    });
+    assert.deepStrictEqual(bad, [], "Undefinierte Custom Properties ohne Rückfall:\n  " + bad.join("\n  "));
   });
 
   t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js)", { tier: "fast", isolate: false }, () => {
