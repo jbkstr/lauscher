@@ -289,4 +289,60 @@ module.exports = (t) => {
     }
     assert.ok(maxBytes <= 213, `längster Link ${maxMode} mit ${maxBytes} Byte passt nicht in den QR-Code`);
   });
+
+  t.test("Entdecker-Modus: Hausaufgaben-Links starten nur freigegebene Modi & Stufen (Startkarte sperrt, Start-Pfad blockt)", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    let launched = 0;
+    const toasts = [];
+    sb.switchView = () => { launched++; };
+    sb.setModalVisibility = () => {};
+    sb.pushAppHistory = () => {};
+    sb.clearHomeworkUrlHash = () => {};
+    sb.showAppToast = (msg, kind) => { toasts.push(kind); };
+    const policy = getLex("EXPLORER_MODE_POLICY");
+    const categoryOf = getLex("getCategoryForMode");
+    const allowedByPolicy = (mode, level) => {
+      if (mode === "melody") return policy.allowedMelodyRanges.includes(String(level));
+      const max = policy.maxLevelsByMode[mode];
+      if (typeof max !== "number") return false;
+      if (policy.hiddenCategories.includes(categoryOf(mode))) return false;
+      return Number(level) <= max;
+    };
+    const baseSettings = JSON.parse(JSON.stringify(state.settings));
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const problems = [];
+    let blockedCases = 0;
+    let allowedCases = 0;
+    for (const [mode, spec] of Object.entries(registry)) {
+      const levels = mode === "melody" ? ["do-fa", "sol-do", "full"] : [...spec.levels];
+      for (const level of levels) {
+        Object.assign(state.settings, JSON.parse(JSON.stringify(baseSettings)), { explorerMode: true });
+        const hw = sb.sanitizeHomeworkPayload({ mode, level });
+        if (!hw || String(hw.level) !== String(level)) continue; // Bereinigung hat die Stufe verworfen (eigener Test)
+        const want = allowedByPolicy(mode, level);
+        want ? allowedCases++ : blockedCases++;
+
+        sb.openHomeworkStartModal(hw);
+        const launchDisabled = Boolean(dom.el("homeworkStartLaunchBtn").disabled);
+        const hintHidden = dom.el("homeworkStartExplorerHint").classList.contains("hidden");
+        if (launchDisabled === want) problems.push(`${mode}/${level}: Start-Knopf ${launchDisabled ? "gesperrt" : "frei"}, erwartet ${want ? "frei" : "gesperrt"}`);
+        if (hintHidden !== want) problems.push(`${mode}/${level}: Hinweis ${hintHidden ? "verborgen" : "sichtbar"}`);
+
+        const before = launched;
+        const toastsBefore = toasts.length;
+        const ok = sb.applyHomeworkConfigAndLaunch(hw);
+        if (Boolean(ok) !== want || (launched > before) !== want) problems.push(`${mode}/${level}: Start ${ok ? "ausgeführt" : "geblockt"}, erwartet ${want ? "Start" : "Block"}`);
+        if (!want && toasts.length === toastsBefore) problems.push(`${mode}/${level}: kein Hinweis-Toast beim Blocken`);
+      }
+    }
+    assert.ok(blockedCases > 0 && allowedCases > 0, `zu wenige Fälle (frei ${allowedCases}, gesperrt ${blockedCases})`);
+    assert.deepStrictEqual(problems, [], "Entdecker-Modus bei Hausaufgaben:\n  " + problems.join("\n  "));
+
+    // Ohne Entdecker-Modus bleibt alles startbar
+    state.settings.explorerMode = false;
+    const hidden = Object.keys(registry).find(mode => !allowedByPolicy(mode, registry[mode].levels[0]) && mode !== "melody");
+    const hw = sb.sanitizeHomeworkPayload({ mode: hidden, level: registry[hidden].levels[0] });
+    assert.strictEqual(Boolean(sb.applyHomeworkConfigAndLaunch(hw)), true, `${hidden} ohne Entdecker-Modus nicht startbar`);
+  });
 };

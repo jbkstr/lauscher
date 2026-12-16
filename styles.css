@@ -26225,6 +26225,25 @@ html.is-pinch-zoomed .view-container {
   width: 100%;
 }
 
+/* Hausaufgabe im Entdecker-Modus gesperrt (js/homework.js) */
+.homework-launch-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.homework-start-explorer-hint {
+  margin: 0;
+  padding: 0.58rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
 /* ==========================================
    QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
    ========================================== */
