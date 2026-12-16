@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.48.0-beta-b66-1126391154ac";
+const CACHE_NAME = "lauscher-0.48.0-beta-b66-cdc9a17c780c";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -107,14 +107,14 @@ const RUNTIME_CACHE_KEYS = {
   "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=06e30f463266",
   "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=8e4c60b35747",
   "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=6252dd65cd8b",
-  "./knowledge-fr.js": "./knowledge-fr.js?h=bc5f402b0edf",
-  "./knowledge-es.js": "./knowledge-es.js?h=da782b6e9a2b",
-  "./knowledge-it.js": "./knowledge-it.js?h=a8f927756e49",
-  "./knowledge-pl.js": "./knowledge-pl.js?h=8b3af3c18c0d",
-  "./knowledge-tr.js": "./knowledge-tr.js?h=83ec81d57945",
-  "./knowledge-uk.js": "./knowledge-uk.js?h=d4acb86c27b0",
-  "./knowledge-ur.js": "./knowledge-ur.js?h=aead511d6776",
-  "./knowledge-ar.js": "./knowledge-ar.js?h=f7874e91d2be",
+  "./knowledge-fr.js": "./knowledge-fr.js?h=062d457dca3d",
+  "./knowledge-es.js": "./knowledge-es.js?h=056b7b3bdf25",
+  "./knowledge-it.js": "./knowledge-it.js?h=c0cf62b7d567",
+  "./knowledge-pl.js": "./knowledge-pl.js?h=3eef68f961ec",
+  "./knowledge-tr.js": "./knowledge-tr.js?h=ef4528e7104c",
+  "./knowledge-uk.js": "./knowledge-uk.js?h=84ab20c1f102",
+  "./knowledge-ur.js": "./knowledge-ur.js?h=4237f2ad4a84",
+  "./knowledge-ar.js": "./knowledge-ar.js?h=5c2e326f61dd",
   "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
   "./fonts/LauscherSans/LauscherSans-Italic.woff2": "./fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
   "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",

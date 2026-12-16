@@ -1278,7 +1278,7 @@ const KNOWLEDGE_ARTICLES_PL = [
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
-            <h5>Zachodnie rozwiązanie (~1700 → dziś)</h5>
+            <h5>Zachodnie rozwiązanie (XIX w. → dziś)</h5>
             <p>Po epoce <em>strojów dobrze temperowanych</em> (jak u Bacha, gdzie każda tonacja zachowywała własny charakter) upowszechnił się <strong>strój równomiernie temperowany (12-TET)</strong>: każdy półton ma dokładnie <code>100 centów</code>. Ucho płaci za to cichą cenę — każda tercja wielka jest za wysoka o ok. <strong>+14 centów</strong>, a kwinta o <strong>−2 centy</strong> węższa — w zamian jednak zyskujemy swobodną modulację we wszystkich 12 tonacjach i potężną harmonię wielogłosową (architektura <em>wertykalna</em>).</p>
           </div>
           <div class="k-compare-box is-peach">
@@ -1291,8 +1291,8 @@ const KNOWLEDGE_ARTICLES_PL = [
           <h4>Porównanie na ucho: Czysty trójdźwięk naturalny vs. fortepian 12-TET</h4>
           <p>Posłuchaj najpierw fizycznie czystego trójdźwięku durowego (<code>4:5:6</code> — kwinta <code>3:2</code>, tercja <code>5:4</code>), a zaraz po nim tego samego akordu C-dur w stroju równomiernie temperowanym (12-TET). Zwróć uwagę na lekkie migotanie tercji 12-TET!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Czysty trójdźwięk (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Strój 12-TET (fortepian)</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Czysty trójdźwięk (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Strój 12-TET (fortepian)</button>
           </div>
         </div>
 
@@ -1343,7 +1343,7 @@ const KNOWLEDGE_ARTICLES_PL = [
           W klasycznej muzyce hindustańskiej — żywej zarówno w północnych Indiach, jak i w Pakistanie (od śpiewu <em>Khyal</em> i mistycznego <em>Qawwali</em> po sitar, sarangi i flet bansuri) — cała muzyka unosi się nad jednym, nieprzerwanie drgającym fundamentem: pełnym alikwotów burdonem <strong>Tanpury</strong> (zazwyczaj prymą <code>Sa</code> i kwintą <code>Pa</code>). Skoro centrum tonalne nie zmienia się co takt, nie ma potrzeby temperowania skali.
         </p>
         <ul class="article-steps-list">
-          <li><strong>22 Shruti (mikrotonalne punkty odniesienia):</strong> Choć <em>Raga</em> używa zazwyczaj 5, 6 lub 7 stopni (<em>Svara</em>), ich dokładną wysokość wybiera spośród <strong>22 subtelnych pozycji (Shruti)</strong> w oktawie. Bardzo nisko opuszczone <code>Ati-Komal Re</code> w Radze Bhairav przyciąga się blisko do <code>Sa</code> znacznie mocniej niż fortepianowa sekunda mała — nadając jej podniosłą powagę poranka.</li>
+          <li><strong>22 Shruti (mikrotonalne punkty odniesienia):</strong> Choć <em>Raga</em> używa zazwyczaj 5, 6 lub 7 stopni (<em>Svara</em>), ich dokładną wysokość wybiera spośród <strong>22 subtelnych pozycji (Shruti)</strong> w oktawie. Bardzo nisko opuszczone <code>Ati-Komal Re</code> w Radze Bhairav leży około 90 centów nad <code>Sa</code>, nieco bliżej niż fortepianowa sekunda mała (100 centów) — nadając jej podniosłą powagę poranka.</li>
           <li><strong>Życie między dźwiękami (Meend, Andolan &amp; Gamak):</strong> Na sitarze lub w głosie prosty, nieruchomy dźwięk wydaje się wręcz nagi. Prawdziwe piękno kryje się w <em>Meend</em> (płynnym ślizgu między tonami), <em>Andolan</em> (łagodnym kołysaniu wokół mikrotonu) i <em>Gamak</em> (energicznych ornamentach). To łuk między nutami opowiada historię.</li>
           <li><strong>Raga i pora dnia:</strong> Raga ma własną ścieżkę wznoszącą (<em>Aroha</em>) i opadającą (<em>Avaroha</em>), główny dźwięk spoczynku (<em>Vadi</em>) i przypisaną porę doby (poranny <em>Bhairav</em> kontra nocna <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (czas cykliczny):</strong> Zamiast marszowych taktów, bębny <em>Tabla</em> krążą w zamkniętych cyklach — np. 16 uderzeń (<em>Teental</em>), 10 (<em>Jhaptal</em>) lub 7 (<em>Rupak</em>) — stale powracając do namagnetyzowanego pierwszego uderzenia: <strong>Sam</strong>.</li>
@@ -1351,7 +1351,7 @@ const KNOWLEDGE_ARTICLES_PL = [
 
         <div class="article-highlight-box">
           <h4>Przykład odsłuchowy: Raga Bhairav nad burdonem Tanpury (Sa–Pa)</h4>
-          <p>Wsłuchaj się w bardzo niski drugi stopień (<code>Ati-Komal Re</code>) oraz spokojne zejście sześciostopniowe wracające do kojącego <code>Sa</code>:</p>
+          <p>Wsłuchaj się w bardzo niski drugi stopień (<code>Ati-Komal Re</code>) oraz obniżony szósty stopień (<code>Komal Dha</code>), z którego melodia wraca do kojącego <code>Sa</code>:</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (Tanpura + intonacja 22-Shruti)</button>
           </div>
@@ -2177,7 +2177,7 @@ function renderPhysicsReferenceHTML_PL() {
         </div>
         <div class="physics-fact-chip">
           <strong>Prezencja i Atak (2 – 6 kHz)</strong>
-          <span>Spółgłoski („S”, „T”), klik kostki i wyrazistość. W tym zakresie ludzkie ucho jest wyjątkowo wyczulone.</span>
+          <span>Spółgłoski („T”, „K”), klik kostki i wyrazistość. W tym zakresie ludzkie ucho jest wyjątkowo wyczulone.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Powietrze i Blask (6 – 20 kHz)</strong>
@@ -2223,7 +2223,7 @@ function renderPhysicsReferenceHTML_PL() {
         Złap strunę za oba końce i ją szarpnij: ponieważ końce nie mogą się ruszać, struna drga jako całość ORAZ jednocześnie dzieli się na połówki (2× szybciej), trzecie części (3×), ćwiartki (4×)… W jednej pojedynczej nucie kryje się cała drabina ukrytych dźwięków!
       </p>
       <p>
-        Klikaj kafelki! Fioletowe tony <strong>7</strong> i <strong>11</strong> („alpejskie F”) wypadają dokładnie <em>między</em> klawiszami fortepianu — to czysta natura bez korekt stroju.
+        Klikaj kafelki! Fioletowe tony <strong>7</strong> i <strong>11</strong> („alpejskie F”) wypadają <em>między</em> klawiszami fortepianu — to czysta natura bez korekt stroju.
       </p>
       <div class="overtone-grid">
         ${PHYSICS_OVERTONES_PL.map(o => `
@@ -2277,8 +2277,8 @@ function renderPhysicsReferenceHTML_PL() {
         <div class="k-compare-box is-sage">
           <h5>Strój czysty (5:4)</h5>
           <p>Zero dudnień — gładkie zlanie, ale nie działa we wszystkich tonacjach:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Czysta tercja (5:4 · gładko)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Czysty trójdźwięk C</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Czysta tercja (5:4 · gładko)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Czysty trójdźwięk C</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Fortepian / Temperowany (+14 c.)</h5>
@@ -2809,7 +2809,7 @@ const RHYTHM_INSTRUMENTS_DATA_PL = [
     name: "Marimba, ksylofon, wibrafon i dzwonki",
     role: "Rytm połączony z pełną melodią i akordami",
     earTip: "Marimba brzmi ciepło, drewniano i krótko; wibrafon lśni miękko i metalicznie z falującym motorycznym tremolem.",
-    desc: "Drewniane lub metalowe sztabki ułożone jak klawiatura nad rurami rezonansowymi. <strong>Marimba</strong> (niska, ciepła) i <strong>ksylofon</strong> (jasny, suchy) powstają z twardego drewna; <strong>wibrafon</strong> (z pedałem i wibratem silnikowym, uwielbiany w jazzie) oraz <strong>dzwonki</strong> — z metalu.",
+    desc: "Drewniane lub metalowe sztabki ułożone jak klawiatura nad rurami rezonansowymi. <strong>Marimba</strong> (niska, ciepła) i <strong>ksylofon</strong> (jasny, suchy) powstają z twardego drewna; <strong>wibrafon</strong> (z pedałem i silnikowym tremolem, uwielbiany w jazzie) oraz <strong>dzwonki</strong> — z metalu.",
     demos: [
       { label: "Marimba (drewniane arpeggio)", style: "marimba", notes: "C4,E4,G4,B4,C5,G4,E4,C4", dur: 0.55, step: 155, articulation: "arpeggio" },
       { label: "Wibrafon (jazzowy blask)", style: "vibraphone", notes: "F4,A4,C5,E5,G5", dur: 1.55, step: 170, articulation: "arpeggio" }
@@ -2957,7 +2957,7 @@ function renderVocalsReferenceHTML_PL() {
         </div>
         <div class="physics-fact-item">
           <strong>Belting (Pop, musical, gospel)</strong>
-          Prowadzi gęstą energię modalną wysoko w górę przy mocnym podparciu oddechowym i otwartych samogłoskach — śmiały, bezpośredni dźwięk aż do g²/c³.
+          Prowadzi gęstą energię modalną wysoko w górę przy mocnym podparciu oddechowym i otwartych samogłoskach — śmiały, bezpośredni dźwięk, zwykle do ok. d²–f² (kobiety) lub a¹–c² (mężczyźni).
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
@@ -3145,7 +3145,7 @@ const INSTRUMENT_MODULES_PL = {
         tuning: "Strój w C (Piccolo +1 oktawa)",
         role: "Srebrzysta góra, tryle i ptasia lekkość",
         earTip: "Powietrzny, czysty, srebrzysty dźwięk z miękkim szmerem oddechu i bez ostrych przydźwięków — klarowniejszy niż jakikolwiek stroik.",
-        desc: "Strumień powietrza rozbija się o krawędź otworu główki fletu, oscylując szybko do środka i na zewnątrz. Niskie dźwięki brzmią aksamitnie i niemal sinusoidalnie, a trzecia oktawa świeci srebrem. Malutkie piccolo przebija nawet potężne tutti orkiestry.",
+        desc: "Strumień powietrza rozbija się o krawędź otworu główki fletu, oscylując szybko do środka i na zewnątrz. Niskie dźwięki brzmią aksamitnie i ciemno, a trzecia oktawa świeci srebrem. Malutkie piccolo przebija nawet potężne tutti orkiestry.",
         demos: [
           { label: "Flet poprzeczny (liryczne legato)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 290, articulation: "legato" }
         ]
@@ -3154,7 +3154,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Flet prosty i fletnia Pana",
         tag: "Flety szczelinowe i wielopiszczałkowe",
         tagClass: "tag-sage",
-        range: "c¹ – d⁴ (od sopranowego po basowy)",
+        range: "f – d⁴ (realne brzmienie, od basowego po sopranowy)",
         tuning: "Najczęściej C (sopran/tenor) lub F (alt/bas)",
         role: "Barokowa kameralistyka, folk i pierwszy krok w nauce",
         earTip: "Bezpośredni, czysto drewniany i prostolinijny bez wibrata — wyraźniejszy niż flet poprzeczny, z delikatnym „pufnięciem” przy zadęciu.",
@@ -3167,7 +3167,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Obój i rożek angielski",
         tag: "Podwójny stroik (wąski stożek)",
         tagClass: "tag-lilac",
-        range: "b – a³ (Rożek angielski w F)",
+        range: "b – a³ (rożek angielski w F: realnie e – c³)",
         tuning: "Obój w C • Wyznacza strój orkiestry a¹",
         role: "Kamerton orkiestry i przejmujące melodie",
         earTip: "Natychmiast rozpoznawalny po skupionym, lekko nosowym i przejmującym rdzeniu, który cienką nicią przebija całą orkiestrę.",
@@ -3180,7 +3180,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Klarnet i klarnet basowy",
         tag: "Pojedynczy stroik (cylinder)",
         tagClass: "tag-sage",
-        range: "d – b³ (Klarnet basowy do B₁)",
+        range: "d – b³ realnie (klarnet basowy do B₁)",
         tuning: "Najczęściej w B lub A (transponujący)",
         role: "Od ciepłego rejestru dolnego po jazz i klezmer",
         earTip: "W dole aksamitnie pusty i drewniany (prawie same nieparzyste alikwoty), w górze jasny, okrągły i bardzo zwinny.",
@@ -3197,7 +3197,7 @@ const INSTRUMENT_MODULES_PL = {
         tuning: "Strój w C (rura złożona w literę U)",
         role: "Suche staccato w basie i śpiewny tenor",
         earTip: "Krótko grany — suchy, sprężysty i figlarny; w legato ciepły i drewniany niczym melancholijny baryton.",
-        desc: "Ponad 2,60\u00a0m stożkowej drewnianej rury złożonej w kształt litery U. W krótkim staccato brzmi dowcipnie i wyraziście, natomiast w górnym rejestrze kantylenowym śpiewa ciepło niczym baryton. Kontrafagot sięga aż do subkontra B₂.",
+        desc: "Ponad 2,60\u00a0m stożkowej drewnianej rury złożonej w kształt litery U. W krótkim staccato brzmi dowcipnie i wyraziście, natomiast w górnym rejestrze kantylenowym śpiewa ciepło niczym baryton. Kontrafagot brzmi o oktawę niżej niż w zapisie i sięga aż do subkontra B₂.",
         demos: [
           { label: "Fagot staccato (suchy)", style: "bassoon", notes: "Bb1,F2,Bb2,D3,F3,D3", dur: 0.5, step: 240, articulation: "staccato" },
           { label: "Fagot legato (tenor)", style: "bassoon", notes: "F2,A2,C3,D3,C3", dur: 0.95, step: 340, articulation: "legato" }
@@ -3207,7 +3207,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Rodzina saksofonów (sopranowy, altowy, tenorowy, barytonowy)",
         tag: "Nowoczesna hybryda",
         tagClass: "tag-lilac",
-        range: "Des – f³ (realne brzmienie)",
+        range: "Des – es³ (realne brzmienie)",
         tuning: "Naprzemiennie Es (Alt/Baryton) i B (Sopran/Tenor)",
         role: "Jazz, big-band, funk, soul i popowe solówki",
         earTip: "Cieplejszy i bardziej zadziorny niż klarnet, pełniejszy niż obój — z niepowtarzalną śpiewną ostrością.",
@@ -3292,7 +3292,7 @@ const INSTRUMENT_MODULES_PL = {
         tuning: "Stroje w F, Es, C lub B",
         role: "Dostojny subbas i miękkie wsparcie orkiestry",
         earTip: "Pełny, okrągły i aksamitnie głęboki dół bez ostrego brzęczenia — podtrzymuje całą blachę jak miękki fundament.",
-        desc: "Ponad 5–6\u00a0m szeroko rozwartej rury mosiężnej daje zdumiewająco okrągły, miękki i pluszowy bas bez ostrego metalicznego brzęku. W orkiestrach dętych tuba wraz ze śpiewnym <em>eufonium</em> buduje głęboki dół.",
+        desc: "Od 3,7 do 5,5\u00a0m (tuba F lub B) szeroko rozwartej rury mosiężnej daje zdumiewająco okrągły, miękki i pluszowy bas bez ostrego metalicznego brzęku. W orkiestrach dętych tuba wraz ze śpiewnym <em>eufonium</em> buduje głęboki dół.",
         demos: [
           { label: "Fundament tuby (oktawa + kwinta)", style: "tuba", notes: "F1,C2,F2", dur: 1.05, step: 420, articulation: "legato" }
         ]
@@ -3353,11 +3353,11 @@ const INSTRUMENT_MODULES_PL = {
         name: "Organy piszczałkowe i fisharmonia",
         tag: "Aerofon (wiatrownica i głosy)",
         tagClass: "tag-lilac",
-        range: "Subbasy 16′/32′ (< 16\u00a0Hz!) po mikstury 1′",
+        range: "Pedał do 32′ (C₂ ≈ 16,4\u00a0Hz) po mikstury 1′",
         tuning: "Piszczałki wargowe i języczkowe w stopażach",
         role: "Monumentalna polifonia z nieskończonym wybrzmieniem",
         earTip: "Dźwięk nie gaśnie po naciśnięciu klawisza, lecz stoi pełną mocą w przestrzeni, dopóki nie puścisz klawisza.",
-        desc: "Klawisze manuałów i klawiatury nożnej otwierają wentyle, kierując sprężone powietrze do setek lub tysięcy piszczałek. <em>Piszczałki wargowe</em> brzmią jak flety, a <em>języczkowe</em> jak trąbki czy oboje. Dźwięk trwa z pełną mocą tak długo, jak długo trzymasz klawisz!",
+        desc: "Klawisze manuałów i klawiatury nożnej otwierają wentyle, kierując sprężone powietrze do setek lub tysięcy piszczałek. <em>Piszczałki wargowe</em> brzmią jak flety, a <em>języczkowe</em> jak trąbki czy oboje. Dźwięk trwa z pełną mocą tak długo, jak długo trzymasz klawisz! <strong>Fisharmonia</strong> brzmi natomiast dzięki przelotowym metalowym stroikom – jak akordeon i harmonijka ustna.",
         demos: [
           { label: "Organy piszczałkowe (pełna registracja)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2.0, step: 0 }
         ]
@@ -3366,7 +3366,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Fender Rhodes i stage piano",
         tag: "Elektromechaniczne kamertony",
         tagClass: "tag-peach",
-        range: "73 do 88 klawiszy (E – e⁴)",
+        range: "73 do 88 klawiszy (E₁ – e⁴)",
         tuning: "Metalowe pręciki (tines) nad przetwornikami",
         role: "Jazz, neo-soul, ballady popowe i lo-fi",
         earTip: "Dzwoneczkowy, ciepły atak (niczym subtelne metalowe „pling”) nad miękkim tonem podstawowym, często z kołyszącym tremolem.",
@@ -3392,11 +3392,11 @@ const INSTRUMENT_MODULES_PL = {
         name: "Akordeon i bandoneon",
         tag: "Stroiki przelotowe + miech",
         tagClass: "tag-lilac",
-        range: "f – a³ (dyskant + guzikowy manuał basowy)",
+        range: "f – a³ (dyskant; basy brzmią niżej)",
         tuning: "Chóry stroikowe (często z lekkim odstrojeniem musette)",
         role: "Tango, chanson, muzyka świata, folk i muzyka nowa",
         earTip: "Ciepły, oddychający dźwięk miecha z drobnym falowaniem (tremolem) lekko rozstrojonych chórów stroików.",
-        desc: "Rozciąganie i ściskanie <em>miecha</em> kieruje powietrze przez dziesiątki metalowych stroików. Podobnie jak na smyczkach, grający może wzmacniać dźwięk w trakcie jego trwania (crescendo na jednej nucie!). Argentyński <em>bandoneon</em> niesie tęskną duszę tanga.",
+        desc: "Rozciąganie i ściskanie <em>miecha</em> kieruje powietrze przez dziesiątki metalowych stroików. Podobnie jak na smyczkach, grający może wzmacniać dźwięk w trakcie jego trwania (crescendo na jednej nucie!). Wynaleziony w Niemczech <em>bandoneon</em> niesie tęskną duszę tanga.",
         demos: [
           { label: "Akordeon (melodia musette)", style: "accordion", notes: "A3,C4,E4,A4,G4,E4", dur: 0.9, step: 270, articulation: "legato" }
         ]
@@ -3445,7 +3445,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Gitara elektryczna i tor sygnału",
         tag: "Przetworniki magnetyczne + wzmacniacz",
         tagClass: "tag-lilac",
-        range: "E – e³ (plus podciągnięcia i flageolety)",
+        range: "E – e³ (realnie • w nutach o oktawę wyżej; plus podciągnięcia i flageolety)",
         tuning: "E – A – d – g – h – e¹ (oraz obniżone stroje)",
         role: "Funkowe riffy, krystaliczny clean, crunch i śpiewne solówki",
         earTip: "Na kanale clean perli się krystalicznie i bezpośrednio; z przesterem alikwoty zagęszczają dźwięk w nośne riffy rockowe.",
@@ -3459,7 +3459,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Gitara basowa (4-, 5-strunowa i bezprogowa)",
         tag: "Pomost między stopą a harmonią",
         tagClass: "tag-sage",
-        range: "E₁ (lub H₂ w 5-strunowej) – g¹",
+        range: "E₁ (lub H₂ w 5-strunowej) – g¹ (realnie • w nutach o oktawę wyżej)",
         tuning: "E₁ – A₁ – D – G",
         role: "Fundament groovu z perkusją, wsparcie basu w każdym gatunku",
         earTip: "Zwarty, klarowny atak oktawę pod gitarą — łączy rytm z prymami akordów.",
@@ -3485,14 +3485,14 @@ const INSTRUMENT_MODULES_PL = {
         name: "Ukulele, mandolina i banjo",
         tag: "Kompaktowe barwy folkowe i akustyczne",
         tagClass: "tag-sage",
-        range: "c¹ – a³ (zależnie od instrumentu)",
+        range: "d – a³ (banjo od d, mandolina od g, ukulele od c¹)",
         tuning: "Ukulele: g¹–c¹–e¹–a¹ • Mandolina: jak skrzypce",
         role: "Słoneczny akompaniament, bluegrass, folk i indie pop",
         earTip: "Ukulele lekkie, wysokie i słoneczne; mandolina srebrzysta z podwójnym tremolem; banjo ostre i perkusyjne dzięki membranie bębnowej.",
         desc: "Hawajskie <strong>ukulele</strong> ma 4 miękkie nylonowe struny w stroju re-entrant (górna struna brzmi wysoko!). <strong>Mandolina</strong> używa czterech par stalowych strun strojonych jak skrzypce. W <strong>banjo</strong> mostek przekazuje drgania na naciągniętą membranę, dając ostry, bezpośredni twang.",
         demos: [
           { label: "Ukulele (słoneczne szarpanie)", style: "ukulele", notes: "G4,C4,E4,A4,G4,C5", dur: 0.85, step: 150, articulation: "arpeggio" },
-          { label: "Banjo (sprężysty twang)", style: "banjo", notes: "G4,D4,G4,B4,D5,B4", dur: 0.55, step: 155, articulation: "arpeggio" }
+          { label: "Banjo (sprężysty twang)", style: "banjo", notes: "G4,D3,G3,B3,D4,B3", dur: 0.55, step: 155, articulation: "arpeggio" }
         ]
       },
       {
@@ -3540,7 +3540,7 @@ const INSTRUMENT_MODULES_PL = {
         tuning: "Volt/Octave lub MIDI (aż po mikrotonalność)",
         role: "Potężne basy, melodyjne leady i ciepłe analogowe pady",
         earTip: "Gęsta, bogata w alikwoty barwa, która przez otwieranie i przymykanie filtra z rezonansem płynnie przechodzi z matowej w lśniącą.",
-        desc: "Klasyczny schemat Minimooga: <strong>1. Oscylator (VCO)</strong> generuje surowe fale bogate w alikwoty — <em>piłę</em> (wszystkie składowe: tłusto i smyczkowo), <em>prostokąt/kwadrat</em> (nieparzyste: pusto i drewnianie) albo <em>trójkąt/sinus</em> (czysto). <strong>2. Filtr (VCF)</strong> rzeźbi jasność przez <em>Cutoff</em> i <em>Resonance</em>! <strong>3. Obwiednia (ADSR)</strong> steruje Attack, Decay, Sustain i Release.",
+        desc: "Klasyczny schemat Minimooga: <strong>1. Oscylator (VCO)</strong> generuje surowe fale bogate w alikwoty — <em>piłę</em> (wszystkie składowe: tłusto i smyczkowo), <em>prostokąt/kwadrat</em> (kwadrat tylko nieparzyste, wąski impuls także parzyste — od pustego po nosowy) albo <em>trójkąt/sinus</em> (czysto). <strong>2. Filtr (VCF)</strong> rzeźbi jasność przez <em>Cutoff</em> i <em>Resonance</em>! <strong>3. Obwiednia (ADSR)</strong> steruje Attack, Decay, Sustain i Release.",
         demos: [
           { label: "Lead z fali piłokształtnej (legato)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 240, articulation: "legato" },
           { label: "Filter sweep (cutoff + rezonans)", style: "synth-filter", notes: "C2,G2,C3,E3", dur: 2.2, step: 0 },
@@ -3628,7 +3628,7 @@ const INSTRUMENT_MODULES_PL = {
         name: "Orkiestra symfoniczna (~70–100 muzyków)",
         tag: "4 klasyczne sekcje",
         tagClass: "tag-peach",
-        range: "Od subbasu kontrabasów po blask piccolo (16\u00a0Hz – > 4\u00a0kHz)",
+        range: "Od subbasu kontrabasów po blask piccolo (~28\u00a0Hz – > 4\u00a0kHz)",
         tuning: "Strój koncertowy a¹ = 440–443\u00a0Hz",
         role: "Maksymalna rozpiętość dynamiki i bogactwo barw",
         earTip: "Szeroki, nośny dywan smyczków jako podstawa, nad nim punktowe barwy drewna i promienne kulminacje blachy.",
@@ -3881,7 +3881,7 @@ const MODES_ENCYCLOPEDIA_PL = [
     formula: "1 · b2 · b3 · 4 · b5 · b6 · b7",
     steps: "P – C – C – P – C – C – C",
     charNote: "Kwinta zmniejszona (b5, np. Ges) + b2",
-    vamp: "i° – bII (Cm7b5 – Des)",
+    vamp: "iø7 – bII (Cm7b5 – Des)",
     desc: "Jedyna skala diatoniczna pozbawiona stabilnej kwinty czystej nad toniką. Sam akord toniki jest zmniejszony lub półzmniejszony (m7b5), dając wrażenie braku gruntu pod stopami.",
     usage: "<strong>W muzyce:</strong> Rzadko spotykana jako samodzielna tonacja całego utworu (jak klimat <em>Army of Me</em> Björk lub prog-metal), lecz niezastąpiona w jazzie nad akordami półzmniejszonymi (iiø7 w molowym ii–V–i) i w kinie grozy.",
     notes: "C4,Db4,Eb4,F4,Gb4,Ab4,Bb4,C5",
@@ -4291,11 +4291,11 @@ function renderKeysReferenceHTML_PL(circleFilter = "all") {
       </div>
       <h4>Dlaczego dęte w partyturze mają inne znaki przykluczowe niż fortepian</h4>
       <p>
-        Podczas gdy fortepian, gitara, smyczki i flet czytają w <strong>stroju rzeczywistym (w C)</strong>, wiele instrumentów dętych transponuje zapis, aby chwyty palcowe pozostawały takie same niezależnie od wielkości instrumentu:
+        Podczas gdy fortepian, smyczki i flet czytają w <strong>stroju rzeczywistym (w C)</strong>, wiele instrumentów dętych transponuje zapis, aby chwyty palcowe pozostawały takie same niezależnie od wielkości instrumentu:
       </p>
       <ul class="k-physics-list">
-        <li><strong>Instrumenty w B (trąbka, klarnet, saksofon tenorowy):</strong> Zapisane <code>C</code> brzmi w rzeczywistości jak <code>B</code> (sekundę wielką niżej). Gdy zespół gra w <code>B-dur (2♭)</code>, trąbka czyta czyste <code>C-dur (0 znaków)</code>!</li>
-        <li><strong>Instrumenty w Es (saksofon altowy, saksofon barytonowy):</strong> Zapisane <code>C</code> brzmi jak <code>Es</code> (sekstę wielką niżej). Gdy zespół gra w <code>Es-dur (3♭)</code>, saksofon altowy czyta spokojnie białe <code>C-dur</code>.</li>
+        <li><strong>Instrumenty w B (trąbka, klarnet, saksofon tenorowy):</strong> Zapisane <code>C</code> brzmi w rzeczywistości jak <code>B</code> (trąbka i klarnet sekundę wielką niżej, saksofon tenorowy dodatkowo o oktawę – nonę wielką niżej). Gdy zespół gra w <code>B-dur (2♭)</code>, trąbka czyta czyste <code>C-dur (0 znaków)</code>!</li>
+        <li><strong>Instrumenty w Es (saksofon altowy, saksofon barytonowy):</strong> Zapisane <code>C</code> brzmi jak <code>Es</code> (saksofon altowy sekstę wielką niżej, barytonowy dodatkowo o oktawę). Gdy zespół gra w <code>Es-dur (3♭)</code>, saksofon altowy czyta spokojnie białe <code>C-dur</code>.</li>
         <li><strong>Instrumenty w F (waltornia, rożek angielski):</strong> Zapisane <code>C</code> brzmi o kwintę czystą niżej, jako <code>F</code>.</li>
       </ul>
       <p class="k-tip"><strong>„Charakter” tonacji:</strong> Przed strojem równomiernie temperowanym nierówne odstępy nadawały każdej tonacji własny smak (łagodne <em>Des-dur</em>, świąteczne <em>D-dur</em>). Dziś matematyka wszystkich 12 jest identyczna — lecz prawdziwe instrumenty wciąż barwią każdą tonację pustymi strunami, rezonansem czary i rejestrem głosu.</p>
@@ -4321,7 +4321,7 @@ function renderSingAndPlayReferenceHTML_PL() {
         </div>
         <div class="physics-fact-item">
           <strong>Opanuj rytm przed dźwiękami</strong>
-          90% zacięć wynika z rytmu, nie ze złych dźwięków! Gdy sylaba tekstu wypada pomiędzy uderzeniami ręki, dłoń zatrzymuje się odruchowo — dopóki oba rytmy nie zazębią się w czasie.
+          Większość zacięć wynika z rytmu, nie ze złych dźwięków! Gdy sylaba tekstu wypada pomiędzy uderzeniami ręki, dłoń zatrzymuje się odruchowo — dopóki oba rytmy nie zazębią się w czasie.
         </div>
         <div class="physics-fact-item">
           <strong>Nuć na „La” albo „Du” na start</strong>
@@ -4385,7 +4385,7 @@ function renderSingAndPlayReferenceHTML_PL() {
           <strong>Ćwiczenie 4 — Synkopy i pułapka „4-i”:</strong> W śpiewie pop i soul fraza często wchodzi o pół miary <em>wcześniej</em> (na <code>4-i</code>), podczas gdy gitara lub piano zmienia akord dokładnie na 1. Wystukuj równe ćwierćnuty, zaczynając wokal na „i”.
         </li>
         <li>
-          <strong>Ćwiczenie 5 — Ruchomy bas kontra stała nuta:</strong> Graj prostą linię basu (np. <code>C – F – G – C</code>), podczas gdy głos trzyma jedną wspólną nutę (<code>G</code>) — albo odwrotnie: trzymaj jeden statyczny akord i śpiewaj gamy w górę oraz w dół.
+          <strong>Ćwiczenie 5 — Ruchomy bas kontra stała nuta:</strong> Graj prostą linię basu (np. <code>C – F – G – C</code>), podczas gdy głos trzyma jedną nutę (<code>G</code>, nad F chwilowo jako nona) — albo odwrotnie: trzymaj jeden statyczny akord i śpiewaj gamy w górę oraz w dół.
         </li>
         <li>
           <strong>Ćwiczenie 6 — 20-sekundowe nagranie telefonem:</strong> Nagraj krótki fragment na dyktafon i od razu odsłuchaj. Świeże ucho natychmiast wychwyci niezauważalne podczas grania przyspieszenia czy urwane miary.
@@ -4715,8 +4715,8 @@ function renderNotationReferenceHTML_PL() {
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
-    { step: 6, accidental: 0 },
-    { step: 6, accidental: -1 }
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
   ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
@@ -4726,7 +4726,7 @@ function renderNotationReferenceHTML_PL() {
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
-    { step: 2, accidental: 0 }
+    { step: 3, accidental: 0 }
   ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
   const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
   const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
@@ -4838,7 +4838,7 @@ function renderNotationReferenceHTML_PL() {
 
       <div class="k-meta-box">
         <div><strong>To samo środkowe c¹ (C4) łączy wszystkie trzy klucze:</strong> w <strong>wiolinowym</strong> siedzi na 1. linii dodanej <em>dolnej</em>, w <strong>altowym</strong> dokładnie w <em>środku (3. linia)</em>, a w <strong>basowym</strong> na 1. linii dodanej <em>górnej</em>!</div>
-        <div><strong>Klucze specjalne (przegląd):</strong> <strong>Klucz tenorowy</strong> przesuwa ten sam klucz C na 4. linię (dla wysokich partii wiolonczeli, fagotu i puzonu), a klucze oktawowe (<code>8vb</code> / <code>8va</code>) transponują zapis gitary lub fletu piccolo bez nadmiaru linii dodanych.</div>
+        <div><strong>Klucze specjalne (przegląd):</strong> <strong>Klucz tenorowy</strong> przesuwa ten sam klucz C na 4. linię (dla wysokich partii wiolonczeli, fagotu i puzonu), a klucze oktawowe (klucz wiolinowy z małą ósemką pod lub nad nim) transponują zapis gitary lub fletu piccolo bez nadmiaru linii dodanych.</div>
       </div>
     </article>
 
@@ -5402,10 +5402,10 @@ const CHORDS_REFERENCE_COPY_PL = {
   sec6Title: "Jak bezbłędnie czytać symbole akordów",
   sec6Intro: "Śpiewniki, Real Booki i zapisy pop często używają różnych skrótów dla tego samego akordu. Oto szybki słowniczek:",
   sec6Rows: [
-    { code: "C · Cmaj · CΔ", meaning: "Trójdźwięk durowy (1–3–5)" },
+    { code: "C", meaning: "Trójdźwięk durowy (1–3–5)" },
     { code: "Cm · Cmin · C-", meaning: "Trójdźwięk molowy (1–♭3–5)" },
     { code: "C7", meaning: "Dominanta 7 (dur + septyma mała: 1–3–5–♭7)" },
-    { code: "Cmaj7 · CΔ7 · CM7", meaning: "Wielkoseptymowy (dur + septyma wielka: 1–3–5–7)" },
+    { code: "Cmaj7 · CΔ · CΔ7 · CM7", meaning: "Wielkoseptymowy (dur + septyma wielka: 1–3–5–7)" },
     { code: "Cm7 · C-7", meaning: "Molowy 7 (moll + septyma mała: 1–♭3–5–♭7)" },
     { code: "C° · Cdim / C°7", meaning: "Zmniejszony / Zmniejszony septymowy" },
     { code: "Cø7 · Cm7♭5", meaning: "Półzmniejszony (1–♭3–♭5–♭7)" },
@@ -5606,7 +5606,7 @@ const COUNTERPOINT_REFERENCE_COPY_PL = {
   sec1Tag: "1. Czym jest kontrapunkt?",
   sec1Chip: "Punctus contra punctum",
   sec1Title: "Gdy dwie melodie prowadzą równorzędną rozmowę",
-  sec1Lead: "Słowo <strong>kontrapunkt</strong> pochodzi od łacińskiego <em>punctus contra punctum</em> — dosłownie „nuta przeciw nucie”. Zamiast jednej melodii z akordowym tłem kontrapunkt splata <strong>dwie lub więcej niezależnych linii melodycznych</strong> tak, by każda była śpiewna sama w sobie, a razem tworzyły spójną harmonię:",
+  sec1Lead: "Słowo <strong>kontrapunkt</strong> pochodzi od łacińskiego <em>punctus contra punctum</em> — dosłownie „punkt przeciw punktowi” (punkt = nuta). Zamiast jednej melodii z akordowym tłem kontrapunkt splata <strong>dwie lub więcej niezależnych linii melodycznych</strong> tak, by każda była śpiewna sama w sobie, a razem tworzyły spójną harmonię:",
   sec1LeftTitle: "Homofonia (Pionowo)",
   sec1LeftText: "Jedna główna melodia prowadzi, a pozostałe głosy tworzą pod nią zwarty akordowy dywan. Idealna, gdy na pierwszym planie jest tekst i wokal.",
   sec1RightTitle: "Polifonia / Kontrapunkt (Poziomo)",
@@ -5648,7 +5648,7 @@ const COUNTERPOINT_REFERENCE_COPY_PL = {
   sec3Items: [
     "<strong>Konsonanse doskonałe (<code>1, 5, 8</code>):</strong> Pryma, kwinta i oktawa mają tak proste proporcje drgań, że ich alikwoty niemal się pokrywają. Gdy dwa głosy idą równolegle w kwintach lub oktawach, ucho na chwilę zlewa je w jeden głos — wielogłos znika!",
     "<strong>Konsonanse niedoskonałe (<code>3, 6</code>):</strong> Tercje i seksty to kręgosłup kontrapunktu: brzmią pełnie i ciepło, zachowując odrębność linii.",
-    "<strong>Dysonanse (<code>2, 4, 7, tryton</code>):</strong> Tarcie dodaje życia i pędu. W stylu ścisłym dysonans nie wpada nagle, lecz pojawia się płynnie jako dźwięk przejściowy lub przygotowane opóźnienie i rozwiązuje się sekundowo.",
+    "<strong>Dysonanse (<code>2, 4, 7, tryton</code>):</strong> Tarcie dodaje życia i pędu. W stylu ścisłym dysonans nie wpada nagle, lecz pojawia się płynnie jako dźwięk przejściowy lub przygotowane opóźnienie i rozwiązuje się sekundowo. Kwarta jest dysonansem tylko nad najniższym głosem – akustycznie 4:3 to konsonans.",
     "<strong>Podział rytmiczny i osobne szczyty:</strong> Gdy jeden głos odpoczywa na długiej nucie, drugi rozkwita — a każda linia ma swój najwyższy punkt w innym miejscu."
   ],
   sec3BtnParFifths: "▶ Równoległe kwinty (głosy zlewają się pusto)",
@@ -5676,7 +5676,7 @@ const COUNTERPOINT_REFERENCE_COPY_PL = {
   sec5Lead: "Kontrapunkt staje się szczególnie porywający, gdy głosy nie tylko do siebie pasują, ale <strong>przekazują sobie ten sam temat muzyczny</strong>:",
   sec5Items: [
     "<strong>Imitacja:</strong> Głos 2 podejmuje ten sam motyw zaraz po głosie 1 — często w tej samej wysokości, oktawę niżej lub kwintę wyżej.",
-    "<strong>Kanon:</strong> Najbardziej rygorystyczna forma imitacji. Wszystkie głosy śpiewają lub grają identyczną melodię z przesunięciem w czasie (jak „Panie Janie” czy Kanon Pachelbela).",
+    "<strong>Kanon:</strong> Najbardziej rygorystyczna forma imitacji. Wszystkie głosy śpiewają lub grają identyczną melodię z przesunięciem w czasie (jak „Panie Janie”; w Kanonie Pachelbela kanon tworzą trzy skrzypce nad powtarzanym basem).",
     "<strong>Fuga:</strong> Korona polifonii (mistrzostwo Jana Sebastiana Bacha). Jeden głos przedstawia temat (<em>Dux</em>), drugi odpowiada w kwincie (<em>Comes</em>), a pierwszy snuje własny <em>kontrapunkt towarzyszący</em>.",
     "<strong>Lustra i przemiany:</strong> Kompozytorzy odwracają temat do góry nogami (<em>inwersja</em> — każdy krok w górę idzie w dół), rozciągają go (<em>augmentacja</em>) lub grają wspak (<em>rak</em>)."
   ],
@@ -5715,7 +5715,7 @@ const INTONATION_REFERENCE_COPY_PL = {
   sec2Tag: "2. Słyszenie dudnień",
   sec2Chip: "Akustyczny kompas",
   sec2Title: "Dlaczego ucho odbiera nieczystość jako „falowanie”",
-  sec2Lead: "Gdy dwa dźwięki są minimalnie rozstrojone, ich fale na przemian się wzmacniają i znoszą, tworząc rytmiczne pulsowanie zwane <strong>dudnieniem</strong>. Im większy błąd, tym szybsze migotanie. Gdy dźwięk zbliża się do czystego miejsca, falowanie zwalnia i znika w spokojnym rezonansie.",
+  sec2Lead: "Gdy dwa dźwięki są minimalnie rozstrojone, ich fale na przemian się wzmacniają i znoszą, tworząc rytmiczne pulsowanie zwane <strong>dudnieniem</strong>. Im większy błąd, tym szybsze migotanie. Gdy dźwięk zbliża się do czystego miejsca, falowanie zwalnia i znika w spokojnym rezonansie. Tempo zależy też od wysokości: przy a¹ (440\u00a0Hz) 30\u00a0centów daje ok. 8 dudnień na sekundę, a 10\u00a0centów ok. 2,5 – oktawę niżej tylko połowę.",
   sec2Facts: [
     {
       name: "±30–35 ct (wyraźne)",
@@ -5779,7 +5779,7 @@ const INTONATION_REFERENCE_COPY_PL = {
     "<strong>Pryma i kwinta jako kotwice:</strong> Bas i kwinta tworzą fundament. Gdy stoją stabilnie, tercje i seksty niemal same odnajdują swoje miejsce.",
     "<strong>Głośność i rejestr:</strong> W crescendo i wysokich dźwiękach łatwo pójść za wysoko – zachowaj swobodę i słuchaj w dół ku basowi."
   ],
-  sec4BtnChordSharp: "▶ Akord durowy: tercja za wysoko (+18 ct)",
+  sec4BtnChordSharp: "▶ Akord durowy: tercja za wysoko (+18\u00a0ct ponad czystą)",
   sec4BtnChordJust: "▶ Akord durowy: strój czysty",
   sec4BtnMinorJust: "▶ Akord molowy: strój czysty",
 

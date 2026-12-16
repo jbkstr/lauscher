@@ -1279,7 +1279,7 @@ const KNOWLEDGE_ARTICLES_EN = [
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
-            <h5>The Western Choice (~1700 → Today)</h5>
+            <h5>The Western Choice (19th c. → Today)</h5>
             <p>After centuries of unequal <em>well-tempered</em> tunings (as in Bach, where every key kept its own personality), the West standardized <strong>12-Tone Equal Temperament (12-TET)</strong>: every semitone is mathematically locked to <code>100 cents</code>. The ear pays a subtle acoustic price — every major third is about <strong>+14 cents</strong> sharp and every fifth <strong>−2 cents</strong> narrow — in exchange for unlimited modulation across all 12 keys and towering multi-voice harmony (<em>vertical</em> architecture).</p>
           </div>
           <div class="k-compare-box is-peach">
@@ -1292,8 +1292,8 @@ const KNOWLEDGE_ARTICLES_EN = [
           <h4>Listening Lab: Pure Natural Triad vs. Western 12-TET Piano</h4>
           <p>First listen to the acoustically pure major triad (<code>4:5:6</code> — fifth <code>3:2</code>, major third <code>5:4</code>), then immediately hear the same C major chord in equal temperament (12-TET). Notice the subtle shimmer inside the 12-TET major third!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Pure Just Triad (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Equal-Tempered 12-TET</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Pure Just Triad (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Equal-Tempered 12-TET</button>
           </div>
         </div>
 
@@ -1344,7 +1344,7 @@ const KNOWLEDGE_ARTICLES_EN = [
           In North Indian and Pakistani classical traditions — spanning <em>Khyal</em> vocal artistry, devotional <em>Qawwali</em>, Sitar, Sarangi, and Bansuri — the entire musical canvas rests atop one unbroken, overtone-saturated reference: the shimmering drone of the <strong>Tanpura</strong> (typically tonic <code>Sa</code> and fifth <code>Pa</code>). Because harmony never jumps from root to root, performers never need tempered compromises.
         </p>
         <ul class="article-steps-list">
-          <li><strong>22 Shrutis (Microtonal Anchors):</strong> While a <em>Raga</em> uses 5, 6, or 7 main scale steps (<em>Svara</em>), intonation draws from <strong>22 delicate microtonal positions (Shrutis)</strong> across the octave. For example, the deeply lowered <code>Ati-Komal Re</code> in Raga Bhairav leans noticeably closer to the tonic <code>Sa</code> than a piano’s minor second — unlocking its solemn, dawn-lit gravity.</li>
+          <li><strong>22 Shrutis (Microtonal Anchors):</strong> While a <em>Raga</em> uses 5, 6, or 7 main scale steps (<em>Svara</em>), intonation draws from <strong>22 delicate microtonal positions (Shrutis)</strong> across the octave. For example, the deeply lowered <code>Ati-Komal Re</code> in Raga Bhairav sits about 90 cents above the tonic <code>Sa</code> — a touch closer than a piano’s minor second (100 cents) — unlocking its solemn, dawn-lit gravity.</li>
           <li><strong>The Living Space Between Notes (Meend, Andolan &amp; Gamak):</strong> On a Sitar or voice, a rigid, unornamented note often feels bare. True artistry dwells in <em>Meend</em> (seamless gliding curves between notes), <em>Andolan</em> (slow, meditative oscillation around a microtone), and <em>Gamak</em> (vigorous ornamental arcs). Music lives in the curving bridges between pitches as much as in the destinations.</li>
           <li><strong>Raga &amp; Time of Day:</strong> A Raga is an entire melodic personality defined by ascending (<em>Aroha</em>) and descending (<em>Avaroha</em>) rules, a primary resting note (<em>Vadi</em>), and even its ideal hour (morning Ragas like <em>Bhairav</em> vs. midnight Ragas like <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (Cyclical Time):</strong> Rather than marching straight down barlines, rhythm on the <em>Tabla</em> revolves in closed cycles — such as 16 beats (<em>Teental</em>), 10 beats (<em>Jhaptal</em>), or 7 beats (<em>Rupak</em>) — continuously returning home to beat one, the magnetic <strong>Sam</strong>.</li>
@@ -1352,7 +1352,7 @@ const KNOWLEDGE_ARTICLES_EN = [
 
         <div class="article-highlight-box">
           <h4>Listening Lab: Raga Bhairav over Resonant Tanpura Drone (Sa–Pa)</h4>
-          <p>Focus closely on the extra-low second degree (<code>Ati-Komal Re</code>) and the calm, six-step descent settling back into <code>Sa</code>:</p>
+          <p>Focus closely on the extra-low second degree (<code>Ati-Komal Re</code>) and the lowered sixth degree (<code>Komal Dha</code>) as the line settles back into <code>Sa</code>:</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (Tanpura + 22-Shruti Intonation)</button>
           </div>
@@ -2218,7 +2218,7 @@ function renderPhysicsReferenceHTML_EN() {
         </div>
         <div class="physics-fact-chip">
           <strong>Presence &amp; Bite (2 – 6 kHz)</strong>
-          <span>Consonants (“S”, “T”), pick clicks, snare snap. Human ears are extra sensitive right here.</span>
+          <span>Consonants (“T”, “K”), pick clicks, snare snap. Human ears are extra sensitive right here.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Air &amp; Shimmer (6 – 20 kHz)</strong>
@@ -2318,8 +2318,8 @@ function renderPhysicsReferenceHTML_EN() {
         <div class="k-compare-box is-sage">
           <h5>Pure Just Intonation (5:4)</h5>
           <p>Zero beating — melts smoothly together, but doesn’t work cleanly across all keys:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Pure 3rd (5:4 · Steady)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Pure C Major Triad</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Pure 3rd (5:4 · Steady)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Pure C Major Triad</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Piano / Equal Temperament (+14 ct)</h5>
@@ -2842,7 +2842,7 @@ const RHYTHM_INSTRUMENTS_DATA_EN = [
     name: "Marimba, Xylophone, Vibraphone & Glockenspiel",
     role: "Rhythm with full melody & chords",
     earTip: "Marimba sounds warm, woody, and short; vibraphone shimmers softly and metallically with a floating motor tremolo.",
-    desc: "Wooden or metal bars arranged like a piano keyboard above resonator tubes. <strong>Marimba</strong> (deep, warm) and <strong>xylophone</strong> (bright, dry) are made of hardwood; <strong>vibraphone</strong> (with sustain pedal &amp; motor vibrato, beloved in jazz) and <strong>glockenspiel</strong> are made of metal.",
+    desc: "Wooden or metal bars arranged like a piano keyboard above resonator tubes. <strong>Marimba</strong> (deep, warm) and <strong>xylophone</strong> (bright, dry) are made of hardwood; <strong>vibraphone</strong> (with sustain pedal &amp; motor tremolo, beloved in jazz) and <strong>glockenspiel</strong> are made of metal.",
     demos: [
       { label: "Marimba (Wood Arpeggio)", style: "marimba", notes: "C4,E4,G4,B4,C5,G4,E4,C4", dur: 0.55, step: 155, articulation: "arpeggio" },
       { label: "Vibraphone (Jazz Shimmer)", style: "vibraphone", notes: "F4,A4,C5,E5,G5", dur: 1.55, step: 170, articulation: "arpeggio" }
@@ -2986,7 +2986,7 @@ function renderVocalsReferenceHTML_EN() {
         </div>
         <div class="physics-fact-item">
           <strong>Belting (Pop, Musical Theater, Gospel)</strong>
-          Carries chest-dominant richness upward into high territory using vigorous breath support and bright vowel shaping — bold, direct presence up around G5/C6.
+          Carries chest-dominant richness upward into high territory using vigorous breath support and bright vowel shaping — bold, direct presence, typically up to about D5–F5 (women) or A4–C5 (men).
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
@@ -3049,7 +3049,7 @@ function renderVocalsReferenceHTML_EN() {
       </div>
       <h4>Why an A Cappella Choir Can Sound Purer Than a Piano</h4>
       <p>Pianos are tuned in <strong>12-tone equal temperament</strong>: their Major 3rds sit about 14 cents sharp (nearly one-seventh of a half step) so all twelve keys remain usable. Singers aren’t locked to fixed frets or hammers.</p>
-      <p>Singing unaccompanied, good choral voices instinctively adjust into pure <strong>just-intonation frequency ratios</strong> (2:1 octave, 3:2 fifth, 5:4 major third). The moment a Major 3rd locks in with zero beating, shared overtones reinforce — and the whole chord suddenly blossoms louder and brighter (“barbershop ring”).</p>
+      <p>Singing unaccompanied, good choral voices instinctively adjust into pure <strong>just-intonation frequency ratios</strong> (2:1 octave, 3:2 fifth, 5:4 major third). The moment a Major 3rd locks in with zero beating, shared overtones reinforce — and the whole chord suddenly blossoms fuller and brighter (“barbershop ring”).</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Build Voice by Voice (Bass → Sop)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Full SATB Choir Chord</button>
@@ -3175,16 +3175,16 @@ const INSTRUMENT_MODULES_DATA_EN = {
         tuning: "Concert Pitch in C (Piccolo +1 octave)",
         role: "Silvery top lines, trills & birdsong color",
         earTip: "Airy, pure, silvery tone with a soft breath halo and almost no harsh edge — cleaner than any reed instrument.",
-        desc: "Your breath splits against the embouchure hole edge, oscillating rapidly in and out. Low notes sound breathy and sine-pure, while the third octave cuts cleanly with silvery brilliance. Tiny piccolos regularly top the entire orchestra.",
+        desc: "Your breath splits against the embouchure hole edge, oscillating rapidly in and out. Low notes sound breathy and dark, while the third octave cuts cleanly with silvery brilliance. Tiny piccolos regularly top the entire orchestra.",
         demos: [
           { label: "Flute (Lyrical Legato)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 290, articulation: "legato" }
         ]
       },
       {
         name: "Recorder & Pan Flute",
-        tag: "Fipple & Vessel Flutes",
+        tag: "Fipple & Pan Flutes",
         tagClass: "tag-sage",
-        range: "C4 – D7 (Soprano to Bass Recorder)",
+        range: "F3 – D7 sounding (Bass to Soprano Recorder)",
         tuning: "Usually C (Soprano/Tenor) or F (Alto/Bass)",
         role: "Baroque chamber music, folk & early learning",
         earTip: "Direct, purely woody, and straight without vibrato — crisper than a concert flute with a gentle breath puff on attack.",
@@ -3197,7 +3197,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "Oboe & English Horn",
         tag: "Double Reed (Narrow Conical)",
         tagClass: "tag-lilac",
-        range: "Bb3 – A6 (English Horn in F)",
+        range: "Bb3 – A6 (English horn in F: sounding E3 – C6)",
         tuning: "Oboe in C • Gives Tuning A4",
         role: "Orchestral pitch anchor & poignant solos",
         earTip: "Instantly recognizable by its focused, slightly nasal, soulful core that slices cleanly through the whole orchestra.",
@@ -3210,7 +3210,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "Clarinet & Bass Clarinet",
         tag: "Single Reed (Cylindrical)",
         tagClass: "tag-sage",
-        range: "D3 – Bb6 (Bass Clarinet down to Bb1)",
+        range: "D3 – Bb6 sounding (Bass Clarinet down to Bb1)",
         tuning: "Usually in Bb or A (transposing)",
         role: "Velvety low warmth to fiery jazz & klezmer",
         earTip: "Velvety, hollow, and woody down low (mostly odd harmonics), turning clear, round, and nimble up high.",
@@ -3227,7 +3227,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         tuning: "Concert Pitch in C (folded U-tube)",
         role: "Dry staccato bass & singing baritone tenor",
         earTip: "Dry, crisp, and mischievous when tongued short; warm and woody like a melancholic baritone when played legato.",
-        desc: "Nearly 2.6 m (8.5 feet) of conical wooden tubing folded into a U-bend. Tongued short in the basement it sounds crisp and witty; played legato in mid-register it sings warmly like a human baritone. The contrabassoon reaches down to sub-contra Bb0.",
+        desc: "Nearly 2.6 m (8.5 feet) of conical wooden tubing folded into a U-bend. Tongued short in the basement it sounds crisp and witty; played legato in mid-register it sings warmly like a human baritone. The contrabassoon sounds an octave below written and reaches down to sub-contra Bb0.",
         demos: [
           { label: "Bassoon Staccato (Dry)", style: "bassoon", notes: "Bb1,F2,Bb2,D3,F3,D3", dur: 0.5, step: 240, articulation: "staccato" },
           { label: "Bassoon Legato (Tenor)", style: "bassoon", notes: "F2,A2,C3,D3,C3", dur: 0.95, step: 340, articulation: "legato" }
@@ -3237,7 +3237,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "Saxophone Family (Soprano, Alto, Tenor, Baritone)",
         tag: "Modern Woodwind Bridge",
         tagClass: "tag-lilac",
-        range: "Db2 to F6 sounding (across sizes)",
+        range: "Db2 to Eb6 sounding (across sizes)",
         tuning: "Alternating Eb (Alto/Bari) & Bb (Sop/Tenor)",
         role: "Jazz, big band, funk, soul & pop leads",
         earTip: "Warmer and punchier than clarinet, rounder than oboe — with an unmistakable vocal bite.",
@@ -3323,7 +3323,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         tuning: "Built in F, Eb, C, or Bb",
         role: "Majestic sub weight & buttery low harmonies",
         earTip: "Full, round, and velvety-deep without sharp buzz — cradling the entire brass section like a plush cushion.",
-        desc: "Over 5 to nearly 6 m of gently flaring wide conical brass yields an astonishingly warm, round, plush foundation without harsh metallic rasp. In concert bands, tuba and singing <em>euphonium</em> form the velvety bottom end.",
+        desc: "Roughly 3.7\u00a0m (F tuba) to 5.5\u00a0m (Bb tuba) of gently flaring wide conical brass yields an astonishingly warm, round, plush foundation without harsh metallic rasp. In concert bands, tuba and singing <em>euphonium</em> form the velvety bottom end.",
         demos: [
           { label: "Tuba Foundation (Octave + 5th)", style: "tuba", notes: "F1,C2,F2", dur: 1.05, step: 420, articulation: "legato" }
         ]
@@ -3385,11 +3385,11 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "Pipe Organ & Harmonium",
         tag: "Aerophone (Windchest & Stops)",
         tagClass: "tag-lilac",
-        range: "Sub-bass 16'/32' (< 16 Hz!) up to 1' mixtures",
+        range: "Pedal down to 32' (C0 ≈ 16.4\u00a0Hz) up to 1' mixtures",
         tuning: "Flue & Reed Pipes by Footage",
         role: "Monumental polyphony with endless sustain",
         earTip: "The note never fades after attack — it fills the room at steady full strength until you lift the key.",
-        desc: "Pressing keys and pedals opens valves feeding pressurized air into hundreds or thousands of metal and wood pipes. <em>Flue pipes</em> whistle like giant recorders; <em>reed pipes</em> snarl like clarinets or trumpets. A note holds at steady full volume until the instant your finger lifts!",
+        desc: "Pressing keys and pedals opens valves feeding pressurized air into hundreds or thousands of metal and wood pipes. <em>Flue pipes</em> whistle like giant recorders; <em>reed pipes</em> snarl like clarinets or trumpets. A note holds at steady full volume until the instant your finger lifts! The <strong>harmonium</strong>, by contrast, sounds through free-beating metal reeds — a cousin of the accordion and harmonica.",
         demos: [
           { label: "Pipe Organ (Full Registration)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2.0, step: 0 }
         ]
@@ -3424,11 +3424,11 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "Accordion & Bandoneon",
         tag: "Free Reeds + Bellows",
         tagClass: "tag-lilac",
-        range: "F3 – A6 (Treble + Bass Button Manual)",
+        range: "F3 – A6 (treble keyboard; basses sound lower)",
         tuning: "Free-reed ranks (often detuned for musette shimmer)",
         role: "Tango, chanson, world music, folk & contemporary classical",
         earTip: "Warm, breathing bellows tone with a delicate beating shimmer (tremolo) between slightly detuned reed ranks.",
-        desc: "Pulling and pushing the <em>bellows</em> drives air past dozens of tiny metal free reeds. Just like bowed strings, the player can swell a note while holding it (crescendo on a sustained pitch!). The Argentine <em>bandoneon</em> carries the poignant voice of tango.",
+        desc: "Pulling and pushing the <em>bellows</em> drives air past dozens of tiny metal free reeds. Just like bowed strings, the player can swell a note while holding it (crescendo on a sustained pitch!). The <em>bandoneon</em>, invented in Germany, carries the poignant voice of tango.",
         demos: [
           { label: "Accordion (Musette Melody)", style: "accordion", notes: "A3,C4,E4,A4,G4,E4", dur: 0.9, step: 270, articulation: "legato" }
         ]
@@ -3478,7 +3478,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "Electric Guitar & Signal Chain",
         tag: "Magnetic Pickups + Amp",
         tagClass: "tag-lilac",
-        range: "E2 – E6 (plus bends & harmonics)",
+        range: "E2 – E6 (sounding • written +1 octave; plus bends & harmonics)",
         tuning: "E – A – D – G – B – E (plus drop tunings)",
         role: "Funk riffs, chimey cleans, crunch & singing leads",
         earTip: "Clean, it chimes crystal-clear and direct; with overdrive or distortion, dense harmonics turn notes into singing rock riffs.",
@@ -3492,7 +3492,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "Electric Bass (4-, 5-String & Fretless)",
         tag: "Bridge Between Kick & Harmony",
         tagClass: "tag-sage",
-        range: "E1 (or B0 on 5-string) – G4",
+        range: "E1 (or B0 on 5-string) – G4 (sounding • written +1 octave)",
         tuning: "E1 – A1 – D2 – G2",
         role: "Groove anchor with drums, harmonic bottom across styles",
         earTip: "Firm, defined low attack one octave beneath the guitar — fusing rhythm and chord roots into one anchor.",
@@ -3518,14 +3518,14 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "Ukulele, Mandolin & Banjo",
         tag: "Compact Folk & Acoustic Colors",
         tagClass: "tag-sage",
-        range: "C4 – A6 (depending on instrument)",
+        range: "D3 – A6 (banjo from D3, mandolin from G3, ukulele from C4)",
         tuning: "Ukulele: G4–C4–E4–A4 • Mandolin: same as violin",
         role: "Sunny accompaniment, bluegrass, folk & indie pop",
         earTip: "Ukulele is light, high, and breezy; mandolin shimmers with double-course tremolo; banjo snaps brightly off its drumhead.",
         desc: "The Hawaiian <strong>ukulele</strong> uses 4 soft nylon strings in re-entrant tuning (the top string is tuned high!). The <strong>mandolin</strong> pairs four double steel courses tuned like a violin. On a <strong>banjo</strong>, the bridge drives a taut drumhead — giving it that ultra-direct, snappy twang.",
         demos: [
           { label: "Ukulele (Sunny Pluck)", style: "ukulele", notes: "G4,C4,E4,A4,G4,C5", dur: 0.85, step: 150, articulation: "arpeggio" },
-          { label: "Banjo (Crisp Twang)", style: "banjo", notes: "G4,D4,G4,B4,D5,B4", dur: 0.55, step: 155, articulation: "arpeggio" }
+          { label: "Banjo (Crisp Twang)", style: "banjo", notes: "G4,D3,G3,B3,D4,B3", dur: 0.55, step: 155, articulation: "arpeggio" }
         ]
       },
       {
@@ -3574,7 +3574,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         tuning: "Volt/Octave or MIDI (including microtonal)",
         role: "Massive basses, saw leads, lush analog pads",
         earTip: "Rich, overtone-packed core that sweeps smoothly from dark and muted to radiant as the resonant filter opens and closes.",
-        desc: "The classic Minimoog architecture: <strong>1. Oscillator (VCO)</strong> generates harmonically rich raw waveforms like <em>Sawtooth</em> (all harmonics — fat &amp; string-like), <em>Square/Pulse</em> (odd harmonics — hollow/woody), or <em>Triangle/Sine</em> (pure/sub). <strong>2. Filter (VCF)</strong> sculpts brightness via <em>Cutoff</em> and <em>Resonance</em> sweeps! <strong>3. Envelope (ADSR)</strong> shapes Attack, Decay, Sustain, and Release.",
+        desc: "The classic Minimoog architecture: <strong>1. Oscillator (VCO)</strong> generates harmonically rich raw waveforms like <em>Sawtooth</em> (all harmonics — fat &amp; string-like), <em>Square/Pulse</em> (square: odd harmonics only, narrower pulse adds even ones — hollow to nasal), or <em>Triangle/Sine</em> (pure/sub). <strong>2. Filter (VCF)</strong> sculpts brightness via <em>Cutoff</em> and <em>Resonance</em> sweeps! <strong>3. Envelope (ADSR)</strong> shapes Attack, Decay, Sustain, and Release.",
         demos: [
           { label: "Sawtooth Lead (Legato)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 240, articulation: "legato" },
           { label: "Filter Sweep (Cutoff + Resonance)", style: "synth-filter", notes: "C2,G2,C3,E3", dur: 2.2, step: 0 },
@@ -3663,7 +3663,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         name: "The Symphony Orchestra (~70–100 Musicians)",
         tag: "4 Classic Families",
         tagClass: "tag-peach",
-        range: "Contrabass sub-lows to piccolo shine (16 Hz – > 4 kHz)",
+        range: "Contrabass sub-lows to piccolo shine (~28 Hz – > 4 kHz)",
         tuning: "Concert A4 = 440–443 Hz",
         role: "Vast dynamic sweep & orchestral color palette",
         earTip: "A broad, sustaining string bed as the foundation, topped by distinct woodwind colors and radiant brass climaxes.",
@@ -3706,7 +3706,7 @@ const INSTRUMENT_MODULES_DATA_EN = {
         tuning: "Locked pocket between kick & bass",
         role: "Tight groove, memorable hooks & clear vocal spotlight",
         earTip: "Kick and electric bass weld the floor together, snare marks 2 & 4, and keys/guitars fill the mids with space for the vocal.",
-        desc: "<strong>Kick + bass guitar (or 808)</strong> lock into the sub/low pocket (40–250 Hz). <strong>Snare &amp; hi-hat</strong> snap the rhythmic frame. <strong>Guitars, keys, or synths</strong> fill warm mids (300 Hz – 3 kHz) while ducking politely back in verses to leave open breathing room for the <strong>lead vocal</strong> (1–4 kHz).",
+        desc: "<strong>Kick + bass guitar (or 808)</strong> lock into the low-end pocket (40–250 Hz). <strong>Snare &amp; hi-hat</strong> snap the rhythmic frame. <strong>Guitars, keys, or synths</strong> fill warm mids (300 Hz – 3 kHz) while ducking politely back in verses to leave open breathing room for the <strong>lead vocal</strong> (1–4 kHz).",
         demos: [
           { label: "Band Groove (Drums + Bass + Piano)", ensembleKey: "ens-rockband" }
         ]
@@ -3916,7 +3916,7 @@ const MODES_ENCYCLOPEDIA_EN = [
     formula: "1 · b2 · b3 · 4 · b5 · b6 · b7",
     steps: "H – W – W – H – W – W – W",
     charNote: "Diminished 5th (b5, e.g. Gb) + b2",
-    vamp: "i° – bII (Cm7b5 – Db)",
+    vamp: "iø7 – bII (Cm7b5 – Db)",
     desc: "The sole diatonic mode lacking a stable Perfect 5th above its root. Instead, the tonic triad itself is diminished / half-diminished (m7b5), brimming with restlessness.",
     usage: "<strong>Musical Use:</strong> Rare as an entire home key (e.g., Björk’s <em>Army of Me</em> feel, prog metal), yet indispensable in jazz over half-diminished chords (iiø7 in minor ii–V–i turnarounds) and suspense scoring.",
     notes: "C4,Db4,Eb4,F4,Gb4,Ab4,Bb4,C5",
@@ -4132,7 +4132,7 @@ const KEYS_CIRCLE_DATA_EN = [
     rootMidi: 54,
     minorMidi: 51,
     accidentalList: "6♯ (F#, C#, G#, D#, A#, E#) or 6♭ (Bb, Eb, Ab, Db, Gb, Cb)",
-    chords: "I F#/Gb · ii G#m/Abm · IV B/Cb · V C#/Db · vi D#m/Ebm",
+    chords: "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV B/Cb · V C#/Db · vi D#m/Ebm",
     instrumentTip: "Sitting dead opposite C Major on the wheel (tritone pole!). Enharmonic crossroads"
   },
   {
@@ -4341,11 +4341,11 @@ function renderKeysReferenceHTML_EN(circleFilter = "all") {
       </div>
       <h4>Why Horns Read Different Key Signatures Than Piano</h4>
       <p>
-        While piano, guitar, strings, and flute read <strong>concert pitch (in C)</strong>, many winds transpose so identical written fingerings stay consistent across big and small horn sizes:
+        While piano, strings, and flute read <strong>concert pitch (in C)</strong>, many winds transpose so identical written fingerings stay consistent across big and small horn sizes:
       </p>
       <ul class="k-physics-list">
-        <li><strong>Bb Instruments (Trumpet, Clarinet, Tenor Sax):</strong> A written <code>C</code> sounds as concert <code>Bb</code> (a Major 2nd lower). When the band plays in <code>Bb Major (2♭)</code>, trumpet reads clean <code>C Major (0 sig.)</code>!</li>
-        <li><strong>Eb Instruments (Alto Sax, Bari Sax):</strong> A written <code>C</code> sounds as concert <code>Eb</code> (a Major 6th below). When the ensemble grooves in <code>Eb Major (3♭)</code>, alto sax breezes along in <code>C Major</code>.</li>
+        <li><strong>Bb Instruments (Trumpet, Clarinet, Tenor Sax):</strong> A written <code>C</code> sounds as concert <code>Bb</code> (a Major 2nd lower on trumpet and clarinet; tenor sax sounds an extra octave lower, a Major 9th). When the band plays in <code>Bb Major (2♭)</code>, trumpet reads clean <code>C Major (0 sig.)</code>!</li>
+        <li><strong>Eb Instruments (Alto Sax, Bari Sax):</strong> A written <code>C</code> sounds as concert <code>Eb</code> (a Major 6th below on alto sax; bari sax sounds an extra octave lower). When the ensemble grooves in <code>Eb Major (3♭)</code>, alto sax breezes along in <code>C Major</code>.</li>
         <li><strong>F Instruments (French Horn, English Horn):</strong> A written <code>C</code> sounds a Perfect 5th lower on concert <code>F</code>.</li>
       </ul>
       <p class="k-tip"><strong>Key “Personality”:</strong> Before modern equal temperament, unequal interval tuning gave every key its own distinct flavor (warm <em>Db</em>, dazzling <em>D</em>). Today all 12 keys share exact math — yet real instruments still color each key uniquely through open strings, horn acoustics, and comfortable vocal ranges.</p>
@@ -4371,7 +4371,7 @@ function renderSingAndPlayReferenceHTML_EN() {
         </div>
         <div class="physics-fact-item">
           <strong>Lock Rhythm Before Pitch</strong>
-          90% of freeze-ups are rhythmic, not wrong notes! When a syllable lands between strums or keystrokes, hands stall — unless both rhythms were mapped out cleanly first.
+          Most freeze-ups are rhythmic, not wrong notes! When a syllable lands between strums or keystrokes, hands stall — unless both rhythms were mapped out cleanly first.
         </div>
         <div class="physics-fact-item">
           <strong>Hum on “La” or “Doo” First</strong>
@@ -4435,7 +4435,7 @@ function renderSingAndPlayReferenceHTML_EN() {
           <strong>Drill 4 – Anticipations &amp; the “4-and” Trap:</strong> Pop and soul vocals frequently enter a half beat <em>early</em> (on <code>4-and</code>) while guitar or piano changes cleanly on Beat 1. Tap steady quarter beats while singing phrases starting squarely on “and.”
         </li>
         <li>
-          <strong>Drill 5 – Moving Bass vs. Held Vocal Note:</strong> Walk a simple bass progression (e.g., <code>C – F – G – C</code>) while your voice holds one steady common tone (<code>G</code>) — or flip it: hold one static chord while singing scales smoothly up and down.
+          <strong>Drill 5 – Moving Bass vs. Held Vocal Note:</strong> Walk a simple bass progression (e.g., <code>C – F – G – C</code>) while your voice holds one steady tone (<code>G</code>, briefly a 9th over F) — or flip it: hold one static chord while singing scales smoothly up and down.
         </li>
         <li>
           <strong>Drill 6 – The 20-Second Phone Check:</strong> Record one short loop on your phone and play it straight back. Listening outside the hot seat reveals hidden dropped beats or rushing immediately.
@@ -4631,8 +4631,8 @@ function renderNotationReferenceHTML_EN() {
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
-    { step: 6, accidental: 0 },
-    { step: 6, accidental: -1 }
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
   ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
@@ -4642,7 +4642,7 @@ function renderNotationReferenceHTML_EN() {
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
-    { step: 2, accidental: 0 }
+    { step: 3, accidental: 0 }
   ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
   const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
   const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
@@ -4753,7 +4753,7 @@ function renderNotationReferenceHTML_EN() {
 
       <div class="k-meta-box">
         <div><strong>Same Middle C (C4) Bridges All Three Clefs:</strong> In <strong>Treble</strong>, C4 rests on the 1st ledger line <em>below</em>; in <strong>Alto</strong>, it sits dead <em>center (Line 3)</em>; and in <strong>Bass</strong>, it floats on the 1st ledger line <em>above</em>!</div>
-        <div><strong>Special Clefs (Outlook):</strong> The <strong>Tenor Clef</strong> slides the same C-clef up to Line 4 for high cello, bassoon, and trombone passages, while octave clefs (<code>8vb</code> / <code>8va</code>) transpose guitar or piccolo cleanly by an octave without ledger-line clutter.</div>
+        <div><strong>Special Clefs (Outlook):</strong> The <strong>Tenor Clef</strong> slides the same C-clef up to Line 4 for high cello, bassoon, and trombone passages, while octave clefs (treble clef with a small 8 below or above) transpose guitar or piccolo cleanly by an octave without ledger-line clutter.</div>
       </div>
     </article>
 
@@ -4929,7 +4929,7 @@ function renderArrangingReferenceHTML_EN() {
         The most common arranging pitfall is having piano, guitar, and strings all play dense chords in the exact same middle octave (<code>C3–C4</code>), masking one another and crowding the lead vocal.
       </p>
       <ul class="k-physics-list">
-        <li><strong>The Overtone Rule (Wide Down Low, Close Up High):</strong> Below <code>C3</code>, natural overtones crowd closely together. Tight thirds or seconds in the bass sound muddy and rumble (<em>Low-Interval Limit</em>). Keep the low register anchored with <strong>roots, octaves, and fifths</strong>, and place thirds, sevenths, and color extensions (<code>9, 11, 13</code>) in the middle and upper registers!</li>
+        <li><strong>The Overtone Rule (Wide Down Low, Close Up High):</strong> Below <code>C3</code>, close notes fall into the same critical band of our hearing. Tight thirds or seconds in the bass sound muddy and rumble (<em>Low-Interval Limit</em>). Keep the low register anchored with <strong>roots, octaves, and fifths</strong>, and place thirds, sevenths, and color extensions (<code>9, 11, 13</code>) in the middle and upper registers!</li>
         <li><strong>Close Voicing vs. Open / Drop-2 Voicing:</strong> Taking the second-highest note of a close four-note chord and dropping it down an octave (<em>Drop-2</em>) instantly opens up a lush, wide, cinematic sound for strings, horns, or choir.</li>
         <li><strong>Rhythmic Complementarity:</strong> If two instruments share a similar register, give them contrasting rhythms — e.g., sustained whole-note string pads paired with crisp sixteenth-note acoustic guitar strums.</li>
       </ul>
@@ -5348,10 +5348,10 @@ const CHORDS_REFERENCE_COPY_EN = {
   sec6Title: "How to Read Chord Symbols Anywhere",
   sec6Intro: "Songbooks, jazz Real Books and pop charts often use shorthand aliases for the very same chord. Here is the quick translation table:",
   sec6Rows: [
-    { code: "C · Cmaj · CΔ", meaning: "Major triad (1–3–5)" },
+    { code: "C", meaning: "Major triad (1–3–5)" },
     { code: "Cm · Cmin · C-", meaning: "Minor triad (1–♭3–5)" },
     { code: "C7", meaning: "Dominant 7th (major + minor 7th: 1–3–5–♭7)" },
-    { code: "Cmaj7 · CΔ7 · CM7", meaning: "Major 7th (major + major 7th: 1–3–5–7)" },
+    { code: "Cmaj7 · CΔ · CΔ7 · CM7", meaning: "Major 7th (major + major 7th: 1–3–5–7)" },
     { code: "Cm7 · C-7", meaning: "Minor 7th (minor + minor 7th: 1–♭3–5–♭7)" },
     { code: "C° · Cdim / C°7", meaning: "Diminished triad / Fully diminished 7th" },
     { code: "Cø7 · Cm7♭5", meaning: "Half-diminished 7th (1–♭3–♭5–♭7)" },
@@ -5555,7 +5555,7 @@ const COUNTERPOINT_REFERENCE_COPY_EN = {
   sec1Tag: "1. What Is Counterpoint?",
   sec1Chip: "Punctus contra punctum",
   sec1Title: "When Two Melodies Hold an Equal Conversation",
-  sec1Lead: "The word <strong>counterpoint</strong> comes from the Latin <em>punctus contra punctum</em> — literally “note against note”. Instead of one tune supported by static block chords, counterpoint weaves <strong>two or more independent melodic lines</strong> so each voice is singable on its own while creating coherent harmony together:",
+  sec1Lead: "The word <strong>counterpoint</strong> comes from the Latin <em>punctus contra punctum</em> — literally “point against point” (point = note). Instead of one tune supported by static block chords, counterpoint weaves <strong>two or more independent melodic lines</strong> so each voice is singable on its own while creating coherent harmony together:",
   sec1LeftTitle: "Homophony (Vertical)",
   sec1LeftText: "One main melody leads while the other parts move together as a supportive chord bed underneath. Ideal when lyrics and a single vocal line take center stage.",
   sec1RightTitle: "Polyphony / Counterpoint (Horizontal)",
@@ -5597,7 +5597,7 @@ const COUNTERPOINT_REFERENCE_COPY_EN = {
   sec3Items: [
     "<strong>Perfect Consonances (<code>1, 5, 8</code>):</strong> Unisons, fifths and octaves have such simple frequency ratios that their overtones overlap almost completely. When two voices move in parallel fifths or octaves, the ear briefly fuses them into a single voice — polyphony collapses!",
     "<strong>Imperfect Consonances (<code>3, 6</code>):</strong> Thirds and sixths are the backbone of counterpoint: they sound warm and rich while keeping both voices distinct.",
-    "<strong>Dissonances (<code>2, 4, 7, tritone</code>):</strong> Friction brings life and forward pull. In strict style, dissonances do not jump in unprepared — they enter smoothly as passing tones or tied suspensions and resolve by step.",
+    "<strong>Dissonances (<code>2, 4, 7, tritone</code>):</strong> Friction brings life and forward pull. In strict style, dissonances do not jump in unprepared — they enter smoothly as passing tones or tied suspensions and resolve by step. The 4th counts as a dissonance only above the lowest voice — acoustically, 4:3 is a consonance.",
     "<strong>Rhythmic Give-and-Take &amp; Separate Peaks:</strong> When the upper voice rests on a long note, the lower voice blooms — and each line reaches its own climax at a different moment."
   ],
   sec3BtnParFifths: "▶ Parallel fifths (voices fuse into a hollow block)",
@@ -5625,7 +5625,7 @@ const COUNTERPOINT_REFERENCE_COPY_EN = {
   sec5Lead: "Counterpoint becomes truly magical when voices do not merely fit together, but <strong>pass the very same musical theme</strong> from one line to the next:",
   sec5Items: [
     "<strong>Imitation:</strong> Voice 2 picks up the exact motif right after Voice 1 — often at the same pitch, an octave lower or a fifth higher.",
-    "<strong>Canon:</strong> The strictest form of imitation. Every voice plays or sings the exact same melody from start to finish, staggered in time (like “Frère Jacques” or Pachelbel’s Canon).",
+    "<strong>Canon:</strong> The strictest form of imitation. Every voice plays or sings the exact same melody from start to finish, staggered in time (like “Frère Jacques”; in Pachelbel’s Canon, three violins form the canon over a repeating bass).",
     "<strong>Fugue:</strong> The crown jewel (perfected by Johann Sebastian Bach). One voice introduces the subject (<em>Dux</em>) solo, the next answers a fifth away (<em>Comes</em>) while Voice 1 spins a contrasting <em>countersubject</em>.",
     "<strong>Mirrors &amp; Transformations:</strong> Composers flip a theme upside down (<em>inversion</em> — every upward step becomes a downward step), stretch it in slow motion (<em>augmentation</em>) or run it backwards (<em>retrograde</em>)."
   ],
@@ -5664,7 +5664,7 @@ const INTONATION_REFERENCE_COPY_EN = {
   sec2Tag: "2. Hearing Acoustic Beating",
   sec2Chip: "Built-In Compass",
   sec2Title: "Why Your Ear Feels Out-of-Tune Notes as a “Wobble”",
-  sec2Lead: "When two pitches are slightly out of tune, their sound waves alternately reinforce and cancel each other, creating a rhythmic pulsing called <strong>beating</strong>. The further apart they are, the faster the flutter. As the note slides into tune, the waves slow down and vanish into a steady glow.",
+  sec2Lead: "When two pitches are slightly out of tune, their sound waves alternately reinforce and cancel each other, creating a rhythmic pulsing called <strong>beating</strong>. The further apart they are, the faster the flutter. As the note slides into tune, the waves slow down and vanish into a steady glow. How fast also depends on pitch: at A4 (440\u00a0Hz), 30\u00a0cents give about 8 beats per second and 10\u00a0cents about 2.5 — an octave lower, only half as many.",
   sec2Facts: [
     {
       name: "±30–35 ct (clear)",
@@ -5728,7 +5728,7 @@ const INTONATION_REFERENCE_COPY_EN = {
     "<strong>Root &amp; fifth as anchors:</strong> Bass and fifth build the harmonic floor. When they sit rock-solid, thirds and sixths slot in almost automatically.",
     "<strong>Volume &amp; register:</strong> Crescendos and high notes easily push voices and instruments sharp — stay physically relaxed and listen downward toward the bass."
   ],
-  sec4BtnChordSharp: "▶ Major chord: 3rd too sharp (+18 ct)",
+  sec4BtnChordSharp: "▶ Major chord: 3rd too sharp (+18\u00a0ct over just)",
   sec4BtnChordJust: "▶ Major chord: justly tuned",
   sec4BtnMinorJust: "▶ Minor chord: justly tuned",
 

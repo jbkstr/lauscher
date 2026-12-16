@@ -1922,15 +1922,15 @@ function bindKnowledgeAudioButtons(rootEl) {
           { ms: 3120, notes: ["C4", "G4"], dur: 1.0 }
         ]);
       } else if (kind === "contrary-thirds") {
-        // Kontrast über derselben Unterstimme: Gegenbewegung, Terzen & Sexten halten beide Linien klar
+        // Kontrast über derselben Unterstimme: durchgehende Gegenbewegung in Dezimen, Sexten & Terzen hält beide Linien klar
         playSteps([
-          { ms: 0,    notes: ["C4", "G4"], dur: 0.5 },
-          { ms: 520,  notes: ["D4", "F4"], dur: 0.5 },
-          { ms: 1040, notes: ["E4", "G4"], dur: 0.5 },
+          { ms: 0,    notes: ["C4", "E5"], dur: 0.5 },
+          { ms: 520,  notes: ["D4", "D5"], dur: 0.5 },
+          { ms: 1040, notes: ["E4", "C5"], dur: 0.5 },
           { ms: 1560, notes: ["F4", "A4"], dur: 0.5 },
           { ms: 2080, notes: ["E4", "C5"], dur: 0.5 },
-          { ms: 2600, notes: ["D4", "B4"], dur: 0.5 },
-          { ms: 3120, notes: ["C4", "C5"], dur: 1.05 }
+          { ms: 2600, notes: ["D4", "D5"], dur: 0.5 },
+          { ms: 3120, notes: ["C4", "E5"], dur: 1.05 }
         ]);
       } else if (kind === "species-1") {
         // 1. Gattung (1:1) über Cantus firmus C-D-E-F-D-C
@@ -1956,10 +1956,10 @@ function bindKnowledgeAudioButtons(rootEl) {
           { ms: 2050, notes: ["B4"], dur: 0.39 },
           { ms: 2460, notes: ["F4"], dur: 0.8 },
           { ms: 2460, notes: ["A4"], dur: 0.39 },
-          { ms: 2870, notes: ["G4"], dur: 0.39 },
+          { ms: 2870, notes: ["C5"], dur: 0.39 },
           { ms: 3280, notes: ["D4"], dur: 0.8 },
-          { ms: 3280, notes: ["F4"], dur: 0.39 },
-          { ms: 3690, notes: ["B4"], dur: 0.39 },
+          // Vorletzter Takt als ganze Note (bei Fux erlaubt) – vermeidet den Tritonussprung F4 → B4
+          { ms: 3280, notes: ["B4"], dur: 0.8 },
           { ms: 4100, notes: ["C4", "C5"], dur: 1.15 }
         ]);
       } else if (kind === "species-4") {

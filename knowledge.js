@@ -108,7 +108,7 @@ const INTERVAL_ENCYCLOPEDIA = [
     ratioExplain: "16 : 15 bedeutet: Der höhere Ton schwingt nur minimal schneller als der tiefere. Erst nach 16 Schwingungen des höheren (bzw. 15 des tieferen) treffen sich ihre Wellenberge wieder – dazwischen reiben sie sich stark im Ohr.",
     category: "tension",
     mood: "Hochgradig gespannt, lauernd, geheimnisvoll oder drängend (Leitton!)",
-    physics: "Erst nach 16 Schwingungen des oberen Tons treffen die Wellen wieder zusammen. Im Ohr liegen beide Töne so nah beieinander, dass eine deutliche akustische Reibung (Schwebung) entsteht.",
+    physics: "Erst nach 16 Schwingungen des oberen Tons treffen die Wellen wieder zusammen. Im Ohr liegen beide Töne so nah beieinander, dass eine deutliche akustische Reibung (Rauigkeit) entsteht.",
     songsAsc: "„Der weiße Hai“ (Jaws-Thema: Dü-düm…), „Pink Panther“ (Auftakt), „Für Elise“ (als Wechselnote E–Dis–E)",
     songsDesc: "„Für Elise“ (Beethoven – die ersten zwei Töne E → Dis), „Joy to the World“ (erster Schritt abwärts)"
   },
@@ -341,7 +341,7 @@ const CADENCE_ENCYCLOPEDIA = [
     bars: ["I", "V", "vi", "iii", "IV", "I", "IV", "V"],
     stepMs: 1500,
     chordDur: 1.38,
-    whyItWorks: "Eine geniale Basslinie aus der Zeit um 1700: Der Bass schreitet abwechselnd abwärts und in Quarten voran (**C → G → A → E → F → C → F → G**). Jeder Schritt verzahnt sich nahtlos mit dem nächsten, sodass die ganze achttaktige Kette gleichzeitig beruhigend und endlos vorwärtstreibend klingt.",
+    whyItWorks: "Eine geniale Basslinie aus der Zeit um 1700: Der Bass fällt abwechselnd eine Quarte und steigt eine Sekunde (**C → G → A → E → F → C**), bevor **F → G** zurück zur Tonika führt. Jeder Schritt verzahnt sich nahtlos mit dem nächsten, sodass die ganze achttaktige Kette gleichzeitig beruhigend und endlos vorwärtstreibend klingt.",
     songs: [
       "„Kanon in D“ – Johann Pachelbel",
       "„Basket Case“ – Green Day",
@@ -501,7 +501,7 @@ const CADENCE_ENCYCLOPEDIA = [
     tag: "Rock & Groove",
     tagClass: "tag-sage",
     bars: ["I", "bVII", "IV", "I"],
-    whyItWorks: "Kein spitzer Leitton, kein steifer Schulbuch-Schluss: Durch die **bVII (B-Dur statt G-Dur)** bekommt C-Dur einen erdigen, rebellischen Rock-Charakter (mixolydische Skala). Von der **I** fällt man lässig einen Ganzton tiefer auf die **bVII** und rollt über die **IV** wuchtig nach Hause.",
+    whyItWorks: "Kein spitzer Leitton, kein steifer Schulbuch-Schluss: Durch die **bVII (B-Dur – mit b statt dem Leitton h)** bekommt C-Dur einen erdigen, rebellischen Rock-Charakter (mixolydische Skala). Von der **I** fällt man lässig einen Ganzton tiefer auf die **bVII** und rollt über die **IV** wuchtig nach Hause.",
     songs: [
       "„Sweet Child o’ Mine“ – Guns N’ Roses",
       "„Sympathy for the Devil“ – The Rolling Stones",
@@ -535,7 +535,7 @@ const CADENCE_ENCYCLOPEDIA = [
     tag: "Jazz & Groove",
     tagClass: "tag-sage",
     bars: ["ii", "V7", "I", "I"],
-    whyItWorks: "Im Jazz und Soul ersetzt die weiche Moll-Subdominante (**ii**, in C-Dur: Dm) oft die normale IV. Von **ii** nach **V7** nach **I** fällt der Bass jeweils um eine reine Quinte nach unten (D → G → C) – die natürlichste Schwerkraftbewegung der westlichen Musik.",
+    whyItWorks: "Im Jazz und Soul ersetzt die weiche Subdominantparallele (**ii**, in C-Dur: Dm) oft die normale IV. Von **ii** nach **V7** nach **I** fällt der Bass jeweils um eine reine Quinte nach unten (D → G → C) – die natürlichste Schwerkraftbewegung der westlichen Musik.",
     songs: [
       "„Sunday Morning“ – Maroon 5 (das komplette Lied besteht fast nur aus ii – V7 – I!)",
       "„Autumn Leaves“ – Jazz-Standard",
@@ -579,7 +579,7 @@ const CADENCE_ENCYCLOPEDIA = [
     tag: "Blues & Rock’n’Roll",
     tagClass: "tag-peach",
     bars: ["I7", "IV7", "I7", "V7", "IV7", "I7"],
-    whyItWorks: "Das Regelbuch der Klassik sagt: Nur die V bekommt eine kleine Septime (**V7**). Der Blues wirft diese Regel über Bord und gibt allen drei Grundakkorden (**I7, IV7, V7**) diese raue, erdige Reibung zwischen großer Terz und kleiner Septime – daraus entsteht genau das unnachahmliche Blues-Gefühl.",
+    whyItWorks: "In der klassischen Harmonielehre trägt vor allem die V die Dominantseptime (**V7**). Der Blues wirft diese Regel über Bord und gibt allen drei Grundakkorden (**I7, IV7, V7**) diese raue, erdige Reibung zwischen großer Terz und kleiner Septime – daraus entsteht genau das unnachahmliche Blues-Gefühl.",
     songs: [
       "„Johnny B. Goode“ – Chuck Berry",
       "„Hound Dog“ – Elvis Presley",
@@ -1224,7 +1224,7 @@ const KNOWLEDGE_ARTICLES = [
 
         <div class="article-highlight-box">
           <h4>Experiment: Die Große Septime C + H (15 : 8)</h4>
-          <p>Allein gespielt reibt <strong>C4 + H4</strong> spitz am Ohr. Legt man aber E4 und G4 dazwischen (<strong>Cmaj7</strong>), hört unser Gehirn die Obertonstruktur eines warmen Ruhe-Akkords – die Schärfe verwandelt sich in goldenen Jazz-Glanz!</p>
+          <p>Allein gespielt reibt <strong>C4 + H4</strong> spitz am Ohr. Legt man aber E4 und G4 dazwischen (<strong>Cmaj7</strong>), hört unser Gehirn einen warmen, stimmigen Akkord – die Schärfe verwandelt sich in goldenen Jazz-Glanz!</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="isol-maj7">▶ Isoliert: C4 + H4</button>
             <button class="btn-tool" data-play-custom="chord-maj7">▶ Im Kontext: Cmaj7 (C–E–G–H)</button>
@@ -1374,7 +1374,7 @@ const KNOWLEDGE_ARTICLES = [
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
-            <h5>Westliche Lösung (Ab ~1700 → Heute)</h5>
+            <h5>Westliche Lösung (Ab dem 19. Jh. → Heute)</h5>
             <p>Nach Jahrhunderten der <em>Wohltemperierten Stimmungen</em> (wie bei Bach, in denen jede Tonart noch eine eigene Färbung behielt) setzte sich die <strong>gleichstufige 12-Ton-Stimmung (12-TET)</strong> durch: Alle 12 Halbtöne sind mathematisch exakt <code>100 Cent</code> groß. Dafür zahlt das Ohr einen leisen Preis: Jede große Terz ist rund <strong>+14 Cent</strong> zu hoch und jede Quinte <strong>−2 Cent</strong> zu eng – doch als Belohnung lassen sich alle 12 Tonarten frei modulieren und ganze Orchester mehrstimmig (<em>vertikal</em>) schichten.</p>
           </div>
           <div class="k-compare-box is-peach">
@@ -1387,8 +1387,8 @@ const KNOWLEDGE_ARTICLES = [
           <h4>Hörvergleich: Reiner Natur-Dreiklang vs. westliches 12-TET-Klavier</h4>
           <p>Höre zuerst den physikalisch reinen Dur-Dreiklang (<code>4:5:6</code> – Quinte <code>3:2</code>, Terz <code>5:4</code>) – und direkt danach denselben C-Dur-Akkord in gleichstufiger 12-TET-Stimmung. Achte auf das leise Flimmern in der 12-TET-Terz!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Reiner Dur-Dreiklang (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Gleichstufig 12-TET (Klavier)</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Reiner Dur-Dreiklang (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Gleichstufig 12-TET (Klavier)</button>
           </div>
         </div>
 
@@ -1418,10 +1418,10 @@ const KNOWLEDGE_ARTICLES = [
 
         <h3>3. Arabische, persische &amp; türkische Welt: Maqam, Makam &amp; Dastgāh</h3>
         <p>
-          Vom Atlantik über Kairo, Bagdad und Teheran bis Istanbul schlägt das Herz der Kunstmusik nicht in Akkordfolgen, sondern in feinst abgestimmten melodischen Wegen: den <strong>Maqamat</strong> (arabisch), <strong>Makamlar</strong> (türkisch) oder <strong>Dastgāh-ha</strong> (persisch, dort auch als <em>Koron</em> / <em>Sori</em> notiert). Anstelle der kompletten Sieben-Ton-Leiter als bloßes Rohmaterial denkt man hier in kleinen 3- bis 5-tönigen Zellen namens <strong>Jins</strong> (Pl. <em>Ajnas</em>). Ein Maqam ist gleichzeitig Skala, bevorzugte Phrasierungsrichtung (<em>Sayr</em> – wo startet die Melodie, wo ruht sie, wohin löst sie sich?) und emotionaler Seelenzustand.
+          Vom Atlantik über Kairo, Bagdad und Teheran bis Istanbul schlägt das Herz der Kunstmusik nicht in Akkordfolgen, sondern in feinst abgestimmten melodischen Wegen: den <strong>Maqamat</strong> (arabisch), <strong>Makamlar</strong> (türkisch) oder <strong>Dastgāh-ha</strong> (persisch, mit den Vierteltonzeichen <em>Koron</em> und <em>Sori</em>). Anstelle der kompletten Sieben-Ton-Leiter als bloßes Rohmaterial denkt man hier in kleinen 3- bis 5-tönigen Zellen namens <strong>Jins</strong> (Pl. <em>Ajnas</em>). Ein Maqam ist gleichzeitig Skala, bevorzugte Phrasierungsrichtung (<em>Sayr</em> – wo startet die Melodie, wo ruht sie, wohin löst sie sich?) und emotionaler Seelenzustand.
         </p>
         <p>
-          Das berühmteste Markenzeichen dieser Welt sind die <strong>neutralen Intervalle</strong> – etwa die <em>neutrale Terz</em> bei rund <strong>350 Cent</strong> (genau in der Mitte zwischen westlicher kleiner Terz mit 300 Cent und großer Terz mit 400 Cent!). Auf einem westlichen Klavier existiert dieser Ton schlicht nicht; auf Bundlosen Saiteninstrumenten wie der <em>Oud</em> oder der Längsflöte <em>Ney</em> bildet er dagegen das strahlende, zugleich weiche Zentrum ganzer Epochen.
+          Das berühmteste Markenzeichen dieser Welt sind die <strong>neutralen Intervalle</strong> – etwa die <em>neutrale Terz</em> bei rund <strong>350 Cent</strong> (genau in der Mitte zwischen westlicher kleiner Terz mit 300 Cent und großer Terz mit 400 Cent!). Auf einem westlichen Klavier existiert dieser Ton schlicht nicht; auf bundlosen Saiteninstrumenten wie der <em>Oud</em> oder der Längsflöte <em>Ney</em> bildet er dagegen das strahlende, zugleich weiche Zentrum ganzer Epochen.
         </p>
 
         <div class="article-highlight-box">
@@ -1439,7 +1439,7 @@ const KNOWLEDGE_ARTICLES = [
           In der klassischen hindustanischen Musik – tief verwurzelt in ganz Nordindien und Pakistan (etwa im Gesang des <em>Khyal</em>, des spirituellen <em>Qawwali</em> oder auf Sitar, Sarangi und Bansuri) – ruht alles über einem einzigen, ununterbrochen schwingenden Klangteppich: dem obertonreichen Bordun der <strong>Tanpura</strong> (meist Grundton <code>Sa</code> und Quinte <code>Pa</code>). Weil die Harmonie nicht ständig den Grundton wechselt, braucht niemand temperierte Kompromiss-Töne.
         </p>
         <ul class="article-steps-list">
-          <li><strong>22 Shrutis (Mikro-Abstufungen):</strong> Obwohl ein <em>Raga</em> meist 5, 6 oder 7 Hauptstufen (<em>Svara</em>) nutzt, wählt das System aus <strong>22 feinen Mikroton-Positionen (Shrutis)</strong> je Oktave. Ein tief alteriertes <code>Ati-Komal Re</code> in Raga Bhairav schwingt deutlich näher am Grundton als eine westliche kleine Sekunde – und erzeugt genau dadurch diese feierliche Morgendämmerungs-Schwere.</li>
+          <li><strong>22 Shrutis (Mikro-Abstufungen):</strong> Obwohl ein <em>Raga</em> meist 5, 6 oder 7 Hauptstufen (<em>Svara</em>) nutzt, wählt das System aus <strong>22 feinen Mikroton-Positionen (Shrutis)</strong> je Oktave. Ein tief alteriertes <code>Ati-Komal Re</code> in Raga Bhairav liegt mit rund 90 Cent noch etwas näher am Grundton als eine westliche kleine Sekunde (100 Cent) – und erzeugt genau dadurch diese feierliche Morgendämmerungs-Schwere.</li>
           <li><strong>Der Raum zwischen den Noten (Meend, Andolan &amp; Gamak):</strong> Auf einer Sitar oder in der Gesangsstimme gilt ein gerader, unbewegter Ton fast als nackt. Die wahre Schönheit liegt in <em>Meend</em> (glattes Ziehen von einem Ton zum anderen), <em>Andolan</em> (langsam-sanftes Umkreisen eines Mikrotons) und <em>Gamak</em> (kraftvolle Verzierungsbögen). Nicht der einzelne Punkt ist der Ton – die geschwungene Brücke dazwischen erzählt die Geschichte.</li>
           <li><strong>Raga &amp; Tageszeit:</strong> Ein Raga ist eine musikalische Persönlichkeit mit Aufstiegs- (<em>Aroha</em>) und Abstiegspfad (<em>Avaroha</em>), Hauptruheton (<em>Vadi</em>) und eigener Uhrzeit (Morgen-Ragas wie <em>Bhairav</em> vs. Nacht-Ragas wie <em>Darbari Kanada</em>).</li>
           <li><strong>Tala (Zyklische Zeit):</strong> Statt in geraden Balkentakten voranzumarschieren, kreist der Rhythmus auf der <em>Tabla</em> in geschlossenen Zyklen von z. B. 16 Schlägen (<em>Teental</em>), 10 Schlägen (<em>Jhaptal</em>) oder 7 Schlägen (<em>Rupak</em>) immer wieder zur goldenen „Eins“ zurück – dem <strong>Sam</strong>.</li>
@@ -1447,7 +1447,7 @@ const KNOWLEDGE_ARTICLES = [
 
         <div class="article-highlight-box">
           <h4>Hörbeispiel: Raga Bhairav über schwingendem Tanpura-Bordun (Sa–Pa)</h4>
-          <p>Achte bewusst auf die sehr tief angesetzte zweite Stufe (<code>Ati-Komal Re</code>) und die sechsstufige Spannung, die sich langsam wieder zum ruhenden <code>Sa</code> senkt:</p>
+          <p>Achte bewusst auf die sehr tief angesetzte zweite Stufe (<code>Ati-Komal Re</code>) und die Spannung der ebenfalls erniedrigten sechsten Stufe (<code>Komal Dha</code>), die sich langsam wieder zum ruhenden <code>Sa</code> senkt:</p>
           <div class="k-btn-row">
             <button class="btn-tool" data-play-custom="culture-raga-bhairav">▶ Raga Bhairav (Tanpura + 22-Shruti-Intonation)</button>
           </div>
@@ -1644,7 +1644,7 @@ const KNOWLEDGE_ARTICLES = [
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>Reine Quinte (7 HT) &amp; Oktave (12 HT)</strong>
+              <strong>Quinte (7 HT), Sexte (9 HT) &amp; Oktave (12 HT)</strong>
               <span>• <strong>Quinte:</strong> <em>Star Wars (Hauptthema)</em> oder <em>Morgen kommt der Weihnachtsmann (Twinkle, Twinkle)</em>.<br>• <strong>Große Sexte (9 HT):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktave (12 HT):</strong> <em>Somewhere Over the Rainbow</em>.</span>
             </div>
             <button class="btn-tool" data-play-int-asc="7">▶ Quinte</button>
@@ -1807,7 +1807,7 @@ const KNOWLEDGE_ARTICLES = [
           </div>
           <div class="song-cheat-row">
             <div>
-              <strong>5/7 (G/H) — Leitton-Bass zurück zur 1</strong>
+              <strong>5/7 (G/H) — Durchgangsbass (h)</strong>
               <span>Ersetzt im Studio sehr oft die verminderte 7° und führt über den absteigenden Bass <strong>1 → 5/7 → 6-</strong> sanft nach unten.</span>
             </div>
           </div>
@@ -2196,7 +2196,7 @@ const PHYSICS_OVERTONES = [
   { num: 4,  note: "C4",      ratio: "4x · 2. Okt.",    freq: 261.64, special: false },
   { num: 5,  note: "E4",      ratio: "5x · Gr. Terz",   freq: 327.05, special: false },
   { num: 6,  note: "G4",      ratio: "6x · Quinte",     freq: 392.46, special: false },
-  { num: 7,  note: "~B4*",    ratio: "7x · Natur-7",    freq: 457.87, special: true },
+  { num: 7,  note: "~B♭4*",   ratio: "7x · Natur-7",    freq: 457.87, special: true },
   { num: 8,  note: "C5",      ratio: "8x · 3. Okt.",    freq: 523.28, special: false },
   { num: 9,  note: "D5",      ratio: "9x · Sekunde",    freq: 588.69, special: false },
   { num: 10, note: "E5",      ratio: "10x · Gr. Terz",  freq: 654.10, special: false },
@@ -2326,7 +2326,7 @@ function renderPhysicsReferenceHTML() {
         </div>
         <div class="physics-fact-chip">
           <strong>Präsenz &amp; Biss (2 – 6 kHz)</strong>
-          <span>Konsonanten („S“, „T“), Plektrum-Klick und Klarheit. Unser Ohr ist hier besonders sensibel.</span>
+          <span>Konsonanten wie „T“ und „K“, Plektrum-Klick und Klarheit. Unser Ohr ist hier besonders sensibel.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Luft &amp; Glanz (6 – 20 kHz)</strong>
@@ -2374,7 +2374,7 @@ function renderPhysicsReferenceHTML() {
         Zupfst du eine Saite an, die links und rechts festgespannt ist, bleibt sie an den Enden still stehen. Deshalb schwingt sie gleichzeitig als Ganzes, in Hälften (doppelt so schnell), in Dritteln (dreimal so schnell), Vierteln… So entsteht in jedem einzigen Ton von Natur aus eine ganze Leiter an versteckten Obertönen!
       </p>
       <p>
-        Tipp auf die Kacheln! Besonders spannend sind die lila markierten Töne <strong>7</strong> und <strong>11</strong> (das „Alphorn-Fa“): Sie liegen genau <em>zwischen</em> zwei Klaviertasten – unverfälschte Natur pur.
+        Tipp auf die Kacheln! Besonders spannend sind die lila markierten Töne <strong>7</strong> und <strong>11</strong> (das „Alphorn-Fa“): Sie liegen <em>zwischen</em> zwei Klaviertasten (die 7 rund 31 Cent unter dem b) – unverfälschte Natur pur.
       </p>
       <div class="overtone-grid">
         ${PHYSICS_OVERTONES.map(ot => `
@@ -2430,8 +2430,8 @@ function renderPhysicsReferenceHTML() {
         <div class="k-compare-box is-sage">
           <h5>Reine Naturstimmung (5:4)</h5>
           <p>Null Schwebung – schmilzt glatt zusammen, funktioniert aber nicht in allen Tonarten:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Reine Terz (5:4 · glatt)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Reiner C-Dur-Dreiklang</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Reine Terz (5:4 · glatt)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Reiner C-Dur-Dreiklang</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Klavier / Gleichstufig (+14 ct)</h5>
@@ -2690,7 +2690,7 @@ const CATEGORY_HELP_GUIDES = {
       <h3>Die 3 Modi-Module im Überblick</h3>
       <ul class="article-steps-list">
         <li><strong>1. Modus / Tonleiter erkennen (3 Stufen):</strong> Nach der neutralen <strong>Anker-Quinte</strong> (Grundton + Quinte ohne Terz) erklingt die 8-tönige Tonleiter aufwärts: Stufe 1 prüft die 4 Grund-Modi (<code>Ionisch, Äolisch, Dorisch, Mixolydisch</code>), Stufe 2 alle 7 Kirchentonarten in <code>C</code> und Stufe 3 alle 7 mit wechselndem Grundton.</li>
-        <li><strong>2. Charakterton &amp; Klangfarbe (3 Stufen):</strong> Nach der Anker-Quinte fokussiert eine kurze Wendung den charakteristischen Leitton (<code>#4</code> Lydisch, <code>b7</code> Mixolydisch, <code>♮6</code> Dorisch, <code>b2</code> Phrygisch oder <code>#7</code> in <strong>Harmonisch Moll</strong>) – getrennt in Stufe 1 (Dur-Modi), Stufe 2 (Moll-Modi) und Stufe 3 (Alle 7 + Harmonisch Moll auf freien Grundtönen).</li>
+        <li><strong>2. Charakterton &amp; Klangfarbe (3 Stufen):</strong> Nach der Anker-Quinte fokussiert eine kurze Wendung den Charakterton (<code>#4</code> Lydisch, <code>b7</code> Mixolydisch, <code>♮6</code> Dorisch, <code>b2</code> Phrygisch oder den Leitton <code>#7</code> in <strong>Harmonisch Moll</strong>) – getrennt in Stufe 1 (Dur-Modi), Stufe 2 (Moll-Modi) und Stufe 3 (Alle 7 + Harmonisch Moll auf freien Grundtönen).</li>
         <li><strong>3. Modale Kadenzen &amp; Akkordpendel (2 Stufen):</strong> Zweitaktige Pendel-Akkorde (z. B. <code>i – IV</code> Dorisch, <code>I – bVII</code> Mixolydisch, <code>I – II</code> Lydisch, <code>i – bII</code> Phrygisch) erst über 4 Standard-Akkordpendel in <code>C</code> (Stufe 1) und dann als alle 6 modalen Akkordpendel transponiert (Stufe 2). Ein Akkordpendel sind zwei Akkorde, die sich immer wieder abwechseln, so wird die Farbe des Modus hörbar.</li>
       </ul>
 
@@ -2726,7 +2726,7 @@ const CATEGORY_HELP_GUIDES = {
     title: "So funktioniert das Notenlesen-Training",
     lead: "Trainiere flüssiges Vom-Blatt-Lesen über 6 Modi: im Violin-, Bass- und Altschlüssel, im Schlüssel-Mix, im zweizeiligen Klavier-Doppelsystem sowie beim Erkennen ganzer Akkorde (inkl. Umkehrungen &amp; Septakkorde).",
     sections: `
-      <h3>Alle 7 Übungsmodi &amp; Eingabe</h3>
+      <h3>Übungsmodi &amp; Eingabe</h3>
       <ul class="article-steps-list">
         <li><strong>1. Einzelnoten-Schlüssel (6 Noten im Fluss):</strong> Im <strong>Violin-</strong>, <strong>Bass-</strong>, <strong>Altschlüssel</strong> und im <strong>Schlüssel-Mix</strong> (wechselt alle 3 Noten mit kleinem Schlüsselsignal) sowie im zweizeiligen <strong>Doppelsystem</strong> (Violin- &amp; Bassschlüssel gemeinsam) leuchtet links die aktuelle Zielnote. Du tippst sie unten auf der Klaviatur an – bei Treffer rückt die Reihe flüssig weiter.</li>
         <li><strong>2. Akkorde lesen (5 Akkorde, Multiple Choice):</strong> Gestapelte Dreiklänge &amp; Septakkorde erscheinen direkt im Notensystem. Statt Einzeltasten wählst du unten aus <strong>Akkordsymbol-Kacheln</strong> (z. B. <code>E, Em, E7, Esus4</code>): Stufe 1 im Violinschlüssel, Stufe 2 im Bassschlüssel, Stufe 3 mit Umkehrungen in beiden Schlüsseln und Stufe 4 mit allen Typen &amp; Septakkorden.</li>
@@ -3031,7 +3031,7 @@ const RHYTHM_INSTRUMENTS_DATA = [
   {
     category: "drumset",
     icon: "inst-cymbals",
-    tag: "Schlagzeug • Zeitlupe",
+    tag: "Schlagzeug • Becken",
     tagClass: "tag-peach",
     name: "Hi-Hat & Becken (Ride / Crash)",
     role: "Feinste Unterteilung & Formteile",
@@ -3096,7 +3096,7 @@ const RHYTHM_INSTRUMENTS_DATA = [
     name: "Marimba, Xylophon, Vibraphon & Glockenspiel",
     role: "Rhythmus mit vollständiger Melodie & Akkorden",
     earTip: "Marimba klingt warm-holzig und kurz; Vibraphon schimmert metallisch-weich mit schwebendem Motor-Tremolo.",
-    desc: "Wie eine Klaviatur angeordnete Holz- oder Metallplatten mit Resonanzröhren darunter. <strong>Marimba</strong> (tief, warm) und <strong>Xylophon</strong> (hell, trocken) bestehen aus Hartholz; <strong>Vibraphon</strong> (mit Haltepedal & Motor-Vibrato, beliebt im Jazz) und <strong>Glockenspiel</strong> aus Metall.",
+    desc: "Wie eine Klaviatur angeordnete Holz- oder Metallplatten, meist mit Resonanzröhren darunter (das Glockenspiel kommt ohne aus). <strong>Marimba</strong> (tief, warm) und <strong>Xylophon</strong> (hell, trocken) bestehen aus Hartholz; <strong>Vibraphon</strong> (mit Haltepedal & Motor-Tremolo, beliebt im Jazz) und <strong>Glockenspiel</strong> aus Metall.",
     demos: [
       { label: "Marimba (Holz-Arpeggio)", style: "marimba", notes: "C4,E4,G4,B4,C5,G4,E4,C4", dur: 0.55, step: 155, articulation: "arpeggio" },
       { label: "Vibraphon (Jazz-Schimmer)", style: "vibraphone", notes: "F4,A4,C5,E5,G5", dur: 1.55, step: 170, articulation: "arpeggio" }
@@ -3122,7 +3122,7 @@ const RHYTHM_INSTRUMENTS_DATA = [
     name: "Shaker, Maracas & Tamburin",
     role: "Bewegung, Tempo & Teppich-Gefühl",
     earTip: "Gleichmäßiges, feinkörniges Rascheln in den hohen Frequenzen – hält den Puls mühelos in Bewegung.",
-    desc: "Mit Sand, Körnern oder Metallschellen gefüllte Shaker erzeugen fortlaufende Sechzehntel-Wellen. Sie füllen Lücken zwischen Bassdrum und Snare und verleihen selbst langsamen Stücken sofort Zug nach vorn.",
+    desc: "Mit Sand oder Körnern gefüllte Shaker und das Tamburin mit seinen Schellen im Rahmen erzeugen fortlaufende Sechzehntel-Wellen. Beide füllen Lücken zwischen Bassdrum und Snare und verleihen selbst langsamen Stücken sofort Zug nach vorn.",
     rhythmKey: "inst-shaker",
     btnLabel: "Shaker-Teppich hören"
   },
@@ -3303,7 +3303,7 @@ function renderVocalsReferenceHTML() {
         </div>
         <div class="physics-fact-item">
           <strong>2. Der Tonerzeuger (Kehlkopf &amp; Glottis)</strong>
-          Im Kehlkopf spannen sich die zwei <em>Stimmlippen</em>. Strömende Luft saugt sie durch den <em>Bernoulli-Effekt</em> rhythmisch zusammen und stößt sie wieder auf (100–1000× pro Sekunde). Dabei entsteht ein obertonreiches Rohsignal.
+          Im Kehlkopf spannen sich die zwei <em>Stimmlippen</em>. Der Luftdruck von unten drückt sie auf, ihre Spannkraft und der <em>Bernoulli-Effekt</em> schließen sie wieder (100–1000× pro Sekunde). Dabei entsteht ein obertonreiches Rohsignal.
         </div>
         <div class="physics-fact-item">
           <strong>3. Der Resonator (Vokaltrakt &amp; Formanten)</strong>
@@ -3343,7 +3343,7 @@ function renderVocalsReferenceHTML() {
         </div>
         <div class="physics-fact-item">
           <strong>Belting (Pop, Musical, Gospel)</strong>
-          Verlängerte Bruststimm-Dominanz in die höhere Lage hinein mit starker Rumpfstütze und angepassten Vokalen – laut, direkt und voller Präsenz bis ins hohe g²/c³.
+          Verlängerte Bruststimm-Dominanz in die höhere Lage hinein mit starker Rumpfstütze und angepassten Vokalen – laut, direkt und voller Präsenz – meist bis etwa d²–f² (Frauen) bzw. a¹–c² (Männer).
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
@@ -3405,8 +3405,8 @@ function renderVocalsReferenceHTML() {
         <span class="k-ratio-chip">Reine Stimmung</span>
       </div>
       <h4>Warum ein A-cappella-Chor reiner klingt als ein Klavier</h4>
-      <p>Ein Klavier ist <strong>gleichstufig temperiert</strong> gestimmt: Seine großen Terzen klingen etwa 14 Cent (fast ein Sechstel Halbton) zu hoch, damit man in allen zwölf Tonarten spielen kann. Sängerinnen und Sänger sind jedoch nicht an feste Tasten gebunden.</p>
-      <p>Singt ein Chor ohne Instrumente, passen sich die Stimmen automatisch den physikalischen <strong>reinen Frequenzverhältnissen</strong> (Oktave 2:1, Quinte 3:2, große Terz 5:4) an. Sobald eine Terz wirklich schwebungsfrei rein gesungen wird, verstärken sich die gemeinsamen Obertöne – der Chor klingt plötzlich viel lauter, voller und strahlender.</p>
+      <p>Ein Klavier ist <strong>gleichstufig temperiert</strong> gestimmt: Seine großen Terzen klingen etwa 14 Cent (etwa ein Siebtel Halbton) zu hoch, damit man in allen zwölf Tonarten spielen kann. Sängerinnen und Sänger sind jedoch nicht an feste Tasten gebunden.</p>
+      <p>Singt ein Chor ohne Instrumente, passen sich die Stimmen automatisch den physikalischen <strong>reinen Frequenzverhältnissen</strong> (Oktave 2:1, Quinte 3:2, große Terz 5:4) an. Sobald eine Terz wirklich schwebungsfrei rein gesungen wird, verstärken sich die gemeinsamen Obertöne – der Chor klingt plötzlich ruhiger, voller und strahlender.</p>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Stimmaufbau (Bass → Sopran)</button>
         <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Voller SATB-Chorklang</button>
@@ -3431,7 +3431,7 @@ const INSTRUMENT_MODULES_DATA = {
       tagClass: "tag-peach",
       chip: "Helmholtz-Schwingung",
       heading: "Wie entsteht der Streicherklang?",
-      body: "Ein Bogen aus Pferdehaaren wird mit <em>Kolophonium</em> (Baumharz) eingerieben. Dadurch entsteht beim Streichen ein winziger Haft-Gleit-Zyklus: Der Bogen zieht die Saite kurz mit, sie rutscht zurück, wird wieder gegriffen – Hunderte Male pro Sekunde. Der hölzerne <em>Steg</em> überträgt diese Schwingung auf die Fichtendecke des hohlen Resonanzkörpers, während im Inneren Stimmstock und Bassbalken für den charakteristischen Klang sorgen. Da Streichinstrumente keine Bünde haben, können sie absolut stufenlos und rein intonieren."
+      body: "Ein Bogen aus Pferdehaaren wird mit <em>Kolophonium</em> (Baumharz) eingerieben. Dadurch entsteht beim Streichen ein winziger Haft-Gleit-Zyklus: Der Bogen zieht die Saite kurz mit, sie rutscht zurück, wird wieder gegriffen – Hunderte Male pro Sekunde. Der hölzerne <em>Steg</em> überträgt diese Schwingung auf die Fichtendecke des hohlen Resonanzkörpers, während im Inneren Stimmstock und Bassbalken für den charakteristischen Klang sorgen. Da Geige, Bratsche, Cello und Kontrabass keine Bünde haben, können sie absolut stufenlos und rein intonieren."
     },
     items: [
       {
@@ -3485,12 +3485,12 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-double-bass",
         tag: "Tiefen-Fundament",
         tagClass: "tag-peach",
-        range: "E₁ (bzw. C₁) – g¹",
+        range: "E₁ (bzw. C₁) – g¹ (klingend)",
         rangeMidi: [28, 67],
         tuning: "Quarten: E₁ – A₁ – D – G",
         role: "Orchester-Basis & Jazz Walking-Bass",
         earTip: "Tiefes, erdiges Grollen mit dem Bogen oder runder, holziger Puls im gezupften Jazz-Walking-Bass.",
-        desc: "Wird wegen der großen Abstände für die linke Hand meist <em>in Quarten</em> statt Quinten gestimmt und klingend <strong>eine Oktave tiefer</strong> notiert. Während er im Orchester meist mit dem Bogen tiefe Grundtöne trägt, dominiert im Jazz und Acoustic-Pop das gezupfte Pizzicato (Walking Bass).",
+        desc: "Wird wegen der großen Abstände für die linke Hand meist <em>in Quarten</em> statt Quinten gestimmt und klingt <strong>eine Oktave tiefer</strong> als notiert. Während er im Orchester meist mit dem Bogen tiefe Grundtöne trägt, dominiert im Jazz und Acoustic-Pop das gezupfte Pizzicato (Walking Bass).",
         demos: [
           { label: "Kontrabass Arco (Orchester)", style: "contrabass", notes: "E1,A1,D2,G2", dur: 1.05, step: 420, articulation: "legato" },
           { label: "Jazz Walking-Bass (Pizzicato)", style: "pizzicato", notes: "C2,E2,G2,A2,Bb2,A2,G2,E2", dur: 0.42, step: 270 }
@@ -3516,7 +3516,7 @@ const INSTRUMENT_MODULES_DATA = {
       heading: "Wichtige Spieltechniken der Streicher im Hörvergleich",
       facts: [
         { title: "Arco vs. Pizzicato", text: "<em>Arco</em> bedeutet normal mit dem Bogen gestrichen (langer, tragender Ton). <em>Pizzicato</em> heißt mit dem Finger gezupft (kurz, perkussiv, rund)." },
-        { title: "Spiccato & Martelé", text: "Springender Bogen auf der Saite für leichte, perlend-schnelle Figuren vs. scharf akzentuierter Bogen-„Hammerschlag“." },
+        { title: "Spiccato & Martelé", text: "Springender Bogen, der von der Saite abhebt, für leichte, perlend-schnelle Figuren vs. scharf akzentuierter Bogen-„Hammerschlag“." },
         { title: "Tremolo & Sul ponticello", text: "Rasendes Hin- und Herstreichen erzeugt flirrende Spannung (Filmmusik). Streichen direkt am Steg (<em>sul ponticello</em>) klingt glasig und gespenstisch obertonreich." },
         { title: "Flageolett & Con sordino", text: "Leichtes Aufsetzen des Fingers an Schwingungsknoten (Halbierung/Drittelung) isoliert reine, ätherische Obertöne. Ein Dämpfer (<em>Sordino</em>) auf dem Steg macht den Klang seidig-verhalten." }
       ],
@@ -3556,7 +3556,7 @@ const INSTRUMENT_MODULES_DATA = {
         tuning: "Klingend in C (Piccolo +1 Oktave)",
         role: "Silbrige Oberstimmen, Triller & Vogelstimmen",
         earTip: "Luftig-reiner, silbriger Ton mit sanftem Atemhauch und fast ohne scharfe Nebengeräusche – klarer als jedes Rohrblatt.",
-        desc: "Der Luftstrom trifft auf die Kante des Mundlochs und schwingt hin und her. In der tiefen Lage klingt die Querflöte hauchig-weich mit fast reinem Sinuston, in der dritten Oktave strahlend und scharf. Die winzige Piccoloflöte ist oft das höchste Instrument im ganzen Orchester.",
+        desc: "Der Luftstrom trifft auf die Kante des Mundlochs und schwingt hin und her. In der tiefen Lage klingt die Querflöte hauchig-weich und dunkel, in der dritten Oktave strahlend und scharf. Die winzige Piccoloflöte ist oft das höchste Instrument im ganzen Orchester.",
         demos: [
           { label: "Querflöte (lyrisches Legato)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 290, articulation: "legato" }
         ]
@@ -3564,10 +3564,10 @@ const INSTRUMENT_MODULES_DATA = {
       {
         name: "Blockflöte & Panflöte",
         icon: "inst-recorder",
-        tag: "Kernspalt- & Gefäßflöten",
+        tag: "Kernspalt- & Röhrenflöten",
         tagClass: "tag-sage",
-        range: "c¹ – d⁴ (Sopran bis Bassblockflöte)",
-        rangeMidi: [60, 98],
+        range: "f – d⁴ (Bass- bis Sopranblockflöte, klingend)",
+        rangeMidi: [53, 98],
         tuning: "Meist C (Sopran/Tenor) oder F (Alt/Bass)",
         role: "Barocke Kammermusik, Folk & früher Einstieg",
         earTip: "Direkt, rein-holzig und geradlinig ohne Vibrato – klarer als die Querflöte mit leichtem Anblas-Puff.",
@@ -3581,7 +3581,7 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-oboe",
         tag: "Doppelrohrblatt (konisch)",
         tagClass: "tag-lilac",
-        range: "b – a³ (Englischhorn in F)",
+        range: "b – a³ (Englischhorn in F: klingend e – c³)",
         rangeMidi: [58, 93],
         tuning: "Oboe in C • Kammerton a¹",
         role: "Stimmton-Geberin & ausdrucksvolle Solokantilenen",
@@ -3596,7 +3596,7 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-clarinet",
         tag: "Einfachrohrblatt (zylindrisch)",
         tagClass: "tag-sage",
-        range: "d – b³ (Bassklarinette bis B₁)",
+        range: "d – b³ (klingend; Bassklarinette bis B₁)",
         rangeMidi: [50, 94],
         tuning: "Meist in B oder A (transponierend)",
         role: "Von samtiger Tiefe bis zu brillantem Jazz & Klezmer",
@@ -3616,7 +3616,7 @@ const INSTRUMENT_MODULES_DATA = {
         tuning: "Klingend in C (gefaltetes Rohr)",
         role: "Trockener Staccato-Bass & singender Tenor",
         earTip: "Kurz angestoßen trocken-knackig und verschmitzt; gebunden warm-holzig wie ein melancholischer Bariton.",
-        desc: "Fast 2,60 m konische Röhre werden durch eine U-Krümmung handlich gefaltet. Tief angestoßen liefert das Fagott trockene, humorvoll-knackige Staccati; gebunden in der Mittellage singt es warm wie ein menschlicher Bariton. Das Kontrafagott reicht bis zum Subkontra-B (B₂) hinab.",
+        desc: "Fast 2,60 m konische Röhre werden durch eine U-Krümmung handlich gefaltet. Tief angestoßen liefert das Fagott trockene, humorvoll-knackige Staccati; gebunden in der Mittellage singt es warm wie ein menschlicher Bariton. Das Kontrafagott klingt eine Oktave tiefer als notiert und reicht bis zum Subkontra-B (B₂) hinab.",
         demos: [
           { label: "Fagott Staccato (trocken)", style: "bassoon", notes: "Bb1,F2,Bb2,D3,F3,D3", dur: 0.5, step: 240, articulation: "staccato" },
           { label: "Fagott Legato (Tenor)", style: "bassoon", notes: "F2,A2,C3,D3,C3", dur: 0.95, step: 340, articulation: "legato" }
@@ -3628,7 +3628,7 @@ const INSTRUMENT_MODULES_DATA = {
         tag: "Moderne Holzbläser-Brücke",
         tagClass: "tag-lilac",
         range: "Je nach Typ ca. Des bis es³ (klingend)",
-        rangeMidi: [37, 89],
+        rangeMidi: [37, 87],
         tuning: "Meist Es (Alt/Bariton) oder B (Sopran/Tenor)",
         role: "Jazz, Bigband, Funk, Soul & Pop-Solo",
         earTip: "Wärmer und kerniger als die Klarinette, runder als die Oboe – mit unverwechselbarem, gesanglichem Biss.",
@@ -3711,7 +3711,7 @@ const INSTRUMENT_MODULES_DATA = {
         tuning: "Grundstimmung B, notiert klingend (nicht transponierend)",
         role: "Satter Akkordsatz, Glissando & Jazz-Soli",
         earTip: "Kraftvolle, klare tiefe Mitten – und unverwechselbar, sobald ein stufenloses Zug-Glissando von Ton zu Ton gleitet.",
-        desc: "Statt Ventilen verlängert ein leichtgängiger U-Zug das zylindrische Rohr in 7 Halbton-Positionen. Vorteil: Posaunisten können Mikrointervalle völlig rein nach Gehör korrigieren und echte stufenlose <strong>Glissandi</strong> (Stürze von Ton zu Ton) spielen.",
+        desc: "Statt Ventilen verlängert ein leichtgängiger U-Zug das zylindrische Rohr in 7 Halbton-Positionen. Vorteil: Posaunisten können Mikrointervalle völlig rein nach Gehör korrigieren und echte stufenlose <strong>Glissandi</strong> (gleitende Übergänge von Ton zu Ton) spielen.",
         demos: [
           { label: "Posaune (tiefe Mitten)", style: "trombone", notes: "Bb2,F3,Bb3,D4", dur: 1.0, step: 330, articulation: "legato" },
           { label: "Posaunen-Glissando (Zug)", style: "trombone-gliss", notes: "F3,Bb3", dur: 1.2, step: 520 }
@@ -3727,7 +3727,7 @@ const INSTRUMENT_MODULES_DATA = {
         tuning: "In F, Es, C oder B",
         role: "Majestätisches Bassfundament & weicher Tiefenklang",
         earTip: "Satt, rund und samtig-tief ohne scharfes Schnarren – trägt das gesamte Blech wie ein weiches Fundament.",
-        desc: "Über 5 bis knapp 6 Meter weit-konisches Messingrohr sorgen für einen erstaunlich warmen, runden und fülligen Bass – völlig ohne das schneidende Scheppern engerer Blechinstrumente. Im Blasorchester liefert die Tuba (oft zusammen mit dem sanft-singenden <em>Euphonium</em>) das tragende Fundament.",
+        desc: "Rund 3,7\u00a0m (F-Tuba) bis 5,5\u00a0m (B-Tuba) weit-konisches Messingrohr sorgen für einen erstaunlich warmen, runden und fülligen Bass – völlig ohne das schneidende Scheppern engerer Blechinstrumente. Im Blasorchester liefert die Tuba (oft zusammen mit dem sanft-singenden <em>Euphonium</em>) das tragende Fundament.",
         demos: [
           { label: "Tuba-Fundament (Oktave + Quinte)", style: "tuba", notes: "F1,C2,F2", dur: 1.05, step: 420, articulation: "legato" }
         ]
@@ -3800,12 +3800,12 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-pipe-organ",
         tag: "Aerophon (Windladen & Register)",
         tagClass: "tag-lilac",
-        range: "Sub-Bass bis 16'/32' (< 16 Hz!) bis 1'-Mixturen",
+        range: "Pedal bis 32' (C₂ ≈ 16,4\u00a0Hz) bis 1'-Mixturen",
         rangeMidi: [21, 108],
         tuning: "Labial- & Lingualpfeifen in Fußlagen",
         role: "Monumentale Mehrstimmigkeit mit endlosem Sustain",
         earTip: "Der Ton verklingt nicht nach dem Anschlag, sondern steht gleichmäßig voll im Raum, bis die Taste losgelassen wird.",
-        desc: "Der Organist steuert mit Händen (Manuale) und Füßen (Pedal) Ventile unter hunderten bis tausenden Metall- und Holzpfeifen. <em>Labialpfeifen</em> funktionieren wie Blockflöten, <em>Zungenpfeifen</em> schnarren wie Klarinetten/Trompeten. Ein Ton hält exakt so lange voll laut an, bis man den Finger hebt!",
+        desc: "Der Organist steuert mit Händen (Manuale) und Füßen (Pedal) Ventile unter hunderten bis tausenden Metall- und Holzpfeifen. <em>Labialpfeifen</em> funktionieren wie Blockflöten, <em>Zungenpfeifen</em> schnarren wie Klarinetten/Trompeten. Ein Ton hält exakt so lange voll laut an, bis man den Finger hebt! Das <strong>Harmonium</strong> erzeugt den Ton dagegen mit durchschlagenden Metallzungen – verwandt mit Akkordeon und Mundharmonika.",
         demos: [
           { label: "Pfeifenorgel (Vollklang)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2.0, step: 0 }
         ]
@@ -3815,7 +3815,7 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-epiano",
         tag: "Elektromechanische Stimmzinken",
         tagClass: "tag-peach",
-        range: "73 bis 88 Tasten (E – e⁴)",
+        range: "73 bis 88 Tasten (E₁ – e⁴)",
         rangeMidi: [28, 100],
         tuning: "Metall-Tines über Tonabnehmern",
         role: "Jazz, Neo-Soul, Pop-Balladen & Lo-Fi",
@@ -3834,8 +3834,8 @@ const INSTRUMENT_MODULES_DATA = {
         rangeMidi: [36, 96],
         tuning: "9 Zugriegel (Drawbars) + Leslie-Kabinett",
         role: "Gospel, Soul, Jazz-Trio, Funk & Classic Rock",
-        earTip: "Kurzer percussiver Tasten-Klick beim Einschalten, cremige Orgel-Obertöne und wirbelnder Leslie-Schimmer.",
-        desc: "Die <strong>Hammond B3</strong> mischt per 9 <em>Zugriegeln (Drawbars)</em> elektromagnetisch von rotierenden Tonrädern erzeugte Sinustöne (in Orgel-Fußlagen!) und schickt sie durch einen rotierenden <em>Leslie-Lautsprecher</em>. Das ebenfalls elektromechanische <strong>Clavinet</strong> zupft echte Saiten mit Gummistempeln – der knallige Funk-Klassiker von Stevie Wonder.",
+        earTip: "Kurzer perkussiver Tasten-Klick bei jedem Anschlag, cremige Orgel-Obertöne und wirbelnder Leslie-Schimmer.",
+        desc: "Die <strong>Hammond B3</strong> mischt per 9 <em>Zugriegeln (Drawbars)</em> elektromagnetisch von rotierenden Tonrädern erzeugte Sinustöne (in Orgel-Fußlagen!) und schickt sie durch einen rotierenden <em>Leslie-Lautsprecher</em>. Das ebenfalls elektromechanische <strong>Clavinet</strong> schlägt echte Saiten mit Gummistempeln gegen einen Metallamboss – der knallige Funk-Klassiker von Stevie Wonder.",
         demos: [
           { label: "Hammond-Zugriegel (Jazz-Voicing)", style: "hammond", notes: "G3,B3,D4,F4,A4", dur: 1.65, step: 0 }
         ]
@@ -3845,12 +3845,12 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-accordion",
         tag: "Durchschlagende Zungen + Balg",
         tagClass: "tag-lilac",
-        range: "f – a³ (Diskant + Bass-Knopfmanual)",
-        rangeMidi: [41, 93],
+        range: "f – a³ (Diskant; Bässe klingen tiefer)",
+        rangeMidi: [53, 93],
         tuning: "Stimmzungen-Chöre (oft mit Schwebung/Musette)",
         role: "Tango, Chanson, Weltmusik, Folk & Neue Musik",
         earTip: "Warmer, atmender Balg-Klang mit feiner Schwebung (Tremolo) zwischen leicht verstimmten Zungenchören.",
-        desc: "Durch Ziehen und Drücken des <em>Balgs</em> strömt Luft an dutzenden feinen Metall-Stimmzungen vorbei. Wie bei Streichern kann der Spieler den Ton während des Klingens anschwellen lassen (Crescendo auf einer gehaltenen Note!). Das argentinische <em>Bandoneon</em> trägt den sehnsüchtigen Klang des Tangos.",
+        desc: "Durch Ziehen und Drücken des <em>Balgs</em> strömt Luft an dutzenden feinen Metall-Stimmzungen vorbei. Wie bei Streichern kann der Spieler den Ton während des Klingens anschwellen lassen (Crescendo auf einer gehaltenen Note!). Das in Deutschland erfundene <em>Bandoneon</em> trägt den sehnsüchtigen Klang des Tangos.",
         demos: [
           { label: "Akkordeon (Musette-Melodie)", style: "accordion", notes: "A3,C4,E4,A4,G4,E4", dur: 0.9, step: 270, articulation: "legato" }
         ]
@@ -3909,7 +3909,7 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-electric-guitar",
         tag: "Magnetische Tonabnehmer + Amp",
         tagClass: "tag-lilac",
-        range: "E – e³ (mit Bending & Harmonics)",
+        range: "E – e³ (klingend • notiert +1 Oktave; mit Bending & Harmonics)",
         rangeMidi: [40, 88],
         tuning: "E – A – d – g – h – e¹ (oft auch Drop-Tunings)",
         role: "Funk-Riffs, Clean-Chords, Rock-Riffs & singende Leads",
@@ -3925,7 +3925,7 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-electric-bass",
         tag: "Verbindung von Kick & Harmonie",
         tagClass: "tag-sage",
-        range: "E₁ (oder H₂ beim 5-Saiter) – g¹",
+        range: "E₁ (oder H₂ beim 5-Saiter) – g¹ (klingend • notiert +1 Oktave)",
         rangeMidi: [28, 67],
         tuning: "E₁ – A₁ – D – G",
         role: "Groove-Anker mit Schlagzeug, Fundament aller Bandstile",
@@ -3941,7 +3941,7 @@ const INSTRUMENT_MODULES_DATA = {
         tag: "47 Saiten & 7 Doppelpedale",
         tagClass: "tag-peach",
         range: "Ces₁ – ges⁴ (über 6,5 Oktaven)",
-        rangeMidi: [23, 103],
+        rangeMidi: [23, 102],
         tuning: "Diatonisch (rot = C, blau/schwarz = F)",
         role: "Schimmernde Glissandi, Arpeggien & Orchester-Glanz",
         earTip: "Schwereloses, glockig-fließendes Perlen mit langem Nachklang – unvergleichlich bei schnellen Harfen-Glissandi.",
@@ -3955,15 +3955,15 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-banjo",
         tag: "Kompakte Folk- & Acoustic-Farben",
         tagClass: "tag-sage",
-        range: "c¹ – a³ (je nach Instrument)",
-        rangeMidi: [55, 93],
+        range: "d – a³ (Banjo ab d, Mandoline ab g, Ukulele ab c¹)",
+        rangeMidi: [50, 93],
         tuning: "Ukulele: g¹–c¹–e¹–a¹ • Mandoline: wie Violine",
         role: "Sonnige Begleitung, Bluegrass, Folk & Indie-Pop",
         earTip: "Ukulele leicht, hoch und sonnig; Mandoline silbrig mit doppelchörigem Tremolo; Banjo scharf-perkussiv dank Trommelfell.",
         desc: "Die hawaiianische <strong>Ukulele</strong> nutzt 4 weiche Nylonsaiten in rückläufiger Stimmung (die oberste Saite ist hoch gestimmt!). Die <strong>Mandoline</strong> hat vier doppelchörige Stahlsaitenpaare wie eine Geige. Beim <strong>Banjo</strong> überträgt der Steg die Schwingung auf ein gespanntes Trommelfell – daher sein extrem direkter, heller Twang.",
         demos: [
           { label: "Ukulele (sonniges Zupfen)", style: "ukulele", notes: "G4,C4,E4,A4,G4,C5", dur: 0.85, step: 150, articulation: "arpeggio" },
-          { label: "Banjo (knackiger Twang)", style: "banjo", notes: "G4,D4,G4,B4,D5,B4", dur: 0.55, step: 155, articulation: "arpeggio" }
+          { label: "Banjo (knackiger Twang)", style: "banjo", notes: "G4,D3,G3,B3,D4,B3", dur: 0.55, step: 155, articulation: "arpeggio" }
         ]
       },
       {
@@ -3976,7 +3976,7 @@ const INSTRUMENT_MODULES_DATA = {
         tuning: "Oud: bundlos (Maqam) • Sitar: Resonanzsaiten",
         role: "Arabische Maqam-Musik, indische Ragas & japanische Klassik",
         earTip: "Oud klingt warm, rund und holzig-intuitiv ohne Bünde; Sitar schwirrt obertonreich über mitschwingenden Saiten.",
-        desc: "Die bundlose arabische <strong>Oud</strong> ist die historische Vorfahrin unserer europäischen Laute – ihr rundes Griffbrett erlaubt feinste Vierteltöne und neutrale Terzen. Die indische <strong>Sitar</strong> besitzt bis zu 13 zusätzliche Resonanzsaiten, die einen schimmernden Oberton-Teppich tragen, während die japanische <strong>Koto</strong> 13 lange Seiden- oder Nylonsaiten über beweglichen Stegen zupft.",
+        desc: "Die bundlose arabische <strong>Oud</strong> ist die historische Vorfahrin unserer europäischen Laute – ihr glattes Griffbrett erlaubt feinste Vierteltöne und neutrale Terzen. Die indische <strong>Sitar</strong> besitzt bis zu 13 zusätzliche Resonanzsaiten, die einen schimmernden Oberton-Teppich tragen, während die japanische <strong>Koto</strong> 13 lange Seiden- oder Nylonsaiten über beweglichen Stegen zupft.",
         demos: [
           { label: "Oud (warme Maqam-Figur)", style: "oud", notes: "D3,Eb3,F#3,G3,A3,G3,F#3,D3", dur: 0.85, step: 270, articulation: "legato" }
         ]
@@ -4021,7 +4021,7 @@ const INSTRUMENT_MODULES_DATA = {
         tuning: "Volt/Oktave oder MIDI (inkl. Mikrotonalität)",
         role: "Fette Bässe, Sägezahn-Leads, warme Flächenpads",
         earTip: "Satter, obertonreicher Grundklang, der sich durch Öffnen und Schließen des Resonanz-Filters fließend von dumpf nach strahlend verwandelt.",
-        desc: "Das berühmteste Prinzip seit dem Minimoog: <strong>1. Oszillator (VCO)</strong> erzeugt obertonreiche Grundwellen wie <em>Sägezahn</em> (alle Obertöne – fett & streicherartig), <em>Rechteck/Puls</em> (nur ungeradzahlige – hohl/kraftvoll) oder <em>Dreieck/Sinus</em> (weich/sub). <strong>2. Filter (VCF)</strong> schneidet per <em>Cutoff</em> und <em>Resonanz</em> Obertöne ab („Wow“-Filterfahrten!). <strong>3. Hüllkurve (ADSR)</strong> regelt Attack, Decay, Sustain und Release.",
+        desc: "Das berühmteste Prinzip seit dem Minimoog: <strong>1. Oszillator (VCO)</strong> erzeugt obertonreiche Grundwellen wie <em>Sägezahn</em> (alle Obertöne – fett & streicherartig), <em>Rechteck/Puls</em> (Rechteck nur ungeradzahlige, schmaler Puls auch gerade – hohl bis nasal) oder <em>Dreieck/Sinus</em> (weich/sub). <strong>2. Filter (VCF)</strong> schneidet per <em>Cutoff</em> und <em>Resonanz</em> Obertöne ab („Wow“-Filterfahrten!). <strong>3. Hüllkurve (ADSR)</strong> regelt Attack, Decay, Sustain und Release.",
         demos: [
           { label: "Sägezahn-Lead (Legato)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 240, articulation: "legato" },
           { label: "Filter-Sweep (Cutoff + Resonanz)", style: "synth-filter", notes: "C2,G2,C3,E3", dur: 2.2, step: 0 },
@@ -4052,7 +4052,7 @@ const INSTRUMENT_MODULES_DATA = {
         tuning: "Chromatisch spielbar über Tastatur & Pads",
         role: "Hip-Hop, House, Techno, Pop-Beats & Orchester-Mockups",
         earTip: "Die 808-Sub-Bass-Linie hörst du als runden, tiefen Sinus-Druck mit kurzem Kick-Stoß ganz am Anfang.",
-        desc: "Ein <strong>Sampler</strong> nimmt beliebige reale Klänge (Chöre, Schallplatten, Alltagsgeräusche) auf und macht sie chromatisch spielbar (Vorläufer war das analoge Tonband-<em>Mellotron</em> der Beatles!). Legendäre <strong>Drumcomputer</strong> wie die Roland <em>TR-808</em> schufen ikonische elektronische Kicks, Claps und Cowbells – die abklingende 808-Kick-Sinuswelle dient im Hip-Hop und Trap heute direkt als spielbare Sub-Bass-Melodie!",
+        desc: "Ein <strong>Sampler</strong> nimmt beliebige reale Klänge (Chöre, Schallplatten, Alltagsgeräusche) auf und macht sie chromatisch spielbar (Vorläufer war das analoge Tonband-<em>Mellotron</em>, bekannt u. a. durch die Beatles!). Legendäre <strong>Drumcomputer</strong> wie die Roland <em>TR-808</em> schufen ikonische elektronische Kicks, Claps und Cowbells – die abklingende 808-Kick-Sinuswelle dient im Hip-Hop und Trap heute direkt als spielbare Sub-Bass-Melodie!",
         demos: [
           { label: "808-Sub-Bass-Linie hören", style: "sub-808", notes: "C2,C2,Eb2,G2,C2", dur: 0.72, step: 310, articulation: "legato" }
         ]
@@ -4120,7 +4120,7 @@ const INSTRUMENT_MODULES_DATA = {
         icon: "inst-orchestra",
         tag: "4 klassische Gruppen",
         tagClass: "tag-peach",
-        range: "Kontra-Bass bis Piccolo-Höhe (16 Hz – > 4 kHz)",
+        range: "Kontra-Bass bis Piccolo-Höhe (ca. 28\u00a0Hz – > 4\u00a0kHz)",
         tuning: "Einheits-Kammerton a¹ = 440 bis 443 Hz",
         role: "Maximale Dynamik- & Klangfarbenpalette",
         earTip: "Breiter, tragender Streicher-Teppich als Basis, darüber gezielte Holzbläser-Farben und glanzvolle Blech-Höhepunkte.",
@@ -4166,7 +4166,7 @@ const INSTRUMENT_MODULES_DATA = {
         tuning: "Tightes Timing zwischen Kick & Bass",
         role: "Groove, eingängige Hooks & Gesangsfokus",
         earTip: "Kick & E-Bass schweißen den Boden zusammen, Snare markiert 2 & 4, Tasten/Gitarren füllen die Mitten mit Raum für Gesang.",
-        desc: "<strong>Bassdrum + E-Bass (oder 808)</strong> teilen sich den Sub-Bereich (40–250 Hz) als gemeinsamer Motor. <strong>Snare & Hi-Hat</strong> spannen das rhythmische Netz. <strong>Gitarren, Klavier oder Synths</strong> besetzen den warmen Mittelbereich (300 Hz – 3 kHz) – und halten sich bei der Strophe oft zurück, um dem <strong>Gesang</strong> in der Präsenz-Mitte (1–4 kHz) Luft zu lassen.",
+        desc: "<strong>Bassdrum + E-Bass (oder 808)</strong> teilen sich den Bassbereich (40–250 Hz) als gemeinsamer Motor. <strong>Snare & Hi-Hat</strong> spannen das rhythmische Netz. <strong>Gitarren, Klavier oder Synths</strong> besetzen den warmen Mittelbereich (300 Hz – 3 kHz) – und halten sich bei der Strophe oft zurück, um dem <strong>Gesang</strong> in der Präsenz-Mitte (1–4 kHz) Luft zu lassen.",
         demos: [
           { label: "Band-Groove (Drums + Bass + Piano)", ensembleKey: "ens-rockband" }
         ]
@@ -4614,7 +4614,7 @@ const MODES_ENCYCLOPEDIA = [
     formula: "1 · b2 · b3 · 4 · b5 · b6 · b7",
     steps: "H – G – G – H – G – G – G",
     charNote: "Verminderte Quinte (b5, z. B. ges) + b2",
-    vamp: "i° – bII (Cm7b5 – Db)",
+    vamp: "iø7 – bII (Cm7b5 – Db)",
     desc: "Der einzige diatonische Modus ohne reine Quinte über dem Grundton. Statt Ruhe bildet der Grundakkord einen verminderten Dreiklang / halbverminderten m7b5-Klang voller Reibung.",
     usage: "<strong>Musikalische Funktion:</strong> Selten als komplettes Song-Fundament (z. B. Björk <em>Army of Me</em>-Anklänge, Prog-Metal), dafür im Jazz das unverzichtbare Werkzeug über Halbvermindert (iiø7 in Moll-II-V-I-Kadenzen) und in Horror-/Suspense-Scores.",
     notes: "C4,Db4,Eb4,F4,Gb4,Ab4,Bb4,C5",
@@ -4840,7 +4840,7 @@ const KEYS_CIRCLE_DATA = [
     rootMidi: 54,
     minorMidi: 51,
     accidentalList: "6♯ (fis, cis, gis, dis, ais, eis) oder 6♭ (b, es, as, des, ges, ces)",
-    chords: "I F#/Gb · ii G#m/Abm · IV H/Cb · V C#/Db · vi D#m/Ebm",
+    chords: "I F#/Gb · ii G#m/Abm · iii A#m/Bbm · IV H/Cb · V C#/Db · vi D#m/Ebm",
     instrumentTip: "Die Gegenüberstellung zu C-Dur im Zirkel (Tritonus-Pol!). Enharmonischer Brückenpunkt"
   },
   {
@@ -4936,7 +4936,7 @@ function renderKeysReferenceHTML(circleFilter = "all") {
         </div>
         <div class="physics-fact-item">
           <strong>Generalvorzeichen vs. Versetzungszeichen</strong>
-          <strong>Generalvorzeichen</strong> stehen direkt hinter dem Notenschlüssel und gelten fürs ganze Stück (bestimmen also die Tonart). Ein lokales <strong>Versetzungszeichen</strong> im Takt gilt nur bis zum nächsten Taktstrich und färbt nur vorübergehend ein.
+          <strong>Generalvorzeichen</strong> stehen direkt hinter dem Notenschlüssel und gelten fürs ganze Stück (bestimmen also die Tonart). Ein lokales <strong>Versetzungszeichen</strong> im Takt gilt nur für diesen Ton in derselben Oktave und nur bis zum nächsten Taktstrich.
         </div>
       </div>
     </article>
@@ -5056,12 +5056,12 @@ function renderKeysReferenceHTML(circleFilter = "all") {
       </div>
       <h4>Warum Bläser andere Tonarten lesen als das Klavier</h4>
       <p>
-        Während Klavier, Gitarre, Geige oder Blockflöte <strong>in C (klingend)</strong> notieren, lesen viele Blasinstrumente transponiert, damit dieselbe Grifffolge auf unterschiedlich großen Bauformen denselben geschriebenen Ton bleibt:
+        Während Klavier, Geige oder Querflöte <strong>in C (klingend)</strong> notieren, lesen viele Blasinstrumente transponiert, damit dieselbe Grifffolge auf unterschiedlich großen Bauformen denselben geschriebenen Ton bleibt:
       </p>
       <ul class="k-physics-list">
-        <li><strong>B-Instrumente (Trompete, Klarinette, Tenorsaxophon):</strong> Ein geschriebenes <code>C</code> klingt wie ein klingendes <code>B (Bb)</code> – also eine große Sekunde tiefer. Klingt das Orchester in <code>B-Dur (2♭)</code>, liest der Trompeter bequem in <code>C-Dur (0 Vz.)</code>!</li>
-        <li><strong>Es-Instrumente (Altsaxophon, Baritonsaxophon):</strong> Ein geschriebenes <code>C</code> klingt wie <code>Es (Eb)</code> (große Sexte tiefer). Für klingendes <code>Es-Dur (3♭)</code> liest das Altsaxophon entspanntes <code>C-Dur</code>.</li>
-        <li><strong>F-Instrumente (Waldhorn, Englischhorn):</strong> Ein geschriebenes <code>C</code> klingt eine reine Quinte tiefer als <code>F</code>.</li>
+        <li><strong>B-Instrumente (Trompete, Klarinette, Tenorsaxophon):</strong> Ein geschriebenes <code>C</code> klingt wie ein klingendes <code>B (Bb)</code> – bei Trompete und Klarinette eine große Sekunde tiefer, beim Tenorsaxophon zusätzlich eine Oktave (große None). Klingt das Orchester in <code>B-Dur (2♭)</code>, liest der Trompeter bequem in <code>C-Dur (0 Vz.)</code>!</li>
+        <li><strong>Es-Instrumente (Altsaxophon, Baritonsaxophon):</strong> Ein geschriebenes <code>C</code> klingt wie <code>Es (Eb)</code> (beim Altsaxophon eine große Sexte tiefer, beim Baritonsaxophon zusätzlich eine Oktave). Für klingendes <code>Es-Dur (3♭)</code> liest das Altsaxophon entspanntes <code>C-Dur</code>.</li>
+        <li><strong>F-Instrumente (Waldhorn, Englischhorn):</strong> Ein geschriebenes <code>C</code> klingt als <code>F</code>, also eine reine Quinte tiefer als notiert.</li>
       </ul>
       <p class="k-tip"><strong>Klangcharakter von Tonarten:</strong> Vor der modernen gleichstufigen Stimmung klang jede Tonart durch leicht ungleiche Terzen und Quinten merklich anders (<em>Des-Dur samtig-weich</em>, <em>D-Dur strahlend</em>). Heute sind alle 12 Tonarten rechnerisch exakt gleich – ihren speziellen Charakter prägen aber weiterhin <strong>Stimm- und Instrumentenlagen</strong> (leere Saiten, Resonanzen und gewohnte Voicings).</p>
     </article>
@@ -5092,7 +5092,7 @@ function renderSingAndPlayReferenceHTML() {
         </div>
         <div class="physics-fact-item">
           <strong>Rhythmus vor Tonhöhe trennen</strong>
-          90 % aller Aussetzer sind rhythmischer Natur, keine falschen Töne! Sobald eine Silbe zwischen zwei Anschlägen liegt, stockt die Hand – außer das Timing wurde getrennt verknüpft.
+          Die meisten Aussetzer sind rhythmischer Natur, keine falschen Töne! Sobald eine Silbe zwischen zwei Anschlägen liegt, stockt die Hand – außer das Timing wurde getrennt verknüpft.
         </div>
         <div class="physics-fact-item">
           <strong>Erst summen auf „La“ oder „Du“</strong>
@@ -5156,7 +5156,7 @@ function renderSingAndPlayReferenceHTML() {
           <strong>Übung 4 – Die Vorzieher- &amp; Offbeat-Übung („4-und“-Falle):</strong> Im Pop und Soul setzt die Stimme oft einen halben Schlag <em>vor</em> der 1 ein (auf <code>4-und</code>), während Gitarre oder Klavier exakt auf der 1 wechseln. Klopfe gerade Viertel und sprich oder singe gezielt nur Phrasen, die auf „und“ starten.
         </li>
         <li>
-          <strong>Übung 5 – Wandernder Bass vs. gehaltener Sington:</strong> Spiele im Bass eine ruhige Folge (z. B. <code>C – F – G – C</code>), während deine Stimme die ganze Zeit denselben gemeinsamen Ankerton (<code>G</code>, die Quinte von C) stabil hält – oder umgekehrt einen einzigen Akkord halten und dazu Tonleitertöne hoch und runter singen.
+          <strong>Übung 5 – Wandernder Bass vs. gehaltener Sington:</strong> Spiele im Bass eine ruhige Folge (z. B. <code>C – F – G – C</code>), während deine Stimme die ganze Zeit denselben Ankerton (<code>G</code>) stabil hält – über F reibt er kurz als None, genau diese Spannung gilt es zu halten – oder umgekehrt einen einzigen Akkord halten und dazu Tonleitertöne hoch und runter singen.
         </li>
         <li>
           <strong>Übung 6 – Die 20-Sekunden-Handyaufnahme:</strong> Nimm genau einen kurzen Loop mit dem Smartphone auf. Beim Zurückhören entlarvst du sofort Stellen, an denen ein Schlag heimlich verschluckt wird oder ein Einsatz verrutscht.
@@ -5408,7 +5408,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 0, rootKey: "C", sigShort: "0", sigDe: "0 Vorzeichen", sigEn: "0 Sharps / Flats",
     wheelMajorDe: "C", wheelMajorIntl: "C", wheelMinorDe: "a", wheelMinorIntl: "Am",
-    minorDe: "a-Moll", minorIntl: "a-Moll", minorEn: "A Minor",
+    minorDe: "a-Moll", minorIntl: "A-Moll", minorEn: "A Minor",
     rootMidi: 60, minorMidi: 57,
     notesDe: ["C", "D", "E", "F", "G", "A", "H"],
     notesIntl: ["C", "D", "E", "F", "G", "A", "B"],
@@ -5423,7 +5423,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 1, rootKey: "G", sigShort: "1♯", sigDe: "1 Kreuz (♯)", sigEn: "1 Sharp (♯)",
     wheelMajorDe: "G", wheelMajorIntl: "G", wheelMinorDe: "e", wheelMinorIntl: "Em",
-    minorDe: "e-Moll", minorIntl: "e-Moll", minorEn: "E Minor",
+    minorDe: "e-Moll", minorIntl: "E-Moll", minorEn: "E Minor",
     rootMidi: 55, minorMidi: 64,
     notesDe: ["G", "A", "H", "C", "D", "E", "Fis"],
     notesIntl: ["G", "A", "B", "C", "D", "E", "F#"],
@@ -5438,7 +5438,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 2, rootKey: "D", sigShort: "2♯", sigDe: "2 Kreuze (♯)", sigEn: "2 Sharps (♯)",
     wheelMajorDe: "D", wheelMajorIntl: "D", wheelMinorDe: "h", wheelMinorIntl: "Bm",
-    minorDe: "h-Moll", minorIntl: "b-Moll", minorEn: "B Minor",
+    minorDe: "h-Moll", minorIntl: "B-Moll", minorEn: "B Minor",
     rootMidi: 62, minorMidi: 59,
     notesDe: ["D", "E", "Fis", "G", "A", "H", "Cis"],
     notesIntl: ["D", "E", "F#", "G", "A", "B", "C#"],
@@ -5453,7 +5453,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 3, rootKey: "A", sigShort: "3♯", sigDe: "3 Kreuze (♯)", sigEn: "3 Sharps (♯)",
     wheelMajorDe: "A", wheelMajorIntl: "A", wheelMinorDe: "fis", wheelMinorIntl: "F#m",
-    minorDe: "fis-Moll", minorIntl: "f#-Moll", minorEn: "F♯ Minor",
+    minorDe: "fis-Moll", minorIntl: "F#-Moll", minorEn: "F♯ Minor",
     rootMidi: 57, minorMidi: 54,
     notesDe: ["A", "H", "Cis", "D", "E", "Fis", "Gis"],
     notesIntl: ["A", "B", "C#", "D", "E", "F#", "G#"],
@@ -5468,7 +5468,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 4, rootKey: "E", sigShort: "4♯", sigDe: "4 Kreuze (♯)", sigEn: "4 Sharps (♯)",
     wheelMajorDe: "E", wheelMajorIntl: "E", wheelMinorDe: "cis", wheelMinorIntl: "C#m",
-    minorDe: "cis-Moll", minorIntl: "c#-Moll", minorEn: "C♯ Minor",
+    minorDe: "cis-Moll", minorIntl: "C#-Moll", minorEn: "C♯ Minor",
     rootMidi: 64, minorMidi: 61,
     notesDe: ["E", "Fis", "Gis", "A", "H", "Cis", "Dis"],
     notesIntl: ["E", "F#", "G#", "A", "B", "C#", "D#"],
@@ -5483,7 +5483,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 5, rootKey: "B", sigShort: "5♯", sigDe: "5 Kreuze (♯) / 7♭", sigEn: "5 Sharps (♯) / 7♭",
     wheelMajorDe: "H", wheelMajorIntl: "B", wheelMinorDe: "gis", wheelMinorIntl: "G#m",
-    minorDe: "gis-Moll", minorIntl: "g#-Moll", minorEn: "G♯ Minor",
+    minorDe: "gis-Moll", minorIntl: "G#-Moll", minorEn: "G♯ Minor",
     rootMidi: 59, minorMidi: 56,
     notesDe: ["H", "Cis", "Dis", "E", "Fis", "Gis", "Ais"],
     notesIntl: ["B", "C#", "D#", "E", "F#", "G#", "A#"],
@@ -5498,7 +5498,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 6, rootKey: "F#", sigShort: "6♯/♭", sigDe: "6 Kreuze / 6 Be", sigEn: "6 Sharps / 6 Flats",
     wheelMajorDe: "Fis/Ges", wheelMajorIntl: "F#/Gb", wheelMinorDe: "dis/es", wheelMinorIntl: "D#m/Ebm",
-    minorDe: "dis- / es-Moll", minorIntl: "d#- / eb-Moll", minorEn: "D♯ / E♭ Minor",
+    minorDe: "dis- / es-Moll", minorIntl: "D#- / Eb-Moll", minorEn: "D♯ / E♭ Minor",
     rootMidi: 54, minorMidi: 63,
     notesDe: ["Fis", "Gis", "Ais", "H", "Cis", "Dis", "Eis"],
     notesIntl: ["F#", "G#", "A#", "B", "C#", "D#", "E#"],
@@ -5514,7 +5514,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 7, rootKey: "Db", sigShort: "5♭", sigDe: "5 Be (♭) / 7♯", sigEn: "5 Flats (♭) / 7♯",
     wheelMajorDe: "Des", wheelMajorIntl: "Db", wheelMinorDe: "b", wheelMinorIntl: "Bbm",
-    minorDe: "b-Moll", minorIntl: "bb-Moll", minorEn: "B♭ Minor",
+    minorDe: "b-Moll", minorIntl: "Bb-Moll", minorEn: "B♭ Minor",
     rootMidi: 61, minorMidi: 58,
     notesDe: ["Des", "Es", "F", "Ges", "As", "B", "C"],
     notesIntl: ["Db", "Eb", "F", "Gb", "Ab", "Bb", "C"],
@@ -5529,7 +5529,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 8, rootKey: "Ab", sigShort: "4♭", sigDe: "4 Be (♭)", sigEn: "4 Flats (♭)",
     wheelMajorDe: "As", wheelMajorIntl: "Ab", wheelMinorDe: "f", wheelMinorIntl: "Fm",
-    minorDe: "f-Moll", minorIntl: "f-Moll", minorEn: "F Minor",
+    minorDe: "f-Moll", minorIntl: "F-Moll", minorEn: "F Minor",
     rootMidi: 56, minorMidi: 53,
     notesDe: ["As", "B", "C", "Des", "Es", "F", "G"],
     notesIntl: ["Ab", "Bb", "C", "Db", "Eb", "F", "G"],
@@ -5544,7 +5544,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 9, rootKey: "Eb", sigShort: "3♭", sigDe: "3 Be (♭)", sigEn: "3 Flats (♭)",
     wheelMajorDe: "Es", wheelMajorIntl: "Eb", wheelMinorDe: "c", wheelMinorIntl: "Cm",
-    minorDe: "c-Moll", minorIntl: "c-Moll", minorEn: "C Minor",
+    minorDe: "c-Moll", minorIntl: "C-Moll", minorEn: "C Minor",
     rootMidi: 63, minorMidi: 60,
     notesDe: ["Es", "F", "G", "As", "B", "C", "D"],
     notesIntl: ["Eb", "F", "G", "Ab", "Bb", "C", "D"],
@@ -5559,7 +5559,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 10, rootKey: "Bb", sigShort: "2♭", sigDe: "2 Be (♭)", sigEn: "2 Flats (♭)",
     wheelMajorDe: "B", wheelMajorIntl: "Bb", wheelMinorDe: "g", wheelMinorIntl: "Gm",
-    minorDe: "g-Moll", minorIntl: "g-Moll", minorEn: "G Minor",
+    minorDe: "g-Moll", minorIntl: "G-Moll", minorEn: "G Minor",
     rootMidi: 58, minorMidi: 55,
     notesDe: ["B", "C", "D", "Es", "F", "G", "A"],
     notesIntl: ["Bb", "C", "D", "Eb", "F", "G", "A"],
@@ -5574,7 +5574,7 @@ const CIRCLE_OF_FIFTHS_WHEEL = [
   {
     idx: 11, rootKey: "F", sigShort: "1♭", sigDe: "1 Be (♭)", sigEn: "1 Flat (♭)",
     wheelMajorDe: "F", wheelMajorIntl: "F", wheelMinorDe: "d", wheelMinorIntl: "Dm",
-    minorDe: "d-Moll", minorIntl: "d-Moll", minorEn: "D Minor",
+    minorDe: "d-Moll", minorIntl: "D-Moll", minorEn: "D Minor",
     rootMidi: 53, minorMidi: 62,
     notesDe: ["F", "G", "A", "B", "C", "D", "E"],
     notesIntl: ["F", "G", "A", "Bb", "C", "D", "E"],
@@ -5758,7 +5758,7 @@ function getCircleScaleAndChords(entry, ringMode = "major") {
     const scaleLabels = [...disp.notes, disp.notes[0]];
     const specs = [
       { deg: "I",   degIdx: 0, off: 0,  triad: [0, 4, 7],      suffix: "",  roleDe: "Tonika",        roleEn: "Tonic",        roleFr: "Tonique",        primary: true },
-      { deg: "ii",  degIdx: 1, off: 2,  triad: [2, 5, 9],      suffix: "m", roleDe: "Moll-Subd.",    roleEn: "Supertonic",   roleFr: "Sus-tonique",    primary: false },
+      { deg: "ii",  degIdx: 1, off: 2,  triad: [2, 5, 9],      suffix: "m", roleDe: "Subd.-Par.",    roleEn: "Supertonic",   roleFr: "Sus-tonique",    primary: false },
       { deg: "iii", degIdx: 2, off: 4,  triad: [4, 7, 11],     suffix: "m", roleDe: "Mediante",      roleEn: "Mediant",      roleFr: "Médiante",       primary: false },
       { deg: "IV",  degIdx: 3, off: 5,  triad: [5, 9, 12],     suffix: "",  roleDe: "Subdominante",  roleEn: "Subdominant",  roleFr: "Sous-dom.",      primary: true },
       { deg: "V",   degIdx: 4, off: 7,  triad: [7, 11, 14],    suffix: "",  roleDe: "Dominante",     roleEn: "Dominant",     roleFr: "Dominante",      primary: true },
@@ -6048,7 +6048,7 @@ function renderCircleOfFifthsToolHTML(selectedIdx = 0, ringMode = "major", activ
       </div>
       <div class="k-btn-row">
         <button class="btn-tool" data-play-cof-scale="${harmonic.scaleMidis.join(",")}">▶ ${lc("Tonleiter hören", "Play Scale", "Écouter la gamme")}</button>
-        <button class="btn-tool" data-play-key-cadence="${activeCadenceMidi}" data-key-mode="${safeRing}">▶ ${lc("Kadenz I–IV–V–I", "Cadence I–IV–V–I", "Cadence I–IV–V–I")}</button>
+        <button class="btn-tool" data-play-key-cadence="${activeCadenceMidi}" data-key-mode="${safeRing}">▶ ${safeRing === "minor" ? lc("Kadenz i–iv–V–i", "Cadence i–iv–V–i", "Cadence i–iv–V–i") : lc("Kadenz I–IV–V–I", "Cadence I–IV–V–I", "Cadence I–IV–V–I")}</button>
       </div>
     `;
   } else if (safeTab === "signatures") {
@@ -6194,8 +6194,8 @@ function renderNotationReferenceHTML() {
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
-    { step: 6, accidental: 0 },
-    { step: 6, accidental: -1 }
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
   ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
@@ -6205,7 +6205,7 @@ function renderNotationReferenceHTML() {
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
-    { step: 2, accidental: 0 }
+    { step: 3, accidental: 0 }
   ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
   const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
   const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
@@ -6223,7 +6223,7 @@ function renderNotationReferenceHTML() {
       </p>
       <ul class="k-physics-list">
         <li><strong>Immer von unten nach oben zählen:</strong> Das Standard-Notensystem besteht aus <strong>5 Notenlinien</strong> (1 = unterste Linie bis 5 = oberste Linie) und <strong>4 Zwischenräumen</strong> dazwischen.</li>
-        <li><strong>Abwechselnd Linie – Raum – Linie:</strong> Jeder Schritt vom Zwischenraum auf die nächste Linie (oder umgekehrt) schreitet exakt <strong>einen Stammton</strong> im Alphabet weiter (<code>C → D → E → F → G → A → H/B</code>).</li>
+        <li><strong>Abwechselnd Linie – Raum – Linie:</strong> Jeder Schritt vom Zwischenraum auf die nächste Linie (oder umgekehrt) schreitet exakt <strong>einen Stammton</strong> im Alphabet weiter (<code>C → D → E → F → G → A → H</code>, international B).</li>
         <li><strong>Warum man einen Schlüssel braucht:</strong> Ohne Notenschlüssel sind Linien und Räume namenlos – erst der Schlüssel verankert <em>einen festen Bezugspunkt</em> auf einer bestimmten Linie.</li>
       </ul>
     </article>
@@ -6321,7 +6321,7 @@ function renderNotationReferenceHTML() {
 
       <div class="k-meta-box">
         <div><strong>Dasselbe Schloss-C (C4) verbindet alle drei Systeme:</strong> Im <strong>Violinschlüssel</strong> liegt c' auf der 1. Hilfslinie <em>unten</em>, im <strong>Altschlüssel</strong> genau in der <em>Mitte (Linie 3)</em> und im <strong>Bassschlüssel</strong> auf der 1. Hilfslinie <em>oben</em>!</div>
-        <div><strong>Weitere Spezialschlüssel (Ausblick):</strong> Der <strong>Tenorschlüssel</strong> setzt denselben C-Schlüssel eine Stufe höher auf die 4. Linie (häufig für hohe Cello-, Fagott- oder Posaunenstellen). Oktavierende Schlüssel (<code>8vb</code> / <code>8va</code>) verschieben Gitarre oder Piccolo bequem um eine ganze Oktave, ohne Hilfslinien-Chaos zu erzeugen.</div>
+        <div><strong>Weitere Spezialschlüssel (Ausblick):</strong> Der <strong>Tenorschlüssel</strong> setzt denselben C-Schlüssel eine Linie höher auf die 4. Linie (häufig für hohe Cello-, Fagott- oder Posaunenstellen). Oktavierende Schlüssel (Violinschlüssel mit kleiner 8 darunter oder darüber) verschieben Gitarre oder Piccolo bequem um eine ganze Oktave, ohne Hilfslinien-Chaos zu erzeugen.</div>
       </div>
     </article>
 
@@ -6349,7 +6349,7 @@ function renderNotationReferenceHTML() {
       </div>
       <ul class="k-physics-list">
         <li><strong>Orientierungspunkt statt abzählen:</strong> Merke dir pro Richtung zwei feste „Bojen“ – im Violinschlüssel z. B. unten <code>c'</code> (1. Linie) &amp; <code>a</code> (2. Linie) und oben <code>a''</code> (1. Linie) &amp; <code>c'''</code> (2. Linie). Jeden Ton direkt darüber oder darunter liest du als direkten Nachbarschritt.</li>
-        <li><strong>Linien- und Zwischenraum-Muster erkennen:</strong> Zwei benachbarte Notenköpfe springen entweder von <em>Linie auf Linie</em> (Terzabstand, wie ein Dreiklang!) oder von <em>Raum auf Raum</em>. Das spart mindestens die Hälfte der Rechenzeit.</li>
+        <li><strong>Linien- und Zwischenraum-Muster erkennen:</strong> Von <em>Linie zu Linie</em> oder <em>Raum zu Raum</em> ist es immer eine Terz (wie im Dreiklang!), von Linie zu Raum eine Sekunde. Das spart mindestens die Hälfte der Rechenzeit.</li>
       </ul>
     </article>
 
@@ -6374,7 +6374,7 @@ function renderNotationReferenceHTML() {
             <li><strong>Kreuz (<code>♯</code>):</strong> Erhöht den Stammton um genau <strong>1 Halbton</strong> (eine Taste nach rechts). Aus <code>F</code> wird <code>Fis</code> / <code>F♯</code>.</li>
             <li><strong>Be (<code>♭</code>):</strong> Erniedrigt den Stammton um genau <strong>1 Halbton</strong> (eine Taste nach links). Aus <code>G</code> wird <code>Ges</code> / <code>G♭</code>.</li>
             <li><strong>Enharmonische Verwechslung:</strong> Auf der Klaviatur teilen sich z. B. <code>Fis (F♯)</code> und <code>Ges (G♭)</code> exakt dieselbe schwarze Taste – in den Noten sieht man aber je nach Tonart verschiedene Stufen!</li>
-            <li><strong>Achtung Deutsch vs. International:</strong> Auf Deutsch heißt die weiße Taste unter C <strong>H</strong> und die erniedrigte schwarze Taste <strong>B</strong>. International (Englisch/Französisch) heißt die weiße Taste <strong>B</strong> und die schwarze Taste <strong>B♭</strong>! Du kannst das jederzeit in den <em>App-Einstellungen</em> umschalten.</li>
+            <li><strong>Achtung Deutsch vs. International:</strong> Auf Deutsch heißt die weiße Taste unter C <strong>H</strong> und die erniedrigte schwarze Taste <strong>B</strong>. International (z. B. Englisch) heißt die weiße Taste <strong>B</strong> und die schwarze Taste <strong>B♭</strong> – im Französischen, Italienischen oder Spanischen dagegen <strong>si</strong> und <strong>si♭</strong>. Du kannst das jederzeit in den <em>App-Einstellungen</em> umschalten.</li>
           </ul>
         </div>
       </div>
@@ -6399,7 +6399,7 @@ function renderNotationReferenceHTML() {
         <div class="notation-knowledge-card">
           ${keySigFlatSvg}
           <h5>Be-Tonarten (Reihenfolge: B – Es – As – Des – Ges – Ces)</h5>
-          <p>In <strong>Es-Dur (3♭)</strong> stehen <code>B</code>, <code>Es</code> und <code>As</code> am Systemanfang und verwandeln jede entsprechende Note automatisch – bis ein <code>♮</code> auflöst.</p>
+          <p>In <strong>Es-Dur (3♭)</strong> stehen <code>B</code>, <code>Es</code> und <code>As</code> am Systemanfang und verwandeln jede entsprechende Note automatisch – bis ein <code>♮</code> auflöst (wie vor der letzten Note: a statt as).</p>
         </div>
       </div>
     </article>
@@ -6507,7 +6507,7 @@ function renderArrangingReferenceHTML() {
         Der häufigste Anfängerfehler beim Arrangieren: Klavier, Gitarre und Streicher spielen alle gleichzeitig volle Akkorde in exakt derselben mittleren Oktave (<code>C3–C4</code>). Die Obertöne überlagern sich und verdecken die Stimme.
       </p>
       <ul class="k-physics-list">
-        <li><strong>Die Oberton-Regel (Unten weit, oben eng):</strong> Im tiefen Register unterhalb von <code>C3</code> liegen die natürlichen Obertöne extrem dicht beieinander. Enge Terzen oder Sekunden im Bass klingen sofort trüb und dröhnend (<em>Low-Interval-Limit</em>). Deshalb gehören in den Keller nur <strong>Grundtöne, Oktaven und Quinten</strong> – während Terzen, Septimen und Optionstöne (<code>9, 11, 13</code>) in der Mittellage und Höhe strahlen!</li>
+        <li><strong>Die Oberton-Regel (Unten weit, oben eng):</strong> Im tiefen Register unterhalb von <code>C3</code> fallen eng benachbarte Töne für unser Ohr in dieselbe Frequenzgruppe (kritische Bandbreite). Enge Terzen oder Sekunden im Bass klingen sofort trüb und dröhnend (<em>Low-Interval-Limit</em>). Deshalb gehören in den Keller nur <strong>Grundtöne, Oktaven und Quinten</strong> – während Terzen, Septimen und Optionstöne (<code>9, 11, 13</code>) in der Mittellage und Höhe strahlen!</li>
         <li><strong>Enge Lage (Close Voicing) vs. Weite Lage (Open / Drop-2 Voicing):</strong> Setzt man bei einem engen Vierklang den zweithöchsten Ton eine Oktave tiefer (<em>Drop-2</em>), öffnet sich der Akkord sofort breit, warm und durchsichtig für Bläser-, Streicher- oder Chorsätze.</li>
         <li><strong>Rhythmische Arbeitsteilung:</strong> Spielen zwei Instrumente im ähnlichen Register, sollten sie sich rhythmisch ergänzen – z. B. hält das Streicher-Pad ruhige ganze Noten, während die Akustikgitarre kurze Sechzehntel-Akzente setzt.</li>
       </ul>
@@ -6672,7 +6672,7 @@ const CHORDS_ENCYCLOPEDIA = [
     name: "Powerchord (C5)",
     notesC: "C · G (· C)",
     structure: "reine Quinte (7 HT), bewusst ohne Terz",
-    character: "Druckvoll, roh, direkt und geschlechtsneutral. Da keine Terz mitschwingt, verschmelzen die Obertöne selbst bei starker Gitarren-Verzerrung ohne zu matschen.",
+    character: "Druckvoll, roh, direkt und ohne Tongeschlecht (weder Dur noch Moll). Da keine Terz mitschwingt, verschmelzen die Obertöne selbst bei starker Gitarren-Verzerrung ohne zu matschen.",
     usage: "Das Rückgrat von Rock, Punk und Metal – lässt sich mit einem einzigen Griffmuster über das gesamte Griffbrett schieben.",
     offsets: [0, 7, 12],
     bassMidi: 48
@@ -6926,10 +6926,10 @@ const CHORDS_REFERENCE_COPY_DE = {
   sec6Title: "Akkordsymbole weltweit sicher entziffern",
   sec6Intro: "In Songbooks, Real Books und Pop-Charts existieren oft mehrere Kurzschreibweisen für denselben Akkord. Diese Übersicht übersetzt die wichtigsten Zeichen auf einen Blick:",
   sec6Rows: [
-    { code: "C · Cmaj · CΔ", meaning: "Dur-Dreiklang (1–3–5)" },
+    { code: "C", meaning: "Dur-Dreiklang (1–3–5)" },
     { code: "Cm · Cmin · C-", meaning: "Moll-Dreiklang (1–♭3–5)" },
     { code: "C7", meaning: "Dominantseptakkord (Dur + kl. 7: 1–3–5–♭7)" },
-    { code: "Cmaj7 · CΔ7 · CM7", meaning: "Großer Septakkord (Dur + gr. 7: 1–3–5–7)" },
+    { code: "Cmaj7 · CΔ · CΔ7 · CM7", meaning: "Großer Septakkord (Dur + gr. 7: 1–3–5–7)" },
     { code: "Cm7 · C-7", meaning: "Moll-Septakkord (Moll + kl. 7: 1–♭3–5–♭7)" },
     { code: "C° · Cdim / C°7", meaning: "Verminderter Dreiklang / Vollvermindert 7" },
     { code: "Cø7 · Cm7♭5", meaning: "Halbverminderter Septakkord (1–♭3–♭5–♭7)" },
@@ -7247,7 +7247,7 @@ const PRODUCTION_REFERENCE_COPY_DE = {
   sec6Chip: "Fletcher-Munson & Pausen",
   sec6Title: "Warum leises Hören deine Ohren und deine Mixe schützt",
   sec6Steps: [
-    "<strong>Die Lautheits-Falle (Fletcher-Munson-Effekt):</strong> Bei höherer Lautstärke nimmt das menschliche Ohr Bässe und Höhen automatisch stärker wahr. Deshalb klingt „1 dB lauter“ beim A/B-Test fast immer besser – gleiche die Lautstärke beim Vergleichen also immer an!",
+    "<strong>Die Lautheits-Falle (Kurven gleicher Lautstärke, Fletcher-Munson / ISO 226):</strong> Bei höherer Lautstärke nimmt das menschliche Ohr Bässe und Höhen automatisch stärker wahr. Deshalb klingt „1 dB lauter“ beim A/B-Test fast immer besser – gleiche die Lautstärke beim Vergleichen also immer an!",
     "<strong>Leise gegenhören:</strong> Drehe den Mix kurz auf Zimmerlautstärke herunter. Bleiben Gesang, Snare und Hauptmelodie klar verständlich, stimmt die Balance.",
     "<strong>Gehörschutz &amp; Pausen:</strong> Nach 30–45 Minuten konzentriertem Hören gewöhnen sich die Ohren an zu grelle Höhen oder zu viel Bass. Schon 5 Minuten echte Stille kalibrieren dein Gehör neu – und bewahren deine Hörgesundheit langfristig."
   ],
@@ -7623,7 +7623,7 @@ const COUNTERPOINT_REFERENCE_COPY_DE = {
   sec1Tag: "1. Was ist Kontrapunkt?",
   sec1Chip: "Punctus contra punctum",
   sec1Title: "Wenn zwei Melodien ein gleichberechtigtes Gespräch führen",
-  sec1Lead: "Der Begriff <strong>Kontrapunkt</strong> stammt vom lateinischen <em>punctus contra punctum</em> – wörtlich „Note gegen Note“. Statt einer Melodie mit stummer Akkordbegleitung webt der Kontrapunkt <strong>zwei oder mehr eigenständige Melodielinien</strong> so ineinander, dass jede Stimme für sich singbar bleibt und alle gemeinsam schlüssige Harmonien ergeben:",
+  sec1Lead: "Der Begriff <strong>Kontrapunkt</strong> stammt vom lateinischen <em>punctus contra punctum</em> – wörtlich „Punkt gegen Punkt“ (Punkt = Note). Statt einer Melodie mit stummer Akkordbegleitung webt der Kontrapunkt <strong>zwei oder mehr eigenständige Melodielinien</strong> so ineinander, dass jede Stimme für sich singbar bleibt und alle gemeinsam schlüssige Harmonien ergeben:",
   sec1LeftTitle: "Homophonie (Vertikal)",
   sec1LeftText: "Eine klare Hauptmelodie führt, während die übrigen Stimmen als geschlossener Akkord-Teppich darunter folgen. Ideal für Songs mit Text im Fokus.",
   sec1RightTitle: "Polyphonie / Kontrapunkt (Horizontal)",
@@ -7665,7 +7665,7 @@ const COUNTERPOINT_REFERENCE_COPY_DE = {
   sec3Items: [
     "<strong>Vollkommene Konsonanzen (<code>1, 5, 8</code>):</strong> Prime, Quinte und Oktave haben so einfache Schwingungsverhältnisse, dass ihre Obertöne fast deckungsgleich sind. Laufen zwei Stimmen parallel in Quinten oder Oktaven, verschmelzen sie im Ohr kurzzeitig zu einer einzigen Stimme – die Mehrstimmigkeit bricht zusammen!",
     "<strong>Unvollkommene Konsonanzen (<code>3, 6</code>):</strong> Terzen und Sexten sind das Rückgrat des Kontrapunkts: Sie klingen warm und farbig, ohne die Eigenständigkeit der Stimmen aufzulösen.",
-    "<strong>Dissonanzen (<code>2, 4, 7, Tritonus</code>):</strong> Reibung sorgt für Leben und Vorwärtsdrang. Im strengen Satz platzt eine Dissonanz nicht unvorbereitet hinein, sondern erscheint fließend als Durchgang oder gebundener Vorhalt und löst sich stufenweise auf.",
+    "<strong>Dissonanzen (<code>2, 4, 7, Tritonus</code>):</strong> Reibung sorgt für Leben und Vorwärtsdrang. Im strengen Satz platzt eine Dissonanz nicht unvorbereitet hinein, sondern erscheint fließend als Durchgang oder gebundener Vorhalt und löst sich stufenweise auf. Die Quarte zählt dabei nur über dem tiefsten Ton als Dissonanz – akustisch ist 4:3 eine Konsonanz.",
     "<strong>Rhythmische Arbeitsteilung &amp; eigene Höhepunkte:</strong> Ruht die obere Stimme auf einem langen Ton, darf die untere aufblühen – und jede Linie hat ihren eigenen höchsten Punkt zu einer anderen Zeit."
   ],
   sec3BtnParFifths: "▶ Parallele Quinten (Stimmen verschmelzen hohl)",
@@ -7677,8 +7677,8 @@ const COUNTERPOINT_REFERENCE_COPY_DE = {
   sec4Lead: "Der Komponist Johann Joseph Fux entwickelte ein Trainingsprogramm, nach dem schon Mozart, Haydn und Beethoven lernten. Über einer ruhigen Grundmelodie – dem <strong>Cantus firmus</strong> – übt man fünf aufeinander aufbauende Stufen (<em>Gattungen</em>):",
   sec4Species: [
     { name: "1. Gattung", role: "1 : 1 • Note gegen Note", desc: "Auf jeden Ton des Cantus firmus genau ein konsonanter Ton. Schärft den Blick für Gegenbewegung und saubere Zielintervalle." },
-    { name: "2. Gattung", role: "2 : 1 • Zwei gegen eine", desc: "Zwei halbe Noten pro Grundton. Erstmals kommen fließende, unbetonte Durchgangsdissonanzen ins Spiel." },
-    { name: "3. Gattung", role: "4 : 1 • Vier gegen eine", desc: "Vier Viertel pro Grundton. Lebendige Melodiebögen mit Durchgangs- und Wechselnoten entstehen." },
+    { name: "2. Gattung", role: "2 : 1 • Zwei gegen eine", desc: "Zwei halbe Noten pro Ton des Cantus firmus. Erstmals kommen fließende, unbetonte Durchgangsdissonanzen ins Spiel." },
+    { name: "3. Gattung", role: "4 : 1 • Vier gegen eine", desc: "Vier Viertel pro Ton des Cantus firmus. Lebendige Melodiebögen mit Durchgangs- und Wechselnoten entstehen." },
     { name: "4. Gattung", role: "Synkopen & Vorhalte", desc: "Ein konsonanter Ton wird über den Taktstrich gehalten, reibt sich kurz als Dissonanz (z. B. 7–6 oder 4–3) und löst sich sanft abwärts auf." },
     { name: "5. Gattung", role: "Floridus • Blühend", desc: "Verbindet alle vier Gattungen frei zu einer ausdrucksstarken, geschmeidigen Gegenmelodie – echte Musik!" }
   ],
@@ -7693,7 +7693,7 @@ const COUNTERPOINT_REFERENCE_COPY_DE = {
   sec5Lead: "Kontrapunkt wird besonders faszinierend, wenn die Stimmen nicht nur irgendwie zusammenpassen, sondern <strong>dasselbe musikalische Thema</strong> untereinander weiterreichen:",
   sec5Items: [
     "<strong>Imitation:</strong> Stimme 2 greift kurz nach Stimme 1 exakt dasselbe Motiv auf – oft auf derselben Tonhöhe, eine Oktave tiefer oder eine Quinte höher.",
-    "<strong>Kanon:</strong> Die strengste Form der Imitation. Alle Stimmen spielen oder singen über das ganze Stück genau dieselbe Melodie, nur zeitversetzt (wie bei „Bruder Jakob“ oder Pachelbels Kanon).",
+    "<strong>Kanon:</strong> Die strengste Form der Imitation. Alle Stimmen spielen oder singen über das ganze Stück genau dieselbe Melodie, nur zeitversetzt (wie bei „Bruder Jakob“; in Pachelbels Kanon bilden drei Violinen den Kanon über einem wiederholten Bass).",
     "<strong>Fuge:</strong> Die Königsdisziplin (meisterhaft bei Johann Sebastian Bach). Eine Stimme stellt das Thema (<em>Dux</em>) allein vor, die nächste antwortet auf der Quinte (<em>Comes</em>), während Stimme 1 eine eigene Gegenmelodie (<em>Kontrasubjekt</em>) weiterspinnt.",
     "<strong>Spiegel &amp; Verwandlung:</strong> Komponisten drehen ein Thema auf den Kopf (<em>Umkehrung</em> – jeder Schritt aufwärts wird zum Schritt abwärts), dehnen es in Zeitlupe (<em>Augmentation</em>) oder spielen es rückwärts (<em>Krebs</em>)."
   ],
@@ -7879,7 +7879,7 @@ const INTONATION_REFERENCE_COPY_DE = {
   sec2Tag: "2. Schwebungen hören",
   sec2Chip: "Akustischer Kompass",
   sec2Title: "Warum das Ohr Verstimmungen als „Wabern“ spürt",
-  sec2Lead: "Sind zwei Töne minimal gegeneinander verstimmt, verstärken und schwächen sich ihre Schallwellen abwechselnd – ein rhythmisches Pulsieren entsteht: die <strong>Schwebung</strong>. Je größer der Abstand, desto schneller das Flirren. Rückt der Ton an die saubere Stelle, wird das Wogen langsamer und verschwindet schließlich ganz.",
+  sec2Lead: "Sind zwei Töne minimal gegeneinander verstimmt, verstärken und schwächen sich ihre Schallwellen abwechselnd – ein rhythmisches Pulsieren entsteht: die <strong>Schwebung</strong>. Je größer der Abstand, desto schneller das Flirren. Rückt der Ton an die saubere Stelle, wird das Wogen langsamer und verschwindet schließlich ganz. Wie schnell, hängt auch von der Tonhöhe ab: Bei a¹ (440\u00a0Hz) ergeben 30\u00a0Cent etwa 8 Schwebungen pro Sekunde, 10\u00a0Cent etwa 2,5 – eine Oktave tiefer nur halb so viele.",
   sec2Facts: [
     {
       name: "±30–35 ct (deutlich)",
@@ -7943,7 +7943,7 @@ const INTONATION_REFERENCE_COPY_DE = {
     "<strong>Grundton &amp; Quinte als Anker:</strong> Bass und Quinte tragen das Fundament. Stehen sie ruhig, finden Terzen und Sexten fast von selbst ihren Platz.",
     "<strong>Lautstärke &amp; Lage:</strong> Beim lauter Werden oder in hohen Lagen rutschen viele Stimmen und Instrumente nach oben – bewusst locker bleiben und nach unten hören."
   ],
-  sec4BtnChordSharp: "▶ Dur-Akkord: Terz zu hoch (+18 ct)",
+  sec4BtnChordSharp: "▶ Dur-Akkord: Terz zu hoch (+18\u00a0ct über rein)",
   sec4BtnChordJust: "▶ Dur-Akkord: rein gestimmt",
   sec4BtnMinorJust: "▶ Moll-Akkord: rein gestimmt",
 

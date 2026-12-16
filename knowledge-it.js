@@ -1279,7 +1279,7 @@ const KNOWLEDGE_ARTICLES_IT = [
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
-            <h5>La soluzione occidentale (~1700 → oggi)</h5>
+            <h5>La soluzione occidentale (XIX sec. → oggi)</h5>
             <p>Dopo i <em>buoni temperamenti</em> (come in Bach, dove ogni tonalità conservava il proprio colore), l’Occidente ha adottato il <strong>temperamento equabile a 12 note (12-TET)</strong>: ogni semitono misura esattamente <code>100 cent</code>. L’orecchio paga un piccolo pegno (ogni terza maggiore è circa <strong>+14 cent</strong> più alta e ogni quinta leggermente stretta di <strong>−2 cent</strong>), ma in cambio si può modulare liberamente in tutte e 12 le tonalità e sovrapporre una polifonia orchestrale complessa (architettura <em>verticale</em>).</p>
           </div>
           <div class="k-compare-box is-peach">
@@ -1292,8 +1292,8 @@ const KNOWLEDGE_ARTICLES_IT = [
           <h4>Confronto sonoro: accordo puro vs. pianoforte temperato (12-TET)</h4>
           <p>Ascolta prima la triade maggiore acusticamente pura (<code>4:5:6</code>: quinta <code>3:2</code>, terza <code>5:4</code>) e subito dopo lo stesso accordo di Do maggiore nel temperamento equabile (12-TET). Nota il leggero tremolio della terza temperata!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Accordo puro (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Temperamento equabile 12-TET</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Accordo puro (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Temperamento equabile 12-TET</button>
           </div>
         </div>
 
@@ -1344,7 +1344,7 @@ const KNOWLEDGE_ARTICLES_IT = [
           Nella musica classica indostana, condivisa tra l’India settentrionale e il Pakistan (dal canto <em>khyal</em> e il <em>qawwali</em> mistico al sitar, al sarangi e al bansuri), l’intero edificio poggia su un tappeto sonoro continuo e ricco di armonici: il bordone della <strong>tanpura</strong> (spesso tonica <code>Sa</code> e quinta <code>Pa</code>). Poiché l’armonia non cambia mai centro tonale, non serve alcun temperamento di compromesso.
         </p>
         <ul class="article-steps-list">
-          <li><strong>22 shruti (riferimenti microtonali):</strong> Anche se un <em>râga</em> seleziona 5, 6 o 7 gradi principali (<em>svara</em>), la loro intonazione viene scelta tra <strong>22 posizioni microtonali (shruti)</strong>. Il bassissimo <code>Ati-Komal Re</code> del râga Bhairav si avvicina alla tonica molto più di una seconda minore temperata, creando quella gravità solenne dell’alba.</li>
+          <li><strong>22 shruti (riferimenti microtonali):</strong> Anche se un <em>râga</em> seleziona 5, 6 o 7 gradi principali (<em>svara</em>), la loro intonazione viene scelta tra <strong>22 posizioni microtonali (shruti)</strong>. Il bassissimo <code>Ati-Komal Re</code> del râga Bhairav sta a circa 90 cent dalla tonica, un po’ più vicino di una seconda minore temperata (100 cent), creando quella gravità solenne dell’alba.</li>
           <li><strong>L’arte tra le note (meend, andolan &amp; gamak):</strong> Nel sitar come nel canto, una nota dritta e priva di ornamento sembra nuda. La bellezza nasce dal <em>meend</em> (glissando elastico che collega due altezze), dall’<em>andolan</em> (ondulazione lenta attorno a un microtono) e dal <em>gamak</em> (impulsi ornamentali vigorosi). L’arco tra le note conta quanto le note stesse.</li>
           <li><strong>Râga e momento della giornata:</strong> Un râga possiede una personalità completa: profilo ascendente (<em>aroha</em>) e discendente (<em>avaroha</em>), nota perno (<em>vadi</em>) e ora preferita (l’alba per <em>Bhairav</em> contro la notte fonda per <em>Darbari Kanada</em>).</li>
           <li><strong>Tâla (tempo ciclico):</strong> Invece di battute lineari, le <em>tabla</em> ruotano in cicli chiusi di 16 battiti (<em>teental</em>), 10 battiti (<em>jhaptal</em>) o 7 battiti (<em>rupak</em>), che convergono ogni volta verso il primo battito magnetico, il <strong>sam</strong>.</li>
@@ -2164,7 +2164,7 @@ function renderPhysicsReferenceHTML_IT() {
         </div>
         <div class="physics-fact-chip">
           <strong>Presenza &amp; attacco (2 – 6 kHz)</strong>
-          <span>Consonanti («S», «T»), schiocco del plettro e definizione. Zona in cui l’orecchio è ultrasensibile.</span>
+          <span>Consonanti («T», «K»), schiocco del plettro e definizione. Zona in cui l’orecchio è ultrasensibile.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Aria &amp; brillantezza (6 – 20 kHz)</strong>
@@ -2210,7 +2210,7 @@ function renderPhysicsReferenceHTML_IT() {
         Fissa una corda ai due estremi e pizzicala: poiché i bordi restano fermi, vibra per intero E allo stesso tempo si divide a metà (2× più veloce), in terzi (3×), in quarti (4×)… Una sola nota contiene per natura un’intera scala di armonici nascosti!
       </p>
       <p>
-        Tocca i riquadri! I suoni segnati in viola <strong>7</strong> e <strong>11</strong> («Fa del corno alpino») cadono esattamente <em>tra</em> due tasti del pianoforte: armonici naturali puri.
+        Tocca i riquadri! I suoni segnati in viola <strong>7</strong> e <strong>11</strong> («Fa del corno alpino») cadono <em>tra</em> due tasti del pianoforte: armonici naturali puri.
       </p>
       <div class="overtone-grid">
         ${PHYSICS_OVERTONES_IT.map(ot => `
@@ -2264,8 +2264,8 @@ function renderPhysicsReferenceHTML_IT() {
         <div class="k-compare-box is-sage">
           <h5>Intonazione giusta (pura 5:4)</h5>
           <p>Zero battimenti: fusione liscia, ma inutilizzabile in tutte le tonalità:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Terza pura (5:4 · liscia)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Triade di Do maggiore pura</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Terza pura (5:4 · liscia)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Triade di Do maggiore pura</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Pianoforte / temperamento equabile (+14 ct)</h5>
@@ -2796,7 +2796,7 @@ const RHYTHM_INSTRUMENTS_DATA_IT = [
     name: "Marimba, xilofono, vibrafono & glockenspiel",
     role: "Ritmo unito a melodie e accordi completi",
     earTip: "La marimba suona calda, legnosa e breve; il vibrafono scintilla morbido e metallico con un tremolo motorizzato fluttuante.",
-    desc: "Piastre di legno o metallo disposte come una tastiera con tubi risonatori sottostanti. <strong>Marimba</strong> (grave, calda) e <strong>xilofono</strong> (brillante, asciutto) sono in legno duro; <strong>vibrafono</strong> (con pedale di risonanza e vibrato a motore, amatissimo nel jazz) e <strong>glockenspiel</strong> sono in metallo.",
+    desc: "Piastre di legno o metallo disposte come una tastiera con tubi risonatori sottostanti. <strong>Marimba</strong> (grave, calda) e <strong>xilofono</strong> (brillante, asciutto) sono in legno duro; <strong>vibrafono</strong> (con pedale di risonanza e tremolo a motore, amatissimo nel jazz) e <strong>glockenspiel</strong> sono in metallo.",
     demos: [
       { label: "Marimba (arpeggio di legno)", style: "marimba", notes: "C4,E4,G4,B4,C5,G4,E4,C4", dur: 0.55, step: 155, articulation: "arpeggio" },
       { label: "Vibrafono (riflesso jazz)", style: "vibraphone", notes: "F4,A4,C5,E5,G5", dur: 1.55, step: 170, articulation: "arpeggio" }
@@ -2941,7 +2941,7 @@ function renderVocalsReferenceHTML_IT() {
         </div>
         <div class="physics-fact-item">
           <strong>Belting (pop, musical, gospel)</strong>
-          Porta la solidità della voce di petto fino agli acuti grazie a un appoggio fermo e a vocali aperte: presenza diretta e potente verso Sol5/Do6.
+          Porta la solidità della voce di petto fino agli acuti grazie a un appoggio fermo e a vocali aperte: presenza diretta e potente, di solito fino a Re5–Fa5 (voci femminili) o La4–Do5 (maschili).
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
@@ -3130,7 +3130,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         tuning: "In Do (ottavino +1 ottava)",
         role: "Linee aeree argentee, trilli e canti d’uccello",
         earTip: "Suono puro, arioso e argenteo con un soffio delicato e quasi privo di asperità: più limpido di qualsiasi strumento ad ancia.",
-        desc: "Il soffio si spezza contro il bordo della boccola oscillando rapidamente verso l’interno e l’esterno. Il grave è morbido e vicino a un’onda sinusoidale, mentre la terza ottava attraversa l’intera orchestra con uno splendore argenteo. Il piccolo ottavino corona spesso i tutti.",
+        desc: "Il soffio si spezza contro il bordo della boccola oscillando rapidamente verso l’interno e l’esterno. Il grave è morbido e scuro, mentre la terza ottava attraversa l’intera orchestra con uno splendore argenteo. Il piccolo ottavino corona spesso i tutti.",
         demos: [
           { label: "Flauto traverso (legato lirico)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 290, articulation: "legato" }
         ]
@@ -3139,7 +3139,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "Flauto dolce & flauto di Pan",
         tag: "Flauti a fischietto & a canne",
         tagClass: "tag-sage",
-        range: "Do4 – Re7 (dal soprano al basso)",
+        range: "Fa3 – Re7 in suono reale (dal basso al soprano)",
         tuning: "Di solito in Do (soprano/tenore) o Fa (contralto/basso)",
         role: "Musica da camera barocca, folk e primo approccio musicale",
         earTip: "Diretto, puro, legnoso e lineare senza vibrato: più nitido del flauto traverso, con un lieve soffio all’attacco.",
@@ -3152,7 +3152,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "Oboe & corno inglese",
         tag: "Ancia doppia (canneggio conico stretto)",
         tagClass: "tag-lilac",
-        range: "Si♭3 – La6 (corno inglese in Fa)",
+        range: "Si♭3 – La6 (corno inglese in Fa: Mi3 – Do6 in suono reale)",
         tuning: "Oboe in Do • dà il La4 d’accordatura",
         role: "Riferimento d’accordatura dell’orchestra e assoli commoventi",
         earTip: "Subito riconoscibile per il nucleo concentrato, lievemente nasale e intenso che attraversa sottilmente l’intera orchestra.",
@@ -3165,7 +3165,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "Clarinetto & clarinetto basso",
         tag: "Ancia semplice (canneggio cilindrico)",
         tagClass: "tag-sage",
-        range: "Re3 – Si♭6 (clarinetto basso fino a Si♭1)",
+        range: "Re3 – Si♭6 in suono reale (clarinetto basso fino a Si♭1)",
         tuning: "Di solito in Si♭ o in La (traspositore)",
         role: "Calore vellutato, dal grave ai voli jazz e klezmer",
         earTip: "Nel registro grave è vellutato, cavo e legnoso (quasi solo armonici dispari); nell’acuto diventa chiaro, rotondo e agilissimo.",
@@ -3182,7 +3182,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         tuning: "In Do (tubo di legno ripiegato a U)",
         role: "Bassi staccati incisivi e registro tenorile cantabile",
         earTip: "Asciutto, scattante e malizioso nello staccato; caldo e legnoso nel legato, simile a un baritono malinconico.",
-        desc: "Oltre 2,60\u00a0m di tubo conico di legno ripiegato a U. Nello staccato secco sul grave ha uno spirito arguto e incisivo; legato nel registro medio canta con un calore vicino al baritono umano. Il controfagotto scende fino al Si♭0.",
+        desc: "Oltre 2,60\u00a0m di tubo conico di legno ripiegato a U. Nello staccato secco sul grave ha uno spirito arguto e incisivo; legato nel registro medio canta con un calore vicino al baritono umano. Il controfagotto suona un’ottava sotto lo scritto e scende fino al Si♭0.",
         demos: [
           { label: "Fagotto staccato (asciutto)", style: "bassoon", notes: "Bb1,F2,Bb2,D3,F3,D3", dur: 0.5, step: 240, articulation: "staccato" },
           { label: "Fagotto legato (registro tenorile)", style: "bassoon", notes: "F2,A2,C3,D3,C3", dur: 0.95, step: 340, articulation: "legato" }
@@ -3192,7 +3192,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "Famiglia dei sassofoni (soprano, contralto, tenore, baritono)",
         tag: "Ponte moderno dei legni",
         tagClass: "tag-lilac",
-        range: "Re♭2 a Fa6 in suono reale (secondo la taglia)",
+        range: "Re♭2 a Mi♭6 in suono reale (secondo la taglia)",
         tuning: "Alternanza Mi♭ (contralto/baritono) & Si♭ (soprano/tenore)",
         role: "Jazz, big band, funk, soul e assoli pop",
         earTip: "Più caldo e corposo del clarinetto, più rotondo dell’oboe, con un morso vocale inconfondibile.",
@@ -3277,7 +3277,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         tuning: "In Fa, Mi♭, Do o Si♭",
         role: "Profondità maestosa e bassi armonici setosi",
         earTip: "Pieno, rotondo e vellutato nei bassi, senza asprezze metalliche: sostiene tutti gli ottoni come una base soffice.",
-        desc: "Quasi 5,5\u00a0m di ottone ampiamente conico producono una base sorprendentemente morbida, rotonda e generosa, senza alcuna durezza metallica. Nella banda, la tuba e il cantabile <em>eufonio</em> costruiscono un fondamento vellutato.",
+        desc: "Da 3,7\u00a0m (tuba in Fa) a 5,5\u00a0m (tuba in Si♭) di ottone ampiamente conico producono una base sorprendentemente morbida, rotonda e generosa, senza alcuna durezza metallica. Nella banda, la tuba e il cantabile <em>eufonio</em> costruiscono un fondamento vellutato.",
         demos: [
           { label: "Base di tuba (ottava + quinta)", style: "tuba", notes: "F1,C2,F2", dur: 1.05, step: 420, articulation: "legato" }
         ]
@@ -3338,11 +3338,11 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "Organo a canne & armonium",
         tag: "Aerofono (somiere & registri)",
         tagClass: "tag-lilac",
-        range: "Sub-basso da 16'/32' (< 16\u00a0Hz!) fino alle misture da 1'",
+        range: "Pedale fino a 32' (Do0 ≈ 16,4\u00a0Hz) e misture da 1'",
         tuning: "Canne ad anima e ad ancia per altezza in piedi",
         role: "Polifonia monumentale a tenuta infinita",
         earTip: "Il suono non decade dopo l’attacco ma riempie stabilmente lo spazio finché il tasto non viene rilasciato.",
-        desc: "Tastiere e pedaliera aprono valvole che inviano aria in pressione a centinaia o migliaia di canne di stagno e legno. I <em>registri ad anima</em> cantano come immensi flauti; i <em>registri ad ancia</em> squillano come trombe. Ogni nota resta a piena intensità finché il dito rimane abbassato!",
+        desc: "Tastiere e pedaliera aprono valvole che inviano aria in pressione a centinaia o migliaia di canne di stagno e legno. I <em>registri ad anima</em> cantano come immensi flauti; i <em>registri ad ancia</em> squillano come trombe. Ogni nota resta a piena intensità finché il dito rimane abbassato! L’<strong>armonium</strong> invece suona con ance libere di metallo, parenti di quelle di fisarmonica e armonica a bocca.",
         demos: [
           { label: "Organo a canne (ripieno)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2.0, step: 0 }
         ]
@@ -3377,11 +3377,11 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "Fisarmonica & bandoneon",
         tag: "Ance libere + mantice",
         tagClass: "tag-lilac",
-        range: "Fa2 – La6 (mano destra + bassi a bottoni)",
+        range: "Fa3 – La6 (mano destra; i bassi suonano più gravi)",
         tuning: "Voci ad ance (spesso con battimento musette)",
         role: "Tango, chanson, world music, folk e musica contemporanea",
         earTip: "Suono caldo e respirante del mantice con un leggero battimento (tremolo) tra ance lievemente scordate.",
-        desc: "Aprendo e chiudendo il <em>mantice</em> l’aria fa vibrare decine di sottili ance metalliche. Come sugli archi, si può gonfiare il volume durante una nota tenuta (crescendo su un solo suono!). Il <em>bandoneon</em> argentino incarna l’anima malinconica del tango.",
+        desc: "Aprendo e chiudendo il <em>mantice</em> l’aria fa vibrare decine di sottili ance metalliche. Come sugli archi, si può gonfiare il volume durante una nota tenuta (crescendo su un solo suono!). Il <em>bandoneon</em>, nato in Germania, incarna l’anima malinconica del tango.",
         demos: [
           { label: "Fisarmonica (melodia musette)", style: "accordion", notes: "A3,C4,E4,A4,G4,E4", dur: 0.9, step: 270, articulation: "legato" }
         ]
@@ -3430,7 +3430,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "Chitarra elettrica & catena del segnale",
         tag: "Pickup magnetici + amplificatore",
         tagClass: "tag-lilac",
-        range: "Mi2 – Mi6 (con bending e armonici)",
+        range: "Mi2 – Mi6 (in suono reale • scritta +1 ottava; con bending e armonici)",
         tuning: "Mi – La – Re – Sol – Si – Mi (e accordature ribassate)",
         role: "Riff funk, arpeggi puliti e cristallini, crunch e assoli cantabili",
         earTip: "Pulita risuona cristallina e diretta; con overdrive o distorsione gli armonici si addensano in riff rock sostenuti.",
@@ -3444,7 +3444,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "Basso elettrico (4, 5 corde & fretless)",
         tag: "Il legame tra grancassa & armonia",
         tagClass: "tag-sage",
-        range: "Mi1 (o Si0 sul 5 corde) – Sol4",
+        range: "Mi1 (o Si0 sul 5 corde) – Sol4 (in suono reale • scritto +1 ottava)",
         tuning: "Mi1 – La1 – Re2 – Sol2",
         role: "Base del groove insieme alla batteria, fondamento armonico universale",
         earTip: "Attacco grave saldo e definito un’ottava sotto la chitarra: unisce il ritmo alle fondamentali degli accordi.",
@@ -3470,14 +3470,14 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "Ukulele, mandolino & banjo",
         tag: "Colori folk & acustici compatti",
         tagClass: "tag-sage",
-        range: "Do4 – La6 (a seconda dello strumento)",
+        range: "Re3 – La6 (banjo da Re3, mandolino da Sol3, ukulele da Do4)",
         tuning: "Ukulele: Sol4–Do4–Mi4–La4 • Mandolino: come il violino",
         role: "Accompagnamenti solari, bluegrass, folk e indie pop",
         earTip: "Ukulele leggero, acuto e solare; mandolino argenteo col tremolo su corde doppie; banjo incisivo e percussivo grazie alla pelle tesa.",
         desc: "L’<strong>ukulele</strong> hawaiano monta 4 morbide corde di nylon con accordatura rientrante (la corda superiore è acuta!). Il <strong>mandolino</strong> ha quattro coppie di corde d’acciaio accordate come il violino. Nel <strong>banjo</strong> il ponticello poggia su una membrana da tamburo, generando il suo «twang» brillante e immediato.",
         demos: [
           { label: "Ukulele (arpeggio solare)", style: "ukulele", notes: "G4,C4,E4,A4,G4,C5", dur: 0.85, step: 150, articulation: "arpeggio" },
-          { label: "Banjo (twang secco)", style: "banjo", notes: "G4,D4,G4,B4,D5,B4", dur: 0.55, step: 155, articulation: "arpeggio" }
+          { label: "Banjo (twang secco)", style: "banjo", notes: "G4,D3,G3,B3,D4,B3", dur: 0.55, step: 155, articulation: "arpeggio" }
         ]
       },
       {
@@ -3613,7 +3613,7 @@ const INSTRUMENT_MODULES_DATA_IT = {
         name: "L’orchestra sinfonica (~70–100 musicisti)",
         tag: "Le 4 grandi famiglie",
         tagClass: "tag-peach",
-        range: "Dal sub-grave del contrabbasso allo splendore dell’ottavino (16\u00a0Hz – > 4\u00a0kHz)",
+        range: "Dal sub-grave del contrabbasso allo splendore dell’ottavino (~28\u00a0Hz – > 4\u00a0kHz)",
         tuning: "La4 da concerto = 440–443\u00a0Hz",
         role: "Immense escursioni dinamiche e tavolozza orchestrale completa",
         earTip: "Ampio tappeto d’archi come base, sopra il quale spiccano i colori mirati dei legni e i culmini splendenti degli ottoni.",
@@ -3865,7 +3865,7 @@ const MODES_ENCYCLOPEDIA_IT = [
     formula: "1 · b2 · b3 · 4 · b5 · b6 · b7",
     steps: "½T – T – T – ½T – T – T – T",
     charNote: "Quinta diminuita (b5, es. Sol♭) + b2",
-    vamp: "i° – bII (Do m7b5 – Re♭)",
+    vamp: "iø7 – bII (Do m7b5 – Re♭)",
     desc: "L’unico modo diatonico privo di una quinta giusta stabile sulla propria fondamentale. Al suo posto, la stessa triade di tonica è diminuita / semidiminuita (m7b5), carica di inquietudine.",
     usage: "<strong>Uso musicale:</strong> Raro come tonalità di un intero brano (es. Björk <em>Army of Me</em>, progressive metal), ma indispensabile nel jazz sugli accordi semidiminuiti (iiø7 nei ii–V–i minori) e nelle scene di tensione.",
     notes: "C4,Db4,Eb4,F4,Gb4,Ab4,Bb4,C5",
@@ -4285,11 +4285,11 @@ function renderKeysReferenceHTML_IT(circleFilter = "all") {
       </div>
       <h4>Perché i fiati non leggono la stessa armatura del pianoforte</h4>
       <p>
-        Mentre pianoforte, chitarra, archi e flauto leggono in <strong>Do (suono reale)</strong>, molti strumenti a fiato traspositori sono costruiti così per permettere le stesse diteggiature da un taglio all’altro:
+        Mentre pianoforte, archi e flauto leggono in <strong>Do (suono reale)</strong>, molti strumenti a fiato traspositori sono costruiti così per permettere le stesse diteggiature da un taglio all’altro:
       </p>
       <ul class="k-physics-list">
-        <li><strong>Strumenti in Si♭ (tromba, clarinetto, sax tenore):</strong> Un <code>Do</code> scritto suona come un <code>Si♭</code> reale (una seconda maggiore più grave). Quando il gruppo suona in <code>Si♭ maggiore (2♭)</code>, la tromba legge tranquillamente in <code>Do maggiore (0 alterazioni)</code>!</li>
-        <li><strong>Strumenti in Mi♭ (sax contralto, sax baritono):</strong> Un <code>Do</code> scritto suona come un <code>Mi♭</code> reale (una sesta maggiore sotto). Quando l’ensemble suona in <code>Mi♭ maggiore (3♭)</code>, il sax contralto legge in <code>Do maggiore</code>.</li>
+        <li><strong>Strumenti in Si♭ (tromba, clarinetto, sax tenore):</strong> Un <code>Do</code> scritto suona come un <code>Si♭</code> reale (una seconda maggiore più grave per tromba e clarinetto; nel sax tenore un’ottava in più: una nona maggiore). Quando il gruppo suona in <code>Si♭ maggiore (2♭)</code>, la tromba legge tranquillamente in <code>Do maggiore (0 alterazioni)</code>!</li>
+        <li><strong>Strumenti in Mi♭ (sax contralto, sax baritono):</strong> Un <code>Do</code> scritto suona come un <code>Mi♭</code> reale (una sesta maggiore sotto nel sax contralto; nel baritono un’ottava in più). Quando l’ensemble suona in <code>Mi♭ maggiore (3♭)</code>, il sax contralto legge in <code>Do maggiore</code>.</li>
         <li><strong>Strumenti in Fa (corno francese, corno inglese):</strong> Un <code>Do</code> scritto suona una quinta giusta più grave, come un <code>Fa</code> reale.</li>
       </ul>
       <p class="k-tip"><strong>«Carattere» delle tonalità:</strong> Prima del temperamento equabile, le disuguaglianze d’accordatura davano a ogni tonalità un sapore proprio (<em>Re♭</em> vellutato, <em>Re</em> brillante). Oggi le 12 tonalità condividono le stesse proporzioni matematiche, ma gli strumenti reali continuano a colorare ogni tonalità con le corde a vuoto, la risonanza del canneggio e la tessitura vocale.</p>
@@ -4317,7 +4317,7 @@ function renderSingAndPlayReferenceHTML_IT() {
         </div>
         <div class="physics-fact-item">
           <strong>Metti al sicuro il ritmo prima delle note</strong>
-          Il 90% dei blocchi è ritmico, non melodico! Quando una sillaba cade tra due battiti, le mani si congelano finché i due ritmi non vengono allineati con chiarezza.
+          La maggior parte dei blocchi è ritmica, non melodico! Quando una sillaba cade tra due battiti, le mani si congelano finché i due ritmi non vengono allineati con chiarezza.
         </div>
         <div class="physics-fact-item">
           <strong>Canticchia prima con «La» o «Du»</strong>
@@ -4381,7 +4381,7 @@ function renderSingAndPlayReferenceHTML_IT() {
           <strong>Esercizio 4 – Anticipi &amp; la trappola del «4-e»:</strong> Nel pop e nel soul, la voce inizia spesso mezzo battito <em>prima</em> (sul levare del <code>4-e</code>) mentre chitarra o pianoforte cambiano puliti sul battere del 1. Batti semiminime regolari mentre la voce entra esattamente sulla «e».
         </li>
         <li>
-          <strong>Esercizio 5 – Basso in movimento vs. nota cantata tenuta:</strong> Fai camminare una semplice linea di basso (ad es. <code>Do – Fa – Sol – Do</code>) mentre la voce tiene ferma una nota comune (<code>Sol</code>), oppure viceversa: tieni un accordo fisso mentre canti la scala.
+          <strong>Esercizio 5 – Basso in movimento vs. nota cantata tenuta:</strong> Fai camminare una semplice linea di basso (ad es. <code>Do – Fa – Sol – Do</code>) mentre la voce tiene ferma una nota (<code>Sol</code>, che su Fa diventa per un attimo una nona), oppure viceversa: tieni un accordo fisso mentre canti la scala.
         </li>
         <li>
           <strong>Esercizio 6 – Il controllo di 20 secondi con lo smartphone:</strong> Registra un breve loop con il telefono e riascoltalo subito. Ascoltarti dall’esterno rivela all’istante i battiti persi o le accelerazioni.
@@ -4580,8 +4580,8 @@ function renderNotationReferenceHTML_IT() {
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
-    { step: 6, accidental: 0 },
-    { step: 6, accidental: -1 }
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
   ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
@@ -4591,7 +4591,7 @@ function renderNotationReferenceHTML_IT() {
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
-    { step: 2, accidental: 0 }
+    { step: 3, accidental: 0 }
   ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
   const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
   const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
@@ -4702,7 +4702,7 @@ function renderNotationReferenceHTML_IT() {
 
       <div class="k-meta-box">
         <div><strong>Lo stesso Do centrale (C4) collega le tre chiavi:</strong> In <strong>chiave di violino</strong> sta sul 1° taglio addizionale <em>sotto</em>; in <strong>chiave di contralto</strong> proprio al <em>centro (3ª linea)</em>; in <strong>chiave di basso</strong> sul 1° taglio addizionale <em>sopra</em>.</div>
-        <div><strong>Chiavi speciali (anteprima):</strong> La <strong>chiave di tenore (Do sul 4° rigo)</strong> posiziona lo stesso Do centrale sulla 4ª linea per i passaggi acuti di violoncello, fagotto o trombone, mentre le chiavi ottavate (<code>8vb</code> / <code>8va</code>) evitano l’affollamento di tagli addizionali per chitarra o ottavino.</div>
+        <div><strong>Chiavi speciali (anteprima):</strong> La <strong>chiave di tenore (Do sul 4° rigo)</strong> posiziona lo stesso Do centrale sulla 4ª linea per i passaggi acuti di violoncello, fagotto o trombone, mentre le chiavi ottavate (chiave di violino con un piccolo 8 sotto o sopra) evitano l’affollamento di tagli addizionali per chitarra o ottavino.</div>
       </div>
     </article>
 
@@ -5400,10 +5400,10 @@ const CHORDS_REFERENCE_COPY_IT = {
   sec6Title: "Decifrare i simboli degli accordi ovunque",
   sec6Intro: "Songbook, Real Book e spartiti pop usano spesso abbreviazioni diverse per lo stesso accordo. Ecco la tabella di riferimento:",
   sec6Rows: [
-    { code: "C · Cmaj · CΔ", meaning: "Triade maggiore (1–3–5)" },
+    { code: "C", meaning: "Triade maggiore (1–3–5)" },
     { code: "Cm · Cmin · C-", meaning: "Triade minore (1–♭3–5)" },
     { code: "C7", meaning: "Settima di dominante (1–3–5–♭7)" },
-    { code: "Cmaj7 · CΔ7 · CM7", meaning: "Settima maggiore (1–3–5–7)" },
+    { code: "Cmaj7 · CΔ · CΔ7 · CM7", meaning: "Settima maggiore (1–3–5–7)" },
     { code: "Cm7 · C-7", meaning: "Minore settima (1–♭3–5–♭7)" },
     { code: "C° · Cdim / C°7", meaning: "Diminuito / Settima diminuita" },
     { code: "Cø7 · Cm7♭5", meaning: "Semidiminuito (1–♭3–♭5–♭7)" },
@@ -5604,7 +5604,7 @@ const COUNTERPOINT_REFERENCE_COPY_IT = {
   sec1Tag: "1. Che cos’è il contrappunto?",
   sec1Chip: "Punctus contra punctum",
   sec1Title: "Quando due melodie dialogano alla pari",
-  sec1Lead: "Il termine <strong>contrappunto</strong> deriva dal latino <em>punctus contra punctum</em> — letteralmente «nota contro nota». Invece di una sola melodia sostenuta da accordi fissi, il contrappunto intreccia <strong>due o più linee melodiche autonome</strong> che restano cantabili singolarmente e creano insieme un’armonia coerente:",
+  sec1Lead: "Il termine <strong>contrappunto</strong> deriva dal latino <em>punctus contra punctum</em> — letteralmente «punto contro punto» (punto = nota). Invece di una sola melodia sostenuta da accordi fissi, il contrappunto intreccia <strong>due o più linee melodiche autonome</strong> che restano cantabili singolarmente e creano insieme un’armonia coerente:",
   sec1LeftTitle: "Omofonia (Verticale)",
   sec1LeftText: "Una melodia principale guida mentre le altre voci si muovono insieme come un tappeto di accordi. Ideale quando il testo e una voce solista sono al centro.",
   sec1RightTitle: "Polifonia / Contrappunto (Orizzontale)",
@@ -5646,7 +5646,7 @@ const COUNTERPOINT_REFERENCE_COPY_IT = {
   sec3Items: [
     "<strong>Consonanze perfette (<code>1, 5, 8</code>):</strong> Unisono, quinta e ottava hanno rapporti così semplici che i loro armonici quasi coincidono. Se due voci procedono parallele per quinte o ottave, l’orecchio le fonde in una sola — la polifonia scompare!",
     "<strong>Consonanze imperfette (<code>3, 6</code>):</strong> Terze e seste sono la spina dorsale del contrappunto: suonano ricche e calde mantenendo distinte le due linee.",
-    "<strong>Dissonanze (<code>2, 4, 7, tritono</code>):</strong> L’attrito porta vita e slancio. Nello stile severo non irrompono all’improvviso: entrano fluide come note di passaggio o ritardi legati e risolvono per grado congiunto.",
+    "<strong>Dissonanze (<code>2, 4, 7, tritono</code>):</strong> L’attrito porta vita e slancio. Nello stile severo non irrompono all’improvviso: entrano fluide come note di passaggio o ritardi legati e risolvono per grado congiunto. La quarta è dissonante solo sopra la voce più grave; dal punto di vista acustico 4:3 è una consonanza.",
     "<strong>Equilibrio ritmico e culmini separati:</strong> Quando una voce riposa su una nota lunga, l’altra fiorisce — e ogni linea raggiunge il proprio apice in un momento diverso."
   ],
   sec3BtnParFifths: "▶ Quinte parallele (le voci si fondono vuote)",
@@ -5674,7 +5674,7 @@ const COUNTERPOINT_REFERENCE_COPY_IT = {
   sec5Lead: "Il contrappunto diventa ancora più avvincente quando le voci non si limitano ad accordarsi, ma <strong>si passano lo stesso tema musicale</strong> l’una con l’altra:",
   sec5Items: [
     "<strong>Imitazione:</strong> La voce 2 riprende il motivo subito dopo la voce 1 — spesso alla stessa altezza, un’ottava sotto o una quinta sopra.",
-    "<strong>Canone:</strong> La forma più rigorosa di imitazione. Tutte le voci cantano o suonano la stessa melodia sfasata nel tempo (come «Fra Martino» o il Canone di Pachelbel).",
+    "<strong>Canone:</strong> La forma più rigorosa di imitazione. Tutte le voci cantano o suonano la stessa melodia sfasata nel tempo (come «Fra Martino»; nel Canone di Pachelbel tre violini formano il canone su un basso ostinato).",
     "<strong>Fuga:</strong> Il vertice dell’arte (con Johann Sebastian Bach). Una voce espone da sola il soggetto (<em>Dux</em>), la successiva risponde alla quinta (<em>Comes</em>) mentre la prima intreccia un <em>controsoggetto</em>.",
     "<strong>Specchi e trasformazioni:</strong> I compositori capovolgono il tema (<em>inversione</em> — ogni passo in su diventa in giù), lo dilatano (<em>aumentazione</em>) o lo leggono al contrario (<em>retrogrado</em>)."
   ],
@@ -5713,7 +5713,7 @@ const INTONATION_REFERENCE_COPY_IT = {
   sec2Tag: "2. Ascoltare i battimenti",
   sec2Chip: "Bussola acustica",
   sec2Title: "Perché l’orecchio sente una stonatura come un «ondeggiamento»",
-  sec2Lead: "Quando due note sono leggermente scordate, le loro onde sonore si rafforzano e si annullano a vicenda, creando una pulsazione ritmica chiamata <strong>battimento</strong>. Più ampio è lo scarto, più rapido è lo sfarfallio. Quando la nota raggiunge il punto esatto, il battimento rallenta e svanisce in una calma luminosa.",
+  sec2Lead: "Quando due note sono leggermente scordate, le loro onde sonore si rafforzano e si annullano a vicenda, creando una pulsazione ritmica chiamata <strong>battimento</strong>. Più ampio è lo scarto, più rapido è lo sfarfallio. Quando la nota raggiunge il punto esatto, il battimento rallenta e svanisce in una calma luminosa. La velocità dipende anche dall’altezza: sul La4 (440\u00a0Hz) 30\u00a0cent danno circa 8 battimenti al secondo e 10\u00a0cent circa 2,5; un’ottava sotto, la metà.",
   sec2Facts: [
     {
       name: "±30–35 ct (netto)",
@@ -5777,7 +5777,7 @@ const INTONATION_REFERENCE_COPY_IT = {
     "<strong>Tonica e quinta come ancore:</strong> Basso e quinta reggono le fondamenta. Quando sono fermi, terze e seste trovano posto quasi da sole.",
     "<strong>Volume e registro:</strong> Nei crescendo o nell’acuto voci e strumenti tendono a crescere — resta morbido e ascolta verso il basso."
   ],
-  sec4BtnChordSharp: "▶ Accordo maggiore: 3.ª crescente (+18 ct)",
+  sec4BtnChordSharp: "▶ Accordo maggiore: 3.ª crescente (+18\u00a0ct sulla giusta)",
   sec4BtnChordJust: "▶ Accordo maggiore: intonazione giusta",
   sec4BtnMinorJust: "▶ Accordo minore: intonazione giusta",
 

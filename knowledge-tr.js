@@ -1279,7 +1279,7 @@ const KNOWLEDGE_ARTICLES_TR = [
 
         <div class="k-compare-grid">
           <div class="k-compare-box is-sage">
-            <h5>Batı çözümü (~1700 → günümüz)</h5>
+            <h5>Batı çözümü (19. yy → günümüz)</h5>
             <p><em>İyi tampere</em> sistemlerden sonra (Bach'ta olduğu gibi her tonun kendi rengini koruduğu dönem) Batı, <strong>12 eşit tampere sistemi (12-TET)</strong> benimsedi: her yarım ton tam <code>100 sent</code>'tir. Kulak küçük bir bedel öder (her büyük üçlü yaklaşık <strong>+14 sent</strong> tiz, her beşli <strong>−2 sent</strong> dardır), ama karşılığında 12 tonun hepsine özgürce geçilebilir ve karmaşık orkestral çokseslilik (<em>dikey</em> mimari) kurulabilir.</p>
           </div>
           <div class="k-compare-box is-peach">
@@ -1292,8 +1292,8 @@ const KNOWLEDGE_ARTICLES_TR = [
           <h4>Ses karşılaştırması: Saf akor vs. tampere piyano (12-TET)</h4>
           <p>Önce akustik olarak saf majör üçlü akoru (<code>4:5:6</code>: beşli <code>3:2</code>, üçlü <code>5:4</code>), hemen ardından eşit tampere sistemdeki (12-TET) aynı Do majör akorunu dinle. Tampere üçlüdeki hafif titreşimi fark et!</p>
           <div class="k-btn-row">
-            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Saf akor (4:5:6)</button>
-            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="triangle" data-dur="2.0">▶ Eşit tampere 12-TET</button>
+            <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.0">▶ Saf akor (4:5:6)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63,392.00" data-osc="sawtooth" data-dur="2.0">▶ Eşit tampere 12-TET</button>
           </div>
         </div>
 
@@ -1344,7 +1344,7 @@ const KNOWLEDGE_ARTICLES_TR = [
           Kuzey Hindistan ve Pakistan'da paylaşılan Hindustani klasik müziğinde (<em>khyal</em> vokalinden mistik <em>kavvali</em>'ye, sitar, sarangi ve bansuri'ye kadar) tüm yapı doğuşkanlarca zengin kesintisiz bir dem halısına yaslanır: <strong>tanpura</strong> demi (genellikle karar <code>Sa</code> ve beşli <code>Pa</code>). Armoni hiç ton değiştirmediği için tampere uzlaşmasına da gerek kalmaz.
         </p>
         <ul class="article-steps-list">
-          <li><strong>22 şruti (mikrotonal referans):</strong> Bir <em>raga</em> 5, 6 veya 7 ana perde (<em>svara</em>) seçse de bunların ince ayarı <strong>22 mikrotonal konumdan (şruti)</strong> alınır. Bhairav ragasındaki çok pes <code>Ati-Komal Re</code>, tampere küçük ikiliden çok daha fazla karara yaklaşır ve şafak vaktinin ağırbaşlı derinliğini yaratır.</li>
+          <li><strong>22 şruti (mikrotonal referans):</strong> Bir <em>raga</em> 5, 6 veya 7 ana perde (<em>svara</em>) seçse de bunların ince ayarı <strong>22 mikrotonal konumdan (şruti)</strong> alınır. Bhairav ragasındaki çok pes <code>Ati-Komal Re</code>, karara yaklaşık 90 sent uzaklıktadır, yani tampere küçük ikiliden (100 sent) biraz daha yakındır ve şafak vaktinin ağırbaşlı derinliğini yaratır.</li>
           <li><strong>Notalar arasındaki sanat (meend, andolan &amp; gamak):</strong> Sitar ve şanda süslemesiz düz bir nota çıplak kalır. Güzellik <em>meend</em> (iki perdeyi bağlayan esnek kaydırma), <em>andolan</em> (bir mikroton çevresinde yavaş salınım) ve <em>gamak</em> (güçlü süsleme vurguları) ile doğar. Notalar arasındaki yay, notaların kendisi kadar önemlidir.</li>
           <li><strong>Raga ve günün saati:</strong> Her raganın eksiksiz bir kişiliği vardır: çıkıcı (<em>aroha</em>) ve inici (<em>avaroha</em>) yürüyüşü, eksen sesi (<em>vadi</em>) ve tercih edilen vakti (<em>Bhairav</em> için şafak, <em>Darbari Kanada</em> için gece yarısı).</li>
           <li><strong>Tala (döngüsel zaman):</strong> Çizgisel ölçüler yerine <em>tabla</em> 16 vuruşluk (<em>teental</em>), 10 vuruşluk (<em>jhaptal</em>) veya 7 vuruşluk (<em>rupak</em>) kapalı döngülerde döner ve her seferinde mıknatıs gibi çeken ilk vuruşta, <strong>sam</strong>'da buluşur.</li>
@@ -2164,7 +2164,7 @@ function renderPhysicsReferenceHTML_TR() {
         </div>
         <div class="physics-fact-chip">
           <strong>Varlık &amp; atak (2 – 6 kHz)</strong>
-          <span>Ünsüzler («S», «T»), pena vuruşu ve netlik. Kulağın en hassas olduğu bölge.</span>
+          <span>Ünsüzler («T», «K»), pena vuruşu ve netlik. Kulağın en hassas olduğu bölge.</span>
         </div>
         <div class="physics-fact-chip">
           <strong>Hava &amp; parlaklık (6 – 20 kHz)</strong>
@@ -2210,7 +2210,7 @@ function renderPhysicsReferenceHTML_TR() {
         İki ucundan sabitlenmiş bir teli çek: uçlar sabit kaldığı için tel hem bir bütün olarak titreşir HEM DE aynı anda yarıya (2× hızlı), üçte bire (3×), dörtte bire (4×) bölünür… Tek bir nota doğası gereği gizli bir doğuşkanlar dizisini içinde taşır!
       </p>
       <p>
-        Kutucuklara dokun! Morla işaretli <strong>7</strong> ve <strong>11</strong> («Alp kornosu Fa'sı») tam olarak iki piyano tuşunun <em>arasına</em> düşer: saf doğal doğuşkanlar.
+        Kutucuklara dokun! Morla işaretli <strong>7</strong> ve <strong>11</strong> («Alp kornosu Fa'sı») iki piyano tuşunun <em>arasına</em> düşer: saf doğal doğuşkanlar.
       </p>
       <div class="overtone-grid">
         ${PHYSICS_OVERTONES_TR.map(ot => `
@@ -2264,8 +2264,8 @@ function renderPhysicsReferenceHTML_TR() {
         <div class="k-compare-box is-sage">
           <h5>Saf entonasyon (5:4)</h5>
           <p>Sıfır vuru: pürüzsüz kaynaşma, ama tüm tonlarda kullanılamaz:</p>
-          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="triangle" data-dur="2.3">▶ Saf üçlü (5:4 · pürüzsüz)</button>
-          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.3">▶ Saf Do majör üçlü akor</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Saf üçlü (5:4 · pürüzsüz)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Saf Do majör üçlü akor</button>
         </div>
         <div class="k-compare-box is-lilac">
           <h5>Piyano / eşit tampere (+14 ct)</h5>
@@ -2797,7 +2797,7 @@ const RHYTHM_INSTRUMENTS_DATA_TR = [
     name: "Marimba, ksilofon, vibrafon & glockenspiel",
     role: "Eksiksiz melodi ve akorlarla ritim",
     earTip: "Marimba sıcak, ahşap ve kısa tınlar; vibrafon ise motorlu tremolosuyla yumuşak ve metalik bir parıltı yayar.",
-    desc: "Altında rezonans boruları bulunan, piyano klavyesi gibi dizilmiş ahşap veya metal plakalar. <strong>Marimba</strong> (pes, sıcak) ve <strong>ksilofon</strong> (parlak, kuru) sert ağaçtan; <strong>vibrafon</strong> (uzatma pedallı ve motor vibratolu, cazın gözdesi) ve <strong>glockenspiel</strong> ise metalden yapılır.",
+    desc: "Altında rezonans boruları bulunan, piyano klavyesi gibi dizilmiş ahşap veya metal plakalar. <strong>Marimba</strong> (pes, sıcak) ve <strong>ksilofon</strong> (parlak, kuru) sert ağaçtan; <strong>vibrafon</strong> (uzatma pedallı ve motor tremololu, cazın gözdesi) ve <strong>glockenspiel</strong> ise metalden yapılır.",
     demos: [
       { label: "Marimba (ahşap arpej)", style: "marimba", notes: "C4,E4,G4,B4,C5,G4,E4,C4", dur: 0.55, step: 155, articulation: "arpeggio" },
       { label: "Vibrafon (caz parıltısı)", style: "vibraphone", notes: "F4,A4,C5,E5,G5", dur: 1.55, step: 170, articulation: "arpeggio" }
@@ -2942,7 +2942,7 @@ function renderVocalsReferenceHTML_TR() {
         </div>
         <div class="physics-fact-item">
           <strong>Belting (pop, müzikal, gospel)</strong>
-          Sağlam nefes desteği ve açık ünlülerle göğüs sesinin dolgunluğunu tizlere taşır: Sol5/Do6 civarında doğrudan ve güçlü bir sahne varlığı.
+          Sağlam nefes desteği ve açık ünlülerle göğüs sesinin dolgunluğunu tizlere taşır: kadınlarda genellikle Re5–Fa5, erkeklerde La4–Do5 civarına kadar doğrudan ve güçlü bir sahne varlığı.
         </div>
         <div class="physics-fact-item">
           <strong>Vibrato</strong>
@@ -3130,7 +3130,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         tuning: "Do tonunda (pikolo +1 oktav)",
         role: "Gümüşi, ferah çizgiler, triller ve kuş sesleri",
         earTip: "Hafif nefes buğusu taşıyan, sert yan seslerden arınmış, saf ve gümüşi tını — tüm kamışlılardan daha berrak.",
-        desc: "Nefes, ağızlık kenarında kırılarak hızla içe ve dışa salınır. Pes bölgesi yumuşak ve sinüs dalgasına yakındır; üçüncü oktav ise gümüşi bir parlaklıkla tüm orkestrayı yarar. Küçük pikolo çoğu zaman tüm orkestranın zirvesini taçlandırır.",
+        desc: "Nefes, ağızlık kenarında kırılarak hızla içe ve dışa salınır. Pes bölgesi yumuşak ve koyudur; üçüncü oktav ise gümüşi bir parlaklıkla tüm orkestrayı yarar. Küçük pikolo çoğu zaman tüm orkestranın zirvesini taçlandırır.",
         demos: [
           { label: "Yan flüt (lirik legato)", style: "flute", notes: "G4,A4,B4,D5,E5,G5", dur: 0.95, step: 290, articulation: "legato" }
         ]
@@ -3139,7 +3139,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Blokflüt & pan flüt",
         tag: "Düdük ağızlıklı & borulu flütler",
         tagClass: "tag-sage",
-        range: "Do4 – Re7 (sopranodan bas blokflüte)",
+        range: "Gerçek seste Fa3 – Re7 (bas blokflütten sopranoya)",
         tuning: "Genellikle Do (soprano/tenor) veya Fa (alto/bas)",
         role: "Barok oda müziği, folk ve müziğe erken başlangıç",
         earTip: "Vibratosuz, doğrudan, saf ahşap tını — yan flütten daha net ve başında hafif bir üfleme dokunuşuyla.",
@@ -3152,7 +3152,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Obua & korangle (İngiliz kornosu)",
         tag: "Çift kamış (dar konik boru)",
         tagClass: "tag-lilac",
-        range: "Si♭3 – La6 (korangle Fa tonunda)",
+        range: "Si♭3 – La6 (Fa tonunda korangle: gerçek seste Mi3 – Do6)",
         tuning: "Do tonunda obua • akort La4'ünü verir",
         role: "Orkestranın akort referansı ve dokunaklı sololar",
         earTip: "Tüm orkestrayı incecik kesip geçen odaklı, hafif genizden ve dokunaklı çekirdeğiyle anında tanınır.",
@@ -3165,7 +3165,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Klarnet & bas klarnet",
         tag: "Tek kamış (silindirik boru)",
         tagClass: "tag-sage",
-        range: "Re3 – Si♭6 (bas klarnet Si♭1'e kadar)",
+        range: "Gerçek seste Re3 – Si♭6 (bas klarnet Si♭1'e kadar)",
         tuning: "Genellikle Si♭ veya La (transpoze çalgı)",
         role: "Kadifemsi sıcaklık, pesten caz ve klezmer uçuşlarına",
         earTip: "Peste kadifemsi, oyuk ve ahşap (neredeyse yalnız tek sayılı doğuşkanlar); tizde berrak, yuvarlak ve çok çevik.",
@@ -3182,7 +3182,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         tuning: "Do tonunda (U biçiminde katlı ahşap boru)",
         role: "Keskin staccato baslar ve şarkısal tenor bölgesi",
         earTip: "Kısa çalındığında kuru, kıvrak ve muzip; bağlı çalındığında melankolik bir bariton gibi sıcak ve ahşap.",
-        desc: "U biçiminde katlanmış 2,60\u00a0m'yi aşan konik ahşap boru. Peste kuru staccato'da nüktedan ve çevik; orta bölgede legato çalındığında insan baritonuna yakın bir sıcaklıkla şarkı söyler. Kontrfagot Si♭0'a kadar iner.",
+        desc: "U biçiminde katlanmış 2,60\u00a0m'yi aşan konik ahşap boru. Peste kuru staccato'da nüktedan ve çevik; orta bölgede legato çalındığında insan baritonuna yakın bir sıcaklıkla şarkı söyler. Kontrfagot yazıldığından bir oktav pes tınlar ve Si♭0'a kadar iner.",
         demos: [
           { label: "Fagot staccato (kuru)", style: "bassoon", notes: "Bb1,F2,Bb2,D3,F3,D3", dur: 0.5, step: 240, articulation: "staccato" },
           { label: "Fagot legato (tenor)", style: "bassoon", notes: "F2,A2,C3,D3,C3", dur: 0.95, step: 340, articulation: "legato" }
@@ -3192,7 +3192,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Saksafon ailesi (soprano, alto, tenor, bariton)",
         tag: "Modern tahta üflemeli köprüsü",
         tagClass: "tag-lilac",
-        range: "Gerçek seste Re♭2 – Fa6 (boyuta göre)",
+        range: "Gerçek seste Re♭2 – Mi♭6 (boyuta göre)",
         tuning: "Dönüşümlü Mi♭ (alto/bariton) & Si♭ (soprano/tenor)",
         role: "Caz, big band, funk, soul ve pop soloları",
         earTip: "Klarnetten daha sıcak ve dolgulu, obuadan daha yuvarlak — kendine özgü şarkısal bir ısırıkla.",
@@ -3277,7 +3277,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         tuning: "Fa, Mi♭, Do veya Si♭",
         role: "Görkemli derinlik ve ipeksi armonik baslar",
         earTip: "Sert cızırtı olmadan dolgun, yuvarlak ve kadifemsi derinlik — tüm bakır grubunu yumuşak bir temel gibi taşır.",
-        desc: "Yaklaşık 5,5\u00a0m'lik geniş konik pirinç boru, hiçbir metalik sertlik olmadan şaşırtıcı derecede yumuşak, yuvarlak ve cömert bir temel üretir. Bandoda tuba ve şarkısal <em>öfonyum</em> kadifemsi bir taban kurar.",
+        desc: "3,7\u00a0m (Fa tuba) ile 5,5\u00a0m (Si♭ tuba) arası geniş konik pirinç boru, hiçbir metalik sertlik olmadan şaşırtıcı derecede yumuşak, yuvarlak ve cömert bir temel üretir. Bandoda tuba ve şarkısal <em>öfonyum</em> kadifemsi bir taban kurar.",
         demos: [
           { label: "Tuba temeli (oktav + beşli)", style: "tuba", notes: "F1,C2,F2", dur: 1.05, step: 420, articulation: "legato" }
         ]
@@ -3338,11 +3338,11 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Borulu org & armonyum",
         tag: "Aerofon (rüzgâr sandığı & register'lar)",
         tagClass: "tag-lilac",
-        range: "16'/32' sub-bastan (< 16\u00a0Hz!) 1' mikstürlere",
+        range: "Pedalda 32' (Do0 ≈ 16,4\u00a0Hz) – 1' mikstürler",
         tuning: "Ayak boyuna göre dudaklı ve dilli borular",
         role: "Sonsuz uzayan anıtsal çokseslilik",
         earTip: "Ses vuruştan sonra sönmez; tuş bırakılana kadar mekânda aynı dolgunlukla dimdik durur.",
-        desc: "El klavyeleri ve ayak pedalları, basınçlı havayı yüzlerce veya binlerce kalay ve ahşap boruya gönderen valfleri açar. <em>Dudaklı register'lar</em> dev flütler gibi, <em>dilli register'lar</em> trompetler gibi tınlar. Parmak basılı kaldığı sürece her nota tam güçle sürer!",
+        desc: "El klavyeleri ve ayak pedalları, basınçlı havayı yüzlerce veya binlerce kalay ve ahşap boruya gönderen valfleri açar. <em>Dudaklı register'lar</em> dev flütler gibi, <em>dilli register'lar</em> trompetler gibi tınlar. Parmak basılı kaldığı sürece her nota tam güçle sürer! <strong>Armonyum</strong> ise akordeon ve mızıkadaki gibi serbest titreşen metal dillerle ses verir.",
         demos: [
           { label: "Borulu org (dolgun plenum)", style: "organ", notes: "C3,G3,C4,E4,G4", dur: 2.0, step: 0 }
         ]
@@ -3377,11 +3377,11 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Akordeon & bandoneon",
         tag: "Serbest diller + körük",
         tagClass: "tag-lilac",
-        range: "Fa2 – La6 (sağ el + bas düğmeleri)",
+        range: "Fa3 – La6 (sağ el; baslar daha pes)",
         tuning: "Metal dil koroları (çoğunlukla musette salınımlı)",
         role: "Tango, şanson, dünya müziği, folk ve çağdaş müzik",
         earTip: "Hafifçe farklı akortlu dillerin tatlı dalgalanmasıyla (tremolo) sıcak, nefes alan bir körük tınısı.",
-        desc: "<em>Körüğü</em> açıp kapatmak havayı onlarca ince metal dilden geçirir. Yaylılar gibi, tutulan tek bir nota üzerinde sesi büyütmek (crescendo) mümkündür! Arjantin <em>bandoneon</em>'u tangonun hasret dolu ruhunu taşır.",
+        desc: "<em>Körüğü</em> açıp kapatmak havayı onlarca ince metal dilden geçirir. Yaylılar gibi, tutulan tek bir nota üzerinde sesi büyütmek (crescendo) mümkündür! Almanya'da icat edilen <em>bandoneon</em>, tangonun hasret dolu ruhunu taşır.",
         demos: [
           { label: "Akordeon (musette ezgisi)", style: "accordion", notes: "A3,C4,E4,A4,G4,E4", dur: 0.9, step: 270, articulation: "legato" }
         ]
@@ -3430,7 +3430,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Elektro gitar & sinyal zinciri",
         tag: "Manyetik alıcılar + amfi",
         tagClass: "tag-lilac",
-        range: "Mi2 – Mi6 (bending ve doğuşkanlarla)",
+        range: "Mi2 – Mi6 (gerçek ses • +1 oktav yazılır; bending ve doğuşkanlarla)",
         tuning: "Mi – La – Re – Sol – Si – Mi (ve düşürülmüş akortlar)",
         role: "Funk riff'leri, kristal temiz arpejler, crunch ve şarkısal sololar",
         earTip: "Clean tonda cam gibi berrak ve doğrudandır; overdrive/distortion ile doğuşkanlar yoğunlaşıp güçlü rock riff'lerine dönüşür.",
@@ -3444,7 +3444,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Bas gitar (4, 5 telli & perdesiz)",
         tag: "Bas davul ile armoni arasındaki bağ",
         tagClass: "tag-sage",
-        range: "Mi1 (5 tellide Si0) – Sol4",
+        range: "Mi1 (5 tellide Si0) – Sol4 (gerçek ses • +1 oktav yazılır)",
         tuning: "Mi1 – La1 – Re2 – Sol2",
         role: "Bateriyle groove temeli, evrensel armonik dayanak",
         earTip: "Gitarın bir oktav altında sağlam, net pes vuruş — ritimle akor kök seslerini birbirine bağlar.",
@@ -3470,14 +3470,14 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Ukulele, mandolin & banjo",
         tag: "Kompakt folk & akustik renkler",
         tagClass: "tag-sage",
-        range: "Do4 – La6 (çalgıya göre)",
+        range: "Re3 – La6 (banjo Re3'ten, mandolin Sol3'ten, ukulele Do4'ten)",
         tuning: "Ukulele: Sol4–Do4–Mi4–La4 • Mandolin: kemanla aynı",
         role: "Güneşli eşlikler, bluegrass, folk ve indie pop",
         earTip: "Ukulele hafif, tiz ve neşeli; mandolin çift telli gümüşi tremolosuyla; banjo ise davul derisi sayesinde keskin ve vurmalı.",
         desc: "Hawaii <strong>ukulele</strong>'si ters akortlu 4 yumuşak naylon tel kullanır (en üst tel tiz akortludur!). <strong>Mandolin</strong> keman gibi akortlu dört çift çelik tele sahiptir. <strong>Banjo</strong>'da köprü titreşimi gergin bir davul derisine iletir — keskin, parlak «twang» tınısı buradan gelir.",
         demos: [
           { label: "Ukulele (güneşli arpej)", style: "ukulele", notes: "G4,C4,E4,A4,G4,C5", dur: 0.85, step: 150, articulation: "arpeggio" },
-          { label: "Banjo (keskin twang)", style: "banjo", notes: "G4,D4,G4,B4,D5,B4", dur: 0.55, step: 155, articulation: "arpeggio" }
+          { label: "Banjo (keskin twang)", style: "banjo", notes: "G4,D3,G3,B3,D4,B3", dur: 0.55, step: 155, articulation: "arpeggio" }
         ]
       },
       {
@@ -3525,7 +3525,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         tuning: "Volt/oktav veya MIDI (mikroaralıklar dahil)",
         role: "Güçlü baslar, keskin lead'ler, kadifemsi analog pad'ler",
         earTip: "Rezonanslı filtre açılıp kapandıkça boğuktan parlaklığa akıcı biçimde dönüşen dolgun, doğuşkanlı temel tını.",
-        desc: "Minimoog ile ünlenen klasik mimari: <strong>1. Osilatör (VCO)</strong> <em>testere dişi</em> (tüm doğuşkanlar: geniş ve yaylıya yakın), <em>kare/darbe dalgası</em> (tek doğuşkanlar: ahşap ve oyuk) veya <em>üçgen/sinüs</em> (saf/sub) gibi zengin dalgalar üretir. <strong>2. Filtre (VCF)</strong> <em>cutoff</em> ve <em>rezonans</em> ile parlaklığı yontar! <strong>3. Zarf (ADSR)</strong> atak, düşüş, sürdürme ve bırakmayı şekillendirir.",
+        desc: "Minimoog ile ünlenen klasik mimari: <strong>1. Osilatör (VCO)</strong> <em>testere dişi</em> (tüm doğuşkanlar: geniş ve yaylıya yakın), <em>kare/darbe dalgası</em> (kare yalnızca tek, dar darbe çift doğuşkanları da içerir: oyuktan genizsiye) veya <em>üçgen/sinüs</em> (saf/sub) gibi zengin dalgalar üretir. <strong>2. Filtre (VCF)</strong> <em>cutoff</em> ve <em>rezonans</em> ile parlaklığı yontar! <strong>3. Zarf (ADSR)</strong> atak, düşüş, sürdürme ve bırakmayı şekillendirir.",
         demos: [
           { label: "Testere dişi lead (legato)", style: "synth-saw", notes: "C3,E3,G3,B3,C4", dur: 0.85, step: 240, articulation: "legato" },
           { label: "Filtre taraması (cutoff + rezonans)", style: "synth-filter", notes: "C2,G2,C3,E3", dur: 2.2, step: 0 },
@@ -3613,7 +3613,7 @@ const INSTRUMENT_MODULES_DATA_TR = {
         name: "Senfoni orkestrası (~70–100 müzisyen)",
         tag: "4 büyük aile",
         tagClass: "tag-peach",
-        range: "Kontrbasın sub-pesinden pikolonun parıltısına (16\u00a0Hz – > 4\u00a0kHz)",
+        range: "Kontrbasın sub-pesinden pikolonun parıltısına (~28\u00a0Hz – > 4\u00a0kHz)",
         tuning: "Konser La4 = 440–443\u00a0Hz",
         role: "Devasa dinamik aralık ve eksiksiz orkestral palet",
         earTip: "Tabanda geniş ve taşıyıcı yaylı halısı, üzerinde seçkin tahta üflemeli renkleri ve görkemli bakır zirveleri.",
@@ -3864,7 +3864,7 @@ const MODES_ENCYCLOPEDIA_TR = [
     formula: "1 · b2 · b3 · 4 · b5 · b6 · b7",
     steps: "½T – T – T – ½T – T – T – T",
     charNote: "Eksik beşli (b5, ör. Sol♭) + b2",
-    vamp: "i° – bII (Dom7b5 – Re♭)",
+    vamp: "iø7 – bII (Dom7b5 – Re♭)",
     desc: "Kendi kök sesi üzerinde kararlı bir tam beşlisi bulunmayan tek diyatonik mod. Bunun yerine tonik akorunun kendisi eksik / yarı eksiktir (m7b5) ve tedirginlikle yüklüdür.",
     usage: "<strong>Müzikal kullanım:</strong> Tüm bir parçanın tonu olarak nadirdir (ör. Björk <em>Army of Me</em>, progresif metal), ama cazda yarı eksik akorlar (minör ii–V–i'deki iiø7) ve gerilim sahnelerinde vazgeçilmezdir.",
     notes: "C4,Db4,Eb4,F4,Gb4,Ab4,Bb4,C5",
@@ -4284,11 +4284,11 @@ function renderKeysReferenceHTML_TR(circleFilter = "all") {
       </div>
       <h4>Üflemeliler neden piyanoyla aynı donanımı okumaz?</h4>
       <p>
-        Piyano, gitar, yaylılar ve flüt <strong>Do (gerçek ses)</strong> okurken, pek çok transpoze üflemeli çalgı boyutlar arası aynı parmak düzenini korumak için şöyle tasarlanmıştır:
+        Piyano, yaylılar ve flüt <strong>Do (gerçek ses)</strong> okurken, pek çok transpoze üflemeli çalgı boyutlar arası aynı parmak düzenini korumak için şöyle tasarlanmıştır:
       </p>
       <ul class="k-physics-list">
-        <li><strong>Si♭ çalgıları (trompet, klarnet, tenor saksafon):</strong> Yazılı bir <code>Do</code> gerçekte <code>Si♭</code> (bir büyük ikili pes) tınlar. Grup <code>Si♭ majör (2♭)</code> çalarken trompet rahatça <code>Do majör (0 değiştirici)</code> okur!</li>
-        <li><strong>Mi♭ çalgıları (alto saksafon, bariton saksafon):</strong> Yazılı bir <code>Do</code> gerçekte <code>Mi♭</code> (bir büyük altılı pes) tınlar. Topluluk <code>Mi♭ majör (3♭)</code> çalarken alto saksafon <code>Do majör</code> okur.</li>
+        <li><strong>Si♭ çalgıları (trompet, klarnet, tenor saksafon):</strong> Yazılı bir <code>Do</code> gerçekte <code>Si♭</code> (trompet ve klarnette bir büyük ikili, tenor saksafonda bir oktav daha, yani büyük dokuzlu pes) tınlar. Grup <code>Si♭ majör (2♭)</code> çalarken trompet rahatça <code>Do majör (0 değiştirici)</code> okur!</li>
+        <li><strong>Mi♭ çalgıları (alto saksafon, bariton saksafon):</strong> Yazılı bir <code>Do</code> gerçekte <code>Mi♭</code> (alto saksafonda bir büyük altılı, bariton saksafonda bir oktav daha pes) tınlar. Topluluk <code>Mi♭ majör (3♭)</code> çalarken alto saksafon <code>Do majör</code> okur.</li>
         <li><strong>Fa çalgıları (korno, korangle):</strong> Yazılı bir <code>Do</code> bir tam beşli pes, yani gerçek <code>Fa</code> tınlar.</li>
       </ul>
       <p class="k-tip"><strong>Tonalite «karakteri»:</strong> Eşit tampere sistemden önce akort eşitsizlikleri her tona ayrı bir tat veriyordu (kadifemsi <em>Re♭</em>, parlak <em>Re</em>). Bugün 12 ton aynı matematiksel oranları paylaşsa da gerçek çalgılar boş telleri, boru rezonansları ve ses aralıklarıyla her tonu hâlâ farklı renklendirir.</p>
@@ -4316,7 +4316,7 @@ function renderSingAndPlayReferenceHTML_TR() {
         </div>
         <div class="physics-fact-item">
           <strong>Notalardan önce ritmi güvenceye al</strong>
-          Takılmaların %90'ı melodik değil, ritmiktir! Bir hece iki vuruş arasına düştüğünde, iki ritim netçe hizalanana kadar eller donup kalır.
+          Takılmaların çoğu melodik değil, ritmiktir! Bir hece iki vuruş arasına düştüğünde, iki ritim netçe hizalanana kadar eller donup kalır.
         </div>
         <div class="physics-fact-item">
           <strong>Önce «La» veya «Du» ile mırıldan</strong>
@@ -4579,8 +4579,8 @@ function renderNotationReferenceHTML_TR() {
     { step: 1, accidental: 0 },
     { step: 1, accidental: 1 },
     { step: 2, accidental: -1 },
-    { step: 6, accidental: 0 },
-    { step: 6, accidental: -1 }
+    { step: 4, accidental: 0 },
+    { step: 4, accidental: -1 }
   ], { width: 320, showLabels: true }) : "";
   const keySigSharpSvg = staffFn ? staffFn("treble", [
     { step: 1, accidental: 1 },
@@ -4590,7 +4590,7 @@ function renderNotationReferenceHTML_TR() {
   const keySigFlatSvg = staffFn ? staffFn("treble", [
     { step: 4, accidental: -1 },
     { step: 7, accidental: -1 },
-    { step: 2, accidental: 0 }
+    { step: 3, accidental: 0 }
   ], { width: 300, keySignatureId: "Eb", showLabels: true }) : "";
   const octaveBassSvg = staffFn ? staffFn("bass", [-4, 3, 10], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
   const octaveTrebleSvg = staffFn ? staffFn("treble", [-2, 5, 12], { width: 260, noteSpacing: 56, showLabels: true, labelDual: true }) : "";
@@ -4701,7 +4701,7 @@ function renderNotationReferenceHTML_TR() {
 
       <div class="k-meta-box">
         <div><strong>Aynı orta Do (C4) üç anahtarı birbirine bağlar:</strong> <strong>Sol anahtarında</strong> <em>alttaki</em> 1. ek çizgide; <strong>Alto anahtarında</strong> tam <em>ortada (3. çizgi)</em>; <strong>Fa anahtarında</strong> ise <em>üstteki</em> 1. ek çizgide durur.</div>
-        <div><strong>Özel anahtarlar (önizleme):</strong> <strong>Tenor anahtarı (4. çizgi Do)</strong> çello, fagot veya trombonun tiz pasajları için orta Do'yu 4. çizgiye koyar; oktavlı anahtarlar (<code>8vb</code> / <code>8va</code>) ise gitar veya pikoloda ek çizgi kalabalığını önler.</div>
+        <div><strong>Özel anahtarlar (önizleme):</strong> <strong>Tenor anahtarı (4. çizgi Do)</strong> çello, fagot veya trombonun tiz pasajları için orta Do'yu 4. çizgiye koyar; oktavlı anahtarlar (altında veya üstünde küçük 8 olan sol anahtarı) ise gitar veya pikoloda ek çizgi kalabalığını önler.</div>
       </div>
     </article>
 
@@ -5399,10 +5399,10 @@ const CHORDS_REFERENCE_COPY_TR = {
   sec6Title: "Her yerde akor sembollerini güvenle oku",
   sec6Intro: "Şarkı kitapları ve caz Real Book’ları aynı akor için farklı kısaltmalar kullanabilir. İşte hızlı çeviri tablosu:",
   sec6Rows: [
-    { code: "C · Cmaj · CΔ", meaning: "Majör üçlü (1–3–5)" },
+    { code: "C", meaning: "Majör üçlü (1–3–5)" },
     { code: "Cm · Cmin · C-", meaning: "Minör üçlü (1–♭3–5)" },
     { code: "C7", meaning: "Dominant 7’li (majör + küçük 7: 1–3–5–♭7)" },
-    { code: "Cmaj7 · CΔ7 · CM7", meaning: "Majör 7’li (majör + büyük 7: 1–3–5–7)" },
+    { code: "Cmaj7 · CΔ · CΔ7 · CM7", meaning: "Majör 7’li (majör + büyük 7: 1–3–5–7)" },
     { code: "Cm7 · C-7", meaning: "Minör 7’li (minör + küçük 7: 1–♭3–5–♭7)" },
     { code: "C° · Cdim / C°7", meaning: "Eksik üçlü / Tam eksik 7’li" },
     { code: "Cø7 · Cm7♭5", meaning: "Yarı eksik 7’li (1–♭3–♭5–♭7)" },
@@ -5603,7 +5603,7 @@ const COUNTERPOINT_REFERENCE_COPY_TR = {
   sec1Tag: "1. Kontrpuan nedir?",
   sec1Chip: "Punctus contra punctum",
   sec1Title: "İki melodi eşit bir sohbete girdiğinde",
-  sec1Lead: "<strong>Kontrpuan</strong> sözcüğü Latince <em>punctus contra punctum</em> — yani „notaya karşı nota“ ifadesinden gelir. Sabit akorlarla eşlik edilen tek bir ezgi yerine, kontrpuan <strong>iki veya daha fazla bağımsız melodik çizgiyi</strong> her biri tek başına söylenebilir, birlikteyse uyumlu bir armoni kuracak biçimde örer:",
+  sec1Lead: "<strong>Kontrpuan</strong> sözcüğü Latince <em>punctus contra punctum</em> — yani „noktaya karşı nokta“ (nokta = nota) ifadesinden gelir. Sabit akorlarla eşlik edilen tek bir ezgi yerine, kontrpuan <strong>iki veya daha fazla bağımsız melodik çizgiyi</strong> her biri tek başına söylenebilir, birlikteyse uyumlu bir armoni kuracak biçimde örer:",
   sec1LeftTitle: "Homofoni (Dikey)",
   sec1LeftText: "Bir ana melodi önde gider, diğer sesler altta kapalı bir akor zemini oluşturur. Sözlerin ve tek bir vokal hattının öne çıktığı şarkılar için idealdir.",
   sec1RightTitle: "Polifoni / Kontrpuan (Yatay)",
@@ -5645,7 +5645,7 @@ const COUNTERPOINT_REFERENCE_COPY_TR = {
   sec3Items: [
     "<strong>Tam konsonanslar (<code>1, 5, 8</code>):</strong> Ünison, beşli ve oktavın titreşim oranları o kadar basittir ki doğuşkanları neredeyse örtüşür. İki ses paralel beşli veya oktavla ilerlediğinde kulak onları kısa süreliğine tek sese birleştirir — çokseslilik bozulur!",
     "<strong>Eksik konsonanslar (<code>3, 6</code>):</strong> Üçlüler ve altılılar kontrpuanın omurgasıdır: sıcak ve renkli tınlarken her iki sesin kimliğini korur.",
-    "<strong>Disonanslar (<code>2, 4, 7, triton</code>):</strong> Sürtünme canlılık ve ileri itki katar. Katı üslupta disonans hazırlıksız girmez; geçit sesi veya bağlı geciktirme olarak yumuşakça belirir ve yanaşık adımla çözülür.",
+    "<strong>Disonanslar (<code>2, 4, 7, triton</code>):</strong> Sürtünme canlılık ve ileri itki katar. Katı üslupta disonans hazırlıksız girmez; geçit sesi veya bağlı geciktirme olarak yumuşakça belirir ve yanaşık adımla çözülür. Dörtlü yalnızca en pes sesin üzerinde disonans sayılır; akustik olarak 4:3 bir konsonanstır.",
     "<strong>Ritmik paylaşım ve ayrı doruklar:</strong> Üst ses uzun bir notada dinlenirken alt ses çiçek açabilir — her çizginin kendi en yüksek noktası farklı bir andadır."
   ],
   sec3BtnParFifths: "▶ Paralel beşliler (sesler içi boş biçimde birleşir)",
@@ -5673,7 +5673,7 @@ const COUNTERPOINT_REFERENCE_COPY_TR = {
   sec5Lead: "Kontrpuan, sesler yalnızca birbirine uymakla kalmayıp <strong>aynı müzik temasını</strong> elden ele devrettiğinde büyüleyici bir hâl alır:",
   sec5Items: [
     "<strong>Taklit (İmitasyon):</strong> 2. ses, 1. sesten hemen sonra aynı motifi devralır — genellikle aynı perdede, bir oktav aşağıda veya bir beşli yukarıda.",
-    "<strong>Kanon:</strong> Taklidin en katı biçimidir. Tüm sesler baştan sona aynı melodiyi zaman kaymalı olarak söyler ya da çalar („Frère Jacques“ veya Pachelbel’in Kanonu gibi).",
+    "<strong>Kanon:</strong> Taklidin en katı biçimidir. Tüm sesler baştan sona aynı melodiyi zaman kaymalı olarak söyler ya da çalar („Frère Jacques“ gibi; Pachelbel’in Kanonu’nda üç keman, tekrarlanan bir bas üzerinde kanon kurar).",
     "<strong>Füg:</strong> Sanatın zirvesi (Johann Sebastian Bach’ın ustalık alanı). Bir ses temayı (<em>Dux</em>) tek başına sunar, sonraki ses beşlide yanıtlar (<em>Comes</em>), ilk ses ise karşı bir <em>kontrsuje</em> örer.",
     "<strong>Ayna ve dönüşümler:</strong> Besteciler temayı baş aşağı çevirir (<em>çevirme / inversiyon</em> — her çıkış inişe döner), ağır çekimde uzatır (<em>büyütme</em>) veya tersten okur (<em>yengeç / retrograd</em>)."
   ],
@@ -5712,7 +5712,7 @@ const INTONATION_REFERENCE_COPY_TR = {
   sec2Tag: "2. Vurumları (Dalgalanmayı) Duymak",
   sec2Chip: "Akustik pusula",
   sec2Title: "Kulak akortsuzluğu neden “dalgalanma” olarak hisseder?",
-  sec2Lead: "İki ses birbirine göre azıcık akortsuz olduğunda ses dalgaları sırayla birbirini güçlendirir ve zayıflatır; buna <strong>vurum (beating)</strong> denir. Sapma büyüdükçe titreşim hızlanır. Nota temiz noktaya yaklaştıkça dalgalanma yavaşlar ve dingin bir parıltıda kaybolur.",
+  sec2Lead: "İki ses birbirine göre azıcık akortsuz olduğunda ses dalgaları sırayla birbirini güçlendirir ve zayıflatır; buna <strong>vurum (beating)</strong> denir. Sapma büyüdükçe titreşim hızlanır. Nota temiz noktaya yaklaştıkça dalgalanma yavaşlar ve dingin bir parıltıda kaybolur. Hız perdeye de bağlıdır: La4'te (440\u00a0Hz) 30\u00a0sent saniyede yaklaşık 8, 10\u00a0sent yaklaşık 2,5 vurum verir; bir oktav peste bunun yarısı.",
   sec2Facts: [
     {
       name: "±30–35 ct (belirgin)",
@@ -5776,7 +5776,7 @@ const INTONATION_REFERENCE_COPY_TR = {
     "<strong>Temel ses ve beşli çapa gibidir:</strong> Bas ve beşli zemini taşır. Onlar sabit durduğunda üçlüler ve altılılar neredeyse kendiliğinden yerleşir.",
     "<strong>Gürlük ve bölge:</strong> Ses yükseldikçe veya tizlere çıkıldıkça tizleşme eğilimi artar — rahat kal ve aşağıya, basa doğru dinle."
   ],
-  sec4BtnChordSharp: "▶ Majör akor: 3’lü tiz (+18 ct)",
+  sec4BtnChordSharp: "▶ Majör akor: 3’lü tiz (saf üçlüye göre +18\u00a0ct)",
   sec4BtnChordJust: "▶ Majör akor: doğal akort",
   sec4BtnMinorJust: "▶ Minör akor: doğal akort",
 
