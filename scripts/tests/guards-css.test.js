@@ -4,7 +4,7 @@
 //  • font-family nur Lauscher Sans / Lauscher Display (+ RTL-Rückfall Noto Naskh Arabic, inherit, var(--font-display))
 //  • color-mix() hat davor eine einfache Rückfallfarbe für dieselbe Eigenschaft
 //  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen sowie --*-strong auf --sage/--peach/--lilac
-//    in allen Themes (hell & dunkel)
+//    in allen Themes (hell & dunkel); --status-ok/-warn/-err als Fläche/Symbol ≥ 3:1 auf Seitengrund & Karte
 // Bestandsverstöße stehen bewusst sichtbar in den Allowlists unten (mit Begründung) – neue Verstöße lassen den Test scheitern.
 "use strict";
 
@@ -168,7 +168,7 @@ module.exports = (t) => {
     assert.deepStrictEqual(stale, [], "Veraltete Einträge in COLOR_MIX_FALLBACK_ALLOWLIST – Rückfall ist inzwischen da, Eintrag entfernen");
   });
 
-  t.test("WCAG-Kontrast ≥ 4,5:1 für Status- & Grundtext-Tokens sowie Akzent auf Pastell in allen Themes (hell & dunkel)", { tier: "fast", isolate: false }, () => {
+  t.test("WCAG-Kontrast ≥ 4,5:1 für Status- & Grundtext-Tokens sowie Akzent auf Pastell, Statusflächen ≥ 3:1 in allen Themes (hell & dunkel)", { tier: "fast", isolate: false }, () => {
     const themes = getLex("VALID_THEMES").slice();
     assert.ok(themes.length >= 9, "VALID_THEMES nicht lesbar");
     const tokenSets = buildRootTokenResolver(tree());
@@ -205,6 +205,17 @@ module.exports = (t) => {
           const ratio = cssLib.contrastRatio(cssLib.compositeOver(fg, bg), bg);
           checked++;
           if (ratio < 4.5) failures.push(`${theme}/${appearance}: --${accent}-strong auf --${accent} = ${ratio.toFixed(2)}:1`);
+        }
+        // Statusfarben als Fläche/Rahmen/Symbol: Nicht-Text-Kontrast ≥ 3:1 (WCAG 1.4.11)
+        for (const status of ["--status-ok", "--status-warn", "--status-err"]) {
+          for (const surface of ["--bg-base", "--surface-card"]) {
+            const fg = tokens.resolve(`var(${status})`);
+            const bg = tokens.resolve(`var(${surface})`);
+            if (!fg || !bg) { unresolved.push(`${theme}/${appearance} ${status} auf ${surface}`); continue; }
+            const ratio = cssLib.contrastRatio(cssLib.compositeOver(fg, bg), bg);
+            checked++;
+            if (ratio < 3) failures.push(`${theme}/${appearance}: ${status} auf ${surface} = ${ratio.toFixed(2)}:1 (Ziel 3:1)`);
+          }
         }
       }
     }

@@ -134,9 +134,9 @@
   --key-wrong-ink: #3D405B;
   --backdrop-scrim: rgba(61, 64, 91, 0.45);
 
-  /* Statusfarben */
-  --status-ok: #48A878;
-  --status-warn: #E58C3A;
+  /* Statusfarben (Flächen, Rahmen & Symbole): ≥ 3:1 auf Seitengrund und Karte (WCAG 1.4.11) */
+  --status-ok: #449E71;
+  --status-warn: #D5751C;
   --status-err: #D96B6B;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
   --status-ok-text: #087B4E;
@@ -185,7 +185,7 @@
   --tint-subtle-soft: rgba(46, 59, 78, 0.06);
 
   --status-ok: #3B98AE;
-  --status-warn: #DC8541;
+  --status-warn: #D67427;
   --status-err: #D6666D;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
   --status-ok-text: #02758A;
@@ -224,7 +224,7 @@
   --tint-subtle-soft: rgba(62, 53, 79, 0.06);
 
   --status-ok: #3F9E78;
-  --status-warn: #DF7B57;
+  --status-warn: #DC6D45;
   --status-err: #D5636E;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
   --status-ok-text: #047854;
@@ -274,7 +274,7 @@
   --backdrop-scrim: rgba(28, 31, 38, 0.45);
 
   --status-ok: #3F9A72;
-  --status-warn: #D98A3D;
+  --status-warn: #CA7828;
   --status-err: #D06868;
   /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
   --status-ok-text: #086A47;
@@ -415,7 +415,7 @@
   --backdrop-scrim: rgba(22, 24, 26, 0.46);
 
   --status-ok: #248263;
-  --status-warn: #BE7518;
+  --status-warn: #B46F17;
   --status-err: #BF3E26;
   --status-ok-text: #155A45;
   --status-warn-text: #7E4505;
@@ -14742,12 +14742,11 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-weight: 800;
 }
 
-/* Zählzeit: Stumm geschaltet (deutlich gestrichelt, gedimmt & Stumm-Symbol) */
+/* Zählzeit: Stumm geschaltet (deutlich gestrichelt & Stumm-Symbol; keine Deckkraft, damit die Ziffer lesbar bleibt) */
 .metro-beat-tile.state-muted {
   border: 2px dashed var(--border-strong);
   background: var(--surface-warm);
   color: var(--raccoon-muted);
-  opacity: 0.74;
 }
 
 .metro-beat-tile.state-muted .metro-beat-indicator {
@@ -14814,8 +14813,14 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   transition: transform 90ms ease-out;
 }
 
+/* Aktuelle stumme Zählzeit auf Streifen (--surface-warm/--surface-hover): --raccoon-mid statt --raccoon-muted (≥ 4,5:1) */
+.metro-beat-tile.is-current.state-muted,
+.metro-beat-tile.is-current.state-muted .metro-beat-state-lbl,
+#viewMetronome .metro-beat-tile.is-current.state-muted {
+  color: var(--raccoon-mid);
+}
+
 .metro-beat-tile.is-current.state-muted {
-  opacity: 0.96;
   border-color: var(--raccoon-mid);
   background: repeating-linear-gradient(
     -45deg,
@@ -16551,7 +16556,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--raccoon-dark);
 }
 .melody-staff-note.is-wrong {
-  color: var(--status-err, #D9534F);
+  color: var(--status-err-text);
 }
 .melody-staff-note.is-recorded {
   color: var(--lilac-strong);
@@ -22216,7 +22221,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .nts-search-input::placeholder {
   color: var(--raccoon-muted);
-  opacity: 0.78;
+  opacity: 1;
 }
 
 .nts-search-clear {
@@ -27957,7 +27962,7 @@ html.is-pinch-zoomed .view-container {
 
 .explorer-pin-input::placeholder {
   color: var(--raccoon-muted);
-  opacity: 0.55;
+  opacity: 1;
 }
 
 .explorer-pin-input:focus {

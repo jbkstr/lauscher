@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Fixed**
+- Status colours for correct and warning states are slightly deeper in the light themes, so borders, dots, bars and interval-diagram highlights stand out clearly against the background. Muted metronome beats and the placeholders in the PIN and notation-symbol search fields are no longer faded, and wrong notes in the melody staff use the readable error colour.
 - Improved contrast of accent text and highlighted keys: sage accent text on sage tiles (target tags, pressed chips, key labels) now reads clearly in Forest Glade and Dusk, highlighted black keys carry their label on the strong accent colour, the rhythm magnifier's target dot and the iOS swipe-back indicator use readable ink in every theme, and small accent labels in Nashville and Capo tools as well as the refresh chip are no longer faded.
 - The welcome wizard now works properly with keyboard and screen readers: focus starts on the first step, moves to each new step's heading, stays inside the wizard instead of reaching the hidden app behind it, and the dialog is announced with the current step's title.
 - Shared homework links now respect Explorer Mode: exercises and levels hidden there (including behind the parent PIN) can no longer be started from a link. The start card explains why and still lets you save the exercise for later.
