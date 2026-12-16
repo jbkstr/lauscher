@@ -1643,6 +1643,24 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: null
   }),
+  "notation-interval-melodic": Object.freeze({
+    label: "Intervalle lesen • Melodisch", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-interval-harmonic": Object.freeze({
+    label: "Intervalle lesen • Harmonisch", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-interval-mixed": Object.freeze({
+    label: "Intervalle lesen • Gemischt", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "notation-chords": Object.freeze({
     label: "Notation • Akkorde lesen", category: "notation", kind: "mix",
     levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
@@ -1695,6 +1713,10 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     explorerMaxLevel: null, dailyRoundLevels: null
   })
 });
+
+const NOTATION_INTERVAL_MODES = Object.freeze(
+  Object.keys(EXERCISE_MODE_REGISTRY).filter(mode => mode.startsWith("notation-interval-"))
+);
 
 function getExerciseModeSpec(mode) {
   return Object.prototype.hasOwnProperty.call(EXERCISE_MODE_REGISTRY, String(mode || ""))
@@ -2565,6 +2587,17 @@ const EXAM_CATEGORY_LEVELS = {
         },
         modes: ["notation-symbols"],
         apply: { notationDifficulty: 5, notationKeyMode: "none" }
+      },
+      {
+        id: "notation_l8",
+        levelNumber: 8,
+        title: { de: "Stufe 8 • Intervalle lesen", en: "Level 8 • Reading intervals" },
+        desc: {
+          de: "Melodische und harmonische Intervalle bis zur Oktave in drei Schlüsseln",
+          en: "Melodic and harmonic intervals up to the octave in three clefs"
+        },
+        modes: ["notation-interval-melodic", "notation-interval-harmonic"],
+        apply: { notationDifficulty: 6, notationKeyMode: "easy" }
       }
     ]
   }
@@ -3392,7 +3425,8 @@ function sanitizePracticeProgress(raw) {
 // fällig-tag = Tag (wie oben), ab dem die Stufe wieder dran ist, check-aufgaben = wie viele Aufgaben des
 // laufenden Auffrisch-Checks schon gelöst sind (ihre Ergebnisse stehen in den jüngsten Bits). Nicht sichere
 // Stufen tragen [0, 0, 0].
-const LEVEL_STATS_MAX_ENTRIES = 150;
+// Intervalllesen ergänzt 3 Varianten × 8 Stufen × 5 Vorzeichengruppen.
+const LEVEL_STATS_MAX_ENTRIES = 270;
 const LEVEL_STATS_WINDOW = 20;
 const LEVEL_STATS_WINDOW_MASK = (1 << LEVEL_STATS_WINDOW) - 1;
 const LEVEL_STATS_SOLVED_MAX = 1000000;

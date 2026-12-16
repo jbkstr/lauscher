@@ -199,6 +199,10 @@ function getLocalizedNotationKeyModeLabel(keyMode = "none", compact = false) {
   return `${getLocalizedNotationKeySigName(mode)} (${getLocalizedNotationKeySigBadge(mode, false)})`;
 }
 
+function getNotationMaxLevel(mode) {
+  return Math.max(...(getExerciseModeSpec(mode)?.levels || [4]));
+}
+
 function isNotationMode(mode = state?.settings?.mode) {
   return typeof mode === "string" && mode.startsWith("notation-");
 }
@@ -737,7 +741,10 @@ function buildNotationStaffSVG(notes, options = {}) {
     const ky = notationStepToY(ks.staffStep);
     inkMinY = Math.min(inkMinY, ks.accidental === -1 ? (ky - 13) : (ky - 10));
     inkMaxY = Math.max(inkMaxY, ky + 9);
-    return getNotationAccidentalGlyphSVG(ks.accidental, kx, ky, keySigScale);
+    const glyph = getNotationAccidentalGlyphSVG(ks.accidental, kx, ky, keySigScale);
+    return options.hintLetter === ks.letter
+      ? `<g style="color:var(--status-warn-text)"><circle cx="${kx}" cy="${ky}" r="11" fill="currentColor" opacity=".18"/>${glyph}</g>`
+      : glyph;
   }).join("");
   const keySigRightEdge = keySigCount > 0 ? (keySigStartX + (keySigCount - 1) * keySigPitch + 8) : (startX + 46);
 
@@ -832,6 +839,10 @@ function buildNotationMiniStaffSVG(snapshot) {
         sp.shownAcc
       )
     );
+    if (snapshot.melodic && tones.length === 2) {
+      return buildNotationStaffSVG(tones, { clefId, keySignatureId: snapKeySig, width: 220,
+        firstNoteX: 132, highlightAll: true, className: "notation-mini-staff-svg" });
+    }
     item = { ...tones[0], isChord: true, chordTones: tones };
   } else {
     item = getNotationNoteFromStaffStep(
@@ -1286,7 +1297,7 @@ const HARMONIC_DATA = {
     "P8": { symbol: "P8", label: "Reine Oktave",    short: "Oktave",    semitones: 12 },
     "m9": { symbol: "m9", label: "Kleine None",     short: "kl. None",  semitones: 13 },
     "M9": { symbol: "M9", label: "Große None",      short: "gr. None",  semitones: 14 },
-    // Dezimen nur im eigenen Intervall-Training (INTERVAL_CUSTOM_ONLY_KEYS in js/generators.js)
+    // Dezimen im eigenen Intervall-Training und beim Intervalllesen
     "m10": { symbol: "m10", label: "Kleine Dezime", short: "kl. Dezime", semitones: 15 },
     "M10": { symbol: "M10", label: "Große Dezime",  short: "gr. Dezime", semitones: 16 }
   },
@@ -1873,6 +1884,7 @@ const MODE_CADENCE_LEVELS = {
 
 function getChoiceItem(exType, choiceKey) {
   if (exType === "cadence") return getLocalizedDegreeDef(choiceKey);
+  if (isNotationIntervalMode(exType)) return getNotationIntervalChoice(choiceKey);
   if (isNotationChordMode(exType)) return getNotationChordChoiceItem(choiceKey);
   if (isChordQualityMode(exType)) return getLocalizedChordDef(choiceKey);
   if (exType === "chord-inversions") return getLocalizedChordInversionDef(choiceKey);

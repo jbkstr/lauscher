@@ -702,7 +702,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   interval: {
     "interval-melodic": "type-up", "interval-melodic-down": "type-down", "interval-harmonic": "type-stack2",
     "interval-drone": "type-drone", "intonation": "type-intonation", "interval-custom": "type-custom",
-    "sing-interval": "type-mic", "midi-interval": "type-play"
+    "notation-intervals": "type-chord-read", "sing-interval": "type-mic", "midi-interval": "type-play"
   },
   chords: {
     "chord-arp-up": "type-arp-up", "chord-arp-down": "type-arp-down", "interval-chords": "type-stack3",
@@ -719,7 +719,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   notation: {
     "notation-treble": "badge:treble", "notation-bass": "badge:bass", "notation-alto": "badge:alto",
     "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read",
-    "notation-keys": "badge:keysig", "notation-symbols": "type-symbols"
+    "notation-intervals": "type-chord-read", "notation-keys": "badge:keysig", "notation-symbols": "type-symbols"
   },
   warmup: {
     "arpeggio-focus": "type-arp-up", "scales-focus": "cat-ladder", "breath-intensive": "type-breath",
@@ -870,7 +870,8 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
 
   container.querySelectorAll("[data-open-cat-section]").forEach(btn => {
     btn.addEventListener("click", () => {
-      openCategoryPage(categoryKey, { sectionId: btn.dataset.openCatSection });
+      const sectionId = btn.dataset.openCatSection;
+      openCategoryPage(sectionId === "notation-intervals" ? "notation" : categoryKey, { sectionId });
     });
   });
 }
@@ -1045,6 +1046,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       meta: tr("5 Stufen • 35 bis 5 Cent", "5 Levels • 35 down to 5 cents"),
       isBeginner: false
     },
+    { ...getNotationIntervalMenuItem(), group: groupActiveFree },
     {
       id: "interval-custom",
       group: groupActiveFree,
@@ -2565,7 +2567,19 @@ function renderModesCategoryPage(container, activeSection, categoryKey) {
 
 }
 
+function getNotationIntervalMenuItem() {
+  return {
+    id: "notation-intervals",
+    title: getNotationIntervalTitle(),
+    desc: tr("Lies zwei Noten nebeneinander oder übereinander und wähle das passende Intervall.",
+      "Read two notes side by side or stacked and choose the matching interval."),
+    meta: tf("{n} Stufen", "{n} Levels", { n: getNotationMaxLevel(NOTATION_INTERVAL_MODES[0]) }),
+    isBeginner: false
+  };
+}
+
 function renderNotationCategoryPage(container, activeSection, categoryKey) {
+  let intervalMode = isNotationIntervalMode(state.settings.mode) ? state.settings.mode : NOTATION_INTERVAL_MODES[0];
   const NOTATION_SECTIONS = [
     {
       mode: "notation-treble",
@@ -2725,6 +2739,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       meta: tf("{n} Stufen", "{n} Levels", { n: 5 }),
       isBeginner: false
     },
+    getNotationIntervalMenuItem(),
     {
       id: "notation-chords",
       title: tr("Akkorde lesen", "Chord Reading"),
@@ -2812,7 +2827,11 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       : (selectedKeyMode === "none"
           ? tr("Keine Generalvorzeichen (C-Dur)", "No key signature (C Major)")
           : `${getLocalizedNotationKeySigName(selectedKeyMode)} • ${getLocalizedNotationKeySigBadge(selectedKeyMode, true)}`);
-    const previewDesc = selectedKeyMode === "none"
+    const previewDesc = selectedNotType.id === "notation-intervals"
+      ? (isNotationKeyPoolMode(selectedKeyMode)
+          ? tr("Im Zufallsmodus wechselt die Tonart nach acht Notenpaaren.", "In random mode the key changes after eight pairs of notes.")
+          : tr("Ab Stufe 4 kommen zusätzliche Versetzungszeichen hinzu.", "From level 4, individual notes can also have accidentals."))
+      : selectedKeyMode === "none"
       ? tr(
           "Alle Noten gelten zunächst als Stammtöne (bei Stufe 4 mit ♯/♭ direkt vor einzelnen Noten).",
           "All notes read as naturals unless Level 4 places an accidental right before the note."
@@ -2986,7 +3005,18 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         </div>
       `;
     } else {
-      const sec = NOTATION_SECTIONS.find(s => s.mode === selectedNotType.id);
+      const readingIntervals = selectedNotType.id === "notation-intervals";
+      const sec = readingIntervals ? {
+        ...selectedNotType, mode: intervalMode, circleClass: "circle-lilac",
+        levels: getExerciseModeSpec(intervalMode).levels.map(lvl => ({
+          lvl, badge: lvl,
+          title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getNotationIntervalLevelLabel(lvl) }),
+          sub: lvl <= 2 ? tr("Nur die Intervallzahl", "Interval number only")
+            : lvl === 3 ? tr("Nur leitereigene Töne", "Only notes in the key")
+            : lvl <= 5 ? getLocalizedNotationClefName(lvl === 5 ? "bass" : "treble") + " • ♯ ♭ ♮"
+            : tr("Violin-, Bass- und Altschlüssel", "Treble, bass and alto clefs")
+        }))
+      } : NOTATION_SECTIONS.find(s => s.mode === selectedNotType.id);
       const isSymbolsSec = sec.mode === "notation-symbols";
       // Marker der Stufen zeigen den Stand der gerade gewählten Tonart-Gruppe
       const progressKeyGroup = isSymbolsSec ? "none" : getNotationKeyProgressGroup(selectedKeyMode);
@@ -3011,6 +3041,13 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         <div class="subpage-section">
           ${sectionHeadHtml}
           <p class="subpage-section-desc">${sec.desc}</p>
+          ${readingIntervals ? `
+            <div class="notation-key-quick-row">
+              ${NOTATION_INTERVAL_MODES.map(mode => `
+                <button type="button" class="k-filter-pill${intervalMode === mode ? " active" : ""}"
+                  data-read-interval="${mode}" aria-pressed="${intervalMode === mode}">${escapeHtml(getNotationIntervalVariant(mode))}</button>
+              `).join("")}
+            </div>` : ""}
           ${progressGroupNoteHtml}
           <div class="subpage-nodes-grid">
             ${(sec.levels || NOTATION_DIFFICULTY_CARDS).map(lv => `
@@ -3041,6 +3078,13 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         `}
       `;
 
+      container.querySelectorAll("[data-read-interval]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          intervalMode = btn.dataset.readInterval;
+          renderNotationCategoryBody();
+          container.querySelector(`[data-read-interval="${intervalMode}"]`)?.focus({ preventScroll: true });
+        });
+      });
       const detailsEl = container.querySelector(".notation-key-collapse");
       detailsEl?.addEventListener("toggle", () => {
         notationKeyDrawerOpen = Boolean(detailsEl.open);
@@ -3594,6 +3638,10 @@ function buildAutoQuickMixSequences() {
   // (wie renderNotationCategoryPage; nur ohne Generalvorzeichen, der Schnellstart setzt die Tonart auf „ohne“)
   ["notation-treble", "notation-bass", "notation-alto", "notation-mixed", "notation-grand", "notation-chords", "notation-symbols"].forEach(mode => {
     pushLevels("notation", mode, mode, EXERCISE_MODE_REGISTRY[mode]?.levels || [1, 2, 3, 4]);
+  });
+
+  NOTATION_INTERVAL_MODES.forEach(mode => {
+    pushLevels("notation", "notation-intervals", mode, getExerciseModeSpec(mode).levels);
   });
 
   // Tonleitern & Modi

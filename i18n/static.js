@@ -4386,7 +4386,7 @@ registerColocatedStatic({
   },
   "space.privacyInfoTipBody": {
     de: "Vor einem Gerätewechsel, einer Neuinstallation oder dem Löschen von Browser-Daten. Im mobilen Safari empfiehlt sich eine gelegentliche Sicherung, da iOS ungenutzte Website-Daten nach 7 Tagen bereinigen kann.",
-    en: "Before switching devices, reinstalling the app or clearing browser data. In mobile Safari, backing up now and then is recommended because iOS may clear unused website data after 7 days.",
+    en: "Before switching devices, reinstalling the app or clearing browser data. In mobile Safari, backing up now and then is recommended because iOS may clear unused website data after 7 days.",
     fr: "Avant un changement d’appareil, une réinstallation ou l’effacement des données du navigateur. Dans Safari mobile, une sauvegarde occasionnelle est conseillée car iOS peut supprimer les données d’un site après 7 jours sans ouverture.",
     es: "Antes de cambiar de dispositivo, reinstalar la app o borrar los datos del navegador. En Safari móvil conviene guardar una copia de vez en cuando, ya que iOS puede borrar datos web tras 7 días sin abrir la página.",
     it: "Prima di cambiare dispositivo, reinstallare l’app o cancellare i dati del browser. In Safari mobile conviene salvare ogni tanto il profilo, perché iOS può rimuovere i dati dei siti non aperti da 7 giorni.",

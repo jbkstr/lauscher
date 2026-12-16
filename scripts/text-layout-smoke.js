@@ -326,6 +326,7 @@
       view(`category:${cat}`, "categories", () => w.openCategoryPage(cat));
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
+    view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));
     B.examCategories.forEach((cat) => view(`exam-setup:${cat}`, "exams", () => w.openExamSetupPage(cat)));
 
     B.accountSheets.forEach((kind) => {

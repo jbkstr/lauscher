@@ -2556,13 +2556,14 @@ const CATEGORY_HELP_GUIDES_TR = {
     tagClass: "tag-sage",
     tag: "Rehber • Notasyon & Nota Okuma",
     title: "Nota okuma çalışması nasıl işler?",
-    lead: "6 modda akıcı deşifre becerisi geliştir: Sol, Fa ve Alto (3. çizgi Do) anahtarları, karışık anahtarlar, çift piyano dizeği ve akor okuma (çevrimler &amp; yedililerle).",
+    lead: "Farklı anahtarlarda nota, aralık ve akor oku veya çift dizekte çalış.",
     sections: `
-      <h3>6 mod &amp; yanıt girişi</h3>
+      <h3>mod &amp; yanıt girişi</h3>
       <ul class="article-steps-list">
         <li><strong>1. Tek nota okuma (6 notalık akış):</strong> <strong>Sol</strong>, <strong>Fa</strong>, <strong>Alto</strong> anahtarında, <strong>karışık anahtarda</strong> (uyarıyla her 3 notada bir değişir) veya <strong>çift dizekte</strong> (akoladla birleşik Sol + Fa), soldaki renkli şerit diziyi ilerletmek için klavyede basman gereken notayı işaretler.</li>
         <li><strong>2. Akor okuma (5 akor, çoktan seçmeli):</strong> Dizekte üst üste dizilmiş üçlü ve yedili akorlar görünür. <strong>4 seviyede</strong> doğru <strong>sembol kartını</strong> (ör. <code>E, Em, E7, Esus4</code>) seç: seviye 1 (Sol anahtarında üçlüler), seviye 2 (Fa anahtarında üçlüler), seviye 3 (her iki anahtarda çevrimler) ve seviye 4 (tüm türler &amp; yedililer).</li>
         <li><strong>3. Hatalar &amp; Atla düğmesi:</strong> Yanlış tuş veya kart kırmızı yanar ve anahtarı, değiştirici işareti ya da çevrimi sakince kontrol edebilmen için akışı duraklatır. Cevabı görüp devam etmek için <strong>Atla</strong>'ya dokun.</li>
+        <li><strong>4. Aralık okuma</strong> Melodik aralıkta notalar yan yana, armonik aralıkta üst üstedir. İki notayı da say. 3. seviyeden itibaren aralığın niteliğini de belirt. Rastgele ton her sekiz çiftten sonra değişir.</li>
       </ul>
 
       <h3>Seviyeler &amp; donanımlar</h3>

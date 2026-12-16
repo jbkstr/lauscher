@@ -528,6 +528,39 @@ registerColocatedTables({
       tr: "Nota • Piyano Portesi",
       ar: "التدوين • المدرج المزدوج"
     },
+    "notation-interval-melodic": {
+      en: "Reading intervals • Melodic",
+      fr: "Lire les intervalles • Mélodique",
+      es: "Leer intervalos • Melódico",
+      it: "Leggere gli intervalli • Melodico",
+      pl: "Czytanie interwałów • Melodycznie",
+      tr: "Aralık okuma • Melodik",
+      uk: "Читання інтервалів • Мелодично",
+      ur: "وقفے پڑھیں • سریلا",
+      ar: "قراءة المسافات • لحني"
+    },
+    "notation-interval-harmonic": {
+      en: "Reading intervals • Harmonic",
+      fr: "Lire les intervalles • Harmonique",
+      es: "Leer intervalos • Armónico",
+      it: "Leggere gli intervalli • Armonico",
+      pl: "Czytanie interwałów • Harmonicznie",
+      tr: "Aralık okuma • Armonik",
+      uk: "Читання інтервалів • Гармонічно",
+      ur: "وقفے پڑھیں • ہم آہنگ",
+      ar: "قراءة المسافات • هارموني"
+    },
+    "notation-interval-mixed": {
+      en: "Reading intervals • Mixed",
+      fr: "Lire les intervalles • Mixte",
+      es: "Leer intervalos • Mixto",
+      it: "Leggere gli intervalli • Misto",
+      pl: "Czytanie interwałów • Mieszane",
+      tr: "Aralık okuma • Karışık",
+      uk: "Читання інтервалів • Змішано",
+      ur: "وقفے پڑھیں • مخلوط",
+      ar: "قراءة المسافات • مختلط"
+    },
     "notation-chords": {
       en: "Notation • Chord Reading",
       fr: "Notation • Lire des accords",

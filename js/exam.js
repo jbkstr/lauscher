@@ -22,6 +22,7 @@ function getExamPresetDesc(preset) {
 }
 
 function getLocalizedExamModeName(mode) {
+  if (isNotationIntervalMode(mode)) return getLocalizedMixModeLabel(mode);
   const names = {
     cadence: tr("Kadenzen", "Cadences"),
     "cadence-minor": tr("Kadenzen (Moll)", "Cadences (Minor)"),
@@ -1682,7 +1683,19 @@ function handleExamNotationAnswer(ex, clickedKeyDef, keyBtn) {
   showExamPostAnswerNextBar();
 }
 
-function handleExamNotationChordAnswer(ex, selectedKey, btnElement) {
+function getNotationPairSnapshot(ex) {
+  const target = ex.targetItem;
+  const tones = target.tones || target.chordTones;
+  return {
+    type: ex.type, clefId: target.clefId, keySignatureId: target.keySignatureId || ex.keySignatureId || "none",
+    staffStep: tones[0].staffStep, accidental: tones[0].accidental,
+    isChord: true, melodic: Boolean(target.melodic),
+    chordTonesSpec: tones.map(t => ({ step: t.staffStep, acc: t.accidental, shownAcc: t.shownAccidental })),
+    targetNotes: getNotationPlayNotes(target)
+  };
+}
+
+function handleExamNotationTileAnswer(ex, selectedKey, btnElement) {
   const exam = state?.exam;
   if (!exam || !exam.active || exam.currentAnswered || !ex?.targetItem) return;
 
@@ -1694,8 +1707,8 @@ function handleExamNotationChordAnswer(ex, selectedKey, btnElement) {
 
   const target = ex.targetItem;
   const isCorrect = selectedKey === target.key;
-  const chosenDef = getNotationChordChoiceItem(selectedKey);
-  const chosenDisplay = chosenDef?.symbol || selectedKey || "?";
+  const chosenDef = getChoiceItem(ex.type, selectedKey);
+  const chosenDisplay = ex.isIntervalReading ? chosenDef.label : chosenDef?.symbol || selectedKey || "?";
   const sigId = normalizeNotationKeySigId(target.keySignatureId || ex.keySignatureId || "none");
   const baseDetail = `${getLocalizedNotationClefName(target.clefId)}${target.inversionDesc ? ` • ${target.inversionDesc}` : ""}`;
   const detailText = sigId !== "none"
@@ -1712,18 +1725,7 @@ function handleExamNotationChordAnswer(ex, selectedKey, btnElement) {
     targetLabel: target.displayName,
     detailNote: detailText,
     audioSnapshot: {
-      type: ex.type,
-      clefId: target.clefId,
-      staffStep: target.staffStep,
-      accidental: target.accidental,
-      keySignatureId: sigId,
-      isChord: true,
-      chordTonesSpec: (target.chordTones || []).map(t => ({
-        step: t.staffStep,
-        acc: t.accidental,
-        shownAcc: t.shownAccidental !== undefined ? t.shownAccidental : t.accidental
-      })),
-      targetNotes: getNotationPlayNotes(target),
+      ...getNotationPairSnapshot(ex),
       chosenNotes: chosenDef?.notes || null
     }
   });
@@ -1748,17 +1750,17 @@ function handleExamNotationChordAnswer(ex, selectedKey, btnElement) {
   const panelEl = document.getElementById("notationStaffPanel");
   panelEl?.classList.remove("is-wrong", "is-correct");
 
+  if (ex.isIntervalReading) playNotationInterval(target.playNotes, target.melodic);
+  else audioEngine.playStep(getNotationPlayNotes(target), 1.15, null, "interval");
   if (isCorrect) {
     btnElement?.classList.add("btn-correct");
     panelEl?.classList.add("is-correct");
-    audioEngine.playStep(getNotationPlayNotes(target), 1.15, null, "interval");
     setCentralStageMode("stage-playing");
     updateStageMascot("happy");
     document.getElementById("stageSubtext").textContent = tr("RICHTIG GELESEN!", "READ CORRECTLY!");
   } else {
     btnElement?.classList.add("btn-wrong");
     panelEl?.classList.add("is-wrong");
-    audioEngine.playStep(getNotationPlayNotes(target), 1.15, null, "interval");
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
     document.getElementById("stageSubtext").textContent = tr("NICHT GANZ", "NOT QUITE");
@@ -2623,6 +2625,9 @@ function skipCurrentExamQuestion() {
       flowScenarioId: ex.flowScenarioId || null,
       promptText: ex.promptKind === "meaning-to-symbol" ? (ex.promptQuestion || "") : (ex.promptTitle || "")
     };
+  } else if (ex?.isIntervalReading && ex.targetItem) {
+    targetLabel = ex.targetItem.displayName;
+    snapshot = getNotationPairSnapshot(ex);
   } else if (isNotationMode(curMode) && ex?.targetItem) {
     targetLabel = ex.targetItem.displayName;
     const sigId = normalizeNotationKeySigId(ex.targetItem.keySignatureId || ex.keySignatureId || "none");
@@ -3145,6 +3150,10 @@ function playSingleExamReviewSnapshot(snap, side) {
   }
 
   if (isNotationMode(type)) {
+    if (isNotationIntervalMode(type)) {
+      playNotationInterval(snap.targetNotes, snap.melodic);
+      return 1150;
+    }
     if (snap.isChord) {
       const notes = side === "chosen" ? snap.chosenNotes : snap.targetNotes;
       if (Array.isArray(notes) && notes.length > 0) {

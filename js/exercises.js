@@ -1279,7 +1279,7 @@ function renderUI() {
   const isNotation = isNotationMode(ex.type);
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
   const isNotationChordChoice = isNotationChordMode(ex.type);
-  const isKeyboardMode = isSolfege || isMelody || (isNotation && !isNotationChordChoice && !isNotationSymbols);
+  const isKeyboardMode = isSolfege || isMelody || (isNotation && !isNotationChordChoice && !isNotationSymbols && !ex.isIntervalReading);
   syncAnswerCueState();
   const isRhythmMeter = ex.type === "rhythm-meter";
   const isRhythmDict = ex.type === "rhythm-dictation";
@@ -1550,7 +1550,7 @@ function renderUI() {
   if (skipBtn) {
     skipBtn.classList.remove("is-labeled");
     const skipHint = isNotation && !state.exam?.active
-      ? (isNotationSymbols
+      ? (isNotationSymbols || ex.isIntervalReading
           ? tr("Aktuelle Frage überspringen", "Skip current question")
           : (ex?.isChordReading
               ? tr("Aktuellen Akkord überspringen", "Skip current chord")
@@ -2238,6 +2238,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
       btn.className = "degree-btn";
       if (hasIntervalHelp) btn.classList.add("has-interval-help");
       btn.dataset.choice = choiceKey;
+      if (ex.isIntervalReading) btn.setAttribute("aria-label", item.label);
 
       const distInfo = hasIntervalHelp
         ? formatIntervalTileDistance(item.semitones, ex.type, intervalHelpMode, useIntervalSimpleHeadline)
@@ -2245,6 +2246,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
 
       const sym = document.createElement("div");
       sym.className = "degree-roman";
+      if (ex.isIntervalReading) sym.dir = "ltr";
       if (isRhythmDict) {
         sym.innerHTML = getRhythmCellSVG(item.key, 42, 24);
       } else if (distInfo && useIntervalSimpleHeadline) {

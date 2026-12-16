@@ -1271,6 +1271,20 @@ function buildTutorialStaffAnchorSvg(activeKind = "overview", variant = "treble"
   `;
 }
 
+function getNotationIntervalActText(lbl) {
+  return tf("Tippe auf die Kachel für „{lbl}“.", "Tap the tile for “{lbl}”.", { lbl });
+}
+
+function getNotationIntervalExampleSvg(id) {
+  const tones = [getNotationNoteFromStaffStep("treble", 0), getNotationNoteFromStaffStep("treble", 2)];
+  const notes = id === "harmonic" ? [{ ...tones[0], isChord: true, chordTones: tones }] : tones;
+  return buildNotationStaffSVG(notes, { compact: true, highlightAll: true, width: 220, firstNoteX: 115, className: "ex-lens-svg" });
+}
+
+function playNotationIntervalDemo(ex) {
+  playNotationInterval(ex.targetItem.playNotes, ex.targetItem.melodic);
+}
+
 function buildTutorialNotationChordSvg(activeKind = "overview") {
   const majHi = activeKind === "major";
   const minHi = activeKind === "minor";
@@ -2011,6 +2025,46 @@ Object.assign(TUTORIAL_RECIPES, {
           : tr("Tipp: Zähle von deiner Anker-Linie Schritt für Schritt (Linie–Zwischenraum).", "Tip: Count step by step from your anchor line (line–space).");
       },
       ahaText: (ex) => tf("Klasse gelesen! {lbl} sitzt schon im Blick.", "Great read! {lbl} is sticking.", { lbl: ex?.targetItem?.displayName || "" })
+    }
+  },
+
+  "notation-intervals": {
+    groupId: "notation-intervals",
+    title: getNotationIntervalTitle,
+    lens: {
+      ideaTitle: getNotationIntervalPrompt,
+      ideaText: () => tr("Von E über F zu G zählst du drei Töne. Das ist eine Terz.",
+        "Count E, F and G. Three notes make a third."),
+      ideaMascotNote: getNotationIntervalHint,
+      ideaSvg: () => getNotationIntervalExampleSvg("melodic"),
+      contrastTitle: () => getNotationIntervalChoice("N3").label,
+      contrastHint: () => tr("Dieselbe Terz erklingt nacheinander oder gleichzeitig.",
+        "Hear the same third one note at a time or together."),
+      contrastDoneHint: getNotationIntervalHint,
+      contrastSvg: getNotationIntervalExampleSvg,
+      contrastOptions: () => ["melodic", "harmonic"].map(id => ({
+        id, tone: id === "melodic" ? "peach" : "lilac",
+        title: getNotationIntervalVariant("notation-interval-" + id), sub: "E – G",
+        play: () => playNotationInterval(["E4", "G4"], id === "melodic")
+      })),
+      trickTitle: () => tr("Dein Lese-Trick", "Your reading trick"),
+      tricks: () => [getNotationIntervalHint(), tr("Von E über F zu G zählst du drei Töne. Das ist eine Terz.",
+        "Count E, F and G. Three notes make a third.")],
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+    },
+    buildCuratedExample: buildCuratedNotationDemoExercise,
+    guided: {
+      mode: "tiles", playPrompt: playNotationIntervalDemo,
+      listenTitle: getNotationIntervalTitle, listenText: getNotationIntervalHint,
+      actTitle: getNotationIntervalPrompt, actText: getNotationIntervalActText,
+      doneTitle: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
+      doneText: () => tr("Super! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Awesome! Next up are 2 tasks with gentle training wheels."),
+      playConfirmation: playNotationIntervalDemo
+    },
+    scaffold: {
+      anchorText: getNotationIntervalHint,
+      tipText: ex => tf("Tipp: Die notierten Töne sind {notes}.", "Tip: The written notes are {notes}.", { notes: ex.targetItem.toneNames }),
+      ahaText: ex => tf("Top gelesen! {lbl} sitzt.", "Great read! {lbl} is locked in.", { lbl: ex.targetItem.displayName })
     }
   },
 

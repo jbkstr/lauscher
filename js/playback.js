@@ -15,8 +15,8 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
   if (ex.isNotationSymbols) {
     return handleNotationSymbolChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
   }
-  if (ex.isChordReading) {
-    return handleNotationChordChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
+  if (ex.isChordReading || ex.isIntervalReading) {
+    return handleNotationTileChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
   }
   if (state.exam?.active) {
     handleExamChoiceAnswer(ex, selectedKey, btnElement);
@@ -1968,10 +1968,12 @@ function playNotationSequence(ctx) {
     updateStageMascot("listening");
     document.getElementById("stageSubtext").textContent = tr("NUR HÖREN • NOTENLESEN", "LISTEN ONLY • SIGHT-READ");
     document.getElementById("stageMainText").textContent = getLocalizedNotationClefName(clefId);
-    document.getElementById("stageFunctionText").textContent = ex.isChordReading
+    document.getElementById("stageFunctionText").textContent = ex.isIntervalReading ? getNotationIntervalPrompt() : ex.isChordReading
       ? tr("Höre den Akkord & schau auf den ersten Akkord links…", "Hear the chord & read the leftmost chord…")
       : tr("Höre den Ton & schau auf die erste Note links…", "Hear the tone & read the leftmost note…");
-    if (shouldPlayCorrectAnswerAudio()) {
+    if (ex.isIntervalReading) {
+      playNotationInterval(targetNotes, target.melodic);
+    } else if (shouldPlayCorrectAnswerAudio()) {
       audioEngine.playStep(
         targetNotes,
         ex.isChordReading ? Math.max(1.05, getNotationListenOnlyToneDurationSec()) : getNotationListenOnlyToneDurationSec(),
@@ -1987,19 +1989,20 @@ function playNotationSequence(ctx) {
         return;
       }
       revealNotationListenOnly(ex, listenOnlyCycleToken);
-    }, getNotationListenOnlyKeyRevealDelayMs());
+    }, Math.max(ex.isIntervalReading ? 1050 : 0, getNotationListenOnlyKeyRevealDelayMs()));
     return;
   }
 
   const previewNotes = state.exam?.active
     ? [NOTATION_CLEFS[clefId]?.anchorNote || "G4"]
     : getNotationPlayNotes(target);
-  audioEngine.playStep(previewNotes, target?.isChord ? 1.15 : 0.95, null, "interval");
+  if (ex.isIntervalReading && !state.exam?.active) playNotationInterval(previewNotes, target.melodic);
+  else audioEngine.playStep(previewNotes, target?.isChord ? 1.15 : 0.95, null, "interval");
   audioEngine.registerTimer(() => {
     if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
     state.isPlaying = false;
     updatePlayButtonUI(false);
-  }, target?.isChord ? 1150 : 980);
+  }, target?.isChord || ex.isIntervalReading ? 1150 : 980);
 }
 
 function playProdToneSequence(ctx) {
@@ -3114,7 +3117,8 @@ async function playSequence(options = {}) {
   if (!ex) return;
   const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
   const reqGen = ++_playRequestGen;
-  await ensureAudioReady();
+  if (ex.isIntervalReading) prepareAudioNonBlocking();
+  else await ensureAudioReady();
   if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;
   }
@@ -3258,6 +3262,7 @@ function updatePlayButtonUI(isPlaying) {
     btn.classList.remove("hidden");
     setDockActionButtonContent(btn, state.exam?.active
       ? tr("▶ Ankerton", "▶ Anchor Pitch")
+      : state.currentExercise?.isIntervalReading ? tr("▶ Intervall anhören", "▶ Hear interval")
       : (isNotationChordMode(state.currentExercise?.type)
           ? tr("▶ Akkord anhören", "▶ Hear Chord")
           : tr("▶ Ton anhören", "▶ Hear Note")));

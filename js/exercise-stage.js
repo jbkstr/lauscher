@@ -766,7 +766,7 @@ function updateStageMascot(mood, options = null) {
 function isKeyboardAnswerExercise(ex = state.currentExercise) {
   const type = ex?.type;
   if (!type) return false;
-  return type === "solfege" || type === "melody" || (isNotationMode(type) && !isNotationChordMode(type) && !isNotationSymbolsMode(type));
+  return type === "solfege" || type === "melody" || (isNotationMode(type) && !isNotationChordMode(type) && !isNotationSymbolsMode(type) && !isNotationIntervalMode(type));
 }
 
 /**
@@ -842,6 +842,13 @@ function resetCentralStage() {
       : (ex?.promptKind === "meaning-to-symbol"
           ? tr("Finde das passende Notationssymbol zur Beschreibung oben.", "Pick the matching notation symbol for the description above.")
           : tr("Wähle unten die richtige Bedeutung für dieses Zeichen.", "Pick the right meaning for this symbol below."));
+    renderStageStreakUI();
+    return;
+  }
+  if (ex?.isIntervalReading) {
+    document.getElementById("stageSubtext").textContent = getNotationIntervalVariant(mode);
+    document.getElementById("stageMainText").textContent = getNotationIntervalPrompt();
+    document.getElementById("stageFunctionText").textContent = getNotationIntervalHint();
     renderStageStreakUI();
     return;
   }

@@ -154,6 +154,11 @@ function makeChoicesFocusConfig(mode, setting, levelTable, labelOf) {
 
 let _focusScopeConfig = null;
 function getFocusScopeConfig(scope) {
+  if (isNotationIntervalMode(scope)) {
+    const spec = getExerciseModeSpec(scope);
+    return { mode: scope, setting: spec.levelSettingKey, levels: spec.levels,
+      pool: getNotationIntervalPool, label: key => getNotationIntervalChoice(key).label };
+  }
   if (!_focusScopeConfig) {
     const modeLabel = key => {
       const def = getLocalizedModeDef(key);

@@ -123,6 +123,7 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   if (type === "rhythm-meter" || type === "rhythm-groove") return "rhythm-choice";
   if (isNotationMode(type)) {
     if (isNotationSymbolsMode(type)) return "notation-symbols";
+    if (isNotationIntervalMode(type)) return "notation-intervals";
     return ex.isChordReading ? "notation-chords" : "notation-keys";
   }
   if (type === "prod-soundstage") return "soundstage";
@@ -320,6 +321,11 @@ function getTutorialMeta(groupId, ex) {
           "This note is {lbl} — tap the green key and the next note slides in.",
           { lbl }
         )
+      };
+    case "notation-intervals":
+      return {
+        title: getNotationIntervalTitle(), intro: getNotationIntervalHint(),
+        listen: getNotationIntervalPrompt(), answerPrompt: getNotationIntervalActText
       };
     case "notation-chords":
       return {
@@ -926,7 +932,7 @@ function getTutorialTargetDisplayLabel(ex, groupId) {
   if (groupId === "notation-keys") {
     return ex.targetItem?.displayName || ex.targetItem?.letter || "";
   }
-  if (groupId === "notation-chords") {
+  if (groupId === "notation-chords" || groupId === "notation-intervals") {
     return ex.targetItem?.displayName || ex.targetItem?.label || "";
   }
   if (groupId === "notation-symbols") {
@@ -1023,9 +1029,10 @@ async function runExerciseTutorialDemo(options = {}) {
     }
 
     // Sonderfall 3: Notenlesen (linke Note / Akkord anspielen -> in Ruhe im System ablesen -> Antwort)
-    if (groupId === "notation-keys" || groupId === "notation-chords") {
+    if (groupId === "notation-keys" || groupId === "notation-chords" || groupId === "notation-intervals") {
       const playNotes = getNotationPlayNotes(ex.targetItem);
-      if (playNotes && playNotes.length) {
+      if (ex.isIntervalReading) playNotationInterval(playNotes, ex.targetItem.melodic);
+      else if (playNotes && playNotes.length) {
         audioEngine.playStep(playNotes, ex.isChordReading ? 1.25 : 1.0, null, "interval");
       }
       scheduleTutorialTimer(() => {
@@ -1363,9 +1370,10 @@ function playTutorialConfirmationAudio(ex, groupId) {
     audioEngine.playStep(ex.targetItem.notes, 1.25, ex.targetItem.bass || null, "cadence");
     return;
   }
-  if (groupId === "notation-keys" || groupId === "notation-chords") {
+  if (groupId === "notation-keys" || groupId === "notation-chords" || groupId === "notation-intervals") {
     const playNotes = getNotationPlayNotes(ex.targetItem);
-    if (playNotes?.length) audioEngine.playStep(playNotes, ex.isChordReading ? 1.2 : 0.95, null, "interval");
+    if (ex.isIntervalReading) playNotationInterval(playNotes, ex.targetItem.melodic);
+    else if (playNotes?.length) audioEngine.playStep(playNotes, ex.isChordReading ? 1.2 : 0.95, null, "interval");
     return;
   }
   if (ex.type === "prod-tone" && Number.isFinite(ex.targetItem?.freqHz)) {

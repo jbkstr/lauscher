@@ -2568,13 +2568,14 @@ const CATEGORY_HELP_GUIDES_PL = {
     tagClass: "tag-sage",
     tag: "Instrukcja • Czytanie nut",
     title: "Jak działa trening czytania nut",
-    lead: "Ćwicz płynne czytanie nut a vista w 6 trybach: w kluczu wiolinowym, basowym i altowym, w Miksie kluczy, na Systemie fortepianowym (dwupięcioliniowym) oraz w trybie Czytania akordów (w tym przewroty i septymowe).",
+    lead: "Czytaj nuty, interwały i akordy w różnych kluczach lub ćwicz na dwóch pięcioliniach.",
     sections: `
-      <h3>Wszystkie 6 trybów i sposób odpowiedzi</h3>
+      <h3>Wszystkie trybów i sposób odpowiedzi</h3>
       <ul class="article-steps-list">
         <li><strong>1. Pojedyncze nuty (potok 6 nut):</strong> W kluczu <strong>wiolinowym</strong>, <strong>basowym</strong>, <strong>altowym</strong>, w <strong>Miksie kluczy</strong> (zmiana co 3 nuty z podpowiedzią klucza) oraz na <strong>Systemie fortepianowym</strong> (klucz wiolinowy + basowy z klamrą) kolorowe wyróżnienie po lewej wskazuje nutę do zagrania na klawiaturze.</li>
         <li><strong>2. Czytanie akordów (5 akordów, wybór wielokrotny):</strong> Trójdźwięki i czterodźwięki zapisane pionowo na pięciolinii. Zamiast klawiszy wybierasz pasujące <strong>kafelki symboli</strong> (np. <code>E, Em, E7, Esus4</code>) na <strong>4 poziomach</strong>: Poziom 1 (trójdźwięki w wiolinowym), Poziom 2 (trójdźwięki w basowym), Poziom 3 (przewroty w obu kluczach) oraz Poziom 4 (wszystkie typy i septymowe).</li>
         <li><strong>3. Pomyłki i „Pomiń”:</strong> Błędny klawisz lub kafelek świeci na czerwono bez przesuwania kolejki, by spokojnie sprawdzić klucz, znaki lub przewrót. Kliknij <strong>Pomiń</strong>, aby odsłonić rozwiązanie i przejść dalej.</li>
+        <li><strong>4. Czytanie interwałów</strong> W interwale melodycznym nuty są obok siebie, w harmonicznym jedna nad drugą. Wlicz obie nuty. Od poziomu 3 podaj również jakość interwału. Losowa tonacja zmienia się co osiem par.</li>
       </ul>
 
       <h3>Poziomy trudności i znaki przykluczowe</h3>

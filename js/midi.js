@@ -1064,7 +1064,7 @@ function dispatchMidiNoteOn(midi, velocity, deviceName) {
   }
 
   // 4) Notenlesen (Einzelnoten & Akkorde)
-  if (typeof isNotationMode === "function" && isNotationMode(ex.type) &&
+  if (!ex.isIntervalReading && typeof isNotationMode === "function" && isNotationMode(ex.type) &&
       !(typeof isNotationSymbolsMode === "function" && isNotationSymbolsMode(ex.type))) {
     handleNotationMidiNoteOn(ex, midi, velocity);
     return;
@@ -1103,7 +1103,7 @@ function dispatchMidiNoteOff(midi) {
   if (view === "exercise" && ex && ex.isGrandStaff && ex.targetItem?.isGrandMulti && !ex.chordAdvanceLock) {
     updateGrandStaffMidiLiveFound(ex);
     if (typeof syncNotationMidiKeyboardVisibility === "function") syncNotationMidiKeyboardVisibility(ex);
-  } else if (view === "exercise" && ex && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type) && !ex.isChordReading) {
+  } else if (view === "exercise" && ex && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type) && !ex.isChordReading && !ex.isIntervalReading) {
     if (typeof syncNotationMidiKeyboardVisibility === "function") syncNotationMidiKeyboardVisibility(ex);
   }
 }
@@ -1141,6 +1141,7 @@ function findSolfegeKeyboardBtnByPc(pc) {
 }
 
 function handleNotationMidiNoteOn(ex, midi, velocity) {
+  if (ex?.isIntervalReading) return;
   if (!ex || !ex.targetItem) {
     playMidiAppTone(midi, velocity, 0.75);
     return;
@@ -1224,8 +1225,8 @@ function handleNotationMidiNoteOn(ex, midi, velocity) {
 
     if (res.ok) {
       const btn = document.querySelector(`#degreeButtonsGrid .degree-btn[data-choice="${CSS.escape(target.key)}"]`) || null;
-      if (typeof handleNotationChordChoice === "function") {
-        handleNotationChordChoice(target.key, btn, { fromMidi: true, skipCorrectAudio: true });
+      if (typeof handleNotationTileChoice === "function") {
+        handleNotationTileChoice(target.key, btn, { fromMidi: true, skipCorrectAudio: true });
       }
       return;
     }
@@ -1685,7 +1686,7 @@ function isMidiSupportedForExercise(ex) {
   if (!ex) return false;
   if (typeof isMidiPlayMode === "function" && isMidiPlayMode(ex.type)) return true;
   if (ex.type === "solfege" || ex.type === "melody" || ex.type === "rhythm-tap") return true;
-  if (typeof isNotationMode === "function" && isNotationMode(ex.type) &&
+  if (!ex.isIntervalReading && typeof isNotationMode === "function" && isNotationMode(ex.type) &&
       !(typeof isNotationSymbolsMode === "function" && isNotationSymbolsMode(ex.type))) {
     return true;
   }

@@ -96,12 +96,12 @@ module.exports = (t) => {
         async wrong() { sb.handleNotationSymbolChoice(ex.choices.find(k => k !== ex.targetItem.key), null); },
       };
     }
-    if (ex.isChordReading) {
+    if (ex.isChordReading || ex.isIntervalReading) {
       return {
         name: type,
         queue: true,
-        async correct() { await sb.handleNotationChordChoice(ex.targetItem.key, null); },
-        async wrong() { await sb.handleNotationChordChoice(ex.choices.find(k => k !== ex.targetItem.key), null); },
+        async correct() { await sb.handleNotationTileChoice(ex.targetItem.key, null); },
+        async wrong() { await sb.handleNotationTileChoice(ex.choices.find(k => k !== ex.targetItem.key), null); },
       };
     }
     if (getLex("isNotationMode")(type)) {

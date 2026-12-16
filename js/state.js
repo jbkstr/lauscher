@@ -364,7 +364,7 @@ class AppState {
         resolvedKeyMode = maybeLevel;
       }
     }
-    const maxLvl = (isNotationSymbolsMode(validMode) || validMode === "notation-grand") ? 5 : 4;
+    const maxLvl = getNotationMaxLevel(validMode);
     const lvl = Math.max(1, Math.min(maxLvl, parseInt(rawLevel, 10) || 1));
     this.settings.mode = validMode;
     this.settings.notationDifficulty = lvl;
@@ -509,7 +509,8 @@ class AppState {
     }
     if (isNotationMode(this.settings.mode)) {
       const isSym = isNotationSymbolsMode(this.settings.mode);
-      const maxLvl = (isSym || this.settings.mode === "notation-grand") ? 5 : 4;
+      const isReadingIntervals = isNotationIntervalMode(this.settings.mode);
+      const maxLvl = getNotationMaxLevel(this.settings.mode);
       const lvl = Math.max(1, Math.min(maxLvl, parseInt(this.settings.notationDifficulty, 10) || 1));
       const clefNames = {
         "notation-treble":  tr("Violinschlüssel", "Treble Clef"),
@@ -526,11 +527,12 @@ class AppState {
         3: tr("±3 Hilfslinien", "±3 Ledgers"),
         4: tr("3 Hilfsl. + ♯/♭", "3 Ledgers + ♯/♭")
       };
-      const clefText = clefNames[this.settings.mode] || tr("Violinschlüssel", "Treble Clef");
+      const clefText = isReadingIntervals ? getLocalizedMixModeLabel(this.settings.mode)
+        : clefNames[this.settings.mode] || tr("Violinschlüssel", "Treble Clef");
       const prefix = includeCategory ? `${tr("Notation", "Notation")}: ${clefText}` : clefText;
       const keyMode = isSym ? "none" : normalizeNotationKeyMode(this.settings.notationKeyMode);
       const keyTag = keyMode !== "none" ? ` • ${getLocalizedNotationKeyModeLabel(keyMode, true)}` : "";
-      const lvlText = isSym
+      const lvlText = isReadingIntervals ? getNotationIntervalLevelLabel(lvl) : isSym
         ? (typeof getNotationSymbolsLevelLabel === "function" ? getNotationSymbolsLevelLabel(lvl) : String(lvl))
         : this.settings.mode === "notation-chords"
           ? getNotationChordLevelTag(lvl)
@@ -1283,10 +1285,9 @@ function applyPracticeProgressToSettings(practice = state?.profile?.practice, { 
   if (next.notationKeyTrainerClef !== undefined && typeof isNotationMode === "function" && !isNotationMode(next.notationKeyTrainerClef)) {
     delete next.notationKeyTrainerClef;
   }
-  // Notensystem-Übungen haben 4 Stufen, „Doppelsystem“ und „Symbole & Begriffe“ haben 5
   const nextMode = next.mode || state.settings.mode;
-  if (next.notationDifficulty > 4 && typeof isNotationStaffMode === "function" && isNotationStaffMode(nextMode) && nextMode !== "notation-grand") {
-    next.notationDifficulty = 4;
+  if (isNotationMode(nextMode) && next.notationDifficulty > getNotationMaxLevel(nextMode)) {
+    next.notationDifficulty = getNotationMaxLevel(nextMode);
   }
 
   const solfegeLevel = next.solfegeDifficulty;

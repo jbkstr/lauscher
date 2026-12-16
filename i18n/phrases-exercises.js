@@ -4,6 +4,406 @@
  */
 
 registerColocatedPhrases({
+  "Die Intervallzahl stimmt. Zähle jetzt die Halbtöne.": {
+    fr: "Le nombre de degrés est bon. Compte les demi-tons.",
+    es: "El número es correcto. Cuenta los semitonos.",
+    it: "Il numero è giusto. Conta i semitoni.",
+    pl: "Liczba stopni się zgadza. Policz półtony.",
+    tr: "Aralık sayısı doğru. Şimdi yarım sesleri say.",
+    uk: "Кількість ступенів правильна. Полічи півтони.",
+    ur: "وقفے کا عدد درست ہے۔ اب نیم سُر گنیں۔",
+    ar: "عدد الدرجات صحيح. عدّ أنصاف الأبعاد الآن."
+  },
+  "Im Zufallsmodus wechselt die Tonart nach acht Notenpaaren.": {
+    fr: "En mode aléatoire, la tonalité change après huit paires de notes.",
+    es: "En modo aleatorio la tonalidad cambia cada ocho pares de notas.",
+    it: "In modalità casuale la tonalità cambia ogni otto coppie di note.",
+    pl: "Losowa tonacja zmienia się co osiem par nut.",
+    tr: "Rastgele modda ton sekiz nota çiftinden sonra değişir.",
+    uk: "Випадкова тональність змінюється кожні вісім пар нот.",
+    ur: "بے ترتیب انتخاب میں ہر آٹھ جوڑوں کے بعد اسکیل بدلتا ہے۔",
+    ar: "في الوضع العشوائي يتغير السلم بعد كل ثمانية أزواج."
+  },
+  "Ab Stufe 4 kommen zusätzliche Versetzungszeichen hinzu.": {
+    fr: "À partir du niveau 4, des altérations s’ajoutent à l’armure.",
+    es: "Desde el nivel 4 se añaden alteraciones accidentales.",
+    it: "Dal livello 4 si aggiungono alterazioni transitorie.",
+    pl: "Od poziomu 4 dochodzą znaki przygodne.",
+    tr: "4. seviyeden itibaren ek değiştirici işaretler gelir.",
+    uk: "З рівня 4 додаються випадкові знаки альтерації.",
+    ur: "چوتھے درجے سے عارضی علامتیں بھی آتی ہیں۔",
+    ar: "تظهر علامات تحويل إضافية بدءًا من المستوى الرابع."
+  },
+  "überm. Sek.": {
+    fr: "2de aug.",
+    es: "2.ª aum.",
+    it: "2ª aum.",
+    pl: "2 zw.",
+    tr: "Art. 2’li",
+    uk: "зб. 2",
+    ur: "بڑھا 2",
+    ar: "ثانية ز"
+  },
+  "verm. Terz": {
+    fr: "3ce dim.",
+    es: "3.ª dis.",
+    it: "3ª dim.",
+    pl: "3 zm.",
+    tr: "Eks. 3’lü",
+    uk: "зм. 3",
+    ur: "گھٹا 3",
+    ar: "ثالثة ن"
+  },
+  "überm. Quarte": {
+    fr: "4te aug.",
+    es: "4.ª aum.",
+    it: "4ª aum.",
+    pl: "4 zw.",
+    tr: "Art. 4’lü",
+    uk: "зб. 4",
+    ur: "بڑھا 4",
+    ar: "رابعة ز"
+  },
+  "verm. Quinte": {
+    fr: "5te dim.",
+    es: "5.ª dis.",
+    it: "5ª dim.",
+    pl: "5 zm.",
+    tr: "Eks. 5’li",
+    uk: "зм. 5",
+    ur: "گھٹا 5",
+    ar: "خامسة ن"
+  },
+  "Intervalle lesen": {
+    fr: "Lire les intervalles",
+    es: "Leer intervalos",
+    it: "Leggere gli intervalli",
+    pl: "Czytanie interwałów",
+    tr: "Aralık okuma",
+    uk: "Читання інтервалів",
+    ur: "وقفے پڑھیں",
+    ar: "قراءة المسافات"
+  },
+  "Melodisch": {
+    fr: "Mélodique",
+    es: "Melódico",
+    it: "Melodico",
+    pl: "Melodycznie",
+    tr: "Melodik",
+    uk: "Мелодично",
+    ur: "سریلا",
+    ar: "لحني"
+  },
+  "Welches Intervall siehst du?": {
+    fr: "Quel intervalle vois-tu ?",
+    es: "¿Qué intervalo ves?",
+    it: "Che intervallo vedi?",
+    pl: "Jaki interwał widzisz?",
+    tr: "Hangi aralığı görüyorsun?",
+    uk: "Який інтервал ти бачиш?",
+    ur: "آپ کو کون سا وقفہ نظر آتا ہے؟",
+    ar: "ما المسافة التي تراها؟"
+  },
+  "Zähle beide Noten mit. Achte auf die Vorzeichen.": {
+    fr: "Compte les deux notes. Vérifie l’armure et les altérations.",
+    es: "Cuenta ambas notas. Revisa la armadura y las alteraciones.",
+    it: "Conta entrambe le note. Controlla l’armatura e le alterazioni.",
+    pl: "Policz obie nuty. Sprawdź znaki przykluczowe i przygodne.",
+    tr: "İki notayı da say. Donanıma ve değiştirici işaretlere bak.",
+    uk: "Рахуй обидві ноти. Зважай на ключові й випадкові знаки.",
+    ur: "دونوں سُر گنیں۔ کلیدی اور عارضی علامتوں پر دھیان دیں۔",
+    ar: "احسب النغمتين وانتبه إلى دليل السلم وعلامات التحويل."
+  },
+  "Terz, Quinte und Oktave": {
+    fr: "Tierce, quinte et octave",
+    es: "Tercera, quinta y octava",
+    it: "Terza, quinta e ottava",
+    pl: "Tercja, kwinta i oktawa",
+    tr: "Üçlü, beşli ve oktav",
+    uk: "Терція, квінта й октава",
+    ur: "تھرڈ، ففتھ اور آکٹیو",
+    ar: "الثالثة والخامسة والأوكتاف"
+  },
+  "Sekunde bis Oktave": {
+    fr: "De la seconde à l’octave",
+    es: "De segunda a octava",
+    it: "Dalla seconda all’ottava",
+    pl: "Od sekundy do oktawy",
+    tr: "İkiliden oktava",
+    uk: "Від секунди до октави",
+    ur: "سیکنڈ سے آکٹیو تک",
+    ar: "من الثانية إلى الأوكتاف"
+  },
+  "Klein, groß oder rein?": {
+    fr: "Mineur, majeur ou juste ?",
+    es: "¿Menor, mayor o justo?",
+    it: "Minore, maggiore o giusto?",
+    pl: "Mały, wielki czy czysty?",
+    tr: "Küçük, büyük veya tam mı?",
+    uk: "Малий, великий чи чистий?",
+    ur: "مائنر، میجر یا پرفیکٹ؟",
+    ar: "صغيرة أم كبيرة أم تامة؟"
+  },
+  "Versetzungszeichen und Tritonus": {
+    fr: "Altérations et triton",
+    es: "Alteraciones y tritono",
+    it: "Alterazioni e tritono",
+    pl: "Znaki przygodne i tryton",
+    tr: "Değiştirici işaretler ve triton",
+    uk: "Випадкові знаки й тритон",
+    ur: "عارضی علامتیں اور ٹرائی ٹون",
+    ar: "علامات التحويل والتريتون"
+  },
+  "Übermäßig und vermindert": {
+    fr: "Augmenté et diminué",
+    es: "Aumentado y disminuido",
+    it: "Aumentati e diminuiti",
+    pl: "Zwiększone i zmniejszone",
+    tr: "Artık ve eksik",
+    uk: "Збільшені й зменшені",
+    ur: "آگمینٹڈ اور ڈمنشڈ",
+    ar: "زائدة وناقصة"
+  },
+  "Oktave, None und Dezime": {
+    fr: "Octave, neuvième et dixième",
+    es: "Octava, novena y décima",
+    it: "Ottava, nona e decima",
+    pl: "Oktawa, nona i decyma",
+    tr: "Oktav, dokuzlu ve onlu",
+    uk: "Октава, нона й децима",
+    ur: "آکٹیو، نائنتھ اور ٹینتھ",
+    ar: "الأوكتاف والتاسعة والعاشرة"
+  },
+  "Sekunde": {
+    fr: "Seconde",
+    es: "Segunda",
+    it: "Seconda",
+    pl: "Sekunda",
+    tr: "İkili",
+    uk: "Секунда",
+    ur: "سیکنڈ",
+    ar: "ثانية"
+  },
+  "Terz": {
+    fr: "Tierce",
+    es: "Tercera",
+    it: "Terza",
+    pl: "Tercja",
+    tr: "Üçlü",
+    uk: "Терція",
+    ur: "تھرڈ",
+    ar: "ثالثة"
+  },
+  "Quarte": {
+    fr: "Quarte",
+    es: "Cuarta",
+    it: "Quarta",
+    pl: "Kwarta",
+    tr: "Dörtlü",
+    uk: "Кварта",
+    ur: "فورتھ",
+    ar: "رابعة"
+  },
+  "Quinte": {
+    fr: "Quinte",
+    es: "Quinta",
+    it: "Quinta",
+    pl: "Kwinta",
+    tr: "Beşli",
+    uk: "Квінта",
+    ur: "ففتھ",
+    ar: "خامسة"
+  },
+  "Sexte": {
+    fr: "Sixte",
+    es: "Sexta",
+    it: "Sesta",
+    pl: "Seksta",
+    tr: "Altılı",
+    uk: "Секста",
+    ur: "سکستھ",
+    ar: "سادسة"
+  },
+  "Septime": {
+    fr: "Septième",
+    es: "Séptima",
+    it: "Settima",
+    pl: "Septyma",
+    tr: "Yedili",
+    uk: "Септима",
+    ur: "سیونتھ",
+    ar: "سابعة"
+  },
+  "Übermäßige Sekunde": {
+    fr: "Seconde augmentée",
+    es: "Segunda aumentada",
+    it: "Seconda aumentata",
+    pl: "Sekunda zwiększona",
+    tr: "Artık ikili",
+    uk: "Збільшена секунда",
+    ur: "آگمینٹڈ سیکنڈ",
+    ar: "ثانية زائدة"
+  },
+  "Verminderte Terz": {
+    fr: "Tierce diminuée",
+    es: "Tercera disminuida",
+    it: "Terza diminuita",
+    pl: "Tercja zmniejszona",
+    tr: "Eksik üçlü",
+    uk: "Зменшена терція",
+    ur: "ڈمنشڈ تھرڈ",
+    ar: "ثالثة ناقصة"
+  },
+  "Übermäßige Quarte": {
+    fr: "Quarte augmentée",
+    es: "Cuarta aumentada",
+    it: "Quarta aumentata",
+    pl: "Kwarta zwiększona",
+    tr: "Artık dörtlü",
+    uk: "Збільшена кварта",
+    ur: "آگمینٹڈ فورتھ",
+    ar: "رابعة زائدة"
+  },
+  "Verminderte Quinte": {
+    fr: "Quinte diminuée",
+    es: "Quinta disminuida",
+    it: "Quinta diminuita",
+    pl: "Kwinta zmniejszona",
+    tr: "Eksik beşli",
+    uk: "Зменшена квінта",
+    ur: "ڈمنشڈ ففتھ",
+    ar: "خامسة ناقصة"
+  },
+  "Zähle beide Noten mit. Du kommst auf {n}.": {
+    fr: "Compte les deux notes. Tu arrives à {n}.",
+    es: "Cuenta ambas notas. Obtendrás {n}.",
+    it: "Conta entrambe le note. Arrivi a {n}.",
+    pl: "Wlicz obie nuty. Wynik to {n}.",
+    tr: "İki notayı da say. Sonuç {n}.",
+    uk: "Рахуй обидві ноти. Вийде {n}.",
+    ur: "دونوں سُر شامل کریں۔ کل {n} بنتے ہیں۔",
+    ar: "احسب النغمتين. الناتج {n}."
+  },
+  "Beachte das {sign} vor der Note.": {
+    fr: "Regarde le {sign} devant la note.",
+    es: "Fíjate en el {sign} delante de la nota.",
+    it: "Guarda il {sign} prima della nota.",
+    pl: "Zwróć uwagę na {sign} przed nutą.",
+    tr: "Notanın önündeki {sign} işaretine bak.",
+    uk: "Зверни увагу на {sign} перед нотою.",
+    ur: "سُر سے پہلے {sign} پر غور کریں۔",
+    ar: "انتبه إلى {sign} قبل النغمة."
+  },
+  "Durch das Vorzeichen wird aus {from} ein {to}.": {
+    fr: "Avec l’armure, {from} devient {to}.",
+    es: "Con la armadura, {from} pasa a ser {to}.",
+    it: "Con l’armatura, {from} diventa {to}.",
+    pl: "Znak przykluczowy zmienia {from} na {to}.",
+    tr: "Donanım {from} notasını {to} yapar.",
+    uk: "Ключовий знак змінює {from} на {to}.",
+    ur: "کلیدی علامت سے {from} بدل کر {to} ہو جاتا ہے۔",
+    ar: "يغيّر دليل السلم {from} إلى {to}."
+  },
+  "Lies zwei Noten nebeneinander oder übereinander und wähle das passende Intervall.": {
+    fr: "Lis deux notes côte à côte ou superposées et choisis l’intervalle correspondant.",
+    es: "Lee dos notas consecutivas o superpuestas y elige el intervalo.",
+    it: "Leggi due note affiancate o sovrapposte e scegli l’intervallo.",
+    pl: "Odczytaj dwie nuty obok siebie lub jedna nad drugą i wybierz interwał.",
+    tr: "Yan yana veya üst üste iki notayı oku ve aralığı seç.",
+    uk: "Прочитай дві ноти поруч або одна над одною й вибери інтервал.",
+    ur: "ساتھ ساتھ یا اوپر نیچے لکھے دو سُر پڑھیں اور وقفہ چنیں۔",
+    ar: "اقرأ نغمتين متجاورتين أو متراكبتين واختر المسافة المناسبة."
+  },
+  "Nur die Intervallzahl": {
+    fr: "Nombre de degrés seulement",
+    es: "Solo el número del intervalo",
+    it: "Solo il numero dell’intervallo",
+    pl: "Tylko liczba stopni",
+    tr: "Yalnızca aralık sayısı",
+    uk: "Лише кількість ступенів",
+    ur: "صرف وقفے کا عدد",
+    ar: "عدد الدرجات فقط"
+  },
+  "Nur leitereigene Töne": {
+    fr: "Notes de la tonalité uniquement",
+    es: "Solo notas de la tonalidad",
+    it: "Solo note della tonalità",
+    pl: "Tylko dźwięki tonacji",
+    tr: "Yalnızca tona ait notalar",
+    uk: "Лише звуки тональності",
+    ur: "صرف اسکیل کے سُر",
+    ar: "نغمات السلم فقط"
+  },
+  "Violin-, Bass- und Altschlüssel": {
+    fr: "Clés de sol, de fa et d’ut 3",
+    es: "Claves de sol, fa y do en tercera",
+    it: "Chiavi di violino, basso e contralto",
+    pl: "Klucze wiolinowy, basowy i altowy",
+    tr: "Sol, fa ve alto anahtarları",
+    uk: "Скрипковий, басовий та альтовий ключі",
+    ur: "ٹریبل، باس اور آلٹو کلیف",
+    ar: "مفاتيح صول وفا وألتو"
+  },
+  "▶ Intervall anhören": {
+    fr: "▶ Écouter l’intervalle",
+    es: "▶ Oír intervalo",
+    it: "▶ Ascolta intervallo",
+    pl: "▶ Posłuchaj interwału",
+    tr: "▶ Aralığı dinle",
+    uk: "▶ Послухати інтервал",
+    ur: "▶ وقفہ سنیں",
+    ar: "▶ اسمع المسافة"
+  },
+  "Stufe 8 • Intervalle lesen": {
+    fr: "Niveau 8 • Lire les intervalles",
+    es: "Nivel 8 • Leer intervalos",
+    it: "Livello 8 • Leggere gli intervalli",
+    pl: "Poziom 8 • Czytanie interwałów",
+    tr: "Seviye 8 • Aralık okuma",
+    uk: "Рівень 8 • Читання інтервалів",
+    ur: "درجہ 8 • وقفے پڑھیں",
+    ar: "المستوى 8 • قراءة المسافات"
+  },
+  "Melodische und harmonische Intervalle bis zur Oktave in drei Schlüsseln": {
+    fr: "Intervalles mélodiques et harmoniques jusqu’à l’octave dans trois clés",
+    es: "Intervalos melódicos y armónicos hasta la octava en tres claves",
+    it: "Intervalli melodici e armonici fino all’ottava in tre chiavi",
+    pl: "Interwały melodyczne i harmoniczne do oktawy w trzech kluczach",
+    tr: "Üç anahtarda oktava kadar melodik ve armonik aralıklar",
+    uk: "Мелодичні й гармонічні інтервали до октави у трьох ключах",
+    ur: "تین کلیف میں آکٹیو تک یکے بعد دیگرے اور ایک ساتھ بجنے والے وقفے",
+    ar: "مسافات لحنية وهارمونية حتى الأوكتاف في ثلاثة مفاتيح"
+  },
+  "Tippe auf die Kachel für „{lbl}“.": {
+    fr: "Touche la case « {lbl} ».",
+    es: "Toca la casilla «{lbl}».",
+    it: "Tocca la casella «{lbl}».",
+    pl: "Dotknij kafelka „{lbl}”.",
+    tr: "“{lbl}” kutusuna dokun.",
+    uk: "Натисни плитку «{lbl}».",
+    ur: "«{lbl}» کا بٹن دبائیں۔",
+    ar: "اضغط على مربع «{lbl}»."
+  },
+  "Von E über F zu G zählst du drei Töne. Das ist eine Terz.": {
+    fr: "De mi à sol en passant par fa, tu comptes trois notes. C’est une tierce.",
+    es: "De mi a sol pasando por fa cuentas tres notas. Es una tercera.",
+    it: "Da mi a sol passando per fa conti tre note. È una terza.",
+    pl: "Od E przez F do G liczysz trzy dźwięki. To tercja.",
+    tr: "Mi, fa, sol diye üç nota sayarsın. Bu bir üçlüdür.",
+    uk: "Мі, фа, соль — три ноти. Це терція.",
+    ur: "E، F اور G گنیں۔ تین سُر یعنی تھرڈ۔",
+    ar: "عدّ مي وفا وصول. ثلاث درجات تعني مسافة ثالثة."
+  },
+  "Dieselbe Terz erklingt nacheinander oder gleichzeitig.": {
+    fr: "Écoute la même tierce en succession puis en simultané.",
+    es: "Escucha la misma tercera con las notas sucesivas o simultáneas.",
+    it: "Ascolta la stessa terza con note successive o simultanee.",
+    pl: "Posłuchaj tej samej tercji kolejno i jednocześnie.",
+    tr: "Aynı üçlüyü art arda veya birlikte dinle.",
+    uk: "Послухай ту саму терцію послідовно й одночасно.",
+    ur: "اسی تھرڈ کے سُر باری باری یا ایک ساتھ سنیں۔",
+    ar: "اسمع نغمتي الثالثة نفسها بالتتابع أو معًا."
+  },
   "Summ den Basston des gesuchten Akkords und sing von dort zurück zum Grundton der Tonart – die Zahl der Schritte verrät dir die Stufe.": {
     fr: "Fredonne la basse de l’accord recherché, puis chante depuis cette note jusqu’à la tonique – le nombre de pas te révèle le degré.",
     es: "Tararea el bajo del acorde buscado y canta desde ahí hasta la tónica – el número de pasos te revela el grado.",

@@ -647,12 +647,13 @@ runTest("Stand pro Stufe: Schlüssel passend zu den Stufen-Knöpfen, zählen & s
   assert.equal(Object.keys(appState.profile.levelStats).length, 1);
 
   // Obergrenze: die zuletzt geübten Stufen bleiben
-  for (let i = 1; i <= 160; i++) sb.recordPracticeNodeResult(true, `solfege:${i}`);
+  const limit = getLex("LEVEL_STATS_MAX_ENTRIES");
+  for (let i = 1; i <= limit + 10; i++) sb.recordPracticeNodeResult(true, `solfege:${i}`);
   const kept = appState.profile.levelStats;
-  assert.equal(Object.keys(kept).length, 150);
+  assert.equal(Object.keys(kept).length, limit);
   assert.equal(kept["interval-melodic:3"], undefined);
   assert.equal(kept["solfege:10"], undefined);
-  assert.ok(kept["solfege:11"] && kept["solfege:160"]);
+  assert.ok(kept["solfege:11"] && kept[`solfege:${limit + 10}`]);
 
   // Laden: kaputte Einträge raus, nur so viele Ergebnis-Bits wie gelöste Aufgaben
   const today = sb.getLevelStatsDay();

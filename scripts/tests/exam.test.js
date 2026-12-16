@@ -68,7 +68,7 @@ module.exports = (t) => {
         break;
     }
     if (ex.isNotationSymbols) { sb.handleExamNotationSymbolAnswer(ex, tItem.key, null); return true; }
-    if (ex.isChordReading) { sb.handleExamNotationChordAnswer(ex, tItem.key, null); return true; }
+    if (ex.isChordReading || ex.isIntervalReading) { sb.handleExamNotationTileAnswer(ex, tItem.key, null); return true; }
     if (getLex("isNotationMode")(ex.type)) { sb.handleExamNotationAnswer(ex, { pc: Number(tItem.pc) }, t.createStubElement()); return true; }
     sb.handleExamChoiceAnswer(ex, tItem.key, null);
     return true;

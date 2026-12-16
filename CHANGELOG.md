@@ -4,6 +4,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- Read melodic and harmonic intervals on the staff in eight levels, with selectable key signatures, a mixed mode, and a notation exam.
+
 **Fixed**
 - Corrected music-theory errors in the knowledge section: the accidentals staff now shows B and B♭ instead of D and D♭, the second-species counterpoint example no longer contains a melodic tritone, tenor and baritone saxophone transpositions now include the extra octave, and instrument ranges and range bars match (recorder, saxophone, Rhodes, accordion, harp, ukulele/mandolin/banjo, pipe organ).
 - Clarified further theory and instrument details in the knowledge section: the ii chord is now called the subdominant parallel (not the minor subdominant), the contrary-motion example moves in strict contrary motion, the perfect fourth is explained as a dissonance only above the bass, the lone Δ symbol now means maj7, sounding vs. written octaves are marked for double bass, electric guitar, electric bass and English horn, and the Clavinet, pan flute and sibilant frequency descriptions are corrected.

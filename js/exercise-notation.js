@@ -98,6 +98,12 @@ function applyInlineNotationKeyMode(nextKeyMode) {
 function rotateNotationExerciseKeyNow() {
   const ex = state.currentExercise;
   if (!ex || !isNotationMode(ex.type) || state.exam?.active) return;
+  if (ex.isIntervalReading) {
+    if (ex.chordAdvanceLock) return;
+    cancelListenOnlyTimers();
+    stopPlayback();
+    ex.hadWrongAttempt = false;
+  }
   const nextSig = resolveNotationKeySignatureId(ex.notationKeyMode, ex.keySignatureId);
   ex.keySignatureId = nextSig;
   ex.keySignaturePhraseProgress = 0;
@@ -105,6 +111,7 @@ function rotateNotationExerciseKeyNow() {
   populateNotationExerciseQueue(ex);
   ex.notationPanelState = "";
   renderUI();
+  if (ex.isIntervalReading && state.listenOnly?.active) startListenOnlyCycle();
 }
 
 const DEFAULT_NOTATION_LISTEN_PACE = 50;
@@ -228,7 +235,9 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
   const inputPromptText = document.getElementById("inputPromptText");
 
   if (moduleTitleEl) {
-    if (ex.isChordReading) {
+    if (ex.isIntervalReading) {
+      moduleTitleEl.textContent = getNotationIntervalTitle();
+    } else if (ex.isChordReading) {
       moduleTitleEl.textContent = tf("Akkorde • {clef}", "Chords • {clef}", { clef: targetClefName });
     } else if (ex.isGrandStaff) {
       moduleTitleEl.textContent = tr("Doppelsystem", "Grand Staff");
@@ -245,7 +254,7 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
   if (targetBadgeEl) {
     targetBadgeEl.textContent = tf("Stufe {lvl} • {tag}", "Level {lvl} • {tag}", {
       lvl: ex.level || 1,
-      tag: ex.isChordReading
+      tag: ex.isIntervalReading ? targetClefName : ex.isChordReading
         ? getNotationChordLevelTag(ex.level)
         : (ex.isGrandStaff ? getNotationGrandLevelTag(ex.level) : getNotationLedgerLevelTag(ex))
     });
@@ -253,7 +262,9 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
   tonicRefRow?.classList.add("hidden");
   tonicRefBtn?.classList.add("hidden");
   if (inputPromptText) {
-    if (ex.isChordReading && ex.targetItem?.isChord) {
+    if (ex.isIntervalReading) {
+      inputPromptText.textContent = ex.level <= 2 ? tr("Nur die Intervallzahl", "Interval number only") : tr("Intervall", "Interval");
+    } else if (ex.isChordReading && ex.targetItem?.isChord) {
       inputPromptText.textContent = ex.keySignatureId && ex.keySignatureId !== "none"
         ? tr("Akkord links (mit Vorzeichen) wählen:", "Pick the left chord (mind key sig.):")
         : tr("Akkord links wählen:", "Pick the left chord:");
@@ -287,7 +298,7 @@ function getNotationChordLevelTag(level) {
   return tr("Alle Typen & Septakkorde", "All Types & 7th Chords");
 }
 
-function cancelNotationChordAdvance(ex = state.currentExercise) {
+function cancelNotationTileAdvance(ex = state.currentExercise) {
   if (!ex) return;
   ex.chordAdvanceToken = (ex.chordAdvanceToken || 0) + 1;
   ex.chordAdvanceLock = false;
@@ -297,7 +308,7 @@ function cancelNotationChordAdvance(ex = state.currentExercise) {
   }
 }
 
-function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.getElementById("barsGrid")) {
+function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.getElementById("barsGrid"), hintLetter = null) {
   if (!ex || !targetGrid) return;
   const target = ex.targetItem || ex.notationQueue?.[0];
   const clefId = target?.clefId || ex.baseClefId || "treble";
@@ -338,6 +349,10 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
         showChangeClefs: Boolean(ex.isMixedClef && !state.exam?.active),
         foundPcs: null,
         isChordStaff: Boolean(ex.isChordReading),
+        highlightAll: ex.isIntervalReading,
+        firstNoteX: target?.melodic ? 148 : undefined,
+        noteSpacing: target?.melodic ? 64 : undefined,
+        hintLetter,
         didShift: Boolean(didShift)
       });
 
@@ -376,7 +391,7 @@ function shiftAndAdvanceNotationQueue(ex, feedbackKind, stageSub, stageMain, sta
   if (typeof handlePracticeMixNotationAdvance === "function" && handlePracticeMixNotationAdvance(ex, feedbackKind)) {
     return;
   }
-  cancelNotationChordAdvance(ex);
+  cancelNotationTileAdvance(ex);
   ex.chordFoundPcs = [];
   ex.grandFoundMidis = [];
   // Jede Note der Warteschlange ist eine eigene Aufgabe (Stand pro Stufe, Serie, „auf Anhieb“):
@@ -384,7 +399,9 @@ function shiftAndAdvanceNotationQueue(ex, feedbackKind, stageSub, stageMain, sta
   ex.streakCounted = false;
   ex.hadWrongAttempt = false;
   const rotatedKeySig = advanceNotationPhraseKeyIfNeeded(ex);
-  if (!rotatedKeySig) {
+  if (!rotatedKeySig && ex.isIntervalReading) {
+    populateNotationInterval(ex);
+  } else if (!rotatedKeySig) {
     const queue = Array.isArray(ex.notationQueue) ? ex.notationQueue.slice(1) : [];
     const lastNote = queue[queue.length - 1] || ex.targetItem || null;
     queue.push(buildNextNotationQueueNote(ex, lastNote));
@@ -396,7 +413,7 @@ function shiftAndAdvanceNotationQueue(ex, feedbackKind, stageSub, stageMain, sta
   }
   ex.notationPanelState = feedbackKind === "correct" ? "is-correct" : "";
 
-  if (ex.isChordReading) {
+  if (ex.isChordReading || ex.isIntervalReading) {
     renderExerciseChoiceButtonsGrid(ex);
   } else {
     document.querySelectorAll("#solfegeKeyboardWrap .piano-white-key, #solfegeKeyboardWrap .piano-black-key").forEach(el => {
@@ -439,9 +456,9 @@ function shiftAndAdvanceNotationQueue(ex, feedbackKind, stageSub, stageMain, sta
   }
 }
 
-async function handleNotationChordChoice(selectedKey, btnElement, options = {}) {
+async function handleNotationTileChoice(selectedKey, btnElement, options = {}) {
   const ex = state.currentExercise;
-  if (!ex || !ex.isChordReading || !ex.targetItem || ex.chordAdvanceLock) return;
+  if (!ex || !(ex.isChordReading || ex.isIntervalReading) || !ex.targetItem || ex.chordAdvanceLock) return;
   const capturedInputPoint = resolveInputPointFromOptions(options);
   const isListenOnly = Boolean(options.fromListenOnly && state.listenOnly?.active);
   const listenOnlyToken = isListenOnly ? state.listenOnly.token : null;
@@ -456,7 +473,7 @@ async function handleNotationChordChoice(selectedKey, btnElement, options = {}) 
   if (ex.chordAdvanceLock) return;
 
   if (state.exam?.active) {
-    handleExamNotationChordAnswer(ex, selectedKey, btnElement);
+    handleExamNotationTileAnswer(ex, selectedKey, btnElement);
     return;
   }
 
@@ -466,7 +483,7 @@ async function handleNotationChordChoice(selectedKey, btnElement, options = {}) 
   if (!isCorrect) {
     if (!isListenOnly) {
       resetExerciseStreakOnAttempt(ex);
-      noteNotationReviewAnswer(ex, target, false);
+      noteNotationReviewAnswer(ex, target, false, selectedKey);
     }
     ex.notationPanelState = "is-wrong";
     btnElement?.classList.add("btn-wrong");
@@ -477,6 +494,11 @@ async function handleNotationChordChoice(selectedKey, btnElement, options = {}) 
     if (document.getElementById("centralStageCard")) {
       setCentralStageMode("stage-wrong");
       updateStageMascot("thinking");
+      if (ex.isIntervalReading) {
+        document.getElementById("stageSubtext").textContent = tr("NOCH NICHT GANZ", "NOT QUITE");
+        showNotationIntervalMistake(ex, selectedKey);
+        return;
+      }
       const chosen = getNotationChordChoiceItem(selectedKey);
       const pickedSym = chosen?.symbol || selectedKey || "?";
       const sameRoot = Number(chosen?.rootPc) === Number(target.rootPc);
@@ -521,7 +543,8 @@ async function handleNotationChordChoice(selectedKey, btnElement, options = {}) 
   state.isPlaying = false;
   updatePlayButtonUI(false);
   if ((isListenOnly || shouldPlayCorrectAnswerAudio()) && !options.skipCorrectAudio) {
-    audioEngine.playStep(getNotationPlayNotes(target), 1.1, null, "interval");
+    if (ex.isIntervalReading) playNotationInterval(target.playNotes, target.melodic);
+    else audioEngine.playStep(getNotationPlayNotes(target), 1.1, null, "interval");
   }
 
   btnElement?.classList.remove("btn-wrong");
@@ -544,7 +567,8 @@ async function handleNotationChordChoice(selectedKey, btnElement, options = {}) 
 
   const stageSub = tr("RICHTIG GELESEN!", "READ CORRECTLY!");
   const stageMain = target.displayName;
-  const stageDesc = tf("{clef} • {ledger}", "{clef} • {ledger}", {
+  if (ex.isIntervalReading) announceForScreenReader(stageSub + " " + stageMain);
+  const stageDesc = ex.isIntervalReading ? target.ledgerDesc : tf("{clef} • {ledger}", "{clef} • {ledger}", {
     clef: getLocalizedNotationClefName(target.clefId),
     ledger: `${target.inversionDesc || target.ledgerDesc} • ${target.toneNames}`
   });
@@ -565,7 +589,7 @@ async function handleNotationChordChoice(selectedKey, btnElement, options = {}) 
     }
     ex.chordAdvanceLock = false;
     shiftAndAdvanceNotationQueue(ex, "correct", stageSub, stageMain, stageDesc, btnElement);
-  }, 260);
+  }, ex.isIntervalReading ? 750 : 260);
 }
 
 /**
@@ -582,7 +606,7 @@ function syncNotationMidiKeyboardVisibility(ex = state?.currentExercise) {
     state?.currentView === "exercise" &&
     ex &&
     isNotationStaffMode(ex.type) &&
-    !ex.isChordReading
+    !ex.isChordReading && !ex.isIntervalReading
   );
   const connected = typeof isMidiConnected === "function" && isMidiConnected();
   if (!isNotationKb || !connected) {
@@ -669,7 +693,7 @@ function handleNotationGrandMultiSolved(ex, options = {}) {
 
 async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
   const ex = state.currentExercise;
-  if (!ex || !isNotationMode(ex.type) || !ex.targetItem) return;
+  if (!ex || !isNotationMode(ex.type) || ex.isIntervalReading || !ex.targetItem) return;
   const capturedInputPoint = resolveInputPointFromOptions(options);
   const isListenOnly = Boolean(options.fromListenOnly && state.listenOnly?.active);
   const listenOnlyToken = isListenOnly ? state.listenOnly.token : null;
@@ -981,8 +1005,8 @@ function skipNotationNote() {
     skipNotationSymbol();
     return;
   }
-  if (!ex || !isNotationMode(ex.type) || state.exam?.active || !ex.targetItem) return;
-  cancelNotationChordAdvance(ex);
+  if (!ex || !isNotationMode(ex.type) || state.exam?.active || !ex.targetItem || (ex.isIntervalReading && ex.chordAdvanceLock)) return;
+  cancelNotationTileAdvance(ex);
   const target = ex.targetItem;
   stopPlayback();
   if (state.listenOnly?.active) {
@@ -992,7 +1016,10 @@ function skipNotationNote() {
   resetExerciseStreakOnAttempt(ex);
   noteNotationReviewAnswer(ex, target, false);
 
-  if (shouldPlayCorrectAnswerAudio()) {
+  if (shouldPlayCorrectAnswerAudio() && ex.isIntervalReading) {
+    prepareAudioNonBlocking();
+    playNotationInterval(target.playNotes, target.melodic);
+  } else if (shouldPlayCorrectAnswerAudio()) {
     ensureAudioReady().then(() => {
       if (state.currentView === "exercise" && state.currentExercise === ex && !state.exam?.active) {
         audioEngine.playStep(getNotationPlayNotes(target), target.isChord ? 1.0 : 0.72, null, "interval");
@@ -1023,7 +1050,7 @@ function revealNotationListenOnly(ex, token) {
   const target = ex.targetItem;
   state.listenOnly.phase = "reveal";
 
-  if (ex.isChordReading) {
+  if (ex.isChordReading || ex.isIntervalReading) {
     document.querySelectorAll("#degreeButtonsGrid .degree-btn").forEach(el => {
       el.classList.remove("btn-wrong");
       el.classList.toggle("btn-correct", el.dataset.choice === target.key);
@@ -1064,7 +1091,7 @@ function revealNotationListenOnly(ex, token) {
       "listen-advance",
       tr("NUR HÖREN • NOTENLESEN", "LISTEN ONLY • SIGHT-READ"),
       getLocalizedNotationClefName(ex.targetItem?.clefId || ex.baseClefId || "treble"),
-      ex.isChordReading
+      ex.isIntervalReading ? getNotationIntervalPrompt() : ex.isChordReading
         ? tr("Höre den Akkord & schau auf den ersten Akkord links…", "Hear the chord & read the leftmost chord…")
         : tr("Höre den Ton & schau auf die erste Note links…", "Hear the tone & read the leftmost note…"),
       null

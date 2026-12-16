@@ -1989,8 +1989,8 @@ function switchView(targetView, options = {}) {
   dismissModesRootHint(false);
   dismissCadenceKeyHint(false);
   cancelHumPause();
-  if (typeof cancelNotationChordAdvance === "function" && state.currentExercise?.isChordReading) {
-    cancelNotationChordAdvance(state.currentExercise);
+  if (typeof cancelNotationTileAdvance === "function" && (state.currentExercise?.isChordReading || state.currentExercise?.isIntervalReading)) {
+    cancelNotationTileAdvance(state.currentExercise);
   }
   state.currentView = targetView;
   if (prevView !== targetView && typeof notePracticeTimeActivity === "function") {
