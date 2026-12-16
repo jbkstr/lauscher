@@ -157,7 +157,7 @@ python3 scripts/check-project.py --no-tests # fast check for CSS/text-only edits
 | Chrome, Edge, Android WebView | 111+ | 105–110 |
 | Firefox | 121+ | – |
 
-The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mix()` declaration has a plain colour before it, and browsers without container queries get the `no-container-queries` class (set in `app.js`), which compacts the exercise stage via the `.fit-*` classes instead. Older browsers (e.g. iOS 15.0–15.3) are not supported: `:has()` is missing there, so some highlights and layout details break.
+The CSS relies on container queries, `color-mix()` and `:has()`. Every `color-mix()` declaration has a plain colour before it, and browsers without container queries get the `no-container-queries` class (set in `app.js`), which compacts the exercise stage via the `.fit-*` classes (and the warm-up stage via viewport-height media queries) instead. Older browsers (e.g. iOS 15.0–15.3) are not supported: `:has()` is missing there, so some highlights and layout details break.
 
 ---
 

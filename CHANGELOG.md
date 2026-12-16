@@ -10,6 +10,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Keyboard and screen reader support for exercise option pills, tabs and filters: pills announce whether their panel is open and Escape closes it, tabs in Knowledge, Fretboard, Keyboard and Mixer switch with the arrow keys, and filters and toggles announce the current choice. Individual beats and notes in rhythm and melody dictation can be replayed with Enter or Space.
 
 **Fixed**
+- With distance help switched on, the mini keyboard or fretboard on the exercise stage no longer overflows in flat landscape windows after the stage changes state. On browsers without container queries (Safari 15.4–15.x), the warm-up stage now compacts in landscape instead of overflowing.
 - The interval reading question now fits on narrow phone screens without being cut off.
 
 ## 0.49.0-beta (Build 67) – 2026-12-16

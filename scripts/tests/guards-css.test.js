@@ -13,23 +13,20 @@ const cssLib = require("./lib/css.js");
 // ── Allowlists ────────────────────────────────────────────────────────────────────────────────────────────────
 // color-mix() ohne vorherige Rückfallfarbe. Schlüssel: Selektor (erste Zeile) + Eigenschaft. Ohne color-mix-Unterstützung
 // (Safari < 16.2, Chrome < 111) fällt hier nur ein zarter Rahmen/Hintergrund weg; Text bleibt lesbar.
-const COLOR_MIX_FALLBACK_ALLOWLIST = new Map([
-  // Ohne color-mix verwirft der Browser die ganze Deklaration und nimmt den Wert der allgemeineren Regel – hier jeweils
-  // ein neutraler Rahmen, eine fehlende Hover-Tönung oder eine fehlende Haarlinie. Funktion & Lesbarkeit bleiben erhalten.
-  [".category-nav-card.is-focus-match.card-accent-sage|border-color", "Bestand: Fokus-Rahmen; ohne color-mix bleibt der normale Kartenrahmen"],
-  [".category-nav-card.is-focus-match.card-accent-peach|border-color", "Bestand: Fokus-Rahmen; ohne color-mix bleibt der normale Kartenrahmen"],
-  [".category-nav-card.is-focus-match.card-accent-lilac|border-color", "Bestand: Fokus-Rahmen; ohne color-mix bleibt der normale Kartenrahmen"],
-  [".legal-doc th|border-block-color", "Bestand: Haarlinie in Rechtstext-Tabellen, rein dekorativ"],
-  [".legal-doc th|border-inline-color", "Bestand: Haarlinie in Rechtstext-Tabellen, rein dekorativ"],
-  ["#accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover|background", "Bestand: Hover-Tönung (nur Maus), Grundfläche der Marke bleibt"],
-  ["#accountSheetBackdrop .multi-selected-remove|background", "Bestand: zarte Fläche hinter dem ×, Symbol bleibt sichtbar"],
-  ["#accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover .multi-selected-remove|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#settingsBackdrop .settings-row-btn:not(:disabled):hover|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#settingsBackdrop .theme-preview-item.settings-theme-card.active|border-color", "Bestand: Aktiv-Rahmen; aktive Kachel trägt zusätzlich „Aktiv“-Text"],
-  [":is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-card:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#viewExamSetup .exam-level-row:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#accountSheetBackdrop .exam-history-row:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#accountSheetBackdrop .practice-day-row:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
+const COLOR_MIX_FALLBACK_ALLOWLIST = new Map([]);
+
+// @container exstage ohne wörtliche Entsprechung: Jede Bühnenart braucht einen Rückfall für Browser ohne Container
+// Queries (Safari 15.4–15.x, app.js setzt :root.no-container-queries) – oder einen Grund, warum keiner nötig ist.
+// Prüfen mit runLauscherSmoke({ emulateNoContainerQueries: true }) (scripts/browser-smoke.js). Gruppen nach dem
+// ersten Selektor des Blocks (classifyExstageBlock); eine neue Bühnenart lässt den Test scheitern.
+const NO_CONTAINER_QUERY_FALLBACKS = new Map([
+  ["standard", "Rückfall: :root.no-container-queries #viewExercise.fit-1 … fit-4 .central-stage (Ende der Übungs-Verdichtung)"],
+  ["coach", "Rückfall: :root.no-container-queries #viewExercise.fit-2/3 … Tutorial-Coach (Abschnitt „Tutorial-Coach“)"],
+  ["theme", "Analog-Studio mit eigenem Rückfall; Mitternacht-Signatur ist reine Deko ohne Einfluss auf die Höhe"],
+  ["sing", "kein eigener Rückfall: die .fit-Stufen fangen die Höhe ab (Smoke ohne Container Queries 231/231 grün, 16.12.); es fehlt nur die feinere Verdichtung (kleinerer Sticker, gekürzte Beschreibung)"],
+  ["soundstage", "kein eigener Rückfall: die .fit-Stufen fangen die Höhe ab (Smoke ohne Container Queries grün, 16.12.)"],
+  ["interval-visual", "kein eigener Rückfall: die .fit-Stufen fangen die Höhe ab (Smoke ohne Container Queries mit Abstandshilfe grün, 16.12.)"],
+  ["warmup", "Rückfall über die Fensterhöhe (#viewWarmup hat keine .fit-Stufen): @media (max-height: 395px / 331px) im Querformat-Block"],
 ]);
 
 // Schriftangaben in JS/HTML ohne Lauscher-Schrift. Schlüssel: Datei|Zeileninhalt-Ausschnitt.
@@ -146,6 +143,41 @@ module.exports = (t) => {
     assert.deepStrictEqual(bad, [], `Schriftangaben ohne Lauscher-Schrift:\n  ${bad.join("\n  ")}`);
     const stale = FONT_FAMILY_JS_ALLOWLIST.filter(a => !usedAllow.has(a));
     assert.deepStrictEqual(stale.map(a => a.file + " " + a.match), [], "Veraltete Einträge in FONT_FAMILY_JS_ALLOWLIST – bitte entfernen");
+  });
+
+  t.test("@container exstage: jede Bühnenart hat einen Rückfall ohne Container Queries (oder einen Grund)", { tier: "fast", isolate: false }, () => {
+    const stripNot = (sel) => sel.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, "");
+    const classifyExstageBlock = (sel) => {
+      const s = stripNot(sel);
+      if (/data-theme=/.test(s)) return "theme";
+      if (/coach|scaffold|lupe/.test(s)) return "coach";
+      if (/#viewWarmup|warmup-/.test(s) && !/#viewExercise/.test(s)) return "warmup";
+      if (/is-sing-match|sing-trace/.test(s)) return "sing";
+      if (/is-soundstage|\.ss-/.test(s)) return "soundstage";
+      if (/has-interval-visual|interval-visual/.test(s)) return "interval-visual";
+      if (/central-stage|#centralStageCard|stage-/.test(s)) return "standard";
+      return null;
+    };
+    const unknown = [];
+    const used = new Set();
+    let blocks = 0;
+    cssLib.walk(tree(), (node) => {
+      if (node.type !== "at" || node.name !== "container" || !/^exstage\b/.test(node.prelude)) return;
+      blocks++;
+      let first = null;
+      cssLib.walk(node, (n) => { if (!first && n.type === "rule") first = n.selectors[0]; });
+      const group = first ? classifyExstageBlock(first) : null;
+      if (!group || !NO_CONTAINER_QUERY_FALLBACKS.has(group)) unknown.push(`styles.css:${node.line} @container ${node.prelude} – ${first || "(leer)"} → ${group || "unbekannte Bühnenart"}`);
+      else used.add(group);
+    });
+    assert.ok(blocks >= 30, `nur ${blocks} @container-exstage-Blöcke gefunden`);
+    assert.deepStrictEqual(unknown, [], "Neue Bühnenart mit @container exstage: Rückfall unter :root.no-container-queries anlegen (bzw. Grund) und in NO_CONTAINER_QUERY_FALLBACKS eintragen");
+    const stale = [...NO_CONTAINER_QUERY_FALLBACKS.keys()].filter(k => !used.has(k));
+    assert.deepStrictEqual(stale, [], "Veraltete Gruppen in NO_CONTAINER_QUERY_FALLBACKS");
+    // Die Einsing-Rückfälle hängen an der Fensterhöhe – ohne sie läuft die Bühne im Querformat über (gemessen 16.12.)
+    const css = cssText;
+    assert.ok(/@media \(max-height: 395px\)[\s\S]{0,400}:where\(:root\.no-container-queries\) #viewWarmup/.test(css), "Einsing-Rückfall (Bühne ≤ 300 px) fehlt");
+    assert.ok(/@media \(max-height: 331px\)[\s\S]{0,400}:where\(:root\.no-container-queries\) #viewWarmup/.test(css), "Einsing-Rückfall (Bühne ≤ 236 px) fehlt");
   });
 
   t.test("color-mix() hat eine einfache Rückfallfarbe (Bestand in Allowlist)", { tier: "fast", isolate: false }, () => {

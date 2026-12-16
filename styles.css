@@ -9270,14 +9270,17 @@ body,
 
 /* Markierung passender Übungskacheln für gewählte Trainings-Schwerpunkte (Akzent-Punkt + Hauch-Rahmen) */
 .category-nav-card.is-focus-match.card-accent-sage {
+  border-color: var(--sage);
   border-color: color-mix(in srgb, var(--sage-strong) 24%, var(--border-soft));
 }
 
 .category-nav-card.is-focus-match.card-accent-peach {
+  border-color: var(--peach);
   border-color: color-mix(in srgb, var(--peach-strong) 24%, var(--border-soft));
 }
 
 .category-nav-card.is-focus-match.card-accent-lilac {
+  border-color: var(--lilac);
   border-color: color-mix(in srgb, var(--lilac-strong) 24%, var(--border-soft));
 }
 
@@ -15784,7 +15787,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .legal-doc td {
   padding: 0.4rem 0.45rem;
   border: 1px solid var(--border-soft);
+  border-block-color: var(--border-soft);
   border-block-color: color-mix(in srgb, var(--raccoon-dark) 13%, transparent);
+  border-inline-color: var(--border-soft);
   border-inline-color: color-mix(in srgb, var(--raccoon-dark) 7.5%, transparent);
   text-align: start;
   vertical-align: top;
@@ -27259,6 +27264,59 @@ html.is-pinch-zoomed .view-container {
     }
   }
 
+  /* Ohne Container Queries (Safari 15.4–15.x): wie @container exstage (max-height: 300px). #viewWarmup hat keine
+     .fit-Stufen; die Bühne ist hier etwa Fensterhöhe − 95 px, daher dieselbe Grenze über die Fensterhöhe. */
+  @media (max-height: 395px) {
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-card {
+      gap: 0.18rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.8;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-legend-hint {
+      display: none;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-legend-chip {
+      font-size: 0.64rem;
+      padding: 0.12rem 0.38rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-siren-svg {
+      max-height: 54px;
+    }
+    :where(:root.no-container-queries) #viewWarmup #warmupStageCard > .stage-mascot {
+      --stage-sticker-edge-w: 1.5px;
+      --stage-sticker-shadow-y: 1.8px;
+      --stage-sticker-shadow-blur: 2.2px;
+      width: 44px;
+      height: 44px;
+      top: 0.24rem;
+      inset-inline-start: 0.34rem;
+    }
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
+      padding-inline: 3rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-step-title {
+      font-size: 0.86rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-syllable-main {
+      font-size: 1.18rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-pattern-degrees,
+    :where(:root.no-container-queries) #viewWarmup .warmup-key-pill {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.46rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-hint {
+      font-size: 0.68rem;
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
   @container exstage (max-height: 236px) {
     #viewWarmup #warmupStageCard > .stage-mascot,
     #viewWarmup .warmup-stage-card .stage-sub {
@@ -27275,6 +27333,28 @@ html.is-pinch-zoomed .view-container {
       max-height: 44px;
     }
     #viewWarmup .warmup-stage-hint {
+      -webkit-line-clamp: 2;
+    }
+  }
+
+  /* Ohne Container Queries (Safari 15.4–15.x): wie @container exstage (max-height: 236px). #viewWarmup hat keine
+     .fit-Stufen; die Bühne ist hier etwa Fensterhöhe − 95 px, daher dieselbe Grenze über die Fensterhöhe. */
+  @media (max-height: 331px) {
+    :where(:root.no-container-queries) #viewWarmup #warmupStageCard > .stage-mascot,
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-card .stage-sub {
+      display: none;
+    }
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title,
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-syllable-main {
+      padding-inline: 0;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.66;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-siren-svg {
+      max-height: 44px;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-hint {
       -webkit-line-clamp: 2;
     }
   }
@@ -32139,6 +32219,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover {
+    background: var(--sage);
     background: color-mix(in srgb, var(--sage-soft) 72%, var(--sage) 28%);
   }
 }
@@ -32164,6 +32245,7 @@ button.account-row:focus-visible {
   width: 18px;
   height: 18px;
   border-radius: 50%;
+  background: var(--sage);
   background: color-mix(in srgb, var(--sage-strong) 14%, transparent);
   color: currentColor;
   display: inline-grid;
@@ -32180,6 +32262,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover .multi-selected-remove {
+    background: var(--sage);
     background: color-mix(in srgb, var(--sage-strong) 24%, transparent);
   }
 }
@@ -32451,6 +32534,7 @@ button.account-row:focus-visible {
 @media (hover: hover) {
   #settingsBackdrop .settings-row-btn:not(:disabled):hover,
   #settingsBackdrop .settings-switch-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
   }
 }
@@ -32777,6 +32861,7 @@ button.account-row:focus-visible {
 #settingsBackdrop .theme-preview-item.settings-theme-card.active,
 #settingsBackdrop .theme-preview-item.settings-theme-card.is-bonus-theme.active[data-theme-choice] {
   background: var(--sage-soft);
+  border-color: var(--sage-strong);
   border-color: color-mix(in srgb, var(--sage-strong) 40%, transparent);
 }
 
@@ -33087,6 +33172,7 @@ button.account-row:focus-visible {
   :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-card:hover,
   :is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn:hover,
   :is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
     transform: none;
     box-shadow: none;
@@ -37826,6 +37912,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #viewExamSetup .exam-level-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
   }
 }
@@ -38336,6 +38423,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #accountSheetBackdrop .exam-history-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
     border-color: var(--border-soft);
     transform: none;
@@ -38741,6 +38829,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #accountSheetBackdrop .practice-day-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
   }
 }
