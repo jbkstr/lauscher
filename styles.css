@@ -1283,28 +1283,6 @@ input, textarea, select, [contenteditable="true"] {
   transform: scale(0.95);
 }
 
-/* Master Volume Popover */
-.master-vol-wrap {
-  position: relative;
-}
-
-.master-vol-popover {
-  position: absolute;
-  top: 46px;
-  inset-inline-end: -24px;
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  padding: 0.45rem 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  box-shadow: var(--shadow-float);
-  z-index: 90;
-  width: 220px;
-  max-width: calc(100vw - 24px);
-}
-
 .mute-btn {
   background-color: var(--sage-soft);
   color: var(--sage-strong);
@@ -1320,12 +1298,6 @@ input, textarea, select, [contenteditable="true"] {
   background-color: #FDE8E8;
   color: var(--status-err-text);
   border-color: rgba(217, 107, 107, 0.3);
-}
-
-.master-vol-popover input[type="range"] {
-  flex: 1;
-  min-width: 0;
-  accent-color: var(--raccoon-dark);
 }
 
 .vol-percent {
@@ -10122,6 +10094,21 @@ body,
 .module-badge.module-badge-btn:focus-visible {
   outline: 2px solid var(--sage-strong);
   outline-offset: 2px;
+}
+
+/* Einzeln anhörbare Rhythmus-Schläge & Melodie-Töne (Tastatur) */
+.bar-card[role="button"]:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+.melody-staff-note[role="button"]:focus-visible {
+  outline: none;
+}
+
+.melody-staff-note[role="button"]:focus-visible .melody-staff-hit {
+  stroke: var(--sage-strong);
+  stroke-width: 2;
 }
 
 .module-badge.module-badge-btn.is-root-hint-pulse,
@@ -24332,7 +24319,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 /* Analog-Studio: Studio-Fader-Akzent für Regler */
-:root[data-theme="analogstudio"] :is(#settingsBackdrop .settings-slider-row, #mixerBackdrop, #viewExercise .drone-mix-control, .master-vol-popover, .tempo-control-row, .rw-tempo) input[type="range"] {
+:root[data-theme="analogstudio"] :is(#settingsBackdrop .settings-slider-row, #mixerBackdrop, #viewExercise .drone-mix-control, .tempo-control-row, .rw-tempo) input[type="range"] {
   accent-color: var(--studio-signal);
 }
 

@@ -1908,15 +1908,21 @@ function renderProfileAccountView(options = {}) {
   }
 
   document.querySelectorAll("[data-notation]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.notation === p.notation);
+    const active = btn.dataset.notation === p.notation;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
   document.querySelectorAll("[data-interval-notation]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.intervalNotation === (p.intervalNotation === "intl" ? "intl" : "de"));
+    const active = btn.dataset.intervalNotation === (p.intervalNotation === "intl" ? "intl" : "de");
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
   if (typeof syncIntervalHelpSettingsUI === "function") syncIntervalHelpSettingsUI();
   if (typeof syncExerciseHintsSettingsUI === "function") syncExerciseHintsSettingsUI();
   document.querySelectorAll("[data-solfege-labels]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.solfegeLabels === p.solfegeLabels);
+    const active = btn.dataset.solfegeLabels === p.solfegeLabels;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
   syncLanguageControls(state.settings.language);
 

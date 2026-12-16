@@ -5822,10 +5822,7 @@ runTest("Willkommens-Assistent: Sprach-Mottos in eigener Sprache & Lernpfad-Ausw
 suite("exercise-ui");
 runTest("UI: Auswahlfenster tragen die Akzentfarbe ihrer Pille (pop-accent-* = chip-*)", () => {
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  const nav = fs.readFileSync(path.join(ROOT, "js/navigation.js"), "utf8");
-  const listMatch = nav.match(/function closeTransientPopovers\(\) \{\s*\[([\s\S]*?)\]\.forEach/);
-  assert.ok(listMatch, "closeTransientPopovers-Liste nicht gefunden");
-  const pairs = [...listMatch[1].matchAll(/\["([A-Za-z]+)", "([A-Za-z]+)"\]/g)].map(m => [m[1], m[2]]);
+  const pairs = getLex("PILL_POPOVER_PAIRS").map(p => [...p]);
   assert.ok(pairs.length >= 10, "zu wenige Pillen-Fenster gefunden");
   const classOf = (id) => {
     const m = html.match(new RegExp(`id="${id}"[^>]*class="([^"]+)"`)) || html.match(new RegExp(`class="([^"]+)"[^>]*id="${id}"`));

@@ -1263,6 +1263,9 @@ document.addEventListener("DOMContentLoaded", () => {
       toggleModesRootPopover(e);
     }
   });
+  // aria-expanded/aria-controls der Pillen folgen ihren Fenstern; echte Reiter-Leisten mit Pfeiltasten
+  initPillPopoverA11y();
+  initRovingTablists();
 
   document.addEventListener("click", (e) => {
     closeAllInlinePopovers(singAlongHint);
@@ -1690,6 +1693,12 @@ document.addEventListener("DOMContentLoaded", () => {
     const tutorialOpen = typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive();
     if (e.key === "Escape" && tutorialOpen && !getOpenModalName()) {
       dismissExerciseTutorialByUser();
+      return;
+    }
+    // Escape schließt zuerst offene Pillen-Fenster & Dropdowns (auch innerhalb von Fenstern), Fokus zurück auf die Pille
+    if (e.key === "Escape" && !e.defaultPrevented && typeof hasOpenTransientPopover === "function" && hasOpenTransientPopover()) {
+      e.preventDefault();
+      closeTransientPopoversFromKeyboard();
       return;
     }
     // Escape schließt das Prüfungs-Abbruch-Banner wie „Weiterprüfen“ (Fokus zurück zum Auslöser)

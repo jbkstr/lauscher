@@ -7,6 +7,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Improved**
 - Custom themes keep text readable automatically. Secondary, status and accent text that would be too faint on your colors is darkened or lightened just enough, while fills keep the colors you picked. Button text now picks black or white by real contrast, and the color designer shows how readable your main, secondary and status text is.
 - The "cancel exam" prompt is announced by screen readers, moves keyboard focus to "Continue exam" and returns it when closed. Escape closes it. Tutorial steps now read only the new text instead of the whole card.
+- Keyboard and screen reader support for exercise option pills, tabs and filters: pills announce whether their panel is open and Escape closes it, tabs in Knowledge, Fretboard, Keyboard and Mixer switch with the arrow keys, and filters and toggles announce the current choice. Individual beats and notes in rhythm and melody dictation can be replayed with Enter or Space.
 
 **Fixed**
 - The interval reading question now fits on narrow phone screens without being cut off.

@@ -950,12 +950,12 @@
       <div id="knowledgeSearchResults" class="knowledge-search-results hidden" aria-live="polite"></div>
 
       <div class="knowledge-tabs" id="knowledgeTabsRow" role="tablist" aria-label="Wissensbereiche" data-i18n-aria="knowledge.tabsAria">
-        <button class="knowledge-tab-btn active" id="ktabTheoryBtn" data-ktab="theory" role="tab" aria-selected="true" data-i18n="knowledge.tabTheory">Theorie</button>
-        <button class="knowledge-tab-btn" id="ktabArticlesBtn" data-ktab="articles" role="tab" aria-selected="false" data-i18n="knowledge.tabArticles">Artikel</button>
-        <button class="knowledge-tab-btn" id="ktabInstrumentsBtn" data-ktab="instruments" role="tab" aria-selected="false" data-i18n="knowledge.tabInstruments">Instrumente</button>
+        <button class="knowledge-tab-btn active" id="ktabTheoryBtn" data-ktab="theory" role="tab" aria-controls="knowledgeTabTheory" aria-selected="true" data-i18n="knowledge.tabTheory">Theorie</button>
+        <button class="knowledge-tab-btn" id="ktabArticlesBtn" data-ktab="articles" role="tab" aria-controls="knowledgeTabArticles" aria-selected="false" data-i18n="knowledge.tabArticles">Artikel</button>
+        <button class="knowledge-tab-btn" id="ktabInstrumentsBtn" data-ktab="instruments" role="tab" aria-controls="knowledgeTabInstruments" aria-selected="false" data-i18n="knowledge.tabInstruments">Instrumente</button>
       </div>
 
-      <div id="knowledgeTabTheory">
+      <div id="knowledgeTabTheory" role="tabpanel" aria-labelledby="ktabTheoryBtn">
         <!-- 1. Töne & Tonarten -->
         <section class="k-hub-section">
           <div class="k-sec-head">
@@ -1237,14 +1237,14 @@
         </section>
       </div>
 
-      <div id="knowledgeTabArticles" class="hidden">
+      <div id="knowledgeTabArticles" class="hidden" role="tabpanel" aria-labelledby="ktabArticlesBtn">
         <p class="k-tab-intro" data-i18n="knowledge.articlesIntro">Vertiefende Hintergründe zu Geschichte, Psychologie, Gehirn und Improvisation – mit direkten Hörbeispielen.</p>
 
         <!-- Thematisch gruppierte Artikel-Liste (wird aus knowledge.js befüllt) -->
         <div id="articlesNavList" class="k-articles-sections"></div>
       </div>
 
-      <div id="knowledgeTabInstruments" class="hidden">
+      <div id="knowledgeTabInstruments" class="hidden" role="tabpanel" aria-labelledby="ktabInstrumentsBtn">
         <p class="k-tab-intro" data-i18n="knowledge.instIntro">Entdecke, wie Instrumente physikalisch klingen, welche Tonumfänge und Spielweisen sie prägen – von der Violine bis zum Synthesizer.</p>
 
         <!-- 1. Instrumentenfamilien -->
@@ -1590,11 +1590,11 @@
           <div class="module-header-left">
             <span id="moduleTitleText" class="module-title">Kadenz (Takt 1–4)</span>
             <div class="module-inline-controls">
-              <button id="moduleKeyBtn" class="module-chip-btn chip-sage hidden" title="Tonart-Modus wählen" data-i18n-title="ex.keyBtnTitle">C-Dur</button>
-              <button id="moduleNotationKeyBtn" type="button" class="module-chip-btn chip-sage hidden" title="Tonart &amp; Generalvorzeichen fürs Notenlesen wählen" data-i18n-title="ex.notationKeyBtnTitle">Ohne (C-Dur)</button>
-              <button id="moduleNotationPaceBtn" type="button" class="module-chip-btn chip-lilac hidden" title="Tempo für den Nur-Hören-Modus wählen" data-i18n-title="ex.notationPaceBtnTitle">Tempo: Mittel</button>
-              <button id="moduleTimeSigBtn" class="module-chip-btn chip-peach hidden" title="Taktart wählen" data-i18n-title="ex.timeSigBtnTitle">4/4</button>
-              <button id="modesPadBtn" class="module-chip-btn chip-sage hidden" type="button" aria-pressed="false">Grundton-Fläche: Aus</button>
+              <button id="moduleKeyBtn" class="module-chip-btn chip-sage hidden" title="Tonart-Modus wählen" data-i18n-title="ex.keyBtnTitle" aria-controls="inlineKeyPopover" aria-expanded="false">C-Dur</button>
+              <button id="moduleNotationKeyBtn" type="button" class="module-chip-btn chip-sage hidden" title="Tonart &amp; Generalvorzeichen fürs Notenlesen wählen" data-i18n-title="ex.notationKeyBtnTitle" aria-controls="inlineNotationKeyPopover" aria-expanded="false">Ohne (C-Dur)</button>
+              <button id="moduleNotationPaceBtn" type="button" class="module-chip-btn chip-lilac hidden" title="Tempo für den Nur-Hören-Modus wählen" data-i18n-title="ex.notationPaceBtnTitle" aria-controls="inlineNotationPacePopover" aria-expanded="false">Tempo: Mittel</button>
+              <button id="moduleTimeSigBtn" class="module-chip-btn chip-peach hidden" title="Taktart wählen" data-i18n-title="ex.timeSigBtnTitle" aria-controls="inlineTimeSigPopover" aria-expanded="false">4/4</button>
+              <button id="modesPadBtn" class="module-chip-btn chip-sage hidden" type="button" aria-controls="inlineModesPadPopover" aria-expanded="false">Grundton-Fläche: Aus</button>
             <button id="melodyPulseBtn" class="module-chip-btn chip-sage hidden" type="button" title="Metrum-Puls während der Melodie ein-/ausschalten" data-i18n-title="ex.melodyPulseTitle">Puls: An</button>
               <button id="singAlongChipBtn" type="button" class="module-chip-btn chip-sage hidden" aria-expanded="false" aria-controls="singAlongHint">Mitsingen</button>
               <button id="intervalHelpChipBtn" type="button" class="module-chip-btn chip-peach hidden" aria-expanded="false" aria-controls="inlineIntervalHelpPopover" title="Abstandshilfe (Halbtöne, Klaviertasten oder Gitarrenbünde)" data-i18n-title="ex.intervalHelpTitle">Hilfe: Aus</button>
@@ -1603,7 +1603,7 @@
               <button id="singDirChipBtn" type="button" class="module-chip-btn chip-peach hidden">↗</button>
               <button id="midiDirChipBtn" type="button" class="module-chip-btn chip-peach hidden">↗</button>
               <button id="exerciseMidiChipBtn" type="button" class="module-chip-btn chip-lilac midi-status-chip hidden" aria-expanded="false" aria-controls="inlineMidiPopover">MIDI</button>
-              <button id="moduleBpmBtn" class="module-chip-btn chip-lilac" title="Tempo-Schieberegler öffnen" data-i18n-title="ex.bpmBtnTitle">90 BPM</button>
+              <button id="moduleBpmBtn" class="module-chip-btn chip-lilac" title="Tempo-Schieberegler öffnen" data-i18n-title="ex.bpmBtnTitle" aria-controls="inlineBpmPopover" aria-expanded="false">90 BPM</button>
             </div>
           </div>
           <span id="targetBarBadge" class="module-badge">Ziel: Takt 4</span>
@@ -1854,9 +1854,9 @@
           <div class="module-header-left">
             <span id="warmupTitleText" class="module-title" data-i18n="warmup.defaultTitle">5-Minuten Einsingen</span>
             <div class="module-inline-controls">
-              <button id="warmupVoiceBtn" class="module-chip-btn chip-sage" type="button" title="Tonumfang wählen" data-i18n-title="warmup.voiceBtnTitle">Chor-Mitte</button>
-              <button id="warmupSoundBtn" class="module-chip-btn chip-peach" type="button" title="Begleitklang wählen" data-i18n-title="warmup.soundBtnTitle">Klavier + Stimme</button>
-              <button id="warmupBpmBtn" class="module-chip-btn chip-lilac" type="button" title="Tempo-Schieberegler öffnen" data-i18n-title="ex.bpmBtnTitle">80 BPM</button>
+              <button id="warmupVoiceBtn" class="module-chip-btn chip-sage" type="button" title="Tonumfang wählen" data-i18n-title="warmup.voiceBtnTitle" aria-controls="warmupVoicePopover" aria-expanded="false">Chor-Mitte</button>
+              <button id="warmupSoundBtn" class="module-chip-btn chip-peach" type="button" title="Begleitklang wählen" data-i18n-title="warmup.soundBtnTitle" aria-controls="warmupSoundPopover" aria-expanded="false">Klavier + Stimme</button>
+              <button id="warmupBpmBtn" class="module-chip-btn chip-lilac" type="button" title="Tempo-Schieberegler öffnen" data-i18n-title="ex.bpmBtnTitle" aria-controls="warmupBpmPopover" aria-expanded="false">80 BPM</button>
             </div>
           </div>
           <span id="warmupRemainingBadge" class="module-badge">05:00</span>
@@ -2275,9 +2275,9 @@
 
       <!-- 3-Wege Modus-Umschalter: Akkorde | Akkord finden | Tonleitern -->
       <div class="knowledge-tabs fb-mode-tabs" role="tablist" aria-label="Griffbrett-Bereiche" data-i18n-aria="fb.tabsAria">
-        <button id="fbTabChordsBtn" type="button" class="knowledge-tab-btn active" role="tab" aria-selected="true" data-fb-tab="chords" data-i18n="fb.tabChords">Akkorde</button>
-        <button id="fbTabReverseBtn" type="button" class="knowledge-tab-btn" role="tab" aria-selected="false" data-fb-tab="reverse" data-i18n="fb.tabReverse">Akkord finden</button>
-        <button id="fbTabScalesBtn" type="button" class="knowledge-tab-btn" role="tab" aria-selected="false" data-fb-tab="scales" data-i18n="fb.tabScales">Tonleitern</button>
+        <button id="fbTabChordsBtn" type="button" class="knowledge-tab-btn active" role="tab" aria-controls="fbChordParamsCard" aria-selected="true" data-fb-tab="chords" data-i18n="fb.tabChords">Akkorde</button>
+        <button id="fbTabReverseBtn" type="button" class="knowledge-tab-btn" role="tab" aria-controls="fbReverseParamsCard" aria-selected="false" data-fb-tab="reverse" data-i18n="fb.tabReverse">Akkord finden</button>
+        <button id="fbTabScalesBtn" type="button" class="knowledge-tab-btn" role="tab" aria-controls="fbScaleParamsCard" aria-selected="false" data-fb-tab="scales" data-i18n="fb.tabScales">Tonleitern</button>
       </div>
 
       <!-- 1. Live-Ergebnis & Aktions-Bühne -->
@@ -2348,7 +2348,7 @@
       </section>
 
       <!-- 3a. Parameter-Karte für AKKORDE -->
-      <section id="fbChordParamsCard" class="module-card fb-params-card">
+      <section id="fbChordParamsCard" class="module-card fb-params-card" role="tabpanel" aria-labelledby="fbTabChordsBtn">
         <div class="fb-param-block">
           <div class="fb-param-head">
             <span class="fb-param-label" data-i18n="fb.rootLabel">Grundton</span>
@@ -2372,7 +2372,7 @@
       </section>
 
       <!-- 3b. Parameter-Karte für UMKEHRSUCHE (Stimmung + Legende) -->
-      <section id="fbReverseParamsCard" class="module-card fb-params-card hidden">
+      <section id="fbReverseParamsCard" class="module-card fb-params-card hidden" role="tabpanel" aria-labelledby="fbTabReverseBtn">
         <div class="fb-param-head">
           <div>
             <h3 class="freeplay-section-title" data-i18n="fb.reverseCardTitle">Eigene Griffe entschlüsseln</h3>
@@ -2391,7 +2391,7 @@
       </section>
 
       <!-- 3c. Parameter-Karte für TONLEITERN & LAGEN (Scales) -->
-      <section id="fbScaleParamsCard" class="module-card fb-params-card hidden">
+      <section id="fbScaleParamsCard" class="module-card fb-params-card hidden" role="tabpanel" aria-labelledby="fbTabScalesBtn">
         <div class="fb-param-block">
           <div class="fb-param-head">
             <span class="fb-param-label" data-i18n="fb.scaleRootLabel">Grundton der Tonleiter</span>
@@ -2586,9 +2586,9 @@
 
       <!-- 3-Wege Modus-Umschalter wie im Griffbrett: Akkorde | Akkord finden | Tonleitern -->
       <div class="knowledge-tabs fb-mode-tabs" role="tablist" aria-label="Klaviatur-Bereiche" data-i18n-aria="pg.tabsAria">
-        <button type="button" class="knowledge-tab-btn active" role="tab" aria-selected="true" data-pg-tab="chords" data-i18n="fb.tabChords">Akkorde</button>
-        <button type="button" class="knowledge-tab-btn" role="tab" aria-selected="false" data-pg-tab="reverse" data-i18n="fb.tabReverse">Akkord finden</button>
-        <button type="button" class="knowledge-tab-btn" role="tab" aria-selected="false" data-pg-tab="scales" data-i18n="fb.tabScales">Tonleitern</button>
+        <button id="pgTabChordsBtn" type="button" class="knowledge-tab-btn active" role="tab" aria-selected="true" aria-controls="pgChordParamsCard" data-pg-tab="chords" data-i18n="fb.tabChords">Akkorde</button>
+        <button id="pgTabReverseBtn" type="button" class="knowledge-tab-btn" role="tab" aria-selected="false" aria-controls="pgReverseParamsCard" data-pg-tab="reverse" data-i18n="fb.tabReverse">Akkord finden</button>
+        <button id="pgTabScalesBtn" type="button" class="knowledge-tab-btn" role="tab" aria-selected="false" aria-controls="pgScaleParamsCard" data-pg-tab="scales" data-i18n="fb.tabScales">Tonleitern</button>
       </div>
 
       <!-- 1. Ergebnis- & Aktions-Bühne -->
@@ -2645,7 +2645,7 @@
       </section>
 
       <!-- 3a. Parameter: Akkorde -->
-      <section id="pgChordParamsCard" class="module-card fb-params-card">
+      <section id="pgChordParamsCard" class="module-card fb-params-card" role="tabpanel" aria-labelledby="pgTabChordsBtn">
         <div class="fb-param-block">
           <span class="fb-param-label" data-i18n="fb.rootLabel">Grundton</span>
           <div id="pgChordRootGrid" class="fb-root-grid" role="radiogroup" aria-label="Grundton" data-i18n-aria="fb.rootLabel"></div>
@@ -2661,7 +2661,7 @@
       </section>
 
       <!-- 3b. Parameter: Akkord finden -->
-      <section id="pgReverseParamsCard" class="module-card fb-params-card hidden">
+      <section id="pgReverseParamsCard" class="module-card fb-params-card hidden" role="tabpanel" aria-labelledby="pgTabReverseBtn">
         <div>
           <h3 class="freeplay-section-title" data-i18n="pg.reverseCardTitle">Eigene Akkorde entschlüsseln</h3>
           <p class="freeplay-section-sub" data-i18n="pg.reverseCardSub">Greife bis zu 7 Töne auf der Klaviatur – Akkord, Umkehrung und Basston erscheinen oben live. Nochmal tippen nimmt einen Ton weg.</p>
@@ -2673,7 +2673,7 @@
       </section>
 
       <!-- 3c. Parameter: Tonleitern & Modi -->
-      <section id="pgScaleParamsCard" class="module-card fb-params-card hidden">
+      <section id="pgScaleParamsCard" class="module-card fb-params-card hidden" role="tabpanel" aria-labelledby="pgTabScalesBtn">
         <div class="fb-param-block">
           <span class="fb-param-label" data-i18n="fb.scaleRootLabel">Grundton der Tonleiter</span>
           <div id="pgScaleRootGrid" class="fb-root-grid" role="radiogroup" aria-label="Grundton der Tonleiter" data-i18n-aria="fb.scaleRootLabel"></div>
@@ -2801,11 +2801,11 @@
         </div>
 
         <div id="mixerModeTabs" class="mixer-tabs" role="tablist" aria-label="Mixer-Ansicht" data-i18n-aria="mixer.tabsAria">
-          <button id="mixerTabLevelsBtn" type="button" class="mixer-tab-btn active" data-mixer-tab="levels" role="tab" aria-selected="true" data-i18n="mixer.tabLevels">Lautstärken</button>
-          <button id="mixerTabReverbBtn" type="button" class="mixer-tab-btn" data-mixer-tab="reverb" role="tab" aria-selected="false" data-i18n="mixer.tabReverb">Klang &amp; Hall</button>
+          <button id="mixerTabLevelsBtn" type="button" class="mixer-tab-btn active" data-mixer-tab="levels" role="tab" aria-controls="mixerTabLevels" aria-selected="true" data-i18n="mixer.tabLevels">Lautstärken</button>
+          <button id="mixerTabReverbBtn" type="button" class="mixer-tab-btn" data-mixer-tab="reverb" role="tab" aria-controls="mixerTabReverb" aria-selected="false" data-i18n="mixer.tabReverb">Klang &amp; Hall</button>
         </div>
 
-        <div id="mixerTabLevels" class="mixer-tab-panel" role="tabpanel">
+        <div id="mixerTabLevels" class="mixer-tab-panel" role="tabpanel" aria-labelledby="mixerTabLevelsBtn">
           <div class="settings-section">
             <h4 data-i18n="mixer.levelsHeading">Instrumente</h4>
             <div class="mixer-list">
@@ -2857,7 +2857,7 @@
           </div>
         </div>
 
-        <div id="mixerTabReverb" class="mixer-tab-panel hidden" role="tabpanel">
+        <div id="mixerTabReverb" class="mixer-tab-panel hidden" role="tabpanel" aria-labelledby="mixerTabReverbBtn">
           <div class="settings-section">
             <h4 id="pianoToneHeading" data-i18n="mixer.pianoTone">Klavierklang</h4>
             <div class="mixer-card-pad mixer-character-card">
@@ -3146,8 +3146,8 @@
                   <b data-i18n="space.notationSystem">Notensystem</b>
                 </div>
                 <div class="settings-seg settings-seg-2" id="profileNotationGroup" role="group" aria-label="Notensystem" data-i18n-aria="space.notationSystem">
-                  <button type="button" class="settings-seg-btn opt-btn-stacked active" data-notation="de" data-i18n="space.notationDe" data-i18n-stacked="1"><span class="opt-btn-line-main">Deutsch</span><span class="opt-btn-line-sub">(H / B / Cis)</span></button>
-                  <button type="button" class="settings-seg-btn opt-btn-stacked" data-notation="intl" data-i18n="space.notationIntl" data-i18n-stacked="1"><span class="opt-btn-line-main">International</span><span class="opt-btn-line-sub">(B / Bb / C#)</span></button>
+                  <button type="button" class="settings-seg-btn opt-btn-stacked active" data-notation="de" data-i18n="space.notationDe" data-i18n-stacked="1" aria-pressed="true"><span class="opt-btn-line-main">Deutsch</span><span class="opt-btn-line-sub">(H / B / Cis)</span></button>
+                  <button type="button" class="settings-seg-btn opt-btn-stacked" data-notation="intl" data-i18n="space.notationIntl" data-i18n-stacked="1" aria-pressed="false"><span class="opt-btn-line-main">International</span><span class="opt-btn-line-sub">(B / Bb / C#)</span></button>
                 </div>
               </div>
 
@@ -3156,8 +3156,8 @@
                   <b data-i18n="space.intervalNotationSystem">Intervall-Namensgebung</b>
                 </div>
                 <div class="settings-seg settings-seg-2" id="profileIntervalNotationGroup" role="group" aria-label="Intervall-Namensgebung" data-i18n-aria="space.intervalNotationSystem">
-                  <button type="button" class="settings-seg-btn opt-btn-stacked active" data-interval-notation="de" data-i18n="space.intervalNotationDe" data-i18n-stacked="1"><span class="opt-btn-line-main">Deutsch</span><span class="opt-btn-line-sub">(P / G / k)</span></button>
-                  <button type="button" class="settings-seg-btn opt-btn-stacked" data-interval-notation="intl" data-i18n="space.intervalNotationIntl" data-i18n-stacked="1"><span class="opt-btn-line-main">International</span><span class="opt-btn-line-sub">(P / M / m)</span></button>
+                  <button type="button" class="settings-seg-btn opt-btn-stacked active" data-interval-notation="de" data-i18n="space.intervalNotationDe" data-i18n-stacked="1" aria-pressed="true"><span class="opt-btn-line-main">Deutsch</span><span class="opt-btn-line-sub">(P / G / k)</span></button>
+                  <button type="button" class="settings-seg-btn opt-btn-stacked" data-interval-notation="intl" data-i18n="space.intervalNotationIntl" data-i18n-stacked="1" aria-pressed="false"><span class="opt-btn-line-main">International</span><span class="opt-btn-line-sub">(P / M / m)</span></button>
                 </div>
               </div>
 
@@ -3166,8 +3166,8 @@
                   <b data-i18n="space.solfegeLabelSystem">Klaviatur-Beschriftung (Solfège &amp; Melodie)</b>
                 </div>
                 <div class="settings-seg settings-seg-2" id="profileSolfegeLabelGroup" role="group" aria-label="Klaviatur-Beschriftung (Solfège &amp; Melodie)" data-i18n-aria="space.solfegeLabelSystem">
-                  <button type="button" class="settings-seg-btn opt-btn-stacked active" data-solfege-labels="syllables" data-i18n="space.solfegeSyllables" data-i18n-stacked="1"><span class="opt-btn-line-main">Silben</span><span class="opt-btn-line-sub">(Do – Ti)</span></button>
-                  <button type="button" class="settings-seg-btn opt-btn-stacked" data-solfege-labels="numbers" data-i18n="space.solfegeNumbers" data-i18n-stacked="1"><span class="opt-btn-line-main">Stufenzahlen</span><span class="opt-btn-line-sub">(1 – 7)</span></button>
+                  <button type="button" class="settings-seg-btn opt-btn-stacked active" data-solfege-labels="syllables" data-i18n="space.solfegeSyllables" data-i18n-stacked="1" aria-pressed="true"><span class="opt-btn-line-main">Silben</span><span class="opt-btn-line-sub">(Do – Ti)</span></button>
+                  <button type="button" class="settings-seg-btn opt-btn-stacked" data-solfege-labels="numbers" data-i18n="space.solfegeNumbers" data-i18n-stacked="1" aria-pressed="false"><span class="opt-btn-line-main">Stufenzahlen</span><span class="opt-btn-line-sub">(1 – 7)</span></button>
                 </div>
               </div>
             </div>

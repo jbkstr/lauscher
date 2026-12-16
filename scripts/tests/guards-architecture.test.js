@@ -19,9 +19,7 @@ const BACKGROUND_STOP_ALLOWLIST = new Map([
 ]);
 
 // Einträge in Popover-Listen ohne Element in index.html (mit Begründung)
-const DEAD_POPOVER_ID_ALLOWLIST = new Map([
-  ["masterVolPopover", "Altlast seit der Zusammenlegung von Lautstärke- & Mixer-Dialog (6d904b7): getElementById liefert null, Abfrage ist harmlos; Aufräumen in js/navigation.js (hasOpenTransientPopover, hasHorizontalScrollableAncestor) optional"],
-]);
+const DEAD_POPOVER_ID_ALLOWLIST = new Map([]);
 
 // Tagesrechnung per „/ 86400000“ (AGENTS.md: Tageswerte nach lokaler Zeit) – erlaubt nur hier (mit Begründung)
 const UTC_DAY_ALLOWLIST = new Map([
@@ -78,20 +76,27 @@ module.exports = (t) => {
     const nav = read("js/navigation.js");
     const htmlPopovers = sorted([...html.matchAll(/<div[^>]*\bid="([\w-]+)"[^>]*class="[^"]*\bmodule-inline-popover\b|<div[^>]*class="[^"]*\bmodule-inline-popover\b[^"]*"[^>]*\bid="([\w-]+)"/g)].map(m => m[1] || m[2]));
     assert.ok(htmlPopovers.length >= 10, `Pillen-Fenster in index.html nicht gefunden (${htmlPopovers.length})`);
+    // Eine Liste für Schließen, Android-„Zurück“, Escape & aria-expanded: PILL_POPOVER_PAIRS (js/navigation.js)
+    const pairs = getLex("PILL_POPOVER_PAIRS").map(p => [...p]);
+    const pairPopIds = sorted(pairs.map(p => p[0]));
+    const pairBtnIds = pairs.map(p => p[1]);
     const closeBody = functionBody(nav, "closeTransientPopovers");
-    const closeList = closeBody.slice(closeBody.indexOf("["), closeBody.indexOf("].forEach"));
-    const closeIds = sorted([...closeList.matchAll(/\["([\w-]+)",\s*"([\w-]+)"\]/g)].map(m => m[1]));
-    const closeBtnIds = [...closeList.matchAll(/\["([\w-]+)",\s*"([\w-]+)"\]/g)].map(m => m[2]);
     const hasBody = functionBody(nav, "hasOpenTransientPopover");
-    const hasIds = sorted(ids(hasBody.slice(hasBody.indexOf("["), hasBody.indexOf("].some"))));
+    assert.ok(/PILL_POPOVER_PAIRS\.forEach/.test(closeBody), "closeTransientPopovers nutzt PILL_POPOVER_PAIRS nicht");
+    assert.ok(/PILL_POPOVER_PAIRS\.some/.test(hasBody), "hasOpenTransientPopover nutzt PILL_POPOVER_PAIRS nicht");
 
-    // singAlongHint schließt closeSingAlongHint() (eigene Logik), masterVolPopover gehört zum Mixer-Knopf
-    const missingInClose = htmlPopovers.filter(id => !closeIds.includes(id) && id !== "singAlongHint");
-    assert.deepStrictEqual(missingInClose, [], "closeTransientPopovers schließt diese Pillen-Fenster nicht");
+    // singAlongHint schließt closeSingAlongHint() (eigene Logik, auch die automatische Einführung)
+    const missing = htmlPopovers.filter(id => !pairPopIds.includes(id));
+    assert.deepStrictEqual(missing, [], "PILL_POPOVER_PAIRS kennt diese Pillen-Fenster nicht (Schließen, Android-„Zurück“, Escape)");
     assert.ok(/closeSingAlongHint\(\)/.test(closeBody), "closeTransientPopovers ruft closeSingAlongHint() nicht auf");
-    const missingInHas = htmlPopovers.filter(id => !hasIds.includes(id));
-    assert.deepStrictEqual(missingInHas, [], "hasOpenTransientPopover kennt diese Pillen-Fenster nicht (Android-„Zurück“ verlässt sonst die Übung)");
-    const deadIds = sorted([...hasIds, ...closeIds, ...closeBtnIds].filter(id => !html.includes(`id="${id}"`)));
+    // Jede Pille zeigt statisch auf ihr Fenster (aria-controls); das Ziel-Badge ist nur zeitweise ein Knopf (JS setzt es)
+    for (const [popId, btnId] of pairs) {
+      if (btnId === "targetBarBadge") continue;
+      const tag = (html.match(new RegExp(`<button[^>]*\\bid="${btnId}"[^>]*>`)) || [""])[0];
+      assert.ok(tag.includes(`aria-controls="${popId}"`), `#${btnId}: aria-controls="${popId}" fehlt in index.html`);
+      assert.ok(/aria-expanded="false"/.test(tag), `#${btnId}: aria-expanded="false" fehlt in index.html`);
+    }
+    const deadIds = sorted([...pairPopIds, ...pairBtnIds].filter(id => !html.includes(`id="${id}"`)));
     assert.deepStrictEqual(deadIds, sorted([...DEAD_POPOVER_ID_ALLOWLIST.keys()]), "Popover-Listen nennen IDs, die es in index.html nicht (mehr) gibt – bzw. DEAD_POPOVER_ID_ALLOWLIST ist veraltet");
     // Offene Dropdown-Zustände: jeder in hasOpenTransientPopover abgefragte Zustand wird auch geschlossen
     const stateChecks = { _openMixMenuId: "closeProfileMixMenu", "_tuner.openDropdown": "closeTunerDropdowns", _capoOpenDropdown: "closeCapoDropdowns", _openProfileDropdownKey: "_openProfileDropdownKey = null" };

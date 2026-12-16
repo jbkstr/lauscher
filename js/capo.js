@@ -86,9 +86,9 @@ function renderCapoView() {
           <span class="k-card-tag tag-peach">${tr("Gitarren-Praxis", "Guitar Practice")}</span>
           <h3 class="nns-section-title">${tr("Kapodaster-Übersetzer", "Capo Translator")}</h3>
         </div>
-        <div class="nns-mode-toggle" role="tablist" aria-label="${escapeHtml(tr("Tongeschlecht", "Key Mode"))}">
-          <button type="button" class="nns-mode-btn${capoMode === "major" ? " active" : ""}" data-capo-mode="major" role="tab" aria-selected="${capoMode === "major"}">${tr("Dur (Standard)", "Major (Standard)")}</button>
-          <button type="button" class="nns-mode-btn${capoMode === "minor" ? " active" : ""}" data-capo-mode="minor" role="tab" aria-selected="${capoMode === "minor"}">${tr("Moll (1-)", "Minor (1-)")}</button>
+        <div class="nns-mode-toggle" role="group" aria-label="${escapeHtml(tr("Tongeschlecht", "Key Mode"))}">
+          <button type="button" class="nns-mode-btn${capoMode === "major" ? " active" : ""}" data-capo-mode="major" aria-pressed="${capoMode === "major"}">${tr("Dur (Standard)", "Major (Standard)")}</button>
+          <button type="button" class="nns-mode-btn${capoMode === "minor" ? " active" : ""}" data-capo-mode="minor" aria-pressed="${capoMode === "minor"}">${tr("Moll (1-)", "Minor (1-)")}</button>
         </div>
       </div>
 

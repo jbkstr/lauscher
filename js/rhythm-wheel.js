@@ -528,7 +528,7 @@ function updateRhythmWheelControlsUI() {
   root.querySelectorAll("[data-rw-mode]").forEach(btn => {
     const active = btn.dataset.rwMode === _rwState.labelMode;
     btn.classList.toggle("is-active", active);
-    btn.setAttribute("aria-selected", active ? "true" : "false");
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
   });
 }
 
@@ -768,13 +768,13 @@ function mountRhythmWheel(rootContainer) {
   }
 
   const modeButtonsHtml = modes.map(m => (
-    `<button type="button" class="rw-seg-btn${m.id === _rwState.labelMode ? " is-active" : ""}" data-rw-mode="${m.id}" role="tab" aria-selected="${m.id === _rwState.labelMode ? "true" : "false"}">${escapeHtml(m.label)}</button>`
+    `<button type="button" class="rw-seg-btn${m.id === _rwState.labelMode ? " is-active" : ""}" data-rw-mode="${m.id}" aria-pressed="${m.id === _rwState.labelMode ? "true" : "false"}">${escapeHtml(m.label)}</button>`
   )).join("");
 
   mountEl.innerHTML = `
     <div class="rw-seg-row">
       <span class="rw-seg-label">${escapeHtml(tr("Beschriftung", "Labels"))}</span>
-      <div class="rw-seg-bar" role="tablist" aria-label="${escapeHtml(tr("Rhythmus-Beschriftung wählen", "Choose rhythm labels"))}">
+      <div class="rw-seg-bar" role="group" aria-label="${escapeHtml(tr("Rhythmus-Beschriftung wählen", "Choose rhythm labels"))}">
         ${modeButtonsHtml}
       </div>
     </div>

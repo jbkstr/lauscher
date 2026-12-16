@@ -1662,7 +1662,7 @@ function renderSpaceAchievementsCollection() {
   const filterHtml = groupDefs.map(g => {
     const c = countGroup(g.key);
     return `
-      <button type="button" class="k-filter-pill ach-group-pill ${_achievementsActiveFilter === g.key ? "active" : ""}" data-ach-filter="${g.key}">
+      <button type="button" class="k-filter-pill ach-group-pill ${_achievementsActiveFilter === g.key ? "active" : ""}" data-ach-filter="${g.key}" aria-pressed="${_achievementsActiveFilter === g.key}">
         <span>${escapeHtml(g.label)}</span>
         <span class="ach-pill-count">${c.done}/${c.total}</span>
       </button>
@@ -1730,7 +1730,7 @@ function renderSpaceAchievementsCollection() {
     </div>
     ${nextUpHtml}
     <div class="ach-filter-bar">
-      <div class="ach-filter-row" role="tablist">${filterHtml}</div>
+      <div class="ach-filter-row" role="group">${filterHtml}</div>
       <div class="ach-status-row" role="group">${statusHtml}</div>
     </div>
     <div class="ach-grid">${cardsHtml}</div>

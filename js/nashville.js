@@ -393,9 +393,9 @@ function renderNashvilleView() {
           <span class="k-card-tag tag-peach">${tr("Tonart wählen", "Choose Key")}</span>
           <h3 class="nns-section-title">${escapeHtml(keyTitle)} <span class="nns-key-sig-pill">${escapeHtml(mode === "minor" ? keyEntry.minorSig : keyEntry.sig)}</span></h3>
         </div>
-        <div class="nns-mode-toggle" role="tablist" aria-label="${escapeHtml(tr("Tongeschlecht", "Key Mode"))}">
-          <button type="button" class="nns-mode-btn${mode === "major" ? " active" : ""}" data-nns-mode="major" role="tab" aria-selected="${mode === "major"}">${tr("Dur (Standard)", "Major (Standard)")}</button>
-          <button type="button" class="nns-mode-btn${mode === "minor" ? " active" : ""}" data-nns-mode="minor" role="tab" aria-selected="${mode === "minor"}">${tr("Moll (1-)", "Minor (1-)")}</button>
+        <div class="nns-mode-toggle" role="group" aria-label="${escapeHtml(tr("Tongeschlecht", "Key Mode"))}">
+          <button type="button" class="nns-mode-btn${mode === "major" ? " active" : ""}" data-nns-mode="major" aria-pressed="${mode === "major"}">${tr("Dur (Standard)", "Major (Standard)")}</button>
+          <button type="button" class="nns-mode-btn${mode === "minor" ? " active" : ""}" data-nns-mode="minor" aria-pressed="${mode === "minor"}">${tr("Moll (1-)", "Minor (1-)")}</button>
         </div>
       </div>
 
