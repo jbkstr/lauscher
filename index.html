@@ -1574,10 +1574,10 @@
         </div>
       </div>
 
-      <div id="examAbortConfirmBanner" class="exam-abort-banner hidden" role="dialog" aria-modal="false">
+      <div id="examAbortConfirmBanner" class="exam-abort-banner hidden" role="dialog" aria-modal="false" aria-labelledby="examAbortTitle" aria-describedby="examAbortSub">
         <div class="exam-abort-copy">
-          <strong data-i18n="ex.examAbortTitle">Prüfung wirklich abbrechen?</strong>
-          <span data-i18n="ex.examAbortSub">Der aktuelle Prüfdurchlauf wird nicht im Verlauf gespeichert.</span>
+          <strong id="examAbortTitle" data-i18n="ex.examAbortTitle">Prüfung wirklich abbrechen?</strong>
+          <span id="examAbortSub" data-i18n="ex.examAbortSub">Der aktuelle Prüfdurchlauf wird nicht im Verlauf gespeichert.</span>
         </div>
         <div class="exam-abort-actions">
           <button id="examContinueBtn" type="button" class="btn-tool" data-i18n="ex.examContinueBtn">Weiterprüfen</button>
@@ -1819,7 +1819,7 @@
 
       <!-- Abdunkelung & schwebende Vormachen-Demo / Tutorial-Karte (ändert niemals die Übungshöhe) -->
       <div id="exerciseTutorialBackdrop" class="ex-tutorial-backdrop hidden" aria-hidden="true"></div>
-      <div id="exerciseTutorialCard" class="ex-tutorial-card hidden" role="dialog" aria-modal="false" aria-live="polite">
+      <div id="exerciseTutorialCard" class="ex-tutorial-card hidden" role="dialog" aria-modal="false" aria-labelledby="exTutorialTitle">
         <div class="ex-tutorial-head">
           <div id="exTutorialMascot" class="ex-tutorial-mascot" aria-hidden="true"></div>
           <div class="ex-tutorial-head-copy">
@@ -1831,7 +1831,7 @@
           </div>
           <button type="button" id="exTutorialCloseBtn" class="ex-tutorial-close" aria-label="Schließen">✕</button>
         </div>
-        <p id="exTutorialText" class="ex-tutorial-text"></p>
+        <p id="exTutorialText" class="ex-tutorial-text" aria-live="polite"></p>
         <div id="exTutorialRichBody" class="ex-tutorial-rich-body hidden"></div>
         <div id="exTutorialActions" class="ex-tutorial-actions"></div>
       </div>

@@ -1692,6 +1692,13 @@ document.addEventListener("DOMContentLoaded", () => {
       dismissExerciseTutorialByUser();
       return;
     }
+    // Escape schließt das Prüfungs-Abbruch-Banner wie „Weiterprüfen“ (Fokus zurück zum Auslöser)
+    const examAbortBanner = document.getElementById("examAbortConfirmBanner");
+    if (e.key === "Escape" && !e.defaultPrevented && !getOpenModalName() && examAbortBanner && !examAbortBanner.classList.contains("hidden")) {
+      e.preventDefault();
+      cancelExamAbort();
+      return;
+    }
     // Escape schließt das offene Modal (oder zuerst die Unter-Ansicht in Einstellungen / Über)
     if (e.key === "Escape" && !e.defaultPrevented && getOpenModalName()) {
       e.preventDefault();
