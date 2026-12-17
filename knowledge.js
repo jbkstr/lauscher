@@ -2616,7 +2616,11 @@ const CATEGORY_HELP_GUIDES = {
     title: "So funktioniert das Melodie-Training",
     lead: "Hier verbindest du dein Solfège-Gehör mit echtem Taktgefühl direkt im Notensystem: Auf eine 4-Akkord-Kadenz folgt ein 1-taktiger Einzähler und eine Phrase aus 4–6 Noten.",
     sections: `
-      <h3>Ablauf jeder Aufgabe</h3>
+      <h3>Hörvergleich und Merkmale</h3>
+      <p>Vergleiche A mit B. In Stufe 3 bilden je zwei Schläge einen Takt. In Stufe 5 hörst du nur eine Fassung. Zähle die Noten von links und finde den falschen Ton.</p>
+      <p>Wird die Phrase lauter oder leiser? Achte bei der Artikulation auf Lücken und beim Tempo auf die Abstände zwischen den Tonanfängen. Die Terz über dem Schlusston hilft dir, Dur und Moll zu unterscheiden.</p>
+
+      <h3>Melodiediktat</h3>
       <ul class="article-steps-list">
         <li><strong>1. Kadenz, Einzähler &amp; echtes Notensystem:</strong> Eine Referenzkadenz (<code>I – vi – IV – V</code>) richtet dein Ohr auf die Tonart ein. Nach 1 Takt Einzähler im <code>4/4</code>- oder <code>3/4</code>-Takt erklingen 4–6 Noten (mit Achteln, Vierteln, punktierten Vierteln, Halben &amp; Pausen), sichtbar als Notenbild im 5-Linien-System.</li>
         <li><strong>2. Drei wählbare Melodie-Stile:</strong> Auf der Auswahlseite wählst du zwischen <strong>Rhythmische Melodie</strong> (Notenwerte stehen bereits im System, Fokus auf Tonhöhe), <strong>Kombi-Diktat</strong> (Tonhöhe auf der Klaviatur <em>und</em> Notenwert <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> darunter in beliebiger Reihenfolge lösen) und <strong>Gleichmäßig (Basis)</strong> (4 ruhige halbe Noten zum Einstieg).</li>

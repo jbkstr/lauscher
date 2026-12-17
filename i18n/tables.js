@@ -231,6 +231,9 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "phrase-errors": { en: "Spot the change", fr: "Repérer le changement", es: "Detectar el cambio", it: "Trova la differenza", pl: "Znajdź zmianę", tr: "Değişikliği bul", uk: "Знайди зміну", ur: "تبدیلی پہچانیں", ar: "اكتشف التغيير" },
+    "phrase-features": { en: "Musical features", fr: "Caractéristiques musicales", es: "Rasgos musicales", it: "Caratteristiche musicali", pl: "Cechy muzyczne", tr: "Müzikal özellikler", uk: "Музичні ознаки", ur: "موسیقی کی خصوصیات", ar: "السمات الموسيقية" },
+
     "cadence": {
       en: "Cadences",
       fr: "Cadences",

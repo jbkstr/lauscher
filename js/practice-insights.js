@@ -165,6 +165,10 @@ function makeChoicesFocusConfig(mode, setting, levelTable, labelOf) {
 
 let _focusScopeConfig = null;
 function getFocusScopeConfig(scope) {
+  if (isPhraseListeningMode(scope)) {
+    return { mode: scope, setting: getExerciseModeLevelSettingKey(scope), levels: getExerciseModeSpec(scope).levels,
+      pool: lvl => phrasePool(scope, lvl), label: key => phraseChoice(key).label };
+  }
   if (isNotationTheoryMode(scope)) {
     const spec = getExerciseModeSpec(scope);
     return { mode: scope, setting: getExerciseModeLevelSettingKey(scope), levels: spec.levels,

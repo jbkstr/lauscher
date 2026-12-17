@@ -513,7 +513,7 @@ function getExerciseStreakScopeKey() {
   if (mode.startsWith("modes-")) {
     return `${mode}:${s.modesDifficulty}`;
   }
-  if (mode.startsWith("notation-")) {
+  if (isPhraseListeningMode(mode) || mode.startsWith("notation-")) {
     return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
   }
   if (mode === "chord-inversions" || mode === "chord-type-inversion") {
@@ -852,6 +852,13 @@ function resetCentralStage() {
   updateStageMascot("idle", { forceRotate: true });
   const ex = state.currentExercise;
   const mode = ex?.type;
+  if (isPhraseListeningMode(mode)) {
+    document.getElementById("stageSubtext").textContent = tr("Hören", "Listen");
+    document.getElementById("stageMainText").textContent = phraseTopic(ex);
+    document.getElementById("stageFunctionText").textContent = ex.question === "score" ? "" : phraseHint(mode, ex.level);
+    renderStageStreakUI();
+    return;
+  }
   if (isNotationTheoryMode(mode)) {
     document.getElementById("stageSubtext").textContent = tr("NOTATIONS-WISSEN", "NOTATION KNOWLEDGE");
     document.getElementById("stageMainText").textContent = notationTheoryPrompt(ex);

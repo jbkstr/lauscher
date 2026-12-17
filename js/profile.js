@@ -99,6 +99,7 @@ function getLevelDisplayForMix(mode, level) {
     const lbl = getCadenceEndingLevelShortLabels()[level];
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
+  if (isPhraseListeningMode(mode)) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: phraseLevelLabel(mode, level) });
   if (isNotationTheoryMode(mode)) {
     return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: notationTheoryLevelLabel(mode, level) });
   }
@@ -171,6 +172,10 @@ function applyModeAndLevelFromConfig(cfg) {
     state.setChordTypeInversionDifficulty(cfg.level || 1);
   } else if (mode === "solfege") {
     state.setSolfegeDifficulty(cfg.level || 1);
+  } else if (isPhraseListeningMode(mode)) {
+    state.settings[getExerciseModeLevelSettingKey(mode)] = getExerciseModeSpec(mode).levels.includes(Number(cfg.level)) ? Number(cfg.level) : 1;
+    state.updateHeaderSubtext();
+    state.updateQuickStartLabel();
   } else if (isNotationMode(mode)) {
     state.setNotationLevel(mode, cfg.level || 1, cfg.notationKeyMode || "none");
   } else if (mode === "melody") {

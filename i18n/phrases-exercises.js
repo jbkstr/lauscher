@@ -4,6 +4,237 @@
  */
 
 registerColocatedPhrases({
+  // B8: Hörvergleich und musikalische Merkmale
+  "Vergleiche die erste und die zweite Fassung.": {
+    fr: "Compare les deux versions.",
+    es: "Compara las dos versiones.",
+    it: "Confronta le due versioni.",
+    pl: "Porównaj obie wersje.",
+    tr: "İki sürümü karşılaştır.",
+    uk: "Порівняй обидва варіанти.",
+    ur: "دونوں دھنوں کا موازنہ کریں۔",
+    ar: "قارن بين النسختين."
+  },
+  "Welcher Ton weicht vom Notenbild ab?": {
+    fr: "Quelle note diffère de la partition ?",
+    es: "¿Qué nota no coincide con la partitura?",
+    it: "Quale nota non corrisponde allo spartito?",
+    pl: "Który dźwięk różni się od zapisu?",
+    tr: "Hangi ses notadan farklı?",
+    uk: "Який звук відрізняється від запису?",
+    ur: "کون سا سُر لکھے ہوئے سُر سے مختلف ہے؟",
+    ar: "أي نغمة تختلف عن المدونة؟"
+  },
+  "Achte auf Lautstärke, Spielweise, Tempo und Tongeschlecht.": {
+    fr: "Écoute le volume, l’articulation, le tempo et le mode.",
+    es: "Escucha el volumen, la articulación, el tempo y el modo.",
+    it: "Ascolta volume, articolazione, tempo e modo.",
+    pl: "Zwróć uwagę na głośność, artykulację, tempo i tryb.",
+    tr: "Ses düzeyini, artikülasyonu, tempoyu ve tonu dinle.",
+    uk: "Зверни увагу на гучність, артикуляцію, темп і лад.",
+    ur: "آواز کی شدت، انداز، رفتار اور میجر یا مائنر پر توجہ دیں۔",
+    ar: "انتبه إلى شدة الصوت والأداء والسرعة والسلم."
+  },
+  "Am Anfang": {
+    fr: "Au début",
+    es: "Al principio",
+    it: "All’inizio",
+    pl: "Na początku",
+    tr: "Başta",
+    uk: "На початку",
+    ur: "شروع میں",
+    ar: "في البداية"
+  },
+  "Am Ende": {
+    fr: "À la fin",
+    es: "Al final",
+    it: "Alla fine",
+    pl: "Na końcu",
+    tr: "Sonda",
+    uk: "У кінці",
+    ur: "آخر میں",
+    ar: "في النهاية"
+  },
+  "Tonhöhe": {
+    fr: "Hauteur",
+    es: "Altura",
+    it: "Altezza",
+    pl: "Wysokość",
+    tr: "Ses yüksekliği",
+    uk: "Висота",
+    ur: "سُر",
+    ar: "طبقة الصوت"
+  },
+  "Lauter": {
+    fr: "Plus fort",
+    es: "Más fuerte",
+    it: "Più forte",
+    pl: "Głośniej",
+    tr: "Daha gür",
+    uk: "Гучніше",
+    ur: "زیادہ بلند",
+    ar: "أعلى صوتًا"
+  },
+  "Leiser": {
+    fr: "Moins fort",
+    es: "Más suave",
+    it: "Più piano",
+    pl: "Ciszej",
+    tr: "Daha hafif",
+    uk: "Тихіше",
+    ur: "زیادہ مدھم",
+    ar: "أخفض صوتًا"
+  },
+  "Gebunden": {
+    fr: "Lié",
+    es: "Ligado",
+    it: "Legato",
+    pl: "Legato",
+    tr: "Bağlı",
+    uk: "Зв’язно",
+    ur: "ملا کر",
+    ar: "متصل"
+  },
+  "Abgesetzt": {
+    fr: "Détaché",
+    es: "Picado",
+    it: "Staccato",
+    pl: "Staccato",
+    tr: "Kesik",
+    uk: "Уривчасто",
+    ur: "الگ الگ",
+    ar: "متقطع"
+  },
+  "Schneller": {
+    fr: "Plus vite",
+    es: "Más rápido",
+    it: "Più veloce",
+    pl: "Szybciej",
+    tr: "Daha hızlı",
+    uk: "Швидше",
+    ur: "زیادہ تیز",
+    ar: "أسرع"
+  },
+  "Langsamer": {
+    fr: "Moins vite",
+    es: "Más lento",
+    it: "Più lento",
+    pl: "Wolniej",
+    tr: "Daha yavaş",
+    uk: "Повільніше",
+    ur: "زیادہ آہستہ",
+    ar: "أبطأ"
+  },
+  "Gleichbleibend": {
+    fr: "Stable",
+    es: "Constante",
+    it: "Costante",
+    pl: "Bez zmian",
+    tr: "Sabit",
+    uk: "Без змін",
+    ur: "یکساں",
+    ar: "ثابت"
+  },
+  "Wo ändert sich die Tonhöhe?": {
+    fr: "Où la hauteur change-t-elle ?",
+    es: "¿Dónde cambia la altura?",
+    it: "Dove cambia l’altezza?",
+    pl: "Gdzie zmienia się wysokość?",
+    tr: "Ses yüksekliği nerede değişiyor?",
+    uk: "Де змінюється висота?",
+    ur: "سُر کہاں بدلتا ہے؟",
+    ar: "أين تتغير طبقة الصوت؟"
+  },
+  "Was ändert sich?": {
+    fr: "Qu’est-ce qui change ?",
+    es: "¿Qué cambia?",
+    it: "Che cosa cambia?",
+    pl: "Co się zmienia?",
+    tr: "Ne değişiyor?",
+    uk: "Що змінюється?",
+    ur: "کیا بدلتا ہے؟",
+    ar: "ما الذي يتغير؟"
+  },
+  "Welcher Takt ändert sich?": {
+    fr: "Quelle mesure change ?",
+    es: "¿Qué compás cambia?",
+    it: "Quale battuta cambia?",
+    pl: "Który takt się zmienia?",
+    tr: "Hangi ölçü değişiyor?",
+    uk: "Який такт змінюється?",
+    ur: "کون سا میزان بدلتا ہے؟",
+    ar: "أي مازورة تتغير؟"
+  },
+  "Welcher Ton ändert sich?": {
+    fr: "Quelle note change ?",
+    es: "¿Qué nota cambia?",
+    it: "Quale nota cambia?",
+    pl: "Który dźwięk się zmienia?",
+    tr: "Hangi ses değişiyor?",
+    uk: "Який звук змінюється?",
+    ur: "کون سا سُر بدلتا ہے؟",
+    ar: "أي نغمة تتغير؟"
+  },
+  "Wie verändert sich die Lautstärke?": {
+    fr: "Comment évolue le volume ?",
+    es: "¿Cómo cambia el volumen?",
+    it: "Come cambia il volume?",
+    pl: "Jak zmienia się głośność?",
+    tr: "Ses düzeyi nasıl değişiyor?",
+    uk: "Як змінюється гучність?",
+    ur: "آواز کی شدت کیسے بدلتی ہے؟",
+    ar: "كيف تتغير شدة الصوت؟"
+  },
+  "Wie sind die Töne verbunden?": {
+    fr: "Comment les notes sont-elles liées ?",
+    es: "¿Cómo se enlazan las notas?",
+    it: "Come sono legate le note?",
+    pl: "Jak łączą się dźwięki?",
+    tr: "Sesler nasıl bağlanıyor?",
+    uk: "Як поєднані звуки?",
+    ur: "سُر کیسے ملائے گئے ہیں؟",
+    ar: "كيف تترابط النغمات؟"
+  },
+  "Wie verändert sich das Tempo?": {
+    fr: "Comment évolue le tempo ?",
+    es: "¿Cómo cambia el tempo?",
+    it: "Come cambia il tempo?",
+    pl: "Jak zmienia się tempo?",
+    tr: "Tempo nasıl değişiyor?",
+    uk: "Як змінюється темп?",
+    ur: "رفتار کیسے بدلتی ہے؟",
+    ar: "كيف تتغير السرعة؟"
+  },
+  "Alle Merkmale gemischt": {
+    fr: "Tous les aspects",
+    es: "Todos los rasgos",
+    it: "Tutte le caratteristiche",
+    pl: "Wszystkie cechy",
+    tr: "Karışık özellikler",
+    uk: "Усі ознаки",
+    ur: "تمام خصوصیات",
+    ar: "كل السمات"
+  },
+  "Artikulation": {
+    fr: "Articulation",
+    es: "Articulación",
+    it: "Articolazione",
+    pl: "Artykulacja",
+    tr: "Artikülasyon",
+    uk: "Артикуляція",
+    ur: "ادائیگی",
+    ar: "النطق الموسيقي"
+  },
+  "Dynamik": {
+    fr: "Nuances",
+    es: "Dinámica",
+    it: "Dinamica",
+    pl: "Dynamika",
+    tr: "Gürlük",
+    uk: "Динаміка",
+    ur: "آواز کی شدت",
+    ar: "شدة الصوت"
+  },
   // B7: Musiklehre im Notenbild
   "Tonart bestimmen": {
     fr: "Identifier la tonalité",

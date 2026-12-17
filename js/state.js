@@ -46,6 +46,8 @@ class AppState {
       modesRootPad: true,        // Modi: Bezugsgrundton standardmäßig als Streicher-Fläche unterlegen
       modesRoot: "auto",         // Modi: Grundton – "auto" (je Stufe), "random" oder Tonklasse 0–11 als String
       rhythmTapReadMode: false,  // Rhythmus vom Blatt: Notenbild lesen & zum Metronom tappen (statt nachklopfen)
+      phraseErrorLevel: 1,
+      phraseFeatureLevel: 1,
       rhythmMeterDifficulty: 1,
       rhythmDictationDifficulty: 1,
       rhythmDictationGuided: false,
@@ -426,6 +428,9 @@ class AppState {
       return includeCategory
         ? `${tr("Kadenzen", "Cadences")}${minorTag} • ${diffText} • ${posShort}`
         : `${posShort} • ${diffText}${minorTag}`;
+    }
+    if (isPhraseListeningMode(this.settings.mode)) {
+      return getLocalizedMixModeLabel(this.settings.mode) + " · " + tf("Stufe {lvl}", "Level {lvl}", { lvl: getExerciseModeCurrentLevel(this.settings.mode, this.settings) });
     }
     if (this.settings.mode === "melody") {
       const rangeInfo = getLocalizedMelodyRange(this.settings.melodyRange || "do-fa");

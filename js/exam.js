@@ -22,6 +22,7 @@ function getExamPresetDesc(preset) {
 }
 
 function getLocalizedExamModeName(mode) {
+  if (isPhraseListeningMode(mode)) return getLocalizedMixModeLabel(mode);
   if (isNotationTheoryMode(mode)) return notationTheoryTitle(mode);
   if (isNotationIntervalMode(mode)) return getLocalizedMixModeLabel(mode);
   const names = {

@@ -2448,7 +2448,11 @@ const CATEGORY_HELP_GUIDES_ES = {
     title: "Cómo funciona el entrenamiento melódico",
     lead: "Une tu oído de solfeo al sentido del ritmo directamente sobre un auténtico pentagrama de 5 líneas: una cadencia de 4 acordes da paso a 1 compás de cuenta previa y a una frase de 4 a 6 notas.",
     sections: `
-      <h3>Desarrollo de una ronda</h3>
+      <h3>Comparación y rasgos musicales</h3>
+      <p>Compara A con B. En el nivel 3 cada compás tiene dos pulsos. En el nivel 5 escuchas una sola versión. Cuenta desde la izquierda para localizar la nota incorrecta en la partitura.</p>
+      <p>¿Sube o baja el volumen? Escucha las pausas para reconocer la articulación y el tiempo entre ataques para el tempo. La tercera sobre la nota final ayuda a distinguir mayor y menor.</p>
+
+      <h3>Dictado melódico</h3>
       <ul class="article-steps-list">
         <li><strong>1. Cadencia, cuenta previa &amp; pentagrama real:</strong> Una progresión de anclaje (<code>I – vi – IV – V</code>) fija la tonalidad, seguida de un compás de cuenta previa en <code>4/4</code> o <code>3/4</code> antes de 4 a 6 notas (corcheas, negras, negras con puntillo, blancas y silencios) que se muestran directamente en el pentagrama.</li>
         <li><strong>2. Tres estilos a elegir:</strong> En la página de selección, elige <strong>Melodía rítmica</strong> (las duraciones ya se muestran en el pentagrama para concentrarte en la altura), <strong>Dictado combinado</strong> (encuentra la altura en el teclado <em>y</em> la figura rítmica <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> debajo, en cualquier orden) o <strong>Regular (bases)</strong> (4 blancas regulares para empezar).</li>

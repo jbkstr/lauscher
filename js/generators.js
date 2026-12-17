@@ -454,6 +454,8 @@ function generateExercise() {
     generateSolfegeExercise(rootMidi);
   } else if (state.settings.mode === "melody") {
     generateMelodyExercise(rootMidi);
+  } else if (isPhraseListeningMode(state.settings.mode)) {
+    state.currentExercise = generatePhraseListening(state.settings.mode);
   } else if (state.settings.mode === "rhythm-meter") {
     generateRhythmMeterExercise();
   } else if (state.settings.mode === "rhythm-dictation") {
@@ -3667,6 +3669,10 @@ function refreshNotationQueueLocalization(ex) {
 }
 
 function refreshExerciseLocalization(ex) {
+  if (isPhraseListeningMode(ex?.type)) {
+    ex.targetItem = phraseChoice(ex.reviewKey);
+    return;
+  }
   if (typeof renderStageStreakUI === "function") renderStageStreakUI();
   if (!ex) return;
 

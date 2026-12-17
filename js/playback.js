@@ -342,6 +342,10 @@ function playWrongAnswerCompareSide(side) {
 
   stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
   const cmpId = audioEngine.playbackId;
+  if (isPhraseListeningMode(ex.type)) {
+    playPhraseExample(ex, def.key);
+    return;
+  }
   if (isNotationTheoryMode(ex.type)) {
     playNotationTheoryExample(ex, def.key);
     return;
@@ -2060,7 +2064,7 @@ async function startListenOnlyCycle() {
   }
 
   const targetEx = state.currentExercise;
-  if (isNotationMode(targetEx?.type)) prepareAudioNonBlocking();
+  if (isPhraseListeningMode(targetEx?.type) || isNotationMode(targetEx?.type)) prepareAudioNonBlocking();
   else await ensureAudioReady();
   if (!state.listenOnly?.active || state.listenOnly.token !== token || state.currentView !== "exercise") {
     return;
@@ -3346,6 +3350,8 @@ const PLAY_SEQUENCE_EXACT_HANDLERS = {
       playSoundstageExercise(ex, currentId, listenOnlyCycleToken);
     }
   },
+  "phrase-errors": playPhraseSequence,
+  "phrase-features": playPhraseSequence,
   "notation-key-id": playNotationTheorySequence,
   "notation-scales": playNotationTheorySequence,
   "notation-meter": playNotationTheorySequence,
@@ -3417,7 +3423,7 @@ async function playSequence(options = {}) {
   if (!ex) return;
   const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
   const reqGen = ++_playRequestGen;
-  if (isNotationMode(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
+  if (isPhraseListeningMode(ex.type) || isNotationMode(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
   else await ensureAudioReady();
   if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;
@@ -3522,6 +3528,9 @@ function setDockActionButtonContent(btn, rawLabel, options = null) {
 }
 
 function updatePlayButtonUI(isPlaying) {
+  if (!isPlaying && isPhraseListeningMode(state.currentExercise?.type)) {
+    document.querySelectorAll("#barsGrid .phrase-pulse.active").forEach(el => el.classList.remove("active"));
+  }
   const btn = document.getElementById("playBtn");
   if (!btn) return;
   btn.classList.remove("hidden");

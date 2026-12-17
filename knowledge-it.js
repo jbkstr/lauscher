@@ -2448,7 +2448,11 @@ const CATEGORY_HELP_GUIDES_IT = {
     title: "Come funziona l’allenamento melodico",
     lead: "Unisci l’orecchio del solfeggio al senso del ritmo direttamente su un vero pentagramma a 5 righe: una cadenza di 4 accordi lascia spazio a 1 battuta di conteggio iniziale e a una frase di 4–6 note.",
     sections: `
-      <h3>Svolgimento di un round</h3>
+      <h3>Confronto e caratteristiche musicali</h3>
+      <p>Confronta A e B. Al livello 3 ogni battuta ha due pulsazioni. Al livello 5 ascolti una sola versione. Conta da sinistra per trovare la nota errata sullo spartito.</p>
+      <p>Il volume aumenta o diminuisce? Ascolta i silenzi per riconoscere l’articolazione e la distanza tra gli attacchi per il tempo. La terza sopra la nota finale aiuta a distinguere maggiore e minore.</p>
+
+      <h3>Dettato melodico</h3>
       <ul class="article-steps-list">
         <li><strong>1. Cadenza, conteggio iniziale &amp; vero pentagramma:</strong> Una progressione di ancoraggio (<code>I – vi – IV – V</code>) fissa la tonalità, seguita da una battuta di conteggio iniziale in <code>4/4</code> o <code>3/4</code> prima di 4–6 note (crome, semiminime, semiminime col punto, minime e pause) visualizzate direttamente sul pentagramma.</li>
         <li><strong>2. Tre stili a scelta:</strong> Nella pagina di selezione scegli <strong>Melodia ritmica</strong> (le durate sono già visibili sul pentagramma per concentrarti sulle altezze), <strong>Dettato combinato</strong> (trova l’altezza sulla tastiera <em>e</em> la figura ritmica <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> sotto, in qualsiasi ordine) oppure <strong>Regolare (basi)</strong> (4 minime regolari per iniziare).</li>

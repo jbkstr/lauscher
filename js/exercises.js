@@ -1333,7 +1333,7 @@ function renderUI() {
 
   const isSolfege = ex.type === "solfege";
   const isMelody = ex.type === "melody";
-  const isNotation = isNotationMode(ex.type);
+  const isNotation = isNotationMode(ex.type) || isPhraseListeningMode(ex.type);
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
   const isNotationChordChoice = isNotationChordMode(ex.type);
   const isKeyboardMode = isSolfege || isMelody || (isNotationStaffMode(ex.type) && !isNotationChordChoice && !ex.isIntervalReading);
@@ -1610,7 +1610,7 @@ function renderUI() {
   if (skipBtn) {
     skipBtn.classList.remove("is-labeled");
     const skipHint = isNotation && !state.exam?.active
-      ? (isNotationSymbols || isNotationTheoryMode(ex.type) || ex.isIntervalReading
+      ? (isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type) || ex.isIntervalReading
           ? tr("Aktuelle Frage überspringen", "Skip current question")
           : (ex?.isChordReading
               ? tr("Aktuellen Akkord überspringen", "Skip current chord")
@@ -1722,7 +1722,8 @@ function renderUI() {
     syncMelodyHeaderAndPromptUI(ex);
   } else if (isNotation) {
     barsGrid.classList.add("is-notation");
-    syncNotationHeaderUI(ex);
+    if (isPhraseListeningMode(ex.type)) syncPhraseHeader(ex);
+    else syncNotationHeaderUI(ex);
   } else if (isRhythmMeter) {
     barsGrid.classList.add("cols-2");
     if (moduleTitleEl) moduleTitleEl.textContent = tr("2-Takt-Puls", "2-Bar Pulse");
@@ -1963,7 +1964,9 @@ function renderUI() {
   }
 
   barsGrid.innerHTML = "";
-  if (isNotationTheoryMode(ex.type)) {
+  if (isPhraseListeningMode(ex.type)) {
+    barsGrid.innerHTML = buildPhrasePanel(ex);
+  } else if (isNotationTheoryMode(ex.type)) {
     barsGrid.innerHTML = `<div class="notation-staff-panel theory-staff" dir="ltr">${buildNotationTheorySVG(ex)}</div>`;
   } else if (isNotationSymbols) {
     renderNotationSymbolPromptPanel(ex, barsGrid);
@@ -2264,19 +2267,19 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   const isInterval = !isCadence;
   btnGrid.classList.toggle("grid-intervals", isInterval && !isNotationSymbols);
   btnGrid.classList.toggle("grid-chords", isChordMode(ex.type) || isNotationChordChoice || isRhythmGroove || isProd || isModes);
-  btnGrid.classList.toggle("grid-notation-symbols", isNotationSymbols || isNotationTheoryMode(ex.type));
+  btnGrid.classList.toggle("grid-notation-symbols", isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type));
   btnGrid.classList.toggle("is-svg-choices", isNotationSymbols && ex.promptKind === "meaning-to-symbol");
   btnGrid.classList.toggle("is-flow-choices", isNotationSymbols && ex.promptKind === "flow-order");
 
-  btnGrid.classList.toggle("grid-theory", isNotationTheoryMode(ex.type));
-  if (isNotationSymbols || isNotationTheoryMode(ex.type)) {
+  btnGrid.classList.toggle("grid-theory", isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type));
+  if (isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type)) {
     const choices = Array.isArray(ex.choices) ? ex.choices : [];
     btnGrid.style.removeProperty("--max-cols");
     const gridWrap = document.createElement("div");
     gridWrap.className = `nts-choices-grid${ex.promptKind === "flow-order" ? " is-flow" : ""}${ex.promptKind === "meaning-to-symbol" ? " is-svg" : ""}`;
     choices.forEach(choiceKey => {
-      const meta = isNotationTheoryMode(ex.type)
-        ? { short: getNotationTheoryChoice(ex.type, choiceKey).label }
+      const meta = isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type)
+        ? { short: getChoiceItem(ex.type, choiceKey).label }
         : ex.symbolChoiceMeta?.[choiceKey] || { key: choiceKey, short: choiceKey };
       const btn = document.createElement("button");
       btn.className = "degree-btn nts-choice-btn";
@@ -3065,7 +3068,7 @@ function renderWrongChoicePairLabel(el, def, fallbackKey = "?") {
 function renderWrongChoiceFeedbackCard(ex, chosenDef, fallbackKey = "?", showCard = true) {
   const diagBassBtn = document.getElementById("btnDiagBass");
   if (diagBassBtn) {
-    diagBassBtn.classList.toggle("hidden", isNotationTheoryMode(ex.type));
+    diagBassBtn.classList.toggle("hidden", isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type));
     diagBassBtn.textContent = getDiagBassButtonLabel(ex);
   }
   const chosenLabel = document.getElementById("diagChosenLabel");

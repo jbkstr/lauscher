@@ -2460,7 +2460,11 @@ const CATEGORY_HELP_GUIDES_PL = {
     title: "Jak działa trening melodyczny",
     lead: "Połącz słyszenie stopni w tonacji z pulsem rytmicznym wprost na 5-liniowej pięciolinii: kadencja wprowadzająca przechodzi w 1-taktowe odliczanie i frazę 4–6 nut.",
     sections: `
-      <h3>Przebieg rundy krok po kroku</h3>
+      <h3>Porównywanie fraz i cechy muzyczne</h3>
+      <p>Porównaj A z B. Na poziomie 3 każdy takt ma dwa uderzenia. Na poziomie 5 słyszysz jedną wersję. Licz od lewej, aby znaleźć błędną nutę w zapisie.</p>
+      <p>Czy głośność rośnie, czy maleje? Przerwy między dźwiękami wskazują artykulację, a odstępy między ich początkami wskazują tempo. Tercja nad ostatnim dźwiękiem pomaga rozróżnić dur i moll.</p>
+
+      <h3>Dyktando melodyczne</h3>
       <ul class="article-steps-list">
         <li><strong>1. Kadencja, odliczanie i prawdziwa pięciolinia:</strong> Progresja <code>I – vi – IV – V</code> osadza tonację, po czym następuje 1 takt odliczania w <code>4/4</code> lub <code>3/4</code> i melodia 4–6 nut (ósemki, ćwierćnuty, ćwierćnuty z kropką, półnuty i pauzy) zapisana na pięciolinii.</li>
         <li><strong>2. Trzy style melodii:</strong> Na stronie kategorii wybierz <strong>Melodia rytmiczna</strong> (wartości nut są już widoczne na pięciolinii, skupiasz się na wysokości), <strong>Dyktando kombi</strong> (określasz wysokość na klawiaturze <em>i</em> długość <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> poniżej w dowolnej kolejności) albo <strong>Równomiernie (Baza)</strong> (4 równe półnuty na lekki start).</li>

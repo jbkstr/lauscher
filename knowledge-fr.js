@@ -2448,7 +2448,11 @@ const CATEGORY_HELP_GUIDES_FR = {
     title: "Comment fonctionne l’entraînement mélodique",
     lead: "Associez votre oreille de solfège au sens du rythme directement sur une véritable portée à 5 lignes : une cadence de 4 accords enchaîne sur 1 mesure de décompte et une phrase de 4 à 6 notes.",
     sections: `
-      <h3>Déroulement d’une manche</h3>
+      <h3>Comparaison et caractéristiques</h3>
+      <p>Compare A et B. Au niveau 3, chaque mesure compte deux temps. Au niveau 5, tu entends une seule version. Compte depuis la gauche pour trouver la fausse note sur la partition.</p>
+      <p>Le volume augmente-t-il ou diminue-t-il ? Écoute les silences pour distinguer l’articulation et l’intervalle entre les attaques pour le tempo. La tierce au-dessus de la note finale aide à distinguer majeur et mineur.</p>
+
+      <h3>Dictée mélodique</h3>
       <ul class="article-steps-list">
         <li><strong>1. Cadence, décompte &amp; vraie portée musicale :</strong> Une progression d’ancrage (<code>I – vi – IV – V</code>) fixe la tonalité, suivie d’une mesure de décompte en <code>4/4</code> ou <code>3/4</code> avant 4 à 6 notes (croches, noires, noires pointées, blanches et silences) affichées directement sur la portée.</li>
         <li><strong>2. Trois styles au choix :</strong> Sur la page de sélection, choisissez <strong>Mélodie rythmée</strong> (les durées s’affichent déjà sur la portée pour se concentrer sur la hauteur), <strong>Dictée combinée</strong> (trouvez la hauteur au clavier <em>et</em> la valeur rythmique <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> en dessous dans n’importe quel ordre) ou <strong>Régulier (Bases)</strong> (4 blanches régulières pour démarrer).</li>

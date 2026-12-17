@@ -38,6 +38,7 @@ function getExerciseNodeKey(btn) {
   if (d.launchInt) return `${d.launchInt}:${d.intLvl}`;
   if (d.launchInton) return `intonation:${d.launchInton}`;
   if (d.launchChord) return `${d.launchChord}:${d.chordLvl}`;
+  if (d.launchPhrase) return d.launchPhrase + ":" + d.phraseLevel;
   if (d.launchMelody) return `melody:${d.launchMelody}:${d.melodyKey}:${d.melodyOctave}`;
   if (d.launchSolfege) return `solfege:${d.launchSolfege}`;
   if (d.launchSingInt) return `sing-interval:${d.launchSingInt}`;
@@ -719,7 +720,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "chord-arp-up": "type-arp-up", "chord-arp-down": "type-arp-down", "interval-chords": "type-stack3",
     "chord-inversions": "type-inversion", "chord-type-inversion": "type-chord-inversion", "midi-chord": "type-play"
   },
-  melody: { steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation" },
+  melody: { "phrase-errors": "type-dictation", "phrase-features": "type-notes-rhythm", steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation" },
   solfege: { major: "cat-degrees", minor: "cat-degrees", custom: "type-custom", "sing-degree": "type-mic" },
   rhythm: {
     "rhythm-meter": "type-meter", "rhythm-dictation": "type-dictation", "rhythm-groove": "type-groove",
@@ -2005,7 +2006,11 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
         .replace("(♪, ♩, ♩., 𝅗𝅥)", '<span class="nowrap-group">(♪, ♩, ♩., 𝅗𝅥)</span>'),
       meta: levelsMeta,
       isBeginner: false
-    }
+    },
+    ...PHRASE_LISTENING_MODES.map(id => ({
+      id, title: getLocalizedMixModeLabel(id), desc: phraseHint(id),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec(id).levels.length })
+    }))
   ];
 
   const getMelodyRangeDesc = (range, style) => {
@@ -2063,6 +2068,11 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     state.activeCategorySection = null;
     renderCategoryTypeMenu(container, categoryKey, MELODY_TYPE_ITEMS);
   } else {
+    if (isPhraseListeningMode(activeSection)) {
+      state.activeCategorySectionTitle = selectedMelType.title;
+      renderPhraseLevels(container, activeSection);
+      return;
+    }
     state.settings.melodyStyle = selectedMelType.id;
     state.activeCategorySectionTitle = selectedMelType.title;
     container.innerHTML = MELODY_SECTIONS.map(sec => `
@@ -3987,6 +3997,8 @@ function buildAutoQuickMixSequences() {
       });
     });
   });
+
+  PHRASE_LISTENING_MODES.forEach(mode => pushLevels("melody", mode, mode, getExerciseModeSpec(mode).levels));
 
   // Notenlesen & Symbole
   // (wie renderNotationCategoryPage; nur ohne Generalvorzeichen, der Schnellstart setzt die Tonart auf „ohne“)

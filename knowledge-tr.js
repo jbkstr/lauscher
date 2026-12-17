@@ -2448,7 +2448,11 @@ const CATEGORY_HELP_GUIDES_TR = {
     title: "Melodi çalışması nasıl işler?",
     lead: "Solfej kulağını ritim duygunla doğrudan gerçek 5 çizgili bir dizek üzerinde birleştir: 4 akorluk bir kadansın ardından 1 ölçülük ön sayım ve 4–6 notalık bir cümle gelir.",
     sections: `
-      <h3>Bir turun akışı</h3>
+      <h3>Karşılaştırma ve müzikal özellikler</h3>
+      <p>A ile B’yi karşılaştır. 3. seviyede her ölçü iki vuruştur. 5. seviyede tek bir yorum dinlersin. Yanlış notayı bulmak için soldan say.</p>
+      <p>Ses gürleşiyor mu, hafifliyor mu? Artikülasyon için boşlukları, tempo için ses başlangıçları arasındaki süreyi dinle. Son sesin üzerindeki üçlü, majör ve minörü ayırt etmene yardımcı olur.</p>
+
+      <h3>Melodi diktesi</h3>
       <ul class="article-steps-list">
         <li><strong>1. Kadans, ön sayım &amp; gerçek dizek:</strong> Bir sabitleme yürüyüşü (<code>I – vi – IV – V</code>) tonu kurar; ardından <code>4/4</code> veya <code>3/4</code>'te bir ölçülük ön sayım ve doğrudan dizekte görünen 4–6 nota (sekizlik, dörtlük, noktalı dörtlük, ikilik ve suslar) gelir.</li>
         <li><strong>2. Üç stil seçeneği:</strong> Seçim sayfasında <strong>Ritmik melodi</strong> (perdelere odaklanman için süreler dizekte hazırdır), <strong>Birleşik dikte</strong> (klavyeden perdeyi <em>ve</em> alttan ritim değerini <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> istediğin sırayla bul) veya <strong>Düzenli (temel)</strong> (başlangıç için 4 eşit ikilik nota) arasında seçim yap.</li>

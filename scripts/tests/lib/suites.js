@@ -58,6 +58,10 @@ const SUITES = {
     title: "Antwort-Auswertung aller Mechaniken",
     files: ["js/playback.js", "js/exercises.js", "js/exercise-notation.js", "js/interval-help.js", "js/soundstage.js", "js/intonation.js"]
   },
+  "phrase-listening": {
+    title: "Fehlerhören und musikalische Merkmale",
+    files: ["js/phrase-listening.js", "js/generators.js", "js/playback.js", "js/categories.js"]
+  },
   "rhythm": {
     title: "Rhythmus-Auswertung",
     files: ["js/playback.js", "js/rhythm-wheel.js"]

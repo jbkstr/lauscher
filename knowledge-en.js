@@ -2501,7 +2501,11 @@ const CATEGORY_HELP_GUIDES_EN = {
     title: "How Melody Training Works",
     lead: "Combine your Solfège ear with real musical phrasing directly on a 5-line musical staff: a 4-chord context cadence leads through a 1-bar count-in straight into a 4–6 note phrase.",
     sections: `
-      <h3>Step-by-Step Round Flow</h3>
+      <h3>Comparing phrases and identifying features</h3>
+      <p>Compare A with B. In level 3 each pair of beats forms one bar. In level 5 you hear just one version. Count from the left to find the wrong note in the score.</p>
+      <p>Is the phrase getting louder or softer? Listen for gaps to judge articulation and the time between attacks to judge tempo. The third above the final note helps you tell major from minor.</p>
+
+      <h3>Melodic dictation</h3>
       <ul class="article-steps-list">
         <li><strong>1. Cadence, Count-In &amp; Musical Staff:</strong> A fixed 4-chord progression (<code>I – vi – IV – V</code>) grounds your ear in the key, followed by a 1-bar count-in in <code>4/4</code> or <code>3/4</code> before 4–6 musical notes play with eighths, quarters, dotted quarters, half notes, and rests shown right on the staff.</li>
         <li><strong>2. Three Selectable Styles:</strong> On the category screen, pick <strong>Rhythmic Melody</strong> (note durations appear directly on the staff while you solve pitch), <strong>Full Dictation</strong> (solve both pitch on the keyboard <em>and</em> note value — <code>1/8</code>, <code>1/4</code>, <code>1/4.</code>, <code>1/2</code> — below in either order), or <strong>Steady (Basics)</strong> (4 even half notes for gentle onboarding).</li>

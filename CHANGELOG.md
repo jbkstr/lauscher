@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Two listening exercises under Melodies. Spot pitch and rhythm changes, locate a wrong note against a score, and identify dynamics, articulation, tempo changes and major or minor tonality. Each exercise has five levels and audio comparisons.
+
 ## 0.51.0-beta (Build 69) – 2026-12-17
 
 **Added**

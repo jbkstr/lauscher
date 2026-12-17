@@ -2592,6 +2592,7 @@ function getLocalizedCadenceEndingDef(endingKey, tonality = null) {
 }
 
 function getChoiceItem(exType, choiceKey) {
+  if (isPhraseListeningMode(exType)) return phraseChoice(choiceKey);
   if (isNotationTheoryMode(exType)) return getNotationTheoryChoice(exType, choiceKey);
   if (exType === "cadence") return getLocalizedDegreeDef(choiceKey);
   if (exType === "cadence-ending" || exType === "cadence-endings" || exType === "cadence-endings-minor") {

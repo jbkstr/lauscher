@@ -326,6 +326,9 @@
       view(`category:${cat}`, "categories", () => w.openCategoryPage(cat));
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
+    for (const id of ["phrase-errors", "phrase-features"]) {
+      view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));
+    }
     view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));
     for (const id of ["tenor", "keys", "key-id", "scales", "meter"]) {
       view(`category:notation:${id}`, "categories", () => w.openCategoryPage("notation", { sectionId: "notation-" + id }));

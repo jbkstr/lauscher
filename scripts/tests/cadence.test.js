@@ -401,7 +401,7 @@ module.exports = (t) => {
 
     // Profil: Migration 6 → 7, Bereinigung, Export/Import-Rundlauf
     const migrated = sb.migrateUserProfileSchema({ schemaVersion: 6, name: "Ada" });
-    assert.equal(migrated.schemaVersion, 7);
+    assert.equal(migrated.schemaVersion, getLex("PROFILE_SCHEMA_VERSION"));
     assert.equal(migrated.harmonyLabels, "roman");
     assert.equal(sb.sanitizeUserProfile({ harmonyLabels: "functions" }).harmonyLabels, "functions");
     assert.equal(sb.sanitizeUserProfile({ harmonyLabels: "<x>" }).harmonyLabels, "roman");

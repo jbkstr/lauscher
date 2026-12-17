@@ -1703,6 +1703,18 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze(["do-fa", "sol-do", "full", "harmonic-minor", "long-major", "long-minor"]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "phrase-errors": Object.freeze({
+    label: "Fehlerhören", category: "melody", kind: "mix",
+    levelSettingKey: "phraseErrorLevel", practiceNodeLevelKey: "phraseErrorLevel",
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "phrase-features": Object.freeze({
+    label: "Musikalische Merkmale", category: "melody", kind: "mix",
+    levelSettingKey: "phraseFeatureLevel", practiceNodeLevelKey: "phraseFeatureLevel",
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "rhythm-meter": Object.freeze({
     label: "Rhythmus • Taktart", category: "rhythm", kind: "mix",
     levelSettingKey: "rhythmMeterDifficulty", practiceNodeLevelKey: "rhythmMeterDifficulty",
@@ -3407,7 +3419,8 @@ function sanitizeDroneMix(raw) {
 // 5 = Frühere Maskottchen-Accessoire-Felder (companionAccessory / companionAccessories) entfernt.
 // 6 = Klavierklang unabhängig vom Raumcharakter.
 // 7 = Anzeige-Option für Kadenz-Stufen (profile.harmonyLabels: "roman" | "functions"), Standard römisch.
-const PROFILE_SCHEMA_VERSION = 7;
+// 8 = separate Stufen für Fehlerhören und musikalische Merkmale.
+const PROFILE_SCHEMA_VERSION = 8;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -3505,6 +3518,14 @@ function migrateUserProfileSchema(raw, options = {}) {
     // römischen Stufen; nur ein bereits gültiger Wert bleibt erhalten.
     out.harmonyLabels = out.harmonyLabels === "functions" ? "functions" : "roman";
     version = 7;
+  }
+  if (version < 8) {
+    // Die beiden Hörübungen speichern ihre Stufen getrennt vom Melodieumfang.
+    // Sicherungen ohne Übungsstand dürfen beim Import keinen Stand vortäuschen.
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { phraseErrorLevel: 1, phraseFeatureLevel: 1, ...out.practice };
+    }
+    version = 8;
   }
   out.schemaVersion = version;
   return out;

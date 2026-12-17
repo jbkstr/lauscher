@@ -20797,6 +20797,37 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   line-height: 1.25;
 }
 
+/* Die zwei Fassungen werden von links nach rechts verfolgt. */
+.phrase-panel {
+  display: grid;
+  gap: 6px;
+  padding: 6px;
+  width: 100%;
+  color: var(--raccoon-mid);
+  font-weight: 700;
+}
+.phrase-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.phrase-pulse {
+  background: var(--surface-warm);
+  border-radius: var(--radius-sm);
+  width: min(9%, 42px);
+  text-align: center;
+  line-height: 32px;
+}
+.phrase-pulse.active {
+  background: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+#viewExercise.fit-2 .phrase-pulse { line-height: 24px; }
+#viewExercise.fit-3 .phrase-panel { gap: 2px; padding: 0; }
+#viewExercise.fit-3 .phrase-pulse { line-height: 20px; }
+#viewExercise.fit-3.fit-4 .phrase-pulse { line-height: 17px; }
+
 /* Theorie nutzt die Verdichtung der Notenzeile und des 2×2-Symbolrasters.
    Bei kurzen Takten die Einzelgruppe nicht auf volle Kartenhöhe aufblasen. */
 #viewExercise .theory-staff .theory-meter {

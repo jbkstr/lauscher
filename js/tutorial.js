@@ -120,6 +120,7 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   if (type === "solfege") return "solfege";
   if (type === "melody") return ex.melodyStyle === "dictation" ? "melody-dictation" : "melody";
   if (type === "rhythm-dictation") return "rhythm-dictation";
+  if (isPhraseListeningMode(type)) return type;
   if (type === "rhythm-tap") return "rhythm-tap";
   if (type === "rhythm-meter" || type === "rhythm-groove") return "rhythm-choice";
   if (isNotationMode(type)) {
@@ -324,6 +325,10 @@ function getTutorialMeta(groupId, ex) {
           { lbl }
         )
       };
+    case "phrase-errors":
+    case "phrase-features":
+      return { title: getLocalizedMixModeLabel(groupId), intro: phraseHint(groupId, ex.level),
+        listen: phrasePrompt(ex), answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }) };
     case "notation-key-id":
     case "notation-scales":
     case "notation-meter":
