@@ -1768,6 +1768,16 @@ registerColocatedPhrases({
     ur: "پہلے ایک ایک ضرب سن کر پہچانیں، پھر سطح 5 سے پورے میزان۔",
     ar: "ميّز بالسماع النبضات المفردة ثم الموازير الكاملة بدءًا من المستوى 5."
   },
+  "Geführtes Vorspielen": {
+    fr: "Écoute guidée",
+    es: "Reproducción guiada",
+    it: "Ascolto guidato",
+    pl: "Prowadzone odtwarzanie",
+    tr: "Rehberli dinleme",
+    uk: "Покрокове програвання",
+    ur: "رہنمائی کے ساتھ پلے بیک",
+    ar: "تشغيل موجّه"
+  },
   "Ab Stufe 5 erst alles, dann Takt für Takt, dann wieder alles abspielen": {
     fr: "Dès le niveau 5, écouter tout l’extrait, puis chaque mesure, puis à nouveau tout l’extrait",
     es: "Desde el nivel 5, escuchar todo, luego compás por compás y de nuevo todo",

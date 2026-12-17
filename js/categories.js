@@ -929,6 +929,49 @@ function bindHarmonyLabelsSegment(container) {
   });
 }
 
+/** Einheitliche Ein/Aus-Optionskarte im Clean-Design (weißer Block + .account-switch) für Übungs-Unterseiten */
+function renderCategorySwitchCard({ id, title, sub = "", checked = false, dataAttr = "" }) {
+  const safeId = escapeHtml(id);
+  const labelId = `${safeId}Label`;
+  const subId = `${safeId}Sub`;
+  return `
+    <div class="category-option-card">
+      <div class="category-option-row" data-category-switch-row>
+        <div class="category-option-text">
+          <span class="category-option-title" id="${labelId}">${escapeHtml(title)}</span>
+          ${sub ? `<span class="category-option-sub" id="${subId}">${escapeHtml(sub)}</span>` : ""}
+        </div>
+        <button
+          type="button"
+          class="account-switch"
+          role="switch"
+          aria-checked="${checked ? "true" : "false"}"
+          aria-labelledby="${labelId}"
+          ${sub ? `aria-describedby="${subId}"` : ""}
+          ${dataAttr}
+        ></button>
+      </div>
+    </div>
+  `;
+}
+
+function bindCategorySwitchCard(container, selector, onToggle) {
+  const sw = container?.querySelector(selector);
+  if (!sw) return;
+  const row = sw.closest("[data-category-switch-row]");
+  sw.addEventListener("click", () => {
+    const next = sw.getAttribute("aria-checked") !== "true";
+    sw.setAttribute("aria-checked", String(next));
+    onToggle(next);
+  });
+  if (row) {
+    row.addEventListener("click", event => {
+      if (event.target.closest("button, a, input, select")) return;
+      sw.click();
+    });
+  }
+}
+
 /** Speichert die Anzeige-Option für Kadenz-Stufen und zeichnet offene Ansichten neu */
 function setHarmonyLabelsPreference(value) {
   if (!state?.profile) return;
@@ -1581,12 +1624,15 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
             </div>
           </div>
 
-          <label class="rhythm-dictation-option">
-            <input type="checkbox" data-int-play-combo ${state.settings.intervalMelodicThenHarmonic ? "checked" : ""}>
-            <span>${tr("Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen", "Ascending & descending: play melodically first, then together")}</span>
-          </label>
+          ${renderCategorySwitchCard({
+            id: "intCustomPlayCombo",
+            title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
+            sub: tr("Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen", "Ascending & descending: play melodically first, then together"),
+            checked: Boolean(state.settings.intervalMelodicThenHarmonic),
+            dataAttr: "data-int-play-combo"
+          })}
 
-          <div class="subpage-nodes-grid" style="margin-top: 0.7rem;">
+          <div class="subpage-nodes-grid">
             <button class="subpage-node-btn" data-launch-int="interval-melodic" data-int-lvl="10">
               ${renderCategoryTypeTile("interval", "interval-melodic")}
               <span class="node-title">${tr("Aufwärts (Eigene Auswahl)", "Ascending (Custom)")}</span>
@@ -1659,8 +1705,8 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         });
       });
 
-      container.querySelector("[data-int-play-combo]")?.addEventListener("change", event => {
-        state.settings.intervalMelodicThenHarmonic = event.target.checked;
+      bindCategorySwitchCard(container, "[data-int-play-combo]", next => {
+        state.settings.intervalMelodicThenHarmonic = next;
         if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
       });
 
@@ -1690,15 +1736,16 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
     `).join("");
 
     container.innerHTML = `
+      ${showComboOption ? renderCategorySwitchCard({
+        id: "intMelodicPlayCombo",
+        title: tr("Nacheinander + zusammen", "Melodic + harmonic"),
+        sub: tr("Erst nacheinander, dann zusammen vorspielen", "Play melodically first, then together"),
+        checked: Boolean(state.settings.intervalMelodicThenHarmonic),
+        dataAttr: "data-int-play-combo"
+      }) : ""}
       <div class="subpage-section">
         <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
         <p class="subpage-section-desc">${sec.desc}</p>
-        ${showComboOption ? `
-          <label class="rhythm-dictation-option">
-            <input type="checkbox" data-int-play-combo ${state.settings.intervalMelodicThenHarmonic ? "checked" : ""}>
-            <span>${tr("Erst nacheinander, dann zusammen vorspielen", "Play melodically first, then together")}</span>
-          </label>
-        ` : ""}
         <div class="subpage-nodes-grid">${renderIntCards(groups.major)}</div>
       </div>
       <div class="subpage-section">
@@ -1718,8 +1765,8 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       </div>
     `;
 
-    container.querySelector("[data-int-play-combo]")?.addEventListener("change", event => {
-      state.settings.intervalMelodicThenHarmonic = event.target.checked;
+    bindCategorySwitchCard(container, "[data-int-play-combo]", next => {
+      state.settings.intervalMelodicThenHarmonic = next;
       if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
     });
 
@@ -2409,10 +2456,6 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
               </div>
             </div>
           </div>
-          <label class="rhythm-dictation-option">
-            <input type="checkbox" data-int-play-combo ${state.settings.intervalMelodicThenHarmonic ? "checked" : ""}>
-            <span>${tr("Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen", "Ascending & descending: play melodically first, then together")}</span>
-          </label>
 
           <div class="subpage-nodes-grid" style="margin-top: 0.7rem;">
             <button class="subpage-node-btn" data-launch-solfege="17">
@@ -2635,17 +2678,19 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
       <div class="subpage-section">
         <h3 class="subpage-section-title">${selectedRhythm.titleHtml || selectedRhythm.title}</h3>
         <p class="subpage-section-desc">${selectedRhythm.desc}</p>
-        ${selectedRhythm.id === "rhythm-dictation" && !isExplorerModeEnabled() ? `
-          <label class="rhythm-dictation-option">
-            <input type="checkbox" data-guided-dictation ${state.settings.rhythmDictationGuided ? "checked" : ""}>
-            ${tr("Ab Stufe 5 erst alles, dann Takt für Takt, dann wieder alles abspielen", "From level 5, play the whole phrase, then each bar, then the whole phrase again")}
-          </label>` : ""}
+        ${selectedRhythm.id === "rhythm-dictation" && !isExplorerModeEnabled() ? renderCategorySwitchCard({
+          id: "rhythmGuidedDictation",
+          title: tr("Geführtes Vorspielen", "Guided playback"),
+          sub: tr("Ab Stufe 5 erst alles, dann Takt für Takt, dann wieder alles abspielen", "From level 5, play the whole phrase, then each bar, then the whole phrase again"),
+          checked: Boolean(state.settings.rhythmDictationGuided),
+          dataAttr: "data-guided-dictation"
+        }) : ""}
         <div class="subpage-nodes-grid">${selectedRhythm.cardsHtml}</div>
       </div>
     `;
 
-    container.querySelector("[data-guided-dictation]")?.addEventListener("change", event => {
-      state.settings.rhythmDictationGuided = event.target.checked;
+    bindCategorySwitchCard(container, "[data-guided-dictation]", next => {
+      state.settings.rhythmDictationGuided = next;
       rememberPracticeProgress();
     });
     container.querySelectorAll("[data-launch-rhythm]").forEach(btn => {

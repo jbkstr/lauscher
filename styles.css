@@ -7292,21 +7292,6 @@ body,
 /* ==========================================
    RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
    ========================================== */
-.rhythm-dictation-option {
-  display: flex;
-  align-items: center;
-  gap: 0.65rem;
-  min-height: 44px;
-  margin-block: 0.6rem 1rem;
-  cursor: pointer;
-}
-
-.rhythm-dictation-option input {
-  flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
-}
-
 .rhythm-glyph-svg {
   display: block;
   margin: 0 auto;
@@ -22298,7 +22283,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 /* ---------- KARTEN, SPRECHBLASEN & DIALOGE ---------- */
 
 /* Konzertsaal: rahmenlose seidige Tiefe mit hauchfeiner oberer Spiegelkante (kein brauner Rahmen-Zaun) */
-:root[data-theme="konzertsaal"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #viewExercise, #viewWarmup, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid, .module-card, .hero-bubble, .account-hero-copy) {
+:root[data-theme="konzertsaal"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #viewExercise, #viewWarmup, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid, .category-option-card, .module-card, .hero-bubble, .account-hero-copy) {
   border-color: transparent;
   box-shadow: inset 0 1px 0 var(--concert-sheen), 0 0 0 1px var(--concert-rim), var(--shadow-card);
 }
@@ -22316,13 +22301,13 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 /* Analog-Studio: gefräste Frontplatten-Module (scharfe Fuge + obere Fase + trockener Stand) */
-:root[data-theme="analogstudio"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #viewExercise, #viewWarmup, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid, .module-card, .hero-bubble, .account-hero-copy, .solfege-keyboard-wrap, .warmup-keyboard-wrap) {
+:root[data-theme="analogstudio"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #viewExercise, #viewWarmup, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid, .category-option-card, .module-card, .hero-bubble, .account-hero-copy, .solfege-keyboard-wrap, .warmup-keyboard-wrap) {
   border-color: transparent;
   box-shadow: var(--studio-module-shadow);
 }
 
 /* Klangkosmos: dunkle Glaskarten */
-:root[data-theme="klangkosmos"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid) {
+:root[data-theme="klangkosmos"] :is(#viewHome, #viewSpace, #viewTools, #viewKnowledge, #viewCategory, #viewPaths, #viewPathDetail, #viewExamSetup, #viewExamResult, #settingsBackdrop, #accountSheetBackdrop) :is(.category-nav-card, .home-action-group, .account-card, .tools-card-group, .k-card-group, .settings-card, .exam-card-group, .category-types-list, .subpage-nodes-grid, .category-option-card) {
   border-color: transparent;
   background-color: var(--cosmos-glass);
   box-shadow: inset 0 0 0 1px rgba(198, 179, 255, 0.13), inset 0 1px 0 rgba(235, 230, 255, 0.06), var(--shadow-card);
@@ -32385,6 +32370,77 @@ button.account-row:focus-visible {
   border: 0;
   padding: 0.9rem 1rem;
   margin-bottom: 0.85rem;
+}
+
+/* Ein/Aus-Optionskarte auf Übungs-Unterseiten (z. B. Melodische Intervalle, Rhythmus-Diktat) */
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-option-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 0;
+  overflow: hidden;
+  margin: 0;
+}
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-section > .category-option-card {
+  margin-bottom: 0.85rem;
+}
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-option-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 58px;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  :is(#viewCategory, #viewPaths, #viewPathDetail) .category-option-row:hover {
+    background: var(--surface-warm);
+    background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
+  }
+}
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-option-row:active {
+  background: var(--surface-warm);
+}
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-option-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.14rem;
+  text-align: start;
+}
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-option-title {
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--raccoon-dark);
+}
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) .category-option-sub {
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.34;
+  color: var(--raccoon-mid);
+}
+
+#viewCategory:not(.show-category-details) .category-option-row {
+  min-height: 52px;
+  padding: 0.62rem 0.9rem;
+  gap: 0.7rem;
+}
+
+#viewCategory:not(.show-category-details) .subpage-section > .category-option-card {
+  margin-bottom: 0.7rem;
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .notation-key-collapse {
