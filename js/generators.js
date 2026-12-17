@@ -392,7 +392,7 @@ function generateExercise() {
   if (typeof beforeDailyRoundExercise === "function" && beforeDailyRoundExercise() === "ended") return;
   if (typeof beforePracticeMixExercise === "function" && beforePracticeMixExercise() === "ended") return;
   if (state.settings.mode === "solfege") {
-    const sCfg = getSolfegeLevelConfig(state.settings.solfegeDifficulty || 1);
+    const sCfg = getSolfegeLevelConfig(getExerciseModeCurrentLevel("solfege"));
     if (sCfg.keyMode === "fixed") {
       state.currentKey = "C";
     } else if (sCfg.keyMode === "session") {
@@ -1313,7 +1313,8 @@ const SING_DEGREE_LEVELS = {
   2: { tonality: "major", keys: ["Do_low", "Re", "Mi", "Fa"] },
   3: { tonality: "major", keys: ["Sol", "La", "Ti", "Do_high"] },
   4: { tonality: "major", keys: null },
-  5: { tonality: "minor", keys: null }
+  5: { tonality: "minor", keys: null },
+  6: { tonality: "minor", scale: "harmonic-minor", keys: null }
 };
 
 function getSingDegreeLevelConfig(level = state?.settings?.singDegreeDifficulty) {
@@ -1326,12 +1327,12 @@ function getSingDegreeStepLabel(step) {
 }
 
 function generateSingDegreeExercise() {
-  const cfg = getSingDegreeLevelConfig();
+  const cfg = getSingDegreeLevelConfig(getExerciseModeCurrentLevel("sing-degree"));
   const tonality = cfg.tonality;
-  const steps = getSolfegeScaleSteps(tonality);
+  const steps = getSolfegeScaleSteps(tonality, cfg.scale);
   const activeSteps = cfg.keys ? steps.filter(st => cfg.keys.includes(st.key)) : steps;
   const activeKeys = activeSteps.map(st => st.key);
-  const reviewScope = tonality === "minor" ? "sing-degree-minor" : "sing-degree";
+  const reviewScope = cfg.scale ? `sing-degree-${cfg.scale}` : tonality === "minor" ? "sing-degree-minor" : "sing-degree";
   const chosenKey = pickTargetKeyWithSessionReview(reviewScope, activeKeys, getLastTargetKeyForType("sing-degree"));
   const step = activeSteps.find(st => st.key === chosenKey) || activeSteps[0];
 
@@ -1363,6 +1364,7 @@ function generateSingDegreeExercise() {
     isSingMatch: true,
     rootMidi: tonicMidi,
     targetMidi,
+    scale: cfg.scale,
     tonality,
     keyCode: keyInfo.keyCode,
     keyName: keyInfo.keyName,
@@ -2159,21 +2161,21 @@ function getSolfegeOctaveShiftForBand(keyboardMidi, bandKey) {
 
 /** Abgefragte Solfège-Stufen einer Stufen-Konfiguration (getSolfegeLevelConfig) */
 function getSolfegeActiveSteps(sCfg) {
-  const scaleSteps = getSolfegeScaleSteps(sCfg?.tonality);
+  const scaleSteps = getSolfegeScaleSteps(sCfg?.tonality, sCfg?.scale);
   if (sCfg?.range === "do-fa") return scaleSteps.slice(0, 4);
   if (sCfg?.range === "sol-do") return scaleSteps.slice(4, 8);
   return scaleSteps;
 }
 
 function generateSolfegeExercise(rootMidi) {
-  const sCfg = getSolfegeLevelConfig(state.settings.solfegeDifficulty || 1);
+  const sCfg = getSolfegeLevelConfig(getExerciseModeCurrentLevel("solfege"));
   const tonality = sCfg.tonality;
   const solfegeRange = sCfg.range;
   const isMultiOctave = sCfg.isMultiOctave;
   const activeSteps = getSolfegeActiveSteps(sCfg);
   const activeKeys = activeSteps.map(st => st.key);
   const activeSemitones = activeSteps.map(st => st.semitones);
-  const reviewScope = tonality === "minor" ? "solfege-minor" : "solfege";
+  const reviewScope = sCfg.scale ? `solfege-${sCfg.scale}` : tonality === "minor" ? "solfege-minor" : "solfege";
 
   // Typ ist immer "solfege" (auch in Moll), der Scope unterscheidet nur das Gedächtnis
   const solfegeLastKey = getLastTargetKeyForType("solfege");
@@ -2205,6 +2207,7 @@ function generateSolfegeExercise(rootMidi) {
     rootMidi: rootMidi,
     keyCode: state.currentKey,
     tonality: tonality,
+    scale: sCfg.scale,
     solfegeRange: solfegeRange,
     activeSemitones: activeSemitones,
     isCustomSolfege: sCfg.isCustom,
@@ -2234,12 +2237,13 @@ function generateSolfegeExercise(rootMidi) {
  */
 function generateMelodyExercise(rootMidi) {
   const melodyStyle = state.settings.melodyStyle || "rhythmic";
-  const range = state.settings.melodyRange || "do-fa";
+  const range = getExerciseModeCurrentLevel("melody");
   const rangeCfg = getLocalizedMelodyRange(range) || getLocalizedMelodyRange("do-fa");
   const isMultiOctave = state.settings.melodyOctaveMode === "multi";
   const isRandomKey = state.settings.melodyKeyMode === "random";
   const allowedSemitones = new Set(rangeCfg.semitones);
-  const pool = SOLFEGE_SCALE_STEPS.filter(step => allowedSemitones.has(step.semitones));
+  const tonality = rangeCfg.tonality || "major";
+  const pool = getSolfegeScaleSteps(tonality, range).filter(step => allowedSemitones.has(step.semitones));
 
   const template = pickMelodyPhraseTemplate(range, melodyStyle);
   const generatedSteps = generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi);
@@ -2290,10 +2294,12 @@ function generateMelodyExercise(rootMidi) {
   const { firstWhite: leftFrameMidi, lastWhite: rightFrameMidi } = getSolfegeKeyboardBounds(rootMidi);
   const leftFrameName = getWhiteNoteLabel(((leftFrameMidi % 12) + 12) % 12);
   const rightFrameName = getWhiteNoteLabel(((rightFrameMidi % 12) + 12) % 12);
-  const keyBaseName = getKeyDisplayName(state.currentKey);
+  const keyBaseName = getKeyDisplayName(state.currentKey, tonality);
 
   state.currentExercise = {
     type: "melody",
+    tonality,
+    scale: range,
     melodyStyle: melodyStyle,
     templateId: template.id,
     meterKey: template.meter || "4/4",
@@ -2308,7 +2314,7 @@ function generateMelodyExercise(rootMidi) {
     isMultiOctave: isMultiOctave,
       keyName: `${keyBaseName} (${leftFrameName}–${rightFrameName})`,
       activeSemitones: rangeCfg.semitones,
-      cadenceBars: buildContextCadenceBars(rootMidi),
+      cadenceBars: buildContextCadenceBars(rootMidi, tonality),
       melodySlots: melodySlots,
       melodyStep: 0,
       bars: melodySlots
@@ -3542,7 +3548,7 @@ function refreshExerciseLocalization(ex) {
     const rightFrameName = getWhiteNoteLabel(((rightFrameMidi % 12) + 12) % 12);
     ex.keyName = `${getKeyDisplayName(keyCode, tonality)} (${leftFrameName}–${rightFrameName})`;
     if (ex.targetItem?.key) {
-      const baseStep = getSolfegeScaleSteps(tonality).find(s => s.key === ex.targetItem.key);
+      const baseStep = getSolfegeScaleSteps(tonality, ex.scale).find(s => s.key === ex.targetItem.key);
       ex.targetItem.label = getLocalizedSolfegeStepLabel(ex.targetItem.key, baseStep?.label || ex.targetItem.label);
     }
     ex.bars = buildContextCadenceBars(ex.rootMidi, tonality);
@@ -3557,10 +3563,10 @@ function refreshExerciseLocalization(ex) {
     const leftFrameName = getWhiteNoteLabel(((leftFrameMidi % 12) + 12) % 12);
     const rightFrameName = getWhiteNoteLabel(((rightFrameMidi % 12) + 12) % 12);
     ex.rangeLabel = rangeCfg.label;
-    ex.keyName = `${getKeyDisplayName(keyCode)} (${leftFrameName}–${rightFrameName})`;
-    ex.cadenceBars = buildContextCadenceBars(ex.rootMidi);
+    ex.keyName = `${getKeyDisplayName(keyCode, ex.tonality)} (${leftFrameName}–${rightFrameName})`;
+    ex.cadenceBars = buildContextCadenceBars(ex.rootMidi, ex.tonality);
     (ex.melodySlots || []).forEach(slot => {
-      const baseStep = SOLFEGE_SCALE_STEPS.find(s => s.key === slot.key);
+      const baseStep = getSolfegeScaleSteps(ex.tonality, ex.scale).find(s => s.key === slot.key);
       slot.label = getLocalizedSolfegeStepLabel(slot.key, baseStep?.label || slot.label);
       slot.germanNote = midiToGermanNote(slot.playedMidi, preferFlat).replace(/[0-9]/g, "");
     });

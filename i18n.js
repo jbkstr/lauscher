@@ -794,6 +794,9 @@ function getLocalizedSolfegeStepLabel(stepKey, deFallback) {
 }
 
 function getLocalizedMelodyRange(rangeKey) {
+  if (rangeKey === "harmonic-minor") {
+    return { ...MELODY_RANGE_CONFIG[rangeKey], label: tr("Harmonisch Moll", "Harmonic Minor") };
+  }
   return localizeEntryByTable(MELODY_RANGE_CONFIG[rangeKey], "melodyRanges", rangeKey);
 }
 

@@ -1135,7 +1135,7 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
   // Kontrast: die Stufe der fälschlich gedrückten Taste (leitereigene Tasten, sonst keiner)
   let contrastKey = null;
   if (!isCorrect && Number.isFinite(clickedKeyDef?.midi) && Number.isFinite(ex.rootMidi)) {
-    const chosenStep = getSolfegeScaleSteps(ex.tonality).find(st => ex.rootMidi + st.semitones === clickedKeyDef.midi);
+    const chosenStep = getSolfegeScaleSteps(ex.tonality, ex.scale).find(st => ex.rootMidi + st.semitones === clickedKeyDef.midi);
     contrastKey = chosenStep?.key ?? null;
   }
   if (!isListenOnly) noteSessionReviewAnswer(ex, isCorrect, contrastKey);

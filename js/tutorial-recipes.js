@@ -1183,12 +1183,12 @@ function buildTutorialChordSvg(activeKind = "overview", variant = "harmonic") {
   `;
 }
 
-function buildTutorialSolfegeSvg(activeKind = "overview", isMinor = false) {
+function buildTutorialSolfegeSvg(activeKind = "overview", isMinor = false, scale) {
   const homeHi = activeKind === "home";
   const openHi = activeKind === "open";
   const pullHi = activeKind === "pull";
-  const names = isMinor
-    ? ["La", "Ti", "Do", "Re", "Mi", "Fa", "Si", "La"]
+  const names = scale === "harmonic-minor" ? getSolfegeScaleSteps("minor", scale).map(step => step.syllable)
+    : isMinor ? ["La", "Ti", "Do", "Re", "Mi", "Fa", "Si", "La"]
     : ["Do", "Re", "Mi", "Fa", "Sol", "La", "Ti", "Do"];
   const lblPull = escapeHtml(tr("zieht heim!", "pulls home!"));
 
@@ -1539,6 +1539,7 @@ function buildCuratedSolfegeDemoExercise(baseEx) {
     rootMidi,
     keyCode,
     tonality,
+    scale: sCfg.scale,
     solfegeRange: sCfg.range,
     activeSemitones: activeSteps.map(st => st.semitones),
     isCustomSolfege: sCfg.isCustom,
@@ -1798,7 +1799,7 @@ Object.assign(TUTORIAL_RECIPES, {
         "Du rätst keine abstrakten Frequenzen, sondern hörst die Zugkraft Richtung Zuhause!",
         "You’re not guessing abstract pitches — you’re hearing each note’s pull toward home!"
       ),
-      ideaSvg: (ex) => buildTutorialSolfegeSvg("overview", ex?.tonality === "minor"),
+      ideaSvg: (ex) => buildTutorialSolfegeSvg("overview", ex?.tonality === "minor", ex?.scale),
       contrastTitle: () => tr("Töne im Tonart-Kontext hören!", "Hear notes in key context!"),
       contrastHint: () => tr(
         "Jedes Beispiel spielt erst kurz „Zuhause“ – hör den Unterschied zwischen Ruhe, Weite und Zugkraft!",
@@ -1808,9 +1809,10 @@ Object.assign(TUTORIAL_RECIPES, {
         "Genau das trainiert Solfège: Jede Stufe hat ihren eigenen Charakter!",
         "That’s what Solfège trains: every degree has its own unmistakable character!"
       ),
-      contrastSvg: (activeId, ex) => buildTutorialSolfegeSvg(activeId || "overview", ex?.tonality === "minor"),
+      contrastSvg: (activeId, ex) => buildTutorialSolfegeSvg(activeId || "overview", ex?.tonality === "minor", ex?.scale),
       contrastOptions: (ex) => {
         const isMinor = ex?.tonality === "minor";
+        const useLa = isMinor && ex.scale !== "harmonic-minor";
         const anchorChord = isMinor ? ["A3", "C4", "E4"] : ["C4", "E4", "G4"];
         const bass = isMinor ? "A2" : "C3";
         const playInContext = (notes) => {
@@ -1824,21 +1826,21 @@ Object.assign(TUTORIAL_RECIPES, {
           {
             id: "home",
             tone: "sage",
-            title: isMinor ? tr("Zuhause (La)", "Home (La)") : tr("Zuhause (Do)", "Home (Do)"),
+            title: useLa ? tr("Zuhause (La)", "Home (La)") : tr("Zuhause (Do)", "Home (Do)"),
             sub: tr("völlig ruhig", "completely settled"),
             play: () => playInContext([isMinor ? "A4" : "C4"])
           },
           {
             id: "open",
             tone: "lilac",
-            title: isMinor ? tr("Offen (Mi)", "Open (Mi)") : tr("Offen (Sol)", "Open (Sol)"),
+            title: useLa ? tr("Offen (Mi)", "Open (Mi)") : tr("Offen (Sol)", "Open (Sol)"),
             sub: tr("stabil & weit", "stable & open"),
             play: () => playInContext([isMinor ? "E4" : "G4"])
           },
           {
             id: "pull",
             tone: "peach",
-            title: isMinor ? tr("Zugkraft (Si → La)", "Pull (Si → La)") : tr("Zugkraft (Ti → Do)", "Pull (Ti → Do)"),
+            title: useLa ? tr("Zugkraft (Si → La)", "Pull (Si → La)") : tr("Zugkraft (Ti → Do)", "Pull (Ti → Do)"),
             sub: tr("will sofort nach oben heim!", "pulls right up to home!"),
             play: () => playInContext(isMinor ? ["G#4", "A4"] : ["B4", "C5"])
           }

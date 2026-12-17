@@ -97,6 +97,34 @@ module.exports = (t) => {
 
   t.suite("generators");
 
+  t.test("Harmonisch Moll: Leitton, Auflösung und Mollkadenz in allen drei Übungen", (ctx) => {
+    const state = ctx.resetAppState();
+    const offsets = [0, 2, 3, 5, 7, 8, 11, 12];
+    const steps = sb.getSolfegeActiveSteps(sb.getSolfegeLevelConfig(18));
+    assert.deepEqual(Array.from(steps, s => s.semitones), offsets);
+    assert.deepEqual(Array.from(steps[4].resolveOffsets), [7, 8, 11, 12]);
+    assert.deepEqual(Array.from(steps[5].resolveOffsets), [8, 11, 12]);
+    assert.equal(steps[6].key, "Ti");
+    assert.equal(sb.getSolfegeDegreeBadgeText(11, "minor"), "7");
+    assert.equal(sb.getSolfegeActiveSteps(sb.getSolfegeLevelConfig(11))[6].key, "Te");
+    assert.ok(sb.getSolfegeLevelConfig(17).isCustom);
+    assert.equal(sb.getFocusDrillLevel("solfege-harmonic-minor", ["Le", "Ti"]), 18);
+    for (const [mode, level] of [["solfege", 18], ["sing-degree", 6], ["melody", "harmonic-minor"]]) {
+      setModeLevel(state, mode, level);
+      for (const style of ["steady", "rhythmic", "dictation"]) {
+        state.settings.melodyStyle = style;
+        const ex = generate(mode);
+        assert.equal(ex.tonality, "minor");
+        assert.equal(ex.scale, "harmonic-minor");
+        const notes = ex.melodySlots || [ex.targetItem];
+        for (const note of notes) {
+          assert.equal(steps[offsets.indexOf(note.midi - ex.rootMidi)]?.key, note.key);
+        }
+        if (ex.melodySlots) assert.deepEqual(Array.from(ex.cadenceBars, b => b.key), ["i", "VI", "iv", "V"]);
+      }
+    }
+  });
+
   t.test("Fuzzing: alle Registry-Modi × Stufen – gültige Aufgaben, eindeutige Antworten, kein Hängen", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
     const helpers = { noteToMidi: getLex("noteToMidi"), chords: getLex("HARMONIC_DATA").chords || null };

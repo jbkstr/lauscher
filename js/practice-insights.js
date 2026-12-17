@@ -128,14 +128,14 @@ function makeCadenceFocusConfig(mode, isMinor) {
   };
 }
 
-function makeSolfegeFocusConfig(isMinor) {
+function makeSolfegeFocusConfig(isMinor, scale) {
   return {
     mode: "solfege",
     setting: "solfegeDifficulty",
-    levels: isMinor ? [9, 10, 11, 12, 13, 14, 15, 16] : [1, 2, 3, 4, 5, 6, 7, 8],
+    levels: scale === "harmonic-minor" ? [18] : isMinor ? [9, 10, 11, 12, 13, 14, 15, 16] : [1, 2, 3, 4, 5, 6, 7, 8],
     pool: lvl => getSolfegeActiveSteps(getSolfegeLevelConfig(lvl)).map(st => st.key),
     label: key => {
-      const step = getSolfegeScaleSteps(isMinor ? "minor" : "major").find(st => st.key === key);
+      const step = getSolfegeScaleSteps(isMinor ? "minor" : "major", scale).find(st => st.key === key);
       if (!step) return key;
       return key === "Do_high" ? `${step.syllable} ↑` : step.syllable;
     }
@@ -178,6 +178,7 @@ function getFocusScopeConfig(scope) {
       "cadence-minor": makeCadenceFocusConfig("cadence-minor", true),
       "solfege": makeSolfegeFocusConfig(false),
       "solfege-minor": makeSolfegeFocusConfig(true),
+      "solfege-harmonic-minor": makeSolfegeFocusConfig(true, "harmonic-minor"),
       "rhythm-meter": {
         mode: "rhythm-meter",
         setting: "rhythmMeterDifficulty",
@@ -279,6 +280,7 @@ function getTrickySpotLabels(spot) {
   } catch (_) {
     exerciseLabel = "";
   }
+  if (spot.scope === "solfege-harmonic-minor") exerciseLabel = `${exerciseLabel} (${tr("Harmonisch Moll", "Harmonic Minor")})`;
   if (spot.scope === "solfege-minor") exerciseLabel = `${exerciseLabel} (${tr("Moll", "Minor")})`;
   return {
     a: labelOf(spot.keys[0]),

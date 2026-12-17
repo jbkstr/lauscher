@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Harmonic minor in scale-degree listening and singing, plus steady, rhythmic and dictation melodies with fixed or changing keys.
 - Three new learning paths, "Theory & Ear" at foundation, intermediate and advanced level, modelled on the bronze, silver and gold (D1–D3) theory and ear exams of German music associations. They combine rhythm, interval, melody, chord and note-reading steps with exams. Lauscher is independent and not affiliated with any examining body; the Terms now say so.
 - Three exam-style interval exams by range: up to the fifth, up to the octave, and up to the octave with the tritone, each ascending, descending and harmonic.
 - "… singing" exercises now show progress markers on their levels, like the other exercises.

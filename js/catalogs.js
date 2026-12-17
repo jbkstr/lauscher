@@ -1665,13 +1665,13 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "solfege": Object.freeze({
     label: "Solfège", category: "solfege", kind: "mix",
     levelSettingKey: "solfegeDifficulty", practiceNodeLevelKey: "solfegeDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]), supportsBpm: true,
-    explorerMaxLevel: 4, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16])
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]), supportsBpm: true,
+    explorerMaxLevel: 4, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18])
   }),
   "melody": Object.freeze({
     label: "Melodie-Phrasen", category: "melody", kind: "mix",
     levelSettingKey: "melodyRange", practiceNodeLevelKey: null,
-    levels: Object.freeze(["do-fa", "sol-do", "full"]), supportsBpm: true,
+    levels: Object.freeze(["do-fa", "sol-do", "full", "harmonic-minor"]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
   "rhythm-meter": Object.freeze({
@@ -1804,7 +1804,7 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "sing-degree": Object.freeze({
     label: "Stufen treffen", category: "solfege", kind: "sing",
     levelSettingKey: "singDegreeDifficulty", practiceNodeLevelKey: "singDegreeDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: null
   }),
   // Aktive MIDI-Spielübungen (js/midi-play.js – nicht in MIX_MODE_CATALOG)
@@ -3523,7 +3523,7 @@ const PRACTICE_OPTION_RULES = {
   solfegeCustomTonality: ["major", "minor"],
   solfegeCustomRange: ["do-fa", "sol-do", "full"],
   solfegeCustomOctave: ["single", "multi"],
-  melodyRange: ["do-fa", "sol-do", "full"],
+  melodyRange: EXERCISE_MODE_REGISTRY.melody.levels,
   melodyKeyMode: ["fixed", "random"],
   melodyOctaveMode: ["single", "multi"],
   melodyStyle: ["steady", "rhythmic", "dictation"],
@@ -3651,7 +3651,7 @@ function sanitizeExerciseConfig(raw, options = {}) {
   let level = validLevels[0] ?? 1;
   if (mode === "melody") {
     const mr = raw.melodyRange || raw.level;
-    level = ["do-fa", "sol-do", "full"].includes(mr) ? mr : "do-fa";
+    level = validLevels.includes(mr) ? mr : "do-fa";
   } else if (mode === "interval-custom") {
     level = 1;
   } else {

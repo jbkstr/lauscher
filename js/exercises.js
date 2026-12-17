@@ -149,7 +149,7 @@ function renderSolfegeKeyboard() {
   const { firstWhite, lastWhite } = getSolfegeKeyboardBounds(rootMidi);
 
   // Zuordnung der 8 Tonleiter-Töne (Dur: Do–Ti–Do, Moll: Do–Re–Me–Fa–Sol–Le–Te–Do) in dieser Oktave
-  const scaleSteps = getSolfegeScaleSteps(state.currentExercise?.tonality || "major");
+  const scaleSteps = getSolfegeScaleSteps(state.currentExercise?.tonality || "major", state.currentExercise?.scale);
   const allScaleEntries = scaleSteps.map(st => [rootMidi + st.semitones, st.syllable]);
   const activeOffsets = Array.isArray(state.currentExercise?.activeSemitones)
     ? new Set(state.currentExercise.activeSemitones)

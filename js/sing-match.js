@@ -125,7 +125,8 @@ function getSingDegreeLevelLabel(lvl) {
     2: `${lab("Do")}–${lab("Fa")}`,
     3: `${lab("Sol")}–${lab("Do")}`,
     4: tr("Ganze Dur-Tonleiter", "Full Major Scale"),
-    5: tr("Ganze Moll-Tonleiter", "Full Minor Scale")
+    5: tr("Ganze Moll-Tonleiter", "Full Minor Scale"),
+    6: tr("Harmonisch Moll", "Harmonic Minor")
   };
   return names[lvl] || names[1];
 }

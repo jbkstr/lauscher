@@ -44,15 +44,15 @@ registerColocatedPhrases({
     tr: "9 seviye • mikrofonla",
     ar: "9 مستويات • مع الميكروفون"
   },
-  "5 Stufen • mit Mikrofon": {
-    fr: "5 niveaux • avec micro",
-    es: "5 niveles • con micrófono",
-    it: "5 livelli • con microfono",
-    pl: "5 poziomów • z mikrofonem",
-    uk: "5 рівнів • з мікрофоном",
-    ur: "5 درجے • مائیکروفون کے ساتھ",
-    tr: "5 seviye • mikrofonla",
-    ar: "5 مستويات • مع الميكروفون"
+  "6 Stufen • mit Mikrofon": {
+    fr: "6 niveaux • avec micro",
+    es: "6 niveles • con micrófono",
+    it: "6 livelli • con microfono",
+    pl: "6 poziomów • z mikrofonem",
+    uk: "6 рівнів • з мікрофоном",
+    ur: "6 درجے • مائیکروفون کے ساتھ",
+    tr: "6 seviye • mikrofonla",
+    ar: "6 مستويات • مع الميكروفون"
   },
   "Richtung:": {
     fr: "Direction :",

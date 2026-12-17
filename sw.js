@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.50.0-beta-b68-4b809a5a9da1";
+const CACHE_NAME = "lauscher-0.50.0-beta-b68-8057dc2e5e30";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -101,14 +101,14 @@ const RUNTIME_CACHE_KEYS = {
   "./samples/brass-bundle.js": "./samples/brass-bundle.js?h=9ba6b61607ce",
   "./samples/bass-bundle.js": "./samples/bass-bundle.js?h=dd3c982724cd",
   "./samples/voice-bundle.js": "./samples/voice-bundle.js?h=4d8bf0fb66fc",
-  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=07d4863a8e68",
-  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=1ae32604d6ef",
-  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=0763e62a46bc",
-  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=07eb03ef31de",
-  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=93824ff99157",
-  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=c8205b9bb49b",
-  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=a549b51d42f3",
-  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=03ded2824085",
+  "./i18n/dist/lang-fr.js": "./i18n/dist/lang-fr.js?h=a33fa57ccf37",
+  "./i18n/dist/lang-es.js": "./i18n/dist/lang-es.js?h=5cc0ee0f0233",
+  "./i18n/dist/lang-it.js": "./i18n/dist/lang-it.js?h=1139d09b3476",
+  "./i18n/dist/lang-pl.js": "./i18n/dist/lang-pl.js?h=d2d9cbcb0d26",
+  "./i18n/dist/lang-tr.js": "./i18n/dist/lang-tr.js?h=b3e2e750d721",
+  "./i18n/dist/lang-uk.js": "./i18n/dist/lang-uk.js?h=28a5081b5af9",
+  "./i18n/dist/lang-ur.js": "./i18n/dist/lang-ur.js?h=033aa57f52b4",
+  "./i18n/dist/lang-ar.js": "./i18n/dist/lang-ar.js?h=5f0afc63d6d2",
   "./knowledge-fr.js": "./knowledge-fr.js?h=40afa253769a",
   "./knowledge-es.js": "./knowledge-es.js?h=b802c8726be6",
   "./knowledge-it.js": "./knowledge-it.js?h=9139bdd93666",

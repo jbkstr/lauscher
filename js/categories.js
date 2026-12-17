@@ -1709,19 +1709,20 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
 }
 
 function renderMelodyCategoryPage(container, activeSection, categoryKey) {
+  const levelsMeta = `${tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("melody").levels.length })} • ${tr("Dur & Moll", "Major & Minor")}`;
   const MELODY_TYPE_ITEMS = [
     {
       id: "steady",
       title: tr("Gleichmäßig (Basis)", "Steady (Basics)"),
       desc: tr("4 gleichlange halbe Noten – voller Fokus auf Tonhöhen & Solfège-Stufen", "4 steady half notes — full focus on pitch & Solfège degrees"),
-      meta: tr("3 Tonräume • Do–Fa, Sol–Do & Ganze Tonart", "3 Ranges • Do–Fa, Sol–Do & Full Key"),
+      meta: levelsMeta,
       isBeginner: true
     },
     {
       id: "rhythmic",
       title: tr("Rhythmische Melodie", "Rhythmic Melody"),
       desc: tr("4–6 Töne in echten Phrasen (4/4 & 3/4) – der Rhythmus ist sichtbar vorgegeben", "4–6 notes in musical phrases (4/4 & 3/4) — rhythm is shown as a guide"),
-      meta: tr("3 Tonräume • Do–Fa, Sol–Do & Ganze Tonart", "3 Ranges • Do–Fa, Sol–Do & Full Key"),
+      meta: levelsMeta,
       isBeginner: true
     },
     {
@@ -1729,12 +1730,13 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
       title: tr("Kombi-Diktat", "Full Dictation"),
       desc: tr("Tonhöhe UND Notenlänge (♪, ♩, ♩., 𝅗𝅥) gemeinsam nach Gehör heraushören", "Identify both pitch AND note duration (♪, ♩, ♩., 𝅗𝅥) together by ear")
         .replace("(♪, ♩, ♩., 𝅗𝅥)", '<span class="nowrap-group">(♪, ♩, ♩., 𝅗𝅥)</span>'),
-      meta: tr("3 Tonräume • Do–Fa, Sol–Do & Ganze Tonart", "3 Ranges • Do–Fa, Sol–Do & Full Key"),
+      meta: levelsMeta,
       isBeginner: false
     }
   ];
 
   const getMelodyRangeDesc = (range, style) => {
+    if (range === "harmonic-minor") return '<span dir="ltr">Do · Re · Me · Fa · Sol · Le · Ti · Do</span>';
     if (style === "steady") {
       if (range === "do-fa") return tr("4 halbe Noten aus Do, Re, Mi und Fa – ideal für den Einstieg", "4 half notes from Do, Re, Mi, and Fa — ideal for getting started");
       if (range === "sol-do") return tr("4 halbe Noten im oberen Spannungsraum (Sol, La, Ti, Do)", "4 half notes in the upper tetrachord (Sol, La, Ti, Do)");
@@ -1754,7 +1756,8 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
   const MELODY_SECTIONS = [
     { range: "do-fa",  title: tr("Stufe 1: Do – Fa", "Level 1: Do – Fa") },
     { range: "sol-do", title: tr("Stufe 2: Sol – Do", "Level 2: Sol – Do") },
-    { range: "full",   title: tr("Stufe 3: Ganze Tonart", "Level 3: Full Key") }
+    { range: "full",   title: tr("Stufe 3: Ganze Tonart", "Level 3: Full Key") },
+    { range: "harmonic-minor", title: `${tr("Stufe", "Level")} 4 · ${tr("Harmonisch Moll", "Harmonic Minor")}` }
   ];
 
   const MELODY_VARIANTS = [
@@ -1763,6 +1766,16 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     { keyMode: "fixed",  octave: "multi",  circle: "circle-peach", badge: "C • ∞", title: tr("C-Dur (Mehrere Oktaven)", "C Major (Multi-Octave)"),     sub: tr("Feste Tonart C-Dur, Oktavsprünge", "Fixed key C Major, octave leaps") },
     { keyMode: "random", octave: "multi",  circle: "circle-lilac", badge: "? • ∞", title: tr("Zufallstonarten (Mehrere Okt.)", "Random Keys (Multi-Octave)"), sub: tr("Wechselnde Tonarten & Oktaven", "Changing keys & octaves") }
   ];
+
+  function melodyVariantsForRange(range) {
+    if (range !== "harmonic-minor") return MELODY_VARIANTS;
+    return MELODY_VARIANTS.map(v => v.keyMode === "random" ? v : {
+      ...v,
+      badge: v.octave === "single" ? "c • 1" : "c • ∞",
+      title: getKeyDisplayName("C", "minor"),
+      sub: v.octave === "single" ? tr("1 Oktave", "1 Octave") : tr("Mehrere Okt.", "Multi-Octave")
+    });
+  }
 
   const selectedMelType = activeSection ? MELODY_TYPE_ITEMS.find(t => t.id === activeSection) : null;
   if (!selectedMelType) {
@@ -1776,7 +1789,7 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
         <h3 class="subpage-section-title">${sec.title}</h3>
         <p class="subpage-section-desc">${getMelodyRangeDesc(sec.range, selectedMelType.id)}</p>
         <div class="subpage-nodes-grid">
-          ${MELODY_VARIANTS.map(v => `
+          ${melodyVariantsForRange(sec.range).map(v => `
             <button class="subpage-node-btn"
               data-launch-melody="${sec.range}"
               data-melody-key="${v.keyMode}"
@@ -1809,6 +1822,8 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
 }
 
 function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
+  // Eigene Tonart (17) hat einen separaten Menüeintrag.
+  const levelsMeta = `${tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("solfege").levels.length - 1 })} • ${tr("Dur & Moll", "Major & Minor")}`;
   const SOLFEGE_TYPE_ITEMS = [
     {
       id: "major",
@@ -1816,7 +1831,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
       headerTitle: tr("Solfège • Dur", "Solfège • Major"),
       desc: tr("Höre die Dur-Kadenz (I–vi–IV–V) und erkenne die gespielte Tonstufe auf der Klaviatur", "Hear the major cadence (I–vi–IV–V) and identify the target scale degree on the keyboard"),
       menuDesc: tr("Eine Kadenz stellt die Tonart ein – erkenne die Stufe, die danach erklingt. In Dur oder Moll.", "A cadence sets the key – identify the degree that follows. In major or minor."),
-      meta: `${tf("{n} Stufen", "{n} Levels", { n: 8 })} • ${tr("Dur & Moll", "Major & Minor")}`,
+      meta: levelsMeta,
       isBeginner: true
     },
     {
@@ -1825,7 +1840,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
       headerTitle: tr("Solfège • Moll", "Solfège • Minor"),
       desc: tr("Höre die Moll-Kadenz (i–VI–iv–V) und erkenne die gespielte Tonstufe in Natürlich Moll", "Hear the minor cadence (i–VI–iv–V) and identify the target degree in Natural Minor"),
       menuDesc: tr("Eine Kadenz stellt die Tonart ein – erkenne die Stufe, die danach erklingt. In Dur oder Moll.", "A cadence sets the key – identify the degree that follows. In major or minor."),
-      meta: `${tf("{n} Stufen", "{n} Levels", { n: 8 })} • ${tr("Dur & Moll", "Major & Minor")}`,
+      meta: levelsMeta,
       isBeginner: true
     },
     {
@@ -1843,7 +1858,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
         "Eine Kadenz stellt die Tonart ein, dann singst du die angezeigte Stufe – Lauscher hört über das Mikrofon zu.",
         "A cadence sets the key, then you sing the degree shown — Lauscher listens through the microphone."
       ),
-      meta: tr("5 Stufen • mit Mikrofon", "5 Levels • with microphone"),
+      meta: tr("6 Stufen • mit Mikrofon", "6 Levels • with microphone"),
       isBeginner: false
     }
   ];
@@ -1875,7 +1890,8 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
       { lvl: 2, title: tr("Stufe 2: Untere Hälfte", "Level 2: Lower Half") },
       { lvl: 3, title: tr("Stufe 3: Obere Hälfte", "Level 3: Upper Half") },
       { lvl: 4, title: tr("Stufe 4: Dur-Tonleiter", "Level 4: Major Scale") },
-      { lvl: 5, title: tr("Stufe 5: Moll-Tonleiter", "Level 5: Minor Scale") }
+      { lvl: 5, title: tr("Stufe 5: Moll-Tonleiter", "Level 5: Minor Scale") },
+      { lvl: 6, title: `${tr("Stufe", "Level")} 6 · ${tr("Harmonisch Moll", "Harmonic Minor")}` }
     ];
     container.innerHTML = `
       <div class="subpage-section">
@@ -1886,7 +1902,7 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
             <button class="subpage-node-btn" data-launch-sing-degree="${card.lvl}">
               <div class="node-circle"></div>
               <span class="node-title">${card.title}</span>
-              <span class="node-sub">${escapeHtml(getSingDegreeLevelLabel(card.lvl))}</span>
+              <span class="node-sub">${escapeHtml(card.lvl === 6 ? "Do · Re · Me · Fa · Sol · Le · Ti" : getSingDegreeLevelLabel(card.lvl))}</span>
             </button>
           `).join("")}
         </div>
@@ -2022,6 +2038,16 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
             <div class="node-circle circle-sage">${REFRESH_ICON_SVG} • ∞</div>
             <span class="node-title">${tr("Moll 8: Tonartwechsel (Mehrere Okt.)", "Minor 8: Key Changes (Multi-Oct.)")}</span>
             <span class="node-sub">${tr("Neue Moll-Tonart & Oktave nach jeder Antwort", "New minor key & octave after every answer")}</span>
+          </button>
+        </div>
+      </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Harmonisch Moll", "Harmonic Minor")}</h3>
+        <div class="subpage-nodes-grid">
+          <button class="subpage-node-btn" data-launch-solfege="18">
+            <div class="node-circle circle-lilac">c • 1</div>
+            <span class="node-title">${tr("c-Moll, 1 Oktave", "C Minor, 1 Octave")}</span>
+            <span class="node-sub" dir="ltr">Do · Re · Me · Fa · Sol · Le · Ti</span>
           </button>
         </div>
       </div>
@@ -3604,9 +3630,9 @@ function buildAutoQuickMixSequences() {
 
   // Solfège: Dur (1–8) & Moll (9–16)
   pushLevels("solfege", "major", "solfege", [1, 2, 3, 4, 5, 6, 7, 8]);
-  pushLevels("solfege", "minor", "solfege", [9, 10, 11, 12, 13, 14, 15, 16]);
+  pushLevels("solfege", "minor", "solfege", [9, 10, 11, 12, 13, 14, 15, 16, 18]);
 
-  // Melodien: je Stil (steady, rhythmic, dictation) × Bereich (do-fa, sol-do, full)
+  // Melodien: je Stil (steady, rhythmic, dictation) × Tonraum
   const melVariants = [
     { keyMode: "fixed", octave: "single" },
     { keyMode: "random", octave: "single" },
@@ -3614,7 +3640,7 @@ function buildAutoQuickMixSequences() {
     { keyMode: "random", octave: "multi" }
   ];
   ["rhythmic", "steady", "dictation"].forEach(style => {
-    ["do-fa", "sol-do", "full"].forEach(range => {
+    getExerciseModeSpec("melody").levels.forEach(range => {
       seqs.push({
         category: "melody",
         sectionId: style,
@@ -3887,7 +3913,7 @@ function formatAutoQuickMixDisplay(item) {
       : String(item.melodyRange || item.level);
     const keyLbl = item.melodyKeyMode === "random"
       ? tr("Zufallstonarten", "Random Keys")
-      : tr("C-Dur", "C Major");
+      : getKeyDisplayName("C", getLocalizedMelodyRange(item.melodyRange || item.level)?.tonality);
     const octSuffix = item.melodyOctaveMode === "multi"
       ? ` • ${tr("Mehrere Okt.", "Multi-Octave")}`
       : "";

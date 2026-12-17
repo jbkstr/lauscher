@@ -919,14 +919,25 @@ const SOLFEGE_MINOR_SCALE_STEPS = [
   { key: "Do_high", syllable: "Do",  label: "Obere Tonika (Do)",    semitones: 12, resolveOffsets: [12] }
 ];
 
-function getSolfegeScaleSteps(tonality = "major") {
+// Harmonisch Moll: Le bleibt tief, Ti führt im Halbton zum oberen Do.
+const SOLFEGE_HARMONIC_MINOR_STEPS = SOLFEGE_MINOR_SCALE_STEPS.map(step => {
+  if (step.key === "Te") return SOLFEGE_SCALE_STEPS.find(s => s.key === "Ti");
+  return { ...step, resolveOffsets: step.resolveOffsets.map(offset => offset === 10 ? 11 : offset) };
+});
+
+function getSolfegeScaleSteps(tonality = "major", scale) {
+  if (scale === "harmonic-minor") return SOLFEGE_HARMONIC_MINOR_STEPS;
   return tonality === "minor" ? SOLFEGE_MINOR_SCALE_STEPS : SOLFEGE_SCALE_STEPS;
 }
 
 const MELODY_RANGE_CONFIG = {
   "do-fa":  { label: "Do–Fa",        semitones: [0, 2, 4, 5],               badge: "Do–Fa" },
   "sol-do": { label: "Sol–Do",       semitones: [7, 9, 11, 12],             badge: "Sol–Do" },
-  "full":   { label: "Ganze Tonart", semitones: [0, 2, 4, 5, 7, 9, 11, 12], badge: "Do–Do" }
+  "full":   { label: "Ganze Tonart", semitones: [0, 2, 4, 5, 7, 9, 11, 12], badge: "Do–Do" },
+  "harmonic-minor": {
+    label: "Harmonisch Moll", badge: "Do–Do", tonality: "minor",
+    semitones: SOLFEGE_HARMONIC_MINOR_STEPS.map(step => step.semitones)
+  }
 };
 
 const MELODY_RHYTHM_VALUES = {
@@ -1114,7 +1125,7 @@ function generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi) {
   };
 
   // Startton: stabiler Ruheton im Tonvorrat (Do, Mi, Sol, Do2) bevorzugt
-  const anchorKeys = new Set(["Do", "Mi", "Sol", "Do2"]);
+  const anchorKeys = new Set(["Do_low", "Mi", "Me", "Sol", "Do_high"]);
   const startCandidates = pool.map((st, idx) => ({
     idx,
     w: anchorKeys.has(st.key) ? 3.2 : 1.0
@@ -1158,8 +1169,8 @@ function generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi) {
       // Phrasenschluss: ruhende Endung (Do, Mi, Sol) oder offener Halbschluss (Re, Sol) bevorzugen
       if (isLast) {
         const key = pool[cIdx].key;
-        if (key === "Do" || key === "Do2" || key === "Sol") w *= 2.4;
-        else if (key === "Mi" || key === "Re") w *= 1.5;
+        if (key === "Do_low" || key === "Do_high" || key === "Sol") w *= 2.4;
+        else if (key === "Mi" || key === "Me" || key === "Re") w *= 1.5;
         if (absDiff === 0 && stepTiming.beats >= 1.5) w *= 0.35;
       }
 

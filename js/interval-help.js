@@ -979,6 +979,7 @@ function getSolfegeDegreeBadgeText(semitoneOffset, tonality = "major") {
       case 7:  return "5";
       case 8:  return "♭6";
       case 10: return "♭7";
+      case 11: return "7";
       default: return "";
     }
   }
@@ -1020,7 +1021,7 @@ function getSolfegeWrongDirectionInfo(clickedMidi, targetMidi, ex = null) {
   // Abstand in Tonleiter-Stufen ermitteln (ohne die exakte Zahl als Rechen-Spoiler zu verraten)
   let stepDiff = Math.abs(effectiveTargetMidi - clickedMidi) <= 2 ? 1 : 2;
   if (ex && Number.isFinite(ex.rootMidi) && typeof getSolfegeScaleSteps === "function") {
-    const steps = getSolfegeScaleSteps(ex.tonality || "major");
+    const steps = getSolfegeScaleSteps(ex.tonality || "major", ex.scale);
     const clickedIdx = steps.findIndex(st => ex.rootMidi + st.semitones === clickedMidi);
     const targetIdx = steps.findIndex(st => ex.rootMidi + st.semitones === effectiveTargetMidi);
     if (clickedIdx >= 0 && targetIdx >= 0) {

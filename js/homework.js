@@ -444,7 +444,7 @@ function sanitizeHomeworkPayload(raw) {
   let level = validLevels[0] ?? 1;
   if (mode === "melody") {
     const mr = raw.melodyRange || raw.level;
-    level = ["do-fa", "sol-do", "full"].includes(mr) ? mr : "do-fa";
+    level = validLevels.includes(mr) ? mr : "do-fa";
   } else if (mode === "interval-custom") {
     level = 1;
   } else {

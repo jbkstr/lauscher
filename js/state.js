@@ -35,7 +35,7 @@ class AppState {
       solfegeCustomTonality: "major",// "major" | "minor"
       solfegeCustomRange: "full",    // "do-fa" | "sol-do" | "full"
       solfegeCustomOctave: "single", // "single" | "multi"
-      melodyRange: "do-fa",      // 'do-fa' | 'sol-do' | 'full'
+      melodyRange: "do-fa",      // MELODY_RANGE_CONFIG
       melodyKeyMode: "fixed",    // 'fixed' (C-Dur) | 'random' (Zufallstonarten)
       melodyOctaveMode: "single",// 'single' (1 Oktave) | 'multi' (Mehrere Oktaven)
       melodyStyle: "rhythmic",   // 'steady' (4 gleichlang) | 'rhythmic' (4–6 Töne phrasiert) | 'dictation' (Ton + Rhythmus)
@@ -401,7 +401,7 @@ class AppState {
     }
     if (this.settings.mode === "melody") {
       const rangeInfo = getLocalizedMelodyRange(this.settings.melodyRange || "do-fa");
-      const keyLabel = this.settings.melodyKeyMode === "random" ? tr("Zufallstonart", "Random Keys") : getKeyDisplayName("C");
+      const keyLabel = this.settings.melodyKeyMode === "random" ? tr("Zufallstonart", "Random Keys") : getKeyDisplayName("C", rangeInfo.tonality);
       const octLabel = this.settings.melodyOctaveMode === "multi" ? tr("Mehrere Okt.", "Multi-Octave") : tr("1 Oktave", "1 Octave");
       const mStyle = this.settings.melodyStyle || "rhythmic";
       const styleTag = mStyle === "dictation"
@@ -1509,6 +1509,10 @@ function getSolfegeLevelConfig(level = state?.settings?.solfegeDifficulty || 1) 
       isCustom: true
     };
   }
+  if (lvl === 18) {
+    return { level: lvl, tonality: "minor", scale: "harmonic-minor", range: "full",
+      keyMode: "fixed", isMultiOctave: false, isCustom: false };
+  }
   const isMinor = lvl >= 9 && lvl <= 16;
   const sub = isMinor ? (lvl - 8) : lvl;
   const map = {
@@ -1547,6 +1551,7 @@ function getSolfegeLevelSummaryLabel(level = state?.settings?.solfegeDifficulty 
   const lvl = parseInt(level, 10) || 1;
   const lvlWord = tr("Stufe", "Level");
   const minorWord = tr("Moll", "Minor");
+  if (lvl === 18) return tr("Harmonisch Moll", "Harmonic Minor");
   if (lvl === 17) {
     const tonality = state?.settings?.solfegeCustomTonality === "minor" ? "minor" : "major";
     const keySetting = state?.settings?.solfegeCustomKey || "C";
