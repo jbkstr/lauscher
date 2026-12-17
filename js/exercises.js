@@ -1917,7 +1917,14 @@ function renderUI() {
     barsGrid.classList.add("cols-1");
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Basston-Analyse", "Bass Note Check");
     if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Umkehrung", "Inversion") : getChordRootBadgeText(ex);
-    document.getElementById("inputPromptText").textContent = tr("Welcher Akkordton liegt ganz unten im Bass?", "Which chord tone sits lowest in the bass?");
+    document.getElementById("inputPromptText").textContent = ex.voicing === "close" || ex.voicing === "open"
+      ? tf("Welcher Akkordton liegt im Bass? ({lage})", "Which chord tone is in the bass? ({lage})", { lage: getChordVoicingSpacingLabel(ex.voicing) })
+      : tr("Welcher Akkordton liegt ganz unten im Bass?", "Which chord tone sits lowest in the bass?");
+  } else if (ex.type === "chord-type-inversion") {
+    barsGrid.classList.add("cols-1");
+    if (moduleTitleEl) moduleTitleEl.textContent = tr("Typ + Stellung", "Quality + Inversion");
+    if (targetBadgeEl) targetBadgeEl.textContent = state.exam?.active ? tr("Typ + Stellung", "Quality + Inversion") : getChordRootBadgeText(ex);
+    document.getElementById("inputPromptText").textContent = tr("Welcher Akkord – und in welcher Stellung?", "Which chord quality – and which inversion?");
   } else if (isModes) {
     barsGrid.classList.add("cols-2");
     if (ex.type === "modes-char") {
@@ -2057,7 +2064,7 @@ function renderUI() {
       const isDroneCard = ex.type === "interval-drone";
       // Intervalle: melodisch „Ton 1 / Ton 2“ statt „Takt“; Einzelklänge (harmonische Intervalle & Akkorde) ohne „Takt 1“-Überschrift
       const isMelodicIntervalCard = ex.type === "interval-melodic" || ex.type === "interval-melodic-down" || ex.type === "sing-interval";
-      const hideBarTag = ex.type === "interval-harmonic" || isChordQualityMode(ex.type) || ex.type === "chord-inversions";
+      const hideBarTag = ex.type === "interval-harmonic" || isChordMode(ex.type);
       const card = document.createElement("div");
       card.className = `bar-card ${isTarget ? "bar-target" : ""}${isProdEqNoise || ((isModes || isDroneCard || isIntonation) && idx === 0) ? " bar-card-clickable" : ""}`;
       card.id = `barCard_${idx}`;
@@ -2092,7 +2099,7 @@ function renderUI() {
       lbl.textContent = isTarget
         ? (isSingMatch ? tr("Sing es!", "Sing it!") : ((isMidiPlay || isIntonation) ? bar.label : ex.type === "cadence"
             ? tr("Gesucht", "Target")
-            : (isChordQualityMode(ex.type)
+            : ((isChordQualityMode(ex.type) || ex.type === "chord-type-inversion")
                 ? tr("Akkord ?", "Chord ?")
                 : (ex.type === "chord-inversions"
                     ? tr("Umkehrung ?", "Inversion ?")
@@ -2278,6 +2285,12 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
     return;
   }
 
+  btnGrid.classList.toggle("grid-chord-combo", ex.type === "chord-type-inversion");
+  if (ex.type === "chord-type-inversion") {
+    renderChordComboChoiceGrid(ex, btnGrid);
+    return;
+  }
+
   const choices = Array.isArray(ex.choices) ? ex.choices : [];
   const intervalHelpMode = (typeof isIntervalRecognitionType === "function" && isIntervalRecognitionType(ex.type) && typeof getEffectiveIntervalDistanceHelp === "function")
     ? getEffectiveIntervalDistanceHelp()
@@ -2401,6 +2414,203 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
     btnGrid.appendChild(rowEl);
   });
   if (useCompactNames) fitChoiceNamesToTiles(btnGrid);
+}
+
+// ---------- „Akkordtyp + Stellung“: zweiteilige Antwort ----------
+// Zwei Kachelgruppen (Typ, Stellung) in beliebiger Reihenfolge antippen; sobald beide gewählt sind,
+// wird die Kombination („min|inv1“) wie eine einzelne Antwort über handleAnswer ausgewertet.
+// Unmögliche Paare (Dreiklang + 3. Umkehrung) sind gesperrt. Nach einer falschen Antwort bleibt der
+// richtige Teil gewählt, nur der falsche Teil muss neu getippt werden (nicht in Prüfungen).
+
+function getChordVoicingSpacingLabel(spacing) {
+  if (spacing === "open") return tr("weite Lage", "open voicing");
+  if (spacing === "close") return tr("enge Lage", "close voicing");
+  return "";
+}
+
+function getChordComboPick(ex) {
+  if (!ex.comboPick || typeof ex.comboPick !== "object") ex.comboPick = { type: null, inv: null };
+  return ex.comboPick;
+}
+
+function getChordComboTileItem(part, key) {
+  return part === "type" ? getLocalizedChordDef(key) : getLocalizedChordInversionDef(key);
+}
+
+function isChordComboTileBlocked(part, key, pick) {
+  if (part === "inv" && pick.type) {
+    return (HARMONIC_DATA.chordInversions[key]?.stepIndex ?? 0) >= (HARMONIC_DATA.chords[pick.type]?.offsets.length ?? 3);
+  }
+  if (part === "type" && pick.inv) {
+    return (HARMONIC_DATA.chordInversions[pick.inv]?.stepIndex ?? 0) >= (HARMONIC_DATA.chords[key]?.offsets.length ?? 3);
+  }
+  return false;
+}
+
+function getChordComboTiles(grid = document.getElementById("degreeButtonsGrid")) {
+  return grid ? Array.from(grid.querySelectorAll(".chord-combo-btn")) : [];
+}
+
+function syncChordComboChoiceGrid(ex, grid = document.getElementById("degreeButtonsGrid")) {
+  if (!ex || ex.type !== "chord-type-inversion") return;
+  const pick = getChordComboPick(ex);
+  getChordComboTiles(grid).forEach(btn => {
+    const part = btn.dataset.comboPart;
+    const key = btn.dataset.comboKey;
+    const picked = pick[part] === key;
+    const blocked = !picked && isChordComboTileBlocked(part, key, pick);
+    btn.classList.toggle("is-combo-picked", picked);
+    btn.classList.toggle("is-combo-blocked", blocked);
+    btn.setAttribute("aria-pressed", String(picked));
+    if (blocked) btn.setAttribute("aria-disabled", "true");
+    else btn.removeAttribute("aria-disabled");
+  });
+}
+
+function renderChordComboChoiceGrid(ex, btnGrid) {
+  const typeKeys = Array.isArray(ex.typeChoices) ? ex.typeChoices : [];
+  const invKeys = Array.isArray(ex.inversionChoices) ? ex.inversionChoices : [];
+  const typeLayout = computeBalancedRows(typeKeys);
+  const invLayout = computeBalancedRows(invKeys);
+  btnGrid.style.setProperty("--max-cols", Math.max(typeLayout.maxCols, invLayout.maxCols, 1));
+  btnGrid.classList.remove("has-interval-help");
+
+  const buildGroup = (part, layout, caption) => {
+    const group = document.createElement("div");
+    group.className = `chord-combo-group is-${part}`;
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-label", caption);
+    const cap = document.createElement("span");
+    cap.className = "chord-combo-caption";
+    cap.setAttribute("aria-hidden", "true");
+    cap.textContent = caption;
+    group.appendChild(cap);
+    layout.rows.forEach(rowKeys => {
+      const row = document.createElement("div");
+      row.className = "degree-row";
+      rowKeys.forEach(key => {
+        const item = getChordComboTileItem(part, key) || { symbol: key, short: key, label: key };
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `degree-btn chord-combo-btn is-${part}`;
+        btn.dataset.comboPart = part;
+        btn.dataset.comboKey = key;
+        btn.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-label", item.label || item.short || key);
+        const sym = document.createElement("div");
+        sym.className = "degree-roman";
+        sym.setAttribute("dir", "ltr");
+        sym.textContent = item.symbol || key;
+        const lbl = document.createElement("span");
+        lbl.className = "degree-label";
+        lbl.textContent = item.short || key;
+        btn.appendChild(sym);
+        btn.appendChild(lbl);
+        btn.addEventListener("click", (e) => handleChordComboTileClick(ex, part, key, btn, e));
+        row.appendChild(btn);
+      });
+      group.appendChild(row);
+    });
+    return group;
+  };
+
+  btnGrid.appendChild(buildGroup("type", typeLayout, tr("Akkordtyp", "Chord quality")));
+  btnGrid.appendChild(buildGroup("inv", invLayout, tr("Stellung", "Inversion")));
+  syncChordComboChoiceGrid(ex, btnGrid);
+  fitChoiceNamesToTiles(btnGrid);
+}
+
+function handleChordComboTileClick(ex, part, key, btn, event) {
+  if (!ex || state.currentExercise !== ex) return;
+  if (state.exam?.active ? state.exam.currentAnswered : ex.isSolved) return;
+  const pick = getChordComboPick(ex);
+  if (pick[part] !== key && isChordComboTileBlocked(part, key, pick)) return;
+  pick[part] = pick[part] === key ? null : key;
+  syncChordComboChoiceGrid(ex);
+  if (!pick.type || !pick.inv) return;
+  const compound = `${pick.type}|${pick.inv}`;
+  if (!parseChordTypeInversionKey(compound)) {
+    pick[part] = null;
+    syncChordComboChoiceGrid(ex);
+    return;
+  }
+  // Screenreader: Richtig/Falsch-Ansage nennt die ganze Kombination statt nur der zuletzt getippten Kachel
+  const comboLabel = getChordTypeInversionChoiceItem(compound)?.short || "";
+  getChordComboTiles().forEach(tile => {
+    if (comboLabel) tile.dataset.a11yAnswer = comboLabel;
+  });
+  if (btn?.dataset && comboLabel) btn.dataset.a11yAnswer = comboLabel;
+  // iPhone: Bestätigungs-Klang folgt direkt auf diesen Tipp
+  if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+  handleAnswer(compound, btn, { inputEvent: event });
+}
+
+/** Kacheln einer Antwort (bei „Typ + Stellung“ beide Teile, sonst die eine Kachel). */
+function findChoiceButtonsForKey(ex, key, grid = document.getElementById("degreeButtonsGrid")) {
+  if (!grid || key == null) return [];
+  if (ex?.type === "chord-type-inversion") {
+    const parsed = parseChordTypeInversionKey(key);
+    if (!parsed) return [];
+    return getChordComboTiles(grid).filter(btn =>
+      (btn.dataset.comboPart === "type" && btn.dataset.comboKey === parsed.chordKey) ||
+      (btn.dataset.comboPart === "inv" && btn.dataset.comboKey === parsed.inversionKey));
+  }
+  return Array.from(grid.querySelectorAll(".degree-btn")).filter(btn => btn.dataset.choice === key);
+}
+
+/**
+ * Markiert die Kacheln nach der Auswertung: gewählte Teile richtig (grün) bzw. falsch (rot).
+ * revealTarget (Prüfung mit Sofort-Feedback): zusätzlich die gesuchte Lösung grün zeigen.
+ */
+function markChordComboAnswerTiles(ex, chosenKey, options = {}) {
+  if (!ex || ex.type !== "chord-type-inversion") return { typeOk: false, invOk: false };
+  const chosen = parseChordTypeInversionKey(chosenKey);
+  const target = parseChordTypeInversionKey(ex.targetItem?.key);
+  if (!chosen || !target) return { typeOk: false, invOk: false };
+  const typeOk = chosen.chordKey === target.chordKey;
+  const invOk = chosen.inversionKey === target.inversionKey;
+  getChordComboTiles().forEach(btn => {
+    const part = btn.dataset.comboPart;
+    const key = btn.dataset.comboKey;
+    const chosenKeyOfPart = part === "type" ? chosen.chordKey : chosen.inversionKey;
+    const targetKeyOfPart = part === "type" ? target.chordKey : target.inversionKey;
+    const partOk = part === "type" ? typeOk : invOk;
+    if (key === chosenKeyOfPart) {
+      btn.classList.toggle("btn-correct", partOk);
+      btn.classList.toggle("btn-wrong", !partOk);
+    }
+    if (options.revealTarget && key === targetKeyOfPart) btn.classList.add("btn-correct");
+  });
+  return { typeOk, invOk };
+}
+
+/** Prüfung „blind“: gewählte Kacheln als erfasst markieren. */
+function lockChordComboChoiceGrid(ex, chosenKey, cls = "exam-choice-recorded") {
+  findChoiceButtonsForKey(ex, chosenKey).forEach(btn => btn.classList.add(cls));
+}
+
+/**
+ * Üben nach falscher Kombination: falsche Teile rot markieren und abwählen, der richtige Teil bleibt
+ * gewählt. Liefert, welcher Teil stimmte (für den Bühnen-Hinweis).
+ */
+function applyChordComboWrongFeedback(ex, chosenKey) {
+  const res = markChordComboAnswerTiles(ex, chosenKey);
+  const chosen = parseChordTypeInversionKey(chosenKey);
+  const pick = getChordComboPick(ex);
+  if (chosen) {
+    pick.type = res.typeOk ? chosen.chordKey : null;
+    pick.inv = res.invOk ? chosen.inversionKey : null;
+  }
+  // Der richtige, weiter gewählte Teil bleibt neutral „gewählt“ statt grün – gelöst ist die Aufgabe noch nicht
+  getChordComboTiles().forEach(btn => btn.classList.remove("btn-correct"));
+  syncChordComboChoiceGrid(ex);
+  return res;
+}
+
+function getChordComboWrongStageText(res) {
+  if (res?.typeOk) return tr("Der Akkordtyp stimmt – die Stellung noch nicht. Vergleiche beide Klänge:", "The chord quality is right – the inversion not yet. Compare both sounds:");
+  if (res?.invOk) return tr("Die Stellung stimmt – der Akkordtyp noch nicht. Vergleiche beide Klänge:", "The inversion is right – the chord quality not yet. Compare both sounds:");
+  return tr("Akkordtyp und Stellung stimmen noch nicht. Vergleiche beide Klänge:", "Neither quality nor inversion is right yet. Compare both sounds:");
 }
 
 // Lange Namen (z. B. Modi auf Ukrainisch oder Akkordsymbole) einheitlich verkleinern
@@ -2792,7 +3002,7 @@ function getDiagBassButtonLabel(ex) {
   if (type === "prod-tone") return tr("Ref: 1 kHz", "Ref: 1 kHz");
   if (type === "prod-soundstage") return tr("L / R Test", "L / R Check");
   if (type.startsWith("modes-")) return tr("Anker-Quinte", "Anchor Fifth");
-  if (type === "chord-inversions") return tr("Basston hören", "Hear Bass Note");
+  if (type === "chord-inversions" || type === "chord-type-inversion") return tr("Basston hören", "Hear Bass Note");
   if (type === "interval-drone") return tr("Fläche hören", "Hear Root Pad");
   if (type === "intonation") return tr("Bezug hören", "Hear Reference");
   return tr("Bass / Grundton", "Bass / Root");

@@ -129,7 +129,7 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   if (type === "prod-soundstage") return "soundstage";
   if (type === "prod-tone" || type === "prod-eq-noise") return "production";
   if (type.startsWith("modes-")) return "modes";
-  if (type === "interval-chords" || type === "chord-inversions" || isChordArpeggioMode(type)) return "chord";
+  if (type === "interval-chords" || type === "chord-inversions" || type === "chord-type-inversion" || isChordArpeggioMode(type)) return "chord";
   if (type === "intonation") return "intonation";
   if (type === "sing-interval" || type === "sing-degree") return "sing-match";
   if (type === "midi-interval" || type === "midi-chord" || type === "midi-scale") return "midi-play";
@@ -940,6 +940,9 @@ function getTutorialTargetDisplayLabel(ex, groupId) {
   }
   const item = ex.targetItem;
   if (!item) return "";
+  if (ex.type === "chord-type-inversion") {
+    return item.slashTitle && item.short ? `${item.slashTitle} (${item.short})` : (item.short || item.slashTitle || "");
+  }
   const sym = item.roman || item.symbol || item.short || "";
   const lbl = item.label || item.name || "";
   if (sym && lbl && sym !== lbl) return `${sym} (${lbl})`;
@@ -1544,10 +1547,12 @@ function runExerciseTutorialAnswerPhase(ex, groupId, meta, token) {
   }
 
   // Alle Kachel-Übungen (Kadenz, Intervall, Akkord, Modi, Taktart/Groove, Noten-Akkorde, Studio)
+  // „Typ + Stellung“: beide Teil-Kacheln zeigen
   const targetKey = ex.targetItem?.key;
-  const targetBtn = Array.from(document.querySelectorAll("#degreeButtonsGrid .degree-btn"))
-    .find(el => el.dataset.choice === targetKey);
-  if (targetBtn) markTutorialTargetEl(targetBtn, ["btn-correct"]);
+  const targetBtns = typeof findChoiceButtonsForKey === "function"
+    ? findChoiceButtonsForKey(ex, targetKey)
+    : Array.from(document.querySelectorAll("#degreeButtonsGrid .degree-btn")).filter(el => el.dataset.choice === targetKey);
+  targetBtns.forEach(btn => markTutorialTargetEl(btn, ["btn-correct"]));
 
   if (groupId === "cadence" && Number.isFinite(ex.targetIndex)) {
     const card = document.getElementById(`barCard_${ex.targetIndex}`);
@@ -2102,6 +2107,43 @@ function enterGuidedActPhase(ex, recipe) {
   const grid = document.getElementById("degreeButtonsGrid");
   const targetKey = ex.targetItem?.key;
   let targetBtn = null;
+
+  // „Typ + Stellung“: beide Teil-Kacheln leuchten, die Probe ist fertig, sobald beide getippt sind
+  if (grid && ex.type === "chord-type-inversion" && typeof findChoiceButtonsForKey === "function") {
+    const comboTargets = findChoiceButtonsForKey(ex, targetKey, grid);
+    const tapped = new Set();
+    grid.querySelectorAll(".degree-btn").forEach(btn => {
+      if (comboTargets.includes(btn)) {
+        markTutorialTargetEl(btn, ["tutorial-choice-target"]);
+      } else {
+        btn.dataset.prevTabindex = btn.getAttribute("tabindex") ?? "";
+        btn.setAttribute("tabindex", "-1");
+        btn.setAttribute("aria-disabled", "true");
+        btn.classList.add("tutorial-choice-dimmed");
+      }
+    });
+    const onComboCapture = (e) => {
+      if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      const clickedBtn = e.target?.closest?.(".degree-btn");
+      if (!clickedBtn || !comboTargets.includes(clickedBtn) || tapped.has(clickedBtn)) return;
+      if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+      tapped.add(clickedBtn);
+      clickedBtn.classList.remove("tutorial-target-pulse");
+      clickedBtn.classList.add("is-combo-picked");
+      clickedBtn.setAttribute("aria-pressed", "true");
+      if (tapped.size >= comboTargets.length) {
+        comboTargets.forEach(btn => btn.classList.add("btn-correct"));
+        completeGuidedTileAct(ex, recipe, clickedBtn);
+      }
+    };
+    grid.addEventListener("click", onComboCapture, true);
+    _exTutorial.captureCleanup = () => grid.removeEventListener("click", onComboCapture, true);
+    renderGuidedStageCoach(ex, recipe);
+    return;
+  }
 
   if (grid) {
     grid.querySelectorAll(".degree-btn").forEach(btn => {

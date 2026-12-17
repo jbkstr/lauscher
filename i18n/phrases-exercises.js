@@ -4,6 +4,607 @@
  */
 
 registerColocatedPhrases({
+  // B5: Sixte ajoutée, erweiterte Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“
+  "Prüfungsnah vierstimmig": {
+    fr: "Type examen à quatre voix",
+    es: "Tipo examen a cuatro voces",
+    it: "Stile esame a quattro voci",
+    pl: "Egzaminacyjnie, czterogłosowo",
+    tr: "Sınav tarzı, dört sesli",
+    uk: "Як на іспиті, чотириголосно",
+    ur: "امتحانی انداز، چار آوازی",
+    ar: "بأسلوب الامتحان، رباعي الأصوات"
+  },
+  "Dur, Moll & vermindert": {
+    fr: "Majeur, mineur et diminué",
+    es: "Mayor, menor y disminuido",
+    it: "Maggiore, minore e diminuito",
+    pl: "Dur, moll i zmniejszony",
+    tr: "Majör, minör ve eksik",
+    uk: "Мажор, мінор і зменшений",
+    ur: "میجر، مائنر اور ڈِمنشڈ",
+    ar: "كبير وصغير وناقص"
+  },
+  "Vierstimmig, enge Lage": {
+    fr: "À quatre voix, position serrée",
+    es: "A cuatro voces, posición cerrada",
+    it: "A quattro voci, posizione stretta",
+    pl: "Czterogłosowo, układ skupiony",
+    tr: "Dört sesli, dar pozisyon",
+    uk: "Чотириголосно, тісне розташування",
+    ur: "چار آوازی، قریبی ترتیب",
+    ar: "رباعي الأصوات، الوضع الضيق"
+  },
+  "Vierstimmig, weite Lage": {
+    fr: "À quatre voix, position large",
+    es: "A cuatro voces, posición abierta",
+    it: "A quattro voci, posizione lata",
+    pl: "Czterogłosowo, układ rozległy",
+    tr: "Dört sesli, geniş pozisyon",
+    uk: "Чотириголосно, широке розташування",
+    ur: "چار آوازی، کھلی ترتیب",
+    ar: "رباعي الأصوات، الوضع الواسع"
+  },
+  "Dreiklänge vierstimmig": {
+    fr: "Triades à quatre voix",
+    es: "Tríadas a cuatro voces",
+    it: "Triadi a quattro voci",
+    pl: "Trójdźwięki czterogłosowo",
+    tr: "Dört sesli üçlü akorlar",
+    uk: "Тризвуки чотириголосно",
+    ur: "چار آوازی ٹرائیڈز",
+    ar: "ثلاثيات رباعية الأصوات"
+  },
+  "Septakkorde": {
+    fr: "Accords de septième",
+    es: "Acordes de séptima",
+    it: "Accordi di settima",
+    pl: "Akordy septymowe",
+    tr: "Yedili akorlar",
+    uk: "Септакорди",
+    ur: "سیونتھ کارڈز",
+    ar: "تآلفات سباعية"
+  },
+  "Drei- & Vierklänge": {
+    fr: "Triades et accords de 7e",
+    es: "Tríadas y acordes de 7.ª",
+    it: "Triadi e accordi di 7ª",
+    pl: "Trójdźwięki i czterodźwięki",
+    tr: "Üçlü ve dörtlü akorlar",
+    uk: "Тризвуки й септакорди",
+    ur: "ٹرائیڈز اور سیونتھ کارڈز",
+    ar: "ثلاثيات وتآلفات سباعية"
+  },
+  "Welcher Akkordton liegt im Bass? ({lage})": {
+    fr: "Quelle note de l’accord est à la basse ? ({lage})",
+    es: "¿Qué nota del acorde está en el bajo? ({lage})",
+    it: "Quale nota dell’accordo è al basso? ({lage})",
+    pl: "Który dźwięk akordu jest w basie? ({lage})",
+    tr: "Basta akorun hangi sesi var? ({lage})",
+    uk: "Який тон акорду в басу? ({lage})",
+    ur: "باس میں کارڈ کا کون سا سُر ہے؟ ({lage})",
+    ar: "أي نغمة من التآلف في الباص؟ ({lage})"
+  },
+  "Typ + Stellung": {
+    fr: "Type + renversement",
+    es: "Tipo + inversión",
+    it: "Tipo + rivolto",
+    pl: "Rodzaj + przewrót",
+    tr: "Tür + çevrim",
+    uk: "Тип + обернення",
+    ur: "قسم + اُلٹاؤ",
+    ar: "النوع + الانقلاب"
+  },
+  "Welcher Akkord – und in welcher Stellung?": {
+    fr: "Quel accord – et dans quel renversement ?",
+    es: "¿Qué acorde y en qué inversión?",
+    it: "Quale accordo – e in quale rivolto?",
+    pl: "Jaki akord – i w jakim przewrocie?",
+    tr: "Hangi akor – ve hangi çevrimde?",
+    uk: "Який акорд – і в якому оберненні?",
+    ur: "کون سا کارڈ – اور کس اُلٹاؤ میں؟",
+    ar: "أي تآلف – وفي أي انقلاب؟"
+  },
+  "weite Lage": {
+    fr: "position large",
+    es: "posición abierta",
+    it: "posizione lata",
+    pl: "układ rozległy",
+    tr: "geniş pozisyon",
+    uk: "широке розташування",
+    ur: "کھلی ترتیب",
+    ar: "الوضع الواسع"
+  },
+  "enge Lage": {
+    fr: "position serrée",
+    es: "posición cerrada",
+    it: "posizione stretta",
+    pl: "układ skupiony",
+    tr: "dar pozisyon",
+    uk: "тісне розташування",
+    ur: "قریبی ترتیب",
+    ar: "الوضع الضيق"
+  },
+  "Akkordtyp": {
+    fr: "Type d’accord",
+    es: "Tipo de acorde",
+    it: "Tipo di accordo",
+    pl: "Rodzaj akordu",
+    tr: "Akor türü",
+    uk: "Тип акорду",
+    ur: "کارڈ کی قسم",
+    ar: "نوع التآلف"
+  },
+  "Stellung": {
+    fr: "Renversement",
+    es: "Inversión",
+    it: "Rivolto",
+    pl: "Przewrót",
+    tr: "Çevrim",
+    uk: "Обернення",
+    ur: "اُلٹاؤ",
+    ar: "الانقلاب"
+  },
+  "Der Akkordtyp stimmt – die Stellung noch nicht. Vergleiche beide Klänge:": {
+    fr: "Le type d’accord est juste – le renversement pas encore. Compare les deux sons :",
+    es: "El tipo de acorde es correcto; la inversión, todavía no. Compara ambos sonidos:",
+    it: "Il tipo di accordo è giusto – il rivolto non ancora. Confronta i due suoni:",
+    pl: "Rodzaj akordu się zgadza – przewrót jeszcze nie. Porównaj oba brzmienia:",
+    tr: "Akor türü doğru – çevrim henüz değil. İki sesi karşılaştır:",
+    uk: "Тип акорду правильний – обернення ще ні. Порівняй обидва звучання:",
+    ur: "کارڈ کی قسم درست ہے – اُلٹاؤ ابھی نہیں۔ دونوں آوازوں کا موازنہ کریں:",
+    ar: "نوع التآلف صحيح – أما الانقلاب فليس بعد. قارن بين الصوتين:"
+  },
+  "Die Stellung stimmt – der Akkordtyp noch nicht. Vergleiche beide Klänge:": {
+    fr: "Le renversement est juste – le type d’accord pas encore. Compare les deux sons :",
+    es: "La inversión es correcta; el tipo de acorde, todavía no. Compara ambos sonidos:",
+    it: "Il rivolto è giusto – il tipo di accordo non ancora. Confronta i due suoni:",
+    pl: "Przewrót się zgadza – rodzaj akordu jeszcze nie. Porównaj oba brzmienia:",
+    tr: "Çevrim doğru – akor türü henüz değil. İki sesi karşılaştır:",
+    uk: "Обернення правильне – тип акорду ще ні. Порівняй обидва звучання:",
+    ur: "اُلٹاؤ درست ہے – کارڈ کی قسم ابھی نہیں۔ دونوں آوازوں کا موازنہ کریں:",
+    ar: "الانقلاب صحيح – أما نوع التآلف فليس بعد. قارن بين الصوتين:"
+  },
+  "Akkordtyp und Stellung stimmen noch nicht. Vergleiche beide Klänge:": {
+    fr: "Ni le type d’accord ni le renversement ne sont encore justes. Compare les deux sons :",
+    es: "Ni el tipo de acorde ni la inversión son correctos todavía. Compara ambos sonidos:",
+    it: "Né il tipo di accordo né il rivolto sono ancora giusti. Confronta i due suoni:",
+    pl: "Ani rodzaj akordu, ani przewrót jeszcze się nie zgadzają. Porównaj oba brzmienia:",
+    tr: "Akor türü de çevrim de henüz doğru değil. İki sesi karşılaştır:",
+    uk: "Ні тип акорду, ні обернення ще не правильні. Порівняй обидва звучання:",
+    ur: "کارڈ کی قسم اور اُلٹاؤ دونوں ابھی درست نہیں۔ دونوں آوازوں کا موازنہ کریں:",
+    ar: "لا نوع التآلف ولا الانقلاب صحيحان بعد. قارن بين الصوتين:"
+  },
+  "Welcher Akkord – und welcher Ton im Bass?": {
+    fr: "Quel accord – et quelle note à la basse ?",
+    es: "¿Qué acorde y qué nota en el bajo?",
+    it: "Quale accordo – e quale nota al basso?",
+    pl: "Jaki akord – i jaki dźwięk w basie?",
+    tr: "Hangi akor – ve basta hangi ses?",
+    uk: "Який акорд – і який тон у басу?",
+    ur: "کون سا کارڈ – اور باس میں کون سا سُر؟",
+    ar: "أي تآلف – وأي نغمة في الباص؟"
+  },
+  "Akkordtyp + Stellung": {
+    fr: "Type d’accord + renversement",
+    es: "Tipo de acorde + inversión",
+    it: "Tipo di accordo + rivolto",
+    pl: "Rodzaj akordu + przewrót",
+    tr: "Akor türü + çevrim",
+    uk: "Тип акорду + обернення",
+    ur: "کارڈ کی قسم + اُلٹاؤ",
+    ar: "نوع التآلف + الانقلاب"
+  },
+  "Prüfungsnah": {
+    fr: "Format examen",
+    es: "Tipo examen",
+    it: "Stile esame",
+    pl: "Jak na egzaminie",
+    tr: "Sınav tarzı",
+    uk: "Як на іспиті",
+    ur: "امتحانی انداز",
+    ar: "بأسلوب الامتحان"
+  },
+  "Akkordtypen und Stellungen im vierstimmigen Satz, wie sie viele Musikprüfungen verlangen.": {
+    fr: "Types d’accords et renversements à quatre voix, comme dans de nombreux examens de musique.",
+    es: "Tipos de acorde e inversiones a cuatro voces, como piden muchos exámenes de música.",
+    it: "Tipi di accordo e rivolti a quattro voci, come richiesto da molti esami di musica.",
+    pl: "Rodzaje akordów i przewroty w układzie czterogłosowym, jak na wielu egzaminach muzycznych.",
+    tr: "Birçok müzik sınavında istendiği gibi dört sesli akor türleri ve çevrimler.",
+    uk: "Типи акордів і обернення в чотириголоссі, як на багатьох музичних іспитах.",
+    ur: "چار آوازی ترتیب میں کارڈ کی اقسام اور اُلٹاؤ، جیسا کہ بہت سے موسیقی کے امتحانات میں پوچھا جاتا ہے۔",
+    ar: "أنواع التآلفات وانقلاباتها بأربعة أصوات، كما تطلبها كثير من امتحانات الموسيقى."
+  },
+  "Stufe 5: Prüfungsnah vierstimmig": {
+    fr: "Niveau 5 : Type examen à quatre voix",
+    es: "Nivel 5: Tipo examen a cuatro voces",
+    it: "Livello 5: Stile esame a quattro voci",
+    pl: "Poziom 5: Egzaminacyjnie, czterogłosowo",
+    tr: "Seviye 5: Sınav tarzı, dört sesli",
+    uk: "Рівень 5: Як на іспиті, чотириголосно",
+    ur: "لیول 5: امتحانی انداز، چار آوازی",
+    ar: "المستوى 5: بأسلوب الامتحان، رباعي الأصوات"
+  },
+  "Dur, Moll, übermäßig, D7, maj7, m7, °7 + Sixte ajoutée (6, m6)": {
+    fr: "Majeur, mineur, augmenté, 7, maj7, m7, °7 + sixte ajoutée (6, m6)",
+    es: "Mayor, menor, aumentado, 7, maj7, m7, °7 + sexta añadida (6, m6)",
+    it: "Maggiore, minore, aumentato, 7, maj7, m7, °7 + sesta aggiunta (6, m6)",
+    pl: "Dur, moll, zwiększony, D7, maj7, m7, °7 + sixte ajoutée (6, m6)",
+    tr: "Majör, minör, artık, 7, maj7, m7, °7 + eklenmiş altılı (6, m6)",
+    uk: "Мажор, мінор, збільшений, D7, maj7, m7, °7 + sixte ajoutée (6, m6)",
+    ur: "میجر، مائنر، آگمینٹڈ، 7, maj7, m7, °7 + ایڈڈ سکستھ (6, m6)",
+    ar: "كبير، صغير، زائد، 7, maj7, m7, °7 + السادسة المضافة (6, m6)"
+  },
+  "Bestimme beides zugleich: Welcher Akkord erklingt – und in welcher Stellung?": {
+    fr: "Détermine les deux à la fois : quel accord entends-tu – et dans quel renversement ?",
+    es: "Identifica ambas cosas a la vez: ¿qué acorde suena y en qué inversión?",
+    it: "Riconosci entrambi insieme: quale accordo suona – e in quale rivolto?",
+    pl: "Określ obie rzeczy naraz: jaki akord brzmi – i w jakim przewrocie?",
+    tr: "İkisini birden belirle: Hangi akor çalıyor – ve hangi çevrimde?",
+    uk: "Визнач обидва одночасно: який акорд звучить – і в якому оберненні?",
+    ur: "دونوں ایک ساتھ پہچانیں: کون سا کارڈ بج رہا ہے – اور کس اُلٹاؤ میں؟",
+    ar: "حدّد الأمرين معًا: أي تآلف يُعزف – وفي أي انقلاب؟"
+  },
+  "Vermindert &amp; vierstimmiger Satz": {
+    fr: "Diminué &amp; écriture à quatre voix",
+    es: "Disminuido &amp; escritura a cuatro voces",
+    it: "Diminuito &amp; scrittura a quattro voci",
+    pl: "Zmniejszony &amp; układ czterogłosowy",
+    tr: "Eksik &amp; dört sesli yazı",
+    uk: "Зменшений &amp; чотириголосся",
+    ur: "ڈِمنشڈ &amp; چار آوازی ترتیب",
+    ar: "الناقص &amp; الكتابة بأربعة أصوات"
+  },
+  "Jetzt auch der verminderte Dreiklang – danach vierstimmig mit verdoppeltem Ton in enger und weiter Lage": {
+    fr: "Maintenant aussi la triade diminuée – puis à quatre voix avec une note doublée, en position serrée et large",
+    es: "Ahora también la tríada disminuida; después, a cuatro voces con una nota duplicada en posición cerrada y abierta",
+    it: "Ora anche la triade diminuita – poi a quattro voci con una nota raddoppiata, in posizione stretta e lata",
+    pl: "Teraz także trójdźwięk zmniejszony – potem czterogłosowo z podwojonym dźwiękiem w układzie skupionym i rozległym",
+    tr: "Şimdi eksik üçlü akor da – ardından bir ses katlanmış olarak dar ve geniş pozisyonda dört sesli",
+    uk: "Тепер і зменшений тризвук – далі чотириголосно з подвоєним тоном у тісному й широкому розташуванні",
+    ur: "اب ڈِمنشڈ ٹرائیڈ بھی – پھر ایک دہرائے گئے سُر کے ساتھ چار آوازی، قریبی اور کھلی ترتیب میں",
+    ar: "الآن مع الثلاثي الناقص أيضًا – ثم بأربعة أصوات مع نغمة مضاعفة في الوضعين الضيق والواسع"
+  },
+  "Stufe 4: Dur, Moll &amp; vermindert": {
+    fr: "Niveau 4 : Majeur, mineur &amp; diminué",
+    es: "Nivel 4: Mayor, menor &amp; disminuido",
+    it: "Livello 4: Maggiore, minore &amp; diminuito",
+    pl: "Poziom 4: Dur, moll i zmniejszony",
+    tr: "Seviye 4: Majör, minör &amp; eksik",
+    uk: "Рівень 4: Мажор, мінор і зменшений",
+    ur: "لیول 4: میجر، مائنر اور ڈِمنشڈ",
+    ar: "المستوى 4: كبير وصغير وناقص"
+  },
+  "Grundstellung, Sext- &amp; Quartsextakkord": {
+    fr: "État fond., 1er &amp; 2e renversement",
+    es: "Estado fund., 1.ª &amp; 2.ª inversión",
+    it: "Stato fond., 1° &amp; 2° rivolto",
+    pl: "Postać zasadnicza, akord sekstowy i kwartsekstowy",
+    tr: "Kök durum, 1. &amp; 2. çevrim",
+    uk: "Основний вид, секстакорд і квартсекстакорд",
+    ur: "بنیادی حالت، 1st اور 2nd اُلٹاؤ",
+    ar: "الوضع الأساسي، الانقلاب 1 &amp; الانقلاب 2"
+  },
+  "Stufe 5: Vierstimmig, enge Lage": {
+    fr: "Niveau 5 : À quatre voix, position serrée",
+    es: "Nivel 5: A cuatro voces, posición cerrada",
+    it: "Livello 5: A quattro voci, posizione stretta",
+    pl: "Poziom 5: Czterogłosowo, układ skupiony",
+    tr: "Seviye 5: Dört sesli, dar pozisyon",
+    uk: "Рівень 5: Чотириголосно, тісне розташування",
+    ur: "لیول 5: چار آوازی، قریبی ترتیب",
+    ar: "المستوى 5: رباعي الأصوات، الوضع الضيق"
+  },
+  "Oberstimmen innerhalb einer Oktave über dem Bass": {
+    fr: "Voix supérieures dans une octave au-dessus de la basse",
+    es: "Voces superiores dentro de una octava sobre el bajo",
+    it: "Voci superiori entro un’ottava sopra il basso",
+    pl: "Górne głosy w obrębie oktawy nad basem",
+    tr: "Üst sesler basın üstünde bir oktav içinde",
+    uk: "Верхні голоси в межах октави над басом",
+    ur: "اوپری آوازیں باس کے اوپر ایک آکٹیو کے اندر",
+    ar: "الأصوات العليا ضمن أوكتاف واحد فوق الباص"
+  },
+  "Stufe 6: Vierstimmig, weite Lage": {
+    fr: "Niveau 6 : À quatre voix, position large",
+    es: "Nivel 6: A cuatro voces, posición abierta",
+    it: "Livello 6: A quattro voci, posizione lata",
+    pl: "Poziom 6: Czterogłosowo, układ rozległy",
+    tr: "Seviye 6: Dört sesli, geniş pozisyon",
+    uk: "Рівень 6: Чотириголосно, широке розташування",
+    ur: "لیول 6: چار آوازی، کھلی ترتیب",
+    ar: "المستوى 6: رباعي الأصوات، الوضع الواسع"
+  },
+  "Oberstimmen über mehr als eine Oktave gespreizt": {
+    fr: "Voix supérieures réparties sur plus d’une octave",
+    es: "Voces superiores repartidas en más de una octava",
+    it: "Voci superiori distribuite su più di un’ottava",
+    pl: "Górne głosy rozłożone na więcej niż oktawę",
+    tr: "Üst sesler bir oktavdan geniş yayılmış",
+    uk: "Верхні голоси розставлені ширше за октаву",
+    ur: "اوپری آوازیں ایک آکٹیو سے زیادہ پھیلی ہوئی",
+    ar: "الأصوات العليا موزّعة على أكثر من أوكتاف"
+  },
+  "Dur, Moll &amp; vermindert × Grundstellung, 1. &amp; 2. Umkehrung": {
+    fr: "Majeur, mineur &amp; diminué × état fond., 1er &amp; 2e renversement",
+    es: "Mayor, menor &amp; disminuido × estado fund., 1.ª &amp; 2.ª inversión",
+    it: "Maggiore, minore &amp; diminuito × stato fond., 1° &amp; 2° rivolto",
+    pl: "Dur, moll i zmniejszony × postać zasadnicza, 1. i 2. przewrót",
+    tr: "Majör, minör &amp; eksik × kök durum, 1. &amp; 2. çevrim",
+    uk: "Мажор, мінор і зменшений × основний вид, 1-ше та 2-ге обернення",
+    ur: "میجر، مائنر اور ڈِمنشڈ × بنیادی حالت، 1st اور 2nd اُلٹاؤ",
+    ar: "كبير وصغير وناقص × الوضع الأساسي، الانقلاب 1 &amp; الانقلاب 2"
+  },
+  "Stufe 2: Dreiklänge vierstimmig": {
+    fr: "Niveau 2 : Triades à quatre voix",
+    es: "Nivel 2: Tríadas a cuatro voces",
+    it: "Livello 2: Triadi a quattro voci",
+    pl: "Poziom 2: Trójdźwięki czterogłosowo",
+    tr: "Seviye 2: Dört sesli üçlü akorlar",
+    uk: "Рівень 2: Тризвуки чотириголосно",
+    ur: "لیول 2: چار آوازی ٹرائیڈز",
+    ar: "المستوى 2: ثلاثيات رباعية الأصوات"
+  },
+  "Wie Stufe 1 – in enger und weiter Lage": {
+    fr: "Comme le niveau 1 – en position serrée et large",
+    es: "Como el nivel 1, en posición cerrada y abierta",
+    it: "Come il livello 1 – in posizione stretta e lata",
+    pl: "Jak poziom 1 – w układzie skupionym i rozległym",
+    tr: "Seviye 1 gibi – dar ve geniş pozisyonda",
+    uk: "Як рівень 1 – у тісному й широкому розташуванні",
+    ur: "لیول 1 کی طرح – قریبی اور کھلی ترتیب میں",
+    ar: "مثل المستوى 1 – في الوضعين الضيق والواسع"
+  },
+  "Stufe 3: Septakkorde": {
+    fr: "Niveau 3 : Accords de septième",
+    es: "Nivel 3: Acordes de séptima",
+    it: "Livello 3: Accordi di settima",
+    pl: "Poziom 3: Akordy septymowe",
+    tr: "Seviye 3: Yedili akorlar",
+    uk: "Рівень 3: Септакорди",
+    ur: "لیول 3: سیونتھ کارڈز",
+    ar: "المستوى 3: تآلفات سباعية"
+  },
+  "D7, maj7, m7 &amp; ø7 inkl. 3. Umkehrung": {
+    fr: "7, maj7, m7 &amp; ø7 incl. 3e renversement",
+    es: "7, maj7, m7 &amp; ø7 incl. 3.ª inversión",
+    it: "7, maj7, m7 &amp; ø7 incl. 3° rivolto",
+    pl: "D7, maj7, m7 i ø7 wraz z 3. przewrotem",
+    tr: "7, maj7, m7 &amp; ø7, 3. çevrim dahil",
+    uk: "D7, maj7, m7 і ø7 включно з 3-м оберненням",
+    ur: "7, maj7, m7 اور ø7 مع 3rd اُلٹاؤ",
+    ar: "7 وmaj7 وm7 وø7 مع الانقلاب 3"
+  },
+  "Stufe 4: Drei- &amp; Vierklänge": {
+    fr: "Niveau 4 : Triades &amp; accords de 7e",
+    es: "Nivel 4: Tríadas &amp; acordes de 7.ª",
+    it: "Livello 4: Triadi &amp; accordi di 7ª",
+    pl: "Poziom 4: Trójdźwięki i czterodźwięki",
+    tr: "Seviye 4: Üçlü &amp; dörtlü akorlar",
+    uk: "Рівень 4: Тризвуки й септакорди",
+    ur: "لیول 4: ٹرائیڈز اور سیونتھ کارڈز",
+    ar: "المستوى 4: ثلاثيات وتآلفات سباعية"
+  },
+  "Alle sieben Akkordtypen, enge &amp; weite Lage": {
+    fr: "Les sept types d’accords, position serrée &amp; large",
+    es: "Los siete tipos de acorde, posición cerrada &amp; abierta",
+    it: "Tutti e sette i tipi di accordo, posizione stretta &amp; lata",
+    pl: "Wszystkie siedem rodzajów akordów, układ skupiony i rozległy",
+    tr: "Yedi akor türünün hepsi, dar &amp; geniş pozisyon",
+    uk: "Усі сім типів акордів, тісне й широке розташування",
+    ur: "ساتوں کارڈ اقسام، قریبی اور کھلی ترتیب",
+    ar: "أنواع التآلفات السبعة كلها، الوضع الضيق &amp; الواسع"
+  },
+  "Tippe zuerst den Akkordtyp, dann die Stellung (oder umgekehrt) – richtig ist es erst, wenn beides stimmt.": {
+    fr: "Touche d’abord le type d’accord, puis le renversement (ou l’inverse) – la réponse ne compte que si les deux sont justes.",
+    es: "Toca primero el tipo de acorde y luego la inversión (o al revés): solo cuenta si ambos son correctos.",
+    it: "Tocca prima il tipo di accordo, poi il rivolto (o viceversa) – vale solo se entrambi sono giusti.",
+    pl: "Najpierw stuknij rodzaj akordu, potem przewrót (lub odwrotnie) – liczy się tylko, gdy oba są poprawne.",
+    tr: "Önce akor türüne, sonra çevrime dokun (ya da tersi) – ikisi de doğru olduğunda sayılır.",
+    uk: "Спершу торкнись типу акорду, потім обернення (або навпаки) – зараховується, лише коли обидва правильні.",
+    ur: "پہلے کارڈ کی قسم چنیں، پھر اُلٹاؤ (یا اس کے برعکس) – جواب تبھی درست ہے جب دونوں صحیح ہوں۔",
+    ar: "اضغط أولًا نوع التآلف ثم الانقلاب (أو العكس) – لا تُحتسب الإجابة إلا إذا كان الاثنان صحيحين."
+  },
+  "Grundstellung, vierstimmig in enger Lage – das Akkordspektrum vieler Musikprüfungen": {
+    fr: "État fondamental, à quatre voix en position serrée – l’éventail d’accords de nombreux examens de musique",
+    es: "Estado fundamental, a cuatro voces en posición cerrada: el repertorio de acordes de muchos exámenes de música",
+    it: "Stato fondamentale, a quattro voci in posizione stretta – la gamma di accordi di molti esami di musica",
+    pl: "Postać zasadnicza, czterogłosowo w układzie skupionym – zakres akordów wielu egzaminów muzycznych",
+    tr: "Kök durum, dar pozisyonda dört sesli – birçok müzik sınavının akor yelpazesi",
+    uk: "Основний вид, чотириголосно в тісному розташуванні – набір акордів багатьох музичних іспитів",
+    ur: "بنیادی حالت، قریبی ترتیب میں چار آوازی – بہت سے موسیقی کے امتحانات کے کارڈز",
+    ar: "الوضع الأساسي، بأربعة أصوات في الوضع الضيق – مجموعة التآلفات في كثير من امتحانات الموسيقى"
+  },
+  "Typ und Stellung zugleich": {
+    fr: "Type et renversement à la fois",
+    es: "Tipo e inversión a la vez",
+    it: "Tipo e rivolto insieme",
+    pl: "Rodzaj i przewrót naraz",
+    tr: "Tür ve çevrim birlikte",
+    uk: "Тип і обернення разом",
+    ur: "قسم اور اُلٹاؤ ایک ساتھ",
+    ar: "النوع والانقلاب معًا"
+  },
+  "Zwei Fragen in einem Klang: Welche Akkordfarbe erklingt (Dur, Moll, vermindert …) – und welcher Akkordton liegt ganz unten im Bass?": {
+    fr: "Deux questions dans un seul son : quelle couleur d’accord entends-tu (majeur, mineur, diminué …) – et quelle note de l’accord est tout en bas, à la basse ?",
+    es: "Dos preguntas en un solo sonido: ¿qué color de acorde suena (mayor, menor, disminuido…) y qué nota del acorde está abajo del todo, en el bajo?",
+    it: "Due domande in un solo suono: quale colore d’accordo suona (maggiore, minore, diminuito …) – e quale nota dell’accordo sta più in basso, al basso?",
+    pl: "Dwa pytania w jednym brzmieniu: jaka barwa akordu brzmi (dur, moll, zmniejszony …) – i który dźwięk akordu leży najniżej, w basie?",
+    tr: "Tek seste iki soru: Hangi akor rengi çalıyor (majör, minör, eksik …) – ve akorun hangi sesi en altta, basta?",
+    uk: "Два питання в одному звучанні: яке забарвлення акорду (мажор, мінор, зменшений …) – і який тон акорду найнижче, у басу?",
+    ur: "ایک آواز میں دو سوال: کون سا کارڈ رنگ بج رہا ہے (میجر، مائنر، ڈِمنشڈ …) – اور کارڈ کا کون سا سُر سب سے نیچے باس میں ہے؟",
+    ar: "سؤالان في صوت واحد: أي لون تآلف يُعزف (كبير، صغير، ناقص …) – وأي نغمة من التآلف في الأسفل تمامًا في الباص؟"
+  },
+  "Erst die Farbe hören, dann das Ohr nach unten richten!": {
+    fr: "D’abord la couleur, puis tends l’oreille vers le bas !",
+    es: "Primero escucha el color y luego dirige el oído hacia abajo.",
+    it: "Prima ascolta il colore, poi punta l’orecchio verso il basso!",
+    pl: "Najpierw usłysz barwę, potem skieruj ucho w dół!",
+    tr: "Önce rengi duy, sonra kulağını aşağıya yönelt!",
+    uk: "Спершу почуй забарвлення, потім спрямуй слух униз!",
+    ur: "پہلے رنگ سنیں، پھر کان نیچے کی طرف لگائیں!",
+    ar: "استمع أولًا إلى اللون، ثم وجّه أذنك إلى الأسفل!"
+  },
+  "Zwei Durchgänge: Beim ersten Hören nur die Farbe bestimmen, beim zweiten nur den Basston.": {
+    fr: "Deux passages : à la première écoute, seulement la couleur ; à la deuxième, seulement la basse.",
+    es: "Dos pasadas: en la primera escucha, solo el color; en la segunda, solo el bajo.",
+    it: "Due passaggi: al primo ascolto solo il colore, al secondo solo il basso.",
+    pl: "Dwa podejścia: przy pierwszym słuchaniu tylko barwa, przy drugim tylko dźwięk basu.",
+    tr: "İki tur: İlk dinleyişte yalnızca rengi, ikincide yalnızca bas sesini belirle.",
+    uk: "Два проходи: на першому прослуховуванні лише забарвлення, на другому лише басовий тон.",
+    ur: "دو مرحلے: پہلی بار صرف رنگ پہچانیں، دوسری بار صرف باس کا سُر۔",
+    ar: "جولتان: في الاستماع الأول حدّد اللون فقط، وفي الثاني نغمة الباص فقط."
+  },
+  "Basston summen und den Grundton suchen: Liegt er eine Terz, Quinte oder Septime darüber?": {
+    fr: "Fredonne la basse et cherche la fondamentale : est-elle une tierce, une quinte ou une septième au-dessus ?",
+    es: "Tararea el bajo y busca la fundamental: ¿está una tercera, una quinta o una séptima por encima?",
+    it: "Canticchia il basso e cerca la fondamentale: si trova una terza, una quinta o una settima sopra?",
+    pl: "Zanuć bas i poszukaj prymy: leży tercję, kwintę czy septymę wyżej?",
+    tr: "Bas sesini mırıldan ve kök sesi ara: Üçlü, beşli ya da yedili yukarıda mı?",
+    uk: "Наспівай бас і шукай основний тон: він на терцію, квінту чи септиму вище?",
+    ur: "باس کا سُر گنگنائیں اور بنیادی سُر تلاش کریں: کیا وہ تیسرا، پانچواں یا ساتواں سُر اوپر ہے؟",
+    ar: "دندن نغمة الباص وابحث عن الأساس: هل يقع فوقها بثالثة أو خامسة أو سابعة؟"
+  },
+  "Hör zuerst auf die Farbe, dann auf den tiefsten Ton.": {
+    fr: "Écoute d’abord la couleur, puis la note la plus grave.",
+    es: "Escucha primero el color y luego la nota más grave.",
+    it: "Ascolta prima il colore, poi la nota più grave.",
+    pl: "Najpierw słuchaj barwy, potem najniższego dźwięku.",
+    tr: "Önce renge, sonra en pes sese kulak ver.",
+    uk: "Спершу слухай забарвлення, потім найнижчий тон.",
+    ur: "پہلے رنگ پر دھیان دیں، پھر سب سے نیچے والے سُر پر۔",
+    ar: "استمع أولًا إلى اللون، ثم إلى أخفض نغمة."
+  },
+  "Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.": {
+    fr: "C’était {lbl} ! Touche en bas les deux tuiles qui brillent – type et renversement.",
+    es: "¡Era {lbl}! Toca abajo las dos fichas iluminadas: tipo e inversión.",
+    it: "Era {lbl}! Tocca in basso le due tessere illuminate – tipo e rivolto.",
+    pl: "To był {lbl}! Stuknij poniżej oba podświetlone kafelki – rodzaj i przewrót.",
+    tr: "Bu {lbl} idi! Aşağıda parlayan iki kutucuğa dokun – tür ve çevrim.",
+    uk: "Це був {lbl}! Торкнись унизу обох підсвічених плиток – тип і обернення.",
+    ur: "یہ {lbl} تھا! نیچے دونوں چمکتے خانوں پر ٹیپ کریں – قسم اور اُلٹاؤ۔",
+    ar: "كان هذا {lbl}! اضغط في الأسفل على البطاقتين المضيئتين – النوع والانقلاب."
+  },
+  "Erst die Farbe, dann der Basston.": {
+    fr: "D’abord la couleur, puis la basse.",
+    es: "Primero el color, luego el bajo.",
+    it: "Prima il colore, poi il basso.",
+    pl: "Najpierw barwa, potem bas.",
+    tr: "Önce renk, sonra bas sesi.",
+    uk: "Спершу забарвлення, потім бас.",
+    ur: "پہلے رنگ، پھر باس کا سُر۔",
+    ar: "أولًا اللون، ثم نغمة الباص."
+  },
+  "Tipp: Hör erst die Akkordfarbe, dann den tiefsten Ton.": {
+    fr: "Astuce : écoute d’abord la couleur de l’accord, puis la note la plus grave.",
+    es: "Consejo: escucha primero el color del acorde y luego la nota más grave.",
+    it: "Suggerimento: ascolta prima il colore dell’accordo, poi la nota più grave.",
+    pl: "Wskazówka: najpierw usłysz barwę akordu, potem najniższy dźwięk.",
+    tr: "İpucu: Önce akor rengini, sonra en pes sesi dinle.",
+    uk: "Порада: спершу почуй забарвлення акорду, потім найнижчий тон.",
+    ur: "مشورہ: پہلے کارڈ کا رنگ سنیں، پھر سب سے نیچے والا سُر۔",
+    ar: "نصيحة: استمع أولًا إلى لون التآلف، ثم إلى أخفض نغمة."
+  },
+  "Sonnig": {
+    fr: "Ensoleillé",
+    es: "Soleado",
+    it: "Solare",
+    pl: "Słoneczny",
+    tr: "Güneşli",
+    uk: "Сонячний",
+    ur: "دھوپ جیسا",
+    ar: "مشمس"
+  },
+  "Herb-weich": {
+    fr: "Doux-amer",
+    es: "Agridulce",
+    it: "Agrodolce",
+    pl: "Słodko-gorzki",
+    tr: "Buruk",
+    uk: "Терпко-ніжний",
+    ur: "کھٹا میٹھا",
+    ar: "حلو مُر"
+  },
+  "{name}, welcher Akkord war es – und welcher Ton lag im Bass?": {
+    fr: "{name}, quel accord était-ce – et quelle note était à la basse ?",
+    es: "{name}, ¿qué acorde era y qué nota estaba en el bajo?",
+    it: "{name}, quale accordo era – e quale nota stava al basso?",
+    pl: "{name}, jaki to był akord – i jaki dźwięk był w basie?",
+    tr: "{name}, hangi akordu duydun – ve basta hangi ses vardı?",
+    uk: "{name}, який це був акорд – і який тон був у басу?",
+    ur: "{name}، یہ کون سا کارڈ تھا – اور باس میں کون سا سُر تھا؟",
+    ar: "{name}، أي تآلف كان – وأي نغمة كانت في الباص؟"
+  },
+  "Welcher Akkord war es – und welcher Ton lag im Bass? Wähle Typ und Stellung.": {
+    fr: "Quel accord était-ce – et quelle note était à la basse ? Choisis le type et le renversement.",
+    es: "¿Qué acorde era y qué nota estaba en el bajo? Elige tipo e inversión.",
+    it: "Quale accordo era – e quale nota stava al basso? Scegli tipo e rivolto.",
+    pl: "Jaki to był akord – i jaki dźwięk był w basie? Wybierz rodzaj i przewrót.",
+    tr: "Hangi akordu duydun – ve basta hangi ses vardı? Tür ve çevrimi seç.",
+    uk: "Який це був акорд – і який тон був у басу? Обери тип і обернення.",
+    ur: "یہ کون سا کارڈ تھا – اور باس میں کون سا سُر تھا؟ قسم اور اُلٹاؤ چنیں۔",
+    ar: "أي تآلف كان – وأي نغمة كانت في الباص؟ اختر النوع والانقلاب."
+  },
+  "Akkordtypen vierstimmig": {
+    fr: "Types d’accords à quatre voix",
+    es: "Tipos de acorde a cuatro voces",
+    it: "Tipi di accordo a quattro voci",
+    pl: "Rodzaje akordów czterogłosowo",
+    tr: "Dört sesli akor türleri",
+    uk: "Типи акордів чотириголосно",
+    ur: "چار آوازی کارڈ اقسام",
+    ar: "أنواع التآلفات بأربعة أصوات"
+  },
+  "Dur, Moll, übermäßig, D7, maj7, m7, °7 sowie Dur und Moll mit großer Sexte – Grundstellung, enge Lage, alle Tonarten": {
+    fr: "Majeur, mineur, augmenté, 7, maj7, m7, °7 ainsi que majeur et mineur avec sixte majeure – état fondamental, position serrée, toutes les tonalités",
+    es: "Mayor, menor, aumentado, 7, maj7, m7, °7, además de mayor y menor con sexta mayor: estado fundamental, posición cerrada, todas las tonalidades",
+    it: "Maggiore, minore, aumentato, 7, maj7, m7, °7 e maggiore e minore con sesta maggiore – stato fondamentale, posizione stretta, tutte le tonalità",
+    pl: "Dur, moll, zwiększony, D7, maj7, m7, °7 oraz dur i moll z sekstą wielką – postać zasadnicza, układ skupiony, wszystkie tonacje",
+    tr: "Majör, minör, artık, 7, maj7, m7, °7 ile büyük altılılı majör ve minör – kök durum, dar pozisyon, tüm tonlar",
+    uk: "Мажор, мінор, збільшений, D7, maj7, m7, °7, а також мажор і мінор із великою секстою – основний вид, тісне розташування, усі тональності",
+    ur: "میجر، مائنر، آگمینٹڈ، 7, maj7, m7, °7 اور بڑی سکستھ کے ساتھ میجر و مائنر – بنیادی حالت، قریبی ترتیب، تمام اسکیلز",
+    ar: "كبير، صغير، زائد، 7, maj7, m7, °7 وكذلك الكبير والصغير مع السادسة الكبيرة – الوضع الأساسي، الوضع الضيق، كل المقامات"
+  },
+  "Dreiklänge: Typ + Stellung": {
+    fr: "Triades : type + renversement",
+    es: "Tríadas: tipo + inversión",
+    it: "Triadi: tipo + rivolto",
+    pl: "Trójdźwięki: rodzaj + przewrót",
+    tr: "Üçlü akorlar: tür + çevrim",
+    uk: "Тризвуки: тип + обернення",
+    ur: "ٹرائیڈز: قسم + اُلٹاؤ",
+    ar: "الثلاثيات: النوع + الانقلاب"
+  },
+  "Dur, Moll und vermindert in Grundstellung, Sext- oder Quartsextakkord – vierstimmig in enger und weiter Lage": {
+    fr: "Majeur, mineur et diminué à l’état fondamental, 1er ou 2e renversement – à quatre voix en position serrée et large",
+    es: "Mayor, menor y disminuido en estado fundamental, 1.ª o 2.ª inversión: a cuatro voces en posición cerrada y abierta",
+    it: "Maggiore, minore e diminuito allo stato fondamentale, 1° o 2° rivolto – a quattro voci in posizione stretta e lata",
+    pl: "Dur, moll i zmniejszony w postaci zasadniczej, jako akord sekstowy lub kwartsekstowy – czterogłosowo w układzie skupionym i rozległym",
+    tr: "Kök durum, 1. veya 2. çevrimde majör, minör ve eksik – dar ve geniş pozisyonda dört sesli",
+    uk: "Мажор, мінор і зменшений в основному виді, як секстакорд або квартсекстакорд – чотириголосно в тісному й широкому розташуванні",
+    ur: "بنیادی حالت، 1st یا 2nd اُلٹاؤ میں میجر، مائنر اور ڈِمنشڈ – قریبی اور کھلی ترتیب میں چار آوازی",
+    ar: "الكبير والصغير والناقص في الوضع الأساسي أو الانقلاب 1 أو 2 – بأربعة أصوات في الوضعين الضيق والواسع"
+  },
+  "Drei- und Vierklänge: Typ + Stellung": {
+    fr: "Triades et accords de 7e : type + renversement",
+    es: "Tríadas y acordes de 7.ª: tipo + inversión",
+    it: "Triadi e accordi di 7ª: tipo + rivolto",
+    pl: "Trójdźwięki i czterodźwięki: rodzaj + przewrót",
+    tr: "Üçlü ve dörtlü akorlar: tür + çevrim",
+    uk: "Тризвуки й септакорди: тип + обернення",
+    ur: "ٹرائیڈز اور سیونتھ کارڈز: قسم + اُلٹاؤ",
+    ar: "الثلاثيات والتآلفات السباعية: النوع + الانقلاب"
+  },
+  "Dreiklänge sowie D7, maj7, m7 und ø7 mit allen Umkehrungen – vierstimmig in enger und weiter Lage": {
+    fr: "Triades ainsi que 7, maj7, m7 et ø7 avec tous les renversements – à quatre voix en position serrée et large",
+    es: "Tríadas y además 7, maj7, m7 y ø7 con todas las inversiones: a cuatro voces en posición cerrada y abierta",
+    it: "Triadi e 7, maj7, m7 e ø7 con tutti i rivolti – a quattro voci in posizione stretta e lata",
+    pl: "Trójdźwięki oraz D7, maj7, m7 i ø7 we wszystkich przewrotach – czterogłosowo w układzie skupionym i rozległym",
+    tr: "Üçlü akorlar ile tüm çevrimleriyle 7, maj7, m7 ve ø7 – dar ve geniş pozisyonda dört sesli",
+    uk: "Тризвуки, а також D7, maj7, m7 і ø7 з усіма оберненнями – чотириголосно в тісному й широкому розташуванні",
+    ur: "ٹرائیڈز اور تمام اُلٹاؤ کے ساتھ 7, maj7, m7 اور ø7 – قریبی اور کھلی ترتیب میں چار آوازی",
+    ar: "الثلاثيات وكذلك 7 وmaj7 وm7 وø7 بكل انقلاباتها – بأربعة أصوات في الوضعين الضيق والواسع"
+  },
   "Ohne Pausen": {
     fr: "Sans silences",
     es: "Sin silencios",

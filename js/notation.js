@@ -1398,7 +1398,10 @@ const HARMONIC_DATA = {
     "mMaj7": { symbol: "m(maj7)", label: "Moll-Major-7 (1–♭3–5–7)",       short: "Moll-Maj7",  offsets: [0, 3, 7, 11] },
     "maj9":  { symbol: "maj9",    label: "Major-9 (1–3–5–7–9)",           short: "Major 9",    offsets: [0, 4, 7, 11, 14] },
     "7b9":   { symbol: "7♭9",     label: "Dominant-7♭9 (1–3–5–♭7–♭9)",   short: "Dom. 7♭9",   offsets: [0, 4, 7, 10, 13] },
-    "7s9":   { symbol: "7♯9",     label: "Dominant-7♯9 (1–3–5–♭7–♯9)",   short: "Jazz 7♯9",   offsets: [0, 4, 7, 10, 15] }
+    "7s9":   { symbol: "7♯9",     label: "Dominant-7♯9 (1–3–5–♭7–♯9)",   short: "Jazz 7♯9",   offsets: [0, 4, 7, 10, 15] },
+    // Sixte ajoutée: Dur- bzw. Moll-Dreiklang mit hinzugefügter großer Sexte (BW-Abitur, Aufnahmeprüfungen)
+    "6":     { symbol: "6",       label: "Dur mit großer Sexte (1–3–5–6)",  short: "Dur 6",    offsets: [0, 4, 7, 9] },
+    "m6":    { symbol: "m6",      label: "Moll mit großer Sexte (1–♭3–5–6)", short: "Moll 6",  offsets: [0, 3, 7, 9] }
   },
 
   chordInversions: {
@@ -1440,39 +1443,179 @@ const CHORD_LEVEL_POOLS = {
   1: ["maj", "min", "dim", "aug"],
   2: ["maj", "min", "dim", "aug", "sus4", "7", "maj7", "m7"],
   3: ["maj", "min", "dim", "aug", "sus4", "7", "maj7", "m7", "sus2", "m7b5", "dim7", "mMaj7"],
-  4: ["maj", "min", "dim", "aug", "sus4", "7", "maj7", "m7", "sus2", "m7b5", "dim7", "mMaj7", "maj9", "7b9", "7s9"]
+  4: ["maj", "min", "dim", "aug", "sus4", "7", "maj7", "m7", "sus2", "m7b5", "dim7", "mMaj7", "maj9", "7b9", "7s9"],
+  // Prüfungsnahes Spektrum (angelehnt an die Akkord-Höraufgabe im BW-Leistungsfach): Dur, Moll, übermäßig,
+  // D7, maj7, m7, verminderter Septakkord und Sixte ajoutée in Dur und Moll – vierstimmig, enge Lage.
+  5: ["maj", "min", "aug", "7", "maj7", "m7", "dim7", "6", "m6"]
 };
+
+// Stufen der Akkordtypen, die vierstimmig in enger Lage erklingen: Dreiklänge mit Grundton-Verdopplung
+// in der Oktave (1–3–5–8), Vierklänge unverändert. Grundtöne liegen zwischen As und G (56–67),
+// damit bleibt der Klang zwischen g und c³.
+const CHORD_FOUR_VOICE_LEVELS = new Set([5]);
+
+// Generische Tonstufe je Akkordton (1 = Grundton, 3 = Terz …) für die buchstabengenaue Schreibung
+// (z. B. As-Moll = As · Ces · Es, C°7 = C · Es · Ges · Heses, E+ = E · Gis · His).
+const CHORD_TONE_DEGREES = Object.freeze({
+  maj: [1, 3, 5], min: [1, 3, 5], dim: [1, 3, 5], aug: [1, 3, 5], sus4: [1, 4, 5], sus2: [1, 2, 5],
+  "7": [1, 3, 5, 7], maj7: [1, 3, 5, 7], m7: [1, 3, 5, 7], m7b5: [1, 3, 5, 7], dim7: [1, 3, 5, 7], mMaj7: [1, 3, 5, 7],
+  maj9: [1, 3, 5, 7, 9], "7b9": [1, 3, 5, 7, 9], "7s9": [1, 3, 5, 7, 9],
+  "6": [1, 3, 5, 6], m6: [1, 3, 5, 6]
+});
+
+function getChordToneDegrees(chordKey) {
+  const def = HARMONIC_DATA.chords[chordKey];
+  const deg = CHORD_TONE_DEGREES[chordKey];
+  return def && deg && deg.length === def.offsets.length ? deg : null;
+}
+
+/**
+ * Klingende Offsets (Halbtöne über dem Grundton) und Tonstufen eines Akkordtyps auf einer Stufe.
+ * Stufe 5 (vierstimmig, enge Lage): Dreiklänge mit Grundton oben verdoppelt, Vierklänge unverändert.
+ */
+function getChordQualityVoicing(chordKey, level = 1) {
+  const def = HARMONIC_DATA.chords[chordKey] || HARMONIC_DATA.chords.maj;
+  const degrees = getChordToneDegrees(chordKey) || null;
+  const offsets = [...def.offsets];
+  const outDegrees = degrees ? [...degrees] : null;
+  if (CHORD_FOUR_VOICE_LEVELS.has(Number(level)) && offsets.length === 3) {
+    offsets.push(12);
+    if (outDegrees) outDegrees.push(1);
+  }
+  return { offsets, degrees: outDegrees };
+}
 
 const CHORD_FLAT_SEMITONES = new Set([1, 3, 6, 10, 13]);
 const CHORD_SHARP_SEMITONES = new Set([8, 15]);
 
-function formatChordMidiNoteList(midis, rootMidi, rootKey) {
-  const keyPreferFlat = FLAT_KEYS.has(rootKey);
-  return midis.map(m => {
-    const semi = ((m - rootMidi) % 12 + 12) % 12;
-    let useFlat = keyPreferFlat;
-    if (CHORD_SHARP_SEMITONES.has(semi)) useFlat = false;
-    else if (CHORD_FLAT_SEMITONES.has(semi)) useFlat = true;
-    return midiToGermanNote(m, useFlat);
-  });
+function formatChordMidiHeuristicName(m, rootMidi, rootKey) {
+  const semi = ((m - rootMidi) % 12 + 12) % 12;
+  let useFlat = FLAT_KEYS.has(rootKey);
+  if (CHORD_SHARP_SEMITONES.has(semi)) useFlat = false;
+  else if (CHORD_FLAT_SEMITONES.has(semi)) useFlat = true;
+  return midiToGermanNote(m, useFlat);
 }
 
-function formatChordGermanNotes(rootMidi, offsets, rootKey) {
-  return formatChordMidiNoteList(offsets.map(semi => rootMidi + semi), rootMidi, rootKey).join(" · ");
+/**
+ * Buchstabengenauer Name eines Akkordtons (mit Oktavzahl, wenn withOctave). Grundlage ist der
+ * Grundton-Schlüssel (z. B. „Ab“) und die Tonstufe; ohne passende Angaben greift die bisherige
+ * Halbton-Regel (♭ für ♭3/♭5/♭7/♭9, ♯ für ♯5/♯9, sonst nach Tonart).
+ */
+function spellChordToneName(midi, rootMidi, rootKey, degree, withOctave = true) {
+  const root = parseSpelledRootKey(rootKey);
+  const rootMatches = root && normalizePitchClass(SPELLED_LETTER_PCS[root.letterIdx] + root.accidental) === normalizePitchClass(rootMidi);
+  if (rootMatches && Number.isInteger(degree) && degree >= 1) {
+    const name = spellMidiOnLetter(midi, root.letterIdx + degree - 1, withOctave);
+    if (name) return name;
+  }
+  const fallback = formatChordMidiHeuristicName(midi, rootMidi, rootKey);
+  return withOctave ? fallback : fallback.replace(/-?\d+$/, "");
+}
+
+function formatChordMidiNoteList(midis, rootMidi, rootKey, degrees = null) {
+  return midis.map((m, i) => (Array.isArray(degrees) && Number.isInteger(degrees[i])
+    ? spellChordToneName(m, rootMidi, rootKey, degrees[i], true)
+    : formatChordMidiHeuristicName(m, rootMidi, rootKey)));
+}
+
+function formatChordGermanNotes(rootMidi, offsets, rootKey, degrees = null) {
+  return formatChordMidiNoteList(offsets.map(semi => rootMidi + semi), rootMidi, rootKey, degrees).join(" · ");
 }
 
 const CHORD_INVERSION_LEVELS = {
   1: { chordKeys: ["maj"],             choices: ["inv0", "inv1", "inv2"] },
   2: { chordKeys: ["maj", "min"],      choices: ["inv0", "inv1", "inv2"] },
-  3: { chordKeys: ["7", "maj7", "m7"], choices: ["inv0", "inv1", "inv2", "inv3"] }
+  3: { chordKeys: ["7", "maj7", "m7"], choices: ["inv0", "inv1", "inv2", "inv3"] },
+  // Ab Stufe 4 auch der verminderte Dreiklang. Seine Stellungen klingen verschieden (Grundstellung
+  // kl. Terz + kl. Terz, Sextakkord kl. Terz + Tritonus, Quartsextakkord Tritonus + kl. Terz).
+  // Übermäßig bleibt bewusst außen vor: Er teilt die Oktave in drei gleiche große Terzen, jede
+  // Umkehrung klingt (enharmonisch) wie ein anderer übermäßiger Dreiklang in Grundstellung –
+  // ohne tonalen Zusammenhang ist die Stellung nicht hörbar, nur lesbar.
+  4: { chordKeys: ["maj", "min", "dim"], choices: ["inv0", "inv1", "inv2"] },
+  5: { chordKeys: ["maj", "min", "dim"], choices: ["inv0", "inv1", "inv2"], voicing: "close" },
+  6: { chordKeys: ["maj", "min", "dim"], choices: ["inv0", "inv1", "inv2"], voicing: "open" }
 };
+
+// Kombinierte Abfrage „Akkordtyp + Stellung“ (Modus chord-type-inversion). Nur Akkorde, deren
+// Stellungen eindeutig hörbar sind: kein übermäßiger Dreiklang und kein verminderter Septakkord
+// (beide symmetrisch), keine Sixte ajoutée (C6 = Am7 mit C im Bass, Cm6 = Aø7 mit C im Bass).
+// voicings: "triad" = dreistimmig eng (wie Stufe 1–4), "close"/"open" = vierstimmig enge/weite Lage.
+const CHORD_TYPE_INVERSION_LEVELS = (() => {
+  const raw = {
+    1: { chordKeys: ["maj", "min", "dim"], voicings: ["triad"] },
+    2: { chordKeys: ["maj", "min", "dim"], voicings: ["close", "open"] },
+    3: { chordKeys: ["7", "maj7", "m7", "m7b5"], voicings: ["close"] },
+    4: { chordKeys: ["maj", "min", "dim", "7", "maj7", "m7", "m7b5"], voicings: ["close", "open"] }
+  };
+  const out = {};
+  Object.keys(raw).forEach(lvl => {
+    const cfg = raw[lvl];
+    const maxSize = Math.max(...cfg.chordKeys.map(k => HARMONIC_DATA.chords[k].offsets.length));
+    const inversionKeys = ["inv0", "inv1", "inv2", "inv3"].slice(0, maxSize);
+    const choices = [];
+    cfg.chordKeys.forEach(chordKey => {
+      const size = HARMONIC_DATA.chords[chordKey].offsets.length;
+      inversionKeys.slice(0, size).forEach(invKey => choices.push(`${chordKey}|${invKey}`));
+    });
+    out[lvl] = Object.freeze({
+      chordKeys: Object.freeze([...cfg.chordKeys]),
+      inversionKeys: Object.freeze(inversionKeys),
+      voicings: Object.freeze([...cfg.voicings]),
+      choices: Object.freeze(choices)
+    });
+  });
+  return Object.freeze(out);
+})();
+
+// Kurzbezeichnungen der Stufen (Kopfzeile, Übe-Mix, Hausaufgabe, Fortschritt) – eine Quelle für state.js & profile.js
+function getChordQualityLevelShortLabels() {
+  return {
+    1: tr("Dreiklänge", "Triads"),
+    2: tr("Sept & Sus", "7th & Sus"),
+    3: tr("Erweitert", "Extended"),
+    4: tr("Jazz & Optionstöne", "Jazz Tensions"),
+    5: tr("Prüfungsnah vierstimmig", "Exam-style four-part")
+  };
+}
+
+function getChordInversionLevelShortLabels() {
+  return {
+    1: tr("Dur-Dreiklang", "Major Triad"),
+    2: tr("Dur & Moll", "Major & Minor"),
+    3: tr("Septakkorde (4)", "7th Chords (4)"),
+    4: tr("Dur, Moll & vermindert", "Major, minor & diminished"),
+    5: tr("Vierstimmig, enge Lage", "Four-part, close voicing"),
+    6: tr("Vierstimmig, weite Lage", "Four-part, open voicing")
+  };
+}
+
+function getChordTypeInversionLevelShortLabels() {
+  return {
+    1: tr("Dreiklänge", "Triads"),
+    2: tr("Dreiklänge vierstimmig", "Four-part triads"),
+    3: tr("Septakkorde", "Seventh chords"),
+    4: tr("Drei- & Vierklänge", "Triads & sevenths")
+  };
+}
+
+function parseChordTypeInversionKey(key) {
+  const m = /^([A-Za-z0-9]+)\|(inv[0-3])$/.exec(String(key || ""));
+  if (!m || !HARMONIC_DATA.chords[m[1]] || !HARMONIC_DATA.chordInversions[m[2]]) return null;
+  const stepIndex = HARMONIC_DATA.chordInversions[m[2]].stepIndex;
+  if (stepIndex >= HARMONIC_DATA.chords[m[1]].offsets.length) return null;
+  return { chordKey: m[1], inversionKey: m[2], stepIndex };
+}
 
 function isChordArpeggioMode(mode) {
   return mode === "chord-arp-up" || mode === "chord-arp-down";
 }
 
+function isChordTypeInversionMode(mode) {
+  return mode === "chord-type-inversion";
+}
+
 function isBlockChordMode(mode) {
-  return mode === "interval-chords" || mode === "chord-inversions";
+  return mode === "interval-chords" || mode === "chord-inversions" || isChordTypeInversionMode(mode);
 }
 
 function isChordQualityMode(mode) {
@@ -1480,44 +1623,152 @@ function isChordQualityMode(mode) {
 }
 
 function isChordMode(mode) {
-  return isChordQualityMode(mode) || mode === "chord-inversions";
+  return isChordQualityMode(mode) || mode === "chord-inversions" || isChordTypeInversionMode(mode);
 }
 
+// Akkordsymbol-Zusatz hinter dem Grundton (Cm, C°, C+, Cø7 …) für Schrägstrich-Titel wie „Cm/Es“
+const CHORD_SLASH_SUFFIX = Object.freeze({
+  maj: "", min: "m", dim: "°", aug: "+", sus4: "sus4", sus2: "sus2",
+  "7": "7", maj7: "maj7", m7: "m7", m7b5: "ø7", dim7: "°7", mMaj7: "m(maj7)",
+  maj9: "maj9", "7b9": "7♭9", "7s9": "7♯9", "6": "6", m6: "m6"
+});
+
 function formatInversionChordTitle(rootMidi, rootKey, chordKey, bassMidi, inversionStep) {
-  const keyPreferFlat = FLAT_KEYS.has(rootKey);
-  const rootName = midiToGermanNote(rootMidi, keyPreferFlat).replace(/[0-9]/g, "");
-  const suffixMap = { maj: "", min: "m", "7": "7", maj7: "maj7", m7: "m7" };
-  const suffix = Object.prototype.hasOwnProperty.call(suffixMap, chordKey) ? suffixMap[chordKey] : chordKey;
+  const degrees = getChordToneDegrees(chordKey) || [1, 3, 5, 7];
+  const rootName = spellChordToneName(rootMidi, rootMidi, rootKey, 1, false);
+  const suffix = Object.prototype.hasOwnProperty.call(CHORD_SLASH_SUFFIX, chordKey) ? CHORD_SLASH_SUFFIX[chordKey] : chordKey;
   if (inversionStep === 0) return `${rootName}${suffix}`;
-  const bassSemi = ((bassMidi - rootMidi) % 12 + 12) % 12;
-  let bassUseFlat = keyPreferFlat;
-  if (CHORD_SHARP_SEMITONES.has(bassSemi)) bassUseFlat = false;
-  else if (CHORD_FLAT_SEMITONES.has(bassSemi)) bassUseFlat = true;
-  const bassName = midiToGermanNote(bassMidi, bassUseFlat).replace(/[0-9]/g, "");
+  const bassName = spellChordToneName(bassMidi, rootMidi, rootKey, degrees[inversionStep], false);
   return `${rootName}${suffix}/${bassName}`;
 }
 
 function buildChordInversionNotes(rootMidi, chordKey, inversionStep, rootKey = "C") {
   const chordDef = HARMONIC_DATA.chords[chordKey] || HARMONIC_DATA.chords["maj"];
   const baseOffsets = chordDef.offsets;
+  const baseDegrees = getChordToneDegrees(chordKey);
   const len = baseOffsets.length;
   const step = ((inversionStep % len) + len) % len;
   const rotatedOffsets = [
     ...baseOffsets.slice(step),
     ...baseOffsets.slice(0, step).map(o => o + 12)
   ];
+  const degrees = baseDegrees ? [...baseDegrees.slice(step), ...baseDegrees.slice(0, step)] : null;
   let midis = rotatedOffsets.map(o => rootMidi + o);
   while (midis[0] > 63) midis = midis.map(m => m - 12);
   while (midis[0] < 52) midis = midis.map(m => m + 12);
   const bassMidi = midis[0];
   return {
     midis,
+    degrees,
     bassMidi,
     bassNote: midiToNote(bassMidi),
     notes: midis.map(m => midiToNote(m)),
-    noteDisplay: formatChordMidiNoteList(midis, rootMidi, rootKey).join(" · "),
+    noteDisplay: formatChordMidiNoteList(midis, rootMidi, rootKey, degrees).join(" · "),
     slashTitle: formatInversionChordTitle(rootMidi, rootKey, chordKey, bassMidi, step)
   };
+}
+
+// ---------- Vierstimmiger Satz (enge & weite Lage) ----------
+// Gut hörbarer Mittelbereich g bis c³ (55–84). Nur wenn eine weite Lage dort nicht unterzubringen ist
+// (z. B. Fis-Dur in Grundstellung), darf der Bass bis e (52) hinunter.
+const CHORD_FOUR_VOICE_TOP = 84;
+const CHORD_FOUR_VOICE_BASS_MIN = 55;
+const CHORD_FOUR_VOICE_BASS_FALLBACK_MIN = 52;
+const CHORD_FOUR_VOICE_BASS_MAX = 67;
+// Tenor mindestens eine kleine Terz über dem Bass: keine dumpfen Sekunden unten, Terzen erst ab e
+// (oberhalb der üblichen Tiefengrenze für Terzen um c)
+const CHORD_FOUR_VOICE_MIN_BASS_GAP = 3;
+const CHORD_FOUR_VOICE_MAX_BASS_GAP = 19;
+const CHORD_FOUR_VOICE_BASS_TARGET = 58;
+const CHORD_FOUR_VOICE_SOPRANO_TARGET = 74;
+
+function hasChordToneBetween(lo, hi, chordPcs) {
+  for (let m = lo + 1; m < hi; m++) {
+    if (chordPcs.has(normalizePitchClass(m))) return true;
+  }
+  return false;
+}
+
+/**
+ * Vierstimmiger Akkord mit Basston nach Umkehrung und drei Oberstimmen in enger („close“: Oberstimmen
+ * innerhalb einer Oktave) oder weiter Lage („open“: Oberstimmen über eine Oktave gespreizt, zwischen
+ * Nachbarstimmen liegt jeweils ein Akkordton, Abstand höchstens eine Oktave).
+ * Dreiklänge: Die Oberstimmen enthalten alle drei Akkordtöne, verdoppelt wird der Basston – in enger
+ * Lage geht es nicht anders, im Quartsextakkord ist es die Regel-Verdopplung der Quinte, beim
+ * verminderten Sextakkord die bevorzugte Terz-Verdopplung. Vierklänge: alle vier Töne, keiner doppelt.
+ * Deterministisch: Unter allen gültigen Lagen gewinnt die mit Bass nahe a/b und Sopran nahe d''.
+ */
+function buildFourVoiceChordVoicing(rootMidi, chordKey, inversionStep = 0, spacing = "close", rootKey = "C") {
+  const def = HARMONIC_DATA.chords[chordKey] || HARMONIC_DATA.chords.maj;
+  const offsets = def.offsets.slice(0, 4);
+  const degreesAll = (getChordToneDegrees(chordKey) || [1, 3, 5, 7]).slice(0, offsets.length);
+  const n = offsets.length;
+  const step = ((Math.round(Number(inversionStep)) || 0) % n + n) % n;
+  const isOpen = spacing === "open";
+  const pcOf = i => normalizePitchClass(rootMidi + offsets[i]);
+  const chordPcs = new Set(offsets.map((_, i) => pcOf(i)));
+  const upperIdx = n === 3 ? [0, 1, 2] : [0, 1, 2, 3].filter(i => i !== step);
+
+  const collect = (bassMin) => {
+    let best = null;
+    for (let bass = bassMin; bass <= CHORD_FOUR_VOICE_BASS_MAX; bass++) {
+      if (normalizePitchClass(bass) !== pcOf(step)) continue;
+      const options = upperIdx.map(i => {
+        const list = [];
+        for (let m = bass + CHORD_FOUR_VOICE_MIN_BASS_GAP; m <= CHORD_FOUR_VOICE_TOP; m++) {
+          if (normalizePitchClass(m) === pcOf(i)) list.push(m);
+        }
+        return list;
+      });
+      options[0].forEach(a => options[1].forEach(b => options[2].forEach(c => {
+        const voices = [{ m: a, i: upperIdx[0] }, { m: b, i: upperIdx[1] }, { m: c, i: upperIdx[2] }]
+          .sort((x, y) => x.m - y.m);
+        const [u1, u2, u3] = voices.map(v => v.m);
+        if (u1 === u2 || u2 === u3) return;
+        if (u1 - bass < CHORD_FOUR_VOICE_MIN_BASS_GAP || u1 - bass > CHORD_FOUR_VOICE_MAX_BASS_GAP) return;
+        if (isOpen) {
+          if (u3 - u1 <= 12 || u2 - u1 > 12 || u3 - u2 > 12) return;
+          if (!hasChordToneBetween(u1, u2, chordPcs) || !hasChordToneBetween(u2, u3, chordPcs)) return;
+        } else if (u3 - u1 >= 12) {
+          return;
+        }
+        const score = Math.abs(bass - CHORD_FOUR_VOICE_BASS_TARGET)
+          + 0.6 * Math.abs(u3 - CHORD_FOUR_VOICE_SOPRANO_TARGET)
+          + 0.05 * (u1 - bass);
+        if (!best || score < best.score - 1e-9) {
+          best = { score, bass, voices };
+        }
+      })));
+    }
+    return best;
+  };
+
+  const best = collect(CHORD_FOUR_VOICE_BASS_MIN) || collect(CHORD_FOUR_VOICE_BASS_FALLBACK_MIN);
+  if (!best) {
+    // Rückfall (sollte nie greifen): dreistimmige Umkehrung
+    const fb = buildChordInversionNotes(rootMidi, chordKey, step, rootKey);
+    return { ...fb, spacing: "triad" };
+  }
+  const midis = [best.bass, ...best.voices.map(v => v.m)];
+  const degrees = [degreesAll[step], ...best.voices.map(v => degreesAll[v.i])];
+  return {
+    midis,
+    degrees,
+    bassMidi: best.bass,
+    bassNote: midiToNote(best.bass),
+    notes: midis.map(m => midiToNote(m)),
+    noteDisplay: formatChordMidiNoteList(midis, rootMidi, rootKey, degrees).join(" · "),
+    slashTitle: formatInversionChordTitle(rootMidi, rootKey, chordKey, best.bass, step),
+    spacing: isOpen ? "open" : "close"
+  };
+}
+
+/** Klang einer Umkehrung je Lage: "triad" = dreistimmig eng (Stufen 1–4), sonst vierstimmig. */
+function buildChordVoicingForSpacing(rootMidi, chordKey, inversionStep, spacing = "triad", rootKey = "C") {
+  if (spacing === "close" || spacing === "open") {
+    return buildFourVoiceChordVoicing(rootMidi, chordKey, inversionStep, spacing, rootKey);
+  }
+  return { ...buildChordInversionNotes(rootMidi, chordKey, inversionStep, rootKey), spacing: "triad" };
 }
 
 const RHYTHM_METERS = {
@@ -2057,12 +2308,40 @@ const MODE_CADENCE_LEVELS = {
   2: { label: "Alle 6 modalen Akkordpendel", randomRoot: true,  choices: ["ionian", "dorian", "mixolydian", "aeolian", "lydian", "phrygian"] }
 };
 
+/**
+ * Antwort „Akkordtyp + Stellung“ (Schlüssel „min|inv1“) als ein Eintrag: Bezeichnungen beider Teile
+ * plus die Teil-Schlüssel für Kacheln, Auswertung und Hörvergleich.
+ */
+function getChordTypeInversionChoiceItem(key) {
+  const parsed = parseChordTypeInversionKey(key);
+  if (!parsed) return null;
+  const typeDef = getLocalizedChordDef(parsed.chordKey);
+  const invDef = getLocalizedChordInversionDef(parsed.inversionKey);
+  if (!typeDef || !invDef) return null;
+  return {
+    key,
+    chordKey: parsed.chordKey,
+    inversionKey: parsed.inversionKey,
+    stepIndex: parsed.stepIndex,
+    offsets: [...typeDef.offsets],
+    // Kurzform „Dur · 1. Umkehrung“ (Hörpaar, Rückschau, Tricky-Hinweise); ausführlich im label
+    symbol: `${typeDef.short} · ${invDef.short}`,
+    short: `${typeDef.short} · ${invDef.short}`,
+    label: `${typeDef.label} · ${invDef.label}`,
+    typeShort: typeDef.short,
+    typeLabel: typeDef.label,
+    inversionShort: invDef.short,
+    inversionLabel: invDef.label
+  };
+}
+
 function getChoiceItem(exType, choiceKey) {
   if (exType === "cadence") return getLocalizedDegreeDef(choiceKey);
   if (isNotationIntervalMode(exType)) return getNotationIntervalChoice(choiceKey);
   if (isNotationChordMode(exType)) return getNotationChordChoiceItem(choiceKey);
   if (isChordQualityMode(exType)) return getLocalizedChordDef(choiceKey);
   if (exType === "chord-inversions") return getLocalizedChordInversionDef(choiceKey);
+  if (isChordTypeInversionMode(exType)) return getChordTypeInversionChoiceItem(choiceKey);
   if (exType === "rhythm-meter") return getLocalizedRhythmMeter(choiceKey);
   if (exType === "rhythm-dictation") return getLocalizedRhythmCell(choiceKey);
   if (exType === "rhythm-groove") {

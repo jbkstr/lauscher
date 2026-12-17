@@ -341,6 +341,17 @@ registerColocatedTables({
       tr: "Akor Çevrimleri",
       ar: "انقلابات التآلفات"
     },
+    "chord-type-inversion": {
+      en: "Chord Quality + Inversion",
+      fr: "Type d’accord + renversement",
+      es: "Tipo de acorde + inversión",
+      it: "Tipo di accordo + rivolto",
+      pl: "Rodzaj akordu + przewrót",
+      uk: "Тип акорду + обернення",
+      ur: "کارڈ کی قسم + اُلٹاؤ",
+      tr: "Akor türü + çevrim",
+      ar: "نوع التآلف + الانقلاب"
+    },
     "solfege": {
       en: "Solfège",
       fr: "Solfège",
@@ -1521,6 +1532,28 @@ registerColocatedTables({
       ur: { symbol: "7♯9", label: "ڈومیننٹ 7♯9 (1–3–5–♭7–♯9)", short: "ڈوم۔ 7♯9" },
       tr: { symbol: "7♯9", label: "Dominant 7♯9 (1–3–5–♭7–♯9)", short: "Dom. 7♯9" },
       ar: { symbol: "7♯9", label: "مسيطر 7♯9 (1–3–5–♭7–♯9)", short: "مسيطر 7♯9" }
+    },
+    "6": {
+      en: { symbol: "6", label: "Major with Major 6th (1–3–5–6)", short: "Major 6" },
+      fr: { symbol: "6", label: "Majeur avec sixte majeure (1–3–5–6)", short: "Majeur 6" },
+      es: { symbol: "6", label: "Mayor con sexta mayor (1–3–5–6)", short: "Mayor 6" },
+      it: { symbol: "6", label: "Maggiore con sesta maggiore (1–3–5–6)", short: "Maggiore 6" },
+      pl: { symbol: "6", label: "Dur z sekstą wielką (1–3–5–6)", short: "Dur 6" },
+      uk: { symbol: "6", label: "Мажор із великою секстою (1–3–5–6)", short: "Мажор 6" },
+      ur: { symbol: "6", label: "میجر مع بڑی سکستھ (1–3–5–6)", short: "میجر 6" },
+      tr: { symbol: "6", label: "Büyük altılılı majör (1–3–5–6)", short: "Majör 6" },
+      ar: { symbol: "6", label: "كبير مع سادسة كبيرة (1–3–5–6)", short: "كبير 6" }
+    },
+    "m6": {
+      en: { symbol: "m6", label: "Minor with Major 6th (1–♭3–5–6)", short: "Minor 6" },
+      fr: { symbol: "m6", label: "Mineur avec sixte majeure (1–♭3–5–6)", short: "Mineur 6" },
+      es: { symbol: "m6", label: "Menor con sexta mayor (1–♭3–5–6)", short: "Menor 6" },
+      it: { symbol: "m6", label: "Minore con sesta maggiore (1–♭3–5–6)", short: "Minore 6" },
+      pl: { symbol: "m6", label: "Moll z sekstą wielką (1–♭3–5–6)", short: "Moll 6" },
+      uk: { symbol: "m6", label: "Мінор із великою секстою (1–♭3–5–6)", short: "Мінор 6" },
+      ur: { symbol: "m6", label: "مائنر مع بڑی سکستھ (1–♭3–5–6)", short: "مائنر 6" },
+      tr: { symbol: "m6", label: "Büyük altılılı minör (1–♭3–5–6)", short: "Minör 6" },
+      ar: { symbol: "m6", label: "صغير مع سادسة كبيرة (1–♭3–5–6)", short: "صغير 6" }
     }
   },
   chordInversions: {

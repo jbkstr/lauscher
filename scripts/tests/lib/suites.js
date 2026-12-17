@@ -66,6 +66,10 @@ const SUITES = {
     title: "Notensystem-SVG, Doppelsystem & Notationssymbole",
     files: ["js/notation.js", "js/notation-intervals.js", "js/notation-terms.js", "js/exercise-notation.js"]
   },
+  "chords": {
+    title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
+    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js"]
+  },
   "exam": {
     title: "Prüfungsmodus",
     files: ["js/exam.js"]

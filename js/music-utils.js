@@ -84,6 +84,56 @@ function formatPitchClassDisplay(pc, options = null) {
   return table[idx];
 }
 
+// ---------- Buchstabengenaue Schreibung (Akkordtöne, auch Doppel-♯/♭) ----------
+// Stammbuchstaben in internationaler Reihenfolge (B = deutsches H) mit Tonklasse.
+const SPELLED_NOTE_LETTERS = Object.freeze(["C", "D", "E", "F", "G", "A", "B"]);
+const SPELLED_LETTER_PCS = Object.freeze([0, 2, 4, 5, 7, 9, 11]);
+// Deutsche Namen je Stammbuchstabe für die Vorzeichen −2 … +2 (Bb = B, Bbb = Heses, Ebb = Eses, Abb = Asas).
+const GERMAN_SPELLED_NOTE_NAMES = Object.freeze({
+  C: Object.freeze(["Ceses", "Ces", "C", "Cis", "Cisis"]),
+  D: Object.freeze(["Deses", "Des", "D", "Dis", "Disis"]),
+  E: Object.freeze(["Eses", "Es", "E", "Eis", "Eisis"]),
+  F: Object.freeze(["Feses", "Fes", "F", "Fis", "Fisis"]),
+  G: Object.freeze(["Geses", "Ges", "G", "Gis", "Gisis"]),
+  A: Object.freeze(["Asas", "As", "A", "Ais", "Aisis"]),
+  B: Object.freeze(["Heses", "B", "H", "His", "Hisis"])
+});
+const INTL_SPELLED_ACCIDENTALS = Object.freeze(["bb", "b", "", "#", "##"]);
+
+/** Tonname aus Stammbuchstabe (Index in SPELLED_NOTE_LETTERS) und Vorzeichen −2 … +2, ohne Oktave. */
+function formatSpelledPitchName(letterIdx, accidental = 0) {
+  const idx = ((Math.round(Number(letterIdx)) % 7) + 7) % 7;
+  const acc = Math.max(-2, Math.min(2, Math.round(Number(accidental)) || 0));
+  const letter = SPELLED_NOTE_LETTERS[idx];
+  const useIntl = typeof state !== "undefined" && state?.profile?.notation === "intl";
+  return useIntl ? `${letter}${INTL_SPELLED_ACCIDENTALS[acc + 2]}` : GERMAN_SPELLED_NOTE_NAMES[letter][acc + 2];
+}
+
+/**
+ * Schreibt eine MIDI-Note auf einem vorgegebenen Stammbuchstaben (z. B. Terz von As = C-Buchstabe → „Ces“).
+ * Liegt die Note mehr als zwei Halbtöne vom Stammton entfernt, gibt es keine sinnvolle Schreibung (null).
+ * Mit `withOctave` folgt die wissenschaftliche Oktavzahl des Stammbuchstabens (His3 = C4, Ces4 = H3).
+ */
+function spellMidiOnLetter(midi, letterIdx, withOctave = false) {
+  const m = Math.round(Number(midi));
+  if (!Number.isFinite(m)) return null;
+  const idx = ((Math.round(Number(letterIdx)) % 7) + 7) % 7;
+  let acc = normalizePitchClass(m) - SPELLED_LETTER_PCS[idx];
+  if (acc > 6) acc -= 12;
+  if (acc < -6) acc += 12;
+  if (Math.abs(acc) > 2) return null;
+  const name = formatSpelledPitchName(idx, acc);
+  return withOctave ? `${name}${Math.floor((m - acc) / 12) - 1}` : name;
+}
+
+/** Zerlegt einen Tonart-/Grundton-Schlüssel wie „C“, „Bb“, „F#“, „Db“ in Stammbuchstabe und Vorzeichen. */
+function parseSpelledRootKey(key) {
+  const m = /^([A-G])(#{1,2}|b{1,2})?$/.exec(String(key || ""));
+  if (!m) return null;
+  const acc = !m[2] ? 0 : (m[2][0] === "#" ? m[2].length : -m[2].length);
+  return { letterIdx: SPELLED_NOTE_LETTERS.indexOf(m[1]), accidental: acc };
+}
+
 /**
  * Oktavgenauer Notenname in Helmholtz-Schreibweise (deutsche Tradition):
  * Subkontra C₂, Kontra C₁, große Oktave C, kleine Oktave c, eingestrichen c', zweigestrichen c'' …

@@ -2379,7 +2379,7 @@ const CATEGORY_HELP_GUIDES_ES = {
     title: "Cómo funciona el entrenamiento de acordes",
     lead: "Desarrolla un reconocimiento instantáneo de los colores de los acordes, desgranados nota a nota (arpegios ascendentes o descendentes) o tocados en bloque, y localiza qué nota del acorde está en el bajo en las inversiones.",
     sections: `
-      <h3>Los 4 tipos de ejercicio</h3>
+      <h3>Los 5 tipos de ejercicio</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Arpegio de acorde (ascendente ↗)</h5>
@@ -2397,21 +2397,37 @@ const CATEGORY_HELP_GUIDES_ES = {
           <h5>Inversiones de acordes</h5>
           <p>Identifica qué nota lleva la voz del bajo abajo del todo: <code>Bajo: 1</code> (estado fundamental), <code>Bajo: 3</code> (1.ª inversión), <code>Bajo: 5</code> (2.ª inversión) o <code>Bajo: 7</code> (3.ª inversión). El bajo se mantiene centrado en un registro medio estable para que juzgues el color de la superposición y no la altura absoluta.</p>
         </div>
+        <div class="k-compare-box is-peach">
+          <h5>Tipo de acorde + inversión</h5>
+          <p>Identifica ambas cosas a la vez: toca el tipo de acorde y la inversión en el orden que quieras; se evalúa en cuanto ambos están elegidos. Las parejas imposibles, como una tríada en 3.ª inversión, están bloqueadas; tras un error, la parte correcta sigue seleccionada.</p>
+        </div>
       </div>
 
-      <h3>Dificultad – tipos de acorde (4 niveles)</h3>
+      <h3>Dificultad – tipos de acorde (5 niveles)</h3>
       <ul class="article-steps-list">
         <li><strong>Nivel 1 – Tríadas básicas:</strong> Las cuatro tríadas esenciales: mayor (<code>maj</code>), menor (<code>m</code>), disminuida (<code>dim</code>) y aumentada (<code>aug</code>).</li>
         <li><strong>Nivel 2 – 7.as &amp; sus:</strong> Añade cuarta suspendida (<code>sus4</code>), séptima de dominante (<code>7</code>), séptima mayor (<code>maj7</code>) y menor 7 (<code>m7</code>).</li>
         <li><strong>Nivel 3 – 7.as ampliadas:</strong> Añade <code>sus2</code>, semidisminuido (<code>m7♭5</code>), disminuido 7 (<code>°7</code>) y menor-mayor 7 (<code>m(maj7)</code>).</li>
         <li><strong>Nivel 4 – Jazz &amp; tensiones:</strong> Los 15 colores de acorde, incluidas extensiones de jazz como <code>maj9</code>, <code>7♭9</code> y <code>7♯9</code>.</li>
+        <li><strong>Nivel 5 – Tipo examen a cuatro voces:</strong> mayor, menor, aumentado, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> y además mayor y menor con sexta añadida (<code>6</code>, <code>m6</code>), en estado fundamental, a cuatro voces en posición cerrada entre sol2 y do5.</li>
       </ul>
 
-      <h3>Dificultad – inversiones (3 niveles)</h3>
+      <h3>Dificultad – inversiones (6 niveles)</h3>
       <ul class="article-steps-list">
         <li><strong>Nivel 1 – Tríada mayor (3):</strong> Estado fundamental (<code>Bajo: 1</code>), 1.ª inversión (<code>Bajo: 3</code>) y 2.ª inversión (<code>Bajo: 5</code>).</li>
         <li><strong>Nivel 2 – Mayor &amp; menor (3):</strong> Las tres posiciones de tríada mezcladas entre acordes mayores luminosos y menores profundos.</li>
         <li><strong>Nivel 3 – Acordes de 7.ª (4):</strong> Acordes de cuatro notas (<code>7</code>, <code>maj7</code>, <code>m7</code>) que introducen la 3.ª inversión con la séptima en el bajo (<code>Bajo: 7</code>).</li>
+        <li><strong>Nivel 4 – Mayor, menor &amp; disminuido (3):</strong> ahora también la tríada disminuida. El aumentado se omite a propósito: sus inversiones suenan como otros acordes aumentados en estado fundamental.</li>
+        <li><strong>Nivel 5 – A cuatro voces, posición cerrada:</strong> bajo y tres voces superiores dentro de una octava; se duplica la nota del bajo.</li>
+        <li><strong>Nivel 6 – A cuatro voces, posición abierta:</strong> las voces superiores se reparten en más de una octava, como en la escritura coral.</li>
+      </ul>
+
+      <h3>Dificultad – tipo de acorde + inversión (4 niveles)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Nivel 1 – Tríadas:</strong> mayor, menor y disminuido en estado fundamental, 1.ª o 2.ª inversión.</li>
+        <li><strong>Nivel 2 – Tríadas a cuatro voces:</strong> los mismos acordes en posición cerrada y abierta.</li>
+        <li><strong>Nivel 3 – Acordes de séptima:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> y <code>ø7</code>, incluida la 3.ª inversión.</li>
+        <li><strong>Nivel 4 – Tríadas &amp; acordes de 7.ª:</strong> los siete tipos de acorde mezclados, en posición cerrada y abierta.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -5154,6 +5170,20 @@ const CHORDS_ENCYCLOPEDIA_ES = [
     character: "Soleado, encantador, nostálgico y cálido, sin la fricción de una séptima. (¡Contiene las mismas notas que Am7!)",
     usage: "Swing, finales de los Beatles («She Loves You»), guitarra hawaiana, bolero y alternativa suave a maj7 en la tónica.",
     offsets: [0, 4, 7, 9],
+    bassMidi: 48
+  },
+  {
+    id: "m6",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Color práctico • 4 notas",
+    formula: "1 – ♭3 – 5 – 6",
+    name: "Acorde menor de sexta (Cm6)",
+    notesC: "Do · Mi♭ · Sol · La",
+    structure: "tríada menor + sexta mayor (9 ST)",
+    character: "Agridulce, elegante y algo misterioso: la sexta mayor aclara el sonido menor y entre la tercera menor y la sexta hay un tritono. (¡Contiene las mismas notas que Aø7!)",
+    usage: "Como subdominante menor con sexta añadida antes de la dominante, como tónica menor en jazz y bossa nova, y en música de cine y de suspense.",
+    offsets: [0, 3, 7, 9],
     bassMidi: 48
   },
   {

@@ -48,6 +48,9 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
     updatePlayButtonUI(false);
 
     btnElement?.classList.add("btn-correct");
+    if (ex.type === "chord-type-inversion" && typeof markChordComboAnswerTiles === "function") {
+      markChordComboAnswerTiles(ex, selectedKey);
+    }
     const streakRes = isListenOnly
       ? { count: state.streakState?.count || 0, isMilestone: false }
       : recordExerciseStreakSuccess(ex);
@@ -78,7 +81,7 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
         const card = document.getElementById(`barCard_${i}`);
         if (card) {
           card.querySelector(".bar-roman").textContent = ex.targetItem.displayMain || ex.targetItem.roman || ex.targetItem.symbol;
-          card.querySelector(".bar-label").textContent = ex.type === "chord-inversions" ? (bar.short || ex.targetItem.short) : ex.targetItem.short;
+          card.querySelector(".bar-label").textContent = (ex.type === "chord-inversions" || ex.type === "chord-type-inversion") ? (bar.short || ex.targetItem.short) : ex.targetItem.short;
           card.classList.remove("bar-target");
           card.classList.add("bar-active");
         }
@@ -134,7 +137,7 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
       }
     };
 
-    const chordNotes = (ex.type === "interval-chords" || ex.type === "chord-inversions") && Array.isArray(ex.targetItem?.notes)
+    const chordNotes = isBlockChordMode(ex.type) && Array.isArray(ex.targetItem?.notes)
       ? ex.targetItem.notes
       : null;
     const arpBlockNotes = isChordArpeggioMode(ex.type) && Array.isArray(ex.targetItem?.notes)
@@ -209,6 +212,10 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
   } else {
     if (!isListenOnly) recordExerciseWrongAnswer(ex);
     btnElement?.classList.add("btn-wrong");
+    // „Typ + Stellung“: Teil-Rückmeldung – der richtige Teil bleibt gewählt, nur der falsche wird rot
+    const comboWrongRes = ex.type === "chord-type-inversion" && typeof applyChordComboWrongFeedback === "function"
+      ? applyChordComboWrongFeedback(ex, selectedKey)
+      : null;
     state.lastAnswerWasWrong = true;
     const rawChosenDef = getChoiceItem(ex.type, selectedKey);
     const chosenDef = rawChosenDef ? { ...rawChosenDef, key: rawChosenDef.key || selectedKey } : rawChosenDef;
@@ -221,7 +228,9 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
     const isRhythmWrong = ex.type.startsWith("rhythm-");
     const isProdWrong = ex.type.startsWith("prod-");
     const isModesWrong = ex.type.startsWith("modes-");
-    document.getElementById("stageFunctionText").textContent = isRhythmWrong
+    document.getElementById("stageFunctionText").textContent = comboWrongRes
+      ? getChordComboWrongStageText(comboWrongRes)
+      : isRhythmWrong
       ? tr("Hör dir beide Rhythmen direkt nacheinander an:", "Hear both rhythms back-to-back:")
       : (isProdWrong
           ? tr("Vergleiche deine Wahl direkt mit der Ziel-Frequenz:", "Compare your pick directly with the target frequency:")
@@ -353,7 +362,11 @@ function playWrongAnswerCompareSide(side) {
   }
   if (isChordQualityMode(ex.type)) {
     const baseRoot = ex.targetItem.rootMidi || rootMidi;
-    const notes = isChosen ? (def.offsets || [0, 4, 7]).map(s => midiToNote(baseRoot + s)) : (def.notes || []);
+    // Gleiche Lage wie die Aufgabe (Stufe 5: vierstimmig mit verdoppeltem Grundton)
+    const chosenOffsets = def.key && HARMONIC_DATA.chords[def.key]
+      ? getChordQualityVoicing(def.key, ex.chordLevel || 1).offsets
+      : (def.offsets || [0, 4, 7]);
+    const notes = isChosen ? chosenOffsets.map(s => midiToNote(baseRoot + s)) : (def.notes || []);
     showChordVisual();
     if (isChordArpeggioMode(ex.type)) {
       const seq = ex.type === "chord-arp-down" ? [...notes].reverse() : notes;
@@ -377,9 +390,19 @@ function playWrongAnswerCompareSide(side) {
   if (ex.type === "chord-inversions") {
     const baseRoot = ex.targetItem.rootMidi ?? rootMidi;
     const notes = isChosen
-      ? buildChordInversionNotes(baseRoot, ex.chordKey, def.stepIndex ?? 0, ex.rootKey || state.currentKey).notes
+      ? buildChordVoicingForSpacing(baseRoot, ex.chordKey, def.stepIndex ?? 0, ex.voicing || "triad", ex.rootKey || state.currentKey).notes
       : def.notes;
     audioEngine.playStep(notes, 1.2, null, "cadence");
+    return;
+  }
+  if (ex.type === "chord-type-inversion") {
+    // Eigene Wahl in derselben Lage (dreistimmig / eng / weit) über demselben Grundton
+    const baseRoot = ex.targetItem.rootMidi ?? rootMidi;
+    const parsed = isChosen ? parseChordTypeInversionKey(def.key) : null;
+    const notes = parsed
+      ? buildChordVoicingForSpacing(baseRoot, parsed.chordKey, parsed.stepIndex, ex.voicing || "triad", ex.rootKey || state.currentKey).notes
+      : def.notes;
+    if (Array.isArray(notes) && notes.length) audioEngine.playStep(notes, 1.2, null, "cadence");
     return;
   }
   if (ex.type === "interval-drone") {
@@ -3157,6 +3180,8 @@ function playHarmonicBarsSequence(ctx) {
             ? tr("Welche Stufe erklingt jetzt?", "Which chord degree plays now?")
             : (ex.type === "chord-inversions"
                 ? tr("Welcher Akkordton liegt im Bass?", "Which chord tone is in the bass?")
+                : ex.type === "chord-type-inversion"
+                ? tr("Welcher Akkord – und welcher Ton im Bass?", "Which chord – and which tone in the bass?")
                 : (isChordQualityMode(ex.type)
                     ? tr("Welcher Akkord erklingt jetzt?", "Which chord quality plays now?")
                     : ((typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())

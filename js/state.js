@@ -30,6 +30,7 @@ class AppState {
       intervalMelodicThenHarmonic: false, // Melodische Intervalle: erst nacheinander, dann zusammen vorspielen
       chordDifficulty: 1,
       chordInversionDifficulty: 1,
+      chordTypeInversionDifficulty: 1, // „Akkordtyp + Stellung“ (chord-type-inversion), Stufen 1–4
       chordRoot: "0",            // Akkordübungen: Grundton – Tonklasse 0–11 als String (Standard "0" = C) oder "random"
       solfegeDifficulty: 1,
       solfegeCustomKey: "C",         // "C", "G", ..., "F" oder "random"
@@ -275,6 +276,13 @@ class AppState {
 
   setChordInversionDifficulty(level) {
     this.settings.chordInversionDifficulty = parseInt(level, 10);
+    this.updateHeaderSubtext();
+    this.updateQuickStartLabel();
+  }
+
+  setChordTypeInversionDifficulty(level) {
+    const lvl = parseInt(level, 10);
+    this.settings.chordTypeInversionDifficulty = getExerciseModeSpec("chord-type-inversion").levels.includes(lvl) ? lvl : 1;
     this.updateHeaderSubtext();
     this.updateQuickStartLabel();
   }
@@ -546,12 +554,7 @@ class AppState {
       return `${prefix} • ${lvlWord} ${lvl} (${lvlText})${keyTag}`;
     }
     if (isChordQualityMode(this.settings.mode)) {
-      const chordDiffNames = {
-        1: tr("Dreiklänge", "Triads"),
-        2: tr("Sept & Sus", "7th & Sus"),
-        3: tr("Erweitert", "Extended"),
-        4: tr("Jazz & Optionstöne", "Jazz Tensions")
-      };
+      const chordDiffNames = getChordQualityLevelShortLabels();
       const chordTypeLabels = includeCategory
         ? {
             "chord-arp-up":   tr("Akkord-Arpeggio (Aufwärts ↗)", "Chords (Arpeggio ↗)"),
@@ -567,14 +570,16 @@ class AppState {
       return `${chordTypeLabels[this.settings.mode] || tr("Akkorde", "Chords")} • ${lvlWord} ${lvl} (${chordDiffNames[lvl] || tr("Dreiklänge", "Triads")})`;
     }
     if (this.settings.mode === "chord-inversions") {
-      const invDiffNames = {
-        1: tr("Dur-Dreiklang", "Major Triad"),
-        2: tr("Dur & Moll", "Major & Minor"),
-        3: tr("Septakkorde (4)", "7th Chords (4)")
-      };
+      const invDiffNames = getChordInversionLevelShortLabels();
       const lvl = this.settings.chordInversionDifficulty || 1;
       const prefix = includeCategory ? tr("Akkordumkehrungen", "Chord Inversions") : tr("Umkehrungen", "Inversions");
       return `${prefix} • ${lvlWord} ${lvl} (${invDiffNames[lvl] || tr("Dur-Dreiklang", "Major Triad")})`;
+    }
+    if (this.settings.mode === "chord-type-inversion") {
+      const names = getChordTypeInversionLevelShortLabels();
+      const lvl = getExerciseModeCurrentLevel("chord-type-inversion", this.settings);
+      const prefix = includeCategory ? tr("Akkordtyp + Stellung", "Chord quality + inversion") : tr("Typ + Stellung", "Quality + inversion");
+      return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || names[1]})`;
     }
     const intLvl = parseInt(this.settings.intervalDifficulty, 10) || 1;
     const intDiffNames = {

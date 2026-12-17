@@ -708,7 +708,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   },
   chords: {
     "chord-arp-up": "type-arp-up", "chord-arp-down": "type-arp-down", "interval-chords": "type-stack3",
-    "chord-inversions": "type-inversion", "midi-chord": "type-play"
+    "chord-inversions": "type-inversion", "chord-type-inversion": "type-chord-inversion", "midi-chord": "type-play"
   },
   melody: { steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation" },
   solfege: { major: "cat-degrees", minor: "cat-degrees", custom: "type-custom", "sing-degree": "type-mic" },
@@ -1614,6 +1614,14 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
     { lvl: 3, badge: "7♭5", title: tr("Stufe 3: Erweitert", "Level 3: Extended"),                            sub: tr("+ sus2, Halb- &amp; Vollverm., m(maj7)", "+ sus2, Half- &amp; Full-Dim, m(maj7)") },
     { lvl: 4, badge: "7♯9", title: tr("Stufe 4: Jazz &amp; Optionstöne", "Level 4: Jazz &amp; Tensions"),   sub: "+ maj9, 7♭9 &amp; 7♯9" }
   ];
+  // Prüfungsnah: eigener Abschnitt (eigene „Als Nächstes“-Folge), Kachel-Ziffer 5 wie die Stufe
+  const CHORD_QUALITY_EXAM_LEVELS = [
+    {
+      lvl: 5,
+      title: tr("Stufe 5: Prüfungsnah vierstimmig", "Level 5: Exam-style four-part"),
+      sub: tr("Dur, Moll, übermäßig, D7, maj7, m7, °7 + Sixte ajoutée (6, m6)", "Major, minor, augmented, dom7, maj7, m7, °7 + added sixth (6, m6)")
+    }
+  ];
 
   const chordListenGroup = tr("Hören", "Listening", {
     fr: "Écoute", es: "Escucha", it: "Ascolto", pl: "Słuchanie",
@@ -1633,7 +1641,7 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
         ? formatStackedParenTitle(sec.title.replace(/\s+([↗↘]\))/, "\u00A0$1"))
         : undefined,
       desc: sec.desc,
-      meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec(sec.mode).levels.length }),
       isBeginner: sec.isBeginner
     })),
     {
@@ -1641,7 +1649,15 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
       group: chordListenGroup,
       title: tr("Akkordumkehrungen", "Chord Inversions"),
       desc: tr("Erkenne, welcher Akkordton ganz unten im Bass liegt (Grundstellung, 1., 2. oder 3. Umkehrung)", "Identify which chord tone sits lowest in the bass (Root Position, 1st, 2nd or 3rd Inversion)"),
-      meta: tf("{n} Stufen", "{n} Levels", { n: 3 }),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("chord-inversions").levels.length }),
+      isBeginner: false
+    },
+    {
+      id: "chord-type-inversion",
+      group: chordListenGroup,
+      title: tr("Akkordtyp + Stellung", "Chord Quality + Inversion"),
+      desc: tr("Bestimme beides zugleich: Welcher Akkord erklingt – und in welcher Stellung?", "Name both at once: which chord quality – and in which inversion?"),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("chord-type-inversion").levels.length }),
       isBeginner: false
     },
     {
@@ -1715,6 +1731,50 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
           </button>
         </div>
       </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Vermindert &amp; vierstimmiger Satz", "Diminished &amp; four-part voicing")}</h3>
+        <p class="subpage-section-desc">${tr("Jetzt auch der verminderte Dreiklang – danach vierstimmig mit verdoppeltem Ton in enger und weiter Lage", "Now with the diminished triad too – then in four parts with a doubled note in close and open voicing")}</p>
+        <div class="subpage-nodes-grid">
+          <button class="subpage-node-btn" data-launch-chord="chord-inversions" data-chord-lvl="4" data-level-num="4">
+            <div class="node-circle"></div>
+            <span class="node-title">${tr("Stufe 4: Dur, Moll &amp; vermindert", "Level 4: Major, Minor &amp; Diminished")}</span>
+            <span class="node-sub">${tr("Grundstellung, Sext- &amp; Quartsextakkord", "Root position, first &amp; second inversion")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-chord="chord-inversions" data-chord-lvl="5" data-level-num="5">
+            <div class="node-circle"></div>
+            <span class="node-title">${tr("Stufe 5: Vierstimmig, enge Lage", "Level 5: Four-Part, Close Voicing")}</span>
+            <span class="node-sub">${tr("Oberstimmen innerhalb einer Oktave über dem Bass", "Upper voices within an octave above the bass")}</span>
+          </button>
+          <button class="subpage-node-btn" data-launch-chord="chord-inversions" data-chord-lvl="6" data-level-num="6">
+            <div class="node-circle"></div>
+            <span class="node-title">${tr("Stufe 6: Vierstimmig, weite Lage", "Level 6: Four-Part, Open Voicing")}</span>
+            <span class="node-sub">${tr("Oberstimmen über mehr als eine Oktave gespreizt", "Upper voices spread over more than an octave")}</span>
+          </button>
+        </div>
+      </div>
+    `;
+  } else if (selectedChordType.id === "chord-type-inversion") {
+    state.activeCategorySectionTitle = selectedChordType.title;
+    const typeInvLevels = [
+      { lvl: 1, title: tr("Stufe 1: Dreiklänge", "Level 1: Triads"), sub: tr("Dur, Moll &amp; vermindert × Grundstellung, 1. &amp; 2. Umkehrung", "Major, minor &amp; diminished × root position, 1st &amp; 2nd inversion") },
+      { lvl: 2, title: tr("Stufe 2: Dreiklänge vierstimmig", "Level 2: Four-Part Triads"), sub: tr("Wie Stufe 1 – in enger und weiter Lage", "As level 1 – in close and open voicing") },
+      { lvl: 3, title: tr("Stufe 3: Septakkorde", "Level 3: Seventh Chords"), sub: tr("D7, maj7, m7 &amp; ø7 inkl. 3. Umkehrung", "Dom7, maj7, m7 &amp; ø7 incl. 3rd inversion") },
+      { lvl: 4, title: tr("Stufe 4: Drei- &amp; Vierklänge", "Level 4: Triads &amp; Sevenths"), sub: tr("Alle sieben Akkordtypen, enge &amp; weite Lage", "All seven chord qualities, close &amp; open voicing") }
+    ];
+    container.innerHTML = `
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${escapeHtml(selectedChordType.title)}</h3>
+        <p class="subpage-section-desc">${tr("Tippe zuerst den Akkordtyp, dann die Stellung (oder umgekehrt) – richtig ist es erst, wenn beides stimmt.", "Tap the chord quality, then the inversion (or the other way round) – it only counts when both are right.")}</p>
+        <div class="subpage-nodes-grid">
+          ${typeInvLevels.map(lv => `
+            <button class="subpage-node-btn" data-launch-chord="chord-type-inversion" data-chord-lvl="${lv.lvl}" data-level-num="${lv.lvl}">
+              <div class="node-circle"></div>
+              <span class="node-title">${lv.title}</span>
+              <span class="node-sub">${lv.sub}</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
     `;
   } else {
     const sec = CHORD_QUALITY_SECTIONS.find(s => s.mode === selectedChordType.id);
@@ -1733,6 +1793,19 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
           `).join("")}
         </div>
       </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Prüfungsnah", "Exam-style")}</h3>
+        <p class="subpage-section-desc">${tr("Grundstellung, vierstimmig in enger Lage – das Akkordspektrum vieler Musikprüfungen", "Root position, four-part in close voicing – the chord range of many music exams")}</p>
+        <div class="subpage-nodes-grid">
+          ${CHORD_QUALITY_EXAM_LEVELS.map(lv => `
+            <button class="subpage-node-btn" data-launch-chord="${sec.mode}" data-chord-lvl="${lv.lvl}" data-level-num="${lv.lvl}">
+              <div class="node-circle"></div>
+              <span class="node-title">${lv.title}</span>
+              <span class="node-sub">${lv.sub}</span>
+            </button>
+          `).join("")}
+        </div>
+      </div>
     `;
   }
 
@@ -1743,6 +1816,8 @@ function renderChordsCategoryPage(container, activeSection, categoryKey) {
         state.setMode(mode);
         if (mode === "chord-inversions") {
           state.setChordInversionDifficulty(btn.dataset.chordLvl);
+        } else if (mode === "chord-type-inversion") {
+          state.setChordTypeInversionDifficulty(btn.dataset.chordLvl);
         } else if (mode === "midi-chord") {
           state.setMidiPlayLevel("midi-chord", btn.dataset.chordLvl);
         } else {
@@ -3689,8 +3764,11 @@ function buildAutoQuickMixSequences() {
   // Akkorde
   ["chord-arp-up", "chord-arp-down", "interval-chords"].forEach(mode => {
     pushLevels("chords", mode, mode, [1, 2, 3, 4]);
+    pushLevels("chords", mode, mode, [5]);
   });
   pushLevels("chords", "chord-inversions", "chord-inversions", [1, 2, 3]);
+  pushLevels("chords", "chord-inversions", "chord-inversions", [4, 5, 6]);
+  pushLevels("chords", "chord-type-inversion", "chord-type-inversion", [1, 2, 3, 4]);
   pushLevels("chords", "midi-chord", "midi-chord", [1, 2, 3, 4]);
 
   // Kadenzen

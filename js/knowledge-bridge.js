@@ -82,9 +82,19 @@ function getWhySoundKind(ex) {
   const type = ex?.type || "";
   if (type.startsWith("interval-") && type !== "interval-chords") return "interval";
   if (typeof isChordQualityMode === "function" && isChordQualityMode(type)) return "chord";
+  // „Typ + Stellung“: Vergleich der Akkordtypen (nur sinnvoll, wenn der Typ falsch war)
+  if (type === "chord-type-inversion") return "chord";
   if (type.startsWith("modes-")) return "mode";
   if (type === "cadence") return "cadence";
   return null;
+}
+
+/** Schlüssel des Wissens-Elements zu einer Antwort (bei „Typ + Stellung“ nur der Akkordtyp). */
+function getWhySoundElementKey(ex, key) {
+  if (ex?.type === "chord-type-inversion" && typeof parseChordTypeInversionKey === "function") {
+    return parseChordTypeInversionKey(key)?.chordKey || null;
+  }
+  return key || null;
 }
 
 function getWhySoundCategory(kind) {
@@ -217,7 +227,9 @@ function buildWhySoundCadenceCard(key, ex) {
   return card;
 }
 
-function buildWhySoundCard(kind, key, ex) {
+function buildWhySoundCard(kind, rawKey, ex) {
+  const key = getWhySoundElementKey(ex, rawKey);
+  if (!key) return null;
   if (kind === "interval") return buildWhySoundIntervalCard(key, ex);
   if (kind === "chord") return buildWhySoundChordCard(key, ex);
   if (kind === "mode") return buildWhySoundModeCard(key, ex);
@@ -231,8 +243,8 @@ function canShowWhySound(ex) {
   const kind = getWhySoundKind(ex);
   if (!kind) return false;
   const diag = state.wrongAnswerData;
-  const targetKey = ex.targetItem?.key;
-  const chosenKey = diag?.chosen?.key;
+  const targetKey = getWhySoundElementKey(ex, ex.targetItem?.key);
+  const chosenKey = getWhySoundElementKey(ex, diag?.chosen?.key);
   return Boolean(targetKey && chosenKey && targetKey !== chosenKey);
 }
 

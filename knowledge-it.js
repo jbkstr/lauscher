@@ -2379,7 +2379,7 @@ const CATEGORY_HELP_GUIDES_IT = {
     title: "Come funziona l’allenamento sugli accordi",
     lead: "Sviluppa un riconoscimento immediato dei colori degli accordi — sgranati nota per nota (arpeggi ascendenti o discendenti) o suonati in blocco — e individua quale nota dell’accordo si trova al basso nei rivolti.",
     sections: `
-      <h3>I 4 tipi di esercizio</h3>
+      <h3>I 5 tipi di esercizio</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Arpeggio d’accordo (ascendente ↗)</h5>
@@ -2397,21 +2397,37 @@ const CATEGORY_HELP_GUIDES_IT = {
           <h5>Rivolti degli accordi</h5>
           <p>Identifica quale nota occupa la voce del basso in fondo: <code>Basso: 1</code> (stato fondamentale), <code>Basso: 3</code> (1° rivolto), <code>Basso: 5</code> (2° rivolto) o <code>Basso: 7</code> (3° rivolto). Il basso resta centrato in un registro medio stabile così giudichi il colore della sovrapposizione e non l’altezza assoluta.</p>
         </div>
+        <div class="k-compare-box is-peach">
+          <h5>Tipo di accordo + rivolto</h5>
+          <p>Riconosci entrambi insieme: tocca il tipo di accordo e il rivolto nell’ordine che preferisci – la risposta viene valutata appena li hai scelti entrambi. Le coppie impossibili, come una triade in 3° rivolto, sono bloccate; dopo un errore la parte giusta resta selezionata.</p>
+        </div>
       </div>
 
-      <h3>Difficoltà – tipi di accordo (4 livelli)</h3>
+      <h3>Difficoltà – tipi di accordo (5 livelli)</h3>
       <ul class="article-steps-list">
         <li><strong>Livello 1 – Triadi di base:</strong> Le quattro triadi essenziali: maggiore (<code>maj</code>), minore (<code>m</code>), diminuita (<code>dim</code>) e aumentata (<code>aug</code>).</li>
         <li><strong>Livello 2 – Settime &amp; sus:</strong> Aggiunge quarta sospesa (<code>sus4</code>), settima di dominante (<code>7</code>), settima maggiore (<code>maj7</code>) e minore settima (<code>m7</code>).</li>
         <li><strong>Livello 3 – Settime estese:</strong> Aggiunge <code>sus2</code>, semidiminuito (<code>m7♭5</code>), settima diminuita (<code>°7</code>) e minore-maggiore settima (<code>m(maj7)</code>).</li>
         <li><strong>Livello 4 – Jazz &amp; tensioni:</strong> Tutti e 15 i colori d’accordo, comprese estensioni jazz come <code>maj9</code>, <code>7♭9</code> e <code>7♯9</code>.</li>
+        <li><strong>Livello 5 – Stile esame a quattro voci:</strong> maggiore, minore, aumentato, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> e maggiore e minore con sesta aggiunta (<code>6</code>, <code>m6</code>) – stato fondamentale, a quattro voci in posizione stretta tra sol2 e do5.</li>
       </ul>
 
-      <h3>Difficoltà – rivolti (3 livelli)</h3>
+      <h3>Difficoltà – rivolti (6 livelli)</h3>
       <ul class="article-steps-list">
         <li><strong>Livello 1 – Triade maggiore (3):</strong> Stato fondamentale (<code>Basso: 1</code>), 1° rivolto (<code>Basso: 3</code>) e 2° rivolto (<code>Basso: 5</code>).</li>
         <li><strong>Livello 2 – Maggiore &amp; minore (3):</strong> Le tre posizioni della triade mescolate tra accordi maggiori luminosi e minori profondi.</li>
         <li><strong>Livello 3 – Accordi di settima (4):</strong> Accordi di quattro note (<code>7</code>, <code>maj7</code>, <code>m7</code>) che introducono il 3° rivolto con la settima al basso (<code>Basso: 7</code>).</li>
+        <li><strong>Livello 4 – Maggiore, minore &amp; diminuito (3):</strong> ora anche la triade diminuita. L’aumentato è escluso di proposito: i suoi rivolti suonano come altre triadi aumentate allo stato fondamentale.</li>
+        <li><strong>Livello 5 – A quattro voci, posizione stretta:</strong> basso più tre voci superiori entro un’ottava; la nota del basso è raddoppiata.</li>
+        <li><strong>Livello 6 – A quattro voci, posizione lata:</strong> le voci superiori si estendono oltre un’ottava – come nella scrittura corale.</li>
+      </ul>
+
+      <h3>Difficoltà – tipo di accordo + rivolto (4 livelli)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Livello 1 – Triadi:</strong> maggiore, minore e diminuito allo stato fondamentale, in 1° o 2° rivolto.</li>
+        <li><strong>Livello 2 – Triadi a quattro voci:</strong> gli stessi accordi in posizione stretta e lata.</li>
+        <li><strong>Livello 3 – Accordi di settima:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> e <code>ø7</code>, 3° rivolto compreso.</li>
+        <li><strong>Livello 4 – Triadi &amp; accordi di 7ª:</strong> tutti e sette i tipi di accordo mescolati, in posizione stretta e lata.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -5164,6 +5180,20 @@ const CHORDS_ENCYCLOPEDIA_IT = [
     character: "Solare, affascinante, nostalgico e accogliente, senza l’attrito della settima. (Contiene esattamente le stesse note di Am7!)",
     usage: "Swing, finali dei Beatles («She Loves You»), chitarra hawaiana, chanson e alternativa morbida a maj7 sulla tonica.",
     offsets: [0, 4, 7, 9],
+    bassMidi: 48
+  },
+  {
+    id: "m6",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Colore pratico • 4 note",
+    formula: "1 – ♭3 – 5 – 6",
+    name: "Accordo minore di sesta (Cm6)",
+    notesC: "Do · Mi♭ · Sol · La",
+    structure: "triade minore + sesta maggiore (9 ST)",
+    character: "Agrodolce, elegante e un po’ misterioso: la sesta maggiore schiarisce il minore e tra terza minore e sesta c’è un tritono. (Contiene esattamente le stesse note di Aø7!)",
+    usage: "Come sottodominante minore con sesta aggiunta prima della dominante, come tonica minore nel jazz e nella bossa nova e nelle colonne sonore gialle.",
+    offsets: [0, 3, 7, 9],
     bassMidi: 48
   },
   {

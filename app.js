@@ -1420,7 +1420,7 @@ document.addEventListener("DOMContentLoaded", () => {
           [Math.round(3 * beatMs), "tick", 0.68]
         ]);
       }
-    } else if (ex.type === "chord-inversions") {
+    } else if (ex.type === "chord-inversions" || ex.type === "chord-type-inversion") {
       stopPlayback();
       audioEngine.playStep([state.wrongAnswerData.target.bassNote || state.wrongAnswerData.target.refNote], 1.3, null, "interval");
     } else if (ex.type === "interval-drone") {

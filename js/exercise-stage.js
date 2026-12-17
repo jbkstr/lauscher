@@ -366,7 +366,8 @@ function announceForScreenReader(text) {
 
 function getAnswerButtonA11yText(btn) {
   // innerText trennt die Zeilen der Kachel (z. B. „IV“ + „Subdom.“), textContent würde sie zusammenkleben
-  const raw = btn?.getAttribute?.("aria-label") || btn?.innerText || btn?.textContent || "";
+  // Zweiteilige Antworten („Typ + Stellung“) hinterlegen die ganze Kombination in data-a11y-answer
+  const raw = btn?.dataset?.a11yAnswer || btn?.getAttribute?.("aria-label") || btn?.innerText || btn?.textContent || "";
   return raw.replace(/\s+/g, " ").trim().slice(0, 80);
 }
 
@@ -512,8 +513,8 @@ function getExerciseStreakScopeKey() {
   if (mode.startsWith("notation-")) {
     return `${mode}:${s.notationDifficulty}`;
   }
-  if (mode === "chord-inversions") {
-    return `chord-inversions:${s.chordInvDifficulty}`;
+  if (mode === "chord-inversions" || mode === "chord-type-inversion") {
+    return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
   }
   if (mode === "interval-chords" || mode === "chord-arp-up" || mode === "chord-arp-down") {
     return `${mode}:${s.chordDifficulty}`;
@@ -1006,6 +1007,11 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
     return name
       ? tf("{name}, welcher Akkordton saß ganz unten im Bass?", "{name}, which chord tone sat lowest in the bass?", { name })
       : tr("Welcher Akkordton saß ganz unten im Bass? Wähle die Umkehrung.", "Which chord tone sat lowest in the bass? Pick the inversion below.");
+  }
+  if (type === "chord-type-inversion") {
+    return name
+      ? tf("{name}, welcher Akkord war es – und welcher Ton lag im Bass?", "{name}, which chord was it – and which tone was in the bass?", { name })
+      : tr("Welcher Akkord war es – und welcher Ton lag im Bass? Wähle Typ und Stellung.", "Which chord was it – and which tone was in the bass? Pick quality and inversion.");
   }
   if (type.startsWith("interval")) {
     if (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive()

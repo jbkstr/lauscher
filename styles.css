@@ -6031,6 +6031,52 @@ button.practice-cal-day {
   white-space: nowrap;
 }
 
+/* „Akkordtyp + Stellung“: zwei Kachelgruppen (Typ, Stellung) – erst beides gewählt, dann ausgewertet */
+.degrees-grid.grid-chord-combo {
+  gap: 0.5rem;
+}
+
+.chord-combo-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.chord-combo-caption {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  padding-inline-start: 0.2rem;
+}
+
+.chord-combo-group.is-inv {
+  padding-top: 0.42rem;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.degree-btn.chord-combo-btn.is-combo-picked:not(.btn-correct):not(.btn-wrong) {
+  background: var(--lilac-soft);
+  border-color: var(--lilac-strong);
+  color: var(--lilac-strong);
+  box-shadow: 0 2.5px 0 var(--lilac-strong), var(--shadow-card);
+}
+
+.degree-btn.chord-combo-btn.is-combo-picked:not(.btn-correct):not(.btn-wrong) .degree-label {
+  color: var(--lilac-strong);
+}
+
+.degree-btn.chord-combo-btn.is-combo-blocked {
+  opacity: 0.38;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.degree-btn.chord-combo-btn.is-inv .degree-roman {
+  font-size: clamp(0.8rem, 2.8vw, 1rem);
+}
+
 .bars-grid.cols-1 .bar-roman {
   padding: 0 0.5rem;
   font-size: clamp(0.95rem, 3.2vw, 1.16rem);
@@ -15280,6 +15326,36 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 #viewExercise.fit-3.fit-4 .degree-label {
   font-size: 0.58rem;
   margin-top: 0;
+}
+/* „Typ + Stellung“: Gruppen-Überschriften ab Stufe 2 aus, die gestrichelte Trennlinie bleibt */
+#viewExercise.fit-1 .degrees-grid.grid-chord-combo,
+#viewExercise.fit-2 .degrees-grid.grid-chord-combo,
+#viewExercise.fit-3 .degrees-grid.grid-chord-combo {
+  gap: 0.36rem;
+}
+#viewExercise.fit-1 .chord-combo-group,
+#viewExercise.fit-2 .chord-combo-group,
+#viewExercise.fit-3 .chord-combo-group {
+  gap: 0.3rem;
+}
+#viewExercise.fit-1 .chord-combo-group.is-inv,
+#viewExercise.fit-2 .chord-combo-group.is-inv,
+#viewExercise.fit-3 .chord-combo-group.is-inv {
+  padding-top: 0.32rem;
+}
+#viewExercise.fit-2 .chord-combo-caption,
+#viewExercise.fit-3 .chord-combo-caption {
+  display: none;
+}
+/* Notreserve (z. B. 667×300 mit arabischer Schrift): Gruppen dicht an dicht, Trennlinie bleibt */
+#viewExercise.fit-3.fit-4 .degrees-grid.grid-chord-combo {
+  gap: 0.14rem;
+}
+#viewExercise.fit-3.fit-4 .chord-combo-group {
+  gap: 0.18rem;
+}
+#viewExercise.fit-3.fit-4 .chord-combo-group.is-inv {
+  padding-top: 0.1rem;
 }
 #viewExercise.fit-3.fit-4 .notation-staff-svg {
   max-height: 74px;

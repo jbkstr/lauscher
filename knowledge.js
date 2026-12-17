@@ -2547,7 +2547,7 @@ const CATEGORY_HELP_GUIDES = {
     title: "So funktioniert das Akkordtraining",
     lead: "Trainiere Akkordfarben sowohl zerlegt als Arpeggio (aufwärts und abwärts) als auch als vollen Zusammenklang – und lerne gezielt zu hören, welcher Akkordton ganz unten im Bass liegt.",
     sections: `
-      <h3>Die 4 Übungstypen</h3>
+      <h3>Die 5 Übungstypen</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Akkord-Arpeggio (Aufwärts ↗)</h5>
@@ -2565,21 +2565,37 @@ const CATEGORY_HELP_GUIDES = {
           <h5>Akkordumkehrungen</h5>
           <p>Erkenne, welcher Akkordton ganz unten im Bass liegt: <code>Bass: 1</code> (Grundstellung), <code>Bass: 3</code> (1. Umkehrung), <code>Bass: 5</code> (2. Umkehrung) oder <code>Bass: 7</code> (3. Umkehrung). Der Basston bleibt dabei stets in einer mittleren Lage, damit du nach Farbe statt absoluter Tonhöhe entscheidest.</p>
         </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akkordtyp + Stellung</h5>
+          <p>Bestimme beides zugleich: Tippe den Akkordtyp und die Stellung in beliebiger Reihenfolge – gewertet wird, sobald beides gewählt ist. Unmögliche Paare wie Dreiklang + 3. Umkehrung sind gesperrt; nach einem Fehler bleibt der richtige Teil gewählt.</p>
+        </div>
       </div>
 
-      <h3>Schwierigkeitsstufen: Akkordtypen (4 Stufen)</h3>
+      <h3>Schwierigkeitsstufen: Akkordtypen (5 Stufen)</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 – Einfache Dreiklänge:</strong> Die vier Grundfarben Dur (<code>maj</code>), Moll (<code>m</code>), Vermindert (<code>dim</code>) und Übermäßig (<code>aug</code>).</li>
         <li><strong>Stufe 2 – Sept &amp; Sus:</strong> Zusätzlich Quartvorhalt (<code>sus4</code>), Dominantseptakkord (<code>7</code>), Großer Septakkord (<code>maj7</code>) und Moll-Septakkord (<code>m7</code>).</li>
         <li><strong>Stufe 3 – Erweiterte Vierklänge:</strong> Mit <code>sus2</code>, Halbvermindert (<code>m7♭5</code>), Vollvermindert (<code>°7</code>) und Moll-Major-7 (<code>m(maj7)</code>).</li>
         <li><strong>Stufe 4 – Jazz &amp; Optionstöne:</strong> Alle 15 Akkordtypen bis hin zu farbigen Jazz-Spannungen wie <code>maj9</code>, <code>7♭9</code> und <code>7♯9</code>.</li>
+        <li><strong>Stufe 5 – Prüfungsnah vierstimmig:</strong> Dur, Moll, Übermäßig, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> sowie Dur und Moll mit großer Sexte (<code>6</code>, <code>m6</code>, Sixte ajoutée) – in Grundstellung, vierstimmig in enger Lage zwischen g und c³.</li>
       </ul>
 
-      <h3>Schwierigkeitsstufen: Akkordumkehrungen (3 Stufen)</h3>
+      <h3>Schwierigkeitsstufen: Akkordumkehrungen (6 Stufen)</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 – Dur-Dreiklang (3):</strong> Grundstellung (<code>Bass: 1</code>), Sextakkord / 1. Umkehrung (<code>Bass: 3</code>) und Quartsextakkord / 2. Umkehrung (<code>Bass: 5</code>).</li>
         <li><strong>Stufe 2 – Dur &amp; Moll (3):</strong> Alle drei Lagen sowohl mit hellen Dur- als auch mit weichen Moll-Dreiklängen.</li>
         <li><strong>Stufe 3 – Septakkorde (4):</strong> Vierstimmige Septakkorde (<code>7</code>, <code>maj7</code>, <code>m7</code>) inklusive 3. Umkehrung mit der Septime im Bass (<code>Bass: 7</code>).</li>
+        <li><strong>Stufe 4 – Dur, Moll &amp; vermindert (3):</strong> Jetzt auch der verminderte Dreiklang. Übermäßig fehlt bewusst: Seine Umkehrungen klingen wie andere übermäßige Dreiklänge in Grundstellung.</li>
+        <li><strong>Stufe 5 – Vierstimmig, enge Lage:</strong> Bass plus drei Oberstimmen innerhalb einer Oktave; verdoppelt wird der Basston.</li>
+        <li><strong>Stufe 6 – Vierstimmig, weite Lage:</strong> Die Oberstimmen sind über mehr als eine Oktave gespreizt – wie im Chorsatz.</li>
+      </ul>
+
+      <h3>Schwierigkeitsstufen: Akkordtyp + Stellung (4 Stufen)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Stufe 1 – Dreiklänge:</strong> Dur, Moll und vermindert in Grundstellung, 1. oder 2. Umkehrung.</li>
+        <li><strong>Stufe 2 – Dreiklänge vierstimmig:</strong> Dieselben Akkorde in enger und weiter Lage.</li>
+        <li><strong>Stufe 3 – Septakkorde:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> und <code>ø7</code> inklusive 3. Umkehrung.</li>
+        <li><strong>Stufe 4 – Drei- &amp; Vierklänge:</strong> Alle sieben Akkordtypen gemischt, in enger und weiter Lage.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -6684,12 +6700,26 @@ const CHORDS_ENCYCLOPEDIA = [
     tagClass: "tag-sage",
     badge: "Praxis-Farbe • Vierklang",
     formula: "1 – 3 – 5 – 6",
-    name: "Dur-Sextakkord (C6)",
+    name: "Dur mit großer Sexte (C6, Sixte ajoutée)",
     notesC: "C · E · G · A",
     structure: "Dur-Dreiklang + große Sexte (9 HT)",
     character: "Sonnig, charmant, nostalgisch und wohlig – wie ein warmes Vintage-Lächeln ohne die Reibung einer Septime. (Enthält dieselben Töne wie Am7!)",
     usage: "Swing, Beatles-Schlüsse („She Loves You“), Hawaiian-Gitarre, Chanson und als weiche Alternative zu maj7 auf der Tonika.",
     offsets: [0, 4, 7, 9],
+    bassMidi: 48
+  },
+  {
+    id: "m6",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Praxis-Farbe • Vierklang",
+    formula: "1 – ♭3 – 5 – 6",
+    name: "Moll mit großer Sexte (Cm6)",
+    notesC: "C · Es · G · A",
+    structure: "Moll-Dreiklang + große Sexte (9 HT)",
+    character: "Herb, elegant und leicht geheimnisvoll: Die große Sexte hellt den Moll-Klang auf, zwischen kleiner Terz und Sexte liegt ein Tritonus. (Enthält dieselben Töne wie Aø7!)",
+    usage: "Als Moll-Subdominante mit Sixte ajoutée vor der Dominante, als Moll-Tonika in Jazz und Bossa Nova sowie in Film- und Krimimusik.",
+    offsets: [0, 3, 7, 9],
     bassMidi: 48
   },
   {

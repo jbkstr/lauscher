@@ -1104,13 +1104,16 @@ const TUTORIAL_RECIPES = {
 
 function getChordDemoVariant(ex) {
   const t = String(ex?.type || "");
+  if (t === "chord-type-inversion") return "type-inversion";
   if (t === "chord-inversions") return "inversions";
   if (t === "chord-arp-up") return "arp-up";
   if (t === "chord-arp-down") return "arp-down";
   return "harmonic";
 }
 
-function buildTutorialChordSvg(activeKind = "overview", variant = "harmonic") {
+function buildTutorialChordSvg(activeKind = "overview", variantRaw = "harmonic") {
+  // „Typ + Stellung“ nutzt die Umkehrungs-Grafik (der Bass wandert)
+  const variant = variantRaw === "type-inversion" ? "inversions" : variantRaw;
   const majHi = activeKind === "major";
   const minHi = activeKind === "minor";
   const lblMaj = escapeHtml(tr("Dur · hell", "Major · bright"));
@@ -1450,19 +1453,68 @@ function buildTutorialRhythmChoiceSvg(activeKind = "overview", variant = "meter"
   `;
 }
 
+// Umkehrungen und „Typ + Stellung“ teilen sich Gegenüberstellung und Grafik (der Bass wandert)
+function isChordDemoBassVariant(ex) {
+  const v = getChordDemoVariant(ex);
+  return v === "inversions" || v === "type-inversion";
+}
+
 // ---------- KURATIERTE PARADEBEISPIELE WELLE 2 ----------
 
 function buildCuratedChordDemoExercise(baseEx) {
   const mode = baseEx?.type || "interval-chords";
   const rootMidi = 60;
+  if (mode === "chord-type-inversion") {
+    // Paradebeispiel: c-Moll als Sextakkord (Es im Bass) – Farbe und Basston gut unterscheidbar
+    const lvl = Number(baseEx?.level) || getExerciseModeCurrentLevel("chord-type-inversion") || 1;
+    const cfg = CHORD_TYPE_INVERSION_LEVELS[lvl] || CHORD_TYPE_INVERSION_LEVELS[1];
+    const choices = Array.isArray(baseEx?.choices) && baseEx.choices.length ? [...baseEx.choices] : [...cfg.choices];
+    const chosenKey = choices.includes("min|inv1") ? "min|inv1" : choices[0];
+    const parsed = parseChordTypeInversionKey(chosenKey);
+    const spacing = cfg.voicings[0] || "triad";
+    const voicing = buildChordVoicingForSpacing(rootMidi, parsed.chordKey, parsed.stepIndex, spacing, "C");
+    const texts = buildChordTypeInversionTexts(chosenKey, rootMidi, "C", voicing.midis, voicing.bassMidi, voicing.degrees);
+    return {
+      type: "chord-type-inversion",
+      isTutorialDemo: true,
+      level: lvl,
+      chordKey: parsed.chordKey,
+      inversionStep: parsed.stepIndex,
+      voicing: voicing.spacing || spacing,
+      rootKey: "C",
+      keyName: `${tr("Grundton", "Root")} C`,
+      targetIndex: 0,
+      targetItem: {
+        ...texts.item,
+        key: chosenKey,
+        symbol: texts.slashTitle,
+        label: texts.fullLabel,
+        rootMidi,
+        bassMidi: voicing.bassMidi,
+        bassNote: voicing.bassNote,
+        refNote: midiToNote(rootMidi),
+        displayMain: texts.noteDisplay,
+        slashTitle: texts.slashTitle,
+        notes: voicing.notes,
+        midis: voicing.midis,
+        toneDegrees: voicing.degrees
+      },
+      bars: [{ symbol: texts.noteDisplay, label: texts.fullLabel, short: texts.solvedShort, notes: voicing.notes, bass: null, key: chosenKey }],
+      choices,
+      typeChoices: [...cfg.chordKeys],
+      inversionChoices: [...cfg.inversionKeys],
+      reviewScope: "chord-type-inversion",
+      reviewKey: chosenKey
+    };
+  }
   if (mode === "chord-inversions") {
     const lvl = baseEx?.inversionLevel || state?.settings?.chordInversionDifficulty || 1;
     const cfg = CHORD_INVERSION_LEVELS[lvl] || CHORD_INVERSION_LEVELS[1];
     const choices = Array.isArray(baseEx?.choices) && baseEx.choices.length ? [...baseEx.choices] : [...cfg.choices];
-    const chosenInvKey = choices.includes("1st") ? "1st" : choices[0];
+    const chosenInvKey = choices.includes("inv1") ? "inv1" : choices[0];
     const invDef = getLocalizedChordInversionDef(chosenInvKey);
     const chordDef = getLocalizedChordDef("maj");
-    const invData = buildChordInversionNotes(rootMidi, "maj", invDef.stepIndex, "C");
+    const invData = buildChordVoicingForSpacing(rootMidi, "maj", invDef.stepIndex, cfg.voicing || "triad", "C");
     const solvedShort = `${invData.slashTitle} • ${invDef.short}`;
     const fullLabel = `${invDef.label} • ${invData.slashTitle} (${chordDef.short})`;
     return {
@@ -1470,6 +1522,7 @@ function buildCuratedChordDemoExercise(baseEx) {
       isTutorialDemo: true,
       chordKey: "maj",
       inversionLevel: lvl,
+      voicing: invData.spacing || "triad",
       rootKey: "C",
       keyName: `${tr("Grundton", "Root")} C`,
       targetIndex: 0,
@@ -1499,12 +1552,16 @@ function buildCuratedChordDemoExercise(baseEx) {
     : (CHORD_LEVEL_POOLS[state?.settings?.chordDifficulty || 1] || CHORD_LEVEL_POOLS[1]);
   const chosenKey = pool.includes("min") ? "min" : (pool.includes("maj") ? "maj" : pool[0]);
   const targetDef = getLocalizedChordDef(chosenKey);
-  const chordNotes = targetDef.offsets.map(s => midiToNote(rootMidi + s));
-  const notesDisplay = formatChordGermanNotes(rootMidi, targetDef.offsets, "C");
+  const demoLevel = state?.settings?.chordDifficulty || 1;
+  const voicing = getChordQualityVoicing(chosenKey, demoLevel);
+  const chordNotes = voicing.offsets.map(s => midiToNote(rootMidi + s));
+  const notesDisplay = formatChordGermanNotes(rootMidi, voicing.offsets, "C", voicing.degrees);
   return {
     type: mode,
     isTutorialDemo: true,
-    offsets: targetDef.offsets,
+    offsets: voicing.offsets,
+    toneDegrees: voicing.degrees,
+    chordLevel: demoLevel,
     rootKey: "C",
     keyName: `${tr("Grundton", "Root")} C`,
     targetIndex: 0,
@@ -1676,6 +1733,7 @@ Object.assign(TUTORIAL_RECIPES, {
     lens: {
       ideaTitle: (ex) => {
         const v = getChordDemoVariant(ex);
+        if (v === "type-inversion") return tr("Typ und Stellung zugleich", "Quality and inversion at once");
         if (v === "inversions") return tr("Was sind Umkehrungen?", "What are chord inversions?");
         if (v === "arp-up") return tr("Akkorde aufwärts (Arpeggio)", "Ascending arpeggios");
         if (v === "arp-down") return tr("Akkorde abwärts (Arpeggio)", "Descending arpeggios");
@@ -1683,6 +1741,12 @@ Object.assign(TUTORIAL_RECIPES, {
       },
       ideaText: (ex) => {
         const v = getChordDemoVariant(ex);
+        if (v === "type-inversion") {
+          return tr(
+            "Zwei Fragen in einem Klang: Welche Akkordfarbe erklingt (Dur, Moll, vermindert …) – und welcher Akkordton liegt ganz unten im Bass?",
+            "Two questions in one sound: which chord color plays (major, minor, diminished …) – and which chord tone sits lowest in the bass?"
+          );
+        }
         if (v === "inversions") {
           return tr(
             "Derselbe Akkord klingt je nach tiefstem Ton (Bass) anders: stabil in der Grundstellung oder leichter und offener in einer Umkehrung.",
@@ -1700,23 +1764,25 @@ Object.assign(TUTORIAL_RECIPES, {
           "A chord stacks at least three notes together. Shifting just the middle note flips the mood from sunny to reflective."
         );
       },
-      ideaMascotNote: (ex) => getChordDemoVariant(ex) === "inversions"
+      ideaMascotNote: (ex) => getChordDemoVariant(ex) === "type-inversion"
+        ? tr("Erst die Farbe hören, dann das Ohr nach unten richten!", "Hear the color first, then aim your ear at the bass!")
+        : getChordDemoVariant(ex) === "inversions"
         ? tr("Richte dein Ohr ganz nach unten auf den tiefsten Ton!", "Aim your ear straight to the very lowest note!")
         : tr("Verlass dich zuerst auf das Gefühl: hell/offen oder weich/dunkel?", "Trust the feeling first: bright/open or soft/dark?"),
       ideaSvg: (ex) => buildTutorialChordSvg("overview", getChordDemoVariant(ex)),
-      contrastTitle: (ex) => getChordDemoVariant(ex) === "inversions"
+      contrastTitle: (ex) => isChordDemoBassVariant(ex)
         ? tr("Derselbe Akkord – 3 Lagen!", "Same chord — 3 positions!")
         : tr("Hell (Dur) vs. Weich (Moll)", "Bright (Major) vs. Soft (Minor)"),
-      contrastHint: (ex) => getChordDemoVariant(ex) === "inversions"
+      contrastHint: (ex) => isChordDemoBassVariant(ex)
         ? tr("Hör dieselben Töne mit wechselndem Basston – spürst du die unterschiedliche Stabilität?", "Hear the same chord with a shifting bass — feel how the stability changes?")
         : tr("Tippe beide an – merkst du sofort den Stimmungswechsel?", "Tap both — notice the instant mood shift?"),
-      contrastDoneHint: (ex) => getChordDemoVariant(ex) === "inversions"
+      contrastDoneHint: (ex) => isChordDemoBassVariant(ex)
         ? tr("Super! Der tiefste Ton trägt die ganze Lage.", "Great! The lowest note carries the whole inversion.")
         : tr("Genau! Dieser Klangfarben-Unterschied ist dein Startpunkt für alle Akkorde.", "Exactly! That color difference is your anchor for all chords."),
       contrastSvg: (activeId, ex) => buildTutorialChordSvg(activeId || "overview", getChordDemoVariant(ex)),
       contrastOptions: (ex) => {
         const v = getChordDemoVariant(ex);
-        if (v === "inversions") {
+        if (v === "inversions" || v === "type-inversion") {
           const playInv = (notes) => {
             if (!audioEngine?.isInitialized) return;
             audioEngine.playStep([notes[0]], 0.32, null, "interval");
@@ -1745,7 +1811,12 @@ Object.assign(TUTORIAL_RECIPES, {
         ];
       },
       trickTitle: () => tr("Dein Hör-Trick", "Your listening trick"),
-      tricks: (ex) => getChordDemoVariant(ex) === "inversions"
+      tricks: (ex) => getChordDemoVariant(ex) === "type-inversion"
+        ? [
+            tr("Zwei Durchgänge: Beim ersten Hören nur die Farbe bestimmen, beim zweiten nur den Basston.", "Two passes: on the first listen name only the color, on the second only the bass note."),
+            tr("Basston summen und den Grundton suchen: Liegt er eine Terz, Quinte oder Septime darüber?", "Hum the bass and look for the root: is it a third, fifth or seventh above?")
+          ]
+        : getChordDemoVariant(ex) === "inversions"
         ? [
             tr("Basston summen: Summe zuerst den allertiefsten Ton des Akkords.", "Hum the bass: first hum the very lowest note of the chord."),
             tr("Stabilität prüfen: Geerdet (Grundstellung) oder leicht schwebend (Umkehrung)?", "Check stability: grounded (root) or gently floating (inversion)?")
@@ -1760,11 +1831,15 @@ Object.assign(TUTORIAL_RECIPES, {
     guided: {
       mode: "tiles",
       listenTitle: () => tr("Erst gemeinsam hören", "Listen together first"),
-      listenText: (ex) => getChordDemoVariant(ex) === "inversions"
+      listenText: (ex) => getChordDemoVariant(ex) === "type-inversion"
+        ? tr("Hör zuerst auf die Farbe, dann auf den tiefsten Ton.", "Listen for the color first, then for the lowest note.")
+        : getChordDemoVariant(ex) === "inversions"
         ? tr("Hör genau auf den tiefsten Ton – ruht der Akkord unten oder schwebt er?", "Listen closely to the lowest note — grounded or floating?")
         : tr("Hör die Klangfarbe des Akkords – hell und sonnig oder weich und nachdenklich?", "Listen to the chord’s color — bright and sunny or soft and reflective?"),
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
-      actText: (lbl) => tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+      actText: (lbl, ex) => ex?.type === "chord-type-inversion"
+        ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
+        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Klasse! Die ersten 2 Aufgaben starten gleich mit kleinen Stützrädern.", "Great! Your first 2 tasks start with gentle training wheels."),
       playConfirmation: (ex) => {
@@ -1774,13 +1849,18 @@ Object.assign(TUTORIAL_RECIPES, {
       }
     },
     scaffold: {
-      anchorText: (ex) => getChordDemoVariant(ex) === "inversions"
+      anchorText: (ex) => getChordDemoVariant(ex) === "type-inversion"
+        ? tr("Erst die Farbe, dann der Basston.", "Color first, then the bass note.")
+        : getChordDemoVariant(ex) === "inversions"
         ? tr("Höre zuerst auf den tiefsten Ton (Bass).", "Focus on the lowest note (bass) first.")
         : tr("Klingt der Akkord hell/offen, weich/dunkel oder gespannt?", "Does the chord sound bright, soft, or tense?"),
       tipText: (ex) => {
         const k = ex?.targetItem?.key || "";
+        if (ex?.type === "chord-type-inversion") {
+          return tr("Tipp: Hör erst die Akkordfarbe, dann den tiefsten Ton.", "Tip: Hear the chord color first, then the lowest note.");
+        }
         if (ex?.type === "chord-inversions") {
-          if (k === "root") return tr("Tipp: Der Grundton liegt ganz unten – sehr stabiler Stand.", "Tip: The root sits at the bottom — very grounded feel.");
+          if (k === "inv0") return tr("Tipp: Der Grundton liegt ganz unten – sehr stabiler Stand.", "Tip: The root sits at the bottom — very grounded feel.");
           return tr("Tipp: Der Akkord wirkt leichter und weniger geerdet – eine Umkehrung.", "Tip: The chord feels lighter and less grounded — an inversion.");
         }
         if (k.startsWith("maj") || k === "6") return tr("Tipp: Heller, offener Dur-Charakter.", "Tip: Bright, open major character.");
@@ -2350,7 +2430,9 @@ Object.assign(TUTORIAL_RECIPES, {
         ? tr("Zähle leise von der betonten Eins bis zur nächsten Eins mit!", "Count softly from the accented beat one to the next beat one!")
         : tr("Hör auf das Grundgefühl und den Akzent – gerade, schwingend oder dazwischen?", "Listen to the groove feel and accent — straight, swinging, or off-beat?"),
       actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
-      actText: (lbl) => tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+      actText: (lbl, ex) => ex?.type === "chord-type-inversion"
+        ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
+        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Stark! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Great! Next up are 2 tasks with gentle training wheels."),
       playConfirmation: () => {
@@ -3121,7 +3203,9 @@ Object.assign(TUTORIAL_RECIPES, {
         ? tr("Hör das Rauschen mit EQ-Boost – vergleiche gern kurz mit „Flat (Neutral)“!", "Hear the noise with EQ boost — compare briefly with “Flat (Neutral)” too!")
         : tr("Hör den Sinuston – liegt er tief, in der Mitte oder hoch?", "Hear the sine tone — is it low, mid, or high?"),
       actTitle: () => tr("Jetzt du – tippe die Frequenz!", "Your turn — tap the frequency!"),
-      actText: (lbl) => tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+      actText: (lbl, ex) => ex?.type === "chord-type-inversion"
+        ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
+        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Super! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Awesome! Next up are 2 tasks with gentle training wheels."),
       playConfirmation: (ex) => {
@@ -3243,7 +3327,9 @@ Object.assign(TUTORIAL_RECIPES, {
         "Listen to the mood over the root — bright or dark, familiar or mysterious?"
       ),
       actTitle: () => tr("Jetzt du – tippe den Modus!", "Your turn — tap the mode!"),
-      actText: (lbl) => tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
+      actText: (lbl, ex) => ex?.type === "chord-type-inversion"
+        ? tf("Das war {lbl}! Tippe unten beide leuchtenden Kacheln an – Typ und Stellung.", "That was {lbl}! Tap both glowing tiles below – quality and inversion.", { lbl })
+        : tf("Das war {lbl}! Tippe unten selbst auf die grün leuchtende Kachel.", "That was {lbl}! Tap the glowing green tile below yourself.", { lbl }),
       doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
       doneText: () => tr("Super! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Awesome! Next up are 2 tasks with gentle training wheels.")
     },

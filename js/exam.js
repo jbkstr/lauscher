@@ -34,6 +34,7 @@ function getLocalizedExamModeName(mode) {
     "chord-arp-down": tr("Akkord-Arpeggio (Abwärts)", "Chord Arpeggio (Down)"),
     "interval-chords": tr("Akkordtypen (Gleichzeitig)", "Chord Qualities (Block)"),
     "chord-inversions": tr("Akkord-Umkehrungen", "Chord Inversions"),
+    "chord-type-inversion": tr("Akkordtyp + Stellung", "Chord quality + inversion"),
     solfege: "Solfège",
     melody: tr("Melodien (4–6 Töne)", "Melodies (4–6 Notes)"),
     "modes-scale": tr("Kirchentonarten (Tonleiter)", "Modes (Scale)"),
@@ -551,12 +552,19 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     ? `
       <section class="exam-setup-section">
         <div class="exam-sec-head">
-          <h2 class="exam-sec-title">${escapeHtml(tr("Nach Umfang (prüfungsnah)", "By range (exam-style)"))}</h2>
+          <h2 class="exam-sec-title">${escapeHtml(categoryKey === "chords"
+            ? tr("Prüfungsnah", "Exam-style")
+            : tr("Nach Umfang (prüfungsnah)", "By range (exam-style)"))}</h2>
         </div>
-        <p class="exam-sec-sub">${escapeHtml(tr(
-          "Genau die Intervalle, die viele Musikprüfungen verlangen – nacheinander auf- und abwärts sowie zusammen.",
-          "Exactly the intervals many music exams ask for – one after the other, up and down, and together."
-        ))}</p>
+        <p class="exam-sec-sub">${escapeHtml(categoryKey === "chords"
+          ? tr(
+            "Akkordtypen und Stellungen im vierstimmigen Satz, wie sie viele Musikprüfungen verlangen.",
+            "Chord qualities and inversions in four-part voicing, as many music exams ask for."
+          )
+          : tr(
+            "Genau die Intervalle, die viele Musikprüfungen verlangen – nacheinander auf- und abwärts sowie zusammen.",
+            "Exactly the intervals many music exams ask for – one after the other, up and down, and together."
+          ))}</p>
         <div class="exam-card-group exam-level-list">
           ${rangePresets.map(p => renderLevelRow(p, sharedRangeModes)).join("")}
         </div>
@@ -1300,8 +1308,20 @@ function buildExamChoiceSnapshot(ex, chosenKey) {
     return {
       type: type,
       rootMidi: ex.targetItem?.rootMidi || 60,
+      chordLevel: Number(ex.chordLevel) || 1,
       targetNotes: Array.isArray(ex.targetItem?.notes) ? [...ex.targetItem.notes] : [],
       activeBpm: state.activeBpm,
+      chosenKey: chosenKey,
+      targetKey: targetKey
+    };
+  }
+  if (type === "chord-type-inversion") {
+    return {
+      type: type,
+      rootMidi: ex.targetItem?.rootMidi || 60,
+      currentKey: ex.rootKey || state.currentKey || "C",
+      voicing: ex.voicing || "triad",
+      targetNotes: Array.isArray(ex.targetItem?.notes) ? [...ex.targetItem.notes] : [],
       chosenKey: chosenKey,
       targetKey: targetKey
     };
@@ -1326,6 +1346,7 @@ function buildExamChoiceSnapshot(ex, chosenKey) {
       rootMidi: ex.targetItem?.rootMidi || 60,
       chordKey: ex.chordKey || ex.targetItem?.chordKey || "maj",
       currentKey: ex.rootKey || state.currentKey || "C",
+      voicing: ex.voicing || "triad",
       targetNotes: Array.isArray(ex.targetItem?.notes) ? [...ex.targetItem.notes] : [],
       chosenKey: chosenKey,
       targetKey: targetKey
@@ -1479,6 +1500,9 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
 
   if (exam.feedbackMode === "blind") {
     btnElement?.classList.add("exam-choice-recorded");
+    if (ex.type === "chord-type-inversion" && typeof lockChordComboChoiceGrid === "function") {
+      lockChordComboChoiceGrid(ex, selectedKey, "exam-choice-recorded");
+    }
     if (ex.type === "prod-soundstage") {
       document.querySelectorAll("#soundstageControlWrap [data-ss-zone]").forEach(el => {
         el.disabled = true;
@@ -1498,6 +1522,9 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
   // Sofort-Feedback innerhalb der Prüfung (1 Versuch!)
   if (isCorrect) {
     btnElement?.classList.add("btn-correct");
+    if (ex.type === "chord-type-inversion" && typeof markChordComboAnswerTiles === "function") {
+      markChordComboAnswerTiles(ex, selectedKey);
+    }
     setCentralStageMode("stage-playing");
     updateStageMascot("happy");
     document.getElementById("stageSubtext").textContent = tr("RICHTIG!", "CORRECT!");
@@ -1506,6 +1533,9 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
     document.querySelectorAll("#degreeButtonsGrid .degree-btn").forEach(el => {
       if (el.dataset.choice === targetKey) el.classList.add("btn-correct");
     });
+    if (ex.type === "chord-type-inversion" && typeof markChordComboAnswerTiles === "function") {
+      markChordComboAnswerTiles(ex, selectedKey, { revealTarget: true });
+    }
     state.lastAnswerWasWrong = true;
     state.wrongAnswerData = { chosen: chosenDef, target: ex.targetItem };
     setCentralStageMode("stage-wrong");
@@ -1534,7 +1564,7 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
         const romanEl = card.querySelector(".bar-roman");
         if (romanEl) romanEl.textContent = ex.targetItem.displayMain || ex.targetItem.roman || ex.targetItem.symbol;
         const labelEl = card.querySelector(".bar-label");
-        if (labelEl) labelEl.textContent = ex.type === "chord-inversions" ? (bar.short || ex.targetItem.short) : ex.targetItem.short;
+        if (labelEl) labelEl.textContent = (ex.type === "chord-inversions" || ex.type === "chord-type-inversion") ? (bar.short || ex.targetItem.short) : ex.targetItem.short;
         card.classList.remove("bar-target");
         card.classList.add("bar-active");
       }
@@ -1765,6 +1795,9 @@ function handleExamNotationTileAnswer(ex, selectedKey, btnElement) {
 
   if (exam.feedbackMode === "blind") {
     btnElement?.classList.add("exam-choice-recorded");
+    if (ex.type === "chord-type-inversion" && typeof lockChordComboChoiceGrid === "function") {
+      lockChordComboChoiceGrid(ex, selectedKey, "exam-choice-recorded");
+    }
     if (document.getElementById("centralStageCard")) {
       setCentralStageMode("stage-playing");
       updateStageMascot("listening");
@@ -1850,6 +1883,9 @@ function handleExamNotationSymbolAnswer(ex, selectedKey, btnElement) {
 
   if (exam.feedbackMode === "blind") {
     btnElement?.classList.add("exam-choice-recorded");
+    if (ex.type === "chord-type-inversion" && typeof lockChordComboChoiceGrid === "function") {
+      lockChordComboChoiceGrid(ex, selectedKey, "exam-choice-recorded");
+    }
     if (document.getElementById("centralStageCard")) {
       setCentralStageMode("stage-playing");
       updateStageMascot("listening");
@@ -3142,7 +3178,7 @@ function playSingleExamReviewSnapshot(snap, side) {
   if (isChordQualityMode(type)) {
     const def = key ? getLocalizedChordDef(key) : null;
     const rawNotes = side === "chosen" && def
-      ? def.offsets.map(s => midiToNote((snap.rootMidi || 60) + s))
+      ? getChordQualityVoicing(key, snap.chordLevel || 1).offsets.map(s => midiToNote((snap.rootMidi || 60) + s))
       : (Array.isArray(snap.targetNotes) ? snap.targetNotes : []);
     if (isChordArpeggioMode(type)) {
       const seqNotes = type === "chord-arp-down" ? [...rawNotes].reverse() : rawNotes;
@@ -3179,7 +3215,19 @@ function playSingleExamReviewSnapshot(snap, side) {
     if (side === "chosen" && key) {
       const invDef = getLocalizedChordInversionDef(key);
       if (invDef) {
-        notes = buildChordInversionNotes(snap.rootMidi || 60, snap.chordKey || "maj", invDef.stepIndex, snap.currentKey || "C").notes;
+        notes = buildChordVoicingForSpacing(snap.rootMidi || 60, snap.chordKey || "maj", invDef.stepIndex, snap.voicing || "triad", snap.currentKey || "C").notes;
+      }
+    }
+    audioEngine.playStep(notes, 1.2, null, "cadence");
+    return 1250;
+  }
+
+  if (type === "chord-type-inversion") {
+    let notes = snap.targetNotes || [];
+    if (side === "chosen" && key) {
+      const parsed = parseChordTypeInversionKey(key);
+      if (parsed) {
+        notes = buildChordVoicingForSpacing(snap.rootMidi || 60, parsed.chordKey, parsed.stepIndex, snap.voicing || "triad", snap.currentKey || "C").notes;
       }
     }
     audioEngine.playStep(notes, 1.2, null, "cadence");

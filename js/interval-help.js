@@ -850,6 +850,8 @@ function getChordMoodHint(chordKey) {
     case "maj9":  return tr("Strahlend", "Radiant");
     case "7b9":   return tr("Würzig", "Spicy");
     case "7s9":   return tr("Jazzig", "Jazzy");
+    case "6":     return tr("Sonnig", "Sunny");
+    case "m6":    return tr("Herb-weich", "Bittersweet");
     default:      return "";
   }
 }
@@ -1193,7 +1195,7 @@ function renderStageChordVisual(ex, options = {}) {
     if (!chosen || !Array.isArray(chosen.offsets)) return false;
     offsets = chosen.offsets;
     variant = "wrong";
-    const noteNames = offsets.map(o => getIntervalShortNoteName(rootMidi + o, preferFlat || (chosen.key === "min" || chosen.key === "dim" || chosen.key === "m7" || chosen.key === "m7b5" || chosen.key === "dim7"))).join(" · ");
+    const noteNames = offsets.map(o => getIntervalShortNoteName(rootMidi + o, preferFlat || (chosen.key === "min" || chosen.key === "dim" || chosen.key === "m7" || chosen.key === "m7b5" || chosen.key === "dim7" || chosen.key === "m6"))).join(" · ");
     badgeText = tf("Dein Tipp: {dist}", "Your pick: {dist}", { dist: `${chosen.short || chosen.symbol} (${noteNames})` });
   } else if (visualMode === "compare-b") {
     isCompareMystery = true;
@@ -1201,15 +1203,15 @@ function renderStageChordVisual(ex, options = {}) {
     badgeText = tr("Gesucht (?)", "Target (?)");
   } else {
     const targetKey = ex.targetItem?.key || "";
-    const minorish = targetKey === "min" || targetKey === "dim" || targetKey === "m7" || targetKey === "m7b5" || targetKey === "dim7" || targetKey === "7" || targetKey === "7b9";
+    const minorish = targetKey === "min" || targetKey === "dim" || targetKey === "m7" || targetKey === "m7b5" || targetKey === "dim7" || targetKey === "7" || targetKey === "7b9" || targetKey === "m6";
     const noteNames = offsets.map(o => getIntervalShortNoteName(rootMidi + o, preferFlat || minorish)).join(" · ");
     badgeText = `${ex.targetItem?.short || ex.targetItem?.symbol || ""} • ${noteNames}`;
     variant = "reveal";
   }
 
   const useFlatForKeys = preferFlat || (variant === "reveal"
-    ? ["min", "dim", "m7", "m7b5", "dim7", "7", "7b9"].includes(ex.targetItem?.key)
-    : ["min", "dim", "m7", "m7b5", "dim7", "7", "7b9"].includes(options.chosenDef?.key));
+    ? ["min", "dim", "m7", "m7b5", "dim7", "7", "7b9", "m6"].includes(ex.targetItem?.key)
+    : ["min", "dim", "m7", "m7b5", "dim7", "7", "7b9", "m6"].includes(options.chosenDef?.key));
 
   wrap.innerHTML = buildChordMiniKeyboardSVG({
     rootMidi,

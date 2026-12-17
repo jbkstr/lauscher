@@ -112,7 +112,7 @@ function makeChordFocusConfig(mode) {
   return {
     mode,
     setting: "chordDifficulty",
-    levels: [1, 2, 3, 4],
+    levels: [1, 2, 3, 4, 5],
     pool: lvl => CHORD_LEVEL_POOLS[lvl] || [],
     label: key => getLocalizedChordDef(key)?.label
   };
@@ -174,6 +174,8 @@ function getFocusScopeConfig(scope) {
       "interval-chords": makeChordFocusConfig("interval-chords"),
       "chord-inversions": makeChoicesFocusConfig("chord-inversions", "chordInversionDifficulty", CHORD_INVERSION_LEVELS,
         key => getLocalizedChordInversionDef(key)?.short),
+      "chord-type-inversion": makeChoicesFocusConfig("chord-type-inversion", "chordTypeInversionDifficulty", CHORD_TYPE_INVERSION_LEVELS,
+        key => getChordTypeInversionChoiceItem(key)?.short || key),
       "cadence": makeCadenceFocusConfig("cadence", false),
       "cadence-minor": makeCadenceFocusConfig("cadence-minor", true),
       "solfege": makeSolfegeFocusConfig(false),

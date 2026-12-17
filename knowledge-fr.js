@@ -2379,7 +2379,7 @@ const CATEGORY_HELP_GUIDES_FR = {
     title: "Comment fonctionne l’entraînement aux accords",
     lead: "Développez une reconnaissance instantanée des couleurs d’accords — égrenés note après note (arpèges ascendants ou descendants) ou plaqués d’un bloc — et repérez quelle note de l’accord tient la basse dans les renversements.",
     sections: `
-      <h3>Les 4 types d’exercices</h3>
+      <h3>Les 5 types d’exercices</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Arpège d’accord (Ascendant ↗)</h5>
@@ -2397,21 +2397,37 @@ const CATEGORY_HELP_GUIDES_FR = {
           <h5>Renversements d’accords</h5>
           <p>Identifiez quelle note tient la voix de basse tout en bas : <code>Basse : 1</code> (État fondamental), <code>Basse : 3</code> (1er renversement), <code>Basse : 5</code> (2e renversement) ou <code>Basse : 7</code> (3e renversement). La basse reste centrée dans un médium stable pour que vous jugiez la couleur de l’empilement plutôt que la hauteur absolue.</p>
         </div>
+        <div class="k-compare-box is-peach">
+          <h5>Type d’accord + renversement</h5>
+          <p>Détermine les deux à la fois : touche le type d’accord et le renversement dans l’ordre de ton choix – la réponse est évaluée dès que les deux sont choisis. Les paires impossibles comme une triade au 3e renversement sont bloquées ; après une erreur, la partie juste reste sélectionnée.</p>
+        </div>
       </div>
 
-      <h3>Difficulté – Nature des accords (4 niveaux)</h3>
+      <h3>Difficulté – Nature des accords (5 niveaux)</h3>
       <ul class="article-steps-list">
         <li><strong>Niveau 1 – Triades de base :</strong> Les quatre triades essentielles : Majeur (<code>maj</code>), Mineur (<code>m</code>), Diminué (<code>dim</code>) et Augmenté (<code>aug</code>).</li>
         <li><strong>Niveau 2 – 7es &amp; Sus :</strong> Ajoute Quarte suspendue (<code>sus4</code>), Septième de dominante (<code>7</code>), Septième majeure (<code>maj7</code>) et Mineure 7 (<code>m7</code>).</li>
         <li><strong>Niveau 3 – 7es enrichies :</strong> Ajoute <code>sus2</code>, Demi-diminué (<code>m7♭5</code>), Diminué 7 (<code>°7</code>) et Mineur-Majeur 7 (<code>m(maj7)</code>).</li>
         <li><strong>Niveau 4 – Jazz &amp; Tensions :</strong> Les 15 couleurs d’accords, y compris les extensions jazz comme <code>maj9</code>, <code>7♭9</code> et <code>7♯9</code>.</li>
+        <li><strong>Niveau 5 – Type examen à quatre voix :</strong> majeur, mineur, augmenté, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> ainsi que majeur et mineur avec sixte ajoutée (<code>6</code>, <code>m6</code>) – état fondamental, à quatre voix en position serrée entre sol2 et do5.</li>
       </ul>
 
-      <h3>Difficulté – Renversements (3 niveaux)</h3>
+      <h3>Difficulté – Renversements (6 niveaux)</h3>
       <ul class="article-steps-list">
         <li><strong>Niveau 1 – Triade majeure (3) :</strong> État fondamental (<code>Basse : 1</code>), 1er renversement (<code>Basse : 3</code>) et 2e renversement (<code>Basse : 5</code>).</li>
         <li><strong>Niveau 2 – Majeur &amp; Mineur (3) :</strong> Les trois positions de triades mélangées entre accords majeurs lumineux et mineurs profonds.</li>
         <li><strong>Niveau 3 – Accords de 7e (4) :</strong> Accords à quatre sons (<code>7</code>, <code>maj7</code>, <code>m7</code>) introduisant le 3e renversement avec la septième à la basse (<code>Basse : 7</code>).</li>
+        <li><strong>Niveau 4 – Majeur, mineur &amp; diminué (3) :</strong> désormais avec la triade diminuée. L’accord augmenté est volontairement exclu : ses renversements sonnent comme d’autres accords augmentés à l’état fondamental.</li>
+        <li><strong>Niveau 5 – À quatre voix, position serrée :</strong> basse et trois voix supérieures dans une octave ; la note de basse est doublée.</li>
+        <li><strong>Niveau 6 – À quatre voix, position large :</strong> les voix supérieures s’étendent sur plus d’une octave – comme dans l’écriture chorale.</li>
+      </ul>
+
+      <h3>Difficulté – Type d’accord + renversement (4 niveaux)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveau 1 – Triades :</strong> majeur, mineur et diminué à l’état fondamental, au 1er ou au 2e renversement.</li>
+        <li><strong>Niveau 2 – Triades à quatre voix :</strong> les mêmes accords en position serrée et large.</li>
+        <li><strong>Niveau 3 – Accords de septième :</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> et <code>ø7</code>, 3e renversement compris.</li>
+        <li><strong>Niveau 4 – Triades &amp; accords de 7e :</strong> les sept types d’accords mélangés, en position serrée et large.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -5020,6 +5036,20 @@ const CHORDS_ENCYCLOPEDIA_FR = [
     character: "Ensoleillé, charmant, nostalgique et chaleureux — sans le frottement d’une septième. (Contient exactement les mêmes notes que Am7 !)",
     usage: "Swing, fins des Beatles (« She Loves You »), chanson française, guitare hawaïenne et alternative douce à maj7 sur la tonique.",
     offsets: [0, 4, 7, 9],
+    bassMidi: 48
+  },
+  {
+    id: "m6",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Couleur pratique • 4 sons",
+    formula: "1 – ♭3 – 5 – 6",
+    name: "Accord mineur de sixte (Cm6)",
+    notesC: "Do · Mi♭ · Sol · La",
+    structure: "triade mineure + sixte majeure (9 ½T)",
+    character: "Doux-amer, élégant et un peu mystérieux : la sixte majeure éclaircit le mineur, et un triton sépare la tierce mineure de la sixte. (Contient exactement les mêmes notes que Aø7 !)",
+    usage: "Sous-dominante mineure avec sixte ajoutée avant la dominante, tonique mineure en jazz et bossa-nova, musique de film et de polar.",
+    offsets: [0, 3, 7, 9],
     bassMidi: 48
   },
   {

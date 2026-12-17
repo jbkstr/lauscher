@@ -1649,26 +1649,33 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "chord-arp-up": Object.freeze({
     label: "Akkorde (Arpeggio ↗)", category: "chords", kind: "mix",
     levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
-    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
     explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
   }),
   "chord-arp-down": Object.freeze({
     label: "Akkorde (Arpeggio ↘)", category: "chords", kind: "mix",
     levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
-    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
     explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
   }),
   "interval-chords": Object.freeze({
     label: "Akkorde (Gleichz.)", category: "chords", kind: "mix",
     levelSettingKey: "chordDifficulty", practiceNodeLevelKey: "chordDifficulty",
-    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
   }),
   "chord-inversions": Object.freeze({
     label: "Akkordumkehrungen", category: "chords", kind: "mix",
     levelSettingKey: "chordInversionDifficulty", practiceNodeLevelKey: "chordInversionDifficulty",
-    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2, 3])
+  }),
+  // Akkordtyp und Stellung gemeinsam bestimmen (prüfungsnah, z. B. Aufnahmeprüfung Musikhochschule)
+  "chord-type-inversion": Object.freeze({
+    label: "Akkordtyp + Stellung", category: "chords", kind: "mix",
+    levelSettingKey: "chordTypeInversionDifficulty", practiceNodeLevelKey: "chordTypeInversionDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
   }),
   "solfege": Object.freeze({
     label: "Solfège", category: "solfege", kind: "mix",
@@ -2170,6 +2177,44 @@ const EXAM_CATEGORY_LEVELS = {
         },
         modes: ["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"],
         apply: { chordDifficulty: 3, chordInversionDifficulty: 3, keyMode: "all" }
+      },
+      // Prüfungsnah (examGroup "range", eigener Abschnitt, im Entdecker-Modus ausgeblendet):
+      // gleiche Inhalte wie die Übestufen Akkorde 5 und „Akkordtyp + Stellung“ 2 und 4
+      {
+        id: "chords_exam_spectrum",
+        levelNumber: 1,
+        examGroup: "range",
+        title: { de: "Akkordtypen vierstimmig", en: "Four-part chord qualities" },
+        desc: {
+          de: "Dur, Moll, übermäßig, D7, maj7, m7, °7 sowie Dur und Moll mit großer Sexte – Grundstellung, enge Lage, alle Tonarten",
+          en: "Major, minor, augmented, dom7, maj7, m7, °7 plus major and minor with added sixth – root position, close voicing, all keys"
+        },
+        modes: ["interval-chords"],
+        apply: { chordDifficulty: 5, keyMode: "all" }
+      },
+      {
+        id: "chords_exam_type_inv_triads",
+        levelNumber: 2,
+        examGroup: "range",
+        title: { de: "Dreiklänge: Typ + Stellung", en: "Triads: quality + inversion" },
+        desc: {
+          de: "Dur, Moll und vermindert in Grundstellung, Sext- oder Quartsextakkord – vierstimmig in enger und weiter Lage",
+          en: "Major, minor and diminished in root position, first or second inversion – four-part in close and open voicing"
+        },
+        modes: ["chord-type-inversion"],
+        apply: { chordTypeInversionDifficulty: 2, keyMode: "all" }
+      },
+      {
+        id: "chords_exam_type_inv_all",
+        levelNumber: 3,
+        examGroup: "range",
+        title: { de: "Drei- und Vierklänge: Typ + Stellung", en: "Triads & sevenths: quality + inversion" },
+        desc: {
+          de: "Dreiklänge sowie D7, maj7, m7 und ø7 mit allen Umkehrungen – vierstimmig in enger und weiter Lage",
+          en: "Triads plus dom7, maj7, m7 and ø7 with all inversions – four-part in close and open voicing"
+        },
+        modes: ["chord-type-inversion"],
+        apply: { chordTypeInversionDifficulty: 4, keyMode: "all" }
       },
       {
         id: "midi_chord_l1",
@@ -3519,7 +3564,7 @@ const PRACTICE_LEVEL_KEYS = (() => {
 const PRACTICE_PITCH_CLASS_VALUES = Array.from({ length: 12 }, (_, pc) => String(pc));
 
 // Akkordübungen mit wählbarem Grundton (state.settings.chordRoot, Standard "0" = C)
-const CHORD_ROOT_MODES = Object.freeze(["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions"]);
+const CHORD_ROOT_MODES = Object.freeze(["chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion"]);
 
 // Optionen: Liste = erlaubte Werte, "bool" = Wahrheitswert, RegExp = Format (Feinprüfung später)
 const PRACTICE_OPTION_RULES = {

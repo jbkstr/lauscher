@@ -480,6 +480,8 @@ function generateExercise() {
     generateChordExercise(rootMidi, state.settings.mode);
   } else if (state.settings.mode === "chord-inversions") {
     generateChordInversionExercise(rootMidi);
+  } else if (state.settings.mode === "chord-type-inversion") {
+    generateChordTypeInversionExercise(rootMidi);
   } else if (state.settings.mode === "sing-interval") {
     generateSingIntervalExercise();
   } else if (state.settings.mode === "sing-degree") {
@@ -1426,10 +1428,12 @@ function generateChordExercise(rootMidi, chordMode = "interval-chords") {
   const pool = CHORD_LEVEL_POOLS[lvl] || CHORD_LEVEL_POOLS[1];
   const chosenKey = pickTargetKeyWithSessionReview(chordMode, pool, getLastTargetKeyForType(chordMode));
   const targetDef = getLocalizedChordDef(chosenKey);
+  // Stufe 5: vierstimmig in enger Lage (Dreiklänge mit Grundton-Verdopplung), sonst wie bisher
+  const voicing = getChordQualityVoicing(chosenKey, lvl);
 
-  const chordNotes = targetDef.offsets.map(s => midiToNote(rootMidi + s));
+  const chordNotes = voicing.offsets.map(s => midiToNote(rootMidi + s));
   const refNoteName = midiToNote(rootMidi);
-  const notesDisplay = formatChordGermanNotes(rootMidi, targetDef.offsets, state.currentKey);
+  const notesDisplay = formatChordGermanNotes(rootMidi, voicing.offsets, state.currentKey, voicing.degrees);
   const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(state.currentKey)).replace(/[0-9]/g, "");
 
   const bars = [
@@ -1445,7 +1449,9 @@ function generateChordExercise(rootMidi, chordMode = "interval-chords") {
 
   state.currentExercise = {
     type: chordMode,
-    offsets: targetDef.offsets,
+    offsets: voicing.offsets,
+    toneDegrees: voicing.degrees,
+    chordLevel: lvl,
     rootKey: state.currentKey,
     keyName: `${tr("Grundton", "Root")} ${rootDisplay}`,
     targetIndex: 0,
@@ -1472,7 +1478,9 @@ function generateChordInversionExercise(rootMidi) {
   const chosenInvKey = pickTargetKeyWithSessionReview("chord-inversions", cfg.choices, getLastTargetKeyForType("chord-inversions"));
   const invDef = getLocalizedChordInversionDef(chosenInvKey);
   const chordDef = getLocalizedChordDef(chordKey);
-  const invData = buildChordInversionNotes(rootMidi, chordKey, invDef.stepIndex, state.currentKey);
+  // Stufen 5/6: vierstimmig in enger bzw. weiter Lage, sonst dreistimmig eng wie bisher
+  const spacing = cfg.voicing || "triad";
+  const invData = buildChordVoicingForSpacing(rootMidi, chordKey, invDef.stepIndex, spacing, state.currentKey);
   const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(state.currentKey)).replace(/[0-9]/g, "");
   const solvedShort = `${invData.slashTitle} • ${invDef.short}`;
   const fullLabel = `${invDef.label} • ${invData.slashTitle} (${chordDef.short})`;
@@ -1492,6 +1500,7 @@ function generateChordInversionExercise(rootMidi) {
     type: "chord-inversions",
     chordKey: chordKey,
     inversionLevel: lvl,
+    voicing: spacing,
     rootKey: state.currentKey,
     keyName: `${tr("Grundton", "Root")} ${rootDisplay}`,
     targetIndex: 0,
@@ -1507,12 +1516,85 @@ function generateChordInversionExercise(rootMidi) {
       displayMain: invData.noteDisplay,
       slashTitle: invData.slashTitle,
       notes: invData.notes,
-      midis: invData.midis
+      midis: invData.midis,
+      toneDegrees: invData.degrees
     },
     bars: bars,
     choices: cfg.choices,
     reviewScope: "chord-inversions",
     reviewKey: chosenInvKey
+  };
+}
+
+/** Lokalisierte Texte einer „Typ + Stellung“-Aufgabe (auch für den Sprachwechsel). */
+function buildChordTypeInversionTexts(key, rootMidi, rootKey, midis, bassMidi, degrees) {
+  const item = getChordTypeInversionChoiceItem(key);
+  if (!item) return null;
+  const noteDisplay = formatChordMidiNoteList(midis, rootMidi, rootKey, degrees).join(" · ");
+  const slashTitle = formatInversionChordTitle(rootMidi, rootKey, item.chordKey, bassMidi, item.stepIndex);
+  return {
+    item,
+    noteDisplay,
+    slashTitle,
+    solvedShort: `${slashTitle} • ${item.short}`,
+    fullLabel: `${item.typeShort} · ${item.inversionLabel}`
+  };
+}
+
+/**
+ * „Akkordtyp + Stellung“: Gefragt sind beide Merkmale zugleich (z. B. „Moll, 1. Umkehrung“).
+ * Der Antwortschlüssel verbindet beide Teile („min|inv1“), damit Sitzungs-Gedächtnis, Schwächen-
+ * Gewichte, Verwechslungen und Prüfungs-Rückschau unverändert mit einem Schlüssel arbeiten.
+ */
+function generateChordTypeInversionExercise(rootMidi) {
+  const lvl = getExerciseModeCurrentLevel("chord-type-inversion");
+  const cfg = CHORD_TYPE_INVERSION_LEVELS[lvl] || CHORD_TYPE_INVERSION_LEVELS[1];
+  const chosenKey = pickTargetKeyWithSessionReview("chord-type-inversion", [...cfg.choices], getLastTargetKeyForType("chord-type-inversion"));
+  const parsed = parseChordTypeInversionKey(chosenKey) || parseChordTypeInversionKey(cfg.choices[0]);
+  const spacing = cfg.voicings[Math.floor(Math.random() * cfg.voicings.length)] || "triad";
+  const voicing = buildChordVoicingForSpacing(rootMidi, parsed.chordKey, parsed.stepIndex, spacing, state.currentKey);
+  const texts = buildChordTypeInversionTexts(chosenKey, rootMidi, state.currentKey, voicing.midis, voicing.bassMidi, voicing.degrees);
+  const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(state.currentKey)).replace(/[0-9]/g, "");
+
+  state.currentExercise = {
+    type: "chord-type-inversion",
+    level: lvl,
+    chordKey: parsed.chordKey,
+    inversionStep: parsed.stepIndex,
+    voicing: voicing.spacing || spacing,
+    rootKey: state.currentKey,
+    keyName: `${tr("Grundton", "Root")} ${rootDisplay}`,
+    targetIndex: 0,
+    targetItem: {
+      ...texts.item,
+      key: chosenKey,
+      symbol: texts.slashTitle,
+      label: texts.fullLabel,
+      rootMidi,
+      bassMidi: voicing.bassMidi,
+      bassNote: voicing.bassNote,
+      refNote: midiToNote(rootMidi),
+      displayMain: texts.noteDisplay,
+      slashTitle: texts.slashTitle,
+      notes: voicing.notes,
+      midis: voicing.midis,
+      toneDegrees: voicing.degrees
+    },
+    bars: [
+      {
+        symbol: texts.noteDisplay,
+        label: texts.fullLabel,
+        short: texts.solvedShort,
+        notes: voicing.notes,
+        bass: null,
+        key: chosenKey
+      }
+    ],
+    choices: [...cfg.choices],
+    typeChoices: [...cfg.chordKeys],
+    inversionChoices: [...cfg.inversionKeys],
+    reviewScope: "chord-type-inversion",
+    reviewKey: chosenKey
   };
 }
 
@@ -3333,7 +3415,7 @@ function refreshExerciseLocalization(ex) {
     if (!def) return;
     const rootMidi = ex.targetItem.rootMidi;
     const rootKey = ex.rootKey || state.currentKey;
-    const notesDisplay = formatChordGermanNotes(rootMidi, ex.offsets || def.offsets, rootKey);
+    const notesDisplay = formatChordGermanNotes(rootMidi, ex.offsets || def.offsets, rootKey, ex.toneDegrees || getChordToneDegrees(ex.targetItem?.key));
     const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
     ex.keyName = `${tr("Grundton", "Root")} ${rootDisplay}`;
     Object.assign(ex.targetItem, def, { displayMain: notesDisplay });
@@ -3352,7 +3434,7 @@ function refreshExerciseLocalization(ex) {
     const rootMidi = ex.targetItem.rootMidi;
     const rootKey = ex.rootKey || state.currentKey;
     const midis = ex.targetItem.midis || [];
-    const noteDisplay = formatChordMidiNoteList(midis, rootMidi, rootKey).join(" · ");
+    const noteDisplay = formatChordMidiNoteList(midis, rootMidi, rootKey, ex.targetItem.toneDegrees || null).join(" · ");
     const slashTitle = formatInversionChordTitle(rootMidi, rootKey, ex.chordKey, ex.targetItem.bassMidi, invDef.stepIndex);
     const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
     const solvedShort = `${slashTitle} • ${invDef.short}`;
@@ -3367,6 +3449,28 @@ function refreshExerciseLocalization(ex) {
       ex.bars[0].symbol = noteDisplay;
       ex.bars[0].label = fullLabel;
       ex.bars[0].short = solvedShort;
+    }
+    return;
+  }
+
+  if (ex.type === "chord-type-inversion") {
+    const rootMidi = ex.targetItem?.rootMidi;
+    const rootKey = ex.rootKey || state.currentKey;
+    const texts = buildChordTypeInversionTexts(ex.targetItem?.key, rootMidi, rootKey, ex.targetItem?.midis || [], ex.targetItem?.bassMidi, ex.targetItem?.toneDegrees || null);
+    if (!texts) return;
+    const rootDisplay = midiToGermanNote(rootMidi, FLAT_KEYS.has(rootKey)).replace(/[0-9]/g, "");
+    ex.keyName = `${tr("Grundton", "Root")} ${rootDisplay}`;
+    Object.assign(ex.targetItem, texts.item, {
+      key: ex.targetItem.key,
+      symbol: texts.slashTitle,
+      label: texts.fullLabel,
+      displayMain: texts.noteDisplay,
+      slashTitle: texts.slashTitle
+    });
+    if (ex.bars?.[0]) {
+      ex.bars[0].symbol = texts.noteDisplay;
+      ex.bars[0].label = texts.fullLabel;
+      ex.bars[0].short = texts.solvedShort;
     }
     return;
   }

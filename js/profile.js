@@ -84,22 +84,15 @@ function getLevelDisplayForMix(mode, level) {
     });
   }
   if (isChordQualityMode(mode)) {
-    const chordLvlLabels = {
-      1: tr("Dreiklänge", "Triads"),
-      2: tr("Sept & Sus", "7th & Sus"),
-      3: tr("Erweitert", "Extended"),
-      4: tr("Jazz & Optionstöne", "Jazz Tensions")
-    };
-    const lbl = chordLvlLabels[level];
+    const lbl = getChordQualityLevelShortLabels()[level];
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
   if (mode === "chord-inversions") {
-    const invLvlLabels = {
-      1: tr("Dur-Dreiklang", "Major Triad"),
-      2: tr("Dur & Moll", "Major & Minor"),
-      3: tr("Septakkorde (4)", "7th Chords (4)")
-    };
-    const lbl = invLvlLabels[level];
+    const lbl = getChordInversionLevelShortLabels()[level];
+    if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
+  }
+  if (mode === "chord-type-inversion") {
+    const lbl = getChordTypeInversionLevelShortLabels()[level];
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
   if (isNotationIntervalMode(mode)) {
@@ -165,6 +158,8 @@ function applyModeAndLevelFromConfig(cfg) {
     state.setChordDifficulty(cfg.level || 1);
   } else if (mode === "chord-inversions") {
     state.setChordInversionDifficulty(cfg.level || 1);
+  } else if (mode === "chord-type-inversion") {
+    state.setChordTypeInversionDifficulty(cfg.level || 1);
   } else if (mode === "solfege") {
     state.setSolfegeDifficulty(cfg.level || 1);
   } else if (isNotationMode(mode)) {
@@ -1317,7 +1312,7 @@ function applyProfileDisplayChanges() {
           const lblEl = targetCard.querySelector(".bar-label");
           if (romanEl) romanEl.textContent = ex.targetItem.displayMain || ex.targetItem.roman || ex.targetItem.symbol;
           if (lblEl) {
-            lblEl.textContent = ex.type === "chord-inversions"
+            lblEl.textContent = (ex.type === "chord-inversions" || ex.type === "chord-type-inversion")
               ? (ex.bars?.[ex.targetIndex]?.short || ex.targetItem.short)
               : ex.targetItem.short;
           }

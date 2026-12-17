@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Extended chord training: major and minor chords with an added sixth (6, m6), a new exam-style chord level (major, minor, augmented, dom7, maj7, m7, °7, 6 and m6 in four-part close voicing), inversion levels with the diminished triad and in four-part close and open voicing, and a new exercise "Chord quality + inversion" where both have to be identified with a two-step answer. Three matching exam-style chord exams and a new encyclopedia entry for the minor sixth chord.
 - Exam-style interval practice levels by range (up to the fifth, up to the octave, and up to the octave with the tritone) matching the range exams, plus an optional "melodic first, then harmonic" playback mode for ascending and descending intervals.
 - Longer major and harmonic minor melodies with 6–12 notes, triad leaps, wider ranges and 6/8 phrases. The staff now shows the minor key signature and raised leading tone.
 - Multi-bar rhythm dictation in 2/4, 3/4, 6/8 and 4/4, with sustained notes, ties, a rest-free level and optional whole–bar by bar–whole playback.
@@ -14,6 +15,9 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - "… singing" exercises now show progress markers on their levels, like the other exercises.
 
 **Fixed**
+- Chord note names are now spelled correctly by letter in every key (e.g. A♭ minor = A♭–C♭–E♭, C°7 with B♭♭), also in inversion titles.
+- The answer streak in chord inversions now resets per level.
+- The chord inversions tutorial now demonstrates the first inversion and shows the matching tip for root position.
 - The description of cadence exam level 4 called the ♭II7 chord a Neapolitan; it is a tritone substitute.
 
 ## 0.50.0-beta (Build 68) – 2026-12-17

@@ -75,8 +75,17 @@ module.exports = (t) => {
         problems.push(`${label}: Akkord-Abstände ${JSON.stringify(ex.offsets)} nicht aufsteigend ab 0`);
       }
       const def = helpers.chords && helpers.chords[ex.reviewKey];
-      if (def && Array.isArray(def.offsets) && JSON.stringify([...def.offsets]) !== JSON.stringify([...ex.offsets])) {
-        problems.push(`${label}: Akkord ${ex.reviewKey} klingt als ${JSON.stringify(ex.offsets)}, Katalog sagt ${JSON.stringify(def.offsets)}`);
+      if (def && Array.isArray(def.offsets)) {
+        // Erwartete Lage je Stufe (Stufe 5: vierstimmig mit Grundton-Verdopplung), sonst exakt der Katalog
+        const expected = helpers.chordVoicing ? [...helpers.chordVoicing(ex.reviewKey, ex.chordLevel || 1).offsets] : [...def.offsets];
+        if (JSON.stringify(expected) !== JSON.stringify([...ex.offsets])) {
+          problems.push(`${label}: Akkord ${ex.reviewKey} klingt als ${JSON.stringify(ex.offsets)}, Katalog sagt ${JSON.stringify(def.offsets)} (Lage ${JSON.stringify(expected)})`);
+        }
+        // Verdopplungen dürfen den Akkord nie verändern: gleiche Tonklassen wie im Katalog
+        const pcs = arr => [...new Set([...arr].map(o => ((o % 12) + 12) % 12))].sort((a, b) => a - b).join(",");
+        if (pcs(ex.offsets) !== pcs(def.offsets)) {
+          problems.push(`${label}: Akkord ${ex.reviewKey} enthält andere Tonklassen (${pcs(ex.offsets)}) als der Katalog (${pcs(def.offsets)})`);
+        }
       }
     }
     return problems;
@@ -314,7 +323,7 @@ module.exports = (t) => {
 
   t.test("Fuzzing: alle Registry-Modi × Stufen – gültige Aufgaben, eindeutige Antworten, kein Hängen", { tier: "fast" }, (ctx) => {
     const state = ctx.resetAppState();
-    const helpers = { noteToMidi: getLex("noteToMidi"), chords: getLex("HARMONIC_DATA").chords || null };
+    const helpers = { noteToMidi: getLex("noteToMidi"), chords: getLex("HARMONIC_DATA").chords || null, chordVoicing: sb.getChordQualityVoicing };
     const runs = ctx.iterations({ fast: 2, standard: 15, deep: 100 });
     const problems = [];
     let generated = 0;
@@ -339,7 +348,7 @@ module.exports = (t) => {
 
   t.test("Sitzungs-Gedächtnis unter Dauerfehlern: jede Aufgabe falsch, trotzdem gültig & ohne Hängen", { tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
-    const helpers = { noteToMidi: getLex("noteToMidi"), chords: getLex("HARMONIC_DATA").chords || null };
+    const helpers = { noteToMidi: getLex("noteToMidi"), chords: getLex("HARMONIC_DATA").chords || null, chordVoicing: sb.getChordQualityVoicing };
     const noteSessionReviewAnswer = getLex("noteSessionReviewAnswer");
     const runs = ctx.iterations({ fast: 4, standard: 12, deep: 60 });
     const problems = [];

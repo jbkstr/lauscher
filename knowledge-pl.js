@@ -2391,7 +2391,7 @@ const CATEGORY_HELP_GUIDES_PL = {
     title: "Jak działają ćwiczenia z akordów",
     lead: "Naucz się błyskawicznie rozpoznawać budowę akordów zarówno rozłożonych (arpeggia w górę i w dół), jak i granych jednocześnie — a także wyławiać ze słuchu, który dźwięk leży najniżej w basie.",
     sections: `
-      <h3>4 rodzaje ćwiczeń</h3>
+      <h3>5 rodzajów ćwiczeń</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Arpeggia akordów (w górę ↗)</h5>
@@ -2409,21 +2409,37 @@ const CATEGORY_HELP_GUIDES_PL = {
           <h5>Przewroty akordów</h5>
           <p>Wskaż składnik w basie: <code>Bas: 1</code> (postać zasadnicza), <code>Bas: 3</code> (1. przewrót), <code>Bas: 5</code> (2. przewrót) lub <code>Bas: 7</code> (3. przewrót). Nuta basowa pozostaje w środku rejestru, by ćwiczyć układ interwałów, nie wysokość absolutną.</p>
         </div>
+        <div class="k-compare-box is-peach">
+          <h5>Rodzaj akordu + przewrót</h5>
+          <p>Określ obie rzeczy naraz: stuknij rodzaj akordu i przewrót w dowolnej kolejności – odpowiedź jest sprawdzana, gdy oba są wybrane. Niemożliwe pary, jak trójdźwięk w 3. przewrocie, są zablokowane; po błędzie poprawna część pozostaje zaznaczona.</p>
+        </div>
       </div>
 
-      <h3>Trudność typów akordów (4 poziomy)</h3>
+      <h3>Trudność typów akordów (5 poziomów)</h3>
       <ul class="article-steps-list">
         <li><strong>Poziom 1 — Podstawowe trójdźwięki:</strong> Cztery fundamenty: durowy (<code>maj</code>), molowy (<code>m</code>), zmniejszony (<code>dim</code>) i zwiększony (<code>aug</code>).</li>
         <li><strong>Poziom 2 — Septymowe i Sus:</strong> Dochodzą zawieszony <code>sus4</code>, dominanta septymowa (<code>7</code>), wielki durowy (<code>maj7</code>) i mały molowy (<code>m7</code>).</li>
         <li><strong>Poziom 3 — Rozszerzone czterodźwięki:</strong> Dochodzą <code>sus2</code>, półzmniejszony (<code>m7♭5</code>), zmniejszony (<code>°7</code>) oraz molowo-wielki (<code>m(maj7)</code>).</li>
         <li><strong>Poziom 4 — Jazz i napięcia:</strong> Wszystkie 15 barw akordowych wraz z bogatymi <code>maj9</code>, <code>7♭9</code> i <code>7♯9</code>.</li>
+        <li><strong>Poziom 5 – Egzaminacyjnie, czterogłosowo:</strong> dur, moll, zwiększony, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> oraz dur i moll z sekstą dodaną (<code>6</code>, <code>m6</code>) – w postaci zasadniczej, czterogłosowo w układzie skupionym między g a c³.</li>
       </ul>
 
-      <h3>Trudność przewrotów (3 poziomy)</h3>
+      <h3>Trudność przewrotów (6 poziomów)</h3>
       <ul class="article-steps-list">
         <li><strong>Poziom 1 — Trójdźwięki durowe (3):</strong> Postać zasadnicza (<code>Bas: 1</code>), 1. przewrót (<code>Bas: 3</code>) i 2. przewrót (<code>Bas: 5</code>).</li>
         <li><strong>Poziom 2 — Dur i Moll (3):</strong> Wszystkie trzy układy w trybie mieszanym dla jasnych akordów dur i ciepłych moll.</li>
         <li><strong>Poziom 3 — Czterodźwięki (4):</strong> Akordy septymowe (<code>7</code>, <code>maj7</code>, <code>m7</code>) dodające 3. przewrót z septymą w basie (<code>Bas: 7</code>).</li>
+        <li><strong>Poziom 4 – Dur, moll i zmniejszony (3):</strong> teraz także trójdźwięk zmniejszony. Zwiększony jest celowo pominięty: jego przewroty brzmią jak inne trójdźwięki zwiększone w postaci zasadniczej.</li>
+        <li><strong>Poziom 5 – Czterogłosowo, układ skupiony:</strong> bas i trzy górne głosy w obrębie oktawy; podwojony jest dźwięk basu.</li>
+        <li><strong>Poziom 6 – Czterogłosowo, układ rozległy:</strong> górne głosy rozłożone na więcej niż oktawę – jak w zapisie chóralnym.</li>
+      </ul>
+
+      <h3>Trudność rodzaju akordu + przewrotu (4 poziomy)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poziom 1 – Trójdźwięki:</strong> dur, moll i zmniejszony w postaci zasadniczej, w 1. lub 2. przewrocie.</li>
+        <li><strong>Poziom 2 – Trójdźwięki czterogłosowo:</strong> te same akordy w układzie skupionym i rozległym.</li>
+        <li><strong>Poziom 3 – Akordy septymowe:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> i <code>ø7</code> wraz z 3. przewrotem.</li>
+        <li><strong>Poziom 4 – Trójdźwięki i czterodźwięki:</strong> wszystkie siedem rodzajów akordów wymieszanych, w układzie skupionym i rozległym.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -5166,6 +5182,20 @@ const CHORDS_ENCYCLOPEDIA_PL = [
     character: "Słoneczny, urokliwy, nostalgiczny i przytulny — bez tarcia septymy. (Zawiera dokładnie te same dźwięki co Am7!)",
     usage: "Swing, zakończenia Beatlesów („She Loves You”), gitara hawajska i łagodna alternatywa dla maj7 na tonice.",
     offsets: [0, 4, 7, 9],
+    bassMidi: 48
+  },
+  {
+    id: "m6",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Barwa praktyczna • Czterodźwięk",
+    formula: "1 – ♭3 – 5 – 6",
+    name: "Akord molowy z sekstą (Cm6)",
+    notesC: "C · Es · G · A",
+    structure: "trójdźwięk molowy + seksta wielka (9 PT)",
+    character: "Słodko-gorzki, elegancki i nieco tajemniczy: seksta wielka rozjaśnia moll, a między tercją małą a sekstą leży tryton. (Zawiera dokładnie te same dźwięki co Aø7!)",
+    usage: "Jako molowa subdominanta z sekstą dodaną przed dominantą, jako molowa tonika w jazzie i bossa novie oraz w muzyce filmowej i kryminalnej.",
+    offsets: [0, 3, 7, 9],
     bassMidi: 48
   },
   {

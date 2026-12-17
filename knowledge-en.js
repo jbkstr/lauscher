@@ -2432,7 +2432,7 @@ const CATEGORY_HELP_GUIDES_EN = {
     title: "How Chord Training Works",
     lead: "Build instant recognition for chord qualities whether rolled note by note (upward or downward arpeggios) or struck simultaneously — plus learn to spot which chord tone is anchoring the bass.",
     sections: `
-      <h3>The 4 Exercise Types</h3>
+      <h3>The 5 Exercise Types</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Chord Arpeggio (Ascending ↗)</h5>
@@ -2450,21 +2450,37 @@ const CATEGORY_HELP_GUIDES_EN = {
           <h5>Chord Inversions</h5>
           <p>Spot which chord tone holds the bottom bass voice: <code>Bass: 1</code> (Root Position), <code>Bass: 3</code> (1st Inversion), <code>Bass: 5</code> (2nd Inversion), or <code>Bass: 7</code> (3rd Inversion). The bass pitch stays centered in mid-register so you judge voicing tension rather than pitch height.</p>
         </div>
+        <div class="k-compare-box is-peach">
+          <h5>Chord Quality + Inversion</h5>
+          <p>Name both at once: tap the chord quality and the inversion in any order – it is checked as soon as both are chosen. Impossible pairs such as a triad in 3rd inversion are locked; after a miss, the correct part stays selected.</p>
+        </div>
       </div>
 
-      <h3>Chord Quality Difficulty (4 Levels)</h3>
+      <h3>Chord Quality Difficulty (5 Levels)</h3>
       <ul class="article-steps-list">
         <li><strong>Level 1 – Basic Triads:</strong> The four core triads: Major (<code>maj</code>), Minor (<code>m</code>), Diminished (<code>dim</code>), and Augmented (<code>aug</code>).</li>
         <li><strong>Level 2 – 7ths &amp; Sus:</strong> Adds Suspended 4th (<code>sus4</code>), Dominant 7th (<code>7</code>), Major 7th (<code>maj7</code>), and Minor 7th (<code>m7</code>).</li>
         <li><strong>Level 3 – Extended 7ths:</strong> Adds <code>sus2</code>, Half-Diminished (<code>m7♭5</code>), Fully Diminished (<code>°7</code>), and Minor-Major 7th (<code>m(maj7)</code>).</li>
         <li><strong>Level 4 – Jazz &amp; Tensions:</strong> All 15 chord colors including lush jazz extensions like <code>maj9</code>, <code>7♭9</code>, and <code>7♯9</code>.</li>
+        <li><strong>Level 5 – Exam-style four-part:</strong> Major, Minor, Augmented, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> plus major and minor with an added sixth (<code>6</code>, <code>m6</code>) – root position, four-part close voicing between G3 and C6.</li>
       </ul>
 
-      <h3>Inversion Difficulty (3 Levels)</h3>
+      <h3>Inversion Difficulty (6 Levels)</h3>
       <ul class="article-steps-list">
         <li><strong>Level 1 – Major Triad (3):</strong> Root position (<code>Bass: 1</code>), 1st inversion (<code>Bass: 3</code>), and 2nd inversion (<code>Bass: 5</code>).</li>
         <li><strong>Level 2 – Major &amp; Minor (3):</strong> All three triad positions mixed across bright Major and warm Minor chords.</li>
         <li><strong>Level 3 – 7th Chords (4):</strong> Four-note seventh chords (<code>7</code>, <code>maj7</code>, <code>m7</code>) introducing 3rd inversion with the 7th in the bass (<code>Bass: 7</code>).</li>
+        <li><strong>Level 4 – Major, Minor &amp; Diminished (3):</strong> Now including the diminished triad. Augmented is left out on purpose: its inversions sound like other augmented triads in root position.</li>
+        <li><strong>Level 5 – Four-part, close voicing:</strong> Bass plus three upper voices within an octave; the bass note is doubled.</li>
+        <li><strong>Level 6 – Four-part, open voicing:</strong> The upper voices spread over more than an octave – as in choral writing.</li>
+      </ul>
+
+      <h3>Chord Quality + Inversion Difficulty (4 Levels)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Level 1 – Triads:</strong> Major, minor and diminished in root position, 1st or 2nd inversion.</li>
+        <li><strong>Level 2 – Four-part triads:</strong> The same chords in close and open voicing.</li>
+        <li><strong>Level 3 – Seventh chords:</strong> <code>7</code>, <code>maj7</code>, <code>m7</code> and <code>ø7</code> including 3rd inversion.</li>
+        <li><strong>Level 4 – Triads &amp; sevenths:</strong> All seven chord qualities mixed, in close and open voicing.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -5112,6 +5128,20 @@ const CHORDS_ENCYCLOPEDIA_EN = [
     character: "Sunny, charming, nostalgic and cozy — like a warm vintage smile without the bite of a 7th. (Shares the exact same notes as Am7!)",
     usage: "Swing, classic Beatles endings (“She Loves You”), Hawaiian guitar, chanson and as a gentle alternative to maj7 on the tonic.",
     offsets: [0, 4, 7, 9],
+    bassMidi: 48
+  },
+  {
+    id: "m6",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Practical Color • 4-Note",
+    formula: "1 – ♭3 – 5 – 6",
+    name: "Minor 6th Chord (Cm6)",
+    notesC: "C · E♭ · G · A",
+    structure: "minor triad + major 6th (9 ST)",
+    character: "Bittersweet, elegant and a little mysterious: the major 6th brightens the minor sound, and a tritone sits between the minor 3rd and the 6th. (Shares the exact same notes as Aø7!)",
+    usage: "As a minor subdominant with added sixth before the dominant, as a minor tonic in jazz and bossa nova, and in film and crime scores.",
+    offsets: [0, 3, 7, 9],
     bassMidi: 48
   },
   {

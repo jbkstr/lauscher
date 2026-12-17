@@ -2379,7 +2379,7 @@ const CATEGORY_HELP_GUIDES_TR = {
     title: "Akor çalışması nasıl işler?",
     lead: "İster nota nota açılsın (çıkıcı veya inici arpejler) ister blok halinde çalınsın, akor renklerini anında tanıma becerisi kazan — ve çevrimlerde bas sesinde hangi akor notasının durduğunu yakala.",
     sections: `
-      <h3>4 alıştırma türü</h3>
+      <h3>5 alıştırma türü</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">
           <h5>Akor arpeji (çıkıcı ↗)</h5>
@@ -2397,21 +2397,37 @@ const CATEGORY_HELP_GUIDES_TR = {
           <h5>Akor çevrimleri</h5>
           <p>En alttaki bas sesinde hangi derecenin yer aldığını belirle: <code>Bas: 1</code> (kök durum), <code>Bas: 3</code> (1. çevrim), <code>Bas: 5</code> (2. çevrim) veya <code>Bas: 7</code> (3. çevrim). Bas kararlı bir orta bölgede tutulur; böylece mutlak perdeyi değil dizilim rengini duyarsın.</p>
         </div>
+        <div class="k-compare-box is-peach">
+          <h5>Akor türü + çevrim</h5>
+          <p>İkisini birden belirle: Akor türüne ve çevrime istediğin sırayla dokun – ikisi de seçilince değerlendirilir. 3. çevrimde üçlü akor gibi imkânsız eşleşmeler kilitlidir; bir hatadan sonra doğru kısım seçili kalır.</p>
+        </div>
       </div>
 
-      <h3>Zorluk – akor türleri (4 seviye)</h3>
+      <h3>Zorluk – akor türleri (5 seviye)</h3>
       <ul class="article-steps-list">
         <li><strong>Seviye 1 – Temel üçlüler:</strong> Dört temel üçlü akor: majör (<code>maj</code>), minör (<code>m</code>), eksik (<code>dim</code>) ve artık (<code>aug</code>).</li>
         <li><strong>Seviye 2 – Yedililer &amp; sus:</strong> Askılı dörtlü (<code>sus4</code>), dominant yedili (<code>7</code>), majör yedili (<code>maj7</code>) ve minör yedili (<code>m7</code>) eklenir.</li>
         <li><strong>Seviye 3 – Genişletilmiş yedililer:</strong> <code>sus2</code>, yarı eksik (<code>m7♭5</code>), tam eksik yedili (<code>°7</code>) ve minör-majör yedili (<code>m(maj7)</code>) eklenir.</li>
         <li><strong>Seviye 4 – Caz &amp; gerilimler:</strong> <code>maj9</code>, <code>7♭9</code> ve <code>7♯9</code> gibi caz uzantıları dahil 15 akor renginin tamamı.</li>
+        <li><strong>Seviye 5 – Sınav tarzı, dört sesli:</strong> Majör, minör, artık, <code>7</code>, <code>maj7</code>, <code>m7</code>, <code>°7</code> ile eklenmiş altılılı majör ve minör (<code>6</code>, <code>m6</code>) – kök durumda, G3 ile C6 arasında dar pozisyonda dört sesli.</li>
       </ul>
 
-      <h3>Zorluk – çevrimler (3 seviye)</h3>
+      <h3>Zorluk – çevrimler (6 seviye)</h3>
       <ul class="article-steps-list">
         <li><strong>Seviye 1 – Majör üçlü akor (3):</strong> Kök durum (<code>Bas: 1</code>), 1. çevrim (<code>Bas: 3</code>) ve 2. çevrim (<code>Bas: 5</code>).</li>
         <li><strong>Seviye 2 – Majör &amp; minör (3):</strong> Parlak majör ve derin minör üçlü akorlarda üç konum karışık.</li>
         <li><strong>Seviye 3 – Yedili akorlar (4):</strong> Dört sesli akorlar (<code>7</code>, <code>maj7</code>, <code>m7</code>) ile yedilinin basta olduğu 3. çevrim (<code>Bas: 7</code>) devreye girer.</li>
+        <li><strong>Seviye 4 – Majör, minör &amp; eksik (3):</strong> Artık eksik üçlü akor da var. Artık akor bilerek dışarıda: Çevrimleri, kök durumdaki başka artık akorlar gibi duyulur.</li>
+        <li><strong>Seviye 5 – Dört sesli, dar pozisyon:</strong> Bas ve bir oktav içinde üç üst ses; bas sesi katlanır.</li>
+        <li><strong>Seviye 6 – Dört sesli, geniş pozisyon:</strong> Üst sesler bir oktavdan geniş yayılır – koro yazısındaki gibi.</li>
+      </ul>
+
+      <h3>Zorluk – akor türü + çevrim (4 seviye)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Seviye 1 – Üçlü akorlar:</strong> Kök durum, 1. veya 2. çevrimde majör, minör ve eksik.</li>
+        <li><strong>Seviye 2 – Dört sesli üçlü akorlar:</strong> Aynı akorlar dar ve geniş pozisyonda.</li>
+        <li><strong>Seviye 3 – Yedili akorlar:</strong> 3. çevrim dahil <code>7</code>, <code>maj7</code>, <code>m7</code> ve <code>ø7</code>.</li>
+        <li><strong>Seviye 4 – Üçlü &amp; dörtlü akorlar:</strong> Yedi akor türünün hepsi karışık, dar ve geniş pozisyonda.</li>
       </ul>
 
       <div class="article-highlight-box">
@@ -5163,6 +5179,20 @@ const CHORDS_ENCYCLOPEDIA_TR = [
     character: "Güneşli, sevimli, nostaljik ve sıcak — 7’linin sürtünmesi olmadan. (Am7 ile birebir aynı notaları içerir!)",
     usage: "Swing, Beatles kapanışları (“She Loves You”), Hawaii gitarı ve tonikte maj7’ye yumuşak bir alternatif.",
     offsets: [0, 4, 7, 9],
+    bassMidi: 48
+  },
+  {
+    id: "m6",
+    family: "sus",
+    tagClass: "tag-sage",
+    badge: "Pratik Renk • 4 Ses",
+    formula: "1 – ♭3 – 5 – 6",
+    name: "Minör 6’lı Akor (Cm6)",
+    notesC: "C · E♭ · G · A (Do · Mi♭ · Sol · La)",
+    structure: "minör üçlü + büyük 6’lı (9 YT)",
+    character: "Buruk, zarif ve biraz gizemli: büyük 6’lı minör rengi aydınlatır, küçük 3’lü ile 6’lı arasında bir triton vardır. (Aø7 ile birebir aynı notaları içerir!)",
+    usage: "Dominanttan önce eklenmiş altılılı minör subdominant olarak, caz ve bossa novada minör tonik olarak, film ve polisiye müziklerinde.",
+    offsets: [0, 3, 7, 9],
     bassMidi: 48
   },
   {

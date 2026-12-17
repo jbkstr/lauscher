@@ -1169,7 +1169,7 @@ function recordAchievementEvent(event) {
       if (ACHIEVEMENT_INTERVAL_MODES.has(mode)) {
         if (addUniqueStatItem(stats.intervalModesSolved, mode, 8)) dirty = true;
       }
-      if (mode === "chord-inversions") {
+      if (mode === "chord-inversions" || mode === "chord-type-inversion") {
         stats.chordInversionsSolved = Math.min(100000, (Number(stats.chordInversionsSolved) || 0) + 1);
       }
       if (mode === "cadence" || mode === "cadence-minor") {
