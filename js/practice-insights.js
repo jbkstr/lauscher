@@ -102,7 +102,7 @@ function makeIntervalFocusConfig(mode) {
   return {
     mode,
     setting: "intervalDifficulty",
-    levels: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+    levels: [1, 2, 3, 4, 5, 6, 7, 8, 9, 11, 12, 13],
     pool: lvl => getIntervalPoolForLevel(lvl),
     label: key => getLocalizedIntervalDef(key)?.label
   };

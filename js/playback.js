@@ -240,6 +240,34 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
 const WRONG_COMPARE_STOP_OPTIONS = Object.freeze({ preserveStage: true });
 
 /**
+ * Spielt ein melodisches Intervall (Ton 1 → Ton 2) und optional danach denselben Zweiklang harmonisch.
+ * Alle verzögerten Schritte nutzen audioEngine.registerTimer mit playbackId-Prüfung,
+ * sodass ein Abbruch (stopPlayback) keine nachlaufenden Töne hinterlässt.
+ */
+function playMelodicIntervalPair(refNote, secondNote, options = {}) {
+  const bpm = options.bpm || state.activeBpm || 90;
+  const playHarmonicAfter = Boolean(options.playHarmonicAfter);
+  const expectedId = options.playbackId ?? audioEngine.playbackId;
+  const stepMode = options.stepMode || "cadence";
+  const timing = playHarmonicAfter
+    ? getMelodicThenHarmonicIntervalTiming(bpm)
+    : getMelodicIntervalTiming(bpm);
+  audioEngine.playStep([refNote], timing.note1DurSec, null, stepMode);
+  audioEngine.registerTimer(() => {
+    if (audioEngine.playbackId !== expectedId) return;
+    audioEngine.playStep([secondNote], timing.note2DurSec, null, stepMode);
+  }, timing.stepMs);
+  if (playHarmonicAfter) {
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== expectedId) return;
+      audioEngine.playStep([refNote, secondNote], timing.harmonicDurSec, null, "interval-harmonic");
+    }, timing.harmonicDelayMs);
+    return timing.cycleMs;
+  }
+  return timing.stepMs + Math.round(timing.note2DurSec * 1000) + 120;
+}
+
+/**
  * Hörpaar der Fehler-Karte (#btnDiagChosen / #btnDiagTarget): spielt nur die eigene Wahl („chosen“)
  * oder nur die gesuchte Lösung („target“). Nacheinander angetippt ergibt das den A/B-Vergleich.
  * Die Bühne zeigt dazu „Dein Tipp“ bzw. „Gesucht (?)“; die Lösung bleibt verdeckt.
@@ -314,13 +342,13 @@ function playWrongAnswerCompareSide(side) {
     const dirSign = ex.type === "interval-melodic-down" ? -1 : 1;
     const refNote = ex.targetItem.refNote || midiToNote(baseRootMidi);
     const secondNote = isChosen ? midiToNote(baseRootMidi + dirSign * def.semitones) : diag.target.targetNote;
-    const { stepMs, note1DurSec, note2DurSec } = getMelodicIntervalTiming(state.activeBpm);
     showIntervalVisual();
-    audioEngine.playStep([refNote], note1DurSec, null, "cadence");
-    audioEngine.registerTimer(() => {
-      if (audioEngine.playbackId !== cmpId) return;
-      audioEngine.playStep([secondNote], note2DurSec, null, "cadence");
-    }, stepMs);
+    playMelodicIntervalPair(refNote, secondNote, {
+      bpm: state.activeBpm,
+      playHarmonicAfter: Boolean(ex.playHarmonicAfter),
+      playbackId: cmpId,
+      stepMode: "cadence"
+    });
     return;
   }
   if (isChordQualityMode(ex.type)) {
@@ -2861,9 +2889,13 @@ function playSolfegeSequence(ctx) {
 
 function playIntervalMelodicSequence(ctx) {
   const { ex, currentId, keepPromptLooping } = ctx;
+  const playHarmonicAfter = Boolean(ex.playHarmonicAfter);
   function runMelodicIntervalLoopCycle() {
     if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
-    const { stepMs, note1DurSec, note2DurSec, cycleMs } = getMelodicIntervalTiming(state.activeBpm);
+    const timing = playHarmonicAfter
+      ? getMelodicThenHarmonicIntervalTiming(state.activeBpm)
+      : getMelodicIntervalTiming(state.activeBpm);
+    const { stepMs, note1DurSec, note2DurSec, cycleMs } = timing;
     const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
     const lookaheadMs = 85;
 
@@ -2907,6 +2939,34 @@ function playIntervalMelodicSequence(ctx) {
         }
       }, delay);
     });
+
+    if (playHarmonicAfter) {
+      const harmonicNotes = [ex.bars[0]?.notes?.[0], ex.bars[1]?.notes?.[0]].filter(Boolean);
+      const harmonicAudioTime = baseAudioTime + timing.harmonicDelayMs / 1000;
+
+      audioEngine.registerTimer(() => {
+        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+        if (harmonicNotes.length > 0) {
+          audioEngine.playStep(harmonicNotes, timing.harmonicDurSec, null, "interval-harmonic", {
+            atTime: harmonicAudioTime,
+            legato: false
+          });
+        }
+      }, Math.max(0, timing.harmonicDelayMs - lookaheadMs));
+
+      audioEngine.registerTimer(() => {
+        if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+        for (let i = 0; i < ex.bars.length; i++) {
+          document.getElementById(`barCard_${i}`)?.classList.add("bar-active");
+        }
+        setCentralStageMode("stage-target");
+        updateStageMascot("question");
+        document.getElementById("stageSubtext").textContent = tr("ZUSAMMENKLANG", "TOGETHER");
+        document.getElementById("stageMainText").textContent = "?";
+        document.getElementById("stageFunctionText").textContent =
+          tr("Beide Töne zusammen – welches Intervall ist es?", "Both notes together — which interval is it?");
+      }, timing.harmonicDelayMs);
+    }
 
     audioEngine.registerTimer(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;

@@ -1853,18 +1853,38 @@ function renderUI() {
     document.getElementById("inputPromptText").textContent = getMidiPlayInputPrompt(ex.type);
   } else if (ex.type === "interval-melodic") {
     barsGrid.classList.add("cols-2");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Tonfolge (2 Töne)", "2-Note Sequence");
-    if (targetBadgeEl) targetBadgeEl.textContent = isCustomIntervalEx ? `${getIntervalCustomBadgeLabel()} ▾` : tr("Ziel: Ton 2 ↗", "Target: Note 2 ↗");
+    if (moduleTitleEl) {
+      moduleTitleEl.textContent = ex.playHarmonicAfter
+        ? tr("Nacheinander + zusammen", "Melodic + harmonic")
+        : tr("Tonfolge (2 Töne)", "2-Note Sequence");
+    }
+    if (targetBadgeEl) {
+      targetBadgeEl.textContent = isCustomIntervalEx
+        ? `${getIntervalCustomBadgeLabel()} ▾`
+        : (ex.playHarmonicAfter ? tr("↗ dann zusammen", "↗ then together") : tr("Ziel: Ton 2 ↗", "Target: Note 2 ↗"));
+    }
     document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
       ? getIntervalPlainPromptText(ex.type)
-      : tr("Welches Intervall erklingt aufwärts?", "Which ascending interval do you hear?");
+      : (ex.playHarmonicAfter
+          ? tr("Welches Intervall erklingt aufwärts & zusammen?", "Which interval plays ascending & together?")
+          : tr("Welches Intervall erklingt aufwärts?", "Which ascending interval do you hear?"));
   } else if (ex.type === "interval-melodic-down") {
     barsGrid.classList.add("cols-2");
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("Tonfolge (2 Töne)", "2-Note Sequence");
-    if (targetBadgeEl) targetBadgeEl.textContent = isCustomIntervalEx ? `${getIntervalCustomBadgeLabel()} ▾` : tr("Ziel: Ton 2 ↘", "Target: Note 2 ↘");
+    if (moduleTitleEl) {
+      moduleTitleEl.textContent = ex.playHarmonicAfter
+        ? tr("Nacheinander + zusammen", "Melodic + harmonic")
+        : tr("Tonfolge (2 Töne)", "2-Note Sequence");
+    }
+    if (targetBadgeEl) {
+      targetBadgeEl.textContent = isCustomIntervalEx
+        ? `${getIntervalCustomBadgeLabel()} ▾`
+        : (ex.playHarmonicAfter ? tr("↘ dann zusammen", "↘ then together") : tr("Ziel: Ton 2 ↘", "Target: Note 2 ↘"));
+    }
     document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive())
       ? getIntervalPlainPromptText(ex.type)
-      : tr("Welches Intervall erklingt abwärts?", "Which descending interval do you hear?");
+      : (ex.playHarmonicAfter
+          ? tr("Welches Intervall erklingt abwärts & zusammen?", "Which interval plays descending & together?")
+          : tr("Welches Intervall erklingt abwärts?", "Which descending interval do you hear?"));
   } else if (ex.type === "interval-drone") {
     barsGrid.classList.add("cols-2");
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Fläche + Intervall", "Pad + Interval");

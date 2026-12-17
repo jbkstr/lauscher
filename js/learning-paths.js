@@ -346,7 +346,8 @@ function getLearningPathSteps(path) {
  */
 const LEARNING_PATH_STEP_OPTION_KEYS = Object.freeze([
   "melodyStyle", "melodyKeyMode", "melodyOctaveMode", "notationKeyMode",
-  "cadencePos", "keyMode", "rhythmTapReadMode", "singIntervalDirection"
+  "cadencePos", "keyMode", "rhythmTapReadMode", "singIntervalDirection",
+  "intervalMelodicThenHarmonic"
 ]);
 
 /** Bereinigte Übungs-Konfiguration eines Schritts (Modus, Stufe, erlaubte Optionen) – Grundlage für Start & Schlüssel */
@@ -374,6 +375,9 @@ function getLearningPathStepSettings(step) {
     s.melodyOctaveMode = cfg.melodyOctaveMode || "single";
     s.melodyStyle = cfg.melodyStyle || "steady";
   }
+  if (step.mode === "interval-melodic" || step.mode === "interval-melodic-down") {
+    s.intervalMelodicThenHarmonic = Boolean(cfg.intervalMelodicThenHarmonic);
+  }
   if (typeof isNotationMode === "function" && isNotationMode(step.mode)) s.notationKeyMode = cfg.notationKeyMode || "none";
   return s;
 }
@@ -391,6 +395,7 @@ function getLearningPathStepOptionLabel(step) {
   }
   if (cfg.cadencePos === "random") parts.push(tr("Zufälliger Takt", "Random bar"));
   if (cfg.rhythmTapReadMode) parts.push(tr("Vom Blatt", "Sight-tap"));
+  if (cfg.intervalMelodicThenHarmonic) parts.push(tr("Nacheinander + zusammen", "Melodic + harmonic"));
   return parts.join(" · ");
 }
 

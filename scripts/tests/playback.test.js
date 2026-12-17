@@ -62,6 +62,154 @@ module.exports = (t) => {
 
   t.suite("playback");
 
+  t.test("Intervalle: erst nacheinander, dann zusammen (Timing, Abbruch, Fehlervergleich, Prüfung)", async (ctx) => {
+    const { state, timers, engine, spy } = setup(ctx);
+
+    for (const mode of ["interval-melodic", "interval-melodic-down"]) {
+      state.setMode(mode);
+      state.setIntervalDifficulty(13);
+      state.settings.intervalMelodicThenHarmonic = true;
+      state.settings.bpm = 120;
+      state.activeBpm = 120;
+      sb.generateExercise();
+      const ex = state.currentExercise;
+      assert.equal(ex.playHarmonicAfter, true);
+
+      const t120 = sb.getMelodicThenHarmonicIntervalTiming(120);
+      const t75 = sb.getMelodicThenHarmonicIntervalTiming(75);
+      assert.ok(t75.stepMs > t120.stepMs && t75.harmonicDelayMs > t120.harmonicDelayMs, "Timing muss tempoabhängig sein");
+      assert.ok(t120.harmonicDelayMs > t120.stepMs + Math.round(t120.note2DurSec * 1000), "Pause vor dem Zusammenklang erwartet");
+
+      // 1. Reguläre Wiedergabe: Ton 1 -> Ton 2 -> identischer Zweiklang harmonisch
+      spy.reset();
+      await sb.playSequence();
+      timers.runAll({ maxMs: 20000 });
+      const steps = spy.soundCalls().filter(c => c.name === "playStep");
+      assert.equal(steps.length, 3, `${mode}: genau 3 Klangschritte erwartet`);
+      assert.deepEqual([...steps[0].args[0]], [ex.targetItem.refNote]);
+      assert.deepEqual([...steps[1].args[0]], [ex.targetItem.targetNote]);
+      assert.deepEqual([...steps[2].args[0]], [ex.targetItem.refNote, ex.targetItem.targetNote]);
+      assert.equal(steps[0].args[3], "interval");
+      assert.equal(steps[1].args[3], "interval");
+      assert.equal(steps[2].args[3], "interval-harmonic");
+      const at0 = steps[0].args[4].atTime;
+      const at1 = steps[1].args[4].atTime;
+      const at2 = steps[2].args[4].atTime;
+      assert.ok(Math.abs((at1 - at0) - t120.stepMs / 1000) < 0.005);
+      assert.ok(Math.abs((at2 - at0) - t120.harmonicDelayMs / 1000) < 0.005);
+      assert.equal(state.isPlaying, false);
+
+      // 2. Abbruch zwischen Ton 2 und Zusammenklang: keine nachlaufenden Töne
+      spy.reset();
+      await sb.playSequence();
+      timers.advance(t120.stepMs + 50);
+      const beforeStop = spy.soundCalls().filter(c => c.name === "playStep").length;
+      assert.equal(beforeStop, 2);
+      sb.stopPlayback();
+      assert.equal(engine.activeTimers.length, 0);
+      spy.reset();
+      timers.advance(20000);
+      assert.deepEqual(spy.soundCalls().map(c => c.name), [], `${mode}: keine nachlaufenden Töne nach Abbruch`);
+
+      // 3. Fehlervergleich: beide Seiten spielen erst nacheinander, dann zusammen
+      const wrongKey = ex.choices.find(k => k !== ex.targetItem.key);
+      sb.handleAnswer(wrongKey, null);
+      spy.reset();
+      sb.playWrongAnswerCompareSide("chosen");
+      timers.runAll({ maxMs: 20000 });
+      const cmpSteps = spy.soundCalls().filter(c => c.name === "playStep");
+      assert.equal(cmpSteps.length, 3, `${mode}: Fehlervergleich muss 3 Schritte spielen`);
+      assert.equal(cmpSteps[2].args[3], "interval-harmonic");
+      assert.deepEqual([...cmpSteps[2].args[0]], [cmpSteps[0].args[0][0], cmpSteps[1].args[0][0]]);
+
+      // Abbruch im Fehlervergleich
+      spy.reset();
+      sb.playWrongAnswerCompareSide("target");
+      timers.advance(50);
+      sb.stopPlayback();
+      spy.reset();
+      timers.advance(20000);
+      assert.deepEqual(spy.soundCalls().map(c => c.name), []);
+    }
+
+    // Standard-Vorspielart (aus) bleibt unverändert bei 2 Schritten
+    state.setMode("interval-melodic");
+    state.setIntervalDifficulty(11);
+    state.settings.intervalMelodicThenHarmonic = false;
+    sb.generateExercise();
+    spy.reset();
+    await sb.playSequence();
+    timers.runAll({ maxMs: 20000 });
+    assert.equal(spy.soundCalls().filter(c => c.name === "playStep").length, 2);
+
+    // Nur-Hören-Modus wartet volle Dauer inkl. Zusammenklang ab
+    state.settings.intervalMelodicThenHarmonic = true;
+    sb.generateExercise();
+    spy.reset();
+    sb.setListenOnlyMode(true);
+    for (let i = 0; i < 8; i++) await Promise.resolve();
+    const tNow = sb.getMelodicThenHarmonicIntervalTiming(state.activeBpm);
+    timers.advance(tNow.harmonicDelayMs - 50);
+    assert.equal(state.listenOnly.phase, "playing", "Nur-Hören darf vor dem Zusammenklang nicht in die Denkphase wechseln");
+    timers.advance(tNow.cycleMs - tNow.harmonicDelayMs + 100);
+    assert.equal(state.listenOnly.phase, "think", "Nach dem Zusammenklang wechselt Nur-Hören in die Denkphase");
+    assert.equal(spy.soundCalls().filter(c => c.name === "playStep").length, 3, "Nur-Hören muss alle 3 Klangschritte abspielen");
+    sb.setListenOnlyMode(false);
+
+    // Prüfungsmodus: bestehende Vorlage bleibt unverändert und stellt Nutzereinstellung wieder her
+    state.settings.intervalMelodicThenHarmonic = true;
+    const preset5 = getLex("EXAM_CATEGORY_LEVELS").interval.presets.find(p => p.id === "interval_range_5th");
+    sb.startCategoryExam("interval", preset5.id);
+    assert.equal(state.settings.intervalMelodicThenHarmonic, false, "Bestehende Prüfungsvorlage bleibt standardmäßig ohne Kombi-Vorspiel");
+    assert.equal(state.currentExercise.playHarmonicAfter, false);
+    // Wiedergabebegrenzung im Prüfungsmodus auch bei kombinierter Vorspielart: 1 Durchlauf = 3 Schritte, zählt als 1 Wiedergabe
+    state.settings.mode = "interval-melodic";
+    state.settings.intervalMelodicThenHarmonic = true;
+    sb.generateExercise();
+    state.exam.currentPromptPlayedOnce = false;
+    state.exam.currentReplaysUsed = 0;
+    state.exam.maxReplays = 1;
+    spy.reset();
+    await sb.playSequence({ examAutoStart: true });
+    timers.runAll({ maxMs: 20000 });
+    assert.equal(spy.soundCalls().filter(c => c.name === "playStep").length, 3);
+    assert.equal(state.exam.currentPromptPlayedOnce, true);
+    assert.equal(state.exam.currentReplaysUsed, 0);
+    // 1. Replay erlaubt
+    spy.reset();
+    await sb.playSequence();
+    timers.runAll({ maxMs: 20000 });
+    assert.equal(spy.soundCalls().filter(c => c.name === "playStep").length, 3);
+    assert.equal(state.exam.currentReplaysUsed, 1);
+    // 2. Replay blockiert
+    spy.reset();
+    await sb.playSequence();
+    timers.runAll({ maxMs: 20000 });
+    assert.equal(spy.soundCalls().filter(c => c.name === "playStep").length, 0);
+    sb.cleanupActiveExamState();
+    assert.equal(state.settings.intervalMelodicThenHarmonic, true, "Nutzereinstellung nach Prüfung wiederhergestellt");
+
+    // Prüfungs-Rückschau spielt kombinierte Snapshots komplett ab
+    const comboSnap = {
+      type: "interval-melodic",
+      rootMidi: 60,
+      directionSign: 1,
+      playHarmonicAfter: true,
+      refNote: "C4",
+      targetNote: "G4",
+      activeBpm: 100,
+      targetKey: "P5",
+      chosenKey: "P4"
+    };
+    spy.reset();
+    sb.playSingleExamReviewSnapshot(comboSnap, "target");
+    timers.runAll({ maxMs: 20000 });
+    const revSteps = spy.soundCalls().filter(c => c.name === "playStep");
+    assert.equal(revSteps.length, 3);
+    assert.deepEqual([...revSteps[2].args[0]], ["C4", "G4"]);
+    assert.equal(revSteps[2].args[3], "interval-harmonic");
+  });
+
   t.test("6/8-Melodie: zwei Hauptpulse, drei Achtel je Puls, alle Töne bis zum Schluss", async ctx => {
     const { state, timers, spy } = setup(ctx);
     setModeLevel(state, "melody", "long-minor");

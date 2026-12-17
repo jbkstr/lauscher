@@ -804,6 +804,7 @@ function applyExamLevelSettings(preset, targetMode, overrideDifficulty = null) {
   if (!state?.settings || !preset) return;
   state.settings.mode = targetMode;
   state.settings.rhythmTapReadMode = false;
+  state.settings.intervalMelodicThenHarmonic = false;
   Object.assign(state.settings, preset.apply || {});
   if (Number.isInteger(overrideDifficulty)) {
     if (targetMode === "solfege") {
@@ -1310,6 +1311,7 @@ function buildExamChoiceSnapshot(ex, chosenKey) {
       type: type,
       rootMidi: ex.effectiveRootMidi ?? ex.targetItem?.rootMidi ?? 60,
       directionSign: ex.isMelodicDown ? -1 : 1,
+      playHarmonicAfter: Boolean(ex.playHarmonicAfter),
       refNote: ex.targetItem?.refNote || midiToNote(ex.effectiveRootMidi || 60),
       targetNote: ex.targetItem?.targetNote || ex.targetItem?.notes?.[1] || midiToNote(67),
       padNotes: Array.isArray(ex.padNotes) ? [...ex.padNotes] : undefined,
@@ -3164,13 +3166,12 @@ function playSingleExamReviewSnapshot(snap, side) {
     const targetMidi = rootMidi + (snap.directionSign || 1) * semi;
     const secondNote = (side !== "chosen" && snap.targetNote) ? snap.targetNote : midiToNote(targetMidi);
     const refNote = snap.refNote || midiToNote(rootMidi);
-    const { stepMs, note1DurSec, note2DurSec } = getMelodicIntervalTiming(snap.activeBpm || 90);
-    audioEngine.playStep([refNote], note1DurSec, null, "cadence");
-    audioEngine.registerTimer(() => {
-      if (audioEngine.playbackId !== currentId) return;
-      audioEngine.playStep([secondNote], note2DurSec, null, "cadence");
-    }, stepMs);
-    return stepMs + Math.round(note2DurSec * 1000) + 120;
+    return playMelodicIntervalPair(refNote, secondNote, {
+      bpm: snap.activeBpm || 90,
+      playHarmonicAfter: Boolean(snap.playHarmonicAfter),
+      playbackId: currentId,
+      stepMode: "cadence"
+    });
   }
 
   if (type === "chord-inversions") {

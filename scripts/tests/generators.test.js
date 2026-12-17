@@ -97,6 +97,107 @@ module.exports = (t) => {
 
   t.suite("generators");
 
+  t.test("Intervall-Umfänge (Stufen 11–13): Pools, Generatoren, Fortschrittsschlüssel und Persistenz", (ctx) => {
+    const state = ctx.resetAppState();
+    const rangePools = getLex("INTERVAL_RANGE_LEVEL_POOLS");
+    const examPresets = getLex("EXAM_CATEGORY_LEVELS").interval.presets;
+    const expectedMap = [
+      [11, "interval_range_5th"],
+      [12, "interval_range_octave"],
+      [13, "interval_range_tritone"]
+    ];
+    for (const [lvl, presetId] of expectedMap) {
+      const preset = examPresets.find(p => p.id === presetId);
+      assert.ok(preset, `Prüfungsvorlage ${presetId} fehlt`);
+      assert.deepEqual([...sb.getIntervalPoolForLevel(lvl)], [...preset.fixedIntervalPool], `Stufe ${lvl} muss exakt ${presetId} entsprechen`);
+      assert.deepEqual([...rangePools[lvl]], [...preset.fixedIntervalPool]);
+    }
+
+    // Stufen 1–10 bleiben unverändert (inkl. eigener Auswahl auf 10)
+    assert.deepEqual([...sb.getIntervalPoolForLevel(1)], ["P1", "M3", "P5", "P8"]);
+    assert.deepEqual([...sb.getIntervalPoolForLevel(2)], ["P1", "M2", "M3", "P4"]);
+    assert.deepEqual([...sb.getIntervalPoolForLevel(3)], ["P5", "M6", "M7", "P8"]);
+    assert.deepEqual([...sb.getIntervalPoolForLevel(4)], ["P1", "M2", "M3", "P4", "P5", "M6", "M7", "P8"]);
+    assert.deepEqual([...sb.getIntervalPoolForLevel(5)], [...sb.getStandardIntervalKeys()]);
+    assert.deepEqual([...sb.getIntervalPoolForLevel(6)], ["P1", "m3", "P5", "P8"]);
+    assert.deepEqual([...sb.getIntervalPoolForLevel(7)], ["P1", "M2", "m3", "P4"]);
+    assert.deepEqual([...sb.getIntervalPoolForLevel(8)], ["P5", "m6", "m7", "P8"]);
+    assert.deepEqual([...sb.getIntervalPoolForLevel(9)], ["P1", "M2", "m3", "P4", "P5", "m6", "m7", "P8"]);
+    state.settings.intervalCustomPool = ["m2", "M7"];
+    assert.deepEqual([...sb.getIntervalPoolForLevel(10)], ["m2", "M7"]);
+    // Eigene Auswahl darf Stufen 11–13 nicht beeinflussen
+    assert.deepEqual([...sb.getIntervalPoolForLevel(11)], [...rangePools[11]]);
+
+    // Alle betroffenen Modi × Stufen 11–13: Generator, Fortschrittsschlüssel, Entdecker-Sperre
+    const modes = ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"];
+    for (const mode of modes) {
+      const spec = getLex("EXERCISE_MODE_REGISTRY")[mode];
+      assert.ok([11, 12, 13].every(l => spec.levels.includes(l)), `${mode}: Stufen 11–13 in Registry erwartet`);
+      for (const lvl of [11, 12, 13]) {
+        state.setMode(mode);
+        state.setIntervalDifficulty(lvl);
+        state.settings.intervalMelodicThenHarmonic = true;
+        const ex = generate(`${mode}:${lvl}`);
+        assert.deepEqual([...ex.choices], [...rangePools[lvl]]);
+        assert.ok(rangePools[lvl].includes(ex.targetItem.key));
+        const expectedSign = mode === "interval-melodic-down" ? -1 : 1;
+        assert.equal(ex.targetItem.directionSign, expectedSign);
+        assert.equal(ex.targetMidi, ex.effectiveRootMidi + expectedSign * ex.targetItem.semitones);
+        assert.equal(ex.playHarmonicAfter, mode === "interval-melodic" || mode === "interval-melodic-down");
+        // Fortschrittsschlüssel Knopf === Settings
+        const btnKey = sb.getExerciseNodeKey({ dataset: { launchInt: mode, intLvl: String(lvl) } });
+        const settingsKey = sb.getPracticeNodeKeyFromSettings(state.settings);
+        assert.equal(btnKey, `${mode}:${lvl}`);
+        assert.equal(settingsKey, btnKey);
+        assert.equal(sb.isExplorerCategoryNodeAllowed({ dataset: { launchInt: mode, intLvl: String(lvl) } }, "interval"), false);
+      }
+    }
+
+    // Entdecker-Modus deaktiviert die kombinierte Vorspielart
+    state.settings.explorerMode = true;
+    state.setMode("interval-melodic");
+    state.setIntervalDifficulty(1);
+    state.settings.intervalMelodicThenHarmonic = true;
+    assert.equal(generate("explorer-melodic").playHarmonicAfter, false);
+    state.settings.explorerMode = false;
+
+    // Speichern & Wiederherstellen (Übungsstand, Mix-Config, Hausaufgaben-Link)
+    state.setMode("interval-melodic-down");
+    state.setIntervalDifficulty(13);
+    state.settings.intervalMelodicThenHarmonic = true;
+    sb.rememberPracticeProgress();
+    const savedPractice = { ...state.profile.practice };
+    assert.equal(savedPractice.intervalDifficulty, 13);
+    assert.equal(savedPractice.intervalMelodicThenHarmonic, true);
+
+    state.setMode("cadence");
+    state.setIntervalDifficulty(1);
+    state.settings.intervalMelodicThenHarmonic = false;
+    sb.applyPracticeProgressToSettings(savedPractice, { resetMissing: true });
+    assert.equal(state.settings.mode, "interval-melodic-down");
+    assert.equal(state.settings.intervalDifficulty, 13);
+    assert.equal(state.settings.intervalMelodicThenHarmonic, true);
+
+    const hwHash = sb.encodeHomeworkHash({ mode: "interval-melodic", level: 12, intervalMelodicThenHarmonic: true });
+    const hwParsed = sb.parseHomeworkHash(hwHash);
+    assert.equal(hwParsed.mode, "interval-melodic");
+    assert.equal(hwParsed.level, 12);
+    assert.equal(hwParsed.intervalMelodicThenHarmonic, true);
+
+    state.settings.intervalMelodicThenHarmonic = false;
+    sb.applyFullExerciseConfigToState(hwParsed);
+    assert.equal(state.settings.mode, "interval-melodic");
+    assert.equal(state.settings.intervalDifficulty, 12);
+    assert.equal(state.settings.intervalMelodicThenHarmonic, true);
+
+    // Fokus-Drill bleibt für bestehende Paare kompatibel und unterstützt Stufen 11–13
+    state.setMode("interval-melodic");
+    state.setIntervalDifficulty(1);
+    assert.equal(sb.getFocusDrillLevel("interval-melodic", ["M6", "m6"]), 5);
+    state.setIntervalDifficulty(12);
+    assert.equal(sb.getFocusDrillLevel("interval-melodic", ["M6", "m6"]), 12);
+  });
+
   t.test("Lange Melodien: vollständige Takte, Dreiklangssprünge und oktavunabhängige Eingabe", (ctx) => {
     const state = ctx.resetAppState();
     const templates = getLex("MELODY_PHRASE_TEMPLATES").filter(t => t.longPhrase);

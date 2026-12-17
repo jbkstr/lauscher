@@ -12686,5 +12686,186 @@ registerColocatedPhrases({
   "Stark gespielt! Aktiv am Instrument verankerst du Gehör und Griffbild gleichzeitig.": {
     fr: "Bravo ! Jouer activement ancre à la fois l’oreille et les doigts.", es: "¡Muy bien tocado! Practicar activamente fija oído y dedos a la vez.", it: "Ottimo! Suonare attivamente fissa insieme orecchio e diteggiatura.", pl: "Świetnie zagrane! Aktywna gra utrwala jednocześnie słuch i układ palców.",
     uk: "Чудово зіграно! Активна гра закріплює одночасно слух і відчуття клавіш.", ur: "شاندار بجایا! خود بجانے سے کان اور انگلیاں ایک ساتھ مضبوط ہوتے ہیں۔", tr: "Harika çaldın! Aktif çalma hem kulağı hem de parmak hafızasını birlikte güçlendirir.", ar: "عزف رائع! العزف التفاعلي يرسّخ الأذن واليدين معًا في آنٍ واحد."
+  },
+  // B4: Prüfungsnahe Intervall-Umfänge & Vorspielart „erst nacheinander, dann zusammen“
+  "12 Stufen • Dur, Moll, Umfang & Chromatisch": {
+    fr: "12 niveaux • Majeur, mineur, étendue & chromatique",
+    es: "12 niveles • Mayor, menor, ámbito y cromático",
+    it: "12 livelli • Maggiore, minore, ambito e cromatico",
+    pl: "12 poziomów • Dur, moll, zakres i chromatyczne",
+    tr: "12 seviye • Majör, minör, kapsam ve kromatik",
+    uk: "12 рівнів • Мажор, мінор, обсяг і хроматика",
+    ur: "12 درجے • میجر، مائنر، دائرہ اور کرومیٹک",
+    ar: "12 مستوى • كبير وصغير ومدى وكروماتي"
+  },
+  "Feste Intervallmengen ohne Prime – genau wie in den Umfangs-Prüfungen": {
+    fr: "Ensembles d’intervalles fixes sans unisson – identiques aux examens par étendue",
+    es: "Conjuntos fijos de intervalos sin unísono: iguales que en los exámenes por ámbito",
+    it: "Gruppi fissi di intervalli senza unisono: identici agli esami per ambito",
+    pl: "Stałe zestawy interwałów bez prymy – dokładnie jak w egzaminach według zakresu",
+    tr: "Unisonsuz sabit aralık kümeleri – kapsam sınavlarındakiyle aynı",
+    uk: "Фіксовані набори інтервалів без прими — точно як в іспитах за обсягом",
+    ur: "بغیر یکسانی کے مقررہ وقفوں کے مجموعے — بالکل دائرہ امتحانات جیسے",
+    ar: "مجموعات فواصل ثابتة دون النغمة المماثلة — مطابقة لاختبارات المدى"
+  },
+  "Umfang 1: Bis zur Quinte": {
+    fr: "Étendue 1 : Jusqu’à la quinte",
+    es: "Ámbito 1: Hasta la quinta",
+    it: "Ambito 1: Fino alla quinta",
+    pl: "Zakres 1: Do kwinty",
+    tr: "Kapsam 1: Beşliye kadar",
+    uk: "Обсяг 1: До квінти",
+    ur: "دائرہ 1: پنجم تک",
+    ar: "المدى 1: حتى الخامسة"
+  },
+  "Umfang 2: Bis zur Oktave": {
+    fr: "Étendue 2 : Jusqu’à l’octave",
+    es: "Ámbito 2: Hasta la octava",
+    it: "Ambito 2: Fino all’ottava",
+    pl: "Zakres 2: Do oktawy",
+    tr: "Kapsam 2: Sekizliye kadar",
+    uk: "Обсяг 2: До октави",
+    ur: "دائرہ 2: آکٹیو تک",
+    ar: "المدى 2: حتى الأوكتاف"
+  },
+  "Umfang 3: Bis zur Oktave + Tritonus": {
+    fr: "Étendue 3 : Jusqu’à l’octave + triton",
+    es: "Ámbito 3: Hasta la octava + tritono",
+    it: "Ambito 3: Fino all’ottava + tritono",
+    pl: "Zakres 3: Do oktawy + tryton",
+    tr: "Kapsam 3: Sekizliye kadar + triton",
+    uk: "Обсяг 3: До октави + тритон",
+    ur: "دائرہ 3: آکٹیو تک + ٹرائٹون",
+    ar: "المدى 3: حتى الأوكتاف + التريتون"
+  },
+  "kl. Sekunde bis reine Quinte (6 Intervalle)": {
+    fr: "Seconde min. à quinte juste (6 intervalles)",
+    es: "2.ª menor a 5.ª justa (6 intervalos)",
+    it: "2ª minore fino a 5ª giusta (6 intervalli)",
+    pl: "Sekunda mała do kwinty czystej (6 interwałów)",
+    tr: "Küçük ikiliden tam beşliye (6 aralık)",
+    uk: "Мала секунда — чиста квінта (6 інтервалів)",
+    ur: "چھوٹی سیکنڈ سے خالص پنجم تک (6 وقفے)",
+    ar: "من الثانية الصغيرة إلى الخامسة التامة (6 فواصل)"
+  },
+  "kl. Sekunde bis Oktave ohne Tritonus (11 Intervalle)": {
+    fr: "Seconde min. à octave sans triton (11 intervalles)",
+    es: "2.ª menor a octava sin tritono (11 intervalos)",
+    it: "2ª minore fino all’ottava senza tritono (11 intervalli)",
+    pl: "Sekunda mała do oktawy bez trytonu (11 interwałów)",
+    tr: "Küçük ikiliden sekizliye, tritonsuz (11 aralık)",
+    uk: "Мала секунда — октава без тритона (11 інтервалів)",
+    ur: "چھوٹی سیکنڈ سے آکٹیو تک بغیر ٹرائٹون (11 وقفے)",
+    ar: "من الثانية الصغيرة إلى الأوكتاف دون التريتون (11 فاصلة)"
+  },
+  "kl. Sekunde bis Oktave inkl. Tritonus (12 Intervalle)": {
+    fr: "Seconde min. à octave avec triton (12 intervalles)",
+    es: "2.ª menor a octava con tritono (12 intervalos)",
+    it: "2ª minore fino all’ottava con tritono (12 intervalli)",
+    pl: "Sekunda mała do oktawy z trytonem (12 interwałów)",
+    tr: "Küçük ikiliden sekizliye, triton dahil (12 aralık)",
+    uk: "Мала секунда — октава з тритоном (12 інтервалів)",
+    ur: "چھوٹی سیکنڈ سے آکٹیو تک بشمول ٹرائٹون (12 وقفے)",
+    ar: "من الثانية الصغيرة إلى الأوكتاف مع التريتون (12 فاصلة)"
+  },
+  "Erst nacheinander, dann zusammen vorspielen": {
+    fr: "Jouer d’abord mélodiquement, puis ensemble",
+    es: "Reproducir primero melódico y luego juntos",
+    it: "Suona prima melodico e poi insieme",
+    pl: "Graj najpierw po kolei, potem jednocześnie",
+    tr: "Önce sırayla, sonra birlikte çal",
+    uk: "Грати спершу по черзі, потім разом",
+    ur: "پہلے ایک کے بعد ایک، پھر ایک ساتھ بجائیں",
+    ar: "عزف النغمتين متتابعتين أولًا، ثم معًا"
+  },
+  "Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen": {
+    fr: "Ascendant & descendant : d’abord mélodiquement, puis ensemble",
+    es: "Ascendente y descendente: primero melódico y luego juntos",
+    it: "Ascendente e discendente: prima melodico e poi insieme",
+    pl: "W górę i w dół: najpierw po kolei, potem jednocześnie",
+    tr: "Çıkıcı ve inici: önce sırayla, sonra birlikte çal",
+    uk: "Угору та вниз: спершу по черзі, потім разом",
+    ur: "اوپر اور نیچے: پہلے باری باری، پھر ایک ساتھ بجائیں",
+    ar: "صعودًا وهبوطًا: عزف متتابع أولًا ثم معًا"
+  },
+  "Nacheinander + zusammen": {
+    fr: "Mélodique + ensemble",
+    es: "Melódico + juntos",
+    it: "Melodico + insieme",
+    pl: "Po kolei + razem",
+    tr: "Sırayla + birlikte",
+    uk: "По черзі + разом",
+    ur: "باری باری + ایک ساتھ",
+    ar: "متتابع + معًا"
+  },
+  "zusammen": {
+    fr: "ensemble",
+    es: "juntos",
+    it: "insieme",
+    pl: "razem",
+    tr: "birlikte",
+    uk: "разом",
+    ur: "ایک ساتھ",
+    ar: "معًا"
+  },
+  "↗ dann zusammen": {
+    fr: "↗ puis ensemble",
+    es: "↗ luego juntos",
+    it: "↗ poi insieme",
+    pl: "↗ potem razem",
+    tr: "↗ sonra birlikte",
+    uk: "↗ потім разом",
+    ur: "↗ پھر ایک ساتھ",
+    ar: "↗ ثم معًا"
+  },
+  "↘ dann zusammen": {
+    fr: "↘ puis ensemble",
+    es: "↘ luego juntos",
+    it: "↘ poi insieme",
+    pl: "↘ potem razem",
+    tr: "↘ sonra birlikte",
+    uk: "↘ потім разом",
+    ur: "↘ پھر ایک ساتھ",
+    ar: "↘ ثم معًا"
+  },
+  "Welches Intervall erklingt aufwärts & zusammen?": {
+    fr: "Quel intervalle joue en montant puis ensemble ?",
+    es: "¿Qué intervalo suena ascendente y luego junto?",
+    it: "Quale intervallo suona salendo e poi insieme?",
+    pl: "Jaki interwał brzmi w górę i jednocześnie?",
+    tr: "Hangi aralık önce çıkıcı, sonra birlikte çalıyor?",
+    uk: "Який інтервал звучить угору, а потім разом?",
+    ur: "کون سا وقفہ پہلے اوپر اور پھر ایک ساتھ بج رہا ہے؟",
+    ar: "ما الفاصلة التي تُعزف صعودًا ثم معًا؟"
+  },
+  "Welches Intervall erklingt abwärts & zusammen?": {
+    fr: "Quel intervalle joue en descendant puis ensemble ?",
+    es: "¿Qué intervalo suena descendente y luego junto?",
+    it: "Quale intervallo suona scendendo e poi insieme?",
+    pl: "Jaki interwał brzmi w dół i jednocześnie?",
+    tr: "Hangi aralık önce inici, sonra birlikte çalıyor?",
+    uk: "Який інтервал звучить вниз, а потім разом?",
+    ur: "کون سا وقفہ پہلے نیچے اور پھر ایک ساتھ بج رہا ہے؟",
+    ar: "ما الفاصلة التي تُعزف هبوطًا ثم معًا؟"
+  },
+  "ZUSAMMENKLANG": {
+    fr: "ENSEMBLE",
+    es: "JUNTOS",
+    it: "INSIEME",
+    pl: "RAZEM",
+    tr: "BİRLİKTE",
+    uk: "РАЗОМ",
+    ur: "ایک ساتھ",
+    ar: "معًا"
+  },
+  "Beide Töne zusammen – welches Intervall ist es?": {
+    fr: "Les deux notes ensemble – quel intervalle est-ce ?",
+    es: "Ambas notas juntas: ¿qué intervalo es?",
+    it: "Entrambe le note insieme: che intervallo è?",
+    pl: "Oba dźwięki razem – jaki to interwał?",
+    tr: "İki ses birlikte – bu hangi aralık?",
+    uk: "Обидва звуки разом — який це інтервал?",
+    ur: "دونوں سُر ایک ساتھ — یہ کون سا وقفہ ہے؟",
+    ar: "النغمتان معًا — ما هذه الفاصلة؟"
   }
 });

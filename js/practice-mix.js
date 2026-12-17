@@ -81,6 +81,9 @@ function applyFullExerciseConfigToState(cfg) {
     state.setMode(mode);
   }
 
+  if (mode === "interval-melodic" || mode === "interval-melodic-down" || mode === "interval-custom") {
+    state.settings.intervalMelodicThenHarmonic = Boolean(clean.intervalMelodicThenHarmonic);
+  }
   if (mode === "cadence" || mode === "cadence-minor") {
     state.settings.cadencePos = clean.cadencePos === "random" ? "random" : "last";
     state.settings.keyMode = clean.keyMode || "fixed";

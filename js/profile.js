@@ -134,7 +134,10 @@ function getLevelDisplayForMix(mode, level) {
       7: `${tr("Moll", "Minor")} 2 (${tr("Moll 1–4", "Minor 1–4")})`,
       8: `${tr("Moll", "Minor")} 3 (${tr("Moll 5–8", "Minor 5–8")})`,
       9: `${tr("Moll", "Minor")} 4 (${tr("Moll-Tonleiter", "Minor Scale")})`,
-      10: tr("Eigene Tonart & Modus", "Custom Key & Mode")
+      10: tr("Eigene Tonart & Modus", "Custom Key & Mode"),
+      11: tr("Bis zur Quinte", "Up to the fifth"),
+      12: tr("Bis zur Oktave", "Up to the octave"),
+      13: tr("Bis zur Oktave mit Tritonus", "Up to the octave with tritone")
     };
     if (intMixLabels[intLvl]) return intMixLabels[intLvl];
   }

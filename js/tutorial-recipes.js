@@ -402,6 +402,7 @@ function buildCuratedIntervalDemoExercise(baseEx) {
     targetPreferFlat,
     isMelodic,
     isMelodicDown,
+    playHarmonicAfter: Boolean(isMelodic && baseEx?.playHarmonicAfter),
     isDrone,
     padNotes,
     keyName: `${tr("Ausgangston", "Root")} ${refDisplayNote.replace(/[0-9]/g, "")}`,
@@ -764,7 +765,11 @@ const TUTORIAL_RECIPES = {
           audioEngine.playDroneIntervalCue(ex.padNotes, [ex.targetItem.targetNote], { delayMs: 260, padDurSec: 1.25, pianoDurSec: 0.95 });
         } else if (Array.isArray(ex.bars) && ex.bars.length >= 2) {
           audioEngine.playStep(ex.bars[0].notes, 0.5, null, "interval");
-          scheduleTutorialTimer(() => audioEngine.playStep(ex.bars[1].notes, 0.95, null, "interval"), 460);
+          scheduleTutorialTimer(() => audioEngine.playStep(ex.bars[1].notes, 0.85, null, "interval"), 460);
+          if (ex.playHarmonicAfter && ex.bars[0]?.notes?.[0] && ex.bars[1]?.notes?.[0]) {
+            const comboNotes = [ex.bars[0].notes[0], ex.bars[1].notes[0]];
+            scheduleTutorialTimer(() => audioEngine.playStep(comboNotes, 1.05, null, "interval-harmonic"), 1180);
+          }
         }
       }
     },

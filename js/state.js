@@ -27,6 +27,7 @@ class AppState {
       intervalCustomScale: "ionian", // "ionian" | "aeolian" | "harm_minor" | "mel_minor" | "dorian" | "phrygian" | "lydian" | "mixolydian" | "locrian" | "chromatic"
       intervalCustomScope: "full",   // "triad" | "lower" | "upper" | "full"
       intervalCustomPool: null,      // Optionale manuelle Intervall-Liste (mind. 2 Schlüssel)
+      intervalMelodicThenHarmonic: false, // Melodische Intervalle: erst nacheinander, dann zusammen vorspielen
       chordDifficulty: 1,
       chordInversionDifficulty: 1,
       chordRoot: "0",            // Akkordübungen: Grundton – Tonklasse 0–11 als String (Standard "0" = C) oder "random"
@@ -588,8 +589,15 @@ class AppState {
       9: `${tr("Moll", "Minor")} 4 (${tr("Moll-Tonleiter", "Minor Scale")})`,
       10: typeof getIntervalCustomSummaryLabel === "function"
         ? getIntervalCustomSummaryLabel()
-        : tr("Eigene Tonart & Modus", "Custom Key & Mode")
+        : tr("Eigene Tonart & Modus", "Custom Key & Mode"),
+      11: tr("Bis zur Quinte", "Up to the fifth"),
+      12: tr("Bis zur Oktave", "Up to the octave"),
+      13: tr("Bis zur Oktave mit Tritonus", "Up to the octave with tritone")
     };
+    const isMelodicMode = this.settings.mode === "interval-melodic" || this.settings.mode === "interval-melodic-down";
+    const isComboActive = isMelodicMode
+      && Boolean(this.settings.intervalMelodicThenHarmonic)
+      && !(typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled());
     const typeLabels = includeCategory
       ? {
           "interval-melodic": tr("Intervalle Melodisch (Aufwärts)", "Melodic Intervals (Ascending)"),
@@ -603,7 +611,8 @@ class AppState {
           "interval-harmonic": tr("Harmonisch", "Harmonic"),
           "interval-drone": tr("Grundton-Fläche", "Root Pad")
         };
-    const typeLabel = typeLabels[this.settings.mode] || tr("Intervalle", "Intervals");
+    const baseTypeLabel = typeLabels[this.settings.mode] || tr("Intervalle", "Intervals");
+    const typeLabel = isComboActive ? `${baseTypeLabel} + ${tr("zusammen", "together")}` : baseTypeLabel;
     return `${typeLabel} • ${intDiffNames[intLvl] || intDiffNames[1]}`;
   }
 

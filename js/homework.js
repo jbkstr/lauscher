@@ -474,6 +474,10 @@ function sanitizeHomeworkPayload(raw) {
     }
   }
 
+  if (mode === "interval-melodic" || mode === "interval-melodic-down" || mode === "interval-custom") {
+    if (raw.intervalMelodicThenHarmonic === true) out.intervalMelodicThenHarmonic = true;
+  }
+
   if (mode === "interval-custom") {
     if (PRACTICE_OPTION_RULES.intervalCustomRoot.includes(raw.intervalCustomRoot)) {
       out.intervalCustomRoot = raw.intervalCustomRoot;
@@ -571,6 +575,7 @@ function buildHomeworkPayloadFromCurrentExercise() {
     intervalCustomScale: s.intervalCustomScale,
     intervalCustomScope: s.intervalCustomScope,
     intervalCustomPool: Array.isArray(s.intervalCustomPool) ? [...s.intervalCustomPool] : null,
+    intervalMelodicThenHarmonic: Boolean(s.intervalMelodicThenHarmonic),
     solfegeCustomKey: s.solfegeCustomKey,
     solfegeCustomTonality: s.solfegeCustomTonality,
     solfegeCustomRange: s.solfegeCustomRange,
@@ -633,6 +638,7 @@ function encodeHomeworkHash(payload) {
   if (Array.isArray(clean.intervalCustomPool) && clean.intervalCustomPool.length >= 2) {
     params.set("icp", clean.intervalCustomPool.join(","));
   }
+  if (clean.intervalMelodicThenHarmonic) params.set("imh", "1");
   if (clean.solfegeCustomKey && clean.solfegeCustomKey !== "C") params.set("sck", clean.solfegeCustomKey);
   if (clean.solfegeCustomTonality && clean.solfegeCustomTonality !== "major") params.set("sct", clean.solfegeCustomTonality);
   if (clean.solfegeCustomRange && clean.solfegeCustomRange !== "full") params.set("scr", clean.solfegeCustomRange);
@@ -702,6 +708,7 @@ function parseHomeworkHash(hashStr) {
     intervalCustomScale: params.get("ics") || undefined,
     intervalCustomScope: params.get("ico") || undefined,
     intervalCustomPool: icpRaw ? icpRaw.split(",").map(s => s.trim()).filter(Boolean) : undefined,
+    intervalMelodicThenHarmonic: params.get("imh") === "1" ? true : undefined,
     solfegeCustomKey: params.get("sck") || undefined,
     solfegeCustomTonality: params.get("sct") || undefined,
     solfegeCustomRange: params.get("scr") || undefined,
@@ -824,6 +831,9 @@ function formatHomeworkSummaryChips(hw) {
   }
   if (CHORD_ROOT_MODES.includes(hw.mode) && hw.chordRoot && hw.chordRoot !== "0") {
     chips.push(hw.chordRoot === "random" ? tr("Grundton: Zufall", "Root: Random") : tf("Grundton: {n}", "Root: {n}", { n: getHomeworkPitchClassName(hw.chordRoot) }));
+  }
+  if (hw.intervalMelodicThenHarmonic) {
+    chips.push(tr("Nacheinander + zusammen", "Melodic + harmonic"));
   }
   if (hw.singIntervalDirection === "down" || hw.midiIntervalDirection === "down") {
     chips.push(tr("Abwärts", "Descending"));

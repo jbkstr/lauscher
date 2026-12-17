@@ -519,7 +519,10 @@ function getExerciseStreakScopeKey() {
     return `${mode}:${s.chordDifficulty}`;
   }
   if (mode === "interval-custom") {
-    return `interval-custom:${s.intervalCustomScale}:${s.intervalCustomPlayMode || "melodic"}`;
+    return `interval-custom:${s.intervalCustomScale}:${s.intervalCustomPlayMode || "melodic"}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
+  }
+  if (mode === "interval-melodic" || mode === "interval-melodic-down") {
+    return `${mode}:${s.intervalDifficulty}${s.intervalMelodicThenHarmonic ? ":combo" : ""}`;
   }
   return `${mode}:${s.intervalDifficulty}`;
 }

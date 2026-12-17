@@ -1034,7 +1034,7 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       group: groupListen,
       title: sec.title,
       desc: sec.desc,
-      meta: tr("9 Stufen • Dur, Moll & Chromatisch", "9 Levels • Major, Minor & Chromatic"),
+      meta: tr("12 Stufen • Dur, Moll, Umfang & Chromatisch", "12 Levels • Major, Minor, Range & Chromatic"),
       isBeginner: sec.isBeginner
     })),
     {
@@ -1135,6 +1135,26 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
           lvl: 5,
           title: tr("Stufe 5: Chromatisch", "Level 5: Chromatic"),
           sub: tr("Alle 15 Intervalle bis zur None", "All 15 intervals up to a 9th")
+        }
+      ],
+      range: [
+        {
+          lvl: 11,
+          tileNum: 1,
+          title: tr("Umfang 1: Bis zur Quinte", "Range 1: Up to the fifth"),
+          sub: tr("kl. Sekunde bis reine Quinte (6 Intervalle)", "Minor 2nd to perfect 5th (6 intervals)")
+        },
+        {
+          lvl: 12,
+          tileNum: 2,
+          title: tr("Umfang 2: Bis zur Oktave", "Range 2: Up to the octave"),
+          sub: tr("kl. Sekunde bis Oktave ohne Tritonus (11 Intervalle)", "Minor 2nd to octave without tritone (11 intervals)")
+        },
+        {
+          lvl: 13,
+          tileNum: 3,
+          title: tr("Umfang 3: Bis zur Oktave + Tritonus", "Range 3: Up to the octave + tritone"),
+          sub: tr("kl. Sekunde bis Oktave inkl. Tritonus (12 Intervalle)", "Minor 2nd to octave incl. tritone (12 intervals)")
         }
       ]
     };
@@ -1410,6 +1430,11 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
             </div>
           </div>
 
+          <label class="rhythm-dictation-option">
+            <input type="checkbox" data-int-play-combo ${state.settings.intervalMelodicThenHarmonic ? "checked" : ""}>
+            <span>${tr("Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen", "Ascending & descending: play melodically first, then together")}</span>
+          </label>
+
           <div class="subpage-nodes-grid" style="margin-top: 0.7rem;">
             <button class="subpage-node-btn" data-launch-int="interval-melodic" data-int-lvl="10">
               ${renderCategoryTypeTile("interval", "interval-melodic")}
@@ -1483,6 +1508,11 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         });
       });
 
+      container.querySelector("[data-int-play-combo]")?.addEventListener("change", event => {
+        state.settings.intervalMelodicThenHarmonic = event.target.checked;
+        if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+      });
+
       container.querySelectorAll("[data-launch-int]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.setMode(btn.dataset.launchInt);
@@ -1497,9 +1527,11 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
   } else {
     const sec = INTERVAL_PLAY_SECTIONS.find(s => s.mode === selectedIntItem.id);
     state.activeCategorySectionTitle = sec.title;
+    const isMelodicSec = sec.mode === "interval-melodic" || sec.mode === "interval-melodic-down";
+    const showComboOption = isMelodicSec && !(typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled());
     const groups = getSectionCardGroups(sec);
     const renderIntCards = (cards) => cards.map(card => `
-      <button class="subpage-node-btn" data-launch-int="${sec.mode}" data-int-lvl="${card.lvl}">
+      <button class="subpage-node-btn" data-launch-int="${sec.mode}" data-int-lvl="${card.lvl}"${card.tileNum ? ` data-level-num="${card.tileNum}"` : ""}>
         <div class="node-circle"></div>
         <span class="node-title">${card.title}</span>
         <span class="node-sub">${card.sub}</span>
@@ -1510,6 +1542,12 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
       <div class="subpage-section">
         <h3 class="subpage-section-title">${tr("Dur-Intervalle", "Major Intervals")}</h3>
         <p class="subpage-section-desc">${sec.desc}</p>
+        ${showComboOption ? `
+          <label class="rhythm-dictation-option">
+            <input type="checkbox" data-int-play-combo ${state.settings.intervalMelodicThenHarmonic ? "checked" : ""}>
+            <span>${tr("Erst nacheinander, dann zusammen vorspielen", "Play melodically first, then together")}</span>
+          </label>
+        ` : ""}
         <div class="subpage-nodes-grid">${renderIntCards(groups.major)}</div>
       </div>
       <div class="subpage-section">
@@ -1518,11 +1556,21 @@ function renderIntervalCategoryPage(container, activeSection, categoryKey) {
         <div class="subpage-nodes-grid">${renderIntCards(groups.minor)}</div>
       </div>
       <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Nach Umfang (prüfungsnah)", "By range (exam-style)")}</h3>
+        <p class="subpage-section-desc">${tr("Feste Intervallmengen ohne Prime – genau wie in den Umfangs-Prüfungen", "Fixed interval sets without unison — matching the range-based exams")}</p>
+        <div class="subpage-nodes-grid">${renderIntCards(groups.range)}</div>
+      </div>
+      <div class="subpage-section">
         <h3 class="subpage-section-title">${tr("Chromatisch (Alle 15 Intervalle)", "Chromatic (All 15 Intervals)")}</h3>
         <p class="subpage-section-desc">${tr("Volles Spektrum inkl. kl. Sekunde, Tritonus, kl./gr. Intervalle & Nonen", "Full spectrum incl. min 2nd, tritone, minor/major intervals & ninths")}</p>
         <div class="subpage-nodes-grid">${renderIntCards(groups.chromatic)}</div>
       </div>
     `;
+
+    container.querySelector("[data-int-play-combo]")?.addEventListener("change", event => {
+      state.settings.intervalMelodicThenHarmonic = event.target.checked;
+      if (typeof rememberPracticeProgress === "function") rememberPracticeProgress();
+    });
 
     container.querySelectorAll("[data-launch-int]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -2126,6 +2174,11 @@ function renderSolfegeCategoryPage(container, activeSection, categoryKey) {
               </div>
             </div>
           </div>
+          <label class="rhythm-dictation-option">
+            <input type="checkbox" data-int-play-combo ${state.settings.intervalMelodicThenHarmonic ? "checked" : ""}>
+            <span>${tr("Aufwärts & abwärts: erst nacheinander, dann zusammen vorspielen", "Ascending & descending: play melodically first, then together")}</span>
+          </label>
+
           <div class="subpage-nodes-grid" style="margin-top: 0.7rem;">
             <button class="subpage-node-btn" data-launch-solfege="17">
               <div class="node-circle circle-peach node-circle-compact">${tr("Frei", "Free")}</div>
@@ -3625,10 +3678,11 @@ function buildAutoQuickMixSequences() {
     seqs.push({ category, sectionId, mode, nodes });
   };
 
-  // Intervalle: je Spielart separate Abschnitte für Dur (1–4) und Moll (6–9) wie in renderIntervalCategoryPage
+  // Intervalle: je Spielart separate Abschnitte für Dur (1–4), Moll (6–9) und Umfang (11–13)
   ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"].forEach(mode => {
     pushLevels("interval", mode, mode, [1, 2, 3, 4]);
     pushLevels("interval", mode, mode, [6, 7, 8, 9]);
+    pushLevels("interval", mode, mode, [11, 12, 13]);
   });
   pushLevels("interval", "intonation", "intonation", [1, 2, 3, 4, 5]);
 

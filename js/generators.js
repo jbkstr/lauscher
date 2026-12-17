@@ -681,6 +681,21 @@ function getMelodicIntervalTiming(bpm = state.activeBpm) {
   return { beatSec, stepMs, note1DurSec, note2DurSec, cycleMs };
 }
 
+/**
+ * Tempoabhängige Dauern & Pausen für „erst nacheinander, dann zusammen“:
+ * Ton 1 → Ton 2 (melodisch) → deutliche Atempause → beide Töne gleichzeitig (harmonisch).
+ */
+function getMelodicThenHarmonicIntervalTiming(bpm = state.activeBpm) {
+  const { beatSec, stepMs, note1DurSec } = getMelodicIntervalTiming(bpm);
+  const note2DurSec = Math.max(0.30, beatSec * 1.1);
+  const pauseMs = Math.max(180, Math.round(beatSec * 0.35 * 1000));
+  const harmonicDelayMs = stepMs + Math.round(note2DurSec * 1000) + pauseMs;
+  const harmonicDurSec = Math.max(0.75, Math.min(1.85, beatSec * 1.55));
+  const tailMs = Math.max(220, Math.round(beatSec * 0.45 * 1000));
+  const cycleMs = harmonicDelayMs + Math.round(harmonicDurSec * 1000) + tailMs;
+  return { beatSec, stepMs, note1DurSec, note2DurSec, pauseMs, harmonicDelayMs, harmonicDurSec, cycleMs };
+}
+
 function getDroneIntervalTiming(bpm = state.activeBpm) {
   const safeBpm = Math.max(40, Math.min(220, Number(bpm) || 90));
   const beatSec = 60 / safeBpm;
@@ -841,6 +856,9 @@ function getIntervalPoolForLevel(lvl) {
   if (lvl === 8) return ["P5", "m6", "m7", "P8"];
   if (lvl === 9) return ["P1", "M2", "m3", "P4", "P5", "m6", "m7", "P8"];
   if (lvl === 10) return getActiveIntervalCustomPool();
+  if (typeof INTERVAL_RANGE_LEVEL_POOLS === "object" && Object.prototype.hasOwnProperty.call(INTERVAL_RANGE_LEVEL_POOLS, lvl)) {
+    return [...INTERVAL_RANGE_LEVEL_POOLS[lvl]];
+  }
   return ["P1", "M3", "P5", "P8"];
 }
 
@@ -858,6 +876,8 @@ function generateIntervalExercise(rootMidi, intervalMode) {
   const isMelodicDown = intervalMode === "interval-melodic-down";
   const isMelodic = isMelodicUp || isMelodicDown;
   const isDrone = intervalMode === "interval-drone";
+  const isExplorer = typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled();
+  const playHarmonicAfter = Boolean(isMelodic && state.settings.intervalMelodicThenHarmonic && !isExplorer);
 
   let effectiveRootMidi = (isMelodic || isDrone) ? pickMelodicRootMidi(isMelodicDown) : rootMidi;
   if (lvl === 10 && (!state.exam?.active || state.exam?.useCustomIntervalRoot)) {
@@ -944,6 +964,7 @@ function generateIntervalExercise(rootMidi, intervalMode) {
     targetPreferFlat: targetPreferFlat,
     isMelodic: isMelodic,
     isMelodicDown: isMelodicDown,
+    playHarmonicAfter: playHarmonicAfter,
     isDrone: isDrone,
     padNotes: padNotes,
     keyName: `${tr("Ausgangston", "Root")} ${refDisplayNote.replace(/[0-9]/g, "")}`,

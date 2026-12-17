@@ -1595,6 +1595,14 @@ function toggleProfileFocusValue(currentList, nextKey) {
 // Daraus werden MIX_MODE_CATALOG, SING_MATCH_MODE_CATALOG, MIDI_PLAY_MODE_CATALOG, MODE_CATEGORY_MAP,
 // PRACTICE_LEVEL_KEYS, PRACTICE_NODE_LEVEL_SETTING, EXPLORER_MODE_POLICY.maxLevelsByMode und
 // DAILY_ROUND_MODE_LEVELS automatisch abgeleitet – verhindert „vergessener Modus“-Bugs.
+// Prüfungsnahe Intervall-Umfänge: gemeinsame Quelle für Übestufen 11–13 (js/generators.js)
+// und die gleichnamigen Prüfungsvorlagen in EXAM_CATEGORY_LEVELS (examGroup: "range").
+const INTERVAL_RANGE_LEVEL_POOLS = Object.freeze({
+  11: Object.freeze(["m2", "M2", "m3", "M3", "P4", "P5"]),
+  12: Object.freeze(["m2", "M2", "m3", "M3", "P4", "P5", "m6", "M6", "m7", "M7", "P8"]),
+  13: Object.freeze(["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"])
+});
+
 const EXERCISE_MODE_REGISTRY = Object.freeze({
   "cadence": Object.freeze({
     label: "Kadenzen", category: "cadence", kind: "mix",
@@ -1611,25 +1619,25 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "interval-melodic": Object.freeze({
     label: "Intervalle (Aufwärts)", category: "interval", kind: "mix",
     levelSettingKey: "intervalDifficulty", practiceNodeLevelKey: "intervalDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]), supportsBpm: true,
     explorerMaxLevel: 3, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 6, 7, 8, 9, 5])
   }),
   "interval-melodic-down": Object.freeze({
     label: "Intervalle (Abwärts)", category: "interval", kind: "mix",
     levelSettingKey: "intervalDifficulty", practiceNodeLevelKey: "intervalDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]), supportsBpm: true,
     explorerMaxLevel: 3, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 6, 7, 8, 9, 5])
   }),
   "interval-harmonic": Object.freeze({
     label: "Intervalle (Gleichz.)", category: "interval", kind: "mix",
     levelSettingKey: "intervalDifficulty", practiceNodeLevelKey: "intervalDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]), supportsBpm: true,
     explorerMaxLevel: 3, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 6, 7, 8, 9, 5])
   }),
   "interval-drone": Object.freeze({
     label: "Intervalle (Grundton-Fläche)", category: "interval", kind: "mix",
     levelSettingKey: "intervalDifficulty", practiceNodeLevelKey: "intervalDifficulty",
-    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: Object.freeze([1, 2, 3, 4, 6, 7, 8, 9, 5])
   }),
   "intonation": Object.freeze({
@@ -2033,7 +2041,7 @@ const EXAM_CATEGORY_LEVELS = {
           en: "Minor second to perfect fifth, ascending, descending & harmonic in all keys"
         },
         modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic"],
-        fixedIntervalPool: ["m2", "M2", "m3", "M3", "P4", "P5"],
+        fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[11],
         apply: { intervalDifficulty: 5, keyMode: "all" }
       },
       {
@@ -2046,7 +2054,7 @@ const EXAM_CATEGORY_LEVELS = {
           en: "All minor, major & perfect intervals up to the octave (no tritone), ascending, descending & harmonic"
         },
         modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic"],
-        fixedIntervalPool: ["m2", "M2", "m3", "M3", "P4", "P5", "m6", "M6", "m7", "M7", "P8"],
+        fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[12],
         apply: { intervalDifficulty: 5, keyMode: "all" }
       },
       {
@@ -2059,7 +2067,7 @@ const EXAM_CATEGORY_LEVELS = {
           en: "Minor second to octave including the tritone, ascending, descending & harmonic"
         },
         modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic"],
-        fixedIntervalPool: ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"],
+        fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[13],
         apply: { intervalDifficulty: 5, keyMode: "all" }
       },
       {
@@ -3519,6 +3527,7 @@ const PRACTICE_OPTION_RULES = {
   intervalCustomRoot: ["random", ...PRACTICE_PITCH_CLASS_VALUES],
   intervalCustomScale: ["ionian", "aeolian", "harm_minor", "mel_minor", "dorian", "phrygian", "lydian", "mixolydian", "locrian", "chromatic"],
   intervalCustomScope: ["triad", "lower", "upper", "full"],
+  intervalMelodicThenHarmonic: "bool",
   solfegeCustomKey: ["random", "C", "G", "D", "A", "E", "B", "F#", "Db", "Ab", "Eb", "Bb", "F"],
   solfegeCustomTonality: ["major", "minor"],
   solfegeCustomRange: ["do-fa", "sol-do", "full"],
@@ -3674,6 +3683,10 @@ function sanitizeExerciseConfig(raw, options = {}) {
     if (EXERCISE_CONFIG_ALLOWED_TIME_SIGS.includes(ts) && ts !== "4/4") {
       out.timeSignature = ts;
     }
+  }
+
+  if (mode === "interval-melodic" || mode === "interval-melodic-down" || mode === "interval-custom") {
+    if (raw.intervalMelodicThenHarmonic === true) out.intervalMelodicThenHarmonic = true;
   }
 
   if (mode === "interval-custom") {
