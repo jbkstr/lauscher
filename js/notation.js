@@ -1518,7 +1518,8 @@ const CADENCE_VOICING_UPPER_RANGE = Object.freeze([53, 79]);  // f – g²
  * damit Hörvergleiche mit einer anderen Stufe an derselben Stelle denselben Kontext behalten.
  * Ergebnis je Akkord: { notes: [Oberstimmen tief → hoch], bass, midis, bassMidi }.
  */
-function voiceCadenceProgression(degKeys, rootMidi) {
+// Bei einer Modulation bleibt die zuvor gesetzte Ausgangskadenz für alle Hörvergleiche gleich.
+function voiceCadenceProgression(degKeys, rootMidi, { previousChord = null, resolveDominant = false } = {}) {
   const rootPc = ((rootMidi % 12) + 12) % 12;
   const [bassLo, bassHi] = CADENCE_VOICING_BASS_RANGE;
   const [upLo, upHi] = CADENCE_VOICING_UPPER_RANGE;
@@ -1530,11 +1531,16 @@ function voiceCadenceProgression(degKeys, rootMidi) {
   // 1. Mögliche Lagen je Akkord: Basston (Umkehrung!) + drei Oberstimmen in enger bis halbweiter Lage
   const statesPerChord = degKeys.map((degKey, chordIdx) => {
     const def = HARMONIC_DATA.degrees[degKey];
+    // Vor der vollständigen Schluss-Tonika lässt der V7 die Quinte aus.
+    // So kann der Grundton als gemeinsamer Ton liegen bleiben.
+    const options = resolveDominant && degKey === "V7"
+      ? [[7, 11, 17]]
+      : getCadenceUpperVoiceOptions(def);
     const bassPc = (rootPc + (def?.bassOffset || 0)) % 12;
     const states = [];
     for (let bassMidi = bassLo; bassMidi <= bassHi; bassMidi++) {
       if (bassMidi % 12 !== bassPc) continue;
-      getCadenceUpperVoiceOptions(def).forEach((option, optIdx) => {
+      options.forEach((option, optIdx) => {
         const pcs = option.map(st => (((rootPc + st) % 12) + 12) % 12);
         const placements = pcs.map(pcVal => {
           const list = [];
@@ -1548,7 +1554,7 @@ function voiceCadenceProgression(degKeys, rootMidi) {
           if (voices[0] - bassMidi < 5) return;
           // Grundkosten: Lage (Mitte um g¹), Verdopplungs-Variante, Anfang nahe der gewohnten Lage
           let base = optIdx * 1.5 + Math.abs((voices[0] + voices[1] + voices[2]) / 3 - 66) * 0.15;
-          if (chordIdx === 0) base += Math.abs(voices[2] - 72) * 0.6 + Math.abs(bassMidi - 48) * 0.3;
+          if (chordIdx === 0 && !previousChord) base += Math.abs(voices[2] - 72) * 0.6 + Math.abs(bassMidi - 48) * 0.3;
           states.push({ bassMidi, voices, base });
         })));
       });
@@ -1557,9 +1563,20 @@ function voiceCadenceProgression(degKeys, rootMidi) {
   });
 
   // 2. Übergangskosten: Stimmbewegung + offene Quint-/Oktavparallelen (alle Stimmpaare inkl. Bass)
-  const transition = (prev, cur) => {
+  const transition = (prev, cur, index = 0) => {
     let cost = Math.abs(cur.bassMidi - prev.bassMidi) * 0.35;
     cur.voices.forEach((v, i) => { cost += Math.abs(v - prev.voices[i]); });
+    if (resolveDominant && ["I64", "i64"].includes(degKeys[index - 1]) && prev.bassMidi !== cur.bassMidi) {
+      cost += 100; // Der Bass des Quartsextvorhalts bleibt zur Dominante liegen.
+    }
+    if (resolveDominant && index > 0 && degKeys[index - 1] === "V7") {
+      const third = degKeys[index] === "i" ? 3 : 4;
+      prev.voices.forEach((note, i) => {
+        const pc = normalizePitchClass(note - rootPc);
+        const step = pc === 11 ? 1 : pc === 5 ? third - 5 : 0;
+        if (cur.voices[i] !== note + step) cost += 100;
+      });
+    }
     const prevAll = [prev.bassMidi, ...prev.voices];
     const curAll = [cur.bassMidi, ...cur.voices];
     for (let i = 0; i < 4; i++) {
@@ -1568,7 +1585,7 @@ function voiceCadenceProgression(degKeys, rootMidi) {
         const sameDir = Math.sign(curAll[i] - prevAll[i]) === Math.sign(curAll[j] - prevAll[j]);
         if (moved && sameDir && isPerfectInterval(prevAll[i], prevAll[j]) && isPerfectInterval(curAll[i], curAll[j])
             && ((curAll[j] - curAll[i]) % 12 + 12) % 12 === ((prevAll[j] - prevAll[i]) % 12 + 12) % 12) {
-          cost += 6;
+          cost += resolveDominant ? 50 : 6;
         }
       }
     }
@@ -1576,13 +1593,16 @@ function voiceCadenceProgression(degKeys, rootMidi) {
   };
 
   // 3. Günstigster Weg über die ganze Folge (dynamische Programmierung, deterministisch)
-  let layer = statesPerChord[0].map(st => ({ st, total: st.base, from: null }));
+  const previous = previousChord && { bassMidi: previousChord.bassMidi, voices: previousChord.midis };
+  let layer = statesPerChord[0].map(st => ({
+    st, total: st.base + (previous ? transition(previous, st) : 0), from: null
+  }));
   const layers = [layer];
   for (let k = 1; k < statesPerChord.length; k++) {
     layer = statesPerChord[k].map(st => {
       let bestPrev = null;
       layers[k - 1].forEach(node => {
-        const total = node.total + transition(node.st, st) + st.base;
+        const total = node.total + transition(node.st, st, k) + st.base;
         if (!bestPrev || total < bestPrev.total - 1e-9) bestPrev = { total, node };
       });
       return { st, total: bestPrev ? bestPrev.total : st.base, from: bestPrev ? bestPrev.node : null };

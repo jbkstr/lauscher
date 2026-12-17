@@ -1618,6 +1618,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
   }),
   // Schlussarten (B6): Ganz-, Halb-, Trug- und Plagalschluss benennen (prüfungsnah, im Entdecker-Modus ausgeblendet)
+  "modulation": Object.freeze({
+    label: "Modulation erkennen", category: "cadence", kind: "mix",
+    levelSettingKey: "modulationLevel", practiceNodeLevelKey: "modulationLevel",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "cadence-endings": Object.freeze({
     label: "Schlussarten", category: "cadence", kind: "mix",
     levelSettingKey: "cadenceEndingDifficulty", practiceNodeLevelKey: "cadenceEndingDifficulty",
@@ -3420,7 +3426,8 @@ function sanitizeDroneMix(raw) {
 // 6 = Klavierklang unabhängig vom Raumcharakter.
 // 7 = Anzeige-Option für Kadenz-Stufen (profile.harmonyLabels: "roman" | "functions"), Standard römisch.
 // 8 = separate Stufen für Fehlerhören und musikalische Merkmale.
-const PROFILE_SCHEMA_VERSION = 8;
+// 9 = eigene Stufe für Modulationen.
+const PROFILE_SCHEMA_VERSION = 9;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -3526,6 +3533,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { phraseErrorLevel: 1, phraseFeatureLevel: 1, ...out.practice };
     }
     version = 8;
+  }
+  if (version < 9) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { modulationLevel: 1, ...out.practice };
+    }
+    version = 9;
   }
   out.schemaVersion = version;
   return out;

@@ -231,6 +231,17 @@ registerColocatedTables({
     }
   },
   mixModes: {
+    "modulation": {
+      en: "Identify the modulation",
+      fr: "Reconnaître la modulation",
+      es: "Reconocer la modulación",
+      it: "Riconosci la modulazione",
+      pl: "Rozpoznaj modulację",
+      tr: "Modülasyonu tanı",
+      uk: "Розпізнай модуляцію",
+      ur: "سُر کی تبدیلی پہچانیں",
+      ar: "تعرّف على الانتقال المقامي"
+    },
     "phrase-errors": { en: "Spot the change", fr: "Repérer le changement", es: "Detectar el cambio", it: "Trova la differenza", pl: "Znajdź zmianę", tr: "Değişikliği bul", uk: "Знайди зміну", ur: "تبدیلی پہچانیں", ar: "اكتشف التغيير" },
     "phrase-features": { en: "Musical features", fr: "Caractéristiques musicales", es: "Rasgos musicales", it: "Caratteristiche musicali", pl: "Cechy muzyczne", tr: "Müzikal özellikler", uk: "Музичні ознаки", ur: "موسیقی کی خصوصیات", ar: "السمات الموسيقية" },
 

@@ -3670,7 +3670,7 @@ function refreshNotationQueueLocalization(ex) {
 
 function refreshExerciseLocalization(ex) {
   if (isPhraseListeningMode(ex?.type)) {
-    ex.targetItem = phraseChoice(ex.reviewKey);
+    ex.targetItem = ex.type === "modulation" ? modulationChoice(ex.reviewKey, ex) : phraseChoice(ex.reviewKey);
     return;
   }
   if (typeof renderStageStreakUI === "function") renderStageStreakUI();

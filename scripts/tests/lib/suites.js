@@ -60,7 +60,7 @@ const SUITES = {
   },
   "phrase-listening": {
     title: "Fehlerhören und musikalische Merkmale",
-    files: ["js/phrase-listening.js", "js/generators.js", "js/playback.js", "js/categories.js"]
+    files: ["js/modulation.js", "js/phrase-listening.js", "js/generators.js", "js/playback.js", "js/categories.js"]
   },
   "rhythm": {
     title: "Rhythmus-Auswertung",

@@ -2298,6 +2298,9 @@ const CATEGORY_HELP_GUIDES_PL = {
     title: "Jak działają ćwiczenia z kadencji",
     lead: "Zamiast zgadywać pojedyncze akordy w próżni, słyszysz pełny czterotaktowy przebieg ustanawiający tonację — w <strong>dur</strong> i w <strong>moll</strong> — i rozpoznajesz funkcję pod znakiem zapytania.",
     sections: `
+      <h3>Rozpoznaj modulację</h3>
+      <p>Cztery akordy ustalają tonację początkową, a kolejne cztery prowadzą do nowej. Z C-dur dominanta prowadzi do G-dur, subdominanta do F-dur, a tonacja równoległa to a-moll. Z a-moll celami są e-moll, d-moll i C-dur. Ostatnie dwa akordy potwierdzają nową tonikę.</p>
+
       <h3>Cztery grupy ćwiczeń (Dur i Moll)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

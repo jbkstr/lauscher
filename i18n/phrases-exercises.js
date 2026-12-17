@@ -4,6 +4,57 @@
  */
 
 registerColocatedPhrases({
+  // B9: Modulation
+  "Wohin wechselt die Tonart?": {
+    fr: "Vers quelle tonalité ?",
+    es: "¿A qué tonalidad cambia?",
+    it: "A quale tonalità passa?",
+    pl: "Do jakiej tonacji przechodzi?",
+    tr: "Hangi tona geçiyor?",
+    uk: "У яку тональність переходить?",
+    ur: "کس کی میں تبدیلی ہوئی؟",
+    ar: "إلى أي سلم انتقل اللحن؟"
+  },
+  "Vergleiche die Tonika am Anfang und am Schluss.": {
+    fr: "Compare les toniques du début et de la fin.",
+    es: "Compara la tónica inicial con la final.",
+    it: "Confronta la tonica iniziale con quella finale.",
+    pl: "Porównaj tonikę na początku i na końcu.",
+    tr: "İlk ve son toniği karşılaştır.",
+    uk: "Порівняй тоніку на початку й наприкінці.",
+    ur: "شروع اور آخر کے بنیادی سُروں کا موازنہ کریں۔",
+    ar: "قارن بين درجتي الأساس في البداية والنهاية."
+  },
+  "Paralleltonart": {
+    fr: "Tonalité relative",
+    es: "Tonalidad relativa",
+    it: "Tonalità relativa",
+    pl: "Tonacja równoległa",
+    tr: "İlgili ton",
+    uk: "Паралельна тональність",
+    ur: "متعلقہ کی",
+    ar: "السلم القريب"
+  },
+  "Dur und Moll im Wechsel": {
+    fr: "Alternance majeur et mineur",
+    es: "Alternancia de mayor y menor",
+    it: "Maggiore e minore alternati",
+    pl: "Na przemian dur i moll",
+    tr: "Sırayla majör ve minör",
+    uk: "Чергування мажору й мінору",
+    ur: "باری باری میجر اور مائنر",
+    ar: "الكبير والصغير بالتناوب"
+  },
+  "Alle drei Ziele": {
+    fr: "Les trois destinations",
+    es: "Los tres destinos",
+    it: "Tutte e tre le destinazioni",
+    pl: "Wszystkie trzy cele",
+    tr: "Üç hedefin tümü",
+    uk: "Усі три напрямки",
+    ur: "تینوں امکانات",
+    ar: "جميع الاحتمالات الثلاثة"
+  },
   // B8: Hörvergleich und musikalische Merkmale
   "Vergleiche die erste und die zweite Fassung.": {
     fr: "Compare les deux versions.",

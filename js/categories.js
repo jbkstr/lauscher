@@ -709,7 +709,7 @@ const CATEGORY_TILE_TONES = Object.freeze({
 const CATEGORY_TYPE_ICONS = Object.freeze({
   cadence: {
     "major-last": "type-bars-last", "minor-last": "type-bars-last", "major-random": "type-shuffle", "minor-random": "type-shuffle",
-    "major-endings": "type-cadence-ending", "minor-endings": "type-cadence-ending"
+    modulation: "type-pendulum", "major-endings": "type-cadence-ending", "minor-endings": "type-cadence-ending"
   },
   interval: {
     "interval-melodic": "type-up", "interval-melodic-down": "type-down", "interval-harmonic": "type-stack2",
@@ -1092,12 +1092,21 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
     }
   ];
 
+  if (activeSection === "modulation") {
+    state.activeCategorySectionTitle = getLocalizedMixModeLabel(activeSection);
+    renderPhraseLevels(container, activeSection);
+    return;
+  }
   const selectedCad = activeSection ? CADENCE_TYPES.find(t => t.id === activeSection) : null;
   if (!selectedCad) {
     state.activeCategorySection = null;
     const menuItems = ["last", "random", "endings"].map(pos => {
       const id = pickCategoryTonalitySectionId(categoryKey, t => `${t}-${pos}`);
       return CADENCE_TYPES.find(t => t.id === id);
+    });
+    menuItems.push({
+      id: "modulation", title: getLocalizedMixModeLabel("modulation"), desc: phraseHint("modulation"),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("modulation").levels.length })
     });
     renderCategoryTypeMenu(container, categoryKey, menuItems);
   } else {
@@ -2054,7 +2063,7 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
       meta: levelsMeta,
       isBeginner: false
     },
-    ...PHRASE_LISTENING_MODES.map(id => ({
+    ...MELODY_LISTENING_MODES.map(id => ({
       id, title: getLocalizedMixModeLabel(id), desc: phraseHint(id),
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec(id).levels.length })
     }))
@@ -3999,6 +4008,7 @@ function buildAutoQuickMixSequences() {
   pushLevels("cadence", "major-random", "cadence", [5], { cadencePos: "random" });
   pushLevels("cadence", "minor-last", "cadence-minor", [5], { cadencePos: "last" });
   pushLevels("cadence", "minor-random", "cadence-minor", [5], { cadencePos: "random" });
+  pushLevels("cadence", "modulation", "modulation", getExerciseModeSpec("modulation").levels);
   pushLevels("cadence", "major-endings", "cadence-endings", [1, 2, 3, 4]);
   pushLevels("cadence", "minor-endings", "cadence-endings-minor", [1, 2, 3, 4]);
 
@@ -4043,7 +4053,7 @@ function buildAutoQuickMixSequences() {
     });
   });
 
-  PHRASE_LISTENING_MODES.forEach(mode => pushLevels("melody", mode, mode, getExerciseModeSpec(mode).levels));
+  MELODY_LISTENING_MODES.forEach(mode => pushLevels("melody", mode, mode, getExerciseModeSpec(mode).levels));
 
   // Notenlesen & Symbole
   // (wie renderNotationCategoryPage; nur ohne Generalvorzeichen, der Schnellstart setzt die Tonart auf „ohne“)

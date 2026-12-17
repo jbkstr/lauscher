@@ -325,6 +325,7 @@ function getTutorialMeta(groupId, ex) {
           { lbl }
         )
       };
+    case "modulation":
     case "phrase-errors":
     case "phrase-features":
       return { title: getLocalizedMixModeLabel(groupId), intro: phraseHint(groupId, ex.level),

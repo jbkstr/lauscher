@@ -36,13 +36,13 @@ module.exports = (t) => {
 
   t.suite("profile");
 
-  t.test("Migrationskette: jede Startversion endet bei Schema 8, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
+  t.test("Migrationskette: jede Startversion endet bei Schema 9, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const target = getLex("PROFILE_SCHEMA_VERSION");
-    assert.strictEqual(target, 8, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
+    assert.strictEqual(target, 9, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
     const today = sb.getLevelStatsDay();
     const problems = [];
-    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8]) {
+    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7, 8, 9]) {
       const label = `Start ${JSON.stringify(start)}`;
       const raw = legacyProfile(start, today);
       const before = plain(raw);
@@ -72,6 +72,7 @@ module.exports = (t) => {
       if (v >= 7 && "harmonyLabels" in out) problems.push(`${label}: Schritt 7 lief trotz Schema 7`);
       const progress = sb.migrateUserProfileSchema({ schemaVersion: start, practice: { intervalDifficulty: 4 } }).practice;
       assert.equal(progress.intervalDifficulty, 4);
+      assert.equal(progress.modulationLevel, v < 9 ? 1 : undefined);
       for (const key of ["phraseErrorLevel", "phraseFeatureLevel"]) assert.equal(progress[key], v < 8 ? 1 : undefined);
       // Danach bereinigt: Daten bleiben, Bereinigung idempotent, JSON-stabil
       const clean = sb.sanitizeUserProfile(out);
@@ -82,7 +83,7 @@ module.exports = (t) => {
       if (JSON.stringify(sb.sanitizeUserProfile(plain(saved))) !== JSON.stringify(saved)) problems.push(`${label}: Profil ändert sich bei jedem Speichern`);
     }
     // Neuere Version (z. B. Sicherung aus einer späteren App-Version): kein Schritt läuft, nichts wirft
-    const future = sb.sanitizeUserProfile(sb.migrateUserProfileSchema({ ...legacyProfile(9, today) }));
+    const future = sb.sanitizeUserProfile(sb.migrateUserProfileSchema({ ...legacyProfile(10, today) }));
     assert.strictEqual(future.name, "Mira");
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });

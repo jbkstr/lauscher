@@ -2339,6 +2339,9 @@ const CATEGORY_HELP_GUIDES_EN = {
     title: "How Cadence Training Works",
     lead: "Instead of guessing chords in isolation, you hear a complete four-bar progression in context — in both <strong>Major</strong> and <strong>Minor</strong> — and identify the missing harmonic function at the question mark.",
     sections: `
+      <h3>Identify the modulation</h3>
+      <p>Four chords establish the starting key. Four more lead to a new key. From C major, the dominant key is G major, the subdominant F major and the relative A minor. From A minor the destinations are E minor, D minor and C major. The last two chords confirm the new tonic.</p>
+
       <h3>The Four Exercise Groups (Major &amp; Minor)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

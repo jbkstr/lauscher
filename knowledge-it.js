@@ -2286,6 +2286,9 @@ const CATEGORY_HELP_GUIDES_IT = {
     title: "Come funziona l’allenamento sulle cadenze",
     lead: "Invece di indovinare accordi fuori contesto, ascolti un’intera progressione di quattro battute — in <strong>maggiore</strong> e in <strong>minore</strong> — e riconosci la funzione mancante sul punto interrogativo.",
     sections: `
+      <h3>Riconosci la modulazione</h3>
+      <p>Quattro accordi stabiliscono la tonalità iniziale e altri quattro portano alla nuova. Da do maggiore, la dominante porta a sol maggiore, la sottodominante a fa maggiore e la relativa a la minore. Da la minore si passa a mi minore, re minore e do maggiore. Gli ultimi due accordi confermano la nuova tonica.</p>
+
       <h3>I quattro gruppi di esercizi (maggiore &amp; minore)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

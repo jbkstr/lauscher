@@ -2454,6 +2454,9 @@ const CATEGORY_HELP_GUIDES = {
     title: "So funktioniert das Kadenz-Training",
     lead: "Statt einzelne Akkorde isoliert zu raten, hörst du hier komplette viertaktige Akkordfolgen im Zusammenhang – in <strong>Dur</strong> und in <strong>Moll</strong> – und bestimmst die gesuchte Akkordstufe am Fragezeichen.",
     sections: `
+      <h3>Modulation erkennen</h3>
+      <p>Vier Akkorde festigen die Ausgangstonart. Vier weitere führen in eine neue Tonart. Von C-Dur aus führt die Dominante nach G-Dur, die Subdominante nach F-Dur und die Parallele nach a-Moll. Von a-Moll aus sind die Ziele e-Moll, d-Moll und C-Dur. Die letzten beiden Akkorde bestätigen die neue Tonika.</p>
+
       <h3>Die vier Übungsgruppen (Dur &amp; Moll)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

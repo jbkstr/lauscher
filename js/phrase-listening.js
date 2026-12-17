@@ -1,9 +1,9 @@
-/** Melodien vergleichen und Merkmale am Klang erkennen. */
+/** Hörübungen mit Phrasen – Melodievergleich, Merkmale und Modulation. */
 "use strict";
 
-const PHRASE_LISTENING_MODES = ["phrase-errors", "phrase-features"];
+const MELODY_LISTENING_MODES = ["phrase-errors", "phrase-features"];
 function isPhraseListeningMode(mode) {
-  return PHRASE_LISTENING_MODES.includes(mode);
+  return mode === "modulation" || MELODY_LISTENING_MODES.includes(mode);
 }
 
 function phraseText(key, n = 1) {
@@ -54,16 +54,19 @@ const PHRASE_ANSWERS = {
 };
 
 function phrasePool(mode, level) {
+  if (mode === "modulation") return MODULATION_RELATIONS.slice(0, level === 1 ? 2 : 3);
   const questions = PHRASE_QUESTIONS[mode];
   const id = questions[level - 1];
   return id === "mixed" ? questions.slice(0, -1).flatMap(q => PHRASE_ANSWERS[q]) : PHRASE_ANSWERS[id];
 }
 
 function phraseLevelLabel(mode, level) {
+  if (mode === "modulation") return modulationLevelLabel(level);
   return phraseText(PHRASE_QUESTIONS[mode][level - 1]);
 }
 
 function phraseTopic(ex) {
+  if (ex.type === "modulation") return notationKeyLabel(ex.signature, ex.minor);
   switch (ex.question) {
     case "score": return tr("Notensystem", "Musical staff");
     case "where":
@@ -78,15 +81,18 @@ function phraseTopic(ex) {
 }
 
 function phrasePrompt(ex) {
+  if (ex.type === "modulation") return tr("Wohin wechselt die Tonart?", "Which key does it move to?");
   return phraseText(ex.question);
 }
 
 function phraseHint(mode, level) {
+  if (mode === "modulation") return tr("Vergleiche die Tonika am Anfang und am Schluss.", "Compare the opening and closing tonics.");
   if (mode === "phrase-features") return phraseText("features");
   return phraseText(level === 5 ? "score" : "compare");
 }
 
 function phraseChoice(key) {
+  if (MODULATION_RELATIONS.includes(key)) return modulationChoice(key);
   const n = Number(key.slice(-1));
   const label = key.startsWith("bar") ? tf("Takt {n}", "Bar {n}", { n })
     : n ? phraseText("number", n) : phraseText(key.startsWith("steady") ? "same" : key);
@@ -120,6 +126,7 @@ function generatePhraseListening(mode) {
   const pick = list => list[Math.floor(Math.random() * list.length)];
   const key = state.listenOnly?.active || state.exam?.active ? pick(pool)
     : pickTargetKeyWithSessionReview(mode, pool, last);
+  if (mode === "modulation") return generateModulation(level, key, pool);
   const question = Object.keys(PHRASE_ANSWERS).find(q => PHRASE_ANSWERS[q].includes(key));
   const short = ["where", "note", "score"].includes(question);
   const contour = pick(LISTENING_CONTOURS);
@@ -185,12 +192,13 @@ function buildPhrasePanel(ex) {
       buildNotationStaffSVG(notes, { level: 1, highlightAll: true, width: 280, noteSpacing: 51 }) + '</div>';
   }
   const pair = ex.type === "phrase-errors";
-  const row = label => '<div class="phrase-line">' + label + ex.degrees.map((_, i) =>
+  const row = label => '<div class="phrase-line">' + label + (ex.chords || ex.degrees).map((_, i) =>
     '<span class="phrase-pulse">' + (ex.question === "bar" ? Math.floor(i / 2) + 1 : i + 1) + '</span>').join("") + '</div>';
   return '<div class="phrase-panel" dir="ltr">' + (pair ? row("A") + row("B") : row("")) + '</div>';
 }
 
 function playPhraseExample(ex, key = ex.reviewKey) {
+  if (ex.type === "modulation") return playModulationExample(ex, key);
   const id = audioEngine.playbackId;
   const start = getAudioClockSec() + 0.06;
   const events = phraseEvents(ex, key);

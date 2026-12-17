@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Four levels of modulation practice under Cadences. Identify the dominant, subdominant or relative key from major and minor starting keys, then compare alternative endings over the same opening cadence.
 - Two listening exercises under Melodies. Spot pitch and rhythm changes, locate a wrong note against a score, and identify dynamics, articulation, tempo changes and major or minor tonality. Each exercise has five levels and audio comparisons.
 
 ## 0.51.0-beta (Build 69) – 2026-12-17

@@ -2286,6 +2286,9 @@ const CATEGORY_HELP_GUIDES_TR = {
     title: "Kadans çalışması nasıl işler?",
     lead: "Akorları bağlamından kopuk tahmin etmek yerine, hem <strong>majör</strong> hem <strong>minör</strong> tonlarda dört ölçülük tam bir yürüyüş dinler ve soru işareti olan yerdeki eksik işlevi tanırsın.",
     sections: `
+      <h3>Modülasyonu tanı</h3>
+      <p>İlk dört akor başlangıç tonunu belirler. Sonraki dört akor yeni tona götürür. Do majörde dominant Sol majöre, subdominant Fa majöre, ilgili minör ise La minöre götürür. La minörden hedefler Mi minör, Re minör ve Do majördür. Son iki akor yeni toniği doğrular.</p>
+
       <h3>Dört alıştırma grubu (majör &amp; minör)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

@@ -1587,7 +1587,7 @@ async function repeatCadenceTargetChord() {
 function playCadenceBarsOnce(bars, options = {}) {
   if (!Array.isArray(bars) || !bars.length) return 0;
   const expectedId = options.playbackId ?? audioEngine.playbackId;
-  const timing = getCadenceStepTiming(state.activeBpm, state.activeTimeSig);
+  const timing = options.timing || getCadenceStepTiming(state.activeBpm, state.activeTimeSig);
   const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
   const lookaheadMs = 85;
   bars.forEach((bar, idx) => {
@@ -3350,6 +3350,7 @@ const PLAY_SEQUENCE_EXACT_HANDLERS = {
       playSoundstageExercise(ex, currentId, listenOnlyCycleToken);
     }
   },
+  "modulation": playPhraseSequence,
   "phrase-errors": playPhraseSequence,
   "phrase-features": playPhraseSequence,
   "notation-key-id": playNotationTheorySequence,

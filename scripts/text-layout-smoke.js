@@ -326,6 +326,7 @@
       view(`category:${cat}`, "categories", () => w.openCategoryPage(cat));
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
+    view("category:cadence:modulation", "categories", () => w.openCategoryPage("cadence", { sectionId: "modulation" }));
     for (const id of ["phrase-errors", "phrase-features"]) {
       view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));
     }

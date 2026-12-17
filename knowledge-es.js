@@ -2286,6 +2286,9 @@ const CATEGORY_HELP_GUIDES_ES = {
     title: "Cómo funciona el entrenamiento de cadencias",
     lead: "En lugar de adivinar acordes fuera de contexto, escuchas una progresión completa de cuatro compases, en <strong>mayor</strong> y en <strong>menor</strong>, e identificas la función que falta en el signo de interrogación.",
     sections: `
+      <h3>Reconocer la modulación</h3>
+      <p>Cuatro acordes establecen la tonalidad inicial y otros cuatro conducen a la nueva. Desde do mayor, la dominante lleva a sol mayor, la subdominante a fa mayor y la relativa a la menor. Desde la menor se llega a mi menor, re menor y do mayor. Los dos últimos acordes confirman la nueva tónica.</p>
+
       <h3>Los cuatro grupos de ejercicios (mayor &amp; menor)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

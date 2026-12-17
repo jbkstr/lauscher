@@ -2286,6 +2286,9 @@ const CATEGORY_HELP_GUIDES_FR = {
     title: "Comment fonctionne l’entraînement aux cadences",
     lead: "Au lieu de deviner des accords hors contexte, vous écoutez une progression complète sur quatre mesures — en <strong>Majeur</strong> et en <strong>Mineur</strong> — et identifiez la fonction manquante au point d’interrogation.",
     sections: `
+      <h3>Reconnaître la modulation</h3>
+      <p>Quatre accords établissent la tonalité de départ. Quatre autres mènent à la nouvelle tonalité. En do majeur, la dominante mène à sol majeur, la sous-dominante à fa majeur et la relative à la mineur. En la mineur, les destinations sont mi mineur, ré mineur et do majeur. Les deux derniers accords confirment la nouvelle tonique.</p>
+
       <h3>Les quatre groupes d’exercices (Majeur &amp; Mineur)</h3>
       <div class="k-compare-grid">
         <div class="k-compare-box is-sage">

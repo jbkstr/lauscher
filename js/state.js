@@ -22,6 +22,7 @@ class AppState {
       mode: "cadence", // 'cadence' | 'interval-*' | 'solfege' | 'melody' | 'rhythm-*' | 'prod-tone' | 'prod-eq-noise'
       difficulty: 1,
       cadencePos: "last", // 'last' (Takt 4) | 'random' (zufälliger Takt 1–4)
+      modulationLevel: 1,
       cadenceEndingDifficulty: 1, // Schlussarten (cadence-endings / -minor), Stufen 1–4
       intervalDifficulty: 1,
       intervalCustomRoot: "random", // "random" oder Tonklasse "0".."11"

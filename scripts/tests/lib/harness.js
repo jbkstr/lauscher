@@ -414,7 +414,7 @@ function createHarness(env) {
   async function run() {
     if (opts.list) {
       listSuites();
-      process.exit(0);
+      return; // Auch große JSON-Kataloge vollständig in die Pipe schreiben lassen.
     }
     const selected = select();
     if (selected.length === 0) {
