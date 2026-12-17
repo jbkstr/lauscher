@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.50.0-beta (Build 68) – 2026-12-17
 
 **Added**
 - Optional vibration in the Android and iOS apps gives one light pulse for a correct answer and two for a mistake. MIDI input and blind exams stay silent.
