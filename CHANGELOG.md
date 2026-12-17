@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.51.0-beta (Build 69) – 2026-12-17
 
 **Added**
 - Tenor clef reading on four levels, also available in mixed clefs and key signature practice. Three new notation exercises cover major and minor keys from signatures, nine ascending scale types and thirteen meters. Beat brackets distinguish meters with the same total duration. Includes optional playback, listen-only practice and A/B comparisons.
