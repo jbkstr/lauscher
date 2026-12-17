@@ -31921,7 +31921,9 @@ button.account-row:focus-visible {
    nur überlange Einzelwörter dürfen notfalls brechen */
 #viewCategory [data-launch-notation="notation-scales"] .node-title,
 #viewPaths .lp-path-row .node-title,
-#viewPathDetail .lp-step-row .node-title {
+#viewPathDetail .lp-step-row .node-title,
+#viewPathDetail .lp-step-row .node-sub {
+  -webkit-hyphens: manual;
   hyphens: manual;
   overflow-wrap: anywhere;
 }
@@ -38475,7 +38477,7 @@ button.account-row:focus-visible {
   .bar-label,
   .multi-dropdown-summary,
   .central-stage.is-sing-match .stage-sub,
-  :root:is([data-lang="ar"], [data-lang="ur"]) .app-brand {
+  :root:is([data-lang="ar"], [data-lang="ur"], [data-lang="pl"]) .app-brand {
     overflow-x: clip;
     overflow-y: visible;
   }

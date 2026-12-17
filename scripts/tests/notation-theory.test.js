@@ -122,7 +122,7 @@ module.exports = t => {
     }
   });
 
-  t.test("B7: Stufenschlüssel, Mix, Hausaufgabe, QR, Entdecker und unveränderte Prüfungs- und Pfadwahl", ctx => {
+  t.test("B7: Stufenschlüssel, Mix, Hausaufgabe, QR, Entdecker und unveränderte Prüfungen und Pfadwahl ab B10", ctx => {
     const state = ctx.resetAppState();
     ctx.dom();
     for (const [i, mode] of modes.entries()) {
@@ -171,7 +171,11 @@ module.exports = t => {
       assert.equal(p.apply.notationDifficulty, [1, 2, 3, 4, 2, 4][i - 1]);
     }
     assert.deepEqual([...getLex("NOTATION_INTERVAL_CLEFS")], ["treble", "bass", "alto"]);
-    for (const mode of modes) assert.ok(!JSON.stringify(getLex("LEARNING_PATHS")).includes(mode));
+    for (const mode of modes) {
+      const paths = getLex("LEARNING_PATHS").filter(p => sb.getLearningPathSteps(p).some(e => e.step.mode === mode));
+      assert.deepEqual(Array.from(paths, p => p.id), mode === "notation-tenor"
+        ? ["entrance-ear"] : ["theory-ear-1", "theory-ear-2", "theory-ear-3"]);
+    }
   });
 
   t.test("Musiklehre: Notenbild und Audio stimmen überein, Hörvergleich, Nur-Hören und Abbruch", async ctx => {

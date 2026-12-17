@@ -10019,6 +10019,126 @@ registerColocatedPhrases({
     ur: "علامات اور اصطلاحات",
     ar: "الرموز والمصطلحات"
   },
+  "Gehörbildung für den Musik-Leistungskurs": {
+    fr: "Formation de l’oreille · musique approfondie",
+    es: "Educación auditiva · música avanzada",
+    it: "Ascolto musicale avanzato",
+    pl: "Kształcenie słuchu · kurs rozszerzony",
+    tr: "İleri müzik dersi için kulak eğitimi",
+    uk: "Розвиток слуху · поглиблений курс музики",
+    ur: "اعلیٰ درجے کی موسیقی کے لیے سماعت کی تربیت",
+    ar: "تدريب السمع لمساق الموسيقى المتقدم"
+  },
+  "Diktate, Intervalle und vierstimmige Akkorde nach dem Vorbild des Leistungsfachs Musik in Baden-Württemberg. Unabhängig, nicht offiziell.": {
+    fr: "Dictées, intervalles et accords à quatre voix inspirés du cours avancé de musique du Bade-Wurtemberg. Parcours indépendant et non officiel.",
+    es: "Dictados, intervalos y acordes a cuatro voces basados en el curso avanzado de música de Baden-Wurtemberg. Itinerario independiente y no oficial.",
+    it: "Dettati, intervalli e accordi a quattro voci sul modello del corso avanzato di musica del Baden-Württemberg. Percorso indipendente e non ufficiale.",
+    pl: "Dyktanda, interwały i akordy czterogłosowe wzorowane na rozszerzonym kursie muzyki w Badenii-Wirtembergii. Ścieżka niezależna i nieoficjalna.",
+    tr: "Baden-Württemberg eyaletindeki ileri müzik dersini örnek alan dikteler, aralıklar ve dört sesli akorlar. Bağımsızdır, resmî değildir.",
+    uk: "Диктанти, інтервали й чотириголосні акорди за зразком поглибленого курсу музики в Баден-Вюртемберзі. Незалежний неофіційний курс.",
+    ur: "باڈن ورٹمبرگ کے اعلیٰ درجے کے موسیقی کے نصاب کی طرز پر موسیقی کی املا، وقفے اور چار آوازوں کے کارڈ۔ یہ ایک آزاد اور غیر سرکاری کورس ہے۔",
+    ar: "إملاء موسيقي ومسافات وتآلفات بأربعة أصوات على غرار مساق الموسيقى المتقدم في بادن فورتمبيرغ. مسار مستقل وغير رسمي."
+  },
+  "Hochschul-Gehörbildung · Grundlagen": {
+    fr: "Formation de l’oreille · bases pour le supérieur",
+    es: "Educación auditiva · bases para el grado superior",
+    it: "Formazione dell’orecchio · basi per il conservatorio",
+    pl: "Kształcenie słuchu · podstawy na studia muzyczne",
+    tr: "Konservatuvar için temel kulak eğitimi",
+    uk: "Розвиток слуху · основи для вступу до вишу",
+    ur: "موسیقی کے کالج کے لیے سماعت کی بنیادی تربیت",
+    ar: "أساسيات تدريب السمع للدراسة الجامعية"
+  },
+  "Intervalle, Akkordlagen und Modulationen für die Aufnahmeprüfung. Die Anforderungen variieren je nach Hochschule. Unabhängig, nicht offiziell.": {
+    fr: "Intervalles, dispositions d’accords et modulations pour le concours d’entrée. Les exigences varient selon l’établissement. Parcours indépendant et non officiel.",
+    es: "Intervalos, disposiciones de acordes y modulaciones para la prueba de acceso. Los requisitos varían según el centro. Itinerario independiente y no oficial.",
+    it: "Intervalli, disposizioni degli accordi e modulazioni per l’esame di ammissione. I requisiti variano da istituto a istituto. Percorso indipendente e non ufficiale.",
+    pl: "Interwały, układy akordów i modulacje na egzamin wstępny. Wymagania zależą od uczelni. Ścieżka niezależna i nieoficjalna.",
+    tr: "Giriş sınavı için aralıklar, akor dizilişleri ve modülasyonlar. Koşullar kuruma göre değişir. Bağımsızdır, resmî değildir.",
+    uk: "Інтервали, розташування акордів і модуляції для вступного іспиту. Вимоги залежать від закладу. Незалежний неофіційний курс.",
+    ur: "داخلہ امتحان کے لیے وقفے، کارڈ کی ترتیبیں اور سُر کی تبدیلیاں۔ ہر ادارے کے تقاضے مختلف ہیں۔ یہ ایک آزاد اور غیر سرکاری کورس ہے۔",
+    ar: "مسافات وتوزيع أصوات التآلفات وانتقالات مقامية لاختبار القبول. تختلف المتطلبات من مؤسسة إلى أخرى. مسار مستقل وغير رسمي."
+  },
+  "Melodiediktat in Dur und Moll": {
+    fr: "Dictée mélodique en majeur et en mineur",
+    es: "Dictado melódico en mayor y menor",
+    it: "Dettato melodico in maggiore e minore",
+    pl: "Dyktando melodyczne w dur i moll",
+    tr: "Majör ve minörde melodi diktesi",
+    uk: "Мелодичний диктант у мажорі й мінорі",
+    ur: "میجر اور مائنر میں دھن کی املا",
+    ar: "إملاء لحني في السلمين الكبير والصغير"
+  },
+  "Vierstimmige Akkorde": {
+    fr: "Accords à quatre voix",
+    es: "Acordes a cuatro voces",
+    it: "Accordi a quattro voci",
+    pl: "Akordy czterogłosowe",
+    tr: "Dört sesli akorlar",
+    uk: "Чотириголосні акорди",
+    ur: "چار آوازوں کے کارڈ",
+    ar: "تآلفات بأربعة أصوات"
+  },
+  "Kadenzen und Schlussarten": {
+    fr: "Cadences et types de conclusions",
+    es: "Cadencias y tipos de cierre",
+    it: "Cadenze e tipi di conclusione",
+    pl: "Kadencje i rodzaje zakończeń",
+    tr: "Kadanslar ve bitiş türleri",
+    uk: "Каденції й типи завершень",
+    ur: "کیڈینس اور اختتام کی اقسام",
+    ar: "القفلات وأنواع النهايات"
+  },
+  "Phrasen vergleichen": {
+    fr: "Comparer des phrases",
+    es: "Comparar frases",
+    it: "Confrontare le frasi",
+    pl: "Porównywanie fraz",
+    tr: "Cümleleri karşılaştırma",
+    uk: "Порівняння фраз",
+    ur: "موسیقی کے فقروں کا موازنہ",
+    ar: "مقارنة الجمل الموسيقية"
+  },
+  "Noten und Schlüssel": {
+    fr: "Notes et clés",
+    es: "Notas y claves",
+    it: "Note e chiavi",
+    pl: "Nuty i klucze",
+    tr: "Notalar ve anahtarlar",
+    uk: "Ноти й ключі",
+    ur: "نوٹ اور کلیف",
+    ar: "النوتات والمفاتيح"
+  },
+  "Akkorde und Umkehrungen": {
+    fr: "Accords et renversements",
+    es: "Acordes e inversiones",
+    it: "Accordi e rivolti",
+    pl: "Akordy i przewroty",
+    tr: "Akorlar ve çevrimler",
+    uk: "Акорди та обернення",
+    ur: "کارڈ اور ان کی الٹیں",
+    ar: "التآلفات وانقلاباتها"
+  },
+  "Akkordtyp und Stellung": {
+    fr: "Type d’accord et renversement",
+    es: "Tipo de acorde e inversión",
+    it: "Tipo di accordo e rivolto",
+    pl: "Rodzaj akordu i przewrót",
+    tr: "Akor türü ve çevrimi",
+    uk: "Вид акорду й обернення",
+    ur: "کارڈ کی قسم اور الٹ",
+    ar: "نوع التآلف وانقلابه"
+  },
+  "Tonartwechsel hören": {
+    fr: "Entendre les changements de tonalité",
+    es: "Oír cambios de tonalidad",
+    it: "Riconoscere i cambi di tonalità",
+    pl: "Rozpoznawanie zmian tonacji",
+    tr: "Ton değişimlerini duyma",
+    uk: "Розпізнавання змін тональності",
+    ur: "سُر کی تبدیلی سنیں",
+    ar: "تمييز تغيّر السلم بالسمع"
+  },
   "Musiklehre & Gehör · Grundstufe": {
     fr: "Théorie & oreille · niveau de base",
     es: "Teoría y oído · nivel básico",

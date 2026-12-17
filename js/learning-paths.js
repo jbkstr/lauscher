@@ -192,7 +192,9 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "rhythm-meter", level: 1 },
           { kind: "practice", mode: "rhythm-tap", level: 1 },
-          { kind: "practice", mode: "rhythm-dictation", level: 1 }
+          { kind: "practice", mode: "notation-meter", level: 1 },
+          { kind: "practice", mode: "rhythm-dictation", level: 1 },
+          { kind: "practice", mode: "rhythm-dictation", level: 5 }
         ])
       }),
       Object.freeze({
@@ -201,6 +203,7 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "interval-melodic", level: 1 },
           { kind: "practice", mode: "interval-melodic", level: 2 },
           { kind: "practice", mode: "interval-melodic", level: 7 },
+          { kind: "practice", mode: "interval-melodic", level: 11 },
           { kind: "exam", category: "interval", preset: "interval_range_5th" }
         ])
       }),
@@ -217,6 +220,8 @@ const LEARNING_PATHS = Object.freeze([
       Object.freeze({
         title: () => tr("Dur-Tonarten und Dreiklang", "Major keys and triads"),
         steps: Object.freeze([
+          { kind: "practice", mode: "notation-key-id", level: 1 },
+          { kind: "practice", mode: "notation-scales", level: 1 },
           { kind: "practice", mode: "notation-treble", level: 2, options: { notationKeyMode: "easy" } },
           { kind: "practice", mode: "notation-interval-melodic", level: 3 },
           { kind: "practice", mode: "notation-chords", level: 1 },
@@ -241,6 +246,10 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "rhythm-meter", level: 2 },
           { kind: "practice", mode: "rhythm-dictation", level: 2 },
+          { kind: "practice", mode: "notation-meter", level: 2 },
+          { kind: "practice", mode: "rhythm-dictation", level: 5 },
+          { kind: "practice", mode: "rhythm-dictation", level: 6 },
+          { kind: "practice", mode: "rhythm-dictation", level: 7 },
           { kind: "practice", mode: "rhythm-tap", level: 2 }
         ])
       }),
@@ -251,6 +260,9 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "interval-melodic-down", level: 4 },
           { kind: "practice", mode: "interval-harmonic", level: 4 },
           { kind: "practice", mode: "interval-melodic", level: 9 },
+          { kind: "practice", mode: "interval-melodic", level: 12 },
+          { kind: "practice", mode: "interval-melodic-down", level: 12 },
+          { kind: "practice", mode: "interval-harmonic", level: 12 },
           { kind: "exam", category: "interval", preset: "interval_range_octave" }
         ])
       }),
@@ -259,12 +271,17 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "melody", level: "do-fa", options: { melodyStyle: "rhythmic" } },
           { kind: "practice", mode: "melody", level: "sol-do", options: { melodyStyle: "rhythmic" } },
-          { kind: "practice", mode: "melody", level: "full", options: { melodyStyle: "dictation" } }
+          { kind: "practice", mode: "solfege", level: 18 },
+          { kind: "practice", mode: "melody", level: "full", options: { melodyStyle: "dictation" } },
+          { kind: "practice", mode: "melody", level: "harmonic-minor", options: { melodyStyle: "dictation" } }
         ])
       }),
       Object.freeze({
         title: () => tr("Musiklehre", "Music theory"),
         steps: Object.freeze([
+          { kind: "practice", mode: "notation-key-id", level: 2 },
+          { kind: "practice", mode: "notation-key-id", level: 3 },
+          { kind: "practice", mode: "notation-scales", level: 2 },
           { kind: "practice", mode: "notation-mixed", level: 2 },
           { kind: "practice", mode: "notation-interval-harmonic", level: 4 },
           { kind: "practice", mode: "notation-chords", level: 2 },
@@ -290,6 +307,9 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "interval-melodic", level: 5 },
           { kind: "practice", mode: "interval-melodic-down", level: 5 },
           { kind: "practice", mode: "interval-harmonic", level: 5 },
+          { kind: "practice", mode: "interval-melodic", level: 13 },
+          { kind: "practice", mode: "interval-melodic-down", level: 13 },
+          { kind: "practice", mode: "interval-harmonic", level: 13 },
           { kind: "exam", category: "interval", preset: "interval_range_tritone" }
         ])
       }),
@@ -299,12 +319,16 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "chord-arp-up", level: 1 },
           { kind: "practice", mode: "interval-chords", level: 1 },
           { kind: "practice", mode: "chord-inversions", level: 1 },
+          { kind: "practice", mode: "chord-inversions", level: 4 },
+          { kind: "practice", mode: "chord-type-inversion", level: 1 },
           { kind: "exam", category: "chords", preset: "chords_l1" }
         ])
       }),
       Object.freeze({
         title: () => tr("Akkorde lesen", "Reading chords"),
         steps: Object.freeze([
+          { kind: "practice", mode: "notation-key-id", level: 5 },
+          { kind: "practice", mode: "notation-scales", level: 3 },
           { kind: "practice", mode: "notation-chords", level: 3 },
           { kind: "practice", mode: "notation-chords", level: 4 },
           { kind: "practice", mode: "notation-interval-mixed", level: 7 },
@@ -316,8 +340,181 @@ const LEARNING_PATHS = Object.freeze([
         steps: Object.freeze([
           { kind: "practice", mode: "rhythm-meter", level: 3 },
           { kind: "practice", mode: "rhythm-dictation", level: 3 },
-          { kind: "practice", mode: "notation-symbols", level: 4 },
+          { kind: "practice", mode: "notation-meter", level: 3 },
+          { kind: "practice", mode: "rhythm-dictation", level: 4 },
+          { kind: "practice", mode: "rhythm-dictation", level: 8 },
+          { kind: "practice", mode: "notation-symbols", level: 4 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Melodiediktat in Dur und Moll", "Melodic dictation in major and minor"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "phrase-errors", level: 5 },
+          { kind: "practice", mode: "melody", level: "long-major", options: { melodyStyle: "dictation", melodyKeyMode: "random" } },
+          { kind: "practice", mode: "melody", level: "long-minor", options: { melodyStyle: "dictation", melodyKeyMode: "random" } },
           { kind: "exam", category: "melody", preset: "melody_l5" }
+        ])
+      })
+    ])
+  }),
+  Object.freeze({
+    id: "advanced-music",
+    icon: "route",
+    accent: "sage",
+    weeks: 10,
+    title: () => tr("Gehörbildung für den Musik-Leistungskurs", "Ear training for advanced music courses"),
+    desc: () => tr(
+      "Diktate, Intervalle und vierstimmige Akkorde nach dem Vorbild des Leistungsfachs Musik in Baden-Württemberg. Unabhängig, nicht offiziell.",
+      "Dictation, intervals and four-part chords based on the advanced music course in Baden-Württemberg. Independent, not official."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Rhythmus im Griff", "Getting the rhythm"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "rhythm-dictation", level: 3 },
+          { kind: "practice", mode: "rhythm-dictation", level: 4 },
+          { kind: "practice", mode: "rhythm-dictation", level: 8 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Intervalle mit Tritonus", "Intervals with the tritone"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "interval-harmonic", level: 13 },
+          { kind: "practice", mode: "interval-melodic", level: 13, options: { intervalMelodicThenHarmonic: true } },
+          { kind: "practice", mode: "interval-melodic-down", level: 13, options: { intervalMelodicThenHarmonic: true } },
+          { kind: "exam", category: "interval", preset: "interval_range_tritone" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Melodiediktat in Dur und Moll", "Melodic dictation in major and minor"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "solfege", level: 7 },
+          { kind: "practice", mode: "solfege", level: 15 },
+          { kind: "practice", mode: "solfege", level: 18 },
+          { kind: "practice", mode: "melody", level: "long-major", options: { melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" } },
+          { kind: "practice", mode: "melody", level: "long-minor", options: { melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" } },
+          { kind: "exam", category: "melody", preset: "melody_l5" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Vierstimmige Akkorde", "Four-part chords"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "interval-chords", level: 2 },
+          { kind: "practice", mode: "interval-chords", level: 3 },
+          { kind: "practice", mode: "interval-chords", level: 5 },
+          { kind: "exam", category: "chords", preset: "chords_exam_spectrum" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Kadenzen und Schlussarten", "Cadences and endings"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "cadence", level: 2 },
+          { kind: "practice", mode: "cadence-minor", level: 2 },
+          { kind: "practice", mode: "cadence-endings", level: 2 },
+          { kind: "practice", mode: "cadence-endings-minor", level: 2 },
+          { kind: "exam", category: "cadence", preset: "cadence_endings_three" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Phrasen vergleichen", "Comparing phrases"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "phrase-errors", level: 2 },
+          { kind: "practice", mode: "phrase-errors", level: 3 },
+          { kind: "practice", mode: "phrase-errors", level: 4 },
+          { kind: "practice", mode: "phrase-features", level: 5 }
+        ])
+      })
+    ])
+  }),
+  Object.freeze({
+    id: "entrance-ear",
+    icon: "route",
+    accent: "peach",
+    weeks: 12,
+    title: () => tr("Hochschul-Gehörbildung · Grundlagen", "Music college ear training · Foundations"),
+    desc: () => tr(
+      "Intervalle, Akkordlagen und Modulationen für die Aufnahmeprüfung. Die Anforderungen variieren je nach Hochschule. Unabhängig, nicht offiziell.",
+      "Intervals, chord voicings and modulations for entrance exams. Requirements vary by institution. Independent, not official."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Noten und Schlüssel", "Notes and clefs"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "notation-alto", level: 3 },
+          { kind: "practice", mode: "notation-tenor", level: 3 },
+          { kind: "practice", mode: "notation-interval-mixed", level: 7 },
+          { kind: "practice", mode: "notation-interval-mixed", level: 8 },
+          { kind: "practice", mode: "notation-chords", level: 4 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Intervalle mit Tritonus", "Intervals with the tritone"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "interval-melodic-down", level: 5 },
+          { kind: "practice", mode: "interval-harmonic", level: 5 },
+          { kind: "practice", mode: "interval-melodic-down", level: 13, options: { intervalMelodicThenHarmonic: true } },
+          { kind: "exam", category: "interval", preset: "interval_range_tritone" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Rhythmus im Griff", "Getting the rhythm"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "rhythm-tap", level: 3, options: { rhythmTapReadMode: true } },
+          { kind: "practice", mode: "rhythm-dictation", level: 7 },
+          { kind: "practice", mode: "rhythm-dictation", level: 8 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Melodiediktat in Dur und Moll", "Melodic dictation in major and minor"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "solfege", level: 8 },
+          { kind: "practice", mode: "solfege", level: 16 },
+          { kind: "practice", mode: "solfege", level: 18 },
+          { kind: "practice", mode: "phrase-errors", level: 5 },
+          { kind: "practice", mode: "melody", level: "long-major", options: { melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" } },
+          { kind: "practice", mode: "melody", level: "long-minor", options: { melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" } }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Akkorde und Umkehrungen", "Chords and inversions"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "chord-inversions", level: 2 },
+          { kind: "practice", mode: "chord-inversions", level: 3 },
+          { kind: "practice", mode: "chord-inversions", level: 5 },
+          { kind: "practice", mode: "chord-inversions", level: 6 },
+          { kind: "practice", mode: "interval-chords", level: 3 },
+          { kind: "exam", category: "chords", preset: "chords_l4" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Akkordtyp und Stellung", "Chord type and inversion"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "chord-type-inversion", level: 2 },
+          { kind: "practice", mode: "chord-type-inversion", level: 3 },
+          { kind: "practice", mode: "chord-type-inversion", level: 4 },
+          { kind: "exam", category: "chords", preset: "chords_exam_type_inv_all" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Kadenzen und Schlussarten", "Cadences and endings"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "cadence", level: 3, options: { cadencePos: "random" } },
+          { kind: "practice", mode: "cadence-minor", level: 3, options: { cadencePos: "random" } },
+          { kind: "practice", mode: "cadence-endings", level: 4 },
+          { kind: "practice", mode: "cadence-endings-minor", level: 4 },
+          { kind: "exam", category: "cadence", preset: "cadence_endings_all" },
+          { kind: "practice", mode: "cadence", level: 5, options: { cadencePos: "random" } },
+          { kind: "practice", mode: "cadence-minor", level: 5, options: { cadencePos: "random" } },
+          { kind: "exam", category: "cadence", preset: "cadence_inversions" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Tonartwechsel hören", "Hearing key changes"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "modulation", level: 1 },
+          { kind: "practice", mode: "modulation", level: 2 },
+          { kind: "practice", mode: "modulation", level: 3 },
+          { kind: "practice", mode: "modulation", level: 4 }
         ])
       })
     ])
@@ -390,6 +587,7 @@ function getLearningPathStepOptionLabel(step) {
   if (cfg.melodyStyle === "rhythmic") parts.push(tr("Rhythmische Melodie", "Rhythmic Melody"));
   if (cfg.melodyStyle === "dictation") parts.push(tr("Kombi-Diktat", "Full Dictation"));
   if (cfg.melodyKeyMode === "random") parts.push(tr("Zufallstonarten", "Random keys"));
+  if (cfg.melodyOctaveMode === "multi") parts.push(tr("Mehrere Okt.", "Multi-Octave"));
   if (cfg.notationKeyMode && typeof getLocalizedNotationKeyModeLabel === "function") {
     parts.push(getLocalizedNotationKeyModeLabel(cfg.notationKeyMode, true));
   }

@@ -474,10 +474,9 @@ module.exports = (t) => {
     assert.equal(sb.getChordComboPick(exEx).type, null, "In der Prüfung keine Teil-Hilfe");
     sb.cleanupActiveExamState();
 
-    // Lernpfade: bestehende Akkord-Schritte unverändert
+    // B10 ergänzt in D3 die verminderten Dreiklänge, im Hochschulpfad die vierstimmigen Lagen.
     const steps = getLex("LEARNING_PATHS").flatMap(p => sb.getLearningPathSteps(p).map(e => e.step)).filter(s => s.mode === "chord-inversions");
-    assert.ok(steps.length >= 2);
-    assert.ok(steps.every(s => [1, 2, 3].includes(s.level)));
+    assert.deepEqual(Array.from(steps, s => s.level), [1, 4, 2, 2, 3, 5, 6]);
   });
 
   t.test("Wiedergabe: vierstimmige Lagen, Typ + Stellung, Fehlervergleich, Rückschau, Nur-Hören & Abbruch", async (ctx) => {

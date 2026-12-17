@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Two ear training paths for advanced school music and music college entrance exams. The three existing theory and ear training paths now include exam-range intervals, score reading and dictation practice. Previous results still count, and new steps may reopen a completed path.
 - Four levels of modulation practice under Cadences. Identify the dominant, subdominant or relative key from major and minor starting keys, then compare alternative endings over the same opening cadence.
 - Two listening exercises under Melodies. Spot pitch and rhythm changes, locate a wrong note against a score, and identify dynamics, articulation, tempo changes and major or minor tonality. Each exercise has five levels and audio comparisons.
 
