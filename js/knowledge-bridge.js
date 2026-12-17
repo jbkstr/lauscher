@@ -266,8 +266,11 @@ function buildWhySoundCadenceEndingCard(key, ex) {
   const def = typeof getLocalizedCadenceEndingDef === "function" ? getLocalizedCadenceEndingDef(key, ex?.tonality) : null;
   if (!def) return null;
   const text = getCadenceEndingWhyText(key);
+  // Trenner und Formel per geschütztem Leerzeichen an das letzte Wort der Bezeichnung binden: Die kurze Formel
+  // („… → V“) rutscht so nur als Ganzes mit diesem Wort in die nächste Zeile und keine Zeile beginnt mit „…“.
+  const formula = String(def.formula || "").replace(/ /g, "\u00a0");
   return {
-    title: `${escapeHtml(def.label)} · <span dir="ltr">${escapeHtml(def.formula)}</span>`,
+    title: `${escapeHtml(def.label)}\u00a0·\u00a0<span dir="ltr">${escapeHtml(formula)}</span>`,
     body: text ? `<p class="why-sound-char">${escapeHtml(text)}</p>` : "",
     play: `<button type="button" class="btn-tool" data-play-cadence-ending="${escapeHtml(key)}">${getWhySoundPlayLabel()}</button>`
   };
