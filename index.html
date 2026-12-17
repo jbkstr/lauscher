@@ -3017,6 +3017,13 @@
                 </div>
                 <button type="button" id="autoNextSwitch" class="account-switch" role="switch" aria-checked="true" aria-labelledby="autoNextSwitchLabel" data-auto-next-switch="1"></button>
               </div>
+              <div id="exerciseHapticsRow" class="settings-row settings-switch-row hidden">
+                <div class="settings-row-txt">
+                  <b id="exerciseHapticsLabel" data-i18n="settings.exerciseHaptics">Vibration beim Üben</b>
+                  <span id="exerciseHapticsHint" data-i18n="settings.exerciseHapticsHint">Ein Impuls bei richtiger Antwort, zwei bei falscher. Keine Vibration bei MIDI-Eingabe.</span>
+                </div>
+                <button type="button" id="exerciseHapticsSwitch" class="account-switch" role="switch" aria-checked="false" aria-labelledby="exerciseHapticsLabel" aria-describedby="exerciseHapticsHint"></button>
+              </div>
               <div class="settings-row settings-switch-row">
                 <div class="settings-row-txt">
                   <b id="tempoBpmSwitchLabel" data-i18n="settings.tempoBpmShort">Tempo in BPM</b>
@@ -4517,6 +4524,7 @@
   <script src="js/soundstage.js"></script>
   <script src="js/midi.js"></script>
   <script src="js/midi-play.js"></script>
+  <script src="js/haptics.js"></script>
   <script src="js/freeplay.js"></script>
   <script src="js/fretboard.js"></script>
   <script src="js/nashville.js"></script>

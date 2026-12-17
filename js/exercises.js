@@ -2575,7 +2575,7 @@ async function handleMelodyRhythmClick(rhythmKey, btn, options = {}) {
 
   const rDef = getLocalizedMelodyRhythmValue(rhythmKey);
   if (rhythmKey !== slot.rhythmKey) {
-    resetExerciseStreakOnAttempt(ex);
+    recordExerciseWrongAnswer(ex);
     if (!(slot.wrongRhythms instanceof Set)) slot.wrongRhythms = new Set();
     slot.wrongRhythms.add(rhythmKey);
     btn?.classList.add("is-wrong");
@@ -2648,7 +2648,7 @@ async function handleMelodyKeyClick(clickedKeyDef, keyBtn, options = {}) {
   const isCorrect = clickedKeyDef.syllable === slot.syllable;
 
   if (!isCorrect) {
-    resetExerciseStreakOnAttempt(ex);
+    recordExerciseWrongAnswer(ex);
     keyBtn.classList.add("key-wrong");
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");

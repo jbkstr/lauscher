@@ -1211,7 +1211,7 @@ function handleSoundstageZoneAnswer(zoneKey, btnEl, inputEvent = null) {
     if (!Array.isArray(ex.wrongZoneKeys)) ex.wrongZoneKeys = [];
     if (!ex.wrongZoneKeys.includes(zoneKey)) ex.wrongZoneKeys.push(zoneKey);
     btnEl?.classList.add("btn-wrong");
-    if (typeof resetExerciseStreakOnAttempt === "function") resetExerciseStreakOnAttempt(ex);
+    if (typeof recordExerciseWrongAnswer === "function") recordExerciseWrongAnswer(ex);
     if (typeof noteSessionReviewAnswer === "function" && ex.reviewScope && ex.reviewKey != null) {
       noteSessionReviewAnswer(ex, false, zoneKey);
     }
@@ -1252,7 +1252,7 @@ function handleSoundstageSliderSubmit(inputEvent = null) {
         );
     finalizeSoundstageCorrect(ex, document.getElementById("ssSliderSubmitBtn"), inputEvent, msg);
   } else {
-    if (typeof resetExerciseStreakOnAttempt === "function") resetExerciseStreakOnAttempt(ex);
+    if (typeof recordExerciseWrongAnswer === "function") recordExerciseWrongAnswer(ex);
     if (typeof isExerciseHintsActive === "function" && isExerciseHintsActive()) {
       ex.focusHelpActive = true;
     }
@@ -1298,7 +1298,7 @@ function handleSoundstageMultiSubmit(inputEvent = null) {
       tr("Alle 3 Instrumente sitzen exakt an ihrem Platz!", "All 3 instruments placed accurately on the soundstage!")
     );
   } else {
-    if (typeof resetExerciseStreakOnAttempt === "function") resetExerciseStreakOnAttempt(ex);
+    if (typeof recordExerciseWrongAnswer === "function") recordExerciseWrongAnswer(ex);
     const firstWrong = targets.find(t => evalMap[t.id] === "wrong");
     if (firstWrong) ex.multiSelectedInstId = firstWrong.id;
     renderSoundstageAnswerUI(ex);

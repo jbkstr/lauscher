@@ -207,7 +207,7 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
     }
 
   } else {
-    if (!isListenOnly) resetExerciseStreakOnAttempt(ex);
+    if (!isListenOnly) recordExerciseWrongAnswer(ex);
     btnElement?.classList.add("btn-wrong");
     state.lastAnswerWasWrong = true;
     const rawChosenDef = getChoiceItem(ex.type, selectedKey);
@@ -396,7 +396,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
 
   const isCorrect = cellKey === slot.cellKey;
   if (!isCorrect) {
-    resetExerciseStreakOnAttempt(ex);
+    recordExerciseWrongAnswer(ex);
     btnElement?.classList.add("btn-wrong");
     const chosenCell = getChoiceItem("rhythm-dictation", cellKey);
     setCentralStageMode("stage-wrong");
@@ -1082,7 +1082,7 @@ function finishRhythmTapRound() {
 
   const streakRes = res.passed
     ? recordExerciseStreakSuccess(ex)
-    : (resetExerciseStreakOnAttempt(ex), { count: 0, isMilestone: false });
+    : (recordExerciseWrongAnswer(ex), { count: 0, isMilestone: false });
   if (res.passed && typeof onExerciseSolvedForScaffold === "function") {
     onExerciseSolvedForScaffold(ex, true);
   }

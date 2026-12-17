@@ -139,7 +139,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Übungsstand:</strong> die zuletzt gewählte Übung sowie die gewählte Stufe und Optionen je Übung, damit du nach einem Neustart dort weitermachen kannst. Außerdem merkt sich Lauscher, welche Antworten dir zuletzt schwerfielen und womit du sie verwechselt hast (z. B. kleine mit großer Sexte), damit sie beim Üben etwas häufiger drankommen. Diese Angaben verblassen nach einigen Tagen von selbst. Je Übungsstufe zählt Lauscher außerdem, wie viele Aufgaben du gelöst hast, an wie vielen Tagen du sie geübt hast und wie viele der letzten 20 auf Anhieb richtig waren, und merkt sich, ob die Stufe als sicher gilt und wann sie wieder zum Auffrischen dran ist.</li>
   <li><strong>Meilensteine:</strong> freigeschaltete Meilensteine und die Zähler, die sie auslösen (z. B. Anzahl gelöster Aufgaben, Übungstage, bestandene Prüfungsbereiche) sowie für einen Übungskalender die Zahl der gelösten Aufgaben je Tag der letzten Monate, die Zahl abgeschlossener Tagesrunden, der Tag der letzten Tagesrunde, die gewählte Rundenlänge, ein optionales Wochenziel sowie der gewählte Lernpfad und der Tag, an dem du ihn begonnen hast (der Fortschritt im Pfad wird nicht gespeichert, sondern aus deinem Übungsstand berechnet).</li>
   <li><strong>Entdecker-Modus:</strong> ob der vereinfachte Modus für Kinder und Einsteiger aktiv ist und – falls du eine einrichtest – die 4-stellige Eltern-/Lehrkraft-PIN. Die PIN wird nicht im Klartext gespeichert, sondern nur als Prüfwert (Hash), mit dem die App die Eingabe vergleicht.</li>
-  <li><strong>Gerätespezifisch:</strong> eine selbst eingemessene Tap-Latenz für Rhythmus-Übungen, die MIDI-Einstellungen sowie in der Android-App eine optionale lokale Übe-Erinnerung (Wochentage und Uhrzeit) – nur auf diesem Gerät, nicht Teil der Profil-Sicherung.</li>
+  <li><strong>Gerätespezifisch:</strong> eine selbst eingemessene Tap-Latenz für Rhythmus-Übungen, die MIDI-Einstellungen, die Vibrationseinstellung in der Android- und iOS-App sowie in der Android-App eine optionale lokale Übe-Erinnerung (Wochentage und Uhrzeit) – nur auf diesem Gerät, nicht Teil der Profil-Sicherung.</li>
   <li><strong>Laufende Prüfung:</strong> Während einer Prüfung legt die App den aktuellen Stand (Aufgaben und bisherige Antworten) im Sitzungsspeicher („sessionStorage“) ab, damit ein versehentliches Neuladen die Prüfung nicht abbricht. Dieser Zwischenstand wird beim Beenden oder Abbrechen der Prüfung gelöscht und verschwindet spätestens, wenn der Tab bzw. die App geschlossen wird.</li>
 </ul>
 <p>Darüber hinaus wird <strong>kein</strong> Lernverlauf gespeichert: keine einzelnen Antworten aus Übungen und keine Sitzungsprotokolle. Die Merkhilfe für verwechselte Intervalle u. Ä. existiert nur, solange die App geöffnet ist.</p>
@@ -202,6 +202,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <tbody>
     <tr><td>Mikrofon</td><td>Tonhöhenerkennung im Tuner und in den Nachsing-Übungen</td><td>nur nach deiner Zustimmung beim ersten Start des Tuners bzw. einer Nachsing-Übung</td></tr>
     <tr><td>MIDI &amp;&nbsp;Bluetooth (Geräte in der Nähe)</td><td>Verbindung mit einem USB- oder Bluetooth-MIDI-Instrument (Digitalpiano/Keyboard) für lokale Eingaben</td><td>nur wenn du MIDI in den Einstellungen einschaltest bzw. nach Bluetooth-MIDI-Instrumenten suchst; Spielsignale werden nicht aufgezeichnet oder übertragen</td></tr>
+    <tr><td>Vibration</td><td>Kurze Impulse als Rückmeldung auf Antworten</td><td>nur bei eingeschalteter Vibration in den App-Einstellungen, ohne zusätzliche Abfrage</td></tr>
     <tr><td>Benachrichtigungen (ab Android 13)</td><td>Freundliche Übe-Erinnerungen an deinen gewählten Tagen und Uhrzeiten – rein lokal auf dem Gerät geplant, ohne Server oder Push-Dienst</td><td>nur nach deiner Zustimmung, wenn du die Übe-Erinnerung in den Einstellungen einschaltest</td></tr>
     <tr><td>Speicher (nur bis Android 10)</td><td>Profil-Sicherung im Ordner „Dokumente/Lauscher“</td><td>nur beim lokalen Speichern einer Sicherung</td></tr>
     <tr><td>Internet</td><td>Standard-Berechtigung des verwendeten App-Rahmens (Capacitor); Lauscher nutzt sie nicht, um Daten zu senden oder Inhalte nachzuladen</td><td>wird nicht abgefragt</td></tr>
@@ -269,7 +270,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <li><strong>Practice progress:</strong> the exercise you last chose, plus the level and options you chose for each exercise, so you can pick up where you left off after a restart. Lauscher also remembers which answers you recently found difficult and what you mixed them up with (e.g. a minor sixth with a major sixth), so they come up a little more often when you practice. This information fades by itself after a few days. For each exercise level, Lauscher also counts how many tasks you solved, on how many days you practised it and how many of the last 20 you got right on the first try, and remembers whether the level counts as mastered and when it is due for a refresher.</li>
   <li><strong>Milestones:</strong> unlocked milestones and the counters that trigger them (e.g. number of solved tasks, practice days, passed exam areas), plus the number of tasks solved per day over the last few months for a practice calendar, the number of completed daily rounds, the day of the last daily round, the chosen round length, an optional weekly goal, and the learning path you chose along with the day you started it (progress along the path is not stored but calculated from your practice data).</li>
   <li><strong>Explorer Mode:</strong> whether the simplified mode for kids and beginners is on and – if you set one up – the 4-digit parent/teacher PIN. The PIN is not stored in plain text, only as a check value (hash) the app compares your input against.</li>
-  <li><strong>Device-specific:</strong> a tap latency you calibrated yourself for rhythm exercises, the MIDI settings and, in the Android app, an optional local practice reminder (weekdays and time) — on this device only, not part of the profile backup.</li>
+  <li><strong>Device-specific:</strong> a tap latency you calibrated yourself for rhythm exercises, the MIDI settings, the vibration preference in the Android and iOS apps and, in the Android app, an optional local practice reminder (weekdays and time) — on this device only, not part of the profile backup.</li>
   <li><strong>Running exam:</strong> during an exam, the app keeps the current state (questions and answers so far) in session storage (“sessionStorage”) so that an accidental reload does not cancel the exam. This interim state is deleted when you finish or cancel the exam and disappears at the latest when the tab or app is closed.</li>
 </ul>
 <p>Beyond that, <strong>no</strong> learning history is stored: no individual answers from exercises and no session logs. The helper that brings back confused intervals and the like only exists while the app is open.</p>
@@ -332,6 +333,7 @@ const LAUSCHER_LEGAL_DOCS = {
   <tbody>
     <tr><td>Microphone</td><td>Pitch detection in the tuner and the sing-back exercises</td><td>only after your consent when you first start the tuner or a sing-back exercise</td></tr>
     <tr><td>MIDI &amp;&nbsp;Bluetooth (Nearby devices)</td><td>Connecting a USB or Bluetooth MIDI instrument (digital piano/keyboard) for local input</td><td>only when you enable MIDI in settings or scan for Bluetooth MIDI instruments; played notes are never recorded or transmitted</td></tr>
+    <tr><td>Vibration</td><td>Short pulses to give feedback on answers</td><td>only when you enable vibration in the app settings, without a separate prompt</td></tr>
     <tr><td>Notifications (Android 13+)</td><td>Gentle practice reminders on your chosen weekdays and time — scheduled locally on your device only, with no server or push service</td><td>only after your consent when you turn on practice reminders in settings</td></tr>
     <tr><td>Storage (up to Android 10 only)</td><td>Saving a profile backup to “Documents/Lauscher”</td><td>only when you save a backup locally</td></tr>
     <tr><td>Internet</td><td>Default permission of the app framework used (Capacitor); Lauscher does not use it to send data or load content</td><td>not requested</td></tr>
@@ -582,14 +584,14 @@ const LAUSCHER_LEGAL_DOCS = {
       <strong class="legal-license-name">Capacitor &amp; Plugins</strong>
       <span class="legal-license-badge">MIT</span>
     </div>
-    <p class="legal-license-meta">App-Rahmen &amp; native Schnittstellen · Android-App</p>
-    <p class="legal-license-copy">Verwendete Pakete: <em>@capacitor/core</em> 8.6.2, <em>@capacitor/android</em> 8.6.2 (Copyright © 2017–heute Drifty Co.), <em>@capacitor/app</em> 8.1.2, <em>@capacitor/local-notifications</em> 8.3.1, <em>@capacitor/share</em> 8.0.3 (Copyright © 2020–heute Ionic) und <em>@capacitor/filesystem</em> 8.1.5 (Copyright © 2025 Ionic) – <a href="https://capacitorjs.com/" target="_blank" rel="noopener">capacitorjs.com</a>.</p>
+    <p class="legal-license-meta">App-Rahmen &amp; native Schnittstellen · Android- und iOS-App</p>
+    <p class="legal-license-copy">Verwendete Pakete: <em>@capacitor/core</em> 8.6.2, <em>@capacitor/android</em> 8.6.2, <em>@capacitor/ios</em> 8.6.2 (Copyright © 2017–heute Drifty Co.), <em>@capacitor/app</em> 8.1.2, <em>@capacitor/haptics</em> 8.0.2, <em>@capacitor/local-notifications</em> 8.3.1, <em>@capacitor/share</em> 8.0.3 (Copyright © 2020–heute Ionic) und <em>@capacitor/filesystem</em> 8.1.5 (Copyright © 2025 Ionic) – <a href="https://capacitorjs.com/" target="_blank" rel="noopener">capacitorjs.com</a>.</p>
     <details class="legal-license-details">
       <summary>Vollständigen Lizenztext anzeigen (MIT)</summary>
       <div class="legal-license-text">MIT License
 
-Copyright (c) 2017-present Drifty Co. (@capacitor/core, @capacitor/android)
-Copyright 2020-present Ionic (@capacitor/app, @capacitor/local-notifications, @capacitor/share)
+Copyright (c) 2017-present Drifty Co. (@capacitor/core, @capacitor/android, @capacitor/ios)
+Copyright 2020-present Ionic (@capacitor/app, @capacitor/haptics, @capacitor/local-notifications, @capacitor/share)
 Copyright (c) 2025 Ionic (@capacitor/filesystem)
 
 ${LAUSCHER_MIT_BODY}</div>
@@ -673,14 +675,14 @@ ${LAUSCHER_MIT_BODY}</div>
       <strong class="legal-license-name">Capacitor &amp; Plugins</strong>
       <span class="legal-license-badge">MIT</span>
     </div>
-    <p class="legal-license-meta">Native app container &amp; plugins · Android app</p>
-    <p class="legal-license-copy">Packages used: <em>@capacitor/core</em> 8.6.2, <em>@capacitor/android</em> 8.6.2 (Copyright © 2017–present Drifty Co.), <em>@capacitor/app</em> 8.1.2, <em>@capacitor/local-notifications</em> 8.3.1, <em>@capacitor/share</em> 8.0.3 (Copyright © 2020–present Ionic) and <em>@capacitor/filesystem</em> 8.1.5 (Copyright © 2025 Ionic) – <a href="https://capacitorjs.com/" target="_blank" rel="noopener">capacitorjs.com</a>.</p>
+    <p class="legal-license-meta">Native app container &amp; plugins · Android and iOS apps</p>
+    <p class="legal-license-copy">Packages used: <em>@capacitor/core</em> 8.6.2, <em>@capacitor/android</em> 8.6.2, <em>@capacitor/ios</em> 8.6.2 (Copyright © 2017–present Drifty Co.), <em>@capacitor/app</em> 8.1.2, <em>@capacitor/haptics</em> 8.0.2, <em>@capacitor/local-notifications</em> 8.3.1, <em>@capacitor/share</em> 8.0.3 (Copyright © 2020–present Ionic) and <em>@capacitor/filesystem</em> 8.1.5 (Copyright © 2025 Ionic) – <a href="https://capacitorjs.com/" target="_blank" rel="noopener">capacitorjs.com</a>.</p>
     <details class="legal-license-details">
       <summary>Show full license text (MIT)</summary>
       <div class="legal-license-text">MIT License
 
-Copyright (c) 2017-present Drifty Co. (@capacitor/core, @capacitor/android)
-Copyright 2020-present Ionic (@capacitor/app, @capacitor/local-notifications, @capacitor/share)
+Copyright (c) 2017-present Drifty Co. (@capacitor/core, @capacitor/android, @capacitor/ios)
+Copyright 2020-present Ionic (@capacitor/app, @capacitor/haptics, @capacitor/local-notifications, @capacitor/share)
 Copyright (c) 2025 Ionic (@capacitor/filesystem)
 
 ${LAUSCHER_MIT_BODY}</div>

@@ -52,7 +52,7 @@ const SUITES = {
   },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",
-    files: ["js/playback.js", "js/exam.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js"]
+    files: ["js/playback.js", "js/haptics.js", "js/exam.js", "js/tutorial.js", "js/tutorial-recipes.js", "js/exercise-stage.js", "audio.js"]
   },
   "answers": {
     title: "Antwort-Auswertung aller Mechaniken",

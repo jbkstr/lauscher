@@ -26,6 +26,7 @@ CAP_APP_VERSION="8.1.2"
 CAP_FILESYSTEM_VERSION="8.1.5"
 CAP_SHARE_VERSION="8.0.3"
 CAP_LOCAL_NOTIFICATIONS_VERSION="8.3.1"
+CAP_HAPTICS_VERSION="8.0.2"
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
@@ -121,7 +122,7 @@ if ls "$REPO_ROOT"/icons/*.png >/dev/null 2>&1; then
   cp "$REPO_ROOT"/icons/*.png "$WWW_DIR/icons/"
 fi
 
-echo "3/4 • Prüfe Capacitor & Plugins (app, filesystem, share, local-notifications) in $TARGET_DIR …"
+echo "3/4 • Prüfe Capacitor & Plugins (app, filesystem, share, local-notifications, haptics) in $TARGET_DIR …"
 cd "$TARGET_DIR"
 
 if [ ! -f "$TARGET_DIR/package.json" ]; then
@@ -141,6 +142,7 @@ if [ ! -d "$TARGET_DIR/node_modules/@capacitor/core" ] || [ ! -d "$TARGET_DIR/no
     "@capacitor/app@${CAP_APP_VERSION}" \
     "@capacitor/filesystem@${CAP_FILESYSTEM_VERSION}" \
     "@capacitor/share@${CAP_SHARE_VERSION}" \
+    "@capacitor/haptics@${CAP_HAPTICS_VERSION}" \
     "@capacitor/local-notifications@${CAP_LOCAL_NOTIFICATIONS_VERSION}"
 fi
 
@@ -150,6 +152,7 @@ MISSING_PLUGINS=()
 [ ! -d "$TARGET_DIR/node_modules/@capacitor/app" ] && MISSING_PLUGINS+=("@capacitor/app@${CAP_APP_VERSION}")
 [ ! -d "$TARGET_DIR/node_modules/@capacitor/filesystem" ] && MISSING_PLUGINS+=("@capacitor/filesystem@${CAP_FILESYSTEM_VERSION}")
 [ ! -d "$TARGET_DIR/node_modules/@capacitor/share" ] && MISSING_PLUGINS+=("@capacitor/share@${CAP_SHARE_VERSION}")
+[ ! -d "$TARGET_DIR/node_modules/@capacitor/haptics" ] && MISSING_PLUGINS+=("@capacitor/haptics@${CAP_HAPTICS_VERSION}")
 [ ! -d "$TARGET_DIR/node_modules/@capacitor/local-notifications" ] && MISSING_PLUGINS+=("@capacitor/local-notifications@${CAP_LOCAL_NOTIFICATIONS_VERSION}")
 if [ ${#MISSING_PLUGINS[@]} -gt 0 ]; then
   npm install "${NPM_INSTALL_FLAGS[@]}" "${MISSING_PLUGINS[@]}"
@@ -165,7 +168,8 @@ node -e '
     "@capacitor/app": process.argv[4],
     "@capacitor/filesystem": process.argv[5],
     "@capacitor/share": process.argv[6],
-    "@capacitor/local-notifications": process.argv[7]
+    "@capacitor/local-notifications": process.argv[7],
+    "@capacitor/haptics": process.argv[8]
   };
   for (const [pkg, want] of Object.entries(expected)) {
     try {
@@ -175,7 +179,7 @@ node -e '
       }
     } catch (_) {}
   }
-' "$CAP_CORE_VERSION" "$CAP_CLI_VERSION" "$CAP_ANDROID_VERSION" "$CAP_APP_VERSION" "$CAP_FILESYSTEM_VERSION" "$CAP_SHARE_VERSION" "$CAP_LOCAL_NOTIFICATIONS_VERSION"
+' "$CAP_CORE_VERSION" "$CAP_CLI_VERSION" "$CAP_ANDROID_VERSION" "$CAP_APP_VERSION" "$CAP_FILESYSTEM_VERSION" "$CAP_SHARE_VERSION" "$CAP_LOCAL_NOTIFICATIONS_VERSION" "$CAP_HAPTICS_VERSION"
 
 if [ "$RUN_AUDIT" -eq 1 ]; then
   echo "  → Sicherheitsprüfung (npm audit --omit=dev) …"

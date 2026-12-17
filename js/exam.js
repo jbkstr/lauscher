@@ -1396,6 +1396,9 @@ function scheduleExamAutoAdvance(delayMs = 260) {
 function recordExamQuestionEntry(entry) {
   const exam = state?.exam;
   if (!exam || !exam.active) return;
+  if (exam.feedbackMode === "instant" && entry.status !== "skipped") {
+    playExerciseHaptics(state.currentExercise, entry.feedbackCorrect ?? (entry.status === "correct"));
+  }
   const idx = exam.questions.length;
   // Moll-Kadenzen laufen als ex.type "cadence" (gemeinsame Wiedergabe & Auswertung). Im Verlauf zählt der
   // Prüfungsmodus – sonst zeigt die Aufschlüsselung „Kadenzen“ und „Schwächstes Modul üben“ startet Dur.
@@ -2214,6 +2217,8 @@ function handleExamRhythmTapFinished(ex, session, res) {
   recordExamQuestionEntry({
     mode: "rhythm-tap",
     status: status,
+    // „Sauber im Takt“ gilt auch mit Teilpunkten für knapp getroffene Schläge.
+    feedbackCorrect: res.passed,
     score: score,
     chosenKey: `${res.exactCount + res.closeCount}/${totalExpected}`,
     targetKey: ex.meterKey || "4/4",

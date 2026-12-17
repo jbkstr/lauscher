@@ -597,7 +597,7 @@ function applySingMatchResult(ex, res) {
   // Daneben
   if (!isReplay && !ex.isSolved) {
     noteSessionReviewAnswer(ex, false);
-    resetExerciseStreakOnAttempt(ex);
+    recordExerciseWrongAnswer(ex);
   }
   _singMatch.showGuide = true;
   setSingMatchStageMode("stage-wrong");

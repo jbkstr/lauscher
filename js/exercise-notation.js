@@ -397,6 +397,7 @@ function shiftAndAdvanceNotationQueue(ex, feedbackKind, stageSub, stageMain, sta
   // Jede Note der Warteschlange ist eine eigene Aufgabe (Stand pro Stufe, Serie, „auf Anhieb“):
   // Merker der gerade gelesenen Note zurücksetzen, sonst zählt nur die erste Note einer Sitzung.
   ex.streakCounted = false;
+  ex.usedMidiInput = false;
   ex.hadWrongAttempt = false;
   const rotatedKeySig = advanceNotationPhraseKeyIfNeeded(ex);
   if (!rotatedKeySig && ex.isIntervalReading) {
@@ -482,7 +483,7 @@ async function handleNotationTileChoice(selectedKey, btnElement, options = {}) {
 
   if (!isCorrect) {
     if (!isListenOnly) {
-      resetExerciseStreakOnAttempt(ex);
+      recordExerciseWrongAnswer(ex);
       noteNotationReviewAnswer(ex, target, false, selectedKey);
     }
     ex.notationPanelState = "is-wrong";
@@ -750,7 +751,7 @@ async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
 
   if (!isCorrect) {
     if (!isListenOnly) {
-      resetExerciseStreakOnAttempt(ex);
+      recordExerciseWrongAnswer(ex);
       noteNotationReviewAnswer(ex, target, false);
     }
     ex.notationPanelState = "is-wrong";
@@ -906,7 +907,7 @@ function handleNotationSymbolChoice(selectedKey, btnElement, options = {}) {
   noteSessionReviewAnswer(ex, isCorrect, contrastKey);
 
   if (!isCorrect) {
-    resetExerciseStreakOnAttempt(ex);
+    recordExerciseWrongAnswer(ex);
     ex.notationPanelState = "is-wrong";
     btnElement?.classList.add("btn-wrong");
     const panelEl = document.getElementById("notationStaffPanel");
@@ -1141,7 +1142,7 @@ async function handleSolfegeKeyClick(clickedKeyDef, keyBtn, options = {}) {
 
   if (!isCorrect) {
     // Falsche Antwort: Taste nur rot färben (KEIN Ton erklingt, damit der gehörte Zielton im Ohr bleibt)
-    if (!isListenOnly) resetExerciseStreakOnAttempt(ex);
+    if (!isListenOnly) recordExerciseWrongAnswer(ex);
     keyBtn?.classList.add("key-wrong");
 
     setCentralStageMode("stage-wrong");

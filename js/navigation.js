@@ -1200,6 +1200,7 @@ function initCapacitorNativeBridge() {
  * Hintergrund ohnehin; ohne Stopp blieben Metronom & Co. als „läuft“ markiert, aber stumm.
  */
 function stopAllAudioSessionsForBackground() {
+  cancelExerciseHaptics();
   stopPlayback();
   audioEngine?.stopOnboardingWelcomeMelody?.();
   if (typeof stopMetronome === "function") stopMetronome();

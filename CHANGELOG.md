@@ -4,6 +4,12 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- Optional vibration in the Android and iOS apps gives one light pulse for a correct answer and two for a mistake. MIDI input and blind exams stay silent.
+
+**Changed**
+- The tuner no longer vibrates when a note is in tune.
+
 **Fixed**
 - The interval reading question now fits on narrow phone screens without being cut off.
 

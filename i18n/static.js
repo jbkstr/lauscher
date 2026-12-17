@@ -6172,6 +6172,30 @@ registerColocatedStatic({
     tr: "Doğru yanıtın ardından bir sonraki görevi otomatik olarak çalar.",
     ar: "يشغّل التمرين التالي تلقائيًا بعد كل إجابة صحيحة."
   },
+  "settings.exerciseHaptics": {
+    de: "Vibration beim Üben",
+    en: "Vibration during practice",
+    fr: "Vibrations pendant les exercices",
+    es: "Vibración al practicar",
+    it: "Vibrazione durante gli esercizi",
+    pl: "Wibracje podczas ćwiczeń",
+    uk: "Вібрація під час вправ",
+    ur: "مشق کے دوران وائبریشن",
+    tr: "Alıştırmalarda titreşim",
+    ar: "الاهتزاز أثناء التمرين"
+  },
+  "settings.exerciseHapticsHint": {
+    de: "Ein Impuls bei richtiger Antwort, zwei bei falscher. Keine Vibration bei MIDI-Eingabe.",
+    en: "One pulse for a correct answer, two for a wrong one. No vibration with MIDI input.",
+    fr: "Une vibration si la réponse est juste, deux si elle est fausse. Aucune avec une entrée MIDI.",
+    es: "Una vibración al acertar y dos al fallar. Sin vibración con entrada MIDI.",
+    it: "Una vibrazione per la risposta giusta, due per quella sbagliata. Nessuna con ingresso MIDI.",
+    pl: "Jedna wibracja przy dobrej odpowiedzi, dwie przy błędnej. Bez wibracji przy grze przez MIDI.",
+    uk: "Один імпульс за правильну відповідь, два за хибну. Без вібрації під час введення через MIDI.",
+    ur: "درست جواب پر ایک بار، غلط جواب پر دو بار۔ MIDI ان پٹ پر وائبریشن نہیں ہوتی۔",
+    tr: "Doğru yanıtta bir, yanlış yanıtta iki kez titrer. MIDI girişinde titreşim olmaz.",
+    ar: "اهتزاز واحد للإجابة الصحيحة واهتزازان للإجابة الخاطئة. لا اهتزاز عند استخدام إدخال MIDI."
+  },
   "settings.autoNextAria": {
     de: "Nächste Abfragung automatisch abspielen",
     en: "Auto-play next prompt",

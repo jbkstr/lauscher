@@ -2308,7 +2308,6 @@ function updateTunerReading(freq, clarity, clarityThreshold, rawSignal, sampleRa
         void display.offsetWidth;
         display.classList.add("is-in-tune");
       }
-      try { navigator.vibrate?.(28); } catch (_) {}
       const tunedString = isSingle ? strings.find(st => st.midi === targetMidi) : matchString;
       if (tunedString && !_tuner.tunedStrings.has(tunedString.index)) {
         _tuner.tunedStrings.add(tunedString.index);

@@ -1523,6 +1523,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (typeof initCategoryDetailsToggle === "function") initCategoryDetailsToggle();
   if (typeof initDailyRound === "function") initDailyRound();
   if (typeof initLearningPaths === "function") initLearningPaths();
+  initExerciseHaptics();
   if (typeof initLocalReminders === "function") initLocalReminders();
   applyThemeAndAppearance();
   syncAutoNextControls();

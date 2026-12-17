@@ -560,6 +560,12 @@ function getExerciseFirstTryCredit(ex) {
   return clean / slots.length;
 }
 
+// Überspringen und „Lösung anhören“ setzen nur die Serie zurück.
+function recordExerciseWrongAnswer(ex) {
+  resetExerciseStreakOnAttempt(ex);
+  playExerciseHaptics(ex, false);
+}
+
 function resetExerciseStreakOnAttempt(ex) {
   if (ex) {
     ex.hadWrongAttempt = true;
@@ -605,6 +611,7 @@ function recordExerciseStreakSuccess(ex) {
     };
   }
   ex.streakCounted = true;
+  playExerciseHaptics(ex, true);
   // Stand pro Stufe (profile.levelStats): gelöst, und ob ohne Fehlversuch
   if (typeof recordPracticeNodeResult === "function") recordPracticeNodeResult(!ex.hadWrongAttempt);
   if (typeof noteFocusDrillSolved === "function") noteFocusDrillSolved(ex);

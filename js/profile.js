@@ -3593,8 +3593,9 @@ function performFullAppReset() {
   if (typeof clearNativeStorageMirror === "function") {
     clearNativeStorageMirror();
   }
-  // Gerätespezifische Einstellungen (MIDI, Tap-Latenz, lokale Erinnerungen) und laufende Prüfung beim Reset leeren
+  // Gerätespezifische Einstellungen (MIDI, Tap-Latenz, Vibration, lokale Erinnerungen) und laufende Prüfung beim Reset leeren
   if (typeof clearActiveExamSession === "function") clearActiveExamSession();
+  setExerciseHaptics(false);
   if (typeof resetMidiForAppReset === "function") resetMidiForAppReset();
   if (typeof saveTapLatencyExtraMs === "function") saveTapLatencyExtraMs(null);
   if (typeof resetLocalRemindersForAppReset === "function") resetLocalRemindersForAppReset();

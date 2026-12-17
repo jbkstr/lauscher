@@ -1045,6 +1045,9 @@ function dispatchMidiNoteOn(midi, velocity, deviceName) {
   }
   const ex = state.currentExercise;
 
+  // Auch bei späterer Auswertung (z. B. Nachklopfen) nach dem Trennen stumm bleiben.
+  if (isMidiSupportedForExercise(ex)) ex.usedMidiInput = true;
+
   // 2) Phase-2 MIDI-Spielübungen („Intervalle spielen“, „Akkorde greifen“, „Tonleitern & Modi spielen“)
   if (typeof isMidiPlayMode === "function" && isMidiPlayMode(ex.type)) {
     if (typeof handleMidiPlayNoteOn === "function") {
