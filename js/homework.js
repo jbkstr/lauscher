@@ -464,6 +464,12 @@ function sanitizeHomeworkPayload(raw) {
     out.bpm = bpm;
   }
 
+  if (isCadenceEndingMode(mode)) {
+    if (HOMEWORK_ALLOWED_KEY_MODES.includes(raw.keyMode) && raw.keyMode !== "fixed") {
+      out.keyMode = raw.keyMode;
+    }
+  }
+
   if (isCadenceMode(mode)) {
     if (raw.cadencePos === "random") out.cadencePos = "random";
     if (HOMEWORK_ALLOWED_KEY_MODES.includes(raw.keyMode) && raw.keyMode !== "fixed") {
@@ -922,6 +928,9 @@ function applyHomeworkConfigAndLaunch(hw) {
     state.settings.cadencePos = clean.cadencePos === "random" ? "random" : "last";
     state.settings.keyMode = clean.keyMode || "fixed";
     state.settings.timeSig = clean.timeSignature || "4/4";
+  }
+  if (isCadenceEndingMode(mode)) {
+    state.settings.keyMode = clean.keyMode || "fixed";
   }
   if (mode === "solfege" && clean.level === 17) {
     state.settings.solfegeCustomKey = clean.solfegeCustomKey || "C";

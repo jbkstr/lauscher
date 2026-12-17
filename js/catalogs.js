@@ -1604,17 +1604,31 @@ const INTERVAL_RANGE_LEVEL_POOLS = Object.freeze({
 });
 
 const EXERCISE_MODE_REGISTRY = Object.freeze({
+  // Stufe 5 (B6): Umkehrungen & Quartsextvorhalt – in Tagesrunde und Entdecker-Modus bewusst nicht enthalten
   "cadence": Object.freeze({
     label: "Kadenzen", category: "cadence", kind: "mix",
     levelSettingKey: "difficulty", practiceNodeLevelKey: null,
-    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
     explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
   }),
   "cadence-minor": Object.freeze({
     label: "Kadenzen (Moll)", category: "cadence", kind: "mix",
     levelSettingKey: "difficulty", practiceNodeLevelKey: null,
-    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
     explorerMaxLevel: 2, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
+  }),
+  // Schlussarten (B6): Ganz-, Halb-, Trug- und Plagalschluss benennen (prüfungsnah, im Entdecker-Modus ausgeblendet)
+  "cadence-endings": Object.freeze({
+    label: "Schlussarten", category: "cadence", kind: "mix",
+    levelSettingKey: "cadenceEndingDifficulty", practiceNodeLevelKey: "cadenceEndingDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "cadence-endings-minor": Object.freeze({
+    label: "Schlussarten (Moll)", category: "cadence", kind: "mix",
+    levelSettingKey: "cadenceEndingDifficulty", practiceNodeLevelKey: "cadenceEndingDifficulty",
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
   }),
   "interval-melodic": Object.freeze({
     label: "Intervalle (Aufwärts)", category: "interval", kind: "mix",
@@ -2360,6 +2374,56 @@ const EXAM_CATEGORY_LEVELS = {
         },
         modes: ["cadence-minor"],
         apply: { difficulty: 4, cadencePos: "random", keyMode: "all" }
+      },
+      // Prüfungsnah (B6, examGroup "range", eigener Abschnitt, im Entdecker-Modus ausgeblendet):
+      // gleiche Inhalte wie die Schlussarten-Stufen 1, 2 und 4 bzw. Kadenz-Stufe 5, jeweils Dur und Moll gemischt
+      {
+        id: "cadence_endings_open",
+        levelNumber: 1,
+        examGroup: "range",
+        title: { de: "Ganz- oder Halbschluss", en: "Perfect or imperfect cadence" },
+        desc: {
+          de: "Schluss auf der Tonika oder offen auf der Dominante – Grundstellung, Dur und Moll",
+          en: "Ending on the tonic or left open on the dominant – root position, major and minor"
+        },
+        modes: ["cadence-endings", "cadence-endings-minor"],
+        apply: { cadenceEndingDifficulty: 1, keyMode: "easy" }
+      },
+      {
+        id: "cadence_endings_three",
+        levelNumber: 2,
+        examGroup: "range",
+        title: { de: "Ganz-, Halb- oder Trugschluss", en: "Perfect, imperfect or interrupted" },
+        desc: {
+          de: "Drei Schlussarten in Grundstellung, Dur und Moll in leichten Tonarten",
+          en: "Three cadence types in root position, major and minor in easy keys"
+        },
+        modes: ["cadence-endings", "cadence-endings-minor"],
+        apply: { cadenceEndingDifficulty: 2, keyMode: "easy" }
+      },
+      {
+        id: "cadence_endings_all",
+        levelNumber: 3,
+        examGroup: "range",
+        title: { de: "Alle vier Schlussarten mit Umkehrungen", en: "All four cadences with inversions" },
+        desc: {
+          de: "Ganz-, Halb-, Trug- und Plagalschluss mit I⁶, ii⁶, Quartsextvorhalt und V⁷ – alle 12 Tonarten",
+          en: "Perfect, imperfect, interrupted and plagal with I⁶, ii⁶, cadential six-four and V⁷ – all 12 keys"
+        },
+        modes: ["cadence-endings", "cadence-endings-minor"],
+        apply: { cadenceEndingDifficulty: 4, keyMode: "all" }
+      },
+      {
+        id: "cadence_inversions",
+        levelNumber: 4,
+        examGroup: "range",
+        title: { de: "Kadenzakkorde mit Stellung", en: "Cadence chords with position" },
+        desc: {
+          de: "Akkord und Umkehrung bestimmen: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ u. a. an zufälliger Stelle, Dur und Moll",
+          en: "Name chord and inversion: I⁶, I⁶₄, ii⁶, ii⁶₅, V⁶, V⁶₅ and more in a random bar, major and minor"
+        },
+        modes: ["cadence", "cadence-minor"],
+        apply: { difficulty: 5, cadencePos: "random", keyMode: "easy" }
       }
     ]
   },
@@ -3306,7 +3370,8 @@ function sanitizeDroneMix(raw) {
 // 4 = Gemerkte Übungen (profile.savedExercises) & mehrstufige Übungsreihen in profile.mixes (steps[]),
 // 5 = Frühere Maskottchen-Accessoire-Felder (companionAccessory / companionAccessories) entfernt.
 // 6 = Klavierklang unabhängig vom Raumcharakter.
-const PROFILE_SCHEMA_VERSION = 6;
+// 7 = Anzeige-Option für Kadenz-Stufen (profile.harmonyLabels: "roman" | "functions"), Standard römisch.
+const PROFILE_SCHEMA_VERSION = 7;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -3399,6 +3464,12 @@ function migrateUserProfileSchema(raw, options = {}) {
     out.pianoSound = { ...ps, tone, ...(tone === "natural" ? {} : { legacyTone: tone }) };
     version = 6;
   }
+  if (version < 7) {
+    // 6 → 7: Kadenzen zeigen wahlweise Funktionssymbole. Bestehende Profile behalten die gewohnten
+    // römischen Stufen; nur ein bereits gültiger Wert bleibt erhalten.
+    out.harmonyLabels = out.harmonyLabels === "functions" ? "functions" : "roman";
+    version = 7;
+  }
   out.schemaVersion = version;
   return out;
 }
@@ -3438,6 +3509,8 @@ function createDefaultProfile() {
     tempoShowBpm: true,
     tempoShowBpmManual: false,
     solfegeLabels: "syllables",
+    // Kadenz-Anzeige: römische Stufen (Standard) oder Funktionssymbole (B6, Schema 7)
+    harmonyLabels: "roman",
     breakReminderEnabled: DEFAULT_BREAK_REMINDER_ENABLED,
     breakReminderMinutes: DEFAULT_BREAK_REMINDER_MINUTES,
     savedExercises: [],
@@ -3719,6 +3792,12 @@ function sanitizeExerciseConfig(raw, options = {}) {
   const bpmNum = parseInt(raw.bpm, 10);
   out.bpm = (doesExerciseModeSupportBpm(mode) && Number.isFinite(bpmNum) && bpmNum >= 55 && bpmNum <= 160) ? bpmNum : 0;
 
+  if (mode === "cadence-endings" || mode === "cadence-endings-minor") {
+    if (EXERCISE_CONFIG_ALLOWED_KEY_MODES.includes(raw.keyMode) && raw.keyMode !== "fixed") {
+      out.keyMode = raw.keyMode;
+    }
+  }
+
   if (mode === "cadence" || mode === "cadence-minor") {
     if (raw.cadencePos === "random") out.cadencePos = "random";
     if (EXERCISE_CONFIG_ALLOWED_KEY_MODES.includes(raw.keyMode) && raw.keyMode !== "fixed") {
@@ -3983,6 +4062,7 @@ function sanitizeUserProfile(raw) {
     tempoShowBpm: raw.tempoShowBpm !== false,
     tempoShowBpmManual: Boolean(raw.tempoShowBpmManual),
     solfegeLabels: raw.solfegeLabels === "numbers" ? "numbers" : "syllables",
+    harmonyLabels: raw.harmonyLabels === "functions" ? "functions" : "roman",
     breakReminderEnabled: breakEnabled,
     breakReminderMinutes: breakMinutes,
     savedExercises: savedExercises,

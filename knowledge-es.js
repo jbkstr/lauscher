@@ -2306,13 +2306,19 @@ const CATEGORY_HELP_GUIDES_ES = {
         </div>
       </div>
 
-      <h3>Los 4 niveles de dificultad (mayor &amp; menor)</h3>
+      <h3>Los 5 niveles de dificultad (mayor &amp; menor)</h3>
       <ul class="article-steps-list">
         <li><strong>Nivel 1 – Bases (I–V / i–V):</strong> Los cuatro pilares esenciales: <code>I, IV, V, vi</code> en mayor o <code>i, iv, V, VI</code> en menor.</li>
         <li><strong>Nivel 2 – Diatónico (ii–vi / ii°–VII):</strong> Todos los grados diatónicos principales (mayor con <code>ii</code> &amp; <code>iii</code>; menor con <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Nivel 3 – Ampliado (V/V / N6):</strong> Introduce <code>V7</code>, la dominante secundaria <code>V/V</code> y el acorde napolitano <code>N6</code> en menor.</li>
         <li><strong>Nivel 4 – Jazz &amp; tritono (bII7 / iiø7):</strong> Vocabulario completo hasta la sustitución tritonal <code>bII7</code> y el <code>ii–V</code> menor (<code>iiø7</code>).</li>
+        <li><strong>Nivel 5 – Inversiones (I⁶, I⁶₄–V, V⁶₅ …):</strong> nombra el acorde <em>y</em> su posición: acordes de sexta (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), de quinta y sexta (<code>ii⁶₅</code>, <code>V⁶₅</code>) y el seis-cuatro cadencial <code>I⁶₄</code> antes de la dominante, a cuatro voces con línea de bajo conducida (menor: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
+
+      <h3>Reconocer las cadencias</h3>
+      <p>En el tercer tipo de ejercicio, los compases 3 y 4 están ocultos: decides <strong>cómo termina la frase</strong>. <strong>Cadencia auténtica</strong> (<code>V → I</code>, llegada), <strong>semicadencia</strong> (<code>… → V</code>, abierta), <strong>cadencia rota</strong> (<code>V → vi</code> o <code>V → VI</code>, sorpresa) y <strong>cadencia plagal</strong> (<code>IV → I</code> o <code>iv → i</code>, como un «Amén»). El nivel 1 empieza con auténtica y semicadencia; el nivel 4 mezcla las cuatro con inversiones y seis-cuatro cadencial. En menor siempre suena la dominante mayor con su sensible.</p>
+      <h3>¿Grados o funciones?</h3>
+      <p>Encima de la lista de niveles (o en Ajustes, en «Notación de acordes») cambias entre números romanos (<code>I – IV – V</code>) y símbolos funcionales alemanes (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, en menor <code>t – s – D</code>). Un número en subíndice indica el bajo (<code>T₃</code> = tercera en el bajo). Tu progreso no cambia.</p>
 
       <div class="article-highlight-box">
         <h4>Controles, solo escucha &amp; examen</h4>

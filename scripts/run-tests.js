@@ -170,7 +170,7 @@ runTest("Übungs-Generatoren: alle Modi über mehrere Stufen ohne Fehler & valid
     "midi-scale": "midiScaleDifficulty"
   };
   // Jeder Modus muss seinen eigenen Generator erreichen (nicht den Intervall-Fallback in generateExercise)
-  const expectedTypeOverrides = { "cadence-minor": "cadence" };
+  const expectedTypeOverrides = { "cadence-minor": "cadence", "cadence-endings": "cadence-ending", "cadence-endings-minor": "cadence-ending" };
 
   let generatedCount = 0;
   for (const [mode, info] of Object.entries(catalog)) {

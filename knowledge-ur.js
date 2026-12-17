@@ -2312,13 +2312,19 @@ const CATEGORY_HELP_GUIDES_UR = {
         </div>
       </div>
 
-      <h3>مشکل کی 4 سطحیں (میجر اور مائنر)</h3>
+      <h3>مشکل کی 5 سطحیں (میجر اور مائنر)</h3>
       <ul class="article-steps-list">
         <li><strong>لیول 1 – بنیادی ستون (I–V / i–V):</strong> چار کلیدی ستون: میجر میں <code>I, IV, V, vi</code> اور مائنر میں <code>i, iv, V, VI</code>۔</li>
         <li><strong>لیول 2 – ڈایاٹونک (ii–vi / ii°–VII):</strong> تمام ڈایاٹونک درجات (میجر میں <code>ii</code> اور <code>iii</code>؛ مائنر میں <code>ii°, III, v, V, VII</code>)۔</li>
         <li><strong>لیول 3 – توسیعی (V/V / N6):</strong> <code>V7</code>، سیکنڈری ڈومیننٹ <code>V/V</code> اور مائنر میں نیپولٹن <code>N6</code> شامل۔</li>
         <li><strong>لیول 4 – جاز اور ٹرائی ٹون (bII7 / iiø7):</strong> ٹرائی ٹون متبادل <code>bII7</code> اور مائنر <code>ii–V</code> (<code>iiø7</code>) تک مکمل ذخیرہ۔</li>
+        <li><strong>لیول 5 – اُلٹاؤ (I⁶، I⁶₄–V، V⁶₅ …):</strong> کارڈ <em>اور</em> اس کی پوزیشن پہچانیں: سکستھ کارڈز (<code>I⁶</code>، <code>ii⁶</code>، <code>V⁶</code>)، فِفتھ-سکستھ کارڈز (<code>ii⁶₅</code>، <code>V⁶₅</code>) اور ڈومیننٹ سے پہلے کیڈنشل سکس-فور <code>I⁶₄</code> – رواں باس لائن کے ساتھ چار آوازی ترتیب میں (مائنر: <code>i⁶</code>، <code>ii°⁶</code>، <code>iiø⁶₅</code> …)۔</li>
       </ul>
+
+      <h3>کیڈنس کی اقسام پہچانیں</h3>
+      <p>تیسری قسم کی مشق میں بار 3 اور 4 چھپے ہوتے ہیں: آپ طے کرتے ہیں کہ <strong>جملہ کیسے ختم ہوتا ہے</strong>۔ <strong>مکمل کیڈنس</strong> (<code>V → I</code>، پہنچ گئے)، <strong>نصف کیڈنس</strong> (<code>… → V</code>، کھلا)، <strong>فریبی کیڈنس</strong> (<code>V → vi</code> یا <code>V → VI</code>، حیرت) اور <strong>پلیگل کیڈنس</strong> (<code>IV → I</code> یا <code>iv → i</code>، ”آمین“ کی طرح)۔ لیول 1 مکمل اور نصف کیڈنس سے شروع ہوتا ہے، لیول 4 چاروں کو اُلٹاؤ اور کیڈنشل سکس-فور کے ساتھ ملاتا ہے۔ مائنر میں ہمیشہ لیڈنگ ٹون والا میجر ڈومیننٹ سنائی دیتا ہے۔</p>
+      <h3>درجات یا فنکشنز؟</h3>
+      <p>لیولز کی فہرست کے اوپر (یا سیٹنگز میں ”کارڈ کی علامات“ کے تحت) آپ رومن اعداد (<code>I – IV – V</code>) اور جرمن فنکشن علامات (<code>T – S – D</code>، <code>Tp</code>، <code>DD</code>، <code>D⁷</code>، <code>S⁶₅</code>، مائنر میں <code>t – s – D</code>) کے درمیان بدل سکتے ہیں۔ نیچے لکھا عدد باس کا سُر بتاتا ہے (<code>T₃</code> = باس میں تیسرا)۔ آپ کی پیش رفت وہی رہتی ہے۔</p>
 
       <div class="article-highlight-box">
         <h4>کنٹرولز، صرف سنیں اور امتحان</h4>

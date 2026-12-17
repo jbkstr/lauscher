@@ -26,6 +26,9 @@ function getLocalizedExamModeName(mode) {
   const names = {
     cadence: tr("Kadenzen", "Cadences"),
     "cadence-minor": tr("Kadenzen (Moll)", "Cadences (Minor)"),
+    "cadence-endings": tr("Schlussarten", "Cadence Endings"),
+    "cadence-endings-minor": tr("Schlussarten (Moll)", "Cadence Endings (Minor)"),
+    "cadence-ending": tr("Schlussarten", "Cadence Endings"),
     "interval-melodic": tr("Intervalle (Aufwärts)", "Intervals (Ascending)"),
     "interval-melodic-down": tr("Intervalle (Abwärts)", "Intervals (Descending)"),
     "interval-harmonic": tr("Intervalle (Harmonisch)", "Intervals (Harmonic)"),
@@ -552,7 +555,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     ? `
       <section class="exam-setup-section">
         <div class="exam-sec-head">
-          <h2 class="exam-sec-title">${escapeHtml(categoryKey === "chords"
+          <h2 class="exam-sec-title">${escapeHtml(categoryKey === "chords" || categoryKey === "cadence"
             ? tr("Prüfungsnah", "Exam-style")
             : tr("Nach Umfang (prüfungsnah)", "By range (exam-style)"))}</h2>
         </div>
@@ -560,6 +563,11 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
           ? tr(
             "Akkordtypen und Stellungen im vierstimmigen Satz, wie sie viele Musikprüfungen verlangen.",
             "Chord qualities and inversions in four-part voicing, as many music exams ask for."
+          )
+          : categoryKey === "cadence"
+          ? tr(
+            "Schlussarten und Kadenzakkorde mit Umkehrungen, wie sie viele Musikprüfungen verlangen.",
+            "Cadence types and cadence chords with inversions, as many music exams ask for."
           )
           : tr(
             "Genau die Intervalle, die viele Musikprüfungen verlangen – nacheinander auf- und abwärts sowie zusammen.",
@@ -1300,6 +1308,23 @@ function buildExamChoiceSnapshot(ex, chosenKey) {
       activeTimeSig: state.activeTimeSig,
       targetIndex: ex.targetIndex,
       bars: (ex.bars || []).map(b => ({ symbol: b.symbol, notes: b.notes, bass: b.bass })),
+      // Stufe 5 (B6): eigene Wahl im selben Satz-Kontext nachspielen
+      ...(ex.voiceLed ? { voiceLed: true, keys: (ex.bars || []).map(b => b.key) } : {}),
+      chosenKey: chosenKey,
+      targetKey: targetKey
+    };
+  }
+  if (type === "cadence-ending") {
+    return {
+      type: "cadence-ending",
+      rootMidi: ex.rootMidi || HARMONIC_DATA.roots[state.currentKey]?.midi || 60,
+      currentKey: state.currentKey,
+      activeBpm: state.activeBpm,
+      activeTimeSig: state.activeTimeSig,
+      tonality: ex.tonality || "major",
+      endingLevel: ex.endingLevel || 1,
+      degreeKeys: Array.isArray(ex.degreeKeys) ? [...ex.degreeKeys] : [],
+      bars: (ex.bars || []).map(b => ({ symbol: b.symbol, notes: b.notes, bass: b.bass })),
       chosenKey: chosenKey,
       targetKey: targetKey
     };
@@ -1454,7 +1479,9 @@ function recordExamQuestionEntry(entry) {
   // Moll-Kadenzen laufen als ex.type "cadence" (gemeinsame Wiedergabe & Auswertung). Im Verlauf zählt der
   // Prüfungsmodus – sonst zeigt die Aufschlüsselung „Kadenzen“ und „Schwächstes Modul üben“ startet Dur.
   const planMode = Array.isArray(exam.plan) ? exam.plan[exam.currentIdx] : null;
-  const mode = planMode === "cadence-minor" && entry.mode === "cadence" ? planMode : entry.mode;
+  const mode = (planMode === "cadence-minor" && entry.mode === "cadence") || (isCadenceEndingMode(planMode) && entry.mode === "cadence-ending")
+    ? planMode
+    : entry.mode;
   exam.questions.push({
     qIndex: idx + 1,
     mode,
@@ -1557,7 +1584,9 @@ function handleExamChoiceAnswer(ex, selectedKey, btnElement) {
   document.getElementById("stageFunctionText").textContent = ex.targetItem.label;
 
   const revealAllNonRef = ex.type === "rhythm-meter" || (ex.type === "rhythm-groove" && ex.grooveKind === "style");
+  if (Array.isArray(ex.hiddenIndices) && typeof revealCadenceEndingBars === "function") revealCadenceEndingBars(ex);
   ex.bars.forEach((bar, i) => {
+    if (Array.isArray(ex.hiddenIndices)) return;
     if (i === ex.targetIndex || (revealAllNonRef && bar.key !== "ref")) {
       const card = document.getElementById(`barCard_${i}`);
       if (card) {
@@ -3156,13 +3185,27 @@ function playSingleExamReviewSnapshot(snap, side) {
   const currentId = audioEngine.playbackId;
   const type = snap.type;
 
-  if (type === "cadence") {
+  if (type === "cadence" || type === "cadence-ending") {
     const bpm = snap.activeBpm || 120;
     const timing = getCadenceStepTiming(bpm, snap.activeTimeSig || "4/4");
-    const bars = Array.isArray(snap.bars) ? [...snap.bars] : [];
-    if (side === "chosen" && key && HARMONIC_DATA.degrees[key] && Number.isInteger(snap.targetIndex) && bars[snap.targetIndex]) {
-      const ch = buildChordNotes(snap.rootMidi || 60, HARMONIC_DATA.degrees[key]);
-      bars[snap.targetIndex] = { notes: ch.chordNotes, bass: ch.bassNote };
+    let bars = Array.isArray(snap.bars) ? [...snap.bars] : [];
+    if (type === "cadence-ending") {
+      if (side === "chosen" && key) {
+        const altKeys = buildCadenceEndingAlternativeKeys({
+          degreeKeys: snap.degreeKeys, tonality: snap.tonality, endingLevel: snap.endingLevel
+        }, key);
+        if (altKeys) bars = voiceCadenceProgression(altKeys, snap.rootMidi || 60).map(v => ({ notes: v.notes, bass: v.bass }));
+      }
+    } else if (side === "chosen" && key && HARMONIC_DATA.degrees[key] && Number.isInteger(snap.targetIndex) && bars[snap.targetIndex]) {
+      if (snap.voiceLed && Array.isArray(snap.keys) && snap.keys.length === bars.length) {
+        const keys = [...snap.keys];
+        keys[snap.targetIndex] = key;
+        const v = voiceCadenceProgression(keys, snap.rootMidi || 60)[snap.targetIndex];
+        bars[snap.targetIndex] = { notes: v.notes, bass: v.bass };
+      } else {
+        const ch = buildChordNotes(snap.rootMidi || 60, HARMONIC_DATA.degrees[key]);
+        bars[snap.targetIndex] = { notes: ch.chordNotes, bass: ch.bassNote };
+      }
     }
     bars.forEach((b, idx) => {
       const delay = idx * timing.stepMs;

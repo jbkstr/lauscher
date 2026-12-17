@@ -747,7 +747,14 @@ function getLocalizedKeyName(keyCode) {
 }
 
 function getLocalizedDegreeDef(degKey) {
-  return localizeEntryByTable(HARMONIC_DATA.degrees[degKey], "degrees", degKey);
+  const def = localizeEntryByTable(HARMONIC_DATA.degrees[degKey], "degrees", degKey);
+  // Anzeige-Option Funktionssymbole (profile.harmonyLabels): nur „roman“ wechselt, der Schlüssel bleibt.
+  // romanNumeral behält die Stufenbezeichnung für Erklärtexte.
+  if (def && typeof formatDegreeDisplaySymbol === "function") {
+    const shown = formatDegreeDisplaySymbol(degKey, def.roman);
+    return { ...def, romanNumeral: def.roman, roman: shown };
+  }
+  return def;
 }
 
 const INTERVAL_GERMAN_SYMBOLS = {

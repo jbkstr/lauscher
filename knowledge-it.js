@@ -2306,13 +2306,19 @@ const CATEGORY_HELP_GUIDES_IT = {
         </div>
       </div>
 
-      <h3>I 4 livelli di difficoltà (maggiore &amp; minore)</h3>
+      <h3>I 5 livelli di difficoltà (maggiore &amp; minore)</h3>
       <ul class="article-steps-list">
         <li><strong>Livello 1 – Basi (I–V / i–V):</strong> I quattro pilastri essenziali: <code>I, IV, V, vi</code> in maggiore oppure <code>i, iv, V, VI</code> in minore.</li>
         <li><strong>Livello 2 – Diatonico (ii–vi / ii°–VII):</strong> Tutti i gradi diatonici principali (maggiore con <code>ii</code> &amp; <code>iii</code>; minore con <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Livello 3 – Esteso (V/V / N6):</strong> Introduce <code>V7</code>, la dominante secondaria <code>V/V</code> e l’accordo napoletano <code>N6</code> in minore.</li>
         <li><strong>Livello 4 – Jazz &amp; tritono (bII7 / iiø7):</strong> Vocabolario completo fino alla sostituzione di tritono <code>bII7</code> e al <code>ii–V</code> minore (<code>iiø7</code>).</li>
+        <li><strong>Livello 5 – Rivolti (I⁶, I⁶₄–V, V⁶₅ …):</strong> riconosci l’accordo <em>e</em> la posizione: accordi di sesta (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), di quinta e sesta (<code>ii⁶₅</code>, <code>V⁶₅</code>) e la quarta e sesta di cadenza <code>I⁶₄</code> prima della dominante – a quattro voci con basso condotto (minore: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
+
+      <h3>Riconoscere le cadenze</h3>
+      <p>Nel terzo tipo di esercizio le battute 3 e 4 sono nascoste: stabilisci <strong>come finisce la frase</strong>. <strong>Cadenza perfetta</strong> (<code>V → I</code>, arrivo), <strong>cadenza sospesa</strong> (<code>… → V</code>, aperta), <strong>cadenza d’inganno</strong> (<code>V → vi</code> o <code>V → VI</code>, sorpresa) e <strong>cadenza plagale</strong> (<code>IV → I</code> o <code>iv → i</code>, come un «Amen»). Il livello 1 inizia con perfetta e sospesa, il livello 4 mescola tutte e quattro con rivolti e quarta e sesta di cadenza. In minore si sente sempre la dominante maggiore con la sensibile.</p>
+      <h3>Gradi o funzioni?</h3>
+      <p>Sopra l’elenco dei livelli (o nelle impostazioni, alla voce «Notazione degli accordi») passi dai numeri romani (<code>I – IV – V</code>) ai simboli funzionali tedeschi (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, in minore <code>t – s – D</code>). Un numero in pedice indica il basso (<code>T₃</code> = terza al basso). I tuoi progressi restano invariati.</p>
 
       <div class="article-highlight-box">
         <h4>Comandi, solo ascolto &amp; esame</h4>

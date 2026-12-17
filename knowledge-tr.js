@@ -2306,13 +2306,19 @@ const CATEGORY_HELP_GUIDES_TR = {
         </div>
       </div>
 
-      <h3>4 zorluk seviyesi (majör &amp; minör)</h3>
+      <h3>5 zorluk seviyesi (majör &amp; minör)</h3>
       <ul class="article-steps-list">
         <li><strong>Seviye 1 – Temeller (I–V / i–V):</strong> Dört temel dayanak: majörde <code>I, IV, V, vi</code> veya minörde <code>i, iv, V, VI</code>.</li>
         <li><strong>Seviye 2 – Diyatonik (ii–vi / ii°–VII):</strong> Tüm ana diyatonik dereceler (majörde <code>ii</code> &amp; <code>iii</code>; minörde <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Seviye 3 – Genişletilmiş (V/V / N6):</strong> <code>V7</code>, ikincil dominant <code>V/V</code> ve minörde Napoliten akor <code>N6</code> eklenir.</li>
         <li><strong>Seviye 4 – Caz &amp; triton (bII7 / iiø7):</strong> Triton ikamesi <code>bII7</code> ve minör <code>ii–V</code> (<code>iiø7</code>) dahil tam sözlük.</li>
+        <li><strong>Seviye 5 – Çevrimler (I⁶, I⁶₄–V, V⁶₅ …):</strong> Akoru <em>ve</em> pozisyonunu bul: altılı akorlar (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), beşli-altılı akorlar (<code>ii⁶₅</code>, <code>V⁶₅</code>) ve dominanttan önce kadans altı-dörtlüsü <code>I⁶₄</code> – yönlendirilmiş bas hattıyla dört sesli yazı (minör: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
+
+      <h3>Kadans türlerini tanımak</h3>
+      <p>Üçüncü alıştırma türünde 3. ve 4. ölçü gizlidir: <strong>cümlenin nasıl bittiğini</strong> belirlersin. <strong>Tam kadans</strong> (<code>V → I</code>, vardı), <strong>yarım kadans</strong> (<code>… → V</code>, açık), <strong>aldatıcı kadans</strong> (<code>V → vi</code> ya da <code>V → VI</code>, sürpriz) ve <strong>plagal kadans</strong> (<code>IV → I</code> ya da <code>iv → i</code>, bir “Amin” gibi). Seviye 1 tam ve yarım kadansla başlar, seviye 4 dördünü çevrimler ve kadans altı-dörtlüsüyle karıştırır. Minörde her zaman yedenli majör dominant duyulur.</p>
+      <h3>Dereceler mi, işlevler mi?</h3>
+      <p>Seviye listesinin üstünde (ya da Ayarlar’da “Akor Gösterimi” altında) Roma rakamları (<code>I – IV – V</code>) ile Alman işlev sembolleri (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, minörde <code>t – s – D</code>) arasında geçiş yaparsın. Alt simge sayı bas sesini gösterir (<code>T₃</code> = basta üçlü). İlerlemen aynı kalır.</p>
 
       <div class="article-highlight-box">
         <h4>Kontroller, yalnızca dinleme &amp; sınav</h4>

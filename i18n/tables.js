@@ -253,6 +253,28 @@ registerColocatedTables({
       tr: "Kadanslar (Minör)",
       ar: "القفلات الموسيقية (الصغير)"
     },
+    "cadence-endings": {
+      en: "Cadence Endings",
+      fr: "Types de cadences",
+      es: "Tipos de cadencia",
+      it: "Tipi di cadenza",
+      pl: "Rodzaje kadencji",
+      uk: "Види кадансів",
+      ur: "کیڈنس کی اقسام",
+      tr: "Kadans türleri",
+      ar: "أنواع القفلات"
+    },
+    "cadence-endings-minor": {
+      en: "Cadence Endings (Minor)",
+      fr: "Types de cadences (mineur)",
+      es: "Tipos de cadencia (menor)",
+      it: "Tipi di cadenza (minore)",
+      pl: "Rodzaje kadencji (moll)",
+      uk: "Види кадансів (мінор)",
+      ur: "کیڈنس کی اقسام (مائنر)",
+      tr: "Kadans türleri (minör)",
+      ar: "أنواع القفلات (الصغير)"
+    },
     "interval-melodic": {
       en: "Intervals (Ascending)",
       fr: "Intervalles (Ascendants)",
@@ -1176,6 +1198,164 @@ registerColocatedTables({
       ur: { label: "نیپولیٹن (♭II⁶)", short: "N6" },
       tr: { label: "Napoliten (♭II⁶)", short: "N6" },
       ar: { label: "التآلف النابولي (♭II⁶)", short: "N6" }
+    },
+    // B6: Kadenz-Umkehrungen
+    "I6": {
+      en: { label: "Tonic first inversion", short: "Third in bass" },
+      fr: { label: "Tonique, premier renversement", short: "Tierce à la basse" },
+      es: { label: "Tónica en primera inversión", short: "Tercera en el bajo" },
+      it: { label: "Tonica in primo rivolto", short: "Terza al basso" },
+      pl: { label: "Tonika w pierwszym przewrocie", short: "Tercja w basie" },
+      uk: { label: "Тонічний секстакорд", short: "Терція в басу" },
+      ur: { label: "ٹانک پہلا اُلٹاؤ", short: "باس میں تیسرا" },
+      tr: { label: "Tonik birinci çevrim", short: "Basta üçlü" },
+      ar: { label: "القرار في الانقلاب الأول", short: "الثالثة في الباص" }
+    },
+    "I64": {
+      en: { label: "Cadential six-four", short: "Fifth in bass" },
+      fr: { label: "Quarte et sixte de cadence", short: "Quinte à la basse" },
+      es: { label: "Seis-cuatro cadencial", short: "Quinta en el bajo" },
+      it: { label: "Quarta e sesta di cadenza", short: "Quinta al basso" },
+      pl: { label: "Kwartsekstakord kadencyjny", short: "Kwinta w basie" },
+      uk: { label: "Кадансовий квартсекстакорд", short: "Квінта в басу" },
+      ur: { label: "کیڈنشل سکس-فور", short: "باس میں پانچواں" },
+      tr: { label: "Kadans altı-dörtlüsü", short: "Basta beşli" },
+      ar: { label: "السادسة والرابعة القفلية", short: "الخامسة في الباص" }
+    },
+    "ii6": {
+      en: { label: "Supertonic first inversion", short: "ii⁶" },
+      fr: { label: "Sus-tonique, premier renversement", short: "ii⁶" },
+      es: { label: "Supertónica en primera inversión", short: "ii⁶" },
+      it: { label: "Sopratonica in primo rivolto", short: "ii⁶" },
+      pl: { label: "Supertonika w pierwszym przewrocie", short: "ii⁶" },
+      uk: { label: "Секстакорд II ступеня", short: "ii⁶" },
+      ur: { label: "سپرٹانک پہلا اُلٹاؤ", short: "ii⁶" },
+      tr: { label: "Üst tonik birinci çevrim", short: "ii⁶" },
+      ar: { label: "الدرجة الثانية في الانقلاب الأول", short: "ii⁶" }
+    },
+    "ii65": {
+      en: { label: "Subdominant with added sixth", short: "ii⁶₅" },
+      fr: { label: "Sous-dominante avec sixte ajoutée", short: "ii⁶₅" },
+      es: { label: "Subdominante con sexta añadida", short: "ii⁶₅" },
+      it: { label: "Sottodominante con sesta aggiunta", short: "ii⁶₅" },
+      pl: { label: "Subdominanta z sekstą dodaną", short: "ii⁶₅" },
+      uk: { label: "Субдомінанта з доданою секстою", short: "ii⁶₅" },
+      ur: { label: "اضافی چھٹے کے ساتھ سب ڈومیننٹ", short: "ii⁶₅" },
+      tr: { label: "Eklenmiş altılılı subdominant", short: "ii⁶₅" },
+      ar: { label: "تحت المسيطر مع السادسة المضافة", short: "ii⁶₅" }
+    },
+    "V6": {
+      en: { label: "Dominant first inversion", short: "Leading note in bass" },
+      fr: { label: "Dominante, premier renversement", short: "Sensible à la basse" },
+      es: { label: "Dominante en primera inversión", short: "Sensible en el bajo" },
+      it: { label: "Dominante in primo rivolto", short: "Sensibile al basso" },
+      pl: { label: "Dominanta w pierwszym przewrocie", short: "Dźwięk prowadzący w basie" },
+      uk: { label: "Домінантовий секстакорд", short: "Вступний тон у басу" },
+      ur: { label: "ڈومیننٹ پہلا اُلٹاؤ", short: "باس میں لیڈنگ ٹون" },
+      tr: { label: "Dominant birinci çevrim", short: "Basta yeden" },
+      ar: { label: "المسيطر في الانقلاب الأول", short: "الحساسة في الباص" }
+    },
+    "V65": {
+      en: { label: "Dominant seventh, first inversion", short: "V⁶₅" },
+      fr: { label: "Septième de dominante, 1er renversement", short: "V⁶₅" },
+      es: { label: "Séptima de dominante, 1.ª inversión", short: "V⁶₅" },
+      it: { label: "Settima di dominante, 1° rivolto", short: "V⁶₅" },
+      pl: { label: "Septymowy dominanty, 1. przewrót", short: "V⁶₅" },
+      uk: { label: "Домінантовий квінтсекстакорд", short: "V⁶₅" },
+      ur: { label: "ڈومیننٹ سیونتھ، پہلا اُلٹاؤ", short: "V⁶₅" },
+      tr: { label: "Dominant yedili, 1. çevrim", short: "V⁶₅" },
+      ar: { label: "سباعي المسيطر، الانقلاب الأول", short: "V⁶₅" }
+    },
+    "i6": {
+      en: { label: "Minor tonic first inversion", short: "Third in bass" },
+      fr: { label: "Tonique mineure, 1er renversement", short: "Tierce à la basse" },
+      es: { label: "Tónica menor en 1.ª inversión", short: "Tercera en el bajo" },
+      it: { label: "Tonica minore in primo rivolto", short: "Terza al basso" },
+      pl: { label: "Tonika molowa w 1. przewrocie", short: "Tercja w basie" },
+      uk: { label: "Мінорний тонічний секстакорд", short: "Терція в басу" },
+      ur: { label: "مائنر ٹانک پہلا اُلٹاؤ", short: "باس میں تیسرا" },
+      tr: { label: "Minör tonik 1. çevrim", short: "Basta üçlü" },
+      ar: { label: "القرار الصغير في الانقلاب الأول", short: "الثالثة في الباص" }
+    },
+    "i64": {
+      en: { label: "Cadential six-four (minor)", short: "Fifth in bass" },
+      fr: { label: "Quarte et sixte de cadence (mineur)", short: "Quinte à la basse" },
+      es: { label: "Seis-cuatro cadencial (menor)", short: "Quinta en el bajo" },
+      it: { label: "Quarta e sesta di cadenza (minore)", short: "Quinta al basso" },
+      pl: { label: "Kwartsekstakord kadencyjny (moll)", short: "Kwinta w basie" },
+      uk: { label: "Кадансовий квартсекстакорд (мінор)", short: "Квінта в басу" },
+      ur: { label: "کیڈنشل سکس-فور (مائنر)", short: "باس میں پانچواں" },
+      tr: { label: "Kadans altı-dörtlüsü (minör)", short: "Basta beşli" },
+      ar: { label: "السادسة والرابعة القفلية (صغير)", short: "الخامسة في الباص" }
+    },
+    "iio6": {
+      en: { label: "Diminished supertonic, first inversion", short: "ii°⁶" },
+      fr: { label: "Sus-tonique diminuée, 1er renversement", short: "ii°⁶" },
+      es: { label: "Supertónica disminuida, 1.ª inversión", short: "ii°⁶" },
+      it: { label: "Sopratonica diminuita, 1° rivolto", short: "ii°⁶" },
+      pl: { label: "Zmniejszony II stopień, 1. przewrót", short: "ii°⁶" },
+      uk: { label: "Зменшений секстакорд II ступеня", short: "ii°⁶" },
+      ur: { label: "ڈِمنشڈ سپرٹانک، پہلا اُلٹاؤ", short: "ii°⁶" },
+      tr: { label: "Eksik üst tonik, 1. çevrim", short: "ii°⁶" },
+      ar: { label: "الدرجة الثانية الناقصة، الانقلاب الأول", short: "ii°⁶" }
+    },
+    "ii7b5_65": {
+      en: { label: "Half-diminished seventh, first inversion", short: "iiø⁶₅" },
+      fr: { label: "Septième semi-diminuée, 1er renversement", short: "iiø⁶₅" },
+      es: { label: "Séptima semidisminuida, 1.ª inversión", short: "iiø⁶₅" },
+      it: { label: "Settima semidiminuita, 1° rivolto", short: "iiø⁶₅" },
+      pl: { label: "Półzmniejszony septymowy, 1. przewrót", short: "iiø⁶₅" },
+      uk: { label: "Напівзменшений квінтсекстакорд", short: "iiø⁶₅" },
+      ur: { label: "ہاف ڈِمنشڈ سیونتھ، پہلا اُلٹاؤ", short: "iiø⁶₅" },
+      tr: { label: "Yarım eksik yedili, 1. çevrim", short: "iiø⁶₅" },
+      ar: { label: "السباعي نصف الناقص، الانقلاب الأول", short: "iiø⁶₅" }
+    }
+  },
+  // B6: Schlussarten (label = ausführlicher Name, short = Kachel-Name)
+  cadenceEndings: {
+    "authentic": {
+      en: { label: "Perfect (authentic) cadence", short: "Perfect" },
+      fr: { label: "Cadence parfaite", short: "Parfaite" },
+      es: { label: "Cadencia auténtica (perfecta)", short: "Auténtica" },
+      it: { label: "Cadenza perfetta", short: "Perfetta" },
+      pl: { label: "Kadencja doskonała (autentyczna)", short: "Doskonała" },
+      uk: { label: "Повний (автентичний) каданс", short: "Повний" },
+      ur: { label: "مکمل (اصلی) کیڈنس", short: "مکمل" },
+      tr: { label: "Tam (otantik) kadans", short: "Tam kadans" },
+      ar: { label: "القفلة التامة", short: "تامة" }
+    },
+    "half": {
+      en: { label: "Imperfect (half) cadence", short: "Imperfect" },
+      fr: { label: "Demi-cadence", short: "Demi-cadence" },
+      es: { label: "Semicadencia", short: "Semicadencia" },
+      it: { label: "Cadenza sospesa (semicadenza)", short: "Sospesa" },
+      pl: { label: "Półkadencja", short: "Półkadencja" },
+      uk: { label: "Половинний каданс", short: "Половинний" },
+      ur: { label: "نصف کیڈنس", short: "نصف" },
+      tr: { label: "Yarım kadans", short: "Yarım kadans" },
+      ar: { label: "نصف القفلة", short: "نصف قفلة" }
+    },
+    "deceptive": {
+      en: { label: "Interrupted (deceptive) cadence", short: "Interrupted" },
+      fr: { label: "Cadence rompue", short: "Rompue" },
+      es: { label: "Cadencia rota (deceptiva)", short: "Rota" },
+      it: { label: "Cadenza d’inganno", short: "D’inganno" },
+      pl: { label: "Kadencja zwodnicza", short: "Zwodnicza" },
+      uk: { label: "Перерваний каданс", short: "Перерваний" },
+      ur: { label: "فریبی کیڈنس", short: "فریبی" },
+      tr: { label: "Aldatıcı kadans", short: "Aldatıcı" },
+      ar: { label: "القفلة الخادعة", short: "خادعة" }
+    },
+    "plagal": {
+      en: { label: "Plagal cadence", short: "Plagal" },
+      fr: { label: "Cadence plagale", short: "Plagale" },
+      es: { label: "Cadencia plagal", short: "Plagal" },
+      it: { label: "Cadenza plagale", short: "Plagale" },
+      pl: { label: "Kadencja plagalna", short: "Plagalna" },
+      uk: { label: "Плагальний каданс", short: "Плагальний" },
+      ur: { label: "پلیگل کیڈنس", short: "پلیگل" },
+      tr: { label: "Plagal kadans", short: "Plagal" },
+      ar: { label: "القفلة البلاغالية (الكنسية)", short: "بلاغالية" }
     }
   },
   intervals: {

@@ -3959,6 +3959,169 @@ Object.assign(TUTORIAL_RECIPES, {
   }
 });
 
+// ---------- B6: SCHLUSSARTEN (Ganz-, Halb-, Trug-, Plagalschluss) ----------
+
+/** Vier Lehrbuch-Schlüsse in C-Dur bzw. c-Moll, gleicher Satz wie in der Übung */
+const TUTORIAL_CADENCE_ENDING_PATTERNS = Object.freeze({
+  authentic: ["I", "IV", "V", "I"],
+  half: ["I", "IV", "I", "V"],
+  deceptive: ["I", "IV", "V", "vi"],
+  plagal: ["I", "vi", "IV", "I"]
+});
+
+function getTutorialCadenceEndingKeys(endingKey, isMinor) {
+  const keys = TUTORIAL_CADENCE_ENDING_PATTERNS[endingKey] || TUTORIAL_CADENCE_ENDING_PATTERNS.authentic;
+  return isMinor ? keys.map(toMinorCadenceKey) : [...keys];
+}
+
+function playTutorialCadenceEnding(endingKey, isMinor) {
+  if (!audioEngine?.isInitialized) return;
+  const voiced = voiceCadenceProgression(getTutorialCadenceEndingKeys(endingKey, isMinor), 60);
+  voiced.forEach((v, idx) => {
+    scheduleTutorialTimer(() => {
+      audioEngine.playStep(v.notes, idx === voiced.length - 1 ? 1.25 : 0.7, v.bass, "cadence");
+    }, idx * 680);
+  });
+}
+
+function buildCuratedCadenceEndingDemoExercise(baseEx) {
+  const isMinor = baseEx?.tonality === "minor" || state?.settings?.mode === "cadence-endings-minor";
+  const tonality = isMinor ? "minor" : "major";
+  const pool = Array.isArray(baseEx?.choices) && baseEx.choices.length
+    ? [...baseEx.choices]
+    : getCadenceEndingPoolForLevel(getCadenceEndingLevel());
+  const raw = getTutorialCadenceEndingKeys("authentic", isMinor);
+  const rootMidi = 60;
+  const voiced = voiceCadenceProgression(raw, rootMidi);
+  const bars = raw.map((k, i) => buildCadenceBarFromVoicing(k, voiced[i]));
+  const def = getLocalizedCadenceEndingDef("authentic", tonality);
+  return {
+    type: "cadence-ending",
+    isTutorialDemo: true,
+    tonality,
+    keyName: getKeyDisplayName("C", tonality),
+    targetIndex: 2,
+    hiddenIndices: [2, 3],
+    targetItem: { ...def, notes: bars[3].notes, bass: bars[3].bass },
+    bars,
+    degreeKeys: raw,
+    choices: pool,
+    reviewScope: isMinor ? "cadence-endings-minor" : "cadence-endings",
+    reviewKey: "authentic",
+    endingLevel: 1,
+    rootMidi,
+    voiceLed: true
+  };
+}
+
+function getCadenceEndingScaffoldTip(ex) {
+  const key = ex?.targetItem?.key || "";
+  if (key === "authentic") return tr("Tipp: Spannung, dann Ruhe – die Musik kommt zuhause an.", "Tip: Tension, then rest – the music arrives home.");
+  if (key === "half") return tr("Tipp: Der letzte Akkord bleibt in der Luft hängen – da kommt noch etwas.", "Tip: The last chord hangs in the air – more is coming.");
+  if (key === "deceptive") return tr("Tipp: Du erwartest Zuhause, aber es klingt weich und überrascht.", "Tip: You expect home, but it sounds soft and surprised.");
+  if (key === "plagal") return tr("Tipp: Ruhig und ohne Leitton-Zug – wie ein „Amen“.", "Tip: Calm and without a leading-note pull – like an “Amen”.");
+  return tr("Tipp: Achte nur auf die letzten beiden Takte.", "Tip: Focus on the last two bars only.");
+}
+
+function getCadenceEndingScaffoldAha(ex) {
+  const key = ex?.targetItem?.key || "";
+  if (key === "authentic") return tr("Ganzschluss: Die Dominante löst sich in die Tonika auf.", "Perfect cadence: the dominant resolves to the tonic.");
+  if (key === "half") return tr("Halbschluss: Die Phrase endet offen auf der Dominante.", "Imperfect cadence: the phrase ends open on the dominant.");
+  if (key === "deceptive") return tr("Trugschluss: Statt der Tonika kommt die Parallele.", "Interrupted cadence: the relative chord replaces the tonic.");
+  if (key === "plagal") return tr("Plagalschluss: Subdominante → Tonika, ganz ohne Leitton.", "Plagal cadence: subdominant → tonic, with no leading note.");
+  return tr("Stark! Achte beim nächsten Mal wieder auf das Ende der Phrase.", "Great! Next time, listen again to how the phrase ends.");
+}
+
+Object.assign(TUTORIAL_RECIPES, {
+  "cadence-ending": {
+    groupId: "cadence-ending",
+    title: () => tr("Schlussarten verstehen", "Understanding Cadence Endings"),
+    lens: {
+      ideaTitle: () => tr("Wie endet eine Phrase?", "How does a phrase end?"),
+      ideaText: () => tr(
+        "Wie ein Satz endet auch eine musikalische Phrase mit einem Satzzeichen: Punkt (Ganzschluss), Komma (Halbschluss), Überraschung (Trugschluss) oder ein ruhiges „Amen“ (Plagalschluss).",
+        "Like a sentence, a musical phrase ends with punctuation: a full stop (perfect), a comma (imperfect), a surprise (interrupted) or a calm “Amen” (plagal)."
+      ),
+      ideaMascotNote: () => tr(
+        "Entscheidend sind nur die letzten beiden Akkorde – Takt 1 und 2 stellen dir nur das Zuhause vor.",
+        "Only the last two chords decide – bars 1 and 2 just set up home."
+      ),
+      ideaSvg: (ex) => buildTutorialJourneySvg("overview", ex?.tonality === "minor"),
+      contrastTitle: () => tr("Hör die Schlüsse nacheinander!", "Hear the endings one by one!"),
+      contrastHint: () => tr(
+        "Alle beginnen gleich – achte nur darauf, wie sie enden.",
+        "They all start the same way – just listen to how they end."
+      ),
+      contrastDoneHint: () => tr(
+        "Genau so unterscheiden sich die Schlussarten: angekommen, offen, überrascht oder feierlich ruhig.",
+        "That is how the cadences differ: arrived, open, surprised or solemnly calm."
+      ),
+      contrastSvg: (activeId, ex) => buildTutorialJourneySvg(activeId === "authentic" ? "full" : (activeId === "half" ? "tension" : "overview"), ex?.tonality === "minor"),
+      contrastOptions: (ex) => {
+        const isMinor = ex?.tonality === "minor";
+        const ton = isMinor ? "minor" : "major";
+        const pool = Array.isArray(ex?.choices) && ex.choices.length ? ex.choices : CADENCE_ENDING_KEYS;
+        const meta = {
+          authentic: { tone: "sage", sub: tr("kommt zur Ruhe", "comes to rest") },
+          half: { tone: "peach", sub: tr("bleibt offen", "stays open") },
+          deceptive: { tone: "lilac", sub: tr("biegt überraschend ab", "swerves unexpectedly") },
+          plagal: { tone: "sage", sub: tr("ruhig wie ein „Amen“", "calm like an “Amen”") }
+        };
+        return CADENCE_ENDING_KEYS.filter(k => pool.includes(k)).map(k => {
+          const def = getLocalizedCadenceEndingDef(k, ton);
+          return {
+            id: k,
+            tone: meta[k].tone,
+            title: `${def.short} (${def.formula})`,
+            sub: meta[k].sub,
+            play: () => playTutorialCadenceEnding(k, isMinor)
+          };
+        });
+      },
+      trickTitle: () => tr("Dein Hör-Trick", "Your listening trick"),
+      tricks: () => [
+        tr("Frag dich am Ende: Bin ich zuhause angekommen – oder geht es noch weiter?", "Ask at the end: have I arrived home – or does it carry on?"),
+        tr("Angekommen mit Zug (Ganzschluss) oder ganz ohne Leitton (Plagalschluss)? Offen auf der Spannung (Halbschluss) oder weich daneben (Trugschluss)?", "Arrived with a pull (perfect) or with no leading note at all (plagal)? Open on the tension (imperfect) or softly off-target (interrupted)?")
+      ],
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+    },
+    buildCuratedExample: buildCuratedCadenceEndingDemoExercise,
+    guided: {
+      mode: "tiles",
+      listenTitle: () => tr("Erst gemeinsam hören", "Listen together first"),
+      listenText: () => tr(
+        "Hör die 4 Takte an – achte besonders auf Takt 3 und 4: Wie endet die Phrase?",
+        "Listen to the 4 bars – focus on bars 3 and 4: how does the phrase end?"
+      ),
+      actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
+      actText: (lbl) => tf(
+        "Die Dominante löst sich in die Tonika auf: Das ist ein {lbl}. Tippe die Kachel unten selbst an!",
+        "The dominant resolves to the tonic: that is a {lbl}. Tap the glowing tile below yourself!",
+        { lbl }
+      ),
+      doneTitle: (lbl) => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl }),
+      doneText: () => tr(
+        "Hörst du, wie die Musik angekommen ist? Jetzt starten 2 Aufgaben mit Stützrädern.",
+        "Hear how the music has arrived? Now 2 tasks start with gentle training wheels."
+      ),
+      playConfirmation: (ex) => {
+        if (!ex || !audioEngine?.isInitialized) return;
+        const pair = (ex.hiddenIndices || [2, 3]).map(i => ex.bars?.[i]).filter(Boolean);
+        pair.forEach((bar, idx) => {
+          scheduleTutorialTimer(() => {
+            audioEngine.playStep(bar.notes, idx === pair.length - 1 ? 1.15 : 0.72, bar.bass, "cadence");
+          }, idx * 640);
+        });
+      }
+    },
+    scaffold: {
+      anchorText: () => tr("Hör auf die letzten beiden Takte: angekommen oder offen?", "Listen to the last two bars: arrived or open?"),
+      tipText: (ex) => getCadenceEndingScaffoldTip(ex),
+      ahaText: (ex) => getCadenceEndingScaffoldAha(ex)
+    }
+  }
+});
+
 function getTutorialRecipe(groupId) {
   return groupId && Object.prototype.hasOwnProperty.call(TUTORIAL_RECIPES, groupId)
     ? TUTORIAL_RECIPES[groupId]

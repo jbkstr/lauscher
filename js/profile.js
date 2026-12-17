@@ -95,6 +95,10 @@ function getLevelDisplayForMix(mode, level) {
     const lbl = getChordTypeInversionLevelShortLabels()[level];
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
+  if (isCadenceEndingMode(mode)) {
+    const lbl = getCadenceEndingLevelShortLabels()[level];
+    if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
+  }
   if (isNotationIntervalMode(mode)) {
     return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: getNotationIntervalLevelLabel(level) });
   }
@@ -154,6 +158,8 @@ function applyModeAndLevelFromConfig(cfg) {
   state.setMode(mode);
   if (isCadenceMode(mode)) {
     state.setDifficulty(cfg.level || 1);
+  } else if (isCadenceEndingMode(mode)) {
+    state.setCadenceEndingDifficulty(cfg.level || 1);
   } else if (isChordQualityMode(mode)) {
     state.setChordDifficulty(cfg.level || 1);
   } else if (mode === "chord-inversions") {
@@ -1290,7 +1296,7 @@ function applyProfileDisplayChanges() {
     refreshExerciseLocalization(ex);
     if (state.currentView === "exercise") {
       renderUI();
-      if (ex.isSolved && (String(ex.type || "").startsWith("interval-") || isChordMode(ex.type) || ex.type === "cadence" || ex.type === "rhythm-meter") && ex.targetItem) {
+      if (ex.isSolved && (String(ex.type || "").startsWith("interval-") || isChordMode(ex.type) || isCadenceExerciseType(ex.type) || ex.type === "rhythm-meter") && ex.targetItem) {
         const stageMain = document.getElementById("stageMainText");
         const stageFn = document.getElementById("stageFunctionText");
         if (stageMain) stageMain.textContent = ex.targetItem.roman || ex.targetItem.symbol;
@@ -1306,7 +1312,7 @@ function applyProfileDisplayChanges() {
         } else if (typeof renderStageChordVisual === "function") {
           renderStageChordVisual(ex, { mode: "reveal" });
         }
-        const targetCard = document.getElementById(`barCard_${ex.targetIndex}`);
+        const targetCard = Array.isArray(ex.hiddenIndices) ? null : document.getElementById(`barCard_${ex.targetIndex}`);
         if (targetCard) {
           const romanEl = targetCard.querySelector(".bar-roman");
           const lblEl = targetCard.querySelector(".bar-label");
@@ -1922,6 +1928,7 @@ function renderProfileAccountView(options = {}) {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-pressed", String(active));
   });
+  if (typeof syncHarmonyLabelsSettingsUI === "function") syncHarmonyLabelsSettingsUI();
   syncLanguageControls(state.settings.language);
 
   renderExamHistoryCard();

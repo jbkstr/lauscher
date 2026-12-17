@@ -1172,7 +1172,7 @@ function recordAchievementEvent(event) {
       if (mode === "chord-inversions" || mode === "chord-type-inversion") {
         stats.chordInversionsSolved = Math.min(100000, (Number(stats.chordInversionsSolved) || 0) + 1);
       }
-      if (mode === "cadence" || mode === "cadence-minor") {
+      if (mode === "cadence" || mode === "cadence-minor" || mode === "cadence-ending") {
         stats.cadencesSolved = Math.min(100000, (Number(stats.cadencesSolved) || 0) + 1);
         if (event.isMinorCadence || mode === "cadence-minor") {
           stats.minorCadencesSolved = Math.min(100000, (Number(stats.minorCadencesSolved) || 0) + 1);

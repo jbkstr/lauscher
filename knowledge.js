@@ -2474,13 +2474,19 @@ const CATEGORY_HELP_GUIDES = {
         </div>
       </div>
 
-      <h3>Die 4 Schwierigkeitsstufen (Dur &amp; Moll)</h3>
+      <h3>Die 5 Schwierigkeitsstufen (Dur &amp; Moll)</h3>
       <ul class="article-steps-list">
         <li><strong>Stufe 1 – Basis (I–V / i–V):</strong> Die vier Grundpfeiler: in Dur <code>I, IV, V, vi</code>, in Moll <code>i, iv, V, VI</code>.</li>
         <li><strong>Stufe 2 – Diatonisch (ii–vi / ii°–VII):</strong> Alle leitereigenen Hauptstufen (in Dur inkl. <code>ii</code> &amp; <code>iii</code>; in Moll inkl. <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Stufe 3 – Erweitert (V/V / N6):</strong> Neben <code>V7</code> und Zwischendominante <code>V/V</code> taucht in Moll der Neapolitaner <code>N6</code> auf.</li>
         <li><strong>Stufe 4 – Jazz &amp; Tritone (bII7 / iiø7):</strong> Voller Umfang bis hin zu Tritonussubstitution <code>bII7</code> sowie Moll-<code>ii–V</code> (<code>iiø7</code>).</li>
+        <li><strong>Stufe 5 – Umkehrungen (I⁶, I⁶₄–V, V⁶₅ …):</strong> Akkord <em>und</em> Stellung bestimmen: Sextakkorde (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), Quintsextakkorde (<code>ii⁶₅</code>, <code>V⁶₅</code>) und der Quartsextvorhalt <code>I⁶₄</code> vor der Dominante – im vierstimmigen Satz mit geführter Bassstimme (Moll: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
+
+      <h3>Schlussarten erkennen</h3>
+      <p>Im dritten Übungstyp sind Takt 3 und 4 verdeckt: Du bestimmst, <strong>wie die Phrase endet</strong>. <strong>Ganzschluss</strong> (<code>V → I</code>, angekommen), <strong>Halbschluss</strong> (<code>… → V</code>, offen), <strong>Trugschluss</strong> (<code>V → vi</code> bzw. <code>V → VI</code>, überraschend) und <strong>Plagalschluss</strong> (<code>IV → I</code> bzw. <code>iv → i</code>, wie ein „Amen“). Stufe 1 beginnt mit Ganz- und Halbschluss, Stufe 4 mischt alle vier mit Umkehrungen und Quartsextvorhalt. In Moll erklingt immer die Dur-Dominante mit Leitton.</p>
+      <h3>Stufen oder Funktionen?</h3>
+      <p>Über der Stufenauswahl (oder in den Einstellungen unter „Akkordbezeichnung“) schaltest du zwischen römischen Stufen (<code>I – IV – V</code>) und Funktionssymbolen um (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, in Moll <code>t – s – D</code>). Eine tiefgestellte Zahl nennt den Basston (<code>T₃</code> = Terz im Bass). Dein Fortschritt bleibt dabei gleich.</p>
 
       <div class="article-highlight-box">
         <h4>Steuerung, Nur Hören &amp; Prüfung</h4>

@@ -789,6 +789,9 @@ function getSingAlongHintText(type) {
     case "cadence":
       return tr("Summ den Basston des gesuchten Akkords und sing von dort zurück zum Grundton der Tonart – die Zahl der Schritte verrät dir die Stufe.",
         "Hum the bass note of the chord in question, then sing from there back to the key’s root — the number of steps tells you the degree.");
+    case "cadence-ending":
+      return tr("Summ die Bassstimme der letzten beiden Takte mit – landet sie auf dem Grundton, bleibt sie auf der Dominante oder steigt sie nur einen Schritt?",
+        "Hum along with the bass of the last two bars — does it land on the root, stay on the dominant or rise just one step?");
     case "solfege":
       return state?.profile?.solfegeLabels === "numbers"
         ? tr("Sing jeden Ton mit seiner Stufenzahl mit (1, 2, 3 …) – so verankert sich jede Stufe fest in deinem Ohr.",
@@ -1119,6 +1122,10 @@ function getSingAlongShortPrompt(type) {
       tr("Summ den Basston des gesuchten Akkords – dann tippen.", "Hum the bass note of the chord in question — then tap."),
       tr("Sing vom gesuchten Basston zurück zum Grundton: Wie viele Schritte?", "Sing from that bass note back to the root: how many steps?")
     ],
+    "cadence-ending": [
+      tr("Summ den letzten Basston – bist du zuhause?", "Hum the last bass note — are you home?"),
+      tr("Sing die Bassstimme der letzten zwei Takte mit – dann tippen.", "Sing along with the bass of the last two bars — then tap.")
+    ],
     "solfege": nums
       ? [
           tr("Sing den Ton mit seiner Stufenzahl (1, 2, 3 …).", "Sing the note with its degree number (1, 2, 3 …)."),
@@ -1342,7 +1349,7 @@ function renderUI() {
   const isProd = isProdTone || isProdEqNoise || isProdSoundstage;
   const isIntonation = ex.type === "intonation";
   const isModes = ex.type.startsWith("modes-");
-  const isCadence = ex.type === "cadence";
+  const isCadence = isCadenceExerciseType(ex.type);
   const isSingMatch = isSingMatchMode(ex.type);
   const isMidiPlay = isMidiPlayMode(ex.type);
 
@@ -1577,7 +1584,10 @@ function renderUI() {
     const showRepeat = isCadence || isSolfege || isMelody || isRhythmDict || isRhythmTap || isSingMatch;
     repeatBtn.classList.toggle("hidden", !showRepeat);
     const repeatSpan = repeatBtn.querySelector("span");
-    if (isCadence) {
+    if (ex.type === "cadence-ending") {
+      if (repeatSpan) repeatSpan.textContent = tr("Schluss nochmal", "Replay Ending");
+      repeatBtn.title = tr("Die letzten beiden Takte nochmal abspielen", "Replay the last two bars");
+    } else if (isCadence) {
       if (repeatSpan) repeatSpan.textContent = tr("Stufe nochmal", "Replay Chord");
       repeatBtn.title = tr("Abgefragte Stufe nochmal abspielen", "Replay the queried chord degree");
     } else if (isRhythmDict) {
@@ -1679,6 +1689,10 @@ function renderUI() {
     document.getElementById("inputPromptText").textContent = (typeof isIntervalPlainLanguageActive === "function" && isIntervalPlainLanguageActive() && typeof getPlainExercisePromptText === "function")
       ? getPlainExercisePromptText(ex)
       : tf("Tippe die Stufe für Takt {bar}:", "Choose the chord degree for Bar {bar}:", { bar: barNum });
+  } else if (ex.type === "cadence-ending") {
+    if (moduleTitleEl) moduleTitleEl.textContent = tr("Kadenz (Takt 1–4)", "Cadence (Bars 1–4)");
+    if (targetBadgeEl) targetBadgeEl.textContent = tr("Gesucht: Schlussart", "Target: Cadence Type");
+    document.getElementById("inputPromptText").textContent = tr("Wie endet die Phrase? Wähle die Schlussart:", "How does the phrase end? Choose the cadence:");
   } else if (ex.type === "solfege") {
     if (moduleTitleEl) moduleTitleEl.textContent = tr("Kontext Kadenz", "Context Cadence");
     if (targetBadgeEl) {
@@ -2059,8 +2073,11 @@ function renderUI() {
     const hideAllNonRef = isRhythmMeter ||
       (isRhythmGroove && (ex.grooveKind === "style" || ex.grooveKind === "micro"));
 
+    const hiddenIdx = Array.isArray(ex.hiddenIndices) ? ex.hiddenIndices : null;
     ex.bars.forEach((bar, idx) => {
-      const isTarget = !isSolfege && (hideAllNonRef ? bar.key !== "ref" : idx === ex.targetIndex);
+      const isTarget = !isSolfege && (hideAllNonRef
+        ? bar.key !== "ref"
+        : (hiddenIdx ? hiddenIdx.includes(idx) && !ex.isSolved : idx === ex.targetIndex));
       const isDroneCard = ex.type === "interval-drone";
       // Intervalle: melodisch „Ton 1 / Ton 2“ statt „Takt“; Einzelklänge (harmonische Intervalle & Akkorde) ohne „Takt 1“-Überschrift
       const isMelodicIntervalCard = ex.type === "interval-melodic" || ex.type === "interval-melodic-down" || ex.type === "sing-interval";
@@ -2087,6 +2104,7 @@ function renderUI() {
 
       const mainText = document.createElement("div");
       mainText.className = "bar-roman";
+      if (isCadence) mainText.dir = "ltr";
       mainText.textContent = isTarget ? (isSingMatch ? ex.singTask.taskMain : (isMidiPlay ? bar.symbol : "?")) : bar.symbol;
       if (isSingMatch && !isTarget) tag.textContent = ex.type === "sing-degree" ? tr("Tonart", "Key") : tr("Ausgangston", "Root Note");
       if (isSingMatch && isTarget) tag.textContent = tr("Dein Ton", "Your Note");
@@ -2097,7 +2115,7 @@ function renderUI() {
       const lbl = document.createElement("span");
       lbl.className = "bar-label";
       lbl.textContent = isTarget
-        ? (isSingMatch ? tr("Sing es!", "Sing it!") : ((isMidiPlay || isIntonation) ? bar.label : ex.type === "cadence"
+        ? (isSingMatch ? tr("Sing es!", "Sing it!") : ((isMidiPlay || isIntonation) ? bar.label : isCadence
             ? tr("Gesucht", "Target")
             : ((isChordQualityMode(ex.type) || ex.type === "chord-type-inversion")
                 ? tr("Akkord ?", "Chord ?")
@@ -2230,7 +2248,8 @@ function renderUI() {
 
 function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("degreeButtonsGrid")) {
   if (!ex || !btnGrid) return;
-  const isCadence = ex.type === "cadence";
+  const isCadence = isCadenceExerciseType(ex.type);
+  const isCadenceEnding = ex.type === "cadence-ending";
   const isRhythmDict = ex.type === "rhythm-dictation";
   const isRhythmGroove = ex.type === "rhythm-groove";
   const isProd = ex.type === "prod-tone" || ex.type === "prod-eq-noise";
@@ -2335,6 +2354,8 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
         sym.setAttribute("dir", "ltr");
       } else {
         sym.textContent = item.degreeTag ? item.baseRoman : (item.roman || item.symbol);
+        // Stufen-/Funktionssymbole und Schluss-Formeln immer links-nach-rechts (auch in Urdu/Arabisch)
+        if (isCadence) sym.dir = "ltr";
       }
 
       const l = document.createElement("span");
@@ -2377,7 +2398,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
             btn.appendChild(sub);
           }
         } else if (isCadence && typeof getCadenceFeelHint === "function") {
-          const feelText = getCadenceFeelHint(choiceKey);
+          const feelText = isCadenceEnding ? getCadenceEndingFeelHint(choiceKey) : getCadenceFeelHint(choiceKey);
           if (feelText) {
             btn.classList.add("has-exercise-hint");
             const sub = document.createElement("span");
@@ -3001,6 +3022,7 @@ function getDiagBassButtonLabel(ex) {
   if (type === "prod-eq-noise") return tr("Flat → Ziel-EQ", "Flat → Target EQ");
   if (type === "prod-tone") return tr("Ref: 1 kHz", "Ref: 1 kHz");
   if (type === "prod-soundstage") return tr("L / R Test", "L / R Check");
+  if (type === "cadence-ending") return tr("Schluss-Bass hören", "Hear Ending Bass");
   if (type.startsWith("modes-")) return tr("Anker-Quinte", "Anchor Fifth");
   if (type === "chord-inversions" || type === "chord-type-inversion") return tr("Basston hören", "Hear Bass Note");
   if (type === "interval-drone") return tr("Fläche hören", "Hear Root Pad");
@@ -3024,6 +3046,7 @@ function renderWrongChoicePairLabel(el, def, fallbackKey = "?") {
   const symEl = document.createElement("span");
   symEl.className = "feedback-pair-sym";
   symEl.textContent = sym;
+  if (def?.key && (HARMONIC_DATA.degrees[def.key] || isCadenceEndingKey(def.key))) symEl.dir = "ltr";
   el.replaceChildren(symEl);
   if (name) {
     const nameEl = document.createElement("span");

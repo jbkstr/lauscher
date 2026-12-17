@@ -122,9 +122,20 @@ function makeCadenceFocusConfig(mode, isMinor) {
   return {
     mode,
     setting: "difficulty",
-    levels: [1, 2, 3, 4],
+    levels: [1, 2, 3, 4, 5],
     pool: lvl => getCadencePoolForLevel(lvl, isMinor),
-    label: key => key
+    // Anzeige wie in der Übung: römische Stufe bzw. Funktionssymbol (Schlüssel bleibt intern)
+    label: key => formatDegreeDisplaySymbol(key)
+  };
+}
+
+function makeCadenceEndingFocusConfig(mode, isMinor) {
+  return {
+    mode,
+    setting: "cadenceEndingDifficulty",
+    levels: [...getExerciseModeSpec(mode).levels],
+    pool: lvl => getCadenceEndingPoolForLevel(lvl),
+    label: key => getLocalizedCadenceEndingDef(key, isMinor ? "minor" : "major")?.short || key
   };
 }
 
@@ -178,6 +189,8 @@ function getFocusScopeConfig(scope) {
         key => getChordTypeInversionChoiceItem(key)?.short || key),
       "cadence": makeCadenceFocusConfig("cadence", false),
       "cadence-minor": makeCadenceFocusConfig("cadence-minor", true),
+      "cadence-endings": makeCadenceEndingFocusConfig("cadence-endings", false),
+      "cadence-endings-minor": makeCadenceEndingFocusConfig("cadence-endings-minor", true),
       "solfege": makeSolfegeFocusConfig(false),
       "solfege-minor": makeSolfegeFocusConfig(true),
       "solfege-harmonic-minor": makeSolfegeFocusConfig(true, "harmonic-minor"),

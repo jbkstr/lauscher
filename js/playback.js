@@ -76,7 +76,9 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
 
     const revealAllNonRef = ex.type === "rhythm-meter" ||
       (ex.type === "rhythm-groove" && ex.grooveKind === "style");
+    if (Array.isArray(ex.hiddenIndices)) revealCadenceEndingBars(ex);
     ex.bars.forEach((bar, i) => {
+      if (Array.isArray(ex.hiddenIndices)) return;
       if (i === ex.targetIndex || (revealAllNonRef && bar.key !== "ref")) {
         const card = document.getElementById(`barCard_${i}`);
         if (card) {
@@ -337,6 +339,20 @@ function playWrongAnswerCompareSide(side) {
 
   stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
   const cmpId = audioEngine.playbackId;
+  if (ex.type === "cadence-ending") {
+    // Ganze Phrase: gleicher Kontext (Takt 1–2), Schluss der gewählten bzw. gesuchten Schlussart
+    const bars = isChosen ? buildCadenceEndingCompareBars(ex, def.key) : ex.bars;
+    if (bars) playCadenceBarsOnce(bars, { playbackId: cmpId });
+    return;
+  }
+  if (ex.type === "cadence" && ex.voiceLed && isChosen && def.key && Number.isInteger(ex.targetIndex)) {
+    // Stufe 5: eigene Wahl im selben Satz-Kontext (gleiche Lage, geführter Bass) statt Grundstellung
+    const keys = ex.bars.map(b => b.key);
+    keys[ex.targetIndex] = def.key;
+    const voiced = voiceCadenceProgression(keys, ex.rootMidi || rootMidi)[ex.targetIndex];
+    audioEngine.playStep(voiced.notes, 1.1, voiced.bass, "cadence");
+    return;
+  }
   if (ex.type === "cadence") {
     if (isChosen) {
       const chosen = buildChordNotes(rootMidi, def);
@@ -1553,11 +1569,100 @@ async function repeatCadenceTargetChord() {
   }, 1200);
 }
 
+/**
+ * Schlussarten: Takt 1–4 der Aufgabe bzw. eines Hörvergleichs einmal im Kadenz-Timing abspielen.
+ * Verzögerte Schritte laufen über registerTimer + playbackId, damit ein Abbruch nichts nachklingen lässt.
+ */
+function playCadenceBarsOnce(bars, options = {}) {
+  if (!Array.isArray(bars) || !bars.length) return 0;
+  const expectedId = options.playbackId ?? audioEngine.playbackId;
+  const timing = getCadenceStepTiming(state.activeBpm, state.activeTimeSig);
+  const baseAudioTime = getAudioClockSec() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+  const lookaheadMs = 85;
+  bars.forEach((bar, idx) => {
+    const delay = idx * timing.stepMs;
+    const dur = idx === bars.length - 1 ? timing.finalDurSec : timing.stepDurSec;
+    const atTime = baseAudioTime + delay / 1000;
+    const fire = () => {
+      if (audioEngine.playbackId !== expectedId) return;
+      audioEngine.playStep(bar.notes, dur, bar.bass, "cadence", { atTime, legato: "chord" });
+      if (typeof options.onBar === "function") options.onBar(idx);
+    };
+    const timerDelay = Math.max(0, delay - lookaheadMs);
+    if (timerDelay === 0) fire();
+    else audioEngine.registerTimer(fire, timerDelay);
+  });
+  return Math.max(0, bars.length - 1) * timing.stepMs + timing.finalHoldMs;
+}
+
+/** Hörvergleich der Schlussarten: Aufgaben-Takte mit dem Schluss der gewählten Art im selben Satz */
+function buildCadenceEndingCompareBars(ex, endingKey) {
+  const keys = typeof buildCadenceEndingAlternativeKeys === "function" ? buildCadenceEndingAlternativeKeys(ex, endingKey) : null;
+  if (!keys) return null;
+  const voiced = voiceCadenceProgression(keys, ex.rootMidi || HARMONIC_DATA.roots[state.currentKey]?.midi || 60);
+  return voiced.map(v => ({ key: v.key, notes: v.notes, bass: v.bass }));
+}
+
+/** Schlussarten nach der Lösung: verdeckte Takte 3–4 mit ihren Stufen bzw. Funktionen aufdecken */
+function revealCadenceEndingBars(ex) {
+  (ex.hiddenIndices || []).forEach(i => {
+    const card = document.getElementById(`barCard_${i}`);
+    const bar = ex.bars?.[i];
+    if (!card || !bar) return;
+    const romanEl = card.querySelector(".bar-roman");
+    const labelEl = card.querySelector(".bar-label");
+    if (romanEl) romanEl.textContent = bar.symbol;
+    if (labelEl) labelEl.textContent = bar.short;
+    card.classList.remove("bar-target");
+    card.classList.add("bar-active");
+  });
+}
+
+/** Schlussarten: das Schlusspaar (Takt 3–4) nochmal anhören */
+function repeatCadenceEndingPair() {
+  const ex = state.currentExercise;
+  if (!ex || ex.type !== "cadence-ending") return;
+  if (state.exam?.active && !tryConsumeExamReplay()) return;
+  prepareAudioNonBlocking();
+  audioEngine.stopPlayback();
+  state.isPlaying = false;
+  updatePlayButtonUI(false);
+  const hidden = ex.hiddenIndices || [2, 3];
+  const pairBars = hidden.map(i => ex.bars[i]).filter(Boolean);
+  if (!ex.isSolved) {
+    setCentralStageMode("stage-target");
+    updateStageMascot("question");
+    document.getElementById("stageSubtext").textContent = tr("SCHLUSS • GESUCHT", "ENDING • TARGET");
+    document.getElementById("stageMainText").textContent = "?";
+    document.getElementById("stageFunctionText").textContent = tr("Wie endet die Phrase?", "How does the phrase end?");
+  }
+  const playId = audioEngine.playbackId;
+  const totalMs = playCadenceBarsOnce(pairBars, {
+    playbackId: playId,
+    onBar: (k) => {
+      for (let i = 0; i < (ex.bars?.length || 4); i++) {
+        document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === hidden[k]);
+      }
+    }
+  });
+  audioEngine.registerTimer(() => {
+    if (audioEngine.playbackId !== playId) return;
+    hidden.forEach(i => document.getElementById(`barCard_${i}`)?.classList.remove("bar-active"));
+    if (!ex.isSolved && !state.isPlaying && !state.listenOnly?.active) {
+      showAwaitingAnswerStage(ex);
+    }
+  }, totalMs);
+}
+
 async function repeatSolfegeTargetTone() {
   const ex = state.currentExercise;
   if (!ex) return;
   if (ex.type === "cadence") {
     await repeatCadenceTargetChord();
+    return;
+  }
+  if (ex.type === "cadence-ending") {
+    repeatCadenceEndingPair();
     return;
   }
   if (ex.type === "melody") {
@@ -3120,7 +3225,9 @@ function playHarmonicBarsSequence(ctx) {
   let stepDursSec;
   let totalDurationMs;
 
-  if (ex.type === "cadence") {
+  const isCadenceType = isCadenceExerciseType(ex.type);
+  const hiddenIdx = Array.isArray(ex.hiddenIndices) ? ex.hiddenIndices : null;
+  if (isCadenceType) {
     const cadTiming = getCadenceStepTiming(state.activeBpm, state.activeTimeSig);
     stepScheduleMs = ex.bars.map((_, index) => index * cadTiming.stepMs);
     stepDursSec = ex.bars.map((_, index) =>
@@ -3160,7 +3267,7 @@ function playHarmonicBarsSequence(ctx) {
           stepDur,
           bar.bass,
           ex.type === "interval-harmonic" ? "interval-harmonic" : "cadence",
-          { atTime: targetAudioTime, legato: ex.type === "cadence" ? "chord" : false }
+          { atTime: targetAudioTime, legato: isCadenceType ? "chord" : false }
         );
       }, audioTimerDelay);
 
@@ -3171,7 +3278,19 @@ function playHarmonicBarsSequence(ctx) {
           document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === index);
         }
 
-        if (index === ex.targetIndex) {
+        if (hiddenIdx && hiddenIdx.includes(index) && !ex.isSolved) {
+          setCentralStageMode("stage-target");
+          updateStageMascot("question");
+          document.getElementById("stageSubtext").textContent = tf("TAKT {n} • SCHLUSS", "BAR {n} • ENDING", { n: index + 1 });
+          document.getElementById("stageMainText").textContent = "?";
+          document.getElementById("stageFunctionText").textContent = tr("Wie endet die Phrase?", "How does the phrase end?");
+        } else if (hiddenIdx) {
+          setCentralStageMode("stage-playing");
+          updateStageMascot("listening");
+          document.getElementById("stageSubtext").textContent = tf("TAKT {n}", "BAR {n}", { n: index + 1 });
+          document.getElementById("stageMainText").textContent = bar.symbol;
+          document.getElementById("stageFunctionText").textContent = bar.label;
+        } else if (index === ex.targetIndex) {
           setCentralStageMode("stage-target");
           updateStageMascot("question");
           document.getElementById("stageSubtext").textContent = tf("TAKT {n} • GESUCHT", "BAR {n} • TARGET", { n: index + 1 });

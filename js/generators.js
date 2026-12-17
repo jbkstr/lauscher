@@ -448,6 +448,8 @@ function generateExercise() {
 
   if (isCadenceMode(state.settings.mode)) {
     generateCadenceExercise(rootMidi, isMinorCadenceMode(state.settings.mode) ? "minor" : "major");
+  } else if (isCadenceEndingMode(state.settings.mode)) {
+    generateCadenceEndingExercise(rootMidi, isMinorCadenceEndingMode(state.settings.mode) ? "minor" : "major");
   } else if (state.settings.mode === "solfege") {
     generateSolfegeExercise(rootMidi);
   } else if (state.settings.mode === "melody") {
@@ -543,12 +545,94 @@ function isMinorCadenceMode(mode) {
   return mode === "cadence-minor";
 }
 
+/** Schlussarten (B6): eigener Modus je Tongeschlecht, Aufgabentyp „cadence-ending“ */
+function isCadenceEndingMode(mode) {
+  return mode === "cadence-endings" || mode === "cadence-endings-minor";
+}
+
+function isMinorCadenceEndingMode(mode) {
+  return mode === "cadence-endings-minor";
+}
+
+/** Gemeinsame Kadenz-Wiedergabe (Takt-Timing, Legato, Tonart-Pille) für Stufen- und Schlussarten-Aufgaben */
+function isCadenceExerciseType(type) {
+  return type === "cadence" || type === "cadence-ending";
+}
+
 function getCadenceTonicKey(tonality = "major") {
   return tonality === "minor" ? "i" : "I";
 }
 
+// B6 – Kadenz-Stufe 5: Umkehrungen & Quartsextvorhalt. Antwort = Akkord samt Stellung.
+const CADENCE_INVERSION_POOLS = Object.freeze({
+  major: Object.freeze(["I", "I6", "I64", "ii6", "ii65", "IV", "V", "V6", "V7", "V65", "vi"]),
+  minor: Object.freeze(["i", "i6", "i64", "iio6", "ii7b5_65", "iv", "V", "V6", "V7", "V65", "VI"])
+});
+const CADENCE_INVERSION_MAJOR_TO_MINOR = Object.freeze({
+  "I": "i", "I6": "i6", "I64": "i64", "ii": "iio6", "ii6": "iio6", "ii65": "ii7b5_65", "iii": "III",
+  "IV": "iv", "iv": "iv", "V": "V", "V6": "V6", "V7": "V7", "V65": "V65", "vi": "VI"
+});
+// Erlaubte Fortschreitungen (Dur-Schlüssel) für idiomatische Folgen: Quartsextvorhalt nur vor V/V7,
+// Sextakkorde der Dominante lösen in die Tonika, Subdominant-Sextakkorde gehen zur Dominante.
+const CADENCE_INVERSION_NEXT = Object.freeze({
+  "I":    ["I6", "IV", "ii6", "ii65", "V", "V6", "V65", "vi"],
+  "I6":   ["IV", "ii6", "ii65", "I64", "V", "V7", "I"],
+  "I64":  ["V", "V7"],
+  "ii6":  ["I64", "V", "V7"],
+  "ii65": ["I64", "V", "V7"],
+  "IV":   ["I", "I6", "ii6", "I64", "V", "V7"],
+  "V":    ["I", "I6", "vi"],
+  "V6":   ["I"],
+  "V7":   ["I", "vi"],
+  "V65":  ["I"],
+  "vi":   ["IV", "ii6", "ii65", "V", "V7"]
+});
+
+/** Alle 4er-Folgen der Stufe 5 mit Ziel `target` an Position `targetIndex` (Dur-Schlüssel) */
+function listCadenceInversionPatterns(targetMajor, targetIndex) {
+  const out = [];
+  const seq = [];
+  const walk = (pos) => {
+    if (pos === 4) {
+      if (seq[3] === "I64") return;
+      if (targetIndex > 0 ? seq[0] !== "I" : !seq.slice(1).includes("I")) return;
+      out.push([...seq]);
+      return;
+    }
+    const prev = pos > 0 ? seq[pos - 1] : null;
+    const candidates = pos === targetIndex
+      ? [targetMajor]
+      : (pos === 0 ? CADENCE_INVERSION_POOLS.major : (CADENCE_INVERSION_NEXT[prev] || []));
+    candidates.forEach(k => {
+      if (prev && (k === prev || !(CADENCE_INVERSION_NEXT[prev] || []).includes(k))) return;
+      seq[pos] = k;
+      walk(pos + 1);
+    });
+  };
+  walk(0);
+  return out;
+}
+
+function toMinorCadenceKey(key) {
+  return CADENCE_INVERSION_MAJOR_TO_MINOR[key] || key;
+}
+
+/** Anzeige-Felder eines Kadenz-Takts aus Stufen-Schlüssel und Satz */
+function buildCadenceBarFromVoicing(degKey, voiced) {
+  const def = getLocalizedDegreeDef(degKey);
+  return {
+    key: degKey,
+    symbol: def.roman,
+    label: def.label,
+    short: def.short,
+    notes: voiced.notes,
+    bass: voiced.bass
+  };
+}
+
 /** Stufen-Auswahl einer Kadenz-Stufe (Dur bzw. Moll) – auch für den Vergleichs-Drill (js/practice-insights.js) */
 function getCadencePoolForLevel(level, isMinor = false) {
+  if (Number(level) === 5) return [...CADENCE_INVERSION_POOLS[isMinor ? "minor" : "major"]];
   const lvl = Math.max(1, Math.min(4, Number(level) || 1));
   if (isMinor) return [...MINOR_CADENCE_POOLS[lvl]];
   if (lvl === 2) return ["I", "ii", "iii", "IV", "V", "vi"];
@@ -558,6 +642,10 @@ function getCadencePoolForLevel(level, isMinor = false) {
 }
 
 function generateCadenceExercise(rootMidi, tonality = "major") {
+  if (Number(state.settings.difficulty) === 5) {
+    generateCadenceInversionExercise(rootMidi, tonality);
+    return;
+  }
   const isMinor = tonality === "minor";
   const tonic = getCadenceTonicKey(tonality);
   const available = getCadencePoolForLevel(state.settings.difficulty, isMinor);
@@ -652,6 +740,187 @@ function generateCadenceExercise(rootMidi, tonality = "major") {
     choices: available,
     reviewScope: reviewScope,
     reviewKey: bars[targetIndex].key
+  };
+}
+
+/**
+ * Kadenz-Stufe 5 (B6): idiomatische Folge mit Umkehrungen (I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶, V⁶₅ …) im
+ * vierstimmigen Satz mit geführtem Bass. Gesucht ist Akkord samt Stellung an Takt 4 bzw. zufälligem Takt.
+ */
+function generateCadenceInversionExercise(rootMidi, tonality = "major") {
+  const isMinor = tonality === "minor";
+  const available = getCadencePoolForLevel(5, isMinor);
+  const isRandomPos = state.settings.cadencePos === "random";
+  const targetIndex = isRandomPos ? Math.floor(Math.random() * 4) : 3;
+  const reviewScope = isMinor ? "cadence-minor" : "cadence";
+  const lastTargetKey = getLastTargetKeyForType("cadence");
+  const toMajor = key => CADENCE_INVERSION_POOLS.major[CADENCE_INVERSION_POOLS.minor.indexOf(key)] || key;
+  // Ein Quartsextvorhalt ohne nachfolgende Dominante wäre unidiomatisch: nicht als Schlussakkord gesucht
+  const targetPool = available.filter(k => !(targetIndex === 3 && toMajor(k) === "I64"));
+  const targetKey = pickTargetKeyWithSessionReview(reviewScope, targetPool, lastTargetKey) ?? targetPool[0];
+  let patterns = listCadenceInversionPatterns(toMajor(targetKey), targetIndex);
+  if (!patterns.length) patterns = listCadenceInversionPatterns("V", 3);
+  const pattern = patterns[Math.floor(Math.random() * patterns.length)];
+  const raw = isMinor ? pattern.map(toMinorCadenceKey) : pattern;
+  const voiced = voiceCadenceProgression(raw, rootMidi);
+  const bars = raw.map((degKey, i) => buildCadenceBarFromVoicing(degKey, voiced[i]));
+
+  state.currentExercise = {
+    type: "cadence",
+    tonality: isMinor ? "minor" : "major",
+    keyName: getKeyDisplayName(state.currentKey, isMinor ? "minor" : "major"),
+    targetIndex,
+    targetItem: bars[targetIndex],
+    bars,
+    choices: available,
+    reviewScope,
+    reviewKey: bars[targetIndex].key,
+    cadenceLevel: 5,
+    rootMidi,
+    voiceLed: true
+  };
+}
+
+// ---------- B6: Schlussarten ----------
+// Vorlagen in Dur-Schlüsseln; das letzte Akkordpaar bestimmt eindeutig die Schlussart.
+// basic = Grundstellung (ab Stufe 1), seventh = mit V7 (ab Stufe 2), inv = Umkehrungen & Quartsextvorhalt (Stufe 4).
+const CADENCE_ENDING_TEMPLATES = Object.freeze({
+  authentic: Object.freeze({
+    basic: [["I", "IV", "V", "I"], ["I", "ii", "V", "I"], ["I", "vi", "V", "I"]],
+    seventh: [["I", "IV", "V7", "I"], ["I", "ii", "V7", "I"], ["I", "vi", "V7", "I"]],
+    inv: [["IV", "I64", "V", "I"], ["ii6", "I64", "V7", "I"], ["I", "ii65", "V7", "I"], ["I6", "IV", "V7", "I"], ["I", "ii6", "V", "I"], ["ii65", "I64", "V", "I"]]
+  }),
+  half: Object.freeze({
+    basic: [["I", "IV", "I", "V"], ["I", "vi", "IV", "V"], ["I", "IV", "ii", "V"], ["I", "vi", "ii", "V"]],
+    seventh: [],
+    inv: [["I", "IV", "I64", "V"], ["I", "ii6", "I64", "V"], ["I6", "ii65", "I64", "V"], ["I", "V6", "I", "V"], ["I", "vi", "ii6", "V"]]
+  }),
+  deceptive: Object.freeze({
+    basic: [["I", "IV", "V", "vi"], ["I", "ii", "V", "vi"]],
+    seventh: [["I", "IV", "V7", "vi"], ["I", "ii", "V7", "vi"]],
+    inv: [["IV", "I64", "V", "vi"], ["ii6", "I64", "V7", "vi"], ["I", "ii65", "V7", "vi"], ["I6", "IV", "V", "vi"]]
+  }),
+  plagal: Object.freeze({
+    basic: [["I", "V", "IV", "I"], ["I", "vi", "IV", "I"], ["I", "iii", "IV", "I"]],
+    seventh: [],
+    inv: [["I", "I6", "IV", "I"], ["I6", "vi", "IV", "I"], ["I", "IV", "iv", "I"]]
+  })
+});
+
+const CADENCE_ENDING_LEVEL_KEYS = Object.freeze({
+  1: Object.freeze(["authentic", "half"]),
+  2: Object.freeze(["authentic", "half", "deceptive"]),
+  3: Object.freeze(["authentic", "half", "deceptive", "plagal"]),
+  4: Object.freeze(["authentic", "half", "deceptive", "plagal"])
+});
+
+// Die letzten beiden Takte werden verdeckt; Takt 1–2 bleiben als Kontext sichtbar
+const CADENCE_ENDING_HIDDEN_INDICES = Object.freeze([2, 3]);
+
+function getCadenceEndingLevel(settings = state.settings) {
+  const lvl = parseInt(settings?.cadenceEndingDifficulty, 10);
+  return CADENCE_ENDING_LEVEL_KEYS[lvl] ? lvl : 1;
+}
+
+function getCadenceEndingPoolForLevel(level) {
+  return [...(CADENCE_ENDING_LEVEL_KEYS[level] || CADENCE_ENDING_LEVEL_KEYS[1])];
+}
+
+/** Erkennt die Schlussart einer 4er-Folge allein am letzten Akkordpaar (Dur- oder Moll-Schlüssel) */
+function classifyCadenceEnding(degKeys) {
+  const keys = Array.isArray(degKeys) ? degKeys : [];
+  const last = keys[keys.length - 1];
+  const prev = keys[keys.length - 2];
+  const isDom = k => k === "V" || k === "V7";
+  const isTonic = k => k === "I" || k === "i";
+  if (last === "V") return "half";
+  if (isDom(prev) && isTonic(last)) return "authentic";
+  if (isDom(prev) && (last === "vi" || last === "VI")) return "deceptive";
+  if ((prev === "IV" || prev === "iv") && isTonic(last)) return "plagal";
+  return null;
+}
+
+/** Vorlagen einer Schlussart für Stufe und Tongeschlecht (Moll: Dur-Dominante, ii → ii°⁶, Duplikate entfernt) */
+function getCadenceEndingPatterns(endingKey, level, tonality = "major") {
+  const tpl = CADENCE_ENDING_TEMPLATES[endingKey];
+  if (!tpl) return [];
+  let list = [...tpl.basic];
+  if (level >= 2) list = list.concat(tpl.seventh);
+  if (level >= 4) list = list.concat(tpl.inv);
+  const mapped = tonality === "minor" ? list.map(p => p.map(toMinorCadenceKey)) : list.map(p => [...p]);
+  const seen = new Set();
+  return mapped.filter(p => {
+    if (p.some((k, i) => i > 0 && k === p[i - 1])) return false;
+    // In Moll klänge der Rückschritt V → iv (Leitton abwärts, übermäßige Sekunde) nicht idiomatisch
+    if (tonality === "minor" && p.some((k, i) => i > 0 && k === "iv" && (p[i - 1] === "V" || p[i - 1] === "V7"))) return false;
+    const id = p.join("|");
+    if (seen.has(id)) return false;
+    seen.add(id);
+    return true;
+  });
+}
+
+/**
+ * Hörvergleich nach einem Fehler: dieselben Kontext-Takte 1–2 mit dem Schluss der gewählten Schlussart.
+ * Bevorzugt eine Vorlage derselben Stufe mit gleichem Anfang, sonst ein kanonisches Schlusspaar.
+ */
+function buildCadenceEndingAlternativeKeys(ex, endingKey) {
+  const keys = Array.isArray(ex?.degreeKeys) ? ex.degreeKeys : [];
+  if (keys.length !== 4 || !CADENCE_ENDING_TEMPLATES[endingKey]) return null;
+  if (classifyCadenceEnding(keys) === endingKey) return [...keys];
+  const tonality = ex.tonality === "minor" ? "minor" : "major";
+  const level = Number(ex.endingLevel) || 4;
+  const same = getCadenceEndingPatterns(endingKey, Math.max(level, 2), tonality)
+    .find(p => p[0] === keys[0] && p[1] === keys[1]);
+  if (same) return same;
+  const m = k => (tonality === "minor" ? toMinorCadenceKey(k) : k);
+  const pairs = {
+    authentic: [["V", "I"], ["V7", "I"]],
+    half: [["IV", "V"], ["ii", "V"], ["I", "V"]],
+    deceptive: [["V", "vi"], ["V7", "vi"]],
+    plagal: [["IV", "I"], ["iv", "I"]]
+  }[endingKey].map(pair => pair.map(m));
+  const pair = pairs.find(p => p[0] !== keys[1]) || pairs[0];
+  return [keys[0], keys[1], ...pair];
+}
+
+/**
+ * Schlussarten (B6): vier Takte im vierstimmigen Satz, Takt 3–4 verdeckt. Gesucht ist die Art des Schlusses.
+ * Stufe 1 Ganz-/Halbschluss, 2 + Trugschluss, 3 + Plagalschluss, 4 alle mit Umkehrungen & Quartsextvorhalt.
+ */
+function generateCadenceEndingExercise(rootMidi, tonality = "major") {
+  const isMinor = tonality === "minor";
+  const level = getCadenceEndingLevel();
+  const available = getCadenceEndingPoolForLevel(level);
+  const reviewScope = isMinor ? "cadence-endings-minor" : "cadence-endings";
+  const lastTargetKey = getLastTargetKeyForType("cadence-ending");
+  const endingKey = pickTargetKeyWithSessionReview(reviewScope, available, lastTargetKey) ?? available[0];
+  const patterns = getCadenceEndingPatterns(endingKey, level, tonality);
+  // Auf Stufe 4 kommen Umkehrungs-Vorlagen bevorzugt dran, damit die Stufe hält, was sie verspricht
+  const invPatterns = level >= 4
+    ? patterns.filter(p => p.some(k => HARMONIC_DATA.degrees[k]?.upper))
+    : [];
+  const source = invPatterns.length && Math.random() < 0.65 ? invPatterns : patterns;
+  const raw = source[Math.floor(Math.random() * source.length)];
+  const voiced = voiceCadenceProgression(raw, rootMidi);
+  const bars = raw.map((degKey, i) => buildCadenceBarFromVoicing(degKey, voiced[i]));
+  const def = getLocalizedCadenceEndingDef(endingKey, tonality);
+
+  state.currentExercise = {
+    type: "cadence-ending",
+    tonality: isMinor ? "minor" : "major",
+    keyName: getKeyDisplayName(state.currentKey, isMinor ? "minor" : "major"),
+    targetIndex: CADENCE_ENDING_HIDDEN_INDICES[0],
+    hiddenIndices: [...CADENCE_ENDING_HIDDEN_INDICES],
+    targetItem: { ...def, notes: bars[3].notes, bass: bars[3].bass },
+    bars,
+    degreeKeys: [...raw],
+    choices: available,
+    reviewScope,
+    reviewKey: endingKey,
+    endingLevel: level,
+    rootMidi,
+    voiceLed: true
   };
 }
 
@@ -3396,6 +3665,21 @@ function refreshNotationQueueLocalization(ex) {
 function refreshExerciseLocalization(ex) {
   if (typeof renderStageStreakUI === "function") renderStageStreakUI();
   if (!ex) return;
+
+  if (ex.type === "cadence-ending") {
+    ex.keyName = getKeyDisplayName(state.currentKey, ex.tonality || "major");
+    (ex.bars || []).forEach(bar => {
+      const def = getLocalizedDegreeDef(bar.key);
+      if (def) {
+        bar.symbol = def.roman;
+        bar.label = def.label;
+        bar.short = def.short;
+      }
+    });
+    const endDef = getLocalizedCadenceEndingDef(ex.targetItem?.key, ex.tonality);
+    if (endDef && ex.targetItem) Object.assign(ex.targetItem, endDef);
+    return;
+  }
 
   if (ex.type === "cadence") {
     ex.keyName = getKeyDisplayName(state.currentKey, ex.tonality || "major");

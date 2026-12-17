@@ -70,6 +70,10 @@ const SUITES = {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
     files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js"]
   },
+  "cadence": {
+    title: "Kadenzen: Schlussarten, Umkehrungen & Funktionssymbole",
+    files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/categories.js", "js/knowledge-bridge.js", "js/tutorial-recipes.js", "i18n.js", "audio.js"]
+  },
   "exam": {
     title: "Prüfungsmodus",
     files: ["js/exam.js"]

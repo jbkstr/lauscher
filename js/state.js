@@ -22,6 +22,7 @@ class AppState {
       mode: "cadence", // 'cadence' | 'interval-*' | 'solfege' | 'melody' | 'rhythm-*' | 'prod-tone' | 'prod-eq-noise'
       difficulty: 1,
       cadencePos: "last", // 'last' (Takt 4) | 'random' (zufälliger Takt 1–4)
+      cadenceEndingDifficulty: 1, // Schlussarten (cadence-endings / -minor), Stufen 1–4
       intervalDifficulty: 1,
       intervalCustomRoot: "random", // "random" oder Tonklasse "0".."11"
       intervalCustomScale: "ionian", // "ionian" | "aeolian" | "harm_minor" | "mel_minor" | "dorian" | "phrygian" | "lydian" | "mixolydian" | "locrian" | "chromatic"
@@ -236,6 +237,13 @@ class AppState {
     this.updateQuickStartLabel();
   }
 
+  setCadenceEndingDifficulty(level) {
+    const lvl = parseInt(level, 10);
+    this.settings.cadenceEndingDifficulty = getExerciseModeSpec("cadence-endings").levels.includes(lvl) ? lvl : 1;
+    this.updateHeaderSubtext();
+    this.updateQuickStartLabel();
+  }
+
   setCadencePos(pos) {
     this.settings.cadencePos = pos === "random" ? "random" : "last";
     this.updateHeaderSubtext();
@@ -393,13 +401,23 @@ class AppState {
 
   getModeSummaryText(includeCategory = true) {
     const lvlWord = tr("Stufe", "Level");
+    if (isCadenceEndingMode(this.settings.mode)) {
+      const minorTag = isMinorCadenceEndingMode(this.settings.mode) ? ` • ${tr("Moll", "Minor")}` : "";
+      const lvl = getExerciseModeCurrentLevel(this.settings.mode, this.settings);
+      const names = getCadenceEndingLevelShortLabels();
+      const diffText = `${lvlWord} ${lvl} (${names[lvl] || names[1]})`;
+      return includeCategory
+        ? `${tr("Kadenzen", "Cadences")} • ${tr("Schlussarten", "Cadence Endings")}${minorTag} • ${diffText}`
+        : `${tr("Schlussarten", "Cadence Endings")} • ${diffText}${minorTag}`;
+    }
     if (isCadenceMode(this.settings.mode)) {
       const minorTag = isMinorCadenceMode(this.settings.mode) ? ` • ${tr("Moll", "Minor")}` : "";
       const diffNames = {
         1: tr("Basis", "Basics"),
         2: tr("Diatonisch", "Diatonic"),
         3: tr("Doppeldom.", "Sec. Dom."),
-        4: tr("Jazz & Tritone", "Jazz & Tritone")
+        4: tr("Jazz & Tritone", "Jazz & Tritone"),
+        5: tr("Umkehrungen", "Inversions")
       };
       const posShort = this.settings.cadencePos === "random"
         ? tr("Zufallstakt", "Random Bar")

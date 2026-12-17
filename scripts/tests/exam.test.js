@@ -114,7 +114,9 @@ module.exports = (t) => {
             modesSeen.add(ex.type);
             if (exam.currentIdx !== i) problems.push(`${label} #${i}: currentIdx ${exam.currentIdx}`);
             // Moll-Kadenzen laufen bewusst als ex.type "cadence" mit tonality "minor"
-            const typeMatches = ex.type === exam.plan[i] || (exam.plan[i] === "cadence-minor" && ex.type === "cadence" && ex.tonality === "minor");
+            // Schlussarten (B6) laufen als ex.type "cadence-ending" mit tonality je Modus
+            const typeMatches = ex.type === exam.plan[i] || (exam.plan[i] === "cadence-minor" && ex.type === "cadence" && ex.tonality === "minor")
+              || (ex.type === "cadence-ending" && ((exam.plan[i] === "cadence-endings" && ex.tonality === "major") || (exam.plan[i] === "cadence-endings-minor" && ex.tonality === "minor")));
             if (!typeMatches) problems.push(`${label} #${i}: Aufgabe ${ex.type} statt Plan ${exam.plan[i]}`);
             const answered = i % 2 === 0 ? await answerCorrect(ex) : false;
             if (answered) {

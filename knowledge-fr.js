@@ -2306,13 +2306,19 @@ const CATEGORY_HELP_GUIDES_FR = {
         </div>
       </div>
 
-      <h3>Les 4 niveaux de difficulté (Majeur &amp; Mineur)</h3>
+      <h3>Les 5 niveaux de difficulté (Majeur &amp; Mineur)</h3>
       <ul class="article-steps-list">
         <li><strong>Niveau 1 – Bases (I–V / i–V) :</strong> Les quatre piliers essentiels : <code>I, IV, V, vi</code> en majeur ou <code>i, iv, V, VI</code> en mineur.</li>
         <li><strong>Niveau 2 – Diatonique (ii–vi / ii°–VII) :</strong> Tous les degrés diatoniques principaux (majeur avec <code>ii</code> &amp; <code>iii</code> ; mineur avec <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Niveau 3 – Enrichi (V/V / N6) :</strong> Introduit <code>V7</code>, la dominante secondaire <code>V/V</code> ainsi que l’accord napolitain <code>N6</code> en mineur.</li>
         <li><strong>Niveau 4 – Jazz &amp; Triton (bII7 / iiø7) :</strong> Vocabulaire complet jusqu’à la substitution tritonique <code>bII7</code> et le <code>ii–V</code> mineur (<code>iiø7</code>).</li>
+        <li><strong>Niveau 5 – Renversements (I⁶, I⁶₄–V, V⁶₅ …) :</strong> nommer l’accord <em>et</em> sa position : accords de sixte (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), accords de quinte et sixte (<code>ii⁶₅</code>, <code>V⁶₅</code>) et la quarte et sixte de cadence <code>I⁶₄</code> avant la dominante – à quatre voix avec une basse conduite (mineur : <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
+
+      <h3>Reconnaître les cadences</h3>
+      <p>Dans le troisième type d’exercice, les mesures 3 et 4 sont masquées : tu détermines <strong>comment finit la phrase</strong>. <strong>Cadence parfaite</strong> (<code>V → I</code>, arrivée), <strong>demi-cadence</strong> (<code>… → V</code>, ouverte), <strong>cadence rompue</strong> (<code>V → vi</code> ou <code>V → VI</code>, surprise) et <strong>cadence plagale</strong> (<code>IV → I</code> ou <code>iv → i</code>, comme un « Amen »). Le niveau 1 commence par parfaite et demi-cadence, le niveau 4 mélange les quatre avec renversements et quarte et sixte de cadence. En mineur, on entend toujours la dominante majeure avec sa sensible.</p>
+      <h3>Degrés ou fonctions ?</h3>
+      <p>Au-dessus de la liste des niveaux (ou dans les réglages sous « Notation des accords »), tu passes des chiffres romains (<code>I – IV – V</code>) aux symboles de fonction allemands (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, en mineur <code>t – s – D</code>). Un chiffre en indice indique la basse (<code>T₃</code> = tierce à la basse). Ta progression reste la même.</p>
 
       <div class="article-highlight-box">
         <h4>Commandes, Écoute seule &amp; Examen</h4>

@@ -4,6 +4,777 @@
  */
 
 registerColocatedPhrases({
+  // B6: Kadenzen – Schlussarten, Umkehrungen & Funktionssymbole
+  "Schlussarten": {
+    fr: "Types de cadences",
+    es: "Tipos de cadencia",
+    it: "Tipi di cadenza",
+    pl: "Rodzaje kadencji",
+    tr: "Kadans türleri",
+    uk: "Види кадансів",
+    ur: "کیڈنس کی اقسام",
+    ar: "أنواع القفلات"
+  },
+  "Schlussarten (Moll)": {
+    fr: "Types de cadences (mineur)",
+    es: "Tipos de cadencia (menor)",
+    it: "Tipi di cadenza (minore)",
+    pl: "Rodzaje kadencji (moll)",
+    tr: "Kadans türleri (minör)",
+    uk: "Види кадансів (мінор)",
+    ur: "کیڈنس کی اقسام (مائنر)",
+    ar: "أنواع القفلات (الصغير)"
+  },
+  "Ganz- & Halbschluss": {
+    fr: "Parfaite et demi-cadence",
+    es: "Auténtica y semicadencia",
+    it: "Perfetta e sospesa",
+    pl: "Doskonała i półkadencja",
+    tr: "Tam ve yarım kadans",
+    uk: "Повний і половинний",
+    ur: "مکمل اور نصف",
+    ar: "تامة ونصف قفلة"
+  },
+  "+ Trugschluss": {
+    fr: "+ cadence rompue",
+    es: "+ cadencia rota",
+    it: "+ cadenza d’inganno",
+    pl: "+ kadencja zwodnicza",
+    tr: "+ aldatıcı kadans",
+    uk: "+ перерваний",
+    ur: "+ فریبی کیڈنس",
+    ar: "+ القفلة الخادعة"
+  },
+  "Alle vier": {
+    fr: "Les quatre",
+    es: "Las cuatro",
+    it: "Tutte e quattro",
+    pl: "Wszystkie cztery",
+    tr: "Dördü de",
+    uk: "Усі чотири",
+    ur: "چاروں",
+    ar: "الأربعة كلها"
+  },
+  "Mit Umkehrungen": {
+    fr: "Avec renversements",
+    es: "Con inversiones",
+    it: "Con rivolti",
+    pl: "Z przewrotami",
+    tr: "Çevrimlerle",
+    uk: "З оберненнями",
+    ur: "اُلٹاؤ کے ساتھ",
+    ar: "مع الانقلابات"
+  },
+  "Angekommen": {
+    fr: "Arrivée",
+    es: "Llegada",
+    it: "Arrivati",
+    pl: "Na miejscu",
+    tr: "Vardık",
+    uk: "Прибули",
+    ur: "پہنچ گئے",
+    ar: "وصلنا"
+  },
+  "Überraschung": {
+    fr: "Surprise",
+    es: "Sorpresa",
+    it: "Sorpresa",
+    pl: "Niespodzianka",
+    tr: "Sürpriz",
+    uk: "Несподіванка",
+    ur: "حیرت",
+    ar: "مفاجأة"
+  },
+  "Amen": {
+    fr: "Amen",
+    es: "Amén",
+    it: "Amen",
+    pl: "Amen",
+    tr: "Amin",
+    uk: "Амінь",
+    ur: "آمین",
+    ar: "آمين"
+  },
+  "Kommt die Musik zur Ruhe – oder bleibt sie offen?": {
+    fr: "La musique se pose-t-elle – ou reste-t-elle ouverte ?",
+    es: "¿La música llega al reposo o se queda abierta?",
+    it: "La musica si ferma – o resta aperta?",
+    pl: "Czy muzyka się uspokaja – czy pozostaje otwarta?",
+    tr: "Müzik dinlenmeye mi varıyor, yoksa açık mı kalıyor?",
+    uk: "Музика заспокоюється – чи лишається відкритою?",
+    ur: "کیا موسیقی ٹھہر جاتی ہے – یا کھلی رہتی ہے؟",
+    ar: "هل تستقر الموسيقى – أم تبقى مفتوحة؟"
+  },
+  "Stufen (I–V)": {
+    fr: "Degrés (I–V)",
+    es: "Grados (I–V)",
+    it: "Gradi (I–V)",
+    pl: "Stopnie (I–V)",
+    tr: "Dereceler (I–V)",
+    uk: "Ступені (I–V)",
+    ur: "درجات (I–V)",
+    ar: "الدرجات (I–V)"
+  },
+  "Funktionen (T–S–D)": {
+    fr: "Fonctions (T–S–D)",
+    es: "Funciones (T–S–D)",
+    it: "Funzioni (T–S–D)",
+    pl: "Funkcje (T–S–D)",
+    tr: "İşlevler (T–S–D)",
+    uk: "Функції (T–S–D)",
+    ur: "فنکشنز (T–S–D)",
+    ar: "الوظائف (T–S–D)"
+  },
+  "Akkordbezeichnung": {
+    fr: "Notation des accords",
+    es: "Notación de acordes",
+    it: "Notazione degli accordi",
+    pl: "Oznaczenia akordów",
+    tr: "Akor gösterimi",
+    uk: "Позначення акордів",
+    ur: "کارڈ کی علامات",
+    ar: "تسمية التآلفات"
+  },
+  "Stufe 5: Umkehrungen": {
+    fr: "Niveau 5 : renversements",
+    es: "Nivel 5: inversiones",
+    it: "Livello 5: rivolti",
+    pl: "Poziom 5: przewroty",
+    tr: "Seviye 5: Çevrimler",
+    uk: "Рівень 5: обернення",
+    ur: "سطح 5: اُلٹاؤ",
+    ar: "المستوى 5: الانقلابات"
+  },
+  "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ & V⁶₅ – Akkord samt Stellung": {
+    fr: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ et V⁶₅ – accord et position",
+    es: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ y V⁶₅ – acorde y posición",
+    it: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ e V⁶₅ – accordo e posizione",
+    pl: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ i V⁶₅ – akord wraz z przewrotem",
+    tr: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ ve V⁶₅ – akor ve pozisyonu",
+    uk: "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ і V⁶₅ – акорд разом з оберненням",
+    ur: "I⁶، I⁶₄–V، ii⁶، ii⁶₅، V⁶ اور V⁶₅ – کارڈ اور اس کی پوزیشن",
+    ar: "I⁶ وI⁶₄–V وii⁶ وii⁶₅ وV⁶ وV⁶₅ – التآلف مع وضعه"
+  },
+  "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ & V⁶₅ – Akkord samt Stellung": {
+    fr: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ et V⁶₅ – accord et position",
+    es: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ y V⁶₅ – acorde y posición",
+    it: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ e V⁶₅ – accordo e posizione",
+    pl: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ i V⁶₅ – akord wraz z przewrotem",
+    tr: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ ve V⁶₅ – akor ve pozisyonu",
+    uk: "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ і V⁶₅ – акорд разом з оберненням",
+    ur: "i⁶، i⁶₄–V، ii°⁶، iiø⁶₅، V⁶ اور V⁶₅ – کارڈ اور اس کی پوزیشن",
+    ar: "i⁶ وi⁶₄–V وii°⁶ وiiø⁶₅ وV⁶ وV⁶₅ – التآلف مع وضعه"
+  },
+  "Stufe 1: Ganz- oder Halbschluss": {
+    fr: "Niveau 1 : parfaite ou demi-cadence",
+    es: "Nivel 1: auténtica o semicadencia",
+    it: "Livello 1: perfetta o sospesa",
+    pl: "Poziom 1: doskonała czy półkadencja",
+    tr: "Seviye 1: Tam mı yarım mı",
+    uk: "Рівень 1: повний чи половинний",
+    ur: "سطح 1: مکمل یا نصف",
+    ar: "المستوى 1: تامة أم نصف قفلة"
+  },
+  "Endet die Phrase auf der Tonika oder offen auf der Dominante?": {
+    fr: "La phrase finit-elle sur la tonique ou reste-t-elle ouverte sur la dominante ?",
+    es: "¿La frase termina en la tónica o queda abierta en la dominante?",
+    it: "La frase finisce sulla tonica o resta aperta sulla dominante?",
+    pl: "Czy fraza kończy się na tonice, czy pozostaje otwarta na dominancie?",
+    tr: "Cümle toniğe mi varıyor, yoksa dominantta açık mı kalıyor?",
+    uk: "Фраза закінчується на тоніці чи лишається відкритою на домінанті?",
+    ur: "کیا جملہ ٹانک پر ختم ہوتا ہے یا ڈومیننٹ پر کھلا رہتا ہے؟",
+    ar: "هل تنتهي الجملة على القرار أم تبقى مفتوحة على المسيطر؟"
+  },
+  "Stufe 2: + Trugschluss": {
+    fr: "Niveau 2 : + cadence rompue",
+    es: "Nivel 2: + cadencia rota",
+    it: "Livello 2: + cadenza d’inganno",
+    pl: "Poziom 2: + kadencja zwodnicza",
+    tr: "Seviye 2: + Aldatıcı kadans",
+    uk: "Рівень 2: + перерваний каданс",
+    ur: "سطح 2: + فریبی کیڈنس",
+    ar: "المستوى 2: + القفلة الخادعة"
+  },
+  "Die Dominante biegt überraschend auf die Parallele ab": {
+    fr: "La dominante bifurque par surprise vers le relatif",
+    es: "La dominante se desvía por sorpresa hacia el relativo",
+    it: "La dominante devia a sorpresa sulla relativa",
+    pl: "Dominanta niespodziewanie skręca do akordu równoległego",
+    tr: "Dominant beklenmedik biçimde paralel akora sapıyor",
+    uk: "Домінанта несподівано звертає до паралелі",
+    ur: "ڈومیننٹ اچانک متوازی کارڈ کی طرف مڑ جاتا ہے",
+    ar: "ينعطف المسيطر فجأة نحو التآلف الموازي"
+  },
+  "Stufe 3: Alle vier Schlussarten": {
+    fr: "Niveau 3 : les quatre cadences",
+    es: "Nivel 3: las cuatro cadencias",
+    it: "Livello 3: tutte e quattro le cadenze",
+    pl: "Poziom 3: wszystkie cztery kadencje",
+    tr: "Seviye 3: Dört kadans türü",
+    uk: "Рівень 3: усі чотири каданси",
+    ur: "سطح 3: چاروں کیڈنس",
+    ar: "المستوى 3: القفلات الأربع"
+  },
+  "Dazu der Plagalschluss (Subdominante → Tonika)": {
+    fr: "Plus la cadence plagale (sous-dominante → tonique)",
+    es: "Además la cadencia plagal (subdominante → tónica)",
+    it: "In più la cadenza plagale (sottodominante → tonica)",
+    pl: "Do tego kadencja plagalna (subdominanta → tonika)",
+    tr: "Ayrıca plagal kadans (subdominant → tonik)",
+    uk: "А ще плагальний каданс (субдомінанта → тоніка)",
+    ur: "ساتھ میں پلیگل کیڈنس (سب ڈومیننٹ ← ٹانک)",
+    ar: "ومعها القفلة البلاغالية (تحت المسيطر ← القرار)"
+  },
+  "Stufe 4: Mit Umkehrungen": {
+    fr: "Niveau 4 : avec renversements",
+    es: "Nivel 4: con inversiones",
+    it: "Livello 4: con rivolti",
+    pl: "Poziom 4: z przewrotami",
+    tr: "Seviye 4: Çevrimlerle",
+    uk: "Рівень 4: з оберненнями",
+    ur: "سطح 4: اُلٹاؤ کے ساتھ",
+    ar: "المستوى 4: مع الانقلابات"
+  },
+  "Alle vier mit Sextakkorden, Quartsextvorhalt und V⁷": {
+    fr: "Les quatre avec accords de sixte, quarte et sixte de cadence et V⁷",
+    es: "Las cuatro con acordes de sexta, seis-cuatro cadencial y V⁷",
+    it: "Tutte e quattro con accordi di sesta, quarta e sesta di cadenza e V⁷",
+    pl: "Wszystkie cztery z akordami sekstowymi, kwartsekstakordem kadencyjnym i V⁷",
+    tr: "Dördü de altılı akorlar, kadans altı-dörtlüsü ve V⁷ ile",
+    uk: "Усі чотири із секстакордами, кадансовим квартсекстакордом і V⁷",
+    ur: "چاروں، سکستھ کارڈز، کیڈنشل سکس-فور اور V⁷ کے ساتھ",
+    ar: "الأربع مع تآلفات السادسة والسادسة والرابعة القفلية وV⁷"
+  },
+  "Dur • Schlussarten": {
+    fr: "Majeur • Types de cadences",
+    es: "Mayor • Tipos de cadencia",
+    it: "Maggiore • Tipi di cadenza",
+    pl: "Dur • Rodzaje kadencji",
+    tr: "Majör • Kadans türleri",
+    uk: "Мажор • Види кадансів",
+    ur: "میجر • کیڈنس کی اقسام",
+    ar: "كبير • أنواع القفلات"
+  },
+  "Moll • Schlussarten": {
+    fr: "Mineur • Types de cadences",
+    es: "Menor • Tipos de cadencia",
+    it: "Minore • Tipi di cadenza",
+    pl: "Moll • Rodzaje kadencji",
+    tr: "Minör • Kadans türleri",
+    uk: "Мінор • Види кадансів",
+    ur: "مائنر • کیڈنس کی اقسام",
+    ar: "صغير • أنواع القفلات"
+  },
+  "Schlussarten erkennen": {
+    fr: "Reconnaître les cadences",
+    es: "Reconocer las cadencias",
+    it: "Riconoscere le cadenze",
+    pl: "Rozpoznawanie kadencji",
+    tr: "Kadans türlerini tanı",
+    uk: "Розпізнавання кадансів",
+    ur: "کیڈنس کی اقسام پہچانیں",
+    ar: "تمييز أنواع القفلات"
+  },
+  "Höre vier Takte und benenne, wie die Phrase endet: Ganz-, Halb-, Trug- oder Plagalschluss": {
+    fr: "Écoute quatre mesures et dis comment finit la phrase : cadence parfaite, demi-cadence, cadence rompue ou plagale",
+    es: "Escucha cuatro compases y di cómo termina la frase: auténtica, semicadencia, rota o plagal",
+    it: "Ascolta quattro battute e indica come finisce la frase: perfetta, sospesa, d’inganno o plagale",
+    pl: "Posłuchaj czterech taktów i nazwij zakończenie frazy: doskonała, półkadencja, zwodnicza lub plagalna",
+    tr: "Dört ölçü dinle ve cümlenin nasıl bittiğini söyle: tam, yarım, aldatıcı ya da plagal kadans",
+    uk: "Послухай чотири такти й назви, як закінчується фраза: повний, половинний, перерваний чи плагальний каданс",
+    ur: "چار بارز سنیں اور بتائیں جملہ کیسے ختم ہوتا ہے: مکمل، نصف، فریبی یا پلیگل کیڈنس",
+    ar: "استمع إلى أربعة مازورات وسمِّ كيف تنتهي الجملة: تامة أو نصف قفلة أو خادعة أو بلاغالية"
+  },
+  "Schlussarten in Moll": {
+    fr: "Cadences en mineur",
+    es: "Cadencias en menor",
+    it: "Cadenze in minore",
+    pl: "Kadencje w moll",
+    tr: "Minörde kadans türleri",
+    uk: "Каданси в мінорі",
+    ur: "مائنر میں کیڈنس کی اقسام",
+    ar: "أنواع القفلات في الصغير"
+  },
+  "Dieselben Schlussarten in Moll-Tonarten – immer mit Dur-Dominante und Leitton": {
+    fr: "Les mêmes cadences en tonalités mineures – toujours avec dominante majeure et sensible",
+    es: "Las mismas cadencias en tonalidades menores, siempre con dominante mayor y sensible",
+    it: "Le stesse cadenze in tonalità minori – sempre con dominante maggiore e sensibile",
+    pl: "Te same kadencje w tonacjach molowych – zawsze z dominantą durową i dźwiękiem prowadzącym",
+    tr: "Aynı kadans türleri minör tonlarda – her zaman majör dominant ve yeden ile",
+    uk: "Ті самі каданси в мінорних тональностях – завжди з мажорною домінантою та вступним тоном",
+    ur: "وہی کیڈنس مائنر اسکیلز میں – ہمیشہ میجر ڈومیننٹ اور لیڈنگ ٹون کے ساتھ",
+    ar: "القفلات نفسها في السلالم الصغيرة – دائمًا مع مسيطر كبير وحساسة"
+  },
+  "Umkehrungen &amp; Quartsextvorhalt": {
+    fr: "Renversements &amp; quarte et sixte de cadence",
+    es: "Inversiones &amp; seis-cuatro cadencial",
+    it: "Rivolti &amp; quarta e sesta di cadenza",
+    pl: "Przewroty &amp; kwartsekstakord kadencyjny",
+    tr: "Çevrimler &amp; kadans altı-dörtlüsü",
+    uk: "Обернення &amp; кадансовий квартсекстакорд",
+    ur: "اُلٹاؤ &amp; کیڈنشل سکس-فور",
+    ar: "الانقلابات &amp; السادسة والرابعة القفلية"
+  },
+  "Welcher Akkord – und welcher Ton liegt im Bass? Vierstimmiger Satz mit geführter Bassstimme": {
+    fr: "Quel accord – et quelle note à la basse ? Écriture à quatre voix avec une basse conduite",
+    es: "¿Qué acorde y qué nota está en el bajo? Escritura a cuatro voces con línea de bajo conducida",
+    it: "Quale accordo – e quale nota al basso? Scrittura a quattro voci con basso condotto",
+    pl: "Który akord – i jaki dźwięk jest w basie? Czterogłos z prowadzoną linią basu",
+    tr: "Hangi akor – ve basta hangi nota? Yönlendirilmiş bas hattıyla dört sesli yazı",
+    uk: "Який акорд – і який тон у басу? Чотириголосся з ведучою басовою лінією",
+    ur: "کون سا کارڈ – اور باس میں کون سا سُر؟ رواں باس لائن کے ساتھ چار آوازی ترتیب",
+    ar: "أي تآلف – وأي نغمة في الباص؟ كتابة رباعية الأصوات مع خط باص متحرك"
+  },
+  "Summ die Bassstimme der letzten beiden Takte mit – landet sie auf dem Grundton, bleibt sie auf der Dominante oder steigt sie nur einen Schritt?": {
+    fr: "Fredonne la basse des deux dernières mesures – arrive-t-elle sur la tonique, reste-t-elle sur la dominante ou monte-t-elle d’un seul degré ?",
+    es: "Tararea el bajo de los dos últimos compases: ¿llega a la tónica, se queda en la dominante o sube solo un paso?",
+    it: "Canticchia il basso delle ultime due battute – arriva sulla tonica, resta sulla dominante o sale di un solo grado?",
+    pl: "Zanuć linię basu dwóch ostatnich taktów – czy ląduje na tonice, zostaje na dominancie, czy wznosi się tylko o krok?",
+    tr: "Son iki ölçünün basını mırıldan – toniğe mi iniyor, dominantta mı kalıyor, yoksa yalnızca bir adım mı çıkıyor?",
+    uk: "Наспівуй бас двох останніх тактів – він приходить на тоніку, лишається на домінанті чи піднімається лише на крок?",
+    ur: "آخری دو بارز کی باس لائن گنگنائیں – کیا وہ بنیادی سُر پر آتی ہے، ڈومیننٹ پر رکتی ہے یا صرف ایک قدم اوپر جاتی ہے؟",
+    ar: "دندن خط الباص في المازورتين الأخيرتين – هل يصل إلى القرار، أم يبقى على المسيطر، أم يصعد خطوة واحدة فقط؟"
+  },
+  "Summ den letzten Basston – bist du zuhause?": {
+    fr: "Fredonne la dernière note de basse – es-tu à la maison ?",
+    es: "Tararea la última nota del bajo: ¿estás en casa?",
+    it: "Canticchia l’ultima nota del basso – sei a casa?",
+    pl: "Zanuć ostatni dźwięk basu – czy jesteś w domu?",
+    tr: "Son bas notasını mırıldan – evde misin?",
+    uk: "Наспівуй останній тон басу – ти вдома?",
+    ur: "آخری باس سُر گنگنائیں – کیا آپ گھر پہنچ گئے؟",
+    ar: "دندن آخر نغمة في الباص – هل وصلت إلى البيت؟"
+  },
+  "Sing die Bassstimme der letzten zwei Takte mit – dann tippen.": {
+    fr: "Chante la basse des deux dernières mesures – puis touche.",
+    es: "Canta el bajo de los dos últimos compases y luego toca.",
+    it: "Canta il basso delle ultime due battute – poi tocca.",
+    pl: "Zaśpiewaj bas dwóch ostatnich taktów – potem dotknij.",
+    tr: "Son iki ölçünün basını söyle – sonra dokun.",
+    uk: "Заспівай бас двох останніх тактів – потім торкнись.",
+    ur: "آخری دو بارز کی باس لائن گائیں – پھر ٹیپ کریں۔",
+    ar: "غنِّ خط الباص في المازورتين الأخيرتين – ثم انقر."
+  },
+  "Schluss nochmal": {
+    fr: "Réécouter la fin",
+    es: "Repetir el final",
+    it: "Riascolta il finale",
+    pl: "Zakończenie jeszcze raz",
+    tr: "Sonu tekrar",
+    uk: "Кінцівку ще раз",
+    ur: "اختتام دوبارہ",
+    ar: "الختام مرة أخرى"
+  },
+  "Die letzten beiden Takte nochmal abspielen": {
+    fr: "Rejouer les deux dernières mesures",
+    es: "Volver a reproducir los dos últimos compases",
+    it: "Riproduci di nuovo le ultime due battute",
+    pl: "Odtwórz ponownie dwa ostatnie takty",
+    tr: "Son iki ölçüyü tekrar çal",
+    uk: "Ще раз програти два останні такти",
+    ur: "آخری دو بارز دوبارہ چلائیں",
+    ar: "أعد تشغيل المازورتين الأخيرتين"
+  },
+  "Gesucht: Schlussart": {
+    fr: "Recherché : type de cadence",
+    es: "Buscado: tipo de cadencia",
+    it: "Cercato: tipo di cadenza",
+    pl: "Szukane: rodzaj kadencji",
+    tr: "Aranan: kadans türü",
+    uk: "Шукане: вид кадансу",
+    ur: "مطلوب: کیڈنس کی قسم",
+    ar: "المطلوب: نوع القفلة"
+  },
+  "Wie endet die Phrase? Wähle die Schlussart:": {
+    fr: "Comment finit la phrase ? Choisis la cadence :",
+    es: "¿Cómo termina la frase? Elige la cadencia:",
+    it: "Come finisce la frase? Scegli la cadenza:",
+    pl: "Jak kończy się fraza? Wybierz kadencję:",
+    tr: "Cümle nasıl bitiyor? Kadans türünü seç:",
+    uk: "Як закінчується фраза? Обери каданс:",
+    ur: "جملہ کیسے ختم ہوتا ہے؟ کیڈنس کی قسم چنیں:",
+    ar: "كيف تنتهي الجملة؟ اختر نوع القفلة:"
+  },
+  "Schluss-Bass hören": {
+    fr: "Écouter la basse finale",
+    es: "Escuchar el bajo final",
+    it: "Ascolta il basso finale",
+    pl: "Posłuchaj basu zakończenia",
+    tr: "Son bası dinle",
+    uk: "Послухати бас кінцівки",
+    ur: "اختتامی باس سنیں",
+    ar: "استمع إلى باص الختام"
+  },
+  "{name}, ist die Musik angekommen oder bleibt sie offen? Wähle die Schlussart.": {
+    fr: "{name}, la musique est-elle arrivée ou reste-t-elle ouverte ? Choisis la cadence.",
+    es: "{name}, ¿la música ha llegado o se queda abierta? Elige la cadencia.",
+    it: "{name}, la musica è arrivata o resta aperta? Scegli la cadenza.",
+    pl: "{name}, czy muzyka dotarła do celu, czy pozostaje otwarta? Wybierz kadencję.",
+    tr: "{name}, müzik vardı mı, yoksa açık mı kalıyor? Kadans türünü seç.",
+    uk: "{name}, музика прийшла чи лишається відкритою? Обери каданс.",
+    ur: "{name}، کیا موسیقی پہنچ گئی یا کھلی رہی؟ کیڈنس کی قسم چنیں۔",
+    ar: "{name}، هل وصلت الموسيقى أم بقيت مفتوحة؟ اختر نوع القفلة."
+  },
+  "Ist die Musik angekommen oder bleibt sie offen? Wähle die Schlussart.": {
+    fr: "La musique est-elle arrivée ou reste-t-elle ouverte ? Choisis la cadence.",
+    es: "¿La música ha llegado o se queda abierta? Elige la cadencia.",
+    it: "La musica è arrivata o resta aperta? Scegli la cadenza.",
+    pl: "Czy muzyka dotarła do celu, czy pozostaje otwarta? Wybierz kadencję.",
+    tr: "Müzik vardı mı, yoksa açık mı kalıyor? Kadans türünü seç.",
+    uk: "Музика прийшла чи лишається відкритою? Обери каданс.",
+    ur: "کیا موسیقی پہنچ گئی یا کھلی رہی؟ کیڈنس کی قسم چنیں۔",
+    ar: "هل وصلت الموسيقى أم بقيت مفتوحة؟ اختر نوع القفلة."
+  },
+  "SCHLUSS • GESUCHT": {
+    fr: "FIN • RECHERCHÉE",
+    es: "FINAL • BUSCADO",
+    it: "FINALE • CERCATO",
+    pl: "ZAKOŃCZENIE • SZUKANE",
+    tr: "SON • ARANAN",
+    uk: "КІНЦІВКА • ШУКАНА",
+    ur: "اختتام • مطلوب",
+    ar: "الختام • المطلوب"
+  },
+  "Wie endet die Phrase?": {
+    fr: "Comment finit la phrase ?",
+    es: "¿Cómo termina la frase?",
+    it: "Come finisce la frase?",
+    pl: "Jak kończy się fraza?",
+    tr: "Cümle nasıl bitiyor?",
+    uk: "Як закінчується фраза?",
+    ur: "جملہ کیسے ختم ہوتا ہے؟",
+    ar: "كيف تنتهي الجملة؟"
+  },
+  "TAKT {n} • SCHLUSS": {
+    fr: "MESURE {n} • FIN",
+    es: "COMPÁS {n} • FINAL",
+    it: "BATTUTA {n} • FINALE",
+    pl: "TAKT {n} • ZAKOŃCZENIE",
+    tr: "ÖLÇÜ {n} • SON",
+    uk: "ТАКТ {n} • КІНЦІВКА",
+    ur: "بار {n} • اختتام",
+    ar: "المازورة {n} • الختام"
+  },
+  "Tipp: Spannung, dann Ruhe – die Musik kommt zuhause an.": {
+    fr: "Astuce : tension, puis repos – la musique rentre à la maison.",
+    es: "Consejo: tensión y luego reposo; la música llega a casa.",
+    it: "Suggerimento: tensione, poi quiete – la musica torna a casa.",
+    pl: "Wskazówka: napięcie, potem spokój – muzyka wraca do domu.",
+    tr: "İpucu: Önce gerilim, sonra huzur – müzik eve varıyor.",
+    uk: "Порада: напруга, потім спокій – музика приходить додому.",
+    ur: "ٹپ: پہلے تناؤ، پھر سکون – موسیقی گھر پہنچ جاتی ہے۔",
+    ar: "نصيحة: توتر ثم هدوء – تصل الموسيقى إلى البيت."
+  },
+  "Tipp: Der letzte Akkord bleibt in der Luft hängen – da kommt noch etwas.": {
+    fr: "Astuce : le dernier accord reste suspendu – la suite arrive.",
+    es: "Consejo: el último acorde queda en el aire; aún viene algo.",
+    it: "Suggerimento: l’ultimo accordo resta sospeso – arriva ancora qualcosa.",
+    pl: "Wskazówka: ostatni akord zawisa w powietrzu – coś jeszcze nadejdzie.",
+    tr: "İpucu: Son akor havada asılı kalıyor – devamı geliyor.",
+    uk: "Порада: останній акорд зависає в повітрі – буде продовження.",
+    ur: "ٹپ: آخری کارڈ ہوا میں لٹکا رہتا ہے – ابھی کچھ اور آنا ہے۔",
+    ar: "نصيحة: يبقى التآلف الأخير معلقًا – هناك المزيد قادم."
+  },
+  "Tipp: Du erwartest Zuhause, aber es klingt weich und überrascht.": {
+    fr: "Astuce : tu attends la maison, mais ça sonne doux et surpris.",
+    es: "Consejo: esperas llegar a casa, pero suena suave y sorprendido.",
+    it: "Suggerimento: ti aspetti casa, ma suona morbido e sorpreso.",
+    pl: "Wskazówka: spodziewasz się domu, ale brzmi miękko i zaskakująco.",
+    tr: "İpucu: Evi bekliyorsun ama yumuşak ve şaşırtıcı geliyor.",
+    uk: "Порада: чекаєш на дім, а звучить м’яко й несподівано.",
+    ur: "ٹپ: آپ گھر کی توقع کرتے ہیں مگر آواز نرم اور حیران کن ہے۔",
+    ar: "نصيحة: تتوقع البيت، لكن الصوت ناعم ومفاجئ."
+  },
+  "Tipp: Ruhig und ohne Leitton-Zug – wie ein „Amen“.": {
+    fr: "Astuce : calme et sans attraction de la sensible – comme un « Amen ».",
+    es: "Consejo: tranquilo y sin la atracción de la sensible, como un «Amén».",
+    it: "Suggerimento: calmo e senza la spinta della sensibile – come un «Amen».",
+    pl: "Wskazówka: spokojnie i bez ciążenia dźwięku prowadzącego – jak „Amen”.",
+    tr: "İpucu: Sakin ve yeden çekimi olmadan – bir “Amin” gibi.",
+    uk: "Порада: спокійно й без тяжіння вступного тону – як «Амінь».",
+    ur: "ٹپ: پُرسکون اور لیڈنگ ٹون کے کھنچاؤ کے بغیر – جیسے ”آمین“۔",
+    ar: "نصيحة: هادئ ومن دون جذب الحساسة – مثل «آمين»."
+  },
+  "Tipp: Achte nur auf die letzten beiden Takte.": {
+    fr: "Astuce : écoute seulement les deux dernières mesures.",
+    es: "Consejo: fíjate solo en los dos últimos compases.",
+    it: "Suggerimento: ascolta solo le ultime due battute.",
+    pl: "Wskazówka: słuchaj tylko dwóch ostatnich taktów.",
+    tr: "İpucu: Yalnızca son iki ölçüye odaklan.",
+    uk: "Порада: зосередься лише на двох останніх тактах.",
+    ur: "ٹپ: صرف آخری دو بارز پر دھیان دیں۔",
+    ar: "نصيحة: ركّز على المازورتين الأخيرتين فقط."
+  },
+  "Ganzschluss: Die Dominante löst sich in die Tonika auf.": {
+    fr: "Cadence parfaite : la dominante se résout sur la tonique.",
+    es: "Cadencia auténtica: la dominante resuelve en la tónica.",
+    it: "Cadenza perfetta: la dominante risolve sulla tonica.",
+    pl: "Kadencja doskonała: dominanta rozwiązuje się na tonikę.",
+    tr: "Tam kadans: Dominant toniğe çözülüyor.",
+    uk: "Повний каданс: домінанта розв’язується в тоніку.",
+    ur: "مکمل کیڈنس: ڈومیننٹ ٹانک میں حل ہو جاتا ہے۔",
+    ar: "القفلة التامة: يُحَلّ المسيطر إلى القرار."
+  },
+  "Halbschluss: Die Phrase endet offen auf der Dominante.": {
+    fr: "Demi-cadence : la phrase finit ouverte sur la dominante.",
+    es: "Semicadencia: la frase termina abierta en la dominante.",
+    it: "Cadenza sospesa: la frase finisce aperta sulla dominante.",
+    pl: "Półkadencja: fraza kończy się otwarcie na dominancie.",
+    tr: "Yarım kadans: Cümle dominantta açık biter.",
+    uk: "Половинний каданс: фраза закінчується відкрито на домінанті.",
+    ur: "نصف کیڈنس: جملہ ڈومیننٹ پر کھلا ختم ہوتا ہے۔",
+    ar: "نصف القفلة: تنتهي الجملة مفتوحة على المسيطر."
+  },
+  "Trugschluss: Statt der Tonika kommt die Parallele.": {
+    fr: "Cadence rompue : le relatif remplace la tonique.",
+    es: "Cadencia rota: en lugar de la tónica llega el relativo.",
+    it: "Cadenza d’inganno: al posto della tonica arriva la relativa.",
+    pl: "Kadencja zwodnicza: zamiast toniki pojawia się akord równoległy.",
+    tr: "Aldatıcı kadans: Tonik yerine paralel akor gelir.",
+    uk: "Перерваний каданс: замість тоніки звучить паралель.",
+    ur: "فریبی کیڈنس: ٹانک کی جگہ متوازی کارڈ آتا ہے۔",
+    ar: "القفلة الخادعة: يأتي التآلف الموازي بدل القرار."
+  },
+  "Plagalschluss: Subdominante → Tonika, ganz ohne Leitton.": {
+    fr: "Cadence plagale : sous-dominante → tonique, sans sensible.",
+    es: "Cadencia plagal: subdominante → tónica, sin sensible.",
+    it: "Cadenza plagale: sottodominante → tonica, senza sensibile.",
+    pl: "Kadencja plagalna: subdominanta → tonika, bez dźwięku prowadzącego.",
+    tr: "Plagal kadans: Subdominant → tonik, yeden olmadan.",
+    uk: "Плагальний каданс: субдомінанта → тоніка, без вступного тону.",
+    ur: "پلیگل کیڈنس: سب ڈومیننٹ ← ٹانک، لیڈنگ ٹون کے بغیر۔",
+    ar: "القفلة البلاغالية: تحت المسيطر ← القرار، من دون حساسة."
+  },
+  "Stark! Achte beim nächsten Mal wieder auf das Ende der Phrase.": {
+    fr: "Bravo ! La prochaine fois, écoute de nouveau la fin de la phrase.",
+    es: "¡Genial! La próxima vez, vuelve a fijarte en el final de la frase.",
+    it: "Ottimo! La prossima volta ascolta di nuovo la fine della frase.",
+    pl: "Świetnie! Następnym razem znów zwróć uwagę na koniec frazy.",
+    tr: "Harika! Bir dahaki sefere de cümlenin sonuna dikkat et.",
+    uk: "Чудово! Наступного разу знову слухай кінець фрази.",
+    ur: "زبردست! اگلی بار پھر جملے کے اختتام پر دھیان دیں۔",
+    ar: "رائع! في المرة القادمة انتبه مجددًا إلى نهاية الجملة."
+  },
+  "Schlussarten verstehen": {
+    fr: "Comprendre les cadences",
+    es: "Entender las cadencias",
+    it: "Capire le cadenze",
+    pl: "Zrozumieć kadencje",
+    tr: "Kadans türlerini anlamak",
+    uk: "Розуміємо каданси",
+    ur: "کیڈنس کی اقسام سمجھیں",
+    ar: "فهم أنواع القفلات"
+  },
+  "Wie endet eine Phrase?": {
+    fr: "Comment finit une phrase ?",
+    es: "¿Cómo termina una frase?",
+    it: "Come finisce una frase?",
+    pl: "Jak kończy się fraza?",
+    tr: "Bir cümle nasıl biter?",
+    uk: "Як закінчується фраза?",
+    ur: "جملہ کیسے ختم ہوتا ہے؟",
+    ar: "كيف تنتهي الجملة؟"
+  },
+  "Wie ein Satz endet auch eine musikalische Phrase mit einem Satzzeichen: Punkt (Ganzschluss), Komma (Halbschluss), Überraschung (Trugschluss) oder ein ruhiges „Amen“ (Plagalschluss).": {
+    fr: "Comme une phrase écrite, une phrase musicale finit par une ponctuation : un point (cadence parfaite), une virgule (demi-cadence), une surprise (cadence rompue) ou un « Amen » apaisé (cadence plagale).",
+    es: "Como una oración, una frase musical termina con un signo de puntuación: punto (auténtica), coma (semicadencia), sorpresa (rota) o un «Amén» tranquilo (plagal).",
+    it: "Come una frase scritta, anche una frase musicale finisce con un segno di punteggiatura: punto (perfetta), virgola (sospesa), sorpresa (d’inganno) o un «Amen» tranquillo (plagale).",
+    pl: "Jak zdanie, także fraza muzyczna kończy się znakiem interpunkcyjnym: kropką (doskonała), przecinkiem (półkadencja), niespodzianką (zwodnicza) lub spokojnym „Amen” (plagalna).",
+    tr: "Bir cümle gibi müzikal cümle de bir noktalama işaretiyle biter: nokta (tam), virgül (yarım), sürpriz (aldatıcı) ya da sakin bir “Amin” (plagal).",
+    uk: "Як речення, музична фраза закінчується розділовим знаком: крапкою (повний), комою (половинний), несподіванкою (перерваний) чи спокійним «Амінь» (плагальний).",
+    ur: "جملے کی طرح موسیقی کا جملہ بھی ایک علامت پر ختم ہوتا ہے: فل اسٹاپ (مکمل)، کاما (نصف)، حیرت (فریبی) یا پُرسکون ”آمین“ (پلیگل)۔",
+    ar: "مثل الجملة المكتوبة تنتهي الجملة الموسيقية بعلامة ترقيم: نقطة (تامة)، فاصلة (نصف قفلة)، مفاجأة (خادعة) أو «آمين» هادئة (بلاغالية)."
+  },
+  "Entscheidend sind nur die letzten beiden Akkorde – Takt 1 und 2 stellen dir nur das Zuhause vor.": {
+    fr: "Seuls les deux derniers accords comptent – les mesures 1 et 2 posent juste la maison.",
+    es: "Solo deciden los dos últimos acordes: los compases 1 y 2 solo presentan la casa.",
+    it: "Contano solo gli ultimi due accordi – le battute 1 e 2 presentano soltanto la casa.",
+    pl: "Decydują tylko dwa ostatnie akordy – takty 1 i 2 jedynie przedstawiają dom.",
+    tr: "Yalnızca son iki akor belirleyici – 1. ve 2. ölçü sadece evi tanıtır.",
+    uk: "Вирішують лише два останні акорди – такти 1 і 2 лише показують дім.",
+    ur: "فیصلہ صرف آخری دو کارڈز کرتے ہیں – بار 1 اور 2 صرف گھر متعارف کرواتے ہیں۔",
+    ar: "الحاسم هو التآلفان الأخيران فقط – المازورتان 1 و2 تعرّفانك على البيت فحسب."
+  },
+  "Hör die Schlüsse nacheinander!": {
+    fr: "Écoute les fins l’une après l’autre !",
+    es: "¡Escucha los finales uno tras otro!",
+    it: "Ascolta i finali uno dopo l’altro!",
+    pl: "Posłuchaj zakończeń po kolei!",
+    tr: "Sonları sırayla dinle!",
+    uk: "Послухай кінцівки одну за одною!",
+    ur: "اختتام ایک ایک کر کے سنیں!",
+    ar: "استمع إلى الخواتيم واحدة تلو الأخرى!"
+  },
+  "Alle beginnen gleich – achte nur darauf, wie sie enden.": {
+    fr: "Toutes commencent pareil – écoute seulement comment elles finissent.",
+    es: "Todas empiezan igual; fíjate solo en cómo terminan.",
+    it: "Iniziano tutte allo stesso modo – ascolta solo come finiscono.",
+    pl: "Wszystkie zaczynają się tak samo – słuchaj tylko, jak się kończą.",
+    tr: "Hepsi aynı başlıyor – sadece nasıl bittiklerine dikkat et.",
+    uk: "Усі починаються однаково – слухай лише, як вони закінчуються.",
+    ur: "سب ایک جیسے شروع ہوتے ہیں – صرف یہ سنیں کہ کیسے ختم ہوتے ہیں۔",
+    ar: "كلها تبدأ بالطريقة نفسها – انتبه فقط إلى كيفية انتهائها."
+  },
+  "Genau so unterscheiden sich die Schlussarten: angekommen, offen, überrascht oder feierlich ruhig.": {
+    fr: "Voilà ce qui distingue les cadences : arrivée, ouverte, surprise ou solennellement calme.",
+    es: "Así se diferencian las cadencias: llegada, abierta, sorprendida o solemnemente tranquila.",
+    it: "Ecco cosa distingue le cadenze: arrivo, apertura, sorpresa o quiete solenne.",
+    pl: "Tak właśnie różnią się kadencje: na miejscu, otwarta, zaskoczona lub uroczyście spokojna.",
+    tr: "Kadans türleri tam da böyle ayrılır: varmış, açık, şaşırtıcı ya da ağırbaşlı sakin.",
+    uk: "Саме так різняться каданси: прибули, відкрито, несподівано чи урочисто спокійно.",
+    ur: "کیڈنس کی اقسام ایسے ہی مختلف ہیں: پہنچ گئے، کھلا، حیران کن یا پُروقار پُرسکون۔",
+    ar: "هكذا تختلف أنواع القفلات: وصول، انفتاح، مفاجأة أو هدوء مهيب."
+  },
+  "kommt zur Ruhe": {
+    fr: "se pose",
+    es: "llega al reposo",
+    it: "si ferma",
+    pl: "uspokaja się",
+    tr: "dinlenmeye varır",
+    uk: "заспокоюється",
+    ur: "ٹھہر جاتا ہے",
+    ar: "تستقر"
+  },
+  "bleibt offen": {
+    fr: "reste ouverte",
+    es: "queda abierta",
+    it: "resta aperta",
+    pl: "pozostaje otwarta",
+    tr: "açık kalır",
+    uk: "лишається відкритою",
+    ur: "کھلا رہتا ہے",
+    ar: "تبقى مفتوحة"
+  },
+  "biegt überraschend ab": {
+    fr: "bifurque par surprise",
+    es: "se desvía por sorpresa",
+    it: "devia a sorpresa",
+    pl: "niespodziewanie skręca",
+    tr: "beklenmedik biçimde sapar",
+    uk: "несподівано звертає",
+    ur: "اچانک مڑ جاتا ہے",
+    ar: "تنعطف فجأة"
+  },
+  "ruhig wie ein „Amen“": {
+    fr: "calme comme un « Amen »",
+    es: "tranquila como un «Amén»",
+    it: "calma come un «Amen»",
+    pl: "spokojna jak „Amen”",
+    tr: "bir “Amin” gibi sakin",
+    uk: "спокійно, як «Амінь»",
+    ur: "”آمین“ جیسا پُرسکون",
+    ar: "هادئة مثل «آمين»"
+  },
+  "Frag dich am Ende: Bin ich zuhause angekommen – oder geht es noch weiter?": {
+    fr: "Demande-toi à la fin : suis-je arrivé à la maison – ou est-ce que ça continue ?",
+    es: "Pregúntate al final: ¿he llegado a casa o todavía sigue?",
+    it: "Chiediti alla fine: sono arrivato a casa – o continua ancora?",
+    pl: "Zapytaj się na końcu: czy dotarłem do domu – czy to jeszcze trwa?",
+    tr: "Sonunda kendine sor: Eve vardım mı – yoksa devam mı ediyor?",
+    uk: "Наприкінці спитай себе: я вже вдома – чи буде продовження?",
+    ur: "آخر میں خود سے پوچھیں: کیا میں گھر پہنچ گیا – یا ابھی آگے جاری ہے؟",
+    ar: "اسأل نفسك في النهاية: هل وصلت إلى البيت – أم أن الأمر مستمر؟"
+  },
+  "Angekommen mit Zug (Ganzschluss) oder ganz ohne Leitton (Plagalschluss)? Offen auf der Spannung (Halbschluss) oder weich daneben (Trugschluss)?": {
+    fr: "Arrivée avec attraction (cadence parfaite) ou sans sensible (plagale) ? Ouverte sur la tension (demi-cadence) ou doucement à côté (rompue) ?",
+    es: "¿Llegada con impulso (auténtica) o sin sensible (plagal)? ¿Abierta en la tensión (semicadencia) o suavemente desviada (rota)?",
+    it: "Arrivo con spinta (perfetta) o senza sensibile (plagale)? Aperta sulla tensione (sospesa) o morbidamente a lato (d’inganno)?",
+    pl: "Dotarcie z ciążeniem (doskonała) czy bez dźwięku prowadzącego (plagalna)? Otwarta na napięciu (półkadencja) czy miękko obok (zwodnicza)?",
+    tr: "Çekimle mi vardı (tam) yoksa yedensiz mi (plagal)? Gerilimde açık mı (yarım) yoksa yumuşakça yanında mı (aldatıcı)?",
+    uk: "Прибули з тяжінням (повний) чи зовсім без вступного тону (плагальний)? Відкрито на напрузі (половинний) чи м’яко повз (перерваний)?",
+    ur: "کھنچاؤ کے ساتھ پہنچے (مکمل) یا لیڈنگ ٹون کے بغیر (پلیگل)؟ تناؤ پر کھلا (نصف) یا نرمی سے ہٹ کر (فریبی)؟",
+    ar: "وصول مع جذب (تامة) أم من دون حساسة (بلاغالية)؟ انفتاح على التوتر (نصف قفلة) أم انحراف ناعم (خادعة)؟"
+  },
+  "Hör die 4 Takte an – achte besonders auf Takt 3 und 4: Wie endet die Phrase?": {
+    fr: "Écoute les 4 mesures – surtout les mesures 3 et 4 : comment finit la phrase ?",
+    es: "Escucha los 4 compases y fíjate sobre todo en el 3 y el 4: ¿cómo termina la frase?",
+    it: "Ascolta le 4 battute – soprattutto la 3 e la 4: come finisce la frase?",
+    pl: "Posłuchaj 4 taktów – zwłaszcza 3 i 4: jak kończy się fraza?",
+    tr: "4 ölçüyü dinle – özellikle 3. ve 4. ölçüye dikkat et: Cümle nasıl bitiyor?",
+    uk: "Послухай 4 такти – особливо 3 і 4: як закінчується фраза?",
+    ur: "4 بارز سنیں – خاص طور پر بار 3 اور 4: جملہ کیسے ختم ہوتا ہے؟",
+    ar: "استمع إلى المازورات الأربع – وخاصة 3 و4: كيف تنتهي الجملة؟"
+  },
+  "Die Dominante löst sich in die Tonika auf: Das ist ein {lbl}. Tippe die Kachel unten selbst an!": {
+    fr: "La dominante se résout sur la tonique : c’est une {lbl}. Touche toi-même la tuile en bas !",
+    es: "La dominante resuelve en la tónica: es una {lbl}. ¡Toca tú mismo la ficha de abajo!",
+    it: "La dominante risolve sulla tonica: è una {lbl}. Tocca tu la tessera qui sotto!",
+    pl: "Dominanta rozwiązuje się na tonikę: to {lbl}. Dotknij sam kafelka poniżej!",
+    tr: "Dominant toniğe çözülüyor: Bu bir {lbl}. Aşağıdaki karoya kendin dokun!",
+    uk: "Домінанта розв’язується в тоніку: це {lbl}. Торкнися плитки внизу сам!",
+    ur: "ڈومیننٹ ٹانک میں حل ہوتا ہے: یہ {lbl} ہے۔ نیچے والی ٹائل خود ٹیپ کریں!",
+    ar: "يُحَلّ المسيطر إلى القرار: هذه {lbl}. انقر بنفسك على البطاقة في الأسفل!"
+  },
+  "Hörst du, wie die Musik angekommen ist? Jetzt starten 2 Aufgaben mit Stützrädern.": {
+    fr: "Entends-tu comme la musique est arrivée ? Maintenant, 2 exercices avec petites roues commencent.",
+    es: "¿Oyes cómo la música ha llegado? Ahora empiezan 2 ejercicios con ruedines.",
+    it: "Senti come la musica è arrivata? Ora iniziano 2 esercizi con le rotelle.",
+    pl: "Słyszysz, jak muzyka dotarła do celu? Teraz zaczynają się 2 zadania z kółkami podporowymi.",
+    tr: "Müziğin nasıl vardığını duyuyor musun? Şimdi destek tekerlekli 2 alıştırma başlıyor.",
+    uk: "Чуєш, як музика прийшла? Тепер почнуться 2 завдання з допоміжними коліщатами.",
+    ur: "کیا آپ سنتے ہیں کہ موسیقی کیسے پہنچی؟ اب سہارے کے ساتھ 2 مشقیں شروع ہوتی ہیں۔",
+    ar: "هل تسمع كيف وصلت الموسيقى؟ الآن تبدأ تمرينتان بعجلات مساعدة."
+  },
+  "Hör auf die letzten beiden Takte: angekommen oder offen?": {
+    fr: "Écoute les deux dernières mesures : arrivée ou ouverte ?",
+    es: "Escucha los dos últimos compases: ¿llegada o abierta?",
+    it: "Ascolta le ultime due battute: arrivo o apertura?",
+    pl: "Słuchaj dwóch ostatnich taktów: na miejscu czy otwarta?",
+    tr: "Son iki ölçüyü dinle: vardı mı, açık mı?",
+    uk: "Слухай два останні такти: прибули чи відкрито?",
+    ur: "آخری دو بارز سنیں: پہنچ گئے یا کھلا؟",
+    ar: "استمع إلى المازورتين الأخيرتين: وصول أم انفتاح؟"
+  },
+  "Schlussarten und Kadenzakkorde mit Umkehrungen, wie sie viele Musikprüfungen verlangen.": {
+    fr: "Types de cadences et accords de cadence avec renversements, comme dans de nombreux examens de musique.",
+    es: "Tipos de cadencia y acordes de cadencia con inversiones, como piden muchos exámenes de música.",
+    it: "Tipi di cadenza e accordi di cadenza con rivolti, come richiesto da molti esami di musica.",
+    pl: "Rodzaje kadencji i akordy kadencyjne z przewrotami, jakich wymaga wiele egzaminów muzycznych.",
+    tr: "Birçok müzik sınavının istediği gibi kadans türleri ve çevrimli kadans akorları.",
+    uk: "Види кадансів і кадансові акорди з оберненнями, як вимагають багато музичних іспитів.",
+    ur: "کیڈنس کی اقسام اور اُلٹاؤ والے کیڈنس کارڈز، جیسے بہت سے موسیقی امتحانات میں پوچھے جاتے ہیں۔",
+    ar: "أنواع القفلات وتآلفات القفلة مع الانقلابات كما تطلبها امتحانات موسيقية كثيرة."
+  },
+  "Die Dominante (V, oft mit Septime) löst sich in die Tonika auf: Der Leitton steigt zum Grundton, der Bass fällt eine Quinte. Die Phrase ist angekommen – wie ein Punkt am Satzende.": {
+    fr: "La dominante (V, souvent avec septième) se résout sur la tonique : la sensible monte vers la tonique, la basse descend d’une quinte. La phrase est arrivée – comme un point final.",
+    es: "La dominante (V, a menudo con séptima) resuelve en la tónica: la sensible sube a la fundamental y el bajo baja una quinta. La frase ha llegado, como un punto final.",
+    it: "La dominante (V, spesso con settima) risolve sulla tonica: la sensibile sale alla fondamentale, il basso scende di una quinta. La frase è arrivata – come un punto finale.",
+    pl: "Dominanta (V, często z septymą) rozwiązuje się na tonikę: dźwięk prowadzący idzie w górę do prymy, bas opada o kwintę. Fraza dotarła do celu – jak kropka na końcu zdania.",
+    tr: "Dominant (V, çoğu zaman yedili) toniğe çözülür: Yeden ana sese çıkar, bas bir beşli iner. Cümle varmıştır – cümle sonundaki nokta gibi.",
+    uk: "Домінанта (V, часто із септимою) розв’язується в тоніку: вступний тон іде вгору до основного, бас спускається на квінту. Фраза прийшла – як крапка в кінці речення.",
+    ur: "ڈومیننٹ (V، اکثر سیونتھ کے ساتھ) ٹانک میں حل ہوتا ہے: لیڈنگ ٹون بنیادی سُر کی طرف چڑھتا ہے، باس پانچواں نیچے گرتا ہے۔ جملہ پہنچ گیا – جیسے جملے کے آخر میں فل اسٹاپ۔",
+    ar: "يُحَلّ المسيطر (V، غالبًا مع السابعة) إلى القرار: تصعد الحساسة إلى الأساس ويهبط الباص خامسة. وصلت الجملة – مثل نقطة في آخر السطر."
+  },
+  "Die Phrase bleibt auf der Dominante (V) stehen. Das klingt offen und fragend – wie ein Komma oder Doppelpunkt: Da kommt noch etwas.": {
+    fr: "La phrase s’arrête sur la dominante (V). Cela sonne ouvert et interrogatif – comme une virgule ou deux-points : la suite arrive.",
+    es: "La frase se detiene en la dominante (V). Suena abierta e interrogativa, como una coma o dos puntos: aún viene algo.",
+    it: "La frase si ferma sulla dominante (V). Suona aperta e interrogativa – come una virgola o i due punti: arriva ancora qualcosa.",
+    pl: "Fraza zatrzymuje się na dominancie (V). Brzmi otwarcie i pytająco – jak przecinek lub dwukropek: coś jeszcze nadejdzie.",
+    tr: "Cümle dominantta (V) durur. Açık ve soru sorar gibi duyulur – virgül ya da iki nokta gibi: Devamı geliyor.",
+    uk: "Фраза зупиняється на домінанті (V). Це звучить відкрито й запитально – як кома чи двокрапка: буде продовження.",
+    ur: "جملہ ڈومیننٹ (V) پر رک جاتا ہے۔ یہ کھلا اور سوالیہ لگتا ہے – جیسے کاما یا کولن: ابھی کچھ اور آنا ہے۔",
+    ar: "تتوقف الجملة على المسيطر (V). يبدو الصوت مفتوحًا ومتسائلًا – مثل فاصلة أو نقطتين: هناك المزيد قادم."
+  },
+  "Die Dominante weckt die Erwartung der Tonika, biegt aber auf die Parallele ab (vi in Dur, VI in Moll). Der Bass steigt nur einen Schritt – die Musik geht überraschend weiter.": {
+    fr: "La dominante fait attendre la tonique mais bifurque vers le relatif (vi en majeur, VI en mineur). La basse ne monte que d’un degré – la musique continue par surprise.",
+    es: "La dominante hace esperar la tónica, pero se desvía al relativo (vi en mayor, VI en menor). El bajo solo sube un paso: la música sigue por sorpresa.",
+    it: "La dominante fa attendere la tonica, ma devia sulla relativa (vi in maggiore, VI in minore). Il basso sale solo di un grado – la musica prosegue a sorpresa.",
+    pl: "Dominanta budzi oczekiwanie toniki, ale skręca do akordu równoległego (vi w dur, VI w moll). Bas wznosi się tylko o krok – muzyka niespodziewanie płynie dalej.",
+    tr: "Dominant tonik beklentisi yaratır ama paralel akora sapar (majörde vi, minörde VI). Bas yalnızca bir adım çıkar – müzik beklenmedik biçimde sürer.",
+    uk: "Домінанта викликає очікування тоніки, але звертає до паралелі (vi у мажорі, VI у мінорі). Бас піднімається лише на крок – музика несподівано триває.",
+    ur: "ڈومیننٹ ٹانک کی توقع جگاتا ہے مگر متوازی کارڈ کی طرف مڑ جاتا ہے (میجر میں vi، مائنر میں VI)۔ باس صرف ایک قدم چڑھتا ہے – موسیقی حیران کن طور پر آگے بڑھتی ہے۔",
+    ar: "يوقظ المسيطر توقّع القرار لكنه ينعطف إلى التآلف الموازي (vi في الكبير وVI في الصغير). يصعد الباص خطوة واحدة فقط – وتستمر الموسيقى على نحو مفاجئ."
+  },
+  "Die Subdominante (IV bzw. iv) geht direkt zur Tonika – ohne Leitton. Das klingt weich und ruhig, wie das „Amen“ am Ende eines Chorals.": {
+    fr: "La sous-dominante (IV ou iv) va directement à la tonique – sans sensible. Cela sonne doux et calme, comme l’« Amen » à la fin d’un choral.",
+    es: "La subdominante (IV o iv) va directamente a la tónica, sin sensible. Suena suave y tranquila, como el «Amén» al final de un coral.",
+    it: "La sottodominante (IV o iv) va direttamente alla tonica – senza sensibile. Suona morbida e calma, come l’«Amen» alla fine di un corale.",
+    pl: "Subdominanta (IV lub iv) prowadzi prosto do toniki – bez dźwięku prowadzącego. Brzmi miękko i spokojnie, jak „Amen” na końcu chorału.",
+    tr: "Subdominant (IV ya da iv) doğrudan toniğe gider – yeden olmadan. Bir koralin sonundaki “Amin” gibi yumuşak ve sakin duyulur.",
+    uk: "Субдомінанта (IV чи iv) іде прямо до тоніки – без вступного тону. Це звучить м’яко й спокійно, як «Амінь» наприкінці хоралу.",
+    ur: "سب ڈومیننٹ (IV یا iv) سیدھا ٹانک تک جاتا ہے – لیڈنگ ٹون کے بغیر۔ یہ کورال کے آخر میں ”آمین“ کی طرح نرم اور پُرسکون لگتا ہے۔",
+    ar: "ينتقل تحت المسيطر (IV أو iv) مباشرة إلى القرار – من دون حساسة. يبدو ناعمًا وهادئًا مثل «آمين» في نهاية الترنيمة."
+  },
   // B5: Sixte ajoutée, erweiterte Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“
   "Prüfungsnah vierstimmig": {
     fr: "Type examen à quatre voix",

@@ -2318,13 +2318,19 @@ const CATEGORY_HELP_GUIDES_PL = {
         </div>
       </div>
 
-      <h3>4 poziomy trudności (Dur i Moll)</h3>
+      <h3>5 poziomów trudności (Dur i Moll)</h3>
       <ul class="article-steps-list">
         <li><strong>Poziom 1 — Podstawy (I–V / i–V):</strong> Cztery filary: w dur <code>I, IV, V, vi</code>, w moll <code>i, iv, V, VI</code>.</li>
         <li><strong>Poziom 2 — Diatonika (ii–vi / ii°–VII):</strong> Wszystkie główne stopnie skali (w dur także <code>ii</code> i <code>iii</code>; w moll <code>ii°, III, v, V, VII</code>).</li>
         <li><strong>Poziom 3 — Rozszerzony (V/V / N6):</strong> Dochodzą <code>V7</code>, dominanta wtrącona <code>V/V</code> oraz w moll akord neapolitański <code>N6</code>.</li>
         <li><strong>Poziom 4 — Jazz i tryton (bII7 / iiø7):</strong> Pełny zakres aż po substytut trytonowy <code>bII7</code> oraz molowe <code>ii–V</code> (<code>iiø7</code>).</li>
+        <li><strong>Poziom 5 — Przewroty (I⁶, I⁶₄–V, V⁶₅ …):</strong> rozpoznaj akord <em>i</em> jego przewrót: akordy sekstowe (<code>I⁶</code>, <code>ii⁶</code>, <code>V⁶</code>), kwintsekstowe (<code>ii⁶₅</code>, <code>V⁶₅</code>) i kwartsekstakord kadencyjny <code>I⁶₄</code> przed dominantą – czterogłosowo z prowadzoną linią basu (moll: <code>i⁶</code>, <code>ii°⁶</code>, <code>iiø⁶₅</code> …).</li>
       </ul>
+
+      <h3>Rozpoznawanie kadencji</h3>
+      <p>W trzecim typie ćwiczeń takty 3 i 4 są zakryte: ustalasz, <strong>jak kończy się fraza</strong>. <strong>Kadencja doskonała</strong> (<code>V → I</code>, na miejscu), <strong>półkadencja</strong> (<code>… → V</code>, otwarta), <strong>kadencja zwodnicza</strong> (<code>V → vi</code> lub <code>V → VI</code>, niespodzianka) i <strong>kadencja plagalna</strong> (<code>IV → I</code> lub <code>iv → i</code>, jak „Amen”). Poziom 1 zaczyna się od doskonałej i półkadencji, poziom 4 łączy wszystkie cztery z przewrotami i kwartsekstakordem kadencyjnym. W moll zawsze brzmi dominanta durowa z dźwiękiem prowadzącym.</p>
+      <h3>Stopnie czy funkcje?</h3>
+      <p>Nad listą poziomów (albo w ustawieniach w punkcie „Oznaczenia akordów”) przełączasz między cyframi rzymskimi (<code>I – IV – V</code>) a symbolami funkcji (<code>T – S – D</code>, <code>Tp</code>, <code>DD</code>, <code>D⁷</code>, <code>S⁶₅</code>, w moll <code>t – s – D</code>). Liczba w indeksie dolnym oznacza bas (<code>T₃</code> = tercja w basie). Twoje postępy pozostają bez zmian.</p>
 
       <div class="article-highlight-box">
         <h4>Sterowanie, Tryb słuchania i Egzamin</h4>

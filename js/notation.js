@@ -1359,7 +1359,21 @@ const HARMONIC_DATA = {
     "v":     { roman: "v",     label: "Moll-Dominante",   short: "v (Moll)",   semitones: 7,  type: "min",  bassOffset: 7 },
     "VI":    { roman: "VI",    label: "VI. Stufe (Dur)",  short: "VI",         semitones: 8,  type: "maj",  bassOffset: 8 },
     "VII":   { roman: "VII",   label: "VII. Stufe (Dur)", short: "VII",        semitones: 10, type: "maj",  bassOffset: 10 },
-    "N6":    { roman: "N6",    label: "Neapolitaner (♭II⁶)", short: "N6",      semitones: 1,  type: "maj",  bassOffset: 5 }
+    "N6":    { roman: "N6",    label: "Neapolitaner (♭II⁶)", short: "N6",      semitones: 1,  type: "maj",  bassOffset: 5 },
+
+    // B6: Kadenz-Umkehrungen (Stufe 5 und Schlussarten). bassOffset = Basston über der Tonika,
+    // upper = Oberstimmen über dem Akkordgrundton (Grundlage für den Satz: keine Leitton- oder
+    // Terzverdopplung im Sextakkord, im Quartsextvorhalt die Quinte verdoppelt).
+    "I6":    { roman: "I⁶",    label: "Tonika-Sextakkord", short: "Terz im Bass",  semitones: 0,  type: "maj",  bassOffset: 4,  upper: [0, 7, 12], upperAlt: [0, 7, 19] },
+    "I64":   { roman: "I⁶₄",   label: "Quartsextvorhalt",  short: "Quinte im Bass", semitones: 0, type: "maj",  bassOffset: 7,  upper: [0, 4, 7] },
+    "ii6":   { roman: "ii⁶",   label: "Subdominant-Sextakkord", short: "ii⁶",      semitones: 2,  type: "min",  bassOffset: 5,  upper: [0, 3, 7] },
+    "ii65":  { roman: "ii⁶₅",  label: "Subdominante mit Sixte ajoutée", short: "ii⁶₅", semitones: 2, type: "m7", bassOffset: 5, upper: [0, 7, 10] },
+    "V6":    { roman: "V⁶",    label: "Dominant-Sextakkord", short: "Leitton im Bass", semitones: 7, type: "maj", bassOffset: 11, upper: [0, 7, 12], upperAlt: [0, 7, 19] },
+    "V65":   { roman: "V⁶₅",   label: "Dominant-Quintsextakkord", short: "V⁶₅",    semitones: 7,  type: "dom7", bassOffset: 11, upper: [0, 7, 10] },
+    "i6":    { roman: "i⁶",    label: "Moll-Tonika-Sextakkord", short: "Terz im Bass", semitones: 0, type: "min", bassOffset: 3, upper: [0, 7, 12], upperAlt: [0, 7, 19] },
+    "i64":   { roman: "i⁶₄",   label: "Quartsextvorhalt (Moll)", short: "Quinte im Bass", semitones: 0, type: "min", bassOffset: 7, upper: [0, 3, 7] },
+    "iio6":  { roman: "ii°⁶",  label: "Verminderter Sextakkord", short: "ii°⁶",    semitones: 2,  type: "dim",  bassOffset: 5,  upper: [0, 3, 6] },
+    "ii7b5_65": { roman: "iiø⁶₅", label: "Halbverminderter Quintsextakkord", short: "iiø⁶₅", semitones: 2, type: "m7b5", bassOffset: 5, upper: [0, 6, 10] }
   },
 
   intervals: {
@@ -1434,9 +1448,160 @@ function buildChordNotes(rootMidi, degreeDef) {
   if (degreeDef.type === "dim") offsets = [0, 3, 6];
   if (degreeDef.type === "m7b5") offsets = [0, 3, 6, 10];
 
+  if (degreeDef.type === "m7") offsets = [0, 3, 7, 10];
+
+  // Umkehrungs-Stufen (B6): Oberstimmen nach Satzregel, Basston = geforderter Umkehrungston,
+  // immer tiefster Ton und nicht höher als a (57), damit die Lage nicht dünn wird.
+  if (Array.isArray(degreeDef.upper)) {
+    const upperRoot = rootNote > 67 ? rootNote - 12 : rootNote;
+    const upperMidis = degreeDef.upper.map(s => upperRoot + s).sort((a, b) => a - b);
+    let bassMidi = rootMidi - 12 + degreeDef.bassOffset;
+    while (bassMidi > 57 || bassMidi > upperMidis[0] - 3) bassMidi -= 12;
+    return {
+      chordNotes: upperMidis.map(m => midiToNote(m)),
+      bassNote: midiToNote(bassMidi)
+    };
+  }
+
   const chordNotes = offsets.map(s => midiToNote(rootNote + s));
   const bassNote = midiToNote(rootMidi - 12 + degreeDef.bassOffset);
   return { chordNotes, bassNote };
+}
+
+/** Akkordtöne einer Kadenz-Stufe relativ zum Akkordgrundton (Grundstellung, ohne Lage) */
+function getCadenceDegreeChordOffsets(degreeDef) {
+  switch (degreeDef?.type) {
+    case "min": return [0, 3, 7];
+    case "dim": return [0, 3, 6];
+    case "sus4": return [0, 5, 7];
+    case "dom7": return [0, 4, 7, 10];
+    case "maj7": return [0, 4, 7, 11];
+    case "m7": return [0, 3, 7, 10];
+    case "m7b5": return [0, 3, 6, 10];
+    default: return [0, 4, 7];
+  }
+}
+
+/**
+ * Tonklassen der drei Oberstimmen einer Kadenz-Stufe (Bass separat). Umkehrungs-Stufen geben ihre
+ * Verdopplung über `upper` vor. Grundstellungs-Dreiklänge: Grundton, Terz, Quinte (Grundton im Bass
+ * verdoppelt). Vierklänge in Grundstellung: Terz, Quinte, Septime. Varianten erlauben dem Satz eine
+ * verdoppelte Terz (z. B. vi bzw. VI im Trugschluss, damit keine Quintparallelen entstehen).
+ */
+function getCadenceUpperVoiceOptions(degreeDef) {
+  if (!degreeDef) return [[0, 4, 7]];
+  const root = degreeDef.semitones || 0;
+  if (Array.isArray(degreeDef.upper)) {
+    // Sextakkorde: Grundton oder Quinte verdoppeln (nie den Basston = Terz bzw. Leitton)
+    return [degreeDef.upper, degreeDef.upperAlt].filter(Array.isArray).map(list => list.map(s => root + s));
+  }
+  const tones = getCadenceDegreeChordOffsets(degreeDef);
+  const bassIsRoot = ((degreeDef.bassOffset - root) % 12 + 12) % 12 === 0;
+  if (tones.length >= 4) {
+    const upper = bassIsRoot ? tones.slice(1) : tones.slice(0, 3);
+    return [upper.map(s => root + s)];
+  }
+  const base = tones.map(s => root + s);
+  if (!bassIsRoot) return [base];
+  // Grundstellungs-Dreiklang: zusätzlich mit verdoppelter Terz statt Quinte
+  return [base, [root, root + tones[1], root + tones[1] + 12]];
+}
+
+const CADENCE_VOICING_BASS_RANGE = Object.freeze([40, 57]);   // E – a
+const CADENCE_VOICING_UPPER_RANGE = Object.freeze([53, 79]);  // f – g²
+
+/**
+ * Vierstimmiger Satz für eine ganze Kadenz (B6: Umkehrungen & Schlussarten): Der Bass führt die geforderten
+ * Basstöne (Umkehrung!) in der Lage E–a möglichst schrittweise, die drei Oberstimmen bewegen sich so wenig
+ * wie möglich und vermeiden offene Quint- und Oktavparallelen. Deterministisch (gleiche Eingabe → gleicher Satz),
+ * damit Hörvergleiche mit einer anderen Stufe an derselben Stelle denselben Kontext behalten.
+ * Ergebnis je Akkord: { notes: [Oberstimmen tief → hoch], bass, midis, bassMidi }.
+ */
+function voiceCadenceProgression(degKeys, rootMidi) {
+  const rootPc = ((rootMidi % 12) + 12) % 12;
+  const [bassLo, bassHi] = CADENCE_VOICING_BASS_RANGE;
+  const [upLo, upHi] = CADENCE_VOICING_UPPER_RANGE;
+  const isPerfectInterval = (a, b) => {
+    const iv = (((b - a) % 12) + 12) % 12;
+    return iv === 0 || iv === 7;
+  };
+
+  // 1. Mögliche Lagen je Akkord: Basston (Umkehrung!) + drei Oberstimmen in enger bis halbweiter Lage
+  const statesPerChord = degKeys.map((degKey, chordIdx) => {
+    const def = HARMONIC_DATA.degrees[degKey];
+    const bassPc = (rootPc + (def?.bassOffset || 0)) % 12;
+    const states = [];
+    for (let bassMidi = bassLo; bassMidi <= bassHi; bassMidi++) {
+      if (bassMidi % 12 !== bassPc) continue;
+      getCadenceUpperVoiceOptions(def).forEach((option, optIdx) => {
+        const pcs = option.map(st => (((rootPc + st) % 12) + 12) % 12);
+        const placements = pcs.map(pcVal => {
+          const list = [];
+          for (let m = upLo; m <= upHi; m++) if (m % 12 === pcVal) list.push(m);
+          return list;
+        });
+        placements[0].forEach(a => placements[1].forEach(b => placements[2].forEach(c => {
+          const voices = [a, b, c].sort((x, y) => x - y);
+          if (voices[0] === voices[1] || voices[1] === voices[2]) return;
+          if (voices[2] - voices[0] > 12) return;
+          if (voices[0] - bassMidi < 5) return;
+          // Grundkosten: Lage (Mitte um g¹), Verdopplungs-Variante, Anfang nahe der gewohnten Lage
+          let base = optIdx * 1.5 + Math.abs((voices[0] + voices[1] + voices[2]) / 3 - 66) * 0.15;
+          if (chordIdx === 0) base += Math.abs(voices[2] - 72) * 0.6 + Math.abs(bassMidi - 48) * 0.3;
+          states.push({ bassMidi, voices, base });
+        })));
+      });
+    }
+    return states;
+  });
+
+  // 2. Übergangskosten: Stimmbewegung + offene Quint-/Oktavparallelen (alle Stimmpaare inkl. Bass)
+  const transition = (prev, cur) => {
+    let cost = Math.abs(cur.bassMidi - prev.bassMidi) * 0.35;
+    cur.voices.forEach((v, i) => { cost += Math.abs(v - prev.voices[i]); });
+    const prevAll = [prev.bassMidi, ...prev.voices];
+    const curAll = [cur.bassMidi, ...cur.voices];
+    for (let i = 0; i < 4; i++) {
+      for (let j = i + 1; j < 4; j++) {
+        const moved = curAll[i] !== prevAll[i] || curAll[j] !== prevAll[j];
+        const sameDir = Math.sign(curAll[i] - prevAll[i]) === Math.sign(curAll[j] - prevAll[j]);
+        if (moved && sameDir && isPerfectInterval(prevAll[i], prevAll[j]) && isPerfectInterval(curAll[i], curAll[j])
+            && ((curAll[j] - curAll[i]) % 12 + 12) % 12 === ((prevAll[j] - prevAll[i]) % 12 + 12) % 12) {
+          cost += 6;
+        }
+      }
+    }
+    return cost;
+  };
+
+  // 3. Günstigster Weg über die ganze Folge (dynamische Programmierung, deterministisch)
+  let layer = statesPerChord[0].map(st => ({ st, total: st.base, from: null }));
+  const layers = [layer];
+  for (let k = 1; k < statesPerChord.length; k++) {
+    layer = statesPerChord[k].map(st => {
+      let bestPrev = null;
+      layers[k - 1].forEach(node => {
+        const total = node.total + transition(node.st, st) + st.base;
+        if (!bestPrev || total < bestPrev.total - 1e-9) bestPrev = { total, node };
+      });
+      return { st, total: bestPrev ? bestPrev.total : st.base, from: bestPrev ? bestPrev.node : null };
+    });
+    layers.push(layer);
+  }
+  let node = layer.reduce((best, n) => (!best || n.total < best.total - 1e-9 ? n : best), null);
+  const path = [];
+  while (node) { path.unshift(node.st); node = node.from; }
+
+  return degKeys.map((degKey, i) => {
+    const st = path[i] || { bassMidi: bassLo, voices: [bassLo + 12, bassLo + 16, bassLo + 19] };
+    return {
+      key: degKey,
+      midis: st.voices,
+      bassMidi: st.bassMidi,
+      notes: st.voices.map(m => midiToNote(m)),
+      bass: midiToNote(st.bassMidi)
+    };
+  });
 }
 
 const CHORD_LEVEL_POOLS = {
@@ -1586,6 +1751,16 @@ function getChordInversionLevelShortLabels() {
     4: tr("Dur, Moll & vermindert", "Major, minor & diminished"),
     5: tr("Vierstimmig, enge Lage", "Four-part, close voicing"),
     6: tr("Vierstimmig, weite Lage", "Four-part, open voicing")
+  };
+}
+
+/** Kurzbezeichnungen der Schlussarten-Stufen (Kopfzeile, Mixe, Hausaufgaben) */
+function getCadenceEndingLevelShortLabels() {
+  return {
+    1: tr("Ganz- & Halbschluss", "Perfect & imperfect"),
+    2: tr("+ Trugschluss", "+ Interrupted"),
+    3: tr("Alle vier", "All four"),
+    4: tr("Mit Umkehrungen", "With inversions")
   };
 }
 
@@ -2335,8 +2510,82 @@ function getChordTypeInversionChoiceItem(key) {
   };
 }
 
+// ---------- B6: Funktionssymbole (Anzeige-Option, nur Darstellung) ----------
+// Deutsche Funktionstheorie (Riemann/Maler) statt römischer Stufen. Interne Schlüssel bleiben unverändert;
+// Hochzahlen = hinzugefügte bzw. Vorhalts-Töne, Tiefzahl nach dem Buchstaben = Basston (T₃ = Terz im Bass).
+// Schreibweisen wie im Nashville-Werkzeug (js/nashville.js): Dur-Parallelen „Tp/Sp/Dp“, Moll „tP/sP/dP“.
+const DEGREE_FUNCTION_SYMBOLS = Object.freeze({
+  "I": "T", "I7": "T⁷", "Imaj7": "Tmaj7", "ii": "Sp", "iii": "Dp", "III7": "(D⁷)", "IV": "S", "IV7": "S⁷",
+  "iv": "s", "V": "D", "V7": "D⁷", "Vsus4": "D⁴", "vi": "Tp", "bVI": "sP", "bVII": "dP", "V/V": "DD", "bII7": "subD⁷",
+  "i": "t", "iio": "s⁶", "ii7b5": "s⁶₅", "III": "tP", "v": "d", "VI": "tG", "VII": "dP", "N6": "N",
+  "I6": "T₃", "I64": "D⁶₄", "ii6": "S⁶", "ii65": "S⁶₅", "V6": "D₃", "V65": "D⁷₃",
+  "i6": "t₃", "i64": "D⁶₄", "iio6": "s⁶", "ii7b5_65": "s⁶₅"
+});
+
+const HARMONY_LABEL_MODES = Object.freeze(["roman", "functions"]);
+
+function isHarmonyFunctionLabelsActive() {
+  return typeof state !== "undefined" && state?.profile?.harmonyLabels === "functions";
+}
+
+/** Anzeige-Symbol einer Kadenz-Stufe gemäß Einstellung (römisch oder Funktion); Schlüssel bleibt intern. */
+function formatDegreeDisplaySymbol(degKey, romanFallback = null) {
+  const roman = romanFallback || HARMONIC_DATA.degrees[degKey]?.roman || String(degKey || "");
+  if (!isHarmonyFunctionLabelsActive()) return roman;
+  return DEGREE_FUNCTION_SYMBOLS[degKey] || roman;
+}
+
+// ---------- B6: Schlussarten ----------
+// Erkennungsmerkmal ist allein das letzte Akkordpaar (Takt 3 → 4): V/V7 → I (Ganzschluss), … → V (Halbschluss),
+// V/V7 → vi bzw. VI (Trugschluss), IV/iv → I (Plagalschluss). In Moll immer mit Dur-Dominante (Leitton).
+const CADENCE_ENDING_KEYS = Object.freeze(["authentic", "half", "deceptive", "plagal"]);
+
+const CADENCE_ENDING_DEFS = Object.freeze({
+  authentic: Object.freeze({ key: "authentic", label: "Ganzschluss", short: "Ganzschluss", formula: { major: ["V", "I"], minor: ["V", "i"] } }),
+  half:      Object.freeze({ key: "half",      label: "Halbschluss", short: "Halbschluss", formula: { major: [null, "V"], minor: [null, "V"] } }),
+  deceptive: Object.freeze({ key: "deceptive", label: "Trugschluss", short: "Trugschluss", formula: { major: ["V", "vi"], minor: ["V", "VI"] } }),
+  plagal:    Object.freeze({ key: "plagal",    label: "Plagalschluss", short: "Plagalschluss", formula: { major: ["IV", "I"], minor: ["iv", "i"] } })
+});
+
+function isCadenceEndingKey(key) {
+  return Object.prototype.hasOwnProperty.call(CADENCE_ENDING_DEFS, key);
+}
+
+/** Formel einer Schlussart als Anzeige, z. B. „V → I“ bzw. „D → T“ (Halbschluss: „… → V“) */
+function formatCadenceEndingFormula(endingKey, tonality = "major") {
+  const def = CADENCE_ENDING_DEFS[endingKey];
+  if (!def) return "";
+  const pair = def.formula[tonality === "minor" ? "minor" : "major"];
+  const text = pair.map(k => (k ? formatDegreeDisplaySymbol(k) : "…")).join(" → ");
+  // In Urdu/Arabisch die Formel als links-nach-rechts isolieren, sonst kippt „… → V“ in „V → …“
+  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+  return lang === "ar" || lang === "ur" ? `\u2066${text}\u2069` : text;
+}
+
+function getLocalizedCadenceEndingDef(endingKey, tonality = null) {
+  const base = CADENCE_ENDING_DEFS[endingKey];
+  if (!base) return null;
+  const loc = typeof localizeEntryByTable === "function" ? localizeEntryByTable(base, "cadenceEndings", endingKey) : base;
+  const ton = tonality || state?.currentExercise?.tonality || "major";
+  const formula = formatCadenceEndingFormula(endingKey, ton);
+  return {
+    key: endingKey,
+    label: loc.label,
+    short: loc.short,
+    name: loc.short,
+    formula,
+    symbol: formula,
+    roman: formula
+  };
+}
+
 function getChoiceItem(exType, choiceKey) {
   if (exType === "cadence") return getLocalizedDegreeDef(choiceKey);
+  if (exType === "cadence-ending" || exType === "cadence-endings" || exType === "cadence-endings-minor") {
+    const ton = exType === "cadence-endings-minor" ? "minor" : (exType === "cadence-endings" ? "major" : null);
+    return getLocalizedCadenceEndingDef(choiceKey, ton);
+  }
+  if (exType === "cadence-minor") return getLocalizedDegreeDef(choiceKey);
   if (isNotationIntervalMode(exType)) return getNotationIntervalChoice(choiceKey);
   if (isNotationChordMode(exType)) return getNotationChordChoiceItem(choiceKey);
   if (isChordQualityMode(exType)) return getLocalizedChordDef(choiceKey);

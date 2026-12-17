@@ -2002,7 +2002,7 @@ function initIosEdgeBackGesture() {
 function getDefaultExerciseBpm(mode = state?.settings?.mode) {
   // Feste Standardtempi je Übungsart:
   // Kadenz & Solfège: 120 BPM, Akkord-Arpeggien: 80 BPM, übrige Übungen: 90 BPM
-  if (isCadenceMode(mode)) return CADENCE_DEFAULT_BPM;
+  if (isCadenceMode(mode) || isCadenceEndingMode(mode)) return CADENCE_DEFAULT_BPM;
   if (mode === "solfege") return SOLFEGE_DEFAULT_BPM;
   if (isChordArpeggioMode(mode)) return CHORD_ARPEGGIO_DEFAULT_BPM;
   return EXERCISE_DEFAULT_BPM;
@@ -2259,7 +2259,7 @@ function switchView(targetView, options = {}) {
       }
     } else if (state.profileDisplayDirty) {
       renderUI();
-    } else if (state.currentExercise?.type === "cadence" && !state.exam?.active) {
+    } else if (isCadenceExerciseType(state.currentExercise?.type) && !state.exam?.active) {
       maybeShowCadenceKeyHint(document.getElementById("moduleKeyBtn"));
     }
     state.profileDisplayDirty = false;

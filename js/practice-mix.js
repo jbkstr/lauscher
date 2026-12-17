@@ -89,6 +89,9 @@ function applyFullExerciseConfigToState(cfg) {
     state.settings.keyMode = clean.keyMode || "fixed";
     state.settings.timeSig = clean.timeSignature || "4/4";
   }
+  if (isCadenceEndingMode(mode)) {
+    state.settings.keyMode = clean.keyMode || "fixed";
+  }
   if (mode === "solfege" && clean.level === 17) {
     state.settings.solfegeCustomKey = clean.solfegeCustomKey || "C";
     state.settings.solfegeCustomTonality = clean.solfegeCustomTonality || "major";

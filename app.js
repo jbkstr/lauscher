@@ -474,6 +474,12 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+  document.querySelectorAll("[data-harmony-labels]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setHarmonyLabelsPreference(btn.dataset.harmonyLabels);
+      renderProfileAccountView();
+    });
+  });
   document.querySelectorAll("[data-solfege-labels]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.profile.solfegeLabels = btn.dataset.solfegeLabels === "numbers" ? "numbers" : "syllables";
@@ -851,7 +857,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const rootMidi = HARMONIC_DATA.roots[state.currentKey].midi;
-    if (isCadenceMode(mode)) {
+    if (isCadenceMode(mode) || isCadenceEndingMode(mode)) {
       const tonicNotes = buildChordNotes(rootMidi, HARMONIC_DATA.degrees[getCadenceTonicKey(ex?.tonality)]);
       audioEngine.playStep(tonicNotes.chordNotes, 1.2, tonicNotes.bassNote, "cadence");
     } else if ((mode.startsWith("interval") || isChordMode(mode)) && ex?.targetItem?.refNote) {
@@ -1388,6 +1394,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const ex = state.currentExercise;
     if (ex.type === "cadence") {
       audioEngine.playStep([], 1.2, state.wrongAnswerData.target.bass, "cadence");
+    } else if (ex.type === "cadence-ending") {
+      // Schlussarten: Basston-Schritt der letzten beiden Takte (z. B. Quintfall beim Ganzschluss)
+      stopPlayback();
+      const pair = (ex.hiddenIndices || [2, 3]).map(i => ex.bars?.[i]?.bass).filter(Boolean);
+      const playId = audioEngine.playbackId;
+      pair.forEach((bass, i) => {
+        if (i === 0) audioEngine.playStep([], 0.9, bass, "cadence");
+        else audioEngine.registerTimer(() => {
+          if (audioEngine.playbackId !== playId) return;
+          audioEngine.playStep([], 1.2, bass, "cadence");
+        }, 850 * i);
+      });
     } else if (ex.type === "intonation") {
       playIntonationReference(ex);
     } else if (ex.type === "prod-tone") {

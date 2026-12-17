@@ -62,6 +62,11 @@ const LAUSCHER_ICON_PATHS = (() => {
     "type-inversion": dot(7.5, 6, 2.2) + dot(7.5, 12, 2.2) + dot(7.5, 18, 2.2) + `<path d="M12 18.5C19 18.5 19.5 5.5 12.5 5.5M15 3.2L12.5 5.5L15 7.8"/>`,
     // Akkordtyp + Stellung: Dreiklang mit Klammer (Typ) und Umkehrungs-Pfeil (Stellung)
     "type-chord-inversion": dot(5, 6, 2) + dot(5, 12, 2) + dot(5, 18, 2) + `<path d="M9 3.5H11V20.5H9"/><path d="M14.5 18.5C21.5 18.5 22 5.5 15 5.5M17.5 3.2L15 5.5L17.5 7.8"/>`,
+    // Schlussarten: die letzten zwei Akkorde, Auflösungsbogen, Schlussstrich
+    "type-cadence-ending": [[5, [18.5, 15, 11.5]], [12, [19.5, 16, 12.5]]]
+      .map(([x, ys]) => ys.map(y => dot(x, y, 1.7)).join("")).join("") +
+      `<path d="M4.5 7.5C6.5 3.8 10.5 3.8 12.2 7.2M9.6 6.6L12.2 7.2L12.6 4.6"/>` +
+      `<path d="M17 4V21" stroke-width="1.5"/><rect x="19" y="4" width="2.4" height="17" rx=".4" fill="currentColor" stroke="none"/>`,
     "type-drone": dot(12, 7.5, 2.5) + `<path d="M12 11.2V14" stroke-dasharray=".01 2.6" stroke-width="1.8"/><rect x="3" y="16.8" width="18" height="3.4" rx="1.7" fill="currentColor" stroke="none"/>`,
     "type-intonation": `<path d="M4 12H20" stroke-width="1.2" opacity=".55"/><path d="M5 14.5V20.5M2.8 18.3L5 20.5L7.2 18.3M19 9.5V3.5M16.8 5.7L19 3.5L21.2 5.7"/>` + dot(12, 12, 2.8),
     "type-bars-last": dot(4, 16, 1.7) + dot(8.5, 16, 1.7) + dot(13, 16, 1.7) + `<path d="M17.5 21V3.5"/><path d="M17.5 4H22L20.3 7L22 10H17.5Z" fill="currentColor" stroke-width="1.4"/>`,

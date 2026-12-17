@@ -768,6 +768,7 @@ function isExerciseHintsSupportedType(exType) {
     || exType === "chord-arp-up"
     || exType === "chord-arp-down"
     || exType === "cadence"
+    || exType === "cadence-ending"
     || exType === "rhythm-meter"
     || exType === "solfege";
 }
@@ -859,7 +860,17 @@ function getChordMoodHint(chordKey) {
 function getCadenceFeelHint(degreeKey) {
   switch (degreeKey) {
     case "I":
-    case "i":     return tr("Zuhause", "Home");
+    case "i":
+    case "I6":
+    case "i6":    return tr("Zuhause", "Home");
+    case "I64":
+    case "i64":   return tr("Wartend", "Waiting");
+    case "ii6":
+    case "ii65":
+    case "iio6":
+    case "ii7b5_65": return tr("Anlauf", "Step-up");
+    case "V6":
+    case "V65":   return tr("Spannung", "Tension");
     case "IV":
     case "iv":    return tr("Aufbruch", "Lift-off");
     case "V":
@@ -887,6 +898,17 @@ function getCadenceFeelHint(degreeKey) {
   }
 }
 
+/** Lernhilfe Schlussarten: Wie fühlt sich das Ende an? */
+function getCadenceEndingFeelHint(endingKey) {
+  switch (endingKey) {
+    case "authentic": return tr("Angekommen", "Arrived");
+    case "half":      return tr("Offen", "Open");
+    case "deceptive": return tr("Überraschung", "Surprise");
+    case "plagal":    return tr("Amen", "Amen");
+    default:          return "";
+  }
+}
+
 const METER_PULSE_PATTERNS = {
   "2/4": { dots: ["accent", "weak"], count: "1 – 2" },
   "3/4": { dots: ["accent", "weak", "weak"], count: "1 – 2 – 3" },
@@ -908,6 +930,9 @@ function getPlainExercisePromptText(ex) {
   if (ex.type === "cadence") {
     return tf("Wie fühlt sich Takt {bar} an?", "How does Bar {bar} feel?", { bar: (ex.targetIndex || 0) + 1 });
   }
+  if (ex.type === "cadence-ending") {
+    return tr("Kommt die Musik zur Ruhe – oder bleibt sie offen?", "Does the music come to rest – or stay open?");
+  }
   if (ex.type === "rhythm-meter") {
     return tr("Bis wie viel zählst du bis zur starken Eins?", "How high do you count to the next strong beat?");
   }
@@ -925,6 +950,10 @@ function formatExerciseHintRevealDescription(ex) {
   }
   if (ex.type === "cadence") {
     const feel = getCadenceFeelHint(ex.targetItem.key || ex.targetItem.roman);
+    return feel ? `${ex.targetItem.label} • ${feel}` : ex.targetItem.label;
+  }
+  if (ex.type === "cadence-ending") {
+    const feel = getCadenceEndingFeelHint(ex.targetItem.key);
     return feel ? `${ex.targetItem.label} • ${feel}` : ex.targetItem.label;
   }
   if (ex.type === "rhythm-meter") {
@@ -952,6 +981,14 @@ function formatExerciseHintWrongFeedback(ex, chosenDef, fallbackKey = "") {
     if (!feel) return "";
     return tf("Gewählt: {lbl} ({hint}).", "Selected: {lbl} ({hint}).", {
       lbl: `${chosenDef.roman || chosenDef.symbol || "?"} ${chosenDef.short || ""}`.trim(),
+      hint: feel
+    });
+  }
+  if (ex.type === "cadence-ending") {
+    const feel = getCadenceEndingFeelHint(chosenKey);
+    if (!feel) return "";
+    return tf("Gewählt: {lbl} ({hint}).", "Selected: {lbl} ({hint}).", {
+      lbl: chosenDef.short || chosenDef.label || "?",
       hint: feel
     });
   }

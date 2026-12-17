@@ -486,6 +486,9 @@ function getExerciseStreakScopeKey() {
   if (mode === "cadence" || mode === "cadence-minor") {
     return `${mode}:${s.difficulty}:${s.cadencePos}`;
   }
+  if (mode === "cadence-endings" || mode === "cadence-endings-minor") {
+    return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
+  }
   if (mode === "solfege") {
     if (String(s.solfegeDifficulty) === "17") {
       return `solfege:17:${s.solfegeCustomTonality}:${s.solfegeCustomKey}:${s.solfegeCustomRange}:${s.solfegeCustomOctave}`;
@@ -646,7 +649,8 @@ function recordExerciseStreakSuccess(ex) {
       isTritone: isIntervalMode && Number(ex.targetItem?.semitones) === 6,
       isFlowOrder: mode === "notation-symbols" && ex.promptKind === "flow-order",
       isBlindTap: mode === "rhythm-tap" && Boolean(ex.blind),
-      isMinorCadence: (mode === "cadence" && ex.tonality === "minor") || state?.settings?.mode === "cadence-minor",
+      isMinorCadence: ((mode === "cadence" || mode === "cadence-ending") && ex.tonality === "minor")
+        || state?.settings?.mode === "cadence-minor" || state?.settings?.mode === "cadence-endings-minor",
       isOddMeter: mode === "rhythm-meter" && (meterKey === "5/4" || meterKey === "7/8"),
       isMaxLevel: isAchievementExerciseMaxLevel(ex, mode),
       isSoundstagePerfectMulti: mode === "prod-soundstage" && ex.level === 4 && Boolean(ex.soundstagePerfectMulti)
@@ -965,6 +969,11 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
     return name
       ? tf("{name}, welche Stufe schwingt noch nach? Tippe sie unten an.", "{name}, which chord degree lingers? Tap it below.", { name })
       : tr("Welche Stufe schwingt noch nach? Tippe sie unten an.", "Which chord degree lingers? Tap it below.");
+  }
+  if (type === "cadence-ending") {
+    return name
+      ? tf("{name}, ist die Musik angekommen oder bleibt sie offen? Wähle die Schlussart.", "{name}, has the music arrived or does it stay open? Choose the cadence.", { name })
+      : tr("Ist die Musik angekommen oder bleibt sie offen? Wähle die Schlussart.", "Has the music arrived or does it stay open? Choose the cadence.");
   }
   if (isChordArpeggioMode(type)) {
     return name

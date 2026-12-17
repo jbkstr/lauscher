@@ -116,6 +116,7 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   if (!ex || !ex.type) return null;
   const type = String(ex.type);
   if (type === "cadence") return "cadence";
+  if (type === "cadence-ending") return "cadence-ending";
   if (type === "solfege") return "solfege";
   if (type === "melody") return ex.melodyStyle === "dictation" ? "melody-dictation" : "melody";
   if (type === "rhythm-dictation") return "rhythm-dictation";
@@ -557,6 +558,7 @@ function scheduleTutorialTimer(fn, delayMs, token = _exTutorial.token) {
 function getTutorialTimingProfile(groupId, ex) {
   switch (groupId) {
     case "cadence":
+    case "cadence-ending":
       return { readLeadMs: 1400, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
     case "interval":
       return { readLeadMs: 1300, postAudioPauseMs: 1300, answerLeadMs: 900, stepMs: 0 };
@@ -942,6 +944,9 @@ function getTutorialTargetDisplayLabel(ex, groupId) {
   if (!item) return "";
   if (ex.type === "chord-type-inversion") {
     return item.slashTitle && item.short ? `${item.slashTitle} (${item.short})` : (item.short || item.slashTitle || "");
+  }
+  if (ex.type === "cadence-ending") {
+    return item.label || item.short || "";
   }
   const sym = item.roman || item.symbol || item.short || "";
   const lbl = item.label || item.name || "";
@@ -1352,6 +1357,15 @@ function playTutorialConfirmationAudio(ex, groupId) {
     audioEngine.playStep(ex.targetItem.notes, 1.2, ex.targetItem.bass, "cadence");
     return;
   }
+  if (groupId === "cadence-ending" && Array.isArray(ex.bars)) {
+    const pair = (ex.hiddenIndices || [2, 3]).map(i => ex.bars[i]).filter(Boolean);
+    pair.forEach((bar, idx) => {
+      scheduleTutorialTimer(() => {
+        audioEngine.playStep(bar.notes, idx === pair.length - 1 ? 1.15 : 0.72, bar.bass, "cadence");
+      }, idx * 640, _exTutorial.token);
+    });
+    return;
+  }
   if (groupId === "interval") {
     if (ex.type === "interval-harmonic" && ex.targetItem?.notes) {
       audioEngine.playStep(ex.targetItem.notes, 1.25, null, "interval-harmonic");
@@ -1554,6 +1568,9 @@ function runExerciseTutorialAnswerPhase(ex, groupId, meta, token) {
     : Array.from(document.querySelectorAll("#degreeButtonsGrid .degree-btn")).filter(el => el.dataset.choice === targetKey);
   targetBtns.forEach(btn => markTutorialTargetEl(btn, ["btn-correct"]));
 
+  if (groupId === "cadence-ending" && typeof revealCadenceEndingBars === "function") {
+    revealCadenceEndingBars(ex);
+  }
   if (groupId === "cadence" && Number.isFinite(ex.targetIndex)) {
     const card = document.getElementById(`barCard_${ex.targetIndex}`);
     if (card) {

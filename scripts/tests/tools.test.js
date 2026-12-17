@@ -263,7 +263,7 @@ module.exports = (t) => {
         }
       }
     }
-    assert.deepStrictEqual([...kinds].sort(), ["cadence", "chord", "interval", "mode"], "alle vier „Warum?“-Arten erreicht");
+    assert.deepStrictEqual([...kinds].sort(), ["cadence", "cadence-ending", "chord", "interval", "mode"], "alle fünf „Warum?“-Arten erreicht");
     assert.ok(cards >= 300, `nur ${cards} Kartenpaare geprüft`);
     assert.deepStrictEqual([...new Set(problems)].slice(0, 25), [], [...new Set(problems)].slice(0, 25).join("\n"));
   });

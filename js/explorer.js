@@ -128,6 +128,10 @@ function isExplorerCategoryNodeAllowed(btn, categoryKey) {
   const d = btn.dataset;
   const maxMap = EXPLORER_MODE_POLICY.maxLevelsByMode;
 
+  if (d.launchCadenceEnding) {
+    // Schlussarten sind im Entdecker-Modus ausgeblendet (explorerMaxLevel: null)
+    return typeof maxMap["cadence-endings"] === "number" && parseInt(d.launchCadenceEnding, 10) <= maxMap["cadence-endings"];
+  }
   if (d.launchCadence) {
     const mode = d.cadenceTonality === "minor" ? "cadence-minor" : "cadence";
     return parseInt(d.launchCadence, 10) <= (maxMap[mode] || 2);

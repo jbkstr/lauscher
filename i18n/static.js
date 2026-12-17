@@ -4276,6 +4276,42 @@ registerColocatedStatic({
     tr: "Gam Dereceleri (1 – 7)",
     ar: "درجات السلم (1 – 7)"
   },
+  "space.harmonyLabelSystem": {
+    de: "Akkordbezeichnung (Kadenzen)",
+    en: "Chord Labels (Cadences)",
+    fr: "Notation des accords (cadences)",
+    es: "Notación de acordes (cadencias)",
+    it: "Notazione degli accordi (cadenze)",
+    pl: "Oznaczenia akordów (kadencje)",
+    uk: "Позначення акордів (каданси)",
+    ur: "کارڈ کی علامات (کیڈینسز)",
+    tr: "Akor Gösterimi (Kadanslar)",
+    ar: "تسمية التآلفات (القفلات)"
+  },
+  "space.harmonyRoman": {
+    de: "Stufen (I – IV – V)",
+    en: "Degrees (I – IV – V)",
+    fr: "Degrés (I – IV – V)",
+    es: "Grados (I – IV – V)",
+    it: "Gradi (I – IV – V)",
+    pl: "Stopnie (I – IV – V)",
+    uk: "Ступені (I – IV – V)",
+    ur: "درجات (I – IV – V)",
+    tr: "Dereceler (I – IV – V)",
+    ar: "الدرجات (I – IV – V)"
+  },
+  "space.harmonyFunctions": {
+    de: "Funktionen (T – S – D)",
+    en: "Functions (T – S – D)",
+    fr: "Fonctions (T – S – D)",
+    es: "Funciones (T – S – D)",
+    it: "Funzioni (T – S – D)",
+    pl: "Funkcje (T – S – D)",
+    uk: "Функції (T – S – D)",
+    ur: "فنکشنز (T – S – D)",
+    tr: "İşlevler (T – S – D)",
+    ar: "الوظائف (T – S – D)"
+  },
   "space.backupTitle": {
     de: "Lokal & Privat",
     en: "Local & Private",

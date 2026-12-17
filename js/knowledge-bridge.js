@@ -50,7 +50,7 @@ const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
 
 // Akkordtyp einer Kadenz-Stufe → Eintrag im Akkord-Lexikon
 const WHY_SOUND_DEGREE_CHORD_TYPE = {
-  maj: "maj", min: "min", dom7: "7", maj7: "maj7", sus4: "sus4", dim: "dim", m7b5: "m7b5"
+  maj: "maj", min: "min", dom7: "7", maj7: "maj7", sus4: "sus4", dim: "dim", m7b5: "m7b5", m7: "m7"
 };
 
 let _whySoundContext = null;
@@ -86,6 +86,7 @@ function getWhySoundKind(ex) {
   if (type === "chord-type-inversion") return "chord";
   if (type.startsWith("modes-")) return "mode";
   if (type === "cadence") return "cadence";
+  if (type === "cadence-ending") return "cadence-ending";
   return null;
 }
 
@@ -98,7 +99,7 @@ function getWhySoundElementKey(ex, key) {
 }
 
 function getWhySoundCategory(kind) {
-  return { interval: "interval", chord: "chords", mode: "modes", cadence: "cadence" }[kind] || null;
+  return { interval: "interval", chord: "chords", mode: "modes", cadence: "cadence", "cadence-ending": "cadence" }[kind] || null;
 }
 
 function getWhySoundPlayLabel() {
@@ -216,7 +217,9 @@ function buildWhySoundCadenceCard(key, ex) {
   while (rootMidi > 67) rootMidi -= 12;
   while (rootMidi < 55) rootMidi += 12;
   const chordKey = WHY_SOUND_DEGREE_CHORD_TYPE[def.type] || "maj";
-  const title = `${def.roman || key} · ${def.label || ""}`;
+  // Funktionssymbol-Anzeige: Stufe in Klammern dazu, damit beide Schreibweisen verbunden bleiben
+  const symbol = def.romanNumeral && def.romanNumeral !== def.roman ? `${def.roman} (${def.romanNumeral})` : (def.roman || key);
+  const title = `${symbol} · ${def.label || ""}`;
   const card = buildWhySoundChordCard(chordKey, { type: "interval-chords" }, { rootMidi, title });
   if (!card) return null;
   // Bei Stufen erklärt die Lage des Grundtons den Unterschied besser als die Akkordfarbe:
@@ -224,7 +227,76 @@ function buildWhySoundCadenceCard(key, ex) {
   if (prefix) {
     card.body = prefix + card.body.replace(/^<p class="why-sound-char">[\s\S]*?<\/p>/, "");
   }
+  // Umkehrungen (B6): welcher Akkordton im Bass liegt, entscheidet über den Klang
+  if (Array.isArray(HARMONIC_DATA.degrees[key]?.upper)) {
+    const bassLine = `<p class="why-sound-meta"><strong>${tr("Im Bass:", "In the bass:", {
+      fr: "À la basse :", es: "En el bajo:", it: "Al basso:", pl: "W basie:",
+      tr: "Basta:", uk: "У басу:", ur: "باس میں:", ar: "في الباص:"
+    })}</strong> ${escapeHtml(def.short || "")}</p>`;
+    card.body = bassLine + card.body;
+    if (ex?.voiceLed && Number.isInteger(ex.targetIndex) && Array.isArray(ex.bars)) {
+      // Hörbeispiel im Satz der Aufgabe (geführter Bass) statt Grundstellung
+      card.play = `<button type="button" class="btn-tool" data-play-cadence-degree="${escapeHtml(key)}">${getWhySoundPlayLabel()}</button>`;
+    }
+  }
   return card;
+}
+
+/** Warum klingt dieser Schluss so? Merkmal des letzten Akkordpaars (B6, Schlussarten) */
+function getCadenceEndingWhyText(endingKey) {
+  switch (endingKey) {
+    case "authentic":
+      return tr("Die Dominante (V, oft mit Septime) löst sich in die Tonika auf: Der Leitton steigt zum Grundton, der Bass fällt eine Quinte. Die Phrase ist angekommen – wie ein Punkt am Satzende.",
+        "The dominant (V, often with a seventh) resolves to the tonic: the leading note rises to the root and the bass falls a fifth. The phrase has arrived – like a full stop.");
+    case "half":
+      return tr("Die Phrase bleibt auf der Dominante (V) stehen. Das klingt offen und fragend – wie ein Komma oder Doppelpunkt: Da kommt noch etwas.",
+        "The phrase stops on the dominant (V). It sounds open and questioning – like a comma or colon: more is coming.");
+    case "deceptive":
+      return tr("Die Dominante weckt die Erwartung der Tonika, biegt aber auf die Parallele ab (vi in Dur, VI in Moll). Der Bass steigt nur einen Schritt – die Musik geht überraschend weiter.",
+        "The dominant sets up the tonic but swerves to the relative chord (vi in major, VI in minor). The bass only rises a step – the music surprisingly carries on.");
+    case "plagal":
+      return tr("Die Subdominante (IV bzw. iv) geht direkt zur Tonika – ohne Leitton. Das klingt weich und ruhig, wie das „Amen“ am Ende eines Chorals.",
+        "The subdominant (IV or iv) moves straight to the tonic – without a leading note. It sounds soft and calm, like the “Amen” at the end of a hymn.");
+    default:
+      return "";
+  }
+}
+
+function buildWhySoundCadenceEndingCard(key, ex) {
+  const def = typeof getLocalizedCadenceEndingDef === "function" ? getLocalizedCadenceEndingDef(key, ex?.tonality) : null;
+  if (!def) return null;
+  const text = getCadenceEndingWhyText(key);
+  return {
+    title: `${escapeHtml(def.label)} · <span dir="ltr">${escapeHtml(def.formula)}</span>`,
+    body: text ? `<p class="why-sound-char">${escapeHtml(text)}</p>` : "",
+    play: `<button type="button" class="btn-tool" data-play-cadence-ending="${escapeHtml(key)}">${getWhySoundPlayLabel()}</button>`
+  };
+}
+
+/** Hörbeispiele der „Warum?“-Karten für Kadenz-Umkehrungen und Schlussarten (im Satz der Aufgabe) */
+function bindWhySoundCadenceButtons(rootEl, ex) {
+  if (!rootEl || !ex) return;
+  rootEl.querySelectorAll("[data-play-cadence-ending]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const bars = typeof buildCadenceEndingCompareBars === "function"
+        ? buildCadenceEndingCompareBars(ex, btn.dataset.playCadenceEnding)
+        : null;
+      if (bars) playCadenceBarsOnce(bars, { playbackId: audioEngine.playbackId });
+    });
+  });
+  rootEl.querySelectorAll("[data-play-cadence-degree]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      prepareAudioNonBlocking();
+      audioEngine.stopPlayback();
+      const keys = ex.bars.map(b => b.key);
+      keys[ex.targetIndex] = btn.dataset.playCadenceDegree;
+      const rootMidi = ex.rootMidi || HARMONIC_DATA.roots[state.currentKey]?.midi || 60;
+      const voiced = voiceCadenceProgression(keys, rootMidi)[ex.targetIndex];
+      if (voiced) audioEngine.playStep(voiced.notes, 1.2, voiced.bass, "cadence");
+    });
+  });
 }
 
 function buildWhySoundCard(kind, rawKey, ex) {
@@ -234,6 +306,7 @@ function buildWhySoundCard(kind, rawKey, ex) {
   if (kind === "chord") return buildWhySoundChordCard(key, ex);
   if (kind === "mode") return buildWhySoundModeCard(key, ex);
   if (kind === "cadence") return buildWhySoundCadenceCard(key, ex);
+  if (kind === "cadence-ending") return buildWhySoundCadenceEndingCard(key, ex);
   return null;
 }
 
@@ -284,6 +357,7 @@ function openWhySoundModal() {
   if (cardsEl) {
     cardsEl.innerHTML = renderWhySoundCardHtml(targetCard, "target") + renderWhySoundCardHtml(chosenCard, "chosen");
     if (typeof bindKnowledgeAudioButtons === "function") bindKnowledgeAudioButtons(cardsEl);
+    bindWhySoundCadenceButtons(cardsEl, ex);
   }
 
   const diffEl = document.getElementById("whySoundDiff");

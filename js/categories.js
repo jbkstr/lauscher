@@ -34,6 +34,7 @@ const BEGINNER_EXERCISES = new Set([
 function getExerciseNodeKey(btn) {
   const d = btn?.dataset || {};
   if (d.launchCadence) return `${d.cadenceTonality === "minor" ? "cadence-minor" : "cadence"}:${d.launchCadence}:${d.cadencePos}`;
+  if (d.launchCadenceEnding) return `${d.cadenceTonality === "minor" ? "cadence-endings-minor" : "cadence-endings"}:${d.launchCadenceEnding}`;
   if (d.launchInt) return `${d.launchInt}:${d.intLvl}`;
   if (d.launchInton) return `intonation:${d.launchInton}`;
   if (d.launchChord) return `${d.launchChord}:${d.chordLvl}`;
@@ -700,7 +701,10 @@ const CATEGORY_TILE_TONES = Object.freeze({
 
 // Abschnitts-ID → Icon-ID aus LAUSCHER_ICON_PATHS; „badge:…“ = vorhandene Notenschlüssel-Grafik (getCategoryBadgeSVG)
 const CATEGORY_TYPE_ICONS = Object.freeze({
-  cadence: { "major-last": "type-bars-last", "minor-last": "type-bars-last", "major-random": "type-shuffle", "minor-random": "type-shuffle" },
+  cadence: {
+    "major-last": "type-bars-last", "minor-last": "type-bars-last", "major-random": "type-shuffle", "minor-random": "type-shuffle",
+    "major-endings": "type-cadence-ending", "minor-endings": "type-cadence-ending"
+  },
   interval: {
     "interval-melodic": "type-up", "interval-melodic-down": "type-down", "interval-harmonic": "type-stack2",
     "interval-drone": "type-drone", "intonation": "type-intonation", "interval-custom": "type-custom",
@@ -783,7 +787,9 @@ const _categoryTonalityPref = { cadence: null, solfege: null };
 
 function getCategoryTonalityPref(categoryKey) {
   if (_categoryTonalityPref[categoryKey]) return _categoryTonalityPref[categoryKey];
-  if (categoryKey === "cadence") return state.settings?.mode === "cadence-minor" ? "minor" : "major";
+  if (categoryKey === "cadence") {
+    return state.settings?.mode === "cadence-minor" || state.settings?.mode === "cadence-endings-minor" ? "minor" : "major";
+  }
   if (categoryKey === "solfege") return Number(state.settings?.solfegeDifficulty) > 8 ? "minor" : "major";
   return "major";
 }
@@ -878,6 +884,63 @@ function renderCategoryTypeMenu(container, categoryKey, items, options = {}) {
   });
 }
 
+/**
+ * B6: Umschalter „Stufen (I–V) | Funktionen (T–S–D)“ auf den Kadenz-Stufenseiten. Gleiche Einstellung wie in den
+ * App-Einstellungen (profile.harmonyLabels); ändert nur die Anzeige, nie Schlüssel oder Fortschritt.
+ */
+function renderHarmonyLabelsSegment() {
+  const cur = state?.profile?.harmonyLabels === "functions" ? "functions" : "roman";
+  const opts = [
+    { key: "roman", label: tr("Stufen (I–V)", "Degrees (I–V)") },
+    { key: "functions", label: tr("Funktionen (T–S–D)", "Functions (T–S–D)") }
+  ];
+  return `
+    <div class="notation-key-toolbar category-harmony-labels-toolbar">
+      <div class="notation-key-quick-group">
+        <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Akkordbezeichnung", "Chord labels"))}">
+          ${opts.map(o => `
+            <button type="button" class="k-filter-pill${o.key === cur ? " active" : ""}" data-category-harmony-labels="${o.key}" aria-pressed="${o.key === cur}">${escapeHtml(o.label)}</button>
+          `).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function bindHarmonyLabelsSegment(container) {
+  container.querySelectorAll("[data-category-harmony-labels]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (btn.classList.contains("active")) return;
+      setHarmonyLabelsPreference(btn.dataset.categoryHarmonyLabels);
+      container.querySelectorAll("[data-category-harmony-labels]").forEach(b => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", String(on));
+      });
+    });
+  });
+}
+
+/** Speichert die Anzeige-Option für Kadenz-Stufen und zeichnet offene Ansichten neu */
+function setHarmonyLabelsPreference(value) {
+  if (!state?.profile) return;
+  const next = value === "functions" ? "functions" : "roman";
+  if (state.profile.harmonyLabels === next) return;
+  state.profile.harmonyLabels = next;
+  saveUserProfile(state.profile);
+  if (typeof applyProfileDisplayChanges === "function") applyProfileDisplayChanges();
+  if (typeof syncHarmonyLabelsSettingsUI === "function") syncHarmonyLabelsSettingsUI();
+}
+
+function syncHarmonyLabelsSettingsUI() {
+  const cur = state?.profile?.harmonyLabels === "functions" ? "functions" : "roman";
+  document.querySelectorAll("[data-harmony-labels]").forEach(btn => {
+    const active = btn.dataset.harmonyLabels === cur;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
+  });
+}
+
 function renderCadenceCategoryPage(container, activeSection, categoryKey) {
   const CADENCE_LEVELS = [
     { level: 1, title: tr("Stufe 1: Basis", "Level 1: Basics"),              sub: tr("I, IV, V und vi", "I, IV, V & vi") },
@@ -893,9 +956,28 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
     { level: 4, title: tr("Stufe 4: Jazz & Tritone", "Level 4: Jazz & Tritone"), sub: tr("Moll-ii–V & Tritonussubstitution", "Minor ii–V & tritone substitution") }
   ];
 
+  // B6: Stufe 5 (Umkehrungen) steht als eigener Abschnitt unter den Stufen 1–4 (eigene „Als Nächstes“-Folge)
+  const INVERSION_LEVEL = {
+    level: 5,
+    title: tr("Stufe 5: Umkehrungen", "Level 5: Inversions"),
+    sub: tr("I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ & V⁶₅ – Akkord samt Stellung", "I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶ & V⁶₅ – chord and position")
+  };
+  const MINOR_INVERSION_LEVEL = {
+    level: 5,
+    title: tr("Stufe 5: Umkehrungen", "Level 5: Inversions"),
+    sub: tr("i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ & V⁶₅ – Akkord samt Stellung", "i⁶, i⁶₄–V, ii°⁶, iiø⁶₅, V⁶ & V⁶₅ – chord and position")
+  };
+  const ENDING_LEVELS = [
+    { level: 1, title: tr("Stufe 1: Ganz- oder Halbschluss", "Level 1: Perfect or Imperfect"), sub: tr("Endet die Phrase auf der Tonika oder offen auf der Dominante?", "Does the phrase end on the tonic or stay open on the dominant?") },
+    { level: 2, title: tr("Stufe 2: + Trugschluss", "Level 2: + Interrupted"), sub: tr("Die Dominante biegt überraschend auf die Parallele ab", "The dominant swerves surprisingly to the relative chord") },
+    { level: 3, title: tr("Stufe 3: Alle vier Schlussarten", "Level 3: All Four Cadences"), sub: tr("Dazu der Plagalschluss (Subdominante → Tonika)", "Plus the plagal cadence (subdominant → tonic)") },
+    { level: 4, title: tr("Stufe 4: Mit Umkehrungen", "Level 4: With Inversions"), sub: tr("Alle vier mit Sextakkorden, Quartsextvorhalt und V⁷", "All four with first inversions, cadential six-four and V⁷") }
+  ];
+
   // Dur und Moll sind keine eigenen Typen: Die Auswahl zeigt „Ziel: Takt 4“ und „Zufälliger Takt“,
   // Dur/Moll wählt die Segment-Leiste auf der Stufen-Seite. Die vier Abschnitts-IDs bleiben (Verlauf, Mixe, Entdecker).
-  const levelsMeta = `${tf("{n} Stufen", "{n} Levels", { n: 4 })} • ${tr("Dur & Moll", "Major & Minor")}`;
+  const levelsMeta = `${tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("cadence").levels.length })} • ${tr("Dur & Moll", "Major & Minor")}`;
+  const endingsMeta = `${tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("cadence-endings").levels.length })} • ${tr("Dur & Moll", "Major & Minor")}`;
   const CADENCE_TYPES = [
     {
       id: "major-last",
@@ -936,13 +1018,33 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
       sectionTitle: tr("Moll-Kadenzen • Zufälliger Takt", "Minor Cadences • Random Bar"),
       desc: tr("Die fehlende Moll-Stufe steht an einer zufälligen Stelle (Takt 1–4)", "The missing minor-key chord appears in a random position (Bars 1–4)"),
       meta: levelsMeta
+    },
+    {
+      id: "major-endings",
+      posMode: "endings",
+      tonality: "major",
+      title: tr("Schlussarten", "Cadence Endings"),
+      headerTitle: tr("Dur • Schlussarten", "Major • Cadence Endings"),
+      sectionTitle: tr("Schlussarten erkennen", "Identify Cadence Endings"),
+      desc: tr("Höre vier Takte und benenne, wie die Phrase endet: Ganz-, Halb-, Trug- oder Plagalschluss", "Listen to four bars and name how the phrase ends: perfect, imperfect, interrupted or plagal"),
+      meta: endingsMeta
+    },
+    {
+      id: "minor-endings",
+      posMode: "endings",
+      tonality: "minor",
+      title: tr("Schlussarten", "Cadence Endings"),
+      headerTitle: tr("Moll • Schlussarten", "Minor • Cadence Endings"),
+      sectionTitle: tr("Schlussarten in Moll", "Cadence Endings in Minor"),
+      desc: tr("Dieselben Schlussarten in Moll-Tonarten – immer mit Dur-Dominante und Leitton", "The same cadence endings in minor keys – always with a major dominant and leading note"),
+      meta: endingsMeta
     }
   ];
 
   const selectedCad = activeSection ? CADENCE_TYPES.find(t => t.id === activeSection) : null;
   if (!selectedCad) {
     state.activeCategorySection = null;
-    const menuItems = ["last", "random"].map(pos => {
+    const menuItems = ["last", "random", "endings"].map(pos => {
       const id = pickCategoryTonalitySectionId(categoryKey, t => `${t}-${pos}`);
       return CADENCE_TYPES.find(t => t.id === id);
     });
@@ -950,25 +1052,66 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
   } else {
     _categoryTonalityPref.cadence = selectedCad.tonality;
     state.activeCategorySectionTitle = selectedCad.headerTitle;
+    if (selectedCad.posMode === "endings") {
+      container.innerHTML = `
+        ${renderCategoryTonalitySegment(categoryKey, selectedCad.tonality, t => `${t}-endings`)}
+        ${renderHarmonyLabelsSegment()}
+        <div class="subpage-section">
+          <h3 class="subpage-section-title">${selectedCad.sectionTitle}</h3>
+          <p class="subpage-section-desc">${selectedCad.desc}</p>
+          <div class="subpage-nodes-grid">
+            ${ENDING_LEVELS.map(lv => `
+              <button class="subpage-node-btn" data-launch-cadence-ending="${lv.level}" data-cadence-tonality="${selectedCad.tonality}" data-level-num="${lv.level}">
+                <div class="node-circle"></div>
+                <span class="node-title">${lv.title}</span>
+                <span class="node-sub">${lv.sub}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      bindCategoryTonalitySegment(container, categoryKey);
+      bindHarmonyLabelsSegment(container);
+      container.querySelectorAll("[data-launch-cadence-ending]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.setMode(btn.dataset.cadenceTonality === "minor" ? "cadence-endings-minor" : "cadence-endings");
+          state.setCadenceEndingDifficulty(btn.dataset.launchCadenceEnding);
+          state.exerciseReturnView = "category";
+          switchView("exercise");
+        });
+      });
+      return;
+    }
     const levels = selectedCad.tonality === "minor" ? MINOR_CADENCE_LEVELS : CADENCE_LEVELS;
+    const invLevel = selectedCad.tonality === "minor" ? MINOR_INVERSION_LEVEL : INVERSION_LEVEL;
     const isRandom = selectedCad.posMode === "random";
-    container.innerHTML = `
-      ${renderCategoryTonalitySegment(categoryKey, selectedCad.tonality, t => `${t}-${selectedCad.posMode}`)}
-      <div class="subpage-section">
-        <h3 class="subpage-section-title">${selectedCad.sectionTitle}</h3>
-        <p class="subpage-section-desc">${selectedCad.desc}</p>
-        <div class="subpage-nodes-grid">
-          ${levels.map(lv => `
+    const renderLevelBtn = lv => `
             <button class="subpage-node-btn" data-launch-cadence="${lv.level}" data-cadence-pos="${selectedCad.posMode}" data-cadence-tonality="${selectedCad.tonality}">
               <div class="node-circle"></div>
               <span class="node-title">${lv.title}</span>
               <span class="node-sub">${isRandom ? `${lv.sub} ${tr("(Zufallstakt)", "(Random Bar)")}` : lv.sub}</span>
             </button>
-          `).join("")}
+          `;
+    container.innerHTML = `
+      ${renderCategoryTonalitySegment(categoryKey, selectedCad.tonality, t => `${t}-${selectedCad.posMode}`)}
+      ${renderHarmonyLabelsSegment()}
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${selectedCad.sectionTitle}</h3>
+        <p class="subpage-section-desc">${selectedCad.desc}</p>
+        <div class="subpage-nodes-grid">
+          ${levels.map(renderLevelBtn).join("")}
+        </div>
+      </div>
+      <div class="subpage-section">
+        <h3 class="subpage-section-title">${tr("Umkehrungen &amp; Quartsextvorhalt", "Inversions &amp; Cadential Six-Four")}</h3>
+        <p class="subpage-section-desc">${tr("Welcher Akkord – und welcher Ton liegt im Bass? Vierstimmiger Satz mit geführter Bassstimme", "Which chord – and which note is in the bass? Four-part writing with a moving bass line")}</p>
+        <div class="subpage-nodes-grid">
+          ${renderLevelBtn(invLevel)}
         </div>
       </div>
     `;
     bindCategoryTonalitySegment(container, categoryKey);
+    bindHarmonyLabelsSegment(container);
 
     container.querySelectorAll("[data-launch-cadence]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -3776,6 +3919,12 @@ function buildAutoQuickMixSequences() {
   pushLevels("cadence", "major-random", "cadence", [1, 2, 3, 4], { cadencePos: "random" });
   pushLevels("cadence", "minor-last", "cadence-minor", [1, 2, 3, 4], { cadencePos: "last" });
   pushLevels("cadence", "minor-random", "cadence-minor", [1, 2, 3, 4], { cadencePos: "random" });
+  pushLevels("cadence", "major-last", "cadence", [5], { cadencePos: "last" });
+  pushLevels("cadence", "major-random", "cadence", [5], { cadencePos: "random" });
+  pushLevels("cadence", "minor-last", "cadence-minor", [5], { cadencePos: "last" });
+  pushLevels("cadence", "minor-random", "cadence-minor", [5], { cadencePos: "random" });
+  pushLevels("cadence", "major-endings", "cadence-endings", [1, 2, 3, 4]);
+  pushLevels("cadence", "minor-endings", "cadence-endings-minor", [1, 2, 3, 4]);
 
   // Rhythmus
   pushLevels("rhythm", "rhythm-meter", "rhythm-meter", [1, 2, 3]);

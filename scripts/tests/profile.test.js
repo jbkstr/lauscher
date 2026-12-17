@@ -36,13 +36,13 @@ module.exports = (t) => {
 
   t.suite("profile");
 
-  t.test("Migrationskette: jede Startversion endet bei Schema 6, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
+  t.test("Migrationskette: jede Startversion endet bei Schema 7, Migration idempotent, ohne Datenverlust; spätere Schritte laufen nur, wenn nötig", { tier: "fast" }, (ctx) => {
     ctx.resetAppState();
     const target = getLex("PROFILE_SCHEMA_VERSION");
-    assert.strictEqual(target, 6, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
+    assert.strictEqual(target, 7, "neue Schema-Version → diesen Test um den neuen Schritt erweitern");
     const today = sb.getLevelStatsDay();
     const problems = [];
-    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6]) {
+    for (const start of [undefined, 0, -3, 1.5, "2", null, 1, 2, 3, 4, 5, 6, 7]) {
       const label = `Start ${JSON.stringify(start)}`;
       const raw = legacyProfile(start, today);
       const before = plain(raw);
@@ -67,6 +67,9 @@ module.exports = (t) => {
       if (v < 5 && "companionAccessory" in out) problems.push(`${label}: Accessoire-Feld nicht entfernt`);
       if (v < 6 && out.pianoSound.tone !== "concert") problems.push(`${label}: Klavierklang ${JSON.stringify(out.pianoSound)}`);
       if (v >= 6 && out.pianoSound.tone !== undefined) problems.push(`${label}: Schritt 6 lief trotz Schema 6`);
+      // Schritt 6→7 (B6): Kadenz-Anzeige bleibt für Bestandsprofile römisch
+      if (v < 7 && out.harmonyLabels !== "roman") problems.push(`${label}: harmonyLabels ${out.harmonyLabels}`);
+      if (v >= 7 && "harmonyLabels" in out) problems.push(`${label}: Schritt 7 lief trotz Schema 7`);
       // Danach bereinigt: Daten bleiben, Bereinigung idempotent, JSON-stabil
       const clean = sb.sanitizeUserProfile(out);
       if (clean.name !== "Mira" || clean.examHistory.length !== 1 || !clean.levelStats["interval-melodic:2"]) problems.push(`${label}: Daten verloren`);
