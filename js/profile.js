@@ -1908,15 +1908,21 @@ function renderProfileAccountView(options = {}) {
   }
 
   document.querySelectorAll("[data-notation]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.notation === p.notation);
+    const active = btn.dataset.notation === p.notation;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
   document.querySelectorAll("[data-interval-notation]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.intervalNotation === (p.intervalNotation === "intl" ? "intl" : "de"));
+    const active = btn.dataset.intervalNotation === (p.intervalNotation === "intl" ? "intl" : "de");
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
   if (typeof syncIntervalHelpSettingsUI === "function") syncIntervalHelpSettingsUI();
   if (typeof syncExerciseHintsSettingsUI === "function") syncExerciseHintsSettingsUI();
   document.querySelectorAll("[data-solfege-labels]").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.solfegeLabels === p.solfegeLabels);
+    const active = btn.dataset.solfegeLabels === p.solfegeLabels;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", String(active));
   });
   syncLanguageControls(state.settings.language);
 
@@ -2092,11 +2098,117 @@ function renderCustomThemeMiniPreview() {
         <span class="theme-mini-pill" style="background:${escapeHtml(v["--lilac"])};color:${escapeHtml(v["--lilac-strong"])};">${tr("Moll / Klang", "Minor / Color")}</span>
       </div>
       <div class="theme-mini-badges">
-        <span class="theme-mini-pill" style="background:${escapeHtml(v["--surface-warm"])};color:${escapeHtml(v["--status-ok"])};border:1px solid ${escapeHtml(v["--status-ok"])};">✓ ${tr("OK", "OK")}</span>
-        <span class="theme-mini-pill" style="background:${escapeHtml(v["--surface-warm"])};color:${escapeHtml(v["--status-warn"])};border:1px solid ${escapeHtml(v["--status-warn"])};">! ${tr("Warnung", "Warn")}</span>
-        <span class="theme-mini-pill" style="background:${escapeHtml(v["--surface-warm"])};color:${escapeHtml(v["--status-err"])};border:1px solid ${escapeHtml(v["--status-err"])};">✕ ${tr("Fehler", "Err")}</span>
+        <span class="theme-mini-pill" style="background:${escapeHtml(v["--surface-warm"])};color:${escapeHtml(v["--status-ok-text"])};border:1px solid ${escapeHtml(v["--status-ok"])};">✓ ${tr("OK", "OK")}</span>
+        <span class="theme-mini-pill" style="background:${escapeHtml(v["--surface-warm"])};color:${escapeHtml(v["--status-warn-text"])};border:1px solid ${escapeHtml(v["--status-warn"])};">! ${tr("Warnung", "Warn")}</span>
+        <span class="theme-mini-pill" style="background:${escapeHtml(v["--surface-warm"])};color:${escapeHtml(v["--status-err-text"])};border:1px solid ${escapeHtml(v["--status-err"])};">✕ ${tr("Fehler", "Err")}</span>
       </div>
     </div>
+  `;
+  renderCustomThemeContrastReport(built.contrastReport);
+}
+
+// Kontrastverhältnis in Landesschreibweise, z. B. „4,5:1“
+function formatContrastRatioLabel(ratio) {
+  const lang = typeof getAppLanguage === "function" ? getAppLanguage() : "de";
+  const num = (Math.floor(Math.max(1, Number(ratio) || 1) * 10) / 10).toFixed(1);
+  return `${["en", "ur", "ar"].includes(lang) ? num : num.replace(".", ",")}:1`;
+}
+
+// Lesbarkeit im Farb-Editor: Haupttext (gewählte Farbe), Nebentext & Statustexte (automatisch geschützt)
+function renderCustomThemeContrastReport(report) {
+  const wrap = document.getElementById("customThemeContrastReport");
+  if (!wrap) return;
+  if (!report) {
+    wrap.innerHTML = "";
+    return;
+  }
+  const minRatio = typeof CUSTOM_THEME_MIN_TEXT_CONTRAST === "number" ? CUSTOM_THEME_MIN_TEXT_CONTRAST : 4.5;
+  const stateText = {
+    ok: tr("gut lesbar", "easy to read", {
+      fr: "bien lisible", es: "fácil de leer", it: "ben leggibile", pl: "dobrze czytelny",
+      tr: "kolay okunur", uk: "добре читається", ur: "واضح", ar: "سهل القراءة"
+    }),
+    adjusted: tr("angepasst", "adjusted", {
+      fr: "ajusté", es: "ajustado", it: "regolato", pl: "dopasowany",
+      tr: "ayarlandı", uk: "скориговано", ur: "درست کیا گیا", ar: "معدّل"
+    }),
+    low: tr("schwer lesbar", "hard to read", {
+      fr: "peu lisible", es: "difícil de leer", it: "poco leggibile", pl: "słabo czytelny",
+      tr: "zor okunur", uk: "важко читати", ur: "پڑھنا مشکل", ar: "صعب القراءة"
+    })
+  };
+  const rows = [
+    {
+      label: tr("Haupttext", "Main text", {
+        fr: "Texte principal", es: "Texto principal", it: "Testo principale", pl: "Tekst główny",
+        tr: "Ana metin", uk: "Основний текст", ur: "مرکزی متن", ar: "النص الرئيسي"
+      }),
+      part: report.mainText
+    },
+    { label: tr("Nebentext", "Secondary text"), part: report.secondaryText },
+    {
+      label: tr("Statustexte", "Status text", {
+        fr: "Textes d’état", es: "Textos de estado", it: "Testi di stato", pl: "Teksty statusu",
+        tr: "Durum metinleri", uk: "Тексти стану", ur: "حالت کے متن", ar: "نصوص الحالة"
+      }),
+      part: report.statusText
+    }
+  ].map(row => {
+    const ratio = Number(row.part?.ratio) || 1;
+    const state = ratio < minRatio ? "low" : (row.part?.adjusted ? "adjusted" : "ok");
+    return { ...row, ratio, state };
+  });
+  const anyAdjusted = rows.some(r => r.state === "adjusted");
+  const mainLow = rows[0].state === "low";
+  const notes = [];
+  if (mainLow) {
+    notes.push(tr(
+      "Der Haupttext hebt sich kaum vom Hintergrund ab – wähle eine dunklere oder hellere Farbe.",
+      "Main text barely stands out from the background – pick a darker or lighter color.",
+      {
+        fr: "Le texte principal se distingue à peine du fond – choisis une couleur plus foncée ou plus claire.",
+        es: "El texto principal apenas se distingue del fondo: elige un color más oscuro o más claro.",
+        it: "Il testo principale si distingue appena dallo sfondo: scegli un colore più scuro o più chiaro.",
+        pl: "Tekst główny ledwo odróżnia się od tła – wybierz ciemniejszy lub jaśniejszy kolor.",
+        tr: "Ana metin arka plandan zor ayırt ediliyor – daha koyu veya daha açık bir renk seç.",
+        uk: "Основний текст ледве вирізняється на тлі – обери темніший або світліший колір.",
+        ur: "مرکزی متن پس منظر سے مشکل سے الگ دکھائی دیتا ہے – گہرا یا ہلکا رنگ چنیں۔",
+        ar: "النص الرئيسي بالكاد يظهر على الخلفية – اختر لونًا أغمق أو أفتح."
+      }
+    ));
+  }
+  if (anyAdjusted) {
+    notes.push(tr(
+      "Schriftfarben mit zu wenig Kontrast passt Lauscher automatisch an, damit Texte lesbar bleiben. Flächen behalten deine Farbe.",
+      "Lauscher automatically adjusts text colors with too little contrast so text stays readable. Fills keep your color.",
+      {
+        fr: "Lauscher ajuste automatiquement les couleurs de texte trop peu contrastées pour qu’elles restent lisibles. Les surfaces gardent ta couleur.",
+        es: "Lauscher ajusta automáticamente los colores de texto con poco contraste para que sigan siendo legibles. Las superficies conservan tu color.",
+        it: "Lauscher regola automaticamente i colori del testo con poco contrasto, così resta leggibile. Le superfici mantengono il tuo colore.",
+        pl: "Lauscher automatycznie dopasowuje kolory tekstu o zbyt małym kontraście, aby pozostał czytelny. Powierzchnie zachowują twój kolor.",
+        tr: "Lauscher, kontrastı düşük metin renklerini okunur kalsın diye otomatik olarak ayarlar. Yüzeyler senin rengini korur.",
+        uk: "Lauscher автоматично коригує кольори тексту із замалим контрастом, щоб текст залишався читабельним. Поверхні зберігають твій колір.",
+        ur: "Lauscher کم کنٹراسٹ والے متن کے رنگ خود بخود درست کرتا ہے تاکہ متن پڑھنے کے قابل رہے۔ سطحیں تمہارا رنگ برقرار رکھتی ہیں۔",
+        ar: "يضبط Lauscher تلقائيًا ألوان النص ذات التباين المنخفض لتبقى مقروءة. تحتفظ الأسطح بلونك."
+      }
+    ));
+  }
+  const heading = tr("Lesbarkeit", "Readability", {
+    fr: "Lisibilité", es: "Legibilidad", it: "Leggibilità", pl: "Czytelność",
+    tr: "Okunabilirlik", uk: "Читабельність", ur: "پڑھنے میں آسانی", ar: "سهولة القراءة"
+  });
+  wrap.innerHTML = `
+    <div class="theme-contrast-head">${escapeHtml(heading)}</div>
+    <ul class="theme-contrast-list">
+      ${rows.map(r => `
+        <li class="theme-contrast-item is-${r.state}">
+          <span class="theme-contrast-label">${escapeHtml(r.label)}</span>
+          <bdi class="theme-contrast-ratio" dir="ltr">${escapeHtml(formatContrastRatioLabel(r.ratio))}</bdi>
+          <span class="theme-contrast-state">${escapeHtml(stateText[r.state])}</span>
+        </li>
+      `).join("")}
+    </ul>
+    ${notes.map(n => `<p class="theme-contrast-note">${escapeHtml(n)}</p>`).join("")}
   `;
 }
 

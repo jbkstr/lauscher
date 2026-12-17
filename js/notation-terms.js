@@ -1138,10 +1138,10 @@ function renderNotationSymbolsReferenceHTML(filterGroup = _ntsKnowledgeFilter, s
     </article>
 
     <div class="nts-toolbar">
-      <div class="nts-filter-row" role="tablist">
-        <button type="button" class="k-filter-pill${activeFilter === "all" ? " active" : ""}" data-nts-filter="all">${esc(getNotationRefUIText("filterAll"))}</button>
+      <div class="nts-filter-row" role="group">
+        <button type="button" class="k-filter-pill${activeFilter === "all" ? " active" : ""}" data-nts-filter="all" aria-pressed="${activeFilter === "all"}">${esc(getNotationRefUIText("filterAll"))}</button>
         ${NOTATION_TERMS_GROUPS.map(grp => `
-          <button type="button" class="k-filter-pill${activeFilter === grp.id ? " active" : ""}" data-nts-filter="${grp.id}">${esc(getNotationRefUIText(grp.filterKey))}</button>
+          <button type="button" class="k-filter-pill${activeFilter === grp.id ? " active" : ""}" data-nts-filter="${grp.id}" aria-pressed="${activeFilter === grp.id}">${esc(getNotationRefUIText(grp.filterKey))}</button>
         `).join("")}
       </div>
       <div class="nts-search-wrap">

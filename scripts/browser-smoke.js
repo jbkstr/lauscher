@@ -15,6 +15,8 @@
  *        const s = document.createElement("script"); s.src = "scripts/browser-smoke.js"; document.head.append(s);
  *   2. runLauscherSmoke();               // Standard: 375×667, 375×548, 667×300 · de · alle Modi
  *      runLauscherSmoke({ viewports: [[568, 320]], langs: ["de", "ar"], modes: ["cadence-minor"] });
+ *      runLauscherSmoke({ emulateNoContainerQueries: true });   // wie Safari 15.4–15.x ohne Container Queries
+ *      runLauscherSmoke({ modes: ["interval-drone"], profilePatch: { intervalDistanceHelp: "frets", intervalDistanceHelpManual: true } });
  *   3. Fortschritt & Ergebnis: window.__lauscherSmoke ({ status, done, total, failures, results, summary })
  *      Am Ende gibt das Skript eine Tabelle der Befunde in der Konsole aus.
  * Im Claude-Browser-Pane den Lauf ohne await starten und window.__lauscherSmoke.summary abfragen
@@ -46,7 +48,12 @@
     levels: "minmax",       // "minmax" | "max" | "all"
     wrongAnswer: true,
     settleMs: 450,          // Wartezeit nach Erzeugen bzw. Antwort (fitExerciseLayout, Popover, Feedback)
-    keepFrame: false        // iframe nach dem Lauf stehen lassen (zum Ansehen)
+    keepFrame: false,       // iframe nach dem Lauf stehen lassen (zum Ansehen)
+    // Browser ohne Container Queries nachstellen (Safari 15.4–15.x): alle @container-Regeln und container-type-
+    // Angaben aus dem CSSOM des iframes entfernen und – wie app.js – :root.no-container-queries setzen
+    emulateNoContainerQueries: false,
+    // Profil-Einstellungen nur für diesen Lauf (z. B. Abstandshilfe); der Speicher wird danach ohnehin zurückgeschrieben
+    profilePatch: null
   };
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -69,6 +76,36 @@
       current.filter((k) => k && /^lausche/.test(k) && !(k in snap)).forEach((k) => localStorage.removeItem(k));
       Object.entries(snap).forEach(([k, v]) => localStorage.setItem(k, v));
     } catch (e) { /* Speicher nicht verfügbar */ }
+  }
+
+  function stripContainerQueries(w) {
+    let removedRules = 0;
+    let removedDecls = 0;
+    const walk = (owner) => {
+      let rules;
+      try { rules = owner.cssRules; } catch (e) { return; } // fremde Stylesheets
+      if (!rules) return;
+      for (let i = rules.length - 1; i >= 0; i--) {
+        const rule = rules[i];
+        if (w.CSSContainerRule && rule instanceof w.CSSContainerRule) {
+          owner.deleteRule(i);
+          removedRules++;
+          continue;
+        }
+        if (rule.style) {
+          for (const prop of ["container", "container-type", "container-name"]) {
+            if (rule.style.getPropertyValue(prop)) {
+              rule.style.removeProperty(prop);
+              removedDecls++;
+            }
+          }
+        }
+        if (rule.cssRules) walk(rule);
+      }
+    };
+    for (const sheet of Array.from(w.document.styleSheets)) walk(sheet);
+    w.document.documentElement.classList.add("no-container-queries");
+    return { removedRules, removedDecls };
   }
 
   async function waitForApp(w, timeoutMs = 20000) {
@@ -184,6 +221,8 @@
           w = frame.contentWindow;
           if (!(await waitForApp(w))) throw new Error("App im iframe nicht geladen");
           hookErrors(w, report.errors);
+          if (opts.emulateNoContainerQueries) report.noContainerQueries = stripContainerQueries(w);
+          if (opts.profilePatch && typeof opts.profilePatch === "object") Object.assign(w.__lauscherSmokeBridge.state.profile, opts.profilePatch);
           const reg = w.__lauscherSmokeBridge.registry;
           const modes = (opts.modes || Object.keys(reg)).filter((m) => reg[m] && (!opts.kinds || opts.kinds.includes(reg[m].kind)));
           report.plan = modes.map((m) => ({ mode: m, levels: pickLevels(reg[m].levels, opts.levels) }));

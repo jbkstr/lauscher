@@ -365,4 +365,87 @@ module.exports = (t) => {
     }
     assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
+
+  t.test("Eigene Themes mit Kontrastschutz: alle Vorlagen und Zufallspaletten erreichen 4,5:1 für Schrift-Tokens, gewählte Flächen bleiben unverändert",
+    { tier: "fast" }, (ctx) => {
+    const ratio = (fg, bg) => sb.contrastRatio(fg, bg);
+    const solid = (fg, bg) => sb.compositeRgbaOver(fg, bg);
+    const problems = [];
+
+    function checkPalette(label, input, { strictMain = false } = {}) {
+      const built = sb.buildDerivedCustomThemeVars(input);
+      const v = built.cssVars;
+      const bg = solid(v["--bg-base"], null);
+      const surface = solid(v["--surface-white"], bg);
+      const warm = solid(v["--surface-warm"], bg);
+      const coherent = [bg, surface, warm].every(x => (sb.relativeLuminance(x) > 0.18) === (sb.relativeLuminance(bg) > 0.18));
+      const need = (fg, bgs, what, min = 4.5) => {
+        for (const b of bgs) {
+          const r = ratio(fg, b);
+          if (!(r >= min)) problems.push(`${label}: ${what} ${fg} auf ${sb.rgbaToCssString(b)} = ${r.toFixed(2)}:1`);
+        }
+      };
+      const surfaces = [surface, warm, bg];
+      // Knopf-Tinten erreichen 4,5:1 auf jeder Fläche, auch ohne stimmige Palette
+      need(v["--btn-primary-fg"], [solid(v["--btn-primary-bg"], surface)], "--btn-primary-fg");
+      need(v["--on-strong-accent"], [solid(v["--sage-strong"], surface)], "--on-strong-accent");
+      need(v["--on-error-accent"], [solid(v["--status-err-text"], surface)], "--on-error-accent");
+      need(v["--key-wrong-ink"], [solid(v["--key-wrong-bg"], surface)], "--key-wrong-ink");
+      if (strictMain) need(v["--raccoon-dark"], surfaces, "--raccoon-dark");
+      if (coherent) {
+        for (const key of ["--raccoon-mid", "--raccoon-muted", "--text-muted"]) need(v[key], surfaces, key);
+        for (const kind of ["ok", "warn", "err"]) {
+          const tint = sb.mixRgba(solid(v[`--status-${kind}`], surface), surface, 0.14);
+          need(v[`--status-${kind}-text`], [...surfaces, tint], `--status-${kind}-text`);
+        }
+        for (const acc of ["sage", "peach", "lilac"]) {
+          need(v[`--${acc}-strong`], [solid(v[`--${acc}`], surface), solid(v[`--${acc}-soft`], surface), surface, bg], `--${acc}-strong`);
+        }
+        need(v["--icon-ink"], ["sage", "peach", "lilac"].map(acc => solid(v[`--${acc}`], surface)), "--icon-ink");
+      }
+      // Gewählte Farben bleiben gespeichert & als Fläche unverändert
+      const clean = sb.sanitizeCustomThemeColors(input);
+      if (JSON.stringify(built.colors) !== JSON.stringify(clean)) problems.push(`${label}: gespeicherte Farben verändert`);
+      for (const [cssVar, key] of [["--bg-base", "bgBase"], ["--surface-white", "surfaceWhite"], ["--sage", "sage"], ["--peach", "peach"], ["--lilac", "lilac"],
+        ["--raccoon-dark", "raccoonDark"], ["--btn-primary-bg", "raccoonDark"], ["--status-ok", "statusOk"], ["--status-warn", "statusWarn"], ["--status-err", "statusErr"]]) {
+        if (v[cssVar] !== clean[key]) problems.push(`${label}: ${cssVar} ≠ gewählte Farbe ${key}`);
+      }
+      // Bericht für die Kontrast-Anzeige im Farb-Editor
+      const rep = built.contrastReport;
+      for (const part of ["mainText", "secondaryText", "statusText"]) {
+        if (!rep || !Number.isFinite(rep[part]?.ratio) || typeof rep[part]?.adjusted !== "boolean") problems.push(`${label}: contrastReport.${part} fehlt`);
+      }
+      if (coherent && rep && rep.statusText.ratio < 4.5) problems.push(`${label}: contrastReport.statusText < 4,5`);
+      return built;
+    }
+
+    const templates = getLex("CUSTOM_THEME_TEMPLATES");
+    for (const [id, tpl] of Object.entries(templates)) checkPalette(`Vorlage ${id}`, tpl, { strictMain: true });
+
+    // Schon lesbare Schriftfarben bleiben exakt erhalten
+    const forest = sb.buildDerivedCustomThemeVars(templates["waldlichtung-light"]).cssVars;
+    assert.strictEqual(forest["--raccoon-mid"], templates["waldlichtung-light"].raccoonMid, "lesbarer Nebentext wird nicht verändert");
+    assert.strictEqual(forest["--peach-strong"], templates["waldlichtung-light"].peachStrong, "lesbare Akzent-Schrift wird nicht verändert");
+
+    // Zufallspaletten: helle oder dunkle Grundflächen, beliebige Schrift- & Statusfarben (teils mit Deckkraft)
+    const rng = ctx.rng;
+    const hex = (lo, hi) => "#" + [0, 1, 2].map(() => rng.int(lo, hi).toString(16).padStart(2, "0")).join("");
+    const anyColor = () => rng() < 0.15 ? `rgba(${rng.int(0, 255)}, ${rng.int(0, 255)}, ${rng.int(0, 255)}, ${(0.3 + rng() * 0.7).toFixed(2)})` : hex(0, 255);
+    const runs = ctx.tier === "deep" ? 500 : 50;
+    for (let i = 0; i < runs; i++) {
+      const dark = rng() < 0.5;
+      const surf = () => dark ? hex(0, 70) : hex(215, 255);
+      const fill = () => dark ? hex(0, 90) : hex(150, 255);
+      const palette = {
+        bgBase: surf(), surfaceWhite: surf(), surfaceWarm: surf(), surfaceHover: surf(),
+        raccoonDark: anyColor(), raccoonMid: anyColor(),
+        // Akzent-Flächen wie im Editor gedacht: Pastell (hell) bzw. gedeckt (dunkel); Schrift-Varianten beliebig
+        sage: fill(), sageStrong: anyColor(), peach: fill(), peachStrong: anyColor(), lilac: fill(), lilacStrong: anyColor(),
+        statusOk: anyColor(), statusWarn: anyColor(), statusErr: anyColor(),
+        borderStrong: anyColor()
+      };
+      checkPalette(`Zufall #${i} ${JSON.stringify(palette)}`, palette);
+    }
+    assert.deepStrictEqual(problems, [], problems.slice(0, 20).join("\n"));
+  });
 };

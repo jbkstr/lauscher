@@ -38,6 +38,10 @@ Aufruf:
   python3 scripts/check-css-contrast.py --strict          # Hinweise zählen auch als Fehler
   python3 scripts/check-css-contrast.py --tokens          # aufgelöste Kern-Tokens je Theme ausgeben
   python3 scripts/check-css-contrast.py --write-baseline b.json / --baseline b.json   # nur Neues melden
+
+Baseline: scripts/css-contrast-baseline.json hält die bekannten Pflicht-Verstöße fest; check-project.py meldet nur
+neue. Nach Kontrast-Korrekturen neu schreiben:
+  python3 scripts/check-css-contrast.py --report --write-baseline scripts/css-contrast-baseline.json
 """
 import argparse
 import colorsys
@@ -96,7 +100,6 @@ CURATED_TEXT_PAIRS = [
     ("--raccoon-dark", "--peach", AA_NORMAL, "Grundtext auf Pfirsich-Kachel"),
     ("--raccoon-dark", "--lilac", AA_NORMAL, "Grundtext auf Flieder-Kachel"),
     ("--raccoon-dark", "--mute-bg", AA_NORMAL, "Grundtext auf Stumm-Fläche"),
-    ("--piano-key-inactive-text", "--piano-key-inactive-bg", AA_NORMAL, "Klaviatur: inaktive Taste"),
     ("--piano-white-active-ink", "--piano-white-active-bg", AA_NORMAL, "Klaviatur: aktive weiße Taste"),
     ("--piano-black-solfege-ink", "--piano-black-solfege-bg", AA_NORMAL, "Klaviatur: Solfège auf schwarzer Taste"),
     ("--key-wrong-ink", "--key-wrong-bg", AA_NORMAL, "Klaviatur: falsche Taste"),
@@ -1484,7 +1487,9 @@ class Checker:
 # ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 def fingerprint(r):
-    return "%s|%s|%s|%s" % (r["category"], r["variant"], r["where"], r["what"])
+    # Ohne Zeilennummer („styles.css:2531“ → „styles.css“), damit Änderungen weiter oben die Baseline nicht entwerten
+    where = re.sub(r":\d+(?=\s|$)", "", r["where"])
+    return "%s|%s|%s|%s" % (r["category"], r["variant"], where, r["what"])
 
 
 def print_tokens(model, variants):
@@ -1552,6 +1557,9 @@ def main():
     for r in failures:
         r["baseline"] = fingerprint(r) in baseline
     counted = [r for r in failures if r["category"] in hard and not r["baseline"]]
+    # Baseline-Einträge, die nicht mehr auftreten (behoben) – Baseline dann neu schreiben, damit sie nicht wiederkommen
+    current_hard = {fingerprint(r) for r in failures if r["category"] in hard}
+    args.baseline_stale = sorted(baseline - current_hard)
 
     if args.write_baseline:
         with open(args.write_baseline, "w", encoding="utf8") as fh:
@@ -1568,6 +1576,12 @@ def main():
             "unresolved": checker.unresolved,
             "exempt_disabled": checker.exempt,
             "checked": len(checker.results),
+            "baseline": {
+                "file": args.baseline,
+                "new": len(counted),
+                "known": sum(1 for r in failures if r["baseline"]),
+                "stale": args.baseline_stale,
+            } if args.baseline else None,
         }
         json.dump(out, sys.stdout, ensure_ascii=False, indent=1)
         print()
@@ -1686,6 +1700,9 @@ def print_text(checker, model, args, hard, failures):
     print("Ergebnis: %d Fehler in Pflicht-Kategorien%s, %d Hinweise, %d nicht auflösbar."
           % (len(counted), (" (+%d aus Baseline)" % sum(1 for r in failures if r.get("baseline"))) if args.baseline else "",
              sum(1 for r in failures if r["category"] not in hard), len(checker.unresolved)))
+    if args.baseline and args.baseline_stale:
+        print("Baseline: %d Einträge treten nicht mehr auf – neu schreiben mit --write-baseline %s"
+              % (len(args.baseline_stale), args.baseline))
 
 
 def fmt_row(r):

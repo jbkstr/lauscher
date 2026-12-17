@@ -787,22 +787,123 @@ function setModalVisibility(modalName) {
   syncModalAccessibility(modalName);
 }
 
+// Pillen-Fenster ([Fenster-ID, Pillen-ID]) – einzige Liste für Schließen, Android-„Zurück“, Escape und aria-expanded.
+// Das Mitsing-Fenster (singAlongHint) schließt closeTransientPopovers über closeSingAlongHint (eigene Logik, auch für die
+// automatische Einführung), nicht über die Klasse.
+const PILL_POPOVER_PAIRS = Object.freeze([
+  ["inlineBpmPopover", "moduleBpmBtn"],
+  ["inlineKeyPopover", "moduleKeyBtn"],
+  ["inlineNotationKeyPopover", "moduleNotationKeyBtn"],
+  ["inlineNotationPacePopover", "moduleNotationPaceBtn"],
+  ["inlineTimeSigPopover", "moduleTimeSigBtn"],
+  ["inlineIntervalHelpPopover", "intervalHelpChipBtn"],
+  ["inlineModesRootPopover", "targetBarBadge"],
+  ["inlineModesPadPopover", "modesPadBtn"],
+  ["inlineSingVoicePopover", "singVoiceChipBtn"],
+  ["inlineMidiPopover", "exerciseMidiChipBtn"],
+  ["warmupVoicePopover", "warmupVoiceBtn"],
+  ["warmupSoundPopover", "warmupSoundBtn"],
+  ["warmupBpmPopover", "warmupBpmBtn"],
+  ["singAlongHint", "singAlongChipBtn"]
+].map(pair => Object.freeze(pair)));
+
+function isPillPopoverOpen(popId) {
+  const el = document.getElementById(popId);
+  return Boolean(el && !el.classList.contains("hidden"));
+}
+
+// aria-expanded der Pillen folgt der Sichtbarkeit ihres Fensters – egal, welcher Code es öffnet oder schließt.
+// Nur echte Knöpfe bekommen es (das Ziel-Badge ist nur bei wählbarem Grundton ein Knopf).
+function syncPillPopoverExpanded() {
+  PILL_POPOVER_PAIRS.forEach(([popId, btnId]) => {
+    const btn = document.getElementById(btnId);
+    if (!btn || !document.getElementById(popId)) return;
+    const isButton = String(btn.tagName || "").toUpperCase() === "BUTTON" || btn.getAttribute("role") === "button";
+    if (!isButton) {
+      btn.removeAttribute("aria-expanded");
+      btn.removeAttribute("aria-controls");
+      return;
+    }
+    btn.setAttribute("aria-controls", popId);
+    btn.setAttribute("aria-expanded", String(isPillPopoverOpen(popId)));
+  });
+}
+
+let _pillPopoverObserver = null;
+function initPillPopoverA11y() {
+  syncPillPopoverExpanded();
+  if (_pillPopoverObserver || typeof MutationObserver !== "function") return;
+  _pillPopoverObserver = new MutationObserver(syncPillPopoverExpanded);
+  PILL_POPOVER_PAIRS.forEach(([popId, btnId]) => {
+    const pop = document.getElementById(popId);
+    const btn = document.getElementById(btnId);
+    if (pop) _pillPopoverObserver.observe(pop, { attributes: true, attributeFilter: ["class"] });
+    if (btn) _pillPopoverObserver.observe(btn, { attributes: true, attributeFilter: ["role"] });
+  });
+}
+
+// Escape: offene Pillen-Fenster & Dropdowns schließen; lag der Fokus im Fenster (oder auf der Pille), zurück auf die Pille
+function closeTransientPopoversFromKeyboard() {
+  const open = PILL_POPOVER_PAIRS.find(([popId]) => isPillPopoverOpen(popId));
+  const active = document.activeElement;
+  const pop = open ? document.getElementById(open[0]) : null;
+  const btn = open ? document.getElementById(open[1]) : null;
+  const focusBelongs = Boolean(pop && btn && (active === btn || !active || active === document.body || pop.contains?.(active)));
+  closeTransientPopovers();
+  if (focusBelongs) btn.focus?.({ preventScroll: true });
+}
+
+// Echte Bereichs-Reiter (role="tablist" mit role="tab", z. B. Wissen, Griffbrett, Klaviatur, Mixer): nur der gewählte
+// Reiter liegt in der Tab-Reihenfolge; ←/→ (in RTL gespiegelt), Pos1 & Ende wechseln und aktivieren den Reiter.
+// Filter- und Segment-Leisten sind dagegen role="group" mit aria-pressed.
+function getRovingTabs(list) {
+  return Array.from(list?.querySelectorAll?.('[role="tab"]') || []).filter(tab => !tab.disabled && !tab.classList?.contains("hidden"));
+}
+
+function syncRovingTabs(list) {
+  const tabs = getRovingTabs(list);
+  if (!tabs.length) return;
+  const selected = tabs.find(tab => tab.getAttribute("aria-selected") === "true") || tabs[0];
+  tabs.forEach(tab => tab.setAttribute("tabindex", tab === selected ? "0" : "-1"));
+}
+
+function handleRovingTabKeydown(e) {
+  const tab = e.target?.closest?.('[role="tab"]');
+  const list = tab?.closest?.('[role="tablist"]');
+  if (!tab || !list || e.altKey || e.ctrlKey || e.metaKey) return;
+  const tabs = getRovingTabs(list);
+  const idx = tabs.indexOf(tab);
+  if (idx < 0) return;
+  const rtl = document.documentElement?.getAttribute?.("dir") === "rtl";
+  let next;
+  if (e.key === "ArrowRight") next = rtl ? idx - 1 : idx + 1;
+  else if (e.key === "ArrowLeft") next = rtl ? idx + 1 : idx - 1;
+  else if (e.key === "Home") next = 0;
+  else if (e.key === "End") next = tabs.length - 1;
+  else return;
+  e.preventDefault();
+  const target = tabs[(next + tabs.length) % tabs.length];
+  target.focus?.();
+  if (target.getAttribute("aria-selected") !== "true") target.click?.();
+  syncRovingTabs(list);
+}
+
+function initRovingTablists(root = document) {
+  root.querySelectorAll?.('[role="tablist"]')?.forEach(list => {
+    syncRovingTabs(list);
+    if (list.dataset?.rovingTabs === "1") return;
+    if (list.dataset) list.dataset.rovingTabs = "1";
+    list.addEventListener?.("keydown", handleRovingTabKeydown);
+    // Wer den Reiter auch wechselt (Klick, Wischen, Verlauf): tabindex folgt aria-selected
+    if (typeof MutationObserver === "function") {
+      new MutationObserver(() => syncRovingTabs(list)).observe(list, { attributes: true, subtree: true, attributeFilter: ["aria-selected", "class"] });
+    }
+  });
+}
+
 function closeTransientPopovers() {
-  [
-    ["inlineBpmPopover", "moduleBpmBtn"],
-    ["inlineKeyPopover", "moduleKeyBtn"],
-    ["inlineNotationKeyPopover", "moduleNotationKeyBtn"],
-    ["inlineNotationPacePopover", "moduleNotationPaceBtn"],
-    ["inlineTimeSigPopover", "moduleTimeSigBtn"],
-    ["inlineIntervalHelpPopover", "intervalHelpChipBtn"],
-    ["inlineModesRootPopover", "targetBarBadge"],
-    ["inlineModesPadPopover", "modesPadBtn"],
-    ["inlineSingVoicePopover", "singVoiceChipBtn"],
-    ["inlineMidiPopover", "exerciseMidiChipBtn"],
-    ["warmupVoicePopover", "warmupVoiceBtn"],
-    ["warmupSoundPopover", "warmupSoundBtn"],
-    ["warmupBpmPopover", "warmupBpmBtn"]
-  ].forEach(([popId, btnId]) => {
+  PILL_POPOVER_PAIRS.forEach(([popId, btnId]) => {
+    if (popId === "singAlongHint") return;
     document.getElementById(popId)?.classList.add("hidden");
     document.getElementById(btnId)?.classList.remove("chip-open");
   });
@@ -1044,26 +1145,7 @@ function navigateBackFromUI() {
 }
 
 function hasOpenTransientPopover() {
-  return [
-    "masterVolPopover",
-    "inlineBpmPopover",
-    "inlineKeyPopover",
-    "inlineNotationKeyPopover",
-    "inlineNotationPacePopover",
-    "inlineTimeSigPopover",
-    "inlineIntervalHelpPopover",
-    "inlineModesRootPopover",
-    "inlineModesPadPopover",
-    "inlineSingVoicePopover",
-    "inlineMidiPopover",
-    "singAlongHint",
-    "warmupVoicePopover",
-    "warmupSoundPopover",
-    "warmupBpmPopover"
-  ].some(id => {
-    const el = document.getElementById(id);
-    return Boolean(el && !el.classList.contains("hidden"));
-  }) || Boolean(typeof _openMixMenuId !== "undefined" && _openMixMenuId) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
+  return PILL_POPOVER_PAIRS.some(([popId]) => isPillPopoverOpen(popId)) || Boolean(typeof _openMixMenuId !== "undefined" && _openMixMenuId) || Boolean(typeof _tuner !== "undefined" && _tuner.openDropdown) || Boolean(typeof _capoOpenDropdown !== "undefined" && _capoOpenDropdown) || Boolean(typeof _openProfileDropdownKey !== "undefined" && _openProfileDropdownKey);
 }
 
 function minimizeOrExitNativeApp() {
@@ -1392,9 +1474,6 @@ function hasHorizontalScrollableAncestor(target) {
     if (node.dataset?.noSwipe === "true") return true;
     const tag = (node.tagName || "").toUpperCase();
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || node.isContentEditable) {
-      return true;
-    }
-    if (node.id === "masterVolPopover" || node.classList?.contains("master-vol-popover")) {
       return true;
     }
     if (typeof window !== "undefined" && typeof window.getComputedStyle === "function" && node.nodeType === 1) {

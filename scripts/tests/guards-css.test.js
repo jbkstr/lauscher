@@ -5,6 +5,8 @@
 //  • color-mix() hat davor eine einfache Rückfallfarbe für dieselbe Eigenschaft
 //  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen sowie --*-strong auf --sage/--peach/--lilac
 //    in allen Themes (hell & dunkel); --status-ok/-warn/-err als Fläche/Symbol ≥ 3:1 auf Seitengrund & Karte
+//  • outline: none in :focus-Regeln nur mit sichtbarem Ersatz (Rahmen, Schatten, Fläche, SVG-Strich)
+//  • keine Überschriften oder verschachtelten Bedienelemente in <button> (index.html)
 // Bestandsverstöße stehen bewusst sichtbar in den Allowlists unten (mit Begründung) – neue Verstöße lassen den Test scheitern.
 "use strict";
 
@@ -13,23 +15,20 @@ const cssLib = require("./lib/css.js");
 // ── Allowlists ────────────────────────────────────────────────────────────────────────────────────────────────
 // color-mix() ohne vorherige Rückfallfarbe. Schlüssel: Selektor (erste Zeile) + Eigenschaft. Ohne color-mix-Unterstützung
 // (Safari < 16.2, Chrome < 111) fällt hier nur ein zarter Rahmen/Hintergrund weg; Text bleibt lesbar.
-const COLOR_MIX_FALLBACK_ALLOWLIST = new Map([
-  // Ohne color-mix verwirft der Browser die ganze Deklaration und nimmt den Wert der allgemeineren Regel – hier jeweils
-  // ein neutraler Rahmen, eine fehlende Hover-Tönung oder eine fehlende Haarlinie. Funktion & Lesbarkeit bleiben erhalten.
-  [".category-nav-card.is-focus-match.card-accent-sage|border-color", "Bestand: Fokus-Rahmen; ohne color-mix bleibt der normale Kartenrahmen"],
-  [".category-nav-card.is-focus-match.card-accent-peach|border-color", "Bestand: Fokus-Rahmen; ohne color-mix bleibt der normale Kartenrahmen"],
-  [".category-nav-card.is-focus-match.card-accent-lilac|border-color", "Bestand: Fokus-Rahmen; ohne color-mix bleibt der normale Kartenrahmen"],
-  [".legal-doc th|border-block-color", "Bestand: Haarlinie in Rechtstext-Tabellen, rein dekorativ"],
-  [".legal-doc th|border-inline-color", "Bestand: Haarlinie in Rechtstext-Tabellen, rein dekorativ"],
-  ["#accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover|background", "Bestand: Hover-Tönung (nur Maus), Grundfläche der Marke bleibt"],
-  ["#accountSheetBackdrop .multi-selected-remove|background", "Bestand: zarte Fläche hinter dem ×, Symbol bleibt sichtbar"],
-  ["#accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover .multi-selected-remove|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#settingsBackdrop .settings-row-btn:not(:disabled):hover|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#settingsBackdrop .theme-preview-item.settings-theme-card.active|border-color", "Bestand: Aktiv-Rahmen; aktive Kachel trägt zusätzlich „Aktiv“-Text"],
-  [":is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-card:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#viewExamSetup .exam-level-row:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#accountSheetBackdrop .exam-history-row:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
-  ["#accountSheetBackdrop .practice-day-row:hover|background", "Bestand: Hover-Tönung (nur Maus)"],
+const COLOR_MIX_FALLBACK_ALLOWLIST = new Map([]);
+
+// @container exstage ohne wörtliche Entsprechung: Jede Bühnenart braucht einen Rückfall für Browser ohne Container
+// Queries (Safari 15.4–15.x, app.js setzt :root.no-container-queries) – oder einen Grund, warum keiner nötig ist.
+// Prüfen mit runLauscherSmoke({ emulateNoContainerQueries: true }) (scripts/browser-smoke.js). Gruppen nach dem
+// ersten Selektor des Blocks (classifyExstageBlock); eine neue Bühnenart lässt den Test scheitern.
+const NO_CONTAINER_QUERY_FALLBACKS = new Map([
+  ["standard", "Rückfall: :root.no-container-queries #viewExercise.fit-1 … fit-4 .central-stage (Ende der Übungs-Verdichtung)"],
+  ["coach", "Rückfall: :root.no-container-queries #viewExercise.fit-2/3 … Tutorial-Coach (Abschnitt „Tutorial-Coach“)"],
+  ["theme", "Analog-Studio mit eigenem Rückfall; Mitternacht-Signatur ist reine Deko ohne Einfluss auf die Höhe"],
+  ["sing", "kein eigener Rückfall: die .fit-Stufen fangen die Höhe ab (Smoke ohne Container Queries 231/231 grün, 16.12.); es fehlt nur die feinere Verdichtung (kleinerer Sticker, gekürzte Beschreibung)"],
+  ["soundstage", "kein eigener Rückfall: die .fit-Stufen fangen die Höhe ab (Smoke ohne Container Queries grün, 16.12.)"],
+  ["interval-visual", "kein eigener Rückfall: die .fit-Stufen fangen die Höhe ab (Smoke ohne Container Queries mit Abstandshilfe grün, 16.12.)"],
+  ["warmup", "Rückfall über die Fensterhöhe (#viewWarmup hat keine .fit-Stufen): @media (max-height: 395px / 331px) im Querformat-Block"],
 ]);
 
 // Schriftangaben in JS/HTML ohne Lauscher-Schrift. Schlüssel: Datei|Zeileninhalt-Ausschnitt.
@@ -39,6 +38,13 @@ const FONT_FAMILY_JS_ALLOWLIST = [
 
 // Kontrast-Paare, die (noch) unter 4,5:1 liegen dürfen. Schlüssel: theme|appearance|text|fläche.
 const CONTRAST_ALLOWLIST = new Map([]);
+
+// :focus-Regeln mit outline: none ohne sichtbaren Ersatz. Schlüssel: Selektor. Nur Elemente, die den Fokus ausschließlich
+// programmatisch bekommen (kein Bedienelement) – Bedienelemente brauchen immer einen Ersatzring.
+const FOCUS_OUTLINE_ALLOWLIST = new Map([
+  [".modal-dialog:focus", "Dialog-Container bekommt den Fokus nur programmatisch beim Öffnen (Bildschirmleser), kein Bedienelement"],
+  ['.welcome-onboarding [tabindex="-1"]:focus', "Schritt-Überschriften bekommen den Fokus nur programmatisch (focusWelcomeStep)"],
+]);
 
 // ── Hilfen ────────────────────────────────────────────────────────────────────────────────────────────────────
 const ALLOWED_FONT_NAMES = ["Lauscher Sans", "Lauscher Display"];
@@ -148,6 +154,41 @@ module.exports = (t) => {
     assert.deepStrictEqual(stale.map(a => a.file + " " + a.match), [], "Veraltete Einträge in FONT_FAMILY_JS_ALLOWLIST – bitte entfernen");
   });
 
+  t.test("@container exstage: jede Bühnenart hat einen Rückfall ohne Container Queries (oder einen Grund)", { tier: "fast", isolate: false }, () => {
+    const stripNot = (sel) => sel.replace(/:not\((?:[^()]|\([^()]*\))*\)/g, "");
+    const classifyExstageBlock = (sel) => {
+      const s = stripNot(sel);
+      if (/data-theme=/.test(s)) return "theme";
+      if (/coach|scaffold|lupe/.test(s)) return "coach";
+      if (/#viewWarmup|warmup-/.test(s) && !/#viewExercise/.test(s)) return "warmup";
+      if (/is-sing-match|sing-trace/.test(s)) return "sing";
+      if (/is-soundstage|\.ss-/.test(s)) return "soundstage";
+      if (/has-interval-visual|interval-visual/.test(s)) return "interval-visual";
+      if (/central-stage|#centralStageCard|stage-/.test(s)) return "standard";
+      return null;
+    };
+    const unknown = [];
+    const used = new Set();
+    let blocks = 0;
+    cssLib.walk(tree(), (node) => {
+      if (node.type !== "at" || node.name !== "container" || !/^exstage\b/.test(node.prelude)) return;
+      blocks++;
+      let first = null;
+      cssLib.walk(node, (n) => { if (!first && n.type === "rule") first = n.selectors[0]; });
+      const group = first ? classifyExstageBlock(first) : null;
+      if (!group || !NO_CONTAINER_QUERY_FALLBACKS.has(group)) unknown.push(`styles.css:${node.line} @container ${node.prelude} – ${first || "(leer)"} → ${group || "unbekannte Bühnenart"}`);
+      else used.add(group);
+    });
+    assert.ok(blocks >= 30, `nur ${blocks} @container-exstage-Blöcke gefunden`);
+    assert.deepStrictEqual(unknown, [], "Neue Bühnenart mit @container exstage: Rückfall unter :root.no-container-queries anlegen (bzw. Grund) und in NO_CONTAINER_QUERY_FALLBACKS eintragen");
+    const stale = [...NO_CONTAINER_QUERY_FALLBACKS.keys()].filter(k => !used.has(k));
+    assert.deepStrictEqual(stale, [], "Veraltete Gruppen in NO_CONTAINER_QUERY_FALLBACKS");
+    // Die Einsing-Rückfälle hängen an der Fensterhöhe – ohne sie läuft die Bühne im Querformat über (gemessen 16.12.)
+    const css = cssText;
+    assert.ok(/@media \(max-height: 395px\)[\s\S]{0,400}:where\(:root\.no-container-queries\) #viewWarmup/.test(css), "Einsing-Rückfall (Bühne ≤ 300 px) fehlt");
+    assert.ok(/@media \(max-height: 331px\)[\s\S]{0,400}:where\(:root\.no-container-queries\) #viewWarmup/.test(css), "Einsing-Rückfall (Bühne ≤ 236 px) fehlt");
+  });
+
   t.test("color-mix() hat eine einfache Rückfallfarbe (Bestand in Allowlist)", { tier: "fast", isolate: false }, () => {
     const bad = [];
     const usedAllow = new Set();
@@ -245,6 +286,48 @@ module.exports = (t) => {
       }
     });
     assert.deepStrictEqual(bad, [], "Undefinierte Custom Properties ohne Rückfall:\n  " + bad.join("\n  "));
+  });
+
+  t.test("outline: none in :focus-Regeln nur mit sichtbarem Ersatz-Fokusring (Bestand in Allowlist)", { tier: "fast", isolate: false }, () => {
+    const REPLACEMENT = /^(box-shadow|border(-[a-z-]+)?|background(-color)?|outline-color|stroke(-width)?|text-decoration(-[a-z-]+)?)$/;
+    const rules = [];
+    cssLib.walk(tree(), (node) => { if (node.type === "rule") rules.push(node); });
+    const bad = [];
+    const used = new Set();
+    for (const node of rules) {
+      if (!(node.decls || []).some(d => d.prop === "outline" && /^(none|0)\b/.test(d.value))) continue;
+      if ((node.decls || []).some(d => REPLACEMENT.test(d.prop))) continue;
+      for (const sel of node.selectors) {
+        const s = sel.trim();
+        if (!/:focus/.test(s)) continue;
+        // :focus:not(:focus-visible) unterdrückt nur den Maus-Fokus – die Tastatur behält ihren Ring
+        if (/:focus:not\(:focus-visible\)/.test(s)) continue;
+        if (FOCUS_OUTLINE_ALLOWLIST.has(s)) { used.add(s); continue; }
+        // Ersatz an einem Kind-Element derselben Fokus-Regel (z. B. SVG-Strich der Trefferfläche)
+        const childFix = rules.some(r => r !== node && r.selectors.some(o => o.trim().startsWith(s + " ") || o.trim().startsWith(s + ">"))
+          && (r.decls || []).some(d => REPLACEMENT.test(d.prop) || (d.prop === "outline" && !/^(none|0)\b/.test(d.value))));
+        if (!childFix) bad.push(`styles.css:${node.line} ${s}`);
+      }
+    }
+    const stale = [...FOCUS_OUTLINE_ALLOWLIST.keys()].filter(k => !used.has(k));
+    assert.deepStrictEqual(bad, [], `outline: none ohne Ersatz-Fokusring (Rahmen/Schatten/Fläche ergänzen):\n  ${bad.join("\n  ")}`);
+    assert.deepStrictEqual(stale, [], `Veraltete Einträge in FOCUS_OUTLINE_ALLOWLIST:\n  ${stale.join("\n  ")}`);
+  });
+
+  t.test("<button> in index.html enthält keine Überschriften oder Bedienelemente (Überschriften-Navigation, gültiges HTML)", { tier: "fast", isolate: false }, () => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const re = /<button\b[^>]*>([\s\S]*?)<\/button>/g;
+    const bad = [];
+    let count = 0;
+    let m;
+    while ((m = re.exec(html))) {
+      count++;
+      const inner = m[1].replace(/<svg\b[\s\S]*?<\/svg>/g, "");
+      const hit = inner.match(/<(h[1-6]|button|a|input|select|textarea)\b/);
+      if (hit) bad.push(`index.html:${html.slice(0, m.index).split("\n").length} <${hit[1]}>`);
+    }
+    assert.ok(count > 100, `zu wenige <button> erkannt (${count})`);
+    assert.deepStrictEqual(bad, [], `Überschrift/Bedienelement in <button> (Titel als <span>, vgl. .cat-title):\n  ${bad.join("\n  ")}`);
   });
 
   t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js)", { tier: "fast", isolate: false }, () => {

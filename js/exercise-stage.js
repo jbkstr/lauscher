@@ -797,6 +797,12 @@ function setCentralStageMode(stageStateClass) {
   if (!stage) return;
   const preservedClasses = ["has-tutorial-coach", "is-coach-guided", "is-coach-lupe", "is-coach-scaffold", "is-coach-done", "has-detached-mascot"]
     .filter(c => stage.classList.contains(c));
+  // Abstandshilfe (Mini-Klaviatur/-Griffbrett): Klasse bleibt, solange die Grafik sichtbar ist – sonst greifen deren
+  // Verdichtungsregeln nach einem Zustandswechsel (Abspielen → bereit) nicht mehr und die Bühne läuft über
+  const intervalVisual = document.getElementById("stageIntervalVisual");
+  if (stage.classList.contains("has-interval-visual") && intervalVisual && !intervalVisual.classList.contains("hidden")) {
+    preservedClasses.push("has-interval-visual");
+  }
   const mascot = document.getElementById("stageMascotWrap");
   if (
     !preservedClasses.includes("has-detached-mascot")

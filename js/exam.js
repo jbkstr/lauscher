@@ -1222,7 +1222,7 @@ function loadCurrentExamQuestion(options = {}) {
 
   clearExamTimers(exam);
   stopPlayback();
-  document.getElementById("examAbortConfirmBanner")?.classList.add("hidden");
+  hideExamAbortBanner();
   document.getElementById("examPostAnswerBar")?.classList.add("hidden");
 
   const preset = getExamPresetById(exam.categoryKey, exam.levelId);
@@ -2717,14 +2717,38 @@ function advanceExamQuestion() {
   loadCurrentExamQuestion();
 }
 
+// Abbruch-Banner: Fokus beim Öffnen auf „Weiterprüfen“ (sichere Wahl), beim Schließen zurück zum Auslöser
+let _examAbortReturnFocusEl = null;
+
 function requestExamAbort() {
   if (!state?.exam?.active) return;
   const banner = document.getElementById("examAbortConfirmBanner");
-  banner?.classList.remove("hidden");
+  if (!banner) return;
+  if (banner.classList.contains("hidden")) {
+    const active = document.activeElement;
+    _examAbortReturnFocusEl = active && active !== document.body && !banner.contains(active) ? active : null;
+  }
+  banner.classList.remove("hidden");
+  document.getElementById("examContinueBtn")?.focus?.({ preventScroll: true });
+}
+
+function hideExamAbortBanner() {
+  const banner = document.getElementById("examAbortConfirmBanner");
+  const returnEl = _examAbortReturnFocusEl;
+  _examAbortReturnFocusEl = null;
+  if (!banner) return;
+  const hadFocus = Boolean(document.activeElement && banner.contains(document.activeElement));
+  banner.classList.add("hidden");
+  // Nur zurückgeben, wenn der Fokus im Banner lag – sonst niemandem den Fokus wegnehmen
+  if (!hadFocus) return;
+  const canReturn = returnEl && returnEl.isConnected && !returnEl.disabled
+    && !returnEl.closest?.(".hidden, .modal-hidden, [inert]");
+  const target = canReturn ? returnEl : document.getElementById("examAbortBtn");
+  target?.focus?.({ preventScroll: true });
 }
 
 function cancelExamAbort() {
-  document.getElementById("examAbortConfirmBanner")?.classList.add("hidden");
+  hideExamAbortBanner();
   if (typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(true);
 }
 

@@ -69,7 +69,7 @@ module.exports = (t) => {
     sb.setModalVisibility(null);
     dom.el("welcomeOnboarding").classList.add("hidden");
     dom.el("examAbortConfirmBanner").classList.add("hidden");
-    for (const id of ["masterVolPopover", "inlineBpmPopover", "inlineKeyPopover", "inlineNotationKeyPopover", "inlineNotationPacePopover",
+    for (const id of ["inlineBpmPopover", "inlineKeyPopover", "inlineNotationKeyPopover", "inlineNotationPacePopover",
       "inlineTimeSigPopover", "inlineIntervalHelpPopover", "inlineModesRootPopover", "inlineModesPadPopover", "inlineSingVoicePopover",
       "inlineMidiPopover", "singAlongHint", "warmupVoicePopover", "warmupSoundPopover", "warmupBpmPopover"]) {
       dom.el(id).classList.add("hidden");
@@ -507,5 +507,137 @@ module.exports = (t) => {
     assert.ok(overlay.classList.contains("hidden"), "Assistent verborgen");
     assert.strictEqual(shell.inert, false, "nach Abschluss ist die App frei");
     assert.strictEqual(bottomBar.inert, false);
+  });
+
+  t.test("Barrierefreiheit: Pillen melden aria-expanded, Escape gibt den Fokus an die Pille zurück, Reiter mit Pfeiltasten, Segmente mit aria-pressed",
+    { tier: "fast" }, (ctx) => {
+    const { dom, state } = setupDom(ctx);
+    const pairs = getLex("PILL_POPOVER_PAIRS").map(p => [...p]);
+    const problems = [];
+
+    // aria-expanded folgt der Sichtbarkeit; das Ziel-Badge nur, solange es ein Knopf ist
+    for (const [popId, btnId] of pairs) {
+      const btn = dom.el(btnId);
+      btn.tagName = btnId === "targetBarBadge" ? "SPAN" : "BUTTON";
+      dom.el(popId).classList.add("hidden");
+    }
+    const [firstPop, firstBtn] = pairs[0];
+    dom.el(firstPop).classList.remove("hidden");
+    sb.syncPillPopoverExpanded();
+    for (const [popId, btnId] of pairs) {
+      const btn = dom.el(btnId);
+      if (btnId === "targetBarBadge") {
+        if (btn.getAttribute("aria-expanded") !== null || btn.getAttribute("aria-controls") !== null) problems.push("Ziel-Badge ohne Knopf-Rolle trägt aria-expanded/aria-controls");
+        continue;
+      }
+      const want = popId === firstPop ? "true" : "false";
+      if (btn.getAttribute("aria-expanded") !== want) problems.push(`#${btnId}: aria-expanded=${btn.getAttribute("aria-expanded")} statt ${want}`);
+      if (btn.getAttribute("aria-controls") !== popId) problems.push(`#${btnId}: aria-controls=${btn.getAttribute("aria-controls")}`);
+    }
+    const badge = dom.el("targetBarBadge");
+    badge.setAttribute("role", "button");
+    sb.syncPillPopoverExpanded();
+    if (badge.getAttribute("aria-controls") !== "inlineModesRootPopover" || badge.getAttribute("aria-expanded") !== "false") problems.push("Ziel-Badge als Knopf ohne aria-controls/aria-expanded");
+
+    // Escape: Fokus im Fenster → Fenster zu, Fokus auf die Pille; Fokus woanders → kein Sprung
+    const pill = dom.el(firstBtn);
+    pill.focusCalls = 0;
+    pill.focus = () => { pill.focusCalls++; };
+    const pop = dom.el(firstPop);
+    const inside = createStubElement();
+    pop.contains = (el) => el === inside;
+    sb.document.activeElement = inside;
+    sb.closeTransientPopoversFromKeyboard();
+    if (!pop.classList.contains("hidden")) problems.push("Escape schließt das Pillen-Fenster nicht");
+    if (pill.focusCalls !== 1) problems.push(`Fokus ${pill.focusCalls}× zurück auf die Pille`);
+    pop.classList.remove("hidden");
+    sb.document.activeElement = createStubElement();
+    sb.closeTransientPopoversFromKeyboard();
+    if (pill.focusCalls !== 1) problems.push("Fokus sprang auf die Pille, obwohl er woanders lag");
+    if (sb.hasOpenTransientPopover()) problems.push("nach Escape noch ein Pillen-Fenster offen");
+
+    // Reiter: nur der gewählte ist per Tab erreichbar; ←/→ (RTL gespiegelt), Pos1/Ende wechseln & aktivieren
+    function makeTabs(n, selected) {
+      const list = createStubElement();
+      const tabs = Array.from({ length: n }, (_, i) => {
+        const tab = createStubElement();
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-selected", String(i === selected));
+        tab.clicks = 0;
+        tab.focusCalls = 0;
+        tab.focus = () => { tab.focusCalls++; };
+        tab.click = () => { tab.clicks++; tabs.forEach(t => t.setAttribute("aria-selected", String(t === tab))); };
+        tab.closest = (sel) => (sel === '[role="tab"]' ? tab : sel === '[role="tablist"]' ? list : null);
+        return tab;
+      });
+      list.querySelectorAll = (sel) => (sel === '[role="tab"]' ? tabs : []);
+      return { list, tabs };
+    }
+    const key = (target, k) => {
+      let prevented = false;
+      sb.handleRovingTabKeydown({ key: k, target, preventDefault: () => { prevented = true; } });
+      return prevented;
+    };
+    const { list, tabs } = makeTabs(3, 0);
+    sb.syncRovingTabs(list);
+    if (tabs.map(t => t.getAttribute("tabindex")).join() !== "0,-1,-1") problems.push(`tabindex ${tabs.map(t => t.getAttribute("tabindex")).join()}`);
+    if (!key(tabs[0], "ArrowRight") || tabs[1].clicks !== 1 || tabs[1].focusCalls !== 1) problems.push("→ aktiviert den nächsten Reiter nicht");
+    if (tabs.map(t => t.getAttribute("tabindex")).join() !== "-1,0,-1") problems.push("tabindex folgt dem neuen Reiter nicht");
+    key(tabs[1], "End");
+    if (tabs[2].getAttribute("aria-selected") !== "true") problems.push("Ende springt nicht zum letzten Reiter");
+    key(tabs[2], "ArrowRight");
+    if (tabs[0].getAttribute("aria-selected") !== "true") problems.push("→ am Ende läuft nicht zum Anfang");
+    sb.document.documentElement.setAttribute("dir", "rtl");
+    key(tabs[0], "ArrowLeft");
+    if (tabs[1].getAttribute("aria-selected") !== "true") problems.push("RTL: ← führt nicht zum nächsten Reiter");
+    sb.document.documentElement.setAttribute("dir", "ltr");
+    if (key(tabs[1], "a")) problems.push("andere Tasten werden abgefangen");
+
+    // Einstellungs-Segmente melden die Wahl per aria-pressed
+    const segBtns = [["notation", "de"], ["notation", "intl"], ["intervalNotation", "de"], ["intervalNotation", "intl"], ["solfegeLabels", "syllables"], ["solfegeLabels", "numbers"]].map(([k, v]) => {
+      const b = createStubElement();
+      b.dataset[k] = v;
+      return { b, k, v };
+    });
+    const attrOf = { notation: "[data-notation]", intervalNotation: "[data-interval-notation]", solfegeLabels: "[data-solfege-labels]" };
+    const prevQsa = sb.document.querySelectorAll;
+    sb.document.querySelectorAll = (sel) => {
+      const k = Object.keys(attrOf).find(key => attrOf[key] === sel);
+      return k ? segBtns.filter(x => x.k === k).map(x => x.b) : prevQsa(sel);
+    };
+    state.profile.notation = "intl";
+    state.profile.intervalNotation = "de";
+    state.profile.solfegeLabels = "numbers";
+    try { sb.renderProfileAccountView(); } catch (_err) { /* andere Teile der Ansicht brauchen mehr DOM */ }
+    for (const { b, k, v } of segBtns) {
+      const want = String(state.profile[k] === v || (k === "intervalNotation" && v === "de" && state.profile[k] !== "intl"));
+      if (b.getAttribute("aria-pressed") !== want) problems.push(`Segment ${k}=${v}: aria-pressed=${b.getAttribute("aria-pressed")} statt ${want}`);
+    }
+    sb.document.querySelectorAll = prevQsa;
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
+  });
+
+  t.test("Semantik: Reiter-Leisten in index.html steuern echte Bereiche, Filter & Segmente sind keine Reiter", { tier: "fast", isolate: false }, () => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const problems = [];
+    const lists = [...html.matchAll(/<div[^>]*role="tablist"[^>]*>([\s\S]*?)<\/div>/g)];
+    assert.ok(lists.length >= 4, `nur ${lists.length} Reiter-Leisten gefunden`);
+    for (const [, inner] of lists) {
+      const buttons = [...inner.matchAll(/<button[^>]*>/g)].map(m => m[0]);
+      for (const b of buttons) {
+        if (!/role="tab"/.test(b)) { problems.push(`Knopf ohne role="tab" in Reiter-Leiste: ${b.slice(0, 80)}`); continue; }
+        const id = (b.match(/\bid="([\w-]+)"/) || [])[1];
+        const ctrl = (b.match(/aria-controls="([\w-]+)"/) || [])[1];
+        if (!id || !ctrl) { problems.push(`Reiter ohne id/aria-controls: ${b.slice(0, 80)}`); continue; }
+        const panel = (html.match(new RegExp(`<[a-z]+[^>]*\\bid="${ctrl}"[^>]*>`)) || [""])[0];
+        if (!/role="tabpanel"/.test(panel) || !panel.includes(`aria-labelledby="${id}"`)) problems.push(`#${ctrl}: kein tabpanel mit aria-labelledby="${id}"`);
+      }
+    }
+    // Per JS gebaute Leisten sind Filter/Segmente → role="group" + aria-pressed, nie role="tablist"
+    for (const f of fs.readdirSync(path.join(ROOT, "js")).filter(n => n.endsWith(".js"))) {
+      const src = fs.readFileSync(path.join(ROOT, "js", f), "utf8");
+      if (/<[a-z][\w-]*\b[^<>]*\srole="tab(?:list)?"/.test(src)) problems.push(`js/${f}: role="tablist"/"tab" – Segmente als role="group" mit aria-pressed bauen (oder echte Reiter in index.html)`);
+    }
+    assert.deepStrictEqual(problems, [], problems.join("\n"));
   });
 };

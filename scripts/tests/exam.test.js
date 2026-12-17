@@ -5,7 +5,7 @@
 "use strict";
 
 module.exports = (t) => {
-  const { assert, sb, getLex } = t;
+  const { assert, sb, getLex, fs, path, ROOT, createStubElement } = t;
   const KEY = "lauschebaer_active_exam_v1";
 
   function setup(ctx) {
@@ -339,5 +339,69 @@ module.exports = (t) => {
     sb.launchWeakestExamModule(entry, entry.moduleBreakdown[0].mode);
     assert.strictEqual(state.settings.mode, "cadence-minor", "„Schwächstes Modul üben“ startet Moll-Kadenzen");
   });
-};
 
+  t.test("Barrierefreiheit: Abbruch-Banner hat einen Namen, fokussiert „Weiterprüfen“ und gibt den Fokus zurück; Tutorial-Karte liest nur den Text vor",
+    { tier: "fast", lex: ["_examAbortReturnFocusEl"] }, (ctx) => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const tagOf = (id) => (html.match(new RegExp(`<[a-z]+[^>]*\\bid="${id}"[^>]*>`)) || [""])[0];
+    const banner = tagOf("examAbortConfirmBanner");
+    assert.ok(/aria-labelledby="examAbortTitle"/.test(banner) && tagOf("examAbortTitle"), "Banner: aria-labelledby auf den Titel");
+    assert.ok(/aria-describedby="examAbortSub"/.test(banner) && tagOf("examAbortSub"), "Banner: aria-describedby auf den Untertext");
+    const card = tagOf("exerciseTutorialCard");
+    assert.ok(/aria-labelledby="exTutorialTitle"/.test(card) && tagOf("exTutorialTitle"), "Tutorial-Karte: aria-labelledby auf den Titel");
+    assert.ok(!/aria-live/.test(card), "Tutorial-Karte: kein aria-live auf der ganzen Karte (sonst werden alle Knöpfe vorgelesen)");
+    assert.ok(/aria-live="polite"/.test(tagOf("exTutorialText")), "Tutorial-Text: aria-live");
+
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    state.exam = { active: true };
+    const focusable = (extra = {}) => Object.assign(createStubElement(), { isConnected: true, focusCalls: 0, closest: () => null }, extra);
+    const bannerEl = dom.el("examAbortConfirmBanner");
+    const inside = new Set();
+    bannerEl.contains = (el) => inside.has(el);
+    const continueBtn = dom.el("examContinueBtn");
+    const abortBtn = dom.el("examAbortBtn");
+    for (const el of [continueBtn, abortBtn]) {
+      el.focusCalls = 0;
+      el.focus = () => { el.focusCalls++; sb.document.activeElement = el; };
+    }
+    inside.add(continueBtn);
+    inside.add(dom.el("examConfirmAbortBtn"));
+    bannerEl.classList.add("hidden");
+
+    // Öffnen per Tastatur: Fokus auf „Weiterprüfen“, Schließen gibt ihn an den Auslöser zurück
+    const trigger = focusable();
+    trigger.focus = () => { trigger.focusCalls++; sb.document.activeElement = trigger; };
+    sb.document.activeElement = trigger;
+    sb.requestExamAbort();
+    assert.ok(!bannerEl.classList.contains("hidden"), "Banner sichtbar");
+    assert.strictEqual(continueBtn.focusCalls, 1, "Fokus auf „Weiterprüfen“");
+    sb.requestExamAbort(); // zweiter Tipp merkt sich nicht den Banner-Knopf als Auslöser
+    sb.cancelExamAbort();
+    assert.ok(bannerEl.classList.contains("hidden"), "Banner verborgen");
+    assert.strictEqual(trigger.focusCalls, 1, "Fokus zurück zum Auslöser");
+
+    // Auslöser inzwischen verborgen → Rückfall auf „Abbrechen“
+    const hiddenTrigger = focusable({ closest: () => createStubElement() });
+    sb.document.activeElement = hiddenTrigger;
+    sb.requestExamAbort();
+    sb.cancelExamAbort();
+    assert.strictEqual(hiddenTrigger.focusCalls, 0, "verborgener Auslöser bekommt keinen Fokus");
+    assert.strictEqual(abortBtn.focusCalls, 1, "Rückfall auf den Abbrechen-Knopf");
+
+    // Liegt der Fokus beim Schließen nicht im Banner (z. B. Android-„Zurück“), wird niemandem der Fokus genommen
+    const outsideTrigger = focusable();
+    sb.document.activeElement = outsideTrigger;
+    sb.requestExamAbort();
+    const elsewhere = focusable();
+    sb.document.activeElement = elsewhere;
+    sb.cancelExamAbort();
+    assert.strictEqual(outsideTrigger.focusCalls, 0, "kein Fokus-Sprung, wenn der Fokus woanders liegt");
+    assert.strictEqual(sb.document.activeElement, elsewhere);
+
+    // Ohne laufende Prüfung öffnet nichts
+    state.exam = { active: false };
+    sb.requestExamAbort();
+    assert.ok(bannerEl.classList.contains("hidden"), "ohne Prüfung kein Banner");
+  });
+};

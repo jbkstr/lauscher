@@ -118,9 +118,6 @@
   --mute-bg: #FDE8E8;
   --mute-border: rgba(217, 107, 107, 0.3);
   --dot-idle-bg: #D2CEC4;
-  --piano-key-inactive-bg: var(--surface-warm);
-  --piano-key-inactive-border: var(--border-strong);
-  --piano-key-inactive-text: var(--raccoon-muted);
   --piano-white-active-bg: var(--surface-white);
   --piano-white-active-ink: var(--raccoon-dark);
   --piano-black-bg-top: #3D405B;
@@ -486,9 +483,6 @@
   --mute-bg: #4A2B2F;
   --mute-border: rgba(230, 126, 126, 0.42);
   --dot-idle-bg: #555A68;
-  --piano-key-inactive-bg: #454956;
-  --piano-key-inactive-border: #595E6D;
-  --piano-key-inactive-text: #A4A9B8;
   --piano-white-active-bg: #DCE0E8;
   --piano-white-active-ink: #22252F;
   --piano-black-bg-top: #1E212B;
@@ -675,9 +669,6 @@
   --mute-border: rgba(240, 144, 154, 0.42);
   --dot-idle-bg: #38332E;
 
-  --piano-key-inactive-bg: #221F1D;
-  --piano-key-inactive-border: #36312C;
-  --piano-key-inactive-text: #A2998E;
   --piano-white-active-bg: #EFE9DF;
   --piano-white-active-ink: #171310;
   --piano-black-bg-top: #2A2522;
@@ -763,9 +754,6 @@
   --mute-border: rgba(242, 130, 106, 0.42);
   --dot-idle-bg: #34373B;
 
-  --piano-key-inactive-bg: #202327;
-  --piano-key-inactive-border: #35383E;
-  --piano-key-inactive-text: #969792;
   --piano-white-active-bg: #E8E7E2;
   --piano-white-active-ink: #111214;
   --piano-black-bg-top: #26292E;
@@ -855,9 +843,6 @@
   --mute-border: rgba(255, 147, 184, 0.42);
   --dot-idle-bg: #2C2650;
 
-  --piano-key-inactive-bg: #191533;
-  --piano-key-inactive-border: #2D2756;
-  --piano-key-inactive-text: #8E88BA;
   --piano-white-active-bg: #F2F0FF;
   --piano-white-active-ink: #0A0817;
   --piano-black-bg-top: #1E1A3C;
@@ -935,9 +920,6 @@
   --mute-border: rgba(240, 118, 146, 0.45);
   --dot-idle-bg: #2C3757;
 
-  --piano-key-inactive-bg: #1A233E;
-  --piano-key-inactive-border: #2C3A62;
-  --piano-key-inactive-text: #7A8BB2;
   --piano-white-active-bg: #EBF1FF;
   --piano-white-active-ink: #0B1124;
   --piano-black-bg-top: #18213D;
@@ -1014,9 +996,6 @@
   --mute-bg: #3D141B;
   --mute-border: rgba(235, 106, 120, 0.45);
   --dot-idle-bg: #343944;
-  --piano-key-inactive-bg: #262A33;
-  --piano-key-inactive-border: #3B404D;
-  --piano-key-inactive-text: #7A8291;
   --piano-white-active-bg: #E4E8EE;
   --piano-white-active-ink: #0D0F13;
   --piano-black-bg-top: #181B22;
@@ -1249,10 +1228,6 @@ input, textarea, select, [contenteditable="true"] {
   overflow-wrap: break-word;
 }
 
-.top-bar:has(#backToHomeBtn:not(.hidden)) .brand-sub:not(.hidden) {
-  min-height: calc(2 * 1.22em);
-}
-
 .header-actions {
   display: flex;
   align-items: center;
@@ -1277,32 +1252,10 @@ input, textarea, select, [contenteditable="true"] {
   transition: background-color 0.15s, color 0.15s, transform 0.1s;
 }
 
-.icon-btn:active, .icon-btn.btn-open {
+.icon-btn:active {
   background-color: var(--sage);
   color: var(--raccoon-dark);
   transform: scale(0.95);
-}
-
-/* Master Volume Popover */
-.master-vol-wrap {
-  position: relative;
-}
-
-.master-vol-popover {
-  position: absolute;
-  top: 46px;
-  inset-inline-end: -24px;
-  background-color: var(--surface-white);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius-pill);
-  padding: 0.45rem 0.75rem;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  box-shadow: var(--shadow-float);
-  z-index: 90;
-  width: 220px;
-  max-width: calc(100vw - 24px);
 }
 
 .mute-btn {
@@ -1317,15 +1270,7 @@ input, textarea, select, [contenteditable="true"] {
 }
 
 .mute-btn.muted {
-  background-color: #FDE8E8;
   color: var(--status-err-text);
-  border-color: rgba(217, 107, 107, 0.3);
-}
-
-.master-vol-popover input[type="range"] {
-  flex: 1;
-  min-width: 0;
-  accent-color: var(--raccoon-dark);
 }
 
 .vol-percent {
@@ -1701,11 +1646,6 @@ input, textarea, select, [contenteditable="true"] {
   color: var(--raccoon-dark);
 }
 
-.hero-actions {
-  display: flex;
-  gap: 0.5rem;
-}
-
 /* Weiterüben-Zeile in der Hero-Karte (ersetzt den früheren schwebenden Knopf, der Karten verdeckte).
    Die ganze Zeile ist der Knopf; die Pille rechts ist nur die sichtbare Handlungsaufforderung. */
 .home-continue-row {
@@ -1857,19 +1797,6 @@ input, textarea, select, [contenteditable="true"] {
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-}
-
-.home-daily-pill {
-  flex-shrink: 0;
-  max-width: 42%;
-  padding: 0.45rem 0.8rem;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--lilac-strong);
-  background-color: var(--surface-white);
-  font-size: 0.84rem;
-  font-weight: 800;
-  line-height: 1.2;
-  text-align: center;
 }
 
 .home-daily-row.is-done-today .home-daily-icon {
@@ -2104,14 +2031,6 @@ button.practice-cal-day {
   border-color: var(--sage);
 }
 
-.weekly-goal-progress-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem 0.6rem;
-}
-
 .weekly-goal-status {
   font-size: 0.82rem;
   font-weight: 800;
@@ -2122,28 +2041,6 @@ button.practice-cal-day {
   font-size: 0.76rem;
   font-weight: 800;
   color: var(--status-ok-text);
-}
-
-.weekly-goal-dots {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.42rem;
-}
-
-.weekly-goal-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1px solid var(--border-soft);
-  background: var(--surface-white);
-  box-sizing: border-box;
-  transition: background-color 0.16s ease, border-color 0.16s ease;
-}
-
-.weekly-goal-dot.is-filled {
-  background: var(--sage-strong);
-  border-color: var(--sage-strong);
 }
 
 .btn-group.weekly-goal-group {
@@ -2277,63 +2174,6 @@ button.practice-cal-day {
   font-weight: 700;
 }
 
-/* Gerade knifflig im Konto */
-.space-tricky {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  padding-top: 0.55rem;
-  border-top: 1px solid var(--border-soft);
-}
-
-.space-tricky-title {
-  font-size: 0.9rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-}
-
-.space-tricky-list {
-  list-style: none;
-  margin: 0.2rem 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.space-tricky-item {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.5rem 0.45rem 0.7rem;
-  border-radius: var(--radius-md);
-  background: var(--peach-soft);
-}
-
-.space-tricky-copy {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.04rem;
-}
-
-.space-tricky-pair {
-  font-size: 0.86rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  overflow-wrap: anywhere;
-}
-
-.space-tricky-context {
-  font-size: 0.72rem;
-  color: var(--raccoon-mid);
-}
-
-.space-tricky-btn {
-  flex-shrink: 0;
-}
-
 .btn-primary-action {
   flex: 1;
   background-color: var(--raccoon-dark);
@@ -2434,7 +2274,6 @@ button.practice-cal-day {
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
   padding: 0.85rem 0.95rem;
-  box-shadow: var(--shadow-card);
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -2444,7 +2283,6 @@ button.practice-cal-day {
 }
 
 .category-nav-card:active {
-  transform: scale(0.98);
   background-color: var(--surface-warm);
 }
 
@@ -2479,14 +2317,17 @@ button.practice-cal-day {
   min-width: 0;
 }
 
-.cat-text-box h3 {
+/* Titel & Beschreibung sind <span> (in <button> sind keine Überschriften/Absätze erlaubt) */
+.cat-text-box .cat-title {
+  display: block;
   font-size: 0.94rem;
   font-weight: 800;
   color: var(--raccoon-dark);
   margin-bottom: 0.12rem;
 }
 
-.cat-text-box p {
+.cat-text-box .cat-desc {
+  display: block;
   font-size: 0.75rem;
   color: var(--raccoon-mid);
   line-height: 1.3;
@@ -2623,30 +2464,6 @@ button.practice-cal-day {
   color: var(--raccoon-dark);
   border: 3px solid rgba(61, 64, 91, 0.12);
   box-shadow: 0 4px 10px rgba(61, 64, 91, 0.08);
-}
-
-.node-circle.has-random-badge,
-.node-circle:has(.node-random-badge) {
-  overflow: visible;
-}
-
-.node-random-badge {
-  position: absolute;
-  top: -4px;
-  inset-inline-end: -4px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background-color: var(--raccoon-dark);
-  color: var(--surface-white);
-  font-size: 0.72rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--surface-white);
-  box-shadow: 0 2px 6px rgba(61, 64, 91, 0.18);
-  z-index: 2;
 }
 
 .circle-sage { background-color: var(--sage); }
@@ -2828,33 +2645,6 @@ button.practice-cal-day {
 /* ==========================================
    PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
    ========================================== */
-.home-profile-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  padding: 0.42rem 0.68rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--surface-warm);
-  border: 1px solid var(--border-soft);
-}
-
-.home-profile-text {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--raccoon-dark);
-}
-
-.home-profile-badge {
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: var(--sage-strong);
-  background-color: var(--sage-soft);
-  padding: 0.14rem 0.5rem;
-  border-radius: 999px;
-}
-
 .account-card {
   background-color: var(--surface-white);
   border: 1px solid var(--border-soft);
@@ -2866,21 +2656,6 @@ button.practice-cal-day {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-}
-
-.account-hero-card {
-  background: linear-gradient(145deg, var(--surface-white) 0%, var(--sage-soft) 100%);
-  border: 1px solid rgba(46, 111, 78, 0.16);
-  padding: 0.78rem 0.9rem 0.9rem;
-  box-shadow: var(--shadow-card);
-}
-
-/* Kopfzeile: „Kein Punktestand“ links über dem Text, freigeschalteter Titel rechts oben */
-.account-hero-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.2rem;
 }
 
 /* Wie die Startseite (.hero-top), aber gespiegelt: Sprechblase links, Lauschebär frei rechts.
@@ -2966,7 +2741,6 @@ button.practice-cal-day {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
 }
 
-.account-hero-tag,
 .account-hero-copy .k-card-tag {
   display: inline-flex;
   align-items: center;
@@ -2995,29 +2769,7 @@ button.practice-cal-day {
   line-height: 1.32;
 }
 
-.account-card-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.55rem;
-}
-
-.account-card-head h3 {
-  font-size: 0.94rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  line-height: 1.22;
-}
-
-.account-card-sub {
-  font-size: 0.75rem;
-  color: var(--raccoon-mid);
-  line-height: 1.32;
-  margin-top: 0.12rem;
-}
-
-.account-field,
-.account-home-mixes-toggle {
+.account-field {
   display: flex;
   flex-direction: column;
   gap: 0.32rem;
@@ -3206,19 +2958,6 @@ button.practice-cal-day {
   line-height: 1.25;
 }
 
-.settings-language-dropdown-host {
-  margin-top: 0.15rem;
-}
-
-.settings-language-dropdown-host .multi-dropdown-trigger {
-  background-color: var(--surface-white);
-  min-height: 40px;
-}
-
-.settings-language-dropdown-host .multi-dropdown-menu {
-  max-height: 264px;
-}
-
 .multi-dropdown-option-divider {
   border-bottom: 1px dashed var(--border-soft);
   margin-bottom: 0.12rem;
@@ -3352,75 +3091,6 @@ button.practice-cal-day {
 #accountSheetBackdrop .btn-tool.account-btn-danger {
   color: var(--status-err-text);
   border-color: rgba(217, 107, 107, 0.4);
-}
-
-.account-mix-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.42rem;
-}
-
-.account-mix-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.54rem 0.72rem;
-  border-radius: var(--radius-md);
-  background-color: var(--surface-warm);
-  border: 1px solid var(--border-soft);
-}
-
-.account-mix-info {
-  min-width: 0;
-  flex: 1;
-}
-
-/* Mix-Namen bis zu zwei Zeilen zeigen, erst danach mit „…“ kürzen */
-.account-mix-title {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  line-height: 1.2;
-  overflow: hidden;
-  overflow-wrap: break-word;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-}
-
-.account-mix-meta {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--raccoon-mid);
-  margin-top: 0.08rem;
-}
-
-.account-mix-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  flex-shrink: 0;
-}
-
-.account-mix-del {
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-soft);
-  background-color: var(--surface-white);
-  color: var(--raccoon-muted);
-  font-size: 0.85rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-@media (hover: hover) {
-  .account-mix-del:hover {
-    border-color: var(--status-err);
-    color: var(--status-err-text);
-  }
 }
 
 .account-mix-form {
@@ -3648,13 +3318,6 @@ button.practice-cal-day {
 /* ==========================================
    WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
    ========================================== */
-.ref-hub-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
-  width: 100%;
-}
-
 .ref-hub-card {
   background-color: var(--surface-white);
   border: 1px solid var(--border-soft);
@@ -3676,28 +3339,6 @@ button.practice-cal-day {
 .ref-hub-card:active {
   transform: scale(0.97);
   background-color: var(--surface-warm);
-}
-
-/* ref-hub-card: Farbe nach Lernbereich, sichtbar nur über die Icon-Kachel (badge-*) –
-   bewusst kein farbiger Streifen oben mehr (ruhigere Karten). */
-
-.ref-hub-card.ref-hub-card-wide {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  align-items: center;
-  gap: 0.78rem;
-}
-
-.ref-hub-card.ref-hub-card-wide .ref-hub-icon {
-  margin-bottom: 0;
-  flex-shrink: 0;
-}
-
-.ref-hub-card.ref-hub-card-wide .ref-hub-text {
-  display: flex;
-  flex-direction: column;
-  gap: 0.18rem;
-  min-width: 0;
 }
 
 .ref-hub-icon {
@@ -3741,10 +3382,6 @@ button.practice-cal-day {
   .splash-sub {
     font-size: 0.69rem;
     letter-spacing: 0.08em;
-  }
-
-  .ref-hub-grid {
-    gap: 0.55rem;
   }
 
   .ref-hub-card {
@@ -4016,16 +3653,6 @@ button.practice-cal-day {
   font-weight: 600;
   color: var(--raccoon-dark);
   line-height: 1.35;
-}
-
-.wave-legend {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.75rem;
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--raccoon-mid);
 }
 
 /* Visueller Kurven-Vergleich (Sinus vs. echter Klang) & Frequenzspektrum */
@@ -4315,7 +3942,6 @@ button.practice-cal-day {
   flex-direction: column;
   justify-content: space-between;
   min-height: 0;
-  overflow-y: auto;
   scrollbar-width: none;
 }
 
@@ -4689,12 +4315,10 @@ button.practice-cal-day {
 
 /* Zentraler Visualizer */
 .stage-wrapper {
-  flex: 1 0 auto;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0.18rem 0;
-  min-height: max-content;
 }
 
 .central-stage {
@@ -4812,10 +4436,6 @@ button.practice-cal-day {
    Gilt einheitlich für #centralStageCard (außer Stereobild) und #warmupStageCard (Singen).
    Rand bewusst nicht in Theme-Farbe (Sticker = Papier): hell Weiß mit feiner Kontur, damit er auch über
    der weißen Karte ausgestanzt wirkt; dunkel gedämpftes Elfenbein statt grellem Weiß-Halo. */
-#centralStageCard:not(.is-soundstage),
-#warmupStageCard {
-  overflow: visible;
-}
 
 /* Noten-Partikel bleiben wie bisher in der Karte */
 #centralStageCard:not(.is-soundstage) > .stage-burst-layer {
@@ -5258,8 +4878,6 @@ button.practice-cal-day {
 
 .piano-white-key:not(.piano-key-inactive):active {
   background: linear-gradient(180deg, var(--sage) 0%, var(--sage-soft) 100%);
-  box-shadow: inset 0 3px 6px rgba(46, 111, 78, 0.22);
-  transform: translateY(1.5px);
 }
 
 /* Innere Tasten außerhalb der aktuellen Tonleiter behalten normale weiße Klaviatur-Optik; Markierung erfolgt über Solfège-Kästchen */
@@ -5485,8 +5103,6 @@ button.practice-cal-day {
 
 .piano-black-key.key-in-scale:active {
   background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
-  transform: translateX(-50%) translateY(1.5px);
 }
 
 .piano-black-label {
@@ -5692,7 +5308,6 @@ button.practice-cal-day {
   justify-content: center;
   cursor: pointer;
   min-width: 0;
-  box-shadow: var(--shadow-card);
   transition: transform 0.1s, background-color 0.15s, border-color 0.15s;
 }
 
@@ -5714,7 +5329,6 @@ button.practice-cal-day {
 }
 
 .degree-btn:active {
-  transform: scale(0.96);
   background-color: var(--surface-warm);
 }
 
@@ -5924,7 +5538,6 @@ button.practice-cal-day {
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(61, 64, 91, 0.45);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   display: flex;
@@ -6063,19 +5676,6 @@ button.practice-cal-day {
   accent-color: var(--raccoon-dark);
 }
 
-.tempo-val {
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  width: 60px;
-  text-align: end;
-}
-
-.compact-btn {
-  padding: 0.42rem 0.75rem !important;
-  flex-shrink: 0;
-}
-
 .btn-group {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -6137,13 +5737,6 @@ button.practice-cal-day {
 
 .opt-btn-wide {
   grid-column: span 2;
-}
-
-.mixer-placeholder-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  margin-bottom: 0.55rem;
 }
 
 /* Vertiefte Wissensmodule: Physik & Konsonanz/Dissonanz */
@@ -6232,10 +5825,6 @@ button.practice-cal-day {
   border-color: var(--lilac);
 }
 
-.k-compare-box.is-full {
-  grid-column: 1 / -1;
-}
-
 .k-compare-box h5 {
   font-size: 0.78rem;
   font-weight: 800;
@@ -6302,11 +5891,6 @@ button.practice-cal-day {
   border-radius: 999px;
 }
 
-.spectrum-bar-fill.sage { background-color: #48A878; }
-.spectrum-bar-fill.lilac { background-color: #7D64DC; }
-.spectrum-bar-fill.peach { background-color: #E58C3A; }
-.spectrum-bar-fill.red { background-color: #D96B6B; }
-
 .overtone-btn.is-blue {
   background-color: var(--lilac-soft);
   border-color: var(--lilac);
@@ -6319,24 +5903,12 @@ button.practice-cal-day {
   }
 }
 
-.opt-btn-placeholder {
-  opacity: 0.58;
-  cursor: default;
-  background-color: var(--surface-warm);
-}
-
 .settings-hint {
   font-size: 0.72rem;
   color: var(--raccoon-mid);
   line-height: 1.35;
   margin-top: -0.25rem;
   margin-bottom: 0.5rem;
-}
-
-.theme-preview-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.48rem;
 }
 
 .theme-preview-item {
@@ -6432,10 +6004,6 @@ button.practice-cal-day {
   width: 100%;
 }
 
-#knowledgeTabTheory .ref-hub-grid + .section-heading-row {
-  margin-top: 0.7rem;
-}
-
 .knowledge-tab-btn {
   border: none;
   background: transparent;
@@ -6456,11 +6024,6 @@ button.practice-cal-day {
   background: var(--surface-card);
   color: var(--raccoon-dark);
   box-shadow: 0 2px 8px rgba(45, 48, 71, 0.08);
-}
-
-.instrument-tab-intro {
-  margin: -0.35rem 0 0;
-  line-height: 1.45;
 }
 
 .degrees-grid.grid-chords .degree-roman {
@@ -7030,26 +6593,6 @@ button.practice-cal-day {
   justify-content: flex-start;
 }
 
-.welcome-hint-note {
-  margin: 0;
-  padding: 0.62rem 0.78rem;
-  border-radius: var(--radius-md);
-  background-color: var(--lilac-soft, var(--tint-subtle));
-  border: 1px solid var(--border-soft);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--raccoon-mid);
-  line-height: 1.44;
-  text-align: start;
-}
-
-.welcome-choice-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 0.56rem;
-  width: 100%;
-}
-
 .welcome-choice-card {
   width: 100%;
   display: flex;
@@ -7522,8 +7065,7 @@ html,
 body,
 .pwa-top-edge-guard,
 .top-bar,
-.bottom-nav,
-.modal-card {
+.bottom-nav {
   transition: background-color 0.22s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -7904,7 +7446,6 @@ body,
   border: 2px solid var(--border-strong);
   background: linear-gradient(160deg, var(--surface-white) 0%, var(--surface-warm) 100%);
   color: var(--raccoon-dark);
-  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7923,11 +7464,6 @@ body,
   }
 }
 
-.rhythm-tap-pad:active,
-.rhythm-tap-pad.is-hit {
-  transform: scale(0.97);
-}
-
 .rhythm-tap-pad.is-counting {
   border-color: var(--lilac-strong);
   background: linear-gradient(160deg, var(--lilac-soft) 0%, var(--surface-white) 100%);
@@ -7936,7 +7472,6 @@ body,
 .rhythm-tap-pad.is-ready {
   border-color: var(--sage-strong);
   background: linear-gradient(160deg, var(--sage-soft) 0%, var(--surface-white) 100%);
-  box-shadow: 0 6px 20px rgba(46, 111, 78, 0.16);
 }
 
 .rhythm-tap-pad.is-ready.is-hit {
@@ -7980,7 +7515,6 @@ body,
 }
 
 .node-circle.node-circle-compact {
-  font-size: 0.82rem;
   letter-spacing: -0.02em;
   line-height: 1.08;
 }
@@ -7988,12 +7522,10 @@ body,
 .node-circle.node-circle-stack {
   flex-direction: column;
   gap: 0.04rem;
-  font-size: 0.96rem;
   line-height: 1;
 }
 
 .node-circle-stack .node-stack-sub {
-  font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.05;
@@ -9273,12 +8805,12 @@ body,
   height: 24px;
 }
 
-.category-grid-home .cat-text-box h3 {
+.category-grid-home .cat-text-box .cat-title {
   font-size: 0.9rem;
   line-height: 1.2;
 }
 
-.category-grid-home .cat-text-box p {
+.category-grid-home .cat-text-box .cat-desc {
   font-size: 0.72rem;
   line-height: 1.32;
   margin-top: 0.16rem;
@@ -9298,14 +8830,17 @@ body,
 
 /* Markierung passender Übungskacheln für gewählte Trainings-Schwerpunkte (Akzent-Punkt + Hauch-Rahmen) */
 .category-nav-card.is-focus-match.card-accent-sage {
+  border-color: var(--sage);
   border-color: color-mix(in srgb, var(--sage-strong) 24%, var(--border-soft));
 }
 
 .category-nav-card.is-focus-match.card-accent-peach {
+  border-color: var(--peach);
   border-color: color-mix(in srgb, var(--peach-strong) 24%, var(--border-soft));
 }
 
 .category-nav-card.is-focus-match.card-accent-lilac {
+  border-color: var(--lilac);
   border-color: color-mix(in srgb, var(--lilac-strong) 24%, var(--border-soft));
 }
 
@@ -9408,104 +8943,10 @@ body,
   padding-bottom: 0.76rem;
 }
 
-.category-grid-home .category-nav-card.category-grid-wide {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 0.85rem;
-  min-height: 0;
-  padding: 0.76rem 0.95rem;
-}
-
-.category-grid-home .category-nav-card.category-grid-wide .cat-icon-box {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-md);
-}
-
-.category-grid-home .category-nav-card.category-grid-wide .cat-icon-box .icon-svg-large {
-  width: 28px;
-  height: 28px;
-}
-
-.category-grid-home .category-nav-card.category-grid-wide .cat-text-box p {
-  display: block;
-  -webkit-line-clamp: unset;
-  overflow: visible;
-}
-
-.category-grid-home .category-nav-card.category-grid-wide .cat-chevron {
-  position: static;
-  font-size: 1.4rem;
-  opacity: 1;
-}
-
 @media (max-width: 335px) {
   .category-grid-home {
     grid-template-columns: 1fr;
   }
-}
-
-/* Aufklappbare Konto-Detailblöcke */
-.account-disclosure {
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-md);
-  background: var(--surface-soft);
-  padding: 0.1rem 0.75rem;
-}
-
-.account-disclosure > summary {
-  list-style: none;
-  cursor: pointer;
-  padding: 0.56rem 0;
-  font-size: 0.81rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.account-disclosure > summary::-webkit-details-marker {
-  display: none;
-}
-
-.account-disclosure > summary::after {
-  content: "▾";
-  font-size: 0.95rem;
-  color: var(--raccoon-muted);
-  transition: transform 0.16s ease;
-}
-
-.account-disclosure[open] > summary::after {
-  transform: rotate(180deg);
-}
-
-.account-disclosure-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  padding: 0.15rem 0 0.7rem;
-  border-top: 1px solid var(--border-soft);
-}
-
-.account-profile-disclosure {
-  margin-top: 0.12rem;
-  background: var(--surface-white);
-}
-
-.account-profile-disclosure .account-disclosure-body {
-  padding-top: 0.55rem;
-}
-
-/* Was die Profil-Sicherung enthält */
-.account-backup-contents {
-  margin: 0.45rem 0 0;
-  font-size: 0.78rem;
-  line-height: 1.4;
-  color: var(--raccoon-muted);
 }
 
 /* Wissensbereich: Querverweis & Klapp-Karten */
@@ -9580,60 +9021,6 @@ body,
   margin-top: 0.85rem;
 }
 
-/* Einstellungen Gruppenlabels & Akkordeon */
-.settings-accordion {
-  margin-bottom: 0.35rem;
-}
-
-.settings-accordion-body {
-  padding-top: 0.1rem;
-}
-
-.settings-group-label {
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--raccoon-muted);
-  padding: 0.35rem 0 0.4rem;
-  border-bottom: 1px solid var(--border-soft);
-  margin-bottom: 0.65rem;
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  min-height: 36px;
-  user-select: none;
-  -webkit-user-select: none;
-}
-
-.settings-group-label::-webkit-details-marker {
-  display: none;
-}
-
-.settings-group-label::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  /* physisch rechts statt inline-end: sonst zeigt der Pfeil in RTL zur Seite statt auf/ab */
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.16s ease;
-  flex-shrink: 0;
-  margin-inline-end: 0.25rem;
-}
-
-.settings-accordion[open] > .settings-group-label::after {
-  transform: rotate(225deg);
-}
-
-.settings-accordion:not([open]) > .settings-group-label {
-  margin-bottom: 0.2rem;
-}
-
 .settings-sub-field {
   margin-top: 0.72rem;
 }
@@ -9654,24 +9041,6 @@ body,
   padding-bottom: 1.5rem;
 }
 
-#settingsBackdrop .settings-accordion {
-  margin-bottom: 0;
-}
-
-#settingsBackdrop .settings-accordion-body {
-  padding-top: 0;
-}
-
-#settingsBackdrop .settings-group-label {
-  padding: 0.3rem 0 0.6rem;
-  border-bottom: 1px solid var(--border-strong);
-  margin-bottom: var(--settings-section-gap);
-}
-
-#settingsBackdrop .settings-accordion:not([open]) > .settings-group-label {
-  margin-bottom: 0;
-}
-
 /* Abschnittstitel klar unter dem Gruppen-Label: normale Schreibung, dunkler */
 #settingsBackdrop .settings-section h4 {
   font-size: 0.9rem;
@@ -9680,14 +9049,6 @@ body,
   letter-spacing: 0;
   color: var(--raccoon-dark);
   margin-bottom: 0.3rem;
-}
-
-/* Abschnitte innerhalb einer Gruppe: Luft und feine Trennlinie. Ausgeblendete
-   Abschnitte (.hidden) zählen nicht – die Linie erscheint nur zwischen sichtbaren. */
-#settingsBackdrop .settings-accordion-body > .settings-section:not(.hidden) ~ .settings-section {
-  margin-top: var(--settings-section-gap);
-  padding-top: var(--settings-section-gap);
-  border-top: 1px solid var(--border-soft);
 }
 
 #settingsBackdrop .settings-hint {
@@ -9719,11 +9080,6 @@ body,
   margin-bottom: var(--settings-label-gap);
 }
 
-#settingsBackdrop .settings-section .settings-sub-hint {
-  margin-top: calc(var(--settings-label-gap) * -0.5);
-  margin-bottom: 0.65rem;
-}
-
 #settingsBackdrop .settings-sub-field,
 #settingsBackdrop .tap-latency-calib,
 #settingsBackdrop .midi-live-tester:not(:empty) {
@@ -9737,7 +9093,6 @@ body,
 /* Unterfelder bringen ihren Abstand selbst mit, sonst addieren sich Lücke & Rand */
 #settingsBackdrop .midi-options-wrap {
   margin-top: 0;
-  gap: 0;
 }
 
 #settingsBackdrop .midi-device-head {
@@ -9753,7 +9108,6 @@ body,
 }
 
 /* Zeit-Vorgaben gleichmäßig in einer Reihe statt einzelner Nachzügler in Zeile 2 */
-#settingsBackdrop .break-preset-row,
 #settingsBackdrop .reminder-time-presets {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -9761,7 +9115,6 @@ body,
   margin-top: 0.65rem;
 }
 
-#settingsBackdrop .break-preset-row .k-filter-pill,
 #settingsBackdrop .reminder-time-presets .k-filter-pill {
   min-width: 0;
   min-height: 34px;
@@ -9769,12 +9122,6 @@ body,
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-/* Reset & „Über die App“: gleiche Linie-plus-Luft wie die Abschnitte */
-#settingsBackdrop .settings-reset-section,
-#settingsBackdrop .settings-about-section {
-  padding-top: var(--settings-section-gap);
 }
 
 /* Flaches Querformat: Rhythmus beibehalten, nur etwas enger */
@@ -9837,10 +9184,6 @@ body,
 
 .btn-group-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-.settings-test-sound-btn {
-  margin-top: 0.48rem;
 }
 
 .mixer-master-section {
@@ -9989,10 +9332,6 @@ body,
   pointer-events: none;
 }
 
-.break-preset-row {
-  margin-top: 0.45rem;
-}
-
 /* Ruhige Pausen-Erinnerung (Modal während Übungen) */
 .break-reminder-dialog {
   max-width: 390px;
@@ -10122,6 +9461,21 @@ body,
 .module-badge.module-badge-btn:focus-visible {
   outline: 2px solid var(--sage-strong);
   outline-offset: 2px;
+}
+
+/* Einzeln anhörbare Rhythmus-Schläge & Melodie-Töne (Tastatur) */
+.bar-card[role="button"]:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+.melody-staff-note[role="button"]:focus-visible {
+  outline: none;
+}
+
+.melody-staff-note[role="button"]:focus-visible .melody-staff-hit {
+  stroke: var(--sage-strong);
+  stroke-width: 2;
 }
 
 .module-badge.module-badge-btn.is-root-hint-pulse,
@@ -10344,7 +9698,6 @@ body.is-hum-pause #solfegeKeyboardWrap {
   font-size: 0.92em;
   border-radius: 50%;
   background-color: var(--peach);
-  color: var(--peach-strong);
   font-weight: 800;
   line-height: 1;
 }
@@ -10364,11 +9717,6 @@ body.is-hum-pause #solfegeKeyboardWrap {
   position: absolute;
   inset: 0;
   z-index: -1;
-  border-radius: calc(var(--radius-md) + 5px);
-  background-color: var(--peach-soft);
-  background-color: color-mix(in srgb, var(--peach) 30%, var(--peach-soft));
-  border: 1px solid var(--peach);
-  border: 1px solid color-mix(in srgb, var(--peach) 90%, transparent);
   opacity: 0;
   transition: opacity 320ms ease;
   pointer-events: none;
@@ -10376,11 +9724,6 @@ body.is-hum-pause #solfegeKeyboardWrap {
 
 #viewExercise.answer-ready .degrees-grid::before {
   opacity: 1;
-}
-
-#viewExercise.answer-ready .degree-btn:not(:disabled):not(.btn-correct):not(.btn-wrong) {
-  box-shadow: 0 2.5px 0 var(--peach), var(--shadow-card);
-  box-shadow: 0 2.5px 0 color-mix(in srgb, var(--peach) 75%, var(--tactile-edge)), var(--shadow-card);
 }
 
 body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
@@ -10440,96 +9783,10 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   margin-top: 0.48rem;
 }
 
-.space-builtin-theme-list {
-  gap: 0.38rem;
-}
-
 .custom-theme-slots-list {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-}
-
-.custom-theme-slot-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.54rem 0.72rem;
-  border-radius: var(--radius-md);
-  background-color: var(--surface-warm);
-  border: 1px solid var(--border-soft);
-  transition: border-color 0.16s ease, background-color 0.16s ease;
-}
-
-.custom-theme-slot-card.active {
-  border-color: var(--raccoon-dark);
-  background-color: var(--sage-soft);
-}
-
-.custom-theme-slot-card.is-empty {
-  border-style: dashed;
-  background-color: var(--bg-base);
-}
-
-.custom-theme-slot-main {
-  min-width: 0;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.custom-theme-slot-head {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  flex-wrap: wrap;
-}
-
-.custom-theme-slot-badge {
-  font-size: 0.66rem;
-  font-weight: 800;
-  padding: 0.1rem 0.42rem;
-  border-radius: 999px;
-  background: var(--tint-subtle);
-  color: var(--raccoon-mid);
-}
-
-.custom-theme-slot-card.active .custom-theme-slot-badge {
-  background: var(--sage);
-  color: var(--sage-strong);
-}
-
-/* Aktives eigenes Theme: nur Hinweis – ausgewählt wird in den App-Einstellungen */
-.custom-theme-slot-active {
-  font-size: 0.66rem;
-  font-weight: 800;
-  color: var(--sage-strong);
-  white-space: nowrap;
-}
-
-.custom-theme-slot-name {
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.custom-theme-slot-sub {
-  font-size: 0.72rem;
-  color: var(--raccoon-muted);
-}
-
-.custom-theme-slot-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.34rem;
-  flex-shrink: 0;
-  flex-wrap: wrap;
-  justify-content: flex-end;
 }
 
 .swatch-dot-checker {
@@ -10989,6 +10246,95 @@ body.is-hum-pause #viewExercise.answer-ready .degrees-grid::before {
   font-weight: 800;
   padding: 0.16rem 0.48rem;
   border-radius: 999px;
+}
+
+/* Lesbarkeit im Farb-Editor (eigene Themes): Kontrast je Schriftart */
+.theme-contrast-report:empty {
+  display: none;
+}
+
+.theme-contrast-report {
+  border-radius: var(--radius-md);
+  background: var(--surface-warm);
+  padding: 0.6rem 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.theme-contrast-head {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+}
+
+.theme-contrast-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+}
+
+.theme-contrast-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--raccoon-dark);
+}
+
+.theme-contrast-item::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  align-self: center;
+  background: var(--status-ok);
+}
+
+.theme-contrast-item.is-adjusted::before {
+  background: var(--raccoon-mid);
+}
+
+.theme-contrast-item.is-low::before {
+  background: var(--status-err);
+}
+
+.theme-contrast-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.theme-contrast-ratio {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.theme-contrast-state {
+  flex: 0 0 auto;
+  min-width: 6.5em;
+  text-align: end;
+  font-weight: 600;
+  color: var(--status-ok-text);
+}
+
+.theme-contrast-item.is-adjusted .theme-contrast-state {
+  color: var(--raccoon-mid);
+}
+
+.theme-contrast-item.is-low .theme-contrast-state {
+  color: var(--status-err-text);
+}
+
+.theme-contrast-note {
+  margin: 0.1rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--raccoon-mid);
 }
 
 .cp-live-check {
@@ -12122,14 +11468,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   height: 40px;
 }
 
-.category-type-badge-wrap .node-random-badge {
-  width: 20px;
-  height: 20px;
-  font-size: 0.68rem;
-  top: -3px;
-  inset-inline-end: -3px;
-}
-
 .category-type-body {
   display: flex;
   flex-direction: column;
@@ -12270,69 +11608,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   border-color: var(--lilac);
 }
 
-.category-exam-entry-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  flex: 1 1 auto;
-}
-
-.category-exam-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-md);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background: var(--surface-white);
-  border: 1px solid var(--border-soft);
-  color: var(--raccoon-dark);
-}
-
-/* Prüfungs-Icon in der Akzentfarbe der Kategorie */
-.category-exam-entry-card.accent-peach .category-exam-icon {
-  color: var(--peach-strong);
-  border-color: var(--peach);
-}
-
-.category-exam-entry-card.accent-sage .category-exam-icon {
-  color: var(--sage-strong);
-  border-color: var(--sage);
-}
-
-.category-exam-entry-card.accent-lilac .category-exam-icon {
-  color: var(--lilac-strong, var(--raccoon-dark));
-  border-color: var(--lilac);
-}
-
-.category-exam-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-
-.category-exam-title {
-  font-size: 0.96rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-}
-
-.category-exam-sub {
-  font-size: 0.78rem;
-  line-height: 1.35;
-  color: var(--raccoon-mid);
-}
-
-.category-exam-best {
-  font-size: 0.72rem;
-  font-weight: 800;
-  color: var(--sage-strong);
-  margin-top: 2px;
-}
-
 /* Wiederholungsprüfung fällig (js/exam.js, getDueExamRefreshLevels) */
 .category-exam-refresh {
   align-self: flex-start;
@@ -12346,49 +11621,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--raccoon-dark);
 }
 
-.category-exam-cta {
-  font-size: 0.78rem;
-  font-weight: 800;
-  padding: 6px 11px;
-  border-radius: var(--radius-pill);
-  background: var(--btn-primary-bg);
-  color: var(--btn-primary-fg);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
 /* Prüfungs-Setup (#viewExamSetup) */
-.exam-setup-hero {
-  background: var(--surface-white);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  padding: 14px 16px;
-  box-shadow: var(--shadow-card);
-  margin-bottom: 12px;
-}
-
-.exam-setup-hero-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.exam-setup-hero-title {
-  font-size: 1.05rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-  margin: 0;
-}
-
-.exam-setup-hero-desc {
-  font-size: 0.82rem;
-  line-height: 1.45;
-  color: var(--raccoon-mid);
-  margin: 0;
-}
-
 .exam-config-panel {
   background: var(--surface-white);
   border: 1px solid var(--border-soft);
@@ -12401,12 +11634,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   gap: 10px;
 }
 
-.exam-config-row {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
 .exam-config-label {
   font-size: 0.73rem;
   font-weight: 800;
@@ -12415,109 +11642,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--raccoon-mid);
 }
 
-.exam-group-section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.exam-group-section:last-child {
-  margin-bottom: 0;
-}
-
-.exam-group-header {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 2px 2px 0;
-}
-
-.exam-group-title {
-  margin: 0;
-  font-size: 0.84rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--raccoon-mid);
-}
-
-.exam-group-sub {
-  margin: 0;
-  font-size: 0.76rem;
-  line-height: 1.35;
-  color: var(--raccoon-muted);
-}
-
-.exam-level-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.exam-level-card {
-  background: var(--surface-white);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  padding: 14px 16px;
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.exam-level-card.is-play-exam {
-  border-color: var(--peach);
-}
-
-.exam-level-top {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.exam-level-badges {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 4px;
-}
-
-.exam-level-pill {
-  font-size: 0.69rem;
-  font-weight: 800;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: var(--lilac-soft);
-  color: var(--lilac-strong);
-  border: 1px solid var(--lilac);
-}
-
-.exam-level-pill.is-play-pill {
-  background: var(--peach-soft);
-  color: var(--peach-strong);
-  border-color: var(--peach);
-}
-
 .exam-svg-icon {
   display: inline-block;
   flex-shrink: 0;
   vertical-align: middle;
-}
-
-.exam-best-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.69rem;
-  font-weight: 800;
-  padding: 3px 9px;
-  border-radius: var(--radius-pill);
-  background: var(--sage-soft);
-  color: var(--sage-strong);
-  border: 1px solid var(--sage);
 }
 
 .exam-custom-config {
@@ -12609,29 +11737,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   flex: 0 0 auto;
   margin-top: 1px;
   color: var(--sage-strong);
-}
-
-.exam-level-modes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.exam-mode-chip {
-  font-size: 0.69rem;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: var(--radius-pill);
-  background: var(--surface-warm);
-  color: var(--raccoon-mid);
-  border: 1px solid var(--border-soft);
-}
-
-.exam-level-footer {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 8px;
 }
 
 .exam-start-btn {
@@ -12818,15 +11923,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   background: linear-gradient(180deg, var(--surface-warm) 0%, var(--surface-white) 56%);
 }
 
-.exam-result-hero-heading {
-  margin: 0 0 4px;
-  font-size: 1.42rem;
-  font-weight: 900;
-  color: var(--raccoon-dark);
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-}
-
 .exam-result-emblem {
   width: 54px;
   height: 54px;
@@ -12937,24 +12033,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--raccoon-mid);
 }
 
-.exam-metrics-row {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  width: 100%;
-  margin-top: 4px;
-}
-
-.exam-metric-box {
-  background: var(--surface-warm);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-md);
-  padding: 8px 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
 .exam-metric-val {
   font-size: 0.94rem;
   font-weight: 800;
@@ -12965,31 +12043,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-size: 0.69rem;
   font-weight: 700;
   color: var(--raccoon-mid);
-}
-
-.exam-result-card {
-  background: var(--surface-white);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  padding: 14px 15px;
-  box-shadow: var(--shadow-card);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.exam-section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.exam-section-head h3 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
 }
 
 .exam-breakdown-list {
@@ -13295,31 +12348,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--raccoon-mid);
 }
 
-.exam-history-badge-ico {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: var(--sage-soft);
-  color: var(--sage-strong);
-  border: 1px solid var(--sage);
-  flex-shrink: 0;
-}
-
-.exam-history-badge-ico.is-medal {
-  background: var(--peach-soft);
-  color: var(--peach-strong);
-  border-color: var(--peach);
-}
-
-.exam-history-badge-ico.is-keep {
-  background: var(--lilac-soft);
-  color: var(--lilac-strong);
-  border-color: var(--lilac);
-}
-
 .exam-history-score {
   display: flex;
   flex-direction: column;
@@ -13344,12 +12372,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .exam-history-pct.is-low {
   color: var(--status-err-text);
-}
-
-.exam-history-open-hint {
-  font-size: 0.69rem;
-  font-weight: 700;
-  color: var(--raccoon-mid);
 }
 
 .exam-history-empty {
@@ -13386,15 +12408,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 
 .bars-grid.cols-5 .bar-roman {
   font-size: 0.96rem;
-}
-
-.melody-card-head {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 3px;
-  padding: 0 2px;
 }
 
 .melody-rhythm-chip {
@@ -13537,64 +12550,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   outline-offset: -2px;
 }
 
-.melody-style-card {
-  background: var(--surface-card);
-  border: 1px solid var(--border-soft);
-  border-radius: var(--radius-lg);
-  padding: 12px 14px;
-  margin-bottom: 14px;
-}
-
-.melody-style-card-title {
-  margin: 0 0 6px 0;
-  font-size: 0.84rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-}
-
-.melody-style-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.melody-style-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 2px;
-  padding: 8px 6px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-soft);
-  background: var(--surface-warm);
-  color: var(--raccoon-mid);
-  font-family: inherit;
-  cursor: pointer;
-  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
-}
-
-.melody-style-tab strong {
-  font-size: 0.77rem;
-  font-weight: 800;
-  color: var(--raccoon-dark);
-}
-
-.melody-style-tab span {
-  font-size: 0.65rem;
-  line-height: 1.25;
-}
-
-.melody-style-tab.active {
-  border-color: var(--lilac-strong);
-  background: var(--lilac-soft);
-  color: var(--lilac-strong);
-}
-
-.melody-style-tab.active strong {
-  color: var(--lilac-strong);
-}
-
 /* =====================================================
    NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
    KOMPAKTE MITTEL-ANZEIGE & KLAR MARKIERTE HILFSLINIEN
@@ -13654,16 +12609,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 /* Bei angeschlossenem MIDI-Keyboard und eingeklappter Bildschirm-Klaviatur: viel Platz fürs Doppelsystem */
-#viewExercise.has-midi-kb-collapsed .notation-staff-svg.is-grand-staff {
-  max-height: 310px;
-}
 
 @media (min-width: 640px) {
   .notation-staff-svg.is-grand-staff {
     max-height: 290px;
-  }
-  #viewExercise.has-midi-kb-collapsed .notation-staff-svg.is-grand-staff {
-    max-height: 350px;
   }
 }
 
@@ -13730,11 +12679,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--raccoon-muted);
 }
 
-.notation-queue-strip.is-single-clef {
-  justify-content: flex-end;
-  padding: 0.02rem 0.28rem 0;
-}
-
 .notation-clef-pill {
   display: inline-flex;
   align-items: center;
@@ -13745,12 +12689,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--sage-strong);
   font-weight: 800;
   font-size: 0.65rem;
-}
-
-.notation-ledger-hint {
-  font-size: 0.65rem;
-  color: var(--raccoon-mid);
-  font-weight: 700;
 }
 
 .notation-staff-line {
@@ -14167,32 +13105,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 /* =====================================================
    WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
    ===================================================== */
-.tools-card-list {
-  gap: 0.68rem;
-}
-
-/* Gruppen-Überschriften (Üben & Stimmen · Instrumente · Theorie & Umrechnen) */
-.tools-group-heading {
-  grid-column: 1 / -1;
-  padding-top: 0.15rem;
-}
-
-.tools-group-heading:not(:first-child) {
-  margin-top: 0.55rem;
-}
-
-.tool-card-title-row {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.12rem;
-}
-
-.tool-card-title-row h3 {
-  margin-bottom: 0;
-}
-
 .tool-env-notice {
   font-size: 0.76rem;
   line-height: 1.4;
@@ -14209,7 +13121,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   border-color: var(--peach-strong);
   color: var(--raccoon-dark);
 }
-
 
 /* =====================================================
    METRONOM-ANSICHT (#viewMetronome)
@@ -14327,8 +13238,11 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   margin: 0;
 }
 
+/* Eigener Fokusring statt Browser-Outline: kräftiger Rahmen außerhalb des weichen Halos. :focus statt :focus-visible,
+   weil das Feld nur zum Bearbeiten erscheint und per Skript fokussiert wird */
 .metro-bpm-input:focus {
-  outline: none;
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 3px;
 }
 
 .metro-bpm-unit {
@@ -15164,7 +14078,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 [data-lang="ur"] .opt-btn,
 [data-lang="ur"] .k-filter-pill,
 [data-lang="ur"] .module-chip-btn,
-[data-lang="ur"] .nav-btn-label,
 [data-lang="ur"] .dock-action-btn,
 [data-lang="ur"] .stage-sub,
 [data-lang="ar"] .brand-name,
@@ -15172,7 +14085,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 [data-lang="ar"] .opt-btn,
 [data-lang="ar"] .k-filter-pill,
 [data-lang="ar"] .module-chip-btn,
-[data-lang="ar"] .nav-btn-label,
 [data-lang="ar"] .dock-action-btn,
 [data-lang="ar"] .stage-sub {
   line-height: 1.42;
@@ -15223,7 +14135,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   unicode-bidi: isolate;
 }
 
-[dir="rtl"] .bars-grid .bar-sub,
 [dir="rtl"] .bars-grid .bar-label,
 [dir="rtl"] .metro-beat-state-lbl {
   unicode-bidi: plaintext;
@@ -15232,26 +14143,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 /* =====================================================
    ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
    ===================================================== */
-.settings-reset-section {
-  padding-top: 0.2rem;
-  border-top: 1px solid var(--border-soft);
-}
-
-.settings-reset-btn {
-  width: 100%;
-  justify-content: center;
-}
-
-.settings-reset-btn.is-cancel-mode {
-  color: var(--btn-primary-fg);
-  border-color: transparent;
-}
-@media (hover: hover) {
-  .settings-reset-btn.is-cancel-mode:hover {
-    color: var(--btn-primary-fg);
-    border-color: transparent;
-  }
-}
 
 .settings-reset-confirm {
   margin-top: 0.85rem;
@@ -15283,16 +14174,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--status-err-text) !important;
   font-weight: 700;
   margin-top: 0.42rem;
-}
-
-.settings-about-section {
-  padding-top: 0.2rem;
-  border-top: 1px solid var(--border-soft);
-}
-
-.settings-about-btn {
-  width: 100%;
-  justify-content: center;
 }
 
 .about-hero {
@@ -15708,7 +14589,9 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 .legal-doc td {
   padding: 0.4rem 0.45rem;
   border: 1px solid var(--border-soft);
+  border-block-color: var(--border-soft);
   border-block-color: color-mix(in srgb, var(--raccoon-dark) 13%, transparent);
+  border-inline-color: var(--border-soft);
   border-inline-color: color-mix(in srgb, var(--raccoon-dark) 7.5%, transparent);
   text-align: start;
   vertical-align: top;
@@ -16198,24 +15081,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 #viewExercise.fit-1 .notation-staff-svg {
   max-height: 116px;
 }
-#viewExercise.fit-1 .notation-staff-svg.is-grand-staff {
-  max-height: 210px;
-}
 #viewExercise.fit-1 .piano-keyboard {
   height: 146px;
 }
-#viewExercise.fit-1 .solfege-keyboard-wrap,
-#viewExercise.fit-2 .solfege-keyboard-wrap,
-#viewExercise.fit-3 .solfege-keyboard-wrap {
-  padding: 0.1rem 0 0.06rem 0;
-}
 #viewExercise.fit-1 .melody-rhythm-picker,
-#viewExercise.fit-2 .melody-rhythm-picker,
-#viewExercise.fit-3 .melody-rhythm-picker {
-  padding: 4px 8px;
-  margin-bottom: 2px;
-  gap: 4px;
-}
 #viewExercise.fit-1 .rhythm-tap-wrap,
 #viewExercise.fit-2 .rhythm-tap-wrap,
 #viewExercise.fit-3 .rhythm-tap-wrap {
@@ -16290,9 +15159,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 #viewExercise.fit-2 .notation-staff-svg {
   max-height: 100px;
 }
-#viewExercise.fit-2 .notation-staff-svg.is-grand-staff {
-  max-height: 180px;
-}
 #viewExercise.fit-2 .piano-keyboard {
   height: 128px;
 }
@@ -16354,9 +15220,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 #viewExercise.fit-3 .notation-staff-svg {
   max-height: 88px;
 }
-#viewExercise.fit-3 .notation-staff-svg.is-grand-staff {
-  max-height: 156px;
-}
 #viewExercise.fit-3 .piano-keyboard {
   height: 112px;
 }
@@ -16405,9 +15268,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 #viewExercise.fit-3.fit-4 .notation-staff-svg {
   max-height: 74px;
-}
-#viewExercise.fit-3.fit-4 .notation-staff-svg.is-grand-staff {
-  max-height: 120px;
 }
 #viewExercise.fit-3.fit-4 .melody-staff-svg {
   max-height: 64px;
@@ -16882,51 +15742,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 0.5rem;
 }
-.tuner-select-field {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-width: 0;
-}
-.tuner-select-field.hidden {
-  display: none;
-}
-.tuner-select-label {
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--raccoon-muted);
-}
-.tuner-select-field::after {
-  content: "▾";
-  position: absolute;
-  inset-inline-end: 0.7rem;
-  bottom: 0.52rem;
-  font-size: 0.8rem;
-  color: var(--raccoon-mid);
-  pointer-events: none;
-}
-.tuner-select {
-  appearance: none;
-  -webkit-appearance: none;
-  width: 100%;
-  min-width: 0;
-  padding: 0.5rem 1.8rem 0.5rem 0.7rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-soft);
-  background: var(--surface-white);
-  color: var(--raccoon-dark);
-  font-size: 0.82rem;
-  font-weight: 700;
-  text-overflow: ellipsis;
-  cursor: pointer;
-}
-[dir="rtl"] .tuner-select {
-  padding: 0.5rem 0.7rem 0.5rem 1.8rem;
-}
-
 .tuner-mode-toggle {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -17151,22 +15966,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 #viewTuner .tuner-ctx-btn {
   min-width: max-content;
-}
-/* Beschriftung der Auswahllisten nur für Screenreader – die Listen sprechen für sich */
-#viewTuner .tuner-select-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-}
-#viewTuner .tuner-select-field::after {
-  bottom: 0.48rem;
-}
-#viewTuner .tuner-select {
-  padding-top: 0.44rem;
-  padding-bottom: 0.44rem;
 }
 #viewTuner .tuner-mode-btn {
   padding: 0.42rem;
@@ -19844,12 +18643,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   margin-bottom: 2px;
 }
 
-.nns-extras-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--raccoon-mid);
-}
-
 /* Kapodaster-Übersetzer für Gitarre */
 .nns-capo-card {
   position: relative;
@@ -21406,7 +20199,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   .coach-text { font-size: 0.71rem; line-height: 1.24; }
   .coach-btn { padding: 0.26rem 0.56rem; font-size: 0.71rem; }
   .lupe-track { height: 28px; }
-  #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided > .sing-trace-canvas { height: 34px; min-height: 28px; }
   .scaffold-bar { margin-top: 0.14rem; padding: 0.24rem 0.42rem; }
 }
 
@@ -21834,7 +20626,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
     transition: none;
   }
 }
-
 
 /* =========================================================================
    NOTATION: SYMBOLE, SPIELANWEISUNGEN & ABLAUF (Übung + Wissensmodul)
@@ -22586,13 +21377,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
    Meilensteine (lokal, optional & unaufdringlich im Konto) + Bonus-Themes
    ========================================================================= */
 
-.account-hero-top-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.42rem;
-}
-
 .account-title-badge {
   display: inline-flex;
   align-items: center;
@@ -22608,37 +21392,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   border: 1px solid color-mix(in srgb, var(--lilac-strong) 22%, transparent);
 }
 
-.ach-card-head {
-  align-items: flex-start;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.ach-title-row {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-.ach-count-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.14rem 0.54rem;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  background: var(--sage-soft);
-  color: var(--sage-strong);
-  border: 1px solid var(--sage);
-  border: 1px solid color-mix(in srgb, var(--sage-strong) 24%, transparent);
-}
-
-.ach-toggle-group {
-  flex-shrink: 0;
-  min-width: 112px;
-}
-
 .ach-hidden-note {
   margin: 0.15rem 0 0;
   font-size: 0.84rem;
@@ -22652,80 +21405,10 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   gap: 0.78rem;
 }
 
-.ach-summary-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 0.62rem;
-  padding: 0.75rem 0.88rem;
-  border-radius: var(--radius-md);
-  background: var(--surface-warm);
-  border: 1px solid var(--border-soft);
-}
-
-.ach-overall-bar {
-  height: 7px;
-  border-radius: 999px;
-  background: var(--tint-subtle);
-  overflow: hidden;
-}
-
-.ach-overall-fill {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: var(--sage-strong);
-  transition: width 0.35s ease;
-}
-
-.ach-bonus-row {
-  display: flex;
-  flex-direction: column;
-  gap: 0.38rem;
-}
-
 .ach-bonus-label {
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--raccoon-mid);
-}
-
-.ach-bonus-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.42rem;
-}
-
-.ach-bonus-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.26rem 0.62rem;
-  border-radius: 999px;
-  font-size: 0.76rem;
-  color: var(--raccoon-mid);
-  background: var(--surface-white);
-  border: 1px solid var(--border-soft);
-}
-
-.ach-bonus-pill .ach-bonus-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--raccoon-muted);
-  opacity: 0.55;
-  flex-shrink: 0;
-}
-
-.ach-bonus-pill.is-unlocked {
-  background: var(--sage-soft);
-  color: var(--sage-strong);
-  border-color: var(--sage);
-  border-color: color-mix(in srgb, var(--sage-strong) 28%, transparent);
-}
-
-.ach-bonus-pill.is-unlocked .ach-bonus-dot {
-  background: var(--sage-strong);
-  opacity: 1;
 }
 
 .ach-nextup-block {
@@ -22791,55 +21474,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.ach-details {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-soft);
-  background: var(--surface-white);
-  overflow: hidden;
-}
-
-.ach-details-summary {
-  list-style: none;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.68rem 0.9rem;
-  font-size: 0.87rem;
-  font-weight: 700;
-  color: var(--raccoon-dark);
-  user-select: none;
-}
-
-.ach-details-summary::-webkit-details-marker {
-  display: none;
-}
-
-@media (hover: hover) {
-  .ach-details-summary:hover {
-    background: var(--surface-warm);
-  }
-}
-
-.ach-details-chevron {
-  font-size: 0.95rem;
-  color: var(--raccoon-mid);
-  transition: transform 0.2s ease;
-}
-
-.ach-details[open] .ach-details-chevron {
-  transform: rotate(180deg);
-}
-
-.ach-details-content {
-  padding: 0.25rem 0.85rem 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.72rem;
-  border-top: 1px solid var(--border-soft);
 }
 
 .ach-filter-bar {
@@ -23100,10 +21734,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
    ===================================================== */
 :root[data-theme="mitternacht"] body {
   background-color: var(--bg-base);
-  background-image:
-    radial-gradient(ellipse 78% 42% at 78% -4%, rgba(244, 190, 94, 0.17) 0%, rgba(244, 190, 94, 0) 64%),
-    radial-gradient(ellipse 84% 52% at 16% 18%, rgba(64, 126, 235, 0.20) 0%, rgba(64, 126, 235, 0) 66%),
-    radial-gradient(ellipse 76% 44% at 50% 106%, rgba(88, 220, 208, 0.12) 0%, rgba(88, 220, 208, 0) 68%);
 }
 
 :root[data-theme="mitternacht"] .brand-name {
@@ -24243,7 +22873,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 /* Analog-Studio: Studio-Fader-Akzent für Regler */
-:root[data-theme="analogstudio"] :is(#settingsBackdrop .settings-slider-row, #mixerBackdrop, #viewExercise .drone-mix-control, .master-vol-popover, .tempo-control-row, .rw-tempo) input[type="range"] {
+:root[data-theme="analogstudio"] :is(#settingsBackdrop .settings-slider-row, #mixerBackdrop, #viewExercise .drone-mix-control, .tempo-control-row, .rw-tempo) input[type="range"] {
   accent-color: var(--studio-signal);
 }
 
@@ -25149,12 +23779,6 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   color: var(--sage-strong);
 }
 
-/* Kurzes MIDI-Aufleuchten auf der Bildschirm-Klaviatur */
-.piano-white-key.midi-key-hit,
-.piano-black-key.midi-key-hit {
-  box-shadow: inset 0 0 0 2.5px var(--lilac-strong);
-}
-
 /* Phase-2: MIDI-Spiel-Pad im Bottom-Dock (#midiPlayPadWrap) */
 .midi-play-pad-wrap {
   width: 100%;
@@ -25552,27 +24176,6 @@ html.is-pinch-zoomed .view-container {
 /* ==========================================
    HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
    ========================================== */
-.account-mix-share {
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-soft);
-  background-color: var(--surface-white);
-  color: var(--raccoon-mid);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-@media (hover: hover) {
-  .account-mix-share:hover {
-    border-color: var(--sage-strong);
-    color: var(--raccoon-dark);
-    background-color: var(--sage);
-  }
-}
 
 .homework-modal-dialog {
   max-width: 440px;
@@ -26302,13 +24905,6 @@ html.is-pinch-zoomed .view-container {
     grid-template-columns: 1fr;
   }
 
-  /* Werkzeuge: 2-Spalten-Raster statt endlos breiter Streifen */
-  .tools-card-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.72rem;
-  }
-
   /* Kategorie-Übungen: 3 Spalten */
   .subpage-nodes-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -26373,12 +24969,6 @@ html.is-pinch-zoomed .view-container {
     max-width: 640px;
   }
 
-  #settingsBackdrop .theme-preview-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.45rem;
-  }
-
   /* Auf größeren Fenstern dürfen Antwortkacheln sanft etwas komfortabler sein */
   @media (min-height: 680px) {
     #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .degrees-grid .degree-btn {
@@ -26403,23 +24993,8 @@ html.is-pinch-zoomed .view-container {
     padding: 0.48rem 0.34rem;
   }
 
-  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) {
-    min-height: 156px;
-    max-width: 480px;
-    padding: 1.15rem 1.45rem;
-    gap: 0.24rem;
-  }
-
   #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-sub {
     font-size: 0.68rem;
-  }
-
-  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-main {
-    font-size: 1.9rem;
-  }
-
-  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
-    font-size: 0.88rem;
   }
 
   #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .input-prompt {
@@ -26445,11 +25020,6 @@ html.is-pinch-zoomed .view-container {
 }
 
 /* Breite Tablets & Desktops im Querformat (z. B. iPad 1024×768+, Laptop 1280×720+) */
-@media (orientation: landscape) and (min-width: 760px) {
-  .ref-hub-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
 
 /* Startseite im Querformat (ab 600 px), auf Tablets & im Web (ab 720 px):
    8 Kernkategorien als 2 farblich geschlossene 4er-Reihen –
@@ -27183,6 +25753,59 @@ html.is-pinch-zoomed .view-container {
     }
   }
 
+  /* Ohne Container Queries (Safari 15.4–15.x): wie @container exstage (max-height: 300px). #viewWarmup hat keine
+     .fit-Stufen; die Bühne ist hier etwa Fensterhöhe − 95 px, daher dieselbe Grenze über die Fensterhöhe. */
+  @media (max-height: 395px) {
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-card {
+      gap: 0.18rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.8;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-legend-hint {
+      display: none;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-legend-chip {
+      font-size: 0.64rem;
+      padding: 0.12rem 0.38rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-siren-svg {
+      max-height: 54px;
+    }
+    :where(:root.no-container-queries) #viewWarmup #warmupStageCard > .stage-mascot {
+      --stage-sticker-edge-w: 1.5px;
+      --stage-sticker-shadow-y: 1.8px;
+      --stage-sticker-shadow-blur: 2.2px;
+      width: 44px;
+      height: 44px;
+      top: 0.24rem;
+      inset-inline-start: 0.34rem;
+    }
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
+      padding-inline: 3rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-step-title {
+      font-size: 0.86rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-syllable-main {
+      font-size: 1.18rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-pattern-degrees,
+    :where(:root.no-container-queries) #viewWarmup .warmup-key-pill {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.46rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-hint {
+      font-size: 0.68rem;
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
   @container exstage (max-height: 236px) {
     #viewWarmup #warmupStageCard > .stage-mascot,
     #viewWarmup .warmup-stage-card .stage-sub {
@@ -27199,6 +25822,28 @@ html.is-pinch-zoomed .view-container {
       max-height: 44px;
     }
     #viewWarmup .warmup-stage-hint {
+      -webkit-line-clamp: 2;
+    }
+  }
+
+  /* Ohne Container Queries (Safari 15.4–15.x): wie @container exstage (max-height: 236px). #viewWarmup hat keine
+     .fit-Stufen; die Bühne ist hier etwa Fensterhöhe − 95 px, daher dieselbe Grenze über die Fensterhöhe. */
+  @media (max-height: 331px) {
+    :where(:root.no-container-queries) #viewWarmup #warmupStageCard > .stage-mascot,
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-card .stage-sub {
+      display: none;
+    }
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title,
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-syllable-main {
+      padding-inline: 0;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.66;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-siren-svg {
+      max-height: 44px;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-hint {
       -webkit-line-clamp: 2;
     }
   }
@@ -27672,11 +26317,6 @@ html.is-pinch-zoomed .view-container {
     font-size: 0.68rem !important;
   }
 
-  #viewExercise.fit-3.fit-4 .midi-pad-status {
-    font-size: 0.68rem;
-    line-height: 1.15;
-  }
-
   #viewExercise.fit-3.fit-4 .dock-action-btn,
   #viewExercise.fit-3.fit-4 .dock-icon-btn {
     height: 36px;
@@ -27831,14 +26471,6 @@ html.is-pinch-zoomed .view-container {
 .explorer-exam-banner {
   background-color: var(--sage-soft);
   border-color: var(--sage-strong);
-}
-
-.explorer-exam-note {
-  margin: 0;
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--raccoon-dark);
-  line-height: 1.38;
 }
 
 /* Eltern-PIN-Modal „CLEAN“ (#explorerPinBackdrop): angeglichen an Einstellungen, Mixer & Konto-Blatt */
@@ -28240,11 +26872,6 @@ html.is-pinch-zoomed .view-container {
 /* ==========================================
    INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
    ========================================== */
-.settings-sub-hint {
-  margin-top: -0.1rem;
-  margin-bottom: 0.42rem;
-}
-
 .degree-btn.has-interval-help {
   padding-bottom: 0.32rem;
 }
@@ -30736,13 +29363,11 @@ button.account-row:focus-visible {
 
 .account-row-action,
 .account-row-add,
-.account-row-switch,
 .account-row-link {
   min-height: 56px;
 }
 
 .account-row-action > .account-row-title,
-.account-row-switch > .account-row-title,
 .account-row-link > .account-row-title {
   flex: 1;
   min-width: 0;
@@ -30750,10 +29375,6 @@ button.account-row:focus-visible {
 
 .account-row-add .account-row-title {
   color: var(--sage-strong);
-}
-
-.account-row-switch .account-row-title {
-  font-size: 0.9rem;
 }
 
 .account-row-action.is-danger .account-row-title {
@@ -31821,10 +30442,6 @@ button.account-row:focus-visible {
   background: var(--tint-subtle-soft);
 }
 
-#viewSpace .account-privacy-note {
-  margin: 0;
-}
-
 #viewSpace .account-storage-hint,
 #viewSpace .account-status-msg {
   margin: 0;
@@ -32063,6 +30680,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover {
+    background: var(--sage);
     background: color-mix(in srgb, var(--sage-soft) 72%, var(--sage) 28%);
   }
 }
@@ -32088,6 +30706,7 @@ button.account-row:focus-visible {
   width: 18px;
   height: 18px;
   border-radius: 50%;
+  background: var(--sage);
   background: color-mix(in srgb, var(--sage-strong) 14%, transparent);
   color: currentColor;
   display: inline-grid;
@@ -32104,6 +30723,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #accountSheetBackdrop .multi-selected-tag:not(.is-fixed):hover .multi-selected-remove {
+    background: var(--sage);
     background: color-mix(in srgb, var(--sage-strong) 24%, transparent);
   }
 }
@@ -32375,6 +30995,7 @@ button.account-row:focus-visible {
 @media (hover: hover) {
   #settingsBackdrop .settings-row-btn:not(:disabled):hover,
   #settingsBackdrop .settings-switch-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
   }
 }
@@ -32701,6 +31322,7 @@ button.account-row:focus-visible {
 #settingsBackdrop .theme-preview-item.settings-theme-card.active,
 #settingsBackdrop .theme-preview-item.settings-theme-card.is-bonus-theme.active[data-theme-choice] {
   background: var(--sage-soft);
+  border-color: var(--sage-strong);
   border-color: color-mix(in srgb, var(--sage-strong) 40%, transparent);
 }
 
@@ -32909,7 +31531,6 @@ button.account-row:focus-visible {
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .cat-sec-head {
   display: flex;
-  align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
   margin: 0 0 0.55rem;
@@ -33011,6 +31632,7 @@ button.account-row:focus-visible {
   :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-card:hover,
   :is(#viewCategory, #viewPaths, #viewPathDetail) .subpage-node-btn:hover,
   :is(#viewCategory, #viewPaths, #viewPathDetail) .category-footer-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
     transform: none;
     box-shadow: none;
@@ -33135,15 +31757,6 @@ button.account-row:focus-visible {
   opacity: 0.85;
 }
 
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle.has-random-badge .node-random-badge,
-:is(#viewCategory, #viewPaths, #viewPathDetail) .node-circle:has(.node-random-badge) .node-random-badge {
-  width: 16px;
-  height: 16px;
-  font-size: 0.62rem;
-  top: -4px;
-  inset-inline-end: -4px;
-}
-
 /* Textkörper (Titel + Beschreibung + ruhige Meta-Zeile ohne Pillen-Kasten) */
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-body,
 :is(#viewCategory, #viewPaths, #viewPathDetail) .node-row-body {
@@ -33185,14 +31798,6 @@ button.account-row:focus-visible {
   line-height: 1.1;
   text-align: center;
   white-space: normal;
-}
-
-:is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-title .title-paren-sub {
-  display: inline;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--raccoon-mid);
-  margin-inline-start: 0.25rem;
 }
 
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-type-desc,
@@ -35350,8 +33955,7 @@ button.account-row:focus-visible {
   box-shadow: none;
 }
 
-#viewTuner .tuner-dropdown-host .multi-dropdown-trigger,
-#viewTuner .tuner-select {
+#viewTuner .tuner-dropdown-host .multi-dropdown-trigger {
   background: var(--bg-base);
   border: 0;
   border-radius: var(--radius-md);
@@ -37750,6 +36354,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #viewExamSetup .exam-level-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
   }
 }
@@ -38260,6 +36865,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #accountSheetBackdrop .exam-history-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
     border-color: var(--border-soft);
     transform: none;
@@ -38665,6 +37271,7 @@ button.account-row:focus-visible {
 
 @media (hover: hover) {
   #accountSheetBackdrop .practice-day-row:hover {
+    background: var(--surface-warm);
     background: color-mix(in srgb, var(--surface-warm) 55%, transparent);
   }
 }
@@ -39615,18 +38222,20 @@ button.account-row:focus-visible {
   :where(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .coach-close-btn, .coach-btn, .scaffold-chip-btn, .lupe-speed-btn, .module-chip-btn,
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
-    .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
+    .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle) {
+    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle,
+    .metro-step-btn, .metro-mini-btn, .metro-profile-icon-btn, .reminder-time-step-btn, .tuner-string-chip) {
     position: relative;
   }
 
   :is(.icon-btn, .back-btn, .modal-close-btn, .ex-tutorial-close, .ex-tutorial-btn, .coach-close-btn, .coach-btn, .scaffold-chip-btn, .lupe-speed-btn, .module-chip-btn,
     .tonic-btn, .exercise-demo-btn, .listen-only-btn, .answer-sound-btn, .sing-along-action, .melody-rhythm-btn, .midi-pad-conn,
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
-    .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .account-mix-share, .account-mix-del, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
+    .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle)::before {
+    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle,
+    .metro-step-btn, .metro-mini-btn, .metro-profile-icon-btn, .reminder-time-step-btn, .tuner-string-chip)::before {
     content: "";
     position: absolute;
     top: 50%;

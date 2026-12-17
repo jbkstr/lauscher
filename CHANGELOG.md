@@ -7,10 +7,20 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 **Added**
 - Optional vibration in the Android and iOS apps gives one light pulse for a correct answer and two for a mistake. MIDI input and blind exams stay silent.
 
+**Improved**
+- Custom themes keep text readable automatically. Secondary, status and accent text that would be too faint on your colors is darkened or lightened just enough, while fills keep the colors you picked. Button text now picks black or white by real contrast, and the color designer shows how readable your main, secondary and status text is.
+- The "cancel exam" prompt is announced by screen readers, moves keyboard focus to "Continue exam" and returns it when closed. Escape closes it. Tutorial steps now read only the new text instead of the whole card.
+- Keyboard and screen reader support for exercise option pills, tabs and filters: pills announce whether their panel is open and Escape closes it, tabs in Knowledge, Fretboard, Keyboard and Mixer switch with the arrow keys, and filters and toggles announce the current choice. Individual beats and notes in rhythm and melody dictation can be replayed with Enter or Space.
+- A leaner stylesheet: about 1,500 lines of unused styles were removed, so the app has less to load on phones. Nothing changes visually.
+- Keyboard focus is clearly visible in the metronome's BPM field, and the small −/+ buttons in the metronome, tuner and reminder settings are easier to hit on touch screens.
+- Screen readers no longer list the category cards on the home screen as separate headings; each card is announced as one button with its title and description.
+
 **Changed**
 - The tuner no longer vibrates when a note is in tune.
 
 **Fixed**
+- The iOS app now plays sound when the silent switch is on, also on iOS 15 and 16.
+- With distance help switched on, the mini keyboard or fretboard on the exercise stage no longer overflows in flat landscape windows after the stage changes state. On browsers without container queries (Safari 15.4–15.x), the warm-up stage now compacts in landscape instead of overflowing.
 - The interval reading question now fits on narrow phone screens without being cut off.
 
 ## 0.49.0-beta (Build 67) – 2026-12-16

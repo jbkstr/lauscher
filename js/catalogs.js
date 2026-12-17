@@ -449,7 +449,6 @@ const CUSTOM_THEME_MANAGED_CSS_VARS = [
   "--border-soft", "--border-strong", "--tint-subtle", "--tint-subtle-soft",
   "--btn-primary-bg", "--btn-primary-fg", "--on-strong-accent", "--on-error-accent",
   "--mute-bg", "--mute-border", "--dot-idle-bg",
-  "--piano-key-inactive-bg", "--piano-key-inactive-border", "--piano-key-inactive-text",
   "--piano-white-active-bg", "--piano-white-active-ink",
   "--piano-black-bg-top", "--piano-black-bg-bottom", "--piano-black-border",
   "--piano-black-out-bg", "--piano-black-out-border", "--piano-black-solfege-bg", "--piano-black-solfege-ink",
@@ -692,6 +691,79 @@ function relativeLuminance(rgb) {
   return 0.2126 * lin(rgb.r) + 0.7152 * lin(rgb.g) + 0.0722 * lin(rgb.b);
 }
 
+// ── Kontrastschutz für eigene Themes (WCAG 2.x) ──────────────────────────────
+// Gewählte Farben bleiben als Fläche & Icon unverändert. Nur die abgeleiteten Schrift-Tokens
+// werden so weit Richtung Schwarz bzw. Weiß verschoben, bis sie auf allen Untergründen lesbar sind.
+const CUSTOM_THEME_DARK_INK = "#1B1E24";
+const CUSTOM_THEME_MIN_TEXT_CONTRAST = 4.5;
+// Kleiner Puffer beim Nachschieben, damit Rundung & andere Prüfwerkzeuge nicht knapp darunter landen
+const CUSTOM_THEME_CONTRAST_MARGIN = 0.05;
+
+function toContrastRgba(color) {
+  if (color && typeof color === "object") return color;
+  return parseCssColorToRgba(color, "#000000");
+}
+
+// Deckende Farbe: fg über (deckendem) bg; ohne bg über Weiß
+function compositeRgbaOver(fg, bg) {
+  const top = toContrastRgba(fg);
+  const base = bg ? toContrastRgba(bg) : { r: 255, g: 255, b: 255, a: 1 };
+  const solidBase = clampAlpha(base.a) >= 0.995 ? base : compositeRgbaOver(base, null);
+  const a = clampAlpha(top.a);
+  return {
+    r: Math.round(top.r * a + solidBase.r * (1 - a)),
+    g: Math.round(top.g * a + solidBase.g * (1 - a)),
+    b: Math.round(top.b * a + solidBase.b * (1 - a)),
+    a: 1
+  };
+}
+
+function contrastRatio(fg, bg) {
+  const solidBg = compositeRgbaOver(bg, null);
+  const solidFg = compositeRgbaOver(fg, solidBg);
+  const l1 = relativeLuminance(solidFg) + 0.05;
+  const l2 = relativeLuminance(solidBg) + 0.05;
+  return Math.max(l1, l2) / Math.min(l1, l2);
+}
+
+function minContrastOn(fg, bgs) {
+  const list = Array.isArray(bgs) && bgs.length ? bgs : [null];
+  return Math.min(...list.map(bg => contrastRatio(fg, bg)));
+}
+
+// Weiß oder dunkle Tinte – je nachdem, was auf der Fläche mehr Kontrast hat. Auf mittleren
+// Tönen, wo beides unter 4,5:1 bleibt, reines Schwarz (Weiß oder Schwarz erreicht immer ≥ 4,58:1).
+function pickReadableInk(bg, darkInk = CUSTOM_THEME_DARK_INK) {
+  const onWhite = contrastRatio("#FFFFFF", bg);
+  const onDark = contrastRatio(darkInk, bg);
+  if (Math.max(onWhite, onDark) >= CUSTOM_THEME_MIN_TEXT_CONTRAST) return onWhite >= onDark ? "#FFFFFF" : darkInk;
+  return onWhite >= contrastRatio("#000000", bg) ? "#FFFFFF" : "#000000";
+}
+
+// Schrift so wenig wie möglich Richtung Schwarz/Weiß verschieben, bis sie auf allen
+// Untergründen minRatio erreicht. Gibt { rgba, adjusted } zurück; unverändert bleibt auch die Deckkraft.
+function ensureReadableOn(fg, bgs, minRatio = CUSTOM_THEME_MIN_TEXT_CONTRAST) {
+  const src = toContrastRgba(fg);
+  const list = (Array.isArray(bgs) && bgs.length ? bgs : [null]).map(bg => compositeRgbaOver(bg, null));
+  if (minContrastOn(src, list) >= minRatio) return { rgba: src, adjusted: false };
+  const base = compositeRgbaOver(src, list[0]);
+  const black = { r: 0, g: 0, b: 0, a: 1 };
+  const white = { r: 255, g: 255, b: 255, a: 1 };
+  const target = minContrastOn(black, list) >= minContrastOn(white, list) ? black : white;
+  const goal = minRatio + CUSTOM_THEME_CONTRAST_MARGIN;
+  if (minContrastOn(target, list) < goal) return { rgba: target, adjusted: true };
+  // Kleinste Mischung mit Schwarz/Weiß suchen, die das Ziel erreicht (hi erfüllt es immer)
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < 18; i++) {
+    const mid = (lo + hi) / 2;
+    if (minContrastOn(mixRgba(target, base, mid), list) >= goal) hi = mid;
+    else lo = mid;
+  }
+  const out = mixRgba(target, base, hi);
+  return { rgba: { r: out.r, g: out.g, b: out.b, a: 1 }, adjusted: true };
+}
+
 function sanitizeCustomThemeColors(rawColors) {
   const base = CUSTOM_THEME_TEMPLATES["waldlichtung-light"];
   const out = {};
@@ -719,10 +791,60 @@ function buildDerivedCustomThemeVars(rawColors) {
   const wrongBgRgba = mixRgba(c.statusErr, c.surfaceWhite, isDark ? 0.32 : 0.25);
   const dotIdleRgba = mixRgba(c.raccoonMid, c.surfaceWarm, 0.36);
 
-  const primaryLum = relativeLuminance(c.raccoonDark);
-  const iconInkRgba = isDark
+  const iconInkBaseRgba = isDark
     ? mixRgba({ r: 255, g: 255, b: 255, a: 1 }, c.raccoonDark, 0.22)
     : mixRgba({ r: 0, g: 0, b: 0, a: 1 }, c.raccoonDark, 0.28);
+
+  // Kontrastschutz: deckende Untergründe, auf denen die Schrift-Tokens stehen
+  const bgSolid = compositeRgbaOver(c.bgBase, null);
+  const surfaceSolid = compositeRgbaOver(c.surfaceWhite, bgSolid);
+  const warmSolid = compositeRgbaOver(c.surfaceWarm, bgSolid);
+  const textSurfaces = [surfaceSolid, warmSolid, bgSolid];
+  const withTint = (rgba) => [...textSurfaces, mixRgba(compositeRgbaOver(rgba, surfaceSolid), surfaceSolid, 0.14)];
+  const readable = (rgba, original, bgs) => {
+    const res = ensureReadableOn(rgba, bgs);
+    return {
+      css: res.adjusted ? rgbaToCssString(res.rgba) : (original || rgbaToCssString(rgba)),
+      rgba: res.rgba,
+      adjusted: res.adjusted
+    };
+  };
+  const accentSurfaces = (fill, soft) => [compositeRgbaOver(fill, surfaceSolid), compositeRgbaOver(soft, surfaceSolid), surfaceSolid, bgSolid];
+
+  const secondaryText = readable(c.raccoonMid, colors.raccoonMid, textSurfaces);
+  const mutedText = readable(mutedRgba, null, textSurfaces);
+  const statusOkText = readable(c.statusOk, colors.statusOk, withTint(c.statusOk));
+  const statusWarnText = readable(c.statusWarn, colors.statusWarn, withTint(c.statusWarn));
+  const statusErrText = readable(c.statusErr, colors.statusErr, withTint(c.statusErr));
+  const sageText = readable(c.sageStrong, colors.sageStrong, accentSurfaces(c.sage, sageSoftRgba));
+  const peachText = readable(c.peachStrong, colors.peachStrong, accentSurfaces(c.peach, peachSoftRgba));
+  const lilacText = readable(c.lilacStrong, colors.lilacStrong, accentSurfaces(c.lilac, lilacSoftRgba));
+  // --icon-ink trägt auch Badge-Schrift auf den Pastellflächen
+  const iconInk = readable(iconInkBaseRgba, null, [c.sage, c.peach, c.lilac].map(f => compositeRgbaOver(f, surfaceSolid)));
+  const wrongBgSolid = compositeRgbaOver(wrongBgRgba, surfaceSolid);
+  const wrongInk = isDark
+    ? readable(parseCssColorToRgba("#FFE2E2"), "#FFE2E2", [wrongBgSolid])
+    : readable(c.raccoonDark, colors.raccoonDark, [wrongBgSolid]);
+  const statusErrTextSolid = compositeRgbaOver(statusErrText.rgba, surfaceSolid);
+
+  const contrastReport = {
+    mainText: {
+      ratio: minContrastOn(c.raccoonDark, textSurfaces),
+      adjusted: false
+    },
+    secondaryText: {
+      ratio: Math.min(minContrastOn(secondaryText.rgba, textSurfaces), minContrastOn(mutedText.rgba, textSurfaces)),
+      adjusted: secondaryText.adjusted || mutedText.adjusted
+    },
+    statusText: {
+      ratio: Math.min(
+        minContrastOn(statusOkText.rgba, textSurfaces),
+        minContrastOn(statusWarnText.rgba, textSurfaces),
+        minContrastOn(statusErrText.rgba, textSurfaces)
+      ),
+      adjusted: statusOkText.adjusted || statusWarnText.adjusted || statusErrText.adjusted
+    }
+  };
 
   const cssVars = {
     "--bg-base": colors.bgBase,
@@ -733,33 +855,31 @@ function buildDerivedCustomThemeVars(rawColors) {
     "--surface-hover": colors.surfaceHover,
     "--sage": colors.sage,
     "--sage-soft": rgbaToCssString(sageSoftRgba),
-    "--sage-strong": colors.sageStrong,
+    "--sage-strong": sageText.css,
     "--peach": colors.peach,
     "--peach-soft": rgbaToCssString(peachSoftRgba),
-    "--peach-strong": colors.peachStrong,
+    "--peach-strong": peachText.css,
     "--lilac": colors.lilac,
     "--lilac-soft": rgbaToCssString(lilacSoftRgba),
-    "--lilac-strong": colors.lilacStrong,
-    "--icon-ink": rgbaToCssString(iconInkRgba),
+    "--lilac-strong": lilacText.css,
+    "--icon-ink": iconInk.css,
     "--raccoon-dark": colors.raccoonDark,
-    "--raccoon-mid": colors.raccoonMid,
-    "--raccoon-muted": rgbaToCssString(mutedRgba),
-    "--text-muted": rgbaToCssString(mutedRgba),
+    "--raccoon-mid": secondaryText.css,
+    "--raccoon-muted": mutedText.css,
+    "--text-muted": mutedText.css,
     "--border-soft": `rgba(${c.borderStrong.r}, ${c.borderStrong.g}, ${c.borderStrong.b}, ${clampAlpha(c.borderStrong.a * 0.52)})`,
     "--border-strong": colors.borderStrong,
     "--tint-subtle": `rgba(${c.raccoonDark.r}, ${c.raccoonDark.g}, ${c.raccoonDark.b}, 0.08)`,
     "--tint-subtle-soft": `rgba(${c.raccoonDark.r}, ${c.raccoonDark.g}, ${c.raccoonDark.b}, 0.06)`,
     "--btn-primary-bg": colors.raccoonDark,
-    "--btn-primary-fg": primaryLum > 0.52 ? "#1C1E26" : "#FFFFFF",
-    "--on-strong-accent": relativeLuminance(c.sageStrong) > 0.45 ? "#1B1E24" : "#FFFFFF",
-    // Eigene Fehlerfarben sind unabhängig vom Salbeiton. Die kontrastreichere Tinte wählen.
-    "--on-error-accent": relativeLuminance(mixRgba(c.statusErr, c.surfaceWhite, c.statusErr.a)) > 0.179 ? "#000000" : "#FFFFFF",
+    // Knopf-Schrift nach echtem Kontrastvergleich statt fester Helligkeitsschwelle
+    "--btn-primary-fg": pickReadableInk(compositeRgbaOver(c.raccoonDark, surfaceSolid)),
+    "--on-strong-accent": pickReadableInk(compositeRgbaOver(sageText.rgba, surfaceSolid)),
+    // Gefahr-Knöpfe liegen auf --status-err-text (Paket 1). Die kontrastreichere Tinte wählen.
+    "--on-error-accent": pickReadableInk(statusErrTextSolid, "#000000"),
     "--mute-bg": `rgba(${c.statusErr.r}, ${c.statusErr.g}, ${c.statusErr.b}, 0.16)`,
     "--mute-border": `rgba(${c.statusErr.r}, ${c.statusErr.g}, ${c.statusErr.b}, 0.36)`,
     "--dot-idle-bg": rgbaToCssString(dotIdleRgba),
-    "--piano-key-inactive-bg": isDark ? "#454956" : colors.surfaceWarm,
-    "--piano-key-inactive-border": isDark ? "#595E6D" : `rgba(${c.raccoonDark.r}, ${c.raccoonDark.g}, ${c.raccoonDark.b}, 0.22)`,
-    "--piano-key-inactive-text": isDark ? "#A4A9B8" : rgbaToCssString(mutedRgba),
     "--piano-white-active-bg": isDark ? "#DCE0E8" : colors.surfaceWhite,
     "--piano-white-active-ink": isDark ? "#22252F" : colors.raccoonDark,
     "--piano-black-bg-top": isDark ? "#1E212B" : "#3D405B",
@@ -770,17 +890,18 @@ function buildDerivedCustomThemeVars(rawColors) {
     "--piano-black-solfege-bg": colors.bgBase,
     "--piano-black-solfege-ink": colors.raccoonDark,
     "--key-wrong-bg": rgbaToCssString(wrongBgRgba),
-    "--key-wrong-ink": isDark ? "#FFE2E2" : colors.raccoonDark,
+    "--key-wrong-ink": wrongInk.css,
     "--backdrop-scrim": isDark
       ? "rgba(16, 18, 24, 0.68)"
       : `rgba(${c.raccoonDark.r}, ${c.raccoonDark.g}, ${c.raccoonDark.b}, 0.45)`,
     "--status-ok": colors.statusOk,
     "--status-warn": colors.statusWarn,
     "--status-err": colors.statusErr,
-    // Eigene Themes: Schrift in Statusfarbe = gewählte Farbe (Kontrast liegt in der Hand der Gestalterin/des Gestalters)
-    "--status-ok-text": colors.statusOk,
-    "--status-warn-text": colors.statusWarn,
-    "--status-err-text": colors.statusErr,
+    // Schrift in Statusfarbe: gewählte Farbe, nur bei zu wenig Kontrast (< 4,5:1 auf Karten,
+    // Seitengrund & Status-Tönung) Richtung Schwarz/Weiß verschoben
+    "--status-ok-text": statusOkText.css,
+    "--status-warn-text": statusWarnText.css,
+    "--status-err-text": statusErrText.css,
     "--shadow-card": isDark
       ? "0 4px 16px rgba(10, 12, 16, 0.28)"
       : `0 4px 16px rgba(${c.raccoonDark.r}, ${c.raccoonDark.g}, ${c.raccoonDark.b}, 0.06)`,
@@ -795,15 +916,15 @@ function buildDerivedCustomThemeVars(rawColors) {
     swatches: [colors.bgBase, colors.sage, colors.peach, colors.lilac],
     grid: `rgba(${c.raccoonDark.r}, ${c.raccoonDark.g}, ${c.raccoonDark.b}, 0.22)`,
     zeroLine: `rgba(${c.raccoonDark.r}, ${c.raccoonDark.g}, ${c.raccoonDark.b}, 0.12)`,
-    track1Label: colors.sageStrong,
-    track2Label: colors.peachStrong,
+    track1Label: sageText.css,
+    track2Label: peachText.css,
     track3Label: colors.raccoonDark,
     wave1: colors.statusOk,
     wave2: colors.statusWarn,
     wave3: colors.raccoonDark
   };
 
-  return { colors, cssVars, isDark, metaBg, paletteMeta };
+  return { colors, cssVars, isDark, metaBg, paletteMeta, contrastReport };
 }
 
 function sanitizeCustomThemeEntry(raw, slotIndex) {

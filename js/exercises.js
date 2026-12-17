@@ -605,7 +605,12 @@ function buildMelodyStaffSVG(ex) {
       labelEntries.push({ x: it.x, tone: it.view.tone, text: it.view.label });
       labelBaseline = Math.max(labelBaseline, glyph.maxY + 13);
     }
-    return `<g id="barCard_${it.idx}" class="melody-staff-note is-${it.view.tone}" data-melody-slot="${it.idx}">
+    // Gelöste und gesuchte Töne sind einzeln anhörbar – auch per Tastatur (siehe renderMelodyStaffPanel)
+    const replayable = Boolean(it.slot?.solved) || it.idx === ex.melodyStep;
+    const a11y = replayable
+      ? ` role="button" tabindex="0" aria-label="${escapeHtml(tf("Ton {n}", "Note {n}", { n: it.idx + 1 }))}"`
+      : "";
+    return `<g id="barCard_${it.idx}" class="melody-staff-note is-${it.view.tone}" data-melody-slot="${it.idx}"${a11y}>
         <rect class="melody-staff-hit" x="${(it.x - 15).toFixed(1)}" y="40" width="30" height="100" fill="transparent"/>
         ${glyph.html}${extra}
       </g>`;
@@ -646,12 +651,21 @@ function renderMelodyStaffPanel(ex = state.currentExercise, targetGrid = documen
   panel.className = "notation-staff-panel melody-staff-panel";
   panel.id = "melodyStaffPanel";
   panel.innerHTML = buildMelodyStaffSVG(ex);
-  panel.addEventListener("click", (e) => {
-    const g = e.target.closest?.("[data-melody-slot]");
-    if (!g) return;
+  const replaySlotFrom = (target) => {
+    const g = target?.closest?.("[data-melody-slot]");
+    if (!g) return false;
     const idx = parseInt(g.dataset.melodySlot, 10);
     const slot = ex.melodySlots?.[idx];
-    if (slot && (slot.solved || idx === ex.melodyStep)) repeatMelodySlotTone(idx);
+    if (!slot || !(slot.solved || idx === ex.melodyStep)) return false;
+    repeatMelodySlotTone(idx);
+    return true;
+  };
+  panel.addEventListener("click", (e) => {
+    replaySlotFrom(e.target);
+  });
+  panel.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (replaySlotFrom(e.target)) e.preventDefault();
   });
   targetGrid.innerHTML = "";
   targetGrid.appendChild(panel);
@@ -1920,8 +1934,18 @@ function renderUI() {
       card.appendChild(tag);
       card.appendChild(mainText);
       card.appendChild(lbl);
+      const canReplay = () => slot.solved || idx === ex.rhythmStep;
+      // Gelöste und gesuchte Schläge lassen sich einzeln anhören – auch per Tastatur (Enter/Leertaste)
+      if (canReplay()) {
+        card.setAttribute("role", "button");
+        card.setAttribute("tabindex", "0");
+      }
       card.addEventListener("click", () => {
-        if (slot.solved || idx === ex.rhythmStep) {
+        if (canReplay()) repeatRhythmDictationBeat(idx);
+      });
+      card.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && canReplay()) {
+          e.preventDefault();
           repeatRhythmDictationBeat(idx);
         }
       });
