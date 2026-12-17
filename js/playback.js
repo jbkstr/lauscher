@@ -1213,12 +1213,13 @@ async function repeatMelodySlotTone(slotIdx = null) {
     setListenOnlyMode(false, { keepPlayback: true });
   }
   const reqGen = ++_playRequestGen;
-
-  await ensureAudioReady();
-  if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
-    return;
+  if (state.exam?.active) {
+    await ensureAudioReady();
+    if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) return;
+    if (!tryConsumeExamReplay()) return;
+  } else {
+    prepareAudioNonBlocking();
   }
-  if (state.exam?.active && !tryConsumeExamReplay()) return;
   audioEngine.stopPlayback();
   state.isPlaying = false;
   updatePlayButtonUI(false);
@@ -1675,7 +1676,7 @@ function revealMelodyListenOnly(ex, token) {
   setCentralStageMode("stage-playing");
   updateStageMascot("happy");
   document.getElementById("stageSubtext").textContent = tf("MELODIE GELÖST! ({tot}/{tot})", "MELODY SOLVED! ({tot}/{tot})", { tot });
-  document.getElementById("stageMainText").textContent = slots.map(s => getSolfegeDisplayLabel(s.syllable)).join(" – ");
+  document.getElementById("stageMainText").textContent = getSolvedMelodyLabel(slots);
   document.getElementById("stageFunctionText").textContent = tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
   updatePlayButtonUI(false);
 
@@ -3201,7 +3202,7 @@ async function playSequence(options = {}) {
   if (!ex) return;
   const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
   const reqGen = ++_playRequestGen;
-  if (ex.isIntervalReading || ex.byBar) prepareAudioNonBlocking();
+  if (ex.isIntervalReading || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
   else await ensureAudioReady();
   if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;

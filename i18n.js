@@ -794,6 +794,10 @@ function getLocalizedSolfegeStepLabel(stepKey, deFallback) {
 }
 
 function getLocalizedMelodyRange(rangeKey) {
+  if (MELODY_RANGE_CONFIG[rangeKey]?.longPhrase) {
+    const mode = rangeKey === "long-minor" ? tr("Harmonisch Moll", "Harmonic Minor") : tr("Dur", "Major");
+    return { ...MELODY_RANGE_CONFIG[rangeKey], label: `${tr("Lange Phrasen", "Long phrases")} · ${mode}` };
+  }
   if (rangeKey === "harmonic-minor") {
     return { ...MELODY_RANGE_CONFIG[rangeKey], label: tr("Harmonisch Moll", "Harmonic Minor") };
   }

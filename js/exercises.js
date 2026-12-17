@@ -288,6 +288,11 @@ function buildMelodySlotRhythmHTML(slot, ex) {
   return `${restChip}<span class="melody-rhythm-chip${partialCls}" title="${escapeHtml(rDef.label)}">${getMelodyNoteValueSVG(slot.rhythmKey, 14, 14)}<span>${rDef.short}</span></span>`;
 }
 
+function getSolvedMelodyLabel(slots) {
+  // Bei langen Phrasen stehen die Silben bereits vollständig unter den Noten.
+  return slots.length > 6 ? "✓" : slots.map(s => getSolfegeDisplayLabel(s.syllable)).join(" – ");
+}
+
 function syncMelodyHeaderAndPromptUI(ex = state.currentExercise) {
   if (!ex || ex.type !== "melody") return;
   const slots = ex.melodySlots || [];
@@ -301,7 +306,7 @@ function syncMelodyHeaderAndPromptUI(ex = state.currentExercise) {
   if (moduleTitleEl) {
     moduleTitleEl.textContent = isDictation
       ? tr("Melodiediktat", "Melody Dictation")
-      : (isSteady ? tr("4-Ton-Folge", "4-Note Phrase") : tr("Melodie-Phrase", "Melody Phrase"));
+      : (isSteady && tot === 4 ? tr("4-Ton-Folge", "4-Note Phrase") : tr("Melodie-Phrase", "Melody Phrase"));
   }
 
   const targetBadgeEl = document.getElementById("targetBarBadge");
@@ -332,19 +337,32 @@ function syncMelodyHeaderAndPromptUI(ex = state.currentExercise) {
 // Ungelöste Töne verraten keine Tonhöhe: Sie stehen als Rhythmus-Notenköpfe (Schrägstrich) auf der
 // Mittellinie – im Diktat sogar ohne Hals, bis der Notenwert gelöst ist. Erst gelöste Töne rücken an
 // ihre echte Position, darunter erscheint die Solfège-Silbe.
-const MELODY_DEGREE_INDEX = { Do_low: 0, Re: 1, Mi: 2, Fa: 3, Sol: 4, La: 5, Ti: 6, Do_high: 7 };
-const MELODY_SYLLABLE_DEGREE = { Do: 0, Re: 1, Mi: 2, Fa: 3, Sol: 4, So: 4, La: 5, Ti: 6, Si: 6 };
+const MELODY_DEGREE_INDEX = { Do_low: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, La: 5, Le: 5, Ti: 6, Do_high: 7 };
+const MELODY_SYLLABLE_DEGREE = { Do: 0, Re: 1, Mi: 2, Me: 2, Fa: 3, Sol: 4, So: 4, La: 5, Le: 5, Ti: 6, Si: 6 };
 const MELODY_STAFF_WIDTH = 360;
 
-// Tonhöhe tonartgerecht buchstabieren (Stufe → Notenname) und im gewählten Schlüssel verorten
-function spellMelodyPitch(midi, degreeIdx, keyCode, clefId = "treble") {
-  const keySig = normalizeNotationKeySigId(keyCode || "C");
-  const tonicLetter = String(keyCode || "C").charAt(0).toUpperCase();
+// Generalvorzeichen der Dur-Parallele. Die Grundtöne Db/Ab heißen in Moll cis/gis.
+const MELODY_MINOR_SIGNATURES = {
+  C: "Eb", G: "Bb", D: "F", A: "none", E: "G", B: "D",
+  "F#": "A", Db: "E", Ab: "B", Eb: "Gb", Bb: "Db", F: "Ab"
+};
+
+function getMelodyNotationKey(ex) {
+  const key = ex.keyCode || "C";
+  if (ex.tonality !== "minor") return { keySig: normalizeNotationKeySigId(key), tonicLetter: key[0] };
+  const keySig = MELODY_MINOR_SIGNATURES[key] || "none";
+  const majorLetter = getKeySignatureDef(keySig).rootKey[0];
+  return { keySig, tonicLetter: NOTATION_LETTERS[(NOTATION_LETTERS.indexOf(majorLetter) + 5) % 7] };
+}
+
+// Stufe bestimmt den Buchstaben, die klingende Tonhöhe das Versetzungszeichen.
+function spellMelodyPitch(midi, degreeIdx, notationKey, clefId = "treble") {
+  const { keySig, tonicLetter } = notationKey;
   let letter;
   let acc;
   if (Number.isFinite(degreeIdx) && NOTATION_LETTERS.includes(tonicLetter)) {
     letter = NOTATION_LETTERS[(NOTATION_LETTERS.indexOf(tonicLetter) + degreeIdx) % 7];
-    acc = getKeySignatureAccidentalForLetter(keySig, letter);
+    acc = normalizePitchClass(midi - NOTATION_LETTER_PC[letter] + 6) - 6;
   } else {
     const pc = ((midi % 12) + 12) % 12;
     const natural = NOTATION_LETTERS.find(l => NOTATION_LETTER_PC[l] === pc);
@@ -361,15 +379,18 @@ function spellMelodyPitch(midi, degreeIdx, keyCode, clefId = "treble") {
   const clef = NOTATION_CLEFS[clefId] || NOTATION_CLEFS.treble;
   const diatonicIndex = octave * 7 + NOTATION_LETTERS.indexOf(letter);
   const staffStep = clef.anchorStep + (diatonicIndex - clef.anchorDiatonicIndex);
-  return getNotationNoteFromStaffStep(clef.id, staffStep, acc, keySig);
+  const keyAcc = getKeySignatureAccidentalForLetter(keySig, letter);
+  const shownAccidental = acc === keyAcc ? 0 : acc === 2 ? "double-sharp" : acc || "nat";
+  return { staffStep, letter, octave, accidental: acc, shownAccidental, ledgerCount: getLedgerLinesForStep(staffStep).length };
 }
 
 // Violin- oder Bassschlüssel – je nachdem, wo die Melodie mit weniger Hilfslinien auskommt
 function pickMelodyClef(ex) {
   const slots = ex?.melodySlots || [];
   if (!slots.length) return "treble";
+  const notationKey = getMelodyNotationKey(ex);
   const worst = (clefId) => Math.max(...slots.map(sl => {
-    const it = spellMelodyPitch(sl.playedMidi, MELODY_DEGREE_INDEX[sl.key], ex.keyCode, clefId);
+    const it = spellMelodyPitch(sl.playedMidi, MELODY_DEGREE_INDEX[sl.key], notationKey, clefId);
     const rawStep = it.staffStep;
     return it.ledgerCount + ((rawStep <= -7 || rawStep >= 15) ? 9 : 0);
   }));
@@ -436,9 +457,9 @@ function buildMelodyRestGlyphSVG(beats, x) {
 }
 
 // Ein Ton: Notenkopf (oval an echter Höhe oder Schrägstrich auf der Mittellinie), Hals, Fähnchen, Punkt
-function buildMelodyNoteGlyphSVG(view, x, clefId, keyCode, opts = {}) {
+function buildMelodyNoteGlyphSVG(view, x, clefId, notationKey, opts = {}) {
   const pitchKnown = Number.isFinite(view.midi);
-  const item = pitchKnown ? spellMelodyPitch(view.midi, view.degree, keyCode, clefId) : null;
+  const item = pitchKnown ? spellMelodyPitch(view.midi, view.degree, notationKey, clefId) : null;
   const step = item ? item.staffStep : 4;
   const y = notationStepToY(step);
   const rk = view.rhythmKey;
@@ -487,11 +508,11 @@ function buildMelodyNoteGlyphSVG(view, x, clefId, keyCode, opts = {}) {
 function buildMelodyStaffSVG(ex) {
   const slots = ex.melodySlots || [];
   const clefId = ex.melodyClef || (ex.melodyClef = pickMelodyClef(ex));
-  const keyCode = ex.keyCode || "C";
-  const keySig = normalizeNotationKeySigId(keyCode);
+  const notationKey = getMelodyNotationKey(ex);
+  const { keySig } = notationKey;
   const bpb = ex.beatsPerBar || 4;
   const [meterTop, meterBottom] = String(ex.meterKey || "4/4").split("/");
-  const width = MELODY_STAFF_WIDTH;
+  const width = Math.max(MELODY_STAFF_WIDTH, 90 + slots.length * 31 + getKeySignatureDef(keySig).count * 10);
   const startX = 6;
   const endX = width - 6;
 
@@ -530,27 +551,39 @@ function buildMelodyStaffSVG(ex) {
   });
 
   const weight = { note: 1, rest: 0.72, bar: 0.42 };
+  // Platz für das Versetzungszeichen vor einem aufgedeckten Leitton.
+  const leadingSpace = it => ex.tonality === "minor" && it.view?.degree === 6 ? 0.32 : 0;
   const contentStart = timeX + 18;
   const contentEnd = endX - 14;
-  const totalW = items.reduce((sum, it) => sum + weight[it.type], 0) || 1;
+  const totalW = items.reduce((sum, it) => sum + weight[it.type] + leadingSpace(it), 0) || 1;
   const unit = (contentEnd - contentStart) / totalW;
   let cursor = contentStart;
   items.forEach(it => {
+    cursor += unit * leadingSpace(it);
     it.x = cursor + (unit * weight[it.type]) / 2;
     cursor += unit * weight[it.type];
   });
 
-  // Achtelpaare innerhalb eines Schlags balken (nur wenn beide Notenwerte bekannt sind)
-  const beamPairs = new Map();
-  for (let i = 0; i < items.length - 1; i++) {
-    const a = items[i];
-    const b = items[i + 1];
-    if (a.type !== "note" || b.type !== "note") continue;
-    if (a.view.rhythmKey !== "eighth" || b.view.rhythmKey !== "eighth") continue;
-    if (Math.abs(a.offset - Math.round(a.offset)) > 0.01 || Math.abs(b.offset - a.offset - 0.5) > 0.01) continue;
-    if (beamPairs.has(a.idx) || beamPairs.has(b.idx)) continue;
-    beamPairs.set(a.idx, b);
-    beamPairs.set(b.idx, a);
+  // Pro Puls zwei Achtel, im 6/8-Takt drei. Nie über Taktstriche oder Pausen balken.
+  const beams = new Map();
+  const groupSize = ex.meterKey === "6/8" ? 3 : 2;
+  for (let i = 0; i <= items.length - groupSize; i++) {
+    const start = items[i].offset;
+    if (!Number.isFinite(start) || Math.abs(start - Math.round(start)) > 0.01) continue;
+    const group = items.slice(i, i + groupSize);
+    if (!group.every((n, k) => n.type === "note" && n.view.rhythmKey === "eighth"
+        && Math.abs(n.offset - start - k / groupSize) < 0.01)) continue;
+    const steps = group.map(n => Number.isFinite(n.view.midi)
+      ? spellMelodyPitch(n.view.midi, n.view.degree, notationKey, clefId).staffStep : 4);
+    const stemUp = group.every(n => !Number.isFinite(n.view.midi))
+      || steps.reduce((sum, st) => sum + st, 0) < 4 * groupSize;
+    const ys = steps.map(notationStepToY);
+    const tipY = stemUp ? Math.min(...ys) - 27 : Math.max(...ys) + 27;
+    const first = group[0];
+    const last = group[groupSize - 1];
+    const stemX = n => (n.x + (stemUp ? (Number.isFinite(n.view.midi) ? 6.3 : 7.4) : -6.3)).toFixed(1);
+    const line = `<line class="melody-beam" x1="${stemX(first)}" y1="${tipY}" x2="${stemX(last)}" y2="${tipY}" stroke="currentColor" stroke-width="4.6" data-beam="${first.idx}-${last.idx}"/>`;
+    group.forEach(n => beams.set(n.idx, { stemUp, tipY, beamed: true, line: n === first ? line : "" }));
   }
 
   let inkMinY = clefId === "bass" ? 60 : 44;
@@ -569,31 +602,9 @@ function buildMelodyStaffSVG(ex) {
     if (it.type === "rest") {
       return `<g class="melody-staff-rest">${buildMelodyRestGlyphSVG(it.beats, it.x)}</g>`;
     }
-    const partner = beamPairs.get(it.idx);
-    let opts = {};
-    let beamHtml = "";
-    if (partner) {
-      const first = partner.idx > it.idx ? it : partner;
-      const second = first === it ? partner : it;
-      const stepOf = (n) => Number.isFinite(n.view.midi)
-        ? spellMelodyPitch(n.view.midi, n.view.degree, keyCode, clefId).staffStep
-        : 4;
-      const s1 = stepOf(first);
-      const s2 = stepOf(second);
-      const bothSlash = !Number.isFinite(first.view.midi) && !Number.isFinite(second.view.midi);
-      const stemUp = bothSlash || (s1 + s2) / 2 < 4;
-      const y1 = notationStepToY(s1);
-      const y2 = notationStepToY(s2);
-      const tipY = stemUp ? Math.min(y1, y2) - 27 : Math.max(y1, y2) + 27;
-      opts = { stemUp, tipY, beamed: true };
-      if (it === first) {
-        const stemOff = (n) => (stemUp ? (Number.isFinite(n.view.midi) ? 6.3 : 7.4) : -6.3);
-        const x1 = first.x + stemOff(first);
-        const x2 = second.x + stemOff(second);
-        beamHtml = `<line class="melody-beam" x1="${x1.toFixed(1)}" y1="${tipY.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${tipY.toFixed(1)}" stroke="currentColor" stroke-width="4.6" stroke-linecap="butt" data-beam="${first.idx}-${second.idx}"/>`;
-      }
-    }
-    const glyph = buildMelodyNoteGlyphSVG(it.view, it.x, clefId, keyCode, opts);
+    const opts = beams.get(it.idx) || {};
+    const beamHtml = opts.line || "";
+    const glyph = buildMelodyNoteGlyphSVG(it.view, it.x, clefId, notationKey, opts);
     inkMinY = Math.min(inkMinY, glyph.minY);
     inkMaxY = Math.max(inkMaxY, glyph.maxY);
     let extra = beamHtml;
@@ -618,7 +629,7 @@ function buildMelodyStaffSVG(ex) {
 
   // Silben unter den Noten auf einer gemeinsamen Grundlinie
   const labelsHtml = labelEntries.map(l =>
-    `<text class="melody-staff-label is-${l.tone}" x="${l.x.toFixed(1)}" y="${labelBaseline.toFixed(1)}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="11">${escapeHtml(l.text)}</text>`
+    `<text class="melody-staff-label is-${l.tone}" x="${l.x.toFixed(1)}" y="${labelBaseline.toFixed(1)}" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-weight="700" font-size="${slots.length > 6 ? 14 : 11}">${escapeHtml(l.text)}</text>`
   ).join("");
   if (labelEntries.length) inkMaxY = Math.max(inkMaxY, labelBaseline + 3);
 
@@ -2564,7 +2575,7 @@ function completeMelodyFreeSlot(ex, currentSlotIdx, triggerEl, options = {}) {
     renderMelodyRhythmPicker(ex);
   }
   document.getElementById("stageSubtext").textContent = tf("MELODIE GELÖST! ({tot}/{tot})", "MELODY SOLVED! ({tot}/{tot})", { tot });
-  document.getElementById("stageMainText").textContent = ex.melodySlots.map(s => getSolfegeDisplayLabel(s.syllable)).join(" – ");
+  document.getElementById("stageMainText").textContent = getSolvedMelodyLabel(ex.melodySlots);
   document.getElementById("stageFunctionText").textContent = tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
 
   const completionPlaybackId = audioEngine.playbackId;
@@ -2644,7 +2655,7 @@ async function handleMelodyRhythmClick(rhythmKey, btn, options = {}) {
 }
 
 /**
- * Verarbeitet das Antippen einer Taste in der Melodieübung (4–6 Töne):
+ * Verarbeitet das Antippen einer Taste in der Melodieübung (4–12 Töne):
  * - Im Takt- & Basismodus reicht die richtige Silbe pro Position.
  * - Im Melodiediktat müssen Tonhöhe und Notenwert in beliebiger Reihenfolge stimmen.
  */

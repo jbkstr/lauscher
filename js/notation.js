@@ -452,6 +452,9 @@ function getNotationClefGlyphSVG(clefId = "treble", x = 22, scale = 1, opacity =
 
 function getNotationAccidentalGlyphSVG(accidental, x, y, scale = 1) {
   const scAttr = scale !== 1 ? ` scale(${scale})` : "";
+  if (accidental === "double-sharp") {
+    return `<path transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})${scAttr}" d="M-5 -5L5 5M-5 5L5 -5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="square"/>`;
+  }
   if (accidental === 1) {
     return `<g transform="translate(${x.toFixed(1)}, ${y.toFixed(1)})${scAttr}" stroke="currentColor" stroke-linecap="round">
       <line x1="-2.8" y1="-9" x2="-2.8" y2="9" stroke-width="1.5"/>
@@ -940,6 +943,10 @@ const MELODY_RANGE_CONFIG = {
   }
 };
 
+// Eigene Fortschrittsstufen, gleicher Tonvorrat und gleiche Antwortklaviatur.
+MELODY_RANGE_CONFIG["long-major"] = { ...MELODY_RANGE_CONFIG.full, longPhrase: true };
+MELODY_RANGE_CONFIG["long-minor"] = { ...MELODY_RANGE_CONFIG["harmonic-minor"], longPhrase: true };
+
 const MELODY_RHYTHM_VALUES = {
   eighth:        { key: "eighth",        beats: 0.5, short: "1/8",  symbol: "♪",  de: "Achtel",         en: "Eighth" },
   quarter:       { key: "quarter",       beats: 1.0, short: "1/4",  symbol: "♩",  de: "Viertel",        en: "Quarter" },
@@ -975,7 +982,42 @@ function getMelodyRestSVG(width = 11, height = 14) {
   return `<svg class="melody-note-svg" width="${width}" height="${height}" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 3 L9 7 L5 10.5 L9 14.5 C6 14.5 4.5 16 6.5 17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>`;
 }
 
+// Im 6/8-Takt entspricht ein Puls einer punktierten Viertel, sonst einer Viertel.
+function melodyDurationInBeats(rhythm, meter) {
+  return MELODY_RHYTHM_VALUES[rhythm].beats / (meter === "6/8" ? 1.5 : 1);
+}
+
+function makeLongMelodyTemplate(meter, bars, steady = false) {
+  const beatsPerBar = meter === "6/8" ? 2 : Number(meter[0]);
+  const values = { e: "eighth", q: "quarter", d: "dottedQuarter", h: "half" };
+  const steps = [];
+  bars.forEach((bar, index) => {
+    let offset = index * beatsPerBar;
+    for (const token of bar) {
+      const rhythm = values[token];
+      const beats = melodyDurationInBeats(rhythm, meter);
+      steps.push({ offset, beats, rhythm });
+      offset += beats;
+    }
+  });
+  return {
+    id: `long_${meter.replace("/", "")}_${bars.join("_")}`,
+    longPhrase: true, steady, meter, beatsPerBar, totalBeats: bars.length * beatsPerBar,
+    hasRest: false, steps
+  };
+}
+
 const MELODY_PHRASE_TEMPLATES = [
+  makeLongMelodyTemplate("4/4", ["hh", "hh", "hh"], true),
+  makeLongMelodyTemplate("4/4", ["hh", "hh", "hh", "hh"], true),
+  makeLongMelodyTemplate("3/4", ["qqq", "deq"]),
+  makeLongMelodyTemplate("6/8", ["eeed", "qed"]),
+  makeLongMelodyTemplate("4/4", ["qeeh", "deqq"]),
+  makeLongMelodyTemplate("3/4", ["qqq", "qeeq", "qh"]),
+  makeLongMelodyTemplate("6/8", ["qeqe", "eeed", "dd"]),
+  makeLongMelodyTemplate("4/4", ["qqh", "hqq", "deh", "hh"]),
+  makeLongMelodyTemplate("6/8", ["eeed", "dqe", "qed", "dd"]),
+  makeLongMelodyTemplate("4/4", ["hqq", "qqh", "deh", "qqh"]),
   // 4-Ton-Phrasen (ohne Pause, sowohl für Rhythmic als auch Dictation)
   { id: "p4_44_song1", meter: "4/4", beatsPerBar: 4, totalBeats: 4, hasRest: false, steps: [
     { offset: 0.0, beats: 1.5, rhythm: "dottedQuarter" },
@@ -1087,6 +1129,10 @@ const MELODY_PHRASE_TEMPLATES = [
 ];
 
 function pickMelodyPhraseTemplate(range, style) {
+  if (MELODY_RANGE_CONFIG[range]?.longPhrase) {
+    const pool = MELODY_PHRASE_TEMPLATES.filter(t => t.longPhrase && t.steady === (style === "steady"));
+    return pool[Math.floor(Math.random() * pool.length)];
+  }
   if (style === "steady") {
     return {
       id: "steady_4_half",
@@ -1105,13 +1151,37 @@ function pickMelodyPhraseTemplate(range, style) {
   const allowedCounts = range === "do-fa" ? [4, 5] : [4, 5, 6];
   const allowRests = style !== "dictation";
   const candidates = MELODY_PHRASE_TEMPLATES.filter(t =>
-    allowedCounts.includes(t.steps.length) && (allowRests || !t.hasRest)
+    !t.longPhrase && allowedCounts.includes(t.steps.length) && (allowRests || !t.hasRest)
   );
   const pool = candidates.length > 0 ? candidates : MELODY_PHRASE_TEMPLATES;
   return pool[Math.floor(Math.random() * pool.length)];
 }
 
+// Diatonische Stufen ab Do = 0. Die Dreiklangsbrechung legt den Tonraum
+// fest, danach führen Schritte und kleine Sprünge zur nächsten Tonika.
+function generateLongMelodySteps(pool, count, wide) {
+  const openings = wide
+    ? [[0, 2, 4, 7, 9], [9, 7, 4, 2, 0], [-3, 0, 2, 4, 7], [7, 4, 2, 0, -3]]
+    : [[0, 2, 4], [4, 2, 0], [7, 4, 2], [2, 4, 7], [0, 4, 2], [4, 7, 4]];
+  const degrees = [...openings[Math.floor(Math.random() * openings.length)]];
+  const low = Math.min(0, ...degrees);
+  const high = Math.max(7, ...degrees);
+  while (degrees.length < count - 1) {
+    const prev = degrees[degrees.length - 1];
+    const moves = [-2, -1, -1, 1, 1, 2].filter(move => prev + move >= low && prev + move <= high);
+    degrees.push(prev + moves[Math.floor(Math.random() * moves.length)]);
+  }
+  const last = degrees[degrees.length - 1];
+  degrees.push(last === 0 || last === 7 ? 4 : last < 4 ? 0 : 7);
+  return degrees.map(degree => {
+    if (degree < 0) return { step: pool[degree + 7], octaveShift: -12 };
+    if (degree > 7) return { step: pool[degree - 7], octaveShift: 12 };
+    return { step: pool[degree], octaveShift: 0 };
+  });
+}
+
 function generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi) {
+  if (template.longPhrase) return generateLongMelodySteps(pool, template.steps.length, isMultiOctave);
   const count = template.steps.length;
   const maxIdx = pool.length - 1;
   const pickWeightedIdx = (items) => {

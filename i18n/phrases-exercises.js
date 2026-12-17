@@ -6315,25 +6315,55 @@ registerColocatedPhrases({
     tr: "Küçük ikili, triton, küçük/büyük aralıklar ve dokuzlular dâhil tam spektrum",
     ar: "الطيف الكامل بما في ذلك الثانية الصغيرة والترايتون والمسافات الصغيرة والكبيرة والتاسعات"
   },
-  "4 gleichlange halbe Noten – voller Fokus auf Tonhöhen & Solfège-Stufen": {
-    fr: "4 blanches régulières — concentration totale sur les hauteurs et degrés",
-    es: "4 blancas iguales: atención total en las alturas y grados de solfeo",
-    it: "4 minime uguali – focus totale sulle altezze e sui gradi di solfeggio",
-    pl: "4 równe półnuty — pełne skupienie na wysokości dźwięków i stopniach",
-    uk: "4 однакові половинні ноти — повний фокус на висоті звуків і ступенях",
-    ur: "4 برابر ہاف نوٹس — سُر اور سولفیج درجات پر مکمل توجہ",
-    tr: "4 eşit ikilik nota – tüm odak ses perdeleri ve solfej derecelerinde",
-    ar: "4 نغمات بيضاء متساوية المدة – تركيز كامل على طبقات النغمات ودرجات الصولفيج"
+  "Lange Phrasen": {
+    fr: "Phrases longues",
+    es: "Frases largas",
+    it: "Frasi lunghe",
+    pl: "Długie frazy",
+    tr: "Uzun cümleler",
+    uk: "Довгі фрази",
+    ur: "طویل فقرے",
+    ar: "جمل طويلة"
   },
-  "4–6 Töne in echten Phrasen (4/4 & 3/4) – der Rhythmus ist sichtbar vorgegeben": {
-    fr: "4–6 notes en vraies phrases (4/4 & 3/4) — le rythme est affiché comme repère",
-    es: "4–6 notas en frases reales (4/4 y 3/4): el ritmo aparece como guía",
-    it: "4–6 note in vere frasi (4/4 e 3/4) – il ritmo è mostrato come guida",
-    pl: "4–6 dźwięków w prawdziwych frazach (4/4 i 3/4) — rytm jest widoczny",
-    uk: "4–6 нот у музичних фразах (4/4 і 3/4) — ритм показаний як підказка",
-    ur: "اصلی فریزز میں 4–6 نوٹس (4/4 اور 3/4) — ردھم رہنمائی کے لیے دکھایا جاتا ہے",
-    tr: "Gerçek cümlelerde 4–6 ses (4/4 ve 3/4) – ritim görünür olarak verilir",
-    ar: "4–6 نغمات في جمل حقيقية (4/4 و 3/4) – الإيقاع معروض بوضوح مسبقًا"
+  "6 oder 8 Halbe mit Dreiklangssprüngen": {
+    fr: "6 ou 8 blanches avec des sauts sur les notes de l’accord parfait",
+    es: "6 u 8 blancas con saltos entre notas de la tríada",
+    it: "6 o 8 minime con salti tra le note della triade",
+    pl: "6 lub 8 półnut ze skokami po dźwiękach trójdźwięku",
+    tr: "Üçlü akor sesleri arasında atlamalarla 6 veya 8 ikilik nota",
+    uk: "6 або 8 половинних нот зі стрибками по звуках тризвуку",
+    ur: "سہ سُری کورڈ کے سُروں میں چھلانگوں کے ساتھ 6 یا 8 نصف نوٹ",
+    ar: "6 أو 8 نغمات بيضاء مع قفزات بين نغمات التآلف الثلاثي"
+  },
+  "6–12 Töne mit Dreiklangssprüngen in 2–4 Takten (3/4, 4/4 oder 6/8)": {
+    fr: "6 à 12 notes sur 2 à 4 mesures (3/4, 4/4 ou 6/8), avec des sauts sur les notes de l’accord parfait",
+    es: "6–12 notas con saltos de tríada en 2–4 compases (3/4, 4/4 o 6/8)",
+    it: "6–12 note con salti di triade in 2–4 battute (3/4, 4/4 o 6/8)",
+    pl: "6–12 dźwięków ze skokami po trójdźwięku w 2–4 taktach (3/4, 4/4 lub 6/8)",
+    tr: "2–4 ölçüde üçlü akor sesleri arasında atlamalarla 6–12 nota (3/4, 4/4 veya 6/8)",
+    uk: "6–12 нот зі стрибками по звуках тризвуку у 2–4 тактах (3/4, 4/4 або 6/8)",
+    ur: "2 سے 4 میزانوں میں 6 سے 12 سُر، سہ سُری کورڈ کے سُروں کے درمیان چھلانگیں (3/4، 4/4 یا 6/8)",
+    ar: "6–12 نغمة مع قفزات بين نغمات التآلف الثلاثي في 2–4 موازير (3/4 أو 4/4 أو 6/8)"
+  },
+  "4–8 gleichlange halbe Noten – voller Fokus auf Tonhöhen & Solfège-Stufen": {
+    fr: "4–8 blanches régulières — concentration totale sur les hauteurs et degrés",
+    es: "4–8 blancas iguales: atención total en las alturas y grados de solfeo",
+    it: "4–8 minime uguali – focus totale sulle altezze e sui gradi di solfeggio",
+    pl: "4–8 równe półnuty — pełne skupienie na wysokości dźwięków i stopniach",
+    uk: "4–8 однакові половинні ноти — повний фокус на висоті звуків і ступенях",
+    ur: "4–8 برابر ہاف نوٹس — سُر اور سولفیج درجات پر مکمل توجہ",
+    tr: "4–8 eşit ikilik nota – tüm odak ses perdeleri ve solfej derecelerinde",
+    ar: "4–8 نغمات بيضاء متساوية المدة – تركيز كامل على طبقات النغمات ودرجات الصولفيج"
+  },
+  "4–12 Töne in echten Phrasen (4/4, 3/4 & 6/8) – der Rhythmus ist sichtbar vorgegeben": {
+    fr: "4–12 notes en vraies phrases (4/4, 3/4 & 6/8) — le rythme est affiché comme repère",
+    es: "4–12 notas en frases reales (4/4, 3/4 y 6/8): el ritmo aparece como guía",
+    it: "4–12 note in vere frasi (4/4, 3/4 e 6/8) – il ritmo è mostrato come guida",
+    pl: "4–12 dźwięków w prawdziwych frazach (4/4, 3/4 i 6/8) — rytm jest widoczny",
+    uk: "4–12 нот у музичних фразах (4/4, 3/4 і 6/8) — ритм показаний як підказка",
+    ur: "اصلی فریزز میں 4–12 نوٹس (4/4، 3/4 اور 6/8) — ردھم رہنمائی کے لیے دکھایا جاتا ہے",
+    tr: "Gerçek cümlelerde 4–12 ses (4/4, 3/4 ve 6/8) – ritim görünür olarak verilir",
+    ar: "4–12 نغمات في جمل حقيقية (4/4 و3/4 و6/8) – الإيقاع معروض بوضوح مسبقًا"
   },
   "Tonhöhe UND Notenlänge (♪, ♩, ♩., 𝅗𝅥) gemeinsam nach Gehör heraushören": {
     fr: "Identifier ensemble la hauteur ET la durée (♪, ♩, ♩., 𝅗𝅥) à l’oreille",

@@ -2237,12 +2237,7 @@ function generateSolfegeExercise(rootMidi) {
   };
 }
 
-/**
- * Erstellt eine 4-Ton-Melodieübung auf demselben Grundgerüst wie Solfège:
- * - Vor jeder Aufgabe erklingt die Kontext-Kadenz (I–vi–IV–V)
- * - Danach erklingen (tempoabhängig) 4 halbe Noten aus dem gewählten Tonraum (Do–Fa, Sol–Do oder Ganze Tonart)
- * - Oben stehen 4 Fragezeichen (?), die Schritt für Schritt durch die erkannten Solfège-Namen ersetzt werden
- */
+// Tonraum und Rhythmusvorlage bleiben unabhängig von der Solfège-Eingabe.
 function generateMelodyExercise(rootMidi) {
   const melodyStyle = state.settings.melodyStyle || "rhythmic";
   const range = getExerciseModeCurrentLevel("melody");
@@ -2251,7 +2246,8 @@ function generateMelodyExercise(rootMidi) {
   const isRandomKey = state.settings.melodyKeyMode === "random";
   const allowedSemitones = new Set(rangeCfg.semitones);
   const tonality = rangeCfg.tonality || "major";
-  const pool = getSolfegeScaleSteps(tonality, range).filter(step => allowedSemitones.has(step.semitones));
+  const scale = tonality === "minor" ? "harmonic-minor" : "major";
+  const pool = getSolfegeScaleSteps(tonality, scale).filter(step => allowedSemitones.has(step.semitones));
 
   const template = pickMelodyPhraseTemplate(range, melodyStyle);
   const generatedSteps = generateMusicalMelodySteps(pool, template, isMultiOctave, rootMidi);
@@ -2307,7 +2303,7 @@ function generateMelodyExercise(rootMidi) {
   state.currentExercise = {
     type: "melody",
     tonality,
-    scale: range,
+    scale,
     melodyStyle: melodyStyle,
     templateId: template.id,
     meterKey: template.meter || "4/4",

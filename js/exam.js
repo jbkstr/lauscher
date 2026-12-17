@@ -2028,7 +2028,7 @@ function finalizeExamMelodySlot(ex, idx) {
       })),
       chosenSlots: slots.map(s => {
         const cRhythm = s.examChosenRhythm || s.rhythmKey;
-        const cDur = MELODY_RHYTHM_VALUES[cRhythm]?.beats || s.durationBeats || 1;
+        const cDur = melodyDurationInBeats(cRhythm, ex.meterKey);
         return {
           syllable: s.examChosenSyllable || s.syllable,
           noteName: s.examChosenNoteName || s.noteName,

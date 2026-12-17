@@ -62,6 +62,32 @@ module.exports = (t) => {
 
   t.suite("playback");
 
+  t.test("6/8-Melodie: zwei Hauptpulse, drei Achtel je Puls, alle Töne bis zum Schluss", async ctx => {
+    const { state, timers, spy } = setup(ctx);
+    setModeLevel(state, "melody", "long-minor");
+    state.settings.melodyStyle = "dictation";
+    state.settings.melodyPulse = true;
+    sb.pickMelodyPhraseTemplate = () => sb.makeLongMelodyTemplate("6/8", ["eeed", "dqe", "qed", "dd"]);
+    sb.generateExercise();
+    const ex = state.currentExercise;
+    state.activeBpm = 100;
+    spy.reset();
+    await sb.playSequence();
+    timers.runAll({ maxMs: 60000 });
+    const sounds = spy.soundCalls();
+    const notes = sounds.filter(c => c.name === "playStep" && c.args[3] === "melody-note");
+    assert.equal(notes.length, 12);
+    const start = notes[0].args[4].atTime;
+    notes.forEach((note, i) => {
+      assert.equal(note.args[0][0], ex.melodySlots[i].noteName);
+      assert.ok(Math.abs(note.args[4].atTime - start - ex.melodySlots[i].beatOffset * 0.6) < 0.001);
+    });
+    const clicks = sounds.find(c => c.name === "playRhythmSequence").args[0];
+    assert.equal(clicks.length, 10);
+    assert.equal(clicks[2][0] - clicks[0][0], 1200);
+    assert.equal(state.isPlaying, false);
+  });
+
   t.test("Taktdiktat: Gesamtfolge, Einzeltakte, Gesamtfolge und gezielte Wiederholung", async (ctx) => {
     const { state, timers, spy } = setup(ctx);
     const plan = sb.planRhythmBars(2, 2, true);

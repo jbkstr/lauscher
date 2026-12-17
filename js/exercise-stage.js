@@ -492,7 +492,7 @@ function getExerciseStreakScopeKey() {
     return `solfege:${s.solfegeDifficulty}`;
   }
   if (mode === "melody") {
-    return `melody:${s.melodyStyle}:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctave}`;
+    return `melody:${s.melodyStyle}:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}`;
   }
   if (mode === "rhythm-tap") {
     return `rhythm-tap:${s.rhythmDifficulty}:${s.rhythmTapRead ? "read" : "ear"}`;

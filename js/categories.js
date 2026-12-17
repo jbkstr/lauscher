@@ -1714,14 +1714,14 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     {
       id: "steady",
       title: tr("Gleichmäßig (Basis)", "Steady (Basics)"),
-      desc: tr("4 gleichlange halbe Noten – voller Fokus auf Tonhöhen & Solfège-Stufen", "4 steady half notes — full focus on pitch & Solfège degrees"),
+      desc: tr("4–8 gleichlange halbe Noten – voller Fokus auf Tonhöhen & Solfège-Stufen", "4–8 steady half notes — full focus on pitch & Solfège degrees"),
       meta: levelsMeta,
       isBeginner: true
     },
     {
       id: "rhythmic",
       title: tr("Rhythmische Melodie", "Rhythmic Melody"),
-      desc: tr("4–6 Töne in echten Phrasen (4/4 & 3/4) – der Rhythmus ist sichtbar vorgegeben", "4–6 notes in musical phrases (4/4 & 3/4) — rhythm is shown as a guide"),
+      desc: tr("4–12 Töne in echten Phrasen (4/4, 3/4 & 6/8) – der Rhythmus ist sichtbar vorgegeben", "4–12 notes in musical phrases (4/4, 3/4 & 6/8) — rhythm is shown as a guide"),
       meta: levelsMeta,
       isBeginner: true
     },
@@ -1736,6 +1736,11 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
   ];
 
   const getMelodyRangeDesc = (range, style) => {
+    if (MELODY_RANGE_CONFIG[range]?.longPhrase) {
+      return style === "steady"
+        ? tr("6 oder 8 Halbe mit Dreiklangssprüngen", "6 or 8 half notes with triad leaps")
+        : tr("6–12 Töne mit Dreiklangssprüngen in 2–4 Takten (3/4, 4/4 oder 6/8)", "6–12 notes with triad leaps across 2–4 bars (3/4, 4/4 or 6/8)");
+    }
     if (range === "harmonic-minor") return '<span dir="ltr">Do · Re · Me · Fa · Sol · Le · Ti · Do</span>';
     if (style === "steady") {
       if (range === "do-fa") return tr("4 halbe Noten aus Do, Re, Mi und Fa – ideal für den Einstieg", "4 half notes from Do, Re, Mi, and Fa — ideal for getting started");
@@ -1757,7 +1762,10 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     { range: "do-fa",  title: tr("Stufe 1: Do – Fa", "Level 1: Do – Fa") },
     { range: "sol-do", title: tr("Stufe 2: Sol – Do", "Level 2: Sol – Do") },
     { range: "full",   title: tr("Stufe 3: Ganze Tonart", "Level 3: Full Key") },
-    { range: "harmonic-minor", title: `${tr("Stufe", "Level")} 4 · ${tr("Harmonisch Moll", "Harmonic Minor")}` }
+    { range: "harmonic-minor", title: `${tr("Stufe", "Level")} 4 · ${tr("Harmonisch Moll", "Harmonic Minor")}` },
+    ...["long-major", "long-minor"].map((range, i) => ({
+      range, title: `${tr("Stufe", "Level")} ${5 + i} · ${getLocalizedMelodyRange(range).label}`
+    }))
   ];
 
   const MELODY_VARIANTS = [
@@ -1768,7 +1776,7 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
   ];
 
   function melodyVariantsForRange(range) {
-    if (range !== "harmonic-minor") return MELODY_VARIANTS;
+    if (MELODY_RANGE_CONFIG[range]?.tonality !== "minor") return MELODY_VARIANTS;
     return MELODY_VARIANTS.map(v => v.keyMode === "random" ? v : {
       ...v,
       badge: v.octave === "single" ? "c • 1" : "c • ∞",

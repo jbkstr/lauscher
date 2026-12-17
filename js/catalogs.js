@@ -1671,7 +1671,7 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "melody": Object.freeze({
     label: "Melodie-Phrasen", category: "melody", kind: "mix",
     levelSettingKey: "melodyRange", practiceNodeLevelKey: null,
-    levels: Object.freeze(["do-fa", "sol-do", "full", "harmonic-minor"]), supportsBpm: true,
+    levels: Object.freeze(["do-fa", "sol-do", "full", "harmonic-minor", "long-major", "long-minor"]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
   "rhythm-meter": Object.freeze({

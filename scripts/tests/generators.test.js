@@ -97,6 +97,59 @@ module.exports = (t) => {
 
   t.suite("generators");
 
+  t.test("Lange Melodien: vollständige Takte, Dreiklangssprünge und oktavunabhängige Eingabe", (ctx) => {
+    const state = ctx.resetAppState();
+    const templates = getLex("MELODY_PHRASE_TEMPLATES").filter(t => t.longPhrase);
+    assert.deepEqual([...new Set(templates.map(t => t.steps.length))].sort((a, b) => a - b), [6, 7, 8, 9, 10, 11, 12]);
+    for (const template of templates) {
+      const bars = template.totalBeats / template.beatsPerBar;
+      assert.ok(Number.isInteger(bars) && bars >= 2 && bars <= 4);
+      let cursor = 0;
+      for (const step of template.steps) {
+        assert.ok(Math.abs(step.offset - cursor) < 1e-6);
+        cursor += step.beats;
+        assert.ok(cursor <= (Math.floor((step.offset + 1e-6) / template.beatsPerBar) + 1) * template.beatsPerBar + 1e-6);
+      }
+      assert.ok(Math.abs(cursor - template.totalBeats) < 1e-6);
+      if (template.meter === "6/8") assert.equal(template.beatsPerBar, 2);
+      sb.pickMelodyPhraseTemplate = () => template;
+      for (const range of ["long-major", "long-minor"]) {
+        for (const octave of ["single", "multi"]) {
+          setModeLevel(state, "melody", range);
+          state.settings.melodyOctaveMode = octave;
+          state.settings.melodyStyle = template.steady ? "steady" : "rhythmic";
+          const ex = generate(template.id);
+          const slots = ex.melodySlots;
+          assert.equal(slots.length, template.steps.length);
+          assert.equal(slots.filter(s => s.barDivider).length, bars - 1);
+          const midis = slots.map(s => s.playedMidi);
+          assert.equal(Math.max(...midis) - Math.min(...midis) > 12, octave === "multi");
+          assert.ok(slots.slice(0, 3).every(s => ["Do", "Mi", "Me", "Sol"].includes(s.syllable)));
+          assert.ok(slots.every(s => s.midi >= ex.rootMidi && s.midi <= ex.rootMidi + 12 && (s.playedMidi - s.midi) % 12 === 0));
+          const svg = sb.buildMelodyStaffSVG(ex);
+          assert.ok(!/NaN|undefined/.test(svg));
+          if (template.meter === "6/8") assert.match(svg, /data-beam="0-2"|data-beam="4-6"/);
+        }
+      }
+    }
+  });
+
+  t.test("Harmonisch Moll: Notenbild und Leitton stimmen in allen Tonarten mit dem Klang überein", ctx => {
+    ctx.resetAppState();
+    const roots = getLex("HARMONIC_DATA").roots;
+    const steps = sb.getSolfegeScaleSteps("minor", "harmonic-minor");
+    const letters = getLex("NOTATION_LETTER_PC");
+    for (const [keyCode, root] of Object.entries(roots)) {
+      const key = sb.getMelodyNotationKey({ keyCode, tonality: "minor" });
+      steps.forEach((step, degree) => {
+        const midi = root.midi + step.semitones;
+        const note = sb.spellMelodyPitch(midi, degree, key);
+        assert.equal((note.octave + 1) * 12 + letters[note.letter] + note.accidental, midi);
+        assert.equal(Boolean(note.shownAccidental), degree === 6, `${keyCode} ${step.key}`);
+      });
+    }
+  });
+
   t.test("Taktdiktat: vollständige Takte, eindeutige Rhythmen und korrekte Bindungen", (ctx) => {
     const state = ctx.resetAppState();
     for (const [level, meter, count, beats] of [[5, "2/4", 2, 2], [6, "3/4", 3, 3], [7, "6/8", 4, 2], [8, "4/4", 4, 4]]) {

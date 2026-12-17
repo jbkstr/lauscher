@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Longer major and harmonic minor melodies with 6–12 notes, triad leaps, wider ranges and 6/8 phrases. The staff now shows the minor key signature and raised leading tone.
 - Multi-bar rhythm dictation in 2/4, 3/4, 6/8 and 4/4, with sustained notes, ties, a rest-free level and optional whole–bar by bar–whole playback.
 - Harmonic minor in scale-degree listening and singing, plus steady, rhythmic and dictation melodies with fixed or changing keys.
 - Three new learning paths, "Theory & Ear" at foundation, intermediate and advanced level, modelled on the bronze, silver and gold (D1–D3) theory and ear exams of German music associations. They combine rhythm, interval, melody, chord and note-reading steps with exams. Lauscher is independent and not affiliated with any examining body; the Terms now say so.

@@ -36,9 +36,9 @@ class AppState {
       solfegeCustomRange: "full",    // "do-fa" | "sol-do" | "full"
       solfegeCustomOctave: "single", // "single" | "multi"
       melodyRange: "do-fa",      // MELODY_RANGE_CONFIG
-      melodyKeyMode: "fixed",    // 'fixed' (C-Dur) | 'random' (Zufallstonarten)
+      melodyKeyMode: "fixed",    // 'fixed' (C-Dur/c-Moll) | 'random' (Zufallstonarten)
       melodyOctaveMode: "single",// 'single' (1 Oktave) | 'multi' (Mehrere Oktaven)
-      melodyStyle: "rhythmic",   // 'steady' (4 gleichlang) | 'rhythmic' (4–6 Töne phrasiert) | 'dictation' (Ton + Rhythmus)
+      melodyStyle: "rhythmic",   // 'steady' (gleichlang) | 'rhythmic' (phrasiert) | 'dictation' (Ton + Rhythmus)
       melodyPulse: true,         // Dezenter Takt-Puls beim Melodie-Abspielen
       modesRootPad: true,        // Modi: Bezugsgrundton standardmäßig als Streicher-Fläche unterlegen
       modesRoot: "auto",         // Modi: Grundton – "auto" (je Stufe), "random" oder Tonklasse 0–11 als String
@@ -408,6 +408,7 @@ class AppState {
       const styleTag = mStyle === "dictation"
         ? tr("Kombi-Diktat", "Full Dictation")
         : (mStyle === "steady" ? tr("Gleichmäßig", "Steady") : tr("Rhythmisch", "Rhythmic"));
+      if (rangeInfo.longPhrase && !includeCategory) return `${styleTag} • ${rangeInfo.label}`;
       return includeCategory
         ? `${tr("Melodien", "Melodies")} • ${styleTag} • ${rangeInfo.label} (${keyLabel}, ${octLabel})`
         : `${styleTag} • ${rangeInfo.label} • ${keyLabel}, ${octLabel}`;
