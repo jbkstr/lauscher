@@ -1797,13 +1797,13 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   // Unterübungen „… treffen“ (Mikrofon, js/sing-match.js – nicht in MIX_MODE_CATALOG)
   "sing-interval": Object.freeze({
     label: "Intervalle treffen", category: "interval", kind: "sing",
-    levelSettingKey: "singIntervalDifficulty", practiceNodeLevelKey: null,
+    levelSettingKey: "singIntervalDifficulty", practiceNodeLevelKey: "singIntervalDifficulty",
     levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8, 9]), supportsBpm: false,
     explorerMaxLevel: 3, dailyRoundLevels: null
   }),
   "sing-degree": Object.freeze({
     label: "Stufen treffen", category: "solfege", kind: "sing",
-    levelSettingKey: "singDegreeDifficulty", practiceNodeLevelKey: null,
+    levelSettingKey: "singDegreeDifficulty", practiceNodeLevelKey: "singDegreeDifficulty",
     levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: null
   }),
@@ -2021,6 +2021,47 @@ const EXAM_CATEGORY_LEVELS = {
         modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone"],
         apply: { intervalDifficulty: 5, keyMode: "all" }
       },
+      // Prüfungsnahe Intervall-Umfänge (eigener Abschnitt „Nach Umfang“, js/exam.js): genau die Mengen,
+      // die D1–D3 und die Abitur-Gehörbildung verlangen – ohne Prime, auf- und abwärts sowie zusammen
+      {
+        id: "interval_range_5th",
+        levelNumber: 1,
+        examGroup: "range",
+        title: { de: "Bis zur Quinte", en: "Up to the fifth" },
+        desc: {
+          de: "Kleine Sekunde bis reine Quinte, aufwärts, abwärts & zusammen in allen Tonarten",
+          en: "Minor second to perfect fifth, ascending, descending & harmonic in all keys"
+        },
+        modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic"],
+        fixedIntervalPool: ["m2", "M2", "m3", "M3", "P4", "P5"],
+        apply: { intervalDifficulty: 5, keyMode: "all" }
+      },
+      {
+        id: "interval_range_octave",
+        levelNumber: 2,
+        examGroup: "range",
+        title: { de: "Bis zur Oktave", en: "Up to the octave" },
+        desc: {
+          de: "Alle kleinen, großen & reinen Intervalle bis zur Oktave (ohne Tritonus), aufwärts, abwärts & zusammen",
+          en: "All minor, major & perfect intervals up to the octave (no tritone), ascending, descending & harmonic"
+        },
+        modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic"],
+        fixedIntervalPool: ["m2", "M2", "m3", "M3", "P4", "P5", "m6", "M6", "m7", "M7", "P8"],
+        apply: { intervalDifficulty: 5, keyMode: "all" }
+      },
+      {
+        id: "interval_range_tritone",
+        levelNumber: 3,
+        examGroup: "range",
+        title: { de: "Bis zur Oktave mit Tritonus", en: "Up to the octave with tritone" },
+        desc: {
+          de: "Kleine Sekunde bis Oktave inklusive Tritonus, aufwärts, abwärts & zusammen",
+          en: "Minor second to octave including the tritone, ascending, descending & harmonic"
+        },
+        modes: ["interval-melodic", "interval-melodic-down", "interval-harmonic"],
+        fixedIntervalPool: ["m2", "M2", "m3", "M3", "P4", "TT", "P5", "m6", "M6", "m7", "M7", "P8"],
+        apply: { intervalDifficulty: 5, keyMode: "all" }
+      },
       {
         id: "interval_custom",
         levelNumber: 6,
@@ -2217,8 +2258,8 @@ const EXAM_CATEGORY_LEVELS = {
         levelNumber: 4,
         title: { de: "Stufe 4 • Meister-Harmonik", en: "Level 4 • Master Harmony" },
         desc: {
-          de: "Alle Stufen inkl. bII7 (Neapolitaner), zufälliger Takt & alle 12 Tonarten",
-          en: "All degrees incl. bII7 (Neapolitan), random bar & all 12 keys"
+          de: "Alle Stufen inkl. ♭II7 (Tritonus-Substitut), zufälliger Takt & alle 12 Tonarten",
+          en: "All degrees incl. ♭II7 (tritone substitute), random bar & all 12 keys"
         },
         modes: ["cadence"],
         apply: { difficulty: 4, cadencePos: "random", keyMode: "all" }

@@ -196,7 +196,8 @@ function applyExplorerCategoryNodeFilter(container, categoryKey) {
 function filterExplorerExamPresets(categoryKey, presets) {
   if (!isExplorerModeEnabled() || !Array.isArray(presets)) return presets;
   const filtered = presets.filter(p => {
-    if (!p || p.isCustomIntervalExam || p.isCustomSolfegeExam) return false;
+    // Eigene Zusammenstellung und prüfungsnahe Umfänge (alle Intervalle bis zur Oktave) bleiben ausgeblendet
+    if (!p || p.isCustomIntervalExam || p.isCustomSolfegeExam || p.examGroup === "range") return false;
     const lvl = Number(p.levelNumber) || 1;
     return lvl <= EXPLORER_MODE_POLICY.examMaxLevelNumber;
   });

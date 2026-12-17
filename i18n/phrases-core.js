@@ -5274,15 +5274,15 @@ registerColocatedPhrases({
     tr: "12 tonalitenin tamamında tüm akor türleri ve çevrimler",
     ar: "جميع أنواع التآلفات والانقلابات في جميع السلالم الـ 12"
   },
-  "Alle Stufen inkl. bII7 (Neapolitaner), zufälliger Takt & alle 12 Tonarten": {
-    fr: "Tous les degrés incl. ♭II7 (napolitain), mesure aléatoire & 12 tonalités",
-    es: "Todos los grados incl. ♭II7 (napolitano), compás aleatorio y 12 tonalidades",
-    it: "Tutti i gradi incl. bII7 (napoletano), battuta casuale e tutte le 12 tonalità",
-    pl: "Wszystkie stopnie z bII7, losowy takt i wszystkie 12 tonacji",
-    uk: "Усі ступені включно з bII7 (неаполітанський), випадковий такт і 12 тональностей",
-    ur: "تمام درجات مع bII7 (نیوپولٹن)، بے ترتیب بار اور تمام 12 کلیدیں",
-    tr: "bII7 (Napoliten) dahil tüm dereceler, rastgele ölçü ve tüm 12 tonalite",
-    ar: "جميع الدرجات تشمل bII7 (النابولي)، مازورة عشوائية وجميع السلالم الـ 12"
+  "Alle Stufen inkl. ♭II7 (Tritonus-Substitut), zufälliger Takt & alle 12 Tonarten": {
+    fr: "Tous les degrés incl. ♭II7 (substitution tritonique), mesure aléatoire & 12 tonalités",
+    es: "Todos los grados incl. ♭II7 (sustituto tritonal), compás aleatorio y 12 tonalidades",
+    it: "Tutti i gradi incl. ♭II7 (sostituzione di tritono), battuta casuale e tutte le 12 tonalità",
+    pl: "Wszystkie stopnie z ♭II7 (substytut trytonowy), losowy takt i wszystkie 12 tonacji",
+    uk: "Усі ступені включно з ♭II7 (тритонова заміна), випадковий такт і 12 тональностей",
+    ur: "تمام درجات مع ♭II7 (ٹرائٹون متبادل)، بے ترتیب بار اور تمام 12 کلیدیں",
+    tr: "♭II7 (triton ikamesi) dahil tüm dereceler, rastgele ölçü ve tüm 12 tonalite",
+    ar: "جميع الدرجات تشمل ♭II7 (بديل التريتون)، مازورة عشوائية وجميع السلالم الـ 12"
   },
   "Alle Töne, alle Tonarten & Sprünge über mehrere Oktavlagen": {
     fr: "Toutes notes, toutes tonalités & sauts sur plusieurs octaves",
@@ -10018,6 +10018,156 @@ registerColocatedPhrases({
     uk: "Знаки й терміни",
     ur: "علامات اور اصطلاحات",
     ar: "الرموز والمصطلحات"
+  },
+  "Musiklehre & Gehör · Grundstufe": {
+    fr: "Théorie & oreille · niveau de base",
+    es: "Teoría y oído · nivel básico",
+    it: "Teoria e orecchio · livello base",
+    pl: "Teoria i słuch · poziom podstawowy",
+    tr: "Teori ve kulak · temel düzey",
+    uk: "Теорія і слух · базовий рівень",
+    ur: "نظریہ اور سماعت · بنیادی سطح",
+    ar: "النظرية والأذن · المستوى الأساسي"
+  },
+  "Musiklehre & Gehör · Aufbaustufe": {
+    fr: "Théorie & oreille · niveau intermédiaire",
+    es: "Teoría y oído · nivel intermedio",
+    it: "Teoria e orecchio · livello intermedio",
+    pl: "Teoria i słuch · poziom średni",
+    tr: "Teori ve kulak · orta düzey",
+    uk: "Теорія і слух · середній рівень",
+    ur: "نظریہ اور سماعت · درمیانی سطح",
+    ar: "النظرية والأذن · المستوى المتوسط"
+  },
+  "Musiklehre & Gehör · Oberstufe": {
+    fr: "Théorie & oreille · niveau avancé",
+    es: "Teoría y oído · nivel avanzado",
+    it: "Teoria e orecchio · livello avanzato",
+    pl: "Teoria i słuch · poziom zaawansowany",
+    tr: "Teori ve kulak · ileri düzey",
+    uk: "Теорія і слух · високий рівень",
+    ur: "نظریہ اور سماعت · اعلیٰ سطح",
+    ar: "النظرية والأذن · المستوى المتقدم"
+  },
+  "Takt, Intervalle bis zur Quinte, Noten und Fachbegriffe – angelehnt an die Theorie- und Gehörprüfung auf Bronze-Niveau (D1). Unabhängig, nicht offiziell.": {
+    fr: "Mesure, intervalles jusqu’à la quinte, notes et termes musicaux – inspiré de l’examen de théorie et d’oreille de niveau bronze (D1) des fédérations musicales allemandes. Indépendant, non officiel.",
+    es: "Compás, intervalos hasta la quinta, notas y términos musicales: basado en el examen de teoría y oído de nivel bronce (D1) de las federaciones musicales alemanas. Independiente, no oficial.",
+    it: "Metro, intervalli fino alla quinta, note e termini musicali – ispirato all’esame di teoria e orecchio di livello bronzo (D1) delle federazioni musicali tedesche. Indipendente, non ufficiale.",
+    pl: "Metrum, interwały do kwinty, nuty i terminy muzyczne – wzorowane na niemieckim egzaminie z teorii i słuchu na poziomie brązowym (D1). Niezależne, nieoficjalne.",
+    tr: "Ölçü, beşliye kadar aralıklar, notalar ve müzik terimleri – Alman müzik birliklerinin bronz düzey (D1) teori ve kulak sınavı örnek alınarak. Bağımsız, resmî değil.",
+    uk: "Розмір, інтервали до квінти, ноти й музичні терміни – за зразком німецького іспиту з теорії та слуху бронзового рівня (D1). Незалежно, неофіційно.",
+    ur: "تال، پنجم تک وقفے، سُر اور موسیقی کی اصطلاحات – جرمن موسیقی انجمنوں کے کانسی درجے (D1) کے نظریہ و سماعت امتحان کی طرز پر۔ آزاد، غیر سرکاری۔",
+    ar: "الميزان، الفواصل حتى الخامسة، النوتات والمصطلحات الموسيقية – على غرار امتحان النظرية والأذن للمستوى البرونزي (D1) لدى الاتحادات الموسيقية الألمانية. مستقل وغير رسمي."
+  },
+  "Vier Taktarten, Intervalle bis zur Oktave, Melodien und alle Tonarten – angelehnt an die Theorie- und Gehörprüfung auf Silber-Niveau (D2). Unabhängig, nicht offiziell.": {
+    fr: "Quatre mesures, intervalles jusqu’à l’octave, mélodies et toutes les tonalités – inspiré de l’examen de théorie et d’oreille de niveau argent (D2) des fédérations musicales allemandes. Indépendant, non officiel.",
+    es: "Cuatro compases, intervalos hasta la octava, melodías y todas las tonalidades: basado en el examen de teoría y oído de nivel plata (D2) de las federaciones musicales alemanas. Independiente, no oficial.",
+    it: "Quattro metri, intervalli fino all’ottava, melodie e tutte le tonalità – ispirato all’esame di teoria e orecchio di livello argento (D2) delle federazioni musicali tedesche. Indipendente, non ufficiale.",
+    pl: "Cztery metra, interwały do oktawy, melodie i wszystkie tonacje – wzorowane na niemieckim egzaminie z teorii i słuchu na poziomie srebrnym (D2). Niezależne, nieoficjalne.",
+    tr: "Dört ölçü türü, sekizliye kadar aralıklar, ezgiler ve tüm tonlar – Alman müzik birliklerinin gümüş düzey (D2) teori ve kulak sınavı örnek alınarak. Bağımsız, resmî değil.",
+    uk: "Чотири розміри, інтервали до октави, мелодії та всі тональності – за зразком німецького іспиту з теорії та слуху срібного рівня (D2). Незалежно, неофіційно.",
+    ur: "چار تالیں، آکٹیو تک وقفے، دھنیں اور تمام کلیدیں – جرمن موسیقی انجمنوں کے چاندی درجے (D2) کے نظریہ و سماعت امتحان کی طرز پر۔ آزاد، غیر سرکاری۔",
+    ar: "أربعة موازين، الفواصل حتى الأوكتاف، الألحان وجميع السلالم – على غرار امتحان النظرية والأذن للمستوى الفضي (D2) لدى الاتحادات الموسيقية الألمانية. مستقل وغير رسمي."
+  },
+  "Tritonus, Dreiklänge mit Umkehrungen, Septakkorde und Melodiediktat – angelehnt an die Theorie- und Gehörprüfung auf Gold-Niveau (D3). Unabhängig, nicht offiziell.": {
+    fr: "Triton, accords de trois sons avec renversements, accords de septième et dictée mélodique – inspiré de l’examen de théorie et d’oreille de niveau or (D3) des fédérations musicales allemandes. Indépendant, non officiel.",
+    es: "Tritono, tríadas con inversiones, acordes de séptima y dictado melódico: basado en el examen de teoría y oído de nivel oro (D3) de las federaciones musicales alemanas. Independiente, no oficial.",
+    it: "Tritono, triadi con rivolti, accordi di settima e dettato melodico – ispirato all’esame di teoria e orecchio di livello oro (D3) delle federazioni musicali tedesche. Indipendente, non ufficiale.",
+    pl: "Tryton, trójdźwięki z przewrotami, septymakordy i dyktando melodyczne – wzorowane na niemieckim egzaminie z teorii i słuchu na poziomie złotym (D3). Niezależne, nieoficjalne.",
+    tr: "Triton, çevrimli üç sesliler, yedili akorlar ve ezgi dikte – Alman müzik birliklerinin altın düzey (D3) teori ve kulak sınavı örnek alınarak. Bağımsız, resmî değil.",
+    uk: "Тритон, тризвуки з оберненнями, септакорди й мелодичний диктант – за зразком німецького іспиту з теорії та слуху золотого рівня (D3). Незалежно, неофіційно.",
+    ur: "ٹرائٹون، الٹاؤ کے ساتھ سہ آوازی کارڈ، سیونتھ کارڈ اور دھن کی املا – جرمن موسیقی انجمنوں کے سونے درجے (D3) کے نظریہ و سماعت امتحان کی طرز پر۔ آزاد، غیر سرکاری۔",
+    ar: "التريتون، الثلاثيات مع انقلاباتها، كوردات السابعة والإملاء اللحني – على غرار امتحان النظرية والأذن للمستوى الذهبي (D3) لدى الاتحادات الموسيقية الألمانية. مستقل وغير رسمي."
+  },
+  "Intervalle bis zur Quinte": {
+    fr: "Intervalles jusqu’à la quinte",
+    es: "Intervalos hasta la quinta",
+    it: "Intervalli fino alla quinta",
+    pl: "Interwały do kwinty",
+    tr: "Beşliye kadar aralıklar",
+    uk: "Інтервали до квінти",
+    ur: "پنجم تک وقفے",
+    ar: "الفواصل حتى الخامسة"
+  },
+  "Noten und Zeichen": {
+    fr: "Notes et signes",
+    es: "Notas y signos",
+    it: "Note e segni",
+    pl: "Nuty i znaki",
+    tr: "Notalar ve işaretler",
+    uk: "Ноти й знаки",
+    ur: "سُر اور علامات",
+    ar: "النوتات والرموز"
+  },
+  "Dur-Tonarten und Dreiklang": {
+    fr: "Tonalités majeures et accord parfait",
+    es: "Tonalidades mayores y tríada",
+    it: "Tonalità maggiori e triade",
+    pl: "Tonacje durowe i trójdźwięk",
+    tr: "Majör tonlar ve üç ses",
+    uk: "Мажорні тональності й тризвук",
+    ur: "میجر کلیدیں اور سہ آوازی کارڈ",
+    ar: "السلالم الكبيرة والثلاثي"
+  },
+  "Rhythmus in vier Taktarten": {
+    fr: "Rythme dans quatre mesures",
+    es: "Ritmo en cuatro compases",
+    it: "Ritmo in quattro metri",
+    pl: "Rytm w czterech metrach",
+    tr: "Dört ölçüde ritim",
+    uk: "Ритм у чотирьох розмірах",
+    ur: "چار تالوں میں تال",
+    ar: "الإيقاع في أربعة موازين"
+  },
+  "Intervalle bis zur Oktave": {
+    fr: "Intervalles jusqu’à l’octave",
+    es: "Intervalos hasta la octava",
+    it: "Intervalli fino all’ottava",
+    pl: "Interwały do oktawy",
+    tr: "Sekizliye kadar aralıklar",
+    uk: "Інтервали до октави",
+    ur: "آکٹیو تک وقفے",
+    ar: "الفواصل حتى الأوكتاف"
+  },
+  "Musiklehre": {
+    fr: "Théorie musicale",
+    es: "Teoría musical",
+    it: "Teoria musicale",
+    pl: "Zasady muzyki",
+    tr: "Müzik teorisi",
+    uk: "Музична теорія",
+    ur: "موسیقی کا نظریہ",
+    ar: "نظرية الموسيقى"
+  },
+  "Intervalle mit Tritonus": {
+    fr: "Intervalles avec triton",
+    es: "Intervalos con tritono",
+    it: "Intervalli con tritono",
+    pl: "Interwały z trytonem",
+    tr: "Triton dahil aralıklar",
+    uk: "Інтервали з тритоном",
+    ur: "ٹرائٹون سمیت وقفے",
+    ar: "الفواصل مع التريتون"
+  },
+  "Dreiklänge hören": {
+    fr: "Entendre les accords de trois sons",
+    es: "Oír tríadas",
+    it: "Ascoltare le triadi",
+    pl: "Słyszenie trójdźwięków",
+    tr: "Üç sesli akorları duymak",
+    uk: "Чути тризвуки",
+    ur: "سہ آوازی کارڈ سننا",
+    ar: "سماع الثلاثيات"
+  },
+  "Rhythmus, Zeichen und Ablauf": {
+    fr: "Rythme, signes et déroulement",
+    es: "Ritmo, signos y estructura",
+    it: "Ritmo, segni e percorso",
+    pl: "Rytm, znaki i przebieg",
+    tr: "Ritim, işaretler ve akış",
+    uk: "Ритм, знаки й порядок виконання",
+    ur: "تال، علامات اور ترتیب",
+    ar: "الإيقاع والرموز ومسار العزف"
   },
   "Wissensartikel": {
     fr: "Article de connaissances",

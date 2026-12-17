@@ -2274,6 +2274,86 @@ registerColocatedPhrases({
     tr: "Doğal Minörde küçük üçlü, küçük altılı ve küçük yedili dahil tüm 8 aralık",
     ar: "جميع المسافات الثماني في السلم الصغير الطبيعي بما فيها الثالثة الصغيرة والسادسة الصغيرة والسابعة الصغيرة"
   },
+  "Bis zur Quinte": {
+    fr: "Jusqu’à la quinte",
+    es: "Hasta la quinta",
+    it: "Fino alla quinta",
+    pl: "Do kwinty",
+    tr: "Beşliye kadar",
+    uk: "До квінти",
+    ur: "پنجم تک",
+    ar: "حتى الخامسة"
+  },
+  "Bis zur Oktave": {
+    fr: "Jusqu’à l’octave",
+    es: "Hasta la octava",
+    it: "Fino all’ottava",
+    pl: "Do oktawy",
+    tr: "Sekizliye kadar",
+    uk: "До октави",
+    ur: "آکٹیو تک",
+    ar: "حتى الأوكتاف"
+  },
+  "Bis zur Oktave mit Tritonus": {
+    fr: "Jusqu’à l’octave avec triton",
+    es: "Hasta la octava con tritono",
+    it: "Fino all’ottava con tritono",
+    pl: "Do oktawy z trytonem",
+    tr: "Triton dahil sekizliye kadar",
+    uk: "До октави з тритоном",
+    ur: "ٹرائٹون سمیت آکٹیو تک",
+    ar: "حتى الأوكتاف مع التريتون"
+  },
+  "Kleine Sekunde bis reine Quinte, aufwärts, abwärts & zusammen in allen Tonarten": {
+    fr: "Seconde mineure à quinte juste, ascendant, descendant & harmonique dans toutes les tonalités",
+    es: "De segunda menor a quinta justa, ascendente, descendente y simultáneo en todas las tonalidades",
+    it: "Dalla seconda minore alla quinta giusta, ascendente, discendente e armonico in tutte le tonalità",
+    pl: "Od sekundy małej do kwinty czystej, w górę, w dół i jednocześnie we wszystkich tonacjach",
+    tr: "Küçük ikiliden tam beşliye, çıkıcı, inici ve eşzamanlı, tüm tonlarda",
+    uk: "Від малої секунди до чистої квінти, вгору, вниз і разом у всіх тональностях",
+    ur: "چھوٹی سیکنڈ سے خالص پنجم تک، اوپر، نیچے اور ایک ساتھ، تمام کلیدوں میں",
+    ar: "من الثانية الصغيرة إلى الخامسة التامة، صعودًا وهبوطًا ومعًا في جميع السلالم"
+  },
+  "Alle kleinen, großen & reinen Intervalle bis zur Oktave (ohne Tritonus), aufwärts, abwärts & zusammen": {
+    fr: "Tous les intervalles mineurs, majeurs & justes jusqu’à l’octave (sans triton), ascendant, descendant & harmonique",
+    es: "Todos los intervalos menores, mayores y justos hasta la octava (sin tritono), ascendente, descendente y simultáneo",
+    it: "Tutti gli intervalli minori, maggiori e giusti fino all’ottava (senza tritono), ascendente, discendente e armonico",
+    pl: "Wszystkie interwały małe, wielkie i czyste do oktawy (bez trytonu), w górę, w dół i jednocześnie",
+    tr: "Sekizliye kadar tüm küçük, büyük ve tam aralıklar (tritonsuz), çıkıcı, inici ve eşzamanlı",
+    uk: "Усі малі, великі й чисті інтервали до октави (без тритона), вгору, вниз і разом",
+    ur: "آکٹیو تک تمام چھوٹے، بڑے اور خالص وقفے (ٹرائٹون کے بغیر)، اوپر، نیچے اور ایک ساتھ",
+    ar: "جميع الفواصل الصغيرة والكبيرة والتامة حتى الأوكتاف (بدون التريتون)، صعودًا وهبوطًا ومعًا"
+  },
+  "Kleine Sekunde bis Oktave inklusive Tritonus, aufwärts, abwärts & zusammen": {
+    fr: "Seconde mineure à octave, triton compris, ascendant, descendant & harmonique",
+    es: "De segunda menor a octava, tritono incluido, ascendente, descendente y simultáneo",
+    it: "Dalla seconda minore all’ottava, tritono incluso, ascendente, discendente e armonico",
+    pl: "Od sekundy małej do oktawy z trytonem, w górę, w dół i jednocześnie",
+    tr: "Triton dahil küçük ikiliden sekizliye, çıkıcı, inici ve eşzamanlı",
+    uk: "Від малої секунди до октави з тритоном, вгору, вниз і разом",
+    ur: "ٹرائٹون سمیت چھوٹی سیکنڈ سے آکٹیو تک، اوپر، نیچے اور ایک ساتھ",
+    ar: "من الثانية الصغيرة إلى الأوكتاف مع التريتون، صعودًا وهبوطًا ومعًا"
+  },
+  "Nach Umfang (prüfungsnah)": {
+    fr: "Par étendue (format examen)",
+    es: "Por extensión (tipo examen)",
+    it: "Per estensione (stile esame)",
+    pl: "Według zakresu (jak na egzaminie)",
+    tr: "Aralık genişliğine göre (sınav tarzı)",
+    uk: "За діапазоном (як на іспиті)",
+    ur: "وسعت کے مطابق (امتحانی انداز)",
+    ar: "حسب المدى (بأسلوب الامتحان)"
+  },
+  "Genau die Intervalle, die viele Musikprüfungen verlangen – nacheinander auf- und abwärts sowie zusammen.": {
+    fr: "Exactement les intervalles demandés par de nombreux examens de musique – successifs, ascendants et descendants, ainsi que simultanés.",
+    es: "Justo los intervalos que piden muchos exámenes de música: sucesivos, ascendentes y descendentes, y simultáneos.",
+    it: "Esattamente gli intervalli richiesti da molti esami di musica – in successione, ascendenti e discendenti, e simultanei.",
+    pl: "Dokładnie te interwały, których wymaga wiele egzaminów muzycznych – kolejno w górę i w dół oraz jednocześnie.",
+    tr: "Birçok müzik sınavının istediği aralıklar – ardışık olarak çıkıcı ve inici, ayrıca eşzamanlı.",
+    uk: "Саме ті інтервали, яких вимагають багато музичних іспитів, – послідовно вгору й униз, а також разом.",
+    ur: "بالکل وہی وقفے جو بہت سے موسیقی امتحانات میں پوچھے جاتے ہیں – یکے بعد دیگرے اوپر اور نیچے، اور ایک ساتھ۔",
+    ar: "الفواصل نفسها التي تطلبها كثير من امتحانات الموسيقى – متتالية صعودًا وهبوطًا، ومعًا."
+  },
   "Stufe 4 • Dur & Moll gemischt": {
     fr: "Niveau 4 • Majeur & Mineur mélangés",
     es: "Nivel 4 • Mayor y Menor combinados",

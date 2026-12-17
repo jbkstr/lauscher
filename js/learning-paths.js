@@ -2,7 +2,8 @@
  * Lauscher • Lernpfade (js/learning-paths.js)
  *
  * Ein Lernpfad ist eine kuratierte Reihenfolge vorhandener Bausteine – keine eigene Übungstechnik:
- * - `practice`: eine Übungsstufe (Modus + Stufe), erledigt, sobald sie „sicher“ sitzt (Häkchen in profile.levelStats)
+ * - `practice`: eine Übungsstufe (Modus + Stufe, optional `options` aus LEARNING_PATH_STEP_OPTION_KEYS, z. B.
+ *   Melodie-Stil oder Generalvorzeichen), erledigt, sobald sie „sicher“ sitzt (Häkchen in profile.levelStats)
  * - `exam`: eine Prüfungs-Vorlage aus EXAM_CATEGORY_LEVELS, erledigt ab `pass` % (Bestwert bzw. Wiederholungs-Plan)
  * - `article`: ein Wissensartikel, erledigt, sobald er einmal geöffnet wurde (achievements.stats.knowledgeSeen)
  *
@@ -172,6 +173,154 @@ const LEARNING_PATHS = Object.freeze([
         ])
       })
     ])
+  }),
+  // Prüfungsorientierte Pfade (Stufe 3): angelehnt an die Theorie- und Gehörprüfungen D1–D3 der Musikverbände.
+  // Namen nur beschreibend; Hinweis „unabhängig, nicht offiziell“ in legal.js (Nutzungsbedingungen, Abschnitt 5).
+  Object.freeze({
+    id: "theory-ear-1",
+    icon: "route",
+    accent: "sage",
+    weeks: 6,
+    title: () => tr("Musiklehre & Gehör · Grundstufe", "Theory & Ear · Foundation"),
+    desc: () => tr(
+      "Takt, Intervalle bis zur Quinte, Noten und Fachbegriffe – angelehnt an die Theorie- und Gehörprüfung auf Bronze-Niveau (D1). Unabhängig, nicht offiziell.",
+      "Metre, intervals up to the fifth, notes and musical terms – modelled on the bronze-level (D1) theory and ear exam. Independent, not official."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Puls und Takt", "Pulse and metre"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "rhythm-meter", level: 1 },
+          { kind: "practice", mode: "rhythm-tap", level: 1 },
+          { kind: "practice", mode: "rhythm-dictation", level: 1 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Intervalle bis zur Quinte", "Intervals up to the fifth"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "interval-melodic", level: 1 },
+          { kind: "practice", mode: "interval-melodic", level: 2 },
+          { kind: "practice", mode: "interval-melodic", level: 7 },
+          { kind: "exam", category: "interval", preset: "interval_range_5th" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Noten und Zeichen", "Notes and signs"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "notation-treble", level: 1 },
+          { kind: "practice", mode: "notation-bass", level: 1 },
+          { kind: "practice", mode: "notation-symbols", level: 1 },
+          { kind: "practice", mode: "notation-symbols", level: 2 },
+          { kind: "practice", mode: "notation-symbols", level: 3 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Dur-Tonarten und Dreiklang", "Major keys and triads"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "notation-treble", level: 2, options: { notationKeyMode: "easy" } },
+          { kind: "practice", mode: "notation-interval-melodic", level: 3 },
+          { kind: "practice", mode: "notation-chords", level: 1 },
+          { kind: "article", id: "art-functional" }
+        ])
+      })
+    ])
+  }),
+  Object.freeze({
+    id: "theory-ear-2",
+    icon: "route",
+    accent: "peach",
+    weeks: 8,
+    title: () => tr("Musiklehre & Gehör · Aufbaustufe", "Theory & Ear · Intermediate"),
+    desc: () => tr(
+      "Vier Taktarten, Intervalle bis zur Oktave, Melodien und alle Tonarten – angelehnt an die Theorie- und Gehörprüfung auf Silber-Niveau (D2). Unabhängig, nicht offiziell.",
+      "Four time signatures, intervals up to the octave, melodies and all keys – modelled on the silver-level (D2) theory and ear exam. Independent, not official."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Rhythmus in vier Taktarten", "Rhythm in four time signatures"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "rhythm-meter", level: 2 },
+          { kind: "practice", mode: "rhythm-dictation", level: 2 },
+          { kind: "practice", mode: "rhythm-tap", level: 2 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Intervalle bis zur Oktave", "Intervals up to the octave"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "interval-melodic", level: 4 },
+          { kind: "practice", mode: "interval-melodic-down", level: 4 },
+          { kind: "practice", mode: "interval-harmonic", level: 4 },
+          { kind: "practice", mode: "interval-melodic", level: 9 },
+          { kind: "exam", category: "interval", preset: "interval_range_octave" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Melodien nachspüren", "Tracing melodies"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "melody", level: "do-fa", options: { melodyStyle: "rhythmic" } },
+          { kind: "practice", mode: "melody", level: "sol-do", options: { melodyStyle: "rhythmic" } },
+          { kind: "practice", mode: "melody", level: "full", options: { melodyStyle: "dictation" } }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Musiklehre", "Music theory"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "notation-mixed", level: 2 },
+          { kind: "practice", mode: "notation-interval-harmonic", level: 4 },
+          { kind: "practice", mode: "notation-chords", level: 2 },
+          { kind: "exam", category: "notation", preset: "notation_l6" }
+        ])
+      })
+    ])
+  }),
+  Object.freeze({
+    id: "theory-ear-3",
+    icon: "route",
+    accent: "lilac",
+    weeks: 10,
+    title: () => tr("Musiklehre & Gehör · Oberstufe", "Theory & Ear · Advanced"),
+    desc: () => tr(
+      "Tritonus, Dreiklänge mit Umkehrungen, Septakkorde und Melodiediktat – angelehnt an die Theorie- und Gehörprüfung auf Gold-Niveau (D3). Unabhängig, nicht offiziell.",
+      "Tritone, triads with inversions, seventh chords and melody dictation – modelled on the gold-level (D3) theory and ear exam. Independent, not official."
+    ),
+    stages: Object.freeze([
+      Object.freeze({
+        title: () => tr("Intervalle mit Tritonus", "Intervals with the tritone"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "interval-melodic", level: 5 },
+          { kind: "practice", mode: "interval-melodic-down", level: 5 },
+          { kind: "practice", mode: "interval-harmonic", level: 5 },
+          { kind: "exam", category: "interval", preset: "interval_range_tritone" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Dreiklänge hören", "Hearing triads"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "chord-arp-up", level: 1 },
+          { kind: "practice", mode: "interval-chords", level: 1 },
+          { kind: "practice", mode: "chord-inversions", level: 1 },
+          { kind: "exam", category: "chords", preset: "chords_l1" }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Akkorde lesen", "Reading chords"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "notation-chords", level: 3 },
+          { kind: "practice", mode: "notation-chords", level: 4 },
+          { kind: "practice", mode: "notation-interval-mixed", level: 7 },
+          { kind: "practice", mode: "chord-inversions", level: 2 }
+        ])
+      }),
+      Object.freeze({
+        title: () => tr("Rhythmus, Zeichen und Ablauf", "Rhythm, signs and roadmaps"),
+        steps: Object.freeze([
+          { kind: "practice", mode: "rhythm-meter", level: 3 },
+          { kind: "practice", mode: "rhythm-dictation", level: 3 },
+          { kind: "practice", mode: "notation-symbols", level: 4 },
+          { kind: "exam", category: "melody", preset: "melody_l5" }
+        ])
+      })
+    ])
   })
 ]);
 
@@ -191,21 +340,58 @@ function getLearningPathSteps(path) {
   return out;
 }
 
+/**
+ * Optionen, die ein Übungsschritt zusätzlich zur Stufe mitbringen darf (`options: { … }`).
+ * Werte prüft sanitizeExerciseConfig (js/catalogs.js) – wie bei gemerkten Übungen und Übe-Mixen.
+ */
+const LEARNING_PATH_STEP_OPTION_KEYS = Object.freeze([
+  "melodyStyle", "melodyKeyMode", "melodyOctaveMode", "notationKeyMode",
+  "cadencePos", "keyMode", "rhythmTapReadMode", "singIntervalDirection"
+]);
+
+/** Bereinigte Übungs-Konfiguration eines Schritts (Modus, Stufe, erlaubte Optionen) – Grundlage für Start & Schlüssel */
+function getLearningPathStepConfig(step) {
+  if (!step || step.kind !== "practice") return null;
+  const raw = { mode: step.mode, level: step.level };
+  const opts = step.options && typeof step.options === "object" ? step.options : {};
+  LEARNING_PATH_STEP_OPTION_KEYS.forEach((key) => {
+    if (opts[key] !== undefined) raw[key] = opts[key];
+  });
+  return typeof sanitizeExerciseConfig === "function" ? sanitizeExerciseConfig(raw) : raw;
+}
+
 /** Einstellungen, die eine Übungsstufe beim Start bekommt (Grundlage für Start & Fortschritts-Schlüssel) */
 function getLearningPathStepSettings(step) {
-  if (!step || step.kind !== "practice") return null;
+  const cfg = getLearningPathStepConfig(step);
+  if (!cfg) return null;
   const levelKey = getExerciseModeLevelSettingKey(step.mode);
-  const s = { mode: step.mode, rhythmTapReadMode: false };
+  const s = { mode: step.mode, rhythmTapReadMode: Boolean(cfg.rhythmTapReadMode) };
   if (levelKey) s[levelKey] = step.level;
-  if (step.mode === "cadence" || step.mode === "cadence-minor") s.cadencePos = "last";
+  if (step.mode === "cadence" || step.mode === "cadence-minor") s.cadencePos = cfg.cadencePos === "random" ? "random" : "last";
   if (step.mode === "melody") {
     s.melodyRange = step.level;
-    s.melodyKeyMode = "fixed";
-    s.melodyOctaveMode = "single";
-    s.melodyStyle = "steady";
+    s.melodyKeyMode = cfg.melodyKeyMode || "fixed";
+    s.melodyOctaveMode = cfg.melodyOctaveMode || "single";
+    s.melodyStyle = cfg.melodyStyle || "steady";
   }
-  if (typeof isNotationMode === "function" && isNotationMode(step.mode)) s.notationKeyMode = "none";
+  if (typeof isNotationMode === "function" && isNotationMode(step.mode)) s.notationKeyMode = cfg.notationKeyMode || "none";
   return s;
+}
+
+/** Kurzer Zusatz für Schritte mit Optionen (z. B. „Kombi-Diktat“, „Tonarten 1–2 ♯/♭“) */
+function getLearningPathStepOptionLabel(step) {
+  const cfg = getLearningPathStepConfig(step);
+  if (!cfg) return "";
+  const parts = [];
+  if (cfg.melodyStyle === "rhythmic") parts.push(tr("Rhythmische Melodie", "Rhythmic Melody"));
+  if (cfg.melodyStyle === "dictation") parts.push(tr("Kombi-Diktat", "Full Dictation"));
+  if (cfg.melodyKeyMode === "random") parts.push(tr("Zufallstonarten", "Random keys"));
+  if (cfg.notationKeyMode && typeof getLocalizedNotationKeyModeLabel === "function") {
+    parts.push(getLocalizedNotationKeyModeLabel(cfg.notationKeyMode, true));
+  }
+  if (cfg.cadencePos === "random") parts.push(tr("Zufälliger Takt", "Random bar"));
+  if (cfg.rhythmTapReadMode) parts.push(tr("Vom Blatt", "Sight-tap"));
+  return parts.join(" · ");
 }
 
 /** Eindeutiger Schlüssel eines Schritts (Übung: Fortschritts-Schlüssel der Stufe) */
@@ -315,9 +501,11 @@ function getLearningPathStepTitle(step) {
 function getLearningPathStepSub(step) {
   if (!step) return "";
   if (step.kind === "practice") {
-    return typeof getLevelDisplayForMix === "function"
+    const levelText = typeof getLevelDisplayForMix === "function"
       ? getLevelDisplayForMix(step.mode, step.level)
       : tf("Stufe {lvl}", "Level {lvl}", { lvl: step.level });
+    const optionText = getLearningPathStepOptionLabel(step);
+    return optionText ? `${levelText} · ${optionText}` : levelText;
   }
   if (step.kind === "exam") {
     const preset = typeof getExamPresetById === "function" ? getExamPresetById(step.category, step.preset) : null;
@@ -421,8 +609,7 @@ function launchLearningPathStep(pathId, stepKey) {
   if (state.dailyRound?.active && typeof endDailyRound === "function") endDailyRound({ reason: "replaced" });
   if (state.practiceMix?.active && typeof endPracticeMix === "function") endPracticeMix({ reason: "replaced" });
 
-  const cfg = { mode: step.mode, level: step.level };
-  if (step.mode === "melody") cfg.melodyRange = step.level;
+  const cfg = getLearningPathStepConfig(step);
   const { applied, hasCustomBpm } = applyFullExerciseConfigToState(cfg);
   if (!applied) return false;
   if (typeof markSessionActivity === "function") markSessionActivity();

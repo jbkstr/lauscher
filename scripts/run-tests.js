@@ -607,6 +607,8 @@ runTest("Stand pro Stufe: Schlüssel passend zu den Stufen-Knöpfen, zählen & s
     [{ launchChord: "midi-chord", chordLvl: "4" }, s => { s.setMode("midi-chord"); s.setMidiPlayLevel("midi-chord", 4); }],
     [{ launchMelody: "sol-do", melodyKey: "random", melodyOctave: "multi", melodyStyle: "steady" }, s => { s.setMode("melody"); s.setMelodyConfig("sol-do", "random", "multi", "steady"); }],
     [{ launchSolfege: "12" }, s => { s.setMode("solfege"); s.setSolfegeDifficulty(12); }],
+    [{ launchSingInt: "4" }, s => { s.setMode("sing-interval"); s.setSingMatchLevel("sing-interval", "4"); }],
+    [{ launchSingDegree: "5" }, s => { s.setMode("sing-degree"); s.setSingMatchLevel("sing-degree", 5); }],
     [{ launchRhythm: "rhythm-tap", rhythmRead: "1", rhythmLvl: "3" }, s => s.setRhythmLevel("rhythm-tap", 3, true)],
     [{ launchRhythm: "rhythm-dictation", rhythmLvl: "2" }, s => s.setRhythmLevel("rhythm-dictation", 2, false)],
     [{ launchProd: "prod-soundstage", prodLvl: "4" }, s => s.setProdLevel("prod-soundstage", 4)],
@@ -5687,6 +5689,15 @@ runTest("Lernpfade: Verweise gültig, Fortschritt abgeleitet, Schritt-Start pass
         assert.ok(spec, `Unbekannter Modus ${step.mode} in ${path.id}`);
         assert.ok(spec.levels.includes(step.level), `Ungültige Stufe ${step.mode}:${step.level} in ${path.id}`);
         assert.ok(keyRe.test(key), `Stufen-Schlüssel ${key} passt nicht zu levelStats`);
+        // Optionen: nur erlaubte Schlüssel, und jede Angabe muss die Bereinigung überstehen (kein stiller Verlust)
+        if (step.options !== undefined) {
+          const allowedOpts = getLex("LEARNING_PATH_STEP_OPTION_KEYS");
+          const cfg = sb.getLearningPathStepConfig(step);
+          for (const [optKey, optVal] of Object.entries(step.options)) {
+            assert.ok(allowedOpts.includes(optKey), `Unbekannte Schritt-Option ${optKey} in ${path.id}`);
+            assert.equal(cfg[optKey], optVal, `Schritt-Option ${optKey}=${optVal} in ${path.id} wird verworfen`);
+          }
+        }
       } else if (step.kind === "exam") {
         assert.ok(sb.getExamPresetById(step.category, step.preset), `Unbekannte Prüfung ${step.category}/${step.preset}`);
       } else if (step.kind === "article") {

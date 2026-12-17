@@ -384,9 +384,16 @@ function getExamLevelTierTone(levelNumber, maxLevel) {
   return ["sage", "peach", "lilac"][Math.min(2, Math.floor(((num - 1) * 3) / max))];
 }
 
+// Prüfungsnahe Intervall-Umfänge (examGroup "range") haben eine eigene Stufenzählung 1–3
+const EXAM_RANGE_GROUP_MAX_LEVEL = 3;
+
 function buildExamLevelTileHtml(preset, maxLevel) {
   if (preset.examGroup === "play") {
     return `<span class="exam-row-tile t-peach is-icon" aria-hidden="true">${getLauscherIconSVG("type-play", { size: 22 })}</span>`;
+  }
+  if (preset.examGroup === "range") {
+    const tone = getExamLevelTierTone(preset.levelNumber, EXAM_RANGE_GROUP_MAX_LEVEL);
+    return `<span class="exam-row-tile t-${tone}" aria-hidden="true">${escapeHtml(String(preset.levelNumber || ""))}</span>`;
   }
   if (preset.isCustomIntervalExam || preset.isCustomSolfegeExam) {
     return `<span class="exam-row-tile t-sage is-icon" aria-hidden="true">${getLauscherIconSVG("type-custom", { size: 22 })}</span>`;
@@ -512,11 +519,12 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
   };
 
   const customPresets = visiblePresets.filter(p => p.isCustomIntervalExam || p.isCustomSolfegeExam);
-  const listenPresets = visiblePresets.filter(p => p.examGroup !== "play" && !p.isCustomIntervalExam && !p.isCustomSolfegeExam);
+  const listenPresets = visiblePresets.filter(p => !p.examGroup && !p.isCustomIntervalExam && !p.isCustomSolfegeExam);
   const playPresets = visiblePresets.filter(p => p.examGroup === "play");
+  const rangePresets = visiblePresets.filter(p => p.examGroup === "range");
 
   const sharedListenModes = getSharedExamGroupModes(listenPresets);
-  const listenHeading = playPresets.length > 0
+  const listenHeading = (playPresets.length > 0 || rangePresets.length > 0)
     ? tr("Hören & Erkennen", "Listening & Recognition")
     : tr("Prüfungsstufen", "Exam Levels");
   const listenSubHtml = (sharedListenModes && sharedListenModes.length > 1)
@@ -533,6 +541,24 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
         ${listenSubHtml}
         <div class="exam-card-group exam-level-list">
           ${listenPresets.map(p => renderLevelRow(p, sharedListenModes)).join("")}
+        </div>
+      </section>
+    `
+    : "";
+
+  const sharedRangeModes = getSharedExamGroupModes(rangePresets);
+  const rangeSectionHtml = rangePresets.length > 0
+    ? `
+      <section class="exam-setup-section">
+        <div class="exam-sec-head">
+          <h2 class="exam-sec-title">${escapeHtml(tr("Nach Umfang (prüfungsnah)", "By range (exam-style)"))}</h2>
+        </div>
+        <p class="exam-sec-sub">${escapeHtml(tr(
+          "Genau die Intervalle, die viele Musikprüfungen verlangen – nacheinander auf- und abwärts sowie zusammen.",
+          "Exactly the intervals many music exams ask for – one after the other, up and down, and together."
+        ))}</p>
+        <div class="exam-card-group exam-level-list">
+          ${rangePresets.map(p => renderLevelRow(p, sharedRangeModes)).join("")}
         </div>
       </section>
     `
@@ -630,6 +656,8 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     ${configPanelHtml}
 
     ${listenSectionHtml}
+
+    ${rangeSectionHtml}
 
     ${customSectionsHtml}
 

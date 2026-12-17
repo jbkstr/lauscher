@@ -39,6 +39,8 @@ function getExerciseNodeKey(btn) {
   if (d.launchChord) return `${d.launchChord}:${d.chordLvl}`;
   if (d.launchMelody) return `melody:${d.launchMelody}:${d.melodyKey}:${d.melodyOctave}`;
   if (d.launchSolfege) return `solfege:${d.launchSolfege}`;
+  if (d.launchSingInt) return `sing-interval:${d.launchSingInt}`;
+  if (d.launchSingDegree) return `sing-degree:${d.launchSingDegree}`;
   if (d.launchRhythm) return `${d.launchRhythm}${d.rhythmRead === "1" ? "-read" : ""}:${d.rhythmLvl}`;
   if (d.launchProd) return `${d.launchProd}:${d.prodLvl}`;
   if (d.launchModes) return `${d.launchModes}:${d.modesLvl}`;
@@ -82,8 +84,8 @@ const PRACTICE_NODE_LEVEL_SETTING = Object.fromEntries(
 
 /**
  * Fortschritts-Schlüssel der gerade eingestellten Übung – muss zu getExerciseProgressNodeKey(btn) passen
- * (ein Logik-Test vergleicht beide). null für Übungen ohne eigenen Stufen-Knopf (eigene Intervall-Auswahl,
- * „… treffen“, Intervalle spielen). Notenlesen mit Generalvorzeichen zählt je Tonart-Gruppe (getNotationProgressNodeKey).
+ * (ein Logik-Test vergleicht beide). null für Übungen ohne eigenen Fortschritts-Schlüssel (eigene Intervall-Auswahl,
+ * Intervalle spielen). „… treffen“ zählt je Stufe, unabhängig von der Richtung. Notenlesen mit Generalvorzeichen zählt je Tonart-Gruppe (getNotationProgressNodeKey).
  */
 function getPracticeNodeKeyFromSettings(s = state?.settings) {
   if (!s) return null;

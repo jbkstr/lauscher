@@ -2,6 +2,16 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Three new learning paths, "Theory & Ear" at foundation, intermediate and advanced level, modelled on the bronze, silver and gold (D1–D3) theory and ear exams of German music associations. They combine rhythm, interval, melody, chord and note-reading steps with exams. Lauscher is independent and not affiliated with any examining body; the Terms now say so.
+- Three exam-style interval exams by range: up to the fifth, up to the octave, and up to the octave with the tritone, each ascending, descending and harmonic.
+- "… singing" exercises now show progress markers on their levels, like the other exercises.
+
+**Fixed**
+- The description of cadence exam level 4 called the ♭II7 chord a Neapolitan; it is a tritone substitute.
+
 ## 0.50.0-beta (Build 68) – 2026-12-17
 
 **Added**
