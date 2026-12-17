@@ -2189,10 +2189,10 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
     },
     {
       id: "rhythm-dictation",
-      title: tr("Rhythmus-Diktat (4 Zählzeiten)", "Rhythm Dictation (4 Beats)"),
-      plainTitle: tr("Rhythmus-Diktat (4 Zählzeiten)", "Rhythm Dictation (4 Beats)"),
-      desc: tr("Wie bei den Melodien: Alle 4 Fragezeichen nach Gehör Baustein für Baustein lösen", "Just like melodies: solve all 4 question marks beat by beat by ear"),
-      meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      title: tr("Rhythmus-Diktat", "Rhythm Dictation"),
+      plainTitle: tr("Rhythmus-Diktat", "Rhythm Dictation"),
+      desc: tr("Wähle erst einzelne Schläge, ab Stufe 5 ganze Takte nach Gehör.", "Identify individual beats by ear, then whole bars from level 5."),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("rhythm-dictation").levels.length }),
       isBeginner: true,
       cardsHtml: `
         <button class="subpage-node-btn" data-launch-rhythm="rhythm-dictation" data-rhythm-lvl="1">
@@ -2215,6 +2215,13 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
           <span class="node-title">${tr("Stufe 4: Punkt. &amp; Synkopen", "Level 4: Dotted &amp; Syncopation")}</span>
           <span class="node-sub">${tr("Punktierte Achtel &amp; 16tel-Synkopen", "Dotted eighths &amp; 16th syncopations")}</span>
         </button>
+        ${Object.keys(RHYTHM_BAR_LEVELS).map(level => `
+          <button class="subpage-node-btn" data-launch-rhythm="rhythm-dictation" data-rhythm-lvl="${level}">
+            <div class="node-circle"></div>
+            <span class="node-title">${tr("Stufe", "Level")} ${level} · ${getRhythmBarLevelLabel(level)}</span>
+            <span class="node-sub">${getRhythmBarPrompt()}</span>
+          </button>
+        `).join("")}
       `
     },
     {
@@ -2332,10 +2339,19 @@ function renderRhythmCategoryPage(container, activeSection, categoryKey) {
       <div class="subpage-section">
         <h3 class="subpage-section-title">${selectedRhythm.titleHtml || selectedRhythm.title}</h3>
         <p class="subpage-section-desc">${selectedRhythm.desc}</p>
+        ${selectedRhythm.id === "rhythm-dictation" && !isExplorerModeEnabled() ? `
+          <label class="rhythm-dictation-option">
+            <input type="checkbox" data-guided-dictation ${state.settings.rhythmDictationGuided ? "checked" : ""}>
+            ${tr("Ab Stufe 5 erst alles, dann Takt für Takt, dann wieder alles abspielen", "From level 5, play the whole phrase, then each bar, then the whole phrase again")}
+          </label>` : ""}
         <div class="subpage-nodes-grid">${selectedRhythm.cardsHtml}</div>
       </div>
     `;
 
+    container.querySelector("[data-guided-dictation]")?.addEventListener("change", event => {
+      state.settings.rhythmDictationGuided = event.target.checked;
+      rememberPracticeProgress();
+    });
     container.querySelectorAll("[data-launch-rhythm]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.setRhythmLevel(btn.dataset.launchRhythm, btn.dataset.rhythmLvl, btn.dataset.rhythmRead === "1");
@@ -3623,7 +3639,7 @@ function buildAutoQuickMixSequences() {
 
   // Rhythmus
   pushLevels("rhythm", "rhythm-meter", "rhythm-meter", [1, 2, 3]);
-  pushLevels("rhythm", "rhythm-dictation", "rhythm-dictation", [1, 2, 3, 4]);
+  pushLevels("rhythm", "rhythm-dictation", "rhythm-dictation", getExerciseModeSpec("rhythm-dictation").levels);
   pushLevels("rhythm", "rhythm-tap", "rhythm-tap", [1, 2, 3, 4]);
   pushLevels("rhythm", "rhythm-tap-read", "rhythm-tap", [1, 2, 3, 4], { rhythmRead: true });
   pushLevels("rhythm", "rhythm-groove", "rhythm-groove", [1, 2, 3, 4]);

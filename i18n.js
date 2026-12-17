@@ -805,6 +805,8 @@ function getLocalizedRhythmMeter(meterKey) {
 }
 
 function getLocalizedRhythmCell(cellKey) {
+  const cell = RHYTHM_DICTATION_CELLS[cellKey];
+  if (cell?.values) return { ...cell, label: getRhythmBarLabel(cell) };
   return localizeEntryByTable(RHYTHM_DICTATION_CELLS[cellKey], "rhythmCells", cellKey);
 }
 

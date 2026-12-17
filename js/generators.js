@@ -1927,13 +1927,15 @@ function generateModesCadenceExercise() {
 }
 
 function generateRhythmDictationExercise() {
-  const lvl = state.settings.rhythmDictationDifficulty || 1;
+  const lvl = getExerciseModeCurrentLevel("rhythm-dictation");
+  const cfg = RHYTHM_BAR_LEVELS[lvl];
   const pool = RHYTHM_DICTATION_LEVELS[lvl] || RHYTHM_DICTATION_LEVELS[1];
 
+  const count = cfg?.count || 4;
   let pickedKeys = null;
   for (let attempt = 0; attempt < 24; attempt++) {
     const candidate = [];
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < count; i++) {
       let avail = pool;
       if (lvl === 1 && i === 0) {
         avail = pool.filter(k => k !== "rest");
@@ -1948,7 +1950,7 @@ function generateRhythmDictationExercise() {
     }
   }
   if (!pickedKeys) {
-    pickedKeys = [pool[0], pool[Math.min(1, pool.length - 1)], pool[pool.length - 1], pool[0]];
+    pickedKeys = Array.from({ length: count }, (_, i) => pool[i % pool.length]);
   }
 
   const rhythmSlots = pickedKeys.map((cellKey, idx) => {
@@ -1964,12 +1966,18 @@ function generateRhythmDictationExercise() {
   state.currentExercise = {
     type: "rhythm-dictation",
     level: lvl,
-    keyName: "4/4",
+    byBar: Boolean(cfg),
+    meterKey: cfg?.meter || "4/4",
+    beatsPerBar: cfg?.beats || 4,
+    keyName: cfg?.meter || "4/4",
     targetIndex: 0,
     targetItem: rhythmSlots[0].cell,
     rhythmSlots: rhythmSlots,
     rhythmStep: 0,
-    bars: rhythmSlots.map((_, i) => ({ symbol: "?", short: `${tr("Schlag", "Beat")} ${i + 1}`, label: `${tr("Schlag", "Beat")} ${i + 1}` })),
+    bars: rhythmSlots.map((_, i) => {
+      const label = cfg ? tf("Takt {n}", "Bar {n}", { n: i + 1 }) : `${tr("Schlag", "Beat")} ${i + 1}`;
+      return { symbol: "?", short: label, label };
+    }),
     choices: pool
   };
 }
@@ -3470,13 +3478,13 @@ function refreshExerciseLocalization(ex) {
   }
 
   if (ex.type === "rhythm-dictation") {
-    ex.keyName = "4/4";
+    ex.keyName = ex.meterKey || "4/4";
     (ex.rhythmSlots || []).forEach((slot, i) => {
       const cell = getLocalizedRhythmCell(slot.cellKey);
       if (cell) slot.cell = cell;
       if (ex.bars?.[i]) {
-        ex.bars[i].short = `${tr("Schlag", "Beat")} ${i + 1}`;
-        ex.bars[i].label = `${tr("Schlag", "Beat")} ${i + 1}`;
+        ex.bars[i].short = ex.byBar ? tf("Takt {n}", "Bar {n}", { n: i + 1 }) : `${tr("Schlag", "Beat")} ${i + 1}`;
+        ex.bars[i].label = ex.bars[i].short;
       }
     });
     const curSlot = ex.rhythmSlots?.[ex.rhythmStep || 0];

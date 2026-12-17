@@ -2156,22 +2156,12 @@ function handleExamRhythmDictationAnswer(ex, cellKey, btnElement) {
     if (nextCard) {
       nextCard.classList.remove("melody-slot-pending");
       nextCard.classList.add("bar-target", "rhythm-slot-clickable");
+      nextCard.setAttribute("role", "button");
+      nextCard.setAttribute("tabindex", "0");
       const nl = nextCard.querySelector(".bar-label");
       if (nl) nl.textContent = tr("Gesucht", "Target");
     }
-    const badge = document.getElementById("targetBarBadge");
-    if (badge) badge.textContent = tf("Schlag {n} / 4", "Beat {n} / 4", { n: nextIdx + 1 });
-    const promptEl = document.getElementById("inputPromptText");
-    if (promptEl) promptEl.textContent = tf("Muster für Schlag {step}/4:", "Pattern for beat {step}/4:", { step: nextIdx + 1 }, {
-      fr: "Motif pour le temps {step}/4 :",
-      es: "Patrón para el pulso {step}/4:",
-      it: "Motivo per il battito {step}/4:",
-      pl: "Wzór na miarę {step}/4:",
-      tr: "{step}/4 vuruş için desen:",
-      uk: "Малюнок для долі {step}/4:",
-      ur: "دھڑکن {step}/4 کا نمونہ:",
-      ar: "نمط النبضة {step}/4:"
-    });
+    updateRhythmDictationPrompt(ex);
     return;
   }
 
@@ -2199,9 +2189,10 @@ function handleExamRhythmDictationAnswer(ex, cellKey, btnElement) {
     targetKey: ex.rhythmSlots.map(s => s.cellKey).join(","),
     chosenLabel: chosenStr,
     targetLabel: targetStr,
-    detailNote: tf("{hit}/{tot} Zählzeiten richtig", "{hit}/{tot} beats right", { hit: correctBeats, tot: totalBeats }),
+    detailNote: ex.byBar ? `${ex.meterKey} · ${correctBeats}/${totalBeats} ✓` : tf("{hit}/{tot} Zählzeiten richtig", "{hit}/{tot} beats right", { hit: correctBeats, tot: totalBeats }),
     audioSnapshot: {
       type: "rhythm-dictation",
+      barBeats: ex.byBar ? ex.beatsPerBar : null,
       activeBpm: state.activeBpm || 90,
       targetCellKeys: ex.rhythmSlots.map(s => s.cellKey),
       chosenCellKeys: ex.rhythmSlots.map(s => s.examChosenCellKey || s.cellKey)
@@ -2211,7 +2202,7 @@ function handleExamRhythmDictationAnswer(ex, cellKey, btnElement) {
   if (exam.feedbackMode === "blind") {
     setCentralStageMode("stage-playing");
     updateStageMascot("listening");
-    document.getElementById("stageSubtext").textContent = tr("4 / 4 ERFASST", "4 / 4 RECORDED");
+    document.getElementById("stageSubtext").textContent = ex.byBar ? tr("Erfasst", "Recorded") : tr("4 / 4 ERFASST", "4 / 4 RECORDED");
     document.getElementById("stageMainText").textContent = "✓";
     document.getElementById("stageFunctionText").textContent = tr("Weiter zur nächsten Frage…", "Moving to the next question…");
     scheduleExamAutoAdvance(280);
@@ -2630,6 +2621,7 @@ function skipCurrentExamQuestion() {
     targetLabel = ex.rhythmSlots.map(s => s.cell.short).join(" • ");
     snapshot = {
       type: "rhythm-dictation",
+      barBeats: ex.byBar ? ex.beatsPerBar : null,
       activeBpm: state.activeBpm || 90,
       targetCellKeys: ex.rhythmSlots.map(s => s.cellKey),
       chosenCellKeys: null
@@ -3292,6 +3284,12 @@ function playSingleExamReviewSnapshot(snap, side) {
   if (type === "rhythm-dictation") {
     const keys = side === "chosen" && Array.isArray(snap.chosenCellKeys) ? snap.chosenCellKeys : (snap.targetCellKeys || []);
     const beatMs = 60000 / (snap.activeBpm || 90);
+    if (snap.barBeats) {
+      const plan = planRhythmBars(keys.length, snap.barBeats, false, null, false);
+      scheduleRhythmBars(plan, keys.map(getLocalizedRhythmCell), snap.barBeats, beatMs,
+        getAudioClockSec() + 0.04, audioEngine.playbackId);
+      return Math.round(plan.totalBeats * beatMs) + 150;
+    }
     const events = [];
     for (let b = 0; b < 4; b++) {
       events.push([Math.round(b * beatMs), b === 0 ? "accent" : "tick", b === 0 ? 0.52 : 0.36]);

@@ -45,6 +45,7 @@ class AppState {
       rhythmTapReadMode: false,  // Rhythmus vom Blatt: Notenbild lesen & zum Metronom tappen (statt nachklopfen)
       rhythmMeterDifficulty: 1,
       rhythmDictationDifficulty: 1,
+      rhythmDictationGuided: false,
       rhythmTapDifficulty: 1,
       rhythmTapClick: true,
       rhythmTapAutoNext: initialVisual.autoNextAfterCorrect,
@@ -442,7 +443,8 @@ class AppState {
         3: tr("Sechzehntel", "16th Notes"),
         4: tr("Punkt. & Synkopen", "Dotted & Syncopation")
       };
-      const lvl = this.settings.rhythmDictationDifficulty || 1;
+      const lvl = getExerciseModeCurrentLevel("rhythm-dictation", this.settings);
+      if (RHYTHM_BAR_LEVELS[lvl]) names[lvl] = getRhythmBarLevelLabel(lvl);
       const prefix = includeCategory ? tr("Rhythmus: Diktat", "Rhythm: Dictation") : tr("Diktat", "Dictation");
       return `${prefix} • ${lvlWord} ${lvl} (${names[lvl] || tr("Basis", "Basics")})`;
     }

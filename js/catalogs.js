@@ -1683,7 +1683,7 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "rhythm-dictation": Object.freeze({
     label: "Rhythmus • Diktat", category: "rhythm", kind: "mix",
     levelSettingKey: "rhythmDictationDifficulty", practiceNodeLevelKey: "rhythmDictationDifficulty",
-    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]), supportsBpm: true,
     explorerMaxLevel: 1, dailyRoundLevels: Object.freeze([1, 2, 3, 4])
   }),
   "rhythm-tap": Object.freeze({
@@ -3533,6 +3533,7 @@ const PRACTICE_OPTION_RULES = {
   chordRoot: ["random", ...PRACTICE_PITCH_CLASS_VALUES],
   rhythmTapReadMode: "bool",
   rhythmTapClick: "bool",
+  rhythmDictationGuided: "bool",
   notationKeyMode: /^[A-Za-z0-9#_-]{1,24}$/,
   notationKeyTrainerClef: /^notation-[a-z]{3,10}$/,
   singIntervalDirection: ["up", "down", "mixed"],

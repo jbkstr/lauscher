@@ -2579,8 +2579,10 @@ function buildTutorialModesSvg(activeKind = "overview", variant = "scale") {
 // ---------- KURATIERTE PARADEBEISPIELE WELLE 3 ----------
 
 function buildCuratedRhythmDictDemoExercise(baseEx) {
-  const lvl = baseEx?.level || state?.settings?.rhythmDictationDifficulty || 1;
-  const pool = Array.isArray(baseEx?.choices) && baseEx.choices.length
+  // Die Einführung erklärt den Grundbaustein am Viertelpuls im 4/4-Takt.
+  const level = baseEx?.level || getExerciseModeCurrentLevel("rhythm-dictation");
+  const lvl = RHYTHM_BAR_LEVELS[level] ? 1 : level;
+  const pool = lvl === level && Array.isArray(baseEx?.choices) && baseEx.choices.length
     ? [...baseEx.choices]
     : (RHYTHM_DICTATION_LEVELS[lvl] || RHYTHM_DICTATION_LEVELS[1]);
   const pick = (wanted, fallbackIdx) => pool.includes(wanted) ? wanted : pool[Math.min(fallbackIdx, pool.length - 1)];
@@ -2925,10 +2927,10 @@ Object.assign(TUTORIAL_RECIPES, {
       doneText: () => tr("Super! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Awesome! Next up are 2 tasks with gentle training wheels.")
     },
     scaffold: {
-      anchorText: () => tr("Zähle leise 1 – 2 – 3 – 4 mit und prüfe jeden Schlag einzeln.", "Count 1 – 2 – 3 – 4 softly and check one beat at a time."),
+      anchorText: ex => ex?.byBar ? getRhythmBarPrompt() : tr("Zähle leise 1 – 2 – 3 – 4 mit und prüfe jeden Schlag einzeln.", "Count 1 – 2 – 3 – 4 softly and check one beat at a time."),
       tipText: (ex) => {
         const slot = ex?.rhythmSlots?.[ex.rhythmStep || 0];
-        if (!slot) return tr("Tipp: Spiele den Takt ruhig noch einmal ab.", "Tip: Replay the bar once more.");
+        if (!slot || ex.byBar) return tr("Tipp: Spiele den Takt ruhig noch einmal ab.", "Tip: Replay the bar once more.");
         const hits = (slot.cell?.offsets || []).length;
         if (hits === 0) return tr("Tipp: Auf dieser Zählzeit bleibt es still (Pause)!", "Tip: This beat stays silent (rest)!");
         return tf("Tipp: Auf dieser Zählzeit hörst du {n} Schlag/Schläge.", "Tip: On this beat you hear {n} hit(s).", { n: hits });

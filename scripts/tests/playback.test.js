@@ -62,6 +62,37 @@ module.exports = (t) => {
 
   t.suite("playback");
 
+  t.test("Taktdiktat: Gesamtfolge, Einzeltakte, Gesamtfolge und gezielte Wiederholung", async (ctx) => {
+    const { state, timers, spy } = setup(ctx);
+    const plan = sb.planRhythmBars(2, 2, true);
+    assert.deepEqual(Array.from(plan.bars, b => b.index), [null, 0, 1, null, 0, null, 1, null, 0, 1]);
+    assert.deepEqual(Array.from(plan.bars, b => b.start), [0, 2, 4, 8, 10, 14, 16, 20, 22, 24]);
+    assert.equal(plan.totalBeats, 26);
+    setModeLevel(state, "rhythm-dictation", 8);
+    state.settings.rhythmDictationGuided = true;
+    sb.generateExercise();
+    const ex = state.currentExercise;
+    const attacks = ex.rhythmSlots.reduce((n, slot) => n + slot.cell.offsets.length, 0);
+    const notes = () => spy.soundCalls().filter(c => c.name === "playStep");
+    spy.reset();
+    await sb.playSequence();
+    timers.runAll({ maxMs: 180000 });
+    assert.equal(notes().length, attacks * 3);
+    assert.equal(state.isPlaying, false);
+    spy.reset();
+    await sb.repeatRhythmDictationBeat(2);
+    timers.runAll();
+    assert.equal(notes().length, ex.rhythmSlots[2].cell.offsets.length);
+    assert.equal(state.isPlaying, false);
+    spy.reset();
+    await sb.playSequence();
+    timers.advance(9000);
+    sb.stopPlayback();
+    const stopped = notes().length;
+    timers.runAll({ maxMs: 180000 });
+    assert.equal(notes().length, stopped);
+  });
+
   t.test("Jeder Modus spielt mit gültigen Argumenten, endet von selbst und verstummt nach stopPlayback()", { tier: "standard" }, async (ctx) => {
     const { state, timers, engine, spy } = setup(ctx);
     const noteToMidi = getLex("noteToMidi");

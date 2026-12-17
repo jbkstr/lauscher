@@ -967,6 +967,32 @@ function renderModesPadPopover() {
   slider?.addEventListener("change", () => previewModesRootPad());
 }
 
+function updateRhythmDictationPrompt(ex, complete = false) {
+  const badge = document.getElementById("targetBarBadge");
+  const prompt = document.getElementById("inputPromptText");
+  const step = Math.min(ex.rhythmStep + 1, ex.rhythmSlots.length);
+  if (ex.byBar) {
+    if (badge) badge.textContent = complete
+      ? `${rhythmBarPosition(ex, ex.rhythmSlots.length - 1)} ✓` : rhythmBarPosition(ex);
+    if (prompt) prompt.textContent = complete ? `${ex.meterKey} ✓` : getRhythmBarPrompt();
+    return;
+  }
+  if (badge) badge.textContent = complete
+    ? tr("4 / 4 gelöst ✓", "4 / 4 solved ✓") : tf("Schlag {step} / 4", "Beat {step} / 4", { step });
+  if (prompt) prompt.textContent = complete
+    ? tr("Alle 4 Zählzeiten gelöst – weiter geht’s!", "All 4 beats solved — moving on!")
+    : tf("Muster für Schlag {step}/4:", "Pattern for beat {step}/4:", { step }, {
+      fr: "Motif pour le temps {step}/4 :",
+      es: "Patrón para el pulso {step}/4:",
+      it: "Motivo per il battito {step}/4:",
+      pl: "Wzór na miarę {step}/4:",
+      tr: "{step}/4 vuruş için desen:",
+      uk: "Малюнок для долі {step}/4:",
+      ur: "دھڑکن {step}/4 کا نمونہ:",
+      ar: "نمط النبضة {step}/4:"
+    });
+}
+
 /**
  * Rhythmus-Diktat & Tap: Die Schlag-Kacheln werden als Einlinien-Notensystem dargestellt
  * (Schlagzeug-Schlüssel + Taktangabe vorne, durchgehende Linie, Schlusstaktstrich).
@@ -974,7 +1000,7 @@ function renderModesPadPopover() {
 function applyRhythmStaffLayout(grid, ex) {
   if (!grid || !ex) return;
   const beats = ex.type === "rhythm-tap" ? (ex.beatsPerBar || ex.tapSlots?.length || 4) : (ex.rhythmSlots?.length || 4);
-  const meter = ex.type === "rhythm-tap" ? (ex.meterKey || `${beats}/4`) : "4/4";
+  const meter = ex.meterKey || `${beats}/4`;
   const [num, den] = String(meter).split("/");
   grid.classList.add("rhythm-staff-grid");
   grid.style.gridTemplateColumns = `auto repeat(${beats}, minmax(0, 1fr))`;
@@ -1474,8 +1500,8 @@ function renderUI() {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Viertel-Puls", "Quarter Pulse");
     if (tonicRefBtn) tonicRefBtn.title = tr("1 Takt Viertelpuls im aktuellen Tempo anhören", "Hear 1 bar of quarter-note pulse at the current tempo");
   } else if (isRhythmDict) {
-    if (tonicRefLabel) tonicRefLabel.textContent = tr("Metronom (1–4)", "Metronome (1–4)");
-    if (tonicRefBtn) tonicRefBtn.title = tr("1 Takt Zählpuls (1–2–3–4) als Tempo-Referenz anhören", "Hear 1 bar of 1–2–3–4 count as tempo reference");
+    if (tonicRefLabel) tonicRefLabel.textContent = ex.byBar ? tr("Metronom", "Metronome") : tr("Metronom (1–4)", "Metronome (1–4)");
+    if (tonicRefBtn) tonicRefBtn.title = ex.byBar ? `${tr("Metronom", "Metronome")} · ${ex.meterKey}` : tr("1 Takt Zählpuls (1–2–3–4) als Tempo-Referenz anhören", "Hear 1 bar of 1–2–3–4 count as tempo reference");
   } else if (isRhythmTap) {
     if (ex.blind) {
       if (tonicRefLabel) tonicRefLabel.textContent = tr("Klick: Blind", "Click: Blind");
@@ -1544,8 +1570,8 @@ function renderUI() {
       if (repeatSpan) repeatSpan.textContent = tr("Stufe nochmal", "Replay Chord");
       repeatBtn.title = tr("Abgefragte Stufe nochmal abspielen", "Replay the queried chord degree");
     } else if (isRhythmDict) {
-      if (repeatSpan) repeatSpan.textContent = tr("Schlag nochmal", "Replay Beat");
-      repeatBtn.title = tr("Aktuellen Schlag (mit Vorpuls) nochmal anhören", "Replay current beat (with lead-in pulse)");
+      if (repeatSpan) repeatSpan.textContent = ex.byBar ? tr("Takt nochmal", "Replay bar") : tr("Schlag nochmal", "Replay Beat");
+      repeatBtn.title = ex.byBar ? tr("Takt nochmal", "Replay bar") : tr("Aktuellen Schlag (mit Vorpuls) nochmal anhören", "Replay current beat (with lead-in pulse)");
     } else if (isRhythmTap) {
       if (repeatSpan) repeatSpan.textContent = tr("Nur anhören", "Listen Only");
       repeatBtn.title = tr("Muster einmal ohne Eingabefenster anhören", "Listen to the pattern once without tapping");
@@ -1681,23 +1707,9 @@ function renderUI() {
       ? getPlainExercisePromptText(ex)
       : tr("Welche Taktart hörst du?", "Which meter do you hear?");
   } else if (isRhythmDict) {
-    if (moduleTitleEl) moduleTitleEl.textContent = tr("4-Schlag-Raster", "4-Beat Grid");
-    if (targetBadgeEl) {
-      targetBadgeEl.textContent = state.rhythmDictationCompleted
-        ? tr("4 / 4 gelöst ✓", "4 / 4 solved ✓")
-        : tf("Schlag {step} / 4", "Beat {step} / 4", { step: ex.rhythmStep + 1 });
-    }
-    document.getElementById("inputPromptText").textContent =
-      tf("Muster für Schlag {step}/4:", "Pattern for beat {step}/4:", { step: Math.min(ex.rhythmStep + 1, 4) }, {
-        fr: "Motif pour le temps {step}/4 :",
-        es: "Patrón para el pulso {step}/4:",
-        it: "Motivo per il battito {step}/4:",
-        pl: "Wzór na miarę {step}/4:",
-        tr: "{step}/4 vuruş için desen:",
-        uk: "Малюнок для долі {step}/4:",
-        ur: "دھڑکن {step}/4 کا نمونہ:",
-        ar: "نمط النبضة {step}/4:"
-      });
+    if (moduleTitleEl) moduleTitleEl.textContent = ex.byBar
+      ? tr("Rhythmus-Diktat", "Rhythm Dictation") : tr("4-Schlag-Raster", "4-Beat Grid");
+    updateRhythmDictationPrompt(ex, state.rhythmDictationCompleted);
   } else if (isRhythmTap) {
     if (ex.beatsPerBar === 3) {
       barsGrid.style.gridTemplateColumns = "repeat(3, minmax(0, 1fr))";
@@ -1917,7 +1929,7 @@ function renderUI() {
 
       const tag = document.createElement("span");
       tag.className = "bar-tag";
-      tag.textContent = tf("Schlag {n}", "Beat {n}", { n: idx + 1 });
+      tag.textContent = ex.byBar ? tf("Takt {n}", "Bar {n}", { n: idx + 1 }) : tf("Schlag {n}", "Beat {n}", { n: idx + 1 });
 
       const mainText = document.createElement("div");
       mainText.className = "bar-roman";
@@ -2272,7 +2284,8 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
       sym.className = "degree-roman";
       if (ex.isIntervalReading) sym.dir = "ltr";
       if (isRhythmDict) {
-        sym.innerHTML = getRhythmCellSVG(item.key, 42, 24);
+        if (ex.byBar) btn.setAttribute("aria-label", `${item.short} · ${item.label}`);
+        sym.innerHTML = getRhythmCellSVG(item.key, ex.byBar ? 68 : 42, 24);
       } else if (distInfo && useIntervalSimpleHeadline) {
         sym.textContent = distInfo.headline;
         sym.setAttribute("dir", "ltr");

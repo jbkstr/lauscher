@@ -97,6 +97,39 @@ module.exports = (t) => {
 
   t.suite("generators");
 
+  t.test("Taktdiktat: vollständige Takte, eindeutige Rhythmen und korrekte Bindungen", (ctx) => {
+    const state = ctx.resetAppState();
+    for (const [level, meter, count, beats] of [[5, "2/4", 2, 2], [6, "3/4", 3, 3], [7, "6/8", 4, 2], [8, "4/4", 4, 4]]) {
+      setModeLevel(state, "rhythm-dictation", level);
+      const ex = generate(meter);
+      assert.equal(ex.meterKey, meter);
+      assert.equal(ex.beatsPerBar, beats);
+      assert.equal(ex.rhythmSlots.length, count);
+      assert.equal(sb.getPracticeNodeKeyFromSettings(state.settings), `rhythm-dictation:${level}`);
+      assert.ok(ex.rhythmSlots.every(slot => ex.choices.includes(slot.cellKey)));
+      const sounds = new Set();
+      for (const key of ex.choices) {
+        const cell = sb.getLocalizedRhythmCell(key);
+        const length = cell.values.reduce((sum, v) => sum + Math.abs(v), 0);
+        assert.equal(length, beats * cell.unit);
+        assert.equal(cell.offsets.length, cell.durations.length);
+        assert.ok(cell.offsets.every((o, i) => o >= 0 && o + cell.durations[i] <= beats));
+        if (level === 8) assert.ok(cell.values.every(v => v > 0));
+        sounds.add(JSON.stringify([cell.offsets, cell.durations]));
+      }
+      assert.equal(sounds.size, ex.choices.length);
+    }
+    const tied = sb.getLocalizedRhythmCell("bar8E");
+    assert.deepEqual(Array.from(tied.offsets), [0, 1, 3]);
+    assert.deepEqual(Array.from(tied.durations), [1, 2, 1]);
+    assert.deepEqual(Array.from(sb.getLocalizedRhythmCell("bar8A").durations), [4]);
+    assert.deepEqual(Array.from(sb.getLocalizedRhythmCell("bar7B").offsets), [0, 1/3, 2/3, 1]);
+    state.settings.rhythmDictationGuided = true;
+    const saved = sb.snapshotPracticeSettings(state.settings);
+    assert.equal(saved.rhythmDictationGuided, true);
+    assert.equal(saved.rhythmDictationDifficulty, 8);
+  });
+
   t.test("Harmonisch Moll: Leitton, Auflösung und Mollkadenz in allen drei Übungen", (ctx) => {
     const state = ctx.resetAppState();
     const offsets = [0, 2, 3, 5, 7, 8, 11, 12];

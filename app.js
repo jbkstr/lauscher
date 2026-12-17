@@ -795,6 +795,11 @@ document.addEventListener("DOMContentLoaded", () => {
       playIntonationReference(ex);
       return;
     }
+    if (mode === "rhythm-dictation" && ex?.byBar) {
+      prepareAudioNonBlocking();
+      audioEngine.playRhythmSequence(getDictationPulse(ex.beatsPerBar, 60000 / (state.activeBpm || 90)));
+      return;
+    }
     await ensureAudioReady();
 
     if (mode === "rhythm-tap") {

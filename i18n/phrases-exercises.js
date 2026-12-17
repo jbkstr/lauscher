@@ -4,6 +4,66 @@
  */
 
 registerColocatedPhrases({
+  "Ohne Pausen": {
+    fr: "Sans silences",
+    es: "Sin silencios",
+    it: "Senza pause",
+    pl: "Bez pauz",
+    tr: "Es olmadan",
+    uk: "Без пауз",
+    ur: "وقفوں کے بغیر",
+    ar: "بلا سكتات"
+  },
+  "Ganze Note": {
+    fr: "Ronde",
+    es: "Redonda",
+    it: "Semibreve",
+    pl: "Cała nuta",
+    tr: "Birlik nota",
+    uk: "Ціла нота",
+    ur: "پورا نوٹ",
+    ar: "نغمة كاملة"
+  },
+  "Takt nochmal": {
+    fr: "Rejouer la mesure",
+    es: "Repetir compás",
+    it: "Ripeti battuta",
+    pl: "Powtórz takt",
+    tr: "Ölçüyü tekrarla",
+    uk: "Повторити такт",
+    ur: "میزان دہرائیں",
+    ar: "أعد المازورة"
+  },
+  "Wähle für jeden Takt das passende Notenbild.": {
+    fr: "Choisis la notation qui correspond à chaque mesure.",
+    es: "Elige la notación correspondiente a cada compás.",
+    it: "Scegli la notazione giusta per ogni battuta.",
+    pl: "Wybierz właściwy zapis dla każdego taktu.",
+    tr: "Her ölçü için doğru nota yazımını seç.",
+    uk: "Вибери відповідний запис для кожного такту.",
+    ur: "ہر میزان کے لیے درست علامتیں منتخب کریں۔",
+    ar: "اختر التدوين المناسب لكل مازورة."
+  },
+  "Wähle erst einzelne Schläge, ab Stufe 5 ganze Takte nach Gehör.": {
+    fr: "Identifie à l’oreille chaque temps, puis des mesures entières à partir du niveau 5.",
+    es: "Reconoce de oído cada pulso y, a partir del nivel 5, compases completos.",
+    it: "Riconosci a orecchio i singoli battiti e dal livello 5 le battute intere.",
+    pl: "Rozpoznawaj ze słuchu pojedyncze uderzenia, a od poziomu 5 całe takty.",
+    tr: "Önce tek tek vuruşları, 5. seviyeden itibaren tüm ölçüleri dinleyerek tanı.",
+    uk: "Розпізнавай на слух окремі долі, а з рівня 5 — цілі такти.",
+    ur: "پہلے ایک ایک ضرب سن کر پہچانیں، پھر سطح 5 سے پورے میزان۔",
+    ar: "ميّز بالسماع النبضات المفردة ثم الموازير الكاملة بدءًا من المستوى 5."
+  },
+  "Ab Stufe 5 erst alles, dann Takt für Takt, dann wieder alles abspielen": {
+    fr: "Dès le niveau 5, écouter tout l’extrait, puis chaque mesure, puis à nouveau tout l’extrait",
+    es: "Desde el nivel 5, escuchar todo, luego compás por compás y de nuevo todo",
+    it: "Dal livello 5, ascolta tutto, poi una battuta alla volta, poi di nuovo tutto",
+    pl: "Od poziomu 5 odtwarzaj całość, potem takt po takcie i znów całość",
+    tr: "5. seviyeden itibaren önce tamamını, sonra ölçü ölçü, ardından tekrar tamamını çal",
+    uk: "З рівня 5 програвати спершу весь уривок, потім кожен такт окремо й знову весь уривок",
+    ur: "سطح 5 سے پہلے پورا حصہ، پھر ہر میزان الگ الگ اور پھر پورا حصہ دوبارہ سنائیں",
+    ar: "بدءًا من المستوى 5 شغّل المقطع كاملًا، ثم مازورة تلو الأخرى، ثم المقطع كاملًا من جديد"
+  },
   "Die Intervallzahl stimmt. Zähle jetzt die Halbtöne.": {
     fr: "Le nombre de degrés est bon. Compte les demi-tons.",
     es: "El número es correcto. Cuenta los semitonos.",

@@ -1536,6 +1536,70 @@ const RHYTHM_DICTATION_LEVELS = {
   4: ["quarter", "eighth2", "rest", "offbeat", "triplet", "dotEighth16", "sixteenDotEighth", "sync16"]
 };
 
+// Ab Stufe 5 entspricht eine Kachel einem Takt. Längen in Achteln,
+// negative Werte sind Pausen, tie verbindet eine Note mit der nächsten.
+const RHYTHM_BAR_LEVELS = {
+  5: { meter: "2/4", count: 2, patterns: [
+    { values: [4] }, { values: [2, 2] }, { values: [3, 1] }, { values: [-2, 1, 1] }
+  ] },
+  6: { meter: "3/4", count: 3, patterns: [
+    { values: [4, 2] }, { values: [2, 4] }, { values: [3, 3] }, { values: [2, -2, 2] }
+  ] },
+  7: { meter: "6/8", count: 4, patterns: [
+    { values: [3, 3] }, { values: [1, 1, 1, 3] }, { values: [3, 2, 1] },
+    { values: [2, 1, 1, 1, 1] }, { values: [1, 2, 3] }, { values: [2, 1, 1, 2], tie: 1 }
+  ] },
+  8: { meter: "4/4", count: 4, noRests: true, patterns: [
+    { values: [8] }, { values: [4, 4] }, { values: [2, 2, 4] },
+    { values: [3, 1, 2, 2] }, { values: [2, 2, 2, 2], tie: 1 }, { values: [1, 1, 2, 3, 1] }
+  ] }
+};
+
+function getRhythmBarLevelLabel(level) {
+  const cfg = RHYTHM_BAR_LEVELS[level];
+  const title = `${cfg.count} × ${cfg.meter}`;
+  return cfg.noRests ? `${title} · ${tr("Ohne Pausen", "No rests")}` : title;
+}
+
+function rhythmBarPosition(ex, index = ex.rhythmStep) {
+  return `${tf("Takt {n}", "Bar {n}", { n: index + 1 })} / ${ex.rhythmSlots.length}`;
+}
+
+function getRhythmBarPrompt() {
+  return tr("Wähle für jeden Takt das passende Notenbild.", "Choose the matching rhythm for each bar.");
+}
+
+for (const [level, cfg] of Object.entries(RHYTHM_BAR_LEVELS)) {
+  const unit = cfg.meter === "6/8" ? 3 : 2;
+  cfg.beats = cfg.meter === "6/8" ? 2 : Number(cfg.meter[0]);
+  RHYTHM_DICTATION_LEVELS[level] = cfg.patterns.map(({ values, tie }, index) => {
+    const short = "ABCDEF"[index];
+    const key = `bar${level}${short}`;
+    const offsets = [];
+    const durations = [];
+    let cursor = 0;
+    values.forEach((value, i) => {
+      if (value > 0 && tie !== i - 1) {
+        offsets.push(cursor / unit);
+        durations.push((value + (tie === i ? values[i + 1] : 0)) / unit);
+      }
+      cursor += Math.abs(value);
+    });
+    RHYTHM_DICTATION_CELLS[key] = { key, short, symbol: short, values, tie, offsets, durations, unit };
+    return key;
+  });
+}
+
+function getRhythmBarLabel(cell) {
+  const names = { 1: "eighth", 2: "quarter", 3: "dottedQuarter", 4: "half" };
+  return cell.values.map((value, i) => {
+    if (value < 0) return getLocalizedRhythmCell("rest").short;
+    if (value === 8) return tr("Ganze Note", "Whole note");
+    const label = getLocalizedMelodyRhythmValue(names[value]).label;
+    return i === cell.tie ? `${label} (${getNotationTermTitle("tie")})` : label;
+  }).join(", ");
+}
+
 const RHYTHM_TAP_LEVELS = {
   1: { label: "Puls-Anker",        toleranceMs: 115, meters: ["4/4"],       cells: ["quarter", "rest"],                               blind: false },
   2: { label: "Achtel & 3/4",      toleranceMs: 90,  meters: ["4/4", "3/4"], cells: ["quarter", "rest", "eighth2"],                   blind: false },
@@ -1552,6 +1616,36 @@ function getRhythmCellSVG(cellKey, width = 44, height = 26) {
     `<g transform="translate(${ox},0) scale(${scale})">
       <path d="M22 5.5 L26.5 10.5 L21.5 14.5 L26.5 19.5 C23 19.5 21 21.5 23.5 24" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </g>`;
+
+  const cell = RHYTHM_DICTATION_CELLS[cellKey];
+  if (cell?.values) {
+    const { values, unit, tie } = cell;
+    const spacing = 13;
+    const span = Math.max(36, values.length * spacing + 5);
+    const x = i => (span - 4 - (values.length - 1) * spacing) / 2 + i * spacing;
+    let pos = 0;
+    const glyphs = values.map((value, i) => {
+      const cx = x(i);
+      const before = pos;
+      pos += Math.abs(value);
+      if (value < 0) return quarterRestPath(cx - 23);
+      let glyph = value >= 4
+        ? `<ellipse cx="${cx}" cy="21" rx="${value === 8 ? 4.7 : 3.5}" ry="2.6" stroke="currentColor" stroke-width="1.7"/>`
+        : head(cx);
+      if (value !== 8) glyph += stem(cx + 2.9);
+      if (value === 3) glyph += `<circle cx="${cx + 6}" cy="20" r="1.45" fill="currentColor"/>`;
+      if (value === 1) {
+        const beam = values[i + 1] === 1 && pos % unit !== 0;
+        if (beam) glyph += `<path d="M${cx + 2.9} 6h${spacing}" stroke="currentColor" stroke-width="3"/>`;
+        else if (values[i - 1] !== 1 || before % unit === 0) {
+          glyph += `<path d="M${cx + 2.9} 5q6 4 3 10" stroke="currentColor" stroke-width="2"/>`;
+        }
+      }
+      if (tie === i) glyph += `<path d="M${cx} 25q6.5 6 13 0" stroke="currentColor" stroke-width="1.6"/>`;
+      return glyph;
+    }).join("");
+    return `<svg class="rhythm-glyph-svg" width="${width}" height="${height}" viewBox="0 0 ${span} 30" fill="none" aria-hidden="true">${glyphs}</svg>`;
+  }
 
   let body = "";
   switch (cellKey) {

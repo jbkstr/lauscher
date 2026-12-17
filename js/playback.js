@@ -372,7 +372,7 @@ function playWrongAnswerCompareSide(side) {
 }
 
 /**
- * Verarbeitet die Auswahl eines Rhythmus-Bausteins im 4-Zählzeiten-Diktat.
+ * Verarbeitet die Auswahl eines Rhythmus-Bausteins im Schlag- oder Taktdiktat.
  * Bereits gelöste Fragezeichen bleiben erhalten.
  */
 async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
@@ -401,10 +401,10 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
     const chosenCell = getChoiceItem("rhythm-dictation", cellKey);
     setCentralStageMode("stage-wrong");
     updateStageMascot("thinking");
-    document.getElementById("stageSubtext").textContent = tf("SCHLAG {n} VON 4 • NOCH NICHT", "BEAT {n} OF 4 • NOT QUITE", { n: currentIdx + 1 });
+    document.getElementById("stageSubtext").textContent = ex.byBar ? rhythmBarPosition(ex) : tf("SCHLAG {n} VON 4 • NOCH NICHT", "BEAT {n} OF 4 • NOT QUITE", { n: currentIdx + 1 });
     document.getElementById("stageMainText").textContent = `${chosenCell?.short || cellKey}? ${tr("Nein", "No")}`;
     document.getElementById("stageFunctionText").textContent =
-      tr("Tippe weiter oder nutze „Schlag nochmal“ (bzw. das ?-Feld).", "Keep trying or tap “Replay Beat” (or the ? card).");
+      ex.byBar ? getRhythmBarPrompt() : tr("Tippe weiter oder nutze „Schlag nochmal“ (bzw. das ?-Feld).", "Keep trying or tap “Replay Beat” (or the ? card).");
     return;
   }
 
@@ -424,7 +424,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
   }
 
   const isLast = currentIdx >= ex.rhythmSlots.length - 1;
-  if (!state.isPlaying && slot.cell.offsets.length > 0) {
+  if (!ex.byBar && !state.isPlaying && slot.cell.offsets.length > 0) {
     const beatMs = 60000 / (state.activeBpm || 90);
     const beatEvents = slot.cell.offsets.map(off => [Math.round(off * beatMs), "clave", 0.92]);
     audioEngine.playRhythmSequence(beatEvents);
@@ -441,31 +441,21 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
     if (nextCard) {
       nextCard.classList.remove("melody-slot-pending");
       nextCard.classList.add("bar-target", "rhythm-slot-clickable");
+      nextCard.setAttribute("role", "button");
+      nextCard.setAttribute("tabindex", "0");
       const nextLbl = nextCard.querySelector(".bar-label");
       if (nextLbl) nextLbl.textContent = tr("Gesucht", "Target");
     }
 
-    const badge = document.getElementById("targetBarBadge");
-    if (badge) badge.textContent = tf("Schlag {n} / 4", "Beat {n} / 4", { n: nextIdx + 1 });
-    const promptEl = document.getElementById("inputPromptText");
-    if (promptEl) promptEl.textContent = tf("Muster für Schlag {step}/4:", "Pattern for beat {step}/4:", { step: nextIdx + 1 }, {
-      fr: "Motif pour le temps {step}/4 :",
-      es: "Patrón para el pulso {step}/4:",
-      it: "Motivo per il battito {step}/4:",
-      pl: "Wzór na miarę {step}/4:",
-      tr: "{step}/4 vuruş için desen:",
-      uk: "Малюнок для долі {step}/4:",
-      ur: "دھڑکن {step}/4 کا نمونہ:",
-      ar: "نمط النبضة {step}/4:"
-    });
+    updateRhythmDictationPrompt(ex);
 
     if (!state.isPlaying) {
       setCentralStageMode("stage-playing");
       updateStageMascot("happy");
       triggerMascotNod();
-      document.getElementById("stageSubtext").textContent = tf("SCHLAG {n} RICHTIG", "BEAT {n} CORRECT", { n: currentIdx + 1 });
+      document.getElementById("stageSubtext").textContent = ex.byBar ? `${rhythmBarPosition(ex, currentIdx)} ✓` : tf("SCHLAG {n} RICHTIG", "BEAT {n} CORRECT", { n: currentIdx + 1 });
       document.getElementById("stageMainText").textContent = slot.cell.short;
-      document.getElementById("stageFunctionText").textContent = tf("Jetzt gesucht: Schlag {n} von 4", "Next target: Beat {n} of 4", { n: nextIdx + 1 });
+      document.getElementById("stageFunctionText").textContent = ex.byBar ? rhythmBarPosition(ex) : tf("Jetzt gesucht: Schlag {n} von 4", "Next target: Beat {n} of 4", { n: nextIdx + 1 });
     }
 
     const clearId = audioEngine.playbackId;
@@ -477,7 +467,7 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
     return;
   }
 
-  // Alle 4 Schläge gelöst -> nächste Aufgabe vorbereiten/starten
+  // Alle Felder gelöst -> nächste Aufgabe vorbereiten/starten
   state.rhythmDictationCompleted = true;
   state.exerciseSolved = true;
   ex.isSolved = true;
@@ -485,17 +475,14 @@ async function handleRhythmDictationChoice(cellKey, btnElement, options = {}) {
   state.isPlaying = false;
   updatePlayButtonUI(false);
 
-  const badge = document.getElementById("targetBarBadge");
-  if (badge) badge.textContent = tr("4 / 4 gelöst ✓", "4 / 4 solved ✓");
-  const promptEl = document.getElementById("inputPromptText");
-  if (promptEl) promptEl.textContent = tr("Alle 4 Zählzeiten gelöst – weiter geht’s!", "All 4 beats solved — moving on!");
+  updateRhythmDictationPrompt(ex, true);
 
   const streakRes = recordExerciseStreakSuccess(ex);
   if (typeof onExerciseSolvedForScaffold === "function") onExerciseSolvedForScaffold(ex, true);
   setCentralStageMode("stage-playing");
   updateStageMascot("happy");
   triggerCelebrationFeedback(btnElement, { isMilestone: streakRes.isMilestone, inputPoint: capturedInputPoint });
-  document.getElementById("stageSubtext").textContent = tr("RHYTHMUS GELÖST! (4/4)", "RHYTHM SOLVED! (4/4)");
+  document.getElementById("stageSubtext").textContent = ex.byBar ? `${getRhythmBarLevelLabel(ex.level)} ✓` : tr("RHYTHMUS GELÖST! (4/4)", "RHYTHM SOLVED! (4/4)");
   document.getElementById("stageMainText").textContent = ex.rhythmSlots.map(s => s.cell.short).join(" • ");
   document.getElementById("stageFunctionText").textContent = tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
 
@@ -525,8 +512,15 @@ async function repeatRhythmDictationBeat(slotIdx = null) {
   const slot = ex.rhythmSlots[idx];
   if (!slot) return;
 
-  await ensureAudioReady();
+  ++_playRequestGen;
+  prepareAudioNonBlocking();
   audioEngine.stopPlayback();
+  if (ex.byBar) {
+    state.isPlaying = true;
+    updatePlayButtonUI(true);
+    playRhythmBars(ex, audioEngine.playbackId, idx);
+    return;
+  }
   state.isPlaying = false;
   updatePlayButtonUI(false);
 
@@ -1715,14 +1709,11 @@ function revealRhythmDictationListenOnly(ex, token) {
     matchingChoice?.classList.add("btn-correct");
   });
 
-  const badge = document.getElementById("targetBarBadge");
-  if (badge) badge.textContent = tr("4 / 4 gelöst ✓", "4 / 4 solved ✓");
-  const promptEl = document.getElementById("inputPromptText");
-  if (promptEl) promptEl.textContent = tr("Alle 4 Zählzeiten gelöst – weiter geht’s!", "All 4 beats solved — moving on!");
+  updateRhythmDictationPrompt(ex, true);
 
   setCentralStageMode("stage-playing");
   updateStageMascot("happy");
-  document.getElementById("stageSubtext").textContent = tr("RHYTHMUS GELÖST! (4/4)", "RHYTHM SOLVED! (4/4)");
+  document.getElementById("stageSubtext").textContent = ex.byBar ? `${getRhythmBarLevelLabel(ex.level)} ✓` : tr("RHYTHMUS GELÖST! (4/4)", "RHYTHM SOLVED! (4/4)");
   document.getElementById("stageMainText").textContent = ex.rhythmSlots.map(s => s.cell.short).join(" • ");
   document.getElementById("stageFunctionText").textContent = tr("Nächste Aufgabe wird geladen…", "Loading next exercise…");
   updatePlayButtonUI(false);
@@ -2173,8 +2164,101 @@ function playRhythmMeterSequence(ctx) {
   runMeterLoopCycle();
 }
 
+function getDictationPulse(beats, beatMs, start = 0, countIn = true) {
+  return Array.from({ length: beats }, (_, i) => [
+    Math.round((start + i) * beatMs), i ? "tick" : "accent",
+    countIn ? (i ? 0.7 : 0.92) : (i ? 0.32 : 0.48)
+  ]);
+}
+
+// Gemeinsame Zeitachse in Pulsen, auch im 6/8-Takt (zwei punktierte Viertel).
+function planRhythmBars(count, beats, guided, singleIndex = null, countIn = true) {
+  const all = Array.from({ length: count }, (_, i) => i);
+  const groups = singleIndex !== null ? [[singleIndex]]
+    : guided ? [all, ...all.map(i => [i]), all] : [all];
+  const bars = [];
+  let cursor = 0;
+  groups.forEach((group, pass) => {
+    if (pass) cursor += beats; // Schreibpause
+    if (countIn) {
+      bars.push({ index: null, start: cursor });
+      cursor += beats;
+    }
+    group.forEach(index => {
+      bars.push({ index, start: cursor });
+      cursor += beats;
+    });
+  });
+  return { bars, totalBeats: cursor };
+}
+
+function scheduleRhythmBars(plan, cells, beats, beatMs, base, currentId) {
+  const pulses = [];
+  for (const { index, start } of plan.bars) {
+    pulses.push(...getDictationPulse(beats, beatMs, start, index === null));
+    if (index === null) continue;
+    const cell = cells[index];
+    if (!cell?.durations) continue;
+    // Kurzer Vorlauf statt die gesamte, teils über 30 s lange Folge vorzuplanen.
+    cell.offsets.forEach((offset, i) => {
+      const ms = (start + offset) * beatMs;
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== currentId) return;
+        audioEngine.playStep(["C5"], cell.durations[i] * beatMs / 1000 * 0.92, null, "melody-note",
+          { atTime: base + ms / 1000, velocity: 0.88 });
+      }, Math.max(0, ms - 110));
+    });
+  }
+  audioEngine.playRhythmSequence(pulses, base);
+}
+
+function playRhythmBars(ex, currentId, singleIndex = null) {
+  const beatMs = 60000 / (state.activeBpm || 90);
+  const beats = ex.beatsPerBar;
+  const guided = state.settings.rhythmDictationGuided && !state.exam?.active && !ex.isTutorialDemo;
+  const plan = planRhythmBars(ex.rhythmSlots.length, beats, guided, singleIndex);
+  const highlight = index => ex.rhythmSlots.forEach((_, i) => {
+    document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", index === i);
+  });
+  highlight(null);
+  scheduleRhythmBars(plan, ex.rhythmSlots.map(s => s.cell), beats, beatMs, getAudioClockSec() + 0.04, currentId);
+  const at = (beat, fn) => audioEngine.registerTimer(() => {
+    if (state.isPlaying && audioEngine.playbackId === currentId && state.currentExercise === ex) fn();
+  }, 40 + Math.round(beat * beatMs));
+  for (const { index, start } of plan.bars) {
+    if (index === null) {
+      for (let b = 0; b < beats; b++) at(start + b, () => {
+        setCentralStageMode("stage-playing");
+        updateStageMascot("listening");
+        document.getElementById("stageSubtext").textContent = `${tr("Metronom", "Metronome")} · ${ex.meterKey}`;
+        document.getElementById("stageMainText").textContent = `${b + 1} / ${beats}`;
+        document.getElementById("stageFunctionText").textContent = getRhythmBarPrompt();
+      });
+      continue;
+    }
+    at(start, () => {
+      const slot = ex.rhythmSlots[index];
+      highlight(index);
+      setCentralStageMode(slot.solved ? "stage-playing" : "stage-target");
+      updateStageMascot("listening");
+      document.getElementById("stageSubtext").textContent = rhythmBarPosition(ex, index);
+      document.getElementById("stageMainText").textContent = slot.solved ? slot.cell.short : "?";
+      document.getElementById("stageFunctionText").textContent = getRhythmBarPrompt();
+    });
+    at(start + beats, () => highlight(null));
+  }
+  at(plan.totalBeats, () => {
+    state.isPlaying = false;
+    updatePlayButtonUI(false);
+    if (isExerciseTutorialRunning()) onExerciseTutorialPlaybackEnded(ex);
+    else if (state.listenOnly?.active) handleListenOnlyPromptEnded(ex);
+    else if (!state.rhythmDictationCompleted) showAwaitingAnswerStage(ex);
+  });
+}
+
 function playRhythmDictationSequence(ctx) {
-  const { ex, currentId, keepPromptLooping } = ctx;
+  const { ex, currentId } = ctx;
+  if (ex.byBar) return playRhythmBars(ex, currentId);
   const beatMs = 60000 / (state.activeBpm || 90);
   const barMs = 4 * beatMs;
   const events = [];
@@ -3117,7 +3201,7 @@ async function playSequence(options = {}) {
   if (!ex) return;
   const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
   const reqGen = ++_playRequestGen;
-  if (ex.isIntervalReading) prepareAudioNonBlocking();
+  if (ex.isIntervalReading || ex.byBar) prepareAudioNonBlocking();
   else await ensureAudioReady();
   if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;

@@ -498,7 +498,7 @@ function getExerciseStreakScopeKey() {
     return `rhythm-tap:${s.rhythmDifficulty}:${s.rhythmTapRead ? "read" : "ear"}`;
   }
   if (mode.startsWith("rhythm-")) {
-    return `${mode}:${s.rhythmDifficulty}`;
+    return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
   }
   if (mode.startsWith("prod-")) {
     return `${mode}:${s.prodDifficulty}`;
@@ -1026,6 +1026,7 @@ function getAwaitingStageHint(ex, personalizeHint = false) {
     return tf("Welche Silbe war Ton {n}? Tippe auf die Tasten (oder „Ton nochmal“).", "Which syllable was Note {n}? Tap the keys (or “Replay Tone”).", { n: curStep });
   }
   if (type === "rhythm-dictation") {
+    if (ex.byBar) return getRhythmBarPrompt();
     return tf("Welches Muster lag auf Schlag {n}? Wähle unten (oder „Schlag nochmal“).", "Which pattern landed on Beat {n}? Pick below (or “Replay Beat”).", { n: (ex.rhythmStep || 0) + 1 });
   }
   if (type === "rhythm-meter") {
@@ -1078,7 +1079,7 @@ function showAwaitingAnswerStage(ex = state.currentExercise) {
     const tot = ex.melodySlots?.length || 4;
     subtext = tf("TON {n} VON {tot} • DEIN TIPP", "NOTE {n} OF {tot} • YOUR PICK", { n: (ex.melodyStep || 0) + 1, tot });
   } else if (ex.type === "rhythm-dictation") {
-    subtext = tf("SCHLAG {n} VON 4 • DEIN TIPP", "BEAT {n} OF 4 • YOUR PICK", { n: (ex.rhythmStep || 0) + 1 });
+    subtext = ex.byBar ? rhythmBarPosition(ex) : tf("SCHLAG {n} VON 4 • DEIN TIPP", "BEAT {n} OF 4 • YOUR PICK", { n: (ex.rhythmStep || 0) + 1 });
   }
 
   document.getElementById("stageSubtext").textContent = subtext;
