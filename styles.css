@@ -12950,6 +12950,7 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
 }
 
 .notation-key-pool-row,
+.notation-range-row,
 .notation-key-quick-row {
   display: flex;
   flex-wrap: wrap;
@@ -20794,6 +20795,30 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   font-weight: 700;
   color: var(--raccoon-muted);
   line-height: 1.25;
+}
+
+/* Theorie nutzt die Verdichtung der Notenzeile und des 2×2-Symbolrasters.
+   Bei kurzen Takten die Einzelgruppe nicht auf volle Kartenhöhe aufblasen. */
+#viewExercise .theory-staff .theory-meter {
+  max-height: 100px;
+}
+
+#viewExercise.fit-2 .theory-staff .theory-meter {
+  max-height: 82px;
+}
+
+#viewExercise.fit-3 .theory-staff .theory-meter {
+  max-height: 68px;
+}
+
+#viewExercise.fit-3.fit-4 .theory-staff .theory-meter {
+  max-height: 54px;
+}
+
+#viewExercise .grid-theory .nts-choice-meaning-text {
+  -webkit-hyphens: manual;
+  hyphens: manual;
+  text-wrap: balance;
 }
 
 /* Antwortkacheln für Symbole & Spielanweisungen (volle Breite im Auswahlbereich) */
@@ -31870,8 +31895,15 @@ button.account-row:focus-visible {
   text-align: start;
 }
 
+/* Bei langen Übersetzungen im Vorzeichentrainer ganze Schaltflächen umbrechen. */
+#viewCategory .notation-range-row > .k-filter-pill {
+  flex: 1 0 auto;
+  min-height: 44px;
+}
+
 /* Lernpfad-Zeilen: Titel neben Fortschritts-Badge – ganze Wörter umbrechen statt „Cifrad-o“;
    nur überlange Einzelwörter dürfen notfalls brechen */
+#viewCategory [data-launch-notation="notation-scales"] .node-title,
 #viewPaths .lp-path-row .node-title,
 #viewPathDetail .lp-step-row .node-title {
   hyphens: manual;

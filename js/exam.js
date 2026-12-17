@@ -22,6 +22,7 @@ function getExamPresetDesc(preset) {
 }
 
 function getLocalizedExamModeName(mode) {
+  if (isNotationTheoryMode(mode)) return notationTheoryTitle(mode);
   if (isNotationIntervalMode(mode)) return getLocalizedMixModeLabel(mode);
   const names = {
     cadence: tr("Kadenzen", "Cadences"),
@@ -52,6 +53,7 @@ function getLocalizedExamModeName(mode) {
     "prod-soundstage": tr("Stereobild & Panorama", "Soundstage & Panorama"),
     "notation-treble": tr("Violinschlüssel", "Treble Clef"),
     "notation-bass": tr("Bassschlüssel", "Bass Clef"),
+    "notation-tenor": getLocalizedNotationClefName("tenor"),
     "notation-alto": tr("Altschlüssel", "Alto Clef"),
     "notation-mixed": tr("Schlüssel-Mix", "Clef Mix"),
     "notation-grand": tr("Doppelsystem", "Grand Staff"),

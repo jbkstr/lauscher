@@ -99,6 +99,9 @@ function getLevelDisplayForMix(mode, level) {
     const lbl = getCadenceEndingLevelShortLabels()[level];
     if (lbl) return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl });
   }
+  if (isNotationTheoryMode(mode)) {
+    return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: notationTheoryLevelLabel(mode, level) });
+  }
   if (isNotationIntervalMode(mode)) {
     return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: getNotationIntervalLevelLabel(level) });
   }

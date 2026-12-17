@@ -17,7 +17,8 @@ const NOTATION_GERMAN_SPELLED = {
 const NOTATION_SHARP_ELIGIBLE = new Set(["C", "D", "F", "G", "A"]);
 const NOTATION_FLAT_ELIGIBLE  = new Set(["D", "E", "G", "A", "B"]);
 const NOTATION_QUEUE_SIZE = 6;
-const NOTATION_ACTIVE_CLEFS = ["treble", "bass", "alto"];
+const NOTATION_INTERVAL_CLEFS = ["treble", "bass", "alto"];
+const NOTATION_ACTIVE_CLEFS = [...NOTATION_INTERVAL_CLEFS, "tenor"];
 
 const NOTATION_CLEFS = {
   treble: {
@@ -51,10 +52,10 @@ const NOTATION_CLEFS = {
     id: "tenor",
     mode: "notation-tenor",
     anchorDiatonicIndex: 28, // C4 = 4*7 + 0
-    anchorStep: 6,           // 4. Linie von unten (Spezialschlüssel für Ausbau/Wissen)
+    anchorStep: 6,           // 4. Linie von unten
     anchorMidi: 60,
     anchorNote: "C4",
-    active: false
+    active: true
   }
 };
 
@@ -204,7 +205,7 @@ function getNotationMaxLevel(mode) {
 }
 
 function isNotationMode(mode = state?.settings?.mode) {
-  return typeof mode === "string" && mode.startsWith("notation-");
+  return getExerciseModeSpec(mode)?.category === "notation";
 }
 
 function isNotationSymbolsMode(mode = state?.settings?.mode) {
@@ -212,7 +213,7 @@ function isNotationSymbolsMode(mode = state?.settings?.mode) {
 }
 
 function isNotationStaffMode(mode = state?.settings?.mode) {
-  return isNotationMode(mode) && !isNotationSymbolsMode(mode);
+  return isNotationMode(mode) && !isNotationSymbolsMode(mode) && !isNotationTheoryMode(mode);
 }
 
 function getNotationClefFromMode(mode = state?.settings?.mode) {
@@ -2103,7 +2104,7 @@ const RHYTHM_TAP_LEVELS = {
   4: { label: "Blindflug",         toleranceMs: 80,  meters: ["4/4"],       cells: ["quarter", "rest", "eighth2", "offbeat"],          blind: true  }
 };
 
-function getRhythmCellSVG(cellKey, width = 44, height = 26) {
+function rhythmGlyphParts() {
   const head = (cx, cy = 21) =>
     `<ellipse cx="${cx}" cy="${cy}" rx="3.4" ry="2.4" transform="rotate(-18 ${cx} ${cy})" fill="currentColor"/>`;
   const stem = (x, yBottom = 20.5, yTop = 5.5) =>
@@ -2113,36 +2114,47 @@ function getRhythmCellSVG(cellKey, width = 44, height = 26) {
       <path d="M22 5.5 L26.5 10.5 L21.5 14.5 L26.5 19.5 C23 19.5 21 21.5 23.5 24" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </g>`;
 
+  return { head, stem, quarterRestPath };
+}
+
+function buildRhythmValueGlyphs(values, unit, tie) {
+  const { head, stem, quarterRestPath } = rhythmGlyphParts();
+  const spacing = 13;
+  const span = Math.max(36, values.length * spacing + 5);
+  const x = i => (span - 4 - (values.length - 1) * spacing) / 2 + i * spacing;
+  let pos = 0;
+  const glyphs = values.map((value, i) => {
+    const cx = x(i);
+    const before = pos;
+    pos += Math.abs(value);
+    if (value < 0) return quarterRestPath(cx - 23);
+    let glyph = value >= 4
+      ? `<ellipse cx="${cx}" cy="21" rx="${value === 8 ? 4.7 : 3.5}" ry="2.6" stroke="currentColor" stroke-width="1.7"/>`
+      : head(cx);
+    if (value !== 8) glyph += stem(cx + 2.9);
+    if (value === 3) glyph += `<circle cx="${cx + 6}" cy="20" r="1.45" fill="currentColor"/>`;
+    if (value === 1) {
+      const beam = values[i + 1] === 1 && pos % unit !== 0;
+      if (beam) glyph += `<path d="M${cx + 2.9} 6h${spacing}" stroke="currentColor" stroke-width="3"/>`;
+      else if (values[i - 1] !== 1 || before % unit === 0) {
+        glyph += `<path d="M${cx + 2.9} 5q6 4 3 10" stroke="currentColor" stroke-width="2"/>`;
+      }
+    }
+    if (tie === i) glyph += `<path d="M${cx} 25q6.5 6 13 0" stroke="currentColor" stroke-width="1.6"/>`;
+    return glyph;
+  }).join("");
+  return { glyphs, span };
+}
+
+function getRhythmCellSVG(cellKey, width = 44, height = 26) {
   const cell = RHYTHM_DICTATION_CELLS[cellKey];
   if (cell?.values) {
     const { values, unit, tie } = cell;
-    const spacing = 13;
-    const span = Math.max(36, values.length * spacing + 5);
-    const x = i => (span - 4 - (values.length - 1) * spacing) / 2 + i * spacing;
-    let pos = 0;
-    const glyphs = values.map((value, i) => {
-      const cx = x(i);
-      const before = pos;
-      pos += Math.abs(value);
-      if (value < 0) return quarterRestPath(cx - 23);
-      let glyph = value >= 4
-        ? `<ellipse cx="${cx}" cy="21" rx="${value === 8 ? 4.7 : 3.5}" ry="2.6" stroke="currentColor" stroke-width="1.7"/>`
-        : head(cx);
-      if (value !== 8) glyph += stem(cx + 2.9);
-      if (value === 3) glyph += `<circle cx="${cx + 6}" cy="20" r="1.45" fill="currentColor"/>`;
-      if (value === 1) {
-        const beam = values[i + 1] === 1 && pos % unit !== 0;
-        if (beam) glyph += `<path d="M${cx + 2.9} 6h${spacing}" stroke="currentColor" stroke-width="3"/>`;
-        else if (values[i - 1] !== 1 || before % unit === 0) {
-          glyph += `<path d="M${cx + 2.9} 5q6 4 3 10" stroke="currentColor" stroke-width="2"/>`;
-        }
-      }
-      if (tie === i) glyph += `<path d="M${cx} 25q6.5 6 13 0" stroke="currentColor" stroke-width="1.6"/>`;
-      return glyph;
-    }).join("");
+    const { glyphs, span } = buildRhythmValueGlyphs(values, unit, tie);
     return `<svg class="rhythm-glyph-svg" width="${width}" height="${height}" viewBox="0 0 ${span} 30" fill="none" aria-hidden="true">${glyphs}</svg>`;
   }
 
+  const { head, stem, quarterRestPath } = rhythmGlyphParts();
   let body = "";
   switch (cellKey) {
     case "quarter":
@@ -2580,6 +2592,7 @@ function getLocalizedCadenceEndingDef(endingKey, tonality = null) {
 }
 
 function getChoiceItem(exType, choiceKey) {
+  if (isNotationTheoryMode(exType)) return getNotationTheoryChoice(exType, choiceKey);
   if (exType === "cadence") return getLocalizedDegreeDef(choiceKey);
   if (exType === "cadence-ending" || exType === "cadence-endings" || exType === "cadence-endings-minor") {
     const ton = exType === "cadence-endings-minor" ? "minor" : (exType === "cadence-endings" ? "major" : null);
@@ -2642,4 +2655,23 @@ function computeBalancedRows(items) {
     ],
     maxCols: r1
   };
+}
+
+// Einlinien-System. Balken reichen nur bis zum Ende der jeweiligen Schlaggruppe.
+function buildNotationMeterSVG(groups) {
+  let x = 7;
+  const ink = groups.map(values => {
+    const unit = values.reduce((n, value) => n + Math.abs(value), 0);
+    const { glyphs, span } = buildRhythmValueGlyphs(values, unit);
+    const group = `<g transform="translate(${x} 3)" data-eighths="${unit}">
+      ${glyphs}
+      <path d="M2 28v3h${span - 4}v-3" stroke="currentColor" stroke-width="1.2"/>
+    </g>`;
+    x += span + 3;
+    return group;
+  }).join("");
+  return `<svg class="notation-staff-svg theory-meter" viewBox="0 0 ${x + 4} 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeHtml(tr("Taktart", "Meter"))}">
+    <path d="M3 24H${x}" stroke="currentColor" opacity=".45"/>
+    <path d="M3 17v14M${x} 17v14" stroke="currentColor" stroke-width="1.3"/>${ink}
+  </svg>`;
 }

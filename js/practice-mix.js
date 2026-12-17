@@ -625,7 +625,7 @@ function countPracticeMixTask(ex, { solved, forceStaffNotation = false }) {
   const r = state?.practiceMix;
   if (!r?.active || r.finishing || !ex?.practiceMixTask || state.exam?.active) return false;
 
-  const isStaffNotation = typeof isNotationMode === "function" && isNotationMode(ex.type) && !ex.isNotationSymbols;
+  const isStaffNotation = isNotationStaffMode(ex.type);
   if (isStaffNotation && !forceStaffNotation) return false;
   if (!isStaffNotation) {
     if (ex.practiceMixCounted) return false;
@@ -668,7 +668,7 @@ function notePracticeMixSolved(ex) {
 }
 
 function notePracticeMixSkipped(ex) {
-  const isStaffNotation = typeof isNotationMode === "function" && isNotationMode(ex?.type) && !ex?.isNotationSymbols;
+  const isStaffNotation = Boolean(ex && isNotationStaffMode(ex.type));
   if (isStaffNotation) return false;
   if (ex?.isSolved || ex?.practiceMixCounted) return false;
   return countPracticeMixTask(ex, { solved: false });

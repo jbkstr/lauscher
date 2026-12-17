@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Tenor clef reading on four levels, also available in mixed clefs and key signature practice. Three new notation exercises cover major and minor keys from signatures, nine ascending scale types and thirteen meters. Beat brackets distinguish meters with the same total duration. Includes optional playback, listen-only practice and A/B comparisons.
 - Cadence endings: a new cadence exercise in major and minor where the last two bars are hidden and you name how the phrase ends – perfect, imperfect, interrupted or plagal. Four levels build up from perfect vs. imperfect to all four with inversions, the cadential six-four and V7; minor always uses the major dominant with its leading note. Includes A/B comparison of the whole phrase with your chosen ending, "Why?" cards, a guided tutorial, listen-only mode, "Replay ending", focus drill and three matching exam-style exams.
 - Cadence level 5 "Inversions" in major and minor: name the chord and its position (I⁶, I⁶₄–V, ii⁶, ii⁶₅, V⁶, V⁶₅ and minor equivalents) in idiomatic four-part writing with a moving bass line, with its own exam-style exam. Levels 1–4 are unchanged.
 - Optional German function symbols for cadence chords (T, S, D, Tp, DD, D⁷, S⁶₅, t, s, tG …) instead of Roman numerals, switchable in Settings and on the cadence level pages. Roman numerals stay the default; progress and statistics are unaffected.

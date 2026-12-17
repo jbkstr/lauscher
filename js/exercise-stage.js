@@ -514,7 +514,7 @@ function getExerciseStreakScopeKey() {
     return `${mode}:${s.modesDifficulty}`;
   }
   if (mode.startsWith("notation-")) {
-    return `${mode}:${s.notationDifficulty}`;
+    return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
   }
   if (mode === "chord-inversions" || mode === "chord-type-inversion") {
     return `${mode}:${getExerciseModeCurrentLevel(mode, s)}`;
@@ -636,7 +636,7 @@ function recordExerciseStreakSuccess(ex) {
   renderStageStreakUI();
   if (typeof recordAchievementEvent === "function") {
     const mode = ex.type || state?.settings?.mode || "";
-    const isNotationStaff = mode.startsWith("notation-") && mode !== "notation-symbols";
+    const isNotationStaff = isNotationStaffMode(mode);
     const isIntervalMode = mode.startsWith("interval-") && mode !== "interval-chords";
     const meterKey = String(ex.targetItem?.key || "");
     recordAchievementEvent({
@@ -781,7 +781,7 @@ function updateStageMascot(mood, options = null) {
 function isKeyboardAnswerExercise(ex = state.currentExercise) {
   const type = ex?.type;
   if (!type) return false;
-  return type === "solfege" || type === "melody" || (isNotationMode(type) && !isNotationChordMode(type) && !isNotationSymbolsMode(type) && !isNotationIntervalMode(type));
+  return type === "solfege" || type === "melody" || (isNotationStaffMode(type) && !isNotationChordMode(type) && !isNotationIntervalMode(type));
 }
 
 /**
@@ -852,6 +852,13 @@ function resetCentralStage() {
   updateStageMascot("idle", { forceRotate: true });
   const ex = state.currentExercise;
   const mode = ex?.type;
+  if (isNotationTheoryMode(mode)) {
+    document.getElementById("stageSubtext").textContent = tr("NOTATIONS-WISSEN", "NOTATION KNOWLEDGE");
+    document.getElementById("stageMainText").textContent = notationTheoryPrompt(ex);
+    document.getElementById("stageFunctionText").textContent = notationTheoryHint(mode);
+    renderStageStreakUI();
+    return;
+  }
   if (isNotationSymbolsMode(mode)) {
     const lvlLabel = typeof getNotationSymbolsLevelLabel === "function"
       ? getNotationSymbolsLevelLabel(ex?.level || 1)

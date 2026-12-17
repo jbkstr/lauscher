@@ -104,7 +104,7 @@ module.exports = (t) => {
         async wrong() { await sb.handleNotationTileChoice(ex.choices.find(k => k !== ex.targetItem.key), null); },
       };
     }
-    if (getLex("isNotationMode")(type)) {
+    if (getLex("isNotationStaffMode")(type)) {
       const target = ex.targetItem;
       const pcs = target.isChord && Array.isArray(target.pcs) ? target.pcs : [target.pc];
       return {

@@ -385,7 +385,7 @@ class AppState {
     const maxLvl = getNotationMaxLevel(validMode);
     const lvl = Math.max(1, Math.min(maxLvl, parseInt(rawLevel, 10) || 1));
     this.settings.mode = validMode;
-    this.settings.notationDifficulty = lvl;
+    this.settings[getExerciseModeLevelSettingKey(validMode)] = lvl;
     if (resolvedKeyMode !== undefined) {
       this.settings.notationKeyMode = normalizeNotationKeyMode(resolvedKeyMode);
     }
@@ -538,13 +538,19 @@ class AppState {
       return `${prefix} • ${lvlWord} ${lvl} (${getLocalizedModeLevelLabel("cadence", lvl)})`;
     }
     if (isNotationMode(this.settings.mode)) {
+      if (isNotationTheoryMode(this.settings.mode)) {
+        const mode = this.settings.mode;
+        const level = getExerciseModeCurrentLevel(mode, this.settings);
+        return (includeCategory ? getLocalizedMixModeLabel(mode) : notationTheoryTitle(mode)) + " · " + tf("Stufe {lvl}", "Level {lvl}", { lvl: level });
+      }
       const isSym = isNotationSymbolsMode(this.settings.mode);
       const isReadingIntervals = isNotationIntervalMode(this.settings.mode);
       const maxLvl = getNotationMaxLevel(this.settings.mode);
-      const lvl = Math.max(1, Math.min(maxLvl, parseInt(this.settings.notationDifficulty, 10) || 1));
+      const lvl = Math.max(1, Math.min(maxLvl, parseInt(getExerciseModeCurrentLevel(this.settings.mode, this.settings), 10) || 1));
       const clefNames = {
         "notation-treble":  tr("Violinschlüssel", "Treble Clef"),
         "notation-bass":    tr("Bassschlüssel", "Bass Clef"),
+        "notation-tenor":   getLocalizedNotationClefName("tenor"),
         "notation-alto":    tr("Altschlüssel", "Alto Clef"),
         "notation-mixed":   tr("Schlüssel-Mix", "Mixed Clefs"),
         "notation-grand":   tr("Doppelsystem", "Grand Staff"),
@@ -1315,7 +1321,7 @@ function applyPracticeProgressToSettings(practice = state?.profile?.practice, { 
   if (next.notationKeyMode !== undefined && typeof normalizeNotationKeyMode === "function") {
     next.notationKeyMode = normalizeNotationKeyMode(next.notationKeyMode);
   }
-  if (next.notationKeyTrainerClef !== undefined && typeof isNotationMode === "function" && !isNotationMode(next.notationKeyTrainerClef)) {
+  if (next.notationKeyTrainerClef !== undefined && typeof isNotationStaffMode === "function" && !isNotationStaffMode(next.notationKeyTrainerClef)) {
     delete next.notationKeyTrainerClef;
   }
   const nextMode = next.mode || state.settings.mode;

@@ -4,6 +4,117 @@
  */
 
 registerColocatedPhrases({
+  // B7: Musiklehre im Notenbild
+  "Tonart bestimmen": {
+    fr: "Identifier la tonalité",
+    es: "Identificar la tonalidad",
+    it: "Riconosci la tonalità",
+    pl: "Rozpoznaj tonację",
+    tr: "Tonu bul",
+    uk: "Визнач тональність",
+    ur: "کی پہچانیں",
+    ar: "تحديد السلم"
+  },
+  "Tonleiter erkennen": {
+    fr: "Identifier la gamme",
+    es: "Identificar la escala",
+    it: "Riconosci la scala",
+    pl: "Rozpoznaj skalę",
+    tr: "Diziyi bul",
+    uk: "Визнач гаму",
+    ur: "اسکیل پہچانیں",
+    ar: "تمييز السلم"
+  },
+  "Taktart lesen": {
+    fr: "Lire la mesure",
+    es: "Leer el compás",
+    it: "Leggi il metro",
+    pl: "Odczytaj metrum",
+    tr: "Ölçüyü oku",
+    uk: "Прочитай розмір",
+    ur: "میزان پڑھیں",
+    ar: "قراءة الميزان"
+  },
+  "Zähle die Vorzeichen und achte auf Dur oder Moll.": {
+    fr: "Compte les altérations et vérifie si on demande le majeur ou le mineur.",
+    es: "Cuenta las alteraciones y fíjate si se pide mayor o menor.",
+    it: "Conta le alterazioni e controlla se si chiede maggiore o minore.",
+    pl: "Policz znaki przykluczowe i sprawdź, czy chodzi o dur czy moll.",
+    tr: "Donanımdaki işaretleri say ve majör mü minör mü sorulduğuna bak.",
+    uk: "Полічи знаки при ключі й перевір, про що запитують — мажор чи мінор.",
+    ur: "علامتیں گنیں اور دیکھیں کہ میجر پوچھا گیا ہے یا مائنر۔",
+    ar: "عُدّ علامات التحويل وانتبه إلى المطلوب، كبير أم صغير."
+  },
+  "Wo liegen die Halbtonschritte?": {
+    fr: "Où sont les demi-tons ?",
+    es: "¿Dónde están los semitonos?",
+    it: "Dove sono i semitoni?",
+    pl: "Gdzie są półtony?",
+    tr: "Yarım sesler nerede?",
+    uk: "Де розташовані півтони?",
+    ur: "نصف سُر کہاں ہیں؟",
+    ar: "أين تقع أنصاف الأبعاد؟"
+  },
+  "Jede Klammer zeigt einen Schlag. Zähle die Notenwerte und Pausen.": {
+    fr: "Chaque crochet indique un temps. Additionne les durées des notes et des silences.",
+    es: "Cada corchete marca un pulso. Suma las duraciones de las notas y los silencios.",
+    it: "Ogni parentesi indica un battito. Somma i valori delle note e delle pause.",
+    pl: "Każdy nawias oznacza jedno uderzenie. Zsumuj wartości nut i pauz.",
+    tr: "Her ayraç bir vuruşu gösterir. Nota ve sus sürelerini topla.",
+    uk: "Кожна дужка позначає одну долю. Додай тривалості нот і пауз.",
+    ur: "ہر قوس ایک ضرب دکھاتی ہے۔ سُروں اور وقفوں کی مدت جمع کریں۔",
+    ar: "يشير كل قوس إلى نبضة واحدة. اجمع مدد النغمات والسكتات."
+  },
+  "Welche Molltonart?": {
+    fr: "Quelle tonalité mineure ?",
+    es: "¿Qué tonalidad menor?",
+    it: "Quale tonalità minore?",
+    pl: "Która tonacja molowa?",
+    tr: "Hangi minör ton?",
+    uk: "Яка мінорна тональність?",
+    ur: "کون سی مائنر کی؟",
+    ar: "أي سلم صغير؟"
+  },
+  "Welche Durtonart?": {
+    fr: "Quelle tonalité majeure ?",
+    es: "¿Qué tonalidad mayor?",
+    it: "Quale tonalità maggiore?",
+    pl: "Która tonacja durowa?",
+    tr: "Hangi majör ton?",
+    uk: "Яка мажорна тональність?",
+    ur: "کون سی میجر کی؟",
+    ar: "أي سلم كبير؟"
+  },
+  "Welche Tonleiter?": {
+    fr: "Quelle gamme ?",
+    es: "¿Qué escala?",
+    it: "Quale scala?",
+    pl: "Która skala?",
+    tr: "Hangi dizi?",
+    uk: "Яка гама?",
+    ur: "کون سا اسکیل؟",
+    ar: "أي سلم؟"
+  },
+  "Welche Taktart?": {
+    fr: "Quelle mesure ?",
+    es: "¿Qué compás?",
+    it: "Quale metro?",
+    pl: "Jakie metrum?",
+    tr: "Hangi ölçü?",
+    uk: "Який розмір?",
+    ur: "کون سا میزان؟",
+    ar: "ما الميزان؟"
+  },
+  "Kirchentonarten und Chromatik": {
+    fr: "Modes et gamme chromatique",
+    es: "Modos y escala cromática",
+    it: "Modi e scala cromatica",
+    pl: "Skale modalne i chromatyka",
+    tr: "Modlar ve kromatik dizi",
+    uk: "Лади й хроматична гама",
+    ur: "موڈز اور کرومیٹک اسکیل",
+    ar: "المقامات والسلم الكروماتي"
+  },
   // B6: Kadenzen – Schlussarten, Umkehrungen & Funktionssymbole
   "Schlussarten": {
     fr: "Types de cadences",

@@ -193,6 +193,13 @@
   function answerWrong(w) {
     const ex = w.__lauscherSmokeBridge.state?.currentExercise;
     if (!ex || !ex.targetItem || !Array.isArray(ex.choices)) return false;
+    if (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading && !ex.targetItem.isChord) {
+      const wrongKey = [...w.document.querySelectorAll("#solfegeKeyboardWrap button[data-pc]")]
+        .find(btn => Number(btn.dataset.pc) !== ex.targetItem.pc);
+      if (!wrongKey) throw new Error("Klaviatur für Notenlesen fehlt");
+      wrongKey.click();
+      return true;
+    }
     const wrong = ex.choices.find((k) => k !== ex.targetItem.key);
     if (wrong == null) return false;
     w.handleAnswer(wrong, null);

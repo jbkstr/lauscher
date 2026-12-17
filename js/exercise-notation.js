@@ -97,7 +97,7 @@ function applyInlineNotationKeyMode(nextKeyMode) {
 
 function rotateNotationExerciseKeyNow() {
   const ex = state.currentExercise;
-  if (!ex || !isNotationMode(ex.type) || state.exam?.active) return;
+  if (!ex || !isNotationStaffMode(ex.type) || state.exam?.active) return;
   if (ex.isIntervalReading) {
     if (ex.chordAdvanceLock) return;
     cancelListenOnlyTimers();
@@ -198,6 +198,16 @@ function setNotationListenOnlyPace(nextVal) {
 
 function syncNotationHeaderUI(ex = state.currentExercise) {
   if (!ex || !isNotationMode(ex.type)) return;
+  if (isNotationTheoryMode(ex.type)) {
+    document.getElementById("moduleTitleText").textContent = ex.type === "notation-key-id"
+      ? getLocalizedNotationClefName(ex.baseClefId)
+      : ex.type === "notation-scales"
+        ? tf("Grundton {root}", "Root {root}", { root: getNotationNoteFromStaffStep("treble", ex.rootStep).shortName })
+        : tf("Takt {n}", "Bar {n}", { n: 1 });
+    document.getElementById("targetBarBadge").textContent = tf("Stufe {lvl}", "Level {lvl}", { lvl: ex.level });
+    document.getElementById("inputPromptText").textContent = notationTheoryPrompt(ex);
+    return;
+  }
   if (isNotationSymbolsMode(ex.type)) {
     const moduleTitleEl = document.getElementById("moduleTitleText");
     const targetBadgeEl = document.getElementById("targetBarBadge");
@@ -694,7 +704,7 @@ function handleNotationGrandMultiSolved(ex, options = {}) {
 
 async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
   const ex = state.currentExercise;
-  if (!ex || !isNotationMode(ex.type) || ex.isIntervalReading || !ex.targetItem) return;
+  if (!ex || !isNotationStaffMode(ex.type) || ex.isIntervalReading || !ex.targetItem) return;
   const capturedInputPoint = resolveInputPointFromOptions(options);
   const isListenOnly = Boolean(options.fromListenOnly && state.listenOnly?.active);
   const listenOnlyToken = isListenOnly ? state.listenOnly.token : null;
@@ -1006,7 +1016,7 @@ function skipNotationNote() {
     skipNotationSymbol();
     return;
   }
-  if (!ex || !isNotationMode(ex.type) || state.exam?.active || !ex.targetItem || (ex.isIntervalReading && ex.chordAdvanceLock)) return;
+  if (!ex || !isNotationStaffMode(ex.type) || state.exam?.active || !ex.targetItem || (ex.isIntervalReading && ex.chordAdvanceLock)) return;
   cancelNotationTileAdvance(ex);
   const target = ex.targetItem;
   stopPlayback();

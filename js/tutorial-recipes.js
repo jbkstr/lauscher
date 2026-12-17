@@ -1229,6 +1229,7 @@ function buildTutorialSolfegeSvg(activeKind = "overview", isMinor = false, scale
 function getNotationKeysDemoVariant(ex) {
   const t = String(ex?.type || "");
   if (t === "notation-bass") return "bass";
+  if (t === "notation-tenor") return "tenor";
   if (t === "notation-alto") return "alto";
   if (t === "notation-grand") return "grand";
   if (t === "notation-mixed") return "mixed";
@@ -1238,10 +1239,10 @@ function getNotationKeysDemoVariant(ex) {
 function buildTutorialStaffAnchorSvg(activeKind = "overview", variant = "treble") {
   const lineHi = activeKind === "line";
   const spaceHi = activeKind === "space";
-  const anchorLineIdx = variant === "bass" ? 1 : (variant === "alto" ? 2 : 3); // 0=top..4=bottom
-  const anchorNoteName = variant === "bass" ? "F" : (variant === "alto" ? "C" : "G");
-  const nextNoteName = variant === "bass" ? "G" : (variant === "alto" ? "D" : "A");
-  const clefLbl = variant === "bass"
+  const anchorLineIdx = variant === "bass" || variant === "tenor" ? 1 : (variant === "alto" ? 2 : 3); // 0=top..4=bottom
+  const anchorNoteName = variant === "bass" ? "F" : (variant === "alto" || variant === "tenor" ? "C" : "G");
+  const nextNoteName = variant === "bass" ? "G" : (variant === "alto" || variant === "tenor" ? "D" : "A");
+  const clefLbl = variant === "tenor" ? getLocalizedNotationClefName("tenor") : variant === "bass"
     ? tr("Bass · F-Linie", "Bass · F line")
     : (variant === "alto"
         ? tr("Alt · C-Linie", "Alto · C line")
@@ -1987,6 +1988,7 @@ Object.assign(TUTORIAL_RECIPES, {
       ideaTitle: (ex) => {
         const v = getNotationKeysDemoVariant(ex);
         if (v === "bass") return tr("Bassschlüssel lesen", "Reading Bass Clef");
+        if (v === "tenor") return getLocalizedNotationClefName(v);
         if (v === "alto") return tr("Altschlüssel lesen", "Reading Alto Clef");
         if (v === "grand") return tr("Doppelsystem lesen", "Reading Grand Staff");
         if (v === "mixed") return tr("Schlüssel-Mix lesen", "Reading Mixed Clefs");
@@ -2000,6 +2002,7 @@ Object.assign(TUTORIAL_RECIPES, {
             "The bass clef’s two dots hug the 4th line (= F). From there, just step line-space-line."
           );
         }
+        if (v === "tenor") return getLocalizedNotationClefAnchorHint(v);
         if (v === "alto") {
           return tr(
             "Die Mitte des Altschlüssels zeigt genau auf die 3. Linie (= mittleres C). Nach oben und unten geht es Schritt für Schritt weiter.",
@@ -2041,7 +2044,7 @@ Object.assign(TUTORIAL_RECIPES, {
       contrastOptions: (ex) => {
         const v = getNotationKeysDemoVariant(ex);
         const isBass = v === "bass";
-        const isAlto = v === "alto";
+        const isAlto = v === "alto" || v === "tenor";
         const n1 = isBass ? "F3" : (isAlto ? "C4" : "G4");
         const n2 = isBass ? "G3" : (isAlto ? "D4" : "A4");
         const l1 = isBass ? "F" : (isAlto ? "C" : "G");
@@ -2102,6 +2105,7 @@ Object.assign(TUTORIAL_RECIPES, {
       anchorText: (ex) => {
         const clefId = ex?.targetItem?.clefId || ex?.baseClefId || "treble";
         if (clefId === "bass") return tr("Anker im Bassschlüssel: 4. Linie = F.", "Bass clef anchor: 4th line = F.");
+        if (clefId === "tenor") return getLocalizedNotationClefAnchorHint(clefId);
         if (clefId === "alto") return tr("Anker im Altschlüssel: Mittellinie = C.", "Alto clef anchor: middle line = C.");
         return tr("Anker im Violinschlüssel: 2. Linie = G.", "Treble clef anchor: 2nd line = G.");
       },

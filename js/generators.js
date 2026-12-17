@@ -3556,13 +3556,17 @@ function generateNotationExercise(modeOverride = state.settings.mode) {
     cancelNotationSymbolAdvance(state.currentExercise);
   }
   const mode = isNotationMode(modeOverride) ? modeOverride : "notation-treble";
+  if (isNotationTheoryMode(mode)) {
+    state.currentExercise = generateNotationTheoryExercise(mode);
+    return;
+  }
   if (isNotationSymbolsMode(mode)) {
     generateNotationSymbolsExercise();
     return;
   }
   const isGrand = isNotationGrandMode(mode);
   const maxLvl = getNotationMaxLevel(mode);
-  const lvl = Math.max(1, Math.min(maxLvl, parseInt(state.settings.notationDifficulty, 10) || 1));
+  const lvl = Math.max(1, Math.min(maxLvl, parseInt(getExerciseModeCurrentLevel(mode), 10) || 1));
   const keyMode = normalizeNotationKeyMode(state.settings.notationKeyMode);
   const initialKeySig = resolveNotationKeySignatureId(keyMode);
   const isMixed = mode === "notation-mixed";
@@ -3986,6 +3990,10 @@ function refreshExerciseLocalization(ex) {
     return;
   }
 
+  if (isNotationTheoryMode(ex.type)) {
+    ex.targetItem = getNotationTheoryChoice(ex.type, ex.reviewKey);
+    return;
+  }
   if (isNotationSymbolsMode(ex.type)) {
     refreshNotationSymbolExerciseLocalization(ex);
     return;
@@ -3994,4 +4002,45 @@ function refreshExerciseLocalization(ex) {
   if (isNotationMode(ex.type)) {
     refreshNotationQueueLocalization(ex);
   }
+}
+
+function generateNotationTheoryExercise(mode) {
+  const level = Math.min(getNotationMaxLevel(mode), Number(getExerciseModeCurrentLevel(mode)) || 1);
+  const pool = getNotationTheoryPool(mode, level);
+  const last = getLastTargetKeyForType(mode);
+  const fresh = pool.filter(k => k !== last);
+  const key = state.listenOnly?.active || state.exam?.active
+    ? fresh[Math.floor(Math.random() * fresh.length)]
+    : pickTargetKeyWithSessionReview(mode, pool.length === 2 ? pool : fresh, last);
+  const ex = {
+    type: mode, level, reviewScope: mode, reviewKey: key, targetItem: getNotationTheoryChoice(mode, key),
+    bars: [], isSolved: false
+  };
+  let alternatives = pool.filter(k => k !== key);
+  if (mode === "notation-key-id") {
+    const [kind, signature] = key.split(":");
+    ex.minor = kind === "minor";
+    ex.keySignatureId = signature;
+    ex.baseClefId = level === 1 || level === 3 || Math.random() < 0.5 ? "treble" : "bass";
+    alternatives = alternatives.filter(k => k.startsWith(kind + ":"));
+  } else if (mode === "notation-scales") {
+    // Natürliche Grundtöne C4 bis A4 erfordern in keiner Leiter Doppelvorzeichen.
+    ex.rootStep = Math.floor(Math.random() * 6) - 2;
+  } else {
+    ex.meterVariant = Math.floor(Math.random() * 4);
+    ex.groups = notationMeterBar(key, ex.meterVariant);
+  }
+  // Im Drill den Vergleichspartner anbieten. Bei gleicher Taktsumme zählt die Gruppierung.
+  const drill = state.focusDrill?.scope === mode ? state.focusDrill.keys : [];
+  const rank = candidate => {
+    if (drill.includes(candidate)) return 0;
+    if (mode === "notation-meter") {
+      const sum = meter => NOTATION_METER_GROUPS[meter].reduce((a, b) => a + b, 0);
+      if (sum(key) === sum(candidate)) return 1;
+    }
+    return 2;
+  };
+  const sorted = shuffleNotationArray(alternatives).sort((a, b) => rank(a) - rank(b));
+  ex.choices = shuffleNotationArray([key, ...sorted.slice(0, 3)]);
+  return ex;
 }

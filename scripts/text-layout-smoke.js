@@ -327,6 +327,9 @@
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
     view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));
+    for (const id of ["tenor", "keys", "key-id", "scales", "meter"]) {
+      view(`category:notation:${id}`, "categories", () => w.openCategoryPage("notation", { sectionId: "notation-" + id }));
+    }
     B.examCategories.forEach((cat) => view(`exam-setup:${cat}`, "exams", () => w.openExamSetupPage(cat)));
 
     B.accountSheets.forEach((kind) => {
@@ -1122,6 +1125,13 @@
   function answerWrong(w) {
     const ex = w.__lauscherTextSmokeBridge.state?.currentExercise;
     if (!ex || !ex.targetItem || !Array.isArray(ex.choices)) return false;
+    if (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading && !ex.targetItem.isChord) {
+      const wrongKey = [...w.document.querySelectorAll("#solfegeKeyboardWrap button[data-pc]")]
+        .find(btn => Number(btn.dataset.pc) !== ex.targetItem.pc);
+      if (!wrongKey) throw new Error("Klaviatur für Notenlesen fehlt");
+      wrongKey.click();
+      return true;
+    }
     const wrong = ex.choices.find((k) => k !== ex.targetItem.key);
     if (wrong == null) return false;
     w.handleAnswer(wrong, null);

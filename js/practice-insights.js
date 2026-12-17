@@ -165,6 +165,11 @@ function makeChoicesFocusConfig(mode, setting, levelTable, labelOf) {
 
 let _focusScopeConfig = null;
 function getFocusScopeConfig(scope) {
+  if (isNotationTheoryMode(scope)) {
+    const spec = getExerciseModeSpec(scope);
+    return { mode: scope, setting: getExerciseModeLevelSettingKey(scope), levels: spec.levels,
+      pool: lvl => getNotationTheoryPool(scope, lvl), label: key => getNotationTheoryChoice(scope, key).label };
+  }
   if (isNotationIntervalMode(scope)) {
     const spec = getExerciseModeSpec(scope);
     return { mode: scope, setting: spec.levelSettingKey, levels: spec.levels,

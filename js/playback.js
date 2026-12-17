@@ -146,7 +146,10 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
       ? ex.targetItem.notes
       : null;
 
-    if (chordNotes && chordNotes.length > 0) {
+    if (ex.type === "notation-key-id" && !isListenOnly && shouldPlayCorrectAnswerAudio()) {
+      prepareAudioNonBlocking();
+      scheduleSimpleRevealAdvance(audioEngine.playbackId, playNotationTheoryExample(ex));
+    } else if (chordNotes && chordNotes.length > 0) {
       const { stepMs, noteDurSec, lastNoteDurSec, nextExerciseDelayMs } = getChordArpeggioTiming(
         chordNotes.length,
         state.activeBpm
@@ -339,6 +342,10 @@ function playWrongAnswerCompareSide(side) {
 
   stopPlayback(WRONG_COMPARE_STOP_OPTIONS);
   const cmpId = audioEngine.playbackId;
+  if (isNotationTheoryMode(ex.type)) {
+    playNotationTheoryExample(ex, def.key);
+    return;
+  }
   if (ex.type === "cadence-ending") {
     // Ganze Phrase: gleicher Kontext (Takt 1–2), Schluss der gewählten bzw. gesuchten Schlussart
     const bars = isChosen ? buildCadenceEndingCompareBars(ex, def.key) : ex.bars;
@@ -1955,7 +1962,7 @@ function revealListenOnlyAnswer(token) {
     return;
   }
 
-  if (isNotationMode(ex.type)) {
+  if (isNotationStaffMode(ex.type)) {
     revealNotationListenOnly(ex, token);
     return;
   }
@@ -2053,7 +2060,8 @@ async function startListenOnlyCycle() {
   }
 
   const targetEx = state.currentExercise;
-  await ensureAudioReady();
+  if (isNotationMode(targetEx?.type)) prepareAudioNonBlocking();
+  else await ensureAudioReady();
   if (!state.listenOnly?.active || state.listenOnly.token !== token || state.currentView !== "exercise") {
     return;
   }
@@ -3338,6 +3346,9 @@ const PLAY_SEQUENCE_EXACT_HANDLERS = {
       playSoundstageExercise(ex, currentId, listenOnlyCycleToken);
     }
   },
+  "notation-key-id": playNotationTheorySequence,
+  "notation-scales": playNotationTheorySequence,
+  "notation-meter": playNotationTheorySequence,
   "rhythm-meter": playRhythmMeterSequence,
   "rhythm-dictation": playRhythmDictationSequence,
   "rhythm-tap": playRhythmTapSequence,
@@ -3351,7 +3362,7 @@ const PLAY_SEQUENCE_EXACT_HANDLERS = {
 
 function dispatchPlaySequence(ctx) {
   const type = ctx.ex?.type || "";
-  if (isNotationMode(type)) return playNotationSequence(ctx);
+  if (isNotationStaffMode(type)) return playNotationSequence(ctx);
   if (Object.prototype.hasOwnProperty.call(PLAY_SEQUENCE_EXACT_HANDLERS, type)) {
     return PLAY_SEQUENCE_EXACT_HANDLERS[type](ctx);
   }
@@ -3406,7 +3417,7 @@ async function playSequence(options = {}) {
   if (!ex) return;
   const listenOnlyCycleToken = state.listenOnly?.active ? state.listenOnly.token : null;
   const reqGen = ++_playRequestGen;
-  if (ex.isIntervalReading || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
+  if (isNotationMode(ex.type) || ex.byBar || (ex.type === "melody" && !state.exam?.active)) prepareAudioNonBlocking();
   else await ensureAudioReady();
   if (reqGen !== _playRequestGen || state.currentView !== "exercise" || state.currentExercise !== ex) {
     return;
@@ -3547,7 +3558,7 @@ function updatePlayButtonUI(isPlaying) {
       }
       btn.classList.remove("btn-stop");
     }
-  } else if (isNotationMode(state.currentExercise?.type)) {
+  } else if (isNotationStaffMode(state.currentExercise?.type)) {
     btn.classList.remove("hidden");
     setDockActionButtonContent(btn, state.exam?.active
       ? tr("▶ Ankerton", "▶ Anchor Pitch")
@@ -3563,3 +3574,47 @@ function updatePlayButtonUI(isPlaying) {
   }
 }
 
+
+// Dasselbe Notenmaterial für Vorspiel, Vergleich und Tutorial.
+function playNotationTheoryExample(ex, key = ex.reviewKey) {
+  if (ex.type === "notation-key-id") {
+    const [kind, signature] = key.split(":");
+    const minor = kind === "minor";
+    const tonic = notationKeyTonic(signature, minor).midi;
+    audioEngine.playStep([0, minor ? 3 : 4, 7].map(n => midiToNote(tonic + n)), 1, null, "interval-harmonic");
+    return 1100;
+  }
+  if (ex.type === "notation-meter") {
+    const groups = key === ex.reviewKey ? ex.groups : notationMeterBar(key, ex.meterVariant);
+    const events = [];
+    let time = 0;
+    groups.forEach(group => group.forEach((value, i) => {
+      if (i === 0) events.push([time, "kick", time === 0 ? 0.9 : 0.55]);
+      if (value > 0) events.push([time, "snare", 0.65]);
+      time += 250 * Math.abs(value);
+    }));
+    audioEngine.playRhythmSequence(events);
+    return time + 100;
+  }
+  const notes = notationScaleNotes(key, ex.rootStep);
+  const id = audioEngine.playbackId;
+  notes.forEach((note, i) => {
+    const play = () => {
+      if (audioEngine.playbackId === id) audioEngine.playStep([note.noteName], 0.32, null, "interval");
+    };
+    if (i === 0) play();
+    else audioEngine.registerTimer(play, i * 340);
+  });
+  return notes.length * 340 + 100;
+}
+
+function playNotationTheorySequence({ ex, currentId, listenOnlyCycleToken }) {
+  const duration = playNotationTheoryExample(ex);
+  audioEngine.registerTimer(() => {
+    if (audioEngine.playbackId !== currentId || state.currentExercise !== ex) return;
+    state.isPlaying = false;
+    updatePlayButtonUI(false);
+    if (isExerciseTutorialRunning()) onExerciseTutorialPlaybackEnded(ex);
+    else if (state.listenOnly?.active && state.listenOnly.token === listenOnlyCycleToken) handleListenOnlyPromptEnded(ex);
+  }, duration);
+}

@@ -99,7 +99,7 @@ function getNotationIntervalCandidates(clefId, sig, level) {
 function populateNotationInterval(ex) {
   const { level, type, keySignatureId } = ex;
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-  const clef = level >= 6 ? pick(NOTATION_ACTIVE_CLEFS) : level === 5 ? "bass" : "treble";
+  const clef = level >= 6 ? pick(NOTATION_INTERVAL_CLEFS) : level === 5 ? "bass" : "treble";
   const candidates = getNotationIntervalCandidates(clef, keySignatureId, level);
   const pool = [...candidates.keys()];
   const last = ex.targetItem?.key;

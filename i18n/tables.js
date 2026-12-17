@@ -539,6 +539,50 @@ registerColocatedTables({
       tr: "Nota • Alto Anahtarı",
       ar: "التدوين • مفتاح ألتو"
     },
+    "notation-tenor": {
+      en: "Notation • Tenor Clef",
+      fr: "Notation • Clé d’ut 4",
+      es: "Notación • Clave de tenor",
+      it: "Notazione • Chiave di tenore",
+      pl: "Nuty • Klucz tenorowy",
+      tr: "Nota • Tenor anahtarı",
+      uk: "Нотопис • Теноровий ключ",
+      ur: "نوٹیشن • ٹینر کلیف",
+      ar: "التدوين • مفتاح التينور"
+    },
+    "notation-key-id": {
+      en: "Notation • Identify the key",
+      fr: "Notation • Identifier la tonalité",
+      es: "Notación • Identificar la tonalidad",
+      it: "Notazione • Riconosci la tonalità",
+      pl: "Nuty • Rozpoznaj tonację",
+      tr: "Nota • Tonu bul",
+      uk: "Нотопис • Визнач тональність",
+      ur: "نوٹیشن • کی پہچانیں",
+      ar: "التدوين • تحديد السلم"
+    },
+    "notation-scales": {
+      en: "Notation • Identify the scale",
+      fr: "Notation • Identifier la gamme",
+      es: "Notación • Identificar la escala",
+      it: "Notazione • Riconosci la scala",
+      pl: "Nuty • Rozpoznaj skalę",
+      tr: "Nota • Diziyi bul",
+      uk: "Нотопис • Визнач гаму",
+      ur: "نوٹیشن • اسکیل پہچانیں",
+      ar: "التدوين • تمييز السلم"
+    },
+    "notation-meter": {
+      en: "Notation • Read the meter",
+      fr: "Notation • Lire la mesure",
+      es: "Notación • Leer el compás",
+      it: "Notazione • Leggi il metro",
+      pl: "Nuty • Odczytaj metrum",
+      tr: "Nota • Ölçüyü oku",
+      uk: "Нотопис • Прочитай розмір",
+      ur: "نوٹیشن • میزان پڑھیں",
+      ar: "التدوين • قراءة الميزان"
+    },
     "notation-mixed": {
       en: "Notation • Clef Mix",
       fr: "Notation • Mix de clés",
@@ -790,6 +834,17 @@ registerColocatedTables({
     }
   },
   minorKeyNames: {
+    "D#": {
+      en: "D♯ minor",
+      fr: "Ré♯ mineur",
+      es: "Re♯ menor",
+      it: "Re♯ minore",
+      pl: "dis-moll",
+      tr: "Re♯ Minör",
+      uk: "Ре♯ мінор",
+      ur: "D♯ مائنر",
+      ar: "D♯ صغير"
+    },
     "C": {
       en: "C minor",
       fr: "Do mineur",

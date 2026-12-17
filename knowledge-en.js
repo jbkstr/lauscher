@@ -2631,14 +2631,15 @@ const CATEGORY_HELP_GUIDES_EN = {
     tagClass: "tag-sage",
     tag: "How It Works • Notation & Sight-Reading",
     title: "How Sight-Reading Training Works",
-    lead: "Read notes, intervals and chords in treble, bass and alto clefs or practise on the grand staff.",
+    lead: "Read notes, intervals and chords in different clefs or practise on the grand staff.",
     sections: `
       <h3>All Exercise Modes &amp; Input</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Single-Note Clefs (6-Note Flow):</strong> In <strong>Treble</strong>, <strong>Bass</strong>, <strong>Alto</strong>, <strong>Mixed Clefs</strong> (switches every 3 notes with a small clef preview), and two-line <strong>Grand Staff</strong> (Treble + Bass joined by a piano brace), the leftmost band marks the target note. Play it on the keyboard below to hear its true octave and advance the flow.</li>
+        <li><strong>1. Single-Note Clefs (6-Note Flow):</strong> In <strong>Treble</strong>, <strong>Bass</strong>, <strong>Alto</strong>, <strong>Tenor</strong>, <strong>Mixed Clefs</strong> (switches every 3 notes with a small clef preview), and two-line <strong>Grand Staff</strong> (Treble + Bass joined by a piano brace), the leftmost band marks the target note. Play it on the keyboard below to hear its true octave and advance the flow.</li>
         <li><strong>2. Chord Reading (5 Chords, Multiple Choice):</strong> Stacked triads and seventh chords appear on the staff. Instead of individual keys, pick matching <strong>chord symbol tiles</strong> (e.g., <code>E, Em, E7, Esus4</code>) across <strong>4 levels</strong>: Level 1 (Triads in Treble), Level 2 (Triads in Bass), Level 3 (Inversions in both clefs), and Level 4 (All Types &amp; 7th Chords).</li>
         <li><strong>3. Wrong Picks &amp; Skip:</strong> Wrong keys or chord tiles highlight red and pause the row so you can inspect the staff position, clef, or inversion calmly. Tap <strong>Skip</strong> anytime to reveal the answer on stage and continue.</li>
         <li><strong>4. Reading intervals</strong> Melodic notes appear side by side, harmonic notes are stacked. Count both notes. From level 3, name the quality too. Random keys change after eight pairs.</li>
+        <li><strong>5. Music theory</strong> Read the key signature and check whether the question asks for major or minor. Look for half steps to identify a scale. Each bracket in a meter question marks one beat. For example, 2/2 (alla breve) has two half-note beats and 4/4 has four quarter-note beats.</li>
       </ul>
 
       <h3>Difficulty Levels &amp; Key Signatures</h3>

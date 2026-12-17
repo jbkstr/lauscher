@@ -1781,6 +1781,33 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "notation-tenor": Object.freeze({
+    label: "Notation • Tenorschlüssel", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-key-id": Object.freeze({
+    notationTheory: true,
+    label: "Notation • Tonart bestimmen", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-scales": Object.freeze({
+    notationTheory: true,
+    label: "Notation • Tonleiter erkennen", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-meter": Object.freeze({
+    notationTheory: true,
+    label: "Notation • Taktart lesen", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "notation-mixed": Object.freeze({
     label: "Notation • Schlüssel-Mix", category: "notation", kind: "mix",
     levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
@@ -1863,6 +1890,15 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     explorerMaxLevel: null, dailyRoundLevels: null
   })
 });
+
+// Auch beim initialen Profilimport verfügbar, noch vor notation.js.
+const NOTATION_THEORY_MODES = Object.freeze(
+  Object.keys(EXERCISE_MODE_REGISTRY).filter(mode => EXERCISE_MODE_REGISTRY[mode].notationTheory)
+);
+
+function isNotationTheoryMode(mode) {
+  return NOTATION_THEORY_MODES.includes(mode);
+}
 
 const NOTATION_INTERVAL_MODES = Object.freeze(
   Object.keys(EXERCISE_MODE_REGISTRY).filter(mode => mode.startsWith("notation-interval-"))
@@ -3877,7 +3913,7 @@ function sanitizeExerciseConfig(raw, options = {}) {
     out.chordRoot = raw.chordRoot;
   }
 
-  if (mode.startsWith("notation-") && raw.notationKeyMode) {
+  if (mode.startsWith("notation-") && !isNotationTheoryMode(mode) && raw.notationKeyMode) {
     const nkm = typeof normalizeNotationKeyMode === "function"
       ? normalizeNotationKeyMode(raw.notationKeyMode)
       : String(raw.notationKeyMode).slice(0, 16);

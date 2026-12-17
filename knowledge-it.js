@@ -2582,10 +2582,11 @@ const CATEGORY_HELP_GUIDES_IT = {
     sections: `
       <h3>Modalità &amp; l’inserimento</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Lettura di note singole (flusso di 6 note):</strong> In chiave di <strong>violino</strong>, <strong>basso</strong>, <strong>contralto</strong>, in <strong>mix di chiavi</strong> (alterna ogni 3 note con avviso) o sul <strong>doppio pentagramma</strong> (Sol + Fa uniti da una graffa), la fascia colorata a sinistra indica la nota da suonare sulla tastiera per far avanzare la fila.</li>
+        <li><strong>1. Lettura di note singole (flusso di 6 note):</strong> In chiave di <strong>violino</strong>, <strong>basso</strong>, <strong>contralto</strong>, <strong>tenore</strong>, in <strong>mix di chiavi</strong> (alterna ogni 3 note con avviso) o sul <strong>doppio pentagramma</strong> (Sol + Fa uniti da una graffa), la fascia colorata a sinistra indica la nota da suonare sulla tastiera per far avanzare la fila.</li>
         <li><strong>2. Leggere gli accordi (5 accordi, scelta multipla):</strong> Sul pentagramma compaiono triadi e accordi di settima sovrapposti. Scegli la <strong>scheda simbolo</strong> corretta (es. <code>E, Em, E7, Esus4</code>) su <strong>4 livelli</strong>: livello 1 (triadi in Sol), livello 2 (triadi in Fa), livello 3 (rivolti in entrambe le chiavi) e livello 4 (tutti i tipi &amp; settime).</li>
         <li><strong>3. Errori &amp; pulsante Salta:</strong> Un tasto o una scheda sbagliati si illuminano di rosso e mettono in pausa la fila per verificare con calma chiave, alterazione o rivolto. Tocca <strong>Salta</strong> per vedere la risposta e proseguire.</li>
         <li><strong>4. Leggere gli intervalli</strong> Le note sono affiancate negli intervalli melodici e sovrapposte in quelli armonici. Contale entrambe. Dal livello 3 indica anche la qualità. La tonalità casuale cambia ogni otto coppie.</li>
+        <li><strong>5. Teoria musicale</strong> Leggi l’armatura e controlla se si chiede maggiore o minore. Cerca i semitoni per riconoscere la scala. Ogni parentesi indica un battito. Il 2/2 (alla breve) ha due battiti di minima, il 4/4 quattro di semiminima.</li>
       </ul>
 
       <h3>Livelli &amp; armature di chiave</h3>

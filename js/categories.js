@@ -62,7 +62,7 @@ function getNotationKeyProgressGroup(keyMode) {
 
 function getNotationProgressNodeKey(mode, level, keyMode) {
   if (!mode || level == null) return null;
-  const group = mode === "notation-symbols" ? "none" : getNotationKeyProgressGroup(keyMode);
+  const group = !isNotationStaffMode(mode) ? "none" : getNotationKeyProgressGroup(keyMode);
   return group === "none" ? `${mode}:${level}` : `${mode}:${level}:${group}`;
 }
 
@@ -98,7 +98,7 @@ function getPracticeNodeKeyFromSettings(s = state?.settings) {
     return `melody:${s.melodyRange}:${s.melodyKeyMode}:${s.melodyOctaveMode}:${s.melodyStyle || "rhythmic"}`;
   }
   if (typeof isNotationMode === "function" && isNotationMode(mode)) {
-    return getNotationProgressNodeKey(mode, s.notationDifficulty, s.notationKeyMode);
+    return getNotationProgressNodeKey(mode, getExerciseModeCurrentLevel(mode, s), s.notationKeyMode);
   }
   const levelKey = PRACTICE_NODE_LEVEL_SETTING[mode];
   if (!levelKey || s[levelKey] == null) return null;
@@ -428,6 +428,11 @@ function getCategoryBadgeSVG(kind) {
         <circle cx="48" cy="70" r="2.7" fill="currentColor"/>
         <circle cx="48" cy="82" r="2.7" fill="currentColor"/>
       </g>`;
+  } else if (kind === "tenor") {
+    body = [0, 2, 4, 6, 8].map(step => {
+      const y = 31 - step * 2.5;
+      return `<path d="M7 ${y}H41" stroke="currentColor" opacity=".3"/>`;
+    }).join("") + `<g transform="translate(5 -15.67) scale(.41667)">${getNotationClefGlyphSVG("tenor", 32)}</g>`;
   } else if (kind === "alto") {
     body = `
       <g opacity="0.24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
@@ -724,6 +729,8 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   modes: { "modes-scale": "cat-ladder", "modes-char": "type-ladder-accent", "modes-cadence": "type-pendulum", "midi-scale": "type-play" },
   notation: {
     "notation-treble": "badge:treble", "notation-bass": "badge:bass", "notation-alto": "badge:alto",
+    "notation-tenor": "badge:tenor", "notation-key-id": "badge:keysig",
+    "notation-scales": "type-notes-even", "notation-meter": "type-meter",
     "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read",
     "notation-intervals": "type-chord-read", "notation-keys": "badge:keysig", "notation-symbols": "type-symbols"
   },
@@ -2932,13 +2939,21 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       )
     },
     {
+      mode: "notation-tenor", circleClass: "circle-lilac",
+      title: getLocalizedNotationClefName("tenor"), desc: getLocalizedNotationClefAnchorHint("tenor")
+    },
+    ...NOTATION_THEORY_MODES.map(mode => ({
+      mode, circleClass: "circle-lilac", title: notationTheoryTitle(mode), desc: notationTheoryHint(mode),
+      levels: getExerciseModeSpec(mode).levels.map(lvl => ({
+        lvl, badge: lvl, title: escapeHtml(tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: notationTheoryLevelLabel(mode, lvl) })),
+        sub: ""
+      }))
+    })),
+    {
       mode: "notation-mixed",
       circleClass: "circle-peach",
       title: tr("Alle Schlüssel gemischt", "Mixed Clefs"),
-      desc: tr(
-        "Wechselt in der Notenzeile flexibel zwischen Violin-, Bass- und Altschlüssel – ideal für flüssiges Blattlesen und Partituren.",
-        "Alternates across Treble, Bass &amp; Alto clefs — great practice for agile sight-reading across systems."
-      )
+      desc: NOTATION_ACTIVE_CLEFS.map(getLocalizedNotationClefName).join(" · ")
     },
     {
       mode: "notation-grand",
@@ -3001,6 +3016,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     { mode: "notation-treble", label: tr("Violinschlüssel", "Treble") },
     { mode: "notation-bass",   label: tr("Bassschlüssel", "Bass") },
     { mode: "notation-alto",   label: tr("Altschlüssel", "Alto") },
+    { mode: "notation-tenor", label: getLocalizedNotationClefName("tenor") },
     { mode: "notation-mixed",  label: tr("Schlüssel-Mix", "Mixed") },
     { mode: "notation-grand",  label: tr("Doppelsystem", "Grand Staff") }
   ];
@@ -3043,12 +3059,13 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       isBeginner: false
     },
     {
+      id: "notation-tenor", title: getLocalizedNotationClefName("tenor"),
+      desc: getLocalizedNotationClefAnchorHint("tenor"), meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-tenor").levels.length })
+    },
+    {
       id: "notation-mixed",
       title: tr("Alle Schlüssel gemischt", "Mixed Clefs"),
-      desc: tr(
-        "Wechselt in der Notenzeile flexibel zwischen Violin-, Bass- und Altschlüssel – ideal für flüssiges Blattlesen und Partituren.",
-        "Alternates across Treble, Bass &amp; Alto clefs — great practice for agile sight-reading across systems."
-      ),
+      desc: NOTATION_ACTIVE_CLEFS.map(getLocalizedNotationClefName).join(" · "),
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: false
     },
@@ -3083,6 +3100,10 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
       isBeginner: false
     },
+    ...NOTATION_THEORY_MODES.map(id => ({
+      id, title: notationTheoryTitle(id), desc: notationTheoryHint(id),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec(id).levels.length })
+    })),
     {
       id: "notation-symbols",
       title: tr("Symbole & Spielanweisungen", "Symbols & Markings"),
@@ -3111,7 +3132,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       });
       const groupedNotation = NOTATION_TYPE_ITEMS.map(item => ({
         ...item,
-        group: (item.id === "notation-keys" || item.id === "notation-symbols") ? groupKeysSymbols : groupNotes
+        group: (item.id === "notation-keys" || isNotationSymbolsMode(item.id) || isNotationTheoryMode(item.id)) ? groupKeysSymbols : groupNotes
       }));
       renderCategoryTypeMenu(container, categoryKey, groupedNotation);
       return;
@@ -3119,7 +3140,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     state.activeCategorySectionTitle = selectedNotType.title.replace(/&amp;/g, "&");
     const selectedKeyMode = normalizeNotationKeyMode(state.settings.notationKeyMode);
     const hasSelectedKey = selectedKeyMode !== "none";
-    const trainerClefMode = isNotationMode(state.settings.notationKeyTrainerClef)
+    const trainerClefMode = TRAINER_CLEFS.some(item => item.mode === state.settings.notationKeyTrainerClef)
       ? state.settings.notationKeyTrainerClef
       : "notation-treble";
     const trainerRangeLvl = Math.max(1, Math.min(3, parseInt(state.settings.notationKeyTrainerLevel, 10) || 2));
@@ -3292,16 +3313,16 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
           )}</p>
           <div class="notation-key-quick-group">
             <span class="notation-key-quick-label">${tr("Schlüssel &amp; Umfang für diesen Direktstart:", "Clef &amp; range for quick-start cards:")}</span>
-            <div class="notation-key-quick-row">
+            <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Schlüssel-Mix", "Mixed Clefs"))}">
               ${TRAINER_CLEFS.map(tc => `
-                <button type="button" class="k-filter-pill${trainerClefMode === tc.mode ? " active" : ""}" data-notation-trainer-clef="${tc.mode}">
+                <button type="button" class="k-filter-pill${trainerClefMode === tc.mode ? " active" : ""}" data-notation-trainer-clef="${tc.mode}" aria-pressed="${trainerClefMode === tc.mode}">
                   ${escapeHtml(tc.label)}
                 </button>
               `).join("")}
             </div>
-            <div class="notation-key-quick-row">
+            <div class="notation-range-row" role="group" aria-label="${escapeHtml(tr("Notensystem", "Musical staff"))}">
               ${TRAINER_RANGES.map(trng => `
-                <button type="button" class="k-filter-pill${trainerRangeLvl === trng.lvl ? " active" : ""}" data-notation-trainer-lvl="${trng.lvl}">
+                <button type="button" class="k-filter-pill${trainerRangeLvl === trng.lvl ? " active" : ""}" data-notation-trainer-lvl="${trng.lvl}" aria-pressed="${trainerRangeLvl === trng.lvl}">
                   ${escapeHtml(trng.label)}
                 </button>
               `).join("")}
@@ -3342,7 +3363,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       } : NOTATION_SECTIONS.find(s => s.mode === selectedNotType.id);
       const isSymbolsSec = sec.mode === "notation-symbols";
       // Marker der Stufen zeigen den Stand der gerade gewählten Tonart-Gruppe
-      const progressKeyGroup = isSymbolsSec ? "none" : getNotationKeyProgressGroup(selectedKeyMode);
+      const progressKeyGroup = !isNotationStaffMode(sec.mode) ? "none" : getNotationKeyProgressGroup(selectedKeyMode);
       const keyGroupAttr = progressKeyGroup === "none" ? "" : ` data-notation-keygroup="${progressKeyGroup}"`;
       // Einzeltonart gewählt: kurz sagen, zu welcher Gruppe ihr Fortschritt zählt
       const progressGroupNoteHtml = (progressKeyGroup !== "none" && !isNotationKeyPoolMode(selectedKeyMode))
@@ -3352,7 +3373,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
             { group: getLocalizedNotationKeyModeLabel(progressKeyGroup, false) }
           ))}</p>`
         : "";
-      const sectionHeadHtml = isSymbolsSec
+      const sectionHeadHtml = !isNotationStaffMode(sec.mode)
         ? `<h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>`
         : `<div class="subpage-section-head-row">
             <h3 class="subpage-section-title">${formatStackedParenTitle(sec.title)}</h3>
@@ -3390,7 +3411,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
           ` : ""}
         </div>
 
-        ${isSymbolsSec ? "" : `
+        ${!isNotationStaffMode(sec.mode) ? "" : `
           <details class="notation-key-collapse"${notationKeyDrawerOpen ? " open" : ""}>
             <summary class="notation-key-collapse-summary">
               <span>${escapeHtml(tr("Tonart / Generalvorzeichen anpassen", "Customize Key Signature"))}</span>
@@ -3426,7 +3447,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
 
     container.querySelectorAll("[data-notation-trainer-clef]").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.settings.notationKeyTrainerClef = isNotationMode(btn.dataset.notationTrainerClef)
+        state.settings.notationKeyTrainerClef = TRAINER_CLEFS.some(item => item.mode === btn.dataset.notationTrainerClef)
           ? btn.dataset.notationTrainerClef
           : "notation-treble";
         renderNotationCategoryBody();
@@ -3969,7 +3990,7 @@ function buildAutoQuickMixSequences() {
 
   // Notenlesen & Symbole
   // (wie renderNotationCategoryPage; nur ohne Generalvorzeichen, der Schnellstart setzt die Tonart auf „ohne“)
-  ["notation-treble", "notation-bass", "notation-alto", "notation-mixed", "notation-grand", "notation-chords", "notation-symbols"].forEach(mode => {
+  ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", ...NOTATION_THEORY_MODES, "notation-mixed", "notation-grand", "notation-chords", "notation-symbols"].forEach(mode => {
     pushLevels("notation", mode, mode, EXERCISE_MODE_REGISTRY[mode]?.levels || [1, 2, 3, 4]);
   });
 

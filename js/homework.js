@@ -548,7 +548,7 @@ function sanitizeHomeworkPayload(raw) {
     out.chordRoot = raw.chordRoot;
   }
 
-  if (isNotationMode(mode) && raw.notationKeyMode) {
+  if (isNotationMode(mode) && !isNotationTheoryMode(mode) && raw.notationKeyMode) {
     const nkm = typeof normalizeNotationKeyMode === "function"
       ? normalizeNotationKeyMode(raw.notationKeyMode)
       : "none";
@@ -596,7 +596,7 @@ function buildHomeworkPayloadFromCurrentExercise() {
     modesRoot: s.modesRoot,
     modesRootPad: s.modesRootPad,
     chordRoot: s.chordRoot,
-    notationKeyMode: isNotationMode(mode) ? s.notationKeyMode : "none",
+    notationKeyMode: isNotationStaffMode(mode) ? s.notationKeyMode : "none",
     singIntervalDirection: s.singIntervalDirection,
     midiIntervalDirection: s.midiIntervalDirection
   };

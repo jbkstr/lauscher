@@ -2582,10 +2582,11 @@ const CATEGORY_HELP_GUIDES_FR = {
     sections: `
       <h3>Les modes &amp; la saisie</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Lecture de notes isolées (flux de 6 notes) :</strong> En clés de <strong>Sol</strong>, <strong>Fa</strong>, <strong>Ut 3</strong>, en <strong>Mix de clés</strong> (alterne toutes les 3 notes avec annonce) ou sur la <strong>Grand portée</strong> (Sol + Fa réunies par une accolade), la bande colorée à gauche indique la note à jouer sur le clavier pour faire avancer la file.</li>
+        <li><strong>1. Lecture de notes isolées (flux de 6 notes) :</strong> En clés de <strong>Sol</strong>, <strong>Fa</strong>, <strong>Ut 3</strong>, <strong>Ut 4</strong>, en <strong>Mix de clés</strong> (alterne toutes les 3 notes avec annonce) ou sur la <strong>Grand portée</strong> (Sol + Fa réunies par une accolade), la bande colorée à gauche indique la note à jouer sur le clavier pour faire avancer la file.</li>
         <li><strong>2. Lire des accords (5 accords, QCM) :</strong> Des triades et accords de septième empilés s’affichent sur la portée. Choisissez la bonne <strong>tuile de symbole</strong> (ex. <code>E, Em, E7, Esus4</code>) sur <strong>4 niveaux</strong> : Niveau 1 (triades en Sol), Niveau 2 (triades en Fa), Niveau 3 (renversements sur les deux clés) et Niveau 4 (tous types &amp; septièmes).</li>
         <li><strong>3. Erreurs &amp; bouton Passer :</strong> Une mauvaise touche ou tuile s’allume en rouge et met la file en pause pour vérifier tranquillement clé, altération ou renversement. Touchez <strong>Passer</strong> pour voir la réponse et continuer.</li>
         <li><strong>4. Lire les intervalles</strong> Les notes se suivent pour un intervalle mélodique et se superposent pour un intervalle harmonique. Compte les deux notes. Dès le niveau 3, précise aussi la qualité. En mode aléatoire, la tonalité change après huit paires.</li>
+        <li><strong>5. Théorie musicale</strong> Lis l’armure et vérifie si on demande le majeur ou le mineur. Pour identifier une gamme, repère les demi-tons. Chaque crochet indique un temps. Le 2/2 (alla breve) se bat à deux temps à la blanche, le 4/4 à quatre temps à la noire.</li>
       </ul>
 
       <h3>Niveaux &amp; Armures</h3>

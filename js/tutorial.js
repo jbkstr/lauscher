@@ -123,6 +123,7 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   if (type === "rhythm-tap") return "rhythm-tap";
   if (type === "rhythm-meter" || type === "rhythm-groove") return "rhythm-choice";
   if (isNotationMode(type)) {
+    if (isNotationTheoryMode(type)) return type;
     if (isNotationSymbolsMode(type)) return "notation-symbols";
     if (isNotationIntervalMode(type)) return "notation-intervals";
     return ex.isChordReading ? "notation-chords" : "notation-keys";
@@ -322,6 +323,13 @@ function getTutorialMeta(groupId, ex) {
           "This note is {lbl} — tap the green key and the next note slides in.",
           { lbl }
         )
+      };
+    case "notation-key-id":
+    case "notation-scales":
+    case "notation-meter":
+      return {
+        title: notationTheoryTitle(groupId), intro: notationTheoryHint(groupId),
+        listen: notationTheoryPrompt(ex), answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
       };
     case "notation-intervals":
       return {

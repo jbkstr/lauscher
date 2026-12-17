@@ -2582,10 +2582,11 @@ const CATEGORY_HELP_GUIDES_ES = {
     sections: `
       <h3>Los modos &amp; la entrada</h3>
       <ul class="article-steps-list">
-        <li><strong>1. Lectura de notas sueltas (flujo de 6 notas):</strong> En clave de <strong>Sol</strong>, <strong>Fa</strong>, <strong>Do en 3.ª</strong>, en <strong>mezcla de claves</strong> (alterna cada 3 notas con aviso) o en el <strong>gran pentagrama</strong> (Sol + Fa unidos por una llave), la franja de color de la izquierda indica la nota que hay que tocar en el teclado para que avance la fila.</li>
+        <li><strong>1. Lectura de notas sueltas (flujo de 6 notas):</strong> En clave de <strong>Sol</strong>, <strong>Fa</strong>, <strong>Do en 3.ª</strong>, <strong>Do en 4.ª</strong>, en <strong>mezcla de claves</strong> (alterna cada 3 notas con aviso) o en el <strong>gran pentagrama</strong> (Sol + Fa unidos por una llave), la franja de color de la izquierda indica la nota que hay que tocar en el teclado para que avance la fila.</li>
         <li><strong>2. Leer acordes (5 acordes, opción múltiple):</strong> Se muestran en el pentagrama tríadas y acordes de séptima apilados. Elige la <strong>ficha de símbolo</strong> correcta (p. ej., <code>E, Em, E7, Esus4</code>) en <strong>4 niveles</strong>: nivel 1 (tríadas en Sol), nivel 2 (tríadas en Fa), nivel 3 (inversiones en ambas claves) y nivel 4 (todos los tipos &amp; séptimas).</li>
         <li><strong>3. Errores &amp; botón Saltar:</strong> Una tecla o ficha equivocada se ilumina en rojo y pausa la fila para comprobar con calma la clave, la alteración o la inversión. Toca <strong>Saltar</strong> para ver la respuesta y continuar.</li>
         <li><strong>4. Leer intervalos</strong> Las notas se suceden en un intervalo melódico y se superponen en uno armónico. Cuenta ambas. Desde el nivel 3, indica también la calidad. La tonalidad aleatoria cambia cada ocho pares.</li>
+        <li><strong>5. Teoría musical</strong> Lee la armadura y fíjate si se pide mayor o menor. Para identificar la escala, busca los semitonos. Cada corchete marca un pulso. El 2/2 (alla breve) tiene dos pulsos de blanca y el 4/4, cuatro de negra.</li>
       </ul>
 
       <h3>Niveles &amp; armaduras</h3>

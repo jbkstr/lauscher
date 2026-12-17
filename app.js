@@ -671,7 +671,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       return;
     }
-    if (isNotationMode(state.settings.mode)) {
+    if (isNotationMode(state.settings.mode) && !isNotationTheoryMode(state.settings.mode)) {
       skipNotationNote();
       return;
     }

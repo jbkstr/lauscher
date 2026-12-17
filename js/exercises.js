@@ -351,8 +351,7 @@ function getMelodyNotationKey(ex) {
   const key = ex.keyCode || "C";
   if (ex.tonality !== "minor") return { keySig: normalizeNotationKeySigId(key), tonicLetter: key[0] };
   const keySig = MELODY_MINOR_SIGNATURES[key] || "none";
-  const majorLetter = getKeySignatureDef(keySig).rootKey[0];
-  return { keySig, tonicLetter: NOTATION_LETTERS[(NOTATION_LETTERS.indexOf(majorLetter) + 5) % 7] };
+  return { keySig, tonicLetter: notationKeyTonic(keySig, true).letter };
 }
 
 // Stufe bestimmt den Buchstaben, die klingende Tonhöhe das Versetzungszeichen.
@@ -1337,7 +1336,7 @@ function renderUI() {
   const isNotation = isNotationMode(ex.type);
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
   const isNotationChordChoice = isNotationChordMode(ex.type);
-  const isKeyboardMode = isSolfege || isMelody || (isNotation && !isNotationChordChoice && !isNotationSymbols && !ex.isIntervalReading);
+  const isKeyboardMode = isSolfege || isMelody || (isNotationStaffMode(ex.type) && !isNotationChordChoice && !ex.isIntervalReading);
   syncAnswerCueState();
   const isRhythmMeter = ex.type === "rhythm-meter";
   const isRhythmDict = ex.type === "rhythm-dictation";
@@ -1393,11 +1392,11 @@ function renderUI() {
   }
 
   if (moduleNotationKeyBtn) {
-    moduleNotationKeyBtn.classList.toggle("hidden", !isNotation || isNotationSymbols);
+    moduleNotationKeyBtn.classList.toggle("hidden", !isNotationStaffMode(ex.type));
   }
 
   syncNotationPaceVisibility(ex);
-  if (isNotation && !isNotationSymbols) {
+  if (isNotationStaffMode(ex.type)) {
     syncNotationPaceUI();
   }
 
@@ -1443,7 +1442,7 @@ function renderUI() {
     moduleKeyBtn?.classList.remove("chip-open");
     moduleTimeSigBtn?.classList.remove("chip-open");
   }
-  if (!isNotation || isNotationSymbols) {
+  if (!isNotationStaffMode(ex.type)) {
     document.getElementById("inlineNotationKeyPopover")?.classList.add("hidden");
     moduleNotationKeyBtn?.classList.remove("chip-open");
     document.getElementById("inlineNotationPacePopover")?.classList.add("hidden");
@@ -1611,7 +1610,7 @@ function renderUI() {
   if (skipBtn) {
     skipBtn.classList.remove("is-labeled");
     const skipHint = isNotation && !state.exam?.active
-      ? (isNotationSymbols || ex.isIntervalReading
+      ? (isNotationSymbols || isNotationTheoryMode(ex.type) || ex.isIntervalReading
           ? tr("Aktuelle Frage überspringen", "Skip current question")
           : (ex?.isChordReading
               ? tr("Aktuellen Akkord überspringen", "Skip current chord")
@@ -1964,7 +1963,9 @@ function renderUI() {
   }
 
   barsGrid.innerHTML = "";
-  if (isNotationSymbols) {
+  if (isNotationTheoryMode(ex.type)) {
+    barsGrid.innerHTML = `<div class="notation-staff-panel theory-staff" dir="ltr">${buildNotationTheorySVG(ex)}</div>`;
+  } else if (isNotationSymbols) {
     renderNotationSymbolPromptPanel(ex, barsGrid);
   } else if (isNotation) {
     renderNotationStaffPanel(ex, Boolean(ex.notationDidShift), barsGrid);
@@ -2263,17 +2264,20 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   const isInterval = !isCadence;
   btnGrid.classList.toggle("grid-intervals", isInterval && !isNotationSymbols);
   btnGrid.classList.toggle("grid-chords", isChordMode(ex.type) || isNotationChordChoice || isRhythmGroove || isProd || isModes);
-  btnGrid.classList.toggle("grid-notation-symbols", isNotationSymbols);
+  btnGrid.classList.toggle("grid-notation-symbols", isNotationSymbols || isNotationTheoryMode(ex.type));
   btnGrid.classList.toggle("is-svg-choices", isNotationSymbols && ex.promptKind === "meaning-to-symbol");
   btnGrid.classList.toggle("is-flow-choices", isNotationSymbols && ex.promptKind === "flow-order");
 
-  if (isNotationSymbols) {
+  btnGrid.classList.toggle("grid-theory", isNotationTheoryMode(ex.type));
+  if (isNotationSymbols || isNotationTheoryMode(ex.type)) {
     const choices = Array.isArray(ex.choices) ? ex.choices : [];
     btnGrid.style.removeProperty("--max-cols");
     const gridWrap = document.createElement("div");
     gridWrap.className = `nts-choices-grid${ex.promptKind === "flow-order" ? " is-flow" : ""}${ex.promptKind === "meaning-to-symbol" ? " is-svg" : ""}`;
     choices.forEach(choiceKey => {
-      const meta = ex.symbolChoiceMeta?.[choiceKey] || { key: choiceKey, short: choiceKey };
+      const meta = isNotationTheoryMode(ex.type)
+        ? { short: getNotationTheoryChoice(ex.type, choiceKey).label }
+        : ex.symbolChoiceMeta?.[choiceKey] || { key: choiceKey, short: choiceKey };
       const btn = document.createElement("button");
       btn.className = "degree-btn nts-choice-btn";
       btn.dataset.choice = choiceKey;
@@ -2293,6 +2297,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
         btn.classList.add("is-text-tile");
         const span = document.createElement("span");
         span.className = "nts-choice-meaning-text";
+        if (ex.type === "notation-meter") span.dir = "ltr";
         span.textContent = meta.short || choiceKey;
         btn.appendChild(span);
       }
@@ -3060,6 +3065,7 @@ function renderWrongChoicePairLabel(el, def, fallbackKey = "?") {
 function renderWrongChoiceFeedbackCard(ex, chosenDef, fallbackKey = "?", showCard = true) {
   const diagBassBtn = document.getElementById("btnDiagBass");
   if (diagBassBtn) {
+    diagBassBtn.classList.toggle("hidden", isNotationTheoryMode(ex.type));
     diagBassBtn.textContent = getDiagBassButtonLabel(ex);
   }
   const chosenLabel = document.getElementById("diagChosenLabel");

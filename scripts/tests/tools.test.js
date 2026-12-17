@@ -291,7 +291,7 @@ module.exports = (t) => {
             const target = ex.notationQueue && ex.notationQueue[0];
             const clefId = (target && target.clefId) || ex.baseClefId || "treble";
             const keySignatureId = sb.normalizeNotationKeySigId(ex.keySignatureId || (target && target.keySignatureId) || "none");
-            const svg = ex.isGrandStaff
+            const svg = sb.isNotationTheoryMode(mode) ? sb.buildNotationTheorySVG(ex) : ex.isGrandStaff
               ? sb.buildNotationGrandStaffSVG(ex.notationQueue, { keySignatureId, highlightFirst: true })
               : sb.buildNotationStaffSVG(ex.notationQueue, { clefId, keySignatureId, level: ex.level || 1, highlightFirst: true, showChangeClefs: Boolean(ex.isMixedClef), isChordStaff: Boolean(ex.isChordReading) });
             check(`${mode} L${level}`, svg);

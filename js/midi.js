@@ -1067,8 +1067,7 @@ function dispatchMidiNoteOn(midi, velocity, deviceName) {
   }
 
   // 4) Notenlesen (Einzelnoten & Akkorde)
-  if (!ex.isIntervalReading && typeof isNotationMode === "function" && isNotationMode(ex.type) &&
-      !(typeof isNotationSymbolsMode === "function" && isNotationSymbolsMode(ex.type))) {
+  if (!ex.isIntervalReading && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type)) {
     handleNotationMidiNoteOn(ex, midi, velocity);
     return;
   }
@@ -1689,8 +1688,7 @@ function isMidiSupportedForExercise(ex) {
   if (!ex) return false;
   if (typeof isMidiPlayMode === "function" && isMidiPlayMode(ex.type)) return true;
   if (ex.type === "solfege" || ex.type === "melody" || ex.type === "rhythm-tap") return true;
-  if (!ex.isIntervalReading && typeof isNotationMode === "function" && isNotationMode(ex.type) &&
-      !(typeof isNotationSymbolsMode === "function" && isNotationSymbolsMode(ex.type))) {
+  if (!ex.isIntervalReading && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type)) {
     return true;
   }
   return false;
