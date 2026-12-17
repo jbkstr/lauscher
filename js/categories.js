@@ -3445,17 +3445,23 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
               <span class="subpage-section-key-pill">${escapeHtml(getLocalizedNotationKeyModeLabel(selectedKeyMode, true))}</span>
             </div>
           </div>`;
-      container.innerHTML = `
-        <div class="subpage-section">
-          ${sectionHeadHtml}
-          <p class="subpage-section-desc">${sec.desc}</p>
-          ${readingIntervals ? `
-            <div class="notation-key-quick-row">
+      // Melodisch/Harmonisch/Gemischt wie die Dur/Moll-Leiste (renderCategoryTonalitySegment) oben als Segment-Karte
+      const intervalVariantSegmentHtml = readingIntervals ? `
+        <div class="notation-key-toolbar category-tonality-toolbar">
+          <div class="notation-key-quick-group">
+            <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Anordnung der Noten", "Note arrangement"))}">
               ${NOTATION_INTERVAL_MODES.map(mode => `
                 <button type="button" class="k-filter-pill${intervalMode === mode ? " active" : ""}"
                   data-read-interval="${mode}" aria-pressed="${intervalMode === mode}">${escapeHtml(getNotationIntervalVariant(mode))}</button>
               `).join("")}
-            </div>` : ""}
+            </div>
+          </div>
+        </div>` : "";
+      container.innerHTML = `
+        ${intervalVariantSegmentHtml}
+        <div class="subpage-section">
+          ${sectionHeadHtml}
+          <p class="subpage-section-desc">${sec.desc}</p>
           ${progressGroupNoteHtml}
           <div class="subpage-nodes-grid">
             ${(sec.levels || NOTATION_DIFFICULTY_CARDS).map(lv => `

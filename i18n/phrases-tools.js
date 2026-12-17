@@ -2434,6 +2434,16 @@ registerColocatedPhrases({
     tr: "Aktif dereceler ({n}): {list}",
     ar: "الدرجات النشطة ({n}): {list}"
   },
+  "Anordnung der Noten": {
+    fr: "Disposition des notes",
+    es: "Disposición de las notas",
+    it: "Disposizione delle note",
+    pl: "Układ nut",
+    uk: "Розташування нот",
+    ur: "سُروں کی ترتیب",
+    tr: "Notaların dizilişi",
+    ar: "ترتيب النوتات"
+  },
   "Tongeschlecht": {
     fr: "Mode",
     es: "Modo",

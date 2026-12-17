@@ -32374,6 +32374,16 @@ button.account-row:focus-visible {
   margin-bottom: 0.85rem;
 }
 
+/* Segment-Karten oben auf Stufen-Seiten (Dur/Moll, Stufen/Funktionen, Intervalle lesen: Melodisch/Harmonisch/Gemischt):
+   schlanker Rahmen, ringsum gleicher Abstand (Karte 16 − Abstand 6 ≈ Segment-Radius 12) */
+:is(#viewCategory, #viewPaths, #viewPathDetail) :is(.category-tonality-toolbar, .category-harmony-labels-toolbar) {
+  padding: 6px;
+}
+
+:is(#viewCategory, #viewPaths, #viewPathDetail) :is(.category-tonality-toolbar, .category-harmony-labels-toolbar) .notation-key-quick-group {
+  margin-bottom: 0;
+}
+
 /* Ein/Aus-Optionskarte auf Übungs-Unterseiten (z. B. Melodische Intervalle, Rhythmus-Diktat) */
 :is(#viewCategory, #viewPaths, #viewPathDetail) .category-option-card {
   background: var(--surface-white);
