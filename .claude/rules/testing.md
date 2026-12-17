@@ -3,6 +3,8 @@ paths:
   - "scripts/run-tests.js"
   - "scripts/tests/**"
   - "scripts/check-project.py"
+  - "scripts/check-css-contrast.py"
+  - "scripts/css-contrast-baseline.json"
   - "scripts/test-scope.py"
   - "scripts/check-audio-pitch.js"
 ---
@@ -66,4 +68,5 @@ Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nic
 ## check-project.py & test-scope.py
 
 - `check-project.py` startet die Logik-Tests als `run-tests.js --tier=<tier> --quiet`. Mit `--no-tests` laufen trotzdem die statischen Wächter (`--tier=fast --suite=guards`, < 1 s), denn sie fangen genau die Fehler reiner CSS- und Textänderungen.
+- **WCAG-Kontrast:** `check-project.py` ruft zusätzlich [scripts/check-css-contrast.py](../../scripts/check-css-contrast.py) mit der Baseline `scripts/css-contrast-baseline.json` auf (~3 s, abschaltbar mit `--no-contrast`). Fehler sind nur Pflicht-Verstöße, die nicht in der Baseline stehen (Fingerabdruck Kategorie | Theme-Variante | Datei | Selektor, ohne Zeilennummer). Behobene Einträge meldet es als Hinweis (auch unter `--strict` kein Fehler) – dann `python3 scripts/check-css-contrast.py --report --write-baseline scripts/css-contrast-baseline.json`. Neue Verstöße korrigieren statt sie in die Baseline zu schreiben.
 - `test-scope.py [--base main] [Pfade…]` ordnet den Diff (Commits seit der Basis, geänderte und neue Dateien) über den Suite-Katalog zu. Es gibt aus, was während der Arbeit, vor dem Commit und nur vor einem Release laufen sollte, einschließlich Audio-Audit, wenn sich Audio-Dateien seit dem letzten Tag geändert haben.

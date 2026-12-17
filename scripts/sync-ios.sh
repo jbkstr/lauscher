@@ -33,6 +33,7 @@ TARGET_DIR="$HOME/Documents/lauscher-ios"
 FRESH_IOS=0
 OPEN_XCODE=1
 RUN_AUDIT=0
+TARGET_DIR_SET=0
 
 for arg in "$@"; do
   case "$arg" in
@@ -49,8 +50,17 @@ for arg in "$@"; do
       sed -n '2,12p' "$0"
       exit 0
       ;;
+    -*)
+      echo "Fehler: Unbekannte Option '$arg' (Hilfe: $0 --help)." >&2
+      exit 2
+      ;;
     *)
+      if [ "$TARGET_DIR_SET" -eq 1 ]; then
+        echo "Fehler: Mehr als ein Zielordner angegeben ('$TARGET_DIR' und '$arg')." >&2
+        exit 2
+      fi
       TARGET_DIR="$arg"
+      TARGET_DIR_SET=1
       ;;
   esac
 done
@@ -158,26 +168,43 @@ if [ ${#MISSING_PLUGINS[@]} -gt 0 ]; then
   npm install "${NPM_INSTALL_FLAGS[@]}" "${MISSING_PLUGINS[@]}"
 fi
 
-node -e '
-  const fs = require("fs");
-  const expected = {
-    "@capacitor/core": process.argv[1],
-    "@capacitor/cli": process.argv[2],
-    "@capacitor/ios": process.argv[3],
-    "@capacitor/app": process.argv[4],
-    "@capacitor/filesystem": process.argv[5],
-    "@capacitor/share": process.argv[6],
-    "@capacitor/local-notifications": process.argv[7]
-  };
-  for (const [pkg, want] of Object.entries(expected)) {
+# Gepinnte Versionen erzwingen: Weicht ein installiertes Paket (oder sein Eintrag in package.json,
+# z. B. „^8.6.2“) vom Pin ab, wird es exakt neu installiert. npm hält den Stand in package-lock.json
+# des nativen Projekts fest (liegt außerhalb des Repos).
+list_capacitor_pin_mismatches() {
+  node -e '
+    const fs = require("fs");
+    const names = ["@capacitor/core", "@capacitor/cli", "@capacitor/ios", "@capacitor/app",
+      "@capacitor/filesystem", "@capacitor/share", "@capacitor/local-notifications"];
+    let deps = {};
     try {
-      const got = JSON.parse(fs.readFileSync(`node_modules/${pkg}/package.json`, "utf8")).version;
-      if (got !== want) {
-        console.warn(`  ⚠ ${pkg}: installiert ${got}, gepinnt ${want} (ggf. sync-ios.sh & legal.js abgleichen)`);
-      }
+      const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+      deps = Object.assign({}, pkg.devDependencies, pkg.dependencies);
     } catch (_) {}
-  }
-' "$CAP_CORE_VERSION" "$CAP_CLI_VERSION" "$CAP_IOS_VERSION" "$CAP_APP_VERSION" "$CAP_FILESYSTEM_VERSION" "$CAP_SHARE_VERSION" "$CAP_LOCAL_NOTIFICATIONS_VERSION"
+    names.forEach((name, i) => {
+      const want = process.argv[i + 1];
+      let got = "";
+      try {
+        got = JSON.parse(fs.readFileSync(`node_modules/${name}/package.json`, "utf8")).version;
+      } catch (_) {}
+      if (got !== want || deps[name] !== want) console.log(`${name}@${want}`);
+    });
+  ' "$CAP_CORE_VERSION" "$CAP_CLI_VERSION" "$CAP_IOS_VERSION" "$CAP_APP_VERSION" "$CAP_FILESYSTEM_VERSION" "$CAP_SHARE_VERSION" "$CAP_LOCAL_NOTIFICATIONS_VERSION"
+}
+
+PIN_MISMATCHES=()
+while IFS= read -r spec; do
+  [ -n "$spec" ] && PIN_MISMATCHES+=("$spec")
+done < <(list_capacitor_pin_mismatches)
+if [ ${#PIN_MISMATCHES[@]} -gt 0 ]; then
+  echo "  → Setze abweichende Capacitor-Pakete auf die gepinnten Versionen: ${PIN_MISMATCHES[*]}"
+  npm install "${NPM_INSTALL_FLAGS[@]}" "${PIN_MISMATCHES[@]}"
+  if [ -n "$(list_capacitor_pin_mismatches)" ]; then
+    echo "Fehler: Capacitor-Versionen weichen weiter von den Pins ab:" >&2
+    list_capacitor_pin_mismatches >&2
+    exit 1
+  fi
+fi
 
 if [ "$RUN_AUDIT" -eq 1 ]; then
   echo "  → Sicherheitsprüfung (npm audit --omit=dev) …"
@@ -274,6 +301,47 @@ if changed:
     with plist_path.open("wb") as f:
         plistlib.dump(data, f, sort_keys=False)
     print("  → Info.plist aktualisiert (StatusBarAppearance, Mikrofon-Hinweis, Hoch-/Querformat)")
+PYEOF
+fi
+
+# Native Audio-Kategorie: Ohne navigator.audioSession (WebKit erst ab iOS 17, Mindestziel ist iOS 15)
+# folgt Web Audio im WKWebView dem Stummschalter – die App bliebe auf lautlos gestellten iPhones still.
+# AVAudioSession „.playback“ beim Start beheben das; ab iOS 17 setzt audio.js die Kategorie zusätzlich
+# per navigator.audioSession (inkl. „play-and-record“ fürs Mikrofon).
+# Marker LAUSCHER_AUDIO_SESSION: bei Änderungen an der Vorlage hochzählen, damit bestehende Projekte neu geschrieben werden.
+APP_DELEGATE="$TARGET_DIR/ios/App/App/AppDelegate.swift"
+if [ -f "$APP_DELEGATE" ]; then
+  python3 - "$APP_DELEGATE" <<'PYEOF'
+import re, sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+s = path.read_text(encoding="utf-8")
+marker = "LAUSCHER_AUDIO_SESSION v1"
+if marker in s:
+    sys.exit(0)
+
+# Ältere Fassung des Blocks entfernen
+s = re.sub(r"\n[ \t]*// LAUSCHER_AUDIO_SESSION v\d+.*?// LAUSCHER_AUDIO_SESSION_END[^\n]*", "", s, flags=re.S)
+
+launch = re.search(r"func application\(\s*_ application: UIApplication,\s*didFinishLaunchingWithOptions[^{]*\{[^\n]*\n", s)
+if not launch or "import UIKit\n" not in s:
+    print("  ⚠ AppDelegate.swift: didFinishLaunchingWithOptions nicht gefunden – Audio-Kategorie nicht gesetzt", file=sys.stderr)
+    sys.exit(0)
+
+block = r'''        // LAUSCHER_AUDIO_SESSION v1 (gesetzt von scripts/sync-ios.sh): Wiedergabe auch bei Stummschalter
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.playback, mode: .default)
+        } catch {
+            print("Lauscher: AVAudioSession-Kategorie konnte nicht gesetzt werden: \(error)")
+        }
+        // LAUSCHER_AUDIO_SESSION_END
+'''
+s = s[:launch.end()] + block + s[launch.end():]
+if "import AVFoundation" not in s:
+    s = s.replace("import UIKit\n", "import UIKit\nimport AVFoundation\n", 1)
+path.write_text(s, encoding="utf-8")
+print("  → AppDelegate.swift: AVAudioSession-Kategorie .playback gesetzt (Stummschalter)")
 PYEOF
 fi
 

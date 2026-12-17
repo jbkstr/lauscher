@@ -5,6 +5,8 @@
 //  • color-mix() hat davor eine einfache Rückfallfarbe für dieselbe Eigenschaft
 //  • WCAG-Kontrast (≥ 4,5:1) von --status-*-text und den Grundtext-Tokens auf den Grundflächen sowie --*-strong auf --sage/--peach/--lilac
 //    in allen Themes (hell & dunkel); --status-ok/-warn/-err als Fläche/Symbol ≥ 3:1 auf Seitengrund & Karte
+//  • outline: none in :focus-Regeln nur mit sichtbarem Ersatz (Rahmen, Schatten, Fläche, SVG-Strich)
+//  • keine Überschriften oder verschachtelten Bedienelemente in <button> (index.html)
 // Bestandsverstöße stehen bewusst sichtbar in den Allowlists unten (mit Begründung) – neue Verstöße lassen den Test scheitern.
 "use strict";
 
@@ -36,6 +38,13 @@ const FONT_FAMILY_JS_ALLOWLIST = [
 
 // Kontrast-Paare, die (noch) unter 4,5:1 liegen dürfen. Schlüssel: theme|appearance|text|fläche.
 const CONTRAST_ALLOWLIST = new Map([]);
+
+// :focus-Regeln mit outline: none ohne sichtbaren Ersatz. Schlüssel: Selektor. Nur Elemente, die den Fokus ausschließlich
+// programmatisch bekommen (kein Bedienelement) – Bedienelemente brauchen immer einen Ersatzring.
+const FOCUS_OUTLINE_ALLOWLIST = new Map([
+  [".modal-dialog:focus", "Dialog-Container bekommt den Fokus nur programmatisch beim Öffnen (Bildschirmleser), kein Bedienelement"],
+  ['.welcome-onboarding [tabindex="-1"]:focus', "Schritt-Überschriften bekommen den Fokus nur programmatisch (focusWelcomeStep)"],
+]);
 
 // ── Hilfen ────────────────────────────────────────────────────────────────────────────────────────────────────
 const ALLOWED_FONT_NAMES = ["Lauscher Sans", "Lauscher Display"];
@@ -277,6 +286,48 @@ module.exports = (t) => {
       }
     });
     assert.deepStrictEqual(bad, [], "Undefinierte Custom Properties ohne Rückfall:\n  " + bad.join("\n  "));
+  });
+
+  t.test("outline: none in :focus-Regeln nur mit sichtbarem Ersatz-Fokusring (Bestand in Allowlist)", { tier: "fast", isolate: false }, () => {
+    const REPLACEMENT = /^(box-shadow|border(-[a-z-]+)?|background(-color)?|outline-color|stroke(-width)?|text-decoration(-[a-z-]+)?)$/;
+    const rules = [];
+    cssLib.walk(tree(), (node) => { if (node.type === "rule") rules.push(node); });
+    const bad = [];
+    const used = new Set();
+    for (const node of rules) {
+      if (!(node.decls || []).some(d => d.prop === "outline" && /^(none|0)\b/.test(d.value))) continue;
+      if ((node.decls || []).some(d => REPLACEMENT.test(d.prop))) continue;
+      for (const sel of node.selectors) {
+        const s = sel.trim();
+        if (!/:focus/.test(s)) continue;
+        // :focus:not(:focus-visible) unterdrückt nur den Maus-Fokus – die Tastatur behält ihren Ring
+        if (/:focus:not\(:focus-visible\)/.test(s)) continue;
+        if (FOCUS_OUTLINE_ALLOWLIST.has(s)) { used.add(s); continue; }
+        // Ersatz an einem Kind-Element derselben Fokus-Regel (z. B. SVG-Strich der Trefferfläche)
+        const childFix = rules.some(r => r !== node && r.selectors.some(o => o.trim().startsWith(s + " ") || o.trim().startsWith(s + ">"))
+          && (r.decls || []).some(d => REPLACEMENT.test(d.prop) || (d.prop === "outline" && !/^(none|0)\b/.test(d.value))));
+        if (!childFix) bad.push(`styles.css:${node.line} ${s}`);
+      }
+    }
+    const stale = [...FOCUS_OUTLINE_ALLOWLIST.keys()].filter(k => !used.has(k));
+    assert.deepStrictEqual(bad, [], `outline: none ohne Ersatz-Fokusring (Rahmen/Schatten/Fläche ergänzen):\n  ${bad.join("\n  ")}`);
+    assert.deepStrictEqual(stale, [], `Veraltete Einträge in FOCUS_OUTLINE_ALLOWLIST:\n  ${stale.join("\n  ")}`);
+  });
+
+  t.test("<button> in index.html enthält keine Überschriften oder Bedienelemente (Überschriften-Navigation, gültiges HTML)", { tier: "fast", isolate: false }, () => {
+    const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+    const re = /<button\b[^>]*>([\s\S]*?)<\/button>/g;
+    const bad = [];
+    let count = 0;
+    let m;
+    while ((m = re.exec(html))) {
+      count++;
+      const inner = m[1].replace(/<svg\b[\s\S]*?<\/svg>/g, "");
+      const hit = inner.match(/<(h[1-6]|button|a|input|select|textarea)\b/);
+      if (hit) bad.push(`index.html:${html.slice(0, m.index).split("\n").length} <${hit[1]}>`);
+    }
+    assert.ok(count > 100, `zu wenige <button> erkannt (${count})`);
+    assert.deepStrictEqual(bad, [], `Überschrift/Bedienelement in <button> (Titel als <span>, vgl. .cat-title):\n  ${bad.join("\n  ")}`);
   });
 
   t.test("Dark-only-Themes sind an allen Stellen gleich definiert (index.html-Kopfskript, state.js)", { tier: "fast", isolate: false }, () => {

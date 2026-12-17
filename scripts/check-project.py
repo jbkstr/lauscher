@@ -8,6 +8,7 @@ Verwendung:
     python3 scripts/check-project.py --strict    # Auch i18n/Knowledge-Hinweise als Fehler werten
     python3 scripts/check-project.py --no-tests  # Ohne Logik-Tests (statische Wächter laufen trotzdem, < 1 s)
     python3 scripts/check-project.py --tier=deep # Logik-Tests inkl. Tiefen-Fuzzing (vor Releases)
+    python3 scripts/check-project.py --no-contrast # Ohne WCAG-Kontrastprüfung gegen die Baseline (~3 s)
 
 Nur Python-Standardbibliothek + lokales Node.js, keine Abhängigkeiten.
 """
@@ -692,6 +693,47 @@ def check_logic_tests(root: Path, node_bin: str, errors: list[str], tier: str = 
     return int(m.group(1))
 
 
+CONTRAST_BASELINE_REL = "scripts/css-contrast-baseline.json"
+
+
+def check_css_contrast(root: Path, errors: list[str]) -> "Optional[dict]":
+    """WCAG-Kontrast aller Themes (scripts/check-css-contrast.py) – nur Verstöße, die nicht in der Baseline stehen, sind Fehler."""
+    script = root / "scripts" / "check-css-contrast.py"
+    baseline = root / CONTRAST_BASELINE_REL
+    if not script.is_file() or not baseline.is_file():
+        errors.append(f"Kontrastprüfung: scripts/check-css-contrast.py oder {CONTRAST_BASELINE_REL} fehlt")
+        return None
+    res = subprocess.run([sys.executable, str(script), "--json", "--report", "--baseline", str(baseline)],
+                         capture_output=True, text=True, cwd=root)
+    try:
+        data = json.loads(res.stdout)
+    except ValueError:
+        errors.append(f"Kontrastprüfung lieferte kein JSON:\n{((res.stdout or '') + (res.stderr or '')).strip()[-2000:]}")
+        return None
+    info = data.get("baseline") or {}
+    new_rows = [r for r in data.get("failures", []) if not r.get("baseline") and r.get("category") in
+                ("token-core", "token-pair", "token-ui", "rule", "status-misuse", "focus")]
+    if new_rows:
+        grouped: dict = {}
+        for r in new_rows:
+            key = (r["category"], r["where"], r["what"])
+            g = grouped.setdefault(key, {"variants": [], "worst": r})
+            g["variants"].append(r["variant"])
+            if r.get("ratio") is not None and (g["worst"].get("ratio") is None or r["ratio"] < g["worst"]["ratio"]):
+                g["worst"] = r
+        lines = []
+        for (cat, where, what), g in list(grouped.items())[:15]:
+            w = g["worst"]
+            ratio = f"{w['ratio']:.2f}:1 < {w['target']}" if w.get("ratio") is not None else (w.get("note") or "")
+            lines.append(f"    [{cat}] {where} {what[:90]} – {ratio} ({w.get('fg')} auf {w.get('bg')}, {len(g['variants'])} Varianten)")
+        if len(grouped) > 15:
+            lines.append(f"    … {len(grouped) - 15} weitere (python3 scripts/check-css-contrast.py --by rule --baseline {CONTRAST_BASELINE_REL})")
+        errors.append(
+            f"WCAG-Kontrast: {len(grouped)} neue Regeln/Paare mit Verstößen ({len(new_rows)} Theme-Varianten, nicht in {CONTRAST_BASELINE_REL}) – Farben korrigieren; "
+            "nur bewusst hingenommene per --write-baseline übernehmen:\n" + "\n".join(lines))
+    return info
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Prüft Syntax, i18n/Knowledge-Parität, PWA, Tests und Bundle-Stand.")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent)
@@ -701,6 +743,7 @@ def main() -> int:
     parser.add_argument("--tier", choices=("fast", "standard", "deep"), default="standard",
                         help="Test-Tier für run-tests.js (Standard: standard; vor Releases: deep)")
     parser.add_argument("--strict", action="store_true", help="Alle Hinweise (tr/tf & Knowledge-Lücken) als Fehler werten")
+    parser.add_argument("--no-contrast", action="store_true", help="WCAG-Kontrastprüfung (check-css-contrast.py) überspringen")
     args = parser.parse_args()
 
     root = args.root.resolve()
@@ -732,6 +775,7 @@ def main() -> int:
         check_mobile_bundle(root, errors)
     check_pwa(root, node_bin, errors)
     check_legal_pages(root, errors)
+    contrast_info = None if args.no_contrast else check_css_contrast(root, errors)
     tests_passed = 0
     guards_passed = 0
     # Logik-Tests nur bei echten JS-Syntax-/Datei-Fehlern überspringen – nicht z. B. wegen veraltetem Bundle
@@ -752,6 +796,11 @@ def main() -> int:
         for w in warnings:
             print(f"  - {w}")
 
+    if contrast_info and contrast_info.get("stale"):
+        # Nur Information (auch unter --strict kein Fehler): behobene Verstöße aus der Baseline streichen
+        print(f"ℹ Kontrast-Baseline: {len(contrast_info['stale'])} Einträge sind behoben – neu schreiben mit "
+              f"python3 scripts/check-css-contrast.py --report --write-baseline {CONTRAST_BASELINE_REL}")
+
     if errors:
         print(f"✗ {len(errors)} Fehler gefunden:", file=sys.stderr)
         for e in errors:
@@ -770,6 +819,7 @@ def main() -> int:
         f"{stats.get('quotesCount', '?')} Quotes, "
         f"{stats.get('knowledgeArticles', '?')} Wissensartikel"
         f"{test_summary}"
+        + (f", Kontrast ohne neue Verstöße ({contrast_info.get('known', 0)} bekannte in der Baseline)" if contrast_info else "")
         + (" (ohne Bundle-Check)" if args.no_bundle else ", Bundle aktuell")
         + "."
     )

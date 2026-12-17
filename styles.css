@@ -2317,14 +2317,17 @@ button.practice-cal-day {
   min-width: 0;
 }
 
-.cat-text-box h3 {
+/* Titel & Beschreibung sind <span> (in <button> sind keine Überschriften/Absätze erlaubt) */
+.cat-text-box .cat-title {
+  display: block;
   font-size: 0.94rem;
   font-weight: 800;
   color: var(--raccoon-dark);
   margin-bottom: 0.12rem;
 }
 
-.cat-text-box p {
+.cat-text-box .cat-desc {
+  display: block;
   font-size: 0.75rem;
   color: var(--raccoon-mid);
   line-height: 1.3;
@@ -8802,12 +8805,12 @@ body,
   height: 24px;
 }
 
-.category-grid-home .cat-text-box h3 {
+.category-grid-home .cat-text-box .cat-title {
   font-size: 0.9rem;
   line-height: 1.2;
 }
 
-.category-grid-home .cat-text-box p {
+.category-grid-home .cat-text-box .cat-desc {
   font-size: 0.72rem;
   line-height: 1.32;
   margin-top: 0.16rem;
@@ -13235,8 +13238,11 @@ body:has(#appToast:not(.hidden)) .stage-streak-notice {
   margin: 0;
 }
 
+/* Eigener Fokusring statt Browser-Outline: kräftiger Rahmen außerhalb des weichen Halos. :focus statt :focus-visible,
+   weil das Feld nur zum Bearbeiten erscheint und per Skript fokussiert wird */
 .metro-bpm-input:focus {
-  outline: none;
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 3px;
 }
 
 .metro-bpm-unit {
@@ -38218,7 +38224,8 @@ button.account-row:focus-visible {
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle) {
+    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle,
+    .metro-step-btn, .metro-mini-btn, .metro-profile-icon-btn, .reminder-time-step-btn, .tuner-string-chip) {
     position: relative;
   }
 
@@ -38227,7 +38234,8 @@ button.account-row:focus-visible {
     .dock-icon-btn, .dock-action-btn, .hero-quote-new-btn,
     .mute-btn, .mixer-tab-btn, .reverb-preview-mini-btn, .home-explorer-badge, .k-filter-pill, .k-ratio-btn, .nav-tab, .opt-btn, .btn-tool, .feedback-pair-btn, .multi-dropdown-trigger,
     .multi-selected-tag, .ss-zone-btn, .ss-multi-inst-btn, .knowledge-search-clear, .practice-cal-nav-btn, .practice-day-step-btn, .node-refresh-hint-btn,
-    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle)::before {
+    .account-switch, .account-icon-btn, .account-sec-info-btn, .homework-info-btn, .mix-step-icon-btn, .mix-step-stepper-btn, .account-text-link, .settings-sub-back, .settings-seg-btn, .exam-seg-btn, .rw-seg-btn, .rw-toggle-pill, .category-details-inline-toggle,
+    .metro-step-btn, .metro-mini-btn, .metro-profile-icon-btn, .reminder-time-step-btn, .tuner-string-chip)::before {
     content: "";
     position: absolute;
     top: 50%;

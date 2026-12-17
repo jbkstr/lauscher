@@ -33,6 +33,7 @@ TARGET_DIR="$HOME/Documents/lauscher-android"
 FRESH_ANDROID=0
 OPEN_STUDIO=1
 RUN_AUDIT=0
+TARGET_DIR_SET=0
 
 for arg in "$@"; do
   case "$arg" in
@@ -49,8 +50,17 @@ for arg in "$@"; do
       sed -n '2,12p' "$0"
       exit 0
       ;;
+    -*)
+      echo "Fehler: Unbekannte Option '$arg' (Hilfe: $0 --help)." >&2
+      exit 2
+      ;;
     *)
+      if [ "$TARGET_DIR_SET" -eq 1 ]; then
+        echo "Fehler: Mehr als ein Zielordner angegeben ('$TARGET_DIR' und '$arg')." >&2
+        exit 2
+      fi
       TARGET_DIR="$arg"
+      TARGET_DIR_SET=1
       ;;
   esac
 done
@@ -155,27 +165,43 @@ if [ ${#MISSING_PLUGINS[@]} -gt 0 ]; then
   npm install "${NPM_INSTALL_FLAGS[@]}" "${MISSING_PLUGINS[@]}"
 fi
 
-# Prüfen, ob lokal installierte Capacitor-Versionen von den gepinnten Konstanten (und legal.js) abweichen
-node -e '
-  const fs = require("fs");
-  const expected = {
-    "@capacitor/core": process.argv[1],
-    "@capacitor/cli": process.argv[2],
-    "@capacitor/android": process.argv[3],
-    "@capacitor/app": process.argv[4],
-    "@capacitor/filesystem": process.argv[5],
-    "@capacitor/share": process.argv[6],
-    "@capacitor/local-notifications": process.argv[7]
-  };
-  for (const [pkg, want] of Object.entries(expected)) {
+# Gepinnte Versionen erzwingen: Weicht ein installiertes Paket (oder sein Eintrag in package.json,
+# z. B. „^8.6.2“) vom Pin ab, wird es exakt neu installiert. npm hält den Stand in package-lock.json
+# des nativen Projekts fest (liegt außerhalb des Repos).
+list_capacitor_pin_mismatches() {
+  node -e '
+    const fs = require("fs");
+    const names = ["@capacitor/core", "@capacitor/cli", "@capacitor/android", "@capacitor/app",
+      "@capacitor/filesystem", "@capacitor/share", "@capacitor/local-notifications"];
+    let deps = {};
     try {
-      const got = JSON.parse(fs.readFileSync(`node_modules/${pkg}/package.json`, "utf8")).version;
-      if (got !== want) {
-        console.warn(`  ⚠ ${pkg}: installiert ${got}, gepinnt ${want} (ggf. sync-android.sh & legal.js abgleichen)`);
-      }
+      const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+      deps = Object.assign({}, pkg.devDependencies, pkg.dependencies);
     } catch (_) {}
-  }
-' "$CAP_CORE_VERSION" "$CAP_CLI_VERSION" "$CAP_ANDROID_VERSION" "$CAP_APP_VERSION" "$CAP_FILESYSTEM_VERSION" "$CAP_SHARE_VERSION" "$CAP_LOCAL_NOTIFICATIONS_VERSION"
+    names.forEach((name, i) => {
+      const want = process.argv[i + 1];
+      let got = "";
+      try {
+        got = JSON.parse(fs.readFileSync(`node_modules/${name}/package.json`, "utf8")).version;
+      } catch (_) {}
+      if (got !== want || deps[name] !== want) console.log(`${name}@${want}`);
+    });
+  ' "$CAP_CORE_VERSION" "$CAP_CLI_VERSION" "$CAP_ANDROID_VERSION" "$CAP_APP_VERSION" "$CAP_FILESYSTEM_VERSION" "$CAP_SHARE_VERSION" "$CAP_LOCAL_NOTIFICATIONS_VERSION"
+}
+
+PIN_MISMATCHES=()
+while IFS= read -r spec; do
+  [ -n "$spec" ] && PIN_MISMATCHES+=("$spec")
+done < <(list_capacitor_pin_mismatches)
+if [ ${#PIN_MISMATCHES[@]} -gt 0 ]; then
+  echo "  → Setze abweichende Capacitor-Pakete auf die gepinnten Versionen: ${PIN_MISMATCHES[*]}"
+  npm install "${NPM_INSTALL_FLAGS[@]}" "${PIN_MISMATCHES[@]}"
+  if [ -n "$(list_capacitor_pin_mismatches)" ]; then
+    echo "Fehler: Capacitor-Versionen weichen weiter von den Pins ab:" >&2
+    list_capacitor_pin_mismatches >&2
+    exit 1
+  fi
+fi
 
 if [ "$RUN_AUDIT" -eq 1 ]; then
   echo "  → Sicherheitsprüfung (npm audit --omit=dev) …"
