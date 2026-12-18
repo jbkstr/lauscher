@@ -227,3 +227,19 @@ function playPhraseSequence({ ex, currentId, listenOnlyCycleToken }) {
     else if (state.listenOnly?.active && state.listenOnly.token === listenOnlyCycleToken) handleListenOnlyPromptEnded(ex);
   }, duration);
 }
+
+registerExerciseMode(["phrase-errors", "phrase-features"], {
+  generate: ({ mode }) => generatePhraseListening(mode),
+  play: ctx => playPhraseSequence(ctx),
+  focusScope: mode => ({
+    mode,
+    setting: getExerciseModeLevelSettingKey(mode),
+    levels: getExerciseModeSpec(mode).levels,
+    pool: lvl => phrasePool(mode, lvl),
+    label: key => phraseChoice(key).label
+  }),
+  tutorialGroup: ex => ex.type,
+  refreshLabels(ex) {
+    ex.targetItem = phraseChoice(ex.reviewKey);
+  }
+});

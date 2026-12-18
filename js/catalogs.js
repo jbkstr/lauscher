@@ -1960,6 +1960,78 @@ function getExerciseModeSpec(mode) {
     : null;
 }
 
+/**
+ * Zentrale Hook-Registry für entkoppelte Übungsmodi.
+ * Ein Modus-Modul registriert hier seine Verhaltens-Hooks an einer Stelle statt
+ * über generators.js, playback.js, exercises.js, practice-insights.js & tutorial.js verteilt.
+ */
+const EXERCISE_MODE_HOOK_NAMES = Object.freeze([
+  "generate",
+  "play",
+  "playCompare",
+  "render",
+  "renderAnswer",
+  "evaluate",
+  "referenceButtonLabel",
+  "focusScope",
+  "tutorialGroup",
+  "tutorialRecipe",
+  "streakScope",
+  "refreshLabels"
+]);
+
+const EXERCISE_MODE_HANDLERS = Object.create(null);
+
+function registerExerciseMode(modeOrModes, handlers) {
+  const modes = Array.isArray(modeOrModes) ? modeOrModes : [modeOrModes];
+  if (!handlers || typeof handlers !== "object") {
+    throw new Error("registerExerciseMode: handlers muss ein Objekt sein.");
+  }
+  const hookKeys = Object.keys(handlers);
+  for (const hook of hookKeys) {
+    if (!EXERCISE_MODE_HOOK_NAMES.includes(hook)) {
+      throw new Error(`registerExerciseMode: unbekannter Hook "${hook}"`);
+    }
+  }
+  for (const rawMode of modes) {
+    const mode = String(rawMode || "");
+    if (!getExerciseModeSpec(mode)) {
+      throw new Error(`registerExerciseMode: Modus "${mode}" fehlt in EXERCISE_MODE_REGISTRY`);
+    }
+    if (!EXERCISE_MODE_HANDLERS[mode]) {
+      EXERCISE_MODE_HANDLERS[mode] = Object.create(null);
+    }
+    for (const hook of hookKeys) {
+      if (handlers[hook] !== undefined) {
+        EXERCISE_MODE_HANDLERS[mode][hook] = handlers[hook];
+      }
+    }
+  }
+}
+
+function getExerciseModeHandlers(mode) {
+  const key = String(mode || "");
+  return Object.prototype.hasOwnProperty.call(EXERCISE_MODE_HANDLERS, key)
+    ? EXERCISE_MODE_HANDLERS[key]
+    : null;
+}
+
+function getExerciseModeHandler(mode, hookName) {
+  const entry = getExerciseModeHandlers(mode);
+  return entry && entry[hookName] !== undefined ? entry[hookName] : null;
+}
+
+function findRegisteredTutorialRecipe(groupId) {
+  if (!groupId) return null;
+  for (const mode of Object.keys(EXERCISE_MODE_HANDLERS)) {
+    const entry = EXERCISE_MODE_HANDLERS[mode];
+    if (!entry || !entry.tutorialRecipe) continue;
+    const grp = typeof entry.tutorialGroup === "string" ? entry.tutorialGroup : mode;
+    if (grp === groupId) return entry.tutorialRecipe;
+  }
+  return null;
+}
+
 function getExerciseModeLevelSettingKey(mode) {
   return getExerciseModeSpec(mode)?.levelSettingKey || null;
 }

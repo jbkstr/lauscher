@@ -4476,8 +4476,9 @@ runTest("Architektur & Audio-Mocks (Paket 5.3 / 5.4): Strict-Mode-Wache, Builder
     assert.equal(typeof catBuilders[cat], "function", `CATEGORY_PAGE_BUILDERS.${cat} muss eine Funktion sein`);
   }
   const playHandlers = getLex("PLAY_SEQUENCE_EXACT_HANDLERS");
-  for (const m of ["intonation", "prod-tone", "prod-eq-noise", "prod-soundstage", "rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove", "melody", "solfege", "interval-melodic", "interval-drone"]) {
-    assert.equal(typeof playHandlers[m], "function", `PLAY_SEQUENCE_EXACT_HANDLERS["${m}"] muss eine Funktion sein`);
+  for (const m of ["intonation", "prod-tone", "prod-eq-noise", "prod-soundstage", "modulation", "phrase-errors", "phrase-features", "rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove", "melody", "solfege", "interval-melodic", "interval-drone"]) {
+    const fn = sb.getExerciseModeHandler(m, "play") || playHandlers[m];
+    assert.equal(typeof fn, "function", `Play-Handler für "${m}" muss über registerExerciseMode oder PLAY_SEQUENCE_EXACT_HANDLERS registriert sein`);
   }
 
   // 3. WebAudio-Mock-Schicht: EarLabSampledInstrument Voice-Budget & releaseAll

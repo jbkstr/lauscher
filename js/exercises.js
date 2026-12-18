@@ -2211,6 +2211,12 @@ function renderUI() {
     tapPadWrap?.classList.add("hidden");
     // MIDI-Spielübungen ohne verbundenes Gerät: Bildschirm-Klaviatur als Rückfall
     if (isMidiPlay && typeof renderMidiPlayFallbackKeyboard === "function") renderMidiPlayFallbackKeyboard(ex);
+  } else if (typeof getExerciseModeHandler(ex.type, "renderAnswer") === "function") {
+    btnGrid.classList.add("hidden");
+    melodyRhythmPicker?.classList.add("hidden");
+    solfegeWrap.classList.add("hidden");
+    tapPadWrap?.classList.add("hidden");
+    getExerciseModeHandler(ex.type, "renderAnswer")({ ex, btnGrid });
   } else {
     melodyRhythmPicker?.classList.add("hidden");
     solfegeWrap.classList.add("hidden");
@@ -2246,6 +2252,10 @@ function renderUI() {
     syncExerciseDemoButtonUI();
   }
   document.getElementById("feedbackContainer").classList.add("hidden");
+  const registeredRender = getExerciseModeHandler(ex.type, "render");
+  if (typeof registeredRender === "function") {
+    registeredRender({ ex, btnGrid });
+  }
   syncExamExerciseControls();
   fitExerciseLayout();
 }
@@ -3028,15 +3038,16 @@ function getChordArpeggioPromptTiming(noteCount, bpm = state.activeBpm) {
 /** Liefert die kontextabhängige Beschriftung des zweiten Diagnose-Buttons bei Fehlern. */
 function getDiagBassButtonLabel(ex) {
   const type = ex?.type || "";
+  const registeredRefLabel = getExerciseModeHandler(type, "referenceButtonLabel");
+  if (typeof registeredRefLabel === "function") return registeredRefLabel(ex);
+  if (typeof registeredRefLabel === "string") return registeredRefLabel;
   if (type.startsWith("rhythm-")) return tr("Puls / Eins hören", "Hear Pulse / One");
   if (type === "prod-eq-noise") return tr("Flat → Ziel-EQ", "Flat → Target EQ");
   if (type === "prod-tone") return tr("Ref: 1 kHz", "Ref: 1 kHz");
-  if (type === "prod-soundstage") return tr("L / R Test", "L / R Check");
   if (type === "cadence-ending") return tr("Schluss-Bass hören", "Hear Ending Bass");
   if (type.startsWith("modes-")) return tr("Anker-Quinte", "Anchor Fifth");
   if (type === "chord-inversions" || type === "chord-type-inversion") return tr("Basston hören", "Hear Bass Note");
   if (type === "interval-drone") return tr("Fläche hören", "Hear Root Pad");
-  if (type === "intonation") return tr("Bezug hören", "Hear Reference");
   return tr("Bass / Grundton", "Bass / Root");
 }
 

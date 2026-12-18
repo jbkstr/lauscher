@@ -343,3 +343,20 @@ function playIntonationComparisonSide(ex, chosenKey, side) {
   const cents = side === "chosen" ? chosenCents : ex.cents;
   playIntonationCueForExercise(ex, cents, { targetDelaySec: 0.6, targetDurSec: 1.7 });
 }
+
+registerExerciseMode("intonation", {
+  generate: () => generateIntonationExercise(),
+  play: ({ ex, currentId, keepPromptLooping }) => playIntonationExercise(ex, currentId, keepPromptLooping),
+  playCompare: (ex, diag, side) => playIntonationComparisonSide(ex, diag.chosen?.key, side),
+  referenceButtonLabel: () => tr("Bezug hören", "Hear Reference"),
+  focusScope: () => ({
+    mode: "intonation",
+    setting: "intonationDifficulty",
+    levels: Object.keys(INTONATION_LEVELS).map(Number),
+    pool: lvl => INTONATION_LEVELS[lvl]?.choices || [],
+    label: key => getIntonationChoiceItem(key)?.short || key
+  }),
+  tutorialGroup: "intonation",
+  streakScope: (mode, s) => `intonation:${s.intonationDifficulty}`,
+  refreshLabels: ex => refreshIntonationExerciseLabels(ex)
+});

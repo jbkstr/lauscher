@@ -40,6 +40,6 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 
 - **Navigation:** untere Leiste `#bottomNav` mit Übungen (`home`) | Werkzeuge (`tools`) | Wissen (`knowledge`) | Konto (`space`). Themes wählt man nur in den App-Einstellungen.
 - **Neuer Übungsmodus – Kurz-Checkliste** (Details in [exercise-modes.md](exercise-modes.md)):
-  1. Genau ein Eintrag in `EXERCISE_MODE_REGISTRY` (`js/catalogs.js`); Stufe & BPM nur über `getExerciseModeCurrentLevel` / `getExerciseModeLevelSettingKey` / `doesExerciseModeSupportBpm` abfragen, nie per `if (mode === …)`.
-  2. Generator, ggf. Handler in `PLAY_SEQUENCE_EXACT_HANDLERS`, Prüfungs-Auswertung in `js/exam.js`, Review-Pool in `getFocusScopeConfig`.
-  3. Texte zunächst DE + EN (Batch-Übersetzung nach Rückfrage per `scripts/i18n-batch.py`), Layout per Smoke-Test prüfen.
+  1. Genau ein Metadaten-Eintrag in `EXERCISE_MODE_REGISTRY` (`js/catalogs.js`); Stufe & BPM nur über `getExerciseModeCurrentLevel` / `getExerciseModeLevelSettingKey` / `doesExerciseModeSupportBpm` abfragen.
+  2. Eigene Datei `js/<modus>.js` (in `index.html` eintragen) mit `registerExerciseMode(modeId, { generate, play, playCompare, render, renderAnswer, evaluate, referenceButtonLabel, focusScope, tutorialGroup, tutorialRecipe, streakScope, refreshLabels })` – die Core-Dateien (`generators.js`, `playback.js`, `exercises.js`, `practice-insights.js`, `tutorial.js`) müssen dadurch nicht mehr angepasst werden.
+  3. Kategorieseite (`js/categories.js`) + Texte zunächst DE + EN (Batch-Übersetzung nach Rückfrage per `scripts/i18n-batch.py`), Layout per Smoke-Test prüfen.

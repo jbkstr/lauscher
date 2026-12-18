@@ -9,6 +9,11 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
   if (!ex) return;
   const capturedInputPoint = resolveInputPointFromOptions(options);
 
+  const registeredEvaluate = getExerciseModeHandler(ex.type, "evaluate");
+  if (typeof registeredEvaluate === "function") {
+    return registeredEvaluate(ex, selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
+  }
+
   if (ex.type === "rhythm-dictation") {
     return handleRhythmDictationChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
   }
@@ -305,8 +310,9 @@ function playWrongAnswerCompareSide(side) {
     if (typeof renderStageChordVisual === "function") renderStageChordVisual(ex, visualOptions);
   };
 
-  if (ex.type === "intonation") {
-    playIntonationComparisonSide(ex, diag.chosen?.key, side);
+  const registeredCompare = getExerciseModeHandler(ex.type, "playCompare");
+  if (typeof registeredCompare === "function") {
+    registeredCompare(ex, diag, side);
     return;
   }
   if (ex.type === "prod-tone") {
@@ -3362,17 +3368,8 @@ function playHarmonicBarsSequence(ctx) {
 }
 
 const PLAY_SEQUENCE_EXACT_HANDLERS = {
-  "intonation": ({ ex, currentId, keepPromptLooping }) => playIntonationExercise(ex, currentId, keepPromptLooping),
   "prod-tone": playProdToneSequence,
   "prod-eq-noise": playProdEqNoiseSequence,
-  "prod-soundstage": ({ ex, currentId, listenOnlyCycleToken }) => {
-    if (typeof playSoundstageExercise === "function") {
-      playSoundstageExercise(ex, currentId, listenOnlyCycleToken);
-    }
-  },
-  "modulation": playPhraseSequence,
-  "phrase-errors": playPhraseSequence,
-  "phrase-features": playPhraseSequence,
   "notation-key-id": playNotationTheorySequence,
   "notation-scales": playNotationTheorySequence,
   "notation-meter": playNotationTheorySequence,
@@ -3389,6 +3386,8 @@ const PLAY_SEQUENCE_EXACT_HANDLERS = {
 
 function dispatchPlaySequence(ctx) {
   const type = ctx.ex?.type || "";
+  const registeredPlay = getExerciseModeHandler(type, "play");
+  if (typeof registeredPlay === "function") return registeredPlay(ctx);
   if (isNotationStaffMode(type)) return playNotationSequence(ctx);
   if (Object.prototype.hasOwnProperty.call(PLAY_SEQUENCE_EXACT_HANDLERS, type)) {
     return PLAY_SEQUENCE_EXACT_HANDLERS[type](ctx);

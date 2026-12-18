@@ -445,8 +445,14 @@ function generateExercise() {
   }
 
   const rootMidi = HARMONIC_DATA.roots[state.currentKey].midi;
+  const registeredGenerate = getExerciseModeHandler(state.settings.mode, "generate");
 
-  if (isCadenceMode(state.settings.mode)) {
+  if (typeof registeredGenerate === "function") {
+    const generated = registeredGenerate({ mode: state.settings.mode, rootMidi });
+    if (generated && typeof generated === "object") {
+      state.currentExercise = generated;
+    }
+  } else if (isCadenceMode(state.settings.mode)) {
     generateCadenceExercise(rootMidi, isMinorCadenceMode(state.settings.mode) ? "minor" : "major");
   } else if (isCadenceEndingMode(state.settings.mode)) {
     generateCadenceEndingExercise(rootMidi, isMinorCadenceEndingMode(state.settings.mode) ? "minor" : "major");
@@ -454,8 +460,6 @@ function generateExercise() {
     generateSolfegeExercise(rootMidi);
   } else if (state.settings.mode === "melody") {
     generateMelodyExercise(rootMidi);
-  } else if (isPhraseListeningMode(state.settings.mode)) {
-    state.currentExercise = generatePhraseListening(state.settings.mode);
   } else if (state.settings.mode === "rhythm-meter") {
     generateRhythmMeterExercise();
   } else if (state.settings.mode === "rhythm-dictation") {
@@ -468,10 +472,6 @@ function generateExercise() {
     generateProdToneExercise();
   } else if (state.settings.mode === "prod-eq-noise") {
     generateProdEqNoiseExercise();
-  } else if (state.settings.mode === "prod-soundstage") {
-    if (typeof generateProdSoundstageExercise === "function") generateProdSoundstageExercise();
-  } else if (state.settings.mode === "intonation") {
-    generateIntonationExercise();
   } else if (state.settings.mode === "modes-scale") {
     generateModesScaleExercise();
   } else if (state.settings.mode === "modes-char") {
@@ -3673,12 +3673,13 @@ function refreshNotationQueueLocalization(ex) {
 }
 
 function refreshExerciseLocalization(ex) {
-  if (isPhraseListeningMode(ex?.type)) {
-    ex.targetItem = ex.type === "modulation" ? modulationChoice(ex.reviewKey, ex) : phraseChoice(ex.reviewKey);
-    return;
-  }
   if (typeof renderStageStreakUI === "function") renderStageStreakUI();
   if (!ex) return;
+  const registeredRefresh = getExerciseModeHandler(ex.type, "refreshLabels");
+  if (typeof registeredRefresh === "function") {
+    registeredRefresh(ex);
+    return;
+  }
 
   if (ex.type === "cadence-ending") {
     ex.keyName = getKeyDisplayName(state.currentKey, ex.tonality || "major");
@@ -3851,24 +3852,6 @@ function refreshExerciseLocalization(ex) {
       ex.bars[1].symbol = def.symbol;
       ex.bars[1].short = def.short;
       ex.bars[1].label = def.label;
-    }
-    return;
-  }
-
-  if (ex.type === "intonation") {
-    if (typeof refreshIntonationExerciseLabels === "function") refreshIntonationExerciseLabels(ex);
-    return;
-  }
-
-  if (ex.type === "prod-soundstage") {
-    if (typeof getSoundstageStyleLabel === "function") {
-      ex.keyName = getSoundstageStyleLabel(ex.styleId);
-    }
-    if (ex.targetItem && typeof getSoundstageInstrumentLabel === "function" && typeof formatSoundstagePanLabel === "function") {
-      const instLbl = getSoundstageInstrumentLabel(ex.targetInstrumentId);
-      ex.targetItem.label = `${instLbl}: ${formatSoundstagePanLabel(ex.targetItem.pct)}`;
-      ex.targetItem.desc = `${instLbl} • ${formatSoundstagePanLabel(ex.targetItem.pct)}`;
-      if (ex.bars?.[0]) ex.bars[0].symbol = instLbl;
     }
     return;
   }

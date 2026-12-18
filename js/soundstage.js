@@ -1312,3 +1312,19 @@ function handleSoundstageMultiSubmit(inputEvent = null) {
     updateSoundstageStageHeader(ex, "wrong", wrongMsg);
   }
 }
+
+registerExerciseMode("prod-soundstage", {
+  generate: () => generateProdSoundstageExercise(),
+  play: ({ ex, currentId, listenOnlyCycleToken }) => playSoundstageExercise(ex, currentId, listenOnlyCycleToken),
+  referenceButtonLabel: () => tr("L / R Test", "L / R Check"),
+  tutorialGroup: "soundstage",
+  refreshLabels(ex) {
+    ex.keyName = getSoundstageStyleLabel(ex.styleId);
+    if (ex.targetItem) {
+      const instLbl = getSoundstageInstrumentLabel(ex.targetInstrumentId);
+      ex.targetItem.label = `${instLbl}: ${formatSoundstagePanLabel(ex.targetItem.pct)}`;
+      ex.targetItem.desc = `${instLbl} • ${formatSoundstagePanLabel(ex.targetItem.pct)}`;
+      if (ex.bars?.[0]) ex.bars[0].symbol = instLbl;
+    }
+  }
+});

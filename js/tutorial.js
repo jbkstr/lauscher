@@ -115,12 +115,14 @@ function syncTutorialSettingsControls() {
 function getTutorialGroupId(ex = state?.currentExercise) {
   if (!ex || !ex.type) return null;
   const type = String(ex.type);
+  const registeredGroup = getExerciseModeHandler(type, "tutorialGroup");
+  if (typeof registeredGroup === "function") return registeredGroup(ex);
+  if (typeof registeredGroup === "string") return registeredGroup;
   if (type === "cadence") return "cadence";
   if (type === "cadence-ending") return "cadence-ending";
   if (type === "solfege") return "solfege";
   if (type === "melody") return ex.melodyStyle === "dictation" ? "melody-dictation" : "melody";
   if (type === "rhythm-dictation") return "rhythm-dictation";
-  if (isPhraseListeningMode(type)) return type;
   if (type === "rhythm-tap") return "rhythm-tap";
   if (type === "rhythm-meter" || type === "rhythm-groove") return "rhythm-choice";
   if (isNotationMode(type)) {
@@ -131,11 +133,9 @@ function getTutorialGroupId(ex = state?.currentExercise) {
     if (isNotationIntervalMode(type)) return "notation-intervals";
     return ex.isChordReading ? "notation-chords" : "notation-keys";
   }
-  if (type === "prod-soundstage") return "soundstage";
   if (type === "prod-tone" || type === "prod-eq-noise") return "production";
   if (type.startsWith("modes-")) return "modes";
   if (type === "interval-chords" || type === "chord-inversions" || type === "chord-type-inversion" || isChordArpeggioMode(type)) return "chord";
-  if (type === "intonation") return "intonation";
   if (type === "sing-interval" || type === "sing-degree") return "sing-match";
   if (type === "midi-interval" || type === "midi-chord" || type === "midi-scale") return "midi-play";
   if (type.startsWith("interval-")) return "interval";

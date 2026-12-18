@@ -507,8 +507,9 @@ function getExerciseStreakScopeKey() {
   if (mode.startsWith("prod-")) {
     return `${mode}:${s.prodDifficulty}`;
   }
-  if (mode === "intonation") {
-    return `intonation:${s.intonationDifficulty}`;
+  const registeredStreakScope = getExerciseModeHandler(mode, "streakScope");
+  if (typeof registeredStreakScope === "function") {
+    return registeredStreakScope(mode, s);
   }
   if (mode.startsWith("modes-")) {
     return `${mode}:${s.modesDifficulty}`;

@@ -79,3 +79,19 @@ function playModulationExample(ex, key) {
   audioEngine.registerTimer(() => pulses.forEach(p => p.classList.remove("active")), duration);
   return duration;
 }
+
+registerExerciseMode("modulation", {
+  generate: () => generatePhraseListening("modulation"),
+  play: ctx => playPhraseSequence(ctx),
+  focusScope: mode => ({
+    mode,
+    setting: getExerciseModeLevelSettingKey(mode),
+    levels: getExerciseModeSpec(mode).levels,
+    pool: lvl => phrasePool(mode, lvl),
+    label: key => phraseChoice(key).label
+  }),
+  tutorialGroup: "modulation",
+  refreshLabels(ex) {
+    ex.targetItem = modulationChoice(ex.reviewKey, ex);
+  }
+});

@@ -165,9 +165,9 @@ function makeChoicesFocusConfig(mode, setting, levelTable, labelOf) {
 
 let _focusScopeConfig = null;
 function getFocusScopeConfig(scope) {
-  if (isPhraseListeningMode(scope)) {
-    return { mode: scope, setting: getExerciseModeLevelSettingKey(scope), levels: getExerciseModeSpec(scope).levels,
-      pool: lvl => phrasePool(scope, lvl), label: key => phraseChoice(key).label };
+  const registeredFocus = getExerciseModeHandler(scope, "focusScope");
+  if (registeredFocus) {
+    return typeof registeredFocus === "function" ? registeredFocus(scope) : registeredFocus;
   }
   if (isNotationTheoryMode(scope)) {
     const spec = getExerciseModeSpec(scope);
@@ -215,8 +215,6 @@ function getFocusScopeConfig(scope) {
         pool: lvl => RHYTHM_METER_LEVELS[lvl] || [],
         label: key => getLocalizedRhythmMeter(key)?.symbol || key
       },
-      "intonation": makeChoicesFocusConfig("intonation", "intonationDifficulty", INTONATION_LEVELS,
-        key => getIntonationChoiceItem(key)?.short || key),
       "prod-tone": makeChoicesFocusConfig("prod-tone", "prodToneDifficulty", PROD_TONE_LEVELS,
         key => getLocalizedProdFreq(key)?.symbol || key),
       "prod-eq-noise": makeChoicesFocusConfig("prod-eq-noise", "prodEqNoiseDifficulty", PROD_EQ_NOISE_LEVELS,

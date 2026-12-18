@@ -357,4 +357,29 @@ module.exports = (t) => {
     };
     for (const [name, m] of Object.entries(bad)) assert.ok(checkMarkup(m, name).length > 0, `${name} nicht erkannt`);
   });
+
+  t.test("registerExerciseMode: entkoppelte Hooks für Modi, Validierung & Dispatch-Auflösung", { tier: "fast" }, () => {
+    for (const mode of ["intonation", "prod-soundstage", "modulation", "phrase-errors", "phrase-features"]) {
+      const h = sb.getExerciseModeHandlers(mode);
+      assert.ok(h, `${mode}: Handler fehlen`);
+      assert.equal(typeof h.generate, "function", `${mode}: generate fehlt`);
+      assert.equal(typeof h.play, "function", `${mode}: play fehlt`);
+      assert.ok(h.tutorialGroup, `${mode}: tutorialGroup fehlt`);
+      assert.equal(typeof h.refreshLabels, "function", `${mode}: refreshLabels fehlt`);
+    }
+    assert.throws(() => sb.registerExerciseMode("nonexistent-mode", { generate: () => {} }), /EXERCISE_MODE_REGISTRY/);
+    assert.throws(() => sb.registerExerciseMode("intonation", { bogusHook: () => {} }), /unbekannter Hook/);
+    assert.equal(sb.getTutorialGroupId({ type: "prod-soundstage" }), "soundstage");
+    assert.equal(sb.getTutorialGroupId({ type: "intonation" }), "intonation");
+    assert.equal(sb.getTutorialGroupId({ type: "modulation" }), "modulation");
+    assert.equal(sb.getTutorialGroupId({ type: "phrase-errors" }), "phrase-errors");
+    assert.equal(sb.getFocusScopeConfig("intonation")?.mode, "intonation");
+    assert.equal(sb.getFocusScopeConfig("modulation")?.mode, "modulation");
+    assert.equal(sb.getFocusScopeConfig("phrase-features")?.mode, "phrase-features");
+    assert.ok(sb.getDiagBassButtonLabel({ type: "intonation" }).length > 0);
+    assert.ok(sb.getDiagBassButtonLabel({ type: "prod-soundstage" }).length > 0);
+    const fakeRecipe = { groupId: "test-custom-group", title: "Test" };
+    sb.registerExerciseMode("intonation", { tutorialGroup: "test-custom-group", tutorialRecipe: fakeRecipe });
+    assert.strictEqual(sb.getTutorialRecipe("test-custom-group"), fakeRecipe);
+  });
 };

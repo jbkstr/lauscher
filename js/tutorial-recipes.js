@@ -4186,7 +4186,8 @@ TUTORIAL_RECIPES["notation-chord-build"] = {
 };
 
 function getTutorialRecipe(groupId) {
-  return groupId && Object.prototype.hasOwnProperty.call(TUTORIAL_RECIPES, groupId)
-    ? TUTORIAL_RECIPES[groupId]
-    : null;
+  if (groupId && Object.prototype.hasOwnProperty.call(TUTORIAL_RECIPES, groupId)) {
+    return TUTORIAL_RECIPES[groupId];
+  }
+  return findRegisteredTutorialRecipe(groupId);
 }
