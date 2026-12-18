@@ -154,6 +154,16 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
     if web_changed or "scripts/build-sw.py" in files or args.force:
         steps.append(("build-sw", [py, str(SCRIPTS_DIR / "build-sw.py")], False))
 
+    map_relevant = (
+        css_changed
+        or js_logic
+        or "index.html" in files
+        or "scripts/build-map.py" in files
+        or args.force
+    )
+    if map_relevant and not args.quick:
+        steps.append(("build-map", [py, str(SCRIPTS_DIR / "build-map.py")], False))
+
     need_bundle = (web_changed or "scripts/build-mobile-bundle.py" in files or args.force)
     if need_bundle and not args.quick and not args.no_bundle:
         steps.append(("build-mobile-bundle", [py, str(SCRIPTS_DIR / "build-mobile-bundle.py")], False))
