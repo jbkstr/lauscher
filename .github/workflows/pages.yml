@@ -47,7 +47,7 @@ jobs:
           rm -rf _site
           mkdir -p _site
           # Strikte Allowlist: nur echte Web-Runtime-Dateien aus index.html, Rechtstexten,
-          # manifest.webmanifest, sw.js, fonts/ und icons/ veröffentlichen (keine scripts/, design/, docs/, *.md)
+          # manifest.webmanifest, sw.js, css/ und icons/ veröffentlichen (keine scripts/, design/, docs/, *.md)
           python3 - <<'PYEOF'
           import importlib.util, shutil
           from pathlib import Path
@@ -59,7 +59,7 @@ jobs:
           spec.loader.exec_module(mod)
 
           rels = list(mod.collect_assets(root))
-          for extra in ("sw.js", "fonts/LauscherSans/OFL.txt", "fonts/LauscherDisplay/OFL.txt"):
+          for extra in ("sw.js", "css/fonts/LauscherSans/OFL.txt", "css/fonts/LauscherDisplay/OFL.txt"):
               if (root / extra).is_file() and extra not in rels:
                   rels.append(extra)
 

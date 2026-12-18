@@ -2,7 +2,7 @@
 """Lauscher • Erzeugt den kompakten Zeilen-Wegweiser CODEBASE_MAP.md.
 
 Listet automatisch:
-  1. Hauptsektionen in styles.css mit Zeilennummern
+  1. Hauptsektionen in css/*.css mit Zeilennummern
   2. Views, Modals & Haupt-Container in index.html mit Zeilennummern
   3. Alle App-Skripte (in Lade-Reihenfolge aus index.html) mit Zeilenzahl & wichtigsten Einstiegspunkten
 
@@ -19,6 +19,8 @@ import argparse
 import re
 import sys
 from pathlib import Path
+
+from stylesheets import stylesheet_paths
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_REL = "CODEBASE_MAP.md"
@@ -140,7 +142,6 @@ def extract_js_entries(js_path: Path, max_symbols: int = 8) -> tuple[int, list[t
 
 
 def build_map_markdown(root: Path) -> str:
-    css_lines, css_sections = extract_css_sections(root / "styles.css")
     html_lines, landmarks, scripts_start, scripts = extract_html_landmarks(root / "index.html")
 
     out: list[str] = [
@@ -148,17 +149,18 @@ def build_map_markdown(root: Path) -> str:
         "",
         "Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht von Hand bearbeiten** – neu erzeugen mit `python3 scripts/build-map.py` (läuft bei `scripts/finish.py` automatisch mit).",
         "",
-        f"## `styles.css` ({css_lines} Zeilen)",
-        "",
     ]
 
-    for idx, (lineno, title) in enumerate(css_sections):
-        end_line = css_sections[idx + 1][0] - 1 if idx + 1 < len(css_sections) else css_lines
-        short_title = title if len(title) <= 88 else title[:85].rstrip() + "…"
-        out.append(f"- `L{lineno}–{end_line}` {short_title}")
+    for path in stylesheet_paths(root):
+        css_lines, css_sections = extract_css_sections(path)
+        out.extend([f"## `{path.relative_to(root).as_posix()}` ({css_lines} Zeilen)", ""])
+        for idx, (lineno, title) in enumerate(css_sections):
+            end_line = css_sections[idx + 1][0] - 1 if idx + 1 < len(css_sections) else css_lines
+            short_title = title if len(title) <= 88 else title[:85].rstrip() + "…"
+            out.append(f"- `L{lineno}–{end_line}` {short_title}")
+        out.append("")
 
     out.extend([
-        "",
         f"## `index.html` ({html_lines} Zeilen) – Views, Modals & Haupt-Container",
         "",
     ])

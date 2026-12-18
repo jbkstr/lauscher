@@ -72,7 +72,7 @@ TARGET_LINE_GAP = 0
 def collect_codebase_unicodes(repo_root):
     """Sammelt alle nicht-arabischen Codepoints, die irgendwo in der App vorkommen."""
     patterns = [
-        "index.html", "styles.css", "app.js", "audio.js", "i18n.js",
+        "index.html", "css/*.css", "app.js", "audio.js", "i18n.js",
         "legal.js", "knowledge.js", "knowledge-*.js", "js/*.js", "i18n/*.js",
     ]
     cps = set()
@@ -456,7 +456,7 @@ def write_ofl_license(src_dir, out_dir):
 def main():
     parser = argparse.ArgumentParser(description="Build Lauscher Sans WOFF2 font family from Andika 7.000")
     parser.add_argument("--src", default="docs/font-lab/andika7", help="Verzeichnis mit Andika-7.000-TTFs")
-    parser.add_argument("--out", default="fonts/LauscherSans", help="Zielverzeichnis für Lauscher Sans WOFF2")
+    parser.add_argument("--out", default="css/fonts/LauscherSans", help="Zielverzeichnis für Lauscher Sans WOFF2")
     parser.add_argument("--ttf-out", default="", help="Optionales Verzeichnis für zusätzliche TTF-Vorschaudateien")
     args = parser.parse_args()
 

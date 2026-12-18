@@ -57,7 +57,7 @@ TARGET_LINE_GAP = 0
 
 def collect_codebase_unicodes(repo_root):
     patterns = [
-        "index.html", "styles.css", "app.js", "audio.js", "i18n.js",
+        "index.html", "css/*.css", "app.js", "audio.js", "i18n.js",
         "legal.js", "knowledge.js", "knowledge-*.js", "js/*.js", "i18n/*.js",
     ]
     cps = set()
@@ -304,8 +304,8 @@ def main():
     parser = argparse.ArgumentParser(description="Build Lauscher Display WOFF2 from Ysabeau")
     parser.add_argument("--src", default="docs/font-lab/display-bases/ysabeau/Ysabeau[wght].ttf")
     parser.add_argument("--ofl", default="docs/font-lab/display-bases/ysabeau/OFL.txt")
-    parser.add_argument("--sans", default="fonts/LauscherSans/LauscherSans-Bold.woff2")
-    parser.add_argument("--out", default="fonts/LauscherDisplay")
+    parser.add_argument("--sans", default="css/fonts/LauscherSans/LauscherSans-Bold.woff2")
+    parser.add_argument("--out", default="css/fonts/LauscherDisplay")
     parser.add_argument("--ttf-out", default="")
     args = parser.parse_args()
 

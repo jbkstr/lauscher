@@ -176,7 +176,7 @@ module.exports = (t) => {
     const toRe = (g) => new RegExp("^" + g.split("*").map(x => x.replace(/[.+?^${}()|[\]\\]/g, "\\$&")).join("[^/]*") + "$");
     const globs = Object.values(SUITES).flatMap(s => s.files || []);
     const appFiles = [...new Set([...html.matchAll(/(?:src|data-lazy-src)="([^"]+\.js)"/g)].map(m => m[1]))]
-      .concat(["index.html", "styles.css", "sw.js", "manifest.webmanifest"]);
+      .concat(require("./lib/css.js").stylesheetPaths(ROOT), ["index.html", "sw.js", "manifest.webmanifest"]);
     const uncovered = appFiles.filter(f => !COVERAGE_EXEMPT.some(re => re.test(f)) && !globs.some(g => toRe(g).test(f)));
     assert.deepStrictEqual(uncovered, [], "App-Dateien ohne Suite – in scripts/tests/lib/suites.js bei der passenden Suite unter files eintragen");
     const deadGlobs = [];

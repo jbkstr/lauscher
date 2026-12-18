@@ -1,0 +1,5711 @@
+
+/* ==========================================
+   „… TREFFEN“: NACHSINGEN MIT RÜCKMELDUNG (js/sing-match.js)
+   Bühne mit Singspur (Canvas) + horizontales Mikrofon-Feld im Antwortbereich.
+   Keine Cent-Anzeige – nur Band, Linie und Worte.
+   ========================================== */
+.central-stage.is-sing-match {
+  width: 92%;
+  max-width: 400px;
+  height: min(100cqh, 292px);
+  min-height: 0;
+  padding: 0.42rem 0.8rem 0.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  justify-content: stretch;
+  align-content: stretch;
+  text-align: start;
+  gap: 0.04rem 0;
+}
+.central-stage.is-sing-match .stage-mascot {
+  position: absolute;
+  margin: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.central-stage.is-sing-match .stage-sub {
+  grid-column: 1;
+  grid-row: 1;
+  padding-inline-end: 2.1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.central-stage.is-sing-match .stage-main {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: clamp(1rem, 4.4vw, 1.24rem);
+  line-height: 1.14;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.central-stage.is-sing-match .stage-desc {
+  grid-column: 1;
+  grid-row: 3;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  margin-top: 0.12rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+:root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-sub,
+:root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-main,
+:root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-desc {
+  padding-inline-start: 3.25rem;
+}
+.central-stage.is-sing-match .stage-streak-notice {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  justify-self: center;
+}
+.stage-main.is-empty {
+  display: none;
+}
+.sing-trace-canvas {
+  direction: ltr;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: stretch;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin-top: 0.3rem;
+  contain: size;
+  border-radius: calc(var(--radius-lg) - 6px);
+  background: var(--surface-warm);
+}
+
+/* Bühne wird knapp: erst Sticker nach innen & Beschreibung kürzen, dann Sticker weg, zuletzt nur Hauptzeile + Spur */
+@container exstage (max-height: 152px) {
+  .central-stage.is-sing-match {
+    width: 92%;
+    max-width: 400px;
+    padding: 0.3rem 0.7rem 0.36rem;
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto;
+  }
+  #centralStageCard.is-sing-match {
+    overflow: hidden;
+  }
+  #centralStageCard.is-sing-match > .stage-mascot {
+    --stage-sticker-edge-w: 1.5px;
+    --stage-sticker-shadow-y: 1.8px;
+    --stage-sticker-shadow-blur: 2.2px;
+    width: 42px;
+    height: 42px;
+    top: 0.22rem;
+    inset-inline-start: 0.32rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-sub,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-main,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-desc {
+    padding-inline-start: 2.65rem;
+  }
+  .central-stage.is-sing-match .stage-desc {
+    -webkit-line-clamp: 1;
+  }
+  .central-stage.is-sing-match .sing-trace-canvas {
+    margin-top: 0.18rem;
+  }
+}
+@container exstage (max-height: 112px) {
+  #centralStageCard.is-sing-match > .stage-mascot,
+  .central-stage.is-sing-match .stage-streak-notice {
+    display: none;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-sub,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-main,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.is-sing-match .stage-desc {
+    padding-inline-start: 0;
+  }
+}
+@container exstage (max-height: 80px) {
+  .central-stage.is-sing-match {
+    padding: 0.2rem 0.6rem;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0 0.5rem;
+  }
+  .central-stage.is-sing-match .stage-sub,
+  .central-stage.is-sing-match .stage-desc {
+    display: none;
+  }
+  .central-stage.is-sing-match .stage-main {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.95rem;
+    max-width: 9.5rem;
+  }
+  .central-stage.is-sing-match .sing-trace-canvas {
+    grid-column: 2;
+    grid-row: 1;
+    margin-top: 0;
+  }
+}
+
+/* Mikrofon-Feld */
+.sing-pad-wrap {
+  width: 100%;
+  padding: 0.2rem 0 0.14rem 0;
+}
+.sing-pad {
+  position: relative;
+  width: 100%;
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.66rem 0.95rem;
+  border-radius: var(--radius-lg);
+  border: 2px solid var(--border-strong);
+  background: linear-gradient(160deg, var(--surface-white) 0%, var(--surface-warm) 100%);
+  color: var(--raccoon-dark);
+  box-shadow: var(--shadow-card);
+  font: inherit;
+  text-align: start;
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: transform 95ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+.sing-pad:active {
+  transform: scale(0.985);
+}
+.sing-pad-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--surface-warm);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--raccoon-dark);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+.sing-pad-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.sing-pad-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.sing-pad-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  line-height: 1.18;
+  color: var(--raccoon-dark);
+  letter-spacing: -0.01em;
+}
+.sing-pad-sub {
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--raccoon-mid);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.sing-pad-level {
+  position: relative;
+  width: 8px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: var(--surface-warm);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+.sing-pad-level > span {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: calc(var(--sing-level, 0) * 100%);
+  background: var(--sage-strong);
+  transition: height 60ms linear;
+}
+.sing-pad.mic-on .sing-pad-level {
+  opacity: 1;
+}
+.sing-pad-progress {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  height: 3px;
+  width: calc(var(--sing-progress, 0) * 100%);
+  background: var(--lilac-strong);
+  pointer-events: none;
+}
+.sing-pad.is-busy {
+  cursor: default;
+  border-color: var(--lilac-strong);
+  background: linear-gradient(160deg, var(--lilac-soft) 0%, var(--surface-white) 100%);
+}
+.sing-pad.is-listening {
+  border-color: var(--sage-strong);
+  background: linear-gradient(160deg, var(--sage-soft) 0%, var(--surface-white) 100%);
+  box-shadow: 0 6px 20px rgba(46, 111, 78, 0.16);
+}
+.sing-pad.is-listening .sing-pad-icon {
+  background-color: var(--sage);
+  border-color: var(--sage-strong);
+  animation: singPadPulse 1.3s ease-in-out infinite;
+}
+.sing-pad.is-hit {
+  border-color: var(--sage-strong);
+  background: var(--sage-soft);
+}
+.sing-pad.is-hit .sing-pad-icon {
+  background-color: var(--sage);
+  border-color: var(--sage-strong);
+}
+.sing-pad.is-miss {
+  border-color: var(--peach-strong);
+  background: var(--peach-soft);
+}
+@keyframes singPadPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sing-pad.is-listening .sing-pad-icon {
+    animation: none;
+  }
+}
+
+/* Stimmlagen-Auswahl */
+.sing-voice-popover .popover-pill-btn {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+}
+.sing-voice-sub {
+  font-size: 0.68rem;
+  font-weight: 600;
+  opacity: 0.72;
+}
+.sing-voice-hint {
+  display: block;
+  margin-top: 0.42rem;
+  font-size: 0.7rem;
+  line-height: 1.24;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+}
+
+/* Feste Übungshöhe: Mikrofon-Feld schrittweise verdichten */
+#viewExercise.fit-1 .sing-pad-wrap,
+#viewExercise.fit-2 .sing-pad-wrap,
+#viewExercise.fit-3 .sing-pad-wrap {
+  padding: 0.1rem 0 0.06rem 0;
+}
+#viewExercise.fit-1 .sing-pad {
+  min-height: 72px;
+  padding: 0.5rem 0.8rem;
+}
+#viewExercise.fit-1 .sing-pad-icon,
+#viewExercise.fit-2 .sing-pad-icon,
+#viewExercise.fit-3 .sing-pad-icon {
+  width: 38px;
+  height: 38px;
+}
+#viewExercise.fit-1 .sing-pad-level,
+#viewExercise.fit-2 .sing-pad-level,
+#viewExercise.fit-3 .sing-pad-level {
+  height: 38px;
+}
+#viewExercise.fit-2 .sing-pad,
+#viewExercise.fit-3 .sing-pad {
+  min-height: 62px;
+  padding: 0.42rem 0.75rem;
+  gap: 0.62rem;
+}
+#viewExercise.fit-2 .sing-pad-sub,
+#viewExercise.fit-3 .sing-pad-sub {
+  -webkit-line-clamp: 1;
+  font-size: 0.7rem;
+}
+#viewExercise.fit-3 .sing-pad-title {
+  font-size: 0.94rem;
+}
+#viewExercise.fit-3.fit-4 .sing-pad {
+  min-height: 52px;
+  padding: 0.34rem 0.7rem;
+}
+#viewExercise.fit-3.fit-4 .sing-pad-icon {
+  width: 32px;
+  height: 32px;
+}
+#viewExercise.fit-3.fit-4 .sing-pad-level {
+  height: 32px;
+}
+
+/* =====================================================
+   MIDI-EINGABE, EINSTELLUNGEN & MIDI-SPIELÜBUNGEN
+   ===================================================== */
+
+.midi-status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+}
+.midi-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--raccoon-mid);
+  opacity: 0.55;
+  flex-shrink: 0;
+  transition: transform 0.14s ease, background-color 0.2s ease, box-shadow 0.14s ease;
+}
+.midi-status-chip.is-connected .midi-dot,
+.midi-pad-conn.is-connected .midi-dot {
+  background: var(--sage-strong);
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--sage-soft);
+}
+.midi-status-chip.is-midi-pulse .midi-dot {
+  transform: scale(1.45);
+  box-shadow: 0 0 0 4px var(--lilac-soft);
+}
+
+.midi-inline-popover {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+.midi-pop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.midi-pop-status {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+}
+.midi-pop-status.is-connected {
+  color: var(--sage-strong);
+}
+.midi-pop-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+/* Einstellungen: MIDI-Abschnitt */
+.midi-status-text {
+  margin-top: 0.45rem;
+}
+.midi-status-text.is-connected {
+  color: var(--sage-strong);
+  font-weight: 700;
+}
+.midi-status-text.is-unsupported {
+  color: var(--peach-strong);
+}
+.midi-options-wrap {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.midi-quick-actions {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.midi-device-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.25rem;
+}
+.midi-rescan-btn {
+  padding: 0.26rem 0.62rem !important;
+  font-size: 0.76rem !important;
+  min-height: 30px;
+}
+.midi-firefox-hint {
+  margin: 0.4rem 0 0.55rem 0;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--peach-strong);
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.78rem;
+  line-height: 1.38;
+}
+.midi-ble-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+.midi-ble-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.midi-ble-item-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.55rem 0.78rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--lilac-strong);
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: start;
+}
+@media (hover: hover) {
+  .midi-ble-item-btn:hover {
+    background: var(--lilac-soft);
+  }
+}
+.midi-ble-item-action {
+  font-size: 0.76rem;
+  color: var(--lilac-strong);
+  flex-shrink: 0;
+}
+.midi-live-tester {
+  margin-top: 0.25rem;
+  padding: 0.58rem 0.78rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--lilac-strong);
+  background: var(--surface-white);
+  color: var(--raccoon-mid);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+.midi-live-tester.is-active {
+  border-style: solid;
+  border-color: var(--sage-strong);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+/* Phase-2: MIDI-Spiel-Pad im Bottom-Dock (#midiPlayPadWrap) */
+.midi-play-pad-wrap {
+  width: 100%;
+  padding: 0.2rem 0 0.15rem 0;
+}
+.midi-pad-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 0.68rem 0.82rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--lilac-strong);
+  background: linear-gradient(160deg, var(--lilac-soft) 0%, var(--surface-white) 100%);
+}
+.midi-pad-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.midi-pad-conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  background: transparent;
+  border: none;
+  padding: 0.12rem 0;
+}
+.midi-pad-conn.is-connected {
+  color: var(--sage-strong);
+}
+.midi-pad-conn.is-disconnected {
+  padding: 0.24rem 0.58rem;
+  border-radius: 999px;
+  border: 1px solid var(--peach-strong);
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .midi-pad-conn.is-disconnected:hover {
+    filter: brightness(0.97);
+  }
+}
+.midi-pad-mini-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+.midi-pad-btn {
+  padding: 0.28rem 0.62rem !important;
+  font-size: 0.76rem !important;
+  min-height: 30px;
+}
+.midi-pad-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.36rem;
+}
+.midi-pad-pills-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.midi-pad-pill {
+  padding: 0.28rem 0.68rem;
+  border-radius: 999px;
+  background: var(--surface-white);
+  border: 1px solid var(--lilac);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+}
+.midi-pad-pill.is-root {
+  border-color: var(--lilac-strong);
+  background: var(--lilac-soft);
+}
+.midi-pad-steps-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  flex-wrap: wrap;
+}
+.midi-step-dot {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.34rem;
+  border-radius: 999px;
+  border: 1px solid var(--lilac);
+  background: var(--surface-white);
+  color: var(--raccoon-mid);
+  font-size: 0.76rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.14s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+.midi-step-dot.is-current {
+  border-color: var(--lilac-strong);
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+  transform: scale(1.08);
+}
+.midi-step-dot.is-done {
+  border-color: var(--sage-strong);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+}
+.midi-step-dot.is-recorded {
+  border-color: var(--lilac-strong);
+  background: var(--lilac-soft);
+  color: var(--lilac-strong);
+}
+.midi-step-dot.is-wrong {
+  border-color: var(--status-err);
+  background: var(--surface-white);
+  color: var(--status-err-text);
+}
+.midi-pad-btn:disabled {
+  opacity: 0.48;
+  cursor: default;
+  pointer-events: none;
+}
+.midi-pad-live-line {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  text-align: center;
+}
+
+/* Bildschirm-Klaviatur als Rückfall ohne MIDI-Gerät (js/midi-play.js) – im Stil des Freien Spiels */
+.solfege-keyboard-wrap.is-midi-fallback {
+  padding: 0.22rem 0 0.14rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+  height: 146px;
+}
+@media (max-width: 540px) {
+  /* Auf schmalen Bildschirmen bleiben weiße Tasten ≥ 36 px und schwarze ≥ 22 px breit (horizontal wischbar) */
+  .solfege-keyboard-wrap.is-midi-fallback .midi-fallback-kb.is-dense {
+    min-width: calc(var(--white-key-count, 12) * 36px);
+  }
+}
+.midi-fallback-kb .piano-white-key {
+  padding: 0 0 0.42rem 0;
+}
+.midi-fallback-kb .piano-note-hint {
+  font-size: 0.68rem;
+  opacity: 0.92;
+}
+.midi-fallback-kb.is-dense .piano-note-hint {
+  font-size: clamp(0.54rem, 1.75vw, 0.64rem);
+}
+.midi-fallback-kb .piano-black-key {
+  height: 60%;
+  padding: 0 0 0.34rem 0;
+}
+.midi-fallback-kb.is-dense .piano-black-label {
+  font-size: 0.48rem;
+}
+.midi-fallback-kb .piano-white-key.is-selected {
+  background: linear-gradient(180deg, var(--lilac) 0%, var(--lilac-soft) 100%);
+  box-shadow: inset 0 3px 6px rgba(61, 64, 91, 0.18);
+}
+.midi-fallback-kb .piano-white-key.is-selected .piano-note-hint {
+  color: var(--lilac-strong);
+  opacity: 1;
+}
+.midi-fallback-kb .piano-black-key.is-selected {
+  background: linear-gradient(180deg, var(--lilac) 0%, var(--lilac-strong) 58%);
+  border-color: var(--lilac-strong);
+  color: var(--on-strong-accent);
+}
+.midi-fallback-kb .piano-white-key.is-done {
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-soft) 100%);
+  box-shadow: inset 0 3px 6px rgba(46, 111, 78, 0.18);
+}
+.midi-fallback-kb .piano-white-key.is-done .piano-note-hint {
+  color: var(--sage-strong);
+  opacity: 1;
+}
+.midi-fallback-kb .piano-black-key.is-done {
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-strong) 58%);
+  border-color: var(--sage-strong);
+  color: var(--on-strong-accent);
+}
+/* Dunkelmodus: Tasten bleiben hell, deshalb klares Hellgrün / Hellflieder mit dunkler Beschriftung */
+[data-appearance="dark"] .midi-fallback-kb .piano-white-key.is-done {
+  background: linear-gradient(180deg, #BFE0C9 0%, #E6F3EA 100%);
+}
+[data-appearance="dark"] .midi-fallback-kb .piano-white-key.is-selected {
+  background: linear-gradient(180deg, #CFC4F5 0%, #ECE7FD 100%);
+}
+[data-appearance="dark"] .midi-fallback-kb .piano-white-key.is-done .piano-note-hint,
+[data-appearance="dark"] .midi-fallback-kb .piano-white-key.is-selected .piano-note-hint {
+  color: var(--piano-white-active-ink);
+}
+/* Mit Bildschirm-Klaviatur zeigt das Pad keine zusätzlichen Notenzeilen (Auswahl & Ausgangston stehen auf den Tasten bzw. in der Karte) */
+.midi-play-pad-wrap.has-screen-kb .midi-pad-live-line,
+.midi-play-pad-wrap.has-screen-kb .midi-pad-pills-row {
+  display: none;
+}
+@media (min-width: 640px) {
+  .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+    height: 168px;
+  }
+}
+
+/* Feste Übungshöhe: MIDI-Spiel-Pad schrittweise verdichten */
+#viewExercise.fit-1 .midi-play-pad-wrap,
+#viewExercise.fit-2 .midi-play-pad-wrap,
+#viewExercise.fit-3 .midi-play-pad-wrap {
+  padding: 0.08rem 0 0.06rem 0;
+}
+#viewExercise.fit-1 .midi-pad-card {
+  padding: 0.52rem 0.72rem;
+  gap: 0.42rem;
+}
+#viewExercise.fit-2 .midi-pad-card,
+#viewExercise.fit-3 .midi-pad-card {
+  padding: 0.42rem 0.66rem;
+  gap: 0.3rem;
+}
+#viewExercise.fit-2 .midi-step-dot,
+#viewExercise.fit-3 .midi-step-dot {
+  min-width: 24px;
+  height: 24px;
+  font-size: 0.7rem;
+}
+#viewExercise.fit-3.fit-4 .midi-pad-card {
+  padding: 0.32rem 0.56rem;
+  gap: 0.22rem;
+}
+#viewExercise.fit-3.fit-4 .midi-pad-live-line {
+  display: none;
+}
+#viewExercise.fit-1 .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+  height: 128px;
+}
+#viewExercise.fit-2 .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+  height: 112px;
+}
+#viewExercise.fit-3 .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+  height: 100px;
+}
+#viewExercise.fit-3.fit-4 .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+  height: 88px;
+}
+#viewExercise.fit-3 .midi-fallback-kb .piano-black-key {
+  padding-bottom: 0.2rem;
+}
+#viewExercise.fit-3 .midi-fallback-kb .piano-black-label {
+  font-size: 0.48rem;
+}
+#viewExercise.fit-3.fit-4 .midi-fallback-kb .piano-black-label {
+  display: none;
+}
+#viewExercise.fit-2 .midi-play-pad-wrap.has-screen-kb .midi-pad-body,
+#viewExercise.fit-3 .midi-play-pad-wrap.has-screen-kb .midi-pad-body {
+  gap: 0.2rem;
+}
+
+/* ==========================================
+   BARRIEREFREIHEIT: ZOOM & EINGABEFELDER
+   ========================================== */
+/* Kein Doppeltipp-Zoom (verzögert sonst jeden Tipp), Pinch-Zoom bleibt erlaubt */
+html {
+  touch-action: manipulation;
+}
+
+/* Eingezoomt: Ansicht darf auch waagrecht verschoben werden (Reiter-Wischen ist dann aus) */
+html.is-pinch-zoomed .view-container {
+  touch-action: manipulation;
+}
+
+/* iOS zoomt beim Fokussieren von Feldern unter 16 px automatisch hinein */
+@media (pointer: coarse) {
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input:not([type]),
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+}
+
+/* Nur für Bildschirmleser sichtbar */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Richtig/Falsch nicht nur über Farbe zeigen (Farbsehschwäche): ✓ / ✗ in der Kachel-Ecke */
+.degree-btn.btn-correct::after,
+.degree-btn.btn-wrong::after {
+  position: absolute;
+  top: 3px;
+  inset-inline-end: 6px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.degree-btn.btn-correct::after {
+  content: "✓";
+  color: var(--sage-strong);
+}
+
+.degree-btn.btn-wrong::after {
+  content: "✗";
+  color: var(--peach-strong);
+}
+
+/* Wissensartikel: Text markier- und kopierbar (Rest der App bleibt ohne Textauswahl) */
+#knowledgeDetailContent :is(p, li, h2, h3, h4, h5, td, th, blockquote, dd, dt, figcaption) {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Modal-Dialog bekommt beim Öffnen den Fokus (für Bildschirmleser), ohne Fokusrahmen */
+.modal-dialog:focus {
+  outline: none;
+}
+
+/* Willkommens-Assistent: Schritt-Überschriften bekommen den Fokus nur programmatisch (tabindex="-1") */
+.welcome-onboarding [tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Toast mit Aktion („Rückgängig“): antippbar, Text und Knopf nebeneinander */
+.app-toast.has-action {
+  pointer-events: auto;
+  /* left: 50 % halbiert sonst die verfügbare Breite (Shrink-to-fit) */
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.32rem 0.38rem 0.32rem 1rem;
+  text-align: start;
+}
+
+.app-toast.has-action:not(.is-visible) {
+  pointer-events: none;
+}
+
+.app-toast-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.app-toast-action {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 0.95rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+@media (hover: hover) {
+  .app-toast-action:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+}
+
+/* ==========================================
+   HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
+   ========================================== */
+
+.homework-modal-dialog {
+  max-width: 440px;
+}
+
+.homework-modal-header {
+  gap: 0.5rem;
+}
+
+.homework-header-actions {
+  margin-inline-start: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.homework-info-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background-color: var(--surface-soft);
+  color: var(--raccoon-mid);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+}
+
+.homework-info-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+@media (hover: hover) {
+  .homework-info-btn:hover {
+    background-color: var(--surface-hover);
+    color: var(--raccoon-dark);
+  }
+}
+
+.homework-info-btn:active {
+  transform: scale(0.94);
+}
+
+.homework-info-btn.is-active {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+  color: var(--sage-strong);
+}
+
+.homework-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.homework-info-panel {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 0.72rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.homework-modal-intro {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: var(--raccoon-mid);
+}
+
+.homework-save-exercise-btn {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--sage-strong);
+  color: var(--on-strong-accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  padding: 0.74rem 1rem;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.homework-save-exercise-btn svg {
+  flex-shrink: 0;
+}
+
+@media (hover: hover) {
+  .homework-save-exercise-btn:not(:disabled):hover {
+    opacity: 0.93;
+  }
+}
+
+.homework-save-exercise-btn:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+.homework-save-exercise-btn.is-saved,
+.homework-save-exercise-btn:disabled {
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+  border-color: var(--sage);
+  box-shadow: none;
+  cursor: default;
+}
+
+.homework-summary-card {
+  background-color: var(--surface-soft);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  padding: 0.72rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.homework-summary-card.is-centered {
+  align-items: center;
+  text-align: center;
+}
+
+.homework-custom-title {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--sage-strong);
+}
+
+.homework-summary-title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  line-height: 1.25;
+}
+
+.homework-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.homework-chips.is-centered {
+  justify-content: center;
+}
+
+.homework-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.18rem 0.56rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  color: var(--raccoon-mid);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.homework-qr-frame {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.5rem 0 0.15rem;
+}
+
+.homework-qr-wrap {
+  background-color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 0.55rem;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.homework-qr-svg {
+  display: block;
+  width: min(216px, 60vw);
+  height: auto;
+  aspect-ratio: 1 / 1;
+}
+
+.homework-qr-fallback {
+  margin: 0;
+  padding: 0.75rem;
+  font-size: 0.82rem;
+  color: #1a1a1a;
+  text-align: center;
+}
+
+.homework-url-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.homework-url-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--raccoon-muted);
+}
+
+.homework-url-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-soft);
+  color: var(--raccoon-dark);
+  padding: 0.52rem 0.68rem;
+  font-size: 1rem;
+  line-height: 1.3;
+  user-select: text;
+  -webkit-user-select: text;
+  direction: ltr;
+  text-align: left;
+}
+
+.homework-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.homework-modal-actions > button {
+  flex: 1 1 130px;
+}
+
+.homework-start-body {
+  align-items: center;
+  text-align: center;
+}
+
+.homework-start-mascot {
+  width: 108px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.homework-start-mascot svg,
+.homework-start-mascot img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.homework-start-body .homework-summary-card {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* „Warum klingt das so?“ nach Fehlern & „Jetzt im Gehör trainieren“ (js/knowledge-bridge.js) */
+.why-sound-dialog {
+  max-width: 560px;
+}
+
+.why-sound-body {
+  gap: 0.75rem;
+}
+
+.why-sound-intro {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--raccoon-mid);
+}
+
+.why-sound-cards {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+@media (min-width: 560px) {
+  .why-sound-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.why-sound-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  overflow-wrap: break-word;
+}
+
+.why-sound-card.is-target {
+  background: var(--sage-soft);
+  border-color: var(--sage);
+}
+
+.why-sound-card.is-chosen {
+  background: var(--peach-soft);
+  border-color: var(--peach);
+}
+
+.why-sound-tag {
+  align-self: flex-start;
+  padding: 0.1rem 0.55rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.why-sound-card.is-target .why-sound-tag {
+  background: var(--sage);
+  color: var(--sage-strong);
+}
+
+.why-sound-card.is-chosen .why-sound-tag {
+  background: var(--peach);
+  color: var(--peach-strong);
+}
+
+.why-sound-title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--raccoon-dark);
+}
+
+.why-sound-char,
+.why-sound-meta {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  color: var(--raccoon-dark);
+}
+
+.why-sound-meta {
+  color: var(--raccoon-mid);
+  font-size: 0.8rem;
+}
+
+.why-sound-play {
+  margin-top: auto;
+  padding-top: 0.2rem;
+}
+
+.why-sound-play .btn-tool {
+  width: 100%;
+  justify-content: center;
+}
+
+.why-sound-diff {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--raccoon-dark);
+  text-align: center;
+}
+
+.why-sound-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.why-sound-actions > button {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.train-ear-cta {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+  background: var(--sage-soft);
+  border-color: var(--sage);
+}
+
+.train-ear-cta-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.train-ear-cta-text strong {
+  font-size: 0.95rem;
+  color: var(--raccoon-dark);
+}
+
+.train-ear-cta-text span {
+  font-size: 0.82rem;
+  color: var(--raccoon-mid);
+}
+
+.train-ear-cta-btn {
+  flex-shrink: 0;
+  width: auto;
+  padding-inline: 1.1rem;
+}
+
+.tool-train-bridge-wrap {
+  margin-top: 0.9rem;
+}
+
+/* Tagesrunde: Start- & Rückblick-Fenster (js/daily-round.js) */
+.daily-round-body {
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.daily-round-mascot {
+  width: 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.daily-round-mascot svg,
+.daily-round-mascot img {
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.daily-round-pane {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.daily-round-intro {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--raccoon-muted);
+  text-align: center;
+}
+
+.daily-round-length-group {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.daily-round-dialog.is-start-pane .daily-round-mascot {
+  display: none;
+}
+
+.daily-round-plan {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.daily-round-plan-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+}
+
+.daily-round-plan-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--lilac-soft);
+  border: 1px solid var(--lilac-strong);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.daily-round-plan-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.06rem;
+}
+
+.daily-round-plan-kind {
+  font-size: 0.63rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--raccoon-muted);
+}
+
+.daily-round-plan-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.daily-round-plan-sub,
+.daily-round-plan-focus {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--raccoon-muted);
+  overflow-wrap: anywhere;
+}
+
+.daily-round-plan-focus {
+  color: var(--status-warn-text);
+  font-weight: 700;
+}
+
+/* Knöpfe bleiben unten sichtbar, auch wenn der Plan in kleinen Fenstern scrollt */
+.daily-round-actions {
+  position: sticky;
+  bottom: -1.15rem;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.2rem -1.15rem -1.15rem;
+  padding: 0.6rem 1.15rem 1.15rem;
+  background-color: var(--bg-base);
+  border-top: 1px solid var(--border-soft);
+}
+
+.daily-round-actions .btn-primary-action {
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 46px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.daily-round-headline {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Gesamtstand „Auf Anhieb richtig: X von Y“ direkt unter der Überschrift (Fehler aus allen Teilen) */
+.daily-round-first-try {
+  margin: -0.35rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.daily-round-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.daily-round-notes li {
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  border: 1px solid var(--sage-strong);
+  font-size: 0.86rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.daily-round-week-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.daily-round-week {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  width: 100%;
+  max-width: 300px;
+}
+
+.daily-round-week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.daily-round-week-name {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.daily-round-week-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border-soft);
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.daily-round-week-dot.is-practiced {
+  background: var(--sage-strong);
+  border-color: var(--sage-strong);
+}
+
+.daily-round-week-dot.is-today {
+  box-shadow: 0 0 0 2px var(--surface-white), 0 0 0 4px var(--lilac-strong);
+}
+
+.daily-round-week-dot.is-future {
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.daily-round-week-goal {
+  margin: 0.25rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  text-align: center;
+}
+
+.daily-round-week-goal.is-reached {
+  color: var(--status-ok-text);
+  font-weight: 800;
+}
+
+.homework-start-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.homework-launch-btn {
+  width: 100%;
+}
+
+/* Hausaufgabe im Entdecker-Modus gesperrt (js/homework.js) */
+.homework-launch-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.homework-start-explorer-hint {
+  margin: 0;
+  padding: 0.58rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ==========================================
+   QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
+   ========================================== */
+@media (orientation: landscape) and (min-width: 600px) {
+  .app-shell {
+    max-width: 1120px;
+  }
+
+  /* Untere 4-Reiter-Leiste bleibt kompakt zentriert statt über 1120 px gestreckt */
+  .bottom-nav {
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  /* Startseite: Stimme & Chor + Produktion nebeneinander */
+  .home-extra-sections {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.72rem;
+    align-items: stretch;
+  }
+
+  .home-extra-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .home-extra-group .category-nav-list,
+  .home-extra-group .category-nav-card {
+    flex: 1 1 auto;
+  }
+
+  :root[data-explorer-mode="1"] .home-extra-sections {
+    grid-template-columns: 1fr;
+  }
+
+  /* Kategorie-Übungen: 3 Spalten */
+  .subpage-nodes-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Wissens-Hub & Fließtext lesefreundlich begrenzen */
+  .knowledge-detail-content,
+  #viewCategoryHelp > * {
+    max-width: 760px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  /* Konto, Prüfungs-Setup/-Auswertung, Tuner & Metronom sauber zentriert */
+  #viewSpace > *,
+  #viewExamSetup > *,
+  #viewExamResult > * {
+    max-width: 820px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  #viewTuner > *,
+  #viewMetronome > *,
+  #viewDrone > *,
+  #viewPianoGuide > *,
+  #viewTranspose > * {
+    max-width: 860px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  /* Übungen (#viewExercise) & Einsingen (#viewWarmup) auf Desktop & Tablet im Querformat:
+     Bewährtes, ruhiges 1-spaltiges Fokus-Pult (wie Portrait, aber großzügig auf 720 px verbreitert),
+     sodass der gewohnte Oben→Mitte→Unten-Fluss und volle Breite für Notensysteme & Klaviaturen
+     erhalten bleiben – ohne aufgeblasene Leerflächen. Das 2-Spalten-Layout greift gezielt erst auf
+     flachen Querformat-Smartphones (max-height: 540px). */
+  #viewExercise,
+  #viewWarmup {
+    max-width: 720px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  #viewExercise .central-stage {
+    max-width: 440px;
+  }
+
+  #viewWarmup .warmup-stage-card {
+    max-width: 480px;
+  }
+
+  #viewExercise .dock-bar,
+  #viewWarmup .dock-bar {
+    max-width: 520px;
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  /* Einstellungen im breiten Querformat: großzügigeres Modal & 2-spaltige Theme-Liste */
+  #settingsBackdrop .modal-dialog {
+    max-width: 640px;
+  }
+
+  /* Auf größeren Fenstern dürfen Antwortkacheln sanft etwas komfortabler sein */
+  @media (min-height: 680px) {
+    #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .degrees-grid .degree-btn {
+      min-height: 4.1rem;
+    }
+  }
+}
+
+/* Tablets & große Bildschirme im Hoch- oder Querformat (z. B. iPad 768×1024, 1024×768):
+   Größere Kacheln, Schrift und Bühne, solange genügend Platz da ist (fit-0). */
+@media (min-width: 720px) and (min-height: 760px) {
+  .app-shell {
+    max-width: 720px;
+  }
+
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .module-title {
+    font-size: 0.94rem;
+  }
+
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .bar-card {
+    min-height: 74px;
+    padding: 0.48rem 0.34rem;
+  }
+
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-sub {
+    font-size: 0.68rem;
+  }
+
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .input-prompt {
+    font-size: 0.92rem;
+  }
+
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .degrees-grid .degree-btn {
+    min-height: 4.5rem;
+    padding: 0.58rem 0.42rem;
+  }
+
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .degrees-grid .degree-roman {
+    font-size: 1.38rem;
+  }
+
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .degrees-grid .degree-label {
+    font-size: 0.78rem;
+  }
+
+  #viewExercise:not(.fit-1):not(.fit-2):not(.fit-3) .piano-keyboard {
+    height: 176px;
+  }
+}
+
+/* Breite Tablets & Desktops im Querformat (z. B. iPad 1024×768+, Laptop 1280×720+) */
+
+/* Startseite im Querformat (ab 600 px), auf Tablets & im Web (ab 720 px):
+   8 Kernkategorien als 2 farblich geschlossene 4er-Reihen –
+   oben: Intervalle, Melodien, Solfège (Pfirsich) + Notation (Flieder),
+   unten: Akkorde, Kadenzen, Tonleitern & Modi (Salbei) + Rhythmus (Flieder). */
+@media (orientation: landscape) and (min-width: 600px), (min-width: 720px) {
+  .category-grid-home {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.68rem;
+  }
+
+  .category-grid-home .category-nav-card[data-open-category="interval"] { order: 1; }
+  .category-grid-home .category-nav-card[data-open-category="melody"]   { order: 2; }
+  .category-grid-home .category-nav-card[data-open-category="solfege"]  { order: 3; }
+  .category-grid-home .category-nav-card[data-open-category="notation"] { order: 4; }
+  .category-grid-home .category-nav-card[data-open-category="chords"]   { order: 5; }
+  .category-grid-home .category-nav-card[data-open-category="cadence"]  { order: 6; }
+  .category-grid-home .category-nav-card[data-open-category="modes"]    { order: 7; }
+  .category-grid-home .category-nav-card[data-open-category="rhythm"]   { order: 8; }
+}
+
+@media (orientation: landscape) and (min-width: 600px) and (max-width: 759px) {
+  .category-grid-home .category-nav-card {
+    padding: 0.85rem;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 920px) {
+  .subpage-nodes-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .notation-knowledge-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Flache Querformat-Bildschirme (Smartphones im Querformat inkl. schmaler Formate ab 480 px Breite,
+   z. B. 568×320, 480×360, 667×375, 844×390, 932×430) sowie breite, flache Laptop-Fenster (z. B. 1280×600):
+   Übungen & Einsingen wechseln auf das kompakte 2-Spalten-Layout mit zentrierter Transportleiste (.dock-bar)
+   unten und Feedback-Karte in der linken Spalte unter der Bühne. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 540px),
+       (orientation: landscape) and (min-width: 1000px) and (max-height: 680px) {
+  .app-shell {
+    max-width: 1120px;
+  }
+
+  #viewExercise,
+  #viewWarmup {
+    max-width: none;
+  }
+
+  #viewExercise {
+    display: grid;
+    grid-template-columns: minmax(0, 44fr) minmax(0, 56fr);
+    grid-template-rows: auto auto auto minmax(0, 1fr) auto auto;
+    column-gap: 0.72rem;
+    row-gap: 0;
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  #viewExercise > #examStatusBar {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: 0.35rem;
+  }
+
+  #viewExercise > #examAbortConfirmBanner {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    margin-bottom: 0.35rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard {
+    grid-column: 1;
+    grid-row: 3;
+    align-self: start;
+    padding: 0.36rem 0.48rem;
+    margin-bottom: 0.26rem;
+    z-index: 6;
+  }
+
+  /* Kompaktes oberes Modul im flachen Querformat, damit die Bühne links Platz für Klaviatur/Griffbrett hat */
+  :where(#viewExercise) > #exerciseModuleCard .module-header {
+    margin-bottom: 0.24rem;
+    gap: 0.18rem 0.28rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .module-title {
+    font-size: 0.74rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .module-chip-btn,
+  :where(#viewExercise) > #exerciseModuleCard .module-badge {
+    font-size: 0.62rem;
+    padding: 0.11rem 0.38rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .bars-grid {
+    gap: 0.3rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .bar-card {
+    min-height: 36px;
+    padding: 0.2rem 0.3rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .bar-tag {
+    font-size: 0.56rem;
+    line-height: 1.05;
+    margin-bottom: 0.02rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .bar-roman {
+    font-size: 0.96rem;
+    line-height: 1.08;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .bar-label {
+    font-size: 0.58rem;
+    line-height: 1.08;
+    margin-top: 0.02rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .drone-mix-strip {
+    margin-top: 0.22rem;
+    padding: 0.22rem 0.38rem;
+    gap: 0.4rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .drone-mix-head {
+    font-size: 0.6rem;
+  }
+
+  :where(#viewExercise) > .stage-wrapper {
+    grid-column: 1;
+    grid-row: 4;
+    min-height: 0;
+    height: 100%;
+    padding: 1px 1px 3px;
+    box-sizing: border-box;
+    z-index: 1;
+  }
+
+  :where(#viewExercise) > .stage-wrapper .central-stage {
+    width: 100%;
+    max-width: 100%;
+    min-height: 0;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  /* Feedback-Karte im 2-Spalten-Layout: wandert per syncExerciseLandscapeDock() in die linke Spalte
+     unter die Bühne, sodass die Antwortkacheln rechts nie überlaufen. */
+  :where(#viewExercise) > #feedbackContainer {
+    grid-column: 1;
+    grid-row: 5;
+    align-self: end;
+    z-index: 2;
+  }
+
+  :where(#viewExercise) > #feedbackContainer:not(.hidden) {
+    margin-top: 0.26rem;
+    margin-bottom: 0;
+    padding: 0.3rem 0.48rem;
+  }
+
+  /* Linke Spalte ist nur ~200–420 px breit: Hörpaar, Hinweis und Werkzeuge bleiben gestapelt, aber flacher */
+  #viewExercise > #feedbackContainer:not(.hidden) {
+    padding: 0.3rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-content {
+    gap: 0.22rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-pair {
+    gap: 0.24rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-pair-btn {
+    min-height: 34px;
+    gap: 0.36rem;
+    padding: 0.14rem 0.44rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-pair-kicker {
+    font-size: 0.58rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-pair-label {
+    font-size: 0.72rem;
+  }
+
+  :where(#viewExercise) > #feedbackContainer .feedback-text {
+    font-size: 0.66rem;
+    line-height: 1.18;
+  }
+
+  /* > .feedback-content > hebt die Spezifität über die Clean-Regel weiter unten */
+  #viewExercise > #feedbackContainer > .feedback-content > .feedback-tools .btn-tool {
+    min-height: 24px;
+    padding: 0.1rem 0.44rem;
+    font-size: 0.66rem;
+  }
+
+  /* Notreserve fit-4: wie im Hochformat eine Zeile („▶ P5“ · „▶ ?“ · Bass · „Warum?“), nur flacher –
+     zwei Zeilen ließen der Bühne bei 667×300 keine 44 px. */
+  #viewExercise.fit-3.fit-4 > #feedbackContainer .feedback-pair-btn {
+    min-height: 24px;
+    padding-inline: 0.3rem;
+  }
+
+  #viewExercise.fit-3.fit-4 > #feedbackContainer > .feedback-content > .feedback-tools .btn-tool {
+    min-height: 24px;
+    padding-inline: 0.26rem;
+    font-size: 0.6rem;
+    white-space: normal;
+    line-height: 1.05;
+  }
+
+  /* Doppelsystem: Die mittlere Bühne entfällt im flachen Querformat ganz (sie bliebe neben dem hohen
+     Klaviersystem ohnehin nur ein Streifen). Das obere Modul mit dem Notensystem nutzt die ganze linke Spalte;
+     fitExerciseLayout() überspringt die Mindesthöhe der ausgeblendeten Bühne. */
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > .stage-wrapper {
+    display: none;
+  }
+
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard {
+    grid-row: 3 / 5;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    min-height: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+  }
+
+  /* Noten mit vielen Hilfslinien machen das Doppelsystem-SVG höher (größere viewBox). Damit es unten nicht
+     abgeschnitten wird, laufen Raster & Panel als schrumpfbare Flex-Spalten: Das SVG gibt Höhe ab und skaliert
+     sein Notenbild (preserveAspectRatio „meet“) in den verfügbaren Platz, statt über die Karte hinauszuragen. */
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard > .bars-grid,
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard .notation-staff-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 0 1 auto;
+    min-height: 0;
+  }
+
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard .notation-staff-panel > :not(svg) {
+    flex-shrink: 0;
+  }
+
+  #viewExercise:has(> #exerciseModuleCard .notation-staff-svg.is-grand-staff) > #exerciseModuleCard .notation-staff-svg.is-grand-staff {
+    flex: 0 1 auto;
+    min-height: 0;
+    max-height: 100%;
+  }
+
+  /* Schlüssel-Mix: Die Schlüssel-Pille über dem Einzelsystem kostet eine Zeile. In der Notreserve (fit-4) gibt
+     das System dafür etwas Höhe ab, damit die Bühne links ihre Mindesthöhe (64 px) behält (667×300). */
+  #viewExercise.fit-3.fit-4 .notation-staff-panel:has(> .notation-queue-strip) > .notation-staff-svg:not(.is-grand-staff) {
+    max-height: 60px;
+  }
+
+  #viewExercise.fit-3.fit-4 .notation-staff-panel > .notation-queue-strip {
+    padding-block: 0;
+  }
+
+  /* „… treffen“ (Nachsingen): Die Bühne mit der Singspur bekommt die volle Höhe der linken Spalte,
+     das obere Modul rückt rechts über das Mikrofon-Feld (dort war ohnehin Leerraum). So bleibt die
+     Singspur auch auf flachen Phones (Safari mit Leisten) groß genug zum Mitverfolgen. */
+  #viewExercise:has(> .stage-wrapper .central-stage.is-sing-match) > #exerciseModuleCard {
+    grid-column: 2;
+    grid-row: 3;
+    margin-bottom: 0.36rem;
+  }
+
+  #viewExercise:has(> .stage-wrapper .central-stage.is-sing-match) > .stage-wrapper {
+    grid-row: 3 / 5;
+  }
+
+  /* Im flachen Querformat sitzt die Singspur-Bühne direkt am oberen Rand: Sticker sauber innen in der Ecke */
+  #viewExercise #centralStageCard.is-sing-match {
+    overflow: hidden;
+  }
+
+  #viewExercise #centralStageCard.is-sing-match > .stage-mascot {
+    --stage-sticker-edge-w: 1.6px;
+    --stage-sticker-shadow-y: 1.8px;
+    --stage-sticker-shadow-blur: 2.4px;
+    width: 48px;
+    height: 48px;
+    top: 0.24rem;
+    inset-inline-start: 0.34rem;
+  }
+
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-sub,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-main,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-desc,
+  :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided .coach-box.is-guided {
+    padding-inline-start: 3.1rem;
+  }
+
+  @container exstage (max-height: 152px) {
+    #viewExercise #centralStageCard.is-sing-match > .stage-mascot {
+      --stage-sticker-edge-w: 1.4px;
+      width: 38px;
+      height: 38px;
+      top: 0.18rem;
+      inset-inline-start: 0.28rem;
+    }
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-main,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-desc,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided .coach-box.is-guided {
+      padding-inline-start: 2.45rem;
+    }
+  }
+
+  @container exstage (max-height: 112px) {
+    #viewExercise #centralStageCard.is-sing-match > .stage-mascot {
+      display: none;
+    }
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-main,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match .stage-desc,
+    :root:not([data-stage-sticker="off"]) #viewExercise #centralStageCard.is-sing-match.has-tutorial-coach.is-coach-guided .coach-box.is-guided {
+      padding-inline-start: 0;
+    }
+  }
+
+  #viewExercise:has(> .stage-wrapper .central-stage.is-sing-match) > .bottom-dock {
+    grid-row: 4 / 6;
+  }
+
+  /* Sehr flach: Ausgangston & Ziel stehen schon groß auf der Bühne (Hauptzeile + Singspur) */
+  #viewExercise.fit-3:has(> .stage-wrapper .central-stage.is-sing-match) > #exerciseModuleCard .bars-grid {
+    display: none;
+  }
+
+  /* Wenn Lauschebär im Querformat rechts im Eingabemodul sitzt, nutzt die linke Bühne die volle Breite */
+  :where(#viewExercise) > .stage-wrapper .central-stage.has-detached-mascot .stage-sub {
+    padding-inline: 2.15rem;
+  }
+
+  :where(#viewExercise) > .stage-wrapper .central-stage.has-detached-mascot .stage-main,
+  :where(#viewExercise) > .stage-wrapper .central-stage.has-detached-mascot .stage-desc {
+    padding-inline: 0.35rem;
+  }
+
+  :where(#viewExercise) > .stage-wrapper .central-stage.has-interval-visual .stage-interval-visual {
+    max-width: 100%;
+  }
+
+  /* Lauschebär im Querformat ruhig links in der Referenzleiste des rechten Eingabemoduls */
+  #viewExercise .tonic-ref-row:has(.stage-mascot.is-landscape-docked) {
+    position: relative;
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    align-items: center;
+    padding-inline: 52px;
+    box-sizing: border-box;
+  }
+
+  #viewExercise .tonic-ref-row .stage-mascot.is-landscape-docked {
+    --stage-sticker-edge-w: 1.6px;
+    --stage-sticker-shadow-y: 1.8px;
+    --stage-sticker-shadow-blur: 2.4px;
+    position: absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    margin-block: auto;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    pointer-events: none;
+  }
+
+  :where(#viewExercise) > .bottom-dock > #feedbackContainer {
+    flex-shrink: 0;
+  }
+
+  :where(#viewExercise) > .bottom-dock > #feedbackContainer:not(.hidden) {
+    margin-bottom: 0;
+  }
+
+  #viewExercise > .bottom-dock > #feedbackContainer {
+    padding: 0.34rem;
+  }
+
+  :where(#viewExercise) > .bottom-dock > #feedbackContainer .feedback-pair-btn {
+    min-height: 36px;
+  }
+
+  :where(#viewExercise) > .bottom-dock > #feedbackContainer .feedback-content {
+    gap: 0.28rem;
+  }
+
+  :where(#viewExercise) > .bottom-dock > #feedbackContainer .feedback-text {
+    font-size: 0.7rem;
+    line-height: 1.2;
+  }
+
+  :where(#viewExercise) > .bottom-dock > #feedbackContainer .feedback-tools .btn-tool {
+    padding: 0.26rem 0.52rem;
+    font-size: 0.69rem;
+  }
+
+  /* Im Querformat hat das rechte Eingabemodul volle Höhe für sich allein:
+     die Notenlesen-Klaviatur nutzt den freien Raum statt unter .fit-*-Stufen der linken Spalte zu schrumpfen */
+  #viewExercise > .bottom-dock .solfege-keyboard-wrap.is-notation:not(.hidden) {
+    flex: 1 1 0;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.14rem 0 0.08rem;
+  }
+
+  #viewExercise > .bottom-dock .solfege-keyboard-wrap.is-notation:not(.hidden) .piano-keyboard {
+    height: 100%;
+    min-height: 112px;
+    max-height: 220px;
+  }
+
+  :where(#viewExercise) > .bottom-dock .degrees-grid.grid-intervals .degree-btn.has-interval-help {
+    min-height: 46px;
+    padding: 0.24rem 0.16rem;
+  }
+
+  :where(#viewExercise.fit-1) > .bottom-dock .degrees-grid.grid-intervals .degree-btn.has-interval-help,
+  :where(#viewExercise.fit-2) > .bottom-dock .degrees-grid.grid-intervals .degree-btn.has-interval-help {
+    min-height: 38px;
+    padding: 0.18rem 0.14rem;
+  }
+
+  :where(#viewExercise.fit-3) > .bottom-dock .degrees-grid.grid-intervals .degree-btn.has-interval-help {
+    min-height: 0;
+    padding: 0.12rem 0.1rem;
+  }
+
+  :where(#viewExercise.fit-3) > .bottom-dock .degrees-grid.grid-intervals .degree-btn.has-interval-help .degree-roman {
+    font-size: 0.88rem;
+    line-height: 1.05;
+  }
+
+  :where(#viewExercise.fit-3) > .bottom-dock .degrees-grid.grid-intervals .degree-btn.has-interval-help .degree-label {
+    font-size: 0.58rem;
+    margin-top: 0;
+  }
+
+  :where(#viewExercise.fit-3) > .bottom-dock .degrees-grid.grid-intervals .degree-btn.has-interval-help .degree-distance-sub {
+    font-size: 0.54rem;
+    line-height: 1.05;
+    margin-top: 0;
+  }
+
+  /* Ohne :where(), sonst schlägt die Grundregel `#viewExercise .tonic-ref-row…` (46 px) diese Verdichtung */
+  #viewExercise.fit-3 > .bottom-dock .tonic-ref-row:has(.stage-mascot.is-landscape-docked) {
+    min-height: 34px;
+  }
+
+  #viewExercise.fit-3 > .bottom-dock .tonic-ref-row .stage-mascot.is-landscape-docked {
+    --stage-sticker-edge-w: 1.4px;
+    width: 34px;
+    height: 34px;
+  }
+
+  :where(#viewExercise) > .bottom-dock .degree-distance-sub {
+    font-size: 0.61rem;
+    margin-top: 0.02rem;
+  }
+
+  :where(#viewExercise) > .bottom-dock .degree-distance-bar {
+    height: 3px;
+    margin-top: 0.12rem;
+  }
+
+  #viewExercise > .dock-bar {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    width: 100%;
+    max-width: 520px;
+    justify-self: center;
+    margin-top: 0.36rem;
+    z-index: 2;
+  }
+
+  :where(#viewExercise) > .bottom-dock {
+    grid-column: 2;
+    grid-row: 3 / 6;
+    min-height: 0;
+    height: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    gap: 0.38rem;
+    padding: 0.56rem 0.65rem;
+    background-color: var(--surface-white);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  #viewExercise > .bottom-dock > #feedbackContainer:not(.hidden) {
+    margin-bottom: 0;
+  }
+
+  #viewExercise > .bottom-dock > #examPostAnswerBar:not(.hidden) {
+    margin-top: auto;
+  }
+
+  /* Einsing-Helfer im flachen Querformat: links ein kompaktes Steuerpult (Kopfkarte → Klaviatur &
+     Halbton-Knöpfe → Transportleiste), rechts die Bühne über die volle Höhe. Die Klaviatur nimmt nur
+     den Restplatz der linken Spalte, die Bühne verdichtet sich per Container-Query (exstage). */
+  #viewWarmup {
+    display: grid;
+    grid-template-columns: minmax(0, 52fr) minmax(0, 48fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 0 0.72rem;
+    align-items: stretch;
+    padding-bottom: 0;
+  }
+
+  #viewWarmup > .warmup-header-card {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+    margin-bottom: 0.34rem;
+    padding: 0.42rem 0.56rem;
+    gap: 0.3rem;
+    z-index: 6;
+  }
+
+  #viewWarmup > .warmup-header-card .module-header-left {
+    gap: 0.26rem 0.4rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-title {
+    font-size: 0.76rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-controls {
+    gap: 0.26rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-chip-btn,
+  #viewWarmup > .warmup-header-card .module-badge {
+    font-size: 0.62rem;
+    padding: 0.12rem 0.42rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-popover {
+    padding: 0.3rem 0.46rem;
+    gap: 0.26rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-popover .popover-label {
+    font-size: 0.64rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-popover .popover-pills-row {
+    gap: 0.24rem;
+  }
+
+  #viewWarmup > .warmup-header-card .module-inline-popover .popover-pill-btn {
+    font-size: 0.66rem;
+    padding: 0.18rem 0.5rem;
+  }
+
+  #viewWarmup > .warmup-header-card .warmup-phase-pills {
+    gap: 0.22rem;
+  }
+
+  #viewWarmup > .warmup-header-card .warmup-phase-pill {
+    font-size: 0.6rem;
+    padding: 0.14rem 0.18rem;
+    border-radius: var(--radius-sm);
+  }
+
+  #viewWarmup > .warmup-header-card .warmup-progress-track {
+    height: 5px;
+  }
+
+  #viewWarmup > .warmup-header-card .warmup-step-counter {
+    font-size: 0.62rem;
+  }
+
+  #viewWarmup > .warmup-bottom-dock {
+    grid-column: 1;
+    grid-row: 2;
+    min-height: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: safe center;
+    gap: 0.3rem;
+  }
+
+  #viewWarmup > .warmup-bottom-dock .warmup-keyboard-wrap:not(.hidden) {
+    flex: 1 1 0;
+    min-height: 28px;
+    max-height: 104px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #viewWarmup > .warmup-bottom-dock .warmup-kb {
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+  }
+
+  #viewWarmup > .warmup-bottom-dock .warmup-manual-row {
+    flex-shrink: 0;
+    gap: 0.3rem;
+  }
+
+  /* Solange ein Auswahl-Popover (Stimmlage, Klang, Tempo) offen ist, braucht die Kopfkarte den Platz */
+  #viewWarmup:has(> .warmup-header-card > .module-inline-popover:not(.hidden)) > .warmup-bottom-dock .warmup-manual-row {
+    display: none;
+  }
+
+  #viewWarmup > .warmup-bottom-dock .warmup-shift-btn,
+  #viewWarmup > .warmup-bottom-dock .warmup-replay-btn {
+    padding: 0.2rem 0.56rem;
+    font-size: 0.68rem;
+  }
+
+  #viewWarmup > .warmup-stage-wrapper {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    min-height: 0;
+    height: 100%;
+    padding: 0;
+  }
+
+  #viewWarmup > .warmup-stage-wrapper .warmup-stage-card {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    padding: 0.56rem 0.8rem;
+    gap: 0.26rem;
+    overflow: hidden;
+  }
+
+  /* Im flachen Querformat füllt die Sing-Bühne die rechte Spalte bis oben: Sticker sauber innen in der Ecke */
+  #viewWarmup #warmupStageCard > .stage-mascot {
+    --stage-sticker-edge-w: 1.7px;
+    --stage-sticker-shadow-y: 2px;
+    --stage-sticker-shadow-blur: 2.6px;
+    width: 56px;
+    height: 56px;
+    top: 0.32rem;
+    inset-inline-start: 0.4rem;
+  }
+
+  :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+  :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
+    padding-inline: 3.7rem;
+  }
+
+  #viewWarmup > .dock-bar {
+    grid-column: 1;
+    grid-row: 3;
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
+    margin-top: 0.34rem;
+    z-index: 2;
+  }
+
+  /* Bühne verdichten, wenn die Höhe knapp wird: Atemkreis per zoom (die Größen-Animation bleibt
+     unverändert), Antipp-Hinweis der Atem-Legende und Maskottchen zuerst, dann Text kürzen. */
+  @container exstage (max-height: 300px) {
+    #viewWarmup .warmup-stage-card {
+      gap: 0.18rem;
+    }
+    #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.8;
+    }
+    #viewWarmup .warmup-breath-legend-hint {
+      display: none;
+    }
+    #viewWarmup .warmup-breath-legend-chip {
+      font-size: 0.64rem;
+      padding: 0.12rem 0.38rem;
+    }
+    #viewWarmup .warmup-siren-svg {
+      max-height: 54px;
+    }
+    #viewWarmup #warmupStageCard > .stage-mascot {
+      --stage-sticker-edge-w: 1.5px;
+      --stage-sticker-shadow-y: 1.8px;
+      --stage-sticker-shadow-blur: 2.2px;
+      width: 44px;
+      height: 44px;
+      top: 0.24rem;
+      inset-inline-start: 0.34rem;
+    }
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
+      padding-inline: 3rem;
+    }
+    #viewWarmup .warmup-step-title {
+      font-size: 0.86rem;
+    }
+    #viewWarmup .warmup-syllable-main {
+      font-size: 1.18rem;
+    }
+    #viewWarmup .warmup-pattern-degrees,
+    #viewWarmup .warmup-key-pill {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.46rem;
+    }
+    #viewWarmup .warmup-stage-hint {
+      font-size: 0.68rem;
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  /* Ohne Container Queries (Safari 15.4–15.x): wie @container exstage (max-height: 300px). #viewWarmup hat keine
+     .fit-Stufen; die Bühne ist hier etwa Fensterhöhe − 95 px, daher dieselbe Grenze über die Fensterhöhe. */
+  @media (max-height: 395px) {
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-card {
+      gap: 0.18rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.8;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-legend-hint {
+      display: none;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-legend-chip {
+      font-size: 0.64rem;
+      padding: 0.12rem 0.38rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-siren-svg {
+      max-height: 54px;
+    }
+    :where(:root.no-container-queries) #viewWarmup #warmupStageCard > .stage-mascot {
+      --stage-sticker-edge-w: 1.5px;
+      --stage-sticker-shadow-y: 1.8px;
+      --stage-sticker-shadow-blur: 2.2px;
+      width: 44px;
+      height: 44px;
+      top: 0.24rem;
+      inset-inline-start: 0.34rem;
+    }
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .stage-sub,
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title {
+      padding-inline: 3rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-step-title {
+      font-size: 0.86rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-syllable-main {
+      font-size: 1.18rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-pattern-degrees,
+    :where(:root.no-container-queries) #viewWarmup .warmup-key-pill {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.46rem;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-hint {
+      font-size: 0.68rem;
+      line-height: 1.22;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  }
+
+  @container exstage (max-height: 236px) {
+    #viewWarmup #warmupStageCard > .stage-mascot,
+    #viewWarmup .warmup-stage-card .stage-sub {
+      display: none;
+    }
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title,
+    :root:not([data-stage-sticker="off"]) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-syllable-main {
+      padding-inline: 0;
+    }
+    #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.66;
+    }
+    #viewWarmup .warmup-siren-svg {
+      max-height: 44px;
+    }
+    #viewWarmup .warmup-stage-hint {
+      -webkit-line-clamp: 2;
+    }
+  }
+
+  /* Ohne Container Queries (Safari 15.4–15.x): wie @container exstage (max-height: 236px). #viewWarmup hat keine
+     .fit-Stufen; die Bühne ist hier etwa Fensterhöhe − 95 px, daher dieselbe Grenze über die Fensterhöhe. */
+  @media (max-height: 331px) {
+    :where(:root.no-container-queries) #viewWarmup #warmupStageCard > .stage-mascot,
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-card .stage-sub {
+      display: none;
+    }
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-step-title,
+    :root:not([data-stage-sticker="off"]):where(.no-container-queries) #viewWarmup #warmupStageCard:not(.is-breath-step):not(.is-siren-step) .warmup-syllable-main {
+      padding-inline: 0;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-breath-orb-wrap {
+      zoom: 0.66;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-siren-svg {
+      max-height: 44px;
+    }
+    :where(:root.no-container-queries) #viewWarmup .warmup-stage-hint {
+      -webkit-line-clamp: 2;
+    }
+  }
+}
+
+/* Flache Smartphones im Querformat (z. B. 667×375, 844×390, Safari mit Leisten ~320–480 px Höhe) */
+@media (orientation: landscape) and (max-height: 500px) {
+  .app-shell {
+    padding-top: calc(0.28rem + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
+    padding-bottom: calc(0.28rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+    padding-right: calc(0.85rem + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)));
+    padding-left: calc(0.85rem + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
+  }
+
+  .top-bar {
+    margin-bottom: 0.28rem;
+  }
+
+  .back-btn,
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+
+  .bottom-nav {
+    margin-top: 0.22rem;
+    padding: 0.2rem 0.45rem;
+  }
+
+  #viewExercise {
+    column-gap: 0.62rem;
+  }
+
+  /* Einsing-Helfer: Steuer-Pult braucht auf flachen Phones mehr Breite (Chips, Klaviatur, Abspielen) */
+  #viewWarmup {
+    grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
+    column-gap: 0.62rem;
+  }
+
+  #viewWarmup > .warmup-header-card {
+    margin-bottom: 0.3rem;
+  }
+
+  #viewWarmup > .warmup-bottom-dock {
+    gap: 0.28rem;
+  }
+
+  :where(#viewExercise) > #examStatusBar,
+  :where(#viewExercise) > #examAbortConfirmBanner,
+  :where(#viewExercise) > #exerciseModuleCard {
+    margin-bottom: 0.3rem;
+  }
+
+  :where(#viewExercise) > .module-card {
+    padding: 0.46rem 0.56rem;
+  }
+
+  #viewExercise > .dock-bar,
+  #viewWarmup > .dock-bar {
+    margin-top: 0.28rem;
+  }
+
+  :where(#viewExercise) > .bottom-dock {
+    gap: 0.28rem;
+    padding: 0.5rem 0.6rem;
+  }
+
+  .modal-dialog {
+    max-height: 100%;
+  }
+
+  .modal-header {
+    padding: 0.65rem 0.95rem;
+  }
+
+  .homework-qr-svg {
+    width: min(168px, 42vh);
+  }
+
+  .ex-tutorial-card:not(.is-lens-mode) {
+    max-height: calc(100% - 0.8rem);
+    overflow-y: auto;
+    padding: 0.56rem 0.76rem;
+    gap: 0.36rem;
+  }
+
+  .welcome-onboarding {
+    padding-top: calc(0.65rem + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
+    padding-bottom: calc(0.65rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  }
+
+  .welcome-shell {
+    gap: 0.55rem;
+  }
+
+  /* Startseite im flachen Querformat: kompaktes Zitat & Weiterüben-Zeile für 2 Kartenreihen */
+  #viewHome .hero-card {
+    gap: 0.4rem;
+  }
+
+  #viewHome .hero-top {
+    align-items: flex-end;
+    gap: 0.4rem;
+    margin-top: 0;
+  }
+
+  #viewHome .hero-mascot-btn {
+    width: 54px;
+  }
+
+  #viewHome .hero-mascot-btn::after {
+    width: 40px;
+    height: 7px;
+  }
+
+  #viewHome .hero-mascot-avatar,
+  #viewHome .hero-mascot-avatar svg {
+    width: 54px;
+    height: 54px;
+  }
+
+  #viewHome .hero-bubble {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.16rem 0.5rem;
+    padding: 0.36rem 0.6rem;
+    border-radius: var(--radius-lg);
+  }
+
+  #viewHome .hero-bubble::before {
+    bottom: 12px;
+    width: 10px;
+    height: 10px;
+    inset-inline-start: -4px;
+  }
+
+  #viewHome .hero-quote-text {
+    font-size: 0.76rem;
+    line-height: 1.24;
+    flex: 1 1 200px;
+  }
+
+  #viewHome .hero-bubble-footer {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  #viewHome .section-heading-row {
+    margin: 0.15rem 0 0.05rem;
+  }
+
+  #viewHome .category-nav-card {
+    padding: 0.46rem 0.62rem;
+  }
+
+  #viewHome .category-grid-home .category-nav-card:not(.category-grid-wide) .cat-focus-dot {
+    top: 0.46rem;
+    inset-inline-end: 0.56rem;
+  }
+
+  #viewHome .home-continue-row {
+    min-height: 44px;
+    padding: 0.32rem 0.38rem 0.32rem 0.65rem;
+  }
+
+  #viewHome .home-continue-sub {
+    -webkit-line-clamp: 1;
+  }
+
+  #viewHome .home-continue-pill {
+    padding: 0.38rem 0.75rem;
+  }
+
+  #viewHome .home-tricky-row {
+    min-height: 40px;
+    padding: 0.26rem 0.38rem 0.26rem 0.65rem;
+  }
+
+  #viewHome .home-daily-row {
+    min-height: 44px;
+    padding: 0.3rem 0.38rem 0.3rem 0.5rem;
+  }
+
+  #viewHome .home-daily-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  #viewHome .home-daily-sub {
+    -webkit-line-clamp: 1;
+  }
+
+  #viewHome .home-path-row {
+    min-height: 44px;
+    padding: 0.3rem 0.38rem 0.3rem 0.5rem;
+  }
+
+  #viewHome .home-path-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  #viewHome .home-path-sub {
+    -webkit-line-clamp: 1;
+  }
+
+  #viewHome .home-quick-mix-row {
+    min-height: 46px;
+    padding: 0.38rem 0.7rem;
+    gap: 0.58rem;
+  }
+
+  #viewHome .home-quick-mix-row .account-row-tile {
+    width: 32px;
+    height: 32px;
+  }
+
+  .daily-round-mascot {
+    display: none;
+  }
+
+  .daily-round-actions {
+    flex-direction: row;
+    padding-top: 0.45rem;
+    padding-bottom: 0.8rem;
+  }
+
+  .daily-round-actions > *,
+  .daily-round-actions .btn-primary-action {
+    flex: 1 1 0;
+    min-height: 42px;
+  }
+}
+
+/* Onboarding im Querformat: 2-Spalten-Karten & fest verankerte Weiter-Leiste */
+@media (orientation: landscape) and (min-width: 560px) and (max-height: 540px) {
+  .welcome-shell {
+    max-width: 780px;
+  }
+
+  .splash-mascot-stage.welcome-lang-stage,
+  .splash-mascot-stage.welcome-greet-stage {
+    --splash-mascot-size: 84px;
+    --splash-mascot-size: clamp(72px, 26svh, 110px);
+    margin-bottom: 0.2rem;
+  }
+
+  .welcome-step-title {
+    font-size: 1.08rem;
+  }
+
+  .welcome-step-sub {
+    margin-bottom: 0.55rem;
+    max-width: 60ch;
+  }
+
+  .welcome-lang-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.42rem;
+  }
+
+  #welcomeStepFocus .welcome-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+    padding: 0.68rem;
+  }
+
+  #welcomeStepFocus .welcome-path-wrap {
+    grid-column: 1 / -1;
+    margin-top: 0.3rem;
+  }
+
+  #welcomeStepFocus .welcome-focus-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.42rem;
+  }
+
+  .welcome-beginner-panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.48rem;
+    padding: 0.68rem;
+  }
+
+  .welcome-beginner-preset-btn {
+    grid-column: 1 / -1;
+  }
+
+  .welcome-nav-row {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    background: var(--bg-base);
+    padding: 0.42rem 0 0.12rem;
+    margin-top: 0.55rem;
+  }
+}
+
+/* Breite, flache Laptop-Fenster (z. B. 1280×600): komfortables 2-Spalten-Studio-Layout */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 541px) and (max-height: 680px) {
+  #viewExercise {
+    grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+    column-gap: 1.05rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard {
+    padding: 0.62rem 0.78rem;
+    margin-bottom: 0.45rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .module-title {
+    font-size: 0.88rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard .bar-card {
+    min-height: 54px;
+    padding: 0.34rem 0.4rem;
+  }
+
+  :where(#viewExercise) > .bottom-dock {
+    padding: 0.78rem 0.92rem;
+    gap: 0.48rem;
+  }
+
+  #viewExercise > .dock-bar {
+    max-width: 560px;
+    margin-top: 0.48rem;
+  }
+}
+
+/* Schmales Querformat (480–599 px Breite, z. B. iPhone SE 1. Gen. 568×320, 480×360, kleine Fenster) */
+@media (orientation: landscape) and (min-width: 480px) and (max-width: 599px) and (max-height: 540px) {
+  .app-shell {
+    padding-right: calc(0.5rem + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)));
+    padding-left: calc(0.5rem + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
+  }
+
+  #viewExercise {
+    grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+    column-gap: 0.42rem;
+  }
+
+  :where(#viewExercise) > #exerciseModuleCard {
+    padding: 0.28rem 0.38rem;
+    margin-bottom: 0.2rem;
+  }
+
+  :where(#viewExercise) > .bottom-dock {
+    padding: 0.34rem 0.42rem;
+    gap: 0.22rem;
+  }
+
+  #viewExercise .input-prompt {
+    font-size: 0.64rem;
+    min-width: 0;
+  }
+
+  #viewExercise .answer-sound-btn,
+  #viewExercise .exercise-demo-btn,
+  #viewExercise .listen-only-btn {
+    padding: 0.16rem 0.36rem;
+    font-size: 0.6rem;
+    gap: 0.18rem;
+  }
+
+  #viewWarmup {
+    grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+    column-gap: 0.44rem;
+  }
+}
+
+/* Sehr schmal & flach (Android-Splitscreen < 480 px Breite, z. B. 411×380):
+   Einspaltige Notreserve, damit Übungen nie scrollen. */
+@media (orientation: landscape) and (max-width: 479px) and (max-height: 440px) {
+  .app-shell {
+    padding-top: calc(0.2rem + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
+    padding-bottom: calc(0.2rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+    padding-right: calc(0.45rem + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)));
+    padding-left: calc(0.45rem + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
+  }
+
+  .top-bar {
+    margin-bottom: 0.18rem;
+  }
+
+  #viewExercise.fit-3.fit-4 > .stage-wrapper {
+    display: none;
+  }
+
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard {
+    padding: 0.24rem 0.38rem;
+    margin-bottom: 0.18rem;
+  }
+
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .module-header {
+    margin-bottom: 0.14rem;
+  }
+
+  #viewExercise.fit-3.fit-4 > #exerciseModuleCard .bar-card {
+    min-height: 26px;
+    padding: 0.08rem 0.14rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .bottom-dock {
+    gap: 0.16rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .degrees-grid {
+    gap: 0.2rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .degree-btn {
+    min-height: 30px;
+    padding: 0.08rem 0.1rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .piano-keyboard,
+  #viewExercise.fit-3.fit-4 .solfege-keyboard-wrap.is-notation .piano-keyboard {
+    height: 62px;
+  }
+
+  #viewExercise.fit-3.fit-4 .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+    height: 54px;
+  }
+
+  #viewExercise.fit-3.fit-4 .notation-staff-panel,
+  #viewExercise.fit-3.fit-4 .melody-staff-panel {
+    padding: 0.14rem 0.24rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .notation-staff-svg {
+    max-height: 58px;
+  }
+
+  #viewExercise.fit-3.fit-4 .notation-staff-svg.is-grand-staff {
+    max-height: 80px;
+  }
+
+  #viewExercise.fit-3.fit-4 .melody-staff-svg {
+    max-height: 56px;
+  }
+
+  #viewExercise.fit-3.fit-4 .midi-pad-card {
+    padding: 0.2rem 0.4rem;
+    gap: 0.14rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .midi-pad-body {
+    gap: 0.14rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .midi-pad-conn {
+    font-size: 0.68rem;
+    padding: 0.1rem 0.38rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .midi-pad-pill {
+    padding: 0.14rem 0.4rem;
+    font-size: 0.72rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .midi-pad-btn {
+    padding: 0.14rem 0.4rem !important;
+    min-height: 24px;
+    font-size: 0.68rem !important;
+  }
+
+  #viewExercise.fit-3.fit-4 .dock-action-btn,
+  #viewExercise.fit-3.fit-4 .dock-icon-btn {
+    height: 36px;
+    min-height: 36px;
+  }
+}
+
+/* ==========================================
+   ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
+   ========================================== */
+:root[data-explorer-mode="1"] [data-explorer-hide="1"] {
+  display: none !important;
+}
+
+.welcome-explorer-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.46rem;
+  padding: 0.78rem 0.84rem;
+  border-radius: var(--radius-md);
+  background-color: var(--peach-soft);
+  border: 1px solid var(--peach-strong);
+}
+
+.home-explorer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--peach-strong);
+  background-color: var(--peach-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .home-explorer-badge:hover {
+    background-color: var(--peach);
+  }
+}
+
+/* Eltern-PIN Unter-Ansicht „CLEAN“ (#explorerPinSettingsBox im Einstellungs-Fenster) */
+#settingsBackdrop .explorer-pin-status-tile .explorer-pin-ico-locked {
+  display: none;
+}
+
+#settingsBackdrop .explorer-pin-status-row.is-locked .explorer-pin-ico-unlocked {
+  display: none;
+}
+
+#settingsBackdrop .explorer-pin-status-row.is-locked .explorer-pin-ico-locked {
+  display: block;
+}
+
+#settingsBackdrop .explorer-pin-status-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.62rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+#settingsBackdrop .explorer-pin-status-pill.is-locked {
+  background: var(--sage-soft);
+  color: var(--status-ok-text);
+}
+
+#settingsBackdrop .explorer-pin-btn-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+#settingsBackdrop .explorer-pin-btn-row .explorer-pin-primary-btn,
+#settingsBackdrop .explorer-pin-btn-row .explorer-pin-danger-btn {
+  flex: none;
+  width: 100%;
+  min-height: 46px;
+  padding: 0.62rem 1rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease, opacity 0.14s ease;
+}
+
+#settingsBackdrop .explorer-pin-btn-row .explorer-pin-primary-btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  font-weight: 800;
+}
+
+#settingsBackdrop .explorer-pin-btn-row .explorer-pin-danger-btn {
+  background: var(--surface-white);
+  color: var(--status-err-text);
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+
+#settingsBackdrop .explorer-pin-btn-row .explorer-pin-danger-btn.hidden {
+  display: none;
+}
+
+@media (hover: hover) {
+  #settingsBackdrop .explorer-pin-btn-row .explorer-pin-primary-btn:hover {
+    opacity: 0.92;
+  }
+
+  #settingsBackdrop .explorer-pin-btn-row .explorer-pin-danger-btn:hover {
+    background: var(--surface-warm);
+    background: color-mix(in srgb, var(--surface-white) 90%, var(--status-err) 10%);
+  }
+}
+
+#settingsBackdrop .explorer-pin-btn-row .explorer-pin-primary-btn:active {
+  transform: scale(0.985);
+  box-shadow: none;
+}
+
+#settingsBackdrop .explorer-pin-btn-row .explorer-pin-danger-btn:active {
+  transform: scale(0.985);
+  box-shadow: var(--shadow-card);
+}
+
+#settingsBackdrop .explorer-pin-btn-row .explorer-pin-primary-btn:focus-visible,
+#settingsBackdrop .explorer-pin-btn-row .explorer-pin-danger-btn:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+.explorer-exam-banner {
+  background-color: var(--sage-soft);
+  border-color: var(--sage-strong);
+}
+
+/* Eltern-PIN-Modal „CLEAN“ (#explorerPinBackdrop): angeglichen an Einstellungen, Mixer & Konto-Blatt */
+.explorer-pin-dialog {
+  max-width: 420px;
+}
+
+#explorerPinBackdrop .explorer-pin-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  background: var(--surface-white);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+#explorerPinBackdrop .explorer-pin-header h3 {
+  font-size: 1.12rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--raccoon-dark);
+  margin: 0;
+}
+
+#explorerPinBackdrop .explorer-pin-close-btn {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+
+#explorerPinBackdrop .explorer-pin-close-btn svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+}
+
+#explorerPinBackdrop .explorer-pin-body {
+  padding: 1rem 1rem 1.25rem;
+  background: var(--bg-base);
+  gap: 0.9rem;
+}
+
+#explorerPinBackdrop .explorer-pin-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+#explorerPinBackdrop .explorer-pin-hero-tile {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  display: grid;
+  place-items: center;
+}
+
+#explorerPinBackdrop .explorer-pin-hero-tile svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+.explorer-pin-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.44;
+  color: var(--raccoon-mid);
+}
+
+.explorer-pin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+#explorerPinBackdrop .explorer-pin-card {
+  background: var(--surface-white);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.explorer-pin-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  padding: 0.9rem 1rem;
+}
+
+.explorer-pin-field.hidden {
+  display: none;
+}
+
+#explorerPinBackdrop .explorer-pin-card > :not(.hidden) ~ :not(.hidden) {
+  border-top: 1px solid var(--border-soft);
+}
+
+#explorerPinBackdrop .explorer-pin-card .account-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--raccoon-dark);
+}
+
+.explorer-pin-input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 50px;
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-warm);
+  color: var(--raccoon-dark);
+  padding-block: 0.56rem;
+  padding-inline-start: calc(0.75rem + 0.45em);
+  padding-inline-end: 0.75rem;
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.45em;
+  text-align: center;
+  direction: ltr;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.explorer-pin-input::placeholder {
+  color: var(--raccoon-muted);
+  opacity: 1;
+}
+
+.explorer-pin-input:focus {
+  outline: none;
+  background-color: var(--surface-white);
+  border-color: var(--sage-strong);
+  box-shadow: 0 0 0 3px var(--sage-soft);
+}
+
+.explorer-pin-input.has-error,
+.explorer-pin-input.has-error:focus {
+  border-color: var(--status-err-text);
+  box-shadow: 0 0 0 3px rgba(217, 107, 107, 0.18);
+}
+
+.explorer-pin-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding-top: 0.1rem;
+}
+
+.explorer-pin-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  transition: background-color 0.14s ease, transform 0.14s ease;
+}
+
+.explorer-pin-dots span.is-filled {
+  background: var(--sage-strong);
+  transform: scale(1.18);
+}
+
+.explorer-pin-setup-note {
+  margin: 0;
+  padding: 0.68rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--peach-soft);
+  color: var(--raccoon-dark);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.explorer-pin-setup-note.hidden {
+  display: none;
+}
+
+.explorer-pin-error {
+  margin: 0;
+  padding: 0.58rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: rgba(217, 107, 107, 0.08);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--status-err-text);
+}
+
+.explorer-pin-error.hidden {
+  display: none;
+}
+
+.explorer-pin-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.1rem;
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-secondary-action,
+#explorerPinBackdrop .explorer-pin-actions .btn-primary-action {
+  min-height: 44px;
+  padding: 0.55rem 0.85rem;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-size: 0.86rem;
+  line-height: 1.15;
+  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: none;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.1s ease;
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-secondary-action {
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font-weight: 700;
+  box-shadow: var(--shadow-card);
+}
+
+@media (hover: hover) {
+  #explorerPinBackdrop .explorer-pin-actions .btn-secondary-action:hover {
+    background: var(--surface-warm);
+  }
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-primary-action {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  font-weight: 800;
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-secondary-action:active,
+#explorerPinBackdrop .explorer-pin-actions .btn-primary-action:active {
+  transform: scale(0.985);
+}
+
+#explorerPinBackdrop .explorer-pin-actions .btn-secondary-action:focus-visible,
+#explorerPinBackdrop .explorer-pin-actions .btn-primary-action:focus-visible {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
+   ========================================== */
+.profile-import-dialog {
+  max-width: 420px;
+}
+
+.profile-import-body {
+  gap: 0.8rem;
+}
+
+.profile-import-intro {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--raccoon-dark);
+}
+
+.profile-import-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.8rem 0.85rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background-color: var(--surface-white);
+}
+
+.profile-import-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.profile-import-file-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: var(--radius-md);
+  background-color: var(--sage-soft);
+  color: var(--sage-strong);
+}
+
+.profile-import-file-icon svg {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.profile-import-card-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.profile-import-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+
+.profile-import-version {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.profile-import-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.profile-import-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+  padding: 0.45rem 0.4rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-warm);
+  text-align: center;
+}
+
+.profile-import-stat dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--raccoon-muted);
+}
+
+.profile-import-stat dd {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--raccoon-dark);
+  overflow-wrap: anywhere;
+}
+
+.profile-import-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--raccoon-muted);
+}
+
+.profile-import-note.is-warn {
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--status-warn);
+  color: var(--status-warn-text);
+  font-weight: 700;
+}
+
+.profile-import-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.1rem;
+}
+
+.profile-import-actions > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* ==========================================
+   INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
+   ========================================== */
+.degree-btn.has-interval-help {
+  padding-bottom: 0.32rem;
+}
+
+.degree-distance-sub {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--peach-strong);
+  line-height: 1.15;
+  margin-top: 0.08rem;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.degree-btn.btn-correct .degree-distance-sub,
+.degree-btn.btn-correct .degree-hint-sub {
+  color: var(--status-ok-text);
+}
+
+.degree-btn.btn-wrong .degree-distance-sub,
+.degree-btn.btn-wrong .degree-hint-sub {
+  color: var(--status-err-text);
+}
+
+.degree-btn.has-exercise-hint {
+  padding-bottom: 0.34rem;
+}
+
+.degree-hint-sub {
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--peach-strong);
+  line-height: 1.14;
+  margin-top: 0.08rem;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.degree-hint-sub.is-meter-count {
+  font-size: 0.62rem;
+  margin-top: 0.06rem;
+  letter-spacing: 0.01em;
+}
+
+.degree-meter-dots {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-top: 0.2rem;
+  max-width: 100%;
+}
+
+.meter-dot {
+  display: inline-block;
+  border-radius: 50%;
+  background: var(--peach-strong);
+  flex-shrink: 0;
+}
+
+.meter-dot.is-accent {
+  width: 7px;
+  height: 7px;
+  opacity: 0.95;
+}
+
+.meter-dot.is-mid {
+  width: 5.5px;
+  height: 5.5px;
+  opacity: 0.68;
+}
+
+.meter-dot.is-weak {
+  width: 4.5px;
+  height: 4.5px;
+  opacity: 0.34;
+}
+
+.meter-dot-gap {
+  display: inline-block;
+  width: 4px;
+  flex-shrink: 0;
+}
+
+.degree-btn.btn-correct .meter-dot {
+  background: var(--status-ok);
+}
+
+.degree-btn.btn-wrong .meter-dot {
+  background: var(--status-err);
+}
+
+.degree-distance-bar {
+  width: 78%;
+  height: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--tint-subtle);
+  margin-top: 0.22rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+.degree-distance-bar.is-down {
+  justify-content: flex-end;
+}
+
+.degree-distance-bar.is-zero {
+  justify-content: center;
+  background: transparent;
+}
+
+.degree-distance-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--peach-strong);
+  opacity: 0.72;
+  transition: width 0.15s ease;
+}
+
+.degree-distance-bar.is-zero .degree-distance-fill {
+  width: 5px;
+  height: 5px;
+  opacity: 0.6;
+}
+
+.degree-btn.btn-correct .degree-distance-fill {
+  background: var(--status-ok);
+  opacity: 1;
+}
+
+.degree-btn.btn-wrong .degree-distance-fill {
+  background: var(--status-err);
+  opacity: 0.85;
+}
+
+/* Feste Übungshöhe: kompakte Abstufung für Kachel-Abstandshilfe & Lernhilfen */
+#viewExercise.fit-1 .degree-distance-sub,
+#viewExercise.fit-1 .degree-hint-sub {
+  font-size: 0.62rem;
+  margin-top: 0.04rem;
+}
+
+#viewExercise.fit-1 .degree-distance-bar,
+#viewExercise.fit-1 .degree-meter-dots {
+  margin-top: 0.14rem;
+}
+
+#viewExercise.fit-2 .degree-distance-sub,
+#viewExercise.fit-2 .degree-hint-sub {
+  font-size: 0.58rem;
+  margin-top: 0.02rem;
+}
+
+#viewExercise.fit-2 .degree-distance-bar,
+#viewExercise.fit-3 .degree-distance-bar {
+  height: 3px;
+  margin-top: 0.12rem;
+}
+
+#viewExercise.fit-3 .degree-distance-sub,
+#viewExercise.fit-3 .degree-hint-sub {
+  font-size: 0.55rem;
+  margin-top: 0;
+}
+
+#viewExercise.fit-3 .degree-meter-dots {
+  margin-top: 0.1rem;
+  gap: 2px;
+}
+
+#viewExercise.fit-1 .degree-btn.has-exercise-hint {
+  padding-top: 0.24rem;
+  padding-bottom: 0.24rem;
+}
+
+#viewExercise.fit-2 .degree-btn.has-exercise-hint {
+  padding-top: 0.18rem;
+  padding-bottom: 0.18rem;
+}
+
+#viewExercise.fit-3 .degree-btn.has-exercise-hint {
+  padding-top: 0.14rem;
+  padding-bottom: 0.14rem;
+}
+
+#viewExercise.fit-3.fit-4 .degree-btn.has-exercise-hint {
+  min-height: 36px;
+  padding: 0.1rem 0.14rem;
+}
+
+#viewExercise.fit-3.fit-4 .degree-btn.has-exercise-hint .degree-roman {
+  font-size: 0.9rem;
+  line-height: 1.02;
+}
+
+#viewExercise.fit-3.fit-4 .degree-btn.has-exercise-hint .degree-label {
+  font-size: 0.54rem;
+  line-height: 1.02;
+  margin-top: 0;
+}
+
+#viewExercise.fit-3.fit-4 .degree-btn.has-exercise-hint .degree-hint-sub {
+  font-size: 0.52rem;
+  line-height: 1.02;
+  margin-top: 0;
+}
+
+#viewExercise.fit-3.fit-4 .degree-distance-bar,
+#viewExercise.fit-3.fit-4 .degree-hint-sub.is-meter-count {
+  display: none;
+}
+
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 360px) {
+  .top-bar {
+    margin-bottom: 0.16rem;
+  }
+
+  #viewExercise > .dock-bar,
+  #viewWarmup > .dock-bar {
+    margin-top: 0.18rem;
+  }
+
+  #viewExercise > .dock-bar .dock-action-btn,
+  #viewExercise > .dock-bar .dock-icon-btn {
+    height: 36px;
+    min-height: 36px;
+  }
+
+  :where(#viewExercise) > .bottom-dock {
+    padding: 0.3rem 0.44rem;
+    gap: 0.18rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .degrees-grid {
+    gap: 0.2rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .degree-btn {
+    min-height: 31px;
+    padding: 0.08rem 0.1rem;
+  }
+
+  /* Andikas Standard-Zeilenhöhe macht die Unterzeile ~15 px hoch; bei 3 Kachelreihen
+     (Frequenzen, Kadenzen) lief die rechte Spalte bei 667×300 sonst 5–9 px über. */
+  #viewExercise.fit-3.fit-4 .degree-btn .degree-roman {
+    line-height: 1.02;
+  }
+
+  #viewExercise.fit-3.fit-4 .degree-btn .degree-label {
+    line-height: 1.1;
+  }
+
+  #viewExercise.fit-3.fit-4 .degree-btn.has-exercise-hint {
+    min-height: 31px;
+    padding: 0.06rem 0.1rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .degree-btn.has-exercise-hint .degree-roman {
+    font-size: 0.82rem;
+    line-height: 1.0;
+  }
+
+  #viewExercise.fit-3.fit-4 .degree-btn.has-exercise-hint .degree-label {
+    font-size: 0.5rem;
+    line-height: 1.0;
+  }
+
+  #viewExercise.fit-3.fit-4 .degree-btn.has-exercise-hint .degree-hint-sub {
+    font-size: 0.48rem;
+    line-height: 1.0;
+  }
+
+  /* Melodie-, Notenlesen- und MIDI-Ersatzklaviatur im sehr flachen Querformat (z. B. 667×330, 568×320):
+     Tastenhöhe so bemessen, dass Notennamen unten nie hinter der Transportleiste verschwinden. */
+  #viewExercise > .bottom-dock .solfege-keyboard-wrap.is-notation:not(.hidden),
+  #viewExercise > .bottom-dock .solfege-keyboard-wrap.is-notation:not(.hidden) .piano-keyboard {
+    min-height: 72px;
+  }
+
+  #viewExercise.fit-2 .piano-keyboard,
+  #viewExercise.fit-3 .piano-keyboard {
+    height: 82px;
+  }
+
+  #viewExercise.fit-3.fit-4 .piano-keyboard {
+    height: 70px;
+  }
+
+  #viewExercise.fit-2 .piano-white-key,
+  #viewExercise.fit-3 .piano-white-key {
+    padding-bottom: 0.16rem;
+  }
+
+  #viewExercise.fit-2 .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard,
+  #viewExercise.fit-3 .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+    height: 76px;
+  }
+
+  #viewExercise.fit-3.fit-4 .solfege-keyboard-wrap.is-midi-fallback .piano-keyboard {
+    height: 68px;
+  }
+
+  #viewExercise.fit-3 .midi-pad-card {
+    padding: 0.24rem 0.46rem;
+    gap: 0.14rem;
+  }
+
+  #viewExercise.fit-3.fit-4 .midi-pad-card {
+    padding: 0.18rem 0.4rem;
+    gap: 0.1rem;
+  }
+
+  #viewExercise.fit-3 .melody-rhythm-picker {
+    padding: 2px 5px;
+    gap: 3px;
+  }
+
+  #viewExercise.fit-3 .melody-rhythm-btn {
+    padding: 2px 4px;
+  }
+
+  #viewExercise.fit-3 .tonic-btn {
+    padding: 0.12rem 0.46rem;
+    font-size: 0.66rem;
+  }
+}
+
+/* Mini-Klaviatur & Mini-Griffbrett in der zentralen Bühne */
+.stage-interval-visual {
+  width: 100%;
+  max-width: 348px;
+  margin-top: 0.22rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.stage-interval-visual.hidden {
+  display: none;
+}
+
+.interval-visual-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 74px;
+  overflow: visible;
+}
+
+.central-stage.has-interval-visual {
+  padding: 0.36rem 0.66rem;
+}
+
+.central-stage.has-interval-visual .stage-mascot {
+  width: 34px;
+  height: 34px;
+  top: 0.32rem;
+  inset-inline-start: 0.42rem;
+}
+
+#centralStageCard.has-interval-visual > .stage-mascot {
+  --stage-sticker-edge-w: 1.8px;
+  --stage-sticker-shadow-y: 2.2px;
+  --stage-sticker-shadow-blur: 2.8px;
+  width: 56px;
+  height: 56px;
+  top: -0.75rem;
+  inset-inline-start: -0.5rem;
+}
+
+.central-stage.has-interval-visual .stage-sub {
+  font-size: 0.52rem;
+  line-height: 1.1;
+  padding-inline: 2.35rem;
+}
+
+.central-stage.has-interval-visual .stage-main {
+  font-size: 1.06rem;
+  line-height: 1.12;
+  margin: 0.01rem 0;
+  padding-inline: 2.35rem;
+}
+
+.central-stage.has-interval-visual .stage-desc {
+  font-size: 0.65rem;
+  line-height: 1.16;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  padding-inline: 2.35rem;
+}
+
+:root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-sub,
+:root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-main,
+:root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-desc {
+  padding-inline: 3.15rem;
+}
+
+.central-stage.has-interval-visual .stage-streak-notice {
+  margin-top: 0.1rem;
+  font-size: 0.58rem;
+  padding: 0.06rem 0.46rem;
+}
+
+@container exstage (max-height: 144px) {
+  .central-stage.has-interval-visual {
+    padding: 0.24rem 0.56rem;
+  }
+  #centralStageCard.has-interval-visual {
+    overflow: hidden;
+  }
+  .central-stage.has-interval-visual .stage-mascot {
+    width: 28px;
+    height: 28px;
+    top: 0.24rem;
+    inset-inline-start: 0.36rem;
+  }
+  #centralStageCard.has-interval-visual > .stage-mascot {
+    --stage-sticker-edge-w: 1.5px;
+    width: 42px;
+    height: 42px;
+    top: 0.16rem;
+    inset-inline-start: 0.3rem;
+  }
+  .central-stage.has-interval-visual .stage-sub {
+    display: none;
+  }
+  .central-stage.has-interval-visual .stage-main {
+    font-size: 0.94rem;
+    line-height: 1.1;
+    padding-inline: 2.1rem;
+  }
+  .central-stage.has-interval-visual .stage-desc {
+    font-size: 0.61rem;
+    line-height: 1.14;
+    padding-inline: 2.1rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-main,
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-desc {
+    padding-inline: 2.75rem;
+  }
+  .central-stage.has-interval-visual .stage-interval-visual {
+    margin-top: 0.14rem;
+    max-width: 326px;
+  }
+  .central-stage.has-interval-visual .interval-visual-svg {
+    max-height: 60px;
+  }
+  .central-stage.has-interval-visual .stage-streak-notice {
+    display: none;
+  }
+}
+
+@container exstage (max-height: 102px) {
+  .central-stage.has-interval-visual {
+    padding: 0.16rem 0.5rem 0.18rem;
+  }
+  #centralStageCard.has-interval-visual {
+    overflow: hidden;
+  }
+  .central-stage.has-interval-visual .stage-mascot {
+    width: 20px;
+    height: 20px;
+    top: 0.2rem;
+    inset-inline-start: 0.34rem;
+  }
+  #centralStageCard.has-interval-visual > .stage-mascot {
+    --stage-sticker-edge-w: 1.3px;
+    width: 28px;
+    height: 28px;
+    top: 0.16rem;
+    inset-inline-start: 0.3rem;
+  }
+  .central-stage.has-interval-visual .stage-desc {
+    display: none;
+  }
+  .central-stage.has-interval-visual .stage-main {
+    font-size: 0.86rem;
+    line-height: 1.15;
+    min-height: 20px;
+    padding-inline: 1.85rem;
+  }
+  :root:not([data-stage-sticker="off"]) #centralStageCard.has-interval-visual .stage-main {
+    padding-inline: 2.15rem;
+  }
+  .central-stage.has-interval-visual .stage-interval-visual {
+    margin-top: 0.12rem;
+    max-width: 300px;
+  }
+  .central-stage.has-interval-visual .interval-visual-svg {
+    max-height: 46px;
+  }
+}
+
+@container exstage (max-height: 74px) {
+  .central-stage.has-interval-visual .stage-interval-visual {
+    display: none;
+  }
+}
+
+/* Handy-Querformat (2-Spalten-Pult): Die abgespielte Note steht bereits groß im oberen Modul –
+   bei aktiver Abstandshilfe gehört die Bühne komplett der Mini-Klaviatur bzw. dem Mini-Griffbrett. */
+@media (orientation: landscape) and (min-width: 480px) and (max-height: 540px) {
+  #viewExercise > .stage-wrapper .central-stage.has-interval-visual {
+    padding: 0.22rem 0.4rem;
+  }
+
+  #viewExercise > .stage-wrapper .central-stage.has-interval-visual .stage-sub,
+  #viewExercise > .stage-wrapper .central-stage.has-interval-visual .stage-main,
+  #viewExercise > .stage-wrapper .central-stage.has-interval-visual .stage-desc,
+  #viewExercise > .stage-wrapper .central-stage.has-interval-visual .stage-streak-notice {
+    display: none;
+  }
+
+  #viewExercise > .stage-wrapper .central-stage.has-interval-visual .stage-interval-visual {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    margin-top: 0;
+  }
+
+  #viewExercise > .stage-wrapper .central-stage.has-interval-visual .interval-visual-svg {
+    width: 100%;
+    height: auto;
+    max-height: min(100%, 124px);
+  }
+}
+
+/* SVG-Farben: Bogen, Anker-Linie & Pill-Beschriftung */
+.ivis-stem {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ivis-stem.is-anchor {
+  stroke: var(--lilac-strong);
+  opacity: 0.78;
+}
+
+.ivis-stem.is-mystery {
+  stroke: var(--peach-strong);
+  opacity: 0.88;
+}
+
+.ivis-arc {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ivis-chord-bracket {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ivis-chord-bracket.is-reveal {
+  stroke: var(--status-ok);
+}
+
+.ivis-chord-bracket.is-wrong {
+  stroke: var(--status-warn);
+}
+
+.ivis-arc.is-reveal {
+  stroke: var(--status-ok);
+}
+
+.ivis-arc.is-wrong {
+  stroke: var(--status-warn);
+}
+
+.ivis-arc.is-anchor {
+  stroke: var(--lilac-strong);
+  opacity: 0.72;
+}
+
+.ivis-arc.is-mystery {
+  stroke: var(--peach-strong);
+  opacity: 0.85;
+}
+
+.ivis-arrow.is-reveal {
+  fill: var(--status-ok);
+}
+
+.ivis-arrow.is-wrong {
+  fill: var(--status-warn);
+}
+
+.ivis-arrow.is-anchor {
+  fill: var(--lilac-strong);
+  opacity: 0.75;
+}
+
+.ivis-arrow.is-mystery {
+  fill: var(--peach-strong);
+}
+
+.ivis-pill.is-reveal {
+  fill: var(--sage-soft);
+  stroke: var(--status-ok);
+  stroke-width: 1;
+}
+
+.ivis-pill.is-wrong {
+  fill: var(--peach-soft);
+  stroke: var(--status-warn);
+  stroke-width: 1;
+}
+
+.ivis-pill.is-anchor {
+  fill: var(--lilac-soft);
+  stroke: var(--lilac-strong);
+  stroke-width: 1;
+}
+
+.ivis-pill.is-mystery {
+  fill: var(--peach-soft);
+  stroke: var(--peach-strong);
+  stroke-width: 1;
+}
+
+.ivis-pill-text {
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.ivis-pill-text.is-reveal {
+  fill: var(--status-ok-text);
+}
+
+.ivis-pill-text.is-wrong {
+  fill: var(--status-warn-text);
+}
+
+.ivis-pill-text.is-anchor {
+  fill: var(--lilac-strong);
+}
+
+.ivis-pill-text.is-mystery {
+  fill: var(--peach-strong);
+}
+
+/* SVG-Farben: Mini-Klaviatur */
+.ikb-white {
+  fill: var(--piano-white-active-bg);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.ikb-white.is-root {
+  fill: var(--lilac-strong);
+  stroke: var(--lilac-strong);
+}
+
+.ikb-white.is-end.is-reveal,
+.ikb-white.is-same.is-reveal {
+  fill: var(--status-ok);
+  stroke: var(--status-ok);
+}
+
+.ikb-white.is-end.is-wrong,
+.ikb-white.is-same.is-wrong {
+  fill: var(--status-warn);
+  stroke: var(--status-warn);
+}
+
+.ikb-white.is-step.is-reveal {
+  fill: var(--sage-soft);
+}
+
+.ikb-white.is-step.is-wrong {
+  fill: var(--peach-soft);
+}
+
+.ikb-black {
+  fill: var(--piano-black-bg-top);
+  stroke: var(--piano-black-border);
+  stroke-width: 0.9;
+}
+
+.ikb-black.is-root {
+  fill: var(--lilac-strong);
+  stroke: var(--surface-white);
+  stroke-width: 1.1;
+}
+
+.ikb-black.is-end.is-reveal,
+.ikb-black.is-same.is-reveal {
+  fill: var(--status-ok);
+  stroke: var(--surface-white);
+  stroke-width: 1.1;
+}
+
+.ikb-black.is-end.is-wrong,
+.ikb-black.is-same.is-wrong {
+  fill: var(--status-warn);
+  stroke: var(--surface-white);
+  stroke-width: 1.1;
+}
+
+.ikb-black.is-step.is-reveal {
+  fill: var(--sage-strong);
+}
+
+.ikb-black.is-step.is-wrong {
+  fill: var(--peach-strong);
+}
+
+.ikb-key-lbl {
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--piano-white-active-ink);
+}
+
+.ikb-key-lbl.is-black-lbl {
+  font-size: 7.4px;
+}
+
+.ikb-key-lbl.is-on-fill {
+  fill: var(--on-strong-accent);
+}
+
+.ikb-step-dot.is-reveal {
+  fill: var(--status-ok);
+}
+
+.ikb-step-dot.is-wrong {
+  fill: var(--status-warn);
+}
+
+.ikb-step-dot.is-on-black {
+  stroke: var(--surface-white);
+  stroke-width: 0.8;
+}
+
+.ikb-step-num {
+  font-size: 7.2px;
+  font-weight: 700;
+  fill: var(--on-strong-accent);
+}
+
+/* SVG-Farben: Mini-Griffbrett */
+.ifb-board {
+  fill: var(--surface-warm);
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.ifb-nut {
+  fill: var(--raccoon-dark);
+}
+
+.ifb-wire {
+  stroke: var(--border-strong);
+  stroke-width: 1.1;
+}
+
+.ifb-inlay {
+  fill: var(--border-strong);
+  opacity: 0.65;
+}
+
+.ifb-string {
+  stroke: var(--raccoon-mid);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.ifb-span.is-reveal {
+  fill: var(--sage);
+  opacity: 0.58;
+}
+
+.ifb-span.is-wrong {
+  fill: var(--peach);
+  opacity: 0.68;
+}
+
+.ifb-dot.is-root {
+  fill: var(--lilac-strong);
+  stroke: var(--surface-white);
+  stroke-width: 1.2;
+}
+
+.ifb-dot.is-end.is-reveal,
+.ifb-dot.is-same.is-reveal {
+  fill: var(--status-ok);
+  stroke: var(--surface-white);
+  stroke-width: 1.2;
+}
+
+.ifb-dot.is-end.is-wrong,
+.ifb-dot.is-same.is-wrong {
+  fill: var(--status-warn);
+  stroke: var(--surface-white);
+  stroke-width: 1.2;
+}
+
+.ifb-dot-lbl {
+  font-size: 7.8px;
+  font-weight: 700;
+  fill: var(--on-strong-accent);
+}
+
+.ifb-step-dot.is-reveal {
+  fill: var(--status-ok);
+}
+
+.ifb-step-dot.is-wrong {
+  fill: var(--status-warn);
+}
+
+.ifb-step-num {
+  font-size: 7px;
+  font-weight: 700;
+  fill: var(--on-strong-accent);
+}
+
+.ifb-fret-num {
+  font-size: 7.6px;
+  font-weight: 700;
+  fill: var(--raccoon-muted);
+}
+
+.ifb-fret-num.is-active {
+  fill: var(--raccoon-dark);
+}
+
+/* ==========================================
+   STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
+   ========================================== */
+.central-stage.is-soundstage {
+  gap: 0.18rem;
+  padding: 0.5rem 0.72rem;
+}
+
+.central-stage.is-soundstage .stage-mascot {
+  display: none;
+}
+
+.central-stage.is-soundstage .stage-sub {
+  max-width: 100%;
+  padding-inline: 0;
+  white-space: normal;
+  line-height: 1.18;
+}
+
+.central-stage.is-soundstage .stage-main {
+  max-width: 100%;
+  padding-inline: 0;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  font-size: clamp(1.06rem, 4.4vw, 1.28rem);
+  line-height: 1.18;
+  margin: 0.02rem 0;
+}
+
+.central-stage.is-soundstage .stage-desc {
+  max-width: 100%;
+  padding-inline: 0;
+  font-size: 0.73rem;
+  line-height: 1.24;
+}
+
+.stage-soundstage-visual {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.34rem;
+  margin-top: 0.14rem;
+}
+
+.ss-stage-canvas {
+  width: 100%;
+  max-width: 310px;
+  display: flex;
+  justify-content: center;
+}
+
+.ss-stage-svg {
+  width: 100%;
+  height: auto;
+  max-height: 122px;
+  overflow: visible;
+}
+
+.ss-arc {
+  stroke: var(--border-strong);
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.ss-arc-outer {
+  stroke-dasharray: none;
+  stroke-width: 1.6;
+  fill: var(--sage-soft);
+  fill: color-mix(in srgb, var(--sage-soft) 36%, transparent);
+}
+
+.ss-spoke {
+  stroke: var(--border-soft);
+  stroke-width: 1;
+}
+
+.ss-baseline {
+  stroke: var(--border-strong);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.ss-axis-label {
+  fill: var(--raccoon-muted);
+}
+
+.ss-listener-dot {
+  fill: var(--raccoon-dark);
+  stroke: var(--surface-white);
+  stroke-width: 2;
+}
+
+.ss-target-ray {
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  opacity: 0.7;
+}
+
+.ss-live-ray {
+  stroke: var(--sage-strong);
+  stroke-width: 2;
+  stroke-dasharray: 4 3;
+  opacity: 0.72;
+}
+
+.ss-diff-line {
+  stroke: var(--status-warn);
+  stroke-width: 2;
+  stroke-dasharray: 3 2;
+}
+
+.ss-user-guess-dot {
+  fill: var(--surface-white);
+  stroke: var(--status-warn);
+  stroke-width: 2.2;
+}
+
+.ss-cast-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.28rem;
+  max-width: 100%;
+}
+
+.ss-cast-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.14rem 0.48rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  background: var(--surface-warm);
+  border: 1px solid var(--border-soft);
+}
+
+.ss-cast-chip.is-target {
+  color: var(--raccoon-dark);
+  background: var(--surface-white);
+  border-color: var(--ss-inst-color, var(--sage-strong));
+  box-shadow: var(--shadow-card);
+  box-shadow: 0 1px 6px color-mix(in srgb, var(--ss-inst-color, var(--sage-strong)) 22%, transparent);
+}
+
+.ss-cast-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ss-inst-color, var(--sage-strong));
+  flex-shrink: 0;
+}
+
+.soundstage-control-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.52rem;
+}
+
+.ss-reveal-compare {
+  display: flex;
+  justify-content: center;
+  gap: 0.48rem;
+  flex-wrap: wrap;
+}
+
+.ss-compare-btn {
+  padding: 0.42rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.ss-compare-btn.active {
+  background: var(--sage-soft);
+  color: var(--sage-strong);
+  border-color: var(--sage-strong);
+}
+
+/* Standard-Antwortkacheln im App-Stil (volle Breite pro Grid-Zelle statt schmaler Pillen) */
+.ss-zone-strip {
+  display: grid;
+  gap: 0.48rem;
+  width: 100%;
+}
+
+.ss-zone-strip.is-count-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.ss-zone-strip.is-count-7 {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.36rem;
+}
+
+@media (max-width: 520px) {
+  .ss-zone-strip.is-count-7 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.42rem;
+  }
+}
+
+.degree-btn.ss-zone-btn {
+  width: 100%;
+  min-height: 62px;
+  padding: 0.48rem 0.28rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  text-align: center;
+}
+
+.degree-btn.ss-zone-btn .ss-zone-short {
+  font-size: 0.96rem;
+  font-weight: 800;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.degree-btn.ss-zone-btn .ss-zone-sub {
+  font-size: 0.67rem;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--raccoon-mid);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.ss-zone-strip.is-count-7 .degree-btn.ss-zone-btn .ss-zone-short {
+  font-size: 0.86rem;
+}
+
+.degree-btn.ss-zone-btn.is-selected {
+  background: var(--sage-soft);
+  border-color: var(--sage-strong);
+  color: var(--sage-strong);
+}
+
+.ss-zone-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.16rem;
+  min-height: 15px;
+}
+
+.ss-zone-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.28rem;
+  border-radius: 4px;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  line-height: 1.38;
+}
+
+.ss-slider-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  padding: 0.64rem 0.78rem;
+  border-radius: var(--radius-md);
+  background: var(--surface-white);
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+.ss-slider-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ss-slider-end {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--raccoon-muted);
+}
+
+.ss-slider-readout {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--sage-strong);
+}
+
+.ss-pan-slider {
+  width: 100%;
+  accent-color: var(--sage-strong);
+  cursor: pointer;
+  height: 30px;
+}
+
+.ss-submit-btn {
+  width: 100%;
+  align-items: center;
+  text-align: center;
+  padding: 0.62rem 0.9rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.ss-submit-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.ss-multi-inst-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.44rem;
+}
+
+.ss-multi-inst-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  padding: 0.48rem 0.46rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-soft);
+  background: var(--surface-white);
+  color: var(--raccoon-dark);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--tactile-edge), var(--shadow-card);
+  transition: transform 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ss-multi-inst-btn:active {
+  transform: translateY(1.5px);
+}
+
+.ss-multi-inst-btn.active {
+  border-color: var(--ss-inst-color, var(--sage-strong));
+  background: var(--sage-soft);
+  background: color-mix(in srgb, var(--ss-inst-color, var(--sage-strong)) 12%, var(--surface-white));
+}
+
+.ss-multi-inst-btn.is-ok {
+  border-color: var(--status-ok);
+  background: var(--sage-soft);
+  background: color-mix(in srgb, var(--status-ok) 14%, var(--surface-white));
+}
+
+.ss-multi-inst-btn.is-wrong {
+  border-color: var(--status-err);
+  background: var(--peach-soft);
+  background: color-mix(in srgb, var(--status-err) 14%, var(--surface-white));
+}
+
+.ss-multi-inst-icon {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  color: var(--ss-inst-color, var(--sage-strong));
+  flex-shrink: 0;
+}
+
+.ss-multi-inst-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Lange Namen (fr „Cuivres & Vents“, pl „Dęte blaszane“) zweizeilig statt „Dęte bl…“ */
+.ss-multi-inst-name {
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-height: 1.1;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.ss-multi-inst-pos {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--raccoon-muted);
+  white-space: nowrap;
+}
+
+/* Feste Übungshöhe: Soundstage verdichtet sich fließend bei wenig Platz
+   und behält volle Kachelbreite in allen .fit-*-Stufen (nie schmale Pillen!) */
+#viewExercise.fit-1 .degree-btn.ss-zone-btn,
+#viewExercise.fit-2 .degree-btn.ss-zone-btn,
+#viewExercise.fit-3 .degree-btn.ss-zone-btn,
+#viewExercise.fit-3.fit-4 .degree-btn.ss-zone-btn {
+  width: 100%;
+}
+
+#viewExercise.fit-1 .degree-btn.ss-zone-btn {
+  min-height: 56px;
+  padding: 0.38rem 0.2rem;
+}
+
+#viewExercise.fit-2 .degree-btn.ss-zone-btn {
+  min-height: 50px;
+  padding: 0.3rem 0.18rem;
+}
+
+#viewExercise.fit-3 .degree-btn.ss-zone-btn {
+  min-height: 44px;
+  padding: 0.24rem 0.14rem;
+}
+
+#viewExercise.fit-3.fit-4 .degree-btn.ss-zone-btn {
+  min-height: 38px;
+  padding: 0.18rem 0.12rem;
+}
+
+@container exstage (max-height: 185px) {
+  .central-stage.is-soundstage {
+    padding: 0.36rem 0.64rem;
+    gap: 0.12rem;
+  }
+  .central-stage.is-soundstage .stage-main {
+    font-size: clamp(0.98rem, 4vw, 1.14rem);
+  }
+  .central-stage.is-soundstage .stage-desc {
+    font-size: 0.68rem;
+  }
+  .ss-stage-svg {
+    max-height: 88px;
+  }
+  .ss-cast-row {
+    gap: 0.2rem;
+  }
+}
+
+@container exstage (max-height: 140px) {
+  .central-stage.is-soundstage {
+    padding: 0.28rem 0.6rem;
+  }
+  .ss-stage-svg {
+    max-height: 68px;
+  }
+  .central-stage.is-soundstage .stage-desc {
+    display: none;
+  }
+}
+
+@container exstage (max-height: 98px) {
+  .ss-stage-svg {
+    max-height: 52px;
+  }
+  .ss-cast-row {
+    display: none;
+  }
+}
+
+@container exstage (max-height: 66px) {
+  .central-stage.is-soundstage .stage-soundstage-visual {
+    display: none;
+  }
+}
+
+#viewExercise.fit-2 .ss-stage-svg {
+  max-height: 92px;
+}
+
+#viewExercise.fit-3 .ss-stage-svg {
+  max-height: 74px;
+}
+
+#viewExercise.fit-3 .ss-cast-row {
+  display: none;
+}
+
+#viewExercise.fit-3.fit-4 .stage-soundstage-visual {
+  display: none;
+}
+
+/* Notreserve Stufe 4 (3 Instrumente): Instrument-Reihe, Zonen und „Mix prüfen“
+   enger setzen – bei 667×300 lief die rechte Spalte sonst 6 px über. */
+#viewExercise.fit-3.fit-4 .soundstage-control-wrap {
+  gap: 0.3rem;
+}
+
+#viewExercise.fit-3.fit-4 .ss-submit-btn {
+  padding: 0.4rem 0.9rem;
+}
+
+/* Fallback für ältere Browser ohne CSS-Container-Queries (z. B. iOS 15):
+   Verdichtet die Bühne über die .fit-*-Stufen von fitExerciseLayout(). */
+:root.no-container-queries #viewExercise.fit-1 .central-stage:not(.is-sing-match):not(.is-soundstage),
+:root.no-container-queries #viewExercise.fit-2 .central-stage:not(.is-sing-match):not(.is-soundstage) {
+  min-height: 62px;
+  padding: 0.28rem 0.64rem;
+}
+:root.no-container-queries #viewExercise.fit-3 .central-stage:not(.is-sing-match):not(.is-soundstage) {
+  min-height: 46px;
+  padding: 0.18rem 0.56rem;
+}
+:root.no-container-queries #viewExercise.fit-3 #centralStageCard:not(.is-soundstage) {
+  overflow: hidden;
+}
+:root.no-container-queries #viewExercise.fit-3 #centralStageCard:not(.is-soundstage) > .stage-mascot {
+  --stage-sticker-edge-w: 1.4px;
+  width: 40px;
+  height: 40px;
+  top: 0.14rem;
+  inset-inline-start: 0.28rem;
+}
+:root.no-container-queries #viewExercise.fit-3.fit-4 .central-stage:not(.is-sing-match):not(.is-soundstage) {
+  min-height: 42px;
+  padding: 0.14rem 0.52rem;
+}
+:root.no-container-queries #viewExercise.fit-3.fit-4 #centralStageCard:not(.is-sing-match):not(.is-soundstage) > .stage-mascot {
+  width: 34px;
+  height: 34px;
+  top: 0;
+  bottom: 0;
+  margin-block: auto;
+}
+:root.no-container-queries #viewExercise.fit-3.fit-4 .central-stage:not(.is-sing-match):not(.is-soundstage) .stage-desc {
+  display: none;
+}
+
+/* ==========================================
+   WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
+   Gleicher Kartenaufbau wie Bordun/Klaviatur: Bühne → Parameter → Einzelton → Kurz erklärt
+   ========================================== */
+.transpose-view #transposeToolContent {
+  gap: 0.72rem;
+  padding-bottom: 1.4rem;
+}
+
+.transpose-hero-card {
+  padding: 0.85rem 0.92rem;
+  background: linear-gradient(155deg, var(--surface-white) 0%, var(--sage-soft) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.transpose-hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+/* Klingende → notierte Tonart */
+.transpose-key-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.4rem;
+}
+
+.transpose-key-box,
+.transpose-note-box {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  padding: 0.55rem 0.68rem;
+  border-radius: var(--radius-md);
+  background-color: var(--surface-white);
+  border: 1px solid var(--border-soft);
+}
+
+.transpose-key-box.is-written,
+.transpose-note-box.is-written {
+  background-color: var(--sage-soft);
+  border-color: var(--sage-strong);
+}
+
+.transpose-key-lbl {
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--raccoon-muted);
+  line-height: 1.2;
+}
+
+.transpose-key-box.is-written .transpose-key-lbl,
+.transpose-note-box.is-written .transpose-key-lbl {
+  color: var(--sage-strong);
+}
+
+.transpose-key-val {
+  font-size: 1.22rem;
+  font-weight: 900;
+  color: var(--raccoon-dark);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.transpose-key-sig {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  line-height: 1.2;
+}
+
+.transpose-key-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12rem;
+  color: var(--raccoon-muted);
+}
+
+.transpose-key-arrow-icon {
+  font-size: 1rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+[dir="rtl"] .transpose-key-arrow-icon {
+  transform: scaleX(-1);
+}
+
+.transpose-key-arrow-delta {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--lilac-strong);
+  background-color: var(--lilac-soft);
+  border-radius: var(--radius-pill);
+  padding: 0.1rem 0.38rem;
+  white-space: nowrap;
+}
+
+.transpose-rule-line {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+  line-height: 1.35;
+}
+
+.transpose-chords-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.transpose-chord-grid {
+  padding-bottom: 0;
+}
+
+.transpose-chord-grid .nns-capo-tile {
+  min-height: 52px;
+  padding: 0.38rem 0.12rem;
+  box-shadow: 0 2px 0 var(--tactile-edge);
+}
+
+.transpose-chord-grid .nns-capo-shape-chord {
+  font-size: 0.9rem;
+  font-weight: 900;
+}
+
+.transpose-chord-grid .nns-capo-num,
+.transpose-chord-grid .nns-capo-sound-chord {
+  font-size: 0.62rem;
+}
+
+/* Instrumente als Auswahl-Kacheln */
+.transpose-inst-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.36rem;
+}
+
+.transpose-inst-btn {
+  min-width: 0;
+}
+
+.transpose-inst-btn .opt-btn-line-main {
+  font-size: 0.78rem;
+  line-height: 1.2;
+  white-space: normal;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.transpose-inst-btn .opt-btn-line-sub {
+  font-size: 0.66rem;
+}
+
+/* Einzelton-Übersetzer */
+.transpose-note-card,
+.transpose-guide-card {
+  padding: 0.82rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.transpose-dir-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.transpose-dir-group .k-filter-pill {
+  justify-content: center;
+  text-align: center;
+  padding: 0.36rem 0.4rem;
+  font-size: 0.72rem;
+}
+
+.transpose-note-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.transpose-note-box {
+  padding: 0.42rem 0.62rem;
+}
+
+.transpose-note-val {
+  font-size: 1.15rem;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--raccoon-dark);
+}
+
+.transpose-note-arrow {
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--raccoon-muted);
+}
+
+.transpose-hear-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--sage-strong);
+  background-color: var(--sage-strong);
+  color: var(--on-strong-accent);
+  font-size: 0.9rem;
+  font-weight: 900;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 var(--tactile-edge);
+  transition: transform 0.1s ease, background-color 0.14s ease;
+}
+
+.transpose-hear-btn:active {
+  transform: translateY(1.5px) scale(0.95);
+  filter: brightness(0.94);
+}
+
+/* Kurz erklärt */
+.transpose-guide-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.transpose-guide-list li {
+  position: relative;
+  padding-inline-start: 0.95rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--raccoon-mid);
+}
+
+.transpose-guide-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.1rem;
+  top: 0.52em;
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background-color: var(--sage-strong);
+}
+
+.transpose-guide-list li:nth-child(2)::before { background-color: var(--lilac-strong); }
+.transpose-guide-list li:nth-child(3)::before { background-color: var(--peach-strong); }
+
+.transpose-guide-list strong {
+  color: var(--raccoon-dark);
+  font-weight: 800;
+}
+
+.transpose-guide-list code {
+  font: inherit;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  background-color: var(--surface-warm);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 0 0.28em;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .transpose-hear-btn:hover {
+    filter: brightness(1.06);
+  }
+}
+
+@media (min-width: 520px) {
+  .transpose-inst-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .transpose-key-val {
+    font-size: 1.45rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .transpose-key-val {
+    font-size: 1.05rem;
+  }
+
+  .transpose-key-box {
+    padding: 0.48rem 0.52rem;
+  }
+
+  .transpose-note-val {
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================
+   WERKZEUG: BORDUN & STIMMTON (#viewDrone)
+   Gleicher Kartenaufbau wie Metronom/Griffbrett: Bühne → Parameter → Zieltöne → Pegel
+   ========================================== */
+.drone-view {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  padding-bottom: 1.4rem;
+}
+
+.drone-hero-card {
+  padding: 0.85rem 0.92rem;
+  background: linear-gradient(155deg, var(--surface-white) 0%, var(--sage-soft) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.drone-hero-card.is-playing {
+  background: linear-gradient(155deg, var(--surface-white) 0%, var(--peach-soft) 100%);
+}
+
+.drone-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.72rem;
+}
+
+.drone-hero-copy {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.drone-note-title {
+  font-size: 2.1rem;
+  font-weight: 900;
+  color: var(--raccoon-dark);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.drone-note-sub {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--raccoon-mid);
+  line-height: 1.32;
+}
+
+/* Schwingende Ringe (wie das Werkzeug-Icon), laufen nur beim Spielen */
+.drone-rings {
+  position: relative;
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+}
+
+.drone-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--sage-strong);
+  opacity: 0.2;
+  transform: scale(0.45);
+}
+
+.drone-ring-2 {
+  opacity: 0.15;
+  transform: scale(0.72);
+}
+
+.drone-ring-3 {
+  opacity: 0.12;
+  border-style: dashed;
+  transform: scale(1);
+}
+
+.drone-ring-core {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--sage-strong);
+  opacity: 0.6;
+  box-shadow: 0 0 0 6px var(--sage-soft);
+}
+
+.drone-rings.is-playing .drone-ring {
+  border-color: var(--peach-strong);
+  border-style: solid;
+  animation: droneRingPulse 3s ease-out infinite;
+}
+
+.drone-rings.is-playing .drone-ring-2 {
+  animation-delay: 1s;
+}
+
+.drone-rings.is-playing .drone-ring-3 {
+  animation-delay: 2s;
+}
+
+.drone-rings.is-playing .drone-ring-core {
+  background-color: var(--peach-strong);
+  opacity: 1;
+  box-shadow: 0 0 0 6px var(--peach-soft);
+  animation: droneCoreBreath 3s ease-in-out infinite;
+}
+
+@keyframes droneRingPulse {
+  0% { transform: scale(0.32); opacity: 0.6; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+@keyframes droneCoreBreath {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drone-rings.is-playing .drone-ring,
+  .drone-rings.is-playing .drone-ring-core {
+    animation: none;
+  }
+  .drone-rings.is-playing .drone-ring {
+    opacity: 0.35;
+  }
+}
+
+.drone-freq-pill {
+  cursor: default;
+}
+
+.drone-freq-pill:active {
+  transform: none;
+}
+
+.drone-oct-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+}
+
+.drone-oct-label {
+  min-width: 2.8rem;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--raccoon-dark);
+  font-variant-numeric: tabular-nums;
+}
+
+.drone-oct-controls .metro-mini-btn:disabled,
+.drone-a4-row .metro-mini-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  transform: none;
+}
+
+.drone-option-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.36rem;
+}
+
+#droneVoicingGrid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.drone-opt-btn {
+  min-height: 44px;
+  color: var(--raccoon-dark);
+  box-shadow: 0 2px 0 var(--tactile-edge);
+  transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.drone-opt-btn:active {
+  transform: translateY(1.5px) scale(0.97);
+}
+
+.drone-opt-btn .opt-btn-line-main {
+  font-weight: 900;
+}
+
+.drone-targets-card,
+.drone-level-card {
+  padding: 0.82rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.drone-target-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.32rem;
+}
+
+.drone-target-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08rem;
+  min-height: 46px;
+  min-width: 0;
+  padding: 0.3rem 0.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-soft);
+  background-color: var(--surface-warm);
+  color: var(--raccoon-dark);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 var(--tactile-edge);
+  transition: transform 0.1s ease, background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.drone-target-btn.is-anchor {
+  background-color: var(--sage-soft);
+  border-color: var(--sage);
+}
+
+.drone-target-btn:active {
+  transform: translateY(1.5px) scale(0.96);
+  background-color: var(--peach-soft);
+  border-color: var(--peach-strong);
+}
+
+.drone-target-sym {
+  font-size: 0.84rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.drone-target-note {
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--raccoon-mid);
+  line-height: 1.1;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drone-a4-row {
+  justify-content: space-between;
+}
+
+.drone-level-hint {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--raccoon-muted);
+  line-height: 1.3;
+}
+
+@media (hover: hover) {
+  .drone-target-btn:hover,
+  .drone-opt-btn:not(.active):hover {
+    border-color: var(--peach-strong);
+  }
+}
+
+@media (min-width: 520px) {
+  #droneVoicingGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 620px) {
+  .drone-target-grid {
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 350px) {
+  .drone-option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .drone-rings {
+    flex-basis: 64px;
+    width: 64px;
+    height: 64px;
+  }
+  .drone-note-title {
+    font-size: 1.8rem;
+  }
+}
+
+/* ==========================================
+   WERKZEUG: KLAVIATUR (#viewPianoGuide)
+   Klavier-Pendant zum Griffbrett: nutzt dessen Bühne/Parameter-Bausteine (fb-*)
+   und die Klaviatur des Freien Spiels (freeplay-kb-*), hier mit 17 weißen Tasten.
+   ========================================== */
+.piano-guide-view {
+  display: flex;
+  flex-direction: column;
+  gap: 0.72rem;
+  padding-bottom: 1.4rem;
+}
+
+#pgPrimaryBtn,
+[data-appearance="dark"] #pgPrimaryBtn {
+  background-color: var(--sage);
+  color: var(--raccoon-dark);
+  border: 1px solid var(--sage-strong);
+  box-shadow: 0 2px 0 var(--tactile-edge);
+}
+
+#pgSecondaryBtn,
+#pgClearBtn,
+[data-appearance="dark"] #pgSecondaryBtn,
+[data-appearance="dark"] #pgClearBtn {
+  background-color: var(--surface-white);
+  color: var(--raccoon-dark);
+  border: 1px solid var(--border-soft);
+  box-shadow: 0 2px 0 var(--tactile-edge);
+}
+
+#pgClearBtn {
+  flex: 0 0 auto;
+  min-width: auto;
+  padding: 0.48rem 0.78rem;
+}
+
+.pg-range-label {
+  min-width: 0;
+  text-align: start;
+  color: var(--raccoon-mid);
+}
+
+.pg-kb-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  direction: ltr;
+  scrollbar-width: thin;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-x pan-y;
+  border-radius: var(--radius-md);
+}
+
+.pg-kb {
+  min-width: max(100%, 510px);
+  height: 150px;
+}
+
+.pg-kb .freeplay-kb-white-label {
+  font-size: 0.66rem;
+}
+
+/* Rollenfarben (auch im Dark Mode eindeutig): Grundton Pfirsich, Akkord-/Leiterton Salbei, Charakterton Flieder */
+.pg-kb .freeplay-kb-white.is-active {
+  background: linear-gradient(180deg, var(--sage) 0%, var(--sage-soft) 100%);
+}
+
+.pg-kb .freeplay-kb-white.is-active .freeplay-kb-white-label {
+  color: var(--sage-strong);
+}
+
+.pg-kb .freeplay-kb-white.is-root-key {
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-soft) 100%);
+  box-shadow: inset 0 3px 6px rgba(156, 74, 26, 0.24);
+}
+
+.pg-kb .freeplay-kb-white.is-root-key .freeplay-kb-white-label {
+  color: var(--peach-strong);
+}
+
+.pg-kb .freeplay-kb-white.is-char-key {
+  background: linear-gradient(180deg, var(--lilac) 0%, var(--lilac-soft) 100%);
+  box-shadow: inset 0 3px 6px rgba(74, 59, 140, 0.22);
+}
+
+.pg-kb .freeplay-kb-white.is-char-key .freeplay-kb-white-label {
+  color: var(--lilac-strong);
+}
+
+.pg-kb .freeplay-kb-black.is-root-key {
+  background: linear-gradient(180deg, var(--peach) 0%, var(--peach-strong) 58%);
+  color: var(--on-strong-accent);
+}
+
+.pg-kb .freeplay-kb-black.is-char-key {
+  background: linear-gradient(180deg, var(--lilac) 0%, var(--lilac-strong) 58%);
+  color: var(--on-strong-accent);
+}
+
+.pg-legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+}
+
+.pg-legend-dot.is-root {
+  background-color: var(--peach);
+  border-color: var(--peach-strong);
+}
+
+.pg-legend-dot.is-tone {
+  background-color: var(--sage);
+  border-color: var(--sage-strong);
+}
+
+.pg-legend-dot.is-char {
+  background-color: var(--lilac);
+  border-color: var(--lilac-strong);
+}
+
+#pgInversionPills.hidden,
+#pgFingerModeBtn.hidden {
+  display: none;
+}

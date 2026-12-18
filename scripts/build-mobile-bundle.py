@@ -3,7 +3,7 @@
 Lauscher • Baut lauscher-mobile.html aus den Quelldateien.
 
 Nimmt index.html und setzt direkt in die Datei ein:
-  - <link rel="stylesheet" href="styles.css">  ->  <style>…</style>
+  - <link rel="stylesheet" href="css/*.css">  ->  <style>…</style>
   - <script src="…"></script>                   ->  <script>…</script>
   - url("…") im CSS auf lokale Dateien (z. B. Fonts) ->  data:-URI (Base64)
 

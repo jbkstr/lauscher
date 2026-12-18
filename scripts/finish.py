@@ -37,6 +37,7 @@ SCRIPTS_DIR = ROOT / "scripts"
 CONTRAST_EXTRA_FILES = {
     "index.html",
     "scripts/check-css-contrast.py",
+    "scripts/stylesheets.py",
     "scripts/css-contrast-baseline.json",
 }
 
@@ -159,6 +160,7 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
         or js_logic
         or "index.html" in files
         or "scripts/build-map.py" in files
+        or "scripts/stylesheets.py" in files
         or args.force
     )
     if map_relevant and not args.quick:

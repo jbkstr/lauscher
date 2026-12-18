@@ -2,7 +2,7 @@
 """
 Lauscher • Erzeugt den Service Worker (sw.js) für PWA & Offline-Nutzung.
 
-Liest alle benötigten lokalen Dateien automatisch aus index.html, fonts/, icons/
+Liest alle benötigten lokalen Dateien automatisch aus index.html, css/fonts/, css/icons/, icons/
 und den Rechtstext-Seiten aus, berechnet einen Inhalts-Hash für die Cache-Version
 und schreibt sw.js ins Projekt-Wurzelverzeichnis. Samples (samples/*) landen in einem
 eigenen, dauerhaften Cache mit Hash pro Datei, damit Code-Updates sie nicht neu laden.
@@ -64,15 +64,16 @@ def collect_assets(root: Path) -> list[str]:
             if match not in rels:
                 rels.append(match)
 
-    fonts_root = root / "fonts"
+    fonts_root = root / "css/fonts"
     if fonts_root.is_dir():
         for font_file in sorted(fonts_root.rglob("*.woff2")):
             rel = font_file.relative_to(root).as_posix()
             if rel not in rels:
                 rels.append(rel)
 
-    icons_dir = root / "icons"
-    if icons_dir.is_dir():
+    for icons_dir in (root / "icons", root / "css/icons"):
+        if not icons_dir.is_dir():
+            continue
         for icon_file in sorted(icons_dir.iterdir()):
             if icon_file.is_file() and icon_file.suffix.lower() in {".png", ".jpg", ".jpeg", ".svg", ".webp"}:
                 rel = icon_file.relative_to(root).as_posix()
@@ -106,7 +107,7 @@ def split_sw_assets(root: Path, rels: list[str]) -> tuple[list[str], list[str]]:
     core_rels: list[str] = []
     runtime_rels: list[str] = []
     for rel in rels:
-        is_lazy_font = rel.startswith("fonts/") and rel.endswith((".woff2", ".ttf")) and rel not in preloaded_fonts
+        is_lazy_font = rel.startswith("css/fonts/") and rel.endswith((".woff2", ".ttf")) and rel not in preloaded_fonts
         if rel in lazy_scripts or is_lazy_font:
             runtime_rels.append(rel)
         else:

@@ -45,7 +45,7 @@ const ACHIEVEMENT_RHYTHM_MODES = new Set([
   "rhythm-groove"
 ]);
 
-// Jedes Bonus-Theme hat ein eigenes Bühnenbild (styles.css), eine Kurzbeschreibung und
+// Jedes Bonus-Theme hat ein eigenes Bühnenbild (css/tutorials-notation-themes.css), eine Kurzbeschreibung und
 // eine kleine Erkennungsmelodie für den Freischalt-Moment: [Startzeit s, Töne, Dauer s].
 const ACHIEVEMENT_BONUS_THEMES = [
   {

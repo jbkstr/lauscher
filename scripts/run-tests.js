@@ -26,6 +26,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { stylesheetPaths, readStylesheets } = require("./tests/lib/css.js");
 const { createHarness } = require("./tests/lib/harness.js");
 const {
   ROOT,
@@ -2510,7 +2511,7 @@ runTest("Querformat-Unterstützung: keine Hochformat-Sperre & 2-Spalten-Layout v
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(!html.includes("portraitLockOverlay"), "Hochformat-Sperre darf nicht mehr im Markup stehen");
 
-  const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+  const css = readStylesheets(ROOT).map(s => s.text).join("\n");
   assert.ok(!css.includes(".portrait-lock-overlay"), "Hochformat-Sperre darf nicht mehr im CSS stehen");
   assert.ok(css.includes("@media (orientation: landscape) and (min-width: 600px)"), "Landscape-Breakpoint fehlt");
   assert.equal(sb.isExerciseLandscapeSplit(null), false);
@@ -2972,7 +2973,7 @@ runTest("Soundstage-Feinschliff: Bühne, Tutorial-Gruppe, Auto-Weiter & Kachelbr
     }
 
     // 5) CSS-Guard: .fit-1..fit-4 halten .degree-btn.ss-zone-btn auf voller Kachelbreite (keine Pillen)
-    const css = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+    const css = readStylesheets(ROOT).map(s => s.text).join("\n");
     assert.ok(css.includes("#viewExercise.fit-1 .degree-btn.ss-zone-btn") && css.includes("width: 100%"));
   } finally {
     st.currentExercise = prevEx;
@@ -4251,14 +4252,17 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   // Core-Shell enthält Startdateien, aber KEINE großen Lazy-/Sample-/Sprach-Bundles
   assert.ok(precacheUrls.includes("./index.html"), "index.html muss im Core-Precache sein");
   assert.ok(precacheUrls.includes("./samples/mascot-bundle.js"), "Standard-Maskottchen muss im Core-Precache sein");
-  assert.ok(precacheUrls.includes("./fonts/LauscherSans/LauscherSans-Regular.woff2"), "Aktive Schrift Regular muss im Core-Precache sein");
-  assert.ok(precacheUrls.includes("./fonts/LauscherDisplay/LauscherDisplay-Bold.woff2"), "Überschriften-Schrift Display muss im Core-Precache sein");
+  for (const file of [...stylesheetPaths(ROOT), "css/icons/app-icon.jpg"]) {
+    assert.ok(precacheUrls.includes("./" + file), `${file} fehlt im Core-Precache`);
+  }
+  assert.ok(precacheUrls.includes("./css/fonts/LauscherSans/LauscherSans-Regular.woff2"), "Aktive Schrift Regular muss im Core-Precache sein");
+  assert.ok(precacheUrls.includes("./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2"), "Überschriften-Schrift Display muss im Core-Precache sein");
   for (const lazyRel of [
     "./samples/piano-bundle.js",
     "./samples/mascot-hd-bundle.js",
     "./samples/mascot-metal-bundle.js",
     "./knowledge-fr.js",
-    "./fonts/LauscherSans/LauscherSans-Italic.woff2"
+    "./css/fonts/LauscherSans/LauscherSans-Italic.woff2"
   ]) {
     assert.ok(!precacheUrls.includes(lazyRel), `${lazyRel} darf nicht im blockierenden Core-Precache liegen`);
     assert.ok(typeof runtimeKeys[lazyRel] === "string" && runtimeKeys[lazyRel].includes("?h="), `${lazyRel} muss im hash-versionierten Runtime-Cache stehen`);

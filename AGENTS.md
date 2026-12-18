@@ -6,10 +6,10 @@ Gemeinsame Anleitung für alle KI-Assistenten (Claude über [CLAUDE.md](CLAUDE.m
 
 | Datei | Wann lesen |
 |---|---|
-| [CODEBASE_MAP.md](CODEBASE_MAP.md) | Automatischer Zeilen-Wegweiser (`styles.css`-Sektionen, `index.html`-Views/Modals, `js/*.js`-Einstiegspunkte; `scripts/build-map.py`) |
+| [CODEBASE_MAP.md](CODEBASE_MAP.md) | Automatischer Zeilen-Wegweiser (`css/*.css`-Sektionen, `index.html`-Views/Modals, `js/*.js`-Einstiegspunkte; `scripts/build-map.py`) |
 | [.claude/rules/architecture.md](.claude/rules/architecture.md) | Dateikarte (Basis, Kern, Modi, Werkzeuge), Navigation, Checkliste neuer Modus |
 | [.claude/rules/i18n.md](.claude/rules/i18n.md) | 10 Sprachen, `i18n/*.js`, Batch-Übersetzung, Typografie (`U+00A0`/FR), Wissen, RTL |
-| [.claude/rules/ui-design.md](.claude/rules/ui-design.md) | Oberfläche, `styles.css`, feste Übungshöhe (`.fit-*`), A11y, Schrift, Themes, Text-Smoke |
+| [.claude/rules/ui-design.md](.claude/rules/ui-design.md) | Oberfläche, `css/*.css`, feste Übungshöhe (`.fit-*`), A11y, Schrift, Themes, Text-Smoke |
 | [.claude/rules/exercise-modes.md](.claude/rules/exercise-modes.md) | `EXERCISE_MODE_REGISTRY`, Generatoren, Fehler-Wiederholung, Tagesrunde, Lernpfade, Entdecker, Hausaufgaben, Tutorials |
 | [.claude/rules/audio.md](.claude/rules/audio.md) | `audio.js`, Wiedergabe, Rhythmus-Latenz, iOS-Audio, Mikrofon/Tuner, Hintergrund |
 | [.claude/rules/data-storage.md](.claude/rules/data-storage.md) | `localStorage`/`sessionStorage`-Schlüssel, Profil-Migration, Import/Export, Erststart, eigene Themes |
@@ -30,7 +30,7 @@ Gemeinsame Anleitung für alle KI-Assistenten (Claude über [CLAUDE.md](CLAUDE.m
 - **Speicher & Destruktives:** `localStorage` immer in `try/catch`; Profil-Strukturänderungen nur mit hochgezählter `PROFILE_SCHEMA_VERSION` + Migration (`data-storage.md`); Tageswerte immer lokal (`getLocalDateKey` / `getLevelStatsDay`). Wiederherstellbares sofort löschen + `showUndoToast`; Unwiderrufliches doppelt bestätigen.
 - **Rechtstexte** ([legal.js](legal.js), DE + EN) bei neuen Funktionen, Datenverarbeitungen, Bibliotheken, Fonts oder Samples nachpflegen.
 - **Erzeugte Dateien nie von Hand bearbeiten:** `sw.js`, `i18n/dist/*`, `lauscher-mobile.html`, `samples/*-bundle.js`, `CODEBASE_MAP.md`.
-- **Dateinamen im Repo auf Englisch** (Kommentare meist Deutsch, Bezeichner Englisch). Abgeschaltete Features über Schalter-Konstanten statt gelöschtem Code. Neue JS-/CSS-Dateien nur in [index.html](index.html) einbinden (sonstige Web-Dateien in `collect_assets()` in `scripts/build-sw.py`).
+- **Dateinamen im Repo auf Englisch** (Kommentare meist Deutsch, Bezeichner Englisch). Abgeschaltete Features über Schalter-Konstanten statt gelöschtem Code. CSS-Dateien unter `css/` folgen der Link-Reihenfolge in `index.html` (zuerst `tokens-themes.css`, zuletzt `exercise-fit-touch.css`). Neue JS-/CSS-Dateien nur in [index.html](index.html) einbinden (sonstige Web-Dateien in `collect_assets()` in `scripts/build-sw.py`).
 - **Frischer Checkout/Worktree:** zuerst `scripts/samples.sh pull`. **`docs/`** liegt nur lokal (`.gitignore`, nie committen); Wünsche „für später“ in `docs/ideas.md` eintragen und vor Arbeiten dort nachsehen.
 
 ## Standard-Workflow: Übersetzungen (DE+EN-first)

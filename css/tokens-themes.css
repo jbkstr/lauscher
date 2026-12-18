@@ -1,0 +1,1130 @@
+/* =====================================================
+   SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
+   Angepasster Fork von Andika 7.000 mit 4 echten Gewichten (Regular, Medium, SemiBold, Bold)
+   samt Kursiv-Schnitten, eingebackenen Buchstaben-/Ziffern-Varianten, ergänztem ♮ und
+   optisch zentrierten Metriken (kein ascent-override-Workaround mehr nötig).
+   4-Stufen-Zuordnung passend zur CSS-Gewichtsskala der App:
+     100–499 → Regular (400)  |  500–649 → Medium (500)
+     650–749 → SemiBold (600) |  750–1000 → Bold (700)
+   ===================================================== */
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Regular.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Medium.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-SemiBold.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Bold.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-Italic.woff2") format("woff2");
+  font-weight: 100 499;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-MediumItalic.woff2") format("woff2");
+  font-weight: 500 649;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2") format("woff2");
+  font-weight: 650 749;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lauscher Sans";
+  src: url("fonts/LauscherSans/LauscherSans-BoldItalic.woff2") format("woff2");
+  font-weight: 750 1000;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* =====================================================
+   ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
+   Angepasster Fork von Ysabeau (wght=700, Versalziffern lnum, 1,08× optisch an
+   Lauscher Sans angeglichen, ergänzte Musikvorzeichen ♯/♭/♮, zentrierte Metriken).
+   ===================================================== */
+@font-face {
+  font-family: "Lauscher Display";
+  src: url("fonts/LauscherDisplay/LauscherDisplay-Bold.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: "Lauscher Display", "Lauscher Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Waldlichtung & Salbei Farbpalette (Hell) */
+  --bg-base: #FAF7F2;
+  --surface-white: #FFFFFF;
+  --surface-card: var(--surface-white);
+  --surface-warm: #F3EFE6;
+  --surface-soft: var(--surface-warm);
+  --surface-hover: #EAE4D7;
+
+  /* Pastell-Akzente */
+  --sage: #B8E0C8;
+  --sage-soft: #E5F4EB;
+  --sage-strong: #2A6648; /* ≥ 4,5:1 auf --sage & --sage-soft */
+
+  --peach: #FFD6BA;
+  --peach-soft: #FFF0E5;
+  --peach-strong: #9C4A1A;
+
+  --lilac: #DCD3FF;
+  --lilac-soft: #F2EEFF;
+  --lilac-strong: #4A3B8C;
+
+  /* Waschbär-Kontrast, Minimalistische Icon-Tinte & Text */
+  --icon-ink: #232533;
+  --raccoon-dark: #3D405B;
+  --raccoon-mid: #5E6278;
+  --raccoon-muted: #66697E; /* ≥ 4.5:1 auf allen Flächen */
+  --text-muted: var(--raccoon-muted);
+  --border-soft: rgba(61, 64, 91, 0.11);
+  --border-strong: rgba(61, 64, 91, 0.22);
+  --tint-subtle: rgba(61, 64, 91, 0.08);
+  --tint-subtle-soft: rgba(61, 64, 91, 0.07);
+
+  /* Semantische UI- & Klavier-Tokens */
+  --btn-primary-bg: var(--raccoon-dark);
+  --btn-primary-fg: #FFFFFF;
+  --on-strong-accent: #FFFFFF;
+  --mute-bg: #FDE8E8;
+  --mute-border: rgba(217, 107, 107, 0.3);
+  --dot-idle-bg: #D2CEC4;
+  --piano-white-active-bg: var(--surface-white);
+  --piano-white-active-ink: var(--raccoon-dark);
+  --piano-black-bg-top: #3D405B;
+  --piano-black-bg-bottom: #242639;
+  --piano-black-border: #1C1E2E;
+  --piano-black-out-bg: #8E91A2;
+  --piano-black-out-border: #66697A;
+  --piano-black-solfege-bg: #FAF7F2;
+  --piano-black-solfege-ink: #3D405B;
+  --key-wrong-bg: #F8CACA;
+  --key-wrong-ink: #3D405B;
+  --backdrop-scrim: rgba(61, 64, 91, 0.45);
+
+  /* Statusfarben (Flächen, Rahmen & Symbole): ≥ 3:1 auf Seitengrund und Karte (WCAG 1.4.11) */
+  --status-ok: #449E71;
+  --status-warn: #D5751C;
+  --status-err: #D96B6B;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: #087B4E;
+  --status-warn-text: #A75300;
+  --status-err-text: #B3494C;
+
+  /* Nur 3 Stufen: Chips & kleine Flächen / Knöpfe & Icon-Kacheln / Karten */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 4px 16px rgba(61, 64, 91, 0.06);
+  --shadow-float: 0 10px 28px rgba(61, 64, 91, 0.14);
+  --tactile-edge: rgba(61, 64, 91, 0.14);
+  --tactile-edge-solid: rgba(24, 26, 40, 0.24);
+  color-scheme: light;
+}
+
+/* Theme 2 (Hell): Morgentau & Küste */
+:root[data-theme="morgentau"] {
+  --bg-base: #F3F8FA;
+  --surface-white: #FFFFFF;
+  --surface-warm: #E7F0F4;
+  --surface-hover: #DCE8EE;
+
+  --sage: #B5DCE8;
+  --sage-soft: #E5F4F8;
+  --sage-strong: #1F6074;
+
+  --peach: #F9DFC6;
+  --peach-soft: #FEF3E8;
+  --peach-strong: #944F1E;
+
+  --lilac: #C8D3F5;
+  --lilac-soft: #ECEFFD;
+  --lilac-strong: #39488E;
+
+  --icon-ink: #1E2836;
+  --raccoon-dark: #2E3B4E;
+  --raccoon-mid: #536378;
+  --raccoon-muted: #5D6B7E; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(46, 59, 78, 0.11);
+  --border-strong: rgba(46, 59, 78, 0.22);
+  --tint-subtle: rgba(46, 59, 78, 0.08);
+  --tint-subtle-soft: rgba(46, 59, 78, 0.06);
+
+  --status-ok: #3B98AE;
+  --status-warn: #D67427;
+  --status-err: #D6666D;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: #02758A;
+  --status-warn-text: #A75400;
+  --status-err-text: #B2464F;
+  --shadow-card: 0 4px 16px rgba(46, 59, 78, 0.06);
+  --shadow-float: 0 10px 28px rgba(46, 59, 78, 0.14);
+}
+
+/* Theme 3 (Hell): Abenddämmerung */
+:root[data-theme="abenddaemmerung"] {
+  --bg-base: #F7F4F8;
+  --surface-white: #FFFFFF;
+  --surface-warm: #EFEAF2;
+  --surface-hover: #E5DDE9;
+
+  --sage: #BFE0D4;
+  --sage-soft: #E8F5EF;
+  --sage-strong: #276852;
+
+  --peach: #F5CDC4;
+  --peach-soft: #FDEEEA;
+  --peach-strong: #933E30;
+
+  --lilac: #D8C7F5;
+  --lilac-soft: #F1EBFB;
+  --lilac-strong: #533688;
+
+  --icon-ink: #292236;
+  --raccoon-dark: #3E354F;
+  --raccoon-mid: #635875;
+  --raccoon-muted: #6E637E; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(62, 53, 79, 0.11);
+  --border-strong: rgba(62, 53, 79, 0.22);
+  --tint-subtle: rgba(62, 53, 79, 0.08);
+  --tint-subtle-soft: rgba(62, 53, 79, 0.06);
+
+  --status-ok: #3F9E78;
+  --status-warn: #DC6D45;
+  --status-err: #D5636E;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: #047854;
+  --status-warn-text: #AC4D29;
+  --status-err-text: #B14350;
+  --shadow-card: 0 4px 16px rgba(62, 53, 79, 0.06);
+  --shadow-float: 0 10px 28px rgba(62, 53, 79, 0.14);
+}
+
+/* Theme 5 (Hell): Ambient – neutral & erwachsen, kühles Papierweiß mit ruhigem Blau */
+:root[data-theme="ambient"] {
+  --bg-base: #F4F5F7;
+  --surface-white: #FFFFFF;
+  --surface-warm: #EBEDF1;
+  --surface-hover: #E0E3E9;
+
+  --sage: #CFE0D8;
+  --sage-soft: #EEF4F1;
+  --sage-strong: #2F6150;
+
+  --peach: #EADBC8;
+  --peach-soft: #F7F1E9;
+  --peach-strong: #85501F;
+
+  --lilac: #CED8E8;
+  --lilac-soft: #EEF2F8;
+  --lilac-strong: #34527E;
+
+  --icon-ink: #1C1F26;
+  --raccoon-dark: #23272F;
+  --raccoon-mid: #4A505C;
+  --raccoon-muted: #5C6270; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(35, 39, 47, 0.11);
+  --border-strong: rgba(35, 39, 47, 0.22);
+  --tint-subtle: rgba(35, 39, 47, 0.07);
+  --tint-subtle-soft: rgba(35, 39, 47, 0.05);
+
+  --btn-primary-bg: #34527E;
+  --btn-primary-fg: #FFFFFF;
+  --dot-idle-bg: #CBCFD6;
+  --piano-black-bg-top: #2E333D;
+  --piano-black-bg-bottom: #1C1F26;
+  --piano-black-border: #14161B;
+  --piano-black-solfege-bg: #F4F5F7;
+  --piano-black-solfege-ink: #23272F;
+  --key-wrong-ink: #23272F;
+  --backdrop-scrim: rgba(28, 31, 38, 0.45);
+
+  --status-ok: #3F9A72;
+  --status-warn: #CA7828;
+  --status-err: #D06868;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: #086A47;
+  --status-warn-text: #8F4A00;
+  --status-err-text: #A03E40;
+  --shadow-card: 0 4px 16px rgba(35, 39, 47, 0.06);
+  --shadow-float: 0 10px 28px rgba(35, 39, 47, 0.14);
+  --tactile-edge: rgba(35, 39, 47, 0.13);
+}
+
+/* Bonus-Theme (Hell – Kammermusiksaal): Konzertsaal „Klavierlack & Champagner-Gold“
+   Seidiges Alabaster & reines Kartenweiß, polierter Klavierlack als Primär-Signatur mit
+   champagnergoldener Schrift & zarten Gold-Intarsien; ruhige Galerie-Palette aus Seladon,
+   Stradivari-Bernstein & Champagner-Gold. Roter Flügelfilz exklusiv an der Klaviatur. */
+:root[data-theme="konzertsaal"] {
+  --bg-base: #F5F1EA;
+  --surface-white: #FFFFFF;
+  --surface-card: var(--surface-white);
+  --surface-warm: #ECE5DA;
+  --surface-soft: var(--surface-warm);
+  --surface-hover: #E3DACB;
+
+  /* Opern-Seladon, Stradivari-Bernstein & Champagner-Gold */
+  --sage: #CFE0D8;
+  --sage-soft: #EDF5F1;
+  --sage-strong: #1D5645;
+
+  --peach: #EED4C4;
+  --peach-soft: #FBF0EA;
+  --peach-strong: #8A3822;
+
+  --lilac: #E8DAC0;
+  --lilac-soft: #F7F0E2;
+  --lilac-strong: #6D4F19;
+
+  --icon-ink: #181513;
+  --raccoon-dark: #1B1816;
+  --raccoon-mid: #544C45;
+  --raccoon-muted: #5E554D; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(154, 120, 58, 0.14);
+  --border-strong: rgba(154, 120, 58, 0.28);
+  --tint-subtle: rgba(27, 24, 22, 0.06);
+  --tint-subtle-soft: rgba(27, 24, 22, 0.038);
+
+  --btn-primary-bg: #1E1A18;
+  --btn-primary-fg: #F7E5BE;
+  --dot-idle-bg: #DBD2C3;
+  --piano-white-active-bg: #FDFBF6;
+  --piano-white-active-ink: #1B1816;
+  --piano-black-bg-top: #312B28;
+  --piano-black-bg-bottom: #120F0E;
+  --piano-black-border: #0A0807;
+  --piano-black-solfege-bg: #FAF6EE;
+  --piano-black-solfege-ink: #1B1816;
+  --key-wrong-bg: #F6DDD0;
+  --key-wrong-ink: #1B1816;
+  --backdrop-scrim: rgba(24, 20, 17, 0.46);
+
+  --status-ok: #2A7D62;
+  --status-warn: #B86F1D;
+  --status-err: #A83542;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: #185A45;
+  --status-warn-text: #7E480A;
+  --status-err-text: #942834;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 1px 2px rgba(27, 24, 22, 0.04), 0 8px 24px rgba(34, 24, 14, 0.065);
+  --shadow-float: 0 16px 38px rgba(27, 22, 16, 0.16);
+  --tactile-edge: rgba(27, 24, 22, 0.16);
+  --tactile-edge-solid: rgba(27, 24, 22, 0.28);
+
+  /* Konzertsaal-Signatur */
+  --concert-bg-top: #FAF7F1;
+  --concert-bg-bot: #ECE3D3;
+  --concert-gold: #BA9144;
+  --concert-gold-text: #78571A;
+  --concert-gold-inlay: linear-gradient(90deg, rgba(186, 145, 68, 0) 6%, rgba(186, 145, 68, 0.56) 50%, rgba(186, 145, 68, 0) 94%);
+  --concert-gold-inlay-strong: linear-gradient(90deg, rgba(186, 145, 68, 0) 4%, rgba(186, 145, 68, 0.90) 50%, rgba(186, 145, 68, 0) 96%);
+  --concert-rim: rgba(176, 138, 66, 0.13);
+  --concert-sheen: rgba(255, 255, 255, 0.92);
+  --concert-lacquer: linear-gradient(180deg, #2D2724 0%, #161311 100%);
+  --concert-felt: #8C1D2C;
+  --concert-felt-deep: #580F1B;
+  --concert-paper: #FAF6EE;
+  --concert-switch-on-bg: #1E1A18;
+  --concert-switch-on-knob: #F3D99E;
+}
+
+/* Bonus-Theme (Hell – Tageslicht-Regie): Analog-Studio „Taktile Studio-Konsole“
+   Eloxiertes Aluminium, gefräste Modul-Frontplatten, eingelassene Displays,
+   mechanische Tastenkappen und runde Hardware-LED-Punkte (Braun / Studer / TE). */
+:root[data-theme="analogstudio"] {
+  --bg-base: #E3E1DB;
+  --surface-white: #F4F3EE;
+  --surface-card: var(--surface-white);
+  --surface-warm: #DBD9D2;
+  --surface-soft: var(--surface-warm);
+  --surface-hover: #D2CFC7;
+
+  /* Oszilloskop-Grün, Signal-Orange & Patch-Stahlblau */
+  --sage: #B3DACB;
+  --sage-soft: #E2F1EB;
+  --sage-strong: #165C47;
+
+  --peach: #F2C0A2;
+  --peach-soft: #FCEBE0;
+  --peach-strong: #94360C;
+
+  --lilac: #BCCDE0;
+  --lilac-soft: #E5EDF6;
+  --lilac-strong: #254C73;
+
+  --icon-ink: #181A1D;
+  --raccoon-dark: #1E2024;
+  --raccoon-mid: #4A4E55;
+  --raccoon-muted: #50545C; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(27, 29, 32, 0.12);
+  --border-strong: rgba(27, 29, 32, 0.24);
+  --tint-subtle: rgba(27, 29, 32, 0.07);
+  --tint-subtle-soft: rgba(27, 29, 32, 0.045);
+
+  --btn-primary-bg: #C64814;
+  --btn-primary-fg: #FFFFFF;
+  --on-strong-accent: #FFFFFF;
+  --dot-idle-bg: #C5C2BA;
+  --piano-white-active-bg: #F9F8F5;
+  --piano-white-active-ink: #1E2024;
+  --piano-black-bg-top: #32353A;
+  --piano-black-bg-bottom: #16181A;
+  --piano-black-border: #0C0D0E;
+  --piano-black-solfege-bg: #F4F3EE;
+  --piano-black-solfege-ink: #1E2024;
+  --key-wrong-bg: #F5CBB6;
+  --key-wrong-ink: #1E2024;
+  --backdrop-scrim: rgba(22, 24, 26, 0.46);
+
+  --status-ok: #248263;
+  --status-warn: #B46F17;
+  --status-err: #BF3E26;
+  --status-ok-text: #155A45;
+  --status-warn-text: #7E4505;
+  --status-err-text: #9C2C19;
+
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgba(27, 29, 32, 0.07), 0 5px 12px rgba(27, 29, 32, 0.05);
+  --shadow-float: 0 14px 32px rgba(22, 24, 26, 0.18);
+  --tactile-edge: rgba(27, 29, 32, 0.18);
+  --tactile-edge-solid: rgba(22, 24, 26, 0.30);
+
+  /* Analog-Studio-Signatur */
+  --studio-signal: #D8531C;
+  --studio-btn-edge: #8F3009;
+  --studio-led-green: #22B873;
+  --studio-led-amber: #EA6428;
+  --studio-led-blue: #3A76B5;
+  --studio-led-off: #B9B6AE;
+  --studio-nav-active-bg: #22252A;
+  --studio-nav-active-fg: #F4F3EE;
+  --studio-display-bg: #F8F3E4;
+  --studio-display-lit: #FBECC9;
+  --studio-display-inset: inset 0 2px 6px rgba(27, 29, 32, 0.11), inset 0 0 0 1px rgba(27, 29, 32, 0.16), 0 1px 0 rgba(255, 255, 255, 0.85);
+  --studio-module-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 0 0 1px rgba(27, 29, 32, 0.10), 0 2px 0 rgba(27, 29, 32, 0.08), 0 5px 12px rgba(27, 29, 32, 0.05);
+  --studio-keycap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90), 0 0 0 1px rgba(27, 29, 32, 0.13), 0 2.5px 0 rgba(27, 29, 32, 0.18);
+  --studio-keycap-active: inset 0 1px 2px rgba(27, 29, 32, 0.12), 0 0 0 1px rgba(27, 29, 32, 0.16), 0 0.5px 0 rgba(27, 29, 32, 0.22);
+  --studio-chassis-dot: rgba(27, 29, 32, 0.085);
+  --studio-tick: rgba(27, 29, 32, 0.22);
+  --studio-note-bg: #EFECE3;
+}
+
+/* Mitternachts-Jazz & Klangkosmos sind reine Nacht-Themes – ihre Tokens stehen im Dark-Block */
+
+/* Dark Mode Basis (Waldlichtung & Salbei Dunkelgrau) */
+:root[data-appearance="dark"] {
+  --bg-base: #212329;
+  --surface-white: #2B2E36;
+  --surface-card: var(--surface-white);
+  --surface-warm: #343842;
+  --surface-hover: #3F4451;
+
+  --sage: #355847; /* --sage-strong darauf ≥ 4,5:1 */
+  --sage-soft: #283C33;
+  --sage-strong: #8FD7B0;
+
+  --peach: #6B4737;
+  --peach-soft: #3D2D27;
+  --peach-strong: #FFC099;
+
+  --lilac: #4B4173;
+  --lilac-soft: #312C48;
+  --lilac-strong: #CABEFF;
+
+  --icon-ink: #F2F3F7;
+  --raccoon-dark: #ECEDF3;
+  --raccoon-mid: #B8BDCB;
+  --raccoon-muted: #9DA3B5; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(236, 237, 243, 0.10);
+  --border-strong: rgba(236, 237, 243, 0.22);
+  --tint-subtle: rgba(236, 237, 243, 0.09);
+  --tint-subtle-soft: rgba(236, 237, 243, 0.07);
+
+  --btn-primary-bg: #8FD7B0; /* Akzentton statt Reinweiß: weicher im Dunkeln */
+  --btn-primary-fg: #16201B;
+  --on-strong-accent: #1B1E24;
+  --mute-bg: #4A2B2F;
+  --mute-border: rgba(230, 126, 126, 0.42);
+  --dot-idle-bg: #555A68;
+  --piano-white-active-bg: #DCE0E8;
+  --piano-white-active-ink: #22252F;
+  --piano-black-bg-top: #1E212B;
+  --piano-black-bg-bottom: #15171E;
+  --piano-black-border: #0F1117;
+  --piano-black-out-bg: #5E6376;
+  --piano-black-out-border: #323644;
+  --piano-black-solfege-bg: #2D313B;
+  --piano-black-solfege-ink: #ECEDF3;
+  --key-wrong-bg: #6A3438;
+  --key-wrong-ink: #FFE2E2;
+  --backdrop-scrim: rgba(16, 18, 24, 0.68);
+
+  --status-ok: #5EC290;
+  --status-warn: #F09C52;
+  --status-err: #E67E7E;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: #EF8686;
+
+  --shadow-card: 0 4px 16px rgba(10, 12, 16, 0.28);
+  --shadow-float: 0 12px 30px rgba(8, 10, 14, 0.42);
+  --tactile-edge: rgba(8, 10, 14, 0.42);
+  --tactile-edge-solid: rgba(8, 10, 14, 0.46);
+  color-scheme: dark;
+}
+
+/* Theme 2 (Dunkelgrau): Morgentau & Küste */
+:root[data-theme="morgentau"][data-appearance="dark"] {
+  --bg-base: #1E232A;
+  --surface-white: #272E37;
+  --surface-warm: #303844;
+  --surface-hover: #3B4452;
+
+  --sage: #315663;
+  --sage-soft: #233B44;
+  --sage-strong: #87D4E6;
+
+  --peach: #684B39;
+  --peach-soft: #3D2F27;
+  --peach-strong: #F7C79E;
+
+  --lilac: #424B74;
+  --lilac-soft: #2C314A;
+  --lilac-strong: #B8C6FF;
+
+  --icon-ink: #F0F4F8;
+  --raccoon-dark: #E8EEF4;
+  --raccoon-mid: #B4C0CE;
+  --raccoon-muted: #97A4B5; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(232, 238, 244, 0.10);
+  --border-strong: rgba(232, 238, 244, 0.22);
+  --tint-subtle: rgba(232, 238, 244, 0.09);
+  --tint-subtle-soft: rgba(232, 238, 244, 0.07);
+  --btn-primary-bg: #87D4E6;
+  --btn-primary-fg: #132028;
+
+  --status-ok: #59B9CE;
+  --status-warn: #EC9854;
+  --status-err: #E47B82;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: #ED838A;
+}
+
+/* Theme 3 (Dunkelgrau): Abenddämmerung */
+:root[data-theme="abenddaemmerung"][data-appearance="dark"] {
+  --bg-base: #22202A;
+  --surface-white: #2C2936;
+  --surface-warm: #353141;
+  --surface-hover: #403C4E;
+
+  --sage: #325649; /* --sage-strong darauf ≥ 4,5:1 */
+  --sage-soft: #263E36;
+  --sage-strong: #8ED4BA;
+
+  --peach: #6B423B;
+  --peach-soft: #3F2A27;
+  --peach-strong: #F9B8AC;
+
+  --lilac: #4E3E73;
+  --lilac-soft: #332A4A;
+  --lilac-strong: #CDB8FF;
+
+  --icon-ink: #F2EFF7;
+  --raccoon-dark: #ECE9F4;
+  --raccoon-mid: #BCB6CB;
+  --raccoon-muted: #A19BB2; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(236, 233, 244, 0.10);
+  --border-strong: rgba(236, 233, 244, 0.22);
+  --tint-subtle: rgba(236, 233, 244, 0.09);
+  --tint-subtle-soft: rgba(236, 233, 244, 0.07);
+  --btn-primary-bg: #CDB8FF;
+  --btn-primary-fg: #1E1830;
+
+  --status-ok: #5EC09B;
+  --status-warn: #ED8D69;
+  --status-err: #E67984;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: #E97C87;
+}
+
+/* Theme 5 (Dunkel): Ambient – Anthrazit */
+:root[data-theme="ambient"][data-appearance="dark"] {
+  --bg-base: #16181C;
+  --surface-white: #1F2228;
+  --surface-warm: #282C33;
+  --surface-hover: #323740;
+
+  --sage: #2F4A40;
+  --sage-soft: #222E2A;
+  --sage-strong: #92CDB4;
+
+  --peach: #5A4634;
+  --peach-soft: #2E2721;
+  --peach-strong: #E7C39C;
+
+  --lilac: #34445E;
+  --lilac-soft: #232B38;
+  --lilac-strong: #A9C3E6;
+
+  --icon-ink: #EEF0F3;
+  --raccoon-dark: #E3E6EB;
+  --raccoon-mid: #B2B8C2;
+  --raccoon-muted: #9CA3AF; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(227, 230, 235, 0.10);
+  --border-strong: rgba(227, 230, 235, 0.22);
+  --tint-subtle: rgba(227, 230, 235, 0.08);
+  --tint-subtle-soft: rgba(227, 230, 235, 0.06);
+  --btn-primary-bg: #8DB3E2;
+  --btn-primary-fg: #121821;
+  --piano-black-solfege-bg: #2B3038;
+  --piano-black-solfege-ink: #E3E6EB;
+
+  --status-ok: #5FBF94;
+  --status-warn: #E69A55;
+  --status-err: #E17C7C;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: #EA8888;
+}
+
+/* Bonus-Theme (Dunkel – Großer Saal): Konzertsaal „Klavierlack & Champagner-Gold“
+   Tiefes Klavierlack-Ebenholz, feine goldene Spiegelkante auf satinierten Flächen,
+   gebürstetes Champagner-Gold als Primär-Signatur; Seladon & Stradivari-Bernstein als ruhige Nebenfarben. */
+:root[data-theme="konzertsaal"][data-appearance="dark"] {
+  --bg-base: #11100F;
+  --surface-white: #1A1816;
+  --surface-card: var(--surface-white);
+  --surface-warm: #24211F;
+  --surface-soft: var(--surface-warm);
+  --surface-hover: #2E2A27;
+
+  /* Opern-Seladon, Stradivari-Bernstein & Champagner-Gold */
+  --sage: #21443A;
+  --sage-soft: #152A24;
+  --sage-strong: #84D4B8;
+
+  --peach: #573026;
+  --peach-soft: #2F1B16;
+  --peach-strong: #F2B29C;
+
+  --lilac: #4A3B20;
+  --lilac-soft: #282013;
+  --lilac-strong: #E6C682;
+
+  --icon-ink: #F8F3EB;
+  --raccoon-dark: #F5F0E7;
+  --raccoon-mid: #C7BEB3;
+  --raccoon-muted: #A69E94; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(230, 198, 130, 0.12);
+  --border-strong: rgba(230, 198, 130, 0.26);
+  --tint-subtle: rgba(230, 198, 130, 0.08);
+  --tint-subtle-soft: rgba(230, 198, 130, 0.05);
+  --btn-primary-bg: #E2C17A;
+  --btn-primary-fg: #171310;
+  --on-strong-accent: #171310;
+  --mute-bg: #3A1B20;
+  --mute-border: rgba(240, 144, 154, 0.42);
+  --dot-idle-bg: #38332E;
+
+  --piano-white-active-bg: #EFE9DF;
+  --piano-white-active-ink: #171310;
+  --piano-black-bg-top: #2A2522;
+  --piano-black-bg-bottom: #090807;
+  --piano-black-border: #050404;
+  --piano-black-out-bg: #453E38;
+  --piano-black-out-border: #26221F;
+  --piano-black-solfege-bg: #2A2521;
+  --piano-black-solfege-ink: #F5F0E7;
+  --key-wrong-bg: #48241E;
+  --key-wrong-ink: #FFE2D8;
+  --backdrop-scrim: rgba(8, 7, 6, 0.78);
+
+  --status-ok: #7AD1B2;
+  --status-warn: #EEB868;
+  --status-err: #F0909A;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: var(--status-err);
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --shadow-float: 0 18px 42px rgba(0, 0, 0, 0.64);
+  --tactile-edge: rgba(0, 0, 0, 0.52);
+  --tactile-edge-solid: rgba(0, 0, 0, 0.68);
+
+  --concert-bg-top: #181513;
+  --concert-bg-bot: #0C0B0A;
+  --concert-gold: #E2C17A;
+  --concert-gold-text: #E6C682;
+  --concert-gold-inlay: linear-gradient(90deg, rgba(226, 193, 122, 0) 6%, rgba(226, 193, 122, 0.48) 50%, rgba(226, 193, 122, 0) 94%);
+  --concert-gold-inlay-strong: linear-gradient(90deg, rgba(226, 193, 122, 0) 4%, rgba(226, 193, 122, 0.90) 50%, rgba(226, 193, 122, 0) 96%);
+  --concert-rim: rgba(230, 198, 130, 0.10);
+  --concert-sheen: rgba(242, 214, 156, 0.14);
+  --concert-lacquer: linear-gradient(180deg, #ECD298 0%, #CCA250 100%);
+  --concert-felt: #A82638;
+  --concert-felt-deep: #64111D;
+  --concert-paper: #161412;
+  --concert-switch-on-bg: #E2C17A;
+  --concert-switch-on-knob: #171310;
+  color-scheme: dark;
+}
+
+/* Bonus-Theme (Dunkel – Nacht-Mix): Analog-Studio „Taktile Studio-Konsole“
+   Mattschwarzes Rack-Graphit, gefräste Module, eingelassenes VU-/Oszilloskop-Display,
+   Signal-Orange als Master-Transport, Oszilloskop-Grün & Monitor-Blau. */
+:root[data-theme="analogstudio"][data-appearance="dark"] {
+  --bg-base: #111214;
+  --surface-white: #1B1D20;
+  --surface-card: var(--surface-white);
+  --surface-warm: #24272B;
+  --surface-soft: var(--surface-warm);
+  --surface-hover: #2E3237;
+
+  /* LED-Grün, Signal-Orange & Patch-Blau */
+  --sage: #1B493C;
+  --sage-soft: #132E27;
+  --sage-strong: #62D8A8;
+
+  --peach: #663116;
+  --peach-soft: #361E11;
+  --peach-strong: #FF9E64;
+
+  --lilac: #223A54;
+  --lilac-soft: #162538;
+  --lilac-strong: #90B9E6;
+
+  --icon-ink: #F3F2EE;
+  --raccoon-dark: #EEEDE9;
+  --raccoon-mid: #B8B8B3;
+  --raccoon-muted: #9E9F9A; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(238, 237, 233, 0.09);
+  --border-strong: rgba(238, 237, 233, 0.20);
+  --tint-subtle: rgba(238, 237, 233, 0.07);
+  --tint-subtle-soft: rgba(238, 237, 233, 0.045);
+  --btn-primary-bg: #F07630;
+  --btn-primary-fg: #140A05;
+  --on-strong-accent: #111214;
+  --mute-bg: #3A1D17;
+  --mute-border: rgba(242, 130, 106, 0.42);
+  --dot-idle-bg: #34373B;
+
+  --piano-white-active-bg: #E8E7E2;
+  --piano-white-active-ink: #111214;
+  --piano-black-bg-top: #26292E;
+  --piano-black-bg-bottom: #090A0B;
+  --piano-black-border: #040405;
+  --piano-black-out-bg: #45494F;
+  --piano-black-out-border: #282B30;
+  --piano-black-solfege-bg: #282B30;
+  --piano-black-solfege-ink: #EEEDE9;
+  --key-wrong-bg: #482216;
+  --key-wrong-ink: #FFE1D4;
+  --backdrop-scrim: rgba(5, 6, 7, 0.78);
+
+  --status-ok: #62D8A8;
+  --status-warn: #F4B860;
+  --status-err: #F2826A;
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: var(--status-err);
+
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 20px rgba(0, 0, 0, 0.44);
+  --shadow-float: 0 16px 40px rgba(0, 0, 0, 0.66);
+  --tactile-edge: rgba(0, 0, 0, 0.55);
+  --tactile-edge-solid: rgba(0, 0, 0, 0.72);
+
+  --studio-signal: #F07630;
+  --studio-btn-edge: #9A4110;
+  --studio-led-green: #43E59D;
+  --studio-led-amber: #FF8742;
+  --studio-led-blue: #78B6F6;
+  --studio-led-off: #3A3D43;
+  --studio-nav-active-bg: #2C3036;
+  --studio-nav-active-fg: #F5F4F0;
+  --studio-display-bg: #121417;
+  --studio-display-lit: #241D12;
+  --studio-display-inset: inset 0 2px 7px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.06);
+  --studio-module-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 0 0 1px rgba(0, 0, 0, 0.62), 0 2px 0 rgba(0, 0, 0, 0.48), 0 8px 18px rgba(0, 0, 0, 0.35);
+  --studio-keycap-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.60), 0 2.5px 0 rgba(0, 0, 0, 0.72);
+  --studio-keycap-active: inset 0 1px 3px rgba(0, 0, 0, 0.50), 0 0 0 1px rgba(0, 0, 0, 0.70), 0 0.5px 0 rgba(0, 0, 0, 0.80);
+  --studio-chassis-dot: rgba(255, 255, 255, 0.055);
+  --studio-tick: rgba(238, 237, 233, 0.20);
+  --studio-note-bg: #131518;
+  color-scheme: dark;
+}
+
+/* Bonus-Theme (Signature-Nacht): Klangkosmos – Tiefraum-Violett, Sternenfeld & Polarlicht
+   Bewusst kein Navy (das gehört Mitternachts-Jazz): violettes Tiefschwarz, Polarlicht-Verlauf
+   (Mint → Himmelblau → Violett) als einzige Signatur, Sternengold für Glanzpunkte. */
+:root[data-theme="klangkosmos"],
+:root[data-theme="klangkosmos"][data-appearance="dark"] {
+  --bg-base: #0A0817;
+  --surface-white: #15122B;
+  --surface-card: var(--surface-white);
+  --surface-warm: #1D1938;
+  --surface-soft: var(--surface-warm);
+  --surface-hover: #272247;
+
+  /* Polarlicht-Mint, Nebel-Violett & Sternengold */
+  --sage: #17504A;
+  --sage-soft: #0F302F;
+  --sage-strong: #74F0D2;
+
+  --peach: #3D2C70;
+  --peach-soft: #231A45;
+  --peach-strong: #C6B3FF;
+
+  --lilac: #53431C;
+  --lilac-soft: #2D2512;
+  --lilac-strong: #F7DA8F;
+
+  --icon-ink: #F4F2FF;
+  --raccoon-dark: #F1EFFF;
+  --raccoon-mid: #C0BAE2;
+  --raccoon-muted: #9C96C6; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(198, 179, 255, 0.13);
+  --border-strong: rgba(198, 179, 255, 0.26);
+  --tint-subtle: rgba(198, 179, 255, 0.085);
+  --tint-subtle-soft: rgba(198, 179, 255, 0.055);
+
+  --btn-primary-bg: #74F0D2;
+  --btn-primary-fg: #0A0817;
+  --on-strong-accent: #0A0817;
+  --mute-bg: #3A1733;
+  --mute-border: rgba(255, 147, 184, 0.42);
+  --dot-idle-bg: #2C2650;
+
+  --piano-white-active-bg: #F2F0FF;
+  --piano-white-active-ink: #0A0817;
+  --piano-black-bg-top: #1E1A3C;
+  --piano-black-bg-bottom: #07061A;
+  --piano-black-border: #030208;
+  --piano-black-out-bg: #352F62;
+  --piano-black-out-border: #1C183A;
+  --piano-black-solfege-bg: #221D44;
+  --piano-black-solfege-ink: #F1EFFF;
+  --key-wrong-bg: #4A1838;
+  --key-wrong-ink: #FFDAE8;
+  --backdrop-scrim: rgba(4, 3, 12, 0.82);
+
+  --status-ok: #74F0D2;
+  --status-warn: #F7DA8F;
+  --status-err: #FF93B8;
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: var(--status-err);
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --shadow-card: 0 1px 0 rgba(235, 230, 255, 0.05) inset, 0 10px 28px rgba(2, 1, 10, 0.55);
+  --shadow-float: 0 18px 44px rgba(2, 1, 10, 0.75);
+  --tactile-edge: rgba(2, 1, 10, 0.62);
+  --tactile-edge-solid: rgba(2, 1, 10, 0.80);
+
+  /* Klangkosmos-Signatur */
+  --cosmos-aurora: #74F0D2;
+  --cosmos-sky: #8FC4FF;
+  --cosmos-nebula: #B79CFF;
+  --cosmos-star: #F7DA8F;
+  --cosmos-gradient: linear-gradient(115deg, #7CF3D6 0%, #8FC4FF 52%, #B9A0FF 100%);
+  --cosmos-glass: rgba(21, 18, 43, 0.9);
+  color-scheme: dark;
+}
+
+/* Bonus-Theme 6 (Signature-Nacht): Mitternachts-Jazz */
+:root[data-theme="mitternacht"],
+:root[data-theme="mitternacht"][data-appearance="dark"] {
+  --bg-base: #0A0F1F;
+  --surface-white: #131B32;
+  --surface-card: var(--surface-white);
+  --surface-warm: #1B2542;
+  --surface-soft: var(--surface-warm);
+  --surface-hover: #243155;
+
+  /* Blue-Note-Kobalt, warmes Club-Bernstein & Rauch-Türkis */
+  --sage: #1E3A6B;
+  --sage-soft: #132548;
+  --sage-strong: #74B5FF;
+
+  --peach: #573C16;
+  --peach-soft: #31230E;
+  --peach-strong: #F4BE5E;
+
+  --lilac: #164849;
+  --lilac-soft: #102F33;
+  --lilac-strong: #58DCD0;
+
+  --icon-ink: #F2F6FF;
+  --raccoon-dark: #ECF2FF;
+  --raccoon-mid: #AFBDD9;
+  --raccoon-muted: #7D8FB5; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(132, 178, 255, 0.16);
+  --border-strong: rgba(244, 190, 94, 0.34);
+  --tint-subtle: rgba(116, 181, 255, 0.095);
+  --tint-subtle-soft: rgba(116, 181, 255, 0.06);
+
+  --btn-primary-bg: #F4BE5E;
+  --btn-primary-fg: #0A0F1F;
+  --on-strong-accent: #0A0F1F;
+  --mute-bg: #3B1829;
+  --mute-border: rgba(240, 118, 146, 0.45);
+  --dot-idle-bg: #2C3757;
+
+  --piano-white-active-bg: #EBF1FF;
+  --piano-white-active-ink: #0B1124;
+  --piano-black-bg-top: #18213D;
+  --piano-black-bg-bottom: #090D1A;
+  --piano-black-border: #050812;
+  --piano-black-out-bg: #323E60;
+  --piano-black-out-border: #1A223A;
+  --piano-black-solfege-bg: #1B2644;
+  --piano-black-solfege-ink: #ECF2FF;
+  --key-wrong-bg: #541B2D;
+  --key-wrong-ink: #FFD6E0;
+  --backdrop-scrim: rgba(5, 8, 18, 0.80);
+
+  --status-ok: #54D1B8;
+  --status-warn: #F4B954;
+  --status-err: #F0718D;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: var(--status-err);
+
+  --radius-sm: 11px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --shadow-card: 0 8px 24px rgba(3, 6, 16, 0.52);
+  --shadow-float: 0 16px 40px rgba(3, 6, 16, 0.72);
+  --tactile-edge: rgba(3, 6, 16, 0.62);
+  --tactile-edge-solid: rgba(3, 6, 16, 0.78);
+
+  /* Mitternachts-Jazz Signature-Akzente */
+  --jazz-amber: #F4BE5E;
+  --jazz-amber-glow: rgba(244, 190, 94, 0.24);
+  --jazz-blue: #74B5FF;
+  --jazz-blue-glow: rgba(116, 181, 255, 0.22);
+  --jazz-teal: #58DCD0;
+  --jazz-glass: rgba(19, 27, 50, 0.84);
+  color-scheme: dark;
+}
+
+/* Theme 4 (Schwarz & Erwachsen): Metal */
+:root[data-theme="metal"],
+:root[data-theme="metal"][data-appearance="dark"] {
+  --bg-base: #090A0D;
+  --surface-white: #121419;
+  --surface-card: var(--surface-white);
+  --surface-warm: #191C22;
+  --surface-soft: var(--surface-warm);
+  --surface-hover: #232730;
+
+  --sage: #1D3B54;
+  --sage-soft: #10202E;
+  --sage-strong: #6BB4EA;
+
+  --peach: #4D1922;
+  --peach-soft: #261015;
+  --peach-strong: #EB6A78;
+
+  --lilac: #232733;
+  --lilac-soft: #161922;
+  --lilac-strong: #A6B0C2;
+
+  --icon-ink: #F2F4F8;
+  --raccoon-dark: #ECEFF4;
+  --raccoon-mid: #A3ABB8;
+  --raccoon-muted: #7D8694; /* ≥ 4.5:1 auf allen Flächen */
+  --border-soft: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --tint-subtle: rgba(255, 255, 255, 0.08);
+  --tint-subtle-soft: rgba(255, 255, 255, 0.05);
+
+  --btn-primary-bg: #D3D9E2; /* Stahlweiß, leicht gedämpft */
+  --btn-primary-fg: #090A0D;
+  --on-strong-accent: #090A0D;
+  --mute-bg: #3D141B;
+  --mute-border: rgba(235, 106, 120, 0.45);
+  --dot-idle-bg: #343944;
+  --piano-white-active-bg: #E4E8EE;
+  --piano-white-active-ink: #0D0F13;
+  --piano-black-bg-top: #181B22;
+  --piano-black-bg-bottom: #0B0D10;
+  --piano-black-border: #050608;
+  --piano-black-out-bg: #3B404C;
+  --piano-black-out-border: #1C1F26;
+  --piano-black-solfege-bg: #1F232B;
+  --piano-black-solfege-ink: #ECEFF4;
+  --key-wrong-bg: #581A22;
+  --key-wrong-ink: #FFD6DA;
+  --backdrop-scrim: rgba(4, 5, 7, 0.78);
+
+  --status-ok: #46B884;
+  --status-warn: #E58C45;
+  --status-err: #E65A68;
+  /* Statusfarben als Schrift: ≥ 4.5:1 auf allen Flächen (Flächen/Icons nutzen weiter --status-*) */
+  --status-ok-text: var(--status-ok);
+  --status-warn-text: var(--status-warn);
+  --status-err-text: var(--status-err);
+
+  --radius-sm: 5px;
+  --radius-md: 7px;
+  --radius-lg: 10px;
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.55);
+  --shadow-float: 0 14px 34px rgba(0, 0, 0, 0.75);
+  --tactile-edge: rgba(0, 0, 0, 0.65);
+  --tactile-edge-solid: rgba(0, 0, 0, 0.75);
+  color-scheme: dark;
+}
+
+:root[data-theme="metal"] .account-card,
+:root[data-theme="metal"] .category-nav-card,
+:root[data-theme="metal"] .modal-dialog {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Formularelemente übernehmen die App-Schrift (Browser setzen sonst eine eigene) */
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+html, body {
+  background-color: var(--bg-base);
+  color: var(--raccoon-dark);
+  font-family: "Lauscher Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100vh;
+  max-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  /* iOS: kein Kontextmenü/Lupe bei langem Druck auf Bilder, Tasten & Kacheln */
+  -webkit-touch-callout: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* iOS-PWA (Standalone): vollbreiter, deckender Streifen an top: 0 unterdrückt den
+   WebKit-System-Blur (Scroll-Edge-Effekt) über dem App-Header. Nur im PWA-Modus aktiv
+   und in nativen Capacitor-Builds zusätzlich über data-native-app ausgeschlossen. */
+.pwa-top-edge-guard {
+  display: none;
+}
+
+@media (display-mode: standalone) {
+  :root:not([data-native-app="1"]) .pwa-top-edge-guard {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 12px;
+    height: max(env(safe-area-inset-top, 0px), 12px);
+    background-color: var(--bg-base);
+    pointer-events: none;
+    z-index: 75;
+  }
+
+  :root[data-theme="konzertsaal"]:not([data-native-app="1"]) .pwa-top-edge-guard {
+    background-color: var(--concert-bg-top);
+  }
+}
+
+input, textarea, select, [contenteditable="true"] {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.app-shell {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(0.65rem + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
+  padding-right: calc(0.85rem + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)));
+  padding-bottom: calc(0.75rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+  padding-left: calc(0.85rem + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .app-shell {
+    max-width: 650px;
+    padding-top: calc(1rem + max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)));
+    padding-right: calc(1.35rem + max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px)));
+    padding-bottom: calc(1.15rem + max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)));
+    padding-left: calc(1.35rem + max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px)));
+  }
+}
+
+@media (min-width: 1024px) {
+  .app-shell {
+    max-width: 720px;
+  }
+}

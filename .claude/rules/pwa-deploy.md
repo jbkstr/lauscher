@@ -23,7 +23,7 @@ Die Pflicht-Build-Schritte stehen in [AGENTS.md](../../AGENTS.md); hier die Hint
 ## Mobile-Bundle (`lauscher-mobile.html`)
 
 - ~30 MB, **nur lokal, nicht im Repo** (enthält alle Samples). Komplett eigenständige Einzeldatei mit allen CSS-, JS-, Font- und Sample-Inhalten inline. Nie direkt bearbeiten und nicht lesen (zu groß).
-- Erzeugt von [scripts/build-mobile-bundle.py](../../scripts/build-mobile-bundle.py) aus index.html: `styles.css` und alle `<script src>` werden inline eingesetzt, lokale Dateien aus CSS-`url(...)` (Fonts, Icons) als Base64 eingebettet, alle Sprach- und Sample-Platzhalter mit eingebettet. Neue Skript-/CSS-Dateien übernimmt es automatisch, sobald sie in index.html stehen.
+- Erzeugt von [scripts/build-mobile-bundle.py](../../scripts/build-mobile-bundle.py) aus index.html: `css/*.css` und alle `<script src>` werden inline eingesetzt, lokale Dateien aus CSS-`url(...)` (Fonts, Icons) als Base64 eingebettet, alle Sprach- und Sample-Platzhalter mit eingebettet. Neue Skript-/CSS-Dateien übernimmt es automatisch, sobald sie in index.html stehen.
 - `--check` prüft, ob es aktuell ist (Exit-Code 1 = veraltet); der Projekt-Check prüft den lokalen Stand (`--no-bundle` überspringt das).
 
 ## Deployment (GitHub Pages)

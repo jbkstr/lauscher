@@ -2,78 +2,105 @@
 
 Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht von Hand bearbeiten** – neu erzeugen mit `python3 scripts/build-map.py` (läuft bei `scripts/finish.py` automatisch mit).
 
-## `styles.css` (38614 Zeilen)
+## `css/tokens-themes.css` (1130 Zeilen)
 
 - `L1–66` SCHRIFT: Lauscher Sans (SIL Open Font License 1.1, siehe fonts/LauscherSans/OFL.txt)
-- `L67–1131` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
-- `L1132–1283` TOP APP BAR
-- `L1284–2343` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
-- `L2344–2644` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
-- `L2645–3317` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
-- `L3318–3935` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
-- `L3936–4803` AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
-- `L4804–5480` SOLFÈGE KLAVIATUR (H bis D)
-- `L5481–5534` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
-- `L5535–6283` MODALS & DIALOGE
-- `L6284–6447` STARTUP SPLASH ANIMATION (LAUSCHEBÄR LOGO)
-- `L6448–7106` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
-- `L7107–7291` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
-- `L7292–8630` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
-- `L8631–10407` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
-- `L10408–11095` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
-- `L11096–11325` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
-- `L11326–11430` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
-- `L11431–12438` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
-- `L12439–12598` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
-- `L12599–13151` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
-- `L13152–13171` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
-- `L13172–14072` METRONOM-ANSICHT (#viewMetronome)
-- `L14073–14189` RTL-UNTERSTÜTZUNG & ARABISCH/URDU-TYPOGRAFIE ([dir="rtl"] / [data-lang="ur"] / [data-…
-- `L14190–14756` ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
-- `L14757–15489` FESTE ÜBUNGSHÖHE (vor allem mobil)
-- `L15490–15580` MELODIE IM NOTENSYSTEM
-- `L15581–16670` CHROMATISCHER TUNER (#viewTuner)
-- `L16671–17248` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
-- `L17249–18379` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
-- `L18380–19147` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
-- `L19148–20706` VORMACHEN-DEMO / INTERAKTIVES ÜBUNGS-TUTORIAL
-- `L20707–21114` NOTATION: SYMBOLE, SPIELANWEISUNGEN & ABLAUF (Übung + Wissensmodul)
-- `L21115–21507` WISSENSMODUL: VORTRAGSZEICHEN, BEGRIFFE & SYMBOLE
-- `L21508–21810` Meilensteine (lokal, optional & unaufdringlich im Konto) + Bonus-Themes
-- `L21811–21861` MEILENSTEIN-THEMES: VEREDELTE AUSWAHLKARTEN
-- `L21862–22132` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
-- `L22133–23402` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
-- `L23403–23758` „… TREFFEN“: NACHSINGEN MIT RÜCKMELDUNG (js/sing-match.js)
-- `L23759–24189` MIDI-EINGABE, EINSTELLUNGEN & MIDI-SPIELÜBUNGEN
-- `L24190–24307` BARRIEREFREIHEIT: ZOOM & EINGABEFELDER
-- `L24308–25001` HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
-- `L25002–26458` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
-- `L26459–26865` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
-- `L26866–27003` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
-- `L27004–27845` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
-- `L27846–28376` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
-- `L28377–28689` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
-- `L28690–28984` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
-- `L28985–29113` WERKZEUG: KLAVIATUR (#viewPianoGuide)
-- `L29114–30922` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
-- `L30923–31636` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
-- `L31637–32523` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
-- `L32524–32675` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
-- `L32676–33577` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L33578–34678` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
-- `L34679–36290` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
-- `L36291–37257` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
-- `L37258–37695` ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
-- `L37696–38114` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
-- `L38115–38471` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
-- `L38472–38614` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
+- `L67–1130` ÜBERSCHRIFTEN-SCHRIFT: Lauscher Display (SIL OFL 1.1, fonts/LauscherDisplay/OFL.txt)
 
-## `index.html` (4564 Zeilen) – Views, Modals & Haupt-Container
+## `css/base-nav-views.css` (2804 Zeilen)
 
-- **Views:** `#viewHome` (L486), `#viewCategory` (L742), `#viewPaths` (L749), `#viewPathDetail` (L752), `#viewCategoryHelp` (L759), `#viewExamSetup` (L766), `#viewTools` (L773), `#viewKnowledge` (L922), `#viewKnowledgeDetail` (L1360), `#viewSpace` (L1367), `#viewExercise` (L1561), `#viewExamResult` (L1843), `#viewWarmup` (L1850), `#viewMetronome` (L1949), `#viewTuner` (L2084), `#viewFreeplay` (L2172), `#viewFretboard` (L2274), `#viewCircle` (L2444), `#viewCapo` (L2451), `#viewNashville` (L2458), `#viewDrone` (L2479), `#viewTranspose` (L2578), `#viewPianoGuide` (L2585)
-- **Modals:** `#exerciseTutorialBackdrop` (L1821), `#mixerBackdrop` (L2785), `#settingsBackdrop` (L2935), `#breakReminderBackdrop` (L3642), `#themeUnlockBackdrop` (L3659), `#homeworkShareBackdrop` (L3678), `#homeworkStartBackdrop` (L3722), `#whySoundBackdrop` (L3746), `#dailyRoundBackdrop` (L3765), `#explorerPinBackdrop` (L3806), `#accountSheetBackdrop` (L3846), `#profileImportBackdrop` (L4139), `#aboutBackdrop` (L4183)
-- **Kern-Anker:** `#startupSplash` (L132), `#welcomeOnboarding` (L175), `#a11yAnnouncer` (L1560), `#exerciseModuleCard` (L1588), `#bottomNav` (L2718)
-- **Skript-Ladeliste:** ab `L144` (92 `<script>`-Tags)
+- `L2–153` TOP APP BAR
+- `L154–1213` BÜHNE & SCROLLBARE ANSICHTEN (HOME, KATEGORIE, WISSEN)
+- `L1214–1514` UNTERSEITE EINES ÜBUNGSTYPS (#viewCategory)
+- `L1515–2187` PERSÖNLICHE STARTSEITEN-BEGRÜSSUNG & KONTO (#viewSpace)
+- `L2188–2804` WISSENS-BEREICH (HUB & DETAIL-UNTERSEITEN)
+
+## `css/exercise-stage.css` (1599 Zeilen)
+
+- `L2–869` AKTIVE ÜBUNGS-BÜHNE (#viewExercise)
+- `L870–1546` SOLFÈGE KLAVIATUR (H bis D)
+- `L1547–1599` FESTE UNTERE REITER-LEISTE (4 Icons, kein Text)
+
+## `css/modals-onboarding.css` (1757 Zeilen)
+
+- `L2–750` MODALS & DIALOGE
+- `L751–914` STARTUP SPLASH ANIMATION (LAUSCHEBÄR LOGO)
+- `L915–1573` ERSTSTART-ONBOARDING (SPRACHAUSWAHL & BEGRÜSSUNG)
+- `L1574–1757` THEME & DARK-MODE KONTRAST-ANPASSUNGEN
+
+## `css/rhythm-home-exams.css` (5860 Zeilen)
+
+- `L2–1340` RHYTHMUS-ÜBUNGEN: NOTATION & TAP-PAD
+- `L1341–3117` STARTSEITE: gruppierte Aktions-Karte (Weiterüben · Tagesrunde · Gerade knifflig)
+- `L3118–3805` EINSING-HELFER / VOCAL WARMUP (#viewWarmup)
+- `L3806–4035` TAKTILES 3D-GEFÜHL, SOFORT-JUICE & STREAK-HINWEISE
+- `L4036–4140` GEZEICHNETE EFFEKTE AM LAUSCHEBÄR & ERFOLG „RESONANZ“ (js/mascot-fx.js)
+- `L4141–5148` PRÜFUNGSMODUS (#viewExamSetup, #examStatusBar, #viewExamResult, #spaceExamHistoryCard)
+- `L5149–5308` MELODIE: RHYTHMISCHE PHRASEN & KOMBI-DIKTAT
+- `L5309–5860` NOTATION (NOTENLESEN): GROẞES OBERES NOTENSYSTEM,
+
+## `css/tools-exercise-layout.css` (5996 Zeilen)
+
+- `L2–21` WERKZEUGE (#viewTools) & WERKZEUG-HINWEISE (#viewTuner)
+- `L22–922` METRONOM-ANSICHT (#viewMetronome)
+- `L923–1039` RTL-UNTERSTÜTZUNG & ARABISCH/URDU-TYPOGRAFIE ([dir="rtl"] / [data-lang="ur"] / [data-…
+- `L1040–1606` ÜBER LAUSCHEBÄR MODAL (#aboutBackdrop)
+- `L1607–2339` FESTE ÜBUNGSHÖHE (vor allem mobil)
+- `L2340–2430` MELODIE IM NOTENSYSTEM
+- `L2431–3520` CHROMATISCHER TUNER (#viewTuner)
+- `L3521–4098` FREIES SPIEL / KLANG-LABOR (#viewFreeplay)
+- `L4099–5229` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
+- `L5230–5996` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
+
+## `css/tutorials-notation-themes.css` (4255 Zeilen)
+
+- `L2–1560` VORMACHEN-DEMO / INTERAKTIVES ÜBUNGS-TUTORIAL
+- `L1561–1968` NOTATION: SYMBOLE, SPIELANWEISUNGEN & ABLAUF (Übung + Wissensmodul)
+- `L1969–2361` WISSENSMODUL: VORTRAGSZEICHEN, BEGRIFFE & SYMBOLE
+- `L2362–2664` Meilensteine (lokal, optional & unaufdringlich im Konto) + Bonus-Themes
+- `L2665–2715` MEILENSTEIN-THEMES: VEREDELTE AUSWAHLKARTEN
+- `L2716–2986` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
+- `L2987–4255` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
+
+## `css/input-landscape-tools.css` (5711 Zeilen)
+
+- `L2–357` „… TREFFEN“: NACHSINGEN MIT RÜCKMELDUNG (js/sing-match.js)
+- `L358–788` MIDI-EINGABE, EINSTELLUNGEN & MIDI-SPIELÜBUNGEN
+- `L789–906` BARRIEREFREIHEIT: ZOOM & EINGABEFELDER
+- `L907–1600` HAUSAUFGABEN-LINKS & OFFLINE-QR-CODE
+- `L1601–3057` QUERFORMAT-UNTERSTÜTZUNG (KLAVIERPULT, TABLET, DESKTOP & SMARTPHONE)
+- `L3058–3464` ENTDECKER-MODUS (KINDER & EINSTEIGER) & ELTERN-PIN
+- `L3465–3602` PROFIL LADEN: BESTÄTIGUNG (#profileImportBackdrop)
+- `L3603–4444` INTERVALL-ABSTANDSHILFE & MINI-VISUALISIERUNG
+- `L4445–4975` STEREOBILD & PANORAMA (SOUNDSTAGE-TRAINER)
+- `L4976–5288` WERKZEUG: TRANSPONIERENDE INSTRUMENTE (#viewTranspose)
+- `L5289–5583` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
+- `L5584–5711` WERKZEUG: KLAVIATUR (#viewPianoGuide)
+
+## `css/account-categories-hubs.css` (5565 Zeilen)
+
+- `L2–1810` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
+- `L1811–2524` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
+- `L2525–3411` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
+- `L3412–3563` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
+- `L3564–4465` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+- `L4466–5565` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+
+## `css/exercise-fit-touch.css` (3937 Zeilen)
+
+- `L2–1613` ÜBUNGEN „CLEAN“ (#viewExercise, #viewWarmup, #viewExamResult & #whySoundBackdrop)
+- `L1614–2580` PRÜFUNGEN „CLEAN“ (#viewExamSetup, #viewExamResult & Prüfungsverlauf im Konto-Blatt)
+- `L2581–3018` ÜBE-ÜBERBLICK: ANKLICKBARE TAGE, TAGES-BLATT & KONTO-RESET-BESTÄTIGUNG
+- `L3019–3437` LAUTSTÄRKE & MIXER „CLEAN“ (#mixerBackdrop)
+- `L3438–3794` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
+- `L3795–3937` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
+
+## `index.html` (4573 Zeilen) – Views, Modals & Haupt-Container
+
+- **Views:** `#viewHome` (L495), `#viewCategory` (L751), `#viewPaths` (L758), `#viewPathDetail` (L761), `#viewCategoryHelp` (L768), `#viewExamSetup` (L775), `#viewTools` (L782), `#viewKnowledge` (L931), `#viewKnowledgeDetail` (L1369), `#viewSpace` (L1376), `#viewExercise` (L1570), `#viewExamResult` (L1852), `#viewWarmup` (L1859), `#viewMetronome` (L1958), `#viewTuner` (L2093), `#viewFreeplay` (L2181), `#viewFretboard` (L2283), `#viewCircle` (L2453), `#viewCapo` (L2460), `#viewNashville` (L2467), `#viewDrone` (L2488), `#viewTranspose` (L2587), `#viewPianoGuide` (L2594)
+- **Modals:** `#exerciseTutorialBackdrop` (L1830), `#mixerBackdrop` (L2794), `#settingsBackdrop` (L2944), `#breakReminderBackdrop` (L3651), `#themeUnlockBackdrop` (L3668), `#homeworkShareBackdrop` (L3687), `#homeworkStartBackdrop` (L3731), `#whySoundBackdrop` (L3755), `#dailyRoundBackdrop` (L3774), `#explorerPinBackdrop` (L3815), `#accountSheetBackdrop` (L3855), `#profileImportBackdrop` (L4148), `#aboutBackdrop` (L4192)
+- **Kern-Anker:** `#startupSplash` (L141), `#welcomeOnboarding` (L184), `#a11yAnnouncer` (L1569), `#exerciseModuleCard` (L1597), `#bottomNav` (L2727)
+- **Skript-Ladeliste:** ab `L153` (92 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 

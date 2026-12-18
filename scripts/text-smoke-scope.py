@@ -10,7 +10,7 @@ passenden Aufruf für die Browser-Konsole aus.
 Regeln:
   - Übersetzungsdateien (i18n/*.js, knowledge-xx.js): genau die Sprachen der geänderten Zeilen
     (geänderte deutsche Schlüssel zählen als "de").
-  - Layout & Code (styles.css, index.html, js/*.js …): Stress-Auswahl de, fr, pl, uk, ar, ur
+  - Layout & Code (css/*.css, index.html, js/*.js …): Stress-Auswahl de, fr, pl, uk, ar, ur
     (Quelle, lange Wörter, kyrillisch, beide RTL-Schriften) – mit --all-langs alle 10.
   - Gruppen nach Datei; unbekannte Dateien oder globale Dateien → alle Gruppen.
 """

@@ -8,7 +8,7 @@ Master (2048 × 2048 px, Gemini-Ausgabe vom 11.12.2026):
 Erzeugt:
   icons/icon-192.png, icons/icon-512.png   PWA-Manifest (any + maskable; das Ohr liegt in der 80-%-Sicherheitszone)
   icons/apple-touch-icon.png               180 px
-  icons/app-icon.jpg                       288 px (Über-Fenster, Rechtsseiten)
+  css/icons/app-icon.jpg                   288 px (Über-Fenster, Rechtsseiten)
   icons/favicon-32.png, icons/favicon-64.png   runde Variante: Ohr füllt den Kreis
   design/app-icon-ios-1024.png             iOS-App-Icon (RGB ohne Alpha), sync-ios.sh kopiert es
   design/android-launcher/res/…            adaptives Android-Launcher-Icon (Hintergrund, Vordergrund, Monochrom,
@@ -165,8 +165,9 @@ def main():
         save_png(down(full, size), ICONS / f"icon-{size}.png")
     save_png(down(full, 180), ICONS / "apple-touch-icon.png")
     small = down(full, 288)
-    small.save(ICONS / "app-icon.jpg", quality=90, optimize=True, progressive=True)
-    print(f"  icons/app-icon.jpg  288×288")
+    (ROOT / "css/icons").mkdir(parents=True, exist_ok=True)
+    small.save(ROOT / "css/icons/app-icon.jpg", quality=90, optimize=True, progressive=True)
+    print("  css/icons/app-icon.jpg  288×288")
     for size in (32, 64):
         save_png(round_icon(ear, size), ICONS / f"favicon-{size}.png")
 

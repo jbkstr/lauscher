@@ -9,7 +9,7 @@ und gibt aus:
 
   python3 scripts/test-scope.py                     # gegen main
   python3 scripts/test-scope.py --base v0.48.0-beta # gegen einen Tag/Branch
-  python3 scripts/test-scope.py js/homework.js styles.css   # nur diese Pfade bewerten
+  python3 scripts/test-scope.py js/homework.js css/exercise-stage.css   # nur diese Pfade bewerten
 
 Die Zuordnung Datei → Suite steht im Suite-Katalog scripts/tests/lib/suites.js (Feld files) und wird über
 `node scripts/run-tests.js --list --json` gelesen – keine zweite Liste hier. Nur Python-Standardbibliothek.
@@ -33,14 +33,14 @@ GENERATED = [
 ]
 # Dateien, die online gehen bzw. im Mobile-Bundle landen (→ build-sw, build-mobile-bundle, Syncs)
 WEB_RE = re.compile(
-    r"^(index\.html|styles\.css|app\.js|audio\.js|i18n\.js|knowledge(-[a-z]{2})?\.js|legal\.js|version\.js"
-    r"|manifest\.webmanifest|privacy\.html|terms\.html|licenses\.html|js/.+\.js|i18n/[^/]+\.js|fonts/.+|icons/.+)$"
+    r"^(index\.html|css/.+\.css|app\.js|audio\.js|i18n\.js|knowledge(-[a-z]{2})?\.js|legal\.js|version\.js"
+    r"|manifest\.webmanifest|privacy\.html|terms\.html|licenses\.html|js/.+\.js|i18n/[^/]+\.js|css/fonts/.+|css/icons/.+|icons/.+)$"
 )
 JS_LOGIC_RE = re.compile(r"^(app\.js|audio\.js|i18n\.js|js/.+\.js)$")
 TEXT_RE = re.compile(r"^(i18n/[^/]+\.js|knowledge(-[a-z]{2})?\.js|legal\.js)$")
-CSS_RE = re.compile(r"^styles\.css$")
+CSS_RE = re.compile(r"^css/.+\.css$")
 AUDIO_RE = re.compile(r"^(audio\.js|js/(tuner|tuner-dsp|pitch-capture|sing-match|intonation|soundstage|drone|metronome|midi-play)\.js|samples/.+)$")
-EXERCISE_LAYOUT_RE = re.compile(r"^(styles\.css|index\.html|js/(exercises|exercise-stage|exercise-notation|playback|notation|sing-match|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-help|mascot-fx)\.js)$")
+EXERCISE_LAYOUT_RE = re.compile(r"^(css/.+\.css|index\.html|js/(exercises|exercise-stage|exercise-notation|playback|notation|sing-match|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-help|mascot-fx)\.js)$")
 TEST_INFRA_RE = re.compile(r"^scripts/(run-tests\.js|tests/lib/.+)$")
 TEST_FILE_RE = re.compile(r"^scripts/tests/[^/]+\.test\.js$")
 IGNORED_RE = re.compile(r"^(docs/|\.claude/|.*\.md$|LICENSE|\.gitignore$|\.github/)")
@@ -128,7 +128,7 @@ def classify(path):
         kinds.append("Native")
     if path.startswith("scripts/") and not kinds:
         kinds.append("Skript")
-    if path.startswith(("fonts/", "icons/")):
+    if path.startswith(("css/fonts/", "css/icons/", "icons/")):
         kinds.append("Asset")
     return kinds or ["sonstiges"]
 

@@ -6,7 +6,7 @@
 //   Cache-First beim ersten Bedarf unter einem Inhalts-Hash-Schlüssel, damit Code-Updates unveränderte große Dateien
 //   nicht neu herunterladen und die SW-Installation auch bei schwachem Netz stabil bleibt.
 const CACHE_PREFIX = "lauscher-";
-const CACHE_NAME = "lauscher-0.54.0-beta-b72-439007dc35c0";
+const CACHE_NAME = "lauscher-0.54.0-beta-b72-0a90b43123a4";
 const RUNTIME_CACHE_NAME = "lauscher-runtime";
 const PRECACHE_URLS = [
   "./",
@@ -15,7 +15,16 @@ const PRECACHE_URLS = [
   "./privacy.html",
   "./terms.html",
   "./licenses.html",
-  "./styles.css",
+  "./css/tokens-themes.css",
+  "./css/base-nav-views.css",
+  "./css/exercise-stage.css",
+  "./css/modals-onboarding.css",
+  "./css/rhythm-home-exams.css",
+  "./css/tools-exercise-layout.css",
+  "./css/tutorials-notation-themes.css",
+  "./css/input-landscape-tools.css",
+  "./css/account-categories-hubs.css",
+  "./css/exercise-fit-touch.css",
   "./samples/mascot-splash-bundle.js",
   "./js/mascot-fx.js",
   "./samples/mascot-bundle.js",
@@ -83,17 +92,17 @@ const PRECACHE_URLS = [
   "./js/homework.js",
   "./js/explorer.js",
   "./js/knowledge-bridge.js",
-  "./fonts/LauscherDisplay/LauscherDisplay-Bold.woff2",
-  "./fonts/LauscherSans/LauscherSans-Bold.woff2",
-  "./fonts/LauscherSans/LauscherSans-Medium.woff2",
-  "./fonts/LauscherSans/LauscherSans-Regular.woff2",
-  "./fonts/LauscherSans/LauscherSans-SemiBold.woff2",
-  "./icons/app-icon.jpg",
+  "./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2",
+  "./css/fonts/LauscherSans/LauscherSans-Bold.woff2",
+  "./css/fonts/LauscherSans/LauscherSans-Medium.woff2",
+  "./css/fonts/LauscherSans/LauscherSans-Regular.woff2",
+  "./css/fonts/LauscherSans/LauscherSans-SemiBold.woff2",
   "./icons/apple-touch-icon.png",
   "./icons/favicon-32.png",
   "./icons/favicon-64.png",
   "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icons/icon-512.png",
+  "./css/icons/app-icon.jpg"
 ];
 // Lazy-Asset → inhalts-versionierter Cache-Schlüssel
 const RUNTIME_CACHE_KEYS = {
@@ -122,10 +131,10 @@ const RUNTIME_CACHE_KEYS = {
   "./knowledge-uk.js": "./knowledge-uk.js?h=e0d6fe314e2a",
   "./knowledge-ur.js": "./knowledge-ur.js?h=617f5908e700",
   "./knowledge-ar.js": "./knowledge-ar.js?h=03d53de22ec3",
-  "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
-  "./fonts/LauscherSans/LauscherSans-Italic.woff2": "./fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
-  "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",
-  "./fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2": "./fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2?h=a14d16642419"
+  "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-BoldItalic.woff2?h=bb6b51872a3c",
+  "./css/fonts/LauscherSans/LauscherSans-Italic.woff2": "./css/fonts/LauscherSans/LauscherSans-Italic.woff2?h=2ff347cbd62d",
+  "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-MediumItalic.woff2?h=0a34ccea6b46",
+  "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2": "./css/fonts/LauscherSans/LauscherSans-SemiBoldItalic.woff2?h=a14d16642419"
 };
 
 const RUNTIME_KEY_BY_HREF = new Map(

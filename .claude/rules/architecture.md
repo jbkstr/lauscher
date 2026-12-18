@@ -8,7 +8,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 - [i18n.js](../../i18n.js) + `i18n/*.js` → `i18n/dist/lang-*.js`: Übersetzungs-Engine (`tr`, `tf`) und Quellen.
 - [knowledge.js](../../knowledge.js) + `knowledge-xx.js`: Wissensartikel, Theorie-Tools & Kategorie-Hilfen.
 - [version.js](../../version.js): Version & Build-Nummer. [legal.js](../../legal.js): Rechtstexte (`LAUSCHER_LEGAL_DOCS`, DE maßgeblich + EN; angezeigt in `#aboutLegalPane`, `privacy.html`, `terms.html`, `licenses.html`).
-- [styles.css](../../styles.css): alle Styles & Themes (CSS-Variablen, `data-theme`/`data-appearance`/`data-lang`, RTL über `dir="rtl"`), Übungs-Verdichtung `.fit-*` und Touch-Tap-Targets am Ende.
+- [css/](../../css/) enthält die Stylesheets in der Ladereihenfolge aus [index.html](../../index.html). [CODEBASE_MAP.md](../../CODEBASE_MAP.md) nennt die Sektionen je Datei. Themes nutzen CSS-Variablen, `data-theme`/`data-appearance`/`data-lang` und `dir="rtl"` für RTL.
 - [app.js](../../app.js): Einstieg (`DOMContentLoaded`-Init, Audio-Unlock, PWA-Registrierung & -Update).
 
 ## Kern (`js/`)

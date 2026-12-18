@@ -7,6 +7,18 @@
  */
 "use strict";
 
+const fs = require("node:fs");
+const path = require("node:path");
+
+function stylesheetPaths(root) {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  return Array.from(html.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*\bhref="(css\/[^"]+\.css)"/g), m => m[1]);
+}
+
+function readStylesheets(root) {
+  return stylesheetPaths(root).map(file => ({ file, text: fs.readFileSync(path.join(root, file), "utf8") }));
+}
+
 function buildLineIndex(text) {
   const starts = [0];
   for (let i = 0; i < text.length; i++) if (text.charCodeAt(i) === 10) starts.push(i + 1);
@@ -178,7 +190,7 @@ function parseColor(raw) {
   return null;
 }
 
-/** color-mix(in srgb, A p%, B [q%]) – nur sRGB (genügt für die Tokens in styles.css). */
+/** color-mix(in srgb, A p%, B [q%]) – nur sRGB (genügt für die Tokens in css/*.css). */
 function mixColors(a, pa, b) {
   const t = pa;
   return {
@@ -210,4 +222,4 @@ function contrastRatio(fg, bg) {
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
-module.exports = { parseCss, walk, splitTopLevel, parseColor, mixColors, compositeOver, contrastRatio, relativeLuminance };
+module.exports = { stylesheetPaths, readStylesheets, parseCss, walk, splitTopLevel, parseColor, mixColors, compositeOver, contrastRatio, relativeLuminance };

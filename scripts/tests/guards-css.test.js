@@ -1,4 +1,4 @@
-// CSS- & A11y-Regelwächter (statisch, Tier „fast“): prüft die Grundregeln aus AGENTS.md direkt an styles.css
+// CSS- & A11y-Regelwächter (statisch, Tier „fast“): prüft die Grundregeln aus AGENTS.md direkt an css/*.css
 // und an den Schrift-Angaben in JS/HTML – ohne Browser.
 //  • :hover nur innerhalb von @media (hover: hover)
 //  • font-family nur Lauscher Sans / Lauscher Display (+ RTL-Rückfall Noto Naskh Arabic, inherit, var(--font-display))
@@ -69,13 +69,28 @@ const isRtlScopedRule = (node) => (node.selectors || []).length > 0 && node.sele
 
 module.exports = (t) => {
   const { assert, fs, path, ROOT, getLex } = t;
-  const cssText = fs.readFileSync(path.join(ROOT, "styles.css"), "utf8");
+  const sheets = cssLib.readStylesheets(ROOT);
   let treeCache = null;
-  const tree = () => (treeCache || (treeCache = cssLib.parseCss(cssText)));
+  function tree() {
+    if (!treeCache) {
+      // Jede Datei separat parsen, die Regeln für dateiübergreifende Prüfungen in Link-Reihenfolge sammeln.
+      treeCache = { type: "root", children: [] };
+      for (const sheet of sheets) {
+        sheet.tree = cssLib.parseCss(sheet.text);
+        cssLib.walk(sheet.tree, node => { node.file = sheet.file; });
+        treeCache.children.push(...sheet.tree.children);
+      }
+    }
+    return treeCache;
+  }
 
   t.suite("guards-css");
 
-  t.test("CSS-Parser liest styles.css vollständig (Grundlage aller Wächter)", { tier: "fast", isolate: false }, () => {
+  t.test("CSS-Parser liest alle Stylesheets aus index.html genau einmal und vollständig", { tier: "fast", isolate: false }, () => {
+    const files = fs.readdirSync(path.join(ROOT, "css")).filter(f => f.endsWith(".css")).map(f => "css/" + f);
+    assert.deepStrictEqual(sheets.map(s => s.file).sort(), files.sort(), "Fehlender oder doppelter Stylesheet-Link");
+    assert.equal(sheets[0].file, "css/tokens-themes.css");
+    assert.equal(sheets[sheets.length - 1].file, "css/exercise-fit-touch.css");
     let rules = 0, decls = 0;
     cssLib.walk(tree(), (node) => {
       if (node.type === "rule") rules++;
@@ -83,11 +98,36 @@ module.exports = (t) => {
     });
     assert.ok(rules > 1000, `zu wenige Regeln erkannt (${rules}) – Parser kaputt?`);
     assert.ok(decls > rules, "Deklarationen fehlen");
-    // Klammer-Bilanz grob gegenprüfen: ein unbalanciertes { } würde den Rest der Datei verschlucken
-    const lastLine = cssText.split("\n").length;
-    let maxLine = 0;
-    cssLib.walk(tree(), (node) => { if (node.line > maxLine) maxLine = node.line; });
-    assert.ok(maxLine > lastLine * 0.95, `Parser endet bei Zeile ${maxLine} von ${lastLine} – unbalancierte Klammer?`);
+    for (const sheet of sheets) {
+      const lastLine = sheet.text.split("\n").length;
+      let maxLine = 0;
+      cssLib.walk(sheet.tree, node => { maxLine = Math.max(maxLine, node.line); });
+      assert.ok(maxLine > lastLine * 0.95, `${sheet.file}: Parser endet bei Zeile ${maxLine} von ${lastLine} – unbalancierte Klammer?`);
+    }
+  });
+
+  t.test("Touch-Tippflächen für kleine Knöpfe und Tipp-Blase sind mindestens 44 × 44 px groß", { tier: "fast", isolate: false }, () => {
+    let positioned, expanded, bubbleFound = false;
+    cssLib.walk(tree(), (node, ancestors) => {
+      if (node.type !== "rule" || !ancestors.some(a => a.name === "media" && /\(\s*pointer:\s*coarse\s*\)/.test(a.prelude))) return;
+      const anchor = /^:where\(([\s\S]+)\)$/.exec(node.selector);
+      if (anchor && anchor[1].includes(".icon-btn") && node.decls.some(d => d.prop === "position" && d.value === "relative")) {
+        positioned = cssLib.splitTopLevel(anchor[1]).sort();
+      }
+      const buttons = /^:is\(([\s\S]+)\)::before$/.exec(node.selector);
+      const bubble = node.selector === ".modes-root-hint-bubble::after";
+      if (bubble) bubbleFound = true;
+      else if (buttons && buttons[1].includes(".icon-btn")) expanded = cssLib.splitTopLevel(buttons[1]).sort();
+      else return;
+      const props = Object.fromEntries(node.decls.map(d => [d.prop, d.value.replace(/\s/g, "")]));
+      assert.equal(props.position, "absolute", `${node.file}:${node.line} position`);
+      for (const key of ["width", "height"]) {
+        const size = /^max\(100%,([\d.]+)px\)$/.exec(props[key]);
+        assert.ok(size && Number(size[1]) >= 44, `${node.file}:${node.line} ${key}`);
+      }
+    });
+    assert.ok(bubbleFound && expanded, "Touch-Tippflächen fehlen");
+    assert.deepStrictEqual(expanded, positioned, "Die beiden Listen für Touch-Tippflächen müssen übereinstimmen");
   });
 
   t.test(":hover-Regeln stehen nur in @media (hover: hover)", { tier: "fast", isolate: false }, () => {
@@ -96,23 +136,23 @@ module.exports = (t) => {
       if (node.type !== "rule") return;
       if (!node.selectors.some(s => /:hover\b/.test(s))) return;
       const guarded = ancestors.some(a => a.type === "at" && a.name === "media" && /\(\s*hover\s*:\s*hover\s*\)/.test(a.prelude));
-      if (!guarded) bad.push(`styles.css:${node.line} ${node.selectors.join(", ").slice(0, 100)}`);
+      if (!guarded) bad.push(`${node.file}:${node.line} ${node.selectors.join(", ").slice(0, 100)}`);
     });
     assert.deepStrictEqual(bad, [], `:hover außerhalb von @media (hover: hover):\n  ${bad.join("\n  ")}`);
   });
 
-  t.test("font-family in styles.css nur Lauscher Sans / Display (RTL-Rückfall erlaubt)", { tier: "fast", isolate: false }, () => {
+  t.test("font-family in css/*.css nur Lauscher Sans / Display (RTL-Rückfall erlaubt)", { tier: "fast", isolate: false }, () => {
     const bad = [];
     cssLib.walk(tree(), (node) => {
       for (const d of node.decls || []) {
         const rtl = isRtlScopedRule(node);
-        if (d.prop === "font-family" && !familyListAllowed(d.value, { rtl })) bad.push(`styles.css:${d.line} font-family: ${d.value}`);
+        if (d.prop === "font-family" && !familyListAllowed(d.value, { rtl })) bad.push(`${node.file}:${d.line} font-family: ${d.value}`);
         if (d.prop === "font" && /,|['"]/.test(d.value)) {
           // Kurzschreibweise: Familienliste steht am Ende (nach der Größe)
           const m = /\d(?:px|rem|em|%)?(?:\/[\d.]+\w*)?\s+(.+)$/.exec(d.value);
-          if (m && !familyListAllowed(m[1], { rtl })) bad.push(`styles.css:${d.line} font: ${d.value}`);
+          if (m && !familyListAllowed(m[1], { rtl })) bad.push(`${node.file}:${d.line} font: ${d.value}`);
         }
-        if (/^--font-/.test(d.prop) && !familyListAllowed(d.value, { rtl })) bad.push(`styles.css:${d.line} ${d.prop}: ${d.value}`);
+        if (/^--font-/.test(d.prop) && !familyListAllowed(d.value, { rtl })) bad.push(`${node.file}:${d.line} ${d.prop}: ${d.value}`);
       }
     });
     assert.deepStrictEqual(bad, [], `Unerlaubte Schriften:\n  ${bad.join("\n  ")}`);
@@ -176,7 +216,7 @@ module.exports = (t) => {
       let first = null;
       cssLib.walk(node, (n) => { if (!first && n.type === "rule") first = n.selectors[0]; });
       const group = first ? classifyExstageBlock(first) : null;
-      if (!group || !NO_CONTAINER_QUERY_FALLBACKS.has(group)) unknown.push(`styles.css:${node.line} @container ${node.prelude} – ${first || "(leer)"} → ${group || "unbekannte Bühnenart"}`);
+      if (!group || !NO_CONTAINER_QUERY_FALLBACKS.has(group)) unknown.push(`${node.file}:${node.line} @container ${node.prelude} – ${first || "(leer)"} → ${group || "unbekannte Bühnenart"}`);
       else used.add(group);
     });
     assert.ok(blocks >= 30, `nur ${blocks} @container-exstage-Blöcke gefunden`);
@@ -184,7 +224,7 @@ module.exports = (t) => {
     const stale = [...NO_CONTAINER_QUERY_FALLBACKS.keys()].filter(k => !used.has(k));
     assert.deepStrictEqual(stale, [], "Veraltete Gruppen in NO_CONTAINER_QUERY_FALLBACKS");
     // Die Einsing-Rückfälle hängen an der Fensterhöhe – ohne sie läuft die Bühne im Querformat über (gemessen 16.12.)
-    const css = cssText;
+    const css = sheets.map(s => s.text).join("\n");
     assert.ok(/@media \(max-height: 395px\)[\s\S]{0,400}:where\(:root\.no-container-queries\) #viewWarmup/.test(css), "Einsing-Rückfall (Bühne ≤ 300 px) fehlt");
     assert.ok(/@media \(max-height: 331px\)[\s\S]{0,400}:where\(:root\.no-container-queries\) #viewWarmup/.test(css), "Einsing-Rückfall (Bühne ≤ 236 px) fehlt");
   });
@@ -201,7 +241,7 @@ module.exports = (t) => {
         if (hasFallback) return;
         const key = `${(node.selectors && node.selectors[0] || "").trim()}|${d.prop}`;
         if (COLOR_MIX_FALLBACK_ALLOWLIST.has(key)) { usedAllow.add(key); return; }
-        bad.push(`styles.css:${d.line} ${key}  (${d.value.slice(0, 70)})`);
+        bad.push(`${node.file}:${d.line} ${key}  (${d.value.slice(0, 70)})`);
       });
     });
     assert.deepStrictEqual(bad, [], "color-mix() ohne vorherige Rückfallfarbe (vorher z. B. `background: var(--surface-warm);` setzen):\n  " + bad.join("\n  "));
@@ -281,7 +321,7 @@ module.exports = (t) => {
     cssLib.walk(tree(), (node) => {
       for (const d of node.decls || []) {
         for (const m of String(d.value).matchAll(/var\(\s*(--[\w-]+)\s*(,)?/g)) {
-          if (!m[2] && !declared.has(m[1])) bad.push(`styles.css:${d.line} ${d.prop}: ${d.value.slice(0, 60)}`);
+          if (!m[2] && !declared.has(m[1])) bad.push(`${node.file}:${d.line} ${d.prop}: ${d.value.slice(0, 60)}`);
         }
       }
     });
@@ -306,7 +346,7 @@ module.exports = (t) => {
         // Ersatz an einem Kind-Element derselben Fokus-Regel (z. B. SVG-Strich der Trefferfläche)
         const childFix = rules.some(r => r !== node && r.selectors.some(o => o.trim().startsWith(s + " ") || o.trim().startsWith(s + ">"))
           && (r.decls || []).some(d => REPLACEMENT.test(d.prop) || (d.prop === "outline" && !/^(none|0)\b/.test(d.value))));
-        if (!childFix) bad.push(`styles.css:${node.line} ${s}`);
+        if (!childFix) bad.push(`${node.file}:${node.line} ${s}`);
       }
     }
     const stale = [...FOCUS_OUTLINE_ALLOWLIST.keys()].filter(k => !used.has(k));

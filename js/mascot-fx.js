@@ -2,7 +2,7 @@
  * Lauscher • Gezeichnete Effekte am Lauschebär (Mockup „Lauscher-Effekte im Takt“, Dez. 2026)
  *
  * Regel: Was am Bären hängt, ist gezeichnet (verjüngte Tuschestriche in den Pigmenten der Bilder,
- * --fx-moss / --fx-terra / --fx-slate / --fx-ink in styles.css); was an der Oberfläche hängt, ist UI.
+ * --fx-moss / --fx-terra / --fx-slate / --fx-ink in css/rhythm-home-exams.css); was an der Oberfläche hängt, ist UI.
  *   • Lauschen im Startbildschirm & auf der Startseite: Notenfaden – Noten fliegen ins Ohr.
  *   • Lauschen am Bühnen-Sticker (Übung, Singen): Tuschebögen zeichnen sich vom Ohr nach außen.
  *   • Frage: ein gezeichneter Haken in der freien Ecke neben dem Kopf.

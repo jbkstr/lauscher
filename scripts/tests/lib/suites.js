@@ -13,8 +13,8 @@
 const SUITES = {
   // ---------- Statische Wächter (ohne App-Logik, < 1 s) ----------
   "guards-css": {
-    title: "CSS- & A11y-Regeln (styles.css)",
-    files: ["styles.css"]
+    title: "CSS- & A11y-Regeln (css/*.css)",
+    files: ["css/*.css", "index.html"]
   },
   "guards-i18n": {
     title: "i18n-Platzhalter, Template-Reste & Typografie (10 Sprachen)",

@@ -2,7 +2,7 @@
 """
 Lauscher • WCAG-2.1-AA-Kontrastprüfung über alle eingebauten Themes (nur Python-Stdlib, kein pip/npm).
 
-Bildet die CSS-Kaskade von styles.css für jedes Theme × Erscheinungsbild nach und prüft:
+Bildet die CSS-Kaskade von css/*.css für jedes Theme × Erscheinungsbild nach und prüft:
 
   token-core     Grundtext- & Status-Text-Tokens auf den Grundflächen (≥ 4,5:1)        → Fehler
   token-pair     Token-Paare nach Namensschema (--x-fg/-ink/-text ↔ --x-bg) und
@@ -15,7 +15,7 @@ Bildet die CSS-Kaskade von styles.css für jedes Theme × Erscheinungsbild nach 
   rule-inherit   Komponenten mit eigener Fläche ohne eigene Schriftfarbe: geerbter
                  Grundtext (--raccoon-dark) bzw. Deckkraft < 1 (Heuristik)             → Hinweis
   status-misuse  `color: var(--status-ok|warn|err)` statt `--status-*-text`            → Fehler
-                 (styles.css, index.html, app.js, js/*.js)
+                 (css/*.css, index.html, app.js, js/*.js)
   focus          :focus-visible-Ringe (outline/box-shadow) gegen die Grundflächen (≥ 3:1) → Fehler
   ui-state       Aktiv-/Auswahl-Rahmen gegen Grundflächen (≥ 3:1, Heuristik)           → Hinweis
 
@@ -51,6 +51,10 @@ import os
 import re
 import sys
 from collections import OrderedDict, defaultdict
+from pathlib import Path
+from typing import NamedTuple
+
+from stylesheets import stylesheet_paths
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -185,6 +189,14 @@ NAMED_COLORS = {k: v for k, v in (p.split(":") for p in _NAMED.split())}
 # CSS-Parser (Regeln, at-Regeln, Deklarationen mit Zeilennummer)
 # ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
+class SourceLine(NamedTuple):
+    path: str
+    number: int
+
+    def __str__(self):
+        return f"{self.path}:{self.number}"
+
+
 class Node:
     __slots__ = ("type", "name", "prelude", "selector", "selectors", "decls", "children", "line", "parent")
 
@@ -234,7 +246,7 @@ def split_top_level(text, sep=","):
     return out
 
 
-def parse_css(text):
+def parse_css(text, source, root):
     starts = [0]
     for m in re.finditer("\n", text):
         starts.append(m.end())
@@ -247,9 +259,8 @@ def parse_css(text):
                 lo = mid
             else:
                 hi = mid - 1
-        return lo + 1
+        return SourceLine(source, lo + 1)
 
-    root = Node("root")
     stack = [root]
     buf = []
     buf_start = 0
@@ -340,7 +351,6 @@ def parse_css(text):
             buf_start = i
         buf.append(ch)
         i += 1
-    return root
 
 
 def walk(node, ancestors=()):
@@ -671,8 +681,14 @@ class Model:
 
     MAX_CANDIDATES = 12
 
-    def __init__(self, css_text, themes, dark_only):
-        self.tree = parse_css(css_text)
+    def __init__(self, paths, themes, dark_only):
+        # Getrennte Parser-Zustände wie im Browser, ein gemeinsamer Baum für die Kaskade.
+        self.tree = Node("root")
+        self.sources = []
+        for path in paths:
+            source = Path(os.path.relpath(path, ROOT)).as_posix()
+            self.sources.append(source)
+            parse_css(path.read_text(encoding="utf-8"), source, self.tree)
         self.variants = []
         for t in themes:
             for app in (["dark"] if t in dark_only else ["light", "dark"]):
@@ -748,7 +764,7 @@ class Model:
                 for val, key, line in self.local_props[name][: self.MAX_CANDIDATES]:
                     try:
                         for c, n in self.resolve(val, variant, local, current, depth + 1):
-                            out.append((c, "%s aus %s (Z. %d)" % (name, key[:40], line)))
+                            out.append((c, "%s aus %s (%s)" % (name, key[:40], line)))
                     except Unresolved as e:
                         errors.append(str(e))
                 if out:
@@ -1003,6 +1019,11 @@ class Checker:
         }
         if extra:
             r.update(extra)
+            for prefix in ("", "bg_"):
+                loc = r.get(prefix + "line")
+                if isinstance(loc, SourceLine):
+                    r[prefix + "file"] = loc.path
+                    r[prefix + "line"] = loc.number
         self.results.append(r)
 
     def miss(self, cat, variant, where, what, reason):
@@ -1115,7 +1136,7 @@ class Checker:
                 if "color" not in res and "color" in eff:
                     try:
                         res["color"] = self.m.resolve(eff["color"]["value"], v, eff["color"]["local"])
-                        res["color_where"] = "%s (Z. %d)" % (anc[:60], eff["color"]["line"])
+                        res["color_where"] = "%s (%s)" % (anc[:60], eff["color"]["line"])
                     except Unresolved:
                         pass
                 if "bg" not in res and "bg" in eff:
@@ -1131,7 +1152,7 @@ class Checker:
                                  for c, n in cands if c.a > 0.05]
                         if cands:
                             res["bg"] = cands
-                            res["bg_where"] = "%s (Z. %d)" % (anc[:60], eff["bg"]["line"])
+                            res["bg_where"] = "%s (%s)" % (anc[:60], eff["bg"]["line"])
                 if "bg" in res and "color" in res:
                     return res
         return res
@@ -1233,7 +1254,7 @@ class Checker:
         return AA_NORMAL, ""
 
     def _where(self, context, key, slot_info):
-        loc = "styles.css:%d" % slot_info["line"]
+        loc = str(slot_info["line"])
         ctx = (" [%s]" % context) if context else ""
         return loc, key + ctx
 
@@ -1350,7 +1371,7 @@ class Checker:
                 continue
             for prop, value, imp, line in node.decls:
                 if prop == "color" and re.match(r"var\(\s*--status-(ok|warn|err)\s*[,)]", value):
-                    self.add("status-misuse", None, value, "", None, 0, "styles.css:%d" % line,
+                    self.add("status-misuse", None, value, "", None, 0, str(line),
                              node.selector[:120], "Fläche/Rahmen-Token als Schriftfarbe – --status-*-text nutzen",
                              extra={"pass": False, "line": line})
         files = ["index.html", "app.js"] + sorted("js/" + f for f in os.listdir(os.path.join(ROOT, "js"))
@@ -1399,7 +1420,7 @@ class Checker:
                         layers.append(("Rahmen", tok, eff["border"]))
                 if not layers:
                     continue
-                loc = "styles.css:%d" % layers[0][2]["line"]
+                loc = str(layers[0][2]["line"])
                 cur = None
                 if "color" in eff:
                     try:
@@ -1456,7 +1477,7 @@ class Checker:
                 tok = val if eff["border"]["prop"].endswith("-color") else extract_line_color(val)
                 if not tok or tok.strip().lower() in ("transparent", "currentcolor"):
                     continue
-                loc = "styles.css:%d" % eff["border"]["line"]
+                loc = str(eff["border"]["line"])
                 try:
                     cands = m.resolve(tok, v, eff["border"]["local"])
                     surf = m.token("--surface-card", v)
@@ -1487,7 +1508,7 @@ class Checker:
 # ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════
 
 def fingerprint(r):
-    # Ohne Zeilennummer („styles.css:2531“ → „styles.css“), damit Änderungen weiter oben die Baseline nicht entwerten
+    # Ohne Zeilennummer, damit Änderungen weiter oben die Baseline nicht entwerten
     where = re.sub(r":\d+(?=\s|$)", "", r["where"])
     return "%s|%s|%s|%s" % (r["category"], r["variant"], where, r["what"])
 
@@ -1507,8 +1528,8 @@ def print_tokens(model, variants):
 
 
 def main():
-    ap = argparse.ArgumentParser(description="WCAG-Kontrastprüfung für alle Lauscher-Themes (styles.css)")
-    ap.add_argument("--css", default=os.path.join(ROOT, "styles.css"))
+    ap = argparse.ArgumentParser(description="WCAG-Kontrastprüfung für alle Lauscher-Themes (css/*.css)")
+    ap.add_argument("--css", type=Path, help="eine einzelne CSS-Datei statt der Kaskade aus index.html prüfen")
     ap.add_argument("--theme", help="nur diese Themes (Komma-Liste)")
     ap.add_argument("--appearance", choices=["light", "dark"], help="nur hell oder dunkel")
     ap.add_argument("--category", help="Kategorien (Komma-Liste): " + ", ".join(ALL_CATEGORIES))
@@ -1524,10 +1545,9 @@ def main():
     ap.add_argument("--write-baseline", help="aktuelle Fehler als Baseline-JSON schreiben")
     args = ap.parse_args()
 
-    with open(args.css, encoding="utf8") as fh:
-        css_text = fh.read()
+    paths = [args.css] if args.css else stylesheet_paths(Path(ROOT))
     themes, dark_only = read_theme_lists()
-    model = Model(css_text, themes, dark_only)
+    model = Model(paths, themes, dark_only)
     if args.theme:
         wanted = {t.strip() for t in args.theme.split(",")}
         unknown = wanted - set(themes)
@@ -1568,7 +1588,7 @@ def main():
 
     if args.json:
         out = {
-            "css": os.path.relpath(args.css, ROOT),
+            "css": ", ".join(model.sources),
             "variants": [v.label for v in model.variants],
             "categories": categories,
             "summary": summarize(checker, model, hard),
@@ -1612,7 +1632,7 @@ def print_text(checker, model, args, hard, failures):
     limit = args.limit or 10 ** 9
     cats = [c for c in ALL_CATEGORIES if any(r["category"] == c for r in checker.results)]
     print("WCAG-2.1-AA-Kontrast • %s • %d Varianten • %d Paare geprüft (%d deaktivierte Zustände ausgenommen)"
-          % (os.path.relpath(args.css, ROOT), len(model.variants), len(checker.results), checker.exempt))
+          % (", ".join(model.sources), len(model.variants), len(checker.results), checker.exempt))
     print()
     short = {"token-core": "core", "token-pair": "paar", "token-ui": "ui", "token-ext": "ext*", "rule": "regel",
              "rule-inherit": "erbt*", "status-misuse": "status", "focus": "fokus", "ui-state": "aktiv*"}

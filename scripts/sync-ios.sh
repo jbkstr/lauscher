@@ -100,7 +100,7 @@ fi
 
 echo "2/4 • Klone Lauscher-Webdateien sauber nach $WWW_DIR …"
 rm -rf "$WWW_DIR"
-mkdir -p "$WWW_DIR/fonts/LauscherSans" "$WWW_DIR/fonts/LauscherDisplay" "$WWW_DIR/samples"
+mkdir -p "$WWW_DIR/css/fonts/LauscherSans" "$WWW_DIR/css/fonts/LauscherDisplay" "$WWW_DIR/samples"
 
 # Alle lokalen CSS- und JS-Dateien dynamisch aus index.html auslesen (inkl. Unterordner wie js/*.js)
 python3 - "$REPO_ROOT/index.html" "$REPO_ROOT" "$WWW_DIR" <<'PYEOF'
@@ -132,16 +132,16 @@ for rel in rels:
     shutil.copy2(src, dst)
 PYEOF
 
-cp "$REPO_ROOT"/fonts/LauscherSans/*.woff2 "$WWW_DIR/fonts/LauscherSans/"
-if [ -f "$REPO_ROOT/fonts/LauscherSans/OFL.txt" ]; then
-  cp "$REPO_ROOT/fonts/LauscherSans/OFL.txt" "$WWW_DIR/fonts/LauscherSans/"
+cp "$REPO_ROOT"/css/fonts/LauscherSans/*.woff2 "$WWW_DIR/css/fonts/LauscherSans/"
+if [ -f "$REPO_ROOT/css/fonts/LauscherSans/OFL.txt" ]; then
+  cp "$REPO_ROOT/css/fonts/LauscherSans/OFL.txt" "$WWW_DIR/css/fonts/LauscherSans/"
 fi
-cp "$REPO_ROOT"/fonts/LauscherDisplay/*.woff2 "$WWW_DIR/fonts/LauscherDisplay/"
-if [ -f "$REPO_ROOT/fonts/LauscherDisplay/OFL.txt" ]; then
-  cp "$REPO_ROOT/fonts/LauscherDisplay/OFL.txt" "$WWW_DIR/fonts/LauscherDisplay/"
+cp "$REPO_ROOT"/css/fonts/LauscherDisplay/*.woff2 "$WWW_DIR/css/fonts/LauscherDisplay/"
+if [ -f "$REPO_ROOT/css/fonts/LauscherDisplay/OFL.txt" ]; then
+  cp "$REPO_ROOT/css/fonts/LauscherDisplay/OFL.txt" "$WWW_DIR/css/fonts/LauscherDisplay/"
 fi
-mkdir -p "$WWW_DIR/icons"
-cp "$REPO_ROOT"/icons/*.jpg "$WWW_DIR/icons/"
+mkdir -p "$WWW_DIR/icons" "$WWW_DIR/css/icons"
+cp "$REPO_ROOT/css/icons/app-icon.jpg" "$WWW_DIR/css/icons/"
 if ls "$REPO_ROOT"/icons/*.png >/dev/null 2>&1; then
   cp "$REPO_ROOT"/icons/*.png "$WWW_DIR/icons/"
 fi
