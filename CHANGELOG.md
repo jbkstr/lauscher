@@ -8,6 +8,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Build triads and seventh chords above a given bass, including inversions, with feedback on missing, repeated and misspelled notes.
 - Write melodic and harmonic intervals on the staff in eight levels, with feedback on direction, spelling and accidentals.
 
+**Fixed**
+- Rhythm tap-back now aligns visual cues and the recording window with headphone latency, so the final tap of a fast triplet can still count over Bluetooth.
+- Rhythm taps now give visual feedback only, so delayed tap sounds no longer interfere with timing. The example, optional metronome and scoring are unchanged.
+
 ## 0.53.0-beta (Build 71) – 2026-12-18
 
 **Added**

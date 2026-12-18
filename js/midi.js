@@ -1058,9 +1058,9 @@ function dispatchMidiNoteOn(midi, velocity, deviceName) {
 
   // 3) Rhythmus • Nachklopfen
   if (ex.type === "rhythm-tap") {
-    // Während der Aufnahme klingt der Tap-Klick; außerhalb der Aufnahme den App-Ton spielen
+    // Nur außerhalb der Aufnahme den App-Ton spielen
     const tapped = typeof handleRhythmTapInput === "function"
-      ? handleRhythmTapInput(null, null, { silent: !_midi.prefs.appSound })
+      ? handleRhythmTapInput()
       : null;
     if (tapped === null) playMidiAppTone(midi, velocity, 0.6);
     return;

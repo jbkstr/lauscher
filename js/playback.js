@@ -1012,7 +1012,7 @@ async function playRhythmTapDemoOnly(options = {}) {
   }, 50 + Math.round(2 * barMs + 140));
 }
 
-function handleRhythmTapInput(overrideRelMs = null, inputPoint = null, options = {}) {
+function handleRhythmTapInput(overrideRelMs = null, inputPoint = null) {
   const session = state.rhythmTapSession;
   const ex = state.currentExercise;
   if (!session || session.ended || session.phase !== "listen" || !ex || ex.type !== "rhythm-tap") {
@@ -1039,9 +1039,7 @@ function handleRhythmTapInput(overrideRelMs = null, inputPoint = null, options =
   const roundedMs = Math.round(relMs);
   session.tapsMs.push(roundedMs);
 
-  // options.silent: MIDI-Tap mit ausgeschaltetem App-Klang (das Instrument klingt selbst)
-  if (!options.silent) audioEngine.triggerPercussion("clave", null, 0.92);
-
+  // Nur optisch bestätigen, damit die Audio-Ausgabelatenz den Takt nicht verfälscht.
   const padBtn = document.getElementById("rhythmTapPadBtn");
   const subEl = document.getElementById("rhythmPadSub");
   if (padBtn) {
@@ -2584,8 +2582,24 @@ async function playRhythmTapSequence(ctx) {
   padBtn?.classList.remove("is-ready", "is-hit");
   padBtn?.classList.add("is-counting");
 
-  for (let b = 0; b < beatsPerBar; b++) {
+  // Erst beim jeweiligen Einsatz mit der hörbaren Uhr abgleichen. Beim Start des
+  // Audiokontexts ist der Ausgabezeitstempel oft noch nicht verfügbar.
+  function scheduleTapCue(callback, delayMs) {
+    const extraMs = loadTapLatencyExtraMs() ?? 0;
     audioEngine.registerTimer(() => {
+      if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
+      const elapsedMs = (getAudibleAudioClockSec() - audioEpochSec) * 1000 - extraMs;
+      const remainingMs = Math.round(delayMs - elapsedMs);
+      if (remainingMs > 0 && getTapAudioContext()?.state === "running") {
+        audioEngine.registerTimer(callback, remainingMs);
+      } else {
+        callback();
+      }
+    }, Math.max(0, delayMs + extraMs));
+  }
+
+  for (let b = 0; b < beatsPerBar; b++) {
+    scheduleTapCue(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
       setCentralStageMode("stage-playing");
       updateStageMascot("listening");
@@ -2601,7 +2615,7 @@ async function playRhythmTapSequence(ctx) {
     }, 50 + Math.round(b * beatMs));
 
     if (isReadMode) continue;
-    audioEngine.registerTimer(() => {
+    scheduleTapCue(() => {
       if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
       if (state.rhythmTapSession?.playbackId === currentId) {
         state.rhythmTapSession.phase = "demo";
@@ -2619,7 +2633,7 @@ async function playRhythmTapSequence(ctx) {
 
   // Leicht vorgezogener Start der „listen“-Phase (-140 ms vor dem Eingabe-Takt), damit minimal verfrühte Schläge auf die 1 zählen
   const listenGateDelayMs = Math.max(20, 50 + Math.round(playerBarIdx * barMs - 140));
-  audioEngine.registerTimer(() => {
+  scheduleTapCue(() => {
     if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
     if (state.rhythmTapSession?.playbackId === currentId) {
       state.rhythmTapSession.phase = "listen";
@@ -2652,7 +2666,7 @@ async function playRhythmTapSequence(ctx) {
 
   if (!ex.blind) {
     for (let b = 0; b < beatsPerBar; b++) {
-      audioEngine.registerTimer(() => {
+      scheduleTapCue(() => {
         if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
         for (let i = 0; i < beatsPerBar; i++) {
           document.getElementById(`barCard_${i}`)?.classList.toggle("bar-active", i === b);
@@ -2662,7 +2676,7 @@ async function playRhythmTapSequence(ctx) {
   }
 
   const roundEndMs = 50 + Math.round((playerBarIdx + 1) * barMs + ex.toleranceMs * 1.45);
-  audioEngine.registerTimer(() => {
+  scheduleTapCue(() => {
     if (audioEngine.playbackId !== currentId) return;
     finishRhythmTapRound();
   }, roundEndMs);

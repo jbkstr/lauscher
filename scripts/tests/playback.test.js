@@ -236,6 +236,68 @@ module.exports = (t) => {
     assert.equal(state.isPlaying, false);
   });
 
+  t.test("Nachklopfen: hörbares Beispiel, lautlose Taps und Trefferwertung", async (ctx) => {
+    const { state, timers, spy } = setup(ctx);
+    setModeLevel(state, "rhythm-tap", 1);
+    state.settings.rhythmTapAutoNext = false;
+    sb.generateExercise();
+    await sb.playSequence();
+    const session = state.rhythmTapSession;
+    const sequence = spy.soundCalls().find(call => call.name === "playRhythmSequence");
+    assert.ok(sequence.args[0].some(event => event[1] === "clave"));
+    timers.advance(50 + Math.round(2 * session.barMs));
+    spy.reset();
+    for (const event of session.expectedEvents) sb.handleRhythmTapInput(event.relMs);
+    assert.equal(spy.soundCalls().length, 0);
+    assert.equal(session.tapsMs.length, session.expectedEvents.length);
+    assert.ok(sb.document.getElementById("rhythmTapPadBtn").classList.contains("is-hit"));
+    assert.equal(sb.finishRhythmTapRound().passed, true);
+  });
+
+  for (const source of ["Zeitstempel", "gemeldete Latenz", "Kalibrierung"]) {
+    t.test(`Nachklopfen mit Bluetooth: letzte Triole bei 260 ms Verzögerung (${source})`, async (ctx) => {
+      const { state, timers, engine } = setup(ctx);
+      setModeLevel(state, "rhythm-tap", 3);
+      state.settings.rhythmTapAutoNext = false;
+      sb.generateExercise();
+      state.activeBpm = 150;
+      const ex = state.currentExercise;
+      ex.tapSlots = ["quarter", "rest", "quarter", "triplet"].map((cellKey, index) => ({
+        index, cellKey, cell: sb.getLocalizedRhythmCell(cellKey)
+      }));
+      const start = ctx.clock.now();
+      const elapsed = () => ctx.clock.now() - start;
+      const audio = {
+        state: "running",
+        get currentTime() { return 10 + elapsed() / 1000; },
+        baseLatency: 0.02,
+        outputLatency: source === "gemeldete Latenz" ? 0.24 : 0
+      };
+      if (source === "Zeitstempel") {
+        audio.getOutputTimestamp = () => ({
+          contextTime: audio.currentTime - 0.27, performanceTime: sb.performance.now() - 10
+        });
+      }
+      engine.getRawAudioContext = () => audio;
+      engine.getAudioTime = () => audio.currentTime;
+      sb.loadTapLatencyExtraMs = () => source === "Kalibrierung" ? 240 : null;
+      await sb.playSequence();
+      const session = state.rhythmTapSession;
+      const first = 50 + 2 * session.barMs + 260;
+      timers.advance(first - 141);
+      assert.equal(session.phase, "demo");
+      timers.advance(1);
+      assert.equal(session.phase, "listen");
+      for (const event of session.expectedEvents) {
+        timers.advance(first + event.relMs - elapsed());
+        assert.equal(sb.handleRhythmTapInput(), event.relMs);
+      }
+      timers.advance(500);
+      assert.equal(ex.lastEvaluation.exactCount, 5);
+      assert.equal(ex.lastEvaluation.extraCount, 0);
+    });
+  }
+
   t.test("Taktdiktat: Gesamtfolge, Einzeltakte, Gesamtfolge und gezielte Wiederholung", async (ctx) => {
     const { state, timers, spy } = setup(ctx);
     const plan = sb.planRhythmBars(2, 2, true);
