@@ -6,8 +6,8 @@ function isNotationIntervalMode(mode) {
 }
 
 function getNotationIntervalVariant(mode) {
-  if (mode === "notation-interval-mixed") return tr("Gemischt", "Mixed");
-  return mode === "notation-interval-harmonic" ? tr("Harmonisch", "Harmonic") : tr("Melodisch", "Melodic");
+  if (mode.endsWith("-mixed")) return tr("Gemischt", "Mixed");
+  return mode.endsWith("-harmonic") ? tr("Harmonisch", "Harmonic") : tr("Melodisch", "Melodic");
 }
 
 function getNotationIntervalTitle() {
@@ -68,6 +68,10 @@ function getNotationIntervalChoice(key) {
 
 // Aus der Lage ergibt sich die Intervallzahl, aus beiden Tonhöhen die Qualität.
 // Nur Schreibweisen mit höchstens einem zusätzlichen Versetzungszeichen anbieten.
+function getNotationIntervalSemitones(key) {
+  return HARMONIC_DATA.intervals[key]?.semitones ?? ({ A2: 3, d3: 2, A4: 6, d5: 6 })[key];
+}
+
 function getNotationIntervalCandidates(clefId, sig, level) {
   const byKey = new Map(getNotationIntervalPool(level).map(key => [key, []]));
   const margin = level >= 6 ? 4 : level >= 3 ? 2 : 1;
@@ -77,7 +81,7 @@ function getNotationIntervalCandidates(clefId, sig, level) {
     notes.push(n.keySigAccidental ? getNotationNoteFromStaffStep(clefId, step, n.keySigAccidental, sig) : n);
   }
   for (const [key, pairs] of byKey) {
-    const semis = HARMONIC_DATA.intervals[key]?.semitones ?? ({ A2: 3, d3: 2, A4: 6, d5: 6 })[key];
+    const semis = getNotationIntervalSemitones(key);
     const distances = key === "TT" ? [3, 4] : [Number(key.slice(1)) - 1];
     for (const distance of distances) {
       for (let i = 0; i + distance < notes.length; i++) {

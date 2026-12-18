@@ -1336,7 +1336,7 @@ function renderUI() {
   const isNotation = isNotationMode(ex.type) || isPhraseListeningMode(ex.type);
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
   const isNotationChordChoice = isNotationChordMode(ex.type);
-  const isKeyboardMode = isSolfege || isMelody || (isNotationStaffMode(ex.type) && !isNotationChordChoice && !ex.isIntervalReading);
+  const isKeyboardMode = isSolfege || isMelody || (isNotationStaffMode(ex.type) && !isNotationChordChoice && !ex.isNotationEntry && !ex.isIntervalReading);
   syncAnswerCueState();
   const isRhythmMeter = ex.type === "rhythm-meter";
   const isRhythmDict = ex.type === "rhythm-dictation";
@@ -2264,6 +2264,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
 
   btnGrid.classList.remove("hidden");
   btnGrid.innerHTML = "";
+  btnGrid.classList.toggle("entry-grid", Boolean(ex.isNotationEntry));
   const isInterval = !isCadence;
   btnGrid.classList.toggle("grid-intervals", isInterval && !isNotationSymbols);
   btnGrid.classList.toggle("grid-chords", isChordMode(ex.type) || isNotationChordChoice || isRhythmGroove || isProd || isModes);
@@ -2272,6 +2273,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   btnGrid.classList.toggle("is-flow-choices", isNotationSymbols && ex.promptKind === "flow-order");
 
   btnGrid.classList.toggle("grid-theory", isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type));
+  if (ex.isNotationEntry) return renderNotationEntryControls(ex, btnGrid);
   if (isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type)) {
     const choices = Array.isArray(ex.choices) ? ex.choices : [];
     btnGrid.style.removeProperty("--max-cols");

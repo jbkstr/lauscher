@@ -38543,3 +38543,72 @@ button.account-row:focus-visible {
     }
   }
 }
+
+/* Noteneingabe – feste Positionen auch nach dem Prüfen */
+#viewExercise #degreeButtonsGrid.entry-grid:not(.hidden) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  width: 100%;
+  max-width: 440px;
+  margin-inline: auto;
+}
+.entry-staff { cursor: crosshair; touch-action: manipulation; }
+.entry-controls { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; }
+#viewExercise .entry-controls button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+}
+#viewExercise .entry-controls button > svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+#viewExercise .entry-controls button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.entry-footer { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.entry-feedback { font-size: .85rem; line-height: 1.25; }
+#viewExercise .entry-footer button { min-height: 44px; padding: 4px 14px; width: auto; font-size: .95rem; }
+#viewExercise.fit-2 .entry-feedback { font-size: .76rem; }
+#viewExercise.fit-3 #degreeButtonsGrid.entry-grid { gap: 6px; }
+#viewExercise .entry-footer button {
+  flex: 0 0 auto;
+  min-width: 34%;
+  justify-content: center;
+  text-align: center;
+}
+.entry-footer button:disabled, .entry-controls button:disabled { opacity: .58; }
+.entry-feedback.is-error { color: var(--status-err-text); }
+#viewExercise .entry-controls button:not([aria-pressed="true"]) {
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+#centralStageCard.has-entry-question .stage-desc:empty { display: none; }
+#centralStageCard.has-entry-question .stage-main { white-space: normal; }
+#viewExercise.fit-3 #centralStageCard.has-entry-question :is(.stage-desc, #stageSubtext) { display: none; }
+#viewExercise.fit-3 #centralStageCard.has-entry-question .stage-main { font-size: .94rem; line-height: 1.15; }
+
+/* Akkordtöne in derselben Zeile wie „Prüfen“ auswählen. */
+.entry-slots { display: flex; gap: 4px; flex: 1; min-width: 0; }
+#viewExercise .entry-slots button {
+  min-width: 44px;
+  max-width: 76px;
+  flex: 1 1 0;
+  padding-inline: 1px;
+  font-size: .85rem;
+  background: var(--surface-warm);
+  color: var(--raccoon-dark);
+  box-shadow: inset 0 0 0 1px var(--border-soft);
+}
+#viewExercise .entry-slots button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 700;
+}

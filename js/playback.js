@@ -15,6 +15,7 @@ function handleAnswer(selectedKey, btnElement, options = {}) {
   if (ex.isNotationSymbols) {
     return handleNotationSymbolChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
   }
+  if (ex.isNotationEntry) return;
   if (ex.isChordReading || ex.isIntervalReading) {
     return handleNotationTileChoice(selectedKey, btnElement, { ...options, inputPoint: capturedInputPoint });
   }
@@ -1769,7 +1770,7 @@ function syncListenOnlyUI() {
   const btn = document.getElementById("listenOnlyBtn");
   const lbl = document.getElementById("listenOnlyBtnLabel");
   const active = Boolean(state.listenOnly?.active);
-  const hideForMode = Boolean(state.exam?.active) || Boolean(state.dailyRound?.active) || Boolean(state.practiceMix?.active) || isNotationSymbolsMode(state.currentExercise?.type) || isSingMatchMode(state.currentExercise?.type) || isMidiPlayMode(state.currentExercise?.type);
+  const hideForMode = state.currentExercise?.isNotationEntry || Boolean(state.exam?.active) || Boolean(state.dailyRound?.active) || Boolean(state.practiceMix?.active) || isNotationSymbolsMode(state.currentExercise?.type) || isSingMatchMode(state.currentExercise?.type) || isMidiPlayMode(state.currentExercise?.type);
   if (syncNotationPaceVisibility() && typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(true);
   if (btn) {
     btn.classList.toggle("hidden", hideForMode);
@@ -2075,7 +2076,7 @@ async function startListenOnlyCycle() {
 }
 
 function setListenOnlyMode(enabled, options = {}) {
-  const nextActive = Boolean(enabled);
+  const nextActive = Boolean(enabled && !state.currentExercise?.isNotationEntry);
   if (!state.listenOnly) {
     state.listenOnly = { active: false, token: 0, timerId: null, phase: "idle" };
   }
@@ -2156,13 +2157,18 @@ function playNotationSequence(ctx) {
   const previewNotes = state.exam?.active
     ? [NOTATION_CLEFS[clefId]?.anchorNote || "G4"]
     : getNotationPlayNotes(target);
-  if (ex.isIntervalReading && !state.exam?.active) playNotationInterval(previewNotes, target.melodic);
-  else audioEngine.playStep(previewNotes, target?.isChord ? 1.15 : 0.95, null, "interval");
+  if (ex.isNotationEntry && !ex.entryResult) audioEngine.playStep([target.tones[0].noteName], 0.75, null, "interval");
+  else if ((ex.isIntervalReading || ex.isNotationEntry) && !state.exam?.active) {
+    if (ex.isNotationEntry) {
+      playNotationEntrySolution(ex);
+      scheduleNotationBuildAdvance(ex, true);
+    } else playNotationInterval(previewNotes, target.melodic);
+  } else audioEngine.playStep(previewNotes, target?.isChord ? 1.15 : 0.95, null, "interval");
   audioEngine.registerTimer(() => {
     if (!state.isPlaying || audioEngine.playbackId !== currentId) return;
     state.isPlaying = false;
     updatePlayButtonUI(false);
-  }, target?.isChord || ex.isIntervalReading ? 1150 : 980);
+  }, target?.isChord || ex.isIntervalReading || ex.isNotationEntry ? 1150 : 980);
 }
 
 function playProdToneSequence(ctx) {
@@ -3572,7 +3578,8 @@ function updatePlayButtonUI(isPlaying) {
     btn.classList.remove("hidden");
     setDockActionButtonContent(btn, state.exam?.active
       ? tr("▶ Ankerton", "▶ Anchor Pitch")
-      : state.currentExercise?.isIntervalReading ? tr("▶ Intervall anhören", "▶ Hear interval")
+      : state.currentExercise?.isChordBuilding && state.currentExercise.entryResult ? tr("▶ Akkord anhören", "▶ Hear Chord")
+      : state.currentExercise?.isIntervalReading || state.currentExercise?.entryResult ? tr("▶ Intervall anhören", "▶ Hear interval")
       : (isNotationChordMode(state.currentExercise?.type)
           ? tr("▶ Akkord anhören", "▶ Hear Chord")
           : tr("▶ Ton anhören", "▶ Hear Note")));

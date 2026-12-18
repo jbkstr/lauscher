@@ -1856,6 +1856,30 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]), supportsBpm: false,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "notation-build-melodic": Object.freeze({
+    label: "Intervalle bilden • Melodisch", category: "notation", intervalBuild: true, kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-build-harmonic": Object.freeze({
+    label: "Intervalle bilden • Harmonisch", category: "notation", intervalBuild: true, kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-build-mixed": Object.freeze({
+    label: "Intervalle bilden • Gemischt", category: "notation", intervalBuild: true, kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6, 7, 8]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
+  "notation-chord-build": Object.freeze({
+    label: "Notation • Akkorde bilden", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "notation-chords": Object.freeze({
     label: "Notation • Akkorde lesen", category: "notation", kind: "mix",
     levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
@@ -1916,6 +1940,14 @@ const NOTATION_THEORY_MODES = Object.freeze(
 
 function isNotationTheoryMode(mode) {
   return NOTATION_THEORY_MODES.includes(mode);
+}
+
+const NOTATION_BUILD_MODES = Object.freeze(
+  Object.keys(EXERCISE_MODE_REGISTRY).filter(mode => EXERCISE_MODE_REGISTRY[mode].intervalBuild)
+);
+
+function isNotationBuildMode(mode) {
+  return NOTATION_BUILD_MODES.includes(mode);
 }
 
 const NOTATION_INTERVAL_MODES = Object.freeze(

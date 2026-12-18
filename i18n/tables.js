@@ -652,6 +652,50 @@ registerColocatedTables({
       ur: "وقفے پڑھیں • مخلوط",
       ar: "قراءة المسافات • مختلط"
     },
+    "notation-build-melodic": {
+      en: "Writing intervals • Melodic",
+      fr: "Former un intervalle • Mélodique",
+      es: "Escribir intervalos • Melódico",
+      it: "Scrivere intervalli • Melodico",
+      pl: "Budowanie interwałów • Melodycznie",
+      tr: "Aralık kurma • Melodik",
+      uk: "Побудова інтервалів • Мелодично",
+      ur: "وقفے بنائیں • سریلا",
+      ar: "كتابة المسافات • لحني"
+    },
+    "notation-build-harmonic": {
+      en: "Writing intervals • Harmonic",
+      fr: "Former un intervalle • Harmonique",
+      es: "Escribir intervalos • Armónico",
+      it: "Scrivere intervalli • Armonico",
+      pl: "Budowanie interwałów • Harmonicznie",
+      tr: "Aralık kurma • Armonik",
+      uk: "Побудова інтервалів • Гармонічно",
+      ur: "وقفے بنائیں • ہم آہنگ",
+      ar: "كتابة المسافات • هارموني"
+    },
+    "notation-build-mixed": {
+      en: "Writing intervals • Mixed",
+      fr: "Former un intervalle • Mixte",
+      es: "Escribir intervalos • Mixto",
+      it: "Scrivere intervalli • Misto",
+      pl: "Budowanie interwałów • Mieszane",
+      tr: "Aralık kurma • Karışık",
+      uk: "Побудова інтервалів • Змішано",
+      ur: "وقفے بنائیں • مخلوط",
+      ar: "كتابة المسافات • مختلط"
+    },
+    "notation-chord-build": {
+      en: "Writing chords",
+      fr: "Former un accord",
+      es: "Escribir acordes",
+      it: "Scrivere accordi",
+      pl: "Budowanie akordów",
+      tr: "Akor kurma",
+      uk: "Побудова акордів",
+      ur: "کورڈ بنائیں",
+      ar: "كتابة التآلفات"
+    },
     "notation-chords": {
       en: "Notation • Chord Reading",
       fr: "Notation • Lire des accords",

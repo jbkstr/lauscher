@@ -174,10 +174,15 @@ function getFocusScopeConfig(scope) {
     return { mode: scope, setting: getExerciseModeLevelSettingKey(scope), levels: spec.levels,
       pool: lvl => getNotationTheoryPool(scope, lvl), label: key => getNotationTheoryChoice(scope, key).label };
   }
-  if (isNotationIntervalMode(scope)) {
+  if (scope === "notation-chord-build") {
     const spec = getExerciseModeSpec(scope);
     return { mode: scope, setting: spec.levelSettingKey, levels: spec.levels,
-      pool: getNotationIntervalPool, label: key => getNotationIntervalChoice(key).label };
+      pool: chordEntryPool, label: key => getLocalizedChordDef(key).short };
+  }
+  if (isNotationIntervalMode(scope) || isNotationBuildMode(scope)) {
+    const spec = getExerciseModeSpec(scope);
+    return { mode: scope, setting: spec.levelSettingKey, levels: spec.levels,
+      pool: isNotationBuildMode(scope) ? notationBuildPool : getNotationIntervalPool, label: key => getNotationIntervalChoice(key).label };
   }
   if (!_focusScopeConfig) {
     const modeLabel = key => {

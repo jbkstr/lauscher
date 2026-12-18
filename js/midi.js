@@ -1067,7 +1067,7 @@ function dispatchMidiNoteOn(midi, velocity, deviceName) {
   }
 
   // 4) Notenlesen (Einzelnoten & Akkorde)
-  if (!ex.isIntervalReading && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type)) {
+  if (!ex.isNotationEntry && !ex.isIntervalReading && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type)) {
     handleNotationMidiNoteOn(ex, midi, velocity);
     return;
   }
@@ -1105,7 +1105,7 @@ function dispatchMidiNoteOff(midi) {
   if (view === "exercise" && ex && ex.isGrandStaff && ex.targetItem?.isGrandMulti && !ex.chordAdvanceLock) {
     updateGrandStaffMidiLiveFound(ex);
     if (typeof syncNotationMidiKeyboardVisibility === "function") syncNotationMidiKeyboardVisibility(ex);
-  } else if (view === "exercise" && ex && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type) && !ex.isChordReading && !ex.isIntervalReading) {
+  } else if (view === "exercise" && ex && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type) && !ex.isChordReading && !ex.isNotationEntry && !ex.isIntervalReading) {
     if (typeof syncNotationMidiKeyboardVisibility === "function") syncNotationMidiKeyboardVisibility(ex);
   }
 }
@@ -1143,7 +1143,7 @@ function findSolfegeKeyboardBtnByPc(pc) {
 }
 
 function handleNotationMidiNoteOn(ex, midi, velocity) {
-  if (ex?.isIntervalReading) return;
+  if (ex?.isIntervalReading || ex?.isNotationEntry) return;
   if (!ex || !ex.targetItem) {
     playMidiAppTone(midi, velocity, 0.75);
     return;
@@ -1688,7 +1688,7 @@ function isMidiSupportedForExercise(ex) {
   if (!ex) return false;
   if (typeof isMidiPlayMode === "function" && isMidiPlayMode(ex.type)) return true;
   if (ex.type === "solfege" || ex.type === "melody" || ex.type === "rhythm-tap") return true;
-  if (!ex.isIntervalReading && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type)) {
+  if (!ex.isNotationEntry && !ex.isIntervalReading && typeof isNotationStaffMode === "function" && isNotationStaffMode(ex.type)) {
     return true;
   }
   return false;

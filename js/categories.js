@@ -732,8 +732,8 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "notation-treble": "badge:treble", "notation-bass": "badge:bass", "notation-alto": "badge:alto",
     "notation-tenor": "badge:tenor", "notation-key-id": "badge:keysig",
     "notation-scales": "type-notes-even", "notation-meter": "type-meter",
-    "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read",
-    "notation-intervals": "type-chord-read", "notation-keys": "badge:keysig", "notation-symbols": "type-symbols"
+    "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3",
+    "notation-intervals": "type-chord-read", "notation-build": "type-up", "notation-keys": "badge:keysig", "notation-symbols": "type-symbols"
   },
   warmup: {
     "arpeggio-focus": "type-arp-up", "scales-focus": "cat-ladder", "breath-intensive": "type-breath",
@@ -2973,7 +2973,8 @@ function getNotationIntervalMenuItem() {
 }
 
 function renderNotationCategoryPage(container, activeSection, categoryKey) {
-  let intervalMode = isNotationIntervalMode(state.settings.mode) ? state.settings.mode : NOTATION_INTERVAL_MODES[0];
+  const variants = activeSection === "notation-build" ? NOTATION_BUILD_MODES : NOTATION_INTERVAL_MODES;
+  let intervalMode = variants.includes(state.settings.mode) ? state.settings.mode : variants[0];
   const NOTATION_SECTIONS = [
     {
       mode: "notation-treble",
@@ -3034,6 +3035,17 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         { lvl: 4, badge: "♫",     title: tr("Stufe 4: Akkorde im Doppelsystem", "Level 4: Grand Staff Chords"), sub: tr("3–4 Töne: Basston links + Dreiklang/Voicing über beide Hände", "3–4 notes: bass note left + triad/voicing across both hands") },
         { lvl: 5, badge: "★",     title: tr("Stufe 5: Meisterstufe Blattspiel", "Level 5: Sight-Reading Master"), sub: tr("Gemischte Zweiklänge, Dreiklänge & Septakkorde in beiden Systemen", "Mixed dyads, triads & 7th voicings across both staves") }
       ]
+    },
+    {
+      mode: "notation-chord-build", circleClass: "circle-lilac",
+      title: chordEntryTitle(), desc: chordEntryHint(),
+      levels: getExerciseModeSpec("notation-chord-build").levels.map(lvl => ({
+        lvl, badge: lvl,
+        title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: chordEntryLevelLabel(lvl) }),
+        sub: lvl <= 2 ? getLocalizedNotationClefName("treble") + " · " + getNotationInversionLabel(0)
+          : lvl === 3 ? tr("Dreiklänge", "Triads") + " · " + tr("enge Lage", "close voicing")
+          : lvl === 4 ? getNotationInversionLabel(0) : [1, 2, 3].map(getNotationInversionLabel).join(" · ")
+      }))
     },
     {
       mode: "notation-chords",
@@ -3144,6 +3156,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       isBeginner: false
     },
     getNotationIntervalMenuItem(),
+    { ...getNotationIntervalMenuItem(), id: "notation-build", title: notationBuildTitle(), desc: notationBuildHint() },
     {
       id: "notation-chords",
       title: tr("Akkorde lesen", "Chord Reading"),
@@ -3152,6 +3165,11 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         "Stacked notes: read root and chord structure on the staff and pick the matching chord symbol (e.g. E, Em, E7, Esus4)."
       ),
       meta: tf("{n} Stufen", "{n} Levels", { n: 4 }),
+      isBeginner: false
+    },
+    {
+      id: "notation-chord-build", title: chordEntryTitle(), desc: chordEntryHint(),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-chord-build").levels.length }),
       isBeginner: false
     },
     {
@@ -3235,7 +3253,11 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       : (selectedKeyMode === "none"
           ? tr("Keine Generalvorzeichen (C-Dur)", "No key signature (C Major)")
           : `${getLocalizedNotationKeySigName(selectedKeyMode)} • ${getLocalizedNotationKeySigBadge(selectedKeyMode, true)}`);
-    const previewDesc = selectedNotType.id === "notation-intervals"
+    const previewDesc = selectedNotType.id === "notation-chord-build"
+      ? (isNotationKeyPoolMode(selectedKeyMode)
+          ? tr("Im Zufallsmodus wechselt die Tonart nach acht Akkorden.", "In random mode the key changes after eight chords.")
+          : tr("Prüfe das Vorzeichen.", "Check the accidental."))
+      : ["notation-intervals", "notation-build"].includes(selectedNotType.id)
       ? (isNotationKeyPoolMode(selectedKeyMode)
           ? tr("Im Zufallsmodus wechselt die Tonart nach acht Notenpaaren.", "In random mode the key changes after eight pairs of notes.")
           : tr("Ab Stufe 4 kommen zusätzliche Versetzungszeichen hinzu.", "From level 4, individual notes can also have accidentals."))
@@ -3413,14 +3435,14 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         </div>
       `;
     } else {
-      const readingIntervals = selectedNotType.id === "notation-intervals";
-      const sec = readingIntervals ? {
+      const intervalSection = ["notation-intervals", "notation-build"].includes(selectedNotType.id);
+      const sec = intervalSection ? {
         ...selectedNotType, mode: intervalMode, circleClass: "circle-lilac",
         levels: getExerciseModeSpec(intervalMode).levels.map(lvl => ({
           lvl, badge: lvl,
           title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getNotationIntervalLevelLabel(lvl) }),
-          sub: lvl <= 2 ? tr("Nur die Intervallzahl", "Interval number only")
-            : lvl === 3 ? tr("Nur leitereigene Töne", "Only notes in the key")
+          sub: lvl <= 2 && !isNotationBuildMode(intervalMode) ? tr("Nur die Intervallzahl", "Interval number only")
+            : lvl <= 3 ? tr("Nur leitereigene Töne", "Only notes in the key")
             : lvl <= 5 ? getLocalizedNotationClefName(lvl === 5 ? "bass" : "treble") + " • ♯ ♭ ♮"
             : tr("Violin-, Bass- und Altschlüssel", "Treble, bass and alto clefs")
         }))
@@ -3446,11 +3468,11 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
             </div>
           </div>`;
       // Melodisch/Harmonisch/Gemischt wie die Dur/Moll-Leiste (renderCategoryTonalitySegment) oben als Segment-Karte
-      const intervalVariantSegmentHtml = readingIntervals ? `
+      const intervalVariantSegmentHtml = intervalSection ? `
         <div class="notation-key-toolbar category-tonality-toolbar">
           <div class="notation-key-quick-group">
             <div class="notation-key-quick-row" role="group" aria-label="${escapeHtml(tr("Anordnung der Noten", "Note arrangement"))}">
-              ${NOTATION_INTERVAL_MODES.map(mode => `
+              ${variants.map(mode => `
                 <button type="button" class="k-filter-pill${intervalMode === mode ? " active" : ""}"
                   data-read-interval="${mode}" aria-pressed="${intervalMode === mode}">${escapeHtml(getNotationIntervalVariant(mode))}</button>
               `).join("")}
@@ -4063,10 +4085,13 @@ function buildAutoQuickMixSequences() {
 
   // Notenlesen & Symbole
   // (wie renderNotationCategoryPage; nur ohne Generalvorzeichen, der Schnellstart setzt die Tonart auf „ohne“)
-  ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", ...NOTATION_THEORY_MODES, "notation-mixed", "notation-grand", "notation-chords", "notation-symbols"].forEach(mode => {
+  ["notation-treble", "notation-bass", "notation-alto", "notation-tenor", ...NOTATION_THEORY_MODES, "notation-mixed", "notation-grand", "notation-chords", "notation-chord-build", "notation-symbols"].forEach(mode => {
     pushLevels("notation", mode, mode, EXERCISE_MODE_REGISTRY[mode]?.levels || [1, 2, 3, 4]);
   });
 
+  NOTATION_BUILD_MODES.forEach(mode => {
+    pushLevels("notation", "notation-build", mode, getExerciseModeSpec(mode).levels);
+  });
   NOTATION_INTERVAL_MODES.forEach(mode => {
     pushLevels("notation", "notation-intervals", mode, getExerciseModeSpec(mode).levels);
   });

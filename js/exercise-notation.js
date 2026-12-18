@@ -98,7 +98,7 @@ function applyInlineNotationKeyMode(nextKeyMode) {
 function rotateNotationExerciseKeyNow() {
   const ex = state.currentExercise;
   if (!ex || !isNotationStaffMode(ex.type) || state.exam?.active) return;
-  if (ex.isIntervalReading) {
+  if (ex.isIntervalReading || ex.isNotationEntry) {
     if (ex.chordAdvanceLock) return;
     cancelListenOnlyTimers();
     stopPlayback();
@@ -245,7 +245,9 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
   const inputPromptText = document.getElementById("inputPromptText");
 
   if (moduleTitleEl) {
-    if (ex.isIntervalReading) {
+    if (ex.isNotationEntry) {
+      moduleTitleEl.textContent = ex.isChordBuilding ? chordEntryTitle() : notationBuildTitle();
+    } else if (ex.isIntervalReading) {
       moduleTitleEl.textContent = getNotationIntervalTitle();
     } else if (ex.isChordReading) {
       moduleTitleEl.textContent = tf("Akkorde • {clef}", "Chords • {clef}", { clef: targetClefName });
@@ -264,7 +266,7 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
   if (targetBadgeEl) {
     targetBadgeEl.textContent = tf("Stufe {lvl} • {tag}", "Level {lvl} • {tag}", {
       lvl: ex.level || 1,
-      tag: ex.isIntervalReading ? targetClefName : ex.isChordReading
+      tag: ex.isIntervalReading || ex.isNotationEntry ? targetClefName : ex.isChordReading
         ? getNotationChordLevelTag(ex.level)
         : (ex.isGrandStaff ? getNotationGrandLevelTag(ex.level) : getNotationLedgerLevelTag(ex))
     });
@@ -272,7 +274,9 @@ function syncNotationHeaderUI(ex = state.currentExercise) {
   tonicRefRow?.classList.add("hidden");
   tonicRefBtn?.classList.add("hidden");
   if (inputPromptText) {
-    if (ex.isIntervalReading) {
+    if (ex.isNotationEntry) {
+      inputPromptText.textContent = ex.isChordBuilding ? getNotationInversionLabel(ex.targetItem.inversion) : ex.level <= 2 ? tr("Nur leitereigene Töne", "Only notes in the key") : ex.keyName;
+    } else if (ex.isIntervalReading) {
       inputPromptText.textContent = ex.level <= 2 ? tr("Nur die Intervallzahl", "Interval number only") : tr("Intervall", "Interval");
     } else if (ex.isChordReading && ex.targetItem?.isChord) {
       inputPromptText.textContent = ex.keySignatureId && ex.keySignatureId !== "none"
@@ -328,7 +332,7 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
     : getLocalizedNotationClefName(clefId);
   // Der frühere Lagen-Hinweis oben rechts („Im 5-Linien-System“ …) entfällt bewusst.
   const showClefPill = Boolean((ex.isMixedClef || ex.isGrandStaff) && !state.exam?.active);
-  const showKeySigPill = keySigId !== "none";
+  const showKeySigPill = !ex.isNotationEntry && keySigId !== "none";
   const hasLeftPill = showClefPill || showKeySigPill;
 
   const keySigPillText = showKeySigPill
@@ -359,7 +363,10 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
         showChangeClefs: Boolean(ex.isMixedClef && !state.exam?.active),
         foundPcs: null,
         isChordStaff: Boolean(ex.isChordReading),
-        highlightAll: ex.isIntervalReading,
+        highlightAll: ex.isIntervalReading || ex.isNotationEntry,
+        xPositions: ex.isNotationEntry ? (target.melodic ? [158, 234] : [192]) : null,
+        ariaLabel: ex.isNotationEntry ? notationEntryDescription(ex) : null,
+        fixedStaff: ex.isNotationEntry,
         firstNoteX: target?.melodic ? 148 : undefined,
         noteSpacing: target?.melodic ? 64 : undefined,
         hintLetter,
@@ -380,6 +387,7 @@ function renderNotationStaffPanel(ex, didShift = false, targetGrid = document.ge
 
   targetGrid.innerHTML = "";
   targetGrid.appendChild(panel);
+  if (ex.isNotationEntry) bindNotationEntryStaff(ex, panel);
 }
 
 function advanceNotationPhraseKeyIfNeeded(ex) {
@@ -617,7 +625,7 @@ function syncNotationMidiKeyboardVisibility(ex = state?.currentExercise) {
     state?.currentView === "exercise" &&
     ex &&
     isNotationStaffMode(ex.type) &&
-    !ex.isChordReading && !ex.isIntervalReading
+    !ex.isChordReading && !ex.isIntervalReading && !ex.isNotationEntry
   );
   const connected = typeof isMidiConnected === "function" && isMidiConnected();
   if (!isNotationKb || !connected) {
@@ -704,7 +712,7 @@ function handleNotationGrandMultiSolved(ex, options = {}) {
 
 async function handleNotationKeyClick(clickedKeyDef, keyBtn, options = {}) {
   const ex = state.currentExercise;
-  if (!ex || !isNotationStaffMode(ex.type) || ex.isIntervalReading || !ex.targetItem) return;
+  if (!ex || !isNotationStaffMode(ex.type) || ex.isIntervalReading || ex.isNotationEntry || !ex.targetItem) return;
   const capturedInputPoint = resolveInputPointFromOptions(options);
   const isListenOnly = Boolean(options.fromListenOnly && state.listenOnly?.active);
   const listenOnlyToken = isListenOnly ? state.listenOnly.token : null;
@@ -1012,6 +1020,7 @@ function skipNotationSymbol() {
 
 function skipNotationNote() {
   const ex = state.currentExercise;
+  if (ex?.isNotationEntry) return finishNotationBuild(ex, true);
   if (ex?.isNotationSymbols) {
     skipNotationSymbol();
     return;

@@ -511,7 +511,7 @@ function buildNotationNoteGlyph(item, nx, opts = {}) {
   const headX = [];
   tones.forEach((t, i) => {
     const prev = i > 0 ? tones[i - 1] : null;
-    const shifted = prev && (t.staffStep - prev.staffStep === 1) && headX[i - 1] === nx;
+    const shifted = prev && (t.staffStep - prev.staffStep === 1 || (t.entryDraft && t.staffStep === prev.staffStep)) && headX[i - 1] === nx;
     headX.push(shifted ? nx + 12.6 : nx);
   });
   const hasShift = headX.some(x => x !== nx);
@@ -557,8 +557,8 @@ function buildNotationNoteGlyph(item, nx, opts = {}) {
       (item?.isChord || opts.highlightFound) &&
       (foundMidis ? foundMidis.has(Number(t.midi)) : found.has(Number(t.pc)))
     );
-    const fill = isFound ? "var(--sage-strong, #2E6F4E)" : "currentColor";
-    return `<ellipse${isFound ? ' class="notation-chord-found"' : ""} cx="${hx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="7.0" ry="5.1" transform="rotate(-18 ${hx.toFixed(1)} ${ty.toFixed(1)})" fill="${fill}"/>`;
+    const fill = t.entryActive ? "var(--sage-strong)" : t.entryDraft ? "none" : isFound ? "var(--sage-strong, #2E6F4E)" : "currentColor";
+    return `<ellipse${t.entryDraft ? ' stroke="currentColor" stroke-width="2.4"' : ""}${isFound ? ' class="notation-chord-found"' : ""} cx="${hx.toFixed(1)}" cy="${ty.toFixed(1)}" rx="7.0" ry="5.1" transform="rotate(-18 ${hx.toFixed(1)} ${ty.toFixed(1)})" fill="${fill}"/>`;
   }).join("");
 
   minY = Math.min(minY, stemDown ? stemY1 : stemY2 - 1);
@@ -806,7 +806,10 @@ function buildNotationStaffSVG(notes, options = {}) {
 
   let vbTop = 0;
   let vbHeight = height;
-  if (options.level != null || options.compact) {
+  if (options.fixedStaff) {
+    vbTop = 22;
+    vbHeight = 132;
+  } else if (options.level != null || options.compact) {
     const isEmptyCompact = Boolean(options.compact && list.length === 0);
     const lvl = Number(options.level) || 1;
     const padY = isEmptyCompact ? 2 : 4;

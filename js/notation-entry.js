@@ -1,0 +1,344 @@
+/** Lauscher • Noteneingabe für Intervalle und Akkorde. */
+"use strict";
+
+function notationBuildTitle() {
+  return tr("Intervalle bilden", "Writing intervals");
+}
+
+function notationBuildHint() {
+  return tr("Tippe die zweite Note ins System, wähle ihr Vorzeichen und prüfe sie.",
+    "Tap the second note onto the staff, choose its accidental and check it.");
+}
+
+function notationBuildPool(level) {
+  return getNotationIntervalPool(level).flatMap(key => key === "TT" ? ["A4", "d5"] : [key]);
+}
+
+function populateNotationBuild(ex) {
+  if (ex.isChordBuilding) return populateChordEntry(ex);
+  const { level, keySignatureId } = ex;
+  const clefId = level >= 6 ? NOTATION_INTERVAL_CLEFS[Math.floor(Math.random() * NOTATION_INTERVAL_CLEFS.length)]
+    : level === 5 ? "bass" : "treble";
+  const candidates = getNotationIntervalCandidates(clefId, keySignatureId, level);
+  // Beim Schreiben gibt es für den Tritonus zwei verschiedene Aufgaben.
+  if (candidates.has("TT")) {
+    for (const [key, distance] of [["A4", 3], ["d5", 4]]) {
+      const pairs = candidates.get("TT").filter(([a, b]) => b.staffStep - a.staffStep === distance);
+      if (pairs.length) candidates.set(key, pairs);
+    }
+    candidates.delete("TT");
+  }
+  const last = ex.targetItem?.key;
+  const key = pickTargetKeyWithSessionReview(ex.type, [...candidates.keys()].filter(k => k !== last), last);
+  const pairs = candidates.get(key);
+  const tones = [...pairs[Math.floor(Math.random() * pairs.length)]];
+  if (Math.random() < 0.5) tones.reverse();
+  const melodic = ex.type === "notation-build-melodic" || (ex.type === "notation-build-mixed" && Math.random() < 0.5);
+  ex.targetItem = { key, tones, melodic, clefId, keySignatureId, playNotes: tones.map(n => n.noteName) };
+  resetNotationEntry(ex);
+}
+
+function resetNotationEntry(ex) {
+  if (ex.isChordBuilding) resetChordDraft(ex);
+  ex.reviewScope = ex.type;
+  ex.reviewKey = ex.targetItem.key;
+  ex.reviewMissed = ex.reviewCounted = ex.streakCounted = ex.hadWrongAttempt = false;
+  ex.entryStep = null;
+  ex.entrySign = 0;
+  ex.errorNote = null;
+  ex.entryResult = ex.entryError = "";
+  ex.notationPanelState = "";
+  updateNotationEntryQueue(ex);
+}
+
+function notationEntryNote(clef, sig, step, sign) {
+  const base = getNotationNoteFromStaffStep(clef, step, 0, sig);
+  const accidental = sign === "nat" ? 0 : sign || base.keySigAccidental;
+  return getNotationNoteFromStaffStep(clef, step, accidental, sig, sign);
+}
+
+function evaluateNotationEntry([start, goal], note) {
+  if (!note) return "empty";
+  if (Math.sign(goal.staffStep - start.staffStep) !== Math.sign(note.staffStep - start.staffStep)) return "direction";
+  if (note.staffStep !== goal.staffStep) return note.midi === goal.midi ? "enharmonic" : "distance";
+  if (note.midi !== goal.midi) return "accidental";
+  return note.shownAccidental === goal.shownAccidental ? "correct" : "redundant";
+}
+
+function updateNotationEntryQueue(ex) {
+  const target = ex.targetItem;
+  const { clefId, keySignatureId } = target;
+  target.tones = target.tones.map(n => getNotationNoteFromStaffStep(clefId, n.staffStep, n.accidental, keySignatureId));
+  ex.keyName = getLocalizedNotationClefName(clefId);
+  if (ex.isChordBuilding) return updateChordEntryQueue(ex);
+  const [start, goal] = target.tones;
+  target.displayName = getNotationIntervalChoice(target.key).label;
+  ex.entryNote = ex.entryStep == null ? null : notationEntryNote(clefId, keySignatureId, ex.entryStep, ex.entrySign);
+  const second = ex.entryResult ? goal : ex.entryNote && { ...ex.entryNote, entryDraft: true };
+  ex.notationQueue = !second ? [start] : target.melodic ? [start, second]
+    : [{ ...start, isChord: true, chordTones: [start, second] }];
+}
+
+function notationBuildPrompt(ex) {
+  if (ex.isChordBuilding) return ex.targetItem.displayName;
+  const [a, b] = ex.targetItem.tones;
+  const direction = b.staffStep > a.staffStep ? tr("Aufwärts", "Ascending") : tr("Abwärts", "Descending");
+  return ex.targetItem.displayName + " · " + direction;
+}
+
+function notationEntrySigns() {
+  return [[0, "entry-none", tr("Kein Zeichen", "No accidental")], [1, "entry-sharp", tr("Kreuz", "Sharp")],
+    [-1, "entry-flat", tr("Be", "Flat")], ["nat", "entry-natural", tr("Auflösungszeichen", "Natural")]];
+}
+
+function notationEntryDescription(ex) {
+  if (ex.isChordBuilding) {
+    const t = ex.targetItem;
+    const notes = ex.entryResult ? t.tones : [t.tones[0], ...ex.entrySlots.map(s => s.note).filter(Boolean)];
+    return [ex.keyName, t.displayName, getNotationInversionLabel(t.inversion), ...notes.map(n => n.displayName)].join(" · ");
+  }
+  const [start, goal] = ex.targetItem.tones;
+  const note = ex.entryResult ? goal : ex.entryNote;
+  return [ex.keyName, start.displayName, notationBuildPrompt(ex), note?.displayName,
+    note && notationEntrySigns().find(([sign]) => sign === note.shownAccidental)?.[2]].filter(Boolean).join(" · ");
+}
+
+// Nur eindeutige Verwechslungen im aktuellen Stufenpool für den Vergleichs-Drill.
+function getWrittenIntervalKey(ex, pool = notationBuildPool(ex.level)) {
+  const [start, goal] = ex.targetItem.tones;
+  const note = ex.entryNote;
+  if (!note || (note.staffStep - start.staffStep) * (goal.staffStep - start.staffStep) <= 0) return null;
+  const number = Math.abs(note.staffStep - start.staffStep) + 1;
+  const distance = Math.abs(note.midi - start.midi);
+  return pool.find(key => {
+    if (Number(key.slice(1)) !== number) return false;
+    if (key.startsWith("N")) return !note.shownAccidental;
+    return distance === (getNotationIntervalSemitones(key));
+  }) || null;
+}
+
+function notationEntryFeedback(ex) {
+  switch (ex.entryError || ex.entryResult) {
+    case "missing": return tf("{note} fehlt", "{note} is missing", { note: ex.errorNote.displayName });
+    case "duplicate": return tf("{note} ist doppelt", "{note} is repeated", { note: ex.errorNote.displayName });
+    case "enharmonic": {
+      const key = ex.isChordBuilding ? null : getWrittenIntervalKey(ex, getNotationIntervalPool(7));
+      return (key ? getNotationIntervalChoice(key).short + " · " : "") + tr("Gleicher Klang, anderer Stammton.", "Same pitch, different note letter.");
+    }
+    case "distance": return tr("Zähle den Ausgangston mit.", "Count the starting note too.");
+    case "direction": return ex.targetItem.tones[1].staffStep > ex.targetItem.tones[0].staffStep
+      ? tr("Aufwärts", "Ascending") : tr("Abwärts", "Descending");
+    case "accidental": return tr("Prüfe das Vorzeichen.", "Check the accidental.");
+    case "redundant": return tr("Das Zeichen ist überflüssig.", "The accidental is redundant.");
+    case "skip": return tr("Übersprungen", "Skipped");
+    case "correct": return tr("Richtig!", "Correct!");
+    default: return ex.entryNote?.displayName || tr("Note setzen", "Place a note");
+  }
+}
+
+function renderNotationBuildStage(ex) {
+  document.getElementById("centralStageCard").classList.add("has-entry-question");
+  if (ex.isChordBuilding) {
+    const t = ex.targetItem;
+    document.getElementById("stageSubtext").textContent = tr("enge Lage", "close voicing");
+    document.getElementById("stageMainText").textContent = ex.entryError ? notationEntryFeedback(ex) : t.displayName;
+    document.getElementById("stageFunctionText").textContent = ex.entryResult
+      ? t.tones.map(n => n.displayName).join(" – ") : ex.entryError ? t.displayName : ex.keyName + " · " + t.tones[0].displayName;
+    renderStageStreakUI();
+    return;
+  }
+  document.getElementById("stageSubtext").textContent = getNotationIntervalVariant(ex.targetItem.melodic ? "notation-build-melodic" : "notation-build-harmonic");
+  document.getElementById("stageMainText").textContent = ex.entryResult
+    ? ex.targetItem.tones.map(n => n.displayName).join(" – ") : notationBuildPrompt(ex);
+  document.getElementById("stageFunctionText").textContent = ex.entryResult ? notationBuildPrompt(ex) : "";
+  renderStageStreakUI();
+}
+
+function bindNotationEntryStaff(ex, panel) {
+  const svg = panel.querySelector("svg");
+  if (!svg || ex.entryResult) return;
+  svg.classList.add("entry-staff");
+  svg.addEventListener("click", event => {
+    const matrix = svg.getScreenCTM();
+    if (!matrix) return;
+    const point = new window.DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    const step = Math.round((point.y - notationStepToY(0)) / (notationStepToY(1) - notationStepToY(0)));
+    if (ex.isChordBuilding) {
+      // Weitere Tipps setzen freie Töne. Nach expliziter Feldwahl ersetzt der Tipp den gewählten Ton.
+      const empty = ex.entrySlots.findIndex(slot => !slot.note);
+      if (ex.entryNote && !ex.replaceEntry && empty >= 0) ex.entryIndex = empty;
+      changeNotationEntry(ex, step, ex.entrySlots[ex.entryIndex].sign);
+    } else changeNotationEntry(ex, step, ex.entrySign);
+  });
+}
+
+function changeNotationEntry(ex, step, sign) {
+  if (ex !== state.currentExercise || ex.entryResult) return;
+  ex.entryStep = step == null ? null : Math.max(-4, Math.min(12, step));
+  ex.entrySign = sign;
+  if (ex.isChordBuilding) {
+    ex.replaceEntry = false;
+    ex.entrySlots[ex.entryIndex] = { step: ex.entryStep, sign };
+  }
+  ex.entryError = ex.notationPanelState = "";
+  updateNotationEntryQueue(ex);
+  renderNotationStaffPanel(ex);
+  syncNotationEntryControls(ex);
+  announceForScreenReader(notationEntryDescription(ex));
+}
+
+function syncNotationEntryControls(ex) {
+  const grid = document.getElementById("degreeButtonsGrid");
+  grid.querySelectorAll("[data-entry-sign]").forEach(btn =>
+    btn.setAttribute("aria-pressed", String(btn.dataset.entrySign === String(ex.entrySign))));
+  const submit = grid.querySelector("[data-entry-check]");
+  if (ex.isChordBuilding) {
+    syncChordEntrySlots(ex, grid);
+    if (!ex.isTutorialDemo) renderNotationBuildStage(ex);
+    else if (_exTutorial.phase === "guided-act") {
+      const title = document.querySelector("#stageTutorialCoach .coach-title");
+      if (title) title.textContent = ex.entryError ? notationEntryFeedback(ex) : notationBuildPrompt(ex);
+    }
+  }
+  if (submit) submit.disabled = !ex.entryResult && (ex.isChordBuilding ? !ex.entrySlots.some(s => s.note) : !ex.entryNote);
+  const hint = grid.querySelector(".entry-feedback");
+  if (hint) {
+    hint.textContent = notationEntryFeedback(ex);
+    hint.classList.toggle("is-error", Boolean(ex.entryError));
+  }
+}
+
+function renderNotationEntryControls(ex, grid) {
+  const step = delta => changeNotationEntry(ex, (ex.entryStep ?? ex.targetItem.tones[0].staffStep) + delta, ex.entrySign);
+  grid.classList.remove("grid-chord-combo", "has-interval-help");
+  const row = document.createElement("div");
+  row.className = "entry-controls";
+  row.dir = "ltr";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", notationBuildPrompt(ex));
+  const add = (icon, label, action) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-tool";
+    btn.innerHTML = getLauscherIconSVG(icon, { size: 24 });
+    btn.setAttribute("aria-label", label);
+    btn.disabled = Boolean(ex.entryResult);
+    btn.addEventListener("click", action);
+    row.appendChild(btn);
+    return btn;
+  };
+  add("entry-down", tr("Abwärts", "Descending"), () => step(-1));
+  add("entry-up", tr("Aufwärts", "Ascending"), () => step(1));
+  for (const [sign, icon, label] of notationEntrySigns()) {
+    add(icon, label, () => changeNotationEntry(ex, ex.entryStep, sign)).dataset.entrySign = String(sign);
+  }
+  const footer = document.createElement("div");
+  footer.className = "entry-footer";
+  const hint = document.createElement("span");
+  hint.className = "entry-feedback";
+  const check = document.createElement("button");
+  check.type = "button";
+  check.className = "btn-primary-action";
+  check.dataset.entryCheck = "1";
+  check.textContent = ex.entryResult ? tr("Weiter", "Next") : tr("Prüfen", "Check");
+  const resolved = Boolean(ex.entryResult);
+  check.addEventListener("click", () => {
+    if (resolved) advanceNotationBuild(ex);
+    else finishNotationBuild(ex, false);
+  });
+  const arrows = event => {
+    if (!["ArrowUp", "ArrowDown"].includes(event.key)) return;
+    event.preventDefault();
+    step(event.key === "ArrowUp" ? 1 : -1);
+  };
+  row.addEventListener("keydown", arrows);
+  check.addEventListener("keydown", arrows);
+  footer.appendChild(ex.isChordBuilding && !resolved ? createChordEntrySlots(ex) : hint);
+  footer.appendChild(check);
+  grid.appendChild(row);
+  grid.appendChild(footer);
+  syncNotationEntryControls(ex);
+}
+
+function finishNotationBuild(ex, skip) {
+  if (ex !== state.currentExercise || state.exam?.active || ex.entryResult) return;
+  if (ex.isTutorialDemo && _exTutorial.phase !== "guided-act") return;
+  const chord = ex.isChordBuilding && !skip ? evaluateChordEntry(ex.targetItem.tones, ex.entrySlots) : null;
+  ex.errorNote = chord?.note;
+  const result = skip ? "skip" : chord ? chord.result : evaluateNotationEntry(ex.targetItem.tones, ex.entryNote);
+  if (result === "empty") return;
+  const correct = result === "correct" || result === "redundant";
+  if (!skip && !correct) {
+    ex.entryError = result;
+    if (!ex.isTutorialDemo) {
+      recordExerciseWrongAnswer(ex);
+      noteSessionReviewAnswer(ex, false, ex.isChordBuilding ? null : getWrittenIntervalKey(ex));
+    }
+    document.getElementById("notationStaffPanel")?.classList.add("is-wrong");
+    syncNotationEntryControls(ex);
+    announceForScreenReader(notationEntryFeedback(ex));
+    queueFitExerciseLayout(false);
+    return;
+  }
+  stopPlayback();
+  ex.entryError = "";
+  ex.entryResult = result;
+  if (!ex.isChordBuilding) ex.entrySign = ex.targetItem.tones[1].shownAccidental;
+  ex.notationPanelState = skip ? "" : "is-correct";
+  updateNotationEntryQueue(ex);
+  renderNotationStaffPanel(ex);
+  if (ex.isTutorialDemo) {
+    prepareAudioNonBlocking();
+    completeGuidedTileAct(ex, getTutorialRecipe(ex.isChordBuilding ? "notation-chord-build" : "notation-build"), null);
+    return;
+  }
+  noteSessionReviewAnswer(ex, correct);
+  if (skip) {
+    ex.notationSkippedCount++;
+    resetExerciseStreakOnAttempt(ex);
+  } else {
+    ex.notationSolvedCount++;
+    const streak = recordExerciseStreakSuccess(ex);
+    triggerCelebrationFeedback(null, { isMilestone: streak.isMilestone });
+    advanceExerciseScaffoldStep(ex);
+  }
+  const withAudio = shouldPlayCorrectAnswerAudio();
+  if (withAudio) {
+    prepareAudioNonBlocking();
+    playNotationEntrySolution(ex);
+  }
+  updatePlayButtonUI(false);
+  renderExerciseChoiceButtonsGrid(ex);
+  renderNotationBuildStage(ex);
+  document.querySelector("[data-entry-check]")?.focus({ preventScroll: true });
+  announceForScreenReader(notationEntryFeedback(ex) + " " + notationEntryDescription(ex));
+  queueFitExerciseLayout(false);
+  scheduleNotationBuildAdvance(ex, withAudio);
+}
+
+// Beide Hörbeispiele dauern 1,05 s plus kurzen Vorlauf. Der Timer gehört zur
+// Wiedergabe, damit Stopp, erneutes Anhören und manuelles Weiter ihn aufheben.
+function scheduleNotationBuildAdvance(ex, withAudio) {
+  if (!state.settings.autoNextAfterCorrect || ex.isTutorialDemo || !["correct", "redundant"].includes(ex.entryResult)) return;
+  const target = ex.targetItem;
+  const delay = (withAudio ? 1550 : 1000) + (ex.entryResult === "redundant" ? 600 : 0);
+  audioEngine.registerTimer(() => {
+    if (state.currentView !== "exercise" || state.exam?.active || !state.settings.autoNextAfterCorrect) return;
+    if (ex.targetItem === target) advanceNotationBuild(ex);
+  }, delay);
+}
+
+function playNotationEntrySolution(ex) {
+  const { playNotes, melodic } = ex.targetItem;
+  if (ex.isChordBuilding) audioEngine.playStep(playNotes, 1.05, null, "interval");
+  else playNotationInterval(playNotes, melodic);
+}
+
+function advanceNotationBuild(ex) {
+  if (ex !== state.currentExercise || !ex.entryResult) return;
+  stopPlayback();
+  if (handlePracticeMixNotationAdvance(ex, ex.entryResult === "skip" ? "skip" : "correct")) return;
+  if (!advanceNotationPhraseKeyIfNeeded(ex)) populateNotationBuild(ex);
+  renderUI();
+  document.querySelector(".entry-controls button")?.focus({ preventScroll: true });
+}

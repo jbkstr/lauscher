@@ -4,6 +4,188 @@
  */
 
 registerColocatedPhrases({
+  // C1b: Akkorde bilden
+  "Akkorde bilden": {
+    fr: "Former un accord",
+    es: "Escribir acordes",
+    it: "Scrivere accordi",
+    pl: "Budowanie akordów",
+    tr: "Akor kurma",
+    uk: "Побудова акордів",
+    ur: "کورڈ بنائیں",
+    ar: "كتابة التآلفات"
+  },
+  "Setze die fehlenden Töne über dem Bass in enger Lage. Zum Ändern wähle unten einen Ton.": {
+    fr: "Ajoute les notes manquantes au-dessus de la basse en position serrée. Pour modifier une note, sélectionne-la en bas.",
+    es: "Añade las notas que faltan sobre el bajo en posición cerrada. Selecciona una nota abajo para editarla.",
+    it: "Aggiungi le note mancanti sopra il basso in posizione stretta. Per modificare una nota, selezionala in basso.",
+    pl: "Dodaj brakujące nuty nad basem w układzie skupionym. Aby zmienić nutę, wybierz ją na dole.",
+    tr: "Eksik notaları basın üstüne dar konumda ekle. Düzenlemek için aşağıdan bir nota seç.",
+    uk: "Додай відсутні ноти над басом у тісному розташуванні. Щоб змінити ноту, вибери її внизу.",
+    ur: "بیس کے اوپر باقی سُر قریب قریب لگائیں۔ تبدیلی کے لیے نیچے سے سُر چنیں۔",
+    ar: "أضف النغمات الناقصة فوق الباص في وضع متقارب. لتعديل نغمة اخترها في الأسفل."
+  },
+  "{note} fehlt": {
+    fr: "Il manque {note}",
+    es: "Falta {note}",
+    it: "Manca {note}",
+    pl: "Brakuje {note}",
+    tr: "{note} eksik",
+    uk: "Бракує {note}",
+    ur: "{note} باقی ہے",
+    ar: "تنقصك {note}"
+  },
+  "{note} ist doppelt": {
+    fr: "{note} en double",
+    es: "{note} se repite",
+    it: "{note} è ripetuta",
+    pl: "Powtórzenie {note}",
+    tr: "{note} tekrarlı",
+    uk: "{note} повторюється",
+    ur: "{note} دو بار ہے",
+    ar: "{note} مكرّرة"
+  },
+  "Ergänze E und G über C. Die Reihenfolge ist egal.": {
+    fr: "Ajoute mi et sol au-dessus de do, dans l’ordre que tu veux.",
+    es: "Añade mi y sol sobre do en cualquier orden.",
+    it: "Aggiungi mi e sol sopra do in qualsiasi ordine.",
+    pl: "Dodaj E i G nad C w dowolnej kolejności.",
+    tr: "Do üzerine mi ve sol ekle. Sıra önemli değil.",
+    uk: "Додай мі й соль над до в будь-якому порядку.",
+    ur: "C کے اوپر E اور G کسی بھی ترتیب سے لگائیں۔",
+    ar: "أضف مي وصول فوق دو بأي ترتيب."
+  },
+  "Im Zufallsmodus wechselt die Tonart nach acht Akkorden.": {
+    fr: "En mode aléatoire, la tonalité change tous les huit accords.",
+    es: "En modo aleatorio la tonalidad cambia cada ocho acordes.",
+    it: "In modalità casuale la tonalità cambia ogni otto accordi.",
+    pl: "W trybie losowym tonacja zmienia się co osiem akordów.",
+    tr: "Rastgele modda ton her sekiz akorda bir değişir.",
+    uk: "У випадковому режимі тональність змінюється кожні вісім акордів.",
+    ur: "بے ترتیب موڈ میں ہر آٹھ کورڈز کے بعد سُر کی کلید بدلتی ہے۔",
+    ar: "في الوضع العشوائي يتغيّر السلم كل ثمانية تآلفات."
+  },
+  // C1a: Intervalle bilden
+  "Note setzen": {
+    fr: "Placer la note",
+    es: "Coloca la nota",
+    it: "Inserisci la nota",
+    pl: "Wstaw nutę",
+    tr: "Nota ekle",
+    uk: "Постав ноту",
+    ur: "سُر لگائیں",
+    ar: "ضع النغمة"
+  },
+  "Intervalle bilden": {
+    fr: "Former un intervalle",
+    es: "Escribir intervalos",
+    it: "Scrivere intervalli",
+    pl: "Budowanie interwałów",
+    tr: "Aralık kurma",
+    uk: "Побудова інтервалів",
+    ur: "وقفے بنائیں",
+    ar: "كتابة المسافات"
+  },
+  "Tippe die zweite Note ins System, wähle ihr Vorzeichen und prüfe sie.": {
+    fr: "Touche la portée pour placer la deuxième note, choisis son altération et vérifie.",
+    es: "Toca el pentagrama para colocar la segunda nota, elige la alteración y comprueba.",
+    it: "Tocca il pentagramma per inserire la seconda nota, scegli l’alterazione e verifica.",
+    pl: "Dotknij pięciolinii, aby dodać drugą nutę, wybierz znak chromatyczny i sprawdź.",
+    tr: "İkinci notayı dizeğe dokunarak yerleştir, işaretini seç ve kontrol et.",
+    uk: "Торкнися нотного стану, щоб додати другу ноту, вибери знак альтерації та перевір.",
+    ur: "دوسرا سُر لگانے کے لیے سٹاف پر ٹیپ کریں، علامت چنیں اور جانچیں۔",
+    ar: "المس المدرج لوضع النغمة الثانية، واختر علامة التحويل ثم تحقّق."
+  },
+  "Kein Zeichen": {
+    fr: "Sans altération",
+    es: "Sin alteración",
+    it: "Nessun segno",
+    pl: "Bez znaku",
+    tr: "İşaret yok",
+    uk: "Без знака",
+    ur: "بلا علامت",
+    ar: "بلا علامة"
+  },
+  "Kreuz": {
+    fr: "Dièse",
+    es: "Sostenido",
+    it: "Diesis",
+    pl: "Krzyżyk",
+    tr: "Diyez",
+    uk: "Дієз",
+    ur: "شارپ",
+    ar: "دييز"
+  },
+  "Be": {
+    fr: "Bémol",
+    es: "Bemol",
+    it: "Bemolle",
+    pl: "Bemol",
+    tr: "Bemol",
+    uk: "Бемоль",
+    ur: "فلیٹ",
+    ar: "بيمول"
+  },
+  "Auflösungszeichen": {
+    fr: "Bécarre",
+    es: "Becuadro",
+    it: "Bequadro",
+    pl: "Kasownik",
+    tr: "Bekar",
+    uk: "Бекар",
+    ur: "نیچرل",
+    ar: "بيكار"
+  },
+  "Gleicher Klang, anderer Stammton.": {
+    fr: "Même son, autre nom de note.",
+    es: "Mismo sonido, otra nota base.",
+    it: "Stesso suono, altro nome.",
+    pl: "Ten sam dźwięk, inna nazwa.",
+    tr: "Aynı ses, farklı nota adı.",
+    uk: "Те саме звучання, інша назва.",
+    ur: "آواز ایک ہے، سُر کا نام الگ ہے۔",
+    ar: "نفس الصوت، اسم نغمة آخر."
+  },
+  "Zähle den Ausgangston mit.": {
+    fr: "Compte aussi la note de départ.",
+    es: "Cuenta también la nota inicial.",
+    it: "Conta anche la nota iniziale.",
+    pl: "Wlicz też pierwszy dźwięk.",
+    tr: "İlk notayı da say.",
+    uk: "Рахуй і першу ноту.",
+    ur: "پہلا سُر بھی گنیں۔",
+    ar: "احسب النغمة الأولى أيضًا."
+  },
+  "Prüfe das Vorzeichen.": {
+    fr: "Vérifie l’altération.",
+    es: "Revisa la alteración.",
+    it: "Controlla l’alterazione.",
+    pl: "Sprawdź znak chromatyczny.",
+    tr: "İşareti kontrol et.",
+    uk: "Перевір знак альтерації.",
+    ur: "علامت جانچیں۔",
+    ar: "راجع علامة التحويل."
+  },
+  "Das Zeichen ist überflüssig.": {
+    fr: "Ce signe est superflu.",
+    es: "El signo sobra.",
+    it: "Il segno è superfluo.",
+    pl: "Znak jest zbędny.",
+    tr: "İşaret gereksiz.",
+    uk: "Знак зайвий.",
+    ur: "علامت کی ضرورت نہیں۔",
+    ar: "العلامة زائدة."
+  },
+  "Prüfen": {
+    fr: "Vérifier",
+    es: "Comprobar",
+    it: "Verifica",
+    pl: "Sprawdź",
+    tr: "Kontrol et",
+    uk: "Перевірити",
+    ur: "جانچیں",
+    ar: "تحقّق"
+  },
   // B9: Modulation
   "Wohin wechselt die Tonart?": {
     fr: "Vers quelle tonalité ?",

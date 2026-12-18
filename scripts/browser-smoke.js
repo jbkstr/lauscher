@@ -193,6 +193,11 @@
   function answerWrong(w) {
     const ex = w.__lauscherSmokeBridge.state?.currentExercise;
     if (!ex || !ex.targetItem || !Array.isArray(ex.choices)) return false;
+    if (ex.isNotationEntry) {
+      w.changeNotationEntry(ex, ex.targetItem.tones[0].staffStep, 0);
+      w.finishNotationBuild(ex, false);
+      return true;
+    }
     if (w.isNotationStaffMode(ex.type) && !ex.isIntervalReading && !ex.isChordReading && !ex.targetItem.isChord) {
       const wrongKey = [...w.document.querySelectorAll("#solfegeKeyboardWrap button[data-pc]")]
         .find(btn => Number(btn.dataset.pc) !== ex.targetItem.pc);

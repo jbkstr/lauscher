@@ -342,7 +342,7 @@ function getNotationReviewKey(item) {
 }
 
 function noteNotationReviewAnswer(ex, item, isCorrect, selectedKey = null) {
-  if (ex?.isIntervalReading) return noteSessionReviewAnswer(ex, isCorrect, selectedKey);
+  if (ex?.isIntervalReading || ex?.isNotationEntry) return noteSessionReviewAnswer(ex, isCorrect, selectedKey);
   if (!ex || !item || state.exam?.active) return;
   const scope = getNotationReviewScope(ex);
   const key = getNotationReviewKey(item);
@@ -3309,6 +3309,7 @@ function buildNextNotationQueueNote(ex, prevNote = null) {
 
 function populateNotationExerciseQueue(ex) {
   if (!ex) return;
+  if (ex.isNotationEntry) return populateNotationBuild(ex);
   if (ex.isIntervalReading) return populateNotationInterval(ex);
   const isGrandMultiLvl = Boolean(ex.isGrandStaff && (ex.level || 1) >= 3);
   const queueLen = state.exam?.active ? 1 : ((ex.isChordReading || isGrandMultiLvl) ? 5 : NOTATION_QUEUE_SIZE);
@@ -3588,6 +3589,8 @@ function generateNotationExercise(modeOverride = state.settings.mode) {
     isMixedClef: isMixed,
     isGrandStaff: isGrand,
     isChordReading: isNotationChordMode(mode),
+    isNotationEntry: isNotationBuildMode(mode) || mode === "notation-chord-build",
+    isChordBuilding: mode === "notation-chord-build",
     isIntervalReading: isNotationIntervalMode(mode),
     chordFoundPcs: [],
     grandFoundMidis: [],
@@ -3616,6 +3619,7 @@ function generateNotationExercise(modeOverride = state.settings.mode) {
 
 function refreshNotationQueueLocalization(ex) {
   if (!ex || !Array.isArray(ex.notationQueue)) return;
+  if (ex.isNotationEntry) return updateNotationEntryQueue(ex);
   if (ex.isIntervalReading) return localizeNotationInterval(ex);
   const exSig = normalizeNotationKeySigId(ex.keySignatureId || "none");
   ex.notationQueue = ex.notationQueue.map(n => {

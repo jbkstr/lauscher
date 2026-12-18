@@ -103,7 +103,8 @@ function getLevelDisplayForMix(mode, level) {
   if (isNotationTheoryMode(mode)) {
     return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: notationTheoryLevelLabel(mode, level) });
   }
-  if (isNotationIntervalMode(mode)) {
+  if (mode === "notation-chord-build") return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: chordEntryLevelLabel(level) });
+  if (isNotationIntervalMode(mode) || isNotationBuildMode(mode)) {
     return tf("Stufe {lvl} ({lbl})", "Level {lvl} ({lbl})", { lvl: level, lbl: getNotationIntervalLevelLabel(level) });
   }
   if (isNotationSymbolsMode(mode)) {

@@ -126,6 +126,8 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   if (isNotationMode(type)) {
     if (isNotationTheoryMode(type)) return type;
     if (isNotationSymbolsMode(type)) return "notation-symbols";
+    if (type === "notation-chord-build") return type;
+    if (isNotationBuildMode(type)) return "notation-build";
     if (isNotationIntervalMode(type)) return "notation-intervals";
     return ex.isChordReading ? "notation-chords" : "notation-keys";
   }
@@ -337,6 +339,10 @@ function getTutorialMeta(groupId, ex) {
         title: notationTheoryTitle(groupId), intro: notationTheoryHint(groupId),
         listen: notationTheoryPrompt(ex), answerPrompt: lbl => tf("{lbl} erkannt ✓", "Spotted {lbl} ✓", { lbl })
       };
+    case "notation-chord-build":
+      return { title: chordEntryTitle(), intro: chordEntryHint(), listen: notationBuildPrompt(ex), answerPrompt: chordEntryHint };
+    case "notation-build":
+      return { title: notationBuildTitle(), intro: notationBuildHint(), listen: notationBuildPrompt(ex), answerPrompt: notationBuildHint };
     case "notation-intervals":
       return {
         title: getNotationIntervalTitle(), intro: getNotationIntervalHint(),
@@ -1970,7 +1976,7 @@ function renderGuidedStageCoach(ex, recipe) {
               ${extraAct ? `<button type="button" class="coach-btn is-sage" data-coach-action="extra-act">${escapeHtml(extraAct.label(ex))}</button>` : ""}
             </div>
           ` : ""}
-          ${actSkip ? `<button type="button" class="coach-btn is-secondary is-end" data-coach-action="skip-act">${escapeHtml(actSkip.label(ex))}</button>` : `<span class="coach-tap-hint">${escapeHtml(tr("Unten antippen ↓", "Tap below ↓"))}</span>`}
+          ${actSkip ? `<button type="button" class="coach-btn is-secondary is-end" data-coach-action="skip-act">${escapeHtml(actSkip.label(ex))}</button>` : `<span class="coach-tap-hint">${escapeHtml(ex.isChordBuilding ? tr("C-Dur (C – E – G)", "C Major (C – E – G)") : tr("Unten antippen ↓", "Tap below ↓"))}</span>`}
         </div>
       </div>
     `;
@@ -2047,6 +2053,10 @@ function enterGuidedActPhase(ex, recipe) {
   view?.classList.remove("is-tutorial-running");
   view?.classList.add("is-tutorial-guided-act");
 
+  if (recipe.guided.mode === "entry") {
+    renderGuidedStageCoach(ex, recipe);
+    return;
+  }
   if (recipe.guided.mode === "multi-keyboard") {
     // Proberunde über die ganze Melodie (alle Takte), sonst bliebe der Rest unbeantwortet stehen
     const slots = ex.melodySlots || [];

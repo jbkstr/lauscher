@@ -550,7 +550,7 @@ class AppState {
         return (includeCategory ? getLocalizedMixModeLabel(mode) : notationTheoryTitle(mode)) + " · " + tf("Stufe {lvl}", "Level {lvl}", { lvl: level });
       }
       const isSym = isNotationSymbolsMode(this.settings.mode);
-      const isReadingIntervals = isNotationIntervalMode(this.settings.mode);
+      const isStaffInterval = isNotationIntervalMode(this.settings.mode) || isNotationBuildMode(this.settings.mode);
       const maxLvl = getNotationMaxLevel(this.settings.mode);
       const lvl = Math.max(1, Math.min(maxLvl, parseInt(getExerciseModeCurrentLevel(this.settings.mode, this.settings), 10) || 1));
       const clefNames = {
@@ -560,6 +560,7 @@ class AppState {
         "notation-alto":    tr("Altschlüssel", "Alto Clef"),
         "notation-mixed":   tr("Schlüssel-Mix", "Mixed Clefs"),
         "notation-grand":   tr("Doppelsystem", "Grand Staff"),
+        "notation-chord-build": chordEntryTitle(),
         "notation-chords":  tr("Akkorde lesen", "Chord Reading"),
         "notation-symbols": tr("Symbole & Spielanweisungen", "Symbols & Markings")
       };
@@ -569,12 +570,12 @@ class AppState {
         3: tr("±3 Hilfslinien", "±3 Ledgers"),
         4: tr("3 Hilfsl. + ♯/♭", "3 Ledgers + ♯/♭")
       };
-      const clefText = isReadingIntervals ? getLocalizedMixModeLabel(this.settings.mode)
+      const clefText = isStaffInterval ? getLocalizedMixModeLabel(this.settings.mode)
         : clefNames[this.settings.mode] || tr("Violinschlüssel", "Treble Clef");
       const prefix = includeCategory ? `${tr("Notation", "Notation")}: ${clefText}` : clefText;
       const keyMode = isSym ? "none" : normalizeNotationKeyMode(this.settings.notationKeyMode);
       const keyTag = keyMode !== "none" ? ` • ${getLocalizedNotationKeyModeLabel(keyMode, true)}` : "";
-      const lvlText = isReadingIntervals ? getNotationIntervalLevelLabel(lvl) : isSym
+      const lvlText = this.settings.mode === "notation-chord-build" ? chordEntryLevelLabel(lvl) : isStaffInterval ? getNotationIntervalLevelLabel(lvl) : isSym
         ? (typeof getNotationSymbolsLevelLabel === "function" ? getNotationSymbolsLevelLabel(lvl) : String(lvl))
         : this.settings.mode === "notation-chords"
           ? getNotationChordLevelTag(lvl)

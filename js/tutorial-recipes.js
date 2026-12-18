@@ -4126,6 +4126,65 @@ Object.assign(TUTORIAL_RECIPES, {
   }
 });
 
+// Gleiches E–G-Beispiel wie beim Lesen, hier setzt man G selbst.
+TUTORIAL_RECIPES["notation-build"] = {
+  groupId: "notation-build",
+  title: notationBuildTitle,
+  lens: {
+    ...TUTORIAL_RECIPES["notation-intervals"].lens,
+    ideaTitle: notationBuildTitle, ideaMascotNote: notationBuildHint,
+    contrastDoneHint: notationBuildHint, trickTitle: notationBuildTitle,
+    tricks: () => [notationBuildHint(), tr("Zähle den Ausgangston mit.", "Count the starting note too.")]
+  },
+  buildCuratedExample(base) {
+    const tones = [0, 2].map(step => getNotationNoteFromStaffStep("treble", step));
+    const demo = { ...base, level: 1, isTutorialDemo: true, keySignatureId: "none", notationKeyMode: "none",
+      entryStep: null, entrySign: 0, entryResult: "", entryError: "",
+      targetItem: { key: "N3", tones, clefId: "treble", keySignatureId: "none", melodic: true, playNotes: ["E4", "G4"] } };
+    updateNotationEntryQueue(demo);
+    return demo;
+  },
+  guided: {
+    mode: "entry", skipListenAudio: true,
+    listenTitle: notationBuildTitle, listenText: notationBuildHint,
+    actTitle: notationBuildPrompt, actText: TUTORIAL_RECIPES["notation-intervals"].lens.ideaText,
+    doneTitle: () => tr("Richtig!", "Correct!"), doneText: notationBuildHint, playConfirmation: playNotationIntervalDemo
+  },
+  scaffold: { anchorText: notationBuildHint, tipText: notationBuildPrompt, ahaText: () => tr("Richtig!", "Correct!") }
+};
+
+TUTORIAL_RECIPES["notation-chord-build"] = {
+  groupId: "notation-chord-build",
+  title: chordEntryTitle,
+  lens: {
+    ...TUTORIAL_RECIPES["notation-chords"].lens,
+    ideaTitle: chordEntryTitle,
+    ideaText: chordEntryHint,
+    ideaMascotNote: () => tr("C-Dur (C – E – G)", "C Major (C – E – G)"),
+    trickTitle: chordEntryTitle,
+    tricks: () => [chordEntryHint(), tr("Ergänze E und G über C. Die Reihenfolge ist egal.", "Add E and G above C in either order.")]
+  },
+  buildCuratedExample(base) {
+    const tones = chordEntryTones(spellNotationChord("C", 0, "maj"), 0, "treble", "none", -2);
+    const demo = { ...base, level: 1, isTutorialDemo: true, isChordBuilding: true, isNotationEntry: true,
+      keySignatureId: "none", notationKeyMode: "none", targetItem: {
+        key: "maj", rootLetter: "C", rootAcc: 0, inversion: 0, clefId: "treble", keySignatureId: "none",
+        tones, playNotes: tones.map(n => n.noteName)
+      } };
+    resetNotationEntry(demo);
+    return demo;
+  },
+  guided: {
+    mode: "entry", skipListenAudio: true,
+    listenTitle: chordEntryTitle, listenText: chordEntryHint,
+    actTitle: notationBuildPrompt,
+    actText: () => tr("Ergänze E und G über C. Die Reihenfolge ist egal.", "Add E and G above C in either order."),
+    doneTitle: () => tr("Richtig!", "Correct!"), doneText: () => tr("C-Dur (C – E – G)", "C Major (C – E – G)"),
+    playConfirmation: playNotationEntrySolution
+  },
+  scaffold: { anchorText: chordEntryHint, tipText: notationBuildPrompt, ahaText: () => tr("Richtig!", "Correct!") }
+};
+
 function getTutorialRecipe(groupId) {
   return groupId && Object.prototype.hasOwnProperty.call(TUTORIAL_RECIPES, groupId)
     ? TUTORIAL_RECIPES[groupId]
