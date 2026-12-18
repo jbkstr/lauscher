@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.54.0-beta (Build 72) – 2026-12-18
 
 **Added**
 - Build triads and seventh chords above a given bass, including inversions, with feedback on missing, repeated and misspelled notes.
