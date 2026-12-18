@@ -1,0 +1,426 @@
+// Lauscher • Wissen – articles/06-4chords
+"use strict";
+
+registerArticle({
+  id: "art-4chords",
+  icon: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/></svg>",
+  badgeClass: "badge-peach",
+  title: text({
+    "de": "Das 4-Akkorde-Phänomen",
+    "en": "The 4-Chord Phenomenon",
+    "fr": "Le phénomène des 4 accords",
+    "es": "El fenómeno de los 4 acordes",
+    "it": "Il fenomeno dei 4 accordi",
+    "pl": "Fenomen 4 akordów",
+    "tr": "4 akor fenomeni",
+    "uk": "Феномен 4 акордів",
+    "ur": "4 کارڈز کا حیرت انگیز راز",
+    "ar": "ظاهرة التآلفات الأربعة"
+  }),
+  subtitle: text({
+    "de": "Warum hunderte Welthits mit denselben vier Stufen auskommen",
+    "en": "Why hundreds of chart hits lean on the exact same four chords",
+    "fr": "Pourquoi des centaines de tubes mondiaux reposent sur la même grille",
+    "es": "Por qué cientos de éxitos mundiales se basan en la misma progresión",
+    "it": "Perché centinaia di successi mondiali poggiano sulla stessa progressione",
+    "pl": "Dlaczego setki światowych hitów opierają się na jednej sekwencji",
+    "tr": "Yüzlerce dünya hitinin neden aynı akor yürüyüşüne dayandığı",
+    "uk": "Чому сотні світових хітів тримаються на одній і тій самій послідовності",
+    "ur": "سینکڑوں عالمی ہٹ گانے انہی چار کارڈز پر کیوں چلتے ہیں",
+    "ar": "لماذا تعتمد مئات الأغاني الشهيرة على التآلفات الأربعة نفسها بالضبط"
+  }),
+  tag: text({
+    "de": "Kadenzen & Pop",
+    "en": "Cadences & Pop",
+    "fr": "Cadences & Pop",
+    "es": "Cadencias & pop",
+    "it": "Cadenze & pop",
+    "pl": "Kadencje i pop",
+    "tr": "Kadanslar & pop",
+    "uk": "Каданси й поп-музика",
+    "ur": "کیڈینسز اور پاپ",
+    "ar": "القفلات والبوب"
+  }),
+  render: articleBody(html({
+    de: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Kadenzen in der Popmusik</span>
+        <h2>Warum reichen 4 Akkorde für 1.000 Welthits?</h2>
+        <p class="article-lead">
+          Von den Beatles (<em>Let It Be</em>) über Toto (<em>Africa</em>) und Adele (<em>Someone Like You</em>) bis hin zu Green Day und Taylor Swift: Immer wieder begegnet uns exakt dieselbe Formel: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hör dir die Formel direkt an (in C-Dur: C – G – Am – F):</h4>
+          <p>Achte darauf, wie sich die Stimmung von Takt zu Takt wandelt:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Pop-Kadenz (I – V – vi – IV) abspielen</button>
+        </div>
+
+        <h3>Die Psychologie hinter den 4 Takten</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Takt 1 – Tonika (I):</strong> Alles beginnt stabil, klar und vertraut. Wir wissen sofort, wo wir zu Hause sind.
+          </li>
+          <li>
+            <strong>Takt 2 – Dominante (V):</strong> Es entsteht Weite und ein erster Vorwärtsdrang.
+          </li>
+          <li>
+            <strong>Takt 3 – Moll-Parallele (vi):</strong> Hier passiert die Magie! Statt zurück zur Tonika zu gehen, biegt die Musik in einen <em>Trugschluss</em> ab. Plötzlich mischt sich eine warme, leicht wehmütige Emotion in den Song.
+          </li>
+          <li>
+            <strong>Takt 4 – Subdominante (IV):</strong> Der vierte Takt löst die Frage noch nicht endgültig auf, sondern wirkt wie ein offenes Einatmen – perfekt, um nahtlos wieder in Takt 1 zu springen!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Der Trick mit dem Startpunkt</h4>
+          <p>
+            Viele Produzenten nutzen exakt dieselben vier Akkorde, starten die Schleife aber einfach auf dem 3. Akkord (also auf der Moll-Parallele: <strong>vi – IV – I – V</strong>). Sofort klingt derselbe Loop dramatischer und ernster (wie in <em>Numb</em> von Linkin Park oder <em>Save Tonight</em> von Eagle-Eye Cherry):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Moll-Variante (vi – IV – I – V) vergleichen</button>
+        </div>
+      </div>
+    `,
+    en: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Harmony in Pop Music</span>
+        <h2>Why Do 4 Chords Fuel 1,000 World Hits?</h2>
+        <p class="article-lead">
+          From The Beatles (<em>Let It Be</em>) to Toto (<em>Africa</em>), Adele (<em>Someone Like You</em>), Green Day, and Taylor Swift — one formula turns up everywhere: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hear the formula straight away (in C Major: C – G – Am – F):</h4>
+          <p>Listen to how the emotional color shifts from bar to bar:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Play Pop Progression (I – V – vi – IV)</button>
+        </div>
+
+        <h3>The Psychology Inside Those Four Bars</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Bar 1 – Tonic (I):</strong> Everything starts clear, grounded, and unmistakable. We immediately know where home is.
+          </li>
+          <li>
+            <strong>Bar 2 – Dominant (V):</strong> Opens the horizon and adds crisp forward motion.
+          </li>
+          <li>
+            <strong>Bar 3 – Relative Minor (vi):</strong> Here’s the emotional turn! Instead of heading straight back home, the harmony detours via a <em>deceptive cadence</em>, blending warm nostalgia into the chorus.
+          </li>
+          <li>
+            <strong>Bar 4 – Subdominant (IV):</strong> Rather than closing the door, bar 4 stays open like a deep breath — launching seamlessly straight back into bar 1!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Rotating the Starting Point</h4>
+          <p>
+            Many producers keep those exact four chords yet start the loop on chord #3 (the relative minor: <strong>vi – IV – I – V</strong>). Instantly the loop turns darker, moodier, and more dramatic (just like Linkin Park’s <em>Numb</em> or Eagle-Eye Cherry’s <em>Save Tonight</em>):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Compare Minor-Start Loop (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Harmonie dans la Pop</span>
+        <h2>Pourquoi 4 accords portent-ils 1 000 tubes mondiaux ?</h2>
+        <p class="article-lead">
+          Des Beatles (<em>Let It Be</em>) à Toto (<em>Africa</em>), d’Adele (<em>Someone Like You</em>) à Green Day ou Taylor Swift — une formule revient partout : <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Écoutez la formule tout de suite (en Do majeur : Do – Sol – Lam – Fa) :</h4>
+          <p>Observez comment la couleur émotionnelle bascule de mesure en mesure :</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Écouter les 4 accords Pop (I – V – vi – IV)</button>
+        </div>
+
+        <h3>La psychologie cachée dans ces quatre mesures</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Mesure 1 – Tonique (I) :</strong> Tout commence net, enraciné et évident. Nous savons immédiatement où se trouve le foyer.
+          </li>
+          <li>
+            <strong>Mesure 2 – Dominante (V) :</strong> Ouvre l’horizon et lance un bel élan vers l’avant.
+          </li>
+          <li>
+            <strong>Mesure 3 – Relatif mineur (vi) :</strong> Voici le virage émotionnel ! Au lieu de rentrer sagement à la maison, l’harmonie bifurque par une <em>cadence rompue</em>, injectant une touche douce-amère au cœur du refrain.
+          </li>
+          <li>
+            <strong>Mesure 4 – Sous-dominante (IV) :</strong> Plutôt que de fermer la porte, la mesure 4 reste ouverte comme une grande inspiration — prête à relancer la mesure 1 à l’infini !
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Décaler le point de départ</h4>
+          <p>
+            Beaucoup de producteurs gardent exactement ces quatre mêmes accords mais commencent la boucle sur le 3e degré (le relatif mineur : <strong>vi – IV – I – V</strong>). Aussitôt la boucle devient plus sombre, mélancolique et intense (comme <em>Numb</em> de Linkin Park ou <em>Save Tonight</em>) :
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Comparer le départ mineur (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Armonía en el pop</span>
+        <h2>¿Por qué 4 acordes sostienen 1000 éxitos mundiales?</h2>
+        <p class="article-lead">
+          De los Beatles (<em>Let It Be</em>) a Toto (<em>Africa</em>), de Adele (<em>Someone Like You</em>) a Green Day o Taylor Swift, una fórmula aparece por todas partes: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Escucha la fórmula ahora mismo (en Do mayor: Do – Sol – Lam – Fa):</h4>
+          <p>Observa cómo cambia el color emocional de compás en compás:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Escuchar los 4 acordes del pop (I – V – vi – IV)</button>
+        </div>
+
+        <h3>La psicología escondida en estos cuatro compases</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Compás 1 – Tónica (I):</strong> Todo empieza nítido, enraizado y evidente. Sabemos de inmediato dónde está el hogar.
+          </li>
+          <li>
+            <strong>Compás 2 – Dominante (V):</strong> Abre el horizonte y lanza un bonito impulso hacia delante.
+          </li>
+          <li>
+            <strong>Compás 3 – Relativo menor (vi):</strong> ¡Aquí está el giro emocional! En lugar de volver obedientemente a casa, la armonía se desvía con una <em>cadencia rota</em> e inyecta un toque agridulce en pleno estribillo.
+          </li>
+          <li>
+            <strong>Compás 4 – Subdominante (IV):</strong> En lugar de cerrar la puerta, el compás 4 queda abierto como una gran inspiración, ¡listo para relanzar el compás 1 hasta el infinito!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Desplazar el punto de partida</h4>
+          <p>
+            Muchos productores mantienen exactamente estos cuatro acordes pero empiezan el bucle en el 3.er acorde (el relativo menor: <strong>vi – IV – I – V</strong>). Al instante el bucle se vuelve más oscuro, melancólico e intenso (como <em>Numb</em> de Linkin Park o <em>Save Tonight</em>):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Comparar el comienzo en menor (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Armonia nel pop</span>
+        <h2>Perché 4 accordi sorreggono 1000 successi mondiali?</h2>
+        <p class="article-lead">
+          Dai Beatles (<em>Let It Be</em>) ai Toto (<em>Africa</em>), da Adele (<em>Someone Like You</em>) ai Green Day fino a Taylor Swift, una formula ricorre ovunque: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Ascolta subito la formula (in Do maggiore: C – G – Am – F):</h4>
+          <p>Nota come cambia il colore emotivo battuta dopo battuta:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Ascolta i 4 accordi del pop (I – V – vi – IV)</button>
+        </div>
+
+        <h3>La psicologia nascosta in queste quattro battute</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Battuta 1 – Tonica (I):</strong> Tutto inizia nitido, radicato ed evidente. Sappiamo all’istante dov’è casa.
+          </li>
+          <li>
+            <strong>Battuta 2 – Dominante (V):</strong> Apre l’orizzonte e lancia un bello slancio in avanti.
+          </li>
+          <li>
+            <strong>Battuta 3 – Relativa minore (vi):</strong> Ecco la svolta emotiva! Invece di rientrare docilmente a casa, l’armonia devia con una <em>cadenza d’inganno</em> e inietta un tocco agrodolce nel cuore del ritornello.
+          </li>
+          <li>
+            <strong>Battuta 4 – Sottodominante (IV):</strong> Anziché chiudere la porta, la battuta 4 rimane aperta come un grande respiro, pronta a rilanciare la battuta 1 all’infinito!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Spostare il punto di partenza</h4>
+          <p>
+            Molti producer conservano esattamente questi quattro accordi ma fanno partire il loop dal 3° accordo (la relativa minore: <strong>vi – IV – I – V</strong>). All’istante il giro diventa più scuro, malinconico e intenso (come <em>Numb</em> dei Linkin Park o <em>Save Tonight</em>):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Confronta la partenza in minore (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Harmonia w popie</span>
+        <h2>Dlaczego 4 akordy napędzają 1000 przebojów?</h2>
+        <p class="article-lead">
+          Od The Beatles (<em>Let It Be</em>) i Toto (<em>Africa</em>) po Adele (<em>Someone Like You</em>), Green Day i Taylor Swift — wciąż ta sama sekwencja wraca na szczyty list: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Posłuchaj formuły od razu (w C-dur: C – G – Am – F):</h4>
+          <p>Wsłuchaj się, jak zmienia się emocja w każdym kolejnym takcie:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Posłuchaj popowego obiegu (I – V – vi – IV)</button>
+        </div>
+
+        <h3>Psychologia ukryta w czterech taktach</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Takt 1 — Tonika (I):</strong> Wszystko startuje jasno, stabilnie i czytelnie. Ucho natychmiast wie, gdzie jest dom.
+          </li>
+          <li>
+            <strong>Takt 2 — Dominanta (V):</strong> Otwiera horyzont i nadaje sprężysty ruch do przodu.
+          </li>
+          <li>
+            <strong>Takt 3 — Moll równoległy (vi):</strong> To tutaj następuje emocjonalny zwrot! Zamiast wrócić wprost do domu, harmonia skręca w bok przez <em>kadencję zwodniczą</em>, wnosząc ciepłą zadumę.
+          </li>
+          <li>
+            <strong>Takt 4 — Subdominanta (IV):</strong> Zamiast twardej kropki na końcu czwarty takt zostawia uchylone drzwi niczym głęboki wdech — idealnie, by bez szwu zacząć od początku!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Zmiana punktu startowego</h4>
+          <p>
+            Wielu producentów bierze te same cztery akordy, ale zaczyna pętlę od trzeciego taktu (od mola równoległego: <strong>vi – IV – I – V</strong>). Atmosfera od razu staje się mroczniejsza i bardziej dramatyczna (jak w <em>Numb</em> Linkin Park albo <em>Save Tonight</em> Eagle-Eye Cherry):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Porównaj start od mola (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Popta armoni</span>
+        <h2>Neden 4 akor 1000 dünya hitini sırtlıyor?</h2>
+        <p class="article-lead">
+          The Beatles'tan (<em>Let It Be</em>) Toto'ya (<em>Africa</em>), Adele'den (<em>Someone Like You</em>) Green Day'e ve Taylor Swift'e kadar tek bir formül her yerde karşımıza çıkar: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Formülü hemen dinle (Do majörde: C – G – Am – F):</h4>
+          <p>Duygu renginin ölçü ölçü nasıl değiştiğine dikkat et:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Popun 4 akorunu dinle (I – V – vi – IV)</button>
+        </div>
+
+        <h3>Bu dört ölçüde gizlenen psikoloji</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>1. Ölçü – Tonik (I):</strong> Her şey berrak, sağlam ve net başlar. Evin neresi olduğunu anında biliriz.
+          </li>
+          <li>
+            <strong>2. Ölçü – Dominant (V):</strong> Ufku açar ve güçlü bir ileri ivme başlatır.
+          </li>
+          <li>
+            <strong>3. Ölçü – İlgili minör (vi):</strong> İşte duygusal dönüm noktası! Armoni uslu uslu eve dönmek yerine bir <em>kırık kadansla</em> yön değiştirir ve nakaratın tam kalbine tatlı-acı bir dokunuş katar.
+          </li>
+          <li>
+            <strong>4. Ölçü – Subdominant (IV):</strong> Kapıyı kapatmak yerine 4. ölçü derin bir nefes gibi açık kalır ve 1. ölçüyü sonsuz kez yeniden başlatmaya hazır bekler!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Başlangıç noktasını kaydırmak</h4>
+          <p>
+            Pek çok prodüktör birebir aynı dört akoru korur ama döngüyü 3. akordan (ilgili minörden: <strong>vi – IV – I – V</strong>) başlatır. Yürüyüş bir anda daha koyu, melankolik ve yoğun bir hale bürünür (Linkin Park – <em>Numb</em> veya <em>Save Tonight</em> gibi):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Minör başlangıçla karşılaştır (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Гармонія в поп-музиці</span>
+        <h2>Чому 4 акорди живлять 1000 світових хітів?</h2>
+        <p class="article-lead">
+          Від The Beatles (<em>Let It Be</em>) і Toto (<em>Africa</em>) до Адель (<em>Someone Like You</em>), Green Day та Тейлор Свіфт — одна й та сама формула знову й знову очолює чарти: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Почуй формулу просто зараз (у до мажорі: C – G – Am – F):</h4>
+          <p>Прислухайся, як від такту до такту змінюється емоційний відтінок:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ Послухати поп-формулу (I – V – vi – IV)</button>
+        </div>
+
+        <h3>Психологія всередині цих чотирьох тактів</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>Такт 1 — Тоніка (I):</strong> Усе починається ясно, стійко й зрозуміло. Вухо миттєво фіксує, де наш дім.
+          </li>
+          <li>
+            <strong>Такт 2 — Домінанта (V):</strong> Відкриває обрій і додає пружного руху вперед.
+          </li>
+          <li>
+            <strong>Такт 3 — Паралельний мінор (vi):</strong> Ось і головний емоційний поворот! Замість прямого повернення додому гармонія звертає вбік через <em>перерваний каданс</em>, вплітаючи нотку теплого суму.
+          </li>
+          <li>
+            <strong>Такт 4 — Субдомінанта (IV):</strong> Замість фінальної крапки четвертий такт лишає двері прочиненими, немов глибокий вдих — ідеально, щоб безшовно повернутися на початок кола!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Зсув точки відліку</h4>
+          <p>
+            Багато продюсерів беруть ті самі чотири акорди, але запускають петлю з третього такту (з паралельного мінору: <strong>vi – IV – I – V</strong>). Миттєво атмосфера стає похмурішою й драматичнішою (як у <em>Numb</em> гурту Linkin Park або <em>Save Tonight</em> Eagle-Eye Cherry):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ Порівняти мінорний старт (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">پاپ موسیقی کی ہارمونی</span>
+        <h2>4 کارڈز نے 1,000 عالمی ہٹ گانے کیسے بنائے؟</h2>
+        <p class="article-lead">
+          دی بیٹلز (<em>Let It Be</em>) سے لے کر ٹوٹو (<em>Africa</em>)، ایڈیل (<em>Someone Like You</em>)، گرین ڈے اور ٹیلر سوئفٹ تک — ایک فارمولا ہر جگہ ملتا ہے: <strong>I – V – vi – IV</strong>۔
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>فارمولا ابھی سنیں (C میجر میں: C – G – Am – F):</h4>
+          <p>سنیں کہ ہر بار میں جذباتی رنگ کیسے بدلتا ہے:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ پاپ سلسلہ چلائیں (I – V – vi – IV)</button>
+        </div>
+
+        <h3>ان چار بارز کے اندر چھپی نفسیات</h3>
+        <ul class="article-steps-list">
+          <li><strong>بار 1 – ٹانک (I):</strong> سب کچھ واضح، مضبوط اور پُراعتماد شروع ہوتا ہے۔ ہمیں فوراً پتا چل جاتا ہے گھر کہاں ہے۔</li>
+          <li><strong>بار 2 – ڈومیننٹ (V):</strong> افق کو کھولتا اور آگے بڑھنے کی تڑپ جگاتا ہے۔</li>
+          <li><strong>بار 3 – متوازی مائنر (vi):</strong> یہاں جذباتی موڑ آتا ہے! سیدھا گھر لوٹنے کے بجائے ہارمونی <em>دھوکا دہی کیڈینس</em> سے گزر کر میٹھی حسرت بھر دیتی ہے۔</li>
+          <li><strong>بار 4 – سب ڈومیننٹ (IV):</strong> دروازہ بند کرنے کے بجائے بار 4 گہری سانس کی طرح کھلا رہتا ہے — اور فوراً بار 1 میں لوٹنے کو تیار ہو جاتا ہے!</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>آغاز کا نقطہ گھمانا</h4>
+          <p>بہت سے پروڈیوسر یہی چار کارڈز رکھتے ہیں مگر لوپ تیسرے کارڈ (متوازی مائنر: <strong>vi – IV – I – V</strong>) سے شروع کرتے ہیں۔ فوراً پورا ماحول گہرا اور ڈرامائی بن جاتا ہے (جیسے لنکن پارک کا <em>Numb</em>):</p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ مائنر آغاز لوپ سے موازنہ کریں (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">الهارمونية في موسيقى البوب</span>
+        <h2>لماذا تحرّك 4 تآلفات 1,000 أغنية عالمية ناجحة؟</h2>
+        <p class="article-lead">
+          من The Beatles (<em>Let It Be</em>) إلى Toto (<em>Africa</em>) و Adele (<em>Someone Like You</em>) و Green Day و Taylor Swift — صيغة واحدة تظهر في كل مكان: <strong>I – V – vi – IV</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>استمع للصيغة مباشرةً (في دو الكبير: C – G – Am – F):</h4>
+          <p>أصغِ كيف يتبدّل اللون العاطفي من مازورة إلى أخرى:</p>
+          <button class="btn-tool" data-play-progression="I,V,vi,IV">▶ تشغيل تتابع البوب (I – V – vi – IV)</button>
+        </div>
+
+        <h3>علم النفس داخل تلك الموازير الأربع</h3>
+        <ul class="article-steps-list">
+          <li>
+            <strong>المازورة 1 – درجة القرار (I):</strong> يبدأ كل شيء واضحاً وراسخاً لا لبس فيه. نعرف فوراً أين يقع البيت.
+          </li>
+          <li>
+            <strong>المازورة 2 – الدرجة المسيطرة (V):</strong> تفتح الأفق وتضيف اندفاعاً واضحاً إلى الأمام.
+          </li>
+          <li>
+            <strong>المازورة 3 – الصغير النسبي (vi):</strong> هنا تأتي الانعطافة العاطفية! فبدلاً من العودة المباشرة إلى البيت، تنعطف الهارمونية عبر <em>قفلة مخادعة</em>، فتمزج حنيناً دافئاً في اللازمة.
+          </li>
+          <li>
+            <strong>المازورة 4 – تحت المسيطرة (IV):</strong> بدلاً من إغلاق الباب، تبقى المازورة الرابعة مفتوحة كنفَس عميق — لتنطلق بسلاسة تامة من جديد نحو المازورة الأولى!
+          </li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>تدوير نقطة البداية</h4>
+          <p>
+            يحتفظ كثير من المنتجين بالتآلفات الأربعة نفسها لكنهم يبدأون الدورة من التآلف الثالث (الصغير النسبي: <strong>vi – IV – I – V</strong>). وفوراً تصبح الدورة أغمق وأكثر شجناً ودرامية (تماماً مثل <em>Numb</em> لـ Linkin Park أو <em>Save Tonight</em> لـ Eagle-Eye Cherry):
+          </p>
+          <button class="btn-tool" data-play-progression="vi,IV,I,V">▶ قارن الدورة البادئة بالصغير (vi – IV – I – V)</button>
+        </div>
+      </div>
+    `
+  }))
+});

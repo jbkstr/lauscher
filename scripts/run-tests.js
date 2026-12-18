@@ -4257,11 +4257,14 @@ runAsyncTest("Audit-Regressionen (Paket 4.2): Service Worker App-Shell + Runtime
   }
   assert.ok(precacheUrls.includes("./css/fonts/LauscherSans/LauscherSans-Regular.woff2"), "Aktive Schrift Regular muss im Core-Precache sein");
   assert.ok(precacheUrls.includes("./css/fonts/LauscherDisplay/LauscherDisplay-Bold.woff2"), "Überschriften-Schrift Display muss im Core-Precache sein");
+  for (const lang of ["de", "en"]) {
+    assert.ok(precacheUrls.includes(`./knowledge/dist/knowledge-${lang}.js`), `Wissen ${lang} fehlt im Core-Precache`);
+  }
   for (const lazyRel of [
     "./samples/piano-bundle.js",
     "./samples/mascot-hd-bundle.js",
     "./samples/mascot-metal-bundle.js",
-    "./knowledge-fr.js",
+    ...["fr", "es", "it", "pl", "tr", "uk", "ur", "ar"].map(l => `./knowledge/dist/knowledge-${l}.js`),
     "./css/fonts/LauscherSans/LauscherSans-Italic.woff2"
   ]) {
     assert.ok(!precacheUrls.includes(lazyRel), `${lazyRel} darf nicht im blockierenden Core-Precache liegen`);
@@ -5892,33 +5895,15 @@ runTest("Wissen/Instrumente: Icons im Register, Renderer-Struktur und 10-Sprache
   assert.ok(rhythmHtml.includes("inst-icon-tile"), "Rhythmus-Instrumente müssen Icon-Kacheln rendern");
   assert.ok(rhythmHtml.includes("data-play-ensemble=\"ens-rhythm-section\""), "Rhythm Section muss ein Ensemble-Hörbeispiel enthalten");
 
-  // Parität in allen 9 übersetzten knowledge-xx.js Dateien prüfen
-  const langs = ["en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"];
-  const kbCtx = vm.createContext({
-    console,
-    window: {},
-    LOCALIZED_KNOWLEDGE_BY_LANG: {}
-  });
-  kbCtx.registerKnowledgeBundle = (lang, bundle) => {
-    kbCtx.LOCALIZED_KNOWLEDGE_BY_LANG[lang] = bundle;
-  };
-  for (const lang of langs) {
-    const src = fs.readFileSync(path.join(ROOT, `knowledge-${lang}.js`), "utf8");
-    vm.runInContext(src, kbCtx, { filename: `knowledge-${lang}.js` });
-    const rList = lang === "en"
-      ? vm.runInContext("RHYTHM_INSTRUMENTS_DATA_EN", kbCtx)
-      : lang === "fr"
-        ? vm.runInContext("RHYTHM_INSTRUMENTS_DATA_FR", kbCtx)
-        : kbCtx.LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.data?.rhythmInstruments;
+  // Parität aller im Test geladenen Sprachpakete (ohne Laufzeit-Fallback).
+  for (const lang of ["en", "fr", "es", "it", "pl", "tr", "uk", "ur", "ar"]) {
+    const data = getLex("LOCALIZED_KNOWLEDGE_BY_LANG")[lang].data;
+    const rList = data.rhythmInstruments;
     assert.ok(Array.isArray(rList) && rList.length === rhythmDE.length, `rhythmInstruments Länge in ${lang} weicht ab`);
     rList.forEach((it, idx) => {
       assert.ok(it.earTip && it.earTip.length > 5, `rhythmInstruments[${idx}].earTip fehlt in ${lang}`);
     });
-    const mMap = lang === "en"
-      ? vm.runInContext("INSTRUMENT_MODULES_DATA_EN", kbCtx)
-      : lang === "fr"
-        ? vm.runInContext("INSTRUMENT_MODULES_DATA_FR", kbCtx)
-        : kbCtx.LOCALIZED_KNOWLEDGE_BY_LANG[lang]?.data?.instrumentModules;
+    const mMap = data.instrumentModules;
     assert.ok(mMap && typeof mMap === "object", `instrumentModules fehlen in ${lang}`);
     for (const modKey of expectedMods) {
       const lm = mMap[modKey];

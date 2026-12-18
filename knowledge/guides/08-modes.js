@@ -1,0 +1,174 @@
+// Lauscher • Wissen – guides/08-modes
+"use strict";
+
+registerEntry("CATEGORY_HELP_GUIDES", "modes", {
+  tagClass: "tag-peach",
+  tag: text({
+    "de": "Anleitung • Tonleitern & Modi",
+    "en": "How It Works • Scales & Modes",
+    "fr": "Mode d’emploi • Gammes & Modes",
+    "es": "Instrucciones • Escalas & modos",
+    "it": "Istruzioni • Scale & modi",
+    "pl": "Instrukcja • Skale i tryby",
+    "tr": "Rehber • Diziler & Modlar",
+    "uk": "Як це працює • Лади й гами",
+    "ur": "طریقہ کار • اسکیلز اور موڈز",
+    "ar": "كيف يعمل • السلالم والأنماط"
+  }),
+  title: text({
+    "de": "So funktioniert das Training für Tonleitern & Modi",
+    "en": "How Scales & Modes Training Works",
+    "fr": "Comment fonctionne l’entraînement aux gammes & modes",
+    "es": "Cómo funciona el entrenamiento de escalas & modos",
+    "it": "Come funziona l’allenamento su scale & modi",
+    "pl": "Jak działa trening skal i trybów",
+    "tr": "Dizi & mod çalışması nasıl işler?",
+    "uk": "Як працює тренування ладів і гам",
+    "ur": "اسکیلز اور موڈز کی تربیت کیسے کام کرتی ہے",
+    "ar": "كيف يعمل تدريب السلالم والأنماط"
+  }),
+  lead: text({
+    "de": "Statt trockener Intervall-Tabellen hörst du jede Kirchentonart in ihrer echten Klangfarbe – über denselben Grundton oder transponiert, auf Wunsch mit zuschaltbarer Grundton-Streicherfläche.",
+    "en": "Skip dry fingerboard memorization: hear every church mode in live musical color — anchored over one root or transposed across keys, with an optional sustained strings root pad underneath.",
+    "fr": "Oubliez la mémorisation abstraite : écoutez chaque mode en pleine couleur musicale — sur une même fondamentale ou transposé dans d’autres tonalités, avec une nappe de cordes sur la fondamentale activable.",
+    "es": "Olvida la memorización abstracta: escucha cada modo con todo su color musical, sobre una misma fundamental o transpuesto a otras tonalidades, con un colchón de cuerdas en la fundamental que puedes activar.",
+    "it": "Dimentica la memorizzazione astratta: ascolta ogni modo in tutto il suo colore musicale — sulla stessa fondamentale o trasposto in altre tonalità — con un tappeto d’archi sulla fondamentale attivabile a piacere.",
+    "pl": "Zapomnij o mechanicznym wkuwaniu schematów: usłysz każdą skalę modalną po jej żywej barwie — od jednego wspólnego dźwięku bazowego lub w transpozycjach, z opcją stałej smyczkowej plamy podstawy.",
+    "tr": "Soyut ezberi unut: her modu tüm müzikal rengiyle — aynı kök ses üzerinde ya da başka tonlara transpoze edilmiş olarak — isteğe bağlı yaylı kök ses demi eşliğinde dinle.",
+    "uk": "Забудь сухе зубріння: почуй кожен лад у живій музичній барві — від однієї спільної ноти чи в транспозиціях, з опцією підкласти суцільну струнну педаль основного тону.",
+    "ur": "خشک رٹّا بھول جائیں: ہر موڈ کو جیتے جاگتے رنگ میں سنیں — ایک جڑ پر یا بدلتی کلیدوں پر، اختیاری مسلسل اسٹرنگز بنیادی سُر کے پیڈ کے ساتھ۔",
+    "ar": "تجاوز الحفظ الجاف لأشكال الأصابع: اسمع كل نمط كنسي بلونه الموسيقي الحيّ — مرتكزاً على أساس واحد أو منقولاً عبر السلالم، مع وسادة وتريات اختيارية ممتدة في الأسفل."
+  }),
+  sections: html({
+    de: `
+      <h3>Die 3 Modi-Module im Überblick</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Modus / Tonleiter erkennen (3 Stufen):</strong> Nach der neutralen <strong>Anker-Quinte</strong> (Grundton + Quinte ohne Terz) erklingt die 8-tönige Tonleiter aufwärts: Stufe 1 prüft die 4 Grund-Modi (<code>Ionisch, Äolisch, Dorisch, Mixolydisch</code>), Stufe 2 alle 7 Kirchentonarten in <code>C</code> und Stufe 3 alle 7 mit wechselndem Grundton.</li>
+        <li><strong>2. Charakterton &amp; Klangfarbe (3 Stufen):</strong> Nach der Anker-Quinte fokussiert eine kurze Wendung den Charakterton (<code>#4</code> Lydisch, <code>b7</code> Mixolydisch, <code>♮6</code> Dorisch, <code>b2</code> Phrygisch oder den Leitton <code>#7</code> in <strong>Harmonisch Moll</strong>) – getrennt in Stufe 1 (Dur-Modi), Stufe 2 (Moll-Modi) und Stufe 3 (Alle 7 + Harmonisch Moll auf freien Grundtönen).</li>
+        <li><strong>3. Modale Kadenzen &amp; Akkordpendel (2 Stufen):</strong> Zweitaktige Pendel-Akkorde (z. B. <code>i – IV</code> Dorisch, <code>I – bVII</code> Mixolydisch, <code>I – II</code> Lydisch, <code>i – bII</code> Phrygisch) erst über 4 Standard-Akkordpendel in <code>C</code> (Stufe 1) und dann als alle 6 modalen Akkordpendel transponiert (Stufe 2). Ein Akkordpendel sind zwei Akkorde, die sich immer wieder abwechseln, so wird die Farbe des Modus hörbar.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Grundton-Fläche, Anker-Quinte &amp; A/B Vergleich</h4>
+        <p>Vergleiche Modi anfangs parallel vom <strong>selben Grundton</strong> (z. B. <strong>C-Ionisch</strong> vs. <strong>C-Mixolydisch</strong>). Über den Button <strong>„Grundton-Fläche: An/Aus“</strong> unterlegst du jede Aufgabe mit einer durchgehenden Streicher-Fläche; ein Tipp auf <strong>„Anker-Quinte“</strong> (oder die linke Karte) ruft den neutralen Quintrahmen auf, und nach einem Irrtum vergleicht <strong>A/B Vergleich</strong> beide Modi direkt über demselben Grundton. Auch <strong>Loop</strong>, <strong>Nur Hören</strong> und eine 3-stufige <strong>Kategorie-Prüfung</strong> stehen bereit.</p>
+      </div>
+    `,
+    en: `
+      <h3>The 3 Mode Modules</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Identify Scale / Mode (3 Levels):</strong> A neutral <strong>Anchor Fifth</strong> rings out first (root + 5th, intentionally without a 3rd), followed by the ascending 8-note scale: Level 1 teaches 4 core modes (<code>Ionian, Aeolian, Dorian, Mixolydian</code>), Level 2 covers all 7 in <code>C</code>, and Level 3 rotates root pitches.</li>
+        <li><strong>2. Characteristic Note &amp; Color (3 Levels):</strong> After the anchor fifth, a melodic turn highlights each mode’s signature tone (<code>#4</code> Lydian, <code>b7</code> Mixolydian, <code>♮6</code> Dorian, <code>b2</code> Phrygian, or leading <code>#7</code> in <strong>Harmonic Minor</strong>) across Major modes (Level 1), Minor modes (Level 2), and All 7 + Harmonic Minor on random roots (Level 3).</li>
+        <li><strong>3. Modal Cadences &amp; Chord Loops (2 Levels):</strong> Hear signature two-chord modal loops (<code>i – IV</code> Dorian, <code>I – bVII</code> Mixolydian, <code>I – II</code> Lydian, <code>i – bII</code> Phrygian) — starting with 4 standard chord loops in <code>C</code> (Level 1) up to all 6 transposed modal chord loops (Level 2). A chord loop is two chords alternating again and again, revealing the color of the mode.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Root Pad, Anchor Fifth &amp; A/B Compare</h4>
+        <p>Think parallel, not relative: compare modes starting on the <strong>same root</strong> (e.g., <strong>C Ionian</strong> vs. <strong>C Mixolydian</strong>). Toggle <strong>“Root Pad: On/Off”</strong> at the top of the stage to sustain a warm strings drone under any task; tap <strong>“Anchor Fifth”</strong> (or the left card) anytime, and after a miss use <strong>A/B Compare</strong> over that exact root. <strong>Loop</strong>, <strong>Listen Only</strong>, and a 3-level <strong>Category Exam</strong> are ready too.</p>
+      </div>
+    `,
+    fr: `
+      <h3>Les 3 modules modaux</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Reconnaître la gamme / le mode (3 niveaux) :</strong> Une <strong>Quinte d’ancrage</strong> neutre résonne d’abord (sans tierce), suivie de la gamme ascendante de 8 notes : 4 modes de base au Niveau 1 (<code>Ionien, Éolien, Dorien, Mixolydien</code>), les 7 en <code>Do</code> au Niveau 2, et les 7 transposés au Niveau 3.</li>
+        <li><strong>2. Note caractéristique &amp; Couleur (3 niveaux) :</strong> Après la quinte d’ancrage, une brève tournure isole le degré signature (<code>#4</code> Lydien, <code>b7</code> Mixolydien, <code>♮6</code> Dorien, <code>b2</code> Phrygien ou sensible <code>#7</code> du <strong>Mineur harmonique</strong>) — séparé en modes majeurs (Niveau 1), mineurs (Niveau 2) et Tous + Mineur harmonique sur fondamentales variées (Niveau 3).</li>
+        <li><strong>3. Cadences &amp; boucles d’accords modales (2 niveaux) :</strong> Enchaînements caractéristiques à deux accords (<code>i – IV</code> Dorien, <code>I – bVII</code> Mixolydien, <code>I – II</code> Lydien, <code>i – bII</code> Phrygien) : 4 boucles standard en <code>Do</code> (Niveau 1), puis les 6 boucles modales transposées (Niveau 2). Une boucle d’accords, ce sont deux accords qui alternent encore et encore et font entendre la couleur du mode.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Nappe de fondamentale, Quinte d’ancrage &amp; A/B</h4>
+        <p>Pensez parallèle plutôt que relatif : comparez chaque mode sur la <strong>même fondamentale</strong>. Le bouton <strong>« Nappe de fondamentale : oui/non »</strong> ajoute une nappe de cordes continue sous le mode ; touchez <strong>« Quinte d’ancrage »</strong> (ou la carte de gauche) à tout moment, et comparez directement deux couleurs après une erreur via <strong>Comparaison A/B</strong>. <strong>Boucle</strong>, <strong>Écoute seule</strong> et l’<strong>Examen</strong> à 3 niveaux sont inclus.</p>
+      </div>
+    `,
+    es: `
+      <h3>Los 3 módulos modales</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Reconocer la escala / el modo (3 niveles):</strong> Primero suena una <strong>quinta de anclaje</strong> neutra (sin tercera), seguida de la escala ascendente de 8 notas: 4 modos básicos en el nivel 1 (<code>jónico, eólico, dórico, mixolidio</code>), los 7 en <code>Do</code> en el nivel 2 y los 7 transpuestos en el nivel 3.</li>
+        <li><strong>2. Nota característica &amp; color (3 niveles):</strong> Tras la quinta de anclaje, un breve giro aísla el grado distintivo (<code>#4</code> lidio, <code>b7</code> mixolidio, <code>♮6</code> dórico, <code>b2</code> frigio o la sensible <code>#7</code> de la <strong>menor armónica</strong>), separado en modos mayores (nivel 1), menores (nivel 2) y todos + menor armónica sobre fundamentales variadas (nivel 3).</li>
+        <li><strong>3. Cadencias &amp; bucles de acordes modales (2 niveles):</strong> Encadenamientos característicos de dos acordes (<code>i – IV</code> dórico, <code>I – bVII</code> mixolidio, <code>I – II</code> lidio, <code>i – bII</code> frigio): 4 bucles estándar en <code>Do</code> (nivel 1) y luego los 6 bucles modales transpuestos (nivel 2). Un bucle de acordes son dos acordes que se alternan una y otra vez y hacen audible el color del modo.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Colchón de fundamental, quinta de anclaje &amp; A/B</h4>
+        <p>Piensa en paralelo y no en relativo: compara cada modo sobre la <strong>misma fundamental</strong>. El botón <strong>«Colchón de fundamental: sí/no»</strong> añade un colchón de cuerdas continuo bajo el modo; toca <strong>«Quinta de anclaje»</strong> (o la tarjeta de la izquierda) en cualquier momento y compara directamente dos colores tras un error con la <strong>comparación A/B</strong>. <strong>Bucle</strong>, <strong>Solo escucha</strong> y el <strong>Examen</strong> de 3 niveles están incluidos.</p>
+      </div>
+    `,
+    it: `
+      <h3>I 3 moduli modali</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Riconoscere la scala / il modo (3 livelli):</strong> Prima suona una <strong>quinta di ancoraggio</strong> neutra (senza terza), seguita dalla scala ascendente di 8 note: 4 modi di base al livello 1 (<code>ionico, eolio, dorico, misolidio</code>), tutti e 7 su <code>Do</code> al livello 2 e tutti e 7 trasposti al livello 3.</li>
+        <li><strong>2. Nota caratteristica &amp; colore (3 livelli):</strong> Dopo la quinta di ancoraggio, un breve giro isola il grado distintivo (<code>#4</code> lidio, <code>b7</code> misolidio, <code>♮6</code> dorico, <code>b2</code> frigio oppure la sensibile <code>#7</code> della <strong>minore armonica</strong>), suddiviso in modi maggiori (livello 1), minori (livello 2) e tutti + minore armonica su fondamentali variate (livello 3).</li>
+        <li><strong>3. Cadenze &amp; loop di accordi modali (2 livelli):</strong> Concatenazioni caratteristiche di due accordi (<code>i – IV</code> dorico, <code>I – bVII</code> misolidio, <code>I – II</code> lidio, <code>i – bII</code> frigio): 4 loop standard in <code>Do</code> (livello 1) e poi tutti e 6 i loop modali trasposti (livello 2). Un loop di accordi è formato da due accordi che si alternano continuamente rendendo subito udibile il colore del modo.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Tappeto di fondamentale, quinta di ancoraggio &amp; A/B</h4>
+        <p>Ragiona in parallelo e non in relativo: confronta ogni modo sulla <strong>stessa fondamentale</strong>. Il pulsante <strong>«Tappeto di fondamentale: sì/no»</strong> aggiunge un tappeto d’archi continuo sotto il modo; tocca <strong>«Quinta di ancoraggio»</strong> (o la scheda a sinistra) in qualsiasi momento e confronta direttamente due colori dopo un errore con il <strong>confronto A/B</strong>. <strong>Loop</strong>, <strong>Solo ascolto</strong> e l’<strong>Esame</strong> su 3 livelli sono inclusi.</p>
+      </div>
+    `,
+    pl: `
+      <h3>3 moduły trybów</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Rozpoznaj skalę / tryb (3 poziomy):</strong> Najpierw brzmi neutralna <strong>Kwinta oparcia</strong> (bez tercji), a po niej 8-nutowa skala w górę: Poziom 1 to 4 podstawowe barwy (<code>Joński, Eolski, Dorycki, Miksolidyjski</code>), Poziom 2 obejmuje wszystkie 7 w <code>C</code>, a Poziom 3 zmienia dźwięki bazowe.</li>
+        <li><strong>2. Dźwięk charakterystyczny i barwa (3 poziomy):</strong> Po kwincie oparcia krótki motyw akcentuje stopień tworzący charakter trybu (<code>#4</code> lidyjski, <code>b7</code> miksolidyjski, <code>♮6</code> dorycki, <code>b2</code> frygijski lub dźwięk prowadzący <code>#7</code> w <strong>Mol harmoniczny</strong>) — w podziale na tryby durowe (Poziom 1), molowe (Poziom 2) oraz Wszystkie + Mol harmoniczny od różnych podstaw (Poziom 3).</li>
+        <li><strong>3. Kadencje modalne i progresje (2 poziomy):</strong> Dwukordowe wahadła (<code>i – IV</code> dorycka, <code>I – bVII</code> miksolidyjska, <code>I – II</code> lidyjska, <code>i – bII</code> frygijska): najpierw 4 standardy w <code>C</code> (Poziom 1), potem wszystkie 6 transponowanych progresji (Poziom 2).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Plama podstawy, Kwinta oparcia i porównanie A/B</h4>
+        <p>Porównuj tryby równolegle od <strong>tej samej podstawy</strong> (np. <strong>C joński</strong> vs <strong>C miksolidyjski</strong>). Przycisk <strong>„Plama podstawy: wł./wył.”</strong> podkłada ciągły smyczkowy burdon pod każde zadanie; kliknięcie <strong>„Kwinty oparcia”</strong> (lub lewej karty) przywołuje neutralną ramę, a po błędzie <strong>Porównanie A/B</strong> zestawia oba tryby na tym samym dźwięku. Dostępne są też <strong>Pętla</strong>, <strong>Tylko słuchaj</strong> i 3-poziomowy <strong>Egzamin kategorii</strong>.</p>
+      </div>
+    `,
+    tr: `
+      <h3>3 modal modül</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Diziyi / modu tanıma (3 seviye):</strong> Önce üçlüsüz nötr bir <strong>dayanak beşlisi</strong> çalar, ardından 8 notalık çıkıcı dizi gelir: seviye 1'de 4 temel mod (<code>iyonik, eolyen, doryen, miksolidyen</code>), seviye 2'de <code>Do</code> üzerinde 7 modun tamamı ve seviye 3'te transpoze edilmiş 7 modun tamamı.</li>
+        <li><strong>2. Karakteristik nota &amp; renk (3 seviye):</strong> Dayanak beşlisinin ardından kısa bir dönüş ayırt edici dereceyi öne çıkarır (lidyen <code>#4</code>, miksolidyen <code>b7</code>, doryen <code>♮6</code>, frigyen <code>b2</code> veya <strong>armonik minörün</strong> yeden sesi <code>#7</code>): seviye 1 majör modlar, seviye 2 minör modlar, seviye 3 çeşitli kök seslerde tümü + armonik minör.</li>
+        <li><strong>3. Modal kadanslar &amp; akor döngüleri (2 seviye):</strong> Karakteristik iki akorlu yürüyüşler (doryen <code>i – IV</code>, miksolidyen <code>I – bVII</code>, lidyen <code>I – II</code>, frigyen <code>i – bII</code>): seviye 1'de <code>Do</code> üzerinde 4 standart döngü, seviye 2'de transpoze edilmiş 6 modal döngünün tamamı. Akor döngüsü, modun rengini anında duyulur kılan iki akorun sürekli değişiminden oluşur.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Kök ses demi, dayanak beşlisi &amp; A/B</h4>
+        <p>İlgili değil paralel düşün: her modu <strong>aynı kök ses</strong> üzerinde karşılaştır. <strong>«Kök ses demi: açık/kapalı»</strong> düğmesi modun altına kesintisiz bir yaylı demi ekler; istediğin an <strong>«Dayanak beşlisi»</strong>'ne (veya soldaki karta) dokun ve bir hatadan sonra <strong>A/B karşılaştırma</strong> ile iki rengi doğrudan kıyasla. <strong>Döngü</strong>, <strong>Yalnızca Dinle</strong> ve 3 seviyeli <strong>Sınav</strong> dahildir.</p>
+      </div>
+    `,
+    uk: `
+      <h3>3 модулі ладів</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Визначити гаму / лад (3 рівні):</strong> Спочатку звучить нейтральна <strong>Опорна квінта</strong> (без терції), а потім висхідна 8-нотна гама: Рівень 1 — 4 базові лади (<code>Іонійський, Еолійський, Дорійський, Міксолідійський</code>), Рівень 2 — усі 7 у <code>C</code>, Рівень 3 — усі 7 зі зміною тоніки.</li>
+        <li><strong>2. Характерний ступінь і барва (3 рівні):</strong> Після опорної квінти короткий зворот виділяє ключовий тон (<code>#4</code> лідійський, <code>b7</code> міксолідійський, <code>♮6</code> дорійський, <code>b2</code> фригійський або <code>#7</code> у <strong>гармонічному мінорі</strong>) — поділено на мажорні лади (Рівень 1), мінорні (Рівень 2) та Усі + гармонічний мінор від різних звуків (Рівень 3).</li>
+        <li><strong>3. Модальні каданси й акордові звороти (2 рівні):</strong> Класичні двоакордові петлі (<code>i – IV</code> дорійський, <code>I – bVII</code> міксолідійський, <code>I – II</code> лідійський, <code>i – bII</code> фригійський): 4 базові вампи в <code>C</code> (Рівень 1) та всі 6 у різних тональностях (Рівень 2).</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Підкладка основного тону, Опорна квінта й A/B</h4>
+        <p>Порівнюй лади паралельно від <strong>тієї самої тоніки</strong> (напр. <strong>До іонійський</strong> проти <strong>До міксолідійського</strong>). Кнопка <strong>«Підкладка основного тону: увімк./вимк.»</strong> підкладає теплі струнні під кожне завдання; натискай <strong>«Опорна квінта»</strong> (або ліву картку) будь-коли, а після помилки порівнюй через <strong>A/B</strong>. Також доступні <strong>Повтор</strong>, <strong>Лише слухати</strong> та 3-рівневий <strong>Іспит</strong>.</p>
+      </div>
+    `,
+    ur: `
+      <h3>3 موڈ ماڈیولز</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. موڈ / اسکیل کی پہچان (3 سطحیں):</strong> پہلے غیر جانبدار <strong>لنگر ففتھ</strong> (بغیر تھرڈ) بجتی ہے، پھر 8 سُروں کا چڑھتا اسکیل: لیول 1 میں 4 بنیادی موڈز (<code>آئیونین، ایولین، ڈورین، مکسولیڈین</code>)، لیول 2 میں C پر تمام 7 اور لیول 3 میں بدلتی جڑیں شامل ہیں۔</li>
+        <li><strong>2. امتیازی سُر اور رنگت (3 سطحیں):</strong> لنگر ففتھ کے بعد مختصر موڑ خاص سُر ابھارتا ہے (<code>#4</code> لِڈین، <code>b7</code> مکسولیڈین، <code>♮6</code> ڈورین، <code>b2</code> فریجین، یا <code>#7</code> <strong>ہارمونک مائنر</strong> میں) — میجر (لیول 1)، مائنر (لیول 2) اور سب + ہارمونک مائنر (لیول 3) میں منقسم۔</li>
+        <li><strong>3. موڈل کیڈینسز اور کارڈ لوپس (2 سطحیں):</strong> دو کارڈ کے کلاسک لوپس (<code>i–IV</code>، <code>I–bVII</code>، <code>I–II</code>، <code>i–bII</code>): پہلے C پر 4 معیاری (لیول 1) پھر بدلتی کلیدوں میں تمام 6 موڈل ویمپس (لیول 2)۔</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>بنیادی سُر کا پیڈ، لنگر ففتھ اور A/B</h4>
+        <p>شروع میں تمام موڈز <strong>ایک ہی جڑ</strong> سے پرکھیں۔ اوپر <strong>«بنیادی سُر کا پیڈ: آن/آف»</strong> بٹن سے اسٹرنگز ڈرون شامل کریں؛ <strong>«لنگر ففتھ»</strong> (یا بائیں کارڈ) سے کسی بھی وقت چیک کریں اور غلطی پر <strong>A/B موازنہ</strong> سنیں۔ <strong>لوپ</strong>، <strong>صرف سنیں</strong> اور 3 سطحی <strong>امتحان</strong> بھی تیار ہیں۔</p>
+      </div>
+    `,
+    ar: `
+      <h3>وحدات الأنماط الثلاث</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. تحديد السلم / النمط (3 مستويات):</strong> تصدح أولاً <strong>خامسة ارتكاز</strong> محايدة (الأساس + الخامسة، بلا ثالثة عن قصد)، يليها السلم الصاعد من 8 نغمات: يعلّم المستوى 1 أربعة أنماط أساسية (<code>الأيوني، الإيولي، الدوري، الميكسوليدي</code>)، ويغطي المستوى 2 جميع السبعة على <code>C</code>، بينما يغيّر المستوى 3 نغمات الأساس.</li>
+        <li><strong>2. النغمة المميزة واللون (3 مستويات):</strong> بعد خامسة الارتكاز، تبرز التفافة لحنية النغمة المميزة لكل نمط (<code>#4</code> الليدي، <code>b7</code> الميكسوليدي، <code>♮6</code> الدوري، <code>b2</code> الفريجي، أو الحساسة <code>#7</code> في <strong>الصغير الهارموني</strong>) عبر الأنماط الكبيرة (المستوى 1)، والأنماط الصغيرة (المستوى 2)، وجميع السبعة + الصغير الهارموني على أساسات عشوائية (المستوى 3).</li>
+        <li><strong>3. القفلات النمطية ودورات التآلفات (مستويان):</strong> استمع لدورات تآلفات نمطية مميزة من تآلفين (<code>i – IV</code> دوري، <code>I – bVII</code> ميكسوليدي، <code>I – II</code> ليدي، <code>i – bII</code> فريجي) — بدءاً من 4 دورات قياسية على <code>C</code> (المستوى 1) حتى جميع الدورات الست المنقولة (المستوى 2). دورة التآلفات هي تآلفان يتبادلان باستمرار ليكشفا لون النمط.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>وسادة الأساس، خامسة الارتكاز والمقارنة A/B</h4>
+        <p>فكّر بشكل متوازٍ لا نسبي: قارن الأنماط البادئة من <strong>الأساس نفسه</strong> (مثلاً <strong>دو الأيوني</strong> مقابل <strong>دو الميكسوليدي</strong>). فعّل <strong>«وسادة الأساس: تشغيل/إيقاف»</strong> أعلى المنصة لاستمرار نغمة وتريات دافئة تحت أي تمرين؛ وانقر <strong>«خامسة الارتكاز»</strong> (أو البطاقة الجانبية) في أي وقت، وبعد الخطأ استخدم <strong>المقارنة A/B</strong> فوق الأساس نفسه تماماً. كما تتوفر <strong>التكرار</strong> و<strong>الاستماع فقط</strong> و<strong>اختبار الفئة</strong> ذو الـ 3 مستويات.</p>
+      </div>
+    `
+  })
+});

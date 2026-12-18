@@ -1,0 +1,936 @@
+// Lauscher • Wissen – articles/16-modes-colors
+"use strict";
+
+registerArticle({
+  id: "art-modes-colors",
+  icon: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 20h4v-3.5h4V13h4V9.5h4V6\"/><circle cx=\"19\" cy=\"4.5\" r=\"1.6\"/><path d=\"M3 20h18\"/></svg>",
+  badgeClass: "badge-lilac",
+  title: text({
+    "de": "Warum klingt Dorisch nach Santana?",
+    "en": "Why Does Dorian Sound Like Santana?",
+    "fr": "Pourquoi le dorien sonne-t-il comme Santana ?",
+    "es": "¿Por qué el dórico suena a Santana?",
+    "it": "Perché il dorico suona come Santana?",
+    "pl": "Dlaczego skala dorycka brzmi jak Santana?",
+    "tr": "Doryen mod neden Santana gibi tınlıyor?",
+    "uk": "Чому дорійський лад звучить як Сантана?",
+    "ur": "ڈورین موڈ سانتانا جیسا کیوں لگتا ہے؟",
+    "ar": "لماذا يبدو النمط الدوري مثل سانتانا؟"
+  }),
+  subtitle: text({
+    "de": "Ein einziger Ton macht den Unterschied: So erkennst du Modi an ihrem Charakterton",
+    "en": "One single note makes the difference: how to recognize modes by their characteristic note",
+    "fr": "Une seule note fait la différence : reconnaître les modes à leur note caractéristique",
+    "es": "Una sola nota marca la diferencia: así reconoces los modos por su nota característica",
+    "it": "Una sola nota fa la differenza: così riconosci i modi dalla loro nota caratteristica",
+    "pl": "Jeden dźwięk robi różnicę: tak rozpoznasz skale modalne po ich dźwięku charakterystycznym",
+    "tr": "Tek bir nota farkı yaratır: modları karakteristik notalarından böyle tanırsın",
+    "uk": "Одна нота робить різницю: так ти впізнаєш лади за їхнім характерним звуком",
+    "ur": "ایک سُر فرق پیدا کرتا ہے: یوں آپ موڈز کو ان کے خاص سُر سے پہچانتے ہیں",
+    "ar": "نغمة واحدة تصنع الفرق: هكذا تتعرّف على الأنماط من نغمتها المميّزة"
+  }),
+  tag: text({
+    "de": "Modi & Klangfarbe",
+    "en": "Modes & Color",
+    "fr": "Modes & Couleur",
+    "es": "Modos y color",
+    "it": "Modi e colore",
+    "pl": "Skale modalne i barwa",
+    "tr": "Modlar ve ses rengi",
+    "uk": "Лади й звукове забарвлення",
+    "ur": "موڈز اور آواز کا رنگ",
+    "ar": "الأنماط ولون الصوت"
+  }),
+  render: articleBody(html({
+    de: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Modi hören</span>
+        <h2>Sieben Farben aus denselben sieben Tönen</h2>
+        <p class="article-lead">
+          Spiel auf dem Klavier nur die weißen Tasten – einmal von C bis C, einmal von D bis D. Es sind exakt dieselben Töne, und trotzdem klingt das eine nach Kinderlied und das andere nach Santanas <em>„Oye Como Va“</em>. Der Grund: Mit dem Grundton verschiebt sich das Zuhause, und damit liegen die Halbtonschritte an anderen Stellen. Genau das gibt jedem Modus seine Farbe.
+        </p>
+
+        <h3>Der Trick: Vergleiche immer mit Dur oder Moll</h3>
+        <p>
+          Niemand hört sieben Tonleitern auswendig. Geübte Ohren stellen stattdessen zwei Fragen: <strong>Klingt der Grundakkord nach Dur oder nach Moll?</strong> Und dann: <strong>Welcher eine Ton weicht vom normalen Dur oder Moll ab?</strong> Dieser Ton heißt <strong>Charakterton</strong> – er ist die ganze Persönlichkeit des Modus.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydisch = Dur mit #4</h5>
+            <p>Die erhöhte Quarte nimmt Dur die Bodenhaftung: schwebend, staunend, filmisch. Typisch für John Williams’ Filmmusik, das Titelthema der <em>Simpsons</em> und Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Charakter-Wendung</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Pendel I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolydisch = Dur mit b7</h5>
+            <p>Die tiefe Septime macht Dur erdig, entspannt und rockig – ohne den drängenden Leitton. Zu hören in <em>„Sweet Home Alabama“</em>, <em>„Norwegian Wood“</em> und unzähligen Rock- und Folk-Riffs.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Charakter-Wendung</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendel I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorisch = Moll mit ♮6</h5>
+            <p>Die große Sexte hellt Moll auf: cool, groovig, ein bisschen hoffnungsvoll. <em>„Oye Como Va“</em>, Miles Davis’ <em>„So What“</em> und <em>„Scarborough Fair“</em> leben davon.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Charakter-Wendung</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Pendel i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Phrygisch = Moll mit b2</h5>
+            <p>Die tiefe Sekunde direkt über dem Grundton klingt dunkel, spanisch und bedrohlich – Flamenco und Metal-Riffs lieben sie.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Charakter-Wendung</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendel i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Die Nachbarn mit nur einem Unterschied</h3>
+        <p>Die meisten Verwechslungen passieren zwischen zwei Modi, die sich nur in einem einzigen Ton unterscheiden. Hör die Paare direkt nacheinander, jeweils vom Grundton C aus:</p>
+        <p><strong>Ionisch ↔ Lydisch:</strong> nur die Quarte (F oder Fis)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-Ionisch</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C-Lydisch</button>
+        </div>
+        <p><strong>Ionisch ↔ Mixolydisch:</strong> nur die Septime (H oder B)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C-Ionisch</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C-Mixolydisch</button>
+        </div>
+        <p><strong>Äolisch ↔ Dorisch:</strong> nur die Sexte (As oder A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-Äolisch</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C-Dorisch</button>
+        </div>
+        <p><strong>Äolisch ↔ Phrygisch:</strong> nur die Sekunde (D oder Des)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C-Äolisch</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C-Phrygisch</button>
+        </div>
+
+        <h3>Von hell bis dunkel</h3>
+        <p>
+          Sortiert man die sieben Modi danach, wie viele Töne gegenüber Lydisch erniedrigt sind, entsteht eine Leiter vom hellsten zum dunkelsten Klang: <strong>Lydisch → Ionisch → Mixolydisch → Dorisch → Äolisch → Phrygisch → Lokrisch</strong>. Jeder Schritt nach rechts senkt genau einen Ton. Lokrisch steht ganz unten: Mit seiner verminderten Quinte hat es keinen stabilen Grundakkord und taucht fast nur in Metal und Jazz auf.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Zum Nachschlagewerk Modi →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Tipps fürs Modi-Training</h4>
+          <ul class="article-steps-list">
+            <li><strong>Erst Dur oder Moll entscheiden:</strong> Die Terz über dem Grundton halbiert die Auswahl sofort.</li>
+            <li><strong>Grundton-Fläche einschalten:</strong> Über einem liegenden Grundton hörst du jede Reibung des Charaktertons viel deutlicher.</li>
+            <li><strong>Den Grundton mitsummen:</strong> Achte darauf, welcher Ton sich „fremd, aber schön“ anfühlt. Das ist fast immer der Charakterton.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    en: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Hearing Modes</span>
+        <h2>Seven colors from the same seven notes</h2>
+        <p class="article-lead">
+          Play only the white keys on a piano – once from C to C, once from D to D. They are exactly the same notes, and yet one sounds like a nursery rhyme and the other like Santana’s <em>“Oye Como Va”</em>. The reason: when the root moves, home moves with it, and the half steps land in different places. That is what gives every mode its color.
+        </p>
+
+        <h3>The trick: always compare with major or minor</h3>
+        <p>
+          Nobody memorizes seven scales by ear. Trained ears ask two questions instead: <strong>Does the home chord sound major or minor?</strong> And then: <strong>Which single note differs from normal major or minor?</strong> That note is called the <strong>characteristic note</strong> – it is the whole personality of the mode.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydian = major with #4</h5>
+            <p>The raised fourth lifts major off the ground: floating, full of wonder, cinematic. Typical of John Williams’ film scores, <em>The Simpsons</em> theme and Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Characteristic turn</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Vamp I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolydian = major with b7</h5>
+            <p>The lowered seventh makes major earthy, relaxed and rocking – without the pushy leading tone. Hear it in <em>“Sweet Home Alabama”</em>, <em>“Norwegian Wood”</em> and countless rock and folk riffs.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Characteristic turn</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Vamp I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorian = minor with ♮6</h5>
+            <p>The major sixth brightens minor: cool, groovy, a little hopeful. <em>“Oye Como Va”</em>, Miles Davis’ <em>“So What”</em> and <em>“Scarborough Fair”</em> live on it.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Characteristic turn</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Vamp i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Phrygian = minor with b2</h5>
+            <p>The lowered second right above the root sounds dark, Spanish and menacing – flamenco and metal riffs love it.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Characteristic turn</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Vamp i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Neighbors with just one difference</h3>
+        <p>Most mix-ups happen between two modes that differ in a single note. Listen to the pairs back to back, each starting on C:</p>
+        <p><strong>Ionian ↔ Lydian:</strong> only the fourth (F or F♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C Ionian</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C Lydian</button>
+        </div>
+        <p><strong>Ionian ↔ Mixolydian:</strong> only the seventh (B or B♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C Ionian</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C Mixolydian</button>
+        </div>
+        <p><strong>Aeolian ↔ Dorian:</strong> only the sixth (A♭ or A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C Aeolian</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C Dorian</button>
+        </div>
+        <p><strong>Aeolian ↔ Phrygian:</strong> only the second (D or D♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C Aeolian</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C Phrygian</button>
+        </div>
+
+        <h3>From bright to dark</h3>
+        <p>
+          Sort the seven modes by how many notes are lowered compared with Lydian, and you get a ladder from the brightest to the darkest sound: <strong>Lydian → Ionian → Mixolydian → Dorian → Aeolian → Phrygian → Locrian</strong>. Each step to the right lowers exactly one note. Locrian sits at the very bottom: with its diminished fifth it has no stable home chord and turns up almost only in metal and jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Go to the Modes reference →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Tips for the modes exercises</h4>
+          <ul class="article-steps-list">
+            <li><strong>Decide major or minor first:</strong> The third above the root cuts the choices in half right away.</li>
+            <li><strong>Switch on the root drone:</strong> Over a sustained root you hear every rub of the characteristic note much more clearly.</li>
+            <li><strong>Hum the root along:</strong> Notice which note feels “foreign, but beautiful”. That is almost always the characteristic note.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Entendre les modes</span>
+        <h2>Sept couleurs à partir des mêmes sept notes</h2>
+        <p class="article-lead">
+          Joue uniquement les touches blanches d’un piano – une fois de do à do, une fois de ré à ré. Ce sont exactement les mêmes notes, et pourtant l’une sonne comme une comptine et l’autre comme <em>« Oye Como Va »</em> de Santana. La raison : quand la tonique se déplace, la « maison » se déplace avec elle, et les demi-tons tombent à d’autres endroits. C’est ce qui donne à chaque mode sa couleur.
+        </p>
+
+        <h3>L’astuce : toujours comparer avec le majeur ou le mineur</h3>
+        <p>
+          Personne n’apprend sept gammes par cœur à l’oreille. Les oreilles entraînées se posent plutôt deux questions : <strong>l’accord de base sonne-t-il majeur ou mineur ?</strong> Puis : <strong>quelle note unique s’écarte du majeur ou du mineur habituel ?</strong> Cette note s’appelle la <strong>note caractéristique</strong> – elle porte toute la personnalité du mode.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lydien = majeur avec #4</h5>
+            <p>La quarte augmentée décolle le majeur du sol : flottant, émerveillé, cinématographique. Typique des musiques de film de John Williams, du générique des <em>Simpson</em> et de Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Tournure caractéristique</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Balancement I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolydien = majeur avec b7</h5>
+            <p>La septième abaissée rend le majeur terreux, détendu et rock – sans la sensible qui pousse. À écouter dans <em>« Sweet Home Alabama »</em>, <em>« Norwegian Wood »</em> et d’innombrables riffs rock et folk.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Tournure caractéristique</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Balancement I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorien = mineur avec ♮6</h5>
+            <p>La sixte majeure éclaircit le mineur : cool, groovy, un peu plein d’espoir. <em>« Oye Como Va »</em>, <em>« So What »</em> de Miles Davis et <em>« Scarborough Fair »</em> en vivent.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Tournure caractéristique</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Balancement i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Phrygien = mineur avec b2</h5>
+            <p>La seconde abaissée juste au-dessus de la tonique sonne sombre, espagnole et menaçante – le flamenco et les riffs metal l’adorent.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Tournure caractéristique</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Balancement i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Des voisins à une seule note près</h3>
+        <p>La plupart des confusions se produisent entre deux modes qui ne diffèrent que d’une note. Écoute les paires l’une après l’autre, toujours à partir de do :</p>
+        <p><strong>Ionien ↔ lydien :</strong> seulement la quarte (fa ou fa♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do ionien</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Do lydien</button>
+        </div>
+        <p><strong>Ionien ↔ mixolydien :</strong> seulement la septième (si ou si♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do ionien</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Do mixolydien</button>
+        </div>
+        <p><strong>Éolien ↔ dorien :</strong> seulement la sixte (la♭ ou la)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do éolien</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Do dorien</button>
+        </div>
+        <p><strong>Éolien ↔ phrygien :</strong> seulement la seconde (ré ou ré♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do éolien</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Do phrygien</button>
+        </div>
+
+        <h3>Du plus clair au plus sombre</h3>
+        <p>
+          Si l’on classe les sept modes selon le nombre de notes abaissées par rapport au lydien, on obtient une échelle allant du son le plus clair au plus sombre : <strong>lydien → ionien → mixolydien → dorien → éolien → phrygien → locrien</strong>. Chaque pas vers la droite abaisse exactement une note. Le locrien se trouve tout en bas : avec sa quinte diminuée, il n’a pas d’accord de base stable et n’apparaît presque que dans le metal et le jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Vers la référence des modes →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Conseils pour l’entraînement aux modes</h4>
+          <ul class="article-steps-list">
+            <li><strong>Décide d’abord majeur ou mineur :</strong> La tierce au-dessus de la tonique divise aussitôt le choix par deux.</li>
+            <li><strong>Active la nappe de tonique :</strong> Sur une tonique tenue, tu entends beaucoup plus nettement chaque frottement de la note caractéristique.</li>
+            <li><strong>Fredonne la tonique :</strong> Remarque quelle note te semble « étrangère, mais belle ». C’est presque toujours la note caractéristique.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Escuchar los modos</span>
+        <h2>Siete colores con las mismas siete notas</h2>
+        <p class="article-lead">
+          Toca solo las teclas blancas del piano – una vez de Do a Do, otra de Re a Re. Son exactamente las mismas notas y, sin embargo, una suena a canción infantil y la otra a <em>«Oye Como Va»</em> de Santana. La razón: al moverse la tónica, el «hogar» se mueve con ella y los semitonos caen en otros lugares. Eso es lo que da a cada modo su color.
+        </p>
+
+        <h3>El truco: compara siempre con mayor o menor</h3>
+        <p>
+          Nadie se aprende siete escalas de memoria de oído. Los oídos entrenados se hacen dos preguntas: <strong>¿el acorde base suena mayor o menor?</strong> Y luego: <strong>¿qué nota se aparta del mayor o menor normal?</strong> Esa nota se llama <strong>nota característica</strong> – es toda la personalidad del modo.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lidio = mayor con #4</h5>
+            <p>La cuarta aumentada despega al mayor del suelo: flotante, asombrado, cinematográfico. Típico de la música de cine de John Williams, la sintonía de <em>Los Simpson</em> y Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Giro característico</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Vaivén I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mixolidio = mayor con b7</h5>
+            <p>La séptima rebajada hace al mayor terrenal, relajado y rockero – sin la sensible que empuja. Se oye en <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> e innumerables riffs de rock y folk.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Giro característico</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Vaivén I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dórico = menor con ♮6</h5>
+            <p>La sexta mayor ilumina el menor: cool, con groove, algo esperanzado. <em>«Oye Como Va»</em>, <em>«So What»</em> de Miles Davis y <em>«Scarborough Fair»</em> viven de ella.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Giro característico</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Vaivén i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frigio = menor con b2</h5>
+            <p>La segunda rebajada justo encima de la tónica suena oscura, española y amenazante – el flamenco y los riffs de metal la adoran.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Giro característico</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Vaivén i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Vecinos con una sola diferencia</h3>
+        <p>La mayoría de las confusiones ocurren entre dos modos que solo se diferencian en una nota. Escucha los pares seguidos, siempre desde Do:</p>
+        <p><strong>Jónico ↔ lidio:</strong> solo la cuarta (Fa o Fa♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do jónico</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Do lidio</button>
+        </div>
+        <p><strong>Jónico ↔ mixolidio:</strong> solo la séptima (Si o Si♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do jónico</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Do mixolidio</button>
+        </div>
+        <p><strong>Eólico ↔ dórico:</strong> solo la sexta (La♭ o La)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do eólico</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Do dórico</button>
+        </div>
+        <p><strong>Eólico ↔ frigio:</strong> solo la segunda (Re o Re♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do eólico</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Do frigio</button>
+        </div>
+
+        <h3>De claro a oscuro</h3>
+        <p>
+          Si ordenas los siete modos según cuántas notas están rebajadas respecto al lidio, obtienes una escalera del sonido más claro al más oscuro: <strong>lidio → jónico → mixolidio → dórico → eólico → frigio → locrio</strong>. Cada paso a la derecha rebaja exactamente una nota. El locrio está abajo del todo: con su quinta disminuida no tiene un acorde base estable y aparece casi solo en el metal y el jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Ir a la referencia de modos →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Consejos para el entrenamiento de modos</h4>
+          <ul class="article-steps-list">
+            <li><strong>Decide primero mayor o menor:</strong> La tercera sobre la tónica reduce las opciones a la mitad al instante.</li>
+            <li><strong>Activa el colchón de tónica:</strong> Sobre una tónica sostenida oyes mucho mejor cada roce de la nota característica.</li>
+            <li><strong>Tararea la tónica:</strong> Fíjate en qué nota se siente «extraña, pero bonita». Casi siempre es la nota característica.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Ascoltare i modi</span>
+        <h2>Sette colori dalle stesse sette note</h2>
+        <p class="article-lead">
+          Suona al pianoforte solo i tasti bianchi – una volta da Do a Do, una volta da Re a Re. Sono esattamente le stesse note, eppure una suona come una filastrocca e l’altra come <em>«Oye Como Va»</em> di Santana. Il motivo: quando si sposta la tonica, si sposta anche la «casa», e i semitoni cadono in punti diversi. È questo che dà a ogni modo il suo colore.
+        </p>
+
+        <h3>Il trucco: confronta sempre con il maggiore o il minore</h3>
+        <p>
+          Nessuno impara a memoria sette scale a orecchio. Le orecchie allenate si pongono invece due domande: <strong>l’accordo di base suona maggiore o minore?</strong> E poi: <strong>quale singola nota si discosta dal maggiore o minore normale?</strong> Questa nota si chiama <strong>nota caratteristica</strong> – è tutta la personalità del modo.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lidio = maggiore con #4</h5>
+            <p>La quarta aumentata stacca il maggiore da terra: fluttuante, meravigliato, cinematografico. Tipico delle colonne sonore di John Williams, della sigla dei <em>Simpson</em> e di Joe Satriani.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Giro caratteristico</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Pendolo I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Misolidio = maggiore con b7</h5>
+            <p>La settima abbassata rende il maggiore terroso, rilassato e rock – senza la sensibile che spinge. Lo senti in <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> e in innumerevoli riff rock e folk.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Giro caratteristico</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Pendolo I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorico = minore con ♮6</h5>
+            <p>La sesta maggiore schiarisce il minore: cool, groovy, un po’ fiducioso. <em>«Oye Como Va»</em>, <em>«So What»</em> di Miles Davis e <em>«Scarborough Fair»</em> vivono di questo.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Giro caratteristico</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Pendolo i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frigio = minore con b2</h5>
+            <p>La seconda abbassata subito sopra la tonica suona scura, spagnola e minacciosa – il flamenco e i riff metal la adorano.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Giro caratteristico</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Pendolo i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Vicini con una sola differenza</h3>
+        <p>La maggior parte delle confusioni avviene tra due modi che differiscono per una sola nota. Ascolta le coppie una dopo l’altra, sempre partendo da Do:</p>
+        <p><strong>Ionico ↔ lidio:</strong> solo la quarta (Fa o Fa♯)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do ionico</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Do lidio</button>
+        </div>
+        <p><strong>Ionico ↔ misolidio:</strong> solo la settima (Si o Si♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do ionico</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Do misolidio</button>
+        </div>
+        <p><strong>Eolio ↔ dorico:</strong> solo la sesta (La♭ o La)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do eolio</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Do dorico</button>
+        </div>
+        <p><strong>Eolio ↔ frigio:</strong> solo la seconda (Re o Re♭)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do eolio</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Do frigio</button>
+        </div>
+
+        <h3>Dal chiaro allo scuro</h3>
+        <p>
+          Se ordini i sette modi in base a quante note sono abbassate rispetto al lidio, ottieni una scala dal suono più chiaro al più scuro: <strong>lidio → ionico → misolidio → dorico → eolio → frigio → locrio</strong>. Ogni passo verso destra abbassa esattamente una nota. Il locrio sta in fondo: con la sua quinta diminuita non ha un accordo di base stabile e compare quasi solo nel metal e nel jazz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Vai alla guida dei modi →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Consigli per l’allenamento sui modi</h4>
+          <ul class="article-steps-list">
+            <li><strong>Decidi prima maggiore o minore:</strong> La terza sopra la tonica dimezza subito le possibilità.</li>
+            <li><strong>Attiva il tappeto di tonica:</strong> Su una tonica tenuta senti molto più chiaramente ogni attrito della nota caratteristica.</li>
+            <li><strong>Canticchia la tonica:</strong> Nota quale suono ti sembra «estraneo, ma bello». È quasi sempre la nota caratteristica.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Słuchanie skal modalnych</span>
+        <h2>Siedem barw z tych samych siedmiu dźwięków</h2>
+        <p class="article-lead">
+          Zagraj na fortepianie same białe klawisze – raz od C do C, raz od D do D. To dokładnie te same dźwięki, a jednak jedno brzmi jak dziecięca piosenka, a drugie jak <em>„Oye Como Va”</em> Santany. Powód: gdy przesuwa się tonika, przesuwa się też „dom”, a półtony wypadają w innych miejscach. To właśnie nadaje każdej skali jej barwę.
+        </p>
+
+        <h3>Sztuczka: zawsze porównuj z durem lub molem</h3>
+        <p>
+          Nikt nie uczy się na pamięć siedmiu skal ze słuchu. Wyćwiczone ucho zadaje sobie dwa pytania: <strong>czy akord podstawowy brzmi durowo, czy molowo?</strong> A potem: <strong>który jeden dźwięk odbiega od zwykłego duru lub molu?</strong> Ten dźwięk to <strong>dźwięk charakterystyczny</strong> – cała osobowość skali.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lidyjska = dur z #4</h5>
+            <p>Zwiększona kwarta odrywa dur od ziemi: unoszący się, pełen zachwytu, filmowy. Typowa dla muzyki filmowej Johna Williamsa, czołówki <em>Simpsonów</em> i Joego Satrianiego.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Wahadło I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Miksolidyjska = dur z b7</h5>
+            <p>Obniżona septyma czyni dur ziemistym, swobodnym i rockowym – bez naglącego dźwięku prowadzącego. Usłyszysz ją w <em>„Sweet Home Alabama”</em>, <em>„Norwegian Wood”</em> i niezliczonych riffach rockowych i folkowych.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Wahadło I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dorycka = mol z ♮6</h5>
+            <p>Seksta wielka rozjaśnia mol: luzacki, groovy, trochę pełen nadziei. <em>„Oye Como Va”</em>, <em>„So What”</em> Milesa Davisa i <em>„Scarborough Fair”</em> żyją z niej.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Wahadło i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frygijska = mol z b2</h5>
+            <p>Obniżona sekunda tuż nad toniką brzmi mrocznie, hiszpańsko i groźnie – kochają ją flamenco i metalowe riffy.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Zwrot charakterystyczny</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Wahadło i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Sąsiedzi różniący się jednym dźwiękiem</h3>
+        <p>Najwięcej pomyłek zdarza się między dwiema skalami, które różnią się tylko jednym dźwiękiem. Posłuchaj par jedna po drugiej, zawsze od C:</p>
+        <p><strong>Jońska ↔ lidyjska:</strong> tylko kwarta (F lub Fis)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jońska</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C lidyjska</button>
+        </div>
+        <p><strong>Jońska ↔ miksolidyjska:</strong> tylko septyma (H lub B)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C jońska</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C miksolidyjska</button>
+        </div>
+        <p><strong>Eolska ↔ dorycka:</strong> tylko seksta (As lub A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C eolska</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C dorycka</button>
+        </div>
+        <p><strong>Eolska ↔ frygijska:</strong> tylko sekunda (D lub Des)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C eolska</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C frygijska</button>
+        </div>
+
+        <h3>Od jasnej do ciemnej</h3>
+        <p>
+          Jeśli uporządkujesz siedem skal według liczby dźwięków obniżonych względem lidyjskiej, powstanie drabina od najjaśniejszego do najciemniejszego brzmienia: <strong>lidyjska → jońska → miksolidyjska → dorycka → eolska → frygijska → lokrycka</strong>. Każdy krok w prawo obniża dokładnie jeden dźwięk. Lokrycka jest na samym dole: z kwintą zmniejszoną nie ma stabilnego akordu podstawowego i pojawia się niemal wyłącznie w metalu i jazzie.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Do przewodnika po skalach modalnych →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Wskazówki do treningu skal modalnych</h4>
+          <ul class="article-steps-list">
+            <li><strong>Najpierw zdecyduj: dur czy mol:</strong> Tercja nad toniką od razu dzieli wybór na pół.</li>
+            <li><strong>Włącz podkład toniki:</strong> Nad trzymaną toniką znacznie wyraźniej słyszysz każde tarcie dźwięku charakterystycznego.</li>
+            <li><strong>Nuć tonikę:</strong> Zwróć uwagę, który dźwięk wydaje się „obcy, ale piękny”. To prawie zawsze dźwięk charakterystyczny.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Modları duymak</span>
+        <h2>Aynı yedi notadan yedi renk</h2>
+        <p class="article-lead">
+          Piyanoda yalnızca beyaz tuşları çal – bir kez Do'dan Do'ya, bir kez Re'den Re'ye. Bunlar tamamen aynı notalar, ama biri çocuk şarkısı gibi, diğeri Santana'nın <em>„Oye Como Va”</em>sı gibi tınlar. Nedeni: ana ses kayınca „ev” de kayar ve yarım sesler başka yerlere düşer. Her moda rengini veren tam olarak budur.
+        </p>
+
+        <h3>Hile: her zaman majör ya da minörle karşılaştır</h3>
+        <p>
+          Kimse yedi modu kulaktan ezberlemez. Eğitimli kulaklar kendilerine iki soru sorar: <strong>temel akor majör mü yoksa minör mü tınlıyor?</strong> Sonra: <strong>hangi tek nota normal majör ya da minörden farklı?</strong> Bu nota <strong>karakteristik notadır</strong> – modun tüm kişiliği.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Lidyen = #4'lü majör</h5>
+            <p>Artık dörtlü majörü yerden kaldırır: süzülen, büyülenmiş, sinematik. John Williams'ın film müziklerinde, <em>Simpsonlar</em>'ın jeneriğinde ve Joe Satriani'de tipiktir.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Sarkaç I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Miksolidyen = b7'li majör</h5>
+            <p>Küçük yedili majörü topraksı, rahat ve rock'çı yapar – acele eden yeden ses olmadan. <em>„Sweet Home Alabama”</em>, <em>„Norwegian Wood”</em> ve sayısız rock ve folk riffinde duyarsın.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Sarkaç I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Doryen = ♮6'lı minör</h5>
+            <p>Büyük altılı minörü aydınlatır: rahat, groovy, biraz umutlu. <em>„Oye Como Va”</em>, Miles Davis'in <em>„So What”</em>ı ve <em>„Scarborough Fair”</em> onunla yaşar.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Sarkaç i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Frigyen = b2'li minör</h5>
+            <p>Ana sesin hemen üstündeki küçük ikili karanlık, İspanyol ve tehditkâr tınlar – flamenko ve metal riffleri onu sever.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Karakteristik dönüş</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Sarkaç i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Tek nota farkla komşular</h3>
+        <p>En çok karıştırma, yalnızca bir notası farklı olan iki mod arasında olur. Çiftleri art arda dinle, hep Do'dan:</p>
+        <p><strong>İyonik ↔ Lidyen:</strong> yalnızca dörtlü (Fa ya da Fa diyez)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do İyonik</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ Do Lidyen</button>
+        </div>
+        <p><strong>İyonik ↔ Miksolidyen:</strong> yalnızca yedili (Si ya da Si bemol)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ Do İyonik</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ Do Miksolidyen</button>
+        </div>
+        <p><strong>Eolyen ↔ Doryen:</strong> yalnızca altılı (La bemol ya da La)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do Eolyen</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ Do Doryen</button>
+        </div>
+        <p><strong>Eolyen ↔ Frigyen:</strong> yalnızca ikili (Re ya da Re bemol)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ Do Eolyen</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ Do Frigyen</button>
+        </div>
+
+        <h3>Aydınlıktan karanlığa</h3>
+        <p>
+          Yedi modu Lidyen'e göre kaç notanın pesleştiğine göre sıralarsan, en aydınlıktan en karanlığa bir merdiven çıkar: <strong>Lidyen → İyonik → Miksolidyen → Doryen → Eolyen → Frigyen → Lokriyen</strong>. Her adım tam olarak bir notayı pesleştirir. Lokriyen en alttadır: eksik beşlisi yüzünden kararlı bir temel akoru yoktur ve neredeyse yalnızca metal ve cazda görülür.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">Modlar rehberine →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Mod alıştırması için ipuçları</h4>
+          <ul class="article-steps-list">
+            <li><strong>Önce majör mü minör mü karar ver:</strong> Ana sesin üstündeki üçlü seçimi hemen ikiye böler.</li>
+            <li><strong>Ana ses bordonunu aç:</strong> Tutulan bir ana sesin üstünde karakteristik notanın her sürtünmesini çok daha net duyarsın.</li>
+            <li><strong>Ana sesi mırıldan:</strong> Hangi notanın „yabancı ama güzel” geldiğine dikkat et. Neredeyse her zaman karakteristik notadır.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Слухати лади</span>
+        <h2>Сім барв із тих самих семи нот</h2>
+        <p class="article-lead">
+          Зіграй на фортепіано лише білі клавіші – раз від C до C, раз від D до D. Це абсолютно ті самі ноти, але одне звучить як дитяча пісенька, а друге – як <em>«Oye Como Va»</em> Сантани. Причина: коли зсувається тоніка, зсувається й «дім», а півтони потрапляють на інші місця. Саме це надає кожному ладу його барву.
+        </p>
+
+        <h3>Хитрість: завжди порівнюй із мажором чи мінором</h3>
+        <p>
+          Ніхто не вчить сім ладів на слух напам’ять. Тренований слух ставить собі два запитання: <strong>основний акорд звучить мажорно чи мінорно?</strong> А потім: <strong>яка одна нота відрізняється від звичайного мажору чи мінору?</strong> Ця нота – <strong>характерний звук</strong>, уся особистість ладу.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>Лідійський = мажор із #4</h5>
+            <p>Збільшена кварта відриває мажор від землі: ширяючий, зачарований, кінематографічний. Типовий для кіномузики Джона Вільямса, заставки <em>«Сімпсонів»</em> і Джо Сатріані.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ Характерний зворот</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ Маятник I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Міксолідійський = мажор із b7</h5>
+            <p>Мала септима робить мажор земним, невимушеним і роковим – без нетерплячого вступного тону. Його чути в <em>«Sweet Home Alabama»</em>, <em>«Norwegian Wood»</em> і незліченних рок- і фолк-рифах.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ Характерний зворот</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ Маятник I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Дорійський = мінор із ♮6</h5>
+            <p>Велика секста освітлює мінор: невимушений, грувовий, трохи сповнений надії. <em>«Oye Como Va»</em>, <em>«So What»</em> Майлза Девіса й <em>«Scarborough Fair»</em> живуть ним.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ Характерний зворот</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ Маятник i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Фригійський = мінор із b2</h5>
+            <p>Мала секунда одразу над тонікою звучить темно, по-іспанськи й загрозливо – її люблять фламенко й метал-рифи.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ Характерний зворот</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ Маятник i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>Сусіди з різницею в одну ноту</h3>
+        <p>Найбільше плутанини виникає між двома ладами, що відрізняються лише однією нотою. Прослухай пари поспіль, завжди від C:</p>
+        <p><strong>Іонійський ↔ Лідійський:</strong> лише кварта (F або F#)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C іонійський</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C лідійський</button>
+        </div>
+        <p><strong>Іонійський ↔ Міксолідійський:</strong> лише септима (B або Bb)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C іонійський</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C міксолідійський</button>
+        </div>
+        <p><strong>Еолійський ↔ Дорійський:</strong> лише секста (Ab або A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C еолійський</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C дорійський</button>
+        </div>
+        <p><strong>Еолійський ↔ Фригійський:</strong> лише секунда (D або Db)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C еолійський</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C фригійський</button>
+        </div>
+
+        <h3>Від світлого до темного</h3>
+        <p>
+          Якщо впорядкувати сім ладів за кількістю знижених нот порівняно з лідійським, вийде драбина від найсвітлішого до найтемнішого звучання: <strong>Лідійський → Іонійський → Міксолідійський → Дорійський → Еолійський → Фригійський → Локрійський</strong>. Кожен крок праворуч знижує рівно одну ноту. Локрійський стоїть у самому низу: через зменшену квінту він не має стійкого основного акорду й трапляється майже лише в металі та джазі.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">До путівника ладами →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Поради для тренування ладів</h4>
+          <ul class="article-steps-list">
+            <li><strong>Спершу виріши: мажор чи мінор:</strong> Терція над тонікою одразу ділить вибір навпіл.</li>
+            <li><strong>Увімкни бурдон тоніки:</strong> Над витриманою тонікою ти значно чіткіше чуєш кожне тертя характерного звуку.</li>
+            <li><strong>Наспівуй тоніку:</strong> Зверни увагу, яка нота здається «чужою, але гарною». Майже завжди це характерний звук.</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">موڈز سننا</span>
+        <h2>انہی سات سُروں سے سات رنگ</h2>
+        <p class="article-lead">
+          پیانو پر صرف سفید کیز بجائیں – ایک بار C سے C تک، ایک بار D سے D تک۔ یہ بالکل وہی سُر ہیں، پھر بھی ایک بچوں کے گیت جیسا لگتا ہے اور دوسرا سانتانا کے <em>«Oye Como Va»</em> جیسا۔ وجہ: جب ٹانک کھسکتا ہے تو «گھر» بھی کھسکتا ہے، اور آدھے سُر دوسری جگہوں پر آ جاتے ہیں۔ یہی ہر موڈ کو اس کا رنگ دیتا ہے۔
+        </p>
+
+        <h3>ترکیب: ہمیشہ میجر یا مائنر سے موازنہ کریں</h3>
+        <p>
+          کوئی بھی سات موڈز کو کان سے رٹتا نہیں۔ تربیت یافتہ کان خود سے دو سوال پوچھتے ہیں: <strong>بنیادی کورڈ میجر لگتا ہے یا مائنر؟</strong> پھر: <strong>کون سا ایک سُر عام میجر یا مائنر سے مختلف ہے؟</strong> یہی سُر <strong>خاص سُر</strong> ہے – موڈ کی پوری شخصیت۔
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>لِڈین = میجر مع #4</h5>
+            <p>بڑھا ہوا فورتھ میجر کو زمین سے اٹھا دیتا ہے: تیرتا ہوا، مسحور، فلمی۔ جان ولیمز کی فلمی موسیقی، <em>دی سمپسنز</em> کے آغاز اور جو سیٹریانی میں عام ہے۔</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ خاص موڑ</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ جھولا I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>مکسولیڈین = میجر مع b7</h5>
+            <p>چھوٹا سیونتھ میجر کو زمینی، بے فکر اور راک جیسا بناتا ہے – بے چین لیڈنگ ٹون کے بغیر۔ آپ اسے <em>«Sweet Home Alabama»</em>، <em>«Norwegian Wood»</em> اور بے شمار راک و فوک رفز میں سنتے ہیں۔</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ خاص موڑ</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ جھولا I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>ڈورین = مائنر مع ♮6</h5>
+            <p>بڑا سکستھ مائنر کو روشن کرتا ہے: پُرسکون، گروووی، تھوڑا امید بھرا۔ <em>«Oye Como Va»</em>، مائلز ڈیوس کا <em>«So What»</em> اور <em>«Scarborough Fair»</em> اسی سے زندہ ہیں۔</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ خاص موڑ</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ جھولا i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>فریجین = مائنر مع b2</h5>
+            <p>ٹانک کے بالکل اوپر چھوٹا سیکنڈ تاریک، ہسپانوی اور خطرناک لگتا ہے – فلامینکو اور میٹل رفز اسے پسند کرتے ہیں۔</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ خاص موڑ</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ جھولا i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>ایک سُر کے فرق والے پڑوسی</h3>
+        <p>سب سے زیادہ الجھن ان دو موڈز میں ہوتی ہے جو صرف ایک سُر سے مختلف ہوں۔ جوڑوں کو یکے بعد دیگرے سنیں، ہمیشہ C سے:</p>
+        <p><strong>آئیونین ↔ لِڈین:</strong> صرف فورتھ (F یا F#)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C آئیونین</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C لِڈین</button>
+        </div>
+        <p><strong>آئیونین ↔ مکسولیڈین:</strong> صرف سیونتھ (B یا Bb)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C آئیونین</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C مکسولیڈین</button>
+        </div>
+        <p><strong>ایولین ↔ ڈورین:</strong> صرف سکستھ (Ab یا A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C ایولین</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C ڈورین</button>
+        </div>
+        <p><strong>ایولین ↔ فریجین:</strong> صرف سیکنڈ (D یا Db)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C ایولین</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C فریجین</button>
+        </div>
+
+        <h3>روشن سے تاریک تک</h3>
+        <p>
+          اگر آپ ساتوں موڈز کو اس ترتیب سے رکھیں کہ لِڈین کے مقابلے میں کتنے سُر نیچے کیے گئے ہیں، تو روشن ترین سے تاریک ترین آواز تک ایک سیڑھی بنتی ہے: <strong>لِڈین ← آئیونین ← مکسولیڈین ← ڈورین ← ایولین ← فریجین ← لوکرین</strong>۔ ہر قدم ٹھیک ایک سُر نیچے کرتا ہے۔ لوکرین سب سے نیچے ہے: گھٹے ہوئے ففتھ کی وجہ سے اس کا کوئی مستحکم بنیادی کورڈ نہیں، اور یہ تقریباً صرف میٹل اور جاز میں ملتا ہے۔
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">موڈز کی رہنمائی کی طرف →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>موڈز کی مشق کے لیے نکات</h4>
+          <ul class="article-steps-list">
+            <li><strong>پہلے فیصلہ کریں: میجر یا مائنر:</strong> ٹانک کے اوپر تھرڈ انتخاب کو فوراً آدھا کر دیتا ہے۔</li>
+            <li><strong>ٹانک ڈرون چالو کریں:</strong> قائم ٹانک کے اوپر آپ خاص سُر کی ہر رگڑ کہیں زیادہ واضح سنتے ہیں۔</li>
+            <li><strong>ٹانک گنگنائیں:</strong> دھیان دیں کہ کون سا سُر «اجنبی مگر خوبصورت» لگتا ہے۔ یہ تقریباً ہمیشہ خاص سُر ہوتا ہے۔</li>
+          </ul>
+        </div>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">الاستماع إلى الأنماط</span>
+        <h2>سبعة ألوان من النغمات السبع نفسها</h2>
+        <p class="article-lead">
+          اعزف على البيانو المفاتيح البيضاء فقط – مرة من C إلى C، ومرة من D إلى D. إنها النغمات نفسها تماماً، ومع ذلك يبدو أحدهما كأغنية أطفال والآخر كـ<em>«Oye Como Va»</em> لسانتانا. السبب: عندما تنتقل القرار ينتقل «البيت» معه، وتقع أنصاف الدرجات في أماكن أخرى. هذا بالضبط ما يمنح كل نمط لونه.
+        </p>
+
+        <h3>الحيلة: قارن دائماً بالكبير أو الصغير</h3>
+        <p>
+          لا أحد يحفظ الأنماط السبعة بالأذن عن ظهر قلب. الأذن المدرّبة تطرح على نفسها سؤالين: <strong>هل يبدو الأكورد الأساسي كبيراً أم صغيراً؟</strong> ثم: <strong>ما النغمة الواحدة التي تختلف عن السلّم الكبير أو الصغير العادي؟</strong> هذه النغمة هي <strong>النغمة المميّزة</strong> – شخصية النمط بأكملها.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-peach">
+            <h5>الليدي = كبير مع #4</h5>
+            <p>الرابعة الزائدة ترفع السلّم الكبير عن الأرض: محلّق، مسحور، سينمائي. نموذجي في موسيقى أفلام جون ويليامز، وشارة <em>عائلة سيمبسون</em>، وجو ساترياني.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="lydian">▶ الانعطافة المميّزة</button>
+              <button class="btn-tool" data-play-mode-vamp="lydian">▶ تأرجح I – II</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>الميكسوليدي = كبير مع b7</h5>
+            <p>السابعة الصغيرة تجعل السلّم الكبير ترابياً ومسترخياً وروكياً – بلا نغمة حسّاسة ملحّة. تسمعه في <em>«Sweet Home Alabama»</em> و<em>«Norwegian Wood»</em> وعدد لا يُحصى من مقاطع الروك والفولك.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="mixolydian">▶ الانعطافة المميّزة</button>
+              <button class="btn-tool" data-play-mode-vamp="mixolydian">▶ تأرجح I – bVII</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>الدوري = صغير مع ♮6</h5>
+            <p>السادسة الكبيرة تضيء السلّم الصغير: مسترخٍ، ذو إيقاع راقص، ومفعم ببعض الأمل. <em>«Oye Como Va»</em> و<em>«So What»</em> لمايلز ديفيس و<em>«Scarborough Fair»</em> تعيش به.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="dorian">▶ الانعطافة المميّزة</button>
+              <button class="btn-tool" data-play-mode-vamp="dorian">▶ تأرجح i – IV</button>
+            </div>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>الفريجي = صغير مع b2</h5>
+            <p>الثانية الصغيرة فوق القرار مباشرة تبدو مظلمة وإسبانية ومهدِّدة – يحبّها الفلامنكو ومقاطع الميتال.</p>
+            <div class="k-btn-row">
+              <button class="btn-tool" data-play-mode-turn="phrygian">▶ الانعطافة المميّزة</button>
+              <button class="btn-tool" data-play-mode-vamp="phrygian">▶ تأرجح i – bII</button>
+            </div>
+          </div>
+        </div>
+
+        <h3>جيران بفارق نغمة واحدة</h3>
+        <p>يحدث معظم الخلط بين نمطين يختلفان في نغمة واحدة فقط. استمع إلى الأزواج متتالية، دائماً من C:</p>
+        <p><strong>الأيوني ↔ الليدي:</strong> الرابعة فقط (F أو F#)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C أيوني</button>
+          <button class="btn-tool" data-play-mode-scale="lydian">▶ C ليدي</button>
+        </div>
+        <p><strong>الأيوني ↔ الميكسوليدي:</strong> السابعة فقط (B أو Bb)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="ionian">▶ C أيوني</button>
+          <button class="btn-tool" data-play-mode-scale="mixolydian">▶ C ميكسوليدي</button>
+        </div>
+        <p><strong>الإيولي ↔ الدوري:</strong> السادسة فقط (Ab أو A)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C إيولي</button>
+          <button class="btn-tool" data-play-mode-scale="dorian">▶ C دوري</button>
+        </div>
+        <p><strong>الإيولي ↔ الفريجي:</strong> الثانية فقط (D أو Db)</p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-mode-scale="aeolian">▶ C إيولي</button>
+          <button class="btn-tool" data-play-mode-scale="phrygian">▶ C فريجي</button>
+        </div>
+
+        <h3>من المشرق إلى المظلم</h3>
+        <p>
+          إذا رتّبت الأنماط السبعة حسب عدد النغمات المخفوضة مقارنة بالليدي، تنشأ سلّمة من أكثر الأصوات إشراقاً إلى أكثرها ظلمة: <strong>ليدي ← أيوني ← ميكسوليدي ← دوري ← إيولي ← فريجي ← لوكري</strong>. كل خطوة تخفض نغمة واحدة بالضبط. اللوكري في القاع: بسبب الخامسة الناقصة ليس له أكورد أساسي مستقر، ولا يظهر تقريباً إلا في الميتال والجاز.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-jump-ref="modes">إلى دليل الأنماط →</button>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>نصائح لتمرين الأنماط</h4>
+          <ul class="article-steps-list">
+            <li><strong>قرّر أولاً: كبير أم صغير:</strong> الثالثة فوق القرار تقسم الاختيار إلى نصفين فوراً.</li>
+            <li><strong>شغّل نغمة القرار الممتدة:</strong> فوق قرار ممتد تسمع كل احتكاك للنغمة المميّزة بوضوح أكبر بكثير.</li>
+            <li><strong>دندن القرار:</strong> انتبه إلى النغمة التي تبدو «غريبة لكن جميلة». إنها في الغالب النغمة المميّزة.</li>
+          </ul>
+        </div>
+      </div>
+    `
+  }))
+});

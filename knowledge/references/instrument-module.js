@@ -1,0 +1,517 @@
+// Lauscher • Wissen – references/instrument-module
+"use strict";
+
+registerRenderers("instrumentModule", {
+  en: function renderInstrumentModuleHTML_EN(refKey) {
+  const mod = INSTRUMENT_MODULES_DATA_EN[refKey];
+  if (!mod) return "";
+
+  const introCard = mod.intro ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  ` : "";
+
+  const itemCards = (mod.items || []).map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" &")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">Range: ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>Role:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos?.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `
+            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
+          `).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Technique &amp; Listening Tips</span>
+        <span class="k-ratio-chip">Deep Dive</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
+},
+  fr: function renderInstrumentModuleHTML_FR(refKey) {
+  const mod = INSTRUMENT_MODULES_DATA_FR[refKey];
+  if (!mod) return "";
+
+  const introCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  `;
+
+  const itemCards = mod.items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("&")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">Étendue : ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>Rôle :</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos && item.demos.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `<button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>`).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Technique &amp; Conseils d’écoute</span>
+        <span class="k-ratio-chip">Approfondissement</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
+},
+  es: function renderInstrumentModuleHTML_ES(refKey) {
+  const mod = INSTRUMENT_MODULES_DATA_ES[refKey];
+  if (!mod) return "";
+
+  const introCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  `;
+
+  const itemCards = mod.items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("&")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">Extensión: ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>Función:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos && item.demos.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `<button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>`).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Técnica &amp; consejos de escucha</span>
+        <span class="k-ratio-chip">Para profundizar</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
+},
+  it: function renderInstrumentModuleHTML_IT(refKey) {
+  const mod = INSTRUMENT_MODULES_DATA_IT[refKey];
+  if (!mod) return "";
+
+  const introCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  `;
+
+  const itemCards = mod.items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("&")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">Estensione: ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>Funzione:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos && item.demos.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `<button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>`).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Tecnica &amp; consigli d’ascolto</span>
+        <span class="k-ratio-chip">Per approfondire</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
+},
+  pl: function renderInstrumentModuleHTML_PL(refKey) {
+  const mod = INSTRUMENT_MODULES_PL[refKey];
+  if (!mod) return "";
+
+  const introCard = mod.intro ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  ` : "";
+
+  const itemCards = (mod.items || []).map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" •")[0].split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">Skala: ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>Rola:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos?.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `
+            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
+          `).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Praktyka i niuanse brzmienia</span>
+        <span class="k-ratio-chip">Pogłębienie</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
+},
+  tr: function renderInstrumentModuleHTML_TR(refKey) {
+  const mod = INSTRUMENT_MODULES_DATA_TR[refKey];
+  if (!mod) return "";
+
+  const introCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  `;
+
+  const itemCards = mod.items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("&")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">Ses aralığı: ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>İşlev:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos && item.demos.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `<button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>`).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Teknik &amp; dinleme ipuçları</span>
+        <span class="k-ratio-chip">Derinleşmek için</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
+},
+  uk: function renderInstrumentModuleHTML_UK(refKey) {
+  const mod = INSTRUMENT_MODULES_UK[refKey];
+  if (!mod) return "";
+
+  const introCard = mod.intro ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  ` : "";
+
+  const itemCards = (mod.items || []).map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" •")[0].split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">Діапазон: ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>Роль:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos?.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `
+            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
+          `).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Практика й звукові тонкощі</span>
+        <span class="k-ratio-chip">Поглиблення</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
+},
+  ur: function renderInstrumentModuleHTML_UR(refKey) {
+  const mod = INSTRUMENT_MODULES_UR[refKey];
+  if (!mod) return "";
+
+  const introCard = mod.intro ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  ` : "";
+
+  const itemCards = (mod.items || []).map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">رینج: ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>کردار:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos?.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `
+            <button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>
+          `).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">تکنیک اور سننے کے مشورے</span>
+        <span class="k-ratio-chip">گہرا جائزہ</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
+},
+  ar: function renderInstrumentModuleHTML_AR(refKey) {
+  const mod = INSTRUMENT_MODULES_DATA_AR[refKey];
+  if (!mod) return "";
+
+  const introCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${mod.intro.tagClass}">${mod.intro.tag}</span>
+        <span class="k-ratio-chip">${mod.intro.chip}</span>
+      </div>
+      <h4>${mod.intro.heading}</h4>
+      <p>${mod.intro.body}</p>
+    </article>
+  `;
+
+  const itemCards = mod.items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("&")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <div class="inst-meta-row">
+        <span class="inst-meta-pill">المدى الصوتي: ${item.range}</span>
+        <span class="inst-meta-pill">${item.tuning}</span>
+      </div>
+      <p><strong>الدور:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.demos && item.demos.length ? `
+        <div class="k-btn-row">
+          ${item.demos.map(d => `<button class="btn-tool" data-play-inst="true" data-style="${d.style}" data-notes="${d.notes}" data-dur="${d.dur}" data-step="${d.step}">▶ ${d.label}</button>`).join("")}
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+
+  const extraCard = mod.extraBox ? `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">تقنيات ونصائح للاستماع</span>
+        <span class="k-ratio-chip">للتعمّق أكثر</span>
+      </div>
+      <h4>${mod.extraBox.heading}</h4>
+      <div class="physics-fact-grid">
+        ${mod.extraBox.facts.map(f => `
+          <div class="physics-fact-item">
+            <strong>${f.title}</strong>
+            ${f.text}
+          </div>
+        `).join("")}
+      </div>
+    </article>
+  ` : "";
+
+  return introCard + itemCards + extraCard;
+}
+});

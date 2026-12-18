@@ -1,0 +1,716 @@
+// Lauscher • Wissen – articles/15-review-mistakes
+"use strict";
+
+registerArticle({
+  id: "art-review-mistakes",
+  icon: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3.5 12a8.5 8.5 0 0 1 14.6-5.9L20.5 8.5\"/><path d=\"M20.5 3.5v5h-5\"/><path d=\"M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3.5 15.5\"/><path d=\"M3.5 20.5v-5h5\"/><path d=\"M10 12.2l1.6 1.6 3-3.3\"/></svg>",
+  badgeClass: "badge-sage",
+  title: text({
+    "de": "Warum kommen meine Fehler wieder?",
+    "en": "Why Do My Mistakes Keep Coming Back?",
+    "fr": "Pourquoi mes erreurs reviennent-elles ?",
+    "es": "¿Por qué vuelven mis errores?",
+    "it": "Perché i miei errori ritornano?",
+    "pl": "Dlaczego moje błędy wracają?",
+    "tr": "Hatalarım neden geri geliyor?",
+    "uk": "Чому мої помилки повертаються?",
+    "ur": "میری غلطیاں بار بار کیوں آتی ہیں؟",
+    "ar": "لماذا تعود أخطائي؟"
+  }),
+  subtitle: text({
+    "de": "Wie Lauscher Verwechslungen gezielt wiederholt – und warum verteiltes Üben so gut wirkt",
+    "en": "How Lauscher brings back what you mix up – and why spaced practice works so well",
+    "fr": "Comment Lauscher fait revenir ce que tu confonds – et pourquoi la répétition espacée est si efficace",
+    "es": "Cómo Lauscher repite lo que confundes – y por qué la práctica espaciada funciona tan bien",
+    "it": "Come Lauscher ripropone ciò che confondi – e perché la ripetizione distanziata funziona così bene",
+    "pl": "Jak Lauscher powtarza to, co mylisz – i dlaczego rozłożona w czasie nauka działa tak dobrze",
+    "tr": "Lauscher karıştırdıklarını nasıl tekrar ettiriyor – ve aralıklı öğrenme neden bu kadar iyi işliyor",
+    "uk": "Як Lauscher повторює те, що ти плутаєш, – і чому розподілене в часі навчання так добре працює",
+    "ur": "Lauscher آپ کی الجھنوں کو کیسے دہراتا ہے – اور وقفے وقفے سے سیکھنا اتنا مؤثر کیوں ہے",
+    "ar": "كيف يكرّر Lauscher ما تخلط بينه – ولماذا ينجح التعلّم الموزّع على فترات بهذا الشكل"
+  }),
+  tag: text({
+    "de": "Lernen & Methode",
+    "en": "Learning & Method",
+    "fr": "Apprentissage & Méthode",
+    "es": "Aprendizaje y método",
+    "it": "Apprendimento e metodo",
+    "pl": "Nauka i metoda",
+    "tr": "Öğrenme ve yöntem",
+    "uk": "Навчання й метод",
+    "ur": "سیکھنا اور طریقہ",
+    "ar": "التعلّم والمنهج"
+  }),
+  render: articleBody(html({
+    de: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Lernen mit System</span>
+        <h2>Deine Fehler sind dein persönlicher Übungsplan</h2>
+        <p class="article-lead">
+          Vielleicht ist es dir schon aufgefallen: Hast du eben eine kleine Sexte für eine große gehalten, taucht genau diese kleine Sexte ein paar Aufgaben später wieder auf. Das ist kein Zufall. Lauscher merkt sich, was du verwechselst, und bringt es so lange zurück, bis es sitzt – ohne Punkte, ohne Anzeige, ganz nebenbei.
+        </p>
+
+        <h3>Was dabei im Hintergrund passiert</h3>
+        <ul class="article-steps-list">
+          <li><strong>Erst eine kurze Pause:</strong> Ein verwechseltes Element kommt nie sofort wieder, sondern frühestens 2–3 Aufgaben später. So musst du es wirklich wiedererkennen, statt dich nur an die letzte Antwort zu erinnern.</li>
+          <li><strong>Dann mit wachsendem Abstand:</strong> Nach dem ersten Treffer wartet es 5–8 Aufgaben, danach 8–11. Jeder Abstand ist etwas größer – genau so wandert Wissen ins Langzeitgedächtnis.</li>
+          <li><strong>Bis es wirklich sitzt:</strong> Erst nach 2 Treffern auf Anhieb gilt es als gelernt. Hast du es mehrmals verwechselt, braucht es 3.</li>
+          <li><strong>Auch die Gegenseite:</strong> Die Antwort, die du fälschlich gewählt hast, kommt ebenfalls einmal dran. Eine Verwechslung hat immer zwei Seiten – du übst beide.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>So kann das in einer Übungsrunde aussehen:</strong></div>
+          <div>Aufgabe 4: Die kleine Sexte hältst du für eine große. ✗</div>
+          <div>Aufgabe 7: Die kleine Sexte kommt wieder – diesmal richtig. ✓</div>
+          <div>Aufgabe 8: Zum Vergleich erklingt einmal die große Sexte.</div>
+          <div>Aufgabe 14: Noch einmal die kleine Sexte – wieder richtig. ✓ Gelernt!</div>
+        </div>
+
+        <h3>Über Tage hinweg: deine Schwächen-Gewichte</h3>
+        <p>
+          Das Gedächtnis für die laufende Übungsrunde gilt nur, solange die App geöffnet ist. Damit Schwieriges nach einem Neustart nicht einfach verschwindet, legt Lauscher zusätzlich kleine <strong>Schwächen-Gewichte</strong> an: Jeder Fehler erhöht das Gewicht eines Elements, jeder Treffer auf Anhieb senkt es. Bei der ganz normalen Zufallsauswahl werden schwierige Kandidaten dadurch bis zu viermal so oft gezogen.
+        </p>
+        <p>
+          Und weil Fortschritt echt ist, verblassen die Gewichte von selbst: Nach vier Tagen zählt ein alter Fehler nur noch halb so viel. Was du inzwischen kannst, rückt also automatisch wieder ins normale Mittelfeld.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Wo es wirkt</h5>
+            <p>In allen Übungen mit festen Antworten: Intervalle, Akkorde, Kadenz-Stufen, Modi, Solfège, Notenlesen, Taktarten und Frequenzbänder.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Wo bewusst nicht</h5>
+            <p>In Prüfungen bleibt alles fair zufällig, und im Nur-Hören-Modus wird nichts bewertet. Die Gewichte liegen nur lokal auf deinem Gerät und wandern mit, wenn du dein Profil sicherst.</p>
+          </div>
+        </div>
+
+        <h3>Warum das so gut funktioniert</h3>
+        <ul class="article-steps-list">
+          <li><strong>Verteiltes Wiederholen:</strong> Schon Hermann Ebbinghaus beschrieb im 19. Jahrhundert die Vergessenskurve. Seitdem bestätigt die Gedächtnisforschung immer wieder: Was wir mit wachsenden Pausen wiederholen, behalten wir viel länger als Gepauktes am Stück.</li>
+          <li><strong>Abrufen statt nur Anhören:</strong> Jede Wiederholung ist ein kleiner Test. Das aktive Erinnern festigt die Spur im Gedächtnis stärker als bloßes erneutes Zuhören.</li>
+          <li><strong>Kontrast schärft das Ohr:</strong> Ähnliche Klänge direkt gegeneinander zu hören, lehrt dein Ohr genau den Unterschied, auf den es ankommt.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Hör-Check: eine typische Verwechslung</h4>
+          <p>Kleine und große Sexte liegen nur einen Halbton auseinander. Hör beide nacheinander und achte auf die Farbe: weich und wehmütig – oder offen und strahlend?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Kleine Sexte</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Große Sexte</button>
+          </div>
+        </div>
+
+        <h3>So holst du das Meiste heraus</h3>
+        <ul class="article-steps-list">
+          <li><strong>Fehler nicht wegklicken:</strong> Nutze nach einer falschen Antwort die A/B-Vergleichsknöpfe und hör dir beide Klänge bewusst an.</li>
+          <li><strong>Lieber kurz und oft:</strong> Mehrere kurze Einheiten über die Woche verteilt passen perfekt zu den wachsenden Abständen.</li>
+          <li><strong>Hören statt raten:</strong> Ein ehrlicher Fehler hilft mehr als ein Glückstreffer – er zeigt genau, wo dein Ohr noch Futter braucht.</li>
+        </ul>
+      </div>
+    `,
+    en: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Learning with a System</span>
+        <h2>Your mistakes are your personal practice plan</h2>
+        <p class="article-lead">
+          Maybe you have noticed it already: you just mistook a minor sixth for a major sixth, and a few questions later that very minor sixth shows up again. That is no coincidence. Lauscher remembers what you confuse and keeps bringing it back until it sticks – no points, no counters, quietly in the background.
+        </p>
+
+        <h3>What happens behind the scenes</h3>
+        <ul class="article-steps-list">
+          <li><strong>First a short break:</strong> A confused item never returns right away, but 2–3 questions later at the earliest. That way you have to truly recognize it instead of just remembering your last answer.</li>
+          <li><strong>Then with growing gaps:</strong> After the first correct answer it waits 5–8 questions, then 8–11. Each gap is a little longer – exactly how knowledge moves into long-term memory.</li>
+          <li><strong>Until it really sticks:</strong> It only counts as learned after 2 correct first-try answers. If you mixed it up several times, it takes 3.</li>
+          <li><strong>The other side, too:</strong> The answer you picked by mistake also comes up once. Every mix-up has two sides – you practice both.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>What this can look like in one session:</strong></div>
+          <div>Question 4: You hear the minor sixth as a major sixth. ✗</div>
+          <div>Question 7: The minor sixth returns – correct this time. ✓</div>
+          <div>Question 8: For contrast, the major sixth plays once.</div>
+          <div>Question 14: The minor sixth once more – correct again. ✓ Learned!</div>
+        </div>
+
+        <h3>Across days: your weak-spot weights</h3>
+        <p>
+          The memory for the current session only lasts while the app is open. So that difficult items don’t simply vanish after a restart, Lauscher also keeps small <strong>weak-spot weights</strong>: every mistake raises an item’s weight, every correct first-try answer lowers it. In the normal random selection, difficult candidates are then picked up to four times as often.
+        </p>
+        <p>
+          And because progress is real, the weights fade on their own: after four days an old mistake only counts half as much. Whatever you have mastered in the meantime automatically moves back into the normal mix.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Where it works</h5>
+            <p>In every exercise with fixed answers: intervals, chords, cadence degrees, modes, solfège, note reading, time signatures and frequency bands.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Where it deliberately doesn’t</h5>
+            <p>Exams stay fairly random, and Listen-Only mode isn’t scored. The weights only live locally on your device and travel with your profile backup.</p>
+          </div>
+        </div>
+
+        <h3>Why this works so well</h3>
+        <ul class="article-steps-list">
+          <li><strong>Spaced repetition:</strong> Hermann Ebbinghaus described the forgetting curve back in the 19th century. Memory research has confirmed it again and again since: what we repeat with growing breaks stays with us far longer than what we cram in one go.</li>
+          <li><strong>Recall beats re-listening:</strong> Every repetition is a small test. Actively remembering strengthens the memory trace more than simply hearing something again.</li>
+          <li><strong>Contrast sharpens the ear:</strong> Hearing similar sounds right next to each other teaches your ear exactly the difference that matters.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Listening check: a typical mix-up</h4>
+          <p>Minor and major sixths are just one semitone apart. Listen to both in a row and focus on the color: soft and wistful – or open and bright?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Minor sixth</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Major sixth</button>
+          </div>
+        </div>
+
+        <h3>How to get the most out of it</h3>
+        <ul class="article-steps-list">
+          <li><strong>Don’t skip past mistakes:</strong> After a wrong answer, use the A/B comparison buttons and listen to both sounds on purpose.</li>
+          <li><strong>Short and often:</strong> Several short sessions spread over the week fit the growing gaps perfectly.</li>
+          <li><strong>Listen, don’t guess:</strong> An honest mistake helps more than a lucky hit – it shows exactly where your ear still needs food.</li>
+        </ul>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Apprendre avec méthode</span>
+        <h2>Tes erreurs sont ton programme d’entraînement personnel</h2>
+        <p class="article-lead">
+          Tu l’as peut-être déjà remarqué : tu viens de prendre une sixte mineure pour une sixte majeure, et quelques questions plus tard, cette même sixte mineure revient. Ce n’est pas un hasard. Lauscher retient ce que tu confonds et le fait revenir jusqu’à ce que ce soit acquis – sans points, sans compteur, discrètement en arrière-plan.
+        </p>
+
+        <h3>Ce qui se passe en coulisses</h3>
+        <ul class="article-steps-list">
+          <li><strong>D’abord une courte pause :</strong> Un élément confondu ne revient jamais tout de suite, mais au plus tôt 2 à 3 questions plus tard. Tu dois donc vraiment le reconnaître, au lieu de simplement te souvenir de ta dernière réponse.</li>
+          <li><strong>Puis avec des écarts croissants :</strong> Après la première bonne réponse, il attend 5 à 8 questions, puis 8 à 11. Chaque écart est un peu plus long – c’est exactement ainsi que le savoir passe dans la mémoire à long terme.</li>
+          <li><strong>Jusqu’à ce que ce soit vraiment acquis :</strong> Il n’est considéré comme appris qu’après 2 bonnes réponses du premier coup. Si tu l’as confondu plusieurs fois, il en faut 3.</li>
+          <li><strong>L’autre côté aussi :</strong> La réponse que tu as choisie par erreur revient elle aussi une fois. Une confusion a toujours deux côtés – tu travailles les deux.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Voici à quoi cela peut ressembler dans une séance :</strong></div>
+          <div>Question 4 : tu entends la sixte mineure comme une sixte majeure. ✗</div>
+          <div>Question 7 : la sixte mineure revient – juste cette fois. ✓</div>
+          <div>Question 8 : pour comparer, la sixte majeure retentit une fois.</div>
+          <div>Question 14 : encore la sixte mineure – de nouveau juste. ✓ Acquis !</div>
+        </div>
+
+        <h3>Sur plusieurs jours : tes poids de points faibles</h3>
+        <p>
+          La mémoire de la séance en cours ne dure que tant que l’application est ouverte. Pour que les éléments difficiles ne disparaissent pas après un redémarrage, Lauscher garde aussi de petits <strong>poids de points faibles</strong> : chaque erreur augmente le poids d’un élément, chaque bonne réponse du premier coup le diminue. Lors du tirage aléatoire normal, les éléments difficiles sont alors choisis jusqu’à quatre fois plus souvent.
+        </p>
+        <p>
+          Et comme les progrès sont réels, les poids s’estompent d’eux-mêmes : au bout de quatre jours, une ancienne erreur ne compte plus qu’à moitié. Ce que tu maîtrises entre-temps rejoint donc automatiquement le mélange normal.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Où cela agit</h5>
+            <p>Dans tous les exercices à réponses fixes : intervalles, accords, degrés de cadence, modes, solfège, lecture de notes, mesures et bandes de fréquences.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Où, volontairement, non</h5>
+            <p>Les examens restent équitablement aléatoires, et le mode Écoute seule n’est pas évalué. Les poids restent uniquement en local sur ton appareil et suivent ta sauvegarde de profil.</p>
+          </div>
+        </div>
+
+        <h3>Pourquoi cela fonctionne si bien</h3>
+        <ul class="article-steps-list">
+          <li><strong>Répétition espacée :</strong> Hermann Ebbinghaus décrivait déjà la courbe de l’oubli au XIXᵉ siècle. Depuis, la recherche sur la mémoire le confirme encore et encore : ce que l’on répète avec des pauses croissantes reste bien plus longtemps que ce que l’on bachote d’une traite.</li>
+          <li><strong>Se rappeler plutôt que réécouter :</strong> Chaque répétition est un petit test. Se souvenir activement renforce la trace en mémoire davantage qu’une simple nouvelle écoute.</li>
+          <li><strong>Le contraste affine l’oreille :</strong> Entendre des sons proches l’un après l’autre apprend à ton oreille exactement la différence qui compte.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : une confusion typique</h4>
+          <p>Les sixtes mineure et majeure ne sont séparées que d’un demi-ton. Écoute-les l’une après l’autre et concentre-toi sur la couleur : douce et mélancolique – ou ouverte et lumineuse ?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Sixte mineure</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Sixte majeure</button>
+          </div>
+        </div>
+
+        <h3>Comment en tirer le meilleur parti</h3>
+        <ul class="article-steps-list">
+          <li><strong>Ne zappe pas tes erreurs :</strong> Après une mauvaise réponse, utilise les boutons de comparaison A/B et écoute consciemment les deux sons.</li>
+          <li><strong>Court et souvent :</strong> Plusieurs courtes séances réparties sur la semaine correspondent parfaitement aux écarts croissants.</li>
+          <li><strong>Écouter plutôt que deviner :</strong> Une erreur honnête aide davantage qu’un coup de chance – elle montre exactement où ton oreille a encore besoin de matière.</li>
+        </ul>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Aprender con sistema</span>
+        <h2>Tus errores son tu plan de práctica personal</h2>
+        <p class="article-lead">
+          Quizá ya lo hayas notado: acabas de confundir una sexta menor con una mayor, y unas preguntas después esa misma sexta menor vuelve a aparecer. No es casualidad. Lauscher recuerda lo que confundes y lo trae de vuelta hasta que lo dominas – sin puntos, sin contadores, discretamente en segundo plano.
+        </p>
+
+        <h3>Qué ocurre entre bastidores</h3>
+        <ul class="article-steps-list">
+          <li><strong>Primero una pausa corta:</strong> Un elemento confundido nunca vuelve de inmediato, sino como pronto 2–3 preguntas después. Así tienes que reconocerlo de verdad, en lugar de recordar solo tu última respuesta.</li>
+          <li><strong>Luego con distancias crecientes:</strong> Tras el primer acierto espera 5–8 preguntas, después 8–11. Cada distancia es un poco mayor – justo así pasa el conocimiento a la memoria a largo plazo.</li>
+          <li><strong>Hasta que de verdad se asiente:</strong> Solo cuenta como aprendido tras 2 aciertos a la primera. Si lo confundiste varias veces, hacen falta 3.</li>
+          <li><strong>También la otra cara:</strong> La respuesta que elegiste por error también aparece una vez. Toda confusión tiene dos caras – practicas ambas.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Así puede verse en una sesión:</strong></div>
+          <div>Pregunta 4: oyes la sexta menor como sexta mayor. ✗</div>
+          <div>Pregunta 7: vuelve la sexta menor – esta vez bien. ✓</div>
+          <div>Pregunta 8: para comparar, suena una vez la sexta mayor.</div>
+          <div>Pregunta 14: otra vez la sexta menor – de nuevo bien. ✓ ¡Aprendida!</div>
+        </div>
+
+        <h3>A lo largo de los días: tus pesos de puntos débiles</h3>
+        <p>
+          La memoria de la sesión actual solo dura mientras la app está abierta. Para que lo difícil no desaparezca sin más tras un reinicio, Lauscher guarda además pequeños <strong>pesos de puntos débiles</strong>: cada error aumenta el peso de un elemento, cada acierto a la primera lo reduce. En la selección aleatoria normal, los candidatos difíciles se eligen así hasta cuatro veces más a menudo.
+        </p>
+        <p>
+          Y como el progreso es real, los pesos se desvanecen solos: a los cuatro días, un error antiguo solo cuenta la mitad. Lo que ya dominas vuelve automáticamente a la mezcla normal.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Dónde actúa</h5>
+            <p>En todos los ejercicios con respuestas fijas: intervalos, acordes, grados de cadencia, modos, solfeo, lectura de notas, compases y bandas de frecuencia.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Dónde no, a propósito</h5>
+            <p>Los exámenes siguen siendo justamente aleatorios, y el modo Solo escuchar no se evalúa. Los pesos se guardan solo en tu dispositivo y viajan con la copia de seguridad de tu perfil.</p>
+          </div>
+        </div>
+
+        <h3>Por qué funciona tan bien</h3>
+        <ul class="article-steps-list">
+          <li><strong>Repetición espaciada:</strong> Hermann Ebbinghaus ya describió la curva del olvido en el siglo XIX. Desde entonces, la investigación sobre la memoria lo confirma una y otra vez: lo que repetimos con pausas crecientes lo retenemos mucho más tiempo que lo que estudiamos de un tirón.</li>
+          <li><strong>Recordar en vez de volver a escuchar:</strong> Cada repetición es una pequeña prueba. Recordar activamente refuerza la huella en la memoria más que volver a oír algo.</li>
+          <li><strong>El contraste afina el oído:</strong> Escuchar sonidos parecidos uno junto al otro enseña a tu oído justo la diferencia que importa.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Prueba auditiva: una confusión típica</h4>
+          <p>La sexta menor y la mayor solo están a un semitono de distancia. Escucha ambas seguidas y fíjate en el color: ¿suave y nostálgico – o abierto y luminoso?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Sexta menor</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Sexta mayor</button>
+          </div>
+        </div>
+
+        <h3>Cómo sacarle el máximo partido</h3>
+        <ul class="article-steps-list">
+          <li><strong>No pases de largo tus errores:</strong> Tras una respuesta incorrecta, usa los botones de comparación A/B y escucha ambos sonidos con atención.</li>
+          <li><strong>Poco y a menudo:</strong> Varias sesiones cortas repartidas por la semana encajan perfectamente con las distancias crecientes.</li>
+          <li><strong>Escuchar en vez de adivinar:</strong> Un error honesto ayuda más que un acierto de suerte – muestra exactamente dónde tu oído aún necesita alimento.</li>
+        </ul>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Imparare con metodo</span>
+        <h2>I tuoi errori sono il tuo piano di studio personale</h2>
+        <p class="article-lead">
+          Forse l’hai già notato: hai appena scambiato una sesta minore per una maggiore, e qualche domanda dopo quella stessa sesta minore ricompare. Non è un caso. Lauscher ricorda ciò che confondi e lo ripropone finché non lo padroneggi – senza punti, senza contatori, discretamente in sottofondo.
+        </p>
+
+        <h3>Cosa succede dietro le quinte</h3>
+        <ul class="article-steps-list">
+          <li><strong>Prima una breve pausa:</strong> Un elemento confuso non torna mai subito, ma al più presto 2–3 domande dopo. Così devi riconoscerlo davvero, invece di ricordare soltanto la tua ultima risposta.</li>
+          <li><strong>Poi con intervalli crescenti:</strong> Dopo la prima risposta giusta aspetta 5–8 domande, poi 8–11. Ogni intervallo è un po’ più lungo – proprio così il sapere passa nella memoria a lungo termine.</li>
+          <li><strong>Finché non è davvero acquisito:</strong> Conta come imparato solo dopo 2 risposte giuste al primo colpo. Se l’hai confuso più volte, ne servono 3.</li>
+          <li><strong>Anche l’altro lato:</strong> Anche la risposta che hai scelto per errore torna una volta. Ogni confusione ha due lati – li eserciti entrambi.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Ecco come può apparire in una sessione:</strong></div>
+          <div>Domanda 4: senti la sesta minore come sesta maggiore. ✗</div>
+          <div>Domanda 7: la sesta minore ritorna – stavolta giusta. ✓</div>
+          <div>Domanda 8: per confronto suona una volta la sesta maggiore.</div>
+          <div>Domanda 14: ancora la sesta minore – di nuovo giusta. ✓ Imparata!</div>
+        </div>
+
+        <h3>Nel corso dei giorni: i tuoi pesi dei punti deboli</h3>
+        <p>
+          La memoria della sessione corrente dura solo finché l’app è aperta. Perché le cose difficili non spariscano dopo un riavvio, Lauscher conserva anche piccoli <strong>pesi dei punti deboli</strong>: ogni errore aumenta il peso di un elemento, ogni risposta giusta al primo colpo lo diminuisce. Nella normale scelta casuale, i candidati difficili vengono così estratti fino a quattro volte più spesso.
+        </p>
+        <p>
+          E poiché i progressi sono reali, i pesi si attenuano da soli: dopo quattro giorni un vecchio errore conta solo la metà. Ciò che nel frattempo padroneggi torna automaticamente nel mix normale.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Dove agisce</h5>
+            <p>In tutti gli esercizi con risposte fisse: intervalli, accordi, gradi di cadenza, modi, solfeggio, lettura delle note, tempi e bande di frequenza.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Dove, di proposito, no</h5>
+            <p>Gli esami restano equamente casuali e la modalità Solo ascolto non viene valutata. I pesi restano solo in locale sul tuo dispositivo e viaggiano con il backup del profilo.</p>
+          </div>
+        </div>
+
+        <h3>Perché funziona così bene</h3>
+        <ul class="article-steps-list">
+          <li><strong>Ripetizione distanziata:</strong> Hermann Ebbinghaus descrisse già nell’Ottocento la curva dell’oblio. Da allora la ricerca sulla memoria lo conferma più e più volte: ciò che ripetiamo con pause crescenti lo ricordiamo molto più a lungo di ciò che studiamo tutto d’un fiato.</li>
+          <li><strong>Richiamare invece di riascoltare:</strong> Ogni ripetizione è un piccolo test. Ricordare attivamente rafforza la traccia nella memoria più del semplice riascolto.</li>
+          <li><strong>Il contrasto affina l’orecchio:</strong> Ascoltare suoni simili uno accanto all’altro insegna al tuo orecchio proprio la differenza che conta.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Prova d’ascolto: una confusione tipica</h4>
+          <p>La sesta minore e quella maggiore distano solo un semitono. Ascoltale una dopo l’altra e concentrati sul colore: morbido e malinconico – o aperto e luminoso?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Sesta minore</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Sesta maggiore</button>
+          </div>
+        </div>
+
+        <h3>Come sfruttarlo al meglio</h3>
+        <ul class="article-steps-list">
+          <li><strong>Non saltare gli errori:</strong> Dopo una risposta sbagliata usa i pulsanti di confronto A/B e ascolta consapevolmente entrambi i suoni.</li>
+          <li><strong>Poco e spesso:</strong> Diverse sessioni brevi distribuite nella settimana si adattano perfettamente agli intervalli crescenti.</li>
+          <li><strong>Ascoltare invece di tirare a indovinare:</strong> Un errore onesto aiuta più di un colpo di fortuna – mostra esattamente dove il tuo orecchio ha ancora bisogno di nutrimento.</li>
+        </ul>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Nauka z systemem</span>
+        <h2>Twoje błędy to twój osobisty plan ćwiczeń</h2>
+        <p class="article-lead">
+          Może już to zauważyłeś: właśnie pomyliłeś sekstę małą z wielką, a kilka zadań później ta sama seksta mała pojawia się znowu. To nie przypadek. Lauscher zapamiętuje, co mylisz, i przywraca to tak długo, aż się utrwali – bez punktów, bez liczników, po cichu w tle.
+        </p>
+
+        <h3>Co dzieje się w tle</h3>
+        <ul class="article-steps-list">
+          <li><strong>Najpierw krótka przerwa:</strong> Pomylony element nigdy nie wraca od razu, lecz najwcześniej 2–3 zadania później. Dzięki temu musisz go naprawdę rozpoznać, a nie tylko przypomnieć sobie ostatnią odpowiedź.</li>
+          <li><strong>Potem w rosnących odstępach:</strong> Po pierwszej trafnej odpowiedzi czeka 5–8 zadań, potem 8–11. Każdy odstęp jest nieco dłuższy – dokładnie tak wiedza trafia do pamięci długotrwałej.</li>
+          <li><strong>Aż naprawdę się utrwali:</strong> Element uznaje się za opanowany dopiero po 2 trafieniach za pierwszym razem. Jeśli pomyliłeś go kilka razy, potrzeba 3.</li>
+          <li><strong>Także druga strona:</strong> Odpowiedź, którą wybrałeś przez pomyłkę, też pojawi się raz. Każda pomyłka ma dwie strony – ćwiczysz obie.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Tak może to wyglądać w jednej sesji:</strong></div>
+          <div>Zadanie 4: słyszysz sekstę małą jako wielką. ✗</div>
+          <div>Zadanie 7: seksta mała wraca – tym razem dobrze. ✓</div>
+          <div>Zadanie 8: dla porównania raz brzmi seksta wielka.</div>
+          <div>Zadanie 14: jeszcze raz seksta mała – znowu dobrze. ✓ Opanowane!</div>
+        </div>
+
+        <h3>Przez kolejne dni: twoje wagi słabych punktów</h3>
+        <p>
+          Pamięć bieżącej sesji działa tylko, dopóki aplikacja jest otwarta. Aby trudne elementy nie znikały po ponownym uruchomieniu, Lauscher prowadzi też małe <strong>wagi słabych punktów</strong>: każdy błąd zwiększa wagę elementu, każde trafienie za pierwszym razem ją zmniejsza. Przy zwykłym losowaniu trudne elementy są dzięki temu wybierane nawet cztery razy częściej.
+        </p>
+        <p>
+          A ponieważ postęp jest prawdziwy, wagi same słabną: po czterech dniach stary błąd liczy się już tylko w połowie. To, co w międzyczasie opanowałeś, automatycznie wraca do zwykłej puli.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Gdzie to działa</h5>
+            <p>We wszystkich ćwiczeniach ze stałymi odpowiedziami: interwały, akordy, stopnie kadencji, skale modalne, solmizacja, czytanie nut, metrum i pasma częstotliwości.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Gdzie celowo nie</h5>
+            <p>Egzaminy pozostają uczciwie losowe, a tryb Tylko słuchanie nie jest oceniany. Wagi są zapisywane tylko lokalnie na twoim urządzeniu i trafiają do kopii zapasowej profilu.</p>
+          </div>
+        </div>
+
+        <h3>Dlaczego to tak dobrze działa</h3>
+        <ul class="article-steps-list">
+          <li><strong>Powtórki rozłożone w czasie:</strong> Hermann Ebbinghaus opisał krzywą zapominania już w XIX wieku. Od tamtej pory badania nad pamięcią wciąż to potwierdzają: to, co powtarzamy w rosnących odstępach, pamiętamy znacznie dłużej niż to, czego uczymy się na jeden raz.</li>
+          <li><strong>Przypominanie zamiast ponownego słuchania:</strong> Każda powtórka to mały test. Aktywne przypominanie wzmacnia ślad w pamięci bardziej niż samo ponowne słuchanie.</li>
+          <li><strong>Kontrast wyostrza słuch:</strong> Słuchanie podobnych dźwięków tuż obok siebie uczy twoje ucho właśnie tej różnicy, która ma znaczenie.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: typowa pomyłka</h4>
+          <p>Seksta mała i wielka różnią się tylko o półton. Posłuchaj obu po kolei i zwróć uwagę na barwę: miękka i tęskna – czy otwarta i jasna?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Seksta mała</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Seksta wielka</button>
+          </div>
+        </div>
+
+        <h3>Jak wycisnąć z tego najwięcej</h3>
+        <ul class="article-steps-list">
+          <li><strong>Nie przeskakuj błędów:</strong> Po złej odpowiedzi użyj przycisków porównania A/B i świadomie posłuchaj obu dźwięków.</li>
+          <li><strong>Krótko i często:</strong> Kilka krótkich sesji rozłożonych na tydzień idealnie pasuje do rosnących odstępów.</li>
+          <li><strong>Słuchaj zamiast zgadywać:</strong> Uczciwy błąd pomaga bardziej niż szczęśliwe trafienie – pokazuje dokładnie, gdzie twoje ucho wciąż potrzebuje pożywki.</li>
+        </ul>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Sistemli öğrenme</span>
+        <h2>Hataların, kişisel çalışma planındır</h2>
+        <p class="article-lead">
+          Belki fark etmişsindir: küçük altılıyı büyük altılıyla karıştırdın ve birkaç soru sonra aynı küçük altılı yeniden karşına çıkıyor. Bu tesadüf değil. Lauscher neleri karıştırdığını aklında tutar ve oturana kadar geri getirir – puan yok, sayaç yok, sessizce arka planda.
+        </p>
+
+        <h3>Arka planda neler oluyor</h3>
+        <ul class="article-steps-list">
+          <li><strong>Önce kısa bir mola:</strong> Karıştırılan öğe hiçbir zaman hemen geri gelmez, en erken 2–3 soru sonra gelir. Böylece son cevabı hatırlamakla yetinmez, onu gerçekten tanımak zorunda kalırsın.</li>
+          <li><strong>Sonra giderek artan aralıklarla:</strong> İlk doğru cevaptan sonra 5–8 soru, ardından 8–11 soru bekler. Her aralık biraz daha uzundur – bilgi tam da böyle uzun süreli belleğe geçer.</li>
+          <li><strong>Gerçekten oturana kadar:</strong> Bir öğe ancak ilk denemede 2 kez doğru bilindiğinde tamam sayılır. Birkaç kez karıştırdıysan 3 kez gerekir.</li>
+          <li><strong>Diğer taraf da:</strong> Yanlışlıkla seçtiğin cevap da bir kez gelir. Her karıştırmanın iki tarafı vardır – ikisini de çalışırsın.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Bir oturumda şöyle görünebilir:</strong></div>
+          <div>Soru 4: Küçük altılıyı büyük altılı sanıyorsun. ✗</div>
+          <div>Soru 7: Küçük altılı geri geliyor – bu kez doğru. ✓</div>
+          <div>Soru 8: Karşılaştırma için bir kez büyük altılı çalıyor.</div>
+          <div>Soru 14: Küçük altılı bir kez daha – yine doğru. ✓ Oturdu!</div>
+        </div>
+
+        <h3>Günler boyunca: zayıf nokta ağırlıkların</h3>
+        <p>
+          Oturum belleği yalnızca uygulama açıkken çalışır. Zor öğelerin yeniden başlatmadan sonra kaybolmaması için Lauscher ayrıca küçük <strong>zayıf nokta ağırlıkları</strong> tutar: her hata bir öğenin ağırlığını artırır, ilk denemedeki her doğru cevap azaltır. Normal rastgele seçimde zor öğeler böylece dört kata kadar daha sık çıkar.
+        </p>
+        <p>
+          İlerleme gerçek olduğu için ağırlıklar kendiliğinden zayıflar: dört gün sonra eski bir hata yalnızca yarı değerindedir. Bu arada öğrendiklerin kendiliğinden normal havuza döner.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Nerede etkili</h5>
+            <p>Sabit cevap seçenekli tüm alıştırmalarda: aralıklar, akorlar, kadans dereceleri, modlar, solfej, nota okuma, ölçüler ve frekans bantları.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Bilerek nerede değil</h5>
+            <p>Sınavlar adil biçimde rastgele kalır, Yalnızca dinle modu değerlendirilmez. Ağırlıklar yalnızca cihazında yerel olarak saklanır ve profil yedeğine dahil edilir.</p>
+          </div>
+        </div>
+
+        <h3>Neden bu kadar iyi işliyor</h3>
+        <ul class="article-steps-list">
+          <li><strong>Aralıklı tekrar:</strong> Hermann Ebbinghaus unutma eğrisini daha 19. yüzyılda tanımladı. Bellek araştırmaları o zamandan beri bunu defalarca doğruluyor: giderek artan aralıklarla tekrarlanan şey, tek seferde çalışılandan çok daha uzun süre akılda kalır.</li>
+          <li><strong>Yeniden dinlemek yerine hatırlamak:</strong> Her tekrar küçük bir sınavdır. Aktif olarak hatırlamak, bellekteki izi yalnızca yeniden dinlemekten daha çok güçlendirir.</li>
+          <li><strong>Karşıtlık kulağı keskinleştirir:</strong> Benzer sesleri yan yana duymak, kulağına tam da önemli olan farkı öğretir.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: klasik bir karıştırma</h4>
+          <p>Küçük ve büyük altılı arasında yalnızca yarım ses fark vardır. İkisini art arda dinle ve renge dikkat et: yumuşak ve özlemli mi – yoksa açık ve parlak mı?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Küçük altılı</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Büyük altılı</button>
+          </div>
+        </div>
+
+        <h3>En iyi nasıl yararlanırsın</h3>
+        <ul class="article-steps-list">
+          <li><strong>Hataları geçiştirme:</strong> Yanlış cevaptan sonra A/B karşılaştırma düğmelerini kullan ve iki sesi bilinçli olarak dinle.</li>
+          <li><strong>Kısa ve sık:</strong> Haftaya yayılmış birkaç kısa oturum, artan aralıklara mükemmel uyar.</li>
+          <li><strong>Tahmin etme, dinle:</strong> Dürüst bir hata, şanslı bir tahminden daha çok işe yarar – kulağının hâlâ nerede beslenmeye ihtiyacı olduğunu tam olarak gösterir.</li>
+        </ul>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Навчання з системою</span>
+        <h2>Твої помилки – це твій особистий план занять</h2>
+        <p class="article-lead">
+          Можливо, ти вже помітив: щойно ти сплутав малу сексту з великою, а через кілька завдань та сама мала секста з’являється знову. Це не випадковість. Lauscher запам’ятовує, що ти плутаєш, і повертає це, доки воно не закріпиться, – без балів, без лічильників, тихо у фоні.
+        </p>
+
+        <h3>Що відбувається у фоні</h3>
+        <ul class="article-steps-list">
+          <li><strong>Спершу коротка пауза:</strong> Сплутаний елемент ніколи не повертається одразу, а щонайменше через 2–3 завдання. Так тобі доводиться справді його впізнати, а не просто пригадати останню відповідь.</li>
+          <li><strong>Потім із дедалі більшими інтервалами:</strong> Після першої правильної відповіді минає 5–8 завдань, потім 8–11. Кожен проміжок трохи довший – саме так знання переходить у довготривалу пам’ять.</li>
+          <li><strong>Доки справді не закріпиться:</strong> Елемент вважається засвоєним лише після 2 влучань з першої спроби. Якщо ти плутав його кілька разів, потрібно 3.</li>
+          <li><strong>І з іншого боку:</strong> Відповідь, яку ти обрав помилково, теж з’явиться один раз. Кожна плутанина має дві сторони – ти тренуєш обидві.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>Так це може виглядати за одне заняття:</strong></div>
+          <div>Завдання 4: ти чуєш малу сексту як велику. ✗</div>
+          <div>Завдання 7: мала секста повертається – цього разу правильно. ✓</div>
+          <div>Завдання 8: для порівняння один раз звучить велика секста.</div>
+          <div>Завдання 14: ще раз мала секста – знову правильно. ✓ Засвоєно!</div>
+        </div>
+
+        <h3>Протягом днів: твої ваги слабких місць</h3>
+        <p>
+          Пам’ять заняття працює лише, поки застосунок відкритий. Щоб складні елементи не губилися після перезапуску, Lauscher також веде невеликі <strong>ваги слабких місць</strong>: кожна помилка збільшує вагу елемента, кожне влучання з першої спроби зменшує її. Під час звичайного випадкового вибору складні елементи таким чином випадають аж учетверо частіше.
+        </p>
+        <p>
+          А оскільки прогрес справжній, ваги слабшають самі: через чотири дні стара помилка важить лише наполовину. Те, що ти тим часом засвоїв, саме повертається до звичайного набору.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Де це діє</h5>
+            <p>У всіх вправах із фіксованими варіантами відповіді: інтервали, акорди, ступені каденцій, лади, сольфеджіо, читання нот, розміри й частотні смуги.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Де свідомо ні</h5>
+            <p>Іспити залишаються чесно випадковими, а режим «Лише слухати» не оцінюється. Ваги зберігаються лише локально на твоєму пристрої і входять до резервної копії профілю.</p>
+          </div>
+        </div>
+
+        <h3>Чому це так добре працює</h3>
+        <ul class="article-steps-list">
+          <li><strong>Інтервальне повторення:</strong> Герман Еббінгауз описав криву забування ще в XIX столітті. Відтоді дослідження пам’яті знову й знову це підтверджують: те, що повторюєш із дедалі більшими проміжками, пам’ятаєш набагато довше, ніж вивчене за один раз.</li>
+          <li><strong>Пригадувати замість переслуховувати:</strong> Кожне повторення – маленький тест. Активне пригадування зміцнює слід у пам’яті сильніше, ніж просте переслуховування.</li>
+          <li><strong>Контраст загострює слух:</strong> Схожі звуки, почуті поруч, навчають твоє вухо саме тієї різниці, яка має значення.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>Тест на слух: класична плутанина</h4>
+          <p>Мала й велика секста відрізняються лише на півтон. Прослухай обидві поспіль і зверни увагу на забарвлення: м’яке й тужливе – чи відкрите й світле?</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ Мала секста</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ Велика секста</button>
+          </div>
+        </div>
+
+        <h3>Як отримати з цього максимум</h3>
+        <ul class="article-steps-list">
+          <li><strong>Не проскакуй помилки:</strong> Після неправильної відповіді скористайся кнопками порівняння A/B і свідомо прослухай обидва звуки.</li>
+          <li><strong>Коротко й часто:</strong> Кілька коротких занять, розподілених на тиждень, ідеально пасують до зростаючих інтервалів.</li>
+          <li><strong>Слухай, а не вгадуй:</strong> Чесна помилка допомагає більше, ніж щасливе влучання, – вона точно показує, де твоєму вуху ще потрібна практика.</li>
+        </ul>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">منظم سیکھنا</span>
+        <h2>آپ کی غلطیاں آپ کا ذاتی مشق کا منصوبہ ہیں</h2>
+        <p class="article-lead">
+          شاید آپ نے دیکھا ہو: آپ نے ابھی چھوٹے سکستھ کو بڑا سمجھا، اور چند سوالوں بعد وہی چھوٹا سکستھ پھر سامنے آ جاتا ہے۔ یہ اتفاق نہیں۔ Lauscher یاد رکھتا ہے کہ آپ کیا الجھاتے ہیں اور اسے تب تک واپس لاتا ہے جب تک وہ پکا نہ ہو جائے – نہ پوائنٹس، نہ گنتی، خاموشی سے پس منظر میں۔
+        </p>
+
+        <h3>پس منظر میں کیا ہوتا ہے</h3>
+        <ul class="article-steps-list">
+          <li><strong>پہلے مختصر وقفہ:</strong> الجھی ہوئی چیز کبھی فوراً واپس نہیں آتی، بلکہ کم از کم 2–3 سوالوں بعد۔ یوں آپ کو اسے واقعی پہچاننا پڑتا ہے، صرف پچھلا جواب یاد کرنا کافی نہیں ہوتا۔</li>
+          <li><strong>پھر بڑھتے ہوئے وقفوں سے:</strong> پہلے درست جواب کے بعد 5–8 سوال، پھر 8–11 سوال انتظار ہوتا ہے۔ ہر وقفہ تھوڑا لمبا ہوتا ہے – علم بالکل اسی طرح طویل مدتی یادداشت میں جاتا ہے۔</li>
+          <li><strong>جب تک واقعی پکا نہ ہو:</strong> کوئی چیز تبھی مکمل سمجھی جاتی ہے جب وہ پہلی کوشش میں 2 بار درست ہو۔ اگر آپ نے اسے کئی بار الجھایا ہو تو 3 بار۔</li>
+          <li><strong>دوسرا پہلو بھی:</strong> جو جواب آپ نے غلطی سے چنا تھا، وہ بھی ایک بار آتا ہے۔ ہر الجھن کے دو پہلو ہوتے ہیں – آپ دونوں کی مشق کرتے ہیں۔</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>ایک نشست میں یہ کچھ یوں ہو سکتا ہے:</strong></div>
+          <div>سوال 4: آپ چھوٹے سکستھ کو بڑا سکستھ سنتے ہیں۔ ✗</div>
+          <div>سوال 7: چھوٹا سکستھ واپس آتا ہے – اس بار درست۔ ✓</div>
+          <div>سوال 8: موازنے کے لیے ایک بار بڑا سکستھ بجتا ہے۔</div>
+          <div>سوال 14: ایک بار پھر چھوٹا سکستھ – پھر درست۔ ✓ پکا ہو گیا!</div>
+        </div>
+
+        <h3>دنوں کے دوران: آپ کی کمزوری کے وزن</h3>
+        <p>
+          نشست کی یادداشت صرف تب تک کام کرتی ہے جب تک ایپ کھلی ہو۔ تاکہ مشکل چیزیں دوبارہ شروع کرنے کے بعد گم نہ ہوں، Lauscher چھوٹے چھوٹے <strong>کمزوری کے وزن</strong> بھی رکھتا ہے: ہر غلطی کسی چیز کا وزن بڑھاتی ہے، پہلی کوشش میں ہر درست جواب اسے کم کرتا ہے۔ عام بے ترتیب انتخاب میں مشکل چیزیں یوں چار گنا تک زیادہ آتی ہیں۔
+        </p>
+        <p>
+          اور چونکہ ترقی حقیقی ہوتی ہے، وزن خود بخود کم ہوتے جاتے ہیں: چار دن بعد پرانی غلطی صرف آدھی گنی جاتی ہے۔ جو آپ نے اس دوران سیکھ لیا، وہ خود عام ذخیرے میں لوٹ جاتا ہے۔
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>یہ کہاں کام کرتا ہے</h5>
+            <p>مقررہ جوابات والی تمام مشقوں میں: وقفے، کورڈز، کیڈنس کے درجے، موڈز، سولفیج، نوٹ پڑھنا، تال کے پیمانے اور فریکوئنسی بینڈ۔</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>جان بوجھ کر کہاں نہیں</h5>
+            <p>امتحان منصفانہ طور پر بے ترتیب رہتے ہیں، اور صرف سننے کا موڈ جانچا نہیں جاتا۔ وزن صرف آپ کے آلے پر مقامی طور پر محفوظ ہوتے ہیں اور پروفائل بیک اپ میں شامل ہوتے ہیں۔</p>
+          </div>
+        </div>
+
+        <h3>یہ اتنا اچھا کیوں کام کرتا ہے</h3>
+        <ul class="article-steps-list">
+          <li><strong>وقفے وقفے سے دہرانا:</strong> ہرمن ایبنگ ہاؤس نے انیسویں صدی میں ہی بھولنے کا خم بیان کیا تھا۔ تب سے یادداشت کی تحقیق بار بار اس کی تصدیق کرتی ہے: جو چیز بڑھتے وقفوں سے دہرائی جائے، وہ ایک ہی بار میں رٹی گئی چیز سے کہیں زیادہ دیر یاد رہتی ہے۔</li>
+          <li><strong>دوبارہ سننے کے بجائے یاد کرنا:</strong> ہر دہرائی ایک چھوٹا سا امتحان ہے۔ فعال طور پر یاد کرنا یادداشت کے نشان کو محض دوبارہ سننے سے زیادہ مضبوط کرتا ہے۔</li>
+          <li><strong>تضاد کان کو تیز کرتا ہے:</strong> ملتی جلتی آوازیں ساتھ ساتھ سننے سے آپ کا کان وہی فرق سیکھتا ہے جو اہم ہے۔</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>سننے کا امتحان: ایک عام الجھن</h4>
+          <p>چھوٹا اور بڑا سکستھ صرف آدھے سُر کا فرق رکھتے ہیں۔ دونوں کو یکے بعد دیگرے سنیں اور رنگ پر دھیان دیں: نرم اور اداس – یا کھلا اور روشن؟</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ چھوٹا سکستھ</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ بڑا سکستھ</button>
+          </div>
+        </div>
+
+        <h3>اس سے زیادہ سے زیادہ فائدہ کیسے اٹھائیں</h3>
+        <ul class="article-steps-list">
+          <li><strong>غلطیوں کو نظر انداز نہ کریں:</strong> غلط جواب کے بعد A/B موازنے کے بٹن استعمال کریں اور دونوں آوازیں دھیان سے سنیں۔</li>
+          <li><strong>مختصر اور بار بار:</strong> ہفتے بھر میں پھیلی چند مختصر نشستیں بڑھتے وقفوں کے ساتھ بالکل موزوں ہیں۔</li>
+          <li><strong>اندازے کے بجائے سنیں:</strong> ایک ایماندار غلطی خوش قسمت اندازے سے زیادہ مدد کرتی ہے – یہ ٹھیک ٹھیک دکھاتی ہے کہ آپ کے کان کو ابھی کہاں مشق کی ضرورت ہے۔</li>
+        </ul>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">تعلّم منظّم</span>
+        <h2>أخطاؤك هي خطة تمرينك الشخصية</h2>
+        <p class="article-lead">
+          ربما لاحظت ذلك: خلطتَ للتوّ بين السادسة الصغيرة والكبيرة، وبعد بضع مهام تظهر السادسة الصغيرة نفسها من جديد. هذا ليس صدفة. يتذكّر Lauscher ما تخلط بينه ويعيده حتى يترسّخ – بلا نقاط ولا عدّادات، بهدوء في الخلفية.
+        </p>
+
+        <h3>ما الذي يحدث في الخلفية</h3>
+        <ul class="article-steps-list">
+          <li><strong>أولاً استراحة قصيرة:</strong> لا يعود العنصر الذي خلطتَ فيه فوراً أبداً، بل بعد 2–3 مهام على الأقل. هكذا عليك أن تتعرّف عليه فعلاً، لا أن تتذكّر الإجابة الأخيرة فحسب.</li>
+          <li><strong>ثم بفواصل متزايدة:</strong> بعد أول إجابة صحيحة ينتظر 5–8 مهام، ثم 8–11. كل فاصل أطول قليلاً – وهكذا بالضبط تنتقل المعرفة إلى الذاكرة طويلة المدى.</li>
+          <li><strong>حتى يترسّخ فعلاً:</strong> لا يُعدّ العنصر متقناً إلا بعد إصابتين من المحاولة الأولى. وإن خلطتَ فيه عدة مرات، فثلاث إصابات.</li>
+          <li><strong>والجانب الآخر أيضاً:</strong> الإجابة التي اخترتها خطأً تظهر مرة واحدة أيضاً. لكل خلط جانبان – وأنت تتمرّن على كليهما.</li>
+        </ul>
+
+        <div class="k-meta-box">
+          <div><strong>هكذا قد يبدو الأمر في جلسة واحدة:</strong></div>
+          <div>المهمة 4: تسمع السادسة الصغيرة على أنها كبيرة. ✗</div>
+          <div>المهمة 7: تعود السادسة الصغيرة – وهذه المرة صحيح. ✓</div>
+          <div>المهمة 8: للمقارنة تُعزف السادسة الكبيرة مرة واحدة.</div>
+          <div>المهمة 14: السادسة الصغيرة مرة أخرى – صحيح مجدداً. ✓ ترسّخت!</div>
+        </div>
+
+        <h3>عبر الأيام: أوزان نقاط ضعفك</h3>
+        <p>
+          ذاكرة الجلسة تعمل فقط ما دام التطبيق مفتوحاً. ولكي لا تضيع العناصر الصعبة بعد إعادة التشغيل، يحتفظ Lauscher أيضاً بـ<strong>أوزان صغيرة لنقاط الضعف</strong>: كل خطأ يزيد وزن العنصر، وكل إصابة من المحاولة الأولى تقلّله. وفي الاختيار العشوائي العادي تظهر العناصر الصعبة بذلك حتى أربع مرات أكثر.
+        </p>
+        <p>
+          ولأن التقدّم حقيقي، تضعف الأوزان من تلقاء نفسها: بعد أربعة أيام لا يُحسب الخطأ القديم إلا بنصف قيمته. وما أتقنته في الأثناء يعود تلقائياً إلى المجموعة العادية.
+        </p>
+
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>أين يعمل ذلك</h5>
+            <p>في جميع التمارين ذات الإجابات الثابتة: المسافات، والأكوردات، ودرجات القفلات، والمقامات الكنسية (الأنماط)، والصولفيج، وقراءة النوتة، والموازين، ونطاقات التردد.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>أين لا يعمل عن قصد</h5>
+            <p>تبقى الاختبارات عشوائية بإنصاف، ولا يُقيَّم وضع الاستماع فقط. تُحفظ الأوزان محلياً على جهازك فقط وتدخل في النسخة الاحتياطية للملف الشخصي.</p>
+          </div>
+        </div>
+
+        <h3>لماذا ينجح ذلك بهذا الشكل</h3>
+        <ul class="article-steps-list">
+          <li><strong>التكرار المتباعد:</strong> وصف هيرمان إبنغهاوس منحنى النسيان منذ القرن التاسع عشر. ومنذ ذلك الحين تؤكّد أبحاث الذاكرة ذلك مراراً: ما تكرّره بفواصل متزايدة تتذكّره أطول بكثير مما تحفظه دفعة واحدة.</li>
+          <li><strong>الاستدعاء بدل إعادة الاستماع:</strong> كل تكرار اختبار صغير. الاستدعاء النشط يقوّي أثر الذاكرة أكثر من مجرد إعادة الاستماع.</li>
+          <li><strong>التباين يشحذ الأذن:</strong> سماع أصوات متشابهة جنباً إلى جنب يعلّم أذنك بالضبط الفرق الذي يهمّ.</li>
+        </ul>
+
+        <div class="article-highlight-box">
+          <h4>اختبار سمعي: خلط شائع</h4>
+          <p>الفرق بين السادسة الصغيرة والكبيرة نصف درجة فقط. استمع إليهما متتاليتين وانتبه إلى اللون: ناعم وحنين – أم منفتح ومشرق؟</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-int-asc="8">▶ السادسة الصغيرة</button>
+            <button class="btn-tool" data-play-int-asc="9">▶ السادسة الكبيرة</button>
+          </div>
+        </div>
+
+        <h3>كيف تستفيد من ذلك إلى أقصى حد</h3>
+        <ul class="article-steps-list">
+          <li><strong>لا تتجاوز الأخطاء:</strong> بعد إجابة خاطئة استخدم أزرار المقارنة A/B واستمع إلى الصوتين بوعي.</li>
+          <li><strong>قصير ومتكرّر:</strong> بضع جلسات قصيرة موزّعة على الأسبوع تناسب الفواصل المتزايدة تماماً.</li>
+          <li><strong>استمع بدل أن تخمّن:</strong> الخطأ الصادق يفيد أكثر من التخمين المحظوظ – فهو يبيّن بدقة أين ما زالت أذنك تحتاج إلى تمرين.</li>
+        </ul>
+      </div>
+    `
+  }))
+});

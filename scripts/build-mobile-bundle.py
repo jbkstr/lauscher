@@ -100,6 +100,11 @@ def build(root: Path) -> str:
     html = SCRIPT_RE.sub(inline_script, html)
     html = LAZY_SCRIPT_RE.sub(inline_script, html)
 
+    # Auch die acht im Web nachgeladenen Pakete müssen offline genau einmal verfügbar sein.
+    knowledge = [src for src in inlined if src.startswith("knowledge/dist/")]
+    expected = [p.relative_to(root).as_posix() for p in (root / "knowledge/dist").glob("knowledge-*.js")]
+    if sorted(knowledge) != sorted(expected) or re.search(r'<script\b[^>]*\bdata-lazy-lang=', html):
+        sys.exit("Fehler: Wissenspakete im Mobile-Bundle unvollständig oder doppelt.")
     if not inlined:
         sys.exit("Fehler: In index.html wurden keine Stylesheets oder Skripte zum Einbetten gefunden.")
     return html

@@ -30,7 +30,7 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    - Formulierung für Nutzer, nicht für Entwickler (siehe frühere Abschnitte als Vorbild).
 4. **Release-Schalter & Übersetzungen prüfen**
    - `LAUSCHER_LEGAL_DRAFT` in [legal.js](legal.js): den Nutzer fragen, ob es `true` bleiben soll.
-   - `python3 scripts/i18n-batch.py status` ausführen: Falls noch Übersetzungen in den 8 Zielsprachen (`fr`…`ar`) fehlen, **den Nutzer fragen**, ob sie jetzt per `scripts/i18n-batch.py` (idealerweise über ein Flash-Modell) ergänzt werden sollen. Für ein Release müssen alle 10 Sprachen komplett sein (`check-project.py --strict` blockiert Lücken).
+   - `python3 scripts/i18n-batch.py status` und `python3 scripts/knowledge-batch.py status` ausführen: Falls noch Übersetzungen in den 8 Zielsprachen (`fr`…`ar`) fehlen, **den Nutzer fragen**, ob sie jetzt per `scripts/i18n-batch.py` bzw. `scripts/knowledge-batch.py` (idealerweise über ein Flash-Modell) ergänzt werden sollen. Für ein Release müssen alle 10 Sprachen komplett sein (`check-project.py --strict` blockiert Lücken).
 5. **Version hochzählen** (nur per Skript, nie von Hand in `version.js`):
    ```bash
    python3 scripts/bump-version.py --name 0.20.0-beta
@@ -43,7 +43,7 @@ Zwischen Teil A und Teil C **anhalten** und auf die Rückmeldung des Nutzers war
    ./scripts/sync-android.sh --no-open --skip-build
    ```
    `samples.sh pull` **ohne** `--if-missing`, sonst landen veraltete Klänge in der APK.
-   `finish.py --tier=deep --force` baut `i18n/dist/*`, `sw.js` und `lauscher-mobile.html` und führt `check-project.py --strict --tier=deep` aus (~20 s Tests inkl. Tiefen-Fuzzing, Suite-Unabhängigkeit, Zeitzonen-Matrix und Tuner-Sweeps).
+   `finish.py --tier=deep --force` baut `i18n/dist/*`, `knowledge/dist/*`, `sw.js` und `lauscher-mobile.html` und führt `check-project.py --strict --tier=deep` aus (~20 s Tests inkl. Tiefen-Fuzzing, Suite-Unabhängigkeit, Zeitzonen-Matrix und Tuner-Sweeps).
    Schlägt der Projekt-Check fehl: anhalten, Fehler beheben oder dem Nutzer melden. Kein Release mit roten Checks.
    **Audio geändert?** `python3 scripts/test-scope.py` nennt im Abschnitt „Nur vor Release“ die seit dem letzten Tag geänderten Audio-Dateien (`audio.js`, Tuner, Mikrofon, Samples …). Dann zusätzlich `python3 scripts/audio-audit.py --check` (braucht Chrome) und Auffälligkeiten dem Nutzer melden.
 7. **Release-Commit** (nur geänderte Repo-Dateien, nie Samples, APKs, `lauscher-mobile.html` oder `docs/`):

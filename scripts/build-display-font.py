@@ -58,7 +58,7 @@ TARGET_LINE_GAP = 0
 def collect_codebase_unicodes(repo_root):
     patterns = [
         "index.html", "css/*.css", "app.js", "audio.js", "i18n.js",
-        "legal.js", "knowledge.js", "knowledge-*.js", "js/*.js", "i18n/*.js",
+        "legal.js", "knowledge.js", "knowledge/dist/knowledge-*.js", "js/*.js", "i18n/*.js",
     ]
     cps = set()
     for pat in patterns:

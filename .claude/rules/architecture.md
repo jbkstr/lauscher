@@ -6,7 +6,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 
 - [audio.js](../../audio.js): WebAudio-Engine (`AudioEngine`, Sampler, Synth-Rückfall, Hall, Limiter), lädt Samples aus `window.EARLAB_SAMPLE_PACKS`.
 - [i18n.js](../../i18n.js) + `i18n/*.js` → `i18n/dist/lang-*.js`: Übersetzungs-Engine (`tr`, `tf`) und Quellen.
-- [knowledge.js](../../knowledge.js) + `knowledge-xx.js`: Wissensartikel, Theorie-Tools & Kategorie-Hilfen.
+- [knowledge.js](../../knowledge.js) enthält die gemeinsamen Renderer und den Sprachlader. [knowledge/](../../knowledge/) enthält die thematischen Quellen. [scripts/build-knowledge.py](../../scripts/build-knowledge.py) erzeugt daraus `knowledge/dist/knowledge-*.js` (committet, nie von Hand bearbeiten). Die Runtime lädt vor DE und EN, die acht weiteren Pakete folgen bei Bedarf. Alle registrieren sich über `registerKnowledgeBundle`. Details zum [Quellformat und Batch](i18n.md#wissensquellen).
 - [version.js](../../version.js): Version & Build-Nummer. [legal.js](../../legal.js): Rechtstexte (`LAUSCHER_LEGAL_DOCS`, DE maßgeblich + EN; angezeigt in `#aboutLegalPane`, `privacy.html`, `terms.html`, `licenses.html`).
 - [css/](../../css/) enthält die Stylesheets in der Ladereihenfolge aus [index.html](../../index.html). [CODEBASE_MAP.md](../../CODEBASE_MAP.md) nennt die Sektionen je Datei. Themes nutzen CSS-Variablen, `data-theme`/`data-appearance`/`data-lang` und `dir="rtl"` für RTL.
 - [app.js](../../app.js): Einstieg (`DOMContentLoaded`-Init, Audio-Unlock, PWA-Registrierung & -Update).

@@ -1,0 +1,1295 @@
+// Lauscher • Wissen – references/vocals
+"use strict";
+
+registerRenderers("vocals", {
+  de: function() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Menschliche Stimme</span>
+        <span class="k-ratio-chip">Das erste Instrument</span>
+      </div>
+      <h4>Wie funktioniert die menschliche Stimme?</h4>
+      <p>Die Stimme vereint drei mechanisch-akustische Systeme in einem einzigen Körper. Anders als bei einer Gitarre oder Flöte ist das „Gehäuse“ flexibel: Wir können innerhalb von Millisekunden Tonhöhe, Lautstärke, Obertongehalt und Sprachlaute (Vokale und Konsonanten) gleichzeitig verändern.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Der Motor (Atmung &amp; Stütze)</strong>
+          Beim Einatmen senkt sich das <em>Zwerchfell</em> kuppelabwärts und schafft Raum in der Lunge. Beim Singen steuern Bauch- und Zwischenrippenmuskulatur dosiert den <em>subglottalen Luftdruck</em> („Atemstütze“), statt den Hals zuzuschnüren.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Der Tonerzeuger (Kehlkopf &amp; Glottis)</strong>
+          Im Kehlkopf spannen sich die zwei <em>Stimmlippen</em>. Der Luftdruck von unten drückt sie auf, ihre Spannkraft und der <em>Bernoulli-Effekt</em> schließen sie wieder (100–1000× pro Sekunde). Dabei entsteht ein obertonreiches Rohsignal.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Der Resonator (Vokaltrakt &amp; Formanten)</strong>
+          Rachen, Mund- und Nasenraum filtern dieses Rohsignal. Durch Zunge, Kiefer, Lippen und Gaumensegel verschieben wir <em>Formanten</em> (Resonanzgipfel): So unterscheiden wir ein dunkles „U“ von einem hellen „I“.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Der Sängerformant (~3.000 Hz)</strong>
+          Durch Weitung des tiefen Rachens bündeln geschulte klassische Stimmen Energie um 2,8–3,2 kHz. Da ein Orchester in diesem Frequenzband leiser wird, durchdringt eine Solo-Opernstimme 80 Instrumente völlig unverstärkt!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Vokalklang als Akkord hören</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Register &amp; Techniken</span>
+        <span class="k-ratio-chip">Klangfarben</span>
+      </div>
+      <h4>Stimmregister &amp; Gesangstechniken</h4>
+      <p>Je nachdem, welche Muskeln die Stimmlippen wie stark spannen und ob ihre ganze Muskelmasse oder nur die feinen Schleimhautränder schwingen, verändert sich der Stimmcharakter grundlegend:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Bruststimme (Modalregister, M1)</strong>
+          Die gesamte Stimmlippenmasse schwingt voll mit. Resultat: warmer, geerdeter, obertonreicher Klang – unsere normale Sprechstimme und die Kraftbasis in tiefen und mittleren Lagen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kopfstimme &amp; Falsett (M2)</strong>
+          Die Stimmlippen werden langgezogen und dünner; vor allem die feinen Randkanten schwingen. Klingt leichter, schwebender und flötenähnlicher (bei Männern abgesetzt als <em>Falsett</em>, bei Frauen nahtlos als lyrische Kopfstimme).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mischstimme (Mix / Voix mixte)</strong>
+          Überbrückt das <em>Passaggio</em> (Bruchstelle zwischen Brust- und Kopfregister). Durch balancierte Muskelspannung klingt der Übergang durchgängig stabil ohne plötzliches Kippen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (Pop, Musical, Gospel)</strong>
+          Verlängerte Bruststimm-Dominanz in die höhere Lage hinein mit starker Rumpfstütze und angepassten Vokalen – laut, direkt und voller Präsenz – meist bis etwa d²–f² (Frauen) bzw. a¹–c² (Männer).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          Natürliche, periodische Frequenz- und Lautstärkeschwankung von etwa 5–7 Hz bei entspannter Kehle. Verleiht langen Tönen Wärme und lässt eine Stimme im Ensemble leichter heraushören.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; Obertongesang</strong>
+          <em>Scat</em> (Jazz) imitiert Bläser-Soli über rhythmische Silben („Shoo-be-doo“). Beim <em>Obertongesang</em> formt der Mundraum so spitze Resonanzen über einem tiefen Grundton, dass Obertöne als zweite Pfeif-Melodie hörbar werden!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Chorsatz (SATB)</span>
+        <span class="k-ratio-chip">Stimmfächer &amp; Aufbau</span>
+      </div>
+      <h4>Wie ein Chor aufgeteilt ist: SATB &amp; Stimmlagen</h4>
+      <p>Der Standard für gemischte Chöre weltweit heißt <strong>SATB</strong> – benannt nach den vier Hauptstimmen von oben nach unten. In größeren Chören werden jede dieser vier Gruppen oft nochmals in I (höher/heller) und II (tiefer/dunkler) aufgeteilt (achtstimmig: <em>SSAATTBB</em>).</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sopran (S) • Umfang ca. c¹–c³</strong>
+          Die höchste Frauen- oder Knabenstimme. Trägt meist die Hauptmelodie, führt Oberstimmen und sorgt für Strahlkraft und Glanz im Akkord.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • Umfang ca. f–e²</strong>
+          Die tiefe Frauenstimme (oder tiefe Knaben-/Countertenor-Lage). Liefert das harmonische Herz (Terzen, Septimen, reibungsvolle Vorhalte) und dichtet den Klang unter dem Sopran ab.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • Umfang ca. c–a¹</strong>
+          Die hohe Männerstimme (klingt eine Oktave tiefer als oft im Violinschlüssel notiert!). Verbindet Männer- und Frauenregister, singt lyrische Gegenmelodien oder strahlende Spitzentöne.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bass (B) • Umfang ca. E–e¹</strong>
+          Die tiefste Männerstimme und das akustische Fundament des Chores. Der Bass gibt den harmonischen Grundton vor – intoniert der Bass sauber, rasten alle anderen Stimmen darüber ein.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosopran, Bariton &amp; Countertenor</strong>
+          Drei wichtige Zwischenfächer: <em>Mezzosopran</em> (a–a², warm zwischen Sopran und Alt), <em>Bariton</em> (G–g¹, häufigste Männerstimme zwischen Tenor und Bass) und <em>Countertenor</em> (männliche Alt-Lage per trainiertem Falsett).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Weitere Chorgattungen</strong>
+          <em>Frauenchor (SSAA)</em> und <em>Männerchor (TTBB / Barbershop)</em> nutzen engere Lagen mit besonders dichten Oberton-Verschmelzungen. Im modernen <em>A-cappella-Pop</em> ersetzt eine Vocal-Percussion-Stimme (Beatbox) das Schlagzeug.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Sopran-Lage</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Alt-Lage</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Tenor-Lage</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Bass-Fundament</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonation &amp; Hören</span>
+        <span class="k-ratio-chip">Reine Stimmung</span>
+      </div>
+      <h4>Warum ein A-cappella-Chor reiner klingt als ein Klavier</h4>
+      <p>Ein Klavier ist <strong>gleichstufig temperiert</strong> gestimmt: Seine großen Terzen klingen etwa 14 Cent (etwa ein Siebtel Halbton) zu hoch, damit man in allen zwölf Tonarten spielen kann. Sängerinnen und Sänger sind jedoch nicht an feste Tasten gebunden.</p>
+      <p>Singt ein Chor ohne Instrumente, passen sich die Stimmen automatisch den physikalischen <strong>reinen Frequenzverhältnissen</strong> (Oktave 2:1, Quinte 3:2, große Terz 5:4) an. Sobald eine Terz wirklich schwebungsfrei rein gesungen wird, verstärken sich die gemeinsamen Obertöne – der Chor klingt plötzlich ruhiger, voller und strahlender.</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Stimmaufbau (Bass → Sopran)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Voller SATB-Chorklang</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Modul „Singen“ öffnen</button>
+      </div>
+    </article>
+  `;
+},
+  en: function renderVocalsReferenceHTML_EN() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">The Human Voice</span>
+        <span class="k-ratio-chip">The First Instrument</span>
+      </div>
+      <h4>How the Human Voice Produces Sound</h4>
+      <p>Your voice packs three mechanical-acoustic systems inside one living instrument. Unlike a guitar or flute, its “body” reshapes in milliseconds — sculpting pitch, loudness, harmonic sheen, and vowels and consonants all at once.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. The Power Source (Breath &amp; Support)</strong>
+          On inhale, the <em>diaphragm</em> drops smoothly to open lung capacity. While singing, abdominal and intercostal muscles regulate steady <em>subglottal air pressure</em> (“breath support”) rather than squeezing the throat.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. The Vibrator (Larynx &amp; Vocal Folds)</strong>
+          Inside the voice box stretch two elastic <em>vocal folds</em>. Passing air pulls them gently shut and pulses them open (100–1,000 times per second via the <em>Bernoulli effect</em>), generating a raw buzz rich in harmonics.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. The Resonator (Vocal Tract &amp; Formants)</strong>
+          Your throat, mouth, and nasal cavity filter that buzz. Shifting tongue, jaw, lips, and soft palate moves acoustic resonance peaks called <em>formants</em> — turning a warm “Ooh” into a bright “Eee.”
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. The Singer’s Formant (~3,000 Hz)</strong>
+          By widening the lower pharynx, trained classical singers focus extra acoustic energy around 2.8–3.2 kHz — right where an orchestra’s spectrum dips — letting one unamplified opera voice carry cleanly over 80 instruments!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Hear Choir Vowel Chord</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registers &amp; Techniques</span>
+        <span class="k-ratio-chip">Vocal Colors</span>
+      </div>
+      <h4>Vocal Registers &amp; Singing Techniques</h4>
+      <p>Depending on which laryngeal muscles engage and whether the full vocal fold body vibrates or only its thin outer edges, your voice transforms completely:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Chest Voice (Modal Register, M1)</strong>
+          The full muscle mass of the vocal folds vibrates together. Produces warm, grounded, overtone-rich tone — our natural speaking register and low/midrange power base.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Head Voice &amp; Falsetto (M2)</strong>
+          The vocal folds lengthen and thin out so mainly their delicate outer margins vibrate. Yields a lighter, flute-like, floating tone (seamless lyrical head voice or distinct airy <em>falsetto</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mixed Voice (Mix / Voix mixte)</strong>
+          Bridges smoothly across the vocal <em>passaggio</em> (register break). Balanced muscle engagement keeps timbre connected from low to high without a sudden flip.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (Pop, Musical Theater, Gospel)</strong>
+          Carries chest-dominant richness upward into high territory using vigorous breath support and bright vowel shaping — bold, direct presence, typically up to about D5–F5 (women) or A4–C5 (men).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          A relaxed, natural periodic shimmer in pitch and amplitude around 5–7 Hz. Adds warmth to sustained notes and helps a solo voice stand out clearly in an ensemble.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; Overtone Singing</strong>
+          Jazz <em>scat</em> mimics horn solos using rhythmic syllables (“shoo-be-doo”). In <em>overtone (throat) singing</em>, precise tongue shaping amplifies a narrow harmonic over a drone until two pitches sound at once!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Choral Writing (SATB)</span>
+        <span class="k-ratio-chip">Voice Parts &amp; Ranges</span>
+      </div>
+      <h4>Inside a Choir: SATB Sections &amp; Vocal Ranges</h4>
+      <p>Mixed choirs worldwide follow the <strong>SATB</strong> layout — named top to bottom after the four main sections. Large symphonic choirs often divide each part further into Divisi I (higher) and II (lower), forming eight parts: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Soprano (S) • Typical Range C4–C6</strong>
+          The highest female or treble voice. Usually carries the lead melody, top harmonies, and crystalline radiance across chords.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alto (A) • Typical Range F3–E5</strong>
+          The lower treble voice (or countertenor part). Supplies inner chord warmth (3rds, 7ths, rich suspensions) hugging closely beneath the melody.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • Typical Range C3–A4</strong>
+          The high male voice (often notated on treble clef sounding one octave lower!). Links upper and lower halves with lyrical counterlines or ringing high notes.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bass (B) • Typical Range E2–E4</strong>
+          The deepest male section and acoustic anchor of the choir. Bass pitches set the harmonic root — when basses lock their tuning, the rest of the chord snaps right into place.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzo-Soprano, Baritone &amp; Countertenor</strong>
+          Three vital intermediate voices: <em>Mezzo</em> (A3–A5, rich bridge between Soprano and Alto), <em>Baritone</em> (G2–G4, the most common male tessitura), and <em>Countertenor</em> (male alto range via cultivated falsetto/head resonance).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Other Ensemble Formats</strong>
+          <em>Treble choirs (SSAA)</em> and <em>men’s choruses (TTBB / Barbershop)</em> pack voices into close harmonies rich in ring. Modern <em>a cappella</em> groups add vocal percussion (beatboxing) in place of a drum kit.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Soprano Range</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Alto Range</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Tenor Range</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Bass Foundation</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonation &amp; Listening</span>
+        <span class="k-ratio-chip">Just Intonation</span>
+      </div>
+      <h4>Why an A Cappella Choir Can Sound Purer Than a Piano</h4>
+      <p>Pianos are tuned in <strong>12-tone equal temperament</strong>: their Major 3rds sit about 14 cents sharp (nearly one-seventh of a half step) so all twelve keys remain usable. Singers aren’t locked to fixed frets or hammers.</p>
+      <p>Singing unaccompanied, good choral voices instinctively adjust into pure <strong>just-intonation frequency ratios</strong> (2:1 octave, 3:2 fifth, 5:4 major third). The moment a Major 3rd locks in with zero beating, shared overtones reinforce — and the whole chord suddenly blossoms fuller and brighter (“barbershop ring”).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Build Voice by Voice (Bass → Sop)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Full SATB Choir Chord</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Open 5-Min Vocal Warmup</button>
+      </div>
+    </article>
+  `;
+},
+  fr: function renderVocalsReferenceHTML_FR() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">La voix humaine</span>
+        <span class="k-ratio-chip">Le premier instrument</span>
+      </div>
+      <h4>Comment la voix humaine produit le son</h4>
+      <p>Votre voix réunit trois systèmes acoustiques complets au sein d’un seul instrument vivant. Contrairement à une guitare ou à une flûte, sa « caisse de résonance » se métamorphose en quelques millisecondes — sculptant hauteur, puissance, harmoniques, voyelles et consonnes à la fois.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. La source d’énergie (Souffle &amp; Soutien)</strong>
+          À l’inspiration, le <em>diaphragme</em> s’abaisse pour ouvrir les poumons. Au chant, abdominaux et intercostaux régulent une <em>pression sous-glottique</em> régulière (« appui du souffle ») sans jamais serrer la gorge.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Le vibrateur (Larynx &amp; Cordes vocales)</strong>
+          Dans le larynx s’étirent deux <em>plis vocaux</em> élastiques. Le flux d’air les aspire l’un contre l’autre puis les écarte en cadence (100 à 1 000 fois par seconde via l’<em>effet Bernoulli</em>), produisant un timbre brut riche en harmoniques.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Le résonateur (Conduit vocal &amp; Formants)</strong>
+          Gorge, bouche et fosses nasales filtrent ce son brut. Bouger langue, mâchoire, lèvres et voile du palais déplace des pics de résonance appelés <em>formants</em> — transformant un « Ou » rond en un « I » éclatant.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Le formant du chanteur (~3 000 Hz)</strong>
+          En élargissant le pharynx inférieur, les chanteurs lyriques concentrent l’énergie autour de 2,8–3,2 kHz — là où le spectre de l’orchestre se creuse — permettant à une voix sans micro de porter au-dessus de 80 instruments !
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Écouter un accord choral</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registres &amp; Techniques</span>
+        <span class="k-ratio-chip">Couleurs vocales</span>
+      </div>
+      <h4>Registres vocaux &amp; Techniques de chant</h4>
+      <p>Selon les muscles laryngés engagés — et selon que les cordes vocales vibrent dans toute leur épaisseur ou uniquement sur leurs bords fins — la voix change radicalement de caractère :</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Voix de poitrine (Registre modal, M1)</strong>
+          Toute la masse musculaire des cordes vocales vibre ensemble. Donne un timbre chaud, ancré et charnu — notre registre naturel de parole et la base de puissance dans le grave et le médium.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voix de tête &amp; Fausset (M2)</strong>
+          Les cordes vocales s’étirent et s’affinent pour ne vibrer que sur leur bord externe. Offre une couleur légère, flûtée et aérienne (voix de tête lyrique homogène ou <em>falsetto / fausset</em> voilé).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voix mixte</strong>
+          Jette un pont fluide à travers le <em>passaggio</em> (passage entre registres). Un équilibre musculaire précis garde un timbre unifié du grave à l’aigu sans cassure soudaine.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (Pop, Comédie musicale, Gospel)</strong>
+          Projette l’assise de la voix de poitrine jusque dans l’aigu grâce à un soutien franc et des voyelles ouvertes — présence directe et puissante, en général jusqu’à Ré5–Fa5 (voix de femmes) ou La4–Do5 (voix d’hommes).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          Une oscillation naturelle, souple et périodique de hauteur et d’intensité autour de 5–7 Hz. Apporte chaleur aux notes tenues et aide une voix soliste à se détacher du chœur.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; Chant diphonique (harmonique)</strong>
+          Le <em>scat</em> jazz imite les chorus d’instruments à vent sur des syllabes rythmées (« shoo-be-doo »). Dans le <em>chant diphonique</em>, la forme précise de la langue amplifie une harmonique étroite sur un bourdon jusqu’à faire entendre deux notes simultanées !
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Écriture chorale (SATB)</span>
+        <span class="k-ratio-chip">Pupitres &amp; Tessitures</span>
+      </div>
+      <h4>Au cœur du chœur : pupitres SATB &amp; Tessitures</h4>
+      <p>Les chœurs mixtes du monde entier suivent l’ordre <strong>SATB</strong> — nommé de l’aigu au grave d’après les quatre grands pupitres. Les grands chœurs symphoniques divisent souvent chaque pupitre en Divisi I et II, formant huit voix : <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Soprano (S) • Tessiture typique Do4–Do6 (C4–C6)</strong>
+          La voix féminine ou d’enfant la plus aiguë. Porte le plus souvent la mélodie principale, les harmonies supérieures et l’éclat cristallin.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alto (A) • Tessiture typique Fa3–Mi5 (F3–E5)</strong>
+          La voix féminine grave (ou contre-ténor). Nourrit la chaleur intérieure de l’harmonie (tierces, septièmes, retards expressifs) juste sous la mélodie.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Ténor (T) • Tessiture typique Do3–La4 (C3–A4)</strong>
+          La voix masculine aiguë (souvent notée en clé de sol octaviée sonnant une octave plus bas !). Relie les moitiés haute et basse avec des contre-chants lyriques ou des aigus solaires.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Basse (B) • Tessiture typique Mi2–Mi4 (E2–E4)</strong>
+          Le pupitre masculin le plus grave et la fondation acoustique du chœur. Les basses fixent la fondamentale — quand elles sont parfaitement justes, tout l’accord s’aligne d’un coup.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzo-soprano, Baryton &amp; Contre-ténor</strong>
+          Trois voix intermédiaires essentielles : <em>Mezzo</em> (La3–La5, pont riche entre Soprano et Alto), <em>Baryton</em> (Sol2–Sol4, la tessiture masculine la plus fréquente) et <em>Contre-ténor</em> (tessiture d’alto masculin par voix de tête travaillée).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Autres formations vocales</strong>
+          Les <em>chœurs à voix égales (SSAA)</em> et <em>chœurs d’hommes (TTBB / Barbershop)</em> serrent les accords pour exalter les harmoniques. Les groupes <em>a cappella</em> modernes ajoutent du beatbox en guise de batterie.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Registre Soprano</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Registre Alto</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Registre Ténor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fondation Basse</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Justesse &amp; Écoute</span>
+        <span class="k-ratio-chip">Intonation juste</span>
+      </div>
+      <h4>Pourquoi un chœur a cappella sonne parfois plus pur qu’un piano</h4>
+      <p>Les pianos sont accordés en <strong>tempérament égal à 12 demi-tons</strong> : leurs tierces majeures sont environ 14 cents trop hautes afin que les douze tonalités restent jouables. Les chanteurs, eux, ne sont liés ni à des frettes ni à des marteaux fixes.</p>
+      <p>En chantant sans accompagnement, de bons choristes ajustent instinctivement leurs intervalles vers des <strong>rapports purs d’intonation juste</strong> (2:1 octave, 3:2 quinte, 5:4 tierce majeure). À l’instant où la tierce majeure se cale sans aucun battement, les harmoniques communes se renforcent mutuellement — et tout l’accord s’épanouit soudainement avec un éclat saisissant (le fameux « barbershop ring »).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Empiler voix par voix (Basse → Sop.)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Accord choral SATB complet</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Ouvrir l’échauffement vocal 5 min</button>
+      </div>
+    </article>
+  `;
+},
+  es: function renderVocalsReferenceHTML_ES() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">La voz humana</span>
+        <span class="k-ratio-chip">El primer instrumento</span>
+      </div>
+      <h4>Cómo produce el sonido la voz humana</h4>
+      <p>Tu voz reúne tres sistemas acústicos completos en un solo instrumento vivo. A diferencia de una guitarra o una flauta, su «caja de resonancia» se transforma en pocos milisegundos, esculpiendo a la vez altura, potencia, armónicos, vocales y consonantes.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. La fuente de energía (respiración &amp; apoyo)</strong>
+          Al inspirar, el <em>diafragma</em> desciende para abrir los pulmones. Al cantar, los abdominales y los intercostales regulan una <em>presión subglótica</em> constante («apoyo de la respiración») sin apretar nunca la garganta.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. El vibrador (laringe &amp; cuerdas vocales)</strong>
+          En la laringe se extienden dos <em>pliegues vocales</em> elásticos. El flujo de aire los atrae uno contra otro y luego los separa a un ritmo constante (de 100 a 1000 veces por segundo mediante el <em>efecto Bernoulli</em>), produciendo un timbre bruto rico en armónicos.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. El resonador (tracto vocal &amp; formantes)</strong>
+          La garganta, la boca y las fosas nasales filtran ese sonido bruto. Mover la lengua, la mandíbula, los labios y el velo del paladar desplaza unos picos de resonancia llamados <em>formantes</em>, que transforman una «U» redonda en una «I» brillante.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. El formante del cantante (~3000 Hz)</strong>
+          Al ensanchar la faringe inferior, los cantantes líricos concentran la energía hacia los 2,8–3,2 kHz, justo donde el espectro de la orquesta se ahueca. ¡Así una voz sin micrófono puede sobresalir por encima de 80 instrumentos!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Escuchar un acorde coral</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registros &amp; técnicas</span>
+        <span class="k-ratio-chip">Colores vocales</span>
+      </div>
+      <h4>Registros vocales &amp; técnicas de canto</h4>
+      <p>Según los músculos laríngeos que intervienen, y según vibren las cuerdas vocales en todo su grosor o solo en sus bordes finos, la voz cambia radicalmente de carácter:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Voz de pecho (registro modal, M1)</strong>
+          Toda la masa muscular de las cuerdas vocales vibra junta. Da un timbre cálido, enraizado y carnoso: nuestro registro natural al hablar y la base de potencia en el grave y el medio.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voz de cabeza &amp; falsete (M2)</strong>
+          Las cuerdas vocales se estiran y se afinan para vibrar solo en su borde externo. Ofrece un color ligero, aflautado y aéreo (voz de cabeza lírica homogénea o <em>falsete</em> velado).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voz mixta</strong>
+          Tiende un puente fluido a través del <em>passaggio</em> (paso entre registros). Un equilibrio muscular preciso mantiene un timbre unificado del grave al agudo sin cortes repentinos.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, musical, gospel)</strong>
+          Lleva la base de la voz de pecho hasta el agudo gracias a un apoyo firme y vocales abiertas: presencia directa y potente, normalmente hasta Re5–Fa5 (voces femeninas) o La4–Do5 (masculinas).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          Una oscilación natural, flexible y periódica de altura e intensidad hacia los 5–7 Hz. Aporta calidez a las notas tenidas y ayuda a una voz solista a destacar sobre el coro.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; canto difónico (armónico)</strong>
+          El <em>scat</em> del jazz imita los solos de los instrumentos de viento con sílabas rítmicas («shoo-be-doo»). En el <em>canto difónico</em>, la forma precisa de la lengua amplifica un armónico estrecho sobre un bordón, ¡hasta hacer oír dos notas simultáneas!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Escritura coral (SATB)</span>
+        <span class="k-ratio-chip">Cuerdas &amp; tesituras</span>
+      </div>
+      <h4>En el corazón del coro: cuerdas SATB &amp; tesituras</h4>
+      <p>Los coros mixtos de todo el mundo siguen el orden <strong>SATB</strong>, nombrado del agudo al grave según las cuatro grandes cuerdas. Los grandes coros sinfónicos suelen dividir cada cuerda en divisi I y II, formando ocho voces: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Soprano (S) • Tesitura típica Do4–Do6 (C4–C6)</strong>
+          La voz femenina o infantil más aguda. Suele llevar la melodía principal, las armonías superiores y el brillo cristalino.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Contralto (A) • Tesitura típica Fa3–Mi5 (F3–E5)</strong>
+          La voz femenina grave (o contratenor). Alimenta la calidez interior de la armonía (terceras, séptimas, retardos expresivos) justo bajo la melodía.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • Tesitura típica Do3–La4 (C3–A4)</strong>
+          La voz masculina aguda (¡a menudo escrita en clave de sol octavada, que suena una octava más grave!). Une las mitades alta y baja con contracantos líricos o agudos radiantes.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bajo (B) • Tesitura típica Mi2–Mi4 (E2–E4)</strong>
+          La cuerda masculina más grave y la base acústica del coro. Los bajos fijan la fundamental: cuando están perfectamente afinados, todo el acorde se alinea de golpe.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosoprano, barítono &amp; contratenor</strong>
+          Tres voces intermedias esenciales: <em>mezzo</em> (La3–La5, rico puente entre soprano y contralto), <em>barítono</em> (Sol2–Sol4, la tesitura masculina más frecuente) y <em>contratenor</em> (tesitura de contralto masculina con voz de cabeza trabajada).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Otras formaciones vocales</strong>
+          Los <em>coros de voces iguales (SSAA)</em> y los <em>coros de hombres (TTBB / barbershop)</em> cierran los acordes para realzar los armónicos. Los grupos <em>a cappella</em> modernos añaden beatbox a modo de batería.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Registro de soprano</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Registro de contralto</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Registro de tenor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Base del bajo</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Afinación &amp; escucha</span>
+        <span class="k-ratio-chip">Afinación justa</span>
+      </div>
+      <h4>Por qué un coro a cappella suena a veces más puro que un piano</h4>
+      <p>Los pianos están afinados en <strong>temperamento igual de 12 semitonos</strong>: sus terceras mayores quedan unos 14 cents altas para que las doce tonalidades sigan siendo tocables. Los cantantes, en cambio, no están atados a trastes ni a martillos fijos.</p>
+      <p>Al cantar sin acompañamiento, los buenos coristas ajustan instintivamente sus intervalos hacia <strong>proporciones puras de afinación justa</strong> (2:1 octava, 3:2 quinta, 5:4 tercera mayor). En el instante en que la tercera mayor encaja sin ningún batimiento, los armónicos comunes se refuerzan mutuamente y todo el acorde florece de repente con un brillo sorprendente (el famoso «barbershop ring»).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Apilar voz a voz (bajo → sop.)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Acorde coral SATB completo</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Abrir el calentamiento vocal de 5 min</button>
+      </div>
+    </article>
+  `;
+},
+  it: function renderVocalsReferenceHTML_IT() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">La voce umana</span>
+        <span class="k-ratio-chip">Il primo strumento</span>
+      </div>
+      <h4>Come produce il suono la voce umana</h4>
+      <p>La tua voce riunisce tre sistemi acustici completi in un solo strumento vivo. A differenza di una chitarra o di un flauto, la sua «cassa di risonanza» cambia forma in pochi millisecondi, scolpendo insieme altezza, potenza, armonici, vocali e consonanti.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. La fonte di energia (respiro &amp; appoggio)</strong>
+          Inspirando, il <em>diaframma</em> scende per espandere i polmoni. Nel canto, addominali e intercostali regolano una <em>pressione sottoglottica</em> costante («appoggio del fiato») senza mai stringere la gola.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Il vibratore (laringe &amp; corde vocali)</strong>
+          Nella laringe sono tese due <em>pliche vocali</em> elastiche. Il flusso d’aria le attira l’una contro l’altra e poi le separa a ritmo regolare (da 100 a 1000 volte al secondo grazie all’<em>effetto Bernoulli</em>), generando un suono grezzo ricco di armonici.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Il risonatore (tratto vocale &amp; formanti)</strong>
+          Gola, bocca e cavità nasali filtrano quel suono grezzo. Muovere lingua, mandibola, labbra e palato molle sposta dei picchi di risonanza chiamati <em>formanti</em>, che trasformano una «U» rotonda in una «I» brillante.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. La formante del cantante (~3000 Hz)</strong>
+          Ampliando la faringe inferiore, i cantanti lirici concentrano l’energia attorno a 2,8–3,2 kHz, proprio dove lo spettro dell’orchestra lascia spazio. Così una voce senza microfono può svettare sopra 80 strumenti!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Ascolta un accordo corale</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Registri &amp; tecniche</span>
+        <span class="k-ratio-chip">Colori vocali</span>
+      </div>
+      <h4>Registri vocali &amp; tecniche di canto</h4>
+      <p>A seconda dei muscoli laringei coinvolti, e a seconda che le corde vocali vibrino in tutto il loro spessore o solo sui bordi sottili, la voce cambia radicalmente carattere:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Voce di petto (registro modale, M1)</strong>
+          L’intera massa muscolare delle corde vocali vibra insieme. Offre un timbro caldo, radicato e corposo: è il nostro registro naturale nel parlato e la base di potenza nel registro grave e medio.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voce di testa &amp; falsetto (M2)</strong>
+          Le corde vocali si allungano e si assottigliano per vibrare solo lungo il bordo esterno. Regala un colore leggero, flautato e arioso (voce di testa lirica omogenea o <em>falsetto</em> velato).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Voce mista</strong>
+          Costruisce un ponte fluido attraverso il <em>passaggio</em> (la transizione tra i registri). Un equilibrio muscolare preciso mantiene un timbro uniforme dal grave all’acuto senza scalini improvvisi.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, musical, gospel)</strong>
+          Porta la solidità della voce di petto fino agli acuti grazie a un appoggio fermo e a vocali aperte: presenza diretta e potente, di solito fino a Re5–Fa5 (voci femminili) o La4–Do5 (maschili).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          Un’oscillazione naturale, elastica e periodica di altezza e intensità attorno ai 5–7 Hz. Dona calore alle note tenute e aiuta una voce solista a emergere sul coro.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; canto difonico (armonico)</strong>
+          Lo <em>scat</em> jazzistico imita gli assoli degli strumenti a fiato con sillabe ritmiche («shoo-be-doo»). Nel <em>canto difonico</em>, la posizione precisa della lingua amplifica uno stretto armonico sopra un bordone, fino a far sentire due note simultanee!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Scrittura corale (SATB)</span>
+        <span class="k-ratio-chip">Sezioni &amp; tessiture</span>
+      </div>
+      <h4>Nel cuore del coro: sezioni SATB &amp; tessiture</h4>
+      <p>I cori misti di tutto il mondo seguono l’ordine <strong>SATB</strong>, nominato dall’acuto al grave secondo le quattro grandi sezioni vocali. I grandi cori sinfonici dividono spesso ogni sezione in divisi I e II, formando otto voci: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Soprano (S) • Estensione tipica Do4–Do6 (C4–C6)</strong>
+          La voce femminile o bianca più acuta. Porta di solito la melodia principale, le armonie superiori e la brillantezza cristallina.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Contralto (A) • Estensione tipica Fa3–Mi5 (F3–E5)</strong>
+          La voce femminile grave (o controtenore). Alimenta il calore interno dell’armonia (terze, settime, ritardi espressivi) subito sotto la melodia.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenore (T) • Estensione tipica Do3–La4 (C3–A4)</strong>
+          La voce maschile acuta (spesso scritta in chiave di violino ottavata, che suona un’ottava sotto!). Collega la metà alta e quella bassa con controcanti lirici o acuti luminosi.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Basso (B) • Estensione tipica Mi2–Mi4 (E2–E4)</strong>
+          La sezione maschile più grave e la base acustica del coro. I bassi fissano la fondamentale: quando sono perfettamente intonati, l’intero accordo si allinea di colpo.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosoprano, baritono &amp; controtenore</strong>
+          Tre voci intermedie fondamentali: <em>mezzosoprano</em> (La3–La5, ricco ponte tra soprano e contralto), <em>baritono</em> (Sol2–Sol4, la tessitura maschile più diffusa) e <em>controtenore</em> (tessitura maschile di contralto con voce di testa educata).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Altre formazioni vocali</strong>
+          I <em>cori a voci pari femminili (SSAA)</em> e i <em>cori maschili (TTBB / barbershop)</em> stringono gli accordi per esaltare gli armonici. I gruppi <em>a cappella</em> moderni aggiungono il beatbox come batteria.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Registro di soprano</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Registro di contralto</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Registro di tenore</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Base del basso</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonazione &amp; ascolto</span>
+        <span class="k-ratio-chip">Intonazione giusta</span>
+      </div>
+      <h4>Perché un coro a cappella suona a volte più puro di un pianoforte</h4>
+      <p>I pianoforti sono accordati secondo il <strong>temperamento equabile a 12 semitoni</strong>: le loro terze maggiori risultano circa 14 cent più alte affinché tutte le dodici tonalità restino praticabili. I cantanti, invece, non sono vincolati a tasti o martelletti fissi.</p>
+      <p>Quando cantano senza accompagnamento, i buoni coristi regolano istintivamente i propri intervalli verso i <strong>rapporti puri dell’intonazione giusta</strong> (2:1 ottava, 3:2 quinta, 5:4 terza maggiore). Nell’istante in cui la terza maggiore si incastra senza alcun battimento, gli armonici comuni si rinforzano a vicenda e l’intero accordo sboccia all’improvviso con una brillantezza sorprendente (il celebre «barbershop ring»).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Impila voce per voce (basso → sop.)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Accordo corale SATB completo</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Apri il riscaldamento vocale di 5 min</button>
+      </div>
+    </article>
+  `;
+},
+  pl: function renderVocalsReferenceHTML_PL() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Głos ludzki</span>
+        <span class="k-ratio-chip">Pierwszy instrument</span>
+      </div>
+      <h4>Jak ludzki głos wytwarza dźwięk</h4>
+      <p>Twój głos łączy trzy układy akustyczne w jednym żywym instrumencie. W przeciwieństwie do gitary czy fletu jego „pudło rezonansowe” zmienia kształt w milisekundach — błyskawicznie kształtując wysokość, głośność, blask i każdą samogłoskę lub spółgłoskę.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Źródło energii (Oddech i podparcie)</strong>
+          Podczas wdechu <em>przepona</em> obniża się miękko, napełniając płuca. Podczas śpiewu mięśnie brzucha i międzyżebrowe utrzymują równe <em>ciśnienie podgłośniowe</em> („podparcie”) bez zaciskania gardła.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Wibrator (Krtań i fałdy głosowe)</strong>
+          W krtani napięte są dwie elastyczne <em>struny (fałdy) głosowe</em>. Strumień powietrza przywiera i otwiera je 100–1000 razy na sekundę (<em>efekt Bernoulliego</em>), rodząc surowy dźwięk bogaty w alikwoty.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Rezonator (Trakt głosowy i formanty)</strong>
+          Gardło, jama ustna i nosowa działają jak zmienny filtr. Ruchy języka, żuchwy, warg i podniebienia miękkiego przesuwają szczyty rezonansu — <em>formanty</em>, zmieniając ciemne „U” w świetliste „I”.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Formant śpiewaczy (~3000 Hz)</strong>
+          Poszerzając dolne gardło, śpiewacy operowi skupiają dodatkową energię w okolicy 2,8–3,2 kHz — dokładnie tam, gdzie orkiestra jest cichsza, więc jeden nienagłośniony głos przebija 80 instrumentów!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Posłuchaj akordu chóralnego</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Rejestry i techniki</span>
+        <span class="k-ratio-chip">Barwy głosu</span>
+      </div>
+      <h4>Rejestry wokalne i style śpiewu</h4>
+      <p>Zależnie od tego, które mięśnie krtani pracują oraz czy drga cała masa fałdów głosowych, czy tylko ich cienka krawędź, głos radykalnie zmienia charakter:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Głos piersiowy (Rejestr modalny, M1)</strong>
+          Drga cała masa mięśniowa fałdów. Daje soczyste, ciepłe, bogate w alikwoty brzmienie — nasz naturalny głos mówiony i mocną podstawę dołu oraz środka.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Głos głowowy i falset (M2)</strong>
+          Fałdy wydłużają się i stają cieńsze, więc drgają głównie ich brzegi. Barwa staje się lekka, lotna i fletowa (spięty klasyczny głos głowowy lub zwiewny <em>falset</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mix (Mixed Voice / Voix mixte)</strong>
+          Płynny pomost przez dźwięki przejściowe (<em>passaggio</em>). Zrównoważona koordynacja mięśni łączy pełnię głosu piersiowego z lekkością góry bez załamania głosu.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (Pop, musical, gospel)</strong>
+          Prowadzi gęstą energię modalną wysoko w górę przy mocnym podparciu oddechowym i otwartych samogłoskach — śmiały, bezpośredni dźwięk, zwykle do ok. d²–f² (kobiety) lub a¹–c² (mężczyźni).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          Naturalna, rozluźniona okresowa pulsacja wysokości i głośności ok. 5–7 Hz. Ociepla długie nuty i pozwala głosowi solowemu wybić się z zespołu.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat i śpiew alikwotowy</strong>
+          Jazzowy <em>scat</em> imituje solówki dęte rytmicznymi sylabami. W <em>śpiewie alikwotowym</em> precyzyjny kształt języka wzmacnia pojedynczą składową ponad burdonem — jeden śpiewak wydobywa dwa dźwięki naraz!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Obsada chóralna (SATB)</span>
+        <span class="k-ratio-chip">Głosy i skale</span>
+      </div>
+      <h4>Wewnątrz chóru: cztery głosy SATB i skale</h4>
+      <p>Chóry mieszane na całym świecie opierają się na układzie <strong>SATB</strong> — od najwyższego do najniższego głosu. Wielkie chóry symfoniczne często dzielą każdy głos na pierwsze i drugie: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Sopran (S) • Skala c¹–c³</strong>
+          Najwyższy głos żeński lub chłopięcy. Zazwyczaj prowadzi główną linię melodyczną, wysokie kontrapunkty i krystaliczny blask akordu.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alt (A) • Skala f–e²</strong>
+          Niższy głos żeński (lub partia kontratenora). Wypełnia ciepłe wnętrze harmonii — tercje, septymy i miękkie linie tuż pod melodią.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • Skala c–a¹</strong>
+          Wysoki głos męski (w nutach zapisywany często w kluczu wiolinowym o oktawę wyżej niż brzmi!). Łączy górę i dół śpiewnymi liniami.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bas (B) • Skala E–e¹</strong>
+          Najniższy głos męski i akustyczna kotwica chóru. Nuta basowa wyznacza fundament harmonii — gdy basy trzymają czysty strój, cały akord staje jak mur.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosopran, baryton i kontratenor</strong>
+          Trzy ważne głosy pośrednie: <em>Mezzosopran</em> (a–a², ciepły łącznik sopranu i altu), <em>Baryton</em> (G–g¹, najczęstszy męski rejestr) oraz <em>Kontratenor</em> (męski alt w wykształconym rejestrze głowowym).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Inne składy wokalne</strong>
+          <em>Chóry żeńskie/dziecięce (SSAA)</em> i <em>męskie (TTBB / barbershop)</em> tworzą gęste, lśniące współbrzmienia. Zespoły <em>a cappella</em> dodają perkusję wokalną (beatbox) zamiast bębnów.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Skala sopranu</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Skala altu</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Skala tenoru</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Fundament basu</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Intonacja i słuch</span>
+        <span class="k-ratio-chip">Strój czysty</span>
+      </div>
+      <h4>Dlaczego chór a cappella potrafi zabrzmieć czyściej niż fortepian</h4>
+      <p>Fortepian strojony jest w <strong>12-stopniowym stroju równomiernie temperowanym</strong>: jego tercja wielka jest o 14 centów za wysoka wobec ideału, by móc swobodnie grać w każdej tonacji. Wokaliści nie są skrępowani progami ani młoteczkami.</p>
+      <p>Śpiewając bez akompaniamentu, dobry chór intuicyjnie stroi się w bezbłędne <strong>naturalne proporcje częstotliwości</strong> (2:1 oktawa, 3:2 kwinta, 5:4 tercja wielka). Gdy tercja wielka siada bez żadnych dudnień, wspólne alikwoty wzmacniają się — i akord nagle rozkwita dzwoniącym blaskiem („ring” w barbershopie).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Zbuduj kolejno głosami (Bas → Sopran)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Pełny akord chóru SATB</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Otwórz 5-min rozgrzewkę</button>
+      </div>
+    </article>
+  `;
+},
+  tr: function renderVocalsReferenceHTML_TR() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">İnsan sesi</span>
+        <span class="k-ratio-chip">İlk çalgı</span>
+      </div>
+      <h4>İnsan sesi nasıl ses üretir?</h4>
+      <p>Sesin, üç eksiksiz akustik sistemi tek bir yaşayan çalgıda birleştirir. Bir gitar ya da flütten farklı olarak «rezonans kutusu» birkaç milisaniye içinde şekil değiştirerek perdeyi, gücü, doğuşkanları, ünlüleri ve ünsüzleri aynı anda yontar.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Enerji kaynağı (nefes &amp; diyafram desteği)</strong>
+          Nefes alırken <em>diyafram</em> aşağı inerek akciğerleri genişletir. Şarkı söylerken karın ve kaburga kasları gırtlağı hiç sıkmadan sabit bir <em>subglottik basınç</em> («nefes desteği») sağlar.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Titreştirici (gırtlak &amp; ses telleri)</strong>
+          Gırtlakta iki esnek <em>ses kıvrımı (ses teli)</em> gerilidir. Hava akımı onları <em>Bernoulli etkisiyle</em> düzenli biçimde birbirine çekip ayırır (saniyede 100 ile 1000 kez) ve doğuşkanlarca zengin ham bir ses üretir.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Rezonatör (ses yolu &amp; formantlar)</strong>
+          Boğaz, ağız ve burun boşlukları bu ham sesi süzer. Dil, çene, dudaklar ve yumuşak damağın hareketi <em>formant</em> denen rezonans tepelerini kaydırır ve yuvarlak bir «U»yu parlak bir «İ»ye dönüştürür.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Şarkıcı formantı (~3000 Hz)</strong>
+          Alt yutağı genişleten opera sanatçıları enerjiyi 2,8–3,2 kHz civarında — tam da orkestra spektrumunun boşluk bıraktığı yerde — yoğunlaştırır. Böylece mikrofonsuz tek bir ses 80 çalgının üstüne çıkabilir!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Koro akorunu dinle</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Register'lar &amp; teknikler</span>
+        <span class="k-ratio-chip">Ses renkleri</span>
+      </div>
+      <h4>Ses bölgeleri (register) &amp; şan teknikleri</h4>
+      <p>Hangi gırtlak kaslarının devreye girdiğine ve ses tellerinin tüm kalınlığıyla mı yoksa yalnızca ince kenarlarıyla mı titreştiğine bağlı olarak sesin karakteri kökten değişir:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Göğüs sesi (modal register, M1)</strong>
+          Ses tellerinin tüm kas kütlesi birlikte titreşir. Sıcak, sağlam ve dolgun bir tını sunar: doğal konuşma sesimiz ile pes ve orta bölgedeki güç temelidir.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kafa sesi &amp; falsetto (M2)</strong>
+          Ses telleri uzayıp incelir ve yalnızca dış kenarından titreşir. Hafif, flütümsü ve ferah bir renk verir (homojen lirik kafa sesi veya buğulu <em>falsetto</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Karışık ses (Mix voice)</strong>
+          Register geçişi (<em>passaggio</em>) boyunca akıcı bir köprü kurar. Hassas kas dengesi, ani kırılmalar olmadan pesten tize kesintisiz bir tını sağlar.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Belting (pop, müzikal, gospel)</strong>
+          Sağlam nefes desteği ve açık ünlülerle göğüs sesinin dolgunluğunu tizlere taşır: kadınlarda genellikle Re5–Fa5, erkeklerde La4–Do5 civarına kadar doğrudan ve güçlü bir sahne varlığı.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Vibrato</strong>
+          5–7 Hz civarında doğal, esnek ve düzenli bir perde-şiddet salınımı. Uzun notalara sıcaklık katar ve solo sesin koro üzerinde parlamasına yardımcı olur.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Scat &amp; doğuşkan (höömey) şarkıcılığı</strong>
+          Cazda <em>scat</em>, ritmik hecelerle («shoo-be-doo») üflemeli sololarını taklit eder. <em>Doğuşkan şarkıcılığında</em> ise dilin hassas konumu bir dem sesi üzerinde dar bir doğuşkanı öne çıkarır — aynı anda iki nota duyulur!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Koro yazımı (SATB)</span>
+        <span class="k-ratio-chip">Partiler &amp; ses aralıkları</span>
+      </div>
+      <h4>Koronun kalbinde: SATB partileri &amp; ses aralıkları</h4>
+      <p>Dünyadaki karma korolar, tizden pese dört büyük ses grubuna göre adlandırılan <strong>SATB</strong> düzenini izler. Büyük senfonik korolar çoğu zaman her partiyi I ve II olarak ikiye bölüp sekiz sesli <em>SSAATTBB</em> yapısını kurar.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Soprano (S) • Tipik aralık Do4–Do6 (C4–C6)</strong>
+          En tiz kadın veya çocuk sesi. Genellikle ana melodiyi, üst armonileri ve kristal parlaklığı taşır.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Alto / Kontralto (A) • Tipik aralık Fa3–Mi5 (F3–E5)</strong>
+          Pes kadın sesi (veya kontrtenor). Melodinin hemen altında armoninin iç sıcaklığını (üçlüler, yedililer, ifadeli gecikmeler) besler.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tenor (T) • Tipik aralık Do3–La4 (C3–A4)</strong>
+          Tiz erkek sesi (çoğunlukla bir oktav pes duyulan oktavlı Sol anahtarında yazılır!). Lirik karşı ezgiler veya parlak tizlerle üst ve alt yarıyı bağlar.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bas (B) • Tipik aralık Mi2–Mi4 (E2–E4)</strong>
+          En pes erkek partisi ve koronun akustik temeli. Baslar kök sesi sabitler: onlar kusursuz entonasyonda olduğunda tüm akor bir anda yerine oturur.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mezzosoprano, bariton &amp; kontrtenor</strong>
+          Üç temel ara ses: <em>mezzosoprano</em> (La3–La5, soprano ile alto arasında zengin köprü), <em>bariton</em> (Sol2–Sol4, en yaygın erkek ses aralığı) ve <em>kontrtenor</em> (eğitimli kafa sesiyle alto aralığında söyleyen erkek sesi).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Diğer vokal toplulukları</strong>
+          <em>Kadın koroları (SSAA)</em> ve <em>erkek koroları (TTBB / barbershop)</em> doğuşkanları parlatmak için akorları sıkı tutar. Modern <em>a cappella</em> grupları ise bateri yerine beatbox ekler.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Soprano aralığı</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Alto aralığı</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Tenor aralığı</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Bas temeli</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Entonasyon &amp; dinleme</span>
+        <span class="k-ratio-chip">Saf entonasyon</span>
+      </div>
+      <h4>Bir a cappella koro neden bazen piyanodan daha saf tınlar?</h4>
+      <p>Piyanolar <strong>12 eşit tampere</strong> sistemle akortlanır: 12 tonun hepsi çalınabilsin diye büyük üçlüleri yaklaşık 14 sent daha tizdir. Şarkıcılar ise sabit tuşlara ya da çekiçlere bağlı değildir.</p>
+      <p>Eşliksiz söylediklerinde iyi koristler aralıklarını içgüdüsel olarak <strong>saf entonasyonun temiz oranlarına</strong> (2:1 oktav, 3:2 beşli, 5:4 büyük üçlü) göre ayarlar. Büyük üçlü hiç vuru olmadan yerine oturduğu anda ortak doğuşkanlar birbirini güçlendirir ve tüm akor şaşırtıcı bir ışıltıyla açılır (ünlü «barbershop ring» etkisi).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Ses ses üst üste ekle (bas → sop.)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Tam SATB koro akoru</button>
+        <button class="btn-tool" data-open-warmup="true">▶ 5 dakikalık ses ısıtmayı aç</button>
+      </div>
+    </article>
+  `;
+},
+  uk: function renderVocalsReferenceHTML_UK() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Людський голос</span>
+        <span class="k-ratio-chip">Перший інструмент</span>
+      </div>
+      <h4>Як людський голос утворює звук</h4>
+      <p>Твій голос поєднує три акустичні системи в одному живому інструменті. На відміну від гітари чи флейти, його «корпус» змінює форму за мілісекунди — миттєво керуючи висотою, гучністю, блиском і кожною голосною чи приголосною.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. Джерело енергії (Дихання та опора)</strong>
+          На вдиху <em>діафрагма</em> плавно опускається, наповнюючи легені. Під час співу м’язи преса й міжребер’я тримають рівний <em>підскладковий тиск</em> («опора»), не затискаючи горло.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. Вібратор (Гортань і голосові складки)</strong>
+          У гортані натягнуті дві еластичні <em>голосові зв’язки</em>. Потік повітря присмоктує і пульсує їх 100–1000 разів на секунду (<em>ефект Бернуллі</em>), народжуючи первинний тон, багатий на обертони.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. Резонатор (Надставна трубка і форманти)</strong>
+          Глотка, ротова порожнина й носоглотка працюють живим фільтром. Рухи язика, щелепи, губ і м’якого піднебіння переміщують піки резонансу — <em>форманти</em>, перетворюючи тепле «У» на яскраве «І».
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. Співоча форманта (~3000 Гц)</strong>
+          Розширюючи нижню частину глотки, академічні вокалісти фокусують додаткову енергію близько 2,8–3,2 кГц — саме там, де оркестр звучить тихіше, тому один непідсилений голос перекриває 80 інструментів!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ Послухати хоровий акорд</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Регістри та техніки</span>
+        <span class="k-ratio-chip">Вокальні барви</span>
+      </div>
+      <h4>Вокальні регістри та манери співу</h4>
+      <p>Залежно від того, які м’язи гортані працюють і чи вібрує вся товща зв’язок, чи лише їхній тонкий край, голос докорінно змінює забарвлення:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Грудний голос (Модальний регістр, M1)</strong>
+          Коливається вся м’язова маса зв’язок. Дає соковитий, теплий, насичений обертонами звук — наш природний розмовний тембр і міцна база низу й середини.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Головний голос і фальцет (M2)</strong>
+          Зв’язки видовжуються й тоншають, тож вібрують переважно їхні ніжні краї. Звучання стає легким, польотним і флейтовим (зв’язний академічний головний регістр або повітряний <em>фальцет</em>).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Мікст (Mixed Voice / Voix mixte)</strong>
+          Плавний місток через перехідні ноти (<em>пассаджо</em>). Збалансована координація м’язів поєднує силу грудного голосу з легкістю верхів без різкого зламу.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Белтинг (Поп, мюзикл, госпел)</strong>
+          Піднімає щільну грудну опору високо вгору завдяки потужному диханню та яскравим голосним — сміливий, прямий звук, зазвичай приблизно до D5–F5 (жінки) або A4–C5 (чоловіки).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Вібрато</strong>
+          Природна розслаблена періодична пульсація висоти й гучності близько 5–7 Гц. Додає тепла тягнучим нотам і виділяє сольний голос над ансамблем.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Скет і обертоновий спів</strong>
+          Джазовий <em>скет</em> імітує духові соло ритмічними складами. А в <em>горловому / обертоновому співі</em> точне положення язика підсилює окремий обертон над бурдоном, і один співак видобуває два звуки водночас!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Хоровий склад (SATB)</span>
+        <span class="k-ratio-chip">Партії й діапазони</span>
+      </div>
+      <h4>Всередині хору: чотири партії SATB і діапазони</h4>
+      <p>Мішані хори всього світу будуються за схемою <strong>SATB</strong> — зверху донизу за назвами чотирьох партій. Великі симфонічні хори часто ділять кожну партію на перші (вищі) й другі (нижчі) голоси: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Сопрано (S) • Діапазон C4–C6</strong>
+          Найвищий жіночий або дискантовий голос. Зазвичай веде головну мелодію, верхні підголоски та кришталеве сяйво акорду.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Альт (A) • Діапазон F3–E5</strong>
+          Низький жіночий голос (або партія контратенора). Наповнює внутрішнє тепло гармонії — терції, септими й м’які підголоски одразу під мелодією.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Тенор (T) • Діапазон C3–A4</strong>
+          Високий чоловічий голос (у нотах зазвичай записується в скрипковому ключі на октаву вище реального звучання!). Поєднує верх і низ ліричними лініями.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Бас (B) • Діапазон E2–E4</strong>
+          Найглибший чоловічий голос і акустичний якір хору. Нота баса задає фундамент гармонії — коли баси тримають чистий стрій, увесь акорд стає як влитий.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Мецо-сопрано, баритон і контратенор</strong>
+          Три важливі проміжні голоси: <em>Мецо</em> (A3–A5, теплий міст між сопрано й альтом), <em>Баритон</em> (G2–G4, найпоширеніший чоловічий тембр) та <em>Контратенор</em> (чоловічий альт у розвиненому головному резонансі).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Інші хорові склади</strong>
+          <em>Однорідні жіночі/дитячі хори (SSAA)</em> та <em>чоловічі ансамблі (TTBB / барбершоп)</em> творять тісні переливчасті співзвуччя. Сучасні <em>акапельні</em> гурти додають вокальну перкусію (бітбокс) замість ударних.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ Діапазон сопрано</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ Діапазон альта</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ Діапазон тенора</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ Фундамент баса</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Інтонація й слух</span>
+        <span class="k-ratio-chip">Чистий стрій</span>
+      </div>
+      <h4>Чому хор a cappella може звучати чистіше за рояль</h4>
+      <p>Фортепіано настроєне у <strong>12-ступеневій рівномірній темперації</strong>: його велика терція звучить на 14 центів вище за ідеал, щоб можна було вільно грати в усіх 12 тональностях. Вокалісти не скуті фіксованими ладами чи молоточками.</p>
+      <p>Співаючи без супроводу, добрий хор інстинктивно підлаштовується в абсолютно чисті <strong>натуральні пропорції частот</strong> (2:1 октава, 3:2 квінта, 5:4 велика терція). Щойно велика терція сходиться без жодного биття, спільні обертони підсилюються — і акорд раптом розквітає дзвінкіше й об’ємніше (ефект «барбершоп-обертону»).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ Побудувати по голосах (Бас → Сопрано)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ Повний акорд хору SATB</button>
+        <button class="btn-tool" data-open-warmup="true">▶ Відкрити 5-хв розспівку</button>
+      </div>
+    </article>
+  `;
+},
+  ur: function renderVocalsReferenceHTML_UR() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">انسانی آواز</span>
+        <span class="k-ratio-chip">پہلا قدرتی ساز</span>
+      </div>
+      <h4>انسانی آواز کیسے پیدا ہوتی ہے</h4>
+      <p>آپ کی آواز ایک زندہ ساز کے اندر تین میکانکی صوتی نظام سموئے رکھتی ہے۔ گٹار یا بانسری کے برعکس اس کا «جسم» ملی سیکنڈز میں شکل بدل لیتا ہے — اور بیک وقت پِچ، والیوم، رنگت اور الفاظ گھڑتا ہے۔</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. توانائی کا ماخذ (سانس اور سہارا)</strong>
+          سانس اندر لیتے وقت <em>ڈایافرام</em> نرمی سے نیچے پھیلتا ہے۔ گاتے وقت گلا دبانے کے بجائے پیٹ اور پسلیوں کے پٹھے مستحکم ہوا کا دباؤ («Breath Support») برقرار رکھتے ہیں۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. مرتعش حصہ (حنجرہ اور ووکل فولڈز)</strong>
+          گلے کے اندر دو لچکدار <em>ووکل فولڈز</em> کھنچے ہوتے ہیں۔ گزرتی ہوا انہیں فی سیکنڈ 100–1,000 بار کھولتی بند کرتی ہے (<em>برنولی اثر</em>)، جس سے اوورٹونز سے بھرپور خام گونج بنتی ہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. گونج خانہ (حلق، منہ اور فارمنٹس)</strong>
+          حلق، منہ اور ناک کی جوف اس گونج کو فلٹر کرتے ہیں۔ زبان، جبڑے اور ہونٹوں کی معمولی حرکت صوتی چوٹیوں (<em>Formants</em>) کو بدل دیتی ہے — یوں گول «او» چمکتے «اِی» میں بدل جاتا ہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. گلوکار کا فارمنٹ (~3,000 Hz)</strong>
+          تربیت یافتہ کلاسیکی گلوکار حلق کا نچلا حصہ کشادہ کر کے 2.8–3.2 kHz پر توانائی مرکوز کر لیتے ہیں — جہاں آرکسٹرا کمزور ہوتا ہے — یوں ایک آواز بغیر مائیک کے 80 سازوں پر چھا جاتی ہے!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ کورس کارڈ سنیں</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">رجسٹرز اور تکنیکیں</span>
+        <span class="k-ratio-chip">آواز کے رنگ</span>
+      </div>
+      <h4>ووکل رجسٹرز اور گلوکاری کی تکنیکیں</h4>
+      <p>حنجرے کے کون سے پٹھے سرگرم ہیں اور آیا ووکل فولڈز کا پورا جسم لرز رہا ہے یا صرف باریک کنارے، اس سے آواز کا رنگ بالکل بدل جاتا ہے:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>چیسٹ وائس (Modal Register, M1)</strong>
+          ووکل فولڈز کا پورا پٹھا ساتھ تھرتھراتا ہے۔ گرم، بھاری اور مضبوط آواز دیتا ہے — ہماری عام بول چال اور نچلے/درمیانی سُروں کی طاقت۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>ہیڈ وائس اور فالسٹو (M2)</strong>
+          ووکل فولڈز لمبے اور پتلے ہو کر صرف کناروں سے لرزتے ہیں، جس سے بانسری جیسی ہلکی، ہوا میں تیرتی آواز نکلتی ہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>مکسڈ وائس (Mix Voice)</strong>
+          رجسٹر کی درمیانی تبدیلی (<em>Passaggio</em>) پر ہموار پل بناتی ہے تاکہ نیچے سے اوپر تک آواز اچانک ٹوٹے بغیر جڑی رہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>بیلٹنگ (پاپ، تھیٹر، گاسپل)</strong>
+          مضبوط سانس کے سہارے اور روشن حروفِ علت کے ساتھ چیسٹ جیسی بھرپور طاقت کو اونچے سُروں تک لے جاتی ہے — نڈر اور براہِ راست آواز۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>وائبراٹو (Vibrato)</strong>
+          تقریباً 5–7 Hz پر سُر اور والیوم میں قدرتی، پرسکون تھرتھراہٹ جو طویل سُروں میں گرمائش اور نرمی گھولتی ہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>اسکیٹ اور اوورٹون گلوکاری</strong>
+          جاز <em>اسکیٹ</em> ردھمک ہجّوں سے سازوں کی نقل کرتا ہے، جبکہ <em>اوورٹون گلوکاری</em> میں زبان کی خاص شکل ایک ڈرون پر اوپر دو سُر ایک ساتھ سناتی ہے!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">کورس ترتیب (SATB)</span>
+        <span class="k-ratio-chip">حصے اور رینجز</span>
+      </div>
+      <h4>کورس کے اندر: SATB آوازیں اور رینجز</h4>
+      <p>دنیا بھر کے مخلوط کورس <strong>SATB</strong> ترتیب اپناتے ہیں — چار مرکزی حصے اوپر سے نیچے ترتیب دیے جاتے ہیں۔ بڑے کورس اکثر ہر حصے کو دو میں بانٹ کر آٹھ حصے (<em>SSAATTBB</em>) بنا لیتے ہیں۔</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>سوپرانو (S) • رینج C4–C6</strong>
+          سب سے اونچی نسوانی یا تیز آواز۔ عموماً مرکزی دھن، بالائی ہارمونی اور کرسٹل جیسی چمک سنبھالتی ہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>آلٹو (A) • رینج F3–E5</strong>
+          نچلی نسوانی آواز (یا کاؤنٹر ٹینر)۔ مرکزی دھن کے عین نیچے اندرونی گرمائش (تھرڈز، سیونتھس) فراہم کرتی ہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>ٹینر (T) • رینج C3–A4</strong>
+          اونچی مردانہ آواز (اکثر ٹریبل کلیف میں لکھی جاتی ہے مگر ایک آکٹیو نیچے بجتی ہے!)۔ بالائی و زیریں حصوں کو جوڑتی ہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>باس (B) • رینج E2–E4</strong>
+          سب سے گہری مردانہ آواز اور کورس کا صوتی لنگر۔ باس کارڈ کی جڑ قائم کرتا ہے — باس سُر میں جمتے ہی پورا کارڈ کھل اٹھتا ہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>میزو سوپرانو، بیریٹون اور کاؤنٹر ٹینر</strong>
+          تین اہم درمیانی آوازیں: <em>میزو</em> (A3–A5)، <em>بیریٹون</em> (G2–G4، سب سے عام مردانہ رینج) اور <em>کاؤنٹر ٹینر</em>۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>دیگر گروپ فارمیٹس</strong>
+          <em>SSAA</em> اور <em>TTBB</em> آوازوں کو قریبی گونج میں سمیٹتے ہیں، جبکہ جدید <em>a cappella</em> گروپس ڈرم کِٹ کی جگہ منہ سے بیٹ باکسنگ کرتے ہیں۔
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ سوپرانو رینج</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ آلٹو رینج</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ ٹینر رینج</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ باس بنیاد</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">سُر کا ملاپ اور سماعت</span>
+        <span class="k-ratio-chip">خالص نسبت (Just Intonation)</span>
+      </div>
+      <h4>بغیر ساز کے کورس پیانو سے زیادہ خالص کیوں سنائی دے سکتا ہے</h4>
+      <p>پیانو <strong>12-ٹون مساوی تقسیم</strong> پر ٹیون ہوتے ہیں: ان کے میجر تھرڈز تقریباً 14 سینٹ تیز ہوتے ہیں تاکہ بارہوں کلیدیں بج سکیں۔ گلوکار مقررہ فریٹس یا ہتھوڑیوں کے پابند نہیں ہوتے۔</p>
+      <p>اکیلے گاتے وقت اچھا کورس فطری طور پر خالص <strong>فریکوئنسی نسبتوں</strong> (2:1 آکٹیو، 3:2 ففتھ، 5:4 میجر تھرڈ) پر آ کر ٹکتا ہے — صفر دھڑکن کے ساتھ تمام اوورٹونز جڑتے ہیں اور کارڈ یکدم روشن ہو اٹھتا ہے!</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ ایک ایک آواز جوڑیں (باس ← سوپ)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ مکمل SATB کورس کارڈ</button>
+        <button class="btn-tool" data-open-warmup="true">▶ 5 منٹ ووکل وارم اپ کھولیں</button>
+      </div>
+    </article>
+  `;
+},
+  ar: function renderVocalsReferenceHTML_AR() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">الصوت البشري</span>
+        <span class="k-ratio-chip">الآلة الأولى</span>
+      </div>
+      <h4>كيف يُنتج الصوت البشري النغمات؟</h4>
+      <p>يجمع صوتك ثلاثة أنظمة صوتية وميكانيكية متكاملة داخل آلة حية واحدة. وعلى عكس الجيتار أو الفلوت، يتغيّر «صندوق الرنين» خلال أجزاء من الألف من الثانية ليشكّل الطبقة، والشدة، والتوافقيات، والحروف المتحركة والساكنة في آنٍ واحد.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>1. مصدر الطاقة (التنفس ودعم الحجاب الحاجز)</strong>
+          عند الشهيق يهبط <em>الحجاب الحاجز</em> بسلاسة ليوسّع سعة الرئتين. وأثناء الغناء، تنظّم عضلات البطن والأضلاع <em>ضغط هواء ثابتاً تحت المزمار</em> («دعم التنفس») دون أي شدٍّ في الحلق.
+        </div>
+        <div class="physics-fact-item">
+          <strong>2. مصدر الاهتزاز (الحنجرة والأحبال الصوتية)</strong>
+          تمتد داخل الحنجرة <em>طيتان صوتيتان (حبلان صوتيان)</em> مرنتان. يدفعهما تيار الهواء للانغلاق والانفتاح بانتظام عبر <em>تأثير برنولي</em> (من 100 إلى 1000 مرة في الثانية)، منتجاً صوتاً خاماً غنياً بالتوافقيات.
+        </div>
+        <div class="physics-fact-item">
+          <strong>3. الرنّان (المجرى الصوتي والفورمانت)</strong>
+          ترشّح تجاويف الحلق والفم والأنف هذا الصوت الخام. وتؤدي حركة اللسان والفك والشفتين والحنك الرخو إلى إزاحة قمم الرنين المسماة <em>الفورمانت (Formants)</em>، محوّلةً حرف «أو» الدافئ إلى «إي» اللامع.
+        </div>
+        <div class="physics-fact-item">
+          <strong>4. فورمانت المغني (~3000 Hz)</strong>
+          بتوسيع البلعوم السفلي، يركّز مغنو الأوبرا الطاقة الصوتية حول 2.8–3.2 kHz — تحديداً في الفجوة التي يتركها طيف الأوركسترا — مما يتيح لصوت واحد دون ميكروفون أن يعلو بوضوح فوق 80 آلة موسيقية!
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C4,E4,G4,C5" data-dur="1.9" data-step="0">▶ استمع لتآلف الكورال</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">المناطق الصوتية والتقنيات</span>
+        <span class="k-ratio-chip">ألوان الصوت</span>
+      </div>
+      <h4>المناطق الصوتية (Registers) وتقنيات الغناء</h4>
+      <p>تبعاً لعضلات الحنجرة النشطة وما إذا كانت الأحبال الصوتية تهتز بكامل سماكتها أم بحوافها الرقيقة فقط، يتبدل طابع الصوت جذرياً:</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>صوت الصدر (المنطقة الأساسية، M1)</strong>
+          تهتز الكتلة العضلية الكاملة للأحبال الصوتية معاً. يُنتج طابعاً دافئاً وراسخاً وغنياً بالتوافقيات: وهو طبقة كلامنا الطبيعية وأساس القوة في المنطقتين الجهيرة والمتوسطة.
+        </div>
+        <div class="physics-fact-item">
+          <strong>صوت الرأس والفالسيتو (M2)</strong>
+          تستطيل الأحبال الصوتية وترقّ فتهتز حوافها الخارجية الدقيقة فحسب. يمنح لوناً خفيفاً شبيهاً بالفلوت ومحلّقاً (صوت رأس غنائي متجانس أو <em>فالسيتو</em> هوائي مميز).
+        </div>
+        <div class="physics-fact-item">
+          <strong>الصوت المختلط (Mix Voice)</strong>
+          يبني جسراً سلساً عبر منطقة الانتقال (<em>Passaggio</em>). ويحافظ التوازن العضلي الدقيق على اتصال اللون الصوتي من الجهير إلى الحاد دون انكسار مفاجئ.
+        </div>
+        <div class="physics-fact-item">
+          <strong>البيلتينغ (البوب، المسرح الغنائي، الغوسبل)</strong>
+          يحمل امتلاء صوت الصدر صعوداً إلى الطبقات الحادة عبر دعم تنفس قوي وتشكيل حروف علة مفتوحة: حضور جريء ومباشر، عادةً حتى نحو D5–F5 للأصوات النسائية أو A4–C5 للرجالية.
+        </div>
+        <div class="physics-fact-item">
+          <strong>الفيبراتو (Vibrato)</strong>
+          تموّج طبيعي مرن ومنتظم في الطبقة والشدة حول 5–7 Hz. يضفي دفئاً على النغمات الممتدة ويساعد الصوت المنفرد على البروز بوضوح فوق المجموعة.
+        </div>
+        <div class="physics-fact-item">
+          <strong>السكات والغناء التوافقي (Overtone Singing)</strong>
+          في الجاز، يحاكي <em>السكات (Scat)</em> عزف آلات النفخ المنفرد بمقاطع إيقاعية («شو-بي-دو»). أما في <em>الغناء التوافقي</em>، فيُبرز تشكيل اللسان الدقيق توافقيةً ضيقة فوق نغمة قرار ثابتة — فيُسمع صوتان في وقت واحد!
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">الكتابة الكورالية (SATB)</span>
+        <span class="k-ratio-chip">الأصوات والمدى الصوتي</span>
+      </div>
+      <h4>في قلب الكورال: أقسام SATB والمدى الصوتي</h4>
+      <p>تتبع الكورالات المختلطة حول العالم توزيع <strong>SATB</strong> — المسمى من الأعلى إلى الأسفل تبعاً للأقسام الأربعة الرئيسية. وغالباً ما تقسّم الكورالات السيمفونية الكبرى كل قسم إلى أول (I) وثانٍ (II) لتشكيل ثمانية أصوات: <em>SSAATTBB</em>.</p>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>السوبرانو (S) • المدى النموذجي C4–C6</strong>
+          أعلى صوت نسائي أو طفولي. يحمل عادةً اللحن الرئيسي، والهارمونيات العليا، والإشراقة البلورية في التآلفات.
+        </div>
+        <div class="physics-fact-item">
+          <strong>الألتو / الكونترالتو (A) • المدى النموذجي F3–E5</strong>
+          الصوت النسائي الأعمق (أو صوت الكونترتينور). يمنح الدفء الداخلي للتآلف (الثالثات، السابعات، والتعليقات التعبيرية) أسفل اللحن مباشرة.
+        </div>
+        <div class="physics-fact-item">
+          <strong>التينور (T) • المدى النموذجي C3–A4</strong>
+          الصوت الرجالي الحاد (يُكتب غالباً في مفتاح صول ويُسمع أخفض بأوكتاف!). يربط النصفين العلوي والسفلي بألحان مضادة غنائية أو نغمات عالية مشرقة.
+        </div>
+        <div class="physics-fact-item">
+          <strong>الباص (B) • المدى النموذجي E2–E4</strong>
+          أعمق صوت رجالي والركيزة الصوتية للكورال. يثبّت الباص النغمة الأساسية للتآلف: وعندما يضبط الباص طبقته بدقة، يستقر التآلف بأكمله فوراً في مكانه.
+        </div>
+        <div class="physics-fact-item">
+          <strong>الميتزو سوبرانو والباريتون والكونترتينور</strong>
+          ثلاثة أصوات وسطية أساسية: <em>الميتزو سوبرانو</em> (A3–A5، جسر ثري بين السوبرانو والألتو)، و<em>الباريتون</em> (G2–G4، أكثر المدى الرجالي شيوعاً)، و<em>الكونترتينور</em> (رجل يغني في مدى الألتو بصوت رأس مدرَّب).
+        </div>
+        <div class="physics-fact-item">
+          <strong>تشكيلات صوتية أخرى</strong>
+          تحرص <em>كورالات النساء (SSAA)</em> و<em>كورالات الرجال (TTBB / الباربرشوب)</em> على تقارب التآلفات لإبراز الرنين التوافقي. أما فرق <em>الأكابيلا</em> الحديثة فتضيف الإيقاع الفموي (البيت بوكس) بديلاً لطقم الدرامز.
+        </div>
+      </div>
+
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G4,B4,D5,G5" data-dur="0.95" data-step="320">▶ مدى السوبرانو</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="G3,Bb3,D4,F4" data-dur="0.95" data-step="320">▶ مدى الألتو</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,E3,G3,B3" data-dur="0.95" data-step="320">▶ مدى التينور</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="E2,G2,B2,E3" data-dur="1.05" data-step="340">▶ أساس الباص</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">الضبط الصوتي والاستماع</span>
+        <span class="k-ratio-chip">الضبط الطبيعي الصافي</span>
+      </div>
+      <h4>لماذا قد يبدو كورال الأكابيلا أصفى من البيانو؟</h4>
+      <p>تُضبط آلات البيانو وفق نظام <strong>التعديل المتساوي ذي 12 نصف بُعد</strong>: فتكون الثالثات الكبيرة فيه أحدّ بنحو 14 سنتاً حتى تظل السلالم الاثنا عشر كلها صالحة للعزف. أما المغنون فليسوا مقيّدين بمفاتيح أو مطارق ثابتة.</p>
+      <p>عند الغناء دون مرافقة آلية، يضبط المنشدون الماهرون مسافاتهم غريزياً وفق <strong>النسب الصافية للضبط الطبيعي</strong> (2:1 للأوكتاف، 3:2 للخامسة، 5:4 للثالثة الكبيرة). ولحظة تستقر الثالثة الكبيرة بلا أي تذبذب، تتعزز التوافقيات المشتركة ويتفتح التآلف بأكمله بإشراقة مدهشة (تأثير «رنين الباربرشوب» الشهير).</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="1.4" data-step="460">▶ بناء صوتاً تلو الآخر (باص → سوبرانو)</button>
+        <button class="btn-tool" data-play-inst="true" data-style="choir" data-notes="C3,G3,E4,C5" data-dur="2.4" data-step="0">▶ تآلف كورال SATB كامل</button>
+        <button class="btn-tool" data-open-warmup="true">▶ افتح إحماء الصوت لـ 5 دقائق</button>
+      </div>
+    </article>
+  `;
+}
+});

@@ -1,0 +1,158 @@
+// Lauscher • Wissen – circle-roles
+"use strict";
+
+registerCircle({
+  es: {
+    "major": {
+      "I": "Tónica",
+      "ii": "Supertónica",
+      "iii": "Mediante",
+      "IV": "Subdom.",
+      "V": "Dominante",
+      "V7": "Dom. 7.ª",
+      "vi": "Relativo men.",
+      "vii°": "Sensible dism."
+    },
+    "minor": {
+      "i": "Tónica men.",
+      "ii°": "Disminuido",
+      "III": "Relativo may.",
+      "iv": "Subdom. men.",
+      "v": "Dom. natural",
+      "V7": "Dom. arm. 7",
+      "VI": "Submediante",
+      "VII": "Subtónica"
+    }
+  },
+  it: {
+    "major": {
+      "I": "Tonica",
+      "ii": "Sopratonica",
+      "iii": "Mediante",
+      "IV": "Sottodom.",
+      "V": "Dominante",
+      "V7": "Dom. 7ª",
+      "vi": "Relativa min.",
+      "vii°": "Sensibile dim."
+    },
+    "minor": {
+      "i": "Tonica min.",
+      "ii°": "Diminuito",
+      "III": "Relativa magg.",
+      "iv": "Sottodom. min.",
+      "v": "Dom. naturale",
+      "V7": "Dom. arm. 7",
+      "VI": "Sopradominante",
+      "VII": "Sottotonica"
+    }
+  },
+  pl: {
+    "major": {
+      "I": "Tonika",
+      "ii": "Subd. mol.",
+      "iii": "Medianta",
+      "IV": "Subdominanta",
+      "V": "Dominanta",
+      "V7": "Dom. septym.",
+      "vi": "Moll równol.",
+      "vii°": "Prowadzący zmn."
+    },
+    "minor": {
+      "i": "Tonika moll",
+      "ii°": "Zmniejszony",
+      "III": "Dur równol.",
+      "iv": "Subdom. moll",
+      "v": "Dom. natur.",
+      "V7": "Dom. harm. 7",
+      "VI": "Submedianta",
+      "VII": "Subtonika"
+    }
+  },
+  tr: {
+    "major": {
+      "I": "Tonik",
+      "ii": "Üst-tonik",
+      "iii": "Mediyant",
+      "IV": "Subdom.",
+      "V": "Dominant",
+      "V7": "Dom. 7'li",
+      "vi": "İlgili min.",
+      "vii°": "Eksik yeden"
+    },
+    "minor": {
+      "i": "Min. tonik",
+      "ii°": "Eksik",
+      "III": "İlgili maj.",
+      "iv": "Min. subdom.",
+      "v": "Doğal dom.",
+      "V7": "Arm. dom. 7",
+      "VI": "Üst-dom.",
+      "VII": "Alt-tonik"
+    }
+  },
+  uk: {
+    "major": {
+      "I": "Тоніка",
+      "ii": "Мін. субд.",
+      "iii": "Медіанта",
+      "IV": "Субдомінанта",
+      "V": "Домінанта",
+      "V7": "Домінантсепт.",
+      "vi": "Парал. мінор",
+      "vii°": "Ввідний зм."
+    },
+    "minor": {
+      "i": "Мін. тоніка",
+      "ii°": "Зменшений",
+      "III": "Парал. мажор",
+      "iv": "Мін. субдом.",
+      "v": "Натур. дом.",
+      "V7": "Гарм. дом.7",
+      "VI": "Субмедіанта",
+      "VII": "Субтоніка"
+    }
+  },
+  ur: {
+    "major": {
+      "I": "ٹانک",
+      "ii": "مائنر سب ڈ۔",
+      "iii": "میڈینٹ",
+      "IV": "سب ڈومیننٹ",
+      "V": "ڈومیننٹ",
+      "V7": "ڈوم۔ سیونتھ",
+      "vi": "متوازی مائنر",
+      "vii°": "ڈِمنشڈ لیڈنگ"
+    },
+    "minor": {
+      "i": "مائنر ٹانک",
+      "ii°": "ڈِمنشڈ",
+      "III": "متوازی میجر",
+      "iv": "مائنر سب ڈوم۔",
+      "v": "نیچرل ڈوم۔",
+      "V7": "ہارم۔ ڈوم۔7",
+      "VI": "سب میڈینٹ",
+      "VII": "سب ٹانک"
+    }
+  },
+  ar: {
+    "major": {
+      "I": "القرار (التونيك)",
+      "ii": "فوق القرار",
+      "iii": "الوسيطة",
+      "IV": "تحت المسيطرة",
+      "V": "المسيطرة",
+      "V7": "مسيطرة 7",
+      "vi": "الصغير النسبي",
+      "vii°": "حساسة ناقصة"
+    },
+    "minor": {
+      "i": "قرار صغير",
+      "ii°": "ناقصة",
+      "III": "الكبير النسبي",
+      "iv": "تحت مسيطرة ص.",
+      "v": "مسيطرة طبيعية",
+      "V7": "مسيطرة هارم. 7",
+      "VI": "فوق المسيطرة",
+      "VII": "تحت القرار"
+    }
+  }}, "circleRoles");

@@ -1,0 +1,2289 @@
+// Lauscher • Wissen – references/physics
+"use strict";
+
+registerRenderers("physics", {
+  de: function() {
+  return `
+    <!-- 1. Wie Schall entsteht & was Sinuskurven sind -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Wie Schall &amp; Klänge entstehen</span>
+        <span class="k-ratio-chip">ca. 343 m/s</span>
+      </div>
+      <h4>Vom Luftwackeln bis zur Sinuskurve</h4>
+      <p>
+        Zupfst du eine Gitarrensaite an oder summst los, wackelt etwas ganz schnell hin und her. Dieses Zittern schubst winzige Luftteilchen an – genau wie Wellen auf dem Wasser breitet sich eine Druckwelle mit rund <strong>343 Metern pro Sekunde</strong> aus. Kommt sie bei dir an, wackelt dein Trommelfell exakt im gleichen Takt mit, und dein Gehirn macht daraus Musik.
+      </p>
+      <p>
+        Stell dir eine Schaukel vor, die völlig ruckfrei und gleichmäßig vor- und zurückschwingt: Zeichnest du diese sanfte Bewegung über die Zeit auf, entsteht eine <strong>Sinuskurve</strong>. Sie ist der Ur-Baustein jedes Klangs und hat genau <strong>eine einzige Frequenz</strong> ohne Extras. Echte Instrumente schwingen dagegen viel „knubbeliger“, weil sie viele Zusatzwellen gleichzeitig mischen.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Reine Sinuskurve (1 Frequenz)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Super runde S-Kurve ohne Zacken – klingt glatt und neutral, wie eine Stimmgabel oder leises Pfeifen.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Echter Klang (Grundton + Obertöne)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Viele Sinuskurven legen sich übereinander. Diese Zacken und Dellen verleihen jedem Instrument seinen Charakter.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertz (Hz) = Schwing-Tempo</strong>
+          <span><code>65 Hz</code> (tiefes <code>C2</code>) schwingt 65-mal pro Sekunde – eine echte <strong>5,24 Meter</strong> lange Welle im Raum! <code>440 Hz</code> (<code>A4</code>) misst nur noch <strong>78 cm</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Oktave = Doppeltes Tempo</strong>
+          <span>Unser Ohr denkt in Verhältnissen: Von <code>220 → 440 Hz</code> (+220 Hz) und <code>440 → 880 Hz</code> (+440 Hz) klingt der Sprung exakt gleich – beides ist 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Amplitude = Lautstärke</strong>
+          <span>Wie stark die Welle ausschlägt (gemessen in Dezibel, dB), macht den Ton lauter oder leiser. Das Tempo (die Tonhöhe) bleibt davon unberührt.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Wellenform = Klangfarbe</strong>
+          <span>Glatte Welle = weich wie eine Flöte. Zackige Welle = bissig und obertonreich wie eine verzerrte E-Gitarre oder Trompete.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Direkt reinhören – Oktavsprung &amp; verschiedene Wellenformen auf C4 (261,6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Reine Sinuskurve</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Dreieck (weicher)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Sägezahn (bissig)</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. Das Frequenzspektrum -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Das Frequenzspektrum</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>Der Klang-Fingerabdruck: Was steckt in einem Ton?</h4>
+      <p>
+        Spielen ein Klavier und eine Gitarre genau denselben Ton <code>C4</code>, erkennst du sofort den Unterschied – obwohl die Hauptfrequenz identisch ist! Das Geheimnis liegt im <strong>Frequenzspektrum</strong>: Jeder natürliche Ton ist eigentlich ein ganzes Team aus vielen Sinuskurven gleichzeitig.
+      </p>
+      <p>
+        Ein Spektrum (oder ein Visualizer im Musik-Player) zeigt wie ein Röntgenbild an, welche Frequenzen wie laut mitmischen: Ganz links steht der Grundton (<code>1×</code>), rechts daneben leuchten seine schnelleren Geschwister (Obertöne <code>2×</code> bis <code>10×</code>). Wähle einen Klang und hör sofort den Unterschied:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Reiner Sinuston:</strong> Nur ein einziger Balken bei 1× – null Obertöne. Klingt sehr glatt, fast steril, weil keine höheren Frequenzen mitfärben.">▶ Sinuston (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Klavier (Sample):</strong> Kräftiger Grundton, dazu runde untere Obertöne, die nach oben sanft ausfaden – deshalb klingt das Piano voll und warm.">▶ Klavier-Sample (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitarre (Sample):</strong> Die gezupfte Saite packt deutlich mehr Energie in die mittleren und oberen Balken – daher kommen Brillanz und Anschlags-„Pluck“.">▶ Gitarre-Sample (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Streicher (Sample):</strong> Der Bogen regt selbst hohe Obertöne (6×–10×) dauerhaft an. Darum schimmern Streicher seidig und setzen sich im Mix gut durch.">▶ Streicher-Sample (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Reiner Sinuston:</strong> Nur ein einziger Balken bei 1× – null Obertöne. Klingt sehr glatt, fast steril, weil keine höheren Frequenzen mitfärben.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Sub &amp; Bass (20 – 250 Hz)</strong>
+          <span>Kickdrum, E-Bass und Fundament. Diese langen Wellen spürst du oft zuerst in der Magengrube.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Mitten &amp; Wärme (250 Hz – 2 kHz)</strong>
+          <span>Hier leben Gesang, Klavierkörper und Gitarrenakkorde. Zu viel davon klingt schnell „topfig“.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Präsenz &amp; Biss (2 – 6 kHz)</strong>
+          <span>Konsonanten wie „T“ und „K“, Plektrum-Klick und Klarheit. Unser Ohr ist hier besonders sensibel.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Luft &amp; Glanz (6 – 20 kHz)</strong>
+          <span>Becken-Schimmer, feines Atmen und seidiger Raumklang bis hoch zur menschlichen Hörgrenze.</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. Interaktives 3-Spur-Wellenlabor -->
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Interaktives Wellen-Labor</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Welle anhalten</button>
+      </div>
+      <h4>Wellenlängen &amp; Mischwellen live beobachten</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Die gestrichelten Linien markieren je <strong>1 volle Welle des Grundtons (grün)</strong>. Darunter schwingt der <strong>2. Ton (orange)</strong> – und ganz unten in Spur 3 siehst du die echte <strong>Summe beider Wellen</strong>, genau so wie sie an dein Trommelfell drückt.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Oktave (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Quinte (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Quarte (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">Gr. Terz (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">Kl. Terz (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">Gr. Sexte (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Tritonus (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">Kl. Sekunde (16:15)</button>
+      </div>
+    </div>
+
+    <!-- 4. Stehende Wellen & erweiterte Obertonreihe (1-12) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Das Naturgesetz der Musik</span>
+        <span class="k-ratio-chip">1× bis 12× Grundton</span>
+      </div>
+      <h4>Stehende Wellen &amp; die Obertonreihe (1. bis 12. Teilton)</h4>
+      <p>
+        Zupfst du eine Saite an, die links und rechts festgespannt ist, bleibt sie an den Enden still stehen. Deshalb schwingt sie gleichzeitig als Ganzes, in Hälften (doppelt so schnell), in Dritteln (dreimal so schnell), Vierteln… So entsteht in jedem einzigen Ton von Natur aus eine ganze Leiter an versteckten Obertönen!
+      </p>
+      <p>
+        Tipp auf die Kacheln! Besonders spannend sind die lila markierten Töne <strong>7</strong> und <strong>11</strong> (das „Alphorn-Fa“): Sie liegen <em>zwischen</em> zwei Klaviertasten (die 7 rund 31 Cent unter dem b) – unverfälschte Natur pur.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">${ot.num}. Teilton</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Warum Dur so selbstverständlich klingt:</strong> Die Teiltöne <strong>4 : 5 : 6</strong> ergeben automatisch einen strahlenden Dur-Dreiklang. Ein reiner Moll-Dreiklang taucht viel weiter oben erst bei <strong>10 : 12 : 15</strong> auf!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Ganze Reihe (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Dur-Kern (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Moll-Kern (10:12:15)</button>
+      </div>
+    </article>
+
+    <!-- 5. Schwebung (Beats) -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Akustische Schwebung</span>
+        <span class="k-ratio-chip">Abstand in Hz = Puls/Sek.</span>
+      </div>
+      <h4>Wenn Wellen „pumpen“: Stimmen nach Gehör</h4>
+      <p>
+        Klingen zwei Saiten fast gleich hoch, laufen ihre Wellenberge mal zusammen (doppelt laut) und kurz darauf genau gegeneinander (kurz leise). Dieses hörbare Wabern („wau-wau-wau“) heißt <strong>Schwebung</strong>. Wie oft es pro Sekunde pulsiert, verrät exakt die <strong>Hertz-Differenz</strong>! Sind beide Saiten perfekt gestimmt, wird das Wabern komplett ruhig.
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · perfekt ruhig)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2x/Sek.)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · schnelles Flirren)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · rauer Reibungsklang)</button>
+      </div>
+    </article>
+
+    <!-- 6. Reine Stimmung vs. Gleichstufige Klavier-Stimmung -->
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Stimmung &amp; Klavier-Kompromiss</span>
+        <span class="k-ratio-chip">+23,5 Cent Lücke</span>
+      </div>
+      <h4>Warum kein Klavier der Welt „komplett rein“ gestimmt ist</h4>
+      <p>
+        Eine schräge Laune der Physik: Stapelt man 12 perfekte Quinten (3:2) übereinander, landet man ganz knapp zu hoch – um rund <strong>23,5 Cent</strong> höher als 7 exakte Oktaven! Würde ein Klavierbauer C-Dur absolut rein stimmen, klängen entfernte Tonarten wie Fis-Dur grauenhaft schief.
+      </p>
+      <p>
+        Der clevere Kompromiss unserer modernen Musik heißt <strong>gleichstufige Stimmung</strong>: Die Oktave wird schlicht in 12 exakt gleich große Mini-Schritte geteilt. Jetzt funktioniert zwar jeder Song in jeder Tonart – aber dafür schwingt unsere große Terz (C–E) auf jedem Klavier um <strong>14 Cent höher</strong> als die reine Natur-Terz. Hör den Unterschied zwischen theoretischer Naturstimmung und einem echten Klavier-Sample:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Reine Naturstimmung (5:4)</h5>
+          <p>Null Schwebung – schmilzt glatt zusammen, funktioniert aber nicht in allen Tonarten:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Reine Terz (5:4 · glatt)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Reiner C-Dur-Dreiklang</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Klavier / Gleichstufig (+14 ct)</h5>
+          <p>Echte Studio-Klaviersamples: leichtes Schimmern – dafür in allen 12 Tonarten spielbar:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Klavier-Terz (Sample C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Klavier C-Dur (Sample)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  en: function renderPhysicsReferenceHTML_EN() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. How Sound &amp; Tones Happen</span>
+        <span class="k-ratio-chip">approx. 343 m/s</span>
+      </div>
+      <h4>From Vibrating Air to a Sine Curve</h4>
+      <p>
+        Pluck a guitar string or start humming, and something wiggles back and forth fast. Those tiny vibrations bump nearby air molecules — sending a pressure ripple across the room at roughly <strong>343 meters per second</strong> (1,125 ft/s). When that ripple hits your ear, your eardrum wiggles in the exact same rhythm and your brain turns it into music.
+      </p>
+      <p>
+        Picture a playground swing gliding smoothly back and forth with zero jerks: if you plot that gentle up-and-down motion over time, you get a <strong>sine wave</strong> (<em>sine curve</em>). It is nature’s purest building block — just <strong>one single frequency</strong> with zero extras. Real instruments, though, wobble in bumpier shapes because they blend lots of extra waves together at once.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Pure Sine Wave (1 frequency)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Smooth S-curve with zero sharp corners — sounds clean and neutral, like a tuning fork or a soft whistle.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Real Tone (Root + Overtones)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Multiple sine waves stack together. Those peaks and dips are what give each instrument its signature voice.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertz (Hz) = Speed</strong>
+          <span><code>65 Hz</code> (low <code>C2</code>) shakes 65 times per second — a physical <strong>5.24 meter (17 ft)</strong> air wave! <code>440 Hz</code> (<code>A4</code>) shrinks to just <strong>78 cm (2.5 ft)</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Octave = Double Speed</strong>
+          <span>Your ear tracks ratios, not raw Hz: jumping <code>220 → 440 Hz</code> (+220 Hz) and <code>440 → 880 Hz</code> (+440 Hz) feels like the exact same step — 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Amplitude = Volume</strong>
+          <span>How hard the wave pushes back and forth (decibels, dB) controls loudness without changing pitch at all.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Wave Shape = Tone Color</strong>
+          <span>Smooth wave = soft and flute-like. Jagged wave = edgy and bright like a trumpet or distorted guitar.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Listen in – Octave Jumps &amp; Wave Shapes on C4 (261.6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Pure Sine Wave</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Triangle (Softer)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Sawtooth (Edgy)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. The Frequency Spectrum</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>Sonic Fingerprint: What’s Actually Inside a Note?</h4>
+      <p>
+        If a piano and a guitar both play the exact same <code>C4</code>, you can tell them apart in a split second — even though the main pitch is identical! The secret is their <strong>frequency spectrum</strong>: every real-world tone is a whole crew of sine waves sounding together at once.
+      </p>
+      <p>
+        Think of a spectrum (like an EQ visualizer in your music app) as an X-ray of sound: on the far left sits the fundamental note (<code>1×</code>), and stretching to the right are its faster overtones (<code>2×</code> to <code>10×</code>). Pick a sound below to see and hear its recipe:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Pure Sine Tone:</strong> Just one lonely bar at 1× — zero overtones. Sounds ultra-clean, almost sterile, with no higher frequencies coloring the tone.">▶ Sine Wave (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (Sample):</strong> Strong fundamental backed by round lower overtones that taper off gently higher up — giving piano its full, warm body.">▶ Piano Sample (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitar (Sample):</strong> Plucked strings pack noticeably more energy into the mid and upper bars — that’s where the bright snap and pluck attack live.">▶ Guitar Sample (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Strings (Sample):</strong> The bow keeps even high overtones (6×–10×) energized continuously — creating silky shimmer that cuts effortlessly through a mix.">▶ Strings Sample (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Pure Sine Tone:</strong> Just one lonely bar at 1× — zero overtones. Sounds ultra-clean, almost sterile, with no higher frequencies coloring the tone.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Sub &amp; Bass (20 – 250 Hz)</strong>
+          <span>Kick drums, basslines, low foundation. Long waves you often feel in your chest before you even analyze them.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Mids &amp; Warmth (250 Hz – 2 kHz)</strong>
+          <span>Vocals, piano body, guitar chords. This zone builds fullness — push too much and things turn boxy.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Presence &amp; Bite (2 – 6 kHz)</strong>
+          <span>Consonants (“T”, “K”), pick clicks, snare snap. Human ears are extra sensitive right here.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Air &amp; Shimmer (6 – 20 kHz)</strong>
+          <span>Cymbal sizzle, vocal breath, fine upper sparkle stretching to the top limit of human hearing.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Interactive Wave Lab</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Pause Wave</button>
+      </div>
+      <h4>Watch Two Waves Combine Live</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Dashed lines mark <strong>1 full cycle of the root note (green)</strong>. Underneath is the <strong>2nd note (orange)</strong> — and Track 3 at bottom draws their real-time <strong>combined wave</strong> right as it reaches your eardrum.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_EN["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Octave (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">5th (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">4th (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">Maj 3rd (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">Min 3rd (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">Maj 6th (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Tritone (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">Min 2nd (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Nature’s Built-In Scale</span>
+        <span class="k-ratio-chip">1× to 12× Root</span>
+      </div>
+      <h4>Standing Waves &amp; the Harmonic Overtone Series (1st–12th)</h4>
+      <p>
+        Hold down a guitar string at both ends and pluck it: the ends have to stay still, so the string naturally vibrates as one whole arch AND splits into halves (2× faster), thirds (3× faster), quarters (4×)… That means one single note secretly contains an entire ladder of overtones!
+      </p>
+      <p>
+        Tap the tiles below! Notice the purple-highlighted tones <strong>7</strong> and <strong>11</strong> (the classic “Alphorn Fa”): they sit right <em>in the cracks between</em> piano keys — raw, natural harmonics.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_EN.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Partial #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Why Major Feels So Grounded:</strong> Harmonics <strong>4 : 5 : 6</strong> automatically spell out a bright major chord near the bottom. A pure minor chord hides way higher up at <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_EN.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Full Series (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Major Core (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Minor Core (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Acoustic Beating</span>
+        <span class="k-ratio-chip">Gap in Hz = Pulses/s</span>
+      </div>
+      <h4>Wobbling Waves: Tuning Strings by Ear</h4>
+      <p>
+        Play two strings tuned almost the same, and their wave peaks briefly line up (twice as loud), then collide upside-down (momentarily quieter). That slow “wah-wah-wah” pulse is called <strong>beating</strong>. How many pulses you hear per second equals the exact <strong>Hz difference</strong> between the notes — once they lock into tune, the wobble vanishes!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Rock Steady)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 pulses/s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · Fast Flutter)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · Gritty Friction)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Tuning &amp; The Piano Compromise</span>
+        <span class="k-ratio-chip">+23.5 Cent Gap</span>
+      </div>
+      <h4>Why No Piano on Earth Is “Completely Pure”</h4>
+      <p>
+        A weird quirk of math: stack 12 mathematically pure 5ths (3:2) in a row and you overshoot 7 pure octaves by about <strong>23.5 cents</strong>! Tune a piano strictly pure for C Major, and distant keys like F# Major sound painfully out of tune.
+      </p>
+      <p>
+        The clever fix behind modern music is <strong>Equal Temperament</strong>: the octave is split into 12 completely equal mini-steps. Every song now works in any key — though a piano’s Major 3rd (C–E) sits <strong>14 cents sharper</strong> than pure nature. Compare theoretical Just Intonation against real studio piano samples:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Pure Just Intonation (5:4)</h5>
+          <p>Zero beating — melts smoothly together, but doesn’t work cleanly across all keys:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Pure 3rd (5:4 · Steady)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Pure C Major Triad</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Piano / Equal Temperament (+14 ct)</h5>
+          <p>Real studio piano samples: gentle shimmer — playable cleanly in all 12 keys:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Piano 3rd (Sample C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Piano C Major (Sample)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  fr: function renderPhysicsReferenceHTML_FR() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Comment naît le son</span>
+        <span class="k-ratio-chip">env. 343 m/s</span>
+      </div>
+      <h4>De l’air qui vibre jusqu’à la courbe sinusoïdale</h4>
+      <p>
+        Pincez une corde de guitare ou fredonnez une note : quelque chose vibre très vite d’avant en arrière. Ce frémissement pousse les molécules d’air voisines, envoyant une vague de pression à environ <strong>343 mètres par seconde</strong> (plus de 1 200 km/h !). Lorsqu’elle atteint votre oreille, votre tympan vibre au même rythme et votre cerveau traduit cela en musique.
+      </p>
+      <p>
+        Imaginez une balançoire qui va et vient sans le moindre à-coup : si l’on trace ce mouvement régulier dans le temps, on obtient une <strong>sinusoïde</strong> (<em>courbe sinus</em>). C’est la brique élémentaire du son : <strong>une seule fréquence pure</strong>, sans rien autour. Les vrais instruments dessinent des ondes bien plus bosselées, car ils mélangent plusieurs vibrations à la fois.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Sinusoïde pure (1 fréquence)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Courbe en S bien ronde sans pointes — sonne lisse et neutre, comme un diapason ou un sifflement doux.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Vrai son (Fondamentale + Harmoniques)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Plusieurs sinusoïdes s’empilent. Ces pics et creux donnent à chaque instrument sa personnalité.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertz (Hz) = Vitesse</strong>
+          <span><code>65 Hz</code> (<code>Do2</code> grave) vibre 65 fois par seconde — une vague de <strong>5,24 mètres</strong> dans la pièce ! <code>440 Hz</code> (<code>La4</code>) ne fait plus que <strong>78 cm</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Octave = Vitesse doublée</strong>
+          <span>Votre oreille raisonne en proportions : sauter <code>220 → 440 Hz</code> (+220 Hz) et <code>440 → 880 Hz</code> (+440 Hz) donne exactement la même impression — 2:1 !</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Amplitude = Volume</strong>
+          <span>L’ampleur du mouvement (en décibels, dB) rend le son plus fort ou plus faible, sans jamais changer la hauteur de la note.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Forme d’onde = Timbre</strong>
+          <span>Onde lisse = son doux façon flûte. Onde dentelée = son mordant façon trompette ou guitare saturée.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>À tester – Sauts d’octave &amp; Formes d’onde sur Do4 (261,6 Hz) :</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Sinusoïde pure</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Triangle (plus doux)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Dents de scie (mordant)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Le spectre fréquentiel</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>L’empreinte digitale du son : que cache une note ?</h4>
+      <p>
+        Si un piano et une guitare jouent exactement le même <code>Do4</code>, vous les reconnaissez instantanément — même si la note de base a la même fréquence ! Le secret, c’est le <strong>spectre fréquentiel</strong> : chaque son réel est en fait une équipe de sinusoïdes qui résonnent ensemble.
+      </p>
+      <p>
+        Un spectre (comme un analyseur d’égaliseur) montre telle une radio quelles fréquences jouent et à quel volume : tout à gauche se tient la fondamentale (<code>1×</code>), et à droite ses harmoniques plus rapides (<code>2×</code> à <code>10×</code>). Choisissez un son pour voir et entendre sa recette :
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Sinusoïde pure :</strong> Une seule barre à 1× — zéro harmonique. Un son très lisse, presque neutre, sans fréquences aiguës pour le colorer.">▶ Sinusoïde (Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (Sample) :</strong> Fondamentale solide et premiers harmoniques ronds qui s’éteignent en douceur vers le haut — d’où cette rondeur chaleureuse.">▶ Piano (Sample Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitare (Sample) :</strong> La corde pincée injecte nettement plus d’énergie dans le milieu et le haut du spectre — c’est ce qui donne le mordant et le claquement d’attaque.">▶ Guitare (Sample Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Cordes (Sample) :</strong> L’archet entretient même les harmoniques aigus (6×–10×) en continu — offrant ce grain soyeux qui perce facilement dans un mix.">▶ Cordes (Sample Do4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Sinusoïde pure :</strong> Une seule barre à 1× — zéro harmonique. Un son très lisse, presque neutre, sans fréquences aiguës pour le colorer.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Sub &amp; Basses (20 – 250 Hz)</strong>
+          <span>Grosse caisse, basse, assise. Des ondes si amples qu’on les sent souvent dans la poitrine avant de les détailler.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Médiums &amp; Corps (250 Hz – 2 kHz)</strong>
+          <span>Voix, corps du piano, accords de guitare. Trop d’énergie ici rend vite le son « étouffé ».</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Présence &amp; Attaque (2 – 6 kHz)</strong>
+          <span>Consonnes (« T », « K »), claquement du médiator et clarté. Zone où l’oreille est ultra-sensible.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Air &amp; Brillance (6 – 20 kHz)</strong>
+          <span>Scintillement des cymbales, souffle subtil et détails soyeux jusqu’aux limites de l’audition humaine.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Labo d’ondes interactif</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Mettre en pause</button>
+      </div>
+      <h4>Observer deux ondes fusionner en direct</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Les pointillés marquent <strong>1 cycle complet de la fondamentale (vert)</strong>. Dessous vibre la <strong>2e note (orange)</strong> — et la piste 3 tout en bas montre leur véritable <strong>onde combinée</strong> telle qu’elle arrive sur votre tympan.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_FR["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Octave (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Quinte (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Quarte (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">3ce maj (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">3ce min (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">6te maj (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Triton (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">2de min (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. La gamme cachée de la nature</span>
+        <span class="k-ratio-chip">1× à 12× Fondamentale</span>
+      </div>
+      <h4>Ondes stationnaires &amp; Série des harmoniques (1er–12e)</h4>
+      <p>
+        Bloquez une corde à ses deux extrémités et pincez-la : comme les bords ne bougent pas, elle vibre d’un seul bloc ET se découpe en même temps par moitiés (2× plus vite), par tiers (3×), par quarts (4×)… Une seule note renferme donc naturellement toute une échelle d’harmoniques cachés !
+      </p>
+      <p>
+        Touchez les tuiles ! Les sons marqués en violet <strong>7</strong> et <strong>11</strong> (« Fa du cor des Alpes ») tombent <em>entre</em> deux touches de piano : de purs harmoniques naturels.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_FR.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Harm. #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Pourquoi le Majeur semble si naturel :</strong> Les harmoniques <strong>4 : 5 : 6</strong> forment tout de suite un accord majeur lumineux près de la base. L’accord mineur pur se cache bien plus haut vers <strong>10 : 12 : 15</strong> !</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_FR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Série complète (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Accord majeur (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Accord mineur (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Battements acoustiques</span>
+        <span class="k-ratio-chip">Écart en Hz = Puls./s</span>
+      </div>
+      <h4>Quand les ondes « pompent » : accorder à l’oreille</h4>
+      <p>
+        Jouez deux cordes presque à l’unisson : leurs sommets s’additionnent un instant (deux fois plus fort) puis s’opposent (bref creux). Ce balancement (« oua-oua-oua ») s’appelle un <strong>battement</strong>. Le nombre de pulsations par seconde donne exactement l’<strong>écart en Hertz</strong> — quand les cordes sont parfaitement justes, le tremblement disparaît !
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · Stable)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 puls./s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · Scintillement)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · Frottement)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Accordage &amp; Compromis du piano</span>
+        <span class="k-ratio-chip">Écart +23,5 cents</span>
+      </div>
+      <h4>Pourquoi aucun piano au monde n’est accordé « à 100 % pur »</h4>
+      <p>
+        Un étrange caprice des maths : empilez 12 quintes pures (3:2) à la suite et vous dépassez légèrement 7 octaves justes — d’environ <strong>23,5 cents</strong> ! Si un accordeur réglait le piano parfaitement pur en Do majeur, les tonalités lointaines comme Fa♯ majeur sonneraient terriblement faux.
+      </p>
+      <p>
+        L’astuce de la musique moderne s’appelle le <strong>tempérament égal</strong> : l’octave est découpée en 12 mini-pas strictement égaux. Chaque morceau fonctionne dans les 12 tons — au prix d’une tierce majeure (Do–Mi) un peu plus haute de <strong>14 cents</strong> sur le piano. Comparez l’intonation juste et de vrais samples de piano :
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Intonation juste (Pur 5:4)</h5>
+          <p>Zéro battement — fusion lisse, mais inutilisable dans toutes les tonalités :</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Tierce pure (5:4 · lisse)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Triade Do majeur pure</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Piano / Tempérament égal (+14 ct)</h5>
+          <p>Vrais samples studio de piano : léger miroitement — jouable dans les 12 tons :</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Tierce piano (Sample Do4 + Mi4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Do majeur piano (Sample)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  es: function renderPhysicsReferenceHTML_ES() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Cómo nace el sonido</span>
+        <span class="k-ratio-chip">aprox. 343 m/s</span>
+      </div>
+      <h4>Del aire que vibra a la curva sinusoidal</h4>
+      <p>
+        Pulsa una cuerda de guitarra o tararea una nota: algo vibra muy deprisa hacia delante y hacia atrás. Ese temblor empuja las moléculas de aire vecinas y envía una onda de presión a unos <strong>343 metros por segundo</strong> (¡más de 1200 km/h!). Cuando llega a tu oído, el tímpano vibra al mismo ritmo y el cerebro lo traduce en música.
+      </p>
+      <p>
+        Imagina un columpio que va y viene sin la menor sacudida: si se dibuja ese movimiento regular en el tiempo, se obtiene una <strong>sinusoide</strong> (<em>curva seno</em>). Es el ladrillo elemental del sonido: <strong>una sola frecuencia pura</strong>, sin nada alrededor. Los instrumentos reales dibujan ondas mucho más abolladas, porque mezclan varias vibraciones a la vez.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Sinusoide pura (1 frecuencia)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Curva en S bien redonda y sin picos: suena lisa y neutra, como un diapasón o un silbido suave.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Sonido real (fundamental + armónicos)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Varias sinusoides se apilan. Esos picos y valles dan a cada instrumento su personalidad.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hercios (Hz) = velocidad</strong>
+          <span><code>65 Hz</code> (<code>Do2</code> grave) vibra 65 veces por segundo: ¡una onda de <strong>5,24 metros</strong> en la habitación! <code>440 Hz</code> (<code>La4</code>) mide solo <strong>78 cm</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Octava = velocidad doblada</strong>
+          <span>Tu oído razona en proporciones: saltar <code>220 → 440 Hz</code> (+220 Hz) y <code>440 → 880 Hz</code> (+440 Hz) da exactamente la misma impresión: ¡2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Amplitud = volumen</strong>
+          <span>La amplitud del movimiento (en decibelios, dB) hace el sonido más fuerte o más débil, sin cambiar nunca la altura de la nota.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Forma de onda = timbre</strong>
+          <span>Onda lisa = sonido suave tipo flauta. Onda dentada = sonido mordiente tipo trompeta o guitarra saturada.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Para probar: saltos de octava &amp; formas de onda en Do4 (261,6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Sinusoide pura</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Triangular (más suave)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Diente de sierra (mordiente)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. El espectro de frecuencias</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>La huella dactilar del sonido: ¿qué esconde una nota?</h4>
+      <p>
+        Si un piano y una guitarra tocan exactamente el mismo <code>Do4</code>, los reconoces al instante, ¡aunque la nota base tenga la misma frecuencia! El secreto es el <strong>espectro de frecuencias</strong>: cada sonido real es en realidad un equipo de sinusoides que resuenan juntas.
+      </p>
+      <p>
+        Un espectro (como un analizador de ecualizador) muestra, igual que una radiografía, qué frecuencias suenan y con qué volumen: a la izquierda del todo está la fundamental (<code>1×</code>) y a la derecha sus armónicos más rápidos (<code>2×</code> a <code>10×</code>). Elige un sonido para ver y oír su receta:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Sinusoide pura:</strong> Una sola barra en 1×, cero armónicos. Un sonido muy liso, casi neutro, sin frecuencias agudas que lo coloreen.">▶ Sinusoide (Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piano (sample):</strong> Fundamental sólida y primeros armónicos redondos que se apagan con suavidad hacia arriba: de ahí esa redondez cálida.">▶ Piano (sample Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Guitarra (sample):</strong> La cuerda pulsada inyecta claramente más energía en la parte media y alta del espectro: eso da el mordiente y el chasquido del ataque.">▶ Guitarra (sample Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Cuerdas (sample):</strong> El arco mantiene incluso los armónicos agudos (6×–10×) de forma continua, ofreciendo ese grano sedoso que atraviesa fácilmente una mezcla.">▶ Cuerdas (sample Do4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Sinusoide pura:</strong> Una sola barra en 1×, cero armónicos. Un sonido muy liso, casi neutro, sin frecuencias agudas que lo coloreen.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Subgraves &amp; graves (20 – 250 Hz)</strong>
+          <span>Bombo, bajo, base. Ondas tan amplias que a menudo se sienten en el pecho antes de distinguirlas.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Medios &amp; cuerpo (250 Hz – 2 kHz)</strong>
+          <span>Voz, cuerpo del piano, acordes de guitarra. Demasiada energía aquí vuelve el sonido «apagado» enseguida.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Presencia &amp; ataque (2 – 6 kHz)</strong>
+          <span>Consonantes («T», «K»), chasquido de la púa y claridad. Zona en la que el oído es ultrasensible.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Aire &amp; brillo (6 – 20 kHz)</strong>
+          <span>Destello de los platillos, soplo sutil y detalles sedosos hasta los límites de la audición humana.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Laboratorio de ondas interactivo</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Pausar</button>
+      </div>
+      <h4>Observar en directo cómo se funden dos ondas</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Las líneas de puntos marcan <strong>1 ciclo completo de la fundamental (verde)</strong>. Debajo vibra la <strong>2.ª nota (naranja)</strong>, y la pista 3, abajo del todo, muestra su verdadera <strong>onda combinada</strong> tal como llega a tu tímpano.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_ES["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Octava (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Quinta (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Cuarta (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">3.ª may (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">3.ª men (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">6.ª may (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Tritono (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">2.ª men (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. La escala oculta de la naturaleza</span>
+        <span class="k-ratio-chip">1× a 12× la fundamental</span>
+      </div>
+      <h4>Ondas estacionarias &amp; serie armónica (1.º–12.º)</h4>
+      <p>
+        Fija una cuerda por sus dos extremos y púlsala: como los bordes no se mueven, vibra entera Y a la vez se divide en mitades (2× más rápido), en tercios (3×), en cuartos (4×)… ¡Una sola nota contiene de forma natural toda una escala de armónicos ocultos!
+      </p>
+      <p>
+        ¡Toca las fichas! Los sonidos marcados en violeta <strong>7</strong> y <strong>11</strong> («Fa de la trompa alpina») caen <em>entre</em> dos teclas del piano: armónicos naturales puros.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_ES.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Arm. #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Por qué el mayor parece tan natural:</strong> Los armónicos <strong>4 : 5 : 6</strong> forman enseguida un acorde mayor luminoso cerca de la base. ¡El acorde menor puro se esconde mucho más arriba, hacia <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_ES.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Serie completa (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Acorde mayor (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Acorde menor (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Batimientos acústicos</span>
+        <span class="k-ratio-chip">Diferencia en Hz = puls./s</span>
+      </div>
+      <h4>Cuando las ondas «bombean»: afinar de oído</h4>
+      <p>
+        Toca dos cuerdas casi al unísono: sus crestas se suman un instante (el doble de fuerte) y luego se oponen (un breve hueco). Ese vaivén («ua-ua-ua») se llama <strong>batimiento</strong>. El número de pulsaciones por segundo da exactamente la <strong>diferencia en hercios</strong>: cuando las cuerdas están perfectamente afinadas, ¡el temblor desaparece!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · estable)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 puls./s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · centelleo)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · roce)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Afinación &amp; el compromiso del piano</span>
+        <span class="k-ratio-chip">Diferencia +23,5 cents</span>
+      </div>
+      <h4>Por qué ningún piano del mundo está afinado «100 % puro»</h4>
+      <p>
+        Un extraño capricho de las matemáticas: apila 12 quintas puras (3:2) seguidas y superas ligeramente 7 octavas justas, ¡en unos <strong>23,5 cents</strong>! Si un afinador ajustara el piano perfectamente puro en Do mayor, las tonalidades lejanas como Fa♯ mayor sonarían terriblemente desafinadas.
+      </p>
+      <p>
+        El truco de la música moderna se llama <strong>temperamento igual</strong>: la octava se divide en 12 minipasos estrictamente iguales. Cada pieza funciona en las 12 tonalidades, a cambio de una tercera mayor (Do–Mi) unos <strong>14 cents</strong> más alta en el piano. Compara la afinación justa con samples reales de piano:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Afinación justa (pura 5:4)</h5>
+          <p>Cero batimientos: fusión lisa, pero inutilizable en todas las tonalidades:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Tercera pura (5:4 · lisa)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Tríada de Do mayor pura</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Piano / temperamento igual (+14 ct)</h5>
+          <p>Samples reales de piano de estudio: ligero brillo ondulante, tocable en las 12 tonalidades:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Tercera de piano (sample Do4 + Mi4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Do mayor de piano (sample)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  it: function renderPhysicsReferenceHTML_IT() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Come nasce il suono</span>
+        <span class="k-ratio-chip">circa 343 m/s</span>
+      </div>
+      <h4>Dall’aria che vibra alla curva sinusoidale</h4>
+      <p>
+        Pizzica una corda di chitarra o canticchia una nota: qualcosa vibra molto rapidamente avanti e indietro. Questo tremito spinge le molecole d’aria vicine e invia un’onda di pressione a circa <strong>343 metri al secondo</strong> (oltre 1200 km/h!). Quando raggiunge il tuo orecchio, il timpano vibra allo stesso ritmo e il cervello lo traduce in musica.
+      </p>
+      <p>
+        Immagina un’altalena che va avanti e indietro senza il minimo strappo: se tracci quel movimento regolare nel tempo, ottieni una <strong>sinusoide</strong> (<em>curva seno</em>). È il mattoncino elementare del suono: <strong>una sola frequenza pura</strong>, senz’altro attorno. Gli strumenti reali disegnano onde molto più frastagliate, perché mescolano più vibrazioni contemporaneamente.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Sinusoide pura (1 frequenza)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Curva a S ben arrotondata e senza spigoli: suona liscia e neutra, come un diapason o un fischio dolce.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Suono reale (fondamentale + armonici)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Più sinusoidi si sommano tra loro. Quei picchi e avvallamenti danno a ogni strumento la sua personalità.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertz (Hz) = velocità</strong>
+          <span><code>65 Hz</code> (<code>Do2</code> grave) vibra 65 volte al secondo: un’onda lunga <strong>5,24 metri</strong> nella stanza! <code>440 Hz</code> (<code>La4</code>) misura solo <strong>78 cm</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Ottava = velocità raddoppiata</strong>
+          <span>Il tuo orecchio ragiona per rapporti: saltare <code>220 → 440 Hz</code> (+220 Hz) e <code>440 → 880 Hz</code> (+440 Hz) dà esattamente la stessa sensazione: 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Ampiezza = volume</strong>
+          <span>L’ampiezza del movimento (in decibel, dB) rende il suono più forte o più debole, senza mai cambiare l’altezza della nota.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Forma d’onda = timbro</strong>
+          <span>Onda liscia = suono morbido tipo flauto. Onda seghettata = suono incisivo tipo tromba o chitarra distorta.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Da provare: salti d’ottava &amp; forme d’onda sul Do4 (261,6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Sinusoide pura</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Triangolare (più morbida)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Dente di sega (incisiva)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Lo spettro di frequenze</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>L’impronta digitale del suono: che cosa nasconde una nota?</h4>
+      <p>
+        Se un pianoforte e una chitarra suonano esattamente lo stesso <code>Do4</code>, li riconosci all’istante, anche se la nota di base ha la stessa identica frequenza! Il segreto è lo <strong>spettro di frequenze</strong>: ogni suono reale è in realtà una squadra di sinusoidi che risuonano insieme.
+      </p>
+      <p>
+        Uno spettro (come un analizzatore EQ) mostra, come una radiografia, quali frequenze stanno suonando e a quale volume: all’estrema sinistra c’è la fondamentale (<code>1×</code>) e verso destra i suoi armonici più veloci (da <code>2×</code> a <code>10×</code>). Scegli un suono per vedere e ascoltare la sua ricetta:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Sinusoide pura:</strong> Una sola barra su 1×, zero armonici. Un suono molto liscio, quasi neutro, senza frequenze acute che lo colorino.">▶ Sinusoide (Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Pianoforte (sample):</strong> Fondamentale solida e primi armonici rotondi che si attenuano dolcemente verso l’alto: ecco da dove nasce quella rotondità calda.">▶ Pianoforte (sample Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Chitarra (sample):</strong> La corda pizzicata immette molta più energia nella parte media e medio-alta dello spettro: è ciò che conferisce mordente e schiocco all’attacco.">▶ Chitarra (sample Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Archi (sample):</strong> L’archetto sostiene con continuità anche gli armonici acuti (6×–10×), regalando quella grana setosa che emerge con facilità in un mix.">▶ Archi (sample Do4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Sinusoide pura:</strong> Una sola barra su 1×, zero armonici. Un suono molto liscio, quasi neutro, senza frequenze acute che lo colorino.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Sub-bassi &amp; bassi (20 – 250 Hz)</strong>
+          <span>Cassa, basso, fondamenta. Onde così ampie che spesso si avvertono nel petto prima ancora di distinguerle.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Medi &amp; corpo (250 Hz – 2 kHz)</strong>
+          <span>Voce, corpo del pianoforte, accordi di chitarra. Troppa energia qui rende subito il suono «ovattato».</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Presenza &amp; attacco (2 – 6 kHz)</strong>
+          <span>Consonanti («T», «K»), schiocco del plettro e definizione. Zona in cui l’orecchio è ultrasensibile.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Aria &amp; brillantezza (6 – 20 kHz)</strong>
+          <span>Scintillio dei piatti, soffio sottile e dettagli setosi fino ai limiti dell’udito umano.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Laboratorio d’onde interattivo</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Pausa</button>
+      </div>
+      <h4>Osservare dal vivo come si fondono due onde</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Le linee tratteggiate segnano <strong>1 ciclo completo della fondamentale (verde)</strong>. Sotto vibra la <strong>2ª nota (arancione)</strong>, e la traccia 3, in fondo, mostra la loro vera <strong>onda combinata</strong> proprio come raggiunge il tuo timpano.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_IT["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Ottava (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Quinta (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Quarta (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">3ª magg (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">3ª min (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">6ª magg (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Tritono (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">2ª min (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. La scala nascosta della natura</span>
+        <span class="k-ratio-chip">da 1× a 12× la fondamentale</span>
+      </div>
+      <h4>Onde stazionarie &amp; serie degli armonici (1°–12°)</h4>
+      <p>
+        Fissa una corda ai due estremi e pizzicala: poiché i bordi restano fermi, vibra per intero E allo stesso tempo si divide a metà (2× più veloce), in terzi (3×), in quarti (4×)… Una sola nota contiene per natura un’intera scala di armonici nascosti!
+      </p>
+      <p>
+        Tocca i riquadri! I suoni segnati in viola <strong>7</strong> e <strong>11</strong> («Fa del corno alpino») cadono <em>tra</em> due tasti del pianoforte: armonici naturali puri.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_IT.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Arm. #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Perché il maggiore suona così naturale:</strong> Gli armonici <strong>4 : 5 : 6</strong> formano subito una triade maggiore luminosa vicino alla base. L’accordo minore puro si nasconde molto più in alto, verso <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_IT.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Serie completa (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Accordo maggiore (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Accordo minore (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Battimenti acustici</span>
+        <span class="k-ratio-chip">Differenza in Hz = puls./s</span>
+      </div>
+      <h4>Quando le onde «pulsano»: accordare a orecchio</h4>
+      <p>
+        Suona due corde quasi all’unisono: le loro creste si sommano per un istante (il doppio più forti) e poi si oppongono (un breve vuoto). Quel va e vieni («ua-ua-ua») si chiama <strong>battimento</strong>. Il numero di pulsazioni al secondo indica esattamente la <strong>differenza in hertz</strong>: quando le corde sono perfettamente accordate, il tremolio sparisce!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · stabile)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 puls./s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · scintillio)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · attrito)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Accordatura &amp; il compromesso del pianoforte</span>
+        <span class="k-ratio-chip">Scarto +23,5 cent</span>
+      </div>
+      <h4>Perché nessun pianoforte al mondo è accordato «100% puro»</h4>
+      <p>
+        Uno strano scherzo della matematica: impila 12 quinte pure (3:2) di fila e superi leggermente 7 ottave giuste, di circa <strong>23,5 cent</strong>! Se un accordatore regolasse il pianoforte perfettamente puro in Do maggiore, le tonalità lontane come Fa♯ maggiore suonerebbero terribilmente stonate.
+      </p>
+      <p>
+        Il trucco della musica moderna si chiama <strong>temperamento equabile</strong>: l’ottava viene divisa in 12 micro-passi rigorosamente uguali. Ogni brano funziona in tutte e 12 le tonalità, al prezzo di una terza maggiore (Do–Mi) più alta di circa <strong>14 cent</strong> sul pianoforte. Confronta l’intonazione giusta con veri sample di pianoforte:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Intonazione giusta (pura 5:4)</h5>
+          <p>Zero battimenti: fusione liscia, ma inutilizzabile in tutte le tonalità:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Terza pura (5:4 · liscia)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Triade di Do maggiore pura</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Pianoforte / temperamento equabile (+14 ct)</h5>
+          <p>Veri sample di pianoforte da studio: leggero luccichio ondeggiante, suonabile in tutte e 12 le tonalità:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Terza di pianoforte (sample Do4 + Mi4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Do maggiore di pianoforte (sample)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  pl: function renderPhysicsReferenceHTML_PL() {
+  const waveBanner = typeof currentWaveExplainKey !== "undefined"
+    ? (PHYSICS_WAVE_EXPLANATIONS_PL[currentWaveExplainKey] || PHYSICS_WAVE_EXPLANATIONS_PL["2,1"])
+    : PHYSICS_WAVE_EXPLANATIONS_PL["2,1"];
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Jak powstaje dźwięk i fala</span>
+        <span class="k-ratio-chip">ok. 343 m/s</span>
+      </div>
+      <h4>Od drgającego powietrza do krzywej sinusoidalnej</h4>
+      <p>
+        Kiedy szarpniesz strunę gitary albo zaczniesz nucić, coś bardzo szybko drga tam i z powrotem. Te drgania popychają cząsteczki powietrza obok — i jak zmarszczki na wodzie wysyłają falę ciśnienia z prędkością ok. <strong>343 metrów na sekundę</strong> (ponad 1200 km/h!). Gdy dotrze do ucha, Twoja błona bębenkowa drga w tym samym rytmie, a mózg zamienia to w muzykę.
+      </p>
+      <p>
+        Wyobraź sobie huśtawkę płynnie bujającą się bez żadnych szarpnięć: jeśli rozrysujesz ten ruch w czasie, wyjdzie <strong>krzywa sinusoidalna</strong>. To najprostsza cegiełka każdego brzmienia — ma dokładnie <strong>jedną częstotliwość</strong> i nic poza tym. Prawdziwe instrumenty rysują falę znacznie bardziej „pofalowaną”, bo mieszają mnóstwo dodatkowych drgań naraz.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Czysta sinusoida (1 częstotliwość)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Gładka litera S bez ostrych zagięć — brzmi czysto i neutralnie, jak kamerton albo ciche gwizdanie.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Prawdziwy dźwięk (Podstawa + Alikwoty)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Wiele sinusoid nakłada się na siebie. Te garby i ząbki nadają instrumentom własny głos.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Herce (Hz) = Tempo drgań</strong>
+          <span><code>65 Hz</code> (niskie <code>C</code>) drga 65 razy na sekundę — to fala o długości <strong>5,24 metra</strong> w pokoju! <code>440 Hz</code> (<code>a¹</code>) ma już tylko <strong>78 cm</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Oktawa = Podwójne tempo</strong>
+          <span>Ucho ocenia proporcje: skok <code>220 → 440 Hz</code> (+220 Hz) i <code>440 → 880 Hz</code> (+440 Hz) brzmi tak samo — oba to 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Amplituda = Głośność</strong>
+          <span>Siła wychylenia fali (decybele, dB) zmienia głośność, ale nigdy nie zmienia wysokości dźwięku.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Kształt fali = Barwa</strong>
+          <span>Gładka fala = miękki dźwięk jak flet. Ostra i kanciasta = zadziorna jak trąbka czy przesterowana gitara.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Posłuchaj na żywo — skoki oktaw i kształty fal na c¹ (261,6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Czysta sinusoida</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Trójkąt (miększy)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Piła (zadziorna)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Widmo częstotliwości</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>Odcisk palca dźwięku: co kryje się w jednej nucie?</h4>
+      <p>
+        Jeśli fortepian i gitara zagrają dokładnie to samo <code>c¹</code>, od razu je odróżnisz — mimo że główna wysokość dźwięku jest identyczna! Sekret tkwi w <strong>widmie częstotliwości</strong>: każdy naturalny dźwięk to cała drużyna sinusoid grających naraz.
+      </p>
+      <p>
+        Widmo (jak słupki w odtwarzaczu czy korektorze EQ) działa jak zdjęcie rentgenowskie brzmienia: z lewej stoi ton główny (<code>1×</code>), a dalej w prawo jego szybsze alikwoty (<code>2×</code> do <code>10×</code>). Wybierz brzmienie i sprawdź różnicę:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Czysty ton sinusoidalny:</strong> Tylko jeden słupek na 1× — zero alikwotów. Brzmi gładko i sterylnie, bo nie barwią go wyższe częstotliwości.">▶ Sinusoida (c¹)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Fortepian (Sample):</strong> Mocny ton bazowy i pełne dolne alikwoty, które łagodnie cichną w górę — stąd ciepłe, okrągłe brzmienie.">▶ Fortepian Sample (c¹)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitara (Sample):</strong> Szarpnięta struna wrzuca znacznie więcej energii w środkowe i górne słupki — to daje wyraźny atak i blask.">▶ Gitara Sample (c¹)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Smyczki (Sample):</strong> Smyczek stale podtrzymuje nawet wysokie alikwoty (6×–10×). Dlatego smyczki lśnią jedwabiście i przebijają się w miksie.">▶ Smyczki Sample (c¹)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Czysty ton sinusoidalny:</strong> Tylko jeden słupek na 1× — zero alikwotów. Brzmi gładko i sterylnie, bo nie barwią go wyższe częstotliwości.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Sub i Bas (20 – 250 Hz)</strong>
+          <span>Stopa perkusyjna, bas, fundament. Długie fale, które często czujesz w klatce piersiowej szybciej niż analizujesz słuchem.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Środek i Ciało (250 Hz – 2 kHz)</strong>
+          <span>Wokal, korpus fortepianu i akordy gitary. Za dużo w tym paśmie brzmi szybko „pudełkowato”.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Prezencja i Atak (2 – 6 kHz)</strong>
+          <span>Spółgłoski („T”, „K”), klik kostki i wyrazistość. W tym zakresie ludzkie ucho jest wyjątkowo wyczulone.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Powietrze i Blask (6 – 20 kHz)</strong>
+          <span>Szelest talerzy, oddech i drobny pył najwyższych alikwotów aż po granicę ludzkiego słuchu.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Interaktywne laboratorium fal</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Wstrzymaj falę</button>
+      </div>
+      <h4>Zobacz, jak łączą się dwie fale na żywo</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Przerywane linie wyznaczają <strong>1 pełny cykl dźwięku bazowego (zielony)</strong>. Pod spodem drga <strong>2. ton (pomarańczowy)</strong>, a najniżej 3. ścieżka pokazuje prawdziwą <strong>falę mieszaną</strong>, która trafia prosto do Twojego bębenka.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${waveBanner}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Oktawa (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Kwinta (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Kwarta (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">Tercja w. (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">Tercja m. (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">Seksta w. (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Tryton (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">Sekunda m. (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Wbudowana skala natury</span>
+        <span class="k-ratio-chip">1× do 12× Podstawa</span>
+      </div>
+      <h4>Fale stojące i naturalny szereg alikwotowy (1–12)</h4>
+      <p>
+        Złap strunę za oba końce i ją szarpnij: ponieważ końce nie mogą się ruszać, struna drga jako całość ORAZ jednocześnie dzieli się na połówki (2× szybciej), trzecie części (3×), ćwiartki (4×)… W jednej pojedynczej nucie kryje się cała drabina ukrytych dźwięków!
+      </p>
+      <p>
+        Klikaj kafelki! Fioletowe tony <strong>7</strong> i <strong>11</strong> („alpejskie F”) wypadają <em>między</em> klawiszami fortepianu — to czysta natura bez korekt stroju.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_PL.map(o => `
+          <button class="overtone-btn ${o.special ? "is-blue" : ""}" data-play-freqs="${o.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Ton #${o.num}</span>
+            <span class="overtone-note">${o.note}</span>
+            <span class="overtone-ratio">${o.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Dlaczego dur brzmi tak naturalnie:</strong> Alikwoty <strong>4 : 5 : 6</strong> same z siebie tworzą pogodny akord durowy u podstawy. Czyste moll chowa się znacznie wyżej na <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="65.41,130.82,196.23,261.64,327.05,392.46,457.87,523.28,588.69,654.1,719.51,784.92" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Cały szereg (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Rdzeń dur (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Rdzeń moll (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Dudnienia akustyczne</span>
+        <span class="k-ratio-chip">Różnica Hz = Puls/s</span>
+      </div>
+      <h4>Gdy fale „pompują”: strojenie ze słuchu</h4>
+      <p>
+        Zagraj dwie struny niemal tak samo wysoko, a ich grzbiety na chwilę się dodadzą (dwa razy głośniej) i zaraz zniosą (krótki spadek). To słyszalne falowanie („łau-łau-łau”) to <strong>dudnienie</strong>. Liczba pulsów na sekundę równa się dokładnej <strong>różnicy w Hz</strong> — gdy struny są dobrze nastrojone, falowanie całkiem cichnie!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · idealnie równo)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 pulsy/s)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · szybkie drżenie)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · szorstkie tarcie)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Strój a kompromis fortepianu</span>
+        <span class="k-ratio-chip">Luka +23,5 centa</span>
+      </div>
+      <h4>Dlaczego żaden fortepian na świecie nie jest „absolutnie czysty”</h4>
+      <p>
+        Dziwny kaprys matematyki: ułóż 12 idealnych kwint (3:2) jedna na drugiej, a wylądujesz ciut za wysoko — o około <strong>23,5 centa</strong> powyżej 7 dokładnych oktaw! Gdyby stroiciel ustawił fortepian zupełnie czysto dla C-dur, odległe tonacje jak Fis-dur brzmiałyby okropnie fałszywie.
+      </p>
+      <p>
+        Sprytny kompromis współczesnej muzyki to <strong>strój równomiernie temperowany</strong>: oktawę dzieli się na 12 idealnie równych kroczków. Teraz każdy utwór działa w dowolnej tonacji — ale w zamian tercja wielka (C–E) na fortepianie brzmi o <strong>14 centów wyżej</strong> niż czysta natura. Porównaj czyste proporcje i prawdziwe sample fortepianu:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Strój czysty (5:4)</h5>
+          <p>Zero dudnień — gładkie zlanie, ale nie działa we wszystkich tonacjach:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Czysta tercja (5:4 · gładko)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Czysty trójdźwięk C</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Fortepian / Temperowany (+14 c.)</h5>
+          <p>Prawdziwe studyjne sample fortepianu: lekkie migotanie — grasz w każdych 12 tonacjach:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Tercja fortepianu (Sample C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ C-dur fortepianu (Sample)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  tr: function renderPhysicsReferenceHTML_TR() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Ses nasıl doğar?</span>
+        <span class="k-ratio-chip">yaklaşık 343 m/s</span>
+      </div>
+      <h4>Titreşen havadan sinüs eğrisine</h4>
+      <p>
+        Bir gitar teline dokun ya da bir nota mırıldan: bir şey çok hızlı biçimde ileri geri titreşir. Bu titreme yakındaki hava moleküllerini iter ve saniyede yaklaşık <strong>343 metre</strong> (saatte 1200 km'nin üzerinde!) hızla bir basınç dalgası gönderir. Kulağına ulaştığında kulak zarın aynı ritimde titreşir ve beynin bunu müziğe çevirir.
+      </p>
+      <p>
+        Hiç sarsılmadan ileri geri sallanan bir salıncak hayal et: bu düzenli hareketi zaman içinde çizersen bir <strong>sinüs dalgası</strong> elde edersin. Sesin en temel yapı taşıdır: <strong>çevresinde başka hiçbir şey olmayan saf bir tek frekans</strong>. Gerçek çalgılar ise aynı anda birden fazla titreşimi karıştırdığı için çok daha girintili çıkıntılı dalgalar çizer.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Saf sinüs dalgası (1 frekans)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Keskin köşesiz, yuvarlak S eğrisi: bir diyapazon ya da yumuşak bir ıslık gibi pürüzsüz ve nötr duyulur.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Gerçek ses (kök ses + doğuşkanlar)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Birden çok sinüs dalgası üst üste eklenir. O tepeler ve çukurlar her çalgıya kendi kişiliğini verir.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Hertz (Hz) = hız</strong>
+          <span><code>65 Hz</code> (pes <code>Do2</code>) saniyede 65 kez titreşir: odada <strong>5,24 metre</strong> uzunluğunda bir dalga! <code>440 Hz</code> (<code>La4</code>) ise yalnızca <strong>78 cm</strong>'dir.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Oktav = iki kat hız</strong>
+          <span>Kulağın oranlarla düşünür: <code>220 → 440 Hz</code> (+220 Hz) ve <code>440 → 880 Hz</code> (+440 Hz) atlayışları birebir aynı hissi verir: 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Genlik = ses şiddeti</strong>
+          <span>Hareketin genişliği (desibel, dB cinsinden) sesi daha yüksek ya da daha alçak yapar, ama notanın perdesini asla değiştirmez.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Dalga biçimi = tını</strong>
+          <span>Pürüzsüz dalga = flüt gibi yumuşak ses. Testere dişli dalga = trompet ya da distorsiyonlu gitar gibi keskin ses.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Dene: Do4 (261,6 Hz) üzerinde oktav atlayışları &amp; dalga biçimleri:</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Saf sinüs</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Üçgen (daha yumuşak)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Testere dişi (keskin)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Frekans spektrumu</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>Sesin parmak izi: Bir notanın içinde neler saklı?</h4>
+      <p>
+        Bir piyano ile bir gitar birebir aynı <code>Do4</code> notasını çaldığında, temel frekansları aynı olmasına rağmen ikisini anında ayırt edersin! Sır <strong>frekans spektrumunda</strong> yatar: her gerçek ses aslında birlikte tınlayan bir sinüs dalgaları ekibidir.
+      </p>
+      <p>
+        Bir spektrum (EQ analizörü gibi), röntgen misali hangi frekansların ne kadar yüksek çaldığını gösterir: en solda kök ses (<code>1×</code>), sağa doğru ise daha hızlı doğuşkanları (<code>2×</code>'ten <code>10×</code>'a kadar) yer alır. Tarifini görmek ve duymak için bir ses seç:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Saf sinüs:</strong> 1× üzerinde tek bir çubuk, sıfır doğuşkan. Rengini değiştiren tiz frekanslar olmadan çok pürüzsüz, neredeyse nötr bir ses.">▶ Sinüs (Do4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Piyano (örnek):</strong> Güçlü kök ses ve yukarı doğru yumuşakça sönen dolgun ilk doğuşkanlar: o sıcak yuvarlaklık buradan gelir.">▶ Piyano (Do4 örneği)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Gitar (örnek):</strong> Çekilen tel spektrumun orta ve üst-orta bölgesine çok daha fazla enerji yükler: atağa keskinlik ve parlaklık veren budur.">▶ Gitar (Do4 örneği)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Yaylılar (örnek):</strong> Yay tiz doğuşkanları da (6×–10×) kesintisiz besler ve mikste kolayca öne çıkan o ipeksi dokuyu kazandırır.">▶ Yaylılar (Do4 örneği)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Saf sinüs:</strong> 1× üzerinde tek bir çubuk, sıfır doğuşkan. Rengini değiştiren tiz frekanslar olmadan çok pürüzsüz, neredeyse nötr bir ses.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Sub-bas &amp; bas (20 – 250 Hz)</strong>
+          <span>Kick, bas gitar, temel yapı. Çoğu zaman ayırt etmeden önce göğsünde hissettiğin kadar uzun dalgalar.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Orta &amp; gövde (250 Hz – 2 kHz)</strong>
+          <span>Vokal, piyano gövdesi, gitar akorları. Burada fazla enerji birikirse ses hemen «boğuk» duyulur.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Varlık &amp; atak (2 – 6 kHz)</strong>
+          <span>Ünsüzler («T», «K»), pena vuruşu ve netlik. Kulağın en hassas olduğu bölge.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Hava &amp; parlaklık (6 – 20 kHz)</strong>
+          <span>Zillerin ışıltısı, ince nefes dokusu ve insan işitme sınırına kadar uzanan ipeksi ayrıntılar.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Etkileşimli dalga laboratuvarı</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Duraklat</button>
+      </div>
+      <h4>İki dalganın nasıl kaynaştığını canlı izle</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Kesikli çizgiler <strong>kök sesin (yeşil) 1 tam döngüsünü</strong> işaretler. Altında <strong>2. nota (turuncu)</strong> titreşir; en alttaki 3. iz ise kulak zarına gerçekten ulaşan <strong>bileşik dalgayı</strong> gösterir.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_TR["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Oktav (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Beşli (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Dörtlü (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">Büyük 3'lü (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">Küçük 3'lü (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">Büyük 6'lı (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Triton (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">Küçük 2'li (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Doğanın gizli dizisi</span>
+        <span class="k-ratio-chip">Kök sesin 1× – 12× katı</span>
+      </div>
+      <h4>Duran dalgalar &amp; doğuşkanlar serisi (1.–12.)</h4>
+      <p>
+        İki ucundan sabitlenmiş bir teli çek: uçlar sabit kaldığı için tel hem bir bütün olarak titreşir HEM DE aynı anda yarıya (2× hızlı), üçte bire (3×), dörtte bire (4×) bölünür… Tek bir nota doğası gereği gizli bir doğuşkanlar dizisini içinde taşır!
+      </p>
+      <p>
+        Kutucuklara dokun! Morla işaretli <strong>7</strong> ve <strong>11</strong> («Alp kornosu Fa'sı») iki piyano tuşunun <em>arasına</em> düşer: saf doğal doğuşkanlar.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_TR.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Doğ. #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Majörün neden bu kadar doğal duyulduğu:</strong> <strong>4 : 5 : 6</strong> doğuşkanları tabana çok yakın bir yerde hemen parlak bir majör üçlü akor oluşturur. Saf minör akor ise çok daha yukarıda, <strong>10 : 12 : 15</strong> civarında gizlenir!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_TR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Tüm seri (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Majör akor (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Minör akor (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Akustik vurular</span>
+        <span class="k-ratio-chip">Hz farkı = vuru/sn</span>
+      </div>
+      <h4>Dalgalar «attığında»: kulaktan akort etmek</h4>
+      <p>
+        Neredeyse ünison iki teli birlikte çal: tepeleri bir anlığına toplanır (iki kat güçlü), sonra birbirini söndürür (kısa bir çöküş). Bu gidip gelmeye («va-va-va») <strong>vuru (beat)</strong> denir. Saniyedeki atım sayısı tam olarak <strong>hertz farkını</strong> verir: teller kusursuz akortlandığında o titreme tamamen kaybolur!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · sabit)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 vuru/sn)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · parıltı)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · sürtünme)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Akort &amp; piyano uzlaşması</span>
+        <span class="k-ratio-chip">+23,5 sent fark</span>
+      </div>
+      <h4>Dünyadaki hiçbir piyano neden «%100 saf» akortlu değildir?</h4>
+      <p>
+        Matematiğin ilginç bir şakası: 12 saf beşliyi (3:2) art arda üst üste koyduğunda 7 tam oktavı yaklaşık <strong>23,5 sent</strong> aşarsın! Bir akortçu piyanoyu Do majörde kusursuz saf akortlasaydı, Fa♯ majör gibi uzak tonlar korkunç derecede bozuk tınlardı.
+      </p>
+      <p>
+        Modern müziğin çözümü <strong>eşit tampere sistemdir</strong>: oktav birbirine kesinlikle eşit 12 küçük adıma bölünür. Her parça 12 tonun tamamında çalışır; bunun bedeli ise piyanoda büyük üçlünün (Do–Mi) yaklaşık <strong>14 sent</strong> daha tiz olmasıdır. Saf entonasyonu gerçek piyano örnekleriyle karşılaştır:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Saf entonasyon (5:4)</h5>
+          <p>Sıfır vuru: pürüzsüz kaynaşma, ama tüm tonlarda kullanılamaz:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Saf üçlü (5:4 · pürüzsüz)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Saf Do majör üçlü akor</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Piyano / eşit tampere (+14 ct)</h5>
+          <p>Gerçek stüdyo piyano örnekleri: hafif dalgalı parıltı, 12 tonun hepsinde çalınabilir:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Piyano üçlüsü (Do4 + Mi4 örneği)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ Piyano Do majör (örnek)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  uk: function renderPhysicsReferenceHTML_UK() {
+  const waveBanner = typeof currentWaveExplainKey !== "undefined"
+    ? (PHYSICS_WAVE_EXPLANATIONS_UK[currentWaveExplainKey] || PHYSICS_WAVE_EXPLANATIONS_UK["2,1"])
+    : PHYSICS_WAVE_EXPLANATIONS_UK["2,1"];
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. Як народжується звук і хвиля</span>
+        <span class="k-ratio-chip">прибл. 343 м/с</span>
+      </div>
+      <h4>Від тремтіння повітря до синусоїди</h4>
+      <p>
+        Коли ти смикаєш гітарну струну або починаєш мугикати, щось дуже швидко тремтить туди-сюди. Це тремтіння штовхає сусідні молекули повітря — наче кола по воді, кімнатою біжить хвиля тиску зі швидкістю близько <strong>343 метрів за секунду</strong> (понад 1200 км/год!). Коли вона долітає до вуха, барабанна перетинка вібрує в тому ж ритмі, а мозок перетворює це на музику.
+      </p>
+      <p>
+        Уяви гойдалку, що плавно рухається вперед-назад без жодних ривків: якщо намалювати цей рух у часі, вийде <strong>синусоїда</strong> (<em>синусна крива</em>). Це найчистіша цеглинка звуку — лише <strong>одна-єдина частота</strong> без жодних домішок. Живі інструменти коливаються куди «горбистіше», бо змішують багато хвиль одразу.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>Чиста синусоїда (1 частота)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Гладенька S-крива без гострих кутів — звучить рівно й нейтрально, як камертон або тихий свист.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>Живий звук (Основа + Обертони)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Кілька синусоїд накладаються разом. Саме ці зубці й вигини надають кожному інструменту власний голос.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Герци (Гц) = Темп коливань</strong>
+          <span><code>65 Гц</code> (низьке <code>C2</code>) коливається 65 разів за секунду — це хвиля завдовжки <strong>5,24 метра</strong> в кімнаті! <code>440 Гц</code> (<code>A4</code>) має вже лише <strong>78 см</strong>.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Октава = Подвійний темп</strong>
+          <span>Вухо мислить пропорціями: стрибки <code>220 → 440 Гц</code> (+220 Гц) і <code>440 → 880 Гц</code> (+440 Гц) здаються абсолютно однаковим кроком — 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Амплітуда = Гучність</strong>
+          <span>Розмах хвилі (у децибелах, дБ) робить звук голоснішим або тихішим, але ніколи не змінює висоту тону.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Форма хвилі = Тембр</strong>
+          <span>Плавна хвиля = м’яка, як флейта. Гостра й зубчаста = пробивна, як труба чи перевантажена електрогітара.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>Послухай сам — стрибок на октаву та форми хвиль на C4 (261,6 Гц):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Гц</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ Чиста синусоїда</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ Трикутник (м’якший)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ Пила (кусача)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. Частотний спектр</span>
+        <span class="k-ratio-chip">20 Гц – 20 кГц</span>
+      </div>
+      <h4>Звуковий відбиток пальця: що ховається всередині ноти?</h4>
+      <p>
+        Якщо фортепіано й гітара зіграють одну й ту саму ноту <code>C4</code>, ти миттєво їх розрізниш — хоча головна частота однакова! Секрет криється у <strong>частотному спектрі</strong>: кожен реальний звук — це ціла команда синусоїд, що звучать разом.
+      </p>
+      <p>
+        Спектр (як стовпчики в еквалайзері плеєра) працює немов рентген звуку: зліва стоїть основний тон (<code>1×</code>), а праворуч світяться його швидші обертони (<code>2×</code> до <code>10×</code>). Обери тембр і послухай різницю:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>Чистий синус:</strong> Лише один стовпчик на 1× — нуль обертонів. Звучить гладко й стерильно, бо немає вищих частот для забарвлення.">▶ Синусоїда (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Фортепіано (Семпл):</strong> Сильний основний тон і теплі нижні обертони, що плавно згасають угору — саме тому рояль звучить об’ємно.">▶ Семпл фортепіано (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>Гітара (Семпл):</strong> Щипок струни додає набагато більше енергії в середні й верхні стовпчики — звідси виразна атака та яскравість.">▶ Семпл гітари (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>Струнні (Семпл):</strong> Смичок постійно підживлює навіть високі обертони (6×–10×). Тому струнні шовковисто мерехтять і прорізають мікс.">▶ Семпл струнних (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>Чистий синус:</strong> Лише один стовпчик на 1× — нуль обертонів. Звучить гладко й стерильно, бо немає вищих частот для забарвлення.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>Саб і Бас (20 – 250 Гц)</strong>
+          <span>Бочка, бас-гітара, опора. Довгі хвилі, які часто відчуваєш грудьми ще до того, як розбереш ноту.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Середина і Тіло (250 Гц – 2 кГц)</strong>
+          <span>Вокал, корпус піаніно, акорди гітари. Надлишок тут швидко звучить глухо і «коробково».</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Присутність і Чіткість (2 – 6 кГц)</strong>
+          <span>Приголосні («Т», «К»), клацання медіатора. У цій зоні людське вухо найчутливіше.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>Повітря і Блиск (6 – 20 кГц)</strong>
+          <span>Дзвін тарілок, подих і шовковий верхній пил обертонів аж до межі слуху.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. Інтерактивна лабораторія хвиль</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ Пауза хвилі</button>
+      </div>
+      <h4>Спостерігай наживо, як зливаються дві хвилі</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        Пунктир позначає <strong>1 повний цикл основного тону (зелений)</strong>. Під ним біжить <strong>2-й тон (оранжевий)</strong>, а найнижче 3-тя доріжка малює справжню <strong>змішану хвилю</strong>, що доходить до барабанної перетинки.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${waveBanner}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">Октава (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">Квінта (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">Кварта (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">Вел. 3 (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">Мал. 3 (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">Вел. 6 (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">Тритон (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">Мал. 2 (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. Вбудований звукоряд природи</span>
+        <span class="k-ratio-chip">1× до 12× Основа</span>
+      </div>
+      <h4>Стоячі хвилі та натуральний звукоряд обертонів (1–12)</h4>
+      <p>
+        Затисни струну з обох кінців і смикни: краї стоять нерухомо, тож струна вібрує цілком І водночас ділиться навпіл (2× швидше), на третини (3×), чверті (4×)… Тому одна нота приховує цілу драбину обертонів!
+      </p>
+      <p>
+        Натискай на плитки! Бузкові тони <strong>7</strong> і <strong>11</strong> («альпійське фа») лягають <em>між</em> клавішами рояля — це чиста природа без підлаштування.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_UK.map(o => `
+          <button class="overtone-btn ${o.special ? "is-blue" : ""}" data-play-freqs="${o.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">Тон #${o.num}</span>
+            <span class="overtone-note">${o.note}</span>
+            <span class="overtone-ratio">${o.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>Чому мажор звучить так природно:</strong> Обертони <strong>4 : 5 : 6</strong> самі по собі дають яскравий мажорний акорд внизу, а чистий мінор ховається значно вище на <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="65.41,130.82,196.23,261.64,327.05,392.46,457.87,523.28,588.69,654.1,719.51,784.92" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ Весь звукоряд (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ Мажорне ядро (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ Мінорне ядро (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. Акустичне биття</span>
+        <span class="k-ratio-chip">Різниця Гц = Пульс/с</span>
+      </div>
+      <h4>Коли хвилі «качають»: налаштування на слух</h4>
+      <p>
+        Зіграй дві майже однакові струни — їхні гребені то збігаються (вдвічі голосніше), то гасять одне одного (короткий спад). Це «вау-вау-вау» називають <strong>биттям</strong>. Число пульсацій на секунду дорівнює <strong>різниці в Гц</strong> — коли стрій ідеальний, хвилювання повністю стихає!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Гц (440+440 · ідеально рівно)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Гц (440+442 · 2 пульс./с)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Гц (440+446 · швидке тремтіння)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Гц (440+466 · шорстке тертя)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. Стрій та компроміс фортепіано</span>
+        <span class="k-ratio-chip">Розрив +23,5 цента</span>
+      </div>
+      <h4>Чому жодне фортепіано у світі не настроєне «на 100% чисто»</h4>
+      <p>
+        Дивний жарт математики: склади 12 ідеальних квінт (3:2) одна за одною — і вийде трошки вище за 7 чистих октав, приблизно на <strong>23,5 цента</strong>! Якби майстер настроїв рояль абсолютно чисто під до мажор, далекі тональності на кшталт Фа♯ мажору різали б вухо.
+      </p>
+      <p>
+        Мудрий компроміс сучасної музики — <strong>рівномірна темперація</strong>: октаву просто ділять на 12 однакових міні-кроків. Тепер кожна пісня звучить вільно в усіх тональностях — зате велика терція (C–E) на фортепіано на <strong>14 центів вища</strong> за чисту природу. Порівняй чистий стрій і справжні семпли фортепіано:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>Чистий стрій (5:4)</h5>
+          <p>Нуль биття — гладке злиття, але працює не в усіх тональностях:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ Чиста терція (5:4 · гладко)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ Чистий тризвук C</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Фортепіано / Рівномірна (+14 ц.)</h5>
+          <p>Справжні студійні семпли фортепіано: легке мерехтіння — грай у всіх 12 тональностях:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ Фортепіанна терція (Семпл C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ C-мажор фортепіано (Семпл)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  ur: function renderPhysicsReferenceHTML_UR() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. آواز اور موجیں کیسے بنتی ہیں</span>
+        <span class="k-ratio-chip">تقریباً 343 m/s</span>
+      </div>
+      <h4>ہوا کے ارتعاش سے سائن ویو (Sine Curve) تک</h4>
+      <p>
+        جب آپ گٹار کا تار چھیڑتے ہیں یا گنگنانے لگتے ہیں تو کوئی چیز بڑی تیزی سے آگے پیچھے لرزتی ہے۔ یہ لرزش پاس کے ہوائی ذرات کو دھکیلتی ہے — بالکل پانی کی لہروں کی طرح تقریباً <strong>343 میٹر فی سیکنڈ</strong> کی رفتار سے دباؤ کی لہر کمرے میں پھیلتی ہے۔ جب یہ لہر کان تک پہنچتی ہے تو کان کا پردہ اسی تال پر ہلتا ہے اور دماغ اسے موسیقی بنا دیتا ہے۔
+      </p>
+      <p>
+        تصور کریں ایک جھولا جو بنا کسی جھٹکے کے نہایت ہموار آگے پیچھے جھول رہا ہو: اگر وقت کے ساتھ اس نرم حرکت کا گراف بنائیں تو <strong>سائن ویو (Sine Curve)</strong> بنتی ہے۔ یہ آواز کا سب سے خالص اور بنیادی حصہ ہے — اس میں بس <strong>ایک ہی فریکوئنسی</strong> ہوتی ہے۔ اصلی ساز البتہ کہیں زیادہ اُبھری ہوئی لہر بناتے ہیں کیونکہ وہ کئی اضافی لہروں کو آپس میں ملاتے ہیں۔
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>خالص سائن ویو (صرف 1 فریکوئنسی)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>بغیر کسی نوک کے گول S-شکل — بالکل صاف اور سادہ سنائی دیتی ہے، جیسے ٹیوننگ فورک یا ہلکی سیٹی۔</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>اصلی آواز (بنیادی سُر + اوورٹونز)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>کئی سائن ویوز اوپر نیچے جڑ جاتی ہیں۔ یہی اُتار چڑھاؤ ہر ساز کو اس کا خاص انداز دیتے ہیں۔</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>ہرٹز (Hz) = لرزنے کی رفتار</strong>
+          <span><code>65 Hz</code> (نیچا <code>C2</code>) فی سیکنڈ 65 بار لرزتا ہے — کمرے میں <strong>5.24 میٹر</strong> لمبی لہر! <code>440 Hz</code> (<code>A4</code>) صرف <strong>78 سینٹی میٹر</strong> رہ جاتی ہے۔</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>آکٹیو = دوگنی رفتار</strong>
+          <span>آپ کا کان نسبتیں محسوس کرتا ہے: <code>220 → 440 Hz</code> (+220 Hz) اور <code>440 → 880 Hz</code> (+440 Hz) بالکل یکساں فاصلہ محسوس ہوتے ہیں — 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>ایمپلی ٹیوڈ = آواز کا والیوم</strong>
+          <span>لہر کتنا زیادہ آگے پیچھے ہلتی ہے (dB میں) وہ آواز کو تیز یا ہلکا کرتی ہے، مگر سُر (Pitch) کبھی نہیں بدلتا۔</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>لہر کی شکل = رنگت (Timbre)</strong>
+          <span>نرم گول لہر = بانسری جیسی ملائم آواز۔ نوکیلی لہر = ترہی یا اوورڈرائیو گٹار جیسی چمکدار اور تیز آواز۔</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>خود سنیں – آکٹیو کی چھلانگ اور C4 (261.6 Hz) پر موجوں کی شکلیں:</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ خالص سائن ویو</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ مثلث (زیادہ نرم)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ آرا دندانہ (تیز / بھرپور)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. فریکوئنسی اسپیکٹرم (Spectrum)</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>آواز کا فنگر پرنٹ: ایک سُر کے اندر کیا کیا چھپا ہے؟</h4>
+      <p>
+        اگر پیانو اور گٹار دونوں بالکل ایک ہی سُر <code>C4</code> بجائیں، تب بھی آپ فوراً پہچان لیتے ہیں کہ کون سا ساز ہے — حالانکہ اصل سُر ایک جیسا ہے! راز <strong>فریکوئنسی اسپیکٹرم</strong> میں ہے: ہر اصلی سُر دراصل کئی سائن ویوز کی ایک پوری ٹیم ہوتا ہے جو ساتھ ساتھ بجتی ہیں۔
+      </p>
+      <p>
+        اسپیکٹرم (میوزک پلیئر کے ایکوالائزر گراف جیسا) آواز کا ایکس رے دکھاتا ہے: بائیں طرف بنیادی سُر (<code>1×</code>) ہوتا ہے اور دائیں طرف اس کے تیز اوورٹونز (<code>2×</code> تا <code>10×</code>)۔ نیچے کوئی آواز چُن کر فرق دیکھیں اور سنیں:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>خالص سائن ٹون:</strong> صرف 1× پر ایک اکیلی بار — کوئی اوورٹون نہیں۔ بالکل صاف اور سادہ لگتا ہے کیونکہ اوپر کی فریکوئنسیاں شامل نہیں ہوتیں۔">▶ سائن ویو (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>پیانو (سیمپل):</strong> مضبوط بنیادی سُر اور گول نچلے اوورٹونز جو اوپر جا کر آہستہ آہستہ گھٹتے ہیں — اسی لیے پیانو بھرا ہوا اور گرم لگتا ہے۔">▶ پیانو سیمپل (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>گٹار (سیمپل):</strong> چھیڑا ہوا تار درمیانی اور بالائی بارز میں زیادہ توانائی بھرتا ہے — یہی چیز چمک اور تار چھیڑنے کی واضح جھنکار دیتی ہے۔">▶ گٹار سیمپل (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>اسٹرنگز (سیمپل):</strong> گز (Bow) اونچے اوورٹونز (6×–10×) کو بھی مسلسل زندہ رکھتا ہے — اس لیے اسٹرنگز ریشمی لگتے ہیں اور مِکس میں نمایاں رہتے ہیں۔">▶ اسٹرنگز سیمپل (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars" dir="ltr">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>خالص سائن ٹون:</strong> صرف 1× پر ایک اکیلی بار — کوئی اوورٹون نہیں۔ بالکل صاف اور سادہ لگتا ہے کیونکہ اوپر کی فریکوئنسیاں شامل نہیں ہوتیں۔
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>سب اور باس (20 – 250 Hz)</strong>
+          <span>کِک ڈرم، باس اور بنیاد۔ یہ لمبی موجیں آپ اکثر سمجھنے سے پہلے سینے میں محسوس کرتے ہیں۔</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>مِڈز اور گرمائش (250 Hz – 2 kHz)</strong>
+          <span>آواز، پیانو کی گہرائی اور گٹار کارڈز۔ اس حصے میں بہت زیادہ بھیڑ آواز کو «ڈبے جیسا» بنا دیتی ہے۔</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>وضاحت اور کاٹ (2 – 6 kHz)</strong>
+          <span>حروفِ صحیح («T»، «K»)، پِک کا کلک اور صفائی۔ انسانی کان اس حصے کے لیے خاصا حساس ہے۔</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>ہوا اور چمک (6 – 20 kHz)</strong>
+          <span>سمبلز کی جھنکار، سانس کی ہلکی ہوا اور سماعت کی آخری حد تک باریک ریشمی چمک۔</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. انٹرایکٹو ویو لیب</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ موج روکیں</button>
+      </div>
+      <h4>دو موجوں کو براہِ راست جُڑتے ہوئے دیکھیں</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        ڈیش لائنیں <strong>بنیادی سُر (سبز) کا 1 پورا چکر</strong> دکھاتی ہیں۔ نیچے <strong>دوسرا سُر (نارنجی)</strong> ہے — اور سب سے نیچے ٹریک 3 آپ کے کان کے پردے تک پہنچنے والی اصل <strong>مشترکہ موج</strong> دکھاتا ہے۔
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_UR["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">آکٹیو (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">ففتھ (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">فورتھ (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">میجر 3rd (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">مائنر 3rd (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">میجر 6th (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">ٹرائی ٹون (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">مائنر 2nd (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. فطرت کا چھپا ہوا سرگم</span>
+        <span class="k-ratio-chip">1× تا 12× بنیادی سُر</span>
+      </div>
+      <h4>ساکت موجیں اور ہارمونک اوورٹون سلسلہ (1–12)</h4>
+      <p>
+        گٹار کے تار کو دونوں سروں سے تھام کر چھیڑیں: کیونکہ دونوں کنارے ہل نہیں سکتے، تار ایک ساتھ پوری کمان کی طرح بھی تھرتھراتا ہے اور آدھے (2× تیز)، تہائی (3×) اور چوتھائی (4×) حصوں میں بھی بٹ جاتا ہے… یعنی ایک ہی سُر کے اندر اوورٹونز کی پوری سیڑھی چھپی ہوتی ہے!
+      </p>
+      <p>
+        نیچے ٹائلز دبائیں! جامنی رنگ کے اجزاء <strong>7</strong> اور <strong>11</strong> دیکھیں: یہ پیانو کی کنجیوں کے <em>درمیان</em> بیٹھتے ہیں — بالکل خالص قدرتی سُر۔
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_UR.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">جزو #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>میجر اتنا فطری کیوں لگتا ہے:</strong> اجزاء <strong>4 : 5 : 6</strong> نیچے ہی خود بخود ایک روشن میجر کارڈ بنا دیتے ہیں، جبکہ خالص مائنر کارڈ بہت اوپر <strong>10 : 12 : 15</strong> پر ملتا ہے!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_UR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ مکمل سلسلہ (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ میجر قلب (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ مائنر قلب (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. صوتی دھڑکن (Beating)</span>
+        <span class="k-ratio-chip">Hz کا فرق = دھڑکن/س</span>
+      </div>
+      <h4>لہر کی دھڑکن: کان سے تار مِلانا (Tune کرنا)</h4>
+      <p>
+        تقریباً ایک جیسے سُر پر بجتے دو تار ساتھ چلائیں تو ان کی چوٹیاں کبھی جُڑ کر دوگنی اور کبھی ایک دوسرے کو کاٹ کر دھیمی ہو جاتی ہیں۔ یہ «واہ-واہ-واہ» لرزش <strong>بیٹنگ (Beating)</strong> کہلاتی ہے۔ فی سیکنڈ دھڑکنوں کی تعداد عین <strong>Hz کے فرق</strong> کے برابر ہوتی ہے — سُر ملتے ہی لرزش غائب ہو جاتی ہے!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · بالکل پُرسکون)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · 2 دھڑکن/س)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · تیز جھلملاہٹ)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · کھردرا پن)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. ٹیوننگ اور پیانو کا سمجھوتہ</span>
+        <span class="k-ratio-chip">+23.5 سینٹ فرق</span>
+      </div>
+      <h4>دنیا کا کوئی پیانو «سو فیصد خالص» کیوں نہیں ہوتا</h4>
+      <p>
+        ریاضی کی ایک دلچسپ گتھی: 12 خالص ففتھس (3:2) اوپر تلے جوڑیں تو آپ 7 خالص آکٹیوز سے تقریباً <strong>23.5 سینٹ</strong> اوپر نکل جاتے ہیں! اگر پیانو کو صرف C میجر کے لیے بالکل خالص ٹیون کر دیں تو F# میجر جیسی کلیدیں بے حد بے سُری لگیں گی۔
+      </p>
+      <p>
+        جدید موسیقی کا ہوشیار حل <strong>مساوی تقسیم (Equal Temperament)</strong> ہے: آکٹیو کو بالکل برابر 12 چھوٹے حصوں میں بانٹ دیا جاتا ہے۔ اب ہر گانا ہر کلید میں بجتا ہے — بس پیانو کا میجر تھرڈ (C–E) خالص فطرت سے <strong>14 سینٹ تیز</strong> ہوتا ہے۔ خالص نسبت اور اصلی اسٹوڈیو پیانو سیمپلز کا فرق سنیں:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>خالص قدرتی نسبت (5:4)</h5>
+          <p>صفر دھڑکن — ہموار ملاپ، مگر سب کلیدوں میں کام نہیں کرتی:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ خالص 3rd (5:4 · ہموار)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ خالص C میجر ٹرائڈ</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>پیانو / مساوی تقسیم (+14 ct)</h5>
+          <p>اصلی اسٹوڈیو پیانو سیمپلز: ہلکی سی چمک — تمام 12 کلیدوں میں بجنے کے قابل:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ پیانو 3rd (سیمپل C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ پیانو C میجر (سیمپل)</button>
+        </div>
+      </div>
+    </article>
+  `;
+},
+  ar: function renderPhysicsReferenceHTML_AR() {
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">1. كيف ينشأ الصوت والنغمات</span>
+        <span class="k-ratio-chip">نحو 343 m/s</span>
+      </div>
+      <h4>من اهتزاز الهواء إلى الموجة الجيبية</h4>
+      <p>
+        انقر وتراً على الجيتار أو ابدأ بالدندنة، وسيهتز شيء ما ذهاباً وإياباً بسرعة. هذه الاهتزازات الدقيقة تدفع جزيئات الهواء المجاورة — فتبعث موجة ضغط عبر الغرفة بسرعة تقارب <strong>343 متراً في الثانية</strong>. وحين تصل تلك الموجة إلى أذنك، تهتز طبلة الأذن بالإيقاع نفسه تماماً ليحوّله دماغك إلى موسيقى.
+      </p>
+      <p>
+        تخيّل أرجوحة في حديقة تنساب ذهاباً وإياباً بسلاسة بلا أي ارتجاج: إذا رسمت تلك الحركة اللطيفة صعوداً وهبوطاً عبر الزمن، تحصل على <strong>موجة جيبية</strong> (<em>منحنى الجيب</em>). إنها أنقى لبنة في الطبيعة — <strong>تردد واحد فقط</strong> بلا أي إضافات. أما الآلات الحقيقية فتهتز بأشكال أكثر تعرجاً لأنها تمزج العديد من الموجات الإضافية معاً في وقت واحد.
+      </p>
+
+      <div class="wave-compare-visual">
+        <div class="wave-compare-card">
+          <strong>موجة جيبية نقية (تردد واحد)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 29.0 L9.5 25.0 L12.9 21.3 L16.4 17.8 L19.9 14.9 L23.3 12.5 L26.8 10.9 L30.3 10.1 L33.7 10.1 L37.2 10.9 L40.7 12.5 L44.1 14.9 L47.6 17.8 L51.1 21.3 L54.5 25.0 L58.0 29.0 L61.5 33.0 L64.9 36.7 L68.4 40.2 L71.9 43.1 L75.3 45.5 L78.8 47.1 L82.3 47.9 L85.7 47.9 L89.2 47.1 L92.7 45.5 L96.1 43.1 L99.6 40.2 L103.1 36.7 L106.5 33.0 L110.0 29.0 L113.5 25.0 L116.9 21.3 L120.4 17.8 L123.9 14.9 L127.3 12.5 L130.8 10.9 L134.3 10.1 L137.7 10.1 L141.2 10.9 L144.7 12.5 L148.1 14.9 L151.6 17.8 L155.1 21.3 L158.5 25.0 L162.0 29.0 L165.5 33.0 L168.9 36.7 L172.4 40.2 L175.9 43.1 L179.3 45.5 L182.8 47.1 L186.3 47.9 L189.7 47.9 L193.2 47.1 L196.7 45.5 L200.1 43.1 L203.6 40.2 L207.1 36.7 L210.5 33.0 L214.0 29.0" fill="none" stroke="var(--sage-strong)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>منحنى سلس بلا أي زوايا حادة — يبدو نقياً ومحايداً مثل الشوكة الرنانة أو الصفير الناعم.</span>
+        </div>
+        <div class="wave-compare-card">
+          <strong>نغمة حقيقية (أساسية + توافقيات)</strong>
+          <svg class="wave-compare-svg" viewBox="0 0 220 58" aria-hidden="true">
+            <line x1="6" y1="29" x2="214" y2="29" stroke="var(--border-soft)" stroke-width="1" stroke-dasharray="3 3" />
+            <path d="M6.0 26.9 L9.5 17.6 L12.9 11.3 L16.4 9.3 L19.9 11.2 L23.3 15.4 L26.8 19.5 L30.3 22.3 L33.7 23.3 L37.2 23.3 L40.7 23.4 L44.1 23.9 L47.6 24.9 L51.1 25.9 L54.5 26.5 L58.0 26.9 L61.5 27.7 L64.9 29.3 L68.4 31.8 L71.9 34.5 L75.3 36.8 L78.8 38.1 L82.3 38.8 L85.7 39.9 L89.2 41.9 L92.7 44.7 L96.1 47.2 L99.6 47.4 L103.1 43.9 L106.5 36.5 L110.0 26.9 L113.5 17.6 L116.9 11.3 L120.4 9.3 L123.9 11.2 L127.3 15.4 L130.8 19.5 L134.3 22.3 L137.7 23.3 L141.2 23.3 L144.7 23.4 L148.1 23.9 L151.6 24.9 L155.1 25.9 L158.5 26.5 L162.0 26.9 L165.5 27.7 L168.9 29.3 L172.4 31.8 L175.9 34.5 L179.3 36.8 L182.8 38.1 L186.3 38.8 L189.7 39.9 L193.2 41.9 L196.7 44.7 L200.1 47.2 L203.6 47.4 L207.1 43.9 L210.5 36.5 L214.0 26.9" fill="none" stroke="var(--peach-strong)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>تتراكب عدة موجات جيبية معاً. وتلك القمم والمنخفضات هي ما يمنح كل آلة صوتها المميز.</span>
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>الهرتز (Hz) = السرعة</strong>
+          <span><code>65 Hz</code> (<code>C2</code> العميقة) تهتز 65 مرة في الثانية — موجة هوائية طولها الفعلي <strong>5.24 أمتار</strong>! أما <code>440 Hz</code> (<code>A4</code>) فتتقلص إلى <strong>78 سم</strong> فقط.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>الأوكتاف = ضعف السرعة</strong>
+          <span>تتبع أذنك النسب لا الهرتز الخام: القفز <code>220 → 440 Hz</code> (+220 Hz) و <code>440 → 880 Hz</code> (+440 Hz) يمنحان الإحساس نفسه تماماً — نسبة 2:1!</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>السعة = شدة الصوت</strong>
+          <span>مدى قوة اندفاع الموجة ذهاباً وإياباً (بالديسيبل، dB) يتحكم في العلوّ دون تغيير الطبقة الصوتية إطلاقاً.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>شكل الموجة = الجرس الصوتي</strong>
+          <span>موجة ناعمة = دافئة شبيهة بالفلوت. موجة مسننة = حادة ومشرقة مثل الترومبيت أو الجيتار الكهربائي المشوَّه.</span>
+        </div>
+      </div>
+
+      <div class="k-meta-box">
+        <strong>استمع – قفزات الأوكتاف وأشكال الموجة على C4 (261.6 Hz):</strong>
+        <div class="k-btn-row" style="margin-top:0.35rem;">
+          <button class="btn-tool" data-play-freqs="220,440,880" data-seq-step="650" data-osc="triangle" data-dur="0.75">▶ 220 → 440 → 880 Hz</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sine" data-dur="1.4">▶ موجة جيبية نقية</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.4">▶ مثلثية (أنعم)</button>
+          <button class="btn-tool" data-play-freqs="261.63" data-osc="sawtooth" data-dur="1.4">▶ سنّ منشار (حادة)</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">2. طيف الترددات</span>
+        <span class="k-ratio-chip">20 Hz – 20 kHz</span>
+      </div>
+      <h4>البصمة الصوتية: ماذا يوجد فعلياً داخل النغمة؟</h4>
+      <p>
+        إذا عزف بيانو وجيتار نغمة <code>C4</code> نفسها بالضبط، تميّز بينهما في جزء من الثانية — مع أن الطبقة الأساسية متطابقة! والسر هو <strong>طيف الترددات</strong>: كل نغمة في العالم الحقيقي هي مجموعة كاملة من الموجات الجيبية التي ترنّ معاً في اللحظة نفسها.
+      </p>
+      <p>
+        تخيّل الطيف (مثل محلل الـ EQ في تطبيق الموسيقى) كصورة أشعة سينية للصوت: في أقصى اليسار تقف النغمة الأساسية (<code>1×</code>)، وتمتد نحو اليمين توافقياتها الأسرع (من <code>2×</code> إلى <code>10×</code>). اختر صوتاً أدناه لترى وصفته وتسمعها:
+      </p>
+
+      <div class="freq-spec-box">
+        <div class="k-btn-row">
+          <button class="k-filter-pill active" data-spec-preset="sine" data-play-freqs="261.63" data-osc="sine" data-dur="1.4" data-spec-desc="<strong>نغمة جيبية نقية:</strong> عمود واحد منفرد عند 1× — صفر توافقيات. تبدو فائقة الصفاء، شبه معقّمة، بلا أي ترددات أعلى تلوّن الصوت.">▶ موجة جيبية (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="piano" data-play-inst data-style="piano" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>بيانو (عينة):</strong> نغمة أساسية قوية مدعومة بتوافقيات سفلية مستديرة تتلاشى بلطف كلما صعدنا — مما يمنح البيانو جسمه الدافئ الممتلئ.">▶ عينة بيانو (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="guitar" data-play-inst data-style="guitar" data-notes="C4" data-dur="1.5" data-spec-desc="<strong>جيتار (عينة):</strong> الأوتار المنقورة تحشد طاقة أكبر بوضوح في الأعمدة الوسطى والعليا — وهناك تعيش لمعة النقر والهجوم الواضح.">▶ عينة جيتار (C4)</button>
+          <button class="k-filter-pill" data-spec-preset="strings" data-play-inst data-style="strings" data-notes="C4" data-dur="1.6" data-spec-desc="<strong>وتريات (عينة):</strong> يُبقي القوس حتى التوافقيات العالية (6×–10×) نشطة باستمرار — ليصنع بريقاً حريرياً يخترق المزيج بسهولة.">▶ عينة وتريات (C4)</button>
+        </div>
+
+        <div class="freq-spec-bars" dir="ltr">
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill" data-spec-bar style="height:100%"></div></div><span class="freq-spec-label">1×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">2×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">3×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">4×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">5×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">6×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">7×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">8×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">9×</span></div>
+          <div class="freq-spec-col"><div class="freq-spec-track"><div class="freq-spec-fill is-zero" data-spec-bar style="height:3%"></div></div><span class="freq-spec-label">10×</span></div>
+        </div>
+
+        <div id="freqSpecCaption" class="freq-spec-caption">
+          <strong>نغمة جيبية نقية:</strong> عمود واحد منفرد عند 1× — صفر توافقيات. تبدو فائقة الصفاء، شبه معقّمة، بلا أي ترددات أعلى تلوّن الصوت.
+        </div>
+      </div>
+
+      <div class="physics-fact-grid">
+        <div class="physics-fact-chip">
+          <strong>الباس العميق والباس (20 – 250 Hz)</strong>
+          <span>طبول الكيك وخطوط الباس والأساس المنخفض. موجات طويلة تشعر بها في صدرك قبل أن تحللها أذنك.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>الترددات الوسطى والدفء (250 Hz – 2 kHz)</strong>
+          <span>الغناء وجسم البيانو وتآلفات الجيتار. هذه المنطقة تبني الامتلاء — والإفراط فيها يجعل الصوت مكتوماً.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>الحضور والوضوح (2 – 6 kHz)</strong>
+          <span>الحروف الساكنة («ت»، «ك»)، نقر الريشة، فرقعة السنير. الأذن البشرية شديدة الحساسية في هذا النطاق.</span>
+        </div>
+        <div class="physics-fact-chip">
+          <strong>الهواء والبريق (6 – 20 kHz)</strong>
+          <span>رنين الصنوج ونفَس الغناء ولمعان الترددات العليا الممتدة حتى الحد الأقصى لسمع الإنسان.</span>
+        </div>
+      </div>
+    </article>
+
+    <div class="wave-lab-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">3. مختبر الموجات التفاعلي</span>
+        <button id="toggleWavePauseBtn" class="k-ratio-btn">⏸ إيقاف الموجة</button>
+      </div>
+      <h4>شاهِد موجتين تندمجان مباشرةً</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-mid); line-height:1.4;">
+        الخطوط المتقطعة تحدد <strong>دورة كاملة واحدة للنغمة الأساسية (خضراء)</strong>. وتحتها <strong>النغمة الثانية (برتقالية)</strong> — بينما يرسم المسار 3 في الأسفل <strong>موجتهما المدمجة</strong> في الزمن الحقيقي تماماً كما تصل إلى طبلة أذنك.
+      </p>
+      <div class="wave-canvas-wrap">
+        <canvas id="waveCanvas" class="wave-canvas" width="540" height="195"></canvas>
+        <div id="waveExplainBanner" class="wave-explain-banner">
+          ${PHYSICS_WAVE_EXPLANATIONS_AR["2,1"]}
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="k-filter-pill active" data-wave-ratio="2,1" data-wave-semi="12">أوكتاف (2:1)</button>
+        <button class="k-filter-pill" data-wave-ratio="3,2" data-wave-semi="7">خامسة (3:2)</button>
+        <button class="k-filter-pill" data-wave-ratio="4,3" data-wave-semi="5">رابعة (4:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,4" data-wave-semi="4">ثالثة كبيرة (5:4)</button>
+        <button class="k-filter-pill" data-wave-ratio="6,5" data-wave-semi="3">ثالثة صغيرة (6:5)</button>
+        <button class="k-filter-pill" data-wave-ratio="5,3" data-wave-semi="9">سادسة كبيرة (5:3)</button>
+        <button class="k-filter-pill" data-wave-ratio="45,32" data-wave-semi="6">ترايتون (45:32)</button>
+        <button class="k-filter-pill" data-wave-ratio="16,15" data-wave-semi="1">ثانية صغيرة (16:15)</button>
+      </div>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">4. سلم الطبيعة الفطري</span>
+        <span class="k-ratio-chip">1× إلى 12× الأساسية</span>
+      </div>
+      <h4>الموجات الموقوفة وسلسلة النغمات التوافقية (1–12)</h4>
+      <p>
+        ثبّت وتر جيتار من طرفيه وانقره: بما أن الطرفين ثابتان، يهتز الوتر طبيعياً كقوس كامل واحد <strong>وفي الوقت نفسه</strong> ينقسم إلى نصفين (أسرع 2×)، وأثلاث (أسرع 3×)، وأرباع (أسرع 4×)… وهذا يعني أن نغمة واحدة تحتوي سراً على سلم كامل من التوافقيات!
+      </p>
+      <p>
+        انقر البطاقات أدناه! لاحظ النغمتين المظللتين بالبنفسجي <strong>7</strong> و <strong>11</strong> («فا الألبورن» الشهيرة): تقعان <em>في الفراغات بين</em> مفاتيح البيانو — توافقيات طبيعية خام.
+      </p>
+      <div class="overtone-grid">
+        ${PHYSICS_OVERTONES_AR.map(ot => `
+          <button class="overtone-btn ${ot.special ? "is-blue" : ""}" data-play-freqs="${ot.freq}" data-osc="triangle" data-dur="1.15">
+            <span class="overtone-num">التوافقية #${ot.num}</span>
+            <span class="overtone-note">${ot.note}</span>
+            <span class="overtone-ratio">${ot.ratio}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="k-meta-box">
+        <p class="k-meta-text"><strong>لماذا يبدو التآلف الكبير راسخاً جداً؟</strong> التوافقيات <strong>4 : 5 : 6</strong> تكوّن تلقائياً تآلفاً كبيراً مشرقاً بالقرب من الأسفل. أما التآلف الصغير النقي فيختبئ أعلى بكثير عند <strong>10 : 12 : 15</strong>!</p>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="${PHYSICS_OVERTONES_AR.map(o => o.freq).join(",")}" data-seq-step="380" data-osc="triangle" data-dur="0.65">▶ السلسلة الكاملة (1–12)</button>
+        <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="triangle" data-dur="2.0">▶ نواة الكبير (4:5:6)</button>
+        <button class="btn-tool" data-play-freqs="261.63,313.96,392.45" data-osc="triangle" data-dur="2.0">▶ نواة الصغير (10:12:15)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">5. التذبذب الصوتي (Beating)</span>
+        <span class="k-ratio-chip">الفرق بالـ Hz = نبضة/ث</span>
+      </div>
+      <h4>الموجات المتموّجة: دوزنة الأوتار بالأذن</h4>
+      <p>
+        اعزف وترين مدوزنين بشكل متقارب جداً، وستتطابق قممهما الموجية للحظة (ضعف الشدة)، ثم تتصادم معكوسةً (فتخفت لحظياً). هذا النبض البطيء «وا-وا-وا» يُسمّى <strong>التذبذب الصوتي (Beating)</strong>. وعدد النبضات التي تسمعها في الثانية يساوي تماماً <strong>الفرق بالهرتز</strong> بين النغمتين — وما إن يتطابقا في الدوزنة حتى يختفي التموج تماماً!
+      </p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-freqs="440,440" data-osc="sine" data-dur="2.4">▶ 0 Hz (440+440 · ثبات تام)</button>
+        <button class="btn-tool" data-play-freqs="440,442" data-osc="sine" data-dur="2.6">▶ 2 Hz (440+442 · نبضتان/ث)</button>
+        <button class="btn-tool" data-play-freqs="440,446" data-osc="sine" data-dur="2.4">▶ 6 Hz (440+446 · رفرفة سريعة)</button>
+        <button class="btn-tool" data-play-freqs="440,466" data-osc="sine" data-dur="2.2">▶ 26 Hz (440+466 · احتكاك خشن)</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">6. الدوزنة وتسوية البيانو</span>
+        <span class="k-ratio-chip">فارق +23.5 سنت</span>
+      </div>
+      <h4>لماذا لا يوجد بيانو على وجه الأرض «نقيّاً تماماً»؟</h4>
+      <p>
+        مفارقة رياضية عجيبة: ركّب 12 خامسة نقية رياضياً (3:2) على التوالي، وستتجاوز 7 أوكتافات نقية بنحو <strong>23.5 سنت</strong>! فإذا دوزنت بيانو بدقة نقية تماماً لدو الكبير، ستبدو السلالم البعيدة مثل F# الكبير نشازاً مؤلماً.
+      </p>
+      <p>
+        الحل الذكي وراء الموسيقى الحديثة هو <strong>التعديل المتساوي (Equal Temperament)</strong>: يُقسَّم الأوكتاف إلى 12 خطوة صغيرة متساوية تماماً. وهكذا تعمل كل أغنية في أي سلم — وإن كانت الثالثة الكبيرة على البيانو (C–E) أعلى بـ <strong>14 سنتاً</strong> من النسبة الطبيعية النقية. قارن الدوزنة الطبيعية النظرية بعينات البيانو الحقيقية:
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>الدوزنة الطبيعية النقية (5:4)</h5>
+          <p>بلا أي تذبذب — تذوب معاً بنعومة، لكنها لا تعمل بصفاء عبر جميع السلالم:</p>
+          <button class="btn-tool" data-play-freqs="261.63,327.04" data-osc="sawtooth" data-dur="2.3">▶ ثالثة نقية (5:4 · ثابتة)</button>
+          <button class="btn-tool" data-play-freqs="261.63,327.04,392.45" data-osc="sawtooth" data-dur="2.3">▶ تآلف دو الكبير النقي</button>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>البيانو / التعديل المتساوي (+14 سنت)</h5>
+          <p>عينات بيانو استوديو حقيقية: بريق لطيف — قابلة للعزف بصفاء في جميع السلالم الـ 12:</p>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4" data-dur="2.3">▶ ثالثة البيانو (عينة C4 + E4)</button>
+          <button class="btn-tool" data-play-inst data-style="piano" data-notes="C4,E4,G4" data-dur="2.3">▶ دو الكبير بالبيانو (عينة)</button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+});

@@ -79,7 +79,7 @@ def extract_notable_lines(text: str) -> list[str]:
         line = raw.strip()
         if not line:
             continue
-        if line.startswith(("✓", "⚠", "ℹ", "✗", "  - ")):
+        if line.startswith(("✓", "⚠", "ℹ", "✗", "- ")):
             lines.append(line)
     return lines
 
@@ -108,9 +108,10 @@ def run_step(label: str, cmd: list[str], *, verbose: bool = False, show_summary:
 
 def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str], bool]], dict]:
     """Erstellt die geordnete Schrittliste (label, cmd, show_summary) sowie Metadaten."""
-    web_changed = any(scope.WEB_RE.match(f) for f in files)
+    knowledge_src = any(scope.KNOWLEDGE_BUILD_RE.match(f) for f in files)
+    web_changed = knowledge_src or any(scope.WEB_RE.match(f) for f in files)
     js_logic = any(scope.JS_LOGIC_RE.match(f) or f == "index.html" for f in files)
-    text_changed = any(scope.TEXT_RE.match(f) for f in files)
+    text_changed = knowledge_src or any(scope.TEXT_RE.match(f) for f in files)
     i18n_src = any(re.match(r"^i18n/[^/]+\.js$", f) for f in files)
     css_changed = any(scope.CSS_RE.match(f) for f in files)
     test_infra = any(scope.TEST_INFRA_RE.match(f) for f in files)
@@ -151,6 +152,9 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
     # 1. Erforderliche Builds (nur wenn relevante Quellen geändert oder --force)
     if i18n_src or "scripts/build-i18n.py" in files or args.force:
         steps.append(("build-i18n", [py, str(SCRIPTS_DIR / "build-i18n.py")], False))
+
+    if knowledge_src or args.force:
+        steps.append(("build-knowledge", [py, str(SCRIPTS_DIR / "build-knowledge.py")], False))
 
     if web_changed or "scripts/build-sw.py" in files or args.force:
         steps.append(("build-sw", [py, str(SCRIPTS_DIR / "build-sw.py")], False))

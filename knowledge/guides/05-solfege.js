@@ -1,0 +1,284 @@
+// Lauscher • Wissen – guides/05-solfege
+"use strict";
+
+registerEntry("CATEGORY_HELP_GUIDES", "solfege", {
+  tagClass: "tag-sage",
+  tag: text({
+    "de": "Anleitung • Solfège",
+    "en": "How It Works • Solfège",
+    "fr": "Mode d’emploi • Solfège",
+    "es": "Instrucciones • Solfeo",
+    "it": "Istruzioni • Solfeggio",
+    "pl": "Instrukcja • Solfeż",
+    "tr": "Rehber • Solfej",
+    "uk": "Як це працює • Сольфеджіо",
+    "ur": "طریقہ کار • سولفیج (سرگم)",
+    "ar": "كيف يعمل • الصولفيج"
+  }),
+  title: text({
+    "de": "So funktioniert das Solfège-Training",
+    "en": "How Functional Solfège Works",
+    "fr": "Comment fonctionne le solfège relatif (Do mobile)",
+    "es": "Cómo funciona el solfeo relativo (Do móvil)",
+    "it": "Come funziona il solfeggio relativo (Do mobile)",
+    "pl": "Jak działa solfeż funkcyjny",
+    "tr": "Göreceli solfej (Hareketli Do) nasıl işler?",
+    "uk": "Як працює функціональне сольфеджіо",
+    "ur": "عملی سولفیج کیسے کام کرتا ہے",
+    "ar": "كيف يعمل الصولفيج الوظيفي"
+  }),
+  lead: text({
+    "de": "Solfège schult das relative Gehör in Dur und Moll: Du lernst, jede Tonstufe (Do–Ti bzw. Do–Re–Me–Fa–Sol–Le–Te oder Stufenzahlen) an ihrer typischen Spannung und ihrem Auflösungsdrang innerhalb einer Tonart zu erkennen.",
+    "en": "Movable-Do Solfège builds relative pitch in both Major and Minor: you learn to recognize each scale degree (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te, or scale numbers) by its signature tension and pull inside a key.",
+    "fr": "Le solfège relatif (Movable-Do) forge l’oreille relative en majeur comme en mineur : vous apprenez à reconnaître chaque degré (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te ou chiffres) grâce à sa tension caractéristique au sein de la tonalité.",
+    "es": "El solfeo relativo (Do móvil) forja el oído relativo en mayor y en menor: aprendes a reconocer cada grado (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te o números) por su tensión característica dentro de la tonalidad.",
+    "it": "Il solfeggio relativo (Do mobile) costruisce l’orecchio relativo in maggiore e in minore: impari a riconoscere ogni grado (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te o numeri) dalla sua tensione caratteristica dentro la tonalità.",
+    "pl": "Solfeż relatywny (ruchome Do) wyrabia prawdziwy słuch względny w dur i moll: uczysz się rozpoznawać każdy stopień gamy (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te lub cyfry) po jego charakterystycznym ciążeniu w tonacji.",
+    "tr": "Göreceli solfej (Hareketli Do), majör ve minörde göreceli kulağı inşa eder: her dereceyi (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te veya rakamlar) ton içindeki karakteristik geriliminden tanımayı öğrenirsin.",
+    "uk": "Релятивне сольфеджіо (рухоме Do) формує відносний слух у мажорі та мінорі: ти вчишся впізнавати кожен ступінь ладу (Do–Ti, Do–Re–Me–Fa–Sol–Le–Te або цифри) за його унікальним тяжінням у тональності.",
+    "ur": "Movable-Do سولفیج میجر اور مائنر دونوں میں نسبتی سماعت تعمیر کرتا ہے: آپ کلید کے اندر ہر درجے (Do–Ti، Do–Re–Me–Fa–Sol–Le–Te یا نمبرز) کو اس کے مخصوص کھنچاؤ سے پہچاننا سیکھتے ہیں۔",
+    "ar": "يبني الصولفيج المتحرك (Movable-Do) الأذن النسبية في كلٍّ من الكبير والصغير: تتعلّم تمييز كل درجة في السلم (Do–Ti، أو Do–Re–Me–Fa–Sol–Le–Te، أو أرقام الدرجات) من توترها الخاص وجاذبيتها داخل السلم."
+  }),
+  sections: html({
+    de: `
+      <h3>Ablauf jeder einzelnen Aufgabe</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kontext-Kadenz:</strong> Zu Beginn erklingt im gewählten Tempo eine Referenzkadenz – in Dur <code>I – vi – IV – V</code>, in Moll <code>i – VI – iv – V</code> –, damit sich dein Gehör sicher in der Tonart einrichtet.</li>
+        <li><strong>2. Gesuchter Einzelton:</strong> Nach einer deutlichen Pause hörst du genau eine Stufe aus dem aktiven Tonraum.</li>
+        <li><strong>3. Antwort auf der Klaviatur:</strong> Nur die aktiven Töne der jeweiligen Übung tragen ihre Beschriftung (Dur: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, Moll: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> oder wahlweise <em>Stufenzahlen</em>), eingerahmt von je einer Randtaste; inaktive Tasten sind abgedunkelt.</li>
+        <li><strong>4. Rückmeldung &amp; Auflösung:</strong> Eine falsche Taste wird stumm rot markiert, damit deine Tonvorstellung stabil bleibt. Bei der richtigen Taste leuchtet sie grün und spielt automatisch die Auflösung zurück zur Tonika (<code>Do–Fa</code> abwärts, <code>Sol–Ti/Te</code> aufwärts).</li>
+      </ul>
+
+      <h3>Dur, Moll &amp; Eigene Tonart (Stufen-Aufbau)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Stufe 1 &amp; 2 – Tonleiter-Hälften (je 4 Töne):</strong> Sanfter Einstieg mit nur 4 aktiven Tasten: zuerst die untere Hälfte <code>Do–Fa</code>, dann die obere Hälfte <code>Sol–Do</code> in fester Grundtonart (<code>C-Dur</code> bzw. <code>c-Moll</code>).</li>
+        <li><strong>Stufe 3 &amp; 4 – Ganze Tonleiter (1 Oktave):</strong> Alle 7 Stufen in <code>C-Dur</code> / <code>c-Moll</code> (Stufe 3) bzw. in einer zufällig festgelegten anderen Tonart für die gesamte Sitzung (Stufe 4).</li>
+        <li><strong>Stufe 5 &amp; 6 – Mehrere Oktaven:</strong> Der Zielton springt auch in tiefere oder höhere Oktaven – fest in <code>C-Dur</code> / <code>c-Moll</code> (Stufe 5) bzw. in einer festen Zufallstonart (Stufe 6).</li>
+        <li><strong>Stufe 7 &amp; 8 – Tonartwechsel:</strong> Nach jeder richtigen Antwort wechselt die Tonart neu – erst innerhalb einer Oktave (Stufe 7), dann über mehrere Oktaven (Stufe 8).</li>
+        <li><strong>Komplett in Dur &amp; Moll:</strong> Alle 8 Stufen stehen spiegelbildlich für Dur und Natürlich Moll bereit.</li>
+        <li><strong>Eigene Tonart (Dur &amp; Moll):</strong> Wähle Tongeschlecht (Dur/Moll), beliebige Tonart (alle 12 oder Zufall), Tonraum (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Ganze Tonart</code>) und Oktavlage frei – vor dem Start oder jederzeit direkt über das klickbare Badge oben rechts in der Übung.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Hilfen, Mitsingen, Schreibweise &amp; Prüfung</h4>
+        <p>Oben lädt <strong>Mitsingen</strong> (optional mit Summ-Pause) zum Nachsingen zurück zum Do ein; rechts daneben passt du das <strong>Tempo (BPM)</strong> an. Über der Klaviatur stehen der <strong>Tonarten-Button</strong> (spielt den Dur- oder Moll-Tonika-Akkord an), <strong>Tonika (Do)</strong> und <strong>Ton nochmal</strong> bereit. Unten wiederholt der lila <strong>Loop-Button</strong> den Zielton alle 3 Sekunden, <strong>Nur Hören</strong> löst automatisch mit Auflösung auf. Zwischen <strong>Silben</strong> und <strong>Stufenzahlen</strong> (<code>1–7</code> bzw. <code>b3, b6, b7</code>) sowie <strong>Auto-Weiter</strong> wechselst du in den <strong>App-Einstellungen</strong> – und die <strong>Kategorie-Prüfung</strong> testet Dur, Moll, Hälften, Dur &amp; Moll im Wechsel sowie deine Eigene Tonart.</p>
+      </div>
+    `,
+    en: `
+      <h3>Every Round Follows 4 Clear Steps</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Context Cadence:</strong> A short reference progression tunes your ear cleanly into the key — <code>I – vi – IV – V</code> in Major or <code>i – VI – iv – V</code> in Minor.</li>
+        <li><strong>2. Target Degree:</strong> After a brief pause, you hear one isolated degree from the active scale range.</li>
+        <li><strong>3. Play It on the Keyboard:</strong> Only active notes carry labels (Major: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, Minor: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em>, or optional <em>Scale Numbers</em>), framed neatly with one border key on each side; inactive keys stay dimmed.</li>
+        <li><strong>4. Silent Misses &amp; Natural Resolution:</strong> Wrong keys flash soft red silently so your tonal memory stays clean. Landing the right key highlights green and plays its functional resolution back home (<code>Do–Fa</code> downward, <code>Sol–Ti/Te</code> upward).</li>
+      </ul>
+
+      <h3>Major, Minor &amp; Custom Key (Level Progression)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Levels 1 &amp; 2 – Scale Halves (4 Notes Each):</strong> Gentle starter stages with just 4 active keys — first the lower half <code>Do–Fa</code>, then the upper half <code>Sol–Do</code> in fixed <code>C Major</code> or <code>C Minor</code>.</li>
+        <li><strong>Levels 3 &amp; 4 – Full Scale (1 Octave):</strong> All 7 degrees in fixed <code>C Major</code> / <code>C Minor</code> (Level 3) or a steady random key for the whole session (Level 4).</li>
+        <li><strong>Levels 5 &amp; 6 – Multi-Octave:</strong> Target degrees jump into lower or higher octaves — in fixed <code>C Major</code> / <code>C Minor</code> (Level 5) or a fixed random key (Level 6).</li>
+        <li><strong>Levels 7 &amp; 8 – Key Modulations:</strong> Every solved question modulates into a brand-new key — first within 1 octave (Level 7), then across multiple octaves (Level 8).</li>
+        <li><strong>Full Major &amp; Minor Parity:</strong> All 8 levels are available symmetrically for both Major and Natural Minor.</li>
+        <li><strong>Custom Key (Major &amp; Minor):</strong> Freely choose Major or Minor, any of the 12 keys (or Random), scale range (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Full Scale</code>), and octave register — either before starting or anytime via the clickable badge in the top right of the exercise.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Helpers, Sing Along, Labels &amp; Exam</h4>
+        <p>At the top, the <strong>Sing along</strong> chip (with optional hum pause) invites you to sing back to Do / 1, while <strong>BPM</strong> sits right beside it. Above the keyboard sit the <strong>Key Badge</strong> (tap for the Major or Minor tonic triad), <strong>Tonic (Do)</strong>, and <strong>Replay Tone</strong>. Below, the purple <strong>Loop button</strong> repeats the target note every 3 seconds, and <strong>Listen Only</strong> reveals and resolves automatically. Switch between <strong>Syllables</strong> and <strong>Numbers</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) or <strong>Auto-Next</strong> anytime in <strong>App Settings</strong> — and take the <strong>Category Exam</strong> across Major, Minor, Halves, Major &amp; Minor mixed, or your Custom Key.</p>
+      </div>
+    `,
+    fr: `
+      <h3>Chaque manche suit 4 étapes claires</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Cadence de contexte :</strong> Une courte progression accorde proprement votre oreille sur le centre tonal — <code>I – vi – IV – V</code> en majeur ou <code>i – VI – iv – V</code> en mineur.</li>
+        <li><strong>2. Note cible :</strong> Après un instant, vous entendez un seul degré isolé issu de l’étendue active.</li>
+        <li><strong>3. Répondre au clavier :</strong> Seules les touches actives affichent leur repère (majeur : <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, mineur : <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> ou les <em>chiffres</em> en option), encadrées d’une touche de marge ; les autres touches restent atténuées.</li>
+        <li><strong>4. Erreurs silencieuses &amp; Résolution naturelle :</strong> Une mauvaise touche clignote discrètement en rouge sans son afin de préserver votre mémoire tonale. La bonne touche s’illumine en vert et joue sa résolution vers la tonique (<code>Do–Fa</code> vers le bas, <code>Sol–Ti/Te</code> vers le haut).</li>
+      </ul>
+
+      <h3>Majeur, Mineur &amp; Tonalité libre (progression)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveaux 1 &amp; 2 – Moitiés de gamme (4 notes) :</strong> Démarrage en douceur sur 4 touches actives : moitié basse <code>Do–Fa</code> puis moitié haute <code>Sol–Do</code> en <code>Do majeur</code> ou <code>Do mineur</code> fixe.</li>
+        <li><strong>Niveaux 3 &amp; 4 – Gamme complète (1 octave) :</strong> Les 7 degrés en <code>Do majeur</code> / <code>Do mineur</code> (Niveau 3) ou dans une tonalité aléatoire fixe pour la session (Niveau 4).</li>
+        <li><strong>Niveaux 5 &amp; 6 – Multi-octaves :</strong> Les degrés sautent dans les octaves graves ou aiguës — en <code>Do majeur</code> / <code>Do mineur</code> fixe (Niveau 5) ou dans une tonalité aléatoire fixe (Niveau 6).</li>
+        <li><strong>Niveaux 7 &amp; 8 – Modulations :</strong> Chaque bonne réponse change de tonalité — d’abord sur 1 octave (Niveau 7), puis sur plusieurs octaves (Niveau 8).</li>
+        <li><strong>Majeur &amp; Mineur en miroir :</strong> Les 8 niveaux existent à l’identique en majeur et en mineur naturel.</li>
+        <li><strong>Tonalité libre (Majeur &amp; Mineur) :</strong> Choisissez mode (majeur/mineur), tonalité (les 12 ou aléatoire), étendue (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Gamme complète</code>) et octave — avant de lancer ou à tout moment via le badge cliquable en haut à droite de l’exercice.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Aides, Chanter, Étiquettes &amp; Examen</h4>
+        <p>En haut, <strong>Chanter</strong> (avec <em>Pause fredonnée</em> en option) vous invite à chanter jusqu’au Do / 1, à côté du réglage <strong>Tempo (BPM)</strong>. Au-dessus du clavier se trouvent le <strong>badge de tonalité</strong> (joue l’accord tonique majeur ou mineur), <strong>Tonique (Do)</strong> et <strong>Réécouter</strong>. En bas, le bouton violet <strong>Boucle</strong> répète la note toutes les 3 secondes, et <strong>Écoute seule</strong> résout automatiquement. Basculez entre <strong>Syllabes</strong> et <strong>Chiffres</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) ou <strong>Suivant auto</strong> dans les <strong>Paramètres</strong> — et passez l’<strong>Examen de la catégorie</strong> (Majeur, Mineur, Moitiés, Majeur &amp; Mineur alternés ou Tonalité libre).</p>
+      </div>
+    `,
+    es: `
+      <h3>Cada ronda sigue 4 pasos claros</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Cadencia de contexto:</strong> Una breve progresión afina tu oído sobre el centro tonal: <code>I – vi – IV – V</code> en mayor o <code>i – VI – iv – V</code> en menor.</li>
+        <li><strong>2. Nota objetivo:</strong> Tras un instante, oyes un único grado aislado del rango activo.</li>
+        <li><strong>3. Responder en el teclado:</strong> Solo las teclas activas muestran su referencia (mayor: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, menor: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> o <em>números</em> en opción), rodeadas de una tecla de margen; el resto queda atenuado.</li>
+        <li><strong>4. Errores silenciosos &amp; resolución natural:</strong> Una tecla equivocada parpadea en rojo sin sonido para preservar tu memoria tonal. La tecla correcta se ilumina en verde y toca su resolución hacia la tónica (<code>Do–Fa</code> hacia abajo, <code>Sol–Ti/Te</code> hacia arriba).</li>
+      </ul>
+
+      <h3>Mayor, Menor &amp; Tonalidad libre (progresión)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Niveles 1 &amp; 2 – Mitades de escala (4 notas):</strong> Entrada gradual con solo 4 teclas activas: primero la mitad inferior <code>Do–Fa</code> y luego la superior <code>Sol–Do</code> en <code>Do mayor</code> o <code>Do menor</code> fijo.</li>
+        <li><strong>Niveles 3 &amp; 4 – Escala completa (1 octava):</strong> Los 7 grados en <code>Do mayor</code> / <code>Do menor</code> (nivel 3) o en una tonalidad aleatoria fija para toda la sesión (nivel 4).</li>
+        <li><strong>Niveles 5 &amp; 6 – Varias octavas:</strong> Los grados saltan a octavas graves o agudas en <code>Do mayor</code> / <code>Do menor</code> fijo (nivel 5) o en una tonalidad aleatoria fija (nivel 6).</li>
+        <li><strong>Niveles 7 &amp; 8 – Modulaciones:</strong> Cada respuesta correcta cambia de tonalidad: primero en 1 octava (nivel 7) y luego en varias octavas (nivel 8).</li>
+        <li><strong>Mayor y Menor completos:</strong> Los 8 niveles existen de forma simétrica para mayor y menor natural.</li>
+        <li><strong>Tonalidad libre (Mayor y Menor):</strong> Elige modo (mayor/menor), cualquiera de las 12 tonalidades (o aleatorio), rango (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Escala completa</code>) y octava antes de empezar o en cualquier momento desde la insignia superior derecha del ejercicio.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Ayudas, cantar, etiquetas &amp; examen</h4>
+        <p>Arriba, <strong>Cantar</strong> (con <em>pausa para tararear</em> opcional) te invita a cantar hasta el Do / 1, junto al ajuste de <strong>Tempo (BPM)</strong>. Encima del teclado están la <strong>insignia de tonalidad</strong> (toca el acorde de tónica mayor o menor), <strong>Tónica (Do)</strong> y <strong>Repetir</strong>. Abajo, el botón violeta <strong>Bucle</strong> repite la nota cada 3 segundos y <strong>Solo escucha</strong> resuelve automáticamente. Alterna entre <strong>Sílabas</strong> y <strong>Números</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) o <strong>Siguiente automático</strong> en los <strong>Ajustes</strong>, y realiza el <strong>Examen de categoría</strong> (Mayor, Menor, Mitades, Mayor y Menor alternados o Tonalidad libre).</p>
+      </div>
+    `,
+    it: `
+      <h3>Ogni round segue 4 passaggi chiari</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Cadenza di contesto:</strong> Una breve progressione sintonizza l’orecchio sul centro tonale: <code>I – vi – IV – V</code> in maggiore o <code>i – VI – iv – V</code> in minore.</li>
+        <li><strong>2. Nota target:</strong> Dopo un istante, ascolti un singolo grado isolato dall’ambito attivo.</li>
+        <li><strong>3. Rispondere sulla tastiera:</strong> Solo i tasti attivi mostrano il proprio riferimento (maggiore: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, minore: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> oppure <em>numeri</em> in opzione), circondati da un tasto di margine; il resto rimane attenuato.</li>
+        <li><strong>4. Errori silenziosi &amp; risoluzione naturale:</strong> Un tasto sbagliato lampeggia in rosso senza suono per preservare la tua memoria tonale. Il tasto corretto si illumina di verde e suona la sua risoluzione verso la tonica (<code>Do–Fa</code> verso il basso, <code>Sol–Ti/Te</code> verso l’alto).</li>
+      </ul>
+
+      <h3>Maggiore, Minore &amp; Tonalità libera (progressione)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Livelli 1 &amp; 2 – Metà di scala (4 note):</strong> Ingresso graduale con soli 4 tasti attivi: prima la metà inferiore <code>Do–Fa</code> e poi la superiore <code>Sol–Do</code> in <code>Do maggiore</code> o <code>Do minore</code> fisso.</li>
+        <li><strong>Livelli 3 &amp; 4 – Scala completa (1 ottava):</strong> Tutti e 7 i gradi in <code>Do maggiore</code> / <code>Do minore</code> (livello 3) o in una tonalità casuale fissa per tutta la sessione (livello 4).</li>
+        <li><strong>Livelli 5 &amp; 6 – Più ottave:</strong> I gradi saltano in ottave gravi o acute in <code>Do maggiore</code> / <code>Do minore</code> fisso (livello 5) o in una tonalità casuale fissa (livello 6).</li>
+        <li><strong>Livelli 7 &amp; 8 – Modulazioni:</strong> Ogni risposta corretta cambia tonalità: prima in 1 ottava (livello 7) e poi su più ottave (livello 8).</li>
+        <li><strong>Maggiore e Minore completi:</strong> Tutti gli 8 livelli esistono in modo simmetrico per maggiore e minore naturale.</li>
+        <li><strong>Tonalità libera (Maggiore e Minore):</strong> Scegli modo (maggiore/minore), una qualsiasi delle 12 tonalità (o casuale), ambito (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Scala completa</code>) e ottava prima di iniziare o in qualsiasi momento dal badge in alto a destra dell’esercizio.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Aiuti, cantare, etichette &amp; esame</h4>
+        <p>In alto, <strong>Canta</strong> (con <em>pausa per canticchiare</em> opzionale) ti invita a cantare fino al Do / 1, accanto alla regolazione del <strong>Tempo (BPM)</strong>. Sopra la tastiera trovi il <strong>badge della tonalità</strong> (suona l’accordo di tonica maggiore o minore), <strong>Tonica (Do)</strong> e <strong>Ripeti</strong>. Sotto, il pulsante viola <strong>Loop</strong> ripete la nota ogni 3 secondi e <strong>Solo ascolto</strong> risolve automaticamente. Alterna tra <strong>Sillabe</strong> e <strong>Numeri</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) o <strong>Avanti automatico</strong> nelle <strong>Impostazioni</strong>, e affronta l’<strong>Esame di categoria</strong> (Maggiore, Minore, Metà, Maggiore e Minore alternati o Tonalità libera).</p>
+      </div>
+    `,
+    pl: `
+      <h3>Każda runda ma 4 przejrzyste kroki</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Kadencja kontekstowa:</strong> Krótki przebieg zakotwicza tonację — <code>I – vi – IV – V</code> w dur lub <code>i – VI – iv – V</code> w moll.</li>
+        <li><strong>2. Szukany dźwięk:</strong> Po chwili ciszy wybrzmiewa jedna izolowana nuta z aktywnego zakresu.</li>
+        <li><strong>3. Wybór na klawiaturze:</strong> Oznaczenia (dur: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, moll: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> lub opcjonalnie <em>cyfry stopni</em>) mają tylko aktywne klawisze w czytelnej ramce; pozostałe są wygaszone.</li>
+        <li><strong>4. Ciche błędy i naturalne rozwiązanie:</strong> Błędny klawisz podświetla się na czerwono bez dźwięku, by nie zaburzać pamięci tonacji. Trafienie świeci na zielono i gra rozwiązanie do toniki (<code>Do–Fa</code> w dół, <code>Sol–Ti/Te</code> w górę).</li>
+      </ul>
+
+      <h3>Dur, Moll i Własna tonacja (układ poziomów)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Poziomy 1 i 2 – Połówki gamy (po 4 dźwięki):</strong> Łagodny start na 4 aktywnych klawiszach: najpierw dolna połowa <code>Do–Fa</code>, potem górna połowa <code>Sol–Do</code> w stałym <code>C-dur</code> lub <code>c-moll</code>.</li>
+        <li><strong>Poziomy 3 i 4 – Cała gama (1 oktawa):</strong> Wszystkie 7 stopni w <code>C-dur</code> / <code>c-moll</code> (poziom 3) albo w jednej losowej tonacji na całą sesję (poziom 4).</li>
+        <li><strong>Poziomy 5 i 6 – Wiele oktaw:</strong> Dźwięki przeskakują w niższe lub wyższe oktawy — w stałym <code>C-dur</code> / <code>c-moll</code> (poziom 5) lub w losowej stałej tonacji (poziom 6).</li>
+        <li><strong>Poziomy 7 i 8 – Modulacje:</strong> Po każdej trafnej odpowiedzi ucho przechodzi do nowej tonacji — w 1 oktawie (poziom 7) i w wielu oktawach (poziom 8).</li>
+        <li><strong>Pełna symetria Dur i Moll:</strong> Wszystkie 8 poziomów dostępne są identycznie dla dur i moll naturalnego.</li>
+        <li><strong>Własna tonacja (Dur i Moll):</strong> Swobodnie wybierz tryb (dur/moll), jedną z 12 tonacji (lub losowo), zakres (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Cała gama</code>) oraz oktawę — przed startem albo w każdej chwili przez klikalną plakietkę u góry po prawej stronie ćwiczenia.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Pomoce, Śpiewanie, Etykiety i Egzamin</h4>
+        <p>U góry <strong>Śpiewaj</strong> (opcjonalnie z <em>Pauzą na nucenie</em>) zachęca do zaśpiewania powrotu do Do / 1, tuż obok regulacji <strong>Tempo (BPM)</strong>. Nad klawiaturą znajdziesz <strong>plakietkę tonacji</strong> (gra akord toniki dur lub moll), <strong>Tonika (Do)</strong> oraz <strong>Powtórz dźwięk</strong>. Fioletowa <strong>Pętla</strong> powtarza szukaną nutę co 3 sekundy, a <strong>Tylko słuchaj</strong> rozwiązuje automatycznie. Przełączaj <strong>Sylaby</strong> vs. <strong>Cyfry</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) i <strong>Autonastępne</strong> w <strong>Ustawieniach</strong> — a <strong>Egzamin kategorii</strong> sprawdza Dur, Moll, Połówki, Dur i Moll naprzemiennie oraz Własną tonację.</p>
+      </div>
+    `,
+    tr: `
+      <h3>Her tur 4 net adımda ilerler</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Bağlam kadansı:</strong> Kısa bir yürüyüş kulağını ton merkezine ayarlar: majörde <code>I – vi – IV – V</code> veya minörde <code>i – VI – iv – V</code>.</li>
+        <li><strong>2. Hedef nota:</strong> Kısa bir an sonra aktif aralıktan tek bir derece yalıtılmış olarak çalar.</li>
+        <li><strong>3. Klavyede yanıtlama:</strong> Yalnızca aktif tuşlar etiketini gösterir (majör: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, minör: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> veya isteğe bağlı <em>rakamlar</em>), kenarlarda birer pay tuşu bırakılır; geri kalanı soluk kalır.</li>
+        <li><strong>4. Sessiz hatalar &amp; doğal çözüm:</strong> Yanlış tuş tonal hafızanı bozmamak için sessizce kırmızı yanıp söner. Doğru tuş yeşil yanar ve toniğe doğal çözümünü çalar (<code>Do–Fa</code> aşağı, <code>Sol–Ti/Te</code> yukarı).</li>
+      </ul>
+
+      <h3>Majör, Minör &amp; Serbest Ton (ilerleme)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Seviye 1 &amp; 2 – Dizi yarıları (4 nota):</strong> Yalnızca 4 aktif tuşla yumuşak başlangıç: sabit <code>Do majör</code> veya <code>Do minör</code> içinde önce alt yarı <code>Do–Fa</code>, sonra üst yarı <code>Sol–Do</code>.</li>
+        <li><strong>Seviye 3 &amp; 4 – Tam dizi (1 oktav):</strong> Sabit <code>Do majör</code> / <code>Do minör</code> (seviye 3) veya oturum boyunca sabit rastgele bir tonda (seviye 4) 7 derecenin tamamı.</li>
+        <li><strong>Seviye 5 &amp; 6 – Çoklu oktav:</strong> Dereceler sabit <code>Do majör</code> / <code>Do minör</code> (seviye 5) veya sabit rastgele bir tonda (seviye 6) pes ya da tiz oktavlara atlar.</li>
+        <li><strong>Seviye 7 &amp; 8 – Modülasyonlar:</strong> Her doğru cevapta ton değişir: önce 1 oktavda (seviye 7), ardından çoklu oktavda (seviye 8).</li>
+        <li><strong>Tam Majör ve Minör:</strong> 8 seviyenin tamamı hem majör hem doğal minör için simetrik olarak mevcuttur.</li>
+        <li><strong>Serbest Ton (Majör &amp; Minör):</strong> Başlamadan önce veya alıştırma sırasında sağ üst rozetten modu (majör/minör), 12 tondan herhangi birini (veya rastgele), kapsamı (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Tam dizi</code>) ve oktavı seç.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Yardımcılar, söyleme, etiketler &amp; sınav</h4>
+        <p>Üstte <strong>Tempo (BPM)</strong> ayarının yanında <strong>Söyle</strong> (isteğe bağlı <em>mırıldanma arasıyla</em>) seni Do / 1'e kadar söylemeye davet eder. Klavyenin üstünde <strong>ton rozeti</strong> (majör veya minör tonik akorunu çalar), <strong>Tonik (Do)</strong> ve <strong>Tekrarla</strong> bulunur. Altta mor <strong>Döngü</strong> düğmesi notayı her 3 saniyede bir tekrarlar ve <strong>Yalnızca Dinle</strong> otomatik çözer. <strong>Ayarlar</strong>'dan <strong>Heceler</strong> ile <strong>Rakamlar</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) veya <strong>Otomatik İleri</strong> arasında geçiş yap ve <strong>Kategori Sınavı</strong>'na gir.</p>
+      </div>
+    `,
+    uk: `
+      <h3>Кожен раунд має 4 чіткі кроки</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. Контекстний каданс:</strong> Коротка послідовність надійно фіксує тональний центр — <code>I – vi – IV – V</code> у мажорі або <code>i – VI – iv – V</code> у мінорі.</li>
+        <li><strong>2. Цільовий ступінь:</strong> Після паузи звучить одна ізольована нота з активного діапазону.</li>
+        <li><strong>3. Натисни на клавіатурі:</strong> Підписані (мажор: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>, мінор: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> або опціонально <em>цифри ступенів</em>) лише активні клавіші в зручній рамці; інші приглушено.</li>
+        <li><strong>4. Тихі помилки й природне розв’язання:</strong> Помилкове натискання підсвічується червоним без звуку, щоб не збивати ладову пам’ять. Правильна клавіша загоряється зеленим і програє розв’язання до тоніки (<code>Do–Fa</code> униз, <code>Sol–Ti/Te</code> угору).</li>
+      </ul>
+
+      <h3>Мажор, Мінор і Власна тональність (рівні)</h3>
+      <ul class="article-steps-list">
+        <li><strong>Рівні 1 і 2 – Половини гами (по 4 ноти):</strong> М’який старт лише з 4 активними клавішами: нижня половина <code>Do–Fa</code>, потім верхня <code>Sol–Do</code> у фіксованому <code>до мажорі</code> чи <code>до мінорі</code>.</li>
+        <li><strong>Рівні 3 і 4 – Повна гама (1 октава):</strong> Усі 7 ступенів у <code>до мажорі</code> / <code>до мінорі</code> (рівень 3) або в одній випадковій тональності на всю сесію (рівень 4).</li>
+        <li><strong>Рівні 5 і 6 – Кілька октав:</strong> Цільові ноти стрибають у нижчу чи вищу октаву — у фіксованій <code>C</code> (рівень 5) або випадковій сталій тональності (рівень 6).</li>
+        <li><strong>Рівні 7 і 8 – Модуляції:</strong> Кожне розгадане завдання переносить слух у нову тональність — спершу в 1 октаві (рівень 7), потім у кількох октавах (рівень 8).</li>
+        <li><strong>Повний набір для Мажору й Мінору:</strong> Усі 8 рівнів симетрично доступні для мажору та натурального мінору.</li>
+        <li><strong>Власна тональність (Мажор і Мінор):</strong> Обирай лад (мажор/мінор), будь-яку з 12 тональностей (або випадково), діапазон (<code>Do–Fa</code>, <code>Sol–Do</code>, <code>Повна гама</code>) та октаву — перед стартом або будь-коли через клікабельний бейдж угорі праворуч у вправі.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Підказки, Спів, Позначення та Іспит</h4>
+        <p>Угорі <strong>Співай</strong> (із <em>Паузою для наспівування</em> за бажанням) пропонує проспівати ступінь до Do / 1, поруч регулюється <strong>Темп (BPM)</strong>. Над клавіатурою розташовані <strong>бейдж тональності</strong> (грає мажорний або мінорний тонічний тризвук), <strong>Тоніка (Do)</strong> і <strong>Ще раз ноту</strong>. Фіолетовий <strong>Повтор по колу</strong> повторює звук кожні 3 секунди, а <strong>Лише слухати</strong> розв’язує автоматично. Перемикай <strong>Склади</strong> vs. <strong>Цифри</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) та <strong>Авто-перехід</strong> у <strong>Налаштуваннях</strong> — а <strong>Іспит категорії</strong> перевіряє Мажор, Мінор, Половини, Мажор і Мінор по черзі та Власну тональність.</p>
+      </div>
+    `,
+    ur: `
+      <h3>ہر راؤنڈ کے 4 واضح مراحل</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. سیاق کیڈینس:</strong> مختصر سلسلہ کان کو کلید میں سیٹ کرتا ہے — میجر میں <code>I – vi – IV – V</code> اور مائنر میں <code>i – VI – iv – V</code>۔</li>
+        <li><strong>2. مطلوبہ درجہ:</strong> مختصر وقفے کے بعد فعال دائرے کا ایک سُر اکیلا بجتا ہے۔</li>
+        <li><strong>3. کی بورڈ پر بجائیں:</strong> صرف فعال کنجیوں پر نام (میجر: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>، مائنر: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em> یا <em>درجہ نمبرز</em>) لکھے ہوتے ہیں؛ غیر متعلقہ کنجیاں مدھم رہتی ہیں۔</li>
+        <li><strong>4. خاموش غلطی اور فطری حل:</strong> غلط کنجی صرف ہلکی سرخ ہوتی ہے تاکہ کان کی یادداشت خراب نہ ہو۔ صحیح کنجی سبز ہو کر ٹانک تک واپسی سناتی ہے (<code>Do–Fa</code> نیچے، <code>Sol–Ti/Te</code> اوپر)۔</li>
+      </ul>
+
+      <h3>میجر، مائنر اور اپنی کلید (سطحوں کی ترتیب)</h3>
+      <ul class="article-steps-list">
+        <li><strong>لیول 1 و 2 – اسکیل کے حصے (4 سُر):</strong> آسان شروعات صرف 4 فعال کنجیوں کے ساتھ: پہلے نچلا حصہ <code>Do–Fa</code> اور پھر اوپری حصہ <code>Sol–Do</code> مقررہ <code>C میجر</code> یا <code>C مائنر</code> میں۔</li>
+        <li><strong>لیول 3 و 4 – مکمل اسکیل (1 آکٹیو):</strong> تمام 7 درجات <code>C میجر</code> / <code>C مائنر</code> میں (لیول 3) یا پورے سیشن کے لیے ایک بے ترتیب کلید میں (لیول 4)۔</li>
+        <li><strong>لیول 5 و 6 – متعدد آکٹیو:</strong> سُر اوپری یا نچلے آکٹیو میں چھلانگ لگاتے ہیں — مقررہ <code>C</code> (لیول 5) یا مقررہ بے ترتیب کلید (لیول 6) میں۔</li>
+        <li><strong>لیول 7 و 8 – کلید کی تبدیلی:</strong> ہر سوال کے بعد نئی کلید آتی ہے — 1 آکٹیو (لیول 7) پھر متعدد آکٹیو (لیول 8)۔</li>
+        <li><strong>مکمل میجر اور مائنر:</strong> تمام 8 سطحیں میجر اور نیچرل مائنر دونوں کے لیے یکساں دستیاب ہیں۔</li>
+        <li><strong>اپنی کلید (میجر اور مائنر):</strong> میجر یا مائنر، تمام 12 کلیدوں (یا بے ترتیب)، دائرہ (<code>Do–Fa</code>، <code>Sol–Do</code>، <code>مکمل اسکیل</code>) اور آکٹیو اپنی مرضی سے چنیں — شروع سے پہلے یا مشق کے دوران اوپر دائیں کلک ایبل بیج سے۔</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>مددگار بٹن، ساتھ گانا، لیبلز اور امتحان</h4>
+        <p>اوپر <strong>ساتھ گائیں</strong> (اختیاری <em>گنگنانے کا وقفہ</em>) سُر واپس Do / 1 تک گانے کی دعوت دیتا ہے اور برابر میں <strong>BPM</strong> بٹن ہے۔ کی بورڈ کے اوپر <strong>کلید بیج</strong> (میجر یا مائنر ٹانک کارڈ)، <strong>ٹانک (Do)</strong> اور <strong>سُر دوبارہ سنیں</strong> موجود ہیں۔ جامنی <strong>لوپ</strong> ہر 3 سیکنڈ بعد نوٹ دہراتا ہے اور <strong>صرف سنیں</strong> خود حل دکھاتا ہے۔ <strong>ترتیبات</strong> میں <strong>Do–Ti</strong> بمقابلہ <strong>1–7 / b3, b6, b7</strong> اور خودکار اگلا بدلیں — اور <strong>زمرہ امتحان</strong> میں میجر، مائنر، حصے، میجر و مائنر باری باری یا اپنی کلید آزمائیں۔</p>
+      </div>
+    `,
+    ar: `
+      <h3>كل جولة تتبع 4 خطوات واضحة</h3>
+      <ul class="article-steps-list">
+        <li><strong>1. القفلة السياقية:</strong> يضبط تتابع مرجعي قصير أذنك بصفاء داخل السلم — <code>I – vi – IV – V</code> في الكبير أو <code>i – VI – iv – V</code> في الصغير.</li>
+        <li><strong>2. الدرجة المستهدفة:</strong> بعد وقفة وجيزة، تسمع درجة واحدة منفردة من نطاق السلم النشط.</li>
+        <li><strong>3. اعزفها على لوحة المفاتيح:</strong> تحمل المفاتيح النشطة وحدها التسميات (الكبير: <em>Do–Re–Mi–Fa–Sol–La–Ti–Do</em>، الصغير: <em>Do–Re–Me–Fa–Sol–Le–Te–Do</em>، أو <em>أرقام الدرجات</em> اختيارياً)، محاطة بمفتاح حدودي واحد على كل جانب؛ وتبقى المفاتيح غير النشطة خافتة.</li>
+        <li><strong>4. أخطاء صامتة وحلّ طبيعي:</strong> تومض المفاتيح الخاطئة بالأحمر الهادئ بصمت حتى تبقى ذاكرتك النغمية صافية. وعند إصابة المفتاح الصحيح، يضيء بالأخضر ويعزف حلّه الوظيفي عائداً إلى القرار (<code>Do–Fa</code> هبوطاً، و<code>Sol–Ti/Te</code> صعوداً).</li>
+      </ul>
+
+      <h3>الكبير والصغير والسلم المخصص (تدرّج المستويات)</h3>
+      <ul class="article-steps-list">
+        <li><strong>المستويان 1 و 2 – أنصاف السلم (4 نغمات لكل منهما):</strong> مرحلتا بداية سلسة بـ 4 مفاتيح نشطة فقط — أولاً النصف السفلي <code>Do–Fa</code>، ثم النصف العلوي <code>Sol–Do</code> في <code>دو الكبير</code> أو <code>دو الصغير</code> الثابت.</li>
+        <li><strong>المستويان 3 و 4 – السلم الكامل (أوكتاف واحد):</strong> جميع الدرجات الـ 7 في <code>دو الكبير</code> / <code>دو الصغير</code> الثابت (المستوى 3) أو سلم عشوائي ثابت طوال الجلسة (المستوى 4).</li>
+        <li><strong>المستويان 5 و 6 – متعدد الأوكتافات:</strong> تقفز الدرجات المستهدفة إلى أوكتافات أدنى أو أعلى — في <code>دو الكبير</code> / <code>دو الصغير</code> الثابت (المستوى 5) أو سلم عشوائي ثابت (المستوى 6).</li>
+        <li><strong>المستويان 7 و 8 – تحويلات السلم:</strong> كل سؤال محلول ينتقل إلى سلم جديد تماماً — أولاً ضمن أوكتاف واحد (المستوى 7)، ثم عبر أوكتافات متعددة (المستوى 8).</li>
+        <li><strong>تكافؤ كامل بين الكبير والصغير:</strong> جميع المستويات الـ 8 متاحة بتماثل تام لكلٍّ من الكبير والصغير الطبيعي.</li>
+        <li><strong>سلم مخصص (كبير وصغير):</strong> اختر بحرية بين الكبير والصغير، وأيّاً من السلالم الـ 12 (أو عشوائي)، ونطاق السلم (<code>Do–Fa</code>، <code>Sol–Do</code>، <code>السلم الكامل</code>)، ونطاق الأوكتاف — قبل البدء أو في أي وقت عبر الشارة القابلة للنقر أعلى التمرين.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>المساعدات، الغناء مع التمرين، التسميات والاختبار</h4>
+        <p>في الأعلى تدعوك شريحة <strong>غنِّ مع التمرين</strong> (مع وقفة دندنة اختيارية) للغناء عودةً إلى Do / 1، وبجانبها مباشرةً <strong>BPM</strong>. وفوق لوحة المفاتيح تجد <strong>شارة السلم</strong> (انقرها لسماع التآلف الثلاثي الكبير أو الصغير للقرار) و<strong>القرار (Do)</strong> و<strong>إعادة النغمة</strong>. وفي الأسفل يكرر زر <strong>التكرار (Loop)</strong> البنفسجي النغمة المستهدفة كل 3 ثوانٍ، ويكشف <strong>الاستماع فقط</strong> الحلّ ويحلّه تلقائياً. بدّل بين <strong>المقاطع</strong> و<strong>الأرقام</strong> (<code>1–7</code> / <code>b3, b6, b7</code>) أو <strong>التالي تلقائياً</strong> في أي وقت من <strong>إعدادات التطبيق</strong> — وخُض <strong>اختبار الفئة</strong> في الكبير والصغير والأنصاف والمختلط أو سلمك المخصص.</p>
+      </div>
+    `
+  })
+});

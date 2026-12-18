@@ -12,7 +12,7 @@ const KNOWLEDGE_LANG_FILES = ["en", "fr", "es", "it", "pl", "tr", "uk", "ur", "a
 module.exports = (t) => {
   const { assert, fs, path, ROOT, getLex } = t;
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
-  const has = (expr) => { try { return getLex(`typeof ${expr} !== "undefined"`); } catch (_) { return false; } };
+  const bundles = ["de", ...KNOWLEDGE_LANG_FILES].map(lang => `knowledge/dist/knowledge-${lang}.js`);
 
   // Gültige Ziele, direkt aus dem Code gelesen (keine handgepflegte Kopie)
   function validRefKeys() {
@@ -33,6 +33,63 @@ module.exports = (t) => {
   const categoryKeys = () => new Set(Object.keys(getLex("CATEGORY_PAGE_BUILDERS")));
 
   t.suite("guards-knowledge");
+
+  t.test("Wissenspakete: DE/EN synchron, acht Lazy-Sprachen, Fallback, Typografie & RTL", { tier: "fast", isolate: false }, () => {
+    const vm = require("node:vm");
+    const html = read("index.html");
+    const tags = [...html.matchAll(/<script [^>]*src="(knowledge[^"]*\.js)"[^>]*><\/script>/g)];
+    assert.deepStrictEqual(tags.map(m => m[1]), ["knowledge.js", ...bundles]);
+    const requested = [];
+    const document = {
+      documentElement: { setAttribute() {}, getAttribute() { return null; } },
+      getElementById: () => null,
+      createElement: () => ({ remove() {} }),
+      head: { appendChild: script => requested.push(script) },
+      querySelector: selector => {
+        const lang = selector.match(/data-lazy-lang="([a-z]{2})"/)?.[1];
+        const tag = tags.find(m => m[0].includes(`data-lazy-lang="${lang}"`));
+        return tag && { getAttribute: name => name === "data-lazy-src" ? tag[1] : null };
+      }
+    };
+    const ctx = vm.createContext({ document, state: { settings: { language: "de" } } });
+    const load = rel => vm.runInContext(read(rel), ctx, { filename: rel });
+    load("i18n.js");
+    for (const tag of tags.slice(0, 3)) {
+      assert.equal(tag[0], `<script src="${tag[1]}"></script>`);
+      load(tag[1]);
+    }
+    const packs = vm.runInContext("LOCALIZED_KNOWLEDGE_BY_LANG", ctx);
+    assert.deepStrictEqual(Object.keys(packs), ["de", "en"]);
+    const done = [];
+    for (const lang of KNOWLEDGE_LANG_FILES.slice(1)) {
+      const file = `knowledge/dist/knowledge-${lang}.js`;
+      assert.ok(html.includes(`<script type="text/plain" data-lazy-lang="${lang}" data-lazy-src="${file}"></script>`));
+      ctx.state.settings.language = lang;
+      assert.equal(ctx.getLocalizedKnowledgeArticles()[0].title, packs.en.data.knowledgeArticles[0].title);
+      assert.equal(ctx.renderVocalsReferenceHTML(), packs.en.renderers.vocals());
+      assert.equal(ctx.ensureKnowledgeLanguageLoaded(lang, l => done.push(l)), true);
+      assert.equal(ctx.ensureKnowledgeLanguageLoaded(lang), true);
+      assert.equal(requested.length, 1);
+      const script = requested.pop();
+      assert.equal(script.src, file);
+      load(script.src);
+      script.onload();
+      assert.equal(ctx.ensureKnowledgeLanguageLoaded(lang), false);
+      assert.equal(done.pop(), lang);
+      ctx.applyStaticDomLanguage(lang);
+      assert.equal(document.documentElement.dir, ["ur", "ar"].includes(lang) ? "rtl" : "ltr");
+      const article = ctx.getLocalizedKnowledgeArticles()[0];
+      const raw = packs[lang].data.knowledgeArticles[0];
+      const format = s => lang === "fr" ? ctx.applyFrenchTypography(s) : s;
+      assert.equal(article.title, format(raw.title));
+      assert.equal(article.render(), format(raw.render()));
+      assert.equal(ctx.renderVocalsReferenceHTML(), format(packs[lang].renderers.vocals()));
+      if (lang === "fr") {
+        ctx.registerKnowledgeBundle("fr", { data: { probe: "« Bonjour ! »" } });
+        assert.equal(ctx.pickLocalizedKnowledgeData("probe"), "«\u202fBonjour\u202f!\u202f»");
+      }
+    }
+  });
 
   t.test("Instrumente: Tonumfang 21 ≤ min < max ≤ 108, Demos lesbar & im Klavierbereich", { tier: "fast", isolate: false }, () => {
     const data = getLex("INSTRUMENT_MODULES_DATA");
@@ -74,8 +131,7 @@ module.exports = (t) => {
     let compared = 0;
     for (const lang of KNOWLEDGE_LANG_FILES) {
       const name = `INSTRUMENT_MODULES_DATA_${lang.toUpperCase()}`;
-      if (!has(name)) continue; // nicht geladene Sprachen (lazy) prüft der Dateitest unten
-      const loc = getLex(name);
+      const loc = getLex("LOCALIZED_KNOWLEDGE_BY_LANG")[lang].data.instrumentModules;
       for (const [modKey, mod] of Object.entries(loc)) {
         const b = base[modKey];
         if (!b) { problems.push(`${name}.${modKey}: Modul gibt es auf Deutsch nicht`); continue; }
@@ -140,13 +196,12 @@ module.exports = (t) => {
     const refKeys = validRefKeys();
     const views = validViewKeys();
     assert.ok(refKeys.size >= 20 && views.size >= 20, `Ziel-Listen nicht lesbar (${refKeys.size} Module, ${views.size} Ansichten)`);
-    const files = ["knowledge.js", ...KNOWLEDGE_LANG_FILES.map(l => `knowledge-${l}.js`)]
-      .concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`))
-      .filter(rel => fs.existsSync(path.join(ROOT, rel)));
+    const files = ["knowledge.js", ...bundles]
+      .concat(fs.readdirSync(path.join(ROOT, "js")).filter(f => f.endsWith(".js")).map(f => `js/${f}`));
     const problems = [];
     let refs = 0;
     for (const rel of files) {
-      const text = read(rel);
+      const text = read(rel).replaceAll('\\"', '"');
       for (const m of text.matchAll(/data-jump-ref="([^"$]+)"/g)) {
         refs++;
         if (!refKeys.has(m[1])) problems.push(`${rel}: data-jump-ref="${m[1]}" – kein Wissensmodul`);
@@ -155,7 +210,7 @@ module.exports = (t) => {
         refs++;
         if (!views.has(m[1])) problems.push(`${rel}: data-open-tool="${m[1]}" – keine Ansicht`);
       }
-      for (const m of text.matchAll(/\{\s*type:\s*"(ref|tool)",\s*target:\s*"([^"]+)"/g)) {
+      for (const m of text.matchAll(/\{\s*"?type"?:\s*"(ref|tool)",\s*"?target"?:\s*"([^"]+)"/g)) {
         refs++;
         if (m[1] === "ref" && !refKeys.has(m[2])) problems.push(`${rel}: toolLinks ref „${m[2]}“ – kein Wissensmodul`);
         if (m[1] === "tool" && !views.has(m[2])) problems.push(`${rel}: toolLinks tool „${m[2]}“ – keine Ansicht`);
@@ -167,8 +222,7 @@ module.exports = (t) => {
 
   t.test("Hörknöpfe in Wissenstexten: Töne lesbar, Frequenzen & Halbtöne endlich (alle Sprachdateien)", { tier: "fast", isolate: false }, () => {
     const noteToMidi = getLex("noteToMidi");
-    const files = ["knowledge.js", ...KNOWLEDGE_LANG_FILES.map(l => `knowledge-${l}.js`), "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/rhythm-wheel.js"]
-      .filter(rel => fs.existsSync(path.join(ROOT, rel)));
+    const files = ["knowledge.js", ...bundles, "js/knowledge-ui.js", "js/knowledge-bridge.js", "js/rhythm-wheel.js"];
     const problems = [];
     let checked = 0;
     const noteListAttrs = ["data-notes", "data-play-solo-note"];
@@ -181,7 +235,7 @@ module.exports = (t) => {
     const hEnd = ui.indexOf("rootEl.querySelectorAll(", hStart);
     const customTypes = new Set([...ui.slice(hStart, hEnd).matchAll(/type === "([\w-]+)"/g)].map(m => m[1]));
     for (const rel of files) {
-      const text = read(rel);
+      const text = read(rel).replaceAll('\\"', '"');
       for (const attr of noteListAttrs) {
         for (const m of text.matchAll(new RegExp(`${attr}="([^"]*)"`, "g"))) {
           if (/\$\{/.test(m[1])) continue; // dynamisch erzeugt

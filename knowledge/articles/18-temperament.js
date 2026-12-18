@@ -1,0 +1,816 @@
+// Lauscher • Wissen – articles/18-temperament
+"use strict";
+
+registerArticle({
+  id: "art-temperament",
+  icon: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8.5 2.5v8a3.5 3.5 0 0 0 7 0v-8\"/><path d=\"M12 14v7.5\"/><path d=\"M9.5 21.5h5\"/><path d=\"M18.5 5.5c1 1.2 1 3 0 4.2\"/><path d=\"M20.8 3.8c2 2.2 2 5.4 0 7.6\"/></svg>",
+  badgeClass: "badge-sage",
+  title: text({
+    "de": "Warum ist das Klavier absichtlich verstimmt?",
+    "en": "Why Is the Piano Deliberately Out of Tune?",
+    "fr": "Pourquoi le piano est-il volontairement faux ?",
+    "es": "¿Por qué el piano está desafinado a propósito?",
+    "it": "Perché il pianoforte è stonato di proposito?",
+    "pl": "Dlaczego fortepian jest celowo rozstrojony?",
+    "tr": "Piyano neden bilerek akortsuz?",
+    "uk": "Чому фортепіано навмисно розстроєне?",
+    "ur": "پیانو جان بوجھ کر بے سُرا کیوں ہے؟",
+    "ar": "لماذا البيانو غير مضبوط عن قصد؟"
+  }),
+  subtitle: text({
+    "de": "Reine und gleichstufige Stimmung, das Pythagoreische Komma und was „Sweetened“ im Tuner bedeutet",
+    "en": "Just and equal temperament, the Pythagorean comma and what “Sweetened” means in the tuner",
+    "fr": "Accord juste et tempérament égal, le comma pythagoricien et ce que signifie « Sweetened » dans l’accordeur",
+    "es": "Afinación justa y temperamento igual, la coma pitagórica y qué significa «Sweetened» en el afinador",
+    "it": "Intonazione naturale e temperamento equabile, il comma pitagorico e cosa significa «Sweetened» nell’accordatore",
+    "pl": "Strój naturalny i równomiernie temperowany, komat pitagorejski i co oznacza „Sweetened” w tunerze",
+    "tr": "Saf ve eşit tamperaman, Pisagor koması ve akort cihazındaki „Sweetened”ın anlamı",
+    "uk": "Чистий і рівномірно темперований стрій, піфагорова кома і що означає «Sweetened» у тюнері",
+    "ur": "خالص اور مساوی ٹیمپرامنٹ، فیثاغورثی کوما اور ٹیونر میں «Sweetened» کا مطلب",
+    "ar": "الضبط النقي والمعدّل المتساوي، والكوما الفيثاغورية، وما معنى «Sweetened» في الموالف"
+  }),
+  tag: text({
+    "de": "Stimmung & Akustik",
+    "en": "Tuning & Acoustics",
+    "fr": "Accord & Acoustique",
+    "es": "Afinación y acústica",
+    "it": "Accordatura e acustica",
+    "pl": "Strój i akustyka",
+    "tr": "Akort ve akustik",
+    "uk": "Стрій та акустика",
+    "ur": "ٹیوننگ اور صوتیات",
+    "ar": "الضبط والصوتيات"
+  }),
+  render: articleBody(html({
+    de: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Stimmung &amp; Akustik</span>
+        <h2>Ein Kompromiss, den du jeden Tag hörst</h2>
+        <p class="article-lead">
+          Ein frisch gestimmtes Klavier ist streng genommen in fast allen Intervallen ein klein wenig verstimmt – und zwar mit voller Absicht. Nur so kann man auf derselben Klaviatur in allen 24 Dur- und Molltonarten spielen. Dahinter steckt ein Rechenproblem, das Musiker:innen seit über 2.000 Jahren beschäftigt.
+        </p>
+
+        <h3>Reine Intervalle: einfache Zahlenverhältnisse</h3>
+        <p>
+          Klingen zwei Töne besonders ruhig zusammen, stehen ihre Frequenzen in einem einfachen Verhältnis: Oktave <strong>2 : 1</strong>, Quinte <strong>3 : 2</strong>, große Terz <strong>5 : 4</strong>. Ihre Obertöne passen dann genau aufeinander, und nichts schwebt.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Zum Artikel „Konsonanz &amp; Dissonanz“ →</button>
+        </div>
+
+        <h3>Das Problem: Zwölf Quinten gehen nicht auf</h3>
+        <p>
+          Stapelt man zwölf reine Quinten übereinander (C – G – D – A – E – …), landet man wieder bei C, sieben Oktaven höher. Eigentlich. Tatsächlich ist der Quintenturm ein kleines Stück zu hoch: (3/2)¹² ergibt etwa 129,75, sieben Oktaven aber genau 2⁷ = 128. Diese Lücke von rund 23,5 Cent – fast ein Viertel Halbton – heißt <strong>Pythagoreisches Komma</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Hör-Check: das Komma</h4>
+          <p>Erst das normale C, dann beide gleichzeitig: das C am Ende von zwölf reinen Quinten (zurück in die Ausgangsoktave geholt) zusammen mit dem Original. Das Wabern ist die Lücke, die irgendwo im System verschwinden muss.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Original-C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Quinten-C + Original-C</button>
+          </div>
+        </div>
+
+        <h3>Die Lösung: alle Halbtöne gleich groß</h3>
+        <p>Die <strong>gleichstufige Stimmung</strong> verteilt das Komma gerecht auf alle zwölf Quinten. Jeder Halbton ist exakt gleich groß (100 Cent). Die Folgen:</p>
+        <ul class="article-steps-list">
+          <li><strong>Quinten:</strong> nur knapp 2 Cent zu klein – praktisch rein. Du hörst höchstens eine langsame Schwebung.</li>
+          <li><strong>Große Terzen:</strong> rund 14 Cent zu groß. Wer genau hinhört, bemerkt ein schnelles Flirren im Klang.</li>
+          <li><strong>Dafür:</strong> Jede Tonart klingt gleich gut, und Modulieren oder Transponieren ist grenzenlos möglich.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Hör-Check: rein gegen gleichstufig</h4>
+          <p>Achte auf das schnelle Flattern bei der gleichstufigen Terz – bei der reinen Terz steht der Klang still. Bei den Quinten ist der Unterschied viel kleiner.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Reine große Terz (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Gleichstufige große Terz</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Reine Quinte (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Gleichstufige Quinte</button>
+          </div>
+        </div>
+
+        <h3>Ein Blick in die Geschichte</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagoreisch (Mittelalter)</h5>
+            <p>Reine Quinten, dafür sehr scharfe Terzen – passend zu einer Musik, die vor allem auf Quinten und Oktaven baute.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Mitteltönig (Renaissance &amp; Frühbarock)</h5>
+            <p>Reine große Terzen, dafür eine unbrauchbare „Wolfsquinte“. Entfernte Tonarten klangen schief und wurden gemieden.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Wohltemperiert &amp; gleichstufig</h5>
+            <p>Bachs <em>Wohltemperiertes Klavier</em> (1722) zeigte, dass man in allen 24 Tonarten spielen kann – noch mit leichten Farbunterschieden. Die völlig gleichstufige Stimmung setzte sich im 19. Jahrhundert durch und ist heute Standard.</p>
+          </div>
+        </div>
+
+        <h3>Was der Tuner damit zu tun hat</h3>
+        <ul class="article-steps-list">
+          <li><strong>Gleichstufig:</strong> die Standard-Einstellung. Jede Saite wird auf ihre gleichstufige Tonhöhe gestimmt.</li>
+          <li><strong>Sweetened (Gitarre, unter „Intonation“):</strong> Die Bünde sind gleichstufig gesetzt, doch beim Greifen ziehen Saitenspannung und Fingerdruck viele Töne leicht nach oben. Die Sweetened-Stimmung stimmt deshalb die meisten Saiten um 0,5 bis gut 2 Cent tiefer, die H-Saite bleibt der Bezug. Offene Akkorde in der ersten Lage klingen dadurch runder.</li>
+          <li><strong>Railsback (Klavier, unter „Spreizung“):</strong> Klaviersaiten sind steif, ihre Obertöne liegen etwas zu hoch. Klavierstimmer:innen spreizen deshalb die Oktaven: den Bass tiefer, den Diskant höher – an den Rändern um bis zu 30 Cent. Die Kurve ist nach dem Physiker O. L. Railsback benannt.</li>
+          <li><strong>Kammerton:</strong> 440 Hz für das A ist internationaler Standard. Viele Orchester stimmen etwas höher auf 442 oder 443 Hz, Barock-Ensembles oft tiefer auf 415 Hz. Im Tuner stellst du den Wert über den A-Regler ein.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Tuner öffnen →</button>
+        </div>
+      </div>
+    `,
+    en: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Tuning &amp; Acoustics</span>
+        <h2>A compromise you hear every day</h2>
+        <p class="article-lead">
+          Strictly speaking, a freshly tuned piano is slightly out of tune in almost every interval – and that is entirely on purpose. It is the only way to play in all 24 major and minor keys on the same keyboard. Behind it lies a math problem that has kept musicians busy for more than 2,000 years.
+        </p>
+
+        <h3>Pure intervals: simple number ratios</h3>
+        <p>
+          When two notes sound especially calm together, their frequencies form a simple ratio: octave <strong>2 : 1</strong>, fifth <strong>3 : 2</strong>, major third <strong>5 : 4</strong>. Their overtones then line up exactly, and nothing beats.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Go to “Consonance &amp; Dissonance” →</button>
+        </div>
+
+        <h3>The problem: twelve fifths don’t add up</h3>
+        <p>
+          Stack twelve pure fifths (C – G – D – A – E – …) and you arrive back at C, seven octaves higher. In theory. In reality the tower of fifths is a tiny bit too tall: (3/2)¹² is about 129.75, but seven octaves are exactly 2⁷ = 128. This gap of about 23.5 cents – almost a quarter of a semitone – is called the <strong>Pythagorean comma</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Listening check: the comma</h4>
+          <p>First the normal C, then both at once: the C at the end of twelve pure fifths (brought back to the starting octave) together with the original. The wobble is the gap that has to disappear somewhere in the system.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Original C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Fifths C + original C</button>
+          </div>
+        </div>
+
+        <h3>The solution: all semitones the same size</h3>
+        <p><strong>Equal temperament</strong> shares the comma fairly among all twelve fifths. Every semitone is exactly the same size (100 cents). The consequences:</p>
+        <ul class="article-steps-list">
+          <li><strong>Fifths:</strong> just under 2 cents too small – practically pure. At most you hear a slow beat.</li>
+          <li><strong>Major thirds:</strong> about 14 cents too wide. Listen closely and you notice a fast shimmer in the sound.</li>
+          <li><strong>In return:</strong> every key sounds equally good, and modulating or transposing has no limits.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Listening check: pure versus equal</h4>
+          <p>Listen for the fast flutter in the equal-tempered third – in the pure third the sound stands still. With the fifths the difference is much smaller.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Pure major third (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Equal-tempered major third</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Pure fifth (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Equal-tempered fifth</button>
+          </div>
+        </div>
+
+        <h3>A look back in history</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagorean (Middle Ages)</h5>
+            <p>Pure fifths, but very sharp thirds – fitting for music built mainly on fifths and octaves.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Meantone (Renaissance &amp; early Baroque)</h5>
+            <p>Pure major thirds, but an unusable “wolf fifth”. Remote keys sounded sour and were avoided.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Well-tempered &amp; equal</h5>
+            <p>Bach’s <em>Well-Tempered Clavier</em> (1722) showed that you can play in all 24 keys – still with slight differences in color. Fully equal temperament took over in the 19th century and is the standard today.</p>
+          </div>
+        </div>
+
+        <h3>What the tuner has to do with it</h3>
+        <ul class="article-steps-list">
+          <li><strong>Equal:</strong> the default setting. Every string is tuned to its equal-tempered pitch.</li>
+          <li><strong>Sweetened (guitar, under “Intonation”):</strong> The frets are placed for equal temperament, but when you fret, string tension and finger pressure pull many notes slightly sharp. Sweetened tuning therefore lowers most strings by 0.5 to just over 2 cents, with the B string as the reference. Open chords in first position sound rounder as a result.</li>
+          <li><strong>Railsback (piano, under “Stretch”):</strong> Piano strings are stiff, so their overtones sit slightly sharp. Piano tuners therefore stretch the octaves: the bass lower, the treble higher – by up to 30 cents at the extremes. The curve is named after the physicist O. L. Railsback.</li>
+          <li><strong>Concert pitch:</strong> 440 Hz for A is the international standard. Many orchestras tune slightly higher to 442 or 443 Hz, Baroque ensembles often lower to 415 Hz. In the tuner you set the value with the A control.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Open the tuner →</button>
+        </div>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Accord &amp; Acoustique</span>
+        <h2>Un compromis que tu entends tous les jours</h2>
+        <p class="article-lead">
+          À strictement parler, un piano fraîchement accordé est légèrement faux dans presque tous les intervalles – et c’est tout à fait voulu. C’est la seule façon de jouer dans les 24 tonalités majeures et mineures sur le même clavier. Derrière cela se cache un problème de calcul qui occupe les musiciens depuis plus de 2 000 ans.
+        </p>
+
+        <h3>Les intervalles purs : des rapports simples</h3>
+        <p>
+          Quand deux notes sonnent particulièrement calmes ensemble, leurs fréquences forment un rapport simple : octave <strong>2 : 1</strong>, quinte <strong>3 : 2</strong>, tierce majeure <strong>5 : 4</strong>. Leurs harmoniques coïncident alors exactement, et rien ne bat.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Vers l’article « Consonance &amp; dissonance » →</button>
+        </div>
+
+        <h3>Le problème : douze quintes ne tombent pas juste</h3>
+        <p>
+          Empile douze quintes pures (do – sol – ré – la – mi – …) et tu reviens à do, sept octaves plus haut. En théorie. En réalité, la tour de quintes est un tout petit peu trop haute : (3/2)¹² vaut environ 129,75, mais sept octaves font exactement 2⁷ = 128. Cet écart d’environ 23,5 cents – presque un quart de demi-ton – s’appelle le <strong>comma pythagoricien</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : le comma</h4>
+          <p>D’abord le do normal, puis les deux en même temps : le do obtenu au bout de douze quintes pures (ramené dans l’octave de départ) avec l’original. Ce flottement, c’est l’écart qui doit disparaître quelque part dans le système.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Do original</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Do des quintes + do original</button>
+          </div>
+        </div>
+
+        <h3>La solution : tous les demi-tons de même taille</h3>
+        <p>Le <strong>tempérament égal</strong> répartit équitablement le comma sur les douze quintes. Chaque demi-ton a exactement la même taille (100 cents). Les conséquences :</p>
+        <ul class="article-steps-list">
+          <li><strong>Quintes :</strong> à peine 2 cents trop petites – pratiquement pures. Tout au plus entends-tu un battement lent.</li>
+          <li><strong>Tierces majeures :</strong> environ 14 cents trop grandes. En écoutant attentivement, on remarque un frémissement rapide dans le son.</li>
+          <li><strong>En échange :</strong> chaque tonalité sonne aussi bien, et moduler ou transposer devient possible sans limite.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Test d’écoute : juste contre tempéré</h4>
+          <p>Écoute le battement rapide de la tierce tempérée – dans la tierce pure, le son reste immobile. Pour les quintes, la différence est bien plus petite.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Tierce majeure pure (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Tierce majeure tempérée</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Quinte pure (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Quinte tempérée</button>
+          </div>
+        </div>
+
+        <h3>Un coup d’œil sur l’histoire</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pythagoricien (Moyen Âge)</h5>
+            <p>Des quintes pures, mais des tierces très tendues – adapté à une musique fondée surtout sur les quintes et les octaves.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Mésotonique (Renaissance &amp; début du baroque)</h5>
+            <p>Des tierces majeures pures, mais une « quinte du loup » inutilisable. Les tonalités éloignées sonnaient faux et étaient évitées.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Bien tempéré &amp; égal</h5>
+            <p><em>Le Clavier bien tempéré</em> de Bach (1722) a montré qu’on pouvait jouer dans les 24 tonalités – avec encore de légères différences de couleur. Le tempérament entièrement égal s’est imposé au XIXᵉ siècle et constitue la norme aujourd’hui.</p>
+          </div>
+        </div>
+
+        <h3>Le rapport avec l’accordeur</h3>
+        <ul class="article-steps-list">
+          <li><strong>Tempéré :</strong> le réglage par défaut. Chaque corde est accordée sur sa hauteur en tempérament égal.</li>
+          <li><strong>Sweetened (guitare, sous « Intonation ») :</strong> Les frettes sont placées pour le tempérament égal, mais en appuyant, la tension des cordes et la pression du doigt font monter légèrement de nombreuses notes. L’accord Sweetened abaisse donc la plupart des cordes de 0,5 à un peu plus de 2 cents, la corde de si servant de référence. Les accords ouverts en première position sonnent ainsi plus ronds.</li>
+          <li><strong>Railsback (piano, sous « Écartement ») :</strong> Les cordes de piano sont rigides, leurs harmoniques sont donc un peu trop hautes. Les accordeurs écartent donc les octaves : les graves plus bas, les aigus plus haut – jusqu’à 30 cents aux extrémités. La courbe porte le nom du physicien O. L. Railsback.</li>
+          <li><strong>Diapason :</strong> 440 Hz pour le la est la norme internationale. Beaucoup d’orchestres accordent un peu plus haut, à 442 ou 443 Hz, les ensembles baroques souvent plus bas, à 415 Hz. Dans l’accordeur, tu règles la valeur avec le réglage du la.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Ouvrir l’accordeur →</button>
+        </div>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Afinación y acústica</span>
+        <h2>Un compromiso que oyes todos los días</h2>
+        <p class="article-lead">
+          En sentido estricto, un piano recién afinado está ligeramente desafinado en casi todos los intervalos – y es totalmente intencionado. Es la única forma de tocar en las 24 tonalidades mayores y menores en el mismo teclado. Detrás hay un problema matemático que ocupa a los músicos desde hace más de 2.000 años.
+        </p>
+
+        <h3>Intervalos puros: proporciones sencillas</h3>
+        <p>
+          Cuando dos notas suenan especialmente tranquilas juntas, sus frecuencias forman una proporción sencilla: octava <strong>2 : 1</strong>, quinta <strong>3 : 2</strong>, tercera mayor <strong>5 : 4</strong>. Sus armónicos coinciden entonces exactamente y nada bate.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Ir a «Consonancia y disonancia» →</button>
+        </div>
+
+        <h3>El problema: doce quintas no cuadran</h3>
+        <p>
+          Apila doce quintas puras (Do – Sol – Re – La – Mi – …) y llegarás de nuevo a Do, siete octavas más arriba. En teoría. En realidad, la torre de quintas es un poquito demasiado alta: (3/2)¹² da unos 129,75, pero siete octavas son exactamente 2⁷ = 128. Esta diferencia de unos 23,5 cents – casi un cuarto de semitono – se llama <strong>coma pitagórica</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Prueba auditiva: la coma</h4>
+          <p>Primero el Do normal, luego ambos a la vez: el Do al final de doce quintas puras (devuelto a la octava inicial) junto con el original. Esa ondulación es la diferencia que tiene que desaparecer en algún lugar del sistema.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Do original</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Do de quintas + Do original</button>
+          </div>
+        </div>
+
+        <h3>La solución: todos los semitonos iguales</h3>
+        <p>El <strong>temperamento igual</strong> reparte la coma de forma justa entre las doce quintas. Cada semitono tiene exactamente el mismo tamaño (100 cents). Las consecuencias:</p>
+        <ul class="article-steps-list">
+          <li><strong>Quintas:</strong> apenas 2 cents demasiado pequeñas – prácticamente puras. Como mucho oyes un batido lento.</li>
+          <li><strong>Terceras mayores:</strong> unos 14 cents demasiado grandes. Si escuchas con atención, notas un temblor rápido en el sonido.</li>
+          <li><strong>A cambio:</strong> todas las tonalidades suenan igual de bien, y modular o transponer no tiene límites.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Prueba auditiva: justa frente a temperada</h4>
+          <p>Fíjate en el aleteo rápido de la tercera temperada – en la tercera pura el sonido se queda quieto. En las quintas la diferencia es mucho menor.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Tercera mayor pura (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Tercera mayor temperada</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Quinta pura (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Quinta temperada</button>
+          </div>
+        </div>
+
+        <h3>Una mirada a la historia</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pitagórica (Edad Media)</h5>
+            <p>Quintas puras, pero terceras muy tensas – adecuado para una música basada sobre todo en quintas y octavas.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Mesotónica (Renacimiento y Barroco temprano)</h5>
+            <p>Terceras mayores puras, pero una «quinta del lobo» inutilizable. Las tonalidades lejanas sonaban mal y se evitaban.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Bien temperada e igual</h5>
+            <p><em>El clave bien temperado</em> de Bach (1722) demostró que se puede tocar en las 24 tonalidades – aún con ligeras diferencias de color. El temperamento totalmente igual se impuso en el siglo XIX y hoy es el estándar.</p>
+          </div>
+        </div>
+
+        <h3>Qué tiene que ver con el afinador</h3>
+        <ul class="article-steps-list">
+          <li><strong>Igual:</strong> el ajuste predeterminado. Cada cuerda se afina a su altura en temperamento igual.</li>
+          <li><strong>Sweetened (guitarra, en «Entonación»):</strong> Los trastes están colocados para el temperamento igual, pero al pisar, la tensión de la cuerda y la presión del dedo suben ligeramente muchas notas. Por eso la afinación Sweetened baja la mayoría de las cuerdas entre 0,5 y algo más de 2 cents, con la cuerda Si como referencia. Los acordes abiertos en primera posición suenan así más redondos.</li>
+          <li><strong>Railsback (piano, en «Estiramiento»):</strong> Las cuerdas del piano son rígidas y sus armónicos quedan algo altos. Por eso los afinadores estiran las octavas: los graves más bajos, los agudos más altos – hasta 30 cents en los extremos. La curva lleva el nombre del físico O. L. Railsback.</li>
+          <li><strong>Diapasón:</strong> 440 Hz para el La es el estándar internacional. Muchas orquestas afinan algo más alto, a 442 o 443 Hz, y los conjuntos barrocos a menudo más bajo, a 415 Hz. En el afinador ajustas el valor con el control del La.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Abrir el afinador →</button>
+        </div>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Accordatura e acustica</span>
+        <h2>Un compromesso che senti ogni giorno</h2>
+        <p class="article-lead">
+          A rigore, un pianoforte appena accordato è leggermente stonato in quasi tutti gli intervalli – ed è del tutto voluto. È l’unico modo per suonare in tutte le 24 tonalità maggiori e minori sulla stessa tastiera. Dietro c’è un problema di calcolo che occupa i musicisti da oltre 2.000 anni.
+        </p>
+
+        <h3>Intervalli puri: rapporti semplici</h3>
+        <p>
+          Quando due note suonano particolarmente calme insieme, le loro frequenze formano un rapporto semplice: ottava <strong>2 : 1</strong>, quinta <strong>3 : 2</strong>, terza maggiore <strong>5 : 4</strong>. I loro armonici allora coincidono esattamente e nulla batte.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Vai a «Consonanza e dissonanza» →</button>
+        </div>
+
+        <h3>Il problema: dodici quinte non tornano</h3>
+        <p>
+          Sovrapponi dodici quinte pure (Do – Sol – Re – La – Mi – …) e torni a Do, sette ottave più in alto. In teoria. In realtà la torre di quinte è un pochino troppo alta: (3/2)¹² fa circa 129,75, ma sette ottave sono esattamente 2⁷ = 128. Questo scarto di circa 23,5 cent – quasi un quarto di semitono – si chiama <strong>comma pitagorico</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Prova d’ascolto: il comma</h4>
+          <p>Prima il Do normale, poi entrambi insieme: il Do alla fine di dodici quinte pure (riportato nell’ottava di partenza) insieme all’originale. Quell’ondeggiare è lo scarto che deve sparire da qualche parte nel sistema.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Do originale</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Do delle quinte + Do originale</button>
+          </div>
+        </div>
+
+        <h3>La soluzione: tutti i semitoni uguali</h3>
+        <p>Il <strong>temperamento equabile</strong> distribuisce equamente il comma su tutte e dodici le quinte. Ogni semitono ha esattamente la stessa ampiezza (100 cent). Le conseguenze:</p>
+        <ul class="article-steps-list">
+          <li><strong>Quinte:</strong> appena 2 cent troppo strette – praticamente pure. Al massimo senti un battimento lento.</li>
+          <li><strong>Terze maggiori:</strong> circa 14 cent troppo larghe. Ascoltando con attenzione si nota un rapido tremolio nel suono.</li>
+          <li><strong>In cambio:</strong> ogni tonalità suona ugualmente bene, e modulare o trasporre è possibile senza limiti.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Prova d’ascolto: naturale contro equabile</h4>
+          <p>Ascolta il rapido sfarfallio della terza equabile – nella terza pura il suono resta immobile. Con le quinte la differenza è molto più piccola.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Terza maggiore pura (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Terza maggiore equabile</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Quinta pura (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Quinta equabile</button>
+          </div>
+        </div>
+
+        <h3>Uno sguardo alla storia</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pitagorico (Medioevo)</h5>
+            <p>Quinte pure, ma terze molto tese – adatto a una musica fondata soprattutto su quinte e ottave.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Mesotonico (Rinascimento e primo Barocco)</h5>
+            <p>Terze maggiori pure, ma una «quinta del lupo» inutilizzabile. Le tonalità lontane suonavano stonate e venivano evitate.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Ben temperato ed equabile</h5>
+            <p><em>Il clavicembalo ben temperato</em> di Bach (1722) dimostrò che si può suonare in tutte le 24 tonalità – ancora con lievi differenze di colore. Il temperamento del tutto equabile si affermò nell’Ottocento ed è oggi lo standard.</p>
+          </div>
+        </div>
+
+        <h3>Cosa c’entra l’accordatore</h3>
+        <ul class="article-steps-list">
+          <li><strong>Equabile:</strong> l’impostazione predefinita. Ogni corda viene accordata sulla sua altezza nel temperamento equabile.</li>
+          <li><strong>Sweetened (chitarra, sotto «Intonazione»):</strong> I tasti sono posizionati per il temperamento equabile, ma premendo, la tensione della corda e la pressione del dito alzano leggermente molte note. L’accordatura Sweetened abbassa quindi la maggior parte delle corde da 0,5 a poco più di 2 cent, con la corda Si come riferimento. Gli accordi aperti in prima posizione suonano così più rotondi.</li>
+          <li><strong>Railsback (pianoforte, sotto «Stiramento»):</strong> Le corde del pianoforte sono rigide, quindi i loro armonici sono un po’ crescenti. Gli accordatori allargano perciò le ottave: i bassi più bassi, gli acuti più alti – fino a 30 cent agli estremi. La curva prende il nome dal fisico O. L. Railsback.</li>
+          <li><strong>Diapason:</strong> 440 Hz per il La è lo standard internazionale. Molte orchestre accordano un po’ più in alto, a 442 o 443 Hz, gli ensemble barocchi spesso più in basso, a 415 Hz. Nell’accordatore imposti il valore con il controllo del La.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Apri l’accordatore →</button>
+        </div>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Strój i akustyka</span>
+        <h2>Kompromis, który słyszysz codziennie</h2>
+        <p class="article-lead">
+          Ściśle biorąc, świeżo nastrojony fortepian jest lekko rozstrojony w prawie wszystkich interwałach – i to w pełni celowo. Tylko tak można grać na tej samej klawiaturze we wszystkich 24 tonacjach durowych i molowych. Kryje się za tym problem rachunkowy, który zajmuje muzyków od ponad 2000 lat.
+        </p>
+
+        <h3>Czyste interwały: proste proporcje</h3>
+        <p>
+          Gdy dwa dźwięki brzmią razem szczególnie spokojnie, ich częstotliwości tworzą prostą proporcję: oktawa <strong>2 : 1</strong>, kwinta <strong>3 : 2</strong>, tercja wielka <strong>5 : 4</strong>. Ich alikwoty pokrywają się wtedy dokładnie i nic nie dudni.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">Do artykułu „Konsonans i dysonans” →</button>
+        </div>
+
+        <h3>Problem: dwanaście kwint się nie domyka</h3>
+        <p>
+          Ułóż dwanaście czystych kwint jedna na drugiej (C – G – D – A – E – …), a znów dojdziesz do C, siedem oktaw wyżej. Teoretycznie. W rzeczywistości wieża kwint jest odrobinę za wysoka: (3/2)¹² daje około 129,75, a siedem oktaw to dokładnie 2⁷ = 128. Ta różnica około 23,5 centa – prawie ćwierć półtonu – nazywa się <strong>komatem pitagorejskim</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: komat</h4>
+          <p>Najpierw zwykłe C, potem oba naraz: C na końcu dwunastu czystych kwint (sprowadzone do wyjściowej oktawy) razem z oryginałem. To falowanie to różnica, która musi gdzieś zniknąć w systemie.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Oryginalne C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C z kwint + oryginalne C</button>
+          </div>
+        </div>
+
+        <h3>Rozwiązanie: wszystkie półtony równe</h3>
+        <p><strong>Strój równomiernie temperowany</strong> sprawiedliwie rozkłada komat na wszystkie dwanaście kwint. Każdy półton ma dokładnie tę samą wielkość (100 centów). Skutki:</p>
+        <ul class="article-steps-list">
+          <li><strong>Kwinty:</strong> niespełna 2 centy za małe – praktycznie czyste. Słyszysz co najwyżej powolne dudnienie.</li>
+          <li><strong>Tercje wielkie:</strong> około 14 centów za duże. Przy uważnym słuchaniu zauważysz w brzmieniu szybkie drżenie.</li>
+          <li><strong>W zamian:</strong> każda tonacja brzmi równie dobrze, a modulacja i transpozycja są możliwe bez ograniczeń.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Test słuchowy: czysto kontra równomiernie</h4>
+          <p>Zwróć uwagę na szybkie trzepotanie w tercji temperowanej – w czystej tercji brzmienie stoi w miejscu. Przy kwintach różnica jest znacznie mniejsza.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Czysta tercja wielka (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Temperowana tercja wielka</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Czysta kwinta (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Temperowana kwinta</button>
+          </div>
+        </div>
+
+        <h3>Rzut oka na historię</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pitagorejski (średniowiecze)</h5>
+            <p>Czyste kwinty, ale bardzo ostre tercje – pasujące do muzyki opartej głównie na kwintach i oktawach.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Średniotonowy (renesans i wczesny barok)</h5>
+            <p>Czyste tercje wielkie, ale bezużyteczna „wilcza kwinta”. Odległe tonacje brzmiały fałszywie i ich unikano.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Dobrze temperowany i równomierny</h5>
+            <p><em>Das Wohltemperierte Klavier</em> Bacha (1722) pokazało, że można grać we wszystkich 24 tonacjach – jeszcze z lekkimi różnicami barwy. W pełni równomierny strój upowszechnił się w XIX wieku i jest dziś standardem.</p>
+          </div>
+        </div>
+
+        <h3>Co ma z tym wspólnego tuner</h3>
+        <ul class="article-steps-list">
+          <li><strong>Równomierny:</strong> ustawienie domyślne. Każda struna jest strojona na swoją wysokość w stroju równomiernie temperowanym.</li>
+          <li><strong>Sweetened (gitara, w „Intonacja”):</strong> Progi są rozmieszczone dla stroju równomiernego, ale przy dociskaniu naprężenie struny i nacisk palca lekko podwyższają wiele dźwięków. Strój Sweetened obniża więc większość strun o 0,5 do nieco ponad 2 centów, a struna H pozostaje odniesieniem. Akordy otwarte w pierwszej pozycji brzmią dzięki temu pełniej.</li>
+          <li><strong>Railsback (fortepian, w „Rozciągnięcie”):</strong> Struny fortepianu są sztywne, więc ich alikwoty leżą nieco za wysoko. Stroiciele rozciągają więc oktawy: bas niżej, górę wyżej – na krańcach nawet o 30 centów. Krzywa nosi nazwisko fizyka O. L. Railsbacka.</li>
+          <li><strong>Kamerton:</strong> 440 Hz dla dźwięku A to międzynarodowy standard. Wiele orkiestr stroi nieco wyżej, na 442 lub 443 Hz, zespoły barokowe często niżej, na 415 Hz. W tunerze ustawiasz wartość regulatorem A.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Otwórz tuner →</button>
+        </div>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Akort ve akustik</span>
+        <h2>Her gün duyduğun bir uzlaşma</h2>
+        <p class="article-lead">
+          Kesin konuşmak gerekirse, yeni akort edilmiş bir piyano neredeyse tüm aralıklarda hafifçe akortsuzdur – ve bu tamamen bilerek yapılır. Ancak böylece aynı klavyede 24 majör ve minör tonun hepsinde çalınabilir. Arkasında müzisyenleri 2000 yılı aşkın süredir uğraştıran bir hesap sorunu yatar.
+        </p>
+
+        <h3>Saf aralıklar: basit oranlar</h3>
+        <p>
+          İki ses birlikte özellikle sakin tınladığında frekansları basit bir oran oluşturur: oktav <strong>2 : 1</strong>, beşli <strong>3 : 2</strong>, büyük üçlü <strong>5 : 4</strong>. Armonikleri o zaman tam olarak çakışır ve hiçbir şey dalgalanmaz.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">„Konsonans ve disonans” makalesine →</button>
+        </div>
+
+        <h3>Sorun: on iki beşli kapanmıyor</h3>
+        <p>
+          On iki saf beşliyi üst üste koy (Do – Sol – Re – La – Mi – …), yedi oktav yukarıda yeniden Do'ya varırsın. Teoride. Gerçekte beşliler kulesi biraz fazla yüksektir: (3/2)¹² yaklaşık 129,75 eder, yedi oktav ise tam olarak 2⁷ = 128'dir. Yaklaşık 23,5 sentlik bu fark – neredeyse çeyrek yarım ses – <strong>Pisagor koması</strong> olarak adlandırılır.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: koma</h4>
+          <p>Önce normal Do, sonra ikisi birlikte: on iki saf beşlinin sonundaki Do (başlangıç oktavına indirilmiş) asıl Do ile birlikte. Bu dalgalanma, sistemde bir yerde kaybolması gereken farktır.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Asıl Do</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ Beşlilerden Do + asıl Do</button>
+          </div>
+        </div>
+
+        <h3>Çözüm: tüm yarım sesler eşit</h3>
+        <p><strong>Eşit tamperaman</strong> komayı on iki beşliye adilce dağıtır. Her yarım ses tam olarak aynı büyüklüktedir (100 sent). Sonuçları:</p>
+        <ul class="article-steps-list">
+          <li><strong>Beşliler:</strong> 2 sentten biraz az küçük – pratikte saf. En fazla yavaş bir dalgalanma duyarsın.</li>
+          <li><strong>Büyük üçlüler:</strong> yaklaşık 14 sent büyük. Dikkatle dinlersen tınıda hızlı bir titreşim fark edersin.</li>
+          <li><strong>Karşılığında:</strong> her ton eşit derecede iyi tınlar, modülasyon ve transpozisyon sınırsız mümkündür.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Dinleme testi: saf ve eşit</h4>
+          <p>Tamperanlı üçlüdeki hızlı çırpıntıya dikkat et – saf üçlüde tını yerinde durur. Beşlilerde fark çok daha küçüktür.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Saf büyük üçlü (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Tamperanlı büyük üçlü</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Saf beşli (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Tamperanlı beşli</button>
+          </div>
+        </div>
+
+        <h3>Tarihe kısa bir bakış</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Pisagor (Orta Çağ)</h5>
+            <p>Saf beşliler, ama çok sert üçlüler – çoğunlukla beşli ve oktavlara dayanan müziğe uygun.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Orta ton (Rönesans ve erken Barok)</h5>
+            <p>Saf büyük üçlüler, ama kullanılamaz bir „kurt beşlisi”. Uzak tonlar akortsuz tınlardı ve onlardan kaçınılırdı.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>İyi tamperanlı ve eşit</h5>
+            <p>Bach'ın <em>Das Wohltemperierte Klavier</em>'i (1722) 24 tonun hepsinde çalınabileceğini gösterdi – hâlâ hafif renk farklarıyla. Tamamen eşit akort 19. yüzyılda yaygınlaştı ve bugün standarttır.</p>
+          </div>
+        </div>
+
+        <h3>Akort cihazıyla ilgisi</h3>
+        <ul class="article-steps-list">
+          <li><strong>Eşit tampere:</strong> varsayılan ayar. Her tel eşit tamperamandaki perdesine akort edilir.</li>
+          <li><strong>Sweetened (gitar, „Entonasyon” altında):</strong> Perdeler eşit akorda göre yerleştirilmiştir, ama basarken tel gerginliği ve parmak baskısı birçok notayı hafifçe tizleştirir. Sweetened bu yüzden tellerin çoğunu 0,5 ile 2 senti biraz aşan bir miktar pes akort eder, Si teli referans kalır. Birinci pozisyondaki açık akorlar böylece daha dolgun tınlar.</li>
+          <li><strong>Railsback (piyano, „Genişletme” altında):</strong> Piyano telleri serttir, bu yüzden armonikleri biraz fazla tizdir. Akortçular bu yüzden oktavları genişletir: baslar daha pes, tizler daha tiz – uçlarda 30 sente kadar. Eğri, adını fizikçi O. L. Railsback'ten alır.</li>
+          <li><strong>Diyapazon:</strong> La için 440 Hz uluslararası standarttır. Birçok orkestra biraz daha yüksek, 442 ya da 443 Hz'e, Barok topluluklar çoğu zaman daha düşük, 415 Hz'e akort eder. Akort cihazında bunu La sürgüsüyle ayarlarsın.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Akort cihazını aç →</button>
+        </div>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Стрій та акустика</span>
+        <h2>Компроміс, який ти чуєш щодня</h2>
+        <p class="article-lead">
+          Строго кажучи, щойно налаштоване фортепіано трохи розстроєне майже в усіх інтервалах – і це повністю навмисно. Лише так на одній клавіатурі можна грати в усіх 24 мажорних і мінорних тональностях. За цим стоїть математична задача, що займає музикантів понад 2000 років.
+        </p>
+
+        <h3>Чисті інтервали: прості співвідношення</h3>
+        <p>
+          Коли два звуки разом звучать особливо спокійно, їхні частоти утворюють просте співвідношення: октава <strong>2 : 1</strong>, квінта <strong>3 : 2</strong>, велика терція <strong>5 : 4</strong>. Їхні обертони тоді точно збігаються, і нічого не б’ється.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">До статті «Консонанс і дисонанс» →</button>
+        </div>
+
+        <h3>Проблема: дванадцять квінт не замикаються</h3>
+        <p>
+          Склади дванадцять чистих квінт одна на одну (C – G – D – A – E – …), і ти знову дійдеш до C, на сім октав вище. Теоретично. Насправді вежа з квінт трохи зависока: (3/2)¹² дає приблизно 129,75, а сім октав – рівно 2⁷ = 128. Ця різниця приблизно в 23,5 цента – майже чверть півтону – називається <strong>піфагоровою комою</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>Тест на слух: кома</h4>
+          <p>Спершу звичайне C, потім обидва разом: C наприкінці дванадцяти чистих квінт (перенесене у вихідну октаву) разом з оригіналом. Це биття – різниця, яка має десь зникнути в системі.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ Оригінальне C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C із квінт + оригінальне C</button>
+          </div>
+        </div>
+
+        <h3>Рішення: усі півтони однакові</h3>
+        <p><strong>Рівномірна темперація</strong> справедливо розподіляє кому між усіма дванадцятьма квінтами. Кожен півтон має однаковий розмір (100 центів). Наслідки:</p>
+        <ul class="article-steps-list">
+          <li><strong>Квінти:</strong> трохи менш ніж на 2 центи замалі – практично чисті. Ти чуєш щонайбільше повільне биття.</li>
+          <li><strong>Великі терції:</strong> приблизно на 14 центів завеликі. Уважно слухаючи, помітиш у звучанні швидке тремтіння.</li>
+          <li><strong>Натомість:</strong> кожна тональність звучить однаково добре, а модуляція й транспонування можливі без обмежень.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>Тест на слух: чисто чи рівномірно</h4>
+          <p>Зверни увагу на швидке тріпотіння в темперованій терції – у чистій терції звучання стоїть на місці. У квінт різниця значно менша.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ Чиста велика терція (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ Темперована велика терція</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ Чиста квінта (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ Темперована квінта</button>
+          </div>
+        </div>
+
+        <h3>Короткий погляд в історію</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Піфагорів (Середньовіччя)</h5>
+            <p>Чисті квінти, але дуже різкі терції – пасує до музики, що спирається переважно на квінти й октави.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Середньотоновий (Ренесанс і ранній бароко)</h5>
+            <p>Чисті великі терції, але непридатна «вовча квінта». Далекі тональності звучали фальшиво, і їх уникали.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Добре темперований і рівномірний</h5>
+            <p><em>Das Wohltemperierte Klavier</em> Баха (1722) показав, що грати можна в усіх 24 тональностях – ще з легкими відмінностями забарвлення. Повністю рівномірний стрій поширився в XIX столітті й сьогодні є стандартом.</p>
+          </div>
+        </div>
+
+        <h3>До чого тут тюнер</h3>
+        <ul class="article-steps-list">
+          <li><strong>Рівномірний:</strong> стандартне налаштування. Кожна струна налаштовується на свою висоту в рівномірній темперації.</li>
+          <li><strong>Sweetened (гітара, в «Інтонація»):</strong> Лади розміщені для рівномірного строю, але під час притискання натяг струни й тиск пальця трохи підвищують багато нот. Тому Sweetened опускає більшість струн на 0,5 – трохи більше ніж 2 центи, а струна B залишається еталоном. Відкриті акорди в першій позиції так звучать повніше.</li>
+          <li><strong>Railsback (фортепіано, в «Розтягнення»):</strong> Струни фортепіано жорсткі, тож їхні обертони трохи зависокі. Тому настроювачі розтягують октави: баси нижче, верхи вище – на краях аж до 30 центів. Крива названа на честь фізика О. Л. Рейлсбека (O. L. Railsback).</li>
+          <li><strong>Камертон:</strong> 440 Гц для A – міжнародний стандарт. Багато оркестрів налаштовуються трохи вище, на 442 чи 443 Гц, барокові ансамблі часто нижче, на 415 Гц. У тюнері ти встановлюєш це повзунком A.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>Відкрити тюнер →</button>
+        </div>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">ٹیوننگ اور صوتیات</span>
+        <h2>ایک سمجھوتہ جو آپ روز سنتے ہیں</h2>
+        <p class="article-lead">
+          سختی سے دیکھا جائے تو نیا ٹیون کیا ہوا پیانو تقریباً تمام وقفوں میں ہلکا سا بے سُرا ہوتا ہے – اور یہ مکمل طور پر جان بوجھ کر ہے۔ صرف اسی طرح ایک ہی کی بورڈ پر تمام 24 میجر اور مائنر اسکیلز بجائی جا سکتی ہیں۔ اس کے پیچھے ایک حسابی مسئلہ ہے جو موسیقاروں کو 2000 سال سے زیادہ سے مصروف رکھے ہوئے ہے۔
+        </p>
+
+        <h3>خالص وقفے: سادہ تناسب</h3>
+        <p>
+          جب دو سُر ساتھ مل کر خاص طور پر پُرسکون لگتے ہیں، تو ان کی فریکوئنسیاں ایک سادہ تناسب بناتی ہیں: آکٹیو <strong>2 : 1</strong>، ففتھ <strong>3 : 2</strong>، بڑا تھرڈ <strong>5 : 4</strong>۔ تب ان کے اوورٹونز بالکل ملتے ہیں اور کچھ نہیں لرزتا۔
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">مضمون «ہم آہنگی اور بے آہنگی» کی طرف →</button>
+        </div>
+
+        <h3>مسئلہ: بارہ ففتھ پورے نہیں بیٹھتے</h3>
+        <p>
+          بارہ خالص ففتھ ایک کے اوپر ایک رکھیں (C – G – D – A – E – …)، تو آپ سات آکٹیو اوپر پھر C پر پہنچتے ہیں۔ نظریاتی طور پر۔ حقیقت میں ففتھ کا مینار ذرا سا زیادہ اونچا ہوتا ہے: ‎(3/2)¹²‎ تقریباً 129.75 بنتا ہے، جبکہ سات آکٹیو ٹھیک ‎2⁷ = 128‎ ہیں۔ تقریباً 23.5 سینٹ کا یہ فرق – تقریباً آدھے سُر کا چوتھائی – <strong>فیثاغورثی کوما</strong> کہلاتا ہے۔
+        </p>
+        <div class="article-highlight-box">
+          <h4>سننے کا امتحان: کوما</h4>
+          <p>پہلے عام C، پھر دونوں ایک ساتھ: بارہ خالص ففتھ کے آخر والا C (ابتدائی آکٹیو میں واپس لایا گیا) اصل C کے ساتھ۔ یہ لرزش وہ فرق ہے جسے نظام میں کہیں غائب ہونا ہے۔</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ اصل C</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ ففتھ والا C + اصل C</button>
+          </div>
+        </div>
+
+        <h3>حل: تمام آدھے سُر برابر</h3>
+        <p><strong>مساوی ٹیمپرامنٹ</strong> کوما کو بارہوں ففتھ میں انصاف سے بانٹ دیتا ہے۔ ہر آدھا سُر بالکل برابر ہوتا ہے (100 سینٹ)۔ نتائج:</p>
+        <ul class="article-steps-list">
+          <li><strong>ففتھ:</strong> 2 سینٹ سے ذرا کم چھوٹے – عملی طور پر خالص۔ آپ زیادہ سے زیادہ ایک سست لرزش سنتے ہیں۔</li>
+          <li><strong>بڑے تھرڈ:</strong> تقریباً 14 سینٹ بڑے۔ دھیان سے سنیں تو آواز میں تیز تھرتھراہٹ محسوس ہوگی۔</li>
+          <li><strong>بدلے میں:</strong> ہر اسکیل یکساں اچھی لگتی ہے، اور موڈیولیشن اور ٹرانسپوز بلا روک ٹوک ممکن ہیں۔</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>سننے کا امتحان: خالص بمقابلہ مساوی</h4>
+          <p>ٹیمپرڈ تھرڈ میں تیز پھڑپھڑاہٹ پر دھیان دیں – خالص تھرڈ میں آواز ٹھہری رہتی ہے۔ ففتھ میں فرق بہت کم ہے۔</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ خالص بڑا تھرڈ (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ ٹیمپرڈ بڑا تھرڈ</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ خالص ففتھ (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ ٹیمپرڈ ففتھ</button>
+          </div>
+        </div>
+
+        <h3>تاریخ پر ایک نظر</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>فیثاغورثی (قرونِ وسطیٰ)</h5>
+            <p>خالص ففتھ، مگر بہت سخت تھرڈ – ایسی موسیقی کے لیے موزوں جو زیادہ تر ففتھ اور آکٹیو پر مبنی ہو۔</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>میین ٹون (نشاۃِ ثانیہ اور ابتدائی باروک)</h5>
+            <p>خالص بڑے تھرڈ، مگر ایک ناقابلِ استعمال «بھیڑیا ففتھ»۔ دور کی اسکیلز بے سُری لگتی تھیں اور ان سے بچا جاتا تھا۔</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>ویل ٹیمپرڈ اور مساوی</h5>
+            <p>باخ کی <em>Das Wohltemperierte Klavier</em> ‏(1722) نے دکھایا کہ تمام 24 اسکیلز میں بجایا جا سکتا ہے – ابھی ہلکے رنگ کے فرق کے ساتھ۔ مکمل مساوی ٹیوننگ انیسویں صدی میں عام ہوئی اور آج معیار ہے۔</p>
+          </div>
+        </div>
+
+        <h3>ٹیونر کا اس سے کیا تعلق ہے</h3>
+        <ul class="article-steps-list">
+          <li><strong>مساوی:</strong> بنیادی ترتیب۔ ہر تار مساوی ٹیمپرامنٹ میں اپنے سُر پر ٹیون ہوتا ہے۔</li>
+          <li><strong>سویٹنڈ (گٹار، «انٹونیشن» میں):</strong> فریٹس مساوی ٹیوننگ کے حساب سے لگے ہوتے ہیں، مگر دباتے وقت تار کا تناؤ اور انگلی کا دباؤ کئی سُروں کو ذرا اونچا کر دیتا ہے۔ اس لیے سویٹنڈ زیادہ تر تاروں کو 0.5 سے 2 سینٹ سے کچھ زیادہ نیچا ٹیون کرتا ہے، جبکہ B تار حوالہ رہتا ہے۔ پہلی پوزیشن کے کھلے کورڈز یوں زیادہ بھرپور لگتے ہیں۔</li>
+          <li><strong>Railsback (پیانو، «اسٹریچ» میں):</strong> پیانو کے تار سخت ہوتے ہیں، اس لیے ان کے اوورٹونز ذرا اونچے ہوتے ہیں۔ ٹیونر اس لیے آکٹیو کو کھینچتے ہیں: باس نیچے، اونچے سُر اوپر – کناروں پر 30 سینٹ تک۔ یہ خم طبیعیات دان O. L. Railsback کے نام پر ہے۔</li>
+          <li><strong>کنسرٹ پِچ:</strong> A کے لیے 440 Hz بین الاقوامی معیار ہے۔ کئی آرکیسٹرا ذرا اونچا، 442 یا 443 Hz پر ٹیون کرتے ہیں، باروک گروپ اکثر نیچے، 415 Hz پر۔ ٹیونر میں آپ اسے A سلائیڈر سے سیٹ کرتے ہیں۔</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>ٹیونر کھولیں →</button>
+        </div>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">الضبط والصوتيات</span>
+        <h2>تسوية تسمعها كل يوم</h2>
+        <p class="article-lead">
+          بدقّة، البيانو المضبوط حديثاً غير مضبوط قليلاً في جميع المسافات تقريباً – وذلك عن قصد تام. فبهذه الطريقة وحدها يمكن العزف على لوحة المفاتيح نفسها في جميع السلالم الكبيرة والصغيرة الأربعة والعشرين. وراء ذلك مسألة حسابية تشغل الموسيقيين منذ أكثر من 2000 عام.
+        </p>
+
+        <h3>المسافات النقية: نسب بسيطة</h3>
+        <p>
+          حين تبدو نغمتان معاً هادئتين بشكل خاص، تشكّل تردداتهما نسبة بسيطة: الأوكتاف <strong>2 : 1</strong>، والخامسة <strong>3 : 2</strong>، والثالثة الكبيرة <strong>5 : 4</strong>. عندها تتطابق توافقياتهما بالضبط ولا يرتجّ شيء.
+        </p>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-article-link="art-physics-waves">إلى مقال «التوافق والتنافر» →</button>
+        </div>
+
+        <h3>المشكلة: اثنتا عشرة خامسة لا تنغلق</h3>
+        <p>
+          ضع اثنتي عشرة خامسة نقية فوق بعضها (C – G – D – A – E – …)، فتصل مجدداً إلى C على بعد سبعة أوكتافات. نظرياً. أما في الواقع فبرج الخامسات أعلى قليلاً: ‎(3/2)¹²‎ يساوي نحو 129.75، بينما سبعة أوكتافات تساوي بالضبط ‎2⁷ = 128‎. هذا الفرق البالغ نحو 23.5 سنت – قرابة ربع نصف درجة – يُسمّى <strong>الكوما الفيثاغورية</strong>.
+        </p>
+        <div class="article-highlight-box">
+          <h4>اختبار سمعي: الكوما</h4>
+          <p>أولاً C عادية، ثم الاثنتان معاً: الـC في نهاية اثنتي عشرة خامسة نقية (مُعادة إلى أوكتاف البداية) مع الأصلية. هذا الارتجاج هو الفرق الذي يجب أن يختفي في مكان ما من النظام.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63" data-osc="triangle" data-dur="1.6">▶ C الأصلية</button>
+            <button class="btn-tool" data-play-freqs="261.63,265.20" data-osc="triangle" data-dur="3.2">▶ C من الخامسات + C الأصلية</button>
+          </div>
+        </div>
+
+        <h3>الحل: كل أنصاف الدرجات متساوية</h3>
+        <p><strong>التعديل المتساوي</strong> يوزّع الكوما بالعدل على الخامسات الاثنتي عشرة كلها. كل نصف درجة بالحجم نفسه تماماً (100 سنت). النتائج:</p>
+        <ul class="article-steps-list">
+          <li><strong>الخامسات:</strong> أصغر بأقل قليلاً من 2 سنت – نقية عملياً. تسمع على الأكثر ارتجاجاً بطيئاً.</li>
+          <li><strong>الثالثات الكبيرة:</strong> أكبر بنحو 14 سنت. إن استمعت بانتباه لاحظت ارتعاشاً سريعاً في الصوت.</li>
+          <li><strong>في المقابل:</strong> كل سلّم يبدو جيداً بالقدر نفسه، والتحويل والنقل ممكنان بلا حدود.</li>
+        </ul>
+        <div class="article-highlight-box">
+          <h4>اختبار سمعي: نقي مقابل متساوٍ</h4>
+          <p>انتبه إلى الرفرفة السريعة في الثالثة المعدّلة – أما في الثالثة النقية فيقف الصوت ساكناً. في الخامسات الفرق أصغر بكثير.</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,327.03" data-osc="sawtooth" data-dur="3">▶ ثالثة كبيرة نقية (5 : 4)</button>
+            <button class="btn-tool" data-play-freqs="261.63,329.63" data-osc="sawtooth" data-dur="3">▶ ثالثة كبيرة معدّلة</button>
+          </div>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-freqs="261.63,392.44" data-osc="sawtooth" data-dur="3">▶ خامسة نقية (3 : 2)</button>
+            <button class="btn-tool" data-play-freqs="261.63,392.00" data-osc="sawtooth" data-dur="3">▶ خامسة معدّلة</button>
+          </div>
+        </div>
+
+        <h3>نظرة سريعة على التاريخ</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>الفيثاغوري (العصور الوسطى)</h5>
+            <p>خامسات نقية لكن ثالثات حادّة جداً – يناسب موسيقى تقوم أساساً على الخامسات والأوكتافات.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>متوسط النغمة (عصر النهضة وبداية الباروك)</h5>
+            <p>ثالثات كبيرة نقية، لكن مع «خامسة ذئبية» غير صالحة للاستعمال. كانت السلالم البعيدة تبدو نشازاً وكان يُتجنّب العزف فيها.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>المعدّل جيداً والمتساوي</h5>
+            <p>أثبت عمل باخ <em>Das Wohltemperierte Klavier</em> ‏(1722) أنه يمكن العزف في السلالم الأربعة والعشرين كلها – مع فروق لونية خفيفة بعد. وانتشر الضبط المتساوي تماماً في القرن التاسع عشر وهو اليوم المعيار.</p>
+          </div>
+        </div>
+
+        <h3>ما علاقة الموالف بذلك</h3>
+        <ul class="article-steps-list">
+          <li><strong>متساوي التعديل:</strong> الإعداد الافتراضي. يُضبط كل وتر على طبقته في التعديل المتساوي.</li>
+          <li><strong>مُحسَّن (Sweetened) (الغيتار، ضمن «الضبط الصوتي»):</strong> الدساتين موضوعة للضبط المتساوي، لكن عند الضغط يرفع شدّ الوتر وضغط الإصبع كثيراً من النغمات قليلاً. لذا يخفض Sweetened معظم الأوتار بين 0.5 وما يزيد قليلاً على 2 سنت، ويبقى وتر B مرجعاً. فتبدو الأكوردات المفتوحة في الوضع الأول أكثر امتلاءً.</li>
+          <li><strong>Railsback (البيانو، ضمن «التوسيع الطبقي»):</strong> أوتار البيانو صلبة، لذا تكون توافقياتها أعلى قليلاً. فيوسّع المُوالفون الأوكتافات: الجهير أخفض والحدّة أعلى – حتى 30 سنت عند الأطراف. ويحمل المنحنى اسم الفيزيائي O. L. Railsback.</li>
+          <li><strong>نغمة الضبط المرجعية:</strong> ‏440 Hz للنغمة A هي المعيار الدولي. كثير من الأوركسترات تضبط أعلى قليلاً على 442 أو 443 Hz، وفرق الباروك غالباً أخفض على 415 Hz. في الموالف تضبط ذلك بمنزلق A.</li>
+        </ul>
+        <div class="k-btn-row">
+          <button class="btn-tool" data-open-tuner>افتح الموالف →</button>
+        </div>
+      </div>
+    `
+  }))
+});

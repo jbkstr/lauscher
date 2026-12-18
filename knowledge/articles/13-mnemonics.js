@@ -1,0 +1,1505 @@
+// Lauscher • Wissen – articles/13-mnemonics
+"use strict";
+
+registerArticle({
+  id: "art-mnemonics",
+  icon: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/><path d=\"M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1.1 2h5.8c.1-.8.5-1.5 1.1-2A7 7 0 0 0 12 2z\"/></svg>",
+  badgeClass: "badge-peach",
+  title: text({
+    "de": "Eselsbrücken beim Lernen",
+    "en": "Musical Mnemonics & Memory Tricks",
+    "fr": "Moyens mnémotechniques en musique",
+    "es": "Reglas mnemotécnicas en música",
+    "it": "Regole mnemoniche in musica",
+    "pl": "Muzyczne mnemotechniki i wierszyki",
+    "tr": "Müzikte hafıza ipuçları",
+    "uk": "Музичні мнемоніки та підказки",
+    "ur": "موسیقی کے یادداشتی جملے اور آسان گر",
+    "ar": "وسائل الحفظ الموسيقية وحيل الذاكرة"
+  }),
+  subtitle: text({
+    "de": "Die besten Merksprüche für Quintenzirkel, Notenschlüssel, Saiten, Intervalle & Rhythmus",
+    "en": "Classic memory phrases for the Circle of Fifths, staff reading, open strings, intervals & rhythm",
+    "fr": "Les formules classiques du solfège pour l’armure, les clés, les cordes, les intervalles & le rythme",
+    "es": "Las fórmulas clásicas del solfeo para la armadura, las claves, las cuerdas, los intervalos y el ritmo",
+    "it": "Le formule classiche della teoria musicale per armature di chiave, chiavi, corde, intervalli e ritmo",
+    "pl": "Najlepsze polskie wierszyki do koła kwintowego, kluczy, strun, interwałów i rytmu",
+    "tr": "Donanım, anahtarlar, boş teller, aralıklar ve ritim için klasik kolaylaştırıcılar",
+    "uk": "Улюблені віршики й правила для квінтового кола, ключів, струн, інтервалів і ритму",
+    "ur": "دائرہ خمس (Circle of Fifths)، نوٹیشن، کھلے تاروں، انٹرولز اور تال کے لیے مشہور یادداشتی طریقے",
+    "ar": "عبارات حفظ كلاسيكية لدائرة الخامسات وقراءة المدرج والأوتار المفتوحة والمسافات والإيقاع"
+  }),
+  tag: text({
+    "de": "Merkhilfen & Praxis",
+    "en": "Memory Aids & Practice",
+    "fr": "Astuces & Mémoire",
+    "es": "Trucos & memoria",
+    "it": "Trucchi & memoria",
+    "pl": "Wierszyki & Praktyka",
+    "tr": "İpuçları & hafıza",
+    "uk": "Мнемоніки & Практика",
+    "ur": "یادداشت اور مشق",
+    "ar": "وسائل الحفظ والتمرين"
+  }),
+  render: articleBody(html({
+    de: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Merkhilfen &amp; Praxis</span>
+        <h2>Eselsbrücken beim Lernen: Musikwissen, das sofort hängenbleibt</h2>
+        <p class="article-lead">
+          Warum merken wir uns einen lustigen Satz über alte Esel oder frische Brötchen in zehn Sekunden – während trockene Buchstabenreihen nach fünf Minuten wieder verschwinden? Unser Gehirn liebt <strong>Bilder, Geschichten, Reime und Rhythmus</strong>. Hier findest du die bekanntesten und nützlichsten Eselsbrücken der deutschen Musikausbildung auf einen Blick.
+        </p>
+
+        <h3>1. Quintenzirkel &amp; Vorzeichen der Tonarten</h3>
+        <p>
+          Im Quintenzirkel wandern die Tonarten im Uhrzeigersinn in reinen Quinten nach oben (jeder Schritt bekommt ein <strong>♯</strong> dazu) und gegen den Uhrzeigersinn in Quinten nach unten (jeder Schritt bekommt ein <strong>♭</strong> dazu):
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Kreuz-Tonarten (1♯ bis 6♯): G – D – A – E – H – Fis</h5>
+            <p>
+              <strong>„<u>G</u>eh <u>D</u>u <u>A</u>lter <u>E</u>sel <u>H</u>ole <u>Fis</u>che“</strong><br>
+              <em>Alternative:</em> „<strong>G</strong>ib <strong>D</strong>em <strong>A</strong>lten <strong>E</strong>sel <strong>H</strong>eute <strong>Fis</strong>ch“.<br>
+              Start bei C-Dur (0 Vorzeichen) → 1♯ = G-Dur, 2♯ = D-Dur, 3♯ = A-Dur, 4♯ = E-Dur, 5♯ = H-Dur, 6♯ = Fis-Dur.
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>B-Tonarten (1♭ bis 6♭): F – B – Es – As – Des – Ges</h5>
+            <p>
+              <strong>„<u>F</u>rische <u>B</u>rötchen <u>Es</u>sen <u>As</u>se <u>Des</u> <u>Ges</u>angs“</strong><br>
+              <em>Alternative:</em> „<strong>F</strong>rische <strong>B</strong>rezeln <strong>Es</strong>sen <strong>As</strong>se <strong>Des</strong> <strong>Ges</strong>angs“.<br>
+              1♭ = F-Dur, 2♭ = B-Dur, 3♭ = Es-Dur, 4♭ = As-Dur, 5♭ = Des-Dur, 6♭ = Ges-Dur.
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Zwei Profi-Kurztricks zum Ablesen der Tonart am Notenanfang</h4>
+          <ul class="article-steps-list">
+            <li><strong>Bei Kreuzen (♯):</strong> Das <em>allerletzte Kreuz</em> rechts in der Vorzeichnung ist immer der <strong>Leitton (7. Stufe)</strong>. Geh von dort einfach <strong>einen Halbton höher</strong> – schon hast du die Dur-Tonart! (Beispiel: Letztes Kreuz auf <em>Cis</em> → ein Halbton höher = <strong>D-Dur</strong>).</li>
+            <li><strong>Bei Bs (♭):</strong> Das <em>vorletzte ♭</em> verrät direkt den Namen der Dur-Tonart! (Beispiel: 3 Bs = B, <strong>Es</strong>, As → <strong>Es-Dur</strong>. Nur 1♭ = <strong>F-Dur</strong> merkst du dir separat).</li>
+            <li><strong>Parallele Moll-Tonart finden:</strong> Rechne vom Dur-Grundton einfach <strong>3 Halbtöne (eine kleine Terz) abwärts</strong> (oder lies auf der 6. Stufe ab: C-Dur → a-Moll, G-Dur → e-Moll).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Direkt zum interaktiven Quintenzirkel</button>
+        </div>
+
+        <h3>2. Notenlinien &amp; Zwischenräume im Violin-, Bass- und Altschlüssel</h3>
+        <p>
+          Beim Notenlesen brauchst du nicht jede Linie einzeln abzuzählen – mit diesen Sprüchen (immer <strong>von unten nach oben</strong> gelesen) hast du sofort ein festes Raster:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Violinschlüssel • 4 Zwischenräume: F – A – C – E</strong>
+              <span>Ergibt von unten nach oben gelesen das englische Wort <strong>„FACE“</strong> (Gesicht) – oder den Spruch: <em>„<strong>F</strong>ritz <strong>A</strong>ß <strong>C</strong>itronen-<strong>E</strong>is“</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Violinschlüssel • 5 Linien: E – G – H – D – F</strong>
+              <span><em>„<strong>E</strong>s <strong>G</strong>eht <strong>H</strong>urtig <strong>D</strong>urch <strong>F</strong>leiß“</em> oder kindgerecht: <em>„<strong>E</strong>ine <strong>G</strong>ans <strong>H</strong>at <strong>D</strong>icke <strong>F</strong>üße“</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Bassschlüssel • 5 Linien: G – H – D – F – A</strong>
+              <span><em>„<strong>G</strong>ustav <strong>H</strong>at <strong>D</strong>rei <strong>F</strong>linke <strong>A</strong>ffen“</em> oder <em>„<strong>G</strong>ute <strong>H</strong>unde <strong>D</strong>ürfen <strong>F</strong>rei <strong>A</strong>uslaufen“</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Bassschlüssel • 4 Zwischenräume: A – C – E – G</strong>
+              <span><em>„<strong>A</strong>lle <strong>C</strong>lowns <strong>E</strong>ssen <strong>G</strong>emüse“</em> (oder <em>„<strong>A</strong>lle <strong>C</strong>ellos <strong>E</strong>rklingen <strong>G</strong>ut“</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Die 3 Schlüssel-Ankerpunkte (G-, F- und C-Schlüssel)</strong>
+              <span>• <strong>Violinschlüssel = G-Schlüssel:</strong> Die Schnecke kreist um die 2. Linie (<strong>g'</strong>).<br>• <strong>Bassschlüssel = F-Schlüssel:</strong> Die zwei Punkte rahmen die 4. Linie (<strong>f</strong>) ein. <em>Umrechnungs-Trick:</em> Jede Note im Bassschlüssel heißt <strong>zwei Stufen (eine Terz) höher im Namen</strong> als an derselben Stelle im Violinschlüssel (unterste Linie: <strong>e</strong> → <strong>G</strong>)!<br>• <strong>Altschlüssel = C-Schlüssel:</strong> Die Einbuchtung in der Mitte zeigt exakt auf die 3. Linie = das <strong>Schlüsselloch-C (c')</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Leere Saiten auf Gitarre, Bass, Streichern &amp; Ukulele</h3>
+        <p>
+          Alle Saitensprüche werden standardmäßig <strong>von der tiefsten (dicksten) zur höchsten (dünnsten) Saite</strong> gesprochen:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Gitarre (6 Saiten: E – A – D – G – H – E):</strong> <em>„<strong>E</strong>ine <strong>A</strong>lte <strong>D</strong>ame <strong>G</strong>eht <strong>H</strong>eute <strong>E</strong>inkaufen“</em> (oder <em>„<strong>E</strong>in <strong>A</strong>nfänger <strong>D</strong>er <strong>G</strong>itarre <strong>H</strong>at <strong>E</strong>ifer“</em>).</li>
+          <li><strong>E-Bass &amp; Kontrabass (4 Saiten: E – A – D – G):</strong> <em>„<strong>E</strong>in <strong>A</strong>nfänger <strong>D</strong>er <strong>G</strong>itarre“</em> – identisch mit den vier tiefen Gitarrensaiten (alles reine Quarten aufwärts).</li>
+          <li><strong>Violine / Geige (4 Saiten: G – D – A – E):</strong> <em>„<strong>G</strong>eh <strong>D</strong>u <strong>A</strong>lter <strong>E</strong>sel“</em> – exakt die ersten vier Schritte des Quintenzirkels in reinen Quinten aufwärts!</li>
+          <li><strong>Viola (Bratsche) &amp; Violoncello (4 Saiten: C – G – D – A):</strong> <em>„<strong>C</strong>äsar <strong>G</strong>ing <strong>D</strong>urch <strong>A</strong>frika“</em> (oder <em>„<strong>C</strong>lowns <strong>G</strong>ehen <strong>D</strong>urch <strong>A</strong>frika“</em> – ebenfalls reine Quinten aufwärts ab C).</li>
+          <li><strong>Ukulele (4 Saiten in C-Stimmung: G – C – E – A):</strong> <em>„<strong>G</strong>ute <strong>C</strong>lowns <strong>E</strong>ssen <strong>A</strong>pfelmus“</em> – und klanglich passen die vier leeren Saiten exakt auf die Melodie <em>„My Dog Has Fleas“</em>!</li>
+        </ul>
+
+        <h3>4. Intervalle sofort an Liedanfängen erkennen</h3>
+        <p>
+          Die stärkste Eselsbrücke für dein Gehör sind bekannte Melodien, deren erste zwei Töne genau das gesuchte Intervall bilden. Tippe auf ein Intervall, um die Brücke direkt zu hören:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kleine Sekunde (1 HT) &amp; Große Sekunde (2 HT)</strong>
+              <span>• <strong>Kl. Sekunde:</strong> <em>Der weiße Hai (Jaws)</em> aufwärts / <em>Für Elise</em> abwärts.<br>• <strong>Gr. Sekunde:</strong> <em>Alle meine Entchen</em> (Ton 1→2) oder <em>Happy Birthday</em> (nach der Tonwiederholung).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ kl. 2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kleine Terz (3 HT) &amp; Große Terz (4 HT)</strong>
+              <span>• <strong>Kl. Terz:</strong> <em>Greensleeves</em> aufwärts / <em>Kuckucksruf</em> oder <em>Hey Jude</em> abwärts.<br>• <strong>Gr. Terz:</strong> <em>Oh When the Saints</em> oder <em>Morning Has Broken</em> (aufwärts), <em>Summertime</em> (abwärts).</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ gr. 3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Reine Quarte (5 HT) &amp; Tritonus (6 HT)</strong>
+              <span>• <strong>Quarte:</strong> <em>Hochzeitsmarsch („Here Comes the Bride“)</em> oder <em>Amazing Grace</em>.<br>• <strong>Tritonus (überm. 4 / verm. 5):</strong> <em>The Simpsons („The Simp-sons“)</em> oder <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritonus</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quinte (7 HT), Sexte (9 HT) &amp; Oktave (12 HT)</strong>
+              <span>• <strong>Quinte:</strong> <em>Star Wars (Hauptthema)</em> oder <em>Morgen kommt der Weihnachtsmann (Twinkle, Twinkle)</em>.<br>• <strong>Große Sexte (9 HT):</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktave (12 HT):</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Quinte</button>
+          </div>
+        </div>
+
+        <h3>5. Kirchentonarten, Dreiklänge &amp; Rhythmus-Sprechsilben</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>Die 7 Kirchentonarten (Modi) in der richtigen Reihenfolge</h5>
+            <p>
+              Von den weißen Klaviertasten <strong>C – D – E – F – G – A – H</strong> abgeleitet:<br>
+              <strong><u>I</u>onisch – <u>D</u>orisch – <u>P</u>hrygisch – <u>L</u>ydisch – <u>M</u>ixolydisch – <u>Ä</u>olisch – <u>L</u>okrisch</strong><br>
+              Merkspruch: <em>„<strong>I</strong>n <strong>D</strong>eutschland <strong>P</strong>assieren <strong>L</strong>eider <strong>M</strong>anchmal <strong>Ä</strong>rgerliche <strong>L</strong>ügen“</em>.<br>
+              <strong>Hör-Abkürzung über den Charakterton:</strong><br>
+              • Dur + hohe <strong>#4</strong> (schwebend) = <strong>Lydisch</strong><br>
+              • Dur + tiefe <strong>b7</strong> (bluesig-rockig) = <strong>Mixolydisch</strong><br>
+              • Moll + helle <strong>♮6</strong> = <strong>Dorisch</strong><br>
+              • Moll + dunkle <strong>b2</strong> (Flamenco) = <strong>Phrygisch</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Rhythmus-Wortanker &amp; Dreiklangs-Formel</h5>
+            <p>
+              <strong>Rhythmen sprechen statt rechnen:</strong><br>
+              • Viertel (♩): <em>„Schritt“</em> / <em>„Tee“</em><br>
+              • Achtelpaar (♪♪): <em>„Kaf-fee“</em> / <em>„Lau-fen“</em><br>
+              • Achteltriole (3 auf 1 Schlag): <em>„A-na-nas“</em> / <em>„Erd-bee-re“</em><br>
+              • Vier Sechzehntel (4 auf 1 Schlag): <em>„Scho-ko-la-de“</em> / <em>„A-pfel-ku-chen“</em><br>
+              <strong>Dreiklangs-Abstände (Halbtöne):</strong><br>
+              • <strong>Dur = 4 + 3</strong> (erst große Terz, dann kleine Terz)<br>
+              • <strong>Moll = 3 + 4</strong> (erst kleine Terz, dann große Terz)<br>
+              • <strong>Vermindert = 3 + 3</strong> • <strong>Übermäßig = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    en: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Memory Aids &amp; Practice</span>
+        <h2>Musical Mnemonics &amp; Memory Tricks That Stick for Life</h2>
+        <p class="article-lead">
+          Why can we recall a quirky sentence about cows eating grass or Father Charles in ten seconds — while raw lists of note letters fade in five minutes? The human brain is wired for <strong>vivid images, stories, rhyme, and rhythm</strong>. Here are the most popular English music-education mnemonics in one complete guide.
+        </p>
+
+        <h3>1. Circle of Fifths &amp; Order of Sharps and Flats</h3>
+        <p>
+          Sharps (<strong>♯</strong>) and flats (<strong>♭</strong>) always appear in the exact same order on the staff — and the two orders are simple mirror images of each other:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Order of Sharps (♯): F – C – G – D – A – E – B</h5>
+            <p>
+              <strong>“<u>F</u>ather <u>C</u>harles <u>G</u>oes <u>D</u>own <u>A</u>nd <u>E</u>nds <u>B</u>attle”</strong><br>
+              <em>Alternative:</em> “<strong>F</strong>at <strong>C</strong>ats <strong>G</strong>o <strong>D</strong>own <strong>A</strong>lleys <strong>E</strong>ating <strong>B</strong>irds”.<br>
+              Clockwise major keys from C (0): <strong>G</strong> (1♯), <strong>D</strong> (2♯), <strong>A</strong> (3♯), <strong>E</strong> (4♯), <strong>B</strong> (5♯), <strong>F♯</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Order of Flats (♭): B – E – A – D – G – C – F</h5>
+            <p>
+              <strong>“<u>B</u>attle <u>E</u>nds <u>A</u>nd <u>D</u>own <u>G</u>oes <u>C</u>harles’ <u>F</u>ather”</strong><br>
+              <em>Math shortcut:</em> The word <strong><u>BEAD</u></strong> + <strong><u>G</u></strong>reatest <strong><u>C</u></strong>ommon <strong><u>F</u></strong>actor!<br>
+              Counter-clockwise major keys: <strong>F</strong> (1♭), <strong>B♭</strong> (2♭), <strong>E♭</strong> (3♭), <strong>A♭</strong> (4♭), <strong>D♭</strong> (5♭), <strong>G♭</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Two Instant Key-Signature Reading Shortcuts</h4>
+          <ul class="article-steps-list">
+            <li><strong>For Sharps (♯):</strong> The <em>last sharp on the right</em> is always the <strong>leading tone (Ti / 7th degree)</strong>. Go up <strong>one half step</strong> to name the Major key! (Example: Last sharp is <em>C♯</em> → one half step up = <strong>D Major</strong>).</li>
+            <li><strong>For Flats (♭):</strong> The <em>second-to-last flat</em> directly names the Major key! (Example: 3 flats = B♭, <strong>E♭</strong>, A♭ → <strong>E♭ Major</strong>. Only 1♭ = <strong>F Major</strong> stands alone).</li>
+            <li><strong>Relative Minor Key:</strong> Drop <strong>3 semitones (a minor 3rd) down</strong> from the Major root (C Major → A minor, G Major → E minor).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Open the Interactive Circle of Fifths</button>
+        </div>
+
+        <h3>2. Staff Lines &amp; Spaces (Treble, Bass &amp; Alto Clefs)</h3>
+        <p>
+          Always read staff mnemonics <strong>from the bottom line/space to the top</strong>:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Treble Clef • 4 Spaces: F – A – C – E</strong>
+              <span>Spells the word <strong>“FACE”</strong> right in the spaces (“Face in the space!”).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Treble Clef • 5 Lines: E – G – B – D – F</strong>
+              <span><em>“<strong>E</strong>very <strong>G</strong>ood <strong>B</strong>oy <strong>D</strong>oes <strong>F</strong>ine”</em> (or <em>“<strong>E</strong>very <strong>G</strong>ood <strong>B</strong>ird <strong>D</strong>eserves <strong>F</strong>udge”</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Bass Clef • 5 Lines: G – B – D – F – A</strong>
+              <span><em>“<strong>G</strong>ood <strong>B</strong>oys <strong>D</strong>o <strong>F</strong>ine <strong>A</strong>lways”</em> (or <em>“<strong>G</strong>reat <strong>B</strong>ig <strong>D</strong>ogs <strong>F</strong>ight <strong>A</strong>nimals”</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Bass Clef • 4 Spaces: A – C – E – G</strong>
+              <span><em>“<strong>A</strong>ll <strong>C</strong>ows <strong>E</strong>at <strong>G</strong>rass”</em> (or <em>“<strong>A</strong>ll <strong>C</strong>ars <strong>E</strong>at <strong>G</strong>as”</em>).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>The 3 Clef Landmarks (G, F &amp; C Clefs)</strong>
+              <span>• <strong>Treble = G Clef:</strong> The inner spiral curls around Line 2 (<strong>G4</strong>).<br>• <strong>Bass = F Clef:</strong> The two dots straddle Line 4 (<strong>F3</strong>).<br>• <strong>Alto = C Clef:</strong> The center notch points straight at Line 3 = <strong>Middle C (C4)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Open Strings on Guitar, Bass, Strings &amp; Ukulele</h3>
+        <p>
+          All string mnemonics are read <strong>from lowest-pitched (thickest) to highest-pitched (thinnest) string</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Guitar (6 strings: E – A – D – G – B – E):</strong> <em>“<strong>E</strong>ddy <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddy”</em> (or <em>“<strong>E</strong>lephants <strong>A</strong>nd <strong>D</strong>onkeys <strong>G</strong>row <strong>B</strong>ig <strong>E</strong>ars”</em>).</li>
+          <li><strong>Bass Guitar &amp; Double Bass (4 strings: E – A – D – G):</strong> <em>“<strong>E</strong>at <strong>A</strong>ll <strong>D</strong>ay <strong>G</strong>et (Big)”</em> — identical to the lowest four guitar strings, tuned in Perfect 4ths.</li>
+          <li><strong>Violin (4 strings: G – D – A – E):</strong> <em>“<strong>G</strong>ood <strong>D</strong>ogs <strong>A</strong>lways <strong>E</strong>at”</em> — tuned in ascending Perfect 5ths!</li>
+          <li><strong>Viola &amp; Cello (4 strings: C – G – D – A):</strong> <em>“<strong>C</strong>ats <strong>G</strong>o <strong>D</strong>own <strong>A</strong>lleys”</em> — ascending Perfect 5ths starting from C.</li>
+          <li><strong>Ukulele (G – C – E – A):</strong> <em>“<strong>G</strong>ood <strong>C</strong>ooks <strong>E</strong>at <strong>A</strong> Lot”</em> — traditionally checked by ear with the tune <em>“My Dog Has Fleas”</em>!</li>
+        </ul>
+
+        <h3>4. Interval Song Anchors (With Live Audio)</h3>
+        <p>
+          Link every interval leap to the opening two notes of a song you already know by heart:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Minor 2nd (1 ST) &amp; Major 2nd (2 ST)</strong>
+              <span>• <strong>Minor 2nd:</strong> <em>Jaws (Theme)</em> ascending / <em>Für Elise</em> descending.<br>• <strong>Major 2nd:</strong> <em>Happy Birthday</em> (notes 2→3) or <em>Frère Jacques</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ m2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Minor 3rd (3 ST) &amp; Major 3rd (4 ST)</strong>
+              <span>• <strong>Minor 3rd:</strong> <em>Greensleeves</em> ascending / <em>Hey Jude</em> descending.<br>• <strong>Major 3rd:</strong> <em>Oh When the Saints</em> ascending / <em>Summertime</em> descending.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ M3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Perfect 4th (5 ST) &amp; Tritone (6 ST)</strong>
+              <span>• <strong>Perfect 4th:</strong> <em>Here Comes the Bride</em> or <em>Amazing Grace</em>.<br>• <strong>Tritone (Aug 4 / Dim 5):</strong> <em>The Simpsons (“The Simp-sons”)</em> or <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritone</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Perfect 5th (7 ST), Major 6th (9 ST) &amp; Octave (12 ST)</strong>
+              <span>• <strong>Perfect 5th:</strong> <em>Star Wars (Main Title)</em> or <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Major 6th:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Octave:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
+          </div>
+        </div>
+
+        <h3>5. Modes, Triads &amp; Rhythm Word Syllables</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>The 7 Modes in Order (White Keys C to B)</h5>
+            <p>
+              <strong><u>I</u>onian – <u>D</u>orian – <u>P</u>hrygian – <u>L</u>ydian – <u>M</u>ixolydian – <u>A</u>eolian – <u>L</u>ocrian</strong><br>
+              Phrase: <em>“<strong>I</strong> <strong>D</strong>on’t <strong>P</strong>articularly <strong>L</strong>ike <strong>M</strong>odes <strong>A</strong> <strong>L</strong>ot”</em>.<br>
+              <strong>Color-Note Ear Shortcuts:</strong><br>
+              • Major + bright <strong>#4</strong> = <strong>Lydian</strong><br>
+              • Major + bluesy <strong>b7</strong> = <strong>Mixolydian</strong><br>
+              • Minor + bright <strong>♮6</strong> = <strong>Dorian</strong><br>
+              • Minor + exotic <strong>b2</strong> = <strong>Phrygian</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Rhythm Food Words &amp; Triad Formulas</h5>
+            <p>
+              <strong>Speak subdivisions out loud:</strong><br>
+              • Quarter note (♩): <em>“Pie”</em> / <em>“Walk”</em><br>
+              • Eighth pair (♪♪): <em>“Ap-ple”</em> / <em>“Run-ning”</em><br>
+              • Eighth triplet (3 per beat): <em>“Pi-ne-ap-ple”</em> / <em>“Tri-po-let”</em><br>
+              • Four sixteenths (4 per beat): <em>“Wa-ter-me-lon”</em> / <em>“A-vo-ca-do”</em><br>
+              <strong>Triad Semitone Recipe:</strong><br>
+              • <strong>Major = 4 + 3</strong> • <strong>Minor = 3 + 4</strong><br>
+              • <strong>Diminished = 3 + 3</strong> • <strong>Augmented = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Astuces &amp; Mémoire</span>
+        <h2>Moyens mnémotechniques : retenir le solfège sans effort</h2>
+        <p class="article-lead">
+          Pourquoi retient-on une comptine ou une image amusante en dix secondes, alors qu’une liste abstraite s’efface en cinq minutes ? Notre mémoire adore <strong>le rythme verbal, les histoires et les repères visuels</strong>. Voici les formules mnémotechniques incontournables de la formation musicale francophone.
+        </p>
+
+        <h3>1. Ordre des dièses, des bémols et lecture instantanée de l’armure</h3>
+        <p>
+          En solfège francophone, l’ordre des sept dièses et celui des sept bémols s’apprennent comme deux vers rythmés exactement inverses l’un de l’autre :
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Ordre des 7 dièses (♯) : Fa – Do – Sol – Ré – La – Mi – Si</h5>
+            <p>
+              Se récite en deux groupes rythmiques :<br>
+              <strong>« Fa – Do – Sol / Ré – La – Mi – Si »</strong><br>
+              Tonalités majeures dans le sens horaire à partir de Do (0) : <strong>Sol</strong> (1♯), <strong>Ré</strong> (2♯), <strong>La</strong> (3♯), <strong>Mi</strong> (4♯), <strong>Si</strong> (5♯), <strong>Fa♯</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Ordre des 7 bémols (♭) : Si – Mi – La – Ré – Sol – Do – Fa</h5>
+            <p>
+              C’est l’ordre des dièses lu <strong>à l’envers</strong> :<br>
+              <strong>« Si – Mi – La – Ré / Sol – Do – Fa »</strong><br>
+              (Phrase classique : <em>« <strong>Si</strong> <strong>Mi</strong>rabeau <strong>La</strong>vait <strong>Ré</strong>gulièrement <strong>Sol</strong>, <strong>Do</strong>, <strong>Fa</strong> »</em>).<br>
+              Tonalités majeures : <strong>Fa</strong> (1♭), <strong>Si♭</strong> (2♭), <strong>Mi♭</strong> (3♭), <strong>La♭</strong> (4♭), <strong>Ré♭</strong> (5♭), <strong>Sol♭</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Deux astuces infaillibles pour trouver la tonalité majeure à la clé</h4>
+          <ul class="article-steps-list">
+            <li><strong>Avec des dièses (♯) :</strong> Le <em>dernier dièse</em> est toujours la <strong>sensible (7e degré)</strong>. Monte simplement d’<strong>un demi-ton</strong> pour obtenir la tonalité majeure ! (Exemple : dernier dièse = <em>Do♯</em> → un demi-ton plus haut = <strong>Ré majeur</strong>).</li>
+            <li><strong>Avec des bémols (♭) :</strong> L’<em>avant-dernier bémol</em> porte directement le nom de la tonalité majeure ! (Exemple : 3 bémols = Si♭, <strong>Mi♭</strong>, La♭ → <strong>Mi♭ majeur</strong>. Seul 1♭ = <strong>Fa majeur</strong> est à retenir à part).</li>
+            <li><strong>Trouver la relative mineure :</strong> Descends d’<strong>une tierce mineure (3 demi-tons)</strong> sous la tonique majeure (Do majeur → La mineur, Sol majeur → Mi mineur).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Ouvrir le cycle des quintes interactif</button>
+        </div>
+
+        <h3>2. Repères sur la portée : clé de Sol, clé de Fa et clé d’Ut</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clé de Sol (2e ligne) • Interlignes et lignes</strong>
+              <span>• La boucle centrale entoure la 2e ligne : <strong>Sol4</strong>.<br>• Les 4 interlignes de bas en haut : <strong>Fa – La – Do – Mi</strong> (soit le mot <strong>« FACE »</strong> en notation internationale F–A–C–E).<br>• Les 5 lignes en tierces montantes : <strong>Mi – Sol – Si – Ré – Fa</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clé de Fa (4e ligne) • L’astuce du décalage d’une tierce</strong>
+              <span>• Les deux points encadrent la 4e ligne : <strong>Fa3</strong>.<br>• <strong>Raccourci de lecture :</strong> Toute note écrite en clé de Fa se lit <strong>deux noms de notes (une tierce) plus haut</strong> que si elle était en clé de Sol (ex. la position d’un <em>Do</em> en clé de Sol devient un <em>Mi</em> en clé de Fa !).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clé d’Ut 3 (Clé d’alto) • Le Do central au milieu</strong>
+              <span>La pointe centrale de la clé indique exactement la 3e ligne (ligne du milieu) = le <strong>Do4 (Do serrure)</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Cordes à vide : Guitare, Basse, Violon, Alto, Violoncelle &amp; Ukulélé</h3>
+        <p>
+          De la corde la plus grave (la plus épaisse) à la plus aiguë (la plus fine) :
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Guitare (6 cordes : Mi – La – Ré – Sol – Si – Mi / E – A – D – G – B – E) :</strong> <em>« <strong>M</strong>on <strong>L</strong>apin <strong>R</strong>egarde <strong>S</strong>ouvent <strong>S</strong>a <strong>M</strong>ontre »</em> (ou en lettres internationales : <em>« <strong>E</strong>lle <strong>A</strong> <strong>D</strong>u <strong>G</strong>rand <strong>B</strong>onheur <strong>E</strong>nfin »</em>).</li>
+          <li><strong>Basse &amp; Contrebasse (4 cordes : Mi – La – Ré – Sol) :</strong> Les quatre cordes graves de la guitare, accordées en quartes justes.</li>
+          <li><strong>Violon (4 cordes : Sol – Ré – La – Mi) :</strong> Quatre quintes justes montantes (comme le début de l’ordre des dièses après Fa et Do !).</li>
+          <li><strong>Alto &amp; Violoncelle (4 cordes : Do – Sol – Ré – La) :</strong> Quatre quintes justes montantes à partir de Do.</li>
+          <li><strong>Ukulélé (Sol – Do – Mi – La / G – C – E – A) :</strong> Accord standard en Do avec la 4e corde (Sol) aiguë.</li>
+        </ul>
+
+        <h3>4. Chansons-repères pour reconnaître les intervalles à l’oreille</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Seconde mineure (1 DT) &amp; Seconde majeure (2 DT)</strong>
+              <span>• <strong>2de mineure :</strong> <em>Les Dents de la mer (Jaws)</em> en montant / <em>La Lettre à Élise</em> en descendant.<br>• <strong>2de majeure :</strong> <em>Frère Jacques</em> (les deux premières notes : Do–Ré) ou <em>Joyeux Anniversaire</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ 2de min.</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tierce mineure (3 DT) &amp; Tierce majeure (4 DT)</strong>
+              <span>• <strong>3ce mineure :</strong> <em>Greensleeves</em> ou <em>Berceuse de Brahms</em> en montant / <em>Le coucou</em> ou <em>Hey Jude</em> en descendant.<br>• <strong>3ce majeure :</strong> <em>Oh When the Saints</em> en montant / <em>Summertime</em> en descendant.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ 3ce maj.</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quarte juste (5 DT) &amp; Triton (6 DT)</strong>
+              <span>• <strong>Quarte juste :</strong> <em>La Marseillaise (« Allons en-fants »)</em> ou la <em>Marche nuptiale</em>.<br>• <strong>Triton (4te aug. / 5te dim.) :</strong> <em>Les Simpson</em> ou <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Triton</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quinte juste (7 DT), Sixte majeure (9 DT) &amp; Octave (12 DT)</strong>
+              <span>• <strong>Quinte juste :</strong> <em>Star Wars</em> ou <em>Ah ! vous dirai-je, maman (Do → Sol)</em>.<br>• <strong>Sixte majeure :</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Octave :</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Quinte</button>
+          </div>
+        </div>
+
+        <h3>5. Modes, triades &amp; onomatopées rythmiques</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>Les 7 modes et leur note caractéristique</h5>
+            <p>
+              Sur les touches blanches de <strong>Do à Si</strong> :<br>
+              <strong>Ionien (Do) – Dorien (Ré) – Phrygien (Mi) – Lydien (Fa) – Mixolydien (Sol) – Éolien (La) – Locrien (Si)</strong>.<br>
+              <strong>Repères auditifs immédiats :</strong><br>
+              • Majeur + <strong>#4</strong> lumineuse = <strong>Lydien</strong><br>
+              • Majeur + <strong>b7</strong> blues/rock = <strong>Mixolydien</strong><br>
+              • Mineur + <strong>♮6</strong> claire = <strong>Dorien</strong><br>
+              • Mineur + <strong>b2</strong> espagnole = <strong>Phrygien</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Mots rythmiques &amp; formules des accords</h5>
+            <p>
+              <strong>Parler le rythme avant de le compter :</strong><br>
+              • Noire (♩) : <em>« Pas »</em> / <em>« Noir »</em><br>
+              • Deux croches (♪♪) : <em>« Ca-fé »</em> / <em>« Cour-ir »</em><br>
+              • Triolet (3 par temps) : <em>« A-na-nas »</em> / <em>« Tri-o-let »</em><br>
+              • Quatre doubles (4 par temps) : <em>« Cho-co-la-te »</em><br>
+              <strong>Recette des triades (demi-tons) :</strong><br>
+              • <strong>Majeur = 4 + 3</strong> • <strong>Mineur = 3 + 4</strong><br>
+              • <strong>Diminué = 3 + 3</strong> • <strong>Augmenté = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Trucos &amp; memoria</span>
+        <h2>Reglas mnemotécnicas: recordar el solfeo sin esfuerzo</h2>
+        <p class="article-lead">
+          ¿Por qué recordamos una canción infantil o una imagen divertida en diez segundos, mientras que una lista abstracta se borra en cinco minutos? A nuestra memoria le encantan <strong>el ritmo de las palabras, las historias y las referencias visuales</strong>. Aquí tienes las fórmulas mnemotécnicas imprescindibles del solfeo en español.
+        </p>
+
+        <h3>1. Orden de sostenidos y bemoles, y lectura instantánea de la armadura</h3>
+        <p>
+          En el solfeo en español, el orden de los siete sostenidos y el de los siete bemoles se aprenden como dos versos rítmicos exactamente inversos el uno del otro:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Orden de los 7 sostenidos (♯): Fa – Do – Sol – Re – La – Mi – Si</h5>
+            <p>
+              Se recita en dos grupos rítmicos:<br>
+              <strong>«Fa – Do – Sol / Re – La – Mi – Si»</strong><br>
+              Tonalidades mayores en el sentido de las agujas del reloj a partir de Do (0): <strong>Sol</strong> (1♯), <strong>Re</strong> (2♯), <strong>La</strong> (3♯), <strong>Mi</strong> (4♯), <strong>Si</strong> (5♯), <strong>Fa♯</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Orden de los 7 bemoles (♭): Si – Mi – La – Re – Sol – Do – Fa</h5>
+            <p>
+              Es el orden de los sostenidos leído <strong>al revés</strong>:<br>
+              <strong>«Si – Mi – La – Re / Sol – Do – Fa»</strong><br>
+              (Truco: piensa en <em>«<strong>Fa</strong>, <strong>Do</strong>, <strong>Sol</strong>, <strong>Re</strong>…»</em> y simplemente dale la vuelta a la cinta).<br>
+              Tonalidades mayores: <strong>Fa</strong> (1♭), <strong>Si♭</strong> (2♭), <strong>Mi♭</strong> (3♭), <strong>La♭</strong> (4♭), <strong>Re♭</strong> (5♭), <strong>Sol♭</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Dos trucos infalibles para encontrar la tonalidad mayor de la armadura</h4>
+          <ul class="article-steps-list">
+            <li><strong>Con sostenidos (♯):</strong> El <em>último sostenido</em> es siempre la <strong>sensible (7.º grado)</strong>. ¡Sube simplemente <strong>un semitono</strong> y tendrás la tonalidad mayor! (Ejemplo: último sostenido = <em>Do♯</em> → un semitono más arriba = <strong>Re mayor</strong>).</li>
+            <li><strong>Con bemoles (♭):</strong> ¡El <em>penúltimo bemol</em> lleva directamente el nombre de la tonalidad mayor! (Ejemplo: 3 bemoles = Si♭, <strong>Mi♭</strong>, La♭ → <strong>Mi♭ mayor</strong>. Solo 1♭ = <strong>Fa mayor</strong> hay que recordarlo aparte).</li>
+            <li><strong>Encontrar el relativo menor:</strong> Baja <strong>una tercera menor (3 semitonos)</strong> desde la tónica mayor (Do mayor → La menor, Sol mayor → Mi menor).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Abrir el círculo de quintas interactivo</button>
+        </div>
+
+        <h3>2. Referencias en el pentagrama: clave de Sol, clave de Fa y clave de Do</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clave de Sol (2.ª línea) • Espacios y líneas</strong>
+              <span>• El rizo central rodea la 2.ª línea: <strong>Sol4</strong>.<br>• Los 4 espacios de abajo arriba: <strong>Fa – La – Do – Mi</strong> (la palabra <strong>«FACE»</strong> en notación internacional F–A–C–E).<br>• Las 5 líneas en terceras ascendentes: <strong>Mi – Sol – Si – Re – Fa</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clave de Fa (4.ª línea) • El truco del desplazamiento de una tercera</strong>
+              <span>• Los dos puntos rodean la 4.ª línea: <strong>Fa3</strong>.<br>• <strong>Atajo de lectura:</strong> Toda nota escrita en clave de Fa se lee <strong>dos nombres de nota (una tercera) más arriba</strong> que si estuviera en clave de Sol (p. ej., la posición de un <em>Do</em> en clave de Sol se convierte en un <em>Mi</em> en clave de Fa).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Clave de Do en 3.ª (clave de contralto) • El Do central en el medio</strong>
+              <span>La punta central de la clave señala exactamente la 3.ª línea (la del medio) = el <strong>Do4 (Do central)</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Cuerdas al aire: guitarra, bajo, violín, viola, violonchelo &amp; ukelele</h3>
+        <p>
+          De la cuerda más grave (la más gruesa) a la más aguda (la más fina):
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Guitarra (6 cuerdas: Mi – La – Re – Sol – Si – Mi / E – A – D – G – B – E):</strong> <em>«<strong>M</strong>ientras <strong>L</strong>as <strong>R</strong>anas <strong>S</strong>altan <strong>S</strong>in <strong>M</strong>iedo»</em> (o con letras internacionales: <em>«<strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie»</em>).</li>
+          <li><strong>Bajo &amp; contrabajo (4 cuerdas: Mi – La – Re – Sol):</strong> Las cuatro cuerdas graves de la guitarra, afinadas en cuartas justas.</li>
+          <li><strong>Violín (4 cuerdas: Sol – Re – La – Mi):</strong> Cuatro quintas justas ascendentes (¡como el comienzo del orden de los sostenidos tras Fa y Do!).</li>
+          <li><strong>Viola &amp; violonchelo (4 cuerdas: Do – Sol – Re – La):</strong> Cuatro quintas justas ascendentes a partir de Do.</li>
+          <li><strong>Ukelele (Sol – Do – Mi – La / G – C – E – A):</strong> Afinación estándar en Do con la 4.ª cuerda (Sol) aguda.</li>
+        </ul>
+
+        <h3>4. Canciones de referencia para reconocer intervalos de oído</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Segunda menor (1 st) &amp; segunda mayor (2 st)</strong>
+              <span>• <strong>2.ª menor:</strong> <em>Tiburón (Jaws)</em> ascendente / <em>Para Elisa</em> descendente.<br>• <strong>2.ª mayor:</strong> <em>Martinillo</em> (las dos primeras notas: Do–Re) o <em>Cumpleaños feliz</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ 2.ª men.</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tercera menor (3 st) &amp; tercera mayor (4 st)</strong>
+              <span>• <strong>3.ª menor:</strong> <em>Greensleeves</em> o la <em>Canción de cuna de Brahms</em> ascendente / <em>El cucú</em> o <em>Hey Jude</em> descendente.<br>• <strong>3.ª mayor:</strong> <em>Oh When the Saints</em> ascendente / <em>Summertime</em> descendente.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ 3.ª may.</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Cuarta justa (5 st) &amp; tritono (6 st)</strong>
+              <span>• <strong>Cuarta justa:</strong> <em>La Marsellesa («Allons en-fants»)</em> o la <em>Marcha nupcial</em>.<br>• <strong>Tritono (4.ª aum. / 5.ª dism.):</strong> <em>Los Simpson</em> o <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritono</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quinta justa (7 st), sexta mayor (9 st) &amp; octava (12 st)</strong>
+              <span>• <strong>Quinta justa:</strong> <em>Star Wars</em> o <em>Estrellita, ¿dónde estás? (Do → Sol)</em>.<br>• <strong>Sexta mayor:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Octava:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Quinta</button>
+          </div>
+        </div>
+
+        <h3>5. Modos, tríadas &amp; sílabas rítmicas</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>Los 7 modos y su nota característica</h5>
+            <p>
+              Sobre las teclas blancas de <strong>Do a Si</strong>:<br>
+              <strong>Jónico (Do) – Dórico (Re) – Frigio (Mi) – Lidio (Fa) – Mixolidio (Sol) – Eólico (La) – Locrio (Si)</strong>.<br>
+              <strong>Referencias auditivas inmediatas:</strong><br>
+              • Mayor + <strong>#4</strong> luminosa = <strong>Lidio</strong><br>
+              • Mayor + <strong>b7</strong> blues/rock = <strong>Mixolidio</strong><br>
+              • Menor + <strong>♮6</strong> clara = <strong>Dórico</strong><br>
+              • Menor + <strong>b2</strong> flamenca = <strong>Frigio</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Palabras rítmicas &amp; fórmulas de los acordes</h5>
+            <p>
+              <strong>Decir el ritmo antes de contarlo:</strong><br>
+              • Negra (♩): <em>«Pan»</em> / <em>«Ta»</em><br>
+              • Dos corcheas (♪♪): <em>«Ca-sa»</em> / <em>«Ti-ti»</em><br>
+              • Tresillo (3 por tiempo): <em>«Plá-ta-no»</em> / <em>«Tre-si-llo»</em><br>
+              • Cuatro semicorcheas (4 por tiempo): <em>«Cho-co-la-te»</em><br>
+              <strong>Receta de las tríadas (semitonos):</strong><br>
+              • <strong>Mayor = 4 + 3</strong> • <strong>Menor = 3 + 4</strong><br>
+              • <strong>Disminuida = 3 + 3</strong> • <strong>Aumentada = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Trucchi &amp; memoria</span>
+        <h2>Regole mnemoniche: ricordare la teoria musicale senza sforzo</h2>
+        <p class="article-lead">
+          Perché ricordiamo una filastrocca o un’immagine buffa in dieci secondi, mentre una lista astratta svanisce in cinque minuti? La nostra memoria adora <strong>il ritmo delle parole, le storie e gli appigli visivi</strong>. Ecco le formule mnemoniche essenziali del solfeggio in italiano.
+        </p>
+
+        <h3>1. Ordine dei diesis e dei bemolli e lettura immediata dell’armatura di chiave</h3>
+        <p>
+          Nel solfeggio italiano, l’ordine dei sette diesis e quello dei sette bemolli si imparano come due filastrocche ritmiche esattamente speculari l’una all’altra:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Ordine dei 7 diesis (♯): Fa – Do – Sol – Re – La – Mi – Si</h5>
+            <p>
+              Si recita in due gruppi ritmici:<br>
+              <strong>«Fa – Do – Sol / Re – La – Mi – Si»</strong><br>
+              Tonalità maggiori in senso orario a partire dal Do (0): <strong>Sol</strong> (1♯), <strong>Re</strong> (2♯), <strong>La</strong> (3♯), <strong>Mi</strong> (4♯), <strong>Si</strong> (5♯), <strong>Fa♯</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Ordine dei 7 bemolli (♭): Si – Mi – La – Re – Sol – Do – Fa</h5>
+            <p>
+              È l’ordine dei diesis letto <strong>al contrario</strong>:<br>
+              <strong>«Si – Mi – La – Re / Sol – Do – Fa»</strong><br>
+              (Trucco: pensa a <em>«<strong>Fa</strong>, <strong>Do</strong>, <strong>Sol</strong>, <strong>Re</strong>…»</em> e riavvolgi semplicemente il nastro).<br>
+              Tonalità maggiori: <strong>Fa</strong> (1♭), <strong>Si♭</strong> (2♭), <strong>Mi♭</strong> (3♭), <strong>La♭</strong> (4♭), <strong>Re♭</strong> (5♭), <strong>Sol♭</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Due trucchi infallibili per trovare la tonalità maggiore dall’armatura</h4>
+          <ul class="article-steps-list">
+            <li><strong>Con i diesis (♯):</strong> L’<em>ultimo diesis</em> è sempre la <strong>sensibile (7° grado)</strong>. Sali semplicemente di <strong>un semitono</strong> e ottieni la tonalità maggiore! (Esempio: ultimo diesis = <em>Do♯</em> → un semitono sopra = <strong>Re maggiore</strong>).</li>
+            <li><strong>Con i bemolli (♭):</strong> Il <em>penultimo bemolle</em> dà direttamente il nome della tonalità maggiore! (Esempio: 3 bemolli = Si♭, <strong>Mi♭</strong>, La♭ → <strong>Mi♭ maggiore</strong>. Solo 1♭ = <strong>Fa maggiore</strong> va ricordato a parte).</li>
+            <li><strong>Trovare la relativa minore:</strong> Scendi di <strong>una terza minore (3 semitoni)</strong> dalla tonica maggiore (Do maggiore → La minore, Sol maggiore → Mi minore).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Apri il circolo delle quinte interattivo</button>
+        </div>
+
+        <h3>2. Punti di riferimento sul pentagramma: chiave di violino, chiave di basso e chiave di contralto</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Chiave di violino / Sol (2ª riga) • Spazi e righe</strong>
+              <span>• Il ricciolo centrale circonda la 2ª riga: <strong>Sol4</strong>.<br>• I 4 spazi dal basso verso l’alto: <strong>Fa – La – Do – Mi</strong> (la parola inglese <strong>«FACE»</strong> in notazione internazionale F–A–C–E).<br>• Le 5 righe per terze ascendenti: <strong>Mi – Sol – Si – Re – Fa</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Chiave di basso / Fa (4ª riga) • Il trucco dello spostamento di terza</strong>
+              <span>• I due punti circondano la 4ª riga: <strong>Fa3</strong>.<br>• <strong>Scorciatoia di lettura:</strong> Ogni nota scritta in chiave di basso si legge <strong>due nomi di nota (una terza) più in alto</strong> rispetto alla chiave di violino (es. la posizione di un <em>Do</em> in chiave di violino diventa un <em>Mi</em> in chiave di basso).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Chiave di contralto / Do sulla 3ª riga • Il Do centrale nel mezzo</strong>
+              <span>La punta centrale della chiave indica esattamente la 3ª riga (quella di mezzo) = il <strong>Do4 (Do centrale)</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Corde a vuoto: chitarra, basso, violino, viola, violoncello &amp; ukulele</h3>
+        <p>
+          Dalla corda più grave (la più spessa) alla più acuta (la più sottile):
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Chitarra (6 corde: Mi – La – Re – Sol – Si – Mi / E – A – D – G – B – E):</strong> <em>«<strong>M</strong>olti <strong>L</strong>eoni <strong>R</strong>uggiscono <strong>S</strong>empre <strong>S</strong>ulla <strong>M</strong>ontagna»</em> (o con le lettere internazionali: <em>«<strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie»</em>).</li>
+          <li><strong>Basso &amp; contrabbasso (4 corde: Mi – La – Re – Sol):</strong> Le quattro corde gravi della chitarra, accordate per quarte giuste.</li>
+          <li><strong>Violino (4 corde: Sol – Re – La – Mi):</strong> Quattro quinte giuste ascendenti (come l’inizio dell’ordine dei diesis dopo Fa e Do!).</li>
+          <li><strong>Viola &amp; violoncello (4 corde: Do – Sol – Re – La):</strong> Quattro quinte giuste ascendenti a partire dal Do.</li>
+          <li><strong>Ukulele (Sol – Do – Mi – La / G – C – E – A):</strong> Accordatura standard in Do con la 4ª corda (Sol) acuta.</li>
+        </ul>
+
+        <h3>4. Canzoni di riferimento per riconoscere gli intervalli a orecchio</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Seconda minore (1 st) &amp; seconda maggiore (2 st)</strong>
+              <span>• <strong>2ª minore:</strong> <em>Jaws (Lo squalo)</em> ascendente / <em>Per Elisa (Für Elise)</em> discendente.<br>• <strong>2ª maggiore:</strong> <em>Fra Martino</em> (le prime due note: Do–Re) o <em>Tanti auguri a te</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ 2ª min.</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Terza minore (3 st) &amp; terza maggiore (4 st)</strong>
+              <span>• <strong>3ª minore:</strong> <em>Greensleeves</em> o la <em>Ninna nanna di Brahms</em> ascendente / <em>Il cuculo</em> o <em>Hey Jude</em> discendente.<br>• <strong>3ª maggiore:</strong> <em>Oh When the Saints</em> ascendente / <em>Summertime</em> discendente.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ 3ª magg.</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quarta giusta (5 st) &amp; tritono (6 st)</strong>
+              <span>• <strong>Quarta giusta:</strong> <em>La Marsigliese («Allons en-fants»)</em> o la <em>Marcia nuziale</em>.<br>• <strong>Tritono (4ª aum. / 5ª dim.):</strong> <em>I Simpson</em> o <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tritono</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quinta giusta (7 st), sesta maggiore (9 st) &amp; ottava (12 st)</strong>
+              <span>• <strong>Quinta giusta:</strong> <em>Star Wars</em> o <em>Twinkle, Twinkle, Little Star (Do → Sol)</em>.<br>• <strong>Sesta maggiore:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Ottava:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Quinta</button>
+          </div>
+        </div>
+
+        <h3>5. Modi, triadi &amp; sillabe ritmiche</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>I 7 modi e la loro nota caratteristica</h5>
+            <p>
+              Sui tasti bianchi da <strong>Do a Si</strong>:<br>
+              <strong>Ionico (Do) – Dorico (Re) – Frigio (Mi) – Lidio (Fa) – Misolidio (Sol) – Eolio (La) – Locrio (Si)</strong>.<br>
+              <strong>Riferimenti uditivi immediati:</strong><br>
+              • Maggiore + <strong>#4</strong> luminosa = <strong>Lidio</strong><br>
+              • Maggiore + <strong>b7</strong> blues/rock = <strong>Misolidio</strong><br>
+              • Minore + <strong>♮6</strong> chiara = <strong>Dorico</strong><br>
+              • Minore + <strong>b2</strong> flamenca = <strong>Frigio</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Parole ritmiche &amp; formule degli accordi</h5>
+            <p>
+              <strong>Dire il ritmo prima di contarlo:</strong><br>
+              • Semiminima (♩): <em>«Pan»</em> / <em>«Ta»</em><br>
+              • Due crome (♪♪): <em>«Ca-sa»</em> / <em>«Ti-ti»</em><br>
+              • Terzina (3 per battito): <em>«Mu-si-ca»</em> / <em>«Ter-zi-na»</em><br>
+              • Quattro semicrome (4 per battito): <em>«Cioc-co-la-to»</em><br>
+              <strong>Ricetta delle triadi (semitoni):</strong><br>
+              • <strong>Maggiore = 4 + 3</strong> • <strong>Minore = 3 + 4</strong><br>
+              • <strong>Diminuita = 3 + 3</strong> • <strong>Aumentata = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Wierszyki &amp; Praktyka</span>
+        <h2>Muzyczne mnemotechniki: wiedza, która od razu zostaje w głowie</h2>
+        <p class="article-lead">
+          Dlaczego zabawne zdanie o czarnym gawronie albo hrabinie zapamiętujemy w dziesięć sekund, a suchy ciąg liter ulatuje po pięciu minutach? Nasz mózg uwielbia <strong>obrazy, rymy, historie i rytm</strong>. Oto najpopularniejsze mnemotechniki używane w polskiej edukacji muzycznej.
+        </p>
+
+        <h3>1. Koło kwintowe oraz kolejność krzyżyków i bemoli</h3>
+        <p>
+          W polskich szkołach muzycznych tonacje w kole kwintowym oraz kolejność znaków przykluczowych zapamiętuje się za pomocą kultowych zdań:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Tonacje krzyżykowe (C – G – D – A – E – H – Fis – Cis)</h5>
+            <p>
+              Wersja szkolna:<br>
+              <strong>„<u>C</u>zarny <u>G</u>awron <u>D</u>ziobie <u>A</u>rbuza, <u>E</u>wka <u>H</u>oduje <u>Fis</u>tachy”</strong><br>
+              Klasyczna wersja akademicka:<br>
+              <em>„<strong>C</strong>elibat <strong>G</strong>wałci <strong>D</strong>ziś <strong>A</strong>mor, <strong>E</strong>kscelencjo <strong>H</strong>rabino (<strong>Fis</strong>, <strong>Cis</strong>)”</em>.<br>
+              0 znaków = C-dur → 1♯ = G-dur, 2♯ = D-dur, 3♯ = A-dur, 4♯ = E-dur, 5♯ = H-dur, 6♯ = Fis-dur.
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Tonacje bemolowe (F – B – Es – As – Des – Ges)</h5>
+            <p>
+              <strong>„<u>F</u>ranek <u>B</u>ył <u>Es</u>kimoskim <u>As</u>em <u>Des</u>korolki (<u>Ges</u>)”</strong><br>
+              <em>Kolejność 7 krzyżyków przy kluczu:</em> <strong>Fis – Cis – Gis – Dis – Ais – Eis – His</strong>.<br>
+              <em>Kolejność 7 bemoli (dokładnie odwrotnie!):</em> <strong>B – Es – As – Des – Ges – Ces – Fes</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Dwa błyskawiczne triki do odczytywania tonacji ze znaków przy kluczu</h4>
+          <ul class="article-steps-list">
+            <li><strong>Przy krzyżykach (♯):</strong> <em>Ostatni krzyżyk z prawej strony</em> to zawsze <strong>VII stopień (dźwięk prowadzący)</strong>. Przejdź o <strong>półton wyżej</strong> — i masz nazwę gamy durowej! (Przykład: ostatni krzyżyk to <em>Cis</em> → półton wyżej = <strong>D-dur</strong>).</li>
+            <li><strong>Przy bemolach (♭):</strong> <em>Przedostatni bemol</em> wprost podaje nazwę gamy durowej! (Przykład: 3 bemole = B, <strong>Es</strong>, As → <strong>Es-dur</strong>. Tylko 1♭ = <strong>F-dur</strong> zapamiętujesz osobno).</li>
+            <li><strong>Gama molowa równoległa:</strong> Zejdź o <strong>3 półtony (tercję małą) w dół</strong> od prymy durowej (C-dur → a-moll, G-dur → e-moll).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Otwórz interaktywne koło kwintowe</button>
+        </div>
+
+        <h3>2. Linie i pola pięciolinii (klucz wiolinowy, basowy i altowy)</h3>
+        <p>
+          Zamiast liczyć linie po kolei, użyj prostych kotwic (zawsze czytanych <strong>od dołu do góry</strong>):
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Klucz wiolinowy • 4 pola: F – A – C – E</strong>
+              <span>Tworzą od dołu do góry angielskie słowo <strong>„FACE”</strong> (twarz) albo zdanie: <em>„<strong>F</strong>ajny <strong>A</strong>lbatros <strong>C</strong>zeka <strong>E</strong>kspresem”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Klucz wiolinowy • 5 linii: E – G – H – D – F</strong>
+              <span><em>„<strong>E</strong>wa <strong>G</strong>ra <strong>H</strong>ejnał <strong>D</strong>la <strong>F</strong>ranka”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Klucz basowy • 5 linii (G – H – D – F – A) i 4 pola (A – C – E – G)</strong>
+              <span>• Linie: <em>„<strong>G</strong>dzie <strong>H</strong>rabia <strong>D</strong>ziś <strong>F</strong>rutti <strong>A</strong>bsorbuje”</em>.<br>• Pola: <em>„<strong>A</strong>le <strong>C</strong>icho <strong>E</strong>cho <strong>G</strong>ra”</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Trzy punkty orientacyjne kluczy (G, F oraz C)</strong>
+              <span>• <strong>Klucz wiolinowy = klucz G:</strong> Ślimak oplata 2. linię (<strong>g¹</strong>).<br>• <strong>Klucz basowy = klucz F:</strong> Dwie kropki obejmują 4. linię (<strong>f</strong>). <em>Trik:</em> każdą nutę w kluczu basowym czytasz o <strong>dwa stopnie (tercję) wyżej w nazwie</strong> niż w wiolinowym!<br>• <strong>Klucz altowy = klucz C:</strong> Środkowe wcięcie wskazuje dokładnie 3. linię = <strong>c¹ (C dziurki od klucza)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Puste struny: Gitara, Bas, Skrzypce, Altówka, Wiolonczela i Ukulele</h3>
+        <p>
+          Od najniższej (najgrubszej) do najwyższej (najcieńszej) struny:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Gitara (6 strun: E – A – D – G – H – E):</strong> <em>„<strong>E</strong>dek <strong>A</strong>lbo <strong>D</strong>arek <strong>G</strong>rają <strong>H</strong>ymn <strong>E</strong>uropy”</em>.</li>
+          <li><strong>Gitara basowa i kontrabas (4 struny: E – A – D – G):</strong> Cztery dolne struny gitary (strojone w czystych kwartach).</li>
+          <li><strong>Skrzypce (4 struny: G – D – A – E):</strong> <em>„<strong>G</strong>rają <strong>D</strong>zieci <strong>A</strong>rię <strong>E</strong>tiudy”</em> — cztery czyste kwinty w górę!</li>
+          <li><strong>Altówka i wiolonczela (4 struny: C – G – D – A):</strong> <em>„<strong>C</strong>ałe <strong>G</strong>rono <strong>D</strong>aje <strong>A</strong>plauz”</em> — czyste kwinty w górę od C.</li>
+          <li><strong>Ukulele (G – C – E – A):</strong> <em>„<strong>G</strong>ram <strong>C</strong>odziennie <strong>E</strong>tiudy <strong>A</strong>kustyczne”</em>.</li>
+        </ul>
+
+        <h3>4. Piosenki-kotwice do rozpoznawania interwałów ze słuchu</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Sekunda mała (1 półton) &amp; Sekunda wielka (2 półtony)</strong>
+              <span>• <strong>Sekunda mała:</strong> <em>Szczęki (Jaws)</em> w górę / <em>Dla Elizy</em> w dół.<br>• <strong>Sekunda wielka:</strong> <em>Sto lat</em> (po pierwszym skoku) lub początek gamy durowej.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ 2m</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tercja mała (3 półtony) &amp; Tercja wielka (4 półtony)</strong>
+              <span>• <strong>Tercja mała:</strong> <em>Hej, sokoły!</em> lub <em>Greensleeves</em> w górę / głos kukułki lub <em>Hey Jude</em> w dół.<br>• <strong>Tercja wielka:</strong> <em>Panie Janie</em> (dwa pierwsze kroki: C–D–E) lub <em>Oh When the Saints</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ 3w</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kwarta czysta (5 półtonów) &amp; Tryton (6 półtonów)</strong>
+              <span>• <strong>Kwarta czysta:</strong> <em>Marsz weselny</em> lub <em>Amazing Grace</em>.<br>• <strong>Tryton (4zw / 5zm):</strong> <em>Simpsonowie („The Simp-sons”)</em> lub <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Tryton</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kwinta czysta (7 półtonów), Seksta wielka (9) &amp; Oktawa (12)</strong>
+              <span>• <strong>Kwinta czysta:</strong> <em>Gwiezdne wojny (Star Wars)</em> lub <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Seksta wielka:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktawa:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ 5cz</button>
+          </div>
+        </div>
+
+        <h3>5. Skale modalne, trójdźwięki i słowa rytmiczne</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>7 skal kościelnych (modalnych) w kolejności od C do H</h5>
+            <p>
+              <strong><u>J</u>ońska – <u>D</u>orycka – <u>F</u>rygijska – <u>L</u>idyjska – <u>M</u>iksolidyjska – <u>E</u>olska – <u>L</u>okrycka</strong><br>
+              Zdanie: <em>„<strong>J</strong>ak <strong>D</strong>obrze <strong>F</strong>ilozofować <strong>L</strong>atem <strong>M</strong>iędzy <strong>E</strong>fektownymi <strong>L</strong>asami”</em>.<br>
+              <strong>Szybki skrót słuchowy (dźwięk charakterystyczny):</strong><br>
+              • Dur + wysoka <strong>#4</strong> = <strong>Lidyjska</strong><br>
+              • Dur + niska <strong>b7</strong> = <strong>Miksolidyjska</strong><br>
+              • Moll + jasna <strong>♮6</strong> = <strong>Dorycka</strong><br>
+              • Moll + ciemna <strong>b2</strong> = <strong>Frygijska</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Słowa rytmiczne &amp; wzór na trójdźwięki</h5>
+            <p>
+              <strong>Mów rytm sylabami zamiast liczyć:</strong><br>
+              • Ćwierćnuta (♩): <em>„Krok”</em> / <em>„Bam”</em><br>
+              • Dwie ósemki (♪♪): <em>„Ka-wa”</em> / <em>„Bie-gnij”</em><br>
+              • Triola ósemkowa (3 na miarę): <em>„A-na-nas”</em><br>
+              • Cztery szesnastki (4 na miarę): <em>„Cze-ko-la-da”</em><br>
+              <strong>Budowa trójdźwięków (w półtonach):</strong><br>
+              • <strong>Dur = 4 + 3</strong> • <strong>Moll = 3 + 4</strong><br>
+              • <strong>Zmniejszony = 3 + 3</strong> • <strong>Zwiększony = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">İpuçları &amp; hafıza</span>
+        <h2>Hafıza ipuçları: müzik teorisini zorlanmadan akılda tutmak</h2>
+        <p class="article-lead">
+          Neden bir tekerlemeyi ya da komik bir imgeyi on saniyede hatırlarız da soyut bir liste beş dakikada uçup gider? Hafızamız <strong>kelime ritmini, hikâyeleri ve görsel dayanakları</strong> sever. İşte Türkçede solfej ve müzik teorisinin temel hafıza ipuçları.
+        </p>
+
+        <h3>1. Diyez ve bemol sırası ile donanımı anında okumak</h3>
+        <p>
+          Solfejde yedi diyezin ve yedi bemolün sırası birbirinin tam ayna görüntüsü olan iki ritmik kalıp gibi öğrenilir:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>7 diyezin (♯) sırası: Fa – Do – Sol – Re – La – Mi – Si</h5>
+            <p>
+              İki ritmik grup halinde ezberlenir:<br>
+              <strong>«Fa – Do – Sol / Re – La – Mi – Si»</strong><br>
+              Do'dan (0) başlayarak saat yönünde majör tonlar: <strong>Sol</strong> (1♯), <strong>Re</strong> (2♯), <strong>La</strong> (3♯), <strong>Mi</strong> (4♯), <strong>Si</strong> (5♯), <strong>Fa♯</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>7 bemolün (♭) sırası: Si – Mi – La – Re – Sol – Do – Fa</h5>
+            <p>
+              Diyez sırasının <strong>tam tersidir</strong>:<br>
+              <strong>«Si – Mi – La – Re / Sol – Do – Fa»</strong><br>
+              (İpucu: <em>«<strong>Fa</strong>, <strong>Do</strong>, <strong>Sol</strong>, <strong>Re</strong>…»</em> sırasını tersten oku).<br>
+              Majör tonlar: <strong>Fa</strong> (1♭), <strong>Si♭</strong> (2♭), <strong>Mi♭</strong> (3♭), <strong>La♭</strong> (4♭), <strong>Re♭</strong> (5♭), <strong>Sol♭</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Donanımdan majör tonu bulmanın iki şaşmaz yolu</h4>
+          <ul class="article-steps-list">
+            <li><strong>Diyezlerde (♯):</strong> <em>Son diyez</em> her zaman <strong>yeden sestir (7. derece)</strong>. Sadece <strong>bir yarım ton</strong> yukarı çık, majör tonu buldun! (Örnek: son diyez = <em>Do♯</em> → bir yarım ton üstü = <strong>Re majör</strong>).</li>
+            <li><strong>Bemollerde (♭):</strong> <em>Sondan bir önceki bemol</em> doğrudan majör tonun adını verir! (Örnek: 3 bemol = Si♭, <strong>Mi♭</strong>, La♭ → <strong>Mi♭ majör</strong>. Sadece 1♭ = <strong>Fa majör</strong> ayrıca akılda tutulur).</li>
+            <li><strong>İlgili minörü bulmak:</strong> Majör tonikten <strong>bir küçük üçlü (3 yarım ton)</strong> aşağı in (Do majör → La minör, Sol majör → Mi minör).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Etkileşimli Beşliler Çemberini aç</button>
+        </div>
+
+        <h3>2. Dizek üzerindeki dayanak noktaları: Sol, Fa ve Do anahtarları</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Sol anahtarı (2. çizgi) • Aralıklar ve çizgiler</strong>
+              <span>• Anahtarın ortasındaki kıvrım 2. çizgiyi sarar: <strong>Sol4</strong>.<br>• Alttan üste 4 aralık: <strong>Fa – La – Do – Mi</strong> (uluslararası harflerle <strong>«FACE»</strong>: F–A–C–E).<br>• Alttan üste 5 çizgi (üçlüler halinde): <strong>Mi – Sol – Si – Re – Fa</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Fa anahtarı (4. çizgi) • Üçlü kaydırma kısayolu</strong>
+              <span>• İki nokta 4. çizgiyi çerçeveler: <strong>Fa3</strong>.<br>• <strong>Okuma kısayolu:</strong> Fa anahtarındaki her nota, Sol anahtarındaki aynı konumdan <strong>iki nota adı (bir üçlü) yukarıda</strong> okunur (ör. Sol anahtarında <em>Do</em> duran yer, Fa anahtarında <em>Mi</em> olur).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Alto / Do anahtarı (3. çizgi) • Ortadaki Do</strong>
+              <span>Anahtarın tam orta ucu 3. (en orta) çizgiyi işaret eder = <strong>Do4 (orta Do)</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Boş teller: gitar, bas, keman, viyola, çello &amp; ukulele</h3>
+        <p>
+          En pes (kalın) telden en tiz (ince) tele doğru:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Gitar (6 tel: Mi – La – Re – Sol – Si – Mi / E – A – D – G – B – E):</strong> <em>«<strong>M</strong>avi <strong>L</strong>aleler <strong>R</strong>üzgârda <strong>S</strong>allanır <strong>S</strong>essiz <strong>M</strong>evsimde»</em> (ya da uluslararası harflerle: <em>«<strong>E</strong>ddie <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddie»</em>).</li>
+          <li><strong>Bas gitar &amp; kontrbas (4 tel: Mi – La – Re – Sol):</strong> Gitarın en pes dört teli, tam dörtlü aralıklarla akortlu.</li>
+          <li><strong>Keman (4 tel: Sol – Re – La – Mi):</strong> Çıkıcı dört tam beşli (Fa ve Do'dan sonraki diyez sırası gibi!).</li>
+          <li><strong>Viyola &amp; çello (4 tel: Do – Sol – Re – La):</strong> Do'dan başlayarak çıkıcı dört tam beşli.</li>
+          <li><strong>Ukulele (Sol – Do – Mi – La / G – C – E – A):</strong> 4. teli (Sol) tiz olan standart Do akordu.</li>
+        </ul>
+
+        <h3>4. Aralıkları kulaktan tanımak için referans şarkılar</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Küçük ikili (1 yt) &amp; büyük ikili (2 yt)</strong>
+              <span>• <strong>Küçük 2'li:</strong> Çıkıcı <em>Jaws</em> / inici <em>Für Elise</em>.<br>• <strong>Büyük 2'li:</strong> <em>Frère Jacques</em> (ilk iki nota: Do–Re) veya <em>İyi ki Doğdun</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ Küçük 2'li</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Küçük üçlü (3 yt) &amp; büyük üçlü (4 yt)</strong>
+              <span>• <strong>Küçük 3'lü:</strong> Çıkıcı <em>Greensleeves</em> veya <em>Brahms Ninnisi</em> / inici <em>Guguk kuşu</em> veya <em>Hey Jude</em>.<br>• <strong>Büyük 3'lü:</strong> Çıkıcı <em>Oh When the Saints</em> / inici <em>Summertime</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ Büyük 3'lü</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tam dörtlü (5 yt) &amp; triton (6 yt)</strong>
+              <span>• <strong>Tam 4'lü:</strong> <em>La Marseillaise</em> veya <em>Düğün Marşı</em>.<br>• <strong>Triton (Artık 4'lü / Eksik 5'li):</strong> <em>The Simpsons</em> veya <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Triton</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tam beşli (7 yt), büyük altılı (9 yt) &amp; oktav (12 yt)</strong>
+              <span>• <strong>Tam 5'li:</strong> <em>Star Wars</em> veya <em>Daha Dün Annemizin (Do → Sol)</em>.<br>• <strong>Büyük 6'lı:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Oktav:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ Beşli</button>
+          </div>
+        </div>
+
+        <h3>5. Modlar, üçlü akorlar &amp; ritim heceleri</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>7 mod ve karakteristik notaları</h5>
+            <p>
+              <strong>Do'dan Si'ye</strong> beyaz tuşlar üzerinde:<br>
+              <strong>İyonik (Do) – Doryen (Re) – Frigyen (Mi) – Lidyen (Fa) – Miksolidyen (Sol) – Eolyen (La) – Lokriyen (Si)</strong>.<br>
+              <strong>Anında işitsel ipuçları:</strong><br>
+              • Majör + parlak <strong>#4</strong> = <strong>Lidyen</strong><br>
+              • Majör + blues/rock <strong>b7</strong> = <strong>Miksolidyen</strong><br>
+              • Minör + açık <strong>♮6</strong> = <strong>Doryen</strong><br>
+              • Minör + flamenko <strong>b2</strong> = <strong>Frigyen</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ritim kelimeleri &amp; akor formülleri</h5>
+            <p>
+              <strong>Saymadan önce ritmi söyle:</strong><br>
+              • Dörtlük (♩): <em>«Van»</em> / <em>«Ta»</em><br>
+              • İki sekizlik (♪♪): <em>«İz-mir»</em> / <em>«Ti-ti»</em><br>
+              • Üçleme (vuruşta 3): <em>«An-ka-ra»</em> / <em>«Tri-o-la»</em><br>
+              • Dört onaltılık (vuruşta 4): <em>«Ge-li-bo-lu»</em><br>
+              <strong>Üçlü akor tarifi (yarım ton):</strong><br>
+              • <strong>Majör = 4 + 3</strong> • <strong>Minör = 3 + 4</strong><br>
+              • <strong>Eksik = 3 + 3</strong> • <strong>Artık = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Мнемоніки &amp; Практика</span>
+        <h2>Музичні мнемоніки: правила, що запам’ятовуються з першого разу</h2>
+        <p class="article-lead">
+          Чому кумедний віршик про кішку на таксі ми запам’ятовуємо за десять секунд, а сухий перелік знаків забуваємо за п’ять хвилин? Наш мозок обожнює <strong>образи, риму, асоціації та ритм</strong>. Тут зібрані найвідоміші мнемонічні підказки української музичної школи.
+        </p>
+
+        <h3>1. Квінтове коло та порядок дієзів і бемолів при ключі</h3>
+        <p>
+          Порядок появи семи дієзів (<strong>♯</strong>) і семи бемолів (<strong>♭</strong>) при ключі легко вивчити одним ритмічним віршиком, який читається вперед для дієзів і у зворотному напрямку для бемолів:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Порядок 7 дієзів (♯): Фа – До – Соль – Ре – Ля – Мі – Сі</h5>
+            <p>
+              Класична рима з уроків сольфеджіо:<br>
+              <strong>«<u>Фа</u> – <u>До</u> – <u>Соль</u> – <u>Ре</u> – <u>Ля</u> – <u>Мі</u> – <u>Сі</u> — сіла кішка на таксі!»</strong><br>
+              Мажорні тональності за годинниковою стрілкою від До (0): <strong>Соль</strong> (1♯), <strong>Ре</strong> (2♯), <strong>Ля</strong> (3♯), <strong>Мі</strong> (4♯), <strong>Сі</strong> (5♯), <strong>Фа♯</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Порядок 7 бемолів (♭): Сі – Мі – Ля – Ре – Соль – До – Фа</h5>
+            <p>
+              Той самий ряд, прочитаний <strong>навпаки</strong>:<br>
+              <strong>«<u>Сі</u> – <u>Мі</u> – <u>Ля</u> – <u>Ре</u> – <u>Соль</u> – <u>До</u> – <u>Фа</u> — їде кішка з таксі назад!»</strong><br>
+              Мажорні тональності проти годинникової стрілки: <strong>Фа</strong> (1♭), <strong>Сі♭</strong> (2♭), <strong>Мі♭</strong> (3♭), <strong>Ля♭</strong> (4♭), <strong>Ре♭</strong> (5♭), <strong>Соль♭</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>Два миттєві секрети визначення тональності за знаками при ключі</h4>
+          <ul class="article-steps-list">
+            <li><strong>Для дієзів (♯):</strong> <em>Останній дієз праворуч</em> — це завжди <strong>VII ступінь (увідний тон)</strong>. Піднімися від нього лише на <strong>півтону вгору</strong> — і отримаєш тоніку мажору! (Приклад: останній дієз <em>До♯</em> → півтону вище = <strong>Ре мажор</strong>).</li>
+            <li><strong>Для бемолів (♭):</strong> <em>Передостанній бемоль</em> прямо називає мажорну тональність! (Приклад: 3 бемолі = Сі♭, <strong>Мі♭</strong>, Ля♭ → <strong>Мі♭ мажор</strong>. Лише 1♭ = <strong>Фа мажор</strong> запам’ятовується окремо).</li>
+            <li><strong>Паралельний мінор:</strong> Відрахуй <strong>3 півтони (малу терцію) вниз</strong> від мажорної тоніки (До мажор → ля мінор, Соль мажор → мі мінор).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ Відкрити інтерактивне квінтове коло</button>
+        </div>
+
+        <h3>2. Орієнтири на нотному стані: скрипковий, басовий та альтовий ключі</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Скрипковий ключ (ключ Соль) • Лінійки та проміжки</strong>
+              <span>• Внутрішній завиток обіймає 2-гу лінійку: <strong>Соль першої октави (G4)</strong>.<br>• 4 проміжки між лінійками знизу вгору: <strong>Фа – Ля – До – Мі</strong> (у літерній нотації F–A–C–E це англійське слово <strong>«FACE»</strong> — обличчя!).<br>• 5 лінійок знизу вгору по терціях: <strong>Мі – Соль – Сі – Ре – Фа</strong>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Басовий ключ (ключ Фа) • Секрет зсуву на терцію</strong>
+              <span>• Дві крапки охоплюють 4-ту лінійку: <strong>Фа малої октави (F3)</strong>.<br>• <strong>Швидке читання:</strong> Кожна нота в басовому ключі читається <strong>на дві сходинки (терцію) вище за назвою</strong>, ніж якби вона стояла на тому ж місці у скрипковому ключі!</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Альтовий ключ (ключ До) • Центральне До посередині</strong>
+              <span>Середня стрілка ключа вказує точно на 3-тю (середню) лінійку = <strong>До першої октави (C4)</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. Відкриті струни: Гітара, Бас, Скрипка, Альт, Віолончель та Укулеле</h3>
+        <p>
+          Від найнижчої (найтовстішої) до найвищої (найтоншої) струни:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>Гітара (6 струн: Мі – Ля – Ре – Соль – Сі – Мі / E – A – D – G – B – E):</strong> Всі сусідні струни налаштовані по <strong>чистих квартах</strong>, і лише між 3-ю (Соль) та 2-ю (Сі) струнами звучить <strong>велика терція</strong>!</li>
+          <li><strong>Бас-гітара та Контрабас (4 струни: Мі – Ля – Ре – Соль / E – A – D – G):</strong> Ті самі чотири нижні струни гітари (суцільні чисті кварти вгору).</li>
+          <li><strong>Скрипка (4 струни: Соль – Ре – Ля – Мі / G – D – A – E):</strong> Чотири чисті квінти вгору (повторюють дієзний ряд після Фа й До!).</li>
+          <li><strong>Альт і Віолончель (4 струни: До – Соль – Ре – Ля / C – G – D – A):</strong> Чотири чисті квінти вгору від ноти До.</li>
+          <li><strong>Укулеле (Соль – До – Мі – Ля / G – C – E – A):</strong> Класичний стрій у До мажорі з високою 4-ю струною Соль.</li>
+        </ul>
+
+        <h3>4. Пісні-підказки для впізнавання інтервалів на слух</h3>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Мала секунда (1 півтон) &amp; Велика секунда (2 півтони)</strong>
+              <span>• <strong>Мала секунда:</strong> <em>Щелепи (Jaws)</em> вгору / <em>До Елізи</em> вниз.<br>• <strong>Велика секунда:</strong> <em>Happy Birthday</em> (після повтору першого тону) або початок мажорної гами.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ м2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Мала терція (3 півтони) &amp; Велика терція (4 півтони)</strong>
+              <span>• <strong>Мала терція:</strong> <em>Greensleeves</em> вгору / кування зозулі або <em>Hey Jude</em> вниз.<br>• <strong>Велика терція:</strong> <em>Oh When the Saints</em> вгору / <em>Summertime</em> вниз.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ в3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Чиста кварта (5 півтонів) &amp; Тритон (6 півтонів)</strong>
+              <span>• <strong>Чиста кварта:</strong> <em>Весільний марш («Here Comes the Bride»)</em> або <em>Amazing Grace</em>.<br>• <strong>Тритон (зб. 4 / зм. 5):</strong> <em>Сімпсони («The Simp-sons»)</em> або <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ Тритон</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Чиста квінта (7 півтонів), Велика секста (9) &amp; Октава (12)</strong>
+              <span>• <strong>Чиста квінта:</strong> <em>Зоряні війни (Star Wars)</em> або <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>Велика секста:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>Октава:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ ч5</button>
+          </div>
+        </div>
+
+        <h3>5. Сім ладів, тризвуки та ритмічні слова</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>7 ладів за їхнім характерним ступенем</h5>
+            <p>
+              Від білих клавіш <strong>До – Ре – Мі – Фа – Соль – Ля – Сі</strong>:<br>
+              <strong>Іонійський – Дорійський – Фригійський – Лідійський – Міксолідійський – Еолійський – Локрійський</strong>.<br>
+              <strong>Як упізнати лад за одну секунду:</strong><br>
+              • Мажор + висока <strong>#4</strong> = <strong>Лідійський</strong><br>
+              • Мажор + низька <strong>b7</strong> = <strong>Міксолідійський</strong><br>
+              • Мінор + світла <strong>♮6</strong> = <strong>Дорійський</strong><br>
+              • Мінор + темна <strong>b2</strong> = <strong>Фригійський</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Ритмічні слова &amp; формула тризвуків</h5>
+            <p>
+              <strong>Промовляй ритм складами замість рахунку:</strong><br>
+              • Чверть (♩): <em>«Крок»</em> / <em>«Чай»</em><br>
+              • Пара восьмих (♪♪): <em>«Ка-ва»</em> / <em>«Біг-ти»</em><br>
+              • Тріоль (3 на долю): <em>«А-на-нас»</em><br>
+              • Чотири шістнадцяті (4 на долю): <em>«Шо-ко-лад-ка»</em><br>
+              <strong>Формула тризвуків (у півтонах):</strong><br>
+              • <strong>Мажор = 4 + 3</strong> • <strong>Мінор = 3 + 4</strong><br>
+              • <strong>Зменшений = 3 + 3</strong> • <strong>Збільшений = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">یادداشت اور مشق</span>
+        <h2>موسیقی کے ایسے آسان گر جو عمر بھر یاد رہیں</h2>
+        <p class="article-lead">
+          انسان کوئی مزے دار جملہ یا تال والا لفظ چند سیکنڈ میں یاد کر لیتا ہے، جبکہ محض سُروں کے ناموں کی خشک فہرست پانچ منٹ میں ذہن سے نکل جاتی ہے۔ انسانی دماغ <strong>تصویروں، کہانیوں، قافیے اور تال</strong> کے لیے بنا ہے۔ یہاں موسیقی سیکھنے کے سب سے مشہور اور کارآمد یادداشتی طریقے یکجا کیے گئے ہیں۔
+        </p>
+
+        <h3>1. دائرہ خمس (Circle of Fifths) اور شارپ/فلیٹ کی ترتیب</h3>
+        <p>
+          نوٹیشن میں شارپ (<strong>♯</strong>) اور فلیٹ (<strong>♭</strong>) ہمیشہ ایک ہی مقررہ ترتیب سے آتے ہیں — اور دونوں ترتیبیں ایک دوسرے کا بالکل الٹ آئینہ ہیں:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>شارپ (♯) کی ترتیب: F – C – G – D – A – E – B</h5>
+            <p>
+              <strong>“<u>F</u>ather <u>C</u>harles <u>G</u>oes <u>D</u>own <u>A</u>nd <u>E</u>nds <u>B</u>attle”</strong><br>
+              <em>متبادل:</em> “<strong>F</strong>at <strong>C</strong>ats <strong>G</strong>o <strong>D</strong>own <strong>A</strong>lleys <strong>E</strong>ating <strong>B</strong>irds”۔<br>
+              C (0) سے گھڑی کی سمت میجر کلیدیں: <strong>G</strong> (1♯)، <strong>D</strong> (2♯)، <strong>A</strong> (3♯)، <strong>E</strong> (4♯)، <strong>B</strong> (5♯)، <strong>F♯</strong> (6♯)۔
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>فلیٹ (♭) کی ترتیب: B – E – A – D – G – C – F</h5>
+            <p>
+              <strong>“<u>B</u>attle <u>E</u>nds <u>A</u>nd <u>D</u>own <u>G</u>oes <u>C</u>harles’ <u>F</u>ather”</strong><br>
+              <em>شارٹ کٹ:</em> لفظ <strong><u>BEAD</u></strong> + <strong><u>G</u></strong>reatest <strong><u>C</u></strong>ommon <strong><u>F</u></strong>actor!<br>
+              گھڑی کے الٹ سمت میجر کلیدیں: <strong>F</strong> (1♭)، <strong>B♭</strong> (2♭)، <strong>E♭</strong> (3♭)، <strong>A♭</strong> (4♭)، <strong>D♭</strong> (5♭)، <strong>G♭</strong> (6♭)۔
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>کلید (Key Signature) فوراً پہچاننے کے دو اصول</h4>
+          <ul class="article-steps-list">
+            <li><strong>شارپ (♯) کے لیے:</strong> دائیں جانب کا <em>آخری شارپ</em> ہمیشہ <strong>لیڈنگ ٹون (Ti / ساتواں درجہ)</strong> ہوتا ہے۔ اس سے <strong>ایک نیم سُر اوپر</strong> جائیں تو میجر کلید مل جاتی ہے! (مثال: آخری شارپ <em>C♯</em> → ایک نیم سُر اوپر = <strong>D میجر</strong>)۔</li>
+            <li><strong>فلیٹ (♭) کے لیے:</strong> <em>آخری سے پہلے والا فلیٹ</em> خود میجر کلید کا نام ہوتا ہے! (مثال: 3 فلیٹ = B♭، <strong>E♭</strong>، A♭ → <strong>E♭ میجر</strong>۔ صرف 1♭ = <strong>F میجر</strong> الگ یاد رکھیں)۔</li>
+            <li><strong>متعلقہ مائنر کلید:</strong> میجر بنیادی سُر سے <strong>3 نیم سُر (مائنر تھرڈ) نیچے</strong> اتریں (C میجر → A مائنر، G میجر → E مائنر)۔</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ انٹرایکٹو دائرہ خمس کھولیں</button>
+        </div>
+
+        <h3>2. اسٹاف کی لکیریں اور خانے (Treble، Bass اور Alto کلیف)</h3>
+        <p>
+          اسٹاف کے یادداشتی جملے ہمیشہ <strong>سب سے نیچے والی لکیر یا خانے سے اوپر کی طرف</strong> پڑھے جاتے ہیں:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>ٹریبل کلیف • 4 خانے: F – A – C – E</strong>
+              <span>خانوں کے حروف مل کر سیدھا لفظ <strong>“FACE”</strong> بناتے ہیں (“Face in the space!”)۔</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ٹریبل کلیف • 5 لکیریں: E – G – B – D – F</strong>
+              <span><em>“<strong>E</strong>very <strong>G</strong>ood <strong>B</strong>oy <strong>D</strong>oes <strong>F</strong>ine”</em>۔</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>بیس کلیف • 5 لکیریں: G – B – D – F – A</strong>
+              <span><em>“<strong>G</strong>ood <strong>B</strong>oys <strong>D</strong>o <strong>F</strong>ine <strong>A</strong>lways”</em>۔</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>بیس کلیف • 4 خانے: A – C – E – G</strong>
+              <span><em>“<strong>A</strong>ll <strong>C</strong>ows <strong>E</strong>at <strong>G</strong>rass”</em>۔</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>تین کلیف کے نشانی نقاط (G، F اور C کلیف)</strong>
+              <span>• <strong>ٹریبل = G کلیف:</strong> اندرونی گول گھماؤ دوسری لکیر (<strong>G4</strong>) کے گرد بنتا ہے۔<br>• <strong>بیس = F کلیف:</strong> دونوں نقطے چوتھی لکیر (<strong>F3</strong>) کے اوپر نیچے ہوتے ہیں۔<br>• <strong>آلٹو = C کلیف:</strong> درمیانی نوک سیدھی تیسری لکیر = <strong>درمیانی C (C4)</strong> کی طرف اشارہ کرتی ہے!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. گٹار، بیس، وائلن اور یوکولیلے کے کھلے تار</h3>
+        <p>
+          تاروں کی تمام ترتیبیں <strong>سب سے گہرے (موٹے) تار سے سب سے باریک (اونچے) تار</strong> تک پڑھی جاتی ہیں:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>گٹار (6 تار: E – A – D – G – B – E):</strong> <em>“<strong>E</strong>ddy <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddy”</em> یا <em>“<strong>E</strong>lephants <strong>A</strong>nd <strong>D</strong>onkeys <strong>G</strong>row <strong>B</strong>ig <strong>E</strong>ars”</em>۔</li>
+          <li><strong>بیس گٹار اور ڈبل بیس (4 تار: E – A – D – G):</strong> گٹار کے پہلے چار موٹے تاروں کی عین وہی ترتیب، ہر تار میں پرفیکٹ فورتھ کا فاصلہ۔</li>
+          <li><strong>وائلن (4 تار: G – D – A – E):</strong> <em>“<strong>G</strong>ood <strong>D</strong>ogs <strong>A</strong>lways <strong>E</strong>at”</em> — اوپر جاتے پرفیکٹ ففتھ کے فاصلے!</li>
+          <li><strong>وایولا اور چیلو (4 تار: C – G – D – A):</strong> <em>“<strong>C</strong>ats <strong>G</strong>o <strong>D</strong>own <strong>A</strong>lleys”</em> — C سے شروع ہونے والے پرفیکٹ ففتھ۔</li>
+          <li><strong>یوکولیلے (G – C – E – A):</strong> <em>“<strong>G</strong>ood <strong>C</strong>ooks <strong>E</strong>at <strong>A</strong> Lot”</em> — کان سے سر کرنے کے لیے مشہور دھن <em>“My Dog Has Fleas”</em> استعمال ہوتی ہے!</li>
+        </ul>
+
+        <h3>4. انٹرولز کے لیے دھنوں کے لنگر (براہِ راست آڈیو کے ساتھ)</h3>
+        <p>
+          ہر انٹرول کی چھلانگ کو کسی ایسی معروف دھن کے پہلے دو سُروں سے جوڑ لیں جو آپ کو پہلے سے ازبر ہو:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>مائنر سیکنڈ (1 نیم سُر) اور میجر سیکنڈ (2 نیم سُر)</strong>
+              <span>• <strong>مائنر سیکنڈ:</strong> اوپر <em>Jaws (Theme)</em> / نیچے <em>Für Elise</em>۔<br>• <strong>میجر سیکنڈ:</strong> <em>Happy Birthday</em> (سُر 2→3) یا <em>Frère Jacques</em>۔</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ m2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>مائنر تھرڈ (3 نیم سُر) اور میجر تھرڈ (4 نیم سُر)</strong>
+              <span>• <strong>مائنر تھرڈ:</strong> اوپر <em>Greensleeves</em> / نیچے <em>Hey Jude</em>۔<br>• <strong>میجر تھرڈ:</strong> اوپر <em>Oh When the Saints</em> / نیچے <em>Summertime</em>۔</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ M3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>پرفیکٹ فورتھ (5 نیم سُر) اور ٹرائیٹون (6 نیم سُر)</strong>
+              <span>• <strong>پرفیکٹ فورتھ:</strong> <em>Here Comes the Bride</em> یا <em>Amazing Grace</em>۔<br>• <strong>ٹرائیٹون:</strong> <em>The Simpsons</em> یا <em>Maria (West Side Story)</em>۔</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ ٹرائیٹون</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>پرفیکٹ ففتھ (7 نیم سُر)، میجر سکستھ (9 نیم سُر) اور آکٹیو (12 نیم سُر)</strong>
+              <span>• <strong>پرفیکٹ ففتھ:</strong> <em>Star Wars (Main Title)</em> یا <em>Twinkle, Twinkle, Little Star</em>۔<br>• <strong>میجر سکستھ:</strong> <em>My Bonnie Lies Over the Ocean</em>۔<br>• <strong>آکٹیو:</strong> <em>Somewhere Over the Rainbow</em>۔</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
+          </div>
+        </div>
+
+        <h3>5. موڈز، ٹرائی ایڈز اور تال کے بول</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>ساتوں موڈز کی ترتیب (سفید چابیاں C سے B تک)</h5>
+            <p>
+              <strong><u>I</u>onian – <u>D</u>orian – <u>P</u>hrygian – <u>L</u>ydian – <u>M</u>ixolydian – <u>A</u>eolian – <u>L</u>ocrian</strong><br>
+              جملہ: <em>“<strong>I</strong> <strong>D</strong>on’t <strong>P</strong>articularly <strong>L</strong>ike <strong>M</strong>odes <strong>A</strong> <strong>L</strong>ot”</em>۔<br>
+              <strong>رنگین سُر سے فوری پہچان:</strong><br>
+              • میجر + چمکدار <strong>#4</strong> = <strong>لڈین (Lydian)</strong><br>
+              • میجر + بلوزی <strong>b7</strong> = <strong>مکسولڈین (Mixolydian)</strong><br>
+              • مائنر + روشن <strong>♮6</strong> = <strong>ڈورین (Dorian)</strong><br>
+              • مائنر + پراسرار <strong>b2</strong> = <strong>فریجین (Phrygian)</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>تال کے بول اور ٹرائی ایڈ فارمولے</h5>
+            <p>
+              <strong>تقسیم کو بلند آواز میں بول کر محسوس کریں:</strong><br>
+              • کواٹر نوٹ (♩): <em>“Pie”</em> / <em>“Walk”</em> (1 ضرب)<br>
+              • دو ایٹتھ نوٹس (♪♪): <em>“Ap-ple”</em> / <em>“Run-ning”</em> (2 برابر حصے)<br>
+              • ٹرپلٹ (3 فی بیٹ): <em>“Pi-ne-ap-ple”</em> / <em>“Tri-po-let”</em><br>
+              • چار سکسٹینتھ (4 فی بیٹ): <em>“Wa-ter-me-lon”</em> / <em>“A-vo-ca-do”</em><br>
+              <strong>ٹرائی ایڈ کا نیم سُر نسخہ:</strong><br>
+              • <strong>میجر = 4 + 3</strong> • <strong>مائنر = 3 + 4</strong><br>
+              • <strong>ڈمنشڈ = 3 + 3</strong> • <strong>آگمینٹڈ = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">وسائل الحفظ والتمرين</span>
+        <h2>وسائل حفظ موسيقية تبقى في الذاكرة مدى الحياة</h2>
+        <p class="article-lead">
+          لماذا نتذكر جملة طريفة في عشر ثوانٍ بينما تتبخر قوائم الحروف المجردة خلال خمس دقائق؟ لأن الدماغ البشري مبرمج لحفظ <strong>الصور الحية والقصص والقوافي والإيقاع</strong>. إليك أشهر وسائل الحفظ الموسيقية في دليل واحد متكامل.
+        </p>
+
+        <h3>1. دائرة الخامسات وترتيب علامات الدييز والبيمول</h3>
+        <p>
+          تظهر علامات الدييز (<strong>♯</strong>) والبيمول (<strong>♭</strong>) دائماً بالترتيب نفسه تماماً على المدرج — والترتيبان هما ببساطة صورة معكوسة لبعضهما:
+        </p>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>ترتيب الدييز (♯): F – C – G – D – A – E – B</h5>
+            <p>
+              <strong>«<u>F</u>ather <u>C</u>harles <u>G</u>oes <u>D</u>own <u>A</u>nd <u>E</u>nds <u>B</u>attle»</strong><br>
+              <em>بالصولفيج العربي:</em> <strong>فا – دو – صول – ري – لا – مي – سي</strong> (تصعد كل مرة خامسة تامة!).<br>
+              السلالم الكبيرة مع عقارب الساعة من C (0): <strong>G</strong> (1♯)، <strong>D</strong> (2♯)، <strong>A</strong> (3♯)، <strong>E</strong> (4♯)، <strong>B</strong> (5♯)، <strong>F♯</strong> (6♯).
+            </p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>ترتيب البيمول (♭): B – E – A – D – G – C – F</h5>
+            <p>
+              <strong>«<u>B</u>attle <u>E</u>nds <u>A</u>nd <u>D</u>own <u>G</u>oes <u>C</u>harles’ <u>F</u>ather»</strong><br>
+              <em>اختصار سريع:</em> كلمة <strong><u>BEAD</u></strong> + <strong><u>GCF</u></strong> — وبالصولفيج: <strong>سي – مي – لا – ري – صول – دو – فا</strong> (عكس ترتيب الدييز تماماً!).<br>
+              السلالم الكبيرة عكس عقارب الساعة: <strong>F</strong> (1♭)، <strong>B♭</strong> (2♭)، <strong>E♭</strong> (3♭)، <strong>A♭</strong> (4♭)، <strong>D♭</strong> (5♭)، <strong>G♭</strong> (6♭).
+            </p>
+          </div>
+        </div>
+
+        <div class="article-highlight-box">
+          <h4>اختصاران فوريان لقراءة دليل المقام (Key Signature)</h4>
+          <ul class="article-steps-list">
+            <li><strong>لعلامات الدييز (♯):</strong> <em>آخر دييز على اليمين</em> هو دائماً <strong>النغمة الحساسة (Ti / الدرجة السابعة)</strong>. اصعد <strong>نصف خطوة</strong> لتعرف السلم الكبير! (مثال: آخر دييز هو <em>C♯</em> ← نصف خطوة للأعلى = <strong>ري الكبير / D Major</strong>).</li>
+            <li><strong>لعلامات البيمول (♭):</strong> <em>البيمول قبل الأخير</em> يسمّي السلم الكبير مباشرةً! (مثال: 3 بيمولات = B♭، <strong>E♭</strong>، A♭ ← <strong>مي بيمول كبير / E♭ Major</strong>. فقط 1♭ = <strong>فا الكبير / F Major</strong> يُحفظ وحده).</li>
+            <li><strong>السلم الصغير النسبي:</strong> اهبط <strong>3 أنصاف نغمات (ثالثة صغيرة)</strong> من أساس السلم الكبير (دو الكبير ← لا الصغير، صول الكبير ← مي الصغير).</li>
+          </ul>
+          <button class="btn-tool" data-jump-ref="circle-of-fifths">→ افتح دائرة الخامسات التفاعلية</button>
+        </div>
+
+        <h3>2. خطوط وفراغات المدرج الموسيقي (مفتاح صول، فا، وألتو)</h3>
+        <p>
+          اقرأ دائماً وسائل حفظ المدرج <strong>من الخط أو الفراغ السفلي صعوداً إلى العلوي</strong>:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>مفتاح صول • الفراغات الأربعة: F – A – C – E (فا – لا – دو – مي)</strong>
+              <span>تكوّن كلمة <strong>«FACE»</strong> بالضبط داخل الفراغات («الوجه في الفراغ!»).</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>مفتاح صول • الخطوط الخمسة: E – G – B – D – F (مي – صول – سي – ري – فا)</strong>
+              <span><em>«<strong>E</strong>very <strong>G</strong>ood <strong>B</strong>oy <strong>D</strong>oes <strong>F</strong>ine»</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>مفتاح فا • الخطوط الخمسة: G – B – D – F – A (صول – سي – ري – فا – لا)</strong>
+              <span><em>«<strong>G</strong>ood <strong>B</strong>oys <strong>D</strong>o <strong>F</strong>ine <strong>A</strong>lways»</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>مفتاح فا • الفراغات الأربعة: A – C – E – G (لا – دو – مي – صول)</strong>
+              <span><em>«<strong>A</strong>ll <strong>C</strong>ows <strong>E</strong>at <strong>G</strong>rass»</em>.</span>
+            </div>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>معالم المفاتيح الثلاثة (G و F و C)</strong>
+              <span>• <strong>مفتاح صول (G):</strong> يلتف حلزونه الداخلي حول الخط الثاني (<strong>G4</strong>).<br>• <strong>مفتاح فا (F):</strong> تحيط نقطتاه بالخط الرابع (<strong>F3</strong>).<br>• <strong>مفتاح ألتو (C):</strong> يشير مركزه مباشرةً إلى الخط الثالث = <strong>دو الوسطى (C4)</strong>!</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>3. الأوتار المفتوحة للجيتار والباس والوتريات والأوكوليلي</h3>
+        <p>
+          تُقرأ جميع وسائل حفظ الأوتار <strong>من الوتر الأغلظ (الأخفض طبقة) إلى الوتر الأرفع (الأعلى طبقة)</strong>:
+        </p>
+        <ul class="article-steps-list">
+          <li><strong>الجيتار (6 أوتار: E – A – D – G – B – E):</strong> <em>«<strong>E</strong>ddy <strong>A</strong>te <strong>D</strong>ynamite, <strong>G</strong>ood <strong>B</strong>ye <strong>E</strong>ddy»</em> (مي – لا – ري – صول – سي – مي).</li>
+          <li><strong>جيتار الباس والكونترباص (4 أوتار: E – A – D – G):</strong> <em>«<strong>E</strong>at <strong>A</strong>ll <strong>D</strong>ay <strong>G</strong>et (Big)»</em> — مطابقة للأوتار الأربعة الغليظة في الجيتار، مدوزنة بمسافات رابعة تامة.</li>
+          <li><strong>الكمان (4 أوتار: G – D – A – E):</strong> <em>«<strong>G</strong>ood <strong>D</strong>ogs <strong>A</strong>lways <strong>E</strong>at»</em> — مدوزنة بمسافات خامسة تامة صاعدة!</li>
+          <li><strong>الفيولا والتشيلو (4 أوتار: C – G – D – A):</strong> <em>«<strong>C</strong>ats <strong>G</strong>o <strong>D</strong>own <strong>A</strong>lleys»</em> — خامسات تامة صاعدة بدءاً من C.</li>
+          <li><strong>الأوكوليلي (G – C – E – A):</strong> <em>«<strong>G</strong>ood <strong>C</strong>ooks <strong>E</strong>at <strong>A</strong> Lot»</em> — وتُختبر تقليدياً بالأذن على لحن <em>«My Dog Has Fleas»</em>!</li>
+        </ul>
+
+        <h3>4. أغانٍ دليلية للمسافات (مع صوت حيّ)</h3>
+        <p>
+          اربِط كل قفزة مسافة بأول نغمتين من أغنية تحفظها عن ظهر قلب:
+        </p>
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>ثانية صغيرة (1 نصف نغمة) وثانية كبيرة (2)</strong>
+              <span>• <strong>ثانية صغيرة:</strong> <em>Jaws (اللحن الرئيسي)</em> صعوداً / <em>Für Elise</em> هبوطاً.<br>• <strong>ثانية كبيرة:</strong> <em>Happy Birthday</em> (النغمتان 2←3) أو <em>Frère Jacques</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="1">▶ m2</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ثالثة صغيرة (3) وثالثة كبيرة (4)</strong>
+              <span>• <strong>ثالثة صغيرة:</strong> <em>Greensleeves</em> صعوداً / <em>Hey Jude</em> هبوطاً.<br>• <strong>ثالثة كبيرة:</strong> <em>Oh When the Saints</em> صعوداً / <em>Summertime</em> هبوطاً.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="4">▶ M3</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>رابعة تامة (5) وترايتون (6)</strong>
+              <span>• <strong>رابعة تامة:</strong> <em>Here Comes the Bride</em> أو <em>Amazing Grace</em>.<br>• <strong>ترايتون (رابعة زائدة / خامسة ناقصة):</strong> <em>The Simpsons («The Simp-sons»)</em> أو <em>Maria (West Side Story)</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="6">▶ ترايتون</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>خامسة تامة (7)، سادسة كبيرة (9) وأوكتاف (12)</strong>
+              <span>• <strong>خامسة تامة:</strong> <em>Star Wars (اللحن الرئيسي)</em> أو <em>Twinkle, Twinkle, Little Star</em>.<br>• <strong>سادسة كبيرة:</strong> <em>My Bonnie Lies Over the Ocean</em>.<br>• <strong>أوكتاف:</strong> <em>Somewhere Over the Rainbow</em>.</span>
+            </div>
+            <button class="btn-tool" data-play-int-asc="7">▶ P5</button>
+          </div>
+        </div>
+
+        <h3>5. الأنماط والتآلفات الثلاثية ومقاطع الإيقاع اللفظية</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-lilac">
+            <h5>الأنماط السبعة بالترتيب (المفاتيح البيضاء من C إلى B)</h5>
+            <p>
+              <strong><u>I</u>onian (أيوني) – <u>D</u>orian (دوري) – <u>P</u>hrygian (فريجي) – <u>L</u>ydian (ليدي) – <u>M</u>ixolydian (ميكسوليدي) – <u>A</u>eolian (إيولي) – <u>L</u>ocrian (لوكري)</strong><br>
+              العبارة: <em>«<strong>I</strong> <strong>D</strong>on’t <strong>P</strong>articularly <strong>L</strong>ike <strong>M</strong>odes <strong>A</strong> <strong>L</strong>ot»</em>.<br>
+              <strong>اختصارات الأذن للنغمة الملوِّنة:</strong><br>
+              • كبير + <strong>#4</strong> مشرقة = <strong>ليدي (Lydian)</strong><br>
+              • كبير + <strong>b7</strong> بلوزية = <strong>ميكسوليدي (Mixolydian)</strong><br>
+              • صغير + <strong>♮6</strong> مشرقة = <strong>دوري (Dorian)</strong><br>
+              • صغير + <strong>b2</strong> غرائبية = <strong>فريجي (Phrygian)</strong>
+            </p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>كلمات تقسيم الإيقاع وصيغ التآلفات الثلاثية</h5>
+            <p>
+              <strong>انطق التقسيمات بصوت عالٍ:</strong><br>
+              • نوار / ربع (♩): <em>«تا»</em> / <em>«توت»</em><br>
+              • ثُمنان (♪♪): <em>«تي-تي»</em> / <em>«تُفّ-اح»</em><br>
+              • ثلاثية ثُمنية (3 في النبضة): <em>«تري-بو-ليت»</em> / <em>«بُر-تُ-قال»</em><br>
+              • أربعة أسداس عشر (4 في النبضة): <em>«تا-كا-دي-مي»</em> / <em>«بَطّي-خَ-ةٌ»</em><br>
+              <strong>وصفة التآلف الثلاثي بأنصاف النغمات:</strong><br>
+              • <strong>كبير = 4 + 3</strong> • <strong>صغير = 3 + 4</strong><br>
+              • <strong>ناقص = 3 + 3</strong> • <strong>زائد = 4 + 4</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+    `
+  }))
+});

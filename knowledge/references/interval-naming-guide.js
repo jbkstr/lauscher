@@ -1,0 +1,360 @@
+// Lauscher • Wissen – references/interval-naming-guide
+"use strict";
+
+registerRenderers("intervalNamingGuide", {
+  de: function() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Aktiv: P / G / k" : "Aktiv: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Systematik &amp; Kürzel</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>Wie Intervalle benannt werden (Buchstabe + Zahl)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Jedes Intervall-Kürzel verrät dir zwei Dinge auf einmal: Die <strong>Zahl</strong> benennt den Schritt in der Tonleiter, der <strong>Buchstabe</strong> davor gibt die exakte Größe in Halbtönen an.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Die Zahl (<code>1</code>–<code>9</code>) zählt die Stammton-Schritte:</strong> Von <code>1</code> = Prime (selber Ton), <code>2</code> = Sekunde, <code>3</code> = Terz, <code>4</code> = Quarte, <code>5</code> = Quinte, <code>6</code> = Sexte, <code>7</code> = Septime, <code>8</code> = Oktave bis <code>9</code> = None.</li>
+          <li><strong>2. Reine Intervalle (<code>P</code> = <em>Perfect</em>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> und <code>P8</code> gibt es nur einmal – sie schwingen in einfachen Zahlenverhältnissen ohne „groß“ oder „klein“.</li>
+          <li><strong>3. Große &amp; kleine Intervalle (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Diese fünf Intervalle existieren jeweils in zwei Varianten mit genau <strong>1 Halbton Unterschied</strong>:<br>
+            – <strong>Deutsch (<code>P / G / k</code>):</strong> großes <strong><code>G</code></strong> (<em>Groß</em>) für die weitere/hellere Form, kleines <strong><code>k</code></strong> (<em>klein</em>) für die einen Halbton engere Form (z. B. <code>G2</code> vs. <code>k2</code>, <code>G3</code> vs. <code>k3</code>).<br>
+            – <strong>International (<code>P / M / m</code>):</strong> großes <strong><code>M</code></strong> (<em>Major</em>) vs. kleines <strong><code>m</code></strong> (<em>minor</em>) – hier entscheidet allein Groß- vs. Kleinschreibung über 1 Halbton und einen völlig anderen Charakter!</li>
+          <li><strong>4. Tritonus (<code>TT</code>):</strong> Teilt die Oktave exakt bei <strong>6 Halbtönen</strong> zwischen <code>P4</code> und <code>P5</code> (übermäßige Quarte / verminderte Quinte).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Aktive Schreibweise:</strong> Sekunde: <code>${sym("m2")}</code> (1 HT) vs. <code>${sym("M2")}</code> (2 HT) · Terz: <code>${sym("m3")}</code> (3 HT) vs. <code>${sym("M3")}</code> (4 HT)</div>
+          <div><strong>Umschalten:</strong> In den <strong>App-Einstellungen → Musikalische Schreibweise → Intervall-Namensgebung</strong> kannst du jederzeit zwischen <strong>Deutsch (P / G / k)</strong> und <strong>International (P / M / m)</strong> wechseln.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  en: function getIntervalNamingGuideHTML_EN() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const activeSchemeLabel = useGerman ? "Active: P / G / k" : "Active: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Naming &amp; Symbols</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>How Interval Symbols Work (Letter + Number)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Every interval shorthand packs two facts into two characters: the <strong>number</strong> counts scale-letter steps, while the <strong>prefix letter</strong> defines its exact semitone size.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. The Number (<code>1</code>–<code>9</code>) Counts Scale Steps:</strong> From <code>1</code> = Unison (same note), <code>2</code> = 2nd, <code>3</code> = 3rd, <code>4</code> = 4th, <code>5</code> = 5th, <code>6</code> = 6th, <code>7</code> = 7th, <code>8</code> = Octave up to <code>9</code> = 9th.</li>
+          <li><strong>2. Perfect Intervals (<code>P</code>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code>, and <code>P8</code> occur in only one pure form — open, stable frequency ratios with no major/minor split.</li>
+          <li><strong>3. Major &amp; Minor Pairs (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> These five sizes come in two shades separated by <strong>1 semitone</strong>:<br>
+            – <strong>International (<code>P / M / m</code>):</strong> uppercase <strong><code>M</code></strong> (<em>Major</em>) marks the wider, brighter interval; lowercase <strong><code>m</code></strong> (<em>minor</em>) sits 1 semitone closer (e.g., <code>M3</code> vs. <code>m3</code>). Case matters completely here!<br>
+            – <strong>German (<code>P / G / k</code>):</strong> uppercase <strong><code>G</code></strong> (<em>Groß</em> = major) vs. lowercase <strong><code>k</code></strong> (<em>klein</em> = minor, e.g., <code>G3</code> vs. <code>k3</code>).</li>
+          <li><strong>4. Tritone (<code>TT</code>):</strong> Splits the octave cleanly in half at <strong>6 semitones</strong> right between <code>P4</code> and <code>P5</code> (augmented 4th / diminished 5th).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Active Symbols:</strong> 2nds: <code>${sym("m2")}</code> (1 ST) vs. <code>${sym("M2")}</code> (2 ST) · 3rds: <code>${sym("m3")}</code> (3 ST) vs. <code>${sym("M3")}</code> (4 ST)</div>
+          <div><strong>Customize:</strong> Switch anytime between <strong>International (P / M / m)</strong> and <strong>German (P / G / k)</strong> in <strong>App Settings → Musical Notation → Interval Naming</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  fr: function getIntervalNamingGuideHTML_FR() {
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const schemeBadge = useGerman ? "Actif : P / G / k" : "Actif : P / M / m";
+  const m2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2";
+  const M2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2";
+  const m3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3";
+  const M3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Abréviations &amp; Noms</span>
+            <span class="k-ratio-chip">${schemeBadge}</span>
+          </div>
+          <h4>Comment lire la notation abrégée (Lettre + Chiffre)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Chaque code d’intervalle concentre deux informations en deux caractères : le <strong>chiffre</strong> indique le nombre de degrés de la gamme, et la <strong>lettre</strong> précise la largeur exacte en demi-tons.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Le chiffre (<code>1</code>–<code>9</code>) compte les noms de notes :</strong> De <code>1</code> = Unisson (même note), <code>2</code> = Seconde, <code>3</code> = Tierce, <code>4</code> = Quarte, <code>5</code> = Quinte, <code>6</code> = Sixte, <code>7</code> = Septième, <code>8</code> = Octave jusqu’à <code>9</code> = Neuvième.</li>
+          <li><strong>2. Intervalles justes (<code>P</code>) :</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> et <code>P8</code> n’existent que sous une seule forme pure (<em>Perfect</em> / Juste) — pas de variante majeure ou mineure.</li>
+          <li><strong>3. Paires Majeur &amp; mineur (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>) :</strong> Ces cinq intervalles existent en deux nuances écartées d’<strong>1 demi-ton</strong> :<br>
+            – <strong>International (<code>P / M / m</code>) :</strong> <strong><code>M</code></strong> majuscule (<em>Major</em> / Majeur) désigne le grand intervalle lumineux ; <strong><code>m</code></strong> minuscule (<em>minor</em> / mineur) mesure 1 demi-ton de moins (ex. <code>M3</code> vs <code>m3</code>). La minuscule change donc tout !<br>
+            – <strong>Allemand (<code>P / G / k</code>) :</strong> <strong><code>G</code></strong> majuscule (<em>Groß</em> = majeur) vs <strong><code>k</code></strong> minuscule (<em>klein</em> = mineur, ex. <code>G3</code> vs <code>k3</code>).</li>
+          <li><strong>4. Triton (<code>TT</code>) :</strong> Coupe exactement l’octave en deux à <strong>6 demi-tons</strong>, pile entre <code>P4</code> et <code>P5</code> (quarte augmentée / quinte diminuée).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Symboles actifs :</strong> 2des : <code>${m2}</code> (1 DT) vs <code>${M2}</code> (2 DT) · 3ces : <code>${m3}</code> (3 DT) vs <code>${M3}</code> (4 DT)</div>
+          <div><strong>Personnaliser :</strong> Basculez librement entre <strong>International (P / M / m)</strong> et <strong>Allemand (P / G / k)</strong> dans <strong>Paramètres → Notation musicale → Noms des intervalles</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  es: function getIntervalNamingGuideHTML_ES() {
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const schemeBadge = useGerman ? "Activo: P / G / k" : "Activo: P / M / m";
+  const m2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2";
+  const M2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2";
+  const m3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3";
+  const M3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Abreviaturas &amp; nombres</span>
+            <span class="k-ratio-chip">${schemeBadge}</span>
+          </div>
+          <h4>Cómo leer la notación abreviada (letra + número)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Cada código de intervalo concentra dos informaciones en dos caracteres: el <strong>número</strong> indica la cantidad de grados de la escala y la <strong>letra</strong> precisa la anchura exacta en semitonos.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. El número (<code>1</code>–<code>9</code>) cuenta los nombres de nota:</strong> Desde <code>1</code> = unísono (la misma nota), <code>2</code> = segunda, <code>3</code> = tercera, <code>4</code> = cuarta, <code>5</code> = quinta, <code>6</code> = sexta, <code>7</code> = séptima, <code>8</code> = octava, hasta <code>9</code> = novena.</li>
+          <li><strong>2. Intervalos justos (<code>P</code>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> y <code>P8</code> solo existen en una forma pura (<em>Perfect</em> / justa): sin variante mayor ni menor.</li>
+          <li><strong>3. Parejas mayor &amp; menor (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Estos cinco intervalos existen en dos matices separados por <strong>1 semitono</strong>:<br>
+            – <strong>Internacional (<code>P / M / m</code>):</strong> la <strong><code>M</code></strong> mayúscula (<em>Major</em> / mayor) designa el intervalo grande y luminoso; la <strong><code>m</code></strong> minúscula (<em>minor</em> / menor) mide 1 semitono menos (p. ej., <code>M3</code> vs. <code>m3</code>). ¡La minúscula lo cambia todo!<br>
+            – <strong>Alemán (<code>P / G / k</code>):</strong> <strong><code>G</code></strong> mayúscula (<em>Groß</em> = mayor) vs. <strong><code>k</code></strong> minúscula (<em>klein</em> = menor, p. ej., <code>G3</code> vs. <code>k3</code>).</li>
+          <li><strong>4. Tritono (<code>TT</code>):</strong> Divide la octava exactamente en dos a <strong>6 semitonos</strong>, justo entre <code>P4</code> y <code>P5</code> (cuarta aumentada / quinta disminuida).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Símbolos activos:</strong> 2.as: <code>${m2}</code> (1 st) vs. <code>${M2}</code> (2 st) · 3.as: <code>${m3}</code> (3 st) vs. <code>${M3}</code> (4 st)</div>
+          <div><strong>Personalizar:</strong> Alterna libremente entre <strong>Internacional (P / M / m)</strong> y <strong>Alemán (P / G / k)</strong> en <strong>Ajustes → Notación musical → Nombres de los intervalos</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  it: function getIntervalNamingGuideHTML_IT() {
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const schemeBadge = useGerman ? "Attivo: P / G / k" : "Attivo: P / M / m";
+  const m2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2";
+  const M2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2";
+  const m3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3";
+  const M3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Abbreviazioni &amp; nomi</span>
+            <span class="k-ratio-chip">${schemeBadge}</span>
+          </div>
+          <h4>Come leggere la notazione abbreviata (lettera + numero)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Ogni codice di intervallo concentra due informazioni in due caratteri: il <strong>numero</strong> indica quanti gradi della scala copre e la <strong>lettera</strong> precisa l’ampiezza esatta in semitoni.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Il numero (<code>1</code>–<code>9</code>) conta i nomi delle note:</strong> Da <code>1</code> = unisono (la stessa nota), <code>2</code> = seconda, <code>3</code> = terza, <code>4</code> = quarta, <code>5</code> = quinta, <code>6</code> = sesta, <code>7</code> = settima, <code>8</code> = ottava, fino a <code>9</code> = nona.</li>
+          <li><strong>2. Intervalli giusti (<code>P</code>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> e <code>P8</code> esistono in una sola forma pura (<em>Perfect</em> / giusto): nessuna variante maggiore o minore.</li>
+          <li><strong>3. Coppie maggiore &amp; minore (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Questi cinque intervalli esistono in due sfumature distanti <strong>1 semitono</strong>:<br>
+            – <strong>Internazionale (<code>P / M / m</code>):</strong> la <strong><code>M</code></strong> maiuscola (<em>Major</em> / maggiore) indica l’intervallo grande e luminoso; la <strong><code>m</code></strong> minuscola (<em>minor</em> / minore) misura 1 semitono in meno (ad es. <code>M3</code> vs. <code>m3</code>). La minuscola cambia tutto!<br>
+            – <strong>Tedesco (<code>P / G / k</code>):</strong> <strong><code>G</code></strong> maiuscola (<em>Groß</em> = maggiore) vs. <strong><code>k</code></strong> minuscola (<em>klein</em> = minore, ad es. <code>G3</code> vs. <code>k3</code>).</li>
+          <li><strong>4. Tritono (<code>TT</code>):</strong> Divide l’ottava esattamente a metà a <strong>6 semitoni</strong>, proprio tra <code>P4</code> e <code>P5</code> (quarta aumentata / quinta diminuita).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Simboli attivi:</strong> Seconde: <code>${m2}</code> (1 st) vs. <code>${M2}</code> (2 st) · Terze: <code>${m3}</code> (3 st) vs. <code>${M3}</code> (4 st)</div>
+          <div><strong>Personalizza:</strong> Passa liberamente tra <strong>Internazionale (P / M / m)</strong> e <strong>Tedesco (P / G / k)</strong> in <strong>Impostazioni → Notazione musicale → Nomi degli intervalli</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  pl: function getIntervalNamingGuideHTML_PL() {
+  const isDeNotation = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const sym = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol : k => k;
+  const activeLabel = isDeNotation ? "Niemieckie (P / G / k)" : "Międzynarodowe (P / M / m)";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Nazwy i skróty</span>
+            <span class="k-ratio-chip">Aktywne: ${activeLabel}</span>
+          </div>
+          <h4>Jak działają symbole interwałów (Litera + Cyfra)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Każdy skrót koduje dwie informacje w dwóch znakach: <strong>cyfra</strong> liczy stopnie gamy od dolnej nuty, a <strong>litera przed nią</strong> określa dokładną szerokość w półtonach.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Cyfra (<code>1</code>–<code>9</code>) liczy stopnie skali:</strong> Od <code>1</code> = Pryma (ten sam ton), <code>2</code> = Sekunda, <code>3</code> = Tercja, <code>4</code> = Kwarta, <code>5</code> = Kwinta, <code>6</code> = Seksta, <code>7</code> = Septyma, <code>8</code> = Oktawa aż po <code>9</code> = Nona.</li>
+          <li><strong>2. Interwały czyste (<code>P</code> = <em>Perfect</em>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> i <code>P8</code> występują wyłącznie w czystej postaci — nie dzielą się na wielkie i małe.</li>
+          <li><strong>3. Pary wielkie i małe (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Każdy z tych pięciu interwałów ma dwie odmiany różniące się o <strong>1 półton</strong>:<br>
+            – <strong>Niemieckie (<code>P / G / k</code>):</strong> wielka litera <strong><code>G</code></strong> (<em>Groß</em> = wielki) kontra mała <strong><code>k</code></strong> (<em>klein</em> = mały, np. <code>G3</code> kontra <code>k3</code>).<br>
+            – <strong>Międzynarodowe (<code>P / M / m</code>):</strong> wielkie <strong><code>M</code></strong> (<em>Major</em>) oznacza wariant wielki, szerszy; małe <strong><code>m</code></strong> (<em>minor</em>) to wariant mały, o 1 półton węższy (np. <code>M3</code> kontra <code>m3</code>). Wielkość litery zmienia dźwięk!</li>
+          <li><strong>4. Tryton (<code>TT</code>):</strong> Dzieli oktawę dokładnie na pół o <strong>6 półtonów</strong> między <code>P4</code> a <code>P5</code> (kwarta zwiększona / kwinta zmniejszona).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Bieżące skróty:</strong> Sekundy: <code>${sym("m2")}</code> (1 pt) vs. <code>${sym("M2")}</code> (2 pt) · Tercje: <code>${sym("m3")}</code> (3 pt) vs. <code>${sym("M3")}</code> (4 pt)</div>
+          <div><strong>Przełącznik:</strong> W menu <strong>Ustawienia → Język i notacja → Zapis muzyczny → Symbole interwałów</strong> zawsze możesz zmienić między <strong>Niemieckimi (P / G / k)</strong> a <strong>Międzynarodowymi (P / M / m)</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  tr: function getIntervalNamingGuideHTML_TR() {
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const schemeBadge = useGerman ? "Aktif: P / G / k" : "Aktif: P / M / m";
+  const m2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2";
+  const M2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2";
+  const m3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3";
+  const M3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Kısaltmalar &amp; adlar</span>
+            <span class="k-ratio-chip">${schemeBadge}</span>
+          </div>
+          <h4>Kısaltılmış gösterim nasıl okunur (harf + rakam)?</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Her aralık kodu iki karakterde iki bilgiyi toplar: <strong>rakam</strong> kaç dizi derecesi kapladığını, <strong>harf</strong> ise yarım ton cinsinden tam genişliği belirtir.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Rakam (<code>1</code>–<code>9</code>) nota adlarını sayar:</strong> <code>1</code> = birli/ünison (aynı nota), <code>2</code> = ikili, <code>3</code> = üçlü, <code>4</code> = dörtlü, <code>5</code> = beşli, <code>6</code> = altılı, <code>7</code> = yedili, <code>8</code> = sekizli/oktav ve <code>9</code> = dokuzlu.</li>
+          <li><strong>2. Tam aralıklar (<code>P</code>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> ve <code>P8</code> yalnızca tek bir saf biçimde bulunur (<em>Perfect</em> / tam): büyük veya küçük varyantları yoktur.</li>
+          <li><strong>3. Büyük &amp; küçük çiftler (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Bu beş aralık birbirinden <strong>1 yarım ton</strong> farklı iki renkte bulunur:<br>
+            – <strong>Uluslararası (<code>P / M / m</code>):</strong> büyük <strong><code>M</code></strong> (<em>Major</em> / büyük) geniş ve parlak aralığı; küçük <strong><code>m</code></strong> (<em>minor</em> / küçük) ise 1 yarım ton daha dar aralığı gösterir (ör. <code>M3</code> vs. <code>m3</code>). Büyük/küçük harf her şeyi değiştirir!<br>
+            – <strong>Almanca (<code>P / G / k</code>):</strong> büyük <strong><code>G</code></strong> (<em>Groß</em> = büyük) vs. küçük <strong><code>k</code></strong> (<em>klein</em> = küçük, ör. <code>G3</code> vs. <code>k3</code>).</li>
+          <li><strong>4. Triton (<code>TT</code>):</strong> Oktavı <strong>6 yarım tonda</strong> tam ortadan ikiye böler, <code>P4</code> ile <code>P5</code>'in tam ortasındadır (artık dörtlü / eksik beşli).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Aktif semboller:</strong> İkililer: <code>${m2}</code> (1 yt) vs. <code>${M2}</code> (2 yt) · Üçlüler: <code>${m3}</code> (3 yt) vs. <code>${M3}</code> (4 yt)</div>
+          <div><strong>Özelleştir:</strong> <strong>Ayarlar → Müzik Notasyonu → Aralık Adları</strong> altından <strong>Uluslararası (P / M / m)</strong> ile <strong>Almanca (P / G / k)</strong> arasında özgürce geçiş yap.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  uk: function getIntervalNamingGuideHTML_UK() {
+  const isDeNotation = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : false;
+  const sym = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol : k => k;
+  const activeLabel = isDeNotation ? "Німецька (P / G / k)" : "Міжнародна (P / M / m)";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">Назви й скорочення</span>
+            <span class="k-ratio-chip">Активно: ${activeLabel}</span>
+          </div>
+          <h4>Як працюють позначення інтервалів (Літера + Цифра)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>Кожне коротке позначення кодує два факти у двох знаках: <strong>цифра</strong> рахує кількість ступенів від основної ноти, а <strong>літера перед нею</strong> уточнює точну ширину в півтонах.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. Цифра (<code>1</code>–<code>9</code>) рахує ступені гами:</strong> Від <code>1</code> = Прима (той самий тон), <code>2</code> = Секунда, <code>3</code> = Терція, <code>4</code> = Кварта, <code>5</code> = Квінта, <code>6</code> = Секста, <code>7</code> = Септима, <code>8</code> = Октава до <code>9</code> = Нона.</li>
+          <li><strong>2. Чисті інтервали (<code>P</code> = <em>Perfect</em>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> та <code>P8</code> існують в одному чистому вигляді — без поділу на великий чи малий, у максимально відкритих пропорціях.</li>
+          <li><strong>3. Великі та малі пари (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong> Кожен із цих п’яти інтервалів має два варіанти з різницею в <strong>1 півтон</strong>:<br>
+            – <strong>Міжнародна (<code>P / M / m</code>):</strong> велика <strong><code>M</code></strong> (<em>Major</em>) позначає ширший, світліший інтервал; мала <strong><code>m</code></strong> (<em>minor</em>) на 1 півтон вужча (напр., <code>M3</code> проти <code>m3</code>). Тут велика чи мала літера вирішує все!<br>
+            – <strong>Німецька (<code>P / G / k</code>):</strong> велика <strong><code>G</code></strong> (<em>Groß</em> = великий) проти малої <strong><code>k</code></strong> (<em>klein</em> = малий, напр., <code>G3</code> проти <code>k3</code>).</li>
+          <li><strong>4. Тритон (<code>TT</code>):</strong> Ділить октаву точно навпіл на <strong>6 півтонів</strong> між <code>P4</code> та <code>P5</code> (збільшена кварта / зменшена квінта).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>Активні скорочення:</strong> Секунди: <code>${sym("m2")}</code> (1 пт) проти <code>${sym("M2")}</code> (2 пт) · Терції: <code>${sym("m3")}</code> (3 пт) проти <code>${sym("M3")}</code> (4 пт)</div>
+          <div><strong>Перемикач:</strong> У <strong>Налаштуваннях → Мова та нотація → Музична нотація → Назви інтервалів</strong> будь-коли перемикайся між <strong>Міжнародними (P / M / m)</strong> та <strong>Німецькими (P / G / k)</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  ur: function getIntervalNamingGuideHTML_UR() {
+  const sym = k => (typeof formatIntervalSymbol === "function" ? formatIntervalSymbol(k) : k);
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : false;
+  const activeSchemeLabel = useGerman ? "فعال: P / G / k" : "فعال: P / M / m";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">نام اور علامتیں</span>
+            <span class="k-ratio-chip">${activeSchemeLabel}</span>
+          </div>
+          <h4>انٹرول کی علامتیں کیسے کام کرتی ہیں (حرف + عدد)</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>ہر انٹرول مخفف دو حرفوں میں دو باتیں سمو دیتا ہے: <strong>عدد</strong> اسکیل کے حروف گنتا ہے، اور <strong>پہلا حرف</strong> سیمی ٹون کی درست قسم بتاتا ہے۔</p>
+        <ul class="k-physics-list">
+          <li><strong>1. عدد (<code>1</code>–<code>9</code>) اسکیل کے قدم گنتا ہے:</strong> <code>1</code> = یونی سن، <code>2</code> = سیکنڈ، <code>3</code> = تھرڈ، <code>4</code> = فورتھ، <code>5</code> = ففتھ، <code>6</code> = سکستھ، <code>7</code> = سیونتھ، <code>8</code> = آکٹیو تا <code>9</code> = نائنتھ۔</li>
+          <li><strong>2. پرفیکٹ انٹرولز (<code>P</code>):</strong> <code>P1</code>, <code>P4</code>, <code>P5</code> اور <code>P8</code> صرف ایک خالص شکل میں آتے ہیں — ان میں میجر/مائنر نہیں ہوتا۔</li>
+          <li><strong>3. میجر اور مائنر جوڑے (<code>2</code>, <code>3</code>, <code>6</code>, <code>7</code>, <code>9</code>):</strong><br>
+            – <strong>عالمی نظام (<code>P / M / m</code>):</strong> بڑا حرف <strong><code>M</code></strong> (<em>Major</em>) چوڑے/روشن سُر کے لیے اور چھوٹا <strong><code>m</code></strong> (<em>minor</em>) 1 سیمی ٹون کم کے لیے آتا ہے۔ چھوٹے بڑے حرف کا فرق اہم ہے!<br>
+            – <strong>جرمن نظام (<code>P / G / k</code>):</strong> بڑا <strong><code>G</code></strong> (<em>Groß</em>) بمقابلہ چھوٹا <strong><code>k</code></strong> (<em>klein</em>)۔</li>
+          <li><strong>4. ٹرائی ٹون (<code>TT</code>):</strong> عین <strong>6 سیمی ٹونز</strong> پر آکٹیو کو آدھا کاٹتا ہے۔</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>موجودہ علامتیں:</strong> سیکنڈز: <code>${sym("m2")}</code> (1 ST) بمقابلہ <code>${sym("M2")}</code> (2 ST) · تھرڈز: <code>${sym("m3")}</code> (3 ST) بمقابلہ <code>${sym("M3")}</code> (4 ST)</div>
+          <div><strong>تبدیلی:</strong> <strong>ایپ کی ترتیبات ← موسیقی کی تحریر ← انٹرول کے مخففات</strong> میں کسی بھی وقت بدلیں۔</div>
+        </div>
+      </div>
+    </details>
+  `;
+},
+  ar: function getIntervalNamingGuideHTML_AR() {
+  const useGerman = typeof state !== "undefined" ? state?.profile?.intervalNotation !== "intl" : true;
+  const schemeBadge = useGerman ? "النشط: P / G / k" : "النشط: P / M / m";
+  const m2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2";
+  const M2 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2";
+  const m3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3";
+  const M3 = typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3";
+  return `
+    <details class="knowledge-card k-accordion" id="intervalNamingGuideAccordion" open>
+      <summary class="k-accordion-summary">
+        <div class="k-accordion-head">
+          <div class="k-card-top-row">
+            <span class="k-card-tag tag-sage">الاختصارات والأسماء</span>
+            <span class="k-ratio-chip">${schemeBadge}</span>
+          </div>
+          <h4>كيف تقرأ الرموز المختصرة للمسافات (حرف + رقم)؟</h4>
+        </div>
+        <span class="k-accordion-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="k-accordion-body">
+        <p>يجمع كل رمز مسافة معلومتين في محرفين: يحدد <strong>الرقم</strong> عدد درجات السلم التي يغطيها، ويحدد <strong>الحرف</strong> العرض الدقيق بأنصاف الأبعاد.</p>
+        <ul class="k-physics-list">
+          <li><strong>1. الرقم (<code>1</code>–<code>9</code>) يعدّ أسماء النغمات:</strong> <code>1</code> = تطابق (النغمة نفسها)، <code>2</code> = ثانية، <code>3</code> = ثالثة، <code>4</code> = رابعة، <code>5</code> = خامسة، <code>6</code> = سادسة، <code>7</code> = سابعة، <code>8</code> = أوكتاف، و<code>9</code> = تاسعة.</li>
+          <li><strong>2. المسافات التامة (<code>P</code>):</strong> توجد <code>P1</code> و<code>P4</code> و<code>P5</code> و<code>P8</code> في صورة صافية واحدة فقط (<em>Perfect</em> / تامة): بلا تنويع كبير أو صغير.</li>
+          <li><strong>3. أزواج الكبير والصغير (<code>2</code>، <code>3</code>، <code>6</code>، <code>7</code>، <code>9</code>):</strong> تأتي هذه المسافات الخمس بلونين يختلفان بـ<strong>نصف بُعد واحد</strong>:<br>
+            – <strong>النظام الدولي (<code>P / M / m</code>):</strong> الحرف الكبير <strong><code>M</code></strong> (<em>Major</em> / كبير) للمسافة الأوسع والأكثر إشراقاً؛ والحرف الصغير <strong><code>m</code></strong> (<em>minor</em> / صغير) للمسافة الأضيق بنصف بُعد (مثل <code>M3</code> مقابل <code>m3</code>). حالة الحرف حاسمة هنا!<br>
+            – <strong>النظام الألماني (<code>P / G / k</code>):</strong> الحرف الكبير <strong><code>G</code></strong> (<em>Groß</em> = كبير) مقابل الحرف الصغير <strong><code>k</code></strong> (<em>klein</em> = صغير، مثل <code>G3</code> مقابل <code>k3</code>).</li>
+          <li><strong>4. الترايتون (<code>TT</code>):</strong> يشطر الأوكتاف تماماً من المنتصف عند <strong>6 أنصاف أبعاد</strong>، بين <code>P4</code> و<code>P5</code> مباشرة (رابعة زائدة / خامسة ناقصة).</li>
+        </ul>
+        <div class="k-meta-box">
+          <div><strong>الرموز النشطة:</strong> الثانيات: <code>${m2}</code> (1 نصف بُعد) مقابل <code>${M2}</code> (2 نصف بُعد) · الثالثات: <code>${m3}</code> (3 أنصاف) مقابل <code>${M3}</code> (4 أنصاف)</div>
+          <div><strong>التخصيص:</strong> بدّل في أي وقت بين <strong>الدولي (P / M / m)</strong> و<strong>الألماني (P / G / k)</strong> من <strong>الإعدادات → التدوين الموسيقي → تسمية المسافات</strong>.</div>
+        </div>
+      </div>
+    </details>
+  `;
+}
+});

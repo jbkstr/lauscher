@@ -1,0 +1,23 @@
+// Lauscher • Wissen – shared/article-order
+"use strict";
+
+registerShared("KNOWLEDGE_ARTICLE_ORDER", [
+  "art-why-ear-training",
+  "art-functional",
+  "art-review-mistakes",
+  "art-talking-about-music",
+  "art-song-tricks",
+  "art-mnemonics",
+  "art-musical-form",
+  "art-music-history",
+  "art-musical-genres",
+  "art-4chords",
+  "art-nashville-number-system",
+  "art-gravity",
+  "art-minor-plagal",
+  "art-modes-colors",
+  "art-physics-waves",
+  "art-temperament",
+  "art-frequency-words",
+  "art-world-music-cultures"
+]);

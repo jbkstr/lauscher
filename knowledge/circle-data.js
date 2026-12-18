@@ -1,0 +1,774 @@
+// Lauscher • Wissen – circle-data
+"use strict";
+
+registerCircle({
+  es: {
+    "C": {
+      "sig": "0 alteraciones",
+      "major": "Do mayor",
+      "minor": "La menor",
+      "enharmonic": "",
+      "acc": "Ningún sostenido ni bemol (solo las teclas blancas del piano)",
+      "trick": "Punto cero a las 12 del círculo: todas las notas naturales sirven de referencia.",
+      "vibe": "Abierta y neutra: ideal para empezar, para el coro y para la lectura."
+    },
+    "G": {
+      "sig": "1 sostenido (♯)",
+      "major": "Sol mayor",
+      "minor": "Mi menor",
+      "enharmonic": "",
+      "acc": "1♯: Fa♯ (sensible hacia Sol)",
+      "trick": "Último sostenido (Fa♯) + 1 semitono por encima = Sol mayor.",
+      "vibe": "Abierta y resonante en la guitarra acústica, las cuerdas y el folk/pop."
+    },
+    "D": {
+      "sig": "2 sostenidos (♯)",
+      "major": "Re mayor",
+      "minor": "Si menor",
+      "enharmonic": "",
+      "acc": "2♯: Fa♯, Do♯",
+      "trick": "Último sostenido = Do♯ → un semitono por encima = Re mayor.",
+      "vibe": "Tonalidad brillante para las cuerdas, el rock y la orquesta."
+    },
+    "A": {
+      "sig": "3 sostenidos (♯)",
+      "major": "La mayor",
+      "minor": "Fa♯ menor",
+      "enharmonic": "",
+      "acc": "3♯: Fa♯, Do♯, Sol♯",
+      "trick": "Último sostenido = Sol♯ → un semitono por encima = La mayor.",
+      "vibe": "Cálida y brillante en la guitarra, el violín y el canto."
+    },
+    "E": {
+      "sig": "4 sostenidos (♯)",
+      "major": "Mi mayor",
+      "minor": "Do♯ menor",
+      "enharmonic": "",
+      "acc": "4♯: Fa♯, Do♯, Sol♯, Re♯",
+      "trick": "Último sostenido = Re♯ → un semitono por encima = Mi mayor.",
+      "vibe": "El reino de la guitarra eléctrica, el blues y el rock clásico."
+    },
+    "B": {
+      "sig": "5 sostenidos (♯) / 7♭",
+      "major": "Si mayor",
+      "minor": "Sol♯ menor",
+      "enharmonic": "Enarmónica: Do♭ mayor (7♭) / La♭ menor",
+      "acc": "5♯: Fa♯, Do♯, Sol♯, Re♯, La♯",
+      "trick": "Último sostenido = La♯ → un semitono por encima = Si mayor.",
+      "vibe": "Cae con mucha naturalidad bajo los dedos en el piano (usa las 5 teclas negras)."
+    },
+    "F#": {
+      "sig": "6 sostenidos / 6 bemoles",
+      "major": "Fa♯ mayor",
+      "minor": "Re♯ / Mi♭ menor",
+      "enharmonic": "Puente enarmónico de las 6: Fa♯ mayor (6♯) suena exactamente como Sol♭ mayor (6♭: Sol♭–La♭–Si♭–Do♭–Re♭–Mi♭–Fa).",
+      "acc": "6♯: Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯  (o 6♭: Si♭, Mi♭, La♭, Re♭, Sol♭, Do♭)",
+      "trick": "Justo enfrente de Do mayor (¡polo del tritono!): a partir de aquí, los bemoles suelen leerse más fácilmente.",
+      "vibe": "Color rico y tornasolado, muy apreciado en el gospel, el R&B y el impresionismo."
+    },
+    "Db": {
+      "sig": "5 bemoles (♭) / 7♯",
+      "major": "Re♭ mayor",
+      "minor": "Si♭ menor",
+      "enharmonic": "Enarmónica: Do♯ mayor (7♯) / La♯ menor",
+      "acc": "5♭: Si♭, Mi♭, La♭, Re♭, Sol♭",
+      "trick": "El penúltimo bemol es Re♭ → ¡Re♭ mayor!",
+      "vibe": "Timbre aterciopelado y romántico, adorado por los pianistas de jazz y en las baladas."
+    },
+    "Ab": {
+      "sig": "4 bemoles (♭)",
+      "major": "La♭ mayor",
+      "minor": "Fa menor",
+      "enharmonic": "",
+      "acc": "4♭: Si♭, Mi♭, La♭, Re♭",
+      "trick": "Penúltimo bemol = La♭ → La♭ mayor.",
+      "vibe": "Suave y amplia: un gran clásico de los estándares de jazz, el soul y las armonías de viento."
+    },
+    "Eb": {
+      "sig": "3 bemoles (♭)",
+      "major": "Mi♭ mayor",
+      "minor": "Do menor",
+      "enharmonic": "",
+      "acc": "3♭: Si♭, Mi♭, La♭",
+      "trick": "Penúltimo bemol = Mi♭ → Mi♭ mayor.",
+      "vibe": "Tonalidad noble y heroica para los metales, el saxofón alto y la sinfonía."
+    },
+    "Bb": {
+      "sig": "2 bemoles (♭)",
+      "major": "Si♭ mayor",
+      "minor": "Sol menor",
+      "enharmonic": "",
+      "acc": "2♭: Si♭, Mi♭",
+      "trick": "Penúltimo bemol = Si♭ → Si♭ mayor.",
+      "vibe": "La tonalidad reina de la big band, la trompeta, el clarinete y el jazz moderno."
+    },
+    "F": {
+      "sig": "1 bemol (♭)",
+      "major": "Fa mayor",
+      "minor": "Re menor",
+      "enharmonic": "",
+      "acc": "1♭: Si♭ (el Si natural baja a Si♭)",
+      "trick": "La única que se recuerda directamente: un solo bemol en la armadura es siempre Fa mayor.",
+      "vibe": "Tonalidad cálida y pastoral, querida por los coros, las trompas y las baladas folk."
+    }
+  },
+  it: {
+    "C": {
+      "sig": "0 alterazioni",
+      "major": "Do maggiore",
+      "minor": "La minore",
+      "enharmonic": "",
+      "acc": "Nessun diesis né bemolle (solo i tasti bianchi del pianoforte)",
+      "trick": "Punto zero a ore 12 del circolo: tutte le note naturali fanno da riferimento.",
+      "vibe": "Aperta e neutra: ideale per iniziare, per il coro e per la lettura."
+    },
+    "G": {
+      "sig": "1 diesis (♯)",
+      "major": "Sol maggiore",
+      "minor": "Mi minore",
+      "enharmonic": "",
+      "acc": "1♯: Fa♯ (sensibile verso Sol)",
+      "trick": "Ultimo diesis (Fa♯) + 1 semitono sopra = Sol maggiore.",
+      "vibe": "Aperta e risonante sulla chitarra acustica, sugli archi e nel folk/pop."
+    },
+    "D": {
+      "sig": "2 diesis (♯)",
+      "major": "Re maggiore",
+      "minor": "Si minore",
+      "enharmonic": "",
+      "acc": "2♯: Fa♯, Do♯",
+      "trick": "Ultimo diesis = Do♯ → un semitono sopra = Re maggiore.",
+      "vibe": "Tonalità brillante per archi, rock e orchestra."
+    },
+    "A": {
+      "sig": "3 diesis (♯)",
+      "major": "La maggiore",
+      "minor": "Fa♯ minore",
+      "enharmonic": "",
+      "acc": "3♯: Fa♯, Do♯, Sol♯",
+      "trick": "Ultimo diesis = Sol♯ → un semitono sopra = La maggiore.",
+      "vibe": "Calda e luminosa su chitarra, violino e voce."
+    },
+    "E": {
+      "sig": "4 diesis (♯)",
+      "major": "Mi maggiore",
+      "minor": "Do♯ minore",
+      "enharmonic": "",
+      "acc": "4♯: Fa♯, Do♯, Sol♯, Re♯",
+      "trick": "Ultimo diesis = Re♯ → un semitono sopra = Mi maggiore.",
+      "vibe": "Il regno della chitarra elettrica, del blues e del rock classico."
+    },
+    "B": {
+      "sig": "5 diesis (♯) / 7♭",
+      "major": "Si maggiore",
+      "minor": "Sol♯ minore",
+      "enharmonic": "Enarmonica: Do♭ maggiore (7♭) / La♭ minore",
+      "acc": "5♯: Fa♯, Do♯, Sol♯, Re♯, La♯",
+      "trick": "Ultimo diesis = La♯ → un semitono sopra = Si maggiore.",
+      "vibe": "Cade con grande naturalezza sotto le dita al pianoforte (usa tutti i 5 tasti neri)."
+    },
+    "F#": {
+      "sig": "6 diesis / 6 bemolli",
+      "major": "Fa♯ maggiore",
+      "minor": "Re♯ / Mi♭ minore",
+      "enharmonic": "Ponte enarmonico a ore 6: Fa♯ maggiore (6♯) suona esattamente come Sol♭ maggiore (6♭: Sol♭–La♭–Si♭–Do♭–Re♭–Mi♭–Fa).",
+      "acc": "6♯: Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯  (o 6♭: Si♭, Mi♭, La♭, Re♭, Sol♭, Do♭)",
+      "trick": "Esattamente di fronte a Do maggiore (polo del tritono!): da qui in poi i bemolli sono spesso più comodi da leggere.",
+      "vibe": "Colore ricco e cangiante, molto apprezzato nel gospel, nell’R&B e nell’impressionismo."
+    },
+    "Db": {
+      "sig": "5 bemolli (♭) / 7♯",
+      "major": "Re♭ maggiore",
+      "minor": "Si♭ minore",
+      "enharmonic": "Enarmonica: Do♯ maggiore (7♯) / La♯ minore",
+      "acc": "5♭: Si♭, Mi♭, La♭, Re♭, Sol♭",
+      "trick": "Il penultimo bemolle è Re♭ → Re♭ maggiore!",
+      "vibe": "Timbro vellutato e romantico, adorato dai pianisti jazz e nelle ballad."
+    },
+    "Ab": {
+      "sig": "4 bemolli (♭)",
+      "major": "La♭ maggiore",
+      "minor": "Fa minore",
+      "enharmonic": "",
+      "acc": "4♭: Si♭, Mi♭, La♭, Re♭",
+      "trick": "Penultimo bemolle = La♭ → La♭ maggiore.",
+      "vibe": "Morbida e ampia: un grande classico degli standard jazz, del soul e delle armonie per fiati."
+    },
+    "Eb": {
+      "sig": "3 bemolli (♭)",
+      "major": "Mi♭ maggiore",
+      "minor": "Do minore",
+      "enharmonic": "",
+      "acc": "3♭: Si♭, Mi♭, La♭",
+      "trick": "Penultimo bemolle = Mi♭ → Mi♭ maggiore.",
+      "vibe": "Tonalità nobile ed eroica per gli ottoni, il sax contralto e la sinfonia."
+    },
+    "Bb": {
+      "sig": "2 bemolli (♭)",
+      "major": "Si♭ maggiore",
+      "minor": "Sol minore",
+      "enharmonic": "",
+      "acc": "2♭: Si♭, Mi♭",
+      "trick": "Penultimo bemolle = Si♭ → Si♭ maggiore.",
+      "vibe": "La tonalità regina di big band, tromba, clarinetto e jazz moderno."
+    },
+    "F": {
+      "sig": "1 bemolle (♭)",
+      "major": "Fa maggiore",
+      "minor": "Re minore",
+      "enharmonic": "",
+      "acc": "1♭: Si♭ (il Si naturale scende a Si♭)",
+      "trick": "L’unica da ricordare direttamente: un solo bemolle in chiave è sempre Fa maggiore.",
+      "vibe": "Tonalità calda e pastorale, amata da cori, corni e ballate folk."
+    }
+  },
+  pl: {
+    "C": {
+      "sig": "0 znaków",
+      "major": "C-dur",
+      "minor": "a-moll",
+      "enharmonic": "",
+      "acc": "Brak krzyżyków i bemoli (tylko białe klawisze fortepianu)",
+      "trick": "Punkt zerowy na godzinie 12 na tarczy: czyste dźwięki naturalne bez znaków służą za punkt odniesienia dla reszty koła.",
+      "vibe": "Otwarta, neutralna tonacja — idealna na start, do chóru i czytania a vista."
+    },
+    "G": {
+      "sig": "1 krzyżyk (♯)",
+      "major": "G-dur",
+      "minor": "e-moll",
+      "enharmonic": "",
+      "acc": "1♯: Fis (dźwięk prowadzący do G)",
+      "trick": "Ostatni krzyżyk (Fis) + półton w górę = G-dur.",
+      "vibe": "Jasna i dźwięczna na gitarze akustycznej, smyczkach oraz w folku i popie."
+    },
+    "D": {
+      "sig": "2 krzyżyki (♯)",
+      "major": "D-dur",
+      "minor": "h-moll",
+      "enharmonic": "",
+      "acc": "2♯: Fis, Cis",
+      "trick": "Ostatni krzyżyk = Cis → półton w górę = D-dur.",
+      "vibe": "Promienna, uroczysta tonacja smyczków orkiestrowych i rocka."
+    },
+    "A": {
+      "sig": "3 krzyżyki (♯)",
+      "major": "A-dur",
+      "minor": "fis-moll",
+      "enharmonic": "",
+      "acc": "3♯: Fis, Cis, Gis",
+      "trick": "Ostatni krzyżyk = Gis → półton w górę = A-dur.",
+      "vibe": "Otwarta, ciepła i świetlista na gitarze, skrzypcach i w wokalu."
+    },
+    "E": {
+      "sig": "4 krzyżyki (♯)",
+      "major": "E-dur",
+      "minor": "cis-moll",
+      "enharmonic": "",
+      "acc": "4♯: Fis, Cis, Gis, Dis",
+      "trick": "Ostatni krzyżyk = Dis → półton w górę = E-dur.",
+      "vibe": "Naturalne środowisko gitary elektrycznej, bluesa i klasycznego rocka."
+    },
+    "B": {
+      "sig": "5 krzyżyków (♯) / 7♭",
+      "major": "H-dur",
+      "minor": "gis-moll",
+      "enharmonic": "Enharmonicznie: Ces-dur (7♭) / as-moll",
+      "acc": "5♯: Fis, Cis, Gis, Dis, Ais",
+      "trick": "Ostatni krzyżyk = Ais → półton w górę = H-dur.",
+      "vibe": "Zadziwiająco wygodnie leży pod dłonią na fortepianie dzięki wykorzystaniu wszystkich 5 czarnych klawiszy."
+    },
+    "F#": {
+      "sig": "6 krzyżyków / 6 bemoli",
+      "major": "Fis-dur",
+      "minor": "dis / es-moll",
+      "enharmonic": "Most enharmoniczny na godzinie 6: Fis-dur (6♯) brzmi dokładnie tak samo jak Ges-dur (6♭: Ges–As–B–Ces–Des–Es–F).",
+      "acc": "6♯: Fis, Cis, Gis, Dis, Ais, Eis  (lub 6♭: B, Es, As, Des, Ges, Ces)",
+      "trick": "Naprzeciwko C-dur (biegun trytonu!): dalej wygodniej zazwyczaj czytać w zapisie bemolowym.",
+      "vibe": "Lśniąca, bogata barwa — uwielbiana w gospel, R&B i impresjonizmie."
+    },
+    "Db": {
+      "sig": "5 bemoli (♭) / 7♯",
+      "major": "Des-dur",
+      "minor": "b-moll",
+      "enharmonic": "Enharmonicznie: Cis-dur (7♯) / ais-moll",
+      "acc": "5♭: B, Es, As, Des, Ges",
+      "trick": "Przedostatni bemol to Des → a więc to Des-dur!",
+      "vibe": "Aksamitne, romantyczne brzmienie dla pianistów jazzowych i ballad soulowych."
+    },
+    "Ab": {
+      "sig": "4 bemole (♭)",
+      "major": "As-dur",
+      "minor": "f-moll",
+      "enharmonic": "",
+      "acc": "4♭: B, Es, As, Des",
+      "trick": "Przedostatni bemol = As → As-dur.",
+      "vibe": "Miękka i głęboka — klasyk standardów jazzowych, soulu i sekcji dętych."
+    },
+    "Eb": {
+      "sig": "3 bemole (♭)",
+      "major": "Es-dur",
+      "minor": "c-moll",
+      "enharmonic": "",
+      "acc": "3♭: B, Es, As",
+      "trick": "Przedostatni bemol = Es → Es-dur.",
+      "vibe": "Szlachetna i heroiczna tonacja dla blachy, saksofonu altowego i symfonii."
+    },
+    "Bb": {
+      "sig": "2 bemole (♭)",
+      "major": "B-dur",
+      "minor": "g-moll",
+      "enharmonic": "",
+      "acc": "2♭: B, Es",
+      "trick": "Przedostatni bemol = B → B-dur.",
+      "vibe": "Główna tonacja big-bandów, trąbek, klarnetów i modern jazzu."
+    },
+    "F": {
+      "sig": "1 bemol (♭)",
+      "major": "F-dur",
+      "minor": "d-moll",
+      "enharmonic": "",
+      "acc": "1♭: B (czyste H obniżone do B)",
+      "trick": "Jedyna tonacja bemolowa do zapamiętania osobno: jeden bemol przy kluczu to zawsze F-dur.",
+      "vibe": "Ciepła, pastoralna barwa kochana przez chóry, waltornie i ballady folkowe."
+    }
+  },
+  tr: {
+    "C": {
+      "sig": "0 değiştirici",
+      "major": "Do majör",
+      "minor": "La minör",
+      "enharmonic": "",
+      "acc": "Diyez veya bemol yok (yalnızca piyanonun beyaz tuşları)",
+      "trick": "Çemberin saat 12 sıfır noktası: tüm doğal notalar referans oluşturur.",
+      "vibe": "Açık ve nötr: başlangıç, koro ve nota okuma için ideal."
+    },
+    "G": {
+      "sig": "1 diyez (♯)",
+      "major": "Sol majör",
+      "minor": "Mi minör",
+      "enharmonic": "",
+      "acc": "1♯: Fa♯ (Sol'e giden yeden ses)",
+      "trick": "Son diyez (Fa♯) + 1 yarım ton yukarı = Sol majör.",
+      "vibe": "Akustik gitar, yaylılar ve folk/pop'ta açık ve tınlayıcı."
+    },
+    "D": {
+      "sig": "2 diyez (♯)",
+      "major": "Re majör",
+      "minor": "Si minör",
+      "enharmonic": "",
+      "acc": "2♯: Fa♯, Do♯",
+      "trick": "Son diyez = Do♯ → bir yarım ton üstü = Re majör.",
+      "vibe": "Yaylılar, rock ve orkestra için parlak bir tonalite."
+    },
+    "A": {
+      "sig": "3 diyez (♯)",
+      "major": "La majör",
+      "minor": "Fa♯ minör",
+      "enharmonic": "",
+      "acc": "3♯: Fa♯, Do♯, Sol♯",
+      "trick": "Son diyez = Sol♯ → bir yarım ton üstü = La majör.",
+      "vibe": "Gitar, keman ve vokalde sıcak ve ışıltılı."
+    },
+    "E": {
+      "sig": "4 diyez (♯)",
+      "major": "Mi majör",
+      "minor": "Do♯ minör",
+      "enharmonic": "",
+      "acc": "4♯: Fa♯, Do♯, Sol♯, Re♯",
+      "trick": "Son diyez = Re♯ → bir yarım ton üstü = Mi majör.",
+      "vibe": "Elektro gitar, blues ve klasik rock'ın krallığı."
+    },
+    "B": {
+      "sig": "5 diyez (♯) / 7♭",
+      "major": "Si majör",
+      "minor": "Sol♯ minör",
+      "enharmonic": "Anarmonik: Do♭ majör (7♭) / La♭ minör",
+      "acc": "5♯: Fa♯, Do♯, Sol♯, Re♯, La♯",
+      "trick": "Son diyez = La♯ → bir yarım ton üstü = Si majör.",
+      "vibe": "Piyanoda parmakların altına son derece doğal oturur (5 siyah tuşun tümünü kullanır)."
+    },
+    "F#": {
+      "sig": "6 diyez / 6 bemol",
+      "major": "Fa♯ majör",
+      "minor": "Re♯ / Mi♭ minör",
+      "enharmonic": "Saat 6 anarmonik köprüsü: Fa♯ majör (6♯) birebir Sol♭ majör (6♭: Sol♭–La♭–Si♭–Do♭–Re♭–Mi♭–Fa) ile aynı tınlar.",
+      "acc": "6♯: Fa♯, Do♯, Sol♯, Re♯, La♯, Mi♯  (veya 6♭: Si♭, Mi♭, La♭, Re♭, Sol♭, Do♭)",
+      "trick": "Do majörün tam karşısında (triton kutbu!): buradan sonra bemolleri okumak çoğu zaman daha rahattır.",
+      "vibe": "Gospel, R&B ve izlenimci müzikte çok sevilen zengin ve parıltılı renk."
+    },
+    "Db": {
+      "sig": "5 bemol (♭) / 7♯",
+      "major": "Re♭ majör",
+      "minor": "Si♭ minör",
+      "enharmonic": "Anarmonik: Do♯ majör (7♯) / La♯ minör",
+      "acc": "5♭: Si♭, Mi♭, La♭, Re♭, Sol♭",
+      "trick": "Sondan bir önceki bemol Re♭ → Re♭ majör!",
+      "vibe": "Caz piyanistlerinin ve baladların bayıldığı kadifemsi, romantik tını."
+    },
+    "Ab": {
+      "sig": "4 bemol (♭)",
+      "major": "La♭ majör",
+      "minor": "Fa minör",
+      "enharmonic": "",
+      "acc": "4♭: Si♭, Mi♭, La♭, Re♭",
+      "trick": "Sondan bir önceki bemol = La♭ → La♭ majör.",
+      "vibe": "Yumuşak ve geniş: caz standartlarının, soul'un ve üflemeli armonilerinin klasiği."
+    },
+    "Eb": {
+      "sig": "3 bemol (♭)",
+      "major": "Mi♭ majör",
+      "minor": "Do minör",
+      "enharmonic": "",
+      "acc": "3♭: Si♭, Mi♭, La♭",
+      "trick": "Sondan bir önceki bemol = Mi♭ → Mi♭ majör.",
+      "vibe": "Bakır üflemeliler, alto saksafon ve senfoni için asil, kahramanca ton."
+    },
+    "Bb": {
+      "sig": "2 bemol (♭)",
+      "major": "Si♭ majör",
+      "minor": "Sol minör",
+      "enharmonic": "",
+      "acc": "2♭: Si♭, Mi♭",
+      "trick": "Sondan bir önceki bemol = Si♭ → Si♭ majör.",
+      "vibe": "Big band, trompet, klarnet ve modern cazın kraliçe tonu."
+    },
+    "F": {
+      "sig": "1 bemol (♭)",
+      "major": "Fa majör",
+      "minor": "Re minör",
+      "enharmonic": "",
+      "acc": "1♭: Si♭ (natürel Si, Si♭'e iner)",
+      "trick": "Doğrudan akılda tutulacak tek ton: donanımda tek bemol her zaman Fa majördür.",
+      "vibe": "Korolar, kornolar ve folk baladlarınca sevilen sıcak, pastoral tonalite."
+    }
+  },
+  uk: {
+    "C": {
+      "sig": "0 знаків",
+      "major": "До мажор",
+      "minor": "Ля мінор",
+      "enharmonic": "",
+      "acc": "Жодного дієза чи бемоля (тільки білі клавіші фортепіано)",
+      "trick": "Нульова точка на 12-й годині кола: чисті натуральні ноти без знаків альтерації слугують орієнтиром для всіх інших.",
+      "vibe": "Відкрита, нейтральна тональність — ідеальна для старту, хору й читки з листа."
+    },
+    "G": {
+      "sig": "1 дієз (♯)",
+      "major": "Соль мажор",
+      "minor": "Мі мінор",
+      "enharmonic": "",
+      "acc": "1♯: Фа♯ (ввідний тон до Соль)",
+      "trick": "Останній дієз (Фа♯) + півтон угору = Соль мажор (G).",
+      "vibe": "Світла й дзвінка на акустичній гітарі, смичкових та в фолку й попі."
+    },
+    "D": {
+      "sig": "2 дієзи (♯)",
+      "major": "Ре мажор",
+      "minor": "Сі мінор",
+      "enharmonic": "",
+      "acc": "2♯: Фа♯, До♯",
+      "trick": "Останній дієз = До♯ → півтон угору = Ре мажор (D).",
+      "vibe": "Сяюча, врочиста тональність для оркестрових струнних і року."
+    },
+    "A": {
+      "sig": "3 дієзи (♯)",
+      "major": "Ля мажор",
+      "minor": "Фа♯ мінор",
+      "enharmonic": "",
+      "acc": "3♯: Фа♯, До♯, Соль♯",
+      "trick": "Останній дієз = Соль♯ → півтон угору = Ля мажор (A).",
+      "vibe": "Відкрита, тепла й сяюча на гітарі, скрипці й у вокалі."
+    },
+    "E": {
+      "sig": "4 дієзи (♯)",
+      "major": "Мі мажор",
+      "minor": "До♯ мінор",
+      "enharmonic": "",
+      "acc": "4♯: Фа♯, До♯, Соль♯, Ре♯",
+      "trick": "Останній дієз = Ре♯ → півтон угору = Мі мажор (E).",
+      "vibe": "Рідна стихія електрогітари, блюзу й класичного року."
+    },
+    "B": {
+      "sig": "5 дієзів (♯) / 7♭",
+      "major": "Сі мажор",
+      "minor": "Соль♯ мінор",
+      "enharmonic": "Енгармонічно: До♭ мажор (7♭) / Ля♭ мінор",
+      "acc": "5♯: Фа♯, До♯, Соль♯, Ре♯, Ля♯",
+      "trick": "Останній дієз = Ля♯ → півтон угору = Сі мажор (B).",
+      "vibe": "Природно й зручно лягає під пальці на роялі завдяки всім 5 чорним клавішам."
+    },
+    "F#": {
+      "sig": "6 дієзів / 6 бемолів",
+      "major": "Фа♯ мажор",
+      "minor": "Ре♯ / Мі♭ мінор",
+      "enharmonic": "Енгармонічний міст на 6-й годині: Фа♯ мажор (6♯) звучить абсолютно так само, як Соль♭ мажор (6♭: Соль♭–Ля♭–Сі♭–До♭–Ре♭–Мі♭–Фа).",
+      "acc": "6♯: Фа♯, До♯, Соль♯, Ре♯, Ля♯, Мі♯  (або 6♭: Сі♭, Мі♭, Ля♭, Ре♭, Соль♭, До♭)",
+      "trick": "Рівно навпроти До мажору (тритоновий полюс!): далі зазвичай зручніше читати бемольний запис.",
+      "vibe": "Переливчастий, розкішний тембр — улюблений у госпелі, R&B та імпресіонізмі."
+    },
+    "Db": {
+      "sig": "5 бемолів (♭) / 7♯",
+      "major": "Ре♭ мажор",
+      "minor": "Сі♭ мінор",
+      "enharmonic": "Енгармонічно: До♯ мажор (7♯) / Ля♯ мінор",
+      "acc": "5♭: Сі♭, Мі♭, Ля♭, Ре♭, Соль♭",
+      "trick": "Передостанній бемоль — Ре♭ → отже, це Ре♭ мажор (Db)!",
+      "vibe": "Оксамитове, романтичне звучання для джазових піаністів і соул-балад."
+    },
+    "Ab": {
+      "sig": "4 бемолі (♭)",
+      "major": "Ля♭ мажор",
+      "minor": "Фа мінор",
+      "enharmonic": "",
+      "acc": "4♭: Сі♭, Мі♭, Ля♭, Ре♭",
+      "trick": "Передостанній бемоль = Ля♭ → Ля♭ мажор (Ab).",
+      "vibe": "М’яка й глибока — класика джазових стандартів, соулу та духових бендів."
+    },
+    "Eb": {
+      "sig": "3 бемолі (♭)",
+      "major": "Мі♭ мажор",
+      "minor": "До мінор",
+      "enharmonic": "",
+      "acc": "3♭: Сі♭, Мі♭, Ля♭",
+      "trick": "Передостанній бемоль = Мі♭ → Мі♭ мажор (Eb).",
+      "vibe": "Шляхетна й героїчна тональність для мідних духових, альт-саксофона та симфоній."
+    },
+    "Bb": {
+      "sig": "2 бемолі (♭)",
+      "major": "Сі♭ мажор",
+      "minor": "Соль мінор",
+      "enharmonic": "",
+      "acc": "2♭: Сі♭, Мі♭",
+      "trick": "Передостанній бемоль = Сі♭ → Сі♭ мажор (Bb).",
+      "vibe": "Головна тональність біг-бендів, труб, кларнетів і модерн-джазу."
+    },
+    "F": {
+      "sig": "1 бемоль (♭)",
+      "major": "Фа мажор",
+      "minor": "Ре мінор",
+      "enharmonic": "",
+      "acc": "1♭: Сі♭ (чиста Сі знижується до Сі♭)",
+      "trick": "Єдина тональність, яку варто запам’ятати окремо: один бемоль при ключі завжди дає Фа мажор (F).",
+      "vibe": "Тепла, пасторальна барва, яку обожнюють хори, валторни й фолк-балади."
+    }
+  },
+  ur: {
+    "C": {
+      "sig": "0 علامتیں",
+      "major": "C میجر",
+      "minor": "A مائنر",
+      "enharmonic": "",
+      "acc": "کوئی شارپ یا فلیٹ نہیں (صرف پیانو کی سفید کنجیاں)",
+      "trick": "گھڑی کے 12 بجے صفر نقطہ: خالص سفید سُر پورے دائرے کا حوالہ بنتے ہیں۔",
+      "vibe": "کھلی، غیر جانبدار کلید — آغاز، کورس اور اسٹاف ریڈنگ کے لیے بہترین۔"
+    },
+    "G": {
+      "sig": "1 شارپ (♯)",
+      "major": "G میجر",
+      "minor": "E مائنر",
+      "enharmonic": "",
+      "acc": "1♯: F♯ (G تک لیڈنگ ٹون)",
+      "trick": "آخری شارپ (F♯) + 1 سیمی ٹون اوپر = G میجر۔",
+      "vibe": "روشن اور کھلی کلید — ایکوسٹک گٹار، اسٹرنگز، لوک اور پاپ میں مقبول۔"
+    },
+    "D": {
+      "sig": "2 شارپس (♯)",
+      "major": "D میجر",
+      "minor": "B مائنر",
+      "enharmonic": "",
+      "acc": "2♯: F♯, C♯",
+      "trick": "آخری شارپ = C♯ ← اوپر سیمی ٹون = D میجر۔",
+      "vibe": "چمکدار اور پروقار — آرکسٹرا اسٹرنگز اور راک میں شاندار۔"
+    },
+    "A": {
+      "sig": "3 شارپس (♯)",
+      "major": "A میجر",
+      "minor": "F♯ مائنر",
+      "enharmonic": "",
+      "acc": "3♯: F♯, C♯, G♯",
+      "trick": "آخری شارپ = G♯ ← اوپر سیمی ٹون = A میجر۔",
+      "vibe": "گرم اور کشادہ — گٹار، وائلن اور گلوکاری کے لیے سہل۔"
+    },
+    "E": {
+      "sig": "4 شارپس (♯)",
+      "major": "E میجر",
+      "minor": "C♯ مائنر",
+      "enharmonic": "",
+      "acc": "4♯: F♯, C♯, G♯, D♯",
+      "trick": "آخری شارپ = D♯ ← اوپر سیمی ٹون = E میجر۔",
+      "vibe": "الیکٹرک گٹار، بلوز اور کلاسک راک کی فطری دنیا۔"
+    },
+    "B": {
+      "sig": "5 شارپس (♯) / 7♭",
+      "major": "B میجر",
+      "minor": "G♯ مائنر",
+      "enharmonic": "این ہارمونک: C♭ میجر (7♭) / A♭ مائنر",
+      "acc": "5♯: F♯, C♯, G♯, D♯, A♯",
+      "trick": "آخری شارپ = A♯ ← اوپر سیمی ٹون = B میجر۔",
+      "vibe": "پانچوں کالی کنجیوں کے فطری ملاپ سے پیانو پر حیرت انگیز آرام دہ۔"
+    },
+    "F#": {
+      "sig": "6 شارپس / 6 فلیٹس",
+      "major": "F♯ میجر",
+      "minor": "D♯ / E♭ مائنر",
+      "enharmonic": "6 بجے این ہارمونک پل: F♯ میجر (6♯) عین G♭ میجر (6♭) کی آواز رکھتا ہے۔",
+      "acc": "6♯: F♯, C♯, G♯, D♯, A♯, E♯ (یا 6♭: B♭, E♭, A♭, D♭, G♭, C♭)",
+      "trick": "C میجر کے عین مقابل (ٹرائی ٹون قطب!): یہاں سے آگے فلیٹ تحریر عموماً آسان رہتی ہے۔",
+      "vibe": "جھلملاتی اور زرخیز رنگت — گاسپل، آر اینڈ بی اور جدید موسیقی کی محبوب۔"
+    },
+    "Db": {
+      "sig": "5 فلیٹس (♭) / 7♯",
+      "major": "D♭ میجر",
+      "minor": "B♭ مائنر",
+      "enharmonic": "این ہارمونک: C♯ میجر (7♯) / A♯ مائنر",
+      "acc": "5♭: B♭, E♭, A♭, D♭, G♭",
+      "trick": "آخری سے پہلا فلیٹ D♭ ہے ← لہٰذا D♭ میجر!",
+      "vibe": "مخملی اور رومانوی — جاز پیانو اور سول بیلڈز کے لیے لاجواب۔"
+    },
+    "Ab": {
+      "sig": "4 فلیٹس (♭)",
+      "major": "A♭ میجر",
+      "minor": "F مائنر",
+      "enharmonic": "",
+      "acc": "4♭: B♭, E♭, A♭, D♭",
+      "trick": "آخری سے پہلا فلیٹ = A♭ ← A♭ میجر۔",
+      "vibe": "نرم اور گہری — جاز اسٹینڈرڈز، سول اور ہارن سیکشن کی کلاسک کلید۔"
+    },
+    "Eb": {
+      "sig": "3 فلیٹس (♭)",
+      "major": "E♭ میجر",
+      "minor": "C مائنر",
+      "enharmonic": "",
+      "acc": "3♭: B♭, E♭, A♭",
+      "trick": "آخری سے پہلا فلیٹ = E♭ ← E♭ میجر۔",
+      "vibe": "پروقار اور بہادرانہ — براس، آلٹو سیکس اور سمفنیز کے لیے۔"
+    },
+    "Bb": {
+      "sig": "2 فلیٹس (♭)",
+      "major": "B♭ میجر",
+      "minor": "G مائنر",
+      "enharmonic": "",
+      "acc": "2♭: B♭, E♭",
+      "trick": "آخری سے پہلا فلیٹ = B♭ ← B♭ میجر۔",
+      "vibe": "بگ بینڈز، ٹرمپٹ، کلارنیٹ اور جدید جاز کی بنیادی کلید۔"
+    },
+    "F": {
+      "sig": "1 فلیٹ (♭)",
+      "major": "F میجر",
+      "minor": "D مائنر",
+      "enharmonic": "",
+      "acc": "1♭: B♭ (خالص B کو آدھا قدم نیچے کر کے B♭)",
+      "trick": "اکیلی یاد رکھنے والی فلیٹ کلید: کلیف پر ایک فلیٹ ہمیشہ F میجر ہوتا ہے۔",
+      "vibe": "گرم اور دیہاتی رنگت جسے کورس، ہارن اور لوک گلوکار پسند کرتے ہیں۔"
+    }
+  },
+  ar: {
+    "C": {
+      "sig": "0 علامات تحويل",
+      "major": "C كبير",
+      "minor": "A صغير",
+      "enharmonic": "",
+      "acc": "بلا دييز أو بيمول (المفاتيح البيضاء للبيانو فقط)",
+      "trick": "نقطة الصفر عند الساعة 12 في الدائرة: جميع النغمات الطبيعية تمثل المرجع.",
+      "vibe": "مفتوح ومحايد: مثالي للبداية والكورال وقراءة النوتة."
+    },
+    "G": {
+      "sig": "1 دييز (♯)",
+      "major": "G كبير",
+      "minor": "E صغير",
+      "enharmonic": "",
+      "acc": "1♯: F♯ (النغمة الحساسة نحو G)",
+      "trick": "آخر دييز (F♯) + نصف بُعد للأعلى = G كبير.",
+      "vibe": "مفتوح ورنان على الجيتار الأكوستيك والوتريات وفي الفولك والبوب."
+    },
+    "D": {
+      "sig": "2 دييز (♯)",
+      "major": "D كبير",
+      "minor": "B صغير",
+      "enharmonic": "",
+      "acc": "2♯: F♯, C♯",
+      "trick": "آخر دييز = C♯ ← نصف بُعد للأعلى = D كبير.",
+      "vibe": "مقام مشرق للوتريات والروك والأوركسترا."
+    },
+    "A": {
+      "sig": "3 دييز (♯)",
+      "major": "A كبير",
+      "minor": "F♯ صغير",
+      "enharmonic": "",
+      "acc": "3♯: F♯, C♯, G♯",
+      "trick": "آخر دييز = G♯ ← نصف بُعد للأعلى = A كبير.",
+      "vibe": "دافئ ومشرق على الجيتار والكمان وفي الغناء."
+    },
+    "E": {
+      "sig": "4 دييز (♯)",
+      "major": "E كبير",
+      "minor": "C♯ صغير",
+      "enharmonic": "",
+      "acc": "4♯: F♯, C♯, G♯, D♯",
+      "trick": "آخر دييز = D♯ ← نصف بُعد للأعلى = E كبير.",
+      "vibe": "مملكة الجيتار الكهربائي والبلوز والروك الكلاسيكي."
+    },
+    "B": {
+      "sig": "5 دييز (♯) / 7♭",
+      "major": "B كبير",
+      "minor": "G♯ صغير",
+      "enharmonic": "ترادف إنهارموني: Cb كبير (7♭) / Ab صغير",
+      "acc": "5♯: F♯, C♯, G♯, D♯, A♯",
+      "trick": "آخر دييز = A♯ ← نصف بُعد للأعلى = B كبير.",
+      "vibe": "يستقر تحت الأصابع على البيانو بسلاسة مدهشة (يستخدم المفاتيح السوداء الخمسة كلها)."
+    },
+    "F#": {
+      "sig": "6 دييز / 6 بيمول",
+      "major": "F♯ كبير",
+      "minor": "D♯ / Eb صغير",
+      "enharmonic": "الجسر الإنهارموني عند الساعة 6: يطابق F♯ كبير (6♯) تماماً Gb كبير (6♭: Gb–Ab–Bb–Cb–Db–Eb–F).",
+      "acc": "6♯: F♯, C♯, G♯, D♯, A♯, E♯  (أو 6♭: Bb, Eb, Ab, Db, Gb, Cb)",
+      "trick": "مقابل C كبير تماماً (قطب الترايتون!): بعد هذه النقطة غالباً ما تكون قراءة البيمولات أريح.",
+      "vibe": "لون غني ومتألق محبوب جداً في الغوسبل والـ R&B والموسيقى الانطباعية."
+    },
+    "Db": {
+      "sig": "5 بيمول (♭) / 7♯",
+      "major": "Db كبير",
+      "minor": "Bb صغير",
+      "enharmonic": "ترادف إنهارموني: C♯ كبير (7♯) / A♯ صغير",
+      "acc": "5♭: Bb, Eb, Ab, Db, Gb",
+      "trick": "البيمول قبل الأخير هو Db ← Db كبير!",
+      "vibe": "طابع مخملي رومانسي يعشقه عازفو بيانو الجاز والبالادات."
+    },
+    "Ab": {
+      "sig": "4 بيمول (♭)",
+      "major": "Ab كبير",
+      "minor": "F صغير",
+      "enharmonic": "",
+      "acc": "4♭: Bb, Eb, Ab, Db",
+      "trick": "البيمول قبل الأخير = Ab ← Ab كبير.",
+      "vibe": "ناعم وواسع: كلاسيكي في معايير الجاز والسول وفرق النفخ."
+    },
+    "Eb": {
+      "sig": "3 بيمول (♭)",
+      "major": "Eb كبير",
+      "minor": "C صغير",
+      "enharmonic": "",
+      "acc": "3♭: Bb, Eb, Ab",
+      "trick": "البيمول قبل الأخير = Eb ← Eb كبير.",
+      "vibe": "مقام نبيل وبطولي للنحاسيات والألتو ساكسفون والسيمفونية."
+    },
+    "Bb": {
+      "sig": "2 بيمول (♭)",
+      "major": "Bb كبير",
+      "minor": "G صغير",
+      "enharmonic": "",
+      "acc": "2♭: Bb, Eb",
+      "trick": "البيمول قبل الأخير = Bb ← Bb كبير.",
+      "vibe": "المقام الملكي للبيغ باند والترومبيت والكلارينيت والجاز الحديث."
+    },
+    "F": {
+      "sig": "1 بيمول (♭)",
+      "major": "F كبير",
+      "minor": "D صغير",
+      "enharmonic": "",
+      "acc": "1♭: Bb (خفض B الطبيعية إلى Bb)",
+      "trick": "المقام الوحيد الذي يُحفظ مباشرة: بيمول واحد في الدليل يعني دائماً F كبير.",
+      "vibe": "مقام دافئ وريفي تحبه الكورالات والهورن وبالادات الفولك."
+    }
+  }}, "circleData");

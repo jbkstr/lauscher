@@ -1,0 +1,355 @@
+// Lauscher • Wissen – articles/08-minor-plagal
+"use strict";
+
+registerArticle({
+  id: "art-minor-plagal",
+  icon: variants({de: articleIcon("minor-chord"), default: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z\"/></svg>"}),
+  badgeClass: "badge-lilac",
+  title: text({
+    "de": "Der Gänsehaut-Trick: Moll-Subdominante (iv → I)",
+    "en": "The Goosebump Move: Minor iv → I",
+    "fr": "L’effet frisson : Sous-dominante mineure iv → I",
+    "es": "El efecto escalofrío: subdominante menor iv → I",
+    "it": "L’effetto brivido: sottodominante minore iv → I",
+    "pl": "Chwyt na gęsią skórkę: molowe iv → I",
+    "tr": "Tüyleri diken diken eden etki: minör subdominant iv → I",
+    "uk": "Хід до мурашок: мінорна iv → I",
+    "ur": "رونگٹے کھڑے کرنے والی چال: مائنر iv → I",
+    "ar": "حركة القشعريرة: الصغير iv → I"
+  }),
+  subtitle: text({
+    "de": "Von den Beatles bis Radiohead & Disney: Wenn Dur kurz wehmütig wird",
+    "en": "From The Beatles to Radiohead & Disney: major harmony turns bittersweet",
+    "fr": "Des Beatles à Radiohead & Disney : quand le majeur devient doux-amer",
+    "es": "De los Beatles a Radiohead y Disney: cuando el mayor se vuelve agridulce",
+    "it": "Dai Beatles ai Radiohead e a Disney: quando il maggiore si fa agrodolce",
+    "pl": "Od The Beatles po Radiohead i Disneya: jak dur nabiera słodkiej nostalgii",
+    "tr": "Beatles'tan Radiohead'e ve Disney'e: majör tatlı-acıya dönüştüğünde",
+    "uk": "Від The Beatles до Radiohead і Disney: як мажор раптом набуває солодкої ностальгії",
+    "ur": "دی بیٹلز سے ریڈیو ہیڈ اور ڈزنی تک: جب میجر ہارمونی میٹھی اداسی میں ڈھل جائے",
+    "ar": "من The Beatles إلى Radiohead وديزني: حين تكتسي الهارمونية الكبيرة بشجن حلو ومُر"
+  }),
+  tag: text({
+    "de": "Songwriting-Geheimnis",
+    "en": "Songwriting Secret",
+    "fr": "Secret de composition",
+    "es": "Secreto de composición",
+    "it": "Segreto di composizione",
+    "pl": "Sekret songwritingu",
+    "tr": "Beste sırrı",
+    "uk": "Секрет сонграйтингу",
+    "ur": "کمپوزیشن کا راز",
+    "ar": "سرّ التأليف"
+  }),
+  render: articleBody(html({
+    de: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonische Farben</span>
+        <h2>Der schönste Akkordwechsel der Popgeschichte?</h2>
+        <p class="article-lead">
+          Stell dir einen warmen Sommertag vor (Dur-Tonika <strong>I</strong>), es zieht eine helle Wolke auf (Subdominante <strong>IV</strong>) – und plötzlich färbt sich der Himmel für einen Augenblick golden-melancholisch, bevor die Sonne wieder durchbricht.
+        </p>
+
+        <h3>Was passiert bei IV → iv → I?</h3>
+        <p>
+          In C-Dur ist die Subdominante ein <strong>F-Dur-Akkord (F – A – C)</strong>. Wenn wir nun den mittleren Ton <strong>A</strong> um einen halben Ton nach unten auf <strong>As</strong> absenken, wird daraus <strong>F-Moll (iv)</strong>. Dieser Ton <strong>As</strong> ist aus C-Moll „ausgeliehen“ und gleitet danach butterweich weiter hinab zum <strong>G</strong> des C-Dur-Akkords (<strong>A → As → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Höre den direkten Vergleich:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Normal: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Mit Moll-Trick: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Berühmte Songs mit genau diesem Effekt</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – „In My Life“</strong></li>
+          <li><strong>Radiohead – „Creep“</strong> (die kompletten Strophen und der Refrain: G – H – C – Cm)</li>
+          <li><strong>Oasis – „Don’t Look Back in Anger“</strong> (vor dem Ende des Refrains)</li>
+          <li><strong>Green Day – „Wake Me Up When September Ends“</strong></li>
+        </ul>
+      </div>
+    `,
+    en: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Harmonic Color</span>
+        <h2>Pop Music’s Most Heartfelt Chord Change?</h2>
+        <p class="article-lead">
+          Picture a sunny summer afternoon (major Tonic <strong>I</strong>), a bright cloud drifting across (Subdominant <strong>IV</strong>) — and for one poignant moment the light turns golden and nostalgic before sunshine returns.
+        </p>
+
+        <h3>What Happens in IV → iv → I?</h3>
+        <p>
+          In C Major, the Subdominant is an <strong>F Major triad (F – A – C)</strong>. Lower its middle note <strong>A</strong> down a half step to <strong>Ab</strong> and it turns into <strong>F Minor (iv)</strong>. That borrowed <strong>Ab</strong> comes from C parallel minor and glides seamlessly downward onto <strong>G</strong> in C Major (creating a velvety chromatic line: <strong>A → Ab → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hear the side-by-side comparison:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Standard: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Minor Trick: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Iconic Songs Built Around This Move</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – “In My Life”</strong></li>
+          <li><strong>Radiohead – “Creep”</strong> (the entire verse and chorus loop: G – B – C – Cm)</li>
+          <li><strong>Oasis – “Don’t Look Back in Anger”</strong> (right at the tail of the pre-chorus)</li>
+          <li><strong>Green Day – “Wake Me Up When September Ends”</strong></li>
+          <li>Countless golden-age <strong>Disney &amp; Pixar finales</strong></li>
+        </ul>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Couleur harmonique</span>
+        <h2>Le changement d’accord le plus touchant de la pop ?</h2>
+        <p class="article-lead">
+          Imaginez un après-midi d’été ensoleillé (Tonique majeure <strong>I</strong>), un nuage clair qui passe (Sous-dominante <strong>IV</strong>) — puis l’instant d’après une lumière dorée et nostalgique juste avant que le soleil ne revienne.
+        </p>
+
+        <h3>Que se passe-t-il dans IV → iv → I ?</h3>
+        <p>
+          En Do majeur, la sous-dominante est un <strong>Fa majeur (Fa – La – Do)</strong>. Abaissez sa tierce <strong>La</strong> d’un demi-ton vers <strong>Lab</strong> et l’accord devient <strong>Fa mineur (iv)</strong>. Ce <strong>Lab</strong> emprunté au mode de Do mineur glisse ensuite tout naturellement vers <strong>Sol</strong> sur la tonique (dessinant une ligne chromatique soyeuse : <strong>La → Lab → Sol</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Écoutez la comparaison directe :</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Classique : Do – Fa – Do</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Touche mineure : Do – Fa – Fam – Do</button>
+          </div>
+        </div>
+
+        <h3>Morceaux cultes bâtis sur ce tour harmonique</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – « In My Life »</strong></li>
+          <li><strong>Radiohead – « Creep »</strong> (toute la boucle du morceau : Sol – Si – Do – Dom)</li>
+          <li><strong>Oasis – « Don’t Look Back in Anger »</strong> (à la fin du pré-refrain)</li>
+          <li><strong>Green Day – « Wake Me Up When September Ends »</strong></li>
+          <li>D’innombrables finales de l’âge d’or <strong>Disney &amp; Pixar</strong></li>
+        </ul>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Color armónico</span>
+        <h2>¿El cambio de acorde más conmovedor del pop?</h2>
+        <p class="article-lead">
+          Imagina una tarde soleada de verano (tónica mayor <strong>I</strong>), una nube clara que pasa (subdominante <strong>IV</strong>) y, un instante después, una luz dorada y nostálgica justo antes de que vuelva el sol.
+        </p>
+
+        <h3>¿Qué ocurre en IV → iv → I?</h3>
+        <p>
+          En Do mayor, la subdominante es un <strong>Fa mayor (Fa – La – Do)</strong>. Baja su tercera <strong>La</strong> un semitono hasta <strong>Lab</strong> y el acorde se convierte en <strong>Fa menor (iv)</strong>. Ese <strong>Lab</strong>, tomado del modo de Do menor, se desliza luego con toda naturalidad hacia <strong>Sol</strong> sobre la tónica (dibujando una sedosa línea cromática: <strong>La → Lab → Sol</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Escucha la comparación directa:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Clásico: Do – Fa – Do</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Toque menor: Do – Fa – Fam – Do</button>
+          </div>
+        </div>
+
+        <h3>Canciones de culto construidas sobre este giro armónico</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – «In My Life»</strong></li>
+          <li><strong>Radiohead – «Creep»</strong> (todo el bucle de la canción: Sol – Si – Do – Dom)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (al final del preestribillo)</li>
+          <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
+          <li>Innumerables finales de la edad de oro de <strong>Disney &amp; Pixar</strong></li>
+        </ul>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Colore armonico</span>
+        <h2>Il cambio d’accordo più commovente del pop?</h2>
+        <p class="article-lead">
+          Immagina un pomeriggio estivo di sole (tonica maggiore <strong>I</strong>), una nuvola chiara di passaggio (sottodominante <strong>IV</strong>) e, un attimo dopo, una luce dorata e nostalgica proprio prima che torni il sereno.
+        </p>
+
+        <h3>Che cosa succede in IV → iv → I?</h3>
+        <p>
+          In Do maggiore, la sottodominante è un <strong>Fa maggiore (Fa – La – Do)</strong>. Abbassa la sua terza <strong>La</strong> di un semitono fino a <strong>La♭</strong> e l’accordo diventa <strong>Fa minore (iv)</strong>. Quel <strong>La♭</strong>, preso in prestito dal modo di Do minore, scivola poi con totale naturalezza verso <strong>Sol</strong> sulla tonica (disegnando una setosa linea cromatica: <strong>La → La♭ → Sol</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Ascolta il confronto diretto:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Classico: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Tocco minore: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Brani cult costruiti su questa svolta armonica</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – «In My Life»</strong></li>
+          <li><strong>Radiohead – «Creep»</strong> (l’intero giro del brano: G – B – C – Cm)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (alla fine del pre-ritornello)</li>
+          <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
+          <li>Innumerevoli finali dell’età d’oro di <strong>Disney &amp; Pixar</strong></li>
+        </ul>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Barwa harmonii</span>
+        <h2>Najbardziej wzruszający zwrot akordowy muzyki pop?</h2>
+        <p class="article-lead">
+          Wyobraź sobie słoneczny letni dzień (durowa tonika <strong>I</strong>), lekką chmurkę na niebie (subdominanta <strong>IV</strong>) — i nagle na krótką chwilę światło staje się złociste i nostalgiczne, zanim znów zaświeci słońce.
+        </p>
+
+        <h3>Co dzieje się w progresji IV → iv → I?</h3>
+        <p>
+          W C-dur subdominanta to <strong>F-dur (F – A – C)</strong>. Obniż środkowe <strong>A</strong> zaledwie o półton do <strong>As</strong> — i dur zmienia się w <strong>f-moll (iv)</strong>. Ta pożyczona nuta <strong>As</strong> (z c-moll) spływa miękko na <strong>G</strong> w C-dur, rysując aksamitną linię chromatyczną: <strong>A → As → G</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Porównaj oba warianty bezpośrednio po sobie:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Klasycznie: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Molowy czar: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Kultowe utwory z tym chwytem</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles — „In My Life”</strong></li>
+          <li><strong>Radiohead — „Creep”</strong> (cały fundament zwrotki i refrenu: G – H – C – Cm)</li>
+          <li><strong>Oasis — „Don’t Look Back in Anger”</strong> (finał pre-chorusu)</li>
+          <li><strong>Green Day — „Wake Me Up When September Ends”</strong></li>
+          <li>Niezliczone finały filmów <strong>Disneya i Pixara</strong></li>
+        </ul>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Armonik renk</span>
+        <h2>Pop müziğin en dokunaklı akor değişimi mi?</h2>
+        <p class="article-lead">
+          Güneşli bir yaz öğleden sonrasını (majör tonik <strong>I</strong>), geçip giden açık bir bulutu (subdominant <strong>IV</strong>) ve hemen ardından gökyüzü yeniden açılmadan önceki o altın, nostaljik ışığı hayal et.
+        </p>
+
+        <h3>IV → iv → I içinde ne olur?</h3>
+        <p>
+          Do majörde subdominant akoru <strong>Fa majördür (Fa – La – Do)</strong>. Üçlüsü olan <strong>La</strong>'yı bir yarım ton indirip <strong>La♭</strong> yaptığında akor <strong>Fa minör (iv)</strong> olur. Do minör modundan ödünç alınan bu <strong>La♭</strong>, ardından tonik üzerindeki <strong>Sol</strong>'e doğalca kayar ve ipeksi bir kromatik çizgi oluşturur: <strong>La → La♭ → Sol</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Doğrudan karşılaştırmayı dinle:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Klasik: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Minör dokunuş: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Bu armonik dönüş üzerine kurulu kült parçalar</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – «In My Life»</strong></li>
+          <li><strong>Radiohead – «Creep»</strong> (tüm parçanın döngüsü: G – B – C – Cm)</li>
+          <li><strong>Oasis – «Don't Look Back in Anger»</strong> (nakarat öncesi köprünün sonunda)</li>
+          <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
+          <li><strong>Disney &amp; Pixar</strong> altın çağının sayısız film finali</li>
+        </ul>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Барва гармонії</span>
+        <h2>Найзворушливіший акордовий поворот поп-музики?</h2>
+        <p class="article-lead">
+          Уяви сонячний літній день (мажорна тоніка <strong>I</strong>), легку хмаринку в небі (субдомінанта <strong>IV</strong>) — і раптом на мить світло стає золотистим та ностальгійним, перед тим як знову засяє сонце.
+        </p>
+
+        <h3>Що відбувається у звороті IV → iv → I?</h3>
+        <p>
+          У до мажорі субдомінанта — це <strong>фа мажор (F – A – C)</strong>. Опусти її середній звук <strong>A</strong> усього на півтон до <strong>Ab</strong> — і мажор перетвориться на <strong>фа мінор (iv)</strong>. Ця запозичена нота <strong>Ab</strong> (з однойменного до мінору) м’яко стікає на <strong>G</strong> у до мажорі, утворюючи оксамитову хроматичну лінію: <strong>A → Ab → G</strong>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Порівняй обидва варіанти поруч:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ Звичайний: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ Мінорний трюк: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>Культові пісні з цим прийомом</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles — «In My Life»</strong></li>
+          <li><strong>Radiohead — «Creep»</strong> (уся гармонійна основа куплету й приспіву: G – B – C – Cm)</li>
+          <li><strong>Oasis — «Don’t Look Back in Anger»</strong> (фінал передприспіву)</li>
+          <li><strong>Green Day — «Wake Me Up When September Ends»</strong></li>
+          <li>Безліч класичних фіналів <strong>Disney та Pixar</strong></li>
+        </ul>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">ہارمونک رنگت</span>
+        <h2>پاپ موسیقی کا سب سے دل گداز کارڈ موڑ؟</h2>
+        <p class="article-lead">
+          تصور کریں دھوپ بھرا دوپہر (میجر ٹانک <strong>I</strong>)، سامنے ایک روشن بادل آتا ہے (سب ڈومیننٹ <strong>IV</strong>) — اور لمحہ بھر کو روشنی سنہری یادوں میں بدل کر دوبارہ دھوپ لوٹ آتی ہے۔
+        </p>
+
+        <h3>IV → iv → I میں کیا ہوتا ہے؟</h3>
+        <p>
+          C میجر میں سب ڈومیننٹ <strong>F میجر ٹرائڈ (F – A – C)</strong> ہوتا ہے۔ اس کے درمیانی سُر <strong>A</strong> کو آدھا قدم نیچے <strong>Ab</strong> پر لائیں تو یہ <strong>F مائنر (iv)</strong> بن جاتا ہے۔ یہ ادھار لیا گیا <strong>Ab</strong> متوازی C مائنر سے آتا ہے اور نرمی سے نیچے <strong>G</strong> پر پھسل جاتا ہے (مخملی لکیر: <strong>A → Ab → G</strong>)۔
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>دونوں کا آمنے سامنے موازنہ سنیں:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ معیاری: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ مائنر چال: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>اس موڑ پر مبنی مشہور گانے</h3>
+        <ul class="article-steps-list">
+          <li><strong>دی بیٹلز – «In My Life»</strong></li>
+          <li><strong>ریڈیو ہیڈ – «Creep»</strong> (پورا بند اور کورس: G – B – C – Cm)</li>
+          <li><strong>اویسس – «Don’t Look Back in Anger»</strong> (پری کورس کے آخر میں)</li>
+          <li><strong>گرین ڈے – «Wake Me Up When September Ends»</strong></li>
+          <li>کلاسک <strong>ڈزنی اور پکسار فلموں کے اختتام</strong></li>
+        </ul>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">اللون الهارموني</span>
+        <h2>أكثر انتقال تآلفي مؤثّر في موسيقى البوب؟</h2>
+        <p class="article-lead">
+          تخيّل ظهيرة صيفية مشمسة (درجة القرار الكبيرة <strong>I</strong>)، تعبرها سحابة بيضاء مضيئة (تحت المسيطرة <strong>IV</strong>) — وللحظة شاعرية واحدة يتحول الضوء إلى ذهبي حالم ومليء بالحنين قبل أن تعود الشمس من جديد.
+        </p>
+
+        <h3>ماذا يحدث في IV → iv → I؟</h3>
+        <p>
+          في دو الكبير، تكون تحت المسيطرة هي <strong>تآلف فا الكبير الثلاثي (F – A – C)</strong>. اخفض نغمته الوسطى <strong>A</strong> نصف خطوة إلى <strong>Ab</strong> فيتحول إلى <strong>فا الصغير (iv)</strong>. هذه النغمة المستعارة <strong>Ab</strong> تأتي من دو الصغير الموازي وتنزلق بسلاسة للأسفل نحو <strong>G</strong> في دو الكبير (صانعةً خطاً كروماتياً مخملياً: <strong>A → Ab → G</strong>).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>استمع للمقارنة جنباً إلى جنب:</h4>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="plagal-major">▶ القياسي: C – F – C</button>
+            <button class="btn-tool" data-play-custom="plagal-minor">▶ حيلة الصغير: C – F – Fm – C</button>
+          </div>
+        </div>
+
+        <h3>أغانٍ أيقونية بُنيت حول هذه الحركة</h3>
+        <ul class="article-steps-list">
+          <li><strong>The Beatles – «In My Life»</strong></li>
+          <li><strong>Radiohead – «Creep»</strong> (دورة المقطع واللازمة بأكملها: G – B – C – Cm)</li>
+          <li><strong>Oasis – «Don’t Look Back in Anger»</strong> (في نهاية ما قبل اللازمة مباشرةً)</li>
+          <li><strong>Green Day – «Wake Me Up When September Ends»</strong></li>
+          <li>عدد لا يُحصى من خاتمات <strong>ديزني وبيكسار</strong> الكلاسيكية</li>
+        </ul>
+      </div>
+    `
+  }))
+});

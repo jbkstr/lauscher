@@ -10,6 +10,13 @@
  */
 "use strict";
 
+const KNOWLEDGE_FILES = [
+  "knowledge.js", "knowledge/*.js", "knowledge/articles/*.js", "knowledge/copy/*.js",
+  "knowledge/guides/*.js", "knowledge/instruments/*.js", "knowledge/references/*.js",
+  "knowledge/shared/*.js", "knowledge/dist/*.js", "scripts/compile-knowledge.js",
+  "scripts/build-knowledge.py", "scripts/knowledge_sources.py", "scripts/knowledge-batch.py"
+];
+
 const SUITES = {
   // ---------- Statische Wächter (ohne App-Logik, < 1 s) ----------
   "guards-css": {
@@ -22,7 +29,7 @@ const SUITES = {
   },
   "guards-knowledge": {
     title: "Wissens-, Katalog- & Verweis-Integrität",
-    files: ["knowledge.js", "knowledge-*.js", "js/learning-paths.js", "js/knowledge-bridge.js", "js/knowledge-ui.js", "js/catalogs.js"]
+    files: [...KNOWLEDGE_FILES, "js/learning-paths.js", "js/knowledge-bridge.js", "js/knowledge-ui.js", "js/catalogs.js"]
   },
   "guards-architecture": {
     title: "Architektur-Paritäten (Modals, Popovers, Hintergrund-Stopp, Testabdeckung)",
@@ -158,7 +165,7 @@ const SUITES = {
   },
   "knowledge": {
     title: "Wissen, Artikel & Instrumente",
-    files: ["knowledge.js", "knowledge-*.js", "js/knowledge-ui.js", "js/knowledge-bridge.js"]
+    files: [...KNOWLEDGE_FILES, "js/knowledge-ui.js", "js/knowledge-bridge.js"]
   },
   "i18n": {
     title: "Sprachpakete & Lazy-Loader",

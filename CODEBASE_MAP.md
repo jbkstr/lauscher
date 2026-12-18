@@ -95,12 +95,12 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L3438–3794` Interaktives Rhythmus-Rad (Wissensreiter „Rhythmus & Takte“, Punkt 3)
 - `L3795–3937` BARRIEREFREIHEIT: TIPPFLÄCHEN ≥ 44 × 44 PX
 
-## `index.html` (4573 Zeilen) – Views, Modals & Haupt-Container
+## `index.html` (4574 Zeilen) – Views, Modals & Haupt-Container
 
 - **Views:** `#viewHome` (L495), `#viewCategory` (L751), `#viewPaths` (L758), `#viewPathDetail` (L761), `#viewCategoryHelp` (L768), `#viewExamSetup` (L775), `#viewTools` (L782), `#viewKnowledge` (L931), `#viewKnowledgeDetail` (L1369), `#viewSpace` (L1376), `#viewExercise` (L1570), `#viewExamResult` (L1852), `#viewWarmup` (L1859), `#viewMetronome` (L1958), `#viewTuner` (L2093), `#viewFreeplay` (L2181), `#viewFretboard` (L2283), `#viewCircle` (L2453), `#viewCapo` (L2460), `#viewNashville` (L2467), `#viewDrone` (L2488), `#viewTranspose` (L2587), `#viewPianoGuide` (L2594)
 - **Modals:** `#exerciseTutorialBackdrop` (L1830), `#mixerBackdrop` (L2794), `#settingsBackdrop` (L2944), `#breakReminderBackdrop` (L3651), `#themeUnlockBackdrop` (L3668), `#homeworkShareBackdrop` (L3687), `#homeworkStartBackdrop` (L3731), `#whySoundBackdrop` (L3755), `#dailyRoundBackdrop` (L3774), `#explorerPinBackdrop` (L3815), `#accountSheetBackdrop` (L3855), `#profileImportBackdrop` (L4148), `#aboutBackdrop` (L4192)
 - **Kern-Anker:** `#startupSplash` (L141), `#welcomeOnboarding` (L184), `#a11yAnnouncer` (L1569), `#exerciseModuleCard` (L1597), `#bottomNav` (L2727)
-- **Skript-Ladeliste:** ab `L153` (92 `<script>`-Tags)
+- **Skript-Ladeliste:** ab `L153` (93 `<script>`-Tags)
 
 ## App-Skripte (Lade-Reihenfolge aus `index.html`)
 
@@ -108,7 +108,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/icons.js`** (345 Z.): `LAUSCHER_ICON_PATHS` (L22), `getLauscherIconSVG` (L310), `hydrateLauscherIcons` (L320)
 - **`audio.js`** (5073 Z.): `triRand01` (L19), `isIOSLikeDevice` (L51), `setWebAudioSessionType` (L64), `buildNativeReverbIR` (L164), `buildLoopedPinkNoiseBuffer` (L222), `buildWhiteNoiseBuffer` (L267), `startSamplePackBundleLoading` (L5041)
 - **`i18n.js`** (876 Z.): `registerLanguageBundle` (L165), `registerColocatedStatic` (L202), `registerColocatedQuotes` (L221), `registerColocatedTables` (L244), `registerColocatedPhrases` (L265), `applyFrenchTypography` (L286), `applyFrenchTypographyDeep` (L300)
-- **`knowledge.js`** (8432 Z.): `registerKnowledgeBundle` (L8), `pickLocalizedKnowledgeData` (L62), `renderRelatedArticleLink` (L752), `renderMusicalFormArticle` (L759), `renderMusicHistoryArticle` (L811), `renderMusicalGenresArticle` (L868), `renderPhysicsReferenceHTML` (L2456)
+- **`knowledge.js`** (1865 Z.): `registerKnowledgeBundle` (L9), `pickLocalizedKnowledgeData` (L63), `renderRelatedArticleLink` (L78), `renderMusicalFormArticle` (L85), `renderMusicHistoryArticle` (L127), `renderMusicalGenresArticle` (L160), `renderPhysicsReferenceHTML` (L197)
 - **`version.js`** (17 Z.): `LAUSCHER_VERSION` (L13)
 - **`legal.js`** (733 Z.): `LAUSCHER_LEGAL_DRAFT` (L26), `LAUSCHER_PRIVACY_URL` (L27), `LAUSCHER_TERMS_URL` (L28), `LAUSCHER_LICENSES_URL` (L29), `LAUSCHER_LEGAL_URLS` (L30), `LAUSCHER_MIT_BODY` (L36), `getLegalDocument` (L720)
 - **`js/music-utils.js`** (171 Z.): `normalizePitchClass` (L20), `midiToFreq` (L26), `freqToMidi` (L31), `midiToNote` (L38), `noteToMidi` (L49), `midiToGermanNote` (L63), `formatPitchClassDisplay` (L73)

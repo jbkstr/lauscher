@@ -1,0 +1,184 @@
+// Lauscher • Wissen – guides/09-warmup
+"use strict";
+
+registerEntry("CATEGORY_HELP_GUIDES", "warmup", {
+  tagClass: "tag-sage",
+  tag: text({
+    "de": "Anleitung • Singen",
+    "en": "How It Works • Vocal Warmup",
+    "fr": "Mode d’emploi • Échauffement vocal",
+    "es": "Instrucciones • Calentamiento vocal",
+    "it": "Istruzioni • Riscaldamento vocale",
+    "pl": "Instrukcja • Rozgrzewka głosowa",
+    "tr": "Rehber • Ses Isıtma",
+    "uk": "Як це працює • Вокальна розспівка",
+    "ur": "طریقہ کار • ووکل وارم اپ",
+    "ar": "كيف يعمل • الإحماء الصوتي"
+  }),
+  title: text({
+    "de": "So funktioniert das Singen- & Stimmtraining",
+    "en": "How the Guided Vocal Warmup Works",
+    "fr": "Comment fonctionne l’échauffement vocal guidé",
+    "es": "Cómo funciona el calentamiento vocal guiado",
+    "it": "Come funziona il riscaldamento vocale guidato",
+    "pl": "Jak przebiega prowadzona rozgrzewka głosowa",
+    "tr": "Rehberli ses ısıtma nasıl işler?",
+    "uk": "Як проходить керована розспівка",
+    "ur": "رہنمائی والا ووکل وارم اپ کیسے کام کرتا ہے",
+    "ar": "كيف يعمل الإحماء الصوتي الموجَّه"
+  }),
+  lead: text({
+    "de": "Ideal für Chorprobe, Einzelunterricht oder vor dem Üben: Wähle zunächst einen von 5 Stimmumfängen (SATB) und starte eines von 7 strukturierten Programmen – von intensiven Atemübungen und stufenlosen Sirenen bis zu Tonleitern, Arpeggios und Chorklang.",
+    "en": "Built for choir rehearsals, voice lessons, and home practice: choose one of 5 vocal ranges (SATB) and launch any of 7 structured routines — complete with pacing breath orb, live keyboard, and instant key control.",
+    "fr": "Conçu pour les répétitions chorales, cours de chant et routines quotidiennes : choisissez parmi 5 tessitures (SATB) puis lancez l’un des 5 programmes guidés — avec sphère respiratoire, clavier interactif et transposition instantanée.",
+    "es": "Pensado para ensayos de coro, clases de canto y rutinas diarias: elige entre 5 tesituras (SATB) y lanza uno de los 5 programas guiados, con esfera de respiración, teclado interactivo y transposición instantánea.",
+    "it": "Pensato per prove di coro, lezioni di canto e routine quotidiane: scegli tra 5 registri vocali (SATB) e avvia uno dei 5 programmi guidati, con sfera di respirazione, tastiera interattiva e trasposizione istantanea.",
+    "pl": "Stworzona z myślą o próbach chóralnych, lekcjach śpiewu i ćwiczeniu w domu: wybierz jedną z 5 skal głosu (SATB) i uruchom jeden z 5 programów — ze sferą oddechu, żywą klawiaturą i kontrolą półtonów.",
+    "tr": "Koro provaları, şan dersleri ve günlük rutinler için tasarlandı: 5 ses grubundan (SATB) birini seç ve nefes küresi, etkileşimli klavye ve anında transpozisyon ile 5 rehberli programdan birini başlat.",
+    "uk": "Створено для хорових репетицій, уроків вокалу та занять удома: обери один із 5 діапазонів (SATB) і запусти будь-яку з 5 програм — із дихальною сферою, живою клавіатурою та півтоновою модуляцією.",
+    "ur": "کورس ریہرسل، گلوکاری سبق اور گھر کی مشق کے لیے: 5 میں سے کوئی بھی آواز کی رینج (SATB) چنیں اور 5 میں سے ایک پروگرام شروع کریں — سانس کے گولے، لائیو کی بورڈ اور سیمی ٹون کنٹرول کے ساتھ۔",
+    "ar": "مصمّم لبروفات الجوقات ودروس الغناء والتمرين المنزلي: اختر واحداً من 5 نطاقات صوتية (SATB) وابدأ أيّاً من 5 برامج منظّمة — مع كرة تنفّس إيقاعية ولوحة مفاتيح حيّة وتحكم فوري بالسلم."
+  }),
+  sections: html({
+    de: `
+      <h3>Die 7 Programme &amp; 4 Phasen</h3>
+      <ul class="article-steps-list">
+        <li><strong>7 Programme zur Wahl:</strong> Starte je nach Zeit und Ziel das <strong>Arpeggio &amp; Register-Training</strong>, <strong>Tonleitern (Dur &amp; Moll)</strong>, <strong>Atem &amp; Stütze</strong> (4–7–8 Entspannung, Farinelli-Atemleiter 4–10 s, langer Zisch-Ausatem bis 20 s &amp; Staccato-Stützstrom), <strong>Sirenen &amp; Register-Flow</strong> (stufenloses Gleiten mit Live-Kurve), das <strong>Kompakt-Warmup (ca. 3 Min.)</strong>, das <strong>5-Minuten Komplett-Einsingen</strong> oder <strong>Chor-Atem &amp; Intonation</strong>.</li>
+        <li><strong>Phase 1 – Atem &amp; Körper:</strong> Die animierte Atemkugel mit Live-Sekunden-Countdown führt dich sicher durch Bauchatmung, 4–7–8, Farinelli-Steigerung, Zisch-Ausdauer und Zwerchfell-Impulse.</li>
+        <li><strong>Phase 2 – Resonanz &amp; Sirenen:</strong> Sanftes Summen / Lippenflattern (<code>Mmm / Brrr</code>), stufenlose <strong>Sirenen-Kurven</strong> (Quinte, Oktave, Achterbahn-Welle) für geschmeidige Registerübergänge (Passaggio) und Seufzer-Abgänge öffnen weich den Resonanzraum.</li>
+        <li><strong>Phase 3 &amp; 4 – Tonleitern, Arpeggios &amp; Chorklang:</strong> Ganze Oktav-Tonleitern in <strong>Dur sowie natürlichem, harmonischem &amp; melodischem Moll</strong> und Dreiklangs-/Oktav-Arpeggios modulieren in Halbtonschritten passend für <strong>Chor-Mitte, Sopran, Alt, Tenor oder Bass</strong>, gefolgt von Vokal-Wandern (<code>U → O → A → E → I</code>) und einem schichtweisen SATB-Schlussakkord.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Live-Steuerung &amp; Klaviatur</h4>
+        <p>Über die Chips oben wechselst du jederzeit zwischen <strong>Tonumfang (SATB)</strong>, <strong>Klang</strong> (Klavier, Klavier + Stimme oder Stimme) und <strong>Tempo</strong>; über die <strong>Phasen-Pills</strong> springst du gezielt zu einzelnen Abschnitten. Unten lässt sich jede Übung per <strong>„−1 / +1 Halbton“</strong> und <strong>„Nochmal“</strong> direkt anpassen – oder du greifst auf der <strong>Live-Klaviatur</strong> einzelne Referenztöne direkt mit an.</p>
+      </div>
+    `,
+    en: `
+      <h3>7 Selectable Routines &amp; 4 Warmup Phases</h3>
+      <ul class="article-steps-list">
+        <li><strong>7 Programs to Choose From:</strong> Pick <strong>Arpeggio &amp; Register Drill</strong> for agility, <strong>Scales (Major &amp; Minor)</strong>, <strong>Breath &amp; Support</strong> (4–7–8 relaxation, Farinelli ladder 4–10 s, long hiss sustain up to 20 s &amp; core pulse-to-sustain), <strong>Vocal Sirens &amp; Register Flow</strong> (smooth gliding with live pitch curve), <strong>Compact Warmup (~3 Min.)</strong> for a fast lesson opener, the <strong>5-Min Complete Vocal Warmup</strong> (all 4 phases incl. major &amp; minor scales), or <strong>Choir Breath &amp; Intonation</strong>.</li>
+        <li><strong>Phase 1 – Breath &amp; Body:</strong> A pacing breath orb on <code>ffff / ssss</code> and gentle rhythmic articulation pulses (<code>P – T – K</code>) wake up breath support without pressing the throat.</li>
+        <li><strong>Phase 2 – Resonance &amp; Placement:</strong> Easy humming / lip trills (<code>Mmm / Brrr</code>) and descending 5th sighs (<code>5–4–3–2–1</code>) blend chest and head resonance gently.</li>
+        <li><strong>Phase 3 &amp; 4 – Scales, Arpeggios &amp; Choral Blend:</strong> Full octave scales in <strong>major as well as natural, harmonic &amp; melodic minor</strong> plus triad and octave arpeggios automatically modulate by semitone in your chosen <strong>Choir Mid, Soprano, Alto, Tenor, or Bass</strong> range, followed by vowel morphing (<code>Oo → Oh → Ah → Eh → Ee</code>) and a layered SATB closing chord.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Live Teaching Controls &amp; Keyboard</h4>
+        <p>Use the top chips anytime to switch <strong>Vocal Range (SATB)</strong>, <strong>Sound</strong> (Piano, Piano + Voice, or Voice), and <strong>Tempo</strong>, or jump straight between sections using the <strong>phase pills</strong>. Tap <strong>“−1 / +1 Semitone”</strong> and <strong>“Replay”</strong> mid-exercise, or play single reference tones directly on the <strong>live keyboard</strong> below.</p>
+      </div>
+    `,
+    fr: `
+      <h3>5 programmes au choix &amp; 4 phases</h3>
+      <ul class="article-steps-list">
+        <li><strong>5 programmes adaptés :</strong> Lancez selon votre temps l’<strong>Échauffement complet (5 min)</strong> (4 phases, 11 exercices incluant gammes majeure et mineure), l’<strong>Échauffement express (~3 min)</strong>, <strong>Gammes (Majeur &amp; Mineur)</strong>, <strong>Arpèges &amp; Passage des registres</strong> ou <strong>Souffle choral &amp; Justesse</strong>.</li>
+        <li><strong>Phase 1 – Souffle &amp; Corps :</strong> Une sphère respiratoire sur <code>ffff / ssss</code> et de douces impulsions (<code>P – T – K</code>) éveillent le soutien abdominal sans tension laryngée.</li>
+        <li><strong>Phase 2 – Résonance &amp; Placement :</strong> Bouche fermée / trilles de lèvres (<code>Mmm / Brrr</code>) et soupirs descendants de quinte (<code>5–4–3–2–1</code>) unissent en douceur les registres.</li>
+        <li><strong>Phases 3 &amp; 4 – Gammes, Arpèges &amp; Chœur :</strong> Gammes d’octave complètes en <strong>majeur et mineur naturel, harmonique &amp; mélodique</strong> ainsi qu’arpèges modulants par demi-tons adaptés à <strong>Chœur Médium, Soprano, Alto, Ténor ou Basse</strong>, suivis du glissement vocalique (<code>Ou → Ô → A → É → I</code>) et d’un accord SATB empilé.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Contrôles en direct &amp; Clavier</h4>
+        <p>En haut, changez à tout moment <strong>Tessiture (SATB)</strong>, <strong>Son d’accompagnement</strong> (Piano, Piano + Voix ou Voix) et <strong>Tempo</strong>, ou naviguez entre étapes grâce aux <strong>pastilles de phase</strong>. En bas, ajustez avec <strong>« −1 / +1 demi-ton »</strong> et <strong>« Répéter »</strong>, ou jouez directement des notes repères sur le <strong>clavier interactif</strong>.</p>
+      </div>
+    `,
+    es: `
+      <h3>5 programas a elegir &amp; 4 fases</h3>
+      <ul class="article-steps-list">
+        <li><strong>5 programas adaptados:</strong> Según tu tiempo, lanza el <strong>Calentamiento completo (5 min)</strong> (4 fases, 11 ejercicios con escalas mayor y menor), el <strong>Calentamiento exprés (~3 min)</strong>, <strong>Escalas (Mayor y Menor)</strong>, <strong>Arpegios &amp; paso de registros</strong> o <strong>Respiración coral &amp; afinación</strong>.</li>
+        <li><strong>Fase 1 – Respiración &amp; cuerpo:</strong> Una esfera de respiración sobre <code>ffff / ssss</code> y suaves impulsos (<code>P – T – K</code>) despiertan el apoyo abdominal sin tensión en la laringe.</li>
+        <li><strong>Fase 2 – Resonancia &amp; colocación:</strong> Boca cerrada / vibración de labios (<code>Mmm / Brrr</code>) y suspiros descendentes de quinta (<code>5–4–3–2–1</code>) unen suavemente los registros.</li>
+        <li><strong>Fases 3 &amp; 4 – Escalas, arpegios &amp; coro:</strong> Escalas completas de octava en <strong>mayor y menor natural, armónica y melódica</strong> junto con arpegios que modulan por semitonos adaptados a <strong>coro medio, soprano, contralto, tenor o bajo</strong>, seguidos del deslizamiento vocálico (<code>U → O → A → E → I</code>) y de un acorde SATB apilado.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Controles en directo &amp; teclado</h4>
+        <p>Arriba, cambia en cualquier momento <strong>Tesitura (SATB)</strong>, <strong>Sonido de acompañamiento</strong> (piano, piano + voz o voz) y <strong>Tempo</strong>, o navega entre pasos con las <strong>pastillas de fase</strong>. Abajo, ajusta con <strong>«−1 / +1 semitono»</strong> y <strong>«Repetir»</strong>, o toca directamente notas de referencia en el <strong>teclado interactivo</strong>.</p>
+      </div>
+    `,
+    it: `
+      <h3>5 programmi a scelta &amp; 4 fasi</h3>
+      <ul class="article-steps-list">
+        <li><strong>5 programmi mirati:</strong> In base al tempo che hai, avvia il <strong>Riscaldamento completo (5 min)</strong> (4 fasi, 11 esercizi con scale maggiori e minori), il <strong>Riscaldamento rapido (~3 min)</strong>, <strong>Scale (Maggiore e Minore)</strong>, <strong>Arpeggi &amp; passaggio di registro</strong> oppure <strong>Respirazione corale &amp; intonazione</strong>.</li>
+        <li><strong>Fase 1 – Respiro &amp; corpo:</strong> Una sfera di respirazione su <code>ffff / ssss</code> e morbidi impulsi (<code>P – T – K</code>) risvegliano il sostegno addominale senza tensioni alla laringe.</li>
+        <li><strong>Fase 2 – Risonanza &amp; impostazione:</strong> Bocca chiusa / vibrazione labiale (<code>Mmm / Brrr</code>) e sospiri discendenti di quinta (<code>5–4–3–2–1</code>) collegano dolcemente i registri.</li>
+        <li><strong>Fasi 3 &amp; 4 – Scale, arpeggi &amp; coro:</strong> Scale complete d’ottava in <strong>maggiore e minore naturale, armonica e melodica</strong> insieme ad arpeggi che modulano per semitoni adattati a <strong>coro medio, soprano, contralto, tenore o basso</strong>, seguiti dallo scorrimento vocalico (<code>U → O → A → E → I</code>) e da un accordo SATB sovrapposto.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Comandi dal vivo &amp; tastiera</h4>
+        <p>In alto cambi in qualsiasi momento <strong>Registro vocale (SATB)</strong>, <strong>Suono di accompagnamento</strong> (pianoforte, pianoforte + voce o voce) e <strong>Tempo</strong>, oppure navighi tra i passaggi con le <strong>pillole di fase</strong>. Sotto regoli con <strong>«−1 / +1 semitono»</strong> e <strong>«Ripeti»</strong>, oppure suoni direttamente note di riferimento sulla <strong>tastiera interattiva</strong>.</p>
+      </div>
+    `,
+    pl: `
+      <h3>5 programów do wyboru i 4 etapy</h3>
+      <ul class="article-steps-list">
+        <li><strong>5 programów rozgrzewki:</strong> Dobierz do potrzeb <strong>Pełną 5-minutową rozgrzewkę</strong> (4 etapy, 11 ćwiczeń z gamami dur i moll), <strong>Krótką rozgrzewkę (ok. 3 min)</strong>, <strong>Gamy (dur i moll)</strong>, <strong>Arpeggia i wyrównanie rejestrów</strong> lub <strong>Oddech chóralny i intonację</strong>.</li>
+        <li><strong>Etap 1 — Oddech i ciało:</strong> Animowana sfera oddechu na <code>ffff / ssss</code> oraz lekkie impulsy artykulacyjne (<code>P – T – K</code>) budzą podparcie bez ścisku w gardle.</li>
+        <li><strong>Etap 2 — Rezonans i osadzenie:</strong> Miękkie mormorando / wibracja warg (<code>Mmm / Brrrr</code>) i opadające westchnienia kwintowe (<code>5–4–3–2–1</code>) łagodnie łączą rejestry.</li>
+        <li><strong>Etapy 3 i 4 — Gamy, arpeggia i chór:</strong> Pełne gamy oktawowe w <strong>dur oraz moll naturalnym, harmonicznym i melodycznym</strong> oraz arpeggia trójdźwiękowe i oktawowe modulują co półton w rejestrze (<strong>Chór, Sopran, Alt, Tenor lub Bas</strong>), po czym następują przejścia samogłosek (<code>U → O → A → E → I</code>) i akord SATB.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Sterowanie na żywo i klawiatura</h4>
+        <p>U góry zmieniasz <strong>Rejestr (SATB)</strong>, <strong>Barwę akompaniamentu</strong> (Fortepian, Fortepian + głos lub Głos) i <strong>Tempo</strong>, a przez <strong>pigułki etapów</strong> przeskakujesz dowolnie między fazami. U dołu działają przyciski <strong>„−1 / +1 półton”</strong> i <strong>„Powtórz”</strong> oraz <strong>interaktywna klawiatura</strong> do grania dźwięków oparcia.</p>
+      </div>
+    `,
+    tr: `
+      <h3>5 program seçeneği &amp; 4 aşama</h3>
+      <ul class="article-steps-list">
+        <li><strong>5 hedefli program:</strong> Vaktine göre <strong>Tam Isınma (5 dk)</strong> (majör ve minör dizilerle 4 aşama, 11 egzersiz), <strong>Hızlı Isınma (~3 dk)</strong>, <strong>Diziler (Majör &amp; Minör)</strong>, <strong>Arpejler &amp; register geçişi</strong> veya <strong>Koro nefesi &amp; entonasyon</strong> programını başlat.</li>
+        <li><strong>Aşama 1 – Nefes &amp; beden:</strong> <code>ffff / ssss</code> üzerinde nefes küresi ve yumuşak itişler (<code>P – T – K</code>) gırtlağı sıkmadan diyafram desteğini uyandırır.</li>
+        <li><strong>Aşama 2 – Rezonans &amp; tını yerleşimi:</strong> Kapalı ağız mırıldanma / dudak trili (<code>Mmm / Brrr</code>) ve inici beşli iç çekişleri (<code>5–4–3–2–1</code>) ses bölgelerini yumuşakça bağlar.</li>
+        <li><strong>Aşama 3 &amp; 4 – Diziler, arpejler &amp; koro:</strong> <strong>Orta koro, soprano, alto, tenor veya bas</strong> aralığına uyarlanmış, yarım tonlarla yükselen <strong>majör ile doğal, armonik ve melodik minör</strong> tam oktav dizileri ve arpejler; ardından ünlü akışı (<code>U → O → A → E → İ</code>) ve üst üste kurulan bir SATB akoru.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Canlı kontroller &amp; klavye</h4>
+        <p>Üstten istediğin an <strong>Ses grubu (SATB)</strong>, <strong>Eşlik sesi</strong> (piyano, piyano + vokal veya vokal) ve <strong>Tempo</strong> ayarını değiştir ya da <strong>aşama haplarıyla</strong> adımlar arasında geç. Alttan <strong>«−1 / +1 yarım ton»</strong> ve <strong>«Tekrarla»</strong> ile ince ayar yap veya <strong>etkileşimli klavyede</strong> doğrudan referans sesler çal.</p>
+      </div>
+    `,
+    uk: `
+      <h3>5 програм на вибір і 4 фази</h3>
+      <ul class="article-steps-list">
+        <li><strong>5 готових програм:</strong> Обирай за часом <strong>Повну 5-хвилинну розспівку</strong> (усі 4 фази, 11 вправ із мажорною та мінорною гамами), <strong>Експрес-розспівку (прибл. 3 хв)</strong>, <strong>Гами (мажор і мінор)</strong>, <strong>Арпеджіо та перехід між регістрами</strong> або <strong>Хорове дихання й інтонування</strong>.</li>
+        <li><strong>Фаза 1 — Дихання й тіло:</strong> Дихальна сфера на <code>ffff / ssss</code> та легкі артикуляційні імпульси (<code>P – T – K</code>) будять опору без затиску горла.</li>
+        <li><strong>Фаза 2 — Резонанс і позиція:</strong> М’яке мугикання / вібрація губ (<code>Ммм / Бррр</code>) та низхідні зітхання по квінті (<code>5–4–3–2–1</code>) з’єднують регістри.</li>
+        <li><strong>Фази 3 і 4 — Гами, арпеджіо та хор:</strong> Повні октавні гами в <strong>мажорі, натуральному, гармонічному й мелодичному мінорі</strong>, а також тризвукові й октавні арпеджіо модулюють по півтонах для <strong>Хору, Сопрано, Альта, Тенора чи Басу</strong>, за ними йдуть голосні (<code>У → О → А → Е → І</code>) та акорд SATB.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>Живе керування і клавіатура</h4>
+        <p>Плашки вгорі перемикають <strong>Діапазон (SATB)</strong>, <strong>Тембр супроводу</strong> (Фортепіано, Фортепіано + голос або Голос) і <strong>Темп</strong>, а <strong>пілюлі фаз</strong> дозволяють перестрибнути на будь-яку частину. Унизу кнопки <strong>«−1 / +1 півтон»</strong> і <strong>«Повторити»</strong> миттєво коригують висоту, а <strong>жива клавіатура</strong> дає змогу підіграти окремі тони.</p>
+      </div>
+    `,
+    ur: `
+      <h3>5 پروگرام اور وارم اپ کے 4 مراحل</h3>
+      <ul class="article-steps-list">
+        <li><strong>5 دستیاب پروگرام:</strong> چنیں <strong>5 منٹ مکمل وارم اپ</strong> (4 مراحل، 11 مشقیں بشمول میجر اور مائنر اسکیلز)، <strong>مختصر وارم اپ (تقریباً 3 منٹ)</strong>، <strong>اسکیلز (میجر اور مائنر)</strong>، <strong>آرپیجیو اور رجسٹر تربیت</strong> یا <strong>کورس سانس اور سُر کی صفائی</strong>۔</li>
+        <li><strong>مرحلہ 1 – سانس اور جسم:</strong> <code>ffff / ssss</code> پر سانس کا دائرہ اور ہلکی ضربیں (<code>P – T – K</code>) گلے کو دبائے بغیر سانس کے سہارے کو جگاتی ہیں۔</li>
+        <li><strong>مرحلہ 2 – گونج اور آواز کا مقام:</strong> ہلکی گنگناہٹ / ہونٹ لرزانا (<code>Mmm / Brrr</code>) اور اترتی ففتھ آہ (<code>5–4–3–2–1</code>) رجسٹرز کو ملائم جوڑتے ہیں۔</li>
+        <li><strong>مراحل 3 و 4 – اسکیلز، آرپیجیوز اور کورس:</strong> مکمل آکٹیو اسکیلز (<strong>میجر اور نیچرل، ہارمونک و میلوڈک مائنر</strong>) اور آرپیجیوز آپ کی رینج (<strong>کورس مڈ، سوپرانو، آلٹو، ٹینر یا باس</strong>) میں سیمی ٹون کے ساتھ چڑھتے اترتے ہیں، پھر حروفِ علت اور SATB کارڈ آتا ہے۔</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>لائیو کنٹرولز اور کی بورڈ</h4>
+        <p>اوپر چِپس سے <strong>آواز کی رینج (SATB)</strong>، <strong>ساتھ کا ساز</strong> (پیانو، پیانو+آواز یا آواز) اور <strong>ٹیمپو</strong> بدلیں یا <strong>مرحلہ چِپس</strong> سے آگے پیچھے جائیں۔ نیچے <strong>«−1 / +1 سیمی ٹون»</strong> و <strong>«دوبارہ»</strong> دبائیں یا <strong>لائیو کی بورڈ</strong> پر براہِ راست سُر بجائیں۔</p>
+      </div>
+    `,
+    ar: `
+      <h3>5 برامج قابلة للاختيار و 4 مراحل إحماء</h3>
+      <ul class="article-steps-list">
+        <li><strong>5 برامج للاختيار بينها:</strong> اختر <strong>إحماء صوتي كامل (5 دقائق)</strong> (جميع المراحل الـ 4، 11 خطوة تشمل سلالم كبيرة وصغيرة)، أو <strong>إحماء مختصر (~3 دقائق)</strong> لافتتاح سريع للدرس، أو <strong>السلالم (كبير وصغير)</strong>، أو <strong>تمرين الأربيج والانتقال الطبقي</strong> للمرونة، أو <strong>تنفّس الجوقة وضبط الطبقة</strong>.</li>
+        <li><strong>المرحلة 1 – التنفّس والجسد:</strong> كرة تنفّس منتظمة على <code>ffff / ssss</code> ونبضات نطق إيقاعية لطيفة (<code>P – T – K</code>) توقظ دعم التنفّس دون أي ضغط على الحنجرة.</li>
+        <li><strong>المرحلة 2 – الرنين والتموضع:</strong> دندنة مريحة / اهتزاز الشفاه (<code>Mmm / Brrr</code>) وتنهيدات هابطة من خمس نغمات (<code>5–4–3–2–1</code>) تمزج رنين الصدر والرأس بلطف.</li>
+        <li><strong>المرحلتان 3 و 4 – السلالم والأربيج والاندماج الجوقي:</strong> سلالم أوكتاف كاملة في <strong>الكبير وكذلك الصغير الطبيعي والهارموني واللحني</strong> إضافةً إلى أربيج التآلفات والأوكتافات تنتقل تلقائياً بنصف نغمة ضمن نطاقك المختار (<strong>متوسط الجوقة، سوبرانو، ألتو، تينور، أو باس</strong>)، يليها تحوّل الحروف الصوتية (<code>Oo → Oh → Ah → Eh → Ee</code>) وتآلف ختامي متدرج SATB.</li>
+      </ul>
+
+      <div class="article-highlight-box">
+        <h4>أدوات التدريس الحية ولوحة المفاتيح</h4>
+        <p>استخدم الشرائح العلوية في أي وقت لتبديل <strong>النطاق الصوتي (SATB)</strong> و<strong>الصوت</strong> (بيانو، بيانو + صوت، أو صوت) و<strong>السرعة</strong>، أو اقفز مباشرةً بين الأقسام عبر <strong>أزرار المراحل</strong>. انقر <strong>«−1 / +1 نصف نغمة»</strong> و<strong>«إعادة»</strong> أثناء التمرين، أو اعزف نغمات مرجعية منفردة مباشرةً على <strong>لوحة المفاتيح الحية</strong> في الأسفل.</p>
+      </div>
+    `
+  })
+});

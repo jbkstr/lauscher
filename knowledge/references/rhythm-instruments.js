@@ -1,0 +1,296 @@
+// Lauscher • Wissen – references/rhythm-instruments
+"use strict";
+
+registerRenderers("rhythmInstruments", {
+  en: function renderRhythmInstrumentsHTML_EN(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_EN
+    : RHYTHM_INSTRUMENTS_DATA_EN.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>How Percussion Shares One Groove (Frequency Division):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Every instrument claims its own sonic lane so the groove stays crisp: <strong>Kick</strong> at the bottom, <strong>Snare</strong> punching the midrange, <strong>Hi-Hat &amp; Shaker</strong> sparkling at the top.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Band Groove (Kick + Snare + Hat + Shaker)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Role:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
+  fr: function renderRhythmInstrumentsHTML_FR(filterCat = "all") {
+  const ensembleCard = `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Comment les percussions partagent un seul groove (Répartition fréquentielle) :</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Chaque instrument occupe sa propre bande sonore pour garder un groove limpide : la <strong>Grosse caisse</strong> tout en bas, la <strong>Caisse claire</strong> qui claque dans le médium, le <strong>Charleston &amp; Shaker</strong> qui scintillent en haut.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Groove d’ensemble (Kick + Snare + Charly + Shaker)</button>
+      </div>
+    </div>
+  `;
+
+  const items = RHYTHM_INSTRUMENTS_DATA_FR.filter(item => filterCat === "all" || item.category === filterCat);
+  return (filterCat === "all" ? ensembleCard : "") + items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("(")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Rôle :</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
+  es: function renderRhythmInstrumentsHTML_ES(filterCat = "all") {
+  const ensembleCard = `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Cómo se reparten las percusiones un mismo groove (reparto de frecuencias):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Cada instrumento ocupa su propia banda sonora para mantener un groove nítido: el <strong>bombo</strong> abajo del todo, la <strong>caja</strong> que restalla en los medios, el <strong>charles &amp; shaker</strong> que brillan arriba.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Groove de conjunto (kick + snare + charles + shaker)</button>
+      </div>
+    </div>
+  `;
+
+  const items = RHYTHM_INSTRUMENTS_DATA_ES.filter(item => filterCat === "all" || item.category === filterCat);
+  return (filterCat === "all" ? ensembleCard : "") + items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("(")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Función:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
+  it: function renderRhythmInstrumentsHTML_IT(filterCat = "all") {
+  const ensembleCard = `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Come le percussioni si spartiscono lo stesso groove (distribuzione delle frequenze):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Ogni strumento occupa la propria fascia sonora per mantenere un groove nitido: la <strong>grancassa</strong> in fondo, il <strong>rullante</strong> che schiocca sui medi, <strong>hi-hat &amp; shaker</strong> che brillano in alto.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Groove d’insieme (kick + snare + hi-hat + shaker)</button>
+      </div>
+    </div>
+  `;
+
+  const items = RHYTHM_INSTRUMENTS_DATA_IT.filter(item => filterCat === "all" || item.category === filterCat);
+  return (filterCat === "all" ? ensembleCard : "") + items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("(")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Funzione:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
+  pl: function renderRhythmInstrumentsHTML_PL(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_PL
+    : RHYTHM_INSTRUMENTS_DATA_PL.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Jak bębny i perkusjonalia dzielą wspólny groove (podział pasm):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Każdy instrument zajmuje własne piętro częstotliwości, by uniknąć zgiełku: <strong>Stopa</strong> trzyma dół, <strong>Werbel</strong> strzela w środku, a <strong>Hi-hat i Shaker</strong> skrzą się w górze.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Groove zespołu (Stopa + Werbel + Hat + Shaker)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Rola:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
+  tr: function renderRhythmInstrumentsHTML_TR(filterCat = "all") {
+  const ensembleCard = `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Vurmalılar aynı groove'u nasıl paylaşır (frekans dağılımı):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Groove'u berrak tutmak için her çalgı kendi ses bandında yer alır: en altta <strong>bas davul</strong>, ortada patlayan <strong>trampet</strong>, en üstte parlayan <strong>hi-hat &amp; shaker</strong>.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Toplu groove (kick + snare + hi-hat + shaker)</button>
+      </div>
+    </div>
+  `;
+
+  const items = RHYTHM_INSTRUMENTS_DATA_TR.filter(item => filterCat === "all" || item.category === filterCat);
+  return (filterCat === "all" ? ensembleCard : "") + items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("(")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>İşlev:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
+  uk: function renderRhythmInstrumentsHTML_UK(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_UK
+    : RHYTHM_INSTRUMENTS_DATA_UK.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>Як перкусія ділить один ґрув (частотний розподіл праці):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        Кожен інструмент займає власний поверх частот, щоб у міксі не було каші: <strong>Бочка</strong> тримає низ, <strong>Малий барабан</strong> б’є в пробивній середині, а <strong>Хай-хет і Шейкер</strong> іскряться вгорі.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ Ґрув гурту (Бочка + Малий + Хет + Шейкер)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>Роль:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
+  ur: function renderRhythmInstrumentsHTML_UR(filterCat = "all") {
+  const list = filterCat === "all"
+    ? RHYTHM_INSTRUMENTS_DATA_UR
+    : RHYTHM_INSTRUMENTS_DATA_UR.filter(i => i.category === filterCat);
+
+  const ensembleCard = filterCat === "all" ? `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>پرکشن ایک گروو میں جگہ کیسے بانٹتی ہے (فریکوئنسی تقسیم):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        ہر ساز اپنی صوتی گلی سنبھالتا ہے تاکہ گروو صاف رہے: نیچے <strong>کِک</strong>، درمیان میں کڑکتا <strong>اسنیئر</strong>، اور اوپر چمکتے <strong>ہائی ہیٹ اور شیکر</strong>۔
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ بینڈ گروو (کِک + اسنیئر + ہیٹ + شیکر)</button>
+      </div>
+    </div>
+  ` : "";
+
+  return ensembleCard + list.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split(" (")[0]}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>کردار:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+},
+  ar: function renderRhythmInstrumentsHTML_AR(filterCat = "all") {
+  const ensembleCard = `
+    <div class="article-highlight-box" style="margin-bottom:0.2rem;">
+      <h4>كيف تتقاسم الآلات الإيقاعية نمطاً واحداً (توزيع الترددات):</h4>
+      <p style="font-size:0.78rem; color:var(--raccoon-dark); line-height:1.4;">
+        ليبقى الإيقاع واضحاً، تشغل كل آلة نطاقها الصوتي الخاص: <strong>الكيك</strong> في الأسفل، <strong>السنير</strong> ينفجر في الوسط، و<strong>الهاي-هات والشيكر</strong> يتألقان في الأعلى.
+      </p>
+      <div class="k-btn-row" style="margin-top:0.35rem;">
+        <button class="btn-tool" data-play-rhythm="band-groove">▶ إيقاع الفرقة الكامل (كيك + سنير + هاي-هات + شيكر)</button>
+      </div>
+    </div>
+  `;
+
+  const items = RHYTHM_INSTRUMENTS_DATA_AR.filter(item => filterCat === "all" || item.category === filterCat);
+  return (filterCat === "all" ? ensembleCard : "") + items.map(item => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${item.tagClass}">${item.tag}</span>
+        <span class="k-ratio-chip">${item.role.split("(")[0].trim()}</span>
+      </div>
+      <h4>${item.name}</h4>
+      <p><strong>الدور:</strong> ${item.role}</p>
+      <p>${item.desc}</p>
+      ${item.rhythmKey ? `
+        <div class="k-btn-row">
+          <button class="btn-tool" data-play-rhythm="${item.rhythmKey}">▶ ${item.btnLabel}</button>
+        </div>
+      ` : ""}
+    </article>
+  `).join("");
+}
+});

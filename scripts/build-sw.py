@@ -61,6 +61,8 @@ def collect_assets(root: Path) -> list[str]:
         for match in pattern.findall(html):
             if re.match(r"^(https?:|//|data:)", match, re.I):
                 continue
+            if match.startswith("knowledge/") and not match.startswith("knowledge/dist/"):
+                sys.exit(f"Fehler: Wissensquelle statt Sprachpaket in index.html: {match}")
             if match not in rels:
                 rels.append(match)
 

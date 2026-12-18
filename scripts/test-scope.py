@@ -27,17 +27,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Dateien, die Skripte erzeugen (nie von Hand bearbeiten) → Quelle → Build-Befehl
 GENERATED = [
     (re.compile(r"^sw\.js$"), "python3 scripts/build-sw.py"),
+    (re.compile(r"^knowledge/dist/"), "python3 scripts/build-knowledge.py"),
     (re.compile(r"^i18n/dist/"), "python3 scripts/build-i18n.py"),
     (re.compile(r"^lauscher-mobile\.html$"), "python3 scripts/build-mobile-bundle.py"),
     (re.compile(r"^samples/.*-bundle\.js$"), "scripts/samples.sh / build-samples.py (privates Repo)"),
 ]
 # Dateien, die online gehen bzw. im Mobile-Bundle landen (→ build-sw, build-mobile-bundle, Syncs)
+KNOWLEDGE_BUILD_RE = re.compile(r"^(knowledge/(?!dist/).+\.js|scripts/(build-knowledge\.py|compile-knowledge\.js|knowledge_sources\.py))$")
 WEB_RE = re.compile(
-    r"^(index\.html|css/.+\.css|app\.js|audio\.js|i18n\.js|knowledge(-[a-z]{2})?\.js|legal\.js|version\.js"
+    r"^(index\.html|css/.+\.css|app\.js|audio\.js|i18n\.js|knowledge\.js|knowledge/.+\.js|legal\.js|version\.js"
     r"|manifest\.webmanifest|privacy\.html|terms\.html|licenses\.html|js/.+\.js|i18n/[^/]+\.js|css/fonts/.+|css/icons/.+|icons/.+)$"
 )
-JS_LOGIC_RE = re.compile(r"^(app\.js|audio\.js|i18n\.js|js/.+\.js)$")
-TEXT_RE = re.compile(r"^(i18n/[^/]+\.js|knowledge(-[a-z]{2})?\.js|legal\.js)$")
+JS_LOGIC_RE = re.compile(r"^(app\.js|audio\.js|i18n\.js|knowledge\.js|js/.+\.js)$")
+TEXT_RE = re.compile(r"^(i18n/[^/]+\.js|knowledge\.js|knowledge/.+\.js|legal\.js)$")
 CSS_RE = re.compile(r"^css/.+\.css$")
 AUDIO_RE = re.compile(r"^(audio\.js|js/(tuner|tuner-dsp|pitch-capture|sing-match|intonation|soundstage|drone|metronome|midi-play)\.js|samples/.+)$")
 EXERCISE_LAYOUT_RE = re.compile(r"^(css/.+\.css|index\.html|js/(exercises|exercise-stage|exercise-notation|playback|notation|sing-match|soundstage|intonation|midi-play|tutorial|tutorial-recipes|interval-help|mascot-fx)\.js)$")
@@ -167,9 +169,10 @@ def main():
         suite_txt = f"  → {', '.join(sorted(hit))}" if hit else ""
         print(f"  {f:<{width}}  {label}{suite_txt}")
 
-    web_changed = any(WEB_RE.match(f) for f in files)
+    knowledge_src = any(KNOWLEDGE_BUILD_RE.match(f) for f in files)
+    web_changed = knowledge_src or any(WEB_RE.match(f) for f in files)
     js_logic = any(JS_LOGIC_RE.match(f) or f == "index.html" for f in files)
-    text_changed = any(TEXT_RE.match(f) for f in files)
+    text_changed = knowledge_src or any(TEXT_RE.match(f) for f in files)
     i18n_src = any(re.match(r"^i18n/[^/]+\.js$", f) for f in files)
     css_changed = any(CSS_RE.match(f) for f in files)
     test_infra = any(TEST_INFRA_RE.match(f) for f in files)
@@ -179,7 +182,7 @@ def main():
     only_docs = files and all(classify(f) == ["Doku/lokal"] for f in files)
 
     if generated_hits:
-        sources_changed = any(WEB_RE.match(f) for f in files)
+        sources_changed = knowledge_src or any(WEB_RE.match(f) and f not in generated_hits for f in files)
         if sources_changed:
             print("\nℹ Erzeugte Dateien geändert – in Ordnung, solange sie nur per Skript neu gebaut wurden:")
         else:
@@ -195,6 +198,8 @@ def main():
     if only_docs or not files:
         print("    – nichts nötig")
     else:
+        if knowledge_src:
+            print("    python3 scripts/build-knowledge.py              # knowledge/ → knowledge/dist/")
         if test_infra:
             print("    node scripts/run-tests.js                       # Runner/Bibliothek geändert → alle Suiten")
         elif suites:
@@ -211,6 +216,8 @@ def main():
     else:
         if i18n_src:
             steps.append("python3 scripts/build-i18n.py")
+        if knowledge_src:
+            steps.append("python3 scripts/build-knowledge.py")
         if web_changed:
             steps.append("python3 scripts/build-sw.py && python3 scripts/build-mobile-bundle.py")
         strict = " --strict" if text_changed else ""

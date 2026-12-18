@@ -1,0 +1,266 @@
+// Lauscher • Wissen – articles/03-musical-form
+"use strict";
+
+registerArticle({
+  id: "art-musical-form",
+  icon: articleIcon("cat-melody"),
+  badgeClass: "badge-sage",
+  title: text({
+    "de": "Formenlehre",
+    "en": "Musical Form",
+    "fr": "La forme musicale",
+    "es": "La forma musical",
+    "it": "La forma musicale",
+    "pl": "Forma muzyczna",
+    "tr": "Müzik biçimleri",
+    "uk": "Музична форма",
+    "ur": "موسیقی کی ساخت",
+    "ar": "الشكل الموسيقي"
+  }),
+  subtitle: text({
+    "de": "Liedformen, Rondo und Variationen hören, die Sonatenform verstehen",
+    "en": "Hear how sections fit together in binary, ternary, rondo and variation forms",
+    "fr": "Reconnaître les formes binaire et ternaire, le rondo et les variations",
+    "es": "Reconoce las formas binaria y ternaria, el rondó y las variaciones",
+    "it": "Riconoscere la forma binaria e ternaria, il rondò e le variazioni",
+    "pl": "Rozpoznaj formę dwuczęściową i trzyczęściową, rondo oraz wariacje",
+    "tr": "İki ve üç bölmeli biçimleri, rondoyu ve çeşitlemeleri kulaktan tanı",
+    "uk": "Як розпізнати двочастинну й тричастинну форми, рондо та варіації",
+    "ur": "دو حصوں، تین حصوں، رونڈو اور دُھن کی بدلتی صورتوں کو سن کر پہچانو",
+    "ar": "تمييز الصيغة الثنائية والثلاثية والروندو والتنويعات بالسمع"
+  }),
+  tag: text({
+    "de": "Musikalische Form",
+    "en": "Listening to structure",
+    "fr": "Analyse musicale",
+    "es": "Escucha y análisis",
+    "it": "Ascolto e analisi",
+    "pl": "Słuchanie i analiza",
+    "tr": "Dinleme ve çözümleme",
+    "uk": "Слухання й аналіз",
+    "ur": "سننا اور سمجھنا",
+    "ar": "استماع وتحليل"
+  }),
+  render: variants({
+    de: () => renderMusicalFormArticle({
+      heading: "Wann kommt der Anfang wieder?",
+      lead: "Die Form eines Stücks beschreibt, wie seine Teile zusammenhängen. Summ den Anfang mit und hör dann auf drei Dinge. Wo erkennst du eine Wiederholung? Was hat sich verändert? Wo hörst du einen deutlichen Kontrast?",
+      periodTitle: "Vom Motiv zur Periode",
+      period: "Ein Motiv ist eine kurze, markante Idee. Mehrere Motive können eine Phrase bilden, die du in einem Atemzug singst. Hör hier auf die ersten drei Töne. Sie eröffnen beide Hälften einer Periode. Der Vordersatz bleibt wie eine Frage offen, der Nachsatz antwortet mit einem deutlicheren Schluss.",
+      periodPlay: "▶ Frage und Antwort hören",
+      letters: "Für größere Abschnitte vergeben wir Buchstaben. Der erste heißt A. Kehrt er unverändert zurück, schreiben wir wieder A. Eine Variante heißt A′, ein neuer Teil B. In den folgenden Miniaturen dauert jeder Teil zwei Takte.",
+      binary: ["Zweiteilige Liedform", "A steigt in zwei Sprüngen auf und kehrt zum Ausgangston zurück. B setzt hoch ein und steigt in drei längeren Tönen ab. Hier endet das Stück schon mit B."],
+      ternary: ["Dreiteilige Liedform", "Du hörst denselben Anfang. Summ am Ende von B die ersten Töne von A. Diesmal kehrt der ganze erste Teil zurück und rahmt die Mitte ein."],
+      rondo: ["Rondo", "A kehrt als Refrain immer wieder. Dazwischen stehen verschiedene Zwischenteile, die Couplets. Erkennst du C daran, dass derselbe tiefe Ton dreimal kurz erklingt?"],
+      variations: ["Thema mit Variationen", "Das Thema A bleibt in jeder Variation erkennbar. In A′ ändert sich nur der Rhythmus. In A″ verbinden zusätzliche Töne die Sprünge der Melodie. Hör auf den ersten und den letzten Ton."],
+      sonataTitle: "Sonatenhauptsatzform",
+      sonata: "Eine Sonate kann mehrere Sätze haben. Die Sonatenform beschreibt den Aufbau eines einzelnen Satzes. Achte beim Hören darauf, in welcher Tonart ein vertrautes Thema wiederkommt.",
+      stages: [
+        ["Exposition", "Der Hauptsatz beginnt etwa in C-Dur. Eine Überleitung führt zum Seitensatz, hier in G-Dur."],
+        ["Durchführung", "Ein kurzes Motiv wandert durch verschiedene Tonarten. Vielleicht erkennst du es nur noch am Rhythmus."],
+        ["Reprise", "Der Hauptsatz kehrt zurück. Auch der Seitensatz erklingt jetzt in der Grundtonart C-Dur. Eine Coda kann den Satz abrunden."]
+      ],
+      tipTitle: "Dein Hörplan",
+      tip: "Schreib die Form deines Lieblingsstücks als Buchstabenfolge auf. Markiere beim ersten Hören die Grenzen an Pausen oder deutlichen Schlüssen. Prüfe beim zweiten Mal, ob nach jeder Grenze etwas Neues beginnt. Bleibt die Musik bei neuem Strophentext gleich, bleibt auch der Buchstabe gleich.",
+      more: "Melodie & Songform"
+    }),
+    en: () => renderMusicalFormArticle({
+      heading: "When does the opening come back?",
+      lead: "Musical form is the way the sections of a piece fit together. Hum the opening, then listen for repetition, variation and contrast. What comes back exactly as you remember it? What changes? What sounds entirely new?",
+      periodTitle: "From motif to period",
+      period: "A motif is a short, distinctive idea. Several motifs can form a phrase you could sing in one breath. Listen for the same three notes at the start of each half of this period. The antecedent leaves a question hanging. The consequent answers with a stronger cadence.",
+      periodPlay: "▶ Hear the question and answer",
+      letters: "We use letters for larger sections. The first is A. If it returns unchanged, write A again. A modified return is A′ and a new section is B. Each section in these miniatures lasts two bars.",
+      binary: ["Binary form", "A rises in two leaps and returns to its starting note. B starts high and descends in three longer notes. Here the music ends with B."],
+      ternary: ["Ternary form", "The opening is the same. As B ends, hum the first notes of A. This time the whole opening section comes back, framing the middle."],
+      rondo: ["Rondo", "A keeps coming back as the refrain. Different episodes alternate with it. Can you spot C by its three quick repetitions of a low note?"],
+      variations: ["Theme and variations", "The theme A is still audible in each variation. Only the rhythm changes in A′. Extra notes fill in leaps in A″. Listen for the first and last notes."],
+      sonataTitle: "Sonata form",
+      sonata: "A sonata can have several movements. Sonata form describes the shape of a single movement. Listen for the key in which a familiar theme returns.",
+      stages: [
+        ["Exposition", "The primary theme might begin in C major. A transition leads to the secondary theme, here in G major."],
+        ["Development", "A short motif travels through different keys. You might recognise it by its rhythm alone."],
+        ["Recapitulation", "The primary theme returns. Now the secondary theme is in the home key of C major too. A coda may round off the movement."]
+      ],
+      tipTitle: "Map a piece by ear",
+      tip: "Write a row of letters for a favourite song. On the first listen, mark boundaries at pauses or strong cadences. Listen again to check whether each boundary brings new music. If the words change but the tune stays the same in the next verse, keep the same letter.",
+      more: "Melody & Song Form"
+    }),
+    fr: () => renderMusicalFormArticle({
+      heading: "Quand le début revient-il ?",
+      lead: "La forme d’un morceau, c’est la manière dont ses parties s’organisent. Fredonne le début, puis écoute les répétitions, les variations et les contrastes. Qu’est-ce qui revient à l’identique ? Qu’est-ce qui change ? Qu’y a-t-il de nouveau ?",
+      periodTitle: "Du motif à la période",
+      period: "Un motif est une courte idée qui se retient facilement. Plusieurs motifs peuvent former une phrase que tu chantes d’un seul souffle. Écoute les trois notes qui ouvrent chacune des deux parties de cette période. L’antécédent laisse une question en suspens. Le conséquent y répond par une cadence plus marquée.",
+      periodPlay: "▶ Écouter la question et la réponse",
+      letters: "On désigne les grandes parties par des lettres. La première s’appelle A. Si elle revient à l’identique, on écrit encore A. Une version modifiée devient A′ et une nouvelle partie prend la lettre B. Ici, chaque partie dure deux mesures.",
+      binary: ["Forme binaire", "A monte par deux sauts et revient à sa note de départ. B commence dans l’aigu et descend en trois notes plus longues. Ici, le morceau s’achève sur B."],
+      ternary: ["Forme ternaire", "Le début est le même. À la fin de B, fredonne les premières notes de A. Cette fois, la première partie revient en entier et encadre la partie centrale."],
+      rondo: ["Rondo", "A revient plusieurs fois et joue le rôle de refrain. Les couplets qui alternent avec lui sont différents. Reconnais-tu C aux trois répétitions rapides d’une note grave ?"],
+      variations: ["Thème et variations", "Le thème A reste reconnaissable dans chaque variation. Dans A′, seul le rythme change. Dans A″, des notes supplémentaires comblent les sauts de la mélodie. Repère la première et la dernière note."],
+      sonataTitle: "Forme sonate",
+      sonata: "Une sonate peut avoir plusieurs mouvements. La forme sonate décrit la structure d’un mouvement. Dans quelle tonalité un thème familier revient-il ?",
+      stages: [
+        ["Exposition", "Le premier thème commence par exemple en do majeur. Une transition mène au second thème, ici en sol majeur."],
+        ["Développement", "Un court motif passe par plusieurs tonalités. Seul son rythme te permet peut-être de le reconnaître."],
+        ["Réexposition", "Le premier thème revient. Le second se fait entendre lui aussi dans la tonalité principale, do majeur. Une coda peut conclure le mouvement."]
+      ],
+      tipTitle: "À toi de tracer le plan",
+      tip: "Choisis une chanson que tu aimes. À la première écoute, marque les pauses et les cadences nettes. À la seconde, vérifie si chaque repère annonce une nouvelle partie et note les lettres dans l’ordre. Si seules les paroles changent au couplet suivant, garde la même lettre.",
+      more: "Mélodie et forme de la chanson"
+    }),
+    es: () => renderMusicalFormArticle({
+      heading: "¿Cuándo vuelve el comienzo?",
+      lead: "La forma de una pieza es la manera en que se organizan sus partes. Tararea el comienzo y escucha las repeticiones, las variaciones y los contrastes. ¿Qué vuelve sin cambios? ¿Qué se transforma? ¿Qué suena nuevo?",
+      periodTitle: "Del motivo al período",
+      period: "Un motivo es una idea breve y fácil de reconocer. Varios motivos pueden formar una frase que se canta de un solo aliento. Escucha las tres notas que abren las dos mitades de este período. El antecedente deja una pregunta en el aire. El consecuente responde con una cadencia más conclusiva.",
+      periodPlay: "▶ Escuchar la pregunta y la respuesta",
+      letters: "Usamos letras para las secciones grandes. La primera es A. Si vuelve sin cambios, escribimos otra vez A. Una variante se llama A′ y una sección nueva, B. En estas miniaturas cada sección dura dos compases.",
+      binary: ["Forma binaria", "A sube con dos saltos y vuelve a la nota inicial. B empieza en el registro agudo y desciende en tres notas más largas. Aquí la pieza termina en B."],
+      ternary: ["Forma ternaria", "El comienzo es el mismo. Al final de B, tararea las primeras notas de A. Esta vez vuelve la primera sección completa y enmarca la parte central."],
+      rondo: ["Rondó", "A vuelve una y otra vez como estribillo. Entre sus apariciones se intercalan episodios distintos. ¿Reconoces C por las tres repeticiones rápidas de una nota grave?"],
+      variations: ["Tema y variaciones", "El tema A se reconoce en cada variación. En A′ solo cambia el ritmo. En A″ aparecen notas de paso que rellenan los saltos de la melodía. Fíjate en la primera y la última nota."],
+      sonataTitle: "Forma sonata",
+      sonata: "Una sonata puede tener varios movimientos. La forma sonata describe la estructura de un movimiento. Escucha en qué tonalidad reaparece un tema conocido.",
+      stages: [
+        ["Exposición", "El tema principal empieza, por ejemplo, en do mayor. Una transición conduce al segundo tema, aquí en sol mayor."],
+        ["Desarrollo", "Un motivo breve pasa por varias tonalidades. Quizá solo lo reconozcas por el ritmo."],
+        ["Reexposición", "Vuelve el tema principal. Ahora el segundo tema también suena en la tonalidad principal de do mayor. Una coda puede cerrar el movimiento."]
+      ],
+      tipTitle: "Traza un mapa de lo que oyes",
+      tip: "Elige una canción que te guste. En la primera escucha, marca las pausas y las cadencias claras. En la segunda, comprueba si tras cada marca empieza algo nuevo y anota las letras en orden. Si en la siguiente estrofa solo cambia la letra de la canción, conserva el símbolo de la sección.",
+      more: "Melodía y forma de la canción"
+    }),
+    it: () => renderMusicalFormArticle({
+      heading: "Quando ritorna l’inizio?",
+      lead: "La forma di un brano è il modo in cui si organizzano le sue parti. Canticchia l’inizio, poi ascolta le ripetizioni, le variazioni e i contrasti. Che cosa ritorna uguale? Che cosa cambia? Che cosa suona del tutto nuovo?",
+      periodTitle: "Dal motivo al periodo",
+      period: "Un motivo è un’idea breve e riconoscibile. Più motivi possono formare una frase che canti in un solo fiato. Ascolta le tre note che aprono entrambe le metà di questo periodo. L’antecedente lascia in sospeso una domanda. Il conseguente risponde con una cadenza più conclusiva.",
+      periodPlay: "▶ Ascolta domanda e risposta",
+      letters: "Indichiamo le sezioni più ampie con le lettere. La prima è A. Se ritorna identica, scriviamo di nuovo A. Una variante si chiama A′ e una nuova sezione B. In queste miniature ogni sezione dura due battute.",
+      binary: ["Forma binaria", "A sale con due salti e torna alla nota iniziale. B parte nel registro acuto e scende con tre note più lunghe. Qui il brano finisce con B."],
+      ternary: ["Forma ternaria", "L’inizio è lo stesso. Alla fine di B, canticchia le prime note di A. Questa volta la prima sezione ritorna per intero e incornicia la parte centrale."],
+      rondo: ["Rondò", "A ritorna più volte come ritornello. Tra una ripresa e l’altra si inseriscono episodi diversi. Riconosci C dalle tre rapide ripetizioni di una nota grave?"],
+      variations: ["Tema con variazioni", "Il tema A rimane riconoscibile in ogni variazione. In A′ cambia solo il ritmo. In A″ alcune note di passaggio riempiono i salti della melodia. Ascolta la prima e l’ultima nota."],
+      sonataTitle: "Forma sonata",
+      sonata: "Una sonata può avere più movimenti. La forma sonata descrive la struttura di un singolo movimento. Ascolta in quale tonalità ritorna un tema che conosci.",
+      stages: [
+        ["Esposizione", "Il tema principale inizia per esempio in do maggiore. Una transizione porta al secondo tema, qui in sol maggiore."],
+        ["Sviluppo", "Un breve motivo attraversa diverse tonalità. Forse lo riconosci solo dal ritmo."],
+        ["Ripresa", "Ritorna il tema principale. Ora anche il secondo tema è nella tonalità d’impianto di do maggiore. Una coda può concludere il movimento."]
+      ],
+      tipTitle: "Disegna la forma a orecchio",
+      tip: "Scegli una canzone che ti piace. Al primo ascolto segna i punti in cui senti pause o cadenze nette. Al secondo verifica se dopo ogni segno inizia qualcosa di nuovo e scrivi le lettere in ordine. Se nella strofa successiva cambiano solo le parole, mantieni la stessa lettera.",
+      more: "Melodia e forma della canzone"
+    }),
+    pl: () => renderMusicalFormArticle({
+      heading: "Kiedy wraca początek?",
+      lead: "Forma muzyczna mówi o tym, jak łączą się części utworu. Zanuć początek, a potem wsłuchaj się w powtórzenia, zmiany i kontrasty. Co wraca bez zmian? Co się zmienia? Co brzmi zupełnie inaczej?",
+      periodTitle: "Od motywu do okresu",
+      period: "Motyw to krótki, charakterystyczny pomysł muzyczny. Kilka motywów może utworzyć frazę, którą zaśpiewasz na jednym oddechu. Posłuchaj trzech dźwięków rozpoczynających obie połowy tego okresu. Poprzednik brzmi jak pytanie, a następnik odpowiada na nie wyraźniejszą kadencją.",
+      periodPlay: "▶ Posłuchaj pytania i odpowiedzi",
+      letters: "Większe części oznaczamy literami. Pierwsza to A. Gdy wraca bez zmian, znów piszemy A. Jej wariant oznaczamy jako A′, a nową część jako B. W tych miniaturach każda część trwa dwa takty.",
+      binary: ["Forma dwuczęściowa", "W części A melodia wznosi się dwoma skokami i wraca do pierwszego dźwięku. Część B zaczyna się wysoko i opada trzema dłuższymi dźwiękami. Tu utwór kończy się na B."],
+      ternary: ["Forma trzyczęściowa", "Początek jest taki sam. Pod koniec B zanuć pierwsze dźwięki A. Tym razem cała pierwsza część powraca, tworząc ramę dla części środkowej."],
+      rondo: ["Rondo", "Część A powraca wielokrotnie jako refren. Przeplatają się z nim różne kuplety. Czy rozpoznajesz część C po trzech szybkich powtórzeniach niskiego dźwięku?"],
+      variations: ["Temat z wariacjami", "W każdej wariacji słychać temat A. W A′ zmienia się tylko rytm. W A″ dodatkowe dźwięki wypełniają skoki melodii. Zwróć uwagę na pierwszy i ostatni dźwięk."],
+      sonataTitle: "Forma sonatowa",
+      sonata: "Sonata może mieć kilka części. Forma sonatowa opisuje budowę jednej z nich. Posłuchaj, w jakiej tonacji wraca znajomy temat.",
+      stages: [
+        ["Ekspozycja", "Pierwszy temat zaczyna się na przykład w C-dur. Łącznik prowadzi do drugiego tematu, tutaj w G-dur."],
+        ["Przetworzenie", "Krótki motyw wędruje przez różne tonacje. Być może rozpoznasz go tylko po rytmie."],
+        ["Repryza", "Wraca pierwszy temat. Teraz także drugi brzmi w tonacji głównej C-dur. Całość może zamknąć koda."]
+      ],
+      tipTitle: "Rozpisz formę ze słuchu",
+      tip: "Wybierz ulubioną piosenkę. Za pierwszym razem zaznacz pauzy i wyraźne zakończenia. Za drugim sprawdź, czy po każdym z tych miejsc zaczyna się coś nowego, i zapisz kolejne litery. Jeśli w następnej zwrotce zmienia się tylko tekst, zostaw tę samą literę.",
+      more: "Melodia i forma piosenki"
+    }),
+    tr: () => renderMusicalFormArticle({
+      heading: "Başlangıç ne zaman geri dönüyor?",
+      lead: "Bir parçanın biçimi, bölmelerinin nasıl bir araya geldiğini gösterir. Başlangıcı mırıldan, sonra tekrarlara, çeşitlemelere ve karşıtlıklara kulak ver. Neler aynı kalıyor? Neler değişiyor? Nerede yeni bir ezgi duyuyorsun?",
+      periodTitle: "Motiften döneme",
+      period: "Motif, kolayca tanınan kısa bir müzik fikridir. Birkaç motif, tek nefeste söyleyebileceğin bir cümle oluşturabilir. Bu dönemin iki yarısını da başlatan üç sese dikkat et. Öncül cümle bir soru gibi açıkta kalır. Soncul cümle daha kesin bir bitişle yanıt verir.",
+      periodPlay: "▶ Soruyu ve yanıtı dinle",
+      letters: "Büyük bölmeleri harflerle gösteririz. İlki A’dır. Aynen dönerse yine A yazarız. Değişmiş hâline A′, yeni bir bölmeye B deriz. Bu kısa örneklerde her bölme iki ölçü sürer.",
+      binary: ["İki bölmeli şarkı biçimi", "A iki sıçrayışla yükselip ilk sese döner. B tizden başlar ve daha uzun üç sesle aşağı iner. Parça burada B ile biter."],
+      ternary: ["Üç bölmeli şarkı biçimi", "Başlangıç aynı. B biterken A’nın ilk seslerini mırıldan. Bu kez ilk bölme bütünüyle geri gelir ve orta bölmeyi iki yandan çevreler."],
+      rondo: ["Rondo", "A, nakarat olarak tekrar tekrar döner. Araya farklı bölmeler girer. C’yi aynı pes sesin üç kez hızla tekrarlanmasından tanıyabiliyor musun?"],
+      variations: ["Tema ve çeşitlemeler", "Her çeşitlemede A temasını tanıyabilirsin. A′ bölümünde yalnızca ritim değişir. A″ bölümünde ezginin sıçradığı yerleri ek sesler doldurur. İlk ve son sese dikkat et."],
+      sonataTitle: "Sonat biçimi",
+      sonata: "Bir sonat birkaç bölümden oluşabilir. Sonat biçimi tek bir bölümün yapısını anlatır. Tanıdık bir temanın hangi tonda geri döndüğünü dinle.",
+      stages: [
+        ["Sergi", "Ana tema örneğin Do majörde başlar. Bir köprü ikinci temaya götürür. Bu örnekte ikinci tema Sol majördedir."],
+        ["Gelişme", "Kısa bir motif çeşitli tonlarda dolaşır. Belki de onu yalnızca ritminden tanırsın."],
+        ["Yeniden sergi", "Ana tema geri gelir. İkinci tema da artık ana ton olan Do majörde duyulur. Bölüm bir kodayla sona erebilir."]
+      ],
+      tipTitle: "Dinleyerek biçimi çıkar",
+      tip: "Sevdiğin bir şarkıyı seç. İlk dinleyişte duraklamaları ve belirgin bitişleri işaretle. İkinci dinleyişte her işaretten sonra yeni bir şey başlayıp başlamadığına bak ve harfleri sırayla yaz. Sonraki kıtada yalnızca sözler değişiyorsa aynı harfi kullan.",
+      more: "Melodi ve şarkı biçimi"
+    }),
+    uk: () => renderMusicalFormArticle({
+      heading: "Коли повертається початок?",
+      lead: "Музична форма показує, як пов’язані частини твору. Наспівай початок, а потім прислухайся до повторів, змін і контрастів. Що повертається без змін? Що звучить трохи інакше? А що зовсім нове?",
+      periodTitle: "Від мотиву до періоду",
+      period: "Мотив — коротка й виразна музична думка. Кілька мотивів можуть утворити фразу, яку можна проспівати на одному диханні. Послухай три звуки, з яких починаються обидві половини цього періоду. Перше речення звучить як запитання, а друге відповідає переконливішою каденцією.",
+      periodPlay: "▶ Послухати запитання й відповідь",
+      letters: "Великі частини позначаємо літерами. Перша — A. Якщо вона повертається без змін, знову пишемо A. Змінений варіант позначаємо A′, а нову частину — B. У цих мініатюрах кожна частина триває два такти.",
+      binary: ["Двочастинна форма", "У частині A мелодія здіймається двома стрибками й повертається до першого звука. Частина B починається високо й спускається трьома довшими звуками. Тут твір закінчується на B."],
+      ternary: ["Тричастинна форма", "Початок той самий. Наприкінці B наспівай перші звуки A. Цього разу перша частина повертається повністю й обрамляє середину."],
+      rondo: ["Рондо", "Частина A знову й знову повертається як рефрен. З ним чергуються різні епізоди. Чи впізнаєш C за трьома швидкими повторами низького звука?"],
+      variations: ["Тема з варіаціями", "У кожній варіації можна впізнати тему A. В A′ змінюється лише ритм. В A″ додаткові звуки заповнюють стрибки мелодії. Зверни увагу на перший та останній звуки."],
+      sonataTitle: "Сонатна форма",
+      sonata: "Соната може мати кілька частин. Сонатна форма описує будову однієї частини. Послухай, у якій тональності повертається знайома тема.",
+      stages: [
+        ["Експозиція", "Головна партія починається, наприклад, у до мажорі. Сполучна партія веде до побічної, у нашому прикладі в соль мажорі."],
+        ["Розробка", "Короткий мотив проходить через різні тональності. Можливо, ти впізнаєш його лише за ритмом."],
+        ["Реприза", "Головна партія повертається. Тепер і побічна звучить в основній тональності до мажор. Завершувати частину може кода."]
+      ],
+      tipTitle: "Склади схему на слух",
+      tip: "Вибери улюблену пісню. Спершу познач паузи й виразні закінчення. Послухай ще раз, перевір, чи після кожної позначки починається щось нове, і запиши літери по черзі. Якщо в наступному куплеті змінюються лише слова, залиш ту саму літеру.",
+      more: "Мелодія та форма пісні"
+    }),
+    ur: () => renderMusicalFormArticle({
+      heading: "شروع کی دُھن کب لوٹتی ہے؟",
+      lead: "موسیقی کی ساخت سے پتا چلتا ہے کہ دُھن کے حصے آپس میں کیسے جڑے ہیں۔ شروع کے سُر گنگناؤ اور پھر غور سے سنو۔ کیا چیز جوں کی توں دہرائی جاتی ہے؟ کہاں تھوڑی سی تبدیلی آتی ہے؟ کہاں کچھ بالکل نیا سنائی دیتا ہے؟",
+      periodTitle: "موٹیف سے پیریڈ تک",
+      period: "موٹیف ایک چھوٹا سا خیال ہے جسے سن کر پہچاننا آسان ہوتا ہے۔ کئی موٹیف مل کر ایک ایسا فقرہ بنا سکتے ہیں جسے تم ایک سانس میں گا سکو۔ اس پیریڈ کے دونوں حصوں کے شروع میں وہی تین سُر سنو۔ پہلا فقرہ سوال کی طرح ادھورا لگتا ہے۔ دوسرا فقرہ زیادہ واضح اختتام کے ساتھ جواب دیتا ہے۔",
+      periodPlay: "▶ سوال اور جواب سنو",
+      letters: "بڑے حصوں کو حروف سے ظاہر کرتے ہیں۔ پہلا حصہ A ہے۔ وہ جوں کا توں لوٹے تو پھر A لکھو۔ اس کی بدلی ہوئی صورت کو A′ اور نئے حصے کو B کہتے ہیں۔ ان چھوٹی مثالوں میں ہر حصہ دو میزان کا ہے۔",
+      binary: ["دو حصوں والی ساخت", "حصہ A دو چھلانگوں میں اوپر جاتا ہے اور پہلے سُر پر واپس آتا ہے۔ حصہ B اونچے سُر سے شروع ہوتا ہے اور تین لمبے سُروں میں نیچے آتا ہے۔ یہاں دُھن B پر ختم ہو جاتی ہے۔"],
+      ternary: ["تین حصوں والی ساخت", "آغاز وہی ہے۔ جب B ختم ہونے لگے تو A کے پہلے سُر گنگناؤ۔ اس بار پورا پہلا حصہ لوٹتا ہے اور یوں درمیانی حصے کے دونوں طرف ایک ہی دُھن سنائی دیتی ہے۔"],
+      rondo: ["رونڈو", "حصہ A بار بار لوٹتا ہے۔ اس کی ہر واپسی سے پہلے ایک الگ درمیانی حصہ آتا ہے۔ کیا تم ایک ہی نیچے کے سُر کو تیزی سے تین بار سن کر C کو پہچان سکتے ہو؟"],
+      variations: ["مرکزی دُھن اور اس کی بدلتی صورتیں", "ہر بدلی ہوئی صورت میں اصل دُھن A پہچانی جا سکتی ہے۔ A′ میں صرف تال بدلتی ہے۔ A″ میں چھلانگوں کے بیچ کچھ سُر شامل ہو جاتے ہیں۔ پہلے اور آخری سُر پر توجہ دو۔"],
+      sonataTitle: "سوناٹا کی ساخت",
+      sonata: "ایک سوناٹا میں کئی موومنٹ ہو سکتی ہیں۔ سوناٹا فارم ایک موومنٹ کی ساخت کو بیان کرتا ہے۔ سنو کہ جانی پہچانی دُھن کس کلید میں واپس آتی ہے۔",
+      stages: [
+        ["تعارف", "فرض کرو پہلی دُھن سی میجر میں شروع ہوتی ہے۔ ایک رابطہ ہمیں دوسری دُھن تک لے جاتا ہے جو یہاں جی میجر میں ہے۔"],
+        ["توسیع", "ایک چھوٹا سا موٹیف مختلف کلیدوں سے گزرتا ہے۔ شاید تم اسے صرف اس کی تال سے پہچانو۔"],
+        ["واپسی", "پہلی دُھن لوٹ آتی ہے۔ اب دوسری دُھن بھی بنیادی کلید سی میجر میں سنائی دیتی ہے۔ آخر میں کوڈا آ سکتا ہے۔"]
+      ],
+      tipTitle: "سن کر خاکہ بناؤ",
+      tip: "اپنا پسندیدہ گانا چنو۔ پہلی بار سنتے ہوئے وقفوں اور واضح اختتام پر نشان لگاؤ۔ دوبارہ سنو اور دیکھو کہ ہر نشان کے بعد کوئی نئی دُھن شروع ہوتی ہے یا نہیں۔ حروف ترتیب سے لکھو۔ اگر اگلے بند میں صرف الفاظ بدلتے ہیں تو حرف بھی وہی رکھو۔",
+      more: "دُھن اور گانے کی ساخت"
+    }),
+    ar: () => renderMusicalFormArticle({
+      heading: "متى تعود البداية؟",
+      lead: "يصف الشكل الموسيقي كيف ترتبط أجزاء المقطوعة بعضها ببعض. دندن بالبداية ثم أصغِ إلى التكرار والتنويع والتباين. ما الذي يعود كما هو؟ ما الذي يتغيّر؟ وأين تسمع شيئًا جديدًا تمامًا؟",
+      periodTitle: "من الخلية اللحنية إلى الجملة الدورية",
+      period: "الخلية اللحنية فكرة قصيرة يسهل تمييزها. قد تكوّن عدة خلايا عبارة تستطيع غناءها في نفَس واحد. استمع إلى النغمات الثلاث التي يبدأ بها كل شطر من هذه الجملة الدورية. يترك الشطر الأول سؤالًا معلّقًا ويجيب الثاني بقفلة أكثر حسمًا.",
+      periodPlay: "▶ استمع إلى السؤال والجواب",
+      letters: "نرمز إلى الأقسام الكبيرة بالحروف. نسمّي القسم الأول A. إذا عاد دون تغيير نكتب A مجددًا. نرمز إلى صورته المعدّلة بالحرف A′ وإلى قسم جديد بالحرف B. يدوم كل قسم في هذه الأمثلة مازورتين.",
+      binary: ["الصيغة الثنائية", "يصعد اللحن في A بقفزتين ثم يعود إلى نغمة البداية. يبدأ B من نغمة حادّة ويهبط في ثلاث نغمات أطول. هنا تنتهي المقطوعة عند B."],
+      ternary: ["الصيغة الثلاثية", "البداية هي نفسها. حين يوشك B على الانتهاء، دندن بأول نغمات A. هذه المرة يعود القسم الأول كاملًا فيحيط بالقسم الأوسط من الجانبين."],
+      rondo: ["الروندو", "يعود A مرارًا بوصفه اللازمة، وتفصل بين عوداته مقاطع مختلفة. هل تميّز C من تكرار نغمة غليظة واحدة ثلاث مرات متتالية بسرعة؟"],
+      variations: ["اللحن وتنويعاته", "يمكنك تمييز اللحن الأساسي A في كل تنويع. في A′ يتغيّر الإيقاع وحده. وفي A″ تملأ نغمات إضافية الفراغ بين طرفي القفزات اللحنية. ركّز على النغمة الأولى والأخيرة."],
+      sonataTitle: "صيغة السوناتا",
+      sonata: "قد تتكوّن السوناتا من عدّة حركات. تصف صيغة السوناتا بنية حركة واحدة. استمع إلى السلم الذي يعود فيه لحن مألوف.",
+      stages: [
+        ["العرض", "يبدأ الموضوع الأول مثلًا في سلّم دو الكبير. يقودنا مقطع انتقالي إلى الموضوع الثاني، وهنا نسمعه في سلّم صول الكبير."],
+        ["التفاعل", "تتنقّل خلية لحنية قصيرة بين سلّم وآخر. قد لا تتعرّف عليها إلا من إيقاعها."],
+        ["إعادة العرض", "يعود الموضوع الأول. ونسمع الآن الموضوع الثاني أيضًا في السلّم الأساسي، دو الكبير. قد تنتهي الحركة بخاتمة تسمّى الكودا."]
+      ],
+      tipTitle: "ارسم مخططًا لما تسمع",
+      tip: "اختر أغنية تحبها. حدّد عند الاستماع الأول مواضع السكتات والقفلات الواضحة. استمع مجددًا وتحقّق هل يبدأ لحن جديد بعد كل علامة، ثم اكتب الحروف بالترتيب. إذا تغيّرت الكلمات وحدها في المقطع التالي فاحتفظ بالحرف نفسه.",
+      more: "اللحن وبنية الأغنية"
+    })
+  })
+});

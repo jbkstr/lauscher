@@ -1,0 +1,869 @@
+// Lauscher • Wissen – references/modes
+"use strict";
+
+registerRenderers("modes", {
+  de: function(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA
+    : MODES_ENCYCLOPEDIA.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Grundprinzip</span>
+        <span class="k-ratio-chip">Relativ vs. Parallel</span>
+      </div>
+      <h4>Was genau sind Modi (Kirchentonarten)?</h4>
+      <p>
+        Ein <strong>Modus</strong> entsteht, wenn wir denselben Tonvorrat verwenden, aber einen anderen Ton zum ruhenden <strong>Grundton (Tonzentrum)</strong> erklären. Auf den weißen Klaviertasten (C-Dur-Vorrat) ergibt sich so je nach Startton eine komplett andere Folge von Ganz- und Halbtonschritten: Ab <code>D</code> entsteht <em>Dorisch</em>, ab <code>E</code> <em>Phrygisch</em>, ab <code>F</code> <em>Lydisch</em>, ab <code>G</code> <em>Mixolydisch</em>, ab <code>A</code> <em>Äolisch</em> und ab <code>H</code> <em>Lokrisch</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relativ (gleiche Tasten)</h5>
+          <p>Gut für Theorie &amp; Griffbilder: „D-Dorisch benutzt exakt dieselben Töne wie C-Dur.“ Fürs Gehör aber tückisch, weil oft noch C im Ohr nachklingt.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Parallel (gleicher Grundton!)</h5>
+          <p><strong>Der Schlüssel fürs Gehör:</strong> Spiele alle 7 Modi von <code>C</code> aus! Dann zeigt ein einziger Charakterton sofort den Stimmungswechsel (z. B. <code>C → fis</code> = Lydisch, <code>C → b</code> = Mixolydisch).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Das Klang-Spektrum</span>
+        <span class="k-ratio-chip">Hell → Dunkel</span>
+      </div>
+      <h4>Helligkeits-Reihenfolge (im Quintenzirkel)</h4>
+      <p>
+        Ordnet man die 7 Kirchentonarten nicht nach Stufen (1–7), sondern nach ihrer <strong>Helligkeit</strong>, ändert sich von Modus zu Modus jeweils exakt <strong>ein einziger Ton um einen Halbton nach unten</strong> – genau entlang des Quintenzirkels:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydisch (#4)</span>
+        <span class="mode-spec-chip">2. Ionisch</span>
+        <span class="mode-spec-chip">3. Mixolydisch (b7)</span>
+        <span class="mode-spec-chip">4. Dorisch (b3, b7)</span>
+        <span class="mode-spec-chip">5. Äolisch (+b6)</span>
+        <span class="mode-spec-chip">6. Phrygisch (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrisch (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Modi filtern">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Alle (${MODES_ENCYCLOPEDIA.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Dur-Familie (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Moll-Familie (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Moll-Varianten (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (Beispiel über ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Charakterton:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Schrittfolge:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Tonleiter (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Akkordpendel: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Kompositions-Praxis</span>
+        <span class="k-ratio-chip">So bleiben Modi stabil</span>
+      </div>
+      <h4>Wie man modal komponiert, ohne ins normale Dur zu kippen</h4>
+      <ul class="k-physics-list">
+        <li><strong>Tritonus-Falle meiden:</strong> Im klassischen C-Dur bilden <code>F</code> und <code>H</code> zusammen den Tritonus des G7-Akkords, der hart nach C zieht. Vermeide in Dorisch (D) oder Mixolydisch (G) lange V7→I-Wendungen des Stamm-Dur-Akkords, sonst verliert dein Modus sein eigenes Zuhause.</li>
+        <li><strong>Modale Akkordpendel nutzen:</strong> Statt komplexer 4-Akkord-Funktionsketten pendeln modale Stücke meist zwischen dem Grundakkord und genau dem Nachbarakkord, der den <strong>Charakterton</strong> trägt (z. B. <code>Cm – F</code> in C-Dorisch enthält das helle <code>A</code>).</li>
+        <li><strong>Orgelpunkt (Drone):</strong> Ein liegender Grundton + Quinte im Bass verankert den Modus sofort – das Ohr hört jede Skalenstufe automatisch als Spannung relativ zu diesem Zentrum.</li>
+      </ul>
+    </article>
+  `;
+},
+  en: function renderModesReferenceHTML_EN(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_EN
+    : MODES_ENCYCLOPEDIA_EN.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Core Principle</span>
+        <span class="k-ratio-chip">Relative vs. Parallel</span>
+      </div>
+      <h4>What Exactly Are Modes?</h4>
+      <p>
+        A <strong>mode</strong> happens when you use the exact same collection of pitches, yet elevate a different note as your resting <strong>home center (tonic)</strong>. Stick strictly to the white piano keys (C Major notes) and each starting note creates a distinct pattern of whole and half steps: start on <code>D</code> for <em>Dorian</em>, <code>E</code> for <em>Phrygian</em>, <code>F</code> for <em>Lydian</em>, <code>G</code> for <em>Mixolydian</em>, <code>A</code> for <em>Aeolian</em>, or <code>B</code> for <em>Locrian</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Relative (Same Keys)</h5>
+          <p>Handy for keyboard geography: “D Dorian uses the exact same keys as C Major.” Tricky for your ear at first, though, because C still tries to sound like home.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Parallel (Same Root!)</h5>
+          <p><strong>The Ear-Training Key:</strong> Play all 7 modes starting on <code>C</code>! Now one signature note reveals the mood immediately (e.g., <code>C → F#</code> = Lydian, <code>C → Bb</code> = Mixolydian).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">The Modal Brightness Spectrum</span>
+        <span class="k-ratio-chip">Bright → Dark</span>
+      </div>
+      <h4>Sorted by Brightness (Along the Circle of Fifths)</h4>
+      <p>
+        Arrange the 7 church modes from brightest to darkest rather than steps 1–7, and each step swaps literally <strong>one single pitch down a half step</strong> — matching the Circle of Fifths:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydian (#4)</span>
+        <span class="mode-spec-chip">2. Ionian</span>
+        <span class="mode-spec-chip">3. Mixolydian (b7)</span>
+        <span class="mode-spec-chip">4. Dorian (b3, b7)</span>
+        <span class="mode-spec-chip">5. Aeolian (+b6)</span>
+        <span class="mode-spec-chip">6. Phrygian (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrian (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filter modes">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">All (${MODES_ENCYCLOPEDIA_EN.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Major Family (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Minor Family (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Minor Variants (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (Example on ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Color Note:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Step Formula:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Scale (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Chord loop: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Songwriting &amp; Modal Harmony</span>
+        <span class="k-ratio-chip">Holding the Modal Center</span>
+      </div>
+      <h4>How to Write Modally Without Slipping Back Into Major</h4>
+      <ul class="k-physics-list">
+        <li><strong>Dodge the Parent-Key Tritone:</strong> Inside C Major’s notes, <code>F</code> and <code>B</code> form G7’s tritone that yanks ears straight back to C. Writing in D Dorian or G Mixolydian? Avoid dwelling on G7 → C so your chosen mode keeps center stage.</li>
+        <li><strong>Lean on Two-Chord Modal Loops:</strong> Rather than long four-chord chains, modal grooves shuttle gently between the tonic chord and whichever neighbor showcases the <strong>color note</strong> (e.g., <code>Cm – F</code> in C Dorian spotlights bright <code>A</code>).</li>
+        <li><strong>Anchor With a Pedal Drone:</strong> Holding an open root + 5th drone in the bass pins your modal home down immediately — making every melodic color pop cleanly above it.</li>
+      </ul>
+    </article>
+  `;
+},
+  fr: function renderModesReferenceHTML_FR(familyFilter = "all") {
+  const list = MODES_ENCYCLOPEDIA_FR.filter(m => familyFilter === "all" || m.family === familyFilter);
+
+  const introHeader = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Principe fondamental</span>
+        <span class="k-ratio-chip">Relatif vs Parallèle</span>
+      </div>
+      <h4>Qu’est-ce qu’un mode, exactement ?</h4>
+      <p>
+        Un <strong>mode</strong> naît lorsqu’on utilise exactement les mêmes notes mais que l’on élit une autre note comme <strong>centre de repos (tonique)</strong>. Restez sur les seules touches blanches du piano (notes de Do majeur) et chaque point de départ dessine un nouvel enchaînement de tons et demi-tons : partez de <code>Ré</code> pour le <em>Dorien</em>, <code>Mi</code> pour le <em>Phrygien</em>, <code>Fa</code> pour le <em>Lydien</em>, <code>Sol</code> pour le <em>Mixolydien</em>, <code>La</code> pour l’<em>Éolien</em> ou <code>Si</code> pour le <em>Locrien</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Approche relative (Mêmes touches)</h5>
+          <p>Pratique sur le clavier : « Ré Dorien utilise les mêmes touches que Do majeur. » Plus trompeur pour l’oreille au début, car Do continue d’attirer vers lui.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Approche parallèle (Même fondamentale !)</h5>
+          <p><strong>La clé de l’écoute :</strong> jouez les 7 modes en partant de <code>Do</code> ! Une seule note signature révèle alors aussitôt la couleur (ex. <code>Do → Fa♯</code> = Lydien, <code>Do → Si♭</code> = Mixolydien).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Le spectre de luminosité modale</span>
+        <span class="k-ratio-chip">Clair → Sombre</span>
+      </div>
+      <h4>Classés du plus lumineux au plus sombre (selon le cycle des quintes)</h4>
+      <p>
+        Alignez les 7 modes ecclésiastiques du plus radieux au plus ténébreux plutôt que par degrés 1–7 : à chaque étape, une <strong>seule note descend d’un demi-ton</strong> — exactement dans l’ordre du cycle des quintes :
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lydien (#4)</span>
+        <span class="mode-spec-chip">2. Ionien</span>
+        <span class="mode-spec-chip">3. Mixolydien (b7)</span>
+        <span class="mode-spec-chip">4. Dorien (b3, b7)</span>
+        <span class="mode-spec-chip">5. Éolien (+b6)</span>
+        <span class="mode-spec-chip">6. Phrygien (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrien (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtrer les modes">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Tous (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Famille majeure (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Famille mineure (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Variantes mineures (2)</button>
+    </div>
+  `;
+
+  const cards = list.map(m => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+        <span class="k-ratio-chip">${m.formula}</span>
+      </div>
+      <h4>${m.name} (Exemple sur ${m.rootLabel})</h4>
+      <p class="k-char">${m.stammton}</p>
+      <p><strong>Note de couleur :</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Structure :</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+      <p>${m.desc}</p>
+      <p>${m.usage}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Gamme (${m.rootLabel})</button>
+        <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Boucle : ${m.vamp}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const tipsCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Composition &amp; Harmonie modale</span>
+        <span class="k-ratio-chip">Tenir le centre modal</span>
+      </div>
+      <h4>Écrire modal sans retomber malgré soi en Majeur</h4>
+      <ul class="k-physics-list">
+        <li><strong>Évitez le triton de la gamme mère :</strong> Dans les notes de Do majeur, <code>Fa</code> et <code>Si</code> forment le triton de Sol7 qui tire l’oreille tout droit vers Do. Vous composez en Ré Dorien ou Sol Mixolydien ? Évitez d’appuyer sur Sol7 → Do pour protéger le foyer du mode.</li>
+        <li><strong>Appuyez-vous sur des boucles à deux accords :</strong> Au lieu de longues cadences fonctionnelles, faites respirer votre morceau entre la tonique et l’accord voisin contenant la <strong>note caractéristique</strong> (ex. <code>Dom – Fa</code> en Do Dorien met en relief le <code>La</code> lumineux).</li>
+        <li><strong>Ancrez avec un bourdon (pédale) :</strong> Tenir une quinte vide à vide à la basse fixe immédiatement le centre modal — chaque intervalle caractéristique rayonne aussitôt au-dessus.</li>
+      </ul>
+    </article>
+  `;
+
+  return introHeader + `<div class="knowledge-list">${cards}</div>` + tipsCard;
+},
+  es: function renderModesReferenceHTML_ES(familyFilter = "all") {
+  const list = MODES_ENCYCLOPEDIA_ES.filter(m => familyFilter === "all" || m.family === familyFilter);
+
+  const introHeader = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Principio fundamental</span>
+        <span class="k-ratio-chip">Relativo vs. paralelo</span>
+      </div>
+      <h4>¿Qué es exactamente un modo?</h4>
+      <p>
+        Un <strong>modo</strong> nace cuando se usan exactamente las mismas notas pero se elige otra nota como <strong>centro de reposo (tónica)</strong>. Quédate solo en las teclas blancas del piano (notas de Do mayor) y cada punto de partida dibuja una nueva secuencia de tonos y semitonos: empieza en <code>Re</code> para el <em>dórico</em>, <code>Mi</code> para el <em>frigio</em>, <code>Fa</code> para el <em>lidio</em>, <code>Sol</code> para el <em>mixolidio</em>, <code>La</code> para el <em>eólico</em> o <code>Si</code> para el <em>locrio</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Enfoque relativo (mismas teclas)</h5>
+          <p>Práctico en el teclado: «Re dórico usa las mismas teclas que Do mayor». Al principio engaña más al oído, porque Do sigue atrayéndolo.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Enfoque paralelo (¡misma fundamental!)</h5>
+          <p><strong>La clave de la escucha:</strong> ¡toca los 7 modos partiendo de <code>Do</code>! Una sola nota distintiva revela entonces el color al instante (p. ej., <code>Do → Fa♯</code> = lidio, <code>Do → Si♭</code> = mixolidio).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">El espectro de luminosidad modal</span>
+        <span class="k-ratio-chip">Claro → oscuro</span>
+      </div>
+      <h4>Ordenados del más luminoso al más oscuro (según el círculo de quintas)</h4>
+      <p>
+        Ordena los 7 modos eclesiásticos del más radiante al más tenebroso en lugar de por grados 1–7: en cada paso, <strong>una sola nota baja un semitono</strong>, exactamente en el orden del círculo de quintas:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lidio (#4)</span>
+        <span class="mode-spec-chip">2. Jónico</span>
+        <span class="mode-spec-chip">3. Mixolidio (b7)</span>
+        <span class="mode-spec-chip">4. Dórico (b3, b7)</span>
+        <span class="mode-spec-chip">5. Eólico (+b6)</span>
+        <span class="mode-spec-chip">6. Frigio (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrio (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtrar los modos">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Todos (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Familia mayor (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Familia menor (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Variantes menores (2)</button>
+    </div>
+  `;
+
+  const cards = list.map(m => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+        <span class="k-ratio-chip">${m.formula}</span>
+      </div>
+      <h4>${m.name} (ejemplo sobre ${m.rootLabel})</h4>
+      <p class="k-char">${m.stammton}</p>
+      <p><strong>Nota de color:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Estructura:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+      <p>${m.desc}</p>
+      <p>${m.usage}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Escala (${m.rootLabel})</button>
+        <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Bucle: ${m.vamp}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const tipsCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Composición &amp; armonía modal</span>
+        <span class="k-ratio-chip">Mantener el centro modal</span>
+      </div>
+      <h4>Escribir modal sin recaer sin querer en mayor</h4>
+      <ul class="k-physics-list">
+        <li><strong>Evita el tritono de la escala madre:</strong> En las notas de Do mayor, <code>Fa</code> y <code>Si</code> forman el tritono de Sol7, que arrastra el oído directamente hacia Do. ¿Compones en Re dórico o Sol mixolidio? Evita insistir en Sol7 → Do para proteger el hogar del modo.</li>
+        <li><strong>Apóyate en bucles de dos acordes:</strong> En lugar de largas cadencias funcionales, haz respirar tu pieza entre la tónica y el acorde vecino que contiene la <strong>nota característica</strong> (p. ej., <code>Dom – Fa</code> en Do dórico realza el <code>La</code> luminoso).</li>
+        <li><strong>Ancla con un bordón (pedal):</strong> Mantener una quinta vacía en el bajo fija al instante el centro modal: cada intervalo característico brilla enseguida por encima.</li>
+      </ul>
+    </article>
+  `;
+
+  return introHeader + `<div class="knowledge-list">${cards}</div>` + tipsCard;
+},
+  it: function renderModesReferenceHTML_IT(familyFilter = "all") {
+  const list = MODES_ENCYCLOPEDIA_IT.filter(m => familyFilter === "all" || m.family === familyFilter);
+
+  const introHeader = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Principio fondamentale</span>
+        <span class="k-ratio-chip">Relativo vs. parallelo</span>
+      </div>
+      <h4>Che cos’è esattamente un modo?</h4>
+      <p>
+        Un <strong>modo</strong> nasce quando si usano esattamente le stesse note ma si sceglie un’altra nota come <strong>centro di riposo (tonica)</strong>. Resta solo sui tasti bianchi del pianoforte (le note di Do maggiore) e ogni punto di partenza disegna una nuova sequenza di toni e semitoni: parti da <code>Re</code> per il <em>dorico</em>, <code>Mi</code> per il <em>frigio</em>, <code>Fa</code> per il <em>lidio</em>, <code>Sol</code> per il <em>misolidio</em>, <code>La</code> per l’<em>eolio</em> o <code>Si</code> per il <em>locrio</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Approccio relativo (stessi tasti)</h5>
+          <p>Pratico sulla tastiera: «Re dorico usa gli stessi tasti di Do maggiore». All’inizio inganna di più l’orecchio, perché Do continua ad attirarlo.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Approccio parallelo (stessa fondamentale!)</h5>
+          <p><strong>La chiave dell’ascolto:</strong> suona tutti i 7 modi partendo da <code>Do</code>! Una sola nota distintiva rivela subito il colore del modo (ad es. <code>Do → Fa♯</code> = lidio, <code>Do → Si♭</code> = misolidio).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Lo spettro di luminosità modale</span>
+        <span class="k-ratio-chip">Chiaro → scuro</span>
+      </div>
+      <h4>Ordinati dal più luminoso al più scuro (secondo il circolo delle quinte)</h4>
+      <p>
+        Ordina i 7 modi ecclesiastici dal più radioso al più cupo anziché per gradi 1–7: a ogni passo, <strong>una sola nota scende di un semitono</strong>, esattamente nell’ordine del circolo delle quinte:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lidio (#4)</span>
+        <span class="mode-spec-chip">2. Ionico</span>
+        <span class="mode-spec-chip">3. Misolidio (b7)</span>
+        <span class="mode-spec-chip">4. Dorico (b3, b7)</span>
+        <span class="mode-spec-chip">5. Eolio (+b6)</span>
+        <span class="mode-spec-chip">6. Frigio (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. Locrio (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtra i modi">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Tutti (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Famiglia maggiore (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Famiglia minore (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Varianti minori (2)</button>
+    </div>
+  `;
+
+  const cards = list.map(m => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+        <span class="k-ratio-chip">${m.formula}</span>
+      </div>
+      <h4>${m.name} (esempio su ${m.rootLabel})</h4>
+      <p class="k-char">${m.stammton}</p>
+      <p><strong>Nota caratteristica:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Struttura:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+      <p>${m.desc}</p>
+      <p>${m.usage}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Scala (${m.rootLabel})</button>
+        <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Loop: ${m.vamp}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const tipsCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Composizione &amp; armonia modale</span>
+        <span class="k-ratio-chip">Mantenere il centro modale</span>
+      </div>
+      <h4>Scrivere in modo modale senza ricadere involontariamente nel maggiore</h4>
+      <ul class="k-physics-list">
+        <li><strong>Evita il tritono della scala madre:</strong> Nelle note di Do maggiore, <code>Fa</code> e <code>Si</code> formano il tritono di Sol7, che trascina subito l’orecchio verso Do. Stai componendo in Re dorico o Sol misolidio? Evita di insistere su Sol7 → Do per proteggere il centro del modo.</li>
+        <li><strong>Appoggiati su loop di due accordi:</strong> Al posto di lunghe cadenze funzionali, fai respirare il brano tra la tonica e l’accordo vicino che contiene la <strong>nota caratteristica</strong> (ad es. <code>Dom – Fa</code> in Do dorico fa brillare il <code>La</code> luminoso).</li>
+        <li><strong>Ancora il brano con un bordone (pedale):</strong> Tenere una quinta vuota al basso fissa all’istante il centro modale: ogni intervallo caratteristico risalta subito al di sopra.</li>
+      </ul>
+    </article>
+  `;
+
+  return introHeader + `<div class="knowledge-list">${cards}</div>` + tipsCard;
+},
+  pl: function renderModesReferenceHTML_PL(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_PL
+    : MODES_ENCYCLOPEDIA_PL.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Główna zasada</span>
+        <span class="k-ratio-chip">Relatywnie vs. równolegle</span>
+      </div>
+      <h4>Czym są tryby (skale kościelne / modalne)?</h4>
+      <p>
+        <strong>Modus (tryb)</strong> powstaje wtedy, gdy bierzesz dokładnie ten sam zestaw dźwięków, lecz przenosisz środek ciężkości (<strong>tonikę</strong>) na inną nutę. Na samych białych klawiszach (materiale C-dur) każdy inny punkt startu daje inny układ całych tonów i półtonów: zacznij od <code>D</code> — dostaniesz <em>dorycką</em>, od <code>E</code> — <em>frygijską</em>, od <code>F</code> — <em>lidyjską</em>, od <code>G</code> — <em>miksolidyjską</em>, od <code>A</code> — <em>eolską</em>, od <code>H</code> — <em>lokrycką</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Podejście relatywne (Te same klawisze)</h5>
+          <p>Wygodne na klawiaturze: „D-dorycka używa tych samych białych klawiszy co C-dur”. Dla ucha bywa jednak zwodnicze, bo pamięć nadal ściąga do C jako domu.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Podejście równoległe (Wspólna tonika!)</h5>
+          <p><strong>Klucz do kształcenia słuchu:</strong> zagraj wszystkie 7 skal od dźwięku <code>C</code>! Wtedy jedna nuta charakterystyczna natychmiast zdradza nastrój (np. <code>C → Fis</code> = lidyjska, <code>C → B</code> = miksolidyjska).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Spektrum jasności skal</span>
+        <span class="k-ratio-chip">Jasna → ciemna</span>
+      </div>
+      <h4>Uporządkowane według jasności (wzdłuż koła kwintowego)</h4>
+      <p>
+        Ułóż 7 trybów od najbardziej świetlistego do najciemniejszego zamiast kolejności stopni 1–7 — każdy kolejny krok obniża dokładnie <strong>jeden dźwięk o półton</strong>, krok po kroku jak koło kwintowe:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lidyjski (#4)</span>
+        <span class="mode-spec-chip">2. Joński</span>
+        <span class="mode-spec-chip">3. Miksolidyjski (b7)</span>
+        <span class="mode-spec-chip">4. Dorycki (b3, b7)</span>
+        <span class="mode-spec-chip">5. Eolski (+b6)</span>
+        <span class="mode-spec-chip">6. Frygijski (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokrycki (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Filtruj tryby">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Wszystkie (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Durowe (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Molowe (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Odmiany moll (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "variant" ? "tag-sage" : "tag-lilac"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (przykład od ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Dźwięk charakterystyczny:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Budowa kroków (C/P):</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Skala (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Zwrot akordowy: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+  `;
+},
+  tr: function renderModesReferenceHTML_TR(familyFilter = "all") {
+  const list = MODES_ENCYCLOPEDIA_TR.filter(m => familyFilter === "all" || m.family === familyFilter);
+
+  const introHeader = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Temel ilke</span>
+        <span class="k-ratio-chip">İlgili vs. paralel</span>
+      </div>
+      <h4>Mod tam olarak nedir?</h4>
+      <p>
+        Bir <strong>mod</strong>, birebir aynı notaları kullanıp başka bir notayı <strong>dinginlik merkezi (tonik)</strong> seçtiğinde doğar. Sadece piyanonun beyaz tuşlarında kal (Do majör notaları); her başlangıç noktası yeni bir tam-yarım ton dizilimi çizer: <code>Re</code>'den başla <em>doryen</em>, <code>Mi</code>'den <em>frigyen</em>, <code>Fa</code>'dan <em>lidyen</em>, <code>Sol</code>'dan <em>miksolidyen</em>, <code>La</code>'dan <em>eolyen</em> veya <code>Si</code>'den <em>lokriyen</em> elde edersin.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. İlgili yaklaşım (aynı tuşlar)</h5>
+          <p>Klavyede pratiktir: «Re doryen, Do majörle aynı tuşları kullanır.» Başlangıçta kulağı biraz yanıltabilir çünkü Do hâlâ çekim uygular.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Paralel yaklaşım (aynı kök ses!)</h5>
+          <p><strong>Dinlemenin anahtarı:</strong> 7 modun tamamını <code>Do</code>'dan başlayarak çal! Tek bir ayırt edici nota modun rengini anında ele verir (ör. <code>Do → Fa♯</code> = lidyen, <code>Do → Si♭</code> = miksolidyen).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Modal parlaklık spektrumu</span>
+        <span class="k-ratio-chip">Açık → koyu</span>
+      </div>
+      <h4>En parlaktan en koyuya sıralama (beşliler çemberine göre)</h4>
+      <p>
+        7 kilise modunu 1–7 derecelerine göre değil en ışıltılıdan en karanlığa doğru sırala: her adımda <strong>yalnızca tek bir nota bir yarım ton iner</strong>, tam olarak beşliler çemberi sırasıyla:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Lidyen (#4)</span>
+        <span class="mode-spec-chip">2. İyonik</span>
+        <span class="mode-spec-chip">3. Miksolidyen (b7)</span>
+        <span class="mode-spec-chip">4. Doryen (b3, b7)</span>
+        <span class="mode-spec-chip">5. Eolyen (+b6)</span>
+        <span class="mode-spec-chip">6. Frigyen (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. Lokriyen (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Modları filtrele">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Tümü (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Majör ailesi (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Minör ailesi (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Minör varyantları (2)</button>
+    </div>
+  `;
+
+  const cards = list.map(m => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+        <span class="k-ratio-chip">${m.formula}</span>
+      </div>
+      <h4>${m.name} (${m.rootLabel} örneği)</h4>
+      <p class="k-char">${m.stammton}</p>
+      <p><strong>Karakteristik nota:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Yapı:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+      <p>${m.desc}</p>
+      <p>${m.usage}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Dizi (${m.rootLabel})</button>
+        <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Döngü: ${m.vamp}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const tipsCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">Bestecilik &amp; modal armoni</span>
+        <span class="k-ratio-chip">Modal merkezi korumak</span>
+      </div>
+      <h4>İstemeden majöre kaymadan modal yazmak</h4>
+      <ul class="k-physics-list">
+        <li><strong>Ana dizinin tritonundan kaçın:</strong> Do majör notalarında <code>Fa</code> ve <code>Si</code>, kulağı hemen Do'ya çeken Sol7 tritonunu kurar. Re doryen veya Sol miksolidyen mi besteliyorsun? Modun merkezini korumak için Sol7 → Do üzerinde ısrar etmekten kaçın.</li>
+        <li><strong>İki akorlu döngülere yaslan:</strong> Uzun işlevsel kadanslar yerine parçayı tonik ile <strong>karakteristik notayı</strong> içeren komşu akor arasında nefes aldır (ör. Do doryende <code>Dom – Fa</code>, parlak <code>La</code>'yı parlatır).</li>
+        <li><strong>Parçayı bir dem sesiyle (pedal) sabitle:</strong> Basta boş bir beşli tutmak modal merkezi anında kilitler: her karakteristik aralık bunun üzerinde hemen öne çıkar.</li>
+      </ul>
+    </article>
+  `;
+
+  return introHeader + `<div class="knowledge-list">${cards}</div>` + tipsCard;
+},
+  uk: function renderModesReferenceHTML_UK(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_UK
+    : MODES_ENCYCLOPEDIA_UK.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">Головний принцип</span>
+        <span class="k-ratio-chip">Відносний vs. паралельний</span>
+      </div>
+      <h4>Що таке лади (церковні модуси)?</h4>
+      <p>
+        <strong>Лад</strong> виникає, коли ти береш точно той самий набір нот, але призначаєш центром тяжіння (<strong>тонікою</strong>) інший звук. На самих лише білих клавішах (нотах до мажору) кожна нова стартова клавіша дає інший візерунок тонів і півтонів: почни від <code>D</code> — вийде <em>дорійський</em>, від <code>E</code> — <em>фригійський</em>, від <code>F</code> — <em>лідійський</em>, від <code>G</code> — <em>міксолідійський</em>, від <code>A</code> — <em>еолійський</em>, від <code>B</code> — <em>локрійський</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. Відносний погляд (Ті самі клавіші)</h5>
+          <p>Зручно для орієнтації на клавіатурі: «Ре дорійський має ті самі білі клавіші, що й До мажор». Проте на слух спершу підступно, бо вухо ще тягне до До як до дому.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. Паралельний погляд (Спільна тоніка!)</h5>
+          <p><strong>Ключ для розвитку слуху:</strong> грай усі 7 ладів від ноти <code>C</code>! Тоді єдина характерна нота миттєво видає настрій (напр. <code>C → F#</code> = лідійський, <code>C → Bb</code> = міксолідійський).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">Спектр яскравості ладів</span>
+        <span class="k-ratio-chip">Світлий → темний</span>
+      </div>
+      <h4>Упорядковано за світлом (удовж кварто-квінтового кола)</h4>
+      <p>
+        Розташуй 7 ладів від найсяйнішого до найтемнішого замість порядку ступенів 1–7 — і кожен крок опускатиме рівно <strong>одну ноту на півтон</strong>, точно повторюючи рух кварто-квінтовим колом:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. Лідійський (#4)</span>
+        <span class="mode-spec-chip">2. Іонійський</span>
+        <span class="mode-spec-chip">3. Міксолідійський (b7)</span>
+        <span class="mode-spec-chip">4. Дорійський (b3, b7)</span>
+        <span class="mode-spec-chip">5. Еолійський (+b6)</span>
+        <span class="mode-spec-chip">6. Фригійський (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. Локрійський (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="Фільтрувати лади">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">Усі (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">Мажорні (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">Мінорні (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">Варіанти мінору (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "variant" ? "tag-sage" : "tag-lilac"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (приклад від ${m.rootLabel})</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>Барвиста нота:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>Будова тонів (Т/П):</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ Гама (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ Зворот: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+  `;
+},
+  ur: function renderModesReferenceHTML_UR(familyFilter = "all") {
+  const list = familyFilter === "all"
+    ? MODES_ENCYCLOPEDIA_UR
+    : MODES_ENCYCLOPEDIA_UR.filter(m => m.family === familyFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">بنیادی اصول</span>
+        <span class="k-ratio-chip">نسبتی بمقابلہ متوازی</span>
+      </div>
+      <h4>موڈز (Modes) دراصل کیا ہوتے ہیں؟</h4>
+      <p>
+        <strong>موڈ</strong> تب بنتا ہے جب آپ عین وہی سات سُر رکھیں مگر کسی دوسرے سُر کو اپنا گھر یعنی <strong>ٹانک (سا)</strong> مان لیں۔ صرف سفید کنجیاں (C میجر) رکھیں اور ہر نیا نقطہ آغاز الگ مزاج بناتا ہے: <code>D</code> سے <em>ڈورین</em>، <code>E</code> سے <em>فریجین</em>، <code>F</code> سے <em>لِڈین</em>، <code>G</code> سے <em>مکسولیڈین</em>، <code>A</code> سے <em>ایولین</em> اور <code>B</code> سے <em>لوکرین</em>۔
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. نسبتی (Relative — ایک ہی کنجیاں)</h5>
+          <p>کی بورڈ پر مقام جاننے کے لیے آسان: «D ڈورین عین C میجر کی سفید کنجیاں استعمال کرتا ہے۔» مگر شروع میں کان C کو ہی گھر سمجھتا رہتا ہے۔</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. متوازی (Parallel — ایک ہی جڑ!)</h5>
+          <p><strong>کان کی تربیت کی کنجی:</strong> ساتوں موڈز کو <code>C</code> ہی سے شروع کر کے سنیں! فوراً ایک خاص امتیازی سُر پورا مزاج کھول دیتا ہے (مثلاً <code>C → F#</code> = لِڈین، <code>C → Bb</code> = مکسولیڈین)۔</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">موڈل چمک کا اسپیکٹرم</span>
+        <span class="k-ratio-chip">روشن تا گہرا</span>
+      </div>
+      <h4>چمک کے مطابق ترتیب (سرکل آف ففتھس کے ساتھ)</h4>
+      <p>
+        1 سے 7 کے بجائے ساتوں موڈز کو روشن ترین سے گہرے ترین تک ترتیب دیں تو ہر قدم پر عین <strong>ایک سُر آدھا قدم نیچے</strong> اترتا ہے:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. لِڈین (#4)</span>
+        <span class="mode-spec-chip">2. آئیونین</span>
+        <span class="mode-spec-chip">3. مکسولیڈین (b7)</span>
+        <span class="mode-spec-chip">4. ڈورین (b3, b7)</span>
+        <span class="mode-spec-chip">5. ایولین (+b6)</span>
+        <span class="mode-spec-chip">6. فریجین (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. لوکرین (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="موڈز فلٹر کریں">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">تمام (${MODES_ENCYCLOPEDIA_UR.length})</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">میجر خاندان (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">مائنر خاندان (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">مائنر اقسام (2)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(m => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+            <span class="k-ratio-chip">${m.formula}</span>
+          </div>
+          <h4>${m.name} (${m.rootLabel} پر مثال)</h4>
+          <p class="k-char">${m.stammton}</p>
+          <p><strong>امتیازی سُر:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>قدموں کا فارمولا:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+          <p>${m.desc}</p>
+          <p>${m.usage}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-mode-scale="${m.id}">▶ اسکیل (${m.rootLabel})</button>
+            <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ کارڈ لوپ: ${m.vamp}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">گیت نگاری اور موڈل ہارمونی</span>
+        <span class="k-ratio-chip">مرکز قائم رکھنا</span>
+      </div>
+      <h4>موڈل موسیقی لکھتے ہوئے واپس میجر میں پھسلنے سے کیسے بچیں</h4>
+      <ul class="k-physics-list">
+        <li><strong>اصل کلید کے ٹرائی ٹون سے بچیں:</strong> سفید کنجیوں میں <code>F</code> اور <code>B</code> مل کر G7 کا ٹرائی ٹون بناتے ہیں جو کان کو واپس C کی طرف کھینچتا ہے۔ D ڈورین میں G7 → C بجانے سے گریز کریں۔</li>
+        <li><strong>دو کارڈز کے موڈل لوپس استعمال کریں:</strong> طویل کارڈ سلسلوں کے بجائے ٹانک اور اس پڑوسی کارڈ پر جھولیں جو <strong>امتیازی سُر</strong> چمکائے (مثلاً C ڈورین میں <code>Cm – F</code> روشن <code>A</code> ابھارتا ہے)۔</li>
+        <li><strong>باس ڈرون (تانپورہ انداز) قائم کریں:</strong> جڑ + ففتھ کا مستقل ڈرون بجانے سے موڈ کا گھر مضبوط رہتا ہے اور ہر امتیازی سُر چمک اٹھتا ہے۔</li>
+      </ul>
+    </article>
+  `;
+},
+  ar: function renderModesReferenceHTML_AR(familyFilter = "all") {
+  const list = MODES_ENCYCLOPEDIA_AR.filter(m => familyFilter === "all" || m.family === familyFilter);
+
+  const introHeader = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">المبدأ الأساسي</span>
+        <span class="k-ratio-chip">النسبي مقابل الموازي</span>
+      </div>
+      <h4>ما هو النمط (Mode) بالضبط؟</h4>
+      <p>
+        ينشأ <strong>النمط (Mode)</strong> عندما تستخدم مجموعة النغمات نفسها تماماً، ولكنك تختار نغمة مختلفة لتكون <strong>مركز الاستقرار (درجة القرار / التونيك)</strong>. ابقَ على المفاتيح البيضاء للبيانو فقط (نغمات C كبير)؛ كل نقطة بداية ترسم تسلسلاً جديداً من الأبعاد الكاملة والأنصاف: ابدأ من <code>D</code> فتحصل على <em>الدوري</em>، ومن <code>E</code> على <em>الفريجي</em>، ومن <code>F</code> على <em>الليدي</em>، ومن <code>G</code> على <em>الميكسوليدي</em>، ومن <code>A</code> على <em>الإيولي</em>، ومن <code>B</code> على <em>اللوكري</em>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-sage">
+          <h5>1. المقاربة النسبية (المفاتيح نفسها)</h5>
+          <p>عملية لمعرفة جغرافية لوحة المفاتيح: «D دوري يستخدم مفاتيح C كبير نفسها». لكنها قد تربك الأذن في البداية لأن C لا تزال تمارس جاذبيتها.</p>
+        </div>
+        <div class="k-compare-box is-peach">
+          <h5>2. المقاربة الموازية (النغمة الأساسية نفسها!)</h5>
+          <p><strong>مفتاح تدريب الأذن:</strong> اعزف الأنماط السبعة كلها بدءاً من <code>C</code>! عندها تكشف نغمة مميِّزة واحدة لون النمط فوراً (مثل <code>C → F♯</code> = ليدي، <code>C → Bb</code> = ميكسوليدي).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">طيف الإشراق النمطي</span>
+        <span class="k-ratio-chip">مشرق ← داكن</span>
+      </div>
+      <h4>الترتيب من الأكثر إشراقاً إلى الأكثر قتامة (وفق دائرة الخامسات)</h4>
+      <p>
+        رتّب الأنماط السبعة من الأكثر إشراقاً إلى الأكثر قتامة بدلاً من الدرجات 1–7: في كل خطوة <strong>تنخفض نغمة واحدة فقط بمقدار نصف بُعد</strong>، تماماً وفق ترتيب دائرة الخامسات:
+      </p>
+      <div class="mode-spectrum-strip">
+        <span class="mode-spec-chip is-bright">1. ليدي (#4)</span>
+        <span class="mode-spec-chip">2. أيوني</span>
+        <span class="mode-spec-chip">3. ميكسوليدي (b7)</span>
+        <span class="mode-spec-chip">4. دوري (b3, b7)</span>
+        <span class="mode-spec-chip">5. إيولي (+b6)</span>
+        <span class="mode-spec-chip">6. فريجي (+b2)</span>
+        <span class="mode-spec-chip is-dark">7. لوكري (+b5)</span>
+      </div>
+    </article>
+
+    <div class="k-filter-row" aria-label="تصفية الأنماط">
+      <button class="k-filter-pill ${familyFilter === "all" ? "active" : ""}" data-mfilter="all">الكل (9)</button>
+      <button class="k-filter-pill ${familyFilter === "major" ? "active" : ""}" data-mfilter="major">عائلة الكبير (3)</button>
+      <button class="k-filter-pill ${familyFilter === "minor" ? "active" : ""}" data-mfilter="minor">عائلة الصغير (4)</button>
+      <button class="k-filter-pill ${familyFilter === "variant" ? "active" : ""}" data-mfilter="variant">تنويعات الصغير (2)</button>
+    </div>
+  `;
+
+  const cards = list.map(m => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${m.family === "major" ? "tag-peach" : m.family === "minor" ? "tag-lilac" : "tag-sage"}">${m.familyLabel} • ${m.brightness}</span>
+        <span class="k-ratio-chip">${m.formula}</span>
+      </div>
+      <h4>${m.name} (مثال على ${m.rootLabel})</h4>
+      <p class="k-char">${m.stammton}</p>
+      <p><strong>النغمة المميِّزة:</strong> ${m.charNote}</p>
+          <p class="k-step-row"><strong>البنية:</strong><code class="k-step-formula" dir="ltr">${m.steps}</code></p>
+      <p>${m.desc}</p>
+      <p>${m.usage}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-mode-scale="${m.id}">▶ السلم (${m.rootLabel})</button>
+        <button class="btn-tool" data-play-mode-vamp="${m.id}">▶ حلقة تآلفات: ${m.vamp}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const tipsCard = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">التأليف والهارموني النمطي</span>
+        <span class="k-ratio-chip">الحفاظ على مركز النمط</span>
+      </div>
+      <h4>كيف تؤلف نمطياً دون الانزلاق إلى السلم الكبير؟</h4>
+      <ul class="k-physics-list">
+        <li><strong>تجنّب ترايتون السلم الأم:</strong> ضمن نغمات C كبير، يشكّل <code>F</code> و<code>B</code> ترايتون G7 الذي يجذب الأذن فوراً نحو C. هل تؤلف على D دوري أو G ميكسوليدي؟ تجنّب الإلحاح على G7 → C كي يحافظ نمطك على مركزه.</li>
+        <li><strong>اعتمد على حلقات من تآلفين:</strong> بدلاً من القفلات الوظيفية الطويلة، دع القطعة تتنفس بين تآلف القرار والتآلف المجاور الذي يضم <strong>النغمة المميِّزة</strong> (مثل <code>Cm – F</code> في C دوري لإبراز <code>A</code> المشرقة).</li>
+        <li><strong>ثبّت القطعة بنغمة قرار مستمرة (Pedal):</strong> إبقاء خامسة مفتوحة في الباص يرسّخ المركز النمطي فوراً، فتبرز كل مسافة مميِّزة فوقها بوضوح تام.</li>
+      </ul>
+    </article>
+  `;
+
+  return introHeader + `<div class="knowledge-list">${cards}</div>` + tipsCard;
+}
+});

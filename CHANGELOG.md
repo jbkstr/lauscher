@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Improved**
+- Knowledge articles, guides and reference pages are now maintained by topic across all ten languages. New translation checks protect links and listening examples.
+
 ## 0.54.0-beta (Build 72) – 2026-12-18
 
 **Added**

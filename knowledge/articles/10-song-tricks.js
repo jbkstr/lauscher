@@ -1,0 +1,796 @@
+// Lauscher • Wissen – articles/10-song-tricks
+"use strict";
+
+registerArticle({
+  id: "art-song-tricks",
+  icon: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/></svg>",
+  badgeClass: "badge-peach",
+  title: text({
+    "de": "Die besten Song-Eselsbrücken für Intervalle",
+    "en": "Best Song Cues for Recognizing Intervals",
+    "fr": "Les meilleurs airs repères pour les intervalles",
+    "es": "Las mejores canciones de referencia para los intervalos",
+    "it": "Le migliori canzoni di riferimento per gli intervalli",
+    "pl": "Ściągawka melodii do interwałów",
+    "tr": "Aralıklar için en iyi referans şarkılar",
+    "uk": "Шпаргалка мелодій для інтервалів",
+    "ur": "انٹرولز پہچاننے کے لیے مشہور دھنوں کے اشارے",
+    "ar": "أفضل الأغاني الدليلية لتمييز المسافات"
+  }),
+  subtitle: text({
+    "de": "Vom Kuckucksruf über Star Wars bis zu den Simpsons",
+    "en": "From the Jaws motif to Star Wars and The Simpsons",
+    "fr": "Des Dents de la mer à Star Wars, Frère Jacques et Les Simpson",
+    "es": "De «Tiburón» a Star Wars, «Martinillo» y Los Simpson",
+    "it": "Da «Lo squalo» a Star Wars, «Fra Martino» e I Simpson",
+    "pl": "Znane początki utworów — skojarzenia w górę i w dół od pierwszej nuty",
+    "tr": "«Jaws»tan Star Wars'a, «Ali Baba'nın Çiftliği» ve The Simpsons'a",
+    "uk": "Відомі початки пісень — висхідні й низхідні підказки з першого тону",
+    "ur": "Jaws کے سسپنس سے لے کر Star Wars اور The Simpsons تک",
+    "ar": "من لحن Jaws إلى Star Wars و The Simpsons"
+  }),
+  tag: text({
+    "de": "Praxis-Guide",
+    "en": "Practice Guide",
+    "fr": "Méthode pratique",
+    "es": "Método práctico",
+    "it": "Metodo pratico",
+    "pl": "Skojarzenia",
+    "tr": "Pratik yöntem",
+    "uk": "Пам’ятки",
+    "ur": "عملی رہنمائی",
+    "ar": "دليل التمرين"
+  }),
+  render: variants({
+    de: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Merkhilfen fürs Training</span>
+        <h2>Intervalle erkennen mit Liedanfängen</h2>
+        <p class="article-lead">
+          Der schnellste Weg, ein Intervall im Alltag sofort zu erkennen, ist ein vertrautes Lied im Kopf, das genau mit diesem Tonsprung beginnt. Hier ist der Spickzettel für die wichtigsten Sprünge aufwärts:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kleine Sekunde (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Der weiße Hai (Jaws)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Hören</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Große Sekunde (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Alle meine Entchen</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Hören</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kleine Terz (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Hören</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Große Terz (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>Oh When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Hören</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Reine Quarte (P4)</strong>
+              <span>Harry Potter / Hochzeitsmarsch</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Hören</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritonus (TT)</strong>
+              <span>Die Simpsons („The Simp-sons“)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Hören</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Reine Quinte (P5)</strong>
+              <span>Star Wars / Morgen kommt der Weihnachtsmann</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Hören</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Große Sexte (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Hören</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Reine Oktave (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Hören</button>
+          </div>
+        </div>
+      </div>
+    `,
+    en: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Memory Anchors</span>
+        <h2>Spot Intervals Instantly With Famous Openings</h2>
+        <p class="article-lead">
+          The fastest mental shortcut for identifying any leap is anchoring it to the first two notes of an unforgettable melody. Here is your ascending cheat sheet:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Minor 2nd (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Jaws Theme / Pink Panther</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Listen</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Major 2nd (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Frère Jacques</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Listen</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Minor 3rd (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Listen</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Major 3rd (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Listen</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Perfect 4th (P4)</strong>
+              <span>Harry Potter / Here Comes the Bride</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Listen</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritone (TT)</strong>
+              <span>The Simpsons (“The Simp-sons”) / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Listen</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Perfect 5th (P5)</strong>
+              <span>Star Wars / Twinkle, Twinkle, Little Star</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Listen</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Major 6th (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Listen</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Perfect Octave (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Listen</button>
+          </div>
+        </div>
+      </div>
+    `,
+    fr: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Ancrages mélodiques</span>
+        <h2>Reconnaître les intervalles grâce aux débuts célèbres</h2>
+        <p class="article-lead">
+          L’astuce mentale la plus rapide pour identifier un saut est de le rattacher aux deux premières notes d’un thème inoubliable. Voici votre antisèche ascendante :
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Seconde mineure (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Les Dents de la mer (Jaws) / La Panthère rose</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Écouter</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Seconde majeure (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Frère Jacques / Joyeux Anniversaire</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Écouter</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tierce mineure (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Écouter</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tierce majeure (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Écouter</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quarte juste (P4)</strong>
+              <span>La Marseillaise / Harry Potter / Marche nuptiale</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Écouter</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Triton (TT)</strong>
+              <span>Les Simpson (« The Simp-sons ») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Écouter</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quinte juste (P5)</strong>
+              <span>Star Wars / Ah ! vous dirai-je, maman</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Écouter</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Sixte majeure (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Écouter</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Octave juste (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Écouter</button>
+          </div>
+        </div>
+      </div>
+    `,
+    es: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Anclajes melódicos</span>
+        <h2>Reconocer intervalos gracias a comienzos famosos</h2>
+        <p class="article-lead">
+          El truco mental más rápido para identificar un salto es asociarlo a las dos primeras notas de un tema inolvidable. Aquí tienes tu chuleta ascendente:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Segunda menor (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Tiburón (Jaws) / La Pantera Rosa</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Escuchar</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Segunda mayor (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Martinillo / Cumpleaños feliz</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Escuchar</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tercera menor (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Escuchar</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tercera mayor (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Escuchar</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Cuarta justa (P4)</strong>
+              <span>La Marsellesa / Harry Potter / Marcha nupcial</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Escuchar</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritono (TT)</strong>
+              <span>Los Simpson («The Simp-sons») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Escuchar</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quinta justa (P5)</strong>
+              <span>Star Wars / Estrellita, ¿dónde estás?</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Escuchar</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Sexta mayor (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Escuchar</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Octava justa (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Escuchar</button>
+          </div>
+        </div>
+      </div>
+    `,
+    it: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Ancoraggi melodici</span>
+        <h2>Riconoscere gli intervalli grazie a incipit famosi</h2>
+        <p class="article-lead">
+          Il trucco mentale più rapido per identificare un salto è associarlo alle prime due note di un tema indimenticabile. Ecco il tuo promemoria ascendente:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Seconda minore (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Jaws (Lo squalo) / La Pantera Rosa</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Ascolta</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Seconda maggiore (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Fra Martino / Tanti auguri a te (Happy Birthday)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Ascolta</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Terza minore (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Ascolta</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Terza maggiore (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Ascolta</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quarta giusta (P4)</strong>
+              <span>La Marsigliese / Harry Potter / Marcia nuziale</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Ascolta</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tritono (TT)</strong>
+              <span>I Simpson («The Simp-sons») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Ascolta</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Quinta giusta (P5)</strong>
+              <span>Star Wars / Twinkle, Twinkle, Little Star</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Ascolta</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Sesta maggiore (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Ascolta</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Ottava giusta (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Ascolta</button>
+          </div>
+        </div>
+      </div>
+    `,
+    pl: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Kotwice słuchowe</span>
+        <h2>Rozpoznawaj interwały natychmiast dzięki znanym motywom</h2>
+        <p class="article-lead">
+          Najszybsza droga do zapamiętania każdego skoku to skojarzenie go z dwiema pierwszymi nutami niezapomnianej melodii. Oto Twoja ściągawka dla interwałów w górę:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Sekunda mała (2m)</strong>
+              <span>Motyw „Szczęk” (Jaws) / „Różowa Pantera”</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Odtwórz</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Sekunda wielka (2w)</strong>
+              <span>Happy Birthday / Panie Janie</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Odtwórz</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tercja mała (3m)</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Odtwórz</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tercja wielka (3w)</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Odtwórz</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kwarta czysta (P4)</strong>
+              <span>Harry Potter / Marsz weselny Wagnera</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Odtwórz</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tryton (TT)</strong>
+              <span>Simpsonowie („The Simp-sons”) / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Odtwórz</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Kwinta czysta (P5)</strong>
+              <span>Gwiezdne wojny / Twinkle, Twinkle, Little Star</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Odtwórz</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Seksta wielka (6w)</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Odtwórz</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Oktawa czysta (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Odtwórz</button>
+          </div>
+        </div>
+      </div>
+    `,
+    tr: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Melodik çapalar</span>
+        <h2>Ünlü başlangıçlarla aralıkları tanımak</h2>
+        <p class="article-lead">
+          Bir atlayışı tanımanın en hızlı zihinsel yolu, onu unutulmaz bir temanın ilk iki notasıyla eşleştirmektir. İşte çıkıcı aralıklar için cep rehberin:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Küçük ikili (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Jaws / Pembe Panter</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Dinle</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Büyük ikili (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Frère Jacques / İyi ki Doğdun (Happy Birthday)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Dinle</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Küçük üçlü (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Dinle</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Büyük üçlü (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Dinle</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tam dörtlü (P4)</strong>
+              <span>La Marseillaise / Harry Potter / Düğün Marşı</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Dinle</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Triton (TT)</strong>
+              <span>The Simpsons («The Simp-sons») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Dinle</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tam beşli (P5)</strong>
+              <span>Star Wars / Daha Dün Annemizin (Twinkle, Twinkle)</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Dinle</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Büyük altılı (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Dinle</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Tam sekizli / Oktav (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Dinle</button>
+          </div>
+        </div>
+      </div>
+    `,
+    uk: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">Слухові якорі</span>
+        <h2>Миттєво впізнавай інтервали за знайомими мотивами</h2>
+        <p class="article-lead">
+          Найшвидший спосіб запам’ятати будь-який стрибок — прив’язати його до перших двох нот незабутньої мелодії. Ось твоя шпаргалка для висхідних інтервалів:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>Мала секунда (m2)</strong>
+              <span>Тема «Щелепи» (Jaws) / «Рожева пантера»</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ Слухати</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Велика секунда (M2)</strong>
+              <span>Happy Birthday / Frère Jacques</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ Слухати</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Мала терція (m3)</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ Слухати</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Велика терція (M3)</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ Слухати</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Чиста кварта (P4)</strong>
+              <span>Гаррі Поттер / Весільний марш Вагнера</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ Слухати</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Тритон (TT)</strong>
+              <span>Сімпсони («The Simp-sons») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ Слухати</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Чиста квінта (P5)</strong>
+              <span>Зоряні війни / Twinkle, Twinkle, Little Star</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ Слухати</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Велика секста (M6)</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ Слухати</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>Чиста октава (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ Слухати</button>
+          </div>
+        </div>
+      </div>
+    `,
+    ur: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">یادداشت کے لنگر</span>
+        <h2>مشہور گانوں کے آغاز سے فوراً انٹرول پہچانیں</h2>
+        <p class="article-lead">
+          کسی بھی سُر کی چھلانگ پہچاننے کا تیز ترین طریقہ اسے کسی یادگار دھن کے پہلے دو نوٹس سے جوڑ لینا ہے۔ چڑھتے انٹرولز کا فوری نقشہ یہ ہے:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>مائنر سیکنڈ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>Jaws تھیم / Pink Panther</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ سنیں</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>میجر سیکنڈ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Frère Jacques</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ سنیں</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>مائنر تھرڈ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ سنیں</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>میجر تھرڈ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ سنیں</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>پرفیکٹ فورتھ (P4)</strong>
+              <span>Harry Potter / Here Comes the Bride</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ سنیں</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ٹرائی ٹون (TT)</strong>
+              <span>The Simpsons / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ سنیں</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>پرفیکٹ ففتھ (P5)</strong>
+              <span>Star Wars / Twinkle, Twinkle, Little Star</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ سنیں</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>میجر سکستھ (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ سنیں</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>پرفیکٹ آکٹیو (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ سنیں</button>
+          </div>
+        </div>
+      </div>
+    `,
+    ar: () => `
+      <div class="article-body">
+        <span class="k-card-tag tag-peach">مرتكزات الذاكرة</span>
+        <h2>تعرّف إلى المسافات فوراً عبر افتتاحيات شهيرة</h2>
+        <p class="article-lead">
+          أسرع اختصار ذهني لتحديد أي قفزة هو ربطها بأول نغمتين من لحن لا يُنسى. إليك بطاقتك السريعة للمسافات الصاعدة:
+        </p>
+
+        <div class="song-cheat-grid">
+          <div class="song-cheat-row">
+            <div>
+              <strong>ثانية صغيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m2") : "m2"})</strong>
+              <span>لحن Jaws / Pink Panther</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m2">▶ استمع</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ثانية كبيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M2") : "M2"})</strong>
+              <span>Happy Birthday / Frère Jacques</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M2">▶ استمع</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ثالثة صغيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("m3") : "m3"})</strong>
+              <span>Seven Nation Army / Greensleeves</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="m3">▶ استمع</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ثالثة كبيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M3") : "M3"})</strong>
+              <span>When the Saints / Morning Has Broken</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M3">▶ استمع</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>رابعة تامة (P4)</strong>
+              <span>Harry Potter / Here Comes the Bride</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P4">▶ استمع</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>ترايتون (TT)</strong>
+              <span>The Simpsons («The Simp-sons») / Maria</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="TT">▶ استمع</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>خامسة تامة (P5)</strong>
+              <span>Star Wars / Twinkle, Twinkle, Little Star</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P5">▶ استمع</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>سادسة كبيرة (${typeof formatIntervalSymbol === "function" ? formatIntervalSymbol("M6") : "M6"})</strong>
+              <span>My Bonnie Lies Over the Ocean</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="M6">▶ استمع</button>
+          </div>
+          <div class="song-cheat-row">
+            <div>
+              <strong>أوكتاف تام (P8)</strong>
+              <span>Somewhere Over the Rainbow</span>
+            </div>
+            <button class="btn-tool" data-play-interval-mel="P8">▶ استمع</button>
+          </div>
+        </div>
+      </div>
+    `
+  })
+});

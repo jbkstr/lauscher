@@ -8,7 +8,7 @@ passenden Aufruf für die Browser-Konsole aus.
   python3 scripts/text-smoke-scope.py --all-langs   # bei Layout-Änderungen alle 10 statt der Stress-Auswahl
 
 Regeln:
-  - Übersetzungsdateien (i18n/*.js, knowledge-xx.js): genau die Sprachen der geänderten Zeilen
+  - Übersetzungsdateien (i18n/*.js): genau die Sprachen der geänderten Zeilen
     (geänderte deutsche Schlüssel zählen als "de").
   - Layout & Code (css/*.css, index.html, js/*.js …): Stress-Auswahl de, fr, pl, uk, ar, ur
     (Quelle, lange Wörter, kyrillisch, beide RTL-Schriften) – mit --all-langs alle 10.
@@ -100,18 +100,18 @@ def main():
     for f in files:
         name = os.path.basename(f)
         stem = name[:-3] if name.endswith(".js") else name
-        if f.startswith(("i18n/dist/", "scripts/", "docs/", "design/", ".github/")) or f.endswith(".md") or f == "sw.js":
+        if f.startswith(("i18n/dist/", "knowledge/dist/", "scripts/", "docs/", "design/", ".github/")) or f.endswith(".md") or f == "sw.js":
             continue
         if f.startswith("i18n/") and f.endswith(".js"):
             found = langs_from_diff(merge_base, f)
             langs |= found
             groups |= set(I18N_GROUPS.get(stem, ALL_GROUPS))
             reasons.append(f"{f}: Sprachen {', '.join(sorted(found))}")
-        elif re.fullmatch(r"knowledge(-[a-z]{2})?\.js", name):
-            lang = stem.split("-")[1] if "-" in stem else "de"
-            langs.add(lang)
+        elif f == "knowledge.js" or f.startswith("knowledge/"):
+            # Mehrzeilige HTML-Vorlagen können jede Sprache betreffen.
+            langs |= set(layout_langs) | langs_from_diff(merge_base, f)
             groups |= {"knowledge", "knowledge-detail", "categories"}
-            reasons.append(f"{f}: Wissen ({lang})")
+            reasons.append(f"{f}: Wissen")
         elif name == "legal.js":
             langs |= {"de", "en"}
             groups |= {"legal", "modals"}

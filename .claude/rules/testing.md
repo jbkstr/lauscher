@@ -8,6 +8,8 @@ paths:
   - "scripts/test-scope.py"
   - "scripts/finish.py"
   - "scripts/i18n-batch.py"
+  - "scripts/knowledge-batch.py"
+  - "scripts/dump-knowledge.js"
   - "scripts/check-audio-pitch.js"
 ---
 
@@ -69,10 +71,15 @@ Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nic
 
 ## check-project.py, test-scope.py & finish.py
 
-- `finish.py [--quick | --dev | --sync | --sync-only | --tier=deep | --dry-run] [Pfade…]` bündelt die gesamte Nachlauf-Kette in einem Aufruf: liest die Dateiklassifizierung aus `test-scope.py`, führt nur die nötigen Builds (`build-i18n.py`, `build-sw.py`, `build-mobile-bundle.py`) sowie den passenden `check-project.py`-Lauf aus und hält die Ausgabe im Erfolgsfall kompakt (bei Fehler vollständige Ausgabe + Exit-Code). Mit `--dev` werden fehlende Einträge in den 8 Zielsprachen (`fr`…`ar`) vorläufig nur als Hinweis gemeldet (DE + EN bleiben Pflicht), passend zum Batch-Workflow mit [scripts/i18n-batch.py](../../scripts/i18n-batch.py). Mit `--sync` bzw. `--sync-only` werden `sync-android.sh` und `sync-ios.sh` mit `--no-open --skip-build` angestoßen, sodass Builds/Checks nicht dreifach laufen.
+- `finish.py [--quick | --dev | --sync | --sync-only | --tier=deep | --dry-run] [Pfade…]` bündelt die gesamte Nachlauf-Kette in einem Aufruf: liest die Dateiklassifizierung aus `test-scope.py`, führt nur die nötigen Builds (`build-i18n.py`, `build-knowledge.py`, `build-sw.py`, `build-mobile-bundle.py`) sowie den passenden `check-project.py`-Lauf aus und hält die Ausgabe im Erfolgsfall kompakt (bei Fehler vollständige Ausgabe + Exit-Code). Mit `--dev` werden fehlende Einträge in den 8 Zielsprachen (`fr`…`ar`) vorläufig nur als Hinweis gemeldet (DE + EN bleiben Pflicht), passend zum Batch-Workflow mit [scripts/i18n-batch.py](../../scripts/i18n-batch.py). Mit `--sync` bzw. `--sync-only` werden `sync-android.sh` und `sync-ios.sh` mit `--no-open --skip-build` angestoßen, sodass Builds/Checks nicht dreifach laufen.
 - `check-project.py` startet die Logik-Tests als `run-tests.js --tier=<tier> --quiet`. Mit `--no-tests` laufen trotzdem die statischen Wächter (`--tier=fast --suite=guards`, < 1 s), denn sie fangen genau die Fehler reiner CSS- und Textänderungen.
 - **WCAG-Kontrast:** `check-project.py` ruft zusätzlich [scripts/check-css-contrast.py](../../scripts/check-css-contrast.py) mit der Baseline `scripts/css-contrast-baseline.json` auf (~3 s, abschaltbar mit `--no-contrast`). Fehler sind nur Pflicht-Verstöße, die nicht in der Baseline stehen (Fingerabdruck Kategorie | Theme-Variante | Datei | Selektor, ohne Zeilennummer). Behobene Einträge meldet es als Hinweis (auch unter `--strict` kein Fehler) – dann `python3 scripts/check-css-contrast.py --report --write-baseline scripts/css-contrast-baseline.json`. Neue Verstöße korrigieren statt sie in die Baseline zu schreiben.
 - `test-scope.py [--base main] [Pfade…]` ordnet den Diff (Commits seit der Basis, geänderte und neue Dateien) über den Suite-Katalog zu. Es gibt aus, was während der Arbeit, vor dem Commit und nur vor einem Release laufen sollte, einschließlich Audio-Audit, wenn sich Audio-Dateien seit dem letzten Tag geändert haben.
+
+## Wissen prüfen
+
+- `python3 scripts/tests/test_knowledge_batch.py` testet Export, Validierung, Import, Fallback und Paketprüfung in einer temporären Kopie.
+- Vor einem Strukturwechsel `node scripts/dump-knowledge.js /tmp/before.json` ausführen, danach `node scripts/dump-knowledge.js /tmp/after.json /tmp/before.json`. Der Test vergleicht Rohdaten, Funktionsquelltexte und gerenderte Seiten mit `deepStrictEqual`. Der Projektordner ist das Arbeitsverzeichnis. Für ältere Stände kann der Skriptpfad absolut angegeben werden.
 
 ## Browser-Smoke-Tests
 

@@ -188,7 +188,7 @@ def build_map_markdown(root: Path) -> str:
         if rel in seen:
             continue
         seen.add(rel)
-        if rel.startswith(("samples/", "i18n/dist/")) or re.match(r"^knowledge-[a-z]{2}\.js$", rel):
+        if rel.startswith(("samples/", "i18n/dist/", "knowledge/dist/")):
             continue
         full = root / rel
         if not full.is_file():

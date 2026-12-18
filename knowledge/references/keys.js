@@ -1,0 +1,1541 @@
+// Lauscher • Wissen – references/keys
+"use strict";
+
+registerRenderers("keys", {
+  de: function(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Fundament</span>
+        <span class="k-ratio-chip">Tonalität &amp; Vorzeichen</span>
+      </div>
+      <h4>Tonleiter vs. Tonart: Was macht eine Tonart aus?</h4>
+      <p>
+        Eine <strong>Tonleiter</strong> ist die reine Sortierung von Tönen nach ihrer Tonhöhe (z. B. C–D–E–F–G–A–H–C). Eine <strong>Tonart</strong> beschreibt dagegen das gesamte <em>musikalische Beziehungsgeflecht</em> rund um ein Zentrum: Sie legt fest, welcher Ton unser Ruhepol (<strong>Grundton / Tonika</strong>) ist, ob das Geschlecht <strong>Dur</strong> (große Terz, hell-offen) oder <strong>Moll</strong> (kleine Terz, ernst-tief) trägt und welche Töne durch <strong>Vorzeichen</strong> dauerhaft erhöht (♯) oder erniedrigt (♭) werden.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Warum braucht es überhaupt Vorzeichen?</strong>
+          Jede Dur-Tonleiter verlangt exakt dieselben Abstände: <code>G – G – H – G – G – G – H</code> (Halbtöne zwischen 3–4 und 7–8). Starten wir statt auf C auf <code>G</code>, sitzt der 7. Ton <code>F</code> einen Halbton zu tief – erst das Vorzeichen <code>Fis (♯)</code> stellt den echten Leitton her.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Generalvorzeichen vs. Versetzungszeichen</strong>
+          <strong>Generalvorzeichen</strong> stehen direkt hinter dem Notenschlüssel und gelten fürs ganze Stück (bestimmen also die Tonart). Ein lokales <strong>Versetzungszeichen</strong> im Takt gilt nur für diesen Ton in derselben Oktave und nur bis zum nächsten Taktstrich.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Visualisieren &amp; Anhören:</strong> Entdecke das interaktive Quintenzirkel-Rad mit Akkorden &amp; Modulationen.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Zum Quintenzirkel →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Die Logik des Quintenzirkels</span>
+        <span class="k-ratio-chip">3:2 → 12 Zentren</span>
+      </div>
+      <h4>Warum sich alle 12 Tonarten im Kreis anordnen</h4>
+      <p>
+        Nach der Oktave (2:1) ist die <strong>reine Quinte (3:2)</strong> das stärkste akustische Verwandtschaftsverhältnis. Stapelt man immer neue Quinten übereinander (<code>C → G → D → A → E → H → Fis</code>), wandert man im <strong>Uhrzeigersinn</strong> des Quintenzirkels – bei jedem Schritt kommt ein einziges <strong>Kreuz (♯)</strong> hinzu. Wandert man rückwärts in Quarten (<code>C → F → B → Es → As → Des → Ges</code>), entsteht bei jedem Schritt ein neues <strong>Be (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Rechts herum: Kreuz-Tonarten (♯)</h5>
+          <p><strong>Merkspruch Dur:</strong> <em>„Geh Du Alter Esel Hole Fisch“</em> (G, D, A, E, H, Fis).<br><strong>Reihenfolge der ♯:</strong> <code>fis – cis – gis – dis – ais – eis</code> (immer eine Quinte höher; das neueste ♯ ist stets der 7. Ton / Leitton!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Links herum: Be-Tonarten (♭)</h5>
+          <p><strong>Merkspruch Dur:</strong> <em>„Frische Brötchen Essen Asse Des Gesangs“</em> (F, B, Es, As, Des, Ges).<br><strong>Reihenfolge der ♭:</strong> <code>b – es – as – des – ges – ces</code>. Trick: Das <strong>vorletzte ♭</strong> verrät direkt den Dur-Grundton!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Pythagoreisches Komma &amp; Enharmonik:</strong> 12 reine Naturquinten (3:2) sind minimal höher als 7 Oktaven (ca. 23,46 Cent – das <em>Pythagoreische Komma</em>). Erst unsere heutige <strong>gleichstufige Stimmung</strong> verteilt diesen Winz-Fehler auf alle 12 Halbtöne, sodass <code>Fis-Dur</code> (6♯) und <code>Ges-Dur</code> (6♭) exakt denselben Tasten- und Klangort treffen.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Der komplette Tonarten-Atlas</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Tonarten nach Vorzeichen filtern">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">Alle 12 Zentren</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">C / a (0 Vz.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Kreuz (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Be (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} &amp; Parallele ${k.minorName}</h4>
+          <p><strong>Vorzeichen:</strong> ${k.accidentalList}</p>
+          <p><strong>Leitereigene Akkorde:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Kadenz ${k.majorName.split(" ")[0]}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName.split(" ")[0]} (Moll)</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Die 3 Moll-Varianten</span>
+        <span class="k-ratio-chip">Warum Moll 3 Skalen hat</span>
+      </div>
+      <h4>Natürlich, Harmonisch &amp; Melodisch Moll (am Beispiel a-Moll)</h4>
+      <p>
+        Während Dur immer exakt eine Gestalt hat, arbeitet europäische Musik im Moll gleich mit drei Varianten. Der Grund ist der fehlende Halbton-Leitton von der 7. zur 8. Stufe im natürlichen Moll (<code>G → A</code> ist ein Ganzton und zieht schwächer als <code>Gis → A</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Natürliches (Reines) Moll:</strong> Benutzt strikt die Vorzeichen der parallelen Dur-Tonart (<code>a-h-c-d-e-f-g-a</code>). Weich, archaisch, volksliedhaft.</li>
+        <li><strong>Harmonisches Moll:</strong> Erhöht die 7. Stufe (<code>g → gis</code>), damit auf der V. Stufe eine echte <strong>Dur-Dominante (E7)</strong> entsteht. Zwischen <code>f</code> und <code>gis</code> entsteht ein typisch dramatischer Anderthalbtonschritt.</li>
+        <li><strong>Melodisches Moll:</strong> Glättet diesen Sprung für geschmeidige Gesangs- und Basslinien, indem aufwärts auch die 6. Stufe erhöht wird (<code>f → fis, g → gis</code>); klassisch geht es abwärts meist natürlich zurück. Im Jazz bleibt die erhöhte Form fest stehen.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Natürlich a-Moll</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Harmonisch a-Moll</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Melodisch a-Moll</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Verwandtschaften &amp; Modulation</span>
+        <span class="k-ratio-chip">Tonarten wechseln</span>
+      </div>
+      <h4>Wie Tonarten zusammenhängen und ineinander übergehen</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Paralleltonart (3 Halbtöne tiefer)</strong>
+          Teilt exakt denselben Vorrat an Tönen und Vorzeichen: <code>C-Dur ↔ a-Moll</code>, <code>G-Dur ↔ e-Moll</code>. Der Übergang gelingt oft völlig unmerklich durch simple Schwerpunkt-Verlagerung.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Varianttonart (gleicher Grundton)</strong>
+          Bleibt auf demselben Zentrum, wechselt aber Dur und Moll: <code>C-Dur ↔ c-Moll</code> (Unterschied: 3 Vorzeichen!). Starke emotionale Farbänderung (Aufhellung wie die „picardische Terz“ oder Eintrübung).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Quintverwandtschaft (Nachbarn im Zirkel)</strong>
+          Tonarten genau links oder rechts im Zirkel (<code>C-Dur ↔ G-Dur</code> oder <code>F-Dur</code>) unterscheiden sich in nur einem einzigen Ton. Über gemeinsame Akkorde (z. B. <code>Am</code>) gelingen fließende Umdeutungs-Modulationen.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mediantik &amp; Direktrückung</strong>
+          Sprünge um eine Terz (z. B. <code>C-Dur → As-Dur</code> oder <code>E-Dur</code>) tauschen viele Vorzeichen gleichzeitig aus und erzeugen Kinomagie. Eine <em>Rückung</em> (+1 oder +2 Halbtöne am Songende) steigert schlagartig Energie.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Variant C ↔ c</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediantik C → As → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Transponierende Instrumente &amp; Klang</span>
+        <span class="k-ratio-chip">Praxis im Ensemble</span>
+      </div>
+      <h4>Warum Bläser andere Tonarten lesen als das Klavier</h4>
+      <p>
+        Während Klavier, Geige oder Querflöte <strong>in C (klingend)</strong> notieren, lesen viele Blasinstrumente transponiert, damit dieselbe Grifffolge auf unterschiedlich großen Bauformen denselben geschriebenen Ton bleibt:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>B-Instrumente (Trompete, Klarinette, Tenorsaxophon):</strong> Ein geschriebenes <code>C</code> klingt wie ein klingendes <code>B (Bb)</code> – bei Trompete und Klarinette eine große Sekunde tiefer, beim Tenorsaxophon zusätzlich eine Oktave (große None). Klingt das Orchester in <code>B-Dur (2♭)</code>, liest der Trompeter bequem in <code>C-Dur (0 Vz.)</code>!</li>
+        <li><strong>Es-Instrumente (Altsaxophon, Baritonsaxophon):</strong> Ein geschriebenes <code>C</code> klingt wie <code>Es (Eb)</code> (beim Altsaxophon eine große Sexte tiefer, beim Baritonsaxophon zusätzlich eine Oktave). Für klingendes <code>Es-Dur (3♭)</code> liest das Altsaxophon entspanntes <code>C-Dur</code>.</li>
+        <li><strong>F-Instrumente (Waldhorn, Englischhorn):</strong> Ein geschriebenes <code>C</code> klingt als <code>F</code>, also eine reine Quinte tiefer als notiert.</li>
+      </ul>
+      <p class="k-tip"><strong>Klangcharakter von Tonarten:</strong> Vor der modernen gleichstufigen Stimmung klang jede Tonart durch leicht ungleiche Terzen und Quinten merklich anders (<em>Des-Dur samtig-weich</em>, <em>D-Dur strahlend</em>). Heute sind alle 12 Tonarten rechnerisch exakt gleich – ihren speziellen Charakter prägen aber weiterhin <strong>Stimm- und Instrumentenlagen</strong> (leere Saiten, Resonanzen und gewohnte Voicings).</p>
+    </article>
+  `;
+},
+  en: function renderKeysReferenceHTML_EN(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_EN
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_EN.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_EN.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Core Concept</span>
+        <span class="k-ratio-chip">Tonality &amp; Key Signatures</span>
+      </div>
+      <h4>Scale vs. Key: What Actually Makes a Key?</h4>
+      <p>
+        A <strong>scale</strong> is just notes lined up in pitch order (e.g., C–D–E–F–G–A–B–C). A <strong>key</strong> describes the whole <em>magnetic gravity system</em> centered around a home note: it defines your resting point (<strong>Tonic / Root</strong>), your quality (bright <strong>Major</strong> vs. deep <strong>Minor</strong>), and which pitches stay raised (♯) or lowered (♭) via the <strong>key signature</strong>.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Why Do Key Signatures Exist?</strong>
+          Every Major scale demands the exact same step formula: <code>W – W – H – W – W – W – H</code> (half steps between 3–4 and 7–8). Shift from C up to <code>G</code> and degree 7 (<code>F</code>) sits too low — raising it to <code>F#</code> restores the true leading tone.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Key Signatures vs. Accidentals</strong>
+          <strong>Key signatures</strong> sit right next to the clef and apply throughout the entire piece. A local <strong>accidental</strong> inside a bar applies only until the barline for temporary harmonic color.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Explore Visually &amp; By Ear:</strong> Open the interactive Circle of Fifths wheel with live chords &amp; modulations.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Open Circle of Fifths →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Logic of the Circle of Fifths</span>
+        <span class="k-ratio-chip">3:2 → 12 Key Centers</span>
+      </div>
+      <h4>Why All 12 Keys Arrange Cleanly Into a Clock</h4>
+      <p>
+        Right after the octave (2:1), the <strong>Perfect 5th (3:2)</strong> is the tightest harmonic bond in music. Step clockwise up by fifths (<code>C → G → D → A → E → B → F#</code>) and each key adds one new <strong>sharp (♯)</strong>. Step counter-clockwise by fourths (<code>C → F → Bb → Eb → Ab → Db → Gb</code>) and each step adds one new <strong>flat (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Clockwise: Sharp Keys (♯)</h5>
+          <p><strong>Sharp Key Order:</strong> <em>G, D, A, E, B, F#</em>.<br><strong>Sharp Order:</strong> <code>F# – C# – G# – D# – A# – E#</code> (“<em>Father Charles Goes Down And Ends Battle</em>” — the newest sharp is always the 7th degree / leading tone!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Counter-Clockwise: Flat Keys (♭)</h5>
+          <p><strong>Flat Key Order:</strong> <em>F, Bb, Eb, Ab, Db, Gb</em>.<br><strong>Flat Order:</strong> <code>Bb – Eb – Ab – Db – Gb – Cb</code> (“<em>Battle Ends And Down Goes Charles’s Father</em>”). Shortcut: the <strong>second-to-last flat</strong> names the Major tonic!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Pythagorean Comma &amp; Enharmonics:</strong> Stacking 12 pure 3:2 fifths overshoots 7 octaves by ~23.5 cents (the <em>Pythagorean Comma</em>). Modern <strong>12-tone equal temperament</strong> distributes that sliver evenly across all 12 steps so <code>F# Major</code> (6♯) and <code>Gb Major</code> (6♭) meet seamlessly on the exact same piano keys.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Complete 12-Key Atlas</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filter keys by signature">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">All 12 Keys</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">C / Am (0 Sig.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Sharps (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Flats (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} &amp; Relative ${k.minorName}</h4>
+          <p><strong>Key Signature:</strong> ${k.accidentalList}</p>
+          <p><strong>Diatonic Triads:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName} Cadence</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. The 3 Flavors of Minor</span>
+        <span class="k-ratio-chip">Why Minor Has 3 Scales</span>
+      </div>
+      <h4>Natural, Harmonic &amp; Melodic Minor (Shown in A Minor)</h4>
+      <p>
+        While Major keeps one crisp shape, minor music taps into three complementary forms because natural minor lacks a tight half-step leading tone up to tonic (<code>G → A</code> is a whole step, pulling gently rather than snapping like <code>G# → A</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Natural Minor (Aeolian):</strong> Uses the exact key signature of its relative major (<code>A–B–C–D–E–F–G–A</code>). Folky, natural, earthy.</li>
+        <li><strong>Harmonic Minor:</strong> Raises the 7th degree (<code>G → G#</code>) so the V chord turns into a driving <strong>Major Dominant (E7)</strong>. Leaves an exotic 3-semitone jump between <code>F</code> and <code>G#</code>.</li>
+        <li><strong>Melodic Minor:</strong> Smooths out that leap for fluid vocals and bass lines by raising the 6th too while ascending (<code>F → F#, G → G#</code>); classical lines often revert to natural minor coming back down, whereas jazz plays the raised scale both ways.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Natural A Minor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Harmonic A Minor</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Melodic A Minor</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Key Relationships &amp; Modulation</span>
+        <span class="k-ratio-chip">Changing Keys</span>
+      </div>
+      <h4>How Keys Relate &amp; Pivot Smoothly Together</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Relative Minor / Major (3 Semitones Apart)</strong>
+          Share the exact same notes and key signature: <code>C Major ↔ A Minor</code>, <code>G Major ↔ E Minor</code>. Shifting emphasis feels effortless and natural.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Parallel Major / Minor (Same Root)</strong>
+          Keep the identical root note while flipping Major and Minor color: <code>C Major ↔ C Minor</code> (3 flats apart!). Delivers dramatic mood shifts like the bright “Picardy Third.”
+        </div>
+        <div class="physics-fact-item">
+          <strong>Closely Related (Circle Neighbors)</strong>
+          Neighbors one step clockwise or counter-clockwise (<code>C Major ↔ G</code> or <code>F</code>) differ by just one pitch. Pivot chords (like <code>Am</code>) bridge them invisibly.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Chromatic Mediants &amp; Truck-Driver Shift</strong>
+          Moving a 3rd apart (<code>C → Ab</code> or <code>E</code>) swaps many accidentals at once for instant movie magic — while a direct half- or whole-step key lift late in a chorus surges energy.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Parallel C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediant Shift C → Ab → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Transposing Instruments &amp; Key Color</span>
+        <span class="k-ratio-chip">Ensemble Practice</span>
+      </div>
+      <h4>Why Horns Read Different Key Signatures Than Piano</h4>
+      <p>
+        While piano, strings, and flute read <strong>concert pitch (in C)</strong>, many winds transpose so identical written fingerings stay consistent across big and small horn sizes:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Bb Instruments (Trumpet, Clarinet, Tenor Sax):</strong> A written <code>C</code> sounds as concert <code>Bb</code> (a Major 2nd lower on trumpet and clarinet; tenor sax sounds an extra octave lower, a Major 9th). When the band plays in <code>Bb Major (2♭)</code>, trumpet reads clean <code>C Major (0 sig.)</code>!</li>
+        <li><strong>Eb Instruments (Alto Sax, Bari Sax):</strong> A written <code>C</code> sounds as concert <code>Eb</code> (a Major 6th below on alto sax; bari sax sounds an extra octave lower). When the ensemble grooves in <code>Eb Major (3♭)</code>, alto sax breezes along in <code>C Major</code>.</li>
+        <li><strong>F Instruments (French Horn, English Horn):</strong> A written <code>C</code> sounds a Perfect 5th lower on concert <code>F</code>.</li>
+      </ul>
+      <p class="k-tip"><strong>Key “Personality”:</strong> Before modern equal temperament, unequal interval tuning gave every key its own distinct flavor (warm <em>Db</em>, dazzling <em>D</em>). Today all 12 keys share exact math — yet real instruments still color each key uniquely through open strings, horn acoustics, and comfortable vocal ranges.</p>
+    </article>
+  `;
+},
+  fr: function renderKeysReferenceHTML_FR(circleFilter = "all") {
+  const list = KEYS_CIRCLE_DATA_FR.filter(k => circleFilter === "all" || k.group === circleFilter);
+
+  const theoryIntro = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Notion de base</span>
+        <span class="k-ratio-chip">Tonalité &amp; Armures</span>
+      </div>
+      <h4>Gamme vs Tonalité : qu’est-ce qui fait vraiment une tonalité ?</h4>
+      <p>
+        Une <strong>gamme</strong> n’est qu’une liste ordonnée de hauteurs (ex. Do–Ré–Mi–Fa–Sol–La–Si–Do). Une <strong>tonalité</strong> décrit tout le <em>système de gravité magnétique</em> autour d’un foyer : elle fixe le point de repos (<strong>Tonique / Fondamentale</strong>), la couleur (<strong>Majeur</strong> lumineux vs <strong>Mineur</strong> profond) et les altérations permanentes à la clé via l’<strong>armure</strong> (♯ ou ♭).
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Pourquoi existe-t-il des armures ?</strong>
+          Chaque gamme majeure exige exactement le même schéma d’écarts : <code>T – T – ½T – T – T – T – ½T</code> (demi-tons entre 3–4 et 7–8). En partant de <code>Sol</code> au lieu de Do, le 7e degré (<code>Fa</code>) est trop bas — il faut l’élever en <code>Fa♯</code> pour retrouver la sensible !
+        </div>
+        <div class="physics-fact-item">
+          <strong>Armure à la clé vs Altération accidentelle</strong>
+          L’<strong>armure</strong> placée juste à côté de la clé s’applique à tout le morceau. Une <strong>altération accidentelle</strong> au milieu d’une mesure ne vaut que jusqu’à la barre de mesure suivante pour une nuance passagère.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Explorer à l’œil &amp; à l’oreille :</strong> Ouvrez la roue interactive du Cycle des quintes avec accords et modulations en direct.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Ouvrir le Cycle des quintes →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Logique du Cycle des quintes</span>
+        <span class="k-ratio-chip">3:2 → 12 Tonalités</span>
+      </div>
+      <h4>Pourquoi les 12 tonalités forment une horloge parfaite</h4>
+      <p>
+        Juste après l’octave (2:1), la <strong>Quinte juste (3:2)</strong> est le lien harmonique le plus fort en musique. Avancez dans le sens horaire par quintes ascendantes (<code>Do → Sol → Ré → La → Mi → Si → Fa♯</code>) : chaque pas ajoute un nouveau <strong>dièse (♯)</strong>. Reculez dans le sens antihoraire par quartes ascendantes (<code>Do → Fa → Si♭ → Mi♭ → La♭ → Ré♭ → Sol♭</code>) : chaque pas ajoute un nouveau <strong>bémol (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Sens horaire : tonalités à dièses (♯)</h5>
+          <p><strong>Ordre des tonalités :</strong> <em>Sol, Ré, La, Mi, Si, Fa♯</em>.<br><strong>Ordre des dièses :</strong> <code>Fa♯ – Do♯ – Sol♯ – Ré♯ – La♯ – Mi♯</code> (<em>Fa Do Sol Ré La Mi Si</em> — le dernier dièse est toujours la sensible, un demi-ton sous la tonique !).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Sens antihoraire : tonalités à bémols (♭)</h5>
+          <p><strong>Ordre des tonalités :</strong> <em>Fa, Si♭, Mi♭, La♭, Ré♭, Sol♭</em>.<br><strong>Ordre des bémols :</strong> <code>Si♭ – Mi♭ – La♭ – Ré♭ – Sol♭ – Do♭</code> (<em>Si Mi La Ré Sol Do Fa</em>). Astuce : l’<strong>avant-dernier bémol</strong> nomme la tonalité majeure !</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Comma pythagoricien &amp; Enharmonie :</strong> Empiler 12 quintes pures 3:2 dépasse 7 octaves d’environ 23,5 cents (le <em>comma pythagoricien</em>). Le <strong>tempérament égal moderne</strong> répartit ce micro-écart sur les 12 demi-tons si bien que <code>Fa♯ majeur</code> (6♯) et <code>Sol♭ majeur</code> (6♭) coïncident exactement sur les mêmes touches du piano.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Atlas complet des 12 tonalités</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filtrer les tonalités par armure">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">Les 12 tonalités</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">Do / Lam (0 alt.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Dièses (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Bémols (♭)</button>
+    </div>
+  `;
+
+  const keyCards = list.map(k => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${k.group === "neutral" ? "tag-sage" : k.group === "sharp" ? "tag-peach" : "tag-lilac"}">${k.sigBadge}</span>
+        <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+      </div>
+      <h4>${k.majorName} &amp; Relatif ${k.minorName}</h4>
+      <p><strong>Armure :</strong> ${k.accidentalList}</p>
+      <p><strong>Accords diatoniques :</strong> <code>${k.chords}</code></p>
+      <p class="k-tip">${k.instrumentTip}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Cadence ${k.majorName.split(" ")[0]} maj.</button>
+        <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const extraSections = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Les 3 visages du Mineur</span>
+        <span class="k-ratio-chip">Pourquoi 3 gammes mineures</span>
+      </div>
+      <h4>Mineur naturel, harmonique &amp; mélodique (en La mineur)</h4>
+      <p>
+        Là où le majeur garde une forme unique, la musique en mineur utilise trois variantes complémentaires parce que le mineur naturel manque de sensible à un demi-ton sous la tonique (<code>Sol → La</code> fait un ton entier, moins incisif que <code>Sol♯ → La</code>) :
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Mineur naturel (Éolien) :</strong> Reprend exactement l’armure de son relatif majeur (<code>La–Si–Do–Ré–Mi–Fa–Sol–La</code>). Folk, authentique et fluide.</li>
+        <li><strong>Mineur harmonique :</strong> Rehausse le 7e degré (<code>Sol → Sol♯</code>) afin que le degré V devienne une vraie <strong>Dominante majeure (Mi7)</strong>. Laisse un intervalle expressif de 3 demi-tons entre <code>Fa</code> et <code>Sol♯</code>.</li>
+        <li><strong>Mineur mélodique :</strong> Adoucit ce saut pour les chanteurs en haussant aussi le 6e degré à la montée (<code>Fa → Fa♯, Sol → Sol♯</code>) ; le classique redescend souvent en mineur naturel, tandis que le jazz conserve la forme relevée dans les deux sens.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ La mineur naturel</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ La mineur harmonique</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ La mineur mélodique</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Liens entre tonalités &amp; Modulations</span>
+        <span class="k-ratio-chip">Changer de tonalité</span>
+      </div>
+      <h4>Comment les tonalités dialoguent &amp; modulent en douceur</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Ton relatif mineur / majeur (3 demi-tons d’écart)</strong>
+          Partagent exactement les mêmes notes et la même armure : <code>Do majeur ↔ La mineur</code>, <code>Sol majeur ↔ Mi mineur</code>. Basculer d’un centre à l’autre paraît naturel et évident.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Ton homonyme majeur / mineur (Même tonique)</strong>
+          Gardent la même tonique tout en inversant majeur et mineur : <code>Do majeur ↔ Do mineur</code> (3 bémols d’écart !). Offre des bascules théâtrales comme la célèbre « tierce picarde ».
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tonalités voisines (voisines du cycle)</strong>
+          Les voisines à un cran horaire ou antihoraire (<code>Do majeur ↔ Sol</code> ou <code>Fa</code>) ne diffèrent que d’une seule note. Des accords pivots (comme <code>Lam</code>) assurent des transitions imperceptibles.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Médiantes chromatiques &amp; Modulation d’un ton</strong>
+          Glisser d’une tierce (<code>Do → La♭</code> ou <code>Mi</code>) change plusieurs altérations d’un coup pour un effet grand écran immédiat — tandis qu’une montée directe d’un demi-ton ou d’un ton au dernier refrain décuple l’énergie.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Homonymes Do ↔ Dom</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Médiante Do → La♭ → Do</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Instruments transpositeurs &amp; Couleur des tons</span>
+        <span class="k-ratio-chip">Pratique d’ensemble</span>
+      </div>
+      <h4>Pourquoi les vents ne lisent pas la même armure que le piano</h4>
+      <p>
+        Alors que piano, cordes et flûte lisent en <strong>ut (son réel)</strong>, de nombreux vents transposent afin que des doigtés identiques restent valables d’un modèle à l’autre :
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Instruments en Si♭ (Trompette, Clarinette, Saxophone ténor) :</strong> Un <code>Do</code> écrit sonne comme un <code>Si♭</code> réel (une seconde majeure plus bas pour la trompette et la clarinette, une octave de plus – une neuvième majeure – pour le sax ténor). Quand le groupe joue en <code>Si♭ majeur (2♭)</code>, la trompette lit tranquillement en <code>Do majeur (0 altération)</code> !</li>
+        <li><strong>Instruments en Mi♭ (Saxophone alto, Sax baryton) :</strong> Un <code>Do</code> écrit sonne comme un <code>Mi♭</code> réel (une sixte majeure en dessous pour le sax alto, une octave de plus pour le sax baryton). Quand l’ensemble joue en <code>Mi♭ majeur (3♭)</code>, le sax alto lit en <code>Do majeur</code>.</li>
+        <li><strong>Instruments en Fa (Cor d’harmonie, Cor anglais) :</strong> Un <code>Do</code> écrit sonne une quinte juste plus bas sur un <code>Fa</code> réel.</li>
+      </ul>
+      <p class="k-tip"><strong>« Caractère » des tonalités :</strong> Avant le tempérament égal, les inégalités d’accordage donnaient à chaque tonalité un parfum propre (<em>Ré♭</em> velouté, <em>Ré</em> éclatant). Aujourd’hui, les 12 tons partagent les mêmes rapports mathématiques — mais les vrais instruments continuent de colorer chaque tonalité par leurs cordes à vide, leur perce acoustique et la tessiture vocale.</p>
+    </article>
+  `;
+
+  return theoryIntro + `<div class="knowledge-list">${keyCards}</div>` + extraSections;
+},
+  es: function renderKeysReferenceHTML_ES(circleFilter = "all") {
+  const list = KEYS_CIRCLE_DATA_ES.filter(k => circleFilter === "all" || k.group === circleFilter);
+
+  const theoryIntro = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Concepto básico</span>
+        <span class="k-ratio-chip">Tonalidad &amp; armaduras</span>
+      </div>
+      <h4>Escala vs. tonalidad: ¿qué hace realmente una tonalidad?</h4>
+      <p>
+        Una <strong>escala</strong> no es más que una lista ordenada de alturas (p. ej., Do–Re–Mi–Fa–Sol–La–Si–Do). Una <strong>tonalidad</strong> describe todo el <em>sistema de gravedad magnética</em> alrededor de un centro: fija el punto de reposo (<strong>tónica / fundamental</strong>), el color (<strong>mayor</strong> luminoso vs. <strong>menor</strong> profundo) y las alteraciones permanentes mediante la <strong>armadura</strong> (♯ o ♭).
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>¿Por qué existen las armaduras?</strong>
+          Toda escala mayor exige exactamente el mismo esquema de distancias: <code>T – T – ½T – T – T – T – ½T</code> (semitonos entre 3–4 y 7–8). Si se parte de <code>Sol</code> en lugar de Do, el 7.º grado (<code>Fa</code>) queda demasiado bajo: ¡hay que subirlo a <code>Fa♯</code> para recuperar la sensible!
+        </div>
+        <div class="physics-fact-item">
+          <strong>Armadura vs. alteración accidental</strong>
+          La <strong>armadura</strong>, colocada justo al lado de la clave, se aplica a toda la pieza. Una <strong>alteración accidental</strong> en medio de un compás solo vale hasta la siguiente barra de compás, para un matiz pasajero.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Explorar con la vista &amp; el oído:</strong> Abre la rueda interactiva del círculo de quintas con acordes y modulaciones en directo.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Abrir el círculo de quintas →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Lógica del círculo de quintas</span>
+        <span class="k-ratio-chip">3:2 → 12 tonalidades</span>
+      </div>
+      <h4>Por qué las 12 tonalidades forman un reloj perfecto</h4>
+      <p>
+        Justo después de la octava (2:1), la <strong>quinta justa (3:2)</strong> es el vínculo armónico más fuerte de la música. Avanza en el sentido de las agujas del reloj por quintas ascendentes (<code>Do → Sol → Re → La → Mi → Si → Fa♯</code>): cada paso añade un nuevo <strong>sostenido (♯)</strong>. Retrocede en sentido contrario por cuartas ascendentes (<code>Do → Fa → Si♭ → Mi♭ → La♭ → Re♭ → Sol♭</code>): cada paso añade un nuevo <strong>bemol (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Sentido horario: tonalidades con sostenidos (♯)</h5>
+          <p><strong>Orden de las tonalidades:</strong> <em>Sol, Re, La, Mi, Si, Fa♯</em>.<br><strong>Orden de los sostenidos:</strong> <code>Fa♯ – Do♯ – Sol♯ – Re♯ – La♯ – Mi♯</code> (<em>Fa Do Sol Re La Mi Si</em>: ¡el último sostenido es siempre la sensible, un semitono por debajo de la tónica!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Sentido antihorario: tonalidades con bemoles (♭)</h5>
+          <p><strong>Orden de las tonalidades:</strong> <em>Fa, Si♭, Mi♭, La♭, Re♭, Sol♭</em>.<br><strong>Orden de los bemoles:</strong> <code>Si♭ – Mi♭ – La♭ – Re♭ – Sol♭ – Do♭</code> (<em>Si Mi La Re Sol Do Fa</em>). Truco: ¡el <strong>penúltimo bemol</strong> da nombre a la tonalidad mayor!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Coma pitagórica &amp; enarmonía:</strong> Apilar 12 quintas puras 3:2 supera 7 octavas en unos 23,5 cents (la <em>coma pitagórica</em>). El <strong>temperamento igual moderno</strong> reparte esa microdiferencia entre los 12 semitonos, de modo que <code>Fa♯ mayor</code> (6♯) y <code>Sol♭ mayor</code> (6♭) coinciden exactamente en las mismas teclas del piano.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Atlas completo de las 12 tonalidades</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filtrar las tonalidades por armadura">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">Las 12 tonalidades</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">Do / Lam (0 alt.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Sostenidos (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Bemoles (♭)</button>
+    </div>
+  `;
+
+  const keyCards = list.map(k => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${k.group === "neutral" ? "tag-sage" : k.group === "sharp" ? "tag-peach" : "tag-lilac"}">${k.sigBadge}</span>
+        <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+      </div>
+      <h4>${k.majorName} &amp; relativo ${k.minorName}</h4>
+      <p><strong>Armadura:</strong> ${k.accidentalList}</p>
+      <p><strong>Acordes diatónicos:</strong> <code>${k.chords}</code></p>
+      <p class="k-tip">${k.instrumentTip}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Cadencia ${k.majorName.split(" ")[0]} may.</button>
+        <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const extraSections = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Las 3 caras del menor</span>
+        <span class="k-ratio-chip">Por qué hay 3 escalas menores</span>
+      </div>
+      <h4>Menor natural, armónica &amp; melódica (en La menor)</h4>
+      <p>
+        Mientras el mayor mantiene una forma única, la música en menor usa tres variantes complementarias porque al menor natural le falta una sensible a un semitono de la tónica (<code>Sol → La</code> es un tono entero, menos incisivo que <code>Sol♯ → La</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Menor natural (eólica):</strong> Toma exactamente la armadura de su relativo mayor (<code>La–Si–Do–Re–Mi–Fa–Sol–La</code>). Folk, auténtica y fluida.</li>
+        <li><strong>Menor armónica:</strong> Eleva el 7.º grado (<code>Sol → Sol♯</code>) para que el grado V se convierta en una verdadera <strong>dominante mayor (Mi7)</strong>. Deja un intervalo expresivo de 3 semitonos entre <code>Fa</code> y <code>Sol♯</code>.</li>
+        <li><strong>Menor melódica:</strong> Suaviza ese salto para los cantantes elevando también el 6.º grado al subir (<code>Fa → Fa♯, Sol → Sol♯</code>); la música clásica suele bajar de nuevo en menor natural, mientras que el jazz mantiene la forma elevada en ambos sentidos.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ La menor natural</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ La menor armónica</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ La menor melódica</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Relaciones entre tonalidades &amp; modulaciones</span>
+        <span class="k-ratio-chip">Cambiar de tonalidad</span>
+      </div>
+      <h4>Cómo dialogan las tonalidades &amp; modulan con suavidad</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Relativo menor / mayor (3 semitonos de distancia)</strong>
+          Comparten exactamente las mismas notas y la misma armadura: <code>Do mayor ↔ La menor</code>, <code>Sol mayor ↔ Mi menor</code>. Pasar de un centro al otro resulta natural y evidente.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Homónimo mayor / menor (misma tónica)</strong>
+          Mantienen la misma tónica pero intercambian mayor y menor: <code>Do mayor ↔ Do menor</code> (¡3 bemoles de diferencia!). Ofrece giros teatrales como la famosa «tercera de picardía».
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tonalidades vecinas (vecinas en el círculo)</strong>
+          Las vecinas a un paso en sentido horario o antihorario (<code>Do mayor ↔ Sol</code> o <code>Fa</code>) solo difieren en una nota. Los acordes pivote (como <code>Lam</code>) aseguran transiciones imperceptibles.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mediantes cromáticas &amp; modulación de un tono</strong>
+          Deslizarse una tercera (<code>Do → La♭</code> o <code>Mi</code>) cambia varias alteraciones de golpe para un efecto de pantalla grande inmediato, mientras que una subida directa de un semitono o un tono en el último estribillo multiplica la energía.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Homónimos Do ↔ Dom</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediante Do → La♭ → Do</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Instrumentos transpositores &amp; color de las tonalidades</span>
+        <span class="k-ratio-chip">Práctica de conjunto</span>
+      </div>
+      <h4>Por qué los vientos no leen la misma armadura que el piano</h4>
+      <p>
+        Mientras que el piano, las cuerdas y la flauta leen en <strong>Do (sonido real)</strong>, muchos instrumentos de viento transportan para que las mismas digitaciones sirvan de un modelo a otro:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Instrumentos en Si♭ (trompeta, clarinete, saxofón tenor):</strong> Un <code>Do</code> escrito suena como un <code>Si♭</code> real (una segunda mayor más grave en trompeta y clarinete; en el saxo tenor, una octava más: una novena mayor). Cuando el grupo toca en <code>Si♭ mayor (2♭)</code>, ¡la trompeta lee tranquilamente en <code>Do mayor (0 alteraciones)</code>!</li>
+        <li><strong>Instrumentos en Mi♭ (saxofón alto, saxo barítono):</strong> Un <code>Do</code> escrito suena como un <code>Mi♭</code> real (una sexta mayor por debajo en el saxo alto; en el barítono, una octava más). Cuando el conjunto toca en <code>Mi♭ mayor (3♭)</code>, el saxo alto lee en <code>Do mayor</code>.</li>
+        <li><strong>Instrumentos en Fa (trompa, corno inglés):</strong> Un <code>Do</code> escrito suena una quinta justa más grave, como un <code>Fa</code> real.</li>
+      </ul>
+      <p class="k-tip"><strong>«Carácter» de las tonalidades:</strong> Antes del temperamento igual, las desigualdades de afinación daban a cada tonalidad un aroma propio (<em>Re♭</em> aterciopelado, <em>Re</em> brillante). Hoy las 12 tonalidades comparten las mismas proporciones matemáticas, pero los instrumentos reales siguen coloreando cada tonalidad con sus cuerdas al aire, su tubo acústico y la tesitura vocal.</p>
+    </article>
+  `;
+
+  return theoryIntro + `<div class="knowledge-list">${keyCards}</div>` + extraSections;
+},
+  it: function renderKeysReferenceHTML_IT(circleFilter = "all") {
+  const list = KEYS_CIRCLE_DATA_IT.filter(k => circleFilter === "all" || k.group === circleFilter);
+
+  const theoryIntro = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Concetto base</span>
+        <span class="k-ratio-chip">Tonalità &amp; armature di chiave</span>
+      </div>
+      <h4>Scala vs. tonalità: che cosa fa davvero una tonalità?</h4>
+      <p>
+        Una <strong>scala</strong> non è altro che una lista ordinata di altezze (ad es. Do–Re–Mi–Fa–Sol–La–Si–Do). Una <strong>tonalità</strong> descrive l’intero <em>sistema di gravità magnetica</em> attorno a un centro: stabilisce il punto di riposo (<strong>tonica / fondamentale</strong>), il colore (<strong>maggiore</strong> luminoso vs. <strong>minore</strong> profondo) e le alterazioni permanenti tramite l’<strong>armatura di chiave</strong> (♯ o ♭).
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Perché esistono le armature di chiave?</strong>
+          Ogni scala maggiore richiede esattamente lo stesso schema di distanze: <code>T – T – S – T – T – T – S</code> (semitoni tra 3–4 e 7–8). Se si parte da <code>Sol</code> invece che da Do, il 7° grado (<code>Fa</code>) risulta troppo basso: bisogna alzarlo a <code>Fa♯</code> per ritrovare la sensibile!
+        </div>
+        <div class="physics-fact-item">
+          <strong>Armatura di chiave vs. alterazione transitoria</strong>
+          L’<strong>armatura di chiave</strong>, posta subito accanto alla chiave, vale per tutto il brano. Un’<strong>alterazione transitoria</strong> (accidentale) nel mezzo di una battuta vale solo fino alla stanghetta successiva, per una sfumatura passeggera.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Esplora con gli occhi &amp; l’orecchio:</strong> Apri la ruota interattiva del circolo delle quinte con accordi e modulazioni dal vivo.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Apri il circolo delle quinte →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Logica del circolo delle quinte</span>
+        <span class="k-ratio-chip">3:2 → 12 tonalità</span>
+      </div>
+      <h4>Perché le 12 tonalità formano un orologio perfetto</h4>
+      <p>
+        Subito dopo l’ottava (2:1), la <strong>quinta giusta (3:2)</strong> è il legame armonico più forte della musica. Procedi in senso orario per quinte ascendenti (<code>Do → Sol → Re → La → Mi → Si → Fa♯</code>): ogni passo aggiunge un nuovo <strong>diesis (♯)</strong>. Procedi in senso antiorario per quarte ascendenti (<code>Do → Fa → Si♭ → Mi♭ → La♭ → Re♭ → Sol♭</code>): ogni passo aggiunge un nuovo <strong>bemolle (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Senso orario: tonalità con i diesis (♯)</h5>
+          <p><strong>Ordine delle tonalità:</strong> <em>Sol, Re, La, Mi, Si, Fa♯</em>.<br><strong>Ordine dei diesis:</strong> <code>Fa♯ – Do♯ – Sol♯ – Re♯ – La♯ – Mi♯</code> (<em>Fa Do Sol Re La Mi Si</em>: l’ultimo diesis è sempre la sensibile, un semitono sotto la tonica!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Senso antiorario: tonalità con i bemolli (♭)</h5>
+          <p><strong>Ordine delle tonalità:</strong> <em>Fa, Si♭, Mi♭, La♭, Re♭, Sol♭</em>.<br><strong>Ordine dei bemolli:</strong> <code>Si♭ – Mi♭ – La♭ – Re♭ – Sol♭ – Do♭</code> (<em>Si Mi La Re Sol Do Fa</em>). Trucco: il <strong>penultimo bemolle</strong> dà il nome alla tonalità maggiore!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Comma pitagorico &amp; enarmonia:</strong> Impilare 12 quinte pure 3:2 supera 7 ottave di circa 23,5 cent (il <em>comma pitagorico</em>). Il <strong>temperamento equabile moderno</strong> distribuisce questa microdifferenza sui 12 semitoni, così <code>Fa♯ maggiore</code> (6♯) e <code>Sol♭ maggiore</code> (6♭) cadono esattamente sugli stessi tasti del pianoforte.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Atlante completo delle 12 tonalità</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filtra le tonalità per armatura di chiave">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">Tutte le 12 tonalità</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">Do / Lam (0 alt.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Diesis (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Bemolli (♭)</button>
+    </div>
+  `;
+
+  const keyCards = list.map(k => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${k.group === "neutral" ? "tag-sage" : k.group === "sharp" ? "tag-peach" : "tag-lilac"}">${k.sigBadge}</span>
+        <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+      </div>
+      <h4>${k.majorName} &amp; relativa ${k.minorName}</h4>
+      <p><strong>Armatura di chiave:</strong> ${k.accidentalList}</p>
+      <p><strong>Accordi diatonici:</strong> <code>${k.chords}</code></p>
+      <p class="k-tip">${k.instrumentTip}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Cadenza ${k.majorName.split(" ")[0]} magg.</button>
+        <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const extraSections = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. I 3 volti del minore</span>
+        <span class="k-ratio-chip">Perché esistono 3 scale minori</span>
+      </div>
+      <h4>Minore naturale, armonica &amp; melodica (in La minore)</h4>
+      <p>
+        Mentre il maggiore mantiene un’unica forma, la musica in minore usa tre varianti complementari perché al minore naturale manca una sensibile a un semitono dalla tonica (<code>Sol → La</code> è un tono intero, meno incisivo di <code>Sol♯ → La</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Minore naturale (eolia):</strong> Riprende esattamente l’armatura della sua relativa maggiore (<code>La–Si–Do–Re–Mi–Fa–Sol–La</code>). Folk, autentica e scorrevole.</li>
+        <li><strong>Minore armonica:</strong> Alza il 7° grado (<code>Sol → Sol♯</code>) così che il V grado diventi una vera <strong>dominante maggiore (Mi7)</strong>. Crea un intervallo espressivo di 3 semitoni tra <code>Fa</code> e <code>Sol♯</code>.</li>
+        <li><strong>Minore melodica:</strong> Addolcisce quel salto per chi canta alzando anche il 6° grado in salita (<code>Fa → Fa♯, Sol → Sol♯</code>); la musica classica di solito scende di nuovo in minore naturale, mentre il jazz mantiene la forma alterata in entrambi i sensi.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ La minore naturale</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ La minore armonica</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ La minore melodica</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Relazioni tra tonalità &amp; modulazioni</span>
+        <span class="k-ratio-chip">Cambiare tonalità</span>
+      </div>
+      <h4>Come dialogano le tonalità &amp; come modulano con naturalezza</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Relativa minore / maggiore (3 semitoni di distanza)</strong>
+          Condividono esattamente le stesse note e la stessa armatura di chiave: <code>Do maggiore ↔ La minore</code>, <code>Sol maggiore ↔ Mi minore</code>. Passare da un centro all’altro suona naturale e immediato.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Omonima maggiore / minore (stessa tonica)</strong>
+          Mantengono la stessa tonica ma scambiano maggiore e minore: <code>Do maggiore ↔ Do minore</code> (3 bemolli di differenza!). Regala svolte teatrali come la celebre «terza piccarda».
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tonalità vicine (adiacenti sul circolo)</strong>
+          Le vicine a un passo in senso orario o antiorario (<code>Do maggiore ↔ Sol</code> o <code>Fa</code>) differiscono per una sola nota. Gli accordi perno (come <code>Lam</code>) assicurano passaggi impercettibili.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Medianti cromatiche &amp; modulazione di un tono</strong>
+          Scivolare di una terza (<code>Do → La♭</code> o <code>Mi</code>) cambia più alterazioni di colpo per un effetto cinematografico immediato, mentre una salita diretta di un semitono o di un tono nell’ultimo ritornello moltiplica l’energia.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Omonime Do ↔ Dom</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediante Do → La♭ → Do</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Strumenti traspositori &amp; colore delle tonalità</span>
+        <span class="k-ratio-chip">Pratica d’insieme</span>
+      </div>
+      <h4>Perché i fiati non leggono la stessa armatura del pianoforte</h4>
+      <p>
+        Mentre pianoforte, archi e flauto leggono in <strong>Do (suono reale)</strong>, molti strumenti a fiato traspositori sono costruiti così per permettere le stesse diteggiature da un taglio all’altro:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Strumenti in Si♭ (tromba, clarinetto, sax tenore):</strong> Un <code>Do</code> scritto suona come un <code>Si♭</code> reale (una seconda maggiore più grave per tromba e clarinetto; nel sax tenore un’ottava in più: una nona maggiore). Quando il gruppo suona in <code>Si♭ maggiore (2♭)</code>, la tromba legge tranquillamente in <code>Do maggiore (0 alterazioni)</code>!</li>
+        <li><strong>Strumenti in Mi♭ (sax contralto, sax baritono):</strong> Un <code>Do</code> scritto suona come un <code>Mi♭</code> reale (una sesta maggiore sotto nel sax contralto; nel baritono un’ottava in più). Quando l’ensemble suona in <code>Mi♭ maggiore (3♭)</code>, il sax contralto legge in <code>Do maggiore</code>.</li>
+        <li><strong>Strumenti in Fa (corno francese, corno inglese):</strong> Un <code>Do</code> scritto suona una quinta giusta più grave, come un <code>Fa</code> reale.</li>
+      </ul>
+      <p class="k-tip"><strong>«Carattere» delle tonalità:</strong> Prima del temperamento equabile, le disuguaglianze d’accordatura davano a ogni tonalità un sapore proprio (<em>Re♭</em> vellutato, <em>Re</em> brillante). Oggi le 12 tonalità condividono le stesse proporzioni matematiche, ma gli strumenti reali continuano a colorare ogni tonalità con le corde a vuoto, la risonanza del canneggio e la tessitura vocale.</p>
+    </article>
+  `;
+
+  return theoryIntro + `<div class="knowledge-list">${keyCards}</div>` + extraSections;
+},
+  pl: function renderKeysReferenceHTML_PL(circleFilter = "all") {
+  const list = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_PL
+    : KEYS_CIRCLE_DATA_PL.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Główna idea</span>
+        <span class="k-ratio-chip">Tonacja i znaki przykluczowe</span>
+      </div>
+      <h4>Gama vs. tonacja: co właściwie tworzy tonację?</h4>
+      <p>
+        <strong>Gama</strong> to po prostu dźwięki ułożone po kolei (np. C–D–E–F–G–A–H–C). <strong>Tonacja</strong> opisuje cały <em>układ sił przyciągania</em> wokół głównego tonu: wyznacza punkt spoczynku (<strong>Tonikę</strong>), tryb (jasny <strong>dur</strong> lub głęboki <strong>moll</strong>) oraz to, które dźwięki są stale podwyższone (♯) lub obniżone (♭) przez <strong>znaki przykluczowe</strong>.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Dlaczego potrzebujemy znaków przykluczowych?</strong>
+          Każdy dur wymaga tego samego wzoru kroków: <code>C – C – P – C – C – C – P</code> (półtony między III–IV i VII–VIII). Przenieś skalę z C do <code>G</code>, a VII stopień (<code>F</code>) okaże się za niski — trzeba podnieść go do <code>Fis</code>, by zachować ostry dźwięk prowadzący.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Znaki przykluczowe vs. przygodne</strong>
+          <strong>Znaki przykluczowe</strong> stoją tuż za kluczem i obowiązują przez cały utwór (we wszystkich oktawach). <strong>Znak przygodny</strong> (przed konkretną nutą w takcie) działa tylko do najbliższej kreski taktowej dla chwilowego koloru.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Odkrywaj oczami i uszami:</strong> Otwórz interaktywne Koło kwintowe z akordami i modulacjami na żywo.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Otwórz Koło kwintowe →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Logika koła kwintowego</span>
+        <span class="k-ratio-chip">3:2 → 12 centrów</span>
+      </div>
+      <h4>Dlaczego wszystkie 12 tonacji układają się w zegarową tarczę</h4>
+      <p>
+        Tuż po oktawie (2:1) najbliższą relacją jest <strong>kwinta czysta (3:2)</strong>. Idź zgodnie z ruchem wskazówek zegara kwintami w górę (<code>C → G → D → A → E → H → Fis</code>) — każdy krok dodaje jeden <strong>krzyżyk (♯)</strong>. Idź przeciwnie do wskazówek kwartami w górę (<code>C → F → B → Es → As → Des → Ges</code>) — co krok dochodzi jeden <strong>bemol (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>W prawo: tonacje krzyżykowe (♯)</h5>
+          <p><strong>Durowe:</strong> <em>G, D, A, E, H, Fis</em>.<br><strong>Kolejność krzyżyków:</strong> <code>Fis – Cis – Gis – Dis – Ais – Eis</code> (każdy nowy krzyżyk to dokładnie VII dźwięk prowadzący nowej tonacji!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>W lewo: tonacje bemolowe (♭)</h5>
+          <p><strong>Durowe:</strong> <em>F, B, Es, As, Des, Ges</em>.<br><strong>Kolejność bemoli:</strong> <code>B – Es – As – Des – Ges – Ces</code> (lustrzanie wspak!). Trik: <strong>przedostatni bemol</strong> nazywa tonikę durową.</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Komat pitagorejski i enharmonia:</strong> 12 czystych kwint 3:2 przekracza 7 oktaw o ~23,5 centa (<em>komat pitagorejski</em>). Współczesny <strong>strój równomiernie temperowany</strong> rozdziela tę różnicę po równo między wszystkie kroki, dzięki czemu <code>Fis-dur</code> (6♯) i <code>Ges-dur</code> (6♭) lądują dokładnie na tych samych klawiszach.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Pełny atlas 12 tonacji</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Filtruj tonacje według znaków">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">Wszystkie 12 tonacji</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">C / a (0 znaków)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Krzyżyki (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Bemole (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} i równoległa ${k.minorName}</h4>
+          <p><strong>Znaki przykluczowe:</strong> ${k.accidentalList}</p>
+          <p><strong>Trójdźwięki diatoniczne:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Kadencja ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Trzy odmiany skali molowej</span>
+        <span class="k-ratio-chip">Dlaczego moll ma 3 gamy</span>
+      </div>
+      <h4>Moll naturalny, harmoniczny i melodyczny (na przykładzie a-moll)</h4>
+      <p>
+        Trybowi durowemu wystarcza jedna postać, a molowy ma trzy odmiany, ponieważ w molu naturalnym brakuje ostrego półtonowego dźwięku prowadzącego do toniki (<code>g → a</code> to cały ton, nie półton <code>gis → a</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Moll naturalny (eolski):</strong> Dziedziczy znaki po równoległym dur (<code>A–H–C–D–E–F–G–A</code>). Spokojny, ludowy, przejrzysty.</li>
+        <li><strong>Moll harmoniczny:</strong> Podwyższa VII stopień (<code>G → Gis</code>), aby akord V stał się mocną <strong>durową dominantą (E7)</strong>. Między <code>F</code> i <code>Gis</code> powstaje przy tym egzotyczny skok o 3 półtony.</li>
+        <li><strong>Moll melodyczny:</strong> Wygładza ten skok dla śpiewnej kantyleny i linii basu, podnosząc w ruchu w górę również VI stopień (<code>F → Fis, G → Gis</code>); w klasyce przy zejściu w dół wraca do naturalnego, w jazzie brzmi tak samo w obie strony.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ a-moll naturalny</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ a-moll harmoniczny</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ a-moll melodyczny</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Pokrewieństwo tonacji i modulacje</span>
+        <span class="k-ratio-chip">Zmiana centrum</span>
+      </div>
+      <h4>Jak tonacje łączą się i płynnie przechodzą jedna w drugą</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Tonacje równoległe (odstęp tercji małej)</strong>
+          Dzielą dokładnie ten sam zestaw dźwięków i znaków: <code>C-dur ↔ a-moll</code>, <code>G-dur ↔ e-moll</code>. Zmiana punktu odniesienia brzmi gładko i naturalnie.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Tonacje jednoimienne (wspólna tonika)</strong>
+          Trzymają ten sam dźwięk główny, zmieniając tryb dur na moll lub odwrotnie: <code>C-dur ↔ c-moll</code> (różnica 3 bemoli!). Dają wyraziste kontrasty (jak jasna tercja pikardyjska).
+        </div>
+        <div class="physics-fact-item">
+          <strong>Bliskie pokrewieństwo (sąsiedzi na kole)</strong>
+          Sąsiedzi o jeden krok w lewo lub w prawo (<code>C ↔ G</code> lub <code>F</code>) różnią się zaledwie jedną nutą. Wspólne akordy (np. <code>Am</code>) stają się niewyczuwalnym mostem modulacji.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Mediantowy przeskok i podniesienie o półton/ton</strong>
+          Skok o tercję (<code>C → As</code> lub <code>E</code>) od razu wnosi filmowy efekt — a bezpośrednie podniesienie o półton lub cały ton w finałowym refrenie dodaje potężnej energii.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Jednoimienne C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Zwrot mediantowy C → As → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Instrumenty transponujące i charakter</span>
+        <span class="k-ratio-chip">Praktyka orkiestrowa</span>
+      </div>
+      <h4>Dlaczego dęte w partyturze mają inne znaki przykluczowe niż fortepian</h4>
+      <p>
+        Podczas gdy fortepian, smyczki i flet czytają w <strong>stroju rzeczywistym (w C)</strong>, wiele instrumentów dętych transponuje zapis, aby chwyty palcowe pozostawały takie same niezależnie od wielkości instrumentu:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Instrumenty w B (trąbka, klarnet, saksofon tenorowy):</strong> Zapisane <code>C</code> brzmi w rzeczywistości jak <code>B</code> (trąbka i klarnet sekundę wielką niżej, saksofon tenorowy dodatkowo o oktawę – nonę wielką niżej). Gdy zespół gra w <code>B-dur (2♭)</code>, trąbka czyta czyste <code>C-dur (0 znaków)</code>!</li>
+        <li><strong>Instrumenty w Es (saksofon altowy, saksofon barytonowy):</strong> Zapisane <code>C</code> brzmi jak <code>Es</code> (saksofon altowy sekstę wielką niżej, barytonowy dodatkowo o oktawę). Gdy zespół gra w <code>Es-dur (3♭)</code>, saksofon altowy czyta spokojnie białe <code>C-dur</code>.</li>
+        <li><strong>Instrumenty w F (waltornia, rożek angielski):</strong> Zapisane <code>C</code> brzmi o kwintę czystą niżej, jako <code>F</code>.</li>
+      </ul>
+      <p class="k-tip"><strong>„Charakter” tonacji:</strong> Przed strojem równomiernie temperowanym nierówne odstępy nadawały każdej tonacji własny smak (łagodne <em>Des-dur</em>, świąteczne <em>D-dur</em>). Dziś matematyka wszystkich 12 jest identyczna — lecz prawdziwe instrumenty wciąż barwią każdą tonację pustymi strunami, rezonansem czary i rejestrem głosu.</p>
+    </article>
+  `;
+},
+  tr: function renderKeysReferenceHTML_TR(circleFilter = "all") {
+  const list = KEYS_CIRCLE_DATA_TR.filter(k => circleFilter === "all" || k.group === circleFilter);
+
+  const theoryIntro = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Temel kavram</span>
+        <span class="k-ratio-chip">Tonaliteler &amp; donanımlar</span>
+      </div>
+      <h4>Dizi vs. tonalite: Bir tonalite gerçekte ne yapar?</h4>
+      <p>
+        Bir <strong>dizi (gam)</strong> yalnızca sıralı bir nota listesidir (ör. Do–Re–Mi–Fa–Sol–La–Si–Do). Bir <strong>tonalite (ton)</strong> ise bir merkez etrafındaki tüm <em>manyetik çekim sistemini</em> tanımlar: dinginlik noktasını (<strong>tonik / kök ses</strong>), rengi (parlak <strong>majör</strong> vs. derin <strong>minör</strong>) ve <strong>donanım</strong> (♯ veya ♭) aracılığıyla kalıcı değiştiricileri belirler.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Donanımlar neden vardır?</strong>
+          Her majör dizi birebir aynı aralık kalıbını gerektirir: <code>T – T – Y – T – T – T – Y</code> (yarım tonlar 3–4 ve 7–8 arasında). Do yerine <code>Sol</code>'den başlarsan 7. derece (<code>Fa</code>) fazla pes kalır: yeden sesi geri kazanmak için onu <code>Fa♯</code>'e yükseltmek gerekir!
+        </div>
+        <div class="physics-fact-item">
+          <strong>Donanım vs. geçici değiştirici</strong>
+          Anahtarın hemen yanına konan <strong>donanım</strong> tüm parça boyunca geçerlidir. Ölçü ortasındaki bir <strong>geçici değiştirici</strong> ise yalnızca o ölçü çizgisine kadar geçici bir renk katar.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Gözünle &amp; kulağınla keşfet:</strong> Canlı akorlar ve modülasyonlarla etkileşimli Beşliler Çemberi çarkını aç.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Beşliler Çemberini aç →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Beşliler Çemberinin mantığı</span>
+        <span class="k-ratio-chip">3:2 → 12 tonalite</span>
+      </div>
+      <h4>12 tonalite neden kusursuz bir saat kadranı oluşturur?</h4>
+      <p>
+        Oktavdan (2:1) hemen sonra <strong>tam beşli (3:2)</strong> müzikteki en güçlü armonik bağdır. Saat yönünde çıkıcı beşlilerle ilerle (<code>Do → Sol → Re → La → Mi → Si → Fa♯</code>): her adım yeni bir <strong>diyez (♯)</strong> ekler. Saat yönünün tersinde çıkıcı dörtlülerle ilerle (<code>Do → Fa → Si♭ → Mi♭ → La♭ → Re♭ → Sol♭</code>): her adım yeni bir <strong>bemol (♭)</strong> ekler.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>Saat yönü: Diyezli tonaliteler (♯)</h5>
+          <p><strong>Ton sırası:</strong> <em>Sol, Re, La, Mi, Si, Fa♯</em>.<br><strong>Diyez sırası:</strong> <code>Fa♯ – Do♯ – Sol♯ – Re♯ – La♯ – Mi♯</code> (<em>Fa Do Sol Re La Mi Si</em>: son diyez her zaman toniğin bir yarım ton altındaki yeden sestir!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Saat yönünün tersi: Bemollü tonaliteler (♭)</h5>
+          <p><strong>Ton sırası:</strong> <em>Fa, Si♭, Mi♭, La♭, Re♭, Sol♭</em>.<br><strong>Bemol sırası:</strong> <code>Si♭ – Mi♭ – La♭ – Re♭ – Sol♭ – Do♭</code> (<em>Si Mi La Re Sol Do Fa</em>). İpucu: <strong>sondan bir önceki bemol</strong> majör tonun adını verir!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Pisagor koması &amp; anarmoni:</strong> 12 saf 3:2 beşliyi üst üste koymak 7 oktavı yaklaşık 23,5 sent aşar (<em>Pisagor koması</em>). Modern <strong>eşit tampere sistem</strong> bu minik farkı 12 yarım tona dağıtır; böylece <code>Fa♯ majör</code> (6♯) ve <code>Sol♭ majör</code> (6♭) piyanoda birebir aynı tuşlara düşer.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. 12 tonalitenin tam atlası</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Tonaliteleri donanıma göre filtrele">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">12 tonalitenin tümü</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">Do / Lam (0 değ.)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Diyezler (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Bemoller (♭)</button>
+    </div>
+  `;
+
+  const keyCards = list.map(k => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${k.group === "neutral" ? "tag-sage" : k.group === "sharp" ? "tag-peach" : "tag-lilac"}">${k.sigBadge}</span>
+        <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+      </div>
+      <h4>${k.majorName} &amp; ilgili ${k.minorName}</h4>
+      <p><strong>Donanım:</strong> ${k.accidentalList}</p>
+      <p><strong>Diyatonik akorlar:</strong> <code>${k.chords}</code></p>
+      <p class="k-tip">${k.instrumentTip}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName.split(" ")[0]} majör kadansı</button>
+        <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const extraSections = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Minörün 3 yüzü</span>
+        <span class="k-ratio-chip">Neden 3 minör dizi var?</span>
+      </div>
+      <h4>Doğal, armonik &amp; melodik minör (La minörde)</h4>
+      <p>
+        Majör tek bir biçimde kalırken, minör müzik üç tamamlayıcı varyant kullanır; çünkü doğal minörde toniğin bir yarım ton altında bir yeden ses yoktur (<code>Sol → La</code> bir tam tondur, <code>Sol♯ → La</code> kadar keskin değildir):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Doğal minör (eolyen):</strong> İlgili majörünün donanımını birebir alır (<code>La–Si–Do–Re–Mi–Fa–Sol–La</code>). Folk, yalın ve akıcı.</li>
+        <li><strong>Armonik minör:</strong> V. derece gerçek bir <strong>majör dominant (Mi7)</strong> olsun diye 7. dereceyi yükseltir (<code>Sol → Sol♯</code>). <code>Fa</code> ile <code>Sol♯</code> arasında ifadeli 3 yarım tonluk bir aralık doğurur.</li>
+        <li><strong>Melodik minör:</strong> Şarkıcılar için o atlayışı yumuşatmak adına çıkışta 6. dereceyi de yükseltir (<code>Fa → Fa♯, Sol → Sol♯</code>); klasik müzik inişte genellikle doğal minöre dönerken caz her iki yönde de yükseltilmiş biçimi korur.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Doğal La minör</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Armonik La minör</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Melodik La minör</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Tonalite ilişkileri &amp; modülasyonlar</span>
+        <span class="k-ratio-chip">Ton değiştirmek</span>
+      </div>
+      <h4>Tonaliteler nasıl iletişim kurar &amp; nasıl doğalca modüle olur?</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>İlgili minör / majör (3 yarım ton aralık)</strong>
+          Birebir aynı notaları ve donanımı paylaşırlar: <code>Do majör ↔ La minör</code>, <code>Sol majör ↔ Mi minör</code>. Bir merkezden diğerine geçmek doğal ve pürüzsüz duyulur.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Paralel / adaş majör / minör (aynı tonik)</strong>
+          Aynı toniği korur ama majör ve minörü değiştirirler: <code>Do majör ↔ Do minör</code> (3 bemol fark!). Ünlü «Pikardi üçlüsü» gibi teatral dönüşler sunar.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Yakın tonaliteler (çemberde komşu)</strong>
+          Saat yönünde veya tersinde bir adım uzaktaki komşular (<code>Do majör ↔ Sol</code> veya <code>Fa</code>) yalnızca tek bir notada farklılaşır. Ortak (pivot) akorlar (<code>Lam</code> gibi) fark edilmeyen geçişler sağlar.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Kromatik mediyantlar &amp; tam ton modülasyonu</strong>
+          Bir üçlü kaymak (<code>Do → La♭</code> veya <code>Mi</code>) birden fazla değiştiriciyi anında değiştirerek sinematik bir etki yaratır; son nakaratta yarım veya tam ton yukarı çıkmak ise enerjiyi katlar.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Adaş Do ↔ Dom</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Mediyant Do → La♭ → Do</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Transpoze çalgılar &amp; tonalite rengi</span>
+        <span class="k-ratio-chip">Topluluk pratiği</span>
+      </div>
+      <h4>Üflemeliler neden piyanoyla aynı donanımı okumaz?</h4>
+      <p>
+        Piyano, yaylılar ve flüt <strong>Do (gerçek ses)</strong> okurken, pek çok transpoze üflemeli çalgı boyutlar arası aynı parmak düzenini korumak için şöyle tasarlanmıştır:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Si♭ çalgıları (trompet, klarnet, tenor saksafon):</strong> Yazılı bir <code>Do</code> gerçekte <code>Si♭</code> (trompet ve klarnette bir büyük ikili, tenor saksafonda bir oktav daha, yani büyük dokuzlu pes) tınlar. Grup <code>Si♭ majör (2♭)</code> çalarken trompet rahatça <code>Do majör (0 değiştirici)</code> okur!</li>
+        <li><strong>Mi♭ çalgıları (alto saksafon, bariton saksafon):</strong> Yazılı bir <code>Do</code> gerçekte <code>Mi♭</code> (alto saksafonda bir büyük altılı, bariton saksafonda bir oktav daha pes) tınlar. Topluluk <code>Mi♭ majör (3♭)</code> çalarken alto saksafon <code>Do majör</code> okur.</li>
+        <li><strong>Fa çalgıları (korno, korangle):</strong> Yazılı bir <code>Do</code> bir tam beşli pes, yani gerçek <code>Fa</code> tınlar.</li>
+      </ul>
+      <p class="k-tip"><strong>Tonalite «karakteri»:</strong> Eşit tampere sistemden önce akort eşitsizlikleri her tona ayrı bir tat veriyordu (kadifemsi <em>Re♭</em>, parlak <em>Re</em>). Bugün 12 ton aynı matematiksel oranları paylaşsa da gerçek çalgılar boş telleri, boru rezonansları ve ses aralıklarıyla her tonu hâlâ farklı renklendirir.</p>
+    </article>
+  `;
+
+  return theoryIntro + `<div class="knowledge-list">${keyCards}</div>` + extraSections;
+},
+  uk: function renderKeysReferenceHTML_UK(circleFilter = "all") {
+  const list = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_UK
+    : KEYS_CIRCLE_DATA_UK.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. Головна ідея</span>
+        <span class="k-ratio-chip">Тональність і знаки при ключі</span>
+      </div>
+      <h4>Гама vs. тональність: що насправді творить тональність?</h4>
+      <p>
+        <strong>Гама</strong> — це просто звуки по порядку висоти (напр. C–D–E–F–G–A–B–C). <strong>Тональність</strong> описує всю <em>систему магнітного тяжіння</em> довкола головного тону: вона визначає центр спокою (<strong>Тоніку</strong>), нахил (ясний <strong>мажор</strong> або глибокий <strong>мінор</strong>) і те, які звуки постійно підвищені (♯) чи понижені (♭) за допомогою <strong>ключових знаків</strong>.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Навіщо потрібні ключові знаки?</strong>
+          Кожен мажор вимагає однакової формули кроків: <code>Т – Т – П – Т – Т – Т – П</code> (півтони між III–IV і VII–VIII). Перенеси гаму з До в <code>Соль (G)</code> — і VII ступінь (<code>F</code>) опиниться занизько, тож його підіймають до <code>F#</code> заради правильного ввідного тону.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Ключові знаки проти випадкових</strong>
+          <strong>Ключові знаки</strong> стоять одразу біля ключа й діють на весь твір (у всіх октавах). <strong>Випадковий знак</strong> (біля окремої ноти в такті) діє лише до найближчої тактової риски для тимчасової барви.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>Досліджуй візуально й на слух:</strong> Відкрий інтерактивне Кварто-квінтове коло з живими акордами та модуляціями.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">Відкрити Кварто-квінтове коло →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. Логіка кварто-квінтового кола</span>
+        <span class="k-ratio-chip">3:2 → 12 центрів</span>
+      </div>
+      <h4>Чому всі 12 тональностей складаються в чіткий циферблат</h4>
+      <p>
+        Одразу після октави (2:1) найтіснішою спорідненістю є <strong>чиста квінта (3:2)</strong>. Рухайся за годинниковою стрілкою вгору по квінтах (<code>C → G → D → A → E → B → F#</code>) — кожен крок додає один <strong>дієз (♯)</strong>. Рухайся проти стрілки вгору по квартах (<code>C → F → Bb → Eb → Ab → Db → Gb</code>) — щокроку додається <strong>бемоль (♭)</strong>.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>За стрілкою: дієзні тональності (♯)</h5>
+          <p><strong>Мажорні:</strong> <em>G, D, A, E, B, F#</em>.<br><strong>Порядок дієзів:</strong> <code>Фа♯ – До♯ – Соль♯ – Ре♯ – Ля♯ – Мі♯</code> (кожен новий дієз — це завжди VII ввідний ступінь нової тональності!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>Проти стрілки: бемольні тональності (♭)</h5>
+          <p><strong>Мажорні:</strong> <em>F, Bb, Eb, Ab, Db, Gb</em>.<br><strong>Порядок бемолів:</strong> <code>Сі♭ – Мі♭ – Ля♭ – Ре♭ – Соль♭ – До♭</code> (дзеркально назад!). Лайфхак: <strong>передостанній бемоль</strong> називає мажорну тоніку.</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>Піфагорова кома та енгармонізм:</strong> 12 чистих квінт 3:2 перевищують 7 октав на ~23,5 цента (<em>піфагорова кома</em>). Сучасна <strong>рівномірна темперація</strong> рівно ділить цю різницю між усіма кроками, тож <code>Фа♯ мажор</code> (6♯) та <code>Соль♭ мажор</code> (6♭) сходяться на абсолютно тих самих клавішах.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. Повний атлас 12 тональностей</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="Фільтрувати тональності за знаками">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">Усі 12 тональностей</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">C / Am (0 знаків)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">Дієзи (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">Бемолі (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${list.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} і паралельний ${k.minorName}</h4>
+          <p><strong>Знаки при ключі:</strong> ${k.accidentalList}</p>
+          <p><strong>Діатонічні тризвуки:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ Каданс ${k.majorName}</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. Три види мінору</span>
+        <span class="k-ratio-chip">Чому в мінору 3 гами</span>
+      </div>
+      <h4>Натуральний, гармонічний і мелодичний мінор (на прикладі ля мінору)</h4>
+      <p>
+        Мажор обходиться однією формою, а мінор використовує аж три, бо в натуральному мінорі немає гострого півтонового ввідного тону до тоніки (<code>G → A</code> — цілий тон, тяжіє м’яко, а не як півтон <code>G# → A</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Натуральний мінор (еолійський):</strong> Бере рівно ті самі знаки, що й паралельний мажор (<code>A–B–C–D–E–F–G–A</code>). Природний, народний, прозорий.</li>
+        <li><strong>Гармонічний мінор:</strong> Підвищує VII ступінь (<code>G → G#</code>), щоб акорд V став виразною <strong>мажорною домінантою (E7)</strong>. Водночас між <code>F</code> і <code>G#</code> виникає екзотичний стрибок у 3 півтони.</li>
+        <li><strong>Мелодичний мінор:</strong> Згладжує цей стрибок для плавного співу й басових ліній, підвищуючи в русі вгору також і VI ступінь (<code>F → F#, G → G#</code>); у класиці при спуску повертається до натурального, а в джазі звучить незмінно вгору й униз.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ Натуральний ля мінор</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ Гармонічний ля мінор</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ Мелодичний ля мінор</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. Спорідненість тональностей і модуляції</span>
+        <span class="k-ratio-chip">Зміна центру</span>
+      </div>
+      <h4>Як тональності поєднуються й плавно переходять одна в одну</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>Паралельні тональності (різниця в малу терцію)</strong>
+          Мають абсолютно спільний набір звуків і знаків: <code>До мажор ↔ Ля мінор</code>, <code>Соль мажор ↔ Мі мінор</code>. Зміна опори звучить природно й непомітно.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Однойменні тональності (спільна тоніка)</strong>
+          Тримають той самий основний тон, змінюючи мажор на мінор чи навпаки: <code>До мажор ↔ До мінор</code> (різниця в 3 бемолі!). Дають потужні контрасти на кшталт світлої «пікардійської терції».
+        </div>
+        <div class="physics-fact-item">
+          <strong>Близьке споріднення (сусіди по колу)</strong>
+          Сусіди на один крок ліворуч чи праворуч (<code>C ↔ G</code> або <code>F</code>) різняться всього одним звуком. Спільні акорди (як <code>Am</code>) стають плавним містком модуляції.
+        </div>
+        <div class="physics-fact-item">
+          <strong>Медіанти та зсув на півтон/тон</strong>
+          Стрибок на терцію (<code>C → Ab</code> або <code>E</code>) миттєво оновлює фарби для кінематографічного ефекту — а прямий підйом на півтон чи тон у фінальному приспіві додає вибуху енергії.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ Однойменні C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ Медіантний зсув C → Ab → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. Транспонуючі інструменти й характер</span>
+        <span class="k-ratio-chip">Практика в оркестрі</span>
+      </div>
+      <h4>Чому в духових у партитурі інші ключові знаки, ніж у фортепіано</h4>
+      <p>
+        Поки фортепіано, струнні та флейта читають ноти в <strong>незмінному строї (у C)</strong>, багато духових інструментів транспонуються, щоб аплікатура пальців лишалася однаковою на великих і малих різновидах інструмента:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Інструменти в Bb (труба, кларнет, тенор-саксофон):</strong> Написана <code>C</code> реально звучить як <code>Bb</code> (у труби й кларнета на велику секунду нижче, у тенор-саксофона ще на октаву нижче – на велику нону). Коли гурт грає в <code>Bb мажорі (2♭)</code>, труба читає чистий <code>До мажор (0 знаків)</code>!</li>
+        <li><strong>Інструменти в Eb (альт-саксофон, баритон-саксофон):</strong> Написана <code>C</code> звучить як <code>Eb</code> (в альт-саксофона на велику сексту нижче, у баритон-саксофона ще на октаву нижче). Коли ансамбль у <code>Eb мажорі (3♭)</code>, альт-сакс вільно грає по білих нотах <code>C</code>.</li>
+        <li><strong>Інструменти в F (валторна, англійський ріжок):</strong> Написана <code>C</code> звучить на чисту квінту нижче, як <code>F</code>.</li>
+      </ul>
+      <p class="k-tip"><strong>«Характер» тональності:</strong> До появи рівномірної темперації нерівні інтервали дарували кожній тональності унікальний присмак (м’який <em>Ре♭</em>, святковий <em>Ре</em>). Сьогодні математика в усіх 12 однакова — та живі інструменти все одно забарвлюють кожну тональність відкритими струнами, акустикою розтрубів і вокальною теситурою.</p>
+    </article>
+  `;
+},
+  ur: function renderKeysReferenceHTML_UR(circleFilter = "all") {
+  const keys = circleFilter === "all"
+    ? KEYS_CIRCLE_DATA_UR
+    : circleFilter === "sharps-flats"
+      ? KEYS_CIRCLE_DATA_UR.filter(k => k.group === "sharp" || k.group === "flat")
+      : KEYS_CIRCLE_DATA_UR.filter(k => k.group === circleFilter);
+
+  return `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. بنیادی تصور</span>
+        <span class="k-ratio-chip">ٹونالٹی اور کی سگنیچرز</span>
+      </div>
+      <h4>اسکیل بمقابلہ کلید (Key): کلید کیا چیز بناتی ہے؟</h4>
+      <p>
+        <strong>اسکیل</strong> محض سُروں کی ترتیب وار قطار ہے (جیسے C–D–E–F–G–A–B–C)۔ جبکہ <strong>کلید (Key)</strong> پورے <em>مقناطیسی کشش کے نظام</em> کو بیان کرتی ہے جو ایک گھر سُر (<strong>ٹانک</strong>) کے گرد گھومتا ہے، مزاج (روشن <strong>میجر</strong> یا گہرا <strong>مائنر</strong>) طے کرتا اور <strong>کی سگنیچر</strong> کے ذریعے شارپ/فلیٹ مقرر کرتا ہے۔
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>کی سگنیچر کیوں موجود ہیں؟</strong>
+          ہر میجر اسکیل کا فارمولا ایک ہی ہے: <code>W – W – H – W – W – W – H</code>۔ اگر C کے بجائے <code>G</code> سے شروع کریں تو ساتواں سُر <code>F</code> نیچا پڑ جاتا ہے — اسے <code>F#</code> کرنے سے درست لیڈنگ ٹون بحال ہو جاتا ہے۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>کی سگنیچر بمقابلہ عارضی علامت (Accidental)</strong>
+          <strong>کی سگنیچر</strong> کلیف کے عین ساتھ لگ کر پورے ٹکڑے پر لاگو رہتی ہے، جبکہ بار کے اندر لگنے والی علامت صرف اس بار لائن تک رہتی ہے۔
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>بصری اور سماعتی طور پر دیکھیں:</strong> لائیو کارڈز اور ماڈیولیشن کے ساتھ انٹرایکٹو سرکل آف ففتھس کھولیں۔</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">سرکل آف ففتھس کھولیں ←</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. سرکل آف ففتھس کی منطق</span>
+        <span class="k-ratio-chip">3:2 ← 12 مراکز</span>
+      </div>
+      <h4>بارہ کلیدیں گھڑی کی طرح صفائی سے کیوں جڑتی ہیں</h4>
+      <p>
+        آکٹیو کے بعد <strong>پرفیکٹ ففتھ (3:2)</strong> مضبوط ترین رشتہ ہے۔ گھڑی کی سمت چلیں (<code>C → G → D → A → E → B → F#</code>) تو ہر قدم پر ایک نیا <strong>شارپ (♯)</strong> شامل ہوتا ہے؛ الٹی سمت فورتھس میں چلیں (<code>C → F → Bb → Eb → Ab → Db → Gb</code>) تو ہر قدم پر ایک نیا <strong>فلیٹ (♭)</strong> جڑتا ہے۔
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>گھڑی کی سمت: شارپ کلیدیں (♯)</h5>
+          <p><strong>ترتیب:</strong> <em>G, D, A, E, B, F#</em>۔<br><strong>شارپس کی ترتیب:</strong> <code>F# – C# – G# – D# – A# – E#</code> — آخری شارپ ہمیشہ ساتواں درجہ (لیڈنگ ٹون) ہوتا ہے!</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>الٹی سمت: فلیٹ کلیدیں (♭)</h5>
+          <p><strong>ترتیب:</strong> <em>F, Bb, Eb, Ab, Db, Gb</em>۔<br><strong>فلیٹس کی ترتیب:</strong> <code>Bb – Eb – Ab – Db – Gb – Cb</code>۔ آسان گر: <strong>آخری سے پہلا فلیٹ</strong> میجر کلید کا نام ہوتا ہے!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>این ہارمونک ملاپ:</strong> جدید مساوی تقسیم میں <code>F# میجر</code> (6♯) اور <code>Gb میجر</code> (6♭) پیانو کی عین ایک ہی کنجیوں پر مل جاتے ہیں۔</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. تمام 12 کلیدوں کا مکمل نقشہ</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="علامتوں کے مطابق کلیدیں فلٹر کریں">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">تمام 12 کلیدیں</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">C / Am (0 علامت)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">شارپس (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">فلیٹس (♭)</button>
+    </div>
+
+    <div class="knowledge-list">
+      ${keys.map(k => `
+        <article class="knowledge-card">
+          <div class="k-card-top-row">
+            <span class="k-card-tag ${k.group === "sharp" ? "tag-peach" : k.group === "flat" ? "tag-lilac" : "tag-sage"}">${k.sigBadge}</span>
+            <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+          </div>
+          <h4>${k.majorName} اور متوازی ${k.minorName}</h4>
+          <p><strong>کی سگنیچر:</strong> ${k.accidentalList}</p>
+          <p><strong>ڈایاٹونک ٹرائڈز:</strong> <code>${k.chords}</code></p>
+          <p class="k-tip">${k.instrumentTip}</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ ${k.majorName} کیڈینس</button>
+            <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+          </div>
+        </article>
+      `).join("")}
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. مائنر کی 3 اقسام</span>
+        <span class="k-ratio-chip">مائنر 3 اسکیلز کیوں رکھتا ہے</span>
+      </div>
+      <h4>نیچرل، ہارمونک اور میلوڈک مائنر (A مائنر میں مثال)</h4>
+      <p>
+        میجر ایک ہی شکل رکھتا ہے، مگر نیچرل مائنر میں ساتواں سُر ٹانک سے پورے قدم نیچے ہوتا ہے (<code>G → A</code>)، اس لیے تیز لیڈنگ ٹون بنانے کے لیے مائنر تین شکلیں اختیار کرتا ہے:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>نیچرل مائنر (ایولین):</strong> متوازی میجر والی ہی علامتیں (<code>A–B–C–D–E–F–G–A</code>)۔ لوک اور فطری مزاج۔</li>
+        <li><strong>ہارمونک مائنر:</strong> ساتویں درجے کو اٹھا کر (<code>G → G#</code>) مضبوط <strong>میجر ڈومیننٹ (E7)</strong> بناتا ہے، جس سے <code>F</code> اور <code>G#</code> کے بیچ 3 سیمی ٹون کی مشرقی چھلانگ آتی ہے۔</li>
+        <li><strong>میلوڈک مائنر:</strong> چڑھتے وقت چھٹا سُر بھی اٹھا دیتا ہے (<code>F → F#, G → G#</code>) تاکہ دھن اور گائیکی بالکل رواں رہے۔</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ نیچرل A مائنر</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ ہارمونک A مائنر</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ میلوڈک A مائنر</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. کلیدوں کے رشتے اور ماڈیولیشن</span>
+        <span class="k-ratio-chip">کلید بدلنا</span>
+      </div>
+      <h4>کلیدیں آپس میں کیسے جڑتی اور روانی سے بدلتی ہیں</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>نسبتی میجر/مائنر (3 سیمی ٹون کا فرق)</strong>
+          عین ایک جیسے سُر اور علامتیں: <code>C میجر ↔ A مائنر</code>، <code>G میجر ↔ E مائنر</code>۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>متوازی میجر/مائنر (ایک ہی جڑ)</strong>
+          ایک ہی بنیادی سُر پر میجر اور مائنر پلٹنا: <code>C میجر ↔ C مائنر</code> (3 فلیٹس کا فرق!)۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>قریبی پڑوسی (دائرے کے پڑوسی)</strong>
+          ایک قدم دائیں یا بائیں پڑوسی (<code>C ↔ G</code> یا <code>F</code>) صرف ایک سُر کا فرق رکھتے ہیں — محور کارڈز (جیسے <code>Am</code>) ان میں مکھن کی طرح پل بناتے ہیں۔
+        </div>
+        <div class="physics-fact-item">
+          <strong>کرومیٹک میڈینٹس اور سیمی ٹون لفٹ</strong>
+          تھرڈ کے فاصلے (<code>C → Ab</code>) سے فلمی جادو ملتا ہے اور کورس کے آخر میں آدھا قدم اوپر جانا توانائی بڑھا دیتا ہے۔
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ متوازی C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ میڈینٹ تبدیلی C → Ab → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. ٹرانسپوزنگ ساز اور کلید کا رنگ</span>
+        <span class="k-ratio-chip">بینڈ مشق</span>
+      </div>
+      <h4>ونڈ ساز پیانو سے مختلف کی سگنیچر کیوں پڑھتے ہیں</h4>
+      <p>
+        پیانو اور بانسری <strong>کنسرٹ پِچ (C میں)</strong> پڑھتے ہیں، جبکہ بہت سے پھونک ساز ٹرانسپوز کرتے ہیں تاکہ مختلف سائز کے سازوں پر انگلیوں کی ترتیب ایک سی رہے:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>Bb ساز (ٹرمپٹ، کلارنیٹ، ٹینر سیکس):</strong> لکھا ہوا <code>C</code> دراصل <code>Bb</code> بجتا ہے (ٹرمپٹ اور کلارنیٹ پر ایک پورا قدم نیچے، ٹینر سیکس پر اس سے بھی ایک آکٹیو نیچے)۔</li>
+        <li><strong>Eb ساز (آلٹو اور بیریٹون سیکس):</strong> لکھا ہوا <code>C</code> کنسرٹ <code>Eb</code> بجتا ہے (آلٹو پر میجر سکستھ نیچے، بیریٹون پر اس سے بھی ایک آکٹیو نیچے)۔</li>
+        <li><strong>F ساز (فرنچ ہارن):</strong> لکھا ہوا <code>C</code> پرفیکٹ ففتھ نیچے <code>F</code> بجتا ہے۔</li>
+      </ul>
+      <p class="k-tip"><strong>کلید کا «کردار»:</strong> جدید مساوی تقسیم میں تمام 12 کلیدوں کا ریاضی یکساں ہے، مگر کھلے تاروں اور انسانی گلے کی رینج کے باعث ہر کلید اب بھی اپنا خاص رنگ رکھتی ہے۔</p>
+    </article>
+  `;
+},
+  ar: function renderKeysReferenceHTML_AR(circleFilter = "all") {
+  const list = KEYS_CIRCLE_DATA_AR.filter(k => circleFilter === "all" || k.group === circleFilter);
+
+  const theoryIntro = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">1. المفهوم الأساسي</span>
+        <span class="k-ratio-chip">المقامات ودليل المقام</span>
+      </div>
+      <h4>السلم مقابل المقام (Key): ماذا يفعل المقام فعلياً؟</h4>
+      <p>
+        <strong>السلم (Scale)</strong> هو مجرد قائمة مرتبة من النغمات (مثل C–D–E–F–G–A–B–C). أما <strong>المقام / الدرجة النغمية (Key)</strong> فيصف <em>نظام الجاذبية المغناطيسية</em> بأكمله حول مركز واحد: يحدد نقطة الاستقرار (<strong>درجة القرار / التونيك</strong>)، واللون (<strong>الكبير</strong> المشرق مقابل <strong>الصغير</strong> العميق)، وعلامات التحويل الثابتة (♯ أو ♭) عبر <strong>دليل المقام</strong>.
+      </p>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>لماذا يوجد دليل المقام؟</strong>
+          يتطلب كل سلم كبير نمط المسافات نفسه تماماً: <code>W – W – H – W – W – W – H</code> (أنصاف الأبعاد بين 3–4 و7–8). إذا بدأت من <code>G</code> بدلاً من C، ستكون الدرجة السابعة (<code>F</code>) أخفض مما ينبغي: لذا يجب رفعها إلى <code>F♯</code> لاستعادة النغمة الحساسة!
+        </div>
+        <div class="physics-fact-item">
+          <strong>دليل المقام مقابل علامات التحويل العارضة</strong>
+          يوضع <strong>دليل المقام</strong> بجانب المفتاح مباشرة ويسري على القطعة كلها. أما <strong>علامة التحويل العارضة</strong> وسط المازورة فتمنح لوناً مؤقتاً ينتهي عند خط المازورة.
+        </div>
+      </div>
+    </article>
+
+    <div class="k-sibling-bar">
+      <span><strong>استكشف بالعين والأذن:</strong> افتح عجلة دائرة الخامسات التفاعلية مع التآلفات الحية والانتقالات المقامية.</span>
+      <button type="button" class="btn-tool" data-jump-ref="circle-of-fifths">افتح دائرة الخامسات →</button>
+    </div>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">2. منطق دائرة الخامسات</span>
+        <span class="k-ratio-chip">3:2 ← 12 مقاماً</span>
+      </div>
+      <h4>لماذا تشكّل المقامات الاثنا عشر قرص ساعة مثالياً؟</h4>
+      <p>
+        مباشرة بعد الأوكتاف (2:1)، تُعد <strong>الخامسة التامة (3:2)</strong> أقوى رابط هارموني في الموسيقى. تحرك مع عقارب الساعة بخامسات صاعدة (<code>C → G → D → A → E → B → F♯</code>): تضيف كل خطوة علامة <strong>دييز (♯)</strong> جديدة. وتحرك عكس عقارب الساعة برابعات صاعدة (<code>C → F → Bb → Eb → Ab → Db → Gb</code>): تضيف كل خطوة علامة <strong>بيمول (♭)</strong> جديدة.
+      </p>
+      <div class="k-compare-grid">
+        <div class="k-compare-box is-peach">
+          <h5>مع عقارب الساعة: مقامات الدييز (♯)</h5>
+          <p><strong>ترتيب المقامات:</strong> <em>G, D, A, E, B, F♯</em>.<br><strong>ترتيب الدييز:</strong> <code>F♯ – C♯ – G♯ – D♯ – A♯ – E♯</code> (آخر دييز هو دائماً النغمة الحساسة أسفل درجة القرار بنصف بُعد!).</p>
+        </div>
+        <div class="k-compare-box is-lilac">
+          <h5>عكس عقارب الساعة: مقامات البيمول (♭)</h5>
+          <p><strong>ترتيب المقامات:</strong> <em>F, Bb, Eb, Ab, Db, Gb</em>.<br><strong>ترتيب البيمول:</strong> <code>Bb – Eb – Ab – Db – Gb – Cb</code>. حيلة سريعة: <strong>البيمول قبل الأخير</strong> يمنحك اسم المقام الكبير!</p>
+        </div>
+      </div>
+      <p class="k-tip"><strong>فاصلة فيثاغورس والترادف الإنهارموني:</strong> تكديس 12 خامسة صافية (3:2) يتجاوز 7 أوكتافات بنحو 23.5 سنتاً (<em>فاصلة فيثاغورس</em>). يوزّع <strong>التعديل المتساوي</strong> الحديث هذا الفارق الضئيل على 12 نصف بُعد، بحيث يلتقي <code>F♯ كبير</code> (6♯) و<code>Gb كبير</code> (6♭) على مفاتيح البيانو نفسها تماماً.</p>
+    </article>
+
+    <div class="section-heading-row">
+      <h2 class="section-heading">3. الأطلس الكامل للمقامات الـ 12</h2>
+    </div>
+
+    <div class="k-filter-row" aria-label="تصفية المقامات حسب دليل المقام">
+      <button class="k-filter-pill ${circleFilter === "all" ? "active" : ""}" data-kfilter="all">جميع المقامات الـ 12</button>
+      <button class="k-filter-pill ${circleFilter === "neutral" ? "active" : ""}" data-kfilter="neutral">C / Am (0 علامات)</button>
+      <button class="k-filter-pill ${circleFilter === "sharp" ? "active" : ""}" data-kfilter="sharp">الدييز (♯)</button>
+      <button class="k-filter-pill ${circleFilter === "flat" ? "active" : ""}" data-kfilter="flat">البيمول (♭)</button>
+    </div>
+  `;
+
+  const keyCards = list.map(k => `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag ${k.group === "neutral" ? "tag-sage" : k.group === "sharp" ? "tag-peach" : "tag-lilac"}">${k.sigBadge}</span>
+        <span class="k-ratio-chip">${k.majorName} / ${k.minorName}</span>
+      </div>
+      <h4>${k.majorName} والنسبي ${k.minorName}</h4>
+      <p><strong>دليل المقام:</strong> ${k.accidentalList}</p>
+      <p><strong>التآلفات الدياتونية:</strong> <code>${k.chords}</code></p>
+      <p class="k-tip">${k.instrumentTip}</p>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-key-cadence="${k.rootMidi}" data-key-mode="major">▶ قفلة ${k.majorName}</button>
+        <button class="btn-tool" data-play-key-cadence="${k.minorMidi}" data-key-mode="minor">▶ ${k.minorName}</button>
+      </div>
+    </article>
+  `).join("");
+
+  const extraSections = `
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-lilac">4. الأوجه الثلاثة للسلم الصغير</span>
+        <span class="k-ratio-chip">لماذا توجد 3 سلالم صغيرة؟</span>
+      </div>
+      <h4>الصغير الطبيعي والهارموني واللحني (في A صغير)</h4>
+      <p>
+        بينما يحتفظ الكبير بصورة واحدة ثابتة، تستخدم الموسيقى في الصغير ثلاث صيغ متكاملة؛ لأن الصغير الطبيعي يفتقر إلى نغمة حساسة أسفل القرار بنصف بُعد (<code>G → A</code> بُعد كامل، ليس بحدة <code>G♯ → A</code>):
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>الصغير الطبيعي (الإيولي):</strong> يأخذ دليل مقام الكبير النسبي كما هو (<code>A–B–C–D–E–F–G–A</code>). شعبي، طبيعي، وسلس.</li>
+        <li><strong>الصغير الهارموني:</strong> يرفع الدرجة السابعة (<code>G → G♯</code>) ليصبح تآلف الدرجة الخامسة <strong>مسيطرة كبيرة حقيقية (E7)</strong>، ويولّد قفزة تعبيرية من 3 أنصاف أبعاد بين <code>F</code> و<code>G♯</code>.</li>
+        <li><strong>الصغير اللحني:</strong> لتليين تلك القفزة للمغنين، يرفع الدرجة السادسة أيضاً صعوداً (<code>F → F♯, G → G♯</code>)؛ وفي الكلاسيك غالباً ما يعود للصغير الطبيعي هبوطاً بينما يحتفظ الجاز بالصيغة المرفوعة في الاتجاهين.</li>
+      </ul>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G4,A4" data-dur="0.45" data-step="320">▶ A صغير طبيعي</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F4,G#4,A4" data-dur="0.45" data-step="320">▶ A صغير هارموني</button>
+        <button class="btn-tool" data-play-inst="true" data-style="piano" data-notes="A3,B3,C4,D4,E4,F#4,G#4,A4" data-dur="0.45" data-step="320">▶ A صغير لحني</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-peach">5. علاقات المقامات والانتقالات (Modulations)</span>
+        <span class="k-ratio-chip">تغيير المقام</span>
+      </div>
+      <h4>كيف تتواصل المقامات وتنتقل بسلاسة؟</h4>
+      <div class="physics-fact-grid">
+        <div class="physics-fact-item">
+          <strong>الصغير / الكبير النسبي (بفارق 3 أنصاف أبعاد)</strong>
+          يتقاسمان النغمات ودليل المقام نفسه: <code>C كبير ↔ A صغير</code>، <code>G كبير ↔ E صغير</code>. والانتقال من مركز إلى آخر يبدو طبيعياً وسلساً.
+        </div>
+        <div class="physics-fact-item">
+          <strong>الكبير / الصغير الموازي (درجة القرار نفسها)</strong>
+          يحتفظان بدرجة القرار نفسها مع تبديل الكبير والصغير: <code>C كبير ↔ C صغير</code> (بفارق 3 بيمولات!). يمنح تحولات درامية مثل «ثالثة بيكاردي» الشهيرة.
+        </div>
+        <div class="physics-fact-item">
+          <strong>المقامات المتقاربة (الجيران في الدائرة)</strong>
+          تختلف المقامات المجاورة بخطوة واحدة (<code>C كبير ↔ G</code> أو <code>F</code>) في نغمة واحدة فقط. وتتيح التآلفات المشتركة (المحورية مثل <code>Am</code>) انتقالات خفية سلسة.
+        </div>
+        <div class="physics-fact-item">
+          <strong>الوسائط الكروماتية والانتقال ببُعد كامل</strong>
+          الانتقال بمسافة ثالثة (<code>C → Ab</code> أو <code>E</code>) يبدّل عدة علامات تحويل دفعة واحدة لأثر سينمائي ساحر؛ أما الصعود بنصف بُعد أو بُعد كامل في اللازمة الأخيرة فيضاعف الطاقة.
+        </div>
+      </div>
+      <div class="k-btn-row">
+        <button class="btn-tool" data-play-custom="key-variant">▶ الموازي C ↔ Cm</button>
+        <button class="btn-tool" data-play-custom="key-mediant">▶ وسيط كروماتي C → Ab → C</button>
+      </div>
+    </article>
+
+    <article class="knowledge-card">
+      <div class="k-card-top-row">
+        <span class="k-card-tag tag-sage">6. الآلات الناقلة للطبقة ولون المقام</span>
+        <span class="k-ratio-chip">ممارسة الفرق</span>
+      </div>
+      <h4>لماذا لا تقرأ آلات النفخ دليل المقام نفسه الذي يقرؤه البيانو؟</h4>
+      <p>
+        بينما يقرأ البيانو والوتريات والفلوت <strong>بدرجة C (الصوت الفعلي)</strong>، صُممت كثير من آلات النفخ الناقلة للطبقة للحفاظ على مواضع الأصابع نفسها عبر الأحجام المختلفة:
+      </p>
+      <ul class="k-physics-list">
+        <li><strong>آلات Bb (الترومبيت، الكلارينيت، التينور ساكسفون):</strong> نغمة <code>C</code> المكتوبة تُسمع فعلياً <code>Bb</code> (أخفض بثانية كبيرة في الترومبيت والكلارينيت، وفي التينور ساكسفون أخفض بأوكتاف إضافي). عندما تعزف الفرقة في <code>Bb كبير (2♭)</code>، يقرأ الترومبيت بسهولة في <code>C كبير (0 علامات)</code>!</li>
+        <li><strong>آلات Eb (الألتو ساكسفون، الباريتون ساكسفون):</strong> نغمة <code>C</code> المكتوبة تُسمع فعلياً <code>Eb</code> (أخفض بسادسة كبيرة في الألتو ساكسفون، وفي الباريتون ساكسفون أخفض بأوكتاف إضافي). وعندما تعزف الفرقة في <code>Eb كبير (3♭)</code>، يقرأ الألتو ساكسفون في <code>C كبير</code>.</li>
+        <li><strong>آلات F (الهورن الفرنسي، الكورنو الإنجليزي):</strong> نغمة <code>C</code> المكتوبة تُسمع أخفض بخامسة تامة، أي <code>F</code> الفعلية.</li>
+      </ul>
+      <p class="k-tip"><strong>«شخصية» المقام:</strong> قبل التعديل المتساوي، كانت فروق الضبط تمنح كل مقام مذاقاً مستقلاً (دفء <em>Db</em>، بريق <em>D</em>). واليوم تتقاسم المقامات الـ 12 النسب الرياضية نفسها، لكن الآلات الحقيقية لا تزال تلوّن كل مقام بطريقتها عبر الأوتار المطلقة ورنين الأنابيب والمدى الصوتي.</p>
+    </article>
+  `;
+
+  return theoryIntro + `<div class="knowledge-list">${keyCards}</div>` + extraSections;
+}
+});

@@ -286,195 +286,27 @@ for (const tbl of tablesToCheck) {
   }
 }
 
-// 4. Check knowledge bundles parity (articles & category help guides)
-const deArticles = vm.runInContext("typeof KNOWLEDGE_ARTICLES !== 'undefined' ? KNOWLEDGE_ARTICLES : null", sandbox);
-const enArticles = vm.runInContext("typeof KNOWLEDGE_ARTICLES_EN !== 'undefined' ? KNOWLEDGE_ARTICLES_EN : null", sandbox);
-const frArticles = vm.runInContext("typeof KNOWLEDGE_ARTICLES_FR !== 'undefined' ? KNOWLEDGE_ARTICLES_FR : null", sandbox);
-const deGuides = vm.runInContext("typeof CATEGORY_HELP_GUIDES !== 'undefined' ? CATEGORY_HELP_GUIDES : null", sandbox);
-const enGuides = vm.runInContext("typeof CATEGORY_HELP_GUIDES_EN !== 'undefined' ? CATEGORY_HELP_GUIDES_EN : null", sandbox);
-const frGuides = vm.runInContext("typeof CATEGORY_HELP_GUIDES_FR !== 'undefined' ? CATEGORY_HELP_GUIDES_FR : null", sandbox);
-const knowledgeByLang = vm.runInContext("typeof LOCALIZED_KNOWLEDGE_BY_LANG !== 'undefined' ? LOCALIZED_KNOWLEDGE_BY_LANG : {}", sandbox);
-
-function getKnowledgeArticlesFor(lang) {
-  if (lang === "en") return enArticles;
-  if (lang === "fr") return frArticles;
-  return knowledgeByLang[lang]?.data?.knowledgeArticles || null;
+// 4. Alle zehn Pakete registrieren dieselbe Datenstruktur, ohne Laufzeit-Fallback.
+const knowledge = vm.runInContext("LOCALIZED_KNOWLEDGE_BY_LANG", sandbox);
+const base = knowledge.de?.data;
+if (!base?.knowledgeArticles?.length || !base?.categoryHelpGuides || !base?.chordsEncyclopedia?.length) {
+  throw Error("Deutsche Wissensdaten fehlen");
 }
-function getCategoryGuidesFor(lang) {
-  if (lang === "en") return enGuides;
-  if (lang === "fr") return frGuides;
-  return knowledgeByLang[lang]?.data?.categoryHelpGuides || null;
-}
-
-if (Array.isArray(deArticles)) {
-  report.stats.knowledgeArticles = deArticles.length;
-  const deIds = deArticles.map(a => a.id);
-  for (const lang of ["en", ...langs]) {
-    const arts = getKnowledgeArticlesFor(lang);
-    if (!arts || (Array.isArray(arts) ? arts.length === 0 : Object.keys(arts).length === 0)) {
-      pushLangIssue(lang, `Fehlende Knowledge-Artikel in ${lang}`);
+report.stats.knowledgeArticles = base.knowledgeArticles.length;
+const knowledgeIds = list => Array.isArray(list) && list.every(item => item?.id)
+  ? list.map(item => item.id) : Object.keys(list);
+for (const lang of ["en", ...langs]) {
+  const localized = knowledge[lang]?.data;
+  for (const [key, value] of Object.entries(base)) {
+    const target = localized?.[key];
+    if (!target || Array.isArray(value) !== Array.isArray(target)) {
+      pushLangIssue(lang, `Fehlende Wissensdaten: ${key} (${lang})`);
       continue;
     }
-    const ids = Array.isArray(arts) ? new Set(arts.map(a => a.id)) : new Set(Object.keys(arts));
-    const missing = deIds.filter(id => !ids.has(id));
-    if (missing.length > 0) {
-      pushLangIssue(lang, `Knowledge-Artikel in ${lang} fehlen (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
-    }
-  }
-}
-
-if (deGuides && typeof deGuides === "object") {
-  const guideKeys = Object.keys(deGuides);
-  for (const lang of ["en", ...langs]) {
-    const g = getCategoryGuidesFor(lang);
-    if (!g || typeof g !== "object") {
-      pushLangIssue(lang, `Fehlende categoryHelpGuides in ${lang}`);
-      continue;
-    }
-    const missing = guideKeys.filter(k => !Object.prototype.hasOwnProperty.call(g, k));
-    if (missing.length > 0) {
-      pushLangIssue(lang, `categoryHelpGuides in ${lang} fehlen (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
-    }
-  }
-}
-
-const deChordsEnc = vm.runInContext("typeof CHORDS_ENCYCLOPEDIA !== 'undefined' ? CHORDS_ENCYCLOPEDIA : null", sandbox);
-const enChordsEnc = vm.runInContext("typeof CHORDS_ENCYCLOPEDIA_EN !== 'undefined' ? CHORDS_ENCYCLOPEDIA_EN : null", sandbox);
-const frChordsEnc = vm.runInContext("typeof CHORDS_ENCYCLOPEDIA_FR !== 'undefined' ? CHORDS_ENCYCLOPEDIA_FR : null", sandbox);
-const deChordsCopy = vm.runInContext("typeof CHORDS_REFERENCE_COPY_DE !== 'undefined' ? CHORDS_REFERENCE_COPY_DE : null", sandbox);
-const enChordsCopy = vm.runInContext("typeof CHORDS_REFERENCE_COPY_EN !== 'undefined' ? CHORDS_REFERENCE_COPY_EN : null", sandbox);
-const frChordsCopy = vm.runInContext("typeof CHORDS_REFERENCE_COPY_FR !== 'undefined' ? CHORDS_REFERENCE_COPY_FR : null", sandbox);
-
-function getChordsEncFor(lang) {
-  if (lang === "en") return enChordsEnc;
-  if (lang === "fr") return frChordsEnc;
-  return knowledgeByLang[lang]?.data?.chordsEncyclopedia || null;
-}
-function getChordsCopyFor(lang) {
-  if (lang === "en") return enChordsCopy;
-  if (lang === "fr") return frChordsCopy;
-  return knowledgeByLang[lang]?.data?.chordsReferenceCopy || null;
-}
-
-if (Array.isArray(deChordsEnc)) {
-  const deChordIds = deChordsEnc.map(c => c.id);
-  for (const lang of ["en", ...langs]) {
-    const enc = getChordsEncFor(lang);
-    if (!Array.isArray(enc) || enc.length === 0) {
-      pushLangIssue(lang, `Fehlende chordsEncyclopedia in ${lang}`);
-      continue;
-    }
-    const ids = new Set(enc.map(c => c.id));
-    const missing = deChordIds.filter(id => !ids.has(id));
-    if (missing.length > 0) {
-      pushLangIssue(lang, `chordsEncyclopedia in ${lang} fehlen Einträge (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
-    }
-  }
-}
-
-if (deChordsCopy && typeof deChordsCopy === "object") {
-  const copyKeys = Object.keys(deChordsCopy);
-  for (const lang of ["en", ...langs]) {
-    const c = getChordsCopyFor(lang);
-    if (!c || typeof c !== "object") {
-      pushLangIssue(lang, `Fehlende chordsReferenceCopy in ${lang}`);
-      continue;
-    }
-    const missing = copyKeys.filter(k => !Object.prototype.hasOwnProperty.call(c, k));
-    if (missing.length > 0) {
-      pushLangIssue(lang, `chordsReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
-    }
-  }
-}
-
-const deProdCopy = vm.runInContext("typeof PRODUCTION_REFERENCE_COPY_DE !== 'undefined' ? PRODUCTION_REFERENCE_COPY_DE : null", sandbox);
-const enProdCopy = vm.runInContext("typeof PRODUCTION_REFERENCE_COPY_EN !== 'undefined' ? PRODUCTION_REFERENCE_COPY_EN : null", sandbox);
-const frProdCopy = vm.runInContext("typeof PRODUCTION_REFERENCE_COPY_FR !== 'undefined' ? PRODUCTION_REFERENCE_COPY_FR : null", sandbox);
-function getProdCopyFor(lang) {
-  if (lang === "en") return enProdCopy;
-  if (lang === "fr") return frProdCopy;
-  return knowledgeByLang[lang]?.data?.productionReferenceCopy || null;
-}
-if (deProdCopy && typeof deProdCopy === "object") {
-  const prodKeys = Object.keys(deProdCopy);
-  for (const lang of ["en", ...langs]) {
-    const p = getProdCopyFor(lang);
-    if (!p || typeof p !== "object") {
-      pushLangIssue(lang, `Fehlende productionReferenceCopy in ${lang}`);
-      continue;
-    }
-    const missing = prodKeys.filter(k => !Object.prototype.hasOwnProperty.call(p, k));
-    if (missing.length > 0) {
-      pushLangIssue(lang, `productionReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
-    }
-  }
-}
-
-const deMelodyCopy = vm.runInContext("typeof MELODY_REFERENCE_COPY_DE !== 'undefined' ? MELODY_REFERENCE_COPY_DE : null", sandbox);
-const enMelodyCopy = vm.runInContext("typeof MELODY_REFERENCE_COPY_EN !== 'undefined' ? MELODY_REFERENCE_COPY_EN : null", sandbox);
-const frMelodyCopy = vm.runInContext("typeof MELODY_REFERENCE_COPY_FR !== 'undefined' ? MELODY_REFERENCE_COPY_FR : null", sandbox);
-function getMelodyCopyFor(lang) {
-  if (lang === "en") return enMelodyCopy;
-  if (lang === "fr") return frMelodyCopy;
-  return knowledgeByLang[lang]?.data?.melodyReferenceCopy || null;
-}
-if (deMelodyCopy && typeof deMelodyCopy === "object") {
-  const melodyKeys = Object.keys(deMelodyCopy);
-  for (const lang of ["en", ...langs]) {
-    const mc = getMelodyCopyFor(lang);
-    if (!mc || typeof mc !== "object") {
-      pushLangIssue(lang, `Fehlende melodyReferenceCopy in ${lang}`);
-      continue;
-    }
-    const missing = melodyKeys.filter(k => !Object.prototype.hasOwnProperty.call(mc, k));
-    if (missing.length > 0) {
-      pushLangIssue(lang, `melodyReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
-    }
-  }
-}
-
-const deCounterpointCopy = vm.runInContext("typeof COUNTERPOINT_REFERENCE_COPY_DE !== 'undefined' ? COUNTERPOINT_REFERENCE_COPY_DE : null", sandbox);
-const enCounterpointCopy = vm.runInContext("typeof COUNTERPOINT_REFERENCE_COPY_EN !== 'undefined' ? COUNTERPOINT_REFERENCE_COPY_EN : null", sandbox);
-const frCounterpointCopy = vm.runInContext("typeof COUNTERPOINT_REFERENCE_COPY_FR !== 'undefined' ? COUNTERPOINT_REFERENCE_COPY_FR : null", sandbox);
-function getCounterpointCopyFor(lang) {
-  if (lang === "en") return enCounterpointCopy;
-  if (lang === "fr") return frCounterpointCopy;
-  return knowledgeByLang[lang]?.data?.counterpointReferenceCopy || null;
-}
-if (deCounterpointCopy && typeof deCounterpointCopy === "object") {
-  const cpKeys = Object.keys(deCounterpointCopy);
-  for (const lang of ["en", ...langs]) {
-    const cpc = getCounterpointCopyFor(lang);
-    if (!cpc || typeof cpc !== "object") {
-      pushLangIssue(lang, `Fehlende counterpointReferenceCopy in ${lang}`);
-      continue;
-    }
-    const missing = cpKeys.filter(k => !Object.prototype.hasOwnProperty.call(cpc, k));
-    if (missing.length > 0) {
-      pushLangIssue(lang, `counterpointReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
-    }
-  }
-}
-
-const deIntonationCopy = vm.runInContext("typeof INTONATION_REFERENCE_COPY_DE !== 'undefined' ? INTONATION_REFERENCE_COPY_DE : null", sandbox);
-const enIntonationCopy = vm.runInContext("typeof INTONATION_REFERENCE_COPY_EN !== 'undefined' ? INTONATION_REFERENCE_COPY_EN : null", sandbox);
-const frIntonationCopy = vm.runInContext("typeof INTONATION_REFERENCE_COPY_FR !== 'undefined' ? INTONATION_REFERENCE_COPY_FR : null", sandbox);
-function getIntonationCopyFor(lang) {
-  if (lang === "en") return enIntonationCopy;
-  if (lang === "fr") return frIntonationCopy;
-  return knowledgeByLang[lang]?.data?.intonationReferenceCopy || null;
-}
-if (deIntonationCopy && typeof deIntonationCopy === "object") {
-  const intKeys = Object.keys(deIntonationCopy);
-  for (const lang of ["en", ...langs]) {
-    const ic = getIntonationCopyFor(lang);
-    if (!ic || typeof ic !== "object") {
-      pushLangIssue(lang, `Fehlende intonationReferenceCopy in ${lang}`);
-      continue;
-    }
-    const missing = intKeys.filter(k => !Object.prototype.hasOwnProperty.call(ic, k));
-    if (missing.length > 0) {
-      pushLangIssue(lang, `intonationReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+    const found = new Set(knowledgeIds(target));
+    const missing = knowledgeIds(value).filter(id => !found.has(id));
+    if (missing.length) {
+      pushLangIssue(lang, `${key} in ${lang} unvollständig (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -607,6 +439,17 @@ def check_i18n_bundles(root: Path, errors: list[str]) -> None:
     if res.returncode != 0:
         msg = (res.stdout or res.stderr).strip()
         errors.append(f"i18n-Sprachpakete veraltet (build-i18n.py --check):\n{msg}")
+
+
+def check_knowledge_bundles(root: Path, errors: list[str], warnings: list[str], dev: bool) -> None:
+    cmd = [sys.executable, str(root / "scripts/build-knowledge.py"), "--check"]
+    if dev:
+        cmd.append("--dev")
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode:
+        errors.append("Wissenspakete (build-knowledge.py --check):\n" + (res.stdout + res.stderr).strip())
+    elif res.stderr.strip():
+        warnings.append(res.stderr.strip().removeprefix("⚠ "))
 
 
 def check_mobile_bundle(root: Path, errors: list[str]) -> None:
@@ -777,7 +620,7 @@ def main() -> int:
 
     i18n_knowledge_scripts = [
         s for s in scripts
-        if s == "i18n.js" or s.startswith("i18n/") or s.startswith("i18n-") or s == "knowledge.js" or s.startswith("knowledge-")
+        if s == "i18n.js" or s.startswith("i18n/") or s.startswith("i18n-") or s == "knowledge.js" or s.startswith("knowledge/dist/")
     ]
     app_scripts = [s for s in scripts if s == "app.js" or s.startswith("js/")]
     stats = check_i18n_and_knowledge(
@@ -786,6 +629,7 @@ def main() -> int:
     )
 
     check_i18n_bundles(root, errors)
+    check_knowledge_bundles(root, errors, warnings, args.dev)
     if not args.no_bundle:
         check_mobile_bundle(root, errors)
     check_pwa(root, node_bin, errors)
@@ -811,7 +655,7 @@ def main() -> int:
         for w in warnings:
             print(f"  - {w}")
         if args.dev:
-            print("ℹ Dev-Modus: fehlende Zielsprachen vorhanden – den Nutzer fragen, ob sie jetzt per `scripts/i18n-batch.py` ergänzt werden sollen.")
+            print("ℹ Dev-Modus: fehlende Zielsprachen vorhanden – den Nutzer fragen, ob sie jetzt per `scripts/i18n-batch.py` bzw. `scripts/knowledge-batch.py` ergänzt werden sollen.")
 
     if contrast_info and contrast_info.get("stale"):
         # Nur Information (auch unter --strict kein Fehler): behobene Verstöße aus der Baseline streichen

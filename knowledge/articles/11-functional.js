@@ -1,0 +1,316 @@
+// Lauscher • Wissen – articles/11-functional
+"use strict";
+
+registerArticle({
+  id: "art-functional",
+  icon: variants({de: articleIcon("cat-degrees"), default: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polygon points=\"15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5\"/></svg>"}),
+  badgeClass: "badge-lilac",
+  title: text({
+    "de": "Relatives vs. Absolutes Gehör",
+    "en": "Relative vs. Perfect Pitch",
+    "fr": "Oreille relative vs Oreille absolue",
+    "es": "Oído relativo vs. oído absoluto",
+    "it": "Orecchio relativo vs. orecchio assoluto",
+    "pl": "Słuch relatywny kontra absolutny",
+    "tr": "Göreceli kulak vs. mutlak kulak",
+    "uk": "Відносний і абсолютний слух",
+    "ur": "نسبتی سماعت بمقابلہ کامل سماعت (Relative vs. Perfect Pitch)",
+    "ar": "الأذن النسبية مقابل الأذن المطلقة"
+  }),
+  subtitle: text({
+    "de": "Warum funktionales Hören viel musikalischer ist als reines Töne-Raten",
+    "en": "Why hearing harmonic roles beats raw note-naming every day",
+    "fr": "Pourquoi entendre les fonctions harmoniques bat le simple nom des notes",
+    "es": "Por qué oír las funciones armónicas supera a nombrar simplemente las notas",
+    "it": "Perché sentire le funzioni armoniche vale più che dare un nome alle singole note",
+    "pl": "Dlaczego wyczucie roli harmonicznej wygrywa w muzyce z suchym nazywaniem tonów",
+    "tr": "Armonik işlevleri duymak neden tek tek nota adı bilmekten daha değerlidir?",
+    "uk": "Чому відчуття функціональної ролі щодня перемагає сухе називання нот",
+    "ur": "ہارمونک کردار سننا صرف نوٹ کا نام بوجھنے سے کہیں زیادہ کارآمد کیوں ہے",
+    "ar": "لماذا يتفوق سماع الوظيفة الهارمونية على تسمية النغمات المجردة كل يوم"
+  }),
+  tag: text({
+    "de": "Methode",
+    "en": "Method",
+    "fr": "Méthode",
+    "es": "Método",
+    "it": "Metodo",
+    "pl": "Metoda",
+    "tr": "Yöntem",
+    "uk": "Методика",
+    "ur": "طریقہ کار",
+    "ar": "المنهجية"
+  }),
+  render: articleBody(html({
+    de: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Hintergrund & Didaktik</span>
+        <h2>Warum Beziehungen wichtiger sind als Frequenzen</h2>
+        <p class="article-lead">
+          Viele glauben, ein „gutes Gehör“ bedeute, dass man beim Klappern einer Kaffeetasse sofort sagen kann: „Das war ein Fis!“ (das sogenannte <em>absolute Gehör</em>). In Wahrheit funktioniert Musik aber ganz anders.
+        </p>
+
+        <h3>Ein Ton allein hat noch kein Gefühl</h3>
+        <p>
+          Derselbe Ton <strong>E</strong> klingt in <strong>C-Dur</strong> warm, strahlend und entspannt (weil er dort die große Terz <em>Mi</em> ist). Spielt man exakt dasselbe <strong>E</strong> aber in <strong>F-Dur</strong>, klingt es plötzlich hochgespannt und drängend (weil es dort der Leitton <em>Ti</em> ist!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Das Aha-Experiment: Derselbe Ton E4 in zwei Rollen</h4>
+          <p>Höre zweimal exakt denselben Zielton <strong>E4</strong> – einmal nach einem C-Dur-Akkord (Ruhe) und einmal nach einem F-Dur-Akkord (Spannung):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 in C-Dur (entspanntes Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 in F-Dur (gespanntes Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Genau deshalb trainieren wir hier das <strong>funktionale (relative) Gehör</strong>: Dein Ohr lernt, welche <em>Rolle</em> ein Ton oder Akkord im großen Ganzen spielt – und diese Fähigkeit funktioniert sofort in allen 12 Tonarten!
+        </p>
+      </div>
+    `,
+    en: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Listening Philosophy</span>
+        <h2>Why Relationships Matter More Than Raw Frequencies</h2>
+        <p class="article-lead">
+          People often assume a “good ear” means hearing a clinking coffee mug and shouting “F#!” (so-called <em>perfect/absolute pitch</em>). In real musical life, emotion comes from harmonic function instead.
+        </p>
+
+        <h3>A Pitch Has No Emotion in Isolation</h3>
+        <p>
+          The very same note <strong>E</strong> sounds warm, bright, and serene inside <strong>C Major</strong> (because there it plays the relaxed Major 3rd, <em>Mi</em>). Play that exact same <strong>E</strong> inside <strong>F Major</strong>, however, and suddenly it aches with upward urgency (because now it’s the Leading Tone, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Aha Experiment: The Exact Same E4 in Two Roles</h4>
+          <p>Hear the exact same target pitch <strong>E4</strong> twice — once after a C Major chord (calm arrival) and once after an F Major chord (restless lean):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 in C Major (Relaxed Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 in F Major (Urgent Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          That’s why Lauscher builds <strong>functional (relative) listening</strong>: once your ear recognizes what <em>role</em> a pitch or chord plays inside a key, you can transpose that fluency instantly into all 12 keys!
+        </p>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Philosophie d’écoute</span>
+        <h2>Pourquoi les relations comptent plus que les fréquences brutes</h2>
+        <p class="article-lead">
+          On croit souvent qu’avoir « l’oreille musicale » consiste à entendre une tasse tintinnabuler et crier « Fa# ! » (<em>l’oreille absolue</em>). En musique vivante, l’émotion naît au contraire de la fonction harmonique.
+        </p>
+
+        <h3>Une note seule n’a aucune émotion</h3>
+        <p>
+          La même note <strong>Mi</strong> sonne lumineuse, chaleureuse et paisible en <strong>Do majeur</strong> (car elle y joue la Tierce majeure détendue, <em>Mi</em>). Jouez exactement ce même <strong>Mi</strong> dans une tonalité de <strong>Fa majeur</strong> : soudain il brûle d’une tension montante (car le voilà devenu Note sensible, <em>Ti</em> !).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Expérience déclic : le même Mi4 dans deux rôles</h4>
+          <p>Écoutez exactement la même note cible <strong>Mi4</strong> deux fois : d’abord après un accord de Do majeur (repos apaisé), puis après un accord de Fa majeur (attraction pressante) :</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ Mi4 en Do majeur (Mi détendu)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ Mi4 en Fa majeur (Sensible Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          C’est pourquoi Lauscher développe <strong>l’écoute fonctionnelle (relative)</strong> : dès que votre oreille identifie le <em>rôle</em> d’une note ou d’un accord dans une tonalité, vous pouvez transposer cette aisance dans les 12 tonalités instantanément !
+        </p>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Filosofía de escucha</span>
+        <h2>Por qué las relaciones cuentan más que las frecuencias en bruto</h2>
+        <p class="article-lead">
+          A menudo se cree que tener «oído musical» consiste en oír una taza tintinear y gritar «¡Fa#!» (<em>el oído absoluto</em>). En la música viva, en cambio, la emoción nace de la función armónica.
+        </p>
+
+        <h3>Una nota sola no tiene emoción</h3>
+        <p>
+          La misma nota <strong>Mi</strong> suena luminosa, cálida y tranquila en <strong>Do mayor</strong> (porque allí hace de tercera mayor relajada, <em>Mi</em>). Toca exactamente ese mismo <strong>Mi</strong> en la tonalidad de <strong>Fa mayor</strong>: de repente arde con una tensión ascendente (¡porque se ha convertido en la sensible, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Experimento clave: el mismo Mi4 en dos papeles</h4>
+          <p>Escucha exactamente la misma nota objetivo <strong>Mi4</strong> dos veces: primero tras un acorde de Do mayor (reposo tranquilo) y luego tras un acorde de Fa mayor (atracción urgente):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ Mi4 en Do mayor (Mi relajado)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ Mi4 en Fa mayor (sensible Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Por eso Lauscher desarrolla <strong>la escucha funcional (relativa)</strong>: en cuanto tu oído identifica el <em>papel</em> de una nota o de un acorde dentro de una tonalidad, ¡puedes trasladar esa soltura a las 12 tonalidades al instante!
+        </p>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Filosofia d’ascolto</span>
+        <h2>Perché le relazioni contano più delle frequenze assolute</h2>
+        <p class="article-lead">
+          Si pensa spesso che avere «orecchio musicale» significhi sentire una tazzina tintinnare ed esclamare «Fa#!» (<em>l’orecchio assoluto</em>). Nella musica viva, invece, l’emozione nasce dalla funzione armonica.
+        </p>
+
+        <h3>Una nota isolata non ha emozione</h3>
+        <p>
+          La stessa nota <strong>Mi</strong> suona luminosa, calda e distesa in <strong>Do maggiore</strong> (perché lì svolge il ruolo di terza maggiore rilassata, <em>Mi</em>). Suona esattamente lo stesso <strong>Mi</strong> nella tonalità di <strong>Fa maggiore</strong>: all’improvviso arde di una tensione verso l’alto (perché è diventato la sensibile, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Esperimento chiave: lo stesso Mi4 in due ruoli</h4>
+          <p>Ascolta esattamente la stessa nota target <strong>Mi4</strong> due volte: prima dopo un accordo di Do maggiore (riposo tranquillo) e poi dopo un accordo di Fa maggiore (attrazione urgente):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ Mi4 in Do maggiore (Mi rilassato)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ Mi4 in Fa maggiore (sensibile Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Ecco perché Lauscher sviluppa <strong>l’ascolto funzionale (relativo)</strong>: non appena il tuo orecchio riconosce il <em>ruolo</em> di una nota o di un accordo dentro una tonalità, puoi trasferire subito quella sicurezza in tutte e 12 le tonalità!
+        </p>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Filozofia słuchu</span>
+        <h2>Dlaczego relacje znaczą więcej niż gołe herce</h2>
+        <p class="article-lead">
+          Często sądzi się, że „świetny słuch” polega na usłyszeniu brzęku filiżanki i zawołaniu: „Fis!” (tzw. <em>słuch absolutny</em>). Tymczasem w muzyce prawdziwe emocje rodzi funkcja dźwięku w tonacji.
+        </p>
+
+        <h3>Sam dźwięk nie ma emocji</h3>
+        <p>
+          Dokładnie ta sama nuta <strong>E</strong> brzmi ciepło, pogodnie i stabilnie w <strong>C-dur</strong> (ponieważ jest tam spokojną tercją wielką, <em>Mi</em>). Zagraj jednak to samo <strong>E</strong> w tonacji <strong>F-dur</strong> — i natychmiast zaczyna niespokojnie ciągnąć w górę (bo stało się ostrym dźwiękiem prowadzącym, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Eksperyment „Eureka”: ta sama nuta E4 w dwóch rolach</h4>
+          <p>Usłysz identyczny dźwięk docelowy <strong>E4</strong> dwukrotnie — najpierw po akordzie C-dur (spokój), a potem po akordzie F-dur (napięcie):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 w C-dur (spokojne Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 w F-dur (napięte Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Dlatego Lauscher rozwija <strong>słuch funkcyjny (relatywny)</strong>: gdy tylko Twoje ucho zacznie rozpoznawać <em>rolę</em> każdego stopnia lub akordu w skali, od razu przeniesiesz tę umiejętność na wszystkie 12 tonacji!
+        </p>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Dinleme felsefesi</span>
+        <h2>İlişkiler neden mutlak frekanslardan daha önemlidir?</h2>
+        <p class="article-lead">
+          Çoğu zaman «müzik kulağı» denince bir fincanın çınlamasını duyup «Fa♯!» demek (<em>mutlak kulak</em>) akla gelir. Oysa canlı müzikte duyguyu doğuran şey armonik işlevdir.
+        </p>
+
+        <h3>Tek başına bir notanın duygusu yoktur</h3>
+        <p>
+          Aynı <strong>Mi</strong> notası <strong>Do majörde</strong> parlak, sıcak ve dingin tınlar (çünkü orada rahat bir büyük üçlü, yani <em>Mi</em> rolündedir). Birebir aynı <strong>Mi</strong> notasını <strong>Fa majör</strong> tonunda çal: bir anda yukarıya doğru yakıcı bir gerilim kazanır (çünkü artık yeden ses, yani <em>Ti</em> olmuştur!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Anahtar deney: İki farklı rolde aynı Mi4</h4>
+          <p>Aynı hedef <strong>Mi4</strong> notasını iki kez dinle: önce Do majör akorunun ardından (sakin dinginlik), sonra Fa majör akorunun ardından (acil çekim):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ Do majörde Mi4 (rahat Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ Fa majörde Mi4 (yeden ses Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          İşte bu yüzden Lauscher <strong>işlevsel (göreceli) işitmeyi</strong> geliştirir: kulağın bir notanın ya da akorun ton içindeki <em>rolünü</em> tanıdığı anda bu güveni 12 tonun tamamına anında aktarabilirsin!
+        </p>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">Філософія слуху</span>
+        <h2>Чому зв’язки важать більше за голі частоти</h2>
+        <p class="article-lead">
+          Часто люди думають, ніби «гарний слух» — це коли ти чуєш дзенькіт кавової чашки й одразу вигукуєш: «Фа♯!» (так званий <em>абсолютний слух</em>). Проте в реальній музиці емоцію народжує саме гармонійна функція.
+        </p>
+
+        <h3>Сам по собі звук не має емоції</h3>
+        <p>
+          Та сама нота <strong>E (Мі)</strong> звучить тепло, світло й урівноважено всередині <strong>до мажору</strong> (адже там вона — спокійна велика терція, <em>Mi</em>). Та зіграй ту саму <strong>E</strong> у <strong>фа мажорі</strong> — і вона миттєво спалахне неспокійним поривом угору (бо тепер це гострий ввідний тон, <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Експеримент «Еврика»: та сама нота E4 у двох ролях</h4>
+          <p>Почуй абсолютно однаковий цільовий звук <strong>E4</strong> двічі — спершу після тризвука до мажору (теплий спокій), а потім після фа мажору (неспокійне тяжіння):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 у до мажорі (спокійна Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 у фа мажорі (напружена Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          Саме тому Lauscher розвиває <strong>функціональний (відносний) слух</strong>: щойно твоє вухо починає впізнавати <em>роль</em> кожного звуку чи акорду всередині ладу, ти зможеш миттєво переносити це відчуття в усі 12 тональностей!
+        </p>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">سننے کا فلسفہ</span>
+        <h2>فریکوئنسی اعداد سے زیادہ سُروں کے رشتے کیوں اہم ہیں</h2>
+        <p class="article-lead">
+          لوگ اکثر سمجھتے ہیں کہ «تیز کان» کا مطلب چمچ گرنے کی آواز سن کر فوراً «F#!» کہہ دینا ہے (Absolute/Perfect Pitch)۔ مگر حقیقی موسیقی میں سارا جذباتی اثر ہارمونک کردار سے پیدا ہوتا ہے۔
+        </p>
+
+        <h3>تنہا سُر میں کوئی جذبات نہیں ہوتے</h3>
+        <p>
+          عین وہی نوٹ <strong>E</strong> جب <strong>C میجر</strong> میں آتا ہے تو گرم اور پرسکون لگتا ہے (کیونکہ وہاں وہ پرسکون میجر تھرڈ یعنی <em>Mi / شدھ گا</em> ہے)۔ مگر یہی <strong>E</strong> جب <strong>F میجر</strong> میں بجے تو اچانک اوپر کھنچنے کی تڑپ بن جاتا ہے (کیونکہ اب وہ لیڈنگ ٹون <em>Ti / شدھ نی</em> بن چکا ہے!)۔
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>حیرت انگیز تجربہ: ایک ہی E4 دو بالکل الگ کرداروں میں</h4>
+          <p>ایک ہی مطلوبہ سُر <strong>E4</strong> دو بار سنیں — ایک بار C میجر کارڈ کے بعد (پرسکون ٹھہراؤ) اور ایک بار F میجر کارڈ کے بعد (بے چین کھنچاؤ):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ C میجر میں E4 (پرسکون Mi)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ F میجر میں E4 (بے تاب Ti)</button>
+          </div>
+        </div>
+
+        <p>
+          اسی لیے Lauscher <strong>نسبتی/عملی سماعت</strong> تعمیر کرتا ہے: جب کان یہ پہچان لے کہ کوئی سُر یا کارڈ کلید میں کیا <em>کردار</em> ادا کر رہا ہے، تو آپ تمام 12 کلیدوں میں فوراً مہارت حاصل کر لیتے ہیں!
+        </p>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-lilac">فلسفة الاستماع</span>
+        <h2>لماذا تهمّ العلاقات أكثر من الترددات الخام؟</h2>
+        <p class="article-lead">
+          يفترض الناس غالباً أن «الأذن الجيدة» تعني سماع رنين فنجان قهوة والصياح «فا دييز!» (ما يُعرف بـ <em>الأذن المطلقة</em>). لكن في الحياة الموسيقية الحقيقية، ينبع الإحساس من الوظيفة الهارمونية.
+        </p>
+
+        <h3>النغمة بلا سياق لا تحمل عاطفة</h3>
+        <p>
+          النغمة نفسها <strong>E</strong> تبدو دافئة ومشرقة وهادئة داخل <strong>دو الكبير</strong> (لأنها تؤدي هناك دور الثالثة الكبيرة المستقرة، <em>Mi</em>). لكن اعزف نغمة <strong>E</strong> نفسها بالضبط داخل <strong>فا الكبير</strong>، وستجدها فجأة تشتعل بتوق صاعد مُلحّ (لأنها أصبحت الآن النغمة الحساسة، <em>Ti</em>!).
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>تجربة «آها!»: نغمة E4 نفسها في دورين مختلفين</h4>
+          <p>استمع إلى النغمة المستهدفة نفسها <strong>E4</strong> مرتين — مرة بعد تآلف دو الكبير (وصول هادئ) ومرة بعد تآلف فا الكبير (ميل قلق صاعد):</p>
+          <div class="k-btn-row">
+            <button class="btn-tool" data-play-custom="context-c">▶ E4 في دو الكبير (Mi مسترخٍ)</button>
+            <button class="btn-tool" data-play-custom="context-f">▶ E4 في فا الكبير (Ti مُلحّ)</button>
+          </div>
+        </div>
+
+        <p>
+          لهذا السبب يبني Lauscher <strong>الاستماع الوظيفي (النسبي)</strong>: ما إن تميّز أذنك <em>الدور</em> الذي تؤديه نغمة أو تآلف داخل سلم واحد، يمكنك نقل هذه الطلاقة فوراً إلى جميع السلالم الـ 12!
+        </p>
+      </div>
+    `
+  }))
+});

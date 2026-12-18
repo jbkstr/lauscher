@@ -1,0 +1,596 @@
+// Lauscher • Wissen – articles/01-why-ear-training
+"use strict";
+
+registerArticle({
+  id: "art-why-ear-training",
+  icon: "<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 8.5a6 6 0 1 1 11.4 2.5c-.6 1.3-1.4 1.9-1.9 3.1-.4 1-.5 2.4-1.7 3.2A2.5 2.5 0 0 1 10 15\"/><path d=\"M10.5 8.5a2.2 2.2 0 0 1 4 1.2c0 .9-.6 1.4-1 2.2\"/><path d=\"M19.5 6.5a8 8 0 0 1 0 7\"/></svg>",
+  badgeClass: "badge-sage",
+  title: text({
+    "de": "Warum überhaupt Gehörbildung?",
+    "en": "Why Train Your Ear?",
+    "fr": "Pourquoi éduquer son oreille ?",
+    "es": "¿Por qué educar el oído?",
+    "it": "Perché allenare l’orecchio?",
+    "pl": "Po co ćwiczyć słuch muzyczny?",
+    "tr": "Neden kulak eğitimi?",
+    "uk": "Навіщо розвивати музичний слух?",
+    "ur": "کان کی تربیت کیوں ضروری ہے؟",
+    "ar": "لماذا تدرّب أذنك الموسيقية؟"
+  }),
+  subtitle: text({
+    "de": "Was trainierte Ohren dir bringen, für wen sie geeignet sind und wie du startest",
+    "en": "What trained ears unlock, who it helps most, and how to begin",
+    "fr": "Ce qu’une oreille entraînée débloque, à qui cela sert et comment commencer",
+    "es": "Lo que desbloquea un oído entrenado, a quién le sirve y cómo empezar",
+    "it": "Cosa sblocca un orecchio allenato, a chi serve e come iniziare",
+    "pl": "Co otwiera wyćwiczone ucho, komu służy i jak zacząć mądrze",
+    "tr": "Eğitilmiş bir kulak neleri mümkün kılar, kimin işine yarar ve nasıl başlanır?",
+    "uk": "Що відкриває натренований слух, кому це корисно й з чого почати",
+    "ur": "تربیت یافتہ سماعت کیا دروازے کھولتی ہے، یہ کس کے لیے ہے اور آغاز کیسے کریں",
+    "ar": "ما تفتحه لك الأذن المدرَّبة، ولمن تكون أكثر فائدة، وكيف تبدأ"
+  }),
+  tag: text({
+    "de": "Grundlagen & Motivation",
+    "en": "Foundations & Motivation",
+    "fr": "Bases & Motivation",
+    "es": "Bases & motivación",
+    "it": "Basi & motivazione",
+    "pl": "Podstawy i motywacja",
+    "tr": "Temeller & motivasyon",
+    "uk": "Основи й мотивація",
+    "ur": "بنیاد اور ترغیب",
+    "ar": "الأساسيات والتحفيز"
+  }),
+  render: articleBody(html({
+    de: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Warum Gehörbildung?</span>
+        <h2>Die Brücke zwischen deinem Kopf und der Musik</h2>
+        <p class="article-lead">
+          Vielleicht kennst du das: Du hast eine Melodie im Kopf oder hörst einen Lieblingssong – doch am Instrument musst du erst lange herumprobieren, bis du die richtigen Töne findest. <strong>Gehörbildung</strong> trainiert genau diese Verbindung: Was dein Ohr wahrnimmt, verstehst du sofort als Muster, Spannung und Rhythmus.
+        </p>
+
+        <h3>Was bringt dir Gehörbildung ganz konkret?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Melodien &amp; Songs schneller heraushören:</strong> Statt jeden Ton einzeln zu raten, erkennst du sofort Sprünge (<em>„Das ist eine Quinte aufwärts!“</em>) und typische Akkordfolgen (<em>„Das ist I–V–vi–IV!“</em>).</li>
+          <li><strong>Freier spielen, improvisieren &amp; komponieren:</strong> Wer weiß, wie sich eine Subdominante, ein Leitton oder eine Synkope anfühlt, findet beim Jammen, Songwriting oder in der DAW zielsicher den nächsten passenden Klang.</li>
+          <li><strong>Sauberer singen &amp; sicherer zusammenspielen:</strong> Dein Ohr merkt früher, ob ein Ton wirklich stimmt, wie zwei Stimmen zusammen verschmelzen und wo in einer Band der gemeinsame Puls liegt.</li>
+          <li><strong>Noten und Akkordsymbole innerlich hören:</strong> Ein Akkordblatt oder eine Melodie bleibt kein stummer Text mehr – du hörst beim Lesen innerlich mit, was gleich passieren wird.</li>
+        </ul>
+
+        <h3>Für wen ist dieses Training geeignet?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Einsteiger &amp; Neugierige (ab ca. 8 Jahren)</h5>
+            <p>Du brauchst weder jahrelangen Unterricht noch perfekte Notenkenntnisse. Du lernst spielerisch durch Hören, Vergleichen und Staunen – und baust von Anfang an echtes Klangverständnis auf.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentalist:innen &amp; Sänger:innen</h5>
+            <p>Ideal, wenn du Gitarre, Klavier, Blasinstrumente oder Gesang spielst, unabhängiger von Noten werden willst und harmonische Zusammenhänge im Band- oder Choralltag direkt spüren möchtest.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Songwriter, Beatmaker &amp; Produzent:innen</h5>
+            <p>In der DAW hilft geschultes Hören beim Erkennen von Kadenzen, Basslines, Grooves und Frequenz-Rollen von Kick, Snare und Percussion.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Fortgeschrittene &amp; Prüfungsvorbereitung</h5>
+            <p>Mit Stufen bis zur Tritonussubstitution, allen chromatischen Intervallen und freien Tonartwechseln im Solfège-Modul trainierst du gezielt auch anspruchsvolles Material.</p>
+          </div>
+        </div>
+
+        <h3>Der größte Mythos: Braucht man ein „absolutes Gehör“?</h3>
+        <p>
+          <strong>Nein!</strong> Ein absolutes Gehör (einen einzelnen Ton völlig ohne Vergleich mit Namen zu nennen) haben nur sehr wenige Menschen – und im musikalischen Alltag braucht man es kaum. Fast die gesamte Musik lebt vom <strong>relativen (funktionalen) Hören</strong>: Wie verhalten sich Töne und Akkorde <em>zueinander</em>?
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Sofort-Beweis: Dein Ohr erkennt Beziehungen automatisch</h4>
+          <p>Egal ob in C-Dur oder in F-Dur: Sobald du einen Zusammenhang hörst, spürt dein Ohr die Spannung der Dominante (<strong>V</strong>) und das Heimkommen auf der Tonika (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Vollkadenz (I – IV – V7 – I) anhören</button>
+        </div>
+
+        <h3>So wirst du spürbar besser (Die 10-Minuten-Regel)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Lieber oft kurz als selten lang:</strong> 5 bis 10 Minuten an vier Tagen pro Woche schlagen eine zweistündige Marathonsitzung am Sonntag deutlich.</li>
+          <li><strong>Aktiv mitgehen:</strong> Summe den gesuchten Ton leise mit, klopfe den Puls mit dem Fuß oder nutze nach einem Irrtum gezielt die <strong>A/B-Vergleichsbuttons</strong>.</li>
+          <li><strong>Neugier statt Druck:</strong> Jeder Fehler trainiert dein Gehirn genauso wie ein Treffer – erst durch den direkten Vergleich lernt das Ohr feine Unterschiede.</li>
+        </ul>
+      </div>
+    `,
+    en: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Why Ear Training?</span>
+        <h2>The Bridge Between Your Imagination and Your Music</h2>
+        <p class="article-lead">
+          You’ve probably felt this before: you hear a catchy melody in your head or play a favorite track, yet at your instrument you fumble around searching for the right notes. <strong>Ear training</strong> wires those two worlds together so patterns, harmonic tension, and groove make instant sense by sound.
+        </p>
+
+        <h3>What Concrete Skills Does Ear Training Give You?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Pick up melodies &amp; songs by ear faster:</strong> Instead of trial-and-error guessing every single note, you recognize leaps (<em>“That’s a Perfect 5th up!”</em>) and familiar progressions (<em>“That’s I–V–vi–IV!”</em>).</li>
+          <li><strong>Play freer, improvise &amp; write songs:</strong> Once you recognize how a Subdominant, leading tone, or syncopation feels, jamming, songwriting, and DAW arranging flow straight from your ideas.</li>
+          <li><strong>Better pitch &amp; tighter ensemble locking:</strong> You notice sooner whether you’re truly in tune, how two voices blend, and where the pocket sits inside a band.</li>
+          <li><strong>Hear sheet music &amp; chord charts silently in your mind:</strong> Lead sheets stop being ink on paper — you hear what comes next before you ever play a key.</li>
+        </ul>
+
+        <h3>Who Benefits From This Training?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Beginners &amp; Curious Listeners (Ages 8+)</h5>
+            <p>You don’t need years of formal lessons or fluent sight-reading. Learn through curious listening and direct comparison, building real musical intuition from day one.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentalists &amp; Singers</h5>
+            <p>Great if you play guitar, piano, winds, or sing and want to rely less on sheet music while tuning deeper into band and choir harmony.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Songwriters, Beatmakers &amp; Producers</h5>
+            <p>Sharpens DAW workflow for spotting chord loops, bass movement, drum grooves, and frequency balance across kick, snare, and percussion.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Advanced Musicians &amp; Exam Prep</h5>
+            <p>Work up to tritone substitutions, all chromatic intervals, odd meters, surgical pink-noise EQ bands, and key changes in Solfège.</p>
+          </div>
+        </div>
+
+        <h3>The Biggest Myth: Do You Need “Perfect Pitch”?</h3>
+        <p>
+          <strong>Not at all!</strong> Absolute/perfect pitch (naming an isolated note with zero context) is rare — and barely needed in everyday music-making. Almost all real music thrives on <strong>relative (functional) pitch</strong>: how pitches and chords behave <em>in relation to each other</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Instant Proof: Your Ear Already Hears Context</h4>
+          <p>Whether in C Major or F Major, as soon as a key is set, your ear naturally feels the Dominant’s urge (<strong>V</strong>) and the relief of coming home to Tonic (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Hear Authentic Cadence (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>How to Improve Steadily (The 10-Minute Habit)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Short and frequent wins:</strong> 5 to 10 focused minutes four times a week beats one two-hour Sunday marathon every time.</li>
+          <li><strong>Engage your body:</strong> Hum the target pitch softly, tap the pulse with your foot, and always use the <strong>A/B Compare</strong> buttons after a miss.</li>
+          <li><strong>Curiosity over pressure:</strong> Every wrong guess teaches just as much as a bullseye — side-by-side comparison is what rewires your ear.</li>
+        </ul>
+      </div>
+    `,
+    fr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Pourquoi travailler l’oreille ?</span>
+        <h2>Le pont entre votre imagination et votre instrument</h2>
+        <p class="article-lead">
+          Vous avez sûrement déjà vécu cela : vous entendez une mélodie entraînante dans votre tête ou écoutez un morceau préféré, mais devant votre instrument vous tâtonnez pour trouver les bonnes notes. La <strong>formation de l’oreille</strong> relie ces deux mondes pour que motifs, tensions harmoniques et groove deviennent immédiatement limpides à l’écoute.
+        </p>
+
+        <h3>Quelles compétences concrètes cela vous apporte-t-il ?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Relever mélodies et morceaux plus vite :</strong> Au lieu de chercher chaque note au hasard, vous reconnaissez d’emblée les sauts (<em>« C’est une quinte juste montante ! »</em>) et les grilles familières (<em>« C’est un I–V–vi–IV ! »</em>).</li>
+          <li><strong>Jouer plus librement, improviser et composer :</strong> Dès que vous sentez l’effet d’une sous-dominante, d’une sensible ou d’une syncope, le jeu en groupe, la composition et l’arrangement en STAN coulent de source.</li>
+          <li><strong>Meilleure justesse et mise en place collective :</strong> Vous sentez plus tôt si votre voix ou votre corde est juste, comment deux timbres fusionnent et où se niche le « pocket » du groupe.</li>
+          <li><strong>Entendre les partitions et grilles intérieurement :</strong> Une grille d’accords cesse d’être de l’encre sur papier — vous l’entendez avant même de poser les doigts.</li>
+        </ul>
+
+        <h3>À qui profite cet entraînement ?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Débutants &amp; Curieux (dès 8 ans)</h5>
+            <p>Pas besoin de solfège académique ni de longues études. Apprenez par l’écoute curieuse et la comparaison directe en développant une vraie intuition musicale dès le premier jour.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentistes &amp; Chanteurs</h5>
+            <p>Idéal pour gagner en autonomie sans partition à la guitare, au piano ou dans les vents, et affiner votre écoute harmonique en chœur ou en groupe.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Auteurs-compositeurs, Beatmakers &amp; Producteurs</h5>
+            <p>Accélère votre travail en studio pour repérer boucles d’accords, lignes de basse, grooves de batterie et équilibres de fréquences dans le mix.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Musiciens avancés &amp; Examens</h5>
+            <p>Progressez jusqu’aux substitutions tritoniques, aux 15 intervalles chromatiques, aux mesures asymétriques, à l’égalisation chirurgicale et aux modulations en solfège.</p>
+          </div>
+        </div>
+
+        <h3>Le plus grand mythe : faut-il « l’oreille absolue » ?</h3>
+        <p>
+          <strong>Pas du tout !</strong> L’oreille absolue (nommer une note isolée sans aucun repère) est rare et guère indispensable au quotidien. Presque toute la musique vivante repose sur <strong>l’oreille relative (fonctionnelle)</strong> : la façon dont hauteurs et accords dialoguent <em>les uns par rapport aux autres</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Preuve immédiate : votre oreille entend déjà le contexte</h4>
+          <p>En Do majeur comme en Fa majeur, dès qu’une tonalité est posée, vous ressentez naturellement l’appel de la Dominante (<strong>V</strong>) et le soulagement du retour à la Tonique (<strong>I</strong>) :</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Écouter la cadence parfaite (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Progresser régulièrement (la routine des 10 minutes)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Court et fréquent gagne toujours :</strong> 5 à 10 minutes attentives quatre fois par semaine valent bien mieux qu’un marathon de deux heures le dimanche.</li>
+          <li><strong>Impliquez votre corps :</strong> Fredonnez doucement la note cible, marquez le temps au pied et utilisez toujours les boutons de <strong>comparaison A/B</strong> après une erreur.</li>
+          <li><strong>La curiosité avant la pression :</strong> Chaque erreur enseigne autant qu’une réussite — c’est précisément la comparaison côte à côte qui sculpte l’oreille.</li>
+        </ul>
+      </div>
+    `,
+    es: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">¿Por qué trabajar el oído?</span>
+        <h2>El puente entre tu imaginación y tu instrumento</h2>
+        <p class="article-lead">
+          Seguro que te ha pasado: oyes una melodía pegadiza en la cabeza o escuchas una canción favorita, pero ante tu instrumento vas a tientas buscando las notas correctas. La <strong>formación auditiva</strong> une esos dos mundos para que motivos, tensiones armónicas y groove se vuelvan claros al instante al escucharlos.
+        </p>
+
+        <h3>¿Qué habilidades concretas te aporta?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Sacar melodías y canciones más rápido:</strong> En lugar de buscar cada nota al azar, reconoces enseguida los saltos (<em>«¡Es una quinta justa ascendente!»</em>) y las progresiones conocidas (<em>«¡Es un I–V–vi–IV!»</em>).</li>
+          <li><strong>Tocar con más libertad, improvisar y componer:</strong> En cuanto sientes el efecto de una subdominante, una sensible o una síncopa, tocar en grupo, componer y arreglar en el DAW fluye solo.</li>
+          <li><strong>Mejor afinación y empaste en conjunto:</strong> Notas antes si tu voz o tu cuerda está afinada, cómo se funden dos timbres y dónde está el «pocket» del grupo.</li>
+          <li><strong>Oír por dentro partituras y progresiones:</strong> Una progresión de acordes deja de ser tinta sobre papel: la oyes antes incluso de poner los dedos.</li>
+        </ul>
+
+        <h3>¿A quién le sirve este entrenamiento?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Principiantes &amp; curiosos (desde 8 años)</h5>
+            <p>No hace falta solfeo académico ni largos estudios. Aprende escuchando con curiosidad y comparando directamente, desarrollando una verdadera intuición musical desde el primer día.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentistas &amp; cantantes</h5>
+            <p>Ideal para ganar autonomía sin partitura en la guitarra, el piano o los vientos, y para afinar tu escucha armónica en el coro o en el grupo.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Compositores, beatmakers &amp; productores</h5>
+            <p>Acelera tu trabajo en el estudio para localizar bucles de acordes, líneas de bajo, grooves de batería y equilibrios de frecuencias en la mezcla.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Músicos avanzados &amp; exámenes</h5>
+            <p>Progresa hasta las sustituciones tritonales, los 15 intervalos cromáticos, los compases asimétricos, la ecualización quirúrgica y las modulaciones en solfeo.</p>
+          </div>
+        </div>
+
+        <h3>El gran mito: ¿hace falta «oído absoluto»?</h3>
+        <p>
+          <strong>¡Para nada!</strong> El oído absoluto (nombrar una nota aislada sin ninguna referencia) es raro y apenas imprescindible en el día a día. Casi toda la música viva se basa en el <strong>oído relativo (funcional)</strong>: la manera en que alturas y acordes dialogan <em>unos con otros</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Prueba inmediata: tu oído ya percibe el contexto</h4>
+          <p>Tanto en Do mayor como en Fa mayor, en cuanto se establece una tonalidad, sientes de forma natural la llamada de la dominante (<strong>V</strong>) y el alivio de volver a la tónica (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Escuchar la cadencia perfecta (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Progresar con regularidad (la rutina de 10 minutos)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Breve y frecuente siempre gana:</strong> De 5 a 10 minutos atentos cuatro veces por semana valen mucho más que un maratón de dos horas el domingo.</li>
+          <li><strong>Implica a tu cuerpo:</strong> Tararea suavemente la nota objetivo, marca el pulso con el pie y usa siempre los botones de <strong>comparación A/B</strong> tras un error.</li>
+          <li><strong>Curiosidad antes que presión:</strong> Cada error enseña tanto como un acierto: justamente la comparación lado a lado es la que esculpe el oído.</li>
+        </ul>
+      </div>
+    `,
+    it: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Perché allenare l’orecchio?</span>
+        <h2>Il ponte tra la tua immaginazione e il tuo strumento</h2>
+        <p class="article-lead">
+          Ti sarà sicuramente capitato: senti in testa una melodia orecchiabile o ascolti una canzone che ami, ma davanti al tuo strumento vai a tentoni cercando le note giuste. L’<strong>allenamento dell’orecchio (ear training)</strong> unisce questi due mondi, rendendo motivi, tensioni armoniche e groove subito chiari all’ascolto.
+        </p>
+
+        <h3>Quali abilità concrete ti regala?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Ricavare melodie e brani più velocemente:</strong> Anziché cercare ogni nota a caso, riconosci subito i salti (<em>«È una quinta giusta ascendente!»</em>) e le progressioni familiari (<em>«È un I–V–vi–IV!»</em>).</li>
+          <li><strong>Suonare con più libertà, improvvisare e comporre:</strong> Appena senti l’effetto di una sottodominante, di una sensibile o di una sincope, suonare in gruppo, scrivere brani e arrangiare nella DAW scorre con naturalezza.</li>
+          <li><strong>Intonazione migliore e intesa d’insieme:</strong> Ti accorgi prima se la tua voce o la tua corda è intonata, come si fondono due timbri e dov’è il «pocket» della band.</li>
+          <li><strong>Sentire interiormente spartiti e progressioni:</strong> Una sequenza di accordi smette di essere inchiostro su carta: la ascolti dentro di te ancora prima di posare le dita.</li>
+        </ul>
+
+        <h3>A chi è utile questo allenamento?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Principianti &amp; curiosi (dagli 8 anni)</h5>
+            <p>Non servono solfeggio accademico né lunghi studi. Impari ascoltando con curiosità e confrontando direttamente, sviluppando una vera intuizione musicale fin dal primo giorno.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Strumentisti &amp; cantanti</h5>
+            <p>Ideale per conquistare autonomia senza spartito alla chitarra, al pianoforte o agli strumenti a fiato, e per affinare l’ascolto armonico nel coro o nella band.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Compositori, beatmaker &amp; producer</h5>
+            <p>Velocizza il lavoro in studio per individuare giri di accordi, linee di basso, groove di batteria ed equilibri di frequenza nel mix.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Musicisti avanzati &amp; esami</h5>
+            <p>Avanza fino alle sostituzioni di tritono, ai 15 intervalli cromatici, ai metri asimmetrici, all’equalizzazione chirurgica e alle modulazioni nel solfeggio.</p>
+          </div>
+        </div>
+
+        <h3>Il grande mito: serve l’«orecchio assoluto»?</h3>
+        <p>
+          <strong>Assolutamente no!</strong> L’orecchio assoluto (nominare una nota isolata senza alcun riferimento) è raro e raramente indispensabile nella pratica quotidiana. Quasi tutta la musica viva si fonda sull’<strong>orecchio relativo (funzionale)</strong>: il modo in cui altezze e accordi dialogano <em>tra loro</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Prova immediata: il tuo orecchio percepisce già il contesto</h4>
+          <p>Che sia in Do maggiore o in Fa maggiore, appena si stabilisce una tonalità, avverti in modo naturale il richiamo della dominante (<strong>V</strong>) e il sollievo del ritorno alla tonica (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Ascolta la cadenza autentica (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Migliorare con costanza (la routine da 10 minuti)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Breve e frequente vince sempre:</strong> Dai 5 ai 10 minuti concentrati quattro volte a settimana valgono molto più di una maratona di due ore la domenica.</li>
+          <li><strong>Coinvolgi il corpo:</strong> Canticchia piano la nota obiettivo, batti il tempo col piede e usa sempre i pulsanti di <strong>confronto A/B</strong> dopo un errore.</li>
+          <li><strong>Curiosità prima della pressione:</strong> Ogni errore insegna quanto una risposta esatta: è proprio il confronto diretto fianco a fianco a scolpire l’orecchio.</li>
+        </ul>
+      </div>
+    `,
+    pl: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Po co trenować słuch?</span>
+        <h2>Most między muzyką w głowie a instrumentem w dłoniach</h2>
+        <p class="article-lead">
+          Z pewnością znasz to uczucie: słyszysz w głowie melodię albo ulubiony utwór, lecz na instrumencie musisz po omacku szukać właściwych dźwięków. <strong>Kształcenie słuchu</strong> buduje most, dzięki któremu skoki, akordy i groove stają się natychmiast czytelne dla ucha.
+        </p>
+
+        <h3>Co dokładnie daje regularne ćwiczenie słuchu?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Szybsze granie utworów i melodii ze słuchu:</strong> Zamiast szukać dźwięk po dźwięku, od razu rozpoznajesz skoki (<em>„O, to kwinta czysta w górę!”</em>) oraz znajome kadencje (<em>„To przecież I–V–vi–IV!”</em>).</li>
+          <li><strong>Większa swoboda w improwizacji i komponowaniu:</strong> Gdy czujesz w uszach brzmienie subdominanty, dźwięku prowadzącego czy synkopy, dżemowanie, pisanie piosenek i praca w DAW idą prosto za Twoimi pomysłami.</li>
+          <li><strong>Czystsza intonacja i lepsze zgranie w zespole:</strong> Natychmiast wychwytujesz czyste brzmienie w chórze lub zespole i dokładniej trzymasz wspólny puls.</li>
+          <li><strong>Słyszenie nut oczami wyobraźni:</strong> Zapis nutowy i funkcje akordów przestają być suchymi znakami — słyszysz muzykę jeszcze zanim dotkniesz klawiszy.</li>
+        </ul>
+
+        <h3>Dla kogo jest taki trening?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Początkujący i ciekawi świata (od 8 lat)</h5>
+            <p>Nie musisz znać biegle nut ani teorii z akademii muzycznej. Uczysz się przez uważne słuchanie i bezpośrednie porównywanie, budując muzyczną intuicję od pierwszego dnia.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Instrumentaliści i wokaliści</h5>
+            <p>Idealne dla gitarzystów, pianistów, dęciaków i chórzystów, którzy chcą uniezależnić się od tabulatur i pewnie trzymać swoją partię.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Songwriterzy, beatmakerzy i producenci</h5>
+            <p>Wyostrza słuch w DAW do błyskawicznego rozpoznawania progresji akordów, linii basu, mikrotajmingu i balansu pasm w miksie.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Zaawansowani i przygotowujący się do egzaminów</h5>
+            <p>Rozwijaj słuch na substytutach trytonowych, wszystkich interwałach chromatycznych, metrach nieregularnych, wąskich pasmach EQ i modulacjach.</p>
+          </div>
+        </div>
+
+        <h3>Największy mit: czy trzeba mieć „słuch absolutny”?</h3>
+        <p>
+          <strong>Absolutnie nie!</strong> Słuch absolutny (nazwanie przypadkowego dźwięku bez żadnego odniesienia) to rzadkość niemal zbędna w praktyce. Cała muzyka opiera się na <strong>słuchu relatywnym (funkcyjnym)</strong> — czyli na tym, jak dźwięki i akordy oddziałują <em>względem siebie nawzajem</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Natychmiastowy dowód: Twoje ucho już słyszy kontekst</h4>
+          <p>Niezależnie od tego, czy utwór jest w C-dur czy w F-dur, gdy tylko pojawi się centrum tonalne, od razu wyczuwasz napięcie dominanty (<strong>V</strong>) i ukojenie powrotu na tonikę (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Posłuchaj kadencji doskonałej (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Jak robić stałe postępy (zasada 10 minut)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Krótko i systematycznie:</strong> 5–10 skupionych minut cztery razy w tygodniu daje wielokrotnie więcej niż dwugodzinny maraton raz w niedzielę.</li>
+          <li><strong>Włącz głos i ciało:</strong> Podśpiewuj po cichu szukany dźwięk, wystukuj puls stopą i po każdym błędzie koniecznie klikaj przycisk <strong>Porównaj A/B</strong>.</li>
+          <li><strong>Ciekawość zamiast presji:</strong> Pomyłka uczy ucho równie mocno jak trafienie — to porównanie dwóch dźwięków obok siebie kalibruje percepcję.</li>
+        </ul>
+      </div>
+    `,
+    tr: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Neden kulak eğitimi?</span>
+        <h2>Hayal gücünle çalgın arasındaki köprü</h2>
+        <p class="article-lead">
+          Başına mutlaka gelmiştir: zihninde harika bir melodi dönüyor ya da sevdiğin bir şarkıyı dinliyorsun, ama çalgının başına geçince doğru notaları deneme yanılmayla arıyorsun. <strong>Kulak eğitimi (işitme eğitimi)</strong> bu iki dünyayı birleştirir; motifleri, armonik gerilimleri ve ritmik yapıları duyduğun anda berraklaştırır.
+        </p>
+
+        <h3>Sana hangi somut becerileri kazandırır?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Melodileri ve şarkıları daha hızlı çıkarmak:</strong> Her notayı rastgele aramak yerine atlayışları anında tanırsın (<em>«Bu çıkıcı bir tam beşli!»</em>) ve tanıdık yürüyüşleri hemen yakalarsın (<em>«Bu I–V–vi–IV!»</em>).</li>
+          <li><strong>Daha özgür çalmak, doğaçlama yapmak ve bestelemek:</strong> Bir subdominantın, yeden sesin ya da senkopun etkisini duyduğun anda grupla çalmak, şarkı yazmak ve DAW'da düzenleme yapmak kendiliğinden akar.</li>
+          <li><strong>Daha iyi entonasyon ve birlikte çalma uyumu:</strong> Sesinin ya da telinin tam tınıda olup olmadığını, iki tınının nasıl kaynaştığını ve grubun «groove» merkezini çok daha erken fark edersin.</li>
+          <li><strong>Notaları ve akor yürüyüşlerini içinden duymak:</strong> Bir akor dizisi artık kâğıttaki mürekkepten ibaret kalmaz; parmaklarını koymadan önce onu zihninde duyarsın.</li>
+        </ul>
+
+        <h3>Bu çalışma kimler için faydalıdır?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Yeni başlayanlar &amp; meraklılar (8 yaşından itibaren)</h5>
+            <p>Akademik solfej ya da uzun yıllar eğitim gerekmez. Merakla dinleyip doğrudan karşılaştırarak öğrenir, ilk günden gerçek bir müzik sezgisi geliştirirsin.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Çalgıcılar &amp; şarkıcılar</h5>
+            <p>Gitar, piyano ya da üflemeli çalgılarda notaya bağımlı kalmadan özgürleşmek, koroda veya grupta armonik duyuşu keskinleştirmek için idealdir.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Besteciler, beatmaker'lar &amp; prodüktörler</h5>
+            <p>Stüdyoda akor yürüyüşlerini, bas çizgilerini, davul groove'larını ve miksteki frekans dengelerini yakalamayı ciddi biçimde hızlandırır.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>İleri düzey müzisyenler &amp; sınavlar</h5>
+            <p>Triton ikameleri, 15 kromatik aralık, aksak ölçüler, hassas EQ farkları ve solfejde modülasyonlara kadar ilerleyebilirsin.</p>
+          </div>
+        </div>
+
+        <h3>Büyük efsane: «Mutlak kulak» şart mı?</h3>
+        <p>
+          <strong>Kesinlikle hayır!</strong> Mutlak kulak (hiçbir referans olmadan tek bir notanın adını söylemek) nadirdir ve günlük müzik pratiğinde nadiren gerekir. Canlı müziğin neredeyse tamamı <strong>göreceli (işlevsel) kulağa</strong> dayanır: seslerin ve akorların <em>birbirleriyle</em> nasıl ilişki kurduğuna.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Hemen dene: Kulağın bağlamı zaten hissediyor</h4>
+          <p>İster Do majör ister Fa majör olsun, bir tonalite kurulduğu anda dominantın (<strong>V</strong>) çekimini ve toniğe (<strong>I</strong>) dönmenin verdiği rahatlamayı doğal olarak hissedersin:</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Tam kadansı dinle (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Düzenli ilerlemek (10 dakikalık rutin)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Kısa ve sık çalışma her zaman kazanır:</strong> Haftada dört kez odaklanarak yapılan 5–10 dakika, pazar günü yapılan iki saatlik maratondan çok daha etkilidir.</li>
+          <li><strong>Bedenini dahil et:</strong> Hedef notayı hafifçe mırıldan, ayağınla vuruşu tut ve bir hatadan sonra mutlaka <strong>A/B karşılaştırma</strong> düğmelerini kullan.</li>
+          <li><strong>Baskı yerine merak:</strong> Her hata en az doğru cevap kadar öğreticidir; kulağı şekillendiren şey iki sesi yan yana doğrudan karşılaştırmaktır.</li>
+        </ul>
+      </div>
+    `,
+    uk: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">Навіщо розвивати слух?</span>
+        <h2>Міст між уявою в голові та реальною музикою</h2>
+        <p class="article-lead">
+          Тобі напевно знайоме це відчуття: у голові крутиться мелодія або грає улюблена пісня, а на інструменті доводиться навпомацки шукати правильні ноти. <strong>Розвиток слуху</strong> з’єднує обидва світи так, що гармонія, стрибки й ґрув стають миттєво зрозумілими на слух.
+        </p>
+
+        <h3>Що саме дають заняття слухом?</h3>
+        <ul class="article-steps-list">
+          <li><strong>Швидше підбирати мелодії та пісні на слух:</strong> Замість гадання нота за нотою ти одразу впізнаєш стрибки (<em>«Оце ж чиста квінта вгору!»</em>) та знайомі звороти (<em>«Та це I–V–vi–IV!»</em>).</li>
+          <li><strong>Вільніше грати, імпровізувати й писати музику:</strong> Коли знаєш на дотик, як звучать субдомінанта, ввідний тон чи синкопа, джеми, сонграйтинг і робота в DAW ідуть просто за твоїми ідеями.</li>
+          <li><strong>Чистіша інтонація та точніша гра в ансамблі:</strong> Ти швидше помічаєш, чи точно звучить унісон або інтервал, як зливаються голоси й де тримається ґрув у гурті.</li>
+          <li><strong>Чути ноти й акорди у думках без інструмента:</strong> Цифровки й партитури перестають бути просто чорнилом на папері — ти чуєш розвиток музики ще до натискання клавіші.</li>
+        </ul>
+
+        <h3>Кому підходять такі тренування?</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>Початківцям і допитливим слухачам (від 8 років)</h5>
+            <p>Не потрібні роки академічного сольфеджіо чи швидке читання з листа. Ти навчаєшся через уважне слухання й пряме порівняння, будуючи живу музичну інтуїцію з першого дня.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>Інструменталістам і вокалістам</h5>
+            <p>Ідеально, якщо ти граєш на гітарі, фортепіано, духових чи співаєш і хочеш менше залежати від табулатур і нот та впевненіше тримати партію в хорі й гурті.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>Сонграйтерам, бітмейкерам і продюсерам</h5>
+            <p>Загострює слух у DAW для швидкого розпізнавання акордових петель, басового руху, ударного ґруву й частотного балансу між бочкою, малим і перкусією.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>Просунутим музикантам і підготовці до іспитів</h5>
+            <p>Просувайся до тритонових замін, усіх хроматичних інтервалів, складних розмірів, точних смуг еквалайзера на рожевому шумі й модуляцій у сольфеджіо.</p>
+          </div>
+        </div>
+
+        <h3>Найбільший міф: чи потрібен «абсолютний слух»?</h3>
+        <p>
+          <strong>Зовсім ні!</strong> Абсолютний слух (уміння назвати випадковий звук без опори) — велика рідкість і майже не потрібен у повсякденній музиці. Майже вся жива музика тримається на <strong>відносному (функціональному) слусі</strong> — на тому, як звуки й акорди поводяться <em>у зв’язку одне з одним</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>Миттєвий доказ: твоє вухо вже чує контекст</h4>
+          <p>Незалежно від того, до мажор це чи фа мажор, щойно задано тональність, слух природно відчуває напругу домінанти (<strong>V</strong>) і полегшення повернення в тоніку (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ Послухати автентичний каданс (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>Як стабільно прогресувати (правило 10 хвилин)</h3>
+        <ul class="article-steps-list">
+          <li><strong>Коротко й регулярно:</strong> 5–10 зосереджених хвилин 4 рази на тиждень приносять набагато більше користі, ніж двогодинний недільний марафон.</li>
+          <li><strong>Підключай голос і тіло:</strong> Тихо підспівуй цільовий тон, відстукуй пульс ногою й після помилки обов’язково натискай кнопку <strong>Порівняння A/B</strong>.</li>
+          <li><strong>Цікавість важливіша за тиск:</strong> Кожна помилка тренує слух не гірше за влучне вгадування — саме порівняння поруч переналаштовує сприйняття.</li>
+        </ul>
+      </div>
+    `,
+    ur: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">کان کی تربیت کیوں؟</span>
+        <h2>آپ کے تخیل اور آپ کی موسیقی کے درمیان پل</h2>
+        <p class="article-lead">
+          آپ نے یہ ضرور محسوس کیا ہوگا: دماغ میں ایک خوبصورت دھن گونجتی ہے یا آپ کوئی پسندیدہ گانا سن رہے ہیں، مگر ساز پر صحیح سُر ڈھونڈنے میں الجھن ہوتی ہے۔ <strong>کان کی تربیت</strong> ان دونوں دنیاؤں کو جوڑ دیتی ہے تاکہ نمونے، ہارمونی اور تال آواز سنتے ہی سمجھ آ جائیں۔
+        </p>
+
+        <h3>کان کی تربیت آپ کو کون سی عملی صلاحیتیں دیتی ہے؟</h3>
+        <ul class="article-steps-list">
+          <li><strong>گانے اور دھنیں تیزی سے کان سے نکالنا:</strong> اندھا دھند ہر نوٹ ڈھونڈنے کے بجائے آپ فوراً چھلانگ پہچان لیتے ہیں (<em>«یہ اوپر پرفیکٹ ففتھ ہے!»</em>) اور جانے پہچانے سلسلے (<em>«یہ I–V–vi–IV ہے!»</em>)۔</li>
+          <li><strong>آزادانہ بجانا، امپرووائزیشن اور کمپوزنگ:</strong> جب آپ سب ڈومیننٹ، لیڈنگ ٹون یا سنکوپیشن کا مزاج محسوس کر لیتے ہیں تو جیم سیشن اور دھن سازی خود بخود بہنے لگتی ہے۔</li>
+          <li><strong>بہتر سُر (Intonation) اور بینڈ/کورس ہم آہنگی:</strong> آپ فوری جان لیتے ہیں کہ کب سُر عین مل رہا ہے، دو آوازیں کیسے جڑتی ہیں اور بینڈ میں گروو کہاں بیٹھتا ہے۔</li>
+          <li><strong>کاغذ کی تحریر کو ذہن میں سننا:</strong> نوٹس محض سیاہی نہیں رہتے — آپ کنجی دبانے سے پہلے ہی اگلی آواز اندر سن لیتے ہیں۔</li>
+        </ul>
+
+        <h3>اس تربیت سے کون فائدہ اٹھاتا ہے؟</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>ابتدائی اور متجسس سامعین (8+ سال)</h5>
+            <p>اس کے لیے برسوں کی باقاعدہ کلاس یا رواں نوٹ پڑھنے کی شرط نہیں۔ تجسس کے ساتھ سن کر اور موازنہ کر کے پہلے ہی دن سے موسیقی کا حقیقی فہم بنتا ہے۔</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>سازندے اور گلوکار</h5>
+            <p>گٹار، پیانو، ہارمونیم، بانسری بجانے والوں یا گلوکاروں کے لیے شاندار جو صرف کاغذ پر انحصار کم کر کے بینڈ اور راگ داری کو گہرائی سے محسوس کرنا چاہتے ہیں۔</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>نغمہ نگار، بیٹ میکرز اور پروڈیوسرز</h5>
+            <p>DAW میں کارڈ لوپس، باس لائن، ڈرم گرووز اور کِک/اسنیئر کے فریکوئنسی توازن کو پہچاننے کی رفتار کئی گنا بڑھا دیتا ہے۔</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>ماہر موسیقار اور امتحان کی تیاری</h5>
+            <p>ٹرائی ٹون متبادل، تمام کرومیٹک انٹرولز، طاق تال، باریک پنک نوائز EQ بینڈز اور سولفیج میں بدلتی کلیدوں تک مشق کریں۔</p>
+          </div>
+        </div>
+
+        <h3>سب سے بڑا بھرم: کیا «Perfect Pitch» ضروری ہے؟</h3>
+        <p>
+          <strong>بالکل نہیں!</strong> بغیر کسی حوالے کے اکیلے نوٹ کا نام بتا دینا (Absolute/Perfect Pitch) نایاب ہے اور عملی موسیقی میں شاذ ہی درکار ہوتا ہے۔ تمام حقیقی موسیقی <strong>نسبتی سماعت (Relative Pitch)</strong> پر چلتی ہے: یعنی سُر اور کارڈز <em>ایک دوسرے کے مقابلے میں</em> کیسا رشتہ رکھتے ہیں۔
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>فوری ثبوت: آپ کا کان پہلے سے سیاق سمجھتا ہے</h4>
+          <p>چاہے کلید C میجر ہو یا F میجر، جیسے ہی کلید قائم ہوتی ہے، آپ کا کان خود بخود ڈومیننٹ (<strong>V</strong>) کی تڑپ اور ٹانک (<strong>I</strong>) پر گھر لوٹنے کا سکون محسوس کر لیتا ہے:</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ مستند کیڈینس سنیں (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>مستقل بہتری کا طریقہ (10 منٹ کی عادت)</h3>
+        <ul class="article-steps-list">
+          <li><strong>مختصر اور باقاعدہ مشق بہتر ہے:</strong> ہفتے میں چار بار 5 سے 10 منٹ کی توجہ اتوار کی دو گھنٹے کی تھکا دینے والی مشق سے کہیں بہتر ہے۔</li>
+          <li><strong>جسم کو شامل کریں:</strong> مطلوبہ سُر ہلکے سے گنگنائیں، پاؤں سے نبض تھپتھپائیں اور غلطی کے بعد ہمیشہ <strong>A/B موازنہ</strong> استعمال کریں۔</li>
+          <li><strong>دباؤ کے بجائے تجسس:</strong> ہر غلط اندازہ اتنا ہی سکھاتا ہے جتنا صحیح جواب — آمنے سامنے موازنہ ہی کان کے عصبی راستے بناتا ہے۔</li>
+        </ul>
+      </div>
+    `,
+    ar: `
+      <div class="article-body">
+        <span class="k-card-tag tag-sage">لماذا تدريب الأذن؟</span>
+        <h2>الجسر بين خيالك وموسيقاك</h2>
+        <p class="article-lead">
+          لا بد أنك مررت بهذا الشعور من قبل: تسمع لحناً جميلاً في رأسك أو تشغّل أغنية مفضلة، لكن حين تمسك بآلتك الموسيقية تتلمّس طريقك بحثاً عن النغمات الصحيحة. <strong>تدريب الأذن</strong> يربط بين هذين العالمين حتى تصبح الأنماط والتوتر الهارموني والإيقاع مفهومة فوراً بمجرد السماع.
+        </p>
+
+        <h3>ما المهارات العملية التي يمنحك إياها تدريب الأذن؟</h3>
+        <ul class="article-steps-list">
+          <li><strong>التقاط الألحان والأغاني بالسماع أسرع:</strong> بدلاً من التخمين بالتجربة والخطأ لكل نغمة على حدة، تتعرّف فوراً إلى القفزات (<em>«هذه خامسة تامة صاعدة!»</em>) والتتابعات المألوفة (<em>«هذا تتابع I–V–vi–IV!»</em>).</li>
+          <li><strong>العزف بحرية أكبر، الارتجال والتأليف:</strong> ما إن تشعر بطبيعة تحت المسيطرة أو النغمة الحساسة أو السنكوب، حتى ينساب العزف الجماعي وتأليف الأغاني والتوزيع في برامج الإنتاج (DAW) مباشرةً من أفكارك.</li>
+          <li><strong>ضبط أدق للطبقة وتناغم أعمق في العزف الجماعي:</strong> تلاحظ أسرع ما إذا كنت على الطبقة الصحيحة تماماً، وكيف يندمج صوتان معاً، وأين يستقر الإيقاع داخل الفرقة.</li>
+          <li><strong>سماع النوتة وجداول التآلفات بصمت في ذهنك:</strong> لم تعد الأوراق الموسيقية مجرد حبر على ورق — بل تسمع ما سيأتي تالياً قبل أن تلمس أي مفتاح.</li>
+        </ul>
+
+        <h3>من يستفيد من هذا التدريب؟</h3>
+        <div class="k-compare-grid">
+          <div class="k-compare-box is-sage">
+            <h5>المبتدئون والمستمعون الفضوليون (من عمر 8 سنوات فأكثر)</h5>
+            <p>لست بحاجة إلى سنوات من الدروس الأكاديمية أو إتقان قراءة النوتة. تعلّم عبر الاستماع الفضولي والمقارنة المباشرة، وابنِ حدساً موسيقياً حقيقياً منذ اليوم الأول.</p>
+          </div>
+          <div class="k-compare-box is-peach">
+            <h5>العازفون والمغنّون</h5>
+            <p>مثالي إذا كنت تعزف الجيتار أو البيانو أو آلات النفخ أو تغنّي، وتريد الاعتماد بدرجة أقل على النوتة مع اندماج أعمق في هارمونية الفرقة أو الجوقة.</p>
+          </div>
+          <div class="k-compare-box is-lilac">
+            <h5>مؤلفو الأغاني وصنّاع الإيقاعات والمنتجون</h5>
+            <p>يشحذ سير العمل في الـ DAW لاكتشاف دورات التآلفات وحركة الباس وإيقاعات الطبول وتوازن الترددات بين الكيك والسنير والإيقاعات.</p>
+          </div>
+          <div class="k-compare-box is-sage">
+            <h5>الموسيقيون المتقدمون والاستعداد للاختبارات</h5>
+            <p>تدرّب وصولاً إلى استبدال الترايتون، وجميع المسافات الكروماتية، والأوزان الفردية، ونطاقات EQ الدقيقة بالضوضاء الوردية، وتغييرات السلم في الصولفيج.</p>
+          </div>
+        </div>
+
+        <h3>أكبر خرافة: هل تحتاج إلى «الأذن المطلقة»؟</h3>
+        <p>
+          <strong>إطلاقاً!</strong> الأذن المطلقة (تسمية نغمة منفردة بلا أي سياق) نادرة — ونادراً ما نحتاجها في الممارسة الموسيقية اليومية. كل الموسيقى الحقيقية تقريباً تقوم على <strong>الأذن النسبية (الوظيفية)</strong>: كيف تتصرف النغمات والتآلفات <em>بالنسبة إلى بعضها البعض</em>.
+        </p>
+
+        <div class="article-highlight-box">
+          <h4>دليل فوري: أذنك تسمع السياق بالفعل</h4>
+          <p>سواء في دو الكبير أو فا الكبير، ما إن يتحدد السلم حتى تشعر أذنك تلقائياً باندفاع الدرجة المسيطرة (<strong>V</strong>) وراحة العودة إلى درجة القرار (<strong>I</strong>):</p>
+          <button class="btn-tool" data-play-progression="I,IV,V7,I">▶ استمع للقفلة الأصيلة (I – IV – V7 – I)</button>
+        </div>
+
+        <h3>كيف تتطور بثبات (عادة الدقائق العشر)</h3>
+        <ul class="article-steps-list">
+          <li><strong>القصير والمتكرر ينتصر دائماً:</strong> 5 إلى 10 دقائق مركّزة أربع مرات أسبوعياً تتفوق دائماً على جلسة ماراثونية من ساعتين مرة واحدة في الأسبوع.</li>
+          <li><strong>أشرِك جسدك:</strong> دندن النغمة المستهدفة بصوت خافت، وانقر النبضة بقدمك، واستخدم دائماً أزرار <strong>المقارنة A/B</strong> بعد كل خطأ.</li>
+          <li><strong>الفضول أهم من الضغط:</strong> كل إجابة خاطئة تعلّمك بقدر الإجابة الصحيحة تماماً — فالمقارنة جنباً إلى جنب هي ما يعيد تشكيل أذنك.</li>
+        </ul>
+      </div>
+    `
+  }))
+});

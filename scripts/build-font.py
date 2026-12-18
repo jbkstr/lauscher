@@ -73,7 +73,7 @@ def collect_codebase_unicodes(repo_root):
     """Sammelt alle nicht-arabischen Codepoints, die irgendwo in der App vorkommen."""
     patterns = [
         "index.html", "css/*.css", "app.js", "audio.js", "i18n.js",
-        "legal.js", "knowledge.js", "knowledge-*.js", "js/*.js", "i18n/*.js",
+        "legal.js", "knowledge.js", "knowledge/dist/knowledge-*.js", "js/*.js", "i18n/*.js",
     ]
     cps = set()
     for pat in patterns:
