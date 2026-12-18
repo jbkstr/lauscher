@@ -8,6 +8,7 @@
 #   ./scripts/sync-android.sh /pfad/zum/projekt   # Eigenes Zielverzeichnis verwenden
 #   ./scripts/sync-android.sh --fresh             # Erstellt android/-Ordner komplett neu (Standard-Icons!)
 #   ./scripts/sync-android.sh --no-open           # Nur klonen & syncen, Android Studio nicht öffnen
+#   ./scripts/sync-android.sh --skip-build        # Build/Check überspringen (z. B. nach scripts/finish.py)
 #   ./scripts/sync-android.sh --audit             # Führt zusätzlich npm audit im Android-Projekt aus (vor Releases)
 
 set -euo pipefail
@@ -33,6 +34,7 @@ REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 TARGET_DIR="$HOME/Documents/lauscher-android"
 FRESH_ANDROID=0
 OPEN_STUDIO=1
+SKIP_BUILD=0
 RUN_AUDIT=0
 TARGET_DIR_SET=0
 
@@ -44,11 +46,14 @@ for arg in "$@"; do
     --no-open)
       OPEN_STUDIO=0
       ;;
+    --skip-build)
+      SKIP_BUILD=1
+      ;;
     --audit)
       RUN_AUDIT=1
       ;;
     -h|--help)
-      sed -n '2,12p' "$0"
+      sed -n '2,13p' "$0"
       exit 0
       ;;
     -*)
@@ -79,10 +84,14 @@ WWW_DIR="$TARGET_DIR/www"
 
 echo "1/4 • Prüfe Projekt-Skripte & baue Mobile-Bundle …"
 "$REPO_ROOT/scripts/samples.sh" pull --if-missing
-python3 "$REPO_ROOT/scripts/build-i18n.py" >/dev/null
-python3 "$REPO_ROOT/scripts/build-sw.py" >/dev/null
-python3 "$REPO_ROOT/scripts/check-project.py" --no-bundle
-python3 "$REPO_ROOT/scripts/build-mobile-bundle.py" >/dev/null
+if [ "$SKIP_BUILD" -eq 0 ]; then
+  python3 "$REPO_ROOT/scripts/build-i18n.py" >/dev/null
+  python3 "$REPO_ROOT/scripts/build-sw.py" >/dev/null
+  python3 "$REPO_ROOT/scripts/check-project.py" --no-bundle
+  python3 "$REPO_ROOT/scripts/build-mobile-bundle.py" >/dev/null
+else
+  echo "      (Build & Projekt-Check per --skip-build übersprungen)"
+fi
 
 echo "2/4 • Klone Lauscher-Webdateien sauber nach $WWW_DIR …"
 rm -rf "$WWW_DIR"

@@ -6,12 +6,14 @@ paths:
   - "scripts/check-css-contrast.py"
   - "scripts/css-contrast-baseline.json"
   - "scripts/test-scope.py"
+  - "scripts/finish.py"
+  - "scripts/i18n-batch.py"
   - "scripts/check-audio-pitch.js"
 ---
 
 # Logik-Tests & Prüf-Architektur
 
-Wann welche Prüfung läuft, steht als Tabelle in [AGENTS.md](../../AGENTS.md) („Nach Änderungen“). Hier geht es darum, wie das System gebaut ist.
+Wann welche Prüfung läuft, regelt [scripts/finish.py](../../scripts/finish.py) (Übersicht in [AGENTS.md](../../AGENTS.md), „Nach Änderungen“). Hier geht es darum, wie das System gebaut ist.
 
 ## Aufbau
 
@@ -65,8 +67,15 @@ Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nic
 - `guards-architecture.test.js`: `BACKGROUND_STOP_ALLOWLIST`, `DEAD_POPOVER_ID_ALLOWLIST`, `UTC_DAY_ALLOWLIST` (`/ 86400000` nur für bewusste UTC-Tageszählung)
 - `deep.test.js`: `TZ_KNOWN_FAILURES` (zeitzonenabhängige Bestandstests)
 
-## check-project.py & test-scope.py
+## check-project.py, test-scope.py & finish.py
 
+- `finish.py [--quick | --dev | --sync | --sync-only | --tier=deep | --dry-run] [Pfade…]` bündelt die gesamte Nachlauf-Kette in einem Aufruf: liest die Dateiklassifizierung aus `test-scope.py`, führt nur die nötigen Builds (`build-i18n.py`, `build-sw.py`, `build-mobile-bundle.py`) sowie den passenden `check-project.py`-Lauf aus und hält die Ausgabe im Erfolgsfall kompakt (bei Fehler vollständige Ausgabe + Exit-Code). Mit `--dev` werden fehlende Einträge in den 8 Zielsprachen (`fr`…`ar`) vorläufig nur als Hinweis gemeldet (DE + EN bleiben Pflicht), passend zum Batch-Workflow mit [scripts/i18n-batch.py](../../scripts/i18n-batch.py). Mit `--sync` bzw. `--sync-only` werden `sync-android.sh` und `sync-ios.sh` mit `--no-open --skip-build` angestoßen, sodass Builds/Checks nicht dreifach laufen.
 - `check-project.py` startet die Logik-Tests als `run-tests.js --tier=<tier> --quiet`. Mit `--no-tests` laufen trotzdem die statischen Wächter (`--tier=fast --suite=guards`, < 1 s), denn sie fangen genau die Fehler reiner CSS- und Textänderungen.
 - **WCAG-Kontrast:** `check-project.py` ruft zusätzlich [scripts/check-css-contrast.py](../../scripts/check-css-contrast.py) mit der Baseline `scripts/css-contrast-baseline.json` auf (~3 s, abschaltbar mit `--no-contrast`). Fehler sind nur Pflicht-Verstöße, die nicht in der Baseline stehen (Fingerabdruck Kategorie | Theme-Variante | Datei | Selektor, ohne Zeilennummer). Behobene Einträge meldet es als Hinweis (auch unter `--strict` kein Fehler) – dann `python3 scripts/check-css-contrast.py --report --write-baseline scripts/css-contrast-baseline.json`. Neue Verstöße korrigieren statt sie in die Baseline zu schreiben.
 - `test-scope.py [--base main] [Pfade…]` ordnet den Diff (Commits seit der Basis, geänderte und neue Dateien) über den Suite-Katalog zu. Es gibt aus, was während der Arbeit, vor dem Commit und nur vor einem Release laufen sollte, einschließlich Audio-Audit, wenn sich Audio-Dateien seit dem letzten Tag geändert haben.
+
+## Browser-Smoke-Tests
+
+- **Lokal starten:** `python3 -m http.server 8000` (oder `Start-Lauscher.command`), dann `http://localhost:8000` (nie per `file://`, Chrome blockiert Schriften).
+- **Übungs-Layouts ([scripts/browser-smoke.js](../../scripts/browser-smoke.js)):** auf der lokalen Seite per `<script src="scripts/browser-smoke.js">` nachladen, dann `runLauscherSmoke({ viewports, langs, modes, kinds, levels, emulateNoContainerQueries, profilePatch })` (Standard: 375×667, 375×548, 667×300 · `de` · alle Modi, ca. 5 Min.; `emulateNoContainerQueries` stellt Safari 15.4–15.x nach; `profilePatch` z. B. für die Abstandshilfe); Ergebnis in `window.__lauscherSmoke` (`summary`, `failures`). Prüft alle Modi der Registry (niedrigste & höchste Stufe, neu und nach falscher Antwort): kein Scrollen (`view.scrollHeight <= view.clientHeight`), Bühne ≥ `EXERCISE_MIN_STAGE_PX`, keine Überläufe, keine JS-Fehler; `localStorage` wird gesichert und zurückgeschrieben. Der iframe meldet sich als Maus-Gerät (`pointer: fine`) – Touch-Regeln nur per echter Viewport-Emulation prüfbar.
+- **Text-Layout ([scripts/text-layout-smoke.js](../../scripts/text-layout-smoke.js)):** passenden Aufruf liefert `python3 scripts/text-smoke-scope.py`; Details & Selbsttest in [ui-design.md](ui-design.md).

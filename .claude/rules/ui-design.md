@@ -31,7 +31,13 @@ paths:
 
 # UI-Design & Ansichten
 
-Wie die Oberfläche aufgebaut ist (Clean-Design, Stand Dez. 2026). Gemeinsame Grundregeln (feste Übungshöhe, `:hover`, Barrierefreiheit, Schrift) stehen in [AGENTS.md](../../AGENTS.md).
+Wie die Oberfläche aufgebaut ist (Clean-Design, Stand Dez. 2026).
+
+## Layout-Regel (feste Übungshöhe) & Barrierefreiheit
+
+- **Feste Höhe in `#viewExercise`:** Die Übungsansicht scrollt nie (vor allem mobil); untere Leiste und Antwortmöglichkeiten bleiben immer sichtbar. Oberes Modul (`#exerciseModuleCard`) und Antwortbereich (`.bottom-dock`) behalten ihre Höhe, die mittlere Bühne (`.stage-wrapper`) nimmt den Restplatz und verdichtet sich per `@container exstage`. Reicht das nicht, setzt `fitExerciseLayout()` (`js/exercise-stage.js`) stufenweise `.fit-1`…`.fit-3` (am Ende von `styles.css`); `.fit-4` ist Notreserve immer zusammen mit `.fit-3` (`#viewExercise.fit-3.fit-4 …`, Bühne bis `EXERCISE_MIN_STAGE_PX_FIT4`). Ein `ResizeObserver` misst neu und verdichtet innerhalb einer Aufgabe nur weiter. `#singAlongHint` ist ein Pillen-Fenster (`.module-inline-popover`) und verändert das Layout nicht. Andere Ansichten nutzen `.view-container` und dürfen scrollen (nie `.view-exercise-container`). Neue Blöcke in Modul/Dock brauchen `.fit-*`-Varianten; prüfen auf 375×667, 360×640, 375×548 sowie quer 568×320 und 667×300 (auch nach falscher Antwort, höchste Stufe; offenes Tutorial vorher schließen, da `inset: -4px` `scrollHeight` um 4 px erhöht).
+- **Barrierefreiheit:** Modals über `setModalVisibility` (Fokus, `.app-shell` inert, Escape) und in `MODAL_BACKDROP_IDS` (`js/navigation.js`); neue Pillen-Fenster in `PILL_POPOVER_PAIRS` (`aria-expanded`, `aria-controls` an der Pille), sonstige Popovers in `hasOpenTransientPopover()`. Reiter (`role="tablist"`) nur mit `role="tabpanel"`, Filter/Segmente als `role="group"` + `aria-pressed`. Richtig/Falsch über `announceForScreenReader` (`#a11yAnnouncer`). Kleine Knöpfe bekommen auf Touch-Geräten eine 44-px-Tippfläche (Liste am Ende von `styles.css`). Kein `outline: none` ohne Ersatz-Fokusring, keine Überschriften in `<button>` (`<span>` nutzen). Statusfarben als Schrift nur über `--status-ok-text` / `--status-warn-text` / `--status-err-text` (≥ 4,5:1), `--status-*` nur für Flächen und Rahmen.
+- **Schrift:** Basis-UI & Fließtext nur **Lauscher Sans** (SIL-OFL-Fork von Andika 7.000, [fonts/LauscherSans/](../../fonts/LauscherSans/), [scripts/build-font.py](../../scripts/build-font.py)); dosierte Überschriften, Marke & Bühnen-Titel über `--font-display` (**Lauscher Display**, Fork von Ysabeau, [fonts/LauscherDisplay/](../../fonts/LauscherDisplay/), [scripts/build-display-font.py](../../scripts/build-display-font.py)). Keine anderen `font-family`-Werte (Ausnahme SVG-`<text>`/Canvas: „Lauscher Sans“).
 
 ## Grundlagen
 

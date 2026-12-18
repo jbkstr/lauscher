@@ -6,6 +6,7 @@ Verwendung:
     python3 scripts/check-project.py             # Komplettprüfung inkl. Bundle-Check
     python3 scripts/check-project.py --no-bundle # Ohne Bundle-Check (z. B. vor Rebuild)
     python3 scripts/check-project.py --strict    # Auch i18n/Knowledge-Hinweise als Fehler werten
+    python3 scripts/check-project.py --dev       # DE+EN-first: fehlende 8 Zielsprachen nur als Hinweis werten
     python3 scripts/check-project.py --no-tests  # Ohne Logik-Tests (statische Wächter laufen trotzdem, < 1 s)
     python3 scripts/check-project.py --tier=deep # Logik-Tests inkl. Tiefen-Fuzzing (vor Releases)
     python3 scripts/check-project.py --no-contrast # Ohne WCAG-Kontrastprüfung gegen die Baseline (~3 s)
@@ -177,6 +178,7 @@ def check_i18n_and_knowledge(
     app_scripts: list[str],
     errors: list[str],
     warnings: list[str],
+    allow_missing_i18n: bool = False,
 ) -> dict:
     static_keys = sorted(set(DATA_I18N_ATTR_RE.findall(index_html)))
 
@@ -189,6 +191,11 @@ const root = process.argv[1];
 const staticKeys = JSON.parse(process.argv[2]);
 const loadFiles = JSON.parse(process.argv[3]);
 const appScripts = JSON.parse(process.argv[4]);
+const allowMissingTargetLangs = process.argv[5] === "1";
+const pushLangIssue = (lang, msg) => {
+  if (allowMissingTargetLangs && lang !== "de" && lang !== "en") report.warnings.push(msg);
+  else report.errors.push(msg);
+};
 
 const sandbox = {
   console,
@@ -245,7 +252,7 @@ for (const key of staticKeys) {
 }
 for (const [lang, list] of Object.entries(missingStaticByLang)) {
   if (list.length > 0) {
-    report.errors.push(`Fehlende data-i18n Keys in ${lang} (${list.length}): ${list.slice(0, 8).join(", ")}${list.length > 8 ? " …" : ""}`);
+    pushLangIssue(lang, `Fehlende data-i18n Keys in ${lang} (${list.length}): ${list.slice(0, 8).join(", ")}${list.length > 8 ? " …" : ""}`);
   }
 }
 
@@ -253,9 +260,9 @@ for (const [lang, list] of Object.entries(missingStaticByLang)) {
 for (const lang of ["en", ...langs]) {
   const q = LOCALIZED_TABLES_BY_LANG[lang]?.quotes;
   if (!Array.isArray(q)) {
-    report.errors.push(`Fehlende quotes-Tabelle in ${lang}`);
+    pushLangIssue(lang, `Fehlende quotes-Tabelle in ${lang}`);
   } else if (q.length !== deQuotes.length) {
-    report.errors.push(`LAUSCHEBAER_QUOTES Länge abweichend in ${lang}: ${q.length} statt ${deQuotes.length} (de)`);
+    pushLangIssue(lang, `LAUSCHEBAER_QUOTES Länge abweichend in ${lang}: ${q.length} statt ${deQuotes.length} (de)`);
   }
 }
 
@@ -269,12 +276,12 @@ for (const tbl of tablesToCheck) {
   for (const lang of langs) {
     const targetObj = LOCALIZED_TABLES_BY_LANG[lang]?.[tbl];
     if (!targetObj || typeof targetObj !== "object") {
-      report.errors.push(`Fehlende i18n-Tabelle "${tbl}" in ${lang}`);
+      pushLangIssue(lang, `Fehlende i18n-Tabelle "${tbl}" in ${lang}`);
       continue;
     }
     const missing = refKeys.filter(k => !Object.prototype.hasOwnProperty.call(targetObj, k));
     if (missing.length > 0) {
-      report.errors.push(`Tabelle "${tbl}" in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+      pushLangIssue(lang, `Tabelle "${tbl}" in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -305,13 +312,13 @@ if (Array.isArray(deArticles)) {
   for (const lang of ["en", ...langs]) {
     const arts = getKnowledgeArticlesFor(lang);
     if (!arts || (Array.isArray(arts) ? arts.length === 0 : Object.keys(arts).length === 0)) {
-      report.errors.push(`Fehlende Knowledge-Artikel in ${lang}`);
+      pushLangIssue(lang, `Fehlende Knowledge-Artikel in ${lang}`);
       continue;
     }
     const ids = Array.isArray(arts) ? new Set(arts.map(a => a.id)) : new Set(Object.keys(arts));
     const missing = deIds.filter(id => !ids.has(id));
     if (missing.length > 0) {
-      report.errors.push(`Knowledge-Artikel in ${lang} fehlen (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+      pushLangIssue(lang, `Knowledge-Artikel in ${lang} fehlen (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -321,12 +328,12 @@ if (deGuides && typeof deGuides === "object") {
   for (const lang of ["en", ...langs]) {
     const g = getCategoryGuidesFor(lang);
     if (!g || typeof g !== "object") {
-      report.errors.push(`Fehlende categoryHelpGuides in ${lang}`);
+      pushLangIssue(lang, `Fehlende categoryHelpGuides in ${lang}`);
       continue;
     }
     const missing = guideKeys.filter(k => !Object.prototype.hasOwnProperty.call(g, k));
     if (missing.length > 0) {
-      report.errors.push(`categoryHelpGuides in ${lang} fehlen (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+      pushLangIssue(lang, `categoryHelpGuides in ${lang} fehlen (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -354,13 +361,13 @@ if (Array.isArray(deChordsEnc)) {
   for (const lang of ["en", ...langs]) {
     const enc = getChordsEncFor(lang);
     if (!Array.isArray(enc) || enc.length === 0) {
-      report.errors.push(`Fehlende chordsEncyclopedia in ${lang}`);
+      pushLangIssue(lang, `Fehlende chordsEncyclopedia in ${lang}`);
       continue;
     }
     const ids = new Set(enc.map(c => c.id));
     const missing = deChordIds.filter(id => !ids.has(id));
     if (missing.length > 0) {
-      report.errors.push(`chordsEncyclopedia in ${lang} fehlen Einträge (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+      pushLangIssue(lang, `chordsEncyclopedia in ${lang} fehlen Einträge (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -370,12 +377,12 @@ if (deChordsCopy && typeof deChordsCopy === "object") {
   for (const lang of ["en", ...langs]) {
     const c = getChordsCopyFor(lang);
     if (!c || typeof c !== "object") {
-      report.errors.push(`Fehlende chordsReferenceCopy in ${lang}`);
+      pushLangIssue(lang, `Fehlende chordsReferenceCopy in ${lang}`);
       continue;
     }
     const missing = copyKeys.filter(k => !Object.prototype.hasOwnProperty.call(c, k));
     if (missing.length > 0) {
-      report.errors.push(`chordsReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+      pushLangIssue(lang, `chordsReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -393,12 +400,12 @@ if (deProdCopy && typeof deProdCopy === "object") {
   for (const lang of ["en", ...langs]) {
     const p = getProdCopyFor(lang);
     if (!p || typeof p !== "object") {
-      report.errors.push(`Fehlende productionReferenceCopy in ${lang}`);
+      pushLangIssue(lang, `Fehlende productionReferenceCopy in ${lang}`);
       continue;
     }
     const missing = prodKeys.filter(k => !Object.prototype.hasOwnProperty.call(p, k));
     if (missing.length > 0) {
-      report.errors.push(`productionReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+      pushLangIssue(lang, `productionReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -416,12 +423,12 @@ if (deMelodyCopy && typeof deMelodyCopy === "object") {
   for (const lang of ["en", ...langs]) {
     const mc = getMelodyCopyFor(lang);
     if (!mc || typeof mc !== "object") {
-      report.errors.push(`Fehlende melodyReferenceCopy in ${lang}`);
+      pushLangIssue(lang, `Fehlende melodyReferenceCopy in ${lang}`);
       continue;
     }
     const missing = melodyKeys.filter(k => !Object.prototype.hasOwnProperty.call(mc, k));
     if (missing.length > 0) {
-      report.errors.push(`melodyReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+      pushLangIssue(lang, `melodyReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -439,12 +446,12 @@ if (deCounterpointCopy && typeof deCounterpointCopy === "object") {
   for (const lang of ["en", ...langs]) {
     const cpc = getCounterpointCopyFor(lang);
     if (!cpc || typeof cpc !== "object") {
-      report.errors.push(`Fehlende counterpointReferenceCopy in ${lang}`);
+      pushLangIssue(lang, `Fehlende counterpointReferenceCopy in ${lang}`);
       continue;
     }
     const missing = cpKeys.filter(k => !Object.prototype.hasOwnProperty.call(cpc, k));
     if (missing.length > 0) {
-      report.errors.push(`counterpointReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+      pushLangIssue(lang, `counterpointReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -462,12 +469,12 @@ if (deIntonationCopy && typeof deIntonationCopy === "object") {
   for (const lang of ["en", ...langs]) {
     const ic = getIntonationCopyFor(lang);
     if (!ic || typeof ic !== "object") {
-      report.errors.push(`Fehlende intonationReferenceCopy in ${lang}`);
+      pushLangIssue(lang, `Fehlende intonationReferenceCopy in ${lang}`);
       continue;
     }
     const missing = intKeys.filter(k => !Object.prototype.hasOwnProperty.call(ic, k));
     if (missing.length > 0) {
-      report.errors.push(`intonationReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
+      pushLangIssue(lang, `intonationReferenceCopy in ${lang} fehlen Keys (${missing.length}): ${missing.slice(0, 6).join(", ")}`);
     }
   }
 }
@@ -577,6 +584,7 @@ process.stdout.write(JSON.stringify(report));
             json.dumps(static_keys),
             json.dumps(i18n_knowledge_scripts),
             json.dumps(app_scripts),
+            "1" if allow_missing_i18n else "0",
         ],
         capture_output=True,
         text=True,
@@ -743,8 +751,12 @@ def main() -> int:
     parser.add_argument("--tier", choices=("fast", "standard", "deep"), default="standard",
                         help="Test-Tier für run-tests.js (Standard: standard; vor Releases: deep)")
     parser.add_argument("--strict", action="store_true", help="Alle Hinweise (tr/tf & Knowledge-Lücken) als Fehler werten")
+    parser.add_argument("--dev", "--allow-missing-i18n", dest="dev", action="store_true",
+                        help="DE+EN-first: fehlende Einträge in den 8 Zielsprachen (fr…ar) nur als Hinweis statt Fehler werten")
     parser.add_argument("--no-contrast", action="store_true", help="WCAG-Kontrastprüfung (check-css-contrast.py) überspringen")
     args = parser.parse_args()
+    if args.dev and args.strict:
+        parser.error("--dev und --strict schließen sich aus.")
 
     root = args.root.resolve()
     node_bin = find_node()
@@ -768,7 +780,10 @@ def main() -> int:
         if s == "i18n.js" or s.startswith("i18n/") or s.startswith("i18n-") or s == "knowledge.js" or s.startswith("knowledge-")
     ]
     app_scripts = [s for s in scripts if s == "app.js" or s.startswith("js/")]
-    stats = check_i18n_and_knowledge(root, node_bin, index_html, i18n_knowledge_scripts, app_scripts, errors, warnings)
+    stats = check_i18n_and_knowledge(
+        root, node_bin, index_html, i18n_knowledge_scripts, app_scripts, errors, warnings,
+        allow_missing_i18n=args.dev,
+    )
 
     check_i18n_bundles(root, errors)
     if not args.no_bundle:
@@ -795,6 +810,8 @@ def main() -> int:
         print(f"⚠ {len(warnings)} Hinweise:")
         for w in warnings:
             print(f"  - {w}")
+        if args.dev:
+            print("ℹ Dev-Modus: fehlende Zielsprachen vorhanden – den Nutzer fragen, ob sie jetzt per `scripts/i18n-batch.py` ergänzt werden sollen.")
 
     if contrast_info and contrast_info.get("stale"):
         # Nur Information (auch unter --strict kein Fehler): behobene Verstöße aus der Baseline streichen

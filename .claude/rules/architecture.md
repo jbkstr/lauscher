@@ -1,0 +1,45 @@
+# Architektur & Dateikarte
+
+Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html](../../index.html) lädt sie in fester Reihenfolge (neue Dateien hinter ihre Abhängigkeiten setzen). Große Dateien nie komplett einlesen, sondern per `grep -n` gezielt suchen.
+
+## Basis
+
+- [audio.js](../../audio.js): WebAudio-Engine (`AudioEngine`, Sampler, Synth-Rückfall, Hall, Limiter), lädt Samples aus `window.EARLAB_SAMPLE_PACKS`.
+- [i18n.js](../../i18n.js) + `i18n/*.js` → `i18n/dist/lang-*.js`: Übersetzungs-Engine (`tr`, `tf`) und Quellen.
+- [knowledge.js](../../knowledge.js) + `knowledge-xx.js`: Wissensartikel, Theorie-Tools & Kategorie-Hilfen.
+- [version.js](../../version.js): Version & Build-Nummer. [legal.js](../../legal.js): Rechtstexte (`LAUSCHER_LEGAL_DOCS`, DE maßgeblich + EN; angezeigt in `#aboutLegalPane`, `privacy.html`, `terms.html`, `licenses.html`).
+- [styles.css](../../styles.css): alle Styles & Themes (CSS-Variablen, `data-theme`/`data-appearance`/`data-lang`, RTL über `dir="rtl"`), Übungs-Verdichtung `.fit-*` und Touch-Tap-Targets am Ende.
+- [app.js](../../app.js): Einstieg (`DOMContentLoaded`-Init, Audio-Unlock, PWA-Registrierung & -Update).
+
+## Kern (`js/`)
+
+- `music-utils.js`: einzige Quelle für Tonnamen (`NOTE_NAMES`, `GERMAN_*`, `INTL_*`), `normalizePitchClass`, `midiToFreq`/`freqToMidi`, `midiToNote`/`noteToMidi`, `midiToGermanNote`, `formatPitchClassDisplay` – neue Tonnamen-Logik hier statt eigener Arrays. HTML immer über `escapeHtml()` escapen.
+- `catalogs.js`: Themes, Visual-Prefs, Profil-Defaults, Musik-Kataloge, **`EXERCISE_MODE_REGISTRY`**, Profil-Migration (`PROFILE_SCHEMA_VERSION`).
+- `state.js`: `AppState`, `state`, `audioEngine`, Theme-/Sprach-/Settings-Sync, `applyPracticeProgressToSettings`.
+- `achievements.js`: Meilensteine, Titel & Bonus-Themes. Zum Testen: [dev/lauscher-dev-profile.json](../../dev/lauscher-dev-profile.json) über „Profil laden“ schaltet alles frei (nach neuen Meilensteinen `python3 scripts/build-dev-profile.py`).
+- `navigation.js`: Routing (`switchView`), History, Modals (`setModalVisibility`, `MODAL_BACKDROP_IDS`), Popovers (`PILL_POPOVER_PAIRS`, `hasOpenTransientPopover`), Capacitor-Brücke, Tab-Swipe, Über-/Rechts-Fenster, Startseiten-Zitate.
+- `profile.js`: Mixer-Sync, Home-Schnellmix, Konto, eigene Dropdowns, Farb-Editor, Toasts (`showUndoToast`), Profil-Sicherung & Reset.
+- `categories.js`: Kategorie-Seiten (`#viewCategory`, `CATEGORY_PAGE_BUILDERS`), Stufen-Fortschritt (`profile.levelStats`), Kategorie-Hilfen.
+- `generators.js`: Sitzungs-Gedächtnis & alle Übungs-Generatoren (`generateExercise`).
+- `exercises.js`: Übungs-UI, Klaviaturen, Antwort-Kacheln, `renderUI`. `exercise-stage.js`: feste Übungshöhe (`fitExerciseLayout`), Bühne, Maskottchen, Streaks. `exercise-notation.js`: Notenlesen- & Symbol-UI.
+- `playback.js`: Auswertung (`handleAnswer`), `playSequence` (`PLAY_SEQUENCE_EXACT_HANDLERS`), Rhythmus-Tap-Pad, Nur-Hören-Modus.
+- `notation.js`: Notensystem- & Rhythmus-SVG-Renderer. `notation-terms.js`: Notationssymbole. `notation-intervals.js`, `notation-entry.js`, `notation-chord-entry.js`, `notation-theory.js`: Notenbau- & Theorie-Notationsübungen.
+- `knowledge-ui.js`: Wissens-Hub, Artikel, Quintenzirkel (`#viewCircle`). `knowledge-bridge.js`: „Warum?“-Fenster & „Jetzt im Gehör trainieren“.
+- `tutorial.js` + `tutorial-recipes.js`: Vormach-Tutorials pro Übungsmechanik. `interval-help.js`: Intervall-Abstandshilfen. `tempo-display.js`: Tempo-Anzeige in BPM oder „langsam … schnell“. `haptics.js`: optionale Antwort-Haptik (Android/iOS). `icons.js`: Vektor-Icons. `mascot-fx.js`: Maskottchen-Effekte.
+
+## Übungsarten & Übe-Funktionen (`js/`)
+
+- `sing-match.js` + `pitch-capture.js`: Nachsing-Übungen „… treffen“ mit Mikrofon. `soundstage.js`: Stereobild & Panorama. `intonation.js`: Intonations-Trainer. `modulation.js`: Modulation. `phrase-listening.js`: Melodie-Fehler & musikalische Merkmale. `midi.js` + `midi-play.js`: MIDI-Eingabe & Spielübungen.
+- `exam.js`: Prüfungsmodus (`sessionStorage`). `daily-round.js`: Tagesrunde. `practice-mix.js`: gemerkte Übungen & Übe-Mixe. `learning-paths.js`: Lernpfade (`LEARNING_PATHS`, Fortschritt nur abgeleitet). `practice-insights.js`: Übe-Kalender, Wochenziel, „Gerade knifflig“ & Vergleichs-Drill. `homework.js`: Hausaufgaben-Links & QR-Code. `explorer.js`: Entdecker-Modus. `reminders.js`: lokale Übe-Erinnerungen (nur native App). `onboarding.js`: Willkommens-Assistent & Startbildschirm (`#welcomeOnboarding`, `#startupSplash`).
+
+## Werkzeuge (`js/`)
+
+- `warmup.js` (Einsingen), `metronome.js`, `tuner.js` + `tuner-dsp.js`, `freeplay.js` (Klang-Labor), `fretboard.js` (Griffbrett), `piano-guide.js` (Klaviatur), `drone.js` (Bordun & Stimmton), `nashville.js` (Nashville-Zahlen + Tonarten-Helfer), `capo.js` (Kapodaster), `transpose.js` (transponierende Instrumente), `rhythm-wheel.js` (Rhythmus-Rad im Wissen).
+
+## Navigation & neuer Übungsmodus
+
+- **Navigation:** untere Leiste `#bottomNav` mit Übungen (`home`) | Werkzeuge (`tools`) | Wissen (`knowledge`) | Konto (`space`). Themes wählt man nur in den App-Einstellungen.
+- **Neuer Übungsmodus – Kurz-Checkliste** (Details in [exercise-modes.md](exercise-modes.md)):
+  1. Genau ein Eintrag in `EXERCISE_MODE_REGISTRY` (`js/catalogs.js`); Stufe & BPM nur über `getExerciseModeCurrentLevel` / `getExerciseModeLevelSettingKey` / `doesExerciseModeSupportBpm` abfragen, nie per `if (mode === …)`.
+  2. Generator, ggf. Handler in `PLAY_SEQUENCE_EXACT_HANDLERS`, Prüfungs-Auswertung in `js/exam.js`, Review-Pool in `getFocusScopeConfig`.
+  3. Texte zunächst DE + EN (Batch-Übersetzung nach Rückfrage per `scripts/i18n-batch.py`), Layout per Smoke-Test prüfen.

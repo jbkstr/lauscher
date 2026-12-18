@@ -78,8 +78,15 @@ def files_since(ref):
     return files
 
 
+def find_node():
+    for candidate in (shutil.which("node"), "/usr/local/bin/node", "/opt/homebrew/bin/node"):
+        if candidate and os.path.isfile(candidate):
+            return candidate
+    sys.exit("Fehler: 'node' wurde nicht gefunden.")
+
+
 def load_suite_catalog():
-    node = shutil.which("node") or "/opt/homebrew/bin/node"
+    node = find_node()
     res = subprocess.run([node, os.path.join(ROOT, "scripts", "run-tests.js"), "--list", "--json"],
                          cwd=ROOT, capture_output=True, text=True, check=False)
     if res.returncode != 0:
