@@ -741,6 +741,164 @@ const SOLFEGE_STEPS_MINOR = [
   }
 ];
 
+// Anzeige und Wiedergabe verwenden dieselbe Reihenfolge, auch in RTL-Sprachen.
+const MUSICAL_FORM_EXAMPLES = {
+  binary: ["A", "B"],
+  ternary: ["A", "B", "A"],
+  rondo: ["A", "B", "A", "C", "A"],
+  variations: ["A", "A′", "A″"]
+};
+
+function renderRelatedArticleLink(id) {
+  const article = getLocalizedKnowledgeArticles().find(item => item.id === id);
+  return article
+    ? `<button type="button" class="btn-tool" data-open-article-link="${escapeHtml(id)}">${escapeHtml(article.title)} →</button>`
+    : "";
+}
+
+function renderMusicalFormArticle(copy) {
+  const examples = Object.entries(MUSICAL_FORM_EXAMPLES).map(([key, parts]) => {
+    const [title, description] = copy[key];
+    const chips = parts.map(part => {
+      const tone = part === "B" ? "peach" : part === "C" ? "lilac" : "sage";
+      return `<span class="form-part tag-${tone}">${part}</span>`;
+    }).join(" ");
+    return `
+      <h3>${escapeHtml(title)}</h3>
+      <p>${escapeHtml(description)}</p>
+      <button type="button" class="btn-tool form-demo" data-play-melody-demo="form-${key}">
+        <span class="demo-action">${escapeHtml(tr("Abspielen", "Play"))}</span>
+        <span dir="ltr" class="form-parts">${chips}</span>
+      </button>`;
+  }).join("");
+  return `
+    <div class="article-body">
+      <h2>${escapeHtml(copy.heading)}</h2>
+      <p class="article-lead">${escapeHtml(copy.lead)}</p>
+      <div class="article-highlight-box">
+        <h3>${escapeHtml(copy.periodTitle)}</h3>
+        <p>${escapeHtml(copy.period)}</p>
+        <button type="button" class="btn-tool" data-play-melody-demo="period">${escapeHtml(copy.periodPlay)}</button>
+      </div>
+      <p>${escapeHtml(copy.letters)}</p>
+      ${examples}
+      <h3>${escapeHtml(copy.sonataTitle)}</h3>
+      <p>${escapeHtml(copy.sonata)}</p>
+      <ol class="article-steps-list">
+        ${copy.stages.map(([label, text]) => `<li><strong>${escapeHtml(label)}</strong> ${escapeHtml(text)}</li>`).join("")}
+      </ol>
+      <div class="article-highlight-box">
+        <h3>${escapeHtml(copy.tipTitle)}</h3>
+        <p>${escapeHtml(copy.tip)}</p>
+        <button type="button" class="btn-tool" data-jump-ref="melody">${escapeHtml(copy.more)} →</button>
+        ${renderRelatedArticleLink("art-musical-genres")}
+        ${renderRelatedArticleLink("art-music-history")}
+      </div>
+    </div>`;
+}
+
+// Die Werktitel bleiben im Original. Die Hörknöpfe spielen eigene Miniaturen.
+const MUSIC_HISTORY_PERIODS = [
+  { key: "medieval", years: "500–1400", composer: "Hildegard von Bingen", work: "Ave generosa" },
+  { key: "renaissance", years: "1400–1600", composer: "Josquin des Prez", work: "Ave Maria, virgo serena" },
+  { key: "baroque", years: "1600–1750", composer: "Antonio Vivaldi", work: "Le quattro stagioni" },
+  { key: "classical", years: "1750–1830", composer: "Wolfgang Amadeus Mozart", work: "Eine kleine Nachtmusik" },
+  { key: "romantic", years: "1800–1900", composer: "Frédéric Chopin", work: "Nocturne op. 9, № 2" },
+  { key: "modern", years: "1900–1945", composer: "Igor Stravinsky", work: "Le Sacre du printemps" },
+  { key: "contemporary", composer: "Steve Reich", work: "Music for 18 Musicians" }
+];
+
+function renderMusicHistoryArticle(copy) {
+  const sections = MUSIC_HISTORY_PERIODS.map(({ key, years, composer, work }) => {
+    const [title, body, cue] = copy[key];
+    return `
+      <section class="k-meta-box">
+        <h3 class="k-card-top-row">
+          <span>${escapeHtml(title)}</span>
+          <span class="k-card-tag tag-lilac">${years ? `<bdi dir="ltr">${years}</bdi>` : escapeHtml(copy.since)}</span>
+        </h3>
+        <p>${escapeHtml(body)}</p>
+        <button type="button" class="btn-tool" data-play-melody-demo="history-${key}"><span class="demo-action">${escapeHtml(tr("Abspielen", "Play"))}</span> · ${escapeHtml(cue)}</button>
+        <p><strong>${escapeHtml(copy.listen)}</strong> <bdi dir="ltr">${escapeHtml(composer)}</bdi><br>
+          <bdi dir="ltr"><em>${escapeHtml(work)}</em></bdi></p>
+      </section>`;
+  }).join("");
+  return `
+    <div class="article-body">
+      <h2>${escapeHtml(copy.heading)}</h2>
+      <p class="article-lead">${escapeHtml(copy.lead)}</p>
+      <p>${escapeHtml(copy.examples)}</p>
+      ${sections}
+      <div class="article-highlight-box">
+        <h3>${escapeHtml(copy.tipTitle)}</h3>
+        <p>${escapeHtml(copy.tip)}</p>
+        ${renderRelatedArticleLink("art-musical-form")}
+        ${renderRelatedArticleLink("art-musical-genres")}
+        <button type="button" class="btn-tool" data-open-article-link="art-world-music-cultures">${escapeHtml(copy.world)} →</button>
+      </div>
+    </div>`;
+}
+
+// Die Werktipps behalten die Originaltitel. Die Sprachangabe dient auch der
+// Vorlesefunktion, reine Katalognummern folgen der eingestellten Sprache.
+const MUSICAL_GENRE_GROUPS = {
+  instruments: [
+    { key: "sonata", work: "W. A. Mozart · KV 304" },
+    { key: "quartet", work: "Joseph Haydn · op. 76, № 3" },
+    { key: "symphony", work: "Ludwig van Beethoven · op. 67" },
+    { key: "concerto", work: "W. A. Mozart · KV 488" }
+  ],
+  movement: [
+    { key: "march", lang: "de", work: "Johann Strauss I · Radetzky-Marsch" },
+    { key: "waltz", lang: "de", work: "Johann Strauss II · An der schönen blauen Donau" },
+    { key: "suite", work: "J. S. Bach · BWV 1007" }
+  ],
+  voices: [
+    { key: "lied", lang: "de", work: "Franz Schubert · Erlkönig" },
+    { key: "opera", lang: "de", work: "W. A. Mozart · Die Zauberflöte" },
+    { key: "oratorio", lang: "en", work: "G. F. Handel · Messiah" }
+  ],
+  texts: [
+    { key: "cantata", lang: "de", work: "J. S. Bach · Wachet auf, ruft uns die Stimme" },
+    { key: "mass", work: "J. S. Bach · BWV 232" },
+    { key: "requiem", work: "W. A. Mozart · Requiem KV 626" }
+  ]
+};
+
+function renderMusicalGenresArticle(copy) {
+  const sections = Object.entries(MUSICAL_GENRE_GROUPS).map(([group, entries]) => `
+    <h3>${escapeHtml(copy[group])}</h3>
+    ${entries.map(({ key, work, lang }) => {
+      const [name, description, cue] = copy[key];
+      return `
+        <section class="k-meta-box genre-entry">
+          <h4>${escapeHtml(name)}</h4>
+          <p>${escapeHtml(description)}</p>
+          ${cue ? `<button type="button" class="btn-tool" data-play-melody-demo="genre-${key}"><span class="demo-action">${escapeHtml(tr("Abspielen", "Play"))}</span> · ${escapeHtml(cue)}</button>` : ""}
+          <p><strong>${escapeHtml(copy.listen)}</strong></p>
+          <p${lang ? ` lang="${lang}"` : ""}><bdi dir="ltr">${escapeHtml(work)}</bdi></p>
+        </section>`;
+    }).join("")}`).join("");
+  return `
+    <div class="article-body">
+      <h2>${escapeHtml(copy.heading)}</h2>
+      <p class="article-lead">${escapeHtml(copy.lead)}</p>
+      <div class="article-highlight-box">
+        <h3>${escapeHtml(copy.exampleTitle)}</h3>
+        <p>${escapeHtml(copy.example)}</p>
+      </div>
+      <p>${escapeHtml(copy.demos)}</p>
+      ${sections}
+      <div class="article-highlight-box">
+        <h3>${escapeHtml(copy.tipTitle)}</h3>
+        <p>${escapeHtml(copy.tip)}</p>
+        <button type="button" class="btn-tool" data-jump-ref="ensembles">${escapeHtml(copy.more)} →</button>
+        ${renderRelatedArticleLink("art-musical-form")}
+        ${renderRelatedArticleLink("art-music-history")}
+      </div>
+    </div>`;
+}
+
 const KNOWLEDGE_ARTICLES = [
   {
     id: "art-why-ear-training",
@@ -982,6 +1140,97 @@ const KNOWLEDGE_ARTICLES = [
         </div>
       </div>
     `
+  },
+  {
+    id: "art-musical-form",
+    icon: typeof getLauscherIconSVG === "function" ? getLauscherIconSVG("cat-melody", { size: 24 }) : "",
+    badgeClass: "badge-sage",
+    title: "Formenlehre",
+    subtitle: "Liedformen, Rondo und Variationen hören, die Sonatenform verstehen",
+    tag: "Musikalische Form",
+    render: () => renderMusicalFormArticle({
+      heading: "Wann kommt der Anfang wieder?",
+      lead: "Die Form eines Stücks beschreibt, wie seine Teile zusammenhängen. Summ den Anfang mit und hör dann auf drei Dinge. Wo erkennst du eine Wiederholung? Was hat sich verändert? Wo hörst du einen deutlichen Kontrast?",
+      periodTitle: "Vom Motiv zur Periode",
+      period: "Ein Motiv ist eine kurze, markante Idee. Mehrere Motive können eine Phrase bilden, die du in einem Atemzug singst. Hör hier auf die ersten drei Töne. Sie eröffnen beide Hälften einer Periode. Der Vordersatz bleibt wie eine Frage offen, der Nachsatz antwortet mit einem deutlicheren Schluss.",
+      periodPlay: "▶ Frage und Antwort hören",
+      letters: "Für größere Abschnitte vergeben wir Buchstaben. Der erste heißt A. Kehrt er unverändert zurück, schreiben wir wieder A. Eine Variante heißt A′, ein neuer Teil B. In den folgenden Miniaturen dauert jeder Teil zwei Takte.",
+      binary: ["Zweiteilige Liedform", "A steigt in zwei Sprüngen auf und kehrt zum Ausgangston zurück. B setzt hoch ein und steigt in drei längeren Tönen ab. Hier endet das Stück schon mit B."],
+      ternary: ["Dreiteilige Liedform", "Du hörst denselben Anfang. Summ am Ende von B die ersten Töne von A. Diesmal kehrt der ganze erste Teil zurück und rahmt die Mitte ein."],
+      rondo: ["Rondo", "A kehrt als Refrain immer wieder. Dazwischen stehen verschiedene Zwischenteile, die Couplets. Erkennst du C daran, dass derselbe tiefe Ton dreimal kurz erklingt?"],
+      variations: ["Thema mit Variationen", "Das Thema A bleibt in jeder Variation erkennbar. In A′ ändert sich nur der Rhythmus. In A″ verbinden zusätzliche Töne die Sprünge der Melodie. Hör auf den ersten und den letzten Ton."],
+      sonataTitle: "Sonatenhauptsatzform",
+      sonata: "Eine Sonate kann mehrere Sätze haben. Die Sonatenform beschreibt den Aufbau eines einzelnen Satzes. Achte beim Hören darauf, in welcher Tonart ein vertrautes Thema wiederkommt.",
+      stages: [
+        ["Exposition", "Der Hauptsatz beginnt etwa in C-Dur. Eine Überleitung führt zum Seitensatz, hier in G-Dur."],
+        ["Durchführung", "Ein kurzes Motiv wandert durch verschiedene Tonarten. Vielleicht erkennst du es nur noch am Rhythmus."],
+        ["Reprise", "Der Hauptsatz kehrt zurück. Auch der Seitensatz erklingt jetzt in der Grundtonart C-Dur. Eine Coda kann den Satz abrunden."]
+      ],
+      tipTitle: "Dein Hörplan",
+      tip: "Schreib die Form deines Lieblingsstücks als Buchstabenfolge auf. Markiere beim ersten Hören die Grenzen an Pausen oder deutlichen Schlüssen. Prüfe beim zweiten Mal, ob nach jeder Grenze etwas Neues beginnt. Bleibt die Musik bei neuem Strophentext gleich, bleibt auch der Buchstabe gleich.",
+      more: "Melodie & Songform"
+    })
+  },
+  {
+    id: "art-music-history",
+    icon: typeof getLauscherIconSVG === "function" ? getLauscherIconSVG("nav-knowledge", { size: 24 }) : "",
+    badgeClass: "badge-lilac",
+    title: "Musikgeschichte & Epochen",
+    subtitle: "Sieben Stationen vom Mittelalter bis heute mit Hörbeispielen und Werktipps",
+    tag: "Hören & Lernen",
+    render: () => renderMusicHistoryArticle({
+      heading: "Wie viele Stimmen hörst du?",
+      lead: "Hör dir die ersten beiden Beispiele direkt nacheinander an. Die Melodie bleibt gleich. Was ändert sich, sobald eine zweite Stimme einsetzt?",
+      examples: "Die Jahreszahlen geben dir eine grobe Orientierung in der westlichen Kunstmusik. Stile überschneiden sich. Die Hörknöpfe spielen kurze, eigens geschriebene Beispiele. Die genannten Werke kannst du danach selbst entdecken.",
+      since: "seit 1945",
+      listen: "Hörtipp",
+      medieval: ["Mittelalter", "Im Kloster komponierte Hildegard von Bingen Gesänge für den Gottesdienst. Auch wenn viele dieselbe Melodie singen, hörst du nur eine Stimme. Das heißt Einstimmigkeit. Im Mittelalter entwickelte sich auch die Mehrstimmigkeit.", "Eine Melodie"],
+      renaissance: ["Renaissance", "Der Notendruck half, Musik über weite Strecken zu verbreiten. In den Motetten von Josquin des Prez übernimmt eine Stimme die Melodie der anderen. Hör im Beispiel, wie die tiefere Stimme den Anfang der höheren nachahmt. Das nennt man Imitation.", "Zwei Stimmen"],
+      baroque: ["Barock", "In Venedig entstanden die ersten öffentlichen Opernhäuser. Von Vivaldi bis Bach bildete der Generalbass oft das Fundament. Über einer Basslinie spielte etwa ein Cembalo oder eine Laute Akkorde. Hier wandert dieselbe kleine Figur über dem Bass stufenweise abwärts. Das ist eine Sequenz.", "Sequenz"],
+      classical: ["Wiener Klassik", "Haydn, Mozart und Beethoven prägten das Wiener Konzertleben. Hör auf die Begleitung aus gebrochenen Akkorden. Darüber beginnt die Melodie zweimal gleich. Welcher Schluss klingt wie eine Frage, welcher wie eine Antwort?", "Frage und Antwort"],
+      romantic: ["Romantik", "In Salons und Konzertsälen brachte das Klavier Melodien zum Singen. Clara Schumann und Frédéric Chopin traten selbst als Pianisten auf. Folge der Oberstimme. Sie sinkt in Halbtonschritten, bevor sie sich am Ende wieder hebt.", "Chromatische Linie"],
+      modern: ["Frühe Moderne", "In Paris experimentierten Komponisten mit Klangfarben und Rhythmus. In Strawinskys Ballett „Le Sacre du printemps“ überraschen die Akzente. Zähl hier acht gleichmäßige Schläge. Die Betonungen teilen sie in zwei Dreiergruppen und eine Zweiergruppe.", "Akzente 3 + 3 + 2"],
+      contemporary: ["Nachkriegszeit bis heute", "Elektronische Musik, Minimal Music und viele weitere Stile bestehen nebeneinander. Steve Reich arbeitet mit wiederholten Mustern. Caroline Shaw verbindet in ihrer „Partita for 8 Voices“ Gesang, Sprechen und Flüstern. Hier kommt bei jeder Wiederholung ein Ton hinzu.", "Wachsendes Muster"],
+      tipTitle: "Ein Merkmal reicht selten",
+      tip: "Vergleiche Barock und Minimal Music. In beiden Beispielen hörst du Wiederholungen. Wandert die Figur auf eine andere Tonhöhe oder wird sie länger? Beschreibe zuerst, was du hörst, und ordne es dann einer Epoche zu.",
+      world: "Musiksysteme der Welt"
+    })
+  },
+  {
+    id: "art-musical-genres",
+    icon: typeof getLauscherIconSVG === "function" ? getLauscherIconSVG("inst-ensembles", { size: 24 }) : "",
+    badgeClass: "badge-peach",
+    title: "Musikalische Gattungen",
+    subtitle: "Von der Sonate bis zum Requiem. Wer musiziert und wofür?",
+    tag: "Hören & Lernen",
+    render: () => renderMusicalGenresArticle({
+      heading: "Was verrät dir die Besetzung?",
+      lead: "Eine Geige und ein Klavier spielen zusammen. Ist das schon eine Sonate? Die Besetzung gibt dir einen ersten Hinweis. Für die Gattung, also die Art des Werks, zählen auch der Anlass, der Text und der Aufbau.",
+      exampleTitle: "Ein Werk, drei Fragen",
+      example: "Was ist Beethovens Fünfte? Eine Sinfonie, das ist ihre Gattung. Wie ist der erste Satz aufgebaut? Er folgt der Sonatenform. In welche Epoche gehört das Werk? Zur Wiener Klassik.",
+      demos: "Die Hörknöpfe spielen kurze Beispiele, die wir für diesen Artikel geschrieben haben. Unter „Hörtipp“ findest du jeweils ein Werk zum Weiterhören.",
+      listen: "Hörtipp",
+      instruments: "Wer übernimmt die Melodie?",
+      sonata: ["Sonate", "Eine Sonate hat oft mehrere Sätze. Sie kann für ein Instrument allein oder für zwei geschrieben sein. Hier antwortet das Klavier der Geige. Zum Schluss spielen beide zusammen.", "Geige und Klavier"],
+      quartet: ["Streichquartett", "Der Name bezeichnet die Gruppe und das Werk für sie. Zwei Violinen, Bratsche und Violoncello spielen je eine eigene Stimme. Zähle die Einsätze vom tiefsten zum höchsten Instrument.", "Vier Einsätze"],
+      symphony: ["Sinfonie", "Eine Sinfonie ist ein Orchesterwerk mit meist mehreren Sätzen. Einzelne Instrumente können kurz hervortreten. Hör, wie die Blechbläser die Melodie von den Streichern übernehmen.", "Orchester"],
+      concerto: ["Solokonzert", "Ein Soloinstrument steht dem Orchester als Partner gegenüber. Der Anfang klingt wie im Sinfoniebeispiel. Diesmal antwortet ein Klavier mit einem schnellen Lauf, dann kehrt das ganze Orchester zurück. Wenn alle zusammen spielen, heißt das Tutti.", "Solo und Tutti"],
+      movement: "Wie bewegt sich die Musik?",
+      march: ["Marsch", "Ein gleichmäßiger Schritt prägt den Marsch, oft im 2/4- oder 4/4-Takt. Zähle im Beispiel immer eins, zwei. Auf die Eins fällt der tiefe Basston.", "Zweiertakt"],
+      waltz: ["Walzer", "Der Walzer ist ein Tanz im Dreiertakt. Die Melodie hat hier dieselben Töne wie beim Marsch. Wie viele leichte Akkorde hörst du jetzt nach jedem Basston?", "Dreiertakt"],
+      suite: ["Suite", "Eine Suite vereint mehrere eigenständige Stücke. In einer barocken Suite folgen oft Tänze wie Allemande, Courante, Sarabande und Gigue aufeinander. Auch Musik aus einem Ballett kann eine Suite bilden."],
+      voices: "Was erzählt die Stimme?",
+      lied: ["Kunstlied", "Oft vertont eine Singstimme mit Klavier ein Gedicht. Das Klavier kann das Geschehen hörbar machen oder die Stimme kommentieren. Hier greift es die Melodie der wortlosen Gesangsstimme auf.", "Stimme und Klavier"],
+      opera: ["Oper", "Auf der Bühne verkörpern Sängerinnen und Sänger Figuren einer Handlung. Ein Rezitativ folgt oft dem Sprechrhythmus. In einer Arie kann eine Figur bei einem Gefühl verweilen."],
+      oratorio: ["Oratorium", "Solostimmen, Chor und Orchester erzählen oft eine biblische Geschichte, meist ohne szenisches Spiel. Auch hier gibt es Arien und Rezitative. Eine einzelne Arie verrät dir deshalb selten, ob du eine Oper oder ein Oratorium hörst."],
+      texts: "Welcher Text wird vertont?",
+      cantata: ["Kantate", "Eine Kantate verbindet häufig mehrere Teile für Gesang und Instrumente. Sie kann geistlich oder weltlich sein. Bach schrieb viele Kirchenkantaten für bestimmte Sonntage und Feste."],
+      mass: ["Messe", "Eine Messe vertont liturgische Texte wie Kyrie, Gloria, Credo, Sanctus und Agnus Dei. Hör im Beispiel, wie vier Chorstimmen im gleichen Rhythmus von Akkord zu Akkord wechseln.", "Vier Chorstimmen"],
+      requiem: ["Requiem", "Ein Requiem ist ursprünglich eine Totenmesse. Seinen Namen hat es von den ersten Worten „Requiem aeternam“ – ewige Ruhe. Später entstanden auch freie Werke zum Gedenken an Verstorbene."],
+      tipTitle: "Hör noch einmal hin",
+      tip: "Vergleiche Sinfonie und Solokonzert. Wer antwortet auf den gleichen Anfang? Achte bei einem ganzen Werk darauf, ob dieses Instrument immer wieder die Führung übernimmt. Ein kurzes Solo allein ist noch kein Beleg für ein Solokonzert.",
+      more: "Orchester und Ensembles"
+    })
   },
   {
     id: "art-4chords",
@@ -5316,6 +5565,9 @@ const KNOWLEDGE_ARTICLE_ORDER = [
   "art-talking-about-music",
   "art-song-tricks",
   "art-mnemonics",
+  "art-musical-form",
+  "art-music-history",
+  "art-musical-genres",
   "art-4chords",
   "art-nashville-number-system",
   "art-gravity",
@@ -7509,6 +7761,7 @@ const MELODY_REFERENCE_COPY_DE = {
     { name: "Bridge (C-Teil)", role: "Kontrast & Wendepunkt", desc: "Bricht nach dem 2. Refrain bewusst aus (neue Akkorde, neue Melodiekontur), damit der finale Refrain wieder richtig zündet." },
     { name: "Outro",        role: "Ausklang & Schlussbild",   desc: "Führt die Energie ruhig zurück, wiederholt die Hook oder setzt einen überraschenden Schlussakkord." }
   ],
+  sec5FormLink: "Formenlehre",
   sec5Note: "<strong>Zwei große Klassiker der Formenlehre:</strong> Moderne Songs nutzen meist die <strong>Strophe–Refrain-Form</strong> (z. B. <code>Intro – V1 – C – V2 – C – Bridge – C – Outro</code>). Jazz-Standards, Musicals und viele Beatles-Songs (z. B. „Yesterday“) nutzen die <strong>AABA-Form</strong>: zweimal das Hauptthema (<code>A</code>), ein kontrastierender Mittelteil (<code>B</code> / Bridge) und die Rückkehr zu <code>A</code>.",
 
   sec6Tag: "6. Gehörbildungs-Kompass fürs Melodiediktat",
@@ -7639,6 +7892,7 @@ function renderMelodyReferenceHTML() {
       <div class="k-meta-box" style="margin-top:0.55rem;">
         <div>${copy.sec5Note}</div>
       </div>
+      <button type="button" class="btn-tool" data-open-article-link="art-musical-form">${escapeHtml(copy.sec5FormLink)} →</button>
     </article>
 
     <!-- 6. Gehörbildungs-Kompass & Querverweise -->

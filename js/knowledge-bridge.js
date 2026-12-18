@@ -36,6 +36,7 @@ const KNOWLEDGE_REF_TRAIN_CATEGORY = {
 
 // Artikel → Übungskategorie
 const KNOWLEDGE_ARTICLE_TRAIN_CATEGORY = {
+  "art-musical-form": "melody",
   "art-4chords": "cadence",
   "art-minor-plagal": "cadence",
   "art-nashville-number-system": "cadence",

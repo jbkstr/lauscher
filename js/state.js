@@ -1059,6 +1059,9 @@ function refreshKnowledgeDependentViews(loadedLang) {
     } else {
       openKnowledgeRef(state.activeKnowledgeDetail.key, { refreshOnly: true });
     }
+    // Das Wissenspaket kann erst nach dem UI-Paket eintreffen. Der Titel
+    // stammt dann noch aus der englischen Ersatzfassung.
+    state.updateHeaderSubtext();
   }
 }
 

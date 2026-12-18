@@ -376,6 +376,9 @@ const KNOWLEDGE_ARTICLE_GROUPS = [
     ids: [
       "art-why-ear-training",
       "art-talking-about-music",
+      "art-musical-form",
+      "art-music-history",
+      "art-musical-genres",
       "art-functional",
       "art-review-mistakes",
       "art-song-tricks",
@@ -1558,9 +1561,190 @@ function renderKnowledgeEqChip(key) {
   return `<button type="button" class="btn-tool" data-play-eq-noise="${escapeHtml(String(def.freqHz))}">▶ ${escapeHtml(def.symbol)} · ${escapeHtml(def.short)}</button>`;
 }
 
-/**
- * Verbindet alle interaktiven Audio-Buttons im Wissens-Bereich
- */
+// Kurze Formmodelle in C-Dur. Jede Zeile füllt zwei 2/4-Takte.
+// Pro Ton stehen Tonhöhe, Länge in Achteln und ggf. der Basston.
+const FORM_PART_EIGHTH_MS = 300;
+const FORM_PART_NOTES = {
+  A: [["C4", 1, "C3"], ["E4", 1], ["G4", 2], ["E4", 2, "G2"], ["C4", 2]],
+  B: [["D5", 2, "G2"], ["B4", 2], ["G4", 4, "G2"]],
+  C: [["A3", 1, "F2"], ["A3", 1], ["A3", 1], ["C4", 1], ["F4", 2, "F2"], ["D4", 2, "G2"]],
+  "A′": [["C4", 2, "C3"], ["E4", 1], ["G4", 1], ["E4", 1, "G2"], ["C4", 3]],
+  "A″": [["C4", 1, "C3"], ["D4", 1], ["E4", 1], ["G4", 1], ["E4", 1, "G2"], ["D4", 1], ["C4", 2]]
+};
+
+function buildMusicalFormSteps(parts) {
+  const steps = [];
+  let ms = 0;
+  for (const part of parts) {
+    for (const [note, eighths, bass] of FORM_PART_NOTES[part]) {
+      const length = eighths * FORM_PART_EIGHTH_MS;
+      steps.push({ ms, notes: [note], dur: (length - 35) / 1000, bass });
+      ms += length;
+    }
+  }
+  return steps;
+}
+
+// Eigene Hörskizzen, keine Ausschnitte der im Artikel empfohlenen Werke.
+function buildMusicHistorySteps(period) {
+  const steps = [];
+  function add(ms, notes, lengthMs, velocity = 0.8) {
+    steps.push({ ms, notes: notes.split(" "), dur: lengthMs / 1000, velocity, legato: false });
+  }
+  if (period === "medieval" || period === "renaissance") {
+    // Dieselbe Linie erst frei, dann in zwei zeitversetzten Stimmen.
+    const line = ["D", "E", "F", "E", "D", "C", "D"];
+    if (period === "medieval") {
+      const lengths = [720, 340, 580, 280, 390, 510, 1050];
+      let ms = 0;
+      line.forEach((note, i) => {
+        add(ms, note + "5", lengths[i] - 25);
+        ms += lengths[i];
+      });
+    } else {
+      line.forEach((note, i) => {
+        add(i * 480, note + "5", i === 6 ? 1400 : 465);
+        add((i + 2) * 480, note + "4", i === 6 ? 920 : 465);
+      });
+    }
+  } else if (period === "baroque") {
+    // Sequenz über einer absteigenden Basslinie.
+    ["A4 C5 B4 A4", "G4 B4 A4 G4", "F4 A4 G4 F4", "E4 G#4 F4 E4"].forEach((group, i) => {
+      add(i * 920, ["A3", "G3", "F3", "E3"][i], 875);
+      group.split(" ").forEach((note, j) => add(i * 920 + j * 230, note, 195));
+    });
+    add(3680, "A3 C4 E4 A4", 850);
+  } else if (period === "classical") {
+    // Zwei Phrasen mit Alberti-Bass, Halbschluss und Ganzschluss.
+    ["C3 G3 E3 G3", "G2 D3 B2 D3", "C3 G3 E3 G3", "G2 D3 B2 D3"].forEach((group, i) => {
+      group.split(" ").forEach((note, j) => add(i * 1200 + j * 300, note, 245, 0.52));
+    });
+    for (const ms of [0, 2400]) {
+      add(ms, "E4", 285);
+      add(ms + 300, "F4", 285);
+      add(ms + 600, "G4", 540);
+      add(ms + 1200, "D4", ms === 0 ? 880 : 550);
+    }
+    add(4200, "B3", 550);
+    add(4800, "C3 E3 G3 C4", 950);
+  } else if (period === "romantic") {
+    // Chromatische Oberstimme über gebrochenen Akkorden, zum Schluss langsamer.
+    const melody = ["C5", "B4", "A#4", "A4", "G#4", "A4"];
+    const harmony = ["C3 G3 E4", "G2 D3 G3", "C3 E3 G3", "F2 C3 F3", "E2 B2 D3", "A2 E3 C4"];
+    let ms = 0;
+    melody.forEach((note, i) => {
+      const beat = [880, 810, 790, 890, 1080, 1400][i];
+      add(ms, note, beat - 15);
+      harmony[i].split(" ").forEach((tone, j) => add(ms + j * beat / 3, tone, beat * (1 - j / 3), 0.5));
+      ms += beat;
+    });
+  } else if (period === "modern") {
+    // Acht gleich lange Pulse, durch Akzente in 3 + 3 + 2 gruppiert.
+    for (let i = 0; i < 16; i++) {
+      const accent = [0, 3, 6].includes(i % 8);
+      add(i * 270, accent ? "D3 E4 F4 B4" : "E4 F4 B4", 155, accent ? 1 : 0.38);
+    }
+  } else if (period === "contemporary") {
+    // Konstanter Puls, in jedem Durchlauf kommt ein Ton hinzu.
+    const pattern = ["D4", "A4", "E4", "F4", "C5", "G4"];
+    for (let size = 3; size <= pattern.length; size++) {
+      pattern.slice(0, size).forEach((note, i) => add(((size - 3) * 6 + i) * 240, note, 205));
+    }
+  }
+  return steps.sort((a, b) => a.ms - b.ms);
+}
+
+// Kurze Besetzungs- und Taktvergleiche mit den Klängen der Instrumentenkunde.
+function buildMusicalGenreSteps(genre) {
+  const steps = [];
+  function add(ms, instrument, notes, lengthMs, gain = 0.76) {
+    steps.push({ ms, instrument, notes: notes.split(" "), dur: lengthMs / 1000, gain });
+  }
+  function motif(ms, instrument, notes, gain) {
+    notes.forEach((note, i) => add(ms + i * 400, instrument, note, i === 2 ? 750 : 365, gain));
+  }
+  if (genre === "sonata") {
+    motif(0, "violin", ["C5", "E5", "G5"]);
+    motif(1600, "piano", ["G4", "D4", "C4"]);
+    add(3200, "violin", "E5", 980);
+    add(3200, "piano", "C3 G3 C4", 980);
+  } else if (genre === "quartet") {
+    // Die vier Stimmen setzen einzeln ein und schließen gemeinsam.
+    const parts = [
+      ["cello", "C3", "G2", "C3"], ["viola", "E3", "D3", "E3"],
+      ["violin", "G3", "B3", "C4"], ["violin", "C5", "D5", "E5"]
+    ];
+    parts.forEach(([instrument, first, second, last], i) => {
+      add(i * 500, instrument, first, 2330 - i * 500, 0.59);
+      add(2400, instrument, second, 730, 0.59);
+      add(3200, instrument, last, 1100, 0.59);
+    });
+  } else if (genre === "symphony" || genre === "concerto") {
+    // Derselbe Orchesterruf, einmal mit Blech-, einmal mit Klavierantwort.
+    motif(0, "strings", ["C4", "E4", "G4"]);
+    add(0, "brass", "C3 G3", 1480, 0.48);
+    if (genre === "symphony") {
+      motif(1600, "brass", ["G4", "F4", "D4"]);
+      add(1600, "strings", "G2 D3 B3", 1480, 0.58);
+    } else {
+      ["G5", "F5", "E5", "D5", "B4", "G4", "D5", "B4"].forEach((note, i) => {
+        add(1600 + i * 200, "piano", note, 185);
+      });
+    }
+    add(3200, "strings", "C3 G3 E4", 1100, 0.62);
+    add(3200, "brass", "C4 G4 C5", 1100, 0.56);
+  } else if (genre === "march" || genre === "waltz") {
+    const beats = genre === "march" ? 2 : 3;
+    ["C4", "E4", "D4", "C4"].forEach((note, bar) => {
+      const start = bar * beats * 420;
+      add(start, "piano", note, beats * 420 - 90);
+      add(start, "piano", bar === 2 ? "G2" : "C3", 330);
+      for (let beat = 1; beat < beats; beat++) {
+        add(start + beat * 420, "piano", bar === 2 ? "G3 B3" : "E3 G3", 220, 0.48);
+      }
+    });
+  } else if (genre === "lied") {
+    motif(0, "choir", ["E4", "F4", "G4"]);
+    add(0, "piano", "C3 G3", 775, 0.47);
+    add(800, "piano", "C3 E3", 775, 0.47);
+    motif(1600, "piano", ["E4", "F4", "G4"]);
+    add(3200, "choir", "C4", 1050);
+    add(3200, "piano", "C3 E3 G3", 1050, 0.52);
+  } else if (genre === "mass") {
+    ["C3 G3 E4 C5", "F3 A3 F4 C5", "G3 B3 D4 B4", "C3 G3 E4 C5"].forEach((chord, i) => {
+      add(i * 960, "choir", chord, i === 3 ? 1400 : 910);
+    });
+  }
+  return steps.sort((a, b) => a.ms - b.ms);
+}
+
+function followKnowledgeDemo(btn, currentId, baseAt, durationMs) {
+  const chips = btn.querySelectorAll(".form-part");
+  const action = btn.querySelector(".demo-action");
+  action.textContent = tr("Stopp", "Stop");
+  btn.classList.add("is-playing");
+  let last = -1;
+  function update() {
+    if (!btn.isConnected) return;
+    const elapsedMs = (getAudibleAudioClockSec() - baseAt) * 1000;
+    const index = Math.floor(elapsedMs / (8 * FORM_PART_EIGHTH_MS));
+    if (currentId !== audioEngine.playbackId || elapsedMs >= durationMs) {
+      chips[last]?.classList.remove("is-current");
+      btn.classList.remove("is-playing");
+      action.textContent = tr("Abspielen", "Play");
+      return;
+    }
+    if (chips.length && index !== last) {
+      chips[last]?.classList.remove("is-current");
+      chips[index]?.classList.add("is-current");
+      last = index;
+    }
+    requestAnimationFrame(update);
+  }
+  update();
+}
+
+/** Verbindet alle interaktiven Audio-Buttons im Wissens-Bereich. */
 function bindKnowledgeAudioButtons(rootEl) {
   // Der ursprüngliche Zeichenraum hält Breite und Grundlinie in allen Übersetzungen.
   rootEl.querySelectorAll("button.btn-tool").forEach(btn => {
@@ -1670,13 +1854,14 @@ function bindKnowledgeAudioButtons(rootEl) {
     });
   });
 
-  // Melodie- & Phrasierungs-Hörbeispiele im Wissensmodul Melodie & Songform
+  // Melodie- und Phrasierungsbeispiele sowie die Hörminiaturen der Wissensartikel
   rootEl.querySelectorAll("[data-play-melody-demo]").forEach(btn => {
     btn.addEventListener("click", () => {
       prepareAudioNonBlocking();
       if (typeof stopRhythmWheel === "function") stopRhythmWheel();
       audioEngine.stopPlayback();
       const kind = btn.dataset.playMelodyDemo;
+      if (btn.classList.contains("is-playing")) return;
       const currentId = audioEngine.playbackId;
       const baseAt = audioEngine.getAudioTime() + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
 
@@ -1684,15 +1869,30 @@ function bindKnowledgeAudioButtons(rootEl) {
         steps.forEach(s => {
           audioEngine.registerTimer(() => {
             if (audioEngine.playbackId !== currentId) return;
+            const atTime = baseAt + s.ms / 1000;
+            if (s.instrument) {
+              audioEngine.playInstrumentSample(s.instrument, s.notes, s.dur, 0, s.gain, { atTime });
+              return;
+            }
             audioEngine.playStep(s.notes, s.dur, s.bass || null, s.mode || "interval", {
-              atTime: baseAt + s.ms / 1000,
-              legato: s.mode === "cadence" ? "chord" : "melody"
+              atTime,
+              velocity: s.velocity,
+              legato: s.legato ?? (s.mode === "cadence" ? "chord" : "melody")
             });
           }, Math.max(0, s.ms - 85));
         });
       };
 
-      if (kind === "stepwise") {
+      const articleDemo = /^(form|history|genre)-(.+)$/.exec(kind);
+      if (articleDemo) {
+        const [, topic, key] = articleDemo;
+        let steps;
+        if (topic === "genre") steps = buildMusicalGenreSteps(key);
+        else if (topic === "history") steps = buildMusicHistorySteps(key);
+        else steps = buildMusicalFormSteps(MUSICAL_FORM_EXAMPLES[key]);
+        playSteps(steps);
+        followKnowledgeDemo(btn, currentId, baseAt, Math.max(...steps.map(s => s.ms + s.dur * 1000)));
+      } else if (kind === "stepwise") {
         // Bogen-Kontur: Stufenweise + gezielter Quartsprung (E->A) + ruhiger Ausgleich abwärts
         playSteps([
           { ms: 0,    notes: ["C4"], dur: 0.38, bass: "C3" },

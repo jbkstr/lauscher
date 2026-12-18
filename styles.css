@@ -33111,6 +33111,11 @@ button.account-row:focus-visible {
   margin-top: 0.35rem;
 }
 
+#viewKnowledgeDetail .genre-entry h4 {
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
 #viewKnowledgeDetail .article-lead,
 #viewCategoryHelp .article-lead {
   font-size: 0.88rem;
@@ -33415,6 +33420,38 @@ button.account-row:focus-visible {
   background: var(--sage-strong);
   color: var(--on-strong-accent);
   box-shadow: none;
+}
+
+#viewKnowledgeDetail .form-demo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  width: 100%;
+  min-height: 44px;
+}
+
+.form-parts {
+  display: flex;
+  gap: 0.32rem;
+}
+
+.form-part {
+  width: 1.75rem;
+  line-height: 1.75rem;
+  border-radius: 0.45rem;
+  text-align: center;
+}
+
+#viewKnowledgeDetail .form-part.tag-sage {
+  background: var(--sage);
+  color: var(--raccoon-dark);
+}
+
+.form-part.is-current {
+  outline: 2px solid currentColor;
+  text-decoration: underline;
 }
 
 /* Auf getönten Innen-Boxen weiß abgesetzt */

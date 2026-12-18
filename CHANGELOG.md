@@ -2,6 +2,17 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## 0.53.0-beta (Build 71) – 2026-12-18
+
+**Added**
+- Three linked articles in all ten languages under Knowledge → Articles → Listening & Learning.
+  - **Musical Form** highlights each section as you listen to binary and ternary forms, a rondo and variations on the same theme. It also covers periods and sonata form.
+  - **Music History & Periods** explores seven periods of Western art music from the Middle Ages to today, with original listening examples and suggested works.
+  - **Musical Genres** introduces thirteen genres with eight listening examples. Compare a symphony and a solo concerto with the same opening, or hear the same notes as a march and a waltz.
+
+**Fixed**
+- When switching languages with a Knowledge page open, the header could stay in English after the translated content appeared. It now updates with the page.
+
 ## 0.52.0-beta (Build 70) – 2026-12-18
 
 **Added**
