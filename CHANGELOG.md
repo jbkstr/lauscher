@@ -2,12 +2,19 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.52.0-beta (Build 70) – 2026-12-18
 
 **Added**
 - Two ear training paths for advanced school music and music college entrance exams. The three existing theory and ear training paths now include exam-range intervals, score reading and dictation practice. Previous results still count, and new steps may reopen a completed path.
 - Four levels of modulation practice under Cadences. Identify the dominant, subdominant or relative key from major and minor starting keys, then compare alternative endings over the same opening cadence.
 - Two listening exercises under Melodies. Spot pitch and rhythm changes, locate a wrong note against a score, and identify dynamics, articulation, tempo changes and major or minor tonality. Each exercise has five levels and audio comparisons.
+
+**Improved**
+- On/off options on exercise level pages are now clear switch cards.
+- The Melodic, Harmonic and Mixed picker in "Reading intervals" now sits at the top of the page as a slim segment bar, like the major/minor picker. The major/minor and Roman numerals/function symbols bars got the same even, slimmer frame.
+
+**Fixed**
+- In the "Why?" card for cadence endings, the chord formula no longer starts a new line on its own.
 
 ## 0.51.0-beta (Build 69) – 2026-12-17
 
