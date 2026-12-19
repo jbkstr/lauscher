@@ -237,6 +237,16 @@ const I18N_STATIC_BY_LANG = vm.runInContext("I18N_STATIC_BY_LANG", sandbox);
 const LOCALIZED_TABLES_BY_LANG = vm.runInContext("LOCALIZED_TABLES_BY_LANG", sandbox);
 const TRANSLATIONS_BY_LANG = vm.runInContext("TRANSLATIONS_BY_LANG", sandbox);
 
+// Meilenstein-Texte: DE/EN-first wie bei den übrigen Sprachpaketen.
+const achievementCopy = vm.runInContext("ACHIEVEMENTS_I18N", sandbox);
+for (const lang of ["de", "en", ...langs]) {
+  const missing = Object.entries(achievementCopy).flatMap(([id, entry]) =>
+    ["title", "desc"].filter(field => !entry[field]?.[lang]).map(field => id + "." + field));
+  if (missing.length) {
+    pushLangIssue(lang, `Fehlende Meilenstein-Texte in ${lang} (${missing.length}): ${missing.join(", ")}`);
+  }
+}
+
 // 1. Check index.html data-i18n keys across all 10 languages
 const missingStaticByLang = { de: [], en: [], fr: [], es: [], it: [], pl: [], tr: [], uk: [], ur: [], ar: [] };
 for (const key of staticKeys) {

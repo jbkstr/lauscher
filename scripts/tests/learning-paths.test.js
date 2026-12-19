@@ -14,6 +14,95 @@ module.exports = t => {
     return path;
   };
 
+  const milestoneIds = ["path-first-stage", "path-first-complete", "path-three-complete"];
+  function seedStep(profile, step) {
+    if (step.kind === "practice") {
+      profile.levelStats[sb.getLearningPathStepKey(step)] = [30, 0xFFFFF, sb.getLevelStatsDay(), 3, 1, 0, 0, 0];
+    } else if (step.kind === "article") {
+      profile.achievements.stats.knowledgeSeen.push("article:" + step.id);
+    } else {
+      profile.examHistory.push({ categoryKey: step.category, levelId: step.preset, percent: 100 });
+    }
+  }
+
+  function seedPath(profile, id, excludedKey = null) {
+    for (const step of steps(id)) {
+      if (!step.optional && sb.getLearningPathStepKey(step) !== excludedKey) seedStep(profile, step);
+    }
+  }
+
+  t.test("Lernpfad-Meilensteine: Pflichtschritte und rückwirkende Freischaltung aller Pfade", ctx => {
+    const { profile } = ctx.resetAppState();
+    for (const step of steps("theory-ear-1").filter(s => s.optional)) seedStep(profile, step);
+    assert.equal(sb.countCompletedLearningPathStages(), 0);
+    assert.equal(sb.countCompletedLearningPaths(), 0);
+    profile.levelStats = {};
+    profile.examHistory = [];
+    seedPath(profile, "theory-ear-1", "article:art-functional");
+    assert.equal(sb.countCompletedLearningPaths(), 0);
+    assert.equal(sb.countCompletedLearningPathStages(), 5); // auch überlappende Pflicht-Etappen anderer Pfade zählen
+    seedStep(profile, { kind: "article", id: "art-functional" });
+    assert.equal(sb.countCompletedLearningPaths(), 1);
+    assert.equal(sb.getLearningPathProgress(sb.getLearningPathById("theory-ear-1")).optionalDone, 0);
+    seedPath(profile, "choir-fit");
+    seedPath(profile, "first-year");
+    assert.equal(sb.countCompletedLearningPaths(), 3);
+    assert.equal(profile.learningPath.activeId, "");
+    const unlocked = sb.syncRetroactiveAchievements({ save: false }).map(item => item.id);
+    for (const id of milestoneIds) assert.ok(unlocked.includes(id), id);
+    const before = JSON.stringify(profile.achievements.unlocked);
+    assert.equal(sb.syncRetroactiveAchievements({ save: false }).length, 0);
+    assert.equal(JSON.stringify(profile.achievements.unlocked), before);
+  });
+
+  t.test("Lernpfad-Meilensteine: Artikel, Übung und Prüfung lösen sofort und einmalig aus", ctx => {
+    const state = ctx.resetAppState();
+    const profile = state.profile;
+    ctx.dom();
+    sb.switchView = () => {};
+    sb.openExamResultView = () => {};
+    sb.showAppToast = () => {};
+    for (const step of sb.getLearningPathById("choir-fit").stages[0].steps.slice(0, 2)) seedStep(profile, step);
+    assert.equal(sb.countCompletedLearningPathStages(), 0);
+    sb.openKnowledgeArticle("art-functional");
+    assert.ok(profile.achievements.unlocked["path-first-stage"]);
+    assert.equal(profile.achievements.unlocked["path-first-complete"], undefined);
+
+    const lastPractice = { kind: "practice", mode: "intonation", level: 2 };
+    const key = sb.getLearningPathStepKey(lastPractice);
+    seedPath(profile, "choir-fit", key);
+    profile.levelStats[key] = [19, 0x7FFFF, sb.getLevelStatsDay(), 2, 0];
+    Object.assign(state.settings, sb.getLearningPathStepSettings(lastPractice));
+    const solvedBefore = profile.achievements.stats.solvedCount;
+    sb.recordExerciseStreakSuccess({ type: lastPractice.mode });
+    assert.equal(sb.getPracticeNodeStats(key).mastered, true);
+    assert.ok(profile.achievements.unlocked["path-first-complete"]);
+    assert.equal(profile.achievements.stats.solvedCount, solvedBefore + 1);
+    const firstComplete = profile.achievements.unlocked["path-first-complete"];
+    ctx.clock.advance(1000);
+    sb.recordExerciseStreakSuccess({ type: lastPractice.mode });
+    assert.equal(profile.achievements.unlocked["path-first-complete"], firstComplete);
+
+    seedPath(profile, "songs-by-ear");
+    seedPath(profile, "first-year", "exam:notation:notation_l1");
+    assert.equal(sb.countCompletedLearningPaths(), 2);
+    assert.equal(profile.achievements.unlocked["path-three-complete"], undefined);
+    state.exam = {
+      active: true, categoryKey: "notation", levelId: "notation_l1", levelNumber: 1,
+      totalQuestions: 1, questions: [{ mode: "notation-treble", score: 1, status: "correct" }]
+    };
+    sb.completeCategoryExam();
+    assert.equal(sb.countCompletedLearningPaths(), 3);
+    assert.ok(profile.examRefresh[sb.getExamRefreshKey("notation", "notation_l1")]);
+    assert.ok(profile.achievements.unlocked["path-three-complete"]);
+    const before = milestoneIds.map(id => profile.achievements.unlocked[id]);
+    ctx.clock.advance(1000);
+    sb.completeCategoryExam();
+    sb.openKnowledgeArticle("art-functional");
+    sb.syncRetroactiveAchievements({ save: false });
+    assert.deepEqual(milestoneIds.map(id => profile.achievements.unlocked[id]), before);
+  });
+
   t.test("Tagesrunde: offene Pflichtschritte vor Vertiefungen, Schlüssel und Optionen stimmen", ctx => {
     const state = ctx.resetAppState();
     const required = practice("interval-melodic", 2, { options: { intervalMelodicThenHarmonic: true } });

@@ -437,7 +437,28 @@ const ACHIEVEMENTS_CATALOG = [
     getValue: (stats) => Math.min(9, (stats.examCategoriesPassed || []).length)
   },
 
-  // ===== 5. GEWOHNHEIT & STIL (12) =====
+  // ===== 5. GEWOHNHEIT & STIL =====
+  {
+    id: "path-first-stage",
+    group: "habit",
+    icon: "compass",
+    target: 1,
+    getValue: () => Math.min(1, typeof countCompletedLearningPathStages === "function" ? countCompletedLearningPathStages() : 0)
+  },
+  {
+    id: "path-first-complete",
+    group: "habit",
+    icon: "medal",
+    target: 1,
+    getValue: () => Math.min(1, typeof countCompletedLearningPaths === "function" ? countCompletedLearningPaths() : 0)
+  },
+  {
+    id: "path-three-complete",
+    group: "habit",
+    icon: "trophy",
+    target: 3,
+    getValue: () => Math.min(3, typeof countCompletedLearningPaths === "function" ? countCompletedLearningPaths() : 0)
+  },
   {
     id: "days-3",
     group: "habit",

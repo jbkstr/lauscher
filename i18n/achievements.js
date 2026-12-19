@@ -4,6 +4,19 @@
  */
 
 const ACHIEVEMENTS_I18N = {
+  "path-first-stage": {
+    title: { de: "Erste Etappe", en: "First Stage" },
+    desc: { de: "Deine erste Lernpfad-Etappe abgeschlossen.", en: "Completed your first learning path stage." }
+  },
+  "path-first-complete": {
+    title: { de: "Am Ziel", en: "Reached the Goal" },
+    desc: { de: "Deinen ersten Lernpfad abgeschlossen.", en: "Completed your first learning path." }
+  },
+  "path-three-complete": {
+    title: { de: "Drei Wege zum Ziel", en: "Three Paths to the Goal" },
+    desc: { de: "Drei Lernpfade abgeschlossen.", en: "Completed three learning paths." }
+  },
+
   // ===== 1. ENTDECKER =====
   "first-sound": {
     title: {

@@ -683,6 +683,23 @@ function getLearningPathProgress(path) {
   };
 }
 
+/** Abgeschlossene Pflicht-Etappen aller Katalogpfade, unabhängig vom aktiven Pfad. */
+function countCompletedLearningPathStages() {
+  let total = 0;
+  for (const path of LEARNING_PATHS) {
+    const required = getLearningPathProgress(path).entries.filter(entry => !entry.step.optional);
+    for (let stageIdx = 0; stageIdx < path.stages.length; stageIdx += 1) {
+      const entries = required.filter(entry => entry.stageIdx === stageIdx);
+      if (entries.length > 0 && entries.every(entry => entry.status === "done")) total += 1;
+    }
+  }
+  return total;
+}
+
+function countCompletedLearningPaths() {
+  return LEARNING_PATHS.filter(path => getLearningPathProgress(path).complete).length;
+}
+
 /** Im Entdecker-Modus müssen alle Pflichtübungen erlaubt sein. */
 function isLearningPathAvailable(path) {
   if (!path) return false;

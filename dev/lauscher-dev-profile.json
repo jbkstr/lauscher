@@ -5,7 +5,7 @@
   "appVersion": "Dev-Profil",
   "progressStored": true,
   "profile": {
-    "schemaVersion": 6,
+    "schemaVersion": 9,
     "name": "Dev",
     "hasPracticed": true,
     "showAchievements": true,
@@ -54,6 +54,9 @@
         "exam-strict-pass": 1765368000000,
         "exam-six-categories": 1765368000000,
         "exam-complete-all": 1765368000000,
+        "path-first-stage": 1765368000000,
+        "path-first-complete": 1765368000000,
+        "path-three-complete": 1765368000000,
         "days-3": 1765368000000,
         "days-7": 1765368000000,
         "days-21": 1765368000000,
