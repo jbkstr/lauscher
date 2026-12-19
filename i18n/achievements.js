@@ -5,16 +5,22 @@
 
 const ACHIEVEMENTS_I18N = {
   "path-first-stage": {
-    title: { de: "Erste Etappe", en: "First Stage" },
-    desc: { de: "Deine erste Lernpfad-Etappe abgeschlossen.", en: "Completed your first learning path stage." }
+    title: { de: "Erste Etappe", en: "First Stage",
+      fr: "Première étape", es: "Primera etapa", it: "Prima tappa", pl: "Pierwszy etap", tr: "İlk aşama", uk: "Перший етап", ur: "پہلا مرحلہ", ar: "المرحلة الأولى" },
+    desc: { de: "Deine erste Lernpfad-Etappe abgeschlossen.", en: "Completed your first learning path stage.",
+      fr: "Tu as terminé la première étape de ton parcours.", es: "Has completado tu primera etapa de una ruta de aprendizaje.", it: "Hai completato la tua prima tappa di un percorso.", pl: "Twój pierwszy etap ścieżki nauki ukończony.", tr: "İlk öğrenme yolu aşamanı tamamladın.", uk: "Ти завершив свій перший етап навчального шляху.", ur: "تم نے سیکھنے کے راستے کا پہلا مرحلہ مکمل کر لیا۔", ar: "أكملت أول مرحلة في مسار تعلّمك." }
   },
   "path-first-complete": {
-    title: { de: "Am Ziel", en: "Reached the Goal" },
-    desc: { de: "Deinen ersten Lernpfad abgeschlossen.", en: "Completed your first learning path." }
+    title: { de: "Am Ziel", en: "Reached the Goal",
+      fr: "Objectif atteint", es: "Meta alcanzada", it: "Obiettivo raggiunto", pl: "U celu", tr: "Hedefe ulaştın", uk: "Мети досягнуто", ur: "منزل پر", ar: "بلغت الهدف" },
+    desc: { de: "Deinen ersten Lernpfad abgeschlossen.", en: "Completed your first learning path.",
+      fr: "Tu as terminé ton premier parcours.", es: "Has completado tu primera ruta de aprendizaje.", it: "Hai completato il tuo primo percorso.", pl: "Twoja pierwsza ścieżka nauki ukończona.", tr: "İlk öğrenme yolunu tamamladın.", uk: "Ти завершив свій перший навчальний шлях.", ur: "تم نے سیکھنے کا پہلا راستہ مکمل کر لیا۔", ar: "أكملت أول مسار تعلّم لك." }
   },
   "path-three-complete": {
-    title: { de: "Drei Wege zum Ziel", en: "Three Paths to the Goal" },
-    desc: { de: "Drei Lernpfade abgeschlossen.", en: "Completed three learning paths." }
+    title: { de: "Drei Wege zum Ziel", en: "Three Paths to the Goal",
+      fr: "Trois chemins vers l’objectif", es: "Tres caminos hacia la meta", it: "Tre percorsi verso l’obiettivo", pl: "Trzy drogi do celu", tr: "Hedefe üç yol", uk: "Три шляхи до мети", ur: "منزل کی طرف تین راستے", ar: "ثلاثة مسارات نحو الهدف" },
+    desc: { de: "Drei Lernpfade abgeschlossen.", en: "Completed three learning paths.",
+      fr: "Tu as terminé trois parcours.", es: "Has completado tres rutas de aprendizaje.", it: "Hai completato tre percorsi.", pl: "Trzy ścieżki nauki ukończone.", tr: "Üç öğrenme yolunu tamamladın.", uk: "Завершено три навчальні шляхи.", ur: "تم نے سیکھنے کے تین راستے مکمل کر لیے۔", ar: "أكملت ثلاثة مسارات تعلّم." }
   },
 
   // ===== 1. ENTDECKER =====

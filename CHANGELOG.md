@@ -2,7 +2,7 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
-## Unreleased
+## 0.55.0-beta (Build 74) – 2026-12-19
 
 **Added**
 - Share learning path stages via link or QR code, with a choice to activate the path or simply view it.

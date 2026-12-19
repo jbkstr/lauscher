@@ -10598,5 +10598,205 @@ registerColocatedPhrases({
     uk: "Скеровані шляхи до мети",
     ur: "ہدف تک رہنمائی والے راستے",
     ar: "طرق موجَّهة نحو هدف"
+  },
+  "Aus deinem Lernpfad": {
+    fr: "De ton parcours",
+    es: "De tu ruta de aprendizaje",
+    it: "Dal tuo percorso",
+    pl: "Z Twojej ścieżki nauki",
+    tr: "Öğrenme yolundan",
+    uk: "З твого навчального шляху",
+    ur: "تمہارے سیکھنے کے راستے سے",
+    ar: "من مسار تعلّمك"
+  },
+  "{done} von {total} Pflichtschritten": {
+    fr: "{done} étapes obligatoires sur {total}",
+    es: "{done} de {total} pasos obligatorios",
+    it: "{done} su {total} passi obbligatori",
+    pl: "{done} z {total} kroków obowiązkowych",
+    tr: "{total} zorunlu adımdan {done} tamamlandı",
+    uk: "{done} з {total} обов’язкових кроків",
+    ur: "{total} لازمی مراحل میں سے {done}",
+    ar: "{done} من {total} خطوة إلزامية"
+  },
+  "Optional": {
+    fr: "Facultatif",
+    es: "Opcional",
+    it: "Facoltativo",
+    pl: "Opcjonalnie",
+    tr: "İsteğe bağlı",
+    uk: "Необов’язково",
+    ur: "اختیاری",
+    ar: "اختياري"
+  },
+  "Geschafft! Alle Pflichtschritte sitzen. Sichere Stufen kommen zum Auffrischen in der Tagesrunde wieder.": {
+    fr: "Bravo ! Tu maîtrises toutes les étapes obligatoires. Les niveaux acquis reviendront dans la séance du jour pour réviser.",
+    es: "¡Lo lograste! Dominas todos los pasos obligatorios. Los niveles dominados volverán en la ronda diaria para repasar.",
+    it: "Fatto! Hai acquisito tutti i passi obbligatori. I livelli già consolidati torneranno nel giro quotidiano per un ripasso.",
+    pl: "Udało się! Wszystkie obowiązkowe kroki opanowane. Opanowane poziomy wrócą w rundzie dziennej do powtórki.",
+    tr: "Başardın! Tüm zorunlu adımları öğrendin. Pekişen seviyeler günlük turda tekrar etmek için karşına çıkacak.",
+    uk: "Готово! Усі обов’язкові кроки засвоєно. Опановані рівні з’являтимуться в щоденному колі для повторення.",
+    ur: "ہو گیا! تم نے تمام لازمی مراحل سیکھ لیے ہیں۔ پختہ لیول روزانہ راؤنڈ میں دہرائے جائیں گے۔",
+    ar: "أحسنت! أتقنت جميع الخطوات الإلزامية. ستعود المستويات التي أتقنتها في الجولة اليومية للمراجعة."
+  },
+  "Etappe teilen: {title}": {
+    fr: "Partager l’étape : {title}",
+    es: "Compartir etapa: {title}",
+    it: "Condividi tappa: {title}",
+    pl: "Udostępnij etap: {title}",
+    tr: "Etabı paylaş: {title}",
+    uk: "Поділитися етапом: {title}",
+    ur: "مرحلہ شیئر کرو: {title}",
+    ar: "شارك المرحلة: {title}"
+  },
+  "{done} von {total} optionalen Schritten": {
+    fr: "{done} étapes facultatives sur {total}",
+    es: "{done} de {total} pasos opcionales",
+    it: "{done} su {total} passi facoltativi",
+    pl: "{done} z {total} kroków opcjonalnych",
+    tr: "{total} isteğe bağlı adımdan {done} tamamlandı",
+    uk: "{done} з {total} необов’язкових кроків",
+    ur: "{total} اختیاری مراحل میں سے {done}",
+    ar: "{done} من {total} خطوة اختيارية"
+  },
+  "{n} Schritte": {
+    fr: "{n} étapes",
+    es: "{n} pasos",
+    it: "{n} passi",
+    pl: "Kroki: {n}",
+    tr: "{n} adım",
+    uk: "Кроків: {n}",
+    ur: "{n} مراحل",
+    ar: "عدد الخطوات: {n}"
+  },
+  "Dieser Lernpfad ist im Entdecker-Modus ausgeblendet.": {
+    fr: "Ce parcours est masqué en mode Découverte.",
+    es: "Esta ruta de aprendizaje está oculta en el modo Explorador.",
+    it: "Questo percorso è nascosto in modalità Esploratore.",
+    pl: "Ta ścieżka nauki jest ukryta w trybie Odkrywcy.",
+    tr: "Bu öğrenme yolu Kaşif Modu’nda gizli.",
+    uk: "Цей навчальний шлях приховано в режимі відкривача.",
+    ur: "یہ سیکھنے کا راستہ ایکسپلورر موڈ میں چھپا ہوا ہے۔",
+    ar: "مسار التعلّم هذا مخفي في وضع الاستكشاف."
+  },
+  "Lernpfad teilen": {
+    fr: "Partager le parcours",
+    es: "Compartir ruta de aprendizaje",
+    it: "Condividi percorso",
+    pl: "Udostępnij ścieżkę nauki",
+    tr: "Öğrenme yolunu paylaş",
+    uk: "Поділитися навчальним шляхом",
+    ur: "سیکھنے کا راستہ شیئر کرو",
+    ar: "شارك مسار التعلّم"
+  },
+  "Teile den Link oder QR-Code zum Lernpfad oder zur Etappe, ganz ohne Konto oder Server.": {
+    fr: "Partage le lien ou le QR code du parcours ou de l’étape, sans compte ni serveur.",
+    es: "Comparte el enlace o el código QR de la ruta o etapa, sin cuenta ni servidor.",
+    it: "Condividi il link o il codice QR del percorso o della tappa, senza account né server.",
+    pl: "Udostępnij link lub kod QR do ścieżki nauki albo etapu, bez konta i serwera.",
+    tr: "Öğrenme yolunun veya aşamanın bağlantısını ya da QR kodunu paylaş; hesap veya sunucu gerekmez.",
+    uk: "Поділися посиланням або QR-кодом навчального шляху чи етапу без облікового запису й сервера.",
+    ur: "سیکھنے کے راستے یا مرحلے کا لنک یا QR کوڈ شیئر کرو، کسی اکاؤنٹ یا سرور کے بغیر۔",
+    ar: "شارك رابط مسار التعلّم أو المرحلة أو رمز QR الخاص بهما، من دون حساب أو خادم."
+  },
+  "QR-Code für den Lernpfad": {
+    fr: "QR code du parcours",
+    es: "Código QR de la ruta de aprendizaje",
+    it: "Codice QR del percorso",
+    pl: "Kod QR ścieżki nauki",
+    tr: "Öğrenme yolu QR kodu",
+    uk: "QR-код навчального шляху",
+    ur: "سیکھنے کے راستے کا QR کوڈ",
+    ar: "رمز QR لمسار التعلّم"
+  },
+  "Lernpfad-Link kopiert": {
+    fr: "Lien du parcours copié",
+    es: "Enlace de la ruta copiado",
+    it: "Link del percorso copiato",
+    pl: "Skopiowano link do ścieżki nauki",
+    tr: "Öğrenme yolu bağlantısı kopyalandı",
+    uk: "Посилання на навчальний шлях скопійовано",
+    ur: "سیکھنے کے راستے کا لنک کاپی ہو گیا",
+    ar: "نُسخ رابط مسار التعلّم"
+  },
+  "Lauscher Lernpfad": {
+    fr: "Parcours Lauscher",
+    es: "Ruta de aprendizaje de Lauscher",
+    it: "Percorso Lauscher",
+    pl: "Ścieżka nauki Lauscher",
+    tr: "Lauscher öğrenme yolu",
+    uk: "Навчальний шлях Lauscher",
+    ur: "Lauscher سیکھنے کا راستہ",
+    ar: "مسار تعلّم Lauscher"
+  },
+  "Geteilte Etappe": {
+    fr: "Étape partagée",
+    es: "Etapa compartida",
+    it: "Tappa condivisa",
+    pl: "Udostępniony etap",
+    tr: "Paylaşılan aşama",
+    uk: "Поширений етап",
+    ur: "شیئر کیا گیا مرحلہ",
+    ar: "مرحلة مشتركة"
+  },
+  "Geteilter Lernpfad": {
+    fr: "Parcours partagé",
+    es: "Ruta de aprendizaje compartida",
+    it: "Percorso condiviso",
+    pl: "Udostępniona ścieżka nauki",
+    tr: "Paylaşılan öğrenme yolu",
+    uk: "Поширений навчальний шлях",
+    ur: "شیئر کیا گیا سیکھنے کا راستہ",
+    ar: "مسار تعلّم مشترك"
+  },
+  "Etappe öffnen": {
+    fr: "Ouvrir l’étape",
+    es: "Abrir etapa",
+    it: "Apri tappa",
+    pl: "Otwórz etap",
+    tr: "Aşamayı aç",
+    uk: "Відкрити етап",
+    ur: "مرحلہ کھولو",
+    ar: "افتح المرحلة"
+  },
+  "Pfad öffnen": {
+    fr: "Ouvrir le parcours",
+    es: "Abrir ruta",
+    it: "Apri percorso",
+    pl: "Otwórz ścieżkę",
+    tr: "Yolu aç",
+    uk: "Відкрити шлях",
+    ur: "راستہ کھولو",
+    ar: "افتح المسار"
+  },
+  "Pfad aktivieren & öffnen": {
+    fr: "Activer et ouvrir le parcours",
+    es: "Activar y abrir ruta",
+    it: "Attiva e apri percorso",
+    pl: "Aktywuj i otwórz ścieżkę",
+    tr: "Yolu etkinleştir ve aç",
+    uk: "Активувати й відкрити шлях",
+    ur: "راستہ فعال کرو اور کھولو",
+    ar: "فعّل المسار وافتحه"
+  },
+  "▶ Loslegen": {
+    fr: "▶ Commencer",
+    es: "▶ Empezar",
+    it: "▶ Inizia",
+    pl: "▶ Zacznij",
+    tr: "▶ Başla",
+    uk: "▶ Почати",
+    ur: "▶ شروع کرو",
+    ar: "▶ ابدأ"
+  },
+  "Nur ansehen": {
+    fr: "Voir seulement",
+    es: "Solo ver",
+    it: "Visualizza soltanto",
+    pl: "Tylko podgląd",
+    tr: "Yalnızca görüntüle",
+    uk: "Лише переглянути",
+    ur: "صرف دیکھو",
+    ar: "عرض فقط"
   }
 });

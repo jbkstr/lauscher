@@ -14824,5 +14824,135 @@ registerColocatedPhrases({
     uk: "Обидва звуки разом — який це інтервал?",
     ur: "دونوں سُر ایک ساتھ — یہ کون سا وقفہ ہے؟",
     ar: "النغمتان معًا — ما هذه الفاصلة؟"
+  },
+  "Kombi-Prüfung · Grundstufe": {
+    fr: "Examen combiné · Niveau de base",
+    es: "Examen combinado · Nivel básico",
+    it: "Esame combinato · Livello base",
+    pl: "Egzamin łączony · Poziom podstawowy",
+    tr: "Karma sınav · Temel seviye",
+    uk: "Комбінований іспит · Базовий рівень",
+    ur: "مشترکہ امتحان · بنیادی سطح",
+    ar: "اختبار مركّب · المستوى الأساسي"
+  },
+  "Takt, Intervalle bis zur Quinte, Noten und Dreiklänge.": {
+    fr: "Mesure, intervalles jusqu’à la quinte, notes et accords de trois sons.",
+    es: "Compás, intervalos hasta la quinta, notas y tríadas.",
+    it: "Metro, intervalli fino alla quinta, note e triadi.",
+    pl: "Metrum, interwały do kwinty, nuty i trójdźwięki.",
+    tr: "Ölçü, beşliye kadar aralıklar, notalar ve üç sesli akorlar.",
+    uk: "Метр, інтервали до квінти, ноти й тризвуки.",
+    ur: "میزان، پانچویں تک انٹرولز، نوٹس اور ٹرائڈز۔",
+    ar: "الميزان، الفواصل حتى الخامسة، النغمات والتآلفات الثلاثية."
+  },
+  "Kombi-Prüfung · Aufbaustufe": {
+    fr: "Examen combiné · Niveau intermédiaire",
+    es: "Examen combinado · Nivel intermedio",
+    it: "Esame combinato · Livello intermedio",
+    pl: "Egzamin łączony · Poziom średniozaawansowany",
+    tr: "Karma sınav · Orta seviye",
+    uk: "Комбінований іспит · Середній рівень",
+    ur: "مشترکہ امتحان · درمیانی سطح",
+    ar: "اختبار مركّب · المستوى المتوسط"
+  },
+  "Vier Taktarten, Intervalle bis zur Oktave, Melodien und Tonarten.": {
+    fr: "Quatre types de mesures, intervalles jusqu’à l’octave, mélodies et tonalités.",
+    es: "Cuatro tipos de compás, intervalos hasta la octava, melodías y tonalidades.",
+    it: "Quattro tipi di metro, intervalli fino all’ottava, melodie e tonalità.",
+    pl: "Cztery rodzaje metrum, interwały do oktawy, melodie i tonacje.",
+    tr: "Dört ölçü türü, oktava kadar aralıklar, melodiler ve tonaliteler.",
+    uk: "Чотири розміри, інтервали до октави, мелодії й тональності.",
+    ur: "چار میزان، آکٹیو تک انٹرولز، دھنیں اور کیز۔",
+    ar: "أربعة موازين، الفواصل حتى الأوكتاف، الألحان والمقامات."
+  },
+  "Kombi-Prüfung · Oberstufe": {
+    fr: "Examen combiné · Niveau avancé",
+    es: "Examen combinado · Nivel avanzado",
+    it: "Esame combinato · Livello avanzato",
+    pl: "Egzamin łączony · Poziom zaawansowany",
+    tr: "Karma sınav · İleri seviye",
+    uk: "Комбінований іспит · Просунутий рівень",
+    ur: "مشترکہ امتحان · اعلیٰ سطح",
+    ar: "اختبار مركّب · المستوى المتقدم"
+  },
+  "Tritonus, Umkehrungen, Septakkorde und Melodiediktat.": {
+    fr: "Triton, renversements, accords de septième et dictée mélodique.",
+    es: "Tritono, inversiones, acordes de séptima y dictado melódico.",
+    it: "Tritono, rivolti, accordi di settima e dettato melodico.",
+    pl: "Tryton, przewroty, akordy septymowe i dyktando melodyczne.",
+    tr: "Triton, çevrimler, yedili akorlar ve melodi diktesi.",
+    uk: "Тритон, обернення, септакорди й мелодичний диктант.",
+    ur: "ٹرائی ٹون، انورژنز، سیونتھ کارڈز اور دھن کا املا۔",
+    ar: "التريتون، الانقلابات، تآلفات السابعة والإملاء اللحني."
+  },
+  "Kombi-Prüfung · Leistungsfach": {
+    fr: "Examen combiné · Spécialité musique",
+    es: "Examen combinado · Especialidad de música",
+    it: "Esame combinato · Musica avanzata a scuola",
+    pl: "Egzamin łączony · Muzyka rozszerzona",
+    tr: "Karma sınav · İleri düzey okul müziği",
+    uk: "Комбінований іспит · Поглиблена музична освіта",
+    ur: "مشترکہ امتحان · اعلیٰ اسکولی موسیقی",
+    ar: "اختبار مركّب · الموسيقى المدرسية المتقدمة"
+  },
+  "Hördiktate, Akkordtypen, Kadenzen und Schlussarten.": {
+    fr: "Dictées musicales, types d’accords, cadences et types de conclusions.",
+    es: "Dictados auditivos, tipos de acorde, cadencias y tipos de cierre.",
+    it: "Dettati musicali, tipi di accordo, cadenze e tipi di conclusione.",
+    pl: "Dyktanda słuchowe, rodzaje akordów, kadencje i rodzaje zakończeń.",
+    tr: "İşitme dikteleri, akor türleri, kadanslar ve bitiş türleri.",
+    uk: "Слухові диктанти, типи акордів, каденції й види закінчень.",
+    ur: "سمعی املا، کارڈز کی اقسام، کیڈینسز اور اختتام کی اقسام۔",
+    ar: "الإملاء السمعي، أنواع التآلفات، القفلات وأنواع النهايات."
+  },
+  "Kombi-Prüfung · Hochschulgrundlagen": {
+    fr: "Examen combiné · Préparation aux études supérieures",
+    es: "Examen combinado · Fundamentos universitarios",
+    it: "Esame combinato · Fondamenti universitari",
+    pl: "Egzamin łączony · Podstawy studiów muzycznych",
+    tr: "Karma sınav · Üniversiteye hazırlık",
+    uk: "Комбінований іспит · Основи для вступу до вишу",
+    ur: "مشترکہ امتحان · کالج کی بنیادی تیاری",
+    ar: "اختبار مركّب · أساسيات الدراسة الجامعية"
+  },
+  "Intervalle, Akkordlagen, Modulationen und Diktate.": {
+    fr: "Intervalles, dispositions d’accords, modulations et dictées.",
+    es: "Intervalos, disposiciones de acordes, modulaciones y dictados.",
+    it: "Intervalli, disposizioni degli accordi, modulazioni e dettati.",
+    pl: "Interwały, układy akordów, modulacje i dyktanda.",
+    tr: "Aralıklar, akor dizilimleri, modülasyonlar ve dikteler.",
+    uk: "Інтервали, розташування акордів, модуляції й диктанти.",
+    ur: "انٹرولز، کارڈز کی ترتیب، ماڈیولیشنز اور املا۔",
+    ar: "الفواصل، توزيعات التآلفات، التحويلات المقامية والإملاء."
+  },
+  "Kombi-Prüfungen": {
+    fr: "Examens combinés",
+    es: "Exámenes combinados",
+    it: "Esami combinati",
+    pl: "Egzaminy łączone",
+    tr: "Karma sınavlar",
+    uk: "Комбіновані іспити",
+    ur: "مشترکہ امتحانات",
+    ar: "اختبارات مركّبة"
+  },
+  "Bei einzelnen Diktaten gilt ein eigenes Wiederholungs-Limit (maximal 2× nachhören).": {
+    fr: "Certaines dictées ont leur propre limite de réécoute (2 fois maximum).",
+    es: "Algunos dictados tienen su propio límite de repeticiones (máximo 2).",
+    it: "Alcuni dettati hanno un limite di riascolto specifico (massimo 2 volte).",
+    pl: "Niektóre dyktanda mają własny limit odsłuchów (maksymalnie 2 powtórki).",
+    tr: "Bazı diktelerde ayrı bir tekrar sınırı var (en fazla 2 tekrar).",
+    uk: "Окремі диктанти мають власний ліміт повторів (максимум 2 повторні прослуховування).",
+    ur: "کچھ املا کے سوالات میں دوبارہ سننے کی الگ حد ہے (زیادہ سے زیادہ 2 بار)۔",
+    ar: "لبعض أسئلة الإملاء حد خاص لإعادة الاستماع (مرتان على الأكثر)."
+  },
+  "Je nach Frage": {
+    fr: "Selon la question",
+    es: "Según la pregunta",
+    it: "Dipende dalla domanda",
+    pl: "Zależy od pytania",
+    tr: "Soruya göre",
+    uk: "Залежить від запитання",
+    ur: "سوال کے مطابق",
+    ar: "حسب السؤال"
   }
 });
