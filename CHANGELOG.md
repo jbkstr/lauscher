@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Share learning path stages via link or QR code, with a choice to activate the path or simply view it.
 - Three milestones for completing learning path stages and paths, including progress earned before the update.
 - Daily rounds prioritise compatible exercises from the active learning path, including overdue and weak steps.
 - Five combined exams with mixed question types, individual question settings, review by module and optional final exams in the exam-preparation learning paths.

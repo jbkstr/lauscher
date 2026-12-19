@@ -980,14 +980,23 @@ function openLearningPathsOverview() {
   switchView("paths");
 }
 
-function openLearningPathDetail(pathId) {
+function openLearningPathDetail(pathId, { focusStageIdx } = {}) {
   if (!getLearningPathById(pathId)) return;
   state.learningPathViewId = pathId;
   if (state.currentView === "path-detail") {
     renderLearningPathDetailView();
-    return;
+  } else {
+    switchView("path-detail");
   }
-  switchView("path-detail");
+  if (Number.isInteger(focusStageIdx)) {
+    const stage = document.querySelector(`#pathDetailContent [data-lp-stage="${focusStageIdx}"]`);
+    if (stage) {
+      stage.classList.add("is-shared");
+      stage.querySelector("h3")?.focus({ preventScroll: true });
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      stage.scrollIntoView({ block: "start", behavior: reducedMotion ? "instant" : "smooth" });
+    }
+  }
 }
 
 function renderLearningPathsView() {
@@ -1109,8 +1118,16 @@ function renderLearningPathDetailView() {
     if (!rows) return "";
     const isCurrent = !progress.complete && stageIdx === progress.stageIdx;
     return `
-      <div class="subpage-section lp-stage${isCurrent ? " is-current" : ""}">
-        <h3 class="subpage-section-title">${escapeHtml(tf("Etappe {n} · {title}", "Stage {n} · {title}", { n: stageIdx + 1, title: stage.title() }))}</h3>
+      <div class="subpage-section lp-stage${isCurrent ? " is-current" : ""}" data-lp-stage="${stageIdx}">
+        <div class="subpage-section-head-row lp-stage-heading">
+          <h3 class="subpage-section-title" tabindex="-1">${escapeHtml(tf("Etappe {n} · {title}", "Stage {n} · {title}", { n: stageIdx + 1, title: stage.title() }))}</h3>
+          <button type="button" class="icon-btn lp-share-btn" data-lp-share="${stageIdx + 1}" aria-label="${escapeHtml(tf("Etappe teilen: {title}", "Share stage: {title}", { title: stage.title() }))}">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>
+              <path d="M14 14h3v3h-3zM19 14h2v2M14 19h2v2M19 19h2v2"/>
+            </svg>
+          </button>
+        </div>
         <div class="subpage-nodes-grid">${rows}</div>
       </div>`;
   }).join("");
@@ -1163,6 +1180,9 @@ function renderLearningPathDetailView() {
   finishLearningPathRows(container);
   container.querySelector("[data-lp-continue]")?.addEventListener("click", (e) => {
     continueLearningPath(e.currentTarget.dataset.lpContinue);
+  });
+  container.querySelectorAll("[data-lp-share]").forEach(btn => {
+    btn.addEventListener("click", () => openHomeworkShareForLearningPath(path.id, Number(btn.dataset.lpShare)));
   });
   container.querySelectorAll("[data-lp-step]").forEach(btn => {
     btn.addEventListener("click", () => launchLearningPathStep(path.id, btn.dataset.lpStep));

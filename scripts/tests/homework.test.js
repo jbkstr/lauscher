@@ -110,6 +110,77 @@ module.exports = (t) => {
 
   t.suite("homework");
 
+  t.test("Lernpfad-Links: Rundlauf, QR und ungültige Etappen", { tier: "standard" }, () => {
+    const paths = getLex("LEARNING_PATHS");
+    assert.strictEqual(paths.length, 8);
+    for (const path of paths) {
+      for (const stage of [undefined, 1, path.stages.length]) {
+        const payload = { kind: "path", path: path.id, stage, title: "Etappe 🎵 & Übung" };
+        const clean = plain(sb.sanitizeHomeworkPayload(payload));
+        const hash = sb.encodeHomeworkHash(payload);
+        assert.deepStrictEqual(plain(sb.parseHomeworkHash(hash)), clean);
+        assert.deepStrictEqual(plain(sb.parseHomeworkHash("#hw=" + encodeURIComponent(hash.slice(4)))), clean);
+        const url = sb.buildHomeworkShareUrl(payload);
+        assert.ok(Buffer.byteLength(url, "utf8") <= 213);
+        assert.ok(sb.renderQrCodeSvg(url).startsWith("<svg"));
+        assert.ok(sb.formatHomeworkSummaryChips(clean).length > 0);
+      }
+      assert.equal(sb.sanitizeHomeworkPayload({ kind: "path", path: path.id, stage: 0 }).stage, 1);
+      assert.equal(sb.sanitizeHomeworkPayload({ kind: "path", path: path.id, stage: 999 }).stage, path.stages.length);
+      for (const stage of [null, "", "2x", 1.5, Infinity, true]) {
+        assert.equal(sb.sanitizeHomeworkPayload({ kind: "path", path: path.id, stage }), null);
+      }
+    }
+    const sample = { kind: "path", path: paths[0].id, title: "a".repeat(31) + "🎵" };
+    assert.equal(sb.sanitizeHomeworkPayload(sample).title, "a".repeat(31));
+    assert.equal(sb.parseHomeworkHash("#hw=path=unknown&stage=1"), null);
+  });
+
+  t.test("Lernpfad-Start: ansehen, aktivieren, Explorer-Sperre und Dialogwechsel", { tier: "standard" }, (ctx) => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    const paths = getLex("LEARNING_PATHS");
+    let opened;
+    sb.setModalVisibility = () => {};
+    sb.pushAppHistory = () => {};
+    sb.clearHomeworkUrlHash = () => {};
+    sb.refreshLearningPathSurfaces = () => {};
+    sb.openLearningPathDetail = (id, opts) => { opened = [id, opts.focusStageIdx]; };
+    sb.showUndoToast = () => {};
+    sb.showAppToast = () => {};
+    state.settings.explorerMode = false;
+    sb.chooseLearningPath(paths[0].id);
+    const hw = { kind: "path", path: paths[1].id, stage: 2 };
+    sb.openHomeworkStartModal(hw);
+    const save = dom.el("homeworkStartSaveMixBtn");
+    const launch = dom.el("homeworkStartLaunchBtn");
+    assert.ok(!save.classList.contains("hidden"));
+    assert.ok(sb.applyHomeworkConfigAndLaunch(hw, { activatePath: false }));
+    assert.equal(state.profile.learningPath.activeId, paths[0].id);
+    assert.deepStrictEqual(opened, [paths[1].id, 1]);
+    assert.ok(sb.applyHomeworkConfigAndLaunch(hw));
+    assert.equal(state.profile.learningPath.activeId, paths[1].id);
+    sb.openHomeworkStartModal(hw);
+    assert.ok(save.classList.contains("hidden"));
+    state.settings.explorerMode = true;
+    const blocked = paths.find(path => !sb.isLearningPathAvailable(path));
+    assert.ok(blocked);
+    const blockedHw = { kind: "path", path: blocked.id };
+    sb.openHomeworkStartModal(blockedHw);
+    assert.ok(launch.disabled && save.classList.contains("hidden"));
+    assert.equal(sb.applyHomeworkConfigAndLaunch(blockedHw), false);
+    assert.equal(sb.applyHomeworkConfigAndLaunch(blockedHw, { activatePath: false }), false);
+    assert.equal(state.profile.learningPath.activeId, paths[1].id);
+    state.settings.explorerMode = false;
+    sb.openHomeworkStartModal({ mode: "interval-melodic", level: 1 });
+    assert.ok(!launch.disabled && !save.classList.contains("hidden"));
+    assert.ok(!save.disabled);
+    sb.syncHomeworkShareSaveButton(hw);
+    assert.ok(dom.el("homeworkShareSaveBtn").classList.contains("hidden"));
+    sb.syncHomeworkShareSaveButton({ mode: "interval-melodic", level: 1 });
+    assert.ok(!dom.el("homeworkShareSaveBtn").classList.contains("hidden"));
+  });
+
   t.test("Rundlauf-Matrix: jeder Modus × jede Stufe × zufällige Optionen → encode/parse verlustfrei, Start identisch", { tier: "standard" }, (ctx) => {
     const state = ctx.resetAppState();
     ctx.dom();

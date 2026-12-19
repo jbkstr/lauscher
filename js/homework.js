@@ -434,8 +434,29 @@ function homeworkModeSupportsBpm(mode) {
   return doesExerciseModeSupportBpm(mode);
 }
 
+function isHomeworkPathPayload(hw) {
+  return hw?.kind === "path";
+}
+
+function sanitizeHomeworkTitle(raw) {
+  return String(raw.title || "").trim().slice(0, 32).replace(/[\uD800-\uDBFF]$/, "").trim();
+}
+
 function sanitizeHomeworkPayload(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  if (isHomeworkPathPayload(raw)) {
+    const path = getLearningPathById(raw.path);
+    if (!path) return null;
+    const out = { kind: "path", path: path.id };
+    if (raw.stage !== undefined) {
+      const stage = typeof raw.stage === "string" && /^-?\d+$/.test(raw.stage) ? Number(raw.stage) : raw.stage;
+      if (!Number.isSafeInteger(stage)) return null;
+      out.stage = Math.max(1, Math.min(path.stages.length, stage));
+    }
+    const title = sanitizeHomeworkTitle(raw);
+    if (title) out.title = title;
+    return out;
+  }
   const validModes = getPracticeValidModes();
   const mode = typeof raw.mode === "string" && validModes.includes(raw.mode) ? raw.mode : null;
   if (!mode) return null;
@@ -456,7 +477,7 @@ function sanitizeHomeworkPayload(raw) {
 
   // Auf 32 UTF-16-Einheiten kürzen, ohne ein Emoji zu halbieren (Mix-Titel dürfen 36 lang sein; ein halbes
   // Ersatzzeichen-Paar würde im geteilten Link zu „�“)
-  const title = String(raw.title || "").trim().slice(0, 32).replace(/[\uD800-\uDBFF]$/, "").trim();
+  const title = sanitizeHomeworkTitle(raw);
   if (title) out.title = title;
 
   const bpm = parseInt(raw.bpm, 10);
@@ -630,6 +651,12 @@ function encodeHomeworkHash(payload) {
   const clean = sanitizeHomeworkPayload(payload);
   if (!clean) return "";
   const params = new URLSearchParams();
+  if (isHomeworkPathPayload(clean)) {
+    params.set("path", clean.path);
+    if (clean.stage !== undefined) params.set("stage", String(clean.stage));
+    if (clean.title) params.set("t", clean.title);
+    return `#hw=${params.toString()}`;
+  }
   params.set("m", clean.mode);
   if (clean.mode !== "interval-custom") {
     params.set("l", String(clean.level));
@@ -700,6 +727,13 @@ function parseHomeworkHash(hashStr) {
     return null;
   }
 
+  if (params.has("path")) {
+    return sanitizeHomeworkPayload({
+      kind: "path", path: params.get("path"),
+      stage: params.has("stage") ? params.get("stage") : undefined,
+      title: params.get("t")
+    });
+  }
   const mode = params.get("m") || "";
   const icpRaw = params.get("icp");
   const candidate = {
@@ -792,8 +826,20 @@ function getHomeworkLevelDisplay(hw) {
   return tf("Stufe {n}", "Level {n}", { n: hw.level });
 }
 
+function getHomeworkSummaryTitle(hw) {
+  return isHomeworkPathPayload(hw) ? getLearningPathById(hw.path).title() : getHomeworkModeDisplayName(hw.mode);
+}
+
 function formatHomeworkSummaryChips(hw) {
   if (!hw) return [];
+  if (isHomeworkPathPayload(hw)) {
+    const path = getLearningPathById(hw.path);
+    const stage = hw.stage === undefined ? null : path.stages[hw.stage - 1];
+    const chips = stage ? [tf("Etappe {n} · {title}", "Stage {n} · {title}", { n: hw.stage, title: stage.title() })] : [];
+    const count = stage ? stage.steps.length : getLearningPathSteps(path).length;
+    chips.push(tf("{n} Schritte", "{n} steps", { n: count }));
+    return chips;
+  }
   const chips = [];
   const lvlText = getHomeworkLevelDisplay(hw);
   if (lvlText) chips.push(lvlText);
@@ -872,19 +918,29 @@ function getHomeworkPitchClassName(pcStr) {
 // gleiche Prüfung wie bei gemerkten Übungen, Mixen und Lernpfaden (isStepAllowedInExplorer, js/practice-mix.js).
 function isHomeworkAllowedInExplorer(clean) {
   if (!clean) return false;
+  if (isHomeworkPathPayload(clean)) return isLearningPathAvailable(getLearningPathById(clean.path));
   return typeof isStepAllowedInExplorer === "function" ? isStepAllowedInExplorer(clean) : true;
 }
 
-function getHomeworkExplorerBlockedText() {
+function getHomeworkExplorerBlockedText(hw) {
+  if (isHomeworkPathPayload(hw)) return tr("Dieser Lernpfad ist im Entdecker-Modus ausgeblendet.", "This learning path is hidden in Explorer Mode.");
   return tr("Diese Übung ist im Entdecker-Modus ausgeblendet.", "This exercise is hidden in Explorer Mode.");
 }
 
-function applyHomeworkConfigAndLaunch(hw) {
+function applyHomeworkConfigAndLaunch(hw, { activatePath = true } = {}) {
   const clean = sanitizeHomeworkPayload(hw);
   if (!clean) return false;
   if (!isHomeworkAllowedInExplorer(clean)) {
-    if (typeof showAppToast === "function") showAppToast(getHomeworkExplorerBlockedText(), "error");
+    if (typeof showAppToast === "function") showAppToast(getHomeworkExplorerBlockedText(clean), "error");
     return false;
+  }
+
+  if (isHomeworkPathPayload(clean)) {
+    clearHomeworkUrlHash();
+    setModalVisibility(null);
+    if (activatePath) chooseLearningPath(clean.path);
+    openLearningPathDetail(clean.path, { focusStageIdx: clean.stage === undefined ? undefined : clean.stage - 1 });
+    return true;
   }
 
   if (typeof state.exam !== "undefined" && state.exam?.active && typeof cleanupActiveExamState === "function") {
@@ -970,7 +1026,7 @@ function applyHomeworkConfigAndLaunch(hw) {
 
 function saveHomeworkAsProfileMix(hw) {
   const clean = sanitizeHomeworkPayload(hw);
-  if (!clean) return null;
+  if (!clean || isHomeworkPathPayload(clean)) return null;
   if (typeof saveExerciseToProfile === "function") {
     const res = saveExerciseToProfile(clean, { title: clean.title || "" });
     return res?.entry || null;
@@ -1102,7 +1158,9 @@ function syncHomeworkShareSaveButton(hw) {
   const btn = document.getElementById("homeworkShareSaveBtn");
   const labelEl = document.getElementById("homeworkShareSaveBtnLabel");
   if (!btn) return;
-  const alreadySaved = Boolean(hw && typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(hw));
+  const isPath = isHomeworkPathPayload(hw);
+  btn.classList.toggle("hidden", isPath);
+  const alreadySaved = Boolean(!isPath && hw && typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(hw));
   btn.disabled = alreadySaved;
   btn.classList.toggle("is-saved", alreadySaved);
   const text = alreadySaved
@@ -1119,6 +1177,15 @@ function openHomeworkShareModal(payload = null) {
   syncHomeworkRoleCopy();
   setHomeworkShareInfoExpanded(false);
   syncHomeworkShareSaveButton(hw);
+  const isPath = isHomeworkPathPayload(hw);
+  const saveIntro = document.getElementById("homeworkShareSaveIntro");
+  if (saveIntro) saveIntro.classList.toggle("hidden", isPath);
+  if (isPath) {
+    const heading = document.getElementById("homeworkShareTitle");
+    const intro = document.getElementById("homeworkShareIntro");
+    if (heading) heading.textContent = tr("Lernpfad teilen", "Share learning path");
+    if (intro) intro.textContent = tr("Teile den Link oder QR-Code zum Lernpfad oder zur Etappe, ganz ohne Konto oder Server.", "Share the link or QR code for the learning path or stage, without an account or server.");
+  }
 
   const url = buildHomeworkShareUrl(hw);
   const titleEl = document.getElementById("homeworkShareSummaryTitle");
@@ -1128,7 +1195,7 @@ function openHomeworkShareModal(payload = null) {
   const shareBtn = document.getElementById("homeworkShareNativeBtn");
 
   if (titleEl) {
-    const modeLabel = getHomeworkModeDisplayName(hw.mode);
+    const modeLabel = getHomeworkSummaryTitle(hw);
     titleEl.textContent = hw.title ? `${hw.title} — ${modeLabel}` : modeLabel;
   }
   if (chipsEl) {
@@ -1137,7 +1204,7 @@ function openHomeworkShareModal(payload = null) {
   }
   if (qrWrap) {
     const qrSvg = renderQrCodeSvg(url, {
-      ariaLabel: isTeacherShareRole()
+      ariaLabel: isPath ? tr("QR-Code für den Lernpfad", "QR code for the learning path") : isTeacherShareRole()
         ? tr("QR-Code für diese Hausaufgabe", "QR code for this homework")
         : tr("QR-Code für diese Übung", "QR code for this exercise")
     });
@@ -1156,6 +1223,10 @@ function openHomeworkShareModal(payload = null) {
 
   setModalVisibility("homeworkShare");
   pushAppHistory("homeworkShare");
+}
+
+function openHomeworkShareForLearningPath(pathId, stageNumber) {
+  openHomeworkShareModal({ kind: "path", path: pathId, stage: stageNumber });
 }
 
 function openHomeworkShareForMix(mixId) {
@@ -1178,7 +1249,7 @@ async function copyHomeworkShareLink() {
   if (!url) return;
   const copied = typeof copyTextToClipboard === "function" ? await copyTextToClipboard(url) : false;
   if (copied) {
-    const toastMsg = isTeacherShareRole()
+    const toastMsg = isHomeworkPathPayload(_activeHomeworkShareData) ? tr("Lernpfad-Link kopiert", "Learning path link copied") : isTeacherShareRole()
       ? tr("Hausaufgaben-Link kopiert", "Homework link copied")
       : tr("Übungs-Link kopiert", "Exercise link copied");
     showAppToast(`✓ ${toastMsg}`, "success");
@@ -1192,12 +1263,13 @@ async function copyHomeworkShareLink() {
 async function triggerHomeworkNativeShare() {
   if (!_activeHomeworkShareData) return;
   const url = buildHomeworkShareUrl(_activeHomeworkShareData);
-  const modeLabel = getHomeworkModeDisplayName(_activeHomeworkShareData.mode);
-  const levelLabel = getHomeworkLevelDisplay(_activeHomeworkShareData);
-  const title = isTeacherShareRole()
+  const hw = _activeHomeworkShareData;
+  const isPath = isHomeworkPathPayload(hw);
+  const modeLabel = getHomeworkSummaryTitle(hw);
+  const title = isPath ? tr("Lauscher Lernpfad", "Lauscher Learning Path") : isTeacherShareRole()
     ? tr("Lauscher Hausaufgabe", "Lauscher Homework")
     : tr("Lauscher Übung", "Lauscher Exercise");
-  const text = `${modeLabel} (${levelLabel})`;
+  const text = isPath ? [hw.title, modeLabel, ...formatHomeworkSummaryChips(hw)].filter(Boolean).join(" · ") : `${modeLabel} (${getHomeworkLevelDisplay(hw)})`;
 
   const sharePlugin = typeof getCapacitorNativePlugin === "function" ? getCapacitorNativePlugin("Share") : null;
   try {
@@ -1229,12 +1301,18 @@ function openHomeworkStartModal(hw) {
   const launchBtn = document.getElementById("homeworkStartLaunchBtn");
   const explorerHintEl = document.getElementById("homeworkStartExplorerHint");
   const allowed = isHomeworkAllowedInExplorer(clean);
+  const isPath = isHomeworkPathPayload(clean);
+  const active = isPath && state.profile?.learningPath?.activeId === clean.path;
+  if (isPath) {
+    const heading = document.getElementById("homeworkStartHeading");
+    if (heading) heading.textContent = clean.stage ? tr("Geteilte Etappe", "Shared stage") : tr("Geteilter Lernpfad", "Shared learning path");
+  }
 
   if (mascotEl && typeof getMascotSVG === "function") {
     mascotEl.innerHTML = getMascotSVG("happy", { slot: "homework" });
   }
   if (titleEl) {
-    titleEl.textContent = getHomeworkModeDisplayName(clean.mode);
+    titleEl.textContent = getHomeworkSummaryTitle(clean);
   }
   if (customTitleEl) {
     customTitleEl.textContent = clean.title || "";
@@ -1246,16 +1324,21 @@ function openHomeworkStartModal(hw) {
   }
   // Im Entdecker-Modus gesperrte Hausaufgabe: Start aus, Hinweis an (Merken bleibt möglich – die gemerkte Übung
   // erscheint erst wieder, wenn sie freigegeben ist)
-  if (launchBtn) launchBtn.disabled = !allowed;
+  if (launchBtn) {
+    launchBtn.disabled = !allowed;
+    launchBtn.textContent = isPath
+      ? (active ? (clean.stage ? tr("Etappe öffnen", "Open stage") : tr("Pfad öffnen", "Open path")) : tr("Pfad aktivieren & öffnen", "Activate & open path"))
+      : ((typeof getStaticI18nText === "function" ? getStaticI18nText("homework.startLaunchBtn") : "") || tr("▶ Loslegen", "▶ Get started"));
+  }
   if (explorerHintEl) {
-    explorerHintEl.textContent = allowed ? "" : getHomeworkExplorerBlockedText();
+    explorerHintEl.textContent = allowed ? "" : getHomeworkExplorerBlockedText(clean);
     explorerHintEl.classList.toggle("hidden", allowed);
   }
   if (saveMixBtn) {
-    const alreadySaved = typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(clean);
-    saveMixBtn.classList.remove("hidden");
+    const alreadySaved = !isPath && typeof isExerciseAlreadySaved === "function" && isExerciseAlreadySaved(clean);
+    saveMixBtn.classList.toggle("hidden", isPath && (active || !allowed));
     saveMixBtn.disabled = alreadySaved;
-    saveMixBtn.textContent = alreadySaved
+    saveMixBtn.textContent = isPath ? tr("Nur ansehen", "View only") : alreadySaved
       ? `✓ ${tr("Bereits gemerkt", "Already saved")}`
       : ((typeof getStaticI18nText === "function" ? getStaticI18nText("homework.saveExerciseBtn") : "") || tr("Übung merken", "Save exercise"));
   }
@@ -1302,7 +1385,7 @@ function initHomeworkControls() {
     setHomeworkShareInfoExpanded(!isCurrentlyOpen);
   });
   document.getElementById("homeworkShareSaveBtn")?.addEventListener("click", () => {
-    if (!_activeHomeworkShareData || typeof saveExerciseToProfile !== "function") return;
+    if (!_activeHomeworkShareData || isHomeworkPathPayload(_activeHomeworkShareData) || typeof saveExerciseToProfile !== "function") return;
     const { entry, alreadyExists } = saveExerciseToProfile(_activeHomeworkShareData, {
       title: _activeHomeworkShareData.title || ""
     });
@@ -1345,7 +1428,7 @@ function initHomeworkControls() {
     closeActiveModal();
   });
   document.getElementById("homeworkStartLaunchBtn")?.addEventListener("click", () => {
-    if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+    if (!isHomeworkPathPayload(_activeHomeworkStartData) && typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
     if (_activeHomeworkStartData) {
       // Gesperrt (Entdecker-Modus): Karte bleibt offen, damit der Hinweis sichtbar bleibt
       if (applyHomeworkConfigAndLaunch(_activeHomeworkStartData)) _activeHomeworkStartData = null;
@@ -1355,6 +1438,10 @@ function initHomeworkControls() {
   });
   document.getElementById("homeworkStartSaveMixBtn")?.addEventListener("click", (e) => {
     if (!_activeHomeworkStartData) return;
+    if (isHomeworkPathPayload(_activeHomeworkStartData)) {
+      if (applyHomeworkConfigAndLaunch(_activeHomeworkStartData, { activatePath: false })) _activeHomeworkStartData = null;
+      return;
+    }
     const saved = saveHomeworkAsProfileMix(_activeHomeworkStartData);
     if (saved) {
       const btn = e.currentTarget;

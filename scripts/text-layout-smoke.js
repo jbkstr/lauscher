@@ -396,6 +396,9 @@
     if (B.learningPaths.length) {
       view("paths", "paths", () => w.openLearningPathsOverview());
       B.learningPaths.forEach((id) => view(`path-detail:${id}`, "paths", () => w.openLearningPathDetail(id)));
+      const pathHomework = { kind: "path", path: B.learningPaths[B.learningPaths.length - 1], stage: 1 };
+      modal("homework-share:path", "paths", "homeworkShareBackdrop", () => w.openHomeworkShareModal(pathHomework));
+      modal("homework-start:path", "paths", "homeworkStartBackdrop", () => w.openHomeworkStartModal(pathHomework));
       const withActive = (id, group, fn) => screens.push({ id, group,
         async open() {
           this._prev = w.setActiveLearningPathId(B.learningPaths[0]);

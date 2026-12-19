@@ -3564,6 +3564,24 @@ button.account-row:focus-visible {
   color: var(--sage-strong);
 }
 
+#viewPathDetail .lp-stage-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+#viewPathDetail .lp-share-btn {
+  flex: 0 0 44px;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+#viewPathDetail .lp-stage.is-shared {
+  outline: 2px solid var(--sage-strong);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
 #viewPathDetail .lp-rule-note,
 #viewPaths .lp-intro {
   margin: 0.15rem 0 0;
