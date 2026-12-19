@@ -2,6 +2,11 @@
 
 All released versions of Lauscher. New sections are created by `python3 scripts/bump-version.py`.
 
+## Unreleased
+
+**Added**
+- Optional interval- and chord-building practice in four exam-preparation learning paths, with separate progress that preserves existing path completions.
+
 ## 0.54.1-beta (Build 73) – 2026-12-18
 
 **Improved**

@@ -224,6 +224,8 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "notation-scales", level: 1 },
           { kind: "practice", mode: "notation-treble", level: 2, options: { notationKeyMode: "easy" } },
           { kind: "practice", mode: "notation-interval-melodic", level: 3 },
+          { kind: "practice", mode: "notation-build-melodic", level: 1, optional: true },
+          { kind: "practice", mode: "notation-build-melodic", level: 2, optional: true },
           { kind: "practice", mode: "notation-chords", level: 1 },
           { kind: "article", id: "art-functional" }
         ])
@@ -284,7 +286,11 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "notation-scales", level: 2 },
           { kind: "practice", mode: "notation-mixed", level: 2 },
           { kind: "practice", mode: "notation-interval-harmonic", level: 4 },
+          { kind: "practice", mode: "notation-build-mixed", level: 3, optional: true },
+          { kind: "practice", mode: "notation-build-mixed", level: 4, optional: true },
           { kind: "practice", mode: "notation-chords", level: 2 },
+          { kind: "practice", mode: "notation-chord-build", level: 1, optional: true },
+          { kind: "practice", mode: "notation-chord-build", level: 2, optional: true },
           { kind: "exam", category: "notation", preset: "notation_l6" }
         ])
       })
@@ -331,7 +337,11 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "notation-scales", level: 3 },
           { kind: "practice", mode: "notation-chords", level: 3 },
           { kind: "practice", mode: "notation-chords", level: 4 },
+          { kind: "practice", mode: "notation-chord-build", level: 3, optional: true },
+          { kind: "practice", mode: "notation-chord-build", level: 4, optional: true },
           { kind: "practice", mode: "notation-interval-mixed", level: 7 },
+          { kind: "practice", mode: "notation-build-mixed", level: 6, optional: true },
+          { kind: "practice", mode: "notation-build-mixed", level: 7, optional: true },
           { kind: "practice", mode: "chord-inversions", level: 2 }
         ])
       }),
@@ -444,7 +454,9 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "notation-tenor", level: 3 },
           { kind: "practice", mode: "notation-interval-mixed", level: 7 },
           { kind: "practice", mode: "notation-interval-mixed", level: 8 },
-          { kind: "practice", mode: "notation-chords", level: 4 }
+          { kind: "practice", mode: "notation-build-mixed", level: 8, optional: true },
+          { kind: "practice", mode: "notation-chords", level: 4 },
+          { kind: "practice", mode: "notation-chord-build", level: 5, optional: true }
         ])
       }),
       Object.freeze({
@@ -639,39 +651,39 @@ function getLearningPathStepStatus(step) {
   return null;
 }
 
-/** Fortschritt eines Pfads: erledigte Schritte, aktuelle Etappe und nächster offener Schritt */
+/** Fortschritt eines Pfads: Pflichtschritte führen durch die Etappen, Vertiefungen zählen separat. */
 function getLearningPathProgress(path) {
-  const entries = getLearningPathSteps(path);
-  let done = 0;
-  let next = null;
-  entries.forEach(entry => {
-    entry.status = getLearningPathStepStatus(entry.step);
-    if (entry.status === "done") done += 1;
-    else if (!next) next = entry;
-  });
+  const entries = getLearningPathSteps(path).filter(({ step }) =>
+    !step.optional || step.kind !== "practice" || isStepAllowedInExplorer(step)
+  );
+  for (const entry of entries) entry.status = getLearningPathStepStatus(entry.step);
+  const required = entries.filter(entry => !entry.step.optional);
+  const optional = entries.filter(entry => entry.step.optional);
+  const done = required.filter(entry => entry.status === "done").length;
+  const total = required.length;
+  const next = required.find(entry => entry.status !== "done") || null;
   const stageCount = path ? path.stages.length : 0;
   return {
     entries,
     done,
-    total: entries.length,
-    complete: entries.length > 0 && done === entries.length,
+    total,
+    optionalDone: optional.filter(entry => entry.status === "done").length,
+    optionalTotal: optional.length,
+    complete: total > 0 && done === total,
     next,
-    stageIdx: next ? next.stageIdx : Math.max(0, stageCount - 1),
+    stageIdx: next ? next.stageIdx : (required[total - 1]?.stageIdx ?? 0),
     stageCount,
-    pct: entries.length ? Math.round((done / entries.length) * 100) : 0
+    pct: total ? Math.round((done / total) * 100) : 0
   };
 }
 
-/** Im Entdecker-Modus nur Pfade, deren Übungen dort alle erlaubt sind */
+/** Im Entdecker-Modus müssen alle Pflichtübungen erlaubt sein. */
 function isLearningPathAvailable(path) {
   if (!path) return false;
   if (typeof isExplorerModeEnabled !== "function" || !isExplorerModeEnabled()) return true;
-  return getLearningPathSteps(path).every(({ step }) => {
-    if (step.kind === "practice") {
-      return typeof isStepAllowedInExplorer === "function" ? isStepAllowedInExplorer(step) : true;
-    }
-    return true;
-  });
+  return getLearningPathSteps(path).every(({ step }) =>
+    step.optional || step.kind !== "practice" || isStepAllowedInExplorer(step)
+  );
 }
 
 function getAvailableLearningPaths() {
@@ -726,6 +738,9 @@ function formatLearningPathStageLine(progress) {
 }
 
 function formatLearningPathStepsLine(progress) {
+  if (progress.optionalTotal > 0) {
+    return tf("{done} von {total} Pflichtschritten", "{done} of {total} required steps", { done: progress.done, total: progress.total });
+  }
   return tf("{done} von {total} Schritten", "{done} of {total} steps", { done: progress.done, total: progress.total });
 }
 
@@ -853,8 +868,9 @@ function getLearningPathHeaderText() {
   const hit = getCurrentLearningPathRunEntry();
   if (!hit) return "";
   const { path, entry } = hit;
-  const stage = path.stages[entry.stageIdx];
-  return `${path.title()} • ${tf("Etappe {n}", "Stage {n}", { n: entry.stageIdx + 1 })} • ${entry.stepIdx + 1}/${stage.steps.length}`;
+  const required = path.stages[entry.stageIdx].steps.filter(step => !step.optional);
+  const position = entry.step.optional ? tr("Optional", "Optional") : `${required.indexOf(entry.step) + 1}/${required.length}`;
+  return `${path.title()} • ${tf("Etappe {n}", "Stage {n}", { n: entry.stageIdx + 1 })} • ${position}`;
 }
 
 function clearLearningPathRun() {
@@ -873,7 +889,7 @@ function noteLearningPathNodeResult(nodeKey, wasMastered, mastered) {
   const pathId = hit.path.id;
   if (typeof refreshLearningPathSurfaces === "function") refreshLearningPathSurfaces();
   if (typeof showAppToast !== "function") return;
-  if (progress.complete) {
+  if (progress.complete && !hit.entry.step.optional) {
     showAppToast(
       tf("Lernpfad „{title}“ geschafft!", "Learning path “{title}” complete!", { title: hit.path.title() }),
       "success",
@@ -881,7 +897,10 @@ function noteLearningPathNodeResult(nodeKey, wasMastered, mastered) {
     );
     return;
   }
-  if (!progress.next) return;
+  if (!progress.next) {
+    showAppToast(tr("Schritt geschafft – sitzt sicher.", "Step done – you’ve got it."), "success");
+    return;
+  }
   showAppToast(tr("Schritt geschafft – sitzt sicher.", "Step done – you’ve got it."), "success", 6500, {
     actionLabel: tr("Weiter", "Next"),
     onAction: () => continueLearningPath(pathId)
@@ -1015,8 +1034,8 @@ function renderLearningPathDetailView() {
   let ctaHtml = "";
   if (progress.complete) {
     ctaHtml = `<p class="lp-done-note">${escapeHtml(tr(
-      "Geschafft! Alle Schritte sitzen. Sichere Stufen kommen zum Auffrischen in der Tagesrunde wieder.",
-      "Done! Every step is in place. Mastered levels come back for a refresher in your daily round."
+      "Geschafft! Alle Pflichtschritte sitzen. Sichere Stufen kommen zum Auffrischen in der Tagesrunde wieder.",
+      "Done! All required steps are mastered. Mastered levels come back for a refresher in your daily round."
     ))}</p>`;
   } else {
     const nextTitle = getLearningPathStepTitle(progress.next.step);
@@ -1051,14 +1070,19 @@ function renderLearningPathDetailView() {
       if (key === nextKey) {
         trail += `<span class="node-next-badge">${nextLabel}</span>`;
       }
+      const title = getLearningPathStepTitle(entry.step);
+      const sub = getLearningPathStepSub(entry.step);
+      const optionalLabel = entry.step.optional ? tr("Optional", "Optional") : "";
+      const ariaLabel = optionalLabel ? [title, sub, optionalLabel, sr].filter(Boolean).join(" · ") : "";
       return `
-        <button type="button" class="subpage-node-btn lp-step-row${entry.status === "done" ? " is-mastered" : ""}${key === nextKey ? " is-next" : ""}" data-lp-step="${escapeHtml(key)}">
+        <button type="button" class="subpage-node-btn lp-step-row${entry.status === "done" ? " is-mastered" : ""}${key === nextKey ? " is-next" : ""}" data-lp-step="${escapeHtml(key)}"${ariaLabel ? ` aria-label="${escapeHtml(ariaLabel)}"` : ""}>
           <span class="node-circle ${tileClass} node-circle-icon" aria-hidden="true">${LEARNING_PATH_ICONS[kind]}</span>
-          <span class="node-title">${escapeHtml(getLearningPathStepTitle(entry.step))}</span>
-          <span class="node-sub">${escapeHtml(getLearningPathStepSub(entry.step))}</span>
+          <span class="node-title">${escapeHtml(title)}</span>
+          <span class="node-sub">${escapeHtml(sub)}${optionalLabel ? ` <span class="lp-optional-badge">${escapeHtml(optionalLabel)}</span>` : ""}</span>
           <span class="lp-row-trail-src">${trail}${sr ? `<span class="visually-hidden">, ${escapeHtml(sr)}</span>` : ""}</span>
         </button>`;
     }).join("");
+    if (!rows) return "";
     const isCurrent = !progress.complete && stageIdx === progress.stageIdx;
     return `
       <div class="subpage-section lp-stage${isCurrent ? " is-current" : ""}">
@@ -1096,6 +1120,10 @@ function renderLearningPathDetailView() {
           <span class="lp-hero-steps">${escapeHtml(formatLearningPathStepsLine(progress))}</span>
         </div>
         ${buildLearningPathProgressBar(progress.pct, formatLearningPathStepsLine(progress))}
+        ${progress.optionalTotal > 0 ? `<p class="lp-optional-summary">${escapeHtml(tf(
+          "{done} von {total} optionalen Schritten", "{done} of {total} optional steps",
+          { done: progress.optionalDone, total: progress.optionalTotal }
+        ))}</p>` : ""}
         ${ctaHtml}
       </div>
     </div>

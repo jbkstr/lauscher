@@ -3533,6 +3533,25 @@ button.account-row:focus-visible {
   box-shadow: none;
 }
 
+#viewPathDetail .lp-step-row {
+  min-height: 44px;
+}
+
+.lp-optional-badge {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-warm);
+  color: var(--raccoon-mid);
+  font-weight: 700;
+}
+
+.lp-optional-summary {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--raccoon-muted);
+}
+
 .lp-done-note {
   margin: 0.15rem 0 0;
   font-size: 0.86rem;

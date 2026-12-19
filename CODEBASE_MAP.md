@@ -77,14 +77,14 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L5289–5583` WERKZEUG: BORDUN & STIMMTON (#viewDrone)
 - `L5584–5711` WERKZEUG: KLAVIATUR (#viewPianoGuide)
 
-## `css/account-categories-hubs.css` (5565 Zeilen)
+## `css/account-categories-hubs.css` (5584 Zeilen)
 
 - `L2–1810` KONTO „CLEAN“ (#viewSpace, Dez. 2026)
 - `L1811–2524` APP-EINSTELLUNGEN „CLEAN“ (#settingsBackdrop)
 - `L2525–3411` ÜBUNGSAUSWAHL „CLEAN“ (#viewCategory, alle 10 Kategorien)
-- `L3412–3563` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
-- `L3564–4465` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
-- `L4466–5565` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
+- `L3412–3582` LERNPFADE (#viewPaths, #viewPathDetail, js/learning-paths.js)
+- `L3583–4484` WISSEN „CLEAN“ (#viewKnowledge, #viewKnowledgeDetail, #viewCategoryHelp)
+- `L4485–5584` WERKZEUGE „CLEAN“ (#viewTools + alle 10 Werkzeug-Unteransichten)
 
 ## `css/exercise-fit-touch.css` (3937 Zeilen)
 
@@ -161,7 +161,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/practice-insights.js`** (1267 Z.): `notePracticeTimeActivity` (L52), `startFocusDrill` (L349), `pickFocusDrillKey` (L373), `noteFocusDrillSolved` (L387), `renderHomeTrickyHint` (L406), `renderPracticeCalendar` (L509), `openPracticeDaySheet` (L623)
 - **`js/daily-round.js`** (907 Z.): `pickDailyRoundPolishTarget` (L162), `pickDailyRoundRefreshTarget` (L203), `pickDailyRoundWarmupTarget` (L215), `pickDailyRoundImpulseTarget` (L253), `buildDailyRoundPlan` (L279), `applyDailyRoundBlockSettings` (L403), `startDailyRound` (L430)
 - **`js/practice-mix.js`** (1118 Z.): `applyFullExerciseConfigToState` (L45), `getExerciseModeLocalizedName` (L126), `saveExerciseToProfile` (L255), `applyPracticeMixStepSettings` (L366), `stopPracticeMixTicker` (L392), `startPracticeMixTicker` (L407), `startPracticeMix` (L502)
-- **`js/learning-paths.js`** (1227 Z.): `stopActiveLearningPath` (L754), `noteLearningPathNodeResult` (L868), `buildLearningPathTile` (L893), `renderWelcomePathChoices` (L902), `buildLearningPathProgressBar` (L932), `openLearningPathsOverview` (L936), `openLearningPathDetail` (L940)
+- **`js/learning-paths.js`** (1255 Z.): `stopActiveLearningPath` (L769), `noteLearningPathNodeResult` (L884), `buildLearningPathTile` (L912), `renderWelcomePathChoices` (L921), `buildLearningPathProgressBar` (L951), `openLearningPathsOverview` (L955), `openLearningPathDetail` (L959)
 - **`js/reminders.js`** (1423 Z.): `applyReminderPersonalGreeting` (L419), `buildReminderRecencyMessages` (L438), `buildReminderProgressMessages` (L592), `buildReminderGeneralMessages` (L706), `pickUnusedReminderMessage` (L735), `buildLocalReminderMessageCandidates` (L749), `buildReminderUpcomingSlots` (L790)
 - **`js/homework.js`** (1379 Z.): `generateQrMatrix` (L282), `renderQrCodeSvg` (L389), `buildHomeworkPayloadFromCurrentExercise` (L568), `buildHomeworkPayloadFromMix` (L606), `buildHomeworkPayloadFromSavedExercise` (L618), `buildHomeworkShareUrl` (L754), `applyHomeworkConfigAndLaunch` (L882)
 - **`js/explorer.js`** (723 Z.): `applyExplorerCategoryNodeFilter` (L180), `syncExplorerModeUI` (L240), `saveExplorerPinHash` (L451), `syncExplorerPinDots` (L469), `openExplorerPinModal` (L489), `closeExplorerPinModalToReturn` (L539), `handleExplorerPinFormSubmit` (L561)

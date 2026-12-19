@@ -57,7 +57,7 @@ module.exports = t => {
     profile.achievements.stats.knowledgeSeen = ["article:art-functional"];
     const additions = ["notation-meter", "notation-key-id", "notation-scales"];
     const pending = [];
-    for (const s of steps(path.id).filter(s => s.kind === "practice")) {
+    for (const s of steps(path.id).filter(s => s.kind === "practice" && !s.optional)) {
       const key = sb.getLearningPathStepKey(s);
       if (additions.includes(s.mode) || s.level === 11 || (s.mode === "rhythm-dictation" && s.level === 5)) pending.push(key);
       else profile.levelStats[key] = [30, 0xFFFFF, 20500, 3, 1, 0, 20507, 0];
@@ -66,6 +66,73 @@ module.exports = t => {
     assert.equal(progress.total - progress.done, 5);
     assert.equal(sb.getLearningPathStepKey(progress.next.step), pending[0]);
     for (const key of pending) profile.levelStats[key] = [30, 0xFFFFF, 20500, 3, 1, 0, 20507, 0];
-    assert.equal(sb.getLearningPathProgress(path).complete, true);
+    const complete = sb.getLearningPathProgress(path);
+    assert.equal(complete.complete, true);
+    assert.equal(complete.pct, 100);
+    assert.equal(complete.next, null);
+    assert.equal(complete.optionalDone, 0);
+    assert.equal(complete.optionalTotal, 2);
+    const optional = steps(path.id).filter(s => s.optional);
+    profile.levelStats[sb.getLearningPathStepKey(optional[0])] = [30, 0xFFFFF, 20500, 3, 1, 0, 20507, 0];
+    const withOptional = sb.getLearningPathProgress(path);
+    assert.equal(withOptional.optionalDone, 1);
+    assert.equal(withOptional.optionalTotal, 2);
+    assert.equal(withOptional.done, complete.done);
+    assert.equal(withOptional.total, complete.total);
+    assert.equal(withOptional.pct, 100);
+    assert.equal(withOptional.complete, true);
+  });
+
+  t.test("Optionale Schritte: Katalog, Start und Kategorie-Schlüssel stimmen überein", ctx => {
+    const state = ctx.resetAppState();
+    sb.switchView = () => {};
+    const expected = {
+      "theory-ear-1": ["notation-build-melodic:1", "notation-build-melodic:2"],
+      "theory-ear-2": ["notation-build-mixed:3", "notation-build-mixed:4", "notation-chord-build:1", "notation-chord-build:2"],
+      "theory-ear-3": ["notation-chord-build:3", "notation-chord-build:4", "notation-build-mixed:6", "notation-build-mixed:7"],
+      "advanced-music": [],
+      "entrance-ear": ["notation-build-mixed:8", "notation-chord-build:5"]
+    };
+    for (const [id, keys] of Object.entries(expected)) {
+      const optional = steps(id).filter(step => step.optional);
+      assert.deepEqual(optional.map(sb.getLearningPathStepKey), keys);
+      for (const step of optional) {
+        const key = sb.getLearningPathStepKey(step);
+        // Kategorie-Start ohne Generalvorzeichen: gleicher Schlüssel wie die Stufen-Zeile.
+        state.setNotationLevel(step.mode, step.level, "none");
+        const categoryKey = sb.getExerciseProgressNodeKey({
+          dataset: { launchNotation: step.mode, notationLvl: String(step.level) }
+        });
+        assert.equal(sb.getPracticeNodeKeyFromSettings(), categoryKey);
+        assert.equal(key, categoryKey);
+        state.settings.notationKeyMode = "easy";
+        assert.equal(sb.launchLearningPathStep(id, key), true);
+        assert.equal(state.settings.mode, step.mode);
+        assert.equal(state.settings.notationDifficulty, step.level);
+        assert.equal(state.settings.notationKeyMode, "none");
+        assert.equal(sb.getPracticeNodeKeyFromSettings(), categoryKey);
+      }
+    }
+  });
+
+  t.test("Entdecker: unzulässige Vertiefung sperrt den Pfad nicht und zählt nicht", ctx => {
+    const state = ctx.resetAppState();
+    const optional = steps("theory-ear-1").find(step => step.optional);
+    const required = { kind: "practice", mode: "notation-treble", level: 1 };
+    const path = { stages: [{ steps: [optional, required] }] };
+    state.profile.levelStats[sb.getLearningPathStepKey(optional)] = [30, 0xFFFFF, 20500, 3, 1, 0, 20507, 0];
+    sb.isExplorerModeEnabled = () => false;
+    assert.equal(sb.getLearningPathProgress(path).optionalDone, 1);
+    assert.equal(sb.getLearningPathProgress(path).optionalTotal, 1);
+    sb.isExplorerModeEnabled = () => true;
+    assert.equal(sb.isLearningPathAvailable(path), true);
+    assert.equal(sb.isStepAllowedInExplorer(optional), false);
+    const progress = sb.getLearningPathProgress(path);
+    assert.equal(progress.optionalDone, 0);
+    assert.equal(progress.optionalTotal, 0);
+    assert.equal(progress.entries.length, 1);
+    assert.equal(progress.next.step, required);
+    assert.equal(progress.total, 1);
+    assert.equal(sb.isLearningPathAvailable({ stages: [{ steps: [{ ...optional, optional: false }] }] }), false);
   });
 };
