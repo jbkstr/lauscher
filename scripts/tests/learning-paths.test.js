@@ -7,6 +7,108 @@ module.exports = t => {
   const steps = id => Array.from(sb.getLearningPathSteps(sb.getLearningPathById(id)), e => e.step);
   const levels = (id, mode) => steps(id).filter(s => s.mode === mode).map(s => s.level);
 
+  const practice = (mode, level, extra = {}) => ({ kind: "practice", mode, level, ...extra });
+  const activePath = (...stages) => {
+    const path = { id: "test-path", stages: stages.map(steps => ({ steps })) };
+    sb.getActiveLearningPath = () => path;
+    return path;
+  };
+
+  t.test("Tagesrunde: offene Pflichtschritte vor Vertiefungen, Schlüssel und Optionen stimmen", ctx => {
+    const state = ctx.resetAppState();
+    const required = practice("interval-melodic", 2, { options: { intervalMelodicThenHarmonic: true } });
+    const optional = practice("chord-arp-up", 1, { optional: true });
+    activePath([optional, required, practice("cadence", 2, { options: { cadencePos: "random" } })]);
+    state.settings.mode = "interval-melodic";
+    state.settings.intervalDifficulty = 1;
+    state.settings.intervalMelodicThenHarmonic = false;
+    const candidates = sb.getActiveLearningPathDailyCandidates();
+    assert.deepEqual(Array.from(candidates.open, b => b.nodeKey), [sb.getLearningPathStepKey(required), sb.getLearningPathStepKey(optional)]);
+    const impulse = sb.buildDailyRoundPlan().blocks.find(b => b.kind === "impulse");
+    assert.equal(impulse.nodeKey, sb.getLearningPathStepKey(required));
+    assert.equal(impulse.pathId, "test-path");
+    const before = sb.snapshotDailyRoundSettings();
+    sb.applyDailyRoundBlockSettings(impulse);
+    assert.equal(state.settings.intervalMelodicThenHarmonic, true);
+    assert.equal(sb.getPracticeNodeKeyFromSettings(), impulse.nodeKey);
+    sb.restoreDailyRoundSettings({ prevSettings: before });
+    assert.deepEqual(sb.snapshotDailyRoundSettings(), before);
+  });
+
+  t.test("Tagesrunde: aktiver Katalogpfad liefert passenden Impuls", ctx => {
+    const state = ctx.resetAppState();
+    state.profile.learningPath = { activeId: "choir-fit", startedDay: sb.getLevelStatsDay() };
+    state.settings.mode = "interval-melodic";
+    state.settings.intervalDifficulty = 1;
+    const path = sb.getActiveLearningPath();
+    const block = sb.buildDailyRoundPlan().blocks.find(b => b.kind === "impulse");
+    assert.equal(block.pathId, path.id);
+    assert.equal(block.nodeKey, sb.getLearningPathStepKey(path.stages[0].steps[0]));
+  });
+
+  t.test("Tagesrunde: passende Pfad-Verwechslung und Review-Gewichte werden bevorzugt", ctx => {
+    const state = ctx.resetAppState();
+    const day = sb.getReviewWeightDay();
+    activePath([practice("interval-melodic", 5), practice("chord-arp-up", 2)]);
+    state.settings.mode = "interval-melodic";
+    state.settings.intervalDifficulty = 1;
+    state.profile.reviewConfusions = {
+      "interval-melodic": { "M6>m6": [2, day] },
+      "interval-harmonic": { "M6>m6": [5, day] }
+    };
+    let polish = sb.buildDailyRoundPlan().blocks.find(b => b.kind === "polish");
+    assert.equal(polish.nodeKey, "interval-melodic:5");
+    assert.deepEqual([...polish.drill.keys].sort(), ["M6", "m6"]);
+    state.profile.reviewConfusions = {};
+    state.profile.reviewWeights = { "interval-melodic": { M6: [3, day] }, "interval-harmonic": { M6: [6, day] } };
+    state.settings.intervalDifficulty = 5;
+    polish = sb.buildDailyRoundPlan().blocks.find(b => b.kind === "polish");
+    assert.equal(polish.nodeKey, "interval-melodic:5");
+  });
+
+  t.test("Tagesrunde: frühere sichere und schwache Pfad-Knoten haben Vorrang", ctx => {
+    const state = ctx.resetAppState();
+    const day = sb.getLevelStatsDay();
+    activePath([practice("solfege", 1)], [practice("solfege", 2), practice("chord-arp-up", 2)]);
+    state.profile.levelStats = {
+      "solfege:1": [30, 0xFFFFF, day - 10, 3, 1, 0, day - 3, 0],
+      "cadence:1:last": [30, 0xFFFFF, day - 20, 3, 1, 0, day - 13, 0],
+      "solfege:2": [6, 3, day, 1, 0, 0, 0, 0],
+      "interval-melodic:3": [6, 0, day, 1, 0, 0, 0, 0]
+    };
+    const blocks = sb.buildDailyRoundPlan().blocks;
+    assert.equal(blocks.find(b => b.kind === "refresh").nodeKey, "solfege:1");
+    assert.equal(blocks.find(b => b.kind === "polish").nodeKey, "solfege:2");
+    assert.equal(blocks.find(b => b.kind === "impulse").nodeKey, "chord-arp-up:2");
+    assert.ok(blocks.every(b => b.pathId === "test-path"));
+  });
+
+  t.test("Tagesrunde: Rückfall bei nicht kompatibler Etappe oder abgeschlossenem Pfad", ctx => {
+    const state = ctx.resetAppState();
+    const day = sb.getLevelStatsDay();
+    const first = practice("solfege", 1);
+    state.profile.levelStats = { "solfege:1": [30, 0xFFFFF, day - 10, 3, 1, 0, day - 3, 0] };
+    sb.getActiveLearningPath = () => null;
+    const baseline = sb.buildDailyRoundPlan();
+    activePath([first], [practice("notation-treble", 1)]);
+    assert.deepEqual(sb.buildDailyRoundPlan(), baseline);
+    activePath([first]);
+    assert.deepEqual(sb.buildDailyRoundPlan(), baseline);
+    assert.equal(new Set(baseline.blocks.map(b => b.nodeKey)).size, baseline.blocks.length);
+  });
+
+  t.test("Tagesrunde: Entdecker-Grenzen gelten auch für Lernpfad-Kandidaten", ctx => {
+    ctx.resetAppState();
+    sb.isExplorerModeEnabled = () => true;
+    activePath([practice("interval-melodic", 2), practice("interval-melodic", 5), practice("intonation", 1)]);
+    const candidates = sb.getActiveLearningPathDailyCandidates();
+    assert.deepEqual(Array.from(candidates.open, b => b.nodeKey), ["interval-melodic:2"]);
+    for (const block of sb.buildDailyRoundPlan().blocks) {
+      assert.ok(sb.isDailyRoundModeAllowed(block.mode));
+      assert.ok(sb.getDailyRoundAllowedLevels(block.mode).includes(block.level));
+    }
+  });
+
   t.test("D1–D3: passende Intervallmengen, Notenbild und Diktate", () => {
     ["5th", "octave", "tritone"].forEach((range, i) => {
       const id = "theory-ear-" + (i + 1);

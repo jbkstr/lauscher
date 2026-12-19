@@ -157,18 +157,52 @@ function getDailyRoundModeLastDay(mode, entries) {
   return entries.filter(e => e.mode === mode).reduce((max, e) => Math.max(max, e.stats.lastDay || 0), -Infinity);
 }
 
+/** Nur erreichbare, exakt mit der Tagesrunde kompatible Lernpfad-Schritte. */
+function getActiveLearningPathDailyCandidates() {
+  const path = getActiveLearningPath();
+  if (!path) return null;
+  const progress = getLearningPathProgress(path);
+  if (progress.complete) return null;
+  const entries = progress.entries.filter(({ stageIdx }) => stageIdx <= progress.stageIdx).map(entry => {
+    const { step } = entry;
+    if (step.kind !== "practice") return null;
+    const target = makeDailyRoundTarget(step.mode, step.level);
+    if (!target || target.nodeKey !== getLearningPathStepKey(step)) return null;
+    // Nur Optionen übernehmen, die der Runden-Runner auch tatsächlich einstellt.
+    const settings = getLearningPathStepSettings(step);
+    if (Object.entries(step.options || {}).some(([key, value]) =>
+      (key !== "intervalMelodicThenHarmonic" && key !== "cadencePos") || settings[key] !== value)) return null;
+    if (settings.rhythmTapReadMode || settings.cadencePos === "random") return null;
+    if (settings.intervalMelodicThenHarmonic !== undefined) {
+      target.intervalMelodicThenHarmonic = settings.intervalMelodicThenHarmonic;
+    }
+    return { ...entry, target: { ...target, pathId: path.id } };
+  }).filter(Boolean);
+  const current = entries.filter(entry => entry.stageIdx === progress.stageIdx);
+  if (!current.length) return null;
+  const open = current.filter(entry => entry.status !== "done")
+    .sort((a, b) => Number(Boolean(a.step.optional)) - Number(Boolean(b.step.optional)))
+    .map(entry => entry.target);
+  return { open, reached: new Map(entries.map(({ target }) => [target.nodeKey, target])) };
+}
+
 // ---------- Blöcke wählen ----------
 /** Feinschliff: Verwechslung (mit Drill) → Schwächen-Gewichte → schwächste zuletzt geübte Stufe */
-function pickDailyRoundPolishTarget(entries) {
+function pickDailyRoundPolishTarget(entries, preferred = null) {
+  const accept = target => target && (!preferred || preferred.has(target.nodeKey));
   // a) Stärkstes Verwechslungs-Paar
-  const spot = typeof getTrickySpots === "function"
-    ? getTrickySpots(6, 1).find(s => isDailyRoundModeAllowed(getFocusScopeConfig(s.scope)?.mode))
-    : null;
-  if (spot) {
+  const spots = typeof getTrickySpots === "function"
+    ? getTrickySpots(preferred ? Infinity : 6, 1).filter(s => isDailyRoundModeAllowed(getFocusScopeConfig(s.scope)?.mode))
+    : [];
+  for (const spot of (preferred ? spots : spots.slice(0, 1))) {
     const cfg = getFocusScopeConfig(spot.scope);
-    const level = getFocusDrillLevel(spot.scope, spot.keys);
+    const usualLevel = getFocusDrillLevel(spot.scope, spot.keys);
+    const level = preferred && !preferred.has(getDailyRoundNodeKey(cfg.mode, usualLevel))
+      ? getFocusScopeAllowedLevels(cfg).find(lvl => preferred.has(getDailyRoundNodeKey(cfg.mode, lvl)) &&
+        spot.keys.every(key => (cfg.pool(lvl) || []).includes(key)))
+      : usualLevel;
     const target = level != null ? makeDailyRoundTarget(cfg.mode, level, { drill: { scope: spot.scope, keys: [...spot.keys] } }) : null;
-    if (target) return target;
+    if (accept(target)) return target;
   }
 
   // b) Übung mit den höchsten Schwächen-Gewichten
@@ -183,36 +217,37 @@ function pickDailyRoundPolishTarget(entries) {
     }).filter(item => item && item.total >= DAILY_ROUND_WEAK_SCOPE_MIN)
       .sort((a, b) => b.total - a.total);
     for (const item of ranked) {
-      const recent = entries.filter(e => e.mode === item.mode).sort((a, b) => b.stats.lastDay - a.stats.lastDay)[0];
+      const recent = entries.filter(e => e.mode === item.mode && (!preferred || preferred.has(e.nodeKey))).sort((a, b) => b.stats.lastDay - a.stats.lastDay)[0];
       const level = recent?.level ?? getDailyRoundCurrentLevel(item.mode);
       const target = level != null ? makeDailyRoundTarget(item.mode, level) : null;
-      if (target) return target;
+      if (accept(target)) return target;
     }
   }
 
   // c) Zuletzt geübte, noch nicht sichere Stufe mit der niedrigsten Trefferquote (letzte 14 Tage)
   const today = getDailyRoundToday();
   const weak = entries
-    .filter(e => isDailyRoundModeAllowed(e.mode) && !e.stats.mastered && e.stats.recentTotal >= 3 && today - e.stats.lastDay <= 14)
+    .filter(e => (!preferred || preferred.has(e.nodeKey)) && isDailyRoundModeAllowed(e.mode) && !e.stats.mastered && e.stats.recentTotal >= 3 && today - e.stats.lastDay <= 14)
     .sort((a, b) => (a.stats.recentFirstTry / a.stats.recentTotal) - (b.stats.recentFirstTry / b.stats.recentTotal)
       || b.stats.lastDay - a.stats.lastDay)[0];
   return weak ? makeDailyRoundTarget(weak.mode, weak.level) : null;
 }
 
 /** Auffrischen: die am längsten überfällige sichere Stufe der Runde (null = nichts fällig) */
-function pickDailyRoundRefreshTarget() {
+function pickDailyRoundRefreshTarget(preferred = null) {
   if (typeof getPracticeNodesNeedingRefresh !== "function") return null;
-  const due = getPracticeNodesNeedingRefresh(key => {
+  const dueNodes = getPracticeNodesNeedingRefresh(key => {
     const parsed = parseDailyRoundNodeKey(key);
     return Boolean(parsed && isDailyRoundModeAllowed(parsed.mode));
-  })[0];
+  });
+  const due = (preferred && dueNodes.find(node => preferred.has(node.nodeKey))) || dueNodes[0];
   if (!due) return null;
   const parsed = parseDailyRoundNodeKey(due.nodeKey);
   return makeDailyRoundTarget(parsed.mode, parsed.level);
 }
 
 /** Aufwärmen: kürzlich geübte Stufe mit guter Trefferquote → aktueller Übungsstand → Einstieg der Schwerpunkte */
-function pickDailyRoundWarmupTarget(entries, exclude) {
+function pickDailyRoundWarmupTarget(entries, exclude, avoidDuplicate = false) {
   const good = entries
     .filter(e => isDailyRoundModeAllowed(e.mode) && e.nodeKey !== exclude?.nodeKey &&
       e.stats.recentTotal >= DAILY_ROUND_WARMUP_MIN_RECENT &&
@@ -227,7 +262,7 @@ function pickDailyRoundWarmupTarget(entries, exclude) {
   if (isDailyRoundModeAllowed(curMode)) {
     const level = getDailyRoundCurrentLevel(curMode);
     const target = level != null ? makeDailyRoundTarget(curMode, level) : null;
-    if (target) return target;
+    if (target && (!avoidDuplicate || target.nodeKey !== exclude?.nodeKey)) return target;
   }
   const cats = getDailyRoundCategoryQueue();
   for (const cat of cats) {
@@ -235,7 +270,7 @@ function pickDailyRoundWarmupTarget(entries, exclude) {
     for (const mode of modes) {
       const levels = getDailyRoundAllowedLevels(mode);
       const target = levels.length ? makeDailyRoundTarget(mode, levels[0]) : null;
-      if (target) return target;
+      if (target && (!avoidDuplicate || target.nodeKey !== exclude?.nodeKey)) return target;
     }
   }
   return null;
@@ -279,21 +314,23 @@ function pickDailyRoundImpulseTarget(entries, usedModes) {
 function buildDailyRoundPlan(length = getDailyRoundLength()) {
   const total = DAILY_ROUND_LENGTHS.includes(length) ? length : DAILY_ROUND_DEFAULT_LENGTH;
   const entries = getDailyRoundStatsEntries();
-  const refresh = pickDailyRoundRefreshTarget();
-  const polish = pickDailyRoundPolishTarget(entries);
+  const path = getActiveLearningPathDailyCandidates();
+  const refresh = pickDailyRoundRefreshTarget(path?.reached);
+  const polish = (path && pickDailyRoundPolishTarget(entries, path.reached)) || pickDailyRoundPolishTarget(entries);
   // Ist eine sichere Stufe wieder fällig, ersetzt „Auffrischen“ das Aufwärmen – sie ist ein angenehmer Einstieg
   const opener = refresh
     ? ["refresh", refresh]
-    : ["warmup", pickDailyRoundWarmupTarget(entries, polish)];
+    : ["warmup", pickDailyRoundWarmupTarget(entries, polish, Boolean(path))];
   const used = new Set([opener[1]?.mode, polish?.mode].filter(Boolean));
-  const impulse = pickDailyRoundImpulseTarget(entries, used);
+  const impulse = path?.open.find(target => target.nodeKey !== opener[1]?.nodeKey && target.nodeKey !== polish?.nodeKey)
+    || pickDailyRoundImpulseTarget(entries, used);
 
   const blocks = [];
   const seen = new Set();
   [opener, ["polish", polish], ["impulse", impulse]].forEach(([kind, target]) => {
     if (!target || seen.has(target.nodeKey)) return;
     seen.add(target.nodeKey);
-    blocks.push({ kind, ...target });
+    blocks.push({ kind, ...path?.reached.get(target.nodeKey), ...target });
   });
   if (!blocks.length) {
     const fallback = makeDailyRoundTarget("interval-melodic", 1);
@@ -343,6 +380,8 @@ function describeDailyRoundTarget(target) {
     const preview = { ...saved, mode: target.mode, rhythmTapReadMode: false };
     preview[getDailyRoundLevelKey(target.mode)] = target.level;
     if (isCadenceRoundMode(target.mode)) preview.cadencePos = "last";
+    const melodicOption = target.intervalMelodicThenHarmonic ?? state.dailyRound?.prevSettings?.intervalMelodicThenHarmonic;
+    if (melodicOption !== undefined) preview.intervalMelodicThenHarmonic = melodicOption;
     state.settings = preview;
     title = (typeof getLocalizedMixModeLabel === "function" ? getLocalizedMixModeLabel(target.mode) : "") ||
       getCategoryTitle(getCategoryForMode(target.mode));
@@ -388,7 +427,7 @@ function snapshotDailyRoundSettings() {
   const keys = new Set([
     ...getPracticeProgressKeys(),
     ...DAILY_ROUND_AUTO_NEXT_KEYS,
-    "loop", "bpm", "randomBpm", "rhythmTapReadMode", "difficulty", "cadencePos"
+    "loop", "bpm", "randomBpm", "rhythmTapReadMode", "difficulty", "cadencePos", "intervalMelodicThenHarmonic"
   ]);
   const snap = {};
   keys.forEach(key => {
@@ -410,6 +449,8 @@ function applyDailyRoundBlockSettings(block) {
     s[getDailyRoundLevelKey(block.mode)] = block.level;
   }
   if (isCadenceRoundMode(block.mode)) s.cadencePos = "last";
+  const melodicOption = block.intervalMelodicThenHarmonic ?? state.dailyRound?.prevSettings?.intervalMelodicThenHarmonic;
+  if (melodicOption !== undefined) s.intervalMelodicThenHarmonic = melodicOption;
   DAILY_ROUND_AUTO_NEXT_KEYS.forEach(key => { s[key] = true; });
   s.loop = false;
   s.randomBpm = false;
@@ -704,6 +745,7 @@ function renderDailyRoundStartPane() {
           <span class="daily-round-plan-kind">${escapeHtml(getDailyRoundBlockLabel(block.kind))} · ${escapeHtml(tf("Aufgaben: {n}", "Tasks: {n}", { n: block.quota }))}</span>
           <span class="daily-round-plan-title">${escapeHtml(desc.title)}</span>
           ${desc.sub ? `<span class="daily-round-plan-sub">${escapeHtml(desc.sub)}</span>` : ""}
+          ${block.pathId ? `<span class="daily-round-plan-sub">${escapeHtml(tr("Aus deinem Lernpfad", "From your learning path"))}</span>` : ""}
           ${drill ? `<span class="daily-round-plan-focus">${escapeHtml(drill)}</span>` : ""}
         </span>
       </li>`;

@@ -103,7 +103,7 @@ const SUITES = {
   },
   "learning-paths": {
     title: "Lernpfade",
-    files: ["js/learning-paths.js"]
+    files: ["js/learning-paths.js", "js/daily-round.js"]
   },
   "soundstage": {
     title: "Stereobild & Panorama",

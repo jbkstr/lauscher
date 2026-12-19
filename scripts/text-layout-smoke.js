@@ -405,6 +405,16 @@
         cleanup() {
           if (this._prev) w.setActiveLearningPathId(this._prev.activeId || "", { startedDay: this._prev.startedDay });
         } });
+      screens.push({ id: "daily-round:path-active", group: "modals",
+        async open() {
+          this._prev = w.setActiveLearningPathId(B.learningPaths[0]);
+          w.switchView("home");
+          w.openDailyRoundStart();
+          return modalRoots(d, "dailyRoundBackdrop");
+        },
+        cleanup() {
+          if (this._prev) w.setActiveLearningPathId(this._prev.activeId || "", { startedDay: this._prev.startedDay });
+        } });
       withActive("paths:home-active", "paths", () => w.switchView("home"));
       withActive("paths:account-active", "paths", () => {
         w.switchView("space");

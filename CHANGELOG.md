@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Daily rounds prioritise compatible exercises from the active learning path, including overdue and weak steps.
 - Five combined exams with mixed question types, individual question settings, review by module and optional final exams in the exam-preparation learning paths.
 - Optional interval- and chord-building practice in four exam-preparation learning paths, with separate progress that preserves existing path completions.
 
