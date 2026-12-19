@@ -183,10 +183,11 @@ while ((dm = dataI18nRe.exec(indexHtml)) !== null) {
 }
 
 // 3. Präziser Scanner für tr()/tf()-Aufrufe (string- & kommentar-bewusst)
-function readStringLiteral(src, i) {
+function readStringLiteral(src, i, visit = null) {
   const q = src[i];
   if (q !== '"' && q !== "'" && q !== "`") return null;
   let out = "";
+  let dynamic = false;
   let j = i + 1;
   while (j < src.length) {
     const c = src[j];
@@ -204,39 +205,88 @@ function readStringLiteral(src, i) {
       j += 2;
       continue;
     }
-    if (q === "`" && c === "$" && src[j + 1] === "{") return { dynamic: true, end: j };
-    if (c === q) return { value: out, end: j + 1 };
+    if (q === "`" && c === "$" && src[j + 1] === "{") {
+      dynamic = true;
+      j = scanCode(src, j + 2, visit, true);
+      continue;
+    }
+    if (c === q) return { value: out, dynamic, end: j + 1 };
     out += c;
     j++;
   }
   return null;
 }
 
+// Durchläuft JavaScript-Code und steigt bei Templates in die Interpolationen ein.
+// Bei Bedarf endet der Durchlauf an der zur Interpolation gehörenden schließenden Klammer.
+function scanCode(src, start, visit, stopAtBrace = false, visitTemplates = true) {
+  let i = start;
+  let braces = 0;
+  let canStartRegex = true;
+  while (i < src.length) {
+    const ch = src[i];
+    const next = src[i + 1];
+    if (/\s/.test(ch)) { i++; continue; }
+    if (ch === "/" && next === "/") {
+      const end = src.indexOf("\n", i + 2);
+      i = end < 0 ? src.length : end + 1;
+      continue;
+    }
+    if (ch === "/" && next === "*") {
+      const end = src.indexOf("*/", i + 2);
+      i = end < 0 ? src.length : end + 2;
+      continue;
+    }
+    if (ch === "/" && canStartRegex) {
+      // Regex-Literale können Anführungszeichen, Backticks und Klammern enthalten.
+      const regex = /^\/(?:\\[^\n]|\[(?:\\[^\n]|[^\]\\\n])*\]|[^/\\[\n])+\/[a-z]*/.exec(src.slice(i));
+      if (regex) {
+        i += regex[0].length;
+        canStartRegex = false;
+        continue;
+      }
+    }
+    if (ch === "}" && stopAtBrace && braces === 0) return i + 1;
+    if (ch === "{") braces++;
+    else if (ch === "}") braces--;
+    if (visit && visit(i) === false) return i + 1;
+    if (ch === '"' || ch === "'" || ch === "`") {
+      const lit = readStringLiteral(src, i, visitTemplates ? visit : null);
+      i = lit ? lit.end : i + 1;
+      canStartRegex = false;
+      continue;
+    }
+    const word = /^[A-Za-z0-9_$]+/.exec(src.slice(i));
+    if (word) {
+      canStartRegex = /^(return|typeof|case|do|else|in|of|new|delete|void|throw|yield|await)$/.test(word[0]);
+      i += word[0].length;
+      continue;
+    }
+    if ((ch === "+" || ch === "-") && next === ch) {
+      // Präfix- oder Postfix-Operator: Kontext vor dem Operator bleibt erhalten.
+      i += 2;
+      continue;
+    }
+    canStartRegex = "(,=:[!&|?{};+-*%<>~^".includes(ch);
+    i++;
+  }
+  return i;
+}
+
 function extractCallSkeleton(src, openParenIdx) {
   let out = "";
   let depth = 0;
-  let quote = null;
-  let escaped = false;
-  let inLine = false;
-  let inBlock = false;
-  for (let i = openParenIdx; i < src.length; i++) {
+  scanCode(src, openParenIdx, i => {
     const ch = src[i];
-    const next = src[i + 1] || "";
-    if (inLine) { if (ch === "\n") inLine = false; continue; }
-    if (inBlock) { if (ch === "*" && next === "/") { inBlock = false; i++; } continue; }
-    if (quote) {
-      if (escaped) escaped = false;
-      else if (ch === "\\") escaped = true;
-      else if (ch === quote) quote = null;
-      continue;
+    if (ch === '"' || ch === "'" || ch === "`") out += " ";
+    else {
+      // Der Visitor wird nur am Anfang eines Wortes aufgerufen.
+      const word = /^[A-Za-z0-9_$]+/.exec(src.slice(i));
+      out += (word ? word[0] : ch) + " ";
     }
-    if (ch === "/" && next === "/") { inLine = true; i++; continue; }
-    if (ch === "/" && next === "*") { inBlock = true; i++; continue; }
-    if (ch === '"' || ch === "'" || ch === "`") { quote = ch; out += " "; continue; }
-    out += ch;
     if (ch === "(") depth++;
-    else if (ch === ")") { depth--; if (depth === 0) break; }
-  }
+    else if (ch === ")" && --depth === 0) return false;
+  }, false, false);
   return out;
 }
 
@@ -252,21 +302,7 @@ for (const rel of scanScripts) {
   const full = path.join(root, rel);
   if (!fs.existsSync(full)) continue;
   const src = fs.readFileSync(full, "utf8");
-  let i = 0;
-  let inLine = false;
-  let inBlock = false;
-  while (i < src.length) {
-    const ch = src[i];
-    const next = src[i + 1] || "";
-    if (inLine) { if (ch === "\n") inLine = false; i++; continue; }
-    if (inBlock) { if (ch === "*" && next === "/") { inBlock = false; i += 2; continue; } i++; continue; }
-    if (ch === "/" && next === "/") { inLine = true; i += 2; continue; }
-    if (ch === "/" && next === "*") { inBlock = true; i += 2; continue; }
-    if (ch === '"' || ch === "'" || ch === "`") {
-      const lit = readStringLiteral(src, i);
-      i = lit ? lit.end : i + 1;
-      continue;
-    }
+  scanCode(src, 0, i => {
     if ((src.startsWith("tr(", i) || src.startsWith("tf(", i)) &&
         (i === 0 || !/[A-Za-z0-9_$.]/.test(src[i - 1]))) {
       const openParen = i + 2;
@@ -298,11 +334,8 @@ for (const rel of scanScripts) {
           }
         }
       }
-      i = openParen + 1;
-      continue;
     }
-    i++;
-  }
+  });
 }
 
 // 4. Fehlende Phrasen sammeln (aus tr/tf-Aufrufen + unvollständige Einträge in i18n/phrases-*.js)
@@ -383,7 +416,23 @@ if (checkStatic) {
   }
 }
 
-process.stdout.write(JSON.stringify({ phrases: missingPhrases, static: missingStatic }));
+// 6. Meilenstein-Texte für status prüfen. Das verschachtelte Format wird separat gepflegt.
+const missingAchievements = [];
+if (sourceFiles.includes("i18n/achievements.js") &&
+    (!filterSet || filterSet.has("i18n/achievements.js"))) {
+  const achievements = vm.runInContext("ACHIEVEMENTS_I18N", sandbox);
+  for (const [id, entry] of Object.entries(achievements)) {
+    for (const field of ["title", "desc"]) {
+      const missing = ["de", "en", ...targetLangs].filter(l =>
+        typeof entry[field]?.[l] !== "string" || !entry[field][l].trim());
+      if (missing.length) missingAchievements.push({ key: id + "." + field, missing });
+    }
+  }
+}
+
+process.stdout.write(JSON.stringify({
+  phrases: missingPhrases, static: missingStatic, achievements: missingAchievements,
+}));
 """
 
 
@@ -396,11 +445,14 @@ def choose_phrase_target(item: dict) -> str:
     return "i18n/phrases-core.js"
 
 
-def scan_missing(root: Path, filter_files: list[str] | None = None, include_unreferenced: bool = False) -> dict:
+def scan_missing(root: Path, filter_files: list[str] | None = None, include_unreferenced: bool = False, *, for_status: bool = False) -> dict:
     node_bin = find_node()
     norm_filters = []
     for p in (filter_files or []):
-        rel = os.path.relpath(os.path.abspath(p), root) if os.path.exists(p) else p
+        path = Path(p)
+        if not path.is_absolute() and (root / path).exists():
+            path = root / path
+        rel = os.path.relpath(path.absolute(), root) if path.exists() else p
         norm_filters.append(rel.replace("\\", "/"))
 
     res = subprocess.run(
@@ -452,11 +504,14 @@ def scan_missing(root: Path, filter_files: list[str] | None = None, include_unre
             entry["missingBase"] = item["missingBase"]
         static_out.append(entry)
 
-    return {
+    result = {
         "instructions": TRANSLATION_INSTRUCTIONS,
         "phrases": phrases_out,
         "static": static_out,
     }
+    if for_status:
+        result["achievements"] = raw["achievements"]
+    return result
 
 
 def strip_json_fences(text: str) -> str:
@@ -857,13 +912,14 @@ def apply_payload(root: Path, payload: dict, *, dry_run: bool = False, no_build:
 
 
 def cmd_status(root: Path, filter_files: list[str], include_unreferenced: bool = False) -> int:
-    data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced)
+    data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced, for_status=True)
     p_count = len(data["phrases"])
     s_count = len(data["static"])
-    if p_count == 0 and s_count == 0:
-        print("✓ Alle i18n-Einträge (Phrasen & data-i18n) sind in allen 10 Sprachen vollständig.")
+    achievements = data["achievements"]
+    if p_count == 0 and s_count == 0 and not achievements:
+        print("✓ Alle geprüften i18n-Einträge (Phrasen, data-i18n & Meilensteine) sind in allen 10 Sprachen vollständig.")
         return 0
-    print(f"⚠ Offene i18n-Übersetzungen: {p_count} Phrasen, {s_count} statische Keys.")
+    print(f"⚠ Offene i18n-Übersetzungen: {p_count} Phrasen, {s_count} statische Keys, {len(achievements)} Meilenstein-Texte.")
     by_target: dict[str, int] = {}
     for item in data["phrases"]:
         by_target[item["targetFile"]] = by_target.get(item["targetFile"], 0) + 1
@@ -871,7 +927,12 @@ def cmd_status(root: Path, filter_files: list[str], include_unreferenced: bool =
         by_target["i18n/static.js"] = s_count
     for target, cnt in sorted(by_target.items()):
         print(f"  - {target}: {cnt}")
-    print("  Exportieren mit: python3 scripts/i18n-batch.py extract --out /tmp/i18n-todo.json")
+    if achievements:
+        print(f"  - i18n/achievements.js: {len(achievements)} (manuell ergänzen)")
+        for item in achievements:
+            print(f"    {item['key']}: {', '.join(item['missing'])}")
+    if p_count or s_count:
+        print("  Exportieren mit: python3 scripts/i18n-batch.py extract --out /tmp/i18n-todo.json")
     return 0
 
 
@@ -879,7 +940,7 @@ def cmd_extract(root: Path, filter_files: list[str], out_path: str | None, inclu
     data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced)
     total = len(data["phrases"]) + len(data["static"])
     if total == 0:
-        print("✓ Alle i18n-Einträge sind in allen 10 Sprachen vollständig – nichts zu exportieren.")
+        print("✓ Alle exportierbaren i18n-Einträge sind in allen 10 Sprachen vollständig – nichts zu exportieren.")
         return 0
     text = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if out_path:
@@ -894,7 +955,7 @@ def cmd_prompt(root: Path, filter_files: list[str], out_path: str | None, includ
     data = scan_missing(root, filter_files, include_unreferenced=include_unreferenced)
     total = len(data["phrases"]) + len(data["static"])
     if total == 0:
-        print("✓ Alle i18n-Einträge sind in allen 10 Sprachen vollständig – kein Prompt nötig.")
+        print("✓ Alle exportierbaren i18n-Einträge sind in allen 10 Sprachen vollständig – kein Prompt nötig.")
         return 0
     prompt_text = (
         "Du übersetzt UI-Texte für die Gehörbildungs- und Musiktheorie-App „Lauscher“.\n"
