@@ -69,6 +69,7 @@ module.exports = (t) => {
     }
     if (ex.isNotationSymbols) { sb.handleExamNotationSymbolAnswer(ex, tItem.key, null); return true; }
     if (ex.isChordReading || ex.isIntervalReading) { sb.handleExamNotationTileAnswer(ex, tItem.key, null); return true; }
+    if (sb.isNotationTheoryMode(ex.type)) { sb.handleExamChoiceAnswer(ex, tItem.key, null); return true; }
     if (getLex("isNotationMode")(ex.type)) { sb.handleExamNotationAnswer(ex, { pc: Number(tItem.pc) }, t.createStubElement()); return true; }
     sb.handleExamChoiceAnswer(ex, tItem.key, null);
     return true;
@@ -319,6 +320,115 @@ module.exports = (t) => {
     assert.strictEqual(entry.percent, 90);
     assert.strictEqual(results.length, 1);
     assert.deepStrictEqual(JSON.parse(JSON.stringify(state.settings)), before, "Einstellungen nach Fortsetzen & Abschluss exakt zurück");
+  });
+
+  t.test("Kombi-Prüfungen: balancierte Quellen, erlaubte Modi und voneinander isolierte Fragen", ctx => {
+    const { state } = setup(ctx);
+    const presets = getLex("MIXED_EXAM_PRESETS");
+    for (const preset of presets) {
+      for (const count of [10, 20, 50]) {
+        const specs = sb.buildMixedExamQuestionSpecs(preset, count);
+        assert.equal(specs.length, count);
+        assert.equal(JSON.stringify(specs), JSON.stringify(sb.buildMixedExamQuestionSpecs(preset, count)));
+        assert.equal(new Set(specs.map(spec => spec.mode)).size, preset.slots.length);
+        for (const spec of specs) {
+          const registry = sb.getExerciseModeSpec(spec.mode);
+          assert.equal(spec.category, registry.category);
+          assert.ok(registry.levels.includes(spec.apply[registry.levelSettingKey]));
+          assert.ok(!/^(sing-|midi-|notation-build-|notation-chord-build)/.test(spec.mode));
+        }
+      }
+    }
+    for (const mode of ["sing-interval", "notation-build-melodic", "notation-chord-build"]) {
+      const registry = sb.getExerciseModeSpec(mode);
+      const slots = [{ mode, apply: { [registry.levelSettingKey]: 1 } }];
+      assert.equal(sb.buildMixedExamQuestionSpecs({ slots }, 10).length, 0);
+    }
+    const before = JSON.parse(JSON.stringify(state.settings));
+    state.examConfig = { count: 10, feedbackMode: "instant", maxReplays: 0 };
+    sb.startCategoryExam("mixed", "mixed_college_final");
+    const exam = state.exam;
+    const modes = ["melody", "notation-interval-mixed", "interval-harmonic", "cadence-minor", "modulation"];
+    for (const mode of modes) {
+      exam.currentIdx = exam.plan.indexOf(mode);
+      sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+      const spec = exam.questionSpecs[exam.currentIdx];
+      for (const [k, v] of Object.entries(spec.apply)) assert.equal(state.settings[k], v);
+      assert.equal(state.settings.rhythmTapReadMode, false);
+      assert.equal(state.settings.notationKeyMode, "none");
+      assert.equal(state.settings.melodyStyle, spec.apply.melodyStyle || "rhythmic");
+      assert.equal(state.settings.melodyOctaveMode, spec.apply.melodyOctaveMode || "single");
+      assert.equal(state.settings.cadencePos, spec.apply.cadencePos || "last");
+      assert.equal(state.settings.intervalMelodicThenHarmonic, false);
+      assert.equal(JSON.stringify(exam.fixedIntervalPool), JSON.stringify(spec.fixedIntervalPool || null));
+      assert.equal(sb.getCurrentExamReplayLimit(exam), mode === "melody" ? 2 : 0);
+      if (mode === "melody") {
+        assert.ok(sb.tryConsumeExamReplay());
+        assert.ok(sb.tryConsumeExamReplay());
+        assert.ok(sb.tryConsumeExamReplay());
+        assert.equal(sb.tryConsumeExamReplay(), false);
+      }
+    }
+    sb.abortCategoryExam();
+    assert.equal(state.exam, null);
+    assert.deepEqual(JSON.parse(JSON.stringify(state.settings)), before);
+  });
+
+  t.test("Kombi-Prüfung: Fortsetzen, Rückschau, Auffrischung und optionaler Pfad-Abschluss", async ctx => {
+    const { state, timers, results } = setup(ctx);
+    state.examConfig = { count: 10, feedbackMode: "instant", maxReplays: 2 };
+    state.settings.melodyStyle = "steady";
+    state.settings.notationKeyMode = "easy";
+    const before = JSON.parse(JSON.stringify(state.settings));
+    const path = sb.getLearningPathById("entrance-ear");
+    const step = path.stages[path.stages.length - 1].steps.find(s => s.category === "mixed");
+    assert.ok(step.optional);
+    assert.equal(sb.getLearningPathStepStatus(step), null);
+    assert.ok(sb.launchLearningPathStep(path.id, sb.getLearningPathStepKey(step)));
+    assert.ok(state.exam.isMixed);
+    assert.equal(state.exam.returnPathId, path.id);
+    sb.loadCurrentExamQuestion({ suppressAutoPlay: true });
+    for (let i = 0; i < 4; i++) {
+      if (i === 0) sb.skipCurrentExamQuestion();
+      else {
+        assert.ok(await answerCorrect(state.currentExercise));
+        continueAfterAnswer(state, timers);
+      }
+    }
+    const saved = sb.sessionStorage.getItem(KEY);
+    const questionSpecs = JSON.stringify(state.exam.questionSpecs);
+    const tampered = JSON.parse(saved);
+    tampered.questionSpecs[0].mode = "sing-interval";
+    sb.sessionStorage.setItem(KEY, JSON.stringify(tampered));
+    assert.equal(sb.loadSavedExamSession(), null);
+    sb.sessionStorage.setItem(KEY, saved);
+    state.exam = null;
+    assert.ok(sb.restoreActiveExamSessionIfPresent());
+    assert.equal(state.exam.currentIdx, 4);
+    assert.equal(state.exam.questions.length, 4);
+    assert.equal(JSON.stringify(state.exam.questionSpecs), questionSpecs);
+    for (let i = 4; i < 10; i++) {
+      assert.ok(await answerCorrect(state.currentExercise));
+      continueAfterAnswer(state, timers);
+    }
+    const entry = state.profile.examHistory[0];
+    assert.equal(entry.categoryKey, "mixed");
+    assert.equal(entry.levelId, step.preset);
+    assert.equal(entry.percent, 90);
+    assert.equal(entry.reviewItems.length, 10);
+    assert.equal(entry.moduleBreakdown.reduce((sum, item) => sum + item.total, 0), 10);
+    assert.ok(state.profile.examRefresh[sb.getExamRefreshKey("mixed", step.preset)]);
+    assert.equal(sb.getLearningPathStepStatus(step), "done");
+    assert.equal(sb.getLearningPathProgress(path).optionalDone, 1);
+    assert.equal(results.length, 1);
+    assert.equal(results[0].opts.returnView, "path-detail");
+    assert.deepEqual(JSON.parse(JSON.stringify(state.settings)), before);
+    const modulation = entry.reviewItems.find(item => item.mode === "modulation");
+    assert.ok(modulation.audioSnapshot.bars.length > 0);
+    assert.ok(sb.playSingleExamReviewSnapshot(modulation.audioSnapshot, "target") > 0);
+    sb.launchWeakestExamModule(entry, "melody");
+    assert.equal(state.settings.melodyStyle, "dictation");
+    assert.equal(state.settings.melodyRange, "long-minor");
   });
 
   t.test("Regression: Moll-Kadenz-Prüfung – Verlauf zählt „cadence-minor“, „Schwächstes Modul üben“ startet Moll", { tier: "fast" }, async (ctx) => {

@@ -227,7 +227,8 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "notation-build-melodic", level: 1, optional: true },
           { kind: "practice", mode: "notation-build-melodic", level: 2, optional: true },
           { kind: "practice", mode: "notation-chords", level: 1 },
-          { kind: "article", id: "art-functional" }
+          { kind: "article", id: "art-functional" },
+          { kind: "exam", category: "mixed", preset: "mixed_d1_final", optional: true }
         ])
       })
     ])
@@ -291,7 +292,8 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "notation-chords", level: 2 },
           { kind: "practice", mode: "notation-chord-build", level: 1, optional: true },
           { kind: "practice", mode: "notation-chord-build", level: 2, optional: true },
-          { kind: "exam", category: "notation", preset: "notation_l6" }
+          { kind: "exam", category: "notation", preset: "notation_l6" },
+          { kind: "exam", category: "mixed", preset: "mixed_d2_final", optional: true }
         ])
       })
     ])
@@ -362,7 +364,8 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "phrase-errors", level: 5 },
           { kind: "practice", mode: "melody", level: "long-major", options: { melodyStyle: "dictation", melodyKeyMode: "random" } },
           { kind: "practice", mode: "melody", level: "long-minor", options: { melodyStyle: "dictation", melodyKeyMode: "random" } },
-          { kind: "exam", category: "melody", preset: "melody_l5" }
+          { kind: "exam", category: "melody", preset: "melody_l5" },
+          { kind: "exam", category: "mixed", preset: "mixed_d3_final", optional: true }
         ])
       })
     ])
@@ -431,7 +434,8 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "phrase-errors", level: 2 },
           { kind: "practice", mode: "phrase-errors", level: 3 },
           { kind: "practice", mode: "phrase-errors", level: 4 },
-          { kind: "practice", mode: "phrase-features", level: 5 }
+          { kind: "practice", mode: "phrase-features", level: 5 },
+          { kind: "exam", category: "mixed", preset: "mixed_school_final", optional: true }
         ])
       })
     ])
@@ -526,7 +530,8 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "modulation", level: 1 },
           { kind: "practice", mode: "modulation", level: 2 },
           { kind: "practice", mode: "modulation", level: 3 },
-          { kind: "practice", mode: "modulation", level: 4 }
+          { kind: "practice", mode: "modulation", level: 4 },
+          { kind: "exam", category: "mixed", preset: "mixed_college_final", optional: true }
         ])
       })
     ])
@@ -654,7 +659,8 @@ function getLearningPathStepStatus(step) {
 /** Fortschritt eines Pfads: Pflichtschritte führen durch die Etappen, Vertiefungen zählen separat. */
 function getLearningPathProgress(path) {
   const entries = getLearningPathSteps(path).filter(({ step }) =>
-    !step.optional || step.kind !== "practice" || isStepAllowedInExplorer(step)
+    !step.optional || (step.kind === "practice" ? isStepAllowedInExplorer(step) :
+      step.kind !== "exam" || step.category !== "mixed" || !isExplorerModeEnabled())
   );
   for (const entry of entries) entry.status = getLearningPathStepStatus(entry.step);
   const required = entries.filter(entry => !entry.step.optional);
@@ -724,7 +730,7 @@ function getLearningPathStepSub(step) {
   }
   if (step.kind === "exam") {
     const preset = typeof getExamPresetById === "function" ? getExamPresetById(step.category, step.preset) : null;
-    const presetTitle = preset ? tr(preset.title.de, preset.title.en) : "";
+    const presetTitle = preset ? getExamPresetTitleText(preset) : "";
     const passText = tf("bestanden ab {n} %", "passed from {n} %", { n: getLearningPathExamPass(step) });
     return presetTitle ? `${presetTitle} · ${passText}` : passText;
   }
@@ -809,8 +815,9 @@ function launchLearningPathStep(pathId, stepKey) {
   }
 
   if (step.kind === "exam") {
+    if (step.category === "mixed" && isExplorerModeEnabled()) return false;
     if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
-    if (typeof startCategoryExam === "function") startCategoryExam(step.category, step.preset);
+    if (typeof startCategoryExam === "function") startCategoryExam(step.category, step.preset, { returnPathId: pathId });
     return true;
   }
 

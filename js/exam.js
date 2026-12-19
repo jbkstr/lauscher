@@ -13,12 +13,16 @@ function getExamPresetById(categoryKey, levelId = null) {
 function getExamPresetTitle(categoryKey, levelId) {
   const preset = getExamPresetById(categoryKey, levelId);
   if (!preset) return tr("Prüfung", "Exam");
-  return tr(preset.title.de, preset.title.en);
+  return getExamPresetTitleText(preset);
+}
+
+function getExamPresetTitleText(preset) {
+  return typeof preset.title === "function" ? preset.title() : tr(preset.title.de, preset.title.en);
 }
 
 function getExamPresetDesc(preset) {
   if (!preset) return "";
-  return tr(preset.desc.de, preset.desc.en);
+  return typeof preset.desc === "function" ? preset.desc() : tr(preset.desc.de, preset.desc.en);
 }
 
 function getLocalizedExamModeName(mode) {
@@ -41,7 +45,7 @@ function getLocalizedExamModeName(mode) {
     "chord-inversions": tr("Akkord-Umkehrungen", "Chord Inversions"),
     "chord-type-inversion": tr("Akkordtyp + Stellung", "Chord quality + inversion"),
     solfege: "Solfège",
-    melody: tr("Melodien (4–6 Töne)", "Melodies (4–6 Notes)"),
+    melody: getCategoryTitle("melody"),
     "modes-scale": tr("Kirchentonarten (Tonleiter)", "Modes (Scale)"),
     "modes-char": tr("Charakterton (Modi)", "Modal Color Tone"),
     "modes-cadence": tr("Modales Akkordpendel", "Modal Chord Loop"),
@@ -372,7 +376,7 @@ function isExamMinorPreset(preset) {
 }
 
 function getCleanExamLevelRowTitle(preset, stripLevelPrefix) {
-  const raw = tr(preset.title.de, preset.title.en);
+  const raw = getExamPresetTitleText(preset);
   if (stripLevelPrefix && preset.levelNumber && raw.includes(" • ")) {
     const idx = raw.indexOf(" • ");
     const prefix = raw.slice(0, idx);
@@ -424,7 +428,7 @@ function getSharedExamGroupModes(presets) {
 }
 
 function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
-  if (!categoryKey || !EXAM_CATEGORY_LEVELS[categoryKey]) return;
+  if (!categoryKey || !EXAM_CATEGORY_LEVELS[categoryKey] || (categoryKey === "mixed" && isExplorerModeEnabled())) return;
   state.activeCategory = categoryKey;
   state.examSetupCategory = categoryKey;
 
@@ -471,7 +475,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
       : "";
     const isStandardNumeric = !preset.examGroup && !isExamMinorPreset(preset) && !(preset.badge && preset.badge.en === "Master");
     const rowTitle = getCleanExamLevelRowTitle(preset, isStandardNumeric);
-    const showRowModes = !sharedModes && Array.isArray(preset.modes) && preset.modes.length > 0;
+    const showRowModes = categoryKey !== "mixed" && !sharedModes && Array.isArray(preset.modes) && preset.modes.length > 0;
     const rowModesHtml = showRowModes
       ? `<span class="exam-row-modes">${escapeHtml(preset.modes.map(getLocalizedExamModeName).join(" · "))}</span>`
       : "";
@@ -481,7 +485,7 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
         ${buildExamLevelTileHtml(preset, examMaxLevelNumber)}
         <span class="exam-level-row-body">
           <span class="exam-level-title">${escapeHtml(rowTitle)}</span>
-          <span class="exam-level-desc">${escapeHtml(tr(preset.desc.de, preset.desc.en))}</span>
+          <span class="exam-level-desc">${escapeHtml(getExamPresetDesc(preset))}</span>
           ${rowModesHtml}
           ${refreshHtml}
         </span>
@@ -510,8 +514,8 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
             <div class="exam-custom-head">
               ${buildExamLevelTileHtml(preset, examMaxLevelNumber)}
               <div class="exam-level-row-body">
-                <h3 class="exam-level-title">${escapeHtml(tr(preset.title.de, preset.title.en))}</h3>
-                <p class="exam-level-desc">${escapeHtml(tr(preset.desc.de, preset.desc.en))}</p>
+                <h3 class="exam-level-title">${escapeHtml(getExamPresetTitleText(preset))}</h3>
+                <p class="exam-level-desc">${escapeHtml(getExamPresetDesc(preset))}</p>
               </div>
               ${bestHtml}
             </div>
@@ -673,6 +677,10 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     </p>
 
     ${configPanelHtml}
+    ${categoryKey === "mixed" ? `<p class="exam-sec-sub">${escapeHtml(tr(
+      "Bei einzelnen Diktaten gilt ein eigenes Wiederholungs-Limit (maximal 2× nachhören).",
+      "Some dictation questions have their own replay limit (up to 2 replays)."
+    ))}</p>` : ""}
 
     ${listenSectionHtml}
 
@@ -681,7 +689,14 @@ function openExamSetupPage(categoryKey = state.activeCategory, options = {}) {
     ${customSectionsHtml}
 
     ${playSectionHtml}
+    ${categoryKey !== "mixed" && !explorerActive ? `
+      <section class="exam-setup-section">
+        <button type="button" class="btn-secondary-action exam-more-btn" data-open-mixed-exams>
+          ${escapeHtml(getCategoryTitle("mixed"))}
+        </button>
+      </section>` : ""}
   `;
+  container.querySelector("[data-open-mixed-exams]")?.addEventListener("click", () => openExamSetupPage("mixed"));
 
   container.querySelectorAll("[data-exam-custom-select]").forEach(sel => {
     sel.addEventListener("change", () => {
@@ -803,6 +818,77 @@ function buildExamQuestionPlan(modes, count) {
   return plan;
 }
 
+const MIXED_EXAM_ALLOWED_MODES = Object.freeze([
+  "interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone",
+  "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion",
+  "cadence", "cadence-minor", "cadence-endings", "cadence-endings-minor", "modulation",
+  "solfege", "melody", "rhythm-meter", "rhythm-dictation", "rhythm-tap",
+  "notation-treble", "notation-bass", "notation-alto", "notation-tenor", "notation-mixed", "notation-grand",
+  "notation-interval-melodic", "notation-interval-harmonic", "notation-interval-mixed",
+  "notation-chords", "notation-key-id", "notation-scales", "notation-meter", "notation-symbols"
+]);
+
+const MIXED_EXAM_DEFAULT_OPTIONS = Object.freeze({
+  rhythmTapReadMode: false,
+  intervalMelodicThenHarmonic: false,
+  melodyStyle: "rhythmic",
+  melodyKeyMode: "fixed",
+  melodyOctaveMode: "single",
+  melodyPulse: true,
+  notationKeyMode: "none",
+  cadencePos: "last",
+  keyMode: "fixed",
+  timeSig: "4/4",
+  rhythmDictationGuided: false,
+  intervalCustomPool: null
+});
+
+// Ganzzahlige, gewichtete Verteilung: zunächst jede Quelle einmal, dann nach Soll-Anteil.
+function buildMixedExamQuestionSpecs(preset, count = preset?.defaultCount) {
+  const slots = preset?.slots || [];
+  if (!slots.length || slots.length > 50 || slots.some(slot => {
+    if (!MIXED_EXAM_ALLOWED_MODES.includes(slot.mode)) return true;
+    const mode = getExerciseModeSpec(slot.mode);
+    return !mode.levels.includes(slot.apply?.[mode.levelSettingKey]);
+  })) return [];
+  const total = Math.max(slots.length, Math.min(50, Math.trunc(Number(count)) || 10));
+  const weights = slots.map(slot => Math.max(1, Number(slot.weight) || 1));
+  const used = slots.map(() => 0);
+  const sum = weights.reduce((a, b) => a + b, 0);
+  const specs = [];
+  for (let i = 0; i < total; i++) {
+    let index = i;
+    if (i >= slots.length) {
+      index = 0;
+      for (let j = 1; j < slots.length; j++) {
+        if (weights[j] * (i + 1) / sum - used[j] > weights[index] * (i + 1) / sum - used[index]) index = j;
+      }
+    }
+    const slot = slots[index];
+    used[index]++;
+    specs.push({
+      mode: slot.mode,
+      category: getCategoryForMode(slot.mode),
+      apply: { ...slot.apply },
+      ...(slot.fixedIntervalPool ? { fixedIntervalPool: [...slot.fixedIntervalPool] } : {}),
+      ...(Number.isInteger(slot.maxReplays ?? preset.maxReplays) ? { maxReplays: slot.maxReplays ?? preset.maxReplays } : {})
+    });
+  }
+  return specs;
+}
+
+function applyMixedExamQuestion(exam, spec) {
+  // Jede Frage beginnt mit den ursprünglichen Einstellungen und neutralen Aufgabenoptionen.
+  state.settings = { ...exam.prevSettings, ...MIXED_EXAM_DEFAULT_OPTIONS };
+  exam.fixedIntervalPool = spec.fixedIntervalPool ? [...spec.fixedIntervalPool] : null;
+  exam.useCustomIntervalRoot = false;
+  applyExamLevelSettings(spec, spec.mode);
+}
+
+function getCurrentExamReplayLimit(exam) {
+  return exam?.questionSpecs?.[exam.currentIdx]?.maxReplays ?? exam?.maxReplays ?? 0;
+}
+
 function buildExamDifficultyPlan(cycle, count) {
   if (!Array.isArray(cycle) || cycle.length === 0) return null;
   const total = Math.max(1, Math.min(50, parseInt(count, 10) || 10));
@@ -904,6 +990,9 @@ function saveActiveExamSession() {
       totalQuestions: exam.totalQuestions,
       currentIdx: Math.max(0, Math.min(exam.totalQuestions, exam.questions.length)),
       plan: Array.isArray(exam.plan) ? exam.plan : [],
+      isMixed: Boolean(exam.isMixed),
+      returnPathId: exam.returnPathId || null,
+      questionSpecs: exam.isMixed ? exam.questionSpecs : null,
       difficultyPlan: Array.isArray(exam.difficultyPlan) ? exam.difficultyPlan : null,
       fixedIntervalPool: Array.isArray(exam.fixedIntervalPool) ? exam.fixedIntervalPool : null,
       useCustomIntervalRoot: Boolean(exam.useCustomIntervalRoot),
@@ -964,6 +1053,26 @@ function loadSavedExamSession() {
     clearActiveExamSession();
     return null;
   }
+  const isMixed = raw.categoryKey === "mixed";
+  let questionSpecs = null;
+  if (isMixed) {
+    // Gespeicherte Quellen müssen exakt zur aktuellen Vorlage passen.
+    const expected = buildMixedExamQuestionSpecs(preset, totalQuestions);
+    if (isExplorerModeEnabled() || raw.isMixed !== true || !Array.isArray(raw.questionSpecs) ||
+        JSON.stringify(raw.questionSpecs) !== JSON.stringify(expected) ||
+        expected.some((spec, idx) => spec.mode !== plan[idx])) {
+      clearActiveExamSession();
+      return null;
+    }
+    if (expected.length !== totalQuestions) {
+      clearActiveExamSession();
+      return null;
+    }
+    questionSpecs = expected;
+  } else if (raw.isMixed) {
+    clearActiveExamSession();
+    return null;
+  }
   const difficultyPlan = Array.isArray(raw.difficultyPlan) && raw.difficultyPlan.length === totalQuestions
     ? raw.difficultyPlan.map(d => (Number.isInteger(d) ? d : null))
     : null;
@@ -974,6 +1083,12 @@ function loadSavedExamSession() {
   const questions = typeof sanitizeExamReviewItem === "function"
     ? rawQuestions.map((item, idx) => sanitizeExamReviewItem(item, idx)).filter(Boolean)
     : rawQuestions;
+
+  if (isMixed && (questions.length !== rawQuestions.length ||
+      questions.some((question, idx) => question.mode !== plan[idx] || question.qIndex !== idx + 1))) {
+    clearActiveExamSession();
+    return null;
+  }
 
   const basePrev = state?.settings ? { ...state.settings } : {};
   if (raw.prevSettings && typeof raw.prevSettings === "object" && !Array.isArray(raw.prevSettings)) {
@@ -997,6 +1112,11 @@ function loadSavedExamSession() {
     totalQuestions,
     currentIdx: Math.max(0, Math.min(totalQuestions, questions.length)),
     plan,
+    isMixed,
+    returnPathId: isMixed && getLearningPathSteps(getLearningPathById(raw.returnPathId)).some(
+      ({ step }) => step.kind === "exam" && step.category === "mixed" && step.preset === preset.id
+    ) ? raw.returnPathId : null,
+    questionSpecs,
     difficultyPlan,
     fixedIntervalPool: fixedIntervalPool && fixedIntervalPool.length > 0 ? fixedIntervalPool : null,
     useCustomIntervalRoot: Boolean(raw.useCustomIntervalRoot),
@@ -1028,6 +1148,9 @@ function restoreActiveExamSessionIfPresent() {
     totalQuestions: saved.totalQuestions,
     currentIdx: saved.currentIdx,
     plan: saved.plan,
+    isMixed: saved.isMixed,
+    returnPathId: saved.returnPathId,
+    questionSpecs: saved.questionSpecs,
     difficultyPlan: saved.difficultyPlan,
     fixedIntervalPool: saved.fixedIntervalPool,
     useCustomIntervalRoot: saved.useCustomIntervalRoot,
@@ -1049,7 +1172,8 @@ function restoreActiveExamSessionIfPresent() {
 
   const nextMode = saved.plan[saved.currentIdx] || saved.preset.modes?.[0] || "cadence";
   const nextDiff = Array.isArray(saved.difficultyPlan) ? saved.difficultyPlan[saved.currentIdx] : null;
-  applyExamLevelSettings(saved.preset, nextMode, Number.isInteger(nextDiff) ? nextDiff : null);
+  if (saved.isMixed) applyMixedExamQuestion(state.exam, saved.questionSpecs[saved.currentIdx]);
+  else applyExamLevelSettings(saved.preset, nextMode, Number.isInteger(nextDiff) ? nextDiff : null);
   switchView("exercise", { preserveBpm: true, skipExamLoad: true, animate: false, skipHistoryPush: true });
   loadCurrentExamQuestion({ suppressAutoPlay: true });
   if (typeof showAppToast === "function") {
@@ -1065,9 +1189,9 @@ function restoreActiveExamSessionIfPresent() {
   return true;
 }
 
-function startCategoryExam(categoryKey, levelId) {
+function startCategoryExam(categoryKey, levelId, options = {}) {
   const preset = getExamPresetById(categoryKey, levelId);
-  if (!preset) return;
+  if (!preset || (categoryKey === "mixed" && (preset.id !== levelId || isExplorerModeEnabled()))) return;
 
   if (state.exam) {
     cleanupActiveExamState({ restoreSettings: true });
@@ -1077,8 +1201,12 @@ function startCategoryExam(categoryKey, levelId) {
   const cfg = explorerActive
     ? { count: 10, feedbackMode: "instant", maxReplays: 0 }
     : (state.examConfig || { count: 10, feedbackMode: "blind", maxReplays: 2 });
-  const total = explorerActive ? 10 : ([10, 20, 50].includes(cfg.count) ? cfg.count : 10);
-  const plan = buildExamQuestionPlan(preset.modes, total);
+  const isMixed = categoryKey === "mixed";
+  const total = explorerActive ? 10 : ([10, 20, 50].includes(cfg.count) ? cfg.count : (preset.defaultCount || 10));
+  const questionSpecs = isMixed ? buildMixedExamQuestionSpecs(preset, total) : null;
+  if (isMixed && questionSpecs.length !== total) return;
+  if (isMixed) prepareAudioNonBlocking();
+  const plan = isMixed ? questionSpecs.map(spec => spec.mode) : buildExamQuestionPlan(preset.modes, total);
   const difficultyPlan = buildExamDifficultyPlan(preset.difficultyCycle, total);
 
   if (categoryKey === "solfege" && typeof getSolfegeLevelConfig === "function") {
@@ -1102,6 +1230,9 @@ function startCategoryExam(categoryKey, levelId) {
     totalQuestions: total,
     currentIdx: 0,
     plan: plan,
+    isMixed,
+    returnPathId: isMixed ? (options.returnPathId || null) : null,
+    questionSpecs,
     difficultyPlan: difficultyPlan,
     fixedIntervalPool: Array.isArray(preset.fixedIntervalPool) ? [...preset.fixedIntervalPool] : null,
     useCustomIntervalRoot: Boolean(preset.isCustomIntervalExam),
@@ -1117,12 +1248,25 @@ function startCategoryExam(categoryKey, levelId) {
   };
 
   saveActiveExamSession();
-  applyExamLevelSettings(preset, plan[0], difficultyPlan ? difficultyPlan[0] : null);
+  if (isMixed) applyMixedExamQuestion(state.exam, questionSpecs[0]);
+  else applyExamLevelSettings(preset, plan[0], difficultyPlan ? difficultyPlan[0] : null);
   switchView("exercise", { preserveBpm: true });
+}
+
+// Bei Kombi-Prüfungen ersetzt «Weiter» die Transportknöpfe, sobald die Antwort feststeht.
+function syncMixedExamPostAnswerDock() {
+  const bar = document.getElementById("examPostAnswerBar");
+  const transport = document.getElementById("exerciseDockBar");
+  if (!bar || !transport) return;
+  const mixed = Boolean(state.exam?.active && state.exam.isMixed);
+  const target = mixed ? transport : document.querySelector("#viewExercise > .bottom-dock");
+  if (target && bar.parentElement !== target) target.appendChild(bar);
+  transport.classList.toggle("is-mixed-exam-next", mixed && !bar.classList.contains("hidden"));
 }
 
 function syncExamExerciseControls() {
   const isExam = Boolean(state?.exam?.active);
+  document.getElementById("viewExercise")?.classList.toggle("is-mixed-exam", isExam && Boolean(state.exam.isMixed));
   const statusEl = document.getElementById("examStatusBar");
   const abortBanner = document.getElementById("examAbortConfirmBanner");
   const postAnswerBar = document.getElementById("examPostAnswerBar");
@@ -1142,6 +1286,7 @@ function syncExamExerciseControls() {
     abortBanner?.classList.add("hidden");
     postAnswerBar?.classList.add("hidden");
   }
+  syncMixedExamPostAnswerDock();
 
   if (answerSoundBtn) answerSoundBtn.classList.toggle("hidden", isExam || !isNotationStaffMode(state?.currentExercise?.type));
   if (listenBtn) listenBtn.classList.toggle("hidden", isExam || state.currentExercise?.isNotationEntry || Boolean(state?.dailyRound?.active) || Boolean(state?.practiceMix?.active) || isNotationSymbolsMode(state?.currentExercise?.type) || isSingMatchMode(state?.currentExercise?.type) || isMidiPlayMode(state?.currentExercise?.type));
@@ -1167,6 +1312,7 @@ function syncExamExerciseControls() {
 function renderExamStatusBar() {
   const exam = state?.exam;
   if (!exam || !exam.active) return;
+  const replayLimit = getCurrentExamReplayLimit(exam);
 
   const modePill = document.getElementById("examModePill");
   const counterPill = document.getElementById("examCounterPill");
@@ -1188,12 +1334,12 @@ function renderExamStatusBar() {
     replayPill.classList.remove("is-warn", "is-exhausted");
     if (isNotationSymbolsMode(curMode)) {
       replayPill.textContent = tr("Ohne Audio", "Visual");
-    } else if (exam.maxReplays === 0) {
+    } else if (replayLimit === 0) {
       replayPill.textContent = tr("Hören: Unbegrenzt", "Audio: Unlimited");
     } else if (!exam.currentPromptPlayedOnce) {
-      replayPill.textContent = tf("1× Start + {left}× nachhören", "1× Start + {left}× replay", { left: exam.maxReplays });
+      replayPill.textContent = tf("1× Start + {left}× nachhören", "1× Start + {left}× replay", { left: replayLimit });
     } else {
-      const left = Math.max(0, exam.maxReplays - exam.currentReplaysUsed);
+      const left = Math.max(0, replayLimit - exam.currentReplaysUsed);
       if (left === 0) {
         replayPill.textContent = tr("Kein Replay mehr", "No replays left");
         replayPill.classList.add("is-exhausted");
@@ -1213,6 +1359,7 @@ function renderExamStatusBar() {
 function tryConsumeExamReplay(options = {}) {
   const exam = state?.exam;
   if (!exam || !exam.active) return true;
+  const replayLimit = getCurrentExamReplayLimit(exam);
 
   if (exam.currentAnswered && !options.isInitialAuto) {
     return false;
@@ -1224,13 +1371,13 @@ function tryConsumeExamReplay(options = {}) {
     return true;
   }
 
-  if (exam.maxReplays === 0) {
+  if (replayLimit === 0) {
     exam.currentReplaysUsed += 1;
     renderExamStatusBar();
     return true;
   }
 
-  if (exam.currentReplaysUsed >= exam.maxReplays) {
+  if (exam.currentReplaysUsed >= replayLimit) {
     renderExamStatusBar();
     const fnEl = document.getElementById("stageFunctionText");
     if (fnEl && !exam.currentAnswered) {
@@ -1272,15 +1419,18 @@ function loadCurrentExamQuestion(options = {}) {
   stopPlayback();
   hideExamAbortBanner();
   document.getElementById("examPostAnswerBar")?.classList.add("hidden");
+  syncMixedExamPostAnswerDock();
 
   const preset = getExamPresetById(exam.categoryKey, exam.levelId);
   const planMode = exam.plan[exam.currentIdx] || preset?.modes?.[0] || "cadence";
   const planDiff = Array.isArray(exam.difficultyPlan) ? exam.difficultyPlan[exam.currentIdx] : null;
-  applyExamLevelSettings(preset, planMode, Number.isInteger(planDiff) ? planDiff : null);
+  if (exam.isMixed) applyMixedExamQuestion(exam, exam.questionSpecs[exam.currentIdx]);
+  else applyExamLevelSettings(preset, planMode, Number.isInteger(planDiff) ? planDiff : null);
 
   exam.currentAnswered = false;
   exam.currentPromptPlayedOnce = false;
   exam.currentReplaysUsed = 0;
+  exam.lastPlayTriggerAt = 0;
 
   generateExercise();
   state.updateHeaderSubtext();
@@ -1302,6 +1452,23 @@ function buildExamChoiceSnapshot(ex, chosenKey) {
   const targetKey = ex.targetItem?.key || null;
   const type = ex.type;
 
+  if (type === "modulation") {
+    const bars = chords => chords.map(chord => ({ notes: chord.notes, bass: chord.bass }));
+    return {
+      type,
+      activeBpm: 135,
+      bars: bars(ex.chords),
+      chosenBars: MODULATION_RELATIONS.includes(chosenKey) ? bars(modulationChords(ex, chosenKey)) : null,
+      chosenKey,
+      targetKey
+    };
+  }
+  if (isNotationTheoryMode(type)) {
+    return {
+      type, chosenKey, targetKey,
+      rootStep: ex.rootStep, meterVariant: ex.meterVariant
+    };
+  }
   if (type === "cadence") {
     return {
       type: "cadence",
@@ -1459,7 +1626,9 @@ function showExamPostAnswerNextBar() {
   const isLast = exam.currentIdx >= exam.totalQuestions - 1;
   nextBtn.textContent = isLast ? tr("Auswertung ansehen →", "View Results →") : tr("Nächste Frage →", "Next Question →");
   bar.classList.remove("hidden");
+  syncMixedExamPostAnswerDock();
   updatePlayButtonUI(false);
+  if (exam.isMixed) queueFitExerciseLayout(false);
 }
 
 function scheduleExamAutoAdvance(delayMs = 260) {
@@ -2720,6 +2889,9 @@ function skipCurrentExamQuestion() {
       flowScenarioId: ex.flowScenarioId || null,
       promptText: ex.promptKind === "meaning-to-symbol" ? (ex.promptQuestion || "") : (ex.promptTitle || "")
     };
+  } else if (isNotationTheoryMode(curMode) && ex?.targetItem) {
+    targetLabel = getExamChoiceDisplayText(curMode, ex.targetItem.key);
+    snapshot = buildExamChoiceSnapshot(ex, null);
   } else if (ex?.isIntervalReading && ex.targetItem) {
     targetLabel = ex.targetItem.displayName;
     snapshot = getNotationPairSnapshot(ex);
@@ -2845,9 +3017,15 @@ function cancelExamAbort() {
 function abortCategoryExam() {
   if (!state?.exam?.active) return;
   const cat = state.exam.categoryKey || state.examSetupCategory || "interval";
+  const returnPathId = state.exam.returnPathId;
   stopPlayback();
   cleanupActiveExamState({ restoreSettings: true });
-  openExamSetupPage(cat, { skipHistoryPush: true });
+  if (returnPathId) {
+    state.learningPathViewId = returnPathId;
+    switchView("path-detail", { skipHistoryPush: true });
+  } else {
+    openExamSetupPage(cat, { skipHistoryPush: true });
+  }
 }
 
 function completeCategoryExam() {
@@ -2919,11 +3097,12 @@ function completeCategoryExam() {
   }
 
   cleanupActiveExamState({ restoreSettings: true });
+  if (exam.returnPathId) state.learningPathViewId = exam.returnPathId;
   openExamResultView(entry?.id || null, {
     entryObj: entry,
     isNewBest: isNewBest,
     refreshPassed,
-    returnView: "exam-setup"
+    returnView: exam.returnPathId ? "path-detail" : "exam-setup"
   });
 }
 
@@ -2961,7 +3140,7 @@ function renderExamResultView() {
 
   const badge = getLauschebaerExamBadge(entry.percent);
   const preset = getExamPresetById(entry.categoryKey, entry.levelId);
-  const levelTitle = preset ? tr(preset.title.de, preset.title.en) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
+  const levelTitle = preset ? getExamPresetTitleText(preset) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
 
   // Schwächstes Modul ermitteln
   let weakest = null;
@@ -3108,7 +3287,7 @@ function renderExamResultView() {
         </div>
         <div class="exam-metric-cell">
           <span class="exam-metric-val">${escapeHtml(entry.feedbackMode === "instant" ? tr("Sofort", "Instant") : tr("Blind", "Blind"))}</span>
-          <span class="exam-metric-lbl">${escapeHtml(entry.maxReplays === 0 ? tr("Unbegrenzt", "Unlimited") : tr("Max. 2× Replay", "Max 2× Replay"))}</span>
+          <span class="exam-metric-lbl">${escapeHtml(entry.categoryKey === "mixed" && entry.maxReplays === 0 && (preset?.maxReplays === 2 || preset?.slots.some(slot => slot.maxReplays === 2)) ? tr("Je nach Frage", "Varies by question") : entry.maxReplays === 0 ? tr("Unbegrenzt", "Unlimited") : tr("Max. 2× Replay", "Max 2× Replay"))}</span>
         </div>
       </div>
     </section>
@@ -3174,8 +3353,10 @@ function renderExamResultView() {
 function launchWeakestExamModule(entry, weakestMode) {
   if (!entry || !weakestMode) return;
   const preset = getExamPresetById(entry.categoryKey, entry.levelId);
-  if (preset && preset.apply) {
-    Object.assign(state.settings, preset.apply);
+  const slot = entry.categoryKey === "mixed" ? preset?.slots.find(source => source.mode === weakestMode) : preset;
+  if (slot?.apply) {
+    if (entry.categoryKey === "mixed") Object.assign(state.settings, MIXED_EXAM_DEFAULT_OPTIONS);
+    Object.assign(state.settings, slot.apply);
   }
   state.setMode(weakestMode);
   state.exerciseReturnView = "exam-result";
@@ -3188,11 +3369,24 @@ function playSingleExamReviewSnapshot(snap, side) {
   const currentId = audioEngine.playbackId;
   const type = snap.type;
 
-  if (type === "cadence" || type === "cadence-ending") {
+  if (isNotationTheoryMode(type)) {
+    if (!getNotationTheoryPool(type, getNotationMaxLevel(type)).includes(key)) return 0;
+    const ex = {
+      type, reviewKey: snap.targetKey,
+      rootStep: Number.isInteger(snap.rootStep) ? Math.max(-2, Math.min(3, snap.rootStep)) : 0,
+      meterVariant: Number.isInteger(snap.meterVariant) ? Math.max(0, Math.min(3, snap.meterVariant)) : 0
+    };
+    if (type === "notation-meter") ex.groups = notationMeterBar(key, ex.meterVariant);
+    return playNotationTheoryExample(ex, key);
+  }
+
+  if (type === "cadence" || type === "cadence-ending" || type === "modulation") {
     const bpm = snap.activeBpm || 120;
     const timing = getCadenceStepTiming(bpm, snap.activeTimeSig || "4/4");
     let bars = Array.isArray(snap.bars) ? [...snap.bars] : [];
-    if (type === "cadence-ending") {
+    if (type === "modulation") {
+      if (side === "chosen" && Array.isArray(snap.chosenBars)) bars = snap.chosenBars;
+    } else if (type === "cadence-ending") {
       if (side === "chosen" && key) {
         const altKeys = buildCadenceEndingAlternativeKeys({
           degreeKeys: snap.degreeKeys, tonality: snap.tonality, endingLevel: snap.endingLevel
@@ -3560,7 +3754,7 @@ function renderExamBestList(history) {
   const bestLabel = tr("Bestwert", "Best");
   listEl.innerHTML = rows.map(([categoryKey, { best }]) => {
     const preset = getExamPresetById(best.categoryKey, best.levelId);
-    const levelShort = preset ? tr(preset.title.de, preset.title.en) : tf("Stufe {n}", "Level {n}", { n: best.levelNumber });
+    const levelShort = preset ? getExamPresetTitleText(preset) : tf("Stufe {n}", "Level {n}", { n: best.levelNumber });
     const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(categoryKey) : "";
     return `
       <button type="button" class="account-row account-exam-row" data-open-exam-result="${escapeHtml(best.id)}">
@@ -3649,7 +3843,7 @@ function renderExamHistoryCard() {
 
   const rowsHtml = visible.map(entry => {
     const preset = getExamPresetById(entry.categoryKey, entry.levelId);
-    const levelShort = preset ? tr(preset.title.de, preset.title.en) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
+    const levelShort = preset ? getExamPresetTitleText(preset) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
     const pctCls = entry.percent >= 80 ? "is-ok" : (entry.percent >= 50 ? "is-mid" : "is-low");
     const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
     return `

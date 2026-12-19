@@ -804,8 +804,10 @@ class AppState {
     } else if (this.currentView === "exercise" && this.exam?.active) {
       const curQ = Math.min((this.exam.currentIdx || 0) + 1, this.exam.totalQuestions || 1);
       const presetMeta = typeof getExamPresetById === "function" ? getExamPresetById(this.exam.categoryKey, this.exam.levelId) : null;
-      const levelLbl = presetMeta ? (tr(presetMeta.title.de, presetMeta.title.en)) : "";
-      mainTitle.textContent = tf("Prüfung: {cat}", "Exam: {cat}", { cat: getCategoryTitle(this.exam.categoryKey) });
+      const levelLbl = presetMeta ? (getExamPresetTitleText(presetMeta)) : "";
+      mainTitle.textContent = this.exam.isMixed
+        ? getLocalizedExamModeName(this.exam.plan[this.exam.currentIdx] || this.settings.mode)
+        : tf("Prüfung: {cat}", "Exam: {cat}", { cat: getCategoryTitle(this.exam.categoryKey) });
       el.textContent = `${levelLbl ? `${levelLbl} • ` : ""}${tf("Frage {n} / {tot}", "Question {n} / {tot}", { n: curQ, tot: this.exam.totalQuestions })}`;
     } else if (this.currentView === "exercise" && this.dailyRound?.active && typeof getDailyRoundHeaderText === "function") {
       // Tagesrunde: Teil & Fortschritt statt der Stufen-Zusammenfassung

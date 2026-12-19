@@ -172,6 +172,12 @@ module.exports = (t) => {
     sb.switchView = (view) => { state.currentView = view; };
     state.examConfig = { count: 50, feedbackMode: "blind", maxReplays: 2 };
     for (const [cat, def] of Object.entries(levels)) {
+      if (cat === "mixed") {
+        assert.equal(sb.filterExplorerExamPresets(cat, def.presets).length, 0);
+        sb.startCategoryExam(cat, def.presets[0].id);
+        assert.equal(state.exam, null);
+        continue;
+      }
       if (hidden.includes(cat)) continue;
       const presets = sb.filterExplorerExamPresets(cat, def.presets);
       if (!presets.length) problems.push(`${cat}: keine Prüfung im Entdecker-Modus`);

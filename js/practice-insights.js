@@ -883,7 +883,7 @@ function renderPracticeDaySheet(dayKeyOverride = null) {
         <div class="exam-card-group">
           ${dayExams.map(entry => {
             const preset = typeof getExamPresetById === "function" ? getExamPresetById(entry.categoryKey, entry.levelId) : null;
-            const levelShort = preset ? tr(preset.title.de, preset.title.en) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
+            const levelShort = preset ? getExamPresetTitleText(preset) : tf("Stufe {n}", "Level {n}", { n: entry.levelNumber });
             const tile = typeof getAccountCategoryTileHtml === "function" ? getAccountCategoryTileHtml(entry.categoryKey) : "";
             const timeStr = formatPracticeCalendarDate(new Date(Number(entry.completedAt) || Date.now()), { hour: "2-digit", minute: "2-digit" });
             const durStr = typeof formatExamDuration === "function" ? formatExamDuration(entry.durationSec) : "";

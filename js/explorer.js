@@ -199,6 +199,7 @@ function applyExplorerCategoryNodeFilter(container, categoryKey) {
 
 function filterExplorerExamPresets(categoryKey, presets) {
   if (!isExplorerModeEnabled() || !Array.isArray(presets)) return presets;
+  if (categoryKey === "mixed") return [];
   const filtered = presets.filter(p => {
     // Eigene Zusammenstellung und prüfungsnahe Umfänge (alle Intervalle bis zur Oktave) bleiben ausgeblendet
     if (!p || p.isCustomIntervalExam || p.isCustomSolfegeExam || p.examGroup === "range") return false;
@@ -421,7 +422,7 @@ function setExplorerMode(enabled, options = {}) {
   if (next) {
     const view = state.currentView;
     const hiddenCat = (view === "category" || view === "category-help" || view === "exam-setup") &&
-      EXPLORER_MODE_POLICY.hiddenCategories.includes(state.activeCategory);
+      (EXPLORER_MODE_POLICY.hiddenCategories.includes(state.activeCategory) || state.activeCategory === "mixed");
     const hiddenTool = EXPLORER_MODE_POLICY.hiddenTools.includes(view);
     if (hiddenCat || hiddenTool) {
       switchView("home", { animate: false, skipHistoryPush: true });

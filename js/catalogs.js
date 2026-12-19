@@ -2110,6 +2110,79 @@ function createDefaultMixes() {
   ];
 }
 
+// Gemischte Prüfungen: jede Quelle trägt ihre eigenen Stufen- und Aufgabenoptionen.
+const MIXED_EXAM_PRESETS = [
+  {
+    id: "mixed_d1_final", levelNumber: 1,
+    title: () => tr("Kombi-Prüfung · Grundstufe", "Combined Exam · Foundation"),
+    desc: () => tr("Takt, Intervalle bis zur Quinte, Noten und Dreiklänge.", "Metre, intervals up to the fifth, notes and triads."),
+    slots: [
+      { mode: "rhythm-meter", apply: { rhythmMeterDifficulty: 1 }, weight: 2 },
+      { mode: "interval-melodic", apply: { intervalDifficulty: 11 }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[11], weight: 3 },
+      { mode: "notation-treble", apply: { notationDifficulty: 2 }, weight: 2 },
+      { mode: "notation-key-id", apply: { notationDifficulty: 1 }, weight: 1 },
+      { mode: "interval-chords", apply: { chordDifficulty: 1 }, weight: 2 },
+      { mode: "notation-chords", apply: { notationDifficulty: 1 }, weight: 2 }
+    ]
+  },
+  {
+    id: "mixed_d2_final", levelNumber: 2,
+    title: () => tr("Kombi-Prüfung · Aufbaustufe", "Combined Exam · Intermediate"),
+    desc: () => tr("Vier Taktarten, Intervalle bis zur Oktave, Melodien und Tonarten.", "Four time signatures, intervals up to the octave, melodies and keys."),
+    slots: [
+      { mode: "rhythm-dictation", apply: { rhythmDictationDifficulty: 2 }, weight: 2 },
+      { mode: "interval-harmonic", apply: { intervalDifficulty: 12 }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[12], weight: 3 },
+      { mode: "melody", apply: { melodyRange: "full", melodyStyle: "dictation" }, weight: 2, maxReplays: 2 },
+      { mode: "notation-key-id", apply: { notationDifficulty: 3 }, weight: 1 },
+      { mode: "notation-chords", apply: { notationDifficulty: 2 }, weight: 1 },
+      { mode: "interval-chords", apply: { chordDifficulty: 2 }, weight: 1 }
+    ]
+  },
+  {
+    id: "mixed_d3_final", levelNumber: 3,
+    title: () => tr("Kombi-Prüfung · Oberstufe", "Combined Exam · Advanced"),
+    desc: () => tr("Tritonus, Umkehrungen, Septakkorde und Melodiediktat.", "Tritone, inversions, seventh chords and melodic dictation."),
+    slots: [
+      { mode: "rhythm-dictation", apply: { rhythmDictationDifficulty: 8 }, weight: 2 },
+      { mode: "interval-melodic-down", apply: { intervalDifficulty: 13 }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[13], weight: 2 },
+      { mode: "chord-inversions", apply: { chordInversionDifficulty: 4 }, weight: 2 },
+      { mode: "notation-chords", apply: { notationDifficulty: 4 }, weight: 2 },
+      { mode: "melody", apply: { melodyRange: "long-minor", melodyStyle: "dictation", melodyKeyMode: "random" }, weight: 2, maxReplays: 2 }
+    ]
+  },
+  {
+    id: "mixed_school_final", levelNumber: 4,
+    title: () => tr("Kombi-Prüfung · Leistungsfach", "Combined Exam · Advanced School"),
+    desc: () => tr("Hördiktate, Akkordtypen, Kadenzen und Schlussarten.", "Dictation, chord qualities, cadences and endings."),
+    slots: [
+      { mode: "rhythm-dictation", apply: { rhythmDictationDifficulty: 8 }, weight: 2 },
+      { mode: "interval-melodic", apply: { intervalDifficulty: 13, intervalMelodicThenHarmonic: true }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[13], weight: 2 },
+      { mode: "melody", apply: { melodyRange: "long-major", melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" }, weight: 2, maxReplays: 2 },
+      { mode: "chord-type-inversion", apply: { chordTypeInversionDifficulty: 2 }, weight: 2 },
+      { mode: "cadence-endings-minor", apply: { cadenceEndingDifficulty: 2 }, weight: 1 },
+      { mode: "notation-interval-mixed", apply: { notationDifficulty: 7 }, weight: 1 }
+    ]
+  },
+  {
+    id: "mixed_college_final", levelNumber: 5,
+    title: () => tr("Kombi-Prüfung · Hochschulgrundlagen", "Combined Exam · College Foundations"),
+    desc: () => tr("Intervalle, Akkordlagen, Modulationen und Diktate.", "Intervals, chord voicings, modulations and dictation."),
+    slots: [
+      { mode: "rhythm-dictation", apply: { rhythmDictationDifficulty: 8 }, weight: 1 },
+      { mode: "interval-harmonic", apply: { intervalDifficulty: 13 }, fixedIntervalPool: INTERVAL_RANGE_LEVEL_POOLS[13], weight: 1 },
+      { mode: "melody", apply: { melodyRange: "long-minor", melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" }, weight: 2, maxReplays: 2 },
+      { mode: "chord-type-inversion", apply: { chordTypeInversionDifficulty: 4 }, weight: 2 },
+      { mode: "cadence-minor", apply: { difficulty: 5, cadencePos: "random" }, weight: 1 },
+      { mode: "modulation", apply: { modulationLevel: 4 }, weight: 1 },
+      { mode: "notation-interval-mixed", apply: { notationDifficulty: 8 }, weight: 1 },
+      { mode: "solfege", apply: { solfegeDifficulty: 18 }, weight: 1 }
+    ]
+  }
+].map(preset => ({
+  ...preset, category: "mixed", defaultCount: 10,
+  modes: [...new Set(preset.slots.map(slot => slot.mode))]
+}));
+
 const EXAM_CATEGORY_LEVELS = {
   interval: {
     accent: "peach",
@@ -3037,7 +3110,8 @@ const EXAM_CATEGORY_LEVELS = {
         apply: { notationDifficulty: 6, notationKeyMode: "easy" }
       }
     ]
-  }
+  },
+  mixed: { accent: "lilac", presets: MIXED_EXAM_PRESETS }
 };
 
 // Prüfungs-Snapshots (Wiedergabe & Notenbild in der Auswertung) haben je Übungsart eine andere Form.
@@ -4419,6 +4493,7 @@ function getCategoryForMode(mode) {
  */
 function getCategoryTitle(categoryKey) {
   const catNames = {
+    mixed: tr("Kombi-Prüfungen", "Combined Exams"),
     cadence: tr("Kadenzen", "Cadences"),
     interval: tr("Intervalle", "Intervals"),
     chords: tr("Akkorde", "Chords"),

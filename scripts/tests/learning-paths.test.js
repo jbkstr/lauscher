@@ -71,12 +71,12 @@ module.exports = t => {
     assert.equal(complete.pct, 100);
     assert.equal(complete.next, null);
     assert.equal(complete.optionalDone, 0);
-    assert.equal(complete.optionalTotal, 2);
+    assert.equal(complete.optionalTotal, 3);
     const optional = steps(path.id).filter(s => s.optional);
     profile.levelStats[sb.getLearningPathStepKey(optional[0])] = [30, 0xFFFFF, 20500, 3, 1, 0, 20507, 0];
     const withOptional = sb.getLearningPathProgress(path);
     assert.equal(withOptional.optionalDone, 1);
-    assert.equal(withOptional.optionalTotal, 2);
+    assert.equal(withOptional.optionalTotal, 3);
     assert.equal(withOptional.done, complete.done);
     assert.equal(withOptional.total, complete.total);
     assert.equal(withOptional.pct, 100);
@@ -94,7 +94,7 @@ module.exports = t => {
       "entrance-ear": ["notation-build-mixed:8", "notation-chord-build:5"]
     };
     for (const [id, keys] of Object.entries(expected)) {
-      const optional = steps(id).filter(step => step.optional);
+      const optional = steps(id).filter(step => step.optional && step.kind === "practice");
       assert.deepEqual(optional.map(sb.getLearningPathStepKey), keys);
       for (const step of optional) {
         const key = sb.getLearningPathStepKey(step);
@@ -112,6 +112,35 @@ module.exports = t => {
         assert.equal(state.settings.notationKeyMode, "none");
         assert.equal(sb.getPracticeNodeKeyFromSettings(), categoryKey);
       }
+    }
+  });
+
+  t.test("Kombi-Abschlussprüfungen stehen optional in der letzten Etappe von P1–P5", ctx => {
+    const state = ctx.resetAppState();
+    const expected = {
+      "theory-ear-1": "mixed_d1_final",
+      "theory-ear-2": "mixed_d2_final",
+      "theory-ear-3": "mixed_d3_final",
+      "advanced-music": "mixed_school_final",
+      "entrance-ear": "mixed_college_final"
+    };
+    for (const [id, presetId] of Object.entries(expected)) {
+      const path = sb.getLearningPathById(id);
+      const entry = sb.getLearningPathSteps(path).find(({ step }) => step.category === "mixed");
+      assert.equal(entry.stageIdx, path.stages.length - 1);
+      assert.equal(entry.step.preset, presetId);
+      assert.equal(entry.step.optional, true);
+      assert.equal(sb.getExamPresetById("mixed", presetId).id, presetId);
+      const before = sb.getLearningPathProgress(path);
+      state.profile.examHistory.push({ categoryKey: "mixed", levelId: presetId, percent: 80 });
+      const after = sb.getLearningPathProgress(path);
+      assert.equal(after.optionalDone, before.optionalDone + 1);
+      assert.equal(after.done, before.done);
+      assert.equal(after.total, before.total);
+      assert.equal(after.pct, before.pct);
+      sb.isExplorerModeEnabled = () => true;
+      assert.ok(!sb.getLearningPathProgress(path).entries.some(({ step }) => step.category === "mixed"));
+      sb.isExplorerModeEnabled = () => false;
     }
   });
 

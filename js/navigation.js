@@ -1129,7 +1129,8 @@ function navigateBackFromUI() {
   } else if (state.currentView === "exam-result") {
     switchView(state.examResultReturnView || "exam-setup", { skipHistoryPush: true });
   } else if (state.currentView === "exam-setup") {
-    openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
+    if (state.examSetupCategory === "mixed") switchView("home", { skipHistoryPush: true });
+    else openCategoryPage(state.examSetupCategory || state.activeCategory, { sectionId: null, skipHistoryPush: true });
   } else if (state.currentView === "knowledge-detail") {
     // Aus „Warum klingt das so?“ zurück in die laufende Übung: Tempo nicht zurücksetzen
     switchView(state.knowledgeReturnView || "knowledge", { skipHistoryPush: true, preserveBpm: state.knowledgeReturnView === "exercise" });
