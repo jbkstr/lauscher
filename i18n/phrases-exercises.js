@@ -16255,16 +16255,6 @@ registerColocatedPhrases({
     tr: "Ses perdesini yükselt",
     ar: "رفع طبقة النغمة"
   },
-  "Wähle zuerst den Notenwert und tippe dann die Tonhöhe ins Notensystem. Mit ↑/↓ und ♯/♭/♮ korrigierst du die letzte Note.": {
-    fr: "Choisis d’abord la valeur rythmique, puis touche la hauteur sur la portée. Avec ↑/↓ et ♯/♭/♮, tu corriges la dernière note.",
-    es: "Elige primero la figura rítmica y luego toca la altura en el pentagrama. Con ↑/↓ y ♯/♭/♮ ajustas la última nota.",
-    it: "Scegli prima il valore ritmico e poi tocca l’altezza sul pentagramma. Con ↑/↓ e ♯/♭/♮ correggi l’ultima nota.",
-    pl: "Najpierw wybierz wartość nuty, a potem stuknij wysokość na pięciolinii. Za pomocą ↑/↓ i ♯/♭/♮ poprawisz ostatnią nutę.",
-    uk: "Спочатку обери тривалість ноти, а потім торкнися висоти на нотному стані. Кнопками ↑/↓ і ♯/♭/♮ виправляй останню ноту.",
-    ur: "پہلے نوٹ ویلیو چنیں، پھر اسٹاف پر سُر ٹیپ کریں۔ ↑/↓ اور ♯/♭/♮ سے آخری نوٹ درست کریں۔",
-    tr: "Önce nota değerini seç, sonra ses perdesini porteye dokunarak gir. ↑/↓ ve ♯/♭/♮ ile son notayı düzeltebilirsin.",
-    ar: "اختر القيمة الزمنية أولًا، ثم انقر طبقة النغمة على المدرج. استخدم ↑/↓ و♯/♭/♮ لتعديل آخر نغمة."
-  },
   "Ein Vorzeichen gilt für dieselbe Note in derselben Oktave bis zum Taktstrich. Fehler werden getrennt nach Rhythmus und Tonhöhe je Takt angezeigt.": {
     fr: "Une altération s’applique à la même note dans la même octave jusqu’à la barre de mesure. Les erreurs s’affichent par mesure, séparément pour le rythme et la hauteur.",
     es: "Una alteración se mantiene para la misma nota en la misma octava hasta la línea divisoria. Los errores se muestran por compás, separados por ritmo y altura.",
@@ -16724,5 +16714,15 @@ registerColocatedPhrases({
     ur: "دھنیں دہرائیں",
     tr: "Melodiyi tekrarla",
     ar: "كرّر الألحان بصوتك"
+  },
+  "Wähle den Notenwert und tippe auf + oder direkt ins Notensystem. Tippe eine gesetzte Note an, um sie mit ↑/↓ und ♯/♭/♮ zu korrigieren.": {
+    fr: "Choisis la valeur rythmique, puis touche + ou directement sur la portée. Touche une note placée pour la corriger avec ↑/↓ et ♯/♭/♮.",
+    es: "Elige la figura rítmica y toca + o directamente en el pentagrama. Toca una nota colocada para ajustarla con ↑/↓ y ♯/♭/♮.",
+    it: "Scegli il valore ritmico e tocca + o direttamente sul pentagramma. Tocca una nota inserita per correggerla con ↑/↓ e ♯/♭/♮.",
+    pl: "Wybierz wartość nuty i stuknij + lub bezpośrednio w pięciolinię. Stuknij wstawioną nutę, aby poprawić ją przyciskami ↑/↓ i ♯/♭/♮.",
+    uk: "Обери тривалість ноти й торкнися + або прямо нотного стану. Торкнися поставленої ноти, щоб виправити її кнопками ↑/↓ і ♯/♭/♮.",
+    ur: "نوٹ ویلیو چنیں اور + پر یا براہِ راست اسٹاف پر ٹیپ کریں۔ کسی بھی لگائے گئے نوٹ پر ٹیپ کر کے ↑/↓ اور ♯/♭/♮ سے اسے درست کریں۔",
+    tr: "Nota değerini seç ve + düğmesine ya da doğrudan porteye dokun. Yerleştirdiğin bir notaya dokunarak ↑/↓ ve ♯/♭/♮ ile düzeltebilirsin.",
+    ar: "اختر القيمة الزمنية ثم انقر على + أو مباشرة على المدرج. انقر على أي نغمة موضوعة لتعديلها باستخدام ↑/↓ و♯/♭/♮."
   }
 });

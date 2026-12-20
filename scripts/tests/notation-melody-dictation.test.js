@@ -583,4 +583,77 @@ module.exports = t => {
     assert.equal(spy.count("playStep"), beforeStop);
     assert.equal(st.isPlaying, false);
   });
+
+  t.test("Freies Melodiediktat: Plus-Button ganz links, aktive Note markiert & frühere Noten per Auswahl bearbeitbar", ctx => {
+    const st = setup(ctx, 1, "none");
+    const ex = st.currentExercise;
+
+    // 1. Plus-Button steht ganz links in der Notenwert-Reihe (vor Halbe/Viertel/Achtel)
+    const btnGrid = sb.document.getElementById("degreeButtonsGrid");
+    sb.renderMelodyDictationControls({ ex, btnGrid });
+    const valRow = btnGrid.children.find(el => String(el.className || "").includes("melody-dict-values"));
+    assert.ok(valRow && valRow.children.length === 7, "Wert-Reihe hat 7 Tasten");
+    assert.equal(valRow.children[0].dataset.melodyVal, "add-note");
+    assert.equal(valRow.children[1].dataset.melodyVal, "half");
+
+    // 2. Drei Noten in Takt 1 und eine Note in Takt 2 eingeben
+    assert.equal(sb.selectMelodyDictationValue(ex, "quarter"), true);
+    assert.equal(sb.appendMelodyDictationNote(ex, 0), true);
+    assert.equal(sb.appendMelodyDictationNote(ex, 2), true);
+    assert.equal(sb.appendMelodyDictationNote(ex, 4), true);
+    assert.equal(ex.selectedEventIndex, 2);
+
+    // SVG markiert standardmäßig die letzte gesetzte Note (Index 2) mit Fokus-Kapsel
+    const svgAfterAppend = sb.buildMelodyDictationSVG(ex);
+    assert.match(svgAfterAppend, /class="melody-dict-event is-selected" data-melody-bar="0" data-melody-event="2"/);
+    assert.ok(svgAfterAppend.includes("melody-dict-event-focus"));
+    assert.ok(svgAfterAppend.includes("melody-dict-event-hit"));
+
+    // 3. Frühere Note (Index 0) auswählen und gezielt per ↑, ♯, Haltebogen bearbeiten
+    assert.equal(sb.selectMelodyDictationEvent(ex, 0, 0), true);
+    assert.equal(ex.selectedEventIndex, 0);
+    assert.equal(ex.cursorStep, 0);
+    const svgSelected0 = sb.buildMelodyDictationSVG(ex);
+    assert.match(svgSelected0, /class="melody-dict-event is-selected" data-melody-bar="0" data-melody-event="0"/);
+    assert.doesNotMatch(svgSelected0, /class="melody-dict-event is-selected" data-melody-bar="0" data-melody-event="2"/);
+
+    assert.equal(sb.nudgeMelodyDictationPitch(ex, 1), true);
+    assert.equal(ex.draftBars[0][0].staffStep, 1);
+    assert.equal(ex.draftBars[0][1].staffStep, 2);
+    assert.equal(ex.draftBars[0][2].staffStep, 4);
+
+    assert.equal(sb.toggleMelodyDictationAccidental(ex, 1), true);
+    assert.equal(ex.draftBars[0][0].sign, 1);
+    assert.equal(ex.draftBars[0][2].sign, 0);
+
+    assert.equal(sb.toggleMelodyDictationTie(ex), true);
+    assert.equal(ex.draftBars[0][0].tiedToNext, true);
+
+    // 4. Löschen entfernt die ausgewählte Note (Index 0) und Undo stellt Note + Auswahl wieder her
+    assert.equal(sb.deleteLastMelodyDictationEvent(ex), true);
+    assert.equal(ex.draftBars[0].length, 2);
+    assert.equal(ex.draftBars[0][0].staffStep, 2);
+    assert.equal(ex.selectedEventIndex, 0);
+
+    assert.equal(sb.undoMelodyDictation(ex), true);
+    assert.equal(ex.draftBars[0].length, 3);
+    assert.equal(ex.draftBars[0][0].staffStep, 1);
+    assert.equal(ex.draftBars[0][0].sign, 1);
+    assert.equal(ex.selectedEventIndex, 0);
+
+    // 5. Auswahl einer Note in einem anderen Takt wechselt Takt und Auswahl gemeinsam
+    assert.equal(sb.selectMelodyDictationBar(ex, 1), true);
+    assert.equal(sb.appendMelodyDictationNote(ex, 6), true);
+    assert.equal(ex.activeBar, 1);
+    assert.equal(ex.selectedEventIndex, 0);
+    assert.equal(sb.selectMelodyDictationEvent(ex, 0, 1), true);
+    assert.equal(ex.activeBar, 0);
+    assert.equal(ex.selectedEventIndex, 1);
+
+    // 6. Nach Auflösung keine aktive Auswahlmarkierung mehr im SVG
+    ex.entryResult = "correct";
+    const svgResolved = sb.buildMelodyDictationSVG(ex);
+    assert.ok(!svgResolved.includes("melody-dict-event-focus"));
+    assert.ok(!svgResolved.includes("melody-dict-event-hit"));
+  });
 };

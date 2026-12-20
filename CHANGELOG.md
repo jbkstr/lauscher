@@ -12,6 +12,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 - Linked free rhythm and melody dictations as optional deepening steps in the Advanced Music Course (P4) and Music College Foundations (P5) learning paths without affecting existing 100% completions.
 
 **Improved**
+- Improved free melody dictation entry: moved the `+` insert-note button to the top-left with an accent colour, highlighted the active note on the staff, and made previously placed notes tappable for pitch, accidental, tie and delete edits.
 - Localized Sing Melodies and Sight-Singing in French, Spanish, Italian, Polish, Ukrainian, Urdu, Turkish and Arabic.
 - Overhauled the refresher system so higher mastered or actively practised levels supersede lower ones in the same track, intervals stretch from 14 to 180 days with a 3-task check, gentle step-back and permanent completion, category pages show at most one refresher suggestion with a "Later" snooze button, passed exams refresh covered practice levels and supersede lower exam repeats, and daily rounds & reminders focus on the active learning path or chosen focuses with a cooldown between refresher rounds.
 
