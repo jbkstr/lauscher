@@ -585,136 +585,6 @@ function markBeginnerExerciseNodes(container) {
 
 const CATEGORY_CHEVRON_SVG = `<svg class="category-type-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>`;
 
-function getCategoryBadgeSVG(kind) {
-  let body = "";
-  if (kind === "treble") {
-    body = `
-      <g opacity="0.24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-        <line x1="9" y1="15" x2="39" y2="15"/>
-        <line x1="9" y1="20" x2="39" y2="20"/>
-        <line x1="9" y1="25" x2="39" y2="25"/>
-        <line x1="9" y1="30" x2="39" y2="30"/>
-      </g>
-      <g transform="translate(18.4, 5.0) scale(0.41)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M17.6 59.2 C15.6 62.2, 12.0 61.8, 10.2 58.6 C8.0 54.2, 9.2 48.0, 13.6 46.8 C18.2 45.6, 23.2 49.2, 23.8 56.8 C24.4 64.2, 20.8 70.0, 14.4 70.0 C7.5 70.0, 2.9 63.2, 3.4 54.0 C3.8 44.2, 14.6 35.8, 18.8 21.0 C20.6 14.2, 20.0 4.8, 16.5 4.4 C13.7 4.0, 12.6 9.5, 12.8 17.5 L13.6 79.8 C13.8 86.0, 10.8 88.6, 7.8 88.0 C5.8 87.6, 4.8 85.6, 5.2 83.4" stroke-width="5.2"/>
-        <circle cx="6.0" cy="82.8" r="3.2" fill="currentColor" stroke="none"/>
-      </g>`;
-  } else if (kind === "bass") {
-    body = `
-      <g opacity="0.24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-        <line x1="9" y1="15" x2="39" y2="15"/>
-        <line x1="9" y1="20" x2="39" y2="20"/>
-        <line x1="9" y1="25" x2="39" y2="25"/>
-        <line x1="9" y1="30" x2="39" y2="30"/>
-      </g>
-      <g transform="translate(3.6, -27.7) scale(0.60)">
-        <circle cx="25" cy="76" r="4.2" fill="currentColor"/>
-        <path d="M24.5 76 C23 67.5, 31 63.2, 37.5 66.2 C43.8 69.2, 43.2 84.5, 34 95 C28 102, 21.5 106, 17.5 108.5" fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
-        <circle cx="48" cy="70" r="2.7" fill="currentColor"/>
-        <circle cx="48" cy="82" r="2.7" fill="currentColor"/>
-      </g>`;
-  } else if (kind === "tenor") {
-    body = [0, 2, 4, 6, 8].map(step => {
-      const y = 31 - step * 2.5;
-      return `<path d="M7 ${y}H41" stroke="currentColor" opacity=".3"/>`;
-    }).join("") + `<g transform="translate(5 -15.67) scale(.41667)">${getNotationClefGlyphSVG("tenor", 32)}</g>`;
-  } else if (kind === "alto") {
-    body = `
-      <g opacity="0.24" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-        <line x1="9" y1="15" x2="39" y2="15"/>
-        <line x1="9" y1="20" x2="39" y2="20"/>
-        <line x1="9" y1="25" x2="39" y2="25"/>
-        <line x1="9" y1="30" x2="39" y2="30"/>
-      </g>
-      <g transform="translate(5.4, -27.0) scale(0.58)">
-        <rect x="20" y="64" width="4.8" height="48" rx="1.2" fill="currentColor"/>
-        <line x1="28" y1="64" x2="28" y2="112" stroke="currentColor" stroke-width="2.1"/>
-        <path d="M29.5 88 C32.5 81, 43 81.5, 44 73.5 C45 67, 39.5 64, 33.5 65.5 C31 66.2, 30.5 69, 33 70.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M29.5 88 C32.5 95, 43 94.5, 44 102.5 C45 109, 39.5 112, 33.5 110.5 C31 109.8, 30.5 107, 33 105.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
-      </g>`;
-  } else if (kind === "mixed") {
-    body = `
-      <g transform="translate(10.0, 9.2) scale(0.32)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M17.6 59.2 C15.6 62.2, 12.0 61.8, 10.2 58.6 C8.0 54.2, 9.2 48.0, 13.6 46.8 C18.2 45.6, 23.2 49.2, 23.8 56.8 C24.4 64.2, 20.8 70.0, 14.4 70.0 C7.5 70.0, 2.9 63.2, 3.4 54.0 C3.8 44.2, 14.6 35.8, 18.8 21.0 C20.6 14.2, 20.0 4.8, 16.5 4.4 C13.7 4.0, 12.6 9.5, 12.8 17.5 L13.6 79.8 C13.8 86.0, 10.8 88.6, 7.8 88.0 C5.8 87.6, 4.8 85.6, 5.2 83.4" stroke-width="6.2"/>
-        <circle cx="6.0" cy="82.8" r="3.6" fill="currentColor" stroke="none"/>
-      </g>
-      <g transform="translate(13.2, -16.8) scale(0.47)">
-        <circle cx="25" cy="76" r="4.4" fill="currentColor"/>
-        <path d="M24.5 76 C23 67.5, 31 63.2, 37.5 66.2 C43.8 69.2, 43.2 84.5, 34 95 C28 102, 21.5 106, 17.5 108.5" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/>
-        <circle cx="48" cy="70" r="2.9" fill="currentColor"/>
-        <circle cx="48" cy="82" r="2.9" fill="currentColor"/>
-      </g>`;
-  } else if (kind === "grand") {
-    body = `
-      <path d="M14.5 12 C11.5 12.5, 12.2 21, 9.5 24 C12.2 27, 11.5 35.5, 14.5 36" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-      <line x1="17" y1="12.5" x2="17" y2="35.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-      <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.65">
-        <line x1="17" y1="13" x2="37" y2="13"/>
-        <line x1="17" y1="17" x2="37" y2="17"/>
-        <line x1="17" y1="21" x2="37" y2="21"/>
-        <line x1="17" y1="27" x2="37" y2="27"/>
-        <line x1="17" y1="31" x2="37" y2="31"/>
-        <line x1="17" y1="35" x2="37" y2="35"/>
-      </g>
-      <ellipse cx="29" cy="17" rx="3.1" ry="2.2" transform="rotate(-18 29 17)" fill="currentColor"/>
-      <line x1="31.8" y1="16.5" x2="31.8" y2="9.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
-      <ellipse cx="24.5" cy="31" rx="3.1" ry="2.2" transform="rotate(-18 24.5 31)" fill="currentColor"/>
-      <line x1="21.7" y1="31.5" x2="21.7" y2="38.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>`;
-  } else if (kind === "keysig") {
-    body = `
-      <g transform="translate(15.5, 22) scale(0.95)" stroke="currentColor" stroke-linecap="round">
-        <line x1="-2.8" y1="-9" x2="-2.8" y2="9" stroke-width="1.9"/>
-        <line x1="2.8" y1="-10" x2="2.8" y2="8" stroke-width="1.9"/>
-        <line x1="-6" y1="-2.2" x2="6" y2="-4.2" stroke-width="2.6"/>
-        <line x1="-6" y1="3.8" x2="6" y2="1.8" stroke-width="2.6"/>
-      </g>
-      <line x1="22" y1="31.5" x2="26.5" y2="16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.45"/>
-      <g transform="translate(33, 27.5) scale(1.05)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="-2.5" y1="-13.5" x2="-2.5" y2="4.2" stroke-width="2.0"/>
-        <path d="M-2.5 -0.8 C1.2 -3.6, 5.2 -1.8, 4.8 1.5 C4.3 4.2, 0.2 5.2, -2.5 4.2" stroke-width="2.2"/>
-      </g>`;
-  } else if (kind === "keysig-nat") {
-    body = `
-      <g transform="translate(16.2, 23.8) scale(0.92)" stroke="currentColor" stroke-linecap="round">
-        <line x1="-2.8" y1="-9" x2="-2.8" y2="9" stroke-width="1.95"/>
-        <line x1="2.8" y1="-10" x2="2.8" y2="8" stroke-width="1.95"/>
-        <line x1="-6" y1="-2.2" x2="6" y2="-4.2" stroke-width="2.65"/>
-        <line x1="-6" y1="3.8" x2="6" y2="1.8" stroke-width="2.65"/>
-      </g>
-      <line x1="23.0" y1="31.5" x2="27.2" y2="16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.45"/>
-      <g transform="translate(33.8, 24.0) scale(0.96)" stroke="currentColor" stroke-linecap="round">
-        <line x1="-3.0" y1="-10.5" x2="-3.0" y2="4.6" stroke-width="1.95"/>
-        <line x1="3.0" y1="-4.6" x2="3.0" y2="10.5" stroke-width="1.95"/>
-        <line x1="-3.0" y1="-2.6" x2="3.0" y2="-4.4" stroke-width="2.55"/>
-        <line x1="-3.0" y1="4.4" x2="3.0" y2="2.6" stroke-width="2.55"/>
-      </g>`;
-  } else if (kind === "nat-sharp") {
-    body = `
-      <g transform="translate(14.8, 24.0) scale(0.96)" stroke="currentColor" stroke-linecap="round">
-        <line x1="-3.0" y1="-10.5" x2="-3.0" y2="4.6" stroke-width="1.95"/>
-        <line x1="3.0" y1="-4.6" x2="3.0" y2="10.5" stroke-width="1.95"/>
-        <line x1="-3.0" y1="-2.6" x2="3.0" y2="-4.4" stroke-width="2.55"/>
-        <line x1="-3.0" y1="4.4" x2="3.0" y2="2.6" stroke-width="2.55"/>
-      </g>
-      <line x1="21.0" y1="31.5" x2="25.2" y2="16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" opacity="0.45"/>
-      <g transform="translate(32.0, 23.8) scale(0.92)" stroke="currentColor" stroke-linecap="round">
-        <line x1="-2.8" y1="-9" x2="-2.8" y2="9" stroke-width="1.95"/>
-        <line x1="2.8" y1="-10" x2="2.8" y2="8" stroke-width="1.95"/>
-        <line x1="-6" y1="-2.2" x2="6" y2="-4.2" stroke-width="2.65"/>
-        <line x1="-6" y1="3.8" x2="6" y2="1.8" stroke-width="2.65"/>
-      </g>`;
-  } else if (kind === "melody-dict") {
-    body = `
-      <ellipse cx="14.5" cy="32" rx="4.2" ry="3.0" transform="rotate(-18 14.5 32)" fill="currentColor"/>
-      <line x1="18.2" y1="31.2" x2="18.2" y2="15" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-      <ellipse cx="29.5" cy="27.5" rx="4.2" ry="3.0" transform="rotate(-18 29.5 27.5)" fill="currentColor"/>
-      <line x1="33.2" y1="26.7" x2="33.2" y2="11.5" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
-      <path d="M18.2 15 L33.2 11.5" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
-      <circle cx="38" cy="27.5" r="2.1" fill="currentColor"/>`;
-  }
-  return `<svg class="node-rhythm-icon" width="46" height="46" viewBox="0 0 48 48" aria-hidden="true">${body}</svg>`;
-}
-
 function formatStackedParenTitle(title) {
   const s = String(title || "").trim();
   const m = s.match(/^(.+?)\s+(\([^)]+\))$/);
@@ -889,7 +759,7 @@ const CATEGORY_TILE_TONES = Object.freeze({
   melody: "peach", rhythm: "lilac", notation: "lilac", warmup: "peach", production: "lilac"
 });
 
-// Abschnitts-ID → Icon-ID aus LAUSCHER_ICON_PATHS; „badge:…“ = vorhandene Notenschlüssel-Grafik (getCategoryBadgeSVG)
+// Abschnitts-ID → Icon-ID aus LAUSCHER_ICON_PATHS
 const CATEGORY_TYPE_ICONS = Object.freeze({
   cadence: {
     "major-last": "type-bars-last", "minor-last": "type-bars-last", "major-random": "type-shuffle", "minor-random": "type-shuffle",
@@ -898,7 +768,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   interval: {
     "interval-melodic": "type-up", "interval-melodic-down": "type-down", "interval-harmonic": "type-stack2",
     "interval-drone": "type-drone", "intonation": "type-intonation", "interval-custom": "type-custom",
-    "notation-intervals": "type-chord-read", "sing-interval": "type-mic", "midi-interval": "type-play"
+    "notation-intervals": "type-interval-read", "sing-interval": "type-mic", "midi-interval": "type-play"
   },
   chords: {
     "chord-arp-up": "type-arp-up", "chord-arp-down": "type-arp-down", "interval-chords": "type-stack3",
@@ -913,11 +783,15 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo" },
   modes: { "modes-scale": "cat-ladder", "modes-char": "type-ladder-accent", "modes-cadence": "type-pendulum", "midi-scale": "type-play" },
   notation: {
-    "sing-sight": "type-mic", "notation-treble": "badge:treble", "notation-bass": "badge:bass", "notation-alto": "badge:alto",
-    "notation-tenor": "badge:tenor", "notation-key-id": "badge:keysig",
-    "notation-scales": "type-notes-even", "notation-meter": "type-meter",
-    "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3", "notation-melody-entry": "type-dictation", "notation-rhythm-entry": "type-notes-rhythm", "notation-melody-dictation": "type-dictation",
-    "notation-intervals": "type-chord-read", "notation-build": "type-up", "notation-keys": "badge:keysig", "notation-symbols": "type-symbols"
+    "notation-treble": "type-clef-treble", "notation-bass": "type-clef-bass",
+    "notation-alto": "type-clef-alto", "notation-tenor": "type-clef-tenor",
+    "notation-mixed": "type-clef-mixed", "notation-grand": "type-grand-staff",
+    "notation-intervals": "type-interval-read", "notation-build": "type-up",
+    "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3",
+    "notation-melody-entry": "type-dictation", "notation-rhythm-entry": "type-notes-rhythm",
+    "sing-sight": "type-mic", "notation-melody-dictation": "type-dictation", "notation-two-voice": "type-dictation",
+    "notation-keys": "type-key-signature", "notation-key-id": "type-key-signature",
+    "notation-scales": "type-notes-even", "notation-meter": "type-meter", "notation-symbols": "type-symbols"
   },
   warmup: {
     "arpeggio-focus": "type-arp-up", "scales-focus": "cat-ladder", "breath-intensive": "type-breath",
@@ -928,7 +802,6 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
 function getCategoryTypeIconSVG(categoryKey, sectionId) {
   const iconId = CATEGORY_TYPE_ICONS[categoryKey]?.[sectionId];
   if (!iconId) return "";
-  if (iconId.startsWith("badge:")) return getCategoryBadgeSVG(iconId.slice(6));
   return typeof getLauscherIconSVG === "function" ? getLauscherIconSVG(iconId) : "";
 }
 

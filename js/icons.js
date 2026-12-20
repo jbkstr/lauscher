@@ -25,7 +25,16 @@ const LAUSCHER_ICON_PATHS = (() => {
     `<ellipse cx="${x}" cy="${y}" rx="${f(2.7 * s)}" ry="${f(2 * s)}" transform="rotate(-20 ${x} ${y})" fill="currentColor" stroke="none"/>`;
   const dot = (x, y, r = 2.3) => `<circle cx="${f(x)}" cy="${f(y)}" r="${r}" fill="currentColor" stroke="none"/>`;
   const flip = s => `<g transform="translate(0 24) scale(1 -1)">${s}</g>`;
-  const staff = () => `<g stroke-width="1.2" opacity=".55">${[6, 9.5, 13, 16.5, 20].map(y => `<path d="M3 ${y}H21"/>`).join("")}</g>`;
+  const staff = (opacity = .55) => `<g stroke-width="1.2" opacity="${opacity}">${[6, 9.5, 13, 16.5, 20].map(y => `<path d="M3 ${y}H21"/>`).join("")}</g>`;
+  const clefStaff = staff(.36);
+  const trebleClef = `<path d="M11 16.5c-3-3.1 2.8-6.1 5-2.8 2.9 4.5-6.2 7.3-8.8 2.2C4.4 10.3 17.8 7.1 13 2c-1.6-1.4-2.9 2.4-2.3 5.2l2.5 12.1c.6 3.2-3.3 3.8-4.1 1.3" stroke-width="1.8"/>`;
+  const bassClef = dot(6, 9.5, 2.2) + `<path d="M5 9.5C5 2 16.5 2 16 10c-.3 5-6 8.7-11 10.5"/>` +
+    dot(19.5, 7.75, 1.25) + dot(19.5, 11.25, 1.25);
+  // Dieselbe C-Schlüssel-Form, mit der Spitze auf der dritten bzw. vierten Linie.
+  const cClef = y => clefStaff + `<g transform="translate(0 ${y})">
+    <path d="M6 -7V7" stroke-width="2.6"/><path d="M9.5 -7V7" stroke-width="1.5"/>
+    <path d="M13 -4.5C11 -7.5 18 -8.5 18 -4.2C18 -.8 13.5 -2.2 11 0C13.5 2.2 18 .8 18 4.2C18 8.5 11 7.5 13 4.5"/>
+  </g>`;
   const keys = (n) => {
     const w = 19 / n;
     let s = `<rect x="2.5" y="5" width="19" height="14" rx="2.5"/>`;
@@ -88,11 +97,22 @@ const LAUSCHER_ICON_PATHS = (() => {
     "type-meter": glyph("3", 10.6) + glyph("4", 21.4),
     "type-groove": `<path d="M3 5.5L7.5 8L3 10.5" stroke-width="1.8"/><path d="M3 20.5H21" stroke-width="1.2" opacity=".55"/>` +
       dot(5, 16.2, 2.6) + dot(11, 16.2, 1.8) + dot(15.5, 16.2, 1.8) + dot(20, 16.2, 1.8),
+    "type-clef-treble": clefStaff + trebleClef,
+    "type-clef-bass": clefStaff + bassClef,
+    "type-clef-alto": cClef(13),
+    "type-clef-tenor": cClef(9.5),
+    "type-clef-mixed": `<g transform="translate(-3.35 1.2) scale(.86 .9)">${trebleClef}</g>` +
+      `<g transform="translate(11 3.5) scale(.56 .7)" stroke-width="3">${bassClef}</g>`,
+    "type-grand-staff": `<path d="M5 3C3 4 5 10 2.5 12C5 14 3 20 5 21M8 4V20"/>` +
+      `<path d="M8 4H21M8 7H21M8 10H21M8 14H21M8 17H21M8 20H21" stroke-width="1.2" opacity=".55"/>` +
+      nh(16, 8.5, .85) + nh(13.5, 15.5, .85) + `<path d="M18 8V2.5M11.5 16v5.5"/>`,
+    "type-key-signature": `<path d="M5 5v15M10 4v15M2.5 10L12.5 8M2.5 16l10-2M16 3v17c3-1.6 6-4 6-7 0-3.2-3.8-3.4-6 .1"/>`,
+    "type-interval-read": staff() + nh(7, 16.5) + nh(16, 11.25) + `<path d="M9.5 16V7M18.5 10.75V2.5"/>`,
     "type-chord-read": staff() + nh(11, 16.5, 0.85) + nh(11, 13, 0.85) + nh(11, 9.5, 0.85) + `<path d="M13.2 16.1V3"/>`,
     "type-sine": `<path d="M2.5 12c1.6-5.8 4.7-5.8 6.3 0s4.7 5.8 6.3 0 4.7-5.8 6.4 0"/>`,
     "type-eq": `<path d="M2.5 18H6.3C8.6 18 9.4 6 12 6s3.4 12 5.7 12H21.5"/><path d="M2.5 21.2H21.5" stroke-width="1.2" opacity=".55"/>`,
-    "type-symbols": `<path d="M5 10.5C6.5 4.8 17.5 4.8 19 10.5" stroke-width="1.9"/>` + dot(12, 9.2, 1.35) +
-      `<text x="12" y="20.5" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="11.5" font-weight="700" font-style="italic" fill="currentColor" stroke="none">mf</text>`,
+    "type-symbols": `<path d="M3.5 10C5.5 2 18.5 2 20.5 10" stroke-width="1.9"/>` + dot(12, 8.7, 1.5) +
+      `<text x="12" y="21" text-anchor="middle" font-family="'Lauscher Sans', sans-serif" font-size="12.5" font-weight="700" font-style="italic" fill="currentColor" stroke="none">mf</text>`,
     "type-stereo": `<path d="M2.5 9.8H5L8 7.3V16.7L5 14.2H2.5Z M21.5 9.8H19L16 7.3V16.7L19 14.2H21.5Z" stroke-width="1.7"/>` + dot(10.6, 12, 2.2),
 
     /* ---------- Aufgabentypen: Tätigkeiten ---------- */

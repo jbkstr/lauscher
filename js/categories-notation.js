@@ -21,7 +21,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
   const NOTATION_SECTIONS = [
     {
       mode: "notation-treble",
-      circleClass: "circle-peach",
       title: tr("Violinschlüssel (G-Schlüssel)", "Treble Clef (G Clef)"),
       desc: tr(
         "Der G-Schlüssel markiert g' (G4) auf der 2. Linie von unten – die Basis für Klavier (rechte Hand), Gesang, Violine, Flöte &amp; Gitarre.",
@@ -30,7 +29,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     },
     {
       mode: "notation-bass",
-      circleClass: "circle-sage",
       title: tr("Bassschlüssel (F-Schlüssel)", "Bass Clef (F Clef)"),
       desc: tr(
         "Der F-Schlüssel markiert f (F3) auf der 4. Linie zwischen den beiden Punkten – Standard für Bass, Cello, Posaune &amp; Klavier (linke Hand).",
@@ -39,7 +37,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     },
     {
       mode: "notation-alto",
-      circleClass: "circle-lilac",
       title: tr("Altschlüssel (C-Schlüssel)", "Alto Clef (C Clef)"),
       desc: tr(
         "Der C-Schlüssel legt das mittlere c' (C4) exakt auf die 3. (mittlere) Notenlinie – Pflichtschlüssel für Bratsche &amp; Partiturlesen.",
@@ -47,87 +44,85 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       )
     },
     {
-      mode: "notation-tenor", circleClass: "circle-lilac",
+      mode: "notation-tenor",
       title: getLocalizedNotationClefName("tenor"), desc: getLocalizedNotationClefAnchorHint("tenor")
     },
     ...NOTATION_THEORY_MODES.map(mode => ({
-      mode, circleClass: "circle-lilac", title: notationTheoryTitle(mode), desc: notationTheoryHint(mode),
+      mode, title: notationTheoryTitle(mode), desc: notationTheoryHint(mode),
       levels: getExerciseModeSpec(mode).levels.map(lvl => ({
-        lvl, badge: lvl, title: escapeHtml(tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: notationTheoryLevelLabel(mode, lvl) })),
+        lvl, title: escapeHtml(tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: notationTheoryLevelLabel(mode, lvl) })),
         sub: ""
       }))
     })),
     {
       mode: "notation-mixed",
-      circleClass: "circle-peach",
       title: tr("Alle Schlüssel gemischt", "Mixed Clefs"),
       desc: NOTATION_ACTIVE_CLEFS.map(getLocalizedNotationClefName).join(" · ")
     },
     {
       mode: "notation-grand",
-      circleClass: "circle-sage",
       title: tr("Doppelsystem (Violin- &amp; Bassschlüssel)", "Grand Staff (Treble &amp; Bass)"),
       desc: tr(
         "Klaviersystem mit beiden Schlüsseln gleichzeitig: von Einzelnoten über zweihändige Zweiklänge bis zu Akkorden auf beide Hände verteilt.",
         "Piano grand staff with both clefs at once: from single notes to two-hand dyads and chords split across both hands."
       ),
       levels: [
-        { lvl: 1, badge: "1",     title: tr("Stufe 1: Einzelnoten (Stammtöne)", "Level 1: Single Notes (Naturals)"), sub: tr("Violin- & Bassschlüssel abwechselnd im 5-Linien-System", "Treble & bass clefs alternating on the 5 staff lines") },
-        { lvl: 2, badge: "♯/♭",   nodeClass: "node-circle-compact node-circle-nowrap", title: tr("Stufe 2: Einzelnoten erweitert", "Level 2: Extended Single Notes"), sub: tr("Beide Schlüssel mit ±2 Hilfslinien & Versetzungszeichen", "Both clefs with ±2 ledger lines & accidentals") },
-        { lvl: 3, badge: "1+1",   nodeClass: "node-circle-compact node-circle-nowrap", title: tr("Stufe 3: Zweihändige Zweiklänge", "Level 3: Two-Hand Dyads"), sub: tr("Je 1 Note links (Bass) und rechts (Violin) gleichzeitig", "1 note in bass (LH) and 1 in treble (RH) together") },
-        { lvl: 4, badge: "♫",     title: tr("Stufe 4: Akkorde im Doppelsystem", "Level 4: Grand Staff Chords"), sub: tr("3–4 Töne: Basston links + Dreiklang/Voicing über beide Hände", "3–4 notes: bass note left + triad/voicing across both hands") },
-        { lvl: 5, badge: "★",     title: tr("Stufe 5: Meisterstufe Blattspiel", "Level 5: Sight-Reading Master"), sub: tr("Gemischte Zweiklänge, Dreiklänge & Septakkorde in beiden Systemen", "Mixed dyads, triads & 7th voicings across both staves") }
+        { lvl: 1, title: tr("Stufe 1: Einzelnoten (Stammtöne)", "Level 1: Single Notes (Naturals)"), sub: tr("Violin- & Bassschlüssel abwechselnd im 5-Linien-System", "Treble & bass clefs alternating on the 5 staff lines") },
+        { lvl: 2, title: tr("Stufe 2: Einzelnoten erweitert", "Level 2: Extended Single Notes"), sub: tr("Beide Schlüssel mit ±2 Hilfslinien & Versetzungszeichen", "Both clefs with ±2 ledger lines & accidentals") },
+        { lvl: 3, title: tr("Stufe 3: Zweihändige Zweiklänge", "Level 3: Two-Hand Dyads"), sub: tr("Je 1 Note links (Bass) und rechts (Violin) gleichzeitig", "1 note in bass (LH) and 1 in treble (RH) together") },
+        { lvl: 4, title: tr("Stufe 4: Akkorde im Doppelsystem", "Level 4: Grand Staff Chords"), sub: tr("3–4 Töne: Basston links + Dreiklang/Voicing über beide Hände", "3–4 notes: bass note left + triad/voicing across both hands") },
+        { lvl: 5, title: tr("Stufe 5: Meisterstufe Blattspiel", "Level 5: Sight-Reading Master"), sub: tr("Gemischte Zweiklänge, Dreiklänge & Septakkorde in beiden Systemen", "Mixed dyads, triads & 7th voicings across both staves") }
       ]
     },
     {
-      mode: "notation-melody-entry", circleClass: "circle-lilac",
+      mode: "notation-melody-entry",
       title: melodyEntryTitle(), desc: melodyEntryHint(),
       levels: getExerciseModeSpec("notation-melody-entry").levels.map(lvl => ({
-        lvl, badge: lvl,
+        lvl,
         title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: melodyEntryLevelLabel(lvl) }),
         sub: lvl === 5 ? melodyEntryKeyHint() : tr("Nur leitereigene Töne", "Only notes in the key")
       }))
     },
     {
-      mode: "notation-rhythm-entry", circleClass: "circle-sage",
+      mode: "notation-rhythm-entry",
       title: rhythmEntryTitle(), desc: rhythmEntryHint(),
       levels: getExerciseModeSpec("notation-rhythm-entry").levels.map(lvl => ({
-        lvl, badge: lvl,
+        lvl,
         title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: rhythmEntryLevelLabel(lvl) }),
         sub: rhythmEntryLevelSub(lvl)
       }))
     },
     {
-      mode: "sing-sight", circleClass: "circle-lilac",
+      mode: "sing-sight",
       title: getSingMatchModeTitle("sing-sight"), desc: singSightHint(),
       levels: getExerciseModeSpec("sing-sight").levels.map(lvl => ({
-        lvl, badge: lvl, title: getSingSightLevelLabel(lvl),
+        lvl, title: getSingSightLevelLabel(lvl),
         sub: tf("{n} Töne", "{n} Notes", { n: SING_SIGHT_LEVELS[lvl].noteCount })
       }))
     },
     {
-      mode: "notation-melody-dictation", circleClass: "circle-lilac",
+      mode: "notation-melody-dictation",
       title: melodyDictationTitle(), desc: melodyDictationHint(),
       levels: getExerciseModeSpec("notation-melody-dictation").levels.map(lvl => ({
-        lvl, badge: lvl,
+        lvl,
         title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: melodyDictationLevelLabel(lvl) }),
         sub: melodyDictationLevelSub(lvl)
       }))
     },
     {
-      mode: "notation-two-voice", circleClass: "circle-lilac",
+      mode: "notation-two-voice",
       title: twoVoiceDictationTitle(), desc: twoVoiceDictationHint(),
       levels: getExerciseModeSpec("notation-two-voice").levels.map(lvl => ({
-        lvl, badge: lvl,
+        lvl,
         title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: twoVoiceDictationLevelLabel(lvl) }),
         sub: twoVoiceDictationLevelSub(lvl)
       }))
     },
     {
-      mode: "notation-chord-build", circleClass: "circle-lilac",
+      mode: "notation-chord-build",
       title: chordEntryTitle(), desc: chordEntryHint(),
       levels: getExerciseModeSpec("notation-chord-build").levels.map(lvl => ({
-        lvl, badge: lvl,
+        lvl,
         title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: chordEntryLevelLabel(lvl) }),
         sub: lvl <= 2 ? getLocalizedNotationClefName("treble") + " · " + getNotationInversionLabel(0)
           : lvl === 3 ? tr("Dreiklänge", "Triads") + " · " + tr("enge Lage", "close voicing")
@@ -136,33 +131,31 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     },
     {
       mode: "notation-chords",
-      circleClass: "circle-lilac",
       title: tr("Akkorde lesen", "Chord Reading"),
       desc: tr(
         "Mehrere Noten übereinander: Lies Grundton und Akkordaufbau im Notensystem und wähle das passende Akkordsymbol (z. B. E, Em, E7, Esus4).",
         "Stacked notes: read root and chord structure on the staff and pick the matching chord symbol (e.g. E, Em, E7, Esus4)."
       ),
       levels: [
-        { lvl: 1, badge: "E/Em",   nodeClass: "node-circle-compact node-circle-nowrap", title: tr("Stufe 1: Dreiklänge (Violin)", "Level 1: Triads (Treble)"), sub: tr("Dur, Moll, Vermindert, Übermäßig & Sus", "Major, minor, dim, aug & sus (root pos.)") },
-        { lvl: 2, badge: `<span>Em</span><span class="node-stack-sub">${tr("Bass", "Bass")}</span>`, nodeClass: "node-circle-stack", title: tr("Stufe 2: Dreiklänge (Bass)", "Level 2: Triads (Bass)"),     sub: tr("Alle Grundtypen im Bassschlüssel", "Basic chord types in bass clef") },
-        { lvl: 3, badge: "6/64",   nodeClass: "node-circle-compact node-circle-nowrap", title: tr("Stufe 3: Umkehrungen", "Level 3: Inversions"),             sub: tr("Dreiklänge & Sus in allen Lagen, beide Schlüssel", "Triads & sus in all inversions, both clefs") },
-        { lvl: 4, badge: "E7",     title: tr("Stufe 4: Alle Typen & Septakkorde", "Level 4: All Types & 7th Chords"), sub: tr("E, Em, E7, Emaj7, Esus4 u. v. m. inkl. Umkehrungen", "E, Em, E7, Emaj7, Esus4 & more + inversions") }
+        { lvl: 1, title: tr("Stufe 1: Dreiklänge (Violin)", "Level 1: Triads (Treble)"), sub: tr("Dur, Moll, Vermindert, Übermäßig & Sus", "Major, minor, dim, aug & sus (root pos.)") },
+        { lvl: 2, title: tr("Stufe 2: Dreiklänge (Bass)", "Level 2: Triads (Bass)"),     sub: tr("Alle Grundtypen im Bassschlüssel", "Basic chord types in bass clef") },
+        { lvl: 3, title: tr("Stufe 3: Umkehrungen", "Level 3: Inversions"),             sub: tr("Dreiklänge & Sus in allen Lagen, beide Schlüssel", "Triads & sus in all inversions, both clefs") },
+        { lvl: 4, title: tr("Stufe 4: Alle Typen & Septakkorde", "Level 4: All Types & 7th Chords"), sub: tr("E, Em, E7, Emaj7, Esus4 u. v. m. inkl. Umkehrungen", "E, Em, E7, Emaj7, Esus4 & more + inversions") }
       ]
     },
     {
       mode: "notation-symbols",
-      circleClass: "circle-lilac",
       title: tr("Symbole & Spielanweisungen", "Symbols & Markings"),
       desc: tr(
         "Mehr als nur Notenköpfe: Trainiere Dynamik, Tempo, Artikulation, Verzierungen, Spielweisen sowie Ablauf- & Sprungzeichen (Segno, Coda, Voltenklammern).",
         "More than noteheads: master dynamics, tempo, articulation, ornaments, performance terms and score roadmaps (Segno, Coda, volta brackets)."
       ),
       levels: [
-        { lvl: 1, badge: "mf",     nodeClass: "node-circle-compact node-circle-nowrap", title: tr("Stufe 1: Dynamik & Lautstärke", "Level 1: Dynamics & Volume"), sub: tr("ppp bis fff, Crescendo/Decrescendo, sfz, fp & subito p", "ppp to fff, crescendo/decrescendo, sfz, fp & subito p") },
-        { lvl: 2, badge: "rit.",   nodeClass: "node-circle-compact node-circle-nowrap", title: tr("Stufe 2: Tempo, Agogik & Ausdruck", "Level 2: Tempo, Agogics & Character"), sub: tr("Largo bis Presto, rit./accel., Fermate, dolce & maestoso", "Largo to Presto, rit./accel., fermata, dolce & maestoso") },
-        { lvl: 3, badge: "tr",     nodeClass: "node-circle-compact node-circle-nowrap", title: tr("Stufe 3: Artikulation & Spielweisen", "Level 3: Articulation & Playing Styles"), sub: tr("Staccato, Legato, Haltebogen, Triller, 8va, Pedal & pizz.", "Staccato, legato, ties, trills, 8va, pedal & pizz.") },
-        { lvl: 4, badge: "D.S.",   nodeClass: "node-circle-compact node-circle-nowrap", title: tr("Stufe 4: Ablauf, Form & Coda", "Level 4: Form, Repeats & Coda"), sub: tr("Wiederholung, 1./2. Klammer, D.C., Segno, Coda & Spielreihenfolge", "Repeats, 1st/2nd endings, D.C., Segno, Coda & play order") },
-        { lvl: 5, badge: "★",      title: tr("Stufe 5: Alle Bereiche gemischt", "Level 5: All Areas Mixed"), sub: tr("Kompletter Profi-Mix aus Begriffen, Symbolen & Ablauf-Partituren", "Full pro mix of terms, symbols & score roadmap puzzles") }
+        { lvl: 1, title: tr("Stufe 1: Dynamik & Lautstärke", "Level 1: Dynamics & Volume"), sub: tr("ppp bis fff, Crescendo/Decrescendo, sfz, fp & subito p", "ppp to fff, crescendo/decrescendo, sfz, fp & subito p") },
+        { lvl: 2, title: tr("Stufe 2: Tempo, Agogik & Ausdruck", "Level 2: Tempo, Agogics & Character"), sub: tr("Largo bis Presto, rit./accel., Fermate, dolce & maestoso", "Largo to Presto, rit./accel., fermata, dolce & maestoso") },
+        { lvl: 3, title: tr("Stufe 3: Artikulation & Spielweisen", "Level 3: Articulation & Playing Styles"), sub: tr("Staccato, Legato, Haltebogen, Triller, 8va, Pedal & pizz.", "Staccato, legato, ties, trills, 8va, pedal & pizz.") },
+        { lvl: 4, title: tr("Stufe 4: Ablauf, Form & Coda", "Level 4: Form, Repeats & Coda"), sub: tr("Wiederholung, 1./2. Klammer, D.C., Segno, Coda & Spielreihenfolge", "Repeats, 1st/2nd endings, D.C., Segno, Coda & play order") },
+        { lvl: 5, title: tr("Stufe 5: Alle Bereiche gemischt", "Level 5: All Areas Mixed"), sub: tr("Kompletter Profi-Mix aus Begriffen, Symbolen & Ablauf-Partituren", "Full pro mix of terms, symbols & score roadmap puzzles") }
       ]
     }
   ];
@@ -399,7 +392,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     const NOTATION_DIFFICULTY_CARDS = [
       {
         lvl: 1,
-        badge: "5 L",
         title: tr("Stufe 1: Im System", "Level 1: On Staff"),
         sub: hasSelectedKey
           ? tf("5 Linien • {key}", "5 lines • {key}", { key: getLocalizedNotationKeyModeLabel(selectedKeyMode, true) })
@@ -407,7 +399,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       },
       {
         lvl: 2,
-        badge: "±2",
         title: tr("Stufe 2: ±1–2 Hilfslinien", "Level 2: ±1–2 Ledgers"),
         sub: hasSelectedKey
           ? tf("±2 Hilfslinien • {key}", "±2 ledgers • {key}", { key: getLocalizedNotationKeyModeLabel(selectedKeyMode, true) })
@@ -415,7 +406,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       },
       {
         lvl: 3,
-        badge: "±3",
         title: tr("Stufe 3: Bis 3 Hilfslinien", "Level 3: Up to 3 Ledgers"),
         sub: hasSelectedKey
           ? tf("±3 Hilfslinien • {key}", "±3 ledgers • {key}", { key: getLocalizedNotationKeyModeLabel(selectedKeyMode, true) })
@@ -423,8 +413,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       },
       {
         lvl: 4,
-        badge: hasSelectedKey ? getCategoryBadgeSVG("nat-sharp") : getCategoryBadgeSVG("keysig"),
-        nodeClass: "node-circle-icon",
         title: hasSelectedKey
           ? tr("Stufe 4: + Auflösungszeichen (♮)", "Level 4: + Naturals (♮)")
           : tr("Stufe 4: 3 Hilfsl. + Vorzeichen", "Level 4: 3 Ledgers + ♯/♭"),
@@ -439,8 +427,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         id: "key_easy",
         keyMode: "easy",
         lvl: trainerRangeLvl,
-        circle: "circle-sage",
-        badge: "1–2",
         title: tr("Leichte Tonarten (1–2 ♯/♭)", "Easy Keys (1–2 ♯/♭)"),
         sub: tr("G-, D-, F- &amp; B-Dur am Systemanfang", "G, D, F &amp; Bb Major key signatures")
       },
@@ -448,8 +434,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         id: "key_medium",
         keyMode: "medium",
         lvl: trainerRangeLvl,
-        circle: "circle-peach",
-        badge: "3–4",
         title: tr("Mittlere Tonarten (3–4 ♯/♭)", "Medium Keys (3–4 ♯/♭)"),
         sub: tr("A-, E-, Es- &amp; As-Dur im Wechsel", "A, E, Eb &amp; Ab Major rotating")
       },
@@ -457,8 +441,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         id: "key_all",
         keyMode: "all",
         lvl: trainerRangeLvl,
-        circle: "circle-lilac",
-        badge: "1–6",
         title: tr("Alle 12 Tonarten (1–6 ♯/♭)", "All 12 Keys (1–6 ♯/♭)"),
         sub: tr("Kompletter Quintenzirkel bis Fis/Ges", "Full circle of fifths up to F♯ / G♭")
       },
@@ -466,9 +448,6 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
         id: "key_nat",
         keyMode: "all",
         lvl: 4,
-        circle: "circle-peach",
-        nodeClass: "node-circle-icon",
-        badge: getCategoryBadgeSVG("keysig-nat"),
         title: tr("Tonarten + Auflösungszeichen", "Key Signatures + Naturals (♮)"),
         sub: tr("Blattspiel-Profi mit ♮ &amp; Wechselvorzeichen", "Pro sight-reading with ♮ &amp; accidentals")
       }
@@ -530,7 +509,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
           <div class="subpage-nodes-grid">
             ${KEY_SIGNATURE_CARDS.map(kc => `
               <button class="subpage-node-btn" data-launch-notation-key="${kc.id}" data-notation-keymode-launch="${kc.keyMode}" data-notation-mode="${trainerClefMode}" data-notation-lvl="${kc.lvl}">
-                <div class="node-circle ${kc.circle}${kc.nodeClass ? ` ${kc.nodeClass}` : ""}">${kc.badge}</div>
+                <div class="node-circle"></div>
                 <span class="node-title">${kc.title}</span>
                 <span class="node-sub">${kc.sub}</span>
               </button>
@@ -550,9 +529,9 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     } else {
       const intervalSection = ["notation-intervals", "notation-build"].includes(selectedNotType.id);
       const sec = intervalSection ? {
-        ...selectedNotType, mode: intervalMode, circleClass: "circle-lilac",
+        ...selectedNotType, mode: intervalMode,
         levels: getExerciseModeSpec(intervalMode).levels.map(lvl => ({
-          lvl, badge: lvl,
+          lvl,
           title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: getNotationIntervalLevelLabel(lvl) }),
           sub: lvl <= 2 && !isNotationBuildMode(intervalMode) ? tr("Nur die Intervallzahl", "Interval number only")
             : lvl <= 3 ? tr("Nur leitereigene Töne", "Only notes in the key")
@@ -608,7 +587,7 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
           <div class="subpage-nodes-grid">
             ${(sec.levels || NOTATION_DIFFICULTY_CARDS).map(lv => `
               <button class="subpage-node-btn" data-launch-notation="${sec.mode}" data-notation-lvl="${lv.lvl}"${keyGroupAttr}>
-                <div class="node-circle ${sec.circleClass}${lv.nodeClass ? ` ${lv.nodeClass}` : ""}">${lv.badge}</div>
+                <div class="node-circle"></div>
                 <span class="node-title">${lv.title}</span>
                 <span class="node-sub">${lv.sub}</span>
               </button>
