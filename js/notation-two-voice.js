@@ -1945,11 +1945,7 @@ function renderTwoVoiceDictationView({ ex = state.currentExercise } = {}) {
 
 function renderTwoVoiceDictationControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || !ex.isTwoVoiceDictation || !btnGrid) return;
-  btnGrid.classList.remove(
-    "hidden", "grid-intervals", "grid-chords", "grid-notation-symbols", "grid-theory",
-    "grid-chord-combo", "has-interval-help", "rhythm-entry-grid", "has-self-keysig",
-    "vl-grid", "vl-choices-grid"
-  );
+  resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.classList.add("entry-grid", "melody-dict-grid", "tv-dict-grid");
   btnGrid.classList.toggle("is-fixed-grid", ex.inputMode === "fixed");
   btnGrid.innerHTML = "";

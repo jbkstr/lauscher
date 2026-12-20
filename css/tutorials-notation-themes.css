@@ -1704,6 +1704,19 @@
   width: 100%;
 }
 
+/* Ungerade Kachelanzahlen (z. B. 3 Ziele bei Modulation / Merkmalen): letzte Kachel mittig in gleicher Breite */
+.nts-choices-grid:not(.is-flow) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.nts-choices-grid:not(.is-flow) > .nts-choice-btn {
+  grid-column: span 2;
+}
+
+.nts-choices-grid:not(.is-flow) > .nts-choice-btn:last-child:nth-child(odd) {
+  grid-column: 2 / span 2;
+}
+
 .nts-choices-grid.is-flow {
   grid-template-columns: 1fr;
   gap: 0.42rem;

@@ -52,15 +52,15 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - `L4099–5229` WERKZEUG: GITARREN-GRIFFBRETT (#viewFretboard)
 - `L5230–5996` WERKZEUG: NASHVILLE NUMBER SYSTEM (#viewNashville)
 
-## `css/tutorials-notation-themes.css` (4255 Zeilen)
+## `css/tutorials-notation-themes.css` (4268 Zeilen)
 
 - `L2–1560` VORMACHEN-DEMO / INTERAKTIVES ÜBUNGS-TUTORIAL
-- `L1561–1968` NOTATION: SYMBOLE, SPIELANWEISUNGEN & ABLAUF (Übung + Wissensmodul)
-- `L1969–2361` WISSENSMODUL: VORTRAGSZEICHEN, BEGRIFFE & SYMBOLE
-- `L2362–2664` Meilensteine (lokal, optional & unaufdringlich im Konto) + Bonus-Themes
-- `L2665–2715` MEILENSTEIN-THEMES: VEREDELTE AUSWAHLKARTEN
-- `L2716–2986` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
-- `L2987–4255` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
+- `L1561–1981` NOTATION: SYMBOLE, SPIELANWEISUNGEN & ABLAUF (Übung + Wissensmodul)
+- `L1982–2374` WISSENSMODUL: VORTRAGSZEICHEN, BEGRIFFE & SYMBOLE
+- `L2375–2677` Meilensteine (lokal, optional & unaufdringlich im Konto) + Bonus-Themes
+- `L2678–2728` MEILENSTEIN-THEMES: VEREDELTE AUSWAHLKARTEN
+- `L2729–2999` SIGNATURE-THEME 2 (10 MEILENSTEINE): MITTERNACHTS-JAZZ
+- `L3000–4268` BONUS-THEMES „KONZERTSAAL“, „ANALOG-STUDIO“ & „KLANGKOSMOS“ (Neufassung Dez. 2026)
 
 ## `css/input-landscape-tools.css` (5778 Zeilen)
 
@@ -133,7 +133,7 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/notation-intervals.js`** (187 Z.): `isNotationIntervalMode` (L4), `getNotationIntervalVariant` (L8), `getNotationIntervalTitle` (L13), `getNotationIntervalPrompt` (L17), `getNotationIntervalHint` (L21), `getNotationIntervalLevelLabel` (L25), `playNotationInterval` (L178)
 - **`js/notation-entry.js`** (426 Z.): `notationBuildTitle` (L4), `evaluateNotationEntry` (L61), `renderNotationBuildStage` (L148), `syncNotationEntryControls` (L207), `syncNotationEntrySlots` (L253), `renderNotationEntryControls` (L268), `playNotationEntrySolution` (L412)
 - **`js/notation-chord-entry.js`** (100 Z.): `chordEntryTitle` (L4), `chordEntryHint` (L8), `chordEntryLevelLabel` (L13), `chordEntryPool` (L23), `chordEntryTones` (L32), `populateChordEntry` (L40), `evaluateChordEntry` (L85)
-- **`js/exercises.js`** (3170 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L387), `buildMelodyRestGlyphSVG` (L445)
+- **`js/exercises.js`** (3183 Z.): `applyPianoKeyboardGeometry` (L16), `renderNotationKeyboard` (L53), `renderSolfegeKeyboard` (L134), `buildMelodySlotRhythmHTML` (L276), `syncMelodyHeaderAndPromptUI` (L296), `pickMelodyClef` (L387), `buildMelodyRestGlyphSVG` (L445)
 - **`js/exercise-stage.js`** (1179 Z.): `syncExerciseLandscapeDock` (L42), `fitExerciseLayout` (L176), `initExerciseFitObserver` (L308), `announceForScreenReader` (L356), `initAnswerFeedbackAnnouncer` (L374), `renderStageStreakUI` (L433), `syncExerciseStreakScope` (L541)
 - **`js/exercise-notation.js`** (1304 Z.): `renderInlineNotationKeyPopover` (L30), `applyInlineNotationKeyMode` (L101), `syncNotationPaceUI` (L185), `syncNotationPaceVisibility` (L207), `syncNotationHeaderUI` (L228), `renderNotationStaffPanel` (L363), `handleNotationTileChoice` (L516)
 - **`js/playback.js`** (3668 Z.): `handleAnswer` (L7), `playMelodicIntervalPair` (L267), `playWrongAnswerCompareSide` (L295), `handleRhythmDictationChoice` (L463), `loadTapLatencyExtraMs` (L712), `saveTapLatencyExtraMs` (L726), `renderTapLatencySettings` (L742)
@@ -142,9 +142,9 @@ Kompakter Zeilen-Wegweiser für schnelle, token-sparende Orientierung. **Nicht v
 - **`js/notation-rhythm-entry.js`** (1640 Z.): `evaluateRhythmEntry` (L313), `pickRhythmEntryLevelBars` (L361), `generateRhythmEntryExercise` (L432), `playRhythmEntry` (L841), `playRhythmEntrySingleBar` (L912), `playRhythmEntryMetronome` (L924), `buildRhythmRestSvg` (L963)
 - **`js/notation-melody-dictation.js`** (2263 Z.): `buildMelodyDictationIntroCadence` (L260), `evaluateMelodyDictation` (L386), `generateWideMelodyDictationDegrees` (L505), `buildMelodyDictationTargetBars` (L551), `pickMelodyDictationExerciseData` (L629), `generateMelodyDictationExercise` (L781), `playMelodyDictation` (L1384)
 - **`js/voice-dictation.js`** (281 Z.): `getVoiceDictationMeter` (L8), `createVoiceDictationScore` (L13), `createVoiceCadenceScore` (L30), `getVoiceDictationSpans` (L60), `createVoiceDictationEditor` (L71), `evaluateVoiceDictation` (L137), `playVoiceDictation` (L210)
-- **`js/voice-listening.js`** (1512 Z.): `buildVoiceListeningExerciseFromSpec` (L867), `generateVoiceListeningExercise` (L931), `buildVoiceListeningChoiceSVG` (L946), `handleVoiceListeningPlaybackStatus` (L1019), `playVoiceListeningPassage` (L1079), `playVoiceListeningCompare` (L1101), `playVoiceListeningTonic` (L1121)
-- **`js/notation-two-voice.js`** (2312 Z.): `buildTwoVoiceEmptyFixedGrid` (L674), `generateTwoVoiceDictationExercise` (L766), `syncTwoVoiceUI` (L809), `switchTwoVoiceActiveVoice` (L816), `handleTwoVoicePlaybackStatus` (L1373), `playTwoVoicePassage` (L1396), `playTwoVoiceActiveVoiceHelp` (L1424)
-- **`js/cadence-dictation.js`** (1957 Z.): `evaluateCadenceDictationSymbol` (L325), `evaluateCadenceDictationVoicePositions` (L373), `evaluateCadenceDictation` (L435), `pickCadenceDictationTemplate` (L571), `generateCadenceDictationExercise` (L640), `syncCadenceDictationEditorCursor` (L651), `handleCadenceDictationPlaybackStatus` (L968)
+- **`js/voice-listening.js`** (1508 Z.): `buildVoiceListeningExerciseFromSpec` (L867), `generateVoiceListeningExercise` (L931), `buildVoiceListeningChoiceSVG` (L946), `handleVoiceListeningPlaybackStatus` (L1019), `playVoiceListeningPassage` (L1079), `playVoiceListeningCompare` (L1101), `playVoiceListeningTonic` (L1121)
+- **`js/notation-two-voice.js`** (2308 Z.): `buildTwoVoiceEmptyFixedGrid` (L674), `generateTwoVoiceDictationExercise` (L766), `syncTwoVoiceUI` (L809), `switchTwoVoiceActiveVoice` (L816), `handleTwoVoicePlaybackStatus` (L1373), `playTwoVoicePassage` (L1396), `playTwoVoiceActiveVoiceHelp` (L1424)
+- **`js/cadence-dictation.js`** (1958 Z.): `evaluateCadenceDictationSymbol` (L325), `evaluateCadenceDictationVoicePositions` (L373), `evaluateCadenceDictation` (L435), `pickCadenceDictationTemplate` (L571), `generateCadenceDictationExercise` (L640), `syncCadenceDictationEditorCursor` (L651), `handleCadenceDictationPlaybackStatus` (L968)
 - **`js/tutorial.js`** (3211 Z.): `pickNextGraduatedScaffoldText` (L42), `syncTutorialSettingsControls` (L103), `syncSingAlongForTutorial` (L659), `renderTutorialCardActions` (L705), `syncExerciseDemoButtonUI` (L793), `stopExerciseTutorial` (L801), `openExerciseTutorialIntro` (L902)
 - **`js/profile.js`** (3776 Z.): `syncMixerSliders` (L7), `applyModeAndLevelFromConfig` (L166), `openQuickMixSettingsFromHome` (L278), `renderHomeQuickMixBar` (L285), `syncHomeQuickMixToggle` (L406), `syncHomeFocusHighlights` (L433), `applyHomeFreshStartSuggestion` (L515)
 - **`app.js`** (1829 Z.): `PWA_UPDATE_TOAST_ENABLED` (L17), `PWA_UPDATE_TOAST_KEY` (L18), `canApplyPwaUpdateNow` (L32), `tryActivatePendingPwaUpdate` (L60), `showPendingPwaUpdatedNotice` (L82), `initPwaServiceWorker` (L119), `initKeyboardFocusVisibility` (L202)

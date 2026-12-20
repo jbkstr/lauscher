@@ -1563,7 +1563,8 @@ function renderCadenceDictationControls({ ex = state.currentExercise, btnGrid = 
   if (!ex || !ex.isCadenceDictation || !btnGrid) return;
   const resolved = Boolean(ex.entryResult);
 
-  btnGrid.className = "degree-buttons-grid entry-grid cadence-dict-grid";
+  resetExerciseButtonsGridClasses(btnGrid);
+  btnGrid.classList.add("entry-grid", "cadence-dict-grid");
   btnGrid.innerHTML = "";
 
   // 1. Obere Steuerzeile: Feld-Umschaltung (Stufe 3–5) + Hilfe bzw. Nach-Lösung-Vergleich

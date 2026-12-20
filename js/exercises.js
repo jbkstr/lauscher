@@ -2230,7 +2230,7 @@ function renderUI() {
   const solfegeWrap = document.getElementById("solfegeKeyboardWrap");
   const tapPadWrap = document.getElementById("rhythmTapPadWrap");
   solfegeWrap.classList.remove("is-midi-fallback");
-  btnGrid?.classList.remove("voice-listening-grid", "cadence-dict-grid", "melody-dict-grid", "rhythm-entry-grid", "has-self-keysig");
+  resetExerciseButtonsGridClasses(btnGrid);
 
   if (isKeyboardMode) {
     btnGrid.classList.add("hidden");
@@ -2318,6 +2318,19 @@ function renderUI() {
   fitExerciseLayout();
 }
 
+const EXERCISE_BTN_GRID_MODE_CLASSES = Object.freeze([
+  "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-notation-symbols",
+  "grid-theory", "grid-chord-combo", "has-interval-help", "is-svg-choices", "is-flow-choices",
+  "voice-listening-grid", "cadence-dict-grid", "melody-dict-grid", "tv-dict-grid",
+  "is-fixed-grid", "rhythm-entry-grid", "has-self-keysig", "vl-grid", "vl-choices-grid"
+]);
+
+function resetExerciseButtonsGridClasses(btnGrid) {
+  if (!btnGrid) return;
+  btnGrid.classList.remove(...EXERCISE_BTN_GRID_MODE_CLASSES);
+  btnGrid.classList.add("degrees-grid");
+}
+
 function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("degreeButtonsGrid")) {
   if (!ex || !btnGrid) return;
   const isCadence = isCadenceExerciseType(ex.type);
@@ -2330,7 +2343,7 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   const isNotationSymbols = isNotationSymbolsMode(ex.type);
   const useCompactNames = isModes || isNotationChordChoice;
 
-  btnGrid.classList.remove("hidden", "voice-listening-grid", "cadence-dict-grid", "melody-dict-grid", "rhythm-entry-grid", "has-self-keysig");
+  resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.innerHTML = "";
   btnGrid.classList.toggle("entry-grid", Boolean(ex.isNotationEntry));
   const isInterval = !isCadence;

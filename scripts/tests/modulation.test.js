@@ -173,4 +173,27 @@ module.exports = t => {
     timers.advance(15000);
     assert.equal(spy.soundCalls().length, 0);
   });
+
+  t.test("Modulation: Antwort-Grid behält degrees-grid nach Akkordfolgen-Diktat und anderen Spezialmodi", ctx => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    const grid = dom.el("degreeButtonsGrid");
+    grid.classList.add("degrees-grid");
+    state.currentView = "exercise";
+
+    sb.applyFullExerciseConfigToState({ mode: "cadence-dictation", level: 1 });
+    sb.generateExercise();
+    sb.renderCadenceDictationControls({ ex: state.currentExercise, btnGrid: grid });
+    assert.ok(grid.classList.contains("degrees-grid"), "cadence-dictation behält degrees-grid");
+    assert.ok(grid.classList.contains("cadence-dict-grid"));
+
+    sb.applyFullExerciseConfigToState({ mode, level: 2 });
+    sb.generateExercise();
+    sb.renderExerciseChoiceButtonsGrid(state.currentExercise, grid);
+    assert.ok(grid.classList.contains("degrees-grid"), "modulation behält degrees-grid nach cadence-dictation");
+    assert.ok(grid.classList.contains("grid-notation-symbols"));
+    assert.ok(grid.classList.contains("grid-theory"));
+    assert.equal(grid.classList.contains("cadence-dict-grid"), false);
+    assert.equal(grid.classList.contains("entry-grid"), false);
+  });
 };

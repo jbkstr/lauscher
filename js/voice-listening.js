@@ -1211,11 +1211,7 @@ function renderVoiceListeningModulePanel(ex = state.currentExercise) {
 
 function renderVoiceListeningControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || ex.type !== VOICE_LISTENING_MODE_ID || !btnGrid) return;
-  btnGrid.classList.remove(
-    "hidden", "entry-grid", "grid-intervals", "grid-chords", "grid-notation-symbols",
-    "grid-theory", "grid-chord-combo", "has-interval-help", "rhythm-entry-grid",
-    "melody-dict-grid", "has-self-keysig"
-  );
+  resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.classList.add("voice-listening-grid");
   btnGrid.innerHTML = "";
 

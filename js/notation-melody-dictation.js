@@ -1946,7 +1946,7 @@ function getMelodyDictAddIconSVG() {
 
 function renderMelodyDictationControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || !ex.isMelodyDictation || !btnGrid) return;
-  btnGrid.classList.remove("hidden", "grid-intervals", "grid-chords", "grid-notation-symbols", "grid-theory", "grid-chord-combo", "has-interval-help", "rhythm-entry-grid", "has-self-keysig");
+  resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.classList.add("entry-grid", "melody-dict-grid");
   if (ex.selfKeySignature) btnGrid.classList.add("has-self-keysig");
   btnGrid.innerHTML = "";

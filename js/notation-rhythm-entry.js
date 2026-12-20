@@ -1414,7 +1414,7 @@ function getRhythmModIconSVG(kind) {
 
 function renderRhythmEntryControls({ ex = state.currentExercise, btnGrid = document.getElementById("degreeButtonsGrid") } = {}) {
   if (!ex || !ex.isRhythmEntry || !btnGrid) return;
-  btnGrid.classList.remove("hidden", "grid-intervals", "grid-chords", "grid-notation-symbols", "grid-theory", "grid-chord-combo", "has-interval-help");
+  resetExerciseButtonsGridClasses(btnGrid);
   btnGrid.classList.add("entry-grid", "rhythm-entry-grid");
   btnGrid.innerHTML = "";
 
