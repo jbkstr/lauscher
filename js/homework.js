@@ -801,6 +801,7 @@ function getHomeworkModeDisplayName(mode) {
   if (SING_MATCH_MODE_CATALOG[mode]) {
     if (mode === "sing-interval") return tr("Intervalle treffen", "Match intervals");
     if (mode === "sing-degree") return tr("Stufen treffen", "Match scale degrees");
+    if (mode === "sing-melody") return tr("Melodien treffen", "Sing Melodies");
     return SING_MATCH_MODE_CATALOG[mode].label;
   }
   if (MIDI_PLAY_MODE_CATALOG[mode]) {

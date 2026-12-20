@@ -72,6 +72,7 @@ class AppState {
       singIntervalDifficulty: 1,   // „Intervalle treffen“ (gleiche Stufen wie die Intervall-Übungen, ohne „Frei“)
       singIntervalDirection: "up", // "up" | "down" | "mixed"
       singDegreeDifficulty: 1,     // „Stufen treffen“
+      singMelodyDifficulty: 1,     // „Melodien treffen“
       singMatchAutoNext: initialVisual.autoNextAfterCorrect, // Nach einem Treffer automatisch die nächste Aufgabe vorspielen
       midiIntervalDifficulty: 1,   // „Intervalle spielen“ (MIDI)
       midiIntervalDirection: "up", // "up" | "down" | "mixed"
@@ -254,7 +255,8 @@ class AppState {
   }
 
   setSingMatchLevel(mode, level) {
-    const key = mode === "sing-degree" ? "singDegreeDifficulty" : "singIntervalDifficulty";
+    const key = (typeof getExerciseModeLevelSettingKey === "function" && getExerciseModeLevelSettingKey(mode))
+      || (mode === "sing-degree" ? "singDegreeDifficulty" : (mode === "sing-melody" ? "singMelodyDifficulty" : "singIntervalDifficulty"));
     const levels = SING_MATCH_MODE_CATALOG[mode]?.levels || [1];
     const lvl = parseInt(level, 10);
     this.settings[key] = levels.includes(lvl) ? lvl : levels[0];
@@ -1236,7 +1238,9 @@ function syncAutoNextControls() {
       "sing-interval": state.settings.singMatchAutoNext,
       "sing-degree": state.settings.singMatchAutoNext
     };
-    if (Object.prototype.hasOwnProperty.call(modeAutoNextMap, state.settings.mode)) {
+    if (typeof isSingMatchMode === "function" && isSingMatchMode(state.settings.mode)) {
+      loopBtn.classList.toggle("btn-active", Boolean(state.settings.singMatchAutoNext));
+    } else if (Object.prototype.hasOwnProperty.call(modeAutoNextMap, state.settings.mode)) {
       loopBtn.classList.toggle("btn-active", Boolean(modeAutoNextMap[state.settings.mode]));
     } else {
       loopBtn.classList.toggle("btn-active", Boolean(state.settings.loop));

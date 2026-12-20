@@ -1575,8 +1575,16 @@ function renderUI() {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("L / R Test", "L / R Check");
     if (tonicRefBtn) tonicRefBtn.title = tr("Kurzer Links-/Rechts-Test für Kopfhörer und Stereo-Ausgabe", "Quick Left/Right check for headphones and stereo output");
   } else if (isSingMatch) {
-    if (tonicRefLabel) tonicRefLabel.textContent = ex.type === "sing-degree" ? tr("Tonika (Do)", "Tonic (Do)") : tr("Ausgangston", "Root Note");
-    if (tonicRefBtn) tonicRefBtn.title = tr("Tonika / Grundton anspielen", "Play tonic / root note");
+    if (tonicRefLabel) {
+      tonicRefLabel.textContent = ex.type === "sing-degree"
+        ? tr("Tonika (Do)", "Tonic (Do)")
+        : (ex.type === "sing-melody" ? tr("Startton", "Start Note") : tr("Ausgangston", "Root Note"));
+    }
+    if (tonicRefBtn) {
+      tonicRefBtn.title = ex.type === "sing-melody"
+        ? tr("Startton der Melodie anspielen", "Play the melody’s starting note")
+        : tr("Tonika / Grundton anspielen", "Play tonic / root note");
+    }
   } else if (isMidiPlay) {
     if (tonicRefLabel) tonicRefLabel.textContent = getMidiPlayRefLabel(ex.type);
     if (tonicRefBtn) {
@@ -1622,7 +1630,9 @@ function renderUI() {
       repeatBtn.title = tr("Muster einmal ohne Eingabefenster anhören", "Listen to the pattern once without tapping");
     } else if (isSingMatch) {
       if (repeatSpan) repeatSpan.textContent = tr("Ziel anhören", "Hear Target");
-      repeatBtn.title = tr("Zielton anhören (zählt dann nicht mehr für die Serie)", "Hear the target note (then it no longer counts for your streak)");
+      repeatBtn.title = ex.type === "sing-melody"
+        ? tr("Melodie anhören und anzeigen (zählt dann nicht mehr für die Serie)", "Hear and show the melody (then it no longer counts for your streak)")
+        : tr("Zielton anhören (zählt dann nicht mehr für die Serie)", "Hear the target note (then it no longer counts for your streak)");
     } else {
       if (repeatSpan) repeatSpan.textContent = tr("Ton nochmal", "Replay Tone");
       repeatBtn.title = tr("Gerade abgefragten Ton nochmal abspielen", "Replay the current target note");
@@ -1875,16 +1885,27 @@ function renderUI() {
           ? tr("Schiebe den Regler auf die gehörte Position:", "Slide to the position you hear:")
           : tr("Wo sitzt das gesuchte Instrument im Stereobild?", "Where does the target instrument sit in the stereo field?"));
   } else if (isSingMatch) {
-    barsGrid.classList.add("cols-2");
+    const isSingSeq = typeof isSingSequenceTask === "function" && isSingSequenceTask(ex.singTask);
+    if (isSingSeq) {
+      const len = ex.bars?.length || ex.singTask.targetMidis.length;
+      if (len === 3) barsGrid.classList.add("cols-3");
+      else if (len >= 5) barsGrid.classList.add("cols-5");
+    } else {
+      barsGrid.classList.add("cols-2");
+    }
     if (moduleTitleEl) moduleTitleEl.textContent = getSingMatchModeTitle(ex.type);
     if (targetBadgeEl) {
       targetBadgeEl.textContent = ex.type === "sing-degree"
         ? (ex.keyName || "")
-        : `${tr("Stufe", "Level")} ${state.settings.singIntervalDifficulty || 1}`;
+        : (ex.type === "sing-melody"
+            ? `${tr("Stufe", "Level")} ${ex.level || state.settings.singMelodyDifficulty || 1}`
+            : `${tr("Stufe", "Level")} ${state.settings.singIntervalDifficulty || 1}`);
     }
-    document.getElementById("inputPromptText").textContent = ex.type === "sing-degree"
-      ? tf("Sing {target} in der Tonart:", "Sing {target} in the key:", { target: ex.singTask.taskMain })
-      : tf("Sing {target} vom Ausgangston:", "Sing {target} from the root:", { target: ex.singTask.taskLabel });
+    document.getElementById("inputPromptText").textContent = isSingSeq
+      ? tf("Sing die {n} Töne nach:", "Sing back the {n} notes:", { n: ex.singTask.targetMidis.length })
+      : (ex.type === "sing-degree"
+          ? tf("Sing {target} in der Tonart:", "Sing {target} in the key:", { target: ex.singTask.taskMain })
+          : tf("Sing {target} vom Ausgangston:", "Sing {target} from the root:", { target: ex.singTask.taskLabel }));
   } else if (isMidiPlay) {
     barsGrid.classList.add(ex.type === "midi-interval" ? "cols-2" : "cols-1");
     if (moduleTitleEl) moduleTitleEl.textContent = getMidiPlayModeTitle(ex.type);
@@ -2114,9 +2135,10 @@ function renderUI() {
       const isDroneCard = ex.type === "interval-drone";
       // Intervalle: melodisch „Ton 1 / Ton 2“ statt „Takt“; Einzelklänge (harmonische Intervalle & Akkorde) ohne „Takt 1“-Überschrift
       const isMelodicIntervalCard = ex.type === "interval-melodic" || ex.type === "interval-melodic-down" || ex.type === "sing-interval";
+      const isSingSeqCard = isSingMatch && typeof isSingSequenceTask === "function" && isSingSequenceTask(ex.singTask);
       const hideBarTag = ex.type === "interval-harmonic" || isChordMode(ex.type);
       const card = document.createElement("div");
-      card.className = `bar-card ${isTarget ? "bar-target" : ""}${isProdEqNoise || ((isModes || isDroneCard || isIntonation) && idx === 0) ? " bar-card-clickable" : ""}`;
+      card.className = `bar-card ${isTarget ? "bar-target" : ""}${isSingSeqCard ? " is-sing-seq-card" : ""}${isProdEqNoise || ((isModes || isDroneCard || isIntonation) && idx === 0) ? " bar-card-clickable" : ""}`;
       card.id = `barCard_${idx}`;
 
       const tag = document.createElement("span");
@@ -2131,23 +2153,29 @@ function renderUI() {
                     ? (idx === 0 ? tr("Ausgangs-Quinte", "Anchor Fifth") : tr("Gesuchter Modus", "Target Mode"))
                     : (isDroneCard
                         ? (idx === 0 ? tr("Streicher-Fläche", "Strings Pad") : tr("Klavier-Intervall", "Piano Interval"))
-                        : (isMelodicIntervalCard
+                        : ((isMelodicIntervalCard || isSingSeqCard)
                             ? tf("Ton {n}", "Note {n}", { n: idx + 1 })
                             : tf("Takt {n}", "Bar {n}", { n: idx + 1 }))))));
 
       const mainText = document.createElement("div");
       mainText.className = "bar-roman";
-      if (isCadence) mainText.dir = "ltr";
-      mainText.textContent = isTarget ? (isSingMatch ? ex.singTask.taskMain : (isMidiPlay ? bar.symbol : "?")) : bar.symbol;
-      if (isSingMatch && !isTarget) tag.textContent = ex.type === "sing-degree" ? tr("Tonart", "Key") : tr("Ausgangston", "Root Note");
-      if (isSingMatch && isTarget) tag.textContent = tr("Dein Ton", "Your Note");
+      if (isCadence || isSingSeqCard) mainText.dir = "ltr";
+      if (isSingSeqCard) {
+        mainText.textContent = ex.isSolved ? bar.symbol : "♪";
+      } else {
+        mainText.textContent = isTarget ? (isSingMatch ? ex.singTask.taskMain : (isMidiPlay ? bar.symbol : "?")) : bar.symbol;
+        if (isSingMatch && !isTarget) tag.textContent = ex.type === "sing-degree" ? tr("Tonart", "Key") : tr("Ausgangston", "Root Note");
+        if (isSingMatch && isTarget) tag.textContent = tr("Dein Ton", "Your Note");
+      }
       if (isMidiPlay && !isTarget) tag.textContent = tr("Ausgangston", "Root Note");
       if (isMidiPlay && isTarget) tag.textContent = tr("Spiele auf dem Keyboard", "Play on your keyboard");
       if (isIntonation) tag.textContent = idx === 0 ? getIntonationRefTag(ex) : tr("Zielton", "Target Tone");
 
       const lbl = document.createElement("span");
       lbl.className = "bar-label";
-      lbl.textContent = isTarget
+      lbl.textContent = isSingSeqCard
+        ? (ex.isSolved ? "✓" : "")
+        : (isTarget
         ? (isSingMatch ? tr("Sing es!", "Sing it!") : ((isMidiPlay || isIntonation) ? bar.label : isCadence
             ? tr("Gesucht", "Target")
             : ((isChordQualityMode(ex.type) || ex.type === "chord-type-inversion")
@@ -2165,7 +2193,7 @@ function renderUI() {
                                     : (isModes
                                         ? (ex.type === "modes-cadence" ? tr("Pendel ?", "Loop ?") : (ex.type === "modes-char" ? tr("Farbe ?", "Color ?") : tr("Modus ?", "Mode ?")))
                                         : tr("Intervall ?", "Interval ?"))))))))))
-        : bar.short;
+        : bar.short);
 
       if (!hideBarTag) card.appendChild(tag);
       card.appendChild(mainText);

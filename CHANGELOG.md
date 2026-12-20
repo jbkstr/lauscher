@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Added "Sing Melodies" (`sing-melody`) under Melody: echo-sing 3- to 5-note major and minor phrases across five levels in your vocal range with shared-octave sequence evaluation, breath-pause tolerance, per-note feedback cards with compact note names, a multi-note pitch trace, its own guided tutorial and updated microphone privacy notices.
 - Prepared an isolated sung-phrase evaluator with shared octave alignment, transition handling and synthetic pitch-trace tests.
 - Added Level 6 (advanced course / music-college level) to free melody dictation: 4-bar 4/4 dictations in mixed major and harmonic minor with an ambitus beyond one octave, an introductory full cadence (I–IV–V–I / i–iv–V–i, also replayable via the cadence reference button), and a spoiler-free key-signature entry control (`♭`/`♯` stepper with undo and differentiated key-signature feedback).
 - Linked free rhythm and melody dictations as optional deepening steps in the Advanced Music Course (P4) and Music College Foundations (P5) learning paths without affecting existing 100% completions.

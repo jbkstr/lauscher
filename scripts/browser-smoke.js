@@ -145,7 +145,11 @@
     const d = w.document;
     ["welcomeOnboarding", "startupSplash"].forEach((id) => d.getElementById(id)?.remove());
     const st = w.__lauscherSmokeBridge.state;
-    if (st?.profile) st.profile.exerciseTutorials = false;
+    if (st?.profile) {
+      st.profile.exerciseTutorials = false;
+      if (!st.profile.singVoiceRange) st.profile.singVoiceRange = "mixed";
+    }
+    w.closeTransientPopovers?.();
     const tut = d.getElementById("exerciseTutorialBackdrop");
     if (tut) tut.classList.add("hidden");
   }
@@ -215,6 +219,25 @@
         return rest;
       });
       w.finishMelodyDictation(ex, false);
+      return true;
+    }
+    if (ex.type === "sing-melody" && ex.singTask?.targetMidis?.length && typeof w.applySingMatchResult === "function") {
+      const targets = ex.singTask.targetMidis;
+      const synthFrames = [];
+      targets.forEach((m, idx) => {
+        if (idx === 1) return; // Ton 2 ausgelassen
+        const sung = idx === targets.length - 1 ? m - 1 : m; // letzter Ton zu tief
+        for (let k = 0; k < 20; k++) {
+          synthFrames.push({ t: synthFrames.length * 25 + 100, voiced: true, midi: sung, db: -24, floorDb: -60 });
+        }
+        for (let k = 0; k < 6; k++) {
+          synthFrames.push({ t: synthFrames.length * 25 + 100, voiced: false, midi: null, db: -62, floorDb: -60 });
+        }
+      });
+      const res = w.evaluateSungSequence(synthFrames, targets, { allowImmediateRepeats: false });
+      w.applySingMatchResult(ex, res);
+      w.renderSingMatchPad?.();
+      w.drawSingMatchTrace?.();
       return true;
     }
     if (!Array.isArray(ex.choices)) return false;

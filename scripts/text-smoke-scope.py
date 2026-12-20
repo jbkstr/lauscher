@@ -32,7 +32,7 @@ GROUP_SECONDS = {"main": 3, "tools": 8, "knowledge": 3, "knowledge-detail": 60, 
 
 TOOLS = {"metronome", "tuner", "tuner-dsp", "freeplay", "fretboard", "nashville", "capo", "drone",
          "transpose", "piano-guide", "warmup"}
-EXERCISE = {"exercises", "exercise-stage", "exercise-notation", "playback", "generators", "sing-match",
+EXERCISE = {"exercises", "exercise-stage", "exercise-notation", "playback", "generators", "sing-match", "sing-melody",
             "soundstage", "intonation", "midi-play", "tutorial", "notation", "pitch-capture"}
 JS_GROUPS = {
     "categories": ["categories"],

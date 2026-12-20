@@ -1234,7 +1234,7 @@ function recordAchievementEvent(event) {
       if (ACHIEVEMENT_RHYTHM_MODES.has(mode)) {
         if (addUniqueStatItem(stats.rhythmModesSolved, mode, 8)) dirty = true;
       }
-      if (mode === "sing-interval" || mode === "sing-degree") {
+      if (typeof isSingMatchMode === "function" ? isSingMatchMode(mode) : (mode === "sing-interval" || mode === "sing-degree" || mode === "sing-melody")) {
         stats.singMatchSolved = Math.min(100000, (Number(stats.singMatchSolved) || 0) + 1);
       }
       if (mode === "midi-interval" || mode === "midi-chord" || mode === "midi-scale") {

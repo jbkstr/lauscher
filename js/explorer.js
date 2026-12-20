@@ -159,6 +159,9 @@ function isExplorerCategoryNodeAllowed(btn, categoryKey) {
   if (d.launchSingDegree) {
     return parseInt(d.launchSingDegree, 10) <= (maxMap["sing-degree"] || 2);
   }
+  if (d.launchSingMelody) {
+    return typeof maxMap["sing-melody"] === "number" && parseInt(d.launchSingMelody, 10) <= maxMap["sing-melody"];
+  }
   if (d.launchRhythm) {
     if (d.rhythmRead === "1") return false;
     const maxLvl = maxMap[d.launchRhythm];

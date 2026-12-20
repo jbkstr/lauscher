@@ -412,6 +412,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5, 6]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: null
   }),
+  "sing-melody": Object.freeze({
+    label: "Melodien treffen", category: "melody", kind: "sing",
+    levelSettingKey: "singMelodyDifficulty", practiceNodeLevelKey: "singMelodyDifficulty",
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   // Aktive MIDI-Spielübungen (js/midi-play.js – nicht in MIX_MODE_CATALOG)
   "midi-interval": Object.freeze({
     label: "Intervalle spielen", category: "interval", kind: "midi",

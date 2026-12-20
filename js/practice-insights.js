@@ -488,7 +488,7 @@ function getPracticeDayRangeBounds(nowDate = new Date()) {
 
 function getPracticeDayModeLabel(mode) {
   if (mode === "intonation") return tr("Intonation", "Intonation");
-  if ((mode === "sing-interval" || mode === "sing-degree") && typeof getSingMatchModeTitle === "function") {
+  if ((typeof isSingMatchMode === "function" ? isSingMatchMode(mode) : (mode === "sing-interval" || mode === "sing-degree" || mode === "sing-melody")) && typeof getSingMatchModeTitle === "function") {
     return getSingMatchModeTitle(mode);
   }
   if (typeof getLocalizedExamModeName === "function") return getLocalizedExamModeName(mode);

@@ -98,9 +98,9 @@ function setSingMatchVoiceRange(voiceId) {
 // ---------- Texte ----------
 
 function getSingMatchModeTitle(mode) {
-  return mode === "sing-degree"
-    ? tr("Stufen treffen", "Sing Degrees")
-    : tr("Intervalle treffen", "Sing Intervals");
+  if (mode === "sing-degree") return tr("Stufen treffen", "Sing Degrees");
+  if (mode === "sing-melody") return tr("Melodien treffen", "Sing Melodies");
+  return tr("Intervalle treffen", "Sing Intervals");
 }
 
 function getSingIntervalLevelLabel(lvl) {
@@ -142,6 +142,12 @@ function getSingMatchSummaryText(mode, includeCategory = true) {
   if (mode === "sing-degree") {
     const lvl = parseInt(state.settings.singDegreeDifficulty, 10) || 1;
     const text = `${lvlWord} ${lvl} (${getSingDegreeLevelLabel(lvl)})`;
+    return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
+  }
+  if (mode === "sing-melody") {
+    const lvl = parseInt(state.settings.singMelodyDifficulty, 10) || 1;
+    const lbl = typeof getSingMelodyLevelLabel === "function" ? getSingMelodyLevelLabel(lvl) : "";
+    const text = lbl ? `${lvlWord} ${lvl} (${lbl})` : `${lvlWord} ${lvl}`;
     return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
   }
   const lvl = parseInt(state.settings.singIntervalDifficulty, 10) || 1;
@@ -440,6 +446,22 @@ function isSingMatchExercise(ex = state.currentExercise) {
   return Boolean(ex && isSingMatchMode(ex.type) && ex.singTask);
 }
 
+function isSingSequenceTask(task = _singMatch.ex?.singTask || state?.currentExercise?.singTask) {
+  return Boolean(task && task.kind === "sequence" && Array.isArray(task.targetMidis) && task.targetMidis.length > 0);
+}
+
+function getSingMatchListenWindowMs(ex = _singMatch.ex || state?.currentExercise) {
+  const task = ex?.singTask;
+  if (isSingSequenceTask(task)) {
+    return Math.max(8500, task.targetMidis.length * 2200 + 2500);
+  }
+  return SING_MATCH_CONFIG.maxListenMs;
+}
+
+function getSingMatchSettleMinMs(ex = _singMatch.ex || state?.currentExercise) {
+  return isSingSequenceTask(ex?.singTask) ? 280 : SING_MATCH_CONFIG.settleMinMs;
+}
+
 function clearSingMatchIdleTimer() {
   if (_singMatch.idleTimer) clearTimeout(_singMatch.idleTimer);
   _singMatch.idleTimer = 0;
@@ -471,6 +493,9 @@ function abortSingMatchRound() {
   if (_singMatch.settleTimer) clearTimeout(_singMatch.settleTimer);
   _singMatch.settleTimer = 0;
   if (typeof setPitchCaptureFloorFrozen === "function") setPitchCaptureFloorFrozen(false);
+  if (isSingSequenceTask(_singMatch.ex?.singTask)) {
+    clearSingSequenceCardHighlights(_singMatch.ex.singTask.targetMidis.length);
+  }
   if (_singMatch.phase !== "idle" && _singMatch.phase !== "result") {
     _singMatch.phase = _singMatch.result ? "result" : "idle";
     state.isPlaying = false;
@@ -549,6 +574,20 @@ async function startSingMatchRound(options = {}) {
 
 function getSingMatchPromptPlan(ex) {
   const task = ex.singTask;
+  if (isSingSequenceTask(task)) {
+    const stepSec = 0.72;
+    const noteDur = 0.56;
+    const events = task.targetMidis.map((midi, idx) => ({
+      atSec: idx * stepSec,
+      notes: [midiToNote(midi)],
+      bass: null,
+      dur: noteDur,
+      mode: "interval",
+      cardIdx: idx
+    }));
+    const totalMs = Math.round(((events.length - 1) * stepSec + noteDur) * 1000) + 180;
+    return { events, totalMs };
+  }
   if (task.kind === "degree") {
     const stepSec = 0.62;
     const chordDur = 0.78;
@@ -563,6 +602,61 @@ function getSingMatchPromptPlan(ex) {
   };
 }
 
+function clearSingSequenceCardHighlights(count = 5) {
+  for (let i = 0; i < count; i++) {
+    document.getElementById(`barCard_${i}`)?.classList.remove("bar-active");
+  }
+}
+
+function resetSingSequenceCards(ex = _singMatch.ex || state?.currentExercise) {
+  const task = ex?.singTask;
+  if (!isSingSequenceTask(task)) return;
+  const reveal = Boolean(_singMatch.showGuide || ex.isSolved);
+  const labels = task.targetLabels || [];
+  task.targetMidis.forEach((_, idx) => {
+    const card = document.getElementById(`barCard_${idx}`);
+    if (!card) return;
+    card.classList.remove("bar-active", "is-sing-note-hit", "is-sing-note-miss", "is-sing-note-missing");
+    const main = card.querySelector(".bar-roman");
+    const lbl = card.querySelector(".bar-label");
+    if (main) main.textContent = reveal ? (labels[idx] || "♪") : "♪";
+    if (lbl) lbl.textContent = "";
+    card.removeAttribute("aria-label");
+  });
+}
+
+function updateSingSequenceCards(ex, res) {
+  const task = ex?.singTask;
+  if (!isSingSequenceTask(task) || !res || res.status === "none") return;
+  const labels = task.targetLabels || [];
+  (res.notes || []).forEach(note => {
+    const card = document.getElementById(`barCard_${note.index}`);
+    if (!card) return;
+    card.classList.remove("bar-active", "bar-target", "is-sing-note-hit", "is-sing-note-miss", "is-sing-note-missing");
+    const main = card.querySelector(".bar-roman");
+    const lbl = card.querySelector(".bar-label");
+    const noteName = labels[note.index] || midiToGermanNote(note.targetMidi, task.targetPreferFlat);
+    if (main) main.textContent = noteName;
+    let statusText = "";
+    let ariaStatus = "";
+    if (note.status === "hit") {
+      card.classList.add("is-sing-note-hit");
+      statusText = "✓";
+      ariaStatus = tr("getroffen", "hit");
+    } else if (note.status === "missing") {
+      card.classList.add("is-sing-note-missing");
+      statusText = tr("fehlt", "missed");
+      ariaStatus = statusText;
+    } else {
+      card.classList.add("is-sing-note-miss");
+      statusText = note.deviation < 0 ? tr("zu tief", "too low") : tr("zu hoch", "too high");
+      ariaStatus = statusText;
+    }
+    if (lbl) lbl.textContent = statusText;
+    card.setAttribute("aria-label", `${tf("Ton {n}", "Note {n}", { n: note.index + 1 })}: ${noteName}, ${ariaStatus}`);
+  });
+}
+
 function playSingMatchPrompt(ex, token) {
   audioEngine.stopPlayback();
   setPitchCaptureFloorFrozen(true);
@@ -572,12 +666,18 @@ function playSingMatchPrompt(ex, token) {
   renderSingMatchPad();
   setSingMatchStageMode("stage-playing");
   updateStageMascot("listening");
+  const isSeq = isSingSequenceTask(ex.singTask);
+  if (isSeq) resetSingSequenceCards(ex);
   setSingMatchStageText(
     tr("HÖR ZU", "LISTEN"),
-    ex.singTask.kind === "degree" ? (ex.keyName || "") : tr("Ausgangston", "Root Note"),
-    ex.singTask.kind === "degree"
-      ? tr("Die Kadenz legt die Tonart fest – danach erklingt Do.", "The cadence sets the key — then you hear Do.")
-      : tr("Merk dir den Ton – gleich bist du dran.", "Remember this note — you’re up next.")
+    isSeq
+      ? (ex.keyName || ex.singTask.taskMain)
+      : (ex.singTask.kind === "degree" ? (ex.keyName || "") : tr("Ausgangston", "Root Note")),
+    isSeq
+      ? tf("Hör dir die {n} Töne an – danach singst du sie nach.", "Listen to the {n} notes — then sing them back.", { n: ex.singTask.targetMidis.length })
+      : (ex.singTask.kind === "degree"
+          ? tr("Die Kadenz legt die Tonart fest – danach erklingt Do.", "The cadence sets the key — then you hear Do.")
+          : tr("Merk dir den Ton – gleich bist du dran.", "Remember this note — you’re up next."))
   );
   drawSingMatchTrace();
 
@@ -587,12 +687,23 @@ function playSingMatchPrompt(ex, token) {
     + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
   plan.events.forEach(ev => {
     audioEngine.playStep(ev.notes, ev.dur, ev.bass, ev.mode, { atTime: base + ev.atSec, legato: false });
+    if (isSeq && Number.isInteger(ev.cardIdx)) {
+      const delayMs = Math.max(0, Math.round(ev.atSec * 1000));
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== playbackId || token !== _singMatch.token) return;
+        clearSingSequenceCardHighlights(ex.singTask.targetMidis.length);
+        document.getElementById(`barCard_${ev.cardIdx}`)?.classList.add("bar-active");
+      }, delayMs);
+    }
   });
-  const refCard = document.getElementById("barCard_0");
-  refCard?.classList.add("bar-active");
+  if (!isSeq) {
+    const refCard = document.getElementById("barCard_0");
+    refCard?.classList.add("bar-active");
+  }
   audioEngine.registerTimer(() => {
     if (audioEngine.playbackId !== playbackId || token !== _singMatch.token) return;
-    document.getElementById("barCard_0")?.classList.remove("bar-active");
+    if (isSeq) clearSingSequenceCardHighlights(ex.singTask.targetMidis.length);
+    else document.getElementById("barCard_0")?.classList.remove("bar-active");
     beginSingMatchSettle(token);
   }, plan.totalMs);
 }
@@ -621,14 +732,18 @@ function beginSingMatchListen(token) {
   _singMatch.frames = [];
   _singMatch.listenStartAt = performance.now();
   const ex = _singMatch.ex;
+  const isSeq = isSingSequenceTask(ex?.singTask);
+  if (isSeq) resetSingSequenceCards(ex);
   setSingMatchStageMode("stage-awaiting");
   updateStageMascot("listening");
   setSingMatchStageText(
     tr("JETZT DU", "YOUR TURN"),
     "",
-    ex?.singTask?.kind === "degree"
-      ? tf("Sing {target} – auf der Silbe oder auf „la“.", "Sing {target} — on the syllable or on “la”.", { target: ex.singTask.taskMain })
-      : tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the root note.", { target: ex?.singTask?.taskLabel || "" })
+    isSeq
+      ? tf("Sing alle {n} Töne der Reihe nach nach.", "Sing all {n} notes back in order.", { n: ex.singTask.targetMidis.length })
+      : (ex?.singTask?.kind === "degree"
+          ? tf("Sing {target} – auf der Silbe oder auf „la“.", "Sing {target} — on the syllable or on “la”.", { target: ex.singTask.taskMain })
+          : tf("Sing {target} vom Ausgangston aus.", "Sing {target} from the root note.", { target: ex?.singTask?.taskLabel || "" }))
   );
   renderSingMatchPad();
 }
@@ -638,7 +753,7 @@ function onSingMatchFrame(frame) {
   const phase = _singMatch.phase;
   if (phase === "settle") {
     const elapsed = frame.t - _singMatch.settleStartAt;
-    if (elapsed >= SING_MATCH_CONFIG.settleMinMs && frame.db < frame.floorDb + SING_MATCH_CONFIG.settleQuietDb) {
+    if (elapsed >= getSingMatchSettleMinMs(_singMatch.ex) && frame.db < frame.floorDb + SING_MATCH_CONFIG.settleQuietDb) {
       beginSingMatchListen(_singMatch.token);
     }
     return;
@@ -646,12 +761,31 @@ function onSingMatchFrame(frame) {
   if (phase !== "listen") return;
   _singMatch.frames.push(frame);
   const cfg = SING_MATCH_CONFIG;
+  const maxListenMs = getSingMatchListenWindowMs(_singMatch.ex);
   const elapsed = frame.t - _singMatch.listenStartAt;
-  if (elapsed >= cfg.maxListenMs) {
+  if (elapsed >= maxListenMs) {
     finishSingMatchListening();
     return;
   }
-  const target = _singMatch.ex?.singTask?.targetMidi;
+  const task = _singMatch.ex?.singTask;
+  if (isSingSequenceTask(task)) {
+    // Bei Tonfolgen kein vorzeitiger Abbruch beim 1. Ton; kurze Atempausen laufen weiter.
+    const runs = extractSungSequenceRuns(_singMatch.frames, { allowImmediateRepeats: Boolean(task.allowImmediateRepeats) });
+    if (runs.length) {
+      let lastVoicedT = 0;
+      for (let i = _singMatch.frames.length - 1; i >= 0; i--) {
+        if (_singMatch.frames[i].voiced) {
+          lastVoicedT = _singMatch.frames[i].t;
+          break;
+        }
+      }
+      const solidCount = runs.filter(r => !r.isTransition).length;
+      const silenceLimit = solidCount >= task.targetMidis.length ? 1100 : 2000;
+      if (lastVoicedT && frame.t - lastVoicedT >= silenceLimit) finishSingMatchListening();
+    }
+    return;
+  }
+  const target = task?.targetMidi;
   const runs = findSungPitchRuns(_singMatch.frames, cfg);
   if (Number.isFinite(target) && runs.some(r => r.durationMs >= cfg.earlyHitMs && Math.abs(foldSingMatchSemis(r.median - target)) <= cfg.hitToleranceSemis)) {
     finishSingMatchListening();
@@ -676,7 +810,9 @@ function finishSingMatchListening() {
   state.isPlaying = false;
   updatePlayButtonUI(false);
   if (!ex || state.currentExercise !== ex) return;
-  const res = evaluateSungPitch(_singMatch.frames, ex.singTask.targetMidi);
+  const res = isSingSequenceTask(ex.singTask)
+    ? evaluateSungSequence(_singMatch.frames, ex.singTask.targetMidis, { allowImmediateRepeats: Boolean(ex.singTask.allowImmediateRepeats) })
+    : evaluateSungPitch(_singMatch.frames, ex.singTask.targetMidi);
   _singMatch.result = res;
   applySingMatchResult(ex, res);
   renderSingMatchPad();
@@ -703,6 +839,17 @@ function getSingMatchSungLabel(ex, res) {
 }
 
 function revealSingMatchTargetCard(ex) {
+  if (isSingSequenceTask(ex?.singTask)) {
+    const labels = ex.singTask.targetLabels || [];
+    ex.singTask.targetMidis.forEach((midi, idx) => {
+      const card = document.getElementById(`barCard_${idx}`);
+      if (!card) return;
+      const main = card.querySelector(".bar-roman");
+      if (main) main.textContent = labels[idx] || midiToGermanNote(midi, ex.singTask.targetPreferFlat);
+      card.classList.remove("bar-target");
+    });
+    return;
+  }
   const card = document.getElementById("barCard_1");
   if (!card) return;
   const main = card.querySelector(".bar-roman");
@@ -720,19 +867,86 @@ function setSingMatchDemoGuideVisible(visible) {
   drawSingMatchTrace();
 }
 
+function applySingSequenceResult(ex, res) {
+  const padBtn = document.getElementById("singPadBtn");
+  const fb = typeof formatSingSequenceFeedback === "function"
+    ? formatSingSequenceFeedback(ex, res)
+    : { sub: "", main: "", desc: "", announce: "" };
+  const isReplay = Boolean(ex.singReplay);
+
+  if (res.status === "hit") {
+    if (!isReplay) noteSessionReviewAnswer(ex, true);
+    ex.isSolved = true;
+    state.exerciseSolved = true;
+    if (!isReplay && typeof onExerciseSolvedForScaffold === "function") {
+      onExerciseSolvedForScaffold(ex, true);
+    }
+    const streakRes = isReplay
+      ? { count: state.streakState?.count || 0, isMilestone: false }
+      : recordExerciseStreakSuccess(ex);
+    setSingMatchStageMode("stage-playing");
+    updateStageMascot("happy");
+    triggerCelebrationFeedback(padBtn, { isMilestone: streakRes.isMilestone, stageBurst: !padBtn });
+    setSingMatchStageText(fb.sub, fb.main, fb.desc);
+    updateSingSequenceCards(ex, res);
+    if (fb.announce && typeof announceForScreenReader === "function") announceForScreenReader(fb.announce);
+    if (shouldPlayCorrectAnswerAudio() && Number.isFinite(ex.singTask?.targetMidi)) {
+      audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.75, null, "interval");
+    }
+    if (!isReplay && state.settings.singMatchAutoNext) {
+      const playbackId = audioEngine.playbackId;
+      const token = _singMatch.token;
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== playbackId || token !== _singMatch.token) return;
+        if (state.currentView !== "exercise" || state.currentExercise !== ex) return;
+        generateExercise();
+        startSingMatchRound({ withPrompt: true });
+      }, SING_MATCH_CONFIG.autoNextDelayMs);
+    }
+    return;
+  }
+
+  if (res.status === "none") {
+    setSingMatchStageMode("stage-awaiting");
+    updateStageMascot("thinking");
+    setSingMatchStageText(fb.sub, fb.main, fb.desc);
+    if (fb.announce && typeof announceForScreenReader === "function") announceForScreenReader(fb.announce);
+    return;
+  }
+
+  if (!isReplay && !ex.isSolved) {
+    noteSessionReviewAnswer(ex, false);
+    recordExerciseWrongAnswer(ex);
+  }
+  _singMatch.showGuide = true;
+  setSingMatchStageMode("stage-wrong");
+  updateStageMascot("thinking");
+  setSingMatchStageText(fb.sub, fb.main, fb.desc);
+  updateSingSequenceCards(ex, res);
+  if (fb.announce && typeof announceForScreenReader === "function") announceForScreenReader(fb.announce);
+}
+
 function applySingMatchResult(ex, res) {
   const padBtn = document.getElementById("singPadBtn");
+  const isSeq = isSingSequenceTask(ex?.singTask);
   if (ex?.isTutorialDemo && typeof isExerciseTutorialActive === "function" && isExerciseTutorialActive()) {
     _singMatch.showGuide = true;
+    if (isSeq) updateSingSequenceCards(ex, res);
     drawSingMatchTrace();
     if (res.status === "hit") {
       ex.isSolved = true;
       revealSingMatchTargetCard(ex);
-      audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.85, null, "interval");
+      if (Number.isFinite(ex.singTask.targetMidi)) {
+        audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.85, null, "interval");
+      }
     }
     if (typeof onTutorialSingDemoResult === "function") {
       onTutorialSingDemoResult(ex, res);
     }
+    return;
+  }
+  if (isSeq) {
+    applySingSequenceResult(ex, res);
     return;
   }
   const isReplay = Boolean(ex.singReplay);
@@ -874,6 +1088,12 @@ function syncSingMatchStage(ex = state.currentExercise) {
   setSingMatchStageMode("stage-idle");
   if (_singMatch.micError) {
     setSingMatchStageText(tr("MIKROFON", "MICROPHONE"), tr("Kein Zugriff", "No access"), _singMatch.micError);
+  } else if (isSingSequenceTask(ex.singTask)) {
+    setSingMatchStageText(
+      getSingMatchModeTitle(ex.type).toUpperCase(),
+      ex.singTask.taskMain,
+      tf("Drück ▶ – Lauscher spielt {n} Töne vor, dann singst du sie nach.", "Press ▶ — Lauscher plays {n} notes, then you sing them back.", { n: ex.singTask.targetMidis.length })
+    );
   } else {
     setSingMatchStageText(
       getSingMatchModeTitle(ex.type).toUpperCase(),
@@ -934,8 +1154,166 @@ function updateSingMatchLevelMeter() {
   meter.style.setProperty("--sing-level", level.toFixed(3));
   const pad = document.getElementById("singPadBtn");
   if (pad && listening) {
-    const p = Math.min(1, (performance.now() - _singMatch.listenStartAt) / SING_MATCH_CONFIG.maxListenMs);
+    const p = Math.min(1, (performance.now() - _singMatch.listenStartAt) / getSingMatchListenWindowMs(_singMatch.ex));
     pad.style.setProperty("--sing-progress", p.toFixed(3));
+  }
+}
+
+function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
+  const task = ex.singTask;
+  const targets = task.targetMidis;
+  const labels = task.targetLabels || [];
+  const n = targets.length;
+  const minT = Math.min(...targets);
+  const maxT = Math.max(...targets);
+  const lo = minT - 2.5;
+  const hi = maxT + 2.5;
+  const padL = 32;
+  const padR = 8;
+  const plotW = Math.max(1, cssW - padL - padR);
+  const winMs = getSingMatchListenWindowMs(ex);
+  const yOf = (m) => cssH - 5 - ((m - lo) / (hi - lo)) * (cssH - 10);
+  const xOf = (t) => padL + Math.max(0, Math.min(1, (t - _singMatch.listenStartAt) / winMs)) * plotW;
+  const revealTarget = _singMatch.showGuide || _singMatch.phase === "result" || ex.isSolved;
+  const res = _singMatch.result;
+
+  // Halbton-Raster
+  g.lineWidth = 1;
+  g.strokeStyle = colors.grid;
+  g.globalAlpha = 0.5;
+  for (let m = Math.ceil(lo); m <= Math.floor(hi); m++) {
+    const y = Math.round(yOf(m)) + 0.5;
+    g.beginPath();
+    g.moveTo(padL, y);
+    g.lineTo(cssW - padR, y);
+    g.stroke();
+  }
+  g.globalAlpha = 1;
+
+  // Startton als dezente gestrichelte Bezugslinie
+  const ref = targets[0];
+  g.font = "700 10px 'Lauscher Sans', sans-serif";
+  g.textBaseline = "middle";
+  g.strokeStyle = colors.ref;
+  g.lineWidth = 1.4;
+  if (typeof g.setLineDash === "function") g.setLineDash([4, 4]);
+  g.beginPath();
+  g.moveTo(padL, yOf(ref));
+  g.lineTo(cssW - padR, yOf(ref));
+  g.stroke();
+  if (typeof g.setLineDash === "function") g.setLineDash([]);
+  g.fillStyle = colors.ref;
+  const refLbl = (labels[0] || midiToGermanNote(ref, task.refPreferFlat)).replace(/-?\d+$/, "");
+  g.fillText(refLbl, 2, yOf(ref));
+
+  // Zielbänder je Ton (erst nach dem Versuch bzw. nach „Ziel anhören“ / Fehlversuch)
+  if (revealTarget) {
+    const tol = SING_SEQUENCE_CONFIG.hitToleranceSemis;
+    const hasRunResult = Boolean(res && res.status !== "none" && Array.isArray(res.notes) && res.notes.length === n);
+    const segments = targets.map((midi, idx) => {
+      const note = hasRunResult ? res.notes[idx] : null;
+      const run = note && note.runIndex !== null ? res.runs?.[note.runIndex] : null;
+      if (run) {
+        const x0 = xOf(run.startT);
+        const x1 = Math.max(x0 + 18, xOf(run.endT));
+        return { midi, idx, x0, x1: Math.min(cssW - padR, x1), status: note.status, matched: true };
+      }
+      return { midi, idx, x0: null, x1: null, status: note ? note.status : "guide", matched: false };
+    });
+
+    // Ungematched / reine Vorschau sauber auf die Breite verteilen
+    if (!segments.some(s => s.matched)) {
+      const gap = 4;
+      const segW = Math.max(12, (plotW - gap * (n - 1)) / n);
+      segments.forEach((s, i) => {
+        s.x0 = padL + i * (segW + gap);
+        s.x1 = Math.min(cssW - padR, s.x0 + segW);
+      });
+    } else {
+      for (let i = 0; i < n; i++) {
+        if (segments[i].matched) continue;
+        let prevX = padL;
+        for (let p = i - 1; p >= 0; p--) {
+          if (segments[p].x1 !== null) { prevX = segments[p].x1 + 3; break; }
+        }
+        let nextX = cssW - padR;
+        let missingSpan = 1;
+        for (let q = i + 1; q < n; q++) {
+          if (segments[q].matched && segments[q].x0 !== null) { nextX = segments[q].x0 - 3; break; }
+          missingSpan++;
+        }
+        const avail = Math.max(16, nextX - prevX);
+        const w = Math.max(14, Math.min(46, avail / missingSpan));
+        segments[i].x0 = Math.min(cssW - padR - w, prevX);
+        segments[i].x1 = segments[i].x0 + w;
+      }
+    }
+
+    segments.forEach(seg => {
+      const yTop = yOf(seg.midi + tol);
+      const yBot = yOf(seg.midi - tol);
+      const yMid = yOf(seg.midi);
+      const segW = Math.max(10, seg.x1 - seg.x0);
+      const isHit = seg.status === "hit" || seg.status === "guide";
+      const isMissing = seg.status === "missing";
+      g.fillStyle = isHit ? colors.band : colors.miss;
+      g.globalAlpha = isMissing ? 0.14 : (isHit ? 0.72 : 0.24);
+      g.fillRect(seg.x0, yTop, segW, Math.max(4, yBot - yTop));
+      g.globalAlpha = 1;
+
+      g.strokeStyle = isHit ? colors.bandEdge : colors.miss;
+      g.lineWidth = isMissing ? 1.2 : 1.6;
+      if (isMissing && typeof g.setLineDash === "function") g.setLineDash([3, 3]);
+      g.beginPath();
+      g.moveTo(seg.x0, yMid);
+      g.lineTo(seg.x0 + segW, yMid);
+      g.stroke();
+      if (isMissing && typeof g.setLineDash === "function") g.setLineDash([]);
+
+      g.fillStyle = isHit ? colors.bandEdge : colors.miss;
+      g.font = "700 9px 'Lauscher Sans', sans-serif";
+      g.fillText(String(seg.idx + 1), seg.x0 + 3, Math.max(8, yTop - 5));
+    });
+  }
+
+  // Eigene Stimme mit gemeinsamer Oktavverschiebung (Kontur bleibt intakt)
+  const frames = _singMatch.frames;
+  if (frames.length) {
+    let shift = 0;
+    if (res && res.status !== "none" && Number.isFinite(res.octaveShift)) {
+      shift = -res.octaveShift;
+    } else {
+      const voicedMidis = [];
+      for (let i = 0; i < frames.length && voicedMidis.length < 6; i++) {
+        if (frames[i].voiced && Number.isFinite(frames[i].midi)) voicedMidis.push(frames[i].midi);
+      }
+      if (voicedMidis.length) {
+        const anchor = medianOfNumbers(voicedMidis);
+        const center = (minT + maxT) / 2;
+        shift = 12 * Math.round((center - anchor) / 12);
+      }
+    }
+    g.lineWidth = 2.5;
+    g.lineJoin = "round";
+    g.lineCap = "round";
+    g.strokeStyle = (res?.status === "miss") ? colors.miss : colors.line;
+    let drawing = false;
+    let prevT = 0;
+    g.beginPath();
+    frames.forEach(f => {
+      if (!f.voiced || !Number.isFinite(f.midi)) {
+        drawing = false;
+        return;
+      }
+      const clamped = Math.max(lo, Math.min(hi, f.midi + shift));
+      const x = xOf(f.t);
+      const y = yOf(clamped);
+      if (!drawing || f.t - prevT > 140) g.moveTo(x, y);
+      else g.lineTo(x, y);
+      drawing = true;
+      prevT = f.t;
+    });
+    g.stroke();
   }
 }
 
@@ -960,6 +1338,10 @@ function drawSingMatchTrace() {
   // Spur läuft immer links → rechts (Zeit), auch bei RTL-Sprachen; sonst rutschen die Tonnamen aus dem Bild
   if ("direction" in g) g.direction = "ltr";
   const colors = readSingMatchColors(document.getElementById("centralStageCard"));
+  if (isSingSequenceTask(ex.singTask)) {
+    drawSingSequenceTrace(g, cssW, cssH, colors, ex);
+    return;
+  }
   const task = ex.singTask;
   const ref = task.refMidi;
   const target = task.targetMidi;
@@ -1073,10 +1455,11 @@ function renderSingMatchPad() {
   const subEl = document.getElementById("singPadSub");
   const phase = _singMatch.phase;
   const micOn = isPitchCaptureRunning();
+  const isSeq = isSingSequenceTask(ex.singTask);
   pad.classList.toggle("is-busy", phase === "starting" || phase === "prompt" || phase === "settle");
   pad.classList.toggle("is-listening", phase === "listen");
   pad.classList.toggle("is-hit", phase === "result" && _singMatch.result?.status === "hit");
-  pad.classList.toggle("is-miss", phase === "result" && _singMatch.result?.status === "miss");
+  pad.classList.toggle("is-miss", phase === "result" && (_singMatch.result?.status === "miss" || _singMatch.result?.status === "partial"));
   pad.classList.toggle("mic-on", micOn);
   if (phase !== "listen") pad.style.setProperty("--sing-progress", "0");
 
@@ -1093,7 +1476,9 @@ function renderSingMatchPad() {
     sub = tr("Warte, bis der Klang verklungen ist.", "Wait for the sound to fade.");
   } else if (phase === "listen") {
     title = tr("Jetzt singen!", "Sing now!");
-    sub = tr("Tippe hier, wenn du fertig bist.", "Tap here when you’re done.");
+    sub = isSeq
+      ? tf("Sing alle {n} Töne – tippe hier, wenn du fertig bist.", "Sing all {n} notes — tap here when you’re done.", { n: ex.singTask.targetMidis.length })
+      : tr("Tippe hier, wenn du fertig bist.", "Tap here when you’re done.");
   } else if (phase === "result") {
     const status = _singMatch.result?.status;
     if (status === "hit") {
@@ -1163,9 +1548,36 @@ function playSingMatchTargetReveal() {
   const task = ex.singTask;
   const base = (typeof getAudioClockSec === "function" ? getAudioClockSec() : (audioEngine.rawCtx?.currentTime || 0))
     + (audioEngine.getScheduleLookaheadSec?.() || 0.045);
+  const playbackId = audioEngine.playbackId;
+  if (isSingSequenceTask(task)) {
+    const stepSec = 0.66;
+    const noteDur = 0.52;
+    task.targetMidis.forEach((midi, idx) => {
+      audioEngine.playStep([midiToNote(midi)], noteDur, null, "interval", { atTime: base + idx * stepSec, legato: false });
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== playbackId) return;
+        clearSingSequenceCardHighlights(task.targetMidis.length);
+        document.getElementById(`barCard_${idx}`)?.classList.add("bar-active");
+      }, Math.round(idx * stepSec * 1000));
+    });
+    const endMs = Math.round(((task.targetMidis.length - 1) * stepSec + noteDur) * 1000) + 320;
+    audioEngine.registerTimer(() => {
+      if (audioEngine.playbackId !== playbackId) return;
+      clearSingSequenceCardHighlights(task.targetMidis.length);
+      setPitchCaptureFloorFrozen(false);
+    }, endMs);
+    revealSingMatchTargetCard(ex);
+    setSingMatchStageText(
+      tr("ZIEL", "TARGET"),
+      (task.targetLabels || []).join(" · ") || task.taskMain,
+      tr("Jetzt du: Tippe aufs Mikrofon und sing die Melodie nach.", "Your turn: tap the microphone and sing the melody back.")
+    );
+    drawSingMatchTrace();
+    renderSingMatchPad();
+    return;
+  }
   audioEngine.playStep([midiToNote(task.refMidi)], 0.85, null, "interval", { atTime: base, legato: false });
   audioEngine.playStep([midiToNote(task.targetMidi)], 1.1, null, "interval", { atTime: base + 0.9, legato: false });
-  const playbackId = audioEngine.playbackId;
   audioEngine.registerTimer(() => {
     if (audioEngine.playbackId === playbackId) setPitchCaptureFloorFrozen(false);
   }, 2100);

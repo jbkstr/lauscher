@@ -43,6 +43,7 @@ function getExerciseNodeKey(btn) {
   if (d.launchSolfege) return `solfege:${d.launchSolfege}`;
   if (d.launchSingInt) return `sing-interval:${d.launchSingInt}`;
   if (d.launchSingDegree) return `sing-degree:${d.launchSingDegree}`;
+  if (d.launchSingMelody) return `sing-melody:${d.launchSingMelody}`;
   if (d.launchRhythm) return `${d.launchRhythm}${d.rhythmRead === "1" ? "-read" : ""}:${d.rhythmLvl}`;
   if (d.launchProd) return `${d.launchProd}:${d.prodLvl}`;
   if (d.launchModes) return `${d.launchModes}:${d.modesLvl}`;
@@ -902,7 +903,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
     "chord-arp-up": "type-arp-up", "chord-arp-down": "type-arp-down", "interval-chords": "type-stack3",
     "chord-inversions": "type-inversion", "chord-type-inversion": "type-chord-inversion", "midi-chord": "type-play"
   },
-  melody: { "phrase-errors": "type-dictation", "phrase-features": "type-notes-rhythm", steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation" },
+  melody: { "phrase-errors": "type-dictation", "phrase-features": "type-notes-rhythm", steady: "type-notes-even", rhythmic: "type-notes-rhythm", dictation: "type-dictation", "sing-melody": "type-mic" },
   solfege: { major: "cat-degrees", minor: "cat-degrees", custom: "type-custom", "sing-degree": "type-mic" },
   rhythm: {
     "rhythm-meter": "type-meter", "rhythm-dictation": "type-dictation", "rhythm-groove": "type-groove",
@@ -2248,7 +2249,17 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     ...MELODY_LISTENING_MODES.map(id => ({
       id, title: getLocalizedMixModeLabel(id), desc: phraseHint(id),
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec(id).levels.length })
-    }))
+    })),
+    {
+      id: "sing-melody",
+      title: getSingMatchModeTitle("sing-melody"),
+      desc: tr(
+        "Lauscher spielt 3 bis 5 langsame Töne vor, du singst die Melodie nach – mit Rückmeldung pro Ton über das Mikrofon.",
+        "Lauscher plays 3 to 5 slow notes, you sing the melody back — with note-by-note microphone feedback."
+      ),
+      meta: tr("5 Stufen • mit Mikrofon", "5 Levels • with microphone"),
+      isBeginner: false
+    }
   ];
 
   const getMelodyRangeDesc = (range, style) => {
@@ -2309,6 +2320,34 @@ function renderMelodyCategoryPage(container, activeSection, categoryKey) {
     if (isPhraseListeningMode(activeSection)) {
       state.activeCategorySectionTitle = selectedMelType.title;
       renderPhraseLevels(container, activeSection);
+      return;
+    }
+    if (selectedMelType.id === "sing-melody") {
+      state.activeCategorySectionTitle = selectedMelType.title;
+      const singMelodyLevels = getExerciseModeSpec("sing-melody").levels;
+      container.innerHTML = `
+        <div class="subpage-section">
+          <h3 class="subpage-section-title">${escapeHtml(selectedMelType.title)}</h3>
+          <p class="subpage-section-desc">${escapeHtml(selectedMelType.desc)}</p>
+          <div class="subpage-nodes-grid">
+            ${singMelodyLevels.map(lvl => `
+              <button class="subpage-node-btn" data-launch-sing-melody="${lvl}">
+                <div class="node-circle"></div>
+                <span class="node-title">${escapeHtml(`${tr("Stufe", "Level")} ${lvl} · ${getSingMelodyLevelLabel(lvl)}`)}</span>
+                <span class="node-sub">${escapeHtml(getSingMelodyLevelDesc(lvl))}</span>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      container.querySelectorAll("[data-launch-sing-melody]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.setMode("sing-melody");
+          state.setSingMatchLevel("sing-melody", btn.dataset.launchSingMelody);
+          state.exerciseReturnView = "category";
+          switchView("exercise");
+        });
+      });
       return;
     }
     state.settings.melodyStyle = selectedMelType.id;

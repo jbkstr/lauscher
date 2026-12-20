@@ -154,6 +154,40 @@
   width: 100%;
   padding: 0.2rem 0 0.14rem 0;
 }
+/* Ton-Karten-Rückmeldung für „Melodien treffen“ (C2): Treffer / Daneben / Fehlend */
+.bar-card.is-sing-seq-card .bar-label {
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.12;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.bar-card.is-sing-note-hit {
+  background-color: var(--sage-soft);
+  border-color: var(--sage-strong);
+}
+.bar-card.is-sing-note-hit .bar-roman,
+.bar-card.is-sing-note-hit .bar-label {
+  color: var(--status-ok-text);
+}
+.bar-card.is-sing-note-miss {
+  background-color: var(--peach-soft);
+  border-color: var(--peach-strong);
+}
+.bar-card.is-sing-note-miss .bar-roman,
+.bar-card.is-sing-note-miss .bar-label {
+  color: var(--status-err-text);
+}
+.bar-card.is-sing-note-missing {
+  background-color: var(--surface-warm);
+  border-style: dashed;
+  border-color: var(--border-strong);
+}
+.bar-card.is-sing-note-missing .bar-label {
+  color: var(--raccoon-muted);
+}
 .sing-pad {
   position: relative;
   width: 100%;

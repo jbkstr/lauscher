@@ -327,7 +327,7 @@
       view(`category-help:${cat}`, "categories", () => w.openCategoryHelpPage(cat));
     });
     view("category:cadence:modulation", "categories", () => w.openCategoryPage("cadence", { sectionId: "modulation" }));
-    for (const id of ["phrase-errors", "phrase-features"]) {
+    for (const id of ["phrase-errors", "phrase-features", "sing-melody"]) {
       view("category:melody:" + id, "categories", () => w.openCategoryPage("melody", { sectionId: id }));
     }
     view("category:notation:melody-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-entry" }));

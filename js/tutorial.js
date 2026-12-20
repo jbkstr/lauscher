@@ -386,6 +386,22 @@ function getTutorialMeta(groupId, ex) {
           { lbl }
         )
       };
+    case "sing-melody":
+      return {
+        title: tr("So funktioniert: Melodien treffen", "How it works: Sing Melodies"),
+        intro: tr(
+          "Lauscher spielt dir 3 bis 5 langsame Töne vor – danach singst oder summst du die ganze Tonfolge der Reihe nach nach.",
+          "Lauscher plays 3 to 5 slow notes — then you sing or hum the whole phrase back in order."
+        ),
+        listen: tr(
+          "Hör dir die Tonfolge ruhig an und merk dir ihren Verlauf.",
+          "Listen calmly to the phrase and remember its contour."
+        ),
+        answerPrompt: () => tr(
+          "Sing alle Töne nacheinander über das Mikrofon-Pad – tippe am Ende aufs Pad, wenn du fertig bist.",
+          "Sing all notes in order using the microphone pad — tap the pad when you’re done."
+        )
+      };
     case "sing-match":
       return {
         title: tr("So funktioniert: Nachsingen", "How it works: Sing Match"),
@@ -2538,9 +2554,9 @@ function setupGuidedSingDemoAct(ex, recipe) {
 }
 
 function onTutorialSingDemoResult(ex, res) {
-  if (!_exTutorial.active || _exTutorial.groupId !== "sing-match" || _exTutorial.phase !== "guided-act") return;
-  const recipe = getTutorialRecipe("sing-match");
-  if (!recipe) return;
+  if (!_exTutorial.active || _exTutorial.phase !== "guided-act") return;
+  const recipe = getTutorialRecipe(_exTutorial.groupId);
+  if (!recipe || recipe.guided?.mode !== "sing-demo") return;
 
   if (res?.status === "hit") {
     clearTutorialSpotlights();
@@ -2550,16 +2566,27 @@ function onTutorialSingDemoResult(ex, res) {
     if (typeof triggerCelebrationFeedback === "function") {
       triggerCelebrationFeedback(document.getElementById("singPadBtn") || document.getElementById("centralStageCard"), { isMilestone: false });
     }
-    markTutorialGroupSeen("sing-match");
+    markTutorialGroupSeen(_exTutorial.groupId);
     renderGuidedStageCoach(ex, recipe);
     return;
   }
 
+  const isSeq = typeof isSingSequenceTask === "function" && isSingSequenceTask(ex?.singTask);
   if (res?.status === "none") {
-    _exTutorial.singDemoHint = tr(
-      "Nichts gehört – sing ruhig etwas lauter und halte den Ton 1 Sekunde (oder tippe „Ohne Mikro weiter“).",
-      "Nothing heard — sing a bit louder and hold the note for 1 second (or tap “Continue without mic”)."
-    );
+    _exTutorial.singDemoHint = isSeq
+      ? tr(
+          "Nichts gehört – sing ruhig etwas lauter und halte jeden Ton kurz (oder tippe „Ohne Mikro weiter“).",
+          "Nothing heard — sing a bit louder and hold each note briefly (or tap “Continue without mic”)."
+        )
+      : tr(
+          "Nichts gehört – sing ruhig etwas lauter und halte den Ton 1 Sekunde (oder tippe „Ohne Mikro weiter“).",
+          "Nothing heard — sing a bit louder and hold the note for 1 second (or tap “Continue without mic”)."
+        );
+  } else if (isSeq) {
+    const fb = typeof formatSingSequenceFeedback === "function" ? formatSingSequenceFeedback(ex, res) : null;
+    _exTutorial.singDemoHint = fb?.desc
+      ? `${fb.main ? fb.main + " – " : ""}${fb.desc}`
+      : tr("Probier’s gern nochmal oder tippe auf „Melodie vorhören“.", "Try again or tap “Preview melody”.");
   } else {
     _exTutorial.singDemoHint = res?.deviation < 0
       ? tr("Schon nah dran – etwas höher zielen! Probier’s gern nochmal oder tippe auf „Zielton vorhören“.", "Close — aim a little higher! Try again or tap “Preview target”.")

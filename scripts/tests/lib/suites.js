@@ -123,7 +123,7 @@ const SUITES = {
   },
   "sing": {
     title: "Nachsingen & Mikrofon-Pitch-Analyse",
-    files: ["js/sing-match.js", "js/pitch-capture.js"]
+    files: ["js/sing-match.js", "js/sing-melody.js", "js/pitch-capture.js"]
   },
   "midi": {
     title: "MIDI-Eingabe & Spielübungen",
