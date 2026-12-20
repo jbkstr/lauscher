@@ -160,8 +160,8 @@ module.exports = t => {
     const day = sb.getLevelStatsDay();
     activePath([practice("solfege", 1)], [practice("solfege", 2), practice("chord-arp-up", 2)]);
     state.profile.levelStats = {
-      "solfege:1": [30, 0xFFFFF, day - 10, 3, 1, 0, day - 3, 0],
-      "cadence:1:last": [30, 0xFFFFF, day - 20, 3, 1, 0, day - 13, 0],
+      "solfege:1": [30, 0xFFFFF, day - 16, 3, 1, 0, day - 2, 0],
+      "cadence:1:last": [30, 0xFFFFF, day - 20, 3, 1, 0, day - 6, 0],
       "solfege:2": [6, 3, day, 1, 0, 0, 0, 0],
       "interval-melodic:3": [6, 0, day, 1, 0, 0, 0, 0]
     };
@@ -176,7 +176,7 @@ module.exports = t => {
     const state = ctx.resetAppState();
     const day = sb.getLevelStatsDay();
     const first = practice("solfege", 1);
-    state.profile.levelStats = { "solfege:1": [30, 0xFFFFF, day - 10, 3, 1, 0, day - 3, 0] };
+    state.profile.levelStats = { "solfege:1": [30, 0xFFFFF, day - 16, 3, 1, 0, day - 2, 0] };
     sb.getActiveLearningPath = () => null;
     const baseline = sb.buildDailyRoundPlan();
     activePath([first], [practice("notation-treble", 1)]);

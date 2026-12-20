@@ -1770,10 +1770,11 @@ function sanitizeExamHistoryArray(arr) {
 // ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Logik in js/exam.js) ----------
 // Bestandene Prüfungen (ab EXAM_REFRESH_PASS_PERCENT) bekommen einen eigenen, vom 25er-Verlauf unabhängigen
 // Eintrag je Kategorie & Stufe: { "kategorie:stufen-id": [stufe, fällig-tag, bestanden-tag] }. Stufe = Index in
-// EXAM_REFRESH_INTERVAL_DAYS, Tage wie in profile.levelStats (Tage seit 1970, UTC). Ab dem Fällig-Tag fragt die
-// Prüfungskarte freiwillig nach einer Wiederholung. Eigene Auswahl-Prüfungen (Intervalle/Solfège) zählen nicht,
-// weil ihr Inhalt jedes Mal ein anderer sein kann.
-const EXAM_REFRESH_INTERVAL_DAYS = [30, 90, 180];
+// EXAM_REFRESH_INTERVAL_DAYS (oder EXAM_REFRESH_INTERVAL_DAYS.length mit fällig-tag = 0 für dauerhaft verfestigt),
+// Tage wie in profile.levelStats (lokale Kalendertage seit 1970). Ab dem Fällig-Tag fragt die Prüfungskarte
+// freiwillig nach einer Wiederholung. Eigene Auswahl-Prüfungen (Intervalle/Solfège) zählen nicht, weil ihr Inhalt
+// jedes Mal ein anderer sein kann.
+const EXAM_REFRESH_INTERVAL_DAYS = [60, 180];
 const EXAM_REFRESH_PASS_PERCENT = 80;
 
 function getExamRefreshKey(categoryKey, levelId) {
@@ -1797,14 +1798,23 @@ function getExamRefreshPreset(key) {
 
 function sanitizeExamRefresh(raw) {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
-  const maxStage = EXAM_REFRESH_INTERVAL_DAYS.length - 1;
+  const doneStage = EXAM_REFRESH_INTERVAL_DAYS.length;
+  const maxStage = doneStage - 1;
   const clean = {};
   Object.keys(raw).forEach(key => {
     const rec = raw[key];
     if (!getExamRefreshPreset(key) || !Array.isArray(rec) || rec.length !== 3) return;
     const [stage, due, passedDay] = rec;
-    if (!Number.isInteger(due) || due <= 0 || !Number.isInteger(passedDay) || passedDay <= 0) return;
-    clean[key] = [Number.isInteger(stage) && stage >= 0 && stage <= maxStage ? stage : 0, due, passedDay];
+    if (!Number.isInteger(passedDay) || passedDay <= 0) return;
+    if (stage === doneStage && due === 0) {
+      clean[key] = [doneStage, 0, passedDay];
+      return;
+    }
+    if (!Number.isInteger(due) || due <= 0) return;
+    const cleanStage = Number.isInteger(stage) && stage >= 0 && stage <= maxStage
+      ? stage
+      : (stage === doneStage ? maxStage : 0);
+    clean[key] = [cleanStage, due, passedDay];
   });
   return clean;
 }
@@ -2493,21 +2503,30 @@ const LEVEL_STATS_WINDOW_MASK = (1 << LEVEL_STATS_WINDOW) - 1;
 const LEVEL_STATS_SOLVED_MAX = 1000000;
 const LEVEL_STATS_KEY_RE = /^[a-z0-9:-]{3,48}$/;
 const LEVEL_STATS_DAYS_MAX = 9999;
-// Auffrisch-Abstände in Tagen: nach dem Sicher-Werden 7 Tage, nach jedem bestandenen Auffrisch-Check der nächste
-const NODE_REFRESH_INTERVAL_DAYS = [7, 14, 30, 60, 120];
-const NODE_REFRESH_CHECK_TASKS = 5;           // so viele Aufgaben umfasst ein Auffrisch-Check
+// Auffrisch-Abstände in Tagen: nach dem Sicher-Werden 14 Tage, nach jedem bestandenen kurzen Check der nächste;
+// nach dem letzten Check (stage === NODE_REFRESH_INTERVAL_DAYS.length, due === 0) gilt die Stufe als dauerhaft verfestigt.
+const NODE_REFRESH_INTERVAL_DAYS = [14, 35, 90, 180];
+const NODE_REFRESH_CHECK_TASKS = 3;            // so viele Aufgaben umfasst ein kurzer Auffrisch-Check
 const NODE_REFRESH_MIGRATION_SPREAD_DAYS = 21; // Schema 3: vorhandene sichere Stufen über 3 Wochen verteilen
 
 /**
  * Auffrisch-Felder eines levelStats-Eintrags: [stufe, fällig-tag, check-aufgaben]. Sichere Stufen ohne Plan
- * (Einträge mit 5 Werten) sind 7 Tage nach dem letzten Üben fällig; nicht sichere tragen keinen Plan.
+ * (Einträge mit 5 Werten) sind 14 Tage nach dem letzten Üben fällig; nicht sichere tragen keinen Plan.
+ * Dauerhaft verfestigte Stufen tragen [NODE_REFRESH_INTERVAL_DAYS.length, 0, 0].
  */
 function sanitizeNodeRefreshFields(rec, mastered) {
   if (!mastered) return [0, 0, 0];
-  const maxStage = NODE_REFRESH_INTERVAL_DAYS.length - 1;
-  const stage = Number.isInteger(rec[5]) && rec[5] >= 0 && rec[5] <= maxStage ? rec[5] : 0;
+  const doneStage = NODE_REFRESH_INTERVAL_DAYS.length;
+  const maxStage = doneStage - 1;
+  if (rec[5] === doneStage && rec[6] === 0) return [doneStage, 0, 0];
+  const stage = Number.isInteger(rec[5]) && rec[5] >= 0 && rec[5] <= maxStage
+    ? rec[5]
+    : (rec[5] === doneStage && Number.isInteger(rec[6]) && rec[6] > 0 ? maxStage : 0);
   const due = Number.isInteger(rec[6]) && rec[6] > 0 ? rec[6] : rec[2] + NODE_REFRESH_INTERVAL_DAYS[0];
-  const check = Number.isInteger(rec[7]) && rec[7] >= 0 && rec[7] < NODE_REFRESH_CHECK_TASKS ? rec[7] : 0;
+  const rawCheck = Number.isInteger(rec[7]) ? rec[7] : 0;
+  const check = rawCheck >= 0 && rawCheck < NODE_REFRESH_CHECK_TASKS
+    ? rawCheck
+    : (rawCheck >= NODE_REFRESH_CHECK_TASKS && rawCheck < 5 ? NODE_REFRESH_CHECK_TASKS - 1 : 0);
   return [stage, due, check];
 }
 

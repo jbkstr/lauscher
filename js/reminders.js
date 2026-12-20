@@ -216,10 +216,17 @@ function getReminderRefreshTopicLabel() {
   if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return "";
   if (typeof getPracticeNodesNeedingRefresh !== "function") return "";
   const explorerOn = typeof isExplorerModeEnabled === "function" && isExplorerModeEnabled();
+  const focused = typeof getFocusedHomeCategories === "function" ? getFocusedHomeCategories(state?.profile) : new Set();
   const due = getPracticeNodesNeedingRefresh(nodeKey => {
-    if (!explorerOn) return true;
     const mode = String(nodeKey || "").split(":")[0];
-    return typeof isModeAllowedInExplorerMix === "function" ? isModeAllowedInExplorerMix(mode) : true;
+    if (explorerOn && typeof isModeAllowedInExplorerMix === "function" && !isModeAllowedInExplorerMix(mode)) {
+      return false;
+    }
+    if (focused.size > 0 && typeof getCategoryForMode === "function") {
+      const cat = getCategoryForMode(mode);
+      if (!cat || !focused.has(cat)) return false;
+    }
+    return true;
   });
   if (!due.length) return "";
   const mode = String(due[0].nodeKey || "").split(":")[0];

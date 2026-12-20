@@ -10,7 +10,7 @@ module.exports = (t) => {
 
   _tier = "standard";
   t.suite("daily-round");
-  runTest("Tagesrunde: fällige sichere Stufe wird zum Teil „Auffrischen“", () => {
+  runTest("Tagesrunde: fällige sichere Stufe wird zum Teil „Auffrischen“ (3er-Check, Fokus & Cooldown)", () => {
     appState.exam = null;
     const profileBackup = appState.profile;
     const settingsBackup = { ...appState.settings };
@@ -31,18 +31,34 @@ module.exports = (t) => {
       assert.equal(plan.blocks[0].kind, "warmup");
       assert.equal(sb.pickDailyRoundRefreshTarget(), null);
 
-      day += 10;
+      day += 16;
       plan = sb.buildDailyRoundPlan(12);
       assert.equal(plan.blocks[0].kind, "refresh");
       assert.equal(plan.blocks[0].nodeKey, "chord-arp-up:2");
-      assert.equal(plan.blocks[0].quota, 5, "genug Aufgaben für den ganzen Check");
+      assert.equal(plan.blocks[0].quota, 3, "genug Aufgaben für den 3er-Check, Rest bleibt für Feinschliff & Neues");
       assert.equal(plan.blocks.reduce((sum, b) => sum + b.quota, 0), 12);
       assert.ok(plan.blocks.filter(b => b.kind === "refresh").length === 1);
       assert.equal(sb.buildDailyRoundPlan(21).blocks.reduce((sum, b) => sum + b.quota, 0), 21);
       const short = sb.buildDailyRoundPlan(6);
       assert.equal(short.blocks.reduce((sum, b) => sum + b.quota, 0), 6, "kurze Runde: Check läuft über mehrere Runden");
-      assert.ok(/Zuletzt geübt vor 10 Tagen/.test(sb.getDailyRoundRefreshText(plan.blocks[0])));
+      assert.ok(/Zuletzt geübt vor 16 Tagen/.test(sb.getDailyRoundRefreshText(plan.blocks[0])));
       assert.equal(sb.getDailyRoundBlockLabel("refresh"), "Auffrischen");
+
+      // Cooldown: nach abgeschlossener Auffrisch-Runde pausiert Auffrischen am Folgetag (solange Neues offen ist)
+      appState.profile.achievements.stats.lastDailyRoundRefreshDay = sb.formatDailyRoundDayKey(day);
+      assert.equal(sb.buildDailyRoundPlan(12).blocks[0].kind, "warmup", "am selben Tag kein weiteres Auffrischen");
+      day += 1;
+      assert.equal(sb.buildDailyRoundPlan(12).blocks[0].kind, "warmup", "am Folgetag Cooldown für Neues");
+      day += 1;
+      assert.equal(sb.buildDailyRoundPlan(12).blocks[0].kind, "refresh", "nach 2 Tagen wieder erlaubt");
+      appState.profile.achievements.stats.lastDailyRoundRefreshDay = "";
+
+      // Schwerpunkt-Filter: bei Schwerpunkt Rhythmus wird eine Akkord-Stufe nicht eingestreut
+      appState.profile.focuses = ["rhythm"];
+      appState.profile.focus = "rhythm";
+      assert.equal(sb.pickDailyRoundRefreshTarget(), null, "Schwerpunkt schützt vor fremden Alt-Stufen");
+      appState.profile.focuses = ["allround"];
+      appState.profile.focus = "allround";
 
       // Im Entdecker-Modus ausgeblendete Kategorien werden nicht aufgefrischt
       const allowedBackup = sb.isDailyRoundModeAllowed;

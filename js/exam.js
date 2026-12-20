@@ -86,23 +86,93 @@ function getCategoryBestExamPercent(categoryKey, levelId = null) {
 }
 
 // ---------- WIEDERHOLUNGSPRÜFUNG (profile.examRefresh, Format in js/catalogs.js) ----------
-// Bestanden (ab EXAM_REFRESH_PASS_PERCENT) → nach 30 Tagen fragt die Prüfungskarte sanft nach einer Wiederholung,
-// nach jeder bestandenen Wiederholung später (90, dann 180 Tage). Eine nicht bestandene Wiederholung zählt nicht
-// als Durchfallen: Sie fängt nur wieder bei 30 Tagen an. Freiwillige Prüfungen vor dem Fällig-Tag verschieben
-// den nächsten Termin (bestanden) bzw. ändern nichts (nicht bestanden).
+// Bestanden (ab EXAM_REFRESH_PASS_PERCENT) → nach 60 Tagen fragt die Prüfungskarte sanft nach einer Wiederholung,
+// nach bestandener Wiederholung nach 180 Tagen, danach gilt die Stufe als dauerhaft verfestigt (due === 0).
+// Eine nicht bestandene fällige Wiederholung zählt nicht als Durchfallen: Sie geht sanft eine Intervallstufe
+// zurück. Freiwillige Prüfungen vor dem Fällig-Tag verschieben den nächsten Termin (bestanden) bzw. ändern nichts.
+// Höhere bestandene Prüfungen derselben Gruppe überdecken niedrigere (Frontier-Prinzip), und eine bestandene
+// Prüfung frischt die zugehörigen Übungsstufen gleich mit auf.
+const EXAM_COMBINED_TONALITY_PRESETS = new Set([
+  "interval_major_minor",
+  "interval_l3",
+  "solfege_major_minor"
+]);
 
 /** Neuer Eintrag [stufe, fällig-tag, bestanden-tag] nach einer Prüfung (null = kein Eintrag) */
 function getNextExamRefreshState(prev, percent, today) {
   const intervals = EXAM_REFRESH_INTERVAL_DAYS;
+  const doneStage = intervals.length;
   const passed = Number(percent) >= EXAM_REFRESH_PASS_PERCENT;
   if (!Array.isArray(prev)) return passed ? [0, today + intervals[0], today] : null;
   const [stage, due, passedDay] = prev;
-  const isDue = today >= due;
-  if (passed) {
-    const next = isDue ? Math.min(intervals.length - 1, stage + 1) : stage;
-    return [next, today + intervals[next], today];
+  if (stage >= doneStage && due === 0) {
+    return passed ? [doneStage, 0, today] : prev;
   }
-  return isDue ? [0, today + intervals[0], passedDay] : prev;
+  const safeStage = Math.max(0, Math.min(intervals.length - 1, Number.isInteger(stage) ? stage : 0));
+  const isDue = due > 0 && today >= due;
+  if (passed) {
+    if (isDue) {
+      if (safeStage >= intervals.length - 1) return [doneStage, 0, today];
+      const next = safeStage + 1;
+      return [next, today + intervals[next], today];
+    }
+    return [safeStage, today + intervals[safeStage], today];
+  }
+  if (!isDue) return prev;
+  const back = Math.max(0, safeStage - 1);
+  return [back, today + intervals[back], passedDay];
+}
+
+/** Ermittelt die Übungsstufen-Schlüssel, die eine Prüfung direkt abprüft (für automatisches Mit-Auffrischen) */
+function getExamPresetCoveredNodeKeys(categoryKey, levelId) {
+  if (typeof getPracticeNodeKeyFromSettings !== "function") return [];
+  const preset = EXAM_CATEGORY_LEVELS[categoryKey]?.presets?.find(p => p.id === levelId);
+  if (!preset || !isExamPresetRefreshable(preset)) return [];
+  const keys = new Set();
+  const addFromConfig = (mode, apply) => {
+    if (!mode) return;
+    const cfg = { ...(state?.settings || {}), ...(apply || {}), mode, rhythmTapReadMode: false };
+    const key = getPracticeNodeKeyFromSettings(cfg);
+    if (key) keys.add(key);
+  };
+  if (Array.isArray(preset.slots) && preset.slots.length) {
+    preset.slots.forEach(slot => addFromConfig(slot.mode, slot.apply));
+  } else if (Array.isArray(preset.modes)) {
+    const baseApply = preset.apply || {};
+    const cycle = Array.isArray(preset.difficultyCycle) && preset.difficultyCycle.length ? preset.difficultyCycle : null;
+    preset.modes.forEach(mode => {
+      if (cycle && mode.startsWith("interval-")) {
+        cycle.forEach(lvl => addFromConfig(mode, { ...baseApply, intervalDifficulty: lvl }));
+      } else {
+        addFromConfig(mode, baseApply);
+      }
+    });
+  }
+  return [...keys];
+}
+
+/** Prüft, ob eine höhere Prüfungsstufe innerhalb derselben Kategorie eine niedrigere überdeckt */
+function doesExamPresetCover(categoryKey, higherPreset, lowerPreset) {
+  if (!higherPreset || !lowerPreset || higherPreset.id === lowerPreset.id) return false;
+  if (!isExamPresetRefreshable(higherPreset) || !isExamPresetRefreshable(lowerPreset)) return false;
+  const hGroup = higherPreset.examGroup || "";
+  const lGroup = lowerPreset.examGroup || "";
+  if (hGroup !== lGroup) return false;
+  const hNum = Number(higherPreset.levelNumber) || 0;
+  const lNum = Number(lowerPreset.levelNumber) || 0;
+  if (!(hNum > lNum)) return false;
+  if (categoryKey === "chords" && hGroup === "range") {
+    return higherPreset.id === "chords_exam_type_inv_all" && lowerPreset.id === "chords_exam_type_inv_triads";
+  }
+  if (categoryKey === "cadence" && hGroup === "range") {
+    if (higherPreset.id === "cadence_inversions" || lowerPreset.id === "cadence_inversions") return false;
+  }
+  const hMinor = isExamMinorPreset(higherPreset);
+  const lMinor = isExamMinorPreset(lowerPreset);
+  if (hMinor !== lMinor) {
+    return !hMinor && EXAM_COMBINED_TONALITY_PRESETS.has(higherPreset.id);
+  }
+  return true;
 }
 
 /** Nach einer abgeschlossenen Prüfung aufrufen; true = fällige Wiederholung bestanden */
@@ -117,20 +187,25 @@ function recordExamRefreshResult(categoryKey, levelId, percent) {
   const prev = state.profile.examRefresh[key] || null;
   const next = getNextExamRefreshState(prev, percent, today);
   if (next) state.profile.examRefresh[key] = next;
-  return Boolean(prev && today >= prev[1] && Number(percent) >= EXAM_REFRESH_PASS_PERCENT);
+  if (Number(percent) >= EXAM_REFRESH_PASS_PERCENT && typeof markPracticeNodesFresh === "function") {
+    markPracticeNodesFresh(getExamPresetCoveredNodeKeys(categoryKey, levelId), today);
+  }
+  return Boolean(prev && prev[1] > 0 && today >= prev[1] && Number(percent) >= EXAM_REFRESH_PASS_PERCENT);
 }
 
-/** Fällige Wiederholungen einer Kategorie (nur sichtbare Stufen), am längsten fällige zuerst */
+/** Fällige Wiederholungen einer Kategorie (nur sichtbare, nicht von höheren bestandenen überdeckte Stufen) */
 function getDueExamRefreshLevels(categoryKey) {
   const all = state?.profile?.examRefresh;
   const cat = EXAM_CATEGORY_LEVELS[categoryKey];
   if (!all || !cat) return [];
   if (typeof isProgressHintsEnabled === "function" && !isProgressHintsEnabled()) return [];
   const presets = typeof filterExplorerExamPresets === "function" ? filterExplorerExamPresets(categoryKey, cat.presets) : cat.presets;
+  const passedPresets = cat.presets.filter(p => Array.isArray(all[getExamRefreshKey(categoryKey, p.id)]));
   const today = getLevelStatsDay();
   return presets
     .map(preset => ({ preset, rec: all[getExamRefreshKey(categoryKey, preset.id)] }))
-    .filter(item => Array.isArray(item.rec) && today >= item.rec[1])
+    .filter(item => Array.isArray(item.rec) && item.rec[1] > 0 && today >= item.rec[1])
+    .filter(item => !passedPresets.some(other => doesExamPresetCover(categoryKey, other, item.preset)))
     .map(item => ({ preset: item.preset, dueDay: item.rec[1], daysSincePass: today - item.rec[2] }))
     .sort((a, b) => a.dueDay - b.dueDay);
 }

@@ -9,16 +9,9 @@ const childProcess = require("node:child_process");
 const os = require("node:os");
 const { SUITES } = require("./lib/suites.js");
 
-// Bekannte Zeitzonen-Abhängigkeiten von Bestandstests (Auftrag: Bestandstests unverändert lassen) – mit Begründung.
+// Bekannte Zeitzonen-Abhängigkeiten von Bestandstests – mit Begründung.
 // Schlüssel „suite|Testname“ → Zonen, in denen der Test scheitern darf. Veraltete Einträge meldet der Test selbst.
-const TZ_KNOWN_FAILURES = new Map([
-  ["progress|Wiederholungsprüfung: bestanden ab 80 %, fällig nach 30 → 90 → 180 Tagen", {
-    zones: ["America/Los_Angeles", "Pacific/Pago_Pago"],
-    reason: "Bestandstest in scripts/run-tests.js baut Zeitstempel als 01:00 UTC eines UTC-Tages (ms = d * 86400000 + 3600000) – " +
-      "westlich von UTC ist das lokal noch der Vortag. deriveExamRefreshFromHistory zählt seit dem Fix korrekt lokale Kalendertage " +
-      "(Regression in profile.test.js); der Test setzt UTC-Tag = lokaler Tag voraus. Robust wäre ein Zeitstempel zur lokalen Mittagszeit."
-  }]
-]);
+const TZ_KNOWN_FAILURES = new Map([]);
 // Zeitzone → erwarteter getTimezoneOffset() am 1. Januar (Kontrolle, dass der Kindprozess wirklich dort läuft)
 const TIMEZONES = { "Europe/Berlin": -60, "America/Los_Angeles": 480, "Asia/Kolkata": -330, "Pacific/Kiritimati": -840, "Pacific/Pago_Pago": 660 };
 

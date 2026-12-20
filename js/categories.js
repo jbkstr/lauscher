@@ -161,6 +161,8 @@ function getPracticeNodeStats(nodeKey) {
   const refreshStage = mastered && Number.isInteger(rec[5]) ? rec[5] : 0;
   const refreshDueDay = mastered && Number.isInteger(rec[6]) ? rec[6] : 0;
   const refreshCheck = mastered && Number.isInteger(rec[7]) ? rec[7] : 0;
+  const refreshDone = mastered && refreshStage >= NODE_REFRESH_INTERVAL_DAYS.length && refreshDueDay === 0;
+  const today = getLevelStatsDay();
   return {
     solved: rec[0],
     recentTotal,
@@ -171,28 +173,128 @@ function getPracticeNodeStats(nodeKey) {
     refreshStage,
     refreshDueDay,
     refreshCheck,
-    needsRefresh: isNodeRefreshNeeded(mastered, refreshDueDay, refreshCheck, rec[2])
+    refreshDone,
+    needsRefresh: isNodeRefreshNeeded(mastered, refreshDueDay, refreshCheck, rec[2], today)
+      && !isPracticeNodeSuperseded(nodeKey, state?.profile?.levelStats, today)
   };
 }
 
-// ---------- AUFFRISCHEN (Wiederholen mit wachsenden Abständen) ----------
-// Sichere Stufen kommen nach NODE_REFRESH_INTERVAL_DAYS (js/catalogs.js: 7 → 14 → 30 → 60 → 120 Tage) wieder
-// dran. Ab dem Fällig-Tag zählen die nächsten NODE_REFRESH_CHECK_TASKS gelösten Aufgaben der Stufe als kurzer
-// Auffrisch-Check (auch über mehrere Tage): mindestens NODE_REFRESH_CHECK_MIN_FIRST_TRY auf Anhieb richtig →
-// nächster, längerer Abstand; sonst wieder 7 Tage. Das Häkchen bleibt dabei – es verschwindet weiter nur nach
-// der 75-%-Regel. Erinnert wird sanft: Tagesrunde (Teil „Auffrischen“), blasses Häkchen & Hinweis auf der
-// Kategorie-Seite. Wer die Stufe ohnehin übt, wird nicht erinnert (erst nach NODE_REFRESH_IDLE_DAYS Pause).
-const NODE_REFRESH_CHECK_MIN_FIRST_TRY = 4;
-const NODE_REFRESH_IDLE_DAYS = 7;
+// ---------- AUFFRISCHEN (Wiederholen mit wachsenden Abständen + Frontier-Prinzip) ----------
+// Sichere Stufen kommen nach NODE_REFRESH_INTERVAL_DAYS (js/catalogs.js: 14 → 35 → 90 → 180 Tage) wieder
+// dran und gelten nach bestandenem letztem Check als dauerhaft verfestigt (stage === length, due === 0).
+// Ab dem Fällig-Tag zählen die nächsten NODE_REFRESH_CHECK_TASKS (3) gelösten Aufgaben als kurzer Check:
+// mindestens NODE_REFRESH_CHECK_MIN_FIRST_TRY (2) auf Anhieb richtig → nächster, längerer Abstand; sonst eine
+// Intervallstufe sanft zurück. Das Häkchen bleibt dabei – es verschwindet weiter nur nach der 75-%-Regel.
+// Höhere Stufen derselben Reihe überdecken niedrigere (Frontier-Prinzip), sodass Grundlagen nicht mehr einzeln
+// aufgefrischt werden müssen, sobald man darüber sicher oder aktiv unterwegs ist.
+const NODE_REFRESH_CHECK_MIN_FIRST_TRY = 2;
+const NODE_REFRESH_IDLE_DAYS = 14;
+const NODE_REFRESH_NOTATION_KEY_ORDER = Object.freeze({ none: 0, easy: 1, medium: 2, hard: 3, all: 4 });
+const NODE_REFRESH_INTERVAL_MODES = new Set([
+  "interval-melodic",
+  "interval-melodic-down",
+  "interval-harmonic",
+  "interval-drone"
+]);
+
+/** Prüft, ob higherKey den Stoff von lowerKey inhaltlich mit abdeckt (Frontier-Prinzip). */
+function doesPracticeNodeCover(higherKey, lowerKey) {
+  if (!higherKey || !lowerKey || higherKey === lowerKey) return false;
+  const hParts = String(higherKey).split(":");
+  const lParts = String(lowerKey).split(":");
+  const mode = hParts[0];
+  if (mode !== lParts[0]) return false;
+
+  if (NODE_REFRESH_INTERVAL_MODES.has(mode)) {
+    const h = parseInt(hParts[1], 10);
+    const l = parseInt(lParts[1], 10);
+    if (!Number.isInteger(h) || !Number.isInteger(l)) return false;
+    if (h === 5) return l >= 1 && l <= 13 && l !== 5 && l !== 10;
+    if (h === 4) return l >= 1 && l <= 3;
+    if (h === 9) return l >= 6 && l <= 8;
+    if (h === 13) return l === 11 || l === 12;
+    if (h === 12) return l === 11;
+    return false;
+  }
+
+  if (mode === "solfege") {
+    const h = parseInt(hParts[1], 10);
+    const l = parseInt(lParts[1], 10);
+    if (!Number.isInteger(h) || !Number.isInteger(l)) return false;
+    if (h >= 3 && h <= 8) return l === 1 || l === 2 || (l >= 3 && l < h);
+    if (h >= 11 && h <= 16) return l === 9 || l === 10 || (l >= 11 && l < h);
+    return false;
+  }
+
+  if (mode === "cadence" || mode === "cadence-minor") {
+    const hLvl = parseInt(hParts[1], 10);
+    const lLvl = parseInt(lParts[1], 10);
+    const hPos = hParts[2] || "last";
+    const lPos = lParts[2] || "last";
+    if (!(hLvl >= 1 && hLvl <= 4 && lLvl >= 1 && lLvl <= 4)) return false;
+    const posCovers = hPos === lPos || (hPos === "random" && lPos === "last");
+    return hLvl >= lLvl && posCovers && (hLvl > lLvl || hPos !== lPos);
+  }
+
+  if (mode === "melody") {
+    const [, hRange, hKey, hOct, hStyle = "rhythmic"] = hParts;
+    const [, lRange, lKey, lOct, lStyle = "rhythmic"] = lParts;
+    if (hStyle !== lStyle) return false;
+    const rangeCovers = hRange === lRange
+      || (hRange === "full" && (lRange === "do-fa" || lRange === "sol-do"))
+      || (hRange === "long-major" && (lRange === "do-fa" || lRange === "sol-do" || lRange === "full"))
+      || (hRange === "long-minor" && lRange === "harmonic-minor");
+    if (!rangeCovers) return false;
+    const keyRank = k => (k === "random" ? 2 : 1);
+    const octRank = o => (o === "multi" ? 2 : 1);
+    return keyRank(hKey) >= keyRank(lKey) && octRank(hOct) >= octRank(lOct);
+  }
+
+  if (mode.startsWith("notation-")) {
+    const hLvl = parseInt(hParts[1], 10);
+    const lLvl = parseInt(lParts[1], 10);
+    if (!Number.isInteger(hLvl) || !Number.isInteger(lLvl)) return false;
+    const hGrp = NODE_REFRESH_NOTATION_KEY_ORDER[hParts[2] || "none"];
+    const lGrp = NODE_REFRESH_NOTATION_KEY_ORDER[lParts[2] || "none"];
+    if (hGrp == null || lGrp == null) return false;
+    return hLvl >= lLvl && hGrp >= lGrp && (hLvl > lLvl || hGrp > lGrp);
+  }
+
+  if (hParts.length === 2 && lParts.length === 2 && /^\d+$/.test(hParts[1]) && /^\d+$/.test(lParts[1])) {
+    return parseInt(hParts[1], 10) > parseInt(lParts[1], 10);
+  }
+  return false;
+}
+
+/**
+ * Eine Stufe gilt als überdeckt, wenn eine inhaltlich höhere Stufe derselben Reihe bereits sicher ist
+ * oder innerhalb der letzten NODE_REFRESH_IDLE_DAYS aktiv geübt wurde.
+ */
+function isPracticeNodeSuperseded(nodeKey, allStats = state?.profile?.levelStats, today = getLevelStatsDay()) {
+  if (!nodeKey || !allStats || typeof allStats !== "object") return false;
+  for (const otherKey of Object.keys(allStats)) {
+    if (otherKey === nodeKey) continue;
+    const rec = allStats[otherKey];
+    if (!Array.isArray(rec) || !(rec[0] >= 1)) continue;
+    if (!doesPracticeNodeCover(otherKey, nodeKey)) continue;
+    const otherMastered = rec[4] === 1;
+    const otherActive = Number.isInteger(rec[2]) && (today - rec[2]) < NODE_REFRESH_IDLE_DAYS;
+    if (otherMastered || otherActive) return true;
+  }
+  return false;
+}
 
 /** Neue Auffrisch-Felder [stufe, fällig-tag, check-aufgaben] nach einer gelösten Aufgabe (bits inkl. dieser) */
 function getNextNodeRefreshState(wasMastered, mastered, prevRefresh, bits, today) {
   if (!mastered) return [0, 0, 0];
   const intervals = NODE_REFRESH_INTERVAL_DAYS;
+  const doneStage = intervals.length;
   const prev = Array.isArray(prevRefresh) ? prevRefresh : [];
   const stage = Number.isInteger(prev[0]) ? prev[0] : 0;
   const due = Number.isInteger(prev[1]) ? prev[1] : 0;
   const check = Number.isInteger(prev[2]) ? prev[2] : 0;
+  // Bereits dauerhaft verfestigt → bleibt ruhig erledigt
+  if (wasMastered && stage >= doneStage && due === 0) return [doneStage, 0, 0];
   // Gerade sicher geworden (oder Eintrag ohne Plan): erster Abstand
   if (!wasMastered || !(due > 0)) return [0, today + intervals[0], 0];
   if (today < due) return [stage, due, 0];
@@ -200,16 +302,71 @@ function getNextNodeRefreshState(wasMastered, mastered, prevRefresh, bits, today
   if (done < NODE_REFRESH_CHECK_TASKS) return [stage, due, done];
   const { recentFirstTry } = countRecentFirstTry(NODE_REFRESH_CHECK_TASKS, bits);
   if (recentFirstTry >= NODE_REFRESH_CHECK_MIN_FIRST_TRY) {
-    const next = Math.min(intervals.length - 1, stage + 1);
+    if (stage >= intervals.length - 1) return [doneStage, 0, 0];
+    const next = stage + 1;
     return [next, today + intervals[next], 0];
   }
-  return [0, today + intervals[0], 0];
+  const back = Math.max(0, stage - 1);
+  return [back, today + intervals[back], 0];
 }
 
 /** Fällig und länger nicht geübt (bzw. Check schon angefangen) → sanft erinnern */
 function isNodeRefreshNeeded(mastered, dueDay, check, lastDay, today = getLevelStatsDay()) {
   if (!mastered || !(dueDay > 0) || today < dueDay) return false;
   return check > 0 || today - lastDay >= NODE_REFRESH_IDLE_DAYS;
+}
+
+/** Stufe ohne Druck aufs nächste Intervall verschieben („Später“-Knopf) */
+function snoozePracticeNodeRefresh(nodeKey, today = getLevelStatsDay()) {
+  const all = state?.profile?.levelStats;
+  const rec = nodeKey && all ? all[nodeKey] : null;
+  if (!Array.isArray(rec) || rec[4] !== 1) return false;
+  const intervals = NODE_REFRESH_INTERVAL_DAYS;
+  const doneStage = intervals.length;
+  const stage = Number.isInteger(rec[5]) ? rec[5] : 0;
+  if (stage >= doneStage && rec[6] === 0) return false;
+  const safeStage = Math.max(0, Math.min(intervals.length - 1, stage));
+  all[nodeKey] = [rec[0], rec[1], rec[2], rec[3], rec[4], safeStage, today + intervals[safeStage], 0];
+  if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
+  else if (typeof scheduleReviewWeightsSave === "function") scheduleReviewWeightsSave();
+  return true;
+}
+
+/**
+ * Nach einer bestandenen Prüfung: sichere Übungsstufen, die in targetKeys liegen oder davon überdeckt werden,
+ * gleich mit auffrischen (fällige rücken eine Stufe weiter, noch nicht fällige schieben ihren Termin nach hinten).
+ */
+function markPracticeNodesFresh(targetKeys, today = getLevelStatsDay()) {
+  const all = state?.profile?.levelStats;
+  if (!all || typeof all !== "object" || !Array.isArray(targetKeys) || !targetKeys.length) return 0;
+  const uniqueTargets = [...new Set(targetKeys.filter(Boolean))];
+  if (!uniqueTargets.length) return 0;
+  const intervals = NODE_REFRESH_INTERVAL_DAYS;
+  const doneStage = intervals.length;
+  let updated = 0;
+  for (const key of Object.keys(all)) {
+    const rec = all[key];
+    if (!Array.isArray(rec) || rec[4] !== 1) continue;
+    const stage = Number.isInteger(rec[5]) ? rec[5] : 0;
+    const due = Number.isInteger(rec[6]) ? rec[6] : 0;
+    if (stage >= doneStage && due === 0) continue;
+    const covered = uniqueTargets.some(target => target === key || doesPracticeNodeCover(target, key));
+    if (!covered) continue;
+    const safeStage = Math.max(0, Math.min(intervals.length - 1, stage));
+    if (due > 0 && today >= due) {
+      if (safeStage >= intervals.length - 1) {
+        all[key] = [rec[0], rec[1], rec[2], rec[3], rec[4], doneStage, 0, 0];
+      } else {
+        const next = safeStage + 1;
+        all[key] = [rec[0], rec[1], rec[2], rec[3], rec[4], next, today + intervals[next], 0];
+      }
+    } else {
+      const nextDue = Math.max(due, today + intervals[safeStage]);
+      all[key] = [rec[0], rec[1], rec[2], rec[3], rec[4], safeStage, nextDue, 0];
+    }
+    updated += 1;
+  }
+  return updated;
 }
 
 /** Alle Stufen, die gerade aufgefrischt werden wollen – am längsten überfällige zuerst */
@@ -300,7 +457,7 @@ function enhanceCategoryLevelRows(container) {
 }
 
 /**
- * Marker auf den Stufen-Zeilen: Ring = schon geübt, Häkchen = sitzt sicher, Chip = Auffrischen.
+ * Marker auf den Stufen-Zeilen: Ring = schon geübt, Häkchen = sitzt sicher, höchstens ein Chip = Auffrischen.
  * Pro Abschnitt höchstens ein „Als Nächstes“: die erste nicht sichere Stufe nach der höchsten sicheren.
  * Ohne sichere Stufe führt die „Start“-Markierung. Mehrfach aufrufbar.
  */
@@ -317,7 +474,8 @@ function markExerciseNodeProgress(container) {
   };
   const nextLabel = escapeHtml(tr("Als Nächstes", "Up next"));
   const refreshChipLabel = escapeHtml(tr("Auffrischen", "Refresh"));
-  const refreshNodes = [];
+  const gridsData = [];
+  const refreshCandidates = [];
   container.querySelectorAll(".subpage-nodes-grid").forEach(grid => {
     const nodes = [...grid.querySelectorAll(".subpage-node-btn")].map(btn => {
       const key = getExerciseProgressNodeKey(btn);
@@ -325,12 +483,27 @@ function markExerciseNodeProgress(container) {
       const status = stats && stats.solved >= 1 ? (stats.mastered ? "mastered" : "started") : null;
       return { btn, key, status, stats };
     });
+    nodes.forEach(item => {
+      if (item.status === "mastered" && item.stats.needsRefresh) {
+        refreshCandidates.push({ ...item, grid });
+      }
+    });
+    gridsData.push({ grid, nodes });
+  });
+
+  // Höchstens eine Stufe pro Kategorie-Ansicht aktiv zum Auffrischen markieren (die am längsten überfällige)
+  const primaryRefresh = refreshCandidates.length
+    ? refreshCandidates.reduce((best, n) =>
+      (n.stats.refreshDueDay < best.stats.refreshDueDay ||
+        (n.stats.refreshDueDay === best.stats.refreshDueDay && n.stats.lastDay < best.stats.lastDay)) ? n : best)
+    : null;
+
+  gridsData.forEach(({ nodes }) => {
     let lastMastered = -1;
     nodes.forEach(({ btn, status, stats }, idx) => {
       if (!status) return;
       if (status === "mastered") lastMastered = idx;
-      const refresh = status === "mastered" && stats.needsRefresh;
-      if (refresh) refreshNodes.push({ btn, grid, stats });
+      const refresh = Boolean(primaryRefresh && primaryRefresh.btn === btn);
       btn.classList.add(`is-${status}`);
       btn.classList.toggle("is-refresh", refresh);
       const trail = btn.querySelector(".node-row-trail") || btn;
@@ -356,26 +529,35 @@ function markExerciseNodeProgress(container) {
     const nextTrail = next.btn.querySelector(".node-row-trail") || next.btn;
     nextTrail.insertAdjacentHTML("beforeend", `<span class="node-next-badge">${nextLabel}</span>`);
   });
-  renderNodeRefreshHint(refreshNodes);
+  renderNodeRefreshHint(primaryRefresh, gridsData[0]?.grid || null);
 }
 
-/** Ruhiger Satz über den Stufen-Kacheln, wenn hier etwas aufgefrischt werden will; der Knopf startet die älteste */
-function renderNodeRefreshHint(refreshNodes) {
-  if (!refreshNodes.length) return;
-  const oldest = refreshNodes.reduce((best, n) =>
-    (n.stats.refreshDueDay < best.stats.refreshDueDay ||
-      (n.stats.refreshDueDay === best.stats.refreshDueDay && n.stats.lastDay < best.stats.lastDay)) ? n : best);
-  const firstGrid = refreshNodes[0].grid;
-  const text = refreshNodes.length === 1
-    ? tr("Eine Stufe hast du länger nicht gehört.", "There's a level you haven't heard in a while.")
-    : tf("{n} Stufen hast du länger nicht gehört.", "{n} levels you haven't heard in a while.", { n: refreshNodes.length });
+/** Ruhiger Satz über den Stufen-Kacheln für höchstens eine fällige Stufe, mit „Jetzt auffrischen“ und „Später“ */
+function renderNodeRefreshHint(primaryRefresh, firstGrid = null) {
+  if (!primaryRefresh) return;
+  const anchorGrid = firstGrid || primaryRefresh.grid;
+  if (!anchorGrid) return;
+  const nodeTitle = primaryRefresh.btn?.querySelector(".node-title")?.textContent?.trim() || "";
+  const text = nodeTitle
+    ? tf("Mal wieder anhören: {name}", "Time for a quick refresher: {name}", { name: nodeTitle })
+    : tr("Eine Stufe hast du länger nicht gehört.", "There's a level you haven't heard in a while.");
   const hint = document.createElement("div");
   hint.className = "node-refresh-hint";
   hint.innerHTML =
     `<span class="node-refresh-hint-text">${escapeHtml(text)}</span>` +
-    `<button type="button" class="node-refresh-hint-btn">${escapeHtml(tr("Jetzt auffrischen", "Refresh now"))}</button>`;
-  hint.querySelector("button").addEventListener("click", () => oldest.btn.click());
-  firstGrid.insertAdjacentElement("beforebegin", hint);
+    `<span class="node-refresh-hint-actions">` +
+      `<button type="button" class="node-refresh-hint-snooze">${escapeHtml(tr("Später", "Later"))}</button>` +
+      `<button type="button" class="node-refresh-hint-btn">${escapeHtml(tr("Jetzt auffrischen", "Refresh now"))}</button>` +
+    `</span>`;
+  hint.querySelector(".node-refresh-hint-btn")?.addEventListener("click", () => primaryRefresh.btn.click());
+  hint.querySelector(".node-refresh-hint-snooze")?.addEventListener("click", () => {
+    snoozePracticeNodeRefresh(primaryRefresh.key);
+    refreshCategoryNodeProgress();
+    if (typeof announceForScreenReader === "function") {
+      announceForScreenReader(tr("Auffrischen für später vorgemerkt.", "Refresher snoozed for later."));
+    }
+  });
+  anchorGrid.insertAdjacentElement("beforebegin", hint);
 }
 
 /** Marker der offenen Kategorie-Seite auffrischen (nach einer Übung oder bei geändertem Schalter) */

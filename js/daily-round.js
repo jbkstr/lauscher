@@ -22,6 +22,7 @@ const DAILY_ROUND_SUMMARY_MIN_TASKS = 3;                  // vorzeitiges Ende: R
 const DAILY_ROUND_FINISH_FALLBACK_MS = 6000;              // Sicherheitsnetz, falls nach der letzten Aufgabe keine neue erzeugt wird
 const DAILY_ROUND_PLAYBACK_BLOCK_MS = 1500;               // Wiedergabe direkt nach dem Ende unterdrücken
 const DAILY_ROUND_STALE_DAYS = 7;
+const DAILY_ROUND_REFRESH_COOLDOWN_DAYS = 2;              // mindestens 2 Tage Abstand zwischen Auffrisch-Runden, solange Neues offen ist
 const DAILY_ROUND_WARMUP_MIN_RECENT = 5;
 const DAILY_ROUND_WARMUP_MIN_RATE = 0.8;
 const DAILY_ROUND_WEAK_SCOPE_MIN = 1.5;
@@ -233,16 +234,59 @@ function pickDailyRoundPolishTarget(entries, preferred = null) {
   return weak ? makeDailyRoundTarget(weak.mode, weak.level) : null;
 }
 
-/** Auffrischen: die am längsten überfällige sichere Stufe der Runde (null = nichts fällig) */
+function parseDailyRoundDayKey(dayKey) {
+  if (typeof dayKey !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dayKey)) return null;
+  const [y, m, d] = dayKey.split("-").map(Number);
+  return getLocalCalendarDayIndex(new Date(y, m - 1, d, 12, 0, 0).getTime());
+}
+
+function formatDailyRoundDayKey(dayIdx) {
+  const u = new Date(Number(dayIdx) * 86400000);
+  const y = u.getUTCFullYear();
+  const m = String(u.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(u.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+/** Cooldown: verhindert, dass die Tagesrunde an aufeinanderfolgenden Tagen nur Alt-Stufen auffrischt */
+function isDailyRoundRefreshOnCooldown(today = getDailyRoundToday()) {
+  const lastStr = state?.profile?.achievements?.stats?.lastDailyRoundRefreshDay;
+  const lastIdx = parseDailyRoundDayKey(lastStr);
+  return lastIdx !== null && today >= lastIdx && (today - lastIdx) < DAILY_ROUND_REFRESH_COOLDOWN_DAYS;
+}
+
+/**
+ * Auffrischen: die am längsten überfällige sichere Stufe (Frontier-gefiltert).
+ * Mit aktivem Lernpfad bleiben fällige Stufen im Pfad (bzw. gewählten Schwerpunkten); mit gesetzten
+ * Schwerpunkten werden nur diese Kategorien berücksichtigt, bei „Allround“ alle erlaubten.
+ */
 function pickDailyRoundRefreshTarget(preferred = null) {
   if (typeof getPracticeNodesNeedingRefresh !== "function") return null;
   const dueNodes = getPracticeNodesNeedingRefresh(key => {
     const parsed = parseDailyRoundNodeKey(key);
     return Boolean(parsed && isDailyRoundModeAllowed(parsed.mode));
   });
-  const due = (preferred && dueNodes.find(node => preferred.has(node.nodeKey))) || dueNodes[0];
-  if (!due) return null;
-  const parsed = parseDailyRoundNodeKey(due.nodeKey);
+  if (!dueNodes.length) return null;
+  if (preferred) {
+    const fromPath = dueNodes.find(node => preferred.has(node.nodeKey));
+    if (fromPath) {
+      const parsed = parseDailyRoundNodeKey(fromPath.nodeKey);
+      return makeDailyRoundTarget(parsed.mode, parsed.level);
+    }
+  }
+  const focused = typeof getFocusedHomeCategories === "function" ? getFocusedHomeCategories(state?.profile) : new Set();
+  if (focused.size > 0) {
+    const fromFocus = dueNodes.find(node => {
+      const parsed = parseDailyRoundNodeKey(node.nodeKey);
+      const cat = parsed && typeof getCategoryForMode === "function" ? getCategoryForMode(parsed.mode) : null;
+      return Boolean(cat && focused.has(cat));
+    });
+    if (!fromFocus) return null;
+    const parsed = parseDailyRoundNodeKey(fromFocus.nodeKey);
+    return makeDailyRoundTarget(parsed.mode, parsed.level);
+  }
+  if (preferred) return null;
+  const parsed = parseDailyRoundNodeKey(dueNodes[0].nodeKey);
   return makeDailyRoundTarget(parsed.mode, parsed.level);
 }
 
@@ -315,9 +359,14 @@ function buildDailyRoundPlan(length = getDailyRoundLength()) {
   const total = DAILY_ROUND_LENGTHS.includes(length) ? length : DAILY_ROUND_DEFAULT_LENGTH;
   const entries = getDailyRoundStatsEntries();
   const path = getActiveLearningPathDailyCandidates();
-  const refresh = pickDailyRoundRefreshTarget(path?.reached);
   const polish = (path && pickDailyRoundPolishTarget(entries, path.reached)) || pickDailyRoundPolishTarget(entries);
-  // Ist eine sichere Stufe wieder fällig, ersetzt „Auffrischen“ das Aufwärmen – sie ist ein angenehmer Einstieg
+  const rawRefresh = pickDailyRoundRefreshTarget(path?.reached);
+  const hasNewOption = Boolean(
+    path?.open.some(target => target.nodeKey !== polish?.nodeKey)
+    || pickDailyRoundImpulseTarget(entries, new Set([polish?.mode].filter(Boolean)))
+  );
+  const refresh = rawRefresh && (!isDailyRoundRefreshOnCooldown() || !hasNewOption) ? rawRefresh : null;
+  // Ist eine sichere Stufe wieder fällig (und nicht im Cooldown), ersetzt „Auffrischen“ das Aufwärmen
   const opener = refresh
     ? ["refresh", refresh]
     : ["warmup", pickDailyRoundWarmupTarget(entries, polish, Boolean(path))];
@@ -336,14 +385,14 @@ function buildDailyRoundPlan(length = getDailyRoundLength()) {
     const fallback = makeDailyRoundTarget("interval-melodic", 1);
     blocks.push({ kind: "warmup", ...fallback });
   }
-  // Auffrischen bekommt (ab der normalen Länge) genug Aufgaben für den ganzen Auffrisch-Check; in der kurzen
-  // Runde läuft der Check über mehrere Runden weiter (sein Stand wird gespeichert)
+  // Auffrischen bekommt ab der normalen Länge genau die Check-Länge (3 Aufgaben), damit Feinschliff & Neues
+  // den Hauptteil der Runde behalten; in der kurzen Runde läuft der Check ggf. über zwei Runden weiter.
   let remaining = total;
   let open = blocks.length;
-  const checkTasks = typeof NODE_REFRESH_CHECK_TASKS === "number" ? NODE_REFRESH_CHECK_TASKS : 5;
+  const checkTasks = typeof NODE_REFRESH_CHECK_TASKS === "number" ? NODE_REFRESH_CHECK_TASKS : 3;
   const refreshBlock = blocks.find(b => b.kind === "refresh");
   if (refreshBlock && blocks.length > 1 && total >= DAILY_ROUND_DEFAULT_LENGTH) {
-    refreshBlock.quota = Math.max(Math.ceil(total / blocks.length), checkTasks);
+    refreshBlock.quota = checkTasks;
     remaining -= refreshBlock.quota;
     open -= 1;
   }
@@ -622,11 +671,14 @@ function restoreDailyRoundSettings(r) {
   state.updateQuickStartLabel();
 }
 
-function recordDailyRoundCompletion() {
+function recordDailyRoundCompletion(round = null) {
   if (typeof ensureProfileAchievements !== "function" || !state?.profile) return;
   const stats = ensureProfileAchievements().stats;
   stats.dailyRoundsCompleted = Math.min(100000, (Number(stats.dailyRoundsCompleted) || 0) + 1);
   stats.lastDailyRoundDay = getLocalDateKey(Date.now());
+  if (round?.plan?.blocks?.some(b => b.kind === "refresh")) {
+    stats.lastDailyRoundRefreshDay = formatDailyRoundDayKey(getDailyRoundToday());
+  }
   if (typeof addPracticeDay === "function") addPracticeDay(stats);
   if (typeof addPracticeDayLogEntry === "function") addPracticeDayLogEntry(stats, { dailyRound: true });
   if (typeof saveUserProfile === "function") saveUserProfile(state.profile);
@@ -640,7 +692,7 @@ function completeDailyRound() {
   r.active = false;
   _dailyRoundLastEndedAt = Date.now();
   restoreDailyRoundSettings(r);
-  recordDailyRoundCompletion();
+  recordDailyRoundCompletion(r);
   const summary = buildDailyRoundSummary(r, { completed: true });
   state.dailyRound = null;
   if (state.currentView === "exercise") {
@@ -661,7 +713,7 @@ function endDailyRound({ reason = "left" } = {}) {
   state.dailyRound = null;
   if (r.done >= r.plan.length) {
     // Letzte Aufgabe war schon gelöst, nur die Auflösung lief noch
-    recordDailyRoundCompletion();
+    recordDailyRoundCompletion(r);
     const summary = buildDailyRoundSummary(r, { completed: true });
     setTimeout(() => openDailyRoundSummary(summary), 0);
     return;
@@ -901,7 +953,7 @@ function renderHomeDailyRoundRow() {
   const minutes = DAILY_ROUND_MINUTES[getDailyRoundLength()];
   let subText = doneToday
     ? tr("Heute geschafft ✓ · Lust auf noch eine?", "Done for today ✓ · Fancy another?")
-    : (pickDailyRoundRefreshTarget()
+    : (buildDailyRoundPlan().blocks.some(b => b.kind === "refresh")
       ? tf("Auffrischen, Feinschliff & Neues · ≈ {n} Min.", "Refresher, fine-tuning & something new · ≈ {n} min", { n: minutes })
       : tf("Aufwärmen, Feinschliff & Neues · ≈ {n} Min.", "Warm-up, fine-tuning & something new · ≈ {n} min", { n: minutes }));
   const hintsOn = typeof isProgressHintsEnabled === "function" ? isProgressHintsEnabled() : true;

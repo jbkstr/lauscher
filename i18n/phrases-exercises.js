@@ -16284,5 +16284,35 @@ registerColocatedPhrases({
     ur: "بار 1 (C4–D4–E4 بطور کوارٹر، کوارٹر، ہاف) اور بار 2 (D4–C4 بطور ہاف، ہاف) لکھیں۔ پھر ”جانچیں“ دبائیں۔",
     tr: "1. ölçüyü (C4–D4–E4; dörtlük, dörtlük, ikilik) ve 2. ölçüyü (D4–C4; ikilik, ikilik) not al. Ardından “Kontrol et”e bas.",
     ar: "دوّن المازورة 1 (C4–D4–E4 كسوداء، سوداء، بيضاء) والمازورة 2 (D4–C4 كبيضاء، بيضاء). ثم اضغط على «تحقّق»."
+  },
+  "Mal wieder anhören: {name}": {
+    fr: "Petit rappel : {name}",
+    es: "Para repasar: {name}",
+    it: "Breve ripasso: {name}",
+    pl: "Krótka powtórka: {name}",
+    uk: "Коротке повторення: {name}",
+    ur: "مختصر دہرائی: {name}",
+    tr: "Kısa bir tazeleme: {name}",
+    ar: "مراجعة سريعة: {name}"
+  },
+  "Später": {
+    fr: "Plus tard",
+    es: "Más tarde",
+    it: "Più tardi",
+    pl: "Później",
+    uk: "Пізніше",
+    ur: "بعد میں",
+    tr: "Sonra",
+    ar: "لاحقًا"
+  },
+  "Auffrischen für später vorgemerkt.": {
+    fr: "Révision reportée à plus tard.",
+    es: "Repaso pospuesto para más tarde.",
+    it: "Ripasso rimandato a più tardi.",
+    pl: "Powtórka odłożona na później.",
+    uk: "Повторення відкладено на пізніше.",
+    ur: "دہرائی کو بعد کے لیے مؤخر کر دیا گیا۔",
+    tr: "Tazeleme sonraya ertelendi.",
+    ar: "تم تأجيل المراجعة إلى وقت لاحق."
   }
 });
