@@ -32,6 +32,23 @@ const UTC_DAY_ALLOWLIST = new Map([
 // Generierte/externe Dateien, die keine eigene Suite brauchen (ihre Quellen sind abgedeckt)
 const COVERAGE_EXEMPT = [/^samples\//];
 
+// Bestandsmodi vor Einführung der verbindlichen registerExerciseMode()-Architektur.
+// Neue Modi in EXERCISE_MODE_REGISTRY gehören NICHT hier hinein, sondern registrieren mindestens
+// generate, play & tutorialGroup über registerExerciseMode() in ihrer eigenen Datei.
+const LEGACY_UNREGISTERED_MODES = new Set([
+  "cadence", "cadence-minor", "cadence-endings", "cadence-endings-minor",
+  "interval-melodic", "interval-melodic-down", "interval-harmonic", "interval-drone",
+  "chord-arp-up", "chord-arp-down", "interval-chords", "chord-inversions", "chord-type-inversion",
+  "solfege", "melody", "rhythm-meter", "rhythm-dictation", "rhythm-tap", "rhythm-groove",
+  "prod-tone", "prod-eq-noise", "modes-scale", "modes-char", "modes-cadence",
+  "notation-treble", "notation-bass", "notation-alto", "notation-tenor",
+  "notation-key-id", "notation-scales", "notation-meter", "notation-mixed", "notation-grand",
+  "notation-interval-melodic", "notation-interval-harmonic", "notation-interval-mixed",
+  "notation-build-melodic", "notation-build-harmonic", "notation-build-mixed",
+  "notation-chord-build", "notation-chords", "notation-symbols",
+  "sing-interval", "sing-degree", "midi-interval", "midi-chord", "midi-scale", "interval-custom"
+]);
+
 module.exports = (t) => {
   const { assert, fs, path, ROOT, getLex } = t;
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
@@ -214,6 +231,37 @@ module.exports = (t) => {
     const used = new Set(found.map(f => f.allowed));
     const stale = [...UTC_DAY_ALLOWLIST.keys()].filter(k => !used.has(k));
     assert.deepStrictEqual(stale, [], `veraltete Allowlist-Einträge: ${stale.join(", ")}`);
+  });
+
+  t.test("Neue Übungsmodi: registrieren generate, play & tutorialGroup per registerExerciseMode()", { tier: "fast", isolate: false }, () => {
+    const registry = getLex("EXERCISE_MODE_REGISTRY");
+    const handlers = getLex("EXERCISE_MODE_HANDLERS");
+    const requiredHooks = ["generate", "play", "tutorialGroup"];
+    const missing = [];
+    const staleLegacy = [];
+    for (const mode of Object.keys(registry)) {
+      const h = handlers[mode];
+      const hasAll = Boolean(h) && requiredHooks.every((hook) => h[hook] !== undefined);
+      if (LEGACY_UNREGISTERED_MODES.has(mode)) {
+        if (hasAll) staleLegacy.push(mode);
+      } else if (!hasAll) {
+        const missingHooks = requiredHooks.filter((hook) => !h || h[hook] === undefined);
+        missing.push(`${mode} (fehlt: ${missingHooks.join(", ")})`);
+      }
+    }
+    for (const mode of LEGACY_UNREGISTERED_MODES) {
+      if (!Object.prototype.hasOwnProperty.call(registry, mode)) staleLegacy.push(`${mode} (entfernt)`);
+    }
+    assert.deepStrictEqual(
+      missing,
+      [],
+      `Neue Übungsmodi müssen per registerExerciseMode() registriert werden (js/catalogs.js):\n${missing.join("\n")}`
+    );
+    assert.deepStrictEqual(
+      staleLegacy,
+      [],
+      `veraltete Einträge in LEGACY_UNREGISTERED_MODES (bereits entkoppelt/entfernt): ${staleLegacy.join(", ")}`
+    );
   });
 };
 

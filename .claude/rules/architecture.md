@@ -14,10 +14,11 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 [context.py](../../scripts/context.py) durchsucht den aktuellen Git-Arbeitsbaum einschließlich neuer, nicht ignorierter Dateien. Die [Zeilenkarte](../../CODEBASE_MAP.md) bleibt die kompakte Gesamtübersicht.
 
 - `--file js/learning-paths.js` zeigt erkannte JS-Deklarationen, bei CSS Abschnitte und bei HTML Hauptcontainer. `--symbol getLearningPathProgress` sucht JS-Verweise und hebt Definitionen gemäß Map hervor. Der reguläre Ausdruck erkennt keine beliebigen JS-Konstrukte.
-- `--mode notation-melody-entry` sucht die ID als JS-String. Für indirekte Aufrufe mit `--symbol` weitersuchen. `--selector .account-switch` sucht in CSS, `--search spaceAchievementsSwitch` wörtlich in Textdateien. Testzuordnungen sind dateibasiert.
+- `--mode notation-melody-entry` sucht die ID als JS-String (`--mode list` listet alle Modi). Für indirekte Aufrufe mit `--symbol` weitersuchen. `--selector .account-switch` sucht in CSS, `--search spaceAchievementsSwitch` wörtlich in Textdateien (`--regex` für reguläre Ausdrücke). Testzuordnungen sind dateibasiert.
 - `--changed` und `--diff` vergleichen mit HEAD, neue Dateien stehen separat. `--commit REF` vergleicht mit dem ersten Elterncommit. Umbenennungen erscheinen als Löschung und Neuanlage.
 - Textsuche zeigt zuerst je einen Treffer pro Datei, App-Quellen vor Tests, Doku und Sprachdaten. Mit `--path js` oder `--path .claude/rules` eingrenzen (wiederholbar). Standardmäßig 8 Texttreffer, 12 CSS-Treffer, sonst 24 Zeilen.
 - `--limit N` ändert die Zeilenzahl pro Block. `--full` hebt Kürzungen auf, `--include-generated` schaltet zusätzlich erzeugte Dateien frei. Vollständige Git-Übersicht separat prüfen.
+- `--rules PFAD…` ermittelt passende Regeln aus den `paths:`-Angaben von `.claude/rules/*.md` (bei größerem Umfang als kompaktes Abschnittsverzeichnis, `--full` für den Volltext ohne Frontmatter). `--topic NAME…` lädt gezielt eine Regeldatei oder einzelne `##`-Abschnitte (z. B. `ui-themes#themes`, `testing#browser-smoke-tests`, `exercise-modes#registry`); `--topics` zeigt alle verfügbaren Themennamen. `--file`, `--symbol`, `--mode`, `--selector` und `--changed` nennen passende Regeldateien direkt mit.
 
 ## Basis
 
@@ -31,12 +32,13 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 ## Kern (`js/`)
 
 - `music-utils.js`: einzige Quelle für Tonnamen (`NOTE_NAMES`, `GERMAN_*`, `INTL_*`), `normalizePitchClass`, `midiToFreq`/`freqToMidi`, `midiToNote`/`noteToMidi`, `midiToGermanNote`, `formatPitchClassDisplay` – neue Tonnamen-Logik hier statt eigener Arrays. HTML immer über `escapeHtml()` escapen.
-- `catalogs.js`: Themes, Visual-Prefs, Profil-Defaults, Musik-Kataloge, **`EXERCISE_MODE_REGISTRY`**, Profil-Migration (`PROFILE_SCHEMA_VERSION`).
+- `themes-mascot.js`: Maskottchen-Varianten/Bundles, Themes, Visual-Prefs & Custom-Theme-Kontrast.
+- `catalogs.js`: Profil-Defaults, Musik-Kataloge, **`EXERCISE_MODE_REGISTRY`**, Profil-Migration (`PROFILE_SCHEMA_VERSION`).
 - `state.js`: `AppState`, `state`, `audioEngine`, Theme-/Sprach-/Settings-Sync, `applyPracticeProgressToSettings`.
 - `achievements.js`: Meilensteine, Titel & Bonus-Themes. Zum Testen: [dev/lauscher-dev-profile.json](../../dev/lauscher-dev-profile.json) über „Profil laden“ schaltet alles frei (nach neuen Meilensteinen `python3 scripts/build-dev-profile.py`).
 - `navigation.js`: Routing (`switchView`), History, Modals (`setModalVisibility`, `MODAL_BACKDROP_IDS`), Popovers (`PILL_POPOVER_PAIRS`, `hasOpenTransientPopover`), Capacitor-Brücke, Tab-Swipe, Über-/Rechts-Fenster, Startseiten-Zitate.
 - `profile.js`: Mixer-Sync, Home-Schnellmix, Konto, eigene Dropdowns, Farb-Editor, Toasts (`showUndoToast`), Profil-Sicherung & Reset.
-- `categories.js`: Kategorie-Seiten (`#viewCategory`, `CATEGORY_PAGE_BUILDERS`), Stufen-Fortschritt (`profile.levelStats`), Kategorie-Hilfen.
+- `categories.js` + `categories-notation.js`: Kategorie-Seiten (`#viewCategory`, `CATEGORY_PAGE_BUILDERS`, Notationsauswahl ausgelagert), Stufen-Fortschritt (`profile.levelStats`), Kategorie-Hilfen.
 - `generators.js`: Sitzungs-Gedächtnis & alle Übungs-Generatoren (`generateExercise`).
 - `exercises.js`: Übungs-UI, Klaviaturen, Antwort-Kacheln, `renderUI`. `exercise-stage.js`: feste Übungshöhe (`fitExerciseLayout`), Bühne, Maskottchen, Streaks. `exercise-notation.js`: Notenlesen- & Symbol-UI.
 - `playback.js`: Auswertung (`handleAnswer`), `playSequence` (`PLAY_SEQUENCE_EXACT_HANDLERS`), Rhythmus-Tap-Pad, Nur-Hören-Modus.
@@ -58,7 +60,7 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
 - **Navigation:** untere Leiste `#bottomNav` mit Übungen (`home`) | Werkzeuge (`tools`) | Wissen (`knowledge`) | Konto (`space`). Themes wählt man nur in den App-Einstellungen.
 - **Neuer Übungsmodus – Kurz-Checkliste** (Details in [exercise-modes.md](exercise-modes.md)):
   1. Genau ein Metadaten-Eintrag in `EXERCISE_MODE_REGISTRY` (`js/catalogs.js`); Stufe & BPM nur über `getExerciseModeCurrentLevel` / `getExerciseModeLevelSettingKey` / `doesExerciseModeSupportBpm` abfragen.
-  2. Eigene Datei `js/<modus>.js` (in `index.html` eintragen) mit `registerExerciseMode(modeId, { generate, play, playCompare, render, renderAnswer, evaluate, referenceButtonLabel, focusScope, tutorialGroup, tutorialRecipe, streakScope, refreshLabels })` – die Core-Dateien (`generators.js`, `playback.js`, `exercises.js`, `practice-insights.js`, `tutorial.js`) müssen dadurch nicht mehr angepasst werden.
-  3. Kategorieseite (`js/categories.js`) + Texte zunächst DE + EN (Batch-Übersetzung nach Rückfrage per `scripts/i18n-batch.py`), Layout per Smoke-Test prüfen.
+  2. Eigene Datei `js/<modus>.js` (in `index.html` eintragen) mit `registerExerciseMode(modeId, { generate, play, playCompare, render, renderAnswer, evaluate, referenceButtonLabel, focusScope, tutorialGroup, tutorialRecipe, streakScope, refreshLabels, usesMinorKeySignature, levelLabel })` – die Core-Dateien (`generators.js`, `playback.js`, `exercises.js`, `practice-insights.js`, `tutorial.js`) müssen dadurch nicht mehr angepasst werden. Der Architektur-Wächter prüft dies für neue Modi automatisch (`guards-architecture.test.js`).
+  3. Kategorieseite (`js/categories.js` bzw. `js/categories-notation.js`) + Texte zunächst DE + EN (Batch-Übersetzung nach Rückfrage per `scripts/i18n-batch.py`), Layout per Smoke-Test prüfen.
 
 Repo `github.com/jbkstr/lauscher` im lokalen Ordner `projekt-lauschebear`. Ein Push auf main veröffentlicht über GitHub Pages. Kommentare meist Deutsch, Bezeichner Englisch. CSP gilt für index.html, privacy.html, terms.html und licenses.html.

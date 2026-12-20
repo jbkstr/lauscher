@@ -378,8 +378,16 @@ module.exports = (t) => {
     assert.equal(sb.getFocusScopeConfig("phrase-features")?.mode, "phrase-features");
     assert.ok(sb.getDiagBassButtonLabel({ type: "intonation" }).length > 0);
     assert.ok(sb.getDiagBassButtonLabel({ type: "prod-soundstage" }).length > 0);
+    const prevIntonation = { ...sb.getExerciseModeHandlers("intonation") };
     const fakeRecipe = { groupId: "test-custom-group", title: "Test" };
-    sb.registerExerciseMode("intonation", { tutorialGroup: "test-custom-group", tutorialRecipe: fakeRecipe });
-    assert.strictEqual(sb.getTutorialRecipe("test-custom-group"), fakeRecipe);
+    try {
+      sb.registerExerciseMode("intonation", { tutorialGroup: "test-custom-group", tutorialRecipe: fakeRecipe });
+      assert.strictEqual(sb.getTutorialRecipe("test-custom-group"), fakeRecipe);
+    } finally {
+      sb.registerExerciseMode("intonation", {
+        tutorialGroup: prevIntonation.tutorialGroup,
+        tutorialRecipe: prevIntonation.tutorialRecipe
+      });
+    }
   });
 };

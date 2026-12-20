@@ -12,6 +12,7 @@ paths:
   - "scripts/export-mascot-redraw-templates.py"
   - "scripts/mascot-fx-anchors.py"
   - "js/mascot-fx.js"
+  - "js/themes-mascot.js"
 ---
 
 # Samples & Maskottchen

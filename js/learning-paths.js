@@ -609,7 +609,9 @@ function getLearningPathStepOptionLabel(step) {
   if (cfg.melodyKeyMode === "random") parts.push(tr("Zufallstonarten", "Random keys"));
   if (cfg.melodyOctaveMode === "multi") parts.push(tr("Mehrere Okt.", "Multi-Octave"));
   if (cfg.notationKeyMode && typeof getLocalizedNotationKeyModeLabel === "function") {
-    parts.push(getLocalizedNotationKeyModeLabel(cfg.notationKeyMode, true));
+    parts.push(typeof getLocalizedExerciseNotationKeyLabel === "function"
+      ? getLocalizedExerciseNotationKeyLabel(cfg.mode, cfg.level, cfg.notationKeyMode, true)
+      : getLocalizedNotationKeyModeLabel(cfg.notationKeyMode, true));
   }
   if (cfg.cadencePos === "random") parts.push(tr("Zufälliger Takt", "Random bar"));
   if (cfg.rhythmTapReadMode) parts.push(tr("Vom Blatt", "Sight-tap"));

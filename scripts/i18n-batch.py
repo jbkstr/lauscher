@@ -58,6 +58,8 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/playback.js": "i18n/phrases-exercises.js",
     "js/exam.js": "i18n/phrases-exercises.js",
     "js/categories.js": "i18n/phrases-exercises.js",
+    "js/categories-notation.js": "i18n/phrases-exercises.js",
+    "js/themes-mascot.js": "i18n/phrases-core.js",
     "js/notation.js": "i18n/phrases-exercises.js",
     "js/notation-terms.js": "i18n/phrases-exercises.js",
     "js/notation-intervals.js": "i18n/phrases-exercises.js",

@@ -68,7 +68,7 @@ Wann welche Prüfung läuft, regelt [scripts/finish.py](../../scripts/finish.py)
 Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nicht stumm ignoriert. Jeder Wächter meldet auch **veraltete** Einträge, die nicht mehr nötig sind. Die Listen stehen am Dateianfang:
 
 - `guards-css.test.js`: `COLOR_MIX_FALLBACK_ALLOWLIST`, `FONT_FAMILY_JS_ALLOWLIST`, `CONTRAST_ALLOWLIST`
-- `guards-architecture.test.js`: `BACKGROUND_STOP_ALLOWLIST`, `DEAD_POPOVER_ID_ALLOWLIST`, `UTC_DAY_ALLOWLIST` (`/ 86400000` nur für bewusste UTC-Tageszählung)
+- `guards-architecture.test.js`: `BACKGROUND_STOP_ALLOWLIST`, `DEAD_POPOVER_ID_ALLOWLIST`, `UTC_DAY_ALLOWLIST` (`/ 86400000` nur für bewusste UTC-Tageszählung), `LEGACY_UNREGISTERED_MODES` (Altmodi vor `registerExerciseMode()`)
 - `deep.test.js`: `TZ_KNOWN_FAILURES` (zeitzonenabhängige Bestandstests)
 
 ## check-project.py, test-scope.py & finish.py

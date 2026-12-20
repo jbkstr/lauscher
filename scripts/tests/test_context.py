@@ -96,6 +96,69 @@ class ContextTest(unittest.TestCase):
         self.assertEqual(self.query(*args), self.git("diff", "HEAD^", "HEAD", "--", "js/second.js").decode())
         self.assertEqual(self.query(*args, "--include-generated"), self.git("diff", "HEAD^", "HEAD").decode())
 
+    def test_rules_topics_and_hints(self):
+        self.put(".claude/rules/ui-small.md", "---\npaths:\n  - \"css/*.css\"\n---\n\n# Klein\n\n- Kurze Regel.\n")
+        self.put(".claude/rules/big-guide.md",
+                 "---\npaths:\n  - \"css/*.css\"\n  - \"js/**\"\n---\n\n# Groß\n\n"
+                 "## Prüfungen\n\n" + ("Detailtext.\n" * 420) + "\n## Themes\n\n- Theme-Regel.\n")
+        self.put("css/main.css", ".demo {}\n")
+        self.put("js/catalogs.js",
+                 'const EXERCISE_MODE_REGISTRY = Object.freeze({\n'
+                 '  "notation-melody-entry": Object.freeze({\n'
+                 '    label: "Notation • Melodielücken"\n'
+                 '  })\n'
+                 '});\n')
+        self.git("add", ".")
+        self.commit()
+
+        # Großer Gesamttreffer → kompaktes Abschnittsverzeichnis ohne Frontmatter
+        rules_out = self.query("--rules", "css/main.css")
+        self.assertIn("ui-small", rules_out)
+        self.assertIn("big-guide#pruefungen", rules_out)
+        self.assertIn("big-guide#themes", rules_out)
+        self.assertNotIn("Detailtext.", rules_out)
+
+        # Großes --topic ohne #abschnitt gibt standardmäßig das Abschnittsverzeichnis aus
+        big_topic = self.query("--topic", "big-guide")
+        self.assertIn("big-guide#pruefungen", big_topic)
+        self.assertNotIn("Detailtext.", big_topic)
+        self.assertIn("Detailtext.", self.query("--topic", "big-guide", "--full"))
+
+        # --rules --full liefert Volltext ohne YAML-Frontmatter
+        full_out = self.query("--rules", "css/main.css", "--full")
+        self.assertIn("Kurze Regel.", full_out)
+        self.assertIn("Theme-Regel.", full_out)
+        self.assertNotIn("paths:", full_out)
+
+        # --topic zieht gezielten Abschnitt (inkl. Umlaut-Normalisierung) und vermeidet Duplikate
+        sec_out = self.query("--topic", "big-guide#themes", "ui-small", "big-guide#themes")
+        self.assertEqual(sec_out.count("Theme-Regel."), 1)
+        self.assertIn("Kurze Regel.", sec_out)
+        self.assertNotIn("Detailtext.", sec_out)
+        self.assertIn("Detailtext.", self.query("--topic", "big-guide#prüfungen"))
+
+        # --topics listet alle Dateien & Abschnitte
+        topics_out = self.query("--topics")
+        self.assertIn("big-guide#pruefungen", topics_out)
+        self.assertIn("ui-small", topics_out)
+
+        # Automatische Regel-Hinweise bei --file und --selector
+        self.assertIn("Regeln: big-guide, ui-small", self.query("--file", "css/main.css"))
+        self.assertIn("Regeln: big-guide, ui-small", self.query("--selector", ".demo"))
+
+        # Hinweis bei fehlendem --path und Vorschlag bei unbekanntem --mode (auch nach Label)
+        self.assertIn("Kein Pfad im Arbeitsbaum", self.query("--search", "demo", "--path", "nonexistent"))
+        self.assertIn("Ähnliche Modi: notation-melody-entry", self.query("--mode", "melody_entry"))
+        self.assertIn("notation-melody-entry", self.query("--mode", "Melodie-Lücken"))
+        self.assertIn("notation-melody-entry: Notation • Melodielücken", self.query("--mode", "list"))
+
+        # --search sucht standardmäßig wörtlich (Hinweis bei |) und unterstützt --regex
+        hint_out = self.query("--search", "demo|common")
+        self.assertIn("--regex", hint_out)
+        rx_out = self.query("--search", "demo|common", "--regex")
+        self.assertIn("css/main.css:1:", rx_out)
+        self.assertIn("js/learning-paths.js:1:", rx_out)
+
 
 if __name__ == "__main__":
     unittest.main()

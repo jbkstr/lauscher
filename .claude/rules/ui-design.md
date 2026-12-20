@@ -5,6 +5,7 @@ paths:
   - "js/navigation.js"
   - "js/profile.js"
   - "js/categories.js"
+  - "js/categories-notation.js"
   - "js/learning-paths.js"
   - "js/knowledge-ui.js"
   - "js/knowledge-bridge.js"
@@ -35,7 +36,7 @@ Die Link-Reihenfolge in `index.html` bestimmt die Kaskade von `css/tokens-themes
 
 - `:hover` nur in `@media (hover: hover)`. Die Übung scrollt nie. Themes und Sprachen im Inline-Skript von index.html berücksichtigen.
 - **Barrierefreiheit:** Modals über `setModalVisibility` (Fokus, `.app-shell` inert, Escape) und in `MODAL_BACKDROP_IDS` (`js/navigation.js`); neue Pillen-Fenster in `PILL_POPOVER_PAIRS` (`aria-expanded`, `aria-controls` an der Pille), sonstige Popovers in `hasOpenTransientPopover()`. Reiter (`role="tablist"`) nur mit `role="tabpanel"`, Filter/Segmente als `role="group"` + `aria-pressed`. Richtig/Falsch über `announceForScreenReader` (`#a11yAnnouncer`). Kleine Knöpfe bekommen auf Touch-Geräten eine 44-px-Tippfläche (Liste in `css/exercise-fit-touch.css`). Kein `outline: none` ohne Ersatz-Fokusring, keine Überschriften in `<button>` (`<span>` nutzen). Statusfarben als Schrift nur über `--status-ok-text` / `--status-warn-text` / `--status-err-text` (≥ 4,5:1), `--status-*` nur für Flächen und Rahmen.
-- **Schrift:** Basis-UI & Fließtext nur **Lauscher Sans** (SIL-OFL-Fork von Andika 7.000, [css/fonts/LauscherSans/](../../css/fonts/LauscherSans/), [scripts/build-font.py](../../scripts/build-font.py)); dosierte Überschriften, Marke & Bühnen-Titel über `--font-display` (**Lauscher Display**, Fork von Ysabeau, [css/fonts/LauscherDisplay/](../../css/fonts/LauscherDisplay/), [scripts/build-display-font.py](../../scripts/build-display-font.py)). Keine anderen `font-family`-Werte (Ausnahme SVG-`<text>`/Canvas: „Lauscher Sans“).
+- **Schrift:** Basis-UI & Fließtext nur **Lauscher Sans**, dosierte Überschriften/Marke/Bühnen-Titel über `--font-display` (**Lauscher Display**). Keine anderen `font-family`-Werte (Ausnahme SVG-`<text>`/Canvas: „Lauscher Sans“). Details & Build-Skripte: [ui-themes.md](ui-themes.md#schriften).
 
 - **Browser-Rückfälle:** Neue `color-mix()`-Deklarationen bekommen davor eine einfache Farbe als Rückfall; Layouts, die von `@container exstage` abhängen, brauchen eine Entsprechung unter `:root.no-container-queries` (Klasse setzt app.js per `CSS.supports`). In `#viewExercise` reichen meist die `.fit-*`-Stufen (Rückfall-Regeln mit `:where(:root.no-container-queries …)`-Präfix halten die Spezifität gleich); `#viewWarmup` hat keine `.fit-Stufen` und nutzt Medienabfragen über die Fensterhöhe. Jede Bühnenart steht mit Begründung in `NO_CONTAINER_QUERY_FALLBACKS` (guards-css.test.js). Prüfen: `runLauscherSmoke({ emulateNoContainerQueries: true })` entfernt im iframe alle `@container`-Regeln wie Safari 15.4–15.x; `profilePatch` setzt Profil-Optionen für den Lauf (z. B. Abstandshilfe). Mindestversionen: Tabelle in [README.md](../../README.md#browser-support).
 - **Safe-Areas:** `viewport-fit=cover` in index.html, Abstände über `env(safe-area-inset-*)` bzw. `--safe-area-inset-*` (z. B. `.app-shell`). Neue randnahe Vollbild-Elemente ebenso absichern.

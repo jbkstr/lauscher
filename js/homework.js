@@ -859,8 +859,8 @@ function formatHomeworkSummaryChips(hw) {
     chips.push(hw.timeSignature === "odd" ? "5/4" : hw.timeSignature === "random" ? tr("Taktart: Zufall", "Meter: Random") : hw.timeSignature);
   }
   if (hw.notationKeyMode && hw.notationKeyMode !== "none") {
-    const label = typeof getLocalizedNotationKeyModeLabel === "function"
-      ? getLocalizedNotationKeyModeLabel(hw.notationKeyMode, true, hw.mode === "notation-melody-entry" && hw.level === 5)
+    const label = typeof getLocalizedExerciseNotationKeyLabel === "function"
+      ? getLocalizedExerciseNotationKeyLabel(hw.mode, hw.level, hw.notationKeyMode, true)
       : hw.notationKeyMode;
     chips.push(label);
   }

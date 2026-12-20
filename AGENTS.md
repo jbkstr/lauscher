@@ -5,8 +5,8 @@ Mit dem Nutzer Deutsch sprechen. Gehörbildung und Musiktheorie mit Waschbär �
 ## Gezielt arbeiten
 
 - Frischer Checkout/Worktree zuerst `scripts/samples.sh pull`. `docs/` nur lokal, nie committen. Wünsche für später in `docs/ideas.md` nachsehen und eintragen.
-- Zuerst gezielt suchen: `python3 scripts/context.py` mit `--file PFAD`, `--symbol NAME`, `--mode ID`, `--selector CSS`, `--search TEXT [--path PFAD]`, `--changed` oder `--diff`. Nur passende Abschnitte lesen. Große Dateien nie ganz ausgeben, Logs kürzen, Gelesenes wiederverwenden. Generiertes nur bei Bedarf. Abschließend `git status --short` prüfen.
-- Vor Arbeiten im jeweiligen Bereich passende Abschnitte in [.claude/rules/](.claude/rules/) lesen. Namen unten mit `.md`. In app.js und js/navigation.js ggf. auch ui-design, audio, native-apps, data-storage oder pwa-deploy prüfen.
+- Zuerst gezielt suchen: `python3 scripts/context.py` mit `--file`, `--symbol`, `--mode`, `--selector`, `--search [--path]`, `--changed` oder `--diff`. Nur passende Abschnitte lesen, große Dateien nie ganz ausgeben, Logs kürzen, Gelesenes wiederverwenden, Generiertes nur bei Bedarf. Abschließend `git status --short` prüfen.
+- Regeln sparsam per `python3 scripts/context.py --rules PFAD…` oder `--topic NAME…` (`--topics` für Übersicht) statt ganzer `.claude/rules/*.md`-Dateien abrufen. In app.js und js/navigation.js ggf. auch ui-design, audio, native-apps, data-storage oder pwa-deploy prüfen.
   - Dateikarte → architecture. Übungen, Hausaufgaben → exercise-modes. Neue Modi → beide. Tagesrunde und Lernpfade → learning-paths.
   - UI → ui-design (A11y und Wegweiser zu Detailregeln). `#viewExercise` scrollt nie. `:hover` nur unter `@media (hover: hover)`.
   - Klang/Mikrofon → audio. iPhone-Audio direkt beim Tipp mit `prepareAudioNonBlocking()`. Neue Sitzungen in `stopAllAudioSessionsForBackground()` und `canApplyPwaUpdateNow`.

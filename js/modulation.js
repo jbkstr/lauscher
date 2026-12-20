@@ -83,6 +83,7 @@ function playModulationExample(ex, key) {
 registerExerciseMode("modulation", {
   generate: () => generatePhraseListening("modulation"),
   play: ctx => playPhraseSequence(ctx),
+  levelLabel: (level, mode) => phraseLevelLabel(mode, level),
   focusScope: mode => ({
     mode,
     setting: getExerciseModeLevelSettingKey(mode),

@@ -1384,3 +1384,373 @@ function handleMidiPlayFallbackKeyTap(midi, keyEl) {
   setTimeout(() => keyEl.classList.remove(cls), 320);
 }
 
+
+// ---------- TUTORIAL-REZEPT (MIDI-SPIELÜBUNGEN) ----------
+
+function getMidiPlayDemoVariant(ex) {
+  const t = String(ex?.type || "");
+  if (t === "midi-chord") {
+    return (ex?.midiTask?.requireBassPc !== null && ex?.midiTask?.requireBassPc !== undefined) ? "chord-inv" : "chord";
+  }
+  if (t === "midi-scale") return "scale";
+  if (Number(ex?.midiTask?.directionSign) < 0) return "interval-down";
+  return "interval-up";
+}
+
+function buildTutorialMidiPlaySvg(activeKind = "overview", variant = "interval-up") {
+  // 8 weiße Tasten C..C als klare Mini-Klaviatur
+  const keys = [0, 1, 2, 3, 4, 5, 6, 7];
+  const keyW = 28;
+  const startX = 20;
+  let rootIdx = 0;
+  let targetIdxs = [4];
+  let caption = tr("Startton → Zielton drücken", "Start note → press target");
+
+  if (variant === "interval-down") {
+    rootIdx = 4;
+    targetIdxs = [0];
+    caption = tr("Abwärts: vom Startton nach links", "Descending: step left from root");
+  } else if (variant === "chord") {
+    rootIdx = -1;
+    targetIdxs = activeKind === "minor" ? [0, 2, 4] : [0, 2, 4];
+    caption = activeKind === "minor"
+      ? tr("Moll: mittlere Taste 1 Halbton tiefer", "Minor: middle note 1 semitone lower")
+      : tr("Alle Akkordtöne greifen / antippen", "Hold or tap all chord tones");
+  } else if (variant === "chord-inv") {
+    rootIdx = activeKind === "inv1" ? 2 : 0;
+    targetIdxs = activeKind === "inv1" ? [2, 4, 7] : [0, 2, 4];
+    caption = activeKind === "inv1"
+      ? tr("1. Umkehrung: anderer Basston links!", "1st inversion: different bass on left!")
+      : tr("Achte besonders auf den tiefsten Ton links", "Focus on the lowest note on the left");
+  } else if (variant === "scale") {
+    rootIdx = 0;
+    targetIdxs = [0, 1, 2, 3, 4];
+    caption = tr("Ton für Ton aufwärts spielen →", "Play note by note ascending →");
+  }
+
+  const blackAfter = [0, 1, 3, 4, 5];
+  const minorBlack = variant === "chord" && activeKind === "minor";
+  return `
+    <svg class="ex-lens-svg" viewBox="0 0 264 116" role="img" aria-hidden="true" dir="ltr">
+      ${keys.map(i => {
+        const x = startX + i * keyW;
+        const isRoot = i === rootIdx;
+        const isTarget = targetIdxs.includes(i) && !(minorBlack && i === 2);
+        const fill = isRoot ? "var(--lilac-soft)" : (isTarget ? "var(--sage-soft)" : "var(--surface-white)");
+        const stroke = isRoot ? "var(--lilac-strong)" : (isTarget ? "var(--sage-strong)" : "var(--border-strong)");
+        return `
+          <rect x="${x}" y="14" width="${keyW - 2}" height="74" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${isRoot || isTarget ? 2 : 1.1}"/>
+          ${isRoot ? `<circle cx="${x + (keyW - 2) / 2}" cy="72" r="5.2" fill="var(--lilac-strong)"/>` : ""}
+          ${isTarget && !isRoot ? `<circle cx="${x + (keyW - 2) / 2}" cy="72" r="5.2" fill="var(--sage-strong)"/>` : ""}
+        `;
+      }).join("")}
+      ${blackAfter.map(afterIdx => {
+        const bx = startX + (afterIdx + 1) * keyW - 9;
+        const hiEs = minorBlack && afterIdx === 1;
+        return `<rect x="${bx}" y="14" width="16" height="44" rx="3.5" fill="${hiEs ? "var(--peach-strong)" : "var(--raccoon-dark)"}" opacity="${hiEs ? 1 : 0.85}"/>`;
+      }).join("")}
+      <text x="132" y="106" text-anchor="middle" fill="var(--raccoon-muted)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${escapeHtml(caption)}</text>
+    </svg>
+  `;
+}
+
+function buildCuratedMidiPlayDemoExercise(baseEx) {
+  if (baseEx && isMidiPlayMode(baseEx.type) && baseEx.midiTask) {
+    return {
+      ...baseEx,
+      isTutorialDemo: true,
+      isSolved: false,
+      midiTask: {
+        ...baseEx.midiTask,
+        currentStep: 0,
+        anchorMidi: null
+      }
+    };
+  }
+  if (baseEx?.type === "midi-chord" && typeof generateMidiChordExercise === "function") {
+    generateMidiChordExercise();
+  } else if (baseEx?.type === "midi-scale" && typeof generateMidiScaleExercise === "function") {
+    generateMidiScaleExercise();
+  } else if (typeof generateMidiIntervalExercise === "function") {
+    generateMidiIntervalExercise();
+  }
+  return {
+    ...state.currentExercise,
+    isTutorialDemo: true,
+    isSolved: false,
+    midiTask: {
+      ...(state.currentExercise?.midiTask || {}),
+      currentStep: 0,
+      anchorMidi: null
+    }
+  };
+}
+
+const MIDI_PLAY_TUTORIAL_RECIPE = {
+    groupId: "midi-play",
+    title: (ex) => {
+      const v = getMidiPlayDemoVariant(ex);
+      if (v === "chord" || v === "chord-inv") return tr("Akkorde greifen verstehen", "Understanding Play Chords");
+      if (v === "scale") return tr("Tonleitern spielen verstehen", "Understanding Play Scales");
+      return tr("Intervalle spielen verstehen", "Understanding Play Intervals");
+    },
+    lens: {
+      ideaTitle: (ex) => {
+        const v = getMidiPlayDemoVariant(ex);
+        if (v === "chord-inv") return tr("Akkord in richtiger Lage greifen", "Play the chord in the right inversion");
+        if (v === "chord") return tr("Akkord aktiv auf Tasten greifen", "Play the chord on the keys");
+        if (v === "scale") return tr("Tonleiter Schritt für Schritt spielen", "Play the scale step by step");
+        return tr("Intervall aktiv auf Tasten spielen", "Play the interval on the keys");
+      },
+      ideaText: (ex) => {
+        const v = getMidiPlayDemoVariant(ex);
+        if (v === "chord-inv") {
+          return tr(
+            "Hier greifst du nicht nur die richtigen Akkordtöne, sondern achtest besonders auf den tiefsten Ton (Basston) ganz links.",
+            "Here you don’t just play the right chord tones — you also place the required bass note at the very bottom."
+          );
+        }
+        if (v === "chord") {
+          return tr(
+            "Du siehst oben den gesuchten Akkordnamen und spielst alle dazugehörigen Töne – am MIDI-Keyboard gleichzeitig oder am Bildschirm einfach nacheinander angetippt!",
+            "You see the target chord name above and play all its notes — held together on a MIDI keyboard, or simply tapped one by one on screen!"
+          );
+        }
+        if (v === "scale") {
+          return tr(
+            "Starte auf dem markierten Grundton und spiele alle Töne der gesuchten Tonleiter bzw. Kirchentonart der Reihe nach aufwärts.",
+            "Start on the marked root note and play every step of the target scale or mode ascending in order."
+          );
+        }
+        return v === "interval-down"
+          ? tr(
+              "Oben siehst du den Startton und das gesuchte Intervall. Finde den Zielton abwärts (links vom Startton) und spiele ihn direkt auf den Tasten!",
+              "Above you see the starting note and target interval. Find the target note going down (left of the root) and play it on the keys!"
+            )
+          : tr(
+              "Oben siehst du den Startton und das gesuchte Intervall. Finde den Zielton aufwärts (rechts vom Startton) und spiele ihn direkt auf den Tasten!",
+              "Above you see the starting note and target interval. Find the target note going up (right of the root) and play it on the keys!"
+            );
+      },
+      ideaMascotNote: () => tr(
+        "Geht mit echtem MIDI-Keyboard genauso wie direkt auf der Bildschirm-Klaviatur – probier beides!",
+        "Works seamlessly with a real MIDI keyboard or right on the on-screen keyboard!"
+      ),
+      ideaSvg: (ex) => buildTutorialMidiPlaySvg("overview", getMidiPlayDemoVariant(ex)),
+      contrastTitle: (ex) => {
+        const v = getMidiPlayDemoVariant(ex);
+        if (v === "chord-inv") return tr("Grundstellung vs. 1. Umkehrung!", "Root Position vs. 1st Inversion!");
+        if (v === "chord") return tr("Dur-Griff vs. Moll-Griff!", "Major Shape vs. Minor Shape!");
+        if (v === "scale") return tr("Dur-Leiter vs. Moll-Leiter!", "Major Scale vs. Minor Scale!");
+        return tr("Startton vs. Ziel-Intervall!", "Start Note vs. Target Interval!");
+      },
+      contrastHint: () => tr(
+        "Tippe beide Beispiele an – schau auf die Tasten oben und hör den Klangunterschied!",
+        "Tap both examples — watch the keys above and hear the difference!"
+      ),
+      contrastDoneHint: () => tr(
+        "Klasse! Gleich drückst du dein erstes Beispiel selbst auf den grün markierten Tasten.",
+        "Great! Next you’ll press your first example yourself on the glowing green keys."
+      ),
+      contrastSvg: (activeId, ex) => buildTutorialMidiPlaySvg(activeId || "overview", getMidiPlayDemoVariant(ex)),
+      contrastOptions: (ex) => {
+        const v = getMidiPlayDemoVariant(ex);
+        if (v === "chord-inv") {
+          return [
+            {
+              id: "root",
+              tone: "sage",
+              title: tr("Grundstellung (C – E – G)", "Root position (C – E – G)"),
+              sub: tr("C liegt ganz unten", "C is the lowest note"),
+              play: () => { if (audioEngine?.isInitialized) audioEngine.playStep(["C4", "E4", "G4"], 1.1, null, "chord"); }
+            },
+            {
+              id: "inv1",
+              tone: "peach",
+              title: tr("1. Umkehrung (E – G – C)", "1st inversion (E – G – C)"),
+              sub: tr("E liegt ganz unten", "E is the lowest note"),
+              play: () => { if (audioEngine?.isInitialized) audioEngine.playStep(["E4", "G4", "C5"], 1.1, null, "chord"); }
+            }
+          ];
+        }
+        if (v === "chord") {
+          return [
+            {
+              id: "major",
+              tone: "sage",
+              title: tr("C-Dur (C – E – G)", "C Major (C – E – G)"),
+              sub: tr("große Terz · hell", "major 3rd · bright"),
+              play: () => { if (audioEngine?.isInitialized) audioEngine.playStep(["C4", "E4", "G4"], 1.1, null, "chord"); }
+            },
+            {
+              id: "minor",
+              tone: "peach",
+              title: tr("c-Moll (C – Es – G)", "C Minor (C – E♭ – G)"),
+              sub: tr("kleine Terz · weich", "minor 3rd · soft"),
+              play: () => { if (audioEngine?.isInitialized) audioEngine.playStep(["C4", "Eb4", "G4"], 1.1, null, "chord"); }
+            }
+          ];
+        }
+        if (v === "scale") {
+          return [
+            {
+              id: "major",
+              tone: "sage",
+              title: tr("Dur aufwärts (C–D–E–F–G)", "Major up (C–D–E–F–G)"),
+              sub: tr("hell & offen", "bright & open"),
+              play: () => {
+                if (!audioEngine?.isInitialized) return;
+                ["C4", "D4", "E4", "F4", "G4"].forEach((n, i) => {
+                  scheduleTutorialTimer(() => audioEngine.playStep([n], 0.35, null, "interval"), i * 240);
+                });
+              }
+            },
+            {
+              id: "minor",
+              tone: "peach",
+              title: tr("Moll aufwärts (C–D–Es–F–G)", "Minor up (C–D–E♭–F–G)"),
+              sub: tr("weich & ernst", "soft & serious"),
+              play: () => {
+                if (!audioEngine?.isInitialized) return;
+                ["C4", "D4", "Eb4", "F4", "G4"].forEach((n, i) => {
+                  scheduleTutorialTimer(() => audioEngine.playStep([n], 0.35, null, "interval"), i * 240);
+                });
+              }
+            }
+          ];
+        }
+        const isDown = v === "interval-down";
+        const refN = isDown ? "G4" : "C4";
+        const tgtN = isDown ? "C4" : "G4";
+        return [
+          {
+            id: "root",
+            tone: "lilac",
+            title: tr("Startton (Anker)", "Start note (anchor)"),
+            sub: tr("lila markiert", "marked in lilac"),
+            play: () => { if (audioEngine?.isInitialized) audioEngine.playStep([refN], 0.85, null, "interval"); }
+          },
+          {
+            id: "target",
+            tone: "sage",
+            title: isDown ? tr("Reine Quinte abwärts ↘", "Perfect 5th down ↘") : tr("Reine Quinte aufwärts ↗", "Perfect 5th up ↗"),
+            sub: tr("7 Halbtöne Abstand", "7 semitones away"),
+            play: () => {
+              if (!audioEngine?.isInitialized) return;
+              audioEngine.playStep([refN], 0.48, null, "interval");
+              scheduleTutorialTimer(() => audioEngine.playStep([tgtN], 0.9, null, "interval"), 520);
+            }
+          }
+        ];
+      },
+      trickTitle: () => tr("Dein Spiel-Trick", "Your playing trick"),
+      tricks: (ex) => {
+        const v = getMidiPlayDemoVariant(ex);
+        if (v === "chord" || v === "chord-inv") {
+          return [
+            tr("MIDI vs. Bildschirm: Am MIDI-Keyboard alle Tasten gleichzeitig halten – am Bildschirm tippst du sie entspannt nacheinander an.", "MIDI vs. screen: hold all keys together on a MIDI keyboard — on screen, simply tap them one by one."),
+            tr("Erst die Terz, dann der Rest: Prüfe bei Umkehrungen zuerst, ob der richtige Basston ganz unten liegt.", "Third first, then the rest: for inversions, always verify the lowest bass note first.")
+          ];
+        }
+        if (v === "scale") {
+          return [
+            tr("Auf dem markierten Grundton starten: Die Punkte oben zeigen dir bei jedem Schritt, wie weit du bist.", "Start on the marked root: the dots above show your progress at every step."),
+            tr("Halbtonschritte merken: In Dur liegen die kleinen Schritte zwischen Stufe 3–4 und 7–8.", "Remember half steps: in major, the half steps sit between degrees 3–4 and 7–8.")
+          ];
+        }
+        return [
+          tr("Startton als Anker nutzen: Die lila markierte Taste ist dein Ausgangspunkt – zähle oder höre von dort los.", "Use the root as your anchor: the lilac-marked key is your starting point."),
+          tr("Richtung prüfen: Achte auf den Pfeil (↗ hoch nach rechts, ↘ tief nach links).", "Check direction: follow the arrow (↗ up to the right, ↘ down to the left).")
+        ];
+      },
+      startCta: () => tr("▶ 1× gemeinsam spielen", "▶ Play 1× together")
+    },
+    buildCuratedExample: buildCuratedMidiPlayDemoExercise,
+    guided: {
+      mode: "midi-play",
+      playPrompt: (ex) => { if (typeof playMidiPlayPrompt === "function") playMidiPlayPrompt(ex); },
+      listenTitle: () => tr("Erst den Ausgangston hören", "Hear the starting note first"),
+      listenText: () => tr(
+        "Hör dir kurz den Ausgangston an – gleich leuchten die gesuchten Tasten grün auf und du spielst sie selbst!",
+        "Listen briefly to the starting note — next the target keys light up green and you play them yourself!"
+      ),
+      actTitle: (ex, ms) => {
+        if (ms?.mode === "midi-chord") {
+          return tf("Akkord greifen ({n}/{tot})!", "Play the chord ({n}/{tot})!", { n: ms.doneMidis?.size || 0, tot: ms.total || 3 });
+        }
+        if (ms?.mode === "midi-scale") {
+          return tf("Tonleiter: Ton {n} von {tot}!", "Scale: note {n} of {tot}!", { n: (ms.stepIdx || 0) + 1, tot: ms.total || 8 });
+        }
+        return tr("Jetzt du – spiele den Zielton!", "Your turn — play the target note!");
+      },
+      actText: (lbl, ex, ms) => {
+        const connected = typeof isMidiConnected === "function" && isMidiConnected();
+        if (ms?.mode === "midi-chord") {
+          return connected
+            ? tr("Drücke die gesuchten Akkordtöne auf deinem MIDI-Keyboard!", "Play the target chord tones on your MIDI keyboard!")
+            : tr("Tippe alle grün leuchtenden Akkordtöne auf der Klaviatur an!", "Tap all glowing green chord keys on the keyboard!");
+        }
+        if (ms?.mode === "midi-scale") {
+          const nextMidi = ms.targetMidis?.[ms.stepIdx];
+          const noteNm = Number.isFinite(nextMidi) && typeof formatMidiNoteDisplay === "function" ? formatMidiNoteDisplay(nextMidi) : "";
+          return connected
+            ? tf("Spiele als Nächstes {note} auf deinem Keyboard.", "Play {note} next on your keyboard.", { note: noteNm })
+            : tf("Tippe unten auf die grün leuchtende Taste ({note}).", "Tap the glowing green key below ({note}).", { note: noteNm });
+        }
+        const tgt = ex?.midiTask?.targetLabel || lbl;
+        return connected
+          ? tf("Spiele {note} auf deinem MIDI-Keyboard!", "Play {note} on your MIDI keyboard!", { note: tgt })
+          : tf("Tippe unten auf die grün leuchtende Taste ({note})!", "Tap the glowing green key below ({note})!", { note: tgt });
+      },
+      playConfirmation: (ex) => {
+        if (!ex?.midiTask || !audioEngine?.isInitialized) return;
+        if (ex.type === "midi-chord" && Array.isArray(ex.midiTask.targetMidis)) {
+          audioEngine.playStep(ex.midiTask.targetMidis.map(m => midiToNote(m)), 1.0, null, "chord");
+        } else if (ex.type === "midi-interval" && Number.isFinite(ex.midiTask.targetMidi)) {
+          audioEngine.playStep([midiToNote(ex.midiTask.rootMidi), midiToNote(ex.midiTask.targetMidi)], 0.9, null, "chord");
+        }
+      },
+      doneTitle: () => tr("Sauber gespielt ✓", "Nicely played ✓"),
+      doneText: () => tr(
+        "Klasse! Gleich starten 2 Aufgaben mit kleinen Stützrädern.",
+        "Awesome! Next up are 2 tasks with gentle training wheels."
+      )
+    },
+    scaffold: {
+      anchorText: (ex) => {
+        const v = getMidiPlayDemoVariant(ex);
+        if (v === "chord" || v === "chord-inv") return tr("Alle Akkordtöne greifen (am Bildschirm einfach nacheinander antippen).", "Play all chord tones (on screen, tap them one by one).");
+        if (v === "scale") return tr("Starte auf dem Grundton und spiele Schritt für Schritt aufwärts.", "Start on the root and step upward one note at a time.");
+        return tr("Vom lila Startton aus in Pfeilrichtung zum Zielton!", "Move from the lilac root in the arrow’s direction to the target!");
+      },
+      tipText: (ex) => {
+        const task = ex?.midiTask;
+        if (!task) return tr("Tipp: Hör dir mit ▶ nochmal den Ausgangston an.", "Tip: Replay the starting note with ▶.");
+        if (ex.type === "midi-interval") {
+          const semis = Math.abs(Number(task.targetMidi) - Number(task.rootMidi));
+          const dir = Number(task.directionSign) < 0 ? tr("abwärts", "down") : tr("aufwärts", "up");
+          return tf("Tipp: Zähle {n} Halbtöne {dir} ab {root}.", "Tip: Count {n} semitones {dir} from {root}.", {
+            n: semis,
+            dir,
+            root: task.rootLabel || formatMidiNoteDisplay(task.rootMidi)
+          });
+        }
+        if (ex.type === "midi-chord") {
+          const bass = task.expectedBassName || formatMidiNoteDisplay(task.targetMidis?.[0]);
+          return tf("Tipp: Der tiefste Ton des Akkords ist {bass}.", "Tip: The lowest note of this chord is {bass}.", { bass });
+        }
+        if (ex.type === "midi-scale") {
+          const idx = Math.min(task.currentStep || 0, (task.scaleMidis?.length || 1) - 1);
+          const nextNm = task.scaleNoteNames?.[idx] || "";
+          return tf("Tipp: Der nächste Ton der Leiter ist {note}.", "Tip: The next note of the scale is {note}.", { note: nextNm });
+        }
+        return tr("Tipp: Nutze den „Lösung“-Knopf, wenn du den Klang vergleichen möchtest.", "Tip: Use the “Solution” button whenever you want to hear the reference.");
+      },
+      ahaText: () => tr("Stark gespielt! Aktiv am Instrument verankerst du Gehör und Griffbild gleichzeitig.", "Great playing! Active instrument practice locks ear and fingers together.")
+    }
+  };
+
+registerExerciseMode(["midi-interval", "midi-chord", "midi-scale"], {
+  tutorialGroup: "midi-play",
+  tutorialRecipe: MIDI_PLAY_TUTORIAL_RECIPE
+});

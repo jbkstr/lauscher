@@ -575,15 +575,16 @@ class AppState {
         : clefNames[this.settings.mode] || tr("Violinschlüssel", "Treble Clef");
       const prefix = includeCategory ? `${tr("Notation", "Notation")}: ${clefText}` : clefText;
       const keyMode = isSym ? "none" : normalizeNotationKeyMode(this.settings.notationKeyMode);
-      const keyTag = keyMode !== "none" ? ` • ${getLocalizedNotationKeyModeLabel(keyMode, true, this.settings.mode === "notation-melody-entry" && lvl === 5)}` : "";
-      const lvlText = this.settings.mode === "notation-melody-entry" ? melodyEntryLevelLabel(lvl)
-        : this.settings.mode === "notation-chord-build" ? chordEntryLevelLabel(lvl) : isStaffInterval ? getNotationIntervalLevelLabel(lvl) : isSym
+      const keyTag = keyMode !== "none" ? ` • ${getLocalizedExerciseNotationKeyLabel(this.settings.mode, lvl, keyMode, true)}` : "";
+      const modeLvlLabel = getExerciseModeLevelLabel(this.settings.mode, lvl);
+      const lvlText = modeLvlLabel
+        || (this.settings.mode === "notation-chord-build" ? chordEntryLevelLabel(lvl) : isStaffInterval ? getNotationIntervalLevelLabel(lvl) : isSym
         ? (typeof getNotationSymbolsLevelLabel === "function" ? getNotationSymbolsLevelLabel(lvl) : String(lvl))
         : this.settings.mode === "notation-chords"
           ? getNotationChordLevelTag(lvl)
           : (this.settings.mode === "notation-grand" && typeof getNotationGrandLevelTag === "function"
             ? getNotationGrandLevelTag(lvl)
-            : (lvlNames[lvl] || String(lvl)));
+            : (lvlNames[lvl] || String(lvl))));
       return `${prefix} • ${lvlWord} ${lvl} (${lvlText})${keyTag}`;
     }
     if (isChordQualityMode(this.settings.mode)) {

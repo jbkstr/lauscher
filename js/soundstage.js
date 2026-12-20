@@ -1313,11 +1313,145 @@ function handleSoundstageMultiSubmit(inputEvent = null) {
   }
 }
 
+
+// ---------- TUTORIAL-REZEPT (STEREOBILD) ----------
+
+function buildTutorialSoundstageSvg(activeKind = "overview") {
+  const lHi = activeKind === "left";
+  const cHi = activeKind === "center";
+  const rHi = activeKind === "right";
+  const anyHi = lHi || cHi || rHi;
+  const lblL = escapeHtml(tr("Links", "Left"));
+  const lblC = escapeHtml(tr("Mitte", "Center"));
+  const lblR = escapeHtml(tr("Rechts", "Right"));
+  return `
+    <svg class="ex-lens-svg" viewBox="0 0 264 118" role="img" aria-hidden="true" dir="ltr">
+      <path d="M30 96 A102 82 0 0 1 234 96" fill="none" stroke="var(--border-strong)" stroke-width="2.4" stroke-dasharray="5 4"/>
+      <line x1="132" y1="14" x2="132" y2="96" stroke="var(--border-soft)" stroke-width="1.5"/>
+      <g opacity="${anyHi && !lHi ? 0.28 : 1}">
+        <circle cx="52" cy="70" r="${lHi ? 14 : 11}" fill="var(--peach-strong)"/>
+        <text x="52" y="104" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblL}</text>
+      </g>
+      <g opacity="${anyHi && !cHi ? 0.28 : 1}">
+        <circle cx="132" cy="28" r="${cHi ? 14 : 11}" fill="var(--sage-strong)"/>
+        <text x="132" y="104" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblC}</text>
+      </g>
+      <g opacity="${anyHi && !rHi ? 0.28 : 1}">
+        <circle cx="212" cy="70" r="${rHi ? 14 : 11}" fill="var(--lilac-strong)"/>
+        <text x="212" y="104" text-anchor="middle" fill="var(--lilac-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblR}</text>
+      </g>
+    </svg>
+  `;
+}
+
+function buildCuratedSoundstageDemoExercise(baseEx) {
+  if (baseEx?.type === "prod-soundstage" && baseEx.arrangement) {
+    return { ...baseEx, isTutorialDemo: true, solved: false };
+  }
+  if (typeof generateProdSoundstageExercise === "function") generateProdSoundstageExercise();
+  return { ...state.currentExercise, isTutorialDemo: true, solved: false };
+}
+
+const SOUNDSTAGE_TUTORIAL_RECIPE = {
+    groupId: "soundstage",
+    title: () => tr("Stereobild verstehen", "Understanding Soundstage"),
+    lens: {
+      ideaTitle: () => tr("Wo steht das Instrument?", "Where does the instrument sit?"),
+      ideaText: (ex) => (ex?.level || 1) === 4
+        ? tr(
+            "Stell dir eine echte Band auf einer Halbkreis-Bühne vor. Mit Kopfhörern hörst du genau, ob ein Instrument links, in der Mitte oder rechts steht – hier ordnest du gleich 3 Instrumente zu.",
+            "Picture a real band on a semicircle stage. With headphones you hear whether an instrument sits left, center, or right — here you place 3 instruments."
+          )
+        : tr(
+            "Stell dir eine echte Band auf einer Halbkreis-Bühne vor. Mit Kopfhörern hörst du sofort, ob das gesuchte Instrument eher links, in der Mitte oder rechts steht.",
+            "Picture a real band on a semicircle stage. With headphones you immediately hear whether the target instrument sits left, center, or right."
+          ),
+      ideaMascotNote: () => tr(
+        "Am besten mit Kopfhörern üben – auf Handylautsprechern ist Stereo kaum hörbar!",
+        "Headphones make a huge difference — phone speakers barely show stereo width!"
+      ),
+      ideaSvg: () => buildTutorialSoundstageSvg("overview"),
+      contrastTitle: () => tr("Links · Mitte · Rechts spüren!", "Feel Left · Center · Right!"),
+      contrastHint: () => tr(
+        "Tippe alle drei Positionen an und prüfe, ob deine Kopfhörer richtig sitzen!",
+        "Tap all three positions and check that your headphones sit the right way!"
+      ),
+      contrastDoneHint: () => tr(
+        "Super! Genau so verteilen sich auch die Instrumente im echten Band-Mix.",
+        "Great! That’s exactly how the instruments spread across the real band mix."
+      ),
+      contrastSvg: (activeId) => buildTutorialSoundstageSvg(activeId || "overview"),
+      contrastOptions: () => [
+        { id: "left", tone: "peach", title: tr("Links (L)", "Left (L)"), sub: tr("linkes Ohr", "left ear"), play: () => playTutorialPannedPing(-0.92) },
+        { id: "right", tone: "lilac", title: tr("Rechts (R)", "Right (R)"), sub: tr("rechtes Ohr", "right ear"), play: () => playTutorialPannedPing(0.92) },
+        { id: "center", tone: "sage", title: tr("Mitte (C)", "Center (C)"), sub: tr("genau zwischen beiden Ohren", "right between both ears"), play: () => playTutorialPannedPing(0) }
+      ],
+      trickTitle: () => tr("Dein Stereo-Trick", "Your stereo trick"),
+      tricks: () => [
+        tr("Augen kurz schließen: Zeige gedanklich mit dem Finger dorthin, woher das Instrument kommt.", "Close your eyes briefly: mentally point to where the instrument comes from."),
+        tr("Klangfarbe isolieren: Blende die übrige Band aus und folge nur dem gesuchten Instrument.", "Isolate the timbre: tune out the rest of the band and follow only the target instrument.")
+      ],
+      startCta: () => tr("▶ 1× gemeinsam orten", "▶ Locate 1× together")
+    },
+    buildCuratedExample: buildCuratedSoundstageDemoExercise,
+    guided: {
+      mode: "soundstage",
+      playPrompt: (ex) => {
+        if (ex?.arrangement && audioEngine?.isInitialized) {
+          audioEngine.playSoundstageMix(ex.arrangement, { soloTrackId: null, focusTrackId: null });
+        }
+      },
+      extraListenAction: {
+        label: () => tr("Solo hören", "Hear solo"),
+        onClick: (ex) => {
+          if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
+          if (ex?.arrangement && audioEngine?.isInitialized) {
+            audioEngine.playSoundstageMix(ex.arrangement, { soloTrackId: ex.targetInstrumentId, focusTrackId: null });
+          }
+        }
+      },
+      listenTitle: () => tr("Erst den Band-Mix hören", "Listen to the band mix first"),
+      listenText: (ex) => {
+        const inst = typeof getSoundstageInstrumentLabel === "function" ? getSoundstageInstrumentLabel(ex?.targetInstrumentId) : "";
+        return (ex?.level || 1) === 4
+          ? tr("Hör in den ganzen Mix hinein und achte auf die Positionen der 3 gesuchten Instrumente.", "Listen across the whole mix and spot where the 3 target instruments sit.")
+          : tf("Achte im Mix auf „{inst}“ – probier gern auch „Solo hören“!", "Focus on “{inst}” in the mix — try “Hear solo” too!", { inst });
+      },
+      actTitle: () => tr("Jetzt du – bestätige die Position!", "Your turn — confirm the position!"),
+      actText: (lbl, ex) => (ex?.level || 1) >= 3
+        ? tf("Die Position ist bei {lbl} eingestellt – tippe unten auf den grün leuchtenden Knopf!", "Position is set to {lbl} — tap the glowing green button below!", { lbl })
+        : tf("Das Instrument sitzt bei {lbl} – tippe unten selbst auf die grün leuchtende Zone!", "The instrument sits at {lbl} — tap the glowing green zone below yourself!", { lbl }),
+      doneTitle: () => tr("Sauber geortet ✓", "Located cleanly ✓"),
+      doneText: () => tr("Hör es noch einmal solo! Gleich starten 2 Aufgaben mit kleinen Stützrädern.", "Hear it solo once more! Next up are 2 tasks with gentle training wheels."),
+      playConfirmation: (ex) => {
+        if (ex?.arrangement && audioEngine?.isInitialized) {
+          audioEngine.playSoundstageMix(ex.arrangement, {
+            soloTrackId: (ex.level || 1) === 4 ? null : ex.targetInstrumentId,
+            focusTrackId: null
+          });
+        }
+      }
+    },
+    scaffold: {
+      anchorText: () => tr("Fokussiere dich nur auf das gesuchte Instrument – links, Mitte oder rechts?", "Focus only on the target instrument — left, center, or right?"),
+      tipText: (ex) => {
+        const pct = Number(ex?.targetItem?.pct || 0);
+        if (Math.abs(pct) <= 12) return tr("Tipp: Das Instrument steht sehr mittig im Stereobild.", "Tip: The instrument sits very close to the center.");
+        return pct < 0
+          ? tr("Tipp: Achte auf dein linkes Ohr – das Instrument liegt links der Mitte.", "Tip: Focus on your left ear — the instrument sits left of center.")
+          : tr("Tipp: Achte auf dein rechtes Ohr – das Instrument liegt rechts der Mitte.", "Tip: Focus on your right ear — the instrument sits right of center.");
+      },
+      ahaText: () => tr("Stark geortet! Mit dem Solo-Vergleich schärfst du dein Panorama-Gehör enorm.", "Great placement! Comparing with solo sharpens your stereo ear fast.")
+    }
+  };
+
 registerExerciseMode("prod-soundstage", {
   generate: () => generateProdSoundstageExercise(),
   play: ({ ex, currentId, listenOnlyCycleToken }) => playSoundstageExercise(ex, currentId, listenOnlyCycleToken),
   referenceButtonLabel: () => tr("L / R Test", "L / R Check"),
   tutorialGroup: "soundstage",
+  tutorialRecipe: SOUNDSTAGE_TUTORIAL_RECIPE,
   refreshLabels(ex) {
     ex.keyName = getSoundstageStyleLabel(ex.styleId);
     if (ex.targetItem) {

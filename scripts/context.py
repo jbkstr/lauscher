@@ -38,14 +38,245 @@ def compact(line, pos=0, width=110):
 
 
 def show(rows, args):
-    count = 0
-    for count, row in enumerate(rows, 1):
-        if args.full or count <= args.limit:
-            print(row)
+    items = list(rows)
+    count = len(items)
     if not count:
         print("Keine Treffer.")
-    elif not args.full and count > args.limit:
-        print(f"… {count - args.limit} weitere Zeilen (--limit N oder --full)")
+        return
+    # Beim Standardlimit nicht wegen 1–2 Restzeilen abschneiden (vermeidet --full-Zweitaufrufe).
+    grace = 0 if getattr(args, "explicit_limit", False) else 2
+    limit = count if args.full or count <= args.limit + grace else args.limit
+    for row in items[:limit]:
+        print(row)
+    if count > limit:
+        print(f"… {count - limit} weitere Zeilen (--limit N oder --full)")
+
+
+RULES_INLINE_BUDGET = 3200
+TOPIC_FILE_BUDGET = 4500
+TOPIC_ALIASES = {
+    "exercise-layout": "ui-exercise",
+    "profile-storage": "data-storage",
+    "storage": "data-storage",
+    "checks": "testing#pruefungen-je-aenderung",
+    "smoke": "testing#browser-smoke-tests",
+    "browser-smoke": "testing#browser-smoke-tests",
+    "text-smoke": "ui-testing",
+    "themes": "ui-themes#themes",
+    "bonus-themes": "ui-themes#themes",
+    "fonts": "ui-themes#schriften",
+    "touch": "ui-design#gemeinsame-regeln",
+    "a11y": "ui-design#gemeinsame-regeln",
+    "registry": "exercise-modes#exercise-mode-registry",
+    "homework": "exercise-modes#hausaufgaben-links",
+    "explorer": "exercise-modes#entdecker-modus",
+    "daily-round": "learning-paths#tagesrunde",
+}
+_UMLAUTS = str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss", "Ä": "ae", "Ö": "oe", "Ü": "ue"})
+
+
+def slugify(text):
+    clean = re.sub(r"`[^`]*`|\([^)]*\)|\[([^\]]+)\]\([^)]*\)", lambda m: m.group(1) or "", text)
+    clean = clean.translate(_UMLAUTS).lower()
+    return re.sub(r"[^a-z0-9]+", "-", clean).strip("-")
+
+
+def format_size(chars):
+    return f"{chars / 1000:.1f}k" if chars >= 1000 else f"{chars}c"
+
+
+def rule_glob_match(path, pattern):
+    parts = pattern.split("**")
+    rx = ".*".join("[^/]*".join(re.escape(seg) for seg in part.split("*")) for part in parts)
+    return re.match("^" + rx + "$", path) is not None
+
+
+def load_rules():
+    rules_dir = ROOT / ".claude" / "rules"
+    if not rules_dir.is_dir():
+        return []
+    result = []
+    for file in sorted(rules_dir.glob("*.md")):
+        raw = file.read_text(encoding="utf-8")
+        paths, body = [], raw
+        fm = re.match(r"^---\r?\n(.*?)\r?\n---\r?\n?", raw, re.S)
+        if fm:
+            body = raw[fm.end():]
+            for line in fm.group(1).splitlines():
+                m = re.match(r"^\s*-\s*[\"']?(.+?)[\"']?\s*$", line)
+                if m:
+                    paths.append(m.group(1))
+        body = body.strip()
+        sections = []
+        matches = list(re.finditer(r"^##\s+(.+?)\s*$", body, re.M))
+        for idx, m in enumerate(matches):
+            start = m.start()
+            end = matches[idx + 1].start() if idx + 1 < len(matches) else len(body)
+            title = m.group(1).strip()
+            sec_text = body[start:end].strip()
+            sections.append({"slug": slugify(title), "title": title, "text": sec_text})
+        result.append({
+            "stem": file.stem,
+            "file": file.name,
+            "paths": paths,
+            "body": body,
+            "sections": sections,
+        })
+    return result
+
+
+def matching_rules(paths, rules=None):
+    rules = load_rules() if rules is None else rules
+    norm = [p.lstrip("./") for p in paths]
+    return [r for r in rules if any(rule_glob_match(p, pat) for p in norm for pat in r["paths"])]
+
+
+def rule_hints(paths):
+    if not paths:
+        return
+    hits = matching_rules(paths)
+    if hits:
+        print("Regeln: " + ", ".join(r["stem"] for r in hits) + " (--topic NAME…)")
+
+
+def format_rule_index_line(rule):
+    head = f"{rule['stem']} ({format_size(len(rule['body']))})"
+    if not rule["sections"]:
+        return head
+    secs = ", ".join(f"{rule['stem']}#{s['slug']} ({format_size(len(s['text']))})" for s in rule["sections"])
+    return f"{head}: {secs}"
+
+
+def show_rules_for_paths(paths, args):
+    rules = load_rules()
+    hits = matching_rules(paths, rules)
+    if not hits:
+        print("Keine direkt zugeordneten Regeln.")
+        if any(p.lstrip("./") in ("app.js", "js/navigation.js") for p in paths):
+            print("Hinweis: Bereichsübergreifende Themen per --topic prüfen (ui-design, audio, native-apps, data-storage, pwa-deploy).")
+        return
+    total = sum(len(r["body"]) for r in hits)
+    if args.full or total <= RULES_INLINE_BUDGET:
+        for i, rule in enumerate(hits):
+            if i:
+                print()
+            print(f"[{rule['file']}]")
+            print(rule["body"])
+    else:
+        for rule in hits:
+            print(format_rule_index_line(rule))
+        print("Abruf: python3 scripts/context.py --topic <name> … (oder --rules … --full)")
+
+
+def resolve_topic(query, rules):
+    raw = query.strip()
+    norm = raw.translate(_UMLAUTS).lower().removesuffix(".md")
+    if norm in TOPIC_ALIASES:
+        norm = TOPIC_ALIASES[norm]
+    if "#" in norm:
+        f_part, s_part = norm.split("#", 1)
+        f_part = f_part.removesuffix(".md")
+        f_hits = [r for r in rules if r["stem"].lower() == f_part]
+        if not f_hits:
+            f_hits = [r for r in rules if r["stem"].lower().startswith(f_part) or f_part in r["stem"].lower()]
+        matches = []
+        for r in f_hits:
+            exact = [s for s in r["sections"] if s["slug"] == s_part]
+            if exact:
+                matches.extend((r, s) for s in exact)
+                continue
+            pref = [s for s in r["sections"] if s["slug"].startswith(s_part)]
+            if pref:
+                matches.extend((r, s) for s in pref)
+                continue
+            sub = [s for s in r["sections"] if s_part in s["slug"] or s_part in slugify(s["title"])]
+            matches.extend((r, s) for s in sub)
+        return matches
+
+    exact_file = [r for r in rules if r["stem"].lower() == norm]
+    if exact_file:
+        return [(exact_file[0], None)]
+    exact_sec = [(r, s) for r in rules for s in r["sections"] if s["slug"] == norm]
+    if exact_sec:
+        return exact_sec
+    pref = [(r, None) for r in rules if r["stem"].lower().startswith(norm)]
+    pref += [(r, s) for r in rules for s in r["sections"] if s["slug"].startswith(norm)]
+    if pref:
+        return pref
+    sub = [(r, None) for r in rules if norm in r["stem"].lower()]
+    sub += [(r, s) for r in rules for s in r["sections"] if norm in s["slug"]]
+    return sub
+
+
+def show_topics(names, full=False):
+    rules = load_rules()
+    if not names:
+        for rule in rules:
+            print(format_rule_index_line(rule))
+        return
+    emitted = set()
+    first = True
+    for query in names:
+        matches = resolve_topic(query, rules)
+        if not matches:
+            print(f'Kein Thema für "{query}". Übersicht: --topics')
+            first = False
+            continue
+        if len(matches) > 1:
+            labels = [f"{r['stem']}#{s['slug']}" if s else r["stem"] for r, s in matches]
+            print(f'Mehrdeutig für "{query}": ' + ", ".join(labels))
+            first = False
+            continue
+        rule, sec = matches[0]
+        key = (rule["stem"], sec["slug"] if sec else None)
+        if key in emitted:
+            continue
+        emitted.add(key)
+        if not first:
+            print()
+        first = False
+        if sec:
+            print(f"[{rule['file']} · ## {sec['title']}]")
+            print(sec["text"])
+        elif not full and rule["sections"] and len(rule["body"]) > TOPIC_FILE_BUDGET:
+            print(format_rule_index_line(rule))
+            print(f"Abschnitt mit --topic {rule['stem']}#<slug> oder --full abrufen.")
+        else:
+            print(f"[{rule['file']}]")
+            print(rule["body"])
+
+
+def list_registry_modes():
+    catalogs = ROOT / "js" / "catalogs.js"
+    if not catalogs.is_file():
+        return []
+    text = catalogs.read_text(encoding="utf-8", errors="replace")
+    start = text.find("const EXERCISE_MODE_REGISTRY")
+    if start < 0:
+        return []
+    end = text.find("});", start)
+    block = text[start:end if end > start else start + 25000]
+    return re.findall(r'^\s*"([a-z0-9-]+)"\s*:\s*Object\.freeze\(\{\s*\n?\s*label:\s*"([^"]*)"', block, re.M)
+
+
+def suggest_modes(term):
+    entries = list_registry_modes()
+    norm_term = term.translate(_UMLAUTS).lower()
+    tokens = [t for t in re.split(r"[-_\s•]+", norm_term) if len(t) >= 2]
+    if not tokens:
+        return []
+    scored = []
+    for mid, label in entries:
+        hay = (mid + " " + label.translate(_UMLAUTS).lower()).replace("-", " ")
+        compact_hay = re.sub(r"[^a-z0-9]+", "", hay)
+        compact_term = re.sub(r"[^a-z0-9]+", "", norm_term)
+        score = sum(1 for tok in tokens if tok in hay)
+        if compact_term and compact_term in compact_hay:
+            score += 3
+        if score:
+            scored.append((-score, len(mid), mid, label))
+    scored.sort()
+    return [f"{mid} ({label})" if label else mid for _, _, mid, label in scored[:6]]
 
 
 def suites(paths, args):
@@ -84,6 +315,7 @@ def changes(args):
     if args.changed:
         show(files + ["Neu (unversioniert): " + path for path in added], args)
         suites(files + added, args)
+        rule_hints(files + added)
     else:
         if files:
             patch = git(*diff, "--", *[":(literal)" + p for p in files])
@@ -117,6 +349,7 @@ def outline(path, args):
     if entries:
         show((f"{n} {name}" for n, name in entries), args)
     suites([path], args)
+    rule_hints([path])
 
 
 def lookup(paths, args):
@@ -127,9 +360,14 @@ def lookup(paths, args):
         pattern = rf"""(?P<quote>['"`]){re.escape(term)}(?P=quote)"""
     elif args.selector:
         pattern = re.escape(term) + r"(?![\w-])"
+    elif args.regex:
+        pattern = term
     else:
         pattern = re.escape(term)
-    rx = re.compile(pattern)
+    try:
+        rx = re.compile(pattern)
+    except re.error as err:
+        sys.exit(f"Ungültiges Regex-Muster: {err}")
     definitions, references = [], {}
     # Erst App-Quellen, dann Tests, Dokumentation und Sprachdaten.
     def priority(path):
@@ -150,7 +388,7 @@ def lookup(paths, args):
             if b"\0" in head:
                 continue
             data = head + stream.read()
-        if term.encode() not in data:
+        if not args.regex and term.encode() not in data:
             continue
         for n, line in enumerate(data.decode(errors="replace").splitlines(), 1):
             match = rx.search(line)
@@ -183,11 +421,18 @@ def lookup(paths, args):
                 + (f" (+{len(hits) - 16} weitere)" if len(hits) > 16 else "")
                 for p, hits in references.items())
     show(rows, args)
+    if args.search and not args.regex and not references and ("|" in term or ".*" in term):
+        print("Hinweis: --search sucht wörtlich (kein Regex). Für Muster/Alternativen --regex ergänzen.")
+    if args.mode and not references:
+        similar = suggest_modes(term)
+        if similar:
+            print("Ähnliche Modi: " + ", ".join(similar))
     if args.symbol or args.mode or args.selector:
         focus = [p for p, _, _ in definitions]
         if args.mode and f"js/{term}.js" in references:
             focus = [f"js/{term}.js"]
         suites(focus or list(references), args)
+        rule_hints(focus or list(references))
 
 
 def main():
@@ -203,27 +448,50 @@ def main():
         choices.add_argument("--" + name, help=help_text)
     choices.add_argument("--changed", action="store_true", help="Änderungen und Tests seit HEAD")
     choices.add_argument("--diff", action="store_true", help="Quelldiff seit HEAD, neue Dateien separat")
+    choices.add_argument("--rules", nargs="+", metavar="PFAD", help="Passende Regeln zu Projektpfaden abrufen")
+    choices.add_argument("--topic", nargs="+", metavar="NAME", help="Regeldatei oder Abschnitt abrufen (z. B. ui-themes#themes)")
+    choices.add_argument("--topics", action="store_true", help="Übersicht aller Regelthemen und Abschnitte")
     parser.add_argument("--commit", help="Für --changed/--diff: Commit gegen ersten Elterncommit")
     parser.add_argument("--include-generated", action="store_true", help="Erzeugte Dateien einbeziehen")
     parser.add_argument("--path", action="append", help="Suche auf Datei oder Verzeichnis begrenzen (wiederholbar)")
+    parser.add_argument("--regex", action="store_true", help="Für --search: Suchbegriff als regulären Ausdruck auswerten")
     parser.add_argument("--limit", type=int, help="Zeilen je Block (Text 8, CSS 12, sonst 24)")
     parser.add_argument("--full", action="store_true", help="Keine Zeilen- oder Längenbegrenzung")
     args = parser.parse_args()
+    args.explicit_limit = args.limit is not None
     if args.limit is None:
         args.limit = 8 if args.search else 12 if args.selector else 24
-    if args.path and (args.file or args.changed or args.diff):
+    if args.path and (args.file or args.changed or args.diff or args.rules or args.topic or args.topics):
         parser.error("--path nur bei Suchabfragen verwenden")
-    if args.limit < 1 or "" in vars(args).values():
+    if args.regex and not args.search:
+        parser.error("--regex erfordert --search")
+    if args.limit < 1 or "" in vars(args).values() or any(not v.strip() for v in (args.rules or args.topic or [])):
         parser.error("Positive Grenze und nicht leere Suchbegriffe erforderlich.")
+    if args.commit and not (args.diff or args.changed):
+        parser.error("--commit erfordert --diff oder --changed")
+    if args.rules:
+        show_rules_for_paths(args.rules, args)
+        return
+    if args.topic:
+        show_topics(args.topic, full=args.full)
+        return
+    if args.topics:
+        show_topics([])
+        return
+    if args.mode == "list":
+        for mid, label in list_registry_modes():
+            print(f"{mid}: {label}")
+        return
     if args.diff or args.changed:
         changes(args)
         return
-    if args.commit:
-        parser.error("--commit erfordert --diff oder --changed")
     paths = selected(names("ls-files", "-z", "--cached", "--others", "--exclude-standard"), args)
     if args.path:
         prefixes = [prefix.rstrip("/") for prefix in args.path]
         paths = [p for p in paths if any(p == prefix or p.startswith(prefix + "/") for prefix in prefixes)]
+        if not paths:
+            print("Hinweis: Kein Pfad im Arbeitsbaum unter: " + ", ".join(args.path))
+            return
     paths = [p for p in paths if not (ROOT / p).is_symlink() and (ROOT / p).is_file()]
     if args.file:
         if args.file not in paths:

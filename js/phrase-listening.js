@@ -231,6 +231,7 @@ function playPhraseSequence({ ex, currentId, listenOnlyCycleToken }) {
 registerExerciseMode(["phrase-errors", "phrase-features"], {
   generate: ({ mode }) => generatePhraseListening(mode),
   play: ctx => playPhraseSequence(ctx),
+  levelLabel: (level, mode) => phraseLevelLabel(mode, level),
   focusScope: mode => ({
     mode,
     setting: getExerciseModeLevelSettingKey(mode),

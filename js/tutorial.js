@@ -136,8 +136,6 @@ function getTutorialGroupId(ex = state?.currentExercise) {
   if (type === "prod-tone" || type === "prod-eq-noise") return "production";
   if (type.startsWith("modes-")) return "modes";
   if (type === "interval-chords" || type === "chord-inversions" || type === "chord-type-inversion" || isChordArpeggioMode(type)) return "chord";
-  if (type === "sing-interval" || type === "sing-degree") return "sing-match";
-  if (type === "midi-interval" || type === "midi-chord" || type === "midi-scale") return "midi-play";
   if (type.startsWith("interval-")) return "interval";
   return null;
 }

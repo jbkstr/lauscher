@@ -176,6 +176,38 @@ module.exports = t => {
     assert.equal(sb.getPracticeNodeKeyFromSettings(), mode + ":1:easy");
   });
 
+  t.test("Melodielücken: Moll-Tonart auf Stufe 5 wird zentral in Status, Profil, Hausaufgaben und Lernpfaden genutzt", ctx => {
+    const st = ctx.resetAppState();
+    assert.equal(sb.doesExerciseModeUseMinorKey(mode, 1), false);
+    assert.equal(sb.doesExerciseModeUseMinorKey(mode, 5), true);
+    assert.equal(sb.doesExerciseModeUseMinorKey("notation-treble", 5), false);
+    assert.equal(sb.getExerciseModeLevelLabel(mode, 5), sb.melodyEntryLevelLabel(5));
+
+    st.setNotationLevel(mode, 5, "G");
+    const status5 = st.getModeSummaryText(true);
+    assert.ok(status5.includes("e-Moll (1♯)"), `Status Stufe 5 erwartet e-Moll: ${status5}`);
+    assert.ok(status5.includes("Harmonisch Moll"), `Status Stufe 5 erwartet Stufenlabel: ${status5}`);
+
+    st.setNotationLevel(mode, 1, "G");
+    const status1 = st.getModeSummaryText(true);
+    assert.ok(status1.includes("G-Dur (1♯)"), `Status Stufe 1 erwartet G-Dur: ${status1}`);
+
+    const mix5 = sb.formatMixSubtitle({ mode, level: 5, notationKeyMode: "G" });
+    const mix1 = sb.formatMixSubtitle({ mode, level: 1, notationKeyMode: "G" });
+    assert.ok(mix5.includes("e-Moll (1♯)"), `Profil Stufe 5 erwartet e-Moll: ${mix5}`);
+    assert.ok(mix1.includes("G-Dur (1♯)"), `Profil Stufe 1 erwartet G-Dur: ${mix1}`);
+
+    const hw5 = sb.formatHomeworkSummaryChips({ mode, level: 5, notationKeyMode: "G" }).join(" | ");
+    const hw1 = sb.formatHomeworkSummaryChips({ mode, level: 1, notationKeyMode: "G" }).join(" | ");
+    assert.ok(hw5.includes("e-Moll (1♯)"), `Hausaufgabe Stufe 5 erwartet e-Moll: ${hw5}`);
+    assert.ok(hw1.includes("G-Dur (1♯)"), `Hausaufgabe Stufe 1 erwartet G-Dur: ${hw1}`);
+
+    const lp5 = sb.getLearningPathStepOptionLabel({ kind: "practice", mode, level: 5, options: { notationKeyMode: "G" } });
+    const lp1 = sb.getLearningPathStepOptionLabel({ kind: "practice", mode, level: 1, options: { notationKeyMode: "G" } });
+    assert.equal(lp5, "e-Moll (1♯)");
+    assert.equal(lp1, "G-Dur (1♯)");
+  });
+
   t.test("Melodielücken: Hörvorlage, Auto-Weiter und Stopp bei Tonartwechsel oder Hintergrund", async ctx => {
     const st = setup(ctx, 4, "easy");
     const clock = ctx.useFakeTimers();

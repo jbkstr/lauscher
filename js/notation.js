@@ -200,6 +200,11 @@ function getLocalizedNotationKeyModeLabel(keyMode = "none", compact = false, min
   return `${minor ? notationKeyLabel(mode, true) : getLocalizedNotationKeySigName(mode)} (${getLocalizedNotationKeySigBadge(mode, false)})`;
 }
 
+function getLocalizedExerciseNotationKeyLabel(mode, level, keyMode = "none", compact = false) {
+  const minor = typeof doesExerciseModeUseMinorKey === "function" && doesExerciseModeUseMinorKey(mode, level);
+  return getLocalizedNotationKeyModeLabel(keyMode, compact, minor);
+}
+
 function getNotationMaxLevel(mode) {
   return Math.max(...(getExerciseModeSpec(mode)?.levels || [4]));
 }

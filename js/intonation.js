@@ -344,6 +344,193 @@ function playIntonationComparisonSide(ex, chosenKey, side) {
   playIntonationCueForExercise(ex, cents, { targetDelaySec: 0.6, targetDurSec: 1.7 });
 }
 
+
+// ---------- TUTORIAL-REZEPT (INTONATION) ----------
+
+function buildTutorialWaveSvg(activeKind = "overview") {
+  const cleanHi = activeKind === "clean";
+  const detunedHi = activeKind === "detuned";
+  const isOverview = !cleanHi && !detunedHi;
+  const lblClean = escapeHtml(tr("Sauber · ruhig", "In tune · smooth"));
+  const lblWobble = escapeHtml(tr("Verstimmt · Wabern", "Out of tune · beating"));
+
+  const smoothPath = "M18 32 Q42 12 66 32 T114 32 T162 32 T210 32 T246 32";
+  const wobblePath = "M18 76 Q30 62 42 76 T66 76 Q78 72 90 76 T114 76 Q126 56 138 76 T162 76 Q174 71 186 76 T210 76 Q222 60 234 76 T246 76";
+
+  if (cleanHi) {
+    return `
+      <svg class="ex-lens-svg" viewBox="0 0 264 96" role="img" aria-hidden="true" dir="ltr">
+        <line x1="16" y1="46" x2="248" y2="46" stroke="var(--border-soft)" stroke-width="1.5"/>
+        <path d="M18 46 Q42 22 66 46 T114 46 T162 46 T210 46 T246 46" fill="none" stroke="var(--sage-strong)" stroke-width="3.2" stroke-linecap="round"/>
+        <text x="132" y="84" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">${lblClean}</text>
+      </svg>
+    `;
+  }
+  if (detunedHi) {
+    return `
+      <svg class="ex-lens-svg" viewBox="0 0 264 96" role="img" aria-hidden="true" dir="ltr">
+        <line x1="16" y1="46" x2="248" y2="46" stroke="var(--border-soft)" stroke-width="1.5"/>
+        <path d="M18 46 Q30 28 42 46 T66 46 Q78 41 90 46 T114 46 Q126 20 138 46 T162 46 Q174 40 186 46 T210 46 Q222 25 234 46 T246 46" fill="none" stroke="var(--peach-strong)" stroke-width="3.2" stroke-linecap="round"/>
+        <text x="132" y="84" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="11" font-weight="700">${lblWobble}</text>
+      </svg>
+    `;
+  }
+
+  return `
+    <svg class="ex-lens-svg" viewBox="0 0 264 106" role="img" aria-hidden="true" dir="ltr">
+      <path d="${smoothPath}" fill="none" stroke="var(--sage-strong)" stroke-width="2.8" stroke-linecap="round"/>
+      <text x="132" y="51" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblClean}</text>
+      <path d="${wobblePath}" fill="none" stroke="var(--peach-strong)" stroke-width="2.8" stroke-linecap="round"/>
+      <text x="132" y="99" text-anchor="middle" fill="var(--peach-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${lblWobble}</text>
+    </svg>
+  `;
+}
+
+function buildCuratedIntonationDemoExercise(baseEx) {
+  const lvl = clampIntonationLevel(baseEx?.level || state?.settings?.intonationDifficulty || 1);
+  const rootMidi = 48; // C3 Bordun
+  const intervalKey = lvl >= 2 ? "P5" : "P8";
+  const cents = -32; // deutlich zu tief, damit das „Wabern“ sofort hörbar ist
+  const freqs = buildIntonationFrequencies(rootMidi, "drone", "major", intervalKey, cents);
+  const ex = {
+    type: "intonation",
+    isTutorialDemo: true,
+    level: lvl,
+    refKind: "drone",
+    tonality: "major",
+    rootPc: 0,
+    rootMidi,
+    intervalKey,
+    cents,
+    compareMagnitude: 32,
+    refFreqs: freqs.refFreqs,
+    targetHz: freqs.targetHz,
+    inTuneHz: freqs.inTuneHz,
+    targetIndex: 1,
+    choices: INTONATION_CHOICES,
+    reviewScope: "intonation",
+    reviewKey: "flat",
+    targetItem: { ...getIntonationChoiceItem("flat") },
+    bars: [{ key: "ref" }, { key: "flat" }]
+  };
+  refreshIntonationExerciseLabels(ex);
+  return ex;
+}
+
+function getIntonationScaffoldTip(ex) {
+  const key = ex?.targetItem?.key;
+  if (key === "in") return tr("Tipp: Hör genau hin – kein Wabern, der Ton verschmilzt ruhig.", "Tip: Listen closely — no beating, the note blends smoothly.");
+  if (key === "flat") return tr("Tipp: Erst „Sauber“ hören, dann die Aufgabe – der Ton hängt leicht darunter.", "Tip: Listen to “In tune” first, then the task — the note sits slightly below.");
+  return tr("Tipp: Erst „Sauber“ hören, dann die Aufgabe – der Ton zieht leicht nach oben.", "Tip: Listen to “In tune” first, then the task — the note pulls slightly above.");
+}
+
+function getIntonationScaffoldAha(ex) {
+  const key = ex?.targetItem?.key;
+  if (key === "in") return tr("Ganz ruhig ohne Wabern – genau so klingt reine Stimmung!", "Completely smooth with no beating — that is pure intonation!");
+  if (key === "flat") return tr("Zu tief erkannt! Das leichte Wabern verrät die Verstimmung sofort.", "Spotted too low! The gentle beating reveals the detuning right away.");
+  return tr("Zu hoch erkannt! Sobald es ruhig wird, passt die Stimmung.", "Spotted too high! As soon as it settles smoothly, it is in tune.");
+}
+
+const INTONATION_TUTORIAL_RECIPE = {
+    groupId: "intonation",
+    title: () => tr("Intonation verstehen", "Understanding Intonation"),
+    lens: {
+      ideaTitle: () => tr("Sauber oder „Wabern“?", "Smooth or “wobbling”?"),
+      ideaText: () => tr(
+        "Wenn zwei Töne perfekt zusammenpassen, klingt es ruhig und glatt. Ist ein Ton verstimmt, hörst du ein leichtes „Wabern“ (Schwebung).",
+        "When two notes fit perfectly, the sound feels calm and smooth. If one is out of tune, you hear a gentle “wobble” (beating)."
+      ),
+      ideaMascotNote: () => tr(
+        "Verlass dich auf dieses ruhige oder unruhige Gefühl – man hört es sofort!",
+        "Trust that calm vs. restless feeling — you can hear it right away!"
+      ),
+      ideaSvg: () => buildTutorialWaveSvg("overview"),
+      contrastTitle: () => tr("Sauber vs. Schwebung hören", "Hear In Tune vs. Beating"),
+      contrastHint: () => tr(
+        "Tippe beide an – hörst du das ruhige Verschmelzen vs. das Wabern?",
+        "Tap both — can you hear the smooth blend versus the wobble?"
+      ),
+      contrastDoneHint: () => tr(
+        "Genau dieses Wabern ist dein Kompass für jede Intonations-Aufgabe!",
+        "That exact wobble is your compass for every intonation task!"
+      ),
+      contrastSvg: (activeId) => buildTutorialWaveSvg(activeId || "overview"),
+      contrastOptions: () => [
+        {
+          id: "clean",
+          tone: "sage",
+          title: tr("Sauber (0 ct)", "In tune (0 ct)"),
+          sub: tr("ruhig · glatte Welle", "calm · smooth wave"),
+          play: () => {
+            if (!audioEngine?.isInitialized || typeof buildIntonationFrequencies !== "function") return;
+            const f = buildIntonationFrequencies(48, "drone", "major", "P5", 0);
+            audioEngine.playIntonationCue({ refFreqs: f.refFreqs, targetHz: f.targetHz, refDurSec: 2.0, targetDelaySec: 0.35, targetDurSec: 1.5 });
+          }
+        },
+        {
+          id: "detuned",
+          tone: "peach",
+          title: tr("Verstimmt (−32 ct)", "Out of tune (−32 ct)"),
+          sub: tr("unruhig · Wabern", "restless · beating"),
+          play: () => {
+            if (!audioEngine?.isInitialized || typeof buildIntonationFrequencies !== "function") return;
+            const f = buildIntonationFrequencies(48, "drone", "major", "P5", -32);
+            audioEngine.playIntonationCue({ refFreqs: f.refFreqs, targetHz: f.targetHz, refDurSec: 2.0, targetDelaySec: 0.35, targetDurSec: 1.5 });
+          }
+        }
+      ],
+      trickTitle: () => tr("Dein Intonations-Trick", "Your intonation trick"),
+      tricks: () => [
+        tr("Erst prüfen: Ist der Klang ruhig (sauber) oder wabernd?", "Check first: is the sound smooth (in tune) or wobbling?"),
+        tr("Wenn es wabert: Hängt der Ton nach unten (zu tief) oder zieht er hoch?", "If it wobbles: does the pitch sag low (flat) or pull high (sharp)?")
+      ],
+      startCta: () => tr("▶ 1× gemeinsam üben", "▶ Practice 1× together")
+    },
+    buildCuratedExample: buildCuratedIntonationDemoExercise,
+    guided: {
+      mode: "tiles",
+      listenTitle: () => tr("Erst gemeinsam hören", "Listen together first"),
+      listenText: () => tr(
+        "Hör den Zielton über dem Bordun – spürst du das Wabern? Vergleiche gern mit „Sauber“!",
+        "Hear the target note over the drone — feel the wobble? Compare with “In tune” too!"
+      ),
+      extraListenAction: {
+        label: () => tr("Sauber vergleichen", "Hear in tune"),
+        onClick: (ex) => {
+          if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          if (typeof stopPlayback === "function") stopPlayback({ preserveStage: true });
+          if (typeof playIntonationCueForExercise === "function") {
+            playIntonationCueForExercise(ex, 0, { targetDelaySec: 0.35, targetDurSec: 1.45 });
+          }
+        }
+      },
+      actTitle: () => tr("Jetzt du – tippe die Lösung!", "Your turn — tap the answer!"),
+      actText: () => tr(
+        "Der Ton hängt deutlich darunter: Tippe unten selbst auf „Zu tief“!",
+        "The pitch sits noticeably below: tap “Too low” below yourself!"
+      ),
+      doneTitle: () => tr("Zu tief erkannt ✓", "Spotted Too low ✓"),
+      doneText: () => tr(
+        "Hör den direkten Vergleich (zu tief → sauber)! Jetzt starten 2 Aufgaben mit Stützrädern.",
+        "Hear the direct comparison (too low → in tune)! Now 2 tasks start with training wheels."
+      ),
+      playConfirmation: (ex) => {
+        if (!ex || typeof playIntonationCueForExercise !== "function") return;
+        const firstMs = playIntonationCueForExercise(ex, ex.cents, { targetDelaySec: 0.25, targetDurSec: 1.0 });
+        scheduleTutorialTimer(() => {
+          playIntonationCueForExercise(ex, 0, { targetDelaySec: 0.25, targetDurSec: 1.2 });
+        }, (firstMs || 1300) + 180);
+      }
+    },
+    scaffold: {
+      anchorText: () => tr("Achte auf Schwebung („Wabern“) über dem Bezug.", "Listen for beating (“wobbling”) over the reference."),
+      showWaveHint: true,
+      compareCleanAction: true,
+      tipText: (ex) => getIntonationScaffoldTip(ex),
+      ahaText: (ex) => getIntonationScaffoldAha(ex)
+    }
+  };
+
 registerExerciseMode("intonation", {
   generate: () => generateIntonationExercise(),
   play: ({ ex, currentId, keepPromptLooping }) => playIntonationExercise(ex, currentId, keepPromptLooping),
@@ -357,6 +544,7 @@ registerExerciseMode("intonation", {
     label: key => getIntonationChoiceItem(key)?.short || key
   }),
   tutorialGroup: "intonation",
+  tutorialRecipe: INTONATION_TUTORIAL_RECIPE,
   streakScope: (mode, s) => `intonation:${s.intonationDifficulty}`,
   refreshLabels: ex => refreshIntonationExerciseLabels(ex)
 });

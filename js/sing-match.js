@@ -1103,3 +1103,253 @@ if (typeof document !== "undefined" && document.readyState === "loading") {
 } else {
   initSingMatchControls();
 }
+
+// ---------- TUTORIAL-REZEPT (SINGEN / TREFFEN) ----------
+
+function getSingDemoVariant(ex) {
+  if (ex?.type === "sing-degree" || ex?.singTask?.kind === "degree") return "degree";
+  if (Number(ex?.directionSign) < 0) return "interval-down";
+  return "interval-up";
+}
+
+function buildTutorialSingSvg(activeKind = "overview", variant = "interval-up") {
+  const promptHi = activeKind === "prompt";
+  const answerHi = activeKind === "answer";
+  const anyHi = promptHi || answerHi;
+  const isDown = variant === "interval-down";
+  const isDegree = variant === "degree";
+
+  const yRef = isDown ? 34 : 78;
+  const yTarget = isDown ? 78 : 34;
+  const refLbl = isDegree ? tr("Kadenz + Do", "Cadence + Do") : tr("1. Lauscher", "1. Lauscher");
+  const targetLbl = isDegree ? tr("2. Stufe singen", "2. Sing degree") : tr("2. Du singst", "2. You sing");
+  const curve = isDown
+    ? "M88 34 C122 34, 134 78, 174 78"
+    : "M88 78 C122 78, 134 34, 174 34";
+
+  return `
+    <svg class="ex-lens-svg" viewBox="0 0 264 116" role="img" aria-hidden="true" dir="ltr">
+      <rect x="24" y="${yTarget - 14}" width="216" height="28" rx="10"
+            fill="var(--sage-soft)" stroke="var(--sage-strong)" stroke-width="${answerHi ? 2.2 : 1.3}"
+            opacity="${promptHi ? 0.32 : 0.92}"/>
+      <line x1="24" y1="${yRef}" x2="240" y2="${yRef}" stroke="var(--lilac-strong)" stroke-width="1.6" stroke-dasharray="5 4" opacity="${answerHi ? 0.45 : 0.95}"/>
+      <path d="${curve}" fill="none" stroke="var(--sage-strong)" stroke-width="3" stroke-linecap="round" opacity="${anyHi && !answerHi ? 0.35 : 1}"/>
+      <g opacity="${anyHi && !promptHi ? 0.38 : 1}">
+        <circle cx="72" cy="${yRef}" r="${promptHi ? 12 : 10}" fill="var(--lilac-strong)"/>
+        <text x="72" y="${isDown ? 17 : 103}" text-anchor="middle" fill="var(--lilac-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${escapeHtml(refLbl)}</text>
+      </g>
+      <g opacity="${anyHi && !answerHi ? 0.38 : 1}">
+        <circle cx="192" cy="${yTarget}" r="${answerHi ? 12 : 10}" fill="var(--sage-strong)"/>
+        <text x="192" y="${isDown ? 103 : 17}" text-anchor="middle" fill="var(--sage-strong)" font-family="'Lauscher Sans', sans-serif" font-size="9.5" font-weight="700">${escapeHtml(targetLbl)}</text>
+      </g>
+    </svg>
+  `;
+}
+
+function buildCuratedSingDemoExercise(baseEx) {
+  if (baseEx && (baseEx.type === "sing-interval" || baseEx.type === "sing-degree") && baseEx.singTask) {
+    return {
+      ...baseEx,
+      isTutorialDemo: true,
+      isSolved: false,
+      singReplay: false
+    };
+  }
+  if (baseEx?.type === "sing-degree" && typeof generateSingDegreeExercise === "function") {
+    generateSingDegreeExercise();
+  } else if (typeof generateSingIntervalExercise === "function") {
+    generateSingIntervalExercise();
+  }
+  return { ...state.currentExercise, isTutorialDemo: true, isSolved: false, singReplay: false };
+}
+
+function playTutorialSingPromptOnly(ex) {
+  if (!ex?.singTask || !audioEngine?.isInitialized) return;
+  const plan = typeof getSingMatchPromptPlan === "function" ? getSingMatchPromptPlan(ex) : null;
+  if (plan?.events?.length) {
+    const base = (typeof getAudioClockSec === "function" ? getAudioClockSec() : (audioEngine.rawCtx?.currentTime || 0)) + 0.04;
+    plan.events.forEach(ev => {
+      audioEngine.playStep(ev.notes, ev.dur, ev.bass, ev.mode, { atTime: base + ev.atSec, legato: false });
+    });
+  } else if (Number.isFinite(ex.singTask.refMidi)) {
+    audioEngine.playStep([midiToNote(ex.singTask.refMidi)], 1.0, null, "interval");
+  }
+}
+
+const SING_MATCH_TUTORIAL_RECIPE = {
+    groupId: "sing-match",
+    title: (ex) => ex?.type === "sing-degree"
+      ? tr("Stufen treffen verstehen", "Understanding Sing Degrees")
+      : tr("Intervalle treffen verstehen", "Understanding Sing Intervals"),
+    lens: {
+      ideaTitle: () => tr("Erst hören – dann nachsingen!", "Listen first — then sing back!"),
+      ideaText: (ex) => {
+        const v = getSingDemoVariant(ex);
+        if (v === "degree") {
+          return tr(
+            "Lauscher spielt dir zuerst eine kurze Kadenz und das Zuhause (Do) vor. Danach wartet das Mikrofon – und du singst oder summst einfach die gesuchte Stufe!",
+            "Lauscher first plays a short cadence and home (Do). Then the microphone listens — and you simply sing or hum the target degree!"
+          );
+        }
+        return v === "interval-down"
+          ? tr(
+              "Lauscher spielt dir den Ausgangston vor. Danach wartet das Mikrofon – und du singst das gesuchte Intervall abwärts nach!",
+              "Lauscher plays the starting note first. Then the microphone listens — and you sing the target interval going down!"
+            )
+          : tr(
+              "Lauscher spielt dir den Ausgangston vor. Danach wartet das Mikrofon – und du singst das gesuchte Intervall aufwärts nach!",
+              "Lauscher plays the starting note first. Then the microphone listens — and you sing the target interval going up!"
+            );
+      },
+      ideaMascotNote: () => tr(
+        "Keine Sorge wegen deiner Stimmlage: Tief oder hoch (Oktave) ist völlig egal – du kannst sogar einfach „mm“ oder „la“ summen!",
+        "Don’t worry about vocal range: any octave counts — you can even just hum “mm” or sing “la”!"
+      ),
+      ideaSvg: (ex) => buildTutorialSingSvg("overview", getSingDemoVariant(ex)),
+      contrastTitle: () => tr("So klingt Ruf & Antwort!", "Hear Call & Response!"),
+      contrastHint: () => tr(
+        "Hör erst den Startton von Lauscher und danach, wie dein gesungener Zielton dazu klingt.",
+        "First hear Lauscher’s prompt, then hear how your sung target pitch fits on top."
+      ),
+      contrastDoneHint: () => tr(
+        "Genau so! Erst ruhig zuhören, dann den Zielton kurz und entspannt halten.",
+        "Exactly like that! Listen calmly first, then hold your target note gently."
+      ),
+      contrastSvg: (activeId, ex) => buildTutorialSingSvg(activeId || "overview", getSingDemoVariant(ex)),
+      contrastOptions: (ex) => {
+        const v = getSingDemoVariant(ex);
+        if (v === "degree") {
+          return [
+            {
+              id: "prompt",
+              tone: "lilac",
+              title: tr("1. Lauscher: Kadenz + Do", "1. Lauscher: Cadence + Do"),
+              sub: tr("gibt dir dein Zuhause", "anchors your home note"),
+              play: () => {
+                if (!audioEngine?.isInitialized) return;
+                const seq = [
+                  { notes: ["C4", "E4", "G4"], bass: "C3", dur: 0.45 },
+                  { notes: ["F4", "A4", "C5"], bass: "F3", dur: 0.45 },
+                  { notes: ["G4", "B4", "D5"], bass: "G3", dur: 0.45 },
+                  { notes: ["C4", "E4", "G4"], bass: "C3", dur: 0.65 }
+                ];
+                seq.forEach((ch, idx) => {
+                  scheduleTutorialTimer(() => {
+                    audioEngine.playStep(ch.notes, ch.dur, ch.bass, "cadence");
+                  }, idx * 460);
+                });
+              }
+            },
+            {
+              id: "answer",
+              tone: "sage",
+              title: tr("2. Antwort: Do → Mi", "2. Response: Do → Mi"),
+              sub: tr("dein gesungener Zielton", "your sung target pitch"),
+              play: () => {
+                if (!audioEngine?.isInitialized) return;
+                audioEngine.playStep(["C4"], 0.5, null, "interval");
+                scheduleTutorialTimer(() => audioEngine.playStep(["E4"], 0.9, null, "interval"), 560);
+              }
+            }
+          ];
+        }
+        const isDown = v === "interval-down";
+        const refN = isDown ? "G4" : "C4";
+        const tgtN = isDown ? "C4" : "G4";
+        return [
+          {
+            id: "prompt",
+            tone: "lilac",
+            title: tr("1. Lauscher: Ausgangston", "1. Lauscher: Root note"),
+            sub: tr("kurz anhören & merken", "listen & lock it in"),
+            play: () => {
+              if (audioEngine?.isInitialized) audioEngine.playStep([refN], 0.95, null, "interval");
+            }
+          },
+          {
+            id: "answer",
+            tone: "sage",
+            title: isDown ? tr("2. Ziel: Quinte abwärts ↘", "2. Target: 5th down ↘") : tr("2. Ziel: Quinte aufwärts ↗", "2. Target: 5th up ↗"),
+            sub: tr("Ausgangston → dein Zielton", "root note → your target"),
+            play: () => {
+              if (!audioEngine?.isInitialized) return;
+              audioEngine.playStep([refN], 0.52, null, "interval");
+              scheduleTutorialTimer(() => audioEngine.playStep([tgtN], 0.95, null, "interval"), 580);
+            }
+          }
+        ];
+      },
+      trickTitle: () => tr("Dein Sing-Trick", "Your singing trick"),
+      tricks: () => [
+        tr("Erst auf „Jetzt du“ warten: Solange das Klavier klingt, hört das Mikro kurz weg, damit es nur deine Stimme misst.", "Wait for “Your turn”: while the piano plays, the mic pauses so it only hears your voice."),
+        tr("1 Sekunde ruhig halten: Sing oder summe einfach auf „la“ oder „mm“ – die Oktave spielt keine Rolle!", "Hold steadily for 1 second: sing or hum on “la” or “mm” — any octave works!")
+      ],
+      startCta: () => tr("▶ 1× gemeinsam ausprobieren", "▶ Try 1× together")
+    },
+    buildCuratedExample: buildCuratedSingDemoExercise,
+    guided: {
+      mode: "sing-demo",
+      playPrompt: playTutorialSingPromptOnly,
+      extraListenAction: {
+        label: () => tr("Zielton vorhören", "Preview target"),
+        onClick: (ex) => {
+          if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          if (Number.isFinite(ex?.singTask?.targetMidi) && audioEngine?.isInitialized) {
+            audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.95, null, "interval");
+          }
+        }
+      },
+      extraActAction: {
+        label: () => tr("Zielton vorhören", "Preview target"),
+        onClick: (ex) => {
+          if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          if (Number.isFinite(ex?.singTask?.targetMidi) && audioEngine?.isInitialized) {
+            audioEngine.playStep([midiToNote(ex.singTask.targetMidi)], 0.95, null, "interval");
+          }
+        }
+      },
+      actSkipAction: {
+        label: () => tr("Ohne Mikro weiter →", "Continue without mic →")
+      },
+      listenTitle: () => tr("Erst den Startton hören", "Hear the starting note first"),
+      listenText: () => tr(
+        "Hör dir den Ausgangston an – mit „Zielton vorhören“ kannst du in der Proberunde sogar schon spicken, wie dein Ziel klingt!",
+        "Listen to the starting note — tap “Preview target” during the practice run to peek at your target pitch!"
+      ),
+      actTitle: () => tr("Jetzt du – sing ins grüne Band!", "Your turn — sing into the green band!"),
+      actText: () => tr(
+        "Tippe unten auf das Mikrofon-Pad und sing den Ton nach (das grüne Zielband hilft dir) – oder geh ohne Mikro direkt weiter.",
+        "Tap the microphone pad below and sing the note (the green target band guides you) — or continue without a mic."
+      ),
+      doneTitle: () => tr("Proberunde geschafft ✓", "Practice run complete ✓"),
+      doneText: () => tr(
+        "Stark! Gleich starten 2 Aufgaben mit kleinen Stützrädern.",
+        "Awesome! Next up are 2 tasks with gentle training wheels."
+      )
+    },
+    scaffold: {
+      anchorText: () => tr("Kurz zuhören, dann den Ton ~1 Sekunde ruhig halten (Oktave egal).", "Listen first, then hold your note steadily for ~1 second (any octave)."),
+      compareAction: {
+        label: () => tr("Startton", "Start note"),
+        onClick: (ex) => {
+          if (typeof prepareAudioNonBlocking === "function") prepareAudioNonBlocking();
+          if (Number.isFinite(ex?.singTask?.refMidi) && audioEngine?.isInitialized) {
+            audioEngine.playStep([midiToNote(ex.singTask.refMidi)], 0.95, null, "interval");
+          }
+        }
+      },
+      tipText: (ex) => {
+        if (ex?.type === "sing-degree") {
+          return tf("Tipp: Summe dich im Kopf leise von Do hoch bis {target}.", "Tip: Silently walk up in your head from Do to {target}.", { target: ex?.singTask?.taskMain || "" });
+        }
+        const dirWord = Number(ex?.directionSign) < 0 ? tr("abwärts", "downward") : tr("aufwärts", "upward");
+        return tf("Tipp: Stell dir den Sprung {dir} zuerst kurz im Kopf vor, bevor du singst.", "Tip: Imagine the {dir} leap in your head for a split second before singing.", { dir: dirWord });
+      },
+      ahaText: () => tr("Super gesungen! Deine Stimme und dein Gehör arbeiten perfekt zusammen.", "Nicely sung! Your voice and ear are syncing up fast.")
+    }
+  };
+
+registerExerciseMode(["sing-interval", "sing-degree"], {
+  tutorialGroup: "sing-match",
+  tutorialRecipe: SING_MATCH_TUTORIAL_RECIPE
+});

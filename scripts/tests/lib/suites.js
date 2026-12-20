@@ -51,7 +51,7 @@ const SUITES = {
   },
   "progress": {
     title: "Übungstage, Stufen-Stand, Auffrischen, Wochenziel & Schnellstart",
-    files: ["js/categories.js", "js/practice-insights.js", "js/state.js"]
+    files: ["js/categories.js", "js/categories-notation.js", "js/practice-insights.js", "js/state.js"]
   },
   "daily-round": {
     title: "Tagesrunde",
@@ -75,7 +75,7 @@ const SUITES = {
   },
   "notation": {
     title: "Notensystem-SVG, Doppelsystem & Notationssymbole",
-    files: ["js/notation.js", "js/notation-intervals.js", "js/notation-entry.js", "js/notation-melody-entry.js", "js/notation-chord-entry.js", "js/notation-theory.js", "js/notation-terms.js", "js/exercise-notation.js"]
+    files: ["js/notation.js", "js/notation-intervals.js", "js/notation-entry.js", "js/notation-melody-entry.js", "js/notation-chord-entry.js", "js/notation-theory.js", "js/notation-terms.js", "js/exercise-notation.js", "js/categories-notation.js"]
   },
   "chords": {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
@@ -153,7 +153,7 @@ const SUITES = {
   },
   "themes": {
     title: "Themes, Hell/Dunkel & eigene Farben",
-    files: ["js/state.js", "js/profile.js", "js/catalogs.js", "index.html"]
+    files: ["js/themes-mascot.js", "js/state.js", "js/profile.js", "index.html"]
   },
   "reminders": {
     title: "Lokale Übe-Erinnerungen",
@@ -194,7 +194,7 @@ const SUITES = {
   },
   "mascot": {
     title: "Maskottchen-Effekte",
-    files: ["js/mascot-fx.js"]
+    files: ["js/mascot-fx.js", "js/themes-mascot.js"]
   },
   "pwa": {
     title: "Service Worker & PWA-Update",

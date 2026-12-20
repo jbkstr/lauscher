@@ -644,13 +644,15 @@ def base_state_key(key):
 
 def read_theme_lists():
     themes, dark_only = list(DEFAULT_THEMES), list(DEFAULT_DARK_ONLY)
-    try:
-        with open(os.path.join(ROOT, "js", "catalogs.js"), encoding="utf8") as fh:
-            m = re.search(r"const VALID_THEMES\s*=\s*\[([^\]]*)\]", fh.read())
-            if m:
-                themes = re.findall(r"\"([\w-]+)\"", m.group(1)) or themes
-    except OSError:
-        pass
+    for rel in ("js/themes-mascot.js", "js/catalogs.js"):
+        try:
+            with open(os.path.join(ROOT, rel), encoding="utf8") as fh:
+                m = re.search(r"const VALID_THEMES\s*=\s*\[([^\]]*)\]", fh.read())
+                if m:
+                    themes = re.findall(r"\"([\w-]+)\"", m.group(1)) or themes
+                    break
+        except OSError:
+            pass
     try:
         with open(os.path.join(ROOT, "index.html"), encoding="utf8") as fh:
             m = re.search(r"if\s*\(((?:\s*theme\s*===\s*\"[\w-]+\"\s*\|?\|?)+)\)\s*effective\s*=\s*\"dark\"", fh.read())

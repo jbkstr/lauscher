@@ -1,0 +1,320 @@
+/** Bestandstests für midi (aus scripts/run-tests.js überführt). */
+"use strict";
+
+module.exports = (t) => {
+  const { assert, sb, getLex, fs, path, vm, ROOT, createStubElement, loadAppSandbox } = t;
+  const appState = getLex("state");
+  let _tier = "standard";
+  const runTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
+  const runAsyncTest = (name, fn) => t.test(name, { tier: _tier, isolate: false, realTime: true }, fn);
+
+  _tier = "standard";
+  t.suite("midi");
+  runTest("MIDI: Protokoll-Parser (NoteOn, Vel0-Off, Running Status, Sustain, Realtime-Filter)", () => {
+    const ev1 = sb.parseMidiMessageBytes([0x90, 60, 96]);
+    assert.equal(ev1.length, 1);
+    assert.equal(ev1[0].type, "noteon");
+    assert.equal(ev1[0].midi, 60);
+    assert.equal(ev1[0].velocity, 96);
+
+    // Note-On mit Velocity 0 muss als Note-Off erkannt werden
+    const ev2 = sb.parseMidiMessageBytes([0x90, 60, 0]);
+    assert.equal(ev2.length, 1);
+    assert.equal(ev2[0].type, "noteoff");
+    assert.equal(ev2[0].midi, 60);
+
+    // Running Status + Clock (0xF8) + Active Sensing (0xFE) dazwischen + Sustain CC 64
+    const ev3 = sb.parseMidiMessageBytes([0xF8, 0x90, 60, 80, 0xFE, 64, 75, 0xB0, 64, 127]);
+    assert.equal(ev3.length, 3);
+    assert.equal(ev3[0].midi, 60);
+    assert.equal(ev3[1].type, "noteon");
+    assert.equal(ev3[1].midi, 64);
+    assert.equal(ev3[2].type, "cc");
+    assert.equal(ev3[2].cc, 64);
+    assert.equal(ev3[2].value, 127);
+
+    // SysEx wird übersprungen
+    const ev4 = sb.parseMidiMessageBytes([0xF0, 0x7E, 0x7F, 0x06, 0x01, 0xF7, 0x80, 64, 0]);
+    assert.equal(ev4.length, 1);
+    assert.equal(ev4[0].type, "noteoff");
+    assert.equal(ev4[0].midi, 64);
+  });
+
+  runTest("MIDI: Realtime-Bytes zwischen Datenbytes & Statusbyte-Resync (A-16)", () => {
+    // MIDI-Clock (0xF8) und Active Sensing (0xFE) mitten in einem Note-On
+    const evInterleaved = sb.parseMidiMessageBytes([0x90, 0xF8, 60, 0xFE, 100]);
+    assert.equal(evInterleaved.length, 1);
+    assert.deepEqual({ ...evInterleaved[0] }, { type: "noteon", midi: 60, velocity: 100, channel: 0 });
+
+    // Running Status bleibt über Realtime-Bytes erhalten (auch mitten in Datenbytes)
+    const evRunning = sb.parseMidiMessageBytes([0x90, 60, 80, 0xF8, 64, 0xFE, 75]);
+    assert.equal(evRunning.length, 2);
+    assert.deepEqual({ ...evRunning[0] }, { type: "noteon", midi: 60, velocity: 80, channel: 0 });
+    assert.deepEqual({ ...evRunning[1] }, { type: "noteon", midi: 64, velocity: 75, channel: 0 });
+
+    // Unerwartetes Statusbyte in Datenbyte-Position bricht aktuelle Nachricht ab und resynchronisiert
+    const evResync = sb.parseMidiMessageBytes([0x90, 60, 0x80, 60, 0]);
+    assert.equal(evResync.length, 1);
+    assert.deepEqual({ ...evResync[0] }, { type: "noteoff", midi: 60, velocity: 0, channel: 0 });
+
+    // 1-Byte Channel Message (Program Change 0xC0) mit Realtime-Byte vor Datenbyte
+    const evProg = sb.parseMidiMessageBytes([0xC0, 0xF8, 12, 0x90, 69, 95]);
+    assert.equal(evProg.length, 1);
+    assert.deepEqual({ ...evProg[0] }, { type: "noteon", midi: 69, velocity: 95, channel: 0 });
+
+    // System Common (0xF2 Song Position) mit Realtime-Byte dazwischen
+    const evSysCommon = sb.parseMidiMessageBytes([0xF2, 0xF8, 1, 2, 0x90, 62, 90]);
+    assert.equal(evSysCommon.length, 1);
+    assert.deepEqual({ ...evSysCommon[0] }, { type: "noteon", midi: 62, velocity: 90, channel: 0 });
+
+    // SysEx mit Realtime-Byte dazwischen sowie SysEx-Abbruch durch Non-Realtime-Statusbyte
+    const evSysExRt = sb.parseMidiMessageBytes([0xF0, 0x7E, 0xF8, 0x01, 0xF7, 0x90, 65, 85]);
+    assert.equal(evSysExRt.length, 1);
+    assert.deepEqual({ ...evSysExRt[0] }, { type: "noteon", midi: 65, velocity: 85, channel: 0 });
+
+    const evSysExAbort = sb.parseMidiMessageBytes([0xF0, 0x7E, 0x90, 67, 88]);
+    assert.equal(evSysExAbort.length, 1);
+    assert.deepEqual({ ...evSysExAbort[0] }, { type: "noteon", midi: 67, velocity: 88, channel: 0 });
+  });
+
+  runTest("MIDI: Geräteauswahl übersteht geänderte IDs und blockiert nie still", () => {
+    const devices = [
+      { id: "3Kb9+/Zq7w==", name: "Digital Piano", hasInput: true },
+      { id: "x1", name: "Pad Controller", hasInput: true }
+    ];
+    assert.equal(sb.resolveMidiDeviceSelection("all", "", devices), "all");
+    assert.equal(sb.resolveMidiDeviceSelection("x1", "Pad Controller", devices), "x1");
+    // Firefox vergibt nach Neustart eine neue ID → per Name wiederfinden
+    assert.equal(sb.resolveMidiDeviceSelection("alteID==", "Digital Piano", devices), "3Kb9+/Zq7w==");
+    // Unbekannte ID ohne passenden Namen → alle Geräte statt Stille
+    assert.equal(sb.resolveMidiDeviceSelection("alteID==", "", devices), "all");
+    assert.equal(sb.resolveMidiDeviceSelection("alteID==", "Anderes Gerät", devices), "all");
+    assert.equal(sb.resolveMidiDeviceSelection("x1", "Pad Controller", []), "all");
+  });
+
+  runTest("MIDI: Notenlesen verlangt exakte Oktave & erkennt Oktav-Abweichung", () => {
+    const target = { midi: 48, pc: 0 }; // C3
+    const hit = sb.evaluateMidiNotationMatch(target, 48, { exactOctave: true });
+    assert.equal(hit.ok, true);
+    assert.equal(hit.status, "correct");
+
+    const octHigh = sb.evaluateMidiNotationMatch(target, 60, { exactOctave: true });
+    assert.equal(octHigh.ok, false);
+    assert.equal(octHigh.status, "wrong-octave");
+    assert.equal(octHigh.octaveDiff, 1);
+
+    const octLow = sb.evaluateMidiNotationMatch(target, 36, { exactOctave: true });
+    assert.equal(octLow.ok, false);
+    assert.equal(octLow.status, "wrong-octave");
+    assert.equal(octLow.octaveDiff, -1);
+
+    const tolerant = sb.evaluateMidiNotationMatch(target, 60, { exactOctave: false });
+    assert.equal(tolerant.ok, true);
+    assert.equal(tolerant.status, "correct");
+
+    const wrong = sb.evaluateMidiNotationMatch(target, 50, { exactOctave: true });
+    assert.equal(wrong.ok, false);
+    assert.equal(wrong.status, "wrong");
+  });
+
+  runTest("MIDI: Akkord-, Umkehrungs- & Tonleiter-Auswertung (Phase 2)", () => {
+    // Exakter Akkord (C-Dur in 1. Umkehrung: E4-G4-C5)
+    const chordTask = { targetMidis: [64, 67, 72], requireBassPc: 4 };
+    assert.equal(sb.evaluateMidiChordAttempt(chordTask, [64, 67, 72]).ok, true);
+    // Gleiche Töne, aber C im Bass statt E -> wrong-bass
+    const badBass = sb.evaluateMidiChordAttempt(chordTask, [60, 64, 67]);
+    assert.equal(badBass.ok, false);
+    assert.equal(badBass.status, "wrong-bass");
+    // Falscher Ton dabei (F# statt G) -> wrong-notes
+    assert.equal(sb.evaluateMidiChordAttempt(chordTask, [64, 66, 72]).status, "wrong-notes");
+    // Noch unvollständig -> incomplete
+    assert.equal(sb.evaluateMidiChordAttempt(chordTask, [64, 67]).status, "incomplete");
+
+    // Tonleiter-Schritte: Schritt 0 verankert Oktave (z. B. C3 = 48), danach aufwärts
+    const scaleTask = { rootMidi: 60, rootPc: 0, scaleIntervals: [0, 2, 4, 5, 7, 9, 11, 12] };
+    const s0 = sb.evaluateMidiScaleStep(scaleTask, 0, 48, null);
+    assert.equal(s0.ok, true);
+    assert.equal(s0.nextAnchorMidi, 48);
+    const s1 = sb.evaluateMidiScaleStep(scaleTask, 1, 50, s0.nextAnchorMidi);
+    assert.equal(s1.ok, true);
+    const s1WrongOct = sb.evaluateMidiScaleStep(scaleTask, 1, 62, s0.nextAnchorMidi);
+    assert.equal(s1WrongOct.ok, false);
+    assert.equal(s1WrongOct.status, "wrong-octave");
+
+    // Intervall spielen: C4 -> E4 (M3)
+    const intTask = { rootMidi: 60, targetMidi: 64 };
+    assert.equal(sb.evaluateMidiIntervalAttempt(intTask, 64).ok, true);
+    assert.equal(sb.evaluateMidiIntervalAttempt(intTask, 76).status, "wrong-octave");
+    const m3 = sb.evaluateMidiIntervalAttempt(intTask, 63);
+    assert.equal(m3.ok, false);
+    assert.equal(m3.playedSemis, 3);
+  });
+
+  runTest("MIDI: Phase-2 Generatoren erzeugen gültige Aufgaben (Intervalle, Akkorde, Tonleitern)", () => {
+    sb.renderUI = () => {};
+    appState.settings.mode = "midi-interval";
+    for (const lvl of [1, 5, 9]) {
+      appState.settings.midiIntervalDifficulty = lvl;
+      for (const dir of ["up", "down", "mixed"]) {
+        appState.settings.midiIntervalDirection = dir;
+        sb.generateExercise();
+        const ex = appState.currentExercise;
+        assert.equal(ex.type, "midi-interval");
+        assert.ok(ex.midiTask && Number.isFinite(ex.midiTask.targetMidi));
+        if (dir === "up") assert.ok(ex.midiTask.targetMidi >= ex.midiTask.rootMidi);
+        if (dir === "down") assert.ok(ex.midiTask.targetMidi <= ex.midiTask.rootMidi);
+      }
+    }
+    appState.settings.mode = "midi-chord";
+    for (const lvl of [1, 2, 3, 4]) {
+      appState.settings.midiChordDifficulty = lvl;
+      sb.generateExercise();
+      const ex = appState.currentExercise;
+      assert.equal(ex.type, "midi-chord");
+      assert.ok(ex.midiTask.targetMidis.length >= (lvl === 4 ? 4 : 3));
+      if (lvl === 3) assert.notEqual(ex.midiTask.requireBassPc, null);
+    }
+    appState.settings.mode = "midi-scale";
+    for (const lvl of [1, 2, 3]) {
+      appState.settings.midiScaleDifficulty = lvl;
+      sb.generateExercise();
+      const ex = appState.currentExercise;
+      assert.equal(ex.type, "midi-scale");
+      assert.ok(ex.midiTask.scaleIntervals.length >= 6);
+      assert.equal(ex.midiTask.scaleMidis.length, ex.midiTask.scaleIntervals.length);
+    }
+  });
+
+  runTest("MIDI: Bildschirm-Klaviatur deckt jede Aufgabe ab & Tonleiter-Start ist dort exakt", () => {
+    sb.renderUI = () => {};
+    const isWhite = (m) => [0, 2, 4, 5, 7, 9, 11].includes(((m % 12) + 12) % 12);
+    const checkRange = (ex, needed) => {
+      const r = sb.getMidiPlayFallbackRange(ex);
+      assert.ok(r, "Bereich fehlt");
+      needed.forEach(m => assert.ok(m >= r.lo && m <= r.hi, `Ton ${m} außerhalb ${r.lo}–${r.hi}`));
+      assert.ok(isWhite(r.firstWhite) && isWhite(r.lastWhite));
+      assert.ok(r.firstWhite <= r.lo && r.lastWhite >= r.hi);
+      // Bei Intervall & Tonleiter rastet das Fenster sauber auf C oder F ein (12–15 weiße Tasten)
+      if (ex.type === "midi-interval" || ex.type === "midi-scale") {
+        const startPc = ((r.firstWhite % 12) + 12) % 12;
+        assert.ok(startPc === 0 || startPc === 5, `Unerwarteter Fenster-Anker pc=${startPc}`);
+      }
+      // höchstens gut zwei Oktaven, damit die Tasten auf dem Handy tippbar bleiben
+      assert.ok(r.lastWhite - r.firstWhite <= 26, `Bereich zu groß: ${r.lastWhite - r.firstWhite}`);
+      return r;
+    };
+    for (const [mode, key, levels] of [
+      ["midi-interval", "midiIntervalDifficulty", [1, 5, 9]],
+      ["midi-chord", "midiChordDifficulty", [1, 2, 3, 4]],
+      ["midi-scale", "midiScaleDifficulty", [1, 2, 3]]
+    ]) {
+      appState.settings.mode = mode;
+      for (const lvl of levels) {
+        appState.settings[key] = lvl;
+        for (const dir of ["up", "down"]) {
+          appState.settings.midiIntervalDirection = dir;
+          for (let i = 0; i < 12; i++) {
+            sb.generateExercise();
+            const ex = appState.currentExercise;
+            const t = ex.midiTask;
+            if (mode === "midi-interval") checkRange(ex, [t.rootMidi, t.targetMidi]);
+            else if (mode === "midi-chord") {
+              const r = checkRange(ex, t.targetMidis);
+              // Umkehrungen: eine falsche Lage (Basston eine Oktave höher oder Oberton eine Oktave tiefer) muss greifbar sein
+              if (t.inversion > 0) {
+                const bassUp = t.targetMidis[0] + 12;
+                const topDown = t.targetMidis[t.targetMidis.length - 1] - 12;
+                assert.ok(bassUp <= r.hi || topDown >= r.lo, "Keine andere Lage greifbar");
+              }
+            }
+            else checkRange(ex, t.scaleMidis);
+          }
+        }
+      }
+    }
+
+    // Hysterese: zwei aufeinanderfolgende Aufgaben im selben C/F-Block halten die Klaviatur stabil
+    const ex1 = { type: "midi-interval", choices: ["P8"], midiTask: { rootMidi: 62, targetMidi: 74, directionSign: 1 } }; // D4..D5
+    const r1 = sb.getMidiPlayFallbackRange(ex1, null);
+    assert.equal(r1.firstWhite, 60); // C4..G5
+    assert.equal(r1.lastWhite, 79);
+    const ex2 = { type: "midi-interval", choices: ["P8"], midiTask: { rootMidi: 67, targetMidi: 79, directionSign: 1 } }; // G4..G5
+    const r2 = sb.getMidiPlayFallbackRange(ex2, { type: "midi-interval", firstWhite: r1.firstWhite, lastWhite: r1.lastWhite });
+    assert.equal(r2.firstWhite, r1.firstWhite, "Klaviatur sollte bei passender Folgeaufgabe nicht springen");
+    assert.equal(r2.lastWhite, r1.lastWhite);
+
+    // Bildschirm: Tonleiter muss auf dem angezeigten Grundton starten (nicht eine Oktave höher)
+    const scaleTask = { rootMidi: 60, rootPc: 0, scaleIntervals: [0, 2, 4, 5, 7, 9, 11, 12] };
+    const topStart = sb.evaluateMidiScaleStep(scaleTask, 0, 72, null, { exactRoot: true });
+    assert.equal(topStart.ok, false);
+    assert.equal(topStart.status, "wrong-octave");
+    assert.equal(sb.evaluateMidiScaleStep(scaleTask, 0, 60, null, { exactRoot: true }).ok, true);
+    // Ohne exactRoot (MIDI) darf jede Oktave starten
+    assert.equal(sb.evaluateMidiScaleStep(scaleTask, 0, 72, null).ok, true);
+  });
+
+  runTest("MIDI: Gerätelisten-Vergleich verhindert statechange-Schleifen", () => {
+    const d1 = { id: "a", name: "Casio PX-S", hasInput: true, hasOutput: true };
+    const d2 = { id: "b", name: "Roland FP-30X", hasInput: true, hasOutput: false };
+    assert.equal(sb.haveMidiDeviceListsChanged([d1, d2], [d2, d1]), false);
+    assert.equal(sb.haveMidiDeviceListsChanged([d1], [d1]), false);
+    assert.equal(sb.haveMidiDeviceListsChanged([d1], [d1, d2]), true);
+    assert.equal(sb.haveMidiDeviceListsChanged([], [d1]), true);
+    assert.equal(sb.haveMidiDeviceListsChanged([d1], []), true);
+  });
+
+  runTest("MIDI-Prüfungen: Tonleiter-Durchspiel-Wertung (anteilig) & Prüfungs-Presets", () => {
+    const cMajor = { rootMidi: 60, rootPc: 0, scaleIntervals: [0, 2, 4, 5, 7, 9, 11, 12] };
+
+    // 1) Perfekter Durchlauf (auch eine Oktave tiefer am MIDI-Keyboard gestartet)
+    const perfect = sb.evaluateMidiScaleExamRun(cMajor, [48, 50, 52, 53, 55, 57, 59, 60]);
+    assert.equal(perfect.status, "correct");
+    assert.equal(perfect.score, 1);
+    assert.equal(perfect.correctCount, 8);
+    assert.equal(perfect.wrongSteps.length, 0);
+
+    // 2) Anteiliger Durchlauf: 7 von 8 richtig (Stufe 4 Fis statt F)
+    const partial = sb.evaluateMidiScaleExamRun(cMajor, [60, 62, 64, 66, 67, 69, 71, 72]);
+    assert.equal(partial.status, "partial");
+    assert.equal(partial.correctCount, 7);
+    assert.equal(partial.score, 0.88);
+    assert.equal(partial.wrongSteps.length, 1);
+    assert.equal(partial.wrongSteps[0].stepNumber, 4);
+    assert.equal(partial.wrongSteps[0].expectedMidi, 65);
+    assert.equal(partial.wrongSteps[0].playedMidi, 66);
+
+    // 3) Falscher Startton fällt sauber auf erwartete Start-Oktave zurück, Rest wird weiter bewertet
+    const wrongStart = sb.evaluateMidiScaleExamRun(cMajor, [61, 62, 64, 65, 67, 69, 71, 72]);
+    assert.equal(wrongStart.status, "partial");
+    assert.equal(wrongStart.correctCount, 7);
+    assert.equal(wrongStart.wrongSteps[0].stepNumber, 1);
+
+    // 3b) Falscher Startton in Oktave 3 (88-Tasten-Klavier): Rest zählt in Oktave 3 weiter als richtig
+    const wrongStartLow = sb.evaluateMidiScaleExamRun(cMajor, [49, 50, 52, 53, 55, 57, 59, 60]);
+    assert.equal(wrongStartLow.correctCount, 7);
+    assert.equal(wrongStartLow.anchorMidi, 48);
+    assert.equal(wrongStartLow.wrongSteps[0].stepNumber, 1);
+    assert.equal(wrongStartLow.wrongSteps[0].expectedMidi, 48);
+
+    // 4) Bildschirm-Klaviatur (exactRoot: true) verlangt die angezeigte Oktave auf Schritt 0
+    const wrongOctScreen = sb.evaluateMidiScaleExamRun(cMajor, [72, 62, 64, 65, 67, 69, 71, 72], { exactRoot: true });
+    assert.equal(wrongOctScreen.steps[0].ok, false);
+    assert.equal(wrongOctScreen.steps[0].wrongOctave, true);
+    assert.equal(wrongOctScreen.correctCount, 7);
+
+    // 5) Alle 3 Spiel-Prüfungskategorien enthalten sauber getrennte examGroup:"play"-Presets
+    const cats = getLex("EXAM_CATEGORY_LEVELS");
+    for (const [catKey, modeName, minCount] of [
+      ["interval", "midi-interval", 3],
+      ["chords", "midi-chord", 4],
+      ["modes", "midi-scale", 3]
+    ]) {
+      const playPresets = (cats[catKey]?.presets || []).filter(p => p.examGroup === "play");
+      assert.ok(playPresets.length >= minCount, `Zu wenige Play-Presets in ${catKey}`);
+      playPresets.forEach(p => {
+        assert.deepEqual(Array.from(p.modes), [modeName]);
+        assert.ok(p.apply && Object.keys(p.apply).length > 0, `apply fehlt in ${p.id}`);
+      });
+    }
+  });
+};

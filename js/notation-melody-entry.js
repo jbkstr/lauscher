@@ -18,6 +18,10 @@ function melodyEntryKeyHint() {
   return tr("In harmonisch Moll ist die siebte Stufe erhöht.", "Harmonic minor has a raised seventh.");
 }
 
+function isMelodyEntryMinorLevel(level) {
+  return Number(level) === 5;
+}
+
 function melodyEntryLevelLabel(level) {
   switch (level) {
     case 1: return tr("Dur · 2 Takte · 1 Lücke", "Major · 2 bars · 1 gap");
@@ -52,7 +56,7 @@ function populateMelodyEntry(ex) {
 
 function setMelodyEntryPhrase(ex, template, degrees, gaps) {
   const sig = ex.keySignatureId;
-  const minor = ex.level === 5;
+  const minor = isMelodyEntryMinorLevel(ex.level);
   const tonic = notationKeyTonic(sig, minor);
   const scale = getSolfegeScaleSteps(minor ? "minor" : "major", minor ? "harmonic-minor" : "major");
   ex.tonality = minor ? "minor" : "major";
@@ -217,6 +221,8 @@ function playMelodyEntry({ ex, currentId = audioEngine.playbackId }) {
 registerExerciseMode("notation-melody-entry", {
   generate: ({ mode }) => generateNotationExercise(mode),
   play: playMelodyEntry,
+  usesMinorKeySignature: isMelodyEntryMinorLevel,
+  levelLabel: melodyEntryLevelLabel,
   refreshLabels(ex) {
     ex.targetItem.tones = resolveMelodyEntryNotes(ex.keySignatureId, ex.melodySlots, ex.targetItem.tones);
     updateMelodyEntryQueue(ex);
