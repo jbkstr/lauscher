@@ -206,6 +206,7 @@
       return true;
     }
     if (ex.isMelodyDictation) {
+      if (ex.selfKeySignature) ex.draftKeySignatureId = ex.keySignatureId === "none" ? "G" : "none";
       ex.draftBars = ex.targetBars.map(() => {
         const rest = [];
         let rem = ex.barTicks;

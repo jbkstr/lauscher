@@ -58,10 +58,11 @@ module.exports = t => {
     assert.equal(spec.supportsBpm, true);
     assert.equal(spec.explorerMaxLevel, null);
     assert.equal(spec.dailyRoundLevels, null);
-    assert.deepEqual(Array.from(spec.levels), [1, 2, 3, 4, 5]);
+    assert.deepEqual(Array.from(spec.levels), [1, 2, 3, 4, 5, 6]);
     assert.equal(sb.isNotationStaffMode(mode), true);
     assert.equal(sb.doesExerciseModeUseMinorKey(mode, 1), false);
     assert.equal(sb.doesExerciseModeUseMinorKey(mode, 5), true);
+    assert.equal(sb.doesExerciseModeUseMinorKey(mode, 6), false);
 
     const seenL5Meters = new Set();
     for (const sig of Object.keys(getLex("NOTATION_KEY_SIGNATURES"))) {
@@ -393,5 +394,193 @@ module.exports = t => {
       assert.equal(spy.count("playStep"), before);
       assert.equal(st.isPlaying, false);
     }
+  });
+
+  t.test("Freies Melodiediktat Stufe 6 (C1d-3): Ambitus > 1 Oktave, alle Tonarten in Dur & harmonisch Moll, Kadenz & Standard-Pool", ctx => {
+    const st = setup(ctx, 6, "none");
+    const defaultPool = new Set(getLex("MELODY_DICT_SELF_KEY_POOL"));
+    const seenDefaultSigs = new Set();
+    const seenTonalities = new Set();
+    for (let i = 0; i < 40; i++) {
+      sb.generateExercise();
+      const ex = st.currentExercise;
+      assert.equal(ex.level, 6);
+      assert.equal(ex.meterKey, "4/4");
+      assert.equal(ex.targetBars.length, 4);
+      assert.equal(ex.selfKeySignature, true);
+      assert.equal(ex.draftKeySignatureId, "none");
+      assert.equal(ex.hasIntroCadence, true);
+      assert.equal(ex.cadenceBars.length, 4);
+      assert.ok(defaultPool.has(ex.keySignatureId), `Unerwartete Standard-Tonart ${ex.keySignatureId}`);
+      seenDefaultSigs.add(ex.keySignatureId);
+      seenTonalities.add(ex.tonality);
+      const expectedKeys = ex.tonality === "minor" ? ["i", "iv", "V", "i"] : ["I", "IV", "V", "I"];
+      assert.deepEqual(Array.from(ex.cadenceBars, c => c.key), expectedKeys);
+    }
+    assert.ok(seenDefaultSigs.size >= 4, "Standard-Pool 0–3 Vorzeichen rotiert über mehrere Tonarten");
+    assert.ok(seenTonalities.has("major") && seenTonalities.has("minor"), "Stufe 6 mischt Dur und harmonisch Moll");
+
+    // Alle 13 Tonarten × Dur & harmonisch Moll: Ambitus > 1 Oktave, staffStep im sichtbaren Bereich [-3..10], Leitton in Moll
+    for (const sig of Object.keys(getLex("NOTATION_KEY_SIGNATURES"))) {
+      for (const minor of [false, true]) {
+        const ex = sb.createMelodyDictationExercise({ level: 6, keySignatureId: sig, notationKeyMode: "all", minor });
+        const resolved = sb.resolveMelodyDictationBars(sig, ex.targetBars, { clefId: "treble", draftMode: false });
+        const notes = resolved.flat().filter(ev => ev.kind === "note" && ev.note);
+        assert.ok(notes.length >= 8);
+        const midis = notes.map(ev => ev.note.midi);
+        const steps = notes.map(ev => ev.note.staffStep);
+        const ambitus = Math.max(...midis) - Math.min(...midis);
+        assert.ok(ambitus > 12, `Ambitus in ${sig} (${minor ? "Moll" : "Dur"}) zu klein: ${ambitus}`);
+        assert.ok(Math.min(...steps) >= -3 && Math.max(...steps) <= 10, `staffStep außerhalb [-3..10] in ${sig} (${minor ? "Moll" : "Dur"}): ${Math.min(...steps)}..${Math.max(...steps)}`);
+        if (minor) {
+          const tonicPc = ((sb.notationKeyTonic(sig, true).midi % 12) + 12) % 12;
+          const leadingPc = (tonicPc + 11) % 12;
+          assert.ok(midis.some(m => ((m % 12) + 12) % 12 === leadingPc), `Erhöhter Leitton fehlt in ${sig} Moll`);
+        }
+      }
+    }
+  });
+
+  t.test("Freies Melodiediktat Stufe 6 (C1d-3): Generalvorzeichen-Bewertung, Entwurfs-Auflösung, Undo & Spoilerfreiheit", ctx => {
+    const st = setup(ctx, 6, "none");
+    // Feste Aufgabe in G-Dur (1♯): Takt 1 mit F#4 (staffStep 1, ohne explizites Zeichen bei 1♯)
+    const targetBars = [
+      [makeNote("half", 2, { accidental: 0 }), makeNote("half", 1, { accidental: 1 })], // G4, F#4
+      [makeNote("half", 2, { accidental: 0 }), makeNote("half", 4, { accidental: 0 })], // G4, B4
+      [makeNote("half", 6, { accidental: 0 }), makeNote("half", 4, { accidental: 0 })], // D5, B4
+      [makeNote("half", 2, { accidental: 0 }), makeNote("half", 2, { accidental: 0 })]  // G4, G4
+    ];
+    const ex = sb.createMelodyDictationExercise({ level: 6, keySignatureId: "G", notationKeyMode: "none", minor: false, targetBars });
+    st.currentExercise = ex;
+    sb.renderInlineNotationKeyPopover();
+
+    // Spoilerfreiheit vor Auflösung: SVG & Beschreibung zeigen 0 Vorzeichen (Entwurf), nicht 1♯; Popover zeigt keine Einzeltonart-Badges
+    const svgBefore = sb.buildMelodyDictationSVG(ex);
+    assert.ok(!svgBefore.includes("notation-keysig-layer"), "Vor Auflösung keine Ziel-Vorzeichen im SVG");
+    assert.ok(svgBefore.includes("notation-keysig-placeholder"), "Platzhalter sichtbar bei 0 Vorzeichen");
+    const descBefore = sb.melodyDictationDescription(ex);
+    assert.ok(descBefore.includes("Keine Vorzeichen") || descBefore.includes("No key signature"));
+    assert.ok(!descBefore.includes("1 Kreuz") && !descBefore.includes("1 sharp"));
+    const pop = sb.document.getElementById("inlineNotationKeyPopover");
+    assert.ok(pop && pop.innerHTML.includes("0–3"), "Inline-Popover zeigt Standard-Pool 0–3 in Stufe 6");
+    assert.ok(!pop.innerHTML.includes("notation-key-pop-grid"), "Inline-Popover blendet Einzeltonart-Spoiler in Stufe 6 aus");
+
+    // Noten exakt wie Musterlösung (F auf Step 1 ohne #), aber noch 0 Generalvorzeichen -> missing + Takt 1 falsch (F statt Fis!)
+    ex.draftBars = sb.cloneMelodyDictBars(targetBars);
+    let res = sb.evaluateMelodyDictation("G", targetBars, ex.draftBars, 48, "treble", {
+      requireKeySignature: true,
+      draftKeySignatureId: "none"
+    });
+    assert.equal(res.status, "wrong");
+    assert.equal(res.keySigOk, false);
+    assert.equal(res.keySigDetail, "missing");
+    assert.deepEqual(Array.from(res.wrongBars), [0]);
+
+    // Manuelles # auf F4 statt Generalvorzeichen -> Takt 1 klingt richtig, aber keySigOk bleibt false!
+    const manualBars = sb.cloneMelodyDictBars(targetBars);
+    manualBars[0][1].sign = 1;
+    res = sb.evaluateMelodyDictation("G", targetBars, manualBars, 48, "treble", {
+      requireKeySignature: true,
+      draftKeySignatureId: "none"
+    });
+    assert.equal(res.status, "wrong");
+    assert.equal(res.keySigOk, false);
+    assert.equal(res.keySigDetail, "missing");
+    assert.deepEqual(Array.from(res.wrongBars), []);
+
+    // Falsche Vorzeichenart (1♭ statt 1♯) -> wrong-type
+    res = sb.evaluateMelodyDictation("G", targetBars, ex.draftBars, 48, "treble", {
+      requireKeySignature: true,
+      draftKeySignatureId: "F"
+    });
+    assert.equal(res.keySigOk, false);
+    assert.equal(res.keySigDetail, "wrong-type");
+
+    // Falsche Anzahl (2♯ statt 1♯) -> wrong-count
+    res = sb.evaluateMelodyDictation("G", targetBars, ex.draftBars, 48, "treble", {
+      requireKeySignature: true,
+      draftKeySignatureId: "D"
+    });
+    assert.equal(res.keySigOk, false);
+    assert.equal(res.keySigDetail, "wrong-count");
+
+    // Unerwartete Vorzeichen bei C-Dur -> unexpected
+    res = sb.evaluateMelodyDictation("none", [targetBars[3]], [targetBars[3]], 48, "treble", {
+      requireKeySignature: true,
+      draftKeySignatureId: "G"
+    });
+    assert.equal(res.keySigOk, false);
+    assert.equal(res.keySigDetail, "unexpected");
+
+    // Stepper & Undo testen: +1 (G / 1♯) -> +1 (D / 2♯) -> Undo (G / 1♯) -> Reset (none) -> Undo (G / 1♯)
+    assert.equal(sb.adjustMelodyDictationKeySig(ex, 1), true);
+    assert.equal(ex.draftKeySignatureId, "G");
+    assert.equal(sb.adjustMelodyDictationKeySig(ex, 1), true);
+    assert.equal(ex.draftKeySignatureId, "D");
+    assert.equal(sb.undoMelodyDictation(ex), true);
+    assert.equal(ex.draftKeySignatureId, "G");
+    assert.equal(sb.resetMelodyDictationKeySig(ex), true);
+    assert.equal(ex.draftKeySignatureId, "none");
+    assert.equal(sb.undoMelodyDictation(ex), true);
+    assert.equal(ex.draftKeySignatureId, "G");
+
+    // Mit gesetztem 1♯ löst finishMelodyDictation korrekt auf und zählt genau einmal unter notation-melody-dictation:6
+    const finalRes = sb.finishMelodyDictation(ex, false);
+    assert.equal(finalRes.status, "correct");
+    assert.equal(ex.entryResult, "correct");
+    assert.equal(sb.getPracticeNodeKeyFromSettings(), mode + ":6");
+    assert.equal(sb.getPracticeNodeStats(mode + ":6")?.solved, 1);
+  });
+
+  t.test("Freies Melodiediktat Stufe 6 (C1d-3): Einleitende Kadenz, Kadenz-Referenz, Einzeltakt ohne Kadenz & Abbruch", async ctx => {
+    const st = setup(ctx, 6, "none");
+    const clock = ctx.useFakeTimers();
+    const spy = installAudioSpy(getLex("audioEngine"));
+    const targetBars = [
+      [makeNote("half", 0, { accidental: 0 }), makeNote("half", 2, { accidental: 0 })],
+      [makeNote("half", 4, { accidental: 0 }), makeNote("half", 2, { accidental: 0 })]
+    ];
+    const ex = sb.createMelodyDictationExercise({ level: 6, keySignatureId: "none", notationKeyMode: "none", minor: false, targetBars });
+    st.currentExercise = ex;
+
+    // 1. Kadenz-Flag & Referenz-Wiedergabe spielt genau 4 Kadenz-Akkorde
+    assert.equal(ex.hasIntroCadence, true);
+    spy.reset();
+    sb.playMelodyDictationCadenceOnly();
+    clock.advance(10000);
+    const cadenceOnlyCalls = spy.calls.filter(c => c.name === "playStep");
+    assert.equal(cadenceOnlyCalls.length, 4);
+    assert.ok(cadenceOnlyCalls.every(c => c.args[3] === "cadence"));
+    assert.equal(st.isPlaying, false);
+
+    // 2. Gesamtwiedergabe spielt zuerst 4 Kadenz-Akkorde, danach die 4 Melodietöne
+    spy.reset();
+    await sb.playSequence();
+    clock.advance(25000);
+    const fullCalls = spy.calls.filter(c => c.name === "playStep");
+    assert.equal(fullCalls.filter(c => c.args[3] === "cadence").length, 4);
+    assert.equal(fullCalls.filter(c => c.args[3] === "melody-note").length, 4);
+    assert.equal(fullCalls[0].args[3], "cadence");
+    assert.equal(fullCalls[3].args[3], "cadence");
+    assert.equal(fullCalls[4].args[3], "melody-note");
+    assert.equal(st.isPlaying, false);
+
+    // 3. Einzeltakt-Wiedergabe spielt KEINE Kadenz vorab (nur 2 Töne aus Takt 2)
+    spy.reset();
+    sb.playMelodyDictationSingleBar(1);
+    clock.advance(10000);
+    const singleCalls = spy.calls.filter(c => c.name === "playStep");
+    assert.equal(singleCalls.filter(c => c.args[3] === "cadence").length, 0);
+    assert.equal(singleCalls.filter(c => c.args[3] === "melody-note").length, 2);
+
+    // 4. Abbruch mitten in der Kadenz stoppt alle folgenden Kadenz- und Melodietöne sauber
+    spy.reset();
+    await sb.playSequence();
+    clock.advance(150);
+    const beforeStop = spy.count("playStep");
+    sb.stopPlayback();
+    clock.advance(25000);
+    assert.equal(spy.count("playStep"), beforeStop);
+    assert.equal(st.isPlaying, false);
   });
 };

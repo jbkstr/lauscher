@@ -299,8 +299,8 @@ module.exports = t => {
       "theory-ear-1": ["notation-build-melodic:1", "notation-build-melodic:2"],
       "theory-ear-2": ["notation-melody-entry:1", "notation-build-mixed:3", "notation-build-mixed:4", "notation-chord-build:1", "notation-chord-build:2"],
       "theory-ear-3": ["notation-chord-build:3", "notation-chord-build:4", "notation-build-mixed:6", "notation-build-mixed:7", "notation-melody-entry:3", "notation-melody-entry:5"],
-      "advanced-music": [],
-      "entrance-ear": ["notation-build-mixed:8", "notation-chord-build:5"]
+      "advanced-music": ["notation-rhythm-entry:4", "notation-rhythm-entry:5", "notation-melody-dictation:3", "notation-melody-dictation:5", "notation-melody-dictation:6"],
+      "entrance-ear": ["notation-build-mixed:8", "notation-chord-build:5", "notation-rhythm-entry:3", "notation-rhythm-entry:5", "notation-melody-dictation:4", "notation-melody-dictation:5", "notation-melody-dictation:6"]
     };
     for (const [id, keys] of Object.entries(expected)) {
       const optional = steps(id).filter(step => step.optional && step.kind === "practice");
@@ -372,6 +372,56 @@ module.exports = t => {
     assert.equal(progress.next.step, required);
     assert.equal(progress.total, 1);
     assert.equal(sb.isLearningPathAvailable({ stages: [{ steps: [{ ...optional, optional: false }] }] }), false);
+  });
+
+  t.test("C1d-3: Freie Diktate optional in P4 & P5, 100-%-Bestandsschutz und QR-Etappenlinks kompakt", ctx => {
+    const st = ctx.resetAppState();
+    const p4 = sb.getLearningPathById("advanced-music");
+    const p5 = sb.getLearningPathById("entrance-ear");
+    assert.ok(p4 && p5);
+
+    const p4OptKeys = sb.getLearningPathSteps(p4)
+      .filter(e => e.step.optional)
+      .map(e => sb.getLearningPathStepKey(e.step));
+    const p5OptKeys = sb.getLearningPathSteps(p5)
+      .filter(e => e.step.optional)
+      .map(e => sb.getLearningPathStepKey(e.step));
+
+    for (const k of ["notation-rhythm-entry:4", "notation-rhythm-entry:5", "notation-melody-dictation:3", "notation-melody-dictation:5", "notation-melody-dictation:6"]) {
+      assert.ok(p4OptKeys.includes(k), `P4 fehlt optionaler Schritt ${k}`);
+    }
+    for (const k of ["notation-rhythm-entry:3", "notation-rhythm-entry:5", "notation-melody-dictation:4", "notation-melody-dictation:5", "notation-melody-dictation:6"]) {
+      assert.ok(p5OptKeys.includes(k), `P5 fehlt optionaler Schritt ${k}`);
+    }
+
+    // Alle Pflichtschritte von P4 und P5 als erledigt markieren -> 100 % bleiben trotz offener Diktat-Vertiefungen erhalten
+    for (const path of [p4, p5]) {
+      st.profile.levelStats = {};
+      st.profile.examHistory = [];
+      st.profile.examRefresh = {};
+      st.profile.achievements.stats.knowledgeSeen = [];
+      for (const { step } of sb.getLearningPathSteps(path)) {
+        if (step.optional) continue;
+        const key = sb.getLearningPathStepKey(step);
+        if (step.kind === "practice") st.profile.levelStats[key] = [30, 0xFFFFF, 20500, 3, 1, 0, 20507, 0];
+        else if (step.kind === "exam") st.profile.examHistory.push({ categoryKey: step.category, levelId: step.preset, percent: 95 });
+        else if (step.kind === "article") st.profile.achievements.stats.knowledgeSeen.push(key);
+      }
+      const prog = sb.getLearningPathProgress(path);
+      assert.equal(prog.complete, true, `${path.id} muss trotz offener optionaler Diktate complete sein`);
+      assert.equal(prog.pct, 100, `${path.id} muss bei 100 % bleiben`);
+      assert.ok(prog.optionalTotal >= 5 && prog.optionalDone === 0);
+
+      // QR-Etappenlinks für alle Etappen bleiben innerhalb der QR-Version-10-Grenze
+      path.stages.forEach((_, stageIdx) => {
+        const hash = sb.encodeHomeworkHash({ kind: "path", path: path.id, stage: stageIdx + 1 });
+        assert.ok(hash.length <= 213, `QR-Hash zu lang für ${path.id} Etappe ${stageIdx + 1}: ${hash.length}`);
+        const decoded = sb.parseHomeworkHash(hash);
+        assert.equal(decoded.kind, "path");
+        assert.equal(decoded.path, path.id);
+        assert.equal(decoded.stage, stageIdx + 1);
+      });
+    }
   });
 
   // ---------- Überführte Bestandstests (ehemals scripts/run-tests.js) ----------

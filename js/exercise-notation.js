@@ -33,11 +33,21 @@ function renderInlineNotationKeyPopover() {
   const activeKeyMode = normalizeNotationKeyMode(state.settings.notationKeyMode);
   const ex = state.currentExercise;
   const activeSig = ex && isNotationMode(ex.type) ? normalizeNotationKeySigId(ex.keySignatureId || "none") : "none";
-  const showNextKeyBtn = Boolean(ex && isNotationMode(ex.type) && isNotationKeyPoolMode(activeKeyMode) && !state.exam?.active);
+  const hideSingleKeySpoilers = Boolean(ex?.isMelodyDictation && ex.selfKeySignature && !ex.entryResult);
+  const showNextKeyBtn = Boolean(
+    ex && isNotationMode(ex.type)
+    && (isNotationKeyPoolMode(activeKeyMode) || (ex.isMelodyDictation && ex.selfKeySignature))
+    && !state.exam?.active
+  );
 
   const minor = (ex?.isMelodyEntry || ex?.isMelodyDictation) && ex.tonality === "minor";
   const poolBtns = [
-    { id: "none",   label: minor ? notationKeyLabel("none", true) : tr("Ohne (C-Dur)", "None (C)") },
+    {
+      id: "none",
+      label: hideSingleKeySpoilers
+        ? tr("0–3 ♯/♭ (Standard)", "0–3 ♯/♭ (Default)")
+        : (minor ? notationKeyLabel("none", true) : tr("Ohne (C-Dur)", "None (C)"))
+    },
     { id: "easy",   label: tr("1–2 ♯/♭", "1–2 ♯/♭") },
     { id: "medium", label: tr("3–4 ♯/♭", "3–4 ♯/♭") },
     { id: "hard",   label: tr("5–6 ♯/♭", "5–6 ♯/♭") },
@@ -70,10 +80,12 @@ function renderInlineNotationKeyPopover() {
       ` : ""}
     </div>
     <div class="popover-pills-row">${poolBtns}</div>
-    <div class="notation-key-pop-grid">
-      ${NOTATION_SHARP_KEY_ORDER.map(renderSigPopBtn).join("")}
-      ${NOTATION_FLAT_KEY_ORDER.map(renderSigPopBtn).join("")}
-    </div>
+    ${hideSingleKeySpoilers ? "" : `
+      <div class="notation-key-pop-grid">
+        ${NOTATION_SHARP_KEY_ORDER.map(renderSigPopBtn).join("")}
+        ${NOTATION_FLAT_KEY_ORDER.map(renderSigPopBtn).join("")}
+      </div>
+    `}
   `;
 
   pop.querySelectorAll("[data-inline-notation-key]").forEach(btn => {
@@ -104,7 +116,9 @@ function rotateNotationExerciseKeyNow() {
   if (ex.isMelodyDictation) {
     cancelListenOnlyTimers();
     stopPlayback();
-    const nextSig = resolveNotationKeySignatureId(ex.notationKeyMode, ex.keySignatureId);
+    const nextSig = typeof resolveMelodyDictationKeySigForLevel === "function"
+      ? resolveMelodyDictationKeySigForLevel(ex.level, ex.notationKeyMode, ex.keySignatureId)
+      : resolveNotationKeySignatureId(ex.notationKeyMode, ex.keySignatureId);
     state.currentExercise = createMelodyDictationExercise({
       level: ex.level,
       keySignatureId: nextSig,

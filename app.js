@@ -811,7 +811,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
     if (mode === "notation-melody-dictation" && ex?.isMelodyDictation) {
-      playMelodyDictationTonic();
+      if (ex.hasIntroCadence) playMelodyDictationCadenceOnly();
+      else playMelodyDictationTonic();
       return;
     }
     await ensureAudioReady();

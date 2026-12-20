@@ -1528,8 +1528,13 @@ function renderUI() {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Metronom", "Metronome");
     if (tonicRefBtn) tonicRefBtn.title = `${tr("Metronom", "Metronome")} · ${ex.meterKey}`;
   } else if (isNotationMelodyDictation) {
-    if (tonicRefLabel) tonicRefLabel.textContent = tr("Tonika", "Tonic");
-    if (tonicRefBtn) tonicRefBtn.title = `${tr("Grundton anhören", "Hear tonic")} · ${ex.keyName}`;
+    if (ex.hasIntroCadence) {
+      if (tonicRefLabel) tonicRefLabel.textContent = tr("Kadenz", "Cadence");
+      if (tonicRefBtn) tonicRefBtn.title = `${tr("Einleitende Kadenz anhören", "Hear intro cadence")} · ${ex.keyName}`;
+    } else {
+      if (tonicRefLabel) tonicRefLabel.textContent = tr("Tonika", "Tonic");
+      if (tonicRefBtn) tonicRefBtn.title = `${tr("Grundton anhören", "Hear tonic")} · ${ex.keyName}`;
+    }
   } else if (isRhythmMeter) {
     if (tonicRefLabel) tonicRefLabel.textContent = tr("Viertel-Puls", "Quarter Pulse");
     if (tonicRefBtn) tonicRefBtn.title = tr("1 Takt Viertelpuls im aktuellen Tempo anhören", "Hear 1 bar of quarter-note pulse at the current tempo");

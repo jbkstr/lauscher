@@ -4,6 +4,10 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 
 ## Unreleased
 
+**Added**
+- Added Level 6 (advanced course / music-college level) to free melody dictation: 4-bar 4/4 dictations in mixed major and harmonic minor with an ambitus beyond one octave, an introductory full cadence (I–IV–V–I / i–iv–V–i, also replayable via the cadence reference button), and a spoiler-free key-signature entry control (`♭`/`♯` stepper with undo and differentiated key-signature feedback).
+- Linked free rhythm and melody dictations as optional deepening steps in the Advanced Music Course (P4) and Music College Foundations (P5) learning paths without affecting existing 100% completions.
+
 **Improved**
 - Overhauled the refresher system so higher mastered or actively practised levels supersede lower ones in the same track, intervals stretch from 14 to 180 days with a 3-task check, gentle step-back and permanent completion, category pages show at most one refresher suggestion with a "Later" snooze button, passed exams refresh covered practice levels and supersede lower exam repeats, and daily rounds & reminders focus on the active learning path or chosen focuses with a cooldown between refresher rounds.
 

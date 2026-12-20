@@ -160,10 +160,12 @@ module.exports = (t) => {
       return {
         name: type,
         async correct() {
+          if (ex.selfKeySignature) ex.draftKeySignatureId = ex.keySignatureId;
           ex.draftBars = sb.cloneMelodyDictBars(ex.targetBars);
           sb.finishMelodyDictation(ex, false);
         },
         async wrong() {
+          if (ex.selfKeySignature) ex.draftKeySignatureId = ex.keySignatureId === "none" ? "G" : "none";
           ex.draftBars = ex.targetBars.map(() => {
             const rest = [];
             let rem = ex.barTicks;

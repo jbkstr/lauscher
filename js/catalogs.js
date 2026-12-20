@@ -378,7 +378,7 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
   "notation-melody-dictation": Object.freeze({
     label: "Notation • Melodiediktat (frei)", category: "notation", kind: "mix",
     levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
-    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
+    levels: Object.freeze([1, 2, 3, 4, 5, 6]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
   "notation-chord-build": Object.freeze({
