@@ -3972,6 +3972,23 @@
   justify-content: center;
   text-align: center;
 }
+/* „Prüfen“/„Weiter“ (Intervalle/Akkorde bilden, Melodielücken) waagerecht und senkrecht mittig. */
+#viewExercise .entry-footer [data-entry-check] {
+  align-items: center;
+  line-height: 1.2;
+}
+#viewExercise .entry-footer .entry-check-label {
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+/* Moderne Browser (Safari 18.2+ / iOS 18.2+ / Chrome 133+): exakte optische Versal-Mitte ohne Schätzwert */
+@supports (text-box-trim: trim-both) and (text-box-edge: cap alphabetic) {
+  :root:not([data-lang="ur"]):not([data-lang="ar"]) #viewExercise .entry-footer .entry-check-label {
+    text-box-trim: trim-both;
+    text-box-edge: cap alphabetic;
+  }
+}
 .entry-footer button:disabled, .entry-controls button:disabled { opacity: .58; }
 .entry-feedback.is-error { color: var(--status-err-text); }
 #viewExercise .entry-controls button:not([aria-pressed="true"]) {

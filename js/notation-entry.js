@@ -302,7 +302,10 @@ function renderNotationEntryControls(ex, grid) {
   check.type = "button";
   check.className = "btn-primary-action";
   check.dataset.entryCheck = "1";
-  check.textContent = ex.entryResult ? tr("Weiter", "Next") : tr("Prüfen", "Check");
+  const checkLabel = document.createElement("span");
+  checkLabel.className = "entry-check-label";
+  checkLabel.textContent = ex.entryResult ? tr("Weiter", "Next") : tr("Prüfen", "Check");
+  check.appendChild(checkLabel);
   const resolved = Boolean(ex.entryResult);
   check.addEventListener("click", () => {
     if (resolved) advanceNotationBuild(ex);
