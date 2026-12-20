@@ -1717,6 +1717,14 @@
   grid-column: 2 / span 2;
 }
 
+#viewExercise .nts-choices-grid > .degree-btn.nts-choice-btn,
+#viewExercise.fit-1 .nts-choices-grid > .degree-btn.nts-choice-btn,
+#viewExercise.fit-2 .nts-choices-grid > .degree-btn.nts-choice-btn,
+#viewExercise.fit-3 .nts-choices-grid > .degree-btn.nts-choice-btn,
+#viewExercise.fit-3.fit-4 .nts-choices-grid > .degree-btn.nts-choice-btn {
+  width: 100%;
+}
+
 .nts-choices-grid.is-flow {
   grid-template-columns: 1fr;
   gap: 0.42rem;

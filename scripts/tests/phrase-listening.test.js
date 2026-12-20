@@ -183,4 +183,28 @@ module.exports = t => {
       assert.equal(spy.soundCalls().length, 0);
     }
   });
+
+  t.test("Fehlerhören & Merkmale: Antwort-Grid nutzt volle Kachelbreite ohne grid-intervals oder Spezialmodus-Reste", ctx => {
+    const state = ctx.resetAppState();
+    const dom = ctx.dom();
+    const grid = dom.el("degreeButtonsGrid");
+    grid.classList.add("degrees-grid", "cadence-dict-grid", "voice-listening-grid", "tv-dict-grid", "entry-grid");
+    state.currentView = "exercise";
+
+    for (const mode of modes) {
+      for (let level = 1; level <= 5; level++) {
+        sb.applyFullExerciseConfigToState({ mode, level });
+        sb.generateExercise();
+        sb.renderExerciseChoiceButtonsGrid(state.currentExercise, grid);
+        assert.ok(grid.classList.contains("degrees-grid"), `${mode} L${level} behält degrees-grid`);
+        assert.ok(grid.classList.contains("grid-notation-symbols"), `${mode} L${level} setzt grid-notation-symbols`);
+        assert.ok(grid.classList.contains("grid-theory"), `${mode} L${level} setzt grid-theory`);
+        assert.equal(grid.classList.contains("grid-intervals"), false, `${mode} L${level} ohne grid-intervals`);
+        assert.equal(grid.classList.contains("cadence-dict-grid"), false);
+        assert.equal(grid.classList.contains("voice-listening-grid"), false);
+        assert.equal(grid.classList.contains("tv-dict-grid"), false);
+        assert.equal(grid.classList.contains("entry-grid"), false);
+      }
+    }
+  });
 };

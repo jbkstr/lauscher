@@ -2347,15 +2347,16 @@ function renderExerciseChoiceButtonsGrid(ex, btnGrid = document.getElementById("
   btnGrid.innerHTML = "";
   btnGrid.classList.toggle("entry-grid", Boolean(ex.isNotationEntry));
   const isInterval = !isCadence;
-  btnGrid.classList.toggle("grid-intervals", isInterval && !isNotationSymbols);
+  const isChoiceGridMode = isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type);
+  btnGrid.classList.toggle("grid-intervals", isInterval && !isChoiceGridMode);
   btnGrid.classList.toggle("grid-chords", isChordMode(ex.type) || isNotationChordChoice || isRhythmGroove || isProd || isModes);
-  btnGrid.classList.toggle("grid-notation-symbols", isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type));
+  btnGrid.classList.toggle("grid-notation-symbols", isChoiceGridMode);
   btnGrid.classList.toggle("is-svg-choices", isNotationSymbols && ex.promptKind === "meaning-to-symbol");
   btnGrid.classList.toggle("is-flow-choices", isNotationSymbols && ex.promptKind === "flow-order");
 
   btnGrid.classList.toggle("grid-theory", isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type));
   if (ex.isNotationEntry) return renderNotationEntryControls(ex, btnGrid);
-  if (isNotationSymbols || isNotationTheoryMode(ex.type) || isPhraseListeningMode(ex.type)) {
+  if (isChoiceGridMode) {
     const choices = Array.isArray(ex.choices) ? ex.choices : [];
     btnGrid.style.removeProperty("--max-cols");
     const gridWrap = document.createElement("div");
