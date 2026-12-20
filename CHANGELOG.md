@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Prepared an isolated sung-phrase evaluator with shared octave alignment, transition handling and synthetic pitch-trace tests.
 - Added Level 6 (advanced course / music-college level) to free melody dictation: 4-bar 4/4 dictations in mixed major and harmonic minor with an ambitus beyond one octave, an introductory full cadence (I–IV–V–I / i–iv–V–i, also replayable via the cadence reference button), and a spoiler-free key-signature entry control (`♭`/`♯` stepper with undo and differentiated key-signature feedback).
 - Linked free rhythm and melody dictations as optional deepening steps in the Advanced Music Course (P4) and Music College Foundations (P5) learning paths without affecting existing 100% completions.
 

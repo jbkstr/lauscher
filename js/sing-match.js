@@ -248,6 +248,192 @@ function evaluateSungPitch(frames, targetMidi, cfg = SING_MATCH_CONFIG) {
   };
 }
 
+const SING_SEQUENCE_CONFIG = Object.freeze({
+  hitToleranceSemis: 0.65,
+  closeToleranceSemis: 0.3,
+  nearMissSemis: 1.6,
+  onsetSkipMs: 120,
+  stableStepSemis: 0.55,
+  stableSpreadSemis: 0.85,
+  maxGapMs: 140,
+  minRunMs: 220,
+  minVoicedFraction: 0.5,
+  hopMs: 25,
+  mergeSamePitchGapMs: 420,
+  mergeSamePitchSemis: 0.65,
+  maxTransitionRunMs: 260,
+  missingPenalty: 2.2,
+  extraPenalty: 1.4,
+  transitionExtraPenalty: 0.65,
+  maxMatchDeviationSemis: 3.5,
+  octaveShifts: Object.freeze([-24, -12, 0, 12, 24])
+});
+
+// MIDI-Dezimalwerte und aufsummierte DP-Kosten können Rundungsfehler enthalten.
+const SING_SEQUENCE_EPSILON = 1e-9;
+
+/**
+ * Stabile Phrasentöne mit ihrer tatsächlichen Dauer und optionaler Zusammenführung.
+ */
+function extractSungSequenceRuns(frames, options = {}) {
+  const { cfg = SING_SEQUENCE_CONFIG, allowImmediateRepeats = false } = options;
+  // Die Einton-Segmentierung kürzt beim Anschleifen auch die Dauer.
+  // Für Übergänge und Atempausen brauchen wir die ungekürzten Run-Grenzen.
+  const segmentationCfg = {
+    ...cfg,
+    stableStepSemis: cfg.stableStepSemis + SING_SEQUENCE_EPSILON,
+    stableSpreadSemis: cfg.stableSpreadSemis + SING_SEQUENCE_EPSILON
+  };
+  const trimmedRuns = findSungPitchRuns(frames, { ...segmentationCfg, minRunMs: 0 });
+  const trimmedByEnd = new Map(trimmedRuns.map(run => [run.endT, run]));
+  const rawRuns = findSungPitchRuns(frames, { ...segmentationCfg, onsetSkipMs: 0 });
+  const runs = [];
+  let frameIndex = 0;
+
+  for (const raw of rawRuns) {
+    // Vereinzelte Pitch-Spikes können durch maxGapMs eine lange Zeitspanne
+    // überbrücken. Ein gültiger Ton braucht auch genügend stimmhafte Messpunkte.
+    let voicedCount = 0;
+    while (frameIndex < frames.length) {
+      const frame = frames[frameIndex];
+      if (frame && frame.t > raw.endT) break;
+      if (frame && frame.t >= raw.startT && frame.voiced && Number.isFinite(frame.midi)) {
+        voicedCount++;
+      }
+      frameIndex++;
+    }
+    const voicedMs = voicedCount * cfg.hopMs;
+    const minVoicedFraction = cfg.minVoicedFraction ?? SING_SEQUENCE_CONFIG.minVoicedFraction;
+    if (voicedMs < cfg.minRunMs || voicedMs < raw.durationMs * minVoicedFraction) continue;
+
+    const next = { ...raw, median: trimmedByEnd.get(raw.endT)?.median ?? raw.median };
+    const prev = runs[runs.length - 1];
+    if (!allowImmediateRepeats && prev &&
+        Math.abs(next.median - prev.median) <= cfg.mergeSamePitchSemis + SING_SEQUENCE_EPSILON &&
+        next.startT - prev.endT <= cfg.mergeSamePitchGapMs) {
+      const durationMs = prev.durationMs + next.durationMs;
+      prev.median = (prev.median * prev.durationMs + next.median * next.durationMs) / durationMs;
+      prev.endT = next.endT;
+      prev.durationMs = durationMs;
+    } else {
+      runs.push(next);
+    }
+  }
+
+  return runs.map(run => ({ ...run, isTransition: run.durationMs <= cfg.maxTransitionRunMs }));
+}
+
+/** Minimale Kosten einer monotonen Zuordnung für eine feste Oktavlage. */
+function alignSungSequenceRuns(runs, targets, cfg) {
+  const n = targets.length;
+  const m = runs.length;
+  const cells = Array.from({ length: n + 1 }, () => Array(m + 1).fill(null));
+  cells[0][0] = { cost: 0, hits: 0, step: null };
+
+  for (let i = 0; i <= n; i++) {
+    for (let j = 0; j <= m; j++) {
+      const consider = (previous, cost, hits, step) => {
+        const candidate = { cost: previous.cost + cost, hits: previous.hits + hits, step };
+        const current = cells[i][j];
+        if (!current || candidate.cost < current.cost - SING_SEQUENCE_EPSILON ||
+            (Math.abs(candidate.cost - current.cost) <= SING_SEQUENCE_EPSILON &&
+             candidate.hits > current.hits)) {
+          cells[i][j] = candidate;
+        }
+      };
+      if (i && j) {
+        const absDev = Math.abs(runs[j - 1].median - targets[i - 1]);
+        if (absDev <= cfg.maxMatchDeviationSemis + SING_SEQUENCE_EPSILON) {
+          const isHit = absDev <= cfg.hitToleranceSemis + SING_SEQUENCE_EPSILON;
+          consider(cells[i - 1][j - 1], isHit ? absDev * 0.5 : absDev, isHit ? 1 : 0, "match");
+        }
+      }
+      if (i) {
+        consider(cells[i - 1][j], cfg.missingPenalty, 0, "missing");
+      }
+      if (j) {
+        const penalty = runs[j - 1].isTransition ? cfg.transitionExtraPenalty : cfg.extraPenalty;
+        consider(cells[i][j - 1], penalty, 0, "extra");
+      }
+    }
+  }
+
+  const runIndices = Array(n).fill(null);
+  let i = n;
+  let j = m;
+  while (i || j) {
+    const step = cells[i][j].step;
+    if (step === "match") {
+      runIndices[--i] = --j;
+    } else if (step === "missing") {
+      i--;
+    } else {
+      j--;
+    }
+  }
+  return { cost: cells[n][m].cost, runIndices };
+}
+
+/** Bewertet eine Tonfolge mit einer einzigen gemeinsamen Oktavverschiebung. */
+function evaluateSungSequence(frames, targetMidis, options = {}) {
+  const { cfg = SING_SEQUENCE_CONFIG } = options;
+  const totalTargets = targetMidis.length;
+  const missingNotes = targetMidis.map((m, index) => ({
+    index, targetMidi: m, shiftedTargetMidi: m,
+    status: "missing", sungMidi: null, deviation: null,
+    direction: null, nearMiss: false, durationMs: 0, runIndex: null
+  }));
+  const runs = totalTargets ? extractSungSequenceRuns(frames, options) : [];
+  if (!runs.length) {
+    return {
+      status: "none", octaveShift: 0, hitCount: 0, matchedCount: 0,
+      totalTargets, notes: missingNotes, runs: [], extraRuns: [], majorExtraCount: 0
+    };
+  }
+
+  let best = null;
+  for (const shift of cfg.octaveShifts) {
+    const shiftedTargets = targetMidis.map(m => m + shift);
+    const { cost, runIndices } = alignSungSequenceRuns(runs, shiftedTargets, cfg);
+    const notes = missingNotes.map((note, index) => {
+      const shiftedTargetMidi = shiftedTargets[index];
+      const runIndex = runIndices[index];
+      if (runIndex === null) return { ...note, shiftedTargetMidi };
+
+      const run = runs[runIndex];
+      const deviation = run.median - shiftedTargetMidi;
+      const isHit = Math.abs(deviation) <= cfg.hitToleranceSemis + SING_SEQUENCE_EPSILON;
+      const direction = deviation > cfg.closeToleranceSemis + SING_SEQUENCE_EPSILON ? "high"
+        : (deviation < -cfg.closeToleranceSemis - SING_SEQUENCE_EPSILON ? "low" : "center");
+      return {
+        ...note, shiftedTargetMidi, runIndex, deviation, direction,
+        status: isHit ? "hit" : "miss",
+        nearMiss: !isHit && Math.abs(deviation) <= cfg.nearMissSemis + SING_SEQUENCE_EPSILON,
+        sungMidi: run.median, durationMs: run.durationMs
+      };
+    });
+    const hitCount = notes.filter(note => note.status === "hit").length;
+    if (!best || hitCount > best.hitCount ||
+        (hitCount === best.hitCount && (cost < best.cost - SING_SEQUENCE_EPSILON ||
+          (Math.abs(cost - best.cost) <= SING_SEQUENCE_EPSILON &&
+           Math.abs(shift) < Math.abs(best.octaveShift))))) {
+      best = { octaveShift: shift, hitCount, cost, notes, runIndices };
+    }
+  }
+
+  const matchedIndices = new Set(best.runIndices.filter(index => index !== null));
+  const extraRuns = runs.map((run, runIndex) => ({ runIndex, ...run }))
+    .filter(run => !matchedIndices.has(run.runIndex));
+  const majorExtraCount = extraRuns.filter(run => !run.isTransition).length;
+  const { octaveShift, hitCount, notes } = best;
+  const status = hitCount === totalTargets && majorExtraCount === 0 ? "hit"
+    : (hitCount > 0 ? "partial" : "miss");
+  return {
+    status, octaveShift, hitCount, matchedCount: matchedIndices.size,
+    totalTargets, notes, runs, extraRuns, majorExtraCount
+  };
+}
+
 // ---------- Mikrofon-Sitzung ----------
 
 function isSingMatchExercise(ex = state.currentExercise) {
