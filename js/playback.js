@@ -1701,6 +1701,10 @@ async function repeatSolfegeTargetTone() {
     playTwoVoiceSingleBar(ex);
     return;
   }
+  if (ex.type === "cadence-dictation") {
+    playCadenceDictationSection(ex);
+    return;
+  }
   if (ex.type === "rhythm-tap") {
     await playRhythmTapDemoOnly();
     return;
@@ -1787,7 +1791,7 @@ function syncListenOnlyUI() {
   const btn = document.getElementById("listenOnlyBtn");
   const lbl = document.getElementById("listenOnlyBtnLabel");
   const active = Boolean(state.listenOnly?.active);
-  const hideForMode = state.currentExercise?.isNotationEntry || state.currentExercise?.type === "voice-listening" || state.currentExercise?.type === "notation-two-voice" || Boolean(state.exam?.active) || Boolean(state.dailyRound?.active) || Boolean(state.practiceMix?.active) || isNotationSymbolsMode(state.currentExercise?.type) || isSingMatchMode(state.currentExercise?.type) || isMidiPlayMode(state.currentExercise?.type);
+  const hideForMode = state.currentExercise?.isNotationEntry || state.currentExercise?.type === "voice-listening" || state.currentExercise?.type === "notation-two-voice" || state.currentExercise?.type === "cadence-dictation" || Boolean(state.exam?.active) || Boolean(state.dailyRound?.active) || Boolean(state.practiceMix?.active) || isNotationSymbolsMode(state.currentExercise?.type) || isSingMatchMode(state.currentExercise?.type) || isMidiPlayMode(state.currentExercise?.type);
   if (syncNotationPaceVisibility() && typeof queueFitExerciseLayout === "function") queueFitExerciseLayout(true);
   if (btn) {
     btn.classList.toggle("hidden", hideForMode);

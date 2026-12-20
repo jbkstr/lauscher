@@ -211,6 +211,42 @@ module.exports = (t) => {
         },
       };
     }
+    if (ex.isCadenceDictation) {
+      return {
+        name: type,
+        async correct() {
+          for (let i = 0; i < ex.length; i++) ex.draftSymbols[i] = ex.degrees[i];
+          for (const id of ex.requiredVoices) {
+            const { clefId, bars } = ex.score.voices[id];
+            ex.editor.drafts[id] = bars.map(bar => {
+              const resolved = sb.resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId, draftMode: false });
+              return resolved.map(ev => ({
+                ...sb.cloneVoiceDictationBar([ev])[0],
+                sign: ev.kind === "note" ? (ev.note?.shownAccidental || 0) : 0
+              }));
+            });
+          }
+          sb.finishCadenceDictation(ex, false);
+        },
+        async wrong() {
+          const pool = sb.getCadenceDictationPool(ex.level, ex.tonality);
+          for (let i = 0; i < ex.length; i++) {
+            ex.draftSymbols[i] = i === 0 ? (pool.find(k => k !== ex.degrees[0]) || ex.degrees[0]) : ex.degrees[i];
+          }
+          for (const id of ex.requiredVoices) {
+            const { clefId, bars } = ex.score.voices[id];
+            ex.editor.drafts[id] = bars.map(bar => {
+              const resolved = sb.resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId, draftMode: false });
+              return resolved.map(ev => ({
+                ...sb.cloneVoiceDictationBar([ev])[0],
+                sign: ev.kind === "note" ? (ev.note?.shownAccidental || 0) : 0
+              }));
+            });
+          }
+          sb.finishCadenceDictation(ex, false);
+        },
+      };
+    }
     if (ex.isChordReading || ex.isIntervalReading) {
       return {
         name: type,

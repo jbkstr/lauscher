@@ -268,6 +268,20 @@
       w.finishTwoVoiceDictation(ex, false);
       return true;
     }
+    if (ex.isCadenceDictation) {
+      const pool = w.getCadenceDictationPool(ex.level, ex.tonality);
+      for (let i = 0; i < ex.length; i++) {
+        ex.draftSymbols[i] = i === 0 ? (pool.find(k => k !== ex.degrees[0]) || ex.degrees[0]) : ex.degrees[i];
+      }
+      for (const voiceId of ex.requiredVoices) {
+        ex.editor.drafts[voiceId] = w.cloneMelodyDictBars(ex.score.voices[voiceId].bars);
+        if (voiceId === "upper" && ex.editor.drafts.upper[0]?.[0]) {
+          ex.editor.drafts.upper[0][0].staffStep += 2;
+        }
+      }
+      w.finishCadenceDictation(ex, false);
+      return true;
+    }
     if (!Array.isArray(ex.choices)) return false;
     if (ex.isNotationEntry) {
       w.changeNotationEntry(ex, ex.isMelodyEntry ? -4 : ex.targetItem.tones[0].staffStep, 0);

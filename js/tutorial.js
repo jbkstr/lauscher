@@ -352,6 +352,8 @@ function getTutorialMeta(groupId, ex) {
       return { title: melodyDictationTitle(), intro: melodyDictationHint(), listen: melodyDictationPrompt(), answerPrompt: melodyDictationHint };
     case "notation-two-voice":
       return { title: twoVoiceDictationTitle(), intro: twoVoiceDictationHint(), listen: twoVoiceDictationTitle(), answerPrompt: twoVoiceDictationHint };
+    case "cadence-dictation":
+      return { title: cadenceDictationTitle(), intro: cadenceDictationHint(), listen: cadenceDictationTitle(), answerPrompt: cadenceDictationHint };
     case "notation-chord-build":
       return { title: chordEntryTitle(), intro: chordEntryHint(), listen: notationBuildPrompt(ex), answerPrompt: chordEntryHint };
     case "notation-build":

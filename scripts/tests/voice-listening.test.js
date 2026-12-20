@@ -241,11 +241,11 @@ module.exports = t => {
       sb.openDailyRoundSummary = origOpenSummary;
     }
 
-    // Profil-Migration Schema 9 → 10
+    // Profil-Migration Schema 9 → 10 (und aktuelle Zielversion)
     const migrated = sb.migrateUserProfileSchema({ schemaVersion: 9, practice: { difficulty: 3 } });
-    assert.equal(migrated.schemaVersion, 10);
+    assert.equal(migrated.schemaVersion, getLex("PROFILE_SCHEMA_VERSION"));
     assert.equal(migrated.practice.voiceListeningLevel, 1);
-    const preserved = sb.sanitizeUserProfile({ schemaVersion: 10, practice: { mode: "voice-listening", voiceListeningLevel: 5 } });
+    const preserved = sb.sanitizeUserProfile({ schemaVersion: getLex("PROFILE_SCHEMA_VERSION"), practice: { mode: "voice-listening", voiceListeningLevel: 5 } });
     assert.equal(preserved.practice.voiceListeningLevel, 5);
   });
 };

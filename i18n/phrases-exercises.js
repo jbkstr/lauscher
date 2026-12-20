@@ -18104,5 +18104,875 @@ registerColocatedPhrases({
     ur: "درست! اب مکمل، اوپری اور نچلی آواز کا موازنہ کرو۔",
     tr: "Doğru! Şimdi tüm dokuyu, üst ve alt sesi karşılaştır.",
     ar: "صحيح! قارن الآن بين الكل والصوتين العلوي والسفلي."
+  },
+  "Akkordfolgen-Diktat": {
+    fr: "Dictée d'enchaînements d'accords",
+    es: "Dictado de progresiones",
+    it: "Dettato di progressioni",
+    pl: "Dyktando pochodów akordów",
+    uk: "Диктант акордових послідовностей",
+    ur: "کورڈ پروگریشن املا",
+    tr: "Akor Dizisi Diktesi",
+    ar: "إملاء تتابعات الكوردات"
+  },
+  "Höre vierstimmige Akkordfolgen und notiere Symbole, Stellung sowie Bass und Oberstimme.": {
+    fr: "Écoute des enchaînements à quatre voix et note les chiffrages, renversements, la basse et le soprano.",
+    es: "Escucha progresiones a cuatro voces y anota los cifrados, inversiones, el bajo y la voz superior.",
+    it: "Ascolta progressioni a quattro voci e annota simboli, rivolti, basso e soprano.",
+    pl: "Posłuchaj pochodów czterogłosowych i zapisz symbole, przewroty, bas oraz sopran.",
+    uk: "Прослухай чотириголосі послідовності та запиши символи, обернення, бас і сопрано.",
+    ur: "چار آوازوں والی کورڈ ترتیب سنیں اور علامتیں، الٹ پلٹ، بیس اور اوپری آواز لکھیں۔",
+    tr: "Dört sesli akor dizilerini dinle; sembolleri, çevrimleri, bası ve üst sesi yaz.",
+    ar: "استمع إلى تتابعات رباعية الأصوات واكتب الرموز والانقلابات والباص والصوت العلوي."
+  },
+  "2 Schlussakkorde (Dur)": {
+    fr: "2 accords de cadence (majeur)",
+    es: "2 acordes de cadencia (mayor)",
+    it: "2 accordi di cadenza (maggiore)",
+    pl: "2 akordy kadencji (dur)",
+    uk: "2 акорди кадансу (мажор)",
+    ur: "2 کیڈنس کورڈز (میجر)",
+    tr: "2 Kadans Akoru (Majör)",
+    ar: "كوردان ختاميان (كبير)"
+  },
+  "3 Akkorde · Umkehrungen": {
+    fr: "3 accords · Renversements",
+    es: "3 acordes · Inversiones",
+    it: "3 accordi · Rivolti",
+    pl: "3 akordy · Przewroty",
+    uk: "3 акорди · Обернення",
+    ur: "3 کورڈز · الٹ پلٹ",
+    tr: "3 Akor · Çevrimler",
+    ar: "3 كوردات · الانقلابات"
+  },
+  "4 Akkorde · mit Bass": {
+    fr: "4 accords · avec basse",
+    es: "4 acordes · con bajo",
+    it: "4 accordi · con basso",
+    pl: "4 akordy · z basem",
+    uk: "4 акорди · з басом",
+    ur: "4 کورڈز · بیس کے ساتھ",
+    tr: "4 Akor · Bas ile",
+    ar: "4 كوردات · مع الباص"
+  },
+  "4 Akkorde · Außenstimmen": {
+    fr: "4 accords · Voix extrêmes",
+    es: "4 acordes · Voces extremas",
+    it: "4 accordi · Voci estreme",
+    pl: "4 akordy · Głosy skrajne",
+    uk: "4 акорди · Крайні голоси",
+    ur: "4 کورڈز · بیرونی آوازیں",
+    tr: "4 Akor · Dış Sesler",
+    ar: "4 كوردات · الصوتان الخارجيان"
+  },
+  "12 Akkorde · 3 Abschnitte": {
+    fr: "12 accords · 3 sections",
+    es: "12 acordes · 3 secciones",
+    it: "12 accordi · 3 sezioni",
+    pl: "12 akordów · 3 odcinki",
+    uk: "12 акордів · 3 розділи",
+    ur: "12 کورڈز · 3 حصے",
+    tr: "12 Akor · 3 Bölüm",
+    ar: "12 كورداً · 3 مقاطع"
+  },
+  "Grundstellung · nur Symbole": {
+    fr: "État fondamental · symboles seuls",
+    es: "Estado fundamental · solo símbolos",
+    it: "Stato fondamentale · solo simboli",
+    pl: "Postać zasadnicza · same symbole",
+    uk: "Основний вид · лише символи",
+    ur: "بنیادی حالت · صرف علامتیں",
+    tr: "Kök durum · yalnızca semboller",
+    ar: "الوضع الأساسي · رموز فقط"
+  },
+  "Dur · Symbole mit 1. Umkehrung": {
+    fr: "Majeur · symboles avec 1er renversement",
+    es: "Mayor · símbolos con 1.ª inversión",
+    it: "Maggiore · simboli con 1° rivolto",
+    pl: "Dur · symbole z 1. przewrotem",
+    uk: "Мажор · символи з 1-м оберненням",
+    ur: "میجر · پہلے الٹ پلٹ کے ساتھ علامتیں",
+    tr: "Majör · 1. çevrimli semboller",
+    ar: "كبير · رموز مع الانقلاب الأول"
+  },
+  "Dur & Moll · Symbole, Stellung & notierter Bass": {
+    fr: "Majeur & mineur · symboles, renversement & basse notée",
+    es: "Mayor y menor · símbolos, inversión y bajo escrito",
+    it: "Maggiore e minore · simboli, rivolto e basso scritto",
+    pl: "Dur i moll · symbole, przewrót i zapis basu",
+    uk: "Мажор і мінор · символи, обернення та нотація баса",
+    ur: "میجر اور مائنر · علامتیں، حالت اور لکھا ہوا بیس",
+    tr: "Majör ve minör · semboller, çevrim ve yazılı bas",
+    ar: "كبير وصغير · الرموز والانقلاب وتدوين الباص"
+  },
+  "Mit V⁷ & Umkehrungen · Symbole, Bass & Oberstimme": {
+    fr: "Avec V⁷ & renversements · symboles, basse & soprano",
+    es: "Con V⁷ e inversiones · símbolos, bajo y soprano",
+    it: "Con V⁷ e rivolti · simboli, basso e soprano",
+    pl: "Z V⁷ i przewrotami · symbole, bas i sopran",
+    uk: "З V⁷ і оберненнями · символи, бас і сопрано",
+    ur: "V⁷ اور الٹ پلٹ کے ساتھ · علامتیں، بیس اور سوپرانو",
+    tr: "V⁷ ve çevrimlerle · semboller, bas ve üst ses",
+    ar: "مع V⁷ والانقلابات · الرموز والباص والصوت العلوي"
+  },
+  "Zusammenhängender Satz (3×4) · Symbole & Außenstimmen": {
+    fr: "Phrase continue (3×4) · symboles & voix extrêmes",
+    es: "Frase continua (3×4) · símbolos y voces extremas",
+    it: "Frase continua (3×4) · simboli e voci estreme",
+    pl: "Ciągła fraza (3×4) · symbole i głosy skrajne",
+    uk: "Суцільна побудова (3×4) · символи та крайні голоси",
+    ur: "مسلسل جملہ (3×4) · علامتیں اور بیرونی آوازیں",
+    tr: "Kesintisiz cümle (3×4) · semboller ve dış sesler",
+    ar: "عبارة متصلة (3×4) · الرموز والصوتان الخارجيان"
+  },
+  "1. Umk. (⁶)": {
+    fr: "1er renv. (⁶)",
+    es: "1.ª inv. (⁶)",
+    it: "1° riv. (⁶)",
+    pl: "1. przewr. (⁶)",
+    uk: "1-е об. (⁶)",
+    ur: "پہلا الٹ (⁶)",
+    tr: "1. çevr. (⁶)",
+    ar: "انقلاب 1 (⁶)"
+  },
+  "Quartsext (⁶₄)": {
+    fr: "Quarte et sixte (⁶₄)",
+    es: "Cuarta y sexta (⁶₄)",
+    it: "Quarta e sesta (⁶₄)",
+    pl: "Kwartsekstowy (⁶₄)",
+    uk: "Квартсекст (⁶₄)",
+    ur: "چوتھا چھٹا (⁶₄)",
+    tr: "Dört-altı (⁶₄)",
+    ar: "رباعي سداسي (⁶₄)"
+  },
+  "1. Umkehrung (Terz im Bass)": {
+    fr: "1er renversement (tierce à la basse)",
+    es: "1.ª inversión (tercera en el bajo)",
+    it: "1° rivolto (terza al basso)",
+    pl: "1. przewrót (tercja w basie)",
+    uk: "1-е обернення (терція в басі)",
+    ur: "پہلا الٹ پلٹ (تیسرا سر بیس میں)",
+    tr: "1. çevrim (basta üçlü)",
+    ar: "الانقلاب الأول (الثالثة في الباص)"
+  },
+  "2. Umkehrung (Quinte im Bass)": {
+    fr: "2e renversement (quinte à la basse)",
+    es: "2.ª inversión (quinta en el bajo)",
+    it: "2° rivolto (quinta al basso)",
+    pl: "2. przewrót (kwinta w basie)",
+    uk: "2-е обернення (квінта в басі)",
+    ur: "دوسرا الٹ پلٹ (پانچواں سر بیس میں)",
+    tr: "2. çevrim (basta beşli)",
+    ar: "الانقلاب الثاني (الخامسة في الباص)"
+  },
+  "Grundstellung (Grundton im Bass)": {
+    fr: "État fondamental (fondamentale à la basse)",
+    es: "Estado fundamental (fundamental en el bajo)",
+    it: "Stato fondamentale (fondamentale al basso)",
+    pl: "Postać zasadnicza (pryma w basie)",
+    uk: "Основний вид (прима в басі)",
+    ur: "بنیادی حالت (بنیادی سر بیس میں)",
+    tr: "Kök durum (basta kök ses)",
+    ar: "الوضع الأساسي (الأساس في الباص)"
+  },
+  "Symbol": {
+    fr: "Symbole",
+    es: "Símbolo",
+    it: "Simbolo",
+    pl: "Symbol",
+    uk: "Символ",
+    ur: "علامت",
+    tr: "Sembol",
+    ar: "الرمز"
+  },
+  "enharmonische Schreibweise": {
+    fr: "orthographe enharmonique",
+    es: "escritura enarmónica",
+    it: "scrittura enarmonica",
+    pl: "zapis enharmoniczny",
+    uk: "енгармонічний запис",
+    ur: "انہارمونک ہجے",
+    tr: "enharmonik yazım",
+    ar: "تهجئة مترادفة صوتياً"
+  },
+  "eine Oktave zu hoch": {
+    fr: "une octave trop haut",
+    es: "una octava demasiado alto",
+    it: "un'ottava troppo alto",
+    pl: "o oktawę za wysoko",
+    uk: "на октаву зависоко",
+    ur: "ایک آکٹیو بہت اونچا",
+    tr: "bir oktav fazla tiz",
+    ar: "أعلى بأوكتاف"
+  },
+  "eine Oktave zu tief": {
+    fr: "une octave trop bas",
+    es: "una octava demasiado bajo",
+    it: "un'ottava troppo basso",
+    pl: "o oktawę za nisko",
+    uk: "на октаву занизько",
+    ur: "ایک آکٹیو بہت نیچا",
+    tr: "bir oktav fazla pes",
+    ar: "أخفض بأوكتاف"
+  },
+  "Symbol prüfen": {
+    fr: "vérifier le symbole",
+    es: "revisar el símbolo",
+    it: "controlla il simbolo",
+    pl: "sprawdź symbol",
+    uk: "перевір символ",
+    ur: "علامت چیک کریں",
+    tr: "sembolü kontrol et",
+    ar: "تحقق من الرمز"
+  },
+  "Akkord stimmt, Stellung prüfen": {
+    fr: "accord juste, vérifier le renversement",
+    es: "acorde correcto, revisar la inversión",
+    it: "accordo giusto, controlla il rivolto",
+    pl: "akord dobry, sprawdź przewrót",
+    uk: "акорд правильний, перевір обернення",
+    ur: "کورڈ درست ہے، الٹ پلٹ چیک کریں",
+    tr: "akor doğru, çevrimi kontrol et",
+    ar: "الكورد صحيح، تحقق من الانقلاب"
+  },
+  "Akkord stimmt, Septime fehlt": {
+    fr: "accord juste, septième manquante",
+    es: "acorde correcto, falta la 7.ª",
+    it: "accordo giusto, manca la settima",
+    pl: "akord dobry, brak septymy",
+    uk: "акорд правильний, бракує септими",
+    ur: "کورڈ درست ہے، ساتواں سر غائب ہے",
+    tr: "akor doğru, yedili eksik",
+    ar: "الكورد صحيح، السابعة مفقودة"
+  },
+  "Akkord stimmt, ohne Septime": {
+    fr: "accord juste, sans septième",
+    es: "acorde correcto, sin 7.ª",
+    it: "accordo giusto, senza settima",
+    pl: "akord dobry, bez septymy",
+    uk: "акорд правильний, без септими",
+    ur: "کورڈ درست ہے، ساتویں سر کے بغیر",
+    tr: "akor doğru, yedilisiz",
+    ar: "الكورد صحيح، دون سابعة"
+  },
+  "Akkord stimmt, Stellung & Septime prüfen": {
+    fr: "accord juste, vérifier renversement & septième",
+    es: "acorde correcto, revisar inversión y 7.ª",
+    it: "accordo giusto, controlla rivolto e settima",
+    pl: "akord dobry, sprawdź przewrót i septymę",
+    uk: "акорд правильний, перевір обернення й септиму",
+    ur: "کورڈ درست ہے، الٹ پلٹ اور ساتواں سر چیک کریں",
+    tr: "akor doğru, çevrim ve yediliyi kontrol et",
+    ar: "الكورد صحيح، تحقق من الانقلاب والسابعة"
+  },
+  "Akkord prüfen": {
+    fr: "vérifier l'accord",
+    es: "revisar el acorde",
+    it: "controlla l'accordo",
+    pl: "sprawdź akord",
+    uk: "перевір акорд",
+    ur: "کورڈ چیک کریں",
+    tr: "akoru kontrol et",
+    ar: "تحقق من الكورد"
+  },
+  "Abschnitt {s}": {
+    fr: "Section {s}",
+    es: "Sección {s}",
+    it: "Sezione {s}",
+    pl: "Odcinek {s}",
+    uk: "Розділ {s}",
+    ur: "حصہ {s}",
+    tr: "Bölüm {s}",
+    ar: "المقطع {s}"
+  },
+  "Noch offen: {sec}Position {p} ({field})": {
+    fr: "Encore vide : {sec}Position {p} ({field})",
+    es: "Aún pendiente: {sec}Posición {p} ({field})",
+    it: "Ancora vuoto: {sec}Posizione {p} ({field})",
+    pl: "Jeszcze puste: {sec}Pozycja {p} ({field})",
+    uk: "Ще порожньо: {sec}Позиція {p} ({field})",
+    ur: "ابھی خالی ہے: {sec}مقام {p} ({field})",
+    tr: "Henüz boş: {sec}Konum {p} ({field})",
+    ar: "لا يزال فارغاً: {sec}الموضع {p} ({field})"
+  },
+  "Position {p}: {reason}": {
+    fr: "Position {p} : {reason}",
+    es: "Posición {p}: {reason}",
+    it: "Posizione {p}: {reason}",
+    pl: "Pozycja {p}: {reason}",
+    uk: "Позиція {p}: {reason}",
+    ur: "مقام {p}: {reason}",
+    tr: "Konum {p}: {reason}",
+    ar: "الموضع {p}: {reason}"
+  },
+  "Position {p}, Bass: {reason}": {
+    fr: "Position {p}, basse : {reason}",
+    es: "Posición {p}, bajo: {reason}",
+    it: "Posizione {p}, basso: {reason}",
+    pl: "Pozycja {p}, bas: {reason}",
+    uk: "Позиція {p}, бас: {reason}",
+    ur: "مقام {p}، بیس: {reason}",
+    tr: "Konum {p}, bas: {reason}",
+    ar: "الموضع {p}، الباص: {reason}"
+  },
+  "Position {p}, Oberstimme: {reason}": {
+    fr: "Position {p}, soprano : {reason}",
+    es: "Posición {p}, soprano: {reason}",
+    it: "Posizione {p}, soprano: {reason}",
+    pl: "Pozycja {p}, sopran: {reason}",
+    uk: "Позиція {p}, сопрано: {reason}",
+    ur: "مقام {p}، سوپرانو: {reason}",
+    tr: "Konum {p}, üst ses: {reason}",
+    ar: "الموضع {p}، الصوت العلوي: {reason}"
+  },
+  "Betroffene Abschnitte: {list}": {
+    fr: "Sections concernées : {list}",
+    es: "Secciones afectadas: {list}",
+    it: "Sezioni interessate: {list}",
+    pl: "Odcinki do sprawdzenia: {list}",
+    uk: "Уражені розділи: {list}",
+    ur: "متاثرہ حصے: {list}",
+    tr: "Etkilenen bölümler: {list}",
+    ar: "المقاطع المتأثرة: {list}"
+  },
+  "Bitte Eingaben prüfen.": {
+    fr: "Vérifie tes saisies.",
+    es: "Revisa tus respuestas.",
+    it: "Controlla le tue risposte.",
+    pl: "Sprawdź swoje wpisy.",
+    uk: "Перевір свої записи.",
+    ur: "براہ کرم اپنے اندراجات چیک کریں۔",
+    tr: "Lütfen girdilerini kontrol et.",
+    ar: "يرجى مراجعة إدخالاتك."
+  },
+  "Akkordfolge richtig gelöst!": {
+    fr: "Enchaînement réussi !",
+    es: "¡Progresión resuelta!",
+    it: "Progressione risolta!",
+    pl: "Pochód akordów rozwiązany!",
+    uk: "Послідовність розв'язано!",
+    ur: "کورڈ ترتیب درست حل ہو گئی!",
+    tr: "Akor dizisi doğru çözüldü!",
+    ar: "تم حل تتابع الكوردات بنجاح!"
+  },
+  "Pos. {p} leer": {
+    fr: "Pos. {p} vide",
+    es: "Pos. {p} vacía",
+    it: "Pos. {p} vuota",
+    pl: "Poz. {p} pusta",
+    uk: "Поз. {p} порожня",
+    ur: "مقام {p} خالی",
+    tr: "Kon. {p} boş",
+    ar: "موضع {p} فارغ"
+  },
+  "Akkord {p}/{n}": {
+    fr: "Accord {p}/{n}",
+    es: "Acorde {p}/{n}",
+    it: "Accordo {p}/{n}",
+    pl: "Akord {p}/{n}",
+    uk: "Акорд {p}/{n}",
+    ur: "کورڈ {p}/{n}",
+    tr: "Akor {p}/{n}",
+    ar: "كورد {p}/{n}"
+  },
+  "Abschnitt {s}/{t}": {
+    fr: "Section {s}/{t}",
+    es: "Sección {s}/{t}",
+    it: "Sezione {s}/{t}",
+    pl: "Odcinek {s}/{t}",
+    uk: "Розділ {s}/{t}",
+    ur: "حصہ {s}/{t}",
+    tr: "Bölüm {s}/{t}",
+    ar: "مقطع {s}/{t}"
+  },
+  "Schalte im Mixer Klavier, Gitarre oder Streicher hinzu, um die Akkorde zu hören.": {
+    fr: "Active le piano, la guitare ou les cordes dans le mixeur pour entendre les accords.",
+    es: "Activa el piano, la guitarra o las cuerdas en el mezclador para escuchar los acordes.",
+    it: "Attiva pianoforte, chitarra o archi nel mixer per ascoltare gli accordi.",
+    pl: "Włącz w mikserze fortepian, gitarę lub smyczki, aby usłyszeć akordy.",
+    uk: "Увімкни в мікшері фортепіано, гітару або струнні, щоб почути акорди.",
+    ur: "کورڈز سننے کے لیے مکسر میں پیانو، گٹار یا سٹرنگز آن کریں۔",
+    tr: "Akorları duymak için mikserde piyano, gitar veya yaylıları aç.",
+    ar: "فعّل البيانو أو الجيتار أو الوتريات في المازج لسماع الكوردات."
+  },
+  "Schalte den Ton im Mixer wieder ein, um die Akkordfolge zu hören.": {
+    fr: "Réactive le son dans le mixeur pour entendre l'enchaînement.",
+    es: "Vuelve a activar el sonido en el mezclador para escuchar la progresión.",
+    it: "Riattiva l'audio nel mixer per ascoltare la progressione.",
+    pl: "Włącz dźwięk w mikserze, aby usłyszeć pochód akordów.",
+    uk: "Увімкни звук у мікшері, щоб почути послідовність.",
+    ur: "کورڈ ترتیب سننے کے لیے مکسر میں آواز دوبارہ آن کریں۔",
+    tr: "Akor dizisini duymak için mikserde sesi yeniden aç.",
+    ar: "أعد تشغيل الصوت في المازج لسماع تتابع الكوردات."
+  },
+  "Akkordfolge richtig!": {
+    fr: "Enchaînement juste !",
+    es: "¡Progresión correcta!",
+    it: "Progressione corretta!",
+    pl: "Pochód akordów poprawny!",
+    uk: "Послідовність правильна!",
+    ur: "کورڈ ترتیب درست ہے!",
+    tr: "Akor dizisi doğru!",
+    ar: "تتابع الكوردات صحيح!"
+  },
+  "Vergleiche unten Satz, Außenstimmen, Bass oder Oberstimme.": {
+    fr: "Compare ci-dessous l'ensemble, les voix extrêmes, la basse ou le soprano.",
+    es: "Compara abajo el conjunto, las voces extremas, el bajo o el soprano.",
+    it: "Confronta sotto l'insieme, le voci estreme, il basso o il soprano.",
+    pl: "Porównaj poniżej całość, głosy skrajne, bas lub sopran.",
+    uk: "Порівняй нижче весь склад, крайні голоси, бас або сопрано.",
+    ur: "نیچے مکمل ساخت، بیرونی آوازوں، بیس یا سوپرانو کا موازنہ کریں۔",
+    tr: "Aşağıda tüm dokuyu, dış sesleri, bası veya üst sesi karşılaştır.",
+    ar: "قارن أدناه بين النسيج الكامل والصوتين الخارجيين والباص والصوت العلوي."
+  },
+  "Erst vollständige Abgaben werden gewertet.": {
+    fr: "Seules les réponses complètes sont évaluées.",
+    es: "Solo se evalúan las entregas completas.",
+    it: "Solo le risposte complete vengono valutate.",
+    pl: "Oceniane są dopiero pełne odpowiedzi.",
+    uk: "Оцінюються лише повні відповіді.",
+    ur: "صرف مکمل جوابات کی جانچ کی جاتی ہے۔",
+    tr: "Yalnızca eksiksiz yanıtlar değerlendirilir.",
+    ar: "تُقيّم الإجابات المكتملة فقط."
+  },
+  "Abschnitte prüfen: {list}": {
+    fr: "Vérifier les sections : {list}",
+    es: "Revisar secciones: {list}",
+    it: "Controlla le sezioni: {list}",
+    pl: "Sprawdź odcinki: {list}",
+    uk: "Перевір розділи: {list}",
+    ur: "حصے چیک کریں: {list}",
+    tr: "Bölümleri kontrol et: {list}",
+    ar: "تحقق من المقاطع: {list}"
+  },
+  "Noch {n} Felder prüfen – richtige Positionen bleiben erhalten.": {
+    fr: "Encore {n} champs à vérifier – les positions justes restent conservées.",
+    es: "Revisa {n} campos más: las posiciones correctas se mantienen.",
+    it: "Controlla altri {n} campi: le posizioni corrette restano salvate.",
+    pl: "Sprawdź jeszcze {n} pól – poprawne pozycje pozostają bez zmian.",
+    uk: "Перевір ще {n} полів — правильні позиції збережено.",
+    ur: "مزید {n} خانے چیک کریں — درست مقامات محفوظ رہیں گے۔",
+    tr: "{n} alanı daha kontrol et — doğru konumlar korunur.",
+    ar: "تحقق من {n} حقول أخرى — تبقى المواضع الصحيحة محفوظة."
+  },
+  "Korrigiere das markierte Feld – alles Übrige stimmt.": {
+    fr: "Corrige le champ marqué – tout le reste est juste.",
+    es: "Corrige el campo marcado: todo lo demás es correcto.",
+    it: "Correggi il campo evidenziato: tutto il resto è giusto.",
+    pl: "Popraw zaznaczone pole – cała reszta jest poprawna.",
+    uk: "Виправ позначене поле — усе інше правильно.",
+    ur: "نشان زدہ خانہ درست کریں — باقی سب درست ہے۔",
+    tr: "İşaretli alanı düzelt — geri kalan her şey doğru.",
+    ar: "صحّح الحقل المحدد — كل ما عداه صحيح."
+  },
+  "Position {p} · {field}": {
+    fr: "Position {p} · {field}",
+    es: "Posición {p} · {field}",
+    it: "Posizione {p} · {field}",
+    pl: "Pozycja {p} · {field}",
+    uk: "Позиція {p} · {field}",
+    ur: "مقام {p} · {field}",
+    tr: "Konum {p} · {field}",
+    ar: "الموضع {p} · {field}"
+  },
+  "Position {p} wählen": {
+    fr: "Choisir la position {p}",
+    es: "Elegir posición {p}",
+    it: "Scegli posizione {p}",
+    pl: "Wybierz pozycję {p}",
+    uk: "Обери позицію {p}",
+    ur: "مقام {p} منتخب کریں",
+    tr: "Konum {p} seç",
+    ar: "اختر الموضع {p}"
+  },
+  "Höre zuerst Grundton und vollständige Folge, dann fülle alle Positionen.": {
+    fr: "Écoute d'abord la tonique et toute la suite, puis remplis chaque position.",
+    es: "Escucha primero la tónica y la progresión completa, luego completa todas las posiciones.",
+    it: "Ascolta prima la tonica e l'intera progressione, poi compila tutte le posizioni.",
+    pl: "Posłuchaj najpierw toniki i całego pochodu, a potem uzupełnij wszystkie pozycje.",
+    uk: "Спочатку прослухай тоніку та всю послідовність, а потім заповни всі позиції.",
+    ur: "پہلے ٹانک اور پوری ترتیب سنیں، پھر تمام مقامات پُر کریں۔",
+    tr: "Önce toniği ve tüm diziyi dinle, ardından tüm konumları doldur.",
+    ar: "استمع أولاً إلى النغمة الأساسية والتتابع الكامل، ثم املأ جميع المواضع."
+  },
+  "Akkord und Stellung für die aktive Position wählen.": {
+    fr: "Choisis l'accord et le renversement pour la position active.",
+    es: "Elige el acorde y la inversión para la posición activa.",
+    it: "Scegli accordo e rivolto per la posizione attiva.",
+    pl: "Wybierz akord i przewrót dla aktywnej pozycji.",
+    uk: "Обери акорд і обернення для активної позиції.",
+    ur: "فعال مقام کے لیے کورڈ اور الٹ پلٹ منتخب کریں۔",
+    tr: "Etkin konum için akor ve çevrimi seç.",
+    ar: "اختر الكورد والانقلاب للموضع النشط."
+  },
+  "Harmonisches Symbol für die aktive Position wählen.": {
+    fr: "Choisis le symbole harmonique pour la position active.",
+    es: "Elige el símbolo armónico para la posición activa.",
+    it: "Scegli il simbolo armonico per la posizione attiva.",
+    pl: "Wybierz symbol harmoniczny dla aktywnej pozycji.",
+    uk: "Обери гармонічний символ для активної позиції.",
+    ur: "فعال مقام کے لیے ہارمونک علامت منتخب کریں۔",
+    tr: "Etkin konum için armonik sembolü seç.",
+    ar: "اختر الرمز الهارموني للموضع النشط."
+  },
+  "Tippe im Notensystem auf die Tonhöhe oder nutze ↑/↓.": {
+    fr: "Touche la hauteur sur la portée ou utilise ↑/↓.",
+    es: "Toca la altura en el pentagrama o usa ↑/↓.",
+    it: "Tocca l'altezza sul pentagramma o usa ↑/↓.",
+    pl: "Dotknij wysokości na pięciolinii lub użyj ↑/↓.",
+    uk: "Торкнися висоти на нотоносці або скористайся ↑/↓.",
+    ur: "نوٹ لائن پر سر کو چھوئیں یا ↑/↓ استعمال کریں۔",
+    tr: "Portede perdeye dokun veya ↑/↓ tuşlarını kullan.",
+    ar: "انقر على طبقة النغمة على المدرج أو استخدم ↑/↓."
+  },
+  "Abschnitt {s}: Akkorde {a} bis {b}": {
+    fr: "Section {s} : accords {a} à {b}",
+    es: "Sección {s}: acordes {a} a {b}",
+    it: "Sezione {s}: accordi da {a} a {b}",
+    pl: "Odcinek {s}: akordy od {a} do {b}",
+    uk: "Розділ {s}: акорди від {a} до {b}",
+    ur: "حصہ {s}: کورڈز {a} سے {b}",
+    tr: "Bölüm {s}: {a}–{b} arası akorlar",
+    ar: "المقطع {s}: الكوردات {a} إلى {b}"
+  },
+  "Abschnitte": {
+    fr: "Sections",
+    es: "Secciones",
+    it: "Sezioni",
+    pl: "Odcinki",
+    uk: "Розділи",
+    ur: "حصے",
+    tr: "Bölümler",
+    ar: "المقاطع"
+  },
+  "Akkord {p}: {sym}": {
+    fr: "Accord {p} : {sym}",
+    es: "Acorde {p}: {sym}",
+    it: "Accordo {p}: {sym}",
+    pl: "Akord {p}: {sym}",
+    uk: "Акорд {p}: {sym}",
+    ur: "کورڈ {p}: {sym}",
+    tr: "Akor {p}: {sym}",
+    ar: "الكورد {p}: {sym}"
+  },
+  "offen": {
+    fr: "vide",
+    es: "vacío",
+    it: "vuoto",
+    pl: "puste",
+    uk: "порожньо",
+    ur: "خالی",
+    tr: "boş",
+    ar: "فارغ"
+  },
+  "Akkordpositionen": {
+    fr: "Positions d'accords",
+    es: "Posiciones de acordes",
+    it: "Posizioni degli accordi",
+    pl: "Pozycje akordów",
+    uk: "Позиції акордів",
+    ur: "کورڈ کے مقامات",
+    tr: "Akor konumları",
+    ar: "مواضع الكوردات"
+  },
+  "Position {p} · {field}:": {
+    fr: "Position {p} · {field} :",
+    es: "Posición {p} · {field}:",
+    it: "Posizione {p} · {field}:",
+    pl: "Pozycja {p} · {field}:",
+    uk: "Позиція {p} · {field}:",
+    ur: "مقام {p} · {field}:",
+    tr: "Konum {p} · {field}:",
+    ar: "الموضع {p} · {field}:"
+  },
+  "Position {p} wählen:": {
+    fr: "Choisir la position {p} :",
+    es: "Elegir posición {p}:",
+    it: "Scegli posizione {p}:",
+    pl: "Wybierz pozycję {p}:",
+    uk: "Обери позицію {p}:",
+    ur: "مقام {p} منتخب کریں:",
+    tr: "Konum {p} seç:",
+    ar: "اختر الموضع {p}:"
+  },
+  "Abschn. {s}": {
+    fr: "Sect. {s}",
+    es: "Secc. {s}",
+    it: "Sez. {s}",
+    pl: "Odc. {s}",
+    uk: "Розд. {s}",
+    ur: "حصہ {s}",
+    tr: "Böl. {s}",
+    ar: "مقطع {s}"
+  },
+  "Abschnitt {s} im Satz wiederholen": {
+    fr: "Réécouter la section {s}",
+    es: "Repetir sección {s}",
+    it: "Ripeti sezione {s}",
+    pl: "Powtórz odcinek {s}",
+    uk: "Повторити розділ {s}",
+    ur: "حصہ {s} دوبارہ سنیں",
+    tr: "Bölüm {s}'i tekrarla",
+    ar: "أعد تشغيل المقطع {s}"
+  },
+  "Eingabefeld": {
+    fr: "Champ de saisie",
+    es: "Campo de entrada",
+    it: "Campo di inserimento",
+    pl: "Pole edycji",
+    uk: "Поле введення",
+    ur: "ان پٹ فیلڈ",
+    tr: "Giriş alanı",
+    ar: "حقل الإدخال"
+  },
+  "Abschn. {s} ▶": {
+    fr: "Sect. {s} ▶",
+    es: "Secc. {s} ▶",
+    it: "Sez. {s} ▶",
+    pl: "Odc. {s} ▶",
+    uk: "Розд. {s} ▶",
+    ur: "حصہ {s} ▶",
+    tr: "Böl. {s} ▶",
+    ar: "مقطع {s} ▶"
+  },
+  "Hilfe: Außen": {
+    fr: "Aide : extrêmes",
+    es: "Ayuda: extremas",
+    it: "Aiuto: estreme",
+    pl: "Pomoc: skrajne",
+    uk: "Допомога: крайні",
+    ur: "مدد: بیرونی",
+    tr: "Yardım: dış ses",
+    ar: "مساعدة: الخارجيان"
+  },
+  "Hilfe: Bass": {
+    fr: "Aide : basse",
+    es: "Ayuda: bajo",
+    it: "Aiuto: basso",
+    pl: "Pomoc: bas",
+    uk: "Допомога: бас",
+    ur: "مدد: بیس",
+    tr: "Yardım: bas",
+    ar: "مساعدة: الباص"
+  },
+  "Hilfe: Außenstimmen allein anhören (ohne Ersttreffer)": {
+    fr: "Aide : écouter les voix extrêmes seules (sans réussite au 1er essai)",
+    es: "Ayuda: escuchar solo las voces extremas (sin acierto a la primera)",
+    it: "Aiuto: ascolta solo le voci estreme (senza primo tentativo)",
+    pl: "Pomoc: odsłuchaj same głosy skrajne (bez zaliczenia za 1. razem)",
+    uk: "Допомога: прослухати лише крайні голоси (без зарахування з першої спроби)",
+    ur: "مدد: صرف بیرونی آوازیں سنیں (پہلی کوشش کا کریڈٹ نہیں)",
+    tr: "Yardım: yalnızca dış sesleri dinle (ilk deneme sayılmaz)",
+    ar: "مساعدة: استمع للصوتين الخارجيين فقط (دون احتساب من المحاولة الأولى)"
+  },
+  "Hilfe: Bassstimme allein anhören (ohne Ersttreffer)": {
+    fr: "Aide : écouter la basse seule (sans réussite au 1er essai)",
+    es: "Ayuda: escuchar solo la línea de bajo (sin acierto a la primera)",
+    it: "Aiuto: ascolta solo il basso (senza primo tentativo)",
+    pl: "Pomoc: odsłuchaj sam bas (bez zaliczenia za 1. razem)",
+    uk: "Допомога: прослухати лише бас (без зарахування з першої спроби)",
+    ur: "مدد: صرف بیس لائن سنیں (پہلی کوشش کا کریڈٹ نہیں)",
+    tr: "Yardım: yalnızca bası dinle (ilk deneme sayılmaz)",
+    ar: "مساعدة: استمع لخط الباص فقط (دون احتساب من المحاولة الأولى)"
+  },
+  "Wiedergabe vergleichen": {
+    fr: "Comparer la lecture",
+    es: "Comparar reproducción",
+    it: "Confronta riproduzione",
+    pl: "Porównaj odtwarzanie",
+    uk: "Порівняти відтворення",
+    ur: "پلے بیک کا موازنہ کریں",
+    tr: "Çalmayı karşılaştır",
+    ar: "مقارنة التشغيل"
+  },
+  "Akkord wählen": {
+    fr: "Choisir l'accord",
+    es: "Elegir acorde",
+    it: "Scegli accordo",
+    pl: "Wybierz akord",
+    uk: "Обрати акорд",
+    ur: "کورڈ منتخب کریں",
+    tr: "Akor seç",
+    ar: "اختر الكورد"
+  },
+  "Stellung / Umkehrung wählen": {
+    fr: "Choisir le renversement / la position",
+    es: "Elegir inversión / posición",
+    it: "Scegli rivolto / posizione",
+    pl: "Wybierz przewrót / układ",
+    uk: "Обрати обернення / положення",
+    ur: "الٹ پلٹ / حالت منتخب کریں",
+    tr: "Çevrim / konum seç",
+    ar: "اختر الانقلاب / الوضع"
+  },
+  "Einen Schritt tiefer": {
+    fr: "Un degré plus bas",
+    es: "Un paso más abajo",
+    it: "Un grado più in basso",
+    pl: "O stopień niżej",
+    uk: "На ступінь нижче",
+    ur: "ایک قدم نیچے",
+    tr: "Bir adım aşağı",
+    ar: "خطوة للأسفل"
+  },
+  "Einen Schritt höher": {
+    fr: "Un degré plus haut",
+    es: "Un paso más arriba",
+    it: "Un grado più in alto",
+    pl: "O stopień wyżej",
+    uk: "На ступінь вище",
+    ur: "ایک قدم اوپر",
+    tr: "Bir adım yukarı",
+    ar: "خطوة للأعلى"
+  },
+  "Note löschen": {
+    fr: "Effacer la note",
+    es: "Borrar nota",
+    it: "Cancella nota",
+    pl: "Usuń nutę",
+    uk: "Стерти ноту",
+    ur: "نوٹ صاف کریں",
+    tr: "Notayı sil",
+    ar: "امسح النغمة"
+  },
+  "Fehler ({n})": {
+    fr: "Erreurs ({n})",
+    es: "Errores ({n})",
+    it: "Errori ({n})",
+    pl: "Błędy ({n})",
+    uk: "Помилки ({n})",
+    ur: "غلطیاں ({n})",
+    tr: "Hatalar ({n})",
+    ar: "الأخطاء ({n})"
+  },
+  "Akkordfolgen mit Stellung & Außenstimmen notieren": {
+    fr: "Noter des enchaînements avec renversements & voix extrêmes",
+    es: "Anotar progresiones con inversiones y voces extremas",
+    it: "Annotare progressioni con rivolti e voci estreme",
+    pl: "Zapisuj pochody akordów z przewrotami i głosami skrajnymi",
+    uk: "Записуй послідовності з оберненнями та крайніми голосами",
+    ur: "الٹ پلٹ اور بیرونی آوازوں کے ساتھ کورڈ ترتیبات لکھیں",
+    tr: "Çevrimler ve dış seslerle akor dizileri yaz",
+    ar: "دوّن تتابعات الكوردات مع الانقلابات والصوتين الخارجيين"
+  },
+  "Höre erst den Grundton und die ganze Folge. Danach arbeitest du Position für Position ab.": {
+    fr: "Écoute d'abord la tonique et tout l'enchaînement, puis avance position par position.",
+    es: "Escucha primero la tónica y la progresión completa, y luego avanza posición por posición.",
+    it: "Ascolta prima la tonica e l'intera progressione, poi procedi posizione per posizione.",
+    pl: "Posłuchaj najpierw toniki i całego pochodu, a następnie uzupełniaj pozycję po pozycji.",
+    uk: "Спочатку прослухай тоніку та всю послідовність, а потім проходь позицію за позицією.",
+    ur: "پہلے ٹانک اور پوری ترتیب سنیں، پھر ایک ایک مقام مکمل کریں۔",
+    tr: "Önce toniği ve tüm diziyi dinle, ardından konum konum ilerle.",
+    ar: "استمع أولاً إلى النغمة الأساسية والتتابع الكامل، ثم اعمل موضعاً تلو الآخر."
+  },
+  "So löst du Akkordfolgen sicher": {
+    fr: "Comment réussir les enchaînements d'accords",
+    es: "Cómo resolver progresiones con seguridad",
+    it: "Come risolvere le progressioni con sicurezza",
+    pl: "Jak pewnie rozwiązywać pochody akordów",
+    uk: "Як упевнено розв'язувати акордові послідовності",
+    ur: "کورڈ ترتیبات کو اعتماد کے ساتھ کیسے حل کریں",
+    tr: "Akor dizilerini güvenle nasıl çözersin",
+    ar: "كيف تحل تتابعات الكوردات بثقة"
+  },
+  "Höre zuerst die Basslinie: Sie verrät Grundstellung, Umkehrung und Quartsextvorhalt. Prüfe danach Akkord und Oberstimme.": {
+    fr: "Suis d'abord la basse : elle révèle l'état fondamental, les renversements et la quarte et sixte. Vérifie ensuite l'accord et le soprano.",
+    es: "Sigue primero el bajo: revela el estado fundamental, las inversiones y la cuarta y sexta. Luego comprueba el acorde y el soprano.",
+    it: "Segui prima la linea del basso: rivela stato fondamentale, rivolti e quarta e sesta. Poi verifica accordo e soprano.",
+    pl: "Śledź najpierw linię basu: zdradza postać zasadniczą, przewroty i akord kwartsekstowy. Potem sprawdź akord i sopran.",
+    uk: "Спочатку стеж за лінією баса: вона підказує основний вид, обернення та квартсекст. Потім перевір акорд і сопрано.",
+    ur: "پہلے بیس لائن سنیں: یہ بنیادی حالت، الٹ پلٹ اور چوتھا چھٹا بتاتی ہے۔ پھر کورڈ اور سوپرانو چیک کریں۔",
+    tr: "Önce bas çizgisini takip et: kök durumu, çevrimleri ve dört-altı akorunu belli eder. Ardından akoru ve üst sesi kontrol et.",
+    ar: "تتبع خط الباص أولاً: فهو يكشف الوضع الأساسي والانقلابات والكورد الرباعي السداسي، ثم تحقق من الكورد والصوت العلوي."
+  },
+  "Bei zwölf Akkorden bleiben Nummern 1–12, Eingaben und Hinweise über alle drei Abschnitte erhalten. Korrekte Felder bleiben stehen.": {
+    fr: "Avec douze accords, les numéros 1–12, tes saisies et les indices sont conservés sur les trois sections. Les champs justes restent enregistrés.",
+    es: "Con doce acordes, los números 1–12, tus entradas y los avisos se conservan en las tres secciones. Los campos correctos permanecen.",
+    it: "Con dodici accordi, i numeri 1–12, le tue risposte e i suggerimenti restano salvati in tutte e tre le sezioni. I campi corretti rimangono.",
+    pl: "Przy dwunastu akordach numery 1–12, wpisy i wskazówki zachowują się we wszystkich trzech odcinkach. Poprawne pola pozostają zapisane.",
+    uk: "У дванадцяти акордах номери 1–12, записи й підказки зберігаються в усіх трьох розділах. Правильні поля залишаються.",
+    ur: "بارہ کورڈز میں نمبر 1–12، آپ کے اندراجات اور اشارے تینوں حصوں میں محفوظ رہتے ہیں۔ درست خانے برقرار رہتے ہیں۔",
+    tr: "On iki akorda 1–12 numaraları, girdilerin ve geri bildirimler üç bölüm boyunca korunur. Doğru alanlar silinmez.",
+    ar: "في اثني عشر كورداً تبقى الأرقام 1–12 وإدخالاتك والملاحظات محفوظة عبر المقاطع الثلاثة، وتظل الحقول الصحيحة كما هي."
+  },
+  "Schlusswendung anhören": {
+    fr: "Écouter la cadence",
+    es: "Escuchar la cadencia",
+    it: "Ascolta la cadenza",
+    pl: "Posłuchaj kadencji",
+    uk: "Прослухати каданс",
+    ur: "کیڈنس سنیں",
+    tr: "Kadansı dinle",
+    ar: "استمع إلى القفلة"
+  },
+  "Höre erst den Grundton und dann die beiden Schlussakkorde in C-Dur (Dominante → Tonika).": {
+    fr: "Écoute d'abord la tonique puis les deux accords de cadence en do majeur (dominante → tonique).",
+    es: "Escucha primero la tónica y luego los dos acordes de cadencia en do mayor (dominante → tónica).",
+    it: "Ascolta prima la tonica e poi i due accordi di cadenza in do maggiore (dominante → tonica).",
+    pl: "Posłuchaj najpierw toniki, a potem dwóch akordów kadencji w C-dur (dominanta → tonika).",
+    uk: "Спочатку прослухай тоніку, а потім два акорди кадансу в до мажорі (домінанта → тоніка).",
+    ur: "پہلے ٹانک سنیں اور پھر سی میجر میں دو کیڈنس کورڈز سنیں (ڈومیننٹ → ٹانک)۔",
+    tr: "Önce toniği, ardından Do majördeki iki kadans akorunu dinle (dominant → tonik).",
+    ar: "استمع أولاً إلى النغمة الأساسية ثم إلى كوردي القفلة في سلم دو الكبير (الدومينانت ← التونيك)."
+  },
+  "Beide Symbole eintragen": {
+    fr: "Saisir les deux symboles",
+    es: "Introducir ambos símbolos",
+    it: "Inserisci entrambi i simboli",
+    pl: "Wpisz oba symbole",
+    uk: "Ввести обидва символи",
+    ur: "دونوں علامتیں درج کریں",
+    tr: "Her iki sembolü gir",
+    ar: "أدخل كلا الرمزين"
+  },
+  "Wähle für Position 1 die Dominante (V / D), für Position 2 die Tonika (I / T) und tippe auf „Prüfen“.": {
+    fr: "Choisis la dominante (V / D) en position 1, la tonique (I / T) en position 2, puis appuie sur « Vérifier ».",
+    es: "Elige la dominante (V / D) en la posición 1, la tónica (I / T) en la posición 2 y pulsa «Comprobar».",
+    it: "Scegli la dominante (V / D) nella posizione 1, la tonica (I / T) nella posizione 2 e tocca «Verifica».",
+    pl: "Wybierz dominantę (V / D) na pozycji 1, tonikę (I / T) na pozycji 2 i naciśnij „Sprawdź”.",
+    uk: "Обери домінанту (V / D) на позиції 1, тоніку (I / T) на позиції 2 і натисни «Перевірити».",
+    ur: "مقام 1 کے لیے ڈومیننٹ (V / D)، مقام 2 کے لیے ٹانک (I / T) منتخب کریں اور «چیک کریں» دبائیں۔",
+    tr: "Konum 1 için dominantı (V / D), konum 2 için toniği (I / T) seç ve «Kontrol et»e dokun.",
+    ar: "اختر الدومينانت (V / D) للموضع 1 والتونيك (I / T) للموضع 2 ثم اضغط على «تحقق»."
+  },
+  "Richtig gehört!": {
+    fr: "Bien entendu !",
+    es: "¡Bien escuchado!",
+    it: "Ben ascoltato!",
+    pl: "Świetnie usłyszane!",
+    uk: "Правильно почуто!",
+    ur: "بالکل درست سنا!",
+    tr: "Doğru duydun!",
+    ar: "أحسنت السماع!"
+  },
+  "Erst Grundton und ganze Folge hören, dann Position für Position eintragen.": {
+    fr: "Écoute d'abord la tonique et toute la suite, puis note position par position.",
+    es: "Escucha primero la tónica y toda la secuencia, luego anota posición por posición.",
+    it: "Ascolta prima la tonica e l'intera sequenza, poi inserisci posizione per posizione.",
+    pl: "Najpierw posłuchaj toniki i całego pochodu, a potem wpisuj pozycję po pozycji.",
+    uk: "Спочатку прослухай тоніку та всю послідовність, а потім записуй позицію за позицією.",
+    ur: "پہلے ٹانک اور پوری ترتیب سنیں، پھر ایک ایک مقام درج کریں۔",
+    tr: "Önce toniği ve tüm diziyi dinle, sonra konum konum gir.",
+    ar: "استمع أولاً للنغمة الأساسية والتتابع الكامل، ثم دوّن موضعاً تلو الآخر."
+  },
+  "Nutze bei Bedarf die Hilfe für Bass oder Außenstimmen.": {
+    fr: "Utilise l'aide pour la basse ou les voix extrêmes si besoin.",
+    es: "Usa la ayuda para el bajo o las voces extremas si lo necesitas.",
+    it: "Usa l'aiuto per il basso o le voci estreme se necessario.",
+    pl: "W razie potrzeby użyj pomocy dla basu lub głosów skrajnych.",
+    uk: "За потреби скористайся допомогою для баса або крайніх голосів.",
+    ur: "ضرورت پڑنے پر بیس یا بیرونی آوازوں کی مدد استعمال کریں۔",
+    tr: "Gerekirse bas veya dış sesler yardımını kullan.",
+    ar: "استخدم المساعدة للباص أو الصوتين الخارجيين عند الحاجة."
+  },
+  "Stark! Vergleiche jetzt Satz, Bass und Oberstimme direkt miteinander.": {
+    fr: "Bravo ! Compare maintenant directement l'ensemble, la basse et le soprano.",
+    es: "¡Genial! Compara ahora directamente el conjunto, el bajo y el soprano.",
+    it: "Ottimo! Confronta ora direttamente l'insieme, il basso e il soprano.",
+    pl: "Świetnie! Porównaj teraz bezpośrednio całość, bas i sopran.",
+    uk: "Чудово! Тепер порівняй напряму весь склад, бас і сопрано.",
+    ur: "شاندار! اب مکمل ساخت، بیس اور سوپرانو کا براہ راست موازنہ کریں۔",
+    tr: "Harika! Şimdi tüm dokuyu, bası ve üst sesi doğrudan karşılaştır.",
+    ar: "رائع! قارن الآن مباشرة بين النسيج الكامل والباص والصوت العلوي."
   }
 });

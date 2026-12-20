@@ -1,9 +1,17 @@
 /** C4/C5 – gemeinsame Taktzeit, getrennte Stimmen und satztreue Wiedergabe. */
 "use strict";
 
+const VOICE_DICT_EXTRA_METERS = Object.freeze({
+  "2/4": Object.freeze({ meterKey: "2/4", beatsPerBar: 2, ticksPerBeat: 12, barTicks: 24 })
+});
+
+function getVoiceDictationMeter(meterKey) {
+  return MELODY_DICT_METERS[meterKey] || VOICE_DICT_EXTRA_METERS[meterKey] || null;
+}
+
 // Die Schlüssel von voices (upper, lower, …) bleiben auch bei gleicher Lage oder Dauer stabil.
 function createVoiceDictationScore(voices, { keyCode = "C", tonality = "major", meterKey = "4/4" } = {}) {
-  const meter = MELODY_DICT_METERS[meterKey];
+  const meter = getVoiceDictationMeter(meterKey);
   const parts = Object.values(voices);
   const barCount = parts[0]?.bars.length;
   if (!meter || !barCount || !HARMONIC_DATA.roots[keyCode] || !["major", "minor"].includes(tonality) ||
@@ -18,11 +26,16 @@ function createVoiceDictationScore(voices, { keyCode = "C", tonality = "major", 
 
 // Ein gemeinsamer Satz auch über Abschnittsgrenzen. Die Außenstimmen sind Viertel
 // im selben Raster wie die Akkorde. Keine erneute Stimmführung beim Abspielen.
-function createVoiceCadenceScore(degreeKeys, keyCode = "C", tonality = "major") {
+// Unterstützt 2 (2/4), 3 (3/4) sowie Vielfache von 4 Akkorden (4/4, z. B. 4 oder 12).
+function createVoiceCadenceScore(degreeKeys, keyCode = "C", tonality = "major", { resolveDominant = false } = {}) {
   const rootMidi = HARMONIC_DATA.roots[keyCode]?.midi;
-  if (!Number.isInteger(rootMidi) || !degreeKeys.length || degreeKeys.length % 4 ||
+  const len = Array.isArray(degreeKeys) ? degreeKeys.length : 0;
+  const validLen = len === 2 || len === 3 || (len >= 4 && len % 4 === 0);
+  if (!Number.isInteger(rootMidi) || !validLen ||
       degreeKeys.some(key => !HARMONIC_DATA.degrees[key])) throw new RangeError("Invalid cadence");
-  const chords = voiceCadenceProgression(degreeKeys, rootMidi);
+  const meterKey = len === 2 ? "2/4" : len === 3 ? "3/4" : "4/4";
+  const sectionSize = len < 4 ? len : 4;
+  const chords = voiceCadenceProgression(degreeKeys, rootMidi, { resolveDominant });
   const notationKey = getMelodyNotationKey({ keyCode, tonality });
   const scale = getSolfegeScaleSteps(tonality, tonality === "minor" ? "harmonic-minor" : "major");
   const voices = { upper: { clefId: "treble", bars: [] }, lower: { clefId: "bass", bars: [] } };
@@ -34,13 +47,13 @@ function createVoiceCadenceScore(degreeKeys, keyCode = "C", tonality = "major") 
       const midi = id === "upper" ? Math.max(...midis) : bassMidi;
       const step = scale.findIndex(tone => tone.semitones === normalizePitchClass(midi - rootMidi));
       const { staffStep, accidental } = spellMelodyPitch(midi, step < 0 ? null : step, notationKey, voice.clefId);
-      if (i % 4 === 0) voice.bars.push([]);
-      voice.bars[Math.floor(i / 4)].push({
+      if (i % sectionSize === 0) voice.bars.push([]);
+      voice.bars[Math.floor(i / sectionSize)].push({
         kind: "note", base: "quarter", ticks: MELODY_DICT_BASE_TICKS.quarter, staffStep, accidental
       });
     }
   });
-  return { ...createVoiceDictationScore(voices, { keyCode, tonality }), chords };
+  return { ...createVoiceDictationScore(voices, { keyCode, tonality, meterKey }), chords, sectionSize };
 }
 
 // Der Taktanfang ist absolut, auch wenn im Entwurf noch ein ganzer Takt fehlt.
@@ -162,11 +175,13 @@ function evaluateVoiceDictation(score, drafts, { voiceIds = null } = {}) {
 function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null } = {}) {
   const singleBar = Number.isInteger(barIndex) && barIndex >= 0 && barIndex < score.barCount ? barIndex : null;
   if (score.chords && !voiceIds) {
-    const startIdx = singleBar != null ? singleBar * 4 : 0;
-    const endIdx = singleBar != null ? Math.min(score.chords.length, startIdx + 4) : score.chords.length;
+    const sectionSize = score.sectionSize || score.beatsPerBar || 4;
+    const startIdx = singleBar != null ? singleBar * sectionSize : 0;
+    const endIdx = singleBar != null ? Math.min(score.chords.length, startIdx + sectionSize) : score.chords.length;
     return score.chords.slice(startIdx, endIdx).map((chord, i) => ({
       start: i * score.ticksPerBeat, end: (i + 1) * score.ticksPerBeat,
-      notes: chord.midis.map(midiToNote), bass: midiToNote(chord.bassMidi)
+      notes: chord.midis.map(midiToNote), bass: midiToNote(chord.bassMidi),
+      chordIndex: startIdx + i
     }));
   }
   // Gleichzeitig beginnende, gleich lange Töne gemeinsam anschlagen. Verschiedene
@@ -192,7 +207,7 @@ function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null } 
 
 // Aufruf synchron aus der Nutzeraktion. Ausschließlich die vorhandene Playback-Sitzung
 // nutzen, damit auch Hintergrundwechsel und PWA-Updates den üblichen Regeln folgen.
-function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null, onBarChange = null, onEnded = null } = {}) {
+function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null, onBarChange = null, onStepChange = null, onEnded = null } = {}) {
   if (!Number.isFinite(bpm) || bpm <= 0) throw new RangeError("Invalid tempo");
   const singleBar = Number.isInteger(barIndex) && barIndex >= 0 && barIndex < score.barCount ? barIndex : null;
   stopPlayback({ preserveStage: true });
@@ -221,6 +236,24 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null,
       }, Math.max(0, offsetMs));
     }
   }
+  if (typeof onStepChange === "function") {
+    const sectionSize = score.sectionSize || score.beatsPerBar || 4;
+    const baseStepOffset = singleBar != null ? singleBar * sectionSize : 0;
+    const seenStepStarts = new Set();
+    for (const step of steps) {
+      if (seenStepStarts.has(step.start)) continue;
+      seenStepStarts.add(step.start);
+      const stepIdx = Number.isInteger(step.chordIndex)
+        ? step.chordIndex
+        : baseStepOffset + Math.round(step.start / score.ticksPerBeat);
+      const offsetMs = (lead + step.start * secondsPerTick) * 1000;
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== id || !state.isPlaying) return;
+        if (view !== state.currentView || exercise !== state.currentExercise) return;
+        onStepChange(stepIdx);
+      }, Math.max(0, offsetMs));
+    }
+  }
   for (const step of steps) {
     const offset = step.start * secondsPerTick;
     audioEngine.registerTimer(() => {
@@ -241,6 +274,7 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null,
     state.isPlaying = false;
     updatePlayButtonUI(false);
     if (typeof onBarChange === "function") onBarChange(null);
+    if (typeof onStepChange === "function") onStepChange(null);
     if (typeof onEnded === "function") onEnded();
   }, (lead + totalBars * score.barTicks * secondsPerTick) * 1000);
   return "playing";

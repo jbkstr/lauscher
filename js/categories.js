@@ -45,6 +45,7 @@ function getExerciseNodeKey(btn) {
   if (d.launchSingDegree) return `sing-degree:${d.launchSingDegree}`;
   if (d.launchSingMelody) return `sing-melody:${d.launchSingMelody}`;
   if (d.launchVoiceListening) return `voice-listening:${d.launchVoiceListening}`;
+  if (d.launchCadenceDictation) return `cadence-dictation:${d.launchCadenceDictation}`;
   if (d.launchRhythm) return `${d.launchRhythm}${d.rhythmRead === "1" ? "-read" : ""}:${d.rhythmLvl}`;
   if (d.launchProd) return `${d.launchProd}:${d.prodLvl}`;
   if (d.launchModes) return `${d.launchModes}:${d.modesLvl}`;
@@ -764,7 +765,8 @@ const CATEGORY_TILE_TONES = Object.freeze({
 const CATEGORY_TYPE_ICONS = Object.freeze({
   cadence: {
     "major-last": "type-bars-last", "minor-last": "type-bars-last", "major-random": "type-shuffle", "minor-random": "type-shuffle",
-    modulation: "type-pendulum", "major-endings": "type-cadence-ending", "minor-endings": "type-cadence-ending"
+    modulation: "type-pendulum", "major-endings": "type-cadence-ending", "minor-endings": "type-cadence-ending",
+    "cadence-dictation": "type-dictation"
   },
   interval: {
     "interval-melodic": "type-up", "interval-melodic-down": "type-down", "interval-harmonic": "type-stack2",
@@ -1155,6 +1157,12 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
     renderPhraseLevels(container, activeSection);
     return;
   }
+  if (activeSection === "cadence-dictation") {
+    const title = getLocalizedMixModeLabel("cadence-dictation");
+    state.activeCategorySectionTitle = title;
+    renderCadenceDictationCategoryLevels(container, title, cadenceDictationHint());
+    return;
+  }
   const selectedCad = activeSection ? CADENCE_TYPES.find(t => t.id === activeSection) : null;
   if (!selectedCad) {
     state.activeCategorySection = null;
@@ -1165,6 +1173,13 @@ function renderCadenceCategoryPage(container, activeSection, categoryKey) {
     menuItems.push({
       id: "modulation", title: getLocalizedMixModeLabel("modulation"), desc: phraseHint("modulation"),
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("modulation").levels.length })
+    });
+    menuItems.push({
+      id: "cadence-dictation",
+      title: getLocalizedMixModeLabel("cadence-dictation"),
+      desc: cadenceDictationHint(),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("cadence-dictation").levels.length }),
+      isBeginner: false
     });
     renderCategoryTypeMenu(container, categoryKey, menuItems);
   } else {
@@ -3551,6 +3566,7 @@ function buildAutoQuickMixSequences() {
   pushLevels("cadence", "modulation", "modulation", getExerciseModeSpec("modulation").levels);
   pushLevels("cadence", "major-endings", "cadence-endings", [1, 2, 3, 4]);
   pushLevels("cadence", "minor-endings", "cadence-endings-minor", [1, 2, 3, 4]);
+  pushLevels("cadence", "cadence-dictation", "cadence-dictation", getExerciseModeSpec("cadence-dictation").levels);
 
   // Rhythmus
   pushLevels("rhythm", "rhythm-meter", "rhythm-meter", [1, 2, 3]);

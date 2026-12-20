@@ -178,7 +178,7 @@ function applyModeAndLevelFromConfig(cfg) {
     state.setChordTypeInversionDifficulty(cfg.level || 1);
   } else if (mode === "solfege") {
     state.setSolfegeDifficulty(cfg.level || 1);
-  } else if (isPhraseListeningMode(mode) || mode === "voice-listening") {
+  } else if (isPhraseListeningMode(mode) || mode === "voice-listening" || mode === "cadence-dictation") {
     state.settings[getExerciseModeLevelSettingKey(mode)] = getExerciseModeSpec(mode).levels.includes(Number(cfg.level)) ? Number(cfg.level) : 1;
     state.updateHeaderSubtext();
     state.updateQuickStartLabel();

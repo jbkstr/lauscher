@@ -290,6 +290,17 @@ registerColocatedTables({
       tr: "Kadans türleri (minör)",
       ar: "أنواع القفلات (الصغير)"
     },
+    "cadence-dictation": {
+      en: "Chord Progression Dictation",
+      fr: "Dictée d'enchaînements d'accords",
+      es: "Dictado de progresiones",
+      it: "Dettato di progressioni",
+      pl: "Dyktando pochodów akordów",
+      uk: "Диктант акордових послідовностей",
+      ur: "کورڈ پروگریشن املا",
+      tr: "Akor Dizisi Diktesi",
+      ar: "إملاء تتابعات الكوردات"
+    },
     "interval-melodic": {
       en: "Intervals (Ascending)",
       fr: "Intervalles (Ascendants)",

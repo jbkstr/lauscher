@@ -125,6 +125,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "cadence-dictation": Object.freeze({
+    label: "Akkordfolgen-Diktat", category: "cadence", kind: "mix",
+    levelSettingKey: "cadenceDictationLevel", practiceNodeLevelKey: "cadenceDictationLevel",
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "interval-melodic": Object.freeze({
     label: "Intervalle (Aufwärts)", category: "interval", kind: "mix",
     levelSettingKey: "intervalDifficulty", practiceNodeLevelKey: "intervalDifficulty",
@@ -2162,7 +2168,7 @@ function sanitizeDroneMix(raw) {
 // 7 = Anzeige-Option für Kadenz-Stufen (profile.harmonyLabels: "roman" | "functions"), Standard römisch.
 // 8 = separate Stufen für Fehlerhören und musikalische Merkmale.
 // 9 = eigene Stufe für Modulationen.
-const PROFILE_SCHEMA_VERSION = 10;
+const PROFILE_SCHEMA_VERSION = 11;
 
 /** Schema 3: Auffrisch-Plan für sichere Stufen (Einträge mit 5 Werten), fällig verteilt ab morgen */
 function migrateLevelStatsRefreshPlan(rawStats, today = getLocalCalendarDayIndex()) {
@@ -2280,6 +2286,12 @@ function migrateUserProfileSchema(raw, options = {}) {
       out.practice = { voiceListeningLevel: 1, ...out.practice };
     }
     version = 10;
+  }
+  if (version < 11) {
+    if (out.practice && typeof out.practice === "object" && Object.keys(out.practice).length) {
+      out.practice = { cadenceDictationLevel: 1, ...out.practice };
+    }
+    version = 11;
   }
   out.schemaVersion = version;
   return out;

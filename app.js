@@ -675,6 +675,10 @@ document.addEventListener("DOMContentLoaded", () => {
       skipNotationNote();
       return;
     }
+    if (state.settings.mode === "cadence-dictation" && state.currentExercise?.isCadenceDictation) {
+      skipCadenceDictation();
+      return;
+    }
     if (state.listenOnly.active) {
       cancelListenOnlyTimers();
       stopPlayback();
@@ -828,6 +832,11 @@ document.addEventListener("DOMContentLoaded", () => {
     if (mode === "voice-listening" && ex?.type === "voice-listening") {
       if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
       playVoiceListeningTonic(ex);
+      return;
+    }
+    if (mode === "cadence-dictation" && ex?.isCadenceDictation) {
+      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+      playCadenceDictationTonic(ex);
       return;
     }
     await ensureAudioReady();

@@ -97,6 +97,10 @@ const SUITES = {
     title: "Zweistimmiges Diktat – festes Raster & freie Dauer (C4 / Phase 5c)",
     files: ["js/notation-two-voice.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories-notation.js", "js/catalogs.js", "js/exercises.js", "js/playback.js", "audio.js"]
   },
+  "cadence-dictation": {
+    title: "Akkordfolgen-Diktat – Symbole, Stellung & Außenstimmen (C5 / Phase 5d)",
+    files: ["js/cadence-dictation.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories.js", "js/catalogs.js", "js/exercises.js", "js/playback.js", "audio.js"]
+  },
   "chords": {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",
     files: ["js/notation.js", "js/generators.js", "js/exercises.js", "js/playback.js", "js/exam.js", "js/music-utils.js", "js/knowledge-bridge.js"]

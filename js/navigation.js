@@ -2003,6 +2003,7 @@ function initIosEdgeBackGesture() {
 function getDefaultExerciseBpm(mode = state?.settings?.mode) {
   // Feste Standardtempi je Übungsart:
   // Kadenz & Solfège: 120 BPM, Akkord-Arpeggien: 80 BPM, übrige Übungen: 90 BPM
+  if (mode === "cadence-dictation") return CADENCE_DICT_DEFAULT_BPM;
   if (isCadenceMode(mode) || isCadenceEndingMode(mode)) return CADENCE_DEFAULT_BPM;
   if (mode === "solfege") return SOLFEGE_DEFAULT_BPM;
   if (isChordArpeggioMode(mode)) return CHORD_ARPEGGIO_DEFAULT_BPM;
