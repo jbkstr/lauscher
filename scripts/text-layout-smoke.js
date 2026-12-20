@@ -334,6 +334,7 @@
     view("category:notation:rhythm-entry", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-rhythm-entry" }));
     view("category:notation:sing-sight", "categories", () => w.openCategoryPage("notation", { sectionId: "sing-sight" }));
     view("category:notation:melody-dictation", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-melody-dictation" }));
+    view("category:notation:two-voice", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-two-voice" }));
     view("category:notation:chord-build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-chord-build" }));
     view("category:notation:build", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-build" }));
     view("category:notation:intervals", "categories", () => w.openCategoryPage("notation", { sectionId: "notation-intervals" }));

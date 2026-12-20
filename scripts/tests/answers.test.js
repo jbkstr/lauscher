@@ -177,6 +177,40 @@ module.exports = (t) => {
         },
       };
     }
+    if (ex.isTwoVoiceDictation) {
+      return {
+        name: type,
+        async correct() {
+          for (const id of ex.requiredVoices) {
+            const { clefId, bars } = ex.score.voices[id];
+            ex.editor.drafts[id] = bars.map(bar => {
+              const resolved = sb.resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId, draftMode: false });
+              return resolved.map(ev => ({
+                ...sb.cloneVoiceDictationBar([ev])[0],
+                sign: ev.kind === "note" ? (ev.note?.shownAccidental || 0) : 0
+              }));
+            });
+          }
+          sb.finishTwoVoiceDictation(ex, false);
+        },
+        async wrong() {
+          for (const id of ex.requiredVoices) {
+            const { clefId, bars } = ex.score.voices[id];
+            ex.editor.drafts[id] = bars.map(bar => {
+              const resolved = sb.resolveMelodyDictationBar(ex.keySignatureId, bar, { clefId, draftMode: false });
+              const wrongBar = resolved.map(ev => ({
+                ...sb.cloneVoiceDictationBar([ev])[0],
+                sign: ev.kind === "note" ? (ev.note?.shownAccidental || 0) : 0
+              }));
+              const firstNote = wrongBar.find(ev => ev.kind === "note");
+              if (firstNote) firstNote.staffStep = firstNote.staffStep >= 8 ? firstNote.staffStep - 2 : firstNote.staffStep + 2;
+              return wrongBar;
+            });
+          }
+          sb.finishTwoVoiceDictation(ex, false);
+        },
+      };
+    }
     if (ex.isChordReading || ex.isIntervalReading) {
       return {
         name: type,

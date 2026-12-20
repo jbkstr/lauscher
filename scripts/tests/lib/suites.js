@@ -75,7 +75,7 @@ const SUITES = {
   },
   "notation": {
     title: "Notensystem-SVG, Doppelsystem & Notationssymbole",
-    files: ["js/notation.js", "js/notation-intervals.js", "js/notation-entry.js", "js/notation-melody-entry.js", "js/notation-rhythm-entry.js", "js/notation-melody-dictation.js", "js/notation-chord-entry.js", "js/notation-theory.js", "js/notation-terms.js", "js/exercise-notation.js", "js/categories-notation.js"]
+    files: ["js/notation.js", "js/notation-intervals.js", "js/notation-entry.js", "js/notation-melody-entry.js", "js/notation-rhythm-entry.js", "js/notation-melody-dictation.js", "js/notation-two-voice.js", "js/notation-chord-entry.js", "js/notation-theory.js", "js/notation-terms.js", "js/exercise-notation.js", "js/categories-notation.js"]
   },
   "notation-rhythm-entry": {
     title: "Freies Rhythmusdiktat auf einer Rhythmuszeile (C1d-1)",
@@ -92,6 +92,10 @@ const SUITES = {
   "voice-listening": {
     title: "Stimmen heraushören – 2- und 3-stimmige Auswahlübungen (C4 / Phase 5b)",
     files: ["js/voice-listening.js", "js/voice-dictation.js", "js/catalogs.js", "js/categories.js", "js/exercises.js", "js/playback.js", "audio.js"]
+  },
+  "notation-two-voice": {
+    title: "Zweistimmiges Diktat – festes Raster & freie Dauer (C4 / Phase 5c)",
+    files: ["js/notation-two-voice.js", "js/voice-dictation.js", "js/notation-melody-dictation.js", "js/notation.js", "js/categories-notation.js", "js/catalogs.js", "js/exercises.js", "js/playback.js", "audio.js"]
   },
   "chords": {
     title: "Akkorde: Sixte ajoutée, Umkehrungen, vierstimmiger Satz & „Akkordtyp + Stellung“",

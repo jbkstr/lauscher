@@ -86,12 +86,28 @@ function selectVoiceDictationPosition(editor, id, bar = editor.bar, tick = edito
   editor.views[id].selectedEventIndex = index < 0 ? null : index;
 }
 
+function cloneVoiceDictationBar(events) {
+  return Array.from(events || [], ev => {
+    const kind = ev.kind === "rest" ? "rest" : (ev.kind === "empty" ? "empty" : "note");
+    return {
+      kind,
+      base: ev.base,
+      dotted: Boolean(ev.dotted),
+      ticks: Number(ev.ticks) || 0,
+      tiedToNext: kind === "note" && Boolean(ev.tiedToNext),
+      staffStep: kind === "note" && ev.staffStep != null ? Number(ev.staffStep) : null,
+      sign: kind === "note" ? (ev.sign ?? 0) : 0,
+      accidental: kind === "note" && ev.accidental != null ? Number(ev.accidental) : null
+    };
+  });
+}
+
 function replaceVoiceDictationBar(editor, events) {
   const { activeId: id, bar, tick } = editor;
   const stack = editor.history[id];
   stack.push({ bar, tick, events: editor.drafts[id][bar], view: { ...editor.views[id] } });
   if (stack.length > 60) stack.shift();
-  editor.drafts[id][bar] = cloneMelodyDictBar(events);
+  editor.drafts[id][bar] = cloneVoiceDictationBar(events);
   selectVoiceDictationPosition(editor, id);
 }
 
@@ -105,19 +121,50 @@ function undoVoiceDictationEdit(editor) {
   return true;
 }
 
-function evaluateVoiceDictation(score, drafts) {
+function evaluateVoiceDictation(score, drafts, { voiceIds = null } = {}) {
+  const ids = Array.isArray(voiceIds) && voiceIds.length
+    ? voiceIds.filter(id => Object.prototype.hasOwnProperty.call(score.voices, id))
+    : Object.keys(score.voices);
   const results = {};
-  for (const [id, { bars, clefId }] of Object.entries(score.voices)) {
-    results[id] = evaluateMelodyDictation(score.keySig, bars, drafts[id], score.barTicks, clefId);
+  for (const id of ids) {
+    const { bars, clefId } = score.voices[id];
+    const draftBars = drafts[id] || [];
+    const incompleteBars = [];
+    for (let b = 0; b < bars.length; b++) {
+      const bar = Array.from(draftBars[b] || []);
+      const emptyIdx = bar.findIndex(ev => ev?.kind === "empty");
+      if (emptyIdx >= 0) {
+        incompleteBars.push({ bar: b, kind: "incomplete", firstEmptyIndex: emptyIdx, barTicks: score.barTicks });
+      }
+    }
+    if (incompleteBars.length > 0) {
+      results[id] = {
+        status: "invalid",
+        keySigOk: true,
+        keySigDetail: "",
+        invalidBars: incompleteBars,
+        firstInvalidBar: incompleteBars[0].bar,
+        wrongBars: [],
+        barDetails: Array.from({ length: bars.length }, (_, b) => {
+          const inv = incompleteBars.find(item => item.bar === b);
+          return { ok: false, invalidKind: inv ? inv.kind : null, rhythmOk: !inv, pitchOk: !inv, pitchDetail: "", redundant: false };
+        })
+      };
+      continue;
+    }
+    results[id] = evaluateMelodyDictation(score.keySig, bars, draftBars, score.barTicks, clefId);
   }
   const statuses = Object.values(results).map(result => result.status);
   const status = ["invalid", "wrong", "redundant", "correct"].find(value => statuses.includes(value));
   return { status, results };
 }
 
-function planVoiceDictationPlayback(score, { voiceIds = null } = {}) {
+function planVoiceDictationPlayback(score, { voiceIds = null, barIndex = null } = {}) {
+  const singleBar = Number.isInteger(barIndex) && barIndex >= 0 && barIndex < score.barCount ? barIndex : null;
   if (score.chords && !voiceIds) {
-    return score.chords.map((chord, i) => ({
+    const startIdx = singleBar != null ? singleBar * 4 : 0;
+    const endIdx = singleBar != null ? Math.min(score.chords.length, startIdx + 4) : score.chords.length;
+    return score.chords.slice(startIdx, endIdx).map((chord, i) => ({
       start: i * score.ticksPerBeat, end: (i + 1) * score.ticksPerBeat,
       notes: chord.midis.map(midiToNote), bass: midiToNote(chord.bassMidi)
     }));
@@ -127,11 +174,16 @@ function planVoiceDictationPlayback(score, { voiceIds = null } = {}) {
   const ids = Array.isArray(voiceIds) && voiceIds.length
     ? voiceIds.filter(id => Object.prototype.hasOwnProperty.call(score.voices, id))
     : Object.keys(score.voices);
+  const barStart = singleBar != null ? singleBar * score.barTicks : 0;
+  const barEnd = singleBar != null ? (singleBar + 1) * score.barTicks : score.barCount * score.barTicks;
   const groups = new Map();
   for (const id of ids) {
     for (const { start, end, noteName } of getVoiceDictationSpans(score, id)) {
-      const key = `${start}:${end}`;
-      if (!groups.has(key)) groups.set(key, { start, end, notes: [], bass: null });
+      if (start < barStart || start >= barEnd) continue;
+      const relStart = start - barStart;
+      const relEnd = Math.min(end, barEnd) - barStart;
+      const key = `${relStart}:${relEnd}`;
+      if (!groups.has(key)) groups.set(key, { start: relStart, end: relEnd, notes: [], bass: null });
       groups.get(key).notes.push(noteName);
     }
   }
@@ -140,8 +192,9 @@ function planVoiceDictationPlayback(score, { voiceIds = null } = {}) {
 
 // Aufruf synchron aus der Nutzeraktion. Ausschließlich die vorhandene Playback-Sitzung
 // nutzen, damit auch Hintergrundwechsel und PWA-Updates den üblichen Regeln folgen.
-function playVoiceDictation(score, bpm = 90, { voiceIds = null, onEnded = null } = {}) {
+function playVoiceDictation(score, bpm = 90, { voiceIds = null, barIndex = null, onBarChange = null, onEnded = null } = {}) {
   if (!Number.isFinite(bpm) || bpm <= 0) throw new RangeError("Invalid tempo");
+  const singleBar = Number.isInteger(barIndex) && barIndex >= 0 && barIndex < score.barCount ? barIndex : null;
   stopPlayback({ preserveStage: true });
   prepareAudioNonBlocking();
   const mix = audioEngine.getVoiceDictationMixStatus();
@@ -151,11 +204,23 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, onEnded = null }
   const view = state.currentView;
   const exercise = state.currentExercise;
   const secondsPerTick = 60 / bpm / score.ticksPerBeat;
-  const steps = planVoiceDictationPlayback(score, { voiceIds });
+  const steps = planVoiceDictationPlayback(score, { voiceIds, barIndex: singleBar });
+  const totalBars = singleBar != null ? 1 : score.barCount;
   const lead = Math.max(0.05, audioEngine.getScheduleLookaheadSec());
   const base = audioEngine.getAudioTime() + lead;
   state.isPlaying = true;
   updatePlayButtonUI(true);
+  if (typeof onBarChange === "function") {
+    for (let i = 0; i < totalBars; i++) {
+      const targetBar = singleBar != null ? singleBar : i;
+      const offsetMs = (lead + i * score.barTicks * secondsPerTick) * 1000;
+      audioEngine.registerTimer(() => {
+        if (audioEngine.playbackId !== id || !state.isPlaying) return;
+        if (view !== state.currentView || exercise !== state.currentExercise) return;
+        onBarChange(targetBar);
+      }, Math.max(0, offsetMs));
+    }
+  }
   for (const step of steps) {
     const offset = step.start * secondsPerTick;
     audioEngine.registerTimer(() => {
@@ -175,7 +240,8 @@ function playVoiceDictation(score, bpm = 90, { voiceIds = null, onEnded = null }
     if (audioEngine.playbackId !== id) return;
     state.isPlaying = false;
     updatePlayButtonUI(false);
+    if (typeof onBarChange === "function") onBarChange(null);
     if (typeof onEnded === "function") onEnded();
-  }, (lead + score.barCount * score.barTicks * secondsPerTick) * 1000);
+  }, (lead + totalBars * score.barTicks * secondsPerTick) * 1000);
   return "playing";
 }

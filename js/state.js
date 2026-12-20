@@ -568,6 +568,7 @@ class AppState {
         "notation-melody-entry": melodyEntryTitle(),
         "notation-rhythm-entry": rhythmEntryTitle(),
         "notation-melody-dictation": melodyDictationTitle(),
+        "notation-two-voice": twoVoiceDictationTitle(),
         "notation-chords":  tr("Akkorde lesen", "Chord Reading"),
         "notation-symbols": tr("Symbole & Spielanweisungen", "Symbols & Markings")
       };

@@ -719,6 +719,17 @@ registerColocatedTables({
       ur: "آزاد دھن کا املا",
       ar: "إملاء لحني حر"
     },
+    "notation-two-voice": {
+      en: "Two-voice dictation",
+      fr: "Dictée à deux voix",
+      es: "Dictado a dos voces",
+      it: "Dettato a due voci",
+      pl: "Dyktando dwugłosowe",
+      tr: "İki sesli dikte",
+      uk: "Двоголосий диктант",
+      ur: "دو آوازوں کا املا",
+      ar: "إملاء بصوتين"
+    },
     "notation-chord-build": {
       en: "Writing chords",
       fr: "Former un accord",

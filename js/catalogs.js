@@ -387,6 +387,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5, 6]), supportsBpm: true,
     explorerMaxLevel: null, dailyRoundLevels: null
   }),
+  "notation-two-voice": Object.freeze({
+    label: "Notation • Zweistimmiges Diktat", category: "notation", kind: "mix",
+    levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: true,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "notation-chord-build": Object.freeze({
     label: "Notation • Akkorde bilden", category: "notation", kind: "mix",
     levelSettingKey: "notationDifficulty", practiceNodeLevelKey: null,

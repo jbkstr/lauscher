@@ -820,6 +820,11 @@ document.addEventListener("DOMContentLoaded", () => {
       else playMelodyDictationTonic();
       return;
     }
+    if (mode === "notation-two-voice" && ex?.isTwoVoiceDictation) {
+      if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
+      playTwoVoiceTonic(ex);
+      return;
+    }
     if (mode === "voice-listening" && ex?.type === "voice-listening") {
       if (state.listenOnly.active) setListenOnlyMode(false, { keepPlayback: true });
       playVoiceListeningTonic(ex);

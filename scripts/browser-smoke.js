@@ -255,6 +255,19 @@
       else w.handleAnswer(wrong.key, null);
       return true;
     }
+    if (ex.isTwoVoiceDictation) {
+      for (const voiceId of ex.requiredVoices) {
+        const targetBars = ex.score.voices[voiceId].bars;
+        for (let b = 0; b < targetBars.length; b++) {
+          const wrongBar = w.cloneVoiceDictationBar(targetBars[b]);
+          const firstNote = wrongBar.find(ev => ev.kind === "note");
+          if (firstNote) firstNote.staffStep = firstNote.staffStep >= 8 ? firstNote.staffStep - 2 : firstNote.staffStep + 2;
+          ex.editor.drafts[voiceId][b] = wrongBar;
+        }
+      }
+      w.finishTwoVoiceDictation(ex, false);
+      return true;
+    }
     if (!Array.isArray(ex.choices)) return false;
     if (ex.isNotationEntry) {
       w.changeNotationEntry(ex, ex.isMelodyEntry ? -4 : ex.targetItem.tones[0].staffStep, 0);

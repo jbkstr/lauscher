@@ -227,7 +227,7 @@ function setNotationListenOnlyPace(nextVal) {
 
 function syncNotationHeaderUI(ex = state.currentExercise) {
   if (!ex || !isNotationMode(ex.type)) return;
-  if (isNotationRhythmEntryMode(ex.type)) return;
+  if (isNotationRhythmEntryMode(ex.type) || isNotationTwoVoiceMode(ex.type)) return;
   if (isNotationMelodyDictationMode(ex.type)) {
     const moduleNotationKeyBtn = document.getElementById("moduleNotationKeyBtn");
     if (moduleNotationKeyBtn) moduleNotationKeyBtn.textContent = getNotationActiveKeyChipLabel(ex);
@@ -1060,6 +1060,7 @@ function skipNotationNote() {
   const ex = state.currentExercise;
   if (ex?.isRhythmEntry) return skipRhythmEntry();
   if (ex?.isMelodyDictation) return skipMelodyDictation();
+  if (ex?.isTwoVoiceDictation) return skipTwoVoiceDictation();
   if (ex?.isNotationEntry) return finishNotationBuild(ex, true);
   if (ex?.isNotationSymbols) {
     skipNotationSymbol();

@@ -115,6 +115,15 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       }))
     },
     {
+      mode: "notation-two-voice", circleClass: "circle-lilac",
+      title: twoVoiceDictationTitle(), desc: twoVoiceDictationHint(),
+      levels: getExerciseModeSpec("notation-two-voice").levels.map(lvl => ({
+        lvl, badge: lvl,
+        title: tf("Stufe {lvl}: {lbl}", "Level {lvl}: {lbl}", { lvl, lbl: twoVoiceDictationLevelLabel(lvl) }),
+        sub: twoVoiceDictationLevelSub(lvl)
+      }))
+    },
+    {
       mode: "notation-chord-build", circleClass: "circle-lilac",
       title: chordEntryTitle(), desc: chordEntryHint(),
       levels: getExerciseModeSpec("notation-chord-build").levels.map(lvl => ({
@@ -268,6 +277,11 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     {
       id: "notation-melody-dictation", title: melodyDictationTitle(), desc: melodyDictationHint(),
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-melody-dictation").levels.length }),
+      isBeginner: false
+    },
+    {
+      id: "notation-two-voice", title: twoVoiceDictationTitle(), desc: twoVoiceDictationHint(),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-two-voice").levels.length }),
       isBeginner: false
     },
     {

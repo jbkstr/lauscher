@@ -17404,5 +17404,705 @@ registerColocatedPhrases({
     ur: "پہلے مکمل ساخت سنیں، پھر موافق نوٹیشن لائن منتخب کریں۔",
     tr: "Önce tam dokuyu dinle, sonra eşleşen nota satırını seç.",
     ar: "استمع أولاً إلى النسيج الكامل ثم اختر السطر الموسيقي المطابق."
+  },
+  "Zweistimmiges Diktat": {
+    fr: "Dictée à deux voix",
+    es: "Dictado a dos voces",
+    it: "Dettato a due voci",
+    pl: "Dyktando dwugłosowe",
+    uk: "Двоголосий диктант",
+    ur: "دو آوازوں کا املا",
+    tr: "İki sesli dikte",
+    ar: "إملاء بصوتين"
+  },
+  "Höre zwei Stimmen gemeinsam und notiere erst eine Außenstimme im festen Raster, dann beide Stimmen frei mit Rhythmus, Pausen und Bindungen.": {
+    fr: "Écoute deux voix ensemble et note d'abord une voix extrême sur une grille fixe, puis les deux voix librement avec rythme, silences et liaisons.",
+    es: "Escucha dos voces juntas y anota primero una voz extrema en una rejilla fija, luego ambas voces libremente con ritmo, silencios y ligaduras.",
+    it: "Ascolta due voci insieme e annota prima una voce esterna su griglia fissa, poi entrambe le voci liberamente con ritmo, pause e legature.",
+    pl: "Słuchaj dwóch głosów razem i zapisz najpierw jeden głos skrajny na stałej siatce, a potem oba głosy swobodnie z rytmem, pauzami i łukami.",
+    uk: "Слухай два голоси разом і запиши спершу один крайній голос за фіксованою сіткою, а потім обидва голоси вільно з ритмом, паузами й лігами.",
+    ur: "دو آوازوں کو ایک ساتھ سنو اور پہلے مقررہ گرڈ پر ایک بیرونی آواز لکھو، پھر دونوں آوازیں آزادانہ طور پر تال، وقفوں اور بندشوں کے ساتھ لکھو۔",
+    tr: "İki sesi birlikte dinle; önce sabit ızgarada bir dış sesi, sonra her iki sesi ritim, es ve bağlarla serbestçe notaya al.",
+    ar: "استمع إلى صوتين معًا ودوّن أولًا أحد الصوتين الخارجيين على شبكة ثابتة، ثم دوّن الصوتين بحرية مع الإيقاع والسكتات والأربطة."
+  },
+  "Oberstimme (Viertel)": {
+    fr: "Voix supérieure (noires)",
+    es: "Voz superior (negras)",
+    it: "Voce superiore (semiminime)",
+    pl: "Głos górny (ćwierćnuty)",
+    uk: "Верхній голос (четвертні)",
+    ur: "اوپری آواز (کوارٹر نوٹ)",
+    tr: "Üst ses (dörtlükler)",
+    ar: "الصوت العلوي (نوار)"
+  },
+  "Unterstimme (Viertel)": {
+    fr: "Voix inférieure (noires)",
+    es: "Voz inferior (negras)",
+    it: "Voce inferiore (semiminime)",
+    pl: "Głos dolny (ćwierćnuty)",
+    uk: "Нижній голос (четвертні)",
+    ur: "نچلی آواز (کوارٹر نوٹ)",
+    tr: "Alt ses (dörtlükler)",
+    ar: "الصوت السفلي (نوار)"
+  },
+  "Beide Stimmen (Raster)": {
+    fr: "Deux voix (grille)",
+    es: "Ambas voces (rejilla)",
+    it: "Entrambe le voci (griglia)",
+    pl: "Oba głosy (siatka)",
+    uk: "Обидва голоси (сітка)",
+    ur: "دونوں آوازیں (گرڈ)",
+    tr: "İki ses (ızgara)",
+    ar: "الصوتان معًا (شبكة)"
+  },
+  "Beide Stimmen (2 Takte)": {
+    fr: "Deux voix (2 mesures)",
+    es: "Ambas voces (2 compases)",
+    it: "Entrambe le voci (2 battute)",
+    pl: "Oba głosy (2 takty)",
+    uk: "Обидва голоси (2 такти)",
+    ur: "دونوں آوازیں (2 بار)",
+    tr: "İki ses (2 ölçü)",
+    ar: "الصوتان معًا (مازورتان)"
+  },
+  "Unabhängige Stimmen": {
+    fr: "Voix indépendantes",
+    es: "Voces independientes",
+    it: "Voci indipendenti",
+    pl: "Niezależne głosy",
+    uk: "Незалежні голоси",
+    ur: "آزاد آوازیں",
+    tr: "Bağımsız sesler",
+    ar: "أصوات مستقلة"
+  },
+  "Unterstimme sichtbar · 1 Takt Dur": {
+    fr: "Voix inférieure visible · 1 mesure majeur",
+    es: "Voz inferior visible · 1 compás mayor",
+    it: "Voce inferiore visibile · 1 battuta maggiore",
+    pl: "Głos dolny widoczny · 1 takt dur",
+    uk: "Нижній голос видимий · 1 такт мажор",
+    ur: "نچلی آواز نمایاں · 1 بار میجر",
+    tr: "Alt ses görünür · 1 ölçü majör",
+    ar: "الصوت السفلي ظاهر · مازورة واحدة كبيرة"
+  },
+  "Oberstimme sichtbar · 1 Takt Dur": {
+    fr: "Voix supérieure visible · 1 mesure majeur",
+    es: "Voz superior visible · 1 compás mayor",
+    it: "Voce superiore visibile · 1 battuta maggiore",
+    pl: "Głos górny widoczny · 1 takt dur",
+    uk: "Верхній голос видимий · 1 такт мажор",
+    ur: "اوپری آواز نمایاں · 1 بار میجر",
+    tr: "Üst ses görünür · 1 ölçü majör",
+    ar: "الصوت العلوي ظاهر · مازورة واحدة كبيرة"
+  },
+  "1 Takt Dur · vorgegebenes Raster": {
+    fr: "1 mesure majeur · grille fixe",
+    es: "1 compás mayor · rejilla fija",
+    it: "1 battuta maggiore · griglia fissa",
+    pl: "1 takt dur · stała siatka",
+    uk: "1 такт мажор · фіксована сітка",
+    ur: "1 بار میجر · مقررہ گرڈ",
+    tr: "1 ölçü majör · sabit ızgara",
+    ar: "مازورة كبيرة · شبكة ثابتة"
+  },
+  "Gleicher Rhythmus · Dur/Moll · freie Dauer": {
+    fr: "Même rythme · majeur/mineur · durées libres",
+    es: "Mismo ritmo · mayor/menor · duración libre",
+    it: "Stesso ritmo · maggiore/minore · durate libere",
+    pl: "Ten sam rytm · dur/moll · swobodny rytm",
+    uk: "Однаковий ритм · мажор/мінор · вільний ритм",
+    ur: "یکساں تال · میجر/مائنر · آزاد دورانیہ",
+    tr: "Aynı ritim · majör/minör · serbest süre",
+    ar: "نفس الإيقاع · كبير/صغير · مدد حرة"
+  },
+  "2 Takte · Pausen & Bindungen": {
+    fr: "2 mesures · silences & liaisons",
+    es: "2 compases · silencios y ligaduras",
+    it: "2 battute · pause e legature",
+    pl: "2 takty · pauzy i łuki",
+    uk: "2 такти · паузи й ліги",
+    ur: "2 بار · وقفے اور بندشیں",
+    tr: "2 ölçü · esler ve bağlar",
+    ar: "مازورتان · سكتات وأربطة"
+  },
+  "Unten": {
+    fr: "Bas",
+    es: "Bajo",
+    it: "Basso",
+    pl: "Dolny",
+    uk: "Низ",
+    ur: "نیچے",
+    tr: "Alt",
+    ar: "سفلي"
+  },
+  "Oben": {
+    fr: "Haut",
+    es: "Alto",
+    it: "Alto",
+    pl: "Górny",
+    uk: "Верх",
+    ur: "اوپر",
+    tr: "Üst",
+    ar: "علوي"
+  },
+  "Schlag {n} leer": {
+    fr: "Temps {n} vide",
+    es: "Posición {n} vacía",
+    it: "Posizione {n} vuota",
+    pl: "Pozycja {n} pusta",
+    uk: "Позиція {n} порожня",
+    ur: "خانہ {n} خالی ہے",
+    tr: "Konum {n} boş",
+    ar: "الموضع {n} فارغ"
+  },
+  "Takt {n} ist voll.": {
+    fr: "La mesure {n} est pleine.",
+    es: "El compás {n} está lleno.",
+    it: "La battuta {n} è piena.",
+    pl: "Takt {n} jest pełny.",
+    uk: "Такт {n} заповнений.",
+    ur: "بار {n} مکمل ہو چکا ہے۔",
+    tr: "{n}. ölçü dolu.",
+    ar: "المازورة {n} ممتلئة."
+  },
+  "Haltebogen aktiv": {
+    fr: "Liaison active",
+    es: "Ligadura activa",
+    it: "Legatura attiva",
+    pl: "Łuk aktywny",
+    uk: "Ліга активна",
+    ur: "بندش فعال ہے",
+    tr: "Bağ etkin",
+    ar: "الرباط مفعل"
+  },
+  "Position geleert": {
+    fr: "Position effacée",
+    es: "Posición borrada",
+    it: "Posizione svuotata",
+    pl: "Pozycja wyczyszczona",
+    uk: "Позицію очищено",
+    ur: "خانہ خالی کر دیا گیا",
+    tr: "Konum temizlendi",
+    ar: "تم تفريغ الموضع"
+  },
+  "Element gelöscht": {
+    fr: "Élément supprimé",
+    es: "Elemento eliminado",
+    it: "Elemento eliminato",
+    pl: "Element usunięty",
+    uk: "Елемент видалено",
+    ur: "عنصر حذف کر دیا گیا",
+    tr: "Öğe silindi",
+    ar: "تم حذف العنصر"
+  },
+  "Rhythmus und Tonhöhe": {
+    fr: "Rythme et hauteur",
+    es: "Ritmo y altura",
+    it: "Ritmo e altezza",
+    pl: "Rytm i wysokość",
+    uk: "Ритм і висота",
+    ur: "تال اور سُر",
+    tr: "Ritim ve perde",
+    ar: "الإيقاع والطبقة"
+  },
+  "Schreibweise (enharmonisch)": {
+    fr: "Orthographe (enharmonique)",
+    es: "Escritura (enarmónica)",
+    it: "Scrittura (enarmonica)",
+    pl: "Zapis (enharmoniczny)",
+    uk: "Запис (енгармонічний)",
+    ur: "تحریر (ہم آواز)",
+    tr: "Yazım (enharmonik)",
+    ar: "التدوين (مترادف نغمي)"
+  },
+  "Tonhöhe (Oktave)": {
+    fr: "Hauteur (octave)",
+    es: "Altura (octava)",
+    it: "Altezza (ottava)",
+    pl: "Wysokość (oktawa)",
+    uk: "Висота (октава)",
+    ur: "سُر (آکٹیو)",
+    tr: "Perde (oktav)",
+    ar: "الطبقة (أوكتاف)"
+  },
+  "Tonhöhe (zu tief)": {
+    fr: "Hauteur (trop bas)",
+    es: "Altura (demasiado baja)",
+    it: "Altezza (troppo bassa)",
+    pl: "Wysokość (za nisko)",
+    uk: "Висота (занадто низько)",
+    ur: "سُر (بہت نیچا)",
+    tr: "Perde (çok pes)",
+    ar: "الطبقة (أخفض مما ينبغي)"
+  },
+  "Tonhöhe (zu hoch)": {
+    fr: "Hauteur (trop haut)",
+    es: "Altura (demasiado alta)",
+    it: "Altezza (troppo alta)",
+    pl: "Wysokość (za wysoko)",
+    uk: "Висота (занадто високо)",
+    ur: "سُر (بہت اونچا)",
+    tr: "Perde (çok tiz)",
+    ar: "الطبقة (أعلى مما ينبغي)"
+  },
+  "noch nicht alle Positionen ausgefüllt": {
+    fr: "toutes les positions ne sont pas remplies",
+    es: "aún faltan posiciones por completar",
+    it: "non tutte le posizioni sono compilate",
+    pl: "nie wszystkie pozycje są wypełnione",
+    uk: "ще не всі позиції заповнено",
+    ur: "ابھی تمام خانے پُر نہیں ہوئے",
+    tr: "henüz tüm konumlar doldurulmadı",
+    ar: "لم تُملأ جميع المواضع بعد"
+  },
+  "Takt noch unvollständig": {
+    fr: "mesure encore incomplète",
+    es: "el compás está incompleto",
+    it: "battuta ancora incompleta",
+    pl: "takt jest niepełny",
+    uk: "такт ще неповний",
+    ur: "بار ابھی نامکمل ہے",
+    tr: "ölçü henüz eksik",
+    ar: "المازورة لا تزال ناقصة"
+  },
+  "Takt ist überfüllt": {
+    fr: "mesure trop remplie",
+    es: "el compás tiene demasiadas figuras",
+    it: "battuta troppo piena",
+    pl: "takt jest przepełniony",
+    uk: "такт переповнений",
+    ur: "بار میں دورانیہ زیادہ ہے",
+    tr: "ölçü fazla dolu",
+    ar: "المازورة ممتلئة أكثر من اللازم"
+  },
+  "Noch nicht richtig – bitte prüfen.": {
+    fr: "Pas encore juste – vérifie ta réponse.",
+    es: "Todavía no es correcto – revísalo.",
+    it: "Non ancora esatto – controlla.",
+    pl: "Jeszcze niepoprawnie – sprawdź.",
+    uk: "Ще не зовсім правильно – перевір.",
+    ur: "ابھی درست نہیں – براہِ کرم جانچو۔",
+    tr: "Henüz doğru değil – kontrol et.",
+    ar: "ليست صحيحة بعد – يُرجى المراجعة."
+  },
+  "Hier tippen oder +": {
+    fr: "Touche ici ou +",
+    es: "Toca aquí o +",
+    it: "Tocca qui o +",
+    pl: "Dotknij tu lub +",
+    uk: "Торкнись тут або +",
+    ur: "یہاں ٹیپ کرو یا +",
+    tr: "Buraya dokun veya +",
+    ar: "اضغط هنا أو +"
+  },
+  "Noch leer": {
+    fr: "Vide",
+    es: "Vacío",
+    it: "Vuoto",
+    pl: "Pusto",
+    uk: "Порожньо",
+    ur: "خالی",
+    tr: "Boş",
+    ar: "فارغ"
+  },
+  "Platz {n} leer": {
+    fr: "Position {n} vide",
+    es: "Posición {n} vacía",
+    it: "Posizione {n} vuota",
+    pl: "Pozycja {n} pusta",
+    uk: "Позиція {n} порожня",
+    ur: "خانہ {n} خالی",
+    tr: "Konum {n} boş",
+    ar: "الموضع {n} فارغ"
+  },
+  "Schalte im Mixer Klavier, Gitarre oder Streicher hinzu, um beide Stimmen zu hören.": {
+    fr: "Active le piano, la guitare ou les cordes dans le mixeur pour entendre les deux voix.",
+    es: "Activa piano, guitarra o cuerdas en el mezclador para escuchar ambas voces.",
+    it: "Attiva pianoforte, chitarra o archi nel mixer per ascoltare entrambe le voci.",
+    pl: "Włącz w mikserze pianino, gitarę lub smyczki, aby usłyszeć oba głosy.",
+    uk: "Увімкни в мікшері піаніно, гітару або струнні, щоб почути обидва голоси.",
+    ur: "دونوں آوازیں سننے کے لیے مکسر میں پیانو، گٹار یا سٹرنگز آن کرو۔",
+    tr: "Her iki sesi duymak için mikserde piyano, gitar veya yaylıları aç.",
+    ar: "فعّل البيانو أو الغيتار أو الوتريات في المازج لسماع الصوتين معًا."
+  },
+  "Schalte den Ton im Mixer wieder ein, um das Diktat zu hören.": {
+    fr: "Réactive le son dans le mixeur pour écouter la dictée.",
+    es: "Activa el sonido en el mezclador para escuchar el dictado.",
+    it: "Riattiva l'audio nel mixer per ascoltare il dettato.",
+    pl: "Włącz ponownie dźwięk w mikserze, aby odsłuchać dyktando.",
+    uk: "Увімкни звук у мікшері, щоб почути диктант.",
+    ur: "املا سننے کے لیے مکسر میں آواز دوبارہ آن کرو۔",
+    tr: "Dikteyi duymak için mikserde sesi tekrar aç.",
+    ar: "أعد تشغيل الصوت في المازج لسماع الإملاء."
+  },
+  "Vergleiche unten direkt Gesamtsatz, Oberstimme und Unterstimme.": {
+    fr: "Compare ci-dessous l'ensemble, la voix supérieure et la voix inférieure.",
+    es: "Compara abajo el conjunto, la voz superior y la voz inferior.",
+    it: "Confronta qui sotto l'insieme, la voce superiore e la voce inferiore.",
+    pl: "Porównaj poniżej cały układ, głos górny i głos dolny.",
+    uk: "Порівняй нижче весь склад, верхній і нижній голоси.",
+    ur: "نیچے مکمل ساز، اوپری آواز اور نچلی آواز کا موازنہ کرو۔",
+    tr: "Aşağıda tüm dokuyu, üst sesi ve alt sesi doğrudan karşılaştır.",
+    ar: "قارن أدناه بين النسيج الكامل والصوت العلوي والصوت السفلي."
+  },
+  "Musterlösung angezeigt – höre Satz oder Einzelstimmen unten nach.": {
+    fr: "Solution affichée – réécoute l'ensemble ou chaque voix ci-dessous.",
+    es: "Solución mostrada – escucha abajo el conjunto o cada voz.",
+    it: "Soluzione mostrata – riascolta sotto l'insieme o le singole voci.",
+    pl: "Pokazano rozwiązanie – odsłuchaj poniżej całość lub pojedyncze głosy.",
+    uk: "Показано рішення – прослухай нижче весь склад або окремі голоси.",
+    ur: "حل دکھا دیا گیا ہے – نیچے مکمل یا الگ الگ آوازیں سنو۔",
+    tr: "Çözüm gösterildi – aşağıdan tüm dokuyu veya tek sesleri dinle.",
+    ar: "عُرض الحل – استمع أدناه للنسيج الكامل أو لكل صوت على حدة."
+  },
+  "Noch {n} Stellen prüfen – korrekte Takte bleiben erhalten.": {
+    fr: "Vérifie encore {n} endroits – les mesures justes restent conservées.",
+    es: "Revisa {n} puntos – los compases correctos se mantienen.",
+    it: "Controlla ancora {n} punti – le battute corrette restano invariate.",
+    pl: "Sprawdź jeszcze {n} miejsca – poprawne takty zostają zachowane.",
+    uk: "Перевір ще {n} місця – правильні такти зберігаються.",
+    ur: "مزید {n} مقامات جانچو – درست بار محفوظ رہیں گے۔",
+    tr: "{n} yeri daha kontrol et – doğru ölçüler korunur.",
+    ar: "راجع {n} مواضع أخرى – تبقى الموازير الصحيحة محفوظة."
+  },
+  "Korrigiere die markierte Stimme – korrekte Takte bleiben erhalten.": {
+    fr: "Corrige la voix marquée – les mesures justes restent conservées.",
+    es: "Corrige la voz marcada – los compases correctos se mantienen.",
+    it: "Correggi la voce evidenziata – le battute corrette restano invariate.",
+    pl: "Popraw zaznaczony głos – poprawne takty zostają zachowane.",
+    uk: "Виправ позначений голос – правильні такти зберігаються.",
+    ur: "نشان زدہ آواز درست کرو – درست بار محفوظ رہیں گے۔",
+    tr: "İşaretli sesi düzelt – doğru ölçüler korunur.",
+    ar: "عدّل الصوت المحدد – تبقى الموازير الصحيحة محفوظة."
+  },
+  "{voice} notieren": {
+    fr: "Noter : {voice}",
+    es: "Anotar {voice}",
+    it: "Annota {voice}",
+    pl: "Zapisz: {voice}",
+    uk: "Записати: {voice}",
+    ur: "{voice} لکھو",
+    tr: "{voice} yaz",
+    ar: "دوّن {voice}"
+  },
+  "{voice} aktiv": {
+    fr: "{voice} active",
+    es: "{voice} activa",
+    it: "{voice} attiva",
+    pl: "{voice} aktywny",
+    uk: "{voice} активний",
+    ur: "{voice} فعال",
+    tr: "{voice} etkin",
+    ar: "{voice} نشط"
+  },
+  "Tippe im aktiven System auf die gewünschte Tonhöhe oder nutze ↑/↓.": {
+    fr: "Touche la hauteur souhaitée sur la portée active ou utilise ↑/↓.",
+    es: "Toca la altura deseada en el pentagrama activo o usa ↑/↓.",
+    it: "Tocca l'altezza desiderata sul pentagramma attivo oppure usa ↑/↓.",
+    pl: "Dotknij wybranej wysokości na aktywnej pięciolinii lub użyj ↑/↓.",
+    uk: "Торкнись потрібної висоти на активному нотоносці або скористайся ↑/↓.",
+    ur: "فعال اسٹاف پر مطلوبہ سُر پر ٹیپ کرو یا ↑/↓ استعمال کرو۔",
+    tr: "Etkin dizekte istediğin perdeye dokun veya ↑/↓ kullan.",
+    ar: "اضغط على الطبقة المطلوبة على المدرج النشط أو استخدم ↑/↓."
+  },
+  "Notenwert wählen, mit + oder Tipp setzen und zwischen den Stimmen wechseln.": {
+    fr: "Choisis une valeur, ajoute avec + ou en touchant, puis change de voix.",
+    es: "Elige la figura, añade con + o tocando y cambia entre voces.",
+    it: "Scegli il valore, inserisci con + o toccando e passa da una voce all'altra.",
+    pl: "Wybierz wartość nuty, dodaj przez + lub dotyk i przełączaj głosy.",
+    uk: "Обери тривалість, додай кнопкою + або дотиком і перемикай голоси.",
+    ur: "نوٹ کی قدر چنو، + یا ٹیپ سے شامل کرو اور آوازوں کے درمیان بدلو۔",
+    tr: "Nota değerini seç, + veya dokunarak ekle ve sesler arasında geçiş yap.",
+    ar: "اختر قيمة النغمة، أضفها بزر + أو بالضغط، وبدّل بين الصوتين."
+  },
+  "{voice} eintragen:": {
+    fr: "Noter {voice} :",
+    es: "Escribir {voice}:",
+    it: "Inserisci {voice}:",
+    pl: "Wpisz: {voice}:",
+    uk: "Введи ({voice}):",
+    ur: "{voice} درج کرو:",
+    tr: "{voice} gir:",
+    ar: "أدخل {voice}:"
+  },
+  "{voice} bearbeiten:": {
+    fr: "Modifier {voice} :",
+    es: "Editar {voice}:",
+    it: "Modifica {voice}:",
+    pl: "Edytuj: {voice}:",
+    uk: "Редагувати ({voice}):",
+    ur: "{voice} میں ترمیم کرو:",
+    tr: "{voice} düzenle:",
+    ar: "عدّل {voice}:"
+  },
+  "Grundton abspielen": {
+    fr: "Jouer la tonique",
+    es: "Reproducir la tónica",
+    it: "Riproduci la tonica",
+    pl: "Odtwórz tonikę",
+    uk: "Відтворити тоніку",
+    ur: "بنیادی سُر بجاؤ",
+    tr: "Eksen sesini çal",
+    ar: "تشغيل درجة القرار"
+  },
+  "Takt {n} anhören": {
+    fr: "Réécouter la mesure {n}",
+    es: "Repetir el compás {n}",
+    it: "Riascolta la battuta {n}",
+    pl: "Odsłuchaj takt {n}",
+    uk: "Прослухати такт {n}",
+    ur: "بار {n} دوبارہ سنو",
+    tr: "{n}. ölçüyü dinle",
+    ar: "إعادة سماع المازورة {n}"
+  },
+  "Stimme wählen": {
+    fr: "Choisir la voix",
+    es: "Elegir voz",
+    it: "Scegli voce",
+    pl: "Wybierz głos",
+    uk: "Обрати голос",
+    ur: "آواز منتخب کرو",
+    tr: "Ses seç",
+    ar: "اختر الصوت"
+  },
+  "fest": {
+    fr: "fixe",
+    es: "fija",
+    it: "fissa",
+    pl: "stały",
+    uk: "фікс.",
+    ur: "مقرر",
+    tr: "sabit",
+    ar: "ثابت"
+  },
+  "T.{n}": {
+    fr: "M.{n}",
+    es: "C.{n}",
+    it: "B.{n}",
+    pl: "T.{n}",
+    uk: "Т.{n}",
+    ur: "ب.{n}",
+    tr: "Ö.{n}",
+    ar: "م.{n}"
+  },
+  "Spielt nur die aktive Stimme (zählt dann nicht als Ersttreffer)": {
+    fr: "Joue uniquement la voix active (ne compte plus comme réussite du 1er coup)",
+    es: "Reproduce solo la voz activa (desactiva el acierto a la primera)",
+    it: "Riproduce solo la voce attiva (esclude il successo al primo tentativo)",
+    pl: "Odtwarza tylko aktywny głos (wyłącza trafienie za pierwszym razem)",
+    uk: "Відтворює лише активний голос (не зараховується як з першої спроби)",
+    ur: "صرف فعال آواز بجاتا ہے (پہلی کوشش کا کریڈٹ نہیں ملتا)",
+    tr: "Yalnızca etkin sesi çalar (ilk denemede doğru sayılmaz)",
+    ar: "يعزف الصوت النشط فقط (لا يُحتسب كإصابة من المحاولة الأولى)"
+  },
+  "Hilfe: Aktive Stimme allein anhören": {
+    fr: "Aide : écouter la voix active seule",
+    es: "Ayuda: escuchar solo la voz activa",
+    it: "Aiuto: ascolta solo la voce attiva",
+    pl: "Pomoc: odsłuchaj sam aktywny głos",
+    uk: "Допомога: прослухати лише активний голос",
+    ur: "مدد: صرف فعال آواز سنو",
+    tr: "Yardım: yalnızca etkin sesi dinle",
+    ar: "مساعدة: استمع للصوت النشط وحده"
+  },
+  "Satz und Einzelstimmen vergleichen": {
+    fr: "Comparer l'ensemble et chaque voix",
+    es: "Comparar conjunto y voces sueltas",
+    it: "Confronta insieme e singole voci",
+    pl: "Porównaj cały układ i pojedyncze głosy",
+    uk: "Порівняти весь склад і окремі голоси",
+    ur: "مکمل ساز اور الگ آوازوں کا موازنہ کرو",
+    tr: "Tüm dokuyu ve tek sesleri karşılaştır",
+    ar: "قارن بين النسيج الكامل والأصوات المنفردة"
+  },
+  "Satz": {
+    fr: "Tout",
+    es: "Todo",
+    it: "Tutti",
+    pl: "Całość",
+    uk: "Разом",
+    ur: "مکمل",
+    tr: "Tümü",
+    ar: "الكل"
+  },
+  "Haltebogen an markierter Note": {
+    fr: "Lier la note sélectionnée",
+    es: "Ligar la nota seleccionada",
+    it: "Lega la nota selezionata",
+    pl: "Połącz łukiem zaznaczoną nutę",
+    uk: "Залигувати вибрану ноту",
+    ur: "منتخب نوٹ پر بندش لگاؤ",
+    tr: "Seçili notayı bağla",
+    ar: "ربط النغمة المحددة"
+  },
+  "Markiertes Element löschen": {
+    fr: "Supprimer l'élément sélectionné",
+    es: "Eliminar elemento seleccionado",
+    it: "Elimina elemento selezionato",
+    pl: "Usuń zaznaczony element",
+    uk: "Видалити вибраний елемент",
+    ur: "منتخب عنصر حذف کرو",
+    tr: "Seçili öğeyi sil",
+    ar: "حذف العنصر المحدد"
+  },
+  "Position im Takt wählen": {
+    fr: "Choisir la position dans la mesure",
+    es: "Elegir posición en el compás",
+    it: "Scegli posizione nella battuta",
+    pl: "Wybierz pozycję w takcie",
+    uk: "Обрати позицію в такті",
+    ur: "بار میں مقام منتخب کرو",
+    tr: "Ölçüde konum seç",
+    ar: "اختر الموضع في المازورة"
+  },
+  "Position {n}": {
+    fr: "Position {n}",
+    es: "Posición {n}",
+    it: "Posizione {n}",
+    pl: "Pozycja {n}",
+    uk: "Позиція {n}",
+    ur: "مقام {n}",
+    tr: "Konum {n}",
+    ar: "الموضع {n}"
+  },
+  "Nächster Fehler ({n})": {
+    fr: "Erreur suivante ({n})",
+    es: "Siguiente error ({n})",
+    it: "Prossimo errore ({n})",
+    pl: "Następny błąd ({n})",
+    uk: "Наступна помилка ({n})",
+    ur: "اگلی غلطی ({n})",
+    tr: "Sonraki hata ({n})",
+    ar: "الخطأ التالي ({n})"
+  },
+  "Zum Fehler": {
+    fr: "Voir l'erreur",
+    es: "Ir al error",
+    it: "Vai all'errore",
+    pl: "Do błędu",
+    uk: "До помилки",
+    ur: "غلطی پر جاؤ",
+    tr: "Hataya git",
+    ar: "إلى الخطأ"
+  },
+  "Zwei Stimmen im selben Takt notieren": {
+    fr: "Noter deux voix sur une même ligne temporelle",
+    es: "Anotar dos voces en la misma línea temporal",
+    it: "Annotare due voci sulla stessa linea temporale",
+    pl: "Zapisuj dwa głosy na jednej osi czasu",
+    uk: "Записуй два голоси на спільній часовій осі",
+    ur: "ایک ہی وقت کی لکیر پر دو آوازیں لکھو",
+    tr: "İki sesi aynı zaman çizgisinde notaya al",
+    ar: "دوّن صوتين على خط زمني واحد"
+  },
+  "Die aktive Stimme steht groß im Fokus, die zweite bleibt darunter als zeitgleiche Orientierung.": {
+    fr: "La voix active apparaît en grand au premier plan, tandis que l'autre reste alignée comme repère.",
+    es: "La voz activa se muestra en grande y la segunda permanece alineada como referencia.",
+    it: "La voce attiva è in grande evidenza mentre la seconda resta allineata come riferimento.",
+    pl: "Aktywny głos jest powiększony, a drugi pozostaje wyrównany w czasie jako punkt odniesienia.",
+    uk: "Активний голос показаний крупно, а другий залишається вирівняним у часі як орієнтир.",
+    ur: "فعال آواز بڑی دکھائی دیتی ہے جبکہ دوسری آواز ساتھ ہی رہنمائی کے لیے موجود رہتی ہے۔",
+    tr: "Etkin ses büyük görünür, diğer ses ise aynı zaman ekseninde referans olarak kalır.",
+    ar: "يظهر الصوت النشط بحجم كبير بينما يبقى الصوت الثاني محاذيًا له كمرجع."
+  },
+  "So arbeitest du Stimme für Stimme": {
+    fr: "Comment travailler voix par voix",
+    es: "Cómo trabajar voz por voz",
+    it: "Come lavorare voce per voce",
+    pl: "Jak pracować głos po głosie",
+    uk: "Як працювати голос за голосом",
+    ur: "آواز بہ آواز کام کرنے کا طریقہ",
+    tr: "Ses ses nasıl çalışılır",
+    ar: "كيف تعمل صوتًا بعد صوت"
+  },
+  "In Stufe 1–2 ist eine Stimme vorgegeben. Ab Stufe 3 wechselst du direkt zwischen Oben und Unten – jeder Entwurf und jedes Rückgängig bleibt getrennt.": {
+    fr: "Aux niveaux 1–2, une voix est donnée. Dès le niveau 3, passe directement entre Haut et Bas – chaque brouillon et historique d'annulation reste séparé.",
+    es: "En los niveles 1–2 una voz viene dada. Desde el nivel 3 cambias entre Alto y Bajo – cada borrador e historial de deshacer se mantiene separado.",
+    it: "Nei livelli 1–2 una voce è già data. Dal livello 3 passi direttamente tra Alto e Basso – ogni bozza e cronologia Annulla resta separata.",
+    pl: "Na poziomach 1–2 jeden głos jest podany. Od poziomu 3 przełączasz się bezpośrednio między Górnym a Dolnym – każdy szkic i cofanie są oddzielne.",
+    uk: "На рівнях 1–2 один голос заданий. З рівня 3 ти перемикаєшся між Верхнім і Нижнім – кожен чернетковий запис і скасування окремі.",
+    ur: "سطح 1–2 میں ایک آواز دی گئی ہے۔ سطح 3 سے تم اوپر اور نیچے کے درمیان بدل سکتے ہو – ہر مسودہ اور ان ڈو الگ رہتا ہے۔",
+    tr: "Seviye 1–2'de bir ses verilir. Seviye 3'ten itibaren Üst ve Alt arasında doğrudan geçiş yaparsın – her taslak ve geri alma geçmişi ayrı kalır.",
+    ar: "في المستويين 1–2 يُعطى أحد الصوتين. من المستوى 3 تبدّل مباشرة بين العلوي والسفلي – ويبقى كل مسودة وسجل تراجع منفصلًا."
+  },
+  "„Hilfe: Stimme“ spielt die aktive Stimme allein (ohne Ersttreffer). Nach der Lösung kannst du Satz, Ober- und Unterstimme direkt vergleichen.": {
+    fr: "« Aide : Voix » joue la voix active seule (sans réussite du 1er coup). Après résolution, tu peux comparer tout l'ensemble et chaque voix.",
+    es: "«Ayuda: Voz» reproduce solo la voz activa (sin acierto a la primera). Tras resolver, puedes comparar el conjunto, la voz superior y la inferior.",
+    it: "«Aiuto: Voce» riproduce solo la voce attiva (senza successo al primo tentativo). Dopo la soluzione puoi confrontare l'insieme e le due voci.",
+    pl: "„Pomoc: Głos” odtwarza sam aktywny głos (bez trafienia za pierwszym razem). Po rozwiązaniu porównasz całość, głos górny i dolny.",
+    uk: "«Допомога: Голос» відтворює лише активний голос (без першої спроби). Після розв'язання можна порівняти весь склад і обидва голоси.",
+    ur: "«مدد: آواز» صرف فعال آواز بجاتا ہے (پہلی کوشش کے بغیر)۔ حل کے بعد تم مکمل، اوپری اور نچلی آواز کا موازنہ کر سکتے ہو۔",
+    tr: "“Yardım: Ses” yalnızca etkin sesi çalar (ilk deneme puanı olmadan). Çözümden sonra tüm dokuyu, üst ve alt sesi karşılaştırabilirsin.",
+    ar: "يشغّل «مساعدة: الصوت» الصوت النشط وحده (دون احتساب المحاولة الأولى). بعد الحل يمكنك مقارنة الكل والصوتين العلوي والسفلي."
+  },
+  "Zweistimmigen Takt anhören": {
+    fr: "Écouter la mesure à deux voix",
+    es: "Escuchar el compás a dos voces",
+    it: "Ascolta la battuta a due voci",
+    pl: "Posłuchaj dwugłosowego taktu",
+    uk: "Прослухай двоголосий такт",
+    ur: "دو آوازوں والا بار سنو",
+    tr: "İki sesli ölçüyü dinle",
+    ar: "استمع إلى المازورة ذات الصوتين"
+  },
+  "Die Unterstimme ist sichtbar. Achte beim Hören auf die Bewegung der Oberstimme.": {
+    fr: "La voix inférieure est visible. Concentre-toi sur le mouvement de la voix supérieure.",
+    es: "La voz inferior está visible. Presta atención al movimiento de la voz superior.",
+    it: "La voce inferiore è visibile. Ascolta attentamente il movimento della voce superiore.",
+    pl: "Głos dolny jest widoczny. Podczas słuchania skup się na ruchu głosu górnego.",
+    uk: "Нижній голос видимий. Під час прослуховування стеж за рухом верхнього голосу.",
+    ur: "نچلی آواز نظر آ رہی ہے۔ سنتے وقت اوپری آواز کی حرکت پر دھیان دو۔",
+    tr: "Alt ses görünür durumda. Dinlerken üst sesin hareketine odaklan.",
+    ar: "الصوت السفلي ظاهر. ركّز أثناء الاستماع على حركة الصوت العلوي."
+  },
+  "Oberstimme eintragen": {
+    fr: "Noter la voix supérieure",
+    es: "Anotar la voz superior",
+    it: "Annota la voce superiore",
+    pl: "Zapisz głos górny",
+    uk: "Запиши верхній голос",
+    ur: "اوپری آواز لکھو",
+    tr: "Üst sesi yaz",
+    ar: "دوّن الصوت العلوي"
+  },
+  "Tippe die vier Viertel der Oberstimme (e'–f'–d'–c') in das aktive obere System und drücke „Prüfen“.": {
+    fr: "Touche les quatre noires de la voix supérieure (mi4–fa4–ré4–do4) sur la portée supérieure active, puis appuie sur « Vérifier ».",
+    es: "Toca las cuatro negras de la voz superior (mi4–fa4–re4–do4) en el pentagrama superior activo y pulsa «Comprobar».",
+    it: "Tocca le quattro semiminime della voce superiore (mi4–fa4–re4–do4) sul pentagramma superiore attivo e premi «Verifica».",
+    pl: "Wpisz cztery ćwierćnuty głosu górnego (e'–f'–d'–c') na aktywnej górnej pięciolinii i naciśnij „Sprawdź”.",
+    uk: "Введи чотири четвертні верхнього голосу (E4–F4–D4–C4) на активному верхньому нотоносці та натисни «Перевірити».",
+    ur: "فعال اوپری اسٹاف پر اوپری آواز کے چار کوارٹر نوٹس (E4–F4–D4–C4) ٹیپ کرو اور «جانچیں» دباؤ۔",
+    tr: "Etkin üst dizekte üst sesin dört dörtlüğünü (Mi4–Fa4–Re4–Do4) dokunarak gir ve “Kontrol et”e bas.",
+    ar: "اضغط النغمات الأربع للصوت العلوي (E4–F4–D4–C4) على المدرج العلوي النشط ثم اضغط «تحقّق»."
+  },
+  "Erst die aktive Stimme verfolgen, dann Note für Note setzen.": {
+    fr: "Suis d'abord la voix active, puis place chaque note l'une après l'autre.",
+    es: "Sigue primero la voz activa y luego coloca nota por nota.",
+    it: "Segui prima la voce attiva, poi inserisci una nota alla volta.",
+    pl: "Najpierw śledź aktywny głos, a potem stawiaj nutę po nucie.",
+    uk: "Спочатку простеж активний голос, а потім став ноту за нотою.",
+    ur: "پہلے فعال آواز کو سنو، پھر ایک ایک کر کے نوٹ لگاؤ۔",
+    tr: "Önce etkin sesi takip et, sonra notaları tek tek yerleştir.",
+    ar: "تتبّع الصوت النشط أولًا ثم ضع النغمات نغمة بعد نغمة."
+  },
+  "Nutze bei Bedarf „Grundton“ oder „Hilfe: Stimme“.": {
+    fr: "Utilise « Tonique » ou « Aide : Voix » si besoin.",
+    es: "Usa «Tónica» o «Ayuda: Voz» si lo necesitas.",
+    it: "Usa «Tonica» o «Aiuto: Voce» se necessario.",
+    pl: "W razie potrzeby użyj „Tonika” lub „Pomoc: Głos”.",
+    uk: "За потреби скористайся «Тоніка» або «Допомога: Голос».",
+    ur: "ضرورت پڑنے پر «ٹونک» یا «مدد: آواز» استعمال کرو۔",
+    tr: "Gerekirse “Eksen” veya “Yardım: Ses” düğmesini kullan.",
+    ar: "استخدم «القرار» أو «مساعدة: الصوت» عند الحاجة."
+  },
+  "Richtig! Vergleiche jetzt Satz, Ober- und Unterstimme.": {
+    fr: "Bravo ! Compare maintenant l'ensemble, la voix supérieure et la voix inférieure.",
+    es: "¡Correcto! Ahora compara el conjunto, la voz superior y la inferior.",
+    it: "Esatto! Ora confronta insieme, voce superiore e voce inferiore.",
+    pl: "Dobrze! Porównaj teraz całość, głos górny i dolny.",
+    uk: "Правильно! Тепер порівняй весь склад, верхній і нижній голоси.",
+    ur: "درست! اب مکمل، اوپری اور نچلی آواز کا موازنہ کرو۔",
+    tr: "Doğru! Şimdi tüm dokuyu, üst ve alt sesi karşılaştır.",
+    ar: "صحيح! قارن الآن بين الكل والصوتين العلوي والسفلي."
   }
 });

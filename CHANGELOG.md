@@ -5,6 +5,7 @@ All released versions of Lauscher. New sections are created by `python3 scripts/
 ## Unreleased
 
 **Added**
+- Added "Two-Voice Dictation" (`notation-two-voice`) under Notation in all ten languages: five levels progressing from writing one outer voice on a fixed quarter-note grid with the other voice visible, to both voices on a shared grid, up to two-bar free-rhythm dictations in major and harmonic minor with independent rhythms, rests and intra-bar ties; aligned dual-staff SVG, voice-separated editing/undo preserving beat position, per-voice/bar rhythm and pitch (octave) feedback, isolated-voice help (disabling first-try credit), post-solve texture/voice comparison, mixer guard for bass-only stems, practice-mix support and its own guided tutorial.
 - Added "Hear voices" (`voice-listening`) under Melody in all ten languages: follow an announced upper, lower, or middle voice across five levels of two- and three-part textures (same and independent rhythms, major and minor) with three notated choices, isolated-voice help (disabling unassisted first-try credit), post-solve full-vs-solo comparison, mixer guard when only bass is active, practice-mix support and its own guided tutorial.
 - Prepared multi-voice dictation with a shared timeline, independent voice editing and playback that preserves the written outer voices.
 - Added Sight-Singing under Notation with five levels, a starting note and per-note feedback. Added optional singing practice to the advanced music and college entrance paths.

@@ -227,8 +227,12 @@ function isNotationMelodyDictationMode(mode = state?.settings?.mode) {
   return mode === "notation-melody-dictation";
 }
 
+function isNotationTwoVoiceMode(mode = state?.settings?.mode) {
+  return mode === "notation-two-voice";
+}
+
 function isNotationStaffMode(mode = state?.settings?.mode) {
-  return isNotationMode(mode) && !isNotationSymbolsMode(mode) && !isNotationTheoryMode(mode) && !isNotationRhythmEntryMode(mode);
+  return isNotationMode(mode) && !isNotationSymbolsMode(mode) && !isNotationTheoryMode(mode) && !isNotationRhythmEntryMode(mode) && !isNotationTwoVoiceMode(mode);
 }
 
 function getNotationClefFromMode(mode = state?.settings?.mode) {
