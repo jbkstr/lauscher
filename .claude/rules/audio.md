@@ -1,9 +1,7 @@
 ---
 paths:
   - "audio.js"
-  - "app.js"
   - "js/playback.js"
-  - "js/navigation.js"
   - "js/tuner.js"
   - "js/tuner-dsp.js"
   - "js/pitch-capture.js"

@@ -7,6 +7,8 @@ paths:
   - "scripts/css-contrast-baseline.json"
   - "scripts/test-scope.py"
   - "scripts/finish.py"
+  - "scripts/browser-check.py"
+  - "scripts/local_browser.py"
   - "scripts/i18n-batch.py"
   - "scripts/knowledge-batch.py"
   - "scripts/dump-knowledge.js"
@@ -81,8 +83,33 @@ Bestandsverstöße kommen in die Allowlist der jeweiligen Datei, werden also nic
 - `python3 scripts/tests/test_knowledge_batch.py` testet Export, Validierung, Import, Fallback und Paketprüfung in einer temporären Kopie.
 - Vor einem Strukturwechsel `node scripts/dump-knowledge.js /tmp/before.json` ausführen, danach `node scripts/dump-knowledge.js /tmp/after.json /tmp/before.json`. Der Test vergleicht Rohdaten, Funktionsquelltexte und gerenderte Seiten mit `deepStrictEqual`. Der Projektordner ist das Arbeitsverzeichnis. Für ältere Stände kann der Skriptpfad absolut angegeben werden.
 
+## Prüfungen je Änderung
+
+`finish.py --quick` während der Arbeit, vor Abschluss `finish.py`. Bei offenen Übersetzungen jeweils `--dev`. Die folgenden Schritte ergänzen die automatisch gewählten Prüfungen.
+
+| Änderung | Umfang |
+|---|---|
+| Nur Dokumentation | Links und Inhalt prüfen. Kein App-Build. |
+| CSS | Wächter, beim Abschluss Kontrast, betroffene Ansichten und Übungslayouts einschließlich Rückfällen und Touch. |
+| Texte und Wissen | Sprachpakete und Übersetzungsstatus, Textlayout für betroffene Gruppen und Sprachen, Rückfrage gemäß AGENTS.md. |
+| Logik | Schnelllauf mit betroffenen Suiten, Standardlauf mit allen Logiktests, betroffene Ansicht und Konsole. Bei sichtbaren Änderungen auch Layout. |
+| Neue Übung | Wie Logik plus Registry, Kategorieseite, Textlayout und Modus-Smoke in allen Standardgrößen, auch ohne Container Queries prüfen. |
+| Release | [RELEASING.md](../../RELEASING.md), `finish.py --tier=deep --force`, alle Modi, Text-Smoke laut Scope, ggf. Audio-Audit, beide Syncs. |
+
+Die Fast-Wächter laufen im schnellen Projektcheck bereits mit. Nur reine Fast-Wächter entfallen beim zweiten Aufruf. Gemischte Suiten bleiben erhalten. `--verbose` zeigt alle Meldungen. Native Sync gebündelt gemäß AGENTS.md.
+
 ## Browser-Smoke-Tests
+
+[Browser-CLI](../../scripts/browser-check.py) startet die vorhandenen Prüfungen in Chrome/Chromium mit temporärem Profil auf einem lokalen HTTP-Server. `python3 scripts/browser-check.py` mit einer der folgenden Auswahlen aufrufen.
+
+- `--screen space --lang de --viewport 360x640` für eine Ansicht oder `--group main` für eine Gruppe. Ansichten erlauben Präfixe. Auswahl, Sprache und Größe sind wiederholbar.
+- `--changed` übernimmt den Textumfang von `text-smoke-scope.py` gegen main, optional `--base REF` und `--all-langs`. Bei expliziten Pfaden oder sauberem Arbeitsbaum gezielt auswählen. `--all-text` prüft alle Gruppen und Sprachen.
+- `--mode notation-melody-entry` prüft den Modus in drei Standardgrößen. `--all-modes` führt den vollständigen Übungs-Smoke aus. Für spezielle Optionen wie `emulateNoContainerQueries` den manuellen Aufruf unten verwenden.
+- `--self-test` prüft Sollbefunde und Gegenproben. `--group selftest` behandelt die absichtlich fehlerhafte Seite wie eine normale Ansicht und muss mit Exit 1 enden.
+- Exit 0 bei abgeschlossenem Lauf ohne Fehler, 1 bei Befunden oder unvollständiger Auswahl, 2 bei Abbruch oder leerem Git-Umfang. Warnungen und übersprungene Falschantworten beachten. `--timeout` in Sekunden, `--chrome` für eigenen Browserpfad. Touch separat mit echter Viewport-Emulation prüfen.
+
+### Manueller Referenzlauf
 
 - **Lokal starten:** `python3 -m http.server 8000` (oder `Start-Lauscher.command`), dann `http://localhost:8000` (nie per `file://`, Chrome blockiert Schriften).
 - **Übungs-Layouts ([scripts/browser-smoke.js](../../scripts/browser-smoke.js)):** auf der lokalen Seite per `<script src="scripts/browser-smoke.js">` nachladen, dann `runLauscherSmoke({ viewports, langs, modes, kinds, levels, emulateNoContainerQueries, profilePatch })` (Standard: 375×667, 375×548, 667×300 · `de` · alle Modi, ca. 5 Min.; `emulateNoContainerQueries` stellt Safari 15.4–15.x nach; `profilePatch` z. B. für die Abstandshilfe); Ergebnis in `window.__lauscherSmoke` (`summary`, `failures`). Prüft alle Modi der Registry (niedrigste & höchste Stufe, neu und nach falscher Antwort): kein Scrollen (`view.scrollHeight <= view.clientHeight`), Bühne ≥ `EXERCISE_MIN_STAGE_PX`, keine Überläufe, keine JS-Fehler; `localStorage` wird gesichert und zurückgeschrieben. Der iframe meldet sich als Maus-Gerät (`pointer: fine`) – Touch-Regeln nur per echter Viewport-Emulation prüfbar.
-- **Text-Layout ([scripts/text-layout-smoke.js](../../scripts/text-layout-smoke.js)):** passenden Aufruf liefert `python3 scripts/text-smoke-scope.py`; Details & Selbsttest in [ui-design.md](ui-design.md).
+- **Text-Layout ([scripts/text-layout-smoke.js](../../scripts/text-layout-smoke.js)):** passenden Aufruf liefert `python3 scripts/text-smoke-scope.py`; Details & Selbsttest in [ui-testing.md](ui-testing.md).

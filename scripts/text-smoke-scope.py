@@ -15,6 +15,7 @@ Regeln:
   - Gruppen nach Datei; unbekannte Dateien oder globale Dateien → alle Gruppen.
 """
 import argparse
+from importlib import import_module
 import os
 import re
 import subprocess
@@ -66,11 +67,7 @@ def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=False).stdout
 
 
-def changed_files(base):
-    merge_base = git("merge-base", base, "HEAD").strip() or base
-    files = set(git("diff", "--name-only", merge_base).split())
-    files |= set(git("ls-files", "--others", "--exclude-standard").split())
-    return merge_base, sorted(files)
+changed_files = import_module("test-scope").changed_files
 
 
 def langs_from_diff(merge_base, path):
@@ -87,15 +84,10 @@ def langs_from_diff(merge_base, path):
     return langs
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--base", default="main")
-    ap.add_argument("--all-langs", action="store_true")
-    args = ap.parse_args()
-
-    merge_base, files = changed_files(args.base)
+def plan(base="main", all_langs=False):
+    merge_base, files = changed_files(base)
     langs, groups, reasons = set(), set(), []
-    layout_langs = ALL_LANGS if args.all_langs else STRESS_LANGS
+    layout_langs = ALL_LANGS if all_langs else STRESS_LANGS
 
     for f in files:
         name = os.path.basename(f)
@@ -135,12 +127,22 @@ def main():
             groups |= set(ALL_GROUPS)
             reasons.append(f"{f}: global (alle Gruppen)")
 
-    if not langs:
+    lang_list = [l for l in ALL_LANGS if l in langs]
+    group_list = [g for g in ALL_GROUPS if g in groups]
+    return merge_base, lang_list, group_list, reasons
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--base", default="main")
+    ap.add_argument("--all-langs", action="store_true")
+    args = ap.parse_args()
+
+    merge_base, lang_list, group_list, reasons = plan(args.base, args.all_langs)
+    if not lang_list:
         print("Keine text- oder layoutrelevanten Änderungen gegenüber", args.base)
         return 0
 
-    lang_list = [l for l in ALL_LANGS if l in langs]
-    group_list = [g for g in ALL_GROUPS if g in groups]
     seconds = len(lang_list) * sum(GROUP_SECONDS[g] for g in group_list)
     print("Änderungen seit", args.base, f"({merge_base[:7]}):")
     for r in reasons:

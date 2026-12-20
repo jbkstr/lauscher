@@ -1326,7 +1326,7 @@
           const B = w.__lauscherTextSmokeBridge;
           langs = opts.langs === "all" ? B.languages : opts.langs;
           screens = buildScreens(w, opts);
-          report.plan = { langs, viewports: opts.viewports.map((v) => v.join("×")), screens: screens.map((s) => s.id) };
+          report.plan = { langs, groups: [...new Set(screens.map((s) => s.group))], viewports: opts.viewports.map((v) => v.join("×")), screens: screens.map((s) => s.id) };
           report.total = opts.viewports.length * langs.length * screens.length;
         }
         await sleep(300);

@@ -7,13 +7,11 @@ paths:
   - "js/midi.js"
   - "js/midi-play.js"
   - "js/reminders.js"
-  - "js/navigation.js"
-  - "app.js"
 ---
 
 # Android- & iOS-App (Capacitor), MIDI & Erinnerungen
 
-Gemeinsame Grundregeln (u. a. „nach Web-Änderungen beide Syncs“) stehen in [AGENTS.md](../../AGENTS.md).
+Nach Web- oder Native-Änderungen Android und iOS gebündelt am Paketende synchronisieren, außerdem vor Gerätetests und Releases. Nach erfolgreichem aktuellem Build genügt `python3 scripts/finish.py --sync-only`. Keine Zwischensyncs. Siehe [AGENTS.md](../../AGENTS.md).
 
 ## Projekte & Sync
 

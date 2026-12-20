@@ -75,9 +75,22 @@ def format_cmd(cmd: list[str]) -> str:
 def extract_notable_lines(text: str) -> list[str]:
     """Behält Zusammenfassungen, Hinweise und Warnungen; unterdrückt Routine-Rauschen."""
     lines = []
+    grouped = {}
     for raw in text.splitlines():
         line = raw.strip()
         if not line:
+            continue
+        # Nur gleichartige Übersetzungshinweise zusammenfassen. Fehler bleiben vollständig.
+        match = re.match(r'^- (?:Tabelle ".+?" in ([a-z]{2}) fehlen Keys|tr\(\)/tf\(\)-Strings ohne Eintrag in TR_([A-Z]{2})) ', line)
+        if match:
+            start, end = match.span(1 if match[1] else 2)
+            key = line[:start], line[end:]
+            if key not in grouped:
+                grouped[key] = (len(lines), [])
+                lines.append("")
+            index, langs = grouped[key]
+            langs.append(line[start:end])
+            lines[index] = key[0] + "/".join(langs) + key[1]
             continue
         if line.startswith(("✓", "⚠", "ℹ", "✗", "- ")):
             lines.append(line)
@@ -182,6 +195,7 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
         for f in files:
             suites |= scope.suites_for(f, catalog)
 
+        suites = scope.extra_suites(suites, catalog)
         check_cmd = [py, str(SCRIPTS_DIR / "check-project.py"), "--no-tests", "--no-bundle", "--no-contrast"]
         if args.dev:
             check_cmd.append("--dev")
@@ -231,16 +245,19 @@ def build_plan(scope, files: list[str], args) -> tuple[list[tuple[str, list[str]
     return steps, info
 
 
-def print_browser_hints(info: dict, *, synced: bool) -> None:
+def print_browser_hints(info: dict, *, synced: bool, base: str, explicit: bool) -> None:
     hints = []
     if info["layout_changed"]:
-        hints.append("Übungs-Layout im Browser per runLauscherSmoke({ … }) prüfen")
+        hints.append("Übungslayout: python3 scripts/browser-check.py --mode MODUS (Touch separat)")
     if info["css_changed"] or info["text_changed"] or info["markup_changed"]:
-        hints.append("Text-Layout per python3 scripts/text-smoke-scope.py → runLauscherTextSmoke prüfen")
+        if explicit:
+            hints.append("Textlayout: python3 scripts/browser-check.py --screen ANSICHT (passende Sprachen wählen)")
+        else:
+            hints.append("Textlayout: python3 scripts/browser-check.py --changed --base " + shlex.quote(base))
     elif info["js_logic"] and not info["layout_changed"]:
         hints.append("Betroffene Ansicht im Browser öffnen (Konsole fehlerfrei)")
     if not synced and (info["web_changed"] or info["native_changed"]):
-        hints.append("Native Sync bei Bedarf: python3 scripts/finish.py --sync-only")
+        hints.append("Native Sync am Paketende und vor Gerätetest/Release nach erfolgreichem Build: python3 scripts/finish.py --sync-only")
     for h in hints:
         print(f"ℹ {h}")
 
@@ -293,7 +310,7 @@ def main() -> int:
     if args.dry_run:
         for label, cmd, _ in steps:
             print(f"  [dry-run] {label}: {format_cmd(cmd)}")
-        print_browser_hints(info, synced=args.sync or args.sync_only)
+        print_browser_hints(info, synced=args.sync or args.sync_only, base=args.base, explicit=bool(args.paths))
         return 0
 
     total_start = time.monotonic()
@@ -305,7 +322,7 @@ def main() -> int:
     total_elapsed = time.monotonic() - total_start
     print(f"✓ Fertig in {total_elapsed:.1f} s.")
     if not args.sync_only:
-        print_browser_hints(info, synced=args.sync)
+        print_browser_hints(info, synced=args.sync, base=args.base, explicit=bool(args.paths))
     return 0
 
 

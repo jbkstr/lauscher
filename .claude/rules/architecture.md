@@ -1,6 +1,23 @@
+---
+paths:
+  - "scripts/context.py"
+  - "scripts/build-map.py"
+  - "CODEBASE_MAP.md"
+---
+
 # Architektur & Dateikarte
 
 Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html](../../index.html) lädt sie in fester Reihenfolge (neue Dateien hinter ihre Abhängigkeiten setzen). Große Dateien nie komplett einlesen, sondern per `grep -n` gezielt suchen.
+
+## Quellensuche
+
+[context.py](../../scripts/context.py) durchsucht den aktuellen Git-Arbeitsbaum einschließlich neuer, nicht ignorierter Dateien. Die [Zeilenkarte](../../CODEBASE_MAP.md) bleibt die kompakte Gesamtübersicht.
+
+- `--file js/learning-paths.js` zeigt erkannte JS-Deklarationen, bei CSS Abschnitte und bei HTML Hauptcontainer. `--symbol getLearningPathProgress` sucht JS-Verweise und hebt Definitionen gemäß Map hervor. Der reguläre Ausdruck erkennt keine beliebigen JS-Konstrukte.
+- `--mode notation-melody-entry` sucht die ID als JS-String. Für indirekte Aufrufe mit `--symbol` weitersuchen. `--selector .account-switch` sucht in CSS, `--search spaceAchievementsSwitch` wörtlich in Textdateien. Testzuordnungen sind dateibasiert.
+- `--changed` und `--diff` vergleichen mit HEAD, neue Dateien stehen separat. `--commit REF` vergleicht mit dem ersten Elterncommit. Umbenennungen erscheinen als Löschung und Neuanlage.
+- Textsuche zeigt zuerst je einen Treffer pro Datei, App-Quellen vor Tests, Doku und Sprachdaten. Mit `--path js` oder `--path .claude/rules` eingrenzen (wiederholbar). Standardmäßig 8 Texttreffer, 12 CSS-Treffer, sonst 24 Zeilen.
+- `--limit N` ändert die Zeilenzahl pro Block. `--full` hebt Kürzungen auf, `--include-generated` schaltet zusätzlich erzeugte Dateien frei. Vollständige Git-Übersicht separat prüfen.
 
 ## Basis
 
@@ -43,3 +60,5 @@ Alle Dateien sind klassische globale Skripte mit gemeinsamem Scope; [index.html]
   1. Genau ein Metadaten-Eintrag in `EXERCISE_MODE_REGISTRY` (`js/catalogs.js`); Stufe & BPM nur über `getExerciseModeCurrentLevel` / `getExerciseModeLevelSettingKey` / `doesExerciseModeSupportBpm` abfragen.
   2. Eigene Datei `js/<modus>.js` (in `index.html` eintragen) mit `registerExerciseMode(modeId, { generate, play, playCompare, render, renderAnswer, evaluate, referenceButtonLabel, focusScope, tutorialGroup, tutorialRecipe, streakScope, refreshLabels })` – die Core-Dateien (`generators.js`, `playback.js`, `exercises.js`, `practice-insights.js`, `tutorial.js`) müssen dadurch nicht mehr angepasst werden.
   3. Kategorieseite (`js/categories.js`) + Texte zunächst DE + EN (Batch-Übersetzung nach Rückfrage per `scripts/i18n-batch.py`), Layout per Smoke-Test prüfen.
+
+Repo `github.com/jbkstr/lauscher` im lokalen Ordner `projekt-lauschebear`. Ein Push auf main veröffentlicht über GitHub Pages. Kommentare meist Deutsch, Bezeichner Englisch. CSP gilt für index.html, privacy.html, terms.html und licenses.html.

@@ -8,75 +8,16 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
-import importlib.util
 import json
 import re
 import struct
-import subprocess
-import tempfile
 import time
-import urllib.request
-from contextlib import contextmanager
 from pathlib import Path
+
+from local_browser import browser, capture
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-spec = importlib.util.spec_from_file_location('capture', HERE / 'capture-screenshots.py')
-capture = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(capture)
-
-
-@contextmanager
-def browser():
-    capture.ThreadedTCPServer.request_queue_size = 64
-    server, port = capture.start_static_server(ROOT)
-    try:
-        with tempfile.TemporaryDirectory(prefix='lauscher_audio_') as profile:
-            debug = capture.get_free_port()
-            proc = subprocess.Popen([capture.find_chrome(), '--headless=new', '--mute-audio',
-                f'--user-data-dir={profile}', f'--remote-debugging-port={debug}',
-                '--no-first-run', '--no-default-browser-check', '--disable-background-networking',
-                '--disable-sync', '--autoplay-policy=no-user-gesture-required', 'about:blank'],
-                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            try:
-                for _ in range(100):
-                    if proc.poll() is not None:
-                        raise RuntimeError('Chrome beendet')
-                    try:
-                        with urllib.request.urlopen(f'http://127.0.0.1:{debug}/json/list', timeout=1) as r:
-                            target = next(t for t in json.load(r) if t['type'] == 'page')
-                        break
-                    except (OSError, StopIteration):
-                        time.sleep(.15)
-                else:
-                    raise RuntimeError('Chrome nicht erreichbar')
-                c = capture.SimpleCDPClient(target['webSocketDebuggerUrl'], timeout=120)
-                try:
-                    c.call('Page.enable')
-                    c.call('Page.addScriptToEvaluateOnNewDocument', {'source': """
-                      window.auditErrors = [];
-                      addEventListener('error', e => auditErrors.push(e.message));
-                      addEventListener('unhandledrejection', e => auditErrors.push(String(e.reason)));
-                      for (const k of ['warn','error']) {
-                        const log = console[k];
-                        console[k] = (...a) => { auditErrors.push(a.join(' ')); log(...a); };
-                      }
-                    """})
-                    c.call('Page.navigate', {'url': f'http://127.0.0.1:{port}/index.html'})
-                    for _ in range(300):
-                        if c.eval_js("location.protocol==='http:' && document.readyState==='complete' && typeof audioEngine==='object'"):
-                            break
-                        time.sleep(.05)
-                    c.eval_js((HERE / 'audio-audit.js').read_text())
-                    yield c
-                finally:
-                    c.close()
-            finally:
-                proc.terminate()
-                proc.wait(timeout=15)
-    finally:
-        server.shutdown()
-        server.server_close()
 
 
 def write_wav(path, rate, pcm):
@@ -103,7 +44,8 @@ def main():
     manifest = dict(git=capture.read_git_commit(), inputs={
         str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}, cases={})
     issues = []
-    with browser() as c:
+    with browser(warnings=True) as c:
+        c.eval_js((HERE / 'audio-audit.js').read_text())
         manifest['browser'] = c.call('Browser.getVersion')['product']
         print(manifest['browser'], out, flush=True)
         if args.live:

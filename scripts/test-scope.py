@@ -4,7 +4,7 @@
 Liest die geänderten Dateien (seit main inkl. nicht committeter und neuer Dateien – oder explizit übergebene Pfade)
 und gibt aus:
   1. passende Test-Suiten für schnelle Läufe während der Arbeit,
-  2. was vor Abschluss/Commit Pflicht ist (Builds, check-project.py, Syncs, Browser-Checks),
+  2. was vor Abschluss/Commit Pflicht ist (Builds, check-project.py, Browser-Checks),
   3. was nur vor einem Release bzw. nach großen Umbauten nötig ist.
 
   python3 scripts/test-scope.py                     # gegen main
@@ -18,6 +18,7 @@ import argparse
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -64,10 +65,23 @@ def git(*args):
 
 
 def changed_files(base):
-    merge_base = git("merge-base", base, "HEAD").strip() or base
-    files = set(git("diff", "--name-only", merge_base).split())
-    files |= set(git("ls-files", "--others", "--exclude-standard").split())
-    return merge_base, sorted(f for f in files if f)
+    def checked(*args):
+        return subprocess.check_output(["git", *args], cwd=ROOT, text=True)
+
+    try:
+        merge_base = checked("merge-base", "--", base, "HEAD").strip()
+        paths = checked("diff", "--name-only", "-z", merge_base, "--")
+        new = checked("ls-files", "-z", "--others", "--exclude-standard")
+    except subprocess.CalledProcessError:
+        sys.exit(f"Git-Änderungen gegenüber {base} konnten nicht ermittelt werden.")
+    return merge_base, sorted(set((paths + new).split("\0")) - {""})
+
+
+def extra_suites(suites, catalog):
+    """Der schnelle Projektcheck hat reine Fast-Wächter bereits ausgeführt."""
+    covered = {s["name"] for s in catalog if s["name"].startswith("guards-")
+               and s.get("tests") and all(t.get("tier") == "fast" for t in s["tests"])}
+    return suites - covered
 
 
 def last_tag():
@@ -173,10 +187,8 @@ def main():
     web_changed = knowledge_src or any(WEB_RE.match(f) for f in files)
     js_logic = any(JS_LOGIC_RE.match(f) or f == "index.html" for f in files)
     text_changed = knowledge_src or any(TEXT_RE.match(f) for f in files)
-    i18n_src = any(re.match(r"^i18n/[^/]+\.js$", f) for f in files)
     css_changed = any(CSS_RE.match(f) for f in files)
     test_infra = any(TEST_INFRA_RE.match(f) for f in files)
-    test_files = any(TEST_FILE_RE.match(f) for f in files)
     layout_changed = any(EXERCISE_LAYOUT_RE.match(f) for f in files)
     native_changed = any(NATIVE_RE.match(f) for f in files)
     only_docs = files and all(classify(f) == ["Doku/lokal"] for f in files)
@@ -198,15 +210,12 @@ def main():
     if only_docs or not files:
         print("    – nichts nötig")
     else:
-        if knowledge_src:
-            print("    python3 scripts/build-knowledge.py              # knowledge/ → knowledge/dist/")
+        extra = extra_suites(suites, catalog)
+        print("    python3 scripts/finish.py --quick  # inklusive Fast-Wächter")
         if test_infra:
-            print("    node scripts/run-tests.js                       # Runner/Bibliothek geändert → alle Suiten")
-        elif suites:
-            print(f"    node scripts/run-tests.js --suite={','.join(sorted(suites))}")
-        print("    node scripts/run-tests.js --tier=fast           # statische Wächter & Kern-Invarianten (< 1 s)")
-        if i18n_src:
-            print("    python3 scripts/build-i18n.py                   # i18n-Quellen → i18n/dist/")
+            print("    Zusätzliche Tests: alle")
+        elif extra:
+            print("    Zusätzliche Suiten: " + ", ".join(sorted(extra)))
 
     # ---------- 2. Pflicht vor Abschluss/Commit ----------
     print("\n✔ Pflicht vor Abschluss/Commit:")
@@ -214,36 +223,28 @@ def main():
     if only_docs or not files:
         steps.append("– nichts (nur Doku/lokale Dateien)")
     else:
-        if i18n_src:
-            steps.append("python3 scripts/build-i18n.py")
-        if knowledge_src:
-            steps.append("python3 scripts/build-knowledge.py")
-        if web_changed:
-            steps.append("python3 scripts/build-sw.py && python3 scripts/build-mobile-bundle.py")
-        strict = " --strict" if text_changed else ""
-        if js_logic or test_infra or test_files or "scripts/check-project.py" in files:
-            steps.append(f"python3 scripts/check-project.py{strict}              # inkl. Logik-Tests (Tier standard)")
-        else:
-            steps.append(f"python3 scripts/check-project.py --no-tests{strict}   # statische Wächter laufen trotzdem")
-        full_check_listed = any(st.startswith("python3 scripts/check-project.py") for st in steps)
+        steps.append("python3 scripts/finish.py  # nötige Builds und Checks, --dev bei offenen Sprachen")
         for f in files:
             extra = BUILD_SCRIPT_CHECKS.get(f)
-            if extra and not (full_check_listed and extra.startswith("python3 scripts/check-project.py")):
+            if extra and not extra.startswith("python3 scripts/check-project.py"):
                 steps.append(extra)
         if layout_changed:
-            steps.append("Browser: runLauscherSmoke({ … }) für betroffene Modi (scripts/browser-smoke.js, Konsole fehlerfrei)")
+            steps.append("Browser: python3 scripts/browser-check.py --mode MODUS (betroffene Modi, Touch separat)")
         if css_changed or text_changed or "Markup" in kinds_all:
-            steps.append("Browser: python3 scripts/text-smoke-scope.py → runLauscherTextSmoke({ … })")
+            target = "--screen ANSICHT" if args.paths else "--changed --base " + shlex.quote(args.base)
+            steps.append("Browser: python3 scripts/browser-check.py " + target)
         elif js_logic:
             steps.append("Browser: betroffene Ansicht öffnen, Konsole fehlerfrei (Mobilbreite, dunkles Theme, RTL je nach Änderung)")
-        if web_changed or native_changed:
-            steps.append("./scripts/sync-android.sh --no-open && ./scripts/sync-ios.sh --no-open   # immer, ohne Nachfrage")
+
     for s in dict.fromkeys(steps):
         print(f"    {s}")
 
+    if web_changed or native_changed:
+        print("    Paketende, vor Gerätetest/Release: python3 scripts/finish.py --sync-only (nach erfolgreichem Build)")
+
     # ---------- 3. Vor Release / große Umbauten ----------
     print("\n⏭ Nur vor Release bzw. nach großen Umbauten:")
-    print("    python3 scripts/check-project.py --strict --tier=deep   # Tiefen-Fuzzing, Zeitzonen-Matrix, Tuner-Sweeps")
+    print("    python3 scripts/finish.py --tier=deep --force   # inkl. Builds, Tiefen-Fuzzing, Zeitzonen-Matrix, Tuner-Sweeps")
     tag = last_tag()
     if tag:
         audio_files = sorted(f for f in files_since(tag) if AUDIO_RE.match(f))

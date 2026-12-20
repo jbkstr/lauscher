@@ -9,7 +9,6 @@ paths:
   - "js/practice-mix.js"
   - "js/onboarding.js"
   - "js/exam.js"
-  - "app.js"
 ---
 
 # Daten, Profil & Speicher
