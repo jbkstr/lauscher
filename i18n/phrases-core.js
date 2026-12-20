@@ -10799,5 +10799,145 @@ registerColocatedPhrases({
     uk: "Лише переглянути",
     ur: "صرف دیکھو",
     ar: "عرض فقط"
+  },
+  "♫ Zugabe hören · Dur und Moll": {
+    fr: "♫ Écouter le bis · Majeur et mineur",
+    es: "♫ Escuchar el bis · Mayor y menor",
+    it: "♫ Ascolta il bis · Maggiore e minore",
+    pl: "♫ Posłuchaj bisu · Dur i moll",
+    uk: "♫ Послухати на біс · Мажор і мінор",
+    ur: "♫ اضافی دھن سنیں · میجر اور مائنر",
+    tr: "♫ Bis dinle · Majör ve minör",
+    ar: "♫ استمع إلى عزف إضافي · كبير وصغير"
+  },
+  "Bitte schalte den Ton und ein Akkordinstrument im Mixer ein.": {
+    fr: "Active le son et choisis un instrument d’accompagnement dans le mixeur.",
+    es: "Activa el sonido y elige un instrumento para los acordes en el mezclador.",
+    it: "Attiva l’audio e scegli uno strumento per gli accordi nel mixer.",
+    pl: "Włącz dźwięk i wybierz w mikserze instrument do gry akordami.",
+    uk: "Увімкни звук і вибери в мікшері інструмент для акордів.",
+    ur: "آواز آن کریں اور مکسر میں کارڈ بجانے والا ساز منتخب کریں۔",
+    tr: "Sesi aç ve mikserde akor çalacak bir çalgı seç.",
+    ar: "فعّل الصوت واختر آلة لعزف التآلفات في المازج."
+  },
+  "Die Terz sinkt um einen Halbton.": {
+    fr: "La tierce descend d’un demi-ton.",
+    es: "La tercera baja un semitono.",
+    it: "La terza scende di un semitono.",
+    pl: "Tercja obniża się o pół tonu.",
+    uk: "Терція опускається на півтону.",
+    ur: "تیسرا سُر آدھا سُر نیچے آتا ہے۔",
+    tr: "Üçlü yarım ses iner.",
+    ar: "تنخفض الدرجة الثالثة نصف نغمة."
+  },
+  "Zuerst Dur, dann Moll.": {
+    fr: "D’abord en majeur, puis en mineur.",
+    es: "Primero en mayor y luego en menor.",
+    it: "Prima in maggiore, poi in minore.",
+    pl: "Najpierw dur, potem moll.",
+    uk: "Спочатку мажор, потім мінор.",
+    ur: "پہلے میجر، پھر مائنر۔",
+    tr: "Önce majör, sonra minör.",
+    ar: "الكبير أولًا، ثم الصغير."
+  },
+  "Schluss in Dur": {
+    fr: "Fin en majeur",
+    es: "Final en mayor",
+    it: "Finale in maggiore",
+    pl: "Zakończenie durowe",
+    uk: "Мажорне закінчення",
+    ur: "میجر میں اختتام",
+    tr: "Majör bitiş",
+    ar: "نهاية بتآلف كبير"
+  },
+  "Schluss in Moll": {
+    fr: "Fin en mineur",
+    es: "Final en menor",
+    it: "Finale in minore",
+    pl: "Zakończenie molowe",
+    uk: "Мінорне закінчення",
+    ur: "مائنر میں اختتام",
+    tr: "Minör bitiş",
+    ar: "نهاية بتآلف صغير"
+  },
+  "Bitte starte die Wiedergabe erneut.": {
+    fr: "Relance la lecture.",
+    es: "Vuelve a iniciar la reproducción.",
+    it: "Riavvia la riproduzione.",
+    pl: "Włącz odtwarzanie ponownie.",
+    uk: "Запусти відтворення ще раз.",
+    ur: "دوبارہ چلائیں۔",
+    tr: "Çalmayı yeniden başlat.",
+    ar: "أعِد التشغيل."
+  },
+  "▶ Dur": {
+    fr: "▶ Majeur",
+    es: "▶ Mayor",
+    it: "▶ Maggiore",
+    pl: "▶ Dur",
+    uk: "▶ Мажор",
+    ur: "▶ میجر",
+    tr: "▶ Majör",
+    ar: "▶ كبير"
+  },
+  "▶ Moll": {
+    fr: "▶ Mineur",
+    es: "▶ Menor",
+    it: "▶ Minore",
+    pl: "▶ Moll",
+    uk: "▶ Мінор",
+    ur: "▶ مائنر",
+    tr: "▶ Minör",
+    ar: "▶ صغير"
+  },
+  "Nur den Unterschied hören": {
+    fr: "Écouter uniquement la différence",
+    es: "Escuchar solo la diferencia",
+    it: "Ascolta solo la differenza",
+    pl: "Posłuchaj samej różnicy",
+    uk: "Почути лише різницю",
+    ur: "صرف فرق سنیں",
+    tr: "Sadece farkı dinle",
+    ar: "استمع إلى الفرق فقط"
+  },
+  "Anderes Stück hören": {
+    fr: "Écouter l’autre morceau",
+    es: "Escuchar la otra pieza",
+    it: "Ascolta l’altro brano",
+    pl: "Posłuchaj drugiego utworu",
+    uk: "Послухати інший твір",
+    ur: "دوسری دھن سنیں",
+    tr: "Diğer parçayı dinle",
+    ar: "استمع إلى المقطوعة الأخرى"
+  },
+  "Nur ein Ton ändert sich. Welcher Schluss gefällt dir besser?": {
+    fr: "Une seule note change. Quelle fin préfères-tu ?",
+    es: "Solo cambia una nota. ¿Qué final te gusta más?",
+    it: "Cambia una sola nota. Quale finale preferisci?",
+    pl: "Zmienia się tylko jeden dźwięk. Które zakończenie bardziej ci się podoba?",
+    uk: "Змінюється лише одна нота. Яке закінчення тобі більше подобається?",
+    ur: "صرف ایک سُر بدلتا ہے۔ آپ کو کون سا اختتام زیادہ پسند ہے؟",
+    tr: "Yalnızca bir nota değişiyor. Hangi bitişi daha çok beğendin?",
+    ar: "تتغيّر نغمة واحدة فقط. أيّ النهايتين تفضّل؟"
+  },
+  "Zurück zum Rückblick": {
+    fr: "Retour au bilan",
+    es: "Volver al resumen",
+    it: "Torna al riepilogo",
+    pl: "Wróć do podsumowania",
+    uk: "До підсумків",
+    ur: "خلاصے پر واپس جائیں",
+    tr: "Özete dön",
+    ar: "العودة إلى الملخّص"
+  },
+  "Zurück zum Lernpfad": {
+    fr: "Retour au parcours",
+    es: "Volver a la ruta de aprendizaje",
+    it: "Torna al percorso",
+    pl: "Wróć do ścieżki nauki",
+    uk: "До навчального шляху",
+    ur: "سیکھنے کے راستے پر واپس جائیں",
+    tr: "Öğrenme yoluna dön",
+    ar: "العودة إلى مسار التعلّم"
   }
 });

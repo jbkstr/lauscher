@@ -15,6 +15,7 @@
  */
 "use strict";
 
+const DAILY_ROUND_HIGHLIGHTS_ENABLED = true;
 const DAILY_ROUND_LENGTHS = [6, 12, 21];                 // Kurz / Normal / Lang
 const DAILY_ROUND_DEFAULT_LENGTH = 12;
 const DAILY_ROUND_MINUTES = { 6: 3, 12: 5, 21: 10 };
@@ -634,9 +635,16 @@ function countDailyRoundTask(ex, { solved }) {
     bs.done += 1;
     if (firstTry) bs.firstTry += 1;
   }
-  if (solved && ex.reviewScope && ex.reviewKey != null) {
-    const id = `${ex.reviewScope}|${ex.reviewKey}`;
-    (r.results[id] = r.results[id] || []).push(firstTry ? 1 : 0);
+  if (ex.reviewScope && ex.reviewKey != null) {
+    // Gleiche Klänge auf verschiedenen Stufen nicht zusammenzählen.
+    const id = r.blockIdx + "|" + ex.reviewScope + "|" + ex.reviewKey;
+    const { seq } = r.results[id] ||= { scope: ex.reviewScope, key: String(ex.reviewKey), seq: [] };
+    if (!solved) seq.length = 0;
+    else {
+      seq.push(firstTry ? 1 : 0);
+      if (["chord-arp-up", "chord-arp-down", "interval-chords"].includes(ex.reviewScope)
+          && ["maj", "min"].includes(ex.reviewKey)) r.hasEncore = true;
+    }
   }
   if (r.done >= r.plan.length) {
     r.finishing = true;
@@ -729,8 +737,17 @@ function endDailyRound({ reason = "left" } = {}) {
 // ---------- Rückblick ----------
 function buildDailyRoundSummary(r, { completed }) {
   const notes = [];
-  // 0. Auffrisch-Check bestanden (nächster, längerer Abstand)
+  // 1. Neu sichere Stufen
   r.plan.blocks.forEach(block => {
+    if (notes.length >= 2) return;
+    if (r.statusBefore[block.nodeKey] !== "mastered" && getPracticeNodeStatus(block.nodeKey) === "mastered") {
+      const desc = describeDailyRoundTarget(block);
+      notes.push(tf("Sitzt jetzt sicher: {name}", "Now mastered: {name}", { name: [desc.title, desc.sub].filter(Boolean).join(" · ") }));
+    }
+  });
+  // Auffrisch-Check bestanden (nächster, längerer Abstand)
+  r.plan.blocks.forEach(block => {
+    if (notes.length >= 2) return;
     const before = r.refreshBefore?.[block.nodeKey];
     if (block.kind !== "refresh" || !before) return;
     const after = getPracticeNodeStats(block.nodeKey);
@@ -743,43 +760,33 @@ function buildDailyRoundSummary(r, { completed }) {
       name: [desc.title, desc.sub].filter(Boolean).join(" · ")
     }));
   });
-  // 1. Neu sichere Stufen
-  r.plan.blocks.forEach(block => {
-    if (notes.length >= 2) return;
-    if (r.statusBefore[block.nodeKey] !== "mastered" && getPracticeNodeStatus(block.nodeKey) === "mastered") {
-      const desc = describeDailyRoundTarget(block);
-      notes.push(tf("Sitzt jetzt sicher: {name}", "Now mastered: {name}", { name: [desc.title, desc.sub].filter(Boolean).join(" · ") }));
-    }
-  });
   // 2. Erst verwechselt, am Ende zweimal richtig
-  Object.keys(r.results).forEach(id => {
+  Object.values(r.results).forEach(({ scope, key, seq }) => {
     if (notes.length >= 2) return;
-    const seq = r.results[id];
-    if (seq.length < 3 || seq[0] !== 0 || seq[seq.length - 1] !== 1 || seq[seq.length - 2] !== 1) return;
-    const sep = id.indexOf("|");
-    const scope = id.slice(0, sep);
-    const key = id.slice(sep + 1);
+    if (!seq.includes(0) || seq.slice(-2).join("") !== "11") return;
     const cfg = typeof getFocusScopeConfig === "function" ? getFocusScopeConfig(scope) : null;
     let label = "";
     try { label = cfg ? String(cfg.label(key) || "") : ""; } catch (_) { label = ""; }
-    if (label) notes.push(tf("{item}: erst knifflig, am Ende sicher", "{item}: tricky at first, solid in the end", { item: label }));
+    if (label) notes.push(tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: label }));
   });
   // 3. Ein Teil ganz ohne Fehlversuch
   r.blockStats.forEach((bs, idx) => {
     if (notes.length >= 2 || bs.done < 2 || bs.firstTry !== bs.done) return;
-    notes.push(tf("{block}: alles auf Anhieb richtig", "{block}: everything right on the first try", {
+    notes.push(tf("{block} · Du hast alle {n} Aufgaben auf Anhieb gelöst.", "{block} · You got all {n} tasks right on the first try.", {
+      n: bs.done,
       block: getDailyRoundBlockLabel(r.plan.blocks[idx].kind)
     }));
   });
   // 4. Sonst: was geübt wurde
-  if (!notes.length) {
+  if (!notes.length && r.solved > 0) {
     const titles = [...new Set(r.plan.blocks
       .filter((_, idx) => (r.blockStats[idx]?.done || 0) > 0)
       .map(block => describeDailyRoundTarget(block).title)
       .filter(Boolean))];
-    if (titles.length) notes.push(tf("Geübt: {list}", "Practised: {list}", { list: titles.join(", ") }));
+    if (titles.length) notes.push(tf("Heute hast du {list} geübt.", "Today you practised {list}.", { list: titles.join(", ") }));
   }
-  return { completed, done: r.done, firstTry: r.firstTry, notes, length: r.plan.length };
+  return { completed, done: r.done, firstTry: r.firstTry, notes: [...new Set(notes)],
+    hasEncore: completed && !!r.hasEncore, length: r.plan.length };
 }
 
 // ---------- Fenster: Start & Abschluss ----------
@@ -813,13 +820,17 @@ function renderDailyRoundStartPane() {
 }
 
 function showDailyRoundPane(pane) {
+  document.getElementById("encorePane")?.classList.toggle("hidden", pane !== "encore");
+  if (pane !== "encore") stopMusicalEncore();
   document.querySelector("#dailyRoundBackdrop .daily-round-dialog")?.classList.toggle("is-start-pane", pane === "start");
   document.getElementById("dailyRoundStartPane")?.classList.toggle("hidden", pane !== "start");
   document.getElementById("dailyRoundSummaryPane")?.classList.toggle("hidden", pane !== "summary");
   const isMixSummary = pane === "summary" && _dailyRoundLastSummary?.kind === "mix";
   const heading = document.getElementById("dailyRoundHeading");
   if (heading) {
-    if (pane === "summary") {
+    if (pane === "encore") {
+      heading.textContent = tr("Zwei Schlüsse", "Two endings");
+    } else if (pane === "summary") {
       if (isMixSummary) {
         heading.textContent = _dailyRoundLastSummary.completed
           ? (_dailyRoundLastSummary.mixTitle
@@ -911,7 +922,16 @@ function openDailyRoundSummary(summary) {
   const mascot = document.getElementById("dailyRoundMascot");
   if (mascot && typeof getMascotSVG === "function") mascot.innerHTML = getMascotSVG("happy", { slot: "dailyRound" });
   const headline = document.getElementById("dailyRoundSummaryHeadline");
-  if (headline) headline.textContent = tf("Trainierte Klänge: {n}", "Sounds trained: {n}", { n: summary.done });
+  const personal = DAILY_ROUND_HIGHLIGHTS_ENABLED && summary.kind !== "mix";
+  const lines = summary.kind === "mix" || isProgressHintsEnabled() ? summary.notes : [];
+  const highlight = personal ? lines[0] : "";
+  const details = highlight ? lines.slice(1, 2) : lines;
+  const encore = document.getElementById("dailyRoundEncoreBtn");
+  if (encore) {
+    encore.classList.toggle("hidden", !MUSICAL_ENCORE_ENABLED || !summary.hasEncore);
+    encore.textContent = getEncoreLabel();
+  }
+  if (headline) headline.textContent = highlight || tf("Trainierte Klänge: {n}", "Sounds trained: {n}", { n: summary.done });
   // Gesamtstand über alle Teile: Die Hinweise unten loben nur einzelne Teile ohne Fehlversuch
   // („Aufwärmen: alles auf Anhieb richtig“) – ohne diese Zeile wirkte das, als wäre alles fehlerfrei gewesen.
   const firstTryEl = document.getElementById("dailyRoundSummaryFirstTry");
@@ -927,8 +947,8 @@ function openDailyRoundSummary(summary) {
   }
   const notes = document.getElementById("dailyRoundSummaryNotes");
   if (notes) {
-    notes.innerHTML = summary.notes.map(note => `<li>${escapeHtml(note)}</li>`).join("");
-    notes.classList.toggle("hidden", !summary.notes.length);
+    notes.innerHTML = details.map(note => `<li>${escapeHtml(note)}</li>`).join("");
+    notes.classList.toggle("hidden", !details.length);
   }
   renderDailyRoundWeekStrip();
   // „Noch eine Runde“ nur nach einer ganz geschafften Runde – nach einem Abbruch reicht „Fertig“
@@ -973,6 +993,7 @@ function renderHomeDailyRoundRow() {
 }
 
 function initDailyRound() {
+  initMusicalEncore();
   document.getElementById("homeDailyRoundBtn")?.addEventListener("click", () => openDailyRoundStart());
   document.querySelectorAll("[data-daily-round-length]").forEach(btn => {
     btn.addEventListener("click", () => setDailyRoundLength(Number(btn.dataset.dailyRoundLength)));

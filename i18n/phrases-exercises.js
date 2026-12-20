@@ -18974,5 +18974,45 @@ registerColocatedPhrases({
     ur: "شاندار! اب مکمل ساخت، بیس اور سوپرانو کا براہ راست موازنہ کریں۔",
     tr: "Harika! Şimdi tüm dokuyu, bası ve üst sesi doğrudan karşılaştır.",
     ar: "رائع! قارن الآن مباشرة بين النسيج الكامل والباص والصوت العلوي."
+  },
+  "{item} hast du zuletzt zweimal auf Anhieb erkannt.": {
+    fr: "Tu as reconnu « {item} » du premier coup les deux dernières fois.",
+    es: "Las dos últimas veces reconociste «{item}» a la primera.",
+    it: "Le ultime due volte hai riconosciuto «{item}» al primo tentativo.",
+    pl: "„{item}” udało ci się rozpoznać za pierwszym razem w obu ostatnich próbach.",
+    uk: "Останні два рази тобі вдалося розпізнати «{item}» з першої спроби.",
+    ur: "آپ نے آخری دونوں بار «{item}» کو پہلی کوشش میں پہچان لیا۔",
+    tr: "Son iki seferde de «{item}» sesini ilk denemede tanıdın.",
+    ar: "تعرّفت على «{item}» من المحاولة الأولى في المرّتين الأخيرتين."
+  },
+  "{block} · Du hast alle {n} Aufgaben auf Anhieb gelöst.": {
+    fr: "{block} · Tu as réussi les {n} exercices du premier coup.",
+    es: "{block} · Acertaste los {n} ejercicios a la primera.",
+    it: "{block} · Hai risolto tutti e {n} gli esercizi al primo tentativo.",
+    pl: "{block} · Wszystkie zadania ({n}) udało ci się rozwiązać za pierwszym razem.",
+    uk: "{block} · Усі завдання ({n}) вдалося виконати з першої спроби.",
+    ur: "{block} · آپ نے تمام {n} مشقیں پہلی کوشش میں صحیح حل کیں۔",
+    tr: "{block} · {n} sorunun hepsini ilk denemede doğru yanıtladın.",
+    ar: "{block} · أجبت عن جميع التمارين ({n}) بشكل صحيح من المحاولة الأولى."
+  },
+  "Heute hast du {list} geübt.": {
+    fr: "Ton entraînement du jour · {list}",
+    es: "Hoy practicaste {list}.",
+    it: "Oggi ti sei esercitato su questi temi · {list}",
+    pl: "Dzisiejsze ćwiczenia · {list}",
+    uk: "Сьогоднішні вправи · {list}",
+    ur: "آج آپ نے مشق کی · {list}",
+    tr: "Bugün çalıştıkların · {list}",
+    ar: "تدريباتك اليوم · {list}"
+  },
+  "Zwei Schlüsse": {
+    fr: "Deux fins",
+    es: "Dos finales",
+    it: "Due finali",
+    pl: "Dwa zakończenia",
+    uk: "Два закінчення",
+    ur: "دو اختتام",
+    tr: "İki bitiş",
+    ar: "نهايتان"
   }
 });

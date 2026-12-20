@@ -3795,9 +3795,24 @@
             <button id="dailyRoundLaterBtn" type="button" class="theme-unlock-later" data-i18n="homework.laterBtn">Später</button>
           </div>
         </div>
+        <div id="encorePane" class="daily-round-pane hidden">
+          <p id="encorePrompt" class="daily-round-headline"></p>
+          <div class="encore-options">
+            <button type="button" class="opt-btn" data-encore="major"></button>
+            <button type="button" class="opt-btn" data-encore="minor"></button>
+          </div>
+          <button type="button" class="btn-secondary-action" data-encore="thirds"></button>
+          <p id="encoreStatus" class="daily-round-intro" role="status"></p>
+          <button type="button" class="btn-secondary-action" data-encore="next"></button>
+          <div class="daily-round-actions">
+            <button type="button" class="btn-primary-action" id="encoreDone"></button>
+            <button type="button" class="btn-secondary-action" id="encoreBack"></button>
+          </div>
+        </div>
         <div id="dailyRoundSummaryPane" class="daily-round-pane hidden">
           <p id="dailyRoundSummaryHeadline" class="daily-round-headline"></p>
           <p id="dailyRoundSummaryFirstTry" class="daily-round-first-try hidden"></p>
+          <button type="button" id="dailyRoundEncoreBtn" class="btn-secondary-action hidden"></button>
           <ul id="dailyRoundSummaryNotes" class="daily-round-notes"></ul>
           <div class="daily-round-week-wrap">
             <span class="account-label" data-i18n="dailyRound.weekLabel">Deine Woche</span>
@@ -4575,6 +4590,7 @@
   <script src="js/onboarding.js"></script>
   <script src="js/exam.js"></script>
   <script src="js/practice-insights.js"></script>
+  <script src="js/musical-encore.js"></script>
   <script src="js/daily-round.js"></script>
   <script src="js/practice-mix.js"></script>
   <script src="js/learning-paths.js"></script>

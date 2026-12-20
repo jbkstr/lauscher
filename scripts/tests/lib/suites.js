@@ -55,7 +55,7 @@ const SUITES = {
   },
   "daily-round": {
     title: "Tagesrunde",
-    files: ["js/daily-round.js"]
+    files: ["js/daily-round.js", "js/musical-encore.js"]
   },
   "playback": {
     title: "Wiedergabe-Parität (playSequence, Prüfung, Tutorial, Vergleich) mit Audio-Spion",

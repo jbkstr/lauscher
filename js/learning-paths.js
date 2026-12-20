@@ -1147,6 +1147,8 @@ function renderLearningPathDetailView() {
           </button>
         </div>
         <div class="subpage-nodes-grid">${rows}</div>
+        ${MUSICAL_ENCORE_ENABLED && path.id === "songs-by-ear" && stageIdx === 0
+          ? `<button type="button" class="btn-secondary-action lp-encore">${escapeHtml(getEncoreLabel())}</button>` : ""}
       </div>`;
   }).join("");
 
@@ -1196,6 +1198,7 @@ function renderLearningPathDetailView() {
     </div>`;
 
   finishLearningPathRows(container);
+  container.querySelector(".lp-encore")?.addEventListener("click", () => openMusicalEncore(true));
   container.querySelector("[data-lp-continue]")?.addEventListener("click", (e) => {
     continueLearningPath(e.currentTarget.dataset.lpContinue);
   });

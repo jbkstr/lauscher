@@ -1392,6 +1392,24 @@ html.is-pinch-zoomed .view-container {
   gap: 0.6rem;
 }
 
+.encore-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.encore-options .opt-btn,
+#encorePane button,
+.lp-encore,
+#dailyRoundEncoreBtn {
+  min-height: 44px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.lp-encore {
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
 .daily-round-intro {
   margin: 0;
   font-size: 0.86rem;

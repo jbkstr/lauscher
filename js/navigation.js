@@ -727,6 +727,7 @@ function closeSettingsSubView() {
 }
 
 function setModalVisibility(modalName) {
+  if (modalName !== "dailyRound" && typeof stopMusicalEncore === "function") stopMusicalEncore();
   document.getElementById("mixerBackdrop")?.classList.toggle("modal-hidden", modalName !== "mixer");
   document.getElementById("settingsBackdrop")?.classList.toggle("modal-hidden", modalName !== "settings");
   document.getElementById("aboutBackdrop")?.classList.toggle("modal-hidden", modalName !== "about");
@@ -1283,6 +1284,7 @@ function initCapacitorNativeBridge() {
  * Hintergrund ohnehin; ohne Stopp blieben Metronom & Co. als „läuft“ markiert, aber stumm.
  */
 function stopAllAudioSessionsForBackground() {
+  if (typeof stopMusicalEncore === "function") stopMusicalEncore();
   cancelExerciseHaptics();
   stopPlayback();
   audioEngine?.stopOnboardingWelcomeMelody?.();

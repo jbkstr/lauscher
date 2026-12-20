@@ -10,6 +10,48 @@ module.exports = (t) => {
 
   _tier = "standard";
   t.suite("daily-round");
+  runTest("Zugabe: Beide Stücke unterscheiden sich nur in der Schlussterz", () => {
+    for (const piece of getLex("ENCORE_PIECES")) {
+      const major = sb.buildEncoreEvents(piece, "major");
+      const minor = sb.buildEncoreEvents(piece, "minor");
+      assert.equal(JSON.stringify(major.slice(0, -1)), JSON.stringify(minor.slice(0, -1)));
+      const ending = major.at(-1);
+      ending.notes[2]--;
+      assert.equal(JSON.stringify(ending), JSON.stringify(minor.at(-1)));
+      assert.equal(sb.buildEncoreEvents(piece, "both").length, 2 * major.length);
+      assert.equal(JSON.stringify(sb.buildEncoreEvents(piece, "thirds").map(e => e.notes[0])),
+        JSON.stringify([piece.root + 4, piece.root + 3]));
+    }
+  });
+
+  runTest("Rückblick: Klangfolge, Überspringen, Stufen und Zugabe unabhängig von der Quote", () => {
+    const prev = appState.dailyRound;
+    const exam = appState.exam;
+    appState.exam = null;
+    const play = (sequence, key = "min", completed = true) => {
+      const block = { mode: "interval-chords", level: 1, kind: "warmup", nodeKey: "interval-chords:1" };
+      const r = appState.dailyRound = {
+        active: true, plan: { length: 12, blocks: [block, { ...block, level: 2 }] },
+        blockIdx: 0, results: {}, done: 0, doneInBlock: 0, solved: 0, firstTry: 0,
+        blockStats: [{ done: 0, firstTry: 0 }, { done: 0, firstTry: 0 }], statusBefore: {}
+      };
+      for (const result of sequence) {
+        if (result === "|") { r.blockIdx++; continue; }
+        sb.countDailyRoundTask({ dailyRoundTask: true, reviewScope: block.mode, reviewKey: key,
+          hadWrongAttempt: result === "0" }, { solved: result !== "-" });
+      }
+      return sb.buildDailyRoundSummary(r, { completed });
+    };
+    try {
+      assert.match(play("011").notes[0], /zweimal/);
+      for (const seq of ["0-11", "01|1", "0110"]) assert.doesNotMatch(play(seq).notes.join(), /zweimal/);
+      assert.equal(play("000").hasEncore, true);
+      assert.equal(play("---").hasEncore, false);
+      assert.equal(play("011", "aug").hasEncore, false);
+      assert.equal(play("011", "maj", false).hasEncore, false);
+    } finally { appState.dailyRound = prev; appState.exam = exam; }
+  });
+
   runTest("Tagesrunde: fällige sichere Stufe wird zum Teil „Auffrischen“ (3er-Check, Fokus & Cooldown)", () => {
     appState.exam = null;
     const profileBackup = appState.profile;

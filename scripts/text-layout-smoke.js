@@ -397,6 +397,15 @@
       w.openDailyRoundStart();
     });
 
+    modal("daily-round:summary", "modals", "dailyRoundBackdrop", () => {
+      w.openDailyRoundSummary({ completed: true, done: 12, firstTry: 8, hasEncore: true,
+        notes: [w.tf("{item} hast du zuletzt zweimal auf Anhieb erkannt.", "You recognised {item} on the first try both times after a mix-up.", { item: w.getLocalizedChordDef("min").label })] });
+    });
+    modal("daily-round:encore", "modals", "dailyRoundBackdrop", () => {
+      w.setModalVisibility("dailyRound");
+      w.renderMusicalEncore(false);
+    });
+
     // Lernpfade: Übersicht, jede Pfad-Seite und die Flächen mit aktivem Pfad (Startseite, Konto).
     // Der aktive Pfad wird nur für die Messung gesetzt und danach zurückgestellt (cleanup).
     if (B.learningPaths.length) {

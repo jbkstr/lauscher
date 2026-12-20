@@ -30,6 +30,7 @@ const _pwaUpdateState = {
 };
 
 function canApplyPwaUpdateNow() {
+  if (typeof isMusicalEncorePlaying === "function" && isMusicalEncorePlaying()) return false;
   if (typeof state !== "undefined" && state) {
     if (state.currentView && state.currentView !== "home") return false;
     if (state.exam?.active || state.dailyRound?.active || state.practiceMix?.active) return false;
@@ -1569,6 +1570,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // damit schon der nächste beliebige Tipp die Ausgabe wieder freigibt
   if (audioEngine) {
     audioEngine.onSessionInterrupted = () => {
+      stopMusicalEncore();
       if (document.visibilityState === "visible") armAudioUnlockListeners();
     };
   }
