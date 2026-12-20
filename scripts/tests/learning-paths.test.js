@@ -299,8 +299,8 @@ module.exports = t => {
       "theory-ear-1": ["notation-build-melodic:1", "notation-build-melodic:2"],
       "theory-ear-2": ["notation-melody-entry:1", "notation-build-mixed:3", "notation-build-mixed:4", "notation-chord-build:1", "notation-chord-build:2"],
       "theory-ear-3": ["notation-chord-build:3", "notation-chord-build:4", "notation-build-mixed:6", "notation-build-mixed:7", "notation-melody-entry:3", "notation-melody-entry:5"],
-      "advanced-music": ["notation-rhythm-entry:4", "notation-rhythm-entry:5", "notation-melody-dictation:3", "notation-melody-dictation:5", "notation-melody-dictation:6"],
-      "entrance-ear": ["notation-build-mixed:8", "notation-chord-build:5", "notation-rhythm-entry:3", "notation-rhythm-entry:5", "notation-melody-dictation:4", "notation-melody-dictation:5", "notation-melody-dictation:6"]
+      "advanced-music": ["notation-rhythm-entry:4", "notation-rhythm-entry:5", "notation-melody-dictation:3", "notation-melody-dictation:5", "notation-melody-dictation:6", "sing-sight:4"],
+      "entrance-ear": ["notation-build-mixed:8", "notation-chord-build:5", "notation-rhythm-entry:3", "notation-rhythm-entry:5", "notation-melody-dictation:4", "notation-melody-dictation:5", "notation-melody-dictation:6", "sing-melody:5", "sing-sight:5"]
     };
     for (const [id, keys] of Object.entries(expected)) {
       const optional = steps(id).filter(step => step.optional && step.kind === "practice");
@@ -308,17 +308,21 @@ module.exports = t => {
       for (const step of optional) {
         const key = sb.getLearningPathStepKey(step);
         // Kategorie-Start ohne Generalvorzeichen: gleicher Schlüssel wie die Stufen-Zeile.
-        state.setNotationLevel(step.mode, step.level, "none");
+        const singing = sb.isSingMatchMode(step.mode);
+        if (singing) {
+          state.setMode(step.mode);
+          state.setSingMatchLevel(step.mode, step.level);
+        } else state.setNotationLevel(step.mode, step.level, "none");
         const categoryKey = sb.getExerciseProgressNodeKey({
-          dataset: { launchNotation: step.mode, notationLvl: String(step.level) }
+          dataset: step.mode === "sing-melody" ? { launchSingMelody: String(step.level) } : { launchNotation: step.mode, notationLvl: String(step.level) }
         });
         assert.equal(sb.getPracticeNodeKeyFromSettings(), categoryKey);
         assert.equal(key, categoryKey);
         state.settings.notationKeyMode = "easy";
         assert.equal(sb.launchLearningPathStep(id, key), true);
         assert.equal(state.settings.mode, step.mode);
-        assert.equal(state.settings.notationDifficulty, step.level);
-        assert.equal(state.settings.notationKeyMode, "none");
+        assert.equal(sb.getExerciseModeCurrentLevel(step.mode), step.level);
+        assert.equal(state.settings.notationKeyMode, singing ? "easy" : "none");
         assert.equal(sb.getPracticeNodeKeyFromSettings(), categoryKey);
       }
     }

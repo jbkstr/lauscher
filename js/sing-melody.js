@@ -61,7 +61,7 @@ const SING_MELODY_LEVELS = Object.freeze({
   })
 });
 
-let _lastSingMelodySignature = "";
+const singMelodyHistory = { last: "" };
 
 function getSingMelodyLevelConfig(level = state?.settings?.singMelodyDifficulty) {
   const lvl = parseInt(level, 10);
@@ -100,7 +100,7 @@ function formatSingMelodyNoteLabel(midi, preferFlat, isRaisedLeading = false) {
  * Erzeugt eine musikalische, gut singbare Stufenfolge ohne unmittelbare Tonwiederholungen.
  * Gibt Indizes 0..scaleMaxIdx in der gewählten Skala zurück.
  */
-function buildSingMelodyDegreeIndices(cfg, scaleKind) {
+function buildSingMelodyDegreeIndices(cfg, scaleKind, history = singMelodyHistory) {
   const scale = SING_MELODY_SCALES[scaleKind] || SING_MELODY_SCALES.major;
   const count = cfg.noteCount;
   const maxIdx = Math.min(cfg.scaleMaxIdx, scale.length - 1);
@@ -168,12 +168,13 @@ function buildSingMelodyDegreeIndices(cfg, scaleKind) {
     // In Harmonisch Moll mindestens einmal den erhöhten Leitton (Stufe 7 / Index 6) einbinden, wenn möglich
     if (scaleKind === "harmonicMinor" && attempt < 24 && !indices.includes(6)) continue;
     const sig = `${scaleKind}:${indices.join(",")}`;
-    if (sig === _lastSingMelodySignature && attempt < 36) continue;
-    _lastSingMelodySignature = sig;
+    if (sig === history.last && attempt < 36) continue;
+    history.last = sig;
     return indices;
   }
 
   // Sicherer musikalischer Rückfall ohne Wiederholung
+  if (cfg.fallback) return cfg.fallback.slice();
   if (count === 3) return [0, 1, 2];
   if (count === 5) return [0, 2, 4, 2, 0];
   return cfg.requireLeap ? [0, 2, 4, 3] : [0, 1, 2, 1];
@@ -211,6 +212,11 @@ function generateSingMelodyExercise() {
 
   state.currentKey = keyInfo.keyCode;
 
+  return makeSingPhrase("sing-melody", lvl, getSingMelodyLevelLabel(lvl), tonicMidi, scaleKind, keyInfo, targetMidis, targetLabels);
+}
+
+function makeSingPhrase(type, lvl, levelLabel, tonicMidi, scaleKind, keyInfo, targetMidis, targetLabels) {
+  const tonality = scaleKind === "major" ? "major" : "minor";
   const bars = targetMidis.map((midi, idx) => ({
     symbol: targetLabels[idx],
     label: tf("Ton {n}", "Note {n}", { n: idx + 1 }),
@@ -223,11 +229,11 @@ function generateSingMelodyExercise() {
   const countLabel = tf("{n} Töne", "{n} Notes", { n: targetMidis.length });
 
   return {
-    type: "sing-melody",
+    type,
     isSingMatch: true,
     isSolved: false,
     level: lvl,
-    levelLabel: getSingMelodyLevelLabel(lvl),
+    levelLabel,
     rootMidi: tonicMidi,
     targetMidi: targetMidis[targetMidis.length - 1],
     tonality,
@@ -236,8 +242,8 @@ function generateSingMelodyExercise() {
     keyName: keyInfo.keyName,
     targetIndex: -1,
     targetItem: {
-      key: `sing-melody-${lvl}`,
-      label: getSingMelodyLevelLabel(lvl),
+      key: `${type}-${lvl}`,
+      label: levelLabel,
       displayMain: targetLabels.join(" – "),
       targetMidis,
       targetLabels,
@@ -245,7 +251,7 @@ function generateSingMelodyExercise() {
     },
     bars,
     choices: [],
-    reviewScope: "sing-melody",
+    reviewScope: type,
     reviewKey: `L${lvl}`,
     singTask: {
       kind: "sequence",
@@ -257,7 +263,7 @@ function generateSingMelodyExercise() {
       targetPreferFlat: keyInfo.preferFlat,
       allowImmediateRepeats: false,
       taskMain: countLabel,
-      taskLabel: getSingMelodyLevelLabel(lvl)
+      taskLabel: levelLabel
     }
   };
 }
@@ -334,7 +340,7 @@ function formatSingSequenceFeedback(ex, res) {
   const allClose = res.status === "partial" && hits >= Math.max(1, total - 1);
   return {
     sub: allClose ? tr("FAST!", "ALMOST!") : tr("NOCHMAL PROBIEREN", "TRY AGAIN"),
-    main: countHeadline,
+    main: ex.singTask?.promptKind === "start-note" ? tf("{hits}/{total} getroffen", "{hits}/{total} correct", { hits, total }) : countHeadline,
     desc: detail,
     announce: `${countHeadline}. ${detail}`
   };

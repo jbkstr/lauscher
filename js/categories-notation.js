@@ -98,6 +98,14 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
       }))
     },
     {
+      mode: "sing-sight", circleClass: "circle-lilac",
+      title: getSingMatchModeTitle("sing-sight"), desc: singSightHint(),
+      levels: getExerciseModeSpec("sing-sight").levels.map(lvl => ({
+        lvl, badge: lvl, title: getSingSightLevelLabel(lvl),
+        sub: tf("{n} Töne", "{n} Notes", { n: SING_SIGHT_LEVELS[lvl].noteCount })
+      }))
+    },
+    {
       mode: "notation-melody-dictation", circleClass: "circle-lilac",
       title: melodyDictationTitle(), desc: melodyDictationHint(),
       levels: getExerciseModeSpec("notation-melody-dictation").levels.map(lvl => ({
@@ -250,6 +258,11 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
     {
       id: "notation-rhythm-entry", title: rhythmEntryTitle(), desc: rhythmEntryHint(),
       meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("notation-rhythm-entry").levels.length }),
+      isBeginner: false
+    },
+    {
+      id: "sing-sight", title: getSingMatchModeTitle("sing-sight"), desc: singSightHint(),
+      meta: tf("{n} Stufen", "{n} Levels", { n: getExerciseModeSpec("sing-sight").levels.length }),
       isBeginner: false
     },
     {
@@ -660,7 +673,11 @@ function renderNotationCategoryPage(container, activeSection, categoryKey) {
 
     container.querySelectorAll("[data-launch-notation]").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.setNotationLevel(btn.dataset.launchNotation, btn.dataset.notationLvl);
+        const { launchNotation, notationLvl } = btn.dataset;
+        if (isSingMatchMode(launchNotation)) {
+          state.setMode(launchNotation);
+          state.setSingMatchLevel(launchNotation, notationLvl);
+        } else state.setNotationLevel(launchNotation, notationLvl);
         state.exerciseReturnView = "category";
         switchView("exercise");
       });

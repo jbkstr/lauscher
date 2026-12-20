@@ -912,7 +912,7 @@ const CATEGORY_TYPE_ICONS = Object.freeze({
   production: { "prod-tone": "type-sine", "prod-eq-noise": "type-eq", "prod-soundstage": "type-stereo" },
   modes: { "modes-scale": "cat-ladder", "modes-char": "type-ladder-accent", "modes-cadence": "type-pendulum", "midi-scale": "type-play" },
   notation: {
-    "notation-treble": "badge:treble", "notation-bass": "badge:bass", "notation-alto": "badge:alto",
+    "sing-sight": "type-mic", "notation-treble": "badge:treble", "notation-bass": "badge:bass", "notation-alto": "badge:alto",
     "notation-tenor": "badge:tenor", "notation-key-id": "badge:keysig",
     "notation-scales": "type-notes-even", "notation-meter": "type-meter",
     "notation-mixed": "badge:mixed", "notation-grand": "badge:grand", "notation-chords": "type-chord-read", "notation-chord-build": "type-stack3", "notation-melody-entry": "type-dictation", "notation-rhythm-entry": "type-notes-rhythm", "notation-melody-dictation": "type-dictation",

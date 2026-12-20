@@ -412,6 +412,12 @@ const EXERCISE_MODE_REGISTRY = Object.freeze({
     levels: Object.freeze([1, 2, 3, 4, 5, 6]), supportsBpm: false,
     explorerMaxLevel: 2, dailyRoundLevels: null
   }),
+  "sing-sight": Object.freeze({
+    label: "Vom Blatt singen", category: "notation", kind: "sing",
+    levelSettingKey: "singSightDifficulty", practiceNodeLevelKey: "singSightDifficulty",
+    levels: Object.freeze([1, 2, 3, 4, 5]), supportsBpm: false,
+    explorerMaxLevel: null, dailyRoundLevels: null
+  }),
   "sing-melody": Object.freeze({
     label: "Melodien treffen", category: "melody", kind: "sing",
     levelSettingKey: "singMelodyDifficulty", practiceNodeLevelKey: "singMelodyDifficulty",

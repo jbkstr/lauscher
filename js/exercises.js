@@ -1578,10 +1578,10 @@ function renderUI() {
     if (tonicRefLabel) {
       tonicRefLabel.textContent = ex.type === "sing-degree"
         ? tr("Tonika (Do)", "Tonic (Do)")
-        : (ex.type === "sing-melody" ? tr("Startton", "Start Note") : tr("Ausgangston", "Root Note"));
+        : (isSingSequenceTask(ex.singTask) ? tr("Startton", "Start Note") : tr("Ausgangston", "Root Note"));
     }
     if (tonicRefBtn) {
-      tonicRefBtn.title = ex.type === "sing-melody"
+      tonicRefBtn.title = isSingSequenceTask(ex.singTask)
         ? tr("Startton der Melodie anspielen", "Play the melody’s starting note")
         : tr("Tonika / Grundton anspielen", "Play tonic / root note");
     }
@@ -1629,8 +1629,8 @@ function renderUI() {
       if (repeatSpan) repeatSpan.textContent = tr("Nur anhören", "Listen Only");
       repeatBtn.title = tr("Muster einmal ohne Eingabefenster anhören", "Listen to the pattern once without tapping");
     } else if (isSingMatch) {
-      if (repeatSpan) repeatSpan.textContent = tr("Ziel anhören", "Hear Target");
-      repeatBtn.title = ex.type === "sing-melody"
+      if (repeatSpan) repeatSpan.textContent = ex.singTask.promptKind === "start-note" ? tr("Melodie anhören", "Hear melody") : tr("Ziel anhören", "Hear Target");
+      repeatBtn.title = isSingSequenceTask(ex.singTask)
         ? tr("Melodie anhören und anzeigen (zählt dann nicht mehr für die Serie)", "Hear and show the melody (then it no longer counts for your streak)")
         : tr("Zielton anhören (zählt dann nicht mehr für die Serie)", "Hear the target note (then it no longer counts for your streak)");
     } else {
@@ -1897,11 +1897,11 @@ function renderUI() {
     if (targetBadgeEl) {
       targetBadgeEl.textContent = ex.type === "sing-degree"
         ? (ex.keyName || "")
-        : (ex.type === "sing-melody"
+        : (isSingSequenceTask(ex.singTask)
             ? `${tr("Stufe", "Level")} ${ex.level || state.settings.singMelodyDifficulty || 1}`
             : `${tr("Stufe", "Level")} ${state.settings.singIntervalDifficulty || 1}`);
     }
-    document.getElementById("inputPromptText").textContent = isSingSeq
+    document.getElementById("inputPromptText").textContent = ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSingSeq
       ? tf("Sing die {n} Töne nach:", "Sing back the {n} notes:", { n: ex.singTask.targetMidis.length })
       : (ex.type === "sing-degree"
           ? tf("Sing {target} in der Tonart:", "Sing {target} in the key:", { target: ex.singTask.taskMain })

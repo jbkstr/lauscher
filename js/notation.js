@@ -210,7 +210,9 @@ function getNotationMaxLevel(mode) {
 }
 
 function isNotationMode(mode = state?.settings?.mode) {
-  return getExerciseModeSpec(mode)?.category === "notation";
+  // Blattsingen steht unter Notation, verwendet aber den Ablauf der Singübungen.
+  const spec = getExerciseModeSpec(mode);
+  return spec?.category === "notation" && spec.kind !== "sing";
 }
 
 function isNotationSymbolsMode(mode = state?.settings?.mode) {

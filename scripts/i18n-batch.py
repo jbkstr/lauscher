@@ -38,6 +38,7 @@ PHRASE_TARGET_BY_SOURCE = {
     "js/midi-play.js": "i18n/phrases-midi.js",
     "js/sing-match.js": "i18n/phrases-sing.js",
     "js/sing-melody.js": "i18n/phrases-sing.js",
+    "js/sing-sight.js": "i18n/phrases-sing.js",
     "js/pitch-capture.js": "i18n/phrases-sing.js",
     "js/warmup.js": "i18n/phrases-tools.js",
     "js/metronome.js": "i18n/phrases-tools.js",

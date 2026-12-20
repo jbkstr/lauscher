@@ -2124,7 +2124,7 @@ html.is-pinch-zoomed .view-container {
   }
 
   /* Sehr flach: Ausgangston & Ziel stehen schon groß auf der Bühne (Hauptzeile + Singspur) */
-  #viewExercise.fit-3:has(> .stage-wrapper .central-stage.is-sing-match) > #exerciseModuleCard .bars-grid {
+  #viewExercise.fit-3:has(> .stage-wrapper .central-stage.is-sing-match) > #exerciseModuleCard .bars-grid:not(.sing-sight-grid) {
     display: none;
   }
 
@@ -5742,4 +5742,45 @@ html.is-pinch-zoomed .view-container {
 #pgInversionPills.hidden,
 #pgFingerModeBtn.hidden {
   display: none;
+}
+
+#viewExercise #barsGrid.sing-sight-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+}
+.sing-sight-staff {
+  width: 100%;
+  height: clamp(88px, 19vh, 154px);
+  display: block;
+}
+.sing-sight-result {
+  text-anchor: middle;
+  font: bold 19px "Lauscher Sans", sans-serif;
+  fill: var(--status-err-text);
+}
+.sing-sight-staff .is-sing-note-hit text { fill: var(--status-ok-text); }
+.sing-sight-staff .bar-active { opacity: .55; }
+
+@media (orientation: landscape) and (max-height: 420px) {
+  #exerciseModuleCard:has(.sing-sight-grid) #moduleTitleText { display: none; }
+  #barsGrid .sing-sight-staff { height: clamp(68px, 24vh, 98px); }
+  #viewExercise > #exerciseModuleCard:has(.sing-sight-grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+    padding-block: 0;
+    align-items: center;
+  }
+  #exerciseModuleCard:has(.sing-sight-grid) .module-header {
+    flex-direction: column-reverse;
+    margin-bottom: 0;
+    align-items: flex-start;
+  }
+  #exerciseModuleCard:has(.sing-sight-grid) #singVoiceChipBtn {
+    max-width: 100%;
+    white-space: normal;
+  }
+  #viewExercise:has(.sing-sight-grid) #singPadSub { display: none; }
+  #viewExercise:has(.sing-sight-grid) #singPadBtn { min-height: 44px; padding-block: 3px; }
 }

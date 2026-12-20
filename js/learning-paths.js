@@ -414,7 +414,8 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "melody", level: "long-minor", options: { melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" } },
           { kind: "practice", mode: "notation-melody-dictation", level: 5, optional: true },
           { kind: "exam", category: "melody", preset: "melody_l5" },
-          { kind: "practice", mode: "notation-melody-dictation", level: 6, optional: true }
+          { kind: "practice", mode: "notation-melody-dictation", level: 6, optional: true },
+          { kind: "practice", mode: "sing-sight", level: 4, optional: true }
         ])
       }),
       Object.freeze({
@@ -501,7 +502,9 @@ const LEARNING_PATHS = Object.freeze([
           { kind: "practice", mode: "notation-melody-dictation", level: 4, optional: true },
           { kind: "practice", mode: "melody", level: "long-minor", options: { melodyStyle: "dictation", melodyKeyMode: "random", melodyOctaveMode: "multi" } },
           { kind: "practice", mode: "notation-melody-dictation", level: 5, optional: true },
-          { kind: "practice", mode: "notation-melody-dictation", level: 6, optional: true }
+          { kind: "practice", mode: "notation-melody-dictation", level: 6, optional: true },
+          { kind: "practice", mode: "sing-melody", level: 5, optional: true },
+          { kind: "practice", mode: "sing-sight", level: 5, optional: true }
         ])
       }),
       Object.freeze({

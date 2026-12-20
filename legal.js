@@ -122,7 +122,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <ul>
   <li>Lauscher hat <strong>kein Benutzerkonto, keine Werbung, kein Tracking und keine Analyse-Werkzeuge</strong>.</li>
   <li>Lauscher betreibt <strong>keinen eigenen Server</strong>. Deine Einstellungen und dein Profil bleiben <strong>ausschließlich auf deinem Gerät</strong>. Ich als Entwickler habe darauf keinen Zugriff.</li>
-  <li>Das <strong>Mikrofon</strong> wird nur im Stimmgerät (Tuner) und in den Nachsing-Übungen („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“) genutzt, und nur, wenn du es startest. Der Ton wird in Echtzeit auf deinem Gerät ausgewertet, <strong>nicht aufgezeichnet, nicht gespeichert und nicht übertragen</strong>.</li>
+  <li>Das <strong>Mikrofon</strong> wird nur im Stimmgerät (Tuner) und in den Singübungen („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“, „Vom Blatt singen“) genutzt, und nur, wenn du es startest. Der Ton wird in Echtzeit auf deinem Gerät ausgewertet, <strong>nicht aufgezeichnet, nicht gespeichert und nicht übertragen</strong>.</li>
   <li>Daten verlassen dein Gerät nur, wenn <strong>du</strong> es auslöst: wenn du eine Profil-Sicherung teilst, mir eine E-Mail schreibst oder den externen Unterstützungs-Link (Ko-fi) öffnest.</li>
 </ul>
 
@@ -153,11 +153,11 @@ const LAUSCHER_LEGAL_DOCS = {
   <li>durch Deinstallieren der App bzw. Löschen der Website-Daten im Browser.</li>
 </ul>
 
-<h3>3. Mikrofon (Stimmgerät / Tuner und Nachsing-Übungen)</h3>
-<p>Wenn du im Werkzeug „Tuner“ auf Start tippst oder in einer Nachsing-Übung („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“) die Aufgabe startest bzw. aufs Mikrofon-Feld tippst, fragt dein Gerät nach der Erlaubnis für das Mikrofon. Mit deiner Erlaubnis wertet Lauscher das Mikrofonsignal <strong>in Echtzeit auf deinem Gerät</strong> aus, um die Tonhöhe anzuzeigen bzw. zu prüfen, ob du die gesuchten Töne getroffen hast.</p>
+<h3>3. Mikrofon (Stimmgerät / Tuner und Singübungen)</h3>
+<p>Wenn du im Werkzeug „Tuner“ auf Start tippst oder in einer Singübung („Intervalle treffen“, „Stufen treffen“, „Melodien treffen“, „Vom Blatt singen“) die Aufgabe startest bzw. aufs Mikrofon-Feld tippst, fragt dein Gerät nach der Erlaubnis für das Mikrofon. Mit deiner Erlaubnis wertet Lauscher das Mikrofonsignal <strong>in Echtzeit auf deinem Gerät</strong> aus, um die Tonhöhe anzuzeigen bzw. zu prüfen, ob du die gesuchten Töne getroffen hast.</p>
 <ul>
   <li>Es findet <strong>keine Aufnahme</strong> statt. Das Signal wird <strong>nicht gespeichert und nicht übertragen</strong>.</li>
-  <li>Das Mikrofon wird beendet, sobald du den Tuner stoppst oder verlässt bzw. die Nachsing-Übung verlässt, die App in den Hintergrund geht oder du eine Weile nicht singst.</li>
+  <li>Das Mikrofon wird beendet, sobald du den Tuner stoppst oder verlässt bzw. die Singübung verlässt, die App in den Hintergrund geht oder du eine Weile nicht singst.</li>
   <li>Ohne Erlaubnis funktioniert die übrige App unverändert.</li>
   <li>Du kannst die Erlaubnis jederzeit in den Einstellungen deines Geräts bzw. Browsers widerrufen.</li>
 </ul>
@@ -200,7 +200,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <div class="legal-table-wrap"><table>
   <thead><tr><th>Berechtigung</th><th>Wofür</th><th>Wann</th></tr></thead>
   <tbody>
-    <tr><td>Mikrofon</td><td>Tonhöhenerkennung im Tuner und in den Nachsing-Übungen</td><td>nur nach deiner Zustimmung beim ersten Start des Tuners bzw. einer Nachsing-Übung</td></tr>
+    <tr><td>Mikrofon</td><td>Tonhöhenerkennung im Tuner und in den Singübungen</td><td>nur nach deiner Zustimmung beim ersten Start des Tuners bzw. einer Singübung</td></tr>
     <tr><td>MIDI &amp;&nbsp;Bluetooth (Geräte in der Nähe)</td><td>Verbindung mit einem USB- oder Bluetooth-MIDI-Instrument (Digitalpiano/Keyboard) für lokale Eingaben</td><td>nur wenn du MIDI in den Einstellungen einschaltest bzw. nach Bluetooth-MIDI-Instrumenten suchst; Spielsignale werden nicht aufgezeichnet oder übertragen</td></tr>
     <tr><td>Vibration</td><td>Kurze Impulse als Rückmeldung auf Antworten</td><td>nur bei eingeschalteter Vibration in den App-Einstellungen, ohne zusätzliche Abfrage</td></tr>
     <tr><td>Benachrichtigungen (ab Android 13)</td><td>Freundliche Übe-Erinnerungen an deinen gewählten Tagen und Uhrzeiten – rein lokal auf dem Gerät geplant, ohne Server oder Push-Dienst</td><td>nur nach deiner Zustimmung, wenn du die Übe-Erinnerung in den Einstellungen einschaltest</td></tr>
@@ -253,7 +253,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <ul>
   <li>Lauscher has <strong>no user account, no ads, no tracking and no analytics tools</strong>.</li>
   <li>Lauscher runs <strong>no server of its own</strong>. Your settings and your profile stay <strong>on your device only</strong>. As the developer, I have no access to them.</li>
-  <li>The <strong>microphone</strong> is used only by the tuner and the sing-back exercises (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”), and only when you start them. The sound is analyzed in real time on your device and is <strong>not recorded, not stored and not transmitted</strong>.</li>
+  <li>The <strong>microphone</strong> is used only by the tuner and the singing exercises (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”, “Sight-Singing”), and only when you start them. The sound is analyzed in real time on your device and is <strong>not recorded, not stored and not transmitted</strong>.</li>
   <li>Data only leaves your device when <strong>you</strong> trigger it: when you share a profile backup, send me an email or open the external support link (Ko-fi).</li>
 </ul>
 
@@ -284,11 +284,11 @@ const LAUSCHER_LEGAL_DOCS = {
   <li>by uninstalling the app or clearing the website data in your browser.</li>
 </ul>
 
-<h3>3. Microphone (tuner and sing-back exercises)</h3>
-<p>When you tap Start in the “Tuner” tool, or start a task or tap the microphone pad in a sing-back exercise (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”), your device asks for microphone permission. With your permission, Lauscher analyzes the microphone signal <strong>in real time on your device</strong> to display the pitch or to check whether you hit the target notes.</p>
+<h3>3. Microphone (tuner and singing exercises)</h3>
+<p>When you tap Start in the “Tuner” tool, or start a task or tap the microphone pad in a singing exercise (“Sing Intervals”, “Sing Degrees”, “Sing Melodies”, “Sight-Singing”), your device asks for microphone permission. With your permission, Lauscher analyzes the microphone signal <strong>in real time on your device</strong> to display the pitch or to check whether you hit the target notes.</p>
 <ul>
   <li>There is <strong>no recording</strong>. The signal is <strong>neither stored nor transmitted</strong>.</li>
-  <li>The microphone is switched off as soon as you stop or leave the tuner, leave the sing-back exercise, the app goes to the background or you have not sung for a while.</li>
+  <li>The microphone is switched off as soon as you stop or leave the tuner, leave the singing exercise, the app goes to the background or you have not sung for a while.</li>
   <li>Without permission, the rest of the app works as usual.</li>
   <li>You can revoke the permission at any time in your device or browser settings.</li>
 </ul>
@@ -331,7 +331,7 @@ const LAUSCHER_LEGAL_DOCS = {
 <div class="legal-table-wrap"><table>
   <thead><tr><th>Permission</th><th>Purpose</th><th>When</th></tr></thead>
   <tbody>
-    <tr><td>Microphone</td><td>Pitch detection in the tuner and the sing-back exercises</td><td>only after your consent when you first start the tuner or a sing-back exercise</td></tr>
+    <tr><td>Microphone</td><td>Pitch detection in the tuner and the singing exercises</td><td>only after your consent when you first start the tuner or a singing exercise</td></tr>
     <tr><td>MIDI &amp;&nbsp;Bluetooth (Nearby devices)</td><td>Connecting a USB or Bluetooth MIDI instrument (digital piano/keyboard) for local input</td><td>only when you enable MIDI in settings or scan for Bluetooth MIDI instruments; played notes are never recorded or transmitted</td></tr>
     <tr><td>Vibration</td><td>Short pulses to give feedback on answers</td><td>only when you enable vibration in the app settings, without a separate prompt</td></tr>
     <tr><td>Notifications (Android 13+)</td><td>Gentle practice reminders on your chosen weekdays and time — scheduled locally on your device only, with no server or push service</td><td>only after your consent when you turn on practice reminders in settings</td></tr>

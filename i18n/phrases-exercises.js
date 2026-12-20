@@ -16574,5 +16574,155 @@ registerColocatedPhrases({
     ur: "♯ کی طرف",
     tr: "♯ yönünde",
     ar: "باتجاه ♯"
+  },
+  "{n} Töne": {
+    fr: "{n} notes",
+    es: "{n} notas",
+    it: "{n} note",
+    pl: "Liczba dźwięków: {n}",
+    uk: "Нот: {n}",
+    ur: "{n} سُر",
+    tr: "{n} nota",
+    ar: "{n} نغمات"
+  },
+  "Lauscher spielt 3 bis 5 langsame Töne vor, du singst die Melodie nach – mit Rückmeldung pro Ton über das Mikrofon.": {
+    fr: "Lauscher joue lentement 3 à 5 notes. Rechante la mélodie au micro pour un bilan note par note.",
+    es: "Lauscher toca de 3 a 5 notas despacio. Repite la melodía al micro y comprueba cada nota.",
+    it: "Lauscher suona da 3 a 5 note lentamente. Ripeti la melodia al microfono e verifica ogni nota.",
+    pl: "Lauscher gra powoli od 3 do 5 dźwięków. Powtórz melodię do mikrofonu i sprawdź każdy dźwięk.",
+    uk: "Lauscher повільно грає від 3 до 5 нот. Повтори мелодію в мікрофон і перевір кожну ноту.",
+    ur: "Lauscher آہستہ سے 3 سے 5 سُر بجاتا ہے۔ مائیک پر دھن دہرائیں اور ہر سُر کا نتیجہ دیکھیں۔",
+    tr: "Lauscher yavaşça 3 ila 5 nota çalar. Melodiyi mikrofona söyle, her nota için geri bildirim al.",
+    ar: "يعزف Lauscher من 3 إلى 5 نغمات ببطء. كرّر اللحن عبر الميكروفون وتحقّق من كل نغمة."
+  },
+  "5 Stufen • mit Mikrofon": {
+    fr: "5 niveaux • avec micro",
+    es: "5 niveles • con micro",
+    it: "5 livelli • con microfono",
+    pl: "5 poziomów • z mikrofonem",
+    uk: "5 рівнів • з мікрофоном",
+    ur: "5 درجے • مائیک کے ساتھ",
+    tr: "5 seviye • mikrofonlu",
+    ar: "5 مستويات • بالميكروفون"
+  },
+  "Startton der Melodie anspielen": {
+    fr: "Jouer la première note de la mélodie",
+    es: "Tocar la primera nota de la melodía",
+    it: "Suona la prima nota della melodia",
+    pl: "Zagraj pierwszy dźwięk melodii",
+    uk: "Зіграти першу ноту мелодії",
+    ur: "دھن کا پہلا سُر بجائیں",
+    tr: "Melodinin ilk notasını çal",
+    ar: "اعزف أول نغمة من اللحن"
+  },
+  "Melodie anhören": {
+    fr: "Écouter la mélodie",
+    es: "Oír melodía",
+    it: "Ascolta la melodia",
+    pl: "Posłuchaj melodii",
+    uk: "Слухати мелодію",
+    ur: "دھن سنیں",
+    tr: "Melodiyi dinle",
+    ar: "اسمع اللحن"
+  },
+  "Melodie anhören und anzeigen (zählt dann nicht mehr für die Serie)": {
+    fr: "Écouter et voir la mélodie (ne compte plus pour la série)",
+    es: "Escuchar y ver la melodía (ya no cuenta para la racha)",
+    it: "Ascolta e guarda la melodia (non conta più per la serie)",
+    pl: "Posłuchaj i zobacz melodię (próba nie liczy się do serii)",
+    uk: "Прослухати й побачити мелодію (спроба не ввійде до серії)",
+    ur: "دھن سنیں اور دیکھیں (یہ کوشش سلسلے میں شمار نہیں ہوگی)",
+    tr: "Melodiyi dinle ve gör (bu deneme seriye sayılmaz)",
+    ar: "اسمع اللحن وشاهده (لن تُحسب المحاولة ضمن السلسلة)"
+  },
+  "Sing die {n} Töne nach:": {
+    fr: "Rechante les {n} notes :",
+    es: "Repite las {n} notas:",
+    it: "Ripeti le {n} note:",
+    pl: "Powtórz głosem (dźwięki: {n}):",
+    uk: "Повтори голосом (нот: {n}):",
+    ur: "یہ {n} سُر دہرائیں:",
+    tr: "{n} notayı sesinle tekrarla:",
+    ar: "كرّر النغمات الـ{n} بصوتك:"
+  },
+  "So funktioniert: Melodien treffen": {
+    fr: "Comment chanter les mélodies",
+    es: "Cómo cantar melodías",
+    it: "Come cantare le melodie",
+    pl: "Jak powtarzać melodie",
+    uk: "Як повторювати мелодії",
+    ur: "دھنیں کیسے دہرائیں",
+    tr: "Melodi nasıl tekrarlanır?",
+    ar: "كيف تكرّر الألحان بصوتك"
+  },
+  "Lauscher spielt dir 3 bis 5 langsame Töne vor – danach singst oder summst du die ganze Tonfolge der Reihe nach nach.": {
+    fr: "Lauscher joue lentement 3 à 5 notes. Reprends toute la suite en chantant ou en fredonnant.",
+    es: "Lauscher toca de 3 a 5 notas despacio. Luego canta o tararea toda la secuencia en orden.",
+    it: "Lauscher suona lentamente da 3 a 5 note. Poi canta o canticchia tutta la sequenza in ordine.",
+    pl: "Lauscher gra powoli od 3 do 5 dźwięków. Potem zaśpiewaj lub zanuć je po kolei.",
+    uk: "Lauscher повільно грає від 3 до 5 нот. Потім проспівай або наспівай їх усі по черзі.",
+    ur: "Lauscher آہستہ سے 3 سے 5 سُر بجاتا ہے۔ پھر تمام سُر ترتیب سے گا کر یا گنگنا کر دہرائیں۔",
+    tr: "Lauscher yavaşça 3 ila 5 nota çalar. Sonra hepsini sırayla söyle veya mırıldan.",
+    ar: "يعزف Lauscher من 3 إلى 5 نغمات ببطء. ثم غنِّ النغمات كلها بالترتيب أو دندنها."
+  },
+  "Hör dir die Tonfolge ruhig an und merk dir ihren Verlauf.": {
+    fr: "Écoute tranquillement les notes et retiens le contour de la mélodie.",
+    es: "Escucha las notas con calma y recuerda cómo sube y baja la melodía.",
+    it: "Ascolta con calma le note e ricorda l’andamento della melodia.",
+    pl: "Posłuchaj spokojnie i zapamiętaj przebieg melodii.",
+    uk: "Уважно послухай ноти й запам’ятай рух мелодії.",
+    ur: "سُر آرام سے سنیں اور دھن کا اتار چڑھاؤ یاد رکھیں۔",
+    tr: "Notaları sakince dinle ve melodinin gidişini aklında tut.",
+    ar: "استمع بهدوء وتذكّر كيف يصعد اللحن ويهبط."
+  },
+  "Sing alle Töne nacheinander über das Mikrofon-Pad – tippe am Ende aufs Pad, wenn du fertig bist.": {
+    fr: "Touche le bouton du micro, chante toutes les notes dans l’ordre et touche à nouveau le bouton pour finir.",
+    es: "Toca el botón del micro, canta todas las notas en orden y vuelve a tocarlo al terminar.",
+    it: "Tocca il pulsante del microfono, canta tutte le note in ordine e toccalo di nuovo alla fine.",
+    pl: "Dotknij przycisku mikrofonu, zaśpiewaj po kolei wszystkie dźwięki i na koniec dotknij go ponownie.",
+    uk: "Торкнися кнопки мікрофона, проспівай усі ноти по черзі й знову торкнися кнопки наприкінці.",
+    ur: "مائیک کا بٹن دبائیں، تمام سُر ترتیب سے گائیں اور آخر میں بٹن دوبارہ دبائیں۔",
+    tr: "Mikrofon düğmesine dokun, tüm notaları sırayla söyle ve bitince tekrar dokun.",
+    ar: "اضغط على زر الميكروفون وغنِّ كل النغمات بالترتيب، ثم اضغط عليه مجددًا عند الانتهاء."
+  },
+  "Nichts gehört – sing ruhig etwas lauter und halte jeden Ton kurz (oder tippe „Ohne Mikro weiter“).": {
+    fr: "Aucun son détecté. Chante un peu plus fort et tiens brièvement chaque note, ou touche « Continuer sans micro ».",
+    es: "No se oye nada. Canta un poco más fuerte y mantén cada nota un instante, o toca «Seguir sin micro».",
+    it: "Non si sente nulla. Canta un po’ più forte e tieni ogni nota un istante, oppure tocca «Avanti senza microfono».",
+    pl: "Nic nie słychać. Zaśpiewaj trochę głośniej i przytrzymaj każdy dźwięk przez chwilę lub wybierz „Dalej bez mikrofonu”.",
+    uk: "Нічого не чути. Співай трохи голосніше й ненадовго затримуй кожну ноту або натисни «Далі без мікрофона».",
+    ur: "کچھ سنائی نہیں دیا۔ ذرا اونچا گائیں اور ہر سُر لمحہ بھر قائم رکھیں یا «مائیک کے بغیر آگے» دبائیں۔",
+    tr: "Ses duyulmadı. Biraz daha güçlü söyle ve her notayı kısa süre tut ya da “Mikrofonsuz devam”a dokun.",
+    ar: "لم أسمع شيئًا. غنِّ بصوت أعلى قليلًا وثبّت كل نغمة لحظة، أو اضغط على «المتابعة بدون ميكروفون»."
+  },
+  "Probier’s gern nochmal oder tippe auf „Melodie vorhören“.": {
+    fr: "Réessaie ou touche « Aperçu de la mélodie ».",
+    es: "Inténtalo de nuevo o toca «Oír ejemplo».",
+    it: "Riprova o tocca «Anteprima melodia».",
+    pl: "Spróbuj ponownie lub wybierz „Odsłuchaj wzór”.",
+    uk: "Спробуй ще раз або натисни «Зразок мелодії».",
+    ur: "دوبارہ کوشش کریں یا «پہلے دھن سنیں» دبائیں۔",
+    tr: "Tekrar dene veya “Melodiyi önceden dinle”ye dokun.",
+    ar: "حاول مجددًا أو اضغط على «معاينة اللحن»."
+  },
+  "Vom Blatt singen": {
+    fr: "Chant à vue",
+    es: "Canto a primera vista",
+    it: "Canto a prima vista",
+    pl: "Śpiewanie z nut",
+    uk: "Спів з аркуша",
+    ur: "نوٹ دیکھ کر گائیں",
+    tr: "Deşifre söyleme",
+    ar: "الغناء من النوتة"
+  },
+  "Melodien treffen": {
+    fr: "Chanter les mélodies",
+    es: "Cantar melodías",
+    it: "Cantare le melodie",
+    pl: "Powtarzaj melodie",
+    uk: "Повторюй мелодії",
+    ur: "دھنیں دہرائیں",
+    tr: "Melodiyi tekrarla",
+    ar: "كرّر الألحان بصوتك"
   }
 });

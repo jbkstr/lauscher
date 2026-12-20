@@ -72,6 +72,7 @@ class AppState {
       singIntervalDifficulty: 1,   // „Intervalle treffen“ (gleiche Stufen wie die Intervall-Übungen, ohne „Frei“)
       singIntervalDirection: "up", // "up" | "down" | "mixed"
       singDegreeDifficulty: 1,     // „Stufen treffen“
+      singSightDifficulty: 1,
       singMelodyDifficulty: 1,     // „Melodien treffen“
       singMatchAutoNext: initialVisual.autoNextAfterCorrect, // Nach einem Treffer automatisch die nächste Aufgabe vorspielen
       midiIntervalDifficulty: 1,   // „Intervalle spielen“ (MIDI)

@@ -99,6 +99,7 @@ function setSingMatchVoiceRange(voiceId) {
 
 function getSingMatchModeTitle(mode) {
   if (mode === "sing-degree") return tr("Stufen treffen", "Sing Degrees");
+  if (mode === "sing-sight") return tr("Vom Blatt singen", "Sight-Singing");
   if (mode === "sing-melody") return tr("Melodien treffen", "Sing Melodies");
   return tr("Intervalle treffen", "Sing Intervals");
 }
@@ -142,6 +143,11 @@ function getSingMatchSummaryText(mode, includeCategory = true) {
   if (mode === "sing-degree") {
     const lvl = parseInt(state.settings.singDegreeDifficulty, 10) || 1;
     const text = `${lvlWord} ${lvl} (${getSingDegreeLevelLabel(lvl)})`;
+    return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
+  }
+  if (mode === "sing-sight") {
+    const lvl = getExerciseModeCurrentLevel(mode);
+    const text = `${lvlWord} ${lvl} (${getSingSightLevelLabel(lvl)})`;
     return includeCategory ? `${getSingMatchModeTitle(mode)} • ${text}` : text;
   }
   if (mode === "sing-melody") {
@@ -574,7 +580,7 @@ async function startSingMatchRound(options = {}) {
 
 function getSingMatchPromptPlan(ex) {
   const task = ex.singTask;
-  if (isSingSequenceTask(task)) {
+  if (isSingSequenceTask(task) && task.promptKind !== "start-note") {
     const stepSec = 0.72;
     const noteDur = 0.56;
     const events = task.targetMidis.map((midi, idx) => ({
@@ -611,6 +617,8 @@ function clearSingSequenceCardHighlights(count = 5) {
 function resetSingSequenceCards(ex = _singMatch.ex || state?.currentExercise) {
   const task = ex?.singTask;
   if (!isSingSequenceTask(task)) return;
+  const staff = document.querySelector(".sing-sight-grid svg");
+  if (staff?.dataset?.phrase) staff.setAttribute("aria-label", staff.dataset.phrase);
   const reveal = Boolean(_singMatch.showGuide || ex.isSolved);
   const labels = task.targetLabels || [];
   task.targetMidis.forEach((_, idx) => {
@@ -621,6 +629,8 @@ function resetSingSequenceCards(ex = _singMatch.ex || state?.currentExercise) {
     const lbl = card.querySelector(".bar-label");
     if (main) main.textContent = reveal ? (labels[idx] || "♪") : "♪";
     if (lbl) lbl.textContent = "";
+    const mark = card.querySelector(".sing-sight-result");
+    if (mark) mark.textContent = "";
     card.removeAttribute("aria-label");
   });
 }
@@ -653,8 +663,15 @@ function updateSingSequenceCards(ex, res) {
       ariaStatus = statusText;
     }
     if (lbl) lbl.textContent = statusText;
+    const mark = card.querySelector(".sing-sight-result");
+    if (mark) mark.textContent = note.status === "hit" ? "✓" : note.status === "missing" ? "–" : note.deviation < 0 ? "↓" : "↑";
     card.setAttribute("aria-label", `${tf("Ton {n}", "Note {n}", { n: note.index + 1 })}: ${noteName}, ${ariaStatus}`);
   });
+  const staff = document.querySelector(".sing-sight-grid svg");
+  if (staff?.dataset?.phrase) {
+    const feedback = Array.from(staff.querySelectorAll(".notation-note-group"), group => group.getAttribute("aria-label"));
+    staff.setAttribute("aria-label", [staff.dataset.phrase, ...feedback].join(". "));
+  }
 }
 
 function playSingMatchPrompt(ex, token) {
@@ -673,7 +690,7 @@ function playSingMatchPrompt(ex, token) {
     isSeq
       ? (ex.keyName || ex.singTask.taskMain)
       : (ex.singTask.kind === "degree" ? (ex.keyName || "") : tr("Ausgangston", "Root Note")),
-    isSeq
+    ex.singTask.promptKind === "start-note" ? singSightHint() : isSeq
       ? tf("Hör dir die {n} Töne an – danach singst du sie nach.", "Listen to the {n} notes — then sing them back.", { n: ex.singTask.targetMidis.length })
       : (ex.singTask.kind === "degree"
           ? tr("Die Kadenz legt die Tonart fest – danach erklingt Do.", "The cadence sets the key — then you hear Do.")
@@ -739,7 +756,7 @@ function beginSingMatchListen(token) {
   setSingMatchStageText(
     tr("JETZT DU", "YOUR TURN"),
     "",
-    isSeq
+    ex.singTask.promptKind === "start-note" ? singSightInstruction() : isSeq
       ? tf("Sing alle {n} Töne der Reihe nach nach.", "Sing all {n} notes back in order.", { n: ex.singTask.targetMidis.length })
       : (ex?.singTask?.kind === "degree"
           ? tf("Sing {target} – auf der Silbe oder auf „la“.", "Sing {target} — on the syllable or on “la”.", { target: ex.singTask.taskMain })
@@ -1092,7 +1109,7 @@ function syncSingMatchStage(ex = state.currentExercise) {
     setSingMatchStageText(
       getSingMatchModeTitle(ex.type).toUpperCase(),
       ex.singTask.taskMain,
-      tf("Drück ▶ – Lauscher spielt {n} Töne vor, dann singst du sie nach.", "Press ▶ — Lauscher plays {n} notes, then you sing them back.", { n: ex.singTask.targetMidis.length })
+      ex.singTask.promptKind === "start-note" ? singSightHint() : tf("Drück ▶ – Lauscher spielt {n} Töne vor, dann singst du sie nach.", "Press ▶ — Lauscher plays {n} notes, then you sing them back.", { n: ex.singTask.targetMidis.length })
     );
   } else {
     setSingMatchStageText(
@@ -1174,7 +1191,8 @@ function drawSingSequenceTrace(g, cssW, cssH, colors, ex) {
   const winMs = getSingMatchListenWindowMs(ex);
   const yOf = (m) => cssH - 5 - ((m - lo) / (hi - lo)) * (cssH - 10);
   const xOf = (t) => padL + Math.max(0, Math.min(1, (t - _singMatch.listenStartAt) / winMs)) * plotW;
-  const revealTarget = _singMatch.showGuide || _singMatch.phase === "result" || ex.isSolved;
+  const reading = task.promptKind === "start-note" && _singMatch.phase === "listen";
+  const revealTarget = !reading && (_singMatch.showGuide || _singMatch.phase === "result" || ex.isSolved);
   const res = _singMatch.result;
 
   // Halbton-Raster

@@ -386,6 +386,13 @@ function getTutorialMeta(groupId, ex) {
           { lbl }
         )
       };
+    case "sing-sight":
+      return {
+        title: getSingMatchModeTitle("sing-sight"),
+        intro: singSightHint(),
+        listen: singSightHint(),
+        answerPrompt: singSightInstruction
+      };
     case "sing-melody":
       return {
         title: tr("So funktioniert: Melodien treffen", "How it works: Sing Melodies"),
@@ -784,7 +791,7 @@ function stopExerciseTutorial(options = {}) {
   const wasRunning = isExerciseTutorialRunning();
   const hadCard = _exTutorial.active;
   const wasCuratedDemo = Boolean(_exTutorial.demoEx?.isTutorialDemo || state.currentExercise?.isTutorialDemo);
-  const wasSingDemo = Boolean(_exTutorial.groupId === "sing-match" && _exTutorial.active);
+  const wasSingDemo = Boolean(_exTutorial.active && getTutorialRecipe(_exTutorial.groupId)?.guided?.mode === "sing-demo");
   _exTutorial.token += 1;
   _exTutorial.active = false;
   _exTutorial.phase = "idle";
@@ -2035,7 +2042,7 @@ function renderGuidedStageCoach(ex, recipe) {
   });
   coach.querySelector("[data-coach-action='skip-act']")?.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (typeof stopSingMatchCapture === "function" && recipe.groupId === "sing-match") stopSingMatchCapture();
+    if (typeof stopSingMatchCapture === "function" && recipe.guided?.mode === "sing-demo") stopSingMatchCapture();
     detachTutorialCaptureListeners();
     clearTutorialSpotlights();
     _exTutorial.phase = "guided-done";

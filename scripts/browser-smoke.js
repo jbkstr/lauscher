@@ -177,6 +177,13 @@
       : (isLandscape && view.clientHeight <= 480 ? B.minStageLandscapeShort : B.minStage);
     const stageH = stageHidden ? null : stageWrap.clientHeight;
     const problems = [];
+    if (B.state.settings.mode === "sing-sight") {
+      const notes = d.querySelectorAll("#barsGrid .sing-sight-staff .notation-note-group");
+      if (!notes.length || notes.length !== B.state.currentExercise?.singTask?.targetMidis?.length ||
+          [...notes].some(note => note.getBoundingClientRect().height < 5)) {
+        problems.push("Notenzeile fehlt oder ist ausgeblendet");
+      }
+    }
     if (view.scrollHeight > view.clientHeight + 1) problems.push(`scrollt +${view.scrollHeight - view.clientHeight}px`);
     if (!stageHidden && stageH < minStage) problems.push(`Bühne ${stageH}px < ${minStage}px`);
     // Wie fits(): ohne die Wackel-Animation des Stickers messen (getStageCardOverflowPx, js/exercise-stage.js)
@@ -221,7 +228,7 @@
       w.finishMelodyDictation(ex, false);
       return true;
     }
-    if (ex.type === "sing-melody" && ex.singTask?.targetMidis?.length && typeof w.applySingMatchResult === "function") {
+    if (ex.singTask?.kind === "sequence" && ex.singTask?.targetMidis?.length && typeof w.applySingMatchResult === "function") {
       const targets = ex.singTask.targetMidis;
       const synthFrames = [];
       targets.forEach((m, idx) => {
